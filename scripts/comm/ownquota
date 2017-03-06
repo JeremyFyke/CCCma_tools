@@ -1,0 +1,98 @@
+#! /bin/sh
+
+
+#    Nov 05/13 - F.Majaess
+
+#id ownquota - Used to obtain disk space usage and quota limit setting.
+
+#    AUTHOR  - F.Majaess
+
+#hd  PURPOSE - "ownquota" script handles reporting disk space usage and,
+#hd            if applicable, effective quota limit imposed.
+#hd            Note: Presently, it confines itself to local data partition
+#hd                  if invoked on any of the back-end clusters, otherwise
+#hd                  it redirect itself to run on JOULE where it reports on
+#hd                  associated partitions in use by the user on all normal
+#hd                  used platforms at CMC.
+
+#ex  EXAMPLE:
+#ex 
+#ex   ownquota 
+#ex 
+#ex      The above example leads to reporting disk space usage and, if 
+#ex      applicable, effective quota limit imposed.
+
+# set -x
+LOGNAME=${LOGNAME:=`logname`}
+HOSTID=${HOSTID:=`hostname| cut -d'.' -f1 `}
+HOSTIDf=`echo $HOSTID | cut -c 1-3`
+OS=${OS:=`uname -s`}
+CCRNINFO=${CCRNINFO:='/users/tor/acrn/src/info'}
+AWK=${AWK:='nawk'}
+if [ "$HOSTIDf" = 'jou' ] ; then
+ PATH="${PATH}:/opt/ssm/linux26-i386/bin" ; export PATH
+ #chngquota -list -user $LOGNAME | sed -e '/\/exports\/cava_cc/d' 
+ #chngquota -list -user $LOGNAME | sed -e '/\/exports\/cava_cc/d' -e '/No route to host/d' -e "/Can't  stat/d" -e '/Name or service not known/d' 
+  chngquota -list -user $LOGNAME 2>> /dev/null
+  echo '======================================================'
+  ( \ls -ld /data/ords >> /dev/null 2>> /dev/null || : )
+  quota -s -f /data/ords | sed -e 's/Disk quotas for/Disk quotas on \/data\/ords for/'
+  echo '============================================='
+  ( \ls -ld /fs/cava/dev >> /dev/null 2>> /dev/null || : )
+  ( echo 'User statistics for file system /fs/cava/dev:' ; cat /fs/cava/dev/fileset_usage.txt ) | egrep "User statistics" | egrep -v ' complete.' | tail -1
+  cat /fs/cava/dev/quota.txt | egrep " Block Limits |^Name  |^${LOGNAME} "
+  # echo '============================================='
+  # ( \ls -ld /cnfs/dev >> /dev/null 2>> /dev/null || : )
+  # ( echo 'User statistics for file system /cnfs/dev:' ; cat /cnfs/dev/fileset_usage.txt ) | egrep "User statistics" | egrep -v ' complete.' | tail -1
+  # cat /cnfs/dev/quota.txt | egrep " Block Limits |^Name  |^${LOGNAME} "
+  echo '============================================='
+  ( \ls -ld /fs/cetus/fs2/. >> /dev/null 2>> /dev/null || : )
+  ( echo 'User statistics for file system /fs/cetus/fs2:' ; if [ -s /fs/cetus/fs2/fileset_usage.txt ] ; then cat /fs/cetus/fs2/fileset_usage.txt ; fi ) | egrep "User statistics" | egrep -v ' complete.' | tail -1
+  cat /fs/cetus/fs2/quota.txt | egrep " Block Limits |^Name  |^${LOGNAME} "
+  echo '================================================='
+  echo 'User statistics for file system /fs/dev on Hadar:'
+  echo '                             Block Limits                                     |                  File Limits'
+  echo 'Name          type           KB        quota        limit   in_doubt    grace |    files   quota    limit in_doubt    grace  Remarks'
+  # ssh hadar '/usr/lpp/mmfs/bin/mmlsquota fsdev' | egrep '^fsdev' | $AWK '{ uu=$3 ; if ( uu == "none" ) { printf  ( "%-9s%9s%13s\n",$1,$2,$3 ) ; } else { printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",$1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14 ) ; } ; }' &&
+  # ssh hadar '/usr/lpp/mmfs/bin/mmlsquota fsdev' | egrep '^fsdev' | head -1 | sed -e 's/ root      //' | $AWK '{ uu=$3 ; if ( uu == "none" ) { printf  ( "%-9s%9s%13s\n",$1,$2,$3 ) ; } else { printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",$1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14 ) ; } ; }' &&
+  # ssh hadar " egrep $LOGNAME /fs/dev/quota.txt" | $AWK 'BEGIN { cntr=0 ; } { if (  cntr <= 0 ) { a1=$1 ; a2=$1 ; a3=$3 ; a4=$4 ; a5=$5 ; a6=$6 ; a7=$7 ; a8=$8 ; a9=$9 ; a10=$10 ; a11=$11 ; a12=$12 ; a13=$13 ; a14=$14 ; a15=$15 ; } else { b2=$2 ; b4=$4 ; b10=$10 ; } ;  cntr=cntr+1 ; } END { if ( cntr > 1 ) { a2=b2 ; a4=b4 ; a10=b10 ; } else { a4=0 ; a10=0 ;} ; printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",a1,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15 ) ; } ' &&
+  # ssh hadar " egrep $LOGNAME /fs/dev/quota.txt" | $AWK 'BEGIN { cntr=0 ; } { if (  cntr <= 0 ) { a1=$1 ; a2=$1 ; a3=$3 ; a4=$4 ; a5=$5 ; a6=$6 ; a7=$7 ; a8=$8 ; a9=$9 ; a10=$10 ; a11=$11 ; a12=$12 ; a13=$13 ; a14=$14 ; a15=$15 ; b2=a2 ; b4=a4 ; b7=a7 ; b10=a10 ; b13=a13 ; } else { b2=$2 ; b4=$4 ; b7=$7 ; b10=$10 ; b13=$13 ; } ;  cntr=cntr+1 ; } END { if ( cntr > 1 ) { a2=b2 ; a4=b4 ; a7=b7 ; a10=b10 ; a13=b13 ; } else { a4=0 ; a10=0 ; a13=0 ; } ; printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",a1,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15 ) ; } ' &&
+  # ssh hadar " egrep $LOGNAME /fs/dev/quota.txt" | $AWK 'BEGIN { cntr=0 ; } { if (  cntr <= 0 ) { a1=$1 ; a2=$1 ; a3=$3 ; a4=$4 ; a5=$5 ; a6=$6 ; a7=$7 ; a8=$8 ; a9=$9 ; a10=$10 ; a11=$11 ; a12=$12 ; a13=$13 ; a14=$14 ; a15=$15 ; b2=a2 ; b4=a4 ; b7=a7 ; b10=a10 ; b13=a13 ; } else { b2=$2 ; b4=$4 ; b7=$7 ; b10=$10 ; b13=$13 ; } ;  cntr=cntr+1 ; } END { if ( cntr > 1 ) { a2=b2 ; a4=b4 ; a7=b7 ; a10=b10 ; a13=b13 ; } else { a4=b4 ; a10=b10 ; a13=b13 ; } ; printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",a1,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15 ) ; } ' &&
+  ssh hadar " egrep $LOGNAME /fs/dev/quota.txt" | egrep 'crb        USR' | $AWK 'BEGIN { cntr=0 ; } { if (  cntr <= 0 ) { a1=$1 ; a2=$1 ; a3=$3 ; a4=$4 ; a5=$5 ; a6=$6 ; a7=$7 ; a8=$8 ; a9=$9 ; a10=$10 ; a11=$11 ; a12=$12 ; a13=$13 ; a14=$14 ; a15=$15 ; b2=a2 ; b4=a4 ; b7=a7 ; b10=a10 ; b13=a13 ; } else { b2=$2 ; b4=$4 ; b7=$7 ; b10=$10 ; b13=$13 ; } ;  cntr=cntr+1 ; } END { if ( cntr > 1 ) { a2=b2 ; a4=b4 ; a7=b7 ; a10=b10 ; a13=b13 ; } else { a4=b4 ; a10=b10 ; a13=b13 ; } ; printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",a1,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15 ) ; } ' &&
+  egrep '^crb ' $CCRNINFO/hadar_quota_chk_log | tail -1 | \
+  $AWK '{ sq=$4 ; hq=$5 ; if ( sq -le 10 ) { sq=88080384000 ; } ; if ( hq -le 10 ) { hq=88080384000 ; } ; printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",$1,$2,$3,sq,hq,$6,$7,$8,$9,$10,$11,$12,$13,$14 ) ; }' || 
+  echo 'Sorry, no luck for now!'
+  echo '================================================='
+  echo 'User statistics for file system /fs/dev on Spica:'
+  echo '                             Block Limits                                     |                  File Limits'
+  echo 'Name          type           KB        quota        limit   in_doubt    grace |    files   quota    limit in_doubt    grace  Remarks'
+  # ssh spica '/usr/lpp/mmfs/bin/mmlsquota fsdev' | egrep '^fsdev' | $AWK '{ uu=$3 ; if ( uu == "none" ) { printf  ( "%-9s%9s%13s\n",$1,$2,$3 ) ; } else { printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",$1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14 ) ; } ; }' &&
+  # ssh spica '/usr/lpp/mmfs/bin/mmlsquota fsdev' | egrep '^fsdev' | head -1 | sed -e 's/ root      //' | $AWK '{ uu=$3 ; if ( uu == "none" ) { printf  ( "%-9s%9s%13s\n",$1,$2,$3 ) ; } else { printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",$1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14 ) ; } ; }' &&
+  ssh spica " egrep $LOGNAME /fs/dev/quota.txt" | egrep 'crb        USR' | $AWK 'BEGIN { cntr=0 ; } { if (  cntr <= 0 ) { a1=$1 ; a2=$1 ; a3=$3 ; a4=$4 ; a5=$5 ; a6=$6 ; a7=$7 ; a8=$8 ; a9=$9 ; a10=$10 ; a11=$11 ; a12=$12 ; a13=$13 ; a14=$14 ; a15=$15 ; b2=a2 ; b4=a4 ; b7=a7 ; b10=a10 ; b13=a13 ; } else { b2=$2 ; b4=$4 ; b7=$7 ; b10=$10 ; b13=$13 ; } ;  cntr=cntr+1 ; } END { if ( cntr > 1 ) { a2=b2 ; a4=b4 ; a7=b7 ; a10=b10 ; a13=b13 ; } else { a4=b4 ; a10=b10 ; a13=b13 ; } ; printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",a1,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15 ) ; } ' &&
+  egrep '^crb ' $CCRNINFO/spica_quota_chk_log | tail -1 | \
+  $AWK '{ sq=$4 ; hq=$5 ; if ( sq -le 10 ) { sq=88080384000 ; } ; if ( hq -le 10 ) { hq=88080384000 ; } ; printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",$1,$2,$3,sq,hq,$6,$7,$8,$9,$10,$11,$12,$13,$14 ) ; }' || 
+  echo 'Sorry, no luck for now!'
+  echo '================================================='
+elif [ "$OS" = 'AIX' ] ; then
+  echo '                             Block Limits                                     |                  File Limits'
+  echo 'Name          type           KB        quota        limit   in_doubt    grace |    files   quota    limit in_doubt    grace  Remarks'
+  # /usr/lpp/mmfs/bin/mmlsquota fsdev | egrep '^fsdev' | $AWK '{ uu=$3 ; if ( uu == "none" ) { printf  ( "%-9s%9s%13s\n",$1,$2,$3 ) ; } else { printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",$1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14 ) ; } ; }' &&
+  # /usr/lpp/mmfs/bin/mmlsquota fsdev | egrep '^fsdev' | head -1 | sed -e 's/ root      //' | $AWK '{ uu=$3 ; if ( uu == "none" ) { printf  ( "%-9s%9s%13s\n",$1,$2,$3 ) ; } else { printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",$1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14 ) ; } ; }' &&
+  case $HOSTIDf in
+   # c1*) /usr/lpp/mmfs/bin/mmlsquota fsdev | egrep '^fsdev' | head -1 | sed -e 's/ root      //' | $AWK '{ uu=$3 ; if ( uu == "none" ) { printf  ( "%-9s%9s%13s\n",$1,$2,$3 ) ; } else { printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",$1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14 ) ; } ; }' &&
+   c1*)  egrep $LOGNAME /fs/dev/quota.txt | egrep 'crb        USR' | $AWK 'BEGIN { cntr=0 ; } { if (  cntr <= 0 ) { a1=$1 ; a2=$1 ; a3=$3 ; a4=$4 ; a5=$5 ; a6=$6 ; a7=$7 ; a8=$8 ; a9=$9 ; a10=$10 ; a11=$11 ; a12=$12 ; a13=$13 ; a14=$14 ; a15=$15 ; b2=a2 ; b4=a4 ; b7=a7 ; b10=a10 ; b13=a13 ; } else { b2=$2 ; b4=$4 ; b7=$7 ; b10=$10 ; b13=$13 ; } ;  cntr=cntr+1 ; } END { if ( cntr > 1 ) { a2=b2 ; a4=b4 ; a7=b7 ; a10=b10 ; a13=b13 ; } else { a4=b4 ; a10=b10 ; a13=b13 ; } ; printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",a1,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15 ) ; } ' &&
+egrep '^crb ' $CCRNINFO/spica_quota_chk_log | tail -1 | $AWK '{ sq=$4 ; hq=$5 ; if ( sq -le 10 ) { sq=88080384000 ; } ; if ( hq -le 10 ) { hq=88080384000 ; } ; printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",$1,$2,$3,sq,hq,$6,$7,$8,$9,$10,$11,$12,$13,$14 ) ; }' ;;
+   # c2*)  egrep $LOGNAME /fs/dev/quota.txt | $AWK 'BEGIN { cntr=0 ; } { if (  cntr <= 0 ) { a1=$1 ; a2=$1 ; a3=$3 ; a4=$4 ; a5=$5 ; a6=$6 ; a7=$7 ; a8=$8 ; a9=$9 ; a10=$10 ; a11=$11 ; a12=$12 ; a13=$13 ; a14=$14 ; a15=$15 ; } else { b2=$2 ; b4=$4 ; b10=$10 ; } ;  cntr=cntr+1 ; } END { if ( cntr > 1 ) { a2=b2 ; a4=b4 ; a10=b10 ; } else { a4=0 ; a10=0 ;} ; printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",a1,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15 ) ; } ' &&
+   # c2*)  egrep $LOGNAME /fs/dev/quota.txt | $AWK 'BEGIN { cntr=0 ; } { if (  cntr <= 0 ) { a1=$1 ; a2=$1 ; a3=$3 ; a4=$4 ; a5=$5 ; a6=$6 ; a7=$7 ; a8=$8 ; a9=$9 ; a10=$10 ; a11=$11 ; a12=$12 ; a13=$13 ; a14=$14 ; a15=$15 ; b2=a2 ; b4=a4 ; b7=a7 ; b10=a10 ; b13=a13 ; } else { b2=$2 ; if ( b4 <= 0 ) { b4=$4 ; } ; if ( b7 <= 0 ) { b7=$7 ; } ; if ( b10 <= 0 ) { b10=$10 ; } ; if ( b13 <= 0 ) { b13=$13 ; } ; } ;  cntr=cntr+1 ; } END { if ( cntr > 1 ) { a2=b2 ; a4=b4 ; a7=b7 ; a10=b10 ; a13=b13 ; } else { if ( a4 <= 0 ) { a4=0 ; } ;  if ( a10 <= 0 ) { a10=0 ; } ; if ( a13 <= 0 ) { a13=0 ; } ; } ; printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",a1,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15 ) ; } ' &&
+   # c2*)  egrep $LOGNAME /fs/dev/quota.txt | $AWK 'BEGIN { cntr=0 ; } { if (  cntr <= 0 ) { a1=$1 ; a2=$1 ; a3=$3 ; a4=$4 ; a5=$5 ; a6=$6 ; a7=$7 ; a8=$8 ; a9=$9 ; a10=$10 ; a11=$11 ; a12=$12 ; a13=$13 ; a14=$14 ; a15=$15 ; b2=a2 ; b4=a4 ; b7=a7 ; b10=a10 ; b13=a13 ; } else { b2=$2 ; b4=$4 ; b7=$7 ; b10=$10 ; b13=$13 ; } ;  cntr=cntr+1 ; } END { if ( cntr > 1 ) { a2=b2 ; a4=b4 ; a7=b7 ; a10=b10 ; a13=b13 ; } else { a4=0 ; a10=0 ; a13=0 ; } ; printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",a1,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15 ) ; } ' &&
+   # c2*)  egrep $LOGNAME /fs/dev/quota.txt | $AWK 'BEGIN { cntr=0 ; } { if (  cntr <= 0 ) { a1=$1 ; a2=$1 ; a3=$3 ; a4=$4 ; a5=$5 ; a6=$6 ; a7=$7 ; a8=$8 ; a9=$9 ; a10=$10 ; a11=$11 ; a12=$12 ; a13=$13 ; a14=$14 ; a15=$15 ; b2=a2 ; b4=a4 ; b7=a7 ; b10=a10 ; b13=a13 ; } else { b2=$2 ; b4=$4 ; b7=$7 ; b10=$10 ; b13=$13 ; } ;  cntr=cntr+1 ; } END { if ( cntr > 1 ) { a2=b2 ; a4=b4 ; a7=b7 ; a10=b10 ; a13=b13 ; } else { a4=b4 ; a10=b10 ; a13=b13 ; } ; printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",a1,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15 ) ; } ' &&
+   c2*)  egrep $LOGNAME /fs/dev/quota.txt | egrep 'crb        USR' | $AWK 'BEGIN { cntr=0 ; } { if (  cntr <= 0 ) { a1=$1 ; a2=$1 ; a3=$3 ; a4=$4 ; a5=$5 ; a6=$6 ; a7=$7 ; a8=$8 ; a9=$9 ; a10=$10 ; a11=$11 ; a12=$12 ; a13=$13 ; a14=$14 ; a15=$15 ; b2=a2 ; b4=a4 ; b7=a7 ; b10=a10 ; b13=a13 ; } else { b2=$2 ; b4=$4 ; b7=$7 ; b10=$10 ; b13=$13 ; } ;  cntr=cntr+1 ; } END { if ( cntr > 1 ) { a2=b2 ; a4=b4 ; a7=b7 ; a10=b10 ; a13=b13 ; } else { a4=b4 ; a10=b10 ; a13=b13 ; } ; printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",a1,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15 ) ; } ' &&
+egrep '^crb ' $CCRNINFO/hadar_quota_chk_log | tail -1 | $AWK '{ sq=$4 ; hq=$5 ; if ( sq -le 10 ) { sq=88080384000 ; } ; if ( hq -le 10 ) { hq=88080384000 ; } ; printf  ( "%-9s%9s%13.0f%13.0f%13.0f%11.0f%9s%2s%9.0f%8.0f%9.0f%9.0f%9s%s\n",$1,$2,$3,sq,hq,$6,$7,$8,$9,$10,$11,$12,$13,$14 ) ; }' ;;
+     *) : ;;
+  esac ||
+  echo 'Sorry, no luck for now!'
+else
+ echo "Attempting 'ownquota' on JOULE :" ; echo " "
+ # ssh erg "ownquota"
+ ssh joule "ownquota"
+fi

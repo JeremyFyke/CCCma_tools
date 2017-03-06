@@ -1,0 +1,1230 @@
+ 
+#    Jan 07/09 - F.Majaess (Revised for af/alef)
+#    May 14/08 - F.Majaess (Revised for sa/saiph, ib/dorval-ib)
+#    Oct 16/06 - F.Majaess (Revised for ma/maia)
+#    Mar 01/06 - F.Majaess (Revised for rg/rigel)
+#    Jun 04/04 - F.Majaess (Revised "cmcarc" mode)
+#    Jun 20/03 - F.Majaess (Revised for az/azur)
+#    Feb 25/02 - F.Majaess (Revised for ya/yata)
+#    Jan 05/00 - F.Majaess (Added kz/kaze)
+#    Jan 21/99 - F.Majaess (Added yo/yonaka)
+#    May 01/98 - F.Majaess (Disable crd/svcrd/repfile switches use)
+#    Aug 13/97 - F.Majaess (Revise for sx/hiru)
+#    Mar 25/96 - F.Majaess (Revise for sx4)
+#    Jan 08/95 - F.Majaess (Enforce aborting on unspecified filename 
+#                           parameter)
+#    Jun 22/95 - F.Majaess (Revise for Orion)
+#    JAN 31/95 - F.Majaess (Add 'cfs' option)
+#    DEC 05/94 - F.Majaess (Added dvmode to set subdirectory permission)
+#    Nov 14/94 - F.Majaess (Revise for sx3r)
+#    MAY 11/94 - F.Majaess (Modified to accomodate Victoria node)
+#    JAN 24/94 - F.Majaess (change "RUNPATH" to "CCRNTMP")
+#    OCT 15/93 - F.Majaess (Modified for long list of files)
+#    OCT 12/93 - F.Majaess (change "DATAPATH" to "RUNPATH")
+#    APR 23/93 - F.Majaess (fix tape duplication)
+#    JAN 19/93 - F.Majaess (revise to stripp off padded data)
+#    NOV 09/92 - F.Majaess (adjust to accomodate tape writing)
+#    OCT 27/92 - F.Majaess
+ 
+#id taprsrv - Used for tape reservation and function definitions.
+ 
+#   AUTHOR  - F.Majaess
+ 
+#hd PURPOSE - "taprsrv" script is used to reserve a tape, and define 
+#hd           functions for tape utilities as well as creating a
+#hd           temporary subdiretory to hold loaded files from tape
+#hd           (if necessary). 
+#hd           NOTE: a valid tape number must be defined in "tape"
+#hd                 environment variable as well as the mode for
+#hd                 reserving the tape 'read/write' in "mode". 
+ 
+#pr  PARAMETERS:
+#pr
+#pr      tape   = tape number (=000000)
+#pr      mode   = mode for tape reservation (=read)
+#pr
+ 
+#ex  EXAMPLE: 
+#ex  
+#ex taprsrv tape=999999 mode=write 
+
+#  diagnostic codes...
+
+#  echo $@  
+set +x
+
+#  * Set variable 'AWK' to the version of "awk" to be used.
+ 
+AWK=${AWK:='awk'}
+
+Usr=`logname |  sed 's/^....//'`
+Diagdir=`pwd` ; export Diagdir
+if samefs "$Diagdir" "$CCRNTMP" ; then  
+ :
+else
+ echo "" ; echo "" ; echo "  taprsrv: Sorry, current working subdirectory of ${Diagdir} is not what is expected! ;  CCRNTMP=${CCRNTMP} " ; echo "" 
+ if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+   echo "TAPRSRV;`logname`,`date`,`hostname`,SEVERE-$$; wrong working subdirectory : Diagdir=$Diagdir, CCRNTMP=$CCRNTMP !" >> $CCRNSRC/info/.cfs_problems_log
+ fi 
+ abort='abort' 
+  exit 1
+fi
+sdfltifs () { IFS=' '   ; export IFS ; } 
+sdiagdir () { cd $Diagdir ; } 
+sdiagifs () { IFS='[,]' ; export IFS ; }
+Tstamp=`date +%Y%j%H%M%S`
+Tstamp="${host}_${nqsprfx}${jobname}${nqsext}_${Tstamp}"
+# Tpid="$$_$Tstamp"
+Tpid="$$"
+## Disable "RL" part and ensure always it's the case
+## by setting "cfs=yes"
+## cfs=${cfs='no'}
+cfs='yes'
+if [ -n "$mscan" ] ; then
+ mscan=`echo $mscan | tr '[A-Z]' '[a-z]'` ;
+ if [ "$mscan" = 'po' ] ; then
+  mscan='pollux'
+ elif [ "$mscan" = 'ca' ] ; then
+  mscan='castor'
+ elif [ "$mscan" = 'mz' ] ; then
+  mscan='mez'
+ fi
+fi
+
+tapexit () {
+##   if test "$cfs" != 'yes'  -o "$mode" = 'convert'
+##    then
+##    (rlvrelease t$Tpid || : ) ;
+##    (rlfree t$Tpid | sed -n -e 's/^/ /p' || : ) ;
+##    fi ;
+  case $1 in 
+   0) break ;;
+   *) abort='abort' ;
+      if test -z "$Taperr_msg"  
+       then 
+        echo "" ; echo "" ; echo "  tapexit: abnormal termination $1 " ; echo ""
+       else 
+        echo "" ; echo "" ; echo "  tapexit: $Taperr_msg " ; echo ""  ;
+        if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+         echo "TAPEXIT;...:`logname`,`date`,`hostname`,......-$$; $Tmppath/$Tmpdir ; $Taperr_msg !" >> $CCRNSRC/info/.cfs_problems_log
+        fi ;
+       fi ;
+ #     set -x ;
+       if test -d "$Tmppath/$Tmpdir/."
+       then
+ #      if test \( "$mscan" != 'vic' -a "$mscan" != 'svvic' \) -a \( "$invoker_deck" = 'othr2fe' -o "$invoker_deck" = 'fe2othr' -o "$invoker_deck" = 'becdata' \)
+        if test "$invoker_deck" = 'fe2othr' -o \( "$mscan" != 'vic' -a "$mscan" != 'svvic' -a \( "$mode" != 'read' -o \( "$mode" = 'read' -a \( "$invoker_deck" = 'othr2fe' -o "$invoker_deck" = 'becdata' \) \) \)  -a "$mode" != 'convert' -a "$mode" != 'copy' \) 
+         then
+          set -x ;
+          cd $Tmppath ;
+          df -k $Tmppath ;
+          ls -alt $Tmppath ;
+          ( \rm -rf $Tmpdir || : ) ;
+         else
+          echo "" ; echo "" ; echo "  tapexit: DO NOT FORGET to delete $Tmppath/$Tmpdir before resubmitting " ; echo "" 
+          set -x ;
+          df -k $Tmppath ;
+          ls -alt $Tmppath ;
+         fi ;
+       else
+         set -x ;
+         df -k $Tmppath ;
+         ls -alt $Tmppath ;
+       fi ;
+       sdiagdir ;
+ #     : ;;
+       (exit $1) ;;
+  esac ;
+     } 
+ 
+#  *  check if switches/parameters specified on script call
+ 
+if test  $# -gt 0  ; then
+  
+#  * put argument list in "prmtrl" ...
+   
+  prmtrl=$@
+  prmtrl=`echo $prmtrl | tr '[A-Z]' '[a-z]'`
+  
+#  * for each argument specified do...
+    
+  for prmtr in $prmtrl
+  do
+    case $prmtr in
+ 
+#   * check for standard shell switches and set them accordingly
+ 
+     --|-|[-+][aefhkntuvx]) set `echo $prmtr ` ;;
+ 
+#   * case where a parameter is to be assigned a value
+ 
+    *=*   ) eval $prmtr ;;
+ 
+#   * anything else case skip...
+ 
+    *  )  tprmtr="$tprmtr $prmtr";;
+ 
+    esac
+  done
+  prmtrl=$tprmtr
+  tprmtr=
+ 
+fi
+prmtrl=${prmtrl=}
+
+#   * Ignore unused parameters... 
+ 
+if test  -n "$prmtrl"  ; then
+  
+  echo "" ; echo "" ; echo "  taprsrv: ignored $prmtrl !" ; echo ""
+
+fi
+ 
+Tmppath=${Tmppath=$CCRNTMP}
+
+# ensure cfs option is not set to on in tapcopy or tapconv job.
+ 
+if test \( "$mode" = 'copy' -o "$mode" = 'convert' \) -a "$cfs" = 'yes'  ; then
+ echo "" ; echo "" ; echo "  taprsrv: Sorry, you can not set cfs switch in tapcopy or tapconv job " ; echo "" 
+ abort='abort' 
+  exit 1
+fi
+ 
+# Disable the use of "crd/svcrd/repfile"...
+ 
+if test "$crd" = 'on' -o "$svcrd" = 'on' -o "$mscan" = 'crd' -o "$mscan" = 'svcrd'  ; then
+ echo "" ; echo "" ; echo "  taprsrv: Sorry, svcrd/crd switches are no longer valid, please modify and resubmit " ; echo "" 
+ abort='abort' 
+  exit 1
+fi
+
+if test "$repfile" = 'on' -o "$rep" = 'rep' ; then
+ echo "" ; echo "" ; echo "  taprsrv: Sorry, repfile=on in not valid anymore, please modify and resubmit " ; echo "" 
+ abort='abort' 
+  exit 1
+fi
+
+if test \( "$besc" = 'on' -o "$mscan" = 'besc' \) -a \( "$OS" != 'AIX' -o "$mode" != 'write' \) ; then
+ echo "" ; echo "" ; echo "  taprsrv: Sorry, besc=on mode is only allowed for tdumper job running on one of the IBM back-end clusters, please modify and resubmit " ; echo "" 
+ abort='abort' 
+  exit 1
+fi
+
+if test \( "$besc" = 'on' -o "$mscan" = 'besc' \) -a \( "$svsave" = 'on' -o "$svsave" = 'yes' \) ; then
+ echo "" ; echo "" ; echo "  taprsrv: Sorry, not allowed to use svsave=on with besc=on targeting the job to run on one of the IBM back-end clusters, please modify and resubmit " ; echo ""
+ Taperr_msg="Sorry, not allowed to use svsave=on with besc=on targeting the job to run on one of the IBM back-end clusters, please modify and resubmit "
+ abort='abort' 
+  exit 1
+fi
+
+# ensure all used parameters without a value are set to the appropriate
+# default value...
+ 
+ 
+if test "$cfs" = 'yes' -o "$mode" = 'convert' ; then
+ if test "$mode" != 'convert' ; then
+  tape=".cfs"
+ else
+  tape=${tape='000000'}
+ fi
+ tapback=".cfs"
+else
+ tape=${tape='000000'}
+ tapback=${tapback='000000'}
+fi
+if [ "$mscan" = 'cidsc03' ] ; then
+  unset mscan
+fi
+if [ "$besc" = 'on' -o "$mscan" = 'besc' ] ; then
+ 
+   HOSTIDf=`hostname | cut -d'.' -f1 | cut -c 1-3`
+   case $HOSTIDf in
+    c1f|c1h|c1r|c1s) bemchn='spica' ;;
+    c2f|c2h|c2r|c2s) bemchn='hadar' ;;
+    c4f) bemchn='maia' ;;
+    c6f) bemchn='saiph' ;;
+    c7f) bemchn='zeta'  ;;
+    c8f) bemchn='algol' ;;
+      *) echo " taprsrv: unsupported platform `hostname` !" && echo "" && abort='abort' && ( exit 2) ;;
+   esac
+   mscan='besc'
+   # Intentionally block jobs.
+   # BloCk='yes'
+   # if [ "$BloCk" = 'yes' ] ; then
+   #  echo "" ; echo "" ; echo "  taprsrv: Sorry, cfs2 is not fully functional. Please retry later on." ; echo ""
+   #  Taperr_msg="Sorry, cfs2 is not fully functional. Please retry later on."
+   #  abort='abort' 
+   #  exit 1
+   # fi
+   # Ensure CFS functionality
+   unset hstnm
+   Ntimes=5
+   hstnm=`ssh cfs2 hostname 2>/dev/null | cut -c 1-4 `
+   hststrgtdirck=`ssh cfs2 ls -1d /home/cfs_ccrd/ccrn`
+   while [ \( "$hstnm" != "cfs2" -o "$hststrgtdirck" != '/home/cfs_ccrd/ccrn' \) -a "$Ntimes" -gt 0 ]
+    do
+     Tmstmp=`date`
+     echo "" ; echo "" ; echo "  archive: archive server is not fully functional ~ $Tmstmp ! " ; echo ""
+     sleep 90
+     Ntimes=`expr $Ntimes - 1`
+     unset hstnm hststrgtdirck
+     hstnm=`ssh cfs2 hostname 2>/dev/null | cut -c 1-4 `
+     hststrgtdirck=`ssh cfs2 ls -1d /home/cfs_ccrd/ccrn`
+    done
+   if [ "$hstnm" != 'cfs2' -o "$hststrgtdirck" != '/home/cfs_ccrd/ccrn' ] ; then
+    echo "" ; echo "" ; echo "  taprsrv: Sorry, cfs2 is not fully functional. Please retry later on." ; echo ""
+    Taperr_msg="Sorry, cfs2 is not fully functional. Please retry later on."
+    abort='abort' 
+    exit 1
+   fi
+else
+  # mscan=${mscan='cidsc03'}
+  # bemchn=`echo "$BERUNPATH" | sed -n -e 's/^\/sx\/crb\/nfc.*$/yata/p' `
+  
+    bemchn=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/dev\/crb\/mad.*$/saiph/p' `
+  # bemchn=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/dev\/crb\/mad.*$/zeta/p' `
+  #bemchn=${bemchn:=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/saiph\/crb\/sad.*$/saiph/p' `}
+  # bemchn=${bemchn:=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/ib_ccrn0\/.*$/dorval-ib/p' `}
+    bemchn=${bemchn:=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/cmd\/.*$/saiph/p' `}
+    bemchn=${bemchn:=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/c8\/.*$/algol/p' `}
+    bemchn=${bemchn:=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/dev\/crb\/had.*$/hadar/p' `}
+    bemchn=${bemchn:=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/dev\/crb\/spd.*$/spica/p' `}
+  
+  bemchn=${bemchn:-'cidsc03'}
+  
+  # . massage_be_destination
+  mscan=${mscan=${bemchn}}
+  mscan=`echo $mscan | tr '[A-Z]' '[a-z]'` ;
+  if [ "$mscan" = 'dib' -o "$mscan" = 'ib' ] ; then
+   mscan='dorval-ib'
+  fi
+  if [ "$mscan" = 'saiph' ] ; then
+   ssh saiph hostname || mscan='zeta'
+   bemchn="$mscan"
+  fi
+  if [ "$mscan" = 'zeta' ] ; then
+   ssh zeta hostname || mscan='saiph'
+   bemchn="$mscan"
+  fi
+  if [ "$mscan" = 'algol' ] ; then
+   ssh algol hostname || echo 'Algol seems unaccessible'
+   bemchn="$mscan"
+  elif [ "$mscan" = 'hadar' ] ; then
+   ssh hadar hostname || echo 'Hadar seems unaccessible'
+   bemchn="$mscan"
+  elif [ "$mscan" = 'spica' ] ; then
+   ssh spica hostname || echo 'Spica seems unaccessible'
+   bemchn="$mscan"
+  fi
+  case $mscan in
+     zeta|saiph|maia|algol|hadar|spica|both|svvic|vic|castor|mez|pollux) : ;;
+     *        ) echo "" && echo "" && echo "  taprsrv: illegal destination $mscan possibly due to invalid BERUNPATH (=$BERUNPATH) setting!" && echo "" && abort='abort' && ( exit 2) ;;
+  esac
+fi
+#
+mode=${mode='read'}
+if [ "$mode" = 'read' ] ; then
+ if [ -n "$arcfile" -a "$arcfile" = 'none' ] ; then
+  noarcmode='yes'
+ fi
+fi
+vmode=${vmode='640'}
+dvmode=${dvmode='750'}
+ 
+rformat='f:32256:32256'
+
+if test "$tape" = "000000" -o "$tape" = "$tapback"  ; then
+ inv_tap='yes'
+else
+ inv_tap='no'
+fi
+if test \( "$cfs" != 'yes' -o "$mode" = 'convert' \) -a "$inv_tap" = 'yes' ; then
+ echo "" && echo "" && echo "  taprsrv: a valid tape number must be specified ? " && echo "" &&
+ abort='abort' &&
+ (exit 1)
+else
+#
+eval "echo '0 taprsrv: PID = $Tpid '" &&
+if test "$cfs" != 'yes' ; then
+volrlse () { (rlvrelease t$Tpid || : ) ; } 
+fi &&
+# 
+Tmppath=$CCRNTMP &&
+CnFs='no' &&
+CeTs='no' &&
+CnFs=`echo $Tmppath | sed -e 's/^\/cnfs\/.*$/yes/'` &&
+CeTs=`echo $Tmppath | sed -e 's/^\/fs\/cetus\/.*$/yes/'` &&
+if test "$CnFs" = 'yes' -a \( "$svsave" = 'on' -o "$svsave" = 'yes' \) ; then
+ if test "$cnfsallow" = 'on' -o "$cnfsallow" = 'yes' ; then
+  :
+ else
+  echo "" && echo "" && echo "  taprsrv: Sorry, not allowed to use svsave=on when cnfs partition is targeted !" && echo "" &&
+  Taperr_msg="Sorry, not allowed to use svsave=on when cnfs partition is targeted !" &&
+  abort='abort' &&
+  (exit 2)
+ fi
+fi &&
+if test "$CeTs" = 'yes' -a \( "$svsave" = 'on' -o "$svsave" = 'yes' \) ; then
+ if test "$cetusallow" = 'on' -o "$cetusallow" = 'yes' ; then
+  :
+ else
+  echo "" && echo "" && echo "  taprsrv: Sorry, not allowed to use svsave=on when cetus partition is targeted !" && echo "" &&
+  Taperr_msg="Sorry, not allowed to use svsave=on when cetus partition is targeted !" &&
+  abort='abort' &&
+  (exit 2)
+ fi
+fi &&
+byFreeSpace=${byFreeSpace='on'} &&
+if [ "$byFreeSpace" = 'on' ] ; then
+ # Force the job to sleep if the treshold exceeded for $CCRNTMP.
+ unset FreeSpace &&
+ FreeSpace=`df -Pm $Tmppath | tail -1 | awk '{ print $4 ; }' ` &&
+ # echo "FreeSpace=$FreeSpace" &&
+ FreeSpace=${FreeSpace=0} &&
+ while test $FreeSpace -lt 20000
+ do
+  echo "" && echo "" && echo "  taprsrv: waiting, free disk space usage is $FreeSpace MB (< 20GB) on $Tmppath ~ `date` " && echo "" &&
+  sleep 180 &&
+  unset FreeSpace &&
+  FreeSpace=`df -Pm $Tmppath | tail -1 | awk '{ print $4 ; }' ` 
+  done 
+else
+ # Force the job to sleep if the treshold exceeded for $CCRNTMP.
+ unset DskSpace &&
+ # DskSpace=`df $Tmppath | grep '%' | tail -1 | awk 'BEGIN {} { print $6 ; } END {} '| sed -e 's/%//g' ` &&
+ DskSpace=`df -P $Tmppath | grep '%' | tail -1 | awk 'BEGIN {} { print $5 ; } END {} '| sed -e 's/%//g' ` &&
+ # echo "DskSpace=$DskSpace" &&
+ DskSpace=${DskSpace=100} &&
+ while test $DskSpace -gt 90  
+ do
+  echo "" && echo "" && echo "  taprsrv: waiting, disk space usage is $DskSpace % on $Tmppath ~ `date` " && echo "" &&
+  sleep 180 &&
+  unset DskSpace &&
+  # DskSpace=`df $Tmppath | grep '%' | tail -1 | awk 'BEGIN {} { print $6 ; } END {} '| sed -e 's/%//g' `
+  DskSpace=`df -P $Tmppath | grep '%' | tail -1 | awk 'BEGIN {} { print $5 ; } END {} '| sed -e 's/%//g' `
+  done 
+fi &&
+#!!!!!
+if [ "$SITE_ID" = 'Dorval' ] ; then
+  dpalist=${dpalist:='on'} &&
+  export dpalist
+fi &&
+if test  "$mode" = "write" -o "$mode" = "copy" -o "$mode" = 'convert'  ; then
+#if test "$mode" = "write" -a "$masterdir" = 'on'  ; then
+# trnsfrchksum='yes'
+#fi &&
+ if test "$mode" = "write" ; then
+  notrnsfrchksum=${notrnsfrchksum:-'no'}
+ fi &&
+ if [ "$notrnsfrchksum" = 'on' ] ; then
+  notrnsfrchksum='yes'
+ elif [ "$notrnsfrchksum" = 'off' ] ; then
+  notrnsfrchksum='no'
+ fi &&
+ export notrnsfrchksum && 
+ 
+ if test "$cfs" != 'yes' -o "$mode" = 'convert' ; then
+ getfile () { 
+  unset vol pdn id save && 
+  eval "$@" &&
+  set +x &&
+  pdn=`echo $pdn | tr '\*' '_'` &&
+  Updn=`echo $pdn | tr '[a-z]' '[A-Z]'` &&
+  echo "" && echo "  getfile: processing $Updn" &&
+  Taperr_msg="problem in reading $Updn data from $vol cartridge" &&
+# Updnp=`rlr vol=$vol vsflist | fgrep $Updn":" | cut -d' ' -f1 | sed -n -e 's/^.*\///' -e '1p' ` &&
+  Updnp=`rlr vol=$vol vsflist | fgrep $Updn":" | cut -d' ' -f1 ` &&
+  set -x &&
+  rlvread fid=$Updnp of=$Updn rformat=f:32256:32256 conv=data on t$Tpid && chmod $vmode $Updn  &&
+  if test -f "$Updn" -a -s "$Updn" ; then 
+   :
+  else
+   tapexit 2 
+  fi &&
+  set +x &&
+  unset Taperr_msg || (exit $?) ;
+     } 
+ else
+ getfile () { 
+  unset vol pdn id save && 
+  eval "$@" &&
+  if [ -n "$pdn" ] ; then
+   Updn=`echo $pdn | tr '[A-Z]' '[a-z]'` &&
+   touch $Updn 
+  else
+   echo "taprsrv,getfile: Error, filename must be passed via pdn parameter " &&
+   abort=abort &&
+   (exit 1) 
+  fi || (exit $?) ;
+     } 
+ fi &&
+ if test "$mscan" = 'vic' -o "$mscan" = 'svvic' ; then
+ #VICTmppath=${RMTRUNPATH:=`rsh $VICSV01 'echo $RUNPATH'`}
+  VICTmppath=${RMTRUNPATH:=`ssh $VICSV01 'echo $RUNPATH' 2>>/dev/null`} &&
+  if [ -z "$VICTmppath" ] ; then
+   echo "taprsrv: Sorry, unable to set VICTmppath!" &&
+   abort='abort' &&
+   (exit 1)
+  fi
+ fi &&
+ BETmppath=$BERUNPATH &&
+ ORTmppath=$ORRUNPATH &&
+ sdfltifs  &&
+ if test  "$mode" = "write"  ; then
+  if test "$invoker_deck" = 'fe2othr' ; then
+   Tmpdir="tmp.t.fe2othr_${Usr}_${Tpid}_${Tstamp}"
+  elif test "$invoker_deck" = 'othr2fe' ; then
+   Tmpdir="tmp.t.othr2fe_${Usr}_${Tpid}_${Tstamp}"
+  elif test "$invoker_deck" = 'becdata' ; then
+   Tmpdir="tmp.t.becdata_${Usr}_${Tpid}_${Tstamp}"
+  else
+   Tmpdir="tmp.w${tape}_${Usr}_${Tpid}_${Tstamp}" &&
+   (\cp `which writape` $Diagdir && chmod u+w $Diagdir/writape || : ) &&
+   (\cp `which archive` $Diagdir && chmod u+w $Diagdir/archive || : ) &&
+   (\cp `which arc_mak` $Diagdir && chmod u+w $Diagdir/arc_mak || : ) &&
+   (\cp `which arc_fnm` $Diagdir && chmod u+w $Diagdir/arc_fnm || : ) &&
+   (\cp `which arc_fmt` $Diagdir && chmod u+w $Diagdir/arc_fmt || : ) &&
+   (\cp `which arc_shrd` $Diagdir && chmod u+w $Diagdir/arc_shrd || : ) &&
+   (\cp `which arc_lst` $Diagdir && chmod u+w $Diagdir/arc_lst || : ) &&
+   (\cp `which taprlse` $Diagdir && chmod u+w $Diagdir/taprlse || : ) &&
+   (\cp `which cmcarc.64` $Diagdir && chmod u+w $Diagdir/cmcarc.64 || : ) &&
+   # ls -al $Diagdir &&
+   PATH=`clnstrng ".:$Diagdir:$PATH" ':'` &&
+   hash -r 
+  fi &&
+## 
+ Cache_sync_file="./.taprsrv_cache_sync_""`date -u '+%Y%j%H%M%S%s'`""_$$" &&
+ export Cache_sync_file &&
+ if [ "$OS" = 'AIX' ] ; then 
+    HOSTIDf=`hostname | cut -d'.' -f1 | cut -c 1-3` &&
+    case $HOSTIDf in
+     c1f|c1h|c1r|c1s) bemchn2='spica' ;;
+     c2f|c2h|c2r|c2s) bemchn2='hadar' ;;
+     c4f) bemchn2='maia' ;;
+     c6f) bemchn2='saiph' ;;
+     c7f) bemchn2='zeta'  ;;
+     c8f) bemchn2='algol' ;;
+       *) echo " taprsrv: unsupported platform `hostname` !" && echo "" && abort='abort' && ( exit 2) ;;
+    esac
+ fi &&
+ obtnfl () {
+  echo "" && echo "  obtnfl : $@" &&
+  set +x &&
+  if test  "$2" != "A" ; then
+   Ufln=`echo $1 | tr '[a-z]' '[A-Z]'` &&
+   lfln=`echo $1 | tr '[A-Z]' '[a-z]'` &&
+   set -x &&
+  #if test "$4" = "saiph" -o "$4" = "maia" -o "$4" = "ftp1" ; then
+  # if test "$4" = "saiph" -o "$4" = "maia" ; then
+   if test "$4" = "zeta" -o "$4" = "saiph" -o "$4" = "algol" -o "$4" = "hadar" -o "$4" = "spica" -o "$4" = "ftp1" ; then
+    if test "$4" = "zeta" -o "$4" = "saiph" -o "$4" = "algol" -o "$4" = "hadar" -o "$4" = "spica" ; then
+     Xpctsz=`fgrep "$2" .tbeflist | $AWK 'BEGIN { } { print \$5 ; } END {} '` &&
+#       (ftp -i -v $4 << wooftp) 
+#        cd $3
+#        binary
+#        get $2 $Ufln 
+#        quit
+#  wooftp
+#    smcp $4:$3/$2 $Ufln
+#    nrcp -b 4M $4:$3/$2 $Ufln &&
+#    if [ "$OS" = 'IRIX64' ] ; then
+#     rcp $4:$3/$2 $Ufln 
+#    else
+#     scp -o NoneSwitch=yes $4:$3/$2 $Ufln
+#    fi &&
+     Cwd=`pwd` &&
+#    CnFs='no' && CnFs=`pwd | sed -e 's/^\/cnfs\/.*$/yes/'` &&
+     CnFs='no' && CnFs=`echo $Cwd | sed -e 's/^\/cnfs\/.*$/yes/'` &&
+     CeTs='no' && CeTs=`echo $Cwd | sed -e 's/^\/fs\/cetus\/.*$/yes/'` &&
+####### ENABLE LATER ON
+     if [ "$CnFs" = 'yes' -a "$OS" != 'AIX' -a "$HOSTIDf" != 'cnf' ] ; then
+      notrnsfrchksum='no'
+     elif [ "$CeTs" = 'yes' -a "$OS" != 'AIX' -a "$HOSTIDf" != 'cet' ] ; then
+      notrnsfrchksum='no'
+     fi &&
+     if [ "$notrnsfrchksum" != 'yes' ] ; then
+      Rmtsumck=`ssh $4 md5sum $3/$2 2>/dev/null ` &&
+      Rmtsum=`echo $Rmtsumck | $AWK '{ print \$1 ; }' ` 
+     fi &&
+     if [ "$CnFs" = 'yes' -a "$HOSTIDf" != 'cnf' -a "$OS" != 'AIX' ] ; then
+      (\rm -f ./.Cnfs_Cptr ./.Cnfs_Cptr_error || : ) && touch .Cnfs_Cptr && echo "------ `logname`,`date`,1st transfer attempt for $Cwd/$Ufln from $4:$3/$2 ------" >> ./.Cnfs_Cptr &&
+      Rmtflst=`ssh $4 \ls -ldL $3/$2 ` &&
+      echo " $4:$3/$2 list: $Rmtflst , md5sum: $Rmtsumck" >> ./.Cnfs_Cptr &&
+     #( ssh datasvr " hostname ; cd $Cwd ; srcp -b 4M $4:$3/$2 $Cwd/$Ufln ; set ExStat=\$? ; ls -ld $Cwd/$Ufln ; exit \$ExStat" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr && echo "SRCP exit=$?" || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error && : ) &&
+     #( ssh datasvr " hostname ; cd $Cwd ; srcp -b 4M $4:$3/$2 $Cwd/$Ufln ; set ExStat=\$? ; ls -ld $Cwd/$Ufln ; exit \$ExStat" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error && : ) &&
+      if [  "$4" = 'hadar' -o "$4" = 'spica' ] ; then
+      #( ssh datasvr " hostname ; ls -ldL $Cwd; cd $Cwd ; srcp -p -b 4M $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+       ( ssh datasvr " hostname ; ls -ldL $Cwd; cd $Cwd ; scp -p -o NoneSwitch=yes $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+      else
+       ( ssh datasvr " hostname ; ls -ldL $Cwd; cd $Cwd ; srcp -p -b 4M $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+      fi &&
+      if [ -s "./.Cnfs_Cptr_error" ] ; then
+       ( ssh datasvr " hostname ; ls -ldL $Cwd; ls -al $Cwd " >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:LIST_MD5SUM_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SCP/SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" >> ./.Cnfs_Cptr_error || : ) 
+      else
+       if [ "$notrnsfrchksum" != 'yes' ] ; then
+        ( ssh datasvr " hostname ; ls -ldL $Cwd; ls -al $Cwd ; md5sum $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || ssh datasvr " hostname ; ls -ldL $Cwd; ls -al $Cwd ; md5sum $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:LIST_MD5SUM_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SCP/SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+       else
+        ( ssh datasvr " hostname ; ls -ldL $Cwd; ls -al $Cwd " >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || ssh datasvr " hostname ; ls -ldL $Cwd; ls -al $Cwd " >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:LIST_MD5SUM_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SCP/SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+       fi
+      fi &&
+      (\rm -f ${Cache_sync_file} || : ) && echo 'Sync' > ${Cache_sync_file} && (\rm -f ${Cache_sync_file} || : ) && sleep 4 &&
+      ( set -x && ls -al $Cwd ) >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr &&
+      cd $Cwd &&
+      if [ -s "./.Cnfs_Cptr_error" ] ; then
+       cat ./.Cnfs_Cptr_error ./.Cnfs_Cptr &&
+       if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+        (cat ./.Cnfs_Cptr_error ./.Cnfs_Cptr) >> $CCRNSRC/info/.cfs_problems_log
+       fi &&
+       (\rm -f ./.Cnfs_Cptr ./.Cnfs_Cptr_error || : ) && touch .Cnfs_Cptr &&
+      #(\rm -f ./.Cnfs_Cptr_error || : ) && echo "------ 2nd transfer attempt for $Cwd/$Ufln from $4:$3/$2 ------" >> ./.Cnfs_Cptr &&
+       echo "------ 2nd transfer attempt for $Cwd/$Ufln from $4:$3/$2 ------" >> ./.Cnfs_Cptr &&
+      #( ssh datasvr " hostname ; cd $Cwd ; \rm -f $Cwd/$Ufln ;  srcp -b 4M $4:$3/$2 $Cwd/$Ufln ; set ExStat=\$? ; ls -ldL $Cwd/$Ufln ; exit \$ExStat" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr && echo "SRCP exit=$?" || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) &&
+      #( ssh datasvr " hostname ; cd $Cwd ; \rm -f $Cwd/$Ufln ;  srcp -b 4M $4:$3/$2 $Cwd/$Ufln ; set ExStat=\$? ; ls -ldL $Cwd/$Ufln ; exit \$ExStat" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error && : ) &&
+       if [  "$4" = 'hadar' -o "$4" = 'spica' ] ; then
+       #( ssh datasvr " hostname ; ls -ldL $Cwd; cd $Cwd ; \rm -f $Cwd/$Ufln ; scp -o NoneSwitch=yes $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : )
+       #( ssh datasvr " hostname ; ls -ldL $Cwd; cd $Cwd ; \rm -f $Cwd/$Ufln ; srcp -p -b 4M $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+        ( ssh datasvr " hostname ; ls -ldL $Cwd; cd $Cwd ; \rm -f $Cwd/$Ufln ; scp -p -o NoneSwitch=yes $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SCP_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+       else
+       #( ssh datasvr " hostname ; ls -ldL $Cwd; cd $Cwd ; \rm -f $Cwd/$Ufln ; srcp -p -b 4M $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+        ( ssh datasvr " hostname ; ls -ldL $Cwd; cd $Cwd ; \rm -f $Cwd/$Ufln ; scp -p -o NoneSwitch=yes $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SCP_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+       fi &&
+       if [ -s "./.Cnfs_Cptr_error" ] ; then
+        ( ssh datasvr " hostname ; ls -ldL $Cwd; ls -al $Cwd " >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:LIST_MD5SUM_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" >> ./.Cnfs_Cptr_error || : ) 
+       else
+        if [ "$notrnsfrchksum" != 'yes' ] ; then
+         ( ssh datasvr " hostname ; ls -ldL $Cwd; ls -al $Cwd ; md5sum $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || ssh datasvr " hostname ; ls -ldL $Cwd; ls -al $Cwd ; md5sum $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:LIST_MD5SUM_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+        else
+         ( ssh datasvr " hostname ; ls -ldL $Cwd; ls -al $Cwd " >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || ssh datasvr " hostname ; ls -ldL $Cwd; ls -al $Cwd " >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:LIST_MD5SUM_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+        fi
+       fi &&
+       if [ -s "./.Cnfs_Cptr_error" ] ; then
+        cat ./.Cnfs_Cptr_error ./.Cnfs_Cptr &&
+        if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+         (cat ./.Cnfs_Cptr_error ./.Cnfs_Cptr) >> $CCRNSRC/info/.cfs_problems_log
+        fi &&
+        \ls -al &&
+        sdiagdir && ( exit 6 )
+       fi &&
+       (\rm -f ${Cache_sync_file} || : ) && echo 'Sync' > ${Cache_sync_file} && (\rm -f ${Cache_sync_file} || : ) && sleep 4 &&
+       cd $Cwd 
+      fi &&
+      if [ ! -s "./$Ufln" ] ; then
+       (set -x && ls -al $Cwd ) >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr &&
+       # (set -x && ssh datasvr "hostname ; ls -ldL $Cwd ; ls -al $Cwd ; md5sum $Cwd/$Ufln" || : ) >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr &&
+       (set -x && ssh datasvr "hostname ; ls -ldL $Cwd ; ls -al $Cwd " || : ) >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr &&
+       echo "OBTNFL;...:`logname`,`date`,`hostname`,......-$$; 1st attempt to access $Cwd/$Ufln file failed:" &&
+       cat ./.Cnfs_Cptr &&
+       if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+        echo "OBTNFL;...:`logname`,`date`,`hostname`,......-$$; 1st attempt to access $Cwd/$Ufln file failed:" >> $CCRNSRC/info/.cfs_problems_log &&
+        cat ./.Cnfs_Cptr >> $CCRNSRC/info/.cfs_problems_log
+       fi &&
+       (\rm -f ${Cache_sync_file} || : ) && echo 'Sync' > ${Cache_sync_file} && (\rm -f ${Cache_sync_file} || : ) && sleep 5 &&
+       cd $Cwd  &&
+       (\ls -ldL ./$Ufln || : ) &&
+       # cd $Cwd &&
+       # ssh datasvr "hostname ; cd $Cwd ; md5sum $Cwd/$Ufln ; rm -f $Cwd/$Ufln ; srcp -b 4M $4:$3/$2 $Cwd/$Ufln" && 
+       # ssh datasvr "hostname ; cd $Cwd ; md5sum $Cwd/$Ufln " && 
+       # (\rm -f ${Cache_sync_file} || : ) && echo 'Sync' > ${Cache_sync_file} && (\rm -f ${Cache_sync_file} || : ) && sleep 5 &&
+       # cd $Cwd &&
+       # if [ ! -s "./$Ufln" ] ; then
+       #  (set -x && ssh datasvr "ls -ldL $Cwd/$Ufln" || : ) &&
+       #  cd $Cwd  &&
+       #  (\ls -ldL ./$Ufln || : ) 
+       #  #(\rm -f ${Cache_sync_file} || : ) && echo 'Sync' > ${Cache_sync_file} && (\rm -f ${Cache_sync_file} || : ) && sleep 5
+       # fi &&
+       :
+      fi 
+     elif [ "$CeTs" = 'yes' -a "$HOSTIDf" != 'cet' -a "$OS" != 'AIX' ] ; then
+      (\rm -f ./.Cnfs_Cptr ./.Cnfs_Cptr_error || : ) && touch .Cnfs_Cptr && echo "------ `logname`,`date`,1st transfer attempt for $Cwd/$Ufln from $4:$3/$2 ------" >> ./.Cnfs_Cptr &&
+      Rmtflst=`ssh $4 \ls -ldL $3/$2 ` &&
+      echo " $4:$3/$2 list: $Rmtflst , md5sum: $Rmtsumck" >> ./.Cnfs_Cptr &&
+     #( ssh cetus " hostname ; cd $Cwd ; srcp -b 4M $4:$3/$2 $Cwd/$Ufln ; set ExStat=\$? ; ls -ld $Cwd/$Ufln ; exit \$ExStat" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr && echo "SRCP exit=$?" || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error && : ) &&
+     #( ssh cetus " hostname ; cd $Cwd ; srcp -b 4M $4:$3/$2 $Cwd/$Ufln ; set ExStat=\$? ; ls -ld $Cwd/$Ufln ; exit \$ExStat" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error && : ) &&
+      if [  "$4" = 'hadar' -o "$4" = 'spica' ] ; then
+      #( ssh cetus " hostname ; ls -ldL $Cwd; cd $Cwd ; srcp -p -b 4M $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+       ( ssh cetus " hostname ; ls -ldL $Cwd; cd $Cwd ; scp -p -o NoneSwitch=yes $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+      else
+       ( ssh cetus " hostname ; ls -ldL $Cwd; cd $Cwd ; srcp -p -b 4M $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+      fi &&
+      if [ -s "./.Cnfs_Cptr_error" ] ; then
+       ( ssh cetus " hostname ; ls -ldL $Cwd; ls -al $Cwd " >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:LIST_MD5SUM_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SCP/SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" >> ./.Cnfs_Cptr_error || : ) 
+      else
+       if [ "$notrnsfrchksum" != 'yes' ] ; then
+        ( ssh cetus " hostname ; ls -ldL $Cwd; ls -al $Cwd ; md5sum $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || ssh cetus " hostname ; ls -ldL $Cwd; ls -al $Cwd ; md5sum $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:LIST_MD5SUM_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SCP/SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+       else
+        ( ssh cetus " hostname ; ls -ldL $Cwd; ls -al $Cwd " >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || ssh cetus " hostname ; ls -ldL $Cwd; ls -al $Cwd " >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:LIST_MD5SUM_exit=$?,`logname`,`date`,`hostname`,......-$$; 1st SCP/SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+       fi
+      fi &&
+      (\rm -f ${Cache_sync_file} || : ) && echo 'Sync' > ${Cache_sync_file} && (\rm -f ${Cache_sync_file} || : ) && sleep 4 &&
+      ( set -x && ls -al $Cwd ) >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr &&
+      cd $Cwd &&
+      if [ -s "./.Cnfs_Cptr_error" ] ; then
+       cat ./.Cnfs_Cptr_error ./.Cnfs_Cptr &&
+       if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+        (cat ./.Cnfs_Cptr_error ./.Cnfs_Cptr) >> $CCRNSRC/info/.cfs_problems_log
+       fi &&
+       (\rm -f ./.Cnfs_Cptr ./.Cnfs_Cptr_error || : ) && touch .Cnfs_Cptr &&
+      #(\rm -f ./.Cnfs_Cptr_error || : ) && echo "------ 2nd transfer attempt for $Cwd/$Ufln from $4:$3/$2 ------" >> ./.Cnfs_Cptr &&
+       echo "------ 2nd transfer attempt for $Cwd/$Ufln from $4:$3/$2 ------" >> ./.Cnfs_Cptr &&
+      #( ssh cetus " hostname ; cd $Cwd ; \rm -f $Cwd/$Ufln ;  srcp -b 4M $4:$3/$2 $Cwd/$Ufln ; set ExStat=\$? ; ls -ldL $Cwd/$Ufln ; exit \$ExStat" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr && echo "SRCP exit=$?" || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) &&
+      #( ssh cetus " hostname ; cd $Cwd ; \rm -f $Cwd/$Ufln ;  srcp -b 4M $4:$3/$2 $Cwd/$Ufln ; set ExStat=\$? ; ls -ldL $Cwd/$Ufln ; exit \$ExStat" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error && : ) &&
+       if [  "$4" = 'hadar' -o "$4" = 'spica' ] ; then
+       #( ssh cetus " hostname ; ls -ldL $Cwd; cd $Cwd ; \rm -f $Cwd/$Ufln ; scp -o NoneSwitch=yes $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : )
+       #( ssh cetus " hostname ; ls -ldL $Cwd; cd $Cwd ; \rm -f $Cwd/$Ufln ; srcp -p -b 4M $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+        ( ssh cetus " hostname ; ls -ldL $Cwd; cd $Cwd ; \rm -f $Cwd/$Ufln ; scp -p -o NoneSwitch=yes $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SCP_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+       else
+       #( ssh cetus " hostname ; ls -ldL $Cwd; cd $Cwd ; \rm -f $Cwd/$Ufln ; srcp -p -b 4M $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SRCP_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SRCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+        ( ssh cetus " hostname ; ls -ldL $Cwd; cd $Cwd ; \rm -f $Cwd/$Ufln ; scp -p -o NoneSwitch=yes $4:$3/$2 $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:SCP_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+       fi &&
+       if [ -s "./.Cnfs_Cptr_error" ] ; then
+        ( ssh cetus " hostname ; ls -ldL $Cwd; ls -al $Cwd " >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:LIST_MD5SUM_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" >> ./.Cnfs_Cptr_error || : ) 
+       else
+        if [ "$notrnsfrchksum" != 'yes' ] ; then
+         ( ssh cetus " hostname ; ls -ldL $Cwd; ls -al $Cwd ; md5sum $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || ssh cetus " hostname ; ls -ldL $Cwd; ls -al $Cwd ; md5sum $Cwd/$Ufln" >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:LIST_MD5SUM_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+        else
+         ( ssh cetus " hostname ; ls -ldL $Cwd; ls -al $Cwd " >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || ssh cetus " hostname ; ls -ldL $Cwd; ls -al $Cwd " >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr || echo "OBTNFL;...:LIST_MD5SUM_exit=$?,`logname`,`date`,`hostname`,SEVERE-$$; 2nd SCP transfer attempt failed for $Cwd/${Ufln} from $4:$3/$2:" > ./.Cnfs_Cptr_error || : ) 
+        fi
+       fi &&
+       if [ -s "./.Cnfs_Cptr_error" ] ; then
+        cat ./.Cnfs_Cptr_error ./.Cnfs_Cptr &&
+        if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+         (cat ./.Cnfs_Cptr_error ./.Cnfs_Cptr) >> $CCRNSRC/info/.cfs_problems_log
+        fi &&
+        \ls -al &&
+        sdiagdir && ( exit 6 )
+       fi &&
+       (\rm -f ${Cache_sync_file} || : ) && echo 'Sync' > ${Cache_sync_file} && (\rm -f ${Cache_sync_file} || : ) && sleep 4 &&
+       cd $Cwd 
+      fi &&
+      if [ ! -s "./$Ufln" ] ; then
+       (set -x && ls -al $Cwd ) >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr &&
+       # (set -x && ssh cetus "hostname ; ls -ldL $Cwd ; ls -al $Cwd ; md5sum $Cwd/$Ufln" || : ) >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr &&
+       (set -x && ssh cetus "hostname ; ls -ldL $Cwd ; ls -al $Cwd " || : ) >> ./.Cnfs_Cptr 2>> ./.Cnfs_Cptr &&
+       echo "OBTNFL;...:`logname`,`date`,`hostname`,......-$$; 1st attempt to access $Cwd/$Ufln file failed:" &&
+       cat ./.Cnfs_Cptr &&
+       if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+        echo "OBTNFL;...:`logname`,`date`,`hostname`,......-$$; 1st attempt to access $Cwd/$Ufln file failed:" >> $CCRNSRC/info/.cfs_problems_log &&
+        cat ./.Cnfs_Cptr >> $CCRNSRC/info/.cfs_problems_log
+       fi &&
+       (\rm -f ${Cache_sync_file} || : ) && echo 'Sync' > ${Cache_sync_file} && (\rm -f ${Cache_sync_file} || : ) && sleep 5 &&
+       cd $Cwd  &&
+       (\ls -ldL ./$Ufln || : ) &&
+       # cd $Cwd &&
+       # ssh cetus "hostname ; cd $Cwd ; md5sum $Cwd/$Ufln ; rm -f $Cwd/$Ufln ; srcp -b 4M $4:$3/$2 $Cwd/$Ufln" && 
+       # ssh cetus "hostname ; cd $Cwd ; md5sum $Cwd/$Ufln " && 
+       # (\rm -f ${Cache_sync_file} || : ) && echo 'Sync' > ${Cache_sync_file} && (\rm -f ${Cache_sync_file} || : ) && sleep 5 &&
+       # cd $Cwd &&
+       # if [ ! -s "./$Ufln" ] ; then
+       #  (set -x && ssh cetus "ls -ldL $Cwd/$Ufln" || : ) &&
+       #  cd $Cwd  &&
+       #  (\ls -ldL ./$Ufln || : ) 
+       #  #(\rm -f ${Cache_sync_file} || : ) && echo 'Sync' > ${Cache_sync_file} && (\rm -f ${Cache_sync_file} || : ) && sleep 5
+       # fi &&
+       :
+      fi 
+     elif [  "$4" = 'hadar' -o "$4" = 'spica' ] ; then
+      scp -p -o NoneSwitch=yes $4:$3/$2 $Ufln
+     #( srcp -p -b 4M $4:$3/$2 $Ufln || scp -p -o NoneSwitch=yes $4:$3/$2 $Ufln )
+     elif [ "$HOSTIDf" = 'cnf' ] ; then
+      scp -p -o NoneSwitch=yes $4:$3/$2 $Ufln 
+     #( srcp -p -b 4M $4:$3/$2 $Ufln || scp -p -o NoneSwitch=yes $4:$3/$2 $Ufln )
+     elif [ "$OS" = 'AIX' ] ; then
+      scp -p -o NoneSwitch=yes $4:$3/$2 $Ufln
+     #/users/tor/acrn/src/openssh-5.9p1_power7/installed/bin/scp  -o noneswitch=yes -o HPNBufferSize=4096 -o TCPRcvBufPoll=yes -p $4:$3/$2 $Ufln
+     #( srcp -p -b 4M $4:$3/$2 $Ufln || /users/tor/acrn/src/openssh-5.9p1_power7/installed/bin/scp  -o noneswitch=yes -o HPNBufferSize=4096 -o TCPRcvBufPoll=yes -p $4:$3/$2 $Ufln )
+     else
+      scp -p -o NoneSwitch=yes $4:$3/$2 $Ufln
+     #( srcp -p -b 4M $4:$3/$2 $Ufln || scp -p -o NoneSwitch=yes $4:$3/$2 $Ufln )
+     fi &&
+    #(\rm -f ${Cache_sync_file} || : ) && echo 'Sync' > ${Cache_sync_file} && (\rm -f ${Cache_sync_file} || : )  &&
+     chmod ug+r $Ufln && chmod u+w $Ufln &&
+    #if [ "$trnsfrchksum" = 'yes' -o "$trnsfrchksum" = 'on' -o "$masterdir" = 'on' ] ; then
+     if [ "$notrnsfrchksum" != 'yes' ] ; then
+      Lclsum=`md5sum $Ufln | $AWK '{ print \$1; } '`  &&
+     #Rmtsumck=${Rmtsumck=`ssh $4 md5sum $3/$2 2>/dev/null`} &&
+     #Rmtsum=${Rmtsum=`echo $Rmtsumck | $AWK '{ print \$1 ; }' `} &&
+      Rmtsumckcnfs='' && Rmtsumcnfs='' &&
+      if [ "$Lclsum" != "$Rmtsum" -a "$CnFs" = 'yes' -a "$HOSTIDf" != 'cnf' -a "$OS" != 'AIX' ] ; then
+       echo "" && \ls -ldL $Cwd/$Ufln && echo "" &&
+       Rmtsumckcnfs=`ssh datasvr md5sum $Cwd/$Ufln 2>/dev/null ` &&
+       Rmtsumcnfs=`echo $Rmtsumckcnfs | $AWK '{ print \$1 ; }' ` &&
+       echo "" ; echo "OBTNFL;...:`logname`,`date`,`hostname`,......-$$; 1st failed checksum transfer check of $Cwd/$Ufln from $4:$3/$2 ; Lclsum=${Lclsum},Rmtsum=${Rmtsum},Rmtsumcnfs=${Rmtsumcnfs}! Will retry ..."  &&
+       if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+        echo "" ; echo "OBTNFL;...:`logname`,`date`,`hostname`,......-$$; 1st failed checksum transfer check of $Cwd/$Ufln from $4:$3/$2 ; Lclsum=${Lclsum},Rmtsum=${Rmtsum},Rmtsumcnfs=${Rmtsumcnfs}! Will retry ..." >> $CCRNSRC/info/.cfs_problems_log
+       fi && 
+       sleep 5 &&
+       Lclsum=`md5sum $Ufln | $AWK '{ print \$1; } '`
+      elif [ "$Lclsum" != "$Rmtsum" -a "$CeTs" = 'yes' -a "$HOSTIDf" != 'cet' -a "$OS" != 'AIX' ] ; then
+       echo "" && \ls -ldL $Cwd/$Ufln && echo "" &&
+       Rmtsumckcnfs=`ssh cetus md5sum $Cwd/$Ufln 2>/dev/null ` &&
+       Rmtsumcnfs=`echo $Rmtsumckcnfs | $AWK '{ print \$1 ; }' ` &&
+       echo "" ; echo "OBTNFL;...:`logname`,`date`,`hostname`,......-$$; 1st failed checksum transfer check of $Cwd/$Ufln from $4:$3/$2 ; Lclsum=${Lclsum},Rmtsum=${Rmtsum},Rmtsumcnfs=${Rmtsumcnfs}! Will retry ..."  &&
+       if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+        echo "" ; echo "OBTNFL;...:`logname`,`date`,`hostname`,......-$$; 1st failed checksum transfer check of $Cwd/$Ufln from $4:$3/$2 ; Lclsum=${Lclsum},Rmtsum=${Rmtsum},Rmtsumcnfs=${Rmtsumcnfs}! Will retry ..." >> $CCRNSRC/info/.cfs_problems_log
+       fi && 
+       sleep 5 &&
+       Lclsum=`md5sum $Ufln | $AWK '{ print \$1; } '`
+      fi &&
+      if [ "$Lclsum" != "$Rmtsum" ] ; then
+         if [ "$CnFs" = 'yes' -a "$HOSTIDf" != 'cnf' -a "$OS" != 'AIX' ] ; then
+          Rmtsumckcnfs=${Rmtsumckcnfs=`ssh datasvr md5sum $Cwd/$Ufln 2>/dev/null `} &&
+          Rmtsumcnfs=${Rmtsumcnfs=`echo $Rmtsumckcnfs | $AWK '{ print \$1 ; }' ` }
+         elif [ "$CeTs" = 'yes' -a "$HOSTIDf" != 'cet' -a "$OS" != 'AIX' ] ; then
+          Rmtsumckcnfs=${Rmtsumckcnfs=`ssh cetus md5sum $Cwd/$Ufln 2>/dev/null `} &&
+          Rmtsumcnfs=${Rmtsumcnfs=`echo $Rmtsumckcnfs | $AWK '{ print \$1 ; }' ` }
+         else
+          Rmtsumcnfs='N/A'
+         fi &&
+         echo "" ; echo "OBTNFL;...:`logname`,`date`,`hostname`,SEVERE-$$; failed checksum transfer check of $Cwd/$Ufln from $4:$3/$2 ; Lclsum=${Lclsum},Rmtsum=${Rmtsum},Rmtsumcnfs=${Rmtsumcnfs} !"  &&
+         if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+          echo "" ; echo "OBTNFL;...:`logname`,`date`,`hostname`,SEVERE-$$; failed checksum transfer check of $Cwd/$Ufln from $4:$3/$2 ; Lclsum=${Lclsum},Rmtsum=${Rmtsum},Rmtsumcnfs=${Rmtsumcnfs} !" >> $CCRNSRC/info/.cfs_problems_log
+         fi &&
+         \ls -al &&
+         sdiagdir && ( exit 6 )
+      else
+       touch ./.transfer_md5sum  && echo "$Rmtsum $lfln" >> ./.transfer_md5sum
+    # fi 
+     fi 
+     fi &&
+     if test "$data_transfer" = 'yes' -a "$delet_files" = 'yes' ; then
+      Fln=`echo $2 | $AWK -F '.' 'BEGIN { } { print \$1 ; } END {} '` &&
+      Edn=`echo $2 | $AWK -F '.' 'BEGIN { } { print \$2 ; } END {} ' | sed -e 's/^0*//'` &&
+      touch .obtnfl_be_list &&
+      if test -n "$DestNtn" ; then
+       unset DestNtn
+      fi &&
+      if test -s ".obtnfl_be_list"  ; then
+       DestNtn=`cat .obtnfl_be_list | egrep '^ mdest=' | head -1` 
+      fi &&
+      if test \( ! -s ".obtnfl_be_list" \) -o \( -s ".obtnfl_be_list" -a "$DestNtn" = " mdest=$4" \) ; then
+       echo " mdest=$4" >> .obtnfl_be_list &&
+       echo " access delet_file $Fln ed=$Edn nocp na" >> .obtnfl_be_list &&
+       echo ' delete delet_file na' >> .obtnfl_be_list &&
+       echo ' release delet_file' >> .obtnfl_be_list
+      else
+       echo " delet $Fln ed=$Edn mdest=$4 " >> .obtnfl_be_list
+      fi
+     fi
+    else
+##       Xpctsz=`fgrep "$2" .tvicflist | $AWK 'BEGIN { } { print \$5 ; } END {} '` &&
+##       if [ "$OS" = 'Linux' ] ; then
+## ##       (ftp -i -v ftp1.cccma.ec.gc.ca << wooftp) 
+## ##        cd $3
+## ##        binary
+## ##        get $2 $Ufln 
+## ##        quit
+## ## wooftp
+##        CwdLnx=`pwd` &&
+##        ssh $CMCFEDEST "cd $CwdLnx ; scp -p -o NoneSwitch=yes ftp1.cccma.ec.gc.ca:$3/$2 $Ufln" 
+##       else
+##       (ftp -i -v ftp1.cccma.ec.gc.ca << wooftp) 
+##        cd $3
+##        binary
+##        get $2 $Ufln 
+##        quit
+## wooftp
+##       fi
+     if [ "$SITE_ID" = 'Dorval' -a "$OS" = 'AIX' ] ; then
+      CmdLine="ssh ftp1.cccma.ec.gc.ca '""cd $3; ls -ldL $2""'" &&
+      Xpctsz=`ssh $bemchn2 "$CmdLine" | tail -1 | $AWK 'BEGIN { } { print \$5 ; } END {} '` &&
+      CwdLnx=`pwd` &&
+      ssh $bemchn2 "cd $CwdLnx ; scp -p ftp1.cccma.ec.gc.ca:$3/$2 $Ufln"
+     else
+      CmdLine="ssh ftp1.cccma.ec.gc.ca '""cd $3; ls -ldL $2""'" &&
+      Xpctsz=`ssh $CMCFEDEST "$CmdLine" | tail -1 | $AWK 'BEGIN { } { print \$5 ; } END {} '` &&
+      CwdLnx=`pwd` &&
+      ssh $CMCFEDEST "cd $CwdLnx ; scp -p -o NoneSwitch=yes ftp1.cccma.ec.gc.ca:$3/$2 $Ufln"
+     fi
+    fi &&
+    Actlsz=`\ls -al $Ufln | $AWK 'BEGIN { } { print \$5 ; } END {} '` &&
+    if test "$Xpctsz" != "$Actlsz" ; then
+     echo "" && echo "  obtnfl : Incomplete dataset transfer "  &&
+     sdiagdir && ( exit 6 )
+    fi &&
+    if [ "$CnFs" != 'yes' -o \( "$CnFs" = 'yes' -a \( "$cnfsallow" = 'on' -o "$cnfsallow" = 'yes' -o "$HOSTIDf" = 'cnf' \) \) ] ; then
+     touch .obtnfl_save_into_fe_list &&
+     echo "$Ufln" >> .obtnfl_save_into_fe_list
+    elif [ "$CeTs" != 'yes' -o \( "$CeTs" = 'yes' -a \( "$cetusallow" = 'on' -o "$cetusallow" = 'yes' -o "$HOSTIDf" = 'cet' \) \) ] ; then
+     touch .obtnfl_save_into_fe_list &&
+     echo "$Ufln" >> .obtnfl_save_into_fe_list
+    fi
+   else
+    access $Ufln $lfln nocp 
+   fi &&
+   if test ! -s $Ufln  ; then
+    echo "" && echo "  obtnfl : empty or non existing file or ftp timeout"  &&
+    sdiagdir && ( exit 7 )
+   fi &&
+   set +x 
+  else
+   echo "" && echo "  obtnfl : non existing file "  &&
+    sdiagdir && ( exit 1 ) 
+# fi || ( exit 9 );
+  fi || ( exit $?) ;
+  } &&
+ xtrctx () { 
+  set +x &&
+  eval "unset $3" &&
+  eval "$3=`(echo 'A' ; grep \"$1.[0-9][0-9][0-9]\" $2 ) | tail -1 `" || (exit $?) ;
+  } &&
+ slctx () {
+  set +x &&
+  if test "$2" = "$1" -a "$5" = "$1" ; then
+    eval "rfln=null" &&
+    eval "rdir=null" &&
+    eval "rmachine=null"
+  else
+   winner=`(echo $2 ; echo $5 ) | sort | tail -1` &&  
+   if test "$2" = "$winner" -a "$2" != "$1" ; then
+    eval "rfln=$2" &&
+    eval "rdir=$3" &&
+    eval "rmachine=$4"
+   else
+    eval "rfln=$5" &&
+    eval "rdir=$6" &&
+    eval "rmachine=$7"
+   fi
+  fi || ( exit $?) ;
+  } &&
+#
+ getfeflist () {
+     (\rm $3/.feflist || : ) &&
+  (cd $2; \ls -ldL $1.[0-9][0-9][0-9] ) | ($AWK '{ print $9 ; } ') > $3/.feflist || (exit $?) ;
+  } &&
+#
+ getbeflist () {
+  (\rm $3/.tbeflist || : ) &&
+  (\rm $3/.beflist || : ) &&
+##   (ftp -i $4 << wooftp ) &&
+##    cd $2
+##    cd $2
+##    dir $1.[0-9][0-9][0-9] $3/.tbeflist
+##    cd $2
+##    quit
+## wooftp
+  ssh $4 "cd $2 ; ls -ldL $1.[0-9][0-9][0-9]" > $3/.tbeflist &&
+  if test ! -s $3/.tbeflist ; then
+  (\rm $3/.tbeflist || : ) &&
+  sleep 2 &&
+##   (ftp -i $4 << wooftp ) &&
+##    cd $2
+##    cd $2
+##    dir $1.[0-9][0-9][0-9] $3/.tbeflist
+##    cd $2
+##    quit
+## wooftp
+  ssh $4 "cd $2 ; ls -ldL $1.[0-9][0-9][0-9]" > $3/.tbeflist &&
+  sleep 2 
+  fi &&
+  if test -s "$3/.tbeflist" ; then
+  cat $3/.tbeflist | ($AWK '{ print $9 ; } ') > $3/.beflist 
+  fi || (exit $?) ;
+  } &&
+#
+##  if [ "$OS" = 'Linux' ] ; then
+##  getvicflist () {
+##   (\rm $3/.tvicflist || : ) &&
+## ##   (ftp -i ftp1.cccma.ec.gc.ca << wooftp ) &&
+## ##    cd $2
+## ##    dir $1.[0-9][0-9][0-9] $3/.tvicflist
+## ##    quit
+## ## wooftp
+##   ssh $CMCFEDEST 'ssh ftp1.cccma.ec.gc.ca "cd $2 ; ls -ldL $1.[0-9][0-9][0-9]"' > $3/.tvicflist &&
+##   cat $3/.tvicflist | ($AWK '{ print $9 ; } ') > $3/.vicflist || (exit $?) ;
+##   }
+##  else
+##  getvicflist () {
+##   (\rm $3/.tvicflist || : ) &&
+##   (ftp -i ftp1.cccma.ec.gc.ca << wooftp ) &&
+##    cd $2
+##    dir $1.[0-9][0-9][0-9] $3/.tvicflist
+##    quit
+## wooftp
+##   cat $3/.tvicflist | ($AWK '{ print $9 ; } ') > $3/.vicflist || (exit $?) ;
+##   } 
+##  fi &&
+#
+ getvicflist () {
+  (\rm -f $3/.tvicflist $3/.vicflist || : ) &&
+  if [ "$SITE_ID" = 'Dorval' -a "$OS" = 'AIX' ] ; then
+   CmdLine="ssh ftp1.cccma.ec.gc.ca '""cd $2 ; \ls -ldL $1"'.[0-9][0-9][0-9]'"'" &&
+   ssh $bemchn2 "$CmdLine" > $3/.tvicflist 
+  else
+   CmdLine="ssh ftp1.cccma.ec.gc.ca '""cd $2 ; \ls -ldL $1"'.[0-9][0-9][0-9]'"'" &&
+   ssh $CMCFEDEST "$CmdLine" > $3/.tvicflist 
+  fi &&
+  cat $3/.tvicflist | ($AWK '{ print $9 ; } ') > $3/.vicflist || (exit $?) ;
+  } &&
+  putfile () {
+   Ists=9 &&
+   if test "$abort" != 'abort' ; then
+   set +x &&
+   unset vol pdn id &&
+   eval "$@" &&
+   if [ -z "$pdn" ] ; then
+    echo "taprsrv,putfile: Error, missing or invalid filename for pdn parameter " &&
+    abort=abort &&
+    (exit 1) 
+   fi &&
+   pdn=`echo $pdn | tr '\*' '_'` &&
+   Updn=`echo $pdn | tr '[a-z]' '[A-Z]'` &&
+   lpdn=`echo $pdn | tr '[A-Z]' '[a-z]'` &&
+   echo "" && echo "  putfile: processing $Updn" &&
+   Taperr_msg=" ===> Problem in accessing/transferring $lpdn data from disk!" &&
+   set -x &&
+   HOSTIDf=`hostname | cut -d'.' -f1 | cut -c 1-3` &&
+   if [ "$OS" = 'Linux' ] ; then if [ "$HOSTIDf" = 'ib3' ] ; then FeTrgt='pollux' ; elif [ "$HOSTIDf" = 'ib4' ] ; then FeTrgt='castor' ; elif [ "$HOSTIDf" = 'ib8' ] ; then FeTrgt='mez' ; else FeTrgt='alef' ; fi ; fi &&
+   case $mscan in
+    pollux|castor|mez|besc ) access $Updn $lpdn nocp || ( exit 1) ;;
+    both    ) getbeflist $pdn $BETmppath $Tmppath/$Tmpdir $bemchn && 
+              getfeflist $pdn $DATAPATH $Tmppath/$Tmpdir && 
+              xtrctx $pdn .feflist fepdn &&
+              xtrctx $pdn .beflist bepdn &&
+              slctx A $fepdn $DATAPATH $FeTrgt $bepdn $BETmppath $bemchn &&
+              obtnfl $Updn $rfln $rdir $rmachine || (exit 2) ;;
+    svvic   ) getvicflist $pdn $VICTmppath $Tmppath/$Tmpdir && 
+              getfeflist  $pdn $DATAPATH   $Tmppath/$Tmpdir && 
+              xtrctx $pdn .feflist fepdn &&
+              xtrctx $pdn .vicflist vicpdn &&
+              slctx A $fepdn $DATAPATH $FeTrgt $vicpdn $VICTmppath ftp1 &&
+              obtnfl $Updn $rfln $rdir $rmachine || (exit 3) ;;
+    vic     ) getvicflist $pdn $VICTmppath $Tmppath/$Tmpdir && 
+              xtrctx $pdn .vicflist vicpdn &&
+              obtnfl $Updn $vicpdn $VICTmppath ftp1  || (exit 4) ;;
+    *       ) getbeflist $pdn $BETmppath $Tmppath/$Tmpdir $bemchn && 
+              xtrctx $pdn .beflist bepdn &&
+              obtnfl $Updn $bepdn $BETmppath $bemchn || (exit 5) ;;
+   esac &&
+   unset Taperr_msg  && Ists=0 || abort='abort' && (exit $Ists)
+   fi  || ( exit $?) ;
+   } &&
+#
+ if test "$cfs" != 'yes' -a "$mode" != 'convert' -a "$tape" != '.cfs' ; then
+ Taperr_msg="tape busy or incorrect access permission on $tape cartridge" &&
+ vmodtap vmode=755 tape=$tape &&
+ unset Taperr_msg &&
+#echo "" && echo "  taprsrv: $tape cartridge access will be in read/write mode"  &&
+#
+ if test  "$tapback" != "000000" -a "$tapback" != '.cfs' -a "$mode" != 'convert'   ; then
+  Taperr_msg="tape busy or incorrect access permission on $tapback cartridge" &&
+  vmodtap vmode=755 tape=$tapback &&
+  unset Taperr_msg
+# echo "" && echo "  taprsrv: $tapback backup cartridge access will be in read/write mode" 
+ fi 
+ fi &&
+#
+#if [ "$CnFs" = 'yes' -o "$CeTs" = 'yes' ] ; then
+  mkdir -m 755 $Tmppath/$Tmpdir &&
+#else
+# mkdir $Tmppath/$Tmpdir &&
+# chmod $dvmode $Tmppath/$Tmpdir 
+#fi &&
+ echo "" && echo "" && echo "  taprsrv: $Tmppath/$Tmpdir temporay subdirectory created" && echo "" &&
+#
+# if test ! -f $Tmppath/$Tmpdir/.beflist -a "$mscan" != "pollux" ; then
+# SX3.
+ if test ! -f $Tmppath/$Tmpdir/.beflist -a "$mscan" != "besc" -a "$mscan" != "pollux" -a "$mscan" != 'castor' -a "$mscan" != 'mez' -a "$mscan" != "vic" -a "$mscan" != "svvic" ; then
+##   ftp -i $bemchn << wooftp 
+##    cd $BETmppath
+##    dir \*.[0-9][0-9][0-9] $Tmppath/$Tmpdir/.tbeflist
+##    quit
+## wooftp
+ #ssh $bemchn "cd $BETmppath ; ls -ld \*.[0-9][0-9][0-9]" > $Tmppath/$Tmpdir/.tbeflist
+ #cat $Tmppath/$Tmpdir/.tbeflist | ( $AWK '{ print $9}' ) > $Tmppath/$Tmpdir/.beflist
+ #(\rm -f $Tmppath/$Tmpdir/.tbeflist || : )
+  ssh $bemchn "cd $BETmppath ; ls -1" | sed -n -e '/^.*\.[0-9][0-9][0-9] *$/p' > $Tmppath/$Tmpdir/.beflist
+ fi &&
+# Victoria.
+#if test ! -f $Tmppath/$Tmpdir/.vicflist -a "$mscan" != "besc" -a "$mscan" != "pollux" -a "$mscan" != "both" -a "$mscan" != "dorval-ib"  -a "$mscan" != "saiph" -a "$mscan" != "maia" ; then
+#if test ! -f $Tmppath/$Tmpdir/.vicflist -a "$mscan" != "besc" -a "$mscan" != "pollux" -a "$mscan" != "both" -a "$mscan" != "dorval-ib" -a "$mscan" != "maia" ; then
+ if test ! -f $Tmppath/$Tmpdir/.vicflist -a \( "$mscan" = "vic" -o "$mscan" = "svvic" \) ; then
+##   if [ "$OS" = 'Linux' ] ; then
+## ##   ftp -i ftp1.cccma.ec.gc.ca << wooftp
+## ##    cd $VICTmppath
+## ##    dir \*.[0-9][0-9][0-9] $Tmppath/$Tmpdir/.tvicflist
+## ##    quit
+## ## wooftp
+##   ssh $CMCFEDEST 'ssh ftp1.cccma.ec.gc.ca "cd $VICTmppath; ls -ld \*.[0-9][0-9][0-9]"' > $Tmppath/$Tmpdir/.tvicflist
+##   else
+##   ftp -i ftp1.cccma.ec.gc.ca << wooftp 
+##    cd $VICTmppath
+##    dir \*.[0-9][0-9][0-9] $Tmppath/$Tmpdir/.tvicflist
+##    quit
+## wooftp
+##   fi
+##   cat $Tmppath/$Tmpdir/.tvicflist | ( $AWK '{ print $9}' ) > $Tmppath/$Tmpdir/.vicflist
+##   (\rm $Tmppath/$Tmpdir/.tvicflist || : )
+  (\rm -f $Tmppath/$Tmpdir/.vicflist || : ) &&
+  CmdLine="ssh ftp1.cccma.ec.gc.ca '""cd $VICTmppath;"' \ls -1 *.[0-9][0-9][0-9]'"'" &&
+  ssh $CMCFEDEST "$CmdLine" > $Tmppath/$Tmpdir/.vicflist 
+ fi &&
+#  ls \*.[0-9][0-9][0-9] $Tmppath/$Tmpdir/.beflist
+#
+# if test ! -f $Tmppath/$Tmpdir/.feflist -a "$mscan" != "saiph" -a "$mscan" != "maia" -a "$mscan" != "vic" ; then
+  if test ! -f $Tmppath/$Tmpdir/.feflist -a "$mscan" != "zeta" -a "$mscan" != "saiph" -a "$mscan" != "algol" -a "$mscan" != "hadar" -a "$mscan" != "spica" -a "$mscan" != "vic" ; then
+   set +x &&
+   set +v &&
+   cd $Tmppath &&
+#  (ls *.[0-9][0-9][0-9] > $Tmppath/$Tmpdir/.feflist )  &&
+   (pwd > $Tmppath/$Tmpdir/.feflist )  &&
+   set -x &&
+   sdiagdir
+  fi 
+ else
+# 
+  if test "$cfs" != 'yes' -a "$mode" != 'convert' ; then
+    Tmpdir="tmp.c${tape}_${Usr}_${Tpid}_${Tstamp}" &&
+    Taperr_msg="tape busy or incorrect access permission on $tapback cartridge" &&
+    vmodtap vmode=755 tape=$tapback &&
+    unset Taperr_msg 
+  else
+    Tmpdir="tmp.v${tape}_${Usr}_${Tpid}_${Tstamp}"
+  fi &&
+# echo "" && echo "  taprsrv: $tapback cartridge access will be in read/write mode"  &&
+#
+ #if [ "$CnFs" = 'yes' -o "$CeTs" = 'yes' ] ; then
+   mkdir -m 755 $Tmppath/$Tmpdir &&
+ #else
+ # mkdir $Tmppath/$Tmpdir &&
+ # chmod $dvmode $Tmppath/$Tmpdir 
+ #fi &&
+  echo "" && echo "" && echo "  taprsrv: $Tmppath/$Tmpdir temporay subdirectory created" && echo "" 
+#
+ fi &&
+ 
+  if test "$cfs" != 'yes' -a "$newtape" != "yes" ; then
+#
+# * Reserve a tape drive...
+    Taperr_msg="problem in accessing $tape cartridge" &&
+#   tprsrv tidle='idle=yes' Tpid=$Tpid  &&
+    rsrvtap tidle='idle=yes' Tpid=$Tpid  &&
+    unset Taperr_msg &&
+    unset tmode &&
+    Taperr_msg="problem in accessing $tape cartridge " && 
+    loadtap tape=$tape tmode=$tmode Tpid=$Tpid &&
+    unset Taperr_msg &&
+    sdfltifs &&
+    echo "" && echo "" && echo "  taprsrv : attempt loading the files from $tape cartridge..." && echo "" &&
+    Taperr_msg="problem in loading data from $tape cartridge " &&
+    unset Taperr_msg &&
+    Tnlst=`rlr vol=$tape vsflist | grep ':G' | cut -d':' -f1| sed -n -e 's/^.*\///' -e 's/^/ /' -e '1,\$p' | tr '\\012' '\\040'` &&
+#   Tnlst=`rlr vol=$tape vsflist | grep ':G' | cut -d':' -f1| sed -n -e 's/^/ /' -e '1,\$p' | tr '\\012' '\\040'` &&
+    cd $Tmppath/$Tmpdir &&
+    for prmtr in $Tnlst
+     do
+      Taperr_msg="problem in accessing $prmtr file from $tape cartridge" &&
+      eval "getfile vol=$tape pdn=$prmtr" &&
+      echo "" && echo "  taprsrv: loaded $prmtr file from $tape cartridge"  &&
+      unset Taperr_msg 
+    done &&
+    volrlse   &&
+    echo "" && echo "" && echo "  taprsrv : $Tmppath/$Tmpdir temporary subdirectory contents..." && echo "" &&
+    ls -al $Tmppath/$Tmpdir | sed -n -e 's/^/ /p'  &&
+    echo " "
+#    
+  fi &&
+  cd $Tmppath/$Tmpdir &&
+  if test  "$mode" != 'convert' ; then
+   tmode='write=yes'  
+  else
+   tapexit 0
+  fi &&
+   set -x || 
+  tapexit 1
+ 
+else
+  Tmpdir="tmp.r${tape}_${Usr}_${Tpid}_${Tstamp}" &&
+  (\cp `which retriev` $Diagdir && chmod u+w $Diagdir/retriev || : ) &&
+  (\cp `which arc_rtrv` $Diagdir && chmod u+w $Diagdir/arc_rtrv || : ) &&
+  (\cp `which arc_shrd` $Diagdir && chmod u+w $Diagdir/arc_shrd || : ) &&
+  (\cp `which arc_lst` $Diagdir && chmod u+w $Diagdir/arc_lst || : ) &&
+  (\cp `which taprlse` $Diagdir && chmod u+w $Diagdir/taprlse || : ) &&
+  (\cp `which cfsrip` $Diagdir && chmod u+w $Diagdir/cfsrip || : ) &&
+  (\cp `which cmcarc.64` $Diagdir && chmod u+w $Diagdir/cmcarc.64 || : ) &&
+  # ls -al $Diagdir &&
+  PATH=`clnstrng ".:$Diagdir:$PATH" ':'` &&
+  hash -r &&
+ #if [ "$CnFs" = 'yes' -o "$CeTs" = 'yes' ] ; then
+   mkdir -m 755 $Tmppath/$Tmpdir &&
+ #else
+ # mkdir $Tmppath/$Tmpdir &&
+ # chmod $dvmode $Tmppath/$Tmpdir 
+ #fi &&
+  echo "" && echo "" && echo "  taprsrv: $Tmppath/$Tmpdir temporary subdirectory created" && echo "" &&
+ if test "$cfs" != 'yes' ; then
+ getfile () { 
+  unset vol pdn id save && 
+  eval "$@" &&
+  set +x &&
+  pdn=`echo $pdn | tr '\*' '_'` &&
+  Updn=`echo $pdn | tr '[a-z]' '[A-Z]'` &&
+  echo "" && echo "  getfile: processing $Updn" &&
+  Taperr_msg="problem in reading $Updn data from $vol cartridge" &&
+# Updnp=`rlr vol=$vol vsflist | fgrep $Updn":" | cut -d' ' -f1 | sed -n -e 's/^.*\///' -e '1p' ` &&
+  Updnp=`rlr vol=$vol vsflist | fgrep $Updn":" | cut -d' ' -f1 ` &&
+  set -x &&
+  rlvread fid=$Updnp of=$Updn.padded rformat=f:32256:32256 conv=data on t$Tpid && chmod $vmode $Updn.padded  &&
+  if test -f "$Updn.padded" -a -s "$Updn.padded" ; then 
+   :
+  else
+   tapexit 2 
+  fi &&
+  set +x &&
+  unset Taperr_msg || (exit $?) ;
+     } &&
+  echo '0 taprsrv: tape in read mode' &&
+# 
+# * Reserve a tape drive...
+# 
+  unset tidle &&
+  Taperr_msg="problem in accessing $tape cartridge" &&
+# tprsrv Tpid=$Tpid  &&
+# rsrvtap Tpid=$Tpid  &&
+  rsrvtap tidle='idle=yes' Tpid=$Tpid  &&
+  unset Taperr_msg &&
+  cd $Tmppath/$Tmpdir  &&
+  unset tmode tidle &&
+  Taperr_msg="problem in accessing $tape cartridge " && 
+  loadtap tape=$tape Tpid=$Tpid 
+  else
+#  getfile () { 
+#   unset vol pdn id save && 
+#   eval "$@" &&
+#   set +x &&
+#   pdn=`echo $pdn | tr '\*' '_'` &&
+#   Updn=`echo $pdn | tr '[A-Z]' '[a-z]'` &&
+#   echo "" && echo "  getfile: processing $Updn" &&
+#   Taperr_msg="problem in retrieving $Updn data from Archive Server" &&
+#   set -x &&
+#   retriev $Updn && chmod $vmode $Updn &&
+#   if test -f "$Updn" -a -s "$Updn" ; then 
+#    :
+#   else
+#    tapexit 2 
+#   fi &&
+#   set +x &&
+#   unset Taperr_msg || (exit $?) ;
+#      } &&
+ getfile () {
+  unset vol pdn id save &&
+  eval "$@" &&
+  if [ -n "$pdn" ] ; then
+   Updn=`echo $pdn | tr '[A-Z]' '[a-z]'` &&
+   touch $Updn 
+  else
+   echo "taprsrv,getfile: Error, filename must be passed via pdn parameter " &&
+   abort=abort &&
+   (exit 1) 
+  fi || (exit $?) ;
+     } &&
+# 
+  unset Taperr_msg &&
+  cd $Tmppath/$Tmpdir 
+  fi &&
+  unset Taperr_msg &&
+  set -x || 
+  tapexit 2
+ 
+fi 
+ 
+fi

@@ -1,0 +1,178 @@
+#! /bin/sh
+ 
+#    May 20/93 - F.Majaess (Based on "tosun" script)
+ 
+#id  toutor  - Transfer a file from current machine to Univ. of Toronto filesystem.
+ 
+#    AUTHOR  - F.Majaess
+ 
+#hd  PURPOSE - "toutor" script is used to transfer "ifile" from current machine
+#hd            /data/.../metacod subdirectory to "$pldir" if specified,
+#hd            otherwise to /plots/"SUBD"/"ofile" on Univ. of Toronto filesystem. 
+#hd            The data transfer type can be in character or binary depending
+#hd            on "nobin" parameter value. Also, the decision to delete 
+#hd            "ifile" is based on "del" parameter value.
+ 
+#pr  PARAMETERS:
+#pr
+#pr    POSITIONAL     
+#pr
+#pr      ifile  = name of the file to be transfered. 
+#pr      SUBD   = user's subdirectory in /plots on CCRN server where 
+#pr               the transfered file is to be saved.
+#pr      ofile  = name under which the transfered file is to be saved.
+#pr      subpath= path to the subdirectory containing "ifile".
+#pr               (=/data/ccrn/gen/metacod)
+#pr      pldir  = Optional final destination "plots" subdirectory full path.
+#pr
+#pr    PRIMARY/SECONDARY
+#pr
+#pr      del    = switch controlling deletion of input file (=no/yes)
+#pr      nobin  = switch controlling type of transfer (=no/yes)
+#pr               (default is binary).
+ 
+#ex  EXAMPLE: 
+#ex
+#ex toutor ifile=metafile ofile=myplots SUBD=UXXX 
+
+#  diagnostic codes...
+
+#  echo $@  
+#  set -e
+   set -xv
+ 
+#  *  check if switches/parameters specified on script call
+ 
+if [ $# -gt 0 ] ; then
+  
+#  * put argument list in "prmtrl" ...
+   
+  prmtrl=$@
+  
+#  * for each argument specified do...
+    
+  for prmtr in $prmtrl
+  do
+    case $prmtr in
+ 
+#   * check for standard shell switches and set them accordingly
+ 
+     --|-|[-+][aefhkntuvx]) set `echo $prmtr ` ;;
+ 
+#   * case where a parameter is to be assigned a value
+ 
+    *=*   ) eval $prmtr ;;
+ 
+#   * anything else case skip...
+ 
+    *  )  ;;
+ 
+    esac
+  done
+ 
+fi
+
+# ensure all used parameters without a value are set to the appropriate
+# default value...
+ 
+nobin=${nobin='no'}
+del=${del='no'}
+ifile=${ifile='xxxx'}
+ofile=${ofile='yyyy'}
+SUBD=${SUBD='uall'}
+subpath=${subpath='/data/ccrn/gen/metacod'}
+
+# translate upper-case characters to lower-case...
+ 
+SUBD=`echo $SUBD | tr '[A-Z]' '[a-z]'`
+
+if [ -z "$pldir" ] ; then
+ pldir="/plots/$SUBD"
+fi
+
+cd $subpath 
+chmod g+rw $ifile
+if [ "$OS" = 'AIX' ] ; then
+ set -x
+ \mv $ifile $pldir/$ofile
+ chmod g+rw $pldir/$ofile
+ if [ -f "$ifile.AAASOVL" ] ; then 
+# \mv $ifile.AAASOVL $pldir/$ofile.AAASOVL
+# chmod g+rw $pldir/$ofile.AAASOVL
+  \rm -f $pldir/$ofile.AAASOVL
+ fi
+ exit 0
+fi
+
+
+#   ****   Task of the script...   ****
+#   * setup temporary variables holding directives based on "nobin" 
+#   * and "del" values specified...
+ 
+if [ $nobin = 'yes' ] ; then 
+  tmode='ascii' ;
+else
+  tmode='binary' ;
+# if [ -z "$PATH" ] ; then
+#   PATH=.:/bin:/usr/bin:/usr/bsd:/usr/sbin:/usr/local/bin:/bin:/usr ;
+#   export PATH
+# fi
+fi
+if [ -f "$ifile.AAASOVL" ] ; then 
+#  ftpcmd="put $ifile.AAASOVL $pldir/$ofile.AAASOVL"
+   ftpcmd='ascii'
+else
+   ftpcmd='ascii'
+fi
+ 
+ 
+#   * Assemble and transfer the file to CCRN file server...
+ 
+Zzzdmy="Zzdmyz.toutor.$ifile.$Tpid"
+# if [ "$SUBD" = 'u005' -o "$SUBD" = 'upgv' ] ; then 
+if [ "$SUBD" = 'upgv' ] ; then 
+## # /usr/ucb/ftp -v rainbow.physics.utoronto.ca << woof
+## ftp -v rainbow.physics.utoronto.ca << woof
+## binary
+## del /u7/tmp/guido/plots/$ofile 
+## put $ifile /u7/tmp/guido/plots/$ofile
+## ascii
+## $ftpcmd
+## ls /u7/tmp/guido/plots/$ofile $Zzzdmy
+## quit
+## woof
+ scp -p $ifile rainbow.physics.utoronto.ca:/u7/tmp/guido/plots/$ofile
+ ssh rainbow.physics.utoronto.ca "ls -al /u7/tmp/guido/plots/$ofile" > $Zzzdmy
+else
+## # /usr/ucb/ftp -v mam.physics.utoronto.ca << woof
+## ftp -v mam.physics.utoronto.ca << woof
+## binary
+## del $pldir/$ofile 
+## put $ifile $pldir/$ofile
+## ascii
+## $ftpcmd
+## ls $pldir/$ofile $Zzzdmy
+## quit
+## woof
+ scp -p $ifile mam.physics.utoronto.ca:$pldir/$ofile
+ ssh mam.physics.utoronto.ca "ls -al $pldir/$ofile" > $Zzzdmy
+fi
+if [ -f "$Zzzdmy" ] ; then 
+ if [ -s "$Zzzdmy" ] ; then 
+   if [ $del = 'yes' ] ; then 
+    \rm $ifile
+    if [ -f "$ifile.AAASOVL" ] ; then 
+      \rm $ifile.AAASOVL
+    fi
+   fi
+   \rm $Zzzdmy
+   exit
+ else
+   echo "$@ USER=$USER" >> $Zzzdmy
+   chown acrnsrc $Zzzdmy
+   exit 1
+ fi
+fi
+exit 2
+# open 131.235.100.51
+# rainbow.physics.utoronto.ca (128.100.75.19)

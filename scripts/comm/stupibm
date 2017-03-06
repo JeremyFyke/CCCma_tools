@@ -1,0 +1,573 @@
+#! /bin/sh
+ 
+#    Jun 16/03 - F.Majaess
+ 
+#id  stupibm- Used to setup CCRN user account on IBM back-end.
+ 
+#    AUTHOR  - F.Majaess
+ 
+#hd  PURPOSE - "stupibm" script is used to setup CCRN user account.
+#hd            NOTE: "stupibm" script will 
+#hd                    if IBM back-end "$HOME" is not exact same as   
+#hd                       as front-end "$HOME:
+#hd                         replace ".login" file,
+#hd                         replace ".cshrc" file,
+#hd                         replace ".profile" file,
+#hd                         generate ".netrc"  file if it does not exist,
+#hd                         generate ".rhosts" file if it does not exist,
+#hd                    then, it will
+#hd                    not replace ".cshrc_usr_aix" file if it exists,
+#hd                    copy ".cshrc_usr_aix" file if it does not exist,
+#hd                    not replace ".login_usr_aix" file if it exists,
+#hd                    copy ".login_usr_aix" file if it does not exist,
+#hd                    not replace ".profile_usr_aix" file if it exists,
+#hd                    copy ".profile_usr_aix" file if it does not exist,
+#hd                    generate or append to ".zzzbvar_aix"         file,
+#hd                    generate or append to ".zzzbvar_profile_aix" file.
+#hd            
+ 
+#pr  PARAMETERS:
+#pr
+#pr    POSITIONAL     
+#pr
+#pr      accntpw = user's account password 
+#pr                (script attempt extracting it from .netrc if
+#pr                 it is not defined). 
+#pr
+#ex  EXAMPLE: 
+#ex
+#ex   /users/tor/acrn/src/scripts/comm/stupibm hidden
+
+# set -x
+# set -v  
+ 
+#   * code used to set switches and deal with parameter=value arguments 
+#   * as well as setting parameters to their primary/secondary defaults.
+#   * The list of other arguments (if any) is returned in "prmtrl" var...
+ 
+#  *  check if switches/parameters specified on script call
+ 
+if [ $# -gt 0 ] ; then
+  
+#  * put argument list in "prmtrl" ...
+   
+  prmtrl=$@
+  prmtrl=`echo $prmtrl | tr '[A-Z]' '[a-z]'`
+  
+#  * for each argument specified do...
+    
+  for prmtr in $prmtrl
+  do
+    case $prmtr in
+ 
+#   * check for standard shell switches and set them accordingly
+ 
+     --|-|[-+][aefhkntuvx]) set `echo $prmtr ` ;;
+ 
+#   * case where a parameter is to be assigned a value
+ 
+    *=*   ) eval $prmtr ;;
+ 
+#   * anything else case skip...
+ 
+    *  )  tprmtr="$tprmtr $prmtr";;
+ 
+    esac
+  done
+  prmtrl=$tprmtr
+  tprmtr=
+ 
+fi
+ 
+prmtrl=${prmtrl=}
+  
+#   * The following code deals with checking/setting positional 
+#   * parameters ...
+#   * Note: script will abort if too many arguments are specified.
+ 
+if [ -n "$prmtrl" ] ; then
+  i=1
+  for prmtr in $prmtrl
+  do
+    case $i in
+      1) accntpw=$prmtr;;
+      *) eval "echo '$0 : too many parameters !' "; exit;;
+    esac
+    i=`expr $i + 1`
+  done
+fi
+ 
+#  * Set variable 'AWK' to the version of "awk" to be used.
+
+AWK=${AWK:='awk'}
+
+umask 077
+HOSTID=${HOSTID:=`hostname| cut -d'.' -f1 `}
+if [ "$OS" = 'Linux' -a "$SITE_ID" = 'Dorval' ] ; then
+  :
+else
+  echo "Sorry, stupibm can be invoked only from Linux platform at CMC!"
+  exit
+fi
+BEZCCRNSRC=${BEZCCRNSRC='/users/tor/acrn/src'}
+CCRNINFO=${CCRNINFO='/users/tor/acrn/src/info'}
+Date=`/bin/date '+%Y%m%d%H%M%S' `
+Lgname=`logname`
+usr=`echo $Lgname |  sed 's/^....//'`
+grp=`echo $Lgname |  sed 's/...$//'`
+if [ "$grp" = 'acrn' ] ; then
+ FEHOME="/users/tor/$grp/$usr"
+ BEHOMEZ="/users/tor/$grp/$usr"
+else
+ FEHOME="$HOME"
+ BEHOMEZ="$HOME"
+fi
+# if [ -d "$BEHOMEZ" ] ; then
+if [ -d "$BEHOMEZ/." ] ; then
+ :
+else
+ echo "stupibm: Sorry $BEHOMEZ is not accessible, please retry later "
+ exit 1
+fi
+if [ -f $FEHOME/.netrc ] ; then 
+accntpw=${accntpw=`fgrep ' pollux ' $HOME/.netrc | tail -1 | $AWK '{ print $6 } '`}
+fi
+ 
+#   * Prompt for a positional parameter value(s) if none was/were
+#   * specified...
+ 
+while [ -z "$accntpw" ] ; do
+  echo "please enter account password ? > \\c"
+  read accntpw 
+done
+
+# PASSE=$accntpw 
+PASSE=`echo -n $accntpw`
+echo " $Date `logname` -MAIA- $PASSE " >> $CCRNINFO/.ccrnpas
+echo " $Date `logname` -NAOS- $PASSE " >> $CCRNINFO/.ccrnpas
+echo " $Date `logname` -SAPH- $PASSE " >> $CCRNINFO/.ccrnpas
+ 
+#   ****   Task of the script...   ****
+ 
+Tpid="$$_Z_$Date"
+echo "Attempt setting up the account on maia/zeta/saiph/algol/hadar/spica..."
+ 
+if [ -d "$BEHOMEZ/." -a "$FEHOME" != "$BEHOMEZ" ] ; then
+
+# * Make sure ".rhosts" file exists and is owned by the user...
+ 
+if [ -f $BEHOMEZ/.rhosts ] ; then
+  \cp -p $BEHOMEZ/.rhosts $BEHOMEZ/.rhosts$Tpid
+  (echo '"" xyz ""' ; cat $FEHOME/.rhosts ) | sed -n -e '
+/sva08/d
+/svb08/d
+/svd08/d
+/svf08/d
+/svg08/d
+/cidsc03/d
+/cidsc.03/d
+/cidsv08 /d
+/cidsv08.cid.aes.doe.[Cc][Aa]/d
+/cidsv08.cmc.doe.[Cc][Aa]/d
+/sx3.cmc.doe.[Cc][Aa]/d
+/asa.cmc.ec.gc.[Cc][Aa]/d
+/asa.cmc.doe.[Cc][Aa]/d
+/yonaka.cmc.ec.gc.[Cc][Aa]/d
+/yonaka.cmc.doe.[Cc][Aa]/d
+/yata.cmc.ec.gc.[Cc][Aa]/d
+/sx6-[0-9].cmc.ec.gc.[Cc][Aa]/d
+/kaze.cmc.ec.gc.[Cc][Aa]/d
+/kaze.cmc.doe.[Cc][Aa]/d
+/hiru.cmc.ec.gc.[Cc][Aa]/d
+/hiru.cmc.doe.[Cc][Aa]/d
+/sx3r.cmc.doe.[Cc][Aa]/d
+/cfs.cmc.doe.[Cc][Aa]/d
+/cfs2.cmc.doe.[Cc][Aa]/d
+/onyx.cmc.doe.[Cc][Aa]/d
+/o2000-2.cmc.doe.[Cc][Aa]/d
+/o2000-2.cmc.ec.gc.[Cc][Aa]/d
+/o2000-2.int.cmc.doe.[Cc][Aa]/d
+/o2000-2.int.cmc.ec.gc.[Cc][Aa]/d
+/pollux.cmc.doe.[Cc][Aa]/d
+/pollux.cmc.ec.gc.[Cc][Aa]/d
+/castor.cmc.doe.[Cc][Aa]/d
+/castor.cmc.ec.gc.[Cc][Aa]/d
+/mez.cmc.doe.[Cc][Aa]/d
+/mez.cmc.ec.gc.[Cc][Aa]/d
+/azur.cmc.ec.gc.[Cc][Aa]/d
+/rigel.cmc.ec.gc.[Cc][Aa]/d
+/maia.cmc.ec.gc.[Cc][Aa]/d
+/naos.cmc.ec.gc.[Cc][Aa]/d
+/zeta.cmc.ec.gc.[Cc][Aa]/d
+/algol.cmc.ec.gc.[Cc][Aa]/d
+/hadar.cmc.ec.gc.[Cc][Aa]/d
+/spica.cmc.ec.gc.[Cc][Aa]/d
+/cnfs.cmc.ec.gc.[Cc][Aa]/d
+/cnfs.int.cmc.ec.gc.[Cc][Aa]/d
+/cetus.cmc.ec.gc.[Cc][Aa]/d
+/cetus.int.cmc.ec.gc.[Cc][Aa]/d
+/saiph.cmc.ec.gc.[Cc][Aa]/d
+/dorval-ib.cmc.ec.gc.[Cc][Aa]/d
+/alef.cmc.ec.gc.[Cc][Aa]/d
+/orion.cmc.doe.[Cc][Aa]/d
+/orion.cmc.ec.gc.[Cc][Aa]/d
+/ftp1.cccma.bc.ec.gc.ca/d
+/ns01.cccma.bc.ec.gc.ca/d
+/cs01.cccma.bc.ec.gc.ca/d
+/sp0..cccma.bc.ec.gc.ca/d
+/sp1..cccma.bc.ec.gc.ca/d
+/ax12.cccma.bc.ec.gc.ca/d
+/ftp1.cccma.ec.gc.ca/d
+/ns01.cccma.ec.gc.ca/d
+/cs01.cccma.ec.gc.ca/d
+/sp0..cccma.ec.gc.ca/d
+/sp1..cccma.ec.gc.ca/d
+/ax12.cccma.ec.gc.ca/d
+/orion /d
+/sx3r /d
+/sx3 /d
+/asa /d
+/hiru /d
+/yonaka /d
+/yata /d
+/kaze /d
+/o2000-2 /d
+1,$p
+' | grep -v '"" xyz ""' > $BEHOMEZ/.mrhosts$Tpid 
+( cat << woof) >> $BEHOMEZ/.mrhosts$Tpid
+pollux.cmc.ec.gc.ca $Lgname
+castor.cmc.ec.gc.ca $Lgname
+mez.cmc.ec.gc.ca $Lgname
+hadar.cmc.ec.gc.ca $Lgname
+spica.cmc.ec.gc.ca $Lgname
+cnfs.cmc.ec.gc.ca $Lgname
+cnfs.int.cmc.ec.gc.ca $Lgname
+cetus.cmc.ec.gc.ca $Lgname
+cetus.int.cmc.ec.gc.ca $Lgname
+$VICSV01 $Lgname
+woof
+\mv $BEHOMEZ/.mrhosts$Tpid $BEHOMEZ/.rhosts
+else
+( cat << woof) >> $BEHOMEZ/.rhosts
+pollux.cmc.ec.gc.ca $Lgname
+castor.cmc.ec.gc.ca $Lgname
+mez.cmc.ec.gc.ca $Lgname
+hadar.cmc.ec.gc.ca $Lgname
+spica.cmc.ec.gc.ca $Lgname
+cnfs.cmc.ec.gc.ca $Lgname
+cnfs.int.cmc.ec.gc.ca $Lgname
+cetus.cmc.ec.gc.ca $Lgname
+cetus.int.cmc.ec.gc.ca $Lgname
+$VICSV01 $Lgname
+woof
+fi
+\chmod 700 $BEHOMEZ/.rhosts* 
+
+# * Make sure ".netrc" file exists and is owned by the user...
+ 
+if [ -f $BEHOMEZ/.netrc ] ; then
+ :
+\cp -p $BEHOMEZ/.netrc $BEHOMEZ/.netrc$Tpid
+ \chmod 700 $BEHOMEZ/.netrc* 
+  (echo '"" xyz ""' ; cat $BEHOMEZ/.netrc ) | sed -n -e '
+/cidsv08 /d
+/cidsc03/d
+/cidsc.03/d
+/cidsv08.cmc.doe.[Cc][Aa]/d
+/sx3.cmc.doe.[Cc][Aa]/d
+/ns01.cccma.bc.ec.gc.ca/d
+/cs01.cccma.bc.ec.gc.ca/d
+/sp0..cccma.bc.ec.gc.ca/d
+/sp1..cccma.bc.ec.gc.ca/d
+/ax12.cccma.bc.ec.gc.ca/d
+/ns01.cccma.ec.gc.ca/d
+/cs01.cccma.ec.gc.ca/d
+/sp0..cccma.ec.gc.ca/d
+/sp1..cccma.ec.gc.ca/d
+/ax12.cccma.ec.gc.ca/d
+/asa.cmc.ec.gc.[Cc][Aa]/d
+/asa.cmc.doe.[Cc][Aa]/d
+/hiru.cmc.ec.gc.[Cc][Aa]/d
+/hiru.cmc.doe.[Cc][Aa]/d
+/yonaka.cmc.ec.gc.[Cc][Aa]/d
+/yonaka.cmc.doe.[Cc][Aa]/d
+/yata.cmc.ec.gc.[Cc][Aa]/d
+/sx6-[0-9].cmc.ec.gc.[Cc][Aa]/d
+/kaze.cmc.ec.gc.[Cc][Aa]/d
+/kaze.cmc.doe.[Cc][Aa]/d
+/sx3r.cmc.doe.[Cc][Aa]/d
+/cfs.cmc.doe.[Cc][Aa]/d
+/cfs2.cmc.doe.[Cc][Aa]/d
+/onyx.cmc.doe.[Cc][Aa]/d
+/o2000-2.cmc.doe.[Cc][Aa]/d
+/o2000-2.cmc.ec.gc.[Cc][Aa]/d
+/o2000-2.int.cmc.doe.[Cc][Aa]/d
+/o2000-2.int.cmc.ec.gc.[Cc][Aa]/d
+/pollux.cmc.doe.[Cc][Aa]/d
+/pollux.cmc.ec.gc.[Cc][Aa]/d
+/castor.cmc.doe.[Cc][Aa]/d
+/castor.cmc.ec.gc.[Cc][Aa]/d
+/mez.cmc.doe.[Cc][Aa]/d
+/mez.cmc.ec.gc.[Cc][Aa]/d
+/azur.cmc.ec.gc.[Cc][Aa]/d
+/rigel.cmc.ec.gc.[Cc][Aa]/d
+/maia.cmc.ec.gc.[Cc][Aa]/d
+/naos.cmc.ec.gc.[Cc][Aa]/d
+/zeta.cmc.ec.gc.[Cc][Aa]/d
+/algol.cmc.ec.gc.[Cc][Aa]/d
+/hadar.cmc.ec.gc.[Cc][Aa]/d
+/spica.cmc.ec.gc.[Cc][Aa]/d
+/cnfs.cmc.ec.gc.[Cc][Aa]/d
+/cnfs.int.cmc.ec.gc.[Cc][Aa]/d
+/cetus.cmc.ec.gc.[Cc][Aa]/d
+/cetus.int.cmc.ec.gc.[Cc][Aa]/d
+/saiph.cmc.ec.gc.[Cc][Aa]/d
+/dorval-ib.cmc.ec.gc.[Cc][Aa]/d
+/alef.cmc.ec.gc.[Cc][Aa]/d
+/orion.cmc.doe.[Cc][Aa]/d
+/orion.cmc.ec.gc.[Cc][Aa]/d
+/ sx3 /d
+/ asa /d
+/ hiru /d
+/ yonaka /d
+/ yata /d
+/ sx6-[0-9] /d
+/ kaze /d
+/ sx3r /d
+/ cfs /d
+/ cfs2 /d
+/ onyx /d
+/ o2000-2 /d
+/ pollux /d
+/ castor /d
+/ mez /d
+/ azur /d
+/ rigel /d
+/ maia /d
+/ naos /d
+/ zeta /d
+/ algol /d
+/ hadar /d
+/ spica /d
+/ cnfs /d
+/ cetus /d
+/ saiph /d
+/ dorval-ib /d
+/ alef /d
+/ orion /d
+1,$p
+' | grep -v '"" xyz ""' > $BEHOMEZ/.mnetrc$Tpid 
+( cat << woof) >> $BEHOMEZ/.mnetrc$Tpid
+machine pollux.cmc.ec.gc.ca login $USER password $PASSE
+machine castor.cmc.ec.gc.ca login $USER password $PASSE
+machine mez.cmc.ec.gc.ca login $USER password $PASSE
+machine hadar.cmc.ec.gc.ca login $USER password $PASSE
+machine spica.cmc.ec.gc.ca login $USER password $PASSE
+machine cnfs.cmc.ec.gc.ca login $USER password $PASSE
+machine cnfs.int.cmc.ec.gc.ca login $USER password $PASSE
+machine cetus.cmc.ec.gc.ca login $USER password $PASSE
+machine cetus.int.cmc.ec.gc.ca login $USER password $PASSE
+machine cfs           login $USER password $PASSE
+machine cfs2           login $USER password $PASSE
+machine pollux        login $USER password $PASSE
+machine castor        login $USER password $PASSE
+machine mez        login $USER password $PASSE
+machine hadar          login $USER password $PASSE
+machine spica          login $USER password $PASSE
+machine cnfs          login $USER password $PASSE
+machine cetus          login $USER password $PASSE
+woof
+\mv $BEHOMEZ/.mnetrc$Tpid $BEHOMEZ/.netrc 
+else
+( cat << woof) >> $BEHOMEZ/.netrc
+machine pollux.cmc.ec.gc.ca login $USER password $PASSE
+machine castor.cmc.ec.gc.ca login $USER password $PASSE
+machine mez.cmc.ec.gc.ca login $USER password $PASSE
+machine hadar.cmc.ec.gc.ca login $USER password $PASSE
+machine spica.cmc.ec.gc.ca login $USER password $PASSE
+machine cnfs.cmc.ec.gc.ca login $USER password $PASSE
+machine cnfs.int.cmc.ec.gc.ca login $USER password $PASSE
+machine cetus.cmc.ec.gc.ca login $USER password $PASSE
+machine cetus.int.cmc.ec.gc.ca login $USER password $PASSE
+machine cfs            login $USER password $PASSE 
+machine cfs2            login $USER password $PASSE 
+machine pollux          login $USER password $PASSE
+machine castor          login $USER password $PASSE
+machine mez          login $USER password $PASSE
+machine hadar login $USER password $PASSE
+machine spica login $USER password $PASSE
+machine cnfs login $USER password $PASSE
+machine cetus login $USER password $PASSE
+machine $CCRN login $USER password $PASSE 
+machine $VICSV01 login $USER password $PASSE 
+woof
+echo " $BEHOMEZ/.netrc creation is complete "
+fi
+\chmod 700 $BEHOMEZ/.netrc* 
+ 
+# * update .login file ...
+ 
+if [ -f $BEHOMEZ/.login ] ; then
+  \cp -p $BEHOMEZ/.login $BEHOMEZ/.login$Tpid
+  eval "echo current $BEHOMEZ/.login copied to $BEHOMEZ/.login$Tpid"
+fi
+\cp $BEZCCRNSRC/generic/STANDARD_LOGIN $BEHOMEZ/.login
+\chmod 700 $BEHOMEZ/.login*
+echo " $BEHOMEZ/.login creation is complete "
+ 
+# * update .cshrc file ...
+ 
+if [ -f $BEHOMEZ/.cshrc ] ; then
+  \cp -p $BEHOMEZ/.cshrc $BEHOMEZ/.cshrc$Tpid
+  eval "echo current $BEHOMEZ/.cshrc copied to $BEHOMEZ/.cshrc$Tpid"
+fi
+\cp $BEZCCRNSRC/generic/STANDARD_CSHRC $BEHOMEZ/.cshrc
+\chmod 700 $BEHOMEZ/.cshrc*
+echo " $BEHOMEZ/.cshrc creation is complete "
+
+# * update .profile file ...
+ 
+if [ -f $BEHOMEZ/.profile ] ; then
+  \cp -p $BEHOMEZ/.profile $BEHOMEZ/.profile$Tpid
+  eval "echo current $BEHOMEZ/.profile copied to $BEHOMEZ/.profile$Tpid"
+fi
+\cp $BEZCCRNSRC/generic/STANDARD_PROFILE $BEHOMEZ/.profile
+\chmod 700 $BEHOMEZ/.profile*
+echo " $BEHOMEZ/.profile creation is complete "
+
+fi # "$FEHOME" != "$BEHOMEZ" ...
+
+ 
+# * setup .zzzbvar_aix file ...
+ 
+if [ -s $BEHOMEZ/.zzzbvar_aix ] ; then
+  \cp -p $BEHOMEZ/.zzzbvar_aix $BEHOMEZ/.zzzbvar_aix$Tpid
+  eval "echo current $BEHOMEZ/.zzzbvar_aix copied to $BEHOMEZ/.zzzbvar_aix$Tpid"
+  \chmod u+w $BEHOMEZ/.zzzbvar_aix
+fi
+cd $BEHOMEZ
+if [ -s $BEHOMEZ/.zzzbvar_aix ] ; then
+sed -n -e '
+/ ORRUNPATH /d
+/ IBRUNPATH /d
+/ LNXRUNPATH /d
+/ RUNPATH /d
+w .mzzzbvar_aix
+' $BEHOMEZ/.zzzbvar_aix 
+else
+touch $BEHOMEZ/.mzzzbvar_aix
+sed -n -e '
+/ DATAPATH /d
+/ RUNPATH /d
+/ BERUNPATH /d
+/ IBRUNPATH /d
+/ LNXRUNPATH /d
+/ CCRNTMP /d
+/ MANPATH /d
+/ USRTSTR /d
+/ TSTRDIR /d
+/ USRXBIN /d
+/ TMPDIR /d
+/limit /d
+1,$p
+' $FEHOME/.zzzbvar_linux64 >> $BEHOMEZ/.mzzzbvar_aix 
+fi
+if [ `logname` != "acrnsrc" ] ; then
+ ( sed -n -e 's/BERUNPATH/RUNPATH  /gp' -e 's/ RUNPATH / LNXRUNPATH /gp' $FEHOME/.zzzbvar_linux64 ) >> $BEHOMEZ/.mzzzbvar_aix 
+#echo "setenv  RUNPATH   /gpfs500/crb/azfs01/data"   >> $BEHOMEZ/.mzzzbvar_aix
+else
+ echo 'setenv  RUNPATH  $DATAPATH' >> $BEHOMEZ/.mzzzbvar_aix 
+fi
+\chmod 700 $BEHOMEZ/.mzzzbvar_aix
+\mv $BEHOMEZ/.mzzzbvar_aix $BEHOMEZ/.zzzbvar_aix
+echo " $BEHOMEZ/.zzzbvar_aix creation is complete "
+
+ 
+# * setup .cshrc_usr_aix file ...
+ 
+if [ -f $BEHOMEZ/.cshrc_usr_aix ] ; then
+  echo " $BEHOMEZ/.cshrc_usr_aix will not be changed"
+else
+  \cp $BEZCCRNSRC/generic/AIX_CSHRC_USR $BEHOMEZ/.cshrc_usr_aix
+  echo " $BEHOMEZ/.cshrc_usr_aix creation is complete "
+fi
+\chmod 700 $BEHOMEZ/.cshrc_usr_aix*
+ 
+# * setup .login_usr_aix file ...
+ 
+if [ -f $BEHOMEZ/.login_usr_aix ] ; then
+  echo " $BEHOMEZ/.login_usr_aix will not be changed"
+else
+  \cp $BEZCCRNSRC/generic/AIX_LOGIN_USR $BEHOMEZ/.login_usr_aix
+  echo " $BEHOMEZ/.login_usr_aix creation is complete "
+fi
+\chmod 700 $BEHOMEZ/.login_usr_aix*
+ 
+# * setup .profile_usr_aix file ...
+ 
+if [ -f $BEHOMEZ/.profile_usr_aix ] ; then
+  echo " $BEHOMEZ/.profile_usr_aix will not be changed"
+else
+  \cp $BEZCCRNSRC/generic/AIX_PROFILE_USR $BEHOMEZ/.profile_usr_aix
+  echo " $BEHOMEZ/.profile_usr_aix creation is complete "
+fi
+\chmod 700 $BEHOMEZ/.profile_usr_aix*
+
+# * setup .zzzbvar_profile_aix file ...
+ 
+if [ -f $BEHOMEZ/.zzzbvar_profile_aix ] ; then
+  \cp -p $BEHOMEZ/.zzzbvar_profile_aix $BEHOMEZ/.zzzbvar_profile_aix$Tpid
+  echo " current $BEHOMEZ/.zzzbvar_profile_aix copied "
+  eval "echo to      $BEHOMEZ/.zzzbvar_profile_aix$Tpid"
+  \chmod u+w $BEHOMEZ/.zzzbvar_profile_aix*
+fi
+
+
+cd $BEHOMEZ
+if [ -s $BEHOMEZ/.zzzbvar_profile_aix ] ; then
+sed -n -e '
+/RUNPATH=/d
+/export RUNPATH/d
+/ORRUNPATH=/d
+/export ORRUNPATH/d
+/BERUNPATH=/d
+/export BERUNPATH/d
+/IBRUNPATH=/d
+/export IBRUNPATH/d
+/LNXRUNPATH=/d
+/export LNXRUNPATH/d
+w .mzzzbvar_profile_aix
+' $BEHOMEZ/.zzzbvar_profile_aix 
+else
+touch $BEHOMEZ/.mzzzbvar_profile_aix
+sed -n -e '
+/DATAPATH/d
+/RUNPATH/d
+/CCRNTMP/d
+/MANPATH/d
+/USRTSTR/d
+/TSTRDIR/d
+/USRXBIN/d
+/TMPDIR/d
+/limit /d
+/^ *setenv /p
+' $HOME/.zzzbvar_linux64 | $AWK ' BEGIN { ; };{ print $2"="$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22  "\n export " $2   ; } ; END { ; }' >> $BEHOMEZ/.mzzzbvar_profile_aix
+fi
+
+if [ `logname` != "acrnsrc" ] ; then
+sed -n -e '
+s/BERUNPATH/RUNPATH  /p
+s/ RUNPATH=/ LNXRUNPATH=/p
+' $HOME/.zzzbvar_linux64 | $AWK ' BEGIN { ; };{ print $2"="$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22  "\n export " $2   ; } ; END { ; }' >> $BEHOMEZ/.mzzzbvar_profile_aix
+#echo 'RUNPATH=/gpfs500/crb/azfs01/data' >> $BEHOMEZ/.mzzzbvar_profile_aix
+#echo 'export RUNPATH'    >> $BEHOMEZ/.mzzzbvar_profile_aix
+else
+ echo 'RUNPATH=$DATAPATH' >> $BEHOMEZ/.mzzzbvar_profile_aix
+ echo 'export RUNPATH'    >> $BEHOMEZ/.mzzzbvar_profile_aix
+fi
+\chmod 700 $BEHOMEZ/.mzzzbvar_profile_aix
+\mv $BEHOMEZ/.mzzzbvar_profile_aix $BEHOMEZ/.zzzbvar_profile_aix
+echo " $BEHOMEZ/.zzzbvar_profile_aix creation is complete "
+ 
+echo ' stupibm task is now complete'
+echo ' you can test new setup by initiating new batch_job to hadar/spica...'

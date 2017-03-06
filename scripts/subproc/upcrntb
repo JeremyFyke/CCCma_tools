@@ -1,0 +1,105 @@
+#! /bin/sh
+ 
+#    Nov 23/95 - F.Majaess (Enforce bad exit status on crontab's problem)
+#    Sep 20/93 - F.Majaess (Replace "rsh" by "csh...")
+#    Nov 07/91 - F.Majaess
+ 
+#id  upcrntb - Used to update CCRN crontab file in user's home directory.
+ 
+#    AUTHOR  - F.Majaess
+ 
+#hd  PURPOSE - "upcrntb" code is used to update "$HOME/.crontab_ccrn" file
+#hd            in user's account.
+# set -x
+LOGNAME=${LOGNAME:=`logname`}
+# usrxx=` logname | sed 's/^....//'`
+usrxx=` echo $LOGNAME | sed 's/^....//'`
+## if [ "$HOSTID" = 'pollux' ] ; then
+## case $usrxx in
+##  rmm|rdl|rsg|rph|rcv|l01 ) ( crontab -r > /dev/null 2>/dev/null  || : ) > /dev/null 2> /dev/null ; exit ;;
+##  rtc|yjg|gaf|rbm|rjm|rrv|rfs ) ( crontab -r > /dev/null 2>/dev/null  || : ) > /dev/null 2> /dev/null ; exit ;;
+##  rrm|rtj|abs|gen|plt|yyr )  ( crontab -r > /dev/null 2>/dev/null || : ) > /dev/null 2> /dev/null ; exit ;;
+##  nys|pgv|rbd|rst|jok|rag|rvl|rcv|yjk|rka|rfp|rjh|rul|rmh|qjf )  ( crontab -r > /dev/null 2>/dev/null || : ) > /dev/null 2> /dev/null ; exit ;;
+##    * ) : ;;
+## esac
+## fi
+ 
+#   * The following code deals with echoing the parameters in "chkrl" 
+#   * (provided "chkrl" is not empty).
+TmStmp=`date '+%M'`
+# TmStmp=`expr $TmStmp + 3`;
+if [ $TmStmp -ge 60 ] ; then
+  TmStmp=`expr $TmStmp - 60 `;
+fi
+Thost=`hostname`
+if [ ! -s "$HOME/.crontab_ccrn" -a \( \( ! -d "$HOME/.hcron/hcron1.cmc.ec.gc.ca/events/." \) -o \( -d "$HOME/.hcron/hcron1.cmc.ec.gc.ca/events/." -a ! -s "$HOME/.hcron/hcron1.cmc.ec.gc.ca/events/prtcts.crntb" \) \) ] ; then
+
+ DefShell=`finger $LOGNAME | sed -n -e 's/Directory:.*Shell: \/bin\///p' | sed -e 's/ *//g'`
+ if [ "$DefShell" = 'csh' ] ; then 
+  # $TmStmp * * * * csh -c 'source $HOME/.cshrc; $SUBPROC/prtcts subd=$OUTPUTQ > /dev/null'
+ ( cat << woof ) > $HOME/.crontab_ccrn
+ $TmStmp * * * * csh -c 'source $HOME/.cshrc; unsetenv DISPLAY ; $SUBPROC/prtcts subd=$OUTPUTQ > /dev/null'
+woof
+ elif [ "$DefShell" = 'bash' ] ; then
+ ( cat << woof ) > $HOME/.crontab_ccrn
+ $TmStmp * * * * bash -c '$SUBPROC/prtcts subd=$OUTPUTQ > /dev/null'
+woof
+ elif [ "$DefShell" = 'ksh' ] ; then
+ ( cat << woof ) > $HOME/.crontab_ccrn
+ $TmStmp * * * * ksh -c '. $HOME/.profile ; $SUBPROC/prtcts subd=$OUTPUTQ > /dev/null'
+woof
+ fi
+ # if [ -f $CRNTBFL -a -s $CRNTBFL -a -r $CRNTBFL ] ; then
+ #  cat $CRNTBFL >> $HOME/.crontab_ccrn
+ # fi
+ sleep 61
+  # ( crontab $HOME/.crontab_ccrn > /dev/null 2>/dev/null ) > /dev/null 2> /dev/null
+ # crontab $HOME/.crontab_ccrn > /dev/null 2>/dev/null && 
+ # exit 0 || 
+ # echo "Upcrntb: Crontab error in [$CRNTBFL] $HOME/.crontab_ccrn:" && 
+ # crontab $HOME/.crontab_ccrn ||
+fi
+if [  ! -d "$HOME/.hcron/hcron1.cmc.ec.gc.ca/events/." ] ; then
+ mkdir -p $HOME/.hcron/hcron1.cmc.ec.gc.ca/events 
+ ssh hcron1.cmc.ec.gc.ca 'hcron-conv --to-events pollux.cmc.ec.gc.ca $HOME/.crontab_ccrn $HOME/.hcron/hcron1.cmc.ec.gc.ca/events'
+fi
+if [ ! -s "$HOME/.hcron/hcron1.cmc.ec.gc.ca/events/prtcts.crntb" -a -s "$HOME/.hcron/hcron1.cmc.ec.gc.ca/events/0" ] ; then
+ PrtcTs=`egrep "subproc/prtcts" $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/0 | sed -e 's/^.*subproc\/prtcts.*$/Yes/'`
+ if [ "$PrtcTs" = 'Yes' ] ; then
+  cat $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/0 | sed -e 's/^host=alef.cmc/host=pollux.cmc/' -e 's/bin_irix/bin_linux64/g' -e 's/scripts_irix/scripts_linux64/g' > $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/prtcts.crntb
+  if [ -s "$HOME/.hcron/hcron1.cmc.ec.gc.ca/events/prtcts.crntb" ] ; then
+   (\rm -f $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/0 || :)
+  else
+   (\rm -f $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/prtcts.crntb || :)
+  fi
+ fi
+fi
+if [ -s "$HOME/.hcron/hcron1.cmc.ec.gc.ca/events/prtcts.crntb" ] ; then
+#IrIx=`egrep "_irix" $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/prtcts.crntb | sed -e 's/^.*_irix.*$/Yes/'`
+#if [ "$IrIx" = 'Yes' ] ; then
+# (\rm -f $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/.prtcts.crntb || : )
+# cat $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/prtcts.crntb | sed -e 's/_irix/_linux/g' > $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/.prtcts.crntb
+# \mv $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/.prtcts.crntb $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/prtcts.crntb
+#fi
+ AlEf=`egrep "host=alef" $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/prtcts.crntb | sed -e 's/^.*host=alef.*$/Yes/'`
+ if [ "$AlEf" = 'Yes' ] ; then
+  (\rm -f $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/.prtcts.crntb || : )
+  cat $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/prtcts.crntb | sed -e 's/host=alef/host=pollux/g' > $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/.prtcts.crntb
+  \mv $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/.prtcts.crntb $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/prtcts.crntb
+ fi
+ ErGx=`egrep "host=erg" $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/prtcts.crntb | sed -e 's/^.*host=erg.*$/Yes/'`
+ if [ "$ErGx" = 'Yes' ] ; then
+  (\rm -f $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/.prtcts.crntb || : )
+  cat $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/prtcts.crntb | sed -e 's/host=erg/host=joule/g' > $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/.prtcts.crntb
+  \mv $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/.prtcts.crntb $HOME/.hcron/hcron1.cmc.ec.gc.ca/events/prtcts.crntb
+ fi
+fi
+# if [ "$HOSTID" = 'pollux' ] ; then
+#  ( crontab -r > /dev/null 2>/dev/null || : ) > /dev/null 2> /dev/null
+# fi
+ssh hcron1.cmc.ec.gc.ca 'hcron-reload'
+sleep 15
+ssh hcron1.cmc.ec.gc.ca 'hcron-info -es'
+exit 1 
+# exit
+#  $TmStmp * * * * rsh $Thost '$SUBPROC/prtcts subd=$OUTPUTQ' > /dev/null 2>&1

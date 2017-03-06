@@ -1,0 +1,2577 @@
+#!/bin/ksh
+# set -x
+
+#   Dec 03/08 - F.Majaess (Revised for sa/saiph, ib/dorval-ib, af/alef)
+#   Apr 04/06 - F.Majaess (Enforce time=600, mem=16mb for "xfer" jobs)
+#   Mar 01/06 - F.Majaess (Revised for rg/rigel)
+#   Feb 15/05 - F.Majaess (Ensure full node usage for MPI tasks > 1)
+#   Apr 19/04 - F.Majaess (Switch from using "total_tasks"/"blocking" 
+#                          for LL based jobs to "node"/"tasks_per_node")
+#   Jun 26/03 - F.Majaess (Revise for IBM "azur" Loadleveler setup) 
+#   May 01/03 - F.Majaess (Revise for "user.[multi,openmp,mpi].sx6" changes)
+#   Jan 20/03 - F.Majaess (Revise for NQS/SGE setup)
+#   Jun 13/02 - F.Majaess (Revise for SX6 setup)
+#   Mar 18/96 - F.Majaess (Based on Victoria's qsub script, 
+#                          revise for SX4 to use nohup)
+
+#id qsub - script to massage NQS qsub parameters or convert 
+#id        into nohup style command.
+ 
+#   AUTHOR  - M.Berkley,F.Majaess
+
+#hd PURPOSE - This script cracks NQS qsub command options,
+#hd           alter settings or convert to use nohup instead.
+
+#pr PARAMETERS:
+#pr
+#pr   Should follow NQS qsub man page
+#pr
+
+# set -x
+echo "QSUB: $*"
+nonqs=${nonqs:=$NONQS}
+nonqs=${nonqs:='no'}
+if [ -n "$qsublog" ] ; then
+ qsublog=`echo $qsublog | tr '[A-Z]' '[a-z]'`
+fi
+if [ -n "$topdog" ] ; then
+ topdog=`echo $topdog | tr '[A-Z]' '[a-z]'`
+ if [ "$topdog" = 'on' ] ; then
+  topdog='yes'
+ elif [ "$topdog" = 'off' ] ; then
+  topdog='no'
+ fi 
+fi
+if [ -n "$premtn" ] ; then
+ premtn=`echo $premtn | tr '[A-Z]' '[a-z]'`
+ if [ "$premtn" = 'on' ] ; then
+  premtn='yes'
+ elif [ "$premtn" = 'off' ] ; then
+  premtn='no'
+ fi 
+fi
+
+HOSTID=${HOSTID:=`hostname| cut -d'.' -f1 `}
+HOSTIDf=`echo $HOSTID | cut -c 1-3`
+if [ "$HOSTIDf" = 'ale' -a "$OS" = 'Linux' ] ; then
+  touch $HOME/tmp/qsub_log
+  echo "`date`; $HOSTID: Error; Sorry, qsub use of (${dirctv}) is disabled on $HOSTID" >> $HOME/tmp/qsub_log
+  echo "$0 : Sorry, qsub use is disabled on $HOSTID:"
+  echo " ${dirctv}"
+  exit -1
+fi
+##BG  if [ "$nonqs" != 'yes' -a "$saiphbg" != 'yes' -a "$maiabg" != 'yes' -a "$zetabg" != 'yes' ] ; then
+if [ "$nonqs" != 'yes' ] ; then
+  dirctv=${dirctv:=$*}
+  qName=`echo " $dirctv " | sed -n -e 's/^.* -q *\([^ ]*\) .*$/\1/gp'`
+  if [ -z "$qName" ] ; then
+     touch $HOME/tmp/qsub_log
+     echo "`date`; $HOSTID: Error; Sorry, unable to determine target queue in: ${dirctv} " >> $HOME/tmp/qsub_log
+     echo "$0 : Sorry, unable to determine target queue in:"
+     echo " ${dirctv}"
+     exit -1
+  else
+   #if [ "$qName" = 'pollux' -o "$qName" = 'orion' ] ; then
+    if [ "$qName" = 'orion' -o "$qName" = 'alef' ] ; then
+      touch $HOME/tmp/qsub_log
+      echo "`date`; ERROR: $qName is no longer supported!" >> $HOME/tmp/qsub_log
+      echo "`date`; ERROR: $qName is no longer supported!" 
+      exit -2
+    fi
+    HOSTID=${HOSTID:=`hostname| cut -d'.' -f1 `}
+    HOSTHW=${HOSTHW:=`uname -m | tr '[a-z]' '[A-Z]'`}
+    OS=${OS:=`uname -s`}
+    if [ "$OS" = 'AIX' ] ; then
+      HOSTIDf=`echo $HOSTID | cut -c 1-3`
+#     if [ "$qName" = 'saiph' -a "$HOSTIDf" != 'c6f' ] ; then
+#      echo "QSUB - Sorry, saiph destined job CAN NOT be submitted from maia/zeta side!"
+#      exit 1
+#     fi
+#     if [ \( "$qName" = 'maia' -o "$qName" = 'saiph' -o "$qName" = 'zeta' \) -a \( "$HOSTIDf" != 'c4f' -a "$HOSTIDf" != 'c6f' -a "$HOSTIDf" != 'c7f' \) ] ; then
+#      echo "QSUB - Sorry, maia/saiph destined job CAN NOT be submitted from naos side!"
+#      exit 1
+#     fi
+#     if [ \( "$qName" = 'maia' -o "$qName" = 'naos' \) -a \( "$HOSTIDf" != 'c4f' -a "$HOSTIDf" != 'c5f' \) ] ; then
+#      echo "QSUB - Sorry, maia/naos destined job CAN NOT be submitted from saiph side!"
+#      exit 1
+#     fi
+    elif [ "$OS" = 'Linux' ] ; then
+     :
+#    HOSTIDf=`echo $HOSTID | cut -c 1-3`
+#    TqName=`echo $qName | cut -c 1-2`
+#    if [ "$HOSTIDf" = 'ib-' -a "$TqName" = 'do' ] ; then 
+#     qName='dorval-ib'
+#    elif [ "$HOSTIDf" = 'ale' -a "$TqName" = 'al' ] ; then 
+#     qName='alef'
+#    fi
+    fi
+##5     #  Target NQS on SX-5.
+##5     if [ "$qName" = 'kaze' -o "$qName" = 'yonaka' ] ; then
+##5      if [ "$HOSTHW" = 'SX-5' ] ; then
+##5       NQSdir=/usr/bin
+##5       PATH=${NQSdir}:${PATH}
+##5       export PATH
+##5       exec qsub $*
+##5      else
+##5       Cwd=`pwd`
+##5       exec rsh ${qName} "cd $Cwd ; qsub $*"
+##5      fi
+##5     fi
+##5     #  Accommodate FE queue target from SX-5.
+##5     if [ "$qName" = 'pollux' -o "$qName" = 'orion' -o "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' ] ; then
+##5 #    if [ "$HOSTHW" = 'SX-5' -o "$HOSTHW" = 'SX-6' ] ; then
+##5      if [ "$HOSTHW" = 'SX-5' ] ; then
+##5       Cwd=`pwd`
+##5       exec rsh pollux "cd $Cwd ; qsub $*"
+##5      fi
+##5     fi
+##  #  Target NQS on SX-6, submit via "rsh".
+##  if [ "$qName" = 'yata' ] ; then
+##   if [ "$HOSTHW" = 'SX-6' ] ; then
+##    NQSdir=/usr/bin
+##    PATH=${NQSdir}:${PATH}
+##    export PATH
+##    exec qsub $*
+##   else
+##    Cwd=`pwd`
+##    exec rsh ${qName} "cd $Cwd ; qsub $*"
+##   fi
+##  fi
+### #  Target SGE on SX-6, submit via "rsh".
+### if [ "$qName" = 'yata' ] ; then
+###  if [ "$HOSTHW" != 'SX-6' ] ; then
+###   Cwd=`pwd`
+###   exec rsh ${qName} "cd $Cwd ; qsub $*"
+###  fi
+### fi
+#!!!!
+    #  Target LoadLeveler on AZUR.
+    unset Batch_mode
+    if [ "$qName" = 'saiph' -o "$qName" = 'maia' -o "$qName" = 'zeta' -o "$qName" = 'algol' -o "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+    #if [ "$OS" = 'AIX' -a \( \( "$qName" = 'zeta' -a "$HOSTIDf" = 'c7f' \) -o "$qName" != 'zeta' \) ] ; then
+    #if [ "$OS" = 'AIX' -a \( \( "$qName" = 'zeta' -a "$HOSTIDf" = 'c7f' \) -o \( "$qName" = 'maia' -a "$HOSTIDf" = 'c4f' \) -o \( "$qName" = 'saiph' -a "$HOSTIDf" = 'c6f' \) \) ] ; then
+    # Enable/disable the next 2 lines will restrict or allow job submission across back-end platforms.
+    #if [ "$OS" = 'AIX' ] ; then
+    # Enabling the next line will allow job submission across back-end platforms.
+     if [ "$OS" = 'AIX' -a \( \( "$qName" = 'algol' -a "$HOSTIDf" = 'c8f' \) -o \( "$qName" = 'spica' -a \( "$HOSTIDf" = 'c1f' -o "$HOSTIDf" = 'c1h' -o "$HOSTIDf" = 'c1r' -o "$HOSTIDf" = 'c1s' \) \) -o \( "$qName" = 'hadar' -a \( "$HOSTIDf" = 'c2f' -o "$HOSTIDf" = 'c2h' -o "$HOSTIDf" = 'c2r' -o "$HOSTIDf" = 'c2s' \) \) \) ] ; then
+      Batch_mode='LoadLvlr'
+     else
+      Cwd=`pwd`
+      ssh -n ${qName} 'hostname' >> /dev/null && Exit=0 || Exit="$?"
+      if [ $Exit -ne 0 ] ; then
+       touch $HOME/tmp/qsub_log
+       echo "`date`; $HOSTID: Error; Exit=$Exit; ${qName} not reachable ; will attempt in a short while qsub $*" >> $HOME/tmp/qsub_log
+       touch $HOME/problem_log
+       echo "`date`; $HOSTID: Error; Exit=$Exit; ${qName} not reachable ; will attempt in a short while qsub $*" >> $HOME/problem_log
+       sleep 180
+      fi
+      Qextra=''
+      if [ -n "$Qdelaymin" ] ; then
+       Qextra=" ; setenv Qdelaymin $Qdelaymin "
+      fi
+      Qextra2=''
+      if [ -n "$premtn" ] ; then
+       Qextra=" $Qextra ; setenv premtn $premtn "
+       Qextra2=" ; setenv premtn $premtn "
+      fi
+      if [ -n "$qsublog" -a \( "$qsublog" = 'on' -o "$qsublog" = 'yes' \) ]  ; then
+       if [ -n "$topdog" ]  ; then
+        if [ -n "$Qnnode" -a -n "$Qgeometry" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv qsublog $qsublog ; setenv topdog $topdog ; setenv Qnnode $Qnnode ; setenv Qgeometry ""'""$Qgeometry""'"" ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qnnode" -a -n "$Qphys_node" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv qsublog $qsublog ; setenv topdog $topdog ; setenv Qnnode $Qnnode ; setenv Qphys_node $Qphys_node ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qnnode" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv qsublog $qsublog ; setenv topdog $topdog ; setenv Qnnode $Qnnode ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qgeometry" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv qsublog $qsublog ; setenv topdog $topdog ; setenv Qgeometry ""'""$Qgeometry""'"" ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qphys_node" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv qsublog $qsublog ; setenv topdog $topdog ; setenv Qphys_node $Qphys_node ; qsub $*" && Exit=0 || Exit="$?"
+        else
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv qsublog $qsublog ; setenv topdog $topdog ;  qsub $*" && Exit=0 || Exit="$?"
+        fi
+        if [ $Exit -ne 0 ] ; then
+         touch $HOME/tmp/qsub_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+         touch $HOME/problem_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+         exit $Exit
+        fi
+       else
+        if [ -n "$Qnnode" -a -n "$Qgeometry" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv qsublog $qsublog ; setenv Qnnode $Qnnode ; setenv Qgeometry ""'""$Qgeometry""'"" ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qnnode" -a -n "$Qphys_node" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv qsublog $qsublog ; setenv Qnnode $Qnnode ; setenv Qphys_node $Qphys_node ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qnnode" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv qsublog $qsublog ; setenv Qnnode $Qnnode ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qgeometry" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv qsublog $qsublog ; setenv Qgeometry ""'""$Qgeometry""'"" ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qphys_node" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv qsublog $qsublog ; setenv Qphys_node $Qphys_node ; qsub $*" && Exit=0 || Exit="$?"
+        else
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv qsublog $qsublog ; qsub $*" && Exit=0 || Exit="$?"
+        fi
+        if [ $Exit -ne 0 ] ; then
+         touch $HOME/tmp/qsub_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+         touch $HOME/problem_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+         exit $Exit
+        fi
+       fi
+      else
+       if [ -n "$topdog" ]  ; then
+        if [ -n "$Qnnode" -a -n "$Qgeometry" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv topdog $topdog ; setenv Qnnode $Qnnode ; setenv Qgeometry ""'""$Qgeometry""'"" ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qnnode" -a -n "$Qphys_node" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv topdog $topdog ; setenv Qnnode $Qnnode ; setenv Qphys_node $Qphys_node ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qnnode" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv topdog $topdog ; setenv Qnnode $Qnnode ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qgeometry" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv topdog $topdog ; setenv Qgeometry ""'""$Qgeometry""'"" ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qphys_node" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv topdog $topdog ; setenv Qphys_node $Qphys_node ; qsub $*" && Exit=0 || Exit="$?"
+        else
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv topdog $topdog ;  qsub $*" && Exit=0 || Exit="$?"
+        fi
+        if [ $Exit -ne 0 ] ; then
+         touch $HOME/tmp/qsub_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+         touch $HOME/problem_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+         exit $Exit
+        fi
+       else
+        if [ -n "$Qnnode" -a -n "$Qgeometry" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv Qnnode $Qnnode ; setenv Qgeometry ""'""$Qgeometry""'"" ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qnnode" -a -n "$Qphys_node" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv Qnnode $Qnnode ; setenv Qphys_node $Qphys_node ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qnnode" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv Qnnode $Qnnode ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qgeometry" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv Qgeometry ""'""$Qgeometry""'"" ; qsub $*" && Exit=0 || Exit="$?"
+        elif [ -n "$Qphys_node" ] ; then
+         exec ssh ${qName} "cd $Cwd $Qextra ; setenv Qphys_node $Qphys_node ; qsub $*" && Exit=0 || Exit="$?"
+        else
+         exec ssh ${qName} "cd $Cwd $Qextra ; qsub $*" && Exit=0 || Exit="$?"
+        fi
+        if [ $Exit -ne 0 ] ; then
+         touch $HOME/tmp/qsub_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+         touch $HOME/problem_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+         exit $Exit
+        fi
+       fi
+      fi
+     fi
+    fi
+    #  Accommodate SX-6 and FE queue targets from AZUR.
+#LL if [ "$qName" = 'pollux' -o "$qName" = 'orion' -o "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' -o "$qName" = 'yata' ] ; then
+#LL  if [ "$OS" = 'AIX' ] ; then
+#LL   Cwd=`pwd`
+#LL   exec rsh pollux "cd $Cwd ; qsub $*"
+#LL  fi
+#LL fi
+#!!!!
+##   #  Accommodate FE queue targets from RIGEL.
+##   # if [ "$qName" = 'pollux' -o "$qName" = 'orion' -o "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' ] ; then
+##   # if [ "$qName" = 'pollux' -o "$qName" = 'orion' ] ; then
+##   # if [ \( \( "$qName" = 'pollux' -o "$qName" = 'orion' \) -a "$OS" != 'IRIX64' \) -o \( \( "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a "$morigin" != 'dorval-ib' -a "$OS" != 'Linux' -a "$OS" != 'IRIX64' \) ] ; then
+##   # if [ \( \( "$qName" = 'pollux' -o "$qName" = 'orion' \) -a "$OS" != 'IRIX64' \) -o \( \( "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a "$morigin" != 'dorval-ib' -a "$OS" != 'Linux' -a "$OS" != 'IRIX64' \) ] ; then
+##  #if [ \( \( "$qName" = 'pollux' -o "$qName" = 'orion' \) -a "$OS" != 'IRIX64' \) -o \( \( "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a "$morigin" != 'dorval-ib' -a "$morigin" != 'alef' -a "$OS" != 'Linux' -a "$OS" != 'IRIX64' \) ] ; then
+##   if [ \( \( "$qName" = 'pollux' -o "$qName" = 'orion' \) -a "$OS" != 'IRIX64' \) -o \( \( "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a "$morigin" = 'pollux' -a "$OS" != 'IRIX64' \) ] ; then
+##    #    if [ "$OS" = 'AIX' -a `echo $HOSTID | cut -c 1-2` = 'c3' ] ; then
+##    HOSTIDf=`echo $HOSTID | cut -c 1-3`
+##    # if [ \( "$OS" = 'AIX' -a \( "$HOSTIDf" = 'c6f' -o "$HOSTIDf" = 'c4f' -o "$HOSTIDf" = 'c5f' \) \) -o \( "$OS" = 'Linux' -a "$HOSTIDf" = 'ib-' \) ] ; then
+##    # if [ "$OS" = 'AIX' -a \( "$HOSTIDf" = 'c6f' -o "$HOSTIDf" = 'c4f' -o "$HOSTIDf" = 'c5f' \) ] ; then
+##    # if [ \( "$OS" = 'AIX' -a \( "$HOSTIDf" = 'c6f' -o "$HOSTIDf" = 'c4f' -o "$HOSTIDf" = 'c7f' \) \) -o \( \( "$qName" = 'pollux' -o "$qName" = 'orion' \) -a "$OS" != 'IRIX64' \) ] ; then
+##     Cwd=`pwd`
+##     if [ -n "$qsublog" -a \( "$qsublog" = 'on' -o "$qsublog" = 'yes' \) ]  ; then
+##      if [ -n "$topdog" ]  ; then
+##       exec ssh pollux "cd $Cwd $Qextra2 ; setenv qsublog $qsublog ; setenv topdog $topdog ; qsub $*" && Exit=0 || Exit="$?"
+##       if [ $Exit -ne 0 ] ; then
+##        touch $HOME/tmp/qsub_log
+##        echo "`date`; $HOSTID: Error; failed qsub $*" >> $HOME/tmp/qsub_log
+##        exit $Exit
+##       fi
+##      else
+##       exec ssh pollux "cd $Cwd $Qextra2 ; setenv qsublog $qsublog ; qsub $*" && Exit=0 || Exit="$?"
+##       if [ $Exit -ne 0 ] ; then
+##        touch $HOME/tmp/qsub_log
+##        echo "`date`; $HOSTID: Error; failed qsub $*" >> $HOME/tmp/qsub_log
+##        exit $Exit
+##       fi
+##      fi
+##     else
+##      if [ -n "$topdog" ]  ; then
+##       exec ssh pollux "cd $Cwd $Qextra2 ; setenv topdog $topdog ; qsub $*" && Exit=0 || Exit="$?"
+##       if [ $Exit -ne 0 ] ; then
+##        touch $HOME/tmp/qsub_log
+##        echo "`date`; $HOSTID: Error; failed qsub $*" >> $HOME/tmp/qsub_log
+##        exit $Exit
+##       fi
+##      else
+##       exec ssh pollux "cd $Cwd $Qextra2 ; qsub $*" && Exit=0 || Exit="$?"
+##       if [ $Exit -ne 0 ] ; then
+##        touch $HOME/tmp/qsub_log
+##        echo "`date`; $HOSTID: Error; failed qsub $*" >> $HOME/tmp/qsub_log
+##        exit $Exit
+##       fi
+##      fi
+##     fi
+##    # fi
+##   fi
+    HOSTIDf=`echo $HOSTID | cut -c 1-3`
+    if [ "$HOSTIDf" = 'ib3' -a "$OS" = 'Linux' ] ; then
+     if [ "$qName" = 'pollux' -o "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' ] ; then
+      PlxFEPrfx='ib3-fe'
+     # Enable the following to force submission through "ssh pollux ..." if not on "ib3-fe" already.
+      HOSTIDPrfx=`echo $HOSTID | sed -e 's/^.*ib3-fe.*$/ib3-fe/'`  # Works
+     # Enable the following to SGE submit without going through "ssh pollux ..." if already on one of pollux's node.
+     #HOSTIDPrfx=`echo $HOSTID | sed -e 's/^.*ib3-.*$/ib3-fe/'` # DOES NOT WORK ; Useful to test failed submission
+     #HOSTIDPrfx=`echo $HOSTID | sed -e 's/^.*ib3-fe.*$/ib3-fe/' -e 's/^.*ib3-xf.*$/ib3-fe/'` # Works
+      HOSTIDPrfx=${HOSTIDPrfx:=$HOSTID}
+     else
+      PlxFEPrfx="NA"
+      HOSTIDPrfx="NA"
+     fi
+    elif [ "$HOSTIDf" = 'ib8' -a "$OS" = 'Linux' ] ; then
+     if [ "$qName" = 'mez' -o "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' ] ; then
+      CtrFEPrfx='ib8-fe'
+     # Enable the following to force submission through "ssh mez ..." if not on "ib8-fe" already.
+      HOSTIDPrfx=`echo $HOSTID | sed -e 's/^.*ib8-fe.*$/ib8-fe/'`  # Works
+     # Enable the following to SGE submit without going through "ssh mez ..." if already on one of mez's node.
+     #HOSTIDPrfx=`echo $HOSTID | sed -e 's/^.*ib8-.*$/ib8-fe/'` # DOES NOT WORK ; Useful to test failed submission
+     #HOSTIDPrfx=`echo $HOSTID | sed -e 's/^.*ib8-fe.*$/ib8-fe/' -e 's/^.*ib8-xf.*$/ib8-fe/'` # Works
+      HOSTIDPrfx=${HOSTIDPrfx:=$HOSTID}
+     else
+      CtrFEPrfx="NA"
+      HOSTIDPrfx="NA"
+     fi
+    elif [ "$HOSTIDf" = 'ib4' -a "$OS" = 'Linux' ] ; then
+     if [ "$qName" = 'castor' -o "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' ] ; then
+      CtrFEPrfx='ib4-fe'
+     # Enable the following to force submission through "ssh castor ..." if not on "ib4-fe" already.
+      HOSTIDPrfx=`echo $HOSTID | sed -e 's/^.*ib4-fe.*$/ib4-fe/'`  # Works
+     # Enable the following to SGE submit without going through "ssh castor ..." if already on one of castor's node.
+     #HOSTIDPrfx=`echo $HOSTID | sed -e 's/^.*ib4-.*$/ib4-fe/'` # DOES NOT WORK ; Useful to test failed submission
+     #HOSTIDPrfx=`echo $HOSTID | sed -e 's/^.*ib4-fe.*$/ib4-fe/' -e 's/^.*ib4-xf.*$/ib4-fe/'` # Works
+      HOSTIDPrfx=${HOSTIDPrfx:=$HOSTID}
+     else
+      CtrFEPrfx="NA"
+      HOSTIDPrfx="NA"
+     fi
+    fi
+# POLLUX Linux
+    if [ \( \( "$qName" = 'pollux' -o "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a "$OS" = 'Linux' -a "$HOSTIDf" = 'ib3' -a "$HOSTIDPrfx" != "$PlxFEPrfx" \) -o  \( "$qName" = 'pollux' -a "$OS" != 'Linux' \) -o \( "$qName" = 'pollux' -a "$OS" = 'Linux' -a "$HOSTIDf" != 'ib3' \) -o \( \( "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a "$morigin" != 'castor' -a "$morigin" != 'mez' -a \( \( "$OS" != 'Linux' \) -o \( "$OS" = 'Linux' -a  \( "$HOSTIDf" = 'erg' -o "$HOSTIDf" = 'jou' \) \) \) \) ] ; then
+      Cwd=`pwd`
+      ssh -n pollux 'hostname' >> /dev/null && Exit=0 || Exit="$?"
+      if [ $Exit -ne 0 ] ; then
+       touch $HOME/tmp/qsub_log
+       echo "`date`; $HOSTID: Error; Exit=$Exit; pollux not reachable ; will attempt in a short while qsub $*" >> $HOME/tmp/qsub_log
+       touch $HOME/problem_log
+       echo "`date`; $HOSTID: Error; Exit=$Exit; pollux not reachable ; will attempt in a short while qsub $*" >> $HOME/problem_log
+       sleep 180
+      fi
+      if [ -n "$qsublog" -a \( "$qsublog" = 'on' -o "$qsublog" = 'yes' \) ]  ; then
+       if [ -n "$topdog" ]  ; then
+        exec ssh pollux "cd $Cwd $Qextra2 ; setenv qsublog $qsublog ; setenv topdog $topdog ; qsub $*" && Exit=0 || Exit="$?"
+        if [ $Exit -ne 0 ] ; then
+         touch $HOME/tmp/qsub_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+         touch $HOME/problem_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+         exit $Exit
+        fi
+       else
+        exec ssh pollux "cd $Cwd $Qextra2 ; setenv qsublog $qsublog ; qsub $*" && Exit=0 || Exit="$?"
+        if [ $Exit -ne 0 ] ; then
+         touch $HOME/tmp/qsub_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+         touch $HOME/problem_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+         exit $Exit
+        fi
+       fi
+      else
+       if [ -n "$topdog" ]  ; then
+        exec ssh pollux "cd $Cwd $Qextra2 ; setenv topdog $topdog ; qsub $*" && Exit=0 || Exit="$?"
+        if [ $Exit -ne 0 ] ; then
+         touch $HOME/tmp/qsub_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+         touch $HOME/problem_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+         exit $Exit
+        fi
+       else
+        exec ssh pollux "cd $Cwd $Qextra2 ; qsub $*" && Exit=0 || Exit="$?"
+        if [ $Exit -ne 0 ] ; then
+         touch $HOME/tmp/qsub_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+         touch $HOME/problem_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+         exit $Exit
+        fi
+       fi
+      fi
+ #  CASTOR
+   #if [ \( "$qName" = 'castor' -a "$OS" != 'Linux' \) -o \( "$qName" = 'castor' -a "$OS" = 'Linux' -a "$HOSTIDf" != 'ib4' \) -o \( \( "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a "$morigin" != 'pollux' -a "$morigin" != 'dorval-ib' -a "$OS" != 'IRIX64' -a "$OS" != 'Linux' \) ] ; then
+#   if [ \( "$qName" = 'castor' -a "$OS" = 'Linux' -a "$HOSTIDf" = 'ib4' -a "$HOSTIDPrfx" != "$CtrFEPrfx" \) -o  \( "$qName" = 'castor' -a "$OS" != 'Linux' \) -o \( "$qName" = 'castor' -a "$OS" = 'Linux' -a "$HOSTIDf" != 'ib4' \) -o \( \( "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a "$morigin" != 'pollux' -a "$morigin" != 'dorval-ib' -a "$OS" != 'IRIX64' -a "$OS" != 'Linux' \) ] ; then
+#   if [ \( \( "$qName" = 'castor' -o \( \( "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a  "$morigin" != 'pollux' -a "$morigin" != 'dorval-ib' \)  \)  -a "$OS" = 'Linux' -a "$HOSTIDf" = 'ib4' -a "$HOSTIDPrfx" != "$CtrFEPrfx" \) -o  \( "$qName" = 'castor' -a "$OS" != 'Linux' \) -o \( "$qName" = 'castor' -a "$OS" = 'Linux' -a "$HOSTIDf" != 'ib4' \) -o \( \( "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a "$morigin" != 'pollux' -a "$morigin" != 'dorval-ib' -a "$OS" != 'IRIX64' -a "$OS" != 'Linux' \) ] ; then
+#   if [ \( \( "$qName" = 'castor' -o "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a "$OS" = 'Linux' -a "$HOSTIDf" = 'ib4' -a "$HOSTIDPrfx" != "$CtrFEPrfx" \) -o  \( "$qName" = 'castor' -a "$OS" != 'Linux' \) -o \( "$qName" = 'castor' -a "$OS" = 'Linux' -a "$HOSTIDf" != 'ib4' \) -o \( \( "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a "$morigin" = 'castor' -a "$OS" != 'IRIX64' -a \( \( "$OS" != 'Linux' \) -o \( "$OS" = 'Linux' -a "$HOSTIDf" = 'erg' \) \) \) ] ; then
+    elif [ \( \( "$qName" = 'castor' -o "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a "$OS" = 'Linux' -a "$HOSTIDf" = 'ib4' -a "$HOSTIDPrfx" != "$CtrFEPrfx" \) -o  \( "$qName" = 'castor' -a "$OS" != 'Linux' \) -o \( "$qName" = 'castor' -a "$OS" = 'Linux' -a "$HOSTIDf" != 'ib4' \) -o \( \( "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a "$morigin" != 'pollux' -a "$morigin" != 'mez' -a "$OS" != 'IRIX64' -a \( \( "$OS" != 'Linux' \) -o \( "$OS" = 'Linux' -a \( "$HOSTIDf" = 'erg' -o "$HOSTIDf" = 'jou' \) \) \) \) ] ; then
+      Cwd=`pwd`
+      ssh -n castor 'hostname' >> /dev/null && Exit=0 || Exit="$?"
+      if [ $Exit -ne 0 ] ; then
+       touch $HOME/tmp/qsub_log
+       echo "`date`; $HOSTID: Error; Exit=$Exit; castor not reachable ; will attempt in a short while qsub $*" >> $HOME/tmp/qsub_log
+       touch $HOME/problem_log
+       echo "`date`; $HOSTID: Error; Exit=$Exit; castor not reachable ; will attempt in a short while qsub $*" >> $HOME/problem_log
+       sleep 180
+      fi
+      if [ -n "$qsublog" -a \( "$qsublog" = 'on' -o "$qsublog" = 'yes' \) ]  ; then
+       if [ -n "$topdog" ]  ; then
+        exec ssh castor "cd $Cwd $Qextra2 ; setenv qsublog $qsublog ; setenv topdog $topdog ; qsub $*" && Exit=0 || Exit="$?"
+        if [ $Exit -ne 0 ] ; then
+         touch $HOME/tmp/qsub_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+         touch $HOME/problem_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+         exit $Exit
+        fi
+       else
+        exec ssh castor "cd $Cwd $Qextra2 ; setenv qsublog $qsublog ; qsub $*" && Exit=0 || Exit="$?"
+        if [ $Exit -ne 0 ] ; then
+         touch $HOME/tmp/qsub_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+         touch $HOME/problem_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+         exit $Exit
+        fi
+       fi
+      else
+       if [ -n "$topdog" ]  ; then
+        exec ssh castor "cd $Cwd $Qextra2 ; setenv topdog $topdog ; qsub $*" && Exit=0 || Exit="$?"
+        if [ $Exit -ne 0 ] ; then
+         touch $HOME/tmp/qsub_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+         touch $HOME/problem_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+         exit $Exit
+        fi
+       else
+        exec ssh castor "cd $Cwd $Qextra2 ; qsub $*" && Exit=0 || Exit="$?"
+        if [ $Exit -ne 0 ] ; then
+         touch $HOME/tmp/qsub_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+         touch $HOME/problem_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+         exit $Exit
+        fi
+       fi
+      fi
+# DORVAL-IB
+    # if [ "$qName" = 'dorval-ib' ] ; then
+    # if [ "$qName" = 'dorval-ib' -o \( \( "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a \( "$OS" != 'IRIX64' \) -a \( "$OS" != 'Linux' \) \) ] ; then
+    # if [ \( "$qName" = 'dorval-ib' -a "$OS" != 'Linux' \) -o \( "$qName" = 'dorval-ib' -a "$OS" = 'Linux' -a "$HOSTIDf" != 'ib-' \) -o \( \( "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a "$morigin" != 'pollux' -a "$morigin" != 'castor' -a "$OS" != 'IRIX64' -a \( \( "$OS" != 'Linux' \) -o \( "$OS" = 'Linux' -a "$HOSTIDf" = 'erg' \) \) \) ] ; then
+    elif [ \( "$qName" = 'mez' -a "$OS" != 'Linux' \) -o \( "$qName" = 'mez' -a "$OS" = 'Linux' -a "$HOSTIDf" != 'ib8' \) -o \( \( "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' \) -a "$morigin" = 'mez' -a "$OS" != 'IRIX64' -a \( \( "$OS" != 'Linux' \) -o \( "$OS" = 'Linux' -a "$HOSTIDf" = 'erg' \) \) \) ] ; then
+     # HOSTIDf=`echo $HOSTID | cut -c 1-3`
+     # if [ \( "$OS" = 'AIX' -a \( "$HOSTIDf" = 'c6f' -o "$HOSTIDf" = 'c4f' -o "$HOSTIDf" = 'c5f' \) \) -o \( "$OS" = 'IRIX64' -a "$HOSTIDf" = 'pol' \) ] ; then
+     # if [ "$OS" = 'AIX' -a \( "$HOSTIDf" = 'c6f' -o "$HOSTIDf" = 'c4f' -o "$HOSTIDf" = 'c5f' \) ] ; then
+     # if [ \( "$OS" = 'AIX' -a \( "$HOSTIDf" = 'c6f' -o "$HOSTIDf" = 'c4f' -o "$HOSTIDf" = 'c7f' \) \) -o \( "$qName" = 'dorval-ib' -a "$OS" != 'Linux' \) ] ; then
+        Cwd=`pwd`
+        ssh -n mez 'hostname' >> /dev/null && Exit=0 || Exit="$?"
+        if [ $Exit -ne 0 ] ; then
+         touch $HOME/tmp/qsub_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; mez not reachable ; will attempt in a short while qsub $*" >> $HOME/tmp/qsub_log
+         touch $HOME/problem_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; mez not reachable ; will attempt in a short while qsub $*" >> $HOME/problem_log
+         sleep 180
+        fi
+        if [ -n "$qsublog" -a \( "$qsublog" = 'on' -o "$qsublog" = 'yes' \) ]  ; then
+         if [ -n "$topdog" ]  ; then
+          exec ssh mez "cd $Cwd $Qextra2 ; setenv qsublog $qsublog ; setenv topdog $topdog ; qsub $*" && Exit=0 || Exit="$?"
+          if [ $Exit -ne 0 ] ; then
+           touch $HOME/tmp/qsub_log
+           echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+           touch $HOME/problem_log
+           echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+           exit $Exit
+          fi
+         else
+          exec ssh mez "cd $Cwd $Qextra2 ; setenv qsublog $qsublog ; qsub $*" && Exit=0 || Exit="$?"
+          if [ $Exit -ne 0 ] ; then
+           touch $HOME/tmp/qsub_log
+           echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+           touch $HOME/problem_log
+           echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+           exit $Exit
+          fi
+         fi
+        else
+         if [ -n "$topdog" ]  ; then
+          exec ssh mez "cd $Cwd $Qextra2 ; setenv topdog $topdog ; qsub $*" && Exit=0 || Exit="$?"
+          if [ $Exit -ne 0 ] ; then
+           touch $HOME/tmp/qsub_log
+           echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+           touch $HOME/problem_log
+           echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+           exit $Exit
+          fi
+         else
+          exec ssh mez "cd $Cwd $Qextra2 ; qsub $*" && Exit=0 || Exit="$?"
+          if [ $Exit -ne 0 ] ; then
+           touch $HOME/tmp/qsub_log
+           echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/tmp/qsub_log
+           touch $HOME/problem_log
+           echo "`date`; $HOSTID: Error; Exit=$Exit; failed qsub $*" >> $HOME/problem_log
+           exit $Exit
+          fi
+         fi
+        fi
+    elif [ "$qName" = 'dataq' -a "$HOSTIDf" != 'dat' ] ; then
+        Cwd=`pwd`
+        if [ -n "$qsublog" -a \( "$qsublog" = 'on' -o "$qsublog" = 'yes' \) ]  ; then
+         ssh -n dataq 'hostname' >> /dev/null && Exit=0 || Exit="$?"
+         if [ $Exit -ne 0 ] ; then
+          touch $HOME/tmp/qsub_log
+          echo "`date`; $HOSTID: Error; Exit=$Exit; dataq not reachable ; will attempt in a short while qsub $*" >> $HOME/tmp/qsub_log
+          touch $HOME/problem_log
+          echo "`date`; $HOSTID: Error; Exit=$Exit; dataq not reachable ; will attempt in a short while qsub $*" >> $HOME/problem_log
+          sleep 180
+         fi
+         if [ -n "$topdog" ]  ; then
+          exec ssh dataq "cd $Cwd $Qextra2 ; setenv qsublog $qsublog ; setenv topdog $topdog ; qsub $*" && Exit=0 || Exit="$?"
+          if [ $Exit -ne 0 ] ; then
+           touch $HOME/tmp/qsub_log
+           echo "`date`; $HOSTID: Error; failed qsub $*" >> $HOME/tmp/qsub_log
+           exit $Exit
+          fi
+         else
+          exec ssh dataq "cd $Cwd $Qextra2 ; setenv qsublog $qsublog ; qsub $*" && Exit=0 || Exit="$?"
+          if [ $Exit -ne 0 ] ; then
+           touch $HOME/tmp/qsub_log
+           echo "`date`; $HOSTID: Error; failed qsub $*" >> $HOME/tmp/qsub_log
+           exit $Exit
+          fi
+         fi
+        else
+         if [ -n "$topdog" ]  ; then
+          exec ssh dataq "cd $Cwd $Qextra2 ; setenv topdog $topdog ; qsub $*" && Exit=0 || Exit="$?"
+          if [ $Exit -ne 0 ] ; then
+           touch $HOME/tmp/qsub_log
+           echo "`date`; $HOSTID: Error; failed qsub $*" >> $HOME/tmp/qsub_log
+           exit $Exit
+          fi
+         else
+          exec ssh dataq "cd $Cwd $Qextra2 ; qsub $*" && Exit=0 || Exit="$?"
+          if [ $Exit -ne 0 ] ; then
+           touch $HOME/tmp/qsub_log
+           echo "`date`; $HOSTID: Error; failed qsub $*" >> $HOME/tmp/qsub_log
+           exit $Exit
+          fi
+         fi
+        fi
+     # fi
+    fi
+#!!!!
+    if [ "$Batch_mode" = 'LoadLvlr' ] ; then 
+# set -x
+#!!!!
+    # LoadLeveler case translate and submit...
+#????
+     LOGNAME=${LOGNAME:=`logname`}
+     PRFX=`echo $LOGNAME | cut -c1-4`
+     if [ -d "/data/ords/${PRFX}/${LOGNAME}/." ] ; then
+      LOADL_spool_dir='/data/ords/acrn/acrnsrc/LOADL_spool_dir'
+     else
+      LOADL_spool_dir='/home/crb_ccrn/pollux/acrn/src/LOADL_spool_dir'
+     fi
+     stamp="${HOSTID}_"`date +%Y%j%H%M%S`
+     USR=${USR:=`logname | sed -e 's/^....//'`}
+     TMPJOBCMDFILE="${LOADL_spool_dir}/lltmpjbcmd_${USR}_${stamp}_$$"
+     CKPTFILE="ckpt_file_${USR}_${stamp}_$$"
+     RMFILES="$TMPJOBCMDFILE"
+     # trap "(sleep 20 ; rm -f $TMPJOBCMDFILE) &" 0
+     
+     # Set defaults...
+
+     # Preemption=1 # target cluster where jobs will be subject to preemption
+     # Preemption=0 # target cluster where jobs will not be subject to preemption
+     # class:
+     JOBCLASS='development'
+     JOBMEMORY=''
+     HJOBMEMORY=''
+     if [ "$qName" = 'hadar' ] ; then
+       if [ "$topdog" = 'yes' -a \( "$LOGNAME" = 'acrnmr5' -o "$LOGNAME" = 'acrnmr6' -o "$LOGNAME" = 'acrnpd6' -o "$LOGNAME" = 'acrnpd7' \) ] ; then
+         JOBCLASS='projects'
+       elif [ "$premtn" = 'yes' ] ; then
+         JOBCLASS='preemptable'
+       else
+         JOBCLASS='development'
+       fi
+        #Preemption=1
+         Preemption=0
+     elif [ "$qName" = 'spica' ] ; then
+       if [ "$topdog" = 'yes' -a \( "$LOGNAME" = 'acrnmr5' -o "$LOGNAME" = 'acrnmr6' -o "$LOGNAME" = 'acrnpd6' -o "$LOGNAME" = 'acrnpd7' \) ] ; then
+         JOBCLASS='projects'
+       elif [ "$premtn" = 'yes' ] ; then
+         JOBCLASS='preemptable'
+       else
+         JOBCLASS='development'
+       fi
+         Preemption=1
+        #Preemption=0
+     # elif [ "$qName" = 'maia' ] ; then
+     #   # JOBCLASS='maia_dev'
+     #     JOBCLASS='development'
+     #     Preemption=1
+     #   # Preemption=0
+     # elif [ "$qName" = 'saiph' ] ; then
+     #   # JOBCLASS='development'
+     #   if [ "$topdog" = 'yes' -a \( "$LOGNAME" = 'acrnmr5' -o "$LOGNAME" = 'acrnmr6' -o "$LOGNAME" = 'acrnpd6' -o "$LOGNAME" = 'acrnpd7' \) ] ; then
+     #     JOBCLASS='projects'
+     #   else
+     #     JOBCLASS='development'
+     #   fi
+     #     Preemption=1
+     # elif [ "$qName" = 'zeta' ] ; then
+     #   # JOBCLASS='zeta_dev'
+     #   if [ "$topdog" = 'yes' -a \( "$LOGNAME" = 'acrnmr5' -o "$LOGNAME" = 'acrnmr6' -o "$LOGNAME" = 'acrnpd6' -o "$LOGNAME" = 'acrnpd7' \) ] ; then
+     #     JOBCLASS='projects'
+     #   else
+     #     JOBCLASS='development'
+     #   fi
+     #    #Preemption=1
+     #     Preemption=0
+     # elif [ "$qName" = 'algol' ] ; then
+     #   if [ "$topdog" = 'yes' -a \( "$LOGNAME" = 'acrnmr5' -o "$LOGNAME" = 'acrnmr6' -o "$LOGNAME" = 'acrnpd6' -o "$LOGNAME" = 'acrnpd7' \) ] ; then
+     #     JOBCLASS='projects'
+     #   else
+     #     JOBCLASS='development'
+     #   fi
+     #    #Preemption=1
+     #     Preemption=0
+     fi
+
+     # job_type: 
+     JOBTYPE='serial'
+
+     # ConsumableCpus:
+
+     JOBPES='1'
+
+     while [ $# -gt 0 ]
+     do
+       case "$1" in
+         -c) # Ignore
+             shift
+             ;;
+        -mu) # Ignore
+             shift
+             ;;
+        -lu) # setup based on maximum number of cpu per process
+             JOBTYPE='parallel'
+             shift
+             if [ "$openmp" = 'on' ] ; then
+              JOBTYPEP='openmp'
+             else
+              JOBTYPEP='multi'
+             fi
+             JOBPES="$1"
+             ;;
+        -pe) # Allow setting based on SGE parallel environment switch.
+             JOBTYPE='parallel'
+             shift
+             JOBTYPEP=${JOBTYPEP:="$1"}
+             shift
+             JOBPES="$1"
+             ;;
+         -q) # queue name
+             shift
+             # JOBCLASS=$1
+             ;;
+         -e) # error log location
+             shift
+             JOBERRLOG=`echo $1 | sed -n -e 's/^.*://' -e '1,$p'`
+             ;;
+        -eo) # both logs in same file
+             JOBEO=EO
+             ;;
+         -o) # output log location
+             shift
+             JOBLOG=`echo $1 | sed -n -e 's/^.*://' -e '1,$p'`
+             ;;
+         -r) # job identification
+             shift
+             # JOBNAME=`echo $1 | cut -c1-20`
+             JOBNAME=$1
+             ;;
+        -lT) # time limit
+             shift
+     #       JOBTIME=$1
+             JOBTIME=${JOBTIME:=$1}
+             ;;
+        -lR) # time limit
+             shift
+     #       JOBTIME=$1
+             JOBTIME=${JOBTIME:=$1}
+             ;;
+        -lM) # memory limit
+             shift
+     #       JOBMEMORY=$1
+             JOBMEMORY=`echo $1 |tr '[a-z]' '[A-Z]' | sed -n -e 's/B//' -e '1,$p'`
+             JOBMEMORY=${JOBMEMORY:='1000M'}
+             ;;
+          *) # script to execute
+             if [ -f $1 ] ; then
+              JOBSCRIPT=$1
+             else
+              JOBRest="$JOBRest $1"
+             fi
+             ;;
+       esac
+       shift
+     done
+     HMaxMemoryPerNode=''
+     HJOBMEMORY=${JOBMEMORY:-'1500M'}
+     tUnIt=`echo $HJOBMEMORY | tr '[a-z]' '[A-Z]' | sed -n -e 's/^.*M/M/p'`
+     tUnIt=${tUnIt:=`echo $HJOBMEMORY | tr '[a-z]' '[A-Z]' | sed -n -e 's/^.*G/G/p'`}
+     if [ -n "$tUnIt" -a "$tUnIt" = 'M' ] ; then
+      tJOBMEMORY=`echo ${HJOBMEMORY} | tr '[a-z]' '[A-Z]' | sed -n -e 's/M//' -e '1,$p'`
+      if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -gt 51000 ] ; then
+       HMaxMemoryPerNode='102'
+      else
+       HMaxMemoryPerNode='51'
+      fi
+     elif [ -n "$tUnIt" -a "$tUnIt" = 'G' ] ; then
+      tJOBMEMORY=`echo ${HJOBMEMORY} | tr '[a-z]' '[A-Z]' | sed -n -e 's/G//' -e '1,$p'`
+      if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -gt 51 ] ; then
+       HMaxMemoryPerNode='102'
+      else
+       HMaxMemoryPerNode='51'
+      fi
+     fi
+     HMaxMemoryPerNode=${HMaxMemoryPerNode:='51'}
+     HJOBMEMORY="$HMaxMemoryPerNode"'G'
+        
+     tJOBMEMORY=''
+     tUnIt=''
+     
+     # Ensure "Qnnode" is set and "JOBTYPE" is defined accordingly.
+     # Enforce for Qnnode = 1 & nproc = 1,...,8  --> 'serial'
+     #                (ie. OpenMP on single node --> 'serial')
+     #         for "parallel":
+     #              nproc=1,2,4 or 8 (only) for MPI tasks.
+
+     Qnnode=${Qnnode:=1}
+     if [ "$Qnnode" -gt 1 ] ; then
+      # MPI job
+      JOBTYPE='parallel'
+      Ntasks=${Qnnode:='1'}
+      if [ "$qName" = 'spica' ] ; then
+        #MaxMemoryPerNode=`expr 116 \* 1000`
+        #MaxMemoryPerNode=`expr 102 \* 1000`
+        #MaxMemoryPerNode=`expr 51 \* 1000`
+         MaxMemoryPerNode=`expr $HMaxMemoryPerNode \* 1000`
+         if [ "$premtn" = 'yes' ] ; then MaxMemoryPerNode=`expr 51 \* 1000` ; fi   
+      elif [ "$qName" = 'hadar' ] ; then
+        #MaxMemoryPerNode=`expr 116 \* 1000`
+        #MaxMemoryPerNode=`expr 102 \* 1000`
+        #MaxMemoryPerNode=`expr 51 \* 1000`
+         MaxMemoryPerNode=`expr $HMaxMemoryPerNode \* 1000`
+         if [ "$premtn" = 'yes' ] ; then MaxMemoryPerNode=`expr 51 \* 1000` ; fi   
+      # elif [ "$qName" = 'maia' -o "$qName" = 'zeta' -o "$qName" = 'saiph' ] ; then
+      #  #MaxMemoryPerNode='60000'
+      #  #MaxMemoryPerNode='56000'
+      #  # Adjust for CMC lowering max memory from 57GB to 52GB...
+      #  #MaxMemoryPerNode='52000'
+      #   MaxMemoryPerNode=`expr 52 \* 1024`
+      # elif [ "$qName" = 'algol' ] ; then
+      #  # MaxMemoryPerNode=`expr 250 \* 1024`
+      #  # MaxMemoryPerNode=`expr 230 \* 1024`
+      #  # MaxMemoryPerNode=`expr 234 \* 1024`
+      #    MaxMemoryPerNode=`expr 234 \* 1000`
+      # # elif [ "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+      #   # Expected : 128GB/QCM
+      #   #MaxMemoryPerNode=`expr 117 \* 1000`
+      # elif [ "$qName" = 'rigel' ] ; then
+      #   MaxMemoryPerNode='30000'
+      else
+        MaxMemoryPerNode='15000'
+      fi
+      if [ -z "$Qgeometry" ] ; then
+       if [ -n "$Qphys_node" ] ; then
+        if [ "$Qphys_node" -gt "$Qnnode" ] ; then
+          touch $HOME/tmp/qsub_log
+          echo "`date`; $HOSTID: Error; Sorry, Invalid setting of phys_node=${phys_node} exceeding $Qnnode MPI tasks!" >> $HOME/tmp/qsub_log
+          echo "QSUB: Sorry, Invalid setting of phys_node=${phys_node} which"
+          echo "             is exceeding $Qnnode MPI tasks!"
+          exit -1
+        fi
+        Nodes="$Qphys_node"
+        if [ "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+         Taskspernode=`expr $Qnnode / $Nodes `
+         MaxThrdspernode=`expr $Taskspernode \* $JOBPES`
+         if [ "$MaxThrdspernode" -le 128 ] ; then
+          CccMA_MCM='on'
+         fi
+         JOBPES=`expr 64 / $Taskspernode`
+         if [ "$JOBPES" -lt 1 ] ; then
+           JOBPES=1
+         fi
+         JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
+        # elif [ "$qName" = 'maia' -o "$qName" = 'zeta' -o "$qName" = 'saiph' ] ; then
+        #  Taskspernode=`expr $Qnnode / $Nodes `
+        #  MaxThrdspernode=`expr $Taskspernode \* $JOBPES`
+        #  if [ "$MaxThrdspernode" -le 32 ] ; then
+        #   CccMA_MCM='on'
+        #  fi
+        #  JOBPES=`expr 16 / $Taskspernode`
+        #  if [ "$JOBPES" -lt 1 ] ; then
+        #    JOBPES=1
+        #  fi
+        #  JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
+        # elif [ "$qName" = 'algol' ] ; then
+        #  Taskspernode=`expr $Qnnode / $Nodes `
+        #  MaxThrdspernode=`expr $Taskspernode \* $JOBPES`
+        #  if [ "$MaxThrdspernode" -le 128 ] ; then
+        #   CccMA_MCM='on'
+        #  fi
+        #  JOBPES=`expr 32 / $Taskspernode`
+        #  if [ "$JOBPES" -lt 1 ] ; then
+        #    JOBPES=1
+        #  fi
+        #  JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
+        else
+         Taskspernode=`expr $Qnnode / $Nodes `
+         MaxThrdspernode=`expr $Taskspernode \* $JOBPES`
+         JOBPES=`expr 8 / $Taskspernode`
+         if [ "$JOBPES" -lt 1 ] ; then
+           JOBPES=1
+         fi
+       #   if [ "$qName" = 'rigel' ] ; then
+       #    if [ "$MaxThrdspernode" -le 16 ] ; then
+       #     CccMA_MCM='on'
+       #    fi
+       #   fi
+         JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
+        fi
+       else # -n "$Qphys_node"
+        if [ "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+         if [ "$JOBPES" -eq 1 ] ; then
+          BLOCKING=64
+         elif [ "$JOBPES" -eq 2 ] ; then
+          BLOCKING=32
+         elif [ "$JOBPES" -eq 4 ] ; then
+          BLOCKING=16
+         #BLOCKING=2
+         elif [ "$JOBPES" -le 8 ] ; then
+          JOBPES=8
+          BLOCKING=8
+         elif [ "$JOBPES" -le 16 ] ; then
+          JOBPES=16
+          BLOCKING=4
+         elif [ "$JOBPES" -le 32 ] ; then
+          JOBPES=32
+          BLOCKING=2
+         else
+          JOBPES=64
+          BLOCKING=1
+         fi
+         if [ "$BLOCKING" -gt "$Qnnode" ] ; then
+          BLOCKING="$Qnnode"
+         fi
+         Taskspernode="$BLOCKING"
+         JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
+         CPUpertask=${JOBPES}
+         TtlCPU=`expr $Ntasks \* $CPUpertask`
+         Tmphold=`expr 31 + $TtlCPU`
+         Nodes=`expr $Tmphold / 32`
+         TTLTasks=`expr $Nodes \* $Taskspernode`
+         if [ "$TTLTasks" -ne "$Qnnode" ] ; then
+          touch $HOME/tmp/qsub_log
+          echo "`date`; $HOSTID: Error; Sorry, $Qnnode MPI tasks is not allowed; (no partial) node(s) use!" >> $HOME/tmp/qsub_log
+          echo "QSUB: Sorry, $Qnnode MPI tasks is not allowed since the total number "
+          echo "             of tasks must maps into full (no partial) node(s) use!"
+          exit -1
+         fi 
+        # elif [ "$qName" = 'maia' -o "$qName" = 'zeta' -o "$qName" = 'saiph' ] ; then
+        #  if [ "$JOBPES" -eq 1 ] ; then
+        #   BLOCKING=16
+        #  elif [ "$JOBPES" -eq 2 ] ; then
+        #   BLOCKING=8
+        #  elif [ "$JOBPES" -le 4 ] ; then
+        #   JOBPES=4
+        #   BLOCKING=4
+        #  elif [ "$JOBPES" -le 8 ] ; then
+        #   JOBPES=8
+        #   BLOCKING=2
+        #  else
+        #   JOBPES=16
+        #   BLOCKING=1
+        #  fi
+        #  if [ "$BLOCKING" -gt "$Qnnode" ] ; then
+        #   BLOCKING="$Qnnode"
+        #  fi
+        #  Taskspernode="$BLOCKING"
+        #  JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
+        #  CPUpertask=${JOBPES}
+        #  TtlCPU=`expr $Ntasks \* $CPUpertask`
+        #  Tmphold=`expr 15 + $TtlCPU`
+        #  Nodes=`expr $Tmphold / 16`
+        #  TTLTasks=`expr $Nodes \* $Taskspernode`
+        #  if [ "$TTLTasks" -ne "$Qnnode" ] ; then
+        #   touch $HOME/tmp/qsub_log
+        #   echo "`date`; $HOSTID: Error; Sorry, $Qnnode MPI tasks is not allowed; (no partial) node(s) use!" >> $HOME/tmp/qsub_log
+        #   echo "QSUB: Sorry, $Qnnode MPI tasks is not allowed since the total number "
+        #   echo "             of tasks must maps into full (no partial) node(s) use!"
+        #   exit -1
+        #  fi 
+        # elif [ "$qName" = 'algol' ] ; then
+        #  if [ "$JOBPES" -eq 1 ] ; then
+        #   BLOCKING=32
+        #  elif [ "$JOBPES" -eq 2 ] ; then
+        #   BLOCKING=16
+        #  #BLOCKING=2
+        #  elif [ "$JOBPES" -le 4 ] ; then
+        #   JOBPES=8
+        #   BLOCKING=8
+        #  elif [ "$JOBPES" -le 8 ] ; then
+        #   JOBPES=8
+        #   BLOCKING=4
+        #  elif [ "$JOBPES" -le 16] ; then
+        #   JOBPES=16
+        #   BLOCKING=2
+        #  else
+        #   JOBPES=32
+        #   BLOCKING=1
+        #  fi
+        #  if [ "$BLOCKING" -gt "$Qnnode" ] ; then
+        #   BLOCKING="$Qnnode"
+        #  fi
+        #  Taskspernode="$BLOCKING"
+        #  JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
+        #  CPUpertask=${JOBPES}
+        #  TtlCPU=`expr $Ntasks \* $CPUpertask`
+        #  Tmphold=`expr 31 + $TtlCPU`
+        #  Nodes=`expr $Tmphold / 32`
+        #  TTLTasks=`expr $Nodes \* $Taskspernode`
+        #  if [ "$TTLTasks" -ne "$Qnnode" ] ; then
+        #   touch $HOME/tmp/qsub_log
+        #   echo "`date`; $HOSTID: Error; Sorry, $Qnnode MPI tasks is not allowed; (no partial) node(s) use!" >> $HOME/tmp/qsub_log
+        #   echo "QSUB: Sorry, $Qnnode MPI tasks is not allowed since the total number "
+        #   echo "             of tasks must maps into full (no partial) node(s) use!"
+        #   exit -1
+        #  fi 
+        else
+         if [ "$JOBPES" -eq 1 ] ; then
+          BLOCKING=8
+         elif [ "$JOBPES" -eq 2 ] ; then
+          BLOCKING=4
+         elif [ "$JOBPES" -le 4 ] ; then
+          JOBPES=4
+          BLOCKING=2
+         else
+          JOBPES=8
+          BLOCKING=1
+         fi
+         if [ "$BLOCKING" -gt "$Qnnode" ] ; then
+          BLOCKING="$Qnnode"
+         fi
+         Taskspernode="$BLOCKING"
+         CPUpertask=${JOBPES}
+         TtlCPU=`expr $Ntasks \* $CPUpertask`
+         Tmphold=`expr 7 + $TtlCPU`
+         Nodes=`expr $Tmphold / 8`
+         TTLTasks=`expr $Nodes \* $Taskspernode`
+         if [ "$TTLTasks" -ne "$Qnnode" ] ; then
+          touch $HOME/tmp/qsub_log
+          echo "`date`; $HOSTID: Error; Sorry, $Qnnode MPI tasks is not allowed; (no partial) node(s) use!" >> $HOME/tmp/qsub_log
+          echo "QSUB: Sorry, $Qnnode MPI tasks is not allowed since the total number "
+          echo "             of tasks must maps into full (no partial) node(s) use!"
+          exit -1
+         fi 
+         JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
+        fi
+
+       fi #  -n "$Qphys_node"
+
+      else  # -z "$Qgeometry"
+       
+       # Figure out from "Qgeometry" setting, the number of physical nodes,
+       # total number of tasks and maximum number of tasks per node.
+       # Then set other parameters accordingly. 
+       
+       QGlist=`echo "$Qgeometry" | sed -e 's/[{()}]\{1,\}/ /g' `
+       QGnode=0
+       QGmax_tasks_per_node=0
+       QGmax_tasks=0
+#      set -x
+       for QGtasks in $QGlist
+        do
+         QGnode=` expr $QGnode + 1`
+         QGtasks_per_node=`echo $QGtasks | $AWK -F, '{print NF}'`
+         QGtasks_per_node=${QGtasks_per_node:-'0'}
+         QGmax_tasks=` expr $QGmax_tasks + $QGtasks_per_node `
+         if [ "$QGtasks_per_node" -gt $QGmax_tasks_per_node ] ; then
+          QGmax_tasks_per_node=$QGtasks_per_node
+         fi
+        done
+
+       if [ "$QGmax_tasks" -ne "$Qnnode" ] ; then
+         touch $HOME/tmp/qsub_log
+         echo "`date`; $HOSTID: Error; Sorry, $Qnnode MPI tasks is not consistent with geometry $QGmax_tasks total MPI tasks!" >> $HOME/tmp/qsub_log
+         echo "QSUB: Sorry, Invalid setting of specified $Qnnode MPI tasks which"
+         echo "             is not consistent with geometry $QGmax_tasks total MPI tasks!"
+         exit -1
+       fi
+       Nodes="$QGnode"
+       Qnnode="$QGmax_tasks"
+       Taskspernode="$QGmax_tasks_per_node"
+       if [ "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+        MaxThrdspernode=`expr $Taskspernode \* $JOBPES`
+        if [ "$MaxThrdspernode" -le 64 ] ; then
+         CccMA_MCM='on'
+        fi
+        JOBPES=`expr 64 / $Taskspernode`
+        if [ "$JOBPES" -lt 1 ] ; then
+          JOBPES=1
+        fi
+        JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
+       # elif [ "$qName" = 'maia' -o "$qName" = 'zeta' -o "$qName" = 'saiph' ] ; then
+       #  MaxThrdspernode=`expr $Taskspernode \* $JOBPES`
+       #  if [ "$MaxThrdspernode" -le 32 ] ; then
+       #   CccMA_MCM='on'
+       #  fi
+       #  JOBPES=`expr 16 / $Taskspernode`
+       #  if [ "$JOBPES" -lt 1 ] ; then
+       #    JOBPES=1
+       #  fi
+       #  JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
+       # elif [ "$qName" = 'algol' ] ; then
+       #  MaxThrdspernode=`expr $Taskspernode \* $JOBPES`
+       #  if [ "$MaxThrdspernode" -le 128 ] ; then
+       #   CccMA_MCM='on'
+       #  fi
+       #  JOBPES=`expr 32 / $Taskspernode`
+       #  if [ "$JOBPES" -lt 1 ] ; then
+       #    JOBPES=1
+       #  fi
+       #  JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
+       else
+        MaxThrdspernode=`expr $Taskspernode \* $JOBPES`
+        JOBPES=`expr 8 / $Taskspernode`
+        if [ "$JOBPES" -lt 1 ] ; then
+          JOBPES=1
+        fi
+       #  if [ "$qName" = 'rigel' ] ; then
+       #   if [ "$MaxThrdspernode" -le 16 ] ; then
+       #    CccMA_MCM='on'
+       #   fi
+       #  fi
+        JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
+       fi
+
+      fi # -z "$Qgeometry"
+     else
+#     if [ "$JOBPES" -eq 1 ] ; then
+       JOBTYPE='serial'
+       if [ "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+        if [ "$JOBPES" -gt 64 ] ; then
+         JOBPES=64
+        fi
+       # elif [ "$qName" = 'maia' -o "$qName" = 'zeta' -o "$qName" = 'saiph' ] ; then
+       #  if [ "$JOBPES" -gt 16 ] ; then
+       #   JOBPES=16
+       #  fi
+       # elif [ "$qName" = 'algol' ] ; then
+       #  if [ "$JOBPES" -gt 32 ] ; then
+       #   JOBPES=32
+       #  fi
+       else
+        if [ "$JOBPES" -gt 8 ] ; then
+         JOBPES=8
+        fi
+       fi
+#     else
+#      # OpenMP case on single node
+#      JOBPES=8
+#     fi
+     fi
+
+     # Set default time limit to 10 minutes...
+     JOBTIME=${JOBTIME:='600'}
+#BG  # Enforce selective background running on rigel's head node.     
+#BG  if [ "$qName" = 'rigel' -a "$OS" = 'AIX' -a "$JOBTYPE" = 'serial' -a "$JOBPES" -eq 1 -a "$JOBTIME" -le 900 ] ; then
+#BG   Cwd=`pwd`
+#BG   exec rsh ${qName} "cd $Cwd ; setenv rigelbg 'yes' ;  qsub $dirctv ; unsetenv rigelbg"
+#BG  fi
+
+#BG  # Enforce selective background running on maia head node.     
+#BG  if [ "$qName" = 'maia' -a "$OS" = 'AIX' -a "$JOBTYPE" = 'serial' -a "$JOBPES" -eq 1 -a "$JOBTIME" -le 900 ] ; then
+#BG   Cwd=`pwd`
+#BG   exec rsh ${qName} "cd $Cwd ; setenv maiabg 'yes' ;  qsub $dirctv ; unsetenv maiabg"
+#BG  fi
+
+#BG  # Enforce selective background running on zeta head node.     
+#BG  if [ "$qName" = 'zeta' -a "$OS" = 'AIX' -a "$JOBTYPE" = 'serial' -a "$JOBPES" -eq 1 -a "$JOBTIME" -le 900 ] ; then
+#BG   Cwd=`pwd`
+#BG   exec rsh ${qName} "cd $Cwd ; setenv zetabg 'yes' ;  qsub $dirctv ; unsetenv zetabg"
+#BG  fi
+
+     # current pwd is job's pwd
+     JOBPWD=$(pwd)
+     # get user's home directory
+     JOBHOMEDIR=$HOME
+     # put output in .queue subdirectory
+     if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/.queue/." -a "$SITE_ID" = 'Dorval' ] ; then
+      JOBQUEUEDIR="${JHOME}/.queue"
+     else
+      JOBQUEUEDIR=${JOBHOMEDIR}/.queue
+     fi
+     # use jobname from command line or make one up
+     # JOBNAME=${JOBNAME-${JOBSCRIPT-stdin}}
+     # JOBNAME=${JOBNAME-`basename ${JOBSCRIPT} | cut -c1-20`}
+     JOBNAME=${JOBNAME-`basename ${JOBSCRIPT}`}
+     JOBNAME=${JOBNAME-stdin}
+     
+     # If jobscript is not specified, then read from stdin.
+     if [ -z "$JOBSCRIPT" ] ; then
+         JOBSCRIPT="$LOADL_spool_dir/${JOBNAME}_lljbscrpt_${USR}_${stamp}_$$"
+         RMFILES="$RMFILES $JOBSCRIPT"
+     #   trap "(sleep 20 ; rm -f $TMPJOBCMDFILE $JOBSCRIPT) &" 0
+         cat > $JOBSCRIPT
+         if [ -s "$JOBSCRIPT" ] ; then
+          :
+         else
+          (\rm -f $JOBSCRIPT || : )
+          touch $HOME/tmp/qsub_log
+          echo "`date`; $HOSTID: Error; Sorry, unable to proceed due to invalid/empty input script file!" >> $HOME/tmp/qsub_log
+          echo "$0 : Sorry, unable to proceed due to invalid/empty input script file!"
+          exit -1
+         fi
+     else
+       if [ -s "$JOBSCRIPT" ] ; then
+        JOBSCRIPTN="$LOADL_spool_dir/${JOBNAME}_lljbscrpt_${USR}_${stamp}_$$"
+        \cp $JOBSCRIPT $JOBSCRIPTN
+        JOBSCRIPT="$JOBSCRIPTN"
+        RMFILES="$RMFILES $JOBSCRIPT"
+       else
+        touch $HOME/tmp/qsub_log
+        echo "`date`; $HOSTID: Error; Sorry, unable to proceed due to invalid/empty $JOBSCRIPT input script file!" >> $HOME/tmp/qsub_log
+        echo "$0 : Sorry, unable to proceed due to invalid/empty $JOBSCRIPT input script file!"
+        exit -1
+       fi
+     fi
+     chmod u+x $JOBSCRIPT
+     
+     # setup output and error logs
+     # if error and standard output to same file
+     if [ "$JOBEO" = EO ] ; then
+         # use standard output if it has been specified
+         if [ -n "$JOBLOG" ] ; then
+           JOBERRLOG=$JOBLOG
+         # or use error output if it has been specified
+         elif [ -n "$JOBERRLOG" ] ; then
+           JOBLOG=$JOBERRLOG
+         # or use defaults
+         else
+           JOBLOG=${JOBLOG-${JOBQUEUEDIR}/${JOBNAME}'.az.$(Cluster).$(Process).out'}
+           JOBERRLOG=$JOBLOG
+         fi
+     else
+         # otherwise make sure that defaults are set
+         if [ -z "$JOBLOG" ] ; then
+          JOBLOG=${JOBQUEUEDIR}/${JOBNAME}'.az.$(Cluster).$(Process).out'
+         fi
+         if [ -z "$JOBERRLOG" ] ; then
+          JOBERRLOG=${JOBQUEUEDIR}/${JOBNAME}'.az.$(Cluster).$(Process).err'
+         fi
+     fi
+
+     # if [  "$JOBCLASS" = 'projects' -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 ] ; then
+     if [  \( "$JOBCLASS" = 'projects' -o "$JOBCLASS" = 'preemptable' \)  -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 ] ; then
+       JOBCLASS='development'
+     fi
+   # if [ "$JOBCLASS" = 'development' -a "$qName" = 'algol' ] ; then
+   #  if [ "$JOBTIME" -le 1800 ] ; then
+   #   JOBCLASS='short_dev'
+   # #else
+   # # JOBCLASS='long_dev'
+   #  fi
+   # fi
+   # if [ \( "$qName" = 'hadar' -o "$qName" = 'spica' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$JOBTIME" -eq 1797 ] ; then
+   # if [ \( "$qName" = 'hadar' -o "$qName" = 'spica' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a \( "$JOBTIME" -eq 1797 -o \( "$besc" = 'on' -a "$mode" = 'write' \) \) ] ; then
+   # if [ \( "$qName" = 'hadar' -o "$qName" = 'spica' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a \( "$JOBTIME" -eq 1797 -o "$besc" = 'on' \) ] ; then
+     if [ \( "$qName" = 'hadar' -o "$qName" = 'spica' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$besc" = 'on' ] ; then
+     #if [ "$JOBTIME" -lt 1800 ] ; then JOBTIME=1800 ; fi
+     #JOBTIME=1800
+      JOBTIME=2700
+     #JOBCLASS='dev_xfer'
+      JOBCLASS='cfs_xfer'
+     elif [ \( "$qName" = 'hadar' -o "$qName" = 'spica' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$JOBTIME" -lt 1800 ] ; then
+      JOBTIME=1800
+     fi
+
+     # create loadl command file
+if [ "$CCCSHELL" = '/bin/bash' ] ; then 
+ QSUBBSHELL="$CCCSHELL"
+else
+ QSUBBSHELL='/bin/ksh'
+fi
+     cat > $TMPJOBCMDFILE << EOF
+#!${QSUBBSHELL}
+# @ job_type = $JOBTYPE
+# @ job_name = $JOBNAME
+# @ executable = $JOBSCRIPT
+# @ initialdir = /tmp
+# @ input = /dev/null
+# @ output = $JOBLOG
+# @ error = $JOBERRLOG
+# @ class = $JOBCLASS
+EOF
+unset QSUBBSHELL
+# if [ -n "$Preemption" ] ; then
+# ## if [ -n "$Preemption" -a "$qName" != 'saiph' ] ; then
+# ## if [ -n "$Preemption" -a "$qName" = 'zeta' ] ; then
+#  if [ "$qName" != 'spica' -a "$qName" != 'hadar' ] ; then
+#   echo "# @ preemption_ok = $Preemption" >> $TMPJOBCMDFILE
+#  fi
+# fi
+if [ -n "$Qdelaymin" ] ; then
+ TZ=UTC0; export TZ
+ if [ "$Qdelaymin" -gt 0 ] ; then
+  DatTimDlyx=`lldatimp ${Qdelaymin}`
+  echo "# @ startdate = $DatTimDlyx" >> $TMPJOBCMDFILE
+ fi
+fi
+# ##### @ initialdir = $JOBHOMEDIR
+     
+#    echo "# @ notify_user = $USER@ec.gc.ca" >> $TMPJOBCMDFILE
+#    LOGNAME=${LOGNAME:=`logname | sed -e 's/^....//'`}
+     LOGNAME=${LOGNAME:=`logname`}
+     echo "# @ notify_user = $LOGNAME@ec.gc.ca" >> $TMPJOBCMDFILE
+#    echo "# @ notification = complete" >> $TMPJOBCMDFILE
+     echo "# @ notification = error " >> $TMPJOBCMDFILE
+#    echo "# @ notification = never" >> $TMPJOBCMDFILE
+#    echo "# @ checkpoint = no" >> $TMPJOBCMDFILE
+#    echo "# @ restart = no" >> $TMPJOBCMDFILE
+#    if [ "$JOBTYPE" = 'serial' -a "$qName" = 'algol' ] ; then
+     if [ "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+     #echo "# @ checkpoint = yes" >> $TMPJOBCMDFILE
+      echo "# @ checkpoint = no" >> $TMPJOBCMDFILE
+     # elif [ "$qName" = 'algol' ] ; then
+     #  echo "# @ checkpoint = no" >> $TMPJOBCMDFILE
+     else
+      echo "# @ checkpoint = yes" >> $TMPJOBCMDFILE
+     fi
+     if [ "$qName" = 'hadar' ] ; then
+      echo '# @ ckpt_dir = /fs/dev/crb/had_src/LOADL_ckpt_dir' >> $TMPJOBCMDFILE
+     elif [ "$qName" = 'spica' ] ; then
+      echo '# @ ckpt_dir = /fs/dev/crb/spd_src/LOADL_ckpt_dir' >> $TMPJOBCMDFILE
+#      elif [ "$qName" = 'saiph' ] ; then
+#      #echo '# @ ckpt_dir = /fs/saiph/crb/sad_src/LOADL_ckpt_dir' >> $TMPJOBCMDFILE
+#       echo '# @ ckpt_dir = /fs/dev/crb/mad_src/LOADL_ckpt_dir' >> $TMPJOBCMDFILE
+#      elif [ "$qName" = 'maia' -o "$qName" = 'zeta' ] ; then
+#       echo '# @ ckpt_dir = /fs/dev/crb/mad_src/LOADL_ckpt_dir' >> $TMPJOBCMDFILE
+# #    elif [ "$qName" = 'algol' -a "$JOBTYPE" != 'serial' ] ; then
+#      elif [ "$qName" = 'algol' ] ; then
+#       #echo '# @ ckpt_dir = /fs/c8/crb/ald_src/LOADL_ckpt_dir' >> $TMPJOBCMDFILE
+#       :
+# #    else
+# #     echo '# @ ckpt_dir = /fs/crb/az7p_src/LOADL_ckpt_dir' >> $TMPJOBCMDFILE
+     fi
+     if [ "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+      echo "# @ ckpt_file = $CKPTFILE" >> $TMPJOBCMDFILE
+#    # elif [ "$qName" = 'algol' -a "$JOBTYPE" != 'serial' ] ; then
+     # elif [ "$qName" = 'algol' ] ; then
+     #  # echo "# @ ckpt_file = $CKPTFILE" >> $TMPJOBCMDFILE
+     #  :
+     # else
+     # echo "# @ ckpt_file = $CKPTFILE" >> $TMPJOBCMDFILE
+     fi
+
+     # add limits to command file
+     if [ -n "$JOBTIME" ] ; then
+#     echo "# @ job_cpu_limit = ${JOBTIME}" >> $TMPJOBCMDFILE
+#     if [ "${JOBTIME}" -ge 400 -a \( "$qName" = 'hadar' -o "$qName" = 'spica' \) -a "$JOBTYPE" != 'serial' ] ; then
+    # if [ "${JOBTIME}" -ge 400 -a \( "$qName" = 'hadar' -o "$qName" = 'spica' \) -a "$JOBTYPE" != 'serial' -a "$mpifdbg" != 'on' ] ; then
+    #  JOBTIMEsl=`expr $JOBTIME - 179 `
+    #  echo "# @ wall_clock_limit = ${JOBTIME},${JOBTIMEsl}" >> $TMPJOBCMDFILE
+    #  JOBTIMEsl=''
+    # else
+       echo "# @ wall_clock_limit = ${JOBTIME}" >> $TMPJOBCMDFILE
+    # fi
+     fi
+     
+#    if [ -n "$JOBMEMORY" ] ; then
+#     echo "# @ data_limit = ${JOBMEMORY}" >> $TMPJOBCMDFILE
+#     JOBMEMORYlwr=`echo $JOBMEMORY |tr '[A-Z]' '[a-z]'`
+#   
+#    fi
+
+     # if [ "$qName" = 'maia' -o "$qName" = 'zeta' -o "$qName" = 'saiph' -o "$qName" = 'algol' -o "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+     if [ "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+       JOBMEMORY=${JOBMEMORY:-'1200M'}
+       if [ "$JOBTYPE" = 'serial' ] ; then
+        tUnIt=`echo $JOBMEMORY | tr '[a-z]' '[A-Z]' | sed -n -e 's/^.*M/M/p'`
+        tUnIt=${tUnIt:=`echo $JOBMEMORY | tr '[a-z]' '[A-Z]' | sed -n -e 's/^.*G/G/p'`}
+        if [ -n "$tUnIt" -a "$tUnIt" = 'M' ] ; then
+         tJOBMEMORY=`echo ${JOBMEMORY} | tr '[a-z]' '[A-Z]' | sed -n -e 's/M//' -e '1,$p'`
+         if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -lt 1200 ] ; then
+          JOBMEMORY='1200M'
+         fi
+        elif [ -n "$tUnIt" -a "$tUnIt" = 'G' ] ; then
+         tJOBMEMORY=`echo ${JOBMEMORY} | tr '[a-z]' '[A-Z]' | sed -n -e 's/G//' -e '1,$p'`
+         if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -lt 2 ] ; then
+          JOBMEMORY='2G'
+         fi
+        fi
+        tJOBMEMORY=''
+        tUnIt=''
+       fi
+       JOBMEMORYlwr=${JOBMEMORY:-'1200M'}
+       # JOBMEMORYlwr=${JOBMEMORYlwr:-'1200m'}
+       JOBMEMORYlwr=`echo $JOBMEMORYlwr |tr '[A-Z]' '[a-z]'`
+     fi
+
+#    if [ -n "$JOBMEMORYlwr" ] ; then
+#     echo "# @ resources = ConsumableCpus(${JOBPES}) ConsumableMemory(${JOBMEMORYlwr}b)" >> $TMPJOBCMDFILE
+#    else
+#     echo "# @ resources = ConsumableCpus(${JOBPES})" >> $TMPJOBCMDFILE
+#    fi
+
+     if [ \( "$qName" = 'hadar' -o "$qName" = 'spica' \) -a "$JOBTYPE" = 'parallel' ] ; then
+      echo "# @ core_limit = unlimited" >> $TMPJOBCMDFILE
+     fi
+     if [ \( "$qName" = 'hadar' -o "$qName" = 'spica' \) -a "$JOBTYPE" = 'parallel' -a -n "$Qgeometry" ] ; then
+       if [ "$JOBCLASS" = 'preemptable' ] ; then 
+        if [ "$qName" = 'spica' ] ; then
+         echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(51gb)" >> $TMPJOBCMDFILE
+        else
+         echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(51gb)" >> $TMPJOBCMDFILE
+        fi
+       else
+        if [ -n "$HJOBMEMORY" ] ; then
+          gb=`echo $HJOBMEMORY | tr '[A-Z]' '[a-z]' | sed -n -e '/g/p' | sed -e 's/g//'`
+          if [ -n "$gb" -a "$gb" -gt 51 ] ; then
+           if [ "$gb" -le 102 ] ; then
+            # JOBMEMORY=`echo $HJOBMEMORY | tr '[A-Z]' '[a-z]'`
+            JOBMEMORY="${gb}gb"
+           else
+            JOBMEMORY="102gb"
+           fi
+          else
+           JOBMEMORY="51gb"
+          fi
+        else
+         JOBMEMORY="51gb"
+        fi
+        if [ "$qName" = 'spica' ] ; then
+         # echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(102gb)" >> $TMPJOBCMDFILE
+         echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory($JOBMEMORY)" >> $TMPJOBCMDFILE
+        else
+        #echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(116gb)" >> $TMPJOBCMDFILE
+        #echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(102gb)" >> $TMPJOBCMDFILE
+         echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory($JOBMEMORY)" >> $TMPJOBCMDFILE
+        fi
+       fi
+     else
+      if [ -n "$JOBMEMORY" -a "$qName" != 'hadar' -a "$qName" != 'spica' ] ; then
+       echo "# @ data_limit = ${JOBMEMORY}" >> $TMPJOBCMDFILE
+      fi
+      if [ -n "$JOBMEMORYlwr" ] ; then
+       if [ \( "$qName" = 'hadar' -o "$qName" = 'spica' \) -a "$JOBTYPE" = 'parallel' ] ; then
+        if [ "$JOBCLASS" = 'preemptable' ] ; then 
+         echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(51gb)" >> $TMPJOBCMDFILE
+        else
+         HJOBMEMORY="$JOBMEMORYlwr"
+         if [ -n "$HJOBMEMORY" ] ; then
+           gb=`echo $HJOBMEMORY | tr '[A-Z]' '[a-z]' | sed -n -e '/g/p' | sed -e 's/g//'`
+           if [ -n "$gb" -a "$gb" -gt 51 ] ; then
+            if [ "$gb" -le 102 ] ; then
+             # JOBMEMORY=`echo $HJOBMEMORY | tr '[A-Z]' '[a-z]'`
+             JOBMEMORY="${gb}gb"
+            else
+             JOBMEMORY="102gb"
+            fi
+           else
+            JOBMEMORY="51gb"
+           fi
+         else
+          JOBMEMORY="51gb"
+         fi
+        #echo "# @ resources = ConsumableCpus(${JOBPES}) ConsumableMemory(${JOBMEMORYlwr}b)" >> $TMPJOBCMDFILE
+        #echo "# @ node_resources = ConsumableCpus(${JOBPES}) ConsumableMemory(${JOBMEMORYlwr}b)" >> $TMPJOBCMDFILE
+        #echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(102gb)" >> $TMPJOBCMDFILE
+         echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory($JOBMEMORY)" >> $TMPJOBCMDFILE
+        fi
+       else
+        echo "# @ resources = ConsumableCpus(${JOBPES}) ConsumableMemory(${JOBMEMORYlwr}b)" >> $TMPJOBCMDFILE
+       fi
+      else
+       if [ \( "$qName" = 'hadar' -o "$qName" = 'spica' \) -a "$JOBTYPE" = 'parallel' ] ; then
+        if [ "$JOBCLASS" = 'preemptable' ] ; then 
+         echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(51gb)" >> $TMPJOBCMDFILE
+        else
+         if [ -n "$HJOBMEMORY" ] ; then
+           gb=`echo $HJOBMEMORY | tr '[A-Z]' '[a-z]' | sed -n -e '/g/p' | sed -e 's/g//'`
+           if [ -n "$gb" -a "$gb" -gt 51 ] ; then
+            if [ "$gb" -le 102 ] ; then
+             # JOBMEMORY=`echo $HJOBMEMORY | tr '[A-Z]' '[a-z]'`
+             JOBMEMORY="${gb}gb"
+            else
+             JOBMEMORY="102gb"
+            fi
+           else
+            JOBMEMORY="51gb"
+           fi
+         else
+          JOBMEMORY="51gb"
+         fi
+        #echo "# @ resources = ConsumableCpus(${JOBPES})" >> $TMPJOBCMDFILE
+        #echo "# @ node_resources = ConsumableCpus(${JOBPES})" >> $TMPJOBCMDFILE
+        #echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(102gb)" >> $TMPJOBCMDFILE
+         echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory($JOBMEMORY)" >> $TMPJOBCMDFILE
+        fi
+       else
+        echo "# @ resources = ConsumableCpus(${JOBPES})" >> $TMPJOBCMDFILE
+       fi
+      fi
+     fi
+
+     if [ "$JOBTYPE" = 'parallel' ] ; then
+      
+
+      if [ "$Ntasks" -gt 1 ] ; then
+       if [ -n "$Qgeometry" ] ; then
+        echo "# @ task_geometry = $Qgeometry" >> $TMPJOBCMDFILE
+        echo "# @ node_usage = not_shared" >> $TMPJOBCMDFILE
+       else
+        
+#       echo "# @ total_tasks = $Ntasks " >> $TMPJOBCMDFILE
+#       echo "# @ blocking = ${BLOCKING} " >> $TMPJOBCMDFILE
+
+        echo "# @ node = $Nodes " >> $TMPJOBCMDFILE
+        echo "# @ tasks_per_node = ${Taskspernode}" >> $TMPJOBCMDFILE
+       #if [ "$Nodes" -le 1 -a "$JOBPES" -lt 16 ] ; then
+       #if [ "$Nodes" -le 1 -a "$JOBPES" -lt 32 ] ; then
+       #echo "MaxThrdspernode=$MaxThrdspernode"
+        if [ "$Nodes" -le 1 -a -n "$MaxThrdspernode" -a "$MaxThrdspernode" -lt 16 ] ; then
+         :
+         # echo "# @ node_usage = shared" >> $TMPJOBCMDFILE
+        else
+         echo "# @ node_usage = not_shared" >> $TMPJOBCMDFILE
+        fi
+       fi
+       if [ "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+         T_MP_EUIDEVICE='sn_all'
+         echo "# @ network.MPI = sn_all,,US,,instances=max,," >> $TMPJOBCMDFILE
+       # elif [ "$qName" = 'algol' ] ; then
+       #   T_MP_EUIDEVICE='sn_all'
+       #   echo "# @ network.MPI = sn_all,shared,US" >> $TMPJOBCMDFILE
+       else
+         T_MP_EUIDEVICE='csss'
+         echo "# @ network.MPI = csss,shared,US" >> $TMPJOBCMDFILE
+#        echo "# @ network.MPI = csss,not_shared,ip" >> $TMPJOBCMDFILE
+       fi
+#      echo "# @ environment = COPY_ALL; MP_SHARED_MEMORY=yes;" >> $TMPJOBCMDFILE
+#      echo "# @ environment = MP_SHARED_MEMORY=yes;" >> $TMPJOBCMDFILE
+#      echo "# @ environment = MP_SHARED_MEMORY=yes; MP_COREFILE_FORMAT=STDERR" >> $TMPJOBCMDFILE
+
+##     echo '# @ environment = MP_SHARED_MEMORY=yes; MP_COREFILE_FORMAT=STDERR ; \' >> $TMPJOBCMDFILE
+#      echo '# @ environment = MP_SHARED_MEMORY=yes; MP_COREFILE_FORMAT=STDERR ; MP_BUFFER_MEM=256M ; LLAPIERRORMSGS=yes ; \' >> $TMPJOBCMDFILE
+#      echo '# @ environment = MP_SHARED_MEMORY=yes; MP_COREFILE_FORMAT=STDERR ; MP_BUFFER_MEM=256M ; LLAPIERRORMSGS=yes ; MP_EUIDEVICE=${T_MP_EUIDEVICE} ; \' >> $TMPJOBCMDFILE
+       if [ \( "$qName" = 'hadar' -o "$qName" = 'spica' \) -a "$JOBTYPE" = 'parallel' ] ; then
+#LPS        echo '# @ environment = MP_SHARED_MEMORY=yes; MP_BUFFER_MEM=256M ; LLAPIERRORMSGS=yes ; MP_EUIDEVICE=${T_MP_EUIDEVICE} ; \' >> $TMPJOBCMDFILE
+        echo "# @ environment = MP_SHARED_MEMORY=yes; MP_BUFFER_MEM=256M ; LLAPIERRORMSGS=yes ; MP_EUIDEVICE=${T_MP_EUIDEVICE} ; "'\' >> $TMPJOBCMDFILE
+       else
+#LPS        echo '# @ environment = MP_SHARED_MEMORY=yes; MP_COREFILE_FORMAT=STDERR ; MP_BUFFER_MEM=256M ; LLAPIERRORMSGS=yes ; MP_EUIDEVICE=${T_MP_EUIDEVICE} ; \' >> $TMPJOBCMDFILE
+        echo "# @ environment = MP_SHARED_MEMORY=yes; MP_COREFILE_FORMAT=STDERR ; MP_BUFFER_MEM=256M ; LLAPIERRORMSGS=yes ; MP_EUIDEVICE=${T_MP_EUIDEVICE} ; "'\' >> $TMPJOBCMDFILE
+       fi
+       if [ "$CccMA_MCM" = 'on' ] ; then
+        echo ' CCCMA_MCM=on ; \' >> $TMPJOBCMDFILE
+       fi
+       # if [ "$qName" = 'maia' -o "$qName" = 'zeta' -o "$qName" = 'saiph' -o "$qName" = 'algol' -o "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+       if [ "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+        if [ "$qName" = 'hadar' ] ; then
+         echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/had_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+        elif [ "$qName" = 'spica' ] ; then
+         # echo ' CCCMA_LL_RMFILES="'"$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl "'"' >> $TMPJOBCMDFILE
+         echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+        # elif [ "$qName" = 'maia' -o "$qName" = 'zeta' ] ; then
+        #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+        # elif [ "$qName" = 'saiph' ] ; then
+        # #echo " CCCMA_LL_RMFILES=$RMFILES /fs/saiph/crb/sad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+        #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+        # elif [ "$qName" = 'algol' ] ; then
+        #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/c8/crb/ald_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+        fi
+        echo '# @ bulkxfer = yes' >> $TMPJOBCMDFILE
+        #X# echo '# @ rset = rset_mcm_affinity' >> $TMPJOBCMDFILE
+        #X# echo '# @ mcm_affinity_options = mcm_distribute mcm_mem_pref mcm_sni_none' >> $TMPJOBCMDFILE
+       else
+        echo " CCCMA_LL_RMFILES=$RMFILES /fs/crb/az7p_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       fi
+      #if [ "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+      # echo "# @ task_affinity = core ($JOBPES)" >> $TMPJOBCMDFILE
+      ##echo '# @ cpus_per_core = 2' >> $TMPJOBCMDFILE
+      # echo '# @ cpus_per_core = 1' >> $TMPJOBCMDFILE
+      # echo "# @ parallel_threads = $JOBPES" >> $TMPJOBCMDFILE
+      #fi
+
+      else
+
+#      echo "# @ total_tasks = 1 " >> $TMPJOBCMDFILE
+#      echo "# @ blocking = 1 " >> $TMPJOBCMDFILE
+       echo "# @ node = 1 " >> $TMPJOBCMDFILE
+       echo "# @ tasks_per_node = 1 " >> $TMPJOBCMDFILE
+#      echo "# @ environment = MP_COREFILE_FORMAT=STDERR" >> $TMPJOBCMDFILE
+#      echo '# @ environment = MP_COREFILE_FORMAT=STDERR ; \' >> $TMPJOBCMDFILE
+      #if [ \( "$qName" = 'hadar' -o "$qName" = 'spica' \) -a "$JOBTYPE" = 'parallel' ] ; then
+      # :
+      #else
+      # echo '# @ environment = MP_COREFILE_FORMAT=STDERR ; \' >> $TMPJOBCMDFILE
+      #fi
+       if [ "$qName" = 'hadar' ] ; then
+        echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/had_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE 
+       elif [ "$qName" = 'spica' ] ; then
+        # echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE 
+        # echo '# @ environment = CCCMA_LL_RMFILES="'"$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl "'"' >> $TMPJOBCMDFILE
+        echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       # elif [ "$qName" = 'saiph' ] ; then
+       # #echo " CCCMA_LL_RMFILES=$RMFILES /fs/saiph/crb/sad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE 
+       #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE 
+       # elif [ "$qName" = 'maia' -o "$qName" = 'zeta' ] ; then
+       #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE 
+       # elif [ "$qName" = 'algol' ] ; then
+       #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/c8/crb/ald_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE 
+       else
+#       echo " CCCMA_LL_RMFILES=$RMFILES " >> $TMPJOBCMDFILE
+        echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/crb/az7p_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       fi
+
+      fi
+
+     elif [ "$JOBPES" -gt 1 ] ; then
+ 
+       # OpenMP ("serial") case...
+
+       if [ "$JOBPES" -lt 32 ] ; then
+        :
+        # echo "# @ node_usage = not_shared" >> $TMPJOBCMDFILE
+       else
+        echo "# @ node_usage = not_shared" >> $TMPJOBCMDFILE
+       fi
+      #echo '# @ environment = MP_COREFILE_FORMAT=STDERR ; \' >> $TMPJOBCMDFILE
+       if [ \( "$qName" = 'hadar' -o "$qName" = 'spica' \) -a "$JOBTYPE" = 'parallel' ] ; then
+        :
+       else
+        echo '# @ environment = MP_COREFILE_FORMAT=STDERR ; \' >> $TMPJOBCMDFILE
+       fi
+       if [ "$qName" = 'hadar' ] ; then
+        echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/had_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       elif [ "$qName" = 'spica' ] ; then
+        # echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+        # echo '# @ environment = CCCMA_LL_RMFILES="'"$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl "'"' >> $TMPJOBCMDFILE
+        echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       # elif [ "$qName" = 'saiph' ] ; then
+       # #echo " CCCMA_LL_RMFILES=$RMFILES /fs/saiph/crb/sad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       # elif [ "$qName" = 'maia' -o "$qName" = 'zeta' ] ; then
+       #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       # elif [ "$qName" = 'algol' ] ; then
+       #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/c8/crb/ald_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       else
+        echo " CCCMA_LL_RMFILES=$RMFILES /fs/crb/az7p_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       fi
+
+     else
+
+#      echo "# @ node_usage = not_shared" >> $TMPJOBCMDFILE
+
+      #echo '# @ environment = MP_COREFILE_FORMAT=STDERR ; \' >> $TMPJOBCMDFILE
+       # if [ \( "$qName" = 'hadar' -o "$qName" = 'spica' \) -a "$JOBTYPE" = 'parallel' ] ; then
+       #  :
+       # else
+       #  echo '# @ environment = MP_COREFILE_FORMAT=STDERR ; \' >> $TMPJOBCMDFILE
+       # fi
+       if [ "$qName" = 'hadar' ] ; then
+        echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/had_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       elif [ "$qName" = 'spica' ] ; then
+        # echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+        # echo '# @ environment = CCCMA_LL_RMFILES="'"$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl "'"' >> $TMPJOBCMDFILE
+        echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       # elif [ "$qName" = 'saiph' ] ; then
+       # #echo " CCCMA_LL_RMFILES=$RMFILES /fs/saiph/crb/sad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       # elif [ "$qName" = 'maia' -o "$qName" = 'zeta' ] ; then
+       #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       # elif [ "$qName" = 'algol' ] ; then
+       #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/c8/crb/ald_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       else
+        echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/crb/az7p_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
+       fi
+
+     fi
+
+#    echo "# @ requirements = (OpSys == "AIX") " >> $TMPJOBCMDFILE
+#    echo "# @ requirements = (OpSys == "AIX51") " >> $TMPJOBCMDFILE
+
+#    echo "# @ environment = QSUB_WORKDIR=$JOBPWD" >> $TMPJOBCMDFILE
+
+     
+     echo "# @ queue" >> $TMPJOBCMDFILE
+     
+#!!!!!!
+     echo "QSUB - top of submitted file:"
+     head -35 $TMPJOBCMDFILE
+     echo '------------'
+#!!!!!!
+     # submit the job
+     if [ "$OS" = 'AIX' ] ; then
+      (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
+      llsubmit $TMPJOBCMDFILE > ./.llsubmit_jid && Exit=0 || Exit="$?"
+      if [ $Exit -ne 0 ] ; then
+       touch $HOME/tmp/qsub_log
+       echo "`date`; `logname`;$HOSTID: Error; Exit=$Exit; 1st failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/tmp/qsub_log
+       touch $HOME/problem_log
+       echo "`date`; `logname`;$HOSTID: Error; Exit=$Exit; 1st failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/problem_log
+       sleep 165
+       (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
+       llsubmit $TMPJOBCMDFILE > ./.llsubmit_jid && Exit=0 || Exit="$?"
+       if [ $Exit -ne 0 ] ; then
+        touch $HOME/tmp/qsub_log
+        echo "`date`; `logname`;$HOSTID: Error; Exit=$Exit; 2nd failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/tmp/qsub_log
+        touch $HOME/problem_log
+        echo "`date`; `logname`;$HOSTID: Error; Exit=$Exit; 2nd failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/problem_log
+        echo "QSUB - top of submitted file:"
+        head -35 $TMPJOBCMDFILE
+        exit $Exit
+       else
+        cat ./.llsubmit_jid
+        if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
+         JiD_cptred=`tail -1 ./.llsubmit_jid`
+         touch $HOME/tmp/qsub_log
+         echo "`date`; `logname`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> llsubmit $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/qsub_log
+        fi
+        (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
+       fi
+      else
+       cat ./.llsubmit_jid
+       if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
+        JiD_cptred=`tail -1 ./.llsubmit_jid`
+        touch $HOME/tmp/qsub_log
+        echo "`date`; `logname`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> llsubmit $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/qsub_log
+       fi
+       (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
+      fi
+     else
+      # if [ "$qName" = 'saiph' -o "$qName" = 'maia' -o "$qName" = 'zeta' -o "$qName" = 'algol' -o "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+      if [ "$qName" = 'hadar' -o "$qName" = 'spica' ] ; then
+       Cwd=`pwd`
+       ssh -n ${qName} 'hostname' >> /dev/null && Exit=0 || Exit="$?"
+       if [ $Exit -ne 0 ] ; then
+        touch $HOME/tmp/qsub_log
+        echo "`date`; `logname`;$HOSTID: Error; Exit=$Exit; ${qName} not reachable ; will attempt in a short while llsubmit $TMPJOBCMDFILE" >> $HOME/tmp/qsub_log
+        touch $HOME/problem_log
+        echo "`date`; $HOSTID: Error; Exit=$Exit; ${qName} not reachable ; will attempt in a short while llsubmit $TMPJOBCMDFILE" >> $HOME/problem_log
+        sleep 180
+       fi
+       (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
+       ssh ${qName} "cd $Cwd ; llsubmit $TMPJOBCMDFILE" > ./.llsubmit_jid && Exit=0 || Exit="$?"
+       if [ $Exit -ne 0 ] ; then
+        touch $HOME/tmp/qsub_log
+        echo "`date`; `logname`;$HOSTID: Error; Exit=$Exit; 1st failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/tmp/qsub_log
+        touch $HOME/problem_log
+        echo "`date`; $HOSTID: Error; Exit=$Exit; 1st failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/problem_log
+        sleep 165
+        (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
+        ssh ${qName} "cd $Cwd ; llsubmit $TMPJOBCMDFILE" > ./.llsubmit_jid && Exit=0 || Exit="$?"
+        if [ $Exit -ne 0 ] ; then
+         touch $HOME/tmp/qsub_log
+         echo "`date`; `logname`;$HOSTID: Error; Exit=$Exit; 2nd failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/tmp/qsub_log
+         touch $HOME/problem_log
+         echo "`date`; $HOSTID: Error; Exit=$Exit; 2nd failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/problem_log
+         echo "QSUB - top of submitted file:"
+         head -35 $TMPJOBCMDFILE
+         exit $Exit
+        else
+         cat ./.llsubmit_jid
+         if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
+          JiD_cptred=`tail -1 ./.llsubmit_jid`
+          touch $HOME/tmp/qsub_log
+          echo "`date`; `logname`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> llsubmit $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/qsub_log
+         fi
+         (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
+        fi
+       else
+        cat ./.llsubmit_jid
+        if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
+         JiD_cptred=`tail -1 ./.llsubmit_jid`
+         touch $HOME/tmp/qsub_log
+         echo "`date`; `logname`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> llsubmit $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/qsub_log
+        fi
+        (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
+       fi
+      else
+       (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
+       touch $HOME/tmp/qsub_log
+       echo "`date`; $HOSTID: Error; qsub not able to continue...!" >> $HOME/tmp/qsub_log
+       touch $HOME/problem_log
+       echo "`date`; $HOSTID: Error; qsub not able to continue...!" >> $HOME/problem_log
+       Exit=99
+       echo "QSUB - top of submitted file:"
+       head -35 $TMPJOBCMDFILE
+       exit $Exit
+      fi
+     fi
+
+#!!!!!!
+#    echo "QSUB - top of submitted file:"
+#    head -35 $TMPJOBCMDFILE
+#!!!!!!
+     
+     # Clean-up
+#    ((sleep 600 ; rm -f $RMFILES ) < /dev/null > /dev/null 2>&1 &)
+#    ((sleep 300 ; rm -f $RMFILES ) < /dev/null > /dev/null 2>&1 &)
+#    ((sleep 30 ; rm -f $RMFILES ) < /dev/null > /dev/null 2>&1 &)
+#    ((sleep 10 ; rm -f $RMFILES ) < /dev/null > /dev/null 2>&1 &)
+#    sleep 5
+# Disable under the assumption that cleanup will be done via crontab...
+#    sleep 30
+#    \rm -f $RMFILES
+
+#????
+    else # Batch_mode
+#!!!!
+    # SGE case translate and submit...
+    # set to mail on abort...
+    mdirctv="-m a -M $LOGNAME@ec.gc.ca"
+    unset Rest
+    unset TR_time 
+    unset PE_target
+    unset PE_set
+    unset NPE_number
+    unset Nproc_set
+    unset SX6_target
+    unset Xfer_que
+#   mdirctv=""
+    # parse the arguments list and convert...
+    while [ $# -gt 0 ]
+    do
+    case "$1" in
+        -c) # Ignore
+            shift
+            ;;
+        -mu) # Ignore
+            shift
+            ;;
+        -lu) # setup based on maximum number of cpu per process
+            shift
+#           mdirctv="$mdirctv -pe user.sx6 1"
+#           mdirctv="$mdirctv -l cpus_per_slot=$1"
+            if [ "$openmp" = 'on' ] ; then
+             PE_target=${PE_target:="user.openmp.sx6"}
+            else
+             PE_target=${PE_target:="user.multi.sx6"}
+            fi
+            NPE_number="$1"
+#           PE_set=${PE_set:="-pe ${PE_target} ${NPE_number}"}
+#           mdirctv="$mdirctv -l cpus_per_slot=1"
+            PE_set=${PE_set:="-l cpus_per_slot=1 -pe ${PE_target} ${NPE_number}"}
+            ;;
+        -pe) # setup for SGE parallel environment 
+            shift
+            PE_target=${PE_target:="$1"}
+            shift
+#           if [ -z "$PE_set" ] ; then
+#            PE_set=${PE_set:="-pe ${PE_target} $1"}
+#            mdirctv="$mdirctv $PE_set"
+#           fi
+            NPE_number="$1"
+#           PE_set="-pe ${PE_target} ${NPE_number}"}
+#           PE_set="-pe ${PE_target} $1"}
+            PE_set="-l cpus_per_slot=1 -pe ${PE_target} $1"}
+            ;;
+        -q) # which queue
+            shift
+            case "$1" in
+#               new-pollux) mdirctv="$mdirctv -l qgroups.user.new-pollux=true"
+#                   ;;
+#               pollux|orion) mdirctv="$mdirctv  -S /bin/csh -l qgroups.user.pollux=true"
+#               pollux|orion) mdirctv="$mdirctv  -S /bin/bsh -l qgroups.user.pollux=true"
+#               pollux|orion) mdirctv="$mdirctv  -l qgroups.user.pollux=true"
+#               pollux|orion) mdirctv="$mdirctv  -l qgroups.user.pollux=true -pe user.pollux 1"
+#               pollux|orion) mdirctv="$mdirctv  -pe dev.s.pollux 1"
+                 pollux) if [ "$LOGNAME" = 'acrnsrc' ] ; then
+                       #mdirctv="$mdirctv "'-q dev -l res_cpus=4'
+                       #mdirctv="$mdirctv "'-pe dev 1 -l res_cpus=4'
+                       #mdirctv="$mdirctv "'-pe dev 1 -l res_cpus=2'
+                        mdirctv="$mdirctv "'-pe dev 1 -l res_cpus=1'
+                       else
+                       #mdirctv="$mdirctv "'-q dev -l res_cpus=4'
+                       #mdirctv="$mdirctv "'-pe dev 1 -l res_cpus=4'
+                        mdirctv="$mdirctv "'-pe dev 1 -l res_cpus=1'
+                       fi
+                    ;;
+                    mez) if [ "$LOGNAME" = 'acrnsrc' ] ; then
+                       #mdirctv="$mdirctv "'-pe dev 1 -l res_cpus=4'
+                        mdirctv="$mdirctv "'-pe dev 1 -l res_cpus=2'
+                       else
+                        mdirctv="$mdirctv "'-pe dev 1 -l res_cpus=4'
+                       fi
+                    ;;
+                 castor) if [ "$LOGNAME" = 'acrnsrc' ] ; then
+                       #mdirctv="$mdirctv "'-q dev -l res_cpus=4'
+                        mdirctv="$mdirctv "'-pe dev 1 -l res_cpus=4'
+                       else
+                       #mdirctv="$mdirctv "'-q dev -l res_cpus=4'
+                        mdirctv="$mdirctv "'-pe dev 1 -l res_cpus=4'
+                       fi
+                    ;;
+#               dorval-ib) mdirctv="$mdirctv  -pe dev.e.ib.x86-8-2330 1"
+#               dorval-ib) mdirctv="$mdirctv  -pe development.shared 1"
+#               dorval-ib) mdirctv="$mdirctv  -q dev.s.ib"
+#                   ;;
+### #               alef) mdirctv="$mdirctv  -q dev.s.alef"
+### #               alef) mdirctv="$mdirctv  -pe dev.e.alef"'.x86-8-2330 8'
+### #                alef) if [ `logname` = 'acrnsrc' ] ; then
+###                  alef) if [ "$LOGNAME" = 'acrnsrc' ] ; then
+###                        #mdirctv="$mdirctv  -q dev.s.alef"
+###                         mdirctv="$mdirctv "'-q dev.s.alef -l tile_size=4'
+###                        else
+###                        #mdirctv="$mdirctv  -pe dev.e.alef"'.x86-8-2330 8'
+###                         mdirctv="$mdirctv "'-q dev.s.alef -l tile_size=4'
+###                        fi
+###                     ;;
+#               ccrnftp) mdirctv="$mdirctv -l qgroups.xfer.pollux=true -l xfer.ccrnftp.pollux=1"
+#               ccrnftp) mdirctv="$mdirctv -l ccrnftp.h.pollux=1"
+                ccrnftp) if [ "$OS" = 'Linux' ] ; then
+                          if [ "$HOSTIDf" = 'ib3' ] ; then
+                           #pollux linux case
+                          #mdirctv="$mdirctv -q xfer -l res_cpus=1"
+                           mdirctv="$mdirctv -q xxfer -l res_cpus=1"
+                          #mdirctv="$mdirctv -q xxfer -l res_cpus=2"
+                          elif [ "$HOSTIDf" = 'ib8' ] ; then
+                           # mdirctv="$mdirctv -q xxfer -l res_cpus=1"
+                           mdirctv="$mdirctv -q xxfer -l res_cpu_shares=1"
+                          elif [ "$HOSTIDf" = 'ib4' ] ; then
+                           #castor linux case
+                          #mdirctv="$mdirctv -q xfer -l res_cpus=1"
+                           mdirctv="$mdirctv -q xxfer -l res_cpus=1"
+                          #mdirctv="$mdirctv -q xxfer -l res_cpus=2"
+                          else
+                           # Default Alef's case
+                           mdirctv="$mdirctv -l dev.ccrnftp=1"
+                          fi
+                         fi
+                         Xfer_que='yes'
+                    ;;
+#               tape08) mdirctv="$mdirctv -l qgroups.xfer.pollux=true -l xfer.tape08.pollux=1"
+#               tape08) mdirctv="$mdirctv -l tape08.h.pollux=1"
+                tape08) if [ "$OS" = 'Linux' ] ; then
+                          if [ "$HOSTIDf" = 'ib3' ] ; then
+                           #pollux linux case
+                            mdirctv="$mdirctv -q xfer -l res_cpus=1"
+                           #mdirctv="$mdirctv -q xfer -l res_cpus=4"
+                           #mdirctv="$mdirctv -q xfer -l res_cpus=2"
+                          elif [ "$HOSTIDf" = 'ib8' ] ; then
+                           #mdirctv="$mdirctv -q xfer -l res_cpus=1"
+                            mdirctv="$mdirctv -q xfer -l res_cpu_shares=1"
+                          elif [ "$HOSTIDf" = 'ib4' ] ; then
+                           #castor linux case
+                            mdirctv="$mdirctv -q xfer -l res_cpus=1"
+                           #mdirctv="$mdirctv -q xfer -l res_cpus=4"
+                           #mdirctv="$mdirctv -q xfer -l res_cpus=2"
+                          else
+                           # Default Alef's case
+                           mdirctv="$mdirctv -l dev.tape08=1"
+                          fi
+                        fi
+                        Xfer_que='yes'
+                    ;;
+#               cfsxfer) mdirctv="$mdirctv -l qgroups.xfer.pollux=true -l xfer.cfsxfer.pollux=1"
+#               cfsxfer) mdirctv="$mdirctv -l cfsxfer.h.pollux=1"
+                cfsxfer) if [ "$OS" = 'Linux' ] ; then
+                          if [ "$HOSTIDf" = 'ib3' ] ; then
+                           #pollux linux case
+                           # Don't work :  mdirctv="$mdirctv -l xxfer=1"
+                           # Don't work :  mdirctv="$mdirctv -pe xxfer 1 -l res_cpus=1"
+                           # Don't work: mdirctv="$mdirctv -q xfer"
+                           # Don't work:  mdirctv="$mdirctv -pe xfer 1 -l res_cpus=1"
+                           # Either works:
+                           # mdirctv="$mdirctv -q xfer -l res_cpus=1"
+                           # mdirctv="$mdirctv -q xfer -l res_cpus=4"
+                           # mdirctv="$mdirctv -q cfsxfer -l res_cpus=1"
+                           # mdirctv="$mdirctv -q cfsxfer -l res_cpus=4"
+                             mdirctv="$mdirctv -q cfsxfer -l res_cpus=2"
+                          elif [ "$HOSTIDf" = 'ib8' ] ; then
+                            #mdirctv="$mdirctv -q cfsxfer -l res_cpus=2"
+                             mdirctv="$mdirctv -q cfsxfer -l res_cpu_shares=2"
+                          elif [ "$HOSTIDf" = 'ib4' ] ; then
+                           #castor linux case
+                           # Either works:
+                           # mdirctv="$mdirctv -q xfer -l res_cpus=1"
+                           # mdirctv="$mdirctv -q xfer -l res_cpus=4"
+                           # mdirctv="$mdirctv -q cfsxfer -l res_cpus=1"
+                           # mdirctv="$mdirctv -q cfsxfer -l res_cpus=4"
+                             mdirctv="$mdirctv -q cfsxfer -l res_cpus=2"
+                          else
+                           # Default Alef's case
+                           mdirctv="$mdirctv -l dev.cfsxfer=1"
+                          #mdirctv="$mdirctv -q dev.s.alef.xfer64"
+                          fi
+                         fi
+                         Xfer_que='yes'
+                    ;;
+                dataq) if [ "$OS" = 'Linux' ] ; then
+                          if [ "$HOSTIDf" = 'dat' ] ; then
+                           #mdirctv="$mdirctv "'-q dev.s.dataq.datamover=1 -l h_cpu=900' # <-- NO WORK
+                           #mdirctv="$mdirctv "'-q datasvr=1 -l h_cpu=900' # <-- NO WORK
+                           #mdirctv="$mdirctv "'-l datasvr=1 -l h_cpu=900' # <-- WORKED; may be used to force running in one of dataq nodes
+                           #mdirctv="$mdirctv "'-l zeta=1 -l h_cpu=900' # <-- WORKED; Same effect as -l datasvr=1 running on dataq node
+                           #mdirctv="$mdirctv "'-l alef=1 -l h_cpu=900' # <-- WORKED; Same effect as -l datasvr=1 running on dataq node
+                            mdirctv="$mdirctv "'-q dev.cnfs.dataq -l h_cpu=900' # <-- WORKED ; Best to use this one UFN
+                          fi
+                        fi
+                    ;;
+#               yata) mdirctv="$mdirctv -l qgroups.user.sx6=true -ckpt NEC"
+#               yata) mdirctv="$mdirctv -l qgroups.user.sx6=true "
+#                   ;;
+                *)  # Unknown class - reject
+                    touch $HOME/tmp/qsub_log
+                    echo "`date`; $HOSTID: Error; Unknown queue $1 !" >> $HOME/tmp/qsub_log
+                    echo 'Unknown queue: "'$1'"'
+                    exit -1
+                    ;;
+            esac
+            ;;
+        -o) # output destination 
+            shift
+            JOBOUTFL=`echo $1 | sed -n -e 's/^.*://' -e '1,$p'`
+            mdirctv="$mdirctv -o ${JOBOUTFL}"
+            ;;
+        -e) # error log location
+            shift
+            JOBERRFL=`echo $1 | sed -n -e 's/^.*://' -e '1,$p'`
+            mdirctv="$mdirctv -e ${JOBERRFL}"
+            ;;
+        -eo) # both output and error logs in the same file
+            mdirctv="$mdirctv -j y"
+            ;;
+        -r) # job name
+            shift
+            # JOBNAME=`echo $1 | cut -c1-14`
+            # mdirctv="$mdirctv -N ${JOBNAME}"
+            mdirctv="$mdirctv -N $1"
+            ;;
+        -lT)# time limit
+            shift
+            TR_time_val="$1"
+            if [ "$Xfer_que" = 'yes' ] ; then
+#            if [ "$TR_time_val" -lt 600 ] ; then
+##            TR_time_val=600
+#            fi
+#            if [ "$OS" = 'Linux' ] ; then
+              if [ "$HOSTIDf" = 'ib3' ] ; then
+              #TR_time_val=3600
+              #TR_time_val=10800
+               TR_time_val=18000
+              elif [ "$HOSTIDf" = 'ib8' ] ; then
+              #TR_time_val=3600
+              #TR_time_val=10800
+               TR_time_val=18000
+              elif [ "$HOSTIDf" = 'ib4' ] ; then
+              #TR_time_val=3600
+              #TR_time_val=10800
+               TR_time_val=18000
+              else
+               TR_time_val=3600
+              fi
+#            else
+#             TR_time_val=600
+#            fi
+            fi
+            if [ "$HOSTIDf" = 'dat' ] ; then
+             TR_time=${TR_time:="-l h_cpu=900"}
+            elif [ "$HOSTIDf" = 'ib3' ] ; then
+             if [ "$TR_time_val" -lt 600 ] ; then
+               TR_time_val=600
+             fi
+             # Adjust to target devl queue if time exceeds 16200=(4h:30m)
+             if [ "$TR_time_val" -gt 16200 ] ; then
+              mdirctv=`echo $mdirctv | sed -e 's/-pe dev 1 -l res_cpus=./-pe devl 1 -l res_cpus=1/'`
+             fi
+             TR_time=${TR_time:="-l h_rt=$TR_time_val"}
+            elif [ "$HOSTIDf" = 'ib8' ] ; then
+             if [ "$TR_time_val" -lt 600 ] ; then
+               TR_time_val=600
+             fi
+             TR_time=${TR_time:="-l h_rt=$TR_time_val"}
+            elif [ "$HOSTIDf" = 'ib4' ] ; then
+             if [ "$TR_time_val" -lt 600 ] ; then
+               TR_time_val=600
+             fi
+             TR_time=${TR_time:="-l h_rt=$TR_time_val"}
+            else
+             TR_time=${TR_time:="-l h_cpu=$TR_time_val"}
+#            TR_time=${TR_time:="-l h_cpu=$1"}
+#            mdirctv="$mdirctv -l h_cpu=$1"
+            fi
+            ;;
+        -lR)# Resident time limit
+            shift
+# temporarily replace "h_cpurestm" use by "h_cpu": 
+            TR_time_val="$1"
+            if [ "$Xfer_que" = 'yes' ] ; then
+#            if [ "$TR_time_val" -lt 600 ] ; then
+##            TR_time_val=600
+#            fi
+#            if [ "$OS" = 'Linux' ] ; then
+              if [ "$HOSTIDf" = 'ib3' ] ; then
+              #TR_time_val=3600
+              #TR_time_val=10800
+               TR_time_val=18000
+              elif [ "$HOSTIDf" = 'ib8' ] ; then
+              #TR_time_val=3600
+              #TR_time_val=10800
+               TR_time_val=18000
+              elif [ "$HOSTIDf" = 'ib4' ] ; then
+              #TR_time_val=3600
+              #TR_time_val=10800
+               TR_time_val=18000
+              else
+               TR_time_val=3600
+              fi
+#            else
+#             TR_time_val=600
+#            fi
+            fi
+            if [ "$HOSTIDf" = 'dat' ] ; then
+             TR_time=${TR_time:="-l h_rt=3600"}
+            elif [ "$HOSTIDf" = 'ib3' ] ; then
+             if [ "$TR_time_val" -lt 600 ] ; then
+               TR_time_val=600
+             fi
+             # Adjust to target devl queue if time exceeds 16200=(4h:30m)
+             if [ "$TR_time_val" -gt 16200 ] ; then
+              mdirctv=`echo $mdirctv | sed -e 's/-pe dev 1 -l res_cpus=./-pe devl 1 -l res_cpus=1/'`
+             fi
+             TR_time=${TR_time:="-l h_rt=$TR_time_val"}
+            elif [ "$HOSTIDf" = 'ib8' ] ; then
+             if [ "$TR_time_val" -lt 600 ] ; then
+               TR_time_val=600
+             fi
+             TR_time=${TR_time:="-l h_rt=$TR_time_val"}
+            elif [ "$HOSTIDf" = 'ib4' ] ; then
+             if [ "$TR_time_val" -lt 600 ] ; then
+               TR_time_val=600
+             fi
+             TR_time=${TR_time:="-l h_rt=$TR_time_val"}
+            else
+             TR_time=${TR_time:="-l h_cpurestm=$TR_time_val"}
+#            TR_time=${TR_time:="-l h_cpurestm=$1"}
+#            TR_time=${TR_time:="-l h_cpu=$1"}
+#            mdirctv="$mdirctv -l h_rt=$1"
+#            mdirctv="$mdirctv -l h_cpurestm=$1"
+            fi
+            ;;
+        -lM)# memory limit
+            shift
+            if [ "$Xfer_que" = 'yes' ] ; then
+             if [ "$OS" = 'Linux' ] ; then
+              if [ "$HOSTIDf" = 'ib3' ] ; then
+              #JOBMEMORY='320M'
+              #JOBMEMORYval='320'
+               JOBMEMORY='1000M'
+               JOBMEMORYval='1000'
+              elif [ "$HOSTIDf" = 'ib8' ] ; then
+              #JOBMEMORY='320M'
+              #JOBMEMORYval='320'
+               JOBMEMORY='1000M'
+               JOBMEMORYval='1000'
+              elif [ "$HOSTIDf" = 'ib4' ] ; then
+              #JOBMEMORY='320M'
+              #JOBMEMORYval='320'
+               JOBMEMORY='1000M'
+               JOBMEMORYval='1000'
+              else
+              #JOBMEMORY='256M'
+              #JOBMEMORYval='256'
+               JOBMEMORY='640M'
+               JOBMEMORYval='640'
+              fi
+#            else
+#             Pollux irix seems to allow up to 32M
+#             JOBMEMORY='16M'
+#             JOBMEMORY='32M' 
+#             JOBMEMORYval='32'
+             fi
+            else
+             JOBMEMORY=`echo $1 |tr '[a-z]' '[A-Z]' | sed -n -e 's/B//' -e 's/ //g' -e '1,$p'`
+             # if [ "$OS" = 'Linux' -o "$OS" = 'IRIX64' ] ; then
+             if [ "$OS" = 'Linux' ] ; then
+               if [ -n "JOBMEMORY" ] ; then
+                JOBMEMORYval=`echo $JOBMEMORY | sed -n -e 's/M *$//p'`
+                if [ -n "$JOBMEMORYval" -a "$JOBMEMORYval" != "$JOBMEMORY" ] ; then
+                 #if [ "$JOBMEMORYval" -lt 3000 -a "$OS" = 'Linux' ] ; then
+                  if [ "$JOBMEMORYval" -lt 3000 ] ; then
+                    JOBMEMORY='3000M'
+                    JOBMEMORYval=3000
+                  # elif [ "$JOBMEMORYval" -lt 250 -a "$OS" = 'IRIX64' ] ; then
+                  #   JOBMEMORY='250M'
+                  fi
+                fi
+               fi
+             fi
+             # if [ "$OS" = 'Linux' ] ; then
+                JOBMEMORY=${JOBMEMORY:='3000M'}
+                JOBMEMORYval=${JOBMEMORYval:='3000'}
+             # else
+             #  JOBMEMORY=${JOBMEMORY:='250M'}
+             # fi
+            fi
+            if [ "$HOSTIDf" = 'dat' ] ; then
+             JOBMEMORY='320M'
+             JOBMEMORYval='320'
+            #JOBMEMORY='1000M'
+            #JOBMEMORYval='1000'
+             mdirctv="$mdirctv -l h_vmem=${JOBMEMORY}"
+            elif [ "$HOSTIDf" = 'ib3' ] ; then
+             mdirctv="$mdirctv -l h_vmem=${JOBMEMORY},res_mem=${JOBMEMORYval}"
+            elif [ "$HOSTIDf" = 'ib8' ] ; then
+             mdirctv="$mdirctv -l h_vmem=${JOBMEMORY},res_mem=${JOBMEMORYval}"
+            elif [ "$HOSTIDf" = 'ib4' ] ; then
+             mdirctv="$mdirctv -l h_vmem=${JOBMEMORY},res_mem=${JOBMEMORYval}"
+            else
+             mdirctv="$mdirctv -l h_vmem=$JOBMEMORY"
+            fi
+            ;;
+        *)  # Rest of stuff, accumulate in "Rest" parameter
+            if [ -f $1 ] ; then
+             Script_file="$1" 
+            else
+             Rest="$Rest $1"
+            fi
+            ;;
+        esac
+        shift
+    done
+
+##1
+##1     # Ensure the number of "cpus" is defined (default=1) 
+##1     # when the target is SX6.
+##1 
+##1     SX6_target=`echo $mdirctv | sed -n -e 's/^.* qgroups.user.sx6=true .*$/true/p'`
+##1     if [ "$SX6_target" = 'true' ] ; then
+##1 #    Nproc_set=`echo $mdirctv | sed -n -e 's/^.* cpus_per_slot=.*$/yes/p'`
+##1 #    if [ "$Nproc_set" != 'yes' ] ; then
+##1 #     mdirctv=`echo $mdirctv | sed -n -e 's/ qgroups.user.sx6=true / qgroups.user.sx6=true -l cpus_per_slot=1 /p'`
+##1 #    fi
+##1      PE_set=${PE_set:="-l cpus_per_slot=1 -pe user.multi.sx6 1"}
+##1     fi 
+##1
+#!!!!!!!!!!!!!!!!!
+            if [ "$OS" = 'Linux' -a "$HOSTIDf" = 'ib3' -a -z "$TR_time" ] ; then
+            #TR_time_val=3600
+             TR_time_val=10800
+             TR_time=${TR_time:="-l h_rt=$TR_time_val"}
+            elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'ib8' -a -z "$TR_time" ] ; then
+            #TR_time_val=3600
+             TR_time_val=10800
+             TR_time=${TR_time:="-l h_rt=$TR_time_val"}
+            elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'ib4' -a -z "$TR_time" ] ; then
+            #TR_time_val=3600
+             TR_time_val=10800
+             TR_time=${TR_time:="-l h_rt=$TR_time_val"}
+            elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'dat' -a -z "$TR_time" ] ; then
+             TR_time_val=3600
+             TR_time=${TR_time:="-l h_rt=$TR_time_val"}
+            fi
+            if [ "$OS" = 'Linux' -a "$HOSTIDf" = 'ib3' -a -z "$JOBMEMORY" ] ; then
+             if [ "$Xfer_que" = 'yes' ] ; then
+             #JOBMEMORY='320M'
+             #JOBMEMORYval='320'
+              JOBMEMORY='1000M'
+              JOBMEMORYval='1000'
+             else
+              JOBMEMORY=${JOBMEMORY:='3000M'}
+              JOBMEMORYval=${JOBMEMORYval:='3000'}
+             fi
+             mdirctv="$mdirctv -l h_vmem=${JOBMEMORY},res_mem=${JOBMEMORYval}"
+            elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'ib8' -a -z "$JOBMEMORY" ] ; then
+             if [ "$Xfer_que" = 'yes' ] ; then
+             #JOBMEMORY='320M'
+             #JOBMEMORYval='320'
+              JOBMEMORY='1000M'
+              JOBMEMORYval='1000'
+             else
+              JOBMEMORY=${JOBMEMORY:='3000M'}
+              JOBMEMORYval=${JOBMEMORYval:='3000'}
+             fi
+             mdirctv="$mdirctv -l h_vmem=${JOBMEMORY},res_mem=${JOBMEMORYval}"
+            elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'ib4' -a -z "$JOBMEMORY" ] ; then
+             if [ "$Xfer_que" = 'yes' ] ; then
+             #JOBMEMORY='320M'
+             #JOBMEMORYval='320'
+              JOBMEMORY='1000M'
+              JOBMEMORYval='1000'
+             else
+              JOBMEMORY=${JOBMEMORY:='3000M'}
+              JOBMEMORYval=${JOBMEMORYval:='3000'}
+             fi
+             mdirctv="$mdirctv -l h_vmem=${JOBMEMORY},res_mem=${JOBMEMORYval}"
+            elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'dat' -a -z "$JOBMEMORY" ] ; then
+              JOBMEMORY='320M'
+              JOBMEMORYval='320'
+              mdirctv="$mdirctv -l h_vmem=${JOBMEMORY}"
+            fi
+#!!!!!!!!!!!!!!!!!
+#   Rest=${Rest:=' - '}
+#   mdirctv="$mdirctv $TR_time $Rest"
+    mdirctv="$mdirctv $PE_set $TR_time $Rest"
+    
+    # swuse -p host/gridengine-5.3.C
+    # if [ "$HOSTHW" = 'SX-6' ] ; then
+    #  eval `/sw/necsx-base-6/sw-2.06/bin/swset -style bsh -exitonerror -messages error -set P -first -p host/gridengine-5.3.C`
+    if [ "$OS" = 'Linux' ] ; then
+    #if [ "$Xfer_que" != 'yes' ] ; then 
+      if [ "$HOSTIDf" = 'ib3' ] ; then
+      #mdirctv=`echo $mdirctv | sed -e 's/-l *h_vmem=/-l h_stack=32M -l res_ht=false -l h_vmem=/g'`
+      #mdirctv=`echo $mdirctv | sed -e 's/-l *h_vmem=/-notify -l h_stack=32M -l res_ht=false -l h_vmem=/g'`
+       mdirctv=`echo $mdirctv | sed -e 's/-l *h_vmem=/-l h_stack=32M -l h_vmem=/g'`
+      #mdirctv=`echo $mdirctv | sed -e 's/-l *h_vmem=/-notify -l h_stack=32M -l h_vmem=/g'`
+      elif [ "$HOSTIDf" = 'ib8' ] ; then
+       mdirctv=`echo $mdirctv | sed -e 's/-l *h_vmem=/-l h_stack=32M -l h_vmem=/g'`
+      #mdirctv=`echo $mdirctv | sed -e 's/-l *h_vmem=/-notify -l h_stack=32M -l h_vmem=/g'`
+      elif [ "$HOSTIDf" = 'ib4' ] ; then
+       mdirctv=`echo $mdirctv | sed -e 's/-l *h_vmem=/-l h_stack=32M -l h_vmem=/g'`
+      #mdirctv=`echo $mdirctv | sed -e 's/-l *h_vmem=/-notify -l h_stack=32M -l h_vmem=/g'`
+      elif [ "$HOSTIDf" = 'dat' ] ; then
+       mdirctv=`echo $mdirctv | sed -e 's/-l *h_vmem=/-l h_stack=32M -l h_vmem=/g'`
+      else
+       mdirctv=`echo $mdirctv | sed -e 's/-l *h_vmem=/-l h_stack=32M -l h_vmem=/g'`
+      fi
+    #fi
+     HOSTIDf=`echo $HOSTID | cut -c 1-3`
+
+     ## if [ "$HOSTIDf" = 'ib-' ] ; then
+     ##  eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1_multi`"
+     ##  SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
+     ## elif [ "$HOSTIDf" = 'ale' ] ; then
+     ##  eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u5_multi`"
+     ##  SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
+     ## elif [ "$HOSTIDf" = 'ib3' ] ; then
+     if [ "$HOSTIDf" = 'ib3' ] ; then
+     #eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3-cmc0-lucid_multi`"
+     #eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3_multi`"
+     #eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm `"
+     #SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
+      . ssmuse-sh -d /ssm/net/gridengine/pollux.cmc.ec.gc.ca
+     elif [ "$HOSTIDf" = 'ib8' ] ; then
+      . ssmuse-sh -d /ssm/net/gridengine/mez.cmc.ec.gc.ca
+     elif [ "$HOSTIDf" = 'ib4' ] ; then
+     #eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3-cmc0-lucid_multi`"
+     #eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3_multi`"
+     #eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm `"
+     #SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
+      . ssmuse-sh -d /ssm/net/gridengine/castor.cmc.ec.gc.ca
+     elif [ "$HOSTIDf" = 'dat' ] ; then
+      eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3_multi`"
+      SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
+     else
+      touch $HOME/tmp/qsub_log
+      echo "`date`; $HOSTID: Error; Sorry, unable to proceed with SGE setup on the local Linux platform!" >> $HOME/tmp/qsub_log
+      echo "$0 : Sorry, unable to proceed with SGE setup on the local Linux platform!"
+      exit -1
+     fi
+    else 
+     # eval `/software/base/bin/swset -style sh -exitonerror -messages error -set P -first -p host/gridengine-5.3.C`
+     # SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
+     # eval "`ssmuse sh -d /opt/ssm -p gridengine_6.1u3_multi`"
+     # eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3_multi`"
+     # SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
+     touch $HOME/tmp/qsub_log
+     echo "`date`; $HOSTID: Error; Sorry, unable to proceed with SGE setup on the local $HOSTID platform!" >> $HOME/tmp/qsub_log
+     echo "$0 : Sorry, unable to proceed with SGE setup on the local $HOSTID platform!"
+     exit -1
+    fi
+#
+    LOGNAME=${LOGNAME:=`logname`}
+    PRFX=`echo $LOGNAME | cut -c1-4`
+    if [ -d "/data/ords/${PRFX}/${LOGNAME}/." ] ; then
+     SGE_spool_dir='/data/ords/acrn/acrnsrc/SGE_spool_dir'
+    else
+     SGE_spool_dir='/home/crb_ccrn/pollux/acrn/src/SGE_spool_dir'
+    fi
+    stamp="${HOSTID}_"`date +%Y%j%H%M%S`
+    USR=${USR:=`logname | sed -e 's/^....//'`}
+    if [ -z "$Script_file" ] ; then
+     MScript_file="qsubjbcmd_${USR}_${stamp}_$$"
+     cat > $SGE_spool_dir/$MScript_file
+     if [ -s "$SGE_spool_dir/$MScript_file" ] ; then
+      :
+     else
+      (\rm -f $SGE_spool_dir/$MScript_file || : )
+      touch $HOME/tmp/qsub_log
+      echo "`date`; $HOSTID: Error; Sorry, unable to proceed due to invalid/empty input script file!" >> $HOME/tmp/qsub_log
+      echo "$0 : Sorry, unable to proceed due to invalid/empty input script file!"
+      exit -1
+     fi
+    else
+     if [ -s "$Script_file" ] ; then
+      MScript_file=`basename $Script_file`
+      MScript_file="${MScript_file}_${USR}_${stamp}_$$"
+      \cp $Script_file $SGE_spool_dir/$MScript_file
+     else
+      touch $HOME/tmp/qsub_log
+      echo "`date`; $HOSTID: Error; Sorry, unable to proceed due to invalid/empty $Script_file input script file!" >> $HOME/tmp/qsub_log
+      echo "$0 : Sorry, unable to proceed due to invalid/empty $Script_file input script file!"
+      exit -1
+     fi
+    fi
+
+#   set -x
+    # Attempt piping the job via standard input
+    # provided the size is less than SGE current
+    # input file size limit of 102399 characters.
+
+#   Numchar=`cat $Script_file | wc -c | sed -e 's/ *//g'`
+##  Sge_input_limit='102399'
+#   Sge_input_limit='102300'
+#   if [ "$Numchar" -le "$Sge_input_limit" ] ; then
+#    echo "mod_qsub used: cat $Script_file | qsub $mdirctv"
+#    cat $Script_file | exec qsub $mdirctv
+#    sleep 5
+#   else
+     echo "mod_qsub used: qsub $mdirctv $SGE_spool_dir/$MScript_file"
+     ( touch $SGE_spool_dir/.$MScript_file && echo '#! /bin/sh' >> $SGE_spool_dir/.$MScript_file && echo 'set -x' >> $SGE_spool_dir/.$MScript_file && echo "sgeqsub $mdirctv $SGE_spool_dir/$MScript_file && sleep 2 && rm $SGE_spool_dir/$MScript_file $SGE_spool_dir/.$MScript_file || : " >> $SGE_spool_dir/.$MScript_file && chmod u+x $SGE_spool_dir/.$MScript_file || : )
+     ( chmod g+r $SGE_spool_dir/$MScript_file $SGE_spool_dir/.$MScript_file || : )
+     PlottrJob=` echo "$mdirctv $SGE_spool_dir/$MScript_file" | sed -e 's/^.* -N plottr .*$/YES/g'`
+     PlottrJob=${PlottrJob:='NO'}
+#    set -x
+##   exec qsub $mdirctv $SGE_spool_dir/$MScript_file
+     qsub $mdirctv $SGE_spool_dir/$MScript_file && Exit=0 || Exit="$?"
+     if [ $Exit -ne 0 ] ; then
+      touch $HOME/tmp/qsub_log
+      echo "`date`; $HOSTID: Error; Exit=$Exit; 1st failed attempt qsub $mdirctv $SGE_spool_dir/$MScript_file" >> $HOME/tmp/qsub_log
+      touch $HOME/problem_log
+      echo "`date`; $HOSTID: Error; Exit=$Exit; 1st failed attempt qsub $mdirctv $SGE_spool_dir/$MScript_file" >> $HOME/problem_log
+      sleep 180
+      qsub $mdirctv $SGE_spool_dir/$MScript_file && Exit=0 || Exit="$?"
+      if [ $Exit -ne 0 ] ; then
+       touch $HOME/tmp/qsub_log
+       echo "`date`; $HOSTID: Error; Exit=$Exit; 2nd failed attempt qsub $mdirctv $SGE_spool_dir/$MScript_file" >> $HOME/tmp/qsub_log
+       touch $HOME/problem_log
+       echo "`date`; $HOSTID: Error; Exit=$Exit; 2nd failed attempt qsub $mdirctv $SGE_spool_dir/$MScript_file" >> $HOME/problem_log
+       exit $Exit
+      fi
+     fi
+     if [ -n "$qsublog" ] ; then
+      qsublog=`echo $qsublog | tr '[A-Z]' '[a-z]'`
+      if [ "$qsublog" = 'on' -o "$qsublog" = 'yes' ]  ; then
+       touch $HOME/tmp/qsub_log
+       if [ $Exit -ne 0 ] ; then
+        echo "`date`; $HOSTID: FAILED mod_qsub used: qsub $mdirctv $SGE_spool_dir/$MScript_file" >> $HOME/tmp/qsub_log
+       else
+        echo "`date`; $HOSTID: mod_qsub used: qsub $mdirctv $SGE_spool_dir/$MScript_file" >> $HOME/tmp/qsub_log
+       fi
+      fi
+     fi
+     sleep 3
+     # if [ "$PlottrJob" = 'YES' ] ; then
+     if [ $Exit -ne 0 -a "$PlottrJob" = 'YES' ] ; then
+      :
+     else
+      ( \rm -f $SGE_spool_dir/$MScript_file $SGE_spool_dir/.$MScript_file || : )
+     fi
+#    exit
+#   fi
+
+    fi # Batch_mode
+  fi # [ -z "$qName" ]
+#### fi # [ nonqs ] ## Uncomment do disable " else -- nonqs" part. #BG -> Comment to enable "else -- nonqs" part.
+#### exit  ## Uncomment do disable "else -- nonqs" part. #BG -> Comment to enable "else -- nonqs" part.
+
+else # [ nonqs ]
+
+unset saiphbg
+unset maiabg
+unset zetabg
+
+stamp="${HOSTID}_"`date +%Y%j%H%M%S`
+USR=${USR:=`logname | sed -e 's/^....//'`}
+unset RMFILES
+TMPJOBCMDFILE="/tmp/.nhpqsub_${USR}_${stamp}_$$"
+# RMFILES="$TMPJOBCMDFILE"
+# trap "(sleep 20 ; rm -f $TMPJOBCMDFILE) &" 0
+STRNG=" nohup "
+
+# default class is vicmedium
+# JOBCLASS=vicmedium
+
+while [ $# -gt 0 ]
+do
+  case "$1" in
+    -c) # Ignore
+        shift
+        ;;
+   -lu) # Ignore
+        shift
+        ;;
+   -mu) # Ignore
+        shift
+        ;;
+    -q) # queue name
+        shift
+        JOBCLASS=$1
+        ;;
+    -e) # error log location
+        shift
+        JOBERRLOG=`echo $1 | sed -n -e 's/^.*://' -e '1,$p'`
+        ;;
+   -eo) # both logs in same file
+        JOBEO=EO
+        ;;
+    -o) # output log location
+        shift
+        JOBLOG=`echo $1 | sed -n -e 's/^.*://' -e '1,$p'`
+        ;;
+    -r) # job identification
+        shift
+        # JOBNAME=`echo $1 | cut -c1-20`
+        JOBNAME=$1
+        ;;
+   -lT) # time limit
+        shift
+#       JOBTIME=$1
+        JOBTIME=${JOBTIME:=$1}
+        ;;
+   -lR) # time limit
+        shift
+#       JOBTIME=$1
+        JOBTIME=${JOBTIME:=$1}
+        ;;
+   -lM) # memory limit
+        shift
+#       JOBMEMORY=$1
+        JOBMEMORY=`echo $1 |tr '[a-z]' '[A-Z]' | sed -n -e 's/B//' -e '1,$p'`
+        JOBMEMORY=${JOBMEMORY:='200M'}
+        ;;
+    *)  # script to execute
+        if [ -f $1 ] ; then
+         JOBSCRIPT=$1
+        else
+         JOBRest="$JOBRest $1"
+        fi
+        ;;
+  esac
+  shift
+done
+
+# if [ "$JOBCLASS" != "$HOSTID" ] ; then
+ ## if [ "$JOBCLASS" != "$HOSTID" -a "$HOSTHW" != 'SX-6' ] ; then
+ ##  echo "$0 : Error, $JOBCLASS queue destination should be equal to $HOSTID!"
+ ##  exit 1
+ ## fi
+
+
+# current pwd is job's pwd
+JOBPWD=$(pwd)
+# get user's home directory
+JOBHOMEDIR=/home/$USER
+# put output in .queue subdirectory
+JOBQUEUEDIR=${JOBHOMEDIR}/.queue
+# use jobname from command line or make one up
+JOBNAME=${JOBNAME-${JOBSCRIPT-stdin}}
+
+# If jobscript is not specified, then read from stdin.
+if [ -z "$JOBSCRIPT" ] ; then
+#   JOBSCRIPT="/tmp/.loadl_qsub_${USR}_${stamp}_$$"
+#   RMFILES="$RMFILES $JOBSCRIPT"
+    JOBSCRIPT="$TMPJOBCMDFILE"
+#   trap "(sleep 20 ; rm -f $TMPJOBCMDFILE $JOBSCRIPT) &" 0
+    cat > $JOBSCRIPT
+    if [ -s "$JOBSCRIPT" ] ; then
+     :
+    else
+     (\rm -f $JOBSCRIPT || : )
+     touch $HOME/tmp/qsub_log
+     echo "`date`; $HOSTID: Error; Sorry, unable to proceed due to invalid/empty input script file!" >> $HOME/tmp/qsub_log
+     echo "$0 : Sorry, unable to proceed due to invalid/empty input script file!"
+     exit -1
+    fi
+else
+    if [ -s "$JOBSCRIPT" ] ; then
+     cat $JOBSCRIPT > $TMPJOBCMDFILE
+     chmod u+x $TMPJOBCMDFILE
+     JOBSCRIPT="$TMPJOBCMDFILE"
+    else
+     touch $HOME/tmp/qsub_log
+     echo "`date`; $HOSTID: Error; Sorry, unable to proceed due to invalid/empty $JOBSCRIPT input script file!" >> $HOME/tmp/qsub_log
+     echo "$0 : Sorry, unable to proceed due to invalid/empty $JOBSCRIPT input script file!"
+     exit -1
+    fi
+fi
+RMFILES="$TMPJOBCMDFILE"
+chmod u+x $JOBSCRIPT
+STRNG="${STRNG} $JOBSCRIPT"
+
+# setup output and error logs
+# if error and standard output to same file
+if [ "$JOBEO" = EO ] ; then
+    # use standard output if it has been specified
+    if [ -n "$JOBLOG" ] ; then
+    JOBERRLOG=$JOBLOG
+    # or use error output if it has been specified
+    elif [ -n "$JOBERRLOG" ] ; then
+    JOBLOG=$JOBERRLOG
+    # or use defaults
+    else
+    JOBLOG=${JOBLOG-${JOBQUEUEDIR}/${JOBNAME}'.$(Cluster).$(Process).out'}
+    JOBERRLOG=$JOBLOG
+    fi
+else
+    # otherwise make sure that defaults are set
+    if [ -z "$JOBLOG" ] ; then
+    JOBLOG=${JOBQUEUEDIR}/${JOBNAME}'.$(Cluster).$(Process).out'
+    fi
+    if [ -z "$JOBERRLOG" ] ; then
+    JOBERRLOG=${JOBQUEUEDIR}/${JOBNAME}'.$(Cluster).$(Process).err'
+    fi
+fi
+STRNG="${STRNG} > ${JOBLOG} 2> ${JOBERRLOG}"
+
+# submit the job
+  set -x
+eval "$STRNG &"
+# sleep 10
+sleep 5
+if [ -n "$RMFILES" ] ; then
+ # ((sleep 600 ; rm -f $RMFILES ) < /dev/null > /dev/null 2>&1 &)
+ # ((sleep 240 ; rm -f $RMFILES ) < /dev/null > /dev/null 2>&1 &)
+
+ case ${HOSTID} in
+   c1f*|c1h*|c1r*|c1s*) Aixtrgt='spica'      ;;
+   c2f*|c2h*|c2r*|c2s*) Aixtrgt='hadar'      ;;
+ # c3f*) Aixtrgt='rigel'     ;;
+   c4f*) Aixtrgt='maia'      ;;
+   c7f*) Aixtrgt='zeta'      ;;
+   c8f*) Aixtrgt='algol'      ;;
+   c6f*) Aixtrgt='saiph'     ;;
+   ib*) Aixtrgt='dorval-ib' ;;
+   al*) Aixtrgt='alef'      ;;
+   *) Aixtrgt='azur'      ;;
+ esac
+
+ RmtCmd="ssh ${Aixtrgt} 'rm -f ""$RMFILES""'"
+ echo $RmtCmd | ssh pollux "at now + 06 minutes"
+ sleep 5
+ unset RmtCmd
+fi
+echo "Note: The job is submitted to run in the background on $HOSTID"
+
+fi # [ nonqs ]
+exit $Exit

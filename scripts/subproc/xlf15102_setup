@@ -1,0 +1,48 @@
+#  eval  `ssmuse sh -d /opt/ssm -p XLF_15.1.0.2_aix53-ppc-64`
+if [ -d "/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/bin/." ] ; then
+   NEW_COMPILER_PATH="/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/bin" ; export NEW_COMPILER_PATH
+   PATH=`$CCRNSRC/scripts_aix/subproc/clnstrng "/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/bin:${PATH}" ':'` ; export PATH
+   if [ -z "$MANPATH" ] ; then
+    MANPATH="/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/man:/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/share/man" ; export MANPATH
+   else
+    MANPATH=`$CCRNSRC/scripts_aix/subproc/clnstrng "/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/man:/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/share/man:${MANPATH}" ':'` ; export MANPATH
+   fi
+   if [ -z "$LD_LIBRARY_PATH" ] ; then
+    LD_LIBRARY_PATH="/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/usr/lib" ; export LD_LIBRARY_PATH
+   else
+    LD_LIBRARY_PATH=`$CCRNSRC/scripts_aix/subproc/clnstrng "/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/usr/lib:${LD_LIBRARY_PATH}" ':'` ; export LD_LIBRARY_PATH
+   fi
+   if [ -z "$PYTHONPATH" ] ; then
+    PYTHONPATH="/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/lib/python" ; export PYTHONPATH
+   else
+    PYTHONPATH=`$CCRNSRC/scripts_aix/subproc/clnstrng "/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/lib/python:${PYTHONPATH}" ':'` ; export PYTHONPATH
+   fi
+   # if [ -s "/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/etc/profile.d/XLF_15.1.0.2_aix53-ppc-64.sh" ] ; then
+   #  . /opt/ssm/XLF_15.1.0.2_aix53-ppc-64/etc/profile.d/XLF_15.1.0.2_aix53-ppc-64.sh
+   # fi
+   if [ -z "$LIBPATH" ] ; then
+    LIBPATH="/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/lib" ; export LIBPATH
+   else
+    LIBPATH=`$CCRNSRC/scripts_aix/subproc/clnstrng "/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/lib:${LIBPATH}" ':'` ; export LIBPATH
+   fi
+   if [ -z "$TCL_LIBRARY" ] ; then
+    TCL_LIBRARY="/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/lib/tcl" ; export TCL_LIBRARY
+   else
+    TCL_LIBRARY=`$CCRNSRC/scripts_aix/subproc/clnstrng "/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/lib/tcl:${TCL_LIBRARY}" ':'` ; export TCL_LIBRARY
+   fi
+   if [ -z "$SSM_INCLUDE_PATH" ] ; then
+    SSM_INCLUDE_PATH="/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/include" ; export SSM_INCLUDE_PATH
+   else
+    SSM_INCLUDE_PATH=`$CCRNSRC/scripts_aix/subproc/clnstrng "/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/include:${SSM_INCLUDE_PATH}" ':'` ; export SSM_INCLUDE_PATH
+   fi
+   if [ -z "$NLSPATH" ] ; then
+    NLSPATH="/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/usr/lib/nls/msg/%L/%N:/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/usr/lib/nls/msg/%L/%N.cat" ; export NLSPATH
+   else
+    NLSPATH=`$CCRNSRC/scripts_aix/subproc/clnstrng "/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/usr/lib/nls/msg/%L/%N:/opt/ssm/XLF_15.1.0.2_aix53-ppc-64/usr/lib/nls/msg/%L/%N.cat:${NLSPATH}" ':'`; export NLSPATH
+   fi
+   
+  #MP_PREFIX="/usr/lpp" ; export MP_PREFIX
+else
+ echo "xlf15102_setup ABORT: Sorry, /opt/ssm/XLF_15.1.0.2_aix53-ppc-64/bin is not valid on `hostname` !"
+ exit 1
+fi

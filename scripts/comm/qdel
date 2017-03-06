@@ -1,0 +1,95 @@
+#! /bin/sh
+ 
+#    Mar 01/06 - F.Majaess (Revised for rg/rigel)
+#    Sep 05/03 - F.Majaess (Added support for load_leveler
+#                           "llcancel" on azur).
+#    Jan 24/03 - F.Majaess
+ 
+#id  qdel    - Wrapper to target SGE "qdel" or LoadLeveler "llcancel".
+ 
+#    AUTHOR  - F.Majaess
+ 
+#hd  PURPOSE - "qdel" script is a wrapper for SGE "qdel" or 
+#hd            LoadLeveler "llcancel".
+#hd            (invoke with:
+#hd                         "-help" switch to get the list of 
+#hd                         valid SGE "qdel" switches 
+#hd                         on one of the front-end platforms 
+#hd                         running SGE,
+#hd                     or
+#hd                         "-H" switch to get the list of
+#hd                         valid LoadLeveler "llcancel" switches
+#hd                         on one of IBM backend-end clusters.
+#hd                        
+ 
+#ex  EXAMPLE:
+#ex
+#ex    qdel -f 12345
+#ex
+#ex  The above will result when invoked from POLLUX in deleting 
+#ex  an SGE job with job-ID "12345" (based on the output from "qstat" )
+#ex  
+#ex    qdel c7f18p4s.10741.0 
+#ex
+#ex  The above will result when invoked from ZETA in deleting 
+#ex  a LoadLeveler job with Step-Id "c7f18p4s.10741.0" (based 
+#ex  on the output from "zaq" alias,"mntrllq za" script or direct 
+#ex  LoadLeveler "llq" command).
+#ex  
+#ex    qdel c6f05p1s.10742.0 
+#ex
+#ex  The above will result when invoked from SAIPH in deleting 
+#ex  a LoadLeveler job with Step-Id "c6f05p1s.10742.0" (based 
+#ex  on the output from "saq" alias,"mntrllq sa" script or direct 
+#ex  LoadLeveler "llq" command).
+#ex  
+#ex  
+
+if [ "$SITE_ID" = Dorval ] ; then
+ if [ "$OS" = 'AIX' ] ; then
+  exec llcancel $*
+ else
+   if [ "$OS" = 'Linux' ] ; then
+    HOSTIDf=`echo $HOSTID | cut -c 1-3`
+    ## if [ "$HOSTIDf" = 'ale' ] ; then
+    ##  eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u5_multi`"
+    ##  SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
+    ## elif [ "$HOSTIDf" = 'ib3' ] ; then
+    if [ "$HOSTIDf" = 'ib3' ] ; then
+    #eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3-cmc0-lucid_multi`"
+    #eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3_multi`"
+    #eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm `"
+    #SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
+     . ssmuse-sh -d /ssm/net/gridengine/pollux.cmc.ec.gc.ca
+    elif [ "$HOSTIDf" = 'ib4' ] ; then
+     . ssmuse-sh -d /ssm/net/gridengine/castor.cmc.ec.gc.ca
+    elif [ "$HOSTIDf" = 'ib8' ] ; then
+     . ssmuse-sh -d /ssm/net/gridengine/mez.cmc.ec.gc.ca
+    elif [ "$HOSTIDf" = 'dat' ] ; then
+     eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3_multi`"
+     SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
+    ## elif [ "$HOSTIDf" = 'ib-' ] ; then
+    ##  eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1_multi`"
+    ##  SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
+    else
+     echo "Sorry, 'qdel' is not valid on current platform!"
+     exit 1
+    fi
+   else
+    echo "Invalid platform!"
+    exit 1
+   fi
+   ForceSwitch=`echo $* | sed -e 's/^.* *-f .*$/YES/g'`
+   if [ "$ForceSwitch" = 'YES' ] ; then
+    QdelOptns=""
+   else
+    QdelOptns="-f"
+    echo "QDEL: Added '-f' switch to your 'qdel' request. You may specify it next time." ; echo " "
+   fi
+   echo "QDEL: Please wait for SGE reply .. before killing invoked 'qdel' process" ; echo " "
+   exec qdel $QdelOptns $*
+ fi
+else
+ echo "QDEL: Sorry, current site is not supported in this script!"
+ exit 1
+fi

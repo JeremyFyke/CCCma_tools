@@ -1,0 +1,281 @@
+#! /bin/sh
+ 
+#    Nov 04/91 - F.Majaess
+ 
+#id  acntg   - Produce listing of resource usage
+
+#    AUTHOR  - F.Majaess
+ 
+#hd  PURPOSE - "acntg" script is used to produce detailed listing of "frm"
+#hd            mainframe resource usage/consumption.
+ 
+#pr  PARAMETERS:
+#pr
+#pr    PRIMARY
+#pr
+#pr      frm    = mainframe identifier for which a repport is requested (='mfx')
+#pr      ipath  = path of subdirectory containing information file(s)
+#pr               (=/home/cidsv01d/syst/ucx).
+#pr      opath  = path of subdirectory where output listing get stored in  
+#pr               'ACNTG.'"frm" (=$HOME/info).
+#pr
+#ex  EXAMPLE: 
+#ex
+#ex    acntg opath=$HOME/.queue 
+ 
+#   * code used to set switches and deal with parameter=value arguments 
+#   * as well as setting parameters to their primary/secondary defaults.
+#   * The list of other arguments (if any) is returned in "prmtrl" var...
+
+prmtrl=${prmtrl=}
+ 
+#  *  check if switches/parameters specified on script call
+ 
+if [ $# -gt 0 ] ; then
+  
+#  * put argument list in "prmtrl" ...
+   
+  prmtrl=$@
+  Tprmtrl=""
+  
+#  * for each argument specified do...
+    
+  for prmtr in $prmtrl
+  do
+    case $prmtr in
+ 
+#   * check for standard shell switches and set them accordingly
+ 
+     --|-|[-+][aefhkntuvx]) set `echo $prmtr ` ;;
+ 
+#   * case where a parameter is to be assigned a value
+ 
+    *=*   ) eval $prmtr ;;
+ 
+#   * anything else case skip...
+ 
+    *  )  Tprmtrl="$Tprmtrl $prmtr" ;;
+ 
+    esac
+  done
+  prmtrl="$Tprmtrl"
+ 
+fi
+
+#  * Set variable 'AWK' to the version of "awk" to be used.
+
+AWK=${AWK:='awk'}
+
+#   * Ensure parameters are initialized...
+ 
+eval "frm=${frm='mfx'}"
+eval "ipath=${ipath='/users/dor/syst/ucx'}"
+eval "opath=${opath=$HOME/info}"
+ 
+# ensure all used parameters without a value are set to the appropriate
+# default value...
+#   * The following code deals with checking/setting positional 
+#   * parameters ...
+#   * Note: script will abort if too many arguments are specified.
+ 
+ 
+if [ -n "$prmtrl" ] ; then
+  i=1
+  for prmtr in $prmtrl
+  do
+    case $i in
+      1) frm=$prmtr;;
+      *) eval "echo '$0 : $prmtr skipped !' " ;;
+    esac
+    i=`expr $i + 1`
+  done
+fi
+ 
+#   * Set output file and make sure it does not exist...
+#   * Ensure parameters are initialized...
+ 
+frm=`echo $frm | tr '[A-Z]' '[a-z]'`
+ipath="$ipath""/rep""$frm"
+eval "opath=$opath"
+TSdn="ACNTG.""$frm"
+eval "ofile=$opath/$TSdn"
+eval "Patrn=${Patrn='acrn'}"
+if [ "$frm" =  "mfx" ] ; then
+  Patrn=`echo $Patrn | tr '[a-z]' '[A-Z]'`
+fi
+# (eval "\rm $ofile" > /dev/null 2>&1 || : )
+( \cat << woof )  > "$ofile" 
+ 
+woof
+ 
+ 
+#   ****   Task of the script...   ****
+ 
+# * list relevant information from JJ1_$frm file.
+# * if it exists...
+# * otherwise display an error message.
+ 
+# JJ1fln="jj1""$frm"
+if [ "$frm" = 'sc0x' ] ; then
+ JJ1fln=`\ls -ct "$ipath/jj1""$frm""_"* | head -1 `
+else
+ JJ1fln="$ipath/jj1""$frm"
+fi
+if [ -f "$JJ1fln" ] ; then
+( ed -s "$JJ1fln"  << woof
+1,/DAYS COVERED/p
+/ USAGER  : $Patrn/;/-----/p
+g/^  $Patrn/p
+q
+woof
+)  |
+( $AWK '$1 ~ /[Aa][Cc][Rr][Nn]/ { x = substr($1,5,3)
+              if ( x != xold ) {
+                print " " 
+              }
+              xold = x
+            }  
+  { print } '  >> "$ofile"
+)
+else
+  eval "echo $JJ1fln file is not available !" >> "$ofile"
+fi
+ 
+# * list relevant information from JJ2_$frm file.
+# * if it exists...
+# * otherwise display an error message.
+ 
+# JJ2fln="jj2""$frm"
+if [ "$frm" = 'sc0x' ] ; then
+ JJ2fln=`\ls -ct "$ipath/jj2""$frm""_"* | head -1 `
+else
+ JJ2fln="$ipath/jj2""$frm"
+fi
+if [ -f "$JJ2fln" ] ; then
+( ed -s "$JJ2fln"  << woof
+1,/DAYS IN REPORT/p
+/SECTION : $Patrn/;/-----/p
+g/^  $Patrn/p
+q
+woof
+) |
+( $AWK '$1 ~ /[Aa][Cc][Rr][Nn]/ { x = substr($1,5,3)
+              if ( x != xold ) {
+                print " " 
+              }
+              xold = x
+            }  
+  { print } '  >> "$ofile"
+)
+else
+  eval "echo $JJ2fln file is not available !" >> "$ofile"
+fi
+ 
+# * list relevant information from ${frm}user file.
+# * if it exists...
+# * otherwise display an error message.
+ 
+YrStmp=`date '+%Y`
+if [ -d "$ipath/${YrStmp}/." ] ; then
+ # set -x
+ CCwd=`pwd`
+ cd $ipath/${YrStmp}
+ eval Usrfln=`\\ls -1t | sed -n -e "/^${frm}user20[0-9][0-9][0-1][0-9][0-3][0-9]\$/p" | head -1`
+ if [ -f "$Usrfln" ] ; then
+  echo "\n" >> "$ofile"
+  ( \cat "$Usrfln" ) >> "$ofile"
+ else
+  eval "echo $ipath/${YrStmp}/${frm}user${YrStmp}... file is not available !" >> "$ofile"
+ fi
+ cd $CCwd
+ # set +x
+fi
+ 
+# * list relevant information from dd_$frm file.
+# * if it exists...
+# * otherwise display an error message.
+ 
+DDfln="dd""$frm"
+if [ -f "$ipath/$DDfln" ] ; then
+( \cat "$ipath/$DDfln"  ) >> "$ofile"
+else
+  eval "echo $ipath/$DDfln file is not available !" >> "$ofile"
+fi
+ 
+# * list relevant information from PF_$frm file.
+# * if it exists...
+# * otherwise display an error message.
+ 
+PFfln="pf""$frm"
+if [ -f "$ipath/$PFfln" ] ; then
+# ( ed -s "$ipath/$PFfln"  << woof
+# 1,/DAYS IN REPORT/p
+# /SECTION : $Patrn/;/^1/p
+# q
+# woof
+# ) >> "$ofile"
+( \cat "$ipath/$PFfln"  ) >> "$ofile"
+else
+  eval "echo $ipath/$PFfln file is not available !" >> "$ofile"
+fi
+ 
+# * list relevant information from ap_$frm_d file.
+# * if it exists...
+# * otherwise display an error message.
+ 
+ALflnD="ap""$frm""d"
+if [ -f "$ipath/$ALflnD" ] ; then
+( \cat "$ipath/$ALflnD"  ) >> "$ofile"
+else
+  eval "echo $ipath/$ALflnD file is not available !" >> "$ofile"
+fi
+ 
+# * list relevant information from al_$frm_d file.
+# * if it exists...
+# * otherwise display an error message.
+ 
+ALflnD="al""$frm""d"
+if [ -f "$ipath/$ALflnD" ] ; then
+( \cat "$ipath/$ALflnD"  ) >> "$ofile"
+else
+  eval "echo $ipath/$ALflnD file is not available !" >> "$ofile"
+fi
+ 
+# * list relevant information from yyc_$frm file.
+# * (TOTAL USER ACCOUNTING by [user, dept & group] )
+# * if it exists...
+# * otherwise display an error message.
+ 
+YYfln="yyc""$frm"
+if [ -f "$ipath/$YYfln" ] ; then
+( \cat "$ipath/$YYfln"  ) >> "$ofile"
+else
+  eval "echo $ipath/$YYfln file is not available !" >> "$ofile"
+fi
+ 
+## # * list relevant information from yyc_$frm_d file.
+## # * (TOTAL USER ACCOUNTING by [dept & group] )
+## # * if it exists...
+## # * otherwise display an error message.
+##  
+## YYflnD="yyc""$frm""d"
+## if [ -f "$ipath/$YYflnD" ] ; then
+## ( \cat "$ipath/$YYflnD"  ) >> "$ofile"
+## else
+##   eval "echo $ipath/$YYflnD file is not available !" >> "$ofile"
+## fi
+ 
+# * list relevant information from yyc_$frm_gL4 file.
+# * (TOTAL USER ACCOUNTING by [group LEVEL 6] )
+# * if it exists...
+# * otherwise display an error message.
+ 
+YYflnGl4="yyc""$frm""gL4"
+if [ -f "$ipath/$YYflnGl4" ] ; then
+( \cat "$ipath/$YYflnGl4"  ) >> "$ofile"
+else
+  eval "echo $ipath/$YYflnGl4 file is not available !" >> "$ofile"
+fi
+exit
+ 
+/SECTION : $Patrn/;/MINIMUM ALLOCATION UNIT /p

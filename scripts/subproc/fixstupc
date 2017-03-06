@@ -1,0 +1,57 @@
+#!/bin/sh
+ 
+#    Aug 28/2012 - F.Majaess
+
+#id  fixstupc - Update setup files conditionally.
+
+#    AUTHOR  - F. Majaess
+
+#hd  PURPOSE - "fixstupc" script is used to update setup files
+#hd            conditional on matching previous "STANDARD" file.
+#hd
+
+#pr  PARAMETERS:
+#pr 
+#pr    POSITIONAL
+#pr 
+#pr      fn1 fn2 ... fnm = list of m files that require fixing.
+
+#ex  EXAMPLE
+#ex  
+#ex   fixstupc cshrc login profile
+#ex  
+#ex   The above example updates .cshrc,.login & .profile files 
+#ex   in $HOME subdirectory provided existing copy matches its
+#ex   ".oSTANDARD..." counterpart.
+
+# set -x
+TmStmp=`date '+%Y%j%H%M%S'`
+FESRCGEN='/users/tor/acrn/src/generic'
+prmtrl=$@
+
+if [ -d "$FESRCGEN" -a -d "$HOME" ] ; then
+
+#  * Loop over all files in the input list.
+for file in $prmtrl
+do
+
+ dotfile="$HOME/"".""${file}"
+ PLX_file=`echo $file | tr '[a-z]' '[A-Z]'`
+ PLX_fileo="${FESRCGEN}/.oSTANDARD_""${PLX_file}"
+ PLX_file="${FESRCGEN}/STANDARD_""${PLX_file}"
+
+  if [ ! -f "$dotfile" ] ; then
+#   echo "file ${dotfile} does not exist: resuming execution with next file in list"
+    :
+  else
+    if [ -s "${PLX_fileo}" ] ; then
+     umask 077
+     chmod u+w ${dotfile}
+     cp -p ${dotfile} ${dotfile}_${TmStmp}_0
+     # Update if targeted file to be updated matches ".oSTANDARD..." copy.
+     diff ${PLX_fileo} ${dotfile}_${TmStmp}_0 > /dev/null && \cp ${PLX_file} ${dotfile} || \rm -f ${dotfile}_${TmStmp}_0 
+    fi
+  fi 
+done
+fi
+exit

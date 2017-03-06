@@ -1,0 +1,71 @@
+OSbin=${OSbin-`ostarget bin`}
+if [ "$USRTSTR" = 'true' -a -n "$TSTRDIR" -a -d "$TSTRDIR/." ] ; then
+ if [ -n "$oldiag" ] ; then
+  if [ -d "$CCRNSRC/source${OSbin}/$oldiag/." ] ; then
+   if [ -n "$USRXBIN" ] ; then
+    PATH=`clnstrng "$HOME/bin${OSbin}:$TSTRDIR:$USRXBIN:$CCRNSRC/source${OSbin}/$oldiag:$PATH" ':'`
+   else
+    PATH=`clnstrng "$HOME/bin${OSbin}:$TSTRDIR:$CCRNSRC/source${OSbin}/$oldiag:$PATH" ':'`
+   fi
+  else
+   echo "\nbetapath2: ERROR; $CCRNSRC/source${OSbin}/$oldiag subdirectory is not accessible!\n"
+   if [ -n "$USRXBIN" ] ; then
+    PATH=`clnstrng "$HOME/bin${OSbin}:$TSTRDIR:$USRXBIN:$PATH" ':'`
+   else
+    PATH=`clnstrng "$HOME/bin${OSbin}:$TSTRDIR:$PATH" ':'`
+   fi
+  fi
+ else
+  DEFDIAG=${DEFDIAG:='newdiag2'}
+  if [ -d "$CCRNSRC/source${OSbin}/$DEFDIAG/." ] ; then
+   if [ -n "$USRXBIN" ] ; then
+    PATH=`clnstrng "$HOME/bin${OSbin}:$TSTRDIR:$USRXBIN:$CCRNSRC/source${OSbin}/$DEFDIAG:$PATH" ':'`
+   else
+    PATH=`clnstrng "$HOME/bin${OSbin}:$TSTRDIR:$CCRNSRC/source${OSbin}/$DEFDIAG:$PATH" ':'`
+   fi
+  else
+   echo "\nbetapath2: ERROR; $CCRNSRC/source${OSbin}/$DEFDIAG subdirectory is not accessible!\n"
+   if [ -n "$USRXBIN" ] ; then
+    PATH=`clnstrng "$HOME/bin${OSbin}:$TSTRDIR:$USRXBIN:$PATH" ':'`
+   else
+    PATH=`clnstrng "$HOME/bin${OSbin}:$TSTRDIR:$PATH" ':'`
+   fi
+  fi
+ fi
+else
+ if [ "$USRTSTR" = 'true' -a -n "$TSTRDIR" ] ; then
+  echo "\nbetapath2: ERROR; $TSTRDIR subdirectory is not accessible!\n"
+ fi
+ if [ -n "$oldiag" ] ; then
+  if [ -d "$CCRNSRC/source${OSbin}/$oldiag/." ] ; then
+   if [ -n "$USRXBIN" ] ; then
+    PATH=`clnstrng "$HOME/bin${OSbin}:$USRXBIN:$CCRNSRC/source${OSbin}/$oldiag:$PATH" ':'`
+   else
+    PATH=`clnstrng "$HOME/bin${OSbin}:$CCRNSRC/source${OSbin}/$oldiag:$PATH" ':'`
+   fi
+  else 
+   echo "\nbetapath2: ERROR; $CCRNSRC/source${OSbin}/$oldiag subdirectory is not accessible!\n"
+   if [ -n "$USRXBIN" ] ; then
+    PATH=`clnstrng "$HOME/bin${OSbin}:$USRXBIN:$PATH" ':'`
+   else
+    PATH=`clnstrng "$HOME/bin${OSbin}:$PATH" ':'`
+   fi
+  fi
+ else
+  DEFDIAG=${DEFDIAG:='newdiag2'}
+  if [ -d "$CCRNSRC/source${OSbin}/$DEFDIAG/." ] ; then
+   if [ -n "$USRXBIN" ] ; then
+    PATH=`clnstrng "$HOME/bin${OSbin}:$USRXBIN:$CCRNSRC/source${OSbin}/$DEFDIAG:$PATH" ':'`
+   else
+    PATH=`clnstrng "$HOME/bin${OSbin}:$CCRNSRC/source${OSbin}/$DEFDIAG:$PATH" ':'`
+   fi
+  else
+   echo "\nbetapath2: ERROR; $CCRNSRC/source${OSbin}/$DEFDIAG subdirectory is not accessible!\n"
+   if [ -n "$USRXBIN" ] ; then
+    PATH=`clnstrng "$HOME/bin${OSbin}:$USRXBIN:$PATH" ':'`
+   else
+    PATH=`clnstrng "$HOME/bin${OSbin}:$PATH" ':'`
+   fi
+  fi
+ fi
+fi

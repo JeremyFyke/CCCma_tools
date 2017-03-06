@@ -1,0 +1,1527 @@
+#!/bin/sh
+
+#   May 25/05 - F. Majaess (Use "-L" instead of parsing "file" command output)
+#   Sep 20/05 - F. Majaess (Implement checks for data corruption)
+#   Jun 02/04 - F. Majaess (Implement support "arclabel" use)
+#   Sep 02/03 - F. Majaess (Revise for "short term" dataclass use)
+#   Apr 13/99 - F. Majaess (Revise for CFS hardware switch to SGI)
+#   Nov 05/97 - F. Majaess (Implement support for "s" data type)
+#   Mar 06/97 - F. Majaess (Revised to allow normal users to save
+#                           data on the master data directory)
+#   Mar 05/97 - F. Majaess (Adjust permission on created subdirectory(ies))
+#   Feb 04/97 - F. Majaess (Revise for CFS official data 
+#                           directory restructuring)
+#   Jan 12/96 - F. Majaess (Add a check on cfs diskspace)
+#   Sep 25/95 - F. Majaess (Add '-h' to 'file' on SGI)
+#   Jan 04/95 - F. Majaess 
+
+#id archive - archives file(s) on the archive server.
+ 
+#   AUTHOR  - F. Majaess
+
+#hd PURPOSE - "archive" script is used to archive file(s)
+#hd           on the archive server.
+#hd           The local file(s) are "joined" via "cmcarc" into
+#hd           into a larger "arcfile" dataset which in turn 
+#hd           get saved on the archive server. If present in the
+#hd           individual filename(s), the edition number is 
+#hd           stripped off and '*' converted to '_'.
+#hd           Note: only one of the files sharing the same name
+#hd                 is saved on the archive server.
+#hd                 Filename of individual files should not terminate 
+#hd                 with "_arc".
+#hd                 The "arclabel" if specified it'll be used in 
+#hd                 constructing the "arcfile" filename.
+#hd
+
+#pr PARAMETERS:
+#pr
+#pr   POSITIONAL
+#pr
+#pr     f1 ... fn  = list of n file names to be archived.
+#pr                  filename terminated by "_arc" is not permitted and
+#pr                  such occurence will cause the script to abort.
+#pr                  (filenames may contain path information)
+#pr
+#pr   PRIMARY
+#pr
+#pr     fil_grpname= User has the option of specifying one of
+#pr                  'ccrn_shr/ccrn_stf/ccrn_net/ccrn_rcm/ccrn_mam/ccrn_gst'
+#pr                  group ownership on the archived files.
+#pr                  (=$DEFFGRP).
+#pr
+#pr     dir_grpname= User has the option of specifying one of
+#pr                  'ccrn_shr/ccrn_stf/ccrn_net/ccrn_rcm/ccrn_mam/ccrn_gst'
+#pr                  group ownership on created subdirectory(ies) 
+#pr                  (if any).
+#pr                  (=$DEFDGRP).
+#pr
+#pr       arclabel = A substring to use in constructing "arcfile" filename
+#pr                  provided the list of individual files consisted of more 
+#pr                  than one file.
+#pr                  If it is not specified, the "arcfile" filename will
+#pr                  be constructed by incorporating the maximum number of 
+#pr                  shared fields (if applicable) among the individual 
+#pr                  filenames, where the fields are identified based on 
+#pr                  '_' separator between them.
+#pr
+#pr   SECONDARY
+#pr
+#pr            rep = switch controlling replacement of dataset
+#pr                  on the archive server. The user must have
+#pr                  the privilege to replace the existing dataset
+#pr                  in order for this option to work.
+#pr                  (default is to not replace existing dataset) 
+#pr                  (=no/yes).
+#pr           offcl= switch used to target the master data directory 
+#pr                  for saving the files on the file server.
+#pr                  This switch when set to "yes" will enforce 
+#pr                  "nobackup=no".
+#pr                  (=no/yes)
+#pr        shorterm= switch used to target the short term dataclass
+#pr                  subdirectory for saving the files on the file 
+#pr                  server.
+#pr                  This switch is ignored if "offcl=yes".
+#pr                  (=no/yes)
+#pr       nobackup = switch used to archive data only on primary 
+#pr                  tape (default is to archive data on primary
+#pr                  and secondary tapes) 
+#pr                  (set to "no" if offcl="yes")
+#pr                  (=no/yes)
+#pr   
+
+#ex EXAMPLE:
+#ex   
+#ex     archive filea.009 /path/fileb.005 filen.001 filen.002 filex*
+#ex  
+#ex     The above transfer 'filea.009 /path/fileb.005 file.001 filen.002'
+#ex     and all matching 'filex*' to the archive server and save in 
+#ex     'filea fileb filen filex...' with file 'filen' most likely 
+#ex     containing the data of 'filen.002'.
+
+#  * Reset field separators (otherwise those defined in the parent process
+#  * will be used and these may cause problems if they include special 
+#  * characters used in this script). 
+
+IFS=' '
+export IFS
+# set -x
+
+#  * Set variable 'AWK' to the version of "awk" to be used.
+
+AWK=${AWK:='awk'}
+file_list=''
+
+#  * Obtain the list of file(s) to be archived.
+
+arg_list=$@
+for arg in $arg_list
+do 
+  case $arg in
+       -*) set $arg                    ;;
+      *=*) eval "$arg"                 ;;
+      rep) rep='yes'                   ;;
+    offcl) offcl='yes'                 ;;
+ shorterm) shorterm='yes'              ;;
+ nobackup) nobackup='yes'              ;;
+ nochksum) nochksum='yes'              ;;
+        *) if [ -z "$file_list" ] ; then
+            file_list="$arg"
+           else
+            file_list="$file_list $arg"
+           fi
+  esac
+done
+if [ -n "$file_list" ] ; then file_list=`clnstrng "$file_list $arg" ' '` ; fi
+
+#### Disable later on:
+# cfsrlct=${cfsrlct:-'.cfsrlct'}
+####
+if [ -z "$file_list" ] ; then
+ echo "" ; echo "  archive: no archive file list is found"
+ exit 1
+fi
+Lgname=`logname`
+usr=`echo $Lgname |  sed 's/^....//'`
+grp=`echo $Lgname |  sed 's/...$//'`
+cfsuser="$Lgname"
+
+# Switch allowing archival of datasets individually (makearc='no')
+# instead of collectively into a single "cmcarc" file (default). 
+
+# makearc=${makearc:-'yes'}
+
+if [ -n "$makearc" ] ; then
+ if [ "$makearc" = 'on' ] ; then
+  makearc='yes'
+ elif [ "$makearc" = 'off' ] ; then
+  makearc='no'
+ fi
+else
+  makearc='yes'
+fi
+
+master_account='acrnsrc'
+ARCDIR=${ARCDIR:-"$CCRNSRC/arc_dir"}
+TmnLog=${TmnLog:-'yes'}
+if [ "$TmnLog" = 'yes' ] ; then
+ Strt_Time=`date`
+fi
+# dir_grpname=${dir_grpname:='ccrn_shr'}
+DEFDGRP=${DEFDGRP:='ccrn_shr'}
+dir_grpname=${dir_grpname:=$DEFDGRP}
+# fil_grpname=${fil_grpname:='ccrn_shr'}
+DEFFGRP=${DEFFGRP:='ccrn_shr'}
+fil_grpname=${fil_grpname:=$DEFFGRP}
+if [ -n "$fil_grpname" ] ; then
+  Tfil_grpname=$fil_grpname
+  case $Tfil_grpname in
+  ccrn_shr|ccrn_stf|ccrn_net|ccrn_rcm|ccrn_mam|ccrn_gst) fil_grpname=$Tfil_grpname ;;
+  *) fil_grpname='ccrn_shr' ;
+     echo "" ; echo "" ; echo "  archive: Sorry, $fil_grpname file group ownership will be used" ;
+     echo "           instead of the specified $Tfil_grpname !" ; echo ""
+  esac
+  unset Tfil_grpname
+fi
+arcvmid='cfs2'
+rep=${rep:='no'}
+if [ "$rep" = 'yes' ] ; then
+ echo "" ; echo "  archive: Sorry, automatic replacement option of dataset on the"
+ echo "                  archive server is disabled; will try without it!"
+ rep='no'
+fi
+offcl=${offcl:='no'}
+shorterm=${shorterm:='no'}
+if [ "$offcl" = 'yes' -a "$shorterm" = 'yes' ] ; then
+ shorterm='no'
+ echo "" ; echo "" ; echo "  archive: NOTE; short term dataclass subdirectory will not be targeted"
+ echo "                 since the official data subdirectory is already chosen"
+ echo "                 and it takes precedence!" ; echo "" 
+fi
+unset savdir
+offcldir='/home/cfs_ccrd/ccrn/offcl_data'
+if [ "$offcl" = 'yes' ] ; then
+ savdir=$offcldir
+ nobackup='no'
+else
+ nobackup=${nobackup:='no'}
+ if [ "$shorterm" = 'yes' ] ; then
+   CcRdUsRa='ccrd_short_term_archive'
+   CnEtUsRa='ccrd_short_term_archive'
+ else
+   CcRdUsRa='ccrd_user_archive'
+   CnEtUsRa='cnet'
+ fi
+# 003|004) savdir="/home/cfs_ccrd/ccrn/$usr"  ;;
+ ### if [ "$Lgname" = 'acrpmdm' -o "$Lgname" = 'acrmril' ] ; then
+ ### if [ "$Lgname" = 'acrpxxx' -o "$Lgname" = 'acrmxxx' ] ; then
+ if [ "$Lgname" = 'acrp001' -o "$Lgname" = 'acrplbw' -o "$Lgname" = 'acrpssu' -o "$Lgname" = 'acrmrmc' -o "$Lgname" = 'acrmrac' ] ; then
+  savdir="/home/cfs_ccrd/$CnEtUsRa/$grp/$usr"
+ else
+ if [ "$grp" = 'acrn' ] ; then
+ case $usr in
+#                         src ) savdir="/home/cfs_ccrd/ccrn/$usr"  ;;
+#                  003|004|src) savdir="/home/cfs_ccrd/ccrn/offcl_data"  ;;
+                    src) savdir="/home/cfs_ccrd/ccrn/offcl_data"  ;;
+# nys|rbd|rfp|rmh|yam|yjk) savdir="/home/cfs_ccrd/ccrd_long_term_archive/$usr"  ;;
+  005|006|002|007|003|nbp|mcr|mky|all|cbn|ocn|opt|sip|cc1|cc2|cc3|cc4|esm|gcm|ice|rdr|rdy|rfm|rgb) savdir="/home/cfs_ccrd/$CcRdUsRa/$usr"  ;;
+  mr1|mr2|mr3|mr4|mr5|mr6|mr7|mr8|mr9|pd1|pd2|pd3|pd4|pd5|pd6|pd7|pd8|pd9) savdir="/home/cfs_ccrd/$CcRdUsRa/$usr"  ;;
+  01[0-9]|020) savdir="/home/cfs_ccrd/$CcRdUsRa/$usr"  ;;
+  rjk|ryj|rmq|wsl|rjl|rjs|smp|rby|ros|rdp|rrh|rsk|rks|rrm|rmn|rtm|008|rjc|rls|rms|rns|rrr|raa|rrs|rsa|ror|rjm|rpg|red) savdir="/home/cfs_ccrd/$CcRdUsRa/$usr"  ;;
+  rkz|rwm|rmm|ram|rng|rkd|rkm|rgf|rjf|rmg|rcc|rva|rbb|rbt|ncs|jcl|jos|rja|004|rmb|rml|rnm|rsl|rwl) savdir="/home/cfs_ccrd/$CcRdUsRa/$usr"  ;;
+  rrd|rhb|rec|jpb|rdv|vrm ) savdir="/home/cfs_ccrd/$CnEtUsRa/$usr"  ;;
+  001|009|c02|y01|y03|y04|y06|y07|y09|yww|ydc|ysb|yvf|ycm ) savdir="/home/cfs_ccrd/$CnEtUsRa/$usr"  ;;
+  # q0[1-7]|qrj|qaf|qdc|qdp|qhc|qmg|qsb ) savdir="/home/cfs_ccrd/$CnEtUsRa/$usr"  ;;
+  qmg ) savdir="/home/cfs_ccrd/$CnEtUsRa/$usr"  ;;
+                             * ) echo "" ; echo "  archvrm: your account is not valid" 
+                                 exit 1 ;;
+ esac
+ fi
+ fi
+ if [ -n "$savdir" ] ; then
+  : 
+ else
+   echo "" ; echo "  archive: ==> Sorry, the account is not setup to archive data on the archive server?"
+   exit 1
+ fi
+fi
+masterdir=$offcldir
+
+if [ "$nobackup" = 'yes' ] ; then
+
+# set up option to archive data only on primary tape 
+# and for immediate truncation.
+
+ option='-c1 -fi'
+
+else
+
+# set up option to archive data primary and secondary tapes
+# and for policy truncation.
+
+# option='-c2 -fp'
+ option='-c2 -fi'
+
+fi
+
+## # Possibly massage "nochksum" if it's set ...
+## # It's used to bypass "md5sum" fingerprint generation...
+## 
+## if [ "$offcl" = 'yes' -o "$shorterm" != 'yes' ] ; then
+##  nochksum='no'
+## elif [ -n "$nochksum" ] ; then
+##  if [ "$nochksum" = 'on' ] ; then
+##   nochksum='yes'
+##  elif [ "$nochksum" = 'off' ] ; then
+##   nochksum='no'
+##  fi
+## else
+##  nochksum='no'
+## fi
+
+# nochksum='no'
+# nochksum=${nochksum:-'no'}
+
+if [ -n "$nochksum" ] ; then
+ if [ "$nochksum" = 'on' ] ; then
+  nochksum='yes'
+ elif [ "$nochksum" = 'off' ] ; then
+  nochksum='no'
+ fi
+else
+  nochksum='no'
+fi
+
+# Possibly massage "allow_a_duplicate" if it's set ...
+# It's used to allow bypassing existing archived copy check 
+# (ie. permit create mutiple archived "cmcarc" format copies)
+
+if [ -n "$allow_a_duplicate" ] ; then
+ if [ "$allow_a_duplicate" = 'on' ] ; then
+  allow_a_duplicate='yes'
+ elif [ "$allow_a_duplicate" = 'off' ] ; then
+  allow_a_duplicate='no'
+ fi
+else
+ #allow_a_duplicate='no'
+  allow_a_duplicate='yes'
+fi
+
+# Possibly massage "force_output_return" if it's set ...
+# It's used to control creating $Diagdir/.force_output_return
+# file in case of duplicate files are found.
+
+if [ -n "$force_output_return" ] ; then
+ if [ "$force_output_return" = 'on' ] ; then
+  force_output_return='yes'
+ elif [ "$force_output_return" = 'off' ] ; then
+  force_output_return='no'
+ fi
+else
+  force_output_return='yes'
+fi
+
+## # Allow bypassing pollux/CFS network/disks check ...
+## # nontwrkchk=no; verification requested
+## # nontwrkchk=yes; verification bypassed.
+## 
+## if [ -n "$nontwrkchk" ] ; then
+##  if [ "$nontwrkchk" = 'on' ] ; then
+##   nontwrkchk='yes'
+##  elif [ "$nontwrkchk" = 'off' ] ; then
+##   nontwrkchk='no'
+##  fi
+## fi
+## 
+## if [ "$nochksum" = 'yes' ] ; then
+##  nontwrkchk='yes'
+## else
+##  if [ "$offcl" = 'yes' ] ; then
+##  #nontwrkchk='no'
+##   nontwrkchk=${nontwrkchk:-'no'}
+##  else
+##  #nontwrkchk='yes'
+##   nontwrkchk=${nontwrkchk:-'yes'}
+##  fi
+## fi
+
+# nontwrkchk='yes'
+nontwrkchk='no'
+
+# Use "rmdskcpy" switch to control offloading of
+# disk copy of archived dataset(s) upon complete 
+# writing of corresponding tape copies.
+
+rmdskcpy=${rmdskcpy:-'no'}
+if [ "$rmdskcpy" = 'on' ] ; then
+ rmdskcpy='yes'
+elif [ "$rmdskcpy" = 'off' ] ; then 
+ rmdskcpy='no'
+fi
+
+# Add "u${usr}_" prefix (if need be) to "arclabel" provided the retrieval
+# is not targeting the official data subdirectory ...
+
+if [ "$offcl" = 'no' -a -n "$arclabel" ] ; then
+ Usrprfx=`echo $arclabel | $AWK -F '_' '{print $1}'`
+ if [ "$Usrprfx" != "u${usr}" ] ; then
+  arclabel="u${usr}_${arclabel}"
+  # echo "User prefix added, arclabel=$arclabel"
+ fi
+fi
+
+#!!!!!
+Invalid_Dataset='no'
+unset Tlist
+for fname in $file_list
+do
+
+ Arc_extnsn=`echo $fname | tr '[A-Z]' '[a-z]' | sed -n -e 's/^.*_arc$/Yes/p'`
+ if [ "$Arc_extnsn" = 'Yes' ] ; then
+   echo "" ; echo "  archive: ==> Sorry, due to _arc extension $fname filename is invalid!"
+   exit 1
+ fi
+ if [ -s "$fname" -o -L "$fname" ] ; then
+
+  #  * Extract name and path information from the source filename. The
+  #  * default directory containing the source file is set to the
+  #  * directory from which the script was invoked.
+
+  path=`expr $fname : '\(.*\)/'` 
+  name=`expr //$fname : '.*/\(.*\)'` 
+
+  path=${path:=$cwd} 
+
+  #  * Setup for filename on the archive server under which the 
+  #  * transfered file get saved.
+
+  rname=`expr "$name" : '\(.*\)\.[0-9][0-9][0-9]'` 
+  rname=${rname:=$name} 
+  rname=`echo $rname | tr '\*' '_'` 
+  rname=`echo $rname | tr '[A-Z]' '[a-z]'` 
+  Tlist="$Tlist $rname"
+ else
+  
+  if [ "$Invalid_Dataset" != 'yes' ] ; then
+   echo "" ; echo "  archive: Detected invalid dataset for the following specified filename(s):" ; echo ""
+   Invalid_Dataset='yes'
+  fi
+  echo "           $fname"
+
+ fi
+done
+
+if [ "$Invalid_Dataset" = 'yes' ] ; then
+ echo "" ; echo "           Please ensure valid datasets are specified!" ; echo ""
+ exit 1
+fi
+
+unset Invalid_Dataset
+
+# Assess shared prefix of "_" separated subfields in the supplied names
+# and extract into "./.sub_arclist" all matching entries in order to speedup
+# the scan further on...
+
+if [ "$allow_a_duplicate" != 'yes' ] ; then
+ Shrd_Fields_Prfx=`arc_shrd $Tlist`
+ if [ -n "$Shrd_Fields_Prfx" ] ; then
+  Sub_Arclist="./.sub_arclist_""`date -u '+%Y%j'`""`date -u '+%H%M%S'`""_$$"
+  (\rm -f $Sub_Arclist || : )
+  touch $Sub_Arclist
+ #if [ -n "$arclabel" ] ; then
+ #  arc_lst own user=$cfsuser masterdir=$offcl shorterm=$shorterm arclabel=$arclabel $Shrd_Fields_Prfx >> $Sub_Arclist
+ #else
+    arc_lst own user=$cfsuser masterdir=$offcl shorterm=$shorterm arclabel=arclist $Shrd_Fields_Prfx  >> $Sub_Arclist
+ #fi
+ fi
+ 
+ Dplcts='no'
+ Dplcts_list=''
+ 
+ # Ensure no dataset with the same filename as any of the files 
+ # to be archived is already archived in "_arc" file(s).
+ 
+ if [ -n "$Shrd_Fields_Prfx" -a -n "$Sub_Arclist" -a ! -s "$Sub_Arclist" ] ; then
+ 
+  # No matching files already archived...
+ 
+  (\rm -f $Sub_Arclist || : )
+ 
+ else
+ 
+  for rname in $Tlist
+   do
+    if [ -n "$Sub_Arclist" -a -f "$Sub_Arclist"  ] ; then
+     nmbr_exstng_copies=`cat $Sub_Arclist | sed -n -e "/^$rname /p" | wc -l | sed -e 's/ //g'`
+    else
+     # nmbr_exstng_copies=`arc_lst own user=$cfsuser masterdir=$offcl shorterm=$shorterm $rname | sed -n -e "/^$rname /p" | wc -l | sed -e 's/ //g'`
+    #if [ -n "$arclabel" ] ; then
+    # nmbr_exstng_copies=`arc_lst own user=$cfsuser masterdir=$offcl shorterm=$shorterm arclabel=$arclabel $rname | sed -n -e "/^$rname /p" | wc -l | sed -e 's/ //g'`
+    #else
+      nmbr_exstng_copies=`arc_lst own user=$cfsuser masterdir=$offcl shorterm=$shorterm arclabel=arclist $rname | sed -n -e "/^$rname /p" | wc -l | sed -e 's/ //g'`
+    #fi
+    fi
+  
+    if [ "$nmbr_exstng_copies" -ne 0 ] ; then
+     Dplcts_list="$Dplcts_list $rname"
+     if [ "$Dplcts" = 'no' ] ; then
+      echo "" ; echo "  archive: Based on '_arc' file contents scan, archived copy already "
+      echo "           exist for the following file(s):" ; echo ""
+      if [ -n "${Diagdir}" -a -d "${Diagdir}/." -a "${force_output_return}" != 'no' ] ; then touch ${Diagdir}/.force_output_return ; fi 
+      Dplcts='yes'
+     fi
+  
+     if [ -n "$Sub_Arclist" -a -f "$Sub_Arclist"  ] ; then
+      cat $Sub_Arclist | sed -n -e "/^$rname /p" | $AWK ' { print "           " $1  " (in " $3 " )" ; }' 
+     else
+      # arc_lst own user=$cfsuser masterdir=$offcl shorterm=$shorterm $rname | sed -n -e "/^$rname /p" | $AWK ' { print "           " $1  " (in " $3 " )" ; }' 
+     #if [ -n "$arclabel" ] ; then
+     # arc_lst own user=$cfsuser masterdir=$offcl shorterm=$shorterm arclabel=$arclabel $rname | sed -n -e "/^$rname /p" | $AWK ' { print "           " $1  " (in " $3 " )" ; }' 
+     #else
+       arc_lst own user=$cfsuser masterdir=$offcl shorterm=$shorterm arclabel=arclist $rname | sed -n -e "/^$rname /p" | $AWK ' { print "           " $1  " (in " $3 " )" ; }' 
+     #fi
+     fi
+     echo " "
+  
+    fi
+   done
+ 
+  if [ -n "$Sub_Arclist" -a -f "$Sub_Arclist"  ] ; then
+   (\rm -f $Sub_Arclist || : )
+  fi
+ 
+ fi
+ 
+ if [ "$Dplcts" = 'yes' ] ; then
+  if [ "$allow_a_duplicate" = 'yes' ] ; then
+   echo "           Job will continue since archiving more than one copy mode is enabled" ; echo ""
+   if [ -n "${Diagdir}" -a -d "${Diagdir}/." -a "${force_output_return}" != 'no' ] ; then touch ${Diagdir}/.force_output_return ; fi 
+   if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+    echo "ARCHIVE;...:`logname`,`date`,......-$$; previous archived copy found; archiving more than one copy mode is enabled; cfsuser=$cfsuser masterdir=$offcl shorterm=$shorterm ; cwd=`pwd` ; Dplcts_list= -> $Dplcts_list <-" >> $CCRNSRC/info/.cfs_problems_log
+   fi
+  else
+   echo "           Please seek assistance from CCCma CFS resource manager if"
+   echo "           you can not resolve the conflict in filenames on your own" ; echo ""
+   exit 1
+  fi
+ fi
+fi
+
+unset Dplcts Dplcts_list nmbr_exstng_copies 
+Cache_sync_file="./.archive_cache_sync_""`date -u '+%Y%j%H%M%S%s'`""_$$"
+HOSTIDf=${HOSTIDf:-`echo $HOSTID | cut -c 1-3`}
+
+#
+if [ "$makearc" = 'yes' ] ; then
+
+ # Call "arc_mak" to create "arcfile" from individual files.
+
+ . arc_mak
+
+fi
+#
+TTlist=`echo $Tlist | sed -n -e 's/ *//g' -e '1,$p'`
+if [ -z "$TTlist" ] ; then
+ echo "" ; echo "  archive: no valid list of files to archive is provided!"
+ exit 2
+fi
+#
+unset hstnm
+hstnm=`ssh $arcvmid hostname 2>/dev/null | cut -c 1-4 `
+hststate=`ssh $arcvmid fsstate -f | grep 'The Tertiary Manager system is active.'`
+hststrgtdirck=`ssh $arcvmid ls -1d /home/cfs_ccrd/ccrn`
+while [ "$hstnm" != "$arcvmid" -o "$hststate" != 'The Tertiary Manager system is active.' -o "$hststrgtdirck" != '/home/cfs_ccrd/ccrn' ]
+ do
+  Tmstmp=`date`
+  echo "" ; echo "" ; echo "  archive: archive server is not accessible ~ $Tmstmp ! " ; echo ""
+  sleep 300
+  unset hstnm hststate
+  hstnm=`ssh $arcvmid hostname 2>/dev/null | cut -c 1-4 `
+  hststate=`ssh $arcvmid fsstate -f | grep 'The Tertiary Manager system is active.'`
+  hststrgtdirck=`ssh $arcvmid ls -1d /home/cfs_ccrd/ccrn`
+ done
+### byFreeSpace=${byFreeSpace='on'}
+### if [ "$byFreeSpace" = 'on' ] ; then
+###  # Make sure of the space on the disk
+###  FreeSpace=`ssh $arcvmid df -Pm $savdir | tail -1 | awk '{ print $4 ; }'`
+###  FreeSpace=${FreeSpace=0} 
+###  while test $FreeSpace -lt 95000
+### 
+###  do
+###   echo "" ; echo "" ; echo "  archive : waiting, free disk space is $FreeSpace MB (< 95GB) on cfs:$savdir ~ `date` " ; echo "" 
+###   sleep 300 
+###   unset FreeSpace 
+###   FreeSpace=`ssh $arcvmid df -Pm $savdir | tail -1 | awk '{ print $4 ; }'`
+###   FreeSpace=${FreeSpace=0} 
+###   done 
+###  #
+### else
+###  # Make sure of the space on the disk
+###  # DskSpace=`rsh $arcvmid df $savdir | grep '%' | tail -1 | awk 'BEGIN {} { print $5 ; } END {} '| sed -e 's/%//g' `
+###  # DskSpace=`rsh $arcvmid df $savdir | tail -1 | awk 'BEGIN {} { print $6 ; } END {} ' `
+###  # DskSpace=`ssh $arcvmid df $savdir | tail -1 | sed -e 's/%/ /g' | awk 'BEGIN {} { print $5 ; } END {} ' `
+###  DskSpace=`ssh $arcvmid df -P $savdir | tail -1 | sed -e 's/%/ /g' | awk 'BEGIN {} { print $5 ; } END {} ' `
+###  DskSpace=${DskSpace=100} 
+###  # while test $DskSpace -gt 82
+###  while test $DskSpace -gt 92
+###  do
+###   echo "" ; echo "" ; echo "  archive : waiting, disk space usage is $DskSpace % on cfs:$savdir ~ `date` " ; echo "" 
+###   sleep 300 
+###   unset DskSpace 
+###  # DskSpace=`rsh $arcvmid df $savdir | grep '%' | tail -1 | awk 'BEGIN {} { print $5 ; } END {} '| sed -e 's/%//g' `
+###  #DskSpace=`ssh $arcvmid df $savdir | tail -1 | sed -e 's/%/ /g' | awk 'BEGIN {} { print $5 ; } END {} ' `
+###   DskSpace=`ssh $arcvmid df -P $savdir | tail -1 | sed -e 's/%/ /g' | awk 'BEGIN {} { print $5 ; } END {} ' `
+###   DskSpace=${DskSpace=100} 
+###   done 
+###  #
+### fi
+usrdir=`ssh $arcvmid "cd $savdir ; pwd "`
+#  Check for possible conflict in filename(s) with those
+#  already stored in the master data directory.
+#
+unset ufile_list
+unset RMufile_list
+
+if [ "$savdir" = "$usrdir" ] ; then
+ if [ "$savdir" = "$offcldir" ] ; then
+ #for fname in $Tlist
+  for fname in $file_list
+  do
+#  ufile=`rsh $arcvmid "find ${savdir}/. -name $fname -exec ls {} \;" | tail -1 | tr '\\012' '\\040'`
+
+#  ufile=`rsh $arcvmid "ls $savdir/$fname" 2>/dev/null | tr '\\012' '\\040'`
+   unset ufile
+   if [ -z "$ufile" ] ; then
+   #tocrack=`echo $fname | sed -n -e '/^.._.*_.*$/s/_/ /gp' | $AWK '{ print $1 " " $2 ; }'`
+    tocrack=`echo $fname | sed -n -e '/^.._.*_.*$/s/_/ /gp' | $AWK '{ f1=$1 ; f2=$2 ; if ( f2 != "ipcc-ddc" ) { i=index(f2,"-") ; if ( i > 1 ) { f2=substr(f2,1,i-1) ; } ; } ; print f1 " " f2 ; }'`
+    if [ -n "$tocrack" ] ; then
+
+ #   If the filename conform to the standard naming convention,
+ #   crack it by "class/run name/type".
+
+     tocrack=`echo "$tocrack 99 99"`
+     type=`echo $tocrack | $AWK '{ chr = substr($1,1,1) } ; END { print chr ; }' `
+     class=`echo $tocrack | $AWK '{ chr = substr($1,2,1) } ; END { print chr ; }' `
+#    runame=`echo $tocrack | $AWK '{ print $2 ; }'`
+#    runame=`echo $tocrack | $AWK '{ if ( length($2) > 5 ) { print "99" } else { print $2 ; } ; }'`
+     runame=`echo $tocrack | $AWK '{ if ( length($2) > 8 ) { print "99" } else { print $2 ; } ; }'`
+     if [ "$runame" != '99' ] ; then
+      NoSpclCrctr=`echo $tocrack | $AWK '{ print $2 ; }' | sed -e 's/^[a-z][a-z][a-z0-9]*/true/'`
+      if [ "$NoSpclCrctr" != 'true' ] ; then
+       runame='99'
+      fi
+      unset NoSpclCrctr
+     fi
+     case $type in
+      m|p|d|t|s) : ;;
+      *) unset type
+     esac
+     case $class in
+      a|o|c|m|r|f|d) : ;;
+      *) unset class
+     esac
+     if [ -n "$type" -a -n "$class" -a "$runame" != '99' ] ; then
+      ufile=`ssh $arcvmid "ls $savdir/$class/$runame/$type/$fname" 2>/dev/null | tr '\\012' '\\040'`
+     fi
+    fi
+    ufile=${ufile:=`ssh $arcvmid "ls $savdir/others/$fname" 2>/dev/null | tr '\\012' '\\040'`}
+#   ufile=${ufile:=`rsh $arcvmid "find ${savdir}/. -name $fname -exec ls {} \;" | tail -1 | tr '\\012' '\\040'`}
+   fi
+
+   if [ -n "$ufile" ] ; then
+    ufile_list="$ufile_list $ufile"
+   fi
+  done
+  RMufile_list=$ufile_list
+ else
+  ufile_list=`ssh $arcvmid "cd $savdir ; ls $Tlist" 2>/dev/null | tr '\\012' '\\040'`
+  if [ -n "$ufile_list" ] ; then
+   for fname in $ufile_list
+   do
+    RMufile_list="$RMufile_list $savdir/$fname"
+   done
+  fi
+ fi
+ if [ -n "$ufile_list" -a "$rep" != 'yes' ] ; then
+  echo "" ; echo "  archive: the following files already exist on $arcvmid:$savdir:"
+  for fname in $ufile_list
+  do
+   echo "           $fname"
+  done
+  echo "           Please seek assistance from CCCma CFS resource manager"
+  echo "           to remove the file(s) in conflict prior to re-archiving,"
+  echo "           if existing CFS file(s) need to be replaced"
+# echo "           Please resubmit with file replacement turned on or"
+# echo "           after the above problem is resolved"
+  exit 1
+ fi
+else
+ echo "" ; echo "  archive: ==> you do not have a $arcvmid:$savdir subdirectory setup"
+ echo "               Please resubmit once the above subdirectory is ready"
+ exit 1
+fi
+
+unset sfile_list
+
+if [ "$savdir" != "$masterdir" ] ; then
+ if [ "$masterdir" = "$offcldir" ] ; then
+ #for fname in $Tlist
+  for fname in $file_list
+  do
+#  sfile=`rsh $arcvmid "find ${masterdir}/. -name $fname -exec ls {} \;" | tail -1 | tr '\\012' '\\040'`
+
+#  sfile=`rsh $arcvmid "ls $masterdir/$fname" 2>/dev/null | tr '\\012' '\\040'`
+   unset sfile
+   if [ -z "$sfile" ] ; then
+   #tocrack=`echo $fname | sed -n -e '/^.._.*_.*$/s/_/ /gp' | $AWK '{ print $1 " " $2 ; }'`
+    tocrack=`echo $fname | sed -n -e '/^.._.*_.*$/s/_/ /gp' | $AWK '{ f1=$1 ; f2=$2 ; if ( f2 != "ipcc-ddc" ) { i=index(f2,"-") ; if ( i > 1 ) { f2=substr(f2,1,i-1) ; } ; } ; print f1 " " f2 ; }'`
+    if [ -n "$tocrack" ] ; then
+
+ #   If the filename conform to the standard naming convention,
+ #   crack it by "class/run name/type".
+
+     tocrack=`echo "$tocrack 99 99"`
+     type=`echo $tocrack | $AWK '{ chr = substr($1,1,1) } ; END { print chr ; }' `
+     class=`echo $tocrack | $AWK '{ chr = substr($1,2,1) } ; END { print chr ; }' `
+#    runame=`echo $tocrack | $AWK '{ print $2 ; }'`
+#    runame=`echo $tocrack | $AWK '{ if ( length($2) > 5 ) { print "99" } else { print $2 ; } ; }'`
+     runame=`echo $tocrack | $AWK '{ if ( length($2) > 8 ) { print "99" } else { print $2 ; } ; }'`
+     if [ "$runame" != '99' ] ; then
+      NoSpclCrctr=`echo $tocrack | $AWK '{ print $2 ; }' | sed -e 's/^[a-z][a-z][a-z0-9]*/true/'`
+      if [ "$NoSpclCrctr" != 'true' ] ; then
+       runame='99'
+      fi
+      unset NoSpclCrctr
+     fi
+     case $type in
+      m|p|d|t|s) : ;;
+      *) unset type
+     esac
+     case $class in
+      a|o|c|m|r|f|d) : ;;
+      *) unset class
+     esac
+     if [ -n "$type" -a -n "$class" -a "$runame" != '99' ] ; then
+      sfile=`ssh $arcvmid "ls $masterdir/$class/$runame/$type/$fname" 2>/dev/null | tr '\\012' '\\040'`
+     fi
+    fi
+    sfile=${sfile:=`ssh $arcvmid "ls $masterdir/others/$fname" 2>/dev/null | tr '\\012' '\\040'`}
+#   sfile=${sfile:=`rsh $arcvmid "find ${masterdir}/. -name $fname -exec ls {} \;" | tail -1 | tr '\\012' '\\040'`}
+   fi
+
+   if [ -n "$sfile" ] ; then
+    sfile_list="$sfile_list $sfile"
+   fi
+  done
+ else
+  sfile_list=`ssh $arcvmid "cd $masterdir ; ls $Tlist" 2>/dev/null | tr '\\012' '\\040'`
+ fi
+#!!!
+ if [ -n "$sfile_list" ] ; then
+  echo "" ; echo "  archive: the following file(s) already exist on the master "
+  echo "           data directory $arcvmid:$savdir:"
+  for fname in $sfile_list
+  do
+   echo "           $fname"
+  done
+  echo "           Please resubmit after the problem is resolved"
+  exit 1
+ fi
+fi
+#!!!!!
+#??????
+# echo " archive: simplified task is done, do not forget to remove exit"
+# exit
+# exit 9
+#??????
+#   #  * Test for access to the archive server.
+# 
+#   unset hstnm hststate
+#   hstnm=`rsh $arcvmid hostname 2>/dev/null `
+#   hststate=`rsh $arcvmid fsstate -f | grep 'The FileServ system is active.'`
+#   while [ "$hstnm" != "$arcvmid" -o "$hststate" != 'The FileServ system is active.' ]
+#    do
+#     Tmstmp=`date`
+#     echo "" ; echo "" ; echo "  archive: archive server is not accessible ~ $Tmstmp ! " ; echo ""
+#     sleep 300
+#     unset hstnm hststate
+#     hstnm=`rsh $arcvmid hostname 2>/dev/null `
+#     hststate=`rsh $arcvmid fsstate -f | grep 'The FileServ system is active.'`
+#    done
+
+#  Ensure replacement switch is turned on to remove/replace existing
+#  file(s) (if any) on the archive server.
+  
+if [ -n "$RMufile_list" ] ; then
+ if [ "$rep" != 'yes' ] ; then
+  echo "" ; echo "  archive: The following files already exist:"
+  for fname in $RMufile_list
+  do
+   ssh $arcvmid ls -al $fname
+  done
+  exit 2
+ else
+  "0 archive: List of archive server files to be removed/replaced :"
+  for rmv_fname in $RMufile_list
+  do
+   ssh $arcvmid " ls -al $rmv_fname ; rm -f $rmv_fname "
+  done
+ fi
+fi
+
+#  Archive the file(s) on the archive server.
+
+unset Tlist
+unset Flist
+for fname in $file_list
+do
+
+ if [ -s "$fname" -o -L "$fname" ] ; then
+
+  #  * Extract name and path information from the source filename. The
+  #  * default directory containing the source file is set to the
+  #  * directory from which the script was invoked.
+
+  path=`expr $fname : '\(.*\)/'` 
+  name=`expr //$fname : '.*/\(.*\)'` 
+
+  path=${path:=$cwd} 
+
+  #  * Setup for filename on the archive server under which the 
+  #  * transfered file get saved.
+
+  rname=`expr "$name" : '\(.*\)\.[0-9][0-9][0-9]'` 
+  rname=${rname:=$name} 
+  rname=`echo $rname | tr '\*' '_'` 
+  rname=`echo $rname | tr '[A-Z]' '[a-z]'` 
+
+  
+  #  * Archive "$fname".
+
+ lfn=$fname 
+ lpfn=$lfn 
+ while [ -L "$lfn" ]
+  do
+   line=`ls -l $lfn 2>/dev/null` 
+   lpfn=`expr "$line" : '.*-> \(.*\)'` 
+   lfn=$lpfn 
+  done 
+  unset Xpctsz  
+  Actlsz='-1' 
+  Xpctsz=`ls -al $lpfn | $AWK '{ print \$5 ; } '` 
+  if [ "$savdir" = "$offcldir" ] ; then
+
+#  If saving on the official data directory, possibly save the file into a 
+#  directory structure based on cracking the filename.
+
+   destdir='others'
+  #tocrack=`echo $rname | sed -n -e '/^.._.*_.*$/s/_/ /gp' | $AWK '{ print $1 " " $2 ; }'`
+   tocrack=`echo $rname | sed -n -e '/^.._.*_.*$/s/_/ /gp' | $AWK '{ f1=$1 ; f2=$2 ; if ( f2 != "ipcc-ddc" ) { i=index(f2,"-") ; if ( i > 1 ) { f2=substr(f2,1,i-1) ; } ; } ; print f1 " " f2 ; }'`
+   if [ -n "$tocrack" ] ; then
+
+#   If the filename conform to the standard naming convention, 
+#   crack it by "class/run name/type".
+
+    tocrack=`echo "$tocrack 99 99"`
+    type=`echo $tocrack | $AWK '{ chr = substr($1,1,1) } ; END { print chr ; }' `
+    class=`echo $tocrack | $AWK '{ chr = substr($1,2,1) } ; END { print chr ; }' `
+#   runame=`echo $tocrack | $AWK '{ print $2 ; }'`
+#   runame=`echo $tocrack | $AWK '{ if ( length($2) > 5 ) { print "99" } else { print $2 ; } ; }'`
+    runame=`echo $tocrack | $AWK '{ if ( length($2) > 8 ) { print "99" } else { print $2 ; } ; }'`
+    if [ "$runame" != '99' ] ; then
+     NoSpclCrctr=`echo $tocrack | $AWK '{ print $2 ; }' | sed -e 's/^[a-z][a-z][a-z0-9]*/true/'`
+     if [ "$NoSpclCrctr" != 'true' ] ; then
+      runame='99'
+     fi
+     unset NoSpclCrctr
+    fi
+    case $type in
+     m|p|d|t|s) : ;;
+     *) unset type
+    esac
+    case $class in
+     a|o|c|m|r|f|d) : ;;
+     *) unset class
+    esac
+    if [ -n "$type" -a -n "$class" -a "$runame" != '99' ] ; then
+   
+#    Ensure "savdir/class" directory exists.
+   
+     classdir_exist='no'
+     if [ -n "$class_list" ] ; then
+      for classdir in $class_list
+      do
+        if [ "$classdir" = "$savdir/$class" ] ; then
+          classdir_exist='yes'
+        fi
+      done
+     fi
+     if [ "$classdir_exist" = 'no' ] ; then
+#     sline1=`rsh $arcvmid ls -ld $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+      sline1=`ssh $arcvmid fsls -nd $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+
+      if [ -z "$sline1" ] ; then
+       sleep 10
+       sline1=`ssh $arcvmid fsls -nd $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+       if [ ! -z "$sline1" -a -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+        echo "ARCHIVE;...:`logname`,`date`,......-$$; failed previous ssh check on $savdir/$class!" >> $CCRNSRC/info/.cfs_problems_log
+       else
+        if [ -z "$sline1" ] ; then
+         sleep 15
+         sline1=`ssh $arcvmid fsls -nd $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+         if [ ! -z "$sline1" -a -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+          echo "ARCHIVE;...:`logname`,`date`,......-$$; failed twice in ssh check on $savdir/$class!" >> $CCRNSRC/info/.cfs_problems_log
+         fi
+        fi
+       fi
+      fi
+
+      if [ -z "$sline1" ] ; then
+        ( ssh $arcvmid "mkdir $savdir/$class ; chmod 1751 $savdir/$class ; chgrp $dir_grpname $savdir/$class" || : )
+#       sline1=`rsh $arcvmid ls -ldg $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+#       sline1=`rsh $arcvmid ls -ld  $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+        sline1=`ssh $arcvmid fsls -nd  $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+        if [ -z "$sline1" ] ; then
+         sleep 5
+         sline1=`ssh $arcvmid fsls -nd  $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+         if [ ! -z "$sline1" -a -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+          echo "ARCHIVE;...:`logname`,`date`,......-$$; failed previously in ssh check on creating $savdir/$class!" >> $CCRNSRC/info/.cfs_problems_log
+         fi
+        fi
+        if [ -z "$sline1" ] ; then
+         echo "" ; echo "  archive: Error; can not create $savdir/$class subdirectory on the archive server!"
+         if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+         echo "ARCHIVE;...:`logname`,`date`,SEVERE-$$; failed in creating $savdir/$class!" >> $CCRNSRC/info/.cfs_problems_log
+         fi
+         exit 3
+        else
+         echo "" ; echo "  archive: Subdirectory $savdir/$class created on the archive server:" ; echo ""
+         echo "" ; echo "           $sline1 " ; echo ""
+         class_list=`clnstrng "$savdir/$class $class_list" ' '`
+        fi
+       else
+        class_list=`clnstrng "$savdir/$class $class_list" ' '`
+      fi
+     fi
+
+#    Ensure "savdir/class/runame" directory exists.
+   
+     runamedir_exist='no'
+     if [ -n "$runame_list" ] ; then
+      for runamedir in $runame_list
+      do
+        if [ "$runamedir" = "$savdir/$class/$runame" ] ; then
+          runamedir_exist='yes'
+        fi
+      done
+     fi
+     if [ "$runamedir_exist" = 'no' ] ; then
+#     sline1=`rsh $arcvmid ls -ld $savdir/$class/$runame 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame `
+      sline1=`ssh $arcvmid fsls -nd $savdir/$class/$runame 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame `
+
+      if [ -z "$sline1" ] ; then
+       sleep 10
+       sline1=`ssh $arcvmid fsls -nd $savdir/$class/$runame 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame`
+       if [ ! -z "$sline1" -a -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+        echo "ARCHIVE;...:`logname`,`date`,......-$$; failed previous ssh check on $savdir/$class/$runame!" >> $CCRNSRC/info/.cfs_problems_log
+       else
+        if [ -z "$sline1" ] ; then
+         sleep 15
+         sline1=`ssh $arcvmid fsls -nd $savdir/$class/$runame 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame `
+         if [ ! -z "$sline1" -a -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+          echo "ARCHIVE;...:`logname`,`date`,......-$$; failed twice in ssh check on $savdir/$class/$runame!" >> $CCRNSRC/info/.cfs_problems_log
+         fi
+        fi
+       fi
+      fi
+
+      if [ -z "$sline1" ] ; then
+        ( ssh $arcvmid "mkdir $savdir/$class/$runame ; chmod 1751 $savdir/$class/$runame ; chgrp $dir_grpname $savdir/$class/$runame" || : )
+#       sline1=`rsh $arcvmid ls -ldg $savdir/$class/$runame 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame `
+#       sline1=`rsh $arcvmid ls -ld  $savdir/$class/$runame 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame `
+        sline1=`ssh $arcvmid fsls -nd  $savdir/$class/$runame 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame `
+        if [ -z "$sline1" ] ; then
+         sleep 5
+         sline1=`ssh $arcvmid fsls -nd  $savdir/$class/$runame 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame `
+         if [ ! -z "$sline1" -a -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+          echo "ARCHIVE;...:`logname`,`date`,......-$$; failed previously in ssh check on creating $savdir/$class/$runame!" >> $CCRNSRC/info/.cfs_problems_log
+         fi
+        fi
+        if [ -z "$sline1" ] ; then
+         echo "" ; echo "  archive: Error; can not create $savdir/$class/$runame subdirectory on the archive server!"
+         if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+         echo "ARCHIVE;...:`logname`,`date`,SEVERE-$$; failed in creating $savdir/$class/$runame!" >> $CCRNSRC/info/.cfs_problems_log
+         fi
+         exit 4
+        else
+         echo "" ; echo "  archive: Subdirectory $savdir/$class/$runame created on the archive server:" ; echo ""
+         echo "" ; echo "           $sline1 " ; echo ""
+         runame_list=`clnstrng "$savdir/$class/$runame $runame_list" ' '`
+        fi
+       else
+         runame_list=`clnstrng "$savdir/$class/$runame $runame_list" ' '`
+      fi
+     fi
+
+#    Ensure "savdir/class/runame/type" directory exists.
+   
+     typedir_exist='no'
+     if [ -n "$type_list" ] ; then
+      for typedir in $type_list
+      do
+        if [ "$typedir" = "$savdir/$class/$runame/$type" ] ; then
+          typedir_exist='yes'
+        fi
+      done
+     fi
+     if [ "$typedir_exist" = 'no' ] ; then
+#     sline1=`rsh $arcvmid ls -ld $savdir/$class/$runame/$type 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame/$type `
+      sline1=`ssh $arcvmid fsls -nd $savdir/$class/$runame/$type 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame/$type `
+
+      if [ -z "$sline1" ] ; then
+       sleep 10
+       sline1=`ssh $arcvmid fsls -nd $savdir/$class/$runame/$type 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame/$type`
+       if [ ! -z "$sline1" -a -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+        echo "ARCHIVE;...:`logname`,`date`,......-$$; failed previous ssh check on $savdir/$class/$runame/$type!" >> $CCRNSRC/info/.cfs_problems_log
+       else
+        if [ -z "$sline1" ] ; then
+         sleep 15
+         sline1=`ssh $arcvmid fsls -nd $savdir/$class/$runame/$type 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame/$type `
+         if [ ! -z "$sline1" -a -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+          echo "ARCHIVE;...:`logname`,`date`,......-$$; failed twice in ssh check on $savdir/$class/$runame/$type!" >> $CCRNSRC/info/.cfs_problems_log
+         fi
+        fi
+       fi
+      fi
+
+      if [ -z "$sline1" ] ; then
+        ( ssh $arcvmid "mkdir $savdir/$class/$runame/$type ; chmod 1751 $savdir/$class/$runame/$type ; chgrp $dir_grpname $savdir/$class/$runame/$type" || : )
+#       sline1=`rsh $arcvmid ls -ldg $savdir/$class/$runame/$type 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame/$type `
+#       sline1=`rsh $arcvmid ls -ld  $savdir/$class/$runame/$type 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame/$type `
+        sline1=`ssh $arcvmid fsls -nd  $savdir/$class/$runame/$type 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame/$type `
+        if [ -z "$sline1" ] ; then
+         sleep 5
+         sline1=`ssh $arcvmid fsls -nd  $savdir/$class/$runame/$type 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class/$runame/$type `
+         if [ ! -z "$sline1" -a -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+          echo "ARCHIVE;...:`logname`,`date`,......-$$; failed previously in ssh check on creating $savdir/$class/$runame/$type!" >> $CCRNSRC/info/.cfs_problems_log
+         fi
+        fi
+        if [ -z "$sline1" ] ; then
+         echo "" ; echo "  archive: Error; can not create $savdir/$class/$runame/$type subdirectory on the archive server!"
+         if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+         echo "ARCHIVE;...:`logname`,`date`,SEVERE-$$; failed in creating $savdir/$class/$runame/$type!" >> $CCRNSRC/info/.cfs_problems_log
+         fi
+         exit 5
+        else
+         echo "" ; echo "  archive: Subdirectory $savdir/$class/$runame/$type created on the archive server:" ; echo ""
+         echo "" ; echo "           $sline1 " ; echo ""
+         type_list=`clnstrng "$savdir/$class/$runame/$type $type_list" ' '`
+        fi
+       else
+        type_list=`clnstrng "$savdir/$class/$runame/$type $type_list" ' '`
+      fi
+     fi
+     destdir="$class/$runame/$type"
+    fi
+    unset class runame type
+   fi
+
+   if [ "$destdir" = 'others' ] ; then
+
+#    In the case the filename doesn't qualify to be saved
+#    into "class/run name/type" directory structure, then
+#    it will be saved in "others" subdirectory.
+
+#    Ensure "savdir/others" directory exists.
+   
+     class='others'
+     classdir_exist='no'
+     if [ -n "$class_list" ] ; then
+      for classdir in $class_list
+      do
+        if [ "$classdir" = "$savdir/$class" ] ; then
+          classdir_exist='yes'
+        fi
+      done
+     fi
+     if [ "$classdir_exist" = 'no' ] ; then
+#     sline1=`rsh $arcvmid ls -ld $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+      sline1=`ssh $arcvmid fsls -nd $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+
+      if [ -z "$sline1" ] ; then
+       sleep 10
+       sline1=`ssh $arcvmid fsls -nd $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+       if [ ! -z "$sline1" -a -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+        echo "ARCHIVE;...:`logname`,`date`,......-$$; failed previous ssh check on $savdir/$class!" >> $CCRNSRC/info/.cfs_problems_log
+       else
+        if [ -z "$sline1" ] ; then
+         sleep 15
+         sline1=`ssh $arcvmid fsls -nd $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+         if [ ! -z "$sline1" -a -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+          echo "ARCHIVE;...:`logname`,`date`,......-$$; failed twice in ssh check on $savdir/$class!" >> $CCRNSRC/info/.cfs_problems_log
+         fi
+        fi
+       fi
+      fi
+
+      if [ -z "$sline1" ] ; then
+        ( ssh $arcvmid "mkdir $savdir/$class ; chmod 1751 $savdir/$class ; chgrp $dir_grpname $savdir/$class" || : )
+#       sline1=`rsh $arcvmid ls -ldg $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+#       sline1=`rsh $arcvmid ls -ld  $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+        sline1=`ssh $arcvmid fsls -nd  $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+        if [ -z "$sline1" ] ; then
+         sleep 5
+         sline1=`ssh $arcvmid fsls -nd  $savdir/$class 2>/dev/null | tail -1 | grep '^d' | grep $savdir/$class `
+         if [ ! -z "$sline1" -a -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+          echo "ARCHIVE;...:`logname`,`date`,......-$$; failed previously in ssh check on creating $savdir/$class!" >> $CCRNSRC/info/.cfs_problems_log
+         fi
+        fi
+        if [ -z "$sline1" ] ; then
+         echo "" ; echo "  archive: Error; can not create $savdir/$class subdirectory on the archive server!"
+         if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+         echo "ARCHIVE;...:`logname`,`date`,SEVERE-$$; failed in creating $savdir/$class!" >> $CCRNSRC/info/.cfs_problems_log
+         fi
+         exit 6
+        else
+         echo "" ; echo "  archive: Subdirectory $savdir/$class created on the archive server:" ; echo ""
+         echo "" ; echo "           $sline1 " ; echo ""
+         class_list=`clnstrng "$savdir/$class $class_list" ' '`
+        fi
+       else
+        class_list=`clnstrng "$savdir/$class $class_list" ' '`
+      fi
+     fi
+   fi
+
+   destfln="$savdir/$destdir/$rname"
+
+#  End of filename cracking to decide where to save
+#  the file underneath the official directory.
+
+  else
+   destfln="$savdir/$rname" 
+  fi
+# set -x
+  Date_bfr=`date`
+  Lclsum=`md5sum $lpfn | $AWK '{ print \$1; } '`
+  Date_aftr=`date`
+
+# Proceed with the data transfer ...
+
+  retry_rcp='no'
+  echo "" ; echo "  archive: archiving $lpfn onto $arcvmid:$destfln" 
+# rcp -p $lpfn $arcvmid:$destfln
+# smcp $lpfn $arcvmid:$destfln
+  CnFs='no' ; CnFs=`pwd | sed -e 's/^\/cnfs\/.*$/yes/'`
+  CeTs='no' ; CeTs=`pwd | sed -e 's/^\/fs\/cetus\/.*$/yes/'`
+  if [ "$CnFs" = 'yes' -a "$OS" != 'AIX' -a "$HOSTIDf" != 'cnf' ] ; then
+   Cwd=`pwd`
+   SRCP_exit1='' ; SRCP_exit2=''
+   (\rm -f ${Cache_sync_file} || : ) ; echo 'Sync' > ${Cache_sync_file} ; (\rm -f ${Cache_sync_file} || : ) ; sleep 4
+   ssh $arcvmid "srcp -b 4M -p datasvr:${Cwd}/$lpfn $destfln" && SRCP_exit1="$?" || SRCP_exit1="$?"
+   if [ "$SRCP_exit1" -ne 0 ] ; then
+    if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+      ( echo "ARCHIVE;1st:`logname`,`date`,`hostname`,......-$$; SRCP_exit1=${SRCP_exit1} ; failed srcp transfer of `pwd`/$fname to $arcvmid: `ssh $arcvmid fsls -nd  $destfln` ; `ssh datasvr ls -ld ${Cwd}/$lpfn` ! Will retry..." >> $CCRNSRC/info/.cfs_problems_log 2>> $CCRNSRC/info/.cfs_problems_log || : )
+    fi
+    ssh $arcvmid fsls -nd  $destfln
+    (\rm -f ${Cache_sync_file} || : ) ; echo 'Sync' > ${Cache_sync_file} ; (\rm -f ${Cache_sync_file} || : ) ; sleep 4
+    ssh $arcvmid "srcp -b 4M -p datasvr:${Cwd}/$lpfn $destfln" && SRCP_exit2="$?" || SRCP_exit2="$?"
+    if [ "$SRCP_exit2" -ne 0 ] ; then
+     if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+      ( echo "ARCHIVE;2nd:`logname`,`date`,`hostname`,......-$$; SRCP_exit1=${SRCP_exit1} ; failed srcp transfer of `pwd`/$fname to $arcvmid: `ssh $arcvmid fsls -nd  $destfln` ; `ssh datasvr ls -ld ${Cwd}/$lpfn` ! Will retry..." >> $CCRNSRC/info/.cfs_problems_log 2>> $CCRNSRC/info/.cfs_problems_log || : )
+     fi
+    fi
+   fi
+  elif [ "$CeTs" = 'yes' -a "$OS" != 'AIX' -a "$HOSTIDf" != 'cet' ] ; then
+   Cwd=`pwd`
+   SRCP_exit1='' ; SRCP_exit2=''
+   (\rm -f ${Cache_sync_file} || : ) ; echo 'Sync' > ${Cache_sync_file} ; (\rm -f ${Cache_sync_file} || : ) ; sleep 4
+   ssh $arcvmid "srcp -b 4M -p cetus:${Cwd}/$lpfn $destfln" && SRCP_exit1="$?" || SRCP_exit1="$?"
+   if [ "$SRCP_exit1" -ne 0 ] ; then
+    if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+      ( echo "ARCHIVE;1st:`logname`,`date`,`hostname`,......-$$; SRCP_exit1=${SRCP_exit1} ; failed srcp transfer of `pwd`/$fname to $arcvmid: `ssh $arcvmid fsls -nd  $destfln` ; `ssh cetus ls -ld ${Cwd}/$lpfn` ! Will retry..." >> $CCRNSRC/info/.cfs_problems_log 2>> $CCRNSRC/info/.cfs_problems_log || : )
+    fi
+    ssh $arcvmid fsls -nd  $destfln
+    (\rm -f ${Cache_sync_file} || : ) ; echo 'Sync' > ${Cache_sync_file} ; (\rm -f ${Cache_sync_file} || : ) ; sleep 4
+    ssh $arcvmid "srcp -b 4M -p cetus:${Cwd}/$lpfn $destfln" && SRCP_exit2="$?" || SRCP_exit2="$?"
+    if [ "$SRCP_exit2" -ne 0 ] ; then
+     if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+      ( echo "ARCHIVE;2nd:`logname`,`date`,`hostname`,......-$$; SRCP_exit1=${SRCP_exit1} ; failed srcp transfer of `pwd`/$fname to $arcvmid: `ssh $arcvmid fsls -nd  $destfln` ; `ssh cetus ls -ld ${Cwd}/$lpfn` ! Will retry..." >> $CCRNSRC/info/.cfs_problems_log 2>> $CCRNSRC/info/.cfs_problems_log || : )
+     fi
+    fi
+   fi
+  elif [ "$CnFs" = 'yes' -a \( "$OS" = 'AIX' -o "$HOSTIDf" = 'cnf' \) ] ; then
+#  srcp -b 4M -p $lpfn $arcvmid:$destfln
+   Cwd=`pwd`
+   ssh $arcvmid "srcp -b 4M -p datasvr:${Cwd}/$lpfn $destfln" 
+  elif [ "$CeTs" = 'yes' -a \( "$OS" = 'AIX' -o "$HOSTIDf" = 'cet' \) ] ; then
+#  srcp -b 4M -p $lpfn $arcvmid:$destfln
+   Cwd=`pwd`
+   ssh $arcvmid "srcp -b 4M -p cetus:${Cwd}/$lpfn $destfln" 
+  else
+  #scp -o NoneSwitch=yes -p $lpfn $arcvmid:$destfln
+   srcp -b 4M -p $lpfn $arcvmid:$destfln
+  fi
+  Date_aftr_trnsfr=`date`
+  
+# Actlsz=`rsh $arcvmid ls -alg $destfln | $AWK '{ print \$5 ; }' ` 
+# Actlsz=`rsh $arcvmid ls -al  $destfln | $AWK '{ print \$5 ; }' ` 
+# Actlsz=`rsh $arcvmid fsls -nd  $destfln | $AWK '{ print \$5 ; }' ` 
+  Actlsz=`ssh $arcvmid fsls -nd  $destfln 2>/dev/null | $AWK '{ print \$5 ; }' ` 
+  if [ "$Xpctsz" != "$Actlsz" -a "$CnFs" = 'yes' ] ; then
+   sleep 4 ; Actlsz=`ssh $arcvmid fsls -nd  $destfln 2>/dev/null | $AWK '{ print \$5 ; }' `
+  elif [ "$Xpctsz" != "$Actlsz" -a "$CeTs" = 'yes' ] ; then
+   sleep 4 ; Actlsz=`ssh $arcvmid fsls -nd  $destfln 2>/dev/null | $AWK '{ print \$5 ; }' `
+  fi
+ #if [ "$nochksum" != 'yes' ] ; then
+ #if [ \( "$nochksum" != 'yes' -o "$nontwrkchk" != 'yes' \) -a "$Xpctsz" = "$Actlsz" ] ; then
+  if [ "$nontwrkchk" != 'yes' -a "$Xpctsz" = "$Actlsz" ] ; then
+   Rmtsumck=`ssh $arcvmid md5sum $destfln 2>/dev/null ` 
+   Rmtsum=`echo $Rmtsumck | $AWK '{ print \$1 ; }' ` 
+   if [ "$Xpctsz" != "$Actlsz" -o "$Lclsum" != "$Rmtsum" ] ; then
+    echo "" ; echo "  archive: incomplete $fname dataset transfer to $arcvmid:$destfln" 
+    echo "           SRCP_exit1=${SRCP_exit1},SRCP_exit2=${SRCP_exit2},"
+    echo "           Xpctsz=$Xpctsz, Actlsz=$Actlsz,"
+    echo "           Lclsum=$Lclsum, Rmtsum=$Rmtsum"
+    #echo " Please report this incident to the appropriate CCCma support staff"
+    TrgtSubd=`dirname $destfln`
+    echo "" ; echo '  Does the account has the permission to write into :'
+    ssh $arcvmid ls -ld $TrgtSubd 
+    echo "  target subdirectory on $arcvmid ?"
+    ssh $arcvmid rm -f $destfln
+    # echo "" ; echo "  archive: dataset $arcvmid:$destfln removed" 
+    echo "" ; echo "  Will retry assuming the account has the proper write permission ..."
+    retry_rcp='yes'
+    if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+      echo "ARCHIVE;1st:`logname`,`date`,`hostname`,......-$$; failed size/md5sum transfer check for: `pwd`/$fname ; Xpctsz=${Xpctsz},Actlsz=${Actlsz},Lclsum=${Lclsum},Rmtsum=${Rmtsum},SRCP_exit1=${SRCP_exit1},SRCP_exit2=${SRCP_exit2} ! Will retry..." >> $CCRNSRC/info/.cfs_problems_log
+    fi
+    # exit 7
+   fi
+  else
+   if [ "$Xpctsz" != "$Actlsz" ] ; then
+    echo "" ; echo "  archive: incomplete $fname dataset transfer to $arcvmid:$destfln" 
+    echo "           SRCP_exit1=${SRCP_exit1},SRCP_exit2=${SRCP_exit2},"
+    echo "           Xpctsz=$Xpctsz, Actlsz=$Actlsz"
+    TrgtSubd=`dirname $destfln`
+    echo "" ; echo '  Does the account has the permission to write into :'
+    ssh $arcvmid ls -ld $TrgtSubd 
+    echo "  target subdirectory on $arcvmid ?"
+    ssh $arcvmid rm -f $destfln
+    #echo "" ; echo "  archive: dataset $arcvmid:$destfln removed" 
+    #echo " Please report this incident to the appropriate CCCma support staff"
+    echo "" ; echo "  Will retry assuming the account has the proper write permission ..."
+    retry_rcp='yes'
+    if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+      echo "ARCHIVE;1st:`logname`,`date`,`hostname`,......-$$; failed size/...... transfer check for: `pwd`/$fname ; Xpctsz=${Xpctsz},Actlsz=${Actlsz},SRCP_exit1=${SRCP_exit1},SRCP_exit2=${SRCP_exit2} ! Will retry..." >> $CCRNSRC/info/.cfs_problems_log
+    fi
+    # exit 7
+   fi
+  fi
+
+
+  if [ "$retry_rcp" = 'yes' ] ; then
+
+  #
+  unset hstnm
+  hstnm=`ssh $arcvmid hostname 2>/dev/null | cut -c 1-4 `
+  hststate=`ssh $arcvmid fsstate -f | grep 'The Tertiary Manager system is active.'`
+  hststrgtdirck=`ssh $arcvmid ls -1d /home/cfs_ccrd/ccrn`
+  while [ "$hstnm" != "$arcvmid" -o "$hststate" != 'The Tertiary Manager system is active.' -o "$hststrgtdirck" != '/home/cfs_ccrd/ccrn' ]
+   do
+    Tmstmp=`date`
+    echo "" ; echo "" ; echo "  archive: archive server is not accessible ~ $Tmstmp ! " ; echo ""
+    sleep 300
+    unset hstnm hststate
+    hstnm=`ssh $arcvmid hostname 2>/dev/null | cut -c 1-4 `
+    hststate=`ssh $arcvmid fsstate -f | grep 'The Tertiary Manager system is active.'`
+    hststrgtdirck=`ssh $arcvmid ls -1d /home/cfs_ccrd/ccrn`
+   done
+
+#  Proceed for the 2nd time with the data transfer ...
+
+ # sleep 5
+   echo "" ; echo "  archive: attempting for the second time archiving $lpfn onto $arcvmid:$destfln" 
+ # rcp -p $lpfn $arcvmid:$destfln
+ # smcp $lpfn $arcvmid:$destfln
+   CnFs='no' ; CnFs=`pwd | sed -e 's/^\/cnfs\/.*$/yes/'`
+   CeTs='no' ; CeTs=`pwd | sed -e 's/^\/fs\/cetus\/.*$/yes/'`
+   if [ "$CnFs" = 'yes' -a "$OS" != 'AIX' -a "$HOSTIDf" != 'cnf' ] ; then
+    Cwd=`pwd`
+    SRCP_exit1='' ; SRCP_exit2=''
+    (\rm -f ${Cache_sync_file} || : ) ; echo 'Sync' > ${Cache_sync_file} ; (\rm -f ${Cache_sync_file} || : ) ; sleep 4
+    ssh $arcvmid "srcp -b 4M -p datasvr:${Cwd}/$lpfn $destfln" && SRCP_exit1="$?" || SRCP_exit1="$?"
+    if [ "$SRCP_exit1" -ne 0 ] ; then
+     if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+      ( echo "ARCHIVE;3rd:`logname`,`date`,`hostname`,......-$$; SRCP_exit1=${SRCP_exit1} ; failed srcp transfer of `pwd`/$fname to $arcvmid: `ssh $arcvmid fsls -nd  $destfln` ; `ssh datasvr ls -ld ${Cwd}/$lpfn` ! Will retry..." >> $CCRNSRC/info/.cfs_problems_log 2>> $CCRNSRC/info/.cfs_problems_log || : )
+     fi
+     ssh $arcvmid fsls -nd  $destfln
+     (\rm -f ${Cache_sync_file} || : ) ; echo 'Sync' > ${Cache_sync_file} ; (\rm -f ${Cache_sync_file} || : ) ; sleep 4
+     ssh $arcvmid "srcp -b 4M -p datasvr:${Cwd}/$lpfn $destfln" && SRCP_exit2="$?" || SRCP_exit2="$?"
+     if [ "$SRCP_exit2" -ne 0 ] ; then
+      if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+       ( echo "ARCHIVE;4th:`logname`,`date`,`hostname`,......-$$; SRCP_exit1=${SRCP_exit1} ; failed srcp transfer of `pwd`/$fname to $arcvmid: `ssh $arcvmid fsls -nd  $destfln` ; `ssh datasvr ls -ld ${Cwd}/$lpfn` ! Will retry..." >> $CCRNSRC/info/.cfs_problems_log 2>> $CCRNSRC/info/.cfs_problems_log || : )
+      fi
+     fi
+    fi
+   elif [ "$CeTs" = 'yes' -a "$OS" != 'AIX' -a "$HOSTIDf" != 'cet' ] ; then
+    Cwd=`pwd`
+    SRCP_exit1='' ; SRCP_exit2=''
+    (\rm -f ${Cache_sync_file} || : ) ; echo 'Sync' > ${Cache_sync_file} ; (\rm -f ${Cache_sync_file} || : ) ; sleep 4
+    ssh $arcvmid "srcp -b 4M -p cetus:${Cwd}/$lpfn $destfln" && SRCP_exit1="$?" || SRCP_exit1="$?"
+    if [ "$SRCP_exit1" -ne 0 ] ; then
+     if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+      ( echo "ARCHIVE;3rd:`logname`,`date`,`hostname`,......-$$; SRCP_exit1=${SRCP_exit1} ; failed srcp transfer of `pwd`/$fname to $arcvmid: `ssh $arcvmid fsls -nd  $destfln` ; `ssh cetus ls -ld ${Cwd}/$lpfn` ! Will retry..." >> $CCRNSRC/info/.cfs_problems_log 2>> $CCRNSRC/info/.cfs_problems_log || : )
+     fi
+     ssh $arcvmid fsls -nd  $destfln
+     (\rm -f ${Cache_sync_file} || : ) ; echo 'Sync' > ${Cache_sync_file} ; (\rm -f ${Cache_sync_file} || : ) ; sleep 4
+     ssh $arcvmid "srcp -b 4M -p cetus:${Cwd}/$lpfn $destfln" && SRCP_exit2="$?" || SRCP_exit2="$?"
+     if [ "$SRCP_exit2" -ne 0 ] ; then
+      if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+       ( echo "ARCHIVE;4th:`logname`,`date`,`hostname`,......-$$; SRCP_exit1=${SRCP_exit1} ; failed srcp transfer of `pwd`/$fname to $arcvmid: `ssh $arcvmid fsls -nd  $destfln` ; `ssh cetus ls -ld ${Cwd}/$lpfn` ! Will retry..." >> $CCRNSRC/info/.cfs_problems_log 2>> $CCRNSRC/info/.cfs_problems_log || : )
+      fi
+     fi
+    fi
+   elif [ "$CnFs" = 'yes' -a \( "$OS" = 'AIX' -o "$HOSTIDf" = 'cnf' \) ] ; then
+   #srcp -b 4M -p $lpfn $arcvmid:$destfln
+    Cwd=`pwd`
+    ssh $arcvmid "srcp -b 4M -p datasvr:${Cwd}/$lpfn $destfln" 
+   elif [ "$CeTs" = 'yes' -a \( "$OS" = 'AIX' -o "$HOSTIDf" = 'cet' \) ] ; then
+   #srcp -b 4M -p $lpfn $arcvmid:$destfln
+    Cwd=`pwd`
+    ssh $arcvmid "srcp -b 4M -p cetus:${Cwd}/$lpfn $destfln" 
+   else
+   #scp -o NoneSwitch=yes -p $lpfn $arcvmid:$destfln
+    srcp -b 4M -p $lpfn $arcvmid:$destfln
+   fi
+ # Actlsz=`rsh $arcvmid ls -alg $destfln | $AWK '{ print \$5 ; }' ` 
+ # Actlsz=`rsh $arcvmid ls -al  $destfln | $AWK '{ print \$5 ; }' ` 
+ # Actlsz=`rsh $arcvmid fsls -nd  $destfln | $AWK '{ print \$5 ; }' ` 
+  Actlsz=`ssh $arcvmid fsls -nd  $destfln 2>/dev/null | $AWK '{ print \$5 ; }' ` 
+  if [ "$Xpctsz" != "$Actlsz" -a "$CnFs" = 'yes' ] ; then
+   sleep 4 ; Actlsz=`ssh $arcvmid fsls -nd  $destfln 2>/dev/null | $AWK '{ print \$5 ; }' `
+  elif [ "$Xpctsz" != "$Actlsz" -a "$CeTs" = 'yes' ] ; then
+   sleep 4 ; Actlsz=`ssh $arcvmid fsls -nd  $destfln 2>/dev/null | $AWK '{ print \$5 ; }' `
+  fi
+  #if [ "$nochksum" != 'yes' ] ; then
+  #if [ \( "$nochksum" != 'yes' -o "$nontwrkchk" != 'yes' \) -a "$Xpctsz" = "$Actlsz" ] ; then
+   if [ "$nontwrkchk" != 'yes' -a "$Xpctsz" = "$Actlsz" ] ; then
+    Rmtsumck=`ssh $arcvmid md5sum $destfln 2>/dev/null ` 
+    Rmtsum=`echo $Rmtsumck | $AWK '{ print \$1 ; }' ` 
+    if [ "$Xpctsz" != "$Actlsz" -o "$Lclsum" != "$Rmtsum" ] ; then
+     echo "" ; echo "  archive: incomplete $fname dataset transfer to $arcvmid:$destfln" 
+    echo "           SRCP_exit1=${SRCP_exit1},SRCP_exit2=${SRCP_exit2},"
+     echo "           Xpctsz=$Xpctsz, Actlsz=$Actlsz,"
+     echo "           Lclsum=$Lclsum, Rmtsum=$Rmtsum"
+     TrgtSubd=`dirname $destfln`
+     echo ' ' ; echo "  $arcvmid target subdirectory:" ; echo ""
+     ssh $arcvmid ls -ld $TrgtSubd 
+    #echo " Please report this incident to the appropriate CCCma support staff"
+     ssh $arcvmid rm -f $destfln
+    #echo "" ; echo "  archive: dataset $arcvmid:$destfln removed" 
+     if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+       echo "ARCHIVE;2nd:`logname`,`date`,`hostname`,SEVERE-$$; failed size/md5sum transfer check for: `pwd`/$fname ; Xpctsz=${Xpctsz},Actlsz=${Actlsz},Lclsum=${Lclsum},Rmtsum=${Rmtsum},SRCP_exit1=${SRCP_exit1},SRCP_exit2=${SRCP_exit2} !" >> $CCRNSRC/info/.cfs_problems_log
+     fi
+     exit 7
+    fi
+   else
+    if [ "$Xpctsz" != "$Actlsz" ] ; then
+     echo "" ; echo "  archive: incomplete $fname dataset transfer to $arcvmid:$destfln" 
+     echo "           SRCP_exit1=${SRCP_exit1},SRCP_exit2=${SRCP_exit2},"
+     echo "           Xpctsz=$Xpctsz, Actlsz=$Actlsz"
+     TrgtSubd=`dirname $destfln`
+     echo ' ' ; echo "  $arcvmid target subdirectory:" ; echo ""
+     ssh $arcvmid ls -ld $TrgtSubd 
+    #echo " Please report this incident to the appropriate CCCma support staff"
+     ssh $arcvmid rm -f $destfln
+    #echo "" ; echo "  archive: dataset $arcvmid:$destfln removed" 
+     if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
+       echo "ARCHIVE;2nd:`logname`,`date`,`hostname`,SEVERE-$$; failed size/...... transfer check for: `pwd`/$fname ; Xpctsz=${Xpctsz},Actlsz=${Actlsz},SRCP_exit1=${SRCP_exit1},SRCP_exit2=${SRCP_exit2} !" >> $CCRNSRC/info/.cfs_problems_log
+     fi
+     exit 7
+    fi
+   fi
+  fi
+
+  if [ "$rmdskcpy" = 'yes' ] ; then 
+   ssh $arcvmid "fschfiat -t i $destfln" 
+  fi
+  if [ -n "$fil_grpname" ] ; then
+   ssh $arcvmid "chmod ug-w+r,o-w $destfln ; chgrp $fil_grpname $destfln"
+  else
+   ssh $arcvmid "chmod ug-w+r,o-w $destfln"
+  fi
+  if [ -n "$master_account" -a "$savdir" = "$offcldir" ] ; then
+# if [ -n "$master_account" -a \( "$shorterm" = 'yes' -o "$savdir" = "$offcldir" \) ] ; then
+#  rsh $arcvmid s5chown $master_account $destfln
+   ssh $arcvmid   chown $master_account $destfln 
+  fi
+  Tlist="$Tlist $destfln"
+  Flist="$Flist $rname"
+# if [ "$nochksum" != 'yes' ] ; then
+  if [ -n "${Lclsum}" ] ; then
+   if [ -z "$Sumdatetime" ] ; then
+    SumDate=${Date:-`date -u '+%Y%j'`}
+    SumTime=${Time:-`date -u '+%H%M%S'`}
+    Sumdatetime="${SumDate}${SumTime}"
+   fi
+   touch .${rname}_sum
+   ## echo "${Rmtsumck} ${Sumdatetime} ${Lgname}" >> .${rname}_sum
+   echo "${Lclsum} ${destfln} ${Sumdatetime} ${Lgname}" >> .${rname}_sum
+  fi
+  if [ "$makearc" = 'yes' ] ; then
+   if [ -n "${arcfile}" -a "$rname" = "${arcfile}" ] ; then
+    arcsavpath=`dirname $destfln`
+   fi
+  fi
+ else
+  echo "" ; echo "  archive: file $fname invalid !" 
+  exit 8
+ fi
+done 
+# if [ -n "$Tlist" ] ; then
+#   #  * Test for access to the archive server.
+# 
+#   unset hstnm hststate
+#   hstnm=`rsh $arcvmid hostname 2>/dev/null `
+#   hststate=`rsh $arcvmid fsstate -f | grep 'The FileServ system is active.'`
+#   while [ "$hstnm" != "$arcvmid" -o "$hststate" != 'The FileServ system is active.' ]
+#    do
+#     Tmstmp=`date`
+#     echo "" ; echo "" ; echo "  archive: archive server is not accessible ~ $Tmstmp ! " ; echo ""
+#     sleep 300
+#     unset hstnm hststate
+#     hstnm=`rsh $arcvmid hostname 2>/dev/null `
+#     hststate=`rsh $arcvmid fsstate -f | grep 'The FileServ system is active.'`
+#    done
+# 
+# 
+# #  rsh $arcvmid "fsstore $Tlist $option "
+# echo "" ; echo "" ; echo "  archive: List of archived files on the archive server: " ; echo ""
+# set -x
+# rsh $arcvmid "ls -al $Tlist"
+# fi
+
+# if [ -n "$Flist" ] ; then
+if [ -n "$Tlist" ] ; then
+ echo "" ; echo "" ; echo "  archive: List of archived files in $savdir subdirectory on the archive server: " ; echo ""
+# set -x
+ for fname in $Tlist
+ do
+#  rsh $arcvmid "ls -alg $fname"
+   ssh $arcvmid "ls -al  $fname"
+ done
+# rsh $arcvmid "cd $savdir ; ls -alg $Flist"
+ echo "" ; echo "" ; echo "  "
+
+ if [ "$makearc" = 'yes' ] ; then
+
+  # Update proper information in "arc_dir"...
+
+  if [ -z "${arcfile_list}" ] ; then
+   echo "" ; echo "  archive: Problem; arcfile_list variable is not specified!"
+   if [ -s "${arcfile}" ] ; then
+    echo " ${arcfile} file formatted listing needed to update arc_dir:" ; echo ""
+    arc_fmt ${arcfile}
+    arc_fmt ${arcfile} > $HOME/.queue/.data/.archive_error_${arcfile}
+    echo " Please report this incident to the appropriate CCCma support staff"
+    echo " and pass on the above list where a copy is placed in:"
+    ls -ld $HOME/.queue/.data/.archive_error_${arcfile}
+    echo " file."
+    (rm -f ${arcfile} || : )
+    exit 8
+   fi
+  fi
+  if [ -n "${arcfile_list}" -a ! -s "${arcfile_list}" ] ; then
+   if [ -s "${arcfile}" ] ; then
+     arc_fmt ${arcfile} > ${arcfile_list}
+   else
+     echo "" ; echo "  archive: Problem; missing arcfile_list and arcfile !"
+     echo "Please report this problem to the appropriate CCCma support staff"
+     exit 9
+   fi
+  fi
+  (rm -f ${arcfile} || : )
+  chmod 644 ./${arcfile_list}
+  rarcfile_list=`echo $arcfile_list | sed -e 's/^\.//'`
+  if [ -n "${arcsavpath}" ] ; then
+   # dataclass=`echo $arcsavpath | sed -e 's/^\/home\/cfs_ccrd\///' | sed -e 's/\/.*$//'`
+   dataclass=`echo $arcsavpath | sed -n -e '/^\/home\/cfs_ccrd\//p' | $AWK -F '/' '{print $4}'`
+   if [ -d "$ARCDIR/active/$dataclass/NEW" ] ; then
+    if [ -s "$ARCDIR/active/$dataclass/NEW/$rarcfile_list" ] ; then
+     echo "" ; echo "  archive: Problem; $ARCDIR/active/$dataclass/NEW/$rarcfile_list"
+     echo "           file already exists; the arcfile_list will be relocated into:"
+     mv ./${arcfile_list} $HOME/.queue/.data/$rarcfile_list 
+     ls -ld $HOME/.queue/.data/$rarcfile_list
+     echo "Please report this problem to the appropriate CCCma support staff"
+     if [ -f "$CCRNSRC/arc_dir/log/cfs_archive_log" ] ; then
+      echo "ARCHIVE;`logname`,ERROR ; $ARCDIR/active/$dataclass/NEW/$rarcfile_list file already exists!" >> $CCRNSRC/arc_dir/log/cfs_archive_log
+     fi
+     exit 9
+    else
+      if [ -n "$keeparclistin" ] ; then
+       cp -p ./${arcfile_list} ./${keeparclistin}
+      fi
+     mv ./${arcfile_list} $ARCDIR/active/$dataclass/NEW/$rarcfile_list
+    fi
+   else
+    echo "" ; echo "  archive: Problem detected, missing $ARCDIR/active/$dataclass/NEW"
+    echo "           subdirectory!" 
+    echo "           arcfile_list file is relocated instead into:"
+    mv ./${arcfile_list} $HOME/.queue/.data/$rarcfile_list
+    ls -ld $HOME/.queue/.data/$rarcfile_list
+    echo "           file."
+    echo "Please report this problem to the appropriate CCCma support staff"
+    if [ -f "$CCRNSRC/arc_dir/log/cfs_archive_log" ] ; then
+     echo "ARCHIVE;`logname`,ERROR ; missing $ARCDIR/active/$dataclass/NEW subdirectory for $rarcfile_list !" >> $CCRNSRC/arc_dir/log/cfs_archive_log
+    fi
+    exit 8
+   fi
+   
+  else
+   echo "" ; echo "  archive: Problem detected, not able to place $arcfile_list file in the proper location!"
+   echo "           It is relocated instead into:"
+   mv ./${arcfile_list} $HOME/.queue/.data/$rarcfile_list
+   ls -ld $HOME/.queue/.data/$rarcfile_list
+   echo "           file."
+   echo "Please report this problem to the appropriate CCCma support staff"
+   if [ -f "$CCRNSRC/arc_dir/log/cfs_archive_log" ] ; then
+    echo "ARCHIVE;`logname`,ERROR ; Not able to place ${arcfile_list} file in the proper location!" >> $CCRNSRC/arc_dir/log/cfs_archive_log
+   fi
+   exit 8
+  fi
+ fi
+
+####
+
+### Catalog "md5sum" ...
+
+#if [ "$nochksum" != 'yes' ] ; then
+  Sum_list=`echo .*_sum`
+  if [ "$Sum_list" != '.*_sum' ] ; then
+   chmod 644 $Sum_list
+   if [ -d "$ARCDIR/SUM_DIR/NEW/." ] ; then
+    for Sumfl in $Sum_list
+     do
+      Trgtsumfl=`echo $Sumfl | sed -e 's/^\.//'`
+      mv $Sumfl $ARCDIR/SUM_DIR/NEW/$Trgtsumfl
+     done
+   fi
+  fi
+#fi
+
+### Free up CFS disk space...
+
+ if [ -n  "${cfsrlct}" ] ; then
+  if [ -s "./${cfsrlct}_rmdiskcopy" ] ; then
+   # (. ./${cfsrlct}_rmdiskcopy >> /dev/null 2>> /dev/null || : )
+   (. ./${cfsrlct}_rmdiskcopy >> /dev/null || : )
+  fi
+  (\rm -f ./${cfsrlct}_rmdiskcopy || : )
+ fi
+####
+ if [ "$TmnLog" = 'yes' -a -f "$CCRNSRC/arc_dir/log/cfs_archive_log" ] ; then
+# echo "ARCHIVE;`logname`,nochksum=$nochksum,nontwrkchk=$nontwrkchk,rmdskcpy=$rmdskcpy,svsave=$svsave,runid=$runid,`hostname`,PID=$$,Start: ${Strt_Time}; End: `date` (`pwd`/$lpfn) " >> $CCRNSRC/arc_dir/log/cfs_archive_log
+  echo "ARCHIVE;`logname`,notrnsfrchksum=$notrnsfrchksum,nochksum=$nochksum,nontwrkchk=$nontwrkchk,rmdskcpy=$rmdskcpy,svsave=$svsave,runid=$runid,`hostname`,PID=$$,Start: ${Strt_Time}; Bfr_md5: ${Date_bfr}; Aftr_md5: ${Date_aftr}; Aftr_trnsfr: ${Date_aftr_trnsfr}; End: `date` (`pwd`/$lpfn) " >> $CCRNSRC/arc_dir/log/cfs_archive_log
+ fi
+
+fi

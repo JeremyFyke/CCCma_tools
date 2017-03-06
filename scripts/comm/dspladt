@@ -1,0 +1,295 @@
+#! /bin/sh
+ 
+#    Jan 08/98 - F.Majaess (Revise for asa filesystem changes)
+#    Jul 14/97 - F.Majaess (Added sx/hiru)
+#    Mar 25/96 - F.Majaess (adjust for sx4)
+#    Jun 27/95 - F.Majaess (adjust for orion)
+#    Nov 29/94 - F.Majaess (adjust for sx3r)
+#    Apr 05/94 - F.Majaess (adjust for splitup of sv08:/home )
+#    Mar 09/93 - F.Majaess (Display accounting info. from CCRN files)
+#    Feb 04/93 - F.Majaess (Add SX3 systems usage)
+#    Dec 03/92 - F.Majaess (Add unix accounting and file systems usage)
+#    Nov 04/91 - F.Majaess
+ 
+#id  dspladt - Displays CCRN section hot news and brief audit accounting.
+
+#    AUTHOR  - F.Majaess
+ 
+#hd  PURPOSE - "dspladt" script is used to display information for "una"
+#hd            account from BRFAMFX/HOTNEWS in "ipath".
+ 
+#pr  PARAMETERS:
+#pr
+#pr    PRIMARY
+#pr
+#pr      una    = user's account code (=$USER)
+#pr      ipath  = path of subdirectory containing information file(s)
+#pr               (=$CCRNINFO).
+#pr
+#ex  EXAMPLE: 
+#ex
+#ex    dspladt 
+ 
+#   * code used to set switches and deal with parameter=value arguments 
+#   * as well as setting parameters to their primary/secondary defaults.
+#   * The list of other arguments (if any) is returned in "prmtrl" var...
+ 
+. $SUBPROC/check_set_swtches_prmtrs
+ 
+#   * The following code deals with checking/setting positional 
+#   * parameters ...
+#   * Note: script will abort if too many arguments are specified.
+ 
+prmtrl=${prmtrl=}
+ 
+if [ -n "$prmtrl" ] ; then
+  i=1
+  for prmtr in $prmtrl
+  do
+    case $i in
+      1) una=$prmtr;;
+      *) eval "echo '$0 : $prmtr skipped !' " ;;
+    esac
+    i=`expr $i + 1`
+  done
+fi
+ 
+#   * Ensure parameters are initialized...
+ 
+AWK=${AWK:='awk'}
+eval "ipath=${ipath=$CCRNINFO}"
+Uuna=`echo $una | tr '[a-z]' '[A-Z]'`
+luna=`echo $una | tr '[A-Z]' '[a-z]'`
+systdir='/users/dor/syst/ucx'
+ axacntg='yes'
+ cidacntg='no'
+# cidacntg='yes'
+# axacntg='no'
+ 
+#   ****   Task of the script...   ****
+ 
+
+# * list relevant accounting information for POLLUX
+ 
+if [ "$axacntg" = "yes" ] ; then
+ echo '\n===========================================================================\n'
+ cd $RUNPATH
+ RUNPATH=`pwd`
+ xxx=`expr "$RUNPATH" : '\(/[^/]*/[^/]*/[^/]*\)'`
+ xx=`expr "$RUNPATH" : '\(/[^/]*/[^/]*\)'`
+if [ "$cidacntg" = "yes" ] ; then
+ if [ -s "$systdir/reppollux/pfpollux" ] ; then
+   (fgrep 'AUDIT TIME' $systdir/reppollux/pfpollux | head -1 | sed -n -e 's/^.*\//     ***     POLLUX /p' )
+   echo ' USER     #CATALOG(S)       #FILE(S)       10**6 BYTES         FILESYSTEM'
+   echo '---------------------------------------------------------------------------'
+   ( fgrep $luna $systdir/reppollux/pfpollux ; fgrep 'acrn   ' $systdir/reppollux/pfpollux | grep -v ':' | sed -e 's/acrn   /acrn~  /' ) | sort +4
+  Dlst=`fgrep 'acrn   ' $systdir/reppollux/pfpollux | grep -v ':' | sed -e 's/  */ /g' | cut -d' ' -f6 | sort | tr '\\012' '\\040'` 
+   echo '---------------------------------------------------------------------------'
+ ((df $Dlst ) 2> /dev/null | sed -n -e '/No such /d' -e 's/^/ /' -e '1,$p' || : ) 
+   echo '---------------------------------------------------------------------------'
+ fi
+fi
+ if [ -s "$ipath/adtplx" -o -s "$HOME/info/audit.pollux" ] ; then
+   if [ -s "$HOME/info/audit.pollux" ] ; then
+    sed -n -e 's/ DATE\/TIME/POLLUX AUDIT TIME/p' $HOME/info/audit.pollux 
+   fi
+   echo ' USER          #FILE(S)              KBYTES                FILESYSTEM'
+   echo '---------------------------------------------------------------------------'
+   if [ -s "$ipath/adtplx" ] ; then
+    #sed -n -e "/^ $luna.* *\*\$/p" $ipath/adtplx | $AWK '{printf("%8s%15d%20d%16s%8s\n",$1,$2,($3+500)/1000," ","/data...")}' 
+     sed -n -e "/^ $luna.* *\*\$/p" $ipath/adtplx | $AWK '{printf("%8s%15.0f%20.0f%16s%8s\n",$1,$2,($3+500)/1000," ","/data...")}' 
+   fi
+   if [ -s "$HOME/info/audit.pollux" ] ; then
+   #sed -n -e "/^ $luna.* *\*\$/p" $HOME/info/audit.pollux | $AWK '{printf("%8s%15d%20d%16s%8s\n",$1,$2,($3+500)/1000," ","/home...")}' 
+    sed -n -e "/^ $luna.* *\*\$/p" $HOME/info/audit.pollux | $AWK '{printf("%8s%15.0f%20.0f%16s%8s\n",$1,$2,($3+500)/1000," ","/home...")}' 
+   fi
+ fi
+ cd
+ Home=`pwd`
+ Home=`expr "$Home" : '\(/[^/]*/[^/]*/[^/]*\)'`
+#Home=`expr "$Home" : '\(/[^/]*/[^/]*\)'`
+ Dlst=" $xxx $Home "
+ echo '---------------------------------------------------------------------------'
+ ((df $Dlst ) 2> /dev/null | sed -n -e '/No such /d' -e 's/^/ /' -e '1,$p' || : ) 
+ unset yyy
+ yyy=`df $xxx | grep "$xx" | $AWK 'BEGIN {} { print $6 ; } END {} '| sed -e 's/%//g' `
+ yyy=${yyy:=0}
+ if [ $yyy -gt 78 ] ; then
+   echo '#############################################################################\n'
+   echo "--> ALERT : Kindly reduce your disk space usage on POLLUX:$xxx file system"
+   echo '            (if you have any)'
+   echo '\n#############################################################################'
+ fi
+ unset yyy
+ yyy=`df $Home | grep $Home | $AWK 'BEGIN {} { print $6 ; } END {} '| sed -e 's/%//g' `
+ yyy=${yyy:=0}
+ if [ $yyy -gt 92 ] ; then
+   echo '#############################################################################\n'
+   echo "--> ALERT : Kindly reduce your disk space usage on POLLUX:$Home file system"
+   echo '            (if you have any)'
+   echo '\n#############################################################################'
+ fi
+ echo '---------------------------------------------------------------------------'
+ echo " +++ Detailed audit listing can be obtained by running \"auditor...\" on POLLUX"
+ echo "     For '/home...', you may check $HOME/info/audit.pollux first "
+ echo " and for '/data...', you may check $CCRNSRC/info/adtplx."
+############################################
+
+#!!!!!!!
+
+### # ** asa:
+### 
+###  xxx=`expr "$BERUNPATH" : '\(/[^/]*/[^/]*\)'`
+###  if [ "$xxx" = '/data/asa_ccrd' -o "$xxx" = '/node/ccrd' ] ; then
+###   xxx=`echo $BERUNPATH | sed -n -e 's/\/data\/asa_ccrd\//\/node\/ccrd\//p'`
+###   xxx=${xxx:="$BERUNPATH"}
+###   xxx=`expr "$xxx" : '\(/[^/]*/[^/]*/[^/]*\)'`
+###  else
+###   xxx=`expr "$BERUNPATH" : '\(/[^/]*/[^/]*\)'`
+###  fi
+### 
+###  if [ -s "$ipath/adtasa" -o -s "$HOME/info/audit.asa" ] ; then
+###  echo '\n***************************************************************************\n'
+###    if [ -s "$HOME/info/audit.asa" ] ; then
+###     sed -n -e 's/ DATE\/TIME/  ASA  AUDIT TIME/p' $HOME/info/audit.asa 
+###    fi
+###    echo ' USER          #FILE(S)          KBYTES                   FILESYSTEM'
+###    echo '---------------------------------------------------------------------------'
+###    if [ -s "$ipath/adtasa" ] ; then
+###     #sed -n -e "/^ $luna.* *\*\$/p" $ipath/adtasa | $AWK '{printf("%8s%15d%16d%19s%8s\n",$1,$2,($3+500)/1000," ","/data...")}' 
+###     sed -n -e "/^ $luna.* *\*\$/p" $ipath/adtasa | $AWK '{printf("%8s%15.0f%16.0f%19s%8s\n",$1,$2,($3+500)/1000," ","/data...")}' 
+###    fi
+###    if [ -s "$HOME/info/audit.asa" ] ; then
+###     #sed -n -e "/^ $luna.* *\*\$/p" $HOME/info/audit.asa | $AWK '{printf("%8s%15d%16d%19s%8s\n",$1,$2,($3+500)/1000," ","/home...")}' 
+###     sed -n -e "/^ $luna.* *\*\$/p" $HOME/info/audit.asa | $AWK '{printf("%8s%15.0f%16.0f%19s%8s\n",$1,$2,($3+500)/1000," ","/home...")}' 
+###    fi
+###    BEHome=`echo "$BEHOME4" | sed -n -e 's/home\/asa_ccrdnet\//node\/ccrd\/nethome\//p' -e 's/home\/asa_ccrd\//node\/ccrd\/home\//p'`
+###    BEHome=${BEHome:="$BEHOME4"}
+###    BEHome=`expr "$BEHome" : '\(/[^/]*/[^/]*/[^/]*\)'`
+###    Dlst="$xxx $BEHome"
+###  else
+###   Dlst=`expr "$BEHOME4" : '\(/[^/]*/[^/]*\)'`
+###  fi 
+### 
+###  if [ -s "$ipath/df.asa" ] ; then
+###    echo '---------------------------------------------------------------------------'
+###    sed -n -e 's/Filesystem / Filesystem /p' $ipath/df.asa
+###    for prmtr in $Dlst
+###     do
+###      fgrep "$prmtr" $ipath/df.asa | sed -n -e 's/^/ /p'
+###    done
+###    xxx=`expr "$BERUNPATH" : '\(/[^/]*/[^/]*\)'`
+###    if [ "$xxx" = '/data/asa_ccrd' -o "$xxx" = '/node/ccrd' ] ; then
+###     xxx=`echo $BERUNPATH | sed -n -e 's/\/data\/asa_ccrd\//\/node\/ccrd\//p'`
+###     xxx=${xxx:="$BERUNPATH"}
+###     xxx=`expr "$xxx" : '\(/[^/]*/[^/]*/[^/]*\)'`
+###    else
+###     xxx=`expr "$BERUNPATH" : '\(/[^/]*/[^/]*\)'`
+###    fi
+###    unset yyy
+###    yyy=`fgrep $xxx $ipath/df.asa | $AWK 'BEGIN {} { print $5 ; } END {} '| sed -e 's/%//g' `
+###    yyy=${yyy:=0}
+###    if [ $yyy -gt 78 ] ; then
+###      echo '###########################################################################\n'
+###      echo "--> ALERT : Kindly reduce your disk space usage on ASA:$xxx file system"
+###      echo '            (if you have any)'
+###      echo '\n###########################################################################'
+###    fi
+###  else
+###    ((df $Dlst ) 2> /dev/null | sed -n -e '/No such /d' -e 's/^/ /' -e '1,$p' || : ) 
+###  fi
+###  echo '---------------------------------------------------------------------------'
+###  echo " +++ Detailed audit listing can be obtained by running : "
+###  echo "     'audit' script from POLLUX "
+###  echo "     For '/home...', you may check $HOME/info/audit.asa first "
+###  echo " and for '/data...', you may check $CCRNSRC/info/adtasa."
+### 
+### # ** hiru:
+###  if [ -s "$ipath/adthiru" -o -s "$HOME/info/audit.hiru" ] ; then
+###  echo '\n***************************************************************************\n'
+###    if [ -s "$HOME/info/audit.hiru" ] ; then
+###     sed -n -e 's/ DATE\/TIME/ HIRU  AUDIT TIME/p' $HOME/info/audit.hiru 
+###    fi
+###    echo ' USER          #FILE(S)          KBYTES                   FILESYSTEM'
+###    echo '---------------------------------------------------------------------------'
+###    if [ -s "$ipath/adthiru" ] ; then
+###     #sed -n -e "/^ $luna.* *\*\$/p" $ipath/adthiru | $AWK '{printf("%8s%15d%16d%19s%8s\n",$1,$2,($3+500)/1000," ","/data...")}' 
+###     sed -n -e "/^ $luna.* *\*\$/p" $ipath/adthiru | $AWK '{printf("%8s%15.0f%16.0f%19s%8s\n",$1,$2,($3+500)/1000," ","/data...")}' 
+###    fi
+###    if [ -s "$HOME/info/audit.hiru" ] ; then
+###     #sed -n -e "/^ $luna.* *\*\$/p" $HOME/info/audit.hiru | $AWK '{printf("%8s%15d%16d%19s%8s\n",$1,$2,($3+500)/1000," ","/home...")}' 
+###     sed -n -e "/^ $luna.* *\*\$/p" $HOME/info/audit.hiru | $AWK '{printf("%8s%15.0f%16.0f%19s%8s\n",$1,$2,($3+500)/1000," ","/home...")}' 
+###    fi
+###    BEHome=`expr "$BEHOMEX" : '\(/[^/]*/[^/]*\)'`
+###    Dlst="$xxx $BEHome"
+###  else
+###   Dlst=`expr "$BEHOMEX" : '\(/[^/]*/[^/]*\)'`
+###  fi 
+###  if [ -s "$ipath/df.hiru" ] ; then
+###    echo '---------------------------------------------------------------------------'
+###    sed -n -e 's/Filesystem / Filesystem /p' $ipath/df.hiru
+###    for prmtr in $Dlst
+###     do
+###      fgrep "$prmtr" $ipath/df.hiru | sed -n -e 's/^/ /p'
+###    done
+###    xxx=`expr "$BERUNPATH" : '\(/[^/]*/[^/]*\)'`
+###    unset yyy
+###    yyy=`fgrep $xxx $ipath/df.hiru | $AWK 'BEGIN {} { print $5 ; } END {} '| sed -e 's/%//g' `
+###    yyy=${yyy:=0}
+###    if [ $yyy -gt 78 ] ; then
+###      echo '###########################################################################\n'
+###      echo "--> ALERT : Kindly reduce your disk space usage on HIRU:$xxx file system"
+###      echo '            (if you have any)'
+###      echo '\n###########################################################################'
+###    fi
+###  else
+###    ((df $Dlst ) 2> /dev/null | sed -n -e '/No such /d' -e 's/^/ /' -e '1,$p' || : ) 
+###  fi
+###  echo '---------------------------------------------------------------------------'
+###  echo " +++ Detailed audit listing can be obtained by running : "
+###  echo "     'audit' script from POLLUX "
+###  echo "     For '/home...', you may check $HOME/info/audit.hiru first "
+###  echo " and for '/data...', you may check $CCRNSRC/info/adthiru."
+fi
+echo '\n===========================================================================\n'
+ 
+# * list relevant information from HOTNEWS file.
+# * if it exists...
+# * otherwise display an error message.
+ 
+# hotnews='enabled'
+Hotnews='disabled'
+if [ "$Hotnews" = 'enabled' ] ; then
+ if [ -f "$ipath/HOTNEWS"  ] ; then
+ ed -s $ipath/HOTNEWS << woof
+1,/\*EOR/-1p
+q
+woof
+   echo "\nFurther details can be found in: $ipath/HOTNEWS file.\n"
+ else
+   eval "echo $ipath/HOTNEWS file is not available !"
+ 
+ fi
+ echo '==========================================================================='
+fi
+exit
+
+# * list relevant information from BRFAMFX file.
+# * if it exists...
+# * otherwise display an error message.
+ 
+eval "echo  dspladt\($una\)"
+# echo ' '
+# if [ -f "$ipath/BRFAMFX" ] ; then
+# echo '==========================================================================='
+# ed -s $ipath/BRFAMFX << woof
+# 1p
+# /US=$Uuna/+p
+# \$p
+# q
+# woof
+# eval "echo  The full \(ACRN...\) audit listing is in : "
+# eval "echo  $ipath/ADTMFX file."
+# else
+# eval "echo $ipath/BRFAMFX file is not available !"
+# fi

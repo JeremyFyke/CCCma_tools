@@ -1,0 +1,219 @@
+#!/bin/sh
+
+#   Nov 25/16   S. Kharin (Simplify and remove more junk)
+#   Nov 2016    N. Swart  (Migrate to sqlite database and remove junk)
+#   Dec 23/08 - F.Majaess (Change default to "link" mode, "nocp=no" forces "cp")
+#   May 25/05 - F.Majaess (Use "-L" instead of parsing "file" command output)
+#   Jan 21/99 - F.Majaess (Added yo/yonaka)
+#   Jul 14/97 - F.Majaess (Revise for hiru)
+#   Aug 26/96 - F.Majaess (Revise to use "samefs" instead of relying on "df")
+#   Jul 15/96 - F.Majaess (Revise for SX4)
+#   Dec 08/95 - F.Majaess (Replace 'hostname' calls by "$HOSTID")
+#   Sep 25/95 - F. Majaess (Add '-h' to 'file' on SGI)
+#   Aug 15/95 - F. Majaess (Implement 'scanobe' switch feature)
+#   Jun 05/95 - F. Majaess (Re-enable checking sx3 from sx3r)
+#   May 29/95 - F. Majaess (temporarily disable checking sx3 from sx3r)
+#   Feb 13/95 - F. Majaess (enforce "pfn" to be in lower case)
+#   Jan 04/95 - F. Majaess (Add nocp switch)
+#   Nov 16/94 - F. Majaess (Modify for sx3r)
+#   Jan 31/94 - F. Majaess (Ensure error detection due to filesystem failure)
+#   Dec 29/93 - F. Majaess (Modify for accessing files from other than
+#                           "$RUNPATH")
+#   Nov 25/92 - E. Chan (Modify for accessing files across multiple file
+#                        systems)
+#   Sep 10/91 - E. Chan
+
+#id access - creates a symbolic link to a file saved using the "save" script
+
+#   AUTHOR  - E. Chan
+
+#hd PURPOSE - If "nocp=no"; then:
+#hd            "access" copies the permanent dataset into "fn" file in the
+#hd             current directory as well as creating ".fn"_Link soft link
+#hd             to the permanent dataset.
+#hd           otherwise,
+#hd            "access" creates a symbolic link to a file residing in either
+#hd             the user's own '$RUNPATH' directory, or in some other file
+#hd             system,  as well as creating ".fn"_Link soft link
+#hd             to the permanent dataset.
+#hd
+#hd           By default, the link is made to the highest edition of the file
+#hd           in the directory (the edition number is included in the filename
+#hd           as a three digit extension following a period).
+
+#pr PARAMETERS:
+#pr
+#pr   POSITIONAL
+#pr
+#pr     fn     = name of link in directory from which "access" is invoked
+#pr
+#pr     pfn    = name of saved file
+#pr
+#pr   PRIMARY
+#pr
+#pr     ed     = edition number of saved file (default: the latest edition)
+#pr
+#pr
+#pr   PRIMARY/SECONDARY
+#pr
+#pr     na     = switch that, if set, ensures the return of exit status 0
+#pr              (i.e. 'no abort') even if access fails (=''/'na')
+#pr
+#pr     nocp   = switch which can be set to 'no' (ie. "nocp=no") in order
+#pr              to force making a local "fn" copy of the targeted "pfn".
+#pr              (='yes'/'no')
+#pr
+#ex EXAMPLE:
+#ex
+#ex     access data datfile ed=3
+#ex
+#ex     The above example creates a symbolic link called 'data' in the
+#ex     directory from which "access" is invoked to 'datfile.003'.
+#ex
+#ex     access data datfile ed=3 nocp=no
+#ex
+#ex     The above will result in copying 'datfile.003' into 'data' file in the
+#ex     subdirectory from which 'access' was invoked.
+#ex     A link '.data_Link' pointing to 'datfile.003' is established.
+#ex
+
+#  * Reset field separators (otherwise those defined in the parent process
+#  * will be used and these may cause problems if they include special
+#  * characters used in this script).
+
+IFS=' '
+export IFS
+
+#  * Capture command line arguments in "arg_list"
+
+arg_list=$@
+
+#  * Obtain the file names and any specified option.
+
+for arg in $arg_list
+do
+  case $arg in
+      -*) set $arg                                         ;;
+    ed=*) ed=`expr $arg : 'ed=\([0-9]*\)'`                 ;;
+     *=*) eval "$arg"                                      ;;
+      na) na='na'                                          ;;
+    nocp) nocp='yes'                                       ;;
+       *) tmp1=${fn:+$arg} ; pfn=${pfn:=$tmp1}              ;
+          fn=${fn:=$arg}
+  esac
+done
+
+#  * Set the error level based on the 'na' option. Also set the file
+#  * status parameter (=0 if $fn exists and >0 if $fn doesn't exist).
+
+if [ -n "$na" ] ; then
+  error='Warning'
+  level=0
+else
+  error='  Abort'
+  level=1
+fi
+
+#  * Set variable 'AWK' to the version of "awk" to be used.
+
+AWK=${AWK:='awk'}
+
+# Enable the following line to have default (ie. to favour) "link" setup.
+nocp=${nocp:='yes'}
+if [ "$nocp" = 'on' ] ; then
+ nocp='yes'
+elif [ "$nocp" = 'off' ] ; then
+ nocp='no'
+fi
+pfn=`echo $pfn | tr '[A-Z]' '[a-z]'`
+
+#  * Format edition number
+if [ -n "$ed" ] ; then
+  ed=`echo $ed | $AWK '{printf "%03d",$1}'`
+fi
+
+if [ -e "$fn" ] ; then
+  echo "$error in ACCESS: $fn already exists"
+  exit $level
+fi
+
+#  * Extract the absolute path to the desired file.
+ntrymax=10 # maximum number of attempts to retrieve file name from the database.
+ntry=1
+while true ; do
+  file=$(fdb -t path $pfn $ed)
+  if [ $? -eq 1 ]; then
+    # fdb was successful but file is not in the database
+    if [ -n "$ed" ] ; then
+     filexist=`\ls -ldL $DATAPATH/${pfn}.${ed} 2>>/dev/null | tail -1` 
+    else
+     filexist=`\ls -ldL $DATAPATH/${pfn}.[0-9][0-9][0-9] 2>>/dev/null | tail -1` 
+    fi
+    if [ -n "$filexist" -a -s "$filexist" ] ; then
+     echo "$error in ACCESS: File $pfn does not exist in the database. $file"
+     echo `date +'%Y-%m-%d %H:%M:%S'` $USER "Warning in ACCESS: File $pfn does not exist in the database. $file" >> ${DATAPATH_DB}_warnings.txt
+    fi
+    access_old $arg_list
+    exit # $level
+  elif [ $? -eq 2 ]; then
+    # fdb failed - try again.
+    if [ $ntry -gt $ntrymax ] ; then
+      echo "Abort in ACCESS: Failure in fdb. $file ntry=$ntry"
+      echo `date +'%Y-%m-%d %H:%M:%S'` $USER "Abort in ACCESS: Failure in fdb. $file ntry=$ntry" >> ${DATAPATH_DB}_failures.txt
+      # fdb failed. Attempt using the old version
+      access_old $arg_list
+#      exit 1
+      exit
+    else
+      echo "Warning in ACCESS: Failure in fdb. $file ntry=$ntry"
+      echo `date +'%Y-%m-%d %H:%M:%S'` $USER "Warning in ACCESS: Failure in fdb. $file ntry=$ntry" >> ${DATAPATH_DB}_failures.txt
+      sleep 5
+    fi
+  else
+    break
+  fi
+  ntry=$((ntry+1))
+done
+
+#  * Extract the path and compare against the current filesystem.
+#  * If the file resides on the same filesystem as the current
+#  * subdirectory then create a symbolic link to that file with
+#  * the name '$fn', otherwise, copy the file into the current
+#  * directory possibly from a remote back-end machine.
+
+Lfn=.${fn}_Link
+(\rm -f $Lfn 2>/dev/null || : )
+if [ "$nocp" != 'no' ] ; then
+   # make symlink
+   ln -s $file $fn
+   if [ "$?" -ne 0 ] ; then
+     echo "$error in ACCESS: link $fn can not be established"
+     echo "                  to file $file"
+     exit $level
+   fi
+else
+   if samefs $file $fn ; then
+     # if files reside on the same file system, make a hard link
+     ln $file $fn
+   else
+     # otherwise, make a copy
+     cp -p $file $fn
+   fi
+   if [ "$?" -ne 0 ] ; then
+     echo "$error in ACCESS: file $file has not been copied"
+     echo "                  into $fn"
+     exit $level
+   fi
+
+#  * Setup .${fn}_Link link to keep track where the local file came
+#  * from.
+
+   ln -s $file $Lfn
+   if [ "$?" -ne 0 ] ; then
+     echo "$error in ACCESS: link $Lfn can not be established"
+     echo "                  to file $file"
+     exit $level
+   fi
+fi
+
+exit

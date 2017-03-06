@@ -1,0 +1,750 @@
+ 
+#    Jun 04/04 - F.Majaess (Revised for "cmcarc" mode)
+#    SEP 03/03 - F.Majaess (Revise for "short term" dataclass use)
+#    MAR 06/97 - F.Majaess (Revised to allow normal users to save
+#                           data on the master data directory)
+#    JAN 31/95 - F.Majaess ( Add 'cfs' option)
+#    JAN 24/94 - F.Majaess ( change "RUNPATH" to "CCRNTMP")
+#    FEB 10/93 - F.Majaess (remove PASSE occurences)
+#    FEB 01/93 - F.Majaess (Implement approximate tape space usage reporting)
+#    NOV 09/92 - F.Majaess
+ 
+#id writape - Used to dump files using reel librarian.
+ 
+#   AUTHOR  - F.Majaess
+ 
+#hd PURPOSE - "writape" script is used to dump files contained in "dpath"
+#hd           subdirectory to 3480 cartridge(s) using reel librarian.
+#hd           NOTE: Specifying "000000" for O3480/B3480 parameter
+#hd                 translate into write only into B3480/O3480 
+#hd                 cartridge. 
+#hd                 Files with "norcw" extension are preprocessed
+#hd                 by "putrcw" program before being dumped.
+ 
+#pr  PARAMETERS:
+#pr
+#pr    PRIMARY
+#pr
+#pr      tape   = original tape number (=000000)
+#pr      tapback= backup   tape number (=000000)
+#pr      protect= switch controlling write protection(=no)
+#pr               Cartridge(s) ownership changed to "acrnsrc" if
+#pr               protect=yes.
+#pr      nolist = switch controlling updating tape list(s) (=no)
+#pr      dpath  = full path to the subdirectory containing the files
+#pr                 to be dumped (=$Tmppath/$Tmpdir)
+#pr      listape= original tapelist filename (=OCARLST).
+#pr      listapb= backup   tapelist filename (=BCARLST).
+#pr      lpath  = path to the subdirectory where tapelist files are
+#pr               kept (=$HOME/info).
+#pr      npath  = path to the subdirectory where tapelist update file 
+#pr               is kept (=$HOME/.queue/.data)
+#pr      uns    = user's account code (=$USER)
+#pr
+ 
+#ex  EXAMPLE: 
+#ex  
+#ex writape dpath=$CCRNTMP/subdir tape=.origtap tapback=.bkuptap protect=yes
+
+# set -x
+# set -v
+sdfltifs
+if [ "$abort" = 'abort' ] ; then
+  tapexit 9
+else
+# set -x
+  set +x
+#  echo $@  
+ 
+#  *  check if switches/parameters specified on script call
+ 
+if [ $# -gt 0 ] ; then
+  
+#  * put argument list in "prmtrl" ...
+   
+  prmtrl=$@
+  prmtrl=`echo $prmtrl | tr '[A-Z]' '[a-z]'`
+  
+#  * for each argument specified do...
+    
+  if [ -n "$prmtrl" ] ; then
+  for prmtr in $prmtrl
+  do
+    case $prmtr in
+ 
+#   * check for standard shell switches and set them accordingly
+ 
+     --|-|[-+][aefhkntuvx]) set `echo $prmtr ` ;;
+ 
+#   * case where a parameter is to be assigned a value
+ 
+    *=*   ) eval "$prmtr" ;;
+ 
+#   * anything else case skip...
+ 
+    *  )  tprmtr="$tprmtr $prmtr";;
+ 
+    esac
+  done
+  fi
+  prmtrl=$tprmtr
+  tprmtr=
+ 
+fi
+prmtrl=${prmtrl=''}
+
+
+#   * Ignore unused parameters... 
+ 
+if [ -n "$prmtrl" ] ; then
+  
+  echo "" ; echo "" ; echo "  writape: ignored: $prmtrl " ; echo ""
+
+fi
+ 
+# ensure all used parameters without a value are set to the appropriate
+# default value...
+ 
+Thost=${HOSTID:=`hostname`}
+cfs=${cfs='no'}
+uns=${uns=$USER}
+unlist=${unlist=$USER}
+pwlist=${pwlist='xxxx'}
+tapex=${tapex='.......'}
+protect=${protect='no'}
+if [ "$protect" = "yes" ] ; then
+  puns='acrnsrc'
+else
+  puns="$uns"
+fi
+usr=`echo $uns |  sed 's/^....//'`
+grp=`echo $uns |  sed 's/...$//'`
+Thome="/users/tor/$grp/$usr"
+tape=${tape='000000'}
+tapback=${tapback='000000'}
+## if [ "$makearc" != 'no' ] ; then
+##  nolist='no'
+## else
+##  nolist=${nolist:-'no'}
+## fi
+if [ "$invoker_deck" != 'othr2fe' -a "$invoker_deck" != 'fe2othr' ] ; then 
+ if [ -n "$nolist" ] ; then
+  if [ "$nolist" = 'on' ] ; then nolist='yes' ; fi
+  if [ "$nolist" != 'yes' -a "$nolist" != 'no' ] ; then nolist='no' ; fi
+ else
+  nolist='no'
+ fi
+fi
+dpath=$Tmppath/$Tmpdir
+lpath=${lpath=$Thome/info}
+npath=${npath=$Thome/.queue/.data}
+listape=${listape='CFSDATA'}
+listapb=${listapb='BCARLST'}
+# vmode=${vmode='550'}
+vvmode='550'
+ 
+Tuser=`echo $USER | tr '[A-Z]' '[a-z]'`
+unlist=`echo $unlist | tr '[A-Z]' '[a-z]'`
+pwlist=`echo $pwlist | tr '[A-Z]' '[a-z]'`
+listape=`echo $listape | tr '[a-z]' '[A-Z]'`
+listapb=`echo $listapb | tr '[a-z]' '[A-Z]'`
+
+rformat='f:32256:32256'
+format='ANSI'
+vexpire='L'
+fexpire='X12/31/2035'
+lfexpire='fexpire 2035365'
+if [ "$sd_copy" = 'on' -o "$sd_copy" = 'yes' ] ; then
+ HOSTID=${HOSTID-`hostname | cut -d'.' -f1`} 
+ case $HOSTID in
+  c1*) thost='spica' ;;
+  c2*) thost='hadar' ;;
+  ib3*) thost='pollux' ;;
+  *) thost='invalid' ; 
+     echo "" ; echo "  writape: Invalid local $HOSTID host!"  ;
+     Taperr_msg=" Invalid local $HOSTID host!" ;
+     (exit 1)
+ esac 
+ SD_FLCPY=`which sd_flcpy`
+ if [ ! -s "$SD_FLCPY" ] ; then 
+  echo "" ; echo "  writape: Not finding sd_flcpy script!" 
+  Taperr_msg=" Not finding sd_flcpy script!"
+  (exit 1)
+ fi 
+fi
+init='yes' &&
+
+# * Abort if no legal value is entered for 
+# * "$tape"[/"$tapback"]...
+ 
+# if [ "$tape" = "000000" -o "$tape" = "$tapback" ] ; then
+if [ "$tape" = "000000" -a "$cfs" != 'yes' -a "$mode" != 'convert' ] ; then
+  echo "" && echo "" && echo "  writape: illegal tape numbers $tape/$tapback " && echo ""  &&
+  (exit 1)
+fi &&
+
+# * Abort if "dpath" subdirectory does not exist...
+ 
+if [ ! -d "$dpath" ] ; then
+  echo "" && echo "" && echo "  writape: $dpath does not exist !" && echo "" &&
+  (exit 2)
+fi &&
+
+# * If updating tape list(s)...
+# 
+if [ "$nolist" != "yes" ] ; then
+# 
+# * Abort if "npath" subdirectory does not exist...
+ 
+ if [ ! -d "$npath" ] ; then
+  echo "" && echo "" && echo "  writape: $npath does not exist !" && echo "" &&
+  (exit 3)
+ fi &&
+# 
+# * Create "lpath" subdirectory if it does not exist...
+# 
+ if [ ! -d "$lpath" ] ; then
+  \mkdir -m 755 $lpath 
+ #\mkdir $lpath &&
+ #\chmod 750 $lpath
+ fi 
+fi &&
+# 
+cd $dpath &&
+echo "" && echo "" && echo "  writape: $dpath subdirectory contents..." && echo "" &&
+ls -al $dpath | sed -n -e 's/^/ /p' &&
+
+Tnlst=`echo *.norcw` &&
+ 
+if [ -n "$Tnlst" -a "$Tnlst" != '*.norcw' ] ; then
+  prmtrl='' &&
+  for prmtr in $Tnlst
+  do
+    Tprmtr=`echo $prmtr | sed -e 's/\.norcw\$//' ` &&
+    if [ -f "$Tprmtr" -a ! -s "$Tprmtr" ] ; then
+      echo "" && echo "  writape: conflict filename $prmtr and $Tprmtr " &&
+      echo "" && echo "  writape: putrcw program can not be run " &&
+      (exit 4)
+    fi &&
+    putrcw $dpath/$prmtr $dpath/$Tprmtr  &&
+    eval "\rm $prmtr" && : 
+  done &&
+  ls -al $dpath | sed -n -e 's/^/ /p'
+fi  && 
+(eval "\rm *.norcw.* "  || : ) &&
+
+Tdate=`date '+(%y%j%H%M%S)'` &&
+Tnlst= &&
+Tnlst=`echo *` &&
+if [ \( "$sd_copy" = 'on' -o "$sd_copy" = 'yes' \) -a -n "$sd_copy_list" ] ; then
+ sd_Tnlst=`echo $sd_copy_list` 
+else
+ sd_Tnlst="$Tnlst"
+fi &&
+sdiagdir &&
+if [ "$Tnlst" = '*' ] ; then
+ echo "" && echo "" && echo "  writape: empty subdirectory $dpath " && echo "" &&
+ (exit 5 ) 
+fi &&
+
+#!!!!
+if [ "$cfs" = 'yes' -o "$mode" = 'convert' ] ; then
+# * Dump files into the file server 
+unset Taperr_msg &&
+
+# * If updating tape list(s)...
+ 
+if [ "$nolist" != "yes" ] ; then
+# ((eval "\rm $dpath/.WRITAPE.$listape.tmp.$Tpid.$Tpid  2>/dev/null" ) || : )
+ (eval "\rm $dpath/.WRITAPE.$listape.tmp.$Tpid.$Tpid  " || : ) &&
+ (eval "\rm $dpath/.WRITAPE.$listape.$Tpid.$Tpid " || : )
+fi &&
+ 
+# * Archive files into the archive server ...
+ 
+echo "" && echo "" && echo "  writape: attempt archiving files on the archive server..." && echo "" &&
+cd $dpath &&
+if [ "$mode" = 'convert' ] ; then
+ tapexit 0 &&
+ TTnlst=`echo *` &&
+ if [ -n "$TTnlst" ] ; then
+  for prmtr in $TTnlst
+   do
+    unset Tprmtr &&
+    Tprmtr=`echo $prmtr | sed -e 's/MO...AB/AB/' ` &&
+    if [ "$Tprmtr" = 'AB' ] ; then
+     echo "" && echo "" && echo "  writape: file $prmtr not processed " && echo "" &&
+     \rm $prmtr 
+    else
+     mv $prmtr $prmtr.padded
+    fi
+   done &&
+   echo "" && echo "" && echo "  writape: stripping off padded data " && echo "" &&
+   echo "" && echo "" && echo "  writape: $dpath subdirectory content: " && echo "" &&
+   ls -al $dpath | sed -n -e 's/^/ /p' &&
+   TTnlst=`echo *.padded` &&
+   for prmtr in $TTnlst
+    do
+    Tprmtr=`echo $prmtr | sed -e 's/\.padded\$//' ` &&
+    if [ -f "$Tprmtr" -a ! -s "$Tprmtr" ] ; then
+      echo "" && echo "  writape: conflict filename $prmtr and $Tprmtr " &&
+      echo "" && echo "  writape: unpad program can not be run " &&
+      (exit 4)
+    fi &&
+    unpad $prmtr $Tprmtr  &&
+    chmod $vmode $Tprmtr &&
+    eval "\rm $prmtr" && :
+   done &&
+   echo "" && echo "" && echo "  writape: $dpath subdirectory content: " && echo "" &&
+   ls -al $dpath | sed -n -e 's/^/ /p' &&
+  (eval "\rm *.padded.* "  || : ) &&
+  (eval "\rm *.padded* "  || : ) &&
+  Tnlst=`echo *` &&
+  if [ \( "$sd_copy" = 'on' -o "$sd_copy" = 'yes' \) -a -n "$sd_copy_list" ] ; then
+   sd_Tnlst=`echo $sd_copy_list` 
+  else
+   sd_Tnlst="$Tnlst"
+  fi 
+ fi 
+fi &&
+Taperr_msg="problem in archiving files on the archive server" &&
+if [ "$nobackup" = 'on' ] ; then
+  Tnobackup='nobackup=yes'
+else
+  unset Tnobackup
+fi &&
+if [ "$masterdir" = 'on' ] ; then
+  Toffcl='offcl=yes'
+elif [ "$masterdir" = 'off' ] ; then
+  Toffcl='offcl=no'
+else
+  unset Toffcl
+fi &&
+if [ "$shortermdir" = 'on' ] ; then
+  Tshorterm='shorterm=yes'
+elif [ "$shortermdir" = 'off' ] ; then
+  Tshorterm='shorterm=no'
+else
+  unset Tshorterm
+fi &&
+if [ -n "$makearc" -a "$makearc" != 'no' -a "$makearc" != 'off' ] ; then
+ keeparclistin=".WRITAPE.$USER.arcfile_list.$Tpid.$Tpid" &&
+ if [ -n "$arclabel" ] ; then
+  Tarcoptns="keeparclistin=$keeparclistin makearc=yes arclabel=$arclabel"
+ else
+  Tarcoptns="keeparclistin=$keeparclistin makearc=yes"
+ fi &&
+ if [ "$arc_large_size_permit" = 'on' ] ; then
+  Tarcoptns="$Tarcoptns arc_large_size_permit=on"
+ fi
+else
+ if [ -n "$makearc" ] ; then
+  Tarcoptns="makearc=$makearc"
+ fi
+fi &&
+
+archive $rep $Tnobackup $Toffcl $Tshorterm $Tarcoptns $Tnlst &&
+unset Taperr_msg &&
+echo "" && echo "  writape: files archived on the archive server" &&
+TmStmp=`date '+%a'` &&
+# set -x &&
+if [ "$mode" = 'convert' ] ; then
+ if [ `logname` = 'acrn001' -o `logname` = 'acrn003' -o `logname` = 'acrn004' ] ; then
+  TSdn="$CCRNSRC/.queue/.tapes/CONVRTD_""$TmStmp" &&
+  if [ ! -f $TSdn ] ; then
+    touch $TSdn &&
+    chmod 620 $TSdn &&
+    chown acrnsrc $TSdn
+  fi &&
+  echo "rlvedit pool=acrnsrc/convrtd $tapex" >> $TSdn &&
+  TSdn="$CCRNSRC/.queue/.tapes/CONVRTD_TAPES" &&
+  if [ ! -f $TSdn ] ; then
+    touch $TSdn &&
+    chmod 620 $TSdn &&
+    chown acrnsrc $TSdn
+  fi &&
+  echo "$tapex converted by `logname` $Tdate " >> $TSdn &&
+  TSdn="$CCRNSRC/.queue/.tapes/BKUP_CONVRTD_TAPES" &&
+  if [ ! -f $TSdn ] ; then
+    touch $TSdn &&
+    chmod 620 $TSdn &&
+    chown acrnsrc $TSdn
+  fi &&
+  echo "$tapex converted by `logname` $Tdate " >> $TSdn 
+ else
+  TSdn="$CCRNSRC/.queue/.tapes/OTHR_CONVRTD_TAPES" &&
+  if [ ! -f $TSdn ] ; then
+    touch $TSdn &&
+    chmod 620 $TSdn &&
+    chown acrnsrc $TSdn
+  fi &&
+  echo "$tapex converted by `logname` $Tdate " >> $TSdn
+ fi 
+fi &&
+fseq=0 &&
+prmtrl= &&
+if [ "$nolist" != "yes" ] ; then
+ if [ -s "${keeparclistin}" ] ; then
+  mv ./${keeparclistin} $npath/.WRITAPE.$listape.tmp.$Tpid.$Tpid
+ else
+  DDate=`date -u '+%Y%j'` &&
+  TTime=`date -u '+%H%M%S'` &&
+  ccmcarc_ver='---' &&
+  aarcfile='---' &&
+  touch $npath/.WRITAPE.$listape.tmp.$Tpid.$Tpid &&
+  for prmtr in $Tnlst
+   do
+#  Taperr_msg="problem in archiving $prmtr onto the archive server"  &&
+#  set -x &&
+#  archive $prmtr &&
+#  set +x &&
+#  unset Taperr_msg &&
+#  echo "" && echo "  writape: archived  $prmtr file " && 
+
+    fseq=`expr $fseq + 1` &&
+# cat << woof >> $npath/.WRITAPE.$listape.tmp.$Tpid.$Tpid
+# .cfs--- $uns $Tdate - $tapex - $fseq $prmtr
+# woof
+    # echo ".cfs--- $uns $Tdate - $tapex - $fseq $prmtr" >> $npath/.WRITAPE.$listape.tmp.$Tpid.$Tpid
+    Sz=`ls -ldL $prmtr | $AWK '{ print \$5 ; } '` &&
+    # echo "$prmtr $DDate $TTime $aarcfile $fseq $ccmcarc_ver $Sz" | $AWK '{printf "%-40s%1s%8d%6.6d%1s%-40s%1s%4.3d%1s%4s%1s%12d\n",$1," ",$2,$3," ",$4," ",$5," ",$6," ",$7}' >> $npath/.WRITAPE.$listape.tmp.$Tpid.$Tpid
+    lprmtr=`echo $prmtr | tr '[A-Z]' '[a-z]'`
+    # echo "$lprmtr $DDate $TTime $aarcfile $fseq $ccmcarc_ver $Sz" | $AWK '{printf "%-40s%1s%8d%6.6d%1s%-40s%1s%4.3d%1s%4s%1s%12d\n",$1," ",$2,$3," ",$4," ",$5," ",$6," ",$7}' >> $npath/.WRITAPE.$listape.tmp.$Tpid.$Tpid
+    echo "$lprmtr $DDate $TTime $aarcfile $fseq $ccmcarc_ver $Sz" | $AWK '{printf "%-40s%1s%8d%6.6d%1s%-40s%1s%4.3d%1s%4s%1s%12s\n",$1," ",$2,$3," ",$4," ",$5," ",$6," ",$7}' >> $npath/.WRITAPE.$listape.tmp.$Tpid.$Tpid
+
+   done 
+ fi
+fi &&
+sdiagdir &&
+ 
+if [ "$nolist" != "yes" ] ; then
+ \mv $npath/.WRITAPE.$listape.tmp.$Tpid.$Tpid \
+     $npath/.WRITAPE.$listape.$Tpid.$Tpid  &&
+##  if [ "$unlist" = "$Tuser" ] ; then
+  Taperr_msg=" problem in updating $lpath/$listape " &&
+  maddlst lpath=$lpath opath=$lpath npath=$npath uns=$uns \
+          updtbe=no list=no listfil=$listape oldlist=$listape \
+          newlist=.WRITAPE.$listape.$Tpid  &&
+##   :
+##  else
+##   newlist=$npath/.WRITAPE.$listape.$Tpid.$Tpid &&
+##   listfil=$listape &&
+##   Taperr_msg=" problem in accessing $unlist account " &&
+##   umask 077 &&
+##   (ftp -n -i $Thost << wooftp ) &&
+##    user $unlist $pwlist
+##    cd generic
+##    get Updtplst
+##    quit
+## wooftp
+##   if test ! -s Updtplst ; then
+##     ( exit 7 )
+##   fi &&
+##  Taperr_msg=" problem in updating $listape file under $unlist account " &&
+##  . Updtplst &&
+##  (\rm Updtplst || : ) 
+##  fi &&
+ unset Taperr_msg 
+fi &&
+#!!!!!!!!!!!!!!!!!!!!!
+# STORAGE DISK SECTION
+
+if [ "$sd_copy" = 'on' -o "$sd_copy" = 'yes' ] ; then
+ sd_dirpath=${sd_dirpath:='/fs/cetus/fs2/crb/cccma_storage'} &&
+ sd_server=${sd_server:='cetus'} &&
+ SdLog=${SdLog:-'yes'} &&
+ if [ `echo $sd_dirpath | sed -e 's/^\/cnfs\/.*$/yes/'` = 'yes' ] ; then
+  sd_server='datasvr'
+ # elif [ `echo $sd_dirpath | sed -e 's/^\/fs/cetus\/.*$/yes/'` = 'yes' ] ; then
+ #  sd_server='cetus'
+ fi &&
+ echo "" && echo "  writape: Attempt copying files to - $sd_server:$sd_dirpath - storage disk:" && echo "" &&
+ Taperr_msg=" Problem in copying files to - $sd_server:$sd_dirpath - storage disk" && 
+ tpath="$dpath" &&
+ # Comment the following "sd_rewrite='yes'" enforcing ug+rw to enable honouring "sd_rewrite" setting. 
+ sd_rewrite='yes' &&
+ if [ -n "$sd_rewrite" ] ; then
+  Tsd_rewrite="sd_rewrite=$sd_rewrite"
+ fi &&
+ 
+ # echo "sd_Tnlst=$sd_Tnlst" &&
+ ssh -n $sd_server "$SD_FLCPY $Toffcl sd_dirpath=$sd_dirpath $Tsd_rewrite thost=$thost tpath=$tpath $sd_Tnlst" &&
+ unset Taperr_msg &&
+ if [ "$SdLog" = 'yes' -a -f "$CCRNSRC/arc_dir/log/sd_flcpy_log" ] ; then
+  (echo "WRITAPE:`date -u`,`logname`,$Toffcl sd_dirpath=$sd_dirpath $Tsd_rewrite thost=$thost $sd_Tnlst" >> $CCRNSRC/arc_dir/log/sd_flcpy_log || : )
+ fi
+fi &&
+#!!!!!!!!!!!!!!!!!!!!!
+if [ "$svsave" = 'on' -o "$svsave" = 'yes' ] ; then
+ if [ "$OS" != 'Linux' ] ; then
+  echo "" && echo "  writape: Invalid use of svsave=$svsave on local platform! " &&
+  Taperr_msg=" Invalid use of svsave=$svsave on local platform!" &&
+  (exit 8)
+ fi &&
+ cd $dpath &&
+ if [ "$SITE_ID" = 'Dorval' ] ; then
+   dpalist=${dpalist:='on'} &&
+   export dpalist
+ fi &&
+ if [ -s ".obtnfl_save_into_fe_list" ] ; then
+  echo "" && echo "  writape: Attempting save on the following files into $RUNPATH :" && echo "" &&
+  cat .obtnfl_save_into_fe_list | sed -e 's/^/    /' && echo "" &&
+  Taperr_msg=" problem in saving the files into $RUNPATH" &&
+  for prmtr in $Tnlst
+   do
+    Prsnt=`cat .obtnfl_save_into_fe_list | sed -n -e "s/^${prmtr}\$/yes/p" | tail -1` &&
+    if [ "$Prsnt" = 'yes' ] ; then 
+     Lprmtr=`echo $prmtr | tr '[A-Z]' '[a-z]'` &&
+     Taperr_msg=" problem encountered in saving $Lprmtr into $RUNPATH" &&
+     # echo "" && echo "  writape: saving $Lprmtr into $RUNPATH" &&
+     save $prmtr $Lprmtr &&
+     Taperr_msg=" problem encountered in saving the files into $RUNPATH" 
+    else
+     echo "" && echo "  writape: Note - save skipped for locally obtained $prmtr file via access" && echo ""
+    fi
+   done &&
+  unset Taperr_msg 
+ fi &&
+ sdiagdir 
+fi
+else
+#!!!!
+# * Compute and report approximate tape space usage 
+ 
+ Taperr_msg="Check content program output listing " &&
+ cd $dpath &&
+ rprtspc tape=$tape &&
+ sdiagdir &&
+ unset Taperr_msg 
+ 
+# * Reserve a tape drive...
+ 
+if [ "$newtape" = "yes" ] ; then
+ Taperr_msg="problem in accessing $tape cartridge" &&
+# tprsrv tidle='idle=yes'  &&
+ rsrvtap tidle='idle=yes' Tpid=$Tpid  &&
+  unset Taperr_msg
+fi &&
+
+# * Modify tape attributes and mount original tape on tape drive.
+ 
+echo "" && echo "" && echo "  writape: modifying $tape cartridge attributes..." && echo "" &&
+(rlr vol=$tape vsflist | sed -n -e 's/^/ /p' || : ) &&
+rlr volset=$tape vinfo | sed -n -e 's/^/ /p'  &&
+rlvedit vmode=755 $tape  &&
+rlvtran write=yes $tape &&
+rlvedit type=3480 format=$format rformat=$rformat \
+         vexpire=$vexpire ftrack=yes conv=data vmode=755 $tape  &&
+echo "" && echo "" && echo "  writape: modified $tape cartridge volume information ..." && echo "" &&
+rlr volset=$tape vinfo | sed -n -e 's/^/ /p' &&
+Taperr_msg="problem in accessing $tape cartridge" &&
+echo "" && echo "" && echo "  writape: attempt mounting $tape cartridge on tape drive..." && echo "" &&
+loadtap tmode='write=yes' tape=$tape Tpid=$Tpid &&
+unset Taperr_msg &&
+
+# * If updating tape list(s)...
+ 
+if [ "$nolist" != "yes" ] ; then
+# ((eval "\rm $dpath/.WRITAPE.$listape.tmp.$Tpid.$Tpid  2>/dev/null" ) || : )
+ (eval "\rm $dpath/.WRITAPE.$listape.tmp.$Tpid.$Tpid  " || : ) &&
+ (eval "\rm $dpath/.WRITAPE.$listape.$Tpid.$Tpid " || : )
+fi &&
+ 
+# * Dump files to original tape ...
+ 
+echo "" && echo "" && echo "  writape: writing to $tape cartridge..." && echo "" &&
+fseq=0 &&
+prmtrl= &&
+for prmtr in $Tnlst
+ do
+  Taperr_msg="problem in writing $prmtr to $tape cartridge "  &&
+  Uprmtr=`echo $prmtr | tr '[a-z]' '[A-Z]'` &&
+  Ufid="$Uprmtr"":G+1:V+1" &&
+  set -x &&
+  dd if=$dpath/$prmtr obs=32256 | rlvwrite force=yes fexpire=$fexpire conv=data rformat=$rformat fid=$Ufid on t$Tpid   &&
+  set +x &&
+  unset Taperr_msg &&
+  echo "" && echo "  writape: dumped $prmtr file to $tape  " && 
+
+  if [ "$nolist" != "yes" ] ; then
+   fseq=`expr $fseq + 1` &&
+# cat << woof >> $npath/.WRITAPE.$listape.tmp.$Tpid.$Tpid
+# $tape $uns $Tdate $lfexpire $format $rformat $fseq $prmtr
+# woof
+  echo "$tape $uns $Tdate $lfexpire $format $rformat $fseq $prmtr" >> $npath/.WRITAPE.$listape.tmp.$Tpid.$Tpid
+  fi 
+
+ done &&
+echo "" && echo "" && echo "  writape: scanning $tape cartridge..." && echo "" &&
+rlvdisplay report=scan t$Tpid | sed -n -e 's/^/ /p' &&
+rlvrelease t$Tpid &&
+ 
+# * Ensure all files are on original ...
+ 
+echo "" && echo "" && echo "  writape: Final check on $tape cartridge contents..." && echo "" &&
+for prmtr in $Tnlst
+ do
+  Taperr_msg="Abnormal, $prmtr file not on $tape cartridge "  &&
+  Uprmtr=`echo $prmtr | tr '[a-z]' '[A-Z]'` &&
+  TUprmtr=`rlr vol=$tape vsflist | fgrep $Uprmtr":" | cut -d':' -f1 | sed -n -e 's/^.*\///' -e '1p' ` &&
+  if [ "$Uprmtr" = "$TUprmtr" ] ; then
+    :
+  else
+    tapexit 1
+  fi && 
+  Taperr_msg="" 
+
+ done &&
+# 
+rlvedit vmode=$vvmode user=$puns $tape  &&
+if [ "$nolist" != "yes" ] ; then
+ \mv $npath/.WRITAPE.$listape.tmp.$Tpid.$Tpid \
+     $npath/.WRITAPE.$listape.$Tpid.$Tpid  &&
+ if [ "$unlist" = "$Tuser" ] ; then
+  Taperr_msg=" problem in updating $lpath/$listape " &&
+  maddlst lpath=$lpath opath=$lpath npath=$npath uns=$uns \
+          updtbe=no list=no listfil=$listape oldlist=$listape \
+          newlist=.WRITAPE.$listape.$Tpid  
+ else
+  newlist=$npath/.WRITAPE.$listape.$Tpid.$Tpid &&
+  listfil=$listape &&
+  Taperr_msg=" problem in accessing $unlist account " &&
+  umask 077 &&
+  (ftp -n -i $Thost << wooftp ) &&
+   user $unlist $pwlist
+   cd generic
+   get Updtplst
+   quit
+wooftp
+  if test ! -s Updtplst ; then
+    ( exit 7 )
+  fi &&
+ Taperr_msg=" problem in updating $listape file under $unlist account " &&
+ . Updtplst &&
+ (\rm Updtplst || : ) 
+ fi &&
+ unset Taperr_msg 
+fi &&
+
+# * Dump files to backup tape (if requested) ...
+ 
+if [ "$tapback" != "000000" -a "$mode" = "write" ] ; then
+
+# * Compute and report approximate tape space usage 
+ 
+ Taperr_msg="Check content program output listing " &&
+ cd $dpath &&
+ rprtspc tape=$tapback &&
+ sdiagdir &&
+ unset Taperr_msg &&
+
+# * Modify tape attributes and mount backup tape on tape drive.
+ 
+ echo "" && echo "" && echo "  writape: modifying $tapback cartridge attributes..." && echo "" &&
+ (rlr vol=$tapback vsflist | sed -n -e 's/^/ /p' || : ) &&
+ rlr volset=$tapback vinfo | sed -n -e 's/^/ /p' &&
+ rlvedit vmode=755 $tapback  &&
+ rlvtran write=yes $tapback &&
+ rlvedit type=3480 format=$format rformat=$rformat \
+         vexpire=$vexpire ftrack=yes conv=data vmode=755 $tapback  &&
+ echo "" && echo "" && echo "  writape: modified $tape backup cartridge volume information ..." && echo "" &&
+ rlr volset=$tapback vinfo | sed -n -e 's/^/ /p' &&
+ Taperr_msg="problem in accessing $tapback cartridge" &&
+ echo "" && echo "" && echo "  writape: attempt mounting $tapback cartridge on tape drive..." && echo "" &&
+ loadtap tmode='write=yes' tape=$tapback Tpid=$Tpid &&
+ unset Taperr_msg &&
+
+ if [ "$nolist" != "yes" ] ; then
+  (eval "\rm $dpath/.WRITAPE.$listapb.tmp.$Tpid.$Tpid  " || : ) &&
+  (eval "\rm $dpath/.WRITAPE.$listapb.$Tpid.$Tpid " || : )
+ fi &&
+
+# * Dump files to backup tape ...
+ 
+ echo "" && echo "" && echo "  writape: writing to $tapback backup cartridge..." && echo "" &&
+ fseq=0 &&
+ prmtrl= &&
+ for prmtr in $Tnlst
+  do
+   Taperr_msg="problem in writing $prmtr to $tapback cartridge "  &&
+   Uprmtr=`echo $prmtr | tr '[a-z]' '[A-Z]'` &&
+   Ufid="$Uprmtr"":G+1:V+1" &&
+   set -x &&
+   dd if=$dpath/$prmtr obs=32256 | rlvwrite force=yes fexpire=$fexpire conv=data rformat=$rformat fid=$Ufid on t$Tpid   &&
+   set +x &&
+   echo "" && echo "  writape: dumped $prmtr file to $tapback backup "  &&
+   unset Taperr_msg &&
+
+  if [ "$nolist" != "yes" ] ; then
+   fseq=`expr $fseq + 1`  &&
+# cat << woof >> $npath/.WRITAPE.$listapb.tmp.$Tpid.$Tpid
+# $tapback $uns $Tdate $lfexpire $format $rformat $fseq $prmtr
+# woof
+  echo "$tapback $uns $Tdate $lfexpire $format $rformat $fseq $prmtr" >> $npath/.WRITAPE.$listapb.tmp.$Tpid.$Tpid
+  fi 
+
+  done &&
+echo "" && echo "" && echo "  writape: scanning $tapback backup cartridge..." && echo "" &&
+ rlvdisplay report=scan t$Tpid | sed -n -e 's/^/ /p'  &&
+ rlvrelease t$Tpid &&
+ 
+ # * Ensure all files are on backup ...
+  
+ echo "" && echo "" && echo "  writape: Final check on $tapback cartridge contents..." && echo "" &&
+ for prmtr in $Tnlst
+  do
+   Taperr_msg="Abnormal, $prmtr file not on $tapback cartridge "  &&
+   Uprmtr=`echo $prmtr | tr '[a-z]' '[A-Z]'` &&
+   TUprmtr=`rlr vol=$tapback vsflist | fgrep $Uprmtr":" | cut -d':' -f1 | sed -n -e 's/^.*\///' -e '1p' ` &&
+   if [ "$Uprmtr" = "$TUprmtr" ] ; then
+     :
+   else
+     tapexit 1
+   fi && 
+   Taperr_msg="" 
+ 
+  done &&
+# 
+ rlvedit vmode=$vvmode user=$puns $tapback  &&
+ if [ "$nolist" != "yes" ] ; then
+  \mv $npath/.WRITAPE.$listapb.tmp.$Tpid.$Tpid \
+      $npath/.WRITAPE.$listapb.$Tpid.$Tpid  &&
+  if [ "$unlist" = "$Tuser" ] ; then
+   Taperr_msg=" problem in updating $lpath/$listapb " &&
+   maddlst lpath=$lpath opath=$lpath npath=$npath uns=$uns \
+           updtbe=no list=no listfil=$listapb oldlist=$listapb \
+           newlist=.WRITAPE.$listapb.$Tpid  
+  else
+   Taperr_msg=" problem in accessing $unlist account " &&
+   newlist=$npath/.WRITAPE.$listapb.$Tpid.$Tpid &&
+   listfil=$listapb &&
+   umask 077 &&
+   (ftp -n -i $Thost << wooftp ) &&
+    user $unlist $pwlist
+    cd generic
+    get Updtplst
+    quit
+wooftp
+  if test ! -s Updtplst ; then
+    ( exit 7 )
+  fi &&
+   Taperr_msg=" problem in updating $listapb file under $unlist account " &&
+  . Updtplst &&
+  (\rm Updtplst || : ) 
+  fi &&
+  unset Taperr_msg 
+ fi 
+fi 
+#!!!!
+fi &&
+#!!!!
+
+tapexit 0 &&
+sdiagdir &&
+Taperr_msg=" problem in removing $dpath subdirectory "  && 
+\rm -rf $dpath  &&
+echo "" && echo "" && echo "  writape: $dpath subdirectory removed " && echo "" &&
+unset Taperr_msg && 
+set -x || 
+tapexit 5
+fi

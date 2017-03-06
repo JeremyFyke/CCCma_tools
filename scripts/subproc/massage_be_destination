@@ -1,0 +1,23 @@
+#! /bin/sh
+ 
+#    SEP 08/2000 - F.Majaess
+ 
+#id  massage_be_destination - Used to possibly massage the back_end destination.
+ 
+#    AUTHOR  - F.Majaess
+ 
+#hd  PURPOSE - "massage_be_destination" code is used to possibly massage 
+#hd            the back_end destination (mainly for the SX5 platforms)
+#hd            supplied via "bemchn" variable.
+ 
+#   * Provided "bemchn" is set, the following code possibly alters this
+#   * parameter setting.
+ 
+if [ -n "$bemchn" ] ; then
+  
+  case $bemchn in
+   yonaka|kaze) bemchn='yonaka' ;;
+   *) : ;;
+  esac
+ 
+fi

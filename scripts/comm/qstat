@@ -1,0 +1,71 @@
+#! /bin/sh
+ 
+#    Sep 12/03 - F.Majaess (Added support for load_leveler
+#                           "llq" on azur).
+#    Jan 24/03 - F.Majaess
+ 
+#id  qstat   - Wrapper to target SGE "qstat" or LoadLeveler "llq".
+ 
+#    AUTHOR  - F.Majaess
+ 
+#hd  PURPOSE - "qstat" script is a wrapper for SGE "qstat" or
+#hd            LoadLeveler "llq".
+#hd            (invoke with:
+#hd                         "-help" switch to get the list of
+#hd                         valid SGE "qstat" switches
+#hd                         on one of the front-end platforms 
+#hd                         running SGE,
+#hd                     or
+#hd                         "-H" switch to get the list of
+#hd                         valid LoadLeveler "llq" switches
+#hd                         on one of IBM back-end clusters.
+ 
+#ex  EXAMPLE:
+#ex
+#ex    qstat -u acrnxxx
+#ex
+#ex  The above will result, when invoked from front-end or back-end 
+#ex  cluster in listing all "acrnxxx" account's active jobs under 
+#ex  SGE or LoadLeveler, respectively.
+#ex  
+
+if [ "$SITE_ID" = Dorval ] ; then
+ if [ "$OS" = 'AIX' ] ; then
+  exec llq $*
+ else
+  if [ "$OS" = 'Linux' ] ; then
+   HOSTIDf=`echo $HOSTID | cut -c 1-3`
+   ## if [ "$HOSTIDf" = 'ale' ] ; then
+   ##  eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u5_multi`"
+   ##  SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
+   ## elif [ "$HOSTIDf" = 'ib3' ] ; then
+   if [ "$HOSTIDf" = 'ib3' ] ; then
+   #eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3-cmc0-lucid_multi`"
+   #eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3_multi`"
+   #eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm `"
+   #SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
+    . ssmuse-sh -d /ssm/net/gridengine/pollux.cmc.ec.gc.ca
+   elif [ "$HOSTIDf" = 'ib4' ] ; then
+    . ssmuse-sh -d /ssm/net/gridengine/castor.cmc.ec.gc.ca
+   elif [ "$HOSTIDf" = 'ib8' ] ; then
+    . ssmuse-sh -d /ssm/net/gridengine/mez.cmc.ec.gc.ca
+   elif [ "$HOSTIDf" = 'dat' -o "$HOSTIDf" = 'cnf' ] ; then
+    eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3_multi`"
+    SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
+   ## elif [ "$HOSTIDf" = 'ib-' ] ; then
+   ##  eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1_multi`"
+   ##  SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
+   else
+     echo "Sorry, 'qstat' is not valid on current platform!"
+     exit 1
+   fi
+  else
+   echo "Invalid platform!"
+   exit 1
+  fi
+  exec qstat $*
+ fi
+else
+ echo "QSTAT: Sorry, current site is not supported in this script!"
+ exit 1
+fi

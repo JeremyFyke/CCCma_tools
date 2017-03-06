@@ -1,0 +1,33 @@
+#  eval  `ssmuse sh -d /opt/ssm -p XLF_12.1.0.0_aix53-ppc-64`
+   NEW_COMPILER_PATH="/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/bin" ; export NEW_COMPILER_PATH
+   PATH=`$CCRNSRC/scripts_aix/subproc/clnstrng "/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/bin:${PATH}" ':'` ; export PATH
+   if [ -z "$MANPATH" ] ; then
+    MANPATH="/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/man:/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/share/man" ; export MANPATH
+   else
+    MANPATH=`$CCRNSRC/scripts_aix/subproc/clnstrng "/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/man:/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/share/man:${MANPATH}" ':'` ; export MANPATH
+   fi
+   if [ -z "$LD_LIBRARY_PATH" ] ; then
+    LD_LIBRARY_PATH="/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/usr/lib" ; export LD_LIBRARY_PATH
+   else
+    LD_LIBRARY_PATH=`$CCRNSRC/scripts_aix/subproc/clnstrng "/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/usr/lib:${LD_LIBRARY_PATH}" ':'` ; export LD_LIBRARY_PATH
+   fi
+   if [ -z "$PYTHONPATH" ] ; then
+    PYTHONPATH="/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/usr/lib/python*/site-packages" ; export PYTHONPATH
+   else
+    PYTHONPATH=`$CCRNSRC/scripts_aix/subproc/clnstrng "/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/usr/lib/python*/site-packages:${PYTHONPATH}" ':'` ; export PYTHONPATH
+   fi
+   # if [ -s "/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/etc/profile.d/XLF_12.1.0.0_aix53-ppc-64.sh" ] ; then
+   #  . /opt/ssm/XLF_12.1.0.0_aix53-ppc-64/etc/profile.d/XLF_12.1.0.0_aix53-ppc-64.sh
+   # fi
+   if [ -z "$LIBPATH" ] ; then
+    LIBPATH="/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/usr/lib" ; export LIBPATH
+   else
+    LIBPATH=`$CCRNSRC/scripts_aix/subproc/clnstrng "/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/usr/lib:${LIBPATH}" ':'` ; export LIBPATH
+   fi
+   if [ -z "$NLSPATH" ] ; then
+    NLSPATH="/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/usr/lib/nls/msg/%L/%N:/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/usr/lib/nls/msg/%L/%N.cat" ; export NLSPATH
+   else
+    NLSPATH=`$CCRNSRC/scripts_aix/subproc/clnstrng "/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/usr/lib/nls/msg/%L/%N:/opt/ssm/XLF_12.1.0.0_aix53-ppc-64/usr/lib/nls/msg/%L/%N.cat:${NLSPATH}" ':'` ; export NLSPATH
+   fi
+   
+   MP_PREFIX="/usr/lpp" ; export MP_PREFIX
