@@ -1,7 +1,7 @@
 #! /bin/sh
 # set -x
 # This "runid_clone_setup.sh" script is to be put,
-# revised as nneded, and invoked from the same 
+# revised as needed, and invoked from the same 
 # subdirectory where "runid" base runid resides.
 
 Run_Base_dir=`pwd`
@@ -14,11 +14,15 @@ hst='hadar' ; export hst
 RUNPATH=${RUNPATH:-'/fs/dev/crb/had03/data'} ; export RUNPATH
 RUNPATH_ROOT="$RUNPATH/`whoami`" ; export RUNPATH_ROOT
 
+# Specify repos and versions to checkout. Could be command line options.
 # CCCma_tools "git" version 
+CCCma_TOOLS_REPO=git@gitlab.science.gc.ca:CanESM/CCCma_tools.git
 CCCma_TOOLS_VER=${CCCma_TOOLS_VER:-'master'} ; export CCCma_TOOLS_VER
 # CanAM "git" version
+CanAM_REPO=git@gitlab.science.gc.ca:CanESM/CanAM.git
 CanAM_VER=${CanAM_VER:-'master'} ; export CanAM_VER
 # CanDIAG "git" version
+CanDIAG_REPO=git@gitlab.science.gc.ca:CanESM/CanDIAG.git
 CanDIAG_VER=${CanDIAG_VER:-'master'} ; export CanDIAG_VER
 
 # ============ What follows should be OK as is:
