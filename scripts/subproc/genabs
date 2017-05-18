@@ -259,7 +259,8 @@ else
   dir=${dir:=$RTEXTBLS/lopgm_float1_openmp}
   float='_float1_openmp'
   if [ "$modver" = 'gcm6u' ] ; then
-   modver='gcm15f'
+#  modver='gcm15f'
+   :
   fi
 fi
 
@@ -302,7 +303,8 @@ if [ ! -d "${dir}/." ] ; then
   if [ "$SITE_ID" = 'Dorval' ] ; then
     chgrp $fil_grpname $dir
   fi
-  chmod ug+rx $dir
+ #chmod ug+rx $dir
+  chmod a+rx $dir
 fi
 
 spath=`expr $dir : '\(.*\)/'`
@@ -503,7 +505,7 @@ do
   if [ -n "$pgm" ] ; then
 
     \cp $path/$srcfile ${pgm}.f
-    chmod u+w ${pgm}.f
+    chmod u+w ${pgm}.f ; chmod a+r ${pgm}.f
     if [ -n "$lvcode_dir" ] ; then
      cat $CCRNSRC/$lvcode_dir/lv*.f >> ${pgm}.f
     fi
@@ -519,35 +521,35 @@ do
 
     if [ "$float1" = 'no' -a "$float2" = 'no' -a "$openmp" = 'no' ] ; then
       if [ "$OS" = 'AIX' -a "$p5lib" = 'yes' ] ; then
-        LOCOMM=`echo $LOCOMM | sed -e 's/ \/usr\/lib\/lib/ \/home\/crb_ccrn\/pollux\/acrn\/src\/plib\/p5lib\/lib/g' | sed -e 's/massvp. /massvp4 /g'`
+        LOCOMM=`echo $LOCOMM | sed -e 's/ \/usr\/lib\/lib/ \/home\/crb_ccrn\/pollux\/acrn\/src\/plib\/p5lib\/lib/g' | sed -e 's/massvp[1-9]/massvp4/g'`
       fi
       $F77 $lstswtch -o $pgm ${pgm}.f $pkdoto \
               $LOMODEL_ver $LOPLOT $LODIAG $LOCOMM \
               $AIX_LOCAL $LINKNCAR $LINKEXT
     elif [ "$float1" = 'no' -a "$openmp" = 'no' ] ; then
       if [ "$OS" = 'AIX' -a "$p5lib" = 'yes' ] ; then
-        LOCOMM_float2=`echo $LOCOMM_float2 | sed -e 's/ \/usr\/lib\/lib/ \/home\/crb_ccrn\/pollux\/acrn\/src\/plib\/p5lib\/lib/g' | sed -e 's/massvp. /massvp4 /g'`
+        LOCOMM_float2=`echo $LOCOMM_float2 | sed -e 's/ \/usr\/lib\/lib/ \/home\/crb_ccrn\/pollux\/acrn\/src\/plib\/p5lib\/lib/g' | sed -e 's/massvp[1-9]/massvp4/g'`
       fi
       $F77_float2 $lstswtch -o $pgm ${pgm}.f $pkdoto \
               $LOMODEL_ver $LOPLOT_float2 $LODIAG_float2 $LOCOMM_float2 \
               $LINKNCAR_float2 $LINKEXT_float2
     elif [ "$float1" = 'no' ] ; then
       if [ "$OS" = 'AIX' -a "$p5lib" = 'yes' ] ; then
-        LOCOMM_openmp=`echo $LOCOMM_openmp | sed -e 's/ \/usr\/lib\/lib/ \/home\/crb_ccrn\/pollux\/acrn\/src\/plib\/p5lib\/lib/g' | sed -e 's/massvp. /massvp4 /g'`
+        LOCOMM_openmp=`echo $LOCOMM_openmp | sed -e 's/ \/usr\/lib\/lib/ \/home\/crb_ccrn\/pollux\/acrn\/src\/plib\/p5lib\/lib/g' | sed -e 's/massvp[1-9]/massvp4/g'`
       fi
       $F77_openmp $lstswtch -o $pgm ${pgm}.f $pkdoto \
               $LOMODEL_ver $LOPLOT_openmp $LODIAG_openmp $LOCOMM_openmp \
               $LINKNCAR_openmp $LINKEXT_openmp
     elif [ "$openmp" = 'no' ] ; then
       if [ "$OS" = 'AIX' -a "$p5lib" = 'yes' ] ; then
-        LOCOMM_float1=`echo $LOCOMM_float1 | sed -e 's/ \/usr\/lib\/lib/ \/home\/crb_ccrn\/pollux\/acrn\/src\/plib\/p5lib\/lib/g' | sed -e 's/massvp. /massvp4 /g'`
+        LOCOMM_float1=`echo $LOCOMM_float1 | sed -e 's/ \/usr\/lib\/lib/ \/home\/crb_ccrn\/pollux\/acrn\/src\/plib\/p5lib\/lib/g' | sed -e 's/massvp[1-9]/massvp4/g'`
       fi
       $F77_float1 $lstswtch -o $pgm ${pgm}.f $pkdoto \
               $LOMODEL_ver $LOPLOT_float1 $LODIAG_float1 $LOCOMM_float1 \
               $LINKNCAR_float1 $LINKEXT_float1
     else
       if [ "$OS" = 'AIX' -a "$p5lib" = 'yes' ] ; then
-        LOCOMM_float1_openmp=`echo $LOCOMM_float1_openmp | sed -e 's/ \/usr\/lib\/lib/ \/home\/crb_ccrn\/pollux\/acrn\/src\/plib\/p5lib\/lib/g' | sed -e 's/massvp. /massvp4 /g'`
+        LOCOMM_float1_openmp=`echo $LOCOMM_float1_openmp | sed -e 's/ \/usr\/lib\/lib/ \/home\/crb_ccrn\/pollux\/acrn\/src\/plib\/p5lib\/lib/g' | sed -e 's/massvp[1-9]/massvp4/g'`
       fi
       $F77_float1_openmp $lstswtch -o $pgm ${pgm}.f $pkdoto \
               $LOMODEL_ver $LOPLOT_float1_openmp $LODIAG_float1_openmp $LOCOMM_float1_openmp \
@@ -566,7 +568,7 @@ do
       if [ "$SITE_ID" = 'Dorval' ] ; then
        chgrp $fil_grpname $pgm
       fi
-      chmod 750 $pgm
+      chmod 755 $pgm
       mv $pgm $dir
       trnsfr_file_list="$trnsfr_file_list $pgm"
     else

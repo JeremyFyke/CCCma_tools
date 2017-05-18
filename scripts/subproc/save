@@ -80,10 +80,6 @@
 #pr              group ownership on the saved file.
 #pr              (=$DEFFGRP).
 #pr
-#pr   PRIMARY/SECONDARY
-#pr
-#pr     na     = switch that, if set, ensures the return of exit status 0
-#pr              (i.e. 'no abort') even if save fails (=''/'na')
 
 #ex EXAMPLE:
 #ex
@@ -116,7 +112,6 @@ do
       -*) set $arg                                         ;;
     ed=*) ed=`expr $arg : 'ed=\([0-9]*\)'`                 ;;
     fil_grpname=*) eval "$arg"                             ;;
-      na) na='na'                                          ;;
        *) tmp1=${fn:+$arg} ; pfn=${pfn:=$tmp1}              ;
           fn=${fn:=$arg}
   esac
@@ -125,15 +120,6 @@ done
 #  * Set variable 'AWK' to the version of "awk" to be used.
 
 AWK=${AWK:='awk'}
-
-#  * Set the error level based on the 'na' option.
-if [ -n "$na" ] ; then
-  error='Warning'
-  level=0
-else
-  error='  Abort'
-  level=1
-fi
 
 #  * Ensure filenames have been specified.
 
@@ -145,8 +131,32 @@ fi
 # convert all characters to lower case
 pfn=`echo $pfn | tr '[A-Z]' '[a-z]'`
 
-# check for illergal characters in name
-  [ $pfn = *[@'#'$%'&'*=+]* ] && { echo "save: File ${pfn} contains illegal characters, aborting" ; exit $level ; }
+# check for illegal characters in name
+case "$pfn" in
+  *[!-a-z.0-9_/]*)
+      # pfn includes illegal characters
+      echo "  Abort in SAVE: File ${pfn} contains illegal characters." ; exit 1 ;;
+esac
+
+# Assign variables with the values of HOME and JHOME that have any
+# trailing slash removed, to be used in the following comparison
+jhomenoslash=`echo $JHOME|sed 's/\/$//'`
+homenoslash=`echo $HOME|sed 's/\/$//'`
+# If JHOME is set and not equal to HOME then JHOME is in use
+if [ -n "$JHOME" -a x"$jhomenoslash" != x"$homenoslash" ]; then
+  DATAPATH_DB="$JHOME/jhome_datapath.db"
+fi
+# replace colons with spaces
+DATAPATH_DB=`echo $DATAPATH_DB | sed 's/:/ /g'`
+
+# use the first database in the list
+DATAPATH_DB=`echo $DATAPATH_DB | cut -f1 -d' '`
+export DATAPATH_DB
+
+# create an empty database if it does not exist
+if [ ! -s $DATAPATH_DB ] ; then
+  fdb empty
+fi
 
 #  * Setup for back-end target machine based on $RUNPATH.
 
@@ -184,18 +194,18 @@ fi
 # Ensure RUNPATH exists
 if [ ! -d "${RUNPATH}/." ] ; then
   echo "$error in SAVE: Invalid subdirectory for RUNPATH --> $RUNPATH <-- !"
-  exit $level
+  exit 1
 fi
 
 #  * Verify that file to be saved exists.
 if [ ! -f "$fn" ] ; then
   echo "$error in SAVE: file $fn does not exist"
-  exit $level
+  exit 1
 fi
 
 if [ "$ed" -gt 999 ] ; then
   echo "$error in SAVE: trying to save edition $ed (max: 999)"
-  exit $level
+  exit 1
 fi
 
 #  * Move the file into the user's "run" directory defined by the user's
@@ -216,21 +226,21 @@ if [ -L "$fn" ] ; then
   fi
   if [ "$?" -ne 0 ] ; then
     echo "$error in SAVE: file $fn has not been copied"
-    exit $level
+    exit 1
   fi
 else
   # fn is not a sym link. Move it.
   mv $fn $file
   if [ "$?" -ne 0 ] ; then
     echo "$error in SAVE: file $fn has not been copied"
-    exit $level
+    exit 1
   fi
   # establish link to the moved file
   ln -s $file $fn
   if [ "$?" -ne 0 ] ; then
     echo "$error in SAVE: link $fn can not be established"
     echo "                to $file file"
-    exit $level
+    exit 1
   fi
 fi
 
@@ -238,10 +248,12 @@ if [ -n "$fil_grpname" ] ; then
   chgrp $fil_grpname $file
 fi
 
-#  * The file is saved without write permissions.
+#  * The file is saved without write permissions but groupe readable(executable)
 
-chmod -w $file
-
+chmod a-w,ug+r $file
+if [ -x "$file" ] ; then
+  chmod ug+x $file
+fi
 #  * BACKWARDS COMPATIBLITY
 #  * Establish symbolic link on the CCRD/N official data directory pointing
 #  * to the file just saved. If the run and data directories are identical,
@@ -252,25 +264,26 @@ if [ $RUNPATH != $DATAPATH ] ; then
   if [ "$?" -ne 0 ] ; then 
     echo "$error in SAVE: link on $DATAPATH has not been established for" 
     echo "                file $file"
-    exit $level
+    exit 1
   fi
 fi
 
 # Make the entry into the database
-ntrymax=10 # maximum number of attempts to save file name in the database
+ntrymax=50 # maximum number of attempts to save file name in the database
 ntry=1
 while true ; do
-  fdb save -a $file
-  if [ "$?" -ne 0 ]; then
+  fdb save -a $file && status="$?" || status="$?"
+  if [ $status -ne 0 ]; then
     if [ $ntry -gt $ntrymax ] ; then
-      echo "  Abort in SAVE: Unable to save $file in database $DATAPATH_DB (ntry=$ntry)"
-      echo `date +'%Y-%m-%d %H:%M:%S'` $USER  "Abort in SAVE: Unable to save $file in database $DATAPATH_DB (ntry=$ntry)" >> ${DATAPATH_DB}_failures.txt
+      echo "  Abort in SAVE: Unable to save $file in database $DATAPATH_DB ntry=$ntry status=$status"
+      echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER  "Abort in SAVE: Unable to save $file in database $DATAPATH_DB ntry=$ntry status=$status" >> ${DATAPATH_DB}_failures.txt
       # fdb failed.
+      # exit normally and rely on links in $DATAPATH for future access. This needs to be changed to 'exit 1' when $DATAPATH is retired.
       exit # 1
     else
-      echo "Warning in SAVE: Unable to save $file in database $DATAPATH_DB (ntry=$ntry)"
-      echo `date +'%Y-%m-%d %H:%M:%S'` $USER  "Warning in SAVE: Unable to save $file in database $DATAPATH_DB (ntry=$ntry)" >> ${DATAPATH_DB}_failures.txt
-      sleep 5
+      echo "Warning in SAVE: Unable to save $file in database $DATAPATH_DB ntry=$ntry status=$status"
+      echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER  "Warning in SAVE: Unable to save $file in database $DATAPATH_DB ntry=$ntry status=$status" >> ${DATAPATH_DB}_failures.txt
+      sleep 10
     fi
   else
     break

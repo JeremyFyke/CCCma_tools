@@ -387,30 +387,30 @@ for file in $decks_list
  do
   if [ -d "$update_dir/MODULES/." ] ; then
 #  cp $update_dir/MODULES/$file . 2>/dev/null
-#  find $update_dir/MODULES -name "$file" -exec cp {} . \; -exec chmod u+w $file \; 2> /dev/null
-   find $update_dir/MODULES -name "$file" -exec cp {} . \; 
+#  find -L $update_dir/MODULES -name "$file" -exec cp {} . \; -exec chmod u+w $file \; 2> /dev/null
+   find -L $update_dir/MODULES -name "$file" -exec cp {} . \; 
    chmod u+w $file 2>/dev/null
   fi
-# find $update_dir -name "$file" -exec cp {} . \; -exec chmod u+w $file \; 2> /dev/null
+# find -L $update_dir -name "$file" -exec cp {} . \; -exec chmod u+w $file \; 2> /dev/null
   cp $update_dir/$file . 2>/dev/null 
   chmod u+w $file 2>/dev/null
   if [ -n "$USRXBIN2" -a -d "$USRXBIN2/." ] ; then
-#  find $USRXBIN2 -name "$file" -exec cp {} . \; -exec chmod u+w $file \; 2> /dev/null
+#  find -L $USRXBIN2 -name "$file" -exec cp {} . \; -exec chmod u+w $file \; 2> /dev/null
    cp $USRXBIN2/$file . 2>/dev/null 
    chmod u+w $file 2>/dev/null
   fi
   if [ -n "$USRXBIN1" -a -d "$USRXBIN1/." ] ; then
-#  find $USRXBIN1 -name "$file" -exec cp {} . \; -exec chmod u+w $file \; 2> /dev/null
+#  find -L $USRXBIN1 -name "$file" -exec cp {} . \; -exec chmod u+w $file \; 2> /dev/null
    cp $USRXBIN1/$file . 2>/dev/null 
    chmod u+w $file 2>/dev/null
   fi
   if [ "$USRTSTR" = 'true' -a -n "$TSTRDIR" -a -d "$TSTRDIR/." ] ; then
-#  find $TSTRDIR -name "$file" -exec cp {} . \; -exec chmod u+w $file \; 2> /dev/null
+#  find -L $TSTRDIR -name "$file" -exec cp {} . \; -exec chmod u+w $file \; 2> /dev/null
    cp $TSTRDIR/$file . 2>/dev/null 
    chmod u+w $file 2>/dev/null
   fi
   if [ -n "$extra_lib" -a -d "$extra_lib/." ] ; then
-#  find $extra_lib -name "$file" -exec cp {} . \; -exec chmod u+w $file \; 2> /dev/null
+#  find -L $extra_lib -name "$file" -exec cp {} . \; -exec chmod u+w $file \; 2> /dev/null
    cp $extra_lib/$file . 2>/dev/null 
    chmod u+w $file 2>/dev/null
   fi
@@ -809,15 +809,15 @@ if [ "$noexpd" != 'yes' ] ; then
 
   if [ -d "$update_dir/MODULES/." ] ; then
 #  awklin00='filename = "'$update_dir/MODULES/'" filename'
-   awklin00='"find '$update_dir/MODULES'  -name " filename " -print | tail -1 " | getline filename '
-   cawklin00='close("find '$update_dir/MODULES'  -name " filename " -print | tail -1 ") '
+   awklin00='"find -L '$update_dir/MODULES'  -name " filename " -print | tail -1 " | getline filename '
+   cawklin00='close("find -L '$update_dir/MODULES'  -name " filename " -print | tail -1 ") '
   else
    awklin00='filename = "'$update_dir/'" filename'
    cawklin00='#'
   fi
   awkline='filename = "'$update_dir/'" filename'
-# awkline='"find '$update_dir'  -name " filename " -print | tail -1 " | getline filename '
-# cawkline='close("find '$update_dir'  -name " filename " -print | tail -1 ") '
+# awkline='"find -L '$update_dir'  -name " filename " -print | tail -1 " | getline filename '
+# cawkline='close("find -L '$update_dir'  -name " filename " -print | tail -1 ") '
   if [ -n "$USRXBIN2" -a -d "$USRXBIN2/." ] ; then
    awklin12='filename = "'$USRXBIN2/'" filename'
   else
@@ -835,12 +835,12 @@ if [ "$noexpd" != 'yes' ] ; then
   fi
   if [ "$USRTSTR" = 'true' -a -n "$TSTRDIR" -a -d "$TSTRDIR/." ] ; then
    awklin20='filename = "'$TSTRDIR/'" filename'
-#  awklin20='"find '$TSTRDIR'  -name " filename " -print | tail -1 " | getline filename '
-#  cawklin20='close("find '$TSTRDIR'  -name " filename " -print | tail -1 " )'
+#  awklin20='"find -L '$TSTRDIR'  -name " filename " -print | tail -1 " | getline filename '
+#  cawklin20='close("find -L '$TSTRDIR'  -name " filename " -print | tail -1 " )'
   fi
   awklin2='filename = "'$extra_lib/'" filename'
-# awklin2='"find '$extra_lib'  -name " filename " -print | tail -1 " | getline filename '
-# cawklin2='close("find '$extra_lib'  -name " filename " -print | tail -1 ")'
+# awklin2='"find -L '$extra_lib'  -name " filename " -print | tail -1 " | getline filename '
+# cawklin2='close("find -L '$extra_lib'  -name " filename " -print | tail -1 ")'
 
   cat <<..endcat > awk_script
      {

@@ -580,7 +580,7 @@ if [ "$nonqs" != 'yes' ] ; then
 #!!!!
     # LoadLeveler case translate and submit...
 #????
-     LOGNAME=${LOGNAME:=`logname`}
+     LOGNAME=${LOGNAME:=`whoami`}
      PRFX=`echo $LOGNAME | cut -c1-4`
      if [ -d "/data/ords/${PRFX}/${LOGNAME}/." ] ; then
       LOADL_spool_dir='/data/ords/acrn/acrnsrc/LOADL_spool_dir'
@@ -588,7 +588,7 @@ if [ "$nonqs" != 'yes' ] ; then
       LOADL_spool_dir='/home/crb_ccrn/pollux/acrn/src/LOADL_spool_dir'
      fi
      stamp="${HOSTID}_"`date +%Y%j%H%M%S`
-     USR=${USR:=`logname | sed -e 's/^....//'`}
+     USR=${USR:=`whoami | sed -e 's/^....//'`}
      TMPJOBCMDFILE="${LOADL_spool_dir}/lltmpjbcmd_${USR}_${stamp}_$$"
      CKPTFILE="ckpt_file_${USR}_${stamp}_$$"
      RMFILES="$TMPJOBCMDFILE"
@@ -1249,8 +1249,8 @@ fi
 # ##### @ initialdir = $JOBHOMEDIR
      
 #    echo "# @ notify_user = $USER@ec.gc.ca" >> $TMPJOBCMDFILE
-#    LOGNAME=${LOGNAME:=`logname | sed -e 's/^....//'`}
-     LOGNAME=${LOGNAME:=`logname`}
+#    LOGNAME=${LOGNAME:=`whoami | sed -e 's/^....//'`}
+     LOGNAME=${LOGNAME:=`whoami`}
      echo "# @ notify_user = $LOGNAME@ec.gc.ca" >> $TMPJOBCMDFILE
 #    echo "# @ notification = complete" >> $TMPJOBCMDFILE
      echo "# @ notification = error " >> $TMPJOBCMDFILE
@@ -1631,39 +1631,44 @@ fi
 #!!!!!!
      # submit the job
      if [ "$OS" = 'AIX' ] ; then
-      (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
+      [ -s "./.llsubmit_jid" ] && (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : ) && sleep 1 || :
       llsubmit $TMPJOBCMDFILE > ./.llsubmit_jid && Exit=0 || Exit="$?"
       if [ $Exit -ne 0 ] ; then
        touch $HOME/tmp/qsub_log
-       echo "`date`; `logname`;$HOSTID: Error; Exit=$Exit; 1st failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/tmp/qsub_log
+       echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; 1st failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/tmp/qsub_log
        touch $HOME/problem_log
-       echo "`date`; `logname`;$HOSTID: Error; Exit=$Exit; 1st failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/problem_log
+       echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; 1st failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/problem_log
        sleep 165
        (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
+       sleep 1
        llsubmit $TMPJOBCMDFILE > ./.llsubmit_jid && Exit=0 || Exit="$?"
        if [ $Exit -ne 0 ] ; then
         touch $HOME/tmp/qsub_log
-        echo "`date`; `logname`;$HOSTID: Error; Exit=$Exit; 2nd failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/tmp/qsub_log
+        echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; 2nd failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/tmp/qsub_log
         touch $HOME/problem_log
-        echo "`date`; `logname`;$HOSTID: Error; Exit=$Exit; 2nd failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/problem_log
+        echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; 2nd failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/problem_log
         echo "QSUB - top of submitted file:"
         head -35 $TMPJOBCMDFILE
         exit $Exit
        else
-        cat ./.llsubmit_jid
-        if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
-         JiD_cptred=`tail -1 ./.llsubmit_jid`
-         touch $HOME/tmp/qsub_log
-         echo "`date`; `logname`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> llsubmit $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/qsub_log
+        if [ -s "./.llsubmit_jid" ] ; then
+         cat ./.llsubmit_jid
+         if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
+          JiD_cptred=`tail -1 ./.llsubmit_jid`
+          touch $HOME/tmp/qsub_log
+          echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> llsubmit $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/qsub_log
+         fi
         fi
         (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
        fi
       else
-       cat ./.llsubmit_jid
-       if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
-        JiD_cptred=`tail -1 ./.llsubmit_jid`
-        touch $HOME/tmp/qsub_log
-        echo "`date`; `logname`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> llsubmit $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/qsub_log
+       if [ -s "./.llsubmit_jid" ] ; then
+        cat ./.llsubmit_jid
+        if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
+         JiD_cptred=`tail -1 ./.llsubmit_jid`
+         touch $HOME/tmp/qsub_log
+         echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> llsubmit $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/qsub_log
+        fi
        fi
        (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
       fi
@@ -1674,44 +1679,48 @@ fi
        ssh -n ${qName} 'hostname' >> /dev/null && Exit=0 || Exit="$?"
        if [ $Exit -ne 0 ] ; then
         touch $HOME/tmp/qsub_log
-        echo "`date`; `logname`;$HOSTID: Error; Exit=$Exit; ${qName} not reachable ; will attempt in a short while llsubmit $TMPJOBCMDFILE" >> $HOME/tmp/qsub_log
+        echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; ${qName} not reachable ; will attempt in a short while llsubmit $TMPJOBCMDFILE" >> $HOME/tmp/qsub_log
         touch $HOME/problem_log
         echo "`date`; $HOSTID: Error; Exit=$Exit; ${qName} not reachable ; will attempt in a short while llsubmit $TMPJOBCMDFILE" >> $HOME/problem_log
         sleep 180
        fi
-       (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
+       [ -s "./.llsubmit_jid" ] && (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : ) && sleep 1 || :
        ssh ${qName} "cd $Cwd ; llsubmit $TMPJOBCMDFILE" > ./.llsubmit_jid && Exit=0 || Exit="$?"
        if [ $Exit -ne 0 ] ; then
         touch $HOME/tmp/qsub_log
-        echo "`date`; `logname`;$HOSTID: Error; Exit=$Exit; 1st failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/tmp/qsub_log
+        echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; 1st failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/tmp/qsub_log
         touch $HOME/problem_log
         echo "`date`; $HOSTID: Error; Exit=$Exit; 1st failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/problem_log
         sleep 165
-        (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
+        [ -s "./.llsubmit_jid" ] && (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : ) && sleep 1 || :
         ssh ${qName} "cd $Cwd ; llsubmit $TMPJOBCMDFILE" > ./.llsubmit_jid && Exit=0 || Exit="$?"
         if [ $Exit -ne 0 ] ; then
          touch $HOME/tmp/qsub_log
-         echo "`date`; `logname`;$HOSTID: Error; Exit=$Exit; 2nd failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/tmp/qsub_log
+         echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; 2nd failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/tmp/qsub_log
          touch $HOME/problem_log
          echo "`date`; $HOSTID: Error; Exit=$Exit; 2nd failed attempt llsubmit $TMPJOBCMDFILE " >> $HOME/problem_log
          echo "QSUB - top of submitted file:"
          head -35 $TMPJOBCMDFILE
          exit $Exit
         else
-         cat ./.llsubmit_jid
-         if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
-          JiD_cptred=`tail -1 ./.llsubmit_jid`
-          touch $HOME/tmp/qsub_log
-          echo "`date`; `logname`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> llsubmit $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/qsub_log
+         if [ -s "./.llsubmit_jid" ] ; then
+          cat ./.llsubmit_jid
+          if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
+           JiD_cptred=`tail -1 ./.llsubmit_jid`
+           touch $HOME/tmp/qsub_log
+           echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> llsubmit $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/qsub_log
+          fi
          fi
          (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
         fi
        else
-        cat ./.llsubmit_jid
-        if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
-         JiD_cptred=`tail -1 ./.llsubmit_jid`
-         touch $HOME/tmp/qsub_log
-         echo "`date`; `logname`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> llsubmit $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/qsub_log
+        if [ -s "./.llsubmit_jid" ] ; then
+         cat ./.llsubmit_jid
+         if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
+          JiD_cptred=`tail -1 ./.llsubmit_jid`
+          touch $HOME/tmp/qsub_log
+          echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> llsubmit $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/qsub_log
+         fi
         fi
         (\rm -f ./.llsubmit_jid >> /dev/null 2>> /dev/null || : )
        fi
@@ -1837,7 +1846,7 @@ fi
 #                   ;;
 ### #               alef) mdirctv="$mdirctv  -q dev.s.alef"
 ### #               alef) mdirctv="$mdirctv  -pe dev.e.alef"'.x86-8-2330 8'
-### #                alef) if [ `logname` = 'acrnsrc' ] ; then
+### #                alef) if [ `whoami` = 'acrnsrc' ] ; then
 ###                  alef) if [ "$LOGNAME" = 'acrnsrc' ] ; then
 ###                        #mdirctv="$mdirctv  -q dev.s.alef"
 ###                         mdirctv="$mdirctv "'-q dev.s.alef -l tile_size=4'
@@ -2299,7 +2308,7 @@ fi
      exit -1
     fi
 #
-    LOGNAME=${LOGNAME:=`logname`}
+    LOGNAME=${LOGNAME:=`whoami`}
     PRFX=`echo $LOGNAME | cut -c1-4`
     if [ -d "/data/ords/${PRFX}/${LOGNAME}/." ] ; then
      SGE_spool_dir='/data/ords/acrn/acrnsrc/SGE_spool_dir'
@@ -2307,7 +2316,7 @@ fi
      SGE_spool_dir='/home/crb_ccrn/pollux/acrn/src/SGE_spool_dir'
     fi
     stamp="${HOSTID}_"`date +%Y%j%H%M%S`
-    USR=${USR:=`logname | sed -e 's/^....//'`}
+    USR=${USR:=`whoami | sed -e 's/^....//'`}
     if [ -z "$Script_file" ] ; then
      MScript_file="qsubjbcmd_${USR}_${stamp}_$$"
      cat > $SGE_spool_dir/$MScript_file
@@ -2402,7 +2411,7 @@ unset maiabg
 unset zetabg
 
 stamp="${HOSTID}_"`date +%Y%j%H%M%S`
-USR=${USR:=`logname | sed -e 's/^....//'`}
+USR=${USR:=`whoami | sed -e 's/^....//'`}
 unset RMFILES
 TMPJOBCMDFILE="/tmp/.nhpqsub_${USR}_${stamp}_$$"
 # RMFILES="$TMPJOBCMDFILE"

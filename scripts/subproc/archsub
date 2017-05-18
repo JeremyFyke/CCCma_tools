@@ -1,5 +1,6 @@
 #!/bin/sh
 
+#    Jan 25/2017 - F.Majaess (Removed/added "fdir"/"xdir" parameter support)
 #    Dec 03/2008 - F.Majaess (Revised for sa/saiph, ib/dorval-ib, af/alef)
 #    Jan 05/2007 - F.Majaess (Added "noxlfqinitauto" option support)
 #    Oct 16/2006 - F.Majaess (Revised for ma/maia, ns/naos)
@@ -100,9 +101,8 @@
 #pr               re-definition).
 #pr               Must be supplied with keyword.
 #pr
-#pr      fdir   = directory where the subroutine Fortran '.f' files are
-#pr               to be placed.
-#pr               (='$HOME/source$OSbin/lssub')
+#pr      xdir   = directory where the generated archive library to be placed.
+#pr               (="\$RTEXTBLS")
 #pr
 #pr      openmp = switch to compile the code in "openmp" 32-bits (real/integer)
 #pr               mode if "float1=yes", otherwise 64-bits mode. This switch is 
@@ -150,6 +150,10 @@
 #pr
 #pr        febg = switch to execute job in background mode
 #pr               without going through batch mode (='no'/'yes')
+#pr 
+#pr        wait = switch valid only in combination with "febg=yes"
+#pr               to run the job as part of the current interactive
+#pr               session and wait for it to complete (='no'/'yes')
 
 #ex  EXAMPLE:
 #ex 
@@ -218,6 +222,7 @@ do
         lxwrk1) mdest=${mdest:='lxwrk1'}     ;;
         lxwrk2) mdest=${mdest:='lxwrk2'}     ;;
           febg) febg='yes'                   ;;
+          wait) wait='yes'                   ;;
            all)  all='yes'                   ;;
         f90mod) f90mod='yes'                 ;;
          noext) noext='_noext'               ;;
@@ -241,6 +246,7 @@ done
 # Ensure all '.f' are processed if "all" switch is invoked...
 
 all=${all:='no'}
+wait=${wait:='no'}
 if [ "$all" = 'yes' ] ; then
  #if [ "$f90mod" = 'yes' ] ; then
  # echo "Archsub: Sorry, all=yes is not valid with f90mod=yes !"
@@ -415,12 +421,12 @@ mem=${mem:=250}
 #  * and ensure proper setting of "febg" switch ...
 
 afname=lib$afname
-if [ "$mdest" = "$HOSTID" ] ; then
+# if [ "$mdest" = "$HOSTID" -o \( "$HOSTIDf" = 'c2h' -a "$mdest" = 'hadar' \) ] ; then
   febg=${febg:="$NONQS"}
   febg=${febg:='no'}
-else
-  febg=no
-fi
+# else
+#   febg=no
+# fi
 
 if [ "$float" = '_openmp' ] ; then
  extnsn='_openmp'
@@ -467,7 +473,7 @@ if [ "$all" = 'yes' ] ; then
   mkdir -m 755 $Tmpdir &&
   cd $Tmpdir &&
   (\rm -f Files_Differ || : ) &&
-  find ${Cwd}/. -name '*.f' -exec obtnfil nocp {} \; || exit 10
+  find -L ${Cwd}/. -name '*.f' -exec obtnfil nocp {} \; || exit 10
   if [ -f Files_Differ ] ; then
    echo "Abort in archsub: conflict in the contents of files sharing the same name!"
    cd $Cwd
@@ -504,6 +510,8 @@ if [ "$SITE_ID" != 'Dorval' -a "$OS" = 'Linux' ] ; then
 cat << woof1 > joba
 #!/bin/sh
 echo ; echo "                  Beginning of \${HOSTID} job:" \`date\` ; echo
+xdir="$xdir"
+xdir=\${xdir:-"\$RTEXTBLS"}
 Jstamp="\${HOSTID}_"\`date +%Y%j%H%M%S\`
 mkdir -m 755 /tmp/tmp_archsub_\$\$_\$Jstamp
 cd /tmp/tmp_archsub_\$\$_\$Jstamp
@@ -518,6 +526,8 @@ else
 cat << woof1 > joba
 #!/bin/sh
 echo ; echo "                  Beginning of \${HOSTID} job:" \`date\` ; echo
+xdir="$xdir"
+xdir=\${xdir:-"\$RTEXTBLS"}
 Jstamp="\${HOSTID}_"\`date +%Y%j%H%M%S\`
 mkdir -m 755 \$CCRNTMP/tmp_archsub_\$\$_\$Jstamp
 cd \$CCRNTMP/tmp_archsub_\$\$_\$Jstamp
@@ -627,10 +637,10 @@ set -x
   xlf90 -qversion
  fi
  set -x
- if [ ! -d "\$RTEXTBLS/${afname}_mod_dir/."  ] ; then
-   mkdir -m 1755 \$RTEXTBLS/${afname}_mod_dir
+ if [ ! -d "\$xdir/${afname}_mod_dir/."  ] ; then
+   mkdir -m 1755 \$xdir/${afname}_mod_dir
  else
-   (set -x ; \cp -p \$RTEXTBLS/${afname}_mod_dir\/*.mod . && chmod u+w *.mod && \ls -ld *.mod || : )
+   (set -x ; \cp -p \$xdir/${afname}_mod_dir\/*.mod . 2>>/dev/null  && chmod u+w *.mod && \ls -ld *.mod || : )
  fi
 # \$F77${float} -c *.[fc]
  if [ "$f90mod" = 'yes' ] ; then
@@ -656,11 +666,11 @@ set -x
   file_list=*.[fc]
  fi
  if [ "$f90mod" = 'yes' -a "\$OS" = 'AIX' -a "\$SITE_ID" = 'Dorval' ] ; then
- #XtRa="-I\$RTEXTBLS/${afname}_mod_dir -qmoddir \$RTEXTBLS/${afname}_mod_dir"
- #XtRa="-I\$RTEXTBLS/${afname}_mod_dir "
+ #XtRa="-I\$xdir/${afname}_mod_dir -qmoddir \$xdir/${afname}_mod_dir"
+ #XtRa="-I\$xdir/${afname}_mod_dir "
   XtRa=''
  elif [ "$f90mod" = 'yes' -a "\$OS" = 'Linux' -a \( "\$SITE_ID" = 'Dorval' -o "\$SITE_ID" = 'Downsview' \) ] ; then
- #XtRa=" -Mfixed -module \$RTEXTBLS/${afname}_mod_dir"
+ #XtRa=" -Mfixed -module \$xdir/${afname}_mod_dir"
   XtRa=' -Mfixed '
  else
   XtRa=''
@@ -704,7 +714,7 @@ set -x
    done
   set -x
   chmod a+r [A-Ja-j]*.o
-  ar r \$RTEXTBLS/$afname.a [A-Ja-j]*.o
+  ar r \$xdir/$afname.a [A-Ja-j]*.o
  fi
  unset Dmy
  Dmy=\`echo [K-Zk-z]*.o\`
@@ -732,13 +742,13 @@ set -x
    done
   set -x
   chmod a+r [K-Zk-z]*.o
-  ar r \$RTEXTBLS/$afname.a [K-Zk-z]*.o
+  ar r \$xdir/$afname.a [K-Zk-z]*.o
  fi
-# ar r \$RTEXTBLS/$afname.a *.o
+# ar r \$xdir/$afname.a *.o
  if [ "$SITE_ID" = 'Dorval' ] ; then
-  chgrp $fil_grpname \$RTEXTBLS/$afname.a
+  chgrp $fil_grpname \$xdir/$afname.a
  fi
- chmod a+r \$RTEXTBLS/$afname.a
+ chmod a+r \$xdir/$afname.a
 
 ## MODULE(s)...
 
@@ -748,31 +758,32 @@ set -x
  Dmy=\`echo *.mod\`
  set +x
  Moduls_copied='no'
- if [ "\$Dmy" != '*.mod' -a -d "\$RTEXTBLS/${afname}_mod_dir/." ] ; then
+ if [ "\$Dmy" != '*.mod' -a -d "\$xdir/${afname}_mod_dir/." ] ; then
   (\chmod u+w *.mod && \chmod a+r *.mod || : )
   set +x
  #set -x
   for FILE in \$Dmy
    do
     FILElclf90=\` echo \$FILE | sed -e 's/\.mod/\.f90/' \`
-    if [ -s "\$RTEXTBLS/${afname}_mod_dir/\$FILE" -a ! -s "\$FILElclf90" ] ; then
+    if [ -s "\$xdir/${afname}_mod_dir/\$FILE" -a ! -s "\$FILElclf90" ] ; then
      Md5lcl=\`md5sum ./\$FILE | \$AWK '{ print \$1 ; }'\`
-     Md5lib=\`md5sum \$RTEXTBLS/${afname}_mod_dir/\$FILE | \$AWK '{ print \$1 ; }'\`
+     Md5lib=\`md5sum \$xdir/${afname}_mod_dir/\$FILE | \$AWK '{ print \$1 ; }'\`
      if [ "\$Md5lcl" != "\$Md5lib"  ] ; then
-      (set -x ; \cp -p \$FILE \$RTEXTBLS/${afname}_mod_dir/\$FILE || : )
+      (set -x ; \cp -p \$FILE \$xdir/${afname}_mod_dir/\$FILE || : )
       Moduls_copied='yes'
      fi
     else
-      (set -x ; \cp -p \$FILE \$RTEXTBLS/${afname}_mod_dir/\$FILE || : )
+      (set -x ; \cp -p \$FILE \$xdir/${afname}_mod_dir/\$FILE || : )
       Moduls_copied='yes'
     fi
    done
    #set -x
-    if [ "\$Moduls_copied" = 'yes' ] ; then (set -x ; \ls -alt \$RTEXTBLS/${afname}_mod_dir/. || : ) ; fi
-   #(set -x ; \ls -al \$RTEXTBLS/${afname}_mod_dir/. || : )
-#elif [ -d "\$RTEXTBLS/${afname}_mod_dir/." ] ; then
-# if [ "\$Moduls_copied" = 'yes' ] ; then (set -x ; \ls -alt \$RTEXTBLS/${afname}_mod_dir/. || : ) ; fi
+    if [ "\$Moduls_copied" = 'yes' ] ; then (set -x ; \ls -alt \$xdir/${afname}_mod_dir/. || : ) ; fi
+   #(set -x ; \ls -al \$xdir/${afname}_mod_dir/. || : )
+#elif [ -d "\$xdir/${afname}_mod_dir/." ] ; then
+# if [ "\$Moduls_copied" = 'yes' ] ; then (set -x ; \ls -alt \$xdir/${afname}_mod_dir/. || : ) ; fi
  fi
+ ( rmdir \$xdir/${afname}_mod_dir 2>>/dev/null || : )
 
 ## If requested, update f90split dependencies files under "$updtmk" 
 
@@ -836,25 +847,34 @@ if [ "$febg" = 'no' ] ; then
 else
  
 ## if [ "$HOSTID" = "$mdest" -o "$xf90" = 'yes' ] ; then
- if [ "$HOSTID" = "$mdest" ] ; then
+#if [ "$HOSTID" = "$mdest" ] ; then
+#if [ "$mdest" = "$HOSTID" -o \( "$HOSTIDf" = 'c2h' -a "$mdest" = 'hadar' \) ] ; then
 
   chmod u+x Job
   if [ "$SITE_ID" != 'Dorval' -a "$OS" = 'Linux' ] ; then
    mv Job  /tmp/tmp_archsub_job$$
    echo "rm -f /tmp/tmp_archsub_job$$" >> /tmp/tmp_archsub_job$$
    # echo "OUTPUTQ="$OUTPUTQ
-   nohup /tmp/tmp_archsub_job$$ > $OUTPUTQ/${afname}-ar.$$ 2>$OUTPUTQ/${afname}-ar.$$ &
+   if [ "$wait" = 'yes' ] ; then
+    /tmp/tmp_archsub_job$$ > $OUTPUTQ/${afname}-ar.$$ 2>$OUTPUTQ/${afname}-ar.$$ 
+   else
+    nohup /tmp/tmp_archsub_job$$ > $OUTPUTQ/${afname}-ar.$$ 2>$OUTPUTQ/${afname}-ar.$$ &
+   fi
   else
    mv Job  $CCRNTMP/tmp_archsub_job$$
    echo "rm -f $CCRNTMP/tmp_archsub_job$$" >> $CCRNTMP/tmp_archsub_job$$
-   nohup $CCRNTMP/tmp_archsub_job$$ > $OUTPUTQ/${afname}-ar.$$ 2>$OUTPUTQ/${afname}-ar.$$ &
+   if [ "$wait" = 'yes' ] ; then
+    $CCRNTMP/tmp_archsub_job$$ > $OUTPUTQ/${afname}-ar.$$ 2>$OUTPUTQ/${afname}-ar.$$ 
+   else
+    nohup $CCRNTMP/tmp_archsub_job$$ > $OUTPUTQ/${afname}-ar.$$ 2>$OUTPUTQ/${afname}-ar.$$ &
+   fi
   fi
 
- else
-
-  echo "archsub: you have to run archsub on $mdest for background mode!"
-
- fi
+#else
+#
+# echo "archsub: you have to run archsub on $mdest for background mode!"
+#
+#fi
 
 fi
 

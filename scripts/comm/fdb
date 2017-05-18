@@ -17,6 +17,7 @@
 #     create              ..create a database (at $DATAPATH_DB), and populate it from a recursive 
 #                            scan of $RUNPATH_ROOT, adding sparse entries for all files
 #                            ending in three digit extensions.
+#      empty              ..create an empty database (at $DATAPATH_DB)
 #     detail              ..add user, time, size  information into the database (slow).
 #     update              ..update existing database with a recursive scan of RUNPATH_ROOT.
 #     clean               ..remove stale entries from datababase (rows where files no longer exist).
@@ -131,6 +132,7 @@ A_opts=("${A_args[@]:1}")
 # Verify that action is valid and set action options
 case $action in
      create) ;;
+      empty) ;;
       clean) ;;
      detail) ;;
      update) ;;
@@ -171,7 +173,13 @@ export RUNPATH_ROOT
 # Use the command line or env definition for DATAPATH_DB
 # If it was not supplied then issue a fatal error
 DATAPATH_DB=${DATAPATH_DB:=''}
+# replace colons with spaces
+DATAPATH_DB=`echo $DATAPATH_DB | sed 's/:/ /g'`
+
+# use the first element in the database list
+DATAPATH_DB=`echo $DATAPATH_DB | cut -f1 -d' '`
 export DATAPATH_DB
+
 if [ -z "$DATAPATH_DB" ]; then
   case $action in
     lsrp) # Don't need to know the name of the database
@@ -184,8 +192,8 @@ fi
 
 #========================================================================================================
 # Functions for replicating $DATAPATH with an sqlite database are defined below
-
-export SQL_TIMEOUT=360000
+export SQL_PRAGMA="PRAGMA synchronous = OFF"
+export SQL_TIMEOUT=30000
 
 create_datapath_db() {
     # Creates a new database to hold datapath-like information
@@ -227,6 +235,48 @@ create_datapath_db() {
     # Populate this new database with info about files from RUNPATH_ROOT
     populate_db_from_runpath
     #ls -al $(dirname $NEW_DATABASE)
+
+    echo "Created new database file $NEW_DATABASE"
+
+}
+
+create_empty_datapath_db() {
+    # Creates a new database to hold datapath-like information
+    # and creates the table "datapath" with columns: 
+    # date, user, filename, fullpath, ver
+    #
+    # Usage: create_datapath_db database-pathname.db
+    #
+    # where database-pathname is the full path to the new 
+    # database to be created.
+
+    NEW_DATABASE=$1
+
+    [ -z "$NEW_DATABASE" ] &&
+      { echo "create_datapath_db: Full pathname to new database required as argument" ; exit 1; }
+
+    [ -e $NEW_DATABASE ] && 
+      { echo "create_datapath_db: Database $NEW_DATABASE already exists" ; exit 1; }
+
+    # Create the sqlite database
+    local sqlcmds
+    sqlcmds="CREATE TABLE datapath
+             (date VARCHAR, 
+              insert_date VARCHAR, 
+              user VARCHAR,
+              filename VARCHAR, 
+              fullpath VARCHAR,
+              ver VARCHAR,
+              size VARCHAR,
+              checksum VARCHAR,
+              CONSTRAINT datapath_pk PRIMARY KEY (filename, ver)
+             );"
+    local sqlout
+    sqlout=$(sqlite3 -init <(echo .timeout ${SQL_TIMEOUT}) $DATAPATH_DB <<< $sqlcmds 2>&1) ||
+      { echo "create_datapath_db: Problem creating $DATAPATH_DB"; echo "$sqlout"; exit 1; }
+
+    chmod g+rw $NEW_DATABASE
+    chmod g+rw $(dirname $NEW_DATABASE)
 
     echo "Created new database file $NEW_DATABASE"
 
@@ -514,7 +564,7 @@ save_to_db(){
     # that already exist in the database will result in a non-fatal error
     # When this happens a message is written to stdout (if quiet==0) and the program continues
     local sqlcmds
-    sqlcmds="INSERT INTO datapath (date, insert_date, user, filename, fullpath, ver, size)
+    sqlcmds="${SQL_PRAGMA}; INSERT INTO datapath (date, insert_date, user, filename, fullpath, ver, size)
              values('$MTIME', strftime('%s', 'now'), '$USER_NAME', '$BASE_NAME',
                     '$FILE_FULLPATH', '$FILE_VER', '$FILE_SIZE');"
     local sqlout
@@ -990,6 +1040,7 @@ END
 
 case $action in
      create) create_datapath_db $DATAPATH_DB ;;
+      empty) create_empty_datapath_db $DATAPATH_DB ;;
      update) populate_db_from_runpath "${A_opts[@]}" ;;
      backup) backup_db "${A_opts[@]}" ;;
        rows) rows_in_db "${A_opts[@]}";;

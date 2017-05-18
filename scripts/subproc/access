@@ -102,6 +102,7 @@ do
           fn=${fn:=$arg}
   esac
 done
+echo fn=$fn pfn=$pfn
 
 #  * Set the error level based on the 'na' option. Also set the file
 #  * status parameter (=0 if $fn exists and >0 if $fn doesn't exist).
@@ -137,43 +138,120 @@ if [ -e "$fn" ] ; then
   exit $level
 fi
 
+# Assign variables with the values of HOME and JHOME that have any
+# trailing slash removed, to be used in the following comparison
+jhomenoslash=`echo $JHOME|sed 's/\/$//'`
+homenoslash=`echo $HOME|sed 's/\/$//'`
+# If JHOME is set and not equal to HOME then JHOME is in use
+if [ -n "$JHOME" -a x"$jhomenoslash" != x"$homenoslash" ]; then
+  JHOME_in_use="on"
+  DATAPATH_DB_JHOME=$JHOME/jhome_datapath.db
+  DATAPATH_DBs="$DATAPATH_DB_JHOME $DATAPATH_DB"
+else
+  JHOME_in_use="off"
+  DATAPATH_DBs=$DATAPATH_DB
+fi
+# replace colons with spaces
+DATAPATH_DBs=`echo $DATAPATH_DBs | sed 's/:/ /g'`
+# number of databases
+ndbs=`echo $DATAPATH_DBs | wc -w`
+
+#  * Loop over all databases until file is found
+ndb=0
+for DATAPATH_DB in $DATAPATH_DBs ; do
+export DATAPATH_DB
+ndb=`expr $ndb + 1`
+
+# create an empty database if it does not exist
+if [ ! -s $DATAPATH_DB ] ; then
+  fdb empty
+fi
+
 #  * Extract the absolute path to the desired file.
-ntrymax=10 # maximum number of attempts to retrieve file name from the database.
+ntrymax=50 # maximum number of attempts to retrieve file name from the database.
 ntry=1
 while true ; do
-  file=$(fdb -t path $pfn $ed)
-  if [ $? -eq 1 ]; then
-    # fdb was successful but file is not in the database
-    if [ -n "$ed" ] ; then
-     filexist=`\ls -ldL $DATAPATH/${pfn}.${ed} 2>>/dev/null | tail -1` 
-    else
-     filexist=`\ls -ldL $DATAPATH/${pfn}.[0-9][0-9][0-9] 2>>/dev/null | tail -1` 
+  file=$(fdb -t path $pfn $ed) && status="$?" || status="$?"
+  echo status=$status $file
+  if [ $status -eq 0 ]; then
+    # fdb was successful and file is found in the current database
+    if [ "$JHOME_in_use" = "on" -a "$DATAPATH_DB" != "$DATAPATH_DB_JHOME" ] ; then
+      # If file originates from outside of JHOME, copy it into JHOME
+      # directory and make the entry in the JHOME database.
+      filejh=$RUNPATH/`basename $file`
+      if samefs $file $filejh ; then
+	# if files reside on the same file system, make a hard link
+	ln $file $filejh
+      else
+	# otherwise, make a copy
+	cp -p $file $filejh
+      fi
+      if [ "$?" -ne 0 ] ; then
+	echo "$error in ACCESS: file $file has not been copied"
+	echo "                  into $filejh"
+	exit $level
+      fi
+      file=$filejh
+      # Make the entry into the JHOME database
+      DATAPATH_DB=$DATAPATH_DB_JHOME
+      export DATAPATH_DB
+      ntrymaxjh=50 # maximum number of attempts to save file name in the database
+      ntryjh=1
+      while true ; do
+	fdb save -a $file && status="$?" || status="$?"
+	echo status=$status $file
+	if [ $status -ne 0 ]; then
+	  if [ $ntryjh -gt $ntrymaxjh ] ; then
+	    echo "  Abort in ACCESS: Unable to save $file in database $DATAPATH_DB ntryjh=$ntryjh status=$status ndb=$ndb"
+	    echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER  "Abort in SAVE: Unable to save $file in database $DATAPATH_DB ntryjh=$ntryjh status=$status ndb=$ndb" >> ${DATAPATH_DB}_failures.txt
+	    # fdb failed.
+	    exit # 1
+	  else
+	    echo "Warning in ACCESS: Unable to save $file in database $DATAPATH_DB ntryjh=$ntryjh status=$status ndb=$ndb"
+	    echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER  "Warning in SAVE: Unable to save $file in database $DATAPATH_DB ntryjh=$ntryjh status=$status ndb=$ndb" >> ${DATAPATH_DB}_failures.txt
+	    sleep 10
+	  fi
+	else
+	  break
+	fi
+	ntryjh=$((ntryjh+1))
+      done
     fi
-    if [ -n "$filexist" -a -s "$filexist" ] ; then
-     echo "$error in ACCESS: File $pfn does not exist in the database. $file"
-     echo `date +'%Y-%m-%d %H:%M:%S'` $USER "Warning in ACCESS: File $pfn does not exist in the database. $file" >> ${DATAPATH_DB}_warnings.txt
+    break 2 # break out 2 loop levels up
+  elif [ $status -eq 1 ]; then
+    # fdb was successful but file is not in the current database
+    if [ $ndb -lt $ndbs ] ; then
+      echo "Warning in ACCESS: File $pfn does not exist in the database $DATAPATH_DB. $file status=$status ndb=$ndb"
+      # go to the next database
+      break
+    else
+      # no databases left
+      echo "$error in ACCESS: File $pfn does not exist in the database $DATAPATH_DB. $file status=$status ndb=$ndb"
     fi
     access_old $arg_list
+    # print warning only if file is found in $DATAPATH (but not in the database)
+    if [ -s $fn ] ; then
+      echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER "Warning in ACCESS: File $pfn does not exist in the database $DATAPATH_DB. $file status=$status ndb=$ndb" >> ${DATAPATH_DB}_warnings.txt
+    fi
     exit # $level
-  elif [ $? -eq 2 ]; then
+  else
     # fdb failed - try again.
     if [ $ntry -gt $ntrymax ] ; then
-      echo "Abort in ACCESS: Failure in fdb. $file ntry=$ntry"
-      echo `date +'%Y-%m-%d %H:%M:%S'` $USER "Abort in ACCESS: Failure in fdb. $file ntry=$ntry" >> ${DATAPATH_DB}_failures.txt
+      echo "Abort in ACCESS: Failure in fdb. $file ntry=$ntry status=$status ndb=$ndb"
+      echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER "Abort in ACCESS: Failure in fdb $DATAPATH_DB. $file ntry=$ntry status=$status ndb=$ndb" >> ${DATAPATH_DB}_failures.txt
       # fdb failed. Attempt using the old version
       access_old $arg_list
 #      exit 1
       exit
     else
-      echo "Warning in ACCESS: Failure in fdb. $file ntry=$ntry"
-      echo `date +'%Y-%m-%d %H:%M:%S'` $USER "Warning in ACCESS: Failure in fdb. $file ntry=$ntry" >> ${DATAPATH_DB}_failures.txt
-      sleep 5
+      echo "Warning in ACCESS: Failure in fdb. $file ntry=$ntry status=$status ndb=$ndb"
+      echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER "Warning in ACCESS: Failure in fdb $DATAPATH_DB. $file ntry=$ntry status=$status ndb=$ndb" >> ${DATAPATH_DB}_failures.txt
+      sleep 10
     fi
-  else
-    break
   fi
   ntry=$((ntry+1))
-done
+done # ntry
+done # DBs
 
 #  * Extract the path and compare against the current filesystem.
 #  * If the file resides on the same filesystem as the current

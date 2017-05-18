@@ -60,18 +60,18 @@ fi
 
 fil=`echo $fil | tr '[A-Z]' '[a-z]'`
 
-find $CCRNSRC/source${OSbin}/. -name "$fil*" -print 2>/dev/null
+find -L $CCRNSRC/source${OSbin}/. -name "$fil*" -print 2>/dev/null
 if [ -d "$CCRNSRC/info/samples_dir/." ] ; then
- find $CCRNSRC/info/samples_dir/. -name "$fil*" -print 2>/dev/null
+ find -L $CCRNSRC/info/samples_dir/. -name "$fil*" -print 2>/dev/null
 fi
 if [ -d "$CCRNSRC/source_asis/." ] ; then
- find $CCRNSRC/source_asis/. -name "$fil*" -print 2>/dev/null
+ find -L $CCRNSRC/source_asis/. -name "$fil*" -print 2>/dev/null
 fi
 if [ "$SITE_ID" = 'Victoria' ] ; then 
  if [ -n "$OSbin" -a -d "$CCRNSRC/sv08src/source${OSbin}/." ] ; then
-  find $CCRNSRC/sv08src/source${OSbin}/. -name "$fil*" -print 2>/dev/null
+  find -L $CCRNSRC/sv08src/source${OSbin}/. -name "$fil*" -print 2>/dev/null
  elif [ -d "$CCRNSRC/sv08src/source/." ] ; then
-  find $CCRNSRC/sv08src/source/. -name "$fil*" -print 2>/dev/null
+  find -L $CCRNSRC/sv08src/source/. -name "$fil*" -print 2>/dev/null
  fi
 fi
 

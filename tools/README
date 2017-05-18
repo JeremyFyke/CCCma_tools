@@ -1,0 +1,6 @@
+Needed cloning, setup and executables generation
+are handled in "runid_clone_setup.sh" which needs
+to be setup and executed from the same "runid"
+subdirectory where the "base" and "make" files
+reside.
+===========================

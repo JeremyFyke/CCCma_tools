@@ -55,7 +55,7 @@
 #pr               on destination machine ($BERUNPATH).
 #pr      time   = back-end CPU time in seconds (=600)
 #pr      mfl    = back-end MFL                 (=250MB)
-#pr      vmode  = acess code on "target"       (=640)
+#pr      vmode  = "chmod" access code on "target" (=u+rw)
 #pr      box    = box to dispose printout if desired (=$BOX).
 #pr      un     = usernumber for printout (=$USER). 
  
@@ -267,7 +267,8 @@ fi
  
 eval "time=${time='600'}" 
 eval "mfl=${mfl='250MB'}"
-eval "vmode=${vmode='640'}"
+# eval "vmode=${vmode='640'}"
+eval "vmode=${vmode='u+rw'}"
 eval "dvmode=${dvmode='750'}"
 eval "box=${box=$BOX}"
 eval "nooffsv=${nooffsv='no'}"

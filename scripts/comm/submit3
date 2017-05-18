@@ -1265,10 +1265,12 @@ end_of_awk_script
   #  * If update is required, then process the update directives.
  
   if [ -f updates2 ] ; then
+    EXTRA_LIB=${EXTRA_LIB:-"$HOME/bin${OSbin}"}
 
     cat updates2 >> updates
 #   $LJDIAG_DIR/update updates $LJDIAG_DIR upout usrlib extra_lib=$HOME/bin${OSbin}
-    update updates $LJDIAG_DIR upout usrlib extra_lib=$HOME/bin${OSbin}
+#   update updates $LJDIAG_DIR upout usrlib extra_lib=$HOME/bin${OSbin}
+    update updates $LJDIAG_DIR upout usrlib extra_lib=$EXTRA_LIB
    
     if [ "$?" -ne 0 ] ; then
       echo "" ; echo "Submit3: Error; problem in update of deck $deck"
@@ -1426,6 +1428,10 @@ $setline
 if [ "\$SHELL" = '/bin/bash' -a -z "\$BASH_ENV" -a -f "$HOME/.bashrc_batch" ] ; then
  BASH_ENV="$HOME/.bashrc_batch" ; export BASH_ENV ; . $HOME/.bashrc_batch
 fi
+if [ -n "$RUNPATH_ROOT" -a -n "${runid}" -a -s "$RUNPATH_ROOT/PRODUCTION/${runid}/generic/env_setup_file" ] ; then
+ RUNPATH_ROOT="$RUNPATH_ROOT" ; runid="$runid" ; export RUNPATH_ROOT runid
+ . $RUNPATH_ROOT/PRODUCTION/${runid}/generic/env_setup_file || :
+fi
 morigin=$morigin ; mdest=$mdest
 output_dir=$output_dir
 
@@ -1476,6 +1482,10 @@ cat <<endcat > begin1
 # set -x
 if [ "\$SHELL" = '/bin/bash' -a -z "\$BASH_ENV" -a -f "$HOME/.bashrc_batch" ] ; then
  BASH_ENV="$HOME/.bashrc_batch" ; export BASH_ENV ; . $HOME/.bashrc_batch
+fi
+if [ -n "$RUNPATH_ROOT" -a -n "${runid}" -a -s "$RUNPATH_ROOT/PRODUCTION/${runid}/generic/env_setup_file" ] ; then
+ RUNPATH_ROOT="$RUNPATH_ROOT" ; runid="$runid" ; export RUNPATH_ROOT runid
+ . $RUNPATH_ROOT/PRODUCTION/${runid}/generic/env_setup_file || :
 fi
 Stamp="\${HOSTID}__"\`date +%Y%j%H%M%S\`
 mkdir \$HOME/tmp/tmp_submit3_\$\$_\$Stamp
@@ -1622,6 +1632,10 @@ if [ "$nextjob" = 'on' -a "$continue" != 'yes' -a "$resume" != 'yes' ] ; then
 
 cat <<endcat > begin0
 #! $BSHELL
+if [ -n "$RUNPATH_ROOT" -a -n "${runid}" -a -s "$RUNPATH_ROOT/PRODUCTION/${runid}/generic/env_setup_file" ] ; then
+ RUNPATH_ROOT="$RUNPATH_ROOT" ; runid="$runid" ; export RUNPATH_ROOT runid
+ . $RUNPATH_ROOT/PRODUCTION/${runid}/generic/env_setup_file || :
+fi
 cat <<'end_of_string' > $string_dir/${crawork}_string
 endcat
 

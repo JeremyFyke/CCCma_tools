@@ -169,7 +169,7 @@ fi
 #  * Set target search directory.
 
 if [ -n "$sublib" ] ; then
-  libpath=`find $CCRNSRC/source${OSbin}/${lib}/. -name $sublib -print -depth 2>/dev/null `
+  libpath=`find -L $CCRNSRC/source${OSbin}/${lib}/. -name $sublib -print -depth 2>/dev/null `
   if [ -z "$libpath" -o \( -n "$libpath" -a ! -d "$libpath" \) ] ; then
     echo "Gtupsub: unable to find --> $sublib <-- subdirectory under $CCRNSRC/source${OSbin}/$lib !"
     exit 1
@@ -182,23 +182,23 @@ for file in $file_list
 do
 
   deck=`echo $file 2>/dev/null  | tr [a-z] [A-Z]`
-  find ${libpath}/. -name $file.f -exec cp {} $file.dk 2>/dev/null \;
+  find -L ${libpath}/. -name $file.f -exec cp {} $file.dk 2>/dev/null \;
   if [ -s $file.dk ] ; then
    chmod u+w $file.dk
   else
-   find $CCRNSRC/source${OSbin}/lssub/comm/. -name $file.f -exec cp {} $file.dk \;
+   find -L $CCRNSRC/source${OSbin}/lssub/comm/. -name $file.f -exec cp {} $file.dk \;
    if [ -s $file.dk ] ; then
     chmod u+w $file.dk
    fi
   fi
 # if [ "$USRTSTR" = 'true' -a -n "$TSTRDIR" -a -d "$TSTRDIR" ] ; then
-#  find ${TSTRDIR}/. -name $file.f -exec cp {} $file.dk \;
+#  find -L ${TSTRDIR}/. -name $file.f -exec cp {} $file.dk \;
 #  if [ -s $file.dk ] ; then
 #   chmod u+w $file.dk
 #  fi
 # fi
 # OSbin=${OSbin-`ostarget bin`}
-# find $HOME/bin${OSbin}/. -name $file.f -exec cp {} $file.dk \;
+# find -L $HOME/bin${OSbin}/. -name $file.f -exec cp {} $file.dk \;
   if [ -s $file.dk ] ; then
    chmod u+w $file.dk
    eval "( \ed -s $file.dk << ..ended

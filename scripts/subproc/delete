@@ -128,17 +128,33 @@ if [ -f "$pfn" ] ; then
 
 fi
 
-# Remove from database
-fdb delete $file $ed
+# Assign variables with the values of HOME and JHOME that have any
+# trailing slash removed, to be used in the following comparison
+jhomenoslash=`echo $JHOME|sed 's/\/$//'`
+homenoslash=`echo $HOME|sed 's/\/$//'`
+# If JHOME is set and not equal to HOME then JHOME is in use
+if [ -n "$JHOME" -a x"$jhomenoslash" != x"$homenoslash" ]; then
+  DATAPATH_DB="$JHOME/jhome_datapath.db"
+fi
+# replace colons with spaces
+DATAPATH_DB=`echo $DATAPATH_DB | sed 's/:/ /g'`
 
-if [ $? -eq 1 ]; then
+# use the first element in the database list
+DATAPATH_DB=`echo $DATAPATH_DB | cut -f1 -d' '`
+export DATAPATH_DB
+
+# Remove from database
+fdb delete $file $ed && status="$?" || status="$?"
+
+if [ $status -eq 1 ]; then
     # File not in database. Issue warning.
-    echo "Warning in DELETE: File $pfn does not exist in the database. $file"
-    echo `date +'%Y-%m-%d %H:%M:%S'` $USER "Warning in DELETE: file $pfn does not exist in the database" >> ${DATAPATH_DB}_warnings.txt
+    echo "Warning in DELETE: File $pfn does not exist in the database $DATAPATH_DB. $file"
+    echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER "Warning in DELETE: file $pfn does not exist in the database $DATAPATH_DB. status=$status" >> ${DATAPATH_DB}_warnings.txt
 elif [ $? -eq 2 ]; then
     # fdb failed. Issue error.
-    echo "$error in DELETE: fdb failed to get fullpath for $pfn"
-    echo `date +'%Y-%m-%d %H:%M:%S'` $USER "ERROR in DELETE: Cannot delete $file $ed from the database." >> ${DATAPATH_DB}_failures.txt
+    echo "$error in DELETE: fdb failed to get fullpath for $pfn from $DATAPATH_DB. status=$status"
+    echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER "ERROR in DELETE: Cannot delete $file $ed from the database $DATAPATH_DB. status=$status" >> ${DATAPATH_DB}_failures.txt
+    exit 1
 fi
 
 # Remove local file and links
