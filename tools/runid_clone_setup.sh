@@ -27,6 +27,9 @@ CanDIAG_VER=${CanDIAG_VER:-'master'} ; export CanDIAG_VER
 
 # ============ What follows should be OK as is:
 
+RUNID_ROOT="$RUNPATH_ROOT/PRODUCTION/${runid}" ; export RUNID_ROOT
+CCRNSRC="$RUNID_ROOT" ; export CCRNSRC
+
 # File to use under "$RUNPATH_ROOT/PRODUCTION/${runid}/generic"
 # in setting up "env_setup_file" file under the same subdirectory
 # where the latter will be executed to setup the run environment.
@@ -61,7 +64,6 @@ if [ ! -d "$RUNPATH_ROOT/." ] ; then
  exit 1
 fi
 
-RUNID_ROOT="$RUNPATH_ROOT/PRODUCTION/${runid}" ; export RUNID_ROOT
 [ ! -d "$RUNID_ROOT/." ]  && mkdir -p -m 1755 $RUNID_ROOT || :
 if [ -d "$RUNID_ROOT/." ] ; then
  cd $RUNID_ROOT
@@ -75,7 +77,6 @@ if [ -d "$RUNID_ROOT/." ] ; then
  [ ! -d "$RTEXTBLS/." ] && mkdir -m 1755 $RTEXTBLS 
  SCRIPTS="$RUNID_ROOT/scripts" ; export SCRIPTS
  # [ ! -d "$SCRIPTS/." ] && mkdir -m 1755 $SCRIPTS 
-   CCRNSRC="$RUNID_ROOT" ; export CCRNSRC
 
  ### Skip creating "$CCRNSRC/source" since it's handled further below
  # [ ! -d "$CCRNSRC/source/." ] && mkdir -m 1755 $CCRNSRC/source 

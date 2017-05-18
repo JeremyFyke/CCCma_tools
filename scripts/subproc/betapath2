@@ -1,4 +1,4 @@
-if [ -n "$RUNPATH_ROOT" -a -n "${runid}" -a -s "$RUNPATH_ROOT/PRODUCTION/${runid}/generic/env_setup_file" ] ; then
+if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then
  :
 else
  OSbin=${OSbin-`ostarget bin`}
