@@ -54,10 +54,18 @@
 #pr    PRIMARY
 #pr
 #pr      Note: As applicable, one of 'ha/hadar/pha', 'sp/spica/psp', 'po/pollux', 
-#pr            'ca/castor','mz/mez' for CMC, 
+#pr            'ca/castor','mz/mez' ... for CMC, 
 #pr            or 
 #pr             'lxsrv[2,new]/lxwrk[1,2]/lx01.../lxlp01.../ltop01...', for Victoria
 #pr            is to be specified.
+#pr
+#pr     hr/hare                   = switch to execute job on hare.
+#pr
+#pr     br/brooks                 = switch to execute job on brooks.
+#pr
+#pr     p1/ppp1                   = switch to execute job on ppp1.
+#pr
+#pr     p2/ppp2                   = switch to execute job on ppp2.
 #pr
 #pr     ha/hadar                  = switch to execute job on the IBM (hadar).
 #pr
@@ -135,7 +143,9 @@
 
 # set -xv 
 # set -x
-if [ "$SITE_ID" != 'Victoria' -a "$SITE_ID" != 'Dorval' ] ; then
+if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
+if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
+if [ "$SITE_ID" != 'Victoria' -a "$SITE_ID" != 'Dorval' -a "$SITE_ID" != 'DrvlSC' ] ; then
   exec submit3 $* 
 fi
 resume=''
@@ -151,6 +161,7 @@ do
   case $arg in
        -*) set $arg ; set_opt=$arg                        ;;
       *=*) eval $arg                                      ;;
+   hr|hare|br|brooks|p1|ppp1|p2|ppp2) dest=${dest:=$arg} ;;
    ha|hadar|sp|spica|po|pollux|ca|castor|mz|mez) dest=${dest:=$arg} ;;
       lxsrv|lxsrv2|lxsrvnew|lxwrk1|lxwrk2|lx[0-9][0-9]|ltop[0-9][0-9]) dest=${dest:=$arg} ;;
       lxlp[0-9][0-9]) dest=${dest:=$arg} ;;
@@ -211,7 +222,8 @@ do
   echo "please enter a destination: > \\c"
   read tdest
   case $tdest in
-   ha|hadar|sp|spica|po|pollux|ca|castor|mz/mez)  dest=$tdest ;;
+   ha|hadar|sp|spica|po|pollux|ca|castor|mz|mez)  dest=$tdest ;;
+   hr|hare|br|brooks|p1|ppp1|p2|ppp2) dest=$tdest ;;
     lxsrv|lxsrv2|lxsrvnew|lxwrk1|lxwrk2|lx[0-9][0-9]|ltop[0-9][0-9])    dest=$tdest ;;
     lxlp[0-9][0-9])    dest=$tdest ;;
    #                                    victest)         dest=$tdest ;;
@@ -221,6 +233,10 @@ done
 
 if [ -z "$mdest" ] ; then
   case $dest in
+    hare|hr)       mdest='hare'         ;;
+    brooks|br)       mdest='brooks'         ;;
+    ppp1|p1)       mdest='ppp1'         ;;
+    ppp2|p2)       mdest='ppp2'         ;;
     hadar|ha)       mdest='hadar'         ;;
     spica|sp)       mdest='spica'         ;;
    po|pollux)       mdest='pollux'        ;;
@@ -329,11 +345,17 @@ fi
 # * otherwise, invoke 'rsubmit3' to transfer and submit the
 # * on the remote site.
 
-if [ "$SITE_ID" = 'Victoria' -o "$SITE_ID" = 'Dorval' ] ; then
+if [ "$SITE_ID" = 'Victoria' -o "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ] ; then
   case $mdest in
    ha|hadar|sp|spica|po|pollux|ca|castor|mz|mez)   if [ "$SITE_ID" = 'Dorval' ] 
                                        then
                                         submit3 $set_opt $target $mdest $script $continue $resume $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome
+                                       else
+                                        rsubmit3 $set_opt $target $mdest $script $continue $resume despath=$despath $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome
+                                       fi ;;
+   hr|hare|br|brooks|p1|ppp1|p2|ppp2) if [ "$SITE_ID" = 'DrvlSC' ] 
+                                       then
+                                        echo "submit3 $set_opt $target $mdest $script $continue $resume $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome" | ssh $mdest "bash -l"
                                        else
                                         rsubmit3 $set_opt $target $mdest $script $continue $resume despath=$despath $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome
                                        fi ;;

@@ -45,29 +45,37 @@
 #pr
 #pr    PRIMARY
 #pr
-#pr      Note: As applicable, one of 'ha','pha','sp','psp','po','ca','mz' 
-#pr            for CMC, 
+#pr      Note: As applicable, one of 'ha','pha','sp','psp','po','ca',
+#pr            'mz', ... for CMC, 
 #pr            or
 #pr            'lxsrv[2,new]/lxwrk1/lxwrk2/lx01.../lxlp01.../ltop01...' for Victoria
 #pr            is to be specified.
 #pr
-#pr     ha                = switch to execute job on the IBM (hadar).
-#pr     pha               = switch to execute job on the IBM (hadar) targeting 
-#pr                         "preemptable" class.
-#pr     sp                = switch to execute job on the IBM (spica).
-#pr     psp               = switch to execute job on the IBM (spica) targeting
-#pr                         "preemptable" class.
-#pr     po|pollux         = switch to execute job on the Linux (pollux).
-#pr     ca|castor         = switch to execute job on the Linux (castor).
-#pr     mz|mez            = switch to execute job on the Linux (mez).
+#pr     hr/hare          = switch to execute job on hare.
+#pr
+#pr     br/brooks        = switch to execute job on brooks.
+#pr
+#pr     p1/ppp1          = switch to execute job on ppp1.
+#pr
+#pr     p2/ppp2          = switch to execute job on ppp2.
+#pr
+#pr     ha               = switch to execute job on the IBM (hadar).
+#pr     pha              = switch to execute job on the IBM (hadar) targeting 
+#pr                        "preemptable" class.
+#pr     sp               = switch to execute job on the IBM (spica).
+#pr     psp              = switch to execute job on the IBM (spica) targeting
+#pr                        "preemptable" class.
+#pr     po|pollux        = switch to execute job on the Linux (pollux).
+#pr     ca|castor        = switch to execute job on the Linux (castor).
+#pr     mz|mez           = switch to execute job on the Linux (mez).
 #pr
 #pr     lxsrv/lxsrv2/lxsrvnew/
 #pr     lxwrk1/lxwrk2/
 #pr     lx[0-9][0-9]/
 #pr     lxlp[0-9][0-9]/
-#pr     ltop[0-9][0-9]    = switch to submit/run job on lxsrv/lxsrv2,lxsrvnew,
-#pr                         lxwrk1/lxwrk2/lx[0-9][0-9]/lxlp[0-9][0-9]/ltop[0-9][0-9]
-#pr                         Linux based platform in Victoria.
+#pr     ltop[0-9][0-9]   = switch to submit/run job on lxsrv/lxsrv2,lxsrvnew,
+#pr                        lxwrk1/lxwrk2/lx[0-9][0-9]/lxlp[0-9][0-9]/ltop[0-9][0-9]
+#pr                        Linux based platform in Victoria.
 #pr
 #pr     despath= subdirectory relative to $HOME in which the transfered 
 #pr              job get temporarily stored at remote server 
@@ -118,6 +126,8 @@
 #ex     The above example results in submitting the job to Hadar with
 #ex     deferred start execution by 30 minutes.
  
+if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
+if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
 #  * Obtain the submission file name and any specified option.
 
 for arg in $@
@@ -125,6 +135,7 @@ do
   case $arg in
        -*) set $arg ; set_opt=$arg                          ;;
       *=*) eval $arg                                        ;;
+   hr|hare|br|brooks|p1|ppp1|p2|ppp2) mdest=${mdest:=$arg} ;;
    ha|hadar|sp|spica|po|pollux|ca|castor|mz|mez) mdest=${mdest:=$arg} ;;
         lxsrv|lxsrv2|lxsrvnew|lxwrk1|lxwrk2|lx[0-9][0-9]|ltop[0-9][0-9]) mdest=${mdest:=$arg} ;;
         lxlp[0-9][0-9]) mdest=${mdest:=$arg} ;;
@@ -165,6 +176,7 @@ do
   echo "please enter a destination: > \\c"
   read tdest
   case $tdest in
+   hr|hare|br|brooks|p1|ppp1|p2|ppp2) mdest=$tdest ;;
   #ma|maia|za|zeta|al|algol|ha|hadar|sp|spica|sa|saiph|ib|dorval-ib|pollux)  mdest=$tdest ;;
    ha|hadar|sp|spica|po|pollux|ca|castor|mz|mez)  mdest=$tdest ;;
          lxsrv|lxsrv2|lxsrvnew|lxwrk1|lxwrk2|lx[0-9][0-9]|ltop[0-9][0-9]) mdest=$tdest ;;
@@ -190,7 +202,7 @@ done
   RSH='ssh'
 # fi
 
-if [ "$SITE_ID" = 'Victoria' -o "$SITE_ID" = 'Dorval' ] ; then
+if [ "$SITE_ID" = 'Victoria' -o "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ] ; then
   if [ "$SITE_ID" = 'Victoria' ] ; then
   #if [ "$OS" = 'AIX' ] ; then
     # ftpmid='ftp1.cccma.ec.gc.ca'
@@ -225,6 +237,18 @@ if [ "$SITE_ID" = 'Victoria' -o "$SITE_ID" = 'Dorval' ] ; then
                                                        rmachine=${rmachine:="${CMCFEDEST}.cmc.ec.gc.ca"} ;;
                                         #           *) CMCFEDEST=${CMCFEDEST:='pollux'};
                                         #              rmachine=${rmachine:="${CMCFEDEST}.cmc.ec.gc.ca"} ;;
+                                        esac
+                                       fi ;;
+       hr|hare|br|brooks|p1|ppp1|p2|ppp2) if [ "$SITE_ID" != 'DrvlSC' ] 
+                                       then
+                                        case $mdest in
+                                         p2|ppp2) CMCFEDEST='ppp2';
+                                                        RSH='ssh'
+                                                       rmachine=${rmachine:="${CMCFEDEST}.science.gc.ca"} ;;
+                                                    *) CMCFEDEST='ppp1';
+                                                   #*) CMCFEDEST='hare';
+                                                        RSH='ssh'
+                                                       rmachine=${rmachine:="${CMCFEDEST}.science.gc.ca"} ;;
                                         esac
                                        fi ;;
    lxsrv|lxsrv2|lxsrvnew|lxwrk1|lxwrk2|lx[0-9][0-9]|lxlp[0-9][0-9]|ltop[0-9][0-9]) if [ "$SITE_ID" != 'Victoria' -o \( "$SITE_ID" = 'Victoria' -a "$mdest" != "$HOSTID" \) ]
@@ -319,7 +343,10 @@ if [ "$resume" = "resume" -o "$continue" = "continue" ] ; then
 #  * Job recovering mode, just resume running the job 
 
  if [ -n "$rmachine" ] ; then
-   $RSH $rmachine -n "submit3 $set_opt $target $mdest $script $continue $resume $log $oldiag $topdog $premtn $delaymin $jhome $reset_jhome "
+  #$RSH $rmachine -n "submit3 $set_opt $target $mdest $script $continue $resume $log $oldiag $topdog $premtn $delaymin $jhome $reset_jhome "
+   strng='. ~acrnsrc/generic/cccma_setup_profile ; '"submit3 $set_opt $target $mdest $script $continue $resume $log $oldiag $topdog $premtn $delaymin $jhome $reset_jhome"
+   # $RSH $rmachine -n " echo $strng | /bin/bash -"
+   echo "echo $strng" | $RSH -T $rmachine "/bin/bash -l -"
  else
    submit3 $set_opt $target $mdest $script $continue $resume $log $oldiag $topdog $premtn $delaymin $jhome $reset_jhome 
  fi
@@ -448,7 +475,11 @@ else
 
 #  * Submit the job on the remote machine and cleanup temporary file
 
-  $RSH  $rmachine -n "cd $despath ; submit3 $set_opt $rmthome/$despath/$Tmpfl $Tmdest $script $continue $resume $log $oldiag $topdog $premtn $delaymin $jhome $reset_jhome "  &&
+  # $RSH  $rmachine -n "cd $despath ; submit3 $set_opt $rmthome/$despath/$Tmpfl $Tmdest $script $continue $resume $log $oldiag $topdog $premtn $delaymin $jhome $reset_jhome "  &&
+  #  $RSH $rmachine -n " echo $strng | /bin/bash -"
+   # strng='. ~acrnsrc/generic/cccma_setup_profile ; '"cd $despath ; submit3 $set_opt $rmthome/$despath/$Tmpfl $Tmdest $script $continue $resume $log $oldiag $topdog $premtn $delaymin $jhome $reset_jhome " &&
+   # $RSH $rmachine -n " echo $strng | /bin/bash -" &&
+   echo "echo $strng" | $RSH -T $rmachine "/bin/bash -l -" &&
 #  echo " $target file is believed to be submitted " &&
   $RSH  $rmachine -n "\rm -rf $rmthome/$despath/$Tmpfl "  
 

@@ -103,6 +103,10 @@ do
        *=*) eval $arg                  ;;
        all) all=yes                    ;;
     nowait) nowait=yes                 ;;
+        hr) mdest=${mdest:='hare'}       ;;
+        br) mdest=${mdest:='brooks'}       ;;
+        p1) mdest=${mdest:='ppp1'}       ;;
+        p2) mdest=${mdest:='ppp2'}       ;;
         ha) mdest=${mdest:='hadar'}       ;;
         sp) mdest=${mdest:='spica'}       ;;
         po) mdest=${mdest:='pollux'}   ;;
@@ -136,6 +140,16 @@ do
       mz) mdest='mez'                ;;
        *) echo "illegal destination ! " ;;
   esac
+ elif [ "$SITE_ID" = 'DrvlSC' ] ; then
+  echo "please enter a destination; hr/br/p1/p2: > \\c"
+  read tmdest
+  case $tmdest in
+      hr) mdest='hare'                 ;;
+      br) mdest='brooks'                 ;;
+      p1) mdest='ppp1'                ;;
+      p2) mdest='ppp2'                ;;
+       *) echo "illegal destination ! " ;;
+  esac
  else
   echo "please enter a destination: > \\c"
   read mdest
@@ -157,7 +171,21 @@ LOGNAME=${LOGNAME:=`whoami`}
 
 #  * Construct and submit the job.
 
-if [ "$mdest" = 'hadar' ] ; then
+if [ "$mdest" = 'hare' ] ; then
+  outdest=$OUTPUTQ/lnmake.hr.$$
+  if [ -n "$all" ] ; then
+   unset dirlist
+   dirlist='`ls -Cd /fs/xc1lustre1/crd/hrd02/src_data /fs/xc1lustre1/crd/hrd0[1-3]/data`'
+  #dirlist='`ls -Cd                                   /fs/xc1lustre1/crd/hrd0[1-3]/data`'
+  fi
+elif [ "$mdest" = 'brooks' ] ; then
+  outdest=$OUTPUTQ/lnmake.br.$$
+  if [ -n "$all" ] ; then
+   unset dirlist
+   dirlist='`ls -Cd /fs/xc2lustre1/eccc/crd/brd02/src_data /fs/xc2lustre1/eccc/crd/brd0[1-3]/data`'
+  #dirlist='`ls -Cd                                   /fs/xc1lustre1/crd/brd0[1-3]/data`'
+  fi
+elif [ "$mdest" = 'hadar' ] ; then
   outdest=$OUTPUTQ/lnmake.ha.$$
   if [ -n "$all" ] ; then
    unset dirlist
@@ -214,7 +242,7 @@ if [ "$nonqs" = 'yes' ] ; then
   exit 1
  fi
 else
- line="qsub -q $queue -lT $time -lM ${mem}mb -r lnmake -eo -o $outdest"
+ line="$CCCQSUB -q $queue -lT $time -lM ${mem}mb -r lnmake -eo -o $outdest"
 fi
 #
 cd $HOME/tmp
@@ -231,7 +259,7 @@ fixme () {
   if [ -n "\$line" ] ; then
     Ofile=\`echo "\$Oline" | \$AWK '{ print \$3 ; }'\`
     if [ ! -f "$datapath/\$file" ] ; then
-     if [ \( "\$OS" = 'Linux' -o "\$OS" = 'AIX' \) -a "\$SITE_ID" = 'Dorval' ] ; then
+     if [ \( \( "\$OS" = 'Linux' -o "\$OS" = 'AIX' \) -a "\$SITE_ID" = 'Dorval' \) -o "\$SITE_ID" = 'DrvlSC' ] ; then
       if [ "$nowait" != 'yes' ] ; then sleep 2 ; fi
       if [ ! -f "$datapath/\$file" ] ; then
        if [ "$nowait" != 'yes' ] ; then sleep 2 ; fi
@@ -244,7 +272,11 @@ fixme () {
             (cd $datapath; ln -s \$dir/\$file \$file )
            else
             if [ "\$OS" = 'Linux' ] ; then
-             if [ "$mdest" = 'pollux' ] ; then
+             if [ "\$SITE_ID" = 'DrvlSC' ] ; then
+              set -x
+              ssh \$Ofile@${mdest} "cd $datapath; ln -s \$dir/\$file \$file"
+              set +x
+             elif [ "$mdest" = 'pollux' ] ; then
               set -x
               ssh \$Ofile@pollux "cd $datapath; ln -s \$dir/\$file \$file"
               set +x
@@ -298,7 +330,9 @@ fixme () {
  }
 #
 echo
-echo "            Check done from - \$HOSTID - as of \`date\`"
+echo "            Check done from - HOSTID=\$HOSTID - as of \`date\`"
+echo
+echo "            Check done from - hostname=\`hostname\` - as of \`date\`"
 echo
 echo "         List of links established in directory: $datapath"
 echo
@@ -314,7 +348,8 @@ echo
 #
 cd $datapath
 List_File="\$HOME/tmp/tmp_lnmake_\${HOSTID}_list\$\$"
-ls > \${List_File}
+touch \${List_File}
+ls >> \${List_File}
 fix_link_ownrshp=':'
 
 Scrpt_File="\$HOME/tmp/tmp_lnmake_\${HOSTID}_scrpt\$\$"
@@ -346,8 +381,9 @@ do
 #               sed -n 's/^> *\([^ ]*\)/\1/p'\`
 #   file_list=\`ls | sed -n '/^.*\.[0-9][0-9][0-9]$/p' | diff -b \${List_File} - | \\
 #               sed -n 's/^> *\([^ ]*\)/\1/p'\`
+    touch \${Scrpt_File}
     ls | sed -n '/^.*\.[0-9][0-9][0-9]$/p' | diff -b \${List_File} - | \\
-                sed -n 's/^> *\([^ ]*\)/\1/p' | sed -e 's/^/fixme file=/' > \${Scrpt_File}
+                sed -n 's/^> *\([^ ]*\)/\1/p' | sed -e 's/^/fixme file=/' >> \${Scrpt_File}
     #  
     #  * Loop over all files in file list and create the links.
     #

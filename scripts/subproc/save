@@ -254,19 +254,6 @@ chmod a-w,ug+r $file
 if [ -x "$file" ] ; then
   chmod ug+x $file
 fi
-#  * BACKWARDS COMPATIBLITY
-#  * Establish symbolic link on the CCRD/N official data directory pointing
-#  * to the file just saved. If the run and data directories are identical,
-#  * then the link is not required.
-if [ $RUNPATH != $DATAPATH ] ; then
-  rm -f $DATAPATH/$pfn.$ed
-  ln -s $file $DATAPATH/$pfn.$ed
-  if [ "$?" -ne 0 ] ; then 
-    echo "$error in SAVE: link on $DATAPATH has not been established for" 
-    echo "                file $file"
-    exit 1
-  fi
-fi
 
 # Make the entry into the database
 ntrymax=50 # maximum number of attempts to save file name in the database
@@ -278,8 +265,7 @@ while true ; do
       echo "  Abort in SAVE: Unable to save $file in database $DATAPATH_DB ntry=$ntry status=$status"
       echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER  "Abort in SAVE: Unable to save $file in database $DATAPATH_DB ntry=$ntry status=$status" >> ${DATAPATH_DB}_failures.txt
       # fdb failed.
-      # exit normally and rely on links in $DATAPATH for future access. This needs to be changed to 'exit 1' when $DATAPATH is retired.
-      exit # 1
+      exit  1
     else
       echo "Warning in SAVE: Unable to save $file in database $DATAPATH_DB ntry=$ntry status=$status"
       echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER  "Warning in SAVE: Unable to save $file in database $DATAPATH_DB ntry=$ntry status=$status" >> ${DATAPATH_DB}_failures.txt

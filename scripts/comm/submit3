@@ -113,6 +113,14 @@
 #pr
 #pr   SECONDARY
 #pr
+#pr   hr or hare   = job to target hare.
+#pr
+#pr   br or brooks = job to target brooks.
+#pr
+#pr   p1 or ppp1   = job to target ppp1.
+#pr
+#pr   p2 or ppp2   = job to target ppp2.
+#pr
 #pr   hadar or ha = job to target hadar (IBM).
 #pr
 #pr   pha         = job to target "preemptable" class on Hadar (IBM).
@@ -212,8 +220,14 @@
 unset queue runid output_dir 
 delaymin=''
 
-HOSTID=${HOSTID-`hostname | cut -d'.' -f1`}
+if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then 
+ . $CCRNSRC/generic/env_setup_file || : 
+else
+ if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
+ if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
+fi
 
+HOSTID=${HOSTID-`hostname | cut -d'.' -f1`}
 #  * Set variable to the version of "awk" to be used. The original version
 #  * of 'awk' does not have the capabilities required for this script
 #  * and 'nawk' must be used instead. Fortunately, it seems that on most
@@ -232,6 +246,10 @@ do
           -*) set $arg                       ;;
          *=*) eval $arg                      ;;
          log) log=yes                        ;;
+    hare|hr) mdest='hare'                  ;;
+    brooks|br) mdest='brooks'                  ;;
+    ppp1|p1) mdest='ppp1'                  ;;
+    ppp2|p2) mdest='ppp2'                  ;;
     hadar|ha) mdest='hadar'                  ;;
     pha) mdest='hadar' ; premtn='yes'        ;;
     spica|sp) mdest='spica'                  ;;
@@ -259,12 +277,17 @@ done
 
 #  * Obtain the name of the current directory, then move into a
 #  * temporary directory to execute the script.
+if [ "$SITE_ID" = 'DrvlSC' ] ; then
+  CCCQSUB=${CCCQSUB:-'cccqsub'}
+else
+  CCCQSUB=${CCCQSUB:-'qsub'}
+fi
 
 CCwd=`pwd`
 Stamp="${HOSTID}_"`date +%Y%j%H%M%S`
 reset_jhome=${reset_jhome:='no'}
-if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/." -a "$SITE_ID" = 'Dorval' ] ; then ( mkdir -m 755 ${JHOME}/.queue ${JHOME}/.queue/.crawork ${JHOME}/tmp 2>>/dev/null || : ) ; (chmod go+rx-w ${JHOME}/.queue ${JHOME}/.queue/.crawork ${JHOME}/tmp 2>>/dev/null || : ) ; fi
-if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/tmp/." -a "$SITE_ID" = 'Dorval' ] ; then
+if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/." -a \( "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' \) ] ; then ( mkdir -m 755 ${JHOME}/.queue ${JHOME}/.queue/.crawork ${JHOME}/tmp 2>>/dev/null || : ) ; (chmod go+rx-w ${JHOME}/.queue ${JHOME}/.queue/.crawork ${JHOME}/tmp 2>>/dev/null || : ) ; fi
+if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/tmp/." -a \( "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' \) ] ; then
  HOMETMP="$JHOME/tmp"
 else
  HOMETMP="$HOME/tmp"
@@ -317,7 +340,7 @@ elif [ "$SITE_ID" = Utor1 -o "$SITE_ID" = 'UOFT' ] ; then
 else
 
   host=${HOSTID-`hostname`}
-  if [ "$SITE_ID" = 'Dorval' ] ; then
+  if [ "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ] ; then
     mkdir $HOMETMP/tmp_submit3_$$_$Stamp
     cd $HOMETMP/tmp_submit3_$$_$Stamp
   else
@@ -326,7 +349,7 @@ else
   fi
 
 fi
-if [ "$SITE_ID" = 'Dorval' ] ; then 
+if [ "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ] ; then 
  HOSTHW=${HOSTHW-`uname -m`}
 fi
 
@@ -352,10 +375,14 @@ fi
 #  * Set the defaults.
 
 OSbin=${OSbin-`ostarget bin`}
+OSbin2="$OSbin"
+if [ "$SITE_ID" = 'DrvlSC' ] ; then
+ OSbin2=''
+fi
 # LJDIAG_DIR=${ljdiag:="$CCRNSRC/source${OSbin}/newdiag2"}
 # ln -s $LJDIAG_DIR ljdiag_dir
 
-ln -s $HOME/bin${OSbin} homebin_dir
+ln -s $HOME/bin${OSbin2} homebin_dir
 
 if [ "$USRTSTR" = 'true' -a -n "$TSTRDIR" ] ; then
  if [ -d "$TSTRDIR/." ] ; then
@@ -367,7 +394,7 @@ if [ "$USRTSTR" = 'true' -a -n "$TSTRDIR" ] ; then
  fi
 else
  (\rm -f usrtstr_dir || : )
- ln -s $HOME/bin${OSbin} usrtstr_dir
+ ln -s $HOME/bin${OSbin2} usrtstr_dir
 fi
 (\rm -f usrxbin1_dir || : )
 if [ -n "$USRXBIN1" -a -d "$USRXBIN1/." ] ; then
@@ -417,9 +444,9 @@ path_dir=${path_dir:=$CCwd}
 
 home_dir=$HOME
 
-if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/." -a "$SITE_ID" = 'Dorval' ] ; then ( mkdir -m 755 ${JHOME}/.queue ${JHOME}/.queue/.crawork ${JHOME}/tmp 2>>/dev/null || : ) ; (chmod go+rx-w ${JHOME}/.queue ${JHOME}/.queue/.crawork ${JHOME}/tmp 2>>/dev/null || : ) ; fi
+if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/." -a \( "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' \) ] ; then ( mkdir -m 755 ${JHOME}/.queue ${JHOME}/.queue/.crawork ${JHOME}/tmp 2>>/dev/null || : ) ; (chmod go+rx-w ${JHOME}/.queue ${JHOME}/.queue/.crawork ${JHOME}/tmp 2>>/dev/null || : ) ; fi
 # set -x
-if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/.queue/.crawork/." -a "$SITE_ID" = 'Dorval' ] ; then
+if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/.queue/.crawork/." -a \( "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' \) ] ; then
  string_dir=${JHOME}/.queue/.crawork
 else
  string_dir=$home_dir/.queue/.crawork
@@ -429,30 +456,30 @@ fi
 
 if [ "$continue" = 'yes' ] ; then
   
-  if [ \( "${reset_jhome}" = 'on' -o "${reset_jhome}" = 'yes' \) -a "$SITE_ID" = 'Dorval' ] ; then
-   if [ "$string_dir" != "${HOME}/.queue/.crawork" -a -f "$string_dir/$job" ] ; then
-    (chmod g+r $string_dir/$job || : ) ; cp -p $string_dir/$job ${HOME}/.queue/.crawork/$job
+  if [ \( "${reset_jhome}" = 'on' -o "${reset_jhome}" = 'yes' \) -a \( "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' \) ] ; then
+   if [ "$string_dir" != "${HOME}/.queue/.crawork" -a -s "$string_dir/$job" ] ; then
+    (chmod g+r $string_dir/$job || : ) ; touch ${HOME}/.queue/.crawork/$job ; cp -p $string_dir/$job ${HOME}/.queue/.crawork/$job
     rm $string_dir/$job
     string_dir="${HOME}/.queue/.crawork"
-   elif [ "$string_dir" != "${HOME}/.queue/.crawork" -a ! -f "$string_dir/$job" -a -f "${HOME}/.queue/.crawork/$job" ] ; then
+   elif [ "$string_dir" != "${HOME}/.queue/.crawork" -a ! -s "$string_dir/$job" -a -s "${HOME}/.queue/.crawork/$job" ] ; then
     string_dir="${HOME}/.queue/.crawork" 
    fi
   else
-   if [ "$string_dir" != "${HOME}/.queue/.crawork" -a -f ${HOME}/.queue/.crawork/$job -a ! -f "$string_dir/$job" ] ; then
-    (chmod g+r ${HOME}/.queue/.crawork/$job || : ) ; cp -p ${HOME}/.queue/.crawork/$job $string_dir/$job
+   if [ "$string_dir" != "${HOME}/.queue/.crawork" -a -s ${HOME}/.queue/.crawork/$job -a ! -s "$string_dir/$job" ] ; then
+    (chmod g+r ${HOME}/.queue/.crawork/$job || : ) ; touch $string_dir/$job ; cp -p ${HOME}/.queue/.crawork/$job $string_dir/$job
    #rm ${HOME}/.queue/.crawork/$job
    fi
   fi
 
   #  * Determine whether diagnostic or job string is to be continued.
 
-  if [ ! -f "$string_dir/$job" ] ; then
+  if [ ! -s "$string_dir/$job" ] ; then
    echo "" ; echo "Submit3: it appears file $string_dir/$job is not accessible:"
    (set -x ; \ls -al $string_dir || : )
    sleep 10
    echo "Submit3: Will re-attempt accessing it..."
   fi
-  if [ ! -f "$string_dir/$job" ] ; then
+  if [ ! -s "$string_dir/$job" ] ; then
     echo "" ; echo "Submit3: Error; file $string_dir/$job does not exist"
     tty -s && InTrCtv='true' || InTrCtv='false'
     if [ "$InTrCtv" = 'false' ] ; then
@@ -475,6 +502,7 @@ if [ "$continue" = 'yes' ] ; then
     #  * file to strip out the deck that has just completed.
     #  * Filter out top blank/empty lines (if any)
 
+    touch jobfile
     $AWK 'BEGIN {varflag=0}
           $1 ~ /#deck/ && num == 0 { next }
           $0 ~ /^jobname *=.*memory *=/ || $0 ~ /^ *\. *[^ ]*\.dk/ {
@@ -488,13 +516,13 @@ if [ "$continue" = 'yes' ] ; then
             $0 ~ /^ *$/ && blank == 0 { next }
             $0 !~ /^ *$/ {blank=1}
             blank != 0 { print }
-         '> jobfile
+         '>> jobfile
 
     #  * If there is a next deck, then save the modified control file.
     #  * Otherwise, the string has finished and the control file is
     #  * removed.
 
-    if [ -f next_deck ] ; then
+    if [ -s next_deck ] ; then
       # (\rm -f $string_dir/$job || : )
       # cp jobfile $string_dir/$job
 
@@ -503,12 +531,14 @@ if [ "$continue" = 'yes' ] ; then
       # mv jobfile_copy jobfile
 
         (chmod g+r jobfile || : )
-        cp jobfile $string_dir/.${job}_hold
-        (\rm -f $string_dir/$job || : )
+        [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold || : ; touch $string_dir/.${job}_hold ; sleep 1
+        cp -p jobfile $string_dir/.${job}_hold
+        [ -f $string_dir/$job ] && \rm -f $string_dir/$job || : 
         mv $string_dir/.${job}_hold $string_dir/$job
     else
-      \rm $string_dir/$job
-      mv jobfile $CCwd/end_auto
+      [ -f $string_dir/$job ] && \rm -f $string_dir/$job || : 
+      # mv jobfile $CCwd/end_auto
+      touch $CCwd/end_auto ; cp -p jobfile $CCwd/end_auto ; \rm jobfile
       cd ..
       \rm tmp_submit3_$$_$Stamp/*
       \rm -r tmp_submit3_$$_$Stamp
@@ -542,6 +572,7 @@ if [ "$continue" = 'yes' ] ; then
        else
           SedLineT=" -n -e "'1,$p'
        fi
+       touch job_string
        sed $SedLineH $SedLineT $string_dir/$job | $AWK 'num != 0 { print }
              num == 1 { 
                if ( $0 !~ /^ *$/ ) { flag = "on" }
@@ -552,10 +583,11 @@ if [ "$continue" = 'yes' ] ; then
                $0 ~ /^ *$/ && blank == 0 { next }
                $0 !~ /^ *$/ {blank=1}
                blank != 0 { print }
-            ' > job_string
+            ' >> job_string
 
       else
 
+       touch job_string
        $AWK 'num != 0 { print }
             num == 1 {
               if ( $0 !~ /^ *$/ ) { flag = "on" }
@@ -566,7 +598,7 @@ if [ "$continue" = 'yes' ] ; then
               $0 ~ /^ *$/ && blank == 0 { next }
               $0 !~ /^ *$/ {blank=1}
               blank != 0 { print }
-           ' > job_string
+           ' >> job_string
       fi
 
       # Ensure a valid job exists in "jobfile"
@@ -591,8 +623,9 @@ if [ "$continue" = 'yes' ] ; then
        #mv job_string $string_dir/$job
 
         (chmod g+r job_string || : )
-        mv job_string $string_dir/.${job}_hold
-        (\rm -f $string_dir/$job || : )
+        # mv job_string $string_dir/.${job}_hold
+        [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold || :  ; touch $string_dir/.${job}_hold ; cp -p job_string $string_dir/.${job}_hold ; \rm job_string
+        [ -f $string_dir/$job ] && \rm -f $string_dir/$job || : 
         mv $string_dir/.${job}_hold $string_dir/$job
 
       else
@@ -629,13 +662,13 @@ elif [ "$resume" = 'yes' ] ; then
   #  * Get submission file from the string directory.
   #  * Filter out top blank/empty lines (if any)
 
-  if [ ! -f "$string_dir/$job" ] ; then
+  if [ ! -s "$string_dir/$job" ] ; then
    echo "" ; echo "Submit3: it appears file $string_dir/$job is not accessible:"
    (set -x ; \ls -al $string_dir || : )
    sleep 10
    echo "Submit3: Will re-attempt accessing it..."
   fi
-  if [ ! -f "$string_dir/$job" ] ; then
+  if [ ! -s "$string_dir/$job" ] ; then
     echo "" ; echo "Submit3: Error; file $job does not exist in $string_dir"
     tty -s && InTrCtv='true' || InTrCtv='false'
     if [ "$InTrCtv" = 'false' ] ; then
@@ -651,17 +684,19 @@ elif [ "$resume" = 'yes' ] ; then
   if [ "$type" = 'diag' ] ; then
 #   sed '1,/output_dir/d' $string_dir/$job > jobfile
 #   cp $string_dir/$job jobfile
+    touch jobfile
     $AWK 'BEGIN {blank=0}
               $0 ~ /^ *$/ && blank == 0 { next }
               $0 !~ /^ *$/ {blank=1}
               blank != 0 { print }
-           ' $string_dir/$job > jobfile
+           ' $string_dir/$job >> jobfile
   else
+    touch jobfile
     sed -n '1,/^ *#end_of_job/p' $string_dir/$job | $AWK 'BEGIN {blank=0}
               $0 ~ /^ *$/ && blank == 0 { next }
               $0 !~ /^ *$/ {blank=1}
               blank != 0 { print }
-           ' > jobfile
+           ' >> jobfile
   fi
 
 else
@@ -670,13 +705,13 @@ else
   #  * file exists and obtain a local copy.
   #  * Filter out top blank/empty lines (if any)
 
-  if [ ! -f "$path_dir/$job" ] ; then
+  if [ ! -s "$path_dir/$job" ] ; then
    echo "" ; echo "Submit3: it appears file $path_dir/$job is not accessible:"
    (set -x ; \ls -al $path_dir || : )
    sleep 10
    echo "Submit3: Will re-attempt accessing it..."
   fi
-  if [ ! -f "$path_dir/$job" ] ; then
+  if [ ! -s "$path_dir/$job" ] ; then
     echo "" ; echo "Submit3: Error; file $path_dir/$job does not exist"
     tty -s && InTrCtv='true' || InTrCtv='false'
     if [ "$InTrCtv" = 'false' ] ; then
@@ -690,17 +725,19 @@ else
   fi
 
   # cp $path_dir/$job jobfile
+    touch jobfile
   $AWK 'BEGIN {blank=0}
               $0 ~ /^ *$/ && blank == 0 { next }
               $0 !~ /^ *$/ {blank=1}
               blank != 0 { print }
-           ' $path_dir/$job > jobfile
+           ' $path_dir/$job >> jobfile
 
 fi
 besc='' ; export besc
 #  * Check for variables setting.
 
-    cat >job.info.awk0 <<'end_of_awk_script'
+    touch job.info.awk0
+    cat >>job.info.awk0 <<'end_of_awk_script'
           BEGIN { copy=0 }
           $0 ~ /\.  *comjcl\.cdk/ { exit }
           $0 ~ /^# *comjcl.*---comjcl/ { exit }
@@ -730,7 +767,8 @@ end_of_awk_script
 
   # Filter out potential "sleep" in the extracted lines:
 
-  $AWK -f job.info.awk0 jobfile | sed -e 's/ * sleep *[0-9]*[ ;]*//g' > job.info0
+  touch job.info0
+  $AWK -f job.info.awk0 jobfile | sed -e 's/ * sleep *[0-9]*[ ;]*//g' >> job.info0
 
  Status="$?"
  if [ "$Status" -ne 0 ] ; then
@@ -755,7 +793,8 @@ end_of_awk_script
   exit 5
  fi
 
- cat job.info0 | sed -e 's/#.*$//' -e '/^ *set /d' -e '/^ *\. /d' | sed -e '/^ *$/d' > job.info01
+ touch job.info01
+ cat job.info0 | sed -e 's/#.*$//' -e '/^ *set /d' -e '/^ *\. /d' | sed -e '/^ *$/d' >> job.info01
  mv job.info01 job.info0
  if [ -s job.info0 ] ; then
 
@@ -805,6 +844,7 @@ end_of_awk_script
   #. ./job.info0
   #Toldiag=`((cat job.info0 ; echo 'echo "\\\$oldiag" ' ) | /bin/sh - | tail -1 | sed -e 's/^ *$//' )` ; [ -n "$Toldiag" ] && oldiag="$Toldiag"
    (\rm -f ./job.info0_sh ./job.info0_ext  || : )
+   touch job.info0_ext
    echo '[ -n "$oldiag" ] && echo "oldiag=$oldiag" >> ./job.info0_sh
          [ -n "$JHOME" ] && echo "JHOME=$JHOME" >> ./job.info0_sh
          [ -n "$reset_jhome" ] && echo "reset_jhome=$reset_jhome" >> ./job.info0_sh
@@ -814,7 +854,7 @@ end_of_awk_script
          [ -n "$USRXBIN1" ] && echo "USRXBIN1=$USRXBIN1" >> ./job.info0_sh
          [ -n "$USRXBIN2" ] && echo "USRXBIN2=$USRXBIN2" >> ./job.info0_sh
          [ -n "$USRTSTR" ] && echo "USRTSTR=$USRTSTR" >> ./job.info0_sh
-         [ -n "$TSTRDIR" ] && echo "TSTRDIR=$TSTRDIR" >> ./job.info0_sh' > job.info0_ext
+         [ -n "$TSTRDIR" ] && echo "TSTRDIR=$TSTRDIR" >> ./job.info0_sh' >> job.info0_ext
    # echo 'job.info0_ext:' ; cat job.info0_ext ; echo '---- end of job.info0_ext ---'
    touch ./job.info0_sh
    (cat job.info0 job.info0_ext ) | /bin/sh - 2>>/dev/null
@@ -840,7 +880,7 @@ end_of_awk_script
   fi
  else
   (\rm -f usrtstr_dir || : )
-  ln -s -f $HOME/bin${OSbin} usrtstr_dir
+  ln -s -f $HOME/bin${OSbin2} usrtstr_dir
  fi
  (\rm -f usrxbin1_dir || : )
  if [ -n "$USRXBIN1" -a -d "$USRXBIN1/." ] ; then
@@ -882,7 +922,8 @@ end_of_awk_script
 #  * is missing, the name of the submission file is used, the time
 #  * limit is set to 20 seconds, and the memory limit is set to 10 MB.
 
-    cat >job.info.awk <<'end_of_awk_script'
+    touch job.info.awk
+    cat >>job.info.awk <<'end_of_awk_script'
           BEGIN { copy=0 }
           $0 ~ /\.  *comjcl\.cdk/ { exit }
           $0 ~ /^# *comjcl.*---comjcl/ { exit }
@@ -981,7 +1022,8 @@ end_of_awk_script
 
 #            if ( $0 !~ /besc=on/ && $0 !~ /besc='on'/ ) print "unset besc" 
 
-  $AWK -f job.info.awk jobfile > job.info
+  touch job.info
+  $AWK -f job.info.awk jobfile >> job.info
 
   Status="$?"
   if [ "$Status" -ne 0 ] ; then
@@ -1013,7 +1055,8 @@ end_of_awk_script
     \rm -r tmp_submit3_$$_$Stamp
     exit 7
   fi
-  cat job.info | sed -e 's/#.*$//' | sed -e '/^ *$/d' > job.info02
+  touch job.info02
+  cat job.info | sed -e 's/#.*$//' | sed -e '/^ *$/d' >> job.info02
   mv job.info02 job.info
   auto=off
   nextjob=off
@@ -1071,6 +1114,7 @@ end_of_awk_script
   #echo "---- mdest=$mdest" ; export mdest
   #Tjobname=`((cat job.info ; echo 'echo "\\\$jobname" ' ) | /bin/sh - 2>>/dev/null | tail -1 | sed -e 's/^ *$//' )` ; [ -n "$Tjobname" ] && jobname="$Tjobname"
    (\rm -f ./job.info_sh ./job.info_ext  || : )
+   touch job.info_ext
    echo '[ -n "$jobname" ] && echo "jobname=$jobname" >> ./job.info_sh
          [ -n "$nextjob" ] && echo "nextjob=$nextjob" >> ./job.info_sh
          [ -n "$crawork" ] && echo "crawork=$crawork" >> ./job.info_sh
@@ -1089,7 +1133,7 @@ end_of_awk_script
          [ -n "$USRXBIN" ] && echo "USRXBIN=$USRXBIN" >> ./job.info_sh
          [ -n "$USRXBIN1" ] && echo "USRXBIN1=$USRXBIN1" >> ./job.info_sh
          [ -n "$USRXBIN2" ] && echo "USRXBIN2=$USRXBIN2" >> ./job.info_sh
-         [ -n "$svvic" ] && echo "svvic=$svvic" >> ./job.info_sh' > job.info_ext
+         [ -n "$svvic" ] && echo "svvic=$svvic" >> ./job.info_sh' >> job.info_ext
    # echo 'job.info_ext:' ; cat job.info_ext ; echo '---- end of job.info_ext ---'
    touch ./job.info_sh
    (cat job.info job.info_ext ) | /bin/sh - 2>>/dev/null
@@ -1117,6 +1161,7 @@ end_of_awk_script
    ## Be careful in using: [ -n "$nextjob" ] && echo "nextjob=$nextjob" >> ./job.info0_sh
    ## since it's intentionally turned "off" for "gcmjcl" job(s).
    # SKIP: [ -n "$morigin" ] && echo "morigin=$morigin" >> ./job.info0_sh
+   touch job.info0_ext
    echo '[ -n "$jobname" ] && echo "jobname=$jobname" >> ./job.info0_sh
          [ -n "$flabel" ] && echo "flabel=$flabel" >> ./job.info0_sh
          [ -n "$nextjob" ] && echo "nextjob=$nextjob" >> ./job.info0_sh
@@ -1146,7 +1191,7 @@ end_of_awk_script
          [ -n "$phys_nodex" ] && echo "phys_nodex=$phys_nodex" >> ./job.info0_sh
          [ -n "$geometryx" ] && echo "geometryx='"'"'$geometryx'"'"'" >> ./job.info0_sh
          [ -n "$qsublog" ] && echo "qsublog=$qsublog" >> ./job.info0_sh
-         [ -n "$nonqs" ] && echo "nonqs=$nonqs" >> ./job.info0_sh' > job.info0_ext
+         [ -n "$nonqs" ] && echo "nonqs=$nonqs" >> ./job.info0_sh' >> job.info0_ext
    # echo 'job.info0_ext:' ; cat job.info0_ext ; echo '---- end of job.info0_ext ---'
    touch ./job.info0_sh
    (cat job.info0 job.info0_ext ) | /bin/sh - 2>>/dev/null
@@ -1161,7 +1206,15 @@ end_of_awk_script
  
 #
 
-  if [ "$SITE_ID" = 'Dorval' -a -n "$queue" ] ; then
+  if [ "$SITE_ID" = 'DrvlSC' -a -n "$queue" ] ; then
+   case $queue in
+    xc1*|mom* ) queue='hare' ;;
+    xc2* ) queue='brooks' ;;
+    cs1* ) queue='ppp1' ;;
+    cs2* ) queue='ppp2' ;;
+      * ) :           ;;
+   esac
+  elif [ "$SITE_ID" = 'Dorval' -a -n "$queue" ] ; then
    case $queue in
     c1f*|c1h*|c1r*|c1s* ) queue=spica;;
     c2f*|c2h*|c2r*|c2s* ) queue=hadar;;
@@ -1264,12 +1317,11 @@ end_of_awk_script
 
   #  * If update is required, then process the update directives.
  
-  if [ -f updates2 ] ; then
-    EXTRA_LIB=${EXTRA_LIB:-"$HOME/bin${OSbin}"}
+  if [ -s updates2 ] ; then
+    EXTRA_LIB=${EXTRA_LIB:-"$HOME/bin${OSbin2}"}
 
     cat updates2 >> updates
-#   $LJDIAG_DIR/update updates $LJDIAG_DIR upout usrlib extra_lib=$HOME/bin${OSbin}
-#   update updates $LJDIAG_DIR upout usrlib extra_lib=$HOME/bin${OSbin}
+#   $LJDIAG_DIR/update updates $LJDIAG_DIR upout usrlib extra_lib=$HOME/bin${OSbin2}
     update updates $LJDIAG_DIR upout usrlib extra_lib=$EXTRA_LIB
    
     if [ "$?" -ne 0 ] ; then
@@ -1287,7 +1339,8 @@ end_of_awk_script
 
    #  * Edit job file to replace update directives with updated script.
 
-    cat <<'    endcat' > up.awk
+    touch up.awk
+    cat <<'    endcat' >> up.awk
       $0 ~ /^ *\.  *[^ ]*\.dk/ || $0 ~ /^#deck/ ||\
            $0 ~ /^#end_of_job/ || $0 ~ /^#par_def/ || $0 ~ /Model.*Input/ { n = ++n }
       $0 ~ /^ *\.  *[^ ]*\.dk/ && n == 1 {
@@ -1301,7 +1354,8 @@ end_of_awk_script
       n != 1 { print } 
     endcat
 
-    $AWK -f up.awk jobfile > jobfile2
+    touch jobfile2
+    $AWK -f up.awk jobfile >> jobfile2
     mv jobfile2 jobfile
 
   fi
@@ -1344,6 +1398,17 @@ if [ -z "$morigin" -a "$SITE_ID" = 'Dorval' ] ; then
    morigin='pollux'
   fi
  fi
+elif [ -z "$morigin" -a "$SITE_ID" = 'DrvlSC' ] ; then 
+ HOSTIDf=`echo $HOSTID | cut -c 1-3`
+ if [ "$OS" = 'Linux' ] ; then
+  case $HOSTIDf in
+   xc1*|mom*) morigin='hare' ;;
+   xc2*) morigin='brooks' ;;
+   cs1*) morigin='ppp1' ;;
+   cs2*) morigin='ppp2' ;;
+     * ) morigin='azur'  ;;
+  esac
+ fi
 fi
 morigin=${morigin:=$host}
 queue=${queue:=$mdest}
@@ -1351,14 +1416,14 @@ export morigin
 # if [ "$mdest" = 'lxsrv' -o "$mdest" = 'lxsrv2' -o "$mdest" = 'lxsrvnew' ] ; then
 #  output_dir=${output_dir:="$HOME_TEST/.queue"}
 # else
- if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/." -a "$SITE_ID" = 'Dorval' -a "$reset_jhome" != 'on' -a "$reset_jhome" != 'yes' ] ; then ( mkdir -m 755 ${JHOME}/.queue ${JHOME}/.queue/.crawork ${JHOME}/tmp 2>>/dev/null || : ) ; (chmod go+rx-w ${JHOME}/.queue ${JHOME}/.queue/.crawork ${JHOME}/tmp 2>>/dev/null || : ) ; fi
- if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/.queue/." -a "$SITE_ID" = 'Dorval' -a "$reset_jhome" != 'on' -a "$reset_jhome" != 'yes' ] ; then
+ if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/." -a \( "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' \) -a "$reset_jhome" != 'on' -a "$reset_jhome" != 'yes' ] ; then ( mkdir -m 755 ${JHOME}/.queue ${JHOME}/.queue/.crawork ${JHOME}/tmp 2>>/dev/null || : ) ; (chmod go+rx-w ${JHOME}/.queue ${JHOME}/.queue/.crawork ${JHOME}/tmp 2>>/dev/null || : ) ; fi
+ if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/.queue/." -a \( "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' \) -a "$reset_jhome" != 'on' -a "$reset_jhome" != 'yes' ] ; then
   output_dir=${output_dir:="${JHOME}/.queue"}
  else
   output_dir=${output_dir:="${HOME}/.queue"}
  fi
 # fi
-if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/.queue/.crawork/." -a "$SITE_ID" = 'Dorval' -a "$reset_jhome" != 'on' -a "$reset_jhome" != 'yes' ] ; then
+if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/.queue/.crawork/." -a \( "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' \) -a "$reset_jhome" != 'on' -a "$reset_jhome" != 'yes' ] ; then
  string_dir=${JHOME}/.queue/.crawork
 else
  string_dir=$home_dir/.queue/.crawork
@@ -1376,7 +1441,15 @@ if [ "$log" = yes ] ; then
   logfile=${logfile:=$morigin:$output_dir/${nqsprfx}${jobname}${nqsext}.out.$$}
  fi
 else
-  if [ "$SITE_ID" = 'Dorval' -a "$nonqs" != 'yes' -a "$mdest" = "$queue" ] ; then
+  if [ "$SITE_ID" = 'DrvlSC' -a "$nonqs" != 'yes' -a "$mdest" = "$queue" ] ; then
+   case $mdest in
+          hare) logfile='hare:/dev/null'    ;;
+          brooks) logfile='brooks:/dev/null'    ;;
+          ppp1) logfile='ppp1:/dev/null'   ;;
+          ppp2) logfile='ppp2:/dev/null'   ;;
+               *) logfile=/dev/null            ;;
+   esac
+  elif [ "$SITE_ID" = 'Dorval' -a "$nonqs" != 'yes' -a "$mdest" = "$queue" ] ; then
    case $mdest in
           pollux) logfile='pollux:/dev/null'   ;;
           castor) logfile='castor:/dev/null'   ;;
@@ -1421,14 +1494,20 @@ fi
 # if [ $BSHELL = '/bin/bash' ] ; then
 #  setline="$setline . $HOME/.bashrc_ext ; "
 # fi
-cat <<endcat > begin2
+touch begin2
+cat <<endcat >> begin2
 #! $BSHELL
 #@\$
 $setline
-if [ "\$SHELL" = '/bin/bash' -a -z "\$BASH_ENV" -a -f "$HOME/.bashrc_batch" ] ; then
- BASH_ENV="$HOME/.bashrc_batch" ; export BASH_ENV ; . $HOME/.bashrc_batch
+if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then 
+ . $CCRNSRC/generic/env_setup_file || : 
+else
+ if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
+ if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
 fi
-if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then . $CCRNSRC/generic/env_setup_file || : ; fi
+# if [ "\$SHELL" = '/bin/bash' -a -z "\$BASH_ENV" -a -f "$HOME/.bashrc_batch" ] ; then
+#  BASH_ENV="$HOME/.bashrc_batch" ; export BASH_ENV ; . $HOME/.bashrc_batch
+# fi
 morigin=$morigin ; mdest=$mdest
 output_dir=$output_dir
 
@@ -1474,23 +1553,31 @@ if [ "$queue" != 'dataq' ] ; then
  fi
 fi
 sub=yes
-cat <<endcat > begin1
+touch begin1
+cat <<endcat >> begin1
 #! $BSHELL
 # set -x
-if [ "\$SHELL" = '/bin/bash' -a -z "\$BASH_ENV" -a -f "$HOME/.bashrc_batch" ] ; then
- BASH_ENV="$HOME/.bashrc_batch" ; export BASH_ENV ; . $HOME/.bashrc_batch
+if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then 
+ . $CCRNSRC/generic/env_setup_file || : 
+else
+if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
+if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
 fi
-if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then . $CCRNSRC/generic/env_setup_file || : ; fi
+# if [ "\$SHELL" = '/bin/bash' -a -z "\$BASH_ENV" -a -f "$HOME/.bashrc_batch" ] ; then
+#  BASH_ENV="$HOME/.bashrc_batch" ; export BASH_ENV ; . $HOME/.bashrc_batch
+# fi
 Stamp="\${HOSTID}__"\`date +%Y%j%H%M%S\`
 mkdir \$HOME/tmp/tmp_submit3_\$\$_\$Stamp
 cd \$HOME/tmp/tmp_submit3_\$\$_\$Stamp
-cat <<'end_of_tapejob' > $jobname
+[ -f $jobname ] && \rm -f $jobname || : ; touch $jobname
+cat <<'end_of_tapejob' >> $jobname
 endcat
 
-cat <<endcat > end1
+touch end1
+cat <<endcat >> end1
 end_of_tapejob
 qsublog=$qsublog ; export qsublog
-qsub -q $Tqueue $jobname -r $nqs_jobname -eo -o $logfile || exit \$?
+$CCCQSUB -q $Tqueue $jobname -r $nqs_jobname -eo -o $logfile || exit \$?
 cd \$HOME/tmp
 \rm -f tmp_submit3_\$\$_\$Stamp/\*
 \rm -r -f tmp_submit3_\$\$_\$Stamp
@@ -1505,12 +1592,15 @@ fi
 if [ "$auto" = 'on' ] ; then
 if [ -z "$type" -a "$nextjob" != 'on' -o "$type" = 'string' ] ; then
 
-cat <<endcat > begin1
+touch begin1
+cat <<endcat >> begin1
 #!/bin/sh
-cat <<'end_of_diag' > $string_dir/${flabel}_diag
+[ -f $string_dir/${flabel}_diag ] && \rm -f $string_dir/${flabel}_diag || : ; touch $string_dir/${flabel}_diag ; sleep 1
+cat <<'end_of_diag' >> $string_dir/${flabel}_diag
 endcat
 
-cat <<endcat > end1
+touch end1
+cat <<endcat >> end1
 end_of_diag
 chmod g+r $string_dir/${flabel}_diag ; chmod u+x $string_dir/${flabel}_diag ; $string_dir/${flabel}_diag
 
@@ -1541,7 +1631,8 @@ if [ "$nextjob" = 'on' -a "$continue" != 'yes' -a "$resume" != 'yes' ] ; then
     #                          -o \( "$SITE_ID" = Dorval -a "$mdest" = 'orion'  -a "$host" = pollux \) ] ; then
     if [ "$queue" = "$mdest"  \
                              -o \( "$SITE_ID" = Dorval -a \( "$mdest" = 'hadar' -o "$mdest" = 'spica' \) -a "$OS" = 'AIX' \) \
-                             -o \( "$SITE_ID" = Dorval -a \( "$mdest" = 'mez' -o "$mdest" = 'castor' -o "$mdest" = 'pollux' \) -a "$OS" = 'Linux' \) ] ; then
+                             -o \( "$SITE_ID" = Dorval -a \( "$mdest" = 'mez' -o "$mdest" = 'castor' -o "$mdest" = 'pollux' \) -a "$OS" = 'Linux' \)  \
+                             -o \( "$SITE_ID" = DrvlSC -a \( "$mdest" = 'hare' -o "$mdest" = 'brooks' -o "$mdest" = 'ppp1' -o "$mdest" = 'ppp2' \) -a "$OS" = 'Linux' \) ] ; then
       line="chmod g+r $string_dir/${crawork}_string ; chmod u+x $string_dir/${crawork}_string ; $string_dir/${crawork}_string"
     else
       if [ "$sub" = 'yes' ] ; then
@@ -1553,7 +1644,7 @@ if [ "$nextjob" = 'on' -a "$continue" != 'yes' -a "$resume" != 'yes' ] ; then
         nqs_jobname=`echo ${nqsprfx}${jobname}${nqsext}_sub`
         # if [ "$SITE_ID" = 'Dorval' -a "$HOSTID" != 'pollux' -a \( "$queue" = 'pollux' -o "$queue" = 'orion' \) ] ; then AnnoYance="$E_NOBODY" ; else unset AnnoYance || : ; fi
         unset AnnoYance || :
-        line="qsub -q $queue $string_dir/${crawork}_string\
+        line="$CCCQSUB -q $queue $string_dir/${crawork}_string\
                    ${AnnoYance} -eo -o $logfile -r $nqs_jobname && ( rmllfls || : ) || exit \$?"
         unset AnnoYance || :
        fi
@@ -1572,7 +1663,7 @@ if [ "$nextjob" = 'on' -a "$continue" != 'yes' -a "$resume" != 'yes' ] ; then
         #                               -a \( \( "$mdest" = 'saiph' -o "$mdest" = 'maia' -o "$mdest" = 'zeta' -o "$mdest" = 'algol' -o "$mdest" = 'hadar' -o "$mdest" = 'spica' \)  \
         #                                  -a \( "$HOSTID" = 'pollux' -o "$OS" = 'AIX' \) \) \) \
 
-        if [ \( "$SITE_ID" = 'Dorval' \
+        if [ "$SITE_ID" = 'DrvlSC' -o \( "$SITE_ID" = 'Dorval' \
                                       -a \( "$mdest" = 'hadar' -o "$mdest" = 'spica' \)  \) ] ; then
           #                           -a \( \( "$mdest" = 'saiph' -o "$mdest" = 'maia' -o "$mdest" = 'zeta' -o "$mdest" = 'algol' -o "$mdest" = 'hadar' -o "$mdest" = 'spica' \)  \
           #                           -a "$OS" = 'AIX' \) \) \
@@ -1612,7 +1703,7 @@ if [ "$nextjob" = 'on' -a "$continue" != 'yes' -a "$resume" != 'yes' ] ; then
         ## fi
         # if [ "$SITE_ID" = 'Dorval' -a "$HOSTID" != 'pollux' -a \( "$queue" = 'pollux' -o "$queue" = 'orion' \) ] ; then AnnoYance="$E_NOBODY" ; else unset AnnoYance || : ; fi
         unset AnnoYance || :
-        line="qsub -q $queue $string_dir/${crawork}_string\
+        line="$CCCQSUB -q $queue $string_dir/${crawork}_string\
                    ${AnnoYance} $NQSTlmt $time -lM $memory -r $nqs_jobname $NQSnproc -eo -o $logfile && ( rmllfls || : ) || exit \$?"
         unset AnnoYance || :
        fi
@@ -1624,13 +1715,17 @@ if [ "$nextjob" = 'on' -a "$continue" != 'yes' -a "$resume" != 'yes' ] ; then
     fi
   fi
 
-cat <<endcat > begin0
+# (\rm -f $string_dir/${crawork}_string || : ) ; touch $string_dir/${crawork}_string
+touch begin0
+cat <<endcat >> begin0
 #! $BSHELL
 if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then . $CCRNSRC/generic/env_setup_file || : ; fi
-cat <<'end_of_string' > $string_dir/${crawork}_string
+[ -f $string_dir/${crawork}_string ] && \rm -f $string_dir/${crawork}_string || : ; touch $string_dir/${crawork}_string ; sleep 1
+cat <<'end_of_string' >> $string_dir/${crawork}_string
 endcat
 
-cat <<endcat > end2
+touch end2
+cat <<endcat >> end2
 end_of_string
 $line 
 endcat
@@ -1651,10 +1746,11 @@ woof
 fi
 
 if [ $BSHELL = '/bin/bash' ] ; then
- #cat jobfile | sed -e 's/^ *select /ccc select /' > jobfile_select
+ touch jobfile_select
+#cat jobfile | sed -e 's/^ *select /ccc select /' >> jobfile_select
  cat jobfile | sed -e '/^ *select *case/b
  /^ *select .* in /b
- /^ *select /s/^ *select /ccc select /' > jobfile_select
+ /^ *select /s/^ *select /ccc select /' >> jobfile_select
  mv jobfile_select jobfile
 fi
 
@@ -1662,25 +1758,26 @@ fi
 #  * Ensure Bourne shell is invoked if running in Victoria.
 
 # if [ "$SITE_ID" = Victoria ] ; then
+touch $jobname
 if [ -n "$CCCSHELL" -a "$CCCSHELL" = '/bin/bsh' ] ; then
 
- ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/bsh/g' ) > $jobname 2>/dev/null
+ ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/bsh/g' ) >> $jobname 2>/dev/null
 
 elif [ -n "$CCCSHELL" -a "$CCCSHELL" = '/bin/ash' ] ; then
 
- ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/ash/g' ) > $jobname 2>/dev/null
+ ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/ash/g' ) >> $jobname 2>/dev/null
 
 elif [ -n "$CCCSHELL" -a "$CCCSHELL" = '/bin/bash' ] ; then
 
- ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/bash/g' ) > $jobname 2>/dev/null
+ ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/bash/g' ) >> $jobname 2>/dev/null
 
 elif [ -n "$CCCSHELL" -a "$CCCSHELL" = '/bin/dash' ] ; then
 
- ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/dash/g' ) > $jobname 2>/dev/null
+ ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/dash/g' ) >> $jobname 2>/dev/null
 
 else
 
- cat begin* jobfile end* > $jobname 2>/dev/null
+ cat begin* jobfile end* >> $jobname 2>/dev/null
 
 fi
 
@@ -1694,10 +1791,11 @@ fi
 # else
 
 #if [ "$SITE_ID" = 'Dorval' -a "$mdest" != 'pollux' -a "$mdest" != 'orion' ] ; then
- if [ "$SITE_ID" = 'Dorval' ] ; then
+ if [ "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ] ; then
 
  jobname_bsh_sh="${jobname}_bsh_sh"
- (cat $jobname | sed 's/\/bin\/bsh/\/bin\/sh/g' ) > $jobname_bsh_sh 2>/dev/null
+ touch $jobname_bsh_sh
+ (cat $jobname | sed 's/\/bin\/bsh/\/bin\/sh/g' ) >> $jobname_bsh_sh 2>/dev/null
  \mv $jobname_bsh_sh $jobname
 
 ###  elif [ "$mdest" = 'lxsrv' -o "$mdest" = 'lxsrv2' -o "$mdest" = 'lxsrvnew' ] ; then
@@ -1710,7 +1808,8 @@ fi
 
   case $mdest in 
    lxsrv|lxsrv2|lxsrvnew|lxwrk1|lxwrk2|lx[0-9][0-9]|lxlp[0-9][0-9]|ltop[0-9][0-9]) jobname_sh_bsh="${jobname}_sh_bsh"
-                                      (cat $jobname | sed 's/\/bin\/sh/\/bin\/ash/g' ) > $jobname_sh_bsh 2>/dev/null
+                                      touch $jobname_sh_bsh
+                                      (cat $jobname | sed 's/\/bin\/sh/\/bin\/ash/g' ) >> $jobname_sh_bsh 2>/dev/null
                                       \mv $jobname_sh_bsh $jobname ;;
                                    *) : 
   esac
@@ -1729,7 +1828,8 @@ fi
   
 if [ "$script" = 'yes' ] ; then
 
-  mv $jobname $CCwd/$jobname.script
+  # mv $jobname $CCwd/$jobname.script
+  touch $CCwd/$jobname.script ; cp -p $jobname $CCwd/$jobname.script ; \rm $jobname
 
 else
 
@@ -1753,7 +1853,7 @@ else
      else
       # nqs_jobname=`echo ${nqsprfx}${jobname}${nqsext}_sub | cut -c1-14`
       nqs_jobname=`echo ${nqsprfx}${jobname}${nqsext}_sub`
-      qsub -q $queue $jobname.$$_$Stamp -eo -o $logfile -r $nqs_jobname || exit $?
+      $CCCQSUB -q $queue $jobname.$$_$Stamp -eo -o $logfile -r $nqs_jobname || exit $?
       \rm $jobname.$$_$Stamp 
      fi
     else
@@ -1769,7 +1869,7 @@ else
      else
       # nqs_jobname=`echo ${nqsprfx}${jobname}${nqsext}.$$ | cut -c1-14`
       nqs_jobname=`echo ${nqsprfx}${jobname}${nqsext}.$$`
-      qsub -q $queue $jobname.$$_$Stamp -r $nqs_jobname -lT $time -lM $memory -eo -o $logfile || exit $?
+      $CCCQSUB -q $queue $jobname.$$_$Stamp -r $nqs_jobname -lT $time -lM $memory -eo -o $logfile || exit $?
       \rm $jobname.$$_$Stamp 
      fi
     fi
@@ -1797,7 +1897,7 @@ else
       # nqs_jobname=`echo ${nqsprfx}${jobname}${nqsext}_sub | cut -c1-14`
       nqs_jobname=`echo ${nqsprfx}${jobname}${nqsext}_sub`
       unset AnnoYance || :
-      qsub -q $queue $jobname.$$_$Stamp ${AnnoYance} -eo -o $logfile -r $nqs_jobname || exit $?
+      $CCCQSUB -q $queue $jobname.$$_$Stamp ${AnnoYance} -eo -o $logfile -r $nqs_jobname || exit $?
       # unset AnnoYance || :
      fi
     else
@@ -1814,7 +1914,7 @@ else
       ##                               -o \( "$mdest" = 'kaze' -a "$HOSTID" = 'kaze' \) \
       ##                               -o \( "$mdest" = 'sx' -a "$HOSTID" = 'hiru' \) \) \) \
 
-      if [ \( "$SITE_ID" = 'Dorval' \
+      if [ "$SITE_ID" = 'DrvlSC' -o \( "$SITE_ID" = 'Dorval' \
                                       -a \( "$mdest" = 'hadar' -o "$mdest" = 'spica' \)  \) ] ; then
         #                           -a \( \( "$mdest" = 'saiph' -o "$mdest" = 'maia' -o "$mdest" = 'zeta' -o "$mdest" = 'algol' -o "$mdest" = 'hadar' -o "$mdest" = 'spica' \)  \
         #                              -a "$OS" = 'AIX' \) \) \
@@ -1854,7 +1954,7 @@ else
       ## fi
       # if [ "$SITE_ID" = 'Dorval' -a "$HOSTID" != 'pollux' -a \( "$queue" = 'pollux' -o "$queue" = 'orion' \) ] ; then AnnoYance="$E_NOBODY" ; else unset AnnoYance || : ; fi
       unset AnnoYance || :
-      qsub -q $queue $jobname.$$_$Stamp ${AnnoYance} -r $nqs_jobname $NQSTlmt $time -lM $memory $NQSnproc -eo -o $logfile || exit $?
+      $CCCQSUB -q $queue $jobname.$$_$Stamp ${AnnoYance} -r $nqs_jobname $NQSTlmt $time -lM $memory $NQSnproc -eo -o $logfile || exit $?
        unset AnnoYance || :
      fi
 

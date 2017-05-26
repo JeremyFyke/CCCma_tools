@@ -184,7 +184,7 @@ else
  xlfver=""
 fi
 if [ -n "$lvcode_dir" ] ; then
- if [ "$SITE_ID" = 'Dorval' ] ; then
+ if [ "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ] ; then
   if [ ! -d "$CCRNSRC/$lvcode_dir/." ] ; then
    echo "" ; echo "  nogo: $CCRNSRC/$lvcode_dir is not a valid subdirectory!"
    exit 5

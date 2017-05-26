@@ -158,6 +158,6 @@ elif [ $? -eq 2 ]; then
 fi
 
 # Remove local file and links
-rm -f $fn $Lfn $DATAPATH/$basefn
+rm -f $fn $Lfn
 
 exit

@@ -228,21 +228,14 @@ while true ; do
       # no databases left
       echo "$error in ACCESS: File $pfn does not exist in the database $DATAPATH_DB. $file status=$status ndb=$ndb"
     fi
-    access_old $arg_list
-    # print warning only if file is found in $DATAPATH (but not in the database)
-    if [ -s $fn ] ; then
-      echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER "Warning in ACCESS: File $pfn does not exist in the database $DATAPATH_DB. $file status=$status ndb=$ndb" >> ${DATAPATH_DB}_warnings.txt
-    fi
-    exit # $level
+    exit $level
   else
     # fdb failed - try again.
     if [ $ntry -gt $ntrymax ] ; then
       echo "Abort in ACCESS: Failure in fdb. $file ntry=$ntry status=$status ndb=$ndb"
       echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER "Abort in ACCESS: Failure in fdb $DATAPATH_DB. $file ntry=$ntry status=$status ndb=$ndb" >> ${DATAPATH_DB}_failures.txt
-      # fdb failed. Attempt using the old version
-      access_old $arg_list
-#      exit 1
-      exit
+      # fdb failed.
+      exit 1
     else
       echo "Warning in ACCESS: Failure in fdb. $file ntry=$ntry status=$status ndb=$ndb"
       echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER "Warning in ACCESS: Failure in fdb $DATAPATH_DB. $file ntry=$ntry status=$status ndb=$ndb" >> ${DATAPATH_DB}_failures.txt

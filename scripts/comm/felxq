@@ -18,9 +18,9 @@
 #pr      ri     = interval time between the checks in seconds (=20)
 #pr      dy     = interval delay time between NODES of a given 
 #pr               check in seconds (=2)
-#pr      target = target Linux "ib/af" cluster/node to do the check on.
+#pr      target = target Linux "po" cluster/node to do the check on.
 #pr               (="local host" if invoked from one of the Linux front-end(s),
-#pr                ="castor", otherwise)
+#pr                ="pollux", otherwise)
 #pr       user  = username - used only in conjunction with the "own"
 #pr               parameter below (=$USER)
 #pr
@@ -70,7 +70,15 @@ if [ $# -gt 0 ] ; then
 fi
 HOSTIDf=`echo $HOSTID | cut -c 1-3`
 if [ -z "$target" ] ; then
- if [ "$OS" = 'Linux' -a "$HOSTIDf" = 'ib3' ] ; then
+ if [ "$OS" = 'Linux' -a "$HOSTIDf" = 'xc1' ] ; then
+  target='hare'
+ elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'xc2' ] ; then
+  target='brooks'
+ elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'cs1' ] ; then
+  target='ppp1'
+ elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'cs2' ] ; then
+  target='ppp2'
+ elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'ib3' ] ; then
   target='pollux'
  elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'ib4' ] ; then
   target='castor'
@@ -82,7 +90,15 @@ if [ -z "$target" ] ; then
   target='pollux'
  fi
 fi
-if [ "$target" = 'po' -o "$target" = 'pollux' ] ; then
+if [ "$target" = 'hr' -o "$target" = 'hare' ] ; then
+ target='hare'
+elif [ "$target" = 'br' -o "$target" = 'brooks' ] ; then
+ target='brooks'
+elif [ "$target" = 'p1' -o "$target" = 'ppp1' ] ; then
+ target='ppp1'
+elif [ "$target" = 'p2' -o "$target" = 'ppp2' ] ; then
+ target='ppp2'
+elif [ "$target" = 'po' -o "$target" = 'pollux' ] ; then
  target='pollux'
 elif [ "$target" = 'ca' -o "$target" = 'castor' ] ; then
  target='castor'
@@ -94,8 +110,13 @@ else
  echo "Sorry, $target is invalid!" 
 fi 
 
-if [ "$OS" != 'Linux' -o \( "$OS" = 'Linux' -a \( \( "$HOSTIDf" = 'cnf' -o "$HOSTIDf" = 'jou' \) -o \( "$HOSTIDf" = 'ib8' -a "$target" != 'mez' \) -o \( "$HOSTIDf" = 'dat' -a "$target" != 'dataq' \) -o \( "$HOSTIDf" = 'ib3' -a "$target" != 'pollux' \) -o \( "$HOSTIDf" = 'ib4' -a "$target" != 'castor' \) \) \)  ] ; then
- exec ssh $target "felxq $*"
+if [ "$OS" != 'Linux' -o \( "$OS" = 'Linux' -a \( \( "$HOSTIDf" = 'cnf' -o "$HOSTIDf" = 'jou' \) -o \( "$HOSTIDf" = 'xc1' -a "$target" != 'hr' \) -o \( "$HOSTIDf" = 'xc2' -a "$target" != 'br' \) -o \( "$HOSTIDf" = 'cs1' -a "$target" != 'p1' \) -o \( "$HOSTIDf" = 'cs2' -a "$target" != 'p2' \) -o \( "$HOSTIDf" = 'ib8' -a "$target" != 'mez' \) -o \( "$HOSTIDf" = 'dat' -a "$target" != 'dataq' \) -o \( "$HOSTIDf" = 'ib3' -a "$target" != 'pollux' \) -o \( "$HOSTIDf" = 'ib4' -a "$target" != 'castor' \) \) \)  ] ; then
+ if [ "$SITE_ID" = 'DrvlSC' ] ; then
+  exec echo "echo felxq $*" | ssh $target "bash -l"
+ else
+  exec ssh $target "felxq $*"
+ fi
+ 
 fi
 
 # Set the other defaults.
@@ -111,12 +132,23 @@ wide=${wide:='no'}
 # fi
 old=${old:='no'}
 user=${user:=$USER}
+if [ "$wide" = 'yes' -a "$SITE_ID" = 'DrvlSC' ] ; then
+ if [ "$own" = 'yes' ] ; then
+  Optns="$Optns -w -n -1 "
+ else
+  # Optns="$Optns -w -n -1 -f " # "-n -1" Can produce long list of nodes...
+  Optns="$Optns -w -f "
+ fi
+fi
 if [ "$own" = 'yes' ] ; then
  Optns="$Optns -u $user"
 fi
 
 #set -x
-if [ "$HOSTIDf" = 'ib3' ] ; then
+if [ "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'xc2' -o "$HOSTIDf" = 'cs1' ] ; then
+ cmd=${cmd:="$Optns"}
+ FEid_list="$target"
+elif [ "$HOSTIDf" = 'ib3' ] ; then
 #eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3-cmc0-lucid_multi`"
 #eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3_multi`"
 #eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm `"
@@ -171,7 +203,7 @@ fi
 #   ****   Task of the script...   ****
  
 # * Perform the check "nt" times at "ri" sec. repeat interval.
-if [ "$wide" = 'yes' ] ; then
+if [ "$wide" = 'yes' -a "$SITE_ID" != 'DrvlSC' ] ; then
  export SGE_LONG_QNAMES=-1
 fi
  
@@ -183,16 +215,24 @@ do
      echo "=== ${FEid} check:"
      if [ "$own" = 'yes' ] ; then
       if [ "$wide" = 'yes' ] ; then
-       echo "" ; eval ".mod_qstatus ${user}"
+       if [ "$SITE_ID" != 'DrvlSC' ] ; then
+         echo "" ; eval ".mod_qstatus ${user}"
+       else
+         eval "qstat $cmd"
+       fi
       else
        eval "qstat $cmd"
       fi
      else
-      if [ "$wide" = 'yes' ] ; then
-       echo "" ; eval ".mod_qstatus -a -s owner"
-      #echo "" ; eval ".mod_qstatus -a "
+      if [ "$SITE_ID" = 'DrvlSC' ] ; then
+       eval "qstat $cmd"
       else
-       eval "qstat -u '*' $cmd"
+       if [ "$wide" = 'yes' ] ; then
+        echo "" ; eval ".mod_qstatus -a -s owner"
+       #echo "" ; eval ".mod_qstatus -a "
+       else
+        eval "qstat -u '*' $cmd"
+       fi
       fi
      fi
 #    echo "************************************************************" ; echo ""

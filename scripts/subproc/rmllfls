@@ -38,11 +38,11 @@ fi
 #   ****   Task of the script...   ****
  
 # if [ "$OS" = 'AIX' ] ; then
-if [ \( "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'Victoria' \)  -a "$OS" = 'AIX' ] ; then
+if [ \( \( "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'Victoria' \)  -a "$OS" = 'AIX' \) -o "$SITE_ID" = 'DrvlSC' ] ; then
 
  # Ensure the removal of the associated LoadLeveler's "executable"
 
- if [ -f "$LOADL_STEP_COMMAND" ] ; then
+ if [ -n "$LOADL_STEP_COMMAND" -a -f "$LOADL_STEP_COMMAND" ] ; then
   (\rm -f $LOADL_STEP_COMMAND || : )
  fi
  

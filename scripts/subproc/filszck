@@ -66,7 +66,7 @@ if [ -s "$1" ] ; then
   if [ -n "$Msg" ] ; then
    ExpctSz=`echo $Msg | egrep 'EXPECTED FILE LENGTH' | sed -e 's/^.*://g'`
    if [ -n "$ExpctSz" ] ; then
-    ActlsZ=`ls -ldL $Filn | nawk '{print $5}'`
+    ActlsZ=`ls -ldL $Filn | $AWK '{print $5}'`
     if [ "$ActlsZ" -ne "$ExpctSz" ] ; then
      echo " " ; echo "filszck: >>>> Detected corruption in  -> $Filn <- file; ActlsZ=$ActlsZ, ExpctSz=$ExpctSz " ; echo " " 
      exit 1

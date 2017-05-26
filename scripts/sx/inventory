@@ -40,7 +40,7 @@
 #pr  
 #pr    PRIMARY
 #pr   
-#pr      Note: One of 'ha/sp/po/ca/mz'  in Dorval.
+#pr      Note: One of 'ha/sp/po/ca/mz/hr/br/p1/p2'  in Dorval.
 #pr            In Victoria, default destination: "$HOSTID"  for Linux.
 #pr
 #pr          ha = to target job to IBM (hadar).
@@ -52,6 +52,14 @@
 #pr          ca = to target job to Linux (castor).
 #pr
 #pr          mz = to target job to Linux (mez).
+#pr
+#pr          hr = to target job to Linux (hare).
+#pr
+#pr          br = to target job to Linux (brooks).
+#pr
+#pr          p1 = to target job to Linux (ppp1).
+#pr
+#pr          p2 = to target job to Linux (ppp2).
 #pr
 #pr  
 #pr      time   = time limit for job on the back end in seconds (=60)
@@ -83,6 +91,10 @@ do
       -x) set $arg                           ;;
      *=*) eval $arg                          ;;
     ed=*) ed=`expr $arg : 'ed=\([0-9]*\)'`   ;;
+      hr) mdest=${mdest:='hare'}       ;;
+      br) mdest=${mdest:='brooks'}       ;;
+      p1) mdest=${mdest:='ppp1'}       ;;
+      p2) mdest=${mdest:='ppp2'}       ;;
       ha) mdest=${mdest:='hadar'}       ;;
       sp) mdest=${mdest:='spica'}       ;;
       po) mdest=${mdest:='pollux'}           ;;
@@ -134,6 +146,16 @@ do
       mz) mdest='mez'                   ;;
        *) echo "illegal destination ! " ;;
   esac
+ elif [ "$SITE_ID" = 'Drvlsc' ] ; then
+  echo "please enter a destination; hr/br/p1/p2: > \\c"
+  read tmdest
+  case $tmdest in
+      hr) mdest='hare'                 ;;
+      br) mdest='brooks'                 ;;
+      p1) mdest='ppp1'                ;;
+      p2) mdest='ppp2'                ;;
+       *) echo "illegal destination ! " ;;
+  esac
  elif [ "$SITE_ID" = 'Downsview' ] ; then
     mdest="$HOSTID"
  else
@@ -159,7 +181,15 @@ fi
 
 #  * Construct and submit the job.
 
-if [ "$mdest" = 'hadar' ] ; then
+if [ "$mdest" = 'hare' ] ; then
+  outdest=$OUTPUTQ/inv_${file}.hr.$$
+elif [ "$mdest" = 'brooks' ] ; then
+  outdest=$OUTPUTQ/inv_${file}.br.$$
+elif [ "$mdest" = 'ppp1' ] ; then
+  outdest=$OUTPUTQ/inv_${file}.p1.$$
+elif [ "$mdest" = 'ppp2' ] ; then
+  outdest=$OUTPUTQ/inv_${file}.p2.$$
+elif [ "$mdest" = 'hadar' ] ; then
   outdest=$OUTPUTQ/inv_${file}.ha.$$
 elif [ "$mdest" = 'spica' ] ; then
   outdest=$OUTPUTQ/inv_${file}.sp.$$
@@ -188,7 +218,7 @@ if [ "$nonqs" = 'yes' ] ; then
   line="nohup sh -s - 1>>$outdest 2>>$outdest & "
  fi
 else
- line="qsub -q $mdest -lT $time -lM ${mem}mb -r inv -eo -o $outdest"
+ line="$CCCQSUB -q $mdest -lT $time -lM ${mem}mb -r inv -eo -o $outdest"
 fi
 
 RM_Batch_job=${RM_Batch_job:-':'}
@@ -199,13 +229,15 @@ cd $HOME/tmp
 (cat <<endjob) | eval "$line"
 #!/bin/sh
 # set -x
-echo " " ; echo "                  Job executing on \${HOSTID}: \`date\` " ; echo " "
+echo " " ; echo "                  Job executing on HOSTID=\${HOSTID}: \`date\` " ; echo " "
+echo " " ; echo "                  Job executing on hostname=\`hostname\`: \`date\` " ; echo " "
 #
 # F_PROGINF=NO
 # export F_PROGINF
 Stamp="\${HOSTID}_"\`date +%Y%j%H%M%S\`
 mkdir -m 755 \$CCRNTMP/tmp_inventory_\$\$_\$Stamp
 cd \$CCRNTMP/tmp_inventory_\$\$_\$Stamp
+echo " " ; echo "Directory: \`pwd\`" ; echo " "
 #
 #  * Access the file and process it's contents.
 #  * The latest edition is used if the edition number

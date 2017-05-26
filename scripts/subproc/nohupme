@@ -34,7 +34,7 @@ if [ -n "$1" -a -n "$2" ] ; then
   exec /bin/nohup $1 >> $2 2>> $2 &
  fi
  sleep 3
- Accnt=`logname`
+ Accnt=`whoami`
 #Prcss=`\ps -l -u $Accnt | egrep 'UID|f90com'`
  Prcss=`\ps -l -u $Accnt | sed -n -e '/ UID /p' -e '/  0:0. f90com/p'`
  echo "$Prcss"

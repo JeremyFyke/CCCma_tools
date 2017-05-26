@@ -24,6 +24,9 @@ if [ -f $1 ] ; then
  if [ "$OS" = 'AIX' ] ; then
   F77CUT3=${F77CUT3:=`basename ${F77HOLD} | sed -e 's/^\(...\).*$/\1/g'`}
   F77CUT3=${F77CUT3:=`basename ${F77HOLD} | sed -e 's/^.*\(f[7-9][0-9]\).*$/\1/g'`}
+ elif [ "$OS" = 'Linux' -a "$SITE_ID" = 'DrvlSC' ] ; then
+  F77CUT3=${F77CUT3:=`basename ${F77HOLD} | sed -e 's/^\(...\).*$/\1/g'`}
+  F77CUT3=${F77CUT3:=`basename ${F77HOLD} | sed -e 's/^.*\(f[7-9][0-9]\).*$/\1/g'`}
  else
   F77CUT3=${F77CUT3:=`basename ${F77HOLD} | sed -e 's/^.*\(pgf[7-9][0-9]\).*$/\1/g'`}
   F77CUT3=${F77CUT3:=`basename ${F77HOLD} | sed -e 's/^.*\(f[7-9][0-9]\).*$/\1/g'`}
@@ -40,7 +43,7 @@ if [ -f $1 ] ; then
   # ***** "float2" mode
 
   if [ \( "$HOSTHW" = 'SX-6' -a "$F77CUT3" = 'f90' \) -o "$xf90" = 'yes' -o \
-       \( "$OS" = 'AIX'      -a "$F77CUT3" = 'xlf' \)    ] ; then
+       \( "$OS" = 'AIX'      -a "$F77CUT3" = 'xlf' \)  -o "$F77CUT3" = 'ftn'  ] ; then
   # "f90" on SX6, or "xlf" on IBM ...
   $AWK '{
      if ( substr($0,1,1) ~ /[Cc]/ ) {
@@ -251,7 +254,7 @@ if [ -f $1 ] ; then
   # ***** "float1" mode
 
   if [ \( "$HOSTHW" = 'SX-6' -a "$F77CUT3" = 'f90' \) -o "$xf90" = 'yes' -o \
-       \( "$OS" = 'AIX'      -a "$F77CUT3" = 'xlf' \)    ] ; then
+       \( "$OS" = 'AIX'      -a "$F77CUT3" = 'xlf' \) -o "$F77CUT3" = 'ftn'    ] ; then
   # "f90" on SX6, or "xlf" on IBM ...
   $AWK '{
      if ( substr($0,1,1) ~ /[Cc]/ ) {
@@ -478,7 +481,7 @@ if [ -f $1 ] ; then
  else
   # ***** Default float mode
   if [ \( "$HOSTHW" = 'SX-6' -a "$F77CUT3" = 'f90' \) -o "$xf90" = 'yes' -o \
-       \( "$OS" = 'AIX'      -a "$F77CUT3" = 'xlf' \)    ] ; then
+       \( "$OS" = 'AIX'      -a "$F77CUT3" = 'xlf' \)  -o "$F77CUT3" = 'ftn'  ] ; then
   # "f90" on SX6, or "xlf" on IBM ...
   $AWK '{
      if ( substr($0,1,1) ~ /[Cc]/ ) {

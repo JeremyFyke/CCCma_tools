@@ -208,8 +208,8 @@ if [ \( "$cfs" != 'yes' -o "$SITE_ID" != 'Dorval' \) -a "$expand" = 'yes' ] ; th
  echo "           expand switch setting will be ignored"
 fi
 ARCDIR=${ARCDIR:-"$CCRNSRC/arc_dir"}
-ARCDIRchk=`ssh cfs2 ls -1d /home/cfs_ccrd/ccrn`
 if [ "$cfs" = 'yes' ] ; then
+ ARCDIRchk=`ssh cfs2 ls -1d /home/cfs_ccrd/ccrn`
  #if [ `ssh cfs2 hostname | cut -c 1-4` != 'cfs2' -o `ssh cfs2 ls -1d /home/cfs_ccrd/ccrn` != '/home/cfs_ccrd/ccrn' ] ; then
   if [ `ssh cfs2 hostname | cut -c 1-4` != 'cfs2' -o "$ARCDIRchk" != '/home/cfs_ccrd/ccrn' ] ; then
    echo "0 auditor: Sorry, cfs2 is not fully functional now. Please retry later on."
@@ -222,7 +222,7 @@ if [ "$cfs" = 'yes' -a -z "$dir" ] ; then
  # 003) unset savdir ;;
  ### if [ "$Lgname" = 'acrpmdm' -o "$Lgname" = 'acrmril' ] ; then
  ### if [ "$Lgname" = 'acrpxxx' -o "$Lgname" = 'acrmxxx' ] ; then
- if [ "$Lgname" = 'acrp001' -o "$Lgname" = 'acrplbw' -o "$Lgname" = 'acrpssu' -o "$Lgname" = 'acrmrmc' -o "$Lgname" = 'acrmrac' ] ; then
+ if [ "$Lgname" = 'acrp001' -o "$Lgname" = 'acrplbw' -o "$Lgname" = 'acrpssu" -o "$Lgname" = 'acrmrmc' -o "$Lgname" = 'acrmrac' ] ; then
   if [ "$shorterm" = 'yes' ] ; then
    savdir="/home/cfs_ccrd/ccrd_short_term_archive/$grp/$usr"
   else
@@ -392,7 +392,7 @@ if [ "$own" = 'yes' ] ; then
 # eval "$prfx -Fl $options ${xdir}" $sffx | $AWK '
   if [ -n "$xdays" ] ; then
    # line="$prfx cd ${xdir} ; find ./ $sffx -Fl $options"
-   line="$prfx cd ${xdir} ; find ./ -name '[a-zA-Z0-9]*' $sffx -Fl $options"
+   line="$prfx cd ${xdir} ; find -L ./ -name '[a-zA-Z0-9]*' $sffx -Fl $options"
    sffx="$sffx2"
   else
    line="$prfx -Fl $options ${xdir}" 
@@ -641,7 +641,7 @@ else
 # eval "$prfx -Fl $options ${xdir}" $sffx | $AWK '
   if [ -n "$xdays" ] ; then
    # line="$prfx cd ${xdir} ; find ./ $sffx -Fl $options"
-   line="$prfx cd ${xdir} ; find ./ -name '[a-zA-Z0-9]*' $sffx -Fl $options"
+   line="$prfx cd ${xdir} ; find -L ./ -name '[a-zA-Z0-9]*' $sffx -Fl $options"
    sffx="$sffx2"
   else
    line="$prfx -Fl $options ${xdir}" 

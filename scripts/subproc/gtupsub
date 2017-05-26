@@ -120,8 +120,8 @@ if [ "$SITE_ID" = 'Victoria' ] ; then
   s/^\/tmp_mnt\/net\/ss..\/home\/gjb/\/home\/rgb\/sunhome/
   s/^\/net\/ss..\/home\/gjb/\/home\/rgb\/sunhome/" `
 fi
-mkdir -m 755 tmp$$
-cd tmp$$
+mkdir -m 755 tmp_gtupsub$$
+cd tmp_gtupsub$$
 
 #  * Scan update directives in the input file and generate a list
 #  * of the subroutines required.
@@ -223,6 +223,6 @@ update $lnum usrlib $cwd/$infil $ulib outfil
 
 mv outfil ../$outfil
 cd ..
-rm -r tmp$$
+# rm -r tmp_gtupsub$$
 
 exit

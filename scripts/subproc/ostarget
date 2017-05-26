@@ -77,6 +77,17 @@ if [ "$subdirt" = 'bin' ] ; then
             *) unset OsTrgt_OS   ;;
     esac
 
+  elif [ "$SITE_ID" = 'DrvlSC' ] ; then
+
+    case $OS in
+        Linux) if [ `uname -m | cut -d'_' -f2` = '64' ] ; then
+                 OsTrgt_OS="linux64" 
+               else
+                 OsTrgt_OS="linux" 
+               fi                ;;
+            *) unset OsTrgt_OS   ;;
+    esac
+
   elif [ "$SITE_ID" = Victoria ] ; then 
    
       case $OS in
@@ -144,6 +155,17 @@ elif [ "$subdirt" = 'executables' ] ; then
             *) unset OsTrgt_OS           ;;
     esac
 
+  elif [ "$SITE_ID" = 'DrvlSC' ] ; then
+
+    case $OS in
+        Linux) if [ `uname -m | cut -d'_' -f2` = '64' ] ; then
+                OsTrgt_OS="linux64"
+               else
+                OsTrgt_OS="linux"         
+               fi                        ;;
+            *) unset OsTrgt_OS           ;;
+    esac
+
   elif [ "$SITE_ID" = Victoria ] ; then 
    
     case $OS in
@@ -194,10 +216,29 @@ elif [ "$subdirt" = 'executables' ] ; then
 
 fi
 if [ -n "$OsTrgt_OS" ] ; then
- if [ "$subdirt" = 'bin' ] ; then
-  echo "_${OsTrgt_OS}"
- elif [ "$subdirt" = 'executables' ] ; then
-# echo "${OsTrgt_OS}_"
-  echo "${OsTrgt_OS}"
+ if [ "$SITE_ID" = 'DrvlSC' ] ; then
+  HOSTID=${HOSTID:-`hostname | cut -d'.' -f1 `}
+  ClstrTyp=''
+  case ${HOSTID} in
+         xc1*|xc2*) ClstrTyp='xc_'     ;;
+        #pp1*|pp2*) ClstrTyp='ppp_'    ;;
+         usr-svc-sci-cnt*|gpsc-*) ClstrTyp='gpsc_'  ;;
+            *) : ;;
+  esac
+  if [ "$subdirt" = 'bin' ] ; then
+   # echo "_${OsTrgt_OS}"
+   echo "_${ClstrTyp}${OsTrgt_OS}"
+  elif [ "$subdirt" = 'executables' ] ; then
+ # echo "${OsTrgt_OS}_"
+   # echo "${OsTrgt_OS}"
+   echo "${ClstrTyp}${OsTrgt_OS}"
+  fi
+ else
+  if [ "$subdirt" = 'bin' ] ; then
+   echo "_${OsTrgt_OS}"
+  elif [ "$subdirt" = 'executables' ] ; then
+ # echo "${OsTrgt_OS}_"
+   echo "${OsTrgt_OS}"
+  fi
  fi
 fi

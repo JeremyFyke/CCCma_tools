@@ -63,7 +63,15 @@
 #pr    PRIMARY
 #pr 
 #pr
-#pr      Note: One of 'ha/sp/po/ca/mz' is to be specified.
+#pr      Note: One of 'ha/sp/po/ca/mz/hr/br/p1/p2' is to be specified.
+#pr
+#pr    hare/hr  = to target job to hare.
+#pr
+#pr    brooks/br  = to target job to brooks.
+#pr
+#pr    ppp1/p1  = to target job to ppp1.
+#pr
+#pr    ppp2/p2  = to target job to ppp2.
 #pr
 #pr    hadar/ha = to target job to IBM (hadar).
 #pr
@@ -150,7 +158,7 @@
 #pr
 #pr        febg = switch to execute job in background mode
 #pr               without going through batch mode (='no'/'yes')
-#pr 
+#pr
 #pr        wait = switch valid only in combination with "febg=yes"
 #pr               to run the job as part of the current interactive
 #pr               session and wait for it to complete (='no'/'yes')
@@ -212,6 +220,10 @@ do
   case $arg in
             -*) set $arg                     ;;
            *=*) eval "$arg"                  ;;
+       hare|hr) mdest=${mdest:='hare'}     ;;
+       brooks|br) mdest=${mdest:='brooks'}     ;;
+       ppp1|p1) mdest=${mdest:='ppp1'}     ;;
+       ppp2|p2) mdest=${mdest:='ppp2'}     ;;
        hadar|ha) mdest=${mdest:='hadar'}     ;;
        spica|sp) mdest=${mdest:='spica'}     ;;
      pollux|po) mdest=${mdest:='pollux'}     ;;
@@ -287,9 +299,13 @@ fi
 
 while [ -z "$mdest" ]
 do
-  echo "please enter a destination; ha/sp/po/ca/mz: > \\c"
+  echo "please enter a destination; ha/sp/po/ca/mz/hr/br/p1/p2: > \\c"
   read tmdest
   case $tmdest in
+       hare|hr) mdest='hare'                  ;;
+     brooks|br) mdest='brooks'                  ;;
+       ppp1|p1) mdest='ppp1'                  ;;
+       ppp2|p2) mdest='ppp2'                  ;;
       hadar|ha) mdest='hadar'                  ;;
       spica|sp) mdest='spica'                  ;;
      pollux|po) mdest='pollux'                 ;;
@@ -302,6 +318,10 @@ done
 #  * Exit if parameter for mdest not suitable.
 
 if [ "$SITE_ID" = 'Dorval' -a "$mdest" != 'pollux' -a "$mdest" != 'mez' -a "$mdest" != 'castor' -a "$mdest" != 'hadar' -a "$mdest" != 'spica' -a "$HOSTIDf" != 'jou' ] ; then
+  echo "Invalid argument for machine destination $mdest"
+  exit 3
+fi
+if [ "$SITE_ID" = 'DrvlSC' -a "$mdest" != 'hare' -a "$mdest" != 'brooks' -a "$mdest" != 'ppp1' -a "$mdest" != 'ppp2' -a "$mdest" != 'gpsc' ] ; then
   echo "Invalid argument for machine destination $mdest"
   exit 3
 fi
@@ -328,6 +348,10 @@ if [ "$float" = '_float2' ] ; then
    echo "" ; echo "  archsub: Sorry, float2 switch can only be used on mez,castor,hadar,spica and pollux !"
    exit 7
  fi
+ if [ "$SITE_ID" = 'DrvlSC' -a "$mdest" != 'hare' -a "$mdest" != 'brooks' -a "$mdest" != 'ppp1' -a "$mdest" != 'ppp2' -a "$mdest" != 'gpsc' ] ; then
+   echo "" ; echo "  archsub: Sorry, float2 switch can only be used on hare,brooks,ppp1,ppp2 and gpsc !"
+   exit 7
+ fi
  if [ \( "$SITE_ID" = 'Downsview' -a "$OS" != 'Linux' \) -o \( "$SITE_ID" = 'Victoria' -a "$OS" != 'Linux' \) ] ; then
   echo "" ; echo "  archsub: Sorry, float2 switch is not a suitable option!"
   exit 8
@@ -336,6 +360,7 @@ fi
 
 if [ \( "$float" = '_openmp' -o "$float" = '_float1_openmp' \) -a \(  \
      \( "$SITE_ID" = 'Dorval' -a "$mdest" != 'mez' -a "$mdest" != 'castor' -a "$mdest" != 'hadar' -a "$mdest" != 'spica' -a "$mdest" != 'pollux' -a "$HOSTIDf" != 'jou' \) -o \
+     \( "$SITE_ID" = 'DrvlSC' -a "$mdest" != 'hare' -a "$mdest" != 'brooks' -a "$mdest" != 'ppp1' -a "$mdest" != 'ppp2' -a "$mdest" != 'gpsc' \) -o \
      \( "$SITE_ID" = 'Downsview' -a "$OS" != 'Linux' \) -o       \
      \( "$SITE_ID" = 'Victoria' -a "$OS" != 'Linux'     \)  \) ] ; then
 
@@ -372,7 +397,14 @@ fi
 
 # setup for proper batch queue
  
-if [ "$mdest" = 'hadar' ] ; then
+if [ "$mdest" = 'hare' -o "$mdest" = 'brooks' -o "$mdest" = 'ppp1' -o "$mdest" = 'ppp2' -o "$mdest" = 'gpsc' ] ; then
+ queue=${queue:="$mdest"}
+ Azminmem_mb=2000
+ mem=${mem:="$Azminmem_mb"}
+ if [ "$mem" -lt "$Azminmem_mb" ] ; then
+   mem="$Azminmem_mb"
+ fi
+elif [ "$mdest" = 'hadar' ] ; then
  queue=${queue:='hadar'}
  Azminmem_mb=2000
  mem=${mem:="$Azminmem_mb"}
@@ -465,7 +497,7 @@ fi
 if [ "$all" = 'yes' ] ; then
   Cwd=`pwd`
   Stamp="${HOSTID}_"`date +%Y%j%H%M%S`
-  if [ "$SITE_ID" != 'Dorval' -a "$OS" = 'Linux' ] ; then
+  if [ "$SITE_ID" != 'Dorval' -a "$SITE_ID" != 'DrvlSC' -a "$OS" = 'Linux' ] ; then
    Tmpdir="/tmp/tmp_archsub_$$_$Stamp" 
   else
    Tmpdir="$CCRNTMP/tmp_archsub_$$_$Stamp" 
@@ -506,7 +538,7 @@ mv ../fil_src ./fil_src
 #  * Copy the following batch script as first part of batch submission
 #  * job (to be followed by in-lined source code).
 
-if [ "$SITE_ID" != 'Dorval' -a "$OS" = 'Linux' ] ; then
+if [ "$SITE_ID" != 'Dorval' -a "$SITE_ID" != 'DrvlSC' -a "$OS" = 'Linux' ] ; then
 cat << woof1 > joba
 #!/bin/sh
 echo ; echo "                  Beginning of \${HOSTID} job:" \`date\` ; echo
@@ -672,6 +704,9 @@ set -x
  elif [ "$f90mod" = 'yes' -a "\$OS" = 'Linux' -a \( "\$SITE_ID" = 'Dorval' -o "\$SITE_ID" = 'Downsview' \) ] ; then
  #XtRa=" -Mfixed -module \$xdir/${afname}_mod_dir"
   XtRa=' -Mfixed '
+ elif [ "$f90mod" = 'yes' -a "\$OS" = 'Linux' -a "\$SITE_ID" = 'DrvlSC' ] ; then
+ #XtRa=" -Mfixed -module \$xdir/${afname}_mod_dir"
+  XtRa=' -fixed '
  else
   XtRa=''
  fi
@@ -838,7 +873,7 @@ if [ "$febg" = 'no' ] ; then
 #qsub -q $queue Job -lT $time -lM ${mem}mb -eo -o "$OUTPUTQ/${afname}-ar.$$" \
  cd $HOME/tmp
  
- qsub -q $queue BATCH_job_archsub_$Stamp_$$ -lT $time -lM ${mem}mb -eo -o "$OUTPUTQ/${afname}-ar.$$" \
+ $CCCQSUB -q $queue BATCH_job_archsub_$Stamp_$$ -lT $time -lM ${mem}mb -eo -o "$OUTPUTQ/${afname}-ar.$$" \
       -r $nqs_jobname
 #     -r "${afname}-ar"
  cd $Pwd
@@ -856,7 +891,7 @@ else
    echo "rm -f /tmp/tmp_archsub_job$$" >> /tmp/tmp_archsub_job$$
    # echo "OUTPUTQ="$OUTPUTQ
    if [ "$wait" = 'yes' ] ; then
-    /tmp/tmp_archsub_job$$ > $OUTPUTQ/${afname}-ar.$$ 2>$OUTPUTQ/${afname}-ar.$$ 
+    /tmp/tmp_archsub_job$$ > $OUTPUTQ/${afname}-ar.$$ 2>$OUTPUTQ/${afname}-ar.$$
    else
     nohup /tmp/tmp_archsub_job$$ > $OUTPUTQ/${afname}-ar.$$ 2>$OUTPUTQ/${afname}-ar.$$ &
    fi
@@ -864,7 +899,7 @@ else
    mv Job  $CCRNTMP/tmp_archsub_job$$
    echo "rm -f $CCRNTMP/tmp_archsub_job$$" >> $CCRNTMP/tmp_archsub_job$$
    if [ "$wait" = 'yes' ] ; then
-    $CCRNTMP/tmp_archsub_job$$ > $OUTPUTQ/${afname}-ar.$$ 2>$OUTPUTQ/${afname}-ar.$$ 
+    $CCRNTMP/tmp_archsub_job$$ > $OUTPUTQ/${afname}-ar.$$ 2>$OUTPUTQ/${afname}-ar.$$
    else
     nohup $CCRNTMP/tmp_archsub_job$$ > $OUTPUTQ/${afname}-ar.$$ 2>$OUTPUTQ/${afname}-ar.$$ &
    fi

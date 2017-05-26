@@ -230,7 +230,7 @@ else
 fi
 
 if [ -n "$lvcode_dir" ] ; then
- if [ "$SITE_ID" = 'Dorval' ] ; then
+ if [ "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ] ; then
   if [ ! -d "$CCRNSRC/$lvcode_dir/." ] ; then
    echo "" ; echo "  genabs: $CCRNSRC/$lvcode_dir is not a valid subdirectory!"
    exit 5  
@@ -303,7 +303,6 @@ if [ ! -d "${dir}/." ] ; then
   if [ "$SITE_ID" = 'Dorval' ] ; then
     chgrp $fil_grpname $dir
   fi
- #chmod ug+rx $dir
   chmod a+rx $dir
 fi
 

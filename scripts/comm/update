@@ -246,8 +246,13 @@ export Updt_xpndme
 #  * Move into a temporary directory to execute the script.
 
 Ustamp="${HOSTID}_"`date +%Y%j%H%M%S`
-mkdir $HOME/tmp/tmp_update_$$_$Ustamp
-cd $HOME/tmp/tmp_update_$$_$Ustamp
+if [ "$SITE_ID" = 'DrvlSC' ] ; then
+ mkdir $CCRNTMP/tmp_update_$$_$Ustamp
+ cd $CCRNTMP/tmp_update_$$_$Ustamp
+else
+ mkdir $HOME/tmp/tmp_update_$$_$Ustamp
+ cd $HOME/tmp/tmp_update_$$_$Ustamp
+fi
  
 #  * Place list of comdecks and decks to be modified and/or extracted in
 #  * file "decks.list" and compile a list of conditional definition 
@@ -415,7 +420,11 @@ for file in $decks_list
    chmod u+w $file 2>/dev/null
   fi
  done
-cd $HOME/tmp/tmp_update_$$_$Ustamp
+if [ "$SITE_ID" = 'DrvlSC' ] ; then
+ cd $CCRNTMP/tmp_update_$$_$Ustamp
+else
+ cd $HOME/tmp/tmp_update_$$_$Ustamp
+fi
 chmod u+w * 2>/dev/null
 
 #  * Extract user defined decks from the input file. Decks with the same
