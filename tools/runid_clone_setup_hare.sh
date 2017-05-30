@@ -1,6 +1,6 @@
 #! /bin/sh
 # set -x
-# This "runid_clone_setup.sh" script is to be put,
+# This "runid_clone_setup_hare.sh" script is to be put,
 # revised as needed, and invoked from the same 
 # subdirectory where "runid" base runid resides.
 
@@ -10,59 +10,60 @@ Run_Base_dir=`pwd`
 # RUNID
 runid='gcm18_02xxx' ; export runid
 # target host
-hst='hadar' ; export hst
-RUNPATH=${RUNPATH:-'/fs/dev/crb/had03/data'} ; export RUNPATH
-RUNPATH_ROOT="$RUNPATH/`whoami`" ; export RUNPATH_ROOT
+hst='hare' ; export hst
+RUNPATH_ROOT=${RUNPATH_ROOT:-"/space/hall1/work/eccc/crd/ccrn"} ; export RUNPATH_ROOT
+RUNPATH="$RUNPATH_ROOT/users/`whoami`" ; export RUNPATH
 
 # Specify repos and versions to checkout. Could be command line options.
 # CCCma_tools "git" version 
 CCCma_TOOLS_REPO=git@gitlab.science.gc.ca:CanESM/CCCma_tools.git
-CCCma_TOOLS_VER=${CCCma_TOOLS_VER:-'master'} ; export CCCma_TOOLS_VER
+CCCma_TOOLS_VER=${CCCma_TOOLS_VER:-'CanESM5_XC40_conversion'} ; export CCCma_TOOLS_VER
 # CanAM "git" version
 CanAM_REPO=git@gitlab.science.gc.ca:CanESM/CanAM.git
-CanAM_VER=${CanAM_VER:-'master'} ; export CanAM_VER
+CanAM_VER=${CanAM_VER:-'CanESM5_XC40_conversion'} ; export CanAM_VER
 # CanDIAG "git" version
 CanDIAG_REPO=git@gitlab.science.gc.ca:CanESM/CanDIAG.git
-CanDIAG_VER=${CanDIAG_VER:-'master'} ; export CanDIAG_VER
+CanDIAG_VER=${CanDIAG_VER:-'CanESM5_XC40_conversion'} ; export CanDIAG_VER
 
 # ============ What follows should be OK as is:
 
-RUNID_ROOT="$RUNPATH_ROOT/PRODUCTION/${runid}" ; export RUNID_ROOT
-CCRNSRC="$RUNID_ROOT" ; export CCRNSRC
-
-# File to use under "$RUNPATH_ROOT/PRODUCTION/${runid}/generic"
-# in setting up "env_setup_file" file under the same subdirectory
-# where the latter will be executed to setup the run environment.
-
-generic_env_setup_file="${hst}_aix_setup_profile" ; export generic_env_setup_file
-
-if [ -d "$RUNPATH_ROOT/PRODUCTION/${runid}/." ] ; then
- echo "Sorry; $RUNPATH_ROOT/PRODUCTION/${runid} already exists!"
+# Ensure "$RUNPATH_ROOT" valid setting.
+if [ -n "$RUNPATH_ROOT" -a -d "$RUNPATH_ROOT/." ; then
+ :
+else
+ echo "Problem: Invalid $RUNPATH_ROOT subdirectory !"
  exit 1
 fi
-
-# Create $RUNPATH_ROOT/PRODUCTION/${runid} and other subdirectories
-# underneath it, and chekout code for CCCma_tools,CanAM,CanDiag, ...
-# from "git" repository into it.
-#!!!!!!!!
-
-echo "=== Proceed in creating subdirectories and get needed code "
-echo "    from git repositories: Start at `date`" 
-#
-
 # Ensure "$RUNPATH" valid setting.
 if [ -n "$RUNPATH" -a -d "$RUNPATH/." ] ; then
- # RUNPATH_ROOT="$RUNPATH/`whoami`" ; export RUNPATH_ROOT
- RUNPATH_ROOT=${RUNPATH_ROOT:-"$RUNPATH/`whoami`"} ; export RUNPATH_ROOT
+ :
 else
  echo "Problem: Invalid RUNPATH=$RUNPATH !"
  exit 1
 fi
-[ ! -d "$RUNPATH_ROOT/." ] && mkdir -m 1755 $RUNPATH_ROOT || :
-if [ ! -d "$RUNPATH_ROOT/." ] ; then
- echo "Problem: Invalid $RUNPATH_ROOT subdirectory !"
+
+
+# File to use under "$RUNPATH/PRODUCTION/${runid}/generic"
+# in setting up "env_setup_file" file under the same subdirectory
+# where the latter will be executed to setup the run environment.
+
+generic_env_setup_file="${hst}_linux_setup_profile" ; export generic_env_setup_file
+
+RUNID_ROOT="$RUNPATH/PRODUCTION/${runid}" ; export RUNID_ROOT
+CCRNSRC="$RUNID_ROOT" ; export CCRNSRC
+
+if [ -d "$RUNID_ROOT/." ] ; then
+ echo "Sorry; $RUNID_ROOT already exists!"
  exit 1
 fi
+
+# Create $RUNID_ROOT and other subdirectories underneath it, and chekout 
+# code for CCCma_tools,CanAM,CanDiag, ...
+# from "git" repository into it.
+
+echo "=== Proceed in creating subdirectories and get needed code "
+echo "    from git repositories: Start at `date`" 
+#
 
 [ ! -d "$RUNID_ROOT/." ]  && mkdir -p -m 1755 $RUNID_ROOT || :
 if [ -d "$RUNID_ROOT/." ] ; then
@@ -76,18 +77,15 @@ if [ -d "$RUNID_ROOT/." ] ; then
  RTEXTBLS="$RUNID_ROOT/executables" ; export RTEXTBLS
  [ ! -d "$RTEXTBLS/." ] && mkdir -m 1755 $RTEXTBLS 
  SCRIPTS="$RUNID_ROOT/scripts" ; export SCRIPTS
- # [ ! -d "$SCRIPTS/." ] && mkdir -m 1755 $SCRIPTS 
 
- ### Skip creating "$CCRNSRC/source" since it's handled further below
- # [ ! -d "$CCRNSRC/source/." ] && mkdir -m 1755 $CCRNSRC/source 
-
- CCRNOPT="$RUNID_ROOT" ; export CCRNOPT
+ # CCRNOPT="$RUNID_ROOT" ; export CCRNOPT
+ CCRNOPT="/home/scrd102" ; export CCRNOPT
  CCRNOPTBIN="$CCRNOPT/package/bin" ; export CCRNOPTBIN
  RUNID_BIN="$RUNID_ROOT/bin" ; export RUNID_BIN
  [ ! -d "$RUNID_BIN/." ] && mkdir -m 1755 $RUNID_BIN 
  RUNID_LIB="$RUNID_ROOT/lib" ; export RUNID_LIB
  [ ! -d "$RUNID_LIB/." ] && mkdir -m 1755 $RUNID_LIB 
- SITE_ID='Dorval' ; export SITE_ID
+ SITE_ID='DrvlSC' ; export SITE_ID
  
 else
  echo "Problem: Invalid $RUNID_ROOT subdirectory !"
@@ -95,9 +93,8 @@ else
 fi
  
 cd $RUNID_ROOT
-# ln -s $SCRIPTS scripts_aix
-ln -s scripts scripts_aix
-ln -s source source_aix
+ln -s scripts scripts_linux
+ln -s source source_linux
 
 # Checkout targeted git repositories 
 
@@ -195,13 +192,12 @@ rm -rf $TMP_CHK
 
 printf "\n\n *** \n  Successfully checked out CanAM ${CanAM_VER} and CanDIAG ${CanDIAG_VER} into TMPSRC. \n\n"
 
-#XXXXXXXXXXXXXXX
 #
-[ ! -d "./bin_aix/." ] && mkdir -m 1755 bin_aix || :
+[ ! -d "./bin_xc_linux64/." ] && mkdir -m 1755 bin_xc_linux64 || :
 hash -r
-DFLTPATH="/usr/bin:/etc:/usr/sbin:/usr/ucb:/usr/bin/X11:/sbin:/usr/java14/jre/bin:/usr/java14/bin:/usr/lpp/LoadL/full/bin:/opt/ssm/all/bin:/opt/ssm/aix53-ppc-64/bin:/opt/ssm/aix53-ppc-32/bin:/opt/ssm/aix51-ppc-32/bin:/opt/csm/bin:/usr/vac/bin:/usr/vacpp/bin:/usr/lpp/LoadL/scheduler/full/bin:/opt/freeware/bin:/opt/ssm/totalview_8.15.7.6_aix53-ppc-64/bin:/usr/lpp/mmfs/bin" ; export DFLTPATH
-# PATH=`$SCRIPTS/subproc/clnstrng "$RUNID_ROOT/bin_aix:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS:$RTEXTBLS/svpgm:$CCRNOPTBIN:$RTEXTBLS/lopgmhr:$DFLTPATH" ':'` ; export PATH
-PATH="$RUNID_ROOT/bin_aix:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS:$RTEXTBLS/svpgm:$CCRNOPTBIN:$RTEXTBLS/lopgmhr:$DFLTPATH" ; export PATH
+DFLTPATH='/opt/pbs/13.0.401.160392/bin:/opt/cray/rca/1.0.0-2.0502.60530.1.62.ari/bin:/opt/cray/alps/5.2.4-2.0502.9774.31.11.ari/sbin:/opt/cray/dvs/2.5_0.9.0-1.0502.2188.1.116.ari/bin:/opt/cray/xpmem/0.1-2.0502.64982.5.3.ari/bin:/opt/cray/pmi/5.0.10-1.0000.11050.0.0.ari/bin:/opt/cray/ugni/6.0-1.0502.10863.8.29.ari/bin:/opt/cray/udreg/2.3.2-1.0502.10518.2.17.ari/bin:/opt/cray/craype/2.5.4/bin:/opt/cray/cce/8.4.6/cray-binutils/x86_64-unknown-linux-gnu/bin:/opt/cray/cce/8.4.6/craylibs/x86-64/bin:/opt/cray/cce/8.4.6/cftn/bin:/opt/cray/cce/8.4.6/CC/bin:/opt/cray/switch/1.0-1.0502.60522.1.61.ari/bin:/opt/cray/eslogin/eswrap/1.3.3-1.020200.1278.0/bin:/opt/modules/3.2.10.3/bin:/home/scrd103/bin:/usr/local/bin:/usr/bin:/bin:/usr/bin/X11:/usr/X11R6/bin:/usr/games:/usr/lib/mit/bin:/usr/lib/mit/sbin:/sbin:/usr/sbin:/usr/lib/qt3/bin:/opt/dell/srvadmin/bin:/opt/cray/bin' ; export DFLTPATH
+# PATH=`$SCRIPTS/subproc/clnstrng "$RUNID_ROOT/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS:$RTEXTBLS/svpgm:$CCRNOPTBIN:$RTEXTBLS/lopgmhr:$DFLTPATH" ':'` ; export PATH
+PATH="$RUNID_ROOT/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS:$RTEXTBLS/svpgm:$CCRNOPTBIN:$RTEXTBLS/lopgmhr:$DFLTPATH" ; export PATH
 hash -r
 
 cd $RUNID_ROOT
@@ -209,8 +205,6 @@ if [ ! -d "$RUNID_ROOT/source/." -a ! -d "$RUNID_ROOT/scripts/." ] ; then
  [ -d "$RUNID_ROOT/TMPSRC/." ] && mv $RUNID_ROOT/TMPSRC/* $RUNID_ROOT  && rmdir TMPSRC || exit 1
  PATH=`$SCRIPTS/subproc/clnstrng "$PATH" ':'` ; export PATH
  hash -r
- #### Temporary fix...
- [ -d "$RUNID_ROOT/cccjob_dir/." -a ! -d "$RUNID_ROOT/cccjob_dir/pub/." ] && ( cd  $RUNID_ROOT/cccjob_dir ; ln -s /home/crb_ccrn/pollux/acrn/016/source_env/cccjob_dir/pub pub  || : ) || :
 else
  echo "Sorry; source and/or scripts subdirectory exists already!"
  exit 1
@@ -224,7 +218,6 @@ else
   echo "Attempt setting up generic/env_setup_file from $RUNID_ROOT/generic/$generic_env_setup_file "
   (\rm -f $RUNID_ROOT/generic/env_setup_file || : )
  echo " echo ' -- env_setup_file setup underway -- ' " > $RUNID_ROOT/generic/env_setup_file
- echo " RUNPATH=$RUNPATH ; export RUNPATH
  CanAM_VER=$CanAM_VER ; export CanAM_VER
  CanDIAG_VER=$CanDIAG_VER ; export CanDIAG_VER
  CCCma_TOOLS_VER=$CCCma_TOOLS_VER ; export CCCma_TOOLS_VER
@@ -252,11 +245,11 @@ echo "=== End of cloning at `date`"
 #!!!!!
 
 
-if [ -s "$RUNPATH_ROOT/PRODUCTION/${runid}/tools/compile_CanDIAG_${hst}" ] ; then
- cd $RUNPATH_ROOT/PRODUCTION/${runid}/tools
+if [ -s "$RUNPATH/PRODUCTION/${runid}/tools/compile_CanDIAG_${hst}" ] ; then
+ cd $RUNPATH/PRODUCTION/${runid}/tools
  # Attempt creating needed program executables under "executables" subdirectory.
  time ./compile_CanDIAG_${hst}
- [ -s "$RUNPATH_ROOT/PRODUCTION/${runid}/generic/env_setup_file" ] && echo "Setup file to target: $RUNPATH_ROOT/PRODUCTION/${runid}/generic/env_setup_file" || :
+ [ -s "$RUNPATH/PRODUCTION/${runid}/generic/env_setup_file" ] && echo "Setup file to target: $RUNPATH/PRODUCTION/${runid}/generic/env_setup_file" || :
 else
- echo "Missing expected $RUNPATH_ROOT/PRODUCTION/${runid}/tools/compile_CanDIAG_${hst} file!"
+ echo "Missing expected $RUNPATH/PRODUCTION/${runid}/tools/compile_CanDIAG_${hst} file!"
 fi
