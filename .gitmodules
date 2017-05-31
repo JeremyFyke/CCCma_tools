@@ -4,3 +4,6 @@
 [submodule "ccc2nc_dir"]
 	path = ccc2nc_dir
 	url = /users/tor/acrn/src/ccc2nc_dir/nccrip.git
+[submodule "cccmake"]
+	path = cccmake
+	url = git@gitlab.science.gc.ca:CCCma_tools/cccmake.git
