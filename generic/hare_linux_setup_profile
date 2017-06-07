@@ -29,7 +29,7 @@ USER=${USER:-`/usr/bin/whoami`} ; export  USER
 GRP=`id | sed -e 's/^.* gid=[0-9]*(//' | sed -e 's/) .*$//g'`
 NAME=${NAME:-`/usr/bin/whoami`} ; export NAME
 HOSTHW="`uname -m | tr '[a-z]' '[A-Z]'`" ; export HOSTHW
-HOSTID=${HOSTID:-`/usr/bin/hostname| cut -d'.' -f1 `} ; export HOSTID
+HOSTID=${HOSTID:-`/bin/hostname| cut -d'.' -f1 `} ; export HOSTID
 HOSTIDf=`echo $HOSTID | cut -c 1-3` ; export HOSTIDf
 CCRNINFO="$CCRNSRC/info" ; export CCRNINFO
 CCRNSTD="$CCRNSRC/scripts_linux64/comm" ; export CCRNSTD
@@ -57,6 +57,12 @@ export CCCQSUB='cccqsub'
 
 EVF90='ftn' ; export EVF90
 ### # load env domain
+# DFLTPATH=`$SCRIPTS/subproc/clnstrng "$HOME/bin:$HOME/bin_xc_linux64:$PATH:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" ':'`
+# PATH="$DFLTPATH" ; export PATH
+if [ -z "$DFLTPATH" ] ; then
+ DFLTPATH='/opt/pbs/13.0.401.160392/bin:/opt/cray/rca/1.0.0-2.0502.60530.1.62.ari/bin:/opt/cray/alps/5.2.4-2.0502.9774.31.11.ari/sbin:/opt/cray/dvs/2.5_0.9.0-1.0502.2188.1.116.ari/bin:/opt/cray/xpmem/0.1-2.0502.64982.5.3.ari/bin:/opt/cray/pmi/5.0.10-1.0000.11050.0.0.ari/bin:/opt/cray/ugni/6.0-1.0502.10863.8.29.ari/bin:/opt/cray/udreg/2.3.2-1.0502.10518.2.17.ari/bin:/opt/cray/craype/2.5.4/bin:/opt/cray/cce/8.4.6/cray-binutils/x86_64-unknown-linux-gnu/bin:/opt/cray/cce/8.4.6/craylibs/x86-64/bin:/opt/cray/cce/8.4.6/cftn/bin:/opt/cray/cce/8.4.6/CC/bin:/opt/cray/switch/1.0-1.0502.60522.1.61.ari/bin:/opt/cray/eslogin/eswrap/1.3.3-1.020200.1278.0/bin:/opt/modules/3.2.10.3/bin:/usr/local/bin:/usr/bin:/bin:/usr/bin/X11:/usr/X11R6/bin:/usr/games:/usr/lib/mit/bin:/usr/lib/mit/sbin:/sbin:/usr/sbin:/usr/lib/qt3/bin:/opt/dell/srvadmin/bin:/opt/cray/bin' ; export DFLTPATH
+#PATH=`$SCRIPTS/subproc/clnstrng "$RUNID_ROOT/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS:$RTEXTBLS/svpgm:$CCRNOPTBIN:$RTEXTBLS/lopgm_r8i8:$CCRNSRC/source${OSbin}/$DEFDIAG:$DFLTPATH" ':'` ; export PATH
+fi
 if [ -z "$SSMUSE_PLATFORMS" ] ; then
  . /fs/ssm/main/env/ssmuse-boot.sh
 fi
@@ -70,11 +76,12 @@ LD_LIBRARY_PATH=`$SCRIPTS/subproc/clnstrng "${LD_LIBRARY_PATH}" ':'` ; export LD
 if [ -z "$F_UFMTENDIAN" ] ; then
  F_UFMTENDIAN='big' ; export F_UFMTENDIAN
 fi
-. ssmuse-sh -d main/opt/sscp/sscp-0.37
-# DFLTPATH=`$SCRIPTS/subproc/clnstrng "$HOME/bin:$HOME/bin_xc_linux64:$PATH:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" ':'`
-# PATH="$DFLTPATH" ; export PATH
-DFLTPATH='/opt/pbs/13.0.401.160392/bin:/opt/cray/rca/1.0.0-2.0502.60530.1.62.ari/bin:/opt/cray/alps/5.2.4-2.0502.9774.31.11.ari/sbin:/opt/cray/dvs/2.5_0.9.0-1.0502.2188.1.116.ari/bin:/opt/cray/xpmem/0.1-2.0502.64982.5.3.ari/bin:/opt/cray/pmi/5.0.10-1.0000.11050.0.0.ari/bin:/opt/cray/ugni/6.0-1.0502.10863.8.29.ari/bin:/opt/cray/udreg/2.3.2-1.0502.10518.2.17.ari/bin:/opt/cray/craype/2.5.4/bin:/opt/cray/cce/8.4.6/cray-binutils/x86_64-unknown-linux-gnu/bin:/opt/cray/cce/8.4.6/craylibs/x86-64/bin:/opt/cray/cce/8.4.6/cftn/bin:/opt/cray/cce/8.4.6/CC/bin:/opt/cray/switch/1.0-1.0502.60522.1.61.ari/bin:/opt/cray/eslogin/eswrap/1.3.3-1.020200.1278.0/bin:/opt/modules/3.2.10.3/bin:/home/scrd103/bin:/usr/local/bin:/usr/bin:/bin:/usr/bin/X11:/usr/X11R6/bin:/usr/games:/usr/lib/mit/bin:/usr/lib/mit/sbin:/sbin:/usr/sbin:/usr/lib/qt3/bin:/opt/dell/srvadmin/bin:/opt/cray/bin' ; export DFLTPATH
-PATH=`$SCRIPTS/subproc/clnstrng "$RUNID_ROOT/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS:$RTEXTBLS/svpgm:$CCRNOPTBIN:$RTEXTBLS/lopgm_r8i8:$CCRNSRC/source${OSbin}/$DEFDIAG:$DFLTPATH" ':'` ; export PATH
+if [ type sscp >> /dev/null 2>>/dev/null ] ; then
+ :
+else
+ . ssmuse-sh -d main/opt/sscp/sscp-0.37
+fi
+PATH=`$SCRIPTS/subproc/clnstrng "$RUNID_ROOT/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS:$RTEXTBLS/svpgm:$CCRNOPTBIN:$RTEXTBLS/lopgm_r8i8:$CCRNSRC/source${OSbin}/$DEFDIAG:$PATH" ':'` ; export PATH
 #!!!!!
 # NONQS='yes'
 # export NONQS
@@ -84,8 +91,8 @@ TMPSAVE='on' ; export TMPSAVE
 F77="${EVF90} -r8     -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -Bstatic  -fpe0 -ftrapuv" ; export F77
 F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -Bstatic  -fpe0 -ftrapuv" ; export F77_float2 
 F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_openmp
-F77_float1="${EVF90}         -nbs -WB -axCORE-AVX-I -mcmodel=medium " ; export F77_float1
-F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -mcmodel=medium -fp-model strict -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_float1_openmp
+F77_float1="${EVF90}         -nbs -WB -axCORE-AVX-I " ; export F77_float1
+F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_float1_openmp
  
  
 NO_STOP_MESSAGE='' ; export NO_STOP_MESSAGE

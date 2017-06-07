@@ -42,8 +42,16 @@
 #pr
 #pr    PRIMARY
 #pr   
-#pr      Note: One of 'ha/sp/po/ca/mz'  in Dorval.
+#pr      Note: One of 'ha/sp/po/ca/mz/hr/br/p1/p2'  in Dorval.
 #pr            In Victoria, default destination: "$HOSTID"  for Linux.
+#pr
+#pr          hr = to target job to hare.
+#pr
+#pr          br = to target job to brooks.
+#pr
+#pr          p1 = to target job to ppp1.
+#pr
+#pr          p2 = to target job to ppp2.
 #pr
 #pr          ha = to target job to IBM (hadar).
 #pr
@@ -82,11 +90,15 @@ do
      -x|-v) set $arg                         ;;
        *=*) eval $arg                        ;;
       ed=*) ed=`expr $arg : 'ed=\([0-9]*\)'` ;;
+   hare|hr) mdest=${mdest:='hare'}           ;;
+ brooks|br) mdest=${mdest:='brooks'}         ;;
+   ppp1|p1) mdest=${mdest:='ppp1'}           ;;
+   ppp2|p2) mdest=${mdest:='ppp2'}           ;;
   hadar|ha) mdest=${mdest:='hadar'}          ;;
   spica|sp) mdest=${mdest:='spica'}          ;;
  po|pollux) mdest=${mdest:='pollux'}         ;;
- ca|castor) mdest=${mdest:='castor'}    ;;
-   mz|mez) mdest=${mdest:='mez'}           ;;
+ ca|castor) mdest=${mdest:='castor'}         ;;
+   mz|mez) mdest=${mdest:='mez'}             ;;
     mamccc) mdest=${mdest:='mamccc'}         ;;
       odin) mdest=${mdest:='odin'}           ;;
    climate) mdest=${mdest:='climate'}        ;;
@@ -120,14 +132,19 @@ do
    mdest="$HOSTID"
  elif [ "$SITE_ID" = 'Utor1' -o "$SITE_ID" = 'UOFT' ] ; then
    mdest="$HOSTID"
- elif [ "$SITE_ID" = 'Dorval' ] ; then
-  echo "please enter a destination; ha/sp/po/ca/mz: > \\c"
+ elif [ "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ] ; then
+  echo "please enter a destination; ha/sp/po/ca/mz/mz/hr/br/p1/p2: > \\c"
   read tmdest
   case $tmdest in
-  hadar|ha) mdest='hadar'                ;;
-  spica|sp) mdest='spica'                ;;
+
+   hare|hr) mdest='hare'                ;;
+ brooks|br) mdest='brooks'              ;;
+   ppp1|p1) mdest='ppp1'                ;;
+   ppp2|p2) mdest='ppp2'                ;;
+  hadar|ha) mdest='hadar'               ;;
+  spica|sp) mdest='spica'               ;;
  po|pollux) mdest='pollux'              ;;
- ca|castor) mdest='castor'         ;;
+ ca|castor) mdest='castor'              ;;
     mz|mez) mdest='mez'                 ;;
        *) echo "illegal destination ! " ;;
   esac
@@ -170,11 +187,19 @@ if [ "$nonqs" = 'yes' ] ; then
   fi
 else
   if [ -z "$outfil" ] ; then
-    if [ "$SITE_ID" = 'Dorval' ] ; then
+    if [ "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ] ; then
       outdest="$mdest:/dev/null"
     else
       outdest="/dev/null"
     fi
+  elif [ "$mdest" = 'hare' ] ; then
+    outdest=$OUTPUTQ/delet_${file}.hr.$$
+  elif [ "$mdest" = 'brooks' ] ; then
+    outdest=$OUTPUTQ/delet_${file}.br.$$
+  elif [ "$mdest" = 'ppp1' ] ; then
+    outdest=$OUTPUTQ/delet_${file}.p1.$$
+  elif [ "$mdest" = 'ppp2' ] ; then
+    outdest=$OUTPUTQ/delet_${file}.p2.$$
   elif [ "$mdest" = 'hadar' ] ; then
     outdest=$OUTPUTQ/delet_${file}.ha.$$
   elif [ "$mdest" = 'spica' ] ; then
@@ -188,11 +213,11 @@ else
   else
     outdest=$OUTPUTQ/delet_${file}.$$
   fi
-  line="qsub -q $mdest -lT $time -lM ${mem}mb -r delet -eo -o $outdest "
+  line="$CCCQSUB -q $mdest -lT $time -lM ${mem}mb -r delet -eo -o $outdest "
 fi
 cd $HOME/tmp
-# qsub -q $mdest -lT $time -lM ${mem}mb -r delet.$file \
-# qsub -q $mdest -lT $time -lM ${mem}mb -r delet \
+# $CCCQSUB -q $mdest -lT $time -lM ${mem}mb -r delet.$file \
+# $CCCQSUB -q $mdest -lT $time -lM ${mem}mb -r delet \
 #                -eo -o $outdest <<endjob
 (cat << endjob) | eval "$line"
 #!/bin/sh

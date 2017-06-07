@@ -216,15 +216,16 @@
 
 # set -a
 # Make sure "queue" variable setting in the invoking shell is not used.
-
+# set -x
+Submit3_drctv="$@"
 unset queue runid output_dir 
 delaymin=''
 
 if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then 
  . $CCRNSRC/generic/env_setup_file || : 
-else
- if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
- if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
+# else
+#  if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
+#  if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
 fi
 
 HOSTID=${HOSTID-`hostname | cut -d'.' -f1`}
@@ -240,7 +241,8 @@ AWK=${AWK:-awk}
 #  * Obtain the name of the submission file and any specified option.
 unset file
 
-for arg in $@ 
+# for arg in $@ 
+for arg in $Submit3_drctv
 do
   case $arg in 
           -*) set $arg                       ;;
@@ -1499,11 +1501,11 @@ cat <<endcat >> begin2
 #! $BSHELL
 #@\$
 $setline
-if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then 
- . $CCRNSRC/generic/env_setup_file || : 
-else
- if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
- if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
+if [ -s "\$CCRNSRC/generic/env_setup_file" ] ; then 
+ . \$CCRNSRC/generic/env_setup_file || : 
+# else
+#  if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
+#  # if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
 fi
 # if [ "\$SHELL" = '/bin/bash' -a -z "\$BASH_ENV" -a -f "$HOME/.bashrc_batch" ] ; then
 #  BASH_ENV="$HOME/.bashrc_batch" ; export BASH_ENV ; . $HOME/.bashrc_batch
@@ -1557,11 +1559,11 @@ touch begin1
 cat <<endcat >> begin1
 #! $BSHELL
 # set -x
-if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then 
- . $CCRNSRC/generic/env_setup_file || : 
-else
-if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
-if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
+if [ -s "\$CCRNSRC/generic/env_setup_file" ] ; then 
+ . \$CCRNSRC/generic/env_setup_file || : 
+# else
+#  if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
+#  # if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
 fi
 # if [ "\$SHELL" = '/bin/bash' -a -z "\$BASH_ENV" -a -f "$HOME/.bashrc_batch" ] ; then
 #  BASH_ENV="$HOME/.bashrc_batch" ; export BASH_ENV ; . $HOME/.bashrc_batch

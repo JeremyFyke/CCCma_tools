@@ -16,14 +16,14 @@ RUNPATH_ROOT="$RUNPATH/`whoami`" ; export RUNPATH_ROOT
 
 # Specify repos and versions to checkout. Could be command line options.
 # CCCma_tools "git" version 
-CCCma_TOOLS_REPO=git@gitlab.science.gc.ca:CanESM/CCCma_tools.git
-CCCma_TOOLS_VER=${CCCma_TOOLS_VER:-'master'} ; export CCCma_TOOLS_VER
+CCCma_TOOLS_REPO=git@gitlab.science.gc.ca:CCCma_tools/scripts.git
+CCCma_TOOLS_VER=${CCCma_TOOLS_VER:-'CanESM5'} ; export CCCma_TOOLS_VER
 # CanAM "git" version
 CanAM_REPO=git@gitlab.science.gc.ca:CanESM/CanAM.git
-CanAM_VER=${CanAM_VER:-'master'} ; export CanAM_VER
+CanAM_VER=${CanAM_VER:-'CanESM5'} ; export CanAM_VER
 # CanDIAG "git" version
 CanDIAG_REPO=git@gitlab.science.gc.ca:CanESM/CanDIAG.git
-CanDIAG_VER=${CanDIAG_VER:-'master'} ; export CanDIAG_VER
+CanDIAG_VER=${CanDIAG_VER:-'CanESM5'} ; export CanDIAG_VER
 
 # ============ What follows should be OK as is:
 
@@ -116,52 +116,18 @@ else
   TMP_CHK=$PWD
 fi
 # clone the tools with recursive to get submodules
-git clone --recursive $CCCma_TOOLS_REPO CCCma_tools
+git clone $CCCma_TOOLS_REPO CCCma_tools
 cd CCCma_tools
 git checkout $CCCma_TOOLS_VER
+git submodule init
+git config -l
+git submodule update
 ### NEED TO CALL make to compile any ccc2nc and cccjob binaries here ###
 rm -rf .git # dont want git crud
 rm -rf ccc2nc_dir/.git*
 rm -rf cccjob_dir/.git*
 (pwd ; \ls -ld * )
 mv * $BASE_DIR
-cd $BASE_DIR/cccjob_dir
-
-# This should be in the Makefile, here for now since makefile is bust
-function sync_local {
-          rsync -Ca  --delete-excluded \
-          --chmod=Dg+rx,Fg+r,g+X               \
-          --include '/bin/'                    \
-          --include '/bin/cccjob'              \
-          --include '/bin/cccjob_driver'       \
-          --include '/bin/make_file_name_list' \
-          --include '/bin/data_file_lists'     \
-          --include '/bin/splice_job_string'   \
-          --include '/bin/check_jobs'          \
-          --include '/bin/ncgm2pdf'  \
-          --include '/bin/lsarc'     \
-          --include '/bin/lsdat'     \
-          --include '/bin/days_since'\
-          --include '/bin/qdump'     \
-          --include '/bin/qload'     \
-          --include '/bin/qtrans'    \
-          --include '/bin/qrun'      \
-          --include '/bin/mvcccd'    \
-          --include '/bin/jobdiff'    \
-          --include '/lib/'          \
-          --include '/lib/missing/'  \
-          --include '/lib/jobdefs/'  \
-          --include '/lib/jobdefs/*_jobdef'  \
-          --include '/lib/updates/'  \
-          --include '/lib/libdb_3.3.11_aix51-ppc-64/'  \
-          --include '/lib/libdb_3.3.11_aix51-ppc-64/libdb*'  \
-          --include '*.pm'           \
-          --include 'rcm_PARAMETERS' \
-          --include '*_update'       \
-          --exclude '**' ./ ./pub/
-}
-
-sync_local
 cd $TMP_CHK
 (\rm -rf $TMP_CHK/* || : )
 

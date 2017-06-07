@@ -143,8 +143,13 @@
 
 # set -xv 
 # set -x
-if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
-if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
+rsub3_drctv="$@"
+if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then
+ . $CCRNSRC/generic/env_setup_file || :
+# else
+#  if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
+#  # if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
+fi
 if [ "$SITE_ID" != 'Victoria' -a "$SITE_ID" != 'Dorval' -a "$SITE_ID" != 'DrvlSC' ] ; then
   exec submit3 $* 
 fi
@@ -156,7 +161,8 @@ script=''
 
 #  * Obtain the submission file name and any specified option.
 
-for arg in $@
+# for arg in $@
+for arg in $rsub3_drctv
 do
   case $arg in
        -*) set $arg ; set_opt=$arg                        ;;
@@ -355,7 +361,11 @@ if [ "$SITE_ID" = 'Victoria' -o "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ]
                                        fi ;;
    hr|hare|br|brooks|p1|ppp1|p2|ppp2) if [ "$SITE_ID" = 'DrvlSC' ] 
                                        then
-                                        echo "submit3 $set_opt $target $mdest $script $continue $resume $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome" | ssh $mdest "bash -l"
+                                        if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then
+                                         echo " set -x ; . $CCRNSRC/generic/env_setup_file ; submit3 $set_opt $target $mdest $script $continue $resume $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome" | ssh $mdest "bash -l"
+                                        else
+                                         echo "submit3 $set_opt $target $mdest $script $continue $resume $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome" | ssh $mdest "bash -l"
+                                        fi
                                        else
                                         rsubmit3 $set_opt $target $mdest $script $continue $resume despath=$despath $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome
                                        fi ;;

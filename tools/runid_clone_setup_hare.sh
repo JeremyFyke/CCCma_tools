@@ -16,7 +16,7 @@ RUNPATH="$RUNPATH_ROOT/users/`whoami`" ; export RUNPATH
 
 # Specify repos and versions to checkout. Could be command line options.
 # CCCma_tools "git" version 
-CCCma_TOOLS_REPO=git@gitlab.science.gc.ca:CanESM/CCCma_tools.git
+CCCma_TOOLS_REPO=git@gitlab.science.gc.ca:CCCma_tools/scripts.git
 CCCma_TOOLS_VER=${CCCma_TOOLS_VER:-'CanESM5_XC40_conversion'} ; export CCCma_TOOLS_VER
 # CanAM "git" version
 CanAM_REPO=git@gitlab.science.gc.ca:CanESM/CanAM.git
@@ -28,7 +28,7 @@ CanDIAG_VER=${CanDIAG_VER:-'CanESM5_XC40_conversion'} ; export CanDIAG_VER
 # ============ What follows should be OK as is:
 
 # Ensure "$RUNPATH_ROOT" valid setting.
-if [ -n "$RUNPATH_ROOT" -a -d "$RUNPATH_ROOT/." ; then
+if [ -n "$RUNPATH_ROOT" -a -d "$RUNPATH_ROOT/." ] ; then
  :
 else
  echo "Problem: Invalid $RUNPATH_ROOT subdirectory !"
@@ -95,6 +95,7 @@ fi
 cd $RUNID_ROOT
 ln -s scripts scripts_linux
 ln -s source source_linux
+ln -s source source_xc_linux64
 
 # Checkout targeted git repositories 
 
@@ -113,52 +114,18 @@ else
   TMP_CHK=$PWD
 fi
 # clone the tools with recursive to get submodules
-git clone --recursive $CCCma_TOOLS_REPO CCCma_tools
+git clone $CCCma_TOOLS_REPO CCCma_tools
 cd CCCma_tools
 git checkout $CCCma_TOOLS_VER
+git submodule init
+git config -l
+git submodule update
 ### NEED TO CALL make to compile any ccc2nc and cccjob binaries here ###
 rm -rf .git # dont want git crud
 rm -rf ccc2nc_dir/.git*
 rm -rf cccjob_dir/.git*
 (pwd ; \ls -ld * )
 mv * $BASE_DIR
-cd $BASE_DIR/cccjob_dir
-
-# This should be in the Makefile, here for now since makefile is bust
-function sync_local {
-          rsync -Ca  --delete-excluded \
-          --chmod=Dg+rx,Fg+r,g+X               \
-          --include '/bin/'                    \
-          --include '/bin/cccjob'              \
-          --include '/bin/cccjob_driver'       \
-          --include '/bin/make_file_name_list' \
-          --include '/bin/data_file_lists'     \
-          --include '/bin/splice_job_string'   \
-          --include '/bin/check_jobs'          \
-          --include '/bin/ncgm2pdf'  \
-          --include '/bin/lsarc'     \
-          --include '/bin/lsdat'     \
-          --include '/bin/days_since'\
-          --include '/bin/qdump'     \
-          --include '/bin/qload'     \
-          --include '/bin/qtrans'    \
-          --include '/bin/qrun'      \
-          --include '/bin/mvcccd'    \
-          --include '/bin/jobdiff'    \
-          --include '/lib/'          \
-          --include '/lib/missing/'  \
-          --include '/lib/jobdefs/'  \
-          --include '/lib/jobdefs/*_jobdef'  \
-          --include '/lib/updates/'  \
-          --include '/lib/libdb_3.3.11_aix51-ppc-64/'  \
-          --include '/lib/libdb_3.3.11_aix51-ppc-64/libdb*'  \
-          --include '*.pm'           \
-          --include 'rcm_PARAMETERS' \
-          --include '*_update'       \
-          --exclude '**' ./ ./pub/
-}
-
-sync_local
 cd $TMP_CHK
 (\rm -rf $TMP_CHK/* || : )
 
@@ -218,6 +185,7 @@ else
   echo "Attempt setting up generic/env_setup_file from $RUNID_ROOT/generic/$generic_env_setup_file "
   (\rm -f $RUNID_ROOT/generic/env_setup_file || : )
  echo " echo ' -- env_setup_file setup underway -- ' " > $RUNID_ROOT/generic/env_setup_file
+ echo " RUNPATH=$RUNPATH ; export RUNPATH
  CanAM_VER=$CanAM_VER ; export CanAM_VER
  CanDIAG_VER=$CanDIAG_VER ; export CanDIAG_VER
  CCCma_TOOLS_VER=$CCCma_TOOLS_VER ; export CCCma_TOOLS_VER
@@ -230,10 +198,11 @@ else
  fi
 fi
 if [ ! -s "$Run_Base_dir/rsubx" -a -s "$RUNID_ROOT/generic/env_setup_file" ] ; then
-echo "#! /bin/sh
-. $RUNID_ROOT/generic/env_setup_file
-hash -r " > $Run_Base_dir/rsubx
-echo 'exec rsub  "$*"' >> $Run_Base_dir/rsubx
+echo '#! /bin/sh
+Rsub_dirctv="$*"' > $Run_Base_dir/rsubx
+echo ". $RUNID_ROOT/generic/env_setup_file
+hash -r " >> $Run_Base_dir/rsubx
+echo 'exec rsub  $Rsub_dirctv' >> $Run_Base_dir/rsubx
 chmod a+rx $Run_Base_dir/rsubx 
 echo "Created $Run_Base_dir/rsubx interface script for job submission"
 fi
