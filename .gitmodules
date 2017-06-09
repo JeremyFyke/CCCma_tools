@@ -1,6 +1,9 @@
 [submodule "cccjob_dir"]
 	path = cccjob_dir
-	url = /users/tor/acrn/src/cccjob_dir/cccjob.git
+	url = git@gitlab.science.gc.ca:CCCma_tools/cccjob.git
 [submodule "ccc2nc_dir"]
 	path = ccc2nc_dir
-	url = /users/tor/acrn/src/ccc2nc_dir/nccrip.git
+	url = git@gitlab.science.gc.ca:CCCma_tools/nccrip.git
+[submodule "cccmake"]
+	path = cccmake
+	url = git@gitlab.science.gc.ca:CCCma_tools/cccmake.git
