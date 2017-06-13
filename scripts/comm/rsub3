@@ -362,7 +362,7 @@ if [ "$SITE_ID" = 'Victoria' -o "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ]
    hr|hare|br|brooks|p1|ppp1|p2|ppp2) if [ "$SITE_ID" = 'DrvlSC' ] 
                                        then
                                         if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then
-                                         echo " set -x ; . $CCRNSRC/generic/env_setup_file ; submit3 $set_opt $target $mdest $script $continue $resume $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome" | ssh $mdest "bash -l"
+                                         echo " . $CCRNSRC/generic/env_setup_file ; submit3 $set_opt $target $mdest $script $continue $resume $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome" | ssh $mdest "bash -l"
                                         else
                                          echo "submit3 $set_opt $target $mdest $script $continue $resume $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome" | ssh $mdest "bash -l"
                                         fi
