@@ -79,7 +79,7 @@ fi
 if [ type sscp >> /dev/null 2>>/dev/null ] ; then
  :
 else
- . ssmuse-sh -d /fs/ssm/main/opt/sscp/sscp-0.37
+ . ssmuse-sh -d main/opt/sscp/sscp-0.37
 fi
 PATH=`$SCRIPTS/subproc/clnstrng "$RUNID_ROOT/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS:$RTEXTBLS/svpgm:$CCRNOPTBIN:$RTEXTBLS/lopgm_r8i8:$CCRNSRC/source${OSbin}/$DEFDIAG:$PATH" ':'` ; export PATH
 #!!!!!
