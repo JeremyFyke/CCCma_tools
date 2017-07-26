@@ -1,5 +1,5 @@
 #! /bin/sh
-# set -x
+  set -x
 # This "runid_clone_setup_brooks.sh" script is to be put,
 # revised as needed, and invoked from the same 
 # subdirectory where "runid" base runid resides.
@@ -8,22 +8,18 @@ Run_Base_dir=`pwd`
 
 # =========== Adjust this section as necessary:
 # RUNID
-runid='gcm18_02xxx' ; export runid
+runid='amip01_ad07_jclb005' ; export runid
 # target host
 hst='brooks' ; export hst
 RUNPATH_ROOT=${RUNPATH_ROOT:-"/space/hall2/work/eccc/crd/ccrn"} ; export RUNPATH_ROOT
 RUNPATH="$RUNPATH_ROOT/users/`whoami`" ; export RUNPATH
 
-# Specify repos and versions to checkout. Could be command line options.
-# CCCma_tools "git" version 
-CCCma_TOOLS_REPO=git@gitlab.science.gc.ca:CCCma_tools/scripts.git
-CCCma_TOOLS_VER=${CCCma_TOOLS_VER:-'CanESM5_XC40_conversion'} ; export CCCma_TOOLS_VER
-# CanAM "git" version
-CanAM_REPO=git@gitlab.science.gc.ca:CanESM/CanAM.git
-CanAM_VER=${CanAM_VER:-'CanESM5_XC40_conversion'} ; export CanAM_VER
-# CanDIAG "git" version
-CanDIAG_REPO=git@gitlab.science.gc.ca:CanESM/CanDIAG.git
-CanDIAG_VER=${CanDIAG_VER:-'CanESM5_XC40_conversion'} ; export CanDIAG_VER
+
+## # Specify repos and versions to checkout. Could be command line options.
+# CanESM "git" version
+CanESM_REPO=git@gitlab.science.gc.ca:CanESM/CanESM5.git
+CanESM_VER=${CanESM_VER:-'CanESM5_XC40_conversion'} ; export CanESM_VER
+CanESM_VER=${CanESM_VER:-'b824b27c'} ; export CanESM_VER
 
 # ============ What follows should be OK as is:
 
@@ -93,74 +89,48 @@ else
 fi
  
 cd $RUNID_ROOT
-ln -s scripts scripts_linux
-ln -s source source_linux
-ln -s source source_xc_linux64
 
 # Checkout targeted git repositories 
 
-# Abort if TMPSRC sub-directory already exists, else create it
-if [ -d "TMPSRC" ]; then
-   echo "TMPSRC exists, exiting"
-   exit 1
-else
-  mkdir TMPSRC
-  cd TMPSRC
-  BASE_DIR=$PWD
-  mkdir source
-  SOURCE_DIR="$BASE_DIR/source"
-  mkdir tmp_chkout # temp place to checkout repos
-  cd tmp_chkout
-  TMP_CHK=$PWD
-fi
 # clone the tools with recursive to get submodules
-git clone $CCCma_TOOLS_REPO CCCma_tools
-cd CCCma_tools
-git checkout $CCCma_TOOLS_VER
+git clone $CanESM_REPO canesm
+cd canesm
+git checkout $CanESM_VER
 git submodule init
 git config -l
-git submodule update
-### NEED TO CALL make to compile any ccc2nc and cccjob binaries here ###
-rm -rf .git # dont want git crud
-rm -rf ccc2nc_dir/.git*
-rm -rf cccjob_dir/.git*
-(pwd ; \ls -ld * )
-mv * $BASE_DIR
-cd $TMP_CHK
-(\rm -rf $TMP_CHK/* || : )
+git submodule update --recursive
+cd $RUNID_ROOT/canesm/CCCma_tools
+git submodule init
+git config -l
+git submodule update --recursive
 
-printf "\n\n *** \n  Successfully checked out CCCma_tools ${CCCma_TOOLS_VER} into TMPSRC. \n\n"
+printf "\n\n *** \n  Successfully checked out CanESM5 ${CanESM_VER} into TMPSRC. \n\n"
 
-# clone the AGCM, checkout a specific version, copy contents up.
-git clone $CanAM_REPO CanAM
-cd CanAM
-git checkout $CanAM_VER
-rm -rf .git # dont want git crud
-rm -f Readme.md
-(pwd ; \ls -ld * )
-  mv * $SOURCE_DIR
-cd $TMP_CHK
-(\rm -rf $TMP_CHK/* || : )
+cd $RUNID_ROOT
+ln -s canesm/CCCma_tools/bin_xc_linux64 bin_xc_linux64
+ln -s canesm/CCCma_tools/ccc2nc_dir ccc2nc_dir
+ln -s canesm/CCCma_tools/cccjob_dir cccjob_dir
+ln -s canesm/CCCma_tools/cccmake cccmake
+ln -s canesm/CCCma_tools/generic generic
+ln -s canesm/CCCma_tools/scripts scripts
+ln -s scripts scripts_linux
+ln -s canesm/CCCma_tools/tools tools
 
-# clone the DIAG, checkout a specific version, copy contents up.
-git clone $CanDIAG_REPO CanDIAG
-cd CanDIAG
-git checkout $CanDIAG_VER
-rm -rf .git # dont want git crud
-rm -f Readme.md
-(pwd ; \ls -ld * )
-  cp -rp * $SOURCE_DIR
-## Activate "-P" if warranted
-# cp -rpP * $SOURCE_DIR
-cd $BASE_DIR
+ln -s $RUNID_ROOT/canesm/CanCPL/bin/gitrip $RUNID_BIN/gitrip
 
-rm -rf $TMP_CHK
-(pwd ; \ls -ld * )
-
-printf "\n\n *** \n  Successfully checked out CanAM ${CanAM_VER} and CanDIAG ${CanDIAG_VER} into TMPSRC. \n\n"
+mkdir -m 1755 $RUNID_ROOT/source
+cd $RUNID_ROOT/source
+ln -s ../canesm/CanDIAG/diag4 diag4
+ln -s ../canesm/CanDIAG/lspgm lspgm
+ln -s ../canesm/CanDIAG/lssub lssub
+ln -s ../canesm/CanAM/lsmod lsmod
+cd $RUNID_ROOT
+ln -s source source_linux
+ln -s source source_xc_linux64
+(cd $RUNID_ROOT/canesm/CanDIAG/lssub/model/agcm && ln -s $RUNID_ROOT/canesm/CanAM/lssub/model/agcm/gcm18 gcm18  || : )
 
 #
-[ ! -d "./bin_xc_linux64/." ] && mkdir -m 1755 bin_xc_linux64 || :
+# [ ! -d "./bin_xc_linux64/." ] && mkdir -m 1755 bin_xc_linux64 || :
 hash -r
 DFLTPATH='/opt/pbs/13.0.401.160392/bin:/opt/cray/rca/1.0.0-2.0502.60530.1.62.ari/bin:/opt/cray/alps/5.2.4-2.0502.9774.31.11.ari/sbin:/opt/cray/dvs/2.5_0.9.0-1.0502.2188.1.116.ari/bin:/opt/cray/xpmem/0.1-2.0502.64982.5.3.ari/bin:/opt/cray/pmi/5.0.10-1.0000.11050.0.0.ari/bin:/opt/cray/ugni/6.0-1.0502.10863.8.29.ari/bin:/opt/cray/udreg/2.3.2-1.0502.10518.2.17.ari/bin:/opt/cray/craype/2.5.4/bin:/opt/cray/cce/8.4.6/cray-binutils/x86_64-unknown-linux-gnu/bin:/opt/cray/cce/8.4.6/craylibs/x86-64/bin:/opt/cray/cce/8.4.6/cftn/bin:/opt/cray/cce/8.4.6/CC/bin:/opt/cray/switch/1.0-1.0502.60522.1.61.ari/bin:/opt/cray/eslogin/eswrap/1.3.3-1.020200.1278.0/bin:/opt/modules/3.2.10.3/bin:/home/scrd103/bin:/usr/local/bin:/usr/bin:/bin:/usr/bin/X11:/usr/X11R6/bin:/usr/games:/usr/lib/mit/bin:/usr/lib/mit/sbin:/sbin:/usr/sbin:/usr/lib/qt3/bin:/opt/dell/srvadmin/bin:/opt/cray/bin' ; export DFLTPATH
 # PATH=`$SCRIPTS/subproc/clnstrng "$RUNID_ROOT/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS:$RTEXTBLS/svpgm:$CCRNOPTBIN:$RTEXTBLS/lopgmhr:$DFLTPATH" ':'` ; export PATH
@@ -168,14 +138,8 @@ PATH="$RUNID_ROOT/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRI
 hash -r
 
 cd $RUNID_ROOT
-if [ ! -d "$RUNID_ROOT/source/." -a ! -d "$RUNID_ROOT/scripts/." ] ; then
- [ -d "$RUNID_ROOT/TMPSRC/." ] && mv $RUNID_ROOT/TMPSRC/* $RUNID_ROOT  && rmdir TMPSRC || exit 1
- PATH=`$SCRIPTS/subproc/clnstrng "$PATH" ':'` ; export PATH
- hash -r
-else
- echo "Sorry; source and/or scripts subdirectory exists already!"
- exit 1
-fi
+PATH=`$SCRIPTS/subproc/clnstrng "$PATH" ':'` ; export PATH
+hash -r
 if [ -s "$RUNID_ROOT/generic/env_setup_file" ] ; then
  echo "WARNING - File $RUNID_ROOT/generic/env_setup_file already exists and is expected to be valid"
  \ls -ld $RUNID_ROOT/generic/env_setup_file
@@ -217,6 +181,7 @@ echo "=== End of cloning at `date`"
 if [ -s "$RUNPATH/PRODUCTION/${runid}/tools/compile_CanDIAG_${hst}" ] ; then
  cd $RUNPATH/PRODUCTION/${runid}/tools
  # Attempt creating needed program executables under "executables" subdirectory.
+ echo $PATH
  time ./compile_CanDIAG_${hst}
  [ -s "$RUNPATH/PRODUCTION/${runid}/generic/env_setup_file" ] && echo "Setup file to target: $RUNPATH/PRODUCTION/${runid}/generic/env_setup_file" || :
 else
