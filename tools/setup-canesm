@@ -301,6 +301,7 @@ printf "\t Setup the interactive CCCma environment (now) by executing the follow
 printf "\n\t\t . env_setup_file \n\n\t *** \n\n"
 
 ln -sf $RUNID_ROOT/generic/env_setup_file ${WRK_DIR}/env_setup_file
+ln -sf $RUNID_ROOT/CanESM ${WRK_DIR}/CanESM_source_link
 
 # WRITE LOG FILE
 cd ${WRK_DIR}
