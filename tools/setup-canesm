@@ -1,0 +1,314 @@
+#!/bin/bash
+#
+#   Usage: setup-canesm [options] ver=hash runid=runid \
+#                       [config=ESM]
+#                       [repo=dirpath] \
+#                       [exp=EXP00] \
+#          Quantities in square brackets are optional
+#
+# Purpose: Copy all files needed to compile and run CanESM into the current directory and optionally. 
+#          A logfile for the run is written into ".setup-canesm.log" and a copy of this log is sent
+#          to the run database.  
+#          
+#
+# Variable definitions:
+#   ver=HASH      ...HASH is the SHA1 checksum (or branch, tag, treeish) to extract from
+#                    the git repository (e.g. a19i6yuij7)
+#   runid=abc     ...abc is the runid for your run (normally three letters). This will be
+#                    used in naming local files, and ultimately in saving executables later.
+#   config=name   ...name is the name of a model configuration (currently one of "ESM" or "AMIP"). Defaults to ESM.
+#   repo=LOCATION ...LOCATION is the url or pathname to the git repository (defaults to git@gitlab.science.gc.ca:CanESM/CanESM5.git)
+#
+# Examples:
+#
+# Neil Swart, Larry Solheim: 2017-09
+#
+# last updated 2017-09-28 
+########################################################################
+# 1. Environment and paths
+#
+# Temporary defintion of an "ultra-lite" environment. Reccommend moving this top section to
+# .profile or sub-script (see below). Putting this info in .profile (etc) would be 
+# moderately safe, since these variables might effect where things happen, 
+# but not what happens. I.E. They should not effect the bit pattern, even if someone changes them,
+# but they could cause a crash. We could also follow the maestro approach
+# and use a directory setup with links (i.e. ~/.default_links) to set paths like RUNPATH_ROOT.
+
+case $(uname -n|awk -F'.' '{print $1}' -) in
+  xc1*) # hare
+        export TRUE_HOST=hare
+        export RUNPATH_ROOT=${RUNPATH_ROOT:-/space/hall1/work/eccc/crd/ccrn}
+        ;;
+  xc2*) # brooks
+        export TRUE_HOST=brooks
+        export RUNPATH_ROOT=${RUNPATH_ROOT:-/space/hall2/work/eccc/crd/ccrn}
+        ;;
+  *) echo "Invalid machine name $(uname -n|awk -F'.' '{print $1}' -), most be hare or brooks"
+     exit 1 ;;
+esac
+
+export RUNPATH=$RUNPATH_ROOT/users/$USER
+
+# Do some quick checks of environment sanity 
+# RUNPATH_ROOT
+if [ -n "$RUNPATH_ROOT" -a -d "$RUNPATH_ROOT/." ] ; then
+    :
+else
+    bail "Problem: Invalid RUNPATH_ROOT=$RUNPATH_ROOT !"
+fi
+# $RUNPATH
+if [ -n "$RUNPATH" -a -d "$RUNPATH/." ] ; then
+    :
+else
+    bail "Problem: Invalid RUNPATH=$RUNPATH !"
+fi
+
+########################################################################
+# 2. Setup and arguement parsing 
+#
+# Where we are starting, for later reference.
+WRK_DIR=`pwd`
+
+# An error funtion
+bail(){
+echo "${Runame}: *** ERROR *** $1"
+exit 1
+}
+
+FULLPATH=`type $0|awk '{print $3}'` # pathname of this script
+Runame=`basename $FULLPATH`
+
+# Help message
+usage() {
+  err_exit=0
+  while getopts e opt; do
+    case $opt in
+      e) err_exit=1 ;;
+    esac
+  done
+  shift `expr $OPTIND - 1`
+
+  [ -n "$1" ] && echo >&2 "${Runame}:" "$@"
+  echo >&2 " "
+  sed >&2 -n '/^###/q; s/^#$/# /; s/^ *$/# /; 3,$s/^# //p;' "$FULLPATH"
+  if [ $err_exit -eq 0 ]; then
+    exit
+  else
+    exit 1
+  fi
+}
+
+# Set defaults
+
+# runid for this run, used to set file names
+CANESM_RUNID=''
+
+# The version of code to extract and compile
+CANESM_VER=''
+
+# The particular configuration of the model to setup (ESM or AMIP). This
+# controls which configuration files are extracted from the "config" directory
+# in the CanESM repo.
+CANESM_CONFIG='ESM'
+
+# The default location of the repository containing nemo source code
+CANESM_REPO=git@gitlab.science.gc.ca:CanESM/CanESM5.git
+
+# process command line options
+while getopts n:m:r:hktvx opt
+do
+  case $opt in
+    x) set -x ;;
+    h) usage ;;
+    -) shift; break ;; # end of options
+    ?) usage -e $USAGE   ;;
+  esac
+done
+shift `expr $OPTIND - 1`
+
+# Process the remaining command line args
+for arg in "$@"; do
+  case $arg in
+    *=*) var=`echo $arg|awk -F\= '{printf "%s",$1}' -`
+         val=`echo "$arg"|awk '{i=index($0,"=")+1;printf "%s",substr($0,i)}' -`
+         # add this variable definition to the current environment
+         [ -n "$var" ] && eval ${var}=\"\$val\" # preserve quoted assignments
+         case $var in
+             runid) CANESM_RUNID="$val" ;;       # The runid for this setup (three letters)
+               ver) CANESM_VER="$val" ;;         # git commit, tag or branch
+              repo) CANESM_REPO="$val" ;;        # location of git repository
+            config) CANESM_CONFIG="$val" ;;      # name of subdir in which config lives
+                 *) bail "Invalid command line arg --> $arg <--" ;;
+         esac
+         ;;
+    *) bail "Invalid command line arg --> $arg <--" ;;
+  esac
+done
+
+[ -z "$CANESM_RUNID" ] && bail "A runid is required on the command line."
+[ -z "$CANESM_VER" ] && bail "A commit SHA1, tag or branch of the 'CanESM(5) repository' is required in the 'ver' field on the command line."
+[ -z "$CANESM_REPO" ] && bail "The source repository name is missing."
+[ -z "$CANESM_CONFIG" ] && bail "The config name is missing."
+
+# Print a message to make people feel fuzzy
+printf "\n\n \t *** SETUP-CANESM *** \n\n \t Attempting to setup your run ${CANESM_RUNID}...\n"
+printf "\t Cloning ${CANESM_REPO} and extracting revision  ${CANESM_VER} \n"
+printf "\n \t ...standby... \n\n"
+sleep 2
+
+########################################################################
+# 3. Cloning repositories 
+
+# Below this point, the assumption is made that a "lite" environment is setup. 
+# That is, users have to be given access to this script, and we
+# are also assuming that certain variables are defined, including "RUNPATH_ROOT", 
+# "RUNPATH" and "TRUE_HOST" (hare or brooks). This is moderately safe, since these
+# variables might effect where things happen, but not what happens. I.E. They should 
+# not effect the bit pattern, but they could cause a crash.
+
+# RUNID_ROOT is the "runtime directory" where the source will be placed.
+RUNID_ROOT="$RUNPATH/PRODUCTION/${CANESM_RUNID}" ; export RUNID_ROOT
+if [ -d $RUNID_ROOT ]; then
+   bail "ERROR: directory $RUNID_ROOT already exists! Cleanup or choose a new runid"
+fi
+
+# Create the runtime directory. This is where the source code is going to be place later.
+[ ! -d "$RUNID_ROOT/." ]  && mkdir -p -m 1755 $RUNID_ROOT
+cd $RUNID_ROOT
+
+# Checkout the CamESM5 "super repo" from the target location
+git clone $CANESM_REPO CanESM|| bail "Failed to clone $CANESM_REPO ...is this a valid & accessible repository?"
+cd CanESM
+CANESM_SHA1=`git rev-parse HEAD`
+
+git checkout $CANESM_VER || bail "Failed to checkout ${CANESM_VER}...is this a valid reference in CanESM5 (SHA1, branch or tag)?"
+git submodule update --recursive --init --checkout || bail "Problem checking out submodules from CanESM super repo. Check that ${CANESM_VER} is a working version of the model"
+
+########################################################################
+# 4. Backwards compatibility / old CCRNSRC  
+#
+# Below we will construct the old structure of "CCRNSRC", using softlinks 
+# back to the REPOs. This is pretty ugly, but it supports all the existing 
+# scripting etc and so is required, at least for now.
+
+# Create the "old" structure.
+if [ -d "$RUNID_ROOT/." ] ; then
+ cd $RUNID_ROOT
+ HMTMP="$RUNID_ROOT/tmp" ; export HMTMP
+ [ ! -d "$HMTMP/." ] && mkdir -m 1755 $HMTMP
+ OUTPUTQ="$RUNID_ROOT/.queue" ; export OUTPUTQ
+ [ ! -d "$OUTPUTQ/." ] && mkdir -m 1755 $OUTPUTQ
+ [ ! -d "$OUTPUTQ/.data/." ] && mkdir -m 1755 $OUTPUTQ/.data
+ [ ! -d "$OUTPUTQ/.crawork/." ] && mkdir -m 1755 $OUTPUTQ/.crawork
+ RTEXTBLS="$RUNID_ROOT/executables" ; export RTEXTBLS
+ [ ! -d "$RTEXTBLS/." ] && mkdir -m 1755 $RTEXTBLS
+ SCRIPTS="$RUNID_ROOT/scripts" ; export SCRIPTS
+
+ # CCRNOPT="$RUNID_ROOT" ; export CCRNOPT
+ CCRNOPT="/home/scrd102" ; export CCRNOPT
+ CCRNOPTBIN="$CCRNOPT/package/bin" ; export CCRNOPTBIN
+ RUNID_BIN="$RUNID_ROOT/bin" ; export RUNID_BIN
+ [ ! -d "$RUNID_BIN/." ] && mkdir -m 1755 $RUNID_BIN
+ RUNID_LIB="$RUNID_ROOT/lib" ; export RUNID_LIB
+ [ ! -d "$RUNID_LIB/." ] && mkdir -m 1755 $RUNID_LIB
+ SITE_ID='DrvlSC' ; export SITE_ID
+
+else
+ bail "Problem: Invalid $RUNID_ROOT subdirectory !"
+fi
+
+# Do the soft linking from the git repos into the old structure
+cd $RUNID_ROOT
+ln -s CanESM/CCCma_tools/bin_xc_linux64 bin_xc_linux64
+ln -s CanESM/CCCma_tools/ccc2nc_dir ccc2nc_dir
+ln -s CanESM/CCCma_tools/cccjob_dir cccjob_dir
+ln -s CanESM/CCCma_tools/cccmake cccmake
+ln -s CanESM/CCCma_tools/generic generic
+ln -s CanESM/CCCma_tools/scripts scripts
+ln -s scripts scripts_linux
+ln -s CanESM/CCCma_tools/tools tools
+
+mkdir -m 1755 $RUNID_ROOT/source
+cd $RUNID_ROOT/source
+ln -s ../CanESM/CanDIAG/diag4 diag4
+ln -s ../CanESM/CanDIAG/lspgm lspgm
+ln -s ../CanESM/CanDIAG/lssub lssub
+ln -s ../CanESM/CanAM/lsmod lsmod
+cd $RUNID_ROOT
+ln -s source source_linux
+ln -s source source_xc_linux64
+(cd $RUNID_ROOT/CanESM/CanDIAG/lssub/model/agcm && ln -s $RUNID_ROOT/CanESM/CanAM/lssub/model/agcm/gcm18 gcm18  || : )
+
+# The section below creates the environment files to be sourced to get access to all the above.
+# Basically, this sets up the "CCCma environment", but using the specific code just
+# extracted from git, not something random on disk.
+
+# File to use under "$RUNPATH/PRODUCTION/${runid}/generic"
+# in setting up "env_setup_file" file under the same subdirectory
+# where the latter will be executed to setup the run environment.
+hst=${TRUE_HOST}
+generic_env_setup_file="${hst}_linux_setup_profile" ; export generic_env_setup_file
+
+[ -s "$RUNID_ROOT/generic/env_setup_file" ] && bail "$RUNID_ROOT/generic/env_setup_file already exists!"
+
+if [ -n "$generic_env_setup_file" -a -s "$RUNID_ROOT/generic/$generic_env_setup_file" ] ; then
+    echo "runid=$runid ; export runid" >> $RUNID_ROOT/generic/env_setup_file
+    cat $RUNID_ROOT/generic/$generic_env_setup_file >> $RUNID_ROOT/generic/env_setup_file
+else
+    bail "Expected $RUNID_ROOT/generic/$generic_env_setup_file file is missing!"
+fi
+
+
+########################################################################
+# 6. Extract helpful scripts into the PRODUCTION dir
+
+# Below we extract some files for the user to setup their run. This includes a 
+# "make_script/config" a basefile and a compilation file.
+
+# Figure out which config to use / what files to extract
+case $CANESM_CONFIG in
+    ESM)       CANESM_CONFIG_PATH="${RUNID_ROOT}/CanESM/CONFIG/ESM/" ;;
+    AMIP)      CANESM_CONFIG_PATH="${RUNID_ROOT}/CanESM/CONFIG/ESM/" ;;
+                     *) bail "Invalid configuration --> $arg <-- ...config MUST be 'ESM' or 'AMIP'." ;;
+esac
+
+# Get the make_job, basefile and compile script in the PROD dir
+[ -s ${CANESM_CONFIG_PATH}/make_job ] && cp ${CANESM_CONFIG_PATH}/make_job ${WRK_DIR}/make_job_${CANESM_RUNID} || bail "Could not extract make_job"
+[ -s ${CANESM_CONFIG_PATH}/basefile ] && cp ${CANESM_CONFIG_PATH}/basefile ${WRK_DIR}/basefile_${CANESM_RUNID} || bail "Could not extract basefile"
+[ -s ${CANESM_CONFIG_PATH}/compile-canesm.sh  ] && cp ${CANESM_CONFIG_PATH}/compile-canesm.sh ${WRK_DIR}/compile_${CANESM_RUNID} || bail "Could not extract compile script"
+
+# Do some substitutions like inserting RUNID and the path to source
+# in make_job
+sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$RUNID_ROOT/generic/env_setup_file:" ${WRK_DIR}/make_job_${CANESM_RUNID}
+sed -i "s/JOBDESC=.*/JOBDESC=basefile_${CANESM_RUNID}:m/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
+sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
+CANESM_SHORT_SHA1=`echo ${CANESM_SHA1} | cut -c 1-8`
+sed -i "s/nemo_exec=.*/nemo_exec=mc_${CANESM_RUNID}_nemo_${CANESM_SHORT_SHA1}.exe/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
+
+# in compile script
+sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$RUNID_ROOT/generic/env_setup_file:" ${WRK_DIR}/compile_${CANESM_RUNID}
+sed -i "s:REPLACEMENT_RUNID_ROOT:$RUNID_ROOT:g" ${WRK_DIR}/compile_${CANESM_RUNID}
+sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/compile_${CANESM_RUNID}
+sed -i "s/hst=.*/hst=${TRUE_HOST}/g" ${WRK_DIR}/compile_${CANESM_RUNID}
+
+########################################################################
+# 6. Wrap-up 
+
+# Give them a message for that really fuzzy feeling that everything worked...
+printf "\n\n \t *** SETUP-CANESM *** \n\n"
+printf "\t Successfully cloned $CANESM_REPO into ${RUNID_ROOT} and checked out ${CANESM_VER}. \n\n"
+printf "\t Setup the interactive CCCma environment (now) by executing the following line: \n"
+printf "\n\t\t . env_setup_file \n\n\t *** \n\n"
+
+ln -sf $RUNID_ROOT/generic/env_setup_file ${WRK_DIR}/env_setup_file
+
+# WRITE LOG FILE
+cd ${WRK_DIR}
+echo '~~~' >> .setup-canesm.log
+echo `date` >> .setup-canesm.log
+echo 'setup-canesm ' $@ >> .setup-canesm.log
+echo 'Code corresponds to SHA1:' $CANESM_SHA1 >> .setup-canesm.log
+
+### WRITE TO RUNS DB
+
+
