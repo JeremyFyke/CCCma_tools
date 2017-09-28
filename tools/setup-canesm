@@ -184,6 +184,18 @@ CANESM_SHA1=`git rev-parse HEAD`
 git checkout $CANESM_VER || bail "Failed to checkout ${CANESM_VER}...is this a valid reference in CanESM5 (SHA1, branch or tag)?"
 git submodule update --recursive --init --checkout || bail "Problem checking out submodules from CanESM super repo. Check that ${CANESM_VER} is a working version of the model"
 
+# Get the checksums of each major subcomponent
+cd CanAM
+CANAM_SHA1=`git rev-parse HEAD`
+cd ../CanDIAG
+CANDIAG_SHA1=`git rev-parse HEAD`
+cd ../CanNEMO
+CANNEMO_SHA1=`git rev-parse HEAD`
+cd ../CCCma_tools
+CANTOOLS_SHA1=`git rev-parse HEAD`
+
+cd $RUNID_ROOT
+
 ########################################################################
 # 4. Backwards compatibility / old CCRNSRC  
 #
@@ -283,7 +295,13 @@ sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$RUNID_ROOT/generic/env_setup_file:" ${WRK_
 sed -i "s/JOBDESC=.*/JOBDESC=basefile_${CANESM_RUNID}:m/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 CANESM_SHORT_SHA1=`echo ${CANESM_SHA1} | cut -c 1-8`
+CANNEMO_SHORT_SHA1=`echo ${CANNEMO_SHA1} | cut -c 1-8`
+CANCPL_SHORT_SHA1=`echo ${CANCPL_SHA1} | cut -c 1-8`
 sed -i "s/nemo_exec=.*/nemo_exec=mc_${CANESM_RUNID}_nemo_${CANESM_SHORT_SHA1}.exe/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
+sed -i "s:nemo_repo=.*:nemo_repo=${RUNID_ROOT}/CanESM/CanNEMO/:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
+sed -i "s:cancpl_repo=.*:cancpl_repo=${RUNID_ROOT}/CanESM/CanCPL/:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
+sed -i "s:nemo_ver=.*:nemo_ver=${CANNEMO_SHA1}:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
+sed -i "s:cancpl_ver=.*:cancpl_ver=${CANCPL_SHA1}:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 
 # in compile script
 sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$RUNID_ROOT/generic/env_setup_file:" ${WRK_DIR}/compile_${CANESM_RUNID}
@@ -308,7 +326,13 @@ cd ${WRK_DIR}
 echo '~~~' >> .setup-canesm.log
 echo `date` >> .setup-canesm.log
 echo 'setup-canesm ' $@ >> .setup-canesm.log
-echo 'Code corresponds to SHA1:' $CANESM_SHA1 >> .setup-canesm.log
+echo 'Code corresponds to SHA1s:' >> .setup-canesm.log
+echo 'CanESM:' $CANESM_SHA1 >> .setup-canesm.log
+echo 'CanAM:' $CANAM_SHA1 >> .setup-canesm.log
+echo 'CanDIAG:' $CANDIAG_SHA1 >> .setup-canesm.log
+echo 'CanCPL:' $CANCPL_SHA1 >> .setup-canesm.log
+echo 'CanNEMO:' $CANNEMO_SHA1 >> .setup-canesm.log
+echo 'CCCma_tools:' $CANTOOLS_SHA1 >> .setup-canesm.log
 
 ### WRITE TO RUNS DB
 
