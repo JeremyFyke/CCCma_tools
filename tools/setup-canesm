@@ -290,6 +290,7 @@ esac
 [ -s ${CANESM_CONFIG_PATH}/make_job ] && cp ${CANESM_CONFIG_PATH}/make_job ${WRK_DIR}/make_job_${CANESM_RUNID} || bail "Could not extract make_job"
 [ -s ${CANESM_CONFIG_PATH}/basefile ] && cp ${CANESM_CONFIG_PATH}/basefile ${WRK_DIR}/basefile_${CANESM_RUNID} || bail "Could not extract basefile"
 [ -s ${CANESM_CONFIG_PATH}/compile-canesm.sh  ] && cp ${CANESM_CONFIG_PATH}/compile-canesm.sh ${WRK_DIR}/compile_${CANESM_RUNID} || bail "Could not extract compile script"
+[ -s ${CANESM_CONFIG_PATH}/../COMMON/basefile_rtd  ] && cp ${CANESM_CONFIG_PATH}/../basefile_rtd ${WRK_DIR}/basefile_rtd || bail "Could not extract RTD basefile"
 
 # Do some substitutions like inserting RUNID and the path to source
 # in make_job
@@ -299,7 +300,7 @@ sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 CANESM_SHORT_SHA1=`echo ${CANESM_SHA1} | cut -c 1-8`
 CANNEMO_SHORT_SHA1=`echo ${CANNEMO_SHA1} | cut -c 1-8`
 CANCPL_SHORT_SHA1=`echo ${CANCPL_SHA1} | cut -c 1-8`
-sed -i "s/nemo_exec=.*/nemo_exec=mc_${CANESM_RUNID}_nemo_${CANESM_SHORT_SHA1}.exe/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
+sed -i "s/nemo_exec=.*/nemo_exec=mc_${CANESM_RUNID}_nemo.exe/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 sed -i "s:nemo_repo=.*:nemo_repo=${RUNID_ROOT}/CanESM/CanNEMO/:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 sed -i "s:cancpl_repo=.*:cancpl_repo=${RUNID_ROOT}/CanESM/CanCPL/:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 sed -i "s:nemo_ver=.*:nemo_ver=${CANNEMO_SHA1}:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
