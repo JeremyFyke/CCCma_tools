@@ -290,7 +290,7 @@ esac
 [ -s ${CANESM_CONFIG_PATH}/make_job ] && cp ${CANESM_CONFIG_PATH}/make_job ${WRK_DIR}/make_job_${CANESM_RUNID} || bail "Could not extract make_job"
 [ -s ${CANESM_CONFIG_PATH}/basefile ] && cp ${CANESM_CONFIG_PATH}/basefile ${WRK_DIR}/basefile_${CANESM_RUNID} || bail "Could not extract basefile"
 [ -s ${CANESM_CONFIG_PATH}/compile-canesm.sh  ] && cp ${CANESM_CONFIG_PATH}/compile-canesm.sh ${WRK_DIR}/compile_${CANESM_RUNID} || bail "Could not extract compile script"
-[ -s ${CANESM_CONFIG_PATH}/../COMMON/basefile_rtd  ] && cp ${CANESM_CONFIG_PATH}/../basefile_rtd ${WRK_DIR}/basefile_rtd || bail "Could not extract RTD basefile"
+[ -s ${CANESM_CONFIG_PATH}/../COMMON/basefile_rtd  ] && cp ${CANESM_CONFIG_PATH}/../COMMON/basefile_rtd ${WRK_DIR}/basefile_rtd || bail "Could not extract RTD basefile"
 
 # Do some substitutions like inserting RUNID and the path to source
 # in make_job
