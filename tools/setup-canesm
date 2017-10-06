@@ -179,18 +179,20 @@ cd $RUNID_ROOT
 # Checkout the CamESM5 "super repo" from the target location
 git clone $CANESM_REPO CanESM|| bail "Failed to clone $CANESM_REPO ...is this a valid & accessible repository?"
 cd CanESM
-CANESM_SHA1=`git rev-parse HEAD`
 
 git checkout $CANESM_VER || bail "Failed to checkout ${CANESM_VER}...is this a valid reference in CanESM5 (SHA1, branch or tag)?"
 git submodule update --recursive --init --checkout || bail "Problem checking out submodules from CanESM super repo. Check that ${CANESM_VER} is a working version of the model"
 
 # Get the checksums of each major subcomponent
+CANESM_SHA1=`git rev-parse HEAD`
 cd CanAM
 CANAM_SHA1=`git rev-parse HEAD`
 cd ../CanDIAG
 CANDIAG_SHA1=`git rev-parse HEAD`
 cd ../CanNEMO
 CANNEMO_SHA1=`git rev-parse HEAD`
+cd ../CanCPL
+CANCPL_SHA1=`git rev-parse HEAD`
 cd ../CCCma_tools
 CANTOOLS_SHA1=`git rev-parse HEAD`
 
@@ -308,6 +310,8 @@ sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$RUNID_ROOT/generic/env_setup_file:" ${WRK_
 sed -i "s:REPLACEMENT_RUNID_ROOT:$RUNID_ROOT:g" ${WRK_DIR}/compile_${CANESM_RUNID}
 sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/compile_${CANESM_RUNID}
 sed -i "s/hst=.*/hst=${TRUE_HOST}/g" ${WRK_DIR}/compile_${CANESM_RUNID}
+sed -i "s:nemo_ver=.*:nemo_ver=${CANNEMO_SHA1}:g" ${WRK_DIR}/compile_${CANESM_RUNID}
+sed -i "s:cancpl_ver=.*:cancpl_ver=${CANCPL_SHA1}:g" ${WRK_DIR}/compile_${CANESM_RUNID}
 
 ########################################################################
 # 6. Wrap-up 
