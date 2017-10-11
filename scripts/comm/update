@@ -85,6 +85,10 @@
 #pr
 #pr  PRIMARY
 #pr     
+#pr  extra_lb2 = absolute path to extra library which is searched for decks
+#pr              and common decks ahead of "extra_lib" and "lib"
+#pr              (default: not defined)
+#pr     
 #pr  extra_lib = absolute path to extra library which is searched for decks
 #pr              and common decks ahead of the named update library specified
 #pr              by the positional parameter "lib" (default: not defined)
@@ -417,6 +421,11 @@ for file in $decks_list
   if [ -n "$extra_lib" -a -d "$extra_lib/." ] ; then
 #  find -L $extra_lib -name "$file" -exec cp {} . \; -exec chmod u+w $file \; 2> /dev/null
    cp $extra_lib/$file . 2>/dev/null 
+   chmod u+w $file 2>/dev/null
+  fi
+  if [ -n "$extra_lb2" -a -d "$extra_lb2/." ] ; then
+#  find -L $extra_lb2 -name "$file" -exec cp {} . \; -exec chmod u+w $file \; 2> /dev/null
+   cp $extra_lb2/$file . 2>/dev/null 
    chmod u+w $file 2>/dev/null
   fi
  done
@@ -809,8 +818,8 @@ fi
 if [ "$noexpd" != 'yes' ] ; then
 
 # !!!!
-# echo "Update: update_dir,USRXBIN2,USRXBIN1,USRTSTR,TSTRDIR,extra_lib="
-# echo "        $update_dir,$USRXBIN2,$USRXBIN1,$USRTSTR,$TSTRDIR,$extra_lib"
+# echo "Update: update_dir,USRXBIN2,USRXBIN1,USRTSTR,TSTRDIR,extra_lib,extra_lb2="
+# echo "        $update_dir,$USRXBIN2,$USRXBIN1,$USRTSTR,$TSTRDIR,$extra_lib,$extra_lb2"
 # !!!!
 
   #  * Generate awk script to in-line called comdecks.
@@ -850,6 +859,17 @@ if [ "$noexpd" != 'yes' ] ; then
   awklin2='filename = "'$extra_lib/'" filename'
 # awklin2='"find -L '$extra_lib'  -name " filename " -print | tail -1 " | getline filename '
 # cawklin2='close("find -L '$extra_lib'  -name " filename " -print | tail -1 ")'
+  if [ -n "$extra_lb2" -a -d "$extra_lb2/." ] ; then
+   awklin3='filename = "'$extra_lb2/'" filename'
+#  awklin3='"find -L '$extra_lb2'  -name " filename " -print | tail -1 " | getline filename '
+#  cawklin3='close("find -L '$extra_lb2'  -name " filename " -print | tail -1 ")'
+  else
+   awklin3='filename = "'$extra_lib/'" filename'
+#  awklin3='"find -L '$extra_lib'  -name " filename " -print | tail -1 " | getline filename '
+#  cawklin3='close("find -L '$extra_lib'  -name " filename " -print | tail -1 ")'
+   
+
+  fi
 
   cat <<..endcat > awk_script
      {
@@ -894,28 +914,32 @@ if [ "$noexpd" != 'yes' ] ; then
          file = filename
 
          if ( system ( "test -f " filename ) != 0 ) {
-           $awklin2
-#          $cawklin2
+           $awklin3
+#          $cawklin3
            if ( system ( "test -f " filename ) != 0 ) {
-             filename = file
-             $awklin20
-#            $cawklin20
+             $awklin2
+#            $cawklin2
              if ( system ( "test -f " filename ) != 0 ) {
                filename = file
-               $awklin11
+               $awklin20
+#              $cawklin20
                if ( system ( "test -f " filename ) != 0 ) {
                  filename = file
-                 $awklin12
+                 $awklin11
                  if ( system ( "test -f " filename ) != 0 ) {
                    filename = file
-                   $awkline
-#                  $cawkline
+                   $awklin12
                    if ( system ( "test -f " filename ) != 0 ) {
                      filename = file
-                     $awklin00
-                     $cawklin00
+                     $awkline
+#                    $cawkline
                      if ( system ( "test -f " filename ) != 0 ) {
-                      filename = file
+                       filename = file
+                       $awklin00
+                       $cawklin00
+                       if ( system ( "test -f " filename ) != 0 ) {
+                        filename = file
+                       }
                      }
                    }
                  }

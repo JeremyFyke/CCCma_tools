@@ -11,22 +11,24 @@
 #hd
 #hd           Note: pollux:~acrnsrc/info/adtcfs file contains a listing
 #hd                 of the official files saved in the official subdirectory
-#hd                 /home/cfs_ccrd/ccrn/offcl_data on CFS. You may check
-#hd                 the above file prior to invoking the script.
-#hd                 The path on CFS for the various dataclasses is as
+#hd                 ${ArcRootPath}/ccrn/offcl_data. Where ${ArcRootPath} is
+#hd                 set to "/home/cfs_ccrd" on CFS and "/archive/eccc/crd" 
+#hd                 on HPNLS. You may check the above file prior to invoking 
+#hd                 the script.
+#hd                 The path on CFS/HPNLS for the various dataclasses is as
 #hd                 follows:
 #hd          
 #hd                    for CCCMA official          dataclass:
-#hd                                                /home/cfs_ccrd/ccrn
+#hd                                                ${ArcRootPath}/ccrn
 #hd
 #hd                    for CCCMA users             dataclass:
-#hd                                                /home/cfs_ccrd/ccrd_user_archive
+#hd                                                ${ArcRootPath}/ccrd_user_archive
 #hd
 #hd                    for network                 dataclass:
-#hd                                                /home/cfs_ccrd/cnet.
+#hd                                                ${ArcRootPath}/cnet.
 #hd
 #hd                    for all accounts short term dataclass:
-#hd                                                /home/cfs_ccrd/ccrd_sort_term_archive
+#hd                                                ${ArcRootPath}/ccrd_sort_term_archive
 #hd
 #hd                 By default, only associated users's subdirectories on CFS with the
 #hd                 the last 3 dataclasses are scanned.           
@@ -39,11 +41,11 @@
 #pr        fil  = name of file(s) to search for.
 #pr               (the use of '*' is problematic, please use "all" switch instead)
 #pr     cfspath = CFS path from which to start searching
-#pr               (=/home/cfs_ccrd/ccrd_user_archive/"user_dir" 
-#pr                 /home/cfs_ccrd/cnet/"user_dir"
-#pr                 /home/cfs_ccrd/ccrd_short_term_archive/"user_dir"
-#pr                 /home/cfs_ccrd/ccrd_long_term_archive/"user_dir" ; by default
-#pr                =/home/cfs_ccrd/ccrn/offcl_data                 ; if "offcl=yes")
+#pr               (=${ArcRootPath}/ccrd_user_archive/"user_dir" 
+#pr                 ${ArcRootPath}/cnet/"user_dir"
+#pr                 ${ArcRootPath}/ccrd_short_term_archive/"user_dir"
+#pr                 ${ArcRootPath}/ccrd_long_term_archive/"user_dir" ; by default
+#pr                =${ArcRootPath}/ccrn/offcl_data                 ; if "offcl=yes")
 #pr 
 #pr   PRIMARY
 #pr 
@@ -96,8 +98,11 @@
 #ex 
 #ex        cfsfind offcl long 'mc_dal_*'
 #ex 
-#ex     The above will result in searching "/home/cfs_ccrd/ccrn/offcl_data/c/dal/m"
-#ex     CFS subdirectory and produce a list in long format for entries starting 
+#ex     The above will result in searching 
+#ex       "cfs:/home/cfs_ccrd/ccrn/offcl_data/c/dal/m" -- EC network
+#ex     or
+#ex       "hpnls:/archive/eccc/crd/ccrn/offcl_data/c/dal/m" -- Science network
+#ex     subdirectory and produce a list in long format for entries starting 
 #ex     with "mc_dal_".
 
 
@@ -157,25 +162,40 @@ if [ "$all" = 'yes' ] ; then
   fi
  fi
 fi
-cfsuser=${cfsuser:-"$USER"}
+# cfsuser=${cfsuser:-"$USER"}
 if [ -n "$cfsuser" ] ; then
  Lgname=`echo $cfsuser | tr '[A-Z]' '[a-z]'`
+ LgnameEC="$Lgname"
 else
  Lgname=`whoami`
+ if [ "$SITE_ID" = 'DrvlSC' ] ; then
+   LgnameEC=`accmap $Lgname`
+ else
+   LgnameEC="$Lgname"
+ fi
 fi
-usr=`echo $Lgname |  sed 's/^....//'`
+usr=`echo $LgnameEC |  sed 's/^....//'`
 
 if [ -z "$file_list" ] ; then
  echo "0 cfsfind: no file list is specified"
  exit 1
 fi
+if [ "$SITE_ID" = 'DrvlSC' ] ; then
+ ArcRootPath='/archive/eccc/crd'
+ ArcSrvr='hpnls'
+ ArcSrvr_prfx='hpnl'
+else
+ ArcRootPath='/home/cfs_ccrd'
+ ArcSrvr='cfs2'
+ ArcSrvr_prfx='cfs2'
+fi
 # exit
 if [ "$offcl" = 'yes' ] ; then
-# cfspath=${cfspath:='/home/cfs_ccrd/ccrn/offcl_data'}
+# cfspath=${cfspath:="${ArcRootPath}/ccrn/offcl_data"}
   if [ -z "$cfspath" ] ; then
    file_list=`echo $file_list | tr '[A-Z]' '[a-z]' | sed -n -e 's/^ *//' -e 's/ *$//' -e '1,$p'`
    TmpFil=`echo $file_list | sed -e 's/ //g'`
-   cfspath="/home/cfs_ccrd/ccrn/offcl_data/others"
+   cfspath="${ArcRootPath}/ccrn/offcl_data/others"
    if [ "$TmpFil" = "$file_list" ] ; then
    #tocrack=`echo $TmpFil | sed -n -e '/^.._.*_.*$/s/_/ /gp' | $AWK '{ print $1 " " $2 ; }'`
     tocrack=`echo $TmpFil | sed -n -e '/^.._.*_.*$/s/_/ /gp' | $AWK '{ f1=$1 ; f2=$2 ; if ( f2 != "ipcc-ddc" ) { i=index(f2,"-") ; if ( i > 1 ) { f2=substr(f2,1,i-1) ; } ; } ; print f1 " " f2 ; }'`
@@ -200,74 +220,128 @@ if [ "$offcl" = 'yes' ] ; then
       *) unset class
      esac
      if [ -n "$type" -a -n "$class" -a "$runame" != '99' ] ; then
-       cfspath="/home/cfs_ccrd/ccrn/offcl_data/$class/$runame/$type"
+       cfspath="${ArcRootPath}/ccrn/offcl_data/$class/$runame/$type"
      fi
     fi
    fi
   fi
 else
-  # cfspath=${cfspath:='/home/cfs_ccrd/ccrd_user_archive /home/cfs_ccrd/cnet /home/cfs_ccrd/ccrd_short_term_archive /home/cfs_ccrd/ccrd_long_term_archive'}
+  # cfspath=${cfspath:="${ArcRootPath}/ccrd_user_archive ${ArcRootPath}/cnet ${ArcRootPath}/ccrd_short_term_archive ${ArcRootPath}/ccrd_long_term_archive"}
   if [ -z "$cfspath" ] ; then
    if [ "$own" = 'yes' ] ; then
-    cfspath=`ssh cfs2 'echo /home/cfs_ccrd/*/'"$usr" | sed -e 's/\/home\/cfs_ccrd\/ccrn\/...//g'`
+   # cfspath=`ssh ${ArcSrvr} 'echo /home/cfs_ccrd/*/'"$usr" | sed -e 's/\/home\/cfs_ccrd\/ccrn\/...//g'`
+     cfspath=`ssh ${ArcSrvr} 'echo '"${ArcRootPath}"'/*/'"$usr" | sed -e 's/\/home\/cfs_ccrd\/ccrn\/...//g' -e 's/\/archive\/eccc\/crd\/ccrn\/...//g'`
    else
-    cfspath='/home/cfs_ccrd/ccrd_user_archive /home/cfs_ccrd/cnet /home/cfs_ccrd/ccrd_short_term_archive /home/cfs_ccrd/ccrd_long_term_archive'
+    cfspath="${ArcRootPath}/ccrd_user_archive ${ArcRootPath}/cnet ${ArcRootPath}/ccrd_short_term_archive ${ArcRootPath}/ccrd_long_term_archive"
    fi
   fi
 fi
 # echo "cfspath=$cfspath"
-unset hstnm
-hstnm=`ssh cfs2 hostname 2>/dev/null | cut -c 1-4 `
-# hststate=`rsh cfs2 fsstate -f | grep 'The FileServ system is active.'`
-# while [ "$hstnm" != "cfs" -o "$hststate" != 'The FileServ system is active.' ]
-hststate=`ssh cfs2 fsstate -f | grep 'The Tertiary Manager system is active.'`
-hststrgtdirck=`ssh cfs2 ls -1d /home/cfs_ccrd/ccrn`
-while [ "$hstnm" != "cfs2" -o "$hststate" != 'The Tertiary Manager system is active.' -o "$hststrgtdirck" != '/home/cfs_ccrd/ccrn' ]
- do
-  Tmstmp=`date`
-  echo "\n0 cfsfind: archive server is not accessible ~ $Tmstmp ! \n"
-  sleep 300
-  unset hstnm hststate
-  hstnm=`ssh cfs2 hostname 2>/dev/null | cut -c 1-4 `
-  hststate=`ssh cfs2 fsstate -f | grep 'The Tertiary Manager system is active.'`
-  hststrgtdirck=`ssh cfs2 ls -1d /home/cfs_ccrd/ccrn`
- done
-#
-for DirPath in $cfspath
- do
-  if [ "$all" = 'yes' ] ; then
-   echo "" ; echo "=======> Listing all in $DirPath:" ; echo ""
-   if [ "$long" = 'yes' ] ; then
-   #if [ "$offcl" = 'yes' ] ; then
-     ssh cfs2 "cd ${DirPath}/.; ls -als"
-   #else
-   # ssh cfs2 find ${DirPath}/. '-exec ls -ld {} \;'
-   #fi
-   else
-   #if [ "$offcl" = 'yes' ] ; then
-     ssh cfs2 "cd ${DirPath}/.; ls -1"
-   #else
-   # ssh cfs2 find ${DirPath}/. -print
-   #fi
-   fi
-  else
-   for fname in $file_list
-   do
-    echo "" ; echo "======> Searching in -- $DirPath -- for ... $fname:" ; echo ""
+if [ "$SITE_ID" = 'DrvlSC' ] ; then
+ unset hstnm
+ hstnm=`ssh ${ArcSrvr} hostname 2>/dev/null | cut -c 1-4 `
+ hststrgtdirck=`ssh ${ArcSrvr} hsmls -1d ${ArcRootPath}/ccrn`
+ while [ "$hstnm" != "${ArcSrvr_prfx}" -o "$hststrgtdirck" != "${ArcRootPath}/ccrn" ]
+  do
+   Tmstmp=`date`
+   echo "\n0 cfsfind: archive server is not accessible ~ $Tmstmp ! \n"
+   sleep 300
+   unset hstnm 
+   hstnm=`ssh ${ArcSrvr} hostname 2>/dev/null | cut -c 1-4 `
+   hststrgtdirck=`ssh ${ArcSrvr} hsmls -1d ${ArcRootPath}/ccrn`
+  done
+ #
+ for DirPath in $cfspath
+  do
+   if [ "$all" = 'yes' ] ; then
+    echo "" ; echo "=======> Listing all in $DirPath:" ; echo ""
     if [ "$long" = 'yes' ] ; then
     #if [ "$offcl" = 'yes' ] ; then
-      ssh cfs2 "cd ${DirPath}/.; ls -lds $fname"
+      ssh ${ArcSrvr} "cd ${DirPath}/.; hsmls -als"
     #else
-    # ssh cfs2 find ${DirPath}/. -name $fname '-exec ls -ld {} \;'
+    # ssh ${ArcSrvr} find ${DirPath}/. '-exec hsmls -ld {} \;'
     #fi
     else
     #if [ "$offcl" = 'yes' ] ; then
-      ssh cfs2 "cd ${DirPath}/. ; ls -1 $fname"
+      ssh ${ArcSrvr} "cd ${DirPath}/.; hsmls -1"
     #else
-    # ssh cfs2 find ${DirPath}/. -name $fname -print
+    # ssh ${ArcSrvr} find ${DirPath}/. -print
     #fi
     fi
-   done
-  fi
- done
+   else
+    for fname in $file_list
+    do
+     echo "" ; echo "======> Searching in -- $DirPath -- for ... $fname:" ; echo ""
+     if [ "$long" = 'yes' ] ; then
+     #if [ "$offcl" = 'yes' ] ; then
+       ssh ${ArcSrvr} "cd ${DirPath}/.; hsmls -lds $fname"
+     #else
+     # ssh ${ArcSrvr} find ${DirPath}/. -name $fname '-exec hsmls -ld {} \;'
+     #fi
+     else
+     #if [ "$offcl" = 'yes' ] ; then
+       ssh ${ArcSrvr} "cd ${DirPath}/. ; hsmls -1 $fname"
+     #else
+     # ssh ${ArcSrvr} find ${DirPath}/. -name $fname -print
+     #fi
+     fi
+    done
+   fi
+  done
+else
+ unset hstnm
+ hstnm=`ssh ${ArcSrvr} hostname 2>/dev/null | cut -c 1-4 `
+ # hststate=`rsh ${ArcSrvr} fsstate -f | grep 'The FileServ system is active.'`
+ # while [ "$hstnm" != "cfs" -o "$hststate" != 'The FileServ system is active.' ]
+ hststate=`ssh ${ArcSrvr} fsstate -f | grep 'The Tertiary Manager system is active.'`
+ hststrgtdirck=`ssh ${ArcSrvr} ls -1d ${ArcRootPath}/ccrn`
+ while [ "$hstnm" != "${ArcSrvr_prfx}" -o "$hststate" != 'The Tertiary Manager system is active.' -o "$hststrgtdirck" != "${ArcRootPath}/ccrn" ]
+  do
+   Tmstmp=`date`
+   echo "\n0 cfsfind: archive server is not accessible ~ $Tmstmp ! \n"
+   sleep 300
+   unset hstnm hststate
+   hstnm=`ssh ${ArcSrvr} hostname 2>/dev/null | cut -c 1-4 `
+   hststate=`ssh ${ArcSrvr} fsstate -f | grep 'The Tertiary Manager system is active.'`
+   hststrgtdirck=`ssh ${ArcSrvr} ls -1d ${ArcRootPath}/ccrn`
+  done
+ #
+ for DirPath in $cfspath
+  do
+   if [ "$all" = 'yes' ] ; then
+    echo "" ; echo "=======> Listing all in $DirPath:" ; echo ""
+    if [ "$long" = 'yes' ] ; then
+    #if [ "$offcl" = 'yes' ] ; then
+      ssh ${ArcSrvr} "cd ${DirPath}/.; ls -als"
+    #else
+    # ssh ${ArcSrvr} find ${DirPath}/. '-exec ls -ld {} \;'
+    #fi
+    else
+    #if [ "$offcl" = 'yes' ] ; then
+      ssh ${ArcSrvr} "cd ${DirPath}/.; ls -1"
+    #else
+    # ssh ${ArcSrvr} find ${DirPath}/. -print
+    #fi
+    fi
+   else
+    for fname in $file_list
+    do
+     echo "" ; echo "======> Searching in -- $DirPath -- for ... $fname:" ; echo ""
+     if [ "$long" = 'yes' ] ; then
+     #if [ "$offcl" = 'yes' ] ; then
+       ssh ${ArcSrvr} "cd ${DirPath}/.; ls -lds $fname"
+     #else
+     # ssh ${ArcSrvr} find ${DirPath}/. -name $fname '-exec ls -ld {} \;'
+     #fi
+     else
+     #if [ "$offcl" = 'yes' ] ; then
+       ssh ${ArcSrvr} "cd ${DirPath}/. ; ls -1 $fname"
+     #else
+     # ssh ${ArcSrvr} find ${DirPath}/. -name $fname -print
+     #fi
+     fi
+    done
+   fi
+  done
+fi
 exit

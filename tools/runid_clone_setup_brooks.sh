@@ -1,5 +1,5 @@
 #! /bin/sh
-  set -x
+# set -x
 # This "runid_clone_setup_brooks.sh" script is to be put,
 # revised as needed, and invoked from the same 
 # subdirectory where "runid" base runid resides.

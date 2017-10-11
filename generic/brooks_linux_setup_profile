@@ -4,10 +4,14 @@
 # Jun/2017 - F. Majaess
  
 HDNODE='brooks' ; export HDNODE
-DATAPATH=${DATAPATH:-"/space/hall2/work/eccc/crd/brd_data/data"} ; export DATAPATH
+DATAPATH="/space/hall2/work/eccc/crd/brd_data/data" ; export DATAPATH
 RUNPATH_ROOT=${RUNPATH_ROOT:-"/space/hall2/work/eccc/crd/ccrn"} ; export RUNPATH_ROOT
-RUNPATH=${RUNPATH:-"$RUNPATH_ROOT/users/`whoami`"} ; export RUNPATH
-CCRNTMP=${CCRNTMP:-"$RUNPATH_ROOT/../ccrn_tmp"} ; export CCRNTMP
+SITESTORE_ROOT="/space/hall2/sitestore/eccc/crd/ccrn" ; export SITESTORE_ROOT
+SITESTORE1_ROOT="/space/hall1/sitestore/eccc/crd/ccrn" ; export SITESTORE1_ROOT
+SITESTORE2_ROOT="/space/hall2/sitestore/eccc/crd/ccrn" ; export SITESTORE2_ROOT
+RUNPATH_USER="$RUNPATH_ROOT/users/`whoami`" ; export RUNPATH_USER
+RUNPATH="$RUNPATH_ROOT/users/`whoami`" ; export RUNPATH
+CCRNTMP="$RUNPATH_ROOT/../ccrn_tmp" ; export CCRNTMP
 BERUNPATH="$RUNPATH" ; export BERUNPATH
 RUNID_ROOT=${RUNID_ROOT:-"$RUNPATH/PRODUCTION/${runid}"} ; export RUNID_ROOT
 DATAPATH_DB=${DATAPATH_DB:-"/space/hall2/work/eccc/crd/brd_data/database_dir/datapath_brooks.db"} ; export DATAPATH_DB
@@ -66,6 +70,19 @@ fi
 if [ -z "$SSMUSE_PLATFORMS" ] ; then
  . /fs/ssm/main/env/ssmuse-boot.sh
 fi
+if [ type hpcarhive >> /dev/null 2>>/dev/null ] ; then
+ :
+else
+ . ssmuse-sh -x hpci/opt/hpcarchive-1.0
+fi
+if [ type jobst >> /dev/null 2>>/dev/null ] ; then
+   :
+else
+ ### Load the jobctl package to submit and monitor jobs
+    . ssmuse-sh -p main/base/master/jobctl_0.2_all
+fi
+CCC_PBS_JOBSUB=${CCC_PBS_JOBSUB:-`type jobsub | awk '{print $3;}'`}
+export CCC_PBS_JOBSUB
 if [ type ifort >> /dev/null 2>>/dev/null ] ; then
  :
 else
@@ -76,11 +93,9 @@ LD_LIBRARY_PATH=`$SCRIPTS/subproc/clnstrng "${LD_LIBRARY_PATH}" ':'` ; export LD
 if [ -z "$F_UFMTENDIAN" ] ; then
  F_UFMTENDIAN='big' ; export F_UFMTENDIAN
 fi
-if [ type sscp >> /dev/null 2>>/dev/null ] ; then
- :
-else
- . ssmuse-sh -d main/opt/sscp/sscp-0.37
-fi
+FORT_BUFFERED=TRUE ; export FORT_BUFFERED
+FORT_BUFFERCOUNT=100 ; export FORT_BUFFERCOUNT
+#FORT_BLOCKSIZE=131072 ; export FORT_BLOCKSIZE
 PATH=`$SCRIPTS/subproc/clnstrng "$RUNID_ROOT/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS:$RTEXTBLS/svpgm:$CCRNOPTBIN:$RTEXTBLS/lopgm_r8i8:$CCRNSRC/source${OSbin}/$DEFDIAG:.:$PATH" ':'` ; export PATH
 #!!!!!
 # NONQS='yes'
@@ -88,11 +103,11 @@ PATH=`$SCRIPTS/subproc/clnstrng "$RUNID_ROOT/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/
 #!!!!!
 TMPSAVE='on' ; export TMPSAVE
 # TMPSAVE='off' ; export TMPSAVE
-F77="${EVF90} -r8     -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -Bstatic  -fpe0 -ftrapuv" ; export F77
-F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -Bstatic  -fpe0 -ftrapuv" ; export F77_float2 
-F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_openmp
-F77_float1="${EVF90}         -nbs -WB -axCORE-AVX-I " ; export F77_float1
-F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_float1_openmp
+F77="${EVF90} -r8     -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77
+F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77_float2
+F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_openmp
+F77_float1="${EVF90}         -nbs -WB -axCORE-AVX-I -static " ; export F77_float1
+F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_float1_openmp
  
  
 NO_STOP_MESSAGE='' ; export NO_STOP_MESSAGE
@@ -133,7 +148,7 @@ LINKPLT_float1_openmp="-L$RTEXTBLS -lLOSUB_plots_float1_openmp -lLOSUB_diag_floa
 LINKPLT_float2="-L$RTEXTBLS -lLOSUB_plots_float2 -lLOSUB_diag_float2 -lLOSUB_comm_float2 " ; export LINKPLT_float2
 LINKPLT_openmp="-L$RTEXTBLS -lLOSUB_plots_openmp -lLOSUB_diag_openmp -lLOSUB_comm_openmp " ; export LINKPLT_openmp
  
-NCARG_ROOT="/space/hall2/work/eccc/crd/brd_src/ncar_lnx64_32i/ncarg_4.4.2" ; export NCARG_ROOT
+NCARG_ROOT="/space/hall2/work/eccc/crd/brd_src/ncar_lnx64_32ix/ncarg_4.4.2" ; export NCARG_ROOT
 
 NCAR_LIB_PATH="$NCARG_ROOT/lib" ; export NCAR_LIB_PATH
 LINKNCAR=" " ; export LINKNCAR

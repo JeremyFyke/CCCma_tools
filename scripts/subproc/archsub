@@ -282,7 +282,8 @@ if [ -z "$afname" ] ; then
   exit 2
 fi
 
-HOSTIDf=`echo $HOSTID | cut -c 1-3`
+# HOSTIDf=`echo $HOSTID | cut -c 1-3`
+HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
 if [ "$SITE_ID" = 'Dorval' -a "$mdest" = 'erg' ] ; then
  if [ "$HOSTIDf" = 'erg' ] ; then
   mdest="$HOSTID"
@@ -376,7 +377,8 @@ fi
 
 
 if [ "$SITE_ID" = 'Dorval' -a "$OS" = 'AIX' ] ; then
- HOSTIDf=`echo $HOSTID | cut -c 1-3`
+ # HOSTIDf=`echo $HOSTID | cut -c 1-3`
+ HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
  xlfver=${xlfver:="$XLFVER"}
  if [ "$HOSTIDf" = 'c8f' ] ; then
   xlfver=${xlfver:='xlf13108'}
@@ -606,7 +608,8 @@ set -x
   F77${float}=\`echo \$F77${float} | sed -e 's/-qextname//g'\`
  fi
  if [ "\$OS" = 'AIX' ] ; then
-  HOSTIDf=\`echo \$HOSTID | cut -c 1-3\`
+ #  HOSTIDf=\`echo \$HOSTID | cut -c 1-3\`
+  HOSTIDf=\`echo \$HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3\`
   if [ "$noxlfqinitauto" = '_noxlfqinitauto' ] ; then
    F77${float}=\`echo \$F77${float} | sed -e 's/-qinitauto=....FFFF//g' -e 's/-qfloat=nans:/-qfloat=/g' -e 's/-qflttrap=nanq:/-qflttrap=/g'\`
   fi

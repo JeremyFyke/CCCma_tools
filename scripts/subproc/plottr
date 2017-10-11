@@ -98,7 +98,7 @@
 
 IFS=' '
 export IFS
-# set -x
+  set -x
 #  * process the input parameters.
 
 arg_list=$@
@@ -131,7 +131,16 @@ plpfn=`echo $plpfn | tr '[A-Z]' '[a-z]'`
 USER=`echo $USER | tr '[A-Z]' '[a-z]'`
 user=`echo $USER | tr '[a-z]' '[A-Z]'`
 TmStmp=`date '+%Y%j%H%M%S'`"_$$"
-if [ "$SITE_ID" = 'Victoria' ] ; then
+if [ "$SITE_ID" = 'DrvlSC' ] ; then
+ # UiD=`echo "$user" | cut -c 1-3`
+ # uid=`echo "$USER" | cut -c 1-3`
+ # UiD=`accmap | tr '[A-Z]' '[a-z]' | sed 's/^....//'`
+ # uid=`accmap | tr '[a-z]' '[A-Z]' | sed 's/^....//'`
+ USER=`accmap | tr '[A-Z]' '[a-z]'`
+ user=`echo $USER | tr '[a-z]' '[A-Z]'`
+ UiD=`echo "$user" | sed 's/^....//'`
+ uid=`echo "$USER" | sed 's/^....//'`
+elif [ "$SITE_ID" = 'Victoria' ] ; then
 # plunit=${plunit:=VIC}
 # UiD=`expr "$user" : '.*\(...\)'`
 # uid=`expr "$USER" : '.*\(...\)'`
@@ -178,8 +187,12 @@ case $plunit in
 esac
 
 #
-if [ "$SITE_ID" = 'Dorval' -a \( "$HOSTHW" = 'SX-6' -o "$OS" = 'AIX' -o "$OS" = 'Linux' \) ] ; then
- LMETACOD="$CCRNTMP/metacod"
+if [ \( "$SITE_ID" = 'Dorval' -a \( "$HOSTHW" = 'SX-6' -o "$OS" = 'AIX' -o "$OS" = 'Linux' \) \) -o "$SITE_ID" = 'DrvlSC' ] ; then
+ if [ -d "$SITESTORE_ROOT/../ccrn_tmp/metacod/." ] ; then
+  LMETACOD="$SITESTORE_ROOT/../ccrn_tmp/metacod"
+ else
+  LMETACOD="$CCRNTMP/metacod"
+ fi
 elif [ "$SITE_ID" = 'Downsview' -a "$OS" = 'Linux' ] ; then
  if [ -n "$pldir" ] ; then 
    LMETACOD="$pldir" 
@@ -269,7 +282,7 @@ ofile="u${uid}_${plpfn}${TmStmp}.AAASOVL"
 if [ "$plunit" = 'UQAM' ] ; then
   METACOD=".queue"
 else
-  if [ "$SITE_ID" = 'Dorval' -a "$OS" = 'Linux' ] ; then
+  if [ \( "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' \) -a "$OS" = 'Linux' ] ; then
    METACOD="$LMETACOD"
   else
    METACOD="\$RUNPATH/metacod"
@@ -299,11 +312,16 @@ if [ -s aaasput ] ; then
  fi
  Ofile=${plfile:-"u${uid}_${plpfn}${TmStmp}"}
  Ofile="${Ofile}.${pltextn}" 
+ # if [ \( "$SITE_ID" != 'Dorval' -a "$SITE_ID" != 'DrvlSC' \)  -o "$plunit" = 'UQAM' ] ; then
  if [ "$SITE_ID" != 'Dorval' -o "$plunit" = 'UQAM' ] ; then
   mfile="$Ofile"
  fi
  (\rm -f $LMETACOD/$mfile || : )
- mv aaasput $LMETACOD/$mfile
+ if [ "$SITE_ID" = 'DrvlSC' ] ; then
+  \cp -p aaasput $LMETACOD/$mfile && \rm -f aaasput || : 
+ else
+  mv aaasput $LMETACOD/$mfile
+ fi
  # chmod 660 $LMETACOD/$mfile
  chmod 640 $LMETACOD/$mfile
 else
@@ -349,7 +367,11 @@ fi
 #  tail +2 aaasovl > aaasovl2 2>/dev/null
 # fi
 if [ -s aaasovl2 ] ; then
- mv aaasovl2 $LMETACOD/$ofile
+ if [ "$SITE_ID" = 'DrvlSC' ] ; then
+  \cp -p aaasovl2 $LMETACOD/$ofile && \rm -f aaasovl2 || : 
+ else
+  mv aaasovl2 $LMETACOD/$ofile
+ fi
  chmod 660 $LMETACOD/$ofile
  if [ "$SITE_ID" = 'Dorval' -a "$OS" != 'Linux' ] ; then
   (chown acrnsrc $LMETACOD/$ofile || : )
@@ -363,6 +385,24 @@ else
  chmdofil='# '
  chonofil='# '
  delofile='ascii'
+fi
+if [ "$SITE_ID" = 'DrvlSC' ] ; then
+ if [ "$plunit" = "VIC" -o "$plunit" = 'HCVIC' ] ; then
+   (\rm -f $LMETACOD/${mfile}_tovic_cmd || : )
+   # echo "tovic ifile=$mfile ofile=$Ofile pldir=$pldir SUBD=U$UiD subpath=$METACOD print=$print del=yes" > $LMETACOD/${mfile}_tovic_cmd
+   # echo "tovic ifile=$mfile ofile=$Ofile pldir=$pldir SUBD=U$UiD subpath=\`pwd\` print=$print del=yes accmap=`accmap`" > $LMETACOD/${mfile}_tovic_cmd
+   echo "tovic ifile=$mfile ofile=$Ofile pldir=$pldir SUBD=U$UiD subpath=/fs/cetus/fs2/crb/metacod print=$print del=yes accmap=`accmap`" > $LMETACOD/${mfile}_tovic_cmd
+     chmod 644 $LMETACOD/${mfile}_tovic_cmd
+   # (chmod 664 $LMETACOD/${mfile}_tovic_cmd $LMETACOD/${mfile} || : )
+ else
+   (\rm -f $LMETACOD/${mfile}_todow_cmd || : )
+   # echo "todow ifile=$mfile ofile=$Ofile pldir=$pldir SUBD=U$UiD subpath=$METACOD print=$print lpid=$lpid del=yes" > $LMETACOD/${mfile}_todow_cmd
+   # echo "todow ifile=$mfile ofile=$Ofile pldir=$pldir SUBD=U$UiD subpath=\`pwd\` print=$print lpid=$lpid del=yes accmap=`accmap`" > $LMETACOD/${mfile}_todow_cmd
+   echo "todow ifile=$mfile ofile=$Ofile pldir=$pldir SUBD=U$UiD subpath=/fs/cetus/fs2/crb/metacod print=$print lpid=$lpid del=yes accmap=`accmap`" > $LMETACOD/${mfile}_todow_cmd
+   chmod 644 $LMETACOD/${mfile}_todow_cmd
+   # (chmod 664 $LMETACOD/${mfile}_todow_cmd $LMETACOD/${mfile} || : )
+ fi
+ exit
 fi
 # mdest=`hostname`
 ## if [ "$SITE_ID" = 'Dorval' -a \( "$HOSTHW" = 'SX-6' -o "$OS" = 'AIX' \) ] ; then

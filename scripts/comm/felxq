@@ -29,6 +29,7 @@
 #pr        own = switch to list only user's own files
 #pr
 #pr       wide = switch to enable wide column format
+#pr              (not available yet on PPP)
 #pr              (=no/yes)
 #pr
  
@@ -68,16 +69,17 @@ if [ $# -gt 0 ] ; then
     esac
   done
 fi
-HOSTIDf=`echo $HOSTID | cut -c 1-3`
+# HOSTIDf=`echo $HOSTID | cut -c 1-3`
+HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
 if [ -z "$target" ] ; then
  if [ "$OS" = 'Linux' -a "$HOSTIDf" = 'xc1' ] ; then
   target='hare'
  elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'xc2' ] ; then
   target='brooks'
  elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'cs1' ] ; then
-  target='ppp1'
+  target='eccc-ppp1'
  elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'cs2' ] ; then
-  target='ppp2'
+  target='eccc-ppp2'
  elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'ib3' ] ; then
   target='pollux'
  elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'ib4' ] ; then
@@ -94,10 +96,10 @@ if [ "$target" = 'hr' -o "$target" = 'hare' ] ; then
  target='hare'
 elif [ "$target" = 'br' -o "$target" = 'brooks' ] ; then
  target='brooks'
-elif [ "$target" = 'p1' -o "$target" = 'ppp1' ] ; then
- target='ppp1'
-elif [ "$target" = 'p2' -o "$target" = 'ppp2' ] ; then
- target='ppp2'
+elif [ "$target" = 'p1' -o "$target" = 'ppp1' -o "$target" = 'eccc-ppp1' ] ; then
+ target='eccc-ppp1'
+elif [ "$target" = 'p2' -o "$target" = 'ppp2' -o "$target" = 'eccc-ppp2' ] ; then
+ target='eccc-ppp2'
 elif [ "$target" = 'po' -o "$target" = 'pollux' ] ; then
  target='pollux'
 elif [ "$target" = 'ca' -o "$target" = 'castor' ] ; then
@@ -110,9 +112,10 @@ else
  echo "Sorry, $target is invalid!" 
 fi 
 
-if [ "$OS" != 'Linux' -o \( "$OS" = 'Linux' -a \( \( "$HOSTIDf" = 'cnf' -o "$HOSTIDf" = 'jou' \) -o \( "$HOSTIDf" = 'xc1' -a "$target" != 'hr' \) -o \( "$HOSTIDf" = 'xc2' -a "$target" != 'br' \) -o \( "$HOSTIDf" = 'cs1' -a "$target" != 'p1' \) -o \( "$HOSTIDf" = 'cs2' -a "$target" != 'p2' \) -o \( "$HOSTIDf" = 'ib8' -a "$target" != 'mez' \) -o \( "$HOSTIDf" = 'dat' -a "$target" != 'dataq' \) -o \( "$HOSTIDf" = 'ib3' -a "$target" != 'pollux' \) -o \( "$HOSTIDf" = 'ib4' -a "$target" != 'castor' \) \) \)  ] ; then
+if [ "$OS" != 'Linux' -o \( "$OS" = 'Linux' -a \( \( "$HOSTIDf" = 'cnf' -o "$HOSTIDf" = 'jou' \) -o \( "$HOSTIDf" = 'xc1' -a "$target" != 'hare' \) -o \( "$HOSTIDf" = 'xc2' -a "$target" != 'brooks' \) -o \( "$HOSTIDf" = 'cs1' -a "$target" != 'eccc-ppp1' \) -o \( "$HOSTIDf" = 'cs2' -a "$target" != 'eccc-ppp2' \) -o \( "$HOSTIDf" = 'ib8' -a "$target" != 'mez' \) -o \( "$HOSTIDf" = 'dat' -a "$target" != 'dataq' \) -o \( "$HOSTIDf" = 'ib3' -a "$target" != 'pollux' \) -o \( "$HOSTIDf" = 'ib4' -a "$target" != 'castor' \) \) \)  ] ; then
  if [ "$SITE_ID" = 'DrvlSC' ] ; then
-  exec echo "echo felxq $*" | ssh $target "bash -l"
+  # exec echo "echo felxq $*" | ssh $target "bash -l"
+  exec ssh $target "felxq $*"
  else
   exec ssh $target "felxq $*"
  fi
@@ -132,20 +135,31 @@ wide=${wide:='no'}
 # fi
 old=${old:='no'}
 user=${user:=$USER}
-if [ "$wide" = 'yes' -a "$SITE_ID" = 'DrvlSC' ] ; then
+if [ "$wide" = 'yes' -a "$SITE_ID" = 'DrvlSC' -a \( "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'xc2' \) ] ; then
  if [ "$own" = 'yes' ] ; then
   Optns="$Optns -w -n -1 "
  else
   # Optns="$Optns -w -n -1 -f " # "-n -1" Can produce long list of nodes...
   Optns="$Optns -w -f "
  fi
+elif [ "$wide" = 'yes' -a "$SITE_ID" = 'DrvlSC' -a \( "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'cs2' \) ] ; then
+ echo "Note - 'wide' option not supported yet on ppp and is ignored"
+ wide='no'
 fi
 if [ "$own" = 'yes' ] ; then
- Optns="$Optns -u $user"
+ if [ "$SITE_ID" = 'DrvlSC' -a \( "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'cs2' \) ] ; then
+  Optns="$Optns -u $user | egrep '"'^info:|^Job id|^-------|'" $user '"
+ else
+  Optns="$Optns -u $user"
+ fi
 fi
 
 #set -x
-if [ "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'xc2' -o "$HOSTIDf" = 'cs1' ] ; then
+# if [ "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'xc2' -o "$HOSTIDf" = 'cs1' ] ; then
+if [ "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'xc2' ] ; then
+ cmd=${cmd:="$Optns"}
+ FEid_list="$target"
+elif [ "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'cs2' ] ; then
  cmd=${cmd:="$Optns"}
  FEid_list="$target"
 elif [ "$HOSTIDf" = 'ib3' ] ; then
@@ -221,11 +235,19 @@ do
          eval "qstat $cmd"
        fi
       else
-       eval "qstat $cmd"
+       if [ "$FEid" = 'eccc-ppp1' -o "$FEid" = 'eccc-ppp2' ] ; then
+        eval "jobst -c $FEid $cmd"
+       else
+        eval "qstat $cmd"
+       fi
       fi
      else
       if [ "$SITE_ID" = 'DrvlSC' ] ; then
-       eval "qstat $cmd"
+       if [ "$FEid" = 'eccc-ppp1' -o "$FEid" = 'eccc-ppp2' ] ; then
+        eval "jobst -c $FEid $cmd"
+       else
+        eval "qstat $cmd"
+       fi
       else
        if [ "$wide" = 'yes' ] ; then
         echo "" ; eval ".mod_qstatus -a -s owner"

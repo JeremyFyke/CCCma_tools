@@ -30,19 +30,23 @@ if [ -z "$arclabel" -a -z "$Tlist" ] ; then
  exit 1
 fi
 
-#   *  If necessary, set in "offcldir" parameter the official 
-#   *  subdirectory's path on the archive server...
-#   
 
-offcldir=${offcldir:-'/home/cfs_ccrd/ccrn/offcl_data'}
-
-# And other parameters...
+#   * If necessary, set in "offcldir" parameter the official 
+#   * subdirectory's path on the archive server...
+#   * And other parameters...   
 
 user=${user:=$USER}
-if [ -n "$user" ] ; then
- Lgname=${Lgname:-`echo $user | tr '[A-Z]' '[a-z]'`}
+if [ "$SITE_ID" = 'DrvlSC' ] ; then
+ offcldir=${offcldir:-'/archive/eccc/crd/ccrn/offcl_data'}
+ LgnameEC:${LgnameEC:-`accmap`}
 else
- Lgname=${Lgname:-`logname`}
+ offcldir=${offcldir:-'/home/cfs_ccrd/ccrn/offcl_data'}
+ if [ -n "$user" ] ; then
+  Lgname=${Lgname:-`echo $user | tr '[A-Z]' '[a-z]'`}
+ else
+  Lgname=${Lgname:-`whoami`}
+ fi
+ LgnameEC="$Lgname"
 fi
 
 if [ -n "$arclabel" ] ; then
@@ -57,7 +61,7 @@ fi
 #   *  savdir - user target subdirectory's path
 #   *  usr - User account's identifier (username's last 3 characters) 
 
-usr=${usr:-`echo $Lgname | sed -e 's/^....//'`}
+usr=${usr:-`echo $LgnameEC | sed -e 's/^....//'`}
 
 if [ -z "$arcfile" -a -n "$Tlist" ] ; then
  # set -x
@@ -132,7 +136,7 @@ if [ -n "$offcldir" -a "$savdir" != "$offcldir" ] ; then
     arcfile="u${usr}_${arcfile}"
     # echo "User prefix added, arcfile=$arcfile"
    fi
-   arcfile_list=".${Lgname}_${arcfile}"
+   arcfile_list=".${LgnameEC}_${arcfile}"
 
    Arcnfld=`echo $arcfile | $AWK -F '_' '{print NF}'`
    if [ "$Arcnfld" -lt 3 ] ; then

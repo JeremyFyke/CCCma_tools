@@ -234,11 +234,18 @@ AWK=${AWK:='awk'}
 user=${user:=$USER}
 if [ -n "$user" ] ; then
  Lgname=`echo $user | tr '[A-Z]' '[a-z]'`
+ LgnameEC="$Lgname"
 else
- Lgname=`logname`
+ # Lgname=`logname`
+ Lgname=`whoami`
+ if [ "$SITE_ID" = 'DrvlSC' ] ; then
+   LgnameEC=`accmap $Lgname`
+ else
+   LgnameEC="$Lgname"
+ fi
 fi
-usr=`echo $Lgname |  sed 's/^....//'`
-grp=`echo $Lgname |  sed 's/...$//'`
+usr=`echo $LgnameEC | sed 's/^....//'`
+grp=`echo $LgnameEC | sed 's/...$//'`
 location=${location:='no'}
 indvdlst=${indvdlst:='no'}
 nostrip=${nostrip:='no'}
@@ -260,11 +267,14 @@ fi
 offcl="$masterdir"
 full=${full:='no'}
 own=${own:='no'}
-if [ "$SITE_ID" = 'Dorval' -a "$OS" = 'Linux' -a -s '/users/tor/acrn/src/bin_linux/gnufind' ] ; then
+if [ "$SITE_ID" = 'DrvlSC' -a "$OS" = 'Linux' -a -s '/home/scrd101/bin/gnufind' ] ; then
+ FiNd='/home/scrd101/bin/gnufind'
+elif [ "$SITE_ID" = 'Dorval' -a "$OS" = 'Linux' -a -s '/users/tor/acrn/src/bin_linux/gnufind' ] ; then
  FiNd='/users/tor/acrn/src/bin_linux/gnufind'
 else
  FiNd='find'
 fi
+FiNd="$FiNd -L"
 
 # Abort if no target file is specified...
 
@@ -276,7 +286,13 @@ else
 fi
 
 # * Set default target path:
-ARCDIR=${ARCDIR:-"$CCRNSRC/arc_dir"}
+if [ "$SITE_ID" = 'DrvlSC' ] ; then
+ ARCDIR=${ARCDIR:-"/home/scrd101/arc_dir"}
+elif [ "$SITE_ID" = 'Dorval' ] ; then
+ ARCDIR=${ARCDIR:-"/users/tor/acrn/src/arc_dir"}
+else
+ ARCDIR=${ARCDIR:-"$CCRNSRC/arc_dir"}
+fi
 arcdirpth=${arcdirpth:-"$ARCDIR"}
 
 # * Abort if "arcdirpth" subdirectory does not exist...
@@ -398,7 +414,9 @@ else
    if [ "$shorterm" != 'yes' -a "$offcl" != 'yes' ] ; then
      ### if [ "$Lgname" = 'acrpmdm' -o "$Lgname" = 'acrmril' ] ; then
      ### if [ "$Lgname" = 'acrpxxx' -o "$Lgname" = 'acrmxxx' ] ; then
-     if [ "$Lgname" = 'acrp001' -o "$Lgname" = 'acrplbw' -o "$Lgname" = 'acrpssu' -o "$Lgname" = 'acrmrmc' -o "$Lgname" = 'acrmrac' ] ; then
+     # if [ "$Lgname" = 'acrp001' -o "$Lgname" = 'acrplbw' -o "$Lgname" = 'acrpssu' -o "$Lgname" = 'acrmrmc' -o "$Lgname" = 'acrmrac' ] ; then
+     # if [ "$Lgname" = 'acrplbw' -o "$Lgname" = 'acrpssu' -o "$Lgname" = 'acrmrmc' -o "$Lgname" = 'acrmrac' ] ; then
+     if [ "$LgnameEC" = 'acrplbw' -o "$LgnameEC" = 'acrpssu' -o "$LgnameEC" = 'acrmrmc' -o "$LgnameEC" = 'acrmrac' ] ; then
        usrdirs=${Lgname_dir:="$arcdirpth/active/cnet/$grp/$usr"}
       if [ "$own" != 'yes' ] ; then
        usrdirs=`dirname $usrdirs`
@@ -408,13 +426,13 @@ else
        case $usr in
                                  src ) usrdirs="$arcdirpth/active/ccrn/$usr"  ;;
         nys|rbd|rfp|rmh|yam|yjk) usrdirs="$arcdirpth/active/ccrd_long_term_archive/$usr"  ;;
-        005|006|002|007|003|nbp|mcr|mky|all|cbn|ocn|opt|sip|cc1|cc2|cc3|cc4|esm|gcm|ice|rdr|rdy|rfm|rgb) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
+        001|005|006|002|007|003|nbp|mcr|mky|all|cbn|ocn|opt|sip|cc1|cc2|cc3|cc4|esm|gcm|ice|rdr|rdy|rfm|rgb) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
         mr1|mr2|mr3|mr4|mr5|mr6|mr7|mr8|mr9|pd1|pd2|pd3|pd4|pd5|pd6|pd7|pd8|pd9) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
         01[0-9]|020) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
         rjk|ryj|rmq|wsl|rjl|rjs|smp|rby|ros|rdp|rrh|rsk|rks|rrm|rmn|rtm|008|rjc|rls|rms|rns|rrr|raa|rrs|rsa|ror|rjm|rpg|red) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
         rkz|rwm|rmm|ram|rng|rkd|rkm|rgf|rjf|rmg|rcc|rva|rbb|rbt|ncs|jcl|jos|rja|004|rmb|rml|rnm|rsl|rwl) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
         rrd|rhb|rec|rdv|jpb|vrm ) usrdirs="$arcdirpth/active/cnet/$usr"  ;;
-        001|009|c02|y01|y03|y04|y06|y07|y09|yww|ydc|ysb|yvf|ycm ) usrdirs="$arcdirpth/active/cnet/$usr"  ;;
+        009|c02|y01|y03|y04|y06|y07|y09|yww|ydc|ysb|yvf|ycm ) usrdirs="$arcdirpth/active/cnet/$usr"  ;;
         #q0[1-7]|qrj|qaf|qdc|qdp|qhc|qjf|qmg|qsb ) usrdirs="$arcdirpth/active/cnet/$usr"  ;;
          qmg ) usrdirs="$arcdirpth/active/cnet/$usr"  ;;
                                    * ) # echo "" ; echo "  arc_lst: your account is not valid, usr=$usr" 
@@ -437,7 +455,8 @@ else
    if [ "$shorterm" != 'no' -a "$offcl" != 'yes' ] ; then
      ### if [ "$Lgname" = 'acrpmdm' -o "$Lgname" = 'acrmril' ] ; then
      ### if [ "$Lgname" = 'acrpxxx' -o "$Lgname" = 'acrmxxx' ] ; then
-     if [ "$Lgname" = 'acrp001' -o "$Lgname" = 'acrplbw' -o "$Lgname" = 'acrpssu' -o "$Lgname" = 'acrmrmc' -o "$Lgname" = 'acrmrac' ] ; then
+     # if [ "$Lgname" = 'acrp001' -o "$Lgname" = 'acrplbw' -o "$Lgname" = 'acrpssu' -o "$Lgname" = 'acrmrmc' -o "$Lgname" = 'acrmrac' ] ; then
+     if [ "$LgnameEC" = 'acrp001' -o "$LgnameEC" = 'acrplbw' -o "$LgnameEC" = 'acrpssu' -o "$LgnameEC" = 'acrmrmc' -o "$LgnameEC" = 'acrmrac' ] ; then
       shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$grp/$usr"
       if [ "$own" != 'yes' ] ; then
        shrtmdir=`dirname $shrtmdir`
@@ -447,14 +466,14 @@ else
        case $usr in
                                  src ) shrtmdir=""  ;;
         nys|rbd|rfp|rmh|yam|yjk) shrtmdir="$arcdirpth/active/ccrd_long_term_archive/$usr"  ;;
-        005|006|002|007|003|mcr|mky|all|cbn|ocn|opt|sip|cc1|cc2|cc3|cc4|esm|gcm|ice|rdr|rdy|rfm|rgb) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
+        001|005|006|002|007|003|mcr|mky|all|cbn|ocn|opt|sip|cc1|cc2|cc3|cc4|esm|gcm|ice|rdr|rdy|rfm|rgb) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         mr1|mr2|mr3|mr4|mr5|mr6|mr7|mr8|mr9|pd1|pd2|pd3|pd4|pd5|pd6|pd7|pd8|pd9) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         01[0-9]|020) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         rjk|ryj|rmq|wsl|rjl|rjs|smp|rby|ros|rdp|rrh|rsk|rks|rrm|rmn|rtm|008|rjc|rls|rms|rns|rrr|raa|rrs|rsa|ror|rjm|rpg|red) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         rkz|rwm|rmm|ram|rng|rkd|rkm|rgf|rjf|rmg|rcc|rva|rbb|rbt|ncs|jcl|jos|rja|004|rmb|rml|rnm|rsl|rwl) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         rrd|rhb|rec|rdv|jpb|vrm ) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         # 001|009|cop|y0[1-9]|yww|yjd|ycm|ydc|ysb|yvf ) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
-        001|009|ycm ) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
+        009|ycm ) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         #q0[1-7]|qrj|qaf|qdc|qdp|qhc|qjf|qmg|qsb ) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
                                    * ) # echo "" ; echo "  arc_lst: your account is not valid, usr=$usr" 
                                        exit 2 ;;

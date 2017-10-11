@@ -1,5 +1,6 @@
 #!/bin/sh
 
+#   Jul 12/17 - F. Majaess (Revised for HPNLS)
 #   Sep 20/05 - F. Majaess (Implement checks for data corruption)
 #   Jun 03/04 - F. Majaess (Implement support for "arcfile" 
 #                           and "arclabel" use)
@@ -22,7 +23,9 @@
 
 #hd PURPOSE - "retriev" script is used to retrieve file(s) from 
 #hd           the archive server.
-#hd           Note: None of the specified filenames to be retrieved 
+#hd           Note: This is HPNLS version. It's expected to be invoked
+#hd                 from s subdirectory within sitestore filesystem.
+#hd                 None of the specified filenames to be retrieved 
 #hd                 is allowed to terminate with "_arc" suffix unless
 #hd                 "arcfile=none".
 #hd                 If "arcfile" is specified and not set to "none", 
@@ -52,6 +55,7 @@
 #pr                  'ccrn_shr/ccrn_stf/ccrn_net/ccrn_rcm/ccrn_mam/ccrn_gst'
 #pr                  group ownership on the retrieved files.
 #pr                  (=$DEFFGRP).
+#pr                  SUSPENDED.
 #pr
 #pr       arclabel = A substring which can be used to narrow the search 
 #pr                  for individual file(s) in the the targeted "arc_dir" 
@@ -115,6 +119,7 @@
 #pr                  (default is to replace existing dataset) (=no/yes).
 #pr          backup= switch used to access data from backup tape
 #pr                  if need be (=no/yes)
+#pr                  IGNORED.
 #pr           offcl= switch used to restrict scanning and loading from
 #pr                  the master data directory only on the file server
 #pr                  (ie. no scanning of the user's own subdirectories)
@@ -132,8 +137,8 @@
 #pr                  (ie. no scanning of the master data directory)
 #pr                  (=no/yes)
 #pr
-#pr        cfsuser= switch enable scanning "cfsuser" account subdirectory
-#pr                 on cfs instead of user's own subdirectory.
+#pr        cfsuser= switch enable scanning "cfsuser" EC account subdirectory
+#pr                 on archive server instead of user's own subdirectory.
 #pr   
 
 #ex EXAMPLE:
@@ -146,7 +151,7 @@
 #ex     retriev cfsuser=acrnxyz filex 
 #ex  
 #ex     The above results in scanning and retrieving 'filex' from 
-#ex     'acrnxyz' account subdirectory on cfs.
+#ex     'acrnxyz' account subdirectory on archive server.
 
 #  * Reset field separators (otherwise those defined in the parent process
 #  * will be used and these may cause problems if they include special 
@@ -189,15 +194,25 @@ do
   esac
 done
 
+StStr1='no' ; StStr1=`pwd | sed -e 's/^\/space\/hall1\/sitestore\/eccc\/.*$/yes/'` ; StStr1=${StStr1:-'no'}
+StStr2='no' ; StStr2=`pwd | sed -e 's/^\/space\/hall2\/sitestore\/eccc\/.*$/yes/'` ; StStr2=${StStr2:-'no'}
+
+if [ "$StStr1" = 'yes' -o "$StStr2" = 'yes' ] ; then
+ :
+else 
+ echo ' Retriev - Sorry local directory must be on sitestore1 or sitestore2!'
+ exit 1
+fi
 if [ -n "$cfsuser" ] ; then
  cfsuser=`echo $cfsuser | tr '[A-Z]' '[a-z]'`
  usr=`echo $cfsuser | sed 's/^....//'`
  grp=`echo $cfsuser | sed 's/...$//'`
 else
- Lgname=`logname`
- usr=`echo $Lgname |  sed 's/^....//'`
- grp=`echo $Lgname |  sed 's/...$//'`
- cfsuser="$Lgname"
+ Lgname=`whoami`
+ LgnameEC=`accmap $Lgname`
+ usr=`echo $LgnameEC |  sed 's/^....//'`
+ grp=`echo $LgnameEC |  sed 's/...$//'`
+ cfsuser="$LgnameEC"
 fi
 TmnLog=${TmnLog:-'yes'}
 if [ "$TmnLog" = 'yes' ] ; then
@@ -282,7 +297,7 @@ fi
 
 # Set "database" subdirectoy path...
 
-ARCDIR=${ARCDIR:-"$CCRNSRC/arc_dir"}
+ARCDIR=${ARCDIR:-"/home/scrd101/arc_dir"}
 
 # Disable backup option:
 unset option
@@ -321,18 +336,24 @@ if [ "$offcl" = 'no' -a -n "$arclabel" ] ; then
 fi
 
 # own=${own:='no'}
-arcvmid='cfs2'
+arcvmid='hpnls'
+ArcRootPath='/archive/eccc/crd'
+ArcSrvr_prfx='hpnl'
 
 # File groupname setup.
 
-DEFFGRP=${DEFFGRP:='ccrn_shr'}
+DEFFGRP=${DEFFGRP:='eccc_ccrn_shr'}
 fil_grpname=${fil_grpname:=$DEFFGRP}
 # fil_grpname=${fil_grpname:='ccrn_shr'}
+
+#### Disable altering "group"
+  unset fil_grpname
+
 if [ -n "$fil_grpname" ] ; then
   Tfil_grpname=$fil_grpname
   case $Tfil_grpname in
-  ccrn_shr|ccrn_stf|ccrn_net|ccrn_rcm|ccrn_mam|ccrn_gst) fil_grpname=$Tfil_grpname ;;
-  *) fil_grpname='ccrn_shr' ;
+  eccc_ccrn_shr|eccc_ccrn_dat) fil_grpname=$Tfil_grpname ;;
+  *) fil_grpname='eccc_ccrn_shr' ;
      echo "" ; echo "" ; echo "  retriev: Sorry, $fil_grpname file group ownership will be used" ;
      echo "             instead of the specified $Tfil_grpname !" ; echo ""
   esac
@@ -344,32 +365,31 @@ fi
 
 unset usrdirs
 if [ "$shorterm" != 'yes' -a "$offcl" != 'yes' ] ; then
-  ### if [ "$cfsuser" = 'acrpmdm' -o "$cfsuser" = 'acrmril' ] ; then
   ### if [ "$cfsuser" = 'acrpxxx' -o "$cfsuser" = 'acrmxxx' ] ; then
   if [ "$cfsuser" = 'acrp001' -o "$cfsuser" = 'acrplbw' -o "$cfsuser" = 'acrpssu' -o "$cfsuser" = 'acrmrmc' -o "$cfsuser" = 'acrmrac' ] ; then
-    usrdirs=${cfsuser_dir:="/home/cfs_ccrd/cnet/$grp/$usr"}
+    usrdirs=${cfsuser_dir:="${ArcRootPath}/cnet/$grp/$usr"}
   # offcldir=$usrdirs
   elif [ "$cfsuser" = 'armnrls' ] ; then
     usrdirs=${cfsuser_dir:="/home/cfs_dorard/court_terme/armnrls"}
   elif [ "$cfsuser" = 'armnryj' ] ; then
     usrdirs=${cfsuser_dir:="/home/cfs_dorard/court_terme/armnryj"}
   else
-  # 003|004) usrdirs="/home/cfs_ccrd/ccrn/$usr"  ;;
-  # 003) usrdirs="/home/cfs_ccrd/ccrn/offcl_data"  ;;
+  # 003|004) usrdirs="${ArcRootPath}/ccrn/$usr"  ;;
+  # 003) usrdirs="${ArcRootPath}/ccrn/offcl_data"  ;;
   # 003) unset usrdirs ;;
   if [ "$grp" = 'acrn' ] ; then
   case $usr in
-                            src ) usrdirs="/home/cfs_ccrd/ccrn/$usr"  ;;
-   nys|rbd|rfp|rmh|yam|yjk) usrdirs="/home/cfs_ccrd/ccrd_long_term_archive/$usr"  ;;
-   005|006|002|007|003|nbp|mcr|mky|all|cbn|ocn|opt|sip|cc1|cc2|cc3|cc4|esm|gcm|ice|rdr|rdy|rfm|rgb) usrdirs="/home/cfs_ccrd/ccrd_user_archive/$usr"  ;;
-   mr1|mr2|mr3|mr4|mr5|mr6|mr7|mr8|mr9|pd1|pd2|pd3|pd4|pd5|pd6|pd7|pd8|pd9) usrdirs="/home/cfs_ccrd/ccrd_user_archive/$usr"  ;;
-   01[0-9]|020) usrdirs="/home/cfs_ccrd/ccrd_user_archive/$usr"  ;;
-   rjk|ryj|rmq|wsl|rjl|rjs|smp|rby|ros|rdp|rrh|rsk|rks|rrm|rmn|rtm|008|rjc|rls|rms|rns|rrr|raa|rrs|rsa|ror|rjm|rpg|red) usrdirs="/home/cfs_ccrd/ccrd_user_archive/$usr"  ;;
-   rkz|rwm|rmm|ram|rng|rkd|rkm|rgf|rjf|rmg|rcc|rva|rbb|rbt|ncs|jcl|jos|rja|004|rmb|rml|rnm|rsl|rwl) usrdirs="/home/cfs_ccrd/ccrd_user_archive/$usr"  ;;
-   rrd|rhb|rec|rdv|jpb|vrm ) usrdirs="/home/cfs_ccrd/cnet/$usr"  ;;
-   001|009|c02|y01|y03|y04|y06|y07|y09|yww|ydc|ysb|yvf|ycm ) usrdirs="/home/cfs_ccrd/cnet/$usr"  ;;
-   #q0[1-7]|qrj|qaf|qdc|qdp|qhc|qmg|qsb ) usrdirs="/home/cfs_ccrd/cnet/$usr"  ;;
-    qmg ) usrdirs="/home/cfs_ccrd/cnet/$usr"  ;;
+                            src ) usrdirs="${ArcRootPath}/ccrn/$usr"  ;;
+   nys|rbd|rfp|rmh|yam|yjk) usrdirs="${ArcRootPath}/ccrd_long_term_archive/$usr"  ;;
+   001|005|006|002|007|003|nbp|mcr|mky|all|cbn|ocn|opt|sip|cc1|cc2|cc3|cc4|esm|gcm|ice|rdr|rdy|rfm|rgb) usrdirs="${ArcRootPath}/ccrd_user_archive/$usr"  ;;
+   mr1|mr2|mr3|mr4|mr5|mr6|mr7|mr8|mr9|pd1|pd2|pd3|pd4|pd5|pd6|pd7|pd8|pd9) usrdirs="${ArcRootPath}/ccrd_user_archive/$usr"  ;;
+   01[0-9]|020) usrdirs="${ArcRootPath}/ccrd_user_archive/$usr"  ;;
+   rjk|ryj|rmq|wsl|rjl|rjs|smp|rby|ros|rdp|rrh|rsk|rks|rrm|rmn|rtm|008|rjc|rls|rms|rns|rrr|raa|rrs|rsa|ror|rjm|rpg|red) usrdirs="${ArcRootPath}/ccrd_user_archive/$usr"  ;;
+   rkz|rwm|rmm|ram|rng|rkd|rkm|rgf|rjf|rmg|rcc|rva|rbb|rbt|ncs|jcl|jos|rja|004|rmb|rml|rnm|rsl|rwl) usrdirs="${ArcRootPath}/ccrd_user_archive/$usr"  ;;
+   rrd|rhb|rec|rdv|jpb|vrm ) usrdirs="${ArcRootPath}/cnet/$usr"  ;;
+   009|c02|y01|y03|y04|y06|y07|y09|yww|ydc|ysb|yvf|ycm ) usrdirs="${ArcRootPath}/cnet/$usr"  ;;
+   #q0[1-7]|qrj|qaf|qdc|qdp|qhc|qmg|qsb ) usrdirs="${ArcRootPath}/cnet/$usr"  ;;
+    qmg ) usrdirs="${ArcRootPath}/cnet/$usr"  ;;
                               * ) echo "" ; echo "  retriev: your account is not valid, usr=$usr" 
                                   exit 1 ;;
   esac
@@ -378,7 +398,7 @@ if [ "$shorterm" != 'yes' -a "$offcl" != 'yes' ] ; then
     usrdirs="$cfsuser_dir"
    fi
   fi
-  # offcldir='/home/cfs_ccrd/ccrn/offcl_data'
+  # offcldir="${ArcRootPath}/ccrn/offcl_data"
   fi
 fi
 
@@ -389,7 +409,7 @@ if [ "$shorterm" != 'no' -a "$offcl" != 'yes' ] ; then
   ### if [ "$cfsuser" = 'acrpmdm' -o "$cfsuser" = 'acrmril' ] ; then
   ### if [ "$cfsuser" = 'acrpxxx' -o "$cfsuser" = 'acrmxxx' ] ; then
   if [ "$cfsuser" = 'acrp001' -o "$cfsuser" = 'acrplbw' -o "$cfsuser" = 'acrpssu' -o "$cfsuser" = 'acrmrmc' -o "$cfsuser" = 'acrmrac' ] ; then
-    shrtmdir="/home/cfs_ccrd/ccrd_short_term_archive/$grp/$usr"
+    shrtmdir="${ArcRootPath}/ccrd_short_term_archive/$grp/$usr"
   elif [ "$cfsuser" = 'armnrls' ] ; then
     shrtmdir="/home/cfs_dorard/court_terme/armnrls"
   elif [ "$cfsuser" = 'armnryj' ] ; then
@@ -398,28 +418,28 @@ if [ "$shorterm" != 'no' -a "$offcl" != 'yes' ] ; then
   if [ "$grp" = 'acrn' ] ; then
   case $usr in
                             src ) shrtmdir=""  ;;
-   nys|rbd|rfp|rmh|yam|yjk) shrtmdir="/home/cfs_ccrd/ccrd_long_term_archive/$usr"  ;;
-   005|006|002|007|003|nbp|mcr|mky|all|cbn|ocn|opt|sip|cc1|cc2|cc3|cc4|esm|gcm|ice|rdr|rdy|rfm|rgb) shrtmdir="/home/cfs_ccrd/ccrd_short_term_archive/$usr"  ;;
-   mr1|mr2|mr3|mr4|mr5|mr6|mr7|mr8|mr9|pd1|pd2|pd3|pd4|pd5|pd6|pd7|pd8|pd9) shrtmdir="/home/cfs_ccrd/ccrd_short_term_archive/$usr"  ;;
-   01[0-9]|020) shrtmdir="/home/cfs_ccrd/ccrd_short_term_archive/$usr"  ;;
-   rjk|ryj|rmq|wsl|rjl|rjs|smp|rby|ros|rdp|rrh|rsk|rks|rrm|rmn|rtm|008|rjc|rls|rms|rns|rrr|raa|rrs|rsa|ror|rjm|rpg|red) shrtmdir="/home/cfs_ccrd/ccrd_short_term_archive/$usr"  ;;
-   rkz|rwm|rmm|ram|rng|rkd|rkm|rgf|rjf|rmg|rcc|rva|rbb|rbt|ncs|jcl|jos|rja|004|rmb|rml|rnm|rsl|rwl) shrtmdir="/home/cfs_ccrd/ccrd_short_term_archive/$usr"  ;;
-   rrd|rhb|rec|rdv|jpb|vrm ) shrtmdir="/home/cfs_ccrd/ccrd_short_term_archive/$usr"  ;;
-   001|009|c02|y01|y03|y04|y06|y07|y09|yww|ydc|ysb|yvf|ycm ) shrtmdir="/home/cfs_ccrd/ccrd_short_term_archive/$usr"  ;;
-   #q0[1-7]|qrj|qaf|qdc|qdp|qhc|qmg|qsb ) shrtmdir="/home/cfs_ccrd/ccrd_short_term_archive/$usr"  ;;
-    qmg ) shrtmdir="/home/cfs_ccrd/ccrd_short_term_archive/$usr"  ;;
+   nys|rbd|rfp|rmh|yam|yjk) shrtmdir="${ArcRootPath}/ccrd_long_term_archive/$usr"  ;;
+   001|005|006|002|007|003|nbp|mcr|mky|all|cbn|ocn|opt|sip|cc1|cc2|cc3|cc4|esm|gcm|ice|rdr|rdy|rfm|rgb) shrtmdir="${ArcRootPath}/ccrd_short_term_archive/$usr"  ;;
+   mr1|mr2|mr3|mr4|mr5|mr6|mr7|mr8|mr9|pd1|pd2|pd3|pd4|pd5|pd6|pd7|pd8|pd9) shrtmdir="${ArcRootPath}/ccrd_short_term_archive/$usr"  ;;
+   01[0-9]|020) shrtmdir="${ArcRootPath}/ccrd_short_term_archive/$usr"  ;;
+   rjk|ryj|rmq|wsl|rjl|rjs|smp|rby|ros|rdp|rrh|rsk|rks|rrm|rmn|rtm|008|rjc|rls|rms|rns|rrr|raa|rrs|rsa|ror|rjm|rpg|red) shrtmdir="${ArcRootPath}/ccrd_short_term_archive/$usr"  ;;
+   rkz|rwm|rmm|ram|rng|rkd|rkm|rgf|rjf|rmg|rcc|rva|rbb|rbt|ncs|jcl|jos|rja|004|rmb|rml|rnm|rsl|rwl) shrtmdir="${ArcRootPath}/ccrd_short_term_archive/$usr"  ;;
+   rrd|rhb|rec|rdv|jpb|vrm ) shrtmdir="${ArcRootPath}/ccrd_short_term_archive/$usr"  ;;
+   009|c02|y01|y03|y04|y06|y07|y09|yww|ydc|ysb|yvf|ycm ) shrtmdir="${ArcRootPath}/ccrd_short_term_archive/$usr"  ;;
+   #q0[1-7]|qrj|qaf|qdc|qdp|qhc|qmg|qsb ) shrtmdir="${ArcRootPath}/ccrd_short_term_archive/$usr"  ;;
+    qmg ) shrtmdir="${ArcRootPath}/ccrd_short_term_archive/$usr"  ;;
                               * ) echo "" ; echo "  retriev: your account is not valid, usr=$usr" 
                                   exit 2 ;;
   esac
   fi
-  # offcldir='/home/cfs_ccrd/ccrn/offcl_data'
+  # offcldir="${ArcRootPath}/ccrn/offcl_data"
   fi
   usrdirs=`clnstrng "$usrdirs $shrtmdir" ' '`
 fi
 ###
-offcldir='/home/cfs_ccrd/ccrn/offcl_data'
+offcldir="${ArcRootPath}/ccrn/offcl_data"
 if [ "$offcl" = 'yes' ] ; then
-  usrdirs=$offcldir
+  usrdirs="$offcldir"
   echo "" ; echo "" ; echo "  retriev: As requested, only $usrdirs directory will be scanned"
 elif [ "$offcl" != 'no' ] ; then
   usrdirs=`clnstrng "$usrdirs $offcldir" ' '`
@@ -596,17 +616,15 @@ fi
 
 unset hstnm
 hstnm=`ssh $arcvmid hostname 2>/dev/null | cut -c 1-4 ` 
-hststate=`ssh $arcvmid fsstate -f | grep 'The Tertiary Manager system is active.'`
-hststrgtdirck=`ssh $arcvmid ls -1d /home/cfs_ccrd/ccrn`
-while [ "$hstnm" != "$arcvmid" -o "$hststate" != 'The Tertiary Manager system is active.' -o "$hststrgtdirck" != '/home/cfs_ccrd/ccrn' ]
+hststrgtdirck=`ssh $arcvmid hsmls -1d ${ArcRootPath}/ccrn`
+while [ "$hstnm" != "${ArcSrvr_prfx}" -o "$hststrgtdirck" != "${ArcRootPath}/ccrn" ]
  do
   Tmstmp=`date`
   echo "" ; echo "" ; echo "  retriev: archive server is not accessible ~ $Tmstmp ! " ; echo ""
   sleep 300
-  unset hstnm hststate
+  unset hstnm 
   hstnm=`ssh $arcvmid hostname 2>/dev/null | cut -c 1-4 `
-  hststate=`ssh $arcvmid fsstate -f | grep 'The Tertiary Manager system is active.'`
-  hststrgtdirck=`ssh $arcvmid ls -1d /home/cfs_ccrd/ccrn`
+  hststrgtdirck=`ssh $arcvmid hsmls -1d ${ArcRootPath}/ccrn`
  done
 #
 # echo "usrdirs=$usrdirs"
@@ -1021,10 +1039,10 @@ if [ -z "$arcfile" ] ; then
 ##        *) unset class
 ##       esac
 ##       if [ -n "$type" -a -n "$class" -a "$runame" != '99' ] ; then
-##        ufile=`ssh $arcvmid "ls $savdir/$class/$runame/$type/$fname" 2>/dev/null | tr '\\012' '\\040'`
+##        ufile=`ssh $arcvmid "hsmls $savdir/$class/$runame/$type/$fname" 2>/dev/null | tr '\\012' '\\040'`
 ##       fi
 ##      fi
-##      ufile=${ufile:=`ssh $arcvmid "ls $savdir/others/$fname" 2>/dev/null | tr '\\012' '\\040'`}
+##      ufile=${ufile:=`ssh $arcvmid "hsmls $savdir/others/$fname" 2>/dev/null | tr '\\012' '\\040'`}
 ##     fi
 ##  
 ##     if [ -n "$ufile" ] ; then
@@ -1046,7 +1064,7 @@ if [ -z "$arcfile" ] ; then
 ##    done
   else
    if [ -n "$files_in_arc_list" ] ; then
-    Tufile_list=`ssh $arcvmid "cd $savdir ; ls $files_in_arc_list" 2>/dev/null | tr '\\012' '\\040'`
+    Tufile_list=`ssh $arcvmid "cd $savdir ; hsmls $files_in_arc_list" 2>/dev/null | tr '\\012' '\\040'`
     if [ -n "Tufile_list" ] ; then
      for Tfname in $Tufile_list
      do
@@ -1095,8 +1113,8 @@ for savdir in $usrdirs
  if [ "$savdir" = "$offcldir" ] ; then
   for fname in $file_list
   do
-#  ufile=`rsh $arcvmid "find ${savdir}/. -name $fname -exec ls {} \;" | tail -1 | tr '\\012' '\\040'`
-#  ufile=`rsh $arcvmid "ls $savdir/$fname" 2>/dev/null | tr '\\012' '\\040'`
+#  ufile=`rsh $arcvmid "find ${savdir}/. -name $fname -exec hsmls {} \;" | tail -1 | tr '\\012' '\\040'`
+#  ufile=`rsh $arcvmid "hsmls $savdir/$fname" 2>/dev/null | tr '\\012' '\\040'`
    unset ufile
    if [ -z "$ufile" ] ; then
     #tocrack=`echo $fname | sed -n -e '/^.._.*_.*$/s/_/ /gp' | $AWK '{ print $1 " " $2 ; }'`
@@ -1128,11 +1146,11 @@ for savdir in $usrdirs
       *) unset class
      esac
      if [ -n "$type" -a -n "$class" -a "$runame" != '99' ] ; then
-      ufile=`ssh $arcvmid "ls $savdir/$class/$runame/$type/$fname" 2>/dev/null | tr '\\012' '\\040'`
+      ufile=`ssh $arcvmid "hsmls $savdir/$class/$runame/$type/$fname" 2>/dev/null | tr '\\012' '\\040'`
      fi
     fi
-    ufile=${ufile:=`ssh $arcvmid "ls $savdir/others/$fname" 2>/dev/null | tr '\\012' '\\040'`}
-#   ufile=${ufile:=`rsh $arcvmid "find ${savdir}/. -name $fname -exec ls {} \;" | tail -1 | tr '\\012' '\\040'`}
+    ufile=${ufile:=`ssh $arcvmid "hsmls $savdir/others/$fname" 2>/dev/null | tr '\\012' '\\040'`}
+#   ufile=${ufile:=`rsh $arcvmid "find ${savdir}/. -name $fname -exec hsmls {} \;" | tail -1 | tr '\\012' '\\040'`}
    fi
 
    if [ -n "$ufile" ] ; then
@@ -1144,7 +1162,7 @@ for savdir in $usrdirs
    fi
   done
  else
-  Tufile_list=`ssh $arcvmid "cd $savdir ; ls $file_list" 2>/dev/null | tr '\\012' '\\040'`
+  Tufile_list=`ssh $arcvmid "cd $savdir ; hsmls $file_list" 2>/dev/null | tr '\\012' '\\040'`
   if [ -n "Tufile_list" ] ; then
    for Tfname in $Tufile_list
    do
@@ -1243,38 +1261,28 @@ if [ $xitno -eq 0 ] ; then
   # Make sure all needed files are retrievable.
 
    echo "" ; echo "" ; echo "  retriev: List of files on the archive server:" ; echo ""
-   ( ssh $arcvmid "ls -lds $Tlist" || ssh $arcvmid "ls -lds $Tlist" || : )
-   echo "" ; echo "" ; echo "  retriev: Checking for retrievability of the needed files:" ; echo ""
-   ssh $arcvmid "fsavail $Tlist" || xitno=3
-   echo ""
-   if [ "$xitno" -eq 3 ] ; then
-   #echo "Not all requested files are presently retrievable, please retry later"
-   #exit $xitno
-    echo "Not all requested files are presently retrievable, will attempt the retrieve. If failed, you may have to retry later"
-    xitno=0
-   fi
+   ( ssh $arcvmid "hsmls -lds $Tlist" || ssh $arcvmid "hsmls -lds $Tlist" || : )
+   # echo "" ; echo "" ; echo "  retriev: Checking for retrievability of the needed files:" ; echo ""
+   # ssh $arcvmid "fsavail $Tlist" || xitno=3
+   # echo ""
+   # if [ "$xitno" -eq 3 ] ; then
+   # #echo "Not all requested files are presently retrievable, please retry later"
+   # #exit $xitno
+   #  echo "Not all requested files are presently retrievable, will attempt the retrieve. If failed, you may have to retry later"
+   #  xitno=0
+   # fi
  
   # Make sure the needed datafiles are residing on disk.
   
   #date
-  #rsh $arcvmid 'df -k /home/cfs_ccrd/.'
-  ## rsh $arcvmid "fsretrieve $Tlist $option "
-# echo $Tlist | cfsrip - -exec "rcp -p $arcvmid:{} basename {}"
-  CnFs='no' ; CnFs=`pwd | sed -e 's/^\/cnfs\/.*$/yes/'` 
-  CeTs='no' ; CeTs=`pwd | sed -e 's/^\/fs\/cetus\/.*$/yes/'` 
-  if [ "$CnFs" = 'yes' ] ; then
-    Cwd=`pwd` 
-   #echo $Tlist | ssh $arcvmid "rip - -n 1 -exec srcp -b 4M -p {} datasvr:${Cwd}/`basename {}`"
-    echo $Tlist | ssh $arcvmid "rip - -n 1 -exec cp -p {} ${Cwd}/`basename {}`"
-  elif [ "$CeTs" = 'yes' ] ; then
-    Cwd=`pwd` 
-   #echo $Tlist | ssh $arcvmid "rip - -n 1 -exec srcp -b 4M -p {} cetus:${Cwd}/`basename {}`"
-    echo $Tlist | ssh $arcvmid "rip - -n 1 -exec cp -p {} ${Cwd}/`basename {}`"
-  else
-   echo $Tlist | cfsrip - -exec "scp -o NoneSwitch=yes -p $arcvmid:{} basename {}"
-  fi
-  #rsh $arcvmid "fsls -n $Tlist"
-  #rsh $arcvmid 'df -k /home/cfs_ccrd/.'
+  #rsh $arcvmid "df -k ${ArcRootPath}/."
+  ## rsh $arcvmid "hsmstage $Tlist "
+
+  echo $Tlist | ssh $arcvmid "hsmrip - -n 1 -exec hsmcp -p {} ${Cwd}/basename{}"
+  # echo $Tlist | ssh $arcvmid "hsmrip - -n 1 -exec hsmcp -p {} ${Cwd}/."
+
+  #rsh $arcvmid "hsmls -l $Tlist"
+  #rsh $arcvmid "df -k ${ArcRootPath}/."
   #date
    echo " " 
    Cache_sync_file="./.retriev_cache_sync_""`date -u '+%Y%j%H%M%S%s'`""_$$"
@@ -1291,47 +1299,49 @@ if [ $xitno -eq 0 ] ; then
      unset Xpctsz
      Actlsz='-1'
      unset chkldsz
-  #  chkldsz=`rsh $arcvmid fsls -n $pfname | $AWK '{ print substr(\$1,1,1) " " \$5  ; }' `
-     chkldsz=`ssh $arcvmid fsls -n $pfname 2>/dev/null | $AWK '{ print substr(\$1,1,1) " " \$5  ; }' `
+  #  chkldsz=`rsh $arcvmid hsmls -l $pfname | $AWK '{ print substr(\$1,1,1) " " \$5  ; }' `
+     chkldsz=`ssh $arcvmid hsmls -l $pfname 2>/dev/null | $AWK '{ print substr(\$1,1,1) " " \$5  ; }' `
      unset chkload
-  #  Xpctsz=`rsh $arcvmid ls -alg $pfname | $AWK '{ print \$5 ; }' `
-  #  Xpctsz=`rsh $arcvmid ls -al  $pfname | $AWK '{ print \$5 ; }' `
+  #  Xpctsz=`rsh $arcvmid hsmls -alg $pfname | $AWK '{ print \$5 ; }' `
+  #  Xpctsz=`rsh $arcvmid hsmls -al  $pfname | $AWK '{ print \$5 ; }' `
      Xpctsz=`echo $chkldsz |$AWK '{ print \$2 ; }' `
-  #  chkload=`rsh $arcvmid ls -l $pfname | $AWK '{ print substr(\$1,1,1) ; }' `
-     chkload=`ssh $arcvmid fsfileinfo $pfname | sed -n -e '/Location:/s/^.* DISK.*$/-/p'`
+  #  chkload=`rsh $arcvmid hsmls -l $pfname | $AWK '{ print substr(\$1,1,1) ; }' `
+  #  chkload=`ssh $arcvmid fsfileinfo $pfname | sed -n -e '/Location:/s/^.* DISK.*$/-/p'`
+     chkload=`ssh $arcvmid hsmfi -location -f $pfname | tail -1 | sed -n -e 's/^.* DISK.*$/-/p'`
   #  chkload=`echo $chkldsz |$AWK '{ print \$1 ; }' `
      if [ "$chkload" != '-' ] ; then
       echo "" ; echo "" ; echo "  retriev: Most likely, a problem in loading $fname from tape on $arcvmid"
       echo "           or file diskcopy freed ... " ; echo ""
       date
-      ssh $arcvmid 'df -k /home/cfs_ccrd/.'
-  #   rsh $arcvmid fsls -n $pfname
-      ssh $arcvmid fsls -n $pfname 2>/dev/null
-      ssh $arcvmid fsfileinfo $pfname
+      ssh $arcvmid "df -k ${ArcRootPath}/ccrn/."
+  #   rsh $arcvmid hsmls -l $pfname
+      ssh $arcvmid hsmls -l $pfname 2>/dev/null
+      ssh $arcvmid hsmfi -f $pfname
       if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
        echo "RETRIEV;1st:`logname`,`date`,......; no diskcopy of $arcvmid:$pfname present!" >> $CCRNSRC/info/.cfs_problems_log  
       fi
-      ssh $arcvmid fsrmdiskcopy $pfname
+      ssh $arcvmid hsmpurge $pfname
       echo "" ; echo "" ; echo "  retriev: Attempt, for the second time, to reload files from tape on $arcvmid" ; echo ""
       date
-      ssh $arcvmid "fsretrieve $Tlist $option "
-      ssh $arcvmid 'df -k /home/cfs_ccrd/.'
-  #   rsh $arcvmid fsls -n $pfname
-      ssh $arcvmid fsls -n $pfname 2>/dev/null
-      ssh $arcvmid fsfileinfo $pfname
+      ssh $arcvmid "hsmstage $Tlist "
+      ssh $arcvmid "df -k ${ArcRootPath}/ccrn/."
+  #   rsh $arcvmid hsmls -l $pfname
+      ssh $arcvmid hsmls -l $pfname 2>/dev/null
+      ssh $arcvmid hsmfi -f $pfname
       date
       echo "" ; echo "" ; echo "  retriev: Second attempt to retrieve $fname from $arcvmid:$pfname" ; echo ""
       unset Xpctsz
       Actlsz='-1'
       unset chkldsz
-  #   chkldsz=`rsh $arcvmid fsls -n $pfname | $AWK '{ print substr(\$1,1,1) " " \$5  ; }' `
-      chkldsz=`ssh $arcvmid fsls -n $pfname 2>/dev/null | $AWK '{ print substr(\$1,1,1) " " \$5  ; }' `
+  #   chkldsz=`rsh $arcvmid hsmls -l $pfname | $AWK '{ print substr(\$1,1,1) " " \$5  ; }' `
+      chkldsz=`ssh $arcvmid hsmls -l $pfname 2>/dev/null | $AWK '{ print substr(\$1,1,1) " " \$5  ; }' `
       unset chkload
-  #   Xpctsz=`rsh $arcvmid ls -alg $pfname | $AWK '{ print \$5 ; }' `
-  #   Xpctsz=`rsh $arcvmid ls -al  $pfname | $AWK '{ print \$5 ; }' `
+  #   Xpctsz=`rsh $arcvmid hsmls -alg $pfname | $AWK '{ print \$5 ; }' `
+  #   Xpctsz=`rsh $arcvmid hsmls -al  $pfname | $AWK '{ print \$5 ; }' `
       Xpctsz=`echo $chkldsz |$AWK '{ print \$2 ; }' `
-  #   chkload=`rsh $arcvmid ls -l $pfname | $AWK '{ print substr(\$1,1,1) ; }' `
-      chkload=`ssh $arcvmid fsfileinfo $pfname | sed -n -e '/Location:/s/^.* DISK.*$/-/p'`
+  #   chkload=`rsh $arcvmid hsmls -l $pfname | $AWK '{ print substr(\$1,1,1) ; }' `
+  #   chkload=`ssh $arcvmid fsfileinfo $pfname | sed -n -e '/Location:/s/^.* DISK.*$/-/p'`
+      chkload=`ssh $arcvmid hsmfi -location -f $pfname | tail -1 | sed -n -e 's/^.* DISK.*$/-/p'`
   #   chkload=`echo $chkldsz |$AWK '{ print \$1 ; }' `
      fi
      if [ "$chkload" != '-' ] ; then
@@ -1341,52 +1351,34 @@ if [ $xitno -eq 0 ] ; then
       echo "    **>>>*** PLEASE NOTIFY CCCma CFS SUPPORT PERSONNEL OF THIS OCCURENCE ***<<<**"
       echo "           ***************************************************************       " ; echo ""
       date
-      ssh $arcvmid 'df -k /home/cfs_ccrd/.'
-      ssh $arcvmid ls -al $pfname
-  #   rsh $arcvmid fsls -n $pfname
-      ssh $arcvmid fsls -n $pfname 2>/dev/null
-      ssh $arcvmid fsfileinfo $pfname
+      ssh $arcvmid "df -k ${ArcRootPath}/ccrn/."
+      ssh $arcvmid hsmls -al $pfname
+  #   rsh $arcvmid hsmls -l $pfname
+      ssh $arcvmid hsmls -l $pfname 2>/dev/null
+      ssh $arcvmid hsmfi -f $pfname
       if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
        echo "RETRIEV;2nd:`logname`,`date`,SEVERE-$$; no diskcopy of $arcvmid:$pfname present!" >> $CCRNSRC/info/.cfs_problems_log  
       fi
-      ssh $arcvmid fsrmdiskcopy $pfname
+      ssh $arcvmid hsmpurge $pfname
   #   pwd
   #   \ls -al
       \rm -f $fname
   #   touch $fname
      else
-  #   rsh $arcvmid ls -al $pfname
+  #   rsh $arcvmid hsmls -al $pfname
   ##  rcp -p $arcvmid:$pfname $fname
+      Cwd=`pwd`
+      msgd_pfname=`echo $pfname | sed -e 's/^\/archive\//\/archive_ro\//'` 
       if [ ! -s "$fname" ] ; then
-        CnFs='no' ; CnFs=`pwd | sed -e 's/^\/cnfs\/.*$/yes/'`
-        CeTs='no' ; CeTs=`pwd | sed -e 's/^\/fs\/cetus\/.*$/yes/'`
-        if [ "$CnFs" = 'yes' ] ; then
-         Cwd=`pwd`
-         ssh $arcvmid "srcp -b 4M -p $pfname datasvr:${Cwd}/${fname}"
-        elif [ "$CeTs" = 'yes' ] ; then
-         Cwd=`pwd`
-         ssh $arcvmid "srcp -b 4M -p $pfname cetus:${Cwd}/${fname}"
-        else
-         scp -o NoneSwitch=yes -p $arcvmid:$pfname $fname
-        fi
+       ssh $arcvmid "hsmcp -p $msgd_pfname ${Cwd}/${fname} ; chmod u+w ${Cwd}/${fname}"
       fi
       chmod u+w $fname
   #   smcp $arcvmid:$pfname $fname
   #   \ls -al $fname
       Actlsz=`ls -al $fname | $AWK '{ print \$5 ; } '`
       if [ "$Xpctsz" != "$Actlsz" -o ! -s "$fname" ] ; then
-       # rcp -p $arcvmid:$pfname $fname
-        CnFs='no' ; CnFs=`pwd | sed -e 's/^\/cnfs\/.*$/yes/'`
-        CeTs='no' ; CeTs=`pwd | sed -e 's/^\/fs\/cetus\/.*$/yes/'`
-        if [ "$CnFs" = 'yes' ] ; then
-         Cwd=`pwd`
-         ssh $arcvmid "srcp -b 4M -p $pfname datasvr:${Cwd}/${fname}"
-        elif [ "$CeTs" = 'yes' ] ; then
-         Cwd=`pwd`
-         ssh $arcvmid "srcp -b 4M -p $pfname cetus:${Cwd}/${fname}"
-        else
-         scp -o NoneSwitch=yes -p $arcvmid:$pfname $fname
-        fi
+       ssh $arcvmid "hsmcp -p $msgd_pfname ${Cwd}/${fname} ; chmod u+w ${Cwd}/${fname}"
+       chmod u+w ${Cwd}/${fname}
        Actlsz=`ls -al $fname | $AWK '{ print \$5 ; } '`
       fi
      fi
@@ -1418,7 +1410,7 @@ if [ $xitno -eq 0 ] ; then
          echo "echo ' $pfname file is relocated to $trshdir on $arcvmid ' &&" >> ./$cfsrlct
          dskcopyfn=`basename $pfname`
          touch ./${cfsrlct}_rmdiskcopy
-         echo "ssh $arcvmid 'fsrmdiskcopy $trshdir/$dskcopyfn ' && sleep 1 &&" >> ./${cfsrlct}_rmdiskcopy
+         echo "ssh $arcvmid 'hsmpurge $trshdir/$dskcopyfn ' && sleep 1 &&" >> ./${cfsrlct}_rmdiskcopy
          echo "echo ' $arcvmid:$trshdir/$dskcopyfn disk copy is removed ' &&" >> ./${cfsrlct}_rmdiskcopy
         fi
       fi
@@ -1487,15 +1479,15 @@ if [ $xitno -eq 0 ] ; then
    xitno=${xitno:-0}
    if [ "$xitno" -eq 0 ] ; then
     if [ ! -s ./${cfsrlct}_rmdiskcopy -a "$keepdskcpy" != 'yes' ] ; then
-     ( ssh $arcvmid "fsrmdiskcopy $Tlist" || : )
+     ( ssh $arcvmid "hsmpurge $Tlist" || : )
     else
-     # DskSpace=`ssh $arcvmid "df /home/cfs_ccrd/." 2>/dev/null | tail -1 | sed -e 's/%/ /g' | awk 'BEGIN {} { print $5 ; } END {} ' `
-     DskSpace=`ssh $arcvmid "df -P /home/cfs_ccrd/." 2>/dev/null | tail -1 | sed -e 's/%/ /g' | awk 'BEGIN {} { print $5 ; } END {} ' `
+     # DskSpace=`ssh $arcvmid "df ${ArcRootPath}/." 2>/dev/null | tail -1 | sed -e 's/%/ /g' | awk 'BEGIN {} { print $5 ; } END {} ' `
+     DskSpace=`ssh $arcvmid "df -P ${ArcRootPath}/ccrn/." 2>/dev/null | tail -1 | sed -e 's/%/ /g' | awk 'BEGIN {} { print $5 ; } END {} ' `
      DskSpace=${DskSpace=100}
    # if [ ! -s ./${cfsrlct}_rmdiskcopy -a "$DskSpace" -gt 10 ] ; then
    # if [ ! -s ./${cfsrlct}_rmdiskcopy -a "$DskSpace" -gt 40 ] ; then
      if [ ! -s ./${cfsrlct}_rmdiskcopy -a "$DskSpace" -gt 85 ] ; then
-      ( ssh $arcvmid "fsrmdiskcopy $Tlist" || : )
+      ( ssh $arcvmid "hsmpurge $Tlist" || : )
      fi
     fi
    fi
@@ -1516,22 +1508,56 @@ if [ $xitno -eq 0 ] ; then
   Fullindvllist="$indvdl_list $files_in_arc_list" 
 
   echo "" ; echo "" ; echo "  retriev: List of files on the archive server:" ; echo ""
-  ( ssh $arcvmid "ls -lds $Tlist" || ssh $arcvmid "ls -lds $Tlist" || : )
+  ( ssh $arcvmid "hsmls -lds $Tlist" || ssh $arcvmid "hsmls -lds $Tlist" || : )
  
   # Make sure all needed files are retrievable.
-  echo "" ; echo "" ; echo "  retriev: Checking for retrievability of the needed files:" ; echo ""
+  # echo "" ; echo "" ; echo "  retriev: Checking for retrievability of the needed files:" ; echo ""
 
   xitno=0
-  ssh $arcvmid "fsavail $Tlist" || xitno=3
-  echo ""
-  if [ "$xitno" -eq 3 ] ; then
-  #echo "Not all requested files are presently retrievable, please retry later"
-  #exit $xitno
-   echo "Not all requested files are presently retrievable, will attempt the retrieve. If failed, you may have to retry later"
-   xitno=0
-  fi
+  # ssh $arcvmid "fsavail $Tlist" || xitno=3
+  # echo ""
+  # if [ "$xitno" -eq 3 ] ; then
+  # #echo "Not all requested files are presently retrievable, please retry later"
+  # #exit $xitno
+  #  echo "Not all requested files are presently retrievable, will attempt the retrieve. If failed, you may have to retry later"
+  #  xitno=0
+  # fi
 
-  echo $Tlist | cfsrip - -exec "arc_rtrv {} $files_in_arc_list" || xitno=3
+  ### >> echo $Tlist | cfsrip - -exec "arc_rtrv {} $files_in_arc_list" || xitno=3
+    Cwd=`pwd` 
+    # echo $Tlist | ssh $arcvmid "hsmrip - -n 1 -exec arc_xtrct trgtdir=$Cwd {} $files_in_arc_list" || xitno=3
+
+    # Split "Tlist" into "cmcarc" set in "Tarc_list" and rest in "Tindvdl_list"
+
+    Tarc_list='' ; Tindvdl_list=''
+    for Tfilnm in $Tlist
+     do
+      Arc_extnsn=`basename $Tfilnm | tr '[A-Z]' '[a-z]' | sed -n -e 's/^.*_arc$/Yes/p'`
+      if [ "$Arc_extnsn" = 'Yes' ] ; then
+       Tarc_list="$Tarc_list $Tfilnm"
+      else
+       Tindvdl_list="$Tindvdl_list $Tfilnm"
+      fi
+     done
+    
+    ### Process individual files retrieving and copying
+    if [ -n "$Tindvdl_list" ] ; then
+     # echo $Tindvdl_list | ssh $arcvmid "cd $Cwd ; pwd ; hsmrip - -n 1 -exec hsmcp -p {} ${Cwd}/basename{}" || xitno=3
+     echo $Tindvdl_list | ssh $arcvmid "cd $Cwd ; hsmrip - -n 1 -exec hsmcp -p {} ${Cwd}/basename{}" || xitno=3
+     # echo $Tindvdl_list | ssh $arcvmid "cd $Cwd ; hsmrip - -n 1 -exec hsmcp -p {} ${Cwd}/." || xitno=3
+    fi
+    # (set -x ; pwd ; ls -al )
+    chmod u+w *
+    ### Process loading "cmcrc" files and extracting files from them
+    if [ -n "$Tarc_list" ] ; then
+     ## Needed to precede '+' by '\' and protect such occurences (if present)
+     files_in_arc_listp=`echo $files_in_arc_list | sed -e 's/[\\]*//g' | sed -e 's/\+/\\\+/g' | sed -e "s/  */' '/g"`
+     files_in_arc_listp="'""$files_in_arc_listp""'"
+     echo $Tarc_list | ssh $arcvmid "cd $Cwd ; hsmrip - -n 1 -exec hsmcmcarc -f {} -p -m -x $files_in_arc_listp" || xitno=3
+    fi
+
+    # (set -x ; pwd ; ls -al )
+    chmod u+w *
 
   # Re-load files identified as duplicate from the appropriate files in case
   # of presence of bad copy in other valid "arc" file...
@@ -1580,7 +1606,36 @@ if [ $xitno -eq 0 ] ; then
      # The aim is to ensure targeted copy is retrieved back.
      # (set -x ; \rm -f $Dplcts_files_in_arc_list || : )
      (\rm -f ${Dplcts_files_in_arc_list} || : )
-     echo $Dplcts_Tlist | cfsrip - -exec "arc_rtrv {} $Dplcts_files_in_arc_list" || xitno=3
+     ### >> echo $Dplcts_Tlist | cfsrip - -exec "arc_rtrv {} $Dplcts_files_in_arc_list" || xitno=3
+     Cwd=`pwd` 
+     # echo $Dplcts_Tlist | ssh $arcvmid "hsmrip - -n 1 -exec arc_xtrct trgtdir=$Cwd {} $Dplcts_files_in_arc_list" || xitno=3
+ 
+     # Split "Tlist" into "cmcarc" set in "Tarc_list" and rest in "Tindvdl_list"
+ 
+     Tarc_list='' ; Tindvdl_list=''
+     for Tfilnm in $Dplcts_Tlist
+      do
+       Arc_extnsn=`basename $Tfilnm | tr '[A-Z]' '[a-z]' | sed -n -e 's/^.*_arc$/Yes/p'`
+       if [ "$Arc_extnsn" = 'Yes' ] ; then
+        Tarc_list="$Tarc_list $Tfilnm"
+       else
+        Tindvdl_list="$Tindvdl_list $Tfilnm"
+       fi
+      done
+ 
+     ### Process individual files retrieving and copying
+     if [ -n "$Tindvdl_list" ] ; then
+      # echo $Tindvdl_list | ssh $arcvmid "cd $Cwd ; pwd ; hsmrip - -n 1 -exec hsmcp -p {} ${Cwd}/basename{}" || xitno=3
+      echo $Tindvdl_list | ssh $arcvmid "cd $Cwd ; hsmrip - -n 1 -exec hsmcp -p {} ${Cwd}/basename{}" || xitno=3
+     #  echo $Tindvdl_list | ssh $arcvmid "cd $Cwd ; hsmrip - -n 1 -exec hsmcp -p {} ${Cwd}/." || xitno=3
+     fi
+     ### Process loading "cmcrc" files and extracting files from them
+     if [ -n "$Tarc_list" ] ; then
+      ## Needed to precede '+' by '\' and protect such occurences (if present)
+      Dplcts_files_in_arc_listp=`echo $Dplcts_files_in_arc_list | sed -e 's/[\\]*//g' | sed -e 's/\+/\\\+/g' | sed -e "s/  */' '/g"`
+      Dplcts_files_in_arc_listp="'""$Dplcts_files_in_arc_listp""'"
+      echo $Tarc_list | ssh $arcvmid "cd $Cwd ; hsmrip - -n 1 -exec hsmcmcarc -f {} -p -m -x $Dplcts_files_in_arc_listp" || xitno=3
+     fi
     fi 
   fi
 
@@ -1615,7 +1670,7 @@ if [ $xitno -eq 0 ] ; then
         echo "" ; echo "" ; echo "  retriev: incomplete $fname dataset transfer from $arcvmid or wrong filename was specified!" ; echo ""
         if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
           Actlsz2=`ls -al $fname | $AWK '{ print \$5 ; } '`
-          echo "RETRIEV:`logname`,`date`,SEVERE-$$; Xpctsz=$Xpctsz ; Actlsz=$Actlsz ; Actlsz2=$Actlsz2 ; problem retrieving $fname via cfsrip!" >> $CCRNSRC/info/.cfs_problems_log
+          echo "RETRIEV:`logname`,`date`,SEVERE-$$; Xpctsz=$Xpctsz ; Actlsz=$Actlsz ; Actlsz2=$Actlsz2 ; problem retrieving $fname via hsmrip!" >> $CCRNSRC/info/.cfs_problems_log
         fi
         xitno=3
        else
@@ -1635,7 +1690,7 @@ if [ $xitno -eq 0 ] ; then
          fi
         fi
         chmod u+w $fname
-        chmod o-x $fname
+        #chmod o-x $fname
         #chmod g+r $fname
         if [ -n "$fil_grpname" ] ; then
          chgrp $fil_grpname $fname
@@ -1653,10 +1708,10 @@ if [ $xitno -eq 0 ] ; then
      fname=`basename $pfname`
      Arc_extnsn=`echo $fname | sed -n -e 's/^.*_arc$/Yes/p'`
      if [ "$Arc_extnsn" != 'Yes' ] ; then
-      chkldsz=`ssh $arcvmid fsls -n $pfname 2>/dev/null | $AWK '{ print substr(\$1,1,1) " " \$5  ; }' `
+      chkldsz=`ssh $arcvmid hsmls -l $pfname 2>/dev/null | $AWK '{ print substr(\$1,1,1) " " \$5  ; }' `
       if [ -z "$chkldsz" ] ; then
        sleep 5
-       chkldsz=`ssh $arcvmid fsls -n $pfname 2>/dev/null | $AWK '{ print substr(\$1,1,1) " " \$5  ; }' `
+       chkldsz=`ssh $arcvmid hsmls -l $pfname 2>/dev/null | $AWK '{ print substr(\$1,1,1) " " \$5  ; }' `
        if [ ! -z "$chkldsz" -a -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
         echo "RETRIEV;...:`logname`,`date`,......-$$; failed previously in ssh check on $pfname!" >> $CCRNSRC/info/.cfs_problems_log
        fi
@@ -1667,38 +1722,32 @@ if [ $xitno -eq 0 ] ; then
        Actlsz=`ls -al $fname | $AWK '{ print \$5 ; } '`
       fi
       if [ "$Xpctsz" != "$Actlsz" -o ! -s "$fname" ] ; then
-       chkload=`ssh $arcvmid fsfileinfo $pfname | sed -n -e '/Location:/s/^.* DISK.*$/-/p'`
+      #chkload=`ssh $arcvmid fsfileinfo $pfname | sed -n -e '/Location:/s/^.* DISK.*$/-/p'`
+       chkload=`ssh $arcvmid hsmfi -location -f $pfname | tail -1 | sed -n -e 's/^.* DISK.*$/-/p'`
        if [ "$chkload" = '-' ] ; then 
         if [ -f "$fname" ] ; then
          chmod u+w $fname
         fi
-        # rcp -p $arcvmid:$pfname $fname
-         CnFs='no' ; CnFs=`pwd | sed -e 's/^\/cnfs\/.*$/yes/'`
-         CeTs='no' ; CeTs=`pwd | sed -e 's/^\/fs\/cetus\/.*$/yes/'`
-         if [ "$CnFs" = 'yes' ] ; then
-          Cwd=`pwd`
-          ssh $arcvmid "srcp -b 4M -p $pfname datasvr:${Cwd}/${fname}"
-         elif [ "$CeTs" = 'yes' ] ; then
-          Cwd=`pwd`
-          ssh $arcvmid "srcp -b 4M -p $pfname cetus:${Cwd}/${fname}"
-         else
-          scp -o NoneSwitch=yes -p $arcvmid:$pfname $fname
-         fi
+        Cwd=`pwd`
+        msgd_pfname=`echo $pfname | sed -e 's/^\/archive\//\/archive_ro\//'` 
+        ssh $arcvmid "hsmcp -p $msgd_pfname ${Cwd}/${fname} ; chmod u+w ${Cwd}/${fname}"
+        chmod u+w ${Cwd}/${fname}
         if [ -s "$fname" ] ; then
          Actlsz=`ls -al $fname | $AWK '{ print \$5 ; } '`
         fi
        fi
       fi
       if [ "$Xpctsz" != "$Actlsz" -o ! -s "$fname" ] ; then
-       chkload=`ssh $arcvmid fsfileinfo $pfname | sed -n -e '/Location:/s/^.* DISK.*$/-/p'`
+       # chkload=`ssh $arcvmid fsfileinfo $pfname | sed -n -e '/Location:/s/^.* DISK.*$/-/p'`
+       chkload=`ssh $arcvmid hsmfi -location -f $pfname | tail -1 | sed -n -e 's/^.* DISK.*$/-/p'`
        if [ "$chkload" != '-' ] ; then 
         date
-        ssh $arcvmid 'df -k /home/cfs_ccrd/.'
-        ssh $arcvmid fsls -n $pfname 2>/dev/null
-        ssh $arcvmid fsfileinfo $pfname
+        ssh $arcvmid "df -k ${ArcRootPath}/ccrn/."
+        ssh $arcvmid hsmls -l $pfname 2>/dev/null
+        ssh $arcvmid hsmfi -f $pfname
        fi
        if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
-         echo "RETRIEV:`logname`,`date`,SEVERE-$$; problem retrieving $pfname via cfsrip!" >> $CCRNSRC/info/.cfs_problems_log
+         echo "RETRIEV:`logname`,`date`,SEVERE-$$; problem retrieving $pfname via hsmrip!" >> $CCRNSRC/info/.cfs_problems_log
        fi
        echo "" ; echo "" ; echo "  retriev: incomplete $fname dataset transfer from $arcvmid:$pfname or wrong filename was specified" ; echo ""
        xitno=3
@@ -1736,7 +1785,7 @@ if [ $xitno -eq 0 ] ; then
         echo "echo ' $pfname file is relocated to $trshdir on $arcvmid ' &&" >> ./$cfsrlct
         dskcopyfn=`basename $pfname`
         touch ./${cfsrlct}_rmdiskcopy
-        echo "ssh $arcvmid 'fsrmdiskcopy $trshdir/$dskcopyfn ' && sleep 1 &&" >> ./${cfsrlct}_rmdiskcopy
+        echo "ssh $arcvmid 'hsmpurge $trshdir/$dskcopyfn ' && sleep 1 &&" >> ./${cfsrlct}_rmdiskcopy
         echo "echo ' $arcvmid:$trshdir/$dskcopyfn disk copy is removed ' &&" >> ./${cfsrlct}_rmdiskcopy
        fi
      fi
@@ -1796,9 +1845,9 @@ if [ $xitno -eq 0 ] ; then
    echo "           Please report this incidence to CCCma support staff person"
    echo "           once you have doubled checked your submission job"
    date
-   ssh $arcvmid 'df -k /home/cfs_ccrd/.'
+   ssh $arcvmid "df -k ${ArcRootPath}/ccrn/."
    if [ -f "$CCRNSRC/info/.cfs_problems_log" ] ; then
-       echo "RETRIEV;1st:`logname`,`date`,SEVERE-$$; problem retrieving files via cfsrip!" >> $CCRNSRC/info/.cfs_problems_log
+       echo "RETRIEV;1st:`logname`,`date`,SEVERE-$$; problem retrieving files via hsmrip!" >> $CCRNSRC/info/.cfs_problems_log
    fi
   fi
   if [ -n "$xitno" -a "$xitno" -ne 0 ] ; then  
@@ -1812,15 +1861,15 @@ if [ $xitno -eq 0 ] ; then
     exit $xitno
   else
     if [ ! -s ./${cfsrlct}_rmdiskcopy -a "$keepdskcpy" != 'yes' ] ; then
-     ( ssh $arcvmid "fsrmdiskcopy $Tlist" || : )
+     ( ssh $arcvmid "hsmpurge $Tlist" || : )
     else
-     # DskSpace=`ssh $arcvmid "df /home/cfs_ccrd/." 2>/dev/null | tail -1 | sed -e 's/%/ /g' | awk 'BEGIN {} { print $5 ; } END {} ' `
-     DskSpace=`ssh $arcvmid "df -P /home/cfs_ccrd/." 2>/dev/null | tail -1 | sed -e 's/%/ /g' | awk 'BEGIN {} { print $5 ; } END {} ' `
+     # DskSpace=`ssh $arcvmid "df ${ArcRootPath}/." 2>/dev/null | tail -1 | sed -e 's/%/ /g' | awk 'BEGIN {} { print $5 ; } END {} ' `
+     DskSpace=`ssh $arcvmid "df -P ${ArcRootPath}/ccrn/." 2>/dev/null | tail -1 | sed -e 's/%/ /g' | awk 'BEGIN {} { print $5 ; } END {} ' `
      DskSpace=${DskSpace=100}
    # if [ ! -s ./${cfsrlct}_rmdiskcopy -a "$DskSpace" -gt 10 ] ; then
    # if [ ! -s ./${cfsrlct}_rmdiskcopy -a "$DskSpace" -gt 40 ] ; then
      if [ ! -s ./${cfsrlct}_rmdiskcopy -a "$DskSpace" -gt 85 ] ; then
-      ( ssh $arcvmid "fsrmdiskcopy $Tlist" || : )
+      ( ssh $arcvmid "hsmpurge $Tlist" || : )
      fi
     fi
   fi

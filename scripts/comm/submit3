@@ -218,14 +218,14 @@
 # Make sure "queue" variable setting in the invoking shell is not used.
 # set -x
 Submit3_drctv="$@"
-unset queue runid output_dir 
+unset queue runid output_dir
 delaymin=''
 
 if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then 
  . $CCRNSRC/generic/env_setup_file || : 
-# else
+else
 #  if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
-#  if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
+ if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
 fi
 
 HOSTID=${HOSTID-`hostname | cut -d'.' -f1`}
@@ -385,6 +385,7 @@ fi
 # ln -s $LJDIAG_DIR ljdiag_dir
 
 ln -s $HOME/bin${OSbin2} homebin_dir
+ln -s $HOME/bin          homebin_dr2
 
 if [ "$USRTSTR" = 'true' -a -n "$TSTRDIR" ] ; then
  if [ -d "$TSTRDIR/." ] ; then
@@ -455,7 +456,7 @@ else
 fi
 
 #  * Continuation of strings.
-
+# set -x
 if [ "$continue" = 'yes' ] ; then
   
   if [ \( "${reset_jhome}" = 'on' -o "${reset_jhome}" = 'yes' \) -a \( "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' \) ] ; then
@@ -736,6 +737,8 @@ else
 
 fi
 besc='' ; export besc
+TMPFS='' ; export TMPFS
+bexfer='' ; export bexfer
 #  * Check for variables setting.
 
     touch job.info.awk0
@@ -945,16 +948,19 @@ end_of_awk_script
             sub(/ *#.*$/,"")
             sub(/ +/,"")
             deck = $0
-            name = "homebin_dir/" deck
+            name = "homebin_dr2/" deck
             if ( getline < name < 1 ) {
-             name = "usrtstr_dir/" deck
+             name = "homebin_dir/" deck
              if ( getline < name < 1 ) {
-              name = "usrxbin1_dir/" deck
+              name = "usrtstr_dir/" deck
               if ( getline < name < 1 ) {
-               name = "usrxbin2_dir/" deck
+               name = "usrxbin1_dir/" deck
                if ( getline < name < 1 ) {
-                name = "ljdiag_dir/" deck
-                if ( getline < name < 1 ) {print "Submit3: Error in awk; deck -> " $0 " <- does not exist!\nexit 1"; exit 6}
+                name = "usrxbin2_dir/" deck
+                if ( getline < name < 1 ) {
+                 name = "ljdiag_dir/" deck
+                 if ( getline < name < 1 ) {print "Submit3: Error in awk; deck -> " $0 " <- does not exist!\nexit 1"; exit 6}
+                }
                }
               }
              }
@@ -971,7 +977,7 @@ end_of_awk_script
           if ( $0 ~ /^ *if +\[/ ) { print }
           if ( $0 ~ /^ *else *$/ ) { print ":\n" $0 }
           if ( $0 ~ /^ *fi *$/ ) { print ":\n" $0}
-          if ( $0 ~ /flabel +=|flabel= +|nqsext +=|nqsext= +|nqsprfx +=|nqsprfx= +|runid +=|runid= +|run +=|run= +|RCMRUN +=|RCMRUN= +|USRXBIN +=|USRXBIN= +|reset_jhome +=|reset_jhome= +|JHOME +=|JHOME= +|crawork +=|crawork= +|mdest +=|mdest= +|[sgp ]time +=|[sgp ]time= +|nnodex +=|nnodex= +|nprocx +=|nprocx= +|initmem +=|initmem= +|memory[0-9]* +=|memory[0-9]*= +|queue +=|queue= +|jobname +=|jobname= +/ && $0 !~ /^ *#/ ) {print "Submit3: Error in awk; improper assignment syntax: \"" $0 "\"\nexit 1";exit 7}
+          if ( $0 ~ /flabel +=|flabel= +|nqsext +=|nqsext= +|nqsprfx +=|nqsprfx= +|runid +=|runid= +|run +=|run= +|RCMRUN +=|RCMRUN= +|USRXBIN +=|USRXBIN= +|reset_jhome +=|reset_jhome= +|JHOME +=|JHOME= +|crawork +=|crawork= +|mdest +=|mdest= +|[sgp ]time +=|[sgp ]time= +|nnodex +=|nnodex= +|nprocx +=|nprocx= +|initmem +=|initmem= +|memory[0-9]* +=|memory[0-9]*= +|queue +=|queue= +|bexfer +=|bexfer= +|jobname +=|jobname= +|TMPFS +=|TMPFS= +/ && $0 !~ /^ *#/ ) {print "Submit3: Error in awk; improper assignment syntax: \"" $0 "\"\nexit 1";exit 7}
           if ( $0 ~ /auto +=|auto= +|besc +=|besc= +|delaymin +=|delaymin= +|premtn +=|premtn= +|phys_nodex +=|phys_nodex= +|geometryx +=|geometryx= +|nextjob +=|nextjob= +|[sv ]vic +=|[sv ]vic= +/ && $0 !~ /^ *#/ ) {print "Submit3: Error in awk; improper assignment syntax: \"" $0 "\"\nexit 1";exit 7}
           if ( $0 ~ /auto=/ ) {print}
           if ( $0 ~ /nonqs=/ ) {print}
@@ -1010,6 +1016,16 @@ end_of_awk_script
           if ( $0 ~ /memory[0-9]*=/ ) { print }
           if ( $0 ~ /queue=/ ) { print }
           if ( $0 ~ /besc=/ ) { 
+            if ( $0 !~ /^#.*/ ) {
+             print 
+            }
+           }
+          if ( $0 ~ /TMPFS=/ ) { 
+            if ( $0 !~ /^#.*/ ) {
+             print 
+            }
+           }
+          if ( $0 ~ /bexfer=/ ) { 
             if ( $0 !~ /^#.*/ ) {
              print 
             }
@@ -1064,7 +1080,7 @@ end_of_awk_script
   nextjob=off
   time=600
   memory=250mb
-  export jobname nextjob time memory queue vic svvic besc
+  export jobname nextjob time memory queue vic svvic besc TMPFS bexfer
   # X5minmem_mb=100
   if [ -s job.info ] ; then
    # echo 'job.info:' ; cat job.info ; echo '---- end of job.info ---'
@@ -1117,15 +1133,21 @@ end_of_awk_script
   #Tjobname=`((cat job.info ; echo 'echo "\\\$jobname" ' ) | /bin/sh - 2>>/dev/null | tail -1 | sed -e 's/^ *$//' )` ; [ -n "$Tjobname" ] && jobname="$Tjobname"
    (\rm -f ./job.info_sh ./job.info_ext  || : )
    touch job.info_ext
-   echo '[ -n "$jobname" ] && echo "jobname=$jobname" >> ./job.info_sh
+   #     [ -n "$auto" ] && echo "auto=$auto" >> ./job.info_sh
+   #     [ -n "$flabel" ] && echo "flabel=$flabel" >> ./job.info_sh
+   echo '[ -n "$bexfer" ] && echo "bexfer=$bexfer" >> ./job.info_sh
+         [ -n "$jobname" ] && echo "jobname=$jobname" >> ./job.info_sh
          [ -n "$nextjob" ] && echo "nextjob=$nextjob" >> ./job.info_sh
          [ -n "$crawork" ] && echo "crawork=$crawork" >> ./job.info_sh
+         [ -n "$auto" ] && echo "auto=$auto" >> ./job.info_sh
+         [ -n "$flabel" ] && echo "flabel=$flabel" >> ./job.info_sh
          [ -n "$time" ] && echo "time=$time" >> ./job.info_sh
          [ -n "$memory" ] && echo "memory=$memory" >> ./job.info_sh
          [ -n "$queue" ] && echo "queue=$queue" >> ./job.info_sh
          [ -n "$vic" ] && echo "vic=$vic" >> ./job.info_sh
          [ -n "$qsublog" ] && echo "qsublog=$qsublog" >> ./job.info_sh
          [ -n "$besc" ] && echo "besc=$besc" >> ./job.info_sh
+         [ -n "$TMPFS" ] && echo "TMPFS=$TMPFS" >> ./job.info_sh
          [ -n "$JHOME" ] && echo "JHOME=$JHOME" >> ./job.info_sh
          [ -n "$reset_jhome" ] && echo "reset_jhome=$reset_jhome" >> ./job.info_sh
          [ -n "$delaymin" ] && echo "delaymin=$delaymin" >> ./job.info_sh
@@ -1164,7 +1186,8 @@ end_of_awk_script
    ## since it's intentionally turned "off" for "gcmjcl" job(s).
    # SKIP: [ -n "$morigin" ] && echo "morigin=$morigin" >> ./job.info0_sh
    touch job.info0_ext
-   echo '[ -n "$jobname" ] && echo "jobname=$jobname" >> ./job.info0_sh
+   echo '[ -n "$bexfer" ] && echo "bexfer=$bexfer" >> ./job.info0_sh
+         [ -n "$jobname" ] && echo "jobname=$jobname" >> ./job.info0_sh
          [ -n "$flabel" ] && echo "flabel=$flabel" >> ./job.info0_sh
          [ -n "$nextjob" ] && echo "nextjob=$nextjob" >> ./job.info0_sh
          [ -n "$crawork" ] && echo "crawork=$crawork" >> ./job.info0_sh
@@ -1183,6 +1206,7 @@ end_of_awk_script
          [ -n "$USRXBIN1" ] && echo "USRXBIN1=$USRXBIN1" >> ./job.info0_sh
          [ -n "$USRXBIN2" ] && echo "USRXBIN2=$USRXBIN2" >> ./job.info0_sh
          [ -n "$besc" ] && echo "besc=$besc" >> ./job.info0_sh
+         [ -n "$TMPFS" ] && echo "TMPFS=$TMPFS" >> ./job.info0_sh
          [ -n "$nqsext" ] && echo "nqsext=$nqsext" >> ./job.info0_sh
          [ -n "$nqsprfx" ] && echo "nqsprfx=$nqsprfx" >> ./job.info0_sh
          [ -n "$runid" ] && echo "runid=$runid" >> ./job.info0_sh
@@ -1212,8 +1236,8 @@ end_of_awk_script
    case $queue in
     xc1*|mom* ) queue='hare' ;;
     xc2* ) queue='brooks' ;;
-    cs1* ) queue='ppp1' ;;
-    cs2* ) queue='ppp2' ;;
+    pp1|cs1* ) queue='ppp1' ;;
+    pp2|cs2* ) queue='ppp2' ;;
       * ) :           ;;
    esac
   elif [ "$SITE_ID" = 'Dorval' -a -n "$queue" ] ; then
@@ -1321,10 +1345,11 @@ end_of_awk_script
  
   if [ -s updates2 ] ; then
     EXTRA_LIB=${EXTRA_LIB:-"$HOME/bin${OSbin2}"}
+    EXTRA_LIB2=${EXTRA_LIB2:-"$HOME/bin"}
 
     cat updates2 >> updates
 #   $LJDIAG_DIR/update updates $LJDIAG_DIR upout usrlib extra_lib=$HOME/bin${OSbin2}
-    update updates $LJDIAG_DIR upout usrlib extra_lib=$EXTRA_LIB
+    update updates $LJDIAG_DIR upout usrlib extra_lib=$EXTRA_LIB extra_lb2=$EXTRA_LIB2
    
     if [ "$?" -ne 0 ] ; then
       echo "" ; echo "Submit3: Error; problem in update of deck $deck"
@@ -1401,13 +1426,14 @@ if [ -z "$morigin" -a "$SITE_ID" = 'Dorval' ] ; then
   fi
  fi
 elif [ -z "$morigin" -a "$SITE_ID" = 'DrvlSC' ] ; then 
- HOSTIDf=`echo $HOSTID | cut -c 1-3`
+ # HOSTIDf=`echo $HOSTID | cut -c 1-3`
+ HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
  if [ "$OS" = 'Linux' ] ; then
   case $HOSTIDf in
    xc1*|mom*) morigin='hare' ;;
    xc2*) morigin='brooks' ;;
-   cs1*) morigin='ppp1' ;;
-   cs2*) morigin='ppp2' ;;
+   pp1|cs1*) morigin='ppp1' ;;
+   pp2|cs2*) morigin='ppp2' ;;
      * ) morigin='azur'  ;;
   esac
  fi
@@ -1503,9 +1529,9 @@ cat <<endcat >> begin2
 $setline
 if [ -s "\$CCRNSRC/generic/env_setup_file" ] ; then 
  . \$CCRNSRC/generic/env_setup_file || : 
-# else
+else
 #  if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
-#  # if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
+  if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
 fi
 # if [ "\$SHELL" = '/bin/bash' -a -z "\$BASH_ENV" -a -f "$HOME/.bashrc_batch" ] ; then
 #  BASH_ENV="$HOME/.bashrc_batch" ; export BASH_ENV ; . $HOME/.bashrc_batch
@@ -1561,9 +1587,9 @@ cat <<endcat >> begin1
 # set -x
 if [ -s "\$CCRNSRC/generic/env_setup_file" ] ; then 
  . \$CCRNSRC/generic/env_setup_file || : 
-# else
+else
 #  if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
-#  # if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
+  if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
 fi
 # if [ "\$SHELL" = '/bin/bash' -a -z "\$BASH_ENV" -a -f "$HOME/.bashrc_batch" ] ; then
 #  BASH_ENV="$HOME/.bashrc_batch" ; export BASH_ENV ; . $HOME/.bashrc_batch
@@ -1592,7 +1618,9 @@ fi
 #  * the control file.
 
 if [ "$auto" = 'on' ] ; then
-if [ -z "$type" -a "$nextjob" != 'on' -o "$type" = 'string' ] ; then
+type=`expr $job : '.*_\([^_ ]*\)$'`
+if [ \( -z "$type" -a "$nextjob" != 'on' \) -o "$type" = 'string' ] ; then
+# if [ \( -z "$type" -a "$nextjob" != 'on' \) -o "$type" != 'diag' ] ; then
 
 touch begin1
 cat <<endcat >> begin1
@@ -1622,6 +1650,7 @@ if [ "$nextjob" = 'on' -a "$continue" != 'yes' -a "$resume" != 'yes' ] ; then
   if [ "$auto" = 'on' ] ; then
    #line="submit3 $Optns JHOME=$JHOME reset_jhome=$reset_jhome ${crawork}_string resume mdest=$mdest"
     line="submit3 $Optns JHOME=$JHOME reset_jhome=$reset_jhome ${crawork}_string resume mdest=$mdest ; ( rmllfls || : ) "
+   #line="submit3 $Optns JHOME=$JHOME reset_jhome=$reset_jhome $string_dir/${crawork}_string mdest=$mdest ; ( rmllfls || : ) "
     sub=yes
   else  
 # later on
@@ -1900,6 +1929,8 @@ else
       nqs_jobname=`echo ${nqsprfx}${jobname}${nqsext}_sub`
       unset AnnoYance || :
       $CCCQSUB -q $queue $jobname.$$_$Stamp ${AnnoYance} -eo -o $logfile -r $nqs_jobname || exit $?
+      ### Replace above by next line if need time/memory
+      ## $CCCQSUB -q $queue $jobname.$$_$Stamp ${AnnoYance} -lT $time -lM $memory -eo -o $logfile -r $nqs_jobname || exit $?
       # unset AnnoYance || :
      fi
     else
@@ -1916,7 +1947,7 @@ else
       ##                               -o \( "$mdest" = 'kaze' -a "$HOSTID" = 'kaze' \) \
       ##                               -o \( "$mdest" = 'sx' -a "$HOSTID" = 'hiru' \) \) \) \
 
-      if [ "$SITE_ID" = 'DrvlSC' -o \( "$SITE_ID" = 'Dorval' \
+      if [ \( "$SITE_ID" = 'Dorval' \
                                       -a \( "$mdest" = 'hadar' -o "$mdest" = 'spica' \)  \) ] ; then
         #                           -a \( \( "$mdest" = 'saiph' -o "$mdest" = 'maia' -o "$mdest" = 'zeta' -o "$mdest" = 'algol' -o "$mdest" = 'hadar' -o "$mdest" = 'spica' \)  \
         #                              -a "$OS" = 'AIX' \) \) \
@@ -1933,6 +1964,28 @@ else
          Qgeometry="$geometryx"
          export Qgeometry
         fi
+        if [ -n "$phys_nodex" ] ; then
+         Qphys_node="$phys_nodex"
+         export Qphys_node
+        fi
+        if [ -n "$delaymin" ] ; then
+         Qdelaymin="$delaymin"
+         export Qdelaymin
+        fi
+      elif [ "$SITE_ID" = 'DrvlSC' \
+                 -a \( "$mdest" = 'hare' -o "$mdest" = 'brooks' -o "$mdest" = 'ppp1' -o "$mdest" = 'ppp2' \) ] ; then
+        #        -a \( "$mdest" = 'hare' -o "$mdest" = 'brooks' \) ] ; then
+        NQSTlmt='-lR' 
+        nprocx=${nprocx:='1'}
+        NQSnproc="-c $nprocx -lu $nprocx"
+        if [ -n "$nnodex" ] ; then
+         Qnnode="$nnodex"
+         export Qnnode
+        fi
+        # if [ -n "$geometryx" ] ; then
+        #  Qgeometry="$geometryx"
+        #  export Qgeometry
+        # fi
         if [ -n "$phys_nodex" ] ; then
          Qphys_node="$phys_nodex"
          export Qphys_node

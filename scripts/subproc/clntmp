@@ -128,7 +128,7 @@ while [ "$ntimes" -gt 0 -a -n "$LiSt" ]
  
 # If running on Linux platform, cleanup "sh*" files in "/tmp"
 
-if [ "$OS" = 'Linux' ] ; then
+if [ "$OS" = 'Linux' -a "$SITE_ID" = 'Dorval' ] ; then
  cd $HOME
  \rm -f gcmsave.o* tdumper.o* tloader.o* rtdwork.o* core.*
  \rm -f subpakj.o* sxf90cl.o* sxmpif9.o* plottr.o*
