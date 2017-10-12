@@ -70,7 +70,7 @@ fi
 if [ -z "$SSMUSE_PLATFORMS" ] ; then
  . /fs/ssm/main/env/ssmuse-boot.sh
 fi
-if [ type hpcarhive >> /dev/null 2>>/dev/null ] ; then
+if [ type hpcarchive >> /dev/null 2>>/dev/null ] ; then
  :
 else
  . ssmuse-sh -x hpci/opt/hpcarchive-1.0
