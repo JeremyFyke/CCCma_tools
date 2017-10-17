@@ -73,7 +73,8 @@ fi
 if [ type hpcarchive >> /dev/null 2>>/dev/null ] ; then
  :
 else
- . ssmuse-sh -x hpci/opt/hpcarchive-1.0
+#. ssmuse-sh -x hpci/opt/hpcarchive-1.0
+ . ssmuse-sh -x hpci/opt/hpcarchive-latest
 fi
 if [ type jobst >> /dev/null 2>>/dev/null ] ; then
    :
