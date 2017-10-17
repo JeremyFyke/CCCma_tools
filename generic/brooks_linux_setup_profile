@@ -185,3 +185,24 @@ unset PASSE
 unset UAPW
 RPAGER=MANPAGER ; export RPAGER
 RMTSV="$CCRN" ; export RMTSV
+
+if [ -n "$SSH_TTY" ] ; then
+ :
+ unalias ll h cls cwl cdferd cdfedd cdfetmp hrq brq p1q lxq psuf dfhpnls qdelf 2>> /dev/null || :
+ unset -f ll h cls cwl cdferd cdfedd cdfetmp hrq brq p1q lxq psuf dfhpnls qdelf 2>> /dev/null || :
+ alias ll='/bin/ls -al'
+ alias h='history'
+ alias cls=' clear'
+ alias cwl='cd $OUTPUTQ/.crawork'
+ alias cdferd='cd $RUNPATH'
+ alias cdfedd='cd $DATAPATH'
+ alias cdfetmp='cd $CCRNTMP'
+ alias hrq=' felxq hare '
+ alias brq=' felxq brooks '
+ alias p1q=' felxq eccc-ppp1 '
+ alias p2q=' felxq eccc-ppp2 '
+ alias lxq=' felxq '
+ alias psuf=' /bin/ps -l -u $USER'
+ alias dfhpnls=' ssh hpnls df -h /archive/eccc/crd/ccrn'
+ alias qdelf='qdel -W force '
+fi
