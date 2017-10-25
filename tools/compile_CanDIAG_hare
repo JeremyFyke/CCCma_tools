@@ -359,6 +359,15 @@ fi
 ( \rm -rf $HMTMP/code_lspgm || : )
 [ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /space/hall1/work/eccc/crd/hrd_src/Linux_executables64_3.2i_161/svpgm/f90split ] && cp -p /space/hall1/work/eccc/crd/hrd_src/Linux_executables64_3.2i_161/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "Copied from /space/hall1/work/eccc/crd/hrd_src/Linux_executables64_3.2i_161/svpgm/f90split " || :
 # [ ! -s "$RTEXTBLS/svpgm/dirplist" ] && echo "Missing $RTEXTBLS/svpgm/dirplist binary!" && [ -s /space/hall1/work/eccc/crd/hrd_src/Linux_executables64_3.2i_161/svpgm/dirplist ] && cp -p /space/hall1/work/eccc/crd/hrd_src/Linux_executables64_3.2i_161/svpgm/dirplist $RTEXTBLS/svpgm/dirplist && echo "Copied from /space/hall1/work/eccc/crd/hrd_src/Linux_executables64_3.2i_161/svpgm/dirplist " || :
-[ -d "../.queue/." ] && (cd ../.queue ; \rm -f libLOSUB* || : ) || :
+# A workaround the problem in creating plotting programs on Hare
+# is to copy PPP generated versions from standard executables location.
+PLOTexecs_list='bar barg blt budplot budplt6 crvplot ggplot hdplot hovplot msdplot shadtst spplot txtplot xmplot xplot zlnplot zxplot'
+for prgexec in $PLOTexecs_list
+ do
+  if [ ! -s "$RTEXTBLS/lopgm_r8i8/$prgexec" -a -s "/space/hall1/work/eccc/crd/hrd_src/Linux_executables64_3.2i_161/lopgm_r8i8/$prgexec" ] ; then
+   cp -p /space/hall1/work/eccc/crd/hrd_src/Linux_executables64_3.2i_161/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
+  fi
+ done
+[ -d "$OUTPUTQ/." ] && (cd $OUTPUTQ ; \rm -f libLOSUB* || : ) || :
 echo " " ; echo "==== End of generating archive libraries and executable binaries at - `date`"
 # exit
