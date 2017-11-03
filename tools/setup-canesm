@@ -302,7 +302,7 @@ esac
 # Do some substitutions like inserting RUNID and the path to source
 # in make_job
 sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$RUNID_ROOT/generic/env_setup_file:" ${WRK_DIR}/make_job_${CANESM_RUNID}
-sed -i "s/JOBDESC=.*/JOBDESC=\"basefile_${CANESM_RUNID}:m basefile_rtd:12m\"/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
+sed -i "s/JOBDESC=\".*_base:\(.*\)\"/JOBDESC=\"basefile_${CANESM_RUNID}:\1\"/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 CANESM_SHORT_SHA1=`echo ${CANESM_SHA1} | cut -c 1-8`
 CANNEMO_SHORT_SHA1=`echo ${CANNEMO_SHA1} | cut -c 1-8`
@@ -323,7 +323,7 @@ sed -i "s:cancpl_ver=.*:cancpl_ver=${CANCPL_SHA1}:g" ${WRK_DIR}/compile_${CANESM
 
 # in save_restart_files
 if [ "$rs_script" -eq "1" ]; then
-   sed -i "s/runid_out=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/save_restart_files_${CANESM_RUNID}
+   sed -i "s/runid_out=.*/runid_out=${CANESM_RUNID}/g" ${WRK_DIR}/save_restart_files_${CANESM_RUNID}
 fi
 
 ########################################################################
