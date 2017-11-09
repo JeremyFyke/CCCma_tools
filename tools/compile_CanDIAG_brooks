@@ -50,6 +50,7 @@ else
  echo " compile_CanDIAG must be invoked from within tools subdirectory"
  exit 1
 fi
+OUTPUTQ=${ROUTPUTQ:-"$HOME/.queue"} ; export OUTPUTQ
 set -x
 # Make sure "RTEXTBLS" is pointing to the valid subdirectory.
 # Create it if necessary.
@@ -269,6 +270,9 @@ cd $HMTMP/code_lspgm
 
 /usr/bin/find -L $CCRNSRC/source/lspgm/diag -name '*.vd' -exec \cp {} . \;
 /usr/bin/find -L $CCRNSRC/source/lspgm/diag/init -name '*.f' -exec \cp {} . \;
+if [ -d "$CCRNSRC/source/lspgm/asis/." ] ; then
+ /usr/bin/find -L $CCRNSRC/source/lspgm/asis -name '*.f' -exec \cp {} . \;
+fi
 chmod u+w *
 chmod go+r *.vd *.f
 
