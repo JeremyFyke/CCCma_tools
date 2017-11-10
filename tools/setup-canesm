@@ -297,11 +297,12 @@ esac
 [ -s ${CANESM_CONFIG_PATH}/compile-canesm.sh  ] && cp ${CANESM_CONFIG_PATH}/compile-canesm.sh ${WRK_DIR}/compile_${CANESM_RUNID} || bail "Could not extract compile script"
 [ -s ${CANESM_CONFIG_PATH}/../COMMON/basefile_rtd  ] && cp ${CANESM_CONFIG_PATH}/../COMMON/basefile_rtd ${WRK_DIR}/basefile_rtd || bail "Could not extract RTD basefile"
 [ -s ${CANESM_CONFIG_PATH}/../COMMON/basefile_diag  ] && cp ${CANESM_CONFIG_PATH}/../COMMON/basefile_diag ${WRK_DIR}/basefile_diag || echo "WARNING: Could not extract DIAG basefile"
+[ -s ${CANESM_CONFIG_PATH}/save_restart_files ] && cp ${CANESM_CONFIG_PATH}/save_restart_files ${WRK_DIR}/save_restart_files_${CANESM_RUNID} && rs_script=1 || rs_script=0
 
 # Do some substitutions like inserting RUNID and the path to source
 # in make_job
 sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$RUNID_ROOT/generic/env_setup_file:" ${WRK_DIR}/make_job_${CANESM_RUNID}
-sed -i "s/JOBDESC=.*/JOBDESC=\"basefile_${CANESM_RUNID}:m basefile_rtd:12m\"/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
+sed -i "s/JOBDESC=\".*_base:\(.*\)\"/JOBDESC=\"basefile_${CANESM_RUNID}:\1\"/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 CANESM_SHORT_SHA1=`echo ${CANESM_SHA1} | cut -c 1-8`
 CANNEMO_SHORT_SHA1=`echo ${CANNEMO_SHA1} | cut -c 1-8`
@@ -319,6 +320,11 @@ sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/compile_${CANESM_RUNID}
 sed -i "s/hst=.*/hst=${TRUE_HOST}/g" ${WRK_DIR}/compile_${CANESM_RUNID}
 sed -i "s:nemo_ver=.*:nemo_ver=${CANNEMO_SHA1}:g" ${WRK_DIR}/compile_${CANESM_RUNID}
 sed -i "s:cancpl_ver=.*:cancpl_ver=${CANCPL_SHA1}:g" ${WRK_DIR}/compile_${CANESM_RUNID}
+
+# in save_restart_files
+if [ "$rs_script" -eq "1" ]; then
+   sed -i "s/runid_out=.*/runid_out=${CANESM_RUNID}/g" ${WRK_DIR}/save_restart_files_${CANESM_RUNID}
+fi
 
 ########################################################################
 # 6. Wrap-up 
