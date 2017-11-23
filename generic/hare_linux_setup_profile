@@ -5,7 +5,7 @@
  
 HDNODE='hare' ; export HDNODE
 DATAPATH="/space/hall1/work/eccc/crd/hrd_data/data" ; export DATAPATH
-RUNPATH_ROOT=${RUNPATH_ROOT:-"/space/hall1/work/eccc/crd/ccrn"} ; export RUNPATH_ROOT
+RUNPATH_ROOT="/space/hall1/work/eccc/crd/ccrn" ; export RUNPATH_ROOT
 SITESTORE_ROOT="/space/hall1/sitestore/eccc/crd/ccrn" ; export SITESTORE_ROOT
 SITESTORE1_ROOT="/space/hall1/sitestore/eccc/crd/ccrn" ; export SITESTORE1_ROOT
 SITESTORE2_ROOT="/space/hall2/sitestore/eccc/crd/ccrn" ; export SITESTORE2_ROOT
@@ -13,11 +13,12 @@ RUNPATH_USER="$RUNPATH_ROOT/users/`whoami`" ; export RUNPATH_USER
 RUNPATH="$RUNPATH_ROOT/users/`whoami`" ; export RUNPATH
 CCRNTMP="$RUNPATH_ROOT/../ccrn_tmp" ; export CCRNTMP
 BERUNPATH="$RUNPATH" ; export BERUNPATH
-RUNID_ROOT=${RUNID_ROOT:-"$RUNPATH/PRODUCTION/${runid}"} ; export RUNID_ROOT
-DATAPATH_DB=${DATAPATH_DB:-"/space/hall1/work/eccc/crd/hrd_data/database_dir/datapath_hare.db"} ; export DATAPATH_DB
+RUNID_ROOT="$RUNPATH/PRODUCTION/${runid}" ; export RUNID_ROOT
+DATAPATH_DB="/space/hall1/work/eccc/crd/hrd_data/database_dir/datapath_hare.db" ; export DATAPATH_DB
 SITE_ID='DrvlSC' ; export SITE_ID
 CCRNSRC="$RUNID_ROOT" ; export CCRNSRC
-OUTPUTQ="$RUNID_ROOT/.queue" ; export OUTPUTQ
+ROUTPUTQ="$RUNID_ROOT/.queue" ; export ROUTPUTQ
+OUTPUTQ="$HOME/.queue" ; export OUTPUTQ
 PRNTQ="$RUNID_ROOT/prnt" ; export PRNTQ
 RTEXTBLS="$RUNID_ROOT/executables" ; export RTEXTBLS
 SCRIPTS="$RUNID_ROOT/scripts" ; export SCRIPTS
@@ -26,14 +27,14 @@ CCRNOPT="/home/scrd102" ; export CCRNOPT
 CCRNOPTBIN="$CCRNOPT/package/bin" ; export CCRNOPTBIN
 RUNID_BIN="$RUNID_ROOT/bin" ; export RUNID_BIN
 RUNID_LIB="$RUNID_ROOT/lib" ; export RUNID_LIB
-DEFDIAG=${oldiag:-'diag4'} ; export DEFDIAG
+DEFDIAG='diag4' ; export DEFDIAG
 USRXBIN="$RUNID_ROOT/bin_xc_linux64:$RUNID_BIN" ; export USRXBIN
 EXTRA_LIB="$RUNID_ROOT/bin_xc_linux64" ; export USRXBIN
-USER=${USER:-`/usr/bin/whoami`} ; export  USER
+USER=`/usr/bin/whoami` ; export  USER
 GRP=`id | sed -e 's/^.* gid=[0-9]*(//' | sed -e 's/) .*$//g'`
-NAME=${NAME:-`/usr/bin/whoami`} ; export NAME
+NAME=`/usr/bin/whoami` ; export NAME
 HOSTHW="`uname -m | tr '[a-z]' '[A-Z]'`" ; export HOSTHW
-HOSTID=${HOSTID:-`/bin/hostname| cut -d'.' -f1 `} ; export HOSTID
+HOSTID=`/bin/hostname| cut -d'.' -f1 ` ; export HOSTID
 HOSTIDf=`echo $HOSTID | cut -c 1-3` ; export HOSTIDf
 CCRNINFO="$CCRNSRC/info" ; export CCRNINFO
 CCRNSTD="$CCRNSRC/scripts_linux64/comm" ; export CCRNSTD
@@ -52,10 +53,10 @@ DEFMODL='gcm6u' ; export DEFMODL
 DEFFGRP='eccc_ccrn_shr' ; export DEFFGRP
 DEFDGRP='eccc_ccrn_shr' ; export DEFDGRP
 AWK='awk' ; export AWK
-OSbin=${OSbin-`$SCRIPTS/subproc/ostarget bin`}
-OSexec=${OSexec-`$SCRIPTS/subproc/ostarget executables`}
+OSbin=`$SCRIPTS/subproc/ostarget bin`
+OSexec=`$SCRIPTS/subproc/ostarget executables`
 # Preserve/capture PBS pro "qsub" command path.
-CCC_PBS_QSUB=${CCC_PBS_QSUB:-`type qsub | awk '{print $3;}'`}
+CCC_PBS_QSUB=`type qsub | awk '{print $3;}'`
 export CCC_PBS_QSUB
 export CCCQSUB='cccqsub'
 
@@ -73,7 +74,8 @@ fi
 if [ type hpcarchive >> /dev/null 2>>/dev/null ] ; then
  :
 else
- . ssmuse-sh -x hpci/opt/hpcarchive-1.0
+#. ssmuse-sh -x hpci/opt/hpcarchive-1.0
+ . ssmuse-sh -x hpci/opt/hpcarchive-latest
 fi
 if [ type jobst >> /dev/null 2>>/dev/null ] ; then
    :
@@ -81,12 +83,12 @@ else
  ### Load the jobctl package to submit and monitor jobs
     . ssmuse-sh -p main/base/master/jobctl_0.2_all
 fi
-CCC_PBS_JOBSUB=${CCC_PBS_JOBSUB:-`type jobsub | awk '{print $3;}'`}
+CCC_PBS_JOBSUB=`type jobsub | awk '{print $3;}'`
 export CCC_PBS_JOBSUB
 if [ type ifort >> /dev/null 2>>/dev/null ] ; then
  :
 else
- export Intel_MOD=${Intel_MOD:-'PrgEnv-intel/5.2.82'}
+ export Intel_MOD='PrgEnv-intel/5.2.82'
  module swap PrgEnv-cray $Intel_MOD >> /dev/null 2>> /dev/null || :
 fi
 LD_LIBRARY_PATH=`$SCRIPTS/subproc/clnstrng "${LD_LIBRARY_PATH}" ':'` ; export LD_LIBRARY_PATH
@@ -185,3 +187,25 @@ unset PASSE
 unset UAPW
 RPAGER=MANPAGER ; export RPAGER
 RMTSV="$CCRN" ; export RMTSV
+
+if [ -n "$SSH_TTY" ] ; then
+ :
+ unalias ll h cls cwl cdferd cdfedd cdfetmp hrq brq p1q lxq psuf dfhpnls qdelf 2>> /dev/null || :
+ unset -f ll h cls cwl cdferd cdfedd cdfetmp hrq brq p1q lxq psuf dfhpnls qdelf 2>> /dev/null || :
+ alias ll='/bin/ls -al'
+ alias h='history'
+ alias cls=' clear'
+#alias cwl='cd $OUTPUTQ/.crawork'
+ alias cwl='cd $HOME/.queue/.crawork'
+ alias cdferd='cd $RUNPATH'
+ alias cdfedd='cd $DATAPATH'
+ alias cdfetmp='cd $CCRNTMP'
+ alias hrq=' felxq hare '
+ alias brq=' felxq brooks '
+ alias p1q=' felxq eccc-ppp1 '
+ alias p2q=' felxq eccc-ppp2 '
+ alias lxq=' felxq '
+ alias psuf=' /bin/ps -l -u $USER'
+ alias dfhpnls=' ssh hpnls df -h /archive/eccc/crd/ccrn'
+ alias qdelf='qdel -W force '
+fi
