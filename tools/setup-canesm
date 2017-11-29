@@ -10,6 +10,12 @@
 #          A logfile for the run is written into ".setup-canesm.log" and a copy of this log is sent
 #          to the run database.  
 #          
+# Options:
+#   -x ...set -x
+#   -c ...generate the default jobstring (for this commit) and compile 
+#   -s ...save the default restart files using $runid
+#   -r ...automatically submit the default jobstring (for this commit) after compilation
+#   -a ...the combintation of saving, compiling and submitting, equivalent to "-csr"
 #
 # Variable definitions:
 #   ver=HASH      ...HASH is the SHA1 checksum (or branch, tag, treeish) to extract from
@@ -24,11 +30,14 @@
 #           setup-canesm ver=3be3649b0 runid=XXX
 #
 #     Setup an ESM run off gitlab with RUNID=yyy:
-#           setup-canesm ver=3be3649b0 config=ESM runid=yyy
+#           setup-canesm ver=3be3649b0 config=ESM runid=YYY
+#
+#     Setup, save restarts, compile and submit an AMIP run off commit 3be3649b0
+#           setup-canesm -a ver=3be3649b0 config=AMIP runid=WWW
 #
 # Neil Swart, Larry Solheim: 2017-09
 #
-# last updated 2017-09-28 
+# last updated 2017-11-20
 ########################################################################
 # 1. Environment and paths
 #
@@ -121,10 +130,19 @@ CANESM_CONFIG='AMIP'
 # The default location of the repository containing nemo source code
 CANESM_REPO=git@gitlab.science.gc.ca:CanESM/CanESM5.git
 
+ALL=0
+COMPILE=0
+RUN=0
+SAVE=0
+
 # process command line options
-while getopts n:m:r:hktvx opt
+while getopts acsrn:m:r:hktvx opt
 do
   case $opt in
+    a) ALL=1 ;;
+    c) COMPILE=1 ;;
+    s) SAVE=1 ;;
+    r) RUN=1 ;;
     x) set -x ;;
     h) usage ;;
     -) shift; break ;; # end of options
@@ -152,12 +170,11 @@ for arg in "$@"; do
   esac
 done
 
+
 [ -z "$CANESM_RUNID" ] && bail "A runid is required on the command line."
 [ -z "$CANESM_VER" ] && bail "A commit SHA1, tag or branch of the 'CanESM(5) repository' is required in the 'ver' field on the command line."
 [ -z "$CANESM_REPO" ] && bail "The source repository name is missing."
-[ -z "$CANESM_CONFIG" ] && bail "The config name is missing."
-
-[ ! -d "$HOME/PRODUCTION/${CANESM_VER}/." -o "$WRK_DIR/." != "$HOME/PRODUCTION/${CANESM_VER}/." ] && bail " Must invoke from within $HOME/PRODUCTION/${CANESM_VER}/. valid subdirectory."
+[ -z "$CANESM_CONFIG" ] && bail "You must specify one of: ver=ESM or ver=AMIP"
 
 # Print a message to make people feel fuzzy
 printf "\n\n \t *** SETUP-CANESM *** \n\n \t Attempting to setup your run ${CANESM_RUNID}...\n"
@@ -252,15 +269,10 @@ ln -s CanESM/CCCma_tools/bin_ppp_linux64 bin_ppp_linux64
 ln -s CanESM/CCCma_tools/ccc2nc_dir ccc2nc_dir
 ln -s CanESM/CCCma_tools/cccjob_dir cccjob_dir
 ln -s CanESM/CCCma_tools/cccmake cccmake
-# ln -s CanESM/CCCma_tools/generic generic
-# [ ! -d "$CODE_ROOT/generic/." ] && cp -rp CanESM/CCCma_tools/generic $CODE_ROOT
 
-[ ! -d "$HOME/PRODUCTION/${CANESM_RUNID}/generic/." ] && cp -rp CanESM/CCCma_tools/generic $HOME/PRODUCTION/${CANESM_RUNID} 
+[ ! -d "$WRK_DIR/generic/." ] && cp -rp CanESM/CCCma_tools/generic $WRK_DIR || bail "generic folder already exists in $WRK_DIR"
 
-# [ ! -f "$HOME/PRODUCTION/${CANESM_RUNID}/generic/env_setup_file" ] && (echo "runid_env=${CANESM_RUNID} ; export runid_env" ; cat $HOME/PRODUCTION/${CANESM_RUNID}/generic/raw_env_setup_file | sed -e 's/raw_env_setup_file/env_setup_file/g'  ) > $HOME/PRODUCTION/${CANESM_RUNID}/generic/env_setup_file
-
-ln -s $HOME/PRODUCTION/${CANESM_VER}/generic generic
-
+ln -s $WRK_DIR/generic generic
 ln -s CanESM/CCCma_tools/scripts scripts
 ln -s scripts scripts_linux
 ln -s scripts scripts_linux64
@@ -278,7 +290,7 @@ ln -s source source_linux64
 ln -s source source_xc_linux64
 ln -s source source_ppp_linux64
 # (cd $CODE_ROOT/CanESM/CanDIAG/lssub/model/agcm && ln -s $CODE_ROOT/CanESM/CanAM/lssub/model/agcm/gcm18 gcm18  || : )
-(cd $CODE_ROOT/CanESM/CanDIAG/lssub/model/agcm && ln -s ../../../../CanAM/lssub/model/agcm/gcm18 gcm18  || : )
+#(cd $CODE_ROOT/CanESM/CanDIAG/lssub/model/agcm && ln -s ../../../../CanAM/lssub/model/agcm/gcm18 gcm18  || : )
 
 # The section below creates the environment files to be sourced to get access to all the above.
 # Basically, this sets up the "CCCma environment", but using the specific code just
@@ -298,9 +310,22 @@ else
     bail "Expected $CODE_ROOT/generic/raw_env_setup_file file is missing!"
 fi
 
+########################################################################
+# 6. Mirror BE created subdirectory into FE
+
+  
+FE_RUNID_ROOT=`echo $RUNID_ROOT | sed -e 's/\/work\/eccc/\/sitestore\/eccc/'`
+FE_RUNID_ROOT_B=`dirname $FE_RUNID_ROOT`
+printf "\n\n \t *** Attempt mirroring $RUNID_ROOT into ${FE_RUNID_ROOT_B} *** \n\n"
+if [ -d "${FE_RUNID_ROOT_B}/." ] ; then
+ rsync -aq $RUNID_ROOT ${FE_RUNID_ROOT_B} && printf "\t Mirroring successful. \n\n" || bail " Problen in mirroring $RUNID_ROOT into ${FE_RUNID_ROOT_B}"
+else
+ bail "Could not access ${FE_RUNID_ROOT_B} subirectory for mirroring!"
+fi
+
 
 ########################################################################
-# 6. Extract helpful scripts into the PRODUCTION dir
+# 7. Extract helpful scripts into the PRODUCTION dir
 
 # Below we extract some files for the user to setup their run. This includes a 
 # "make_script/config" a basefile and a compilation file.
@@ -352,6 +377,7 @@ if [ "$rs_script" -eq "1" ]; then
    sed -i "s/runid_out=.*/runid_out=${CANESM_RUNID}/g" ${WRK_DIR}/save_restart_files_${CANESM_RUNID}
 fi
 
+# Link in environment files
 ln -sf $CODE_ROOT/generic/env_setup_file ${WRK_DIR}/BE_env_setup_file
 ln -sf $CODE_ROOT/CanESM ${WRK_DIR}/BE_CanESM_source_link
 
@@ -360,18 +386,6 @@ FE_CODE_ROOT=`echo $CODE_ROOT | sed -e 's/\/work\/eccc/\/sitestore\/eccc/'`
 ln -sf $FE_CODE_ROOT/generic/env_setup_file ${WRK_DIR}/FE_env_setup_file
 ln -sf $FE_CODE_ROOT/CanESM ${WRK_DIR}/FE_CanESM_source_link
 
-########################################################################
-# 7. Mirror BE created subdirectory into FE
-
-  
-FE_RUNID_ROOT=`echo $RUNID_ROOT | sed -e 's/\/work\/eccc/\/sitestore\/eccc/'`
-FE_RUNID_ROOT_B=`dirname $FE_RUNID_ROOT`
-printf "\n\n \t *** Attempt mirroring $RUNID_ROOT into ${FE_RUNID_ROOT_B} *** \n\n"
-if [ -d "${FE_RUNID_ROOT_B}/." ] ; then
- rsync -aq $RUNID_ROOT ${FE_RUNID_ROOT_B} && printf "\t Mirroring successful. \n\n" || bail " Problen in mirroring $RUNID_ROOT into ${FE_RUNID_ROOT_B}"
-else
- bail "Could not access ${FE_RUNID_ROOT_B} subirectory for mirroring!"
-fi
 
 
 ########################################################################
@@ -399,5 +413,37 @@ echo 'CanNEMO:' $CANNEMO_SHA1 >> .setup-canesm.log
 echo 'CCCma_tools:' $CANTOOLS_SHA1 >> .setup-canesm.log
 
 ### WRITE TO RUNS DB
+
+### AUTOMATED compiling / saving / running
+if [ "$ALL" == "1" ] ; then
+   echo "ALL is on"
+   COMPILE=1
+   SAVE=1
+   RUN=1
+   . env_setup_file
+fi
+
+if [ "$COMPILE" == "1" ] ; then
+   . env_setup_file
+   echo "Trying to compile the default setup from $CANESM_SHORT_SHA1"
+   ./make_job_${CANESM_RUNID}
+   found_job=`ls -1 ${CANESM_RUNID}*_job | head -1`
+   [ -z "$found_job" ] && { echo "Could not find a job to submit..." ; exit 1 ; }
+   ./compile_${CANESM_RUNID} $found_job
+fi
+if [ "$SAVE" == "1" ] ; then
+   . env_setup_file
+   echo "Saving default restart files"
+   ./save_restart_files_${CANESM_RUNID}
+fi
+if [ "$RUN" == "1" ] ; then
+   . env_setup_file
+   found_job=`ls -1 ${CANESM_RUNID}*_job | head -1`
+   [ -z "$found_job" ] && { echo "Could not find a job to submit..." ; exit 1 ; }
+   echo "Submitting default job $found_job to brooks"
+   rsub brooks $found_job
+fi
+
+
 
 
