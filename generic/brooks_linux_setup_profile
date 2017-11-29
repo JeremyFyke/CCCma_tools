@@ -4,6 +4,7 @@
 # Jun/2017 - F. Majaess
  
 HDNODE='brooks' ; export HDNODE
+TRUEHOST='brooks' ; export TRUEHOST
 DATAPATH="/space/hall2/work/eccc/crd/brd_data/data" ; export DATAPATH
 RUNPATH_ROOT="/space/hall2/work/eccc/crd/ccrn" ; export RUNPATH_ROOT
 SITESTORE_ROOT="/space/hall2/sitestore/eccc/crd/ccrn" ; export SITESTORE_ROOT

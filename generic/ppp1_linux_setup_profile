@@ -5,6 +5,7 @@
 # Nov/17 - F. Majaess 
  
 HDNODE='eccc-ppp1' ; export HDNODE
+TRUEHOST='ppp1' ; export TRUEHOST
 DATAPATH="/space/hall1/sitestore/eccc/crd/ppp_data/data" ; export DATAPATH
 RUNPATH_ROOT="/space/hall1/sitestore/eccc/crd/ccrn" ; export RUNPATH_ROOT
 SITESTORE_ROOT="/space/hall1/sitestore/eccc/crd/ccrn" ; export SITESTORE_ROOT
