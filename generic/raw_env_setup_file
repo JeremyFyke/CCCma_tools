@@ -1,0 +1,21 @@
+# "raw_env_setup_file" 
+
+HOSTID=`hostname | cut -d'.' -f1 `
+export HOSTID
+if [ -n "${HOSTID}" ] ; then
+  case ${HOSTID} in
+         mom*) if [ -s "/fs/xc1lustre1/eccc/crd/." ] ; then
+                . $HOME/PRODUCTION/${runid_env}/generic/hare_linux_setup_profile
+               elif [ -s "/fs/xc2lustre1/eccc/crd/." ] ; then
+                . $HOME/PRODUCTION/${runid_env}/generic/brooks_linux_setup_profile
+               fi                                                                                          ;;
+         xc1*) . $HOME/PRODUCTION/${runid_env}/generic/hare_linux_setup_profile                                ;;
+         xc2*) . $HOME/PRODUCTION/${runid_env}/generic/brooks_linux_setup_profile                              ;;
+        cs1*|ppp1*|eccc*-ppp1*) . $HOME/PRODUCTION/${runid_env}/generic/ppp1_linux_setup_profile               ;;
+        cs2*|ppp2*|eccc*-ppp2*) . $HOME/PRODUCTION/${runid_env}/generic/ppp2_linux_setup_profile               ;;
+            *) echo "env_setup_file: Sorry, no standard setup support yet for hostname --> $HOSTID  <-- !" ;;
+  esac
+else
+  echo "env_setup_file: Sorry, not able to continue !"
+  exit 2
+fi

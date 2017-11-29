@@ -1227,8 +1227,19 @@ end_of_awk_script
     . usrxbin_split
    fi
   fi
-
- if [ -z "${nqsext}" -a -z "${nqsprfx}" -a -n "${runid}" ] ; then nqsprfx="${runid}_" ; fi
+  #if [ -n "${runid}" -a -n "${runid_env}" -a "${runid}" != "${runid_env}" ] ; then
+  # echo "" ; echo "submit3: Mismatched runid=$runid and runid_env=$runid_env !" ; echo ""
+  # exit 8
+  #fi
+  if [ -z "${runid_env}" ] ; then
+   echo "" ; echo "submit3: Undefined runid_env environment variable !" ; echo ""
+   exit 7 
+  fi
+  if [ -n "${runid}" -a "${runid}" != "${runid_env}" ] ; then
+   echo "" ; echo "submit3: Mismatched runid=$runid and runid_env=$runid_env !" ; echo ""
+   exit 8
+  fi
+  if [ -z "${nqsext}" -a -z "${nqsprfx}" -a -n "${runid}" ] ; then nqsprfx="${runid}_" ; fi
  
 #
 
@@ -1361,7 +1372,7 @@ end_of_awk_script
       cd ..
       \rm tmp_submit3_$$_$Stamp/*
       \rm -r tmp_submit3_$$_$Stamp
-      exit 8
+      exit 9
     fi
 
    #  * Edit job file to replace update directives with updated script.

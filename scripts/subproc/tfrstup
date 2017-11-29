@@ -37,7 +37,8 @@ if [ "$HOSTIDf" = 'xc2' ] ; then
    exit 1
   fi
  else
-  DESTSSPATH=`echo $RUNPATH_USER | sed -e 's/\/hall2\/work\//\/hall2\/sitestore\//'`
+  # DESTSSPATH=`echo $RUNPATH_USER | sed -e 's/\/hall2\/work\//\/hall2\/sitestore\//'`
+  DESTSSPATH=`echo $RUNPATH | sed -e 's/\/hall2\/work\//\/hall2\/sitestore\//'`
  fi
  trgetfe='eccc-ppp2'
 elif [ "$HOSTIDf" = 'xc1' ] ; then
@@ -53,7 +54,8 @@ elif [ "$HOSTIDf" = 'xc1' ] ; then
    exit 1
   fi
  else
-  DESTSSPATH=`echo $RUNPATH_USER | sed -e 's/\/hall1\/work\//\/hall1\/sitestore\//'`
+  # DESTSSPATH=`echo $RUNPATH_USER | sed -e 's/\/hall1\/work\//\/hall1\/sitestore\//'`
+  DESTSSPATH=`echo $RUNPATH | sed -e 's/\/hall1\/work\//\/hall1\/sitestore\//'`
  fi
  trgetfe='eccc-ppp1'
 else
@@ -73,7 +75,13 @@ fi
 
 destsspath="${DESTSSPATH}/tmp.t.${invoker_deck}_${host}_${nqsprfx}${jobname}${nqsext}_`date +%Y%j%H%M%S`"
 (rm -f .fe_save.sh .be2fe_cp.sh .be_delete.sh || : )
+if [ -n "$FE_CCRNSRC" ] ; then
+ GenEnvFil=". $FE_CCRNSRC/generic/env_setup_file"
+else
+ GenEnvFil=' : '
+fi
 echo "#! /bin/bash
+$GenEnvFil &&
 cd $destsspath/. &&
 RUNPATH=$DESTSSPATH &&
 export RUNPATH &&" > .fe_save.sh
@@ -152,7 +160,7 @@ becleanup () {
     (\rm -rf ${destsspath} || : )
     if [ "$delete_files" = 'yes' -a -s ./.be_delete.sh ] ; then
      echo '' ; echo " ------ Contents of .be_delete.sh: " ; echo '---------' ; cat .be_delete.sh ; echo '---------' ; echo ''
-     # . ./.be_delete.sh
+     . ./.be_delete.sh
     fi
    fi
   fi
