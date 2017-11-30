@@ -200,8 +200,8 @@ fi
 
 # Create the runtime directory. This is where the source code is going to be placed later.
 [ ! -d "$RUNID_ROOT/." ]  && mkdir -p -m 1755 $RUNID_ROOT
-# CODE_ROOT=${RUNID_ROOT}/code
-CODE_ROOT=${RUNID_ROOT}
+ CODE_ROOT=${RUNID_ROOT}/code
+#CODE_ROOT=${RUNID_ROOT}
 mkdir -p -m 1755 ${RUNID_ROOT}/data
 mkdir -p -m 1755 ${CODE_ROOT}
 cd $CODE_ROOT
@@ -270,9 +270,9 @@ ln -s CanESM/CCCma_tools/ccc2nc_dir ccc2nc_dir
 ln -s CanESM/CCCma_tools/cccjob_dir cccjob_dir
 ln -s CanESM/CCCma_tools/cccmake cccmake
 
-[ ! -d "$WRK_DIR/generic/." ] && cp -rp CanESM/CCCma_tools/generic $WRK_DIR || bail "generic folder already exists in $WRK_DIR"
+[ ! -d "$CODE_ROOT/generic/." ] && cp -rp CanESM/CCCma_tools/generic $CODE_ROOT || bail "generic folder already exists in $WRK_DIR"
 
-ln -s $WRK_DIR/generic generic
+#ln -s $WRK_DIR/generic generic
 ln -s CanESM/CCCma_tools/scripts scripts
 ln -s scripts scripts_linux
 ln -s scripts scripts_linux64
@@ -306,13 +306,14 @@ hst=${TRUE_HOST}
 if [ -s "$CODE_ROOT/generic/raw_env_setup_file" ] ; then
     echo "runid_env=${CANESM_RUNID} ; export runid_env" > $CODE_ROOT/generic/env_setup_file
     cat $CODE_ROOT/generic/raw_env_setup_file >> $CODE_ROOT/generic/env_setup_file
+    mv $CODE_ROOT/generic/env_setup_file $WRK_DIR
+    ln -s $WRK_DIR/env_setup_file $CODE_ROOT/generic/env_setup_file
 else
     bail "Expected $CODE_ROOT/generic/raw_env_setup_file file is missing!"
 fi
 
 ########################################################################
 # 6. Mirror BE created subdirectory into FE
-
   
 FE_RUNID_ROOT=`echo $RUNID_ROOT | sed -e 's/\/work\/eccc/\/sitestore\/eccc/'`
 FE_RUNID_ROOT_B=`dirname $FE_RUNID_ROOT`
@@ -378,8 +379,8 @@ if [ "$rs_script" -eq "1" ]; then
 fi
 
 # Link in environment files
-ln -sf $CODE_ROOT/generic/env_setup_file ${WRK_DIR}/BE_env_setup_file
-ln -sf $CODE_ROOT/CanESM ${WRK_DIR}/BE_CanESM_source_link
+#ln -sf $CODE_ROOT/generic/env_setup_file ${WRK_DIR}/BE_env_setup_file
+#ln -sf $CODE_ROOT/CanESM ${WRK_DIR}/BE_CanESM_source_link
 
 FE_CODE_ROOT=`echo $CODE_ROOT | sed -e 's/\/work\/eccc/\/sitestore\/eccc/'`
 
