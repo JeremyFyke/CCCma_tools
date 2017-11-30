@@ -362,11 +362,11 @@ sed -i "s:cancpl_ver=.*:cancpl_ver=${CANCPL_SHA1}:g" ${WRK_DIR}/make_job_${CANES
 
 # in compile script
 sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$CODE_ROOT/generic/env_setup_file:" ${WRK_DIR}/compile_${CANESM_RUNID}
-sed -i "s:REPLACEMENT_RUNID_ROOT:$CODE_ROOT:g" ${WRK_DIR}/compile_${CANESM_RUNID}
-sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/compile_${CANESM_RUNID}
-sed -i "s/hst=.*/hst=${TRUE_HOST}/g" ${WRK_DIR}/compile_${CANESM_RUNID}
-sed -i "s:nemo_ver=.*:nemo_ver=${CANNEMO_SHA1}:g" ${WRK_DIR}/compile_${CANESM_RUNID}
-sed -i "s:cancpl_ver=.*:cancpl_ver=${CANCPL_SHA1}:g" ${WRK_DIR}/compile_${CANESM_RUNID}
+#sed -i "s:REPLACEMENT_RUNID_ROOT:$CODE_ROOT:g" ${WRK_DIR}/compile_${CANESM_RUNID}
+#sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/compile_${CANESM_RUNID}
+#sed -i "s/hst=.*/hst=${TRUE_HOST}/g" ${WRK_DIR}/compile_${CANESM_RUNID}
+#sed -i "s:nemo_ver=.*:nemo_ver=${CANNEMO_SHA1}:g" ${WRK_DIR}/compile_${CANESM_RUNID}
+#sed -i "s:cancpl_ver=.*:cancpl_ver=${CANCPL_SHA1}:g" ${WRK_DIR}/compile_${CANESM_RUNID}
 
 # Setup PPP compile script
 
@@ -380,11 +380,11 @@ fi
 
 # Link in environment files
 #ln -sf $CODE_ROOT/generic/env_setup_file ${WRK_DIR}/BE_env_setup_file
-#ln -sf $CODE_ROOT/CanESM ${WRK_DIR}/BE_CanESM_source_link
+ln -sf $CODE_ROOT/CanESM ${WRK_DIR}/BE_CanESM_source_link
 
 FE_CODE_ROOT=`echo $CODE_ROOT | sed -e 's/\/work\/eccc/\/sitestore\/eccc/'`
 
-ln -sf $FE_CODE_ROOT/generic/env_setup_file ${WRK_DIR}/FE_env_setup_file
+#ln -sf $FE_CODE_ROOT/generic/env_setup_file ${WRK_DIR}/FE_env_setup_file
 ln -sf $FE_CODE_ROOT/CanESM ${WRK_DIR}/FE_CanESM_source_link
 
 
