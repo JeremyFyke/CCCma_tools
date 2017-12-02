@@ -370,7 +370,7 @@ sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$CODE_ROOT/generic/env_setup_file:" ${WRK_D
 #sed -i "s:cancpl_ver=.*:cancpl_ver=${CANCPL_SHA1}:g" ${WRK_DIR}/compile_${CANESM_RUNID}
 
 # in make_diag_job
-sed -i "s/runid=job_$$/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_diag_job_${CANESM_RUNID}
+sed -i "s/runid=job.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_diag_job_${CANESM_RUNID}
 
 # Setup PPP compile script
 
