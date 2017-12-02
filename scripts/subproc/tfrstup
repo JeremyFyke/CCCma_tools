@@ -75,8 +75,8 @@ fi
 
 destsspath="${DESTSSPATH}/tmp.t.${invoker_deck}_${host}_${nqsprfx}${jobname}${nqsext}_`date +%Y%j%H%M%S`"
 (rm -f .fe_save.sh .be2fe_cp.sh .be_delete.sh || : )
-if [ -n "$FE_CCRNSRC" ] ; then
- GenEnvFil=". $FE_CCRNSRC/generic/env_setup_file"
+if [ -n "$CUSTOM_ENV_FILE" ] ; then
+ GenEnvFil=". $CUSTOM_ENV_FILE"
 else
  GenEnvFil=' : '
 fi
