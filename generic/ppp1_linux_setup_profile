@@ -1,0 +1,213 @@
+#
+# Subset of "ppp1_linux_setup_profile" file
+# set -x
+#
+# Nov/17 - F. Majaess 
+ 
+HDNODE='eccc-ppp1' ; export HDNODE
+TRUEHOST='ppp1' ; export TRUEHOST
+DATAPATH="/space/hall1/sitestore/eccc/crd/ppp_data/data" ; export DATAPATH
+RUNPATH_ROOT="/space/hall1/sitestore/eccc/crd/ccrn" ; export RUNPATH_ROOT
+SITESTORE_ROOT="/space/hall1/sitestore/eccc/crd/ccrn" ; export SITESTORE_ROOT
+SITESTORE1_ROOT="/space/hall1/sitestore/eccc/crd/ccrn" ; export SITESTORE1_ROOT
+SITESTORE2_ROOT="/space/hall2/sitestore/eccc/crd/ccrn" ; export SITESTORE2_ROOT
+RUNID_ROOT="$RUNPATH_ROOT/users/`whoami`/${runid_env}" ; export RUNID_ROOT
+PROD_HMPATH="$HOME/PRODUCTION/${runid_env}" ; export PROD_HMPATH
+RUNPATH_USER="$RUNID_ROOT/data" ; export RUNPATH_USER
+RUNPATH="$RUNID_ROOT/data" ; export RUNPATH
+CODE_ROOT="$RUNID_ROOT/code" ; export CODE_ROOT
+#CODE_ROOT="$RUNID_ROOT" ; export CODE_ROOT
+CCRNTMP="$RUNPATH_ROOT/../ccrn_tmp" ; export CCRNTMP
+BERUNPATH="/space/hall1/work/eccc/crd/ccrn/users/$USER" ; export BERUNPATH
+DATAPATH_DB="/space/hall1/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp1.db" ; export DATAPATH_DB
+SITE_ID='DrvlSC' ; export SITE_ID
+CCRNSRC="$CODE_ROOT" ; export CCRNSRC
+BE_CCRNSRC="$CODE_ROOT" ; export BE_CCRNSRC
+FE_CCRNSRC=`echo $BE_CCRNSRC | sed -e 's/\/work\//\/sitestore\//'` ; export FE_CCRNSRC
+ROUTPUTQ="$CODE_ROOT/.queue" ; export ROUTPUTQ
+OUTPUTQ="$HOME/.queue" ; export OUTPUTQ
+PRNTQ="$CODE_ROOT/prnt" ; export PRNTQ
+RTEXTBLS="$CODE_ROOT/executables" ; export RTEXTBLS
+SCRIPTS="$CODE_ROOT/scripts" ; export SCRIPTS
+CCRNOPT="/home/scrd102" ; export CCRNOPT
+CCRNOPTBIN="$CCRNOPT/package/bin" ; export CCRNOPTBIN
+RUNID_BIN="$CODE_ROOT/bin" ; export RUNID_BIN
+RUNID_LIB="$CODE_ROOT/lib" ; export RUNID_LIB
+DEFDIAG='diag4' ; export DEFDIAG
+USRXBIN="$CODE_ROOT/bin_ppp_linux64:$RUNID_BIN" ; export USRXBIN
+EXTRA_LIB="$CODE_ROOT/bin_ppp_linux64" ; export EXTRA_LIB
+USER=`/usr/bin/whoami` ; export USER
+GRP=`id | sed -e 's/^.* gid=[0-9]*(//' | sed -e 's/) .*$//g'`
+# NAME=`/usr/bin/whoami` ; export NAME
+NAME=`echo $USER | tr '[a-z]' '[A-Z]'` ; export NAME
+HOSTHW="`uname -m | tr '[a-z]' '[A-Z]'`" ; export HOSTHW
+HOSTID=`/bin/hostname| cut -d'.' -f1 ` ; export HOSTID
+HOSTIDf=`echo $HOSTID | cut -c 1-3` ; export HOSTIDf
+CCRNINFO="$CCRNSRC/info" ; export CCRNINFO
+CCRNSTD="$CCRNSRC/scripts_linux64/comm" ; export CCRNSTD
+SUBPROC="$CCRNSRC/scripts_linux64/subproc" ; export SUBPROC
+BEID="sx" ; export BEID
+BEDIR="$CCRNSRC/scripts_linux64/$BEID" ; export BEDIR
+VICSV01='ftp1.cccma.ec.gc.ca' ; export VICSV01
+CCRN="$VICSV01" ; export CCRN
+INFODIR="$HOME/info" ; export INFODIR
+CRNTBFL="$HOME/.crontab_usr" ; export CRNTBFL
+OS=`/bin/uname -s` ; export OS
+TMPSAVE='on' ; export TMPSAVE
+CCCSHELL='/bin/bash' ; export CCCSHELL
+CMCFEDEST='eccc-ppp1' ; export CMCFEDEST
+DEFMODL='gcm6u' ; export DEFMODL
+DEFFGRP='eccc_ccrn_shr' ; export DEFFGRP
+DEFDGRP='eccc_ccrn_shr' ; export DEFDGRP
+AWK='awk' ; export AWK
+OSbin=`$SCRIPTS/subproc/ostarget bin`
+OSexec=`$SCRIPTS/subproc/ostarget executables`
+CCCQSUB='cccqsub' ; export CCCQSUB
+EVF90='ifort_161' ; export EVF90
+if [ -z "$DFLTPATH" ] ; then
+   DFLTPATH='/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games' ; export DFLTPATH
+fi
+if [ -z "$SSMUSE_PLATFORMS" ] ; then
+  . /fs/ssm/main/env/ssmuse-boot.sh
+fi
+if [ type sshj >> /dev/null 2>>/dev/null ] ; then
+ :
+else
+  . ssmuse-sh -p main/base/master/sshj_0.9_all
+fi
+  
+  . ssmuse-sh -x main/opt/idl/idl-8.5
+  . ssmuse-sh -x main/opt/cmcarc/cmcarc-4.3.1
+if [ type hpcarchive >> /dev/null 2>>/dev/null ] ; then
+ :
+else
+ . ssmuse-sh -x hpci/opt/hpcarchive-latest
+fi
+if [ type jobst >> /dev/null 2>>/dev/null ] ; then
+ :
+else
+  . ssmuse-sh -p main/base/master/jobctl_0.2_all
+fi
+CCC_PBS_JOBSUB=`type jobsub | awk '{print $3;}'`
+export CCC_PBS_JOBSUB
+if [ type ifort >> /dev/null 2>>/dev/null ] ; then
+ :
+else
+. ssmuse-sh -d main/opt/intelcomp/intelcomp-2016.1.156 -d main/opt/openmpi/openmpi-1.6.5/intelcomp-2016.1.156
+fi
+LD_LIBRARY_PATH=`$SCRIPTS/subproc/clnstrng "${LD_LIBRARY_PATH}" ':'` ; export LD_LIBRARY_PATH
+if [ -z "$F_UFMTENDIAN" ] ; then
+  F_UFMTENDIAN='big' ; export F_UFMTENDIAN
+fi
+FORT_BUFFERED=TRUE ; export FORT_BUFFERED
+FORT_BUFFERCOUNT=100 ; export FORT_BUFFERCOUNT
+FORT_BLOCKSIZE=1048576 ; export FORT_BLOCKSIZE
+PATH=`$SCRIPTS/subproc/clnstrng "$CODE_ROOT/bin_ppp_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS:$RTEXTBLS/svpgm:$CCRNOPTBIN:$RTEXTBLS/lopgm_r8i8:$CCRNSRC/source${OSbin}/$DEFDIAG:.:$PATH" ':'` ; export PATH
+
+
+
+ 
+F77="${EVF90} -r8     -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77
+F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77_float2 
+F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_openmp
+F77_float1="${EVF90}         -nbs -WB -axCORE-AVX-I -static " ; export F77_float1
+F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_float1_openmp
+
+NO_STOP_MESSAGE='' ; export NO_STOP_MESSAGE
+
+LOCOMM="$RTEXTBLS/libLOSUB_comm.a" ; export LOCOMM
+LOCOMM_float1="$RTEXTBLS/libLOSUB_comm_float1.a" ; export LOCOMM_float1
+LOCOMM_float1_openmp="$RTEXTBLS/libLOSUB_comm_float1_openmp.a" ; export LOCOMM_float1_openmp
+LOCOMM_float2="$RTEXTBLS/libLOSUB_comm_float2.a" ; export LOCOMM_float2
+LOCOMM_openmp="$RTEXTBLS/libLOSUB_comm_openmp.a" ; export LOCOMM_openmp
+
+LODIAG="$RTEXTBLS/libLOSUB_diag.a" ; export LODIAG
+LODIAG_float1="$RTEXTBLS/libLOSUB_diag_float1.a" ; export LODIAG_float1
+LODIAG_float1_openmp="$RTEXTBLS/libLOSUB_diag_float1_openmp.a" ; export LODIAG_float1_openmp
+LODIAG_float2="$RTEXTBLS/libLOSUB_diag_float2.a" ; export LODIAG_float2
+LODIAG_openmp="$RTEXTBLS/libLOSUB_diag_openmp.a" ; export LODIAG_openmp
+
+LOMODEL="$RTEXTBLS/libLOSUB_model.a" ; export LOMODEL
+LOMODEL_float1="" ; export LOMODEL_float1
+LOMODEL_float1_openmp="$RTEXTBLS/libLOSUB_model_float1_openmp.a" ; export LOMODEL_float1_openmp
+LOMODEL_float2="$RTEXTBLS/libLOSUB_model_float2.a" ; export LOMODEL_float2
+LOMODEL_openmp="$RTEXTBLS/libLOSUB_model_openmp.a" ; export LOMODEL_openmp
+
+LOPLOT="$RTEXTBLS/libLOSUB_plots.a" ; export LOPLOT
+LOPLOT_float1="$RTEXTBLS/libLOSUB_plots_float1.a" ; export LOPLOT_float1
+LOPLOT_float1_openmp="$RTEXTBLS/libLOSUB_plots_float1_openmp.a" ; export LOPLOT_float1_openmp
+LOPLOT_float2="$RTEXTBLS/libLOSUB_plots_float2.a" ; export LOPLOT_float2
+LOPLOT_openmp="$RTEXTBLS/libLOSUB_plots_openmp.a" ; export LOPLOT_openmp
+
+LINK="-L$RTEXTBLS -lLOSUB_model -lLOSUB_diag -lLOSUB_comm" ; export LINK
+LINK_float1="-L$RTEXTBLS                      -lLOSUB_diag_float1 -lLOSUB_comm_float1" ; export LINK_float1
+LINK_float1_openmp="-L$RTEXTBLS -lLOSUB_model_float1_openmp -lLOSUB_diag_float1_openmp -lLOSUB_comm_float1_openmp " ; export LINK_float1_openmp
+LINK_float2="-L$RTEXTBLS -lLOSUB_model_float2 -lLOSUB_diag_float2 -lLOSUB_comm_float2 " ; export LINK_float2
+LINK_openmp="-L$RTEXTBLS -lLOSUB_model_openmp -lLOSUB_diag_openmp -lLOSUB_comm_openmp " ; export LINK_openmp
+
+LINKPLT="-L${RTEXTBLS} -lLOSUB_plots -lLOSUB_diag -lLOSUB_comm" ; export LINKPLT
+LINKPLT_float1="-L${RTEXTBLS} -lLOSUB_plots_float1 -lLOSUB_diag_float1 -lLOSUB_comm_float1" ; export LINKPLT_float1
+LINKPLT_float1_openmp="-L$RTEXTBLS -lLOSUB_plots_float1_openmp -lLOSUB_diag_float1_openmp -lLOSUB_comm_float1_openmp " ; export LINKPLT_float1_openmp
+LINKPLT_float2="-L$RTEXTBLS -lLOSUB_plots_float2 -lLOSUB_diag_float2 -lLOSUB_comm_float2 " ; export LINKPLT_float2
+LINKPLT_openmp="-L$RTEXTBLS -lLOSUB_plots_openmp -lLOSUB_diag_openmp -lLOSUB_comm_openmp " ; export LINKPLT_openmp
+
+NCARG_ROOT="/space/hall1/sitestore/eccc/crd/ppp_src/ncar_lnx64_32i/ncarg_4.4.2" ; export NCARG_ROOT
+
+NCAR_LIB_PATH="$NCARG_ROOT/lib" ; export NCAR_LIB_PATH
+LINKNCAR=" " ; export LINKNCAR
+LINKNCAR_float1="-L${NCAR_LIB_PATH} -lncarg -lncarg_gks -lncarg_c -L/usr/lib -lX11 -lXext -lxcb -ldl -lXau -lXdmcp -lm" ; export LINKNCAR_float1
+LINKNCAR_float1_openmp=" " ; export LINKNCAR_float1_openmp
+LINKNCAR_float2=" " ; export LINKNCAR_float2
+LINKNCAR_openmp=" " ; export LINKNCAR_openmp
+
+LINKIMSL=" " ; export LINKIMSL
+LINKIMSL_float1=" " ; export LINKIMSL_float1
+LINKIMSL_float1_openmp=" " ; export LINKIMSL_float1_openmp
+LINKIMSL_float2=" " ; export LINKIMSL_float2
+LINKIMSL_openmp=" " ; export LINKIMSL_openmp
+
+LINKNAG=" " ; export LINKNAG
+LINKNAG_float1=" " ; export LINKNAG_float1
+LINKNAG_float1_openmp=" " ; export LINKNAG_float1_openmp
+LINKNAG_float2=" " ; export LINKNAG_float2
+LINKNAG_openmp=" " ; export LINKNAG_openmp
+
+LINKEXT=" $LINKIMSL $LINKNAG " ; export LINKEXT
+LINKEXT_float1=" $LINKIMSL_float1 $LINKNAG_float1 " ; export LINKEXT_float1
+LINKEXT_float1_openmp=" $LINKIMSL_float1_openmp $LINKNAG_float1_openmp " ; export LINKEXT_float1_openmp
+LINKEXT_float2=" $LINKIMSL_float2 $LINKNAG_float2 " ; export LINKEXT_float2
+LINKEXT_openmp=" $LINKIMSL_openmp $LINKNAG_openmp " ; export LINKEXT_openmp
+ 
+if [ -n "$MANPATH" ] ; then
+ set HLDPATH=`$SCRIPTS/subproc/clnstrng "${MANPATH}" ':'`
+ MANPATH="$HLDPATH" ; export MANPATH
+ unset HLDPATH
+fi
+  
+unset PASSE
+unset UAPW
+RPAGER=MANPAGER ; export RPAGER
+RMTSV="$CCRN" ; export RMTSV
+
+if [ -n "$SSH_TTY" ] ; then
+ :
+ unalias ll h cls cwl cdferd cdfedd cdfetmp hrq brq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
+ unset -f ll h cls cwl cdferd cdfedd cdfetmp hrq brq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
+#ls () { /bin/ls -xF "$@" ; }
+ alias ll='/bin/ls -al'
+ alias h='history'
+ alias cls=' clear'
+#alias cwl='cd $OUTPUTQ/.crawork'
+ alias cwl='cd $HOME/.queue/.crawork'
+ alias cdferd='cd $RUNPATH'
+ alias cdfedd='cd $DATAPATH'
+ alias cdfetmp='cd $CCRNTMP'
+ alias hrq=' felxq hare '
+ alias brq=' felxq brooks '
+ alias p1q=' felxq eccc-ppp1 '
+ alias p2q=' felxq eccc-ppp2 '
+ alias lxq=' felxq '
+ alias psuf=' /bin/ps -l -u $USER'
+ alias dfhpnls=' ssh hpnls df -h /archive/eccc/crd/ccrn'
+ alias qdelf='jobdel -c eccc-ppp1.science.gc.ca '
+fi

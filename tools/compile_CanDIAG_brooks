@@ -2,7 +2,7 @@
 # set -x
 # "compile_CanDIAG_brooks" to be used to generate archive libraries 
 # and executable binaries under 
-# RTEXTBLS (="$RUNPATH_ROOT/PRODUCTION/${runid}/executables").
+# RTEXTBLS (="$RUNPATH_ROOT/${runid}/code/executables").
 # "compile_CanDIAG_brooks" must be invoked from within "tools" 
 # subdirectory on Brooks.
 # NOTE: Added generation of "openmp" archive libraries due to "lpcrev2" 
@@ -15,7 +15,15 @@ echo "==== Start of generating archive libraries and executable binaries at - `d
 ## Parameters controlling 
 
 # run ID:
-runid=${runid:-'gcm18_02'} ; export runid
+# runid=${runid:-'gcm18_02'} ; export runid
+
+if [ -n "$runid_env" -a -n "$runid" -a "$runid_env" != "$runid" ] ; then
+ echo "compile_CanDIAG: Mismatched runid=$runid and runid_env=$runid_env !"
+ exit 1
+fi
+
+# CODE_ROOT=${CODE_ROOT:-"${RUNID_ROOT}/code"}
+CODE_ROOT=${CODE_ROOT:-"${RUNID_ROOT}"}
 
 # If "model_float1_mode=yes"; it leads to creating libraries and 
 # executables in support of running the model simulation in float1
@@ -43,10 +51,10 @@ export febg_wait_option
 
 # Setup needed environment
 
-if [ -s "../generic/env_setup_file" ] ; then
- . ../generic/env_setup_file
+if [ -s "${CODE_ROOT}/generic/env_setup_file" ] ; then
+ . ${CODE_ROOT}/generic/env_setup_file
 else
- echo "Sorry; missing ../generic/env_setup_file file!"
+ echo "Sorry; missing ${CODE_ROOT}/generic/env_setup_file file!"
  echo " compile_CanDIAG must be invoked from within tools subdirectory"
  exit 1
 fi
@@ -221,7 +229,7 @@ echo " " ; echo "=== End of generating archive libraries, and start of executabl
 
 # Setup subdirectory to house temporary files/subdirectories
 
-HMTMP="$RUNID_ROOT/tmp" ; export HMTMP
+HMTMP="$CODE_ROOT/tmp" ; export HMTMP
 [ ! -d "$HMTMP/." ] && mkdir -m 1755 $HMTMP 
  
 ### -----
@@ -229,8 +237,8 @@ HMTMP="$RUNID_ROOT/tmp" ; export HMTMP
 #### Proceed in setting up some links and generating 
 ###  executables in $RTEXTBLS/[svpgm,lopgm_r8i8]
 
-[ ! -d "$CCRNSRC/source/lspgm/f_r8i8_linux/." ] && mkdir -m 1755 $CCRNSRC/source/lspgm/f_r8i8_linux || : 
-chmod 1755 $CCRNSRC/source/lspgm/f_r8i8_linux 
+[ ! -d "$HMTMP/f_r8i8_linux/." ] && mkdir -m 1755 $HMTMP/f_r8i8_linux || : 
+chmod 1755 $HMTMP/f_r8i8_linux 
 ( mkdir -m 1755 $RTEXTBLS/lopgm_r8i8 && cd $RTEXTBLS/lopgm_r8i8 && ln -s gcmpar6 gcmpar6O && ln -s gcmpar7 gcmpar7R || : )
   chmod 1755 $RTEXTBLS/lopgm_r8i8
 
@@ -245,17 +253,17 @@ echo " " ; echo "==== Processing RTEXTBLS/svpgm " ; echo " "
 
 cd $CCRNSRC/source/lspgm/diag/init
   time genabs parmsub.f float2 nolist dir=$RTEXTBLS/svpgm
-  cp -p *.f $CCRNSRC/source/lspgm/f_r8i8_linux
+  cp -p *.f $HMTMP/f_r8i8_linux
 
 # If desired to disable "ld" output, enable the next line.
 # F77_float2=`echo $F77_float2 | sed -e 's/ -bnoquiet / /'` # On AIX
 
 cd $CCRNSRC/source/lspgm/local/sv
   time genabs *.f float2 nolist dir=$RTEXTBLS/svpgm
-  cp -p *.f $CCRNSRC/source/lspgm/f_r8i8_linux
+  cp -p *.f $HMTMP/f_r8i8_linux
 hash -r
-  chmod -R u+w $CCRNSRC/source/lspgm/f_r8i8_linux
-  chmod -R go+r $CCRNSRC/source/lspgm/f_r8i8_linux
+  chmod -R u+w $HMTMP/f_r8i8_linux
+  chmod -R go+r $HMTMP/f_r8i8_linux
 # 
 
 
@@ -277,7 +285,7 @@ chmod u+w *
 chmod go+r *.vd *.f
 
 time genabs *.f float2 nolist dir=$RTEXTBLS/lopgm_r8i8
-\cp -p *.f $CCRNSRC/source/lspgm/f_r8i8_linux
+\cp -p *.f $HMTMP/f_r8i8_linux
 (\rm -f *.f || : )
 hash -r
 
@@ -294,7 +302,7 @@ woof
 mv lpcrev2.f $HMTMP/special
 cd $HMTMP/special
 time genabs lpcrev2.f openmp nolist dir=$RTEXTBLS/lopgm_r8i8
-\cp -p *.f $CCRNSRC/source/lspgm/f_r8i8_linux
+\cp -p *.f $HMTMP/f_r8i8_linux
 (\rm -f *.f || : )
 
 cd $HMTMP/code_lspgm
@@ -303,7 +311,7 @@ rmdir $HMTMP/special
 ##
 
 time genabs *.f float2 nolist dir=$RTEXTBLS/lopgm_r8i8
-\cp -p *.f $CCRNSRC/source/lspgm/f_r8i8_linux
+\cp -p *.f $HMTMP/f_r8i8_linux
 (\rm -f *.f || : )
 
 ## Plotting programs:
@@ -321,11 +329,11 @@ woof
 # F77_float1=`echo $F77_float1 | sed -e 's/ -bnoquiet / /'` # On AIX
 time genabs *.f float1 nolist dir=$RTEXTBLS/lopgm_r8i8
 chmod a+r *.f
-\cp -p *.f $CCRNSRC/source/lspgm/f_r8i8_linux
+\cp -p *.f $HMTMP/f_r8i8_linux
 (\rm -f *.f || : )
 fi
-# chmod -R u+w $CCRNSRC/source/lspgm/f_r8i8_linux
-# chmod -R go+r $CCRNSRC/source/lspgm/f_r8i8_linux
+# chmod -R u+w $HMTMP/f_r8i8_linux
+# chmod -R go+r $HMTMP/f_r8i8_linux
 
 ## $RTEXTBLS/svpgm_float1
 

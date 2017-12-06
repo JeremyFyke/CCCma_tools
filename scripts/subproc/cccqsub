@@ -30,9 +30,9 @@
 # set -x
 echo "QSUB: $*"
 dirctv="$*"
-if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then
- . $CCRNSRC/generic/env_setup_file || :
- Qstrng=". $CCRNSRC/generic/env_setup_file "
+if [ -s "$CUSTOM_ENV_FILE" ] ; then
+ . $CUSTOM_ENV_FILE || :
+ Qstrng=". $CUSTOM_ENV_FILE "
 else
  # if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
    if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
@@ -1332,7 +1332,7 @@ fi
       #echo "#PBS -l select=1:ncpus=1:mem=3000M" >> $TMPJOBCMDFILE
      fi
        echo 'export CCCMA_LL_RMFILES="'"$RMFILES"'"' >> $TMPJOBCMDFILE
-     echo "if [ -s $CCRNSRC/generic/env_setup_file ] ; then . $CCRNSRC/generic/env_setup_file || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
+     echo "if [ -s $CUSTOM_ENV_FILE ] ; then . $CUSTOM_ENV_FILE || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
      if [ -s "$JOBSCRIPT" ] ; then
       if [ "$JOBTYPE" = 'parallel' ] ; then
         echo "$JOBSCRIPT" >> $TMPJOBCMDFILE
@@ -2021,7 +2021,7 @@ fi
       fi
      fi
        echo 'export CCCMA_LL_RMFILES="'"$RMFILES"'"' >> $TMPJOBCMDFILE
-     echo "if [ -s $CCRNSRC/generic/env_setup_file ] ; then . $CCRNSRC/generic/env_setup_file || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
+     echo "if [ -s $CUSTOM_ENV_FILE ] ; then . $CUSTOM_ENV_FILE || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
      if [ -s "$JOBSCRIPT" ] ; then
       if [ "$JOBTYPE" = 'parallel' ] ; then
         echo "$JOBSCRIPT" >> $TMPJOBCMDFILE
@@ -3080,7 +3080,7 @@ fi
      fi
        echo 'export CCCMA_LL_RMFILES="'"$RMFILES"'"' >> $TMPJOBCMDFILE
       
-     echo "if [ -s $CCRNSRC/generic/env_setup_file ] ; then . $CCRNSRC/generic/env_setup_file || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
+     echo "if [ -s $CUSTOM_ENV_FILE ] ; then . $CUSTOM_ENV_FILE || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
      if [ -s "$JOBSCRIPT" ] ; then
       if [ "$JOBTYPE" = 'parallel' ] ; then
         echo "$JOBSCRIPT" >> $TMPJOBCMDFILE

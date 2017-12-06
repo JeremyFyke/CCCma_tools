@@ -221,8 +221,8 @@ Submit3_drctv="$@"
 unset queue runid output_dir
 delaymin=''
 
-if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then 
- . $CCRNSRC/generic/env_setup_file || : 
+if [ -s "$CUSTOM_ENV_FILE" ] ; then 
+ . $CUSTOM_ENV_FILE || : 
 else
 #  if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
  if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
@@ -1227,8 +1227,19 @@ end_of_awk_script
     . usrxbin_split
    fi
   fi
-
- if [ -z "${nqsext}" -a -z "${nqsprfx}" -a -n "${runid}" ] ; then nqsprfx="${runid}_" ; fi
+  #if [ -n "${runid}" -a -n "${runid_env}" -a "${runid}" != "${runid_env}" ] ; then
+  # echo "" ; echo "submit3: Mismatched runid=$runid and runid_env=$runid_env !" ; echo ""
+  # exit 8
+  #fi
+  if [ -z "${runid_env}" ] ; then
+   echo "" ; echo "submit3: Undefined runid_env environment variable !" ; echo ""
+   exit 7 
+  fi
+  if [ -n "${runid}" -a "${runid}" != "${runid_env}" ] ; then
+   echo "" ; echo "submit3: Mismatched runid=$runid and runid_env=$runid_env !" ; echo ""
+   exit 8
+  fi
+  if [ -z "${nqsext}" -a -z "${nqsprfx}" -a -n "${runid}" ] ; then nqsprfx="${runid}_" ; fi
  
 #
 
@@ -1361,7 +1372,7 @@ end_of_awk_script
       cd ..
       \rm tmp_submit3_$$_$Stamp/*
       \rm -r tmp_submit3_$$_$Stamp
-      exit 8
+      exit 9
     fi
 
    #  * Edit job file to replace update directives with updated script.
@@ -1527,8 +1538,8 @@ cat <<endcat >> begin2
 #! $BSHELL
 #@\$
 $setline
-if [ -s "\$CCRNSRC/generic/env_setup_file" ] ; then 
- . \$CCRNSRC/generic/env_setup_file || : 
+if [ -s "\$CUSTOM_ENV_FILE" ] ; then 
+ . \$CUSTOM_ENV_FILE || : 
 else
 #  if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
   if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
@@ -1585,8 +1596,8 @@ touch begin1
 cat <<endcat >> begin1
 #! $BSHELL
 # set -x
-if [ -s "\$CCRNSRC/generic/env_setup_file" ] ; then 
- . \$CCRNSRC/generic/env_setup_file || : 
+if [ -s "\$CUSTOM_ENV_FILE" ] ; then 
+ . \$CUSTOM_ENV_FILE || : 
 else
 #  if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
   if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
@@ -1750,7 +1761,7 @@ if [ "$nextjob" = 'on' -a "$continue" != 'yes' -a "$resume" != 'yes' ] ; then
 touch begin0
 cat <<endcat >> begin0
 #! $BSHELL
-if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then . $CCRNSRC/generic/env_setup_file || : ; fi
+if [ -s "$CUSTOM_ENV_FILE" ] ; then . $CUSTOM_ENV_FILE || : ; fi
 [ -f $string_dir/${crawork}_string ] && \rm -f $string_dir/${crawork}_string || : ; touch $string_dir/${crawork}_string ; sleep 1
 cat <<'end_of_string' >> $string_dir/${crawork}_string
 endcat
