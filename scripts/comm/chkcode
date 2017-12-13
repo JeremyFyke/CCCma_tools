@@ -71,7 +71,7 @@ Tmpdir="$CCRNTMP/tmp_chkcode_$$_$Stamp"
 mkdir -m 755 $Tmpdir &&
 cd $Tmpdir &&
 (\rm -f Files_Differ || : ) &&
-find ${Cwd}/. -name $filname -exec obtnfil nocp {} \; || exit 10
+find -L ${Cwd}/. -name $filname -exec obtnfil nocp {} \; || exit 10
 if [ -f Files_Differ ] ; then
  echo "Abort in chkcode: conflict in the contents of files sharing the same name!"
  excode=3
