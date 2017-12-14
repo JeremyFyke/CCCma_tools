@@ -218,7 +218,7 @@ if [ "$lib" = 'lspgm' -o "$lib" = 'lspgm_asis' ] ; then
 
   if [ "$ASIS" = 'yes' ] ; then
    if [ -n "$sublib" ] ; then
-     libpath=`find $CCRNSRC/source_asis/${lib}/. -name $sublib -print -depth 2>/dev/null `
+     libpath=`find -L $CCRNSRC/source_asis/${lib}/. -name $sublib -print -depth 2>/dev/null `
      if [ -z "$libpath" -o \( -n "$libpath" -a ! -d "$libpath" \) ] ; then
        echo "Getcode: unable to find --> $sublib <-- subdirectory under $CCRNSRC/source_asis/$lib !"
        exit 1
@@ -228,7 +228,7 @@ if [ "$lib" = 'lspgm' -o "$lib" = 'lspgm_asis' ] ; then
    fi
   else
    if [ -n "$sublib" ] ; then
-     libpath=`find $CCRNSRC/source${OSbin}/${lib}/. -name $sublib -print -depth 2>/dev/null `
+     libpath=`find -L $CCRNSRC/source${OSbin}/${lib}/. -name $sublib -print -depth 2>/dev/null `
      if [ -z "$libpath" -o \( -n "$libpath" -a ! -d "$libpath" \) ] ; then
        echo "Getcode: unable to find --> $sublib <-- subdirectory under $CCRNSRC/source${OSbin}/$lib !"
        exit 1
@@ -245,9 +245,9 @@ if [ "$lib" = 'lspgm' -o "$lib" = 'lspgm_asis' ] ; then
   #  * Variable dimenion code is stored in "---.vd" files.
   
   if [ "$vd" = 'yes' ] ; then
-    find ${libpath}/. -name $fil.vd -exec cp {} $fil.src$$ 2>/dev/null \;
+    find -L ${libpath}/. -name $fil.vd -exec cp {} $fil.src$$ 2>/dev/null \;
   else
-    find ${libpath}/. -name $fil.f  -exec cp {} $fil.src$$ 2>/dev/null \;
+    find -L ${libpath}/. -name $fil.f  -exec cp {} $fil.src$$ 2>/dev/null \;
   fi
 
 elif [ "$lib" = 'lssub' -o "$lib" = 'lssub_asis' ] ; then
@@ -260,7 +260,7 @@ elif [ "$lib" = 'lssub' -o "$lib" = 'lssub_asis' ] ; then
 
   if [ "$ASIS" = 'yes' ] ; then
    if [ -n "$sublib" ] ; then
-     libpath=`find $CCRNSRC/source_asis/${lib}/. -name $sublib -print -depth 2>/dev/null `
+     libpath=`find -L $CCRNSRC/source_asis/${lib}/. -name $sublib -print -depth 2>/dev/null `
      if [ -z "$libpath" -o \( -n "$libpath" -a ! -d "$libpath" \) ] ; then
        echo "Getcode: unable to find --> $sublib <-- subdirectory under $CCRNSRC/source_asis/$lib !"
        exit 2
@@ -270,7 +270,7 @@ elif [ "$lib" = 'lssub' -o "$lib" = 'lssub_asis' ] ; then
    fi
   else
    if [ -n "$sublib" ] ; then
-     libpath=`find $CCRNSRC/source${OSbin}/${lib}/. -name $sublib -print -depth 2>/dev/null `
+     libpath=`find -L $CCRNSRC/source${OSbin}/${lib}/. -name $sublib -print -depth 2>/dev/null `
      if [ -z "$libpath" -o \( -n "$libpath" -a ! -d "$libpath" \) ] ; then
        echo "Getcode: unable to find --> $sublib <-- subdirectory under $CCRNSRC/source${OSbin}/$lib !"
        exit 2
@@ -282,7 +282,7 @@ elif [ "$lib" = 'lssub' -o "$lib" = 'lssub_asis' ] ; then
 
   #  * Fortran code is stored in "---.f" files.
 
-  find ${libpath}/. -name $fil.f -exec cp {} $fil.src$$ 2>/dev/null \;
+  find -L ${libpath}/. -name $fil.f -exec cp {} $fil.src$$ 2>/dev/null \;
 
 else
 
@@ -302,7 +302,7 @@ else
 
   if [ "$ASIS" = 'yes' ] ; then
    if [ -n "$sublib" ] ; then
-     libpath=`find $CCRNSRC/source_asis/${lib}/. -name $sublib -print -depth 2>/dev/null `
+     libpath=`find -L $CCRNSRC/source_asis/${lib}/. -name $sublib -print -depth 2>/dev/null `
      if [ -z "$libpath" -o \( -n "$libpath" -a ! -d "$libpath" \) ] ; then
        echo "Getcode: unable to find --> $sublib <-- subdirectory under $CCRNSRC/source_asis/$lib !"
        exit 1
@@ -312,7 +312,7 @@ else
    fi
   else
    if [ -n "$sublib" ] ; then
-     libpath=`find $CCRNSRC/source${OSbin}/${lib}/. -name $sublib -print -depth 2>/dev/null `
+     libpath=`find -L $CCRNSRC/source${OSbin}/${lib}/. -name $sublib -print -depth 2>/dev/null `
      if [ -z "$libpath" -o \( -n "$libpath" -a ! -d "$libpath" \) ] ; then
        echo "Getcode: unable to find --> $sublib <-- subdirectory under $CCRNSRC/source${OSbin}/$lib !"
        exit 1
@@ -322,7 +322,7 @@ else
    fi
   fi
 
-  find ${libpath}/. -name "$fil.*dk" -exec cp {} $fil.src$$ 2>/dev/null \;
+  find -L ${libpath}/. -name "$fil.*dk" -exec cp {} $fil.src$$ 2>/dev/null \;
 
 fi
 
