@@ -1,17 +1,25 @@
 #!/bin/bash
-# Advanced  
+# Advanced canesm-setup
+# This script is called by setup-canesm, and is used to do the work of
+# setting up a run. setup-canesm just does the basic clone to /tmp, and then
+# sources this file.
+#
+# Environment variables appearing here have been inherited from setup-canesm 
 #
 # last updated 2017-12-20
 ########################################################################
 # 1. Environment and paths
 #
-# Temporary defintion of an "ultra-lite" environment. Reccommend moving this top section to
-# .profile or sub-script (see below). Putting this info in .profile (etc) would be 
-# moderately safe, since these variables might effect where things happen, 
-# but not what happens. I.E. They should not effect the bit pattern, even if someone changes them,
-# but they could cause a crash. We could also follow the maestro approach
-# and use a directory setup with links (i.e. ~/.default_links) to set paths like RUNPATH_ROOT.
 
+# Verify that necessary variables have been inherited from setup-canesm
+[ -z "$CANESM_RUNID" ] && bail "adv-setup: CANESM_RUNID not inherited" 
+[ -z "$CANESM_VER" ] && bail "adv-setup: CANESM_VER not inherited" 
+[ -z "$CANESM_REPO" ] && bail "adv-setup: CANESM_REPO not inherited"
+[ -z "$CANESM_CONFIG" ] && bail "adv-setup: CANESM_CONFIG not inherited"
+[ -z "$WRK_DIR" ] && bail "adv-setup: WRK_DIR not inherited" 
+[ -z "$TMP_ROOT" ] && bail "adv-setup: TMP_ROOT not inherited" 
+
+# Machine dependent path structure
 case $(uname -n|awk -F'.' '{print $1}' -) in
   xc1*) # hare
         export TRUE_HOST=hare
@@ -50,12 +58,12 @@ CCRNSRC=${RUNID_ROOT}/code
 echo "make ccrnsrc"
 mkdir -p -m 1755 ${CCRNSRC}
 
-
 ########################################################################
-# 2. Copy repositories from tmp clone location
+# 2. Copy repositories from tmp /clone location
 
 cd $CCRNSRC
-cp -r $TMP_ROOT/* .
+# TMP_ROOT is the /tmp location
+cp -r $TMP_ROOT/* . 
 rm -rf $TMP_ROOT
 cd CanESM
 
