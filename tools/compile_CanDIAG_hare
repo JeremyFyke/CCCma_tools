@@ -22,8 +22,8 @@ if [ -n "$runid_env" -a -n "$runid" -a "$runid_env" != "$runid" ] ; then
  exit 1
 fi
 
-# CODE_ROOT=${CODE_ROOT:-"${RUNID_ROOT}/code"}
-CODE_ROOT=${CODE_ROOT:-"${RUNID_ROOT}"}
+# CCRNSRC=${CCRNSRC:-"${RUNID_ROOT}/code"}
+CCRNSRC=${CCRNSRC:-"${RUNID_ROOT}"}
 
 # If "model_float1_mode=yes"; it leads to creating libraries and 
 # executables in support of running the model simulation in float1
@@ -51,10 +51,10 @@ export febg_wait_option
 
 # Setup needed environment
 
-if [ -s "${CODE_ROOT}/generic/env_setup_file" ] ; then
- . ${CODE_ROOT}/generic/env_setup_file
+if [ -s "${CCRNSRC}/generic/env_setup_file" ] ; then
+ . ${CCRNSRC}/generic/env_setup_file
 else
- echo "Sorry; missing ${CODE_ROOT}/generic/env_setup_file file!"
+ echo "Sorry; missing ${CCRNSRC}/generic/env_setup_file file!"
  echo " compile_CanDIAG must be invoked from within tools subdirectory"
  exit 1
 fi
@@ -229,7 +229,7 @@ echo " " ; echo "=== End of generating archive libraries, and start of executabl
 
 # Setup subdirectory to house temporary files/subdirectories
 
-HMTMP="$CODE_ROOT/tmp" ; export HMTMP
+HMTMP="$CCRNSRC/tmp" ; export HMTMP
 [ ! -d "$HMTMP/." ] && mkdir -m 1755 $HMTMP 
  
 ### -----
