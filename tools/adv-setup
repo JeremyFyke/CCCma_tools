@@ -52,10 +52,8 @@ if [ -d $RUNID_ROOT ]; then
 fi
 
 # Create the runtime directory. This is where the source code is going to be placed later.
-echo "make runid_root"
 [ ! -d "$RUNID_ROOT/." ]  && mkdir -p -m 1755 $RUNID_ROOT
 CCRNSRC=${RUNID_ROOT}/code
-echo "make ccrnsrc"
 mkdir -p -m 1755 ${CCRNSRC}
 
 ########################################################################
