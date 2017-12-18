@@ -262,7 +262,7 @@ printf "\n\t\t . env_setup_file \n\n\t *** \n\n"
 cd ${WRK_DIR}
 echo '~~~' >> .setup-canesm.log
 echo `date` >> .setup-canesm.log
-echo 'setup-canesm-ords ' $@ >> .setup-canesm.log
+echo 'setup-canesm ' $@ >> .setup-canesm.log
 echo 'Code corresponds to SHA1s:' >> .setup-canesm.log
 echo 'CanESM:' $CANESM_SHA1 >> .setup-canesm.log
 echo 'CanAM:' $CANAM_SHA1 >> .setup-canesm.log
