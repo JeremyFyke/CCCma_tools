@@ -1,5 +1,7 @@
 # "raw_env_setup_file" 
 
+CANDIAG_REF_PATH=/home/ords/crd/ccrn/cpd107/ref_env/code ; export CANDIAG_REF_PATH
+
 HOSTID=`hostname | cut -d'.' -f1 `
 export HOSTID
 if [ -n "${HOSTID}" ] ; then
