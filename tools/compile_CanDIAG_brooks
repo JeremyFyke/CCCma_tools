@@ -2,7 +2,7 @@
 # set -x
 # "compile_CanDIAG_brooks" to be used to generate archive libraries 
 # and executable binaries under 
-# RTEXTBLS (="$RUNPATH_ROOT/PRODUCTION/${runid}/executables").
+# RTEXTBLS (="$RUNPATH_ROOT/${runid}/code/executables").
 # "compile_CanDIAG_brooks" must be invoked from within "tools" 
 # subdirectory on Brooks.
 # NOTE: Added generation of "openmp" archive libraries due to "lpcrev2" 
@@ -14,8 +14,25 @@ echo "==== Start of generating archive libraries and executable binaries at - `d
 
 ## Parameters controlling 
 
+# check if a ref dir has been provided in env_setup_file
+#  - if not, execute full compilation
+#  - if yes, compare source code
+if [ -z "$CANDIAG_REF_PATH" ]; then
+ comp_full="yes"
+else
+ comp_full="no"
+fi
+
 # run ID:
-runid=${runid:-'gcm18_02'} ; export runid
+# runid=${runid:-'gcm18_02'} ; export runid
+
+if [ -n "$runid_env" -a -n "$runid" -a "$runid_env" != "$runid" ] ; then
+ echo "compile_CanDIAG: Mismatched runid=$runid and runid_env=$runid_env !"
+ exit 1
+fi
+
+# CCRNSRC=${CCRNSRC:-"${RUNID_ROOT}/code"}
+CCRNSRC=${CCRNSRC:-"${RUNID_ROOT}"}
 
 # If "model_float1_mode=yes"; it leads to creating libraries and 
 # executables in support of running the model simulation in float1
@@ -43,10 +60,10 @@ export febg_wait_option
 
 # Setup needed environment
 
-if [ -s "../generic/env_setup_file" ] ; then
- . ../generic/env_setup_file
+if [ -s "${CCRNSRC}/generic/env_setup_file" ] ; then
+ . ${CCRNSRC}/generic/env_setup_file
 else
- echo "Sorry; missing ../generic/env_setup_file file!"
+ echo "Sorry; missing ${CCRNSRC}/generic/env_setup_file file!"
  echo " compile_CanDIAG must be invoked from within tools subdirectory"
  exit 1
 fi
@@ -72,7 +89,7 @@ echo " " ; echo "=== Executables subdirectory: $RTEXTBLS" ; echo " "
 
 #-----------
 EVF90=${EVF90:-'ftn'} ; export EVF90
-F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77_float2
+F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77_float2
 LOCOMM_float2="$RTEXTBLS/libLOSUB_comm_float2.a" ; export LOCOMM_float2
 LODIAG_float2="$RTEXTBLS/libLOSUB_diag_float2.a" ; export LODIAG_float2
 LOMODEL_float2="$RTEXTBLS/libLOSUB_model_float2.a" ; export LOMODEL_float2
@@ -81,7 +98,7 @@ LINKNCAR_float2=" " ; export LINKNCAR_float2
 LINKEXT_float2=" $LINKIMSL_float2 $LINKNAG_float2 " ; export LINKEXT_float2
 
 if [ "$plot_pgms" = 'yes' ] ; then
- F77_float1="${EVF90}         -nbs -WB -axCORE-AVX-I -static " ; export F77_float1
+ F77_float1="${EVF90}         -nbs -WB -mavx -static " ; export F77_float1
  LOCOMM_float1="$RTEXTBLS/libLOSUB_comm_float1.a" ; export LOCOMM_float1
  LODIAG_float1="$RTEXTBLS/libLOSUB_diag_float1.a" ; export LODIAG_float1
  LOMODEL_float1="" ; export LOMODEL_float1
@@ -95,7 +112,7 @@ else
 fi
 
 if [ "$model_float1_mode" = 'yes' ] ; then
- F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_float1_openmp
+ F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_float1_openmp
  LOCOMM_float1_openmp="$RTEXTBLS/libLOSUB_comm_float1_openmp.a" ; export LOCOMM_float1_openmp
  LODIAG_float1_openmp="$RTEXTBLS/libLOSUB_diag_float1_openmp.a" ; export LODIAG_float1_openmp
  LOMODEL_float1_openmp="$RTEXTBLS/libLOSUB_model_float1_openmp.a" ; export LOMODEL_float1_openmp
@@ -107,7 +124,7 @@ else
 fi
 
 if [ "$openmp_mode" = 'yes' ] ; then
- F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_openmp
+ F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_openmp
  LOCOMM_openmp="$RTEXTBLS/libLOSUB_comm_openmp.a" ; export LOCOMM_openmp
  LODIAG_openmp="$RTEXTBLS/libLOSUB_diag_openmp.a" ; export LODIAG_openmp
  LOMODEL_openmp="$RTEXTBLS/libLOSUB_model_openmp.a" ; export LOMODEL_openmp
@@ -123,97 +140,121 @@ fi
 ############################
 ##### Archive libraries part:
 ##### 
-echo " " ; echo "==== Start of generating archive libraries at - `date`"
-# -----------------------------------------------------------
-# Locally on HADAR: Make sure to process "*.c" first for "plots/ncar".
-# -----------------------------------------------------------
-  cd $CCRNSRC/source/lssub/plots/ncar
-  if [ "$plot_pgms" = 'yes' ] ; then
-   ( rm *.o 2>> /dev/null ; cc -c *.c ; ar -r $RTEXTBLS/libLOSUB_plots_float1.a *.o )
-  fi
-  ( chmod g+r $RTEXTBLS/libLOSUB_plots*.a 2>> /dev/null || : )
-  ( ls -ld $RTEXTBLS/libLOSUB_plots*.a 2>> /dev/null || : )
-  ( rm *.o 2>> /dev/null || : )
-# ----------------------------------------------------------
-# Process "readpltinfo.f & writepltinfo.f" called by 
-#         "cofaps/ggaps/subarea" programs
-# ----------------------------------------------------------
-  cd $CCRNSRC/source/lssub/plots/ccrn
-  time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float2 float2 ${febg_wait_option} mdest=brooks
+
+#---------------------------------------------
+# Compare lssub directory to reference version 
+if [ "$comp_full" == "no" ]; then
+ # this cmd, produces sha1sums for all files under the lssub directory of the 
+ #  reference directory and then compares them to those in the run's lssub dir.
+ #  If any change is noted in the code, the compilation script will set comp_full="yes",
+ #  which will make the script recompile everything.
+ find $CANDIAG_REF_PATH/CanESM/CanDIAG/lssub/ -type f -print0 | xargs -0 sha1sum |
+ sed "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" | sha1sum -c - --quiet || comp_full="yes"
+fi 
+
+if [ "$comp_full" == "no" ]; then
+ echo " " ; echo "==== No change detected in source code for archive libraries.. link to reference directory" 
+
+ # Link lssub archive libraries instead of recompiling
+ ref_ex=$(ls $CANDIAG_REF_PATH/executables/*.a) 
+ cd $RTEXTBLS
+ for ex in $ref_ex; do
+  ex_ln=$(basename $ex)
+  ln -s $ex $ex_ln
+ done
+ cd - 
+else
+ echo " " ; echo "==== Full compilation required.. rebuilding"
+ echo " " ; echo "==== Start of generating archive libraries at - `date`"
+ # -----------------------------------------------------------
+ # Locally on HADAR: Make sure to process "*.c" first for "plots/ncar".
+ # -----------------------------------------------------------
+   cd $CCRNSRC/source/lssub/plots/ncar
+   if [ "$plot_pgms" = 'yes' ] ; then
+    ( rm *.o 2>> /dev/null ; cc -c *.c ; ar -r $RTEXTBLS/libLOSUB_plots_float1.a *.o )
+   fi
+   ( chmod g+r $RTEXTBLS/libLOSUB_plots*.a 2>> /dev/null || : )
+   ( ls -ld $RTEXTBLS/libLOSUB_plots*.a 2>> /dev/null || : )
+   ( rm *.o 2>> /dev/null || : )
+ # ----------------------------------------------------------
+ # Process "readpltinfo.f & writepltinfo.f" called by 
+ #         "cofaps/ggaps/subarea" programs
+ # ----------------------------------------------------------
+   cd $CCRNSRC/source/lssub/plots/ccrn
+   time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float2 float2 ${febg_wait_option} mdest=brooks
+   if [ "$model_float1_mode" = 'yes' ] ; then
+     time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
+   fi
+   if [ "$openmp_mode" = 'yes' ] ; then
+     time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_openmp openmp ${febg_wait_option} mdest=brooks
+   fi
+ 
+ # -----------------------------------------------------------
+ # Setup some links in HADAR:$RTEXTBLS
+ #
+   cd $RTEXTBLS 
+   ln -s  libLOSUB_model_gcm6u_float2.a libLOSUB_model_float2.a 
+   if [ "$model_float1_mode" = 'yes' ] ; then
+    ln -s  libLOSUB_model_gcm6u_float1_openmp.a libLOSUB_model_float1_openmp.a 
+   fi
+   if [ "$openmp_mode" = 'yes' ] ; then
+    ln -s  libLOSUB_model_gcm6u_openmp.a libLOSUB_model_openmp.a 
+   fi
+   if [ "$plot_pgms" = 'yes' ] ; then
+    ln -s  libLOSUB_model_gcm6u_float1.a libLOSUB_model_float1.a 
+   fi
+ 
+ 
+ #**********
+ # Process each of the LSSUB subdirectories 
+ #**********
+ 
+ echo " " ; echo "==== Processing lssub/comm " ; echo " "
+ cd $CCRNSRC/source/lssub/comm
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float2 float2 ${febg_wait_option} mdest=brooks
   if [ "$model_float1_mode" = 'yes' ] ; then
-    time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
+   time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
   fi
   if [ "$openmp_mode" = 'yes' ] ; then
-    time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_openmp openmp ${febg_wait_option} mdest=brooks
-  fi
-
-# -----------------------------------------------------------
-# Setup some links in HADAR:$RTEXTBLS
-#
-  cd $RTEXTBLS 
-  ln -s  libLOSUB_model_gcm6u_float2.a libLOSUB_model_float2.a 
-  if [ "$model_float1_mode" = 'yes' ] ; then
-   ln -s  libLOSUB_model_gcm6u_float1_openmp.a libLOSUB_model_float1_openmp.a 
-  fi
-  if [ "$openmp_mode" = 'yes' ] ; then
-   ln -s  libLOSUB_model_gcm6u_openmp.a libLOSUB_model_openmp.a 
+   time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_openmp openmp ${febg_wait_option} mdest=brooks
   fi
   if [ "$plot_pgms" = 'yes' ] ; then
-   ln -s  libLOSUB_model_gcm6u_float1.a libLOSUB_model_float1.a 
+   time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1 float1 ${febg_wait_option} mdest=brooks
   fi
-
-
-#**********
-# Process each of the LSSUB subdirectories 
-#**********
-
-echo " " ; echo "==== Processing lssub/comm " ; echo " "
-cd $CCRNSRC/source/lssub/comm
- time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float2 float2 ${febg_wait_option} mdest=brooks
- if [ "$model_float1_mode" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
- fi
- if [ "$openmp_mode" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_openmp openmp ${febg_wait_option} mdest=brooks
- fi
+ echo " " ; echo "==== Processing lssub/diag" ; echo " "
+ cd $CCRNSRC/source/lssub/diag
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float2 float2 ${febg_wait_option} mdest=brooks
+  if [ "$model_float1_mode" = 'yes' ] ; then
+   time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
+  fi
+  if [ "$openmp_mode" = 'yes' ] ; then
+   time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_openmp openmp ${febg_wait_option} mdest=brooks
+  fi
+  if [ "$plot_pgms" = 'yes' ] ; then
+   time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1 float1  ${febg_wait_option} mdest=brooks
+  fi
+  
  if [ "$plot_pgms" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1 float1 ${febg_wait_option} mdest=brooks
- fi
-echo " " ; echo "==== Processing lssub/diag" ; echo " "
-cd $CCRNSRC/source/lssub/diag
- time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float2 float2 ${febg_wait_option} mdest=brooks
- if [ "$model_float1_mode" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
- fi
- if [ "$openmp_mode" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_openmp openmp ${febg_wait_option} mdest=brooks
- fi
- if [ "$plot_pgms" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1 float1  ${febg_wait_option} mdest=brooks
+  echo " " ; echo "==== Processing lssub/plots" ; echo " "
+  cd $CCRNSRC/source/lssub/plots
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_plots_float1 float1 ${febg_wait_option} mdest=brooks
  fi
  
-if [ "$plot_pgms" = 'yes' ] ; then
- echo " " ; echo "==== Processing lssub/plots" ; echo " "
- cd $CCRNSRC/source/lssub/plots
- time archsub all xdir="$RTEXTBLS" afname=LOSUB_plots_float1 float1 ${febg_wait_option} mdest=brooks
+ # Needed to satisfy references for some program executables:
+ 
+ echo " " ; echo "==== Processing lssub/model/.../gcm6u" ; echo " "
+ cd $CCRNSRC/source/lssub/model/agcm/gcm6u
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float2 float2 ${febg_wait_option} mdest=brooks
+  if [ "$model_float1_mode" = 'yes' ] ; then
+   time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
+  fi
+  if [ "$openmp_mode" = 'yes' ] ; then
+   time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_openmp openmp ${febg_wait_option} mdest=brooks
+  fi
+  if [ "$plot_pgms" = 'yes' ] ; then
+   time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1 float1 ${febg_wait_option} mdest=brooks
+  fi
 fi
-
-# Needed to satisfy references for some program executables:
-
-echo " " ; echo "==== Processing lssub/model/.../gcm6u" ; echo " "
-cd $CCRNSRC/source/lssub/model/agcm/gcm6u
- time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float2 float2 ${febg_wait_option} mdest=brooks
- if [ "$model_float1_mode" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
- fi
- if [ "$openmp_mode" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_openmp openmp ${febg_wait_option} mdest=brooks
- fi
- if [ "$plot_pgms" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1 float1 ${febg_wait_option} mdest=brooks
- fi
-
-
 echo " " ; echo "=== End of generating archive libraries, and start of executable binaries part at - `date`" ; echo " "
 ############################
 ##### Programs executables part:
@@ -221,16 +262,14 @@ echo " " ; echo "=== End of generating archive libraries, and start of executabl
 
 # Setup subdirectory to house temporary files/subdirectories
 
-HMTMP="$RUNID_ROOT/tmp" ; export HMTMP
+HMTMP="$CCRNSRC/tmp" ; export HMTMP
 [ ! -d "$HMTMP/." ] && mkdir -m 1755 $HMTMP 
  
-### -----
-
 #### Proceed in setting up some links and generating 
 ###  executables in $RTEXTBLS/[svpgm,lopgm_r8i8]
 
-[ ! -d "$CCRNSRC/source/lspgm/f_r8i8_linux/." ] && mkdir -m 1755 $CCRNSRC/source/lspgm/f_r8i8_linux || : 
-chmod 1755 $CCRNSRC/source/lspgm/f_r8i8_linux 
+[ ! -d "$HMTMP/f_r8i8_linux/." ] && mkdir -m 1755 $HMTMP/f_r8i8_linux || : 
+chmod 1755 $HMTMP/f_r8i8_linux 
 ( mkdir -m 1755 $RTEXTBLS/lopgm_r8i8 && cd $RTEXTBLS/lopgm_r8i8 && ln -s gcmpar6 gcmpar6O && ln -s gcmpar7 gcmpar7R || : )
   chmod 1755 $RTEXTBLS/lopgm_r8i8
 
@@ -244,20 +283,68 @@ echo " " ; echo "==== Processing RTEXTBLS/svpgm " ; echo " "
 # [ ! -s $RTEXTBLS/svpgm/dirplist ] && echo "Missing $RTEXTBLS/svpgm/dirplist !" || :
 
 cd $CCRNSRC/source/lspgm/diag/init
+## specific parmsub considerations
+#   - note: at the time of adding the compare/link functionality (Dec 2017)
+#     it seems that parmsub gets compiled in $RTEXTBLS/svpgm and /lopgm_r8i8.
+#     it is not clear if this is required..but this behaviour has been preserved.
+
+if [ "$comp_full" == "yes" ]; then
+ # compile parmsub regardless
+ echo "compiling all RTEXTBLS/svpgm programs"
+ time genabs parmsub.f float2 nolist dir=$RTEXTBLS/svpgm
+else
+ # compare to reference directory and only compile if necessary
+ echo "comparing RTEXTBLS/svpgm programs to reference directory"
+ svcomp_parmsub="no"
+ sha1sum $CANDIAG_REF_PATH/CanESM/CanDIAG/lspgm/diag/init/parmsub.f |
+ sed "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" | sha1sum -c - --quiet || svcomp_parmsub="yes"
+
+ if [ "$svcomp_parmsub" == "no" ]; then
+  # link
+  ln -s $CANDIAG_REF_PATH/executables/svpgm/parmsub /$RTEXTBLS/svpgm/parmsub 
+ else
+  # compile
   time genabs parmsub.f float2 nolist dir=$RTEXTBLS/svpgm
-  cp -p *.f $CCRNSRC/source/lspgm/f_r8i8_linux
+ fi
+fi
+ cp -p *.f $HMTMP/f_r8i8_linux
 
 # If desired to disable "ld" output, enable the next line.
 # F77_float2=`echo $F77_float2 | sed -e 's/ -bnoquiet / /'` # On AIX
 
+## Fortran files in lspgm/local/sv
 cd $CCRNSRC/source/lspgm/local/sv
-  time genabs *.f float2 nolist dir=$RTEXTBLS/svpgm
-  cp -p *.f $CCRNSRC/source/lspgm/f_r8i8_linux
-hash -r
-  chmod -R u+w $CCRNSRC/source/lspgm/f_r8i8_linux
-  chmod -R go+r $CCRNSRC/source/lspgm/f_r8i8_linux
-# 
+if [ "$comp_full" == "yes" ]; then
+ # compile all files regardless
+ time genabs *.f float2 nolist dir=$RTEXTBLS/svpgm
+else
+ # compare to refence directory
+ sha1sum $CANDIAG_REF_PATH/CanESM/CanDIAG/lspgm/local/sv/*.f |  # produce reference checksums
+ sed "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" |                     # set up comparison to check for changes in src
+ sha1sum -c - | awk '{
+  if ($2=="OK") print substr($1,1,length($1)-1) > "link_list"; 
+  else if ($2=="FAILED") print substr($1,1,length($1)-1) > "compile_list"
+ }' -   # produce list of files to link and compile
 
+ # compile necessary files
+ if [ -e compile_list ]; then 
+  time genabs $(cat compile_list) float2 nolist dir=$RTEXTBLS/svpgm
+  rm compile_list
+ fi
+
+ # link remaining 
+ if [ -e link_list ]; then
+  for fl in $(cat link_list); do
+   ln -s $CANDIAG_REF_PATH/executables/svpgm/$(basename $fl .f) /$RTEXTBLS/svpgm/$(basename $fl .f)
+  done
+  rm link_list
+ fi
+fi
+ cp -p *.f $HMTMP/f_r8i8_linux
+hash -r
+  chmod -R u+w $HMTMP/f_r8i8_linux
+  chmod -R go+r $HMTMP/f_r8i8_linux
+# 
 
 echo " " ; echo "==== Processing RTEXTBLS/lopgm_r8i8" ; echo " "
 ## $RTEXTBLS/lopgm_r8i8
@@ -268,46 +355,96 @@ echo " " ; echo "==== Processing RTEXTBLS/lopgm_r8i8" ; echo " "
 
 cd $HMTMP/code_lspgm 
 
-/usr/bin/find -L $CCRNSRC/source/lspgm/diag -name '*.vd' -exec \cp {} . \;
-/usr/bin/find -L $CCRNSRC/source/lspgm/diag/init -name '*.f' -exec \cp {} . \;
-if [ -d "$CCRNSRC/source/lspgm/asis/." ] ; then
- /usr/bin/find -L $CCRNSRC/source/lspgm/asis -name '*.f' -exec \cp {} . \;
+if [ "$comp_full" == "yes" ]; then
+# copy all files over for compilation, regardless
+ /usr/bin/find -L $CCRNSRC/source/lspgm/diag -name '*.vd' -exec \cp {} . \;
+ /usr/bin/find -L $CCRNSRC/source/lspgm/diag/init -name '*.f' -exec \cp {} . \;
+ if [ -d "$CCRNSRC/source/lspgm/asis/." ] ; then
+  /usr/bin/find -L $CCRNSRC/source/lspgm/asis -name '*.f' -exec \cp {} . \;
+ fi
+
+else
+# compare to reference directory
+ ## create list of program sha1sums for comparison 
+ TMP_CANDIAG_SHA_FILE_LOPGM=/tmp/ref_dir_lspgm_sha1s_$$
+ /usr/bin/find $CANDIAG_REF_PATH/CanESM/CanDIAG/lspgm/diag -name '*.vd' -type f -print0 | xargs -0 sha1sum > $TMP_CANDIAG_SHA_FILE_LOPGM
+ /usr/bin/find $CANDIAG_REF_PATH/CanESM/CanDIAG/lspgm/diag/init/ -name '*.f' -type f -print0 | xargs -0 sha1sum >> $TMP_CANDIAG_SHA_FILE_LOPGM
+ if [ -d "$CCRNSRC/source/lspgm/asis/." ] ; then
+  /usr/bin/find $CANDIAG_REF_PATH/CanESM/CanDIAG/lspgm/asis/ -name '*.f' -type f -print0 | xargs -0 sha1sum >> $TMP_CANDIAG_SHA_FILE_LOPGM 
+ fi
+ sed -i "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" $TMP_CANDIAG_SHA_FILE_LOPGM
+ 
+ ## create two separate lists, one for files to recompile, and another to link to ref repo
+ sha1sum -c $TMP_CANDIAG_SHA_FILE_LOPGM | awk '{
+  if ($2=="OK") print substr($1,1,length($1)-1) > "link_list"; 
+  else if ($2=="FAILED") print substr($1,1,length($1)-1) > "compile_list"
+ }' -
+ rm $TMP_CANDIAG_SHA_FILE_LOPGM 
+
+ ## copy necessary files into currect directory for compilation, else they will be linked
+ if [ ! -e compile_list ]; then
+  echo "lopgm_r8i8 files unchanged... will be linked to precompiled repo"
+ else 
+  echo "lopgm_r8i8 files have been altered... necessary files will be copied and compiled"
+ 
+  ## copy files for compilation
+  for fl in $(cat compile_list); do
+   cp $fl .
+  done
+ fi
 fi
-chmod u+w *
-chmod go+r *.vd *.f
 
-time genabs *.f float2 nolist dir=$RTEXTBLS/lopgm_r8i8
-\cp -p *.f $CCRNSRC/source/lspgm/f_r8i8_linux
-(\rm -f *.f || : )
-hash -r
+if [ "$comp_full" == "yes" ] || [ -e compile_list ]; then
+ [ -e compile_list ] && rm compile_list
 
-time genpgm *.vd nolist float2 fdir=`pwd` br << woof
-y
+ # compile necessary files 
+ chmod u+w *
+ chmod go+r *.vd *.f
+ 
+ time genabs *.f float2 nolist dir=$RTEXTBLS/lopgm_r8i8
+ \cp -p *.f $HMTMP/f_r8i8_linux
+ (\rm -f *.f || : )
+ hash -r
+ 
+ time genpgm *.vd nolist float2 fdir=`pwd` br << woof
+ y
 woof
 
-## Due to encountered issue in buliding "lpcrev2" in
-## "float2" mode, retrying with "opemp" mode seems to
-## be better. Hence, the special handling for "lpcrev2"
-## program:
+ ## Due to encountered issue in buliding "lpcrev2" in
+ ## "float2" mode, retrying with "opemp" mode seems to
+ ## be better. Hence, the special handling for "lpcrev2"
+ ## program:
+ ## Only needed if the program needs to be recompiled, and thus
+ ##  would exist in this directory.
+ if [ -e lpcrev2.f ]; then
+  (mkdir $HMTMP/special || : )
+  mv lpcrev2.f $HMTMP/special
+  cd $HMTMP/special
+  time genabs lpcrev2.f openmp nolist dir=$RTEXTBLS/lopgm_r8i8
+  \cp -p *.f $HMTMP/f_r8i8_linux
+  (\rm -f *.f || : )
+  
+  cd $HMTMP/code_lspgm
+  rmdir $HMTMP/special
+ fi
+ 
+ time genabs *.f float2 nolist dir=$RTEXTBLS/lopgm_r8i8
+ \cp -p *.f $HMTMP/f_r8i8_linux
+ (\rm -f *.f || : )
+fi
 
-(mkdir $HMTMP/special || : )
-mv lpcrev2.f $HMTMP/special
-cd $HMTMP/special
-time genabs lpcrev2.f openmp nolist dir=$RTEXTBLS/lopgm_r8i8
-\cp -p *.f $CCRNSRC/source/lspgm/f_r8i8_linux
-(\rm -f *.f || : )
+if [ -e link_list ]; then 
+# link to unchanged executables to ref repo
 
-cd $HMTMP/code_lspgm
-rmdir $HMTMP/special
-
-##
-
-time genabs *.f float2 nolist dir=$RTEXTBLS/lopgm_r8i8
-\cp -p *.f $CCRNSRC/source/lspgm/f_r8i8_linux
-(\rm -f *.f || : )
+ for fl in $(cat link_list); do 
+  if [[ $fl == *.f ]]; then ln -s $CANDIAG_REF_PATH/executables/lopgm_r8i8/$(basename $fl .f) /$RTEXTBLS/lopgm_r8i8/$(basename $fl .f)
+  elif [[ $fl == *.vd ]]; then ln -s $CANDIAG_REF_PATH/executables/lopgm_r8i8/$(basename $fl .vd) /$RTEXTBLS/lopgm_r8i8/$(basename $fl .vd)
+  fi
+ done
+ rm link_list
+fi
 
 ## Plotting programs:
-
 if [ "$plot_pgms" = 'yes' ] ; then
  echo " " ; echo "==== Processing lspgm/plots " ; echo " "
  cd $HMTMP/code_lspgm/plots
@@ -321,11 +458,11 @@ woof
 # F77_float1=`echo $F77_float1 | sed -e 's/ -bnoquiet / /'` # On AIX
 time genabs *.f float1 nolist dir=$RTEXTBLS/lopgm_r8i8
 chmod a+r *.f
-\cp -p *.f $CCRNSRC/source/lspgm/f_r8i8_linux
+\cp -p *.f $HMTMP/f_r8i8_linux
 (\rm -f *.f || : )
 fi
-# chmod -R u+w $CCRNSRC/source/lspgm/f_r8i8_linux
-# chmod -R go+r $CCRNSRC/source/lspgm/f_r8i8_linux
+# chmod -R u+w $HMTMP/f_r8i8_linux
+# chmod -R go+r $HMTMP/f_r8i8_linux
 
 ## $RTEXTBLS/svpgm_float1
 
@@ -335,22 +472,77 @@ if [ "$model_float1_mode" = 'yes' ] ; then
  (mkdir -m 1755 $HMTMP/code_lspgm/svpgm_float1 || : )
  cd $HMTMP/code_lspgm/svpgm_float1
  List='ggstat joinpio joinup murge pakgcm8 pakgcm9 pakrs pakrs2 paktnd separmc unpakrs'
- for prog in $List
-  do
+
+ if [ "$comp_full" == "yes" ]; then 
+  # copy compile all progress regardless
+  for prog in $List; do
    /usr/bin/find -L $CCRNSRC/source/lspgm/diag -name "${prog}.vd" -exec \cp {} . \;
   done
- chmod u+w *.vd
- chmod a+r *.vd
+ else
+  # compare to ref dir
+  TMP_CANDIAG_SHA_FILE_LOPGM=/tmp/ref_dir_svpgm_fl1_sha1s_$$
+  touch $TMP_CANDIAG_SHA_FILE_LOPGM
+  for prog in $List; do
+   /usr/bin/find -L $CANDIAG_REF_PATH/source/lspgm/diag -name "${prog}.vd" -type f -print0 | xargs -0 sha1sum |
+   sed "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" >> $TMP_CANDIAG_SHA_FILE_LOPGM 
+  done
+
+  sha1sum -c $TMP_CANDIAG_SHA_FILE_LOPGM | awk '{
+   if ($2=="OK") print substr($1,1,length($1)-1) > "link_list"; 
+   else if ($2=="FAILED") print substr($1,1,length($1)-1) > "compile_list"
+  }' -
+  rm $TMP_CANDIAG_SHA_FILE_LOPGM 
+  
+  if [ ! -e compile_list ]; then 
+   echo "no compilation required for svpgm_float1 files.. linking" 
+   mkdir $RTEXTBLS/svpgm_float1
+
+   # link unchanged executables
+   for fl in $(cat link_list); do
+    ln -s $CANDIAG_REF_PATH/executables/svpgm_float1/$(basename $fl .vd) /$RTEXTBLS/svpgm_float1/$(basename $fl .vd)     
+   done 
+   rm link_list
+  else
+   echo "some svpgm_float1 source files have been modified..compiling necessary files and linking the rest"
+
+   # copy over for compilation
+   for fl in $(cat compile_list); do 
+    cp $fl .
+   done
+   rm compile_list
+
+   # link unchanged executables
+   if [ -e link_list ]; then
+    mkdir $RTEXTBLS/svpgm_float1
+    for fl in $(cat link_list); do
+     ln -s $CANDIAG_REF_PATH/executables/svpgm_float1/$(basename $fl .vd) /$RTEXTBLS/svpgm_float1/$(basename $fl .vd)     
+    done 
+    rm link_list
+   fi
+  fi
+ fi
+
+ # compile necessary files if any present 
+ vdcount=$(ls -l *.vd 2>/dev/null | wc -l)
+ if [ $vdcount != 0 ]; then
+  chmod u+w *.vd
+  chmod a+r *.vd
  
- time genpgm *.vd nolist float1 openmp fdir=`pwd` br \
+  time genpgm *.vd nolist float1 openmp fdir=`pwd` br \
                        bln=640 blt=481 lat=481 lmt=128 lon=640 lrt=128 ilev=100 plv=100 << woof
 y
 woof
-# If desired to disable "ld" output, enable the next line.
-# F77_float1_openmp=`echo $F77_float1_openmp | sed -e 's/ -bnoquiet / /'` # On AIX
+ fi
 
-time genabs *.f nolist float1 openmp dir=$RTEXTBLS/svpgm_float1
-(\rm -f *.f || : )
+ # If desired to disable "ld" output, enable the next line.
+ # F77_float1_openmp=`echo $F77_float1_openmp | sed -e 's/ -bnoquiet / /'` # On AIX
+
+ fcount=$(ls -l *.f 2>/dev/null | wc -l)
+ if [ $fcount != 0 ]; then
+  time genabs *.f nolist float1 openmp dir=$RTEXTBLS/svpgm_float1
+  (\rm -f *.f || : )
+ fi
+
  if [ -d "$RTEXTBLS/svpgm/." ] ; then
   cd $RTEXTBLS/svpgm/.
   for prog in $List
@@ -361,16 +553,20 @@ time genabs *.f nolist float1 openmp dir=$RTEXTBLS/svpgm_float1
 fi
 # cd 
 ( \rm -rf $HMTMP/code_lspgm || : )
-[ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split ] && cp -p /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "Copied from /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split " || :
+[ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split ] && ln -s /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "linked to /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split " || :
+# [ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split ] && cp -p /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "Copied from /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split " || :
 # [ ! -s "$RTEXTBLS/svpgm/dirplist" ] && echo "Missing $RTEXTBLS/svpgm/dirplist binary!" && [ -s /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/dirplist ] && cp -p /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/dirplist $RTEXTBLS/svpgm/dirplist && echo "Copied from /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/dirplist " || :
+
 # A workaround the problem in creating plotting programs on Brooks
 # is to copy PPP generated versions from standard executables location.
 # 
+# UPDATE: December 19, 2017. Changed the cp to a softlink to save space on disk.
 PLOTexecs_list='bar barg blt budplot budplt6 crvplot ggplot hdplot hovplot msdplot shadtst spplot txtplot xmplot xplot zlnplot zxplot'
 for prgexec in $PLOTexecs_list
  do
   if [ ! -s "$RTEXTBLS/lopgm_r8i8/$prgexec" -a -s "/space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/lopgm_r8i8/$prgexec" ] ; then
-   cp -p /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
+   #cp -p /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
+   ln -s /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
   fi
  done
 [ -d "$OUTPUTQ/." ] && (cd $OUTPUTQ ; \rm -f libLOSUB* || : ) || :

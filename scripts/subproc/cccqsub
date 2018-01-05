@@ -30,9 +30,9 @@
 # set -x
 echo "QSUB: $*"
 dirctv="$*"
-if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then
- . $CCRNSRC/generic/env_setup_file || :
- Qstrng=". $CCRNSRC/generic/env_setup_file "
+if [ -s "$CUSTOM_ENV_FILE" ] ; then
+ . $CUSTOM_ENV_FILE || :
+ Qstrng=". $CUSTOM_ENV_FILE "
 else
  # if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
    if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
@@ -83,6 +83,9 @@ if [ "$nonqs" != 'yes' ] ; then
      exit -1
   else
    qNamex="$qName" 
+   if [ "$bexfer" = 'on' -a "$qName" != 'bexfer' ] ; then
+    qName='bexfer'
+   fi  
    if [ "$qNamex" = 'ppp1' -o "$qNamex" = 'ppp2' ] ; then
      qNamex="eccc-${qNamex}"
    fi
@@ -1332,7 +1335,7 @@ fi
       #echo "#PBS -l select=1:ncpus=1:mem=3000M" >> $TMPJOBCMDFILE
      fi
        echo 'export CCCMA_LL_RMFILES="'"$RMFILES"'"' >> $TMPJOBCMDFILE
-     echo "if [ -s $CCRNSRC/generic/env_setup_file ] ; then . $CCRNSRC/generic/env_setup_file || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
+     echo "if [ -s $CUSTOM_ENV_FILE ] ; then . $CUSTOM_ENV_FILE || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
      if [ -s "$JOBSCRIPT" ] ; then
       if [ "$JOBTYPE" = 'parallel' ] ; then
         echo "$JOBSCRIPT" >> $TMPJOBCMDFILE
@@ -1954,7 +1957,10 @@ fi
        # JOBCLASS='workq'
        JOBCLASS='development'
      fi
-     if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$bexfer" = 'on' ] ; then
+     # Toggle these 2 lines to switch the default for serial jobs from "development" (1st line active) 
+     # to  "xfer_dev" (2nd line active)
+     # if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$bexfer" = 'on' ] ; then
+     if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$bexfer" != 'off' ] ; then
      #JOBTIME=2700
       JOBTIME=${JOBTIME:-1800}
       if [ "$JOBTIME" -lt 1800 ] ; then JOBTIME=1800 ; fi
@@ -2021,7 +2027,7 @@ fi
       fi
      fi
        echo 'export CCCMA_LL_RMFILES="'"$RMFILES"'"' >> $TMPJOBCMDFILE
-     echo "if [ -s $CCRNSRC/generic/env_setup_file ] ; then . $CCRNSRC/generic/env_setup_file || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
+     echo "if [ -s $CUSTOM_ENV_FILE ] ; then . $CUSTOM_ENV_FILE || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
      if [ -s "$JOBSCRIPT" ] ; then
       if [ "$JOBTYPE" = 'parallel' ] ; then
         echo "$JOBSCRIPT" >> $TMPJOBCMDFILE
@@ -2058,10 +2064,13 @@ fi
      if [ "$qName" = 'hare' -o "$qName" = 'brooks' -o "$qName" = 'xfer' -o "$qName" = 'bexfer' ] ; then
       # CCC_PBS_JOBSUB=${CCC_PBS_JOBSUB:-'qsub'}
       # if [ "$qName" = 'hare' ] ; then
-      if [ "$qName" = 'hare' -o \( \( "$qName" = 'xfer' -o "$qName" = 'bexfer' \) -a \( "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'xc1' \) \)  ] ; then
+      if [ "$qName" = 'hare' -o \( \( "$qName" = 'xfer' -o "$qName" = 'bexfer' \) -a \( "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'cs1' \) \)  ] ; then
        CCC_PBS_JOBSUB='jobsub -c hare'
+      elif [ "$qName" = 'brooks' -o \( \( "$qName" = 'xfer' -o "$qName" = 'bexfer' \) -a \( "$HOSTIDf" = 'pp2' -o "$HOSTIDf" = 'xc2' -o "$HOSTIDf" = 'cs2' \) \)  ] ; then
+       CCC_PBS_JOBSUB='jobsub -c brooks'
       else
        CCC_PBS_JOBSUB='jobsub -c brooks'
+       echo '------------' ; echo "QSUB - Due to parsing limitation, go with the default of CCC_PBS_JOBSUB=$CCC_PBS_JOBSUB" ; echo '------------'
       fi
       [ -s "./.jbstqsub_jid_${stampid}" ] && (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : ) && sleep 1 || :
       touch ./.jbstqsub_jid_${stampid} ; sleep 1
@@ -3080,7 +3089,7 @@ fi
      fi
        echo 'export CCCMA_LL_RMFILES="'"$RMFILES"'"' >> $TMPJOBCMDFILE
       
-     echo "if [ -s $CCRNSRC/generic/env_setup_file ] ; then . $CCRNSRC/generic/env_setup_file || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
+     echo "if [ -s $CUSTOM_ENV_FILE ] ; then . $CUSTOM_ENV_FILE || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
      if [ -s "$JOBSCRIPT" ] ; then
       if [ "$JOBTYPE" = 'parallel' ] ; then
         echo "$JOBSCRIPT" >> $TMPJOBCMDFILE
@@ -3117,9 +3126,12 @@ fi
      # if [ "$qName" = 'ppp1' -o "$qName" = 'ppp2' ] ; then
      if [ "$qName" = 'ppp1' -o "$qName" = 'ppp2' -o "$qName" = 'xfer' -o "$qName" = 'fexfer' ] ; then
       # CCC_PBS_JOBSUB=${CCC_PBS_JOBSUB:-'qsub'}
-      if [ "$qName" = 'ppp1' -o \( \( "$qName" = 'xfer' -o "$qName" = 'fexfer' \) -a \( "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'xc1' \) \)  ] ; then
+      if [ "$qName" = 'ppp1' -o \( \( "$qName" = 'xfer' -o "$qName" = 'fexfer' \) -a \( "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'cs1' \) \)  ] ; then
        CCC_PBS_JOBSUB='jobsub -c eccc-ppp1'
+      elif [ "$qName" = 'ppp2' -o \( \( "$qName" = 'xfer' -o "$qName" = 'fexfer' \) -a \( "$HOSTIDf" = 'pp2' -o "$HOSTIDf" = 'xc2' -o "$HOSTIDf" = 'cs2' \) \)  ] ; then
+       CCC_PBS_JOBSUB='jobsub -c eccc-ppp2'
       else
+       echo '------------' ; echo "QSUB - Due to parsing limitation, go with the default of CCC_PBS_JOBSUB=$CCC_PBS_JOBSUB" ; echo '------------'
        CCC_PBS_JOBSUB='jobsub -c eccc-ppp2'
       fi
       [ -s "./.jbstqsub_jid_${stampid}" ] && (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : ) && sleep 1 || :

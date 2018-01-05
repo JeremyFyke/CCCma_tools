@@ -1,0 +1,23 @@
+# "raw_env_setup_file" 
+
+CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code ; export CANDIAG_REF_PATH
+
+HOSTID=`hostname | cut -d'.' -f1 `
+export HOSTID
+if [ -n "${HOSTID}" ] ; then
+  case ${HOSTID} in
+         mom*) if [ -s "/fs/xc1lustre1/eccc/crd/." ] ; then
+                . $CCRNSRC/generic/hare_linux_setup_profile
+               elif [ -s "/fs/xc2lustre1/eccc/crd/." ] ; then
+                . $CCRNSRC/generic/brooks_linux_setup_profile
+               fi                                                                                          ;;
+         xc1*) . $CCRNSRC/generic/hare_linux_setup_profile  ;;
+         xc2*) . $CCRNSRC/generic/brooks_linux_setup_profile ;;
+        cs1*|ppp1*|eccc*-ppp1*) . $CCRNSRC/generic/ppp1_linux_setup_profile ;;
+        cs2*|ppp2*|eccc*-ppp2*) . $CCRNSRC/generic/ppp2_linux_setup_profile ;;
+            *) echo "env_setup_file: Sorry, no standard setup support yet for hostname --> $HOSTID  <-- !" ;;
+  esac
+else
+  echo "env_setup_file: Sorry, not able to continue !"
+  exit 2
+fi

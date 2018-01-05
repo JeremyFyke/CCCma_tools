@@ -112,7 +112,7 @@ else
  echo "Sorry, $target is invalid!" 
 fi 
 
-if [ "$OS" != 'Linux' -o \( "$OS" = 'Linux' -a \( \( "$HOSTIDf" = 'cnf' -o "$HOSTIDf" = 'jou' \) -o \( "$HOSTIDf" = 'xc1' -a "$target" != 'hare' \) -o \( "$HOSTIDf" = 'xc2' -a "$target" != 'brooks' \) -o \( "$HOSTIDf" = 'cs1' -a "$target" != 'eccc-ppp1' \) -o \( "$HOSTIDf" = 'cs2' -a "$target" != 'eccc-ppp2' \) -o \( "$HOSTIDf" = 'ib8' -a "$target" != 'mez' \) -o \( "$HOSTIDf" = 'dat' -a "$target" != 'dataq' \) -o \( "$HOSTIDf" = 'ib3' -a "$target" != 'pollux' \) -o \( "$HOSTIDf" = 'ib4' -a "$target" != 'castor' \) \) \)  ] ; then
+if [ "$OS" != 'Linux' -o \( "$OS" = 'Linux' -a \( \( "$HOSTIDf" = 'cnf' -o "$HOSTIDf" = 'jou' -o "$HOSTIDf" = 'usr' -o "$HOSTIDf" = 'sci' \) -o \( "$HOSTIDf" = 'xc1' -a "$target" != 'hare' \) -o \( "$HOSTIDf" = 'xc2' -a "$target" != 'brooks' \) -o \( "$HOSTIDf" = 'cs1' -a "$target" != 'eccc-ppp1' \) -o \( "$HOSTIDf" = 'cs2' -a "$target" != 'eccc-ppp2' \) -o \( "$HOSTIDf" = 'ib8' -a "$target" != 'mez' \) -o \( "$HOSTIDf" = 'dat' -a "$target" != 'dataq' \) -o \( "$HOSTIDf" = 'ib3' -a "$target" != 'pollux' \) -o \( "$HOSTIDf" = 'ib4' -a "$target" != 'castor' \) \) \)  ] ; then
  if [ "$SITE_ID" = 'DrvlSC' ] ; then
   # exec echo "echo felxq $*" | ssh $target "bash -l"
   exec ssh $target "felxq $*"

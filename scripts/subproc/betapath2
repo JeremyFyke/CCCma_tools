@@ -1,4 +1,4 @@
-if [ -s "$CCRNSRC/generic/env_setup_file" ] ; then
+if [ -s "$CUSTOM_ENV_FILE" ] ; then
  :
 else
  OSbin=${OSbin-`ostarget bin`}
