@@ -15,27 +15,24 @@ RUNID_ROOT="$RUNPATH_ROOT/users/`whoami`/${runid_env}" ; export RUNID_ROOT
 PROD_HMPATH="$HOME/PRODUCTION/${runid_env}" ; export PROD_HMPATH
 RUNPATH_USER="$RUNID_ROOT/data" ; export RUNPATH_USER
 RUNPATH="$RUNID_ROOT/data" ; export RUNPATH
-CODE_ROOT="$RUNID_ROOT/code" ; export CODE_ROOT
-#CODE_ROOT="$RUNID_ROOT" ; export CODE_ROOT
 CCRNTMP="$RUNPATH_ROOT/../ccrn_tmp" ; export CCRNTMP
 BERUNPATH="/space/hall1/work/eccc/crd/ccrn/users/$USER" ; export BERUNPATH
 DATAPATH_DB="/space/hall1/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp1.db" ; export DATAPATH_DB
 SITE_ID='DrvlSC' ; export SITE_ID
-CCRNSRC="$CODE_ROOT" ; export CCRNSRC
-BE_CCRNSRC="$CODE_ROOT" ; export BE_CCRNSRC
-FE_CCRNSRC=`echo $BE_CCRNSRC | sed -e 's/\/work\//\/sitestore\//'` ; export FE_CCRNSRC
-ROUTPUTQ="$CODE_ROOT/.queue" ; export ROUTPUTQ
+BE_CCRNSRC="$CCRNSRC" ; export BE_CCRNSRC
+FE_CCRNSRC="$CCRNSRC" ; export FE_CCRNSRC
+ROUTPUTQ="$CCRNSRC/.queue" ; export ROUTPUTQ
 OUTPUTQ="$HOME/.queue" ; export OUTPUTQ
-PRNTQ="$CODE_ROOT/prnt" ; export PRNTQ
-RTEXTBLS="$CODE_ROOT/executables" ; export RTEXTBLS
-SCRIPTS="$CODE_ROOT/scripts" ; export SCRIPTS
+PRNTQ="$CCRNSRC/prnt" ; export PRNTQ
+RTEXTBLS="$CCRNSRC/executables" ; export RTEXTBLS
+SCRIPTS="$CCRNSRC/scripts" ; export SCRIPTS
 CCRNOPT="/home/scrd102" ; export CCRNOPT
 CCRNOPTBIN="$CCRNOPT/package/bin" ; export CCRNOPTBIN
-RUNID_BIN="$CODE_ROOT/bin" ; export RUNID_BIN
-RUNID_LIB="$CODE_ROOT/lib" ; export RUNID_LIB
+RUNID_BIN="$CCRNSRC/bin" ; export RUNID_BIN
+RUNID_LIB="$CCRNSRC/lib" ; export RUNID_LIB
 DEFDIAG='diag4' ; export DEFDIAG
-USRXBIN="$CODE_ROOT/bin_ppp_linux64:$RUNID_BIN" ; export USRXBIN
-EXTRA_LIB="$CODE_ROOT/bin_ppp_linux64" ; export EXTRA_LIB
+USRXBIN="$CCRNSRC/bin_ppp_linux64:$RUNID_BIN" ; export USRXBIN
+EXTRA_LIB="$CCRNSRC/bin_ppp_linux64" ; export EXTRA_LIB
 USER=`/usr/bin/whoami` ; export USER
 GRP=`id | sed -e 's/^.* gid=[0-9]*(//' | sed -e 's/) .*$//g'`
 # NAME=`/usr/bin/whoami` ; export NAME
@@ -102,7 +99,7 @@ fi
 FORT_BUFFERED=TRUE ; export FORT_BUFFERED
 FORT_BUFFERCOUNT=100 ; export FORT_BUFFERCOUNT
 FORT_BLOCKSIZE=1048576 ; export FORT_BLOCKSIZE
-PATH=`$SCRIPTS/subproc/clnstrng "$CODE_ROOT/bin_ppp_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS:$RTEXTBLS/svpgm:$CCRNOPTBIN:$RTEXTBLS/lopgm_r8i8:$CCRNSRC/source${OSbin}/$DEFDIAG:.:$PATH" ':'` ; export PATH
+PATH=`$SCRIPTS/subproc/clnstrng "$CCRNSRC/bin_ppp_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS:$RTEXTBLS/svpgm:$CCRNOPTBIN:$RTEXTBLS/lopgm_r8i8:$CCRNSRC/source${OSbin}/$DEFDIAG:.:$PATH" ':'` ; export PATH
 
 
 
