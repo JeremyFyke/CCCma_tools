@@ -1,0 +1,2406 @@
+#deck merged_diag_deck
+jobname=merged_diag_deck ; time=$stime ; memory=$memory1
+. comjcl.cdk
+
+cat > Execute_Script <<'end_of_script'
+startdate=`date +%s`
+pwd=`pwd`
+
+#========= delmodinfo.dk start ===================================
+rm -rf $pwd/tmp.delmodinfo.dk ; mkdir -p $pwd/tmp.delmodinfo.dk ; cd $pwd/tmp.delmodinfo.dk ; cp $pwd/Input_Cards .
+
+#  For 'Dorval' site, set default mode to "dpalist='on'".
+#   
+#  
+#
+#              delmodinfo              gjb,ec,sk - Jun 28/11 - fm
+#   ---------------------------------- create modinfo records and compute delhat
+#                                      and beta.
+if [ \( "$SITE_ID" = 'Dorval'  -o "$SITE_ID" = 'DrvlSC' \) ] ; then dpalist=${dpalist:='on'} ; export dpalist ; fi
+#   ---------------------------------- remove temporary "gp","gs","sp" files and
+#                                      splitted variables to ensure a clean start.
+.   deletgps.cdk
+.   deletsp.cdk
+.   delsplt.cdk
+
+#   ---------------------------------- access model file and 
+#                                      select DATA DESCRIPTION records
+
+    if [ "$datatype" = "specsig" ] ; then
+      access  npaksp ${model1}ss nocp
+      xfind   npaksp modinfo
+      release npaksp
+    elif [ "$datatype" = "gridsig" ] ; then
+      access  npakgg ${model1}gs nocp
+      xfind   npakgg modinfo
+      release npakgg
+    elif [ "$datatype" = "gridpr" ] ; then
+      access  npakgg ${model1}gp nocp
+      xfind   npakgg modinfo
+      release npakgg
+    else
+      echo " *** Error in delmodinfo.dk: invalid value for datatype. ***"
+      echo " *** Use specsig, gridsig or gridpr.                     ***"
+    fi
+
+#   ---------------------------------- verify consistency of active parameters 
+#                                      vs. those specified in the "PARC" record
+
+.   parcmp.cdk
+
+#   ---------------------------------- compute beta and PS
+
+    if [ "$datatype" = "specsig" -o "$datatype" = "gridsig" ] ; then
+#                                      sigma levels case
+      if [ "$datatype" = "specsig" ] ; then
+.       spfiles.cdk
+ccc     select npaksp ssphis sslnsp
+        cofagg ssphis gsphis
+        cofagg sslnsp gslnsp
+      else
+.       ggfiles.cdk
+ccc     select npakgg gsphis gslnsp
+      fi
+
+      expone gslnsp sfprx
+
+      if [ "$rcm" = "on" ] ; then
+#                                      convert pressure to mb
+        xlin sfprx  sfprx1
+        mv   sfprx1 sfprx
+      fi
+
+      newnam sfprx PS
+      rm sfprx
+
+#                                      calculate del and beta
+
+      delhat PS del
+      beta   PS beta
+
+    elif [ "$datatype" = "specpr" -o "$datatype" = "gridpr" ] ; then
+#                                      pressure levels case
+      access gsphis $mtnfile
+      if [ "$datatype" = "specpr" ] ; then
+.       spfiles.cdk
+ccc     select npaksp spphi
+        cofagg spphi gpphi
+      else
+.       ggfiles.cdk
+ccc     select npakgg gpphi
+      fi
+      delhato gsphis gpphi del
+      betao   gsphis gpphi beta PS
+    else
+      echo "*** Error in delmodinfo.dk: unknown or undefined datatype=$datatype"
+      exit -1
+    fi
+
+#   ---------------------------------- time averages of other variables.
+
+    timavg gsphis tphis
+    timavg del    tdel
+    timavg beta   tbet
+
+    if [ "$rcm" != "on" ] ; then
+      zonavg tphis  zphis
+      zonavg tdel   zdel
+      zonavg tbet   zbet
+    fi
+
+#   ---------------------------------- xsave modinfo, phis, beta/del
+
+    xsave new_gp modinfo tphis tdel tbet newgp
+    if [ "$rcm" != "on" ] ; then
+      xsave new_xp modinfo zphis zdel zbet newxp
+    fi
+
+#   ---------------------------------- append PS statitsics
+
+    statsav PS newgp newxp $stat2nd
+
+#   ---------------------------------- save initial gp and xp files.
+
+    save  newgp ${flabel}gp
+    if [ "$rcm" != "on" ] ; then
+      save  newxp ${flabel}xp
+    fi
+
+#   ---------------------------------- save PS, beta, gslnsp for future computations
+
+
+    save PS ${flabel}_ps
+    if [ "$rcm" != "on" ] ; then
+      if [ "$d" = "B" ] ; then
+        save beta ${flabel}_gpbeta
+        save tbet ${flabel}_gptbeta
+      elif [ "$d" = "D" ] ; then
+        save del  ${flabel}_gpbeta
+        save tdel ${flabel}_gptbeta
+      fi
+    fi
+    if [ "$datatype" = "specsig" -o "$datatype" = "gridsig" ] ; then
+      save gslnsp ${flabel}_gslnsp
+    fi
+
+
+cp Input_Cards $pwd/. ; cd $pwd; rm -rf $pwd/tmp.delmodinfo.dk
+#========= delmodinfo.dk end =====================================
+
+#========= gpintstat2.dk start ===================================
+rm -rf $pwd/tmp.gpintstat2.dk ; mkdir -p $pwd/tmp.gpintstat2.dk ; cd $pwd/tmp.gpintstat2.dk ; cp $pwd/Input_Cards .
+
+#   Phase out disabling the trap in optional processing of
+#   "gs" dataset(s) via "ggfiles.cdk" call.
+#                               
+#
+#                gpintstat2            ec,fm,gjb,dl,sk - Nov 21/13 - fm
+#   ---------------------------------- compute and save Q,T,Z,U,V,W,[VR,DIV]
+#                                      on pressure grids
+
+#   ---------------------------------- spectral sigma case.
+
+      if [ "$datatype" = "specsig" ] ; then
+.        spfiles.cdk
+         access GsCheck ${model1}gs nocp na
+         if [ -s "./GsCheck" ] ; then
+          release GsCheck
+.         ggfiles.cdk
+         else
+          release GsCheck
+         fi
+         npakgg="off"
+         if [ -s npakgg ] ; then
+           npakgg="on"
+         fi
+                                       # get q, t, and z on pressure grid.
+
+ccc      select npaksp ssphis sslnsp
+         cofagg ssphis gsphis
+         cofagg sslnsp gslnsp
+         if [ "$npakgg" = "on" -a \( "$moist" = " SL3D" -o "$moist" = " SLQB" \) ] ; then
+ccc         select npakgg gses
+         else
+ccc         select npaksp sses
+            cofagg sses   gses
+         fi
+                                       # select RH from gs files
+         gsrh="off"
+         if [ "$npakgg" = "on" ] ; then
+ccc         select npakgg gsrh
+            gsrh="on"
+         else
+                                       # skip input card
+            cat Input_Cards | sed -n -e '3,$p' > Input_Cards1
+            mv  Input_Cards1 Input_Cards
+         fi
+
+                                       # calculate gstemp.
+
+         if [ "$gcmtsav" = on ] ; then
+ccc         select npaksp sstemp
+         else
+ccc         select npaksp ssphi
+            ctemps ssphis ssphi sstemp
+         fi
+         cofagg sstemp gstemp
+                                       # calculates gsshum, gsrhum.
+
+         gshumh gses gstemp gslnsp gsshum gsrhum
+
+         if [ "$gcmtsav" = on ] ; then
+                                       # calculate gsphi.
+            xlin gsshum gsrgasm
+            taphi gstemp gsphis gslnsp gsrgasm gsphi
+
+                                       # calculate phi and t on pressure grid.
+
+            gsaplt gstemp gsphi gsrgasm gslnsp gpt gpphi
+         else
+                                       # calculate gsphi.
+            cofagg ssphi gsphi
+                                       # calculate phi and t on pressure grid.
+
+            gsapzl gsphi gsphis gslnsp gpphi gpt
+
+         fi
+                                       # calculate msl pressure
+
+         gsmslph gstemp gslnsp gsphis pmsl
+
+                                       # calculate q on pressure grid.
+
+         gsapl gsshum gslnsp gpq
+
+                                       # calculate RH on pressure grid.
+
+         if [ "$gsrh" = "on" ] ; then
+            gsapl gsrh gslnsp gprh
+         else
+                                       # skip input card
+            cat Input_Cards | sed -n -e '10,$p' > Input_Cards1
+            mv  Input_Cards1 Input_Cards
+         fi
+                                       # calculate u and v on pressure grid.
+
+ccc      select npaksp ssvort ssdiv
+         cwinds ssvort ssdiv ssbigu ssbigv
+         cofagg ssbigu gsu
+         cofagg ssbigv gsv
+         gsapl gsu gslnsp gpu
+         gsapl gsv gslnsp gpv
+
+                                       # calculate w on pressure grid.
+
+         if [ "$wxstats" = "on" ] ; then
+                                       # try to select w from gs file
+            set +e
+ccc         select npakgg gsomeg
+            set -e
+            if [ -s gsomeg ] ; then
+                                       # w is found, skip one input card
+              cat Input_Cards | sed -n -e '3,$p' > Input_Cards1
+              mv  Input_Cards1 Input_Cards
+            else
+              if [ "$gcm2plus" = on ] ; then
+                gsomgah sslnsp sstemp ssvort ssdiv gsomeg
+              fi
+              if [ "$gcm1" = on ] ; then
+                gsomega sslnsp ssvort ssdiv gsomeg
+              fi
+            fi
+            gsapl gsomeg gslnsp gpw
+         fi
+                                       # calculate vorticity and divergence
+         if [ "$vorstat" = "on" ] ; then
+            gwtqd  gpu gpv spvort spdiv
+            cofagg spvort gpvort
+            cofagg spdiv  gpdiv
+         fi
+      fi
+
+#   ---------------------------------- spectral pressure case.
+
+      if [ "$datatype" = "specpr" ] ; then
+.        spfiles.cdk
+                                       # calculate q,t,phi on pressure grid.
+
+ccc      select npaksp spphi sptemp spshum
+         cofagg spphi  gpphi
+         cofagg sptemp gpt
+         cofagg spshum gpq
+
+                                       # calculate u and v on pressure grid.
+
+ccc      select npaksp spvort spdiv
+         cwinds spvort spdiv spbigu spbigv
+         cofagg spbigu gpu
+         cofagg spbigv gpv
+                                       # calculate w on pressure grid.
+
+         if [ "$wxstats" = "on" ] ; then
+ccc       select npaksp spomeg
+          cofagg spomeg gpw
+         fi
+                                       # calculate vorticity and divergence
+         if [ "$vorstat" = "on" ] ; then
+            cofagg spvort gpvort
+            cofagg spdiv  gpdiv
+         fi
+      fi
+
+#   ---------------------------------- grid pressure case.
+      if [ "$datatype" = "gridpr" ] ; then
+.        ggfiles.cdk
+ccc      select npakgg gpt gpq gpphi gpu gpv
+         if [ "$wxstats" = "on" ] ; then
+ccc       select npakgg gpw
+         fi
+                                       # calculate vorticity and divergence
+         if [ "$vorstat" = "on" ] ; then
+            gwtqd  gpu gpv spvort spdiv
+            cofagg spvort gpvort
+            cofagg spdiv  gpdiv
+         fi
+      fi
+
+#   ---------------------------------- grid sigma case.
+      if [ "$datatype" = "gridsig" ] ; then
+.        ggfiles.cdk
+                                       # calculate q,t,phi on pressure grid.
+
+ccc      select npakgg gses gstemp gslnsp gsphis
+
+                                       # select RH from gs files
+ccc      select npakgg gsrh
+
+         if [ "$rcm" = "on" ] ; then
+            calpres gstemp gslnsp gsphis _ lnpm lnpt lnpht
+            gsapl gses gslnsp x lnpt
+            newnam x gpq
+            rm gses x lnpht
+                                       # should convert to using taphi
+
+            gcaptp gstemp gsphis gslnsp gpphi gpt lnpt lnpm
+
+                                       # calculate msl pressure
+
+            gsmslph gstemp gslnsp gsphis mslp lnpt
+            xlin mslp pmsl
+            rm mslp
+         else
+            gshumh gses gstemp gslnsp gsshum gsrhum
+            gsapl gsshum gslnsp gpq
+            gsapl gsrh   gslnsp gprh
+            rm gses gsrhum
+            if [ "$gcmtsav" = on ] ; then
+               xlin gsshum gsrgasm
+               taphi gstemp gsphis gslnsp gsrgasm gsphi
+               gsaplt gstemp gsphi gsrgasm gslnsp gpt gpphi
+               rm gsshum gsrgasm
+            else
+ccc            select npakgg gsphi
+               gsapzl gsphi gsphis gslnsp gpphi gpt
+            fi
+                                       # calculate msl pressure
+
+            gsmslph gstemp gslnsp gsphis pmsl
+            rm gsphi gstemp gsphis
+         fi
+                                       # calculate u and v on pressure grid.
+ccc      select npakgg gsu gsv
+         if [ "$rcm" = "on" ] ; then
+                                       # calculate grid parameters pi, pj.
+echo " &config
+             clat     = $clat
+             clon     = $clon
+             ni       = $ni
+             nj       = $nj
+             d60      = $d60
+             xaxis    = $xaxis
+ &end " > psgrid_in
+
+            psgrid psgrid_in psgrid_out
+
+                                       # put pi and pj into the environment.
+.           psgrid_out
+            rm psgrid_in psgrid_out
+
+                                       # calculate map scale factor.
+
+            echo "          $ni$nj$PI$PJ$d60" > .ic_calmap
+            calmap dummy mapscale fcoriolis input=.ic_calmap
+            rm dummy fcoriolis
+
+                                       # interpolate map factors on type F-type
+                                       # points to Q-type on horizontal grid.
+
+            barx mapscale   dummy mapscale_v
+            bary mapscale_v dummy mapscale_q
+            rm dummy mapscale_v
+                                       # interpolate model winds on type U-type
+                                       # points to Q-type on horizontal grid.
+            barx gsu dummy bu_q
+            bary gsv dummy bv_q
+            rm gsu gsv dummy
+                                       # do the vertical interpolation and
+                                       # and apply the mapscale factor.
+
+                                       # first, do for u.
+            gsapl bu_q gslnsp gpbu lnpm
+            gmlt gpbu mapscale_q x
+            newnam x pu
+            rm x bu_q
+
+                                       # do the same for v.
+            gsapl bv_q gslnsp gpbv lnpm
+            gmlt gpbv mapscale_q x
+            newnam x pv
+            rm x bv_q lnpm
+                                       # finally, rotate winds on P.S. grid
+                                       # to real winds.
+            pswinds pu pv gpu gpv
+            rm pu pv
+         else
+            gsapl gsu gslnsp gpu
+            gsapl gsv gslnsp gpv
+            rm gsu gsv
+         fi
+                                       # calculate w on pressure grid.
+ccc      select npakgg gsw
+         if [ "$rcm" = "on" ] ; then
+                                       # note that gsw from rcm is vertical
+                                       # velocity (not omega).
+           gsapl gsw gslnsp gpsw lnpt
+                                       # convert to omega.
+           rgopr gpt alpha
+           div gpsw alpha x
+           xlin x gpw
+           rm gsw x lnpt alpha gslnsp gpsw
+         else
+           gsapl gsw gslnsp gpw
+           rm gsw
+         fi
+                                       # calculate vorticity and divergence
+         if [ "$vorstat" = "on" ] ; then
+           if [ "$rcm" = "on" ] ; then
+             barx gpbv dummy bv_u
+             bary gpbu dummy bu_v
+
+             dely bu_v dummy dybu
+             delx bv_u dummy dxbv
+             sub dxbv dybu field
+             rm gpbu gpbv bu_v bv_u dxbv dybu
+
+             newnam field rot
+
+             square mapscale_q map2
+             gmlt rot map2 gpvort
+             rm field rot map2
+           else
+             gwtqd  gpu gpv spvort spdiv
+             cofagg spvort gpvort
+             cofagg spdiv  gpdiv
+           fi
+         fi
+      fi
+
+#   ---------------------------------- time-averaged statistics (skip if gpintstat=off)
+
+      if [ "$gpintstat" != "off" ] ; then
+
+#   ---------------------------------- get time-averaged beta for zonal averaging
+
+      lzon="    0"
+      if [ "$rcm" != "on" ] ; then
+        lzon="    1"
+#                                      try first to access it directly
+
+        access beta ${flabel}_gptbeta na
+        if [ ! -s beta ] ; then
+#                                      if not available, get it from gp file
+           access oldgp ${flabel}gp
+           echo "XFIND.        $d" | ccc xfind oldgp beta
+        fi
+      fi
+
+#                                      set vertical velocity switch
+      lw="    0"
+      if [ "$wxstats" = "on" ]; then
+        lw="    1"
+      fi
+
+#   ---------------------------------- compute gp statistics
+      luvw="    1"
+      lbeta="    1"
+      if [ "$stat2nd" != "off" ] ; then
+	lstat="    1"
+	ldt="    1"
+      else
+	lstat="    0"
+	ldt="    0"
+      fi
+      echo "          $luvw$lw$ldt$lzon$lbeta$lstat$delt" > .ic_gpxstat
+      if [ "$vorstat" = "on" ] ; then
+	gpxstat beta gpu gpv gpw gpq gpt gpphi gpvort new_gp new_xp input=.ic_gpxstat
+      else
+	gpxstat beta gpu gpv gpw gpq gpt gpphi new_gp new_xp input=.ic_gpxstat
+      fi
+
+#   ---------------------------------- Relative Humidity
+
+      if [ "$gsrh" = "on" ] ; then
+         ln -s gprh RH
+         statsav RH new_gp new_xp $stat2nd
+      fi
+
+#   ---------------------------------- compute PMSL statistics
+
+      ln -s pmsl PMSL
+      statsav PMSL new_gp new_xp $stat2nd
+
+#   ---------------------------------- save results.
+
+      if [ ! -s oldgp ] ; then
+        access oldgp ${flabel}gp
+      fi
+      xjoin  oldgp new_gp newgp
+      save   newgp ${flabel}gp
+      delete oldgp
+
+      if [ "$rcm" != "on" ] ; then
+        access oldxp ${flabel}xp
+        xjoin  oldxp new_xp newxp
+        save   newxp ${flabel}xp
+        delete oldxp
+      fi
+
+      fi # gpintstat
+
+#   ---------------------------------- save qp files.
+
+      save gpq   ${flabel}_gpq
+      save gpphi ${flabel}_gpz
+      save gpt   ${flabel}_gpt
+      save gpu   ${flabel}_gpu
+      save gpv   ${flabel}_gpv
+      if [ "$wxstats" = "on" ] ; then
+        save gpw   ${flabel}_gpw
+      fi
+      if [ "$vorstat" = "on" ] ; then
+         save gpvort ${flabel}_gpvr
+         if [ "$rcm" != "on" ] ; then
+            save gpdiv  ${flabel}_gpdiv
+         fi
+      fi
+      if [ "$gsrh" = "on" ] ; then
+         save gprh  ${flabel}_gprh
+      fi
+      save pmsl  ${flabel}_pmsl
+
+#   ---------------------------------- save gs files (only for specsig)
+
+      if [ "$datatype" = "specsig" -a "$gssave" = "on" ] ; then
+        save gsshum ${flabel}_gsq
+        save gsphi  ${flabel}_gsz
+        save gstemp ${flabel}_gst
+        save gsu    ${flabel}_gsu
+        save gsv    ${flabel}_gsv
+        if [ "$wxstats" = "on" ] ; then
+          save gsomeg ${flabel}_gsw
+        fi
+      fi
+
+#   ---------------------------------- save sp vort, div, q, t and z.
+      if [ "$spsave" = "on" -a \( "$datatype" = "specsig" -o "$datatype" = "specpr" \) ] ; then
+        if [ "$datatype" = "specsig" ] ; then
+          ggacof gpq   spshum
+          ggacof gpt   sptemp
+          ggacof gpphi spphi
+        fi
+        if [ "$vorstat" = "on" ] ; then
+        save spvort ${flabel}_spvr
+        save spdiv  ${flabel}_spdiv
+        fi
+        save spshum ${flabel}_spq
+        save sptemp ${flabel}_spt
+        save spphi  ${flabel}_spz
+      fi
+
+
+cp Input_Cards $pwd/. ; cd $pwd; rm -rf $pwd/tmp.gpintstat2.dk
+#========= gpintstat2.dk end =====================================
+
+#========= gsstats7.dk start ===================================
+rm -rf $pwd/tmp.gsstats7.dk ; mkdir -p $pwd/tmp.gsstats7.dk ; cd $pwd/tmp.gsstats7.dk ; cp $pwd/Input_Cards .
+
+# ml: based on gsstats6.dk - remove: CBGO and RES.
+# ml: based on gsstats5.dk - remove: GC.
+#                          - add: HSEA.
+# ml: based on gsstats4.dk.- add: WSNO,ZPND,GA,GFLX,HBL,ILMO,
+#                                 PET,ROFB,ROFS,UE,WTAB.
+# ml: based on gsstats2.dk.- {FSAN,FLAN} for non-LTE added
+#                            for CMAM.
+#                          - {FSAM,FLAM} for moon-layer added.  
+#                          - {FSA,FLA,FSTC,FLTC} now computed
+#                            diagnostically here instead of
+#                            being saved model variables.
+#                          - {FSR,FSRC,OLR,OLRC} are now saved
+#                            model variables instead of being
+#                            calculated diagnosticqlly here.
+#                          - new variables {FSAC,FLAC} also
+#                            now saved.
+#                          - cloud forcings now defined in
+#                            terms of primary fields
+#                            FSR,FSRC,OLR,OLRC instead of
+#                            FSAG,FSTC,FLAG,FLTC.
+#                          - FDLC not needed to be calculated
+#                            in this deck, since is now
+#                            a primary saved model variable. 
+#                          - SWMX removed (not post gcm15i).
+# sk: based on gsstats.dk - add a few new variables,
+#                           revise treatmeant of some variables
+#
+#                  gsstats7            ml - mar 03/15 ----------------- gsstats7
+#
+#   ---------------------------------- compute statistics on fields 
+#                                      in gs file post gcm15i
+#                                      (due to rad changes in model).
+#
+#  Output variables:
+#
+#   UFS : zonal wind stress
+#  OUFS : zonal wind stress without gravity wave drag effects
+#   VFS : meridional wind stress
+#  OVFS : meridional wind stress without gravity wave drag effects
+#  TAUA : wind stress amplitude
+# OTAUA : wind stress amplitude without gravity wave drag effects
+#    SU : zonal anemometer (10m) wind
+#    SV : meridional anemometer (10m) wind
+#   SWA : mean 10m wind amplitude - gcm15h+
+#   SWX : maximum 10m wind amplitude - gcm15h+
+#  SWXU : zonal component of maximum 10m wind - gcm15h+
+#  SWXV : meridional component of maximum 10m wind - gcm15h+
+#
+#   PCP : total precipitation rate
+#  PCPN : snowfall rate
+#  PCPC : convective precipitation rate
+#  PWAT : precipitable water
+#   QFS : moisture flux
+#   BWG : fresh water flux (at ice-atmosphere interface above sea-ice)
+#  OBWG : fresh water flux (at ice-ocean interface below sea-ice)
+#    SQ : screen specific humidity
+#   SRH : screen relative humidity
+#  SRHN : screen daily-minimum relative humidity
+#  SRHX : screen daily-maximum relative humidity
+#   FMI : melt/freeze under sea-ice (in coupled models only)
+#
+#
+#  These are on model levels:
+#
+#  SCLD : cloud fraction
+#   RHC : relative humidity
+#  TACN : optical depth
+#   CLW : cloud water content
+#   CIC : cloud ice content
+#  CLDT : total overlapped cloud amount
+#  CLDO : total overlapped cloud amount with optical depth cutoff (for gcm16+)
+#  CLWT : integrated cloud water path
+#  CICT : integrated cloud ice path
+#
+#
+#  PBLH : height of planetary boundary layer
+#   TCV : top of convection
+#    DR : surface drag coefficients
+#
+# CLASS:
+#
+# 1) Energy flux terms:
+#
+#  FSGV : Net shortwave flux into vegetation
+#  FLGV : Net longwave flux into vegetation
+#  HMFV : Energy used in melting/ freezing of ice/water on vegetation
+#  HFCV : Heat transfer to vegetation via precipitation interception
+#  HFSV : Sensible heat flux from vegetation
+#  HFLV : Latent heat flux from vegetation
+#  FSGN : Net shortwave flux across snow surface
+#  FLGN : Net longwave flux across snow surface
+#  HMFN : Energy used in melting/ freezing of ice/water in snow pack
+#  HFCN : Heat transfer through snow via percolation and conduction
+#  HFSN : Sensible heat flux from snow
+#  HFLN : Latent heat flux from snow
+#  FSGG : Net shortwave flux across soil surface
+#  FLGG : Net longwave flux across soil surface
+#  HFSG : Sensible heat flux from soil surface
+#  HFLG : Latent heat flux from soil surface
+#  HMFG : Energy used in melting/ freezing of ice/water in soil layers
+#  HFCG : Heat transfer through soil layers via percolation and conduction
+#  GFLX : Heat conduction between soil layers
+#
+# 2) Moisture flux terms:
+#
+#  PIVF : Frozen water input to vegetation
+#  PIVL : Liquid water input to vegetation
+#  QFVF : Sublimation rate of frozen water from vegetation
+#  QFVL : Evaporation rate of liquid water from vegetation
+#   QFN : Sublimation rate from snow surface
+#   PIN : Total water input (regardless of source) falling on snow
+#   PIG : Total water input (regardless of source) reaching soil surface
+#   QFG : Evaporation rate from soil surface
+#  ROFB : Vertical drainage at soil base
+#  ROFN : Water flow from bottom of snow pack
+#  ROFO : Overland runoff
+#  ROFS : Lateral subsurface flow in soil
+#  ROFV : Total water flow from bottom of vegetation canopy
+#  ROVG : Water flow from bottom of vegetation canopy onto bare soil
+#  QFVG : Water extraction from soil layers due to transpiration
+#
+# 3) Energy storage terms:
+#
+#    TV : Canopy temperature
+#    TN : Snow temperature
+#    GT : Ground temperature
+#  TBAS : Bedrock temperature
+#   FVG : Fraction of canopy over bare ground
+#    FN : Snow fraction
+#   FVN : Fraction of canopy over snow
+#  SKYN : Sky view factor for vegetation over snow
+#  SKYG : Sky view factor for vegetation over ground
+#    TG : Soil layer temperature
+#
+# 4) Moisture storage terms:
+#
+#   WVF : Frozen water on vegetation
+#   WVL : Liquid water on canopy
+#   SNO : Snow depth (water equivalent)
+#   WGF : Soil layer frozen water content
+#   WGL : Soil layer liquid water content
+#   WSNO: Liquid water content of the snow pack.
+#   ZPND: Ponding depth in metres.
+#
+# 5) Misc terms:
+#
+#    AN : Snow albedo
+#    ZN : Snow depth
+#  RHON : Snow density
+#  SMLT : Snow melting rate
+#    MV : Instantaneous vegetation canopy mass
+#    TT : Growth index for trees
+#   SIC : Sea-ice mass
+#  SICN : Sea-ice concentration
+#  WTRN : Gains/losses to snow pack because of freezing of surface water or because of disappearance of vegetation canopy
+#  WTRG : Gains/losses to surface soil water because of freezing of surface water or because of disappearance of vegetation canopy
+#  WTRV : Intercepted water transferred from vegetation canopy to soil or snow because of canopy disappearance
+#  GA   : Product of surface drag coefficient and wind speed
+#  PET  : Potential evapotranspiration  
+#  WTAB : Water table depth 
+#
+#  HBL  : Height of boundary layer top (defined if ISLFD=2)
+#  ILMO : Inverse of Monin-Obukhov length (defined if ISLFD=2) 
+#  UE   : Friction velocity (defined if ISLFD=2) 
+#
+#   GTA : mean surface temperature (accumulated)
+#   PSA : mean surface pressure (accumulated)
+#
+# RADIATION:
+#
+#  1) Energy fluxes:
+#
+#      a) Atmospheric energy fluxes
+#
+#   FSO : all/clear sky solar flux incident on top of atmosphere
+#   FSA : all-sky solar flux absorbed by atmosphere
+#  FSAC : clear-sky solar flux absorbed by atmosphere
+#   FLA : all-sky lw flux absorbed/emitted by atmosphere
+#  FLAC : clear-sky lw flux absorbed/emitted by atmosphere
+#  FSLO : solar/lw overlap (gcm15+)
+#  FSAM : all-sky solar flux absorbed in moon layer
+#  FLAM : all-sky lw flux absorbed in moon layer
+#  FSAN : all-sky solar flux absorbed due to non-LTE
+#  FLAN : all-sky lw flux absorbed due to non-LTE
+#
+#      b) Surface energy fluxes
+#
+#   FSS : flux received at the surface
+#   FSG : solar heat absorbed by ground
+#   FLG : net lw at the ground
+#   FDL : downward atmospheric lw at sfc
+#   FSV : visible flux received at the surface
+#   FSD : direct beam flux received at the surface
+#  FSDC : direct beam clear-sky flux received at the surface
+#   HFS : surface sensible heat flux
+#   HFL : surface latent heat flux
+#  OFSG : absorbed s/w flux into oceans (w/m2) (gcm15+)
+#  HSEA : conductive heat flux upward through snow/seaice
+#         (w/m2) (gcm18+)
+#
+#
+#   2) Net fluxes
+#
+# BALG : radiation budget at the ground
+# BALT : radiation budget at top of atmosphere
+# BALX : radiation budget at the highest full sigma model interface
+#  FSR : reflected solar flux at TOA
+# FSRC : clear-sky reflected solar flux at TOA
+#  OLR : outgoing l/w radiation
+# OLRC : clear-sky outgoing l/w radiation
+#  BEG : net surface energy flux (at ice-atmosphere interface above sea-ice)
+# OBEG : net surface energy flux (at ice-ocean interface below sea-ice)
+#
+#   3) Near-surface quantities
+#
+#   ST : screen level (2m) temperature
+#  STMX: mean screen level daily maximum temperature
+#  STMN: mean screen level daily minimum temperature
+#
+#   4) Misc
+#
+#      a) Albedoes - calculated from monthly mean fluxes, by default, unless
+#         albedo_monthly=off in which case they are computed from daily fluxes.
+#
+#  LPA : planetary albedo
+# SALB : surface albedo
+#
+#      b) Clear-sky fluxes, cloud forcings and albedoes
+#
+# FSTC : net clear-sky solar flux at toa.
+# FSGC : net clear-sky solar flux at ground.
+# FSSC : incoming clear-sky solar flux at ground.
+# CFST : solar cloud forcing at toa.
+# CFSB : solar cloud forcing at ground.
+# FLTC : net clear-sky lw flux at toa.
+# FLGC : net clear-sky lw flux at ground.
+# FDLC : incoming clear-sky lw flux at ground.
+# CFLT : lw cloud forcing at toa.
+# CFLB : lw cloud forcing at ground.
+#  CFT : total cloud forcing at toa.
+#  CFB : total cloud forcing at ground.
+# LPAC : clear-sky planetary albedo
+#
+#  Moisture conservation diagnostics (mass in units of kg/m2 and corrections in kg/m2-s):
+#
+#  PWM : precipitable water              averaged/accumulated over month.
+#  QHM : moisture hybrid correction      averaged/accumulated over month.
+#  QFM : moisture holefill correction    averaged/accumulated over month.
+#  QTM : moisture |physics tendency|     averaged/accumulated over month.
+
+#  ---------------------------------- access gs files
+ 
+.   ggfiles.cdk
+
+#  ---------------------------------- Select variables
+#                                     (the number of variables for one select call 
+#                                      must not exceed 86)
+
+    gsvars="UFS OUFS VFS OVFS BWG OBWG \
+     PCP PCPC PCPN PWAT QFS SQ SU SV \
+     CLD TACN CLW CIC RH CLDT CLWT CICT PBLH TCV DR \
+     FSGV FLGV HMFV HFCV HFSV HFLV FSGN FLGN HMFN HFCN HFSN HFLN FSGG FLGG HFSG HFLG HMFG HFCG \
+     PIVF PIVL QFVF QFVL ROFV QFN PIN ROFN ROVG PIG QFG ROFO ROF QFVG \
+     TV TN GT TBAS FVG FN FVN SKYG SKYN TG WVF WVL SNO WGF WGL"
+    GSVARS=`fmtselname $gsvars`
+    echo "C*SELECT  STEPS $t1 $t2 $t3 LEVS-9100 1000 NAME$GSVARS" | ccc select npakgg $gsvars
+#                                      rename CLD to SCLD (for backward compatibility)
+    mv CLD SCLD
+#                                      rename RH to RHC (for backward compatibility)
+    mv RH RHC
+
+#                                      select another set of variables (do not exceed 86 vars!)
+    gsvars="AN ZN RHON SMLT MV TT SIC SICN WTRN WTRG WTRV GTA PSA \
+     FSO FSR FSRC OLR OLRC FSS FSG FLG FDL FDLC FSV FSD HFS HFL FSGC FLGC \
+     BEG OBEG ST STMX STMN SRH SRHN SRHX FMI SWA SWX SWXU SWXV FSSC CLDO FSLO \
+     FSAM FLAM FSAN FLAN PWM QHM QFM QTM FSDC OFSG HSEA \
+     WSNO ZPND GA GFLX HBL ILMO PET ROFB ROFS UE WTAB"
+    GSVARS=`fmtselname $gsvars`
+    echo "C*SELECT  STEPS $t1 $t2 $t3 LEVS-9100 1000 NAME$GSVARS" | ccc select npakgg $gsvars
+    release npakgg
+
+#  ----------------------------------- Derivative variables computation
+#                                      (mainly based on eng_stat4.dk)
+
+#  ----------------------------------- earth-atmosphere fluxes
+
+    sub FSO  FSLO FSI
+    sub FSI  FSR  FSAG
+    sub FSI  FSRC FSTC
+    sub FSLO OLR  FLAG
+    sub FSLO OLRC FLTC
+
+    sub FSAG FSG  FSAX
+    sub FSAX FSAM FSA
+    sub FSTC FSGC FSAC
+    sub FLAG FLG  FLAX
+    sub FLAX FLAM FLA
+    sub FLTC FLGC FLAC
+    rm FSAX FLAX
+
+#  ----------------------------------- energy budgets
+
+    add FSAG FLAG BALT
+    add FSG  FLG  BALG
+    rm FSAG FLAG
+
+#   ---------------------------------- local planetary albedo.
+
+    if [ "$albedo_monthly" != "off" ] ; then
+      timavg FSR .tFSR
+      timavg FSO .tFSO
+      div   .tFSR .tFSO LPA
+    else
+      div    FSR  FSO  LPA
+    fi
+
+#   ---------------------------------- local clear-sky planetary albedo.
+
+    if [ "$albedo_monthly" != "off" ] ; then
+      timavg FSRC .tFSRC
+      div  .tFSRC .tFSO LPAC
+    else
+      div  FSRC   FSO  LPAC
+    fi
+
+#   ---------------------------------- ground albedo. limit fsrg to
+#                                      non-negative values to avoid problems
+#                                      with small numerical differences
+#                                      when fss is near zero.
+    sub    FSS   FSG  fsrg
+    if [ "$albedo_monthly" != "off" ] ; then
+      timavg fsrg tfsrg
+      timavg FSS  .tFSS
+      div   tfsrg .tFSS SALB
+    else
+      div    fsrg  FSS  SALB
+    fi
+    rm fsrg
+
+#   ---------------------------------- cloud forcings
+
+    sub FSRC FSR  CFST
+    sub FSG  FSGC CFSB
+    sub OLRC OLR  CFLT
+    sub FLG  FLGC CFLB
+    add CFST CFLT CFT
+    add CFSB CFLB CFB
+
+#   ---------------------------------- surface wind stresses
+
+    mag2d  UFS  VFS  TAUA
+    mag2d OUFS OVFS OTAUA
+#                                      convert K->C
+#   ---------------------------------- screen temperature and daily maximum/
+#                                      minimum screen temperature.
+
+    echo ' XLIN          1.0E0 -2.7316E2' > .xlin_input_card
+    for x in ST STMX STMN GT ; do
+      xlin $x .$x input=.xlin_input_card
+      mv .$x $x
+    done
+
+#   ---------------------------------- set FN=0,ZN=0,SNO=0 when FN is small
+    echo "C*FMASK           -1 NEXT   GT     1.e-4" | ccc fmask FN FN_mask
+    mlt FN FN_mask FN1 ; mv FN1 FN
+    mlt ZN FN_mask ZN1 ; mv ZN1 ZN
+
+#  ----------------------------------- compute and save statistics.
+
+    statsav UFS  OUFS VFS  OVFS TAUA OTAUA SU SV \
+            PCP  PCPC PCPN PWAT QFS  BWG  OBWG SQ \
+            SCLD RHC  TACN CLW  CIC  CLDT CLWT CICT \
+            PBLH TCV  DR \
+            FSGV FLGV HMFV HFCV HFSV HFLV FSGN FLGN HMFN HFCN \
+            HFSN HFLN FSGG FLGG HFSG HFLG HMFG HFCG \
+            PIVF PIVL QFVF QFVL ROFV QFN  PIN  ROFN ROVG PIG \
+            QFG  ROFO ROF  QFVG \
+            TV   GT   TBAS FVG  FN   FVN  SKYN SKYG TG \
+            WVF  WVL  SNO  WGF  WGL  WSNO ZPND GA   GFLX \
+            HBL  ILMO PET  ROFB ROFS UE   WTAB \
+            ZN   SMLT MV   TT   SIC  SICN \
+            WTRN WTRG WTRV GTA  PSA \
+            FSO  FSA  FLA  FSS  FSG  FLG  FDL  FSV  FSD  HFS  HFL \
+            BALT BALG BEG  OBEG \
+            ST   STMX STMN FSR  FSRC OLR  OLRC FSAC FLAC \
+            FSTC FSGC FLTC FLGC FDLC CFST CFSB CFLT CFLB CFT  CFB \
+            SRH  SRHN SRHX FMI  SWA  SWX  SWXU SWXV FSSC CLDO FSLO \
+            FSAM FLAM FSAN FLAN PWM  QHM  QFM  QTM  FSDC \
+            OFSG HSEA \
+            new_gp new_xp $stat2nd
+
+#   ---------------------------------- monthly extremes
+    VARMAX="PCP STMX"
+    if [ -s SWA ] ; then
+      VARMAX="$VARMAX SWA"
+    fi
+    if [ -s SWX ] ; then
+      VARMAX="$VARMAX SWX"
+    fi
+    if [ -s SRHX ] ; then
+      VARMAX="$VARMAX SRHX"
+    fi
+    statsav $VARMAX new_gp new_xp timmax
+
+    VARMIN="STMN"
+    if [ -s SRHN ] ; then
+      VARMIN="$VARMIN SRHN"
+    fi
+    statsav $VARMIN new_gp new_xp timmin
+
+#   ---------------------------------- use snow temp. to mask out some
+#                                      snow-related variables
+    echo "C*FMASK           -1 NEXT   GT     1.e-4" | ccc fmask TN TN_mask
+    statsav mask=TN_mask AN TN RHON new_gp new_xp off
+
+#  ----------------------------------- compute albedos only where FSO > 5 W/m2
+#                                      (~1% of max FSO) to avoid areas where
+#                                      albedos are unreliable.
+
+    echo ' FMASK            -1   -1   GT        5.' > .fmask_input_card_alb
+
+    if [ "$albedo_monthly" != "off" ] ; then
+      fmask .tFSO  MFSI input=.fmask_input_card_alb
+      fmask .tFSS  MFSS input=.fmask_input_card_alb
+      statsav mask=MFSI LPA LPAC new_gp new_xp off
+      statsav mask=MFSS SALB     new_gp new_xp off
+    else
+      fmask   FSO  MFSI input=.fmask_input_card_alb
+      fmask   FSS  MFSS input=.fmask_input_card_alb
+      statsav mask=MFSI LPA LPAC new_gp new_xp $stat2nd
+      statsav mask=MFSS SALB     new_gp new_xp $stat2nd
+    fi
+
+#   ---------------------------------- save results.
+
+      access oldgp ${flabel}gp
+      xjoin oldgp new_gp newgp
+      save newgp ${flabel}gp
+      delete oldgp
+
+      if [ "$rcm" != "on" ] ; then
+        access oldxp ${flabel}xp
+        xjoin oldxp new_xp newxp
+        save newxp ${flabel}xp
+        delete oldxp
+      fi
+
+
+cp Input_Cards $pwd/. ; cd $pwd; rm -rf $pwd/tmp.gsstats7.dk
+#========= gsstats7.dk end =====================================
+
+#========= xstats5.dk start ===================================
+rm -rf $pwd/tmp.xstats5.dk ; mkdir -p $pwd/tmp.xstats5.dk ; cd $pwd/tmp.xstats5.dk ; cp $pwd/Input_Cards .
+
+#   sk: restrict MMR - pressure levels, MC - model levels.
+#
+#                  xstats5             SK - Nov 19/2009 - SK -----------XSTATS5
+#  ----------------------------------- calculate tracer statistics.
+#
+#   The following tracer parameters are used:
+#
+#      trac = (optional)  If undefined, or if $trac="ALL" then process all tracers,
+#                         otherwise process only tracers listed in $trac.
+#     ntrac = (mandatory) the number of all tracers.
+#      itNN = (mandatory) tracer names, where NN=01,...,$ntrac.
+#     advNN = (mandatory) tracer advection parameter (=1 for advective tracers).
+#    xrefNN = (mandatory) xref tracer parameter (xref=0. for non-hybrid tracers),
+#    xpowNN = (optional)  xpow tracer parameter (default=1.)
+#
+# Single level tracer diagnostics include:
+#
+#   VInn:                 monthly mean vertical intergrals, where nn=01,02,...
+#   VInn FIRST TIME STEP: the very first time step in each month (needed for budgets)
+#   XKnn/XLnn:            lowest model level concentrations.
+#                         first try XKnn, and if it does not exist, use XLnn.
+#   XFnn:                 surface flux.
+#
+#  Conservation diagnostics (mass in units of kg/m2 and corrections in kg/m2-s):
+#
+#   VMnn: tracer "nn" integrated mass     averaged/accumulated over month.
+#   VHnn: tracer "nn" hybrid correction   averaged/accumulated over month.
+#   VFnn: tracer "nn" holefill correction averaged/accumulated over month.
+#   VTnn: tracer "nn" |physics tendency|  averaged/accumulated over month.
+#
+
+#   ---------------------------------- set some parameters
+
+#                                      mr2mc parameter:
+#                                      0=save mass mixing ratio (MMR) only
+#                                      1=convert mass mixing ratio (MMR) to
+#                                        mass concentration (MC)
+    mr2mc="    1"
+
+#                                      ml2pl parameter:
+#                                      0=leave on model levels
+#                                      1=interpolate MMR to pressure levels
+    ml2pl="    1"                      # MMR - pressure levels, MC - model levels
+
+#   ---------------------------------- determine list of tracers to process.
+
+    if [ -z "$ntrac" ] ; then
+#                                      ntrac must be defined.
+      echo "Error: **** Number of tracer ntrac is undefined. ****"
+      exit 1
+    fi
+#                                      check if $trac is undefined, or if trac="ALL"
+    tracs=`echo "$trac" | sed 's/^ *//g' | sed 's/ *$//g'` # remove leading/trailing spaces
+    if [ -z "$tracs" -o "$tracs" = "ALL" ] ; then
+#                                      try to diagnose all $ntrac tracers
+      trac=""
+      i2=1
+      while [ $i2 -le $ntrac ] ; do
+#                                      determine tracer name
+        i2=`echo "0$i2" | tail -3c` # 2-digit tracer number
+        eval x=\${it$i2}
+        if [ -z "$x" ] ; then
+          echo "Error: **** tracer name for it$i2 is undefined. ****"
+          exit 1
+        fi
+        trac="$trac $x"
+        i2=`expr $i2 + 1`
+      done
+      ntracf=$ntrac
+    else
+#                                      process only tracers specified by $trac
+      ntracf=`echo $trac | wc -w`
+    fi
+    echo "==>Process $ntracf tracers $trac"
+
+#   ---------------------------------- input cards for gsapl and cofagg
+
+    echo "GSAPL.    $plv       0.0       0.0$coord$plid
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100" > .gsapl_input_card
+
+    echo "COFAGG.   $lon$lat    0$npg" > .cofagg_input_card
+
+#   ---------------------------------- access beta for zonal averging
+
+    if [ "$rcm" != "on" -a $ml2pl -ne 0 ] ; then
+#                                      compute zonal averages
+      lzon="    1"
+#                                      try first to access beta directly
+      access beta ${flabel}_gptbeta na
+      if [ ! -s beta ] ; then
+#                                      if not available, get it from gp file
+        access oldgp ${flabel}gp
+        echo "XFIND.        $d" | ccc xfind oldgp beta
+      fi
+    else
+#                                      don't compute zonal averages
+      lzon="    0"
+    fi
+
+#   ---------------------------------- access u,v,w and set parameters for gpxstat
+
+    if [ "$stat2nd" != "off" -a $ml2pl -ne 0 ] ; then
+#                                      compute 2nd order statistics and x'u' terms
+      lstat="    1"
+      ldt="    1"
+      access u ${flabel}_gpu
+      access v ${flabel}_gpv
+      if [ "$wxstats" = "on" ] ; then
+        lw="    1"
+        access w ${flabel}_gpw
+      else
+        lw="    0"
+      fi
+    else
+#                                      skip computation of 2nd order statistics
+      lstat="    0"
+      ldt="    0"
+      lw="    0"
+    fi
+#                                      input card for pressure level statistics
+    luvw="    0"  # don't compute wind statistics such as U"U",U"V",etc.
+    lbeta="    1" # use beta for zonal averages
+    echo "          $luvw$lw$ldt$lzon$lbeta$lstat$delt" > .ic_gpxstat_pl
+#                                      input card for model level statistics
+    luvw="   -1"  # don't compute any statistics with winds such as X"U",U"U",U"V",etc.
+    lbeta="    0" # don't use beta for zonal averages
+    echo "          $luvw$lw$ldt$lzon$lbeta$lstat$delt" > .ic_gpxstat_ml
+
+#   ---------------------------------- process tracers
+
+    xml="" # 3d tracers on model levels
+    xpl="" # 3d tracers on pressure levels
+    vin="" # tracer vertical integrals
+    xkn="" # lowest level concentrations (XKnn or XLnn)
+    xfn="" # lowest level fluxes
+    vmn="" # integrated mass
+    vhn="" # hybrid correction
+    vfn="" # holefill correction
+    vtn="" # |physics tendency|
+
+    xtstat_getdata="y"
+    i=1
+    while [ $i -le $ntracf ] ; do
+#                                      determine tracer name
+      x=`echo $trac | cut -f$i -d' '`
+#                                      determine tracer number
+      i2=1
+      while [ $i2 -le $ntrac ] ; do
+        i2=`echo "0$i2" | tail -3c` # 2-digit tracer number
+        eval xn=\${it$i2}
+        if [ "$x" = "$xn" ] ; then
+          break;
+        fi
+        i2=`expr $i2 + 1`
+      done
+      if [ $i2 -gt $ntrac ] ; then
+        echo "Error: **** tracer number for $x is not found. ****"
+        exit 1
+      fi
+      echo "==>Tracer number for $x is $i2."
+
+#                                      determine tracer parameters adv,xref,xpow
+
+      eval adv=\${adv$i2}
+      if [ -z "$adv" ] ; then
+        echo "Error: **** tracer parameter adv for it$i2 is undefined. ****"
+        exit 1
+      fi
+      eval xref=\${xref$i2}
+      if [ -z "$xref" ] ; then
+        echo "Error: **** tracer parameter xref for it$i2 is undefined. ****"
+        exit 1
+      fi
+      eval xpow=\${xpow$i2:=1.} # default 1.
+
+#                                      build fixed-format strings
+
+      NAME=`echo "    $x" | tail -5c` # right-aligned 4-character name
+#                                      XREF
+      xref=`echo $xref | tr -d ' '`
+      XREF=`echo "          $xref" | tail -11c` # 10-character XREF
+#                                      XPOW
+      xpow=`echo $xpow | tr -d ' '`
+      XPOW=`echo "          $xpow" | tail -11c` # 10-character XPOW
+
+      echo "==> For tracer i=$i it=$x xref=$xref xpow=$xpow adv=$adv"
+
+#   ---------------------------------- get model files (do this only once)
+
+      if [ "$xtstat_getdata" = "y" ] ; then
+        xtstat_getdata="n"
+.       ggfiles.cdk
+#                                      compute air density on model levels
+#                                      spectral sigma case
+        if [ "$datatype" = "specsig" ] ; then
+.         spfiles.cdk
+          echo "SELECT    STEPS $t1 $t2 $t3 LEVS-9001 1000 NAME LNSP TEMP" > .select_input_card
+ccc       select npaksp sslnsp sstemp input=.select_input_card
+          cofagg sslnsp gslnsp input=.cofagg_input_card
+          cofagg sstemp gstemp input=.cofagg_input_card
+#                                      grid sigma case
+        elif [ "$datatype" = "gridsig" ] ; then
+          echo "SELECT    STEPS $t1 $t2 $t3 LEVS-9001 1000 NAME LNSP TEMP" > .select_input_card
+ccc       select npakgg gslnsp gstemp input=.select_input_card
+        fi
+#                                      calculate pressure at eta levels
+        echo "GSAPRES   $coord$plid" | ccc gsapres gstemp gslnsp gspres
+#                                      calculate dry air density at eta levels
+        div gspres gstemp gspot
+        echo "C*XLIN        287.04        0.  RHO    1" | ccc xlin gspot gsrho
+      fi # xtstat_getdata
+
+#   ---------------------------------- get the tracer on pressure levels
+#                                      (process only advective tracers)
+
+      echo "SELECT    STEPS $t1 $t2 $t3 LEVS-9001 1000 NAME $NAME" > .select_input_card
+
+#                                      spectral-sigma and adv=1 case.
+
+      if [ "$datatype" = "specsig" -a  $adv -eq 1 ] ; then
+#                                      spectral tracer
+        set +e
+        rm sstrac
+ccc     select npaksp sstrac input=.select_input_card
+        set -e
+        if [ ! -s sstrac ] ; then
+          echo "Warning: **** spectral tracer $NAME is not found in the model ss file. ***"
+        else
+          if [ "$xref" = "0." ] ; then
+#                                      non-hybrid tracer
+            echo " GSTRACX. $coord    Q                    $ml2pl$mr2mc" > .gstracx_input_card
+          else
+#                                      hybrid tracer
+            echo " GSTRACX. $coord $itrvar$XREF$XPOW$ml2pl$mr2mc" > .gstracx_input_card
+          fi
+          cat .cofagg_input_card >> .gstracx_input_card
+          cat .gsapl_input_card  >> .gstracx_input_card
+          gstracx sstrac ${x} gslnsp gsrho ${x}_MC input=.gstracx_input_card
+          rm sstrac
+          xpl="$xpl ${x}"
+          xml="$xml ${x}_MC"
+        fi
+
+#  ----------------------------------- grid-sigma or adv=0 case.
+
+      else
+#                                      gridded tracer
+        rm gstrac
+        set +e
+ccc     select npakgg gstrac input=.select_input_card
+        set -e
+        if [ ! -s gstrac ] ; then
+          echo "Warning: **** gridded tracer $NAME is not found in the model gs file. ****"
+        else
+          if [ "$xref" = "0." ] ; then
+#                                      non-hybrid tracer
+            echo " GSTRACX. $coord    Q                    $ml2pl$mr2mc" > .gstracx_input_card
+          else
+#                                      hybrid tracer
+            echo " GSTRACX. $coord $itrvar$XREF$XPOW$ml2pl$mr2mc" > .gstracx_input_card
+          fi
+          cat .gsapl_input_card >> .gstracx_input_card
+          gstracx gstrac ${x} gslnsp gsrho ${x}_MC input=.gstracx_input_card
+          rm gstrac
+          xpl="$xpl ${x}"
+          xml="$xml ${x}_MC"
+        fi
+      fi
+
+#   ---------------------------------- single-level tracer diagnostics.
+#                                      VInn - vertical integral,
+#                                      XKnn/XLnn - lowest level concentration,
+#                                      XFnn - surface flux.
+      vinn="VI$i2"
+      xfnn="XF$i2"
+      xknn="XK$i2"
+      xlnn="XL$i2"
+      rm $vinn $xfnn $xlnn $xknn
+      echo "SELECT    STEPS $t1 $t2 $t3 LEVS    1    1 NAME $vinn $xfnn $xlnn $xknn" > .select_input_card
+      set +e
+ccc   select npakgg $vinn $xfnn $xlnn $xknn input=.select_input_card
+      set -e
+#                                      check for VInn
+      if [ -s $vinn ] ; then
+        vin="$vin $vinn"
+      else
+        echo "Warning: **** $vinn is not found in the model gs file. ****"
+      fi
+#                                      check for XFnn
+      if [ -s $xfnn ] ; then
+        xfn="$xfn $xfnn"
+      else
+        echo "Warning: **** $xfnn is not found in the model gs file. ****"
+      fi
+#                                      check for XKnn
+      if [ -s $xknn ] ; then
+        xkn="$xkn $xknn"
+      else
+        echo "Warning: **** $xknn is not found in the model gs file. ****"
+#                                      try XLnn if XKnn is not found
+        if [ -s $xlnn ] ; then
+          xkn="$xkn $xlnn"
+        else
+          echo "Warning: **** $xlnn is not found in the model gs file. ****"
+        fi
+      fi
+
+#  ----------------------------------- conservation stats (gcm15g+)
+
+      vmnn="VM$i2"
+      vhnn="VH$i2"
+      vfnn="VF$i2"
+      vtnn="VT$i2"
+      rm $vmnn $vhnn $vfnn $vtnn
+      echo "SELECT    STEPS $t1 $t2 $t3 LEVS-9001 1000 NAME $vmnn $vhnn $vfnn $vtnn" > .select_input_card
+      set +e
+ccc   select npakgg $vmnn $vhnn $vfnn $vtnn input=.select_input_card
+      set -e
+#                                      check for VMnn
+      if [ -s $vmnn ] ; then
+        vmn="$vmn $vmnn"
+      else
+        echo "Warning: **** $vmnn is not found in the model gs file. ****"
+      fi
+#                                      check for VHnn
+      if [ -s $vhnn ] ; then
+        vhn="$vhn $vhnn"
+      else
+        echo "Warning: **** $vhnn is not found in the model gs file. ****"
+      fi
+#                                      check for VFnn
+      if [ -s $vfnn ] ; then
+        vfn="$vfn $vfnn"
+      else
+        echo "Warning: **** $vfnn is not found in the model gs file. ****"
+      fi
+#                                      check for VTnn
+      if [ -s $vtnn ] ; then
+        vtn="$vtn $vtnn"
+      else
+        echo "Warning: **** $vtnn is not found in the model gs file. ****"
+      fi
+
+      i=`expr $i + 1`
+    done
+    nxpl=`echo $xpl | wc -w`
+    echo "Process $nxpl 3D tracers on pressure levels $xpl "
+
+    nxml=`echo $xml | wc -w`
+    echo "Process $nxml 3D tracers on model levels $xml "
+
+    nvin=`echo $vin | wc -w`
+    echo "Found $nvin VI diagnostics $vin"
+
+    nxkn=`echo $xkn | wc -w`
+    echo "Found $nxkn XK diagnostics $xkn"
+
+    nxfn=`echo $xfn | wc -w`
+    echo "Found $nxfn XF diagnostics $xfn"
+
+    nvmn=`echo $vmn | wc -w`
+    echo "Found $nvmn VM diagnostics $vmn"
+
+    nvhn=`echo $vhn | wc -w`
+    echo "Found $nvhn VH diagnostics $vhn"
+
+    nvfn=`echo $vfn | wc -w`
+    echo "Found $nvfn VF diagnostics $vfn"
+
+    nvtn=`echo $vtn | wc -w`
+    echo "Found $nvtn VT diagnostics $vtn"
+
+    slx="$vin $xkn $xfn $vmn $vhn $vfn $vtn"
+    nslx=`echo $slx | wc -w`
+    echo "Overall, $nslx single-level diagnostics found."
+
+#   ---------------------------------- 3d tracer statistics
+#                                      on pressure levels
+    if [ $nxpl -ge 1 ] ; then
+      xpl0=`echo "$xpl" | sed -e 's/^ *//' -e 's/  */ /g' -e 's/ *$/ /'`
+      while [ -n "$xpl0" ] ; do
+#                                      process maximum 80 tracers at a time
+        xpl1=`echo "$xpl0" | cut -f1-80 -d' '`
+        gpxstat beta u v w $xpl1 new_gp new_xp input=.ic_gpxstat_pl
+        xpl0=`echo "$xpl0" | cut -f81- -d' '`
+      done
+    fi
+#                                      on model levels
+    if [ $nxml -ge 1 ] ; then
+      xml0=`echo "$xml" | sed -e 's/^ *//' -e 's/  */ /g' -e 's/ *$/ /'`
+      while [ -n "$xml0" ] ; do
+#                                      process maximum 80 tracers at a time
+        xml1=`echo "$xml0" | cut -f1-80 -d' '`
+        gpxstat beta u v w $xml1 new_gp new_xp input=.ic_gpxstat_ml
+        xml0=`echo "$xml0" | cut -f81- -d' '`
+      done
+    fi
+#                                      single-level statistics
+    if [ $nslx -ge 1 ] ; then
+      slx=`echo "$slx" | sed -e 's/^ *//' -e 's/  */ /g' -e 's/ *$/ /'`
+      while [ -n "$slx" ] ; do
+#                                      process maximum 180 tracers at a time
+        slx1=`echo "$slx" | cut -f1-180 -d' '`
+        statsav $slx1 new_gp new_xp $stat2nd
+        slx=`echo "$slx" | cut -f181- -d' '`
+      done
+    fi
+#                                      save the first time step for VInn
+#                                      (needed for budget calculations)
+    if [ $nvin -ge 1 ] ; then
+      echo "                   1         1" > ic.rcopy
+      vin=`echo "$vin" | sed -e 's/^ *//' -e 's/  */ /g' -e 's/ *$/ /'`
+      while [ -n "$vin" ] ; do
+        vin1=""
+        rm ic.xsave
+        for vi in $vin ; do
+          rcopy $vi $vi.1 input=ic.rcopy
+          vin1="$vin1 $vi.1"
+          echo "C*XSAVE       $vi FIRST TIME STEP
+" >> ic.xsave
+        done
+        xsave new_gp $vin1 newgp input=ic.xsave
+        mv newgp new_gp
+        vin=`echo "$vin" | cut -f81- -d' '`
+      done
+    fi
+
+#   ---------------------------------- save results.
+
+    if [ ! -s oldgp ] ; then
+#                                      access only if not already available
+      access oldgp ${flabel}gp
+    fi
+    xjoin  oldgp new_gp newgp
+    save   newgp ${flabel}gp
+    delete oldgp
+
+    if [ "$rcm" != "on" ] ; then
+      access oldxp ${flabel}xp
+      xjoin  oldxp new_xp newxp
+      save   newxp ${flabel}xp
+      delete oldxp
+    fi
+
+#   ---------------------------------- save (sub)daily 3-d tracers, if requested
+
+    if [ "$gpxsave" = "on" ] ; then
+      for x in $xpl ; do
+        save ${x} ${flabel}_gp${x}
+      done
+    fi
+    if [ "$gsxsave" = "on" ] ; then
+      save gspres ${flabel}_gspres
+      save gsrho  ${flabel}_gsrho
+      for x in $xml ; do
+        save ${x} ${flabel}_gs${x}
+      done
+    fi
+
+
+cp Input_Cards $pwd/. ; cd $pwd; rm -rf $pwd/tmp.xstats5.dk
+#========= xstats5.dk end =====================================
+
+#========= xtrachem.dk start ===================================
+rm -rf $pwd/tmp.xtrachem.dk ; mkdir -p $pwd/tmp.xtrachem.dk ; cd $pwd/tmp.xtrachem.dk ; cp $pwd/Input_Cards .
+#
+#                  xtrachem            KVS - Oct 13/09.
+#   ---------------------------------- Generates extra information about 
+#                                      tracer sources/sinks
+# -------------------------------------------------------------------------
+#
+.   ggfiles.cdk
+#
+#  ---------------------------------- select sulphate-related fields
+#
+ccc select npakgg WDL6 WDD6 WDS6 DD6 \
+                  SLO3 SLHP SDO3 SDHP \
+                  SSO3 SSHP DOX4
+#
+#  ---------------------------------- select sulphur dioxide-related fields
+#
+ccc select npakgg WDL4 WDD4 WDS4 DD4 \
+                  ESFS EAIS ESTS EFIS \
+                  ESVC ESVE NOXD DOXD
+#
+#  ---------------------------------- select black carbon-related fields
+#
+ccc select npakgg WDLB WDDB WDSB DDB \
+                  ESFB EAIB ESTB EFIB
+#
+#  ---------------------------------- select organic carbon-related fields
+#
+ccc select npakgg WDLO WDDO WDSO DDO \
+                  ESFO EAIO ESTO EFIO
+#
+#  ---------------------------------- select sea salt-related fields
+#
+ccc select npakgg WDLS WDDS WDSS DDS
+#
+#  ---------------------------------- select mineral dust-related fields
+#
+ccc select npakgg WDLD WDDD WDSD DDD \
+                  ESD
+#
+#  ---------------------------------- select DMS-related fields
+#
+ccc select npakgg EDSL EDSO
+#
+#  ----------------------------------- compute and save statistics.
+#
+    statsav WDL6 WDD6 WDS6 DD6 \
+            SLO3 SLHP SDO3 SDHP \
+            SSO3 SSHP DOX4 \
+            WDL4 WDD4 WDS4 DD4 \
+            ESFS EAIS ESTS EFIS \
+            ESVC ESVE NOXD DOXD \
+            WDLB WDDB WDSB DDB \
+            ESFB EAIB ESTB EFIB \
+            WDLO WDDO WDSO DDO \
+            ESFO EAIO ESTO EFIO \
+            WDLS WDDS WDSS DDS \
+            WDLD WDDD WDSD DDD \
+            ESD \
+            EDSL EDSO \
+            new_gp new_xp $stat2nd
+#
+#  ----------------------------------- save results.
+#
+    access oldgp ${flabel}gp
+    xjoin oldgp new_gp newgp
+    save newgp ${flabel}gp
+    delete oldgp
+
+    if [ "$rcm" != "on" ] ; then
+    access oldxp ${flabel}xp
+    xjoin oldxp new_xp newxp
+    save newxp ${flabel}xp
+    delete oldxp
+    fi
+
+
+cp Input_Cards $pwd/. ; cd $pwd; rm -rf $pwd/tmp.xtrachem.dk
+#========= xtrachem.dk end =====================================
+
+#========= xtraconv2.dk start ===================================
+rm -rf $pwd/tmp.xtraconv2.dk ; mkdir -p $pwd/tmp.xtraconv2.dk ; cd $pwd/tmp.xtraconv2.dk ; cp $pwd/Input_Cards .
+
+# Based on "xtraconv" but with extraction of all levels.
+#                 xtraconv2            jcl - Feb 25/14 - fm
+#   ---------------------------------- module to compute monthly mean fields 
+#                                      related to output created by xtraconv
+
+.   spfiles.cdk
+.   ggfiles.cdk
+
+#  ---------------------------------- Input fields
+# BCD  -> Unadjusted cloud base pressure deep convection
+# BCS  -> Unadjusted cloud base pressure shallow convection
+# CAPE -> Convective available potential energy
+# CDCB -> Deep convection indicator
+# CINH -> Convective inhibition
+# CSCB -> Shallow convection indicator
+# DMC  -> Deep convection net mass flux
+# DMCD -> Deep convection downward mass flux
+# DMCU -> Deep convection upward mass flux
+# SMC  -> Shallow convection net mass flux
+# TCD  -> Unadjusted cloud top pressure deep convection
+# TCS  -> Unadjusted cloud top pressure shallow convection
+#
+#  ---------------------------------- Output fields
+#
+# TBCD  -> Unadjusted cloud base pressure deep convection
+# TBCS  -> Unadjusted cloud base pressure shallow convection
+# TCAPE -> Convective available potential energy
+# TCDCB -> Deep convection indicator
+# TCINH -> Convective inhibition
+# TCSCB -> Shallow convection indicator
+# TDMC  -> Deep convection net mass flux
+# TDMCD -> Deep convection downward mass flux
+# TDMCU -> Deep convection upward mass flux
+# TSMC  -> Shallow convection net mass flux
+# TTCD  -> Unadjusted cloud top pressure deep convection
+# TTCS  -> Unadjusted cloud top pressure shallow convection
+
+#  ---------------------------------- Notes
+# The cloud bottom and cloud top pressures (TBCD, TBCS, TTCD, TTCS) are special since 
+# they are effectively weighted by cloud occurrence (1 if convection, 0 if no 
+# convection).  Therefore their time averages need to be divided by the time 
+# averages of the weights (TCDCB and TCSCB) to compute the proper weighted
+# time means.  One needs to do the following with the variables saved to the
+# diagnostic file:
+# 
+# TBCD = TBCD/TCDCB
+# TBCS = TBCS/TCSCB
+# TTCD = TTCD/TCDCB
+# TTCS = TTCS/TCSCB
+#
+# before interpreting and plotting the mean cloud top and cloud base pressures.
+
+ccc select npakgg BCD BCS CAPE CDCB CINH CSCB DMC DMCD DMCU SMC TCD TCS
+
+# Time average the fields
+
+    timavg BCD  TBCD
+    timavg BCS  TBCS
+    timavg CAPE TCAPE
+    timavg CDCB TCDCB
+    timavg CINH TCINH
+    timavg CSCB TCSCB
+    timavg DMC  TDMC
+    timavg DMCD TDMCD
+    timavg DMCU TDMCU
+    timavg SMC  TSMC
+    timavg TCD  TTCD
+    timavg TCS  TTCS
+
+    rm BSD BCS CAPE CDCB CINH CSCB DMC DMCD DMCU SMC TCD TCS
+
+# Variable to be saved to a file
+
+    vars="TBCD TBCS TTCD TTCS TCDCB TCSCB TDMC TDMCD TDMCU TSMC TCAPE TCINH"
+
+# Save the fields to a file
+
+    statsav $vars new_gp new_xp $stat2nd
+
+    rm ${vars}
+
+#  ---------------------------------- save results.
+
+      access oldgp ${flabel}gp
+      xjoin oldgp new_gp newgp
+      save newgp ${flabel}gp
+      delete oldgp
+
+      if [ "$rcm" != "on" ] ; then
+       access oldxp ${flabel}xp
+       xjoin oldxp new_xp newxp
+       save newxp ${flabel}xp
+       delete oldxp
+      fi
+
+
+cp Input_Cards $pwd/. ; cd $pwd; rm -rf $pwd/tmp.xtraconv2.dk
+#========= xtraconv2.dk end =====================================
+
+#========= effrdsrbc1.dk start ===================================
+rm -rf $pwd/tmp.effrdsrbc1.dk ; mkdir -p $pwd/tmp.effrdsrbc1.dk ; cd $pwd/tmp.effrdsrbc1.dk ; cp $pwd/Input_Cards .
+#
+#
+#                 effrdsrbc1           MN - Apr 23/2014 ------------- effrdsrbc1
+#   ---------------------------------- Effective Radius of Snow, BC 
+#                                      concentration and mixing ratio. 
+#                                      Based on "effrdsrbc.dk" but with some
+#                                      improvements were made so that, the
+#                                      results produced are correctly weighted 
+#                                      in the calculation of mean results.
+# -------------------------------------------------------------------------
+#
+.   ggfiles.cdk
+#
+#  ------------------------------ select input fields
+#
+ccc select npakgg REF BCSN DEPB RHON SNO
+#
+#  ------------------------------ time-average
+#
+echo 'FMASK             -1 NEXT   GT       0.0' | ccc fmask SNO smask
+timavg smask tsmask
+#
+mlt REF smask MREF
+timavg MREF tref
+div tref tsmask REFT
+#
+div BCSN RHON RBCN
+mlt RBCN smask MRBCN
+timavg MRBCN trbcn
+div trbcn tsmask RBCNT
+#
+mlt BCSN smask MBCSN
+timavg MBCSN tbcsn
+div tbcsn tsmask BCSNT
+#
+timavg DEPB DEPBT
+#   
+#  ------------------------------ "xsave" the fields in "new_gp"
+#
+xsaveup new_gp REFT
+xsaveup new_gp BCSNT
+xsaveup new_gp RBCNT
+xsaveup new_gp DEPBT
+xsaveup new_gp tsmask
+#
+#  ------------------------------ save results
+#
+access oldgp ${flabel}gp
+xjoin oldgp new_gp newgp
+save newgp ${flabel}gp
+delete oldgp
+
+
+cp Input_Cards $pwd/. ; cd $pwd; rm -rf $pwd/tmp.effrdsrbc1.dk
+#========= effrdsrbc1.dk end =====================================
+
+#========= aodpth_volc1.dk start ===================================
+rm -rf $pwd/tmp.aodpth_volc1.dk ; mkdir -p $pwd/tmp.aodpth_volc1.dk ; cd $pwd/tmp.aodpth_volc1.dk ; cp $pwd/Input_Cards .
+#   
+#                  aodpth_volc1        KVS - Jul 17/13
+#   ---------------------------------- EXTRACT AEROSOL RADIATIVE PROPERTIES  
+#                                      available if %aodpth is defined 
+#                                      (bulk and pla)
+#
+.     ggfiles.cdk
+#
+#  ----------------------------------  AEROSOL RADIATIVE PROPERTIES 
+#                                      AT BAND 1
+#
+ccc   select npakgg EXB1 EXB2 EXB3 EXB4 \
+                    EXB5 EXBT ODB1 ODB2 \
+                    ODB3 ODB4 ODB5 ODBT \
+                    OFB1 OFB2 OFB3 OFB4 \
+                    OFB5 OFBT ABB1 ABB2 \
+                    ABB3 ABB4 ABB5 ABBT \
+                    ODBV
+#
+#  ----------------------------------- AEROSOL RADIATIVE PROPERTIES 
+#                                      AT 550 NM
+#
+ccc   select npakgg EXS1 EXS2 EXS3 EXS4 \
+                    EXS5 EXST ODS1 ODS2 \
+                    ODS3 ODS4 ODS5 ODST \
+                    OFS1 OFS2 OFS3 OFS4 \
+                    OFS5 OFST ABS1 ABS2 \
+                    ABS3 ABS4 ABS5 ABST \
+                    ODSV
+#
+#  ----------------------------------- MASK OUT REGIONS WITH MISSING VALUES
+#
+#
+echo ' FMASK            -1   -1   GT        0.' > .fmask_input_card
+fmask ABST AMSK  input=.fmask_input_card
+fmask ODST OMSK  input=.fmask_input_card
+#
+      rm -f npakgg .npakgg_Link
+#
+#  ----------------------------------  SAVE SELECTED FIELDS
+#
+      statsav EXB1 EXB2 EXB3 EXB4 \
+              EXB5 EXBT ODB1 ODB2 \
+              ODB3 ODB4 ODB5 ODBT \
+              OFB1 OFB2 OFB3 OFB4 \
+              OFB5 OFBT ABB1 ABB2 \
+              ABB3 ABB4 ABB5 ABBT \
+              ODBV \
+              EXS1 EXS2 EXS3 EXS4 \
+              EXS5 EXST ODS1 ODS2 \
+              ODS3 ODS4 ODS5 ODST \
+              OFS1 OFS2 OFS3 OFS4 \
+              OFS5 OFST ABS1 ABS2 \
+              ABS3 ABS4 ABS5 ABST \
+              ODSV AMSK OMSK \
+              new_gp new_xp $stat2nd
+
+#   ---------------------------------- SAVE RESULTS
+      access oldgp ${flabel}gp
+ccc   xjoin oldgp new_gp newgp
+      save newgp ${flabel}gp
+      delete oldgp
+
+      if [ "$rcm" != "on" ] ; then
+       access oldxp ${flabel}xp
+ccc    xjoin oldxp new_xp newxp
+       save newxp ${flabel}xp
+       delete oldxp
+      fi
+
+
+cp Input_Cards $pwd/. ; cd $pwd; rm -rf $pwd/tmp.aodpth_volc1.dk
+#========= aodpth_volc1.dk end =====================================
+
+#========= tmstats.dk start ===================================
+rm -rf $pwd/tmp.tmstats.dk ; mkdir -p $pwd/tmp.tmstats.dk ; cd $pwd/tmp.tmstats.dk ; cp $pwd/Input_Cards .
+
+#
+#                  tmstats             sk - Feb 20/17
+#   ---------------------------------- compute statistics on all fields 
+#                                      in tm file
+
+#  ---------------------------------- access tm files
+ 
+      splitfiles_tm="on"
+      spltdir=${splitdir:-"$CCRNTMP/tmp_${flabel}_${username}_npaktm"}
+      wrkdir=`pwd`
+.     tmfiles.cdk
+
+#  ---------------------------------- Do for each variables in splitdir
+      cd $spltdir
+      vars=`cat .VARTABLE | cut -c1-4`
+
+#  ----------------------------------- compute and save standard statistics.
+
+      rcm="on" # to avoid calculating zonal averages
+      statsav $vars $wrkdir/old_dat $wrkdir/dummy "off" ; rcm="off" # set rcm back to off
+      cd $wrkdir
+
+#   ---------------------------------- save results
+      save old_dat ${flabel}tp
+
+
+cp Input_Cards $pwd/. ; cd $pwd; rm -rf $pwd/tmp.tmstats.dk
+#========= tmstats.dk end =====================================
+
+#========= cleanall.dk start ===================================
+rm -rf $pwd/tmp.cleanall.dk ; mkdir -p $pwd/tmp.cleanall.dk ; cd $pwd/tmp.cleanall.dk ; cp $pwd/Input_Cards .
+
+#  Add "check_diag.cdk" call to allow checking on saved diagnostic datasets.
+#
+#                  cleanall            sk - Mar 19/14 - fm --------------cleanall
+#   ---------------------------------- purge all temporary files from a 
+#                                      diagnostic string.
+if [ "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ] ; then dpalist=${dpalist:='on'} ; export dpalist ; fi
+.     check_diag.cdk
+#                                      remove splitted variables
+.     deletgps.cdk
+.     deletsp.cdk
+.     delsplt.cdk
+
+#                                      remove eta level files
+      if [ "$gssave" = "on" ] ; then
+	for v in gsq gsz gst gsu gsv gsw ; do
+	  access $v ${flabel}_$v nocp na
+	  if [ -f $v ] ; then
+	    delete $v na
+	  fi
+	done
+      fi
+
+#                                      remove tracers
+      if [ "$gpxsave" = "on" ] ; then
+	eval ntrac=\${ntrac:=0}
+	i=1
+	while [ $i -le $ntrac ] ; do
+	  i2=`echo "0$i" | tail -3c` # 2-digit tracer number
+	  # evaluate tracers parameters
+	  eval x=\${it$i2}
+	  access $x ${flabel}_gp$x nocp na
+	  if [ -f $x ] ; then
+	    delete $x na
+	  fi
+	  access $x ${flabel}_gs$x nocp na
+	  if [ -f $x ] ; then
+	    delete $x na
+	  fi
+	  i=`expr $i + 1`
+	done
+      fi
+
+
+cp Input_Cards $pwd/. ; cd $pwd; rm -rf $pwd/tmp.cleanall.dk
+#========= cleanall.dk end =====================================
+
+stopdate=`date +%s`
+echo runtime $flabel $startdate $stopdate `expr $stopdate - $startdate`
+end_of_script
+
+
+cat > Input_Cards <<end_of_data
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+         DAYS      = $days
+         RUN       = $run
+         FLABEL    = $flabel
+         MODEL1    = $model1
+         T1        = $t1
+         T2        = $t2
+         T3        =      $t3
+         DELT      = $delt
+0 MERGEDIAG ---------------------------------------------------------- MERGEDIAG
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+XFIND.        DATA DESCRIPTION
+if [ "$datatype" = "specsig" -o "$datatype" = "gridsig" ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT    STEPS $t1 $t2 $t3 LEVS    1    1 NAME PHIS LNSP
+if [ "$datatype" = "specsig" ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG    $lon$lat    0$npg
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG    $lon$lat    0$npg
+fi
+if [ "$rcm" = "on" ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+XLIN            0.01
+fi
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+NEWNAM       PS
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+BETA      $plv
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+BETA      $plv
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
+else
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT    STEPS $t1 $t2 $t3 LEVS$p01$pmaxl NAME  PHI
+if [ "$datatype" = "specpr" ] ; then
+COFAGG    $lon$lat    0$npg
+fi
+fi
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+XSAVE.        DATA DESCRIPTION
+XSAVE.
+XSAVE         PHIS
+NEWNAM
+XSAVE         D
+NEWNAM
+XSAVE         B
+NEWNAM
+if [ "$rcm" != "on" ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+XSAVE.        DATA DESCRIPTION
+XSAVE.
+XSAVE         (PHIS)
+NEWNAM
+XSAVE         (D)
+NEWNAM
+XSAVE         (B)
+NEWNAM
+fi
+if [ "$datatype" = "specsig" ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT.   STEPS $t1 $t2 $t3 LEVS-9001 1000 NAME PHIS LNSP
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0    1
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0    1
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT.   STEPS $t1 $t2 $t3 LEVS-9001 1000 NAME   ES
+if [ "$moist" != " SL3D" -a "$moist" != " SLQB" ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0$npg
+fi
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT          $t1 $t2 $t3 LEVS-9001 1000        RH
+if [ "$gcmtsav" = on ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT          $t1 $t2 $t3 LEVS-9001 1000      TEMP
+else
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT          $t1 $t2 $t3 LEVS-9001 1000       PHI
+fi
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0$npg
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSHUMH.   $coord$moist$plid$sref$spow
+if [ "$gcmtsav" = on ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+XLIN.      174.52032    287.04 RGAS
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+TAPHI.    $coord$lay$plid
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPZ(T)  $plv       0.0    6.5E-3$coord$plid
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
+else
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0$npg
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPZ(T)  $plv       0.0    6.5E-3$coord$plid
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
+fi
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSMSLPH       6.5E-3    0$lay$coord$plid
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPL(Q)  $plv       0.0       0.0$coord$plid
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPL(RH) $plv       0.0       0.0$coord$plid
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT    STEPS $t1 $t2 $t3 LEVS-9001 1000 NAME VORT  DIV
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    1$npg
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    1$npg
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPL(U)  $plv       0.0       0.0$coord$plid
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPL(V)  $plv       0.0       0.0$coord$plid
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
+if [ "$wxstats" = "on" ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT          $t1 $t2 $t3 LEVS-9001 1000      OMET
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSOMEGA/H $lon$lat$npg$coord$plid$lay
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPL(W)  $plv       0.0       0.0$coord$plid
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
+fi
+if [ "$vorstat" = "on" ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GWTQD.    $lrt$lmt$typ    1
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0$npg
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0$npg
+fi
+fi
+if [ "$datatype" = "specpr" ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT    STEPS $t1 $t2 $t3 LEVS$p01$pmaxl NAME  PHI TEMP SHUM
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0$npg
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0$npg
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0$npg
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT    STEPS $t1 $t2 $t3 LEVS$p01$pmaxl NAME VORT  DIV
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    1$npg
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    1$npg
+if [ "$wxstats" = "on" ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT    STEPS $t1 $t2 $t3 LEVS$p01$pmaxl NAME OMEG
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0$npg
+fi
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0$npg
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0$npg
+fi
+if [ "$datatype" = "gridpr" ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT    STEPS $t1 $t2 $t3 LEVS$p01$pmaxl NAME TEMP SHUM  PHI
+SELECT        U    V
+if [ "$wxstats" = "on" ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT    STEPS $t1 $t2 $t3 LEVS$p01$pmaxl NAME OMEG
+fi
+if [ "$vorstat" = "on" ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GWTQD.    $lrt$lmt$typ    1
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0$npg
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0$npg
+fi
+fi
+if [ "$datatype" = "gridsig" ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT.   STEPS $t1 $t2 $t3 LEVS-9001 1000 NAME   ES TEMP LNSP PHIS
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT.   STEPS $t1 $t2 $t3 LEVS-9001 1000 NAME   RH
+if [ "$rcm" = "on" ] ; then  # gridsig q,t,phi
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+CALPRES   $htoit$tmoyen
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPL     $plv        0.        0.$coord
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+NEWNAM     SHUM
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GCAPTP    ${plv}${htoit}${tmoyen}        0.    6.5E-3
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSMSLPH       6.5E-3    0$lay$coord$plid
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+XLIN            0.01
+else
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSHUMH.   $coord$moist$plid$sref$spow
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPL.    $plv       0.0       0.0$coord$plid
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPL(RH) $plv       0.0       0.0$coord$plid
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
+if [ "$gcmtsav" = on ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+XLIN.      174.52032    287.04 RGAS
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+TAPHI.    $coord$lay$plid
+else
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT.   STEPS $t1 $t2 $t3 LEVS-9001 1000 NAME  PHI
+fi
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPZ(T)  $plv       0.0    6.5E-3$coord$plid
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSMSLPH       6.5E-3    0$lay$coord$plid
+fi
+if [ "$rcm" = "on" ] ; then  # gridsig u v
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT    STEPS $t1 $t2 $t3 LEVS-9001 1000 NAME   BU   BV
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+BARX       0 interpole 4
+BARX2     $ni
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+BARY       0 interpole 4
+BARY2     $nj
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+BARX       0 interpole 4
+BARX2     $ni
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+BARY       0 interpole 4
+BARY2     $nj
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPL     $plv        0.        0.$coord
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+NEWNAM        U
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPL     $plv        0.        0.$coord
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+NEWNAM        V
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+PSWINDS   $clon$clat$d60$xaxis$khem
+else
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT    STEPS $t1 $t2 $t3 LEVS-9001 1000 NAME    U    V
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPL.    $plv       0.0       0.0$coord$plid
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPL.    $plv       0.0       0.0$coord$plid
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
+fi
+if [ "$rcm" = "on" ] ; then  # gridsig omega
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT.   STEPS $t1 $t2 $t3 LEVS-9001 1000 NAME   SW
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPL     $plv        0.        0.$coord
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+XLIN        -9.80616        0.    W
+else
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT.   STEPS $t1 $t2 $t3 LEVS-9001 1000 NAME OMEG
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GSAPL.    $plv       0.0       0.0$coord$plid
+$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13$p14$p15$p16
+$p17$p18$p19$p20$p21$p22$p23$p24$p25$p26$p27$p28$p29$p30$p31$p32
+$p33$p34$p35$p36$p37$p38$p39$p40$p41$p42$p43$p44$p45$p46$p47$p48
+$p49$p50$p51$p52$p53$p54$p55$p56$p57$p58$p59$p60$p61$p62$p63$p64
+$p65$p66$p67$p68$p69$p70$p71$p72$p73$p74$p75$p76$p77$p78$p79$p80
+$p81$p82$p83$p84$p85$p86$p87$p88$p89$p90$p91$p92$p93$p94$p95$p96
+$p97$p98$p99$p100
+fi
+if [ "$vorstat" = "on" ] ; then
+if [ "$rcm" = "on" ] ; then  # gridsig vorticity
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+BARX       1 interpole 4
+BARX2     $ni
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+BARY       1 interpole 4
+BARY2     $nj
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+DELY       0
+DELY2     $nj$d60
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+DELX       0
+DELX2     $ni$d60
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+NEWNAM     VORT
+else
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GWTQD.    $lrt$lmt$typ    1
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0$npg
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+COFAGG.   $lon$lat    0$npg
+fi
+fi
+fi
+if [ "$datatype" = "specsig" -a "$spsave" = "on" ] ; then
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GGACOF    $lrt$lmt$typ
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GGACOF    $lrt$lmt$typ
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+GGACOF    $lrt$lmt$typ
+fi
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT          $r1 $r2 $r3         1    1      WDL6 WDD6 WDS6  DD6
+SELECT     SLO3 SLHP SDO3 SDHP SSO3 SSHP DOX4
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT          $r1 $r2 $r3         1    1      WDL4 WDD4 WDS4  DD4
+SELECT     ESFS EAIS ESTS EFIS ESVC ESVE NOXD DOXD
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT          $r1 $r2 $r3         1    1      WDLB WDDB WDSB  DDB
+SELECT     ESFB EAIB ESTB EFIB
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT          $r1 $r2 $r3         1    1      WDLO WDDO WDSO  DDO
+SELECT     ESFO EAIO ESTO EFIO
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT          $r1 $r2 $r3         1    1      WDLS WDDS WDSS  DDS
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT          $r1 $r2 $r3         1    1      WDLD WDDD WDSD  DDD
+SELECT      ESD
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT          $r1 $r2 $r3         1    1      EDSL EDSO
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT          $r1 $r2 $r3 LEVS-9001 1000       BCD  BCS CAPE CDCB
+SELECT     CINH CSCB  DMC DMCD DMCU  SMC  TCD  TCS
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT          $r1 $r2 $r3         1    1       REF BCSN DEPB RHON
+SELECT      SNO
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+XSAVE.        REF
+NEWNAM.    REF
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+XSAVE.        BCSN
+NEWNAM.    BCSN
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+XSAVE.        RBCN
+NEWNAM.    RBCN
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+XSAVE.        DEPB
+NEWNAM.    DEPB
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+XSAVE.        TMSK
+NEWNAM.    TMSK
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT    STEPS $t1 $t2 $t3 LEVS    1    1 NAME EXB1 EXB2 EXB3 EXB4
+SELECT     EXB5 EXBT ODB1 ODB2 ODB3 ODB4 ODB5 ODBT OFB1 OFB2 OFB3 OFB4 OFB5 OFBT
+SELECT     ABB1 ABB2 ABB3 ABB4 ABB5 ABBT ODBV
++   .    :    .    :    .    :    .    :    .    :    .    :    .    :    .    :
+SELECT    STEPS $t1 $t2 $t3 LEVS    1    1 NAME EXS1 EXS2 EXS3 EXS4
+SELECT     EXS5 EXST ODS1 ODS2 ODS3 ODS4 ODS5 ODST OFS1 OFS2 OFS3 OFS4 OFS5 OFST
+SELECT     ABS1 ABS2 ABS3 ABS4 ABS5 ABST ODSV
+end_of_data
+
+. endjcl.cdk
