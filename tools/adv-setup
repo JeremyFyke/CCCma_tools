@@ -6,7 +6,7 @@
 #
 # Environment variables appearing here have been inherited from setup-canesm 
 #
-# last updated 2017-12-20
+# last updated 2018-01-30: "make_diag_job" now in separate AMIP/ESM, not COMMON.
 ########################################################################
 # 1. Environment and paths
 #
@@ -200,7 +200,7 @@ esac
 [ -s ${CANESM_CONFIG_PATH}/compile-canesm.sh  ] && cp ${CANESM_CONFIG_PATH}/compile-canesm.sh ${WRK_DIR}/compile_${CANESM_RUNID} || bail "Could not extract compile script"
 [ -s ${CANESM_CONFIG_PATH}/../COMMON/basefile_rtd  ] && cp ${CANESM_CONFIG_PATH}/../COMMON/basefile_rtd ${WRK_DIR}/basefile_rtd || bail "Could not extract RTD basefile"
 [ -s ${CANESM_CONFIG_PATH}/../COMMON/basefile_diag  ] && cp ${CANESM_CONFIG_PATH}/../COMMON/basefile_diag ${WRK_DIR}/basefile_diag || echo "WARNING: Could not extract DIAG basefile"
-[ -s ${CANESM_CONFIG_PATH}/../COMMON/make_diag_job  ] && cp ${CANESM_CONFIG_PATH}/../COMMON/make_diag_job ${WRK_DIR}/make_diag_job_${CANESM_RUNID} || echo "WARNING: Could not extract DIAG make_job"
+[ -s ${CANESM_CONFIG_PATH}/make_diag_job ] && cp ${CANESM_CONFIG_PATH}/make_diag_job ${WRK_DIR}/make_diag_job_${CANESM_RUNID} || echo "WARNING: Could not extract DIAG make_job"
 [ -s ${CANESM_CONFIG_PATH}/save_restart_files ] && cp ${CANESM_CONFIG_PATH}/save_restart_files ${WRK_DIR}/save_restart_files_${CANESM_RUNID} && rs_script=1 || rs_script=0
 
 # Do some substitutions like inserting RUNID and the path to source
