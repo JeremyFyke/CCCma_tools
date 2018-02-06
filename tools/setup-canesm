@@ -342,9 +342,12 @@ esac
 [ -s ${CANESM_CONFIG_PATH}/make_job ] && cp ${CANESM_CONFIG_PATH}/make_job ${WRK_DIR}/make_job_${CANESM_RUNID} || bail "Could not extract make_job"
 [ -s ${CANESM_CONFIG_PATH}/basefile ] && cp ${CANESM_CONFIG_PATH}/basefile ${WRK_DIR}/basefile_${CANESM_RUNID} || bail "Could not extract basefile"
 [ -s ${CANESM_CONFIG_PATH}/compile-canesm.sh  ] && cp ${CANESM_CONFIG_PATH}/compile-canesm.sh ${WRK_DIR}/compile_${CANESM_RUNID} || bail "Could not extract compile script"
-[ -s ${CANESM_CONFIG_PATH}/../COMMON/basefile_rtd  ] && cp ${CANESM_CONFIG_PATH}/../COMMON/basefile_rtd ${WRK_DIR}/basefile_rtd || bail "Could not extract RTD basefile"
-[ -s ${CANESM_CONFIG_PATH}/../COMMON/basefile_diag  ] && cp ${CANESM_CONFIG_PATH}/../COMMON/basefile_diag ${WRK_DIR}/basefile_diag || echo "WARNING: Could not extract DIAG basefile"
-[ -s ${CANESM_CONFIG_PATH}/../COMMON/make_diag_job  ] && cp ${CANESM_CONFIG_PATH}/../COMMON/make_diag_job ${WRK_DIR}/make_diag_job_${CANESM_RUNID} || echo "WARNING: Could not extract DIAG make_job"
+
+[ -s ${CANESM_CONFIG_PATH}/../COMMON/basefile_gcmpak ] && cp ${CANESM_CONFIG_PATH}/../COMMON/basefile_gcmpak ${WRK_DIR}/basefile_gcmpak || echo "WARNING: Could not extract GCMPAK basefile"
+[ -s ${CANESM_CONFIG_PATH}/../COMMON/basefile_rtd    ] && cp ${CANESM_CONFIG_PATH}/../COMMON/basefile_rtd    ${WRK_DIR}/basefile_rtd    || echo "WARNING: Could not extract RTDIAG basefile"
+[ -s ${CANESM_CONFIG_PATH}/../COMMON/basefile_diag   ] && cp ${CANESM_CONFIG_PATH}/../COMMON/basefile_diag   ${WRK_DIR}/basefile_diag   || echo "WARNING: Could not extract DIAG basefile"
+[ -s ${CANESM_CONFIG_PATH}/../COMMON/make_diag_job   ] && cp ${CANESM_CONFIG_PATH}/../COMMON/make_diag_job   ${WRK_DIR}/make_diag_job_${CANESM_RUNID} || echo "WARNING: Could not extract DIAG make_job"
+
 [ -s ${CANESM_CONFIG_PATH}/save_restart_files ] && cp ${CANESM_CONFIG_PATH}/save_restart_files ${WRK_DIR}/save_restart_files_${CANESM_RUNID} && rs_script=1 || rs_script=0
 
 # Do some substitutions like inserting RUNID and the path to source
