@@ -401,7 +401,7 @@ printf "\n\n \t *** SETUP-CANESM *** \n\n"
 printf "\t Successfully cloned $CANESM_REPO into ${CODE_ROOT} and checked out ${CANESM_VER}. \n\n"
 printf "\t Successfully mirrored $RUNID_ROOT into ${FE_TRUE_HOST}:$FE_RUNID_ROOT. \n\n"
 printf "\t Setup the interactive CCCma environment (now) by executing the following line: \n"
-printf "\n\t\t . env_setup_file \n\n\t *** \n\n"
+printf "\n. env_setup_file \n\n\t *** \n\n"
 
 
 # WRITE LOG FILE
