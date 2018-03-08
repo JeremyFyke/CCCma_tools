@@ -232,6 +232,9 @@ sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$CCRNSRC/generic/env_setup_file:" ${WRK_DIR
 # in make_diag_job
 sed -i "s/runid=job.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_diag_job_${CANESM_RUNID}
 
+# in basefile_post
+sed -i "s/WRK_DIR=.*/WRK_DIR=${WRK_DIR}/" ${WRK_DIR}/basefile_post
+
 # Setup PPP compile script
 
 #cat ${WRK_DIR}/compile_${CANESM_RUNID} | sed -n -e '1,/^compile-canesm -p/p' | sed -e 's/\/work\/eccc/\/sitestore\/eccc/' > ${WRK_DIR}/compile_${CANESM_RUNID}_${FE_TRUE_HOST}
