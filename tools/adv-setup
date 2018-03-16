@@ -198,6 +198,7 @@ esac
 [ -s ${CANESM_CONFIG_PATH}/basefile          ] && cp ${CANESM_CONFIG_PATH}/basefile          ${WRK_DIR}/basefile_${CANESM_RUNID}      || bail "Could not extract basefile"
 [ -s ${CANESM_CONFIG_PATH}/compile-canesm.sh ] && cp ${CANESM_CONFIG_PATH}/compile-canesm.sh ${WRK_DIR}/compile_${CANESM_RUNID}       || bail "Could not extract compile script"
 [ -s ${CANESM_CONFIG_PATH}/make_diag_job     ] && cp ${CANESM_CONFIG_PATH}/make_diag_job     ${WRK_DIR}/make_diag_job_${CANESM_RUNID} || bail "Could not extract DIAG make_job"
+[ -s ${CANESM_CONFIG_PATH}/make_pool_job     ] && cp ${CANESM_CONFIG_PATH}/make_pool_job     ${WRK_DIR}/make_pool_job_${CANESM_RUNID} || bail "Could not extract POOL make_job"
 
 [ -s ${CANESM_CONFIG_PATH}/../COMMON/basefile_gcmpak ] && cp ${CANESM_CONFIG_PATH}/../COMMON/basefile_gcmpak ${WRK_DIR}/basefile_gcmpak || bail "Could not extract basefile_gcmpak"
 [ -s ${CANESM_CONFIG_PATH}/../COMMON/basefile_diag   ] && cp ${CANESM_CONFIG_PATH}/../COMMON/basefile_diag   ${WRK_DIR}/basefile_diag   || bail "Could not extract basefile_diag"
@@ -232,8 +233,9 @@ sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$CCRNSRC/generic/env_setup_file:" ${WRK_DIR
 #sed -i "s:nemo_ver=.*:nemo_ver=${CANNEMO_SHA1}:g" ${WRK_DIR}/compile_${CANESM_RUNID}
 #sed -i "s:cancpl_ver=.*:cancpl_ver=${CANCPL_SHA1}:g" ${WRK_DIR}/compile_${CANESM_RUNID}
 
-# in make_diag_job
+# in make_diag_job and make_pool_job
 sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_diag_job_${CANESM_RUNID}
+sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_pool_job_${CANESM_RUNID}
 
 # in basefile_post
 sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_post
