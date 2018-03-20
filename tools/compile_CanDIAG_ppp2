@@ -369,7 +369,7 @@ time genabs *.f nolist float1 openmp dir=$RTEXTBLS/svpgm_float1
 fi
 # cd 
 ( \rm -rf $HMTMP/code_lspgm || : )
-[ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /space/hall2/sitestore/eccc/crd/ppp_src/Linux_executables64_3.2i_161/svpgm/f90split ] && cp -p /space/hall2/sitestore/eccc/crd/ppp_src/Linux_executables64_3.2i_161/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "Copied from /space/hall2/sitestore/eccc/crd/ppp_src/Linux_executables64_3.2i_161/svpgm/f90split " || :
+[ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split ] && cp -p /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "Copied from /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split " || :
 # [ ! -s "$RTEXTBLS/svpgm/dirplist" ] && echo "Missing $RTEXTBLS/svpgm/dirplist binary!" && [ -s /space/hall2/sitestore/eccc/crd/ppp_src/Linux_executables64_3.2i_161/svpgm/dirplist ] && cp -p /space/hall2/sitestore/eccc/crd/ppp_src/Linux_executables64_3.2i_161/svpgm/dirplist $RTEXTBLS/svpgm/dirplist && echo "Copied from /space/hall2/sitestore/eccc/crd/ppp_src/Linux_executables64_3.2i_161/svpgm/dirplist " || :
 [ -d "$OUTPUTQ/." ] && (cd $OUTPUTQ ; \rm -f libLOSUB* || : ) || :
 echo " " ; echo "==== End of generating archive libraries and executable binaries at - `date`"
