@@ -119,7 +119,8 @@ file="${basefn%.[0-9][0-9][0-9]}"
 ed="${basefn##*.}"
 
 # remove from RUNPATH
-rm -f $pfn
+chmod -R u+w $pfn
+rm -rf $pfn
 
 if [ -f "$pfn" ] ; then
 
