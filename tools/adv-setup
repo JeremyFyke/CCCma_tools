@@ -1,4 +1,5 @@
 #!/bin/bash
+set -x
 # Advanced canesm-setup
 # This script is called by setup-canesm, and is used to do the work of
 # setting up a run. setup-canesm just does the basic clone to /tmp, and then
@@ -239,7 +240,9 @@ sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_pool_job_${CANESM_RU
 
 # in basefile_post
 diagjob_sfx=diagjob_`echo ${FE_TRUE_HOST} | cut -f2 -d'-'`_$$
-sed -i -e "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" -e "s/\${runid}_diagjob/\${runid}_${diagjob_sfx}/g" ${WRK_DIR}/basefile_post
+echo diagjob_sfx=$diagjob_sfx
+sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_post
+sed -i "s/\${runid}_diagjob/\${runid}_${diagjob_sfx}/g" ${WRK_DIR}/basefile_post
 
 # Setup PPP compile script
 
