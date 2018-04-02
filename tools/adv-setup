@@ -215,7 +215,7 @@ esac
 # in make_job
 sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$CCRNSRC/generic/env_setup_file:" ${WRK_DIR}/make_job_${CANESM_RUNID}
 sed -i "s/JOBDESC=\".*_base:\(.*\)\"/JOBDESC=\"basefile_${CANESM_RUNID}:\1\"/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
-sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
+sed -i "s/^runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 CANESM_SHORT_SHA1=`echo ${CANESM_SHA1} | cut -c 1-8`
 CANNEMO_SHORT_SHA1=`echo ${CANNEMO_SHA1} | cut -c 1-8`
 CANCPL_SHORT_SHA1=`echo ${CANCPL_SHA1} | cut -c 1-8`
@@ -238,7 +238,7 @@ sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_diag_job_${CANESM_RU
 sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_pool_job_${CANESM_RUNID}
 
 # in basefile_post
-sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_post
+sed -i -e "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" -e "s/\${runid}_diagjob/\${runid}_diagjob_$$/g" ${WRK_DIR}/basefile_post
 
 # Setup PPP compile script
 
