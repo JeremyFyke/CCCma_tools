@@ -1,5 +1,4 @@
 #!/bin/bash
-set -x
 # Advanced canesm-setup
 # This script is called by setup-canesm, and is used to do the work of
 # setting up a run. setup-canesm just does the basic clone to /tmp, and then
@@ -234,13 +233,14 @@ sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$CCRNSRC/generic/env_setup_file:" ${WRK_DIR
 #sed -i "s:nemo_ver=.*:nemo_ver=${CANNEMO_SHA1}:g" ${WRK_DIR}/compile_${CANESM_RUNID}
 #sed -i "s:cancpl_ver=.*:cancpl_ver=${CANCPL_SHA1}:g" ${WRK_DIR}/compile_${CANESM_RUNID}
 
-# in make_diag_job and make_pool_job
-sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_diag_job_${CANESM_RUNID}
-sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_pool_job_${CANESM_RUNID}
+# in make_diag_job
+sed -i "s/^runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_diag_job_${CANESM_RUNID}
+
+# in make_pool_job
+sed -i "s/^runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_pool_job_${CANESM_RUNID}
 
 # in basefile_post
 diagjob_sfx=diagjob_`echo ${FE_TRUE_HOST} | cut -f2 -d'-'`_$$
-echo diagjob_sfx=$diagjob_sfx
 sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_post
 sed -i "s/\${runid}_diagjob/\${runid}_${diagjob_sfx}/g" ${WRK_DIR}/basefile_post
 
