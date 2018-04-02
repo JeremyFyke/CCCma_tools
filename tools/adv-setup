@@ -238,7 +238,8 @@ sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_diag_job_${CANESM_RU
 sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_pool_job_${CANESM_RUNID}
 
 # in basefile_post
-sed -i -e "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" -e "s/\${runid}_diagjob/\${runid}_diagjob_$$/g" ${WRK_DIR}/basefile_post
+diagjob_sfx=diagjob_`echo ${FE_TRUE_HOST} | cut -f2 -d'-'`_$$
+sed -i -e "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" -e "s/\${runid}_diagjob/\${runid}_${diagjob_sfx}/g" ${WRK_DIR}/basefile_post
 
 # Setup PPP compile script
 
