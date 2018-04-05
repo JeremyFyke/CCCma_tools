@@ -184,7 +184,7 @@ while true ; do
 	ln $file $filejh
       else
 	# otherwise, make a copy
-	cp -p $file $filejh
+	cp -Lrp $file $filejh
       fi
       if [ "$?" -ne 0 ] ; then
 	echo "$error in ACCESS: file $file has not been copied"
@@ -268,7 +268,7 @@ else
      ln $file $fn
    else
      # otherwise, make a copy
-     cp -p $file $fn
+     cp -Lrp $file $fn
    fi
    if [ "$?" -ne 0 ] ; then
      echo "$error in ACCESS: file $file has not been copied"

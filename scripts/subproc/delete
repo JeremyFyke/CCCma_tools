@@ -159,6 +159,6 @@ elif [ $? -eq 2 ]; then
 fi
 
 # Remove local file and links
-rm -f $fn $Lfn
+rm -rf $fn $Lfn
 
 exit
