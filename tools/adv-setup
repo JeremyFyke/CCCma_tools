@@ -201,9 +201,9 @@ esac
 [ -s ${CANESM_CONFIG_PATH}/make_diag_job     ] && cp ${CANESM_CONFIG_PATH}/make_diag_job     ${WRK_DIR}/make_diag_job_${CANESM_RUNID} || bail "Could not extract DIAG make_job"
 [ -s ${CANESM_CONFIG_PATH}/make_pool_job     ] && cp ${CANESM_CONFIG_PATH}/make_pool_job     ${WRK_DIR}/make_pool_job_${CANESM_RUNID} || bail "Could not extract POOL make_job"
 
-[ -s ${CONFIG_PATH}/COMMON/basefile_gcmpak ] && cp ${CANESM_CONFIG_PATH}/COMMON/basefile_gcmpak ${WRK_DIR}/basefile_gcmpak || bail "Could not extract basefile_gcmpak"
-[ -s ${CONFIG_PATH}/COMMON/basefile_diag   ] && cp ${CANESM_CONFIG_PATH}/COMMON/basefile_diag   ${WRK_DIR}/basefile_diag   || bail "Could not extract basefile_diag"
-[ -s ${CONFIG_PATH}/COMMON/basefile_post   ] && cp ${CANESM_CONFIG_PATH}/COMMON/basefile_post   ${WRK_DIR}/basefile_post   || bail "Could not extract basefile_post"
+[ -s ${CONFIG_PATH}/COMMON/basefile_gcmpak ] && cp ${CONFIG_PATH}/COMMON/basefile_gcmpak ${WRK_DIR}/basefile_gcmpak || bail "Could not extract basefile_gcmpak"
+[ -s ${CONFIG_PATH}/COMMON/basefile_diag   ] && cp ${CONFIG_PATH}/COMMON/basefile_diag   ${WRK_DIR}/basefile_diag   || bail "Could not extract basefile_diag"
+[ -s ${CONFIG_PATH}/COMMON/basefile_post   ] && cp ${CONFIG_PATH}/COMMON/basefile_post   ${WRK_DIR}/basefile_post   || bail "Could not extract basefile_post"
 
 [ -s ${CONFIG_PATH}/COMMON/basefile_rtd          ] && cp ${CONFIG_PATH}/COMMON/basefile_rtd          ${WRK_DIR}/basefile_rtd          || bail "Could not extract basefile_rtd"
 [ -s ${CONFIG_PATH}/COMMON/basefile_rtd_coupler  ] && cp ${CONFIG_PATH}/COMMON/basefile_rtd_coupler  ${WRK_DIR}/basefile_rtd_coupler  || bail "Could not extract basefile_rtd_coupler"
