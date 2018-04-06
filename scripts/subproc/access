@@ -268,7 +268,8 @@ else
      ln $file $fn
    else
      # otherwise, make a copy
-     cp -p $file $fn
+     cp -Lrp $file $fn
+     chmod -R u+w $fn
    fi
    if [ "$?" -ne 0 ] ; then
      echo "$error in ACCESS: file $file has not been copied"
