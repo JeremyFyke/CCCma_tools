@@ -200,6 +200,7 @@ esac
 [ -s ${CANESM_CONFIG_PATH}/compile-canesm.sh ] && cp ${CANESM_CONFIG_PATH}/compile-canesm.sh ${WRK_DIR}/compile_${CANESM_RUNID}       || bail "Could not extract compile script"
 [ -s ${CANESM_CONFIG_PATH}/make_diag_job     ] && cp ${CANESM_CONFIG_PATH}/make_diag_job     ${WRK_DIR}/make_diag_job_${CANESM_RUNID} || bail "Could not extract DIAG make_job"
 [ -s ${CANESM_CONFIG_PATH}/make_pool_job     ] && cp ${CANESM_CONFIG_PATH}/make_pool_job     ${WRK_DIR}/make_pool_job_${CANESM_RUNID} || bail "Could not extract POOL make_job"
+[ -s ${CANESM_CONFIG_PATH}/save_restart_files ] && cp ${CANESM_CONFIG_PATH}/save_restart_files ${WRK_DIR}/save_restart_files_${CANESM_RUNID} && rs_script=1 || rs_script=0
 
 [ -s ${CONFIG_PATH}/COMMON/basefile_gcmpak ] && cp ${CONFIG_PATH}/COMMON/basefile_gcmpak ${WRK_DIR}/basefile_gcmpak || bail "Could not extract basefile_gcmpak"
 [ -s ${CONFIG_PATH}/COMMON/basefile_diag   ] && cp ${CONFIG_PATH}/COMMON/basefile_diag   ${WRK_DIR}/basefile_diag   || bail "Could not extract basefile_diag"
@@ -213,8 +214,7 @@ if [ "$CANESM_CONFIG" == "ESM" ] ; then
   [ -s ${CONFIG_PATH}/COMMON/basefile_nemo_rbld    ] && cp ${CONFIG_PATH}/COMMON/basefile_nemo_rbld     ${WRK_DIR}/basefile_nemo_rbld     || bail "Could not extract basefile_nemo_rbld"
 fi
 
-[ -s ${CONFIG_PATH}/COMMON/make_merged_diag_deck ] && cp ${CONFIG_PATH}/../COMMON/make_merged_diag_deck ${WRK_DIR}/make_merged_diag_deck || bail "Could not extract make_merged_diag_deck"
-[ -s ${CONFIG_PATH}/save_restart_files ] && cp ${CONFIG_PATH}/save_restart_files ${WRK_DIR}/save_restart_files_${CANESM_RUNID} && rs_script=1 || rs_script=0
+[ -s ${CONFIG_PATH}/COMMON/make_merged_diag_deck ] && cp ${CONFIG_PATH}/COMMON/make_merged_diag_deck ${WRK_DIR}/make_merged_diag_deck || bail "Could not extract make_merged_diag_deck"
 
 # Do some substitutions like inserting RUNID and the path to source
 # in make_job
