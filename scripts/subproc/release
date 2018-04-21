@@ -48,7 +48,7 @@ file_list=$@
 for file in $file_list
 do 
   Lfn=".""$file""_Link"
-#  chmod -R u+w $file
+  chmod -R u+w $file 
   rm -rf $file ${file}_Copied_Lines $Lfn 
 done
 
