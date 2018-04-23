@@ -129,14 +129,6 @@ if [ -f "$pfn" ] ; then
 
 fi
 
-# Assign variables with the values of HOME and JHOME that have any
-# trailing slash removed, to be used in the following comparison
-jhomenoslash=`echo $JHOME|sed 's/\/$//'`
-homenoslash=`echo $HOME|sed 's/\/$//'`
-# If JHOME is set and not equal to HOME then JHOME is in use
-if [ -n "$JHOME" -a x"$jhomenoslash" != x"$homenoslash" ]; then
-  DATAPATH_DB="$JHOME/jhome_datapath.db"
-fi
 # replace colons with spaces
 DATAPATH_DB=`echo $DATAPATH_DB | sed 's/:/ /g'`
 
