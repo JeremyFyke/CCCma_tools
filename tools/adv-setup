@@ -164,7 +164,7 @@ if [ -s "$CCRNSRC/generic/raw_env_setup_file" ] ; then
     mv $CCRNSRC/generic/env_setup_file $WRK_DIR
     # add local datapath_db
     datapath_db0=`basename $DATAPATH_DB`
-    echo "export $RUNPATH/$datapath_db0:$DATAPATH_DB" >> $WRK_DIR/env_setup_file
+    echo "export DATAPATH_DB=\"$RUNPATH/$datapath_db0:$DATAPATH_DB\"" >> $WRK_DIR/env_setup_file
     ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
 else
     bail "Expected $CCRNSRC/generic/raw_env_setup_file file is missing!"

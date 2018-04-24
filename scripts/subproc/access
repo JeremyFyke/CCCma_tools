@@ -139,7 +139,7 @@ if [ -e "$fn" ] ; then
 fi
 
 # replace colons with spaces
-DATAPATH_DBs=`echo $DATAPATH_DBs | sed 's/:/ /g'`
+DATAPATH_DBs=`echo $DATAPATH_DB | sed 's/:/ /g'`
 # number of databases
 ndbs=`echo $DATAPATH_DBs | wc -w`
 # 1st database
@@ -165,7 +165,21 @@ while true ; do
   if [ $status -eq 0 ]; then
     # fdb was successful and file is found in the current database
     if [ "$DATAPATH_DB" != "$DATAPATH_DB1" ] ; then
-      # If file does not originate from DATAPATH_DB1, save it in DATAPATH_DB1
+      # If file does not originate from DATAPATH_DB1, copy and save it in DATAPATH_DB1
+      file1=$RUNPATH/`basename $file`
+      if samefs $file $file1 ; then
+	# if files reside on the same file system, make a hard link
+	ln $file $file1
+      else
+	# otherwise, make a copy
+	cp -rp $file $file1
+      fi
+      if [ "$?" -ne 0 ] ; then
+	echo "$error in ACCESS: file $file has not been copied"
+	echo "                  into $file1"
+	exit $level
+      fi
+      file=$file1
       DATAPATH_DB=$DATAPATH_DB1
       export DATAPATH_DB
       ntrymax1=50 # maximum number of attempts to save file name in the database

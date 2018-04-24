@@ -139,10 +139,10 @@ case "$pfn" in
 esac
 
 # replace colons with spaces
-DATAPATH_DB=`echo $DATAPATH_DB | sed 's/:/ /g'`
+DATAPATH_DBs=`echo $DATAPATH_DB | sed 's/:/ /g'`
 
 # use the first database in the list
-DATAPATH_DB=`echo $DATAPATH_DB | cut -f1 -d' '`
+DATAPATH_DB=`echo $DATAPATH_DBs | cut -f1 -d' '`
 export DATAPATH_DB
 
 # create an empty database if it does not exist
