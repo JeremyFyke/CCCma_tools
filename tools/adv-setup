@@ -164,10 +164,7 @@ if [ -s "$CCRNSRC/generic/raw_env_setup_file" ] ; then
     mv $CCRNSRC/generic/env_setup_file $WRK_DIR
 
     # prepend local database to master database (assumed to be last if mutliple databases are used)
-    echo DATAPATH_DB=$DATAPATH_DB
-    DATAPATH_DB=${DATAPATH_DB##*:}
-    DATAPATH_DB_BASE=`basename $DATAPATH_DB`
-    echo "export DATAPATH_DB=\"$RUNPATH/$DATAPATH_DB_BASE:$DATAPATH_DB\"" >> $WRK_DIR/env_setup_file
+    echo "export DATAPATH_DB=\"$RUNPATH/datapath_local.db:\$DATAPATH_DB\"" >> $WRK_DIR/env_setup_file
     ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
 else
     bail "Expected $CCRNSRC/generic/raw_env_setup_file file is missing!"
