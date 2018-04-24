@@ -190,7 +190,7 @@ fi
 CONFIG_PATH="${CCRNSRC}/CanESM/CONFIG"
 case $CANESM_CONFIG in
     ESM)       CANESM_CONFIG_PATH="${CONFIG_PATH}/ESM/" ;;
-    AMIP)      CANESM_CONFIG_PATH="${CONFIG_PATH}/CanESM/CONFIG/AMIP/" ;;
+    AMIP)      CANESM_CONFIG_PATH="${CONFIG_PATH}/AMIP/" ;;
                      *) bail "Invalid configuration --> $arg <-- ...config MUST be 'ESM' or 'AMIP'." ;;
 esac
 
