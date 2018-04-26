@@ -163,8 +163,9 @@ if [ -s "$CCRNSRC/generic/raw_env_setup_file" ] ; then
     cat $CCRNSRC/generic/raw_env_setup_file >> $CCRNSRC/generic/env_setup_file
     mv $CCRNSRC/generic/env_setup_file $WRK_DIR
 
-    # prepend local database to the master database
-    echo "export DATAPATH_DB=\"\$RUNPATH/datapath_local.db:\$DATAPATH_DB\"" >> $WRK_DIR/env_setup_file
+#     # prepend local database to the master database
+#     echo "export DATAPATH_DB=\"\$RUNPATH/datapath_local.db:\$DATAPATH_DB\"" >> $WRK_DIR/env_setup_file
+
     ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
 else
     bail "Expected $CCRNSRC/generic/raw_env_setup_file file is missing!"
@@ -213,8 +214,8 @@ esac
 [ -s ${CONFIG_PATH}/COMMON/basefile_rtd_coupler  ] && cp ${CONFIG_PATH}/COMMON/basefile_rtd_coupler  ${WRK_DIR}/basefile_rtd_coupler  || bail "Could not extract basefile_rtd_coupler"
 
 if [ "$CANESM_CONFIG" == "ESM" ] ; then
-  [ -s ${CONFIG_PATH}/COMMON/basefile_rtd_nemo     ] && cp ${CONFIG_PATH}/COMMON/basefile_rtd_nemo     ${WRK_DIR}/basefile_rtd_nemo     || bail "Could not extract basefile_rtd_nemo"
-  [ -s ${CONFIG_PATH}/COMMON/basefile_nemo_rbld    ] && cp ${CONFIG_PATH}/COMMON/basefile_nemo_rbld     ${WRK_DIR}/basefile_nemo_rbld     || bail "Could not extract basefile_nemo_rbld"
+  [ -s ${CONFIG_PATH}/COMMON/basefile_rtd_nemo   ] && cp ${CONFIG_PATH}/COMMON/basefile_rtd_nemo     ${WRK_DIR}/basefile_rtd_nemo     || bail "Could not extract basefile_rtd_nemo"
+  [ -s ${CONFIG_PATH}/COMMON/basefile_nemo_rbld  ] && cp ${CONFIG_PATH}/COMMON/basefile_nemo_rbld    ${WRK_DIR}/basefile_nemo_rbld    || bail "Could not extract basefile_nemo_rbld"
 fi
 
 [ -s ${CONFIG_PATH}/COMMON/make_merged_diag_deck ] && cp ${CONFIG_PATH}/COMMON/make_merged_diag_deck ${WRK_DIR}/make_merged_diag_deck || bail "Could not extract make_merged_diag_deck"
