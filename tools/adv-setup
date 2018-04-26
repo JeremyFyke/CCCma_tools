@@ -230,8 +230,8 @@ CANCPL_SHORT_SHA1=`echo ${CANCPL_SHA1} | cut -c 1-8`
 sed -i "s/nemo_exec=.*/nemo_exec=mc_${CANESM_RUNID}_nemo.exe/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 sed -i "s:nemo_repo=.*:nemo_repo=${CCRNSRC}/CanESM/CanNEMO/:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 sed -i "s:cancpl_repo=.*:cancpl_repo=${CCRNSRC}/CanESM/CanCPL/:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
-sed -i "s:nemo_ver=.*:nemo_ver=${CANNEMO_SHA1}:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
-sed -i "s:cancpl_ver=.*:cancpl_ver=${CANCPL_SHA1}:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
+#sed -i "s:nemo_ver=.*:nemo_ver=${CANNEMO_SHA1}:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
+#sed -i "s:cancpl_ver=.*:cancpl_ver=${CANCPL_SHA1}:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 
 # in compile script
 sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$CCRNSRC/generic/env_setup_file:" ${WRK_DIR}/compile_${CANESM_RUNID}
