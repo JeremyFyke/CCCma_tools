@@ -739,6 +739,7 @@ fi
 besc='' ; export besc
 TMPFS='' ; export TMPFS
 bexfer='' ; export bexfer
+fexfer='' ; export fexfer
 #  * Check for variables setting.
 
     touch job.info.awk0
@@ -977,7 +978,7 @@ end_of_awk_script
           if ( $0 ~ /^ *if +\[/ ) { print }
           if ( $0 ~ /^ *else *$/ ) { print ":\n" $0 }
           if ( $0 ~ /^ *fi *$/ ) { print ":\n" $0}
-          if ( $0 ~ /flabel +=|flabel= +|nqsext +=|nqsext= +|nqsprfx +=|nqsprfx= +|runid +=|runid= +|run +=|run= +|RCMRUN +=|RCMRUN= +|USRXBIN +=|USRXBIN= +|reset_jhome +=|reset_jhome= +|JHOME +=|JHOME= +|crawork +=|crawork= +|mdest +=|mdest= +|[sgp ]time +=|[sgp ]time= +|nnodex +=|nnodex= +|nprocx +=|nprocx= +|initmem +=|initmem= +|memory[0-9]* +=|memory[0-9]*= +|queue +=|queue= +|bexfer +=|bexfer= +|jobname +=|jobname= +|TMPFS +=|TMPFS= +/ && $0 !~ /^ *#/ ) {print "Submit3: Error in awk; improper assignment syntax: \"" $0 "\"\nexit 1";exit 7}
+          if ( $0 ~ /flabel +=|flabel= +|nqsext +=|nqsext= +|nqsprfx +=|nqsprfx= +|runid +=|runid= +|run +=|run= +|RCMRUN +=|RCMRUN= +|USRXBIN +=|USRXBIN= +|reset_jhome +=|reset_jhome= +|JHOME +=|JHOME= +|crawork +=|crawork= +|mdest +=|mdest= +|[sgp ]time +=|[sgp ]time= +|nnodex +=|nnodex= +|nprocx +=|nprocx= +|initmem +=|initmem= +|memory[0-9]* +=|memory[0-9]*= +|queue +=|queue= +|bexfer +=|bexfer= +|fexfer +=|fexfer= +|jobname +=|jobname= +|TMPFS +=|TMPFS= +/ && $0 !~ /^ *#/ ) {print "Submit3: Error in awk; improper assignment syntax: \"" $0 "\"\nexit 1";exit 7}
           if ( $0 ~ /auto +=|auto= +|besc +=|besc= +|delaymin +=|delaymin= +|premtn +=|premtn= +|phys_nodex +=|phys_nodex= +|geometryx +=|geometryx= +|nextjob +=|nextjob= +|[sv ]vic +=|[sv ]vic= +/ && $0 !~ /^ *#/ ) {print "Submit3: Error in awk; improper assignment syntax: \"" $0 "\"\nexit 1";exit 7}
           if ( $0 ~ /auto=/ ) {print}
           if ( $0 ~ /nonqs=/ ) {print}
@@ -1026,6 +1027,11 @@ end_of_awk_script
             }
            }
           if ( $0 ~ /bexfer=/ ) { 
+            if ( $0 !~ /^#.*/ ) {
+             print 
+            }
+           }
+          if ( $0 ~ /fexfer=/ ) { 
             if ( $0 !~ /^#.*/ ) {
              print 
             }
@@ -1080,7 +1086,7 @@ end_of_awk_script
   nextjob=off
   time=600
   memory=250mb
-  export jobname nextjob time memory queue vic svvic besc TMPFS bexfer
+  export jobname nextjob time memory queue vic svvic besc TMPFS bexfer fexfer
   # X5minmem_mb=100
   if [ -s job.info ] ; then
    # echo 'job.info:' ; cat job.info ; echo '---- end of job.info ---'
@@ -1136,6 +1142,7 @@ end_of_awk_script
    #     [ -n "$auto" ] && echo "auto=$auto" >> ./job.info_sh
    #     [ -n "$flabel" ] && echo "flabel=$flabel" >> ./job.info_sh
    echo '[ -n "$bexfer" ] && echo "bexfer=$bexfer" >> ./job.info_sh
+         [ -n "$fexfer" ] && echo "fexfer=$fexfer" >> ./job.info_sh
          [ -n "$jobname" ] && echo "jobname=$jobname" >> ./job.info_sh
          [ -n "$nextjob" ] && echo "nextjob=$nextjob" >> ./job.info_sh
          [ -n "$crawork" ] && echo "crawork=$crawork" >> ./job.info_sh
@@ -1187,6 +1194,7 @@ end_of_awk_script
    # SKIP: [ -n "$morigin" ] && echo "morigin=$morigin" >> ./job.info0_sh
    touch job.info0_ext
    echo '[ -n "$bexfer" ] && echo "bexfer=$bexfer" >> ./job.info0_sh
+         [ -n "$fexfer" ] && echo "fexfer=$fexfer" >> ./job.info0_sh
          [ -n "$jobname" ] && echo "jobname=$jobname" >> ./job.info0_sh
          [ -n "$flabel" ] && echo "flabel=$flabel" >> ./job.info0_sh
          [ -n "$nextjob" ] && echo "nextjob=$nextjob" >> ./job.info0_sh

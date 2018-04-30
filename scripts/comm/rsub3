@@ -67,6 +67,11 @@
 #pr
 #pr     p2/ppp2                   = switch to execute job on ppp2.
 #pr
+#pr     pp                        = Generic switch targeting "ppp1/ppp2" if invoked
+#pr                                 from platforms associated with "halla/hallb", 
+#pr                                 respectively.
+#pr                                (Decison is based on "HDNODE" active setting)
+#pr
 #pr     ha/hadar                  = switch to execute job on the IBM (hadar).
 #pr
 #pr     pha                       = switch to execute job on the IBM (hadar) targeting 
@@ -172,8 +177,6 @@ do
       lxsrv|lxsrv2|lxsrvnew|lxwrk1|lxwrk2|lx[0-9][0-9]|ltop[0-9][0-9]) dest=${dest:=$arg} ;;
       lxlp[0-9][0-9]) dest=${dest:=$arg} ;;
 #                               victest) dest=${dest:=$arg} ;;
-    mamccc) dest=${dest:='mamccc'}            ;;
-    odin) dest=${dest:='odin'}            ;;
       resume) resume='resume'                             ;;
       nonqs) nonqs='nonqs'                             ;;
      topdog) topdog='yes'                               ;;
@@ -183,6 +186,13 @@ do
     continue) continue='continue'                         ;;
          log) log='log'                                   ;;
       script) script='script'                             ;;
+       pp) if [ "$HDNODE" = 'hare' -o "$HDNODE" = 'eccc-ppp1' ] ; then
+            dest=${dest:='ppp1'}
+           elif [ "$HDNODE" = 'brooks' -o "$HDNODE" = 'eccc-ppp2' ] ; then
+            dest=${dest:='ppp2'}
+           else
+            fn=${fn:=$arg}
+           fi ;;
         *) fn=${fn:=$arg} ;;
   esac
 done

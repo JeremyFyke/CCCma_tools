@@ -138,19 +138,11 @@ case "$pfn" in
       echo "  Abort in SAVE: File ${pfn} contains illegal characters." ; exit 1 ;;
 esac
 
-# Assign variables with the values of HOME and JHOME that have any
-# trailing slash removed, to be used in the following comparison
-jhomenoslash=`echo $JHOME|sed 's/\/$//'`
-homenoslash=`echo $HOME|sed 's/\/$//'`
-# If JHOME is set and not equal to HOME then JHOME is in use
-if [ -n "$JHOME" -a x"$jhomenoslash" != x"$homenoslash" ]; then
-  DATAPATH_DB="$JHOME/jhome_datapath.db"
-fi
 # replace colons with spaces
-DATAPATH_DB=`echo $DATAPATH_DB | sed 's/:/ /g'`
+DATAPATH_DBs=`echo $DATAPATH_DB | sed 's/:/ /g'`
 
 # use the first database in the list
-DATAPATH_DB=`echo $DATAPATH_DB | cut -f1 -d' '`
+DATAPATH_DB=`echo $DATAPATH_DBs | cut -f1 -d' '`
 export DATAPATH_DB
 
 # create an empty database if it does not exist
@@ -162,7 +154,7 @@ fi
 
 #  * Generate the edition number 
 if [ -n "$ed" ] ; then 
-    # If edition number is suppled, check if file exists 
+    # If edition number is supplied, check if file exists 
     # with this edition number and abort if so
     ed=`echo $ed | $AWK '{printf "%03d",$1}'`
     fdb -t exists $pfn $ed
@@ -198,7 +190,7 @@ if [ ! -d "${RUNPATH}/." ] ; then
 fi
 
 #  * Verify that file to be saved exists.
-if [ ! -f "$fn" ] ; then
+if [ ! -f "$fn" -a ! -d "$fn" ] ; then
   echo "$error in SAVE: file $fn does not exist"
   exit 1
 fi

@@ -15,7 +15,7 @@ RUNID_ROOT="$RUNPATH_ROOT/users/`whoami`/${runid_env}" ; export RUNID_ROOT
 PROD_HMPATH="$HOME/PRODUCTION/${runid_env}" ; export PROD_HMPATH
 RUNPATH_USER="$RUNID_ROOT/data" ; export RUNPATH_USER
 RUNPATH="$RUNID_ROOT/data" ; export RUNPATH
-CCRNTMP="$RUNPATH_ROOT/../ccrn_tmp" ; export CCRNTMP
+CCRNTMP=${CCRNTMP:-"$RUNPATH_ROOT/../ccrn_tmp"} ; export CCRNTMP
 BERUNPATH="/space/hall1/work/eccc/crd/ccrn/users/$USER" ; export BERUNPATH
 DATAPATH_DB="/space/hall1/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp1.db" ; export DATAPATH_DB
 SITE_ID='DrvlSC' ; export SITE_ID
@@ -61,6 +61,7 @@ OSbin=`$SCRIPTS/subproc/ostarget bin`
 OSexec=`$SCRIPTS/subproc/ostarget executables`
 CCCQSUB='cccqsub' ; export CCCQSUB
 EVF90='ifort_161' ; export EVF90
+PATH=`echo $PATH | sed -e 's/^\/home\/ords\/.*\/diag.*:\.://'`
 if [ -z "$DFLTPATH" ] ; then
    DFLTPATH='/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games' ; export DFLTPATH
 fi
@@ -188,8 +189,8 @@ RMTSV="$CCRN" ; export RMTSV
 
 if [ -n "$SSH_TTY" ] ; then
  :
- unalias ll h cls cwl cdferd cdfedd cdfetmp hrq brq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
- unset -f ll h cls cwl cdferd cdfedd cdfetmp hrq brq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
+ unalias ll h cls cwl cdferd cdfedd cdfetmp emacs hrq brq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
+ unset -f ll h cls cwl cdferd cdfedd cdfetmp emacs hrq brq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
 #ls () { /bin/ls -xF "$@" ; }
  alias ll='/bin/ls -al'
  alias h='history'
@@ -199,6 +200,7 @@ if [ -n "$SSH_TTY" ] ; then
  alias cdferd='cd $RUNPATH'
  alias cdfedd='cd $DATAPATH'
  alias cdfetmp='cd $CCRNTMP'
+ alias emacs='wemacs -nw '
  alias hrq=' felxq hare '
  alias brq=' felxq brooks '
  alias p1q=' felxq eccc-ppp1 '

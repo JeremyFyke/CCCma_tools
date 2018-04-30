@@ -138,23 +138,12 @@ if [ -e "$fn" ] ; then
   exit $level
 fi
 
-# Assign variables with the values of HOME and JHOME that have any
-# trailing slash removed, to be used in the following comparison
-jhomenoslash=`echo $JHOME|sed 's/\/$//'`
-homenoslash=`echo $HOME|sed 's/\/$//'`
-# If JHOME is set and not equal to HOME then JHOME is in use
-if [ -n "$JHOME" -a x"$jhomenoslash" != x"$homenoslash" ]; then
-  JHOME_in_use="on"
-  DATAPATH_DB_JHOME=$JHOME/jhome_datapath.db
-  DATAPATH_DBs="$DATAPATH_DB_JHOME $DATAPATH_DB"
-else
-  JHOME_in_use="off"
-  DATAPATH_DBs=$DATAPATH_DB
-fi
 # replace colons with spaces
-DATAPATH_DBs=`echo $DATAPATH_DBs | sed 's/:/ /g'`
+DATAPATH_DBs=`echo $DATAPATH_DB | sed 's/:/ /g'`
 # number of databases
 ndbs=`echo $DATAPATH_DBs | wc -w`
+# 1st database
+DATAPATH_DB1=`echo $DATAPATH_DBs | cut -f1 -d' '`
 
 #  * Loop over all databases until file is found
 ndb=0
@@ -175,48 +164,6 @@ while true ; do
   echo status=$status $file
   if [ $status -eq 0 ]; then
     # fdb was successful and file is found in the current database
-    if [ "$JHOME_in_use" = "on" -a "$DATAPATH_DB" != "$DATAPATH_DB_JHOME" ] ; then
-      # If file originates from outside of JHOME, copy it into JHOME
-      # directory and make the entry in the JHOME database.
-      filejh=$RUNPATH/`basename $file`
-      if samefs $file $filejh ; then
-	# if files reside on the same file system, make a hard link
-	ln $file $filejh
-      else
-	# otherwise, make a copy
-	cp -p $file $filejh
-      fi
-      if [ "$?" -ne 0 ] ; then
-	echo "$error in ACCESS: file $file has not been copied"
-	echo "                  into $filejh"
-	exit $level
-      fi
-      file=$filejh
-      # Make the entry into the JHOME database
-      DATAPATH_DB=$DATAPATH_DB_JHOME
-      export DATAPATH_DB
-      ntrymaxjh=50 # maximum number of attempts to save file name in the database
-      ntryjh=1
-      while true ; do
-	fdb save -a $file && status="$?" || status="$?"
-	echo status=$status $file
-	if [ $status -ne 0 ]; then
-	  if [ $ntryjh -gt $ntrymaxjh ] ; then
-	    echo "  Abort in ACCESS: Unable to save $file in database $DATAPATH_DB ntryjh=$ntryjh status=$status ndb=$ndb"
-	    echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER  "Abort in SAVE: Unable to save $file in database $DATAPATH_DB ntryjh=$ntryjh status=$status ndb=$ndb" >> ${DATAPATH_DB}_failures.txt
-	    # fdb failed.
-	    exit # 1
-	  else
-	    echo "Warning in ACCESS: Unable to save $file in database $DATAPATH_DB ntryjh=$ntryjh status=$status ndb=$ndb"
-	    echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER  "Warning in SAVE: Unable to save $file in database $DATAPATH_DB ntryjh=$ntryjh status=$status ndb=$ndb" >> ${DATAPATH_DB}_failures.txt
-	    sleep 10
-	  fi
-	else
-	  break
-	fi
-	ntryjh=$((ntryjh+1))
-      done
-    fi
     break 2 # break out 2 loop levels up
   elif [ $status -eq 1 ]; then
     # fdb was successful but file is not in the current database
@@ -268,7 +215,8 @@ else
      ln $file $fn
    else
      # otherwise, make a copy
-     cp -p $file $fn
+     cp -Lrp $file $fn
+     chmod -R u+w $fn
    fi
    if [ "$?" -ne 0 ] ; then
      echo "$error in ACCESS: file $file has not been copied"

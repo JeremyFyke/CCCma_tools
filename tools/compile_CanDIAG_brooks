@@ -144,12 +144,21 @@ fi
 #---------------------------------------------
 # Compare lssub directory to reference version 
 if [ "$comp_full" == "no" ]; then
- # this cmd, produces sha1sums for all files under the lssub directory of the 
- #  reference directory and then compares them to those in the run's lssub dir.
- #  If any change is noted in the code, the compilation script will set comp_full="yes",
- #  which will make the script recompile everything.
- find $CANDIAG_REF_PATH/CanESM/CanDIAG/lssub/ -type f -print0 | xargs -0 sha1sum |
- sed "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" | sha1sum -c - --quiet || comp_full="yes"
+ # this sequence of commands produces a list of files in the user's lssub directory
+ # and then checks if these are all in the reference directory. If any of these files
+ # are not contained in the reference dir, it tells the script that a full compilation is 
+ # required. If all files are present in the ref dir, it then compares the checksums 
+ # between the two and if any are different, activates full compilation, else an incremental
+ # compilation is used.
+ lssub_files=`find ${CCRNSRC}/CanESM/CanDIAG/lssub/ -type f -print0 | xargs -0`
+ echo ${lssub_files} | sed "s#${CCRNSRC}#${CANDIAG_REF_PATH}#g" | xargs ls > /dev/null 2>&1
+ if [ $? != 0 ]; then 
+  # new file present
+  comp_full="yes"
+ else
+  # all files in ${CCRNSRC}/CanESM/CanDIAG/lssub/ are in the ref dir, compare checksums
+  sha1sum $lssub_files | sed "s#${CCRNSRC}#${CANDIAG_REF_PATH}#g" | sha1sum -c - --quiet || comp_full="yes"
+ fi
 fi 
 
 if [ "$comp_full" == "no" ]; then
@@ -296,8 +305,8 @@ else
  # compare to reference directory and only compile if necessary
  echo "comparing RTEXTBLS/svpgm programs to reference directory"
  svcomp_parmsub="no"
- sha1sum $CANDIAG_REF_PATH/CanESM/CanDIAG/lspgm/diag/init/parmsub.f |
- sed "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" | sha1sum -c - --quiet || svcomp_parmsub="yes"
+ sha1sum $CCRNSRC/CanESM/CanDIAG/lspgm/diag/init/parmsub.f |
+ sed "s#${CCRNSRC}#${CANDIAG_REF_PATH}#g" | sha1sum -c - --quiet || svcomp_parmsub="yes"
 
  if [ "$svcomp_parmsub" == "no" ]; then
   # link
@@ -318,16 +327,34 @@ if [ "$comp_full" == "yes" ]; then
  # compile all files regardless
  time genabs *.f float2 nolist dir=$RTEXTBLS/svpgm
 else
+ # check for new files
+ compare_list=""
+ for f in `ls $CCRNSRC/CanESM/CanDIAG/lspgm/local/sv/*.f`; do
+  echo $f | sed "s#${CCRNSRC}#${CANDIAG_REF_PATH}#g" | xargs ls > /dev/null 2>&1
+  if [ $? != 0 ]; then
+   # f isn't present in the ref dir, compile it
+   echo $f >> compile_list
+  else
+   # f is present in ref dir, prep for comparison
+   compare_list=${compare_list}" "${f}
+  fi 
+ done
+
  # compare to refence directory
- sha1sum $CANDIAG_REF_PATH/CanESM/CanDIAG/lspgm/local/sv/*.f |  # produce reference checksums
- sed "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" |                     # set up comparison to check for changes in src
+ [ ! -z "$compare_list" ] && sha1sum $compare_list | 	# calculate checksums for files to be compared
+ sed "s#${CCRNSRC}#${CANDIAG_REF_PATH}#g" |            	# set up comparison to check if files have been altered
  sha1sum -c - | awk '{
   if ($2=="OK") print substr($1,1,length($1)-1) > "link_list"; 
-  else if ($2=="FAILED") print substr($1,1,length($1)-1) > "compile_list"
- }' -   # produce list of files to link and compile
+  else if ($2=="FAILED") print substr($1,1,length($1)-1) >> "compile_list"
+ }' -   # produce list of files to link and append to compile_list
+ # note that the above files will have paths refering to the ref dir;
+ #  swap them out
+ [ -e compile_list ] && sed -i "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" compile_list
+ [ -e link_list ] && sed -i "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" link_list
 
  # compile necessary files
  if [ -e compile_list ]; then 
+  # compile
   time genabs $(cat compile_list) float2 nolist dir=$RTEXTBLS/svpgm
   rm compile_list
  fi
@@ -365,29 +392,45 @@ if [ "$comp_full" == "yes" ]; then
 
 else
 # compare to reference directory
- ## create list of program sha1sums for comparison 
- TMP_CANDIAG_SHA_FILE_LOPGM=/tmp/ref_dir_lspgm_sha1s_$$
- /usr/bin/find $CANDIAG_REF_PATH/CanESM/CanDIAG/lspgm/diag -name '*.vd' -type f -print0 | xargs -0 sha1sum > $TMP_CANDIAG_SHA_FILE_LOPGM
- /usr/bin/find $CANDIAG_REF_PATH/CanESM/CanDIAG/lspgm/diag/init/ -name '*.f' -type f -print0 | xargs -0 sha1sum >> $TMP_CANDIAG_SHA_FILE_LOPGM
+ # build list of files to be considered 
+ lspgm_diag_files=`/usr/bin/find $CCRNSRC/CanESM/CanDIAG/lspgm/diag -name '*.vd' -type f`
+ lspgm_diag_files=${lspgm_diag_files}" "`/usr/bin/find $CCRNSRC/CanESM/CanDIAG/lspgm/diag/init/ -name '*.f'` 
  if [ -d "$CCRNSRC/source/lspgm/asis/." ] ; then
-  /usr/bin/find $CANDIAG_REF_PATH/CanESM/CanDIAG/lspgm/asis/ -name '*.f' -type f -print0 | xargs -0 sha1sum >> $TMP_CANDIAG_SHA_FILE_LOPGM 
- fi
- sed -i "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" $TMP_CANDIAG_SHA_FILE_LOPGM
- 
- ## create two separate lists, one for files to recompile, and another to link to ref repo
- sha1sum -c $TMP_CANDIAG_SHA_FILE_LOPGM | awk '{
-  if ($2=="OK") print substr($1,1,length($1)-1) > "link_list"; 
-  else if ($2=="FAILED") print substr($1,1,length($1)-1) > "compile_list"
- }' -
- rm $TMP_CANDIAG_SHA_FILE_LOPGM 
+  lspgm_diag_files=${lspgm_diag_files}" "`/usr/bin/find $CCRNSRC/CanESM/CanDIAG/lspgm/asis/ -name '*.f' -type f` 
+ fi 
 
- ## copy necessary files into currect directory for compilation, else they will be linked
+ # check for new files 
+ compare_list=""
+ for f in $lspgm_diag_files; do
+  echo $f | sed "s#${CCRNSRC}#${CANDIAG_REF_PATH}#g" | xargs ls > /dev/null 2>&1
+  if [ $? != 0 ]; then
+   # f isn't present in the ref dir, compile it
+   echo $f >> compile_list
+  else
+   # f is present in ref dir, prep for comparison
+   compare_list=${compare_list}" "${f}
+  fi 
+ done
+
+ # compare to reference directory
+ [ ! -z "$compare_list" ] && sha1sum $compare_list | 	# calculate checksums for files to be compared
+ sed "s#${CCRNSRC}#${CANDIAG_REF_PATH}#g" |            	# set up comparison to check if files have been altered
+ sha1sum -c - | awk '{
+  if ($2=="OK") print substr($1,1,length($1)-1) > "link_list"; 
+  else if ($2=="FAILED") print substr($1,1,length($1)-1) >> "compile_list"
+ }' -   # produce list of files to link and append to compile_list
+ # note that the above files will have paths refering to the ref dir;
+ #  these are swapped out below
+ [ -e compile_list ] && sed -i "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" compile_list
+ [ -e link_list ] && sed -i "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" link_list
+
+ # copy necessary files into currect directory for compilation, else they will be linked
  if [ ! -e compile_list ]; then
   echo "lopgm_r8i8 files unchanged... will be linked to precompiled repo"
  else 
   echo "lopgm_r8i8 files have been altered... necessary files will be copied and compiled"
  
-  ## copy files for compilation
+  # copy files for compilation
   for fl in $(cat compile_list); do
    cp $fl .
   done
@@ -434,8 +477,7 @@ woof
 fi
 
 if [ -e link_list ]; then 
-# link to unchanged executables to ref repo
-
+ # link to unchanged executables to ref repo
  for fl in $(cat link_list); do 
   if [[ $fl == *.f ]]; then ln -s $CANDIAG_REF_PATH/executables/lopgm_r8i8/$(basename $fl .f) /$RTEXTBLS/lopgm_r8i8/$(basename $fl .f)
   elif [[ $fl == *.vd ]]; then ln -s $CANDIAG_REF_PATH/executables/lopgm_r8i8/$(basename $fl .vd) /$RTEXTBLS/lopgm_r8i8/$(basename $fl .vd)
@@ -483,14 +525,19 @@ if [ "$model_float1_mode" = 'yes' ] ; then
   TMP_CANDIAG_SHA_FILE_LOPGM=/tmp/ref_dir_svpgm_fl1_sha1s_$$
   touch $TMP_CANDIAG_SHA_FILE_LOPGM
   for prog in $List; do
-   /usr/bin/find -L $CANDIAG_REF_PATH/source/lspgm/diag -name "${prog}.vd" -type f -print0 | xargs -0 sha1sum |
-   sed "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" >> $TMP_CANDIAG_SHA_FILE_LOPGM 
+   /usr/bin/find -L $CCRNSRC/source/lspgm/diag -name "${prog}.vd" -type f -print0 | xargs -0 sha1sum |
+   sed "s#${CCRNSRC}#${CANDIAG_REF_PATH}#g" >> $TMP_CANDIAG_SHA_FILE_LOPGM 
   done
 
   sha1sum -c $TMP_CANDIAG_SHA_FILE_LOPGM | awk '{
    if ($2=="OK") print substr($1,1,length($1)-1) > "link_list"; 
    else if ($2=="FAILED") print substr($1,1,length($1)-1) > "compile_list"
-  }' -
+  }' - # create lists for linking and compiling
+  # note that these paths will point to the reference directory; 
+  #  swap them out
+  [ -e compile_list ] && sed -i "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" compile_list
+  [ -e link_list ] && sed -i "s#${CANDIAG_REF_PATH}#${CCRNSRC}#g" link_list
+
   rm $TMP_CANDIAG_SHA_FILE_LOPGM 
   
   if [ ! -e compile_list ]; then 
@@ -553,7 +600,7 @@ woof
 fi
 # cd 
 ( \rm -rf $HMTMP/code_lspgm || : )
-[ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split ] && ln -s /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "linked to /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split " || :
+[ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split ] && ln -s /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "linked to /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split " || :
 # [ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split ] && cp -p /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "Copied from /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split " || :
 # [ ! -s "$RTEXTBLS/svpgm/dirplist" ] && echo "Missing $RTEXTBLS/svpgm/dirplist binary!" && [ -s /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/dirplist ] && cp -p /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/dirplist $RTEXTBLS/svpgm/dirplist && echo "Copied from /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/dirplist " || :
 
@@ -564,9 +611,9 @@ fi
 PLOTexecs_list='bar barg blt budplot budplt6 crvplot ggplot hdplot hovplot msdplot shadtst spplot txtplot xmplot xplot zlnplot zxplot'
 for prgexec in $PLOTexecs_list
  do
-  if [ ! -s "$RTEXTBLS/lopgm_r8i8/$prgexec" -a -s "/space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/lopgm_r8i8/$prgexec" ] ; then
+  if [ ! -s "$RTEXTBLS/lopgm_r8i8/$prgexec" -a -s "/home/ords/crd/ccrn/scrd101/ref_env/code/executables/lopgm_r8i8/$prgexec" ] ; then
    #cp -p /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
-   ln -s /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
+   ln -s /home/ords/crd/ccrn/scrd101/ref_env/code/executables/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
   fi
  done
 [ -d "$OUTPUTQ/." ] && (cd $OUTPUTQ ; \rm -f libLOSUB* || : ) || :
