@@ -159,15 +159,15 @@ echo " " ; echo "==== Start of generating archive libraries at - `date`"
 # Setup some links in HADAR:$RTEXTBLS
 #
   cd $RTEXTBLS 
-  ln -s  libLOSUB_model_gcm6u_float2.a libLOSUB_model_float2.a 
+  ln -sf  libLOSUB_model_gcm6u_float2.a libLOSUB_model_float2.a 
   if [ "$model_float1_mode" = 'yes' ] ; then
-   ln -s  libLOSUB_model_gcm6u_float1_openmp.a libLOSUB_model_float1_openmp.a 
+   ln -sf  libLOSUB_model_gcm6u_float1_openmp.a libLOSUB_model_float1_openmp.a 
   fi
   if [ "$openmp_mode" = 'yes' ] ; then
-   ln -s  libLOSUB_model_gcm6u_openmp.a libLOSUB_model_openmp.a 
+   ln -sf  libLOSUB_model_gcm6u_openmp.a libLOSUB_model_openmp.a 
   fi
   if [ "$plot_pgms" = 'yes' ] ; then
-   ln -s  libLOSUB_model_gcm6u_float1.a libLOSUB_model_float1.a 
+   ln -sf  libLOSUB_model_gcm6u_float1.a libLOSUB_model_float1.a 
   fi
 
 
@@ -239,7 +239,7 @@ HMTMP="$CCRNSRC/tmp" ; export HMTMP
 
 [ ! -d "$HMTMP/f_r8i8_linux/." ] && mkdir -m 1755 $HMTMP/f_r8i8_linux || : 
 chmod 1755 $HMTMP/f_r8i8_linux 
-( mkdir -m 1755 $RTEXTBLS/lopgm_r8i8 && cd $RTEXTBLS/lopgm_r8i8 && ln -s gcmpar6 gcmpar6O && ln -s gcmpar7 gcmpar7R || : )
+( mkdir -m 1755 $RTEXTBLS/lopgm_r8i8 && cd $RTEXTBLS/lopgm_r8i8 && ln -sf gcmpar6 gcmpar6O && ln -sf gcmpar7 gcmpar7R || : )
   chmod 1755 $RTEXTBLS/lopgm_r8i8
 
 
@@ -363,7 +363,7 @@ time genabs *.f nolist float1 openmp dir=$RTEXTBLS/svpgm_float1
   cd $RTEXTBLS/svpgm/.
   for prog in $List
    do
-    ln -s ../svpgm_float1/${prog} ${prog}_float1
+    ln -sf ../svpgm_float1/${prog} ${prog}_float1
    done
  fi
 fi
