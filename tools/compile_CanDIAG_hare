@@ -169,7 +169,7 @@ if [ "$comp_full" == "no" ]; then
  cd $RTEXTBLS
  for ex in $ref_ex; do
   ex_ln=$(basename $ex)
-  ln -s $ex $ex_ln
+  ln -sf $ex $ex_ln
  done
  cd - 
 else
@@ -202,15 +202,15 @@ else
  # Setup some links in HADAR:$RTEXTBLS
  #
    cd $RTEXTBLS 
-   ln -s  libLOSUB_model_gcm6u_float2.a libLOSUB_model_float2.a 
+   ln -sf  libLOSUB_model_gcm6u_float2.a libLOSUB_model_float2.a 
    if [ "$model_float1_mode" = 'yes' ] ; then
-    ln -s  libLOSUB_model_gcm6u_float1_openmp.a libLOSUB_model_float1_openmp.a 
+    ln -sf  libLOSUB_model_gcm6u_float1_openmp.a libLOSUB_model_float1_openmp.a 
    fi
    if [ "$openmp_mode" = 'yes' ] ; then
-    ln -s  libLOSUB_model_gcm6u_openmp.a libLOSUB_model_openmp.a 
+    ln -sf  libLOSUB_model_gcm6u_openmp.a libLOSUB_model_openmp.a 
    fi
    if [ "$plot_pgms" = 'yes' ] ; then
-    ln -s  libLOSUB_model_gcm6u_float1.a libLOSUB_model_float1.a 
+    ln -sf  libLOSUB_model_gcm6u_float1.a libLOSUB_model_float1.a 
    fi
  
  
@@ -279,7 +279,7 @@ HMTMP="$CCRNSRC/tmp" ; export HMTMP
 
 [ ! -d "$HMTMP/f_r8i8_linux/." ] && mkdir -m 1755 $HMTMP/f_r8i8_linux || : 
 chmod 1755 $HMTMP/f_r8i8_linux 
-( mkdir -m 1755 $RTEXTBLS/lopgm_r8i8 && cd $RTEXTBLS/lopgm_r8i8 && ln -s gcmpar6 gcmpar6O && ln -s gcmpar7 gcmpar7R || : )
+( mkdir -m 1755 $RTEXTBLS/lopgm_r8i8 && cd $RTEXTBLS/lopgm_r8i8 && ln -sf gcmpar6 gcmpar6O && ln -sf gcmpar7 gcmpar7R || : )
   chmod 1755 $RTEXTBLS/lopgm_r8i8
 
 
@@ -310,7 +310,7 @@ else
 
  if [ "$svcomp_parmsub" == "no" ]; then
   # link
-  ln -s $CANDIAG_REF_PATH/executables/svpgm/parmsub /$RTEXTBLS/svpgm/parmsub 
+  ln -sf $CANDIAG_REF_PATH/executables/svpgm/parmsub /$RTEXTBLS/svpgm/parmsub 
  else
   # compile
   time genabs parmsub.f float2 nolist dir=$RTEXTBLS/svpgm
@@ -362,7 +362,7 @@ else
  # link remaining 
  if [ -e link_list ]; then
   for fl in $(cat link_list); do
-   ln -s $CANDIAG_REF_PATH/executables/svpgm/$(basename $fl .f) /$RTEXTBLS/svpgm/$(basename $fl .f)
+   ln -sf $CANDIAG_REF_PATH/executables/svpgm/$(basename $fl .f) /$RTEXTBLS/svpgm/$(basename $fl .f)
   done
   rm link_list
  fi
@@ -479,8 +479,8 @@ fi
 if [ -e link_list ]; then 
  # link to unchanged executables to ref repo
  for fl in $(cat link_list); do 
-  if [[ $fl == *.f ]]; then ln -s $CANDIAG_REF_PATH/executables/lopgm_r8i8/$(basename $fl .f) /$RTEXTBLS/lopgm_r8i8/$(basename $fl .f)
-  elif [[ $fl == *.vd ]]; then ln -s $CANDIAG_REF_PATH/executables/lopgm_r8i8/$(basename $fl .vd) /$RTEXTBLS/lopgm_r8i8/$(basename $fl .vd)
+  if [[ $fl == *.f ]]; then ln -sf $CANDIAG_REF_PATH/executables/lopgm_r8i8/$(basename $fl .f) /$RTEXTBLS/lopgm_r8i8/$(basename $fl .f)
+  elif [[ $fl == *.vd ]]; then ln -sf $CANDIAG_REF_PATH/executables/lopgm_r8i8/$(basename $fl .vd) /$RTEXTBLS/lopgm_r8i8/$(basename $fl .vd)
   fi
  done
  rm link_list
@@ -546,7 +546,7 @@ if [ "$model_float1_mode" = 'yes' ] ; then
 
    # link unchanged executables
    for fl in $(cat link_list); do
-    ln -s $CANDIAG_REF_PATH/executables/svpgm_float1/$(basename $fl .vd) /$RTEXTBLS/svpgm_float1/$(basename $fl .vd)     
+    ln -sf $CANDIAG_REF_PATH/executables/svpgm_float1/$(basename $fl .vd) /$RTEXTBLS/svpgm_float1/$(basename $fl .vd)     
    done 
    rm link_list
   else
@@ -562,7 +562,7 @@ if [ "$model_float1_mode" = 'yes' ] ; then
    if [ -e link_list ]; then
     mkdir $RTEXTBLS/svpgm_float1
     for fl in $(cat link_list); do
-     ln -s $CANDIAG_REF_PATH/executables/svpgm_float1/$(basename $fl .vd) /$RTEXTBLS/svpgm_float1/$(basename $fl .vd)     
+     ln -sf $CANDIAG_REF_PATH/executables/svpgm_float1/$(basename $fl .vd) /$RTEXTBLS/svpgm_float1/$(basename $fl .vd)     
     done 
     rm link_list
    fi
@@ -594,13 +594,13 @@ woof
   cd $RTEXTBLS/svpgm/.
   for prog in $List
    do
-    ln -s ../svpgm_float1/${prog} ${prog}_float1
+    ln -sf ../svpgm_float1/${prog} ${prog}_float1
    done
  fi
 fi
 # cd 
 ( \rm -rf $HMTMP/code_lspgm || : )
-[ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split ] && ln -s /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "linked to /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split " || :
+[ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split ] && ln -sf /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "linked to /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split " || :
 # [ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /space/hall1/work/eccc/crd/hrd_src/Linux_executables64_3.2i_161/svpgm/f90split ] && cp -p /space/hall1/work/eccc/crd/hrd_src/Linux_executables64_3.2i_161/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "Copied from /space/hall1/work/eccc/crd/hrd_src/Linux_executables64_3.2i_161/svpgm/f90split " || :
 # [ ! -s "$RTEXTBLS/svpgm/dirplist" ] && echo "Missing $RTEXTBLS/svpgm/dirplist binary!" && [ -s /space/hall1/work/eccc/crd/hrd_src/Linux_executables64_3.2i_161/svpgm/dirplist ] && cp -p /space/hall1/work/eccc/crd/hrd_src/Linux_executables64_3.2i_161/svpgm/dirplist $RTEXTBLS/svpgm/dirplist && echo "Copied from /space/hall1/work/eccc/crd/hrd_src/Linux_executables64_3.2i_161/svpgm/dirplist " || :
 
@@ -613,7 +613,7 @@ for prgexec in $PLOTexecs_list
  do
   if [ ! -s "$RTEXTBLS/lopgm_r8i8/$prgexec" -a -s "/home/ords/crd/ccrn/scrd101/ref_env/code/executables/lopgm_r8i8/$prgexec" ] ; then
    #cp -p /space/hall1/work/eccc/crd/hrd_src/Linux_executables64_3.2i_161/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
-   ln -s /home/ords/crd/ccrn/scrd101/ref_env/code/executables/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
+   ln -sf /home/ords/crd/ccrn/scrd101/ref_env/code/executables/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
   fi
  done
 [ -d "$OUTPUTQ/." ] && (cd $OUTPUTQ ; \rm -f libLOSUB* || : ) || :
