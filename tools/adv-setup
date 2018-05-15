@@ -213,6 +213,9 @@ esac
 [ -s ${CONFIG_PATH}/COMMON/basefile_rtd          ] && cp ${CONFIG_PATH}/COMMON/basefile_rtd          ${WRK_DIR}/basefile_rtd          || bail "Could not extract basefile_rtd"
 [ -s ${CONFIG_PATH}/COMMON/basefile_rtd_coupler  ] && cp ${CONFIG_PATH}/COMMON/basefile_rtd_coupler  ${WRK_DIR}/basefile_rtd_coupler  || bail "Could not extract basefile_rtd_coupler"
 
+[ -s ${CONFIG_PATH}/COMMON/basefile_dump_hist    ] && cp ${CONFIG_PATH}/COMMON/basefile_dump_hist    ${WRK_DIR}/basefile_dump_hist    || bail "Could not extract basefile_dump_hist"
+[ -s ${CONFIG_PATH}/COMMON/basefile_dump_diag    ] && cp ${CONFIG_PATH}/COMMON/basefile_dump_diag    ${WRK_DIR}/basefile_dump_diag    || bail "Could not extract basefile_dump_diag"
+
 if [ "$CANESM_CONFIG" == "ESM" ] ; then
   [ -s ${CONFIG_PATH}/COMMON/basefile_rtd_nemo   ] && cp ${CONFIG_PATH}/COMMON/basefile_rtd_nemo     ${WRK_DIR}/basefile_rtd_nemo     || bail "Could not extract basefile_rtd_nemo"
   [ -s ${CONFIG_PATH}/COMMON/basefile_nemo_rbld  ] && cp ${CONFIG_PATH}/COMMON/basefile_nemo_rbld    ${WRK_DIR}/basefile_nemo_rbld    || bail "Could not extract basefile_nemo_rbld"
