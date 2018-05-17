@@ -164,7 +164,7 @@ if [ -s "$CCRNSRC/generic/raw_env_setup_file" ] ; then
     mv $CCRNSRC/generic/env_setup_file $WRK_DIR
 
     # prepend local database to the master database
-    echo "export DATAPATH_DB=\"\$RUNPATH/datapath_local.db:\$DATAPATH_DB\"" >> $WRK_DIR/env_setup_file
+    echo "export DATAPATH_DB=\"\$RUNID_ROOT/datapath_local.db:\$DATAPATH_DB\"" >> $WRK_DIR/env_setup_file
 
     ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
 else
