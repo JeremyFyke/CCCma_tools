@@ -48,6 +48,7 @@ export HOME_ORDS=$ORDS_ROOT/$USER
 RUNID_ROOT="$HOME_ORDS/${CANESM_RUNID}" ; export RUNID_ROOT
 if [ -d $RUNID_ROOT ]; then
 #   bail "ERROR: directory $RUNID_ROOT already exists! Cleanup or choose a new runid"
+  echo "Rename $RUNID_ROOT to $RUNID_ROOT.$$"
   mv $RUNID_ROOT $RUNID_ROOT.$$
 fi
 
