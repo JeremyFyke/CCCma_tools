@@ -47,7 +47,8 @@ export HOME_ORDS=$ORDS_ROOT/$USER
 # RUNID_ROOT is the "runtime directory" where the source will be placed.
 RUNID_ROOT="$HOME_ORDS/${CANESM_RUNID}" ; export RUNID_ROOT
 if [ -d $RUNID_ROOT ]; then
-   bail "ERROR: directory $RUNID_ROOT already exists! Cleanup or choose a new runid"
+#   bail "ERROR: directory $RUNID_ROOT already exists! Cleanup or choose a new runid"
+  mv $RUNID_ROOT $RUNID_ROOT.$$
 fi
 
 # Create the runtime directory. This is where the source code is going to be placed later.
