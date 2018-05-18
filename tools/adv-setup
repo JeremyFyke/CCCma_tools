@@ -1,5 +1,4 @@
 #!/bin/bash
-set -x
 # Advanced canesm-setup
 # This script is called by setup-canesm, and is used to do the work of
 # setting up a run. setup-canesm just does the basic clone to /tmp, and then
@@ -271,7 +270,8 @@ fi
 
 # Link in environment files
 #ln -sf $CCRNSRC/generic/env_setup_file ${WRK_DIR}/BE_env_setup_file
-ln -sf $CCRNSRC/CanESM ${WRK_DIR}/CanESM_source_link
+rm -f ${WRK_DIR}/CanESM_source_link
+ln -s $CCRNSRC/CanESM ${WRK_DIR}/CanESM_source_link
 
 #FE_CCRNSRC=`echo $CCRNSRC | sed -e 's/\/work\/eccc/\/sitestore\/eccc/'`
 #ln -sf $FE_CCRNSRC/generic/env_setup_file ${WRK_DIR}/FE_env_setup_file
