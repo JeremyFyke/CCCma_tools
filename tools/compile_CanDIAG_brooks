@@ -513,12 +513,16 @@ if [ "$model_float1_mode" = 'yes' ] ; then
  (\rm -rf $HMTMP/code_lspgm/svpgm_float1 || : )
  (mkdir -m 1755 $HMTMP/code_lspgm/svpgm_float1 || : )
  cd $HMTMP/code_lspgm/svpgm_float1
- List='ggstat joinpio joinup murge pakgcm8 pakgcm9 pakrs pakrs2 paktnd separmc unpakrs gcmrcpy select rstime'
+ List='ggstat joinpio joinup murge pakgcm8 pakgcm9 pakrs pakrs2 paktnd separmc unpakrs gcmrcpy select'
+ List_asis='rstime'
 
  if [ "$comp_full" == "yes" ]; then 
   # copy compile all progress regardless
   for prog in $List; do
    /usr/bin/find -L $CCRNSRC/source/lspgm/diag -name "${prog}.vd" -exec \cp {} . \;
+  done
+  for prog in $List_asis; do
+   /usr/bin/find -L $CCRNSRC/source/lspgm/asis -name "${prog}.f" -exec \cp {} . \;
   done
  else
   # compare to ref dir
@@ -528,6 +532,11 @@ if [ "$model_float1_mode" = 'yes' ] ; then
    /usr/bin/find -L $CCRNSRC/source/lspgm/diag -name "${prog}.vd" -type f -print0 | xargs -0 sha1sum |
    sed "s#${CCRNSRC}#${CANDIAG_REF_PATH}#g" >> $TMP_CANDIAG_SHA_FILE_LOPGM 
   done
+  for prog in $List_asis; do
+   /usr/bin/find -L $CCRNSRC/source/lspgm/asis -name "${prog}.f" -type f -print0 | xargs -0 sha1sum |
+   sed "s#${CCRNSRC}#${CANDIAG_REF_PATH}#g" >> $TMP_CANDIAG_SHA_FILE_LOPGM 
+  done
+  List="$List $List_asis"
 
   sha1sum -c $TMP_CANDIAG_SHA_FILE_LOPGM | awk '{
    if ($2=="OK") print substr($1,1,length($1)-1) > "link_list"; 
