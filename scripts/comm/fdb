@@ -174,10 +174,10 @@ export RUNPATH_ROOT
 # If it was not supplied then issue a fatal error
 DATAPATH_DB=${DATAPATH_DB:=''}
 # replace colons with spaces
-DATAPATH_DB=`echo $DATAPATH_DB | sed 's/:/ /g'`
+DATAPATH_DBS=`echo $DATAPATH_DB | sed 's/:/ /g'`
 
 # use the first element in the database list
-DATAPATH_DB=`echo $DATAPATH_DB | cut -f1 -d' '`
+DATAPATH_DB=`echo $DATAPATH_DBS | cut -f1 -d' '`
 export DATAPATH_DB
 
 if [ -z "$DATAPATH_DB" ]; then
@@ -824,6 +824,8 @@ lsdoc='
     shift $((OPTIND-1))
     [ "$1" = "--" ] && shift
 
+    for DATAPATH_DB in $DATAPATH_DBS ; do
+    echo "Searching in $DATAPATH_DB..."
     PATTERN=$@
 
     # Check that the database exists
@@ -857,6 +859,8 @@ $query_line
           { echo "lsdb: failed to get data"; echo "$sqlout"; exit 1; }
 
     printf "$sqlout \n"
+
+    done
 }
 
 rows_in_db(){
