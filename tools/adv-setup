@@ -213,6 +213,7 @@ esac
 [ -s ${CANESM_CONFIG_PATH}/compile-canesm.sh ] && cp ${CANESM_CONFIG_PATH}/compile-canesm.sh ${WRK_DIR}/compile_${CANESM_RUNID}       || bail "Could not extract compile script"
 [ -s ${CANESM_CONFIG_PATH}/make_diag_job     ] && cp ${CANESM_CONFIG_PATH}/make_diag_job     ${WRK_DIR}/make_diag_job_${CANESM_RUNID} || bail "Could not extract DIAG make_job"
 [ -s ${CANESM_CONFIG_PATH}/make_pool_job     ] && cp ${CANESM_CONFIG_PATH}/make_pool_job     ${WRK_DIR}/make_pool_job_${CANESM_RUNID} || bail "Could not extract POOL make_job"
+[ -s ${CANESM_CONFIG_PATH}/make_post_diag_job ] && cp ${CANESM_CONFIG_PATH}/make_post_diag_job ${WRK_DIR}/make_post_diag_job_${CANESM_RUNID} || bail "Could not extract basefile_post_diag"
 [ -s ${CANESM_CONFIG_PATH}/save_restart_files ] && cp ${CANESM_CONFIG_PATH}/save_restart_files ${WRK_DIR}/save_restart_files_${CANESM_RUNID} && rs_script=1 || rs_script=0
 
 [ -s ${CONFIG_PATH}/COMMON/basefile_gcmpak ] && cp ${CONFIG_PATH}/COMMON/basefile_gcmpak ${WRK_DIR}/basefile_gcmpak || bail "Could not extract basefile_gcmpak"
