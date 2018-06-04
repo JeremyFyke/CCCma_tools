@@ -225,6 +225,7 @@ esac
 
 [ -s ${CONFIG_PATH}/COMMON/basefile_dump_hist    ] && cp ${CONFIG_PATH}/COMMON/basefile_dump_hist    ${WRK_DIR}/basefile_dump_hist    || bail "Could not extract basefile_dump_hist"
 [ -s ${CONFIG_PATH}/COMMON/basefile_dump_diag    ] && cp ${CONFIG_PATH}/COMMON/basefile_dump_diag    ${WRK_DIR}/basefile_dump_diag    || bail "Could not extract basefile_dump_diag"
+[ -s ${CONFIG_PATH}/COMMON/basefile_post_diag    ] && cp ${CONFIG_PATH}/COMMON/basefile_post_diag    ${WRK_DIR}/basefile_post_diag    || bail "Could not extract basefile_post_diag"
 
 if [ "$CANESM_CONFIG" == "ESM" ] ; then
   [ -s ${CONFIG_PATH}/COMMON/basefile_rtd_nemo   ] && cp ${CONFIG_PATH}/COMMON/basefile_rtd_nemo     ${WRK_DIR}/basefile_rtd_nemo     || bail "Could not extract basefile_rtd_nemo"
