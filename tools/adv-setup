@@ -211,9 +211,9 @@ esac
 [ -s ${CANESM_CONFIG_PATH}/make_job          ] && cp ${CANESM_CONFIG_PATH}/make_job          ${WRK_DIR}/make_job_${CANESM_RUNID}      || bail "Could not extract make_job"
 [ -s ${CANESM_CONFIG_PATH}/basefile          ] && cp ${CANESM_CONFIG_PATH}/basefile          ${WRK_DIR}/basefile_${CANESM_RUNID}      || bail "Could not extract basefile"
 [ -s ${CANESM_CONFIG_PATH}/compile-canesm.sh ] && cp ${CANESM_CONFIG_PATH}/compile-canesm.sh ${WRK_DIR}/compile_${CANESM_RUNID}       || bail "Could not extract compile script"
-[ -s ${CANESM_CONFIG_PATH}/make_diag_job     ] && cp ${CANESM_CONFIG_PATH}/make_diag_job     ${WRK_DIR}/make_diag_job_${CANESM_RUNID} || bail "Could not extract DIAG make_job"
-[ -s ${CANESM_CONFIG_PATH}/make_pool_job     ] && cp ${CANESM_CONFIG_PATH}/make_pool_job     ${WRK_DIR}/make_pool_job_${CANESM_RUNID} || bail "Could not extract POOL make_job"
-[ -s ${CANESM_CONFIG_PATH}/make_post_diag_job ] && cp ${CANESM_CONFIG_PATH}/make_post_diag_job ${WRK_DIR}/make_post_diag_job_${CANESM_RUNID} || bail "Could not extract basefile_post_diag"
+[ -s ${CANESM_CONFIG_PATH}/make_diag_job     ] && cp ${CANESM_CONFIG_PATH}/make_diag_job     ${WRK_DIR}/make_diag_job_${CANESM_RUNID} || bail "Could not extract make_diag_job"
+[ -s ${CANESM_CONFIG_PATH}/make_pool_job     ] && cp ${CANESM_CONFIG_PATH}/make_pool_job     ${WRK_DIR}/make_pool_job_${CANESM_RUNID} || bail "Could not extract make_pool_job"
+[ -s ${CANESM_CONFIG_PATH}/make_dump_job     ] && cp ${CANESM_CONFIG_PATH}/make_dump_job     ${WRK_DIR}/make_dump_job_${CANESM_RUNID} || bail "Could not extract make_dump_job"
 [ -s ${CANESM_CONFIG_PATH}/save_restart_files ] && cp ${CANESM_CONFIG_PATH}/save_restart_files ${WRK_DIR}/save_restart_files_${CANESM_RUNID} && rs_script=1 || rs_script=0
 
 [ -s ${CONFIG_PATH}/COMMON/basefile_gcmpak ] && cp ${CONFIG_PATH}/COMMON/basefile_gcmpak ${WRK_DIR}/basefile_gcmpak || bail "Could not extract basefile_gcmpak"
@@ -225,7 +225,7 @@ esac
 
 [ -s ${CONFIG_PATH}/COMMON/basefile_dump_hist    ] && cp ${CONFIG_PATH}/COMMON/basefile_dump_hist    ${WRK_DIR}/basefile_dump_hist    || bail "Could not extract basefile_dump_hist"
 [ -s ${CONFIG_PATH}/COMMON/basefile_dump_diag    ] && cp ${CONFIG_PATH}/COMMON/basefile_dump_diag    ${WRK_DIR}/basefile_dump_diag    || bail "Could not extract basefile_dump_diag"
-[ -s ${CONFIG_PATH}/COMMON/basefile_post_diag    ] && cp ${CONFIG_PATH}/COMMON/basefile_post_diag    ${WRK_DIR}/basefile_post_diag    || bail "Could not extract basefile_post_diag"
+[ -s ${CONFIG_PATH}/COMMON/basefile_dump_post    ] && cp ${CONFIG_PATH}/COMMON/basefile_dump_post    ${WRK_DIR}/basefile_dump_post    || bail "Could not extract basefile_dump_post"
 
 if [ "$CANESM_CONFIG" == "ESM" ] ; then
   [ -s ${CONFIG_PATH}/COMMON/basefile_rtd_nemo   ] && cp ${CONFIG_PATH}/COMMON/basefile_rtd_nemo     ${WRK_DIR}/basefile_rtd_nemo     || bail "Could not extract basefile_rtd_nemo"
@@ -259,6 +259,9 @@ sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$CCRNSRC/generic/env_setup_file:" ${WRK_DIR
 # in make_diag_job
 sed -i "s/^runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_diag_job_${CANESM_RUNID}
 
+# in make_dump_job
+sed -i "s/^runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_dump_job_${CANESM_RUNID}
+
 # in make_pool_job
 sed -i "s/^runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_pool_job_${CANESM_RUNID}
 
@@ -266,6 +269,11 @@ sed -i "s/^runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_pool_job_${CANESM_R
 diagjob_sfx=diagjob_`echo ${FE_TRUE_HOST} | cut -f2 -d'-'`_`date "+%j%H%M%S"`$$
 sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_post
 sed -i "s/\${runid}_diagjob/\${runid}_${diagjob_sfx}/g" ${WRK_DIR}/basefile_post
+
+# in basefile_post
+postjob_sfx=postjob_`echo ${FE_TRUE_HOST} | cut -f2 -d'-'`_`date "+%j%H%M%S"`$$
+sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_post_post
+sed -i "s/\${runid}_postjob/\${runid}_${postjob_sfx}/g" ${WRK_DIR}/basefile_post_post
 
 # Setup PPP compile script
 
