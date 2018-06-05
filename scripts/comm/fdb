@@ -144,6 +144,9 @@ case $action in
      delete) [ -z "${A_opts[0]}" ] &&
                  usage -e "delete requires a file name: --> ${A_args[*]} <--"
              ;;
+     delpat) [ -z "${A_opts[0]}" ] &&
+                 usage -e "delpat requires a file pattern: --> ${A_args[*]} <--"
+             ;;
      exists) [ -z "${A_opts[0]}" ] &&
                  usage -e "exists requires a file name: --> ${A_args[*]} <--"
              ;;
@@ -644,6 +647,75 @@ del_from_db(){
     fi
 }
 
+delpat(){
+# Deletes all files from DB and disk using wildcard patterns.
+
+    # Check input filename
+    FILE_NAME=$1
+    [ -z "$FILE_NAME" ] &&
+      { echo "delpat: A filename required as the first argument" ; exit 1; }
+
+    # replace '*' with '%' for sql query to match wildcard
+    SQL_FILE_NAME=$(echo "$FILE_NAME" | sed 's/*/%/g')
+
+    tnow=$(date +%Y-%m-%d%H%M%S)
+    export tfile=/tmp/clean_sqlcmds_${USER}_${tnow}_$$.tmp
+    export sfile=/tmp/clean_bshcmds_${USER}_${tnow}_$$.tmp
+    export tfile_stat=/tmp/clean_stat_${USER}_${tnow}_$$.tmp
+    
+    sqlite3 $DATAPATH_DB "PRAGMA busy_timeout=${SQL_TIMEOUT}; 
+                              SELECT fullpath FROM datapath WHERE filename LIKE '${SQL_FILE_NAME}';" > $tfile_stat ||
+                                    { echo "delpat: failed " ; exit 1 ; }
+
+python - <<END
+#!/usr/bin/python
+import os
+import subprocess
+
+tfile=os.environ['tfile']
+sfile=os.environ['sfile']
+tfile_stat=os.environ['tfile_stat']
+SQL_TIMEOUT=os.environ['SQL_TIMEOUT']
+
+outfile = open(tfile, 'w+')
+bshfile = open(sfile, 'w+')
+
+init_string = (".timeout {SQL_TIMEOUT} \n BEGIN TRANSACTION; \n")
+init_string = init_string.format(SQL_TIMEOUT=SQL_TIMEOUT)
+outfile.write(init_string)
+
+with open(tfile_stat, 'r') as infile:
+    next(infile) # skip the pragma timeout line
+    for line in infile:
+        line=line.replace('\n', '')
+        basename = os.path.basename(line)
+        filename = os.path.splitext(basename)[0]
+        ver = os.path.splitext(basename)[1].replace('.', '')
+       
+        s="DELETE from datapath WHERE filename='{BASE_NAME}' AND ver='{FILE_VER}';"
+        s=s.format(BASE_NAME=filename, FILE_VER=ver).replace('\n','')
+        outfile.write(s + '\n')
+       
+        sdel="rm -rf {LINE}".format(LINE=line)
+        print sdel
+        bshfile.write(sdel + '\n')
+       
+end_string = ("END TRANSACTION; \n")
+outfile.write(end_string)
+
+outfile.close()
+bshfile.close()
+END
+
+    local sqlout
+    sqlout=$(sqlite3  $DATAPATH_DB < $tfile) ||
+                              { echo "delpat: failed to delete files" ; echo $sqlout; exit 1 ; }
+
+    . $sfile
+    rm -f $tfile $sfile $tfile_stat
+}
+
+
 get_fullpath_from_db() {
     # Return the full path name on stdout given the filename and optionally a version number
     #
@@ -842,7 +914,7 @@ lsdoc='
     query_line="SELECT "${columns}" FROM datapath WHERE filename LIKE '${SQL_FILE_NAME}' 
                 AND USER like '${USER_NAME}' ORDER BY ${order} ${direction};"
 
-    sparse_db && { query_line="SELECT fullpath FROM datapath WHERE filename LIKE '${SQL_FILE_NAME}';" ;
+    sparse_db && { query_line="SELECT ${columns} FROM datapath WHERE filename LIKE '${SQL_FILE_NAME}';" ;
                    width=150; }
 
     local sqlcmds
@@ -949,7 +1021,6 @@ END
                               { echo "clean_db: failed to clean database" ; echo $sqlout; exit 1 ; }
 
     rm -f $tfile $tfile_stat
-
 }
 
 add_detail_db(){
@@ -1046,6 +1117,7 @@ case $action in
        rows) rows_in_db "${A_opts[@]}";;
        save) save_to_db "${A_opts[@]}" ;;
      delete) del_from_db "${A_opts[@]}" ;;
+     delpat) delpat      "${A_opts[@]}" ;;
      exists) exists_in_db "${A_opts[@]}" ;;
        path) get_fullpath_from_db "${A_opts[@]}" ;;
     version) get_file_ver_from_db "${A_opts[@]}" ;;
