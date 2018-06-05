@@ -270,10 +270,10 @@ diagjob_sfx=diagjob_`echo ${FE_TRUE_HOST} | cut -f2 -d'-'`_`date "+%j%H%M%S"`$$
 sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_post
 sed -i "s/\${runid}_diagjob/\${runid}_${diagjob_sfx}/g" ${WRK_DIR}/basefile_post
 
-# in basefile_post
+# in basefile_dump_post
 postjob_sfx=postjob_`echo ${FE_TRUE_HOST} | cut -f2 -d'-'`_`date "+%j%H%M%S"`$$
-sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_post_post
-sed -i "s/\${runid}_postjob/\${runid}_${postjob_sfx}/g" ${WRK_DIR}/basefile_post_post
+sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_dump_post
+sed -i "s/\${runid}_postjob/\${runid}_${postjob_sfx}/g" ${WRK_DIR}/basefile_dump_post
 
 # Setup PPP compile script
 
