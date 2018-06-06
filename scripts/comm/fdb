@@ -707,17 +707,21 @@ outfile.close()
 bshfile.close()
 END
 
-    echo "Do you want to proceed with deletion (y/n)"
-    read response
+    if [ -s $sfile ]; then
+      echo "Do you want to proceed with deletion (y/n)"
+      read response
 
-    if [ "$response" == "y" ]; then
-       local sqlout
-       sqlout=$(sqlite3  $DATAPATH_DB < $tfile) ||
-                                 { echo "delpat: failed to delete files" ; echo $sqlout; exit 1 ; }
+      if [ "$response" == "y" ]; then
+         local sqlout
+         sqlout=$(sqlite3  $DATAPATH_DB < $tfile) ||
+                                   { echo "delpat: failed to delete files" ; echo $sqlout; exit 1 ; }
 
-       . $sfile
+         . $sfile
+      else
+         echo "Aborting deletion"
+      fi
     else
-       echo "Aborting deletion"
+      echo "No files to delete"
     fi
 
     rm -f $tfile $sfile $tfile_stat
