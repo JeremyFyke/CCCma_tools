@@ -708,10 +708,10 @@ bshfile.close()
 END
 
     if [ -s $sfile ]; then
-      echo "Do you want to proceed with deletion (y/n)"
-      read response
+      read -p "Do you want to proceed with deletion (y/[n])" -n1 -r 
+      echo
 
-      if [ "$response" == "y" ]; then
+      if  [[ $REPLY =~ ^[Yy]$ ]] ; then
          local sqlout
          sqlout=$(sqlite3  $DATAPATH_DB < $tfile) ||
                                    { echo "delpat: failed to delete files" ; echo $sqlout; exit 1 ; }
