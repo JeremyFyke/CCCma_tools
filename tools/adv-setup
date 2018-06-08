@@ -47,7 +47,16 @@ export HOME_ORDS=$ORDS_ROOT/$USER
 # RUNID_ROOT is the "runtime directory" where the source will be placed.
 RUNID_ROOT="$HOME_ORDS/${CANESM_RUNID}" ; export RUNID_ROOT
 if [ -d $RUNID_ROOT ]; then
-   bail "ERROR: directory $RUNID_ROOT already exists! Cleanup or choose a new runid"
+  echo "WARNING: directory $RUNID_ROOT already exists!"
+  read -p "Do you want to rename it and continue? y/[n] " -n 1 -r
+  echo
+  if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
+    bail "ERROR: Cleanup or choose a new runid"
+  else
+    stamp=`date "+%j%H%M%S"$$`
+    echo "Rename $RUNID_ROOT to $RUNID_ROOT.$stamp and continue."
+    mv $RUNID_ROOT $RUNID_ROOT.$stamp
+  fi
 fi
 
 # Create the runtime directory. This is where the source code is going to be placed later.
@@ -162,6 +171,10 @@ if [ -s "$CCRNSRC/generic/raw_env_setup_file" ] ; then
     echo "CCRNSRC=$CCRNSRC ; export CCRNSRC" >> $CCRNSRC/generic/env_setup_file
     cat $CCRNSRC/generic/raw_env_setup_file >> $CCRNSRC/generic/env_setup_file
     mv $CCRNSRC/generic/env_setup_file $WRK_DIR
+
+    # prepend local database to the master database
+    echo "export DATAPATH_DB=\"\$RUNID_ROOT/datapath_local.db:\$DATAPATH_DB\"" >> $WRK_DIR/env_setup_file
+
     ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
 else
     bail "Expected $CCRNSRC/generic/raw_env_setup_file file is missing!"
@@ -198,8 +211,9 @@ esac
 [ -s ${CANESM_CONFIG_PATH}/make_job          ] && cp ${CANESM_CONFIG_PATH}/make_job          ${WRK_DIR}/make_job_${CANESM_RUNID}      || bail "Could not extract make_job"
 [ -s ${CANESM_CONFIG_PATH}/basefile          ] && cp ${CANESM_CONFIG_PATH}/basefile          ${WRK_DIR}/basefile_${CANESM_RUNID}      || bail "Could not extract basefile"
 [ -s ${CANESM_CONFIG_PATH}/compile-canesm.sh ] && cp ${CANESM_CONFIG_PATH}/compile-canesm.sh ${WRK_DIR}/compile_${CANESM_RUNID}       || bail "Could not extract compile script"
-[ -s ${CANESM_CONFIG_PATH}/make_diag_job     ] && cp ${CANESM_CONFIG_PATH}/make_diag_job     ${WRK_DIR}/make_diag_job_${CANESM_RUNID} || bail "Could not extract DIAG make_job"
-[ -s ${CANESM_CONFIG_PATH}/make_pool_job     ] && cp ${CANESM_CONFIG_PATH}/make_pool_job     ${WRK_DIR}/make_pool_job_${CANESM_RUNID} || bail "Could not extract POOL make_job"
+[ -s ${CANESM_CONFIG_PATH}/make_diag_job     ] && cp ${CANESM_CONFIG_PATH}/make_diag_job     ${WRK_DIR}/make_diag_job_${CANESM_RUNID} || bail "Could not extract make_diag_job"
+[ -s ${CANESM_CONFIG_PATH}/make_pool_job     ] && cp ${CANESM_CONFIG_PATH}/make_pool_job     ${WRK_DIR}/make_pool_job_${CANESM_RUNID} || bail "Could not extract make_pool_job"
+[ -s ${CANESM_CONFIG_PATH}/make_dump_job     ] && cp ${CANESM_CONFIG_PATH}/make_dump_job     ${WRK_DIR}/make_dump_job_${CANESM_RUNID} || bail "Could not extract make_dump_job"
 [ -s ${CANESM_CONFIG_PATH}/save_restart_files ] && cp ${CANESM_CONFIG_PATH}/save_restart_files ${WRK_DIR}/save_restart_files_${CANESM_RUNID} && rs_script=1 || rs_script=0
 
 [ -s ${CONFIG_PATH}/COMMON/basefile_gcmpak ] && cp ${CONFIG_PATH}/COMMON/basefile_gcmpak ${WRK_DIR}/basefile_gcmpak || bail "Could not extract basefile_gcmpak"
@@ -209,9 +223,13 @@ esac
 [ -s ${CONFIG_PATH}/COMMON/basefile_rtd          ] && cp ${CONFIG_PATH}/COMMON/basefile_rtd          ${WRK_DIR}/basefile_rtd          || bail "Could not extract basefile_rtd"
 [ -s ${CONFIG_PATH}/COMMON/basefile_rtd_coupler  ] && cp ${CONFIG_PATH}/COMMON/basefile_rtd_coupler  ${WRK_DIR}/basefile_rtd_coupler  || bail "Could not extract basefile_rtd_coupler"
 
+[ -s ${CONFIG_PATH}/COMMON/basefile_dump_hist    ] && cp ${CONFIG_PATH}/COMMON/basefile_dump_hist    ${WRK_DIR}/basefile_dump_hist    || bail "Could not extract basefile_dump_hist"
+[ -s ${CONFIG_PATH}/COMMON/basefile_dump_diag    ] && cp ${CONFIG_PATH}/COMMON/basefile_dump_diag    ${WRK_DIR}/basefile_dump_diag    || bail "Could not extract basefile_dump_diag"
+[ -s ${CONFIG_PATH}/COMMON/basefile_dump_post    ] && cp ${CONFIG_PATH}/COMMON/basefile_dump_post    ${WRK_DIR}/basefile_dump_post    || bail "Could not extract basefile_dump_post"
+
 if [ "$CANESM_CONFIG" == "ESM" ] ; then
-  [ -s ${CONFIG_PATH}/COMMON/basefile_rtd_nemo     ] && cp ${CONFIG_PATH}/COMMON/basefile_rtd_nemo     ${WRK_DIR}/basefile_rtd_nemo     || bail "Could not extract basefile_rtd_nemo"
-  [ -s ${CONFIG_PATH}/COMMON/basefile_nemo_rbld    ] && cp ${CONFIG_PATH}/COMMON/basefile_nemo_rbld     ${WRK_DIR}/basefile_nemo_rbld     || bail "Could not extract basefile_nemo_rbld"
+  [ -s ${CONFIG_PATH}/COMMON/basefile_rtd_nemo   ] && cp ${CONFIG_PATH}/COMMON/basefile_rtd_nemo     ${WRK_DIR}/basefile_rtd_nemo     || bail "Could not extract basefile_rtd_nemo"
+  [ -s ${CONFIG_PATH}/COMMON/basefile_nemo_rbld  ] && cp ${CONFIG_PATH}/COMMON/basefile_nemo_rbld    ${WRK_DIR}/basefile_nemo_rbld    || bail "Could not extract basefile_nemo_rbld"
 fi
 
 [ -s ${CONFIG_PATH}/COMMON/make_merged_diag_deck ] && cp ${CONFIG_PATH}/COMMON/make_merged_diag_deck ${WRK_DIR}/make_merged_diag_deck || bail "Could not extract make_merged_diag_deck"
@@ -241,6 +259,9 @@ sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$CCRNSRC/generic/env_setup_file:" ${WRK_DIR
 # in make_diag_job
 sed -i "s/^runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_diag_job_${CANESM_RUNID}
 
+# in make_dump_job
+sed -i "s/^runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_dump_job_${CANESM_RUNID}
+
 # in make_pool_job
 sed -i "s/^runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_pool_job_${CANESM_RUNID}
 
@@ -248,6 +269,11 @@ sed -i "s/^runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/make_pool_job_${CANESM_R
 diagjob_sfx=diagjob_`echo ${FE_TRUE_HOST} | cut -f2 -d'-'`_`date "+%j%H%M%S"`$$
 sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_post
 sed -i "s/\${runid}_diagjob/\${runid}_${diagjob_sfx}/g" ${WRK_DIR}/basefile_post
+
+# in basefile_dump_post
+postjob_sfx=postjob_`echo ${FE_TRUE_HOST} | cut -f2 -d'-'`_`date "+%j%H%M%S"`$$
+sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_dump_post
+sed -i "s/\${runid}_postjob/\${runid}_${postjob_sfx}/g" ${WRK_DIR}/basefile_dump_post
 
 # Setup PPP compile script
 
@@ -261,7 +287,8 @@ fi
 
 # Link in environment files
 #ln -sf $CCRNSRC/generic/env_setup_file ${WRK_DIR}/BE_env_setup_file
-ln -sf $CCRNSRC/CanESM ${WRK_DIR}/CanESM_source_link
+rm -f ${WRK_DIR}/CanESM_source_link
+ln -s $CCRNSRC/CanESM ${WRK_DIR}/CanESM_source_link
 
 #FE_CCRNSRC=`echo $CCRNSRC | sed -e 's/\/work\/eccc/\/sitestore\/eccc/'`
 #ln -sf $FE_CCRNSRC/generic/env_setup_file ${WRK_DIR}/FE_env_setup_file

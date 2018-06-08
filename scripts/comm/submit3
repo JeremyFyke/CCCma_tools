@@ -218,7 +218,7 @@
 # Make sure "queue" variable setting in the invoking shell is not used.
 # set -x
 Submit3_drctv="$@"
-unset queue runid output_dir
+unset queue runid output_dir nqsprfx nqsext
 delaymin=''
 
 if [ -s "$CUSTOM_ENV_FILE" ] ; then 
@@ -534,12 +534,12 @@ if [ "$continue" = 'yes' ] ; then
       # mv jobfile_copy jobfile
 
         (chmod g+r jobfile || : )
-        [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold || : ; touch $string_dir/.${job}_hold ; sleep 1
+        [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold && sleep 2 || : ; touch $string_dir/.${job}_hold ; sleep 1
         cp -p jobfile $string_dir/.${job}_hold
-        [ -f $string_dir/$job ] && \rm -f $string_dir/$job || : 
+        [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 1 || : 
         mv $string_dir/.${job}_hold $string_dir/$job
     else
-      [ -f $string_dir/$job ] && \rm -f $string_dir/$job || : 
+      [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 2 || : 
       # mv jobfile $CCwd/end_auto
       touch $CCwd/end_auto ; cp -p jobfile $CCwd/end_auto ; \rm jobfile
       cd ..
@@ -627,8 +627,8 @@ if [ "$continue" = 'yes' ] ; then
 
         (chmod g+r job_string || : )
         # mv job_string $string_dir/.${job}_hold
-        [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold || :  ; touch $string_dir/.${job}_hold ; cp -p job_string $string_dir/.${job}_hold ; \rm job_string
-        [ -f $string_dir/$job ] && \rm -f $string_dir/$job || : 
+        [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold && sleep 2 || :  ; touch $string_dir/.${job}_hold ; cp -p job_string $string_dir/.${job}_hold ; \rm job_string
+        [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 2 || : 
         mv $string_dir/.${job}_hold $string_dir/$job
 
       else
@@ -849,7 +849,7 @@ end_of_awk_script
 
   #. ./job.info0
   #Toldiag=`((cat job.info0 ; echo 'echo "\\\$oldiag" ' ) | /bin/sh - | tail -1 | sed -e 's/^ *$//' )` ; [ -n "$Toldiag" ] && oldiag="$Toldiag"
-   (\rm -f ./job.info0_sh ./job.info0_ext  || : )
+   (\rm -f ./job.info0_sh ./job.info0_ext && sleep 1  || : )
    touch job.info0_ext
    echo '[ -n "$oldiag" ] && echo "oldiag=$oldiag" >> ./job.info0_sh
          [ -n "$JHOME" ] && echo "JHOME=$JHOME" >> ./job.info0_sh
@@ -1082,11 +1082,13 @@ end_of_awk_script
   touch job.info02
   cat job.info | sed -e 's/#.*$//' | sed -e '/^ *$/d' >> job.info02
   mv job.info02 job.info
+  # (set -x ; egrep 'nodex=|nprocx=' job.info )
   auto=off
   nextjob=off
   time=600
   memory=250mb
   export jobname nextjob time memory queue vic svvic besc TMPFS bexfer fexfer
+  nnodex=''; nprocx='';phys_nodex='';geometryx=''
   # X5minmem_mb=100
   if [ -s job.info ] ; then
    # echo 'job.info:' ; cat job.info ; echo '---- end of job.info ---'
@@ -1137,7 +1139,7 @@ end_of_awk_script
    # . ./job.info
   #echo "---- mdest=$mdest" ; export mdest
   #Tjobname=`((cat job.info ; echo 'echo "\\\$jobname" ' ) | /bin/sh - 2>>/dev/null | tail -1 | sed -e 's/^ *$//' )` ; [ -n "$Tjobname" ] && jobname="$Tjobname"
-   (\rm -f ./job.info_sh ./job.info_ext  || : )
+   (\rm -f ./job.info_sh ./job.info_ext && sleep 1 || : )
    touch job.info_ext
    #     [ -n "$auto" ] && echo "auto=$auto" >> ./job.info_sh
    #     [ -n "$flabel" ] && echo "flabel=$flabel" >> ./job.info_sh
@@ -1164,6 +1166,9 @@ end_of_awk_script
          [ -n "$USRXBIN" ] && echo "USRXBIN=$USRXBIN" >> ./job.info_sh
          [ -n "$USRXBIN1" ] && echo "USRXBIN1=$USRXBIN1" >> ./job.info_sh
          [ -n "$USRXBIN2" ] && echo "USRXBIN2=$USRXBIN2" >> ./job.info_sh
+         [ -n "$nnodex" ] && echo "nnodex=$nnodex" >> ./job.info_sh
+         [ -n "$nprocx" ] && echo "nprocx=$nprocx" >> ./job.info_sh
+         [ -n "$phys_nodex" ] && echo "phys_nodex=$phys_nodex" >> ./job.info_sh
          [ -n "$svvic" ] && echo "svvic=$svvic" >> ./job.info_sh' >> job.info_ext
    # echo 'job.info_ext:' ; cat job.info_ext ; echo '---- end of job.info_ext ---'
    touch ./job.info_sh
@@ -1176,7 +1181,7 @@ end_of_awk_script
    fi
    . usrxbin_split
   fi
-  nnodex=''; nprocx='';phys_nodex='';geometryx=''
+  # nnodex=''; nprocx='';phys_nodex='';geometryx=''
  
 #  * Attempt better extraction of key variable settings ...
 
@@ -1188,7 +1193,7 @@ end_of_awk_script
 
    # echo 'job.info0:' ; cat job.info0 ; echo '---- end of job.info0 ---'
   #Tflabel=`((cat job.info0 ; echo 'echo "\\\$flabel" ' ) | /bin/sh - | tail -1 | sed -e 's/^ *$//' )` ; [ -n "$Tflabel" ] && flabel="$Tflabel"
-   (\rm -f ./job.info0_sh ./job.info0_ext  || : )
+   (\rm -f ./job.info0_sh ./job.info0_ext && sleep 1 || : )
    ## Be careful in using: [ -n "$nextjob" ] && echo "nextjob=$nextjob" >> ./job.info0_sh
    ## since it's intentionally turned "off" for "gcmjcl" job(s).
    # SKIP: [ -n "$morigin" ] && echo "morigin=$morigin" >> ./job.info0_sh
@@ -1235,6 +1240,8 @@ end_of_awk_script
     . usrxbin_split
    fi
   fi
+  echo " ------- nprocx=$nprocx , nnodex=$nnodex , phys_nodex=$phys_nodex"
+
   #if [ -n "${runid}" -a -n "${runid_env}" -a "${runid}" != "${runid_env}" ] ; then
   # echo "" ; echo "submit3: Mismatched runid=$runid and runid_env=$runid_env !" ; echo ""
   # exit 8
@@ -1616,7 +1623,7 @@ fi
 Stamp="\${HOSTID}__"\`date +%Y%j%H%M%S\`
 mkdir \$HOME/tmp/tmp_submit3_\$\$_\$Stamp
 cd \$HOME/tmp/tmp_submit3_\$\$_\$Stamp
-[ -f $jobname ] && \rm -f $jobname || : ; touch $jobname
+[ -f $jobname ] && \rm -f $jobname && sleep 2 || : ; touch $jobname
 cat <<'end_of_tapejob' >> $jobname
 endcat
 
@@ -1644,7 +1651,7 @@ if [ \( -z "$type" -a "$nextjob" != 'on' \) -o "$type" = 'string' ] ; then
 touch begin1
 cat <<endcat >> begin1
 #!/bin/sh
-[ -f $string_dir/${flabel}_diag ] && \rm -f $string_dir/${flabel}_diag || : ; touch $string_dir/${flabel}_diag ; sleep 1
+[ -f $string_dir/${flabel}_diag ] && \rm -f $string_dir/${flabel}_diag && sleep 2 || : ; touch $string_dir/${flabel}_diag ; sleep 1
 cat <<'end_of_diag' >> $string_dir/${flabel}_diag
 endcat
 
@@ -1770,7 +1777,7 @@ touch begin0
 cat <<endcat >> begin0
 #! $BSHELL
 if [ -s "$CUSTOM_ENV_FILE" ] ; then . $CUSTOM_ENV_FILE || : ; fi
-[ -f $string_dir/${crawork}_string ] && \rm -f $string_dir/${crawork}_string || : ; touch $string_dir/${crawork}_string ; sleep 1
+[ -f $string_dir/${crawork}_string ] && \rm -f $string_dir/${crawork}_string && sleep 2 || : ; touch $string_dir/${crawork}_string ; sleep 1
 cat <<'end_of_string' >> $string_dir/${crawork}_string
 endcat
 

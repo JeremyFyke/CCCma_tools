@@ -1568,6 +1568,9 @@ fi
       #fi
          Preemption=1
         #Preemption=0
+      elif [ "$qName" = 'development' ] ; then
+        JOBCLASS='development'
+        Preemption=1
       elif [ "$qName" = 'xfer' -o "$qName" = 'bexfer' ] ; then
         JOBCLASS='xfer'
         Preemption=0
@@ -1688,7 +1691,9 @@ fi
      #              nproc=1,2,4 or 8 (only) for MPI tasks.
 
      Qnnode=${Qnnode:=1}
-     if [ "$Qnnode" -gt 1 ] ; then
+     Qphys_node=${Qphys_node:=1}
+     # if [ "$Qnnode" -gt 1 ] ; then
+     if [ "$Qnnode" -gt 1 -o "$Qphys_node" -gt 1 ] ; then
       # MPI job
       JOBTYPE='parallel'
       Ntasks=${Qnnode:='1'}
@@ -1701,186 +1706,16 @@ fi
       else
         MaxMemoryPerNode='15000'
       fi
-      if [ -z "$Qgeometry" ] ; then
-       if [ -n "$Qphys_node" ] ; then
-        if [ "$Qphys_node" -gt "$Qnnode" ] ; then
-          touch $HOME/tmp/cccqsub_log
-          echo "`date`; $HOSTID: Error; Sorry, Invalid setting of phys_node=${phys_node} exceeding $Qnnode MPI tasks!" >> $HOME/tmp/cccqsub_log
-          echo "QSUB: Sorry, Invalid setting of phys_node=${phys_node} which"
-          echo "             is exceeding $Qnnode MPI tasks!"
-          exit -1
-        fi
-        Nodes="$Qphys_node"
-        if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-         Taskspernode=`expr $Qnnode / $Nodes `
-         MaxThrdspernode=`expr $Taskspernode \* $JOBPES`
-         if [ "$MaxThrdspernode" -le 128 ] ; then
-          CccMA_MCM='on'
-         fi
-         JOBPES=`expr 64 / $Taskspernode`
-         if [ "$JOBPES" -lt 1 ] ; then
-           JOBPES=1
-         fi
-         JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
-        else
-         Taskspernode=`expr $Qnnode / $Nodes `
-         MaxThrdspernode=`expr $Taskspernode \* $JOBPES`
-         JOBPES=`expr 8 / $Taskspernode`
-         if [ "$JOBPES" -lt 1 ] ; then
-           JOBPES=1
-         fi
-       #   if [ "$qName" = 'rigel' ] ; then
-       #    if [ "$MaxThrdspernode" -le 16 ] ; then
-       #     CccMA_MCM='on'
-       #    fi
-       #   fi
-         JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
-        fi
-       else # -n "$Qphys_node"
-        if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-         if [ "$JOBPES" -eq 1 ] ; then
-          BLOCKING=64
-         elif [ "$JOBPES" -eq 2 ] ; then
-          BLOCKING=32
-         elif [ "$JOBPES" -eq 4 ] ; then
-          BLOCKING=16
-         #BLOCKING=2
-         elif [ "$JOBPES" -le 8 ] ; then
-          JOBPES=8
-          BLOCKING=8
-         elif [ "$JOBPES" -le 16 ] ; then
-          JOBPES=16
-          BLOCKING=4
-         elif [ "$JOBPES" -le 32 ] ; then
-          JOBPES=32
-          BLOCKING=2
-         else
-          JOBPES=64
-          BLOCKING=1
-         fi
-         if [ "$BLOCKING" -gt "$Qnnode" ] ; then
-          BLOCKING="$Qnnode"
-         fi
-         Taskspernode="$BLOCKING"
-         JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
-         CPUpertask=${JOBPES}
-         TtlCPU=`expr $Ntasks \* $CPUpertask`
-         Tmphold=`expr 31 + $TtlCPU`
-         Nodes=`expr $Tmphold / 32`
-         TTLTasks=`expr $Nodes \* $Taskspernode`
-         if [ "$TTLTasks" -ne "$Qnnode" ] ; then
-          touch $HOME/tmp/cccqsub_log
-          echo "`date`; $HOSTID: Error; Sorry, $Qnnode MPI tasks is not allowed; (no partial) node(s) use!" >> $HOME/tmp/cccqsub_log
-          echo "QSUB: Sorry, $Qnnode MPI tasks is not allowed since the total number "
-          echo "             of tasks must maps into full (no partial) node(s) use!"
-          exit -1
-         fi 
-        else
-         if [ "$JOBPES" -eq 1 ] ; then
-          BLOCKING=8
-         elif [ "$JOBPES" -eq 2 ] ; then
-          BLOCKING=4
-         elif [ "$JOBPES" -le 4 ] ; then
-          JOBPES=4
-          BLOCKING=2
-         else
-          JOBPES=8
-          BLOCKING=1
-         fi
-         if [ "$BLOCKING" -gt "$Qnnode" ] ; then
-          BLOCKING="$Qnnode"
-         fi
-         Taskspernode="$BLOCKING"
-         CPUpertask=${JOBPES}
-         TtlCPU=`expr $Ntasks \* $CPUpertask`
-         Tmphold=`expr 7 + $TtlCPU`
-         Nodes=`expr $Tmphold / 8`
-         TTLTasks=`expr $Nodes \* $Taskspernode`
-         if [ "$TTLTasks" -ne "$Qnnode" ] ; then
-          touch $HOME/tmp/cccqsub_log
-          echo "`date`; $HOSTID: Error; Sorry, $Qnnode MPI tasks is not allowed; (no partial) node(s) use!" >> $HOME/tmp/cccqsub_log
-          echo "QSUB: Sorry, $Qnnode MPI tasks is not allowed since the total number "
-          echo "             of tasks must maps into full (no partial) node(s) use!"
-          exit -1
-         fi 
-         JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
-        fi
-
-       fi #  -n "$Qphys_node"
-
-      else  # -z "$Qgeometry"
-       
-       # Figure out from "Qgeometry" setting, the number of physical nodes,
-       # total number of tasks and maximum number of tasks per node.
-       # Then set other parameters accordingly. 
-       
-       QGlist=`echo "$Qgeometry" | sed -e 's/[{()}]\{1,\}/ /g' `
-       QGnode=0
-       QGmax_tasks_per_node=0
-       QGmax_tasks=0
-#      set -x
-       for QGtasks in $QGlist
-        do
-         QGnode=` expr $QGnode + 1`
-         QGtasks_per_node=`echo $QGtasks | $AWK -F, '{print NF}'`
-         QGtasks_per_node=${QGtasks_per_node:-'0'}
-         QGmax_tasks=` expr $QGmax_tasks + $QGtasks_per_node `
-         if [ "$QGtasks_per_node" -gt $QGmax_tasks_per_node ] ; then
-          QGmax_tasks_per_node=$QGtasks_per_node
-         fi
-        done
-
-       if [ "$QGmax_tasks" -ne "$Qnnode" ] ; then
-         touch $HOME/tmp/cccqsub_log
-         echo "`date`; $HOSTID: Error; Sorry, $Qnnode MPI tasks is not consistent with geometry $QGmax_tasks total MPI tasks!" >> $HOME/tmp/cccqsub_log
-         echo "QSUB: Sorry, Invalid setting of specified $Qnnode MPI tasks which"
-         echo "             is not consistent with geometry $QGmax_tasks total MPI tasks!"
-         exit -1
-       fi
-       Nodes="$QGnode"
-       Qnnode="$QGmax_tasks"
-       Taskspernode="$QGmax_tasks_per_node"
-       if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-        MaxThrdspernode=`expr $Taskspernode \* $JOBPES`
-        if [ "$MaxThrdspernode" -le 64 ] ; then
-         CccMA_MCM='on'
-        fi
-        JOBPES=`expr 64 / $Taskspernode`
-        if [ "$JOBPES" -lt 1 ] ; then
-          JOBPES=1
-        fi
-        JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
-       else
-        MaxThrdspernode=`expr $Taskspernode \* $JOBPES`
-        JOBPES=`expr 8 / $Taskspernode`
-        if [ "$JOBPES" -lt 1 ] ; then
-          JOBPES=1
-        fi
-       #  if [ "$qName" = 'rigel' ] ; then
-       #   if [ "$MaxThrdspernode" -le 16 ] ; then
-       #    CccMA_MCM='on'
-       #   fi
-       #  fi
-        JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
-       fi
-
-      fi # -z "$Qgeometry"
+      if [ -n "$Qphys_node" ] ; then
+       Nodes="$Qphys_node"
+      fi #  -n "$Qphys_node"
      else
-#     if [ "$JOBPES" -eq 1 ] ; then
-       JOBTYPE='serial'
-       if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-        if [ "$JOBPES" -gt 64 ] ; then
-         JOBPES=64
-        fi
-      #else
-      # if [ "$JOBPES" -gt 8 ] ; then
-      #  JOBPES=8
-      # fi
+      JOBTYPE='serial'
+      if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
+       if [ "$JOBPES" -gt 64 ] ; then
+        JOBPES=64
        fi
-#     else
-#      # OpenMP case on single node
-#      JOBPES=8
-#     fi
+      fi
      fi
 
      # Set default time limit to 10 minutes...
@@ -2023,9 +1858,34 @@ fi
        echo "#PBS -l select=$Nodes:ncpus=36:vntype=cray_compute,place=scatter " >> $TMPJOBCMDFILE
      else
       if [ "$JOBCLASS" = 'xfer' ] ; then
+       HMaxMemoryPerNode=''
        JOBMEMORY=${JOBMEMORY:-'3000M'}
+       HJOBMEMORY=${JOBMEMORY:-'3000M'}
+       tUnIt=`echo $HJOBMEMORY | tr '[a-z]' '[A-Z]' | sed -n -e 's/^.*M/M/p'`
+       tUnIt=${tUnIt:=`echo $HJOBMEMORY | tr '[a-z]' '[A-Z]' | sed -n -e 's/^.*G/G/p'`}
+       if [ -n "$tUnIt" -a "$tUnIt" = 'M' ] ; then
+        tJOBMEMORY=`echo ${HJOBMEMORY} | tr '[a-z]' '[A-Z]' | sed -n -e 's/M//' -e '1,$p'`
+        if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -lt 3000 ] ; then
+         HJOBMEMORY='3000M'
+        fi
+        if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -gt 8000 ] ; then
+         HMaxMemoryPerNode='8'
+        fi
+       elif [ -n "$tUnIt" -a "$tUnIt" = 'G' ] ; then
+        tJOBMEMORY=`echo ${HJOBMEMORY} | tr '[a-z]' '[A-Z]' | sed -n -e 's/G//' -e '1,$p'`
+        if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -lt 3 ] ; then
+         HJOBMEMORY='3G'
+        fi
+        if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -gt 8 ] ; then
+         HMaxMemoryPerNode='8'
+        fi
+       fi
+       if [ -n "$HMaxMemoryPerNode" ] ; then
+        HJOBMEMORY="$HMaxMemoryPerNode"'G'
+       fi
        #echo "#PBS -l select=1:ncpus=1:mem=3000M:vntype=cray_transfer:arch=linux" >> $TMPJOBCMDFILE
-        echo "#PBS -l select=1:ncpus=1:mem=${JOBMEMORY}:vntype=cray_transfer:arch=linux" >> $TMPJOBCMDFILE
+       #echo "#PBS -l select=1:ncpus=1:mem=${JOBMEMORY}:vntype=cray_transfer:arch=linux" >> $TMPJOBCMDFILE
+        echo "#PBS -l select=1:ncpus=1:mem=${HJOBMEMORY}:vntype=cray_transfer:arch=linux" >> $TMPJOBCMDFILE
       else
        #echo "#PBS -l select=1:vntype=cray_compute:ncpus=1:mem=3000M" >> $TMPJOBCMDFILE
        #echo "#PBS -l select=1:vntype=cray_compute:ncpus=1" >> $TMPJOBCMDFILE
@@ -2129,72 +1989,6 @@ fi
        fi
        (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
       fi
-     ## else
-     ##  # if [ "$qName" = 'saiph' -o "$qName" = 'maia' -o "$qName" = 'zeta' -o "$qName" = 'algol' -o "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-     ##  if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-     ##   Cwd=`pwd`
-     ##   ssh -n ${qNamex} 'hostname' >> /dev/null && Exit=0 || Exit="$?"
-     ##   if [ $Exit -ne 0 ] ; then
-     ##    touch $HOME/tmp/cccqsub_log
-     ##    echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; ${qName} not reachable ; will attempt in a short while $CCC_PBS_JOBSUB $TMPJOBCMDFILE" >> $HOME/tmp/cccqsub_log
-     ##    touch $HOME/problem_log
-     ##    echo "`date`; $HOSTID: Error; Exit=$Exit; ${qName} not reachable ; will attempt in a short while $CCC_PBS_JOBSUB $TMPJOBCMDFILE" >> $HOME/problem_log
-     ##    sleep 180
-     ##   fi
-     ##   [ -s "./.jbstqsub_jid_${stampid}" ] && (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : ) && sleep 1 || :
-     ##   # ssh ${qNamex} "$Qstrng ; cd $Cwd ; $CCC_PBS_JOBSUB $TMPJOBCMDFILE" > ./.jbstqsub_jid_${stampid} && Exit=0 || Exit="$?"
-     ##   Qstrng2="$Qstrng ; cd $Cwd ; $CCC_PBS_JOBSUB $TMPJOBCMDFILE" 
-     ##   ssh -T ${qNamex} "echo $Qstrng2 | /bin/bash -l -" > ./.jbstqsub_jid_${stampid} && Exit=0 || Exit="$?"
-     ##   if [ $Exit -ne 0 ] ; then
-     ##    touch $HOME/tmp/cccqsub_log
-     ##    echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; 1st failed attempt $CCC_PBS_JOBSUB $TMPJOBCMDFILE " >> $HOME/tmp/cccqsub_log
-     ##    touch $HOME/problem_log
-     ##    echo "`date`; $HOSTID: Error; Exit=$Exit; 1st failed attempt $CCC_PBS_JOBSUB $TMPJOBCMDFILE " >> $HOME/problem_log
-     ##    sleep 115
-     ##    [ -s "./.jbstqsub_jid_${stampid}" ] && (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : ) && sleep 1 || :
-     ##    # ssh ${qNamex} "$Qstrng ; cd $Cwd ; $CCC_PBS_JOBSUB $TMPJOBCMDFILE" > ./.jbstqsub_jid_${stampid} && Exit=0 || Exit="$?"
-     ##    ssh -T ${qNamex} "echo $Qstrng2 | /bin/bash -l -" > ./.jbstqsub_jid_${stampid} && Exit=0 || Exit="$?"
-     ##    if [ $Exit -ne 0 ] ; then
-     ##     touch $HOME/tmp/cccqsub_log
-     ##     echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; 2nd failed attempt $CCC_PBS_JOBSUB $TMPJOBCMDFILE " >> $HOME/tmp/cccqsub_log
-     ##     touch $HOME/problem_log
-     ##     echo "`date`; $HOSTID: Error; Exit=$Exit; 2nd failed attempt $CCC_PBS_JOBSUB $TMPJOBCMDFILE " >> $HOME/problem_log
-     ##     echo "QSUB - top of submitted file:"
-     ##     head -35 $TMPJOBCMDFILE
-     ##     exit $Exit
-     ##    else
-     ##     if [ -s "./.jbstqsub_jid_${stampid}" ] ; then
-     ##      cat ./.jbstqsub_jid_${stampid}
-     ##      if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
-     ##       JiD_cptred=`tail -1 ./.jbstqsub_jid_${stampid}`
-     ##       touch $HOME/tmp/cccqsub_log
-     ##       echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
-     ##      fi
-     ##     fi
-     ##     (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
-     ##    fi
-     ##   else
-     ##    if [ -s "./.jbstqsub_jid_${stampid}" ] ; then
-     ##     cat ./.jbstqsub_jid_${stampid}
-     ##     if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
-     ##      JiD_cptred=`tail -1 ./.jbstqsub_jid_${stampid}`
-     ##      touch $HOME/tmp/cccqsub_log
-     ##      echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
-     ##     fi
-     ##    fi
-     ##    (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
-     ##   fi
-     ##  else
-     ##   (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
-     ##   touch $HOME/tmp/cccqsub_log
-     ##   echo "`date`; $HOSTID: Error; cccqsub not able to continue...!" >> $HOME/tmp/cccqsub_log
-     ##   touch $HOME/problem_log
-     ##   echo "`date`; $HOSTID: Error; cccqsub not able to continue...!" >> $HOME/problem_log
-     ##   Exit=99
-     ##   echo "QSUB - top of submitted file:"
-     ##   head -35 $TMPJOBCMDFILE
-     ##   exit $Exit
-     ##  fi
      fi
 
     elif [ "$Batch_mode" = 'PPPjobst' ] ; then 
@@ -2377,7 +2171,8 @@ fi
      #              nproc=1,2,4 or 8 (only) for MPI tasks.
 
      Qnnode=${Qnnode:=1}
-     if [ "$Qnnode" -gt 1 ] ; then
+     Qphys_node=${Qphys_node:=1}
+     if [ "$Qnnode" -gt 1 -o "$Qphys_node" -gt 1 ] ; then
       # MPI job
       JOBTYPE='parallel'
       Ntasks=${Qnnode:='1'}
@@ -2390,93 +2185,9 @@ fi
       else
         MaxMemoryPerNode='15000'
       fi
-      if [ -z "$Qgeometry" ] ; then
-       if [ -n "$Qphys_node" ] ; then
-        if [ "$Qphys_node" -gt "$Qnnode" ] ; then
-          touch $HOME/tmp/cccqsub_log
-          echo "`date`; $HOSTID: Error; Sorry, Invalid setting of phys_node=${phys_node} exceeding $Qnnode MPI tasks!" >> $HOME/tmp/cccqsub_log
-          echo "QSUB: Sorry, Invalid setting of phys_node=${phys_node} which"
-          echo "             is exceeding $Qnnode MPI tasks!"
-          exit -1
-        fi
-        Nodes="$Qphys_node"
-        if [ "$qName" = 'ppp1' -o "$qName" = 'ppp2' ] ; then
-         Taskspernode=`expr $Qnnode / $Nodes `
-         MaxThrdspernode=`expr $Taskspernode \* $JOBPES`
-         if [ "$MaxThrdspernode" -le 88 ] ; then
-          CccMA_MCM='on'
-         fi
-         JOBPES=`expr 88 / $Taskspernode`
-         if [ "$JOBPES" -lt 1 ] ; then
-           JOBPES=1
-         fi
-         JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
-        else
-         Taskspernode=`expr $Qnnode / $Nodes `
-         MaxThrdspernode=`expr $Taskspernode \* $JOBPES`
-         JOBPES=`expr 8 / $Taskspernode`
-         if [ "$JOBPES" -lt 1 ] ; then
-           JOBPES=1
-         fi
-       #   if [ "$qName" = 'rigel' ] ; then
-       #    if [ "$MaxThrdspernode" -le 16 ] ; then
-       #     CccMA_MCM='on'
-       #    fi
-       #   fi
-         JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
-        fi
-       else # -n "$Qphys_node"
-        if [ "$qName" = 'ppp1' -o "$qName" = 'ppp2' ] ; then
-         if [ "$JOBPES" -eq 1 ] ; then
-          BLOCKING=88
-         elif [ "$JOBPES" -eq 2 ] ; then
-          BLOCKING=44
-         elif [ "$JOBPES" -eq 4 ] ; then
-          BLOCKING=22
-         #BLOCKING=2
-         elif [ "$JOBPES" -le 8 ] ; then
-          # JOBPES=8
-          BLOCKING=11
-         elif [ "$JOBPES" -le 16 ] ; then
-          # JOBPES=16
-          BLOCKING=5
-         elif [ "$JOBPES" -le 32 ] ; then
-          # JOBPES=32
-          BLOCKING=2
-         else
-          JOBPES=88
-          BLOCKING=1
-         fi
-         if [ "$BLOCKING" -gt "$Qnnode" ] ; then
-          BLOCKING="$Qnnode"
-         fi
-         Taskspernode="$BLOCKING"
-         JOBMEMORY=`expr $MaxMemoryPerNode / $Taskspernode`"M"
-         CPUpertask=${JOBPES}
-         TtlCPU=`expr $Ntasks \* $CPUpertask`
-         Tmphold=`expr 43 + $TtlCPU`
-         Nodes=`expr $Tmphold / 44`
-         TTLTasks=`expr $Nodes \* $Taskspernode`
-         if [ "$TTLTasks" -ne "$Qnnode" ] ; then
-          touch $HOME/tmp/cccqsub_log
-          echo "`date`; $HOSTID: Error; Sorry, $Qnnode MPI tasks is not allowed; (no partial) node(s) use!" >> $HOME/tmp/cccqsub_log
-          echo "QSUB: Sorry, $Qnnode MPI tasks is not allowed since the total number "
-          echo "             of tasks must maps into full (no partial) node(s) use!"
-          exit -1
-         fi 
-        fi
-
-       fi #  -n "$Qphys_node"
-
-      else  # -z "$Qgeometry"
-
-       
-       touch $HOME/tmp/cccqsub_log
-       echo "`date`; $HOSTID: Error; Sorry, geometry  - $Qgeometry - is not supported!" >> $HOME/tmp/cccqsub_log
-       echo "CCCQSUB: Sorry, geometry  - $Qgeometry - is not supported!" 
-       exit -1
-       
-      fi # -z "$Qgeometry"
+      if [ -n "$Qphys_node" ] ; then
+       Nodes="$Qphys_node"
+      fi
      else
 #     if [ "$JOBPES" -eq 1 ] ; then
        JOBTYPE='serial'
@@ -2574,7 +2285,10 @@ fi
        # JOBCLASS='workq'
        JOBCLASS='development'
      fi
+     # Toggle these 2 lines to switch the default for serial jobs from "development" (1st line active)
+     # to  "xxfer" (2nd line active)
      if [ \( "$qName" = 'ppp1' -o "$qName" = 'ppp2' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$fexfer" = 'on' ] ; then
+     # if [ \( "$qName" = 'ppp1' -o "$qName" = 'ppp2' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$fexfer" != 'off' ] ; then
      #JOBTIME=2700
       JOBTIME=${JOBTIME:-3600}
       if [ "$JOBTIME" -lt 3600 ] ; then JOBTIME=3600 ; fi
@@ -2660,386 +2374,11 @@ if [ -n "$Qdelaymin" ] ; then
   echo "#PBS -a $DatTimDlyx" >> $TMPJOBCMDFILE
  fi
 fi
-### # ##### @ initialdir = $JOBHOMEDIR
-###      
-### #    echo "# @ notify_user = $USER@ec.gc.ca" >> $TMPJOBCMDFILE
-### #    LOGNAME=${LOGNAME:=`whoami | sed -e 's/^....//'`}
-###      LOGNAME=${LOGNAME:=`whoami`}
-###      echo "# @ notify_user = $LOGNAME@ec.gc.ca" >> $TMPJOBCMDFILE
-### #    echo "# @ notification = complete" >> $TMPJOBCMDFILE
-###      echo "# @ notification = error " >> $TMPJOBCMDFILE
-### #    echo "# @ notification = never" >> $TMPJOBCMDFILE
-### #    echo "# @ checkpoint = no" >> $TMPJOBCMDFILE
-### #    echo "# @ restart = no" >> $TMPJOBCMDFILE
-### #    if [ "$JOBTYPE" = 'serial' -a "$qName" = 'algol' ] ; then
-###      if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-###      #echo "# @ checkpoint = yes" >> $TMPJOBCMDFILE
-###       echo "# @ checkpoint = no" >> $TMPJOBCMDFILE
-###      # elif [ "$qName" = 'algol' ] ; then
-###      #  echo "# @ checkpoint = no" >> $TMPJOBCMDFILE
-###      else
-###       echo "# @ checkpoint = yes" >> $TMPJOBCMDFILE
-###      fi
-###      if [ "$qName" = 'hare' ] ; then
-###       echo '# @ ckpt_dir = /fs/dev/crb/had_src/LOADL_ckpt_dir' >> $TMPJOBCMDFILE
-###      elif [ "$qName" = 'brooks' ] ; then
-###       echo '# @ ckpt_dir = /fs/dev/crb/spd_src/LOADL_ckpt_dir' >> $TMPJOBCMDFILE
-### #      elif [ "$qName" = 'saiph' ] ; then
-### #      #echo '# @ ckpt_dir = /fs/saiph/crb/sad_src/LOADL_ckpt_dir' >> $TMPJOBCMDFILE
-### #       echo '# @ ckpt_dir = /fs/dev/crb/mad_src/LOADL_ckpt_dir' >> $TMPJOBCMDFILE
-### #      elif [ "$qName" = 'maia' -o "$qName" = 'zeta' ] ; then
-### #       echo '# @ ckpt_dir = /fs/dev/crb/mad_src/LOADL_ckpt_dir' >> $TMPJOBCMDFILE
-### # #    elif [ "$qName" = 'algol' -a "$JOBTYPE" != 'serial' ] ; then
-### #      elif [ "$qName" = 'algol' ] ; then
-### #       #echo '# @ ckpt_dir = /fs/c8/crb/ald_src/LOADL_ckpt_dir' >> $TMPJOBCMDFILE
-### #       :
-### # #    else
-### # #     echo '# @ ckpt_dir = /fs/crb/az7p_src/LOADL_ckpt_dir' >> $TMPJOBCMDFILE
-###      fi
-###      if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-###       echo "# @ ckpt_file = $CKPTFILE" >> $TMPJOBCMDFILE
-### #    # elif [ "$qName" = 'algol' -a "$JOBTYPE" != 'serial' ] ; then
-###      # elif [ "$qName" = 'algol' ] ; then
-###      #  # echo "# @ ckpt_file = $CKPTFILE" >> $TMPJOBCMDFILE
-###      #  :
-###      # else
-###      # echo "# @ ckpt_file = $CKPTFILE" >> $TMPJOBCMDFILE
-###      fi
-### 
-###      # add limits to command file
      if [ -n "$JOBTIME" ] ; then
-#     echo "# @ job_cpu_limit = ${JOBTIME}" >> $TMPJOBCMDFILE
-#     if [ "${JOBTIME}" -ge 400 -a \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" != 'serial' ] ; then
-    # if [ "${JOBTIME}" -ge 400 -a \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" != 'serial' -a "$mpifdbg" != 'on' ] ; then
-    #  JOBTIMEsl=`expr $JOBTIME - 179 `
-    #  echo "# @ wall_clock_limit = ${JOBTIME},${JOBTIMEsl}" >> $TMPJOBCMDFILE
-    #  JOBTIMEsl=''
-    # else
-      #echo "# @ wall_clock_limit = ${JOBTIME}" >> $TMPJOBCMDFILE
        JOBTIME=`echo ${JOBTIME} | $AWK '{ print strftime("%H:%M:%S", $1,1) ; }'`
        echo "#PBS -l walltime=${JOBTIME}" >> $TMPJOBCMDFILE
-    # fi
      fi
      
-### #    if [ -n "$JOBMEMORY" ] ; then
-### #     echo "# @ data_limit = ${JOBMEMORY}" >> $TMPJOBCMDFILE
-### #     JOBMEMORYlwr=`echo $JOBMEMORY |tr '[A-Z]' '[a-z]'`
-### #   
-### #    fi
-### 
-###      # if [ "$qName" = 'maia' -o "$qName" = 'zeta' -o "$qName" = 'saiph' -o "$qName" = 'algol' -o "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-###      if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-###        JOBMEMORY=${JOBMEMORY:-'1200M'}
-###        if [ "$JOBTYPE" = 'serial' ] ; then
-###         tUnIt=`echo $JOBMEMORY | tr '[a-z]' '[A-Z]' | sed -n -e 's/^.*M/M/p'`
-###         tUnIt=${tUnIt:=`echo $JOBMEMORY | tr '[a-z]' '[A-Z]' | sed -n -e 's/^.*G/G/p'`}
-###         if [ -n "$tUnIt" -a "$tUnIt" = 'M' ] ; then
-###          tJOBMEMORY=`echo ${JOBMEMORY} | tr '[a-z]' '[A-Z]' | sed -n -e 's/M//' -e '1,$p'`
-###          if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -lt 1200 ] ; then
-###           JOBMEMORY='1200M'
-###          fi
-###         elif [ -n "$tUnIt" -a "$tUnIt" = 'G' ] ; then
-###          tJOBMEMORY=`echo ${JOBMEMORY} | tr '[a-z]' '[A-Z]' | sed -n -e 's/G//' -e '1,$p'`
-###          if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -lt 2 ] ; then
-###           JOBMEMORY='2G'
-###          fi
-###         fi
-###         tJOBMEMORY=''
-###         tUnIt=''
-###        fi
-###        JOBMEMORYlwr=${JOBMEMORY:-'1200M'}
-###        # JOBMEMORYlwr=${JOBMEMORYlwr:-'1200m'}
-###        JOBMEMORYlwr=`echo $JOBMEMORYlwr |tr '[A-Z]' '[a-z]'`
-###      fi
-### 
-### #    if [ -n "$JOBMEMORYlwr" ] ; then
-### #     echo "# @ resources = ConsumableCpus(${JOBPES}) ConsumableMemory(${JOBMEMORYlwr}b)" >> $TMPJOBCMDFILE
-### #    else
-### #     echo "# @ resources = ConsumableCpus(${JOBPES})" >> $TMPJOBCMDFILE
-### #    fi
-### 
-###      if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'parallel' ] ; then
-###       echo "# @ core_limit = unlimited" >> $TMPJOBCMDFILE
-###      fi
-###      if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'parallel' -a -n "$Qgeometry" ] ; then
-###        if [ "$JOBCLASS" = 'preemptable' ] ; then 
-###         if [ "$qName" = 'brooks' ] ; then
-###          echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(51gb)" >> $TMPJOBCMDFILE
-###         else
-###          echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(51gb)" >> $TMPJOBCMDFILE
-###         fi
-###        else
-###         if [ -n "$HJOBMEMORY" ] ; then
-###           gb=`echo $HJOBMEMORY | tr '[A-Z]' '[a-z]' | sed -n -e '/g/p' | sed -e 's/g//'`
-###           if [ -n "$gb" -a "$gb" -gt 51 ] ; then
-###            if [ "$gb" -le 102 ] ; then
-###             # JOBMEMORY=`echo $HJOBMEMORY | tr '[A-Z]' '[a-z]'`
-###             JOBMEMORY="${gb}gb"
-###            else
-###             JOBMEMORY="102gb"
-###            fi
-###           else
-###            JOBMEMORY="51gb"
-###           fi
-###         else
-###          JOBMEMORY="51gb"
-###         fi
-###         if [ "$qName" = 'brooks' ] ; then
-###          # echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(102gb)" >> $TMPJOBCMDFILE
-###          echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory($JOBMEMORY)" >> $TMPJOBCMDFILE
-###         else
-###         #echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(116gb)" >> $TMPJOBCMDFILE
-###         #echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(102gb)" >> $TMPJOBCMDFILE
-###          echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory($JOBMEMORY)" >> $TMPJOBCMDFILE
-###         fi
-###        fi
-###      else
-###       if [ -n "$JOBMEMORY" -a "$qName" != 'hare' -a "$qName" != 'brooks' ] ; then
-###        echo "# @ data_limit = ${JOBMEMORY}" >> $TMPJOBCMDFILE
-###       fi
-###       if [ -n "$JOBMEMORYlwr" ] ; then
-###        if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'parallel' ] ; then
-###         if [ "$JOBCLASS" = 'preemptable' ] ; then 
-###          echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(51gb)" >> $TMPJOBCMDFILE
-###         else
-###          HJOBMEMORY="$JOBMEMORYlwr"
-###          if [ -n "$HJOBMEMORY" ] ; then
-###            gb=`echo $HJOBMEMORY | tr '[A-Z]' '[a-z]' | sed -n -e '/g/p' | sed -e 's/g//'`
-###            if [ -n "$gb" -a "$gb" -gt 51 ] ; then
-###             if [ "$gb" -le 102 ] ; then
-###              # JOBMEMORY=`echo $HJOBMEMORY | tr '[A-Z]' '[a-z]'`
-###              JOBMEMORY="${gb}gb"
-###             else
-###              JOBMEMORY="102gb"
-###             fi
-###            else
-###             JOBMEMORY="51gb"
-###            fi
-###          else
-###           JOBMEMORY="51gb"
-###          fi
-###         #echo "# @ resources = ConsumableCpus(${JOBPES}) ConsumableMemory(${JOBMEMORYlwr}b)" >> $TMPJOBCMDFILE
-###         #echo "# @ node_resources = ConsumableCpus(${JOBPES}) ConsumableMemory(${JOBMEMORYlwr}b)" >> $TMPJOBCMDFILE
-###         #echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(102gb)" >> $TMPJOBCMDFILE
-###          echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory($JOBMEMORY)" >> $TMPJOBCMDFILE
-###         fi
-###        else
-###         echo "# @ resources = ConsumableCpus(${JOBPES}) ConsumableMemory(${JOBMEMORYlwr}b)" >> $TMPJOBCMDFILE
-###        fi
-###       else
-###        if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'parallel' ] ; then
-###         if [ "$JOBCLASS" = 'preemptable' ] ; then 
-###          echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(51gb)" >> $TMPJOBCMDFILE
-###         else
-###          if [ -n "$HJOBMEMORY" ] ; then
-###            gb=`echo $HJOBMEMORY | tr '[A-Z]' '[a-z]' | sed -n -e '/g/p' | sed -e 's/g//'`
-###            if [ -n "$gb" -a "$gb" -gt 51 ] ; then
-###             if [ "$gb" -le 102 ] ; then
-###              # JOBMEMORY=`echo $HJOBMEMORY | tr '[A-Z]' '[a-z]'`
-###              JOBMEMORY="${gb}gb"
-###             else
-###              JOBMEMORY="102gb"
-###             fi
-###            else
-###             JOBMEMORY="51gb"
-###            fi
-###          else
-###           JOBMEMORY="51gb"
-###          fi
-###         #echo "# @ resources = ConsumableCpus(${JOBPES})" >> $TMPJOBCMDFILE
-###         #echo "# @ node_resources = ConsumableCpus(${JOBPES})" >> $TMPJOBCMDFILE
-###         #echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory(102gb)" >> $TMPJOBCMDFILE
-###          echo "# @ node_resources = ConsumableCpus(64) ConsumableMemory($JOBMEMORY)" >> $TMPJOBCMDFILE
-###         fi
-###        else
-###         echo "# @ resources = ConsumableCpus(${JOBPES})" >> $TMPJOBCMDFILE
-###        fi
-###       fi
-###      fi
-
-###      if [ "$JOBTYPE" = 'parallel' ] ; then
-###       
-### 
-###       if [ "$Ntasks" -gt 1 ] ; then
-###        if [ -n "$Qgeometry" ] ; then
-###         echo "# @ task_geometry = $Qgeometry" >> $TMPJOBCMDFILE
-###         echo "# @ node_usage = not_shared" >> $TMPJOBCMDFILE
-###        else
-###         
-### #       echo "# @ total_tasks = $Ntasks " >> $TMPJOBCMDFILE
-### #       echo "# @ blocking = ${BLOCKING} " >> $TMPJOBCMDFILE
-### 
-###         echo "# @ node = $Nodes " >> $TMPJOBCMDFILE
-###         echo "# @ tasks_per_node = ${Taskspernode}" >> $TMPJOBCMDFILE
-###        #if [ "$Nodes" -le 1 -a "$JOBPES" -lt 16 ] ; then
-###        #if [ "$Nodes" -le 1 -a "$JOBPES" -lt 32 ] ; then
-###        #echo "MaxThrdspernode=$MaxThrdspernode"
-###         if [ "$Nodes" -le 1 -a -n "$MaxThrdspernode" -a "$MaxThrdspernode" -lt 16 ] ; then
-###          :
-###          # echo "# @ node_usage = shared" >> $TMPJOBCMDFILE
-###         else
-###          echo "# @ node_usage = not_shared" >> $TMPJOBCMDFILE
-###         fi
-###        fi
-###        if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-###          T_MP_EUIDEVICE='sn_all'
-###          echo "# @ network.MPI = sn_all,,US,,instances=max,," >> $TMPJOBCMDFILE
-###        # elif [ "$qName" = 'algol' ] ; then
-###        #   T_MP_EUIDEVICE='sn_all'
-###        #   echo "# @ network.MPI = sn_all,shared,US" >> $TMPJOBCMDFILE
-###        else
-###          T_MP_EUIDEVICE='csss'
-###          echo "# @ network.MPI = csss,shared,US" >> $TMPJOBCMDFILE
-### #        echo "# @ network.MPI = csss,not_shared,ip" >> $TMPJOBCMDFILE
-###        fi
-### #      echo "# @ environment = COPY_ALL; MP_SHARED_MEMORY=yes;" >> $TMPJOBCMDFILE
-### #      echo "# @ environment = MP_SHARED_MEMORY=yes;" >> $TMPJOBCMDFILE
-### #      echo "# @ environment = MP_SHARED_MEMORY=yes; MP_COREFILE_FORMAT=STDERR" >> $TMPJOBCMDFILE
-### 
-### ##     echo '# @ environment = MP_SHARED_MEMORY=yes; MP_COREFILE_FORMAT=STDERR ; \' >> $TMPJOBCMDFILE
-### #      echo '# @ environment = MP_SHARED_MEMORY=yes; MP_COREFILE_FORMAT=STDERR ; MP_BUFFER_MEM=256M ; LLAPIERRORMSGS=yes ; \' >> $TMPJOBCMDFILE
-### #      echo '# @ environment = MP_SHARED_MEMORY=yes; MP_COREFILE_FORMAT=STDERR ; MP_BUFFER_MEM=256M ; LLAPIERRORMSGS=yes ; MP_EUIDEVICE=${T_MP_EUIDEVICE} ; \' >> $TMPJOBCMDFILE
-###        if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'parallel' ] ; then
-### #LPS        echo '# @ environment = MP_SHARED_MEMORY=yes; MP_BUFFER_MEM=256M ; LLAPIERRORMSGS=yes ; MP_EUIDEVICE=${T_MP_EUIDEVICE} ; \' >> $TMPJOBCMDFILE
-###         echo "# @ environment = MP_SHARED_MEMORY=yes; MP_BUFFER_MEM=256M ; LLAPIERRORMSGS=yes ; MP_EUIDEVICE=${T_MP_EUIDEVICE} ; "'\' >> $TMPJOBCMDFILE
-###        else
-### #LPS        echo '# @ environment = MP_SHARED_MEMORY=yes; MP_COREFILE_FORMAT=STDERR ; MP_BUFFER_MEM=256M ; LLAPIERRORMSGS=yes ; MP_EUIDEVICE=${T_MP_EUIDEVICE} ; \' >> $TMPJOBCMDFILE
-###         echo "# @ environment = MP_SHARED_MEMORY=yes; MP_COREFILE_FORMAT=STDERR ; MP_BUFFER_MEM=256M ; LLAPIERRORMSGS=yes ; MP_EUIDEVICE=${T_MP_EUIDEVICE} ; "'\' >> $TMPJOBCMDFILE
-###        fi
-###        if [ "$CccMA_MCM" = 'on' ] ; then
-###         echo ' CCCMA_MCM=on ; \' >> $TMPJOBCMDFILE
-###        fi
-###        # if [ "$qName" = 'maia' -o "$qName" = 'zeta' -o "$qName" = 'saiph' -o "$qName" = 'algol' -o "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-###        if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-###         if [ "$qName" = 'hare' ] ; then
-###          echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/had_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###         elif [ "$qName" = 'brooks' ] ; then
-###          # echo ' CCCMA_LL_RMFILES="'"$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl "'"' >> $TMPJOBCMDFILE
-###          echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###         # elif [ "$qName" = 'maia' -o "$qName" = 'zeta' ] ; then
-###         #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###         # elif [ "$qName" = 'saiph' ] ; then
-###         # #echo " CCCMA_LL_RMFILES=$RMFILES /fs/saiph/crb/sad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###         #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###         # elif [ "$qName" = 'algol' ] ; then
-###         #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/c8/crb/ald_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###         fi
-###         echo '# @ bulkxfer = yes' >> $TMPJOBCMDFILE
-###         #X# echo '# @ rset = rset_mcm_affinity' >> $TMPJOBCMDFILE
-###         #X# echo '# @ mcm_affinity_options = mcm_distribute mcm_mem_pref mcm_sni_none' >> $TMPJOBCMDFILE
-###        else
-###         echo " CCCMA_LL_RMFILES=$RMFILES /fs/crb/az7p_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        fi
-###       #if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-###       # echo "# @ task_affinity = core ($JOBPES)" >> $TMPJOBCMDFILE
-###       ##echo '# @ cpus_per_core = 2' >> $TMPJOBCMDFILE
-###       # echo '# @ cpus_per_core = 1' >> $TMPJOBCMDFILE
-###       # echo "# @ parallel_threads = $JOBPES" >> $TMPJOBCMDFILE
-###       #fi
-### 
-###       else
-### 
-### #      echo "# @ total_tasks = 1 " >> $TMPJOBCMDFILE
-### #      echo "# @ blocking = 1 " >> $TMPJOBCMDFILE
-###        echo "# @ node = 1 " >> $TMPJOBCMDFILE
-###        echo "# @ tasks_per_node = 1 " >> $TMPJOBCMDFILE
-### #      echo "# @ environment = MP_COREFILE_FORMAT=STDERR" >> $TMPJOBCMDFILE
-### #      echo '# @ environment = MP_COREFILE_FORMAT=STDERR ; \' >> $TMPJOBCMDFILE
-###       #if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'parallel' ] ; then
-###       # :
-###       #else
-###       # echo '# @ environment = MP_COREFILE_FORMAT=STDERR ; \' >> $TMPJOBCMDFILE
-###       #fi
-###        if [ "$qName" = 'hare' ] ; then
-###         echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/had_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE 
-###        elif [ "$qName" = 'brooks' ] ; then
-###         # echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE 
-###         # echo '# @ environment = CCCMA_LL_RMFILES="'"$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl "'"' >> $TMPJOBCMDFILE
-###         echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        # elif [ "$qName" = 'saiph' ] ; then
-###        # #echo " CCCMA_LL_RMFILES=$RMFILES /fs/saiph/crb/sad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE 
-###        #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE 
-###        # elif [ "$qName" = 'maia' -o "$qName" = 'zeta' ] ; then
-###        #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE 
-###        # elif [ "$qName" = 'algol' ] ; then
-###        #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/c8/crb/ald_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE 
-###        else
-### #       echo " CCCMA_LL_RMFILES=$RMFILES " >> $TMPJOBCMDFILE
-###         echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/crb/az7p_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        fi
-### 
-###       fi
-### 
-###      elif [ "$JOBPES" -gt 1 ] ; then
-###  
-###        # OpenMP ("serial") case...
-### 
-###        if [ "$JOBPES" -lt 32 ] ; then
-###         :
-###         # echo "# @ node_usage = not_shared" >> $TMPJOBCMDFILE
-###        else
-###         echo "# @ node_usage = not_shared" >> $TMPJOBCMDFILE
-###        fi
-###       #echo '# @ environment = MP_COREFILE_FORMAT=STDERR ; \' >> $TMPJOBCMDFILE
-###        if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'parallel' ] ; then
-###         :
-###        else
-###         echo '# @ environment = MP_COREFILE_FORMAT=STDERR ; \' >> $TMPJOBCMDFILE
-###        fi
-###        if [ "$qName" = 'hare' ] ; then
-###         echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/had_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        elif [ "$qName" = 'brooks' ] ; then
-###         # echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###         # echo '# @ environment = CCCMA_LL_RMFILES="'"$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl "'"' >> $TMPJOBCMDFILE
-###         echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        # elif [ "$qName" = 'saiph' ] ; then
-###        # #echo " CCCMA_LL_RMFILES=$RMFILES /fs/saiph/crb/sad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        # elif [ "$qName" = 'maia' -o "$qName" = 'zeta' ] ; then
-###        #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        # elif [ "$qName" = 'algol' ] ; then
-###        #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/c8/crb/ald_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        else
-###         echo " CCCMA_LL_RMFILES=$RMFILES /fs/crb/az7p_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        fi
-### 
-###      else
-### 
-### #      echo "# @ node_usage = not_shared" >> $TMPJOBCMDFILE
-### 
-###       #echo '# @ environment = MP_COREFILE_FORMAT=STDERR ; \' >> $TMPJOBCMDFILE
-###        # if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'parallel' ] ; then
-###        #  :
-###        # else
-###        #  echo '# @ environment = MP_COREFILE_FORMAT=STDERR ; \' >> $TMPJOBCMDFILE
-###        # fi
-###        if [ "$qName" = 'hare' ] ; then
-###         echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/had_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        elif [ "$qName" = 'brooks' ] ; then
-###         # echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###         # echo '# @ environment = CCCMA_LL_RMFILES="'"$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl "'"' >> $TMPJOBCMDFILE
-###         echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/spd_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        # elif [ "$qName" = 'saiph' ] ; then
-###        # #echo " CCCMA_LL_RMFILES=$RMFILES /fs/saiph/crb/sad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        # elif [ "$qName" = 'maia' -o "$qName" = 'zeta' ] ; then
-###        #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/dev/crb/mad_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        # elif [ "$qName" = 'algol' ] ; then
-###        #  echo " CCCMA_LL_RMFILES=$RMFILES /fs/c8/crb/ald_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        else
-###         echo "# @ environment = CCCMA_LL_RMFILES=$RMFILES /fs/crb/az7p_src/LOADL_ckpt_dir/${CKPTFILE}.cntl " >> $TMPJOBCMDFILE
-###        fi
-### 
-###      fi
-### 
-### #    echo "# @ requirements = (OpSys == "AIX") " >> $TMPJOBCMDFILE
-### #    echo "# @ requirements = (OpSys == "AIX51") " >> $TMPJOBCMDFILE
-### 
-### #    echo "# @ environment = QSUB_WORKDIR=$JOBPWD" >> $TMPJOBCMDFILE
-### 
-###      
-###      echo "# @ queue" >> $TMPJOBCMDFILE
-
      if [ "$JOBTYPE" = 'parallel' ] ; then
        # TMPFS=${TMPFS:-'50000'}
        TMPFS=${TMPFS:-'10000'}
@@ -3195,72 +2534,6 @@ fi
        fi
        (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
       fi
-     ## else
-     ##  # if [ "$qName" = 'saiph' -o "$qName" = 'maia' -o "$qName" = 'zeta' -o "$qName" = 'algol' -o "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-     ##  if [ "$qName" = 'ppp1' -o "$qName" = 'ppp2' ] ; then
-     ##   Cwd=`pwd`
-     ##   ssh -n ${qNamex} 'hostname' >> /dev/null && Exit=0 || Exit="$?"
-     ##   if [ $Exit -ne 0 ] ; then
-     ##    touch $HOME/tmp/cccqsub_log
-     ##    echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; ${qName} not reachable ; will attempt in a short while $CCC_PBS_JOBSUB $TMPJOBCMDFILE" >> $HOME/tmp/cccqsub_log
-     ##    touch $HOME/problem_log
-     ##    echo "`date`; $HOSTID: Error; Exit=$Exit; ${qName} not reachable ; will attempt in a short while $CCC_PBS_JOBSUB $TMPJOBCMDFILE" >> $HOME/problem_log
-     ##    sleep 180
-     ##   fi
-     ##   [ -s "./.jbstqsub_jid_${stampid}" ] && (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : ) && sleep 1 || :
-     ##   # ssh ${qNamex} "$Qstrng ; cd $Cwd ; $CCC_PBS_JOBSUB $TMPJOBCMDFILE" > ./.jbstqsub_jid_${stampid} && Exit=0 || Exit="$?"
-     ##   Qstrng2="$Qstrng ; cd $Cwd ; $CCC_PBS_JOBSUB $TMPJOBCMDFILE" 
-     ##   ssh -T ${qNamex} "echo $Qstrng2 | /bin/bash -l -" > ./.jbstqsub_jid_${stampid} && Exit=0 || Exit="$?"
-     ##   if [ $Exit -ne 0 ] ; then
-     ##    touch $HOME/tmp/cccqsub_log
-     ##    echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; 1st failed attempt $CCC_PBS_JOBSUB $TMPJOBCMDFILE " >> $HOME/tmp/cccqsub_log
-     ##    touch $HOME/problem_log
-     ##    echo "`date`; $HOSTID: Error; Exit=$Exit; 1st failed attempt $CCC_PBS_JOBSUB $TMPJOBCMDFILE " >> $HOME/problem_log
-     ##    sleep 115
-     ##    [ -s "./.jbstqsub_jid_${stampid}" ] && (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : ) && sleep 1 || :
-     ##    # ssh ${qNamex} "$Qstrng ; cd $Cwd ; $CCC_PBS_JOBSUB $TMPJOBCMDFILE" > ./.jbstqsub_jid_${stampid} && Exit=0 || Exit="$?"
-     ##    ssh -T ${qNamex} "echo $Qstrng2 | /bin/bash -l -" > ./.jbstqsub_jid_${stampid} && Exit=0 || Exit="$?"
-     ##    if [ $Exit -ne 0 ] ; then
-     ##     touch $HOME/tmp/cccqsub_log
-     ##     echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; 2nd failed attempt $CCC_PBS_JOBSUB $TMPJOBCMDFILE " >> $HOME/tmp/cccqsub_log
-     ##     touch $HOME/problem_log
-     ##     echo "`date`; $HOSTID: Error; Exit=$Exit; 2nd failed attempt $CCC_PBS_JOBSUB $TMPJOBCMDFILE " >> $HOME/problem_log
-     ##     echo "QSUB - top of submitted file:"
-     ##     head -35 $TMPJOBCMDFILE
-     ##     exit $Exit
-     ##    else
-     ##     if [ -s "./.jbstqsub_jid_${stampid}" ] ; then
-     ##      cat ./.jbstqsub_jid_${stampid}
-     ##      if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
-     ##       JiD_cptred=`tail -1 ./.jbstqsub_jid_${stampid}`
-     ##       touch $HOME/tmp/cccqsub_log
-     ##       echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
-     ##      fi
-     ##     fi
-     ##     (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
-     ##    fi
-     ##   else
-     ##    if [ -s "./.jbstqsub_jid_${stampid}" ] ; then
-     ##     cat ./.jbstqsub_jid_${stampid}
-     ##     if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
-     ##      JiD_cptred=`tail -1 ./.jbstqsub_jid_${stampid}`
-     ##      touch $HOME/tmp/cccqsub_log
-     ##      echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
-     ##     fi
-     ##    fi
-     ##    (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
-     ##   fi
-     ##  else
-     ##   (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
-     ##   touch $HOME/tmp/cccqsub_log
-     ##   echo "`date`; $HOSTID: Error; cccqsub not able to continue...!" >> $HOME/tmp/cccqsub_log
-     ##   touch $HOME/problem_log
-     ##   echo "`date`; $HOSTID: Error; cccqsub not able to continue...!" >> $HOME/problem_log
-     ##   Exit=99
-     ##   echo "QSUB - top of submitted file:"
-     ##   head -35 $TMPJOBCMDFILE
-     ##   exit $Exit
-     ##  fi
      fi
 
 #!!!!!!
