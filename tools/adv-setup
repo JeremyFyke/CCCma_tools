@@ -172,9 +172,6 @@ if [ -s "$CCRNSRC/generic/raw_env_setup_file" ] ; then
     cat $CCRNSRC/generic/raw_env_setup_file >> $CCRNSRC/generic/env_setup_file
     mv $CCRNSRC/generic/env_setup_file $WRK_DIR
 
-    # prepend local database to the master database
-    echo "export DATAPATH_DB=\"\$RUNID_ROOT/datapath_local.db:\$DATAPATH_DB\"" >> $WRK_DIR/env_setup_file
-
     ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
 else
     bail "Expected $CCRNSRC/generic/raw_env_setup_file file is missing!"
@@ -233,6 +230,7 @@ if [ "$CANESM_CONFIG" == "ESM" ] ; then
 fi
 
 [ -s ${CONFIG_PATH}/COMMON/make_merged_diag_deck ] && cp ${CONFIG_PATH}/COMMON/make_merged_diag_deck ${WRK_DIR}/make_merged_diag_deck || bail "Could not extract make_merged_diag_deck"
+[ -s ${CONFIG_PATH}/COMMON/plotmix_job           ] && cp ${CONFIG_PATH}/COMMON/plotmix_job           ${WRK_DIR}/${CANESM_RUNID}_plotmix_job || bail "Could not extract plotmix_job"
 
 # Do some substitutions like inserting RUNID and the path to source
 # in make_job
@@ -274,6 +272,9 @@ sed -i "s/\${runid}_diagjob/\${runid}_${diagjob_sfx}/g" ${WRK_DIR}/basefile_post
 postjob_sfx=postjob_`echo ${FE_TRUE_HOST} | cut -f2 -d'-'`_`date "+%j%H%M%S"`$$
 sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_dump_post
 sed -i "s/\${runid}_postjob/\${runid}_${postjob_sfx}/g" ${WRK_DIR}/basefile_dump_post
+
+# in plotmix_job
+sed -i -e "s/runid=runid;/runid=${CANESM_RUNID};/" -e "s/username=username;/username=$NAME;/" -e "s/user=USER;/user=$USER;/" ${WRK_DIR}/${CANESM_RUNID}_plotmix_job
 
 # Setup PPP compile script
 
