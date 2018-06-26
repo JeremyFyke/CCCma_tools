@@ -554,9 +554,11 @@ if [ "$continue" = 'yes' ] ; then
 
   if [ "$type" = 'string' ] ; then
 
+      #  * signal the target file is about to be updated
+      [ -s "$string_dir/$job" ] && touch $string_dir/.${job}_updtng && sleep 1 || : 
+
       #  * Edit job string control file to strip out the job that has
       #  * just completed. 
-      
       End_of_TapejobP=`head -100 $string_dir/$job | sed -n -e '/end_of_tapejob/p' | tail -1 | sed -e 's/^.*end_of_tapejob.*$/YES/'`
 
       if [ "$End_of_TapejobP" = 'YES' ] ; then
@@ -630,9 +632,13 @@ if [ "$continue" = 'yes' ] ; then
         [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold && sleep 2 || :  ; touch $string_dir/.${job}_hold ; cp -p job_string $string_dir/.${job}_hold ; \rm job_string
         [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 2 || : 
         mv $string_dir/.${job}_hold $string_dir/$job
+        #  * Delete the updating signal file.
+        (\rm -f $string_dir/.${job}_updtng || : )
 
       else
         \rm $string_dir/$job
+        #  * Delete the updating signal file.
+        (\rm -f $string_dir/.${job}_updtng || : )
         cd ..
         \rm tmp_submit3_$$_$Stamp/*
         \rm -r tmp_submit3_$$_$Stamp

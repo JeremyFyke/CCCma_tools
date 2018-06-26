@@ -22,8 +22,15 @@
 #ex  
 HOSTID=${HOSTID-`hostname | cut -d'.' -f1`}
 HOSTIDf=`echo $HOSTID | cut -c 1-3`
+if [ "$SITE_ID" = 'DrvlSC' ] ; then
+ if [ -z "$ORDENV_SITE_PROFILE" ] ; then
+  export ORDENV_SITE_PROFILE=20170321
+  . /fs/ssm/main/env/ordenv-boot-20170103.sh > /dev/null 2>&1
+ fi
+ . ssmuse-sh -x main/opt/idl/idl-8.5
+ exec idl "$@"
 # if [ "$HOSTID" = 'idl' ] ; then
-if [ "$HOSTID" = 'idl64' ] ; then
+elif [ "$HOSTID" = 'idl64' ] ; then
   # IDL64
   export SSM_DOMAIN_BASE=/ssm/net
   . ssmuse-sh -d hpcs/ext/idl-8.4

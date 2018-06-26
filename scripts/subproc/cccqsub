@@ -92,6 +92,16 @@ if [ "$nonqs" != 'yes' ] ; then
    if [ "$qNamex" = 'ppp1' -o "$qNamex" = 'ppp2' ] ; then
      qNamex="eccc-${qNamex}"
    fi
+   qNamexT="$qNamex"
+   if [ "$qNamex" = 'brooks' ] ; then
+    HOSTIDf6=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-6`
+    HOSTIDfm=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | sed -e 's/xc2mom.*-p2/xc2mom-p2/'`
+    if [ "$HOSTIDf6" = 'xc2net' -o "$HOSTIDfm"  = 'xc2mom-p2' ] ; then
+     qNamexT='brooks-test'
+    fi
+   fi
+#  echo "QSUB - `hostname` - qName=$qName , qNamex=$qNamex , qNamexT=$qNamexT"
+   # set +x
    #if [ "$qName" = 'orion' -o "$qName" = 'alef' ] ; then
    #  touch $HOME/tmp/cccqsub_log
    #  echo "`date`; ERROR: $qName is no longer supported!" >> $HOME/tmp/cccqsub_log
@@ -115,7 +125,7 @@ if [ "$nonqs" != 'yes' ] ; then
       Batch_mode='PPPjobst'
      else
       Cwd=`pwd`
-      ssh -n ${qNamex} 'hostname' >> /dev/null && Exit=0 || Exit="$?"
+      ssh -n ${qNamexT} 'hostname' >> /dev/null && Exit=0 || Exit="$?"
       if [ $Exit -ne 0 ] ; then
        touch $HOME/tmp/cccqsub_log
        echo "`date`; $HOSTID: Error; Exit=$Exit; ${qName} not reachable ; will attempt in a short while cccqsub $*" >> $HOME/tmp/cccqsub_log
@@ -138,9 +148,9 @@ if [ "$nonqs" != 'yes' ] ; then
       if [ -n "$qsublog" -a \( "$qsublog" = 'on' -o "$qsublog" = 'yes' \) ]  ; then
        if [ -n "$topdog" ]  ; then
         if [ -n "$Qnnode" -a -n "$Qgeometry" ] ; then
-         # exec ssh ${qNamex} "cd $Cwd $Qextra ; setenv qsublog $qsublog ; setenv topdog $topdog ; setenv Qnnode $Qnnode ; setenv Qgeometry ""'""$Qgeometry""'"" ; cccqsub $*" && Exit=0 || Exit="$?"
+         # exec ssh ${qNamexT} "cd $Cwd $Qextra ; setenv qsublog $qsublog ; setenv topdog $topdog ; setenv Qnnode $Qnnode ; setenv Qgeometry ""'""$Qgeometry""'"" ; cccqsub $*" && Exit=0 || Exit="$?"
          Qstrng2="$Qstrng ; cd $Cwd $Qextra ; export qsublog=$qsublog ; export topdog=$topdog ; export Qnnode=$Qnnode ; export Qgeometry=""'""$Qgeometry""'"" ; cccqsub $*"
-        #exec ssh -T ${qNamex} " echo $Qstrng2 | /bin/bash -l -" && Exit=0 || Exit="$?"
+        #exec ssh -T ${qNamexT} " echo $Qstrng2 | /bin/bash -l -" && Exit=0 || Exit="$?"
         elif [ -n "$Qnnode" -a -n "$Qphys_node" ] ; then
          Qstrng2="$Qstrng ; cd $Cwd $Qextra ; export qsublog=$qsublog ; export topdog=$topdog ; export Qnnode=$Qnnode ; export Qphys_node=$Qphys_node ; cccqsub $*"
         elif [ -n "$Qnnode" ] ; then
@@ -152,7 +162,7 @@ if [ "$nonqs" != 'yes' ] ; then
         else
          Qstrng2="$Qstrng ; cd $Cwd $Qextra ; export qsublog=$qsublog ; export topdog=$topdog ;  cccqsub $*" 
         fi
-        exec ssh -T ${qNamex} " echo $Qstrng2 | /bin/bash -l -" && Exit=0 || Exit="$?"
+        exec ssh -T ${qNamexT} " echo $Qstrng2 | /bin/bash -l -" && Exit=0 || Exit="$?"
         if [ $Exit -ne 0 ] ; then
          touch $HOME/tmp/cccqsub_log
          echo "`date`; $HOSTID: Error; Exit=$Exit; failed cccqsub $*" >> $HOME/tmp/cccqsub_log
@@ -162,7 +172,7 @@ if [ "$nonqs" != 'yes' ] ; then
         fi
        else
         if [ -n "$Qnnode" -a -n "$Qgeometry" ] ; then
-         # exec ssh ${qNamex} "$Qstrng ; cd $Cwd $Qextra ; setenv qsublog $qsublog ; setenv Qnnode $Qnnode ; setenv Qgeometry ""'""$Qgeometry""'"" ; cccqsub $*" && Exit=0 || Exit="$?"
+         # exec ssh ${qNamexT} "$Qstrng ; cd $Cwd $Qextra ; setenv qsublog $qsublog ; setenv Qnnode $Qnnode ; setenv Qgeometry ""'""$Qgeometry""'"" ; cccqsub $*" && Exit=0 || Exit="$?"
          Qstrng2="$Qstrng ; cd $Cwd $Qextra ; export qsublog=$qsublog ; export Qnnode=$Qnnode ; export Qgeometry=""'""$Qgeometry""'"" ; cccqsub $*" 
         elif [ -n "$Qnnode" -a -n "$Qphys_node" ] ; then
          Qstrng2="$Qstrng ; cd $Cwd $Qextra ; export qsublog=$qsublog ; export Qnnode=$Qnnode ; export Qphys_node=$Qphys_node ; cccqsub $*" 
@@ -175,7 +185,7 @@ if [ "$nonqs" != 'yes' ] ; then
         else
          Qstrng2="$Qstrng ; cd $Cwd $Qextra ; export qsublog=$qsublog ; cccqsub $*" 
         fi
-        exec ssh -T ${qNamex} " echo $Qstrng2 | /bin/bash -l -" && Exit=0 || Exit="$?"
+        exec ssh -T ${qNamexT} " echo $Qstrng2 | /bin/bash -l -" && Exit=0 || Exit="$?"
         if [ $Exit -ne 0 ] ; then
          touch $HOME/tmp/cccqsub_log
          echo "`date`; $HOSTID: Error; Exit=$Exit; failed cccqsub $*" >> $HOME/tmp/cccqsub_log
@@ -187,7 +197,7 @@ if [ "$nonqs" != 'yes' ] ; then
       else
        if [ -n "$topdog" ]  ; then
         if [ -n "$Qnnode" -a -n "$Qgeometry" ] ; then
-         # exec ssh ${qNamex} "$Qstrng ; cd $Cwd $Qextra ; setenv topdog $topdog ; setenv Qnnode $Qnnode ; setenv Qgeometry ""'""$Qgeometry""'"" ; cccqsub $*" && Exit=0 || Exit="$?"
+         # exec ssh ${qNamexT} "$Qstrng ; cd $Cwd $Qextra ; setenv topdog $topdog ; setenv Qnnode $Qnnode ; setenv Qgeometry ""'""$Qgeometry""'"" ; cccqsub $*" && Exit=0 || Exit="$?"
          Qstrng2="$Qstrng ; cd $Cwd $Qextra ; export topdog=$topdog ; export Qnnode=$Qnnode ; export Qgeometry=""'""$Qgeometry""'"" ; cccqsub $*" 
         elif [ -n "$Qnnode" -a -n "$Qphys_node" ] ; then
          Qstrng2="$Qstrng ; cd $Cwd $Qextra ; export topdog=$topdog ; export Qnnode=$Qnnode ; export Qphys_node=$Qphys_node ; cccqsub $*" 
@@ -200,7 +210,7 @@ if [ "$nonqs" != 'yes' ] ; then
         else
          Qstrng2="$Qstrng ; cd $Cwd $Qextra ; export topdog=$topdog ;  cccqsub $*" 
         fi
-        exec ssh -T ${qNamex} " echo $Qstrng2 | /bin/bash -l -" && Exit=0 || Exit="$?"
+        exec ssh -T ${qNamexT} " echo $Qstrng2 | /bin/bash -l -" && Exit=0 || Exit="$?"
         if [ $Exit -ne 0 ] ; then
          touch $HOME/tmp/cccqsub_log
          echo "`date`; $HOSTID: Error; Exit=$Exit; failed cccqsub $*" >> $HOME/tmp/cccqsub_log
@@ -210,7 +220,7 @@ if [ "$nonqs" != 'yes' ] ; then
         fi
        else
         if [ -n "$Qnnode" -a -n "$Qgeometry" ] ; then
-         # exec ssh ${qNamex} "$Qstrng ; cd $Cwd $Qextra ; setenv Qnnode $Qnnode ; setenv Qgeometry ""'""$Qgeometry""'"" ; cccqsub $*" && Exit=0 || Exit="$?"
+         # exec ssh ${qNamexT} "$Qstrng ; cd $Cwd $Qextra ; setenv Qnnode $Qnnode ; setenv Qgeometry ""'""$Qgeometry""'"" ; cccqsub $*" && Exit=0 || Exit="$?"
          Qstrng2="$Qstrng ; cd $Cwd $Qextra ; export Qnnode=$Qnnode ; export Qgeometry=""'""$Qgeometry""'"" ; cccqsub $*"
         elif [ -n "$Qnnode" -a -n "$Qphys_node" ] ; then
          Qstrng2="$Qstrng ; cd $Cwd $Qextra ; export Qnnode=$Qnnode ; export Qphys_node=$Qphys_node ; cccqsub $*" 
@@ -223,7 +233,7 @@ if [ "$nonqs" != 'yes' ] ; then
         else
          Qstrng2="$Qstrng ; cd $Cwd $Qextra ; cccqsub $*" 
         fi
-        exec ssh -T ${qNamex} " echo $Qstrng2 | /bin/bash -l -" && Exit=0 || Exit="$?"
+        exec ssh -T ${qNamexT} " echo $Qstrng2 | /bin/bash -l -" && Exit=0 || Exit="$?"
         if [ $Exit -ne 0 ] ; then
          touch $HOME/tmp/cccqsub_log
          echo "`date`; $HOSTID: Error; Exit=$Exit; failed cccqsub $*" >> $HOME/tmp/cccqsub_log
@@ -1378,7 +1388,14 @@ fi
       if [ "$qName" = 'hare' ] ; then
        CCC_PBS_JOBSUB='jobsub -c hare'
       else
-       CCC_PBS_JOBSUB='jobsub -c brooks'
+#      set -x
+       HOSTIDf6=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-6`
+       HOSTIDfm=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | sed -e 's/xc2mom.*-p2/xc2mom-p2/'`
+       if [ "$HOSTIDf6" = 'xc2net' -o "$HOSTIDfm"  = 'xc2mom-p2' -o "$qNamexT" = 'brooks-test' ] ; then 
+        CCC_PBS_JOBSUB='jobsub -c brooks-test'
+       else 
+        CCC_PBS_JOBSUB='jobsub -c brooks'
+       fi
       fi
       [ -s "./.pbsqsub_jid_${stampid}" ] && (\rm -f ./.pbsqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : ) && sleep 1 || :
       touch ./.pbsqsub_jid_${stampid} ; sleep 1
@@ -1428,7 +1445,7 @@ fi
       # if [ "$qName" = 'saiph' -o "$qName" = 'maia' -o "$qName" = 'zeta' -o "$qName" = 'algol' -o "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
       if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
        Cwd=`pwd`
-       ssh -n ${qNamex} 'hostname' >> /dev/null && Exit=0 || Exit="$?"
+       ssh -n ${qNamexT} 'hostname' >> /dev/null && Exit=0 || Exit="$?"
        if [ $Exit -ne 0 ] ; then
         touch $HOME/tmp/cccqsub_log
         echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; ${qName} not reachable ; will attempt in a short while $CCC_PBS_JOBSUB $TMPJOBCMDFILE" >> $HOME/tmp/cccqsub_log
@@ -1437,9 +1454,9 @@ fi
         sleep 180
        fi
        [ -s "./.pbsqsub_jid_${stampid}" ] && (\rm -f ./.pbsqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : ) && sleep 1 || :
-       # ssh ${qNamex} "$Qstrng ; cd $Cwd ; $CCC_PBS_JOBSUB $TMPJOBCMDFILE" > ./.pbsqsub_jid_${stampid} && Exit=0 || Exit="$?"
+       # ssh ${qNamexT} "$Qstrng ; cd $Cwd ; $CCC_PBS_JOBSUB $TMPJOBCMDFILE" > ./.pbsqsub_jid_${stampid} && Exit=0 || Exit="$?"
        Qstrng2="$Qstrng ; cd $Cwd ; $CCC_PBS_JOBSUB $TMPJOBCMDFILE" 
-       ssh -T ${qNamex} "echo $Qstrng2 | /bin/bash -l -" > ./.pbsqsub_jid_${stampid} && Exit=0 || Exit="$?"
+       ssh -T ${qNamexT} "echo $Qstrng2 | /bin/bash -l -" > ./.pbsqsub_jid_${stampid} && Exit=0 || Exit="$?"
        if [ $Exit -ne 0 ] ; then
         touch $HOME/tmp/cccqsub_log
         echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; 1st failed attempt $CCC_PBS_JOBSUB $TMPJOBCMDFILE " >> $HOME/tmp/cccqsub_log
@@ -1447,8 +1464,8 @@ fi
         echo "`date`; $HOSTID: Error; Exit=$Exit; 1st failed attempt $CCC_PBS_JOBSUB $TMPJOBCMDFILE " >> $HOME/problem_log
         sleep 115
         [ -s "./.pbsqsub_jid_${stampid}" ] && (\rm -f ./.pbsqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : ) && sleep 1 || :
-        # ssh ${qNamex} "$Qstrng ; cd $Cwd ; $CCC_PBS_JOBSUB $TMPJOBCMDFILE" > ./.pbsqsub_jid_${stampid} && Exit=0 || Exit="$?"
-        ssh -T ${qNamex} "echo $Qstrng2 | /bin/bash -l -" > ./.pbsqsub_jid_${stampid} && Exit=0 || Exit="$?"
+        # ssh ${qNamexT} "$Qstrng ; cd $Cwd ; $CCC_PBS_JOBSUB $TMPJOBCMDFILE" > ./.pbsqsub_jid_${stampid} && Exit=0 || Exit="$?"
+        ssh -T ${qNamexT} "echo $Qstrng2 | /bin/bash -l -" > ./.pbsqsub_jid_${stampid} && Exit=0 || Exit="$?"
         if [ $Exit -ne 0 ] ; then
          touch $HOME/tmp/cccqsub_log
          echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; 2nd failed attempt $CCC_PBS_JOBSUB $TMPJOBCMDFILE " >> $HOME/tmp/cccqsub_log
@@ -1928,12 +1945,18 @@ fi
      # submit the job
      # if [ "$OS" = 'AIX' ] ; then
      # if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
+     HOSTIDf6=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-6`
+     HOSTIDfm=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | sed -e 's/xc2mom.*-p2/xc2mom-p2/'`
+#    set -x
      if [ "$qName" = 'hare' -o "$qName" = 'brooks' -o "$qName" = 'xfer' -o "$qName" = 'bexfer' ] ; then
       # CCC_PBS_JOBSUB=${CCC_PBS_JOBSUB:-'qsub'}
       # if [ "$qName" = 'hare' ] ; then
-      if [ "$qName" = 'hare' -o \( \( "$qName" = 'xfer' -o "$qName" = 'bexfer' \) -a \( "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'cs1' \) \)  ] ; then
+      if [ "$qNamex" = 'hare' -o "$qName" = 'hare' -o \( \( "$qName" = 'xfer' -o "$qName" = 'bexfer' \) -a \( "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'cs1' \) \)  ] ; then
        CCC_PBS_JOBSUB='jobsub -c hare'
-      elif [ "$qName" = 'brooks' -o \( \( "$qName" = 'xfer' -o "$qName" = 'bexfer' \) -a \( "$HOSTIDf" = 'pp2' -o "$HOSTIDf" = 'xc2' -o "$HOSTIDf" = 'cs2' \) \)  ] ; then
+      # elif [ "$qNamex" = 'brooks' -o "$qName" = 'brooks' -o \( \( "$qName" = 'xfer' -o "$qName" = 'bexfer' \) -a \( "$HOSTIDf6" = 'xc2net' \) \)  ] ; then
+      elif [ "$qNamexT" = 'brooks-test' -o \( \( "$qNamex" = 'brooks' -o "$qName" = 'brooks' -o "$qName" = 'xfer' -o "$qName" = 'bexfer' \) -a \( "$HOSTIDf6" = 'xc2net' -o "$HOSTIDfm"  = 'xc2mom-p2' \) \) ] ; then
+       CCC_PBS_JOBSUB='jobsub -c brooks-test'
+      elif [ "$qNamex" = 'brooks' -o "$qName" = 'brooks' -o \( \( "$qName" = 'xfer' -o "$qName" = 'bexfer' \) -a \( "$HOSTIDf" = 'pp2' -o "$HOSTIDf" = 'xc2' -o "$HOSTIDf" = 'cs2' \) \)  ] ; then
        CCC_PBS_JOBSUB='jobsub -c brooks'
       else
        CCC_PBS_JOBSUB='jobsub -c brooks'
@@ -2296,13 +2319,27 @@ fi
       # JOBCLASS='cfs_xfer'
       # JOBCLASS='xfer'
       # JOBCLASS='development'
-      JOBCLASS='xxfer'
+      # JOBCLASS='xxfer'
+      TDUMP=`echo $JOBNAME | tr '[A-Z]' '[a-z]' | sed -n -e 's/^.*tdumper.*$/yes/p'`
+      TDUMP=${TDUMP:-'no'}
+      if [ "$TDUMP" = 'yes' ] ; then
+       JOBCLASS='archive'
+      else
+       JOBCLASS='xxfer'
+      fi
       # JOBMEMORY='3000M'
       JOBMEMORY='2048M'
      elif [ "$qName" = 'fexfer' -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 ] ; then
        #JOBCLASS='xfer'
        #JOBCLASS='development'
-        JOBCLASS='xxfer'
+       #JOBCLASS='xxfer'
+        TDUMP=`echo $JOBNAME | tr '[A-Z]' '[a-z]' | sed -n -e 's/^.*tdumper.*$/yes/p'`
+        TDUMP=${TDUMP:-'no'}
+        if [ "$TDUMP" = 'yes' ] ; then
+         JOBCLASS='archive'
+        else
+         JOBCLASS='xxfer'
+        fi
        #JOBTIME=1800
         JOBTIME=${JOBTIME:-3600}
         if [ "$JOBTIME" -lt 3600 ] ; then JOBTIME=3600 ; fi
@@ -2476,9 +2513,9 @@ fi
      # if [ "$qName" = 'ppp1' -o "$qName" = 'ppp2' ] ; then
      if [ "$qName" = 'ppp1' -o "$qName" = 'ppp2' -o "$qName" = 'xfer' -o "$qName" = 'fexfer' ] ; then
       # CCC_PBS_JOBSUB=${CCC_PBS_JOBSUB:-'qsub'}
-      if [ "$qName" = 'ppp1' -o \( \( "$qName" = 'xfer' -o "$qName" = 'fexfer' \) -a \( "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'cs1' \) \)  ] ; then
+      if [ "$qNamex" = 'eccc-ppp1' -o "$qName" = 'ppp1' -o \( \( "$qName" = 'xfer' -o "$qName" = 'fexfer' \) -a \( "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'cs1' \) \)  ] ; then
        CCC_PBS_JOBSUB='jobsub -c eccc-ppp1'
-      elif [ "$qName" = 'ppp2' -o \( \( "$qName" = 'xfer' -o "$qName" = 'fexfer' \) -a \( "$HOSTIDf" = 'pp2' -o "$HOSTIDf" = 'xc2' -o "$HOSTIDf" = 'cs2' \) \)  ] ; then
+      elif [ "$qNamex" = 'eccc-ppp2' -o "$qName" = 'ppp2' -o \( \( "$qName" = 'xfer' -o "$qName" = 'fexfer' \) -a \( "$HOSTIDf" = 'pp2' -o "$HOSTIDf" = 'xc2' -o "$HOSTIDf" = 'cs2' \) \)  ] ; then
        CCC_PBS_JOBSUB='jobsub -c eccc-ppp2'
       else
        echo '------------' ; echo "QSUB - Due to parsing limitation, go with the default of CCC_PBS_JOBSUB=$CCC_PBS_JOBSUB" ; echo '------------'
