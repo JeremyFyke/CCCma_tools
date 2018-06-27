@@ -230,7 +230,7 @@ if [ "$CANESM_CONFIG" == "ESM" ] ; then
 fi
 
 [ -s ${CONFIG_PATH}/COMMON/make_merged_diag_deck ] && cp ${CONFIG_PATH}/COMMON/make_merged_diag_deck ${WRK_DIR}/make_merged_diag_deck || bail "Could not extract make_merged_diag_deck"
-[ -s ${CONFIG_PATH}/COMMON/plotmix_job           ] && cp ${CONFIG_PATH}/COMMON/plotmix_job           ${WRK_DIR}/${CANESM_RUNID}_plotmix_job || bail "Could not extract plotmix_job"
+[ -s ${CONFIG_PATH}/COMMON/plotmix_job           ] && cp ${CONFIG_PATH}/COMMON/plotmix_job           ${WRK_DIR}/plotmix_job_${CANESM_RUNID} || bail "Could not extract plotmix_job"
 
 # Do some substitutions like inserting RUNID and the path to source
 # in make_job
