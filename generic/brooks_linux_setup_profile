@@ -75,13 +75,15 @@ fi
 if [ -z "$SSMUSE_PLATFORMS" ] ; then
  . /fs/ssm/main/env/ssmuse-boot.sh
 fi
-if [ type hpcarchive >> /dev/null 2>>/dev/null ] ; then
+type hpcarchive >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
+if [ "$Exit_Stat" -eq 0 ] ; then
  :
 else
 #. ssmuse-sh -x hpci/opt/hpcarchive-1.0
  . ssmuse-sh -x hpci/opt/hpcarchive-latest
 fi
-if [ type jobst >> /dev/null 2>>/dev/null ] ; then
+type jobst >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
+if [ "$Exit_Stat" -eq 0 ] ; then
    :
 else
  ### Load the jobctl package to submit and monitor jobs
@@ -89,7 +91,8 @@ else
 fi
 CCC_PBS_JOBSUB=`type jobsub | awk '{print $3;}'`
 export CCC_PBS_JOBSUB
-if [ type ifort >> /dev/null 2>>/dev/null ] ; then
+type ifort >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
+if [ "$Exit_Stat" -eq 0 ] ; then
  :
 else
  Intel_MOD='PrgEnv-intel/5.2.82' ; export Intel_MOD

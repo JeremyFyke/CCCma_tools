@@ -148,6 +148,7 @@
 
 # set -xv 
 # set -x
+# echo "Rsub3 - `hostname`"
 rsub3_drctv="$@"
 if [ -s "$CUSTOM_ENV_FILE" ] ; then
  . $CUSTOM_ENV_FILE || :
@@ -369,13 +370,30 @@ if [ "$SITE_ID" = 'Victoria' -o "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ]
                                        else
                                         rsubmit3 $set_opt $target $mdest $script $continue $resume despath=$despath $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome
                                        fi ;;
-   hr|hare|br|brooks|p1|ppp1|p2|ppp2) if [ "$SITE_ID" = 'DrvlSC' ] 
+             hr|hare|p1|ppp1|p2|ppp2) if [ "$SITE_ID" = 'DrvlSC' ] 
                                        then
                                         Cwd=`pwd`
                                         if [ -s "$CUSTOM_ENV_FILE" ] ; then
                                          echo " . $CUSTOM_ENV_FILE ; cd $Cwd ; submit3 $set_opt $target $mdest $script $continue $resume $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome" | ssh $mdest "bash -l"
                                         else
                                          echo "cd $Cwd ; submit3 $set_opt $target $mdest $script $continue $resume $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome" | ssh $mdest "bash -l"
+                                        fi
+                                       else
+                                        rsubmit3 $set_opt $target $mdest $script $continue $resume despath=$despath $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome
+                                       fi ;;
+                           br|brooks) if [ "$SITE_ID" = 'DrvlSC' ] 
+                                       then
+                                        HOSTIDf6=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-6`
+                                        HOSTIDfm=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | sed -e 's/xc2mom.*-p2/xc2mom-p2/'`
+                                        Cwd=`pwd`
+                                        Tmdest="$mdest"
+                                        if [ "$HOSTIDf6" = 'xc2net' -o "$HOSTIDfm"  = 'xc2mom-p2' ] ; then
+                                         Tmdest='brooks-test'
+                                        fi
+                                        if [ -s "$CUSTOM_ENV_FILE" ] ; then
+                                         echo " . $CUSTOM_ENV_FILE ; cd $Cwd ; submit3 $set_opt $target $mdest $script $continue $resume $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome" | ssh $Tmdest "bash -l"
+                                        else
+                                         echo "cd $Cwd ; submit3 $set_opt $target $mdest $script $continue $resume $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome" | ssh $Tmdest "bash -l"
                                         fi
                                        else
                                         rsubmit3 $set_opt $target $mdest $script $continue $resume despath=$despath $log $nonqs $oldiag $topdog $premtn $delaymin $jhome $reset_jhome

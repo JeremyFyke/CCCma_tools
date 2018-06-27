@@ -68,7 +68,8 @@ fi
 if [ -z "$SSMUSE_PLATFORMS" ] ; then
   . /fs/ssm/main/env/ssmuse-boot.sh
 fi
-if [ type sshj >> /dev/null 2>>/dev/null ] ; then
+type sshj >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
+if [ "$Exit_Stat" -eq 0 ] ; then
  :
 else
   . ssmuse-sh -p main/base/master/sshj_0.9_all
@@ -76,19 +77,22 @@ fi
   
   . ssmuse-sh -x main/opt/idl/idl-8.5
   . ssmuse-sh -x main/opt/cmcarc/cmcarc-4.3.1
-if [ type hpcarchive >> /dev/null 2>>/dev/null ] ; then
+type hpcarchive >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
+if [ "$Exit_Stat" -eq 0 ] ; then
  :
 else
  . ssmuse-sh -x hpci/opt/hpcarchive-latest
 fi
-if [ type jobst >> /dev/null 2>>/dev/null ] ; then
+type jobst >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
+if [ "$Exit_Stat" -eq 0 ] ; then
  :
 else
   . ssmuse-sh -p main/base/master/jobctl_0.2_all
 fi
 CCC_PBS_JOBSUB=`type jobsub | awk '{print $3;}'`
 export CCC_PBS_JOBSUB
-if [ type ifort >> /dev/null 2>>/dev/null ] ; then
+type ifort >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
+if [ "$Exit_Stat" -eq 0 ] ; then
  :
 else
 . ssmuse-sh -d main/opt/intelcomp/intelcomp-2016.1.156 -d main/opt/openmpi/openmpi-1.6.5/intelcomp-2016.1.156
