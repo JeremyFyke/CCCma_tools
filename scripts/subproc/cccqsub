@@ -1425,7 +1425,7 @@ fi
          if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
           JiD_cptred=`tail -1 ./.pbsqsub_jid_${stampid}`
           touch $HOME/tmp/cccqsub_log
-          echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
+          echo "`date`; `whoami`;$PBS_JOBID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
          fi
         fi
         (\rm -f ./.pbsqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
@@ -1436,7 +1436,7 @@ fi
         if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
          JiD_cptred=`tail -1 ./.pbsqsub_jid_${stampid}`
          touch $HOME/tmp/cccqsub_log
-         echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
+         echo "`date`; `whoami`;$PBS_JOBID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
         fi
        fi
        (\rm -f ./.pbsqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
@@ -1480,7 +1480,7 @@ fi
           if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
            JiD_cptred=`tail -1 ./.pbsqsub_jid_${stampid}`
            touch $HOME/tmp/cccqsub_log
-           echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
+           echo "`date`; `whoami`;$PBS_JOBID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
           fi
          fi
          (\rm -f ./.pbsqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
@@ -1491,7 +1491,7 @@ fi
          if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
           JiD_cptred=`tail -1 ./.pbsqsub_jid_${stampid}`
           touch $HOME/tmp/cccqsub_log
-          echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
+          echo "`date`; `whoami`;$PBS_JOBID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
          fi
         fi
         (\rm -f ./.pbsqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
@@ -1995,7 +1995,7 @@ fi
          if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
           JiD_cptred=`tail -1 ./.jbstqsub_jid_${stampid}`
           touch $HOME/tmp/cccqsub_log
-          echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
+          echo "`date`; `whoami`;$PBS_JOBID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
          fi
         fi
         (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
@@ -2007,7 +2007,7 @@ fi
         if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
          JiD_cptred=`tail -1 ./.jbstqsub_jid_${stampid}`
          touch $HOME/tmp/cccqsub_log
-         echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
+         echo "`date`; `whoami`;$PBS_JOBID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
         fi
        fi
        (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
@@ -2554,7 +2554,7 @@ fi
          if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
           JiD_cptred=`tail -1 ./.jbstqsub_jid_${stampid}`
           touch $HOME/tmp/cccqsub_log
-          echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
+          echo "`date`; `whoami`;$PBS_JOBID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
          fi
         fi
         (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
@@ -2566,7 +2566,7 @@ fi
         if [ "$qsublog" = 'yes' -o "$qsublog" = 'on' ] ; then
          JiD_cptred=`tail -1 ./.jbstqsub_jid_${stampid}`
          touch $HOME/tmp/cccqsub_log
-         echo "`date`; `whoami`;$LOADL_STEP_ID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
+         echo "`date`; `whoami`;$PBS_JOBID on $HOSTID (${nqsprfx}${jobname}${nqsext}${id}.${stamp}) --> $CCC_PBS_JOBSUB $TMPJOBCMDFILE ==> $JiD_cptred " >> $HOME/tmp/cccqsub_log
         fi
        fi
        (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : )
