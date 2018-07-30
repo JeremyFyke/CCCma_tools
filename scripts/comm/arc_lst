@@ -430,7 +430,7 @@ else
         mr1|mr2|mr3|mr4|mr5|mr6|mr7|mr8|mr9|pd1|pd2|pd3|pd4|pd5|pd6|pd7|pd8|pd9) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
         01[0-9]|020) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
         rjk|ryj|rmq|wsl|rjl|rjs|smp|rby|ros|rdp|rrh|rsk|rks|rrm|rmn|rtm|008|rjc|rls|rms|rns|rrr|raa|rrs|rsa|ror|rjm|rpg|red) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
-        rkz|rwm|rmm|ram|rng|rkd|rkm|rgf|rjf|rmg|rcc|rva|rbb|rbt|ncs|jcl|jos|rja|004|rmb|rml|rnm|rsl|rwl) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
+        rkz|rwm|rmm|ram|rng|rkd|rkm|rgf|rjf|rmg|rcc|rva|rbb|rbt|rkl|ncs|ras|jcl|rlr|rbw|jos|rja|004|rmb|rml|rnm|rsl|rwl) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
         rrd|rhb|rec|rdv|jpb|vrm ) usrdirs="$arcdirpth/active/cnet/$usr"  ;;
         009|c02|y01|y03|y04|y06|y07|y09|yww|ydc|ysb|yvf|ycm ) usrdirs="$arcdirpth/active/cnet/$usr"  ;;
         #q0[1-7]|qrj|qaf|qdc|qdp|qhc|qjf|qmg|qsb ) usrdirs="$arcdirpth/active/cnet/$usr"  ;;
@@ -470,7 +470,7 @@ else
         mr1|mr2|mr3|mr4|mr5|mr6|mr7|mr8|mr9|pd1|pd2|pd3|pd4|pd5|pd6|pd7|pd8|pd9) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         01[0-9]|020) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         rjk|ryj|rmq|wsl|rjl|rjs|smp|rby|ros|rdp|rrh|rsk|rks|rrm|rmn|rtm|008|rjc|rls|rms|rns|rrr|raa|rrs|rsa|ror|rjm|rpg|red) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
-        rkz|rwm|rmm|ram|rng|rkd|rkm|rgf|rjf|rmg|rcc|rva|rbb|rbt|ncs|jcl|jos|rja|004|rmb|rml|rnm|rsl|rwl) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
+        rkz|rwm|rmm|ram|rng|rkd|rkm|rgf|rjf|rmg|rcc|rva|rbb|rbt|rkl|ncs|ras|jcl|rlr|rbw|jos|rja|004|rmb|rml|rnm|rsl|rwl) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         rrd|rhb|rec|rdv|jpb|vrm ) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         # 001|009|cop|y0[1-9]|yww|yjd|ycm|ydc|ysb|yvf ) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         009|ycm ) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
