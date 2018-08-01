@@ -86,6 +86,9 @@ if [ "$nonqs" != 'yes' ] ; then
    if [ "$bexfer" = 'on' -a "$qName" != 'bexfer' ] ; then
     qName='bexfer'
    fi  
+   if [ "$fexfer" = 'on' -a "$qName" != 'fexfer' ] ; then
+    qName='fexfer'
+   fi  
    if [ "$qNamex" = 'ppp1' -o "$qNamex" = 'ppp2' ] ; then
      qNamex="eccc-${qNamex}"
    fi
@@ -1305,7 +1308,8 @@ fi
 ###      echo "# @ queue" >> $TMPJOBCMDFILE
 
      if [ "$JOBTYPE" = 'parallel' ] ; then
-       echo "#PBS -l select=$Nodes:vntype=cray_compute,place=scatter " >> $TMPJOBCMDFILE
+      #echo "#PBS -l select=$Nodes:vntype=cray_compute,place=scatter " >> $TMPJOBCMDFILE
+       echo "#PBS -l select=$Nodes:ncpus=36:vntype=cray_compute,place=scatter " >> $TMPJOBCMDFILE
      else
   ##      if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
   ##        JOBMEMORY=${JOBMEMORY:-'1200M'}
@@ -1331,7 +1335,8 @@ fi
   ##        JOBMEMORYlwr=`echo $JOBMEMORYlwr |tr '[A-Z]' '[a-z]'`
   ##      fi
       #echo "#PBS -l select=1:vntype=cray_compute:ncpus=1:mem=3000M" >> $TMPJOBCMDFILE
-       echo "#PBS -l select=1:vntype=cray_compute:ncpus=1" >> $TMPJOBCMDFILE
+      #echo "#PBS -l select=1:vntype=cray_compute:ncpus=1" >> $TMPJOBCMDFILE
+       echo "#PBS -l select=1:vntype=cray_compute:ncpus=36" >> $TMPJOBCMDFILE
       #echo "#PBS -l select=1:ncpus=1:mem=3000M" >> $TMPJOBCMDFILE
      fi
        echo 'export CCCMA_LL_RMFILES="'"$RMFILES"'"' >> $TMPJOBCMDFILE
@@ -2014,7 +2019,8 @@ fi
      
 
      if [ "$JOBTYPE" = 'parallel' ] ; then
-       echo "#PBS -l select=$Nodes:vntype=cray_compute,place=scatter " >> $TMPJOBCMDFILE
+      #echo "#PBS -l select=$Nodes:vntype=cray_compute,place=scatter " >> $TMPJOBCMDFILE
+       echo "#PBS -l select=$Nodes:ncpus=36:vntype=cray_compute,place=scatter " >> $TMPJOBCMDFILE
      else
       if [ "$JOBCLASS" = 'xfer' ] ; then
        JOBMEMORY=${JOBMEMORY:-'3000M'}
@@ -2022,7 +2028,8 @@ fi
         echo "#PBS -l select=1:ncpus=1:mem=${JOBMEMORY}:vntype=cray_transfer:arch=linux" >> $TMPJOBCMDFILE
       else
        #echo "#PBS -l select=1:vntype=cray_compute:ncpus=1:mem=3000M" >> $TMPJOBCMDFILE
-        echo "#PBS -l select=1:vntype=cray_compute:ncpus=1" >> $TMPJOBCMDFILE
+       #echo "#PBS -l select=1:vntype=cray_compute:ncpus=1" >> $TMPJOBCMDFILE
+        echo "#PBS -l select=1:vntype=cray_compute:ncpus=36" >> $TMPJOBCMDFILE
        #echo "#PBS -l select=1:ncpus=1:mem=3000M" >> $TMPJOBCMDFILE
       fi
      fi
@@ -2567,22 +2574,26 @@ fi
        # JOBCLASS='workq'
        JOBCLASS='development'
      fi
-     if [ \( "$qName" = 'ppp1' -o "$qName" = 'ppp2' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$bexfer" = 'on' ] ; then
+     if [ \( "$qName" = 'ppp1' -o "$qName" = 'ppp2' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$fexfer" = 'on' ] ; then
      #JOBTIME=2700
-      JOBTIME=${JOBTIME:-1800}
-      if [ "$JOBTIME" -lt 1800 ] ; then JOBTIME=1800 ; fi
+      JOBTIME=${JOBTIME:-3600}
+      if [ "$JOBTIME" -lt 3600 ] ; then JOBTIME=3600 ; fi
      #JOBCLASS='dev_xfer'
       # JOBCLASS='cfs_xfer'
       # JOBCLASS='xfer'
-      JOBCLASS='development'
+      # JOBCLASS='development'
+      JOBCLASS='xxfer'
       # JOBMEMORY='3000M'
-     elif [ "$qName" = 'xfer' -o "$qName" = 'fexfer' ] ; then
+      JOBMEMORY='2048M'
+     elif [ "$qName" = 'fexfer' -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 ] ; then
        #JOBCLASS='xfer'
-        JOBCLASS='development'
+       #JOBCLASS='development'
+        JOBCLASS='xxfer'
        #JOBTIME=1800
-        JOBTIME=${JOBTIME:-1800}
-        if [ "$JOBTIME" -lt 1800 ] ; then JOBTIME=1800 ; fi
+        JOBTIME=${JOBTIME:-3600}
+        if [ "$JOBTIME" -lt 3600 ] ; then JOBTIME=3600 ; fi
        #JOBMEMORY='3000M'
+        JOBMEMORY='2048M'
         JOBTYPE='serial'
         JOBPES=1
      elif [ \( "$qName" = 'ppp1' -o "$qName" = 'ppp2' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$JOBTIME" -lt 1800 ] ; then
