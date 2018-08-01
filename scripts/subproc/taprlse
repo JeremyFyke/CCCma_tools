@@ -1,4 +1,5 @@
  
+#    Jun 12/18 - F.Majaess (Revised for Science)
 #    Jan 07/09 - F.Majaess (Revised for af/alef)
 #    May 14/08 - F.Majaess (Revised for sa/saiph,ib/dorval-ib)
 #    Oct 16/06 - F.Majaess (Revised for ma/maia)
@@ -43,25 +44,25 @@
 #pr      mode   = mode for tape reservation (=read)
 #pr      mscan  = destination for loaded data 
 #pr               (=maia/saiph/dorval-ib/alef/pollux/both/svvic/vic/svcrd/crd)
-#pr               maia    - data transfered to MAIA  and then deleted
+#pr               maia    - data transferred to MAIA  and then deleted
 #pr                         from pollux file system (default based
 #pr                         on $BERUNPATH).
-#pr               saiph   - data transfered to SAIPH and then deleted
+#pr               saiph   - data transferred to SAIPH and then deleted
 #pr                         from pollux file system (default based
 #pr                         on $BERUNPATH).
 #pr             dorval-ib - data kept only on local filesystem.
 #pr                  alef - data kept only on local filesystem.
 #pr               pollux  - data kept only on local filesystem.
-#pr               both    - data transfered to back-end (based on 
+#pr               both    - data transferred to back-end (based on 
 #pr                         BERUNPATH setting) and kept on server
 #pr                         file system.
-#pr               svvic   - data transfered to Victoria and kept on 
+#pr               svvic   - data transferred to Victoria and kept on 
 #pr                         server file system.
-#pr               vic     - data transfered to Victoria and then 
+#pr               vic     - data transferred to Victoria and then 
 #pr                         deleted from server file system.
-#pr               svcrd   - data transfered to Orion and kept on 
+#pr               svcrd   - data transferred to Orion and kept on 
 #pr                         server file system.
-#pr               crd     - data transfered to Orion and then 
+#pr               crd     - data transferred to Orion and then 
 #pr                         deleted from server file system.
 #pr
  
@@ -70,6 +71,7 @@
 #ex taprlse mscan=both 
 
 set -x
+# set -v
 if test "$abort" != "abort" ; then
 set +x
 #  diagnostic codes...
@@ -115,7 +117,7 @@ prmtrl=${prmtrl=}
  
 if test -n "$prmtrl"  ; then
   
-  echo "" ; echo "" ; echo "  taprlse: ignored $prmtrl !" ; echo ""
+  echo "" ; echo "" ; echo " taprlse: ignored $prmtrl !" ; echo ""
 
 fi
  
@@ -127,14 +129,10 @@ mode=${mode='read'}
 cfs=${cfs='no'}
 if [ "$besc" = 'on' -o "$mscan" = 'besc' ] ; then
  
-   HOSTIDf=`hostname | cut -d'.' -f1 | cut -c 1-3` &&
+   HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
    case $HOSTIDf in
-    c1f|c1h|c1r|c1s) bemchn='spica' ;;
-    c2f|c2h|c2r|c2s) bemchn='hadar' ;;
-    c4f) bemchn='maia' ;;
-    c6f) bemchn='saiph' ;;
-    c7f) bemchn='zeta'  ;;
-    c8f) bemchn='algol' ;;
+    xc1) bemchn='hare' ;;
+    xc2) bemchn='brooks' ;;
       *) echo " taprlse: unsupported platform `hostname` !" && echo "" && abort='abort' && ( exit 2) ;;
    esac
    mscan='besc'
@@ -142,122 +140,135 @@ else
   if [ "$mscan" = 'cidsc03' ] ; then
     unset mscan
   fi
-  # mscan=${mscan='cidsc03'}
-  # bemchn=`echo "$BERUNPATH" | sed -n -e 's/^\/sx\/crb\/nfc.*$/yata/p' `
   
-  # bemchn=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/dev\/crb\/mad.*$/maia/p' `
-  # bemchn=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/dev\/crb\/mad.*$/saiph/p' `
-  bemchn=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/dev\/crb\/mad.*$/zeta/p' `
-  # bemchn=${bemchn:=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/saiph\/crb\/sad.*$/saiph/p' `}
-  # bemchn=${bemchn:=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/ib_ccrn0\/.*$/dorval-ib/p' `}
-  bemchn=${bemchn:=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/cmd\/.*$/saiph/p' `}
-  bemchn=${bemchn:=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/c8\/.*$/algol/p' `}
-  bemchn=${bemchn:=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/dev\/crb\/had.*$/hadar/p' `}
-  bemchn=${bemchn:=`echo "$BERUNPATH" | sed -n -e 's/^\/fs\/dev\/crb\/spd.*$/spica/p' `}
-  bemchn=${bemchn:-'cidsc03'}
+  Hall=`echo "$SITESTORE_ROOT" | sed -n -e 's/^\/space\/hall/hall/p' | sed -n -e 's/\/sitestore\/.*$//p'`
+  if [ "$Hall" = 'hall1' ] ; then
+   bemchn='hare'
+  elif [ "$Hall" = 'hall2' ] ; then
+   bemchn='brooks'
+  else
+   bemchn=${bemchn:-'cidsc03'}
+  fi
   
-  # . massage_be_destination
-  # Mdest=${bemchn:+'xr'}
-  # Mdest=${Mdest:-'x3'}
-  if [ "$bemchn" = 'zeta' ] ; then
-   ssh zeta hostname && : || ssh saiph hostname && bemchn='saiph' || :
-  elif [ "$bemchn" = 'saiph' ] ; then
-   ssh saiph hostname && : || ssh zeta hostname && bemchn='zeta' || :
-  elif [ "$bemchn" = 'algol' ] ; then
-   ssh algol hostname && : || echo 'Algol seems unaccessible'
-  elif [ "$bemchn" = 'hadar' ] ; then
-   ssh hadar hostname && : || echo 'Hadar seems unaccessible'
-  elif [ "$bemchn" = 'spica' ] ; then
-   ssh spica hostname && : || echo 'Spica seems unaccessible'
+  if [ "$bemchn" = 'hare' ] ; then
+   ssh hare hostname >> /dev/null && : || echo 'Hare seems unaccessible'
+  elif [ "$bemchn" = 'brooks' ] ; then
+   ssh brooks hostname >> /dev/null && : || echo 'Brooks seems unaccessible'
   fi
   mscan=${mscan=${bemchn}}
   mscan=`echo $mscan | tr '[A-Z]' '[a-z]'` ;
-  if [ "$mscan" = 'dib' -o "$mscan" = 'ib' ] ; then
-   mscan='dorval-ib'
-  elif [ "$mscan" = 'af' ] ; then
-   mscan='alef'
-  elif [ "$mscan" = 'po' ] ; then
-   mscan='pollux'
-  elif [ "$mscan" = 'ca' ] ; then
-   mscan='castor'
-  elif [ "$mscan" = 'mz' ] ; then
-   mscan='mez'
+  if [ "$mscan" = 'pp1' ] ; then
+   mscan='eccc-ppp1'
+  elif [ "$mscan" = 'pp2' ] ; then
+   mscan='eccc-ppp2'
   fi
   case $mscan in
-     zeta|saiph|algol|hadar|spica|maia|both|svvic|vic|dorval-ib|alef|castor|mez|pollux) : ;;
-     *        ) echo "" && echo "" && echo "  taprlse: illegal destination $mscan possibly due to invalid BERUNPATH (=$BERUNPATH) setting!" && echo "" && abort='abort' && ( exit 2) ;;
+     hare|brooks|eccc-ppp1|eccc-ppp2) : ;;
+     *        ) echo "" && echo "" && echo " taprlse: illegal destination $mscan setting!" && echo "" && abort='abort' && ( exit 2) ;;
   esac
 fi
 case $bemchn in
-  maia ) Mdest='ma';;
-  saiph ) Mdest='sa';;
-  zeta) Mdest='za';;
-  algol) Mdest='al';;
-  hadar) Mdest='ha';;
-  spica) Mdest='sp';;
-# dorval-ib ) Mdest='ib';;
+  hare) Mdest='hr';;
+  brooks) Mdest='br';;
    * ) Mdest='x3';;
 esac
 #
-vmode=${vmode='640'}
+vmode=${vmode='644'}
  
 tapexit 0 &&
 sdiagdir  &&
 if test  "$tape" = "000000" -a "$cfs" != 'yes'  ; then
- echo "" && echo "" && echo "  taprlse: a valid tape number must be specified ? " && echo "" &&
+ echo "" && echo "" && echo " taprlse: a valid tape number must be specified ? " && echo "" &&
  abort='abort' &&
  (exit 1)
 else
- if test  "$mode" = "read"  ; then
-  if test "$cfs" = 'yes'  ; then
-   echo "" && echo "" && echo "  taprlse: attempt retrieving the files from the archive server " && echo "" &&
+ if test  "$mode" = 'read'  ; then
+  if test "$cfs" = 'yes' -o "$hpnls" = 'yes' ; then
+   echo "" && echo "" && echo " taprlse: attempt retrieving the files from the archive server " && echo "" &&
    Taperr_msg="problem in retrieving the files from the archive server" &&
    cd $Tmppath/$Tmpdir &&
    Tnlst=`echo *` &&
-   if [ "$masterdir" = 'on' ] ; then
-    Toffcl='offcl=yes'
-   elif [ "$masterdir" = 'off' ] ; then
-     Toffcl='offcl=no own=yes'
-   else
-     unset Toffcl
-   fi &&
-   if [ "$shortermdir" = 'on' ] ; then
-    Tshorterm='shorterm=yes'
-   elif [ "$shortermdir" = 'off' ] ; then
-     Tshorterm='shorterm=no'
-   else
-     unset Tshorterm
-   fi &&
-#  retriev $Toffcl $backup $Tnlst &&
-   if [ "$backup" = 'on' -o "$backup" = 'yes' ] ; then
-     Tbackup='backup'
-   else
-     unset Tbackup
-   fi &&
-   if [ -n "$Tarcoptns" ] ; then
-    unset Tarcoptns
-   fi &&
-   if [ "$arcfile" = 'none' -o "$noarcmode" = 'yes' ] ; then
-     if [ -n "$arclabel" ] ; then
-      echo "taprlse: arclabel(=$arclabel) must not be set when arcfile=none !" &&
-      exit 1
-     fi &&
-     Tarcoptns="noarcmode=yes"
-   else
+   if [ "$hpcarc_mode" = 'yes' -o "$hpcarc_mode" = 'on' ] ; then
+    if [ "$shortermdir" = 'on' ] ; then
+     Tshorterm='shorterm=yes'
+    elif [ "$shortermdir" = 'off' ] ; then
+      Tshorterm='shorterm=no'
+    else
+      unset Tshorterm
+    fi &&
+    if [ -n "$Tarcoptns" ] ; then
+     unset Tarcoptns
+    fi &&
     if [ -n "$arclabel" ] ; then
      Tarcoptns="arclabel='""$arclabel""'"
     fi &&
-    if [ -n "$arcfile" ] ; then
-     Tarcoptns="$Tarcoptns noarcmode=no arcfile=$arcfile" &&
+    if [ -n "$hpnls_user" ] ; then
+     Tarcoptns="$Tarcoptns hpnls_user='""$hpnls_user""'"
+    fi &&
+    if [ -n "$hpcarc_project" ] ; then
+     Tarcoptns="$Tarcoptns hpcarc_project='""$hpcarc_project""'"
+    fi &&
+    if [ -n "$hpcarc_indvdl" ] ; then
+     Tarcoptns="$Tarcoptns hpcarc_indvdl='""$hpcarc_indvdl""'"
+    fi &&
+    if [ -n "$hpcarc_name" ] ; then
+     Tarcoptns="$Tarcoptns hpcarc_name=$hpcarc_name" &&
      if [ "$Tnlst" = 'all' ] ; then
       Reset_Tnlst='yes' &&
       (\rm -f all || : ) 
      fi
+    fi &&
+    retriev $Tshorterm $Tarcoptns $Tnlst 
+   else
+    if [ "$masterdir" = 'on' ] ; then
+     Toffcl='offcl=yes'
+    elif [ "$masterdir" = 'off' ] ; then
+      Toffcl='offcl=no own=yes'
     else
-     Tarcoptns="$Tarcoptns noarcmode=no"
-    fi
+      unset Toffcl
+    fi &&
+    if [ "$shortermdir" = 'on' ] ; then
+    #Tshorterm='shorterm=yes'
+    ### Disable on HPNLS by setting to 'no'
+      Tshorterm='shorterm=no'
+    elif [ "$shortermdir" = 'off' ] ; then
+      Tshorterm='shorterm=no'
+    else
+      unset Tshorterm
+    fi &&
+    ### Disable on HPNLS by hard-code to 'no'
+    Tshorterm='shorterm=no' &&
+ #  retriev $Toffcl $backup $Tnlst &&
+    if [ "$backup" = 'on' -o "$backup" = 'yes' ] ; then
+      Tbackup='backup'
+    else
+      unset Tbackup
+    fi &&
+    if [ -n "$Tarcoptns" ] ; then
+     unset Tarcoptns
+    fi &&
+    if [ "$arcfile" = 'none' -o "$noarcmode" = 'yes' ] ; then
+      if [ -n "$arclabel" ] ; then
+       echo " taprlse: arclabel(=$arclabel) must not be set when arcfile=none !" &&
+       exit 1
+      fi &&
+      Tarcoptns="noarcmode=yes"
+    else
+     if [ -n "$arclabel" ] ; then
+      Tarcoptns="arclabel='""$arclabel""'"
+     fi &&
+     if [ -n "$arcfile" ] ; then
+      Tarcoptns="$Tarcoptns noarcmode=no arcfile=$arcfile" &&
+      if [ "$Tnlst" = 'all' ] ; then
+       Reset_Tnlst='yes' &&
+       (\rm -f all || : ) 
+      fi
+     else
+      Tarcoptns="$Tarcoptns noarcmode=no"
+     fi
+    fi &&
+    retriev $Toffcl $Tshorterm $Tarcoptns $Tbackup $Tnlst
    fi &&
-   retriev $Toffcl $Tshorterm $Tarcoptns $Tbackup $Tnlst &&
    if [ "$Reset_Tnlst" = 'yes' ] ; then
     unset Reset_Tnlst &&
     Tnlst=`echo *` 
@@ -265,38 +276,14 @@ else
    chmod u+w $Tnlst &&
    unset Taperr_msg
   fi && 
-  echo "" && echo "" && echo "  taprlse: $Tmppath/$Tmpdir subdirectory content: " && echo "" &&
+  echo "" && echo "" && echo " taprlse: $Tmppath/$Tmpdir subdirectory content: " && echo "" &&
   ls -al $Tmppath/$Tmpdir | sed -n -e 's/^/ /p'  &&
   cd $Tmppath/$Tmpdir &&
-  Tnlst=`echo *.padded` &&
- 
-  if [ -n "$Tnlst" -a "$Tnlst" != '*.padded' ] ; then
-   echo "" && echo "" && echo "  taprlse: stripping off padded data " && echo "" &&
-   unset prmtrl &&
-   for prmtr in $Tnlst
-   do
-    Tprmtr=`echo $prmtr | sed -e 's/\.padded\$//' ` &&
-    if [ -f "$Tprmtr" -a ! -s "$Tprmtr" ] ; then
-      echo "" && echo "  taprlse: conflict filename $prmtr and $Tprmtr " &&
-      echo "" && echo "  taprlse: unpad program can not be run " &&
-      (exit 4)
-    fi &&
-    unpad $Tmppath/$Tmpdir/$prmtr $Tmppath/$Tmpdir/$Tprmtr  &&
-    chmod $vmode $Tmppath/$Tmpdir/$Tprmtr &&
-    eval "\rm $Tmppath/$Tmpdir/$prmtr" && : 
-   done &&
-   echo "" && echo "" && echo "  taprlse: $Tmppath/$Tmpdir subdirectory content: " && echo "" &&
-   ls -al $Tmppath/$Tmpdir | sed -n -e 's/^/ /p' 
-  fi  && 
-  (eval "\rm *.padded.* "  || : ) &&
-  (eval "\rm *.padded* "  || : ) &&
-# if test "$mscan" != "cidsc03"  ; then
-# if test "$mscan" = "pollux" -o "$mscan" = "svvic" -o "$mscan" = "both" -o "$mscan" = "svcrd"  ; then
-  if test \( "$OS" = 'Linux' -a \( \( "$mscan" = "pollux" -o "$mscan" = 'castor' -o "$mscan" = 'mez' \) -o "$mscan" = "svvic" -o "$mscan" = "both" -o "$mscan" = "svcrd" \) \) -o \( "$OS" = 'AIX' -a "$data_transfer" = 'yes' \)  ; then
-    echo "" && echo "" && echo "  taprlse: attempting official save of $Tmppath/$Tmpdir subdirectory files  " && echo "" &&
+  if test \( "$OS" = 'Linux' -a \( \( "$mscan" = 'eccc-ppp1' -o "$mscan" = 'eccc-ppp2' \) -o "$mscan" = "svvic" -o "$mscan" = "both" -o "$mscan" = "svcrd" \) \) -o \( "$OS" = 'Linux' -a "$data_transfer" = 'yes' \)  ; then
+    echo "" && echo "" && echo " taprlse: attempting official save of $Tmppath/$Tmpdir subdirectory files  " && echo "" &&
     cd $Tmppath/$Tmpdir &&
     Tnlst=`echo *` &&
-    if [ "$SITE_ID" = 'Dorval' ] ; then
+    if [ "$SITE_ID" = 'DrvlSC' ] ; then
      dpalist=${dpalist:='on'} &&
      export dpalist
     fi &&
@@ -304,10 +291,10 @@ else
      do
       lprmtr=`echo $prmtr | tr '[A-Z]' '[a-z]' ` &&
       save $prmtr $lprmtr &&
-      if test "$mscan" = "pollux" -o "$mscan" = 'castor' -o "$mscan" = 'mez' -o \( "$OS" = 'AIX' -a "$data_transfer" = 'yes' \) ; then
+      if test "$mscan" = 'eccc-ppp1' -o "$mscan" = 'eccc-ppp2' -o \( "$OS" = 'Linux' -a "$data_transfer" = 'yes' \) ; then
        release $prmtr
       fi &&
-      echo "" && echo "  taprlse: officially saved $lprmtr " && echo ""
+      echo "" && echo " taprlse: officially saved $lprmtr " && echo ""
      done  &&
      if test "$data_transfer" = 'yes' -a "$delet_files" = 'yes' -a -s "./.obtnfl_be_list" ; then
       ( \rm -f delet_set_job || : ) &&
@@ -320,7 +307,7 @@ set -a
 
 #  * ..................... Definition of Global Parameters .....................
 
- username="$USER"; user="$USER";
+ username="$USER"; user="$USER"; CUSTOM_ENV_FILE="$CUSTOM_ENV_FILE" ;
 
 #  * ........................... Parmsub Parameters ............................
 
@@ -338,7 +325,7 @@ jobname=delet_set ; time=900 ; memory=500mb
 . comjcl.cdk
 
 cat > Execute_Script <<'end_of_script'
-if [ "\$SITE_ID" = 'Dorval' ] ; then dpalist=\${dpalist:='on'} ; export dpalist ; fi
+if [ "\$SITE_ID" = 'DrvlSC' ] ; then dpalist=\${dpalist:='on'} ; export dpalist ; fi
 woof
       (cat ./.obtnfl_be_list | egrep -v '^ mdest=' | egrep -v '^ delet ' >> delet_set_job) &&
       (cat << 'woof' >> delet_set_job) &&
@@ -357,35 +344,18 @@ end_of_data
 woof
       DestNtn=`cat ./.obtnfl_be_list | egrep '^ mdest=' | head -1` &&
       if test -n "$DestNtn" ; then
-       echo "" && echo " Deletion of transfered files is requested, submitting:" && echo "" &&
+       echo "" && echo " Deletion of transferred files is requested, submitting:" && echo "" &&
        echo " ============== " && echo "" &&
        cat delet_set_job &&
        echo "" && echo " ============== " &&
        echo "" && echo " with --> $DestNtn <-- " && echo "" &&
-       if [ "$SITE_ID" = 'Dorval' -a "$OS" = 'Linux' ] ; then
-        HOSTIDf=`echo $HOSTID | cut -c 1-3`
-        if [ "$HOSTIDf" = 'ib3' ] ; then
-         ( set -x && Cwd=`pwd` && ssh pollux "cd $Cwd ; rsub delet_set_job $DestNtn" || : )
-        elif [ "$HOSTIDf" = 'ib4' ] ; then
-         ( set -x && Cwd=`pwd` && ssh castor "cd $Cwd ; rsub delet_set_job $DestNtn" || : )
-        elif [ "$HOSTIDf" = 'ib8' ] ; then
-         ( set -x && Cwd=`pwd` && ssh mez "cd $Cwd ; rsub delet_set_job $DestNtn" || : )
-        else
-         ( set -x && Cwd=`pwd` && ssh alef "cd $Cwd ; rsub delet_set_job $DestNtn" || : )
-        fi
-       else
-        if [ "$SITE_ID" = 'Dorval' -a "$OS" = 'AIX' ] ; then
-          ( set -x && DestNtn2=`echo ${DestNtn} | sed -e 's/^.*mdest=//'` ; cp delet_set_job $HOME/tmp/delet_set_job_${stamp} ; ssh $DestNtn2 "cd $HOME/tmp; rsub delet_set_job_${stamp} $DestNtn" || : ; rm -f $HOME/tmp/delet_set_job_${stamp} || : )
-        else
-         ( rsub -x delet_set_job $DestNtn || : )
-        fi
-       fi
+       ( set -x && rsub delet_set_job $DestNtn || : )
       fi &&
       (\rm -f ./.obtnfl_be_list1 || : ) &&
       touch .obtnfl_be_list1 &&
       ( cat ./.obtnfl_be_list | egrep '^ delet ' >> .obtnfl_be_list1 || : ) &&
       if test -s "./.obtnfl_be_list1" ; then
-       echo "" && echo " Deletion of transfered files is requested, invoking:" && echo "" &&
+       echo "" && echo " Deletion of transferred files is requested, invoking:" && echo "" &&
        echo " ============== " && echo "" &&
        cat ./.obtnfl_be_list1 &&
        echo "" && echo " ============== " && echo "" &&
@@ -406,31 +376,26 @@ woof
    Tfil_grpname="fil_grpname=$fil_grpname"
   fi &&
 
-  if [ "$OS" = 'AIX' -a "$data_transfer" = 'yes' ] ; then
-    \rm -rf $Tmppath/$Tmpdir  && echo "" && echo "" && echo "  taprlse: $Tmppath/$Tmpdir removed " && echo " " 
+  if [ "$OS" = 'Linux' -a "$data_transfer" = 'yes' ] ; then
+    \rm -rf $Tmppath/$Tmpdir  && echo "" && echo "" && echo " taprlse: $Tmppath/$Tmpdir removed " && echo " " 
   else
    case $mscan in
-    zeta|saiph|maia|algol|hadar|spica|both) TrnPrfx=lnx2be &&
-                         echo "" && echo "" && echo "  taprlse: $TrnPrfx $Mdest noqsub=yes nooffsv=no rmv=yes $Tfil_grpname tarpath=$Tmppath target=$Tmpdir " && echo "" \
+    hare|brooks|both) TrnPrfx=lnx2be &&
+                         echo "" && echo "" && echo " taprlse: $TrnPrfx $Mdest noqsub=yes nooffsv=no rmv=yes $Tfil_grpname tarpath=$Tmppath target=$Tmpdir " && echo "" \
                 && $TrnPrfx $Mdest noqsub=yes nooffsv=no rmv=yes $Tfil_grpname tarpath=$Tmppath target=$Tmpdir \
                 && : ;;
-##              && sleep 60 ;;
-##    svcrd|crd) echo "" && echo "" && echo "  taprlse: plx2or noqsub=yes nooffsv=no rmv=yes $Tfil_grpname tarpath=$Tmppath time=$time target=$Tmpdir " && echo "" \
-##                 && plx2or noqsub=yes nooffsv=no rmv=yes $Tfil_grpname tarpath=$Tmppath time=$time target=$Tmpdir \
-##                 && : ;;
-#                && sleep 90 ;;
     svvic|vic) TrnPrfx=lnx2vic &&
-    echo "" && echo "" && echo "  taprlse: $TrnPrfx nooffsv=no rmv=yes $rmtdespath tarpath=$Tmppath time=$time target=$Tmpdir " && echo "" \
+    echo "" && echo "" && echo " taprlse: $TrnPrfx nooffsv=no rmv=yes $rmtdespath tarpath=$Tmppath time=$time target=$Tmpdir " && echo "" \
                 && $TrnPrfx nooffsv=no rmv=yes $rmtdespath tarpath=$Tmppath time=$time target=$Tmpdir ;;
-    dorval-ib|alef|castor|mez|pollux)  \rm -rf $Tmppath/$Tmpdir  && echo "" && echo "" && echo "  taprlse: $Tmppath/$Tmpdir removed " && echo " " ;;
-    *        ) echo "" && echo "" && echo "  taprlse: illegal destination $mscan " && echo "" && abort='abort' && ( exit 2) ;;
+    eccc-ppp1|eccc-ppp2)  \rm -rf $Tmppath/$Tmpdir  && echo "" && echo "" && echo " taprlse: $Tmppath/$Tmpdir removed " && echo " " ;;
+    *        ) echo "" && echo "" && echo " taprlse: illegal destination $mscan " && echo "" && abort='abort' && ( exit 2) ;;
    esac
   fi
  else
   if test "$newtape" = "yes" -o "$mode" = "copy" -o "$mode" = 'convert' ; then
     if test -d $Tmppath/$Tmpdir ; then 
      ( \rm -rf $Tmppath/$Tmpdir || : ) &&
-     echo "" && echo "" && echo "  taprlse: $Tmppath/$Tmpdir removed " && echo " " 
+     echo "" && echo "" && echo " taprlse: $Tmppath/$Tmpdir removed " && echo " " 
     fi
   fi
  fi

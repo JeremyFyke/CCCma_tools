@@ -47,9 +47,12 @@
 #ex  enabled for "job name" column.
 #ex  
 
-
+FELXQT="$0" 
+dirctv="$*"
+[ -z "$CCRNSRC" ] && echo '' && echo '--- CCCma default setup invoked' &&  . /home/scrd101/generic/sc_cccma_setup_profile || : 
 OS=${OS:-`uname -s`}
 unset target
+set -- $dirctv
 # Check and possibly adjust for parameters specified on the 
 # script call ...
 
@@ -69,6 +72,7 @@ if [ $# -gt 0 ] ; then
     esac
   done
 fi
+HOSTID=${HOSTID:-`/bin/hostname| cut -d'.' -f1 `}
 # HOSTIDf=`echo $HOSTID | cut -c 1-3`
 HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
 if [ -z "$target" ] ; then
@@ -115,7 +119,10 @@ fi
 if [ "$OS" != 'Linux' -o \( "$OS" = 'Linux' -a \( \( "$HOSTIDf" = 'cnf' -o "$HOSTIDf" = 'jou' -o "$HOSTIDf" = 'usr' -o "$HOSTIDf" = 'sci' \) -o \( "$HOSTIDf" = 'xc1' -a "$target" != 'hare' \) -o \( "$HOSTIDf" = 'xc2' -a "$target" != 'brooks' \) -o \( "$HOSTIDf" = 'cs1' -a "$target" != 'eccc-ppp1' \) -o \( "$HOSTIDf" = 'cs2' -a "$target" != 'eccc-ppp2' \) -o \( "$HOSTIDf" = 'ib8' -a "$target" != 'mez' \) -o \( "$HOSTIDf" = 'dat' -a "$target" != 'dataq' \) -o \( "$HOSTIDf" = 'ib3' -a "$target" != 'pollux' \) -o \( "$HOSTIDf" = 'ib4' -a "$target" != 'castor' \) \) \)  ] ; then
  if [ "$SITE_ID" = 'DrvlSC' ] ; then
   # exec echo "echo felxq $*" | ssh $target "bash -l"
-  exec ssh $target "felxq $*"
+  # exec ssh $target "felxq $*"
+  # echo "FELXQT=$FELXQT"
+  # set -x
+  exec ssh $target "$FELXQT $*"
  else
   exec ssh $target "felxq $*"
  fi

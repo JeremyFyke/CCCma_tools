@@ -391,14 +391,14 @@ if [ "$SITE_ID" = 'DrvlSC' ] ; then
    (\rm -f $LMETACOD/${mfile}_tovic_cmd || : )
    # echo "tovic ifile=$mfile ofile=$Ofile pldir=$pldir SUBD=U$UiD subpath=$METACOD print=$print del=yes" > $LMETACOD/${mfile}_tovic_cmd
    # echo "tovic ifile=$mfile ofile=$Ofile pldir=$pldir SUBD=U$UiD subpath=\`pwd\` print=$print del=yes accmap=`accmap`" > $LMETACOD/${mfile}_tovic_cmd
-   echo "tovic ifile=$mfile ofile=$Ofile pldir=$pldir SUBD=U$UiD subpath=/fs/cetus/fs2/crb/metacod print=$print del=yes accmap=`accmap`" > $LMETACOD/${mfile}_tovic_cmd
+   echo "tovic ifile=$mfile ofile=$Ofile pldir=$pldir SUBD=U$UiD subpath=/fs/cetus3/fs2/crb/metacod print=$print del=yes accmap=`accmap`" > $LMETACOD/${mfile}_tovic_cmd
      chmod 644 $LMETACOD/${mfile}_tovic_cmd
    # (chmod 664 $LMETACOD/${mfile}_tovic_cmd $LMETACOD/${mfile} || : )
  else
    (\rm -f $LMETACOD/${mfile}_todow_cmd || : )
    # echo "todow ifile=$mfile ofile=$Ofile pldir=$pldir SUBD=U$UiD subpath=$METACOD print=$print lpid=$lpid del=yes" > $LMETACOD/${mfile}_todow_cmd
    # echo "todow ifile=$mfile ofile=$Ofile pldir=$pldir SUBD=U$UiD subpath=\`pwd\` print=$print lpid=$lpid del=yes accmap=`accmap`" > $LMETACOD/${mfile}_todow_cmd
-   echo "todow ifile=$mfile ofile=$Ofile pldir=$pldir SUBD=U$UiD subpath=/fs/cetus/fs2/crb/metacod print=$print lpid=$lpid del=yes accmap=`accmap`" > $LMETACOD/${mfile}_todow_cmd
+   echo "todow ifile=$mfile ofile=$Ofile pldir=$pldir SUBD=U$UiD subpath=/fs/cetus3/fs2/crb/metacod print=$print lpid=$lpid del=yes accmap=`accmap`" > $LMETACOD/${mfile}_todow_cmd
    chmod 644 $LMETACOD/${mfile}_todow_cmd
    # (chmod 664 $LMETACOD/${mfile}_todow_cmd $LMETACOD/${mfile} || : )
  fi

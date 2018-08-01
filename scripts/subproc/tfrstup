@@ -190,7 +190,7 @@ putfile () {
   lpdn=`echo $pdn | tr '[A-Z]' '[a-z]'` &&
   echo "" && echo "  putfile: processing $Updn" &&
   access $Updn $lpdn nocp &&
-  echo "cp -p $Updn ${destsspath}/$Updn && chmod u+w ${destsspath}/$Updn && " >> ./.be2fe_cp.sh &&
+  echo "cp -Lrp $Updn ${destsspath}/$Updn && chmod u+w ${destsspath}/$Updn && " >> ./.be2fe_cp.sh &&
   echo "save $Updn $lpdn &&" >> ./.fe_save.sh &&
   if [ "$delete_files" = 'yes' ] ; then
    echo "delete $Updn " >> ./.be_delete.sh

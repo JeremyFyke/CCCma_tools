@@ -218,7 +218,7 @@
 # Make sure "queue" variable setting in the invoking shell is not used.
 # set -x
 Submit3_drctv="$@"
-unset queue runid output_dir
+unset queue runid output_dir nqsprfx nqsext
 delaymin=''
 
 if [ -s "$CUSTOM_ENV_FILE" ] ; then 
@@ -534,12 +534,12 @@ if [ "$continue" = 'yes' ] ; then
       # mv jobfile_copy jobfile
 
         (chmod g+r jobfile || : )
-        [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold || : ; touch $string_dir/.${job}_hold ; sleep 1
+        [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold && sleep 2 || : ; touch $string_dir/.${job}_hold ; sleep 1
         cp -p jobfile $string_dir/.${job}_hold
-        [ -f $string_dir/$job ] && \rm -f $string_dir/$job || : 
+        [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 1 || : 
         mv $string_dir/.${job}_hold $string_dir/$job
     else
-      [ -f $string_dir/$job ] && \rm -f $string_dir/$job || : 
+      [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 2 || : 
       # mv jobfile $CCwd/end_auto
       touch $CCwd/end_auto ; cp -p jobfile $CCwd/end_auto ; \rm jobfile
       cd ..
@@ -554,9 +554,11 @@ if [ "$continue" = 'yes' ] ; then
 
   if [ "$type" = 'string' ] ; then
 
+      #  * signal the target file is about to be updated
+      [ -s "$string_dir/$job" ] && touch $string_dir/.${job}_updtng && sleep 1 || : 
+
       #  * Edit job string control file to strip out the job that has
       #  * just completed. 
-      
       End_of_TapejobP=`head -100 $string_dir/$job | sed -n -e '/end_of_tapejob/p' | tail -1 | sed -e 's/^.*end_of_tapejob.*$/YES/'`
 
       if [ "$End_of_TapejobP" = 'YES' ] ; then
@@ -627,12 +629,16 @@ if [ "$continue" = 'yes' ] ; then
 
         (chmod g+r job_string || : )
         # mv job_string $string_dir/.${job}_hold
-        [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold || :  ; touch $string_dir/.${job}_hold ; cp -p job_string $string_dir/.${job}_hold ; \rm job_string
-        [ -f $string_dir/$job ] && \rm -f $string_dir/$job || : 
+        [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold && sleep 2 || :  ; touch $string_dir/.${job}_hold ; cp -p job_string $string_dir/.${job}_hold ; \rm job_string
+        [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 2 || : 
         mv $string_dir/.${job}_hold $string_dir/$job
+        #  * Delete the updating signal file.
+        (\rm -f $string_dir/.${job}_updtng || : )
 
       else
         \rm $string_dir/$job
+        #  * Delete the updating signal file.
+        (\rm -f $string_dir/.${job}_updtng || : )
         cd ..
         \rm tmp_submit3_$$_$Stamp/*
         \rm -r tmp_submit3_$$_$Stamp
@@ -849,7 +855,7 @@ end_of_awk_script
 
   #. ./job.info0
   #Toldiag=`((cat job.info0 ; echo 'echo "\\\$oldiag" ' ) | /bin/sh - | tail -1 | sed -e 's/^ *$//' )` ; [ -n "$Toldiag" ] && oldiag="$Toldiag"
-   (\rm -f ./job.info0_sh ./job.info0_ext  || : )
+   (\rm -f ./job.info0_sh ./job.info0_ext && sleep 1  || : )
    touch job.info0_ext
    echo '[ -n "$oldiag" ] && echo "oldiag=$oldiag" >> ./job.info0_sh
          [ -n "$JHOME" ] && echo "JHOME=$JHOME" >> ./job.info0_sh
@@ -1082,11 +1088,13 @@ end_of_awk_script
   touch job.info02
   cat job.info | sed -e 's/#.*$//' | sed -e '/^ *$/d' >> job.info02
   mv job.info02 job.info
+  # (set -x ; egrep 'nodex=|nprocx=' job.info )
   auto=off
   nextjob=off
   time=600
   memory=250mb
   export jobname nextjob time memory queue vic svvic besc TMPFS bexfer fexfer
+  nnodex=''; nprocx='';phys_nodex='';geometryx=''
   # X5minmem_mb=100
   if [ -s job.info ] ; then
    # echo 'job.info:' ; cat job.info ; echo '---- end of job.info ---'
@@ -1137,7 +1145,7 @@ end_of_awk_script
    # . ./job.info
   #echo "---- mdest=$mdest" ; export mdest
   #Tjobname=`((cat job.info ; echo 'echo "\\\$jobname" ' ) | /bin/sh - 2>>/dev/null | tail -1 | sed -e 's/^ *$//' )` ; [ -n "$Tjobname" ] && jobname="$Tjobname"
-   (\rm -f ./job.info_sh ./job.info_ext  || : )
+   (\rm -f ./job.info_sh ./job.info_ext && sleep 1 || : )
    touch job.info_ext
    #     [ -n "$auto" ] && echo "auto=$auto" >> ./job.info_sh
    #     [ -n "$flabel" ] && echo "flabel=$flabel" >> ./job.info_sh
@@ -1164,6 +1172,9 @@ end_of_awk_script
          [ -n "$USRXBIN" ] && echo "USRXBIN=$USRXBIN" >> ./job.info_sh
          [ -n "$USRXBIN1" ] && echo "USRXBIN1=$USRXBIN1" >> ./job.info_sh
          [ -n "$USRXBIN2" ] && echo "USRXBIN2=$USRXBIN2" >> ./job.info_sh
+         [ -n "$nnodex" ] && echo "nnodex=$nnodex" >> ./job.info_sh
+         [ -n "$nprocx" ] && echo "nprocx=$nprocx" >> ./job.info_sh
+         [ -n "$phys_nodex" ] && echo "phys_nodex=$phys_nodex" >> ./job.info_sh
          [ -n "$svvic" ] && echo "svvic=$svvic" >> ./job.info_sh' >> job.info_ext
    # echo 'job.info_ext:' ; cat job.info_ext ; echo '---- end of job.info_ext ---'
    touch ./job.info_sh
@@ -1176,7 +1187,7 @@ end_of_awk_script
    fi
    . usrxbin_split
   fi
-  nnodex=''; nprocx='';phys_nodex='';geometryx=''
+  # nnodex=''; nprocx='';phys_nodex='';geometryx=''
  
 #  * Attempt better extraction of key variable settings ...
 
@@ -1188,7 +1199,7 @@ end_of_awk_script
 
    # echo 'job.info0:' ; cat job.info0 ; echo '---- end of job.info0 ---'
   #Tflabel=`((cat job.info0 ; echo 'echo "\\\$flabel" ' ) | /bin/sh - | tail -1 | sed -e 's/^ *$//' )` ; [ -n "$Tflabel" ] && flabel="$Tflabel"
-   (\rm -f ./job.info0_sh ./job.info0_ext  || : )
+   (\rm -f ./job.info0_sh ./job.info0_ext && sleep 1 || : )
    ## Be careful in using: [ -n "$nextjob" ] && echo "nextjob=$nextjob" >> ./job.info0_sh
    ## since it's intentionally turned "off" for "gcmjcl" job(s).
    # SKIP: [ -n "$morigin" ] && echo "morigin=$morigin" >> ./job.info0_sh
@@ -1235,6 +1246,8 @@ end_of_awk_script
     . usrxbin_split
    fi
   fi
+  echo " ------- nprocx=$nprocx , nnodex=$nnodex , phys_nodex=$phys_nodex"
+
   #if [ -n "${runid}" -a -n "${runid_env}" -a "${runid}" != "${runid_env}" ] ; then
   # echo "" ; echo "submit3: Mismatched runid=$runid and runid_env=$runid_env !" ; echo ""
   # exit 8
@@ -1489,13 +1502,14 @@ if [ "$log" = yes ] ; then
  fi
 else
   if [ "$SITE_ID" = 'DrvlSC' -a "$nonqs" != 'yes' -a "$mdest" = "$queue" ] ; then
-   case $mdest in
-          hare) logfile='hare:/dev/null'    ;;
-          brooks) logfile='brooks:/dev/null'    ;;
-          ppp1) logfile='ppp1:/dev/null'   ;;
-          ppp2) logfile='ppp2:/dev/null'   ;;
-               *) logfile=/dev/null            ;;
-   esac
+   ## case $mdest in
+   ##        hare) logfile='hare:/dev/null'    ;;
+   ##        brooks) logfile='brooks:/dev/null'    ;;
+   ##        ppp1) logfile='ppp1:/dev/null'   ;;
+   ##        ppp2) logfile='ppp2:/dev/null'   ;;
+   ##             *) logfile=/dev/null            ;;
+   ## esac
+      logfile=/dev/null
   elif [ "$SITE_ID" = 'Dorval' -a "$nonqs" != 'yes' -a "$mdest" = "$queue" ] ; then
    case $mdest in
           pollux) logfile='pollux:/dev/null'   ;;
@@ -1616,7 +1630,7 @@ fi
 Stamp="\${HOSTID}__"\`date +%Y%j%H%M%S\`
 mkdir \$HOME/tmp/tmp_submit3_\$\$_\$Stamp
 cd \$HOME/tmp/tmp_submit3_\$\$_\$Stamp
-[ -f $jobname ] && \rm -f $jobname || : ; touch $jobname
+[ -f $jobname ] && \rm -f $jobname && sleep 2 || : ; touch $jobname
 cat <<'end_of_tapejob' >> $jobname
 endcat
 
@@ -1644,7 +1658,7 @@ if [ \( -z "$type" -a "$nextjob" != 'on' \) -o "$type" = 'string' ] ; then
 touch begin1
 cat <<endcat >> begin1
 #!/bin/sh
-[ -f $string_dir/${flabel}_diag ] && \rm -f $string_dir/${flabel}_diag || : ; touch $string_dir/${flabel}_diag ; sleep 1
+[ -f $string_dir/${flabel}_diag ] && \rm -f $string_dir/${flabel}_diag && sleep 2 || : ; touch $string_dir/${flabel}_diag ; sleep 1
 cat <<'end_of_diag' >> $string_dir/${flabel}_diag
 endcat
 
@@ -1765,12 +1779,34 @@ if [ "$nextjob" = 'on' -a "$continue" != 'yes' -a "$resume" != 'yes' ] ; then
     fi
   fi
 
-# (\rm -f $string_dir/${crawork}_string || : ) ; touch $string_dir/${crawork}_string
+#  Setup "create_string_now" to control creating the string file by "submit3" (=yes) 
+#  or within the submitted job upon executing (=no).
+if [ "$SITE_ID" = 'DrvlSC' -a "$string_dir" = "${HOME}/.queue/.crawork" ] ; then
+ create_string_now='yes'
+else
+ create_string_now='no'
+fi
+
 touch begin0
+# (\rm -f $string_dir/${crawork}_string || : ) ; touch $string_dir/${crawork}_string
+if [ "$create_string_now" = 'yes' ] ; then
+
 cat <<endcat >> begin0
 #! $BSHELL
 if [ -s "$CUSTOM_ENV_FILE" ] ; then . $CUSTOM_ENV_FILE || : ; fi
-[ -f $string_dir/${crawork}_string ] && \rm -f $string_dir/${crawork}_string || : ; touch $string_dir/${crawork}_string ; sleep 1
+endcat
+
+touch end2
+cat <<endcat >> end2
+$line 
+endcat
+
+else # create_string_now
+
+cat <<endcat >> begin0
+#! $BSHELL
+if [ -s "$CUSTOM_ENV_FILE" ] ; then . $CUSTOM_ENV_FILE || : ; fi
+[ -f $string_dir/${crawork}_string ] && \rm -f $string_dir/${crawork}_string && sleep 2 || : ; touch $string_dir/${crawork}_string ; sleep 1
 cat <<'end_of_string' >> $string_dir/${crawork}_string
 endcat
 
@@ -1779,6 +1815,7 @@ cat <<endcat >> end2
 end_of_string
 $line 
 endcat
+fi # create_string_now
 
 fi
 #  * Ensure "jobfile" has "oldiag" definition before the call
@@ -1829,6 +1866,10 @@ else
 
  cat begin* jobfile end* >> $jobname 2>/dev/null
 
+fi
+if [ "$create_string_now" = 'yes' ] ; then
+ [ -f $string_dir/${crawork}_string ] && \rm -f $string_dir/${crawork}_string && sleep 2 || : ; touch $string_dir/${crawork}_string ; sleep 1
+ ( cat begin2 jobfile | sed 's/\/bin\/sh/\/bin\/bash/g' | sed 's/\/bin\/bsh/\/bin\/sh/g' ) >> $string_dir/${crawork}_string 2>/dev/null
 fi
 
 # if [ "$mdest" = 'pollux' -a "$SITE_ID" = 'Dorval' -a "$host" != 'pollux' ] ; then

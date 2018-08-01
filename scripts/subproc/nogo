@@ -305,7 +305,8 @@ elif [ "$openmp" = 'no' ] ; then
 else
   float='_float1_openmp'
   if [ "$modver" = 'gcm6u' ] ; then
-   modver='gcm15f'
+   # modver='gcm15f' # Enable if necessary
+   :
   fi
 fi
 if [ "$SITE_ID" = 'Dorval' -a "$OS" = 'AIX' ] ; then
