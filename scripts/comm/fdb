@@ -26,6 +26,9 @@
 #       lsrp              ..list all files with a 3 digit numeric extension in RUNPATH_ROOT
 #       save FILE         ..save FILE to the database
 #     delete FILE [VER]   ..delete FILE from the database
+# mdelete [opts] FILELIST ..delete files from the database in space-separated FILELIST. 
+#              mdelete options:
+#                  -f     ...specify files to delete in an input file, instead of a list.
 #     exists FILE [VER]   ..does FILE exist in the database
 #       path FILE [VER]   ..get the full pathname to FILE
 #    version FILE         ..get the highest version number associated with FILE
@@ -144,6 +147,10 @@ case $action in
      delete) [ -z "${A_opts[0]}" ] &&
                  usage -e "delete requires a file name: --> ${A_args[*]} <--"
              ;;
+     mdelete) [ -z "${A_opts[0]}" ] &&
+                 usage -e "mdelete requires file name(s): --> ${A_args[*]} <--"
+             ;;
+
      delpat) [ -z "${A_opts[0]}" ] &&
                  usage -e "delpat requires a file pattern: --> ${A_args[*]} <--"
              ;;
@@ -727,6 +734,114 @@ END
     rm -f $tfile $sfile $tfile_stat
 }
 
+mdelete(){
+    OPTIND=1         # Reset in case getopts has been used previously in the shell.
+    INFILE=0
+    while getopts "fh:" opt; do
+        case "$opt" in
+         h) echo "$lsdoc"|sed 's/^#/   /g'; exit ;;
+         f) INFILE=1  # using an input file not a list
+            ;;
+          *) usage -e "mdelete: Invalid action found on command line: $@" ;;
+        esac
+    done
+
+    shift $((OPTIND-1))
+    [ "$1" = "--" ] && shift
+
+    FILE_NAMES=$@
+
+# Deletes all files from DB and disk using wildcard patterns.
+
+    # Check input filename
+    FILE_NAME=$1
+    [ -z "$FILE_NAME" ] &&
+      { echo "mdelete: A filename required as the first argument" ; exit 1; }
+
+    # replace '*' with '%' for sql query to match wildcard
+    #SQL_FILE_NAME=$(echo "$FILE_NAME" | sed 's/*/%/g')
+   
+    tnow=$(date +%Y-%m-%d%H%M%S)
+    export tfile=/tmp/mdel_sqlcmds_${USER}_${tnow}_$$.tmp
+    export sfile=/tmp/mdel_bshcmds_${USER}_${tnow}_$$.tmp
+    #export tfile_stat=/tmp/mdel_stat_${USER}_${tnow}_$$.tmp
+    export infile_list=/tmp/mdel_infilelist_${USER}_${tnow}_$$.tmp
+
+    if [ "$INFILE" == 1 ] ; then
+#        echo "using input file $FILE_NAMES"
+        cat $FILE_NAMES > $infile_list
+    else
+#        echo "using list of files: $FILE_NAMES"
+        touch $infile_list
+        for f in $FILE_NAMES; do echo $f >> $infile_list ; done
+    fi
+
+
+
+    # Loop over all names provided in the input file.
+    
+#     sqlite3 $DATAPATH_DB "PRAGMA busy_timeout=${SQL_TIMEOUT}; 
+#                               SELECT fullpath FROM datapath WHERE filename LIKE '${SQL_FILE_NAME}' AND USER like '${USER}';" > $tfile_stat ||
+#                                     { echo "delpat: failed " ; exit 1 ; }
+
+python - <<END
+#!/usr/bin/python
+import os
+import subprocess
+
+bshfile=os.environ['sfile']
+tfile=os.environ['tfile']
+infile_list=os.environ['infile_list']
+SQL_TIMEOUT=os.environ['SQL_TIMEOUT']
+
+sqldelcmdsfile = open(tfile, 'w+')
+sqlliscmdsfile = open(tfile + '-query', 'w+')
+
+init_string = (".timeout {SQL_TIMEOUT} \n BEGIN TRANSACTION; \n")
+init_string = init_string.format(SQL_TIMEOUT=SQL_TIMEOUT)
+sqldelcmdsfile.write(init_string)
+
+init_string = (".timeout {SQL_TIMEOUT} \n.output {OFILE}\n BEGIN TRANSACTION; \n")
+init_string = init_string.format(OFILE=bshfile, SQL_TIMEOUT=SQL_TIMEOUT)
+sqlliscmdsfile.write(init_string)
+
+with open(infile_list, 'r') as infile:
+#    next(infile) # skip the pragma timeout line
+    for line in infile:
+        line=line.replace('\n', '')
+        filename=line
+        s="DELETE from datapath where filename='{FILE_NAME}' AND ver = (SELECT max(ver) FROM datapath WHERE filename='{FILE_NAME}') ;" 
+        s=s.format(FILE_NAME=filename).replace('\n','')
+        sqldelcmdsfile.write(s + '\n')
+
+        s="select fullpath from datapath where filename='{FILE_NAME}' AND ver = (SELECT max(ver) FROM datapath WHERE filename='{FILE_NAME}') ;" 
+        s=s.format(FILE_NAME=filename).replace('\n','')
+        sqlliscmdsfile.write(s + '\n')
+       
+end_string = ("END TRANSACTION; \n")
+sqldelcmdsfile.write(end_string)
+sqlliscmdsfile.write(end_string)                                                                                                                                                                    
+sqldelcmdsfile.close()
+sqlliscmdsfile.close()
+END
+
+    if [ -s $tfile ]; then
+        local sqlout
+        # This creates a list of files to rm into a file names $sfile
+        sqlout=$(sqlite3  $DATAPATH_DB < ${tfile}-query) ||
+                                   { echo "mdelete: failed to delete files" ; echo $sqlout; exit 1 ; }
+        [ -s $sfile ] || { echo "mdelete: failed to delete files" ; exit 1 ; } 
+        rm -rf `cat $sfile` || { echo "mdelete: failed to delete files" ; exit 1 ; }
+             
+        # This removes those entries from the database
+        sqlout=$(sqlite3  $DATAPATH_DB < $tfile) ||
+                                   { echo "mdelete: failed to delete files" ; echo $sqlout; exit 1 ; }
+    else
+      echo "No files to delete"
+    fi
+
+    rm -f $tfile ${tfile}-query $sfile $infile_list
+}
 
 get_fullpath_from_db() {
     # Return the full path name on stdout given the filename and optionally a version number
@@ -1125,10 +1240,11 @@ case $action in
      create) create_datapath_db $DATAPATH_DB ;;
       empty) create_empty_datapath_db $DATAPATH_DB ;;
      update) populate_db_from_runpath "${A_opts[@]}" ;;
-     backup) backup_db "${A_opts[@]}" ;;
-       rows) rows_in_db "${A_opts[@]}";;
-       save) save_to_db "${A_opts[@]}" ;;
+     backup) backup_db   "${A_opts[@]}" ;;
+       rows) rows_in_db  "${A_opts[@]}";;
+       save) save_to_db  "${A_opts[@]}" ;;
      delete) del_from_db "${A_opts[@]}" ;;
+    mdelete) mdelete     "${A_opts[@]}" ;;
      delpat) delpat      "${A_opts[@]}" ;;
      exists) exists_in_db "${A_opts[@]}" ;;
        path) get_fullpath_from_db "${A_opts[@]}" ;;
