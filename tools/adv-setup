@@ -233,6 +233,8 @@ fi
 [ -s ${CONFIG_PATH}/COMMON/make_merged_diag_deck ] && cp ${CONFIG_PATH}/COMMON/make_merged_diag_deck ${WRK_DIR}/make_merged_diag_deck || bail "Could not extract make_merged_diag_deck"
 [ -s ${CONFIG_PATH}/COMMON/plotmix_job           ] && cp ${CONFIG_PATH}/COMMON/plotmix_job           ${WRK_DIR}/plotmix_job_${CANESM_RUNID} || bail "Could not extract plotmix_job"
 
+[ -s ${CONFIG_PATH}/COMMON/PHYS_PARM           ] && cp ${CONFIG_PATH}/COMMON/PHYS_PARM           ${WRK_DIR}/PHYS_PARM_${CANESM_RUNID} || bail "Could not extract PHYS_PARM"
+
 # Do some substitutions like inserting RUNID and the path to source
 # in make_job
 sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$CCRNSRC/generic/env_setup_file:" ${WRK_DIR}/make_job_${CANESM_RUNID}
