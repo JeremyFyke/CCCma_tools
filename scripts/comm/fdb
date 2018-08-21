@@ -831,7 +831,7 @@ END
         sqlout=$(sqlite3  $DATAPATH_DB < ${tfile}-query) ||
                                    { echo "mdelete: failed to delete files" ; echo $sqlout; exit 1 ; }
         [ -s $sfile ] || { echo "mdelete: failed to delete files" ; exit 1 ; } 
-        rm -rf `cat $sfile` || { echo "mdelete: failed to delete files" ; exit 1 ; }
+        release `cat $sfile` || { echo "mdelete: failed to delete files" ; exit 1 ; }
              
         # This removes those entries from the database
         sqlout=$(sqlite3  $DATAPATH_DB < $tfile) ||
