@@ -35,10 +35,13 @@ case $(uname -n|awk -F'.' '{print $1}' -) in
 esac
 
 # Create RUNPATH dirs for this RUNID where data goes on disk on Backend and Frontend (FE)
-export RUNPATH=$RUNPATH_ROOT/users/$USER/${CANESM_RUNID}/data
-FE_RUNPATH=`echo $RUNPATH | sed 's/work/sitestore/'`
-[ ! -d "$RUNPATH/." ]  && mkdir -p -m 1755 $RUNPATH
-[ ! -d "$FE_RUNPATH/." ]  && mkdir -p -m 1755 $FE_RUNPATH
+# NCS 08/2018 modified to create RP on both machines
+for RUNPATH_ROOT in /space/hall1/work/eccc/crd/ccrn /space/hall2/work/eccc/crd/ccrn ; do
+    export RUNPATH=$RUNPATH_ROOT/users/$USER/${CANESM_RUNID}/data
+    FE_RUNPATH=`echo $RUNPATH | sed 's/work/sitestore/'`
+    [ ! -d "$RUNPATH/." ]  && mkdir -p -m 1755 $RUNPATH
+    [ ! -d "$FE_RUNPATH/." ]  && mkdir -p -m 1755 $FE_RUNPATH
+done
 
 # Root of where code goes on disk at /home/ords
 export ORDS_ROOT=/home/ords/crd/ccrn
@@ -169,6 +172,7 @@ if [ -s "$CCRNSRC/generic/raw_env_setup_file" ] ; then
     echo "runid_env=${CANESM_RUNID} ; export runid_env" > $CCRNSRC/generic/env_setup_file
     echo "CUSTOM_ENV_FILE=$WRK_DIR/env_setup_file ; export CUSTOM_ENV_FILE" >> $CCRNSRC/generic/env_setup_file
     echo "CCRNSRC=$CCRNSRC ; export CCRNSRC" >> $CCRNSRC/generic/env_setup_file
+    echo "WRK_DIR=$WRK_DIR ; export WRK_DIR" >> $CCRNSRC/generic/env_setup_file
     cat $CCRNSRC/generic/raw_env_setup_file >> $CCRNSRC/generic/env_setup_file
     mv $CCRNSRC/generic/env_setup_file $WRK_DIR
 
@@ -176,19 +180,6 @@ if [ -s "$CCRNSRC/generic/raw_env_setup_file" ] ; then
 else
     bail "Expected $CCRNSRC/generic/raw_env_setup_file file is missing!"
 fi
-
-########################################################################
-# 6. Mirror BE created subdirectory into FE
-  
-#FE_RUNID_ROOT=`echo $RUNID_ROOT | sed -e 's/\/work\/eccc/\/sitestore\/eccc/'`
-#FE_RUNID_ROOT_B=`dirname $FE_RUNID_ROOT`
-#printf "\n\n \t *** Attempt mirroring $RUNID_ROOT into ${FE_RUNID_ROOT_B} *** \n\n"
-#if [ -d "${FE_RUNID_ROOT_B}/." ] ; then
-# rsync -aq $RUNID_ROOT ${FE_RUNID_ROOT_B} && printf "\t Mirroring successful. \n\n" || bail " Problen in mirroring $RUNID_ROOT into ${FE_RUNID_ROOT_B}"
-#else
-# bail "Could not access ${FE_RUNID_ROOT_B} subirectory for mirroring!"
-#fi
-
 
 ########################################################################
 # 7. Extract helpful scripts into the PRODUCTION dir
@@ -230,39 +221,27 @@ CANCPL_SHORT_SHA1=`echo ${CANCPL_SHA1} | cut -c 1-8`
 sed -i "s/nemo_exec=.*/nemo_exec=mc_${CANESM_RUNID}_nemo.exe/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 sed -i "s:nemo_repo=.*:nemo_repo=${CCRNSRC}/CanESM/CanNEMO/:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 sed -i "s:cancpl_repo=.*:cancpl_repo=${CCRNSRC}/CanESM/CanCPL/:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
-#sed -i "s:nemo_ver=.*:nemo_ver=${CANNEMO_SHA1}:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
-#sed -i "s:cancpl_ver=.*:cancpl_ver=${CANCPL_SHA1}:g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 
 # in compile script
 sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$CCRNSRC/generic/env_setup_file:" ${WRK_DIR}/compile_${CANESM_RUNID}
-#sed -i "s:REPLACEMENT_RUNID_ROOT:$CCRNSRC:g" ${WRK_DIR}/compile_${CANESM_RUNID}
-#sed -i "s/runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/compile_${CANESM_RUNID}
-#sed -i "s/hst=.*/hst=${TRUE_HOST}/g" ${WRK_DIR}/compile_${CANESM_RUNID}
-#sed -i "s:nemo_ver=.*:nemo_ver=${CANNEMO_SHA1}:g" ${WRK_DIR}/compile_${CANESM_RUNID}
-#sed -i "s:cancpl_ver=.*:cancpl_ver=${CANCPL_SHA1}:g" ${WRK_DIR}/compile_${CANESM_RUNID}
 
 # in canesm.cfg
 sed -i "s/^runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/canesm.cfg
 
 # in basefile_post
-diagjob_sfx=diagjob_`echo ${FE_TRUE_HOST} | cut -f2 -d'-'`_`date "+%j%H%M%S"`$$
-sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_post
-sed -i "s/\${runid}_diagjob/\${runid}_${diagjob_sfx}/g" ${WRK_DIR}/basefile_post
+#diagjob_sfx=diagjob_`echo ${FE_TRUE_HOST} | cut -f2 -d'-'`_`date "+%j%H%M%S"`$$
+#sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_post
+#sed -i "s/\${runid}_diagjob/\${runid}_${diagjob_sfx}/g" ${WRK_DIR}/basefile_post
 
 # in basefile_dump_post
-postjob_sfx=postjob_`echo ${FE_TRUE_HOST} | cut -f2 -d'-'`_`date "+%j%H%M%S"`$$
-sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_dump_post
-sed -i "s/\${runid}_postjob/\${runid}_${postjob_sfx}/g" ${WRK_DIR}/basefile_dump_post
+#postjob_sfx=postjob_`echo ${FE_TRUE_HOST} | cut -f2 -d'-'`_`date "+%j%H%M%S"`$$
+#sed -i "s#WRK_DIR=.*#WRK_DIR=${WRK_DIR}#g" ${WRK_DIR}/basefile_dump_post
+#sed -i "s/\${runid}_postjob/\${runid}_${postjob_sfx}/g" ${WRK_DIR}/basefile_dump_post
 
 # in plotmix_job
 sed -i -e "s/runid=runid;/runid=${CANESM_RUNID};/" -e "s/username=username;/username=$NAME;/" -e "s/user=USER;/user=$USER;/" ${WRK_DIR}/plotmix_job_${CANESM_RUNID}
 
-# Setup PPP compile script
-
-#cat ${WRK_DIR}/compile_${CANESM_RUNID} | sed -n -e '1,/^compile-canesm -p/p' | sed -e 's/\/work\/eccc/\/sitestore\/eccc/' > ${WRK_DIR}/compile_${CANESM_RUNID}_${FE_TRUE_HOST}
-#chmod a+rx ${WRK_DIR}/compile_${CANESM_RUNID}_${FE_TRUE_HOST}
-
-# in save_restart_files
+    # in save_restart_files
 if [ "$rs_script" -eq "1" ]; then
    sed -i "s/runid_out=.*/runid_out=${CANESM_RUNID}/g" ${WRK_DIR}/save_restart_files_${CANESM_RUNID}
 fi
@@ -272,18 +251,12 @@ fi
 rm -f ${WRK_DIR}/CanESM_source_link
 ln -s $CCRNSRC/CanESM ${WRK_DIR}/CanESM_source_link
 
-#FE_CCRNSRC=`echo $CCRNSRC | sed -e 's/\/work\/eccc/\/sitestore\/eccc/'`
-#ln -sf $FE_CCRNSRC/generic/env_setup_file ${WRK_DIR}/FE_env_setup_file
-#ln -sf $FE_CCRNSRC/CanESM ${WRK_DIR}/FE_CanESM_source_link
-
-
 ########################################################################
 # 8. Wrap-up 
 
 # Give them a message for that really fuzzy feeling that everything worked...
 printf "\n\n \t *** SETUP-CANESM *** \n\n"
 printf "\t Successfully cloned $CANESM_REPO into ${CCRNSRC} and checked out ${CANESM_VER}. \n\n"
-#printf "\t Successfully mirrored $RUNID_ROOT into ${FE_TRUE_HOST}:$FE_RUNID_ROOT. \n\n"
 printf "\t Setup the interactive CCCma environment (now) by executing the following line: \n"
 printf "\n\t\t . env_setup_file \n\n\t *** \n\n"
 
