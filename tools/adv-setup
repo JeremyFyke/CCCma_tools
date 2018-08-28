@@ -182,6 +182,7 @@ if [ -s "$CCRNSRC/generic/raw_env_setup_file" ] ; then
     echo "CUSTOM_ENV_FILE=$WRK_DIR/env_setup_file ; export CUSTOM_ENV_FILE" >> $CCRNSRC/generic/env_setup_file
     echo "CCRNSRC=$CCRNSRC ; export CCRNSRC" >> $CCRNSRC/generic/env_setup_file
     echo "WRK_DIR=$WRK_DIR ; export WRK_DIR" >> $CCRNSRC/generic/env_setup_file
+    echo "DIAGJOB_SFX=`date "+%j%H%M%S"`$$ ; export DIAGJOB_SFX" >> $CCRNSRC/generic/env_setup_file
     cat $CCRNSRC/generic/raw_env_setup_file >> $CCRNSRC/generic/env_setup_file
     mv $CCRNSRC/generic/env_setup_file $WRK_DIR
 
