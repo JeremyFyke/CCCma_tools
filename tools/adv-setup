@@ -24,24 +24,33 @@ case $(uname -n|awk -F'.' '{print $1}' -) in
         export TRUE_HOST=hare
         export FE_TRUE_HOST=eccc-ppp1
         export RUNPATH_ROOT=/space/hall1/work/eccc/crd/ccrn
+        export TRUE_HOST_ALT=brooks
+        export FE_TRUE_HOST_ALT=eccc-ppp2
+        export RUNPATH_ROOT_ALT=/space/hall2/work/eccc/crd/ccrn
         ;;
   xc2*) # brooks
         export TRUE_HOST=brooks
         export FE_TRUE_HOST=eccc-ppp2
         export RUNPATH_ROOT=/space/hall2/work/eccc/crd/ccrn
+        export TRUE_HOST_ALT=hare
+        export FE_TRUE_HOST_ALT=eccc-ppp1
+        export RUNPATH_ROOT_ALT=/space/hall1/work/eccc/crd/ccrn
         ;;
   *) echo "Invalid machine name $(uname -n|awk -F'.' '{print $1}' -), most be hare or brooks"
      exit 1 ;;
 esac
 
 # Create RUNPATH dirs for this RUNID where data goes on disk on Backend and Frontend (FE)
-# NCS 08/2018 modified to create RP on both machines
-for RUNPATH_ROOT in /space/hall1/work/eccc/crd/ccrn /space/hall2/work/eccc/crd/ccrn ; do
-    export RUNPATH=$RUNPATH_ROOT/users/$USER/${CANESM_RUNID}/data
-    FE_RUNPATH=`echo $RUNPATH | sed 's/work/sitestore/'`
-    [ ! -d "$RUNPATH/." ]  && mkdir -p -m 1755 $RUNPATH
-    [ ! -d "$FE_RUNPATH/." ]  && mkdir -p -m 1755 $FE_RUNPATH
-done
+export RUNPATH=$RUNPATH_ROOT/users/$USER/${CANESM_RUNID}/data
+export FE_RUNPATH=`echo $RUNPATH | sed 's/work/sitestore/'`
+[ ! -d "$RUNPATH/." ]  && mkdir -p -m 1755 $RUNPATH
+[ ! -d "$FE_RUNPATH/." ]  && mkdir -p -m 1755 $FE_RUNPATH
+
+# Create RUNPATH dirs on other machines
+export RUNPATH_ALT=$RUNPATH_ROOT_ALT/users/$USER/${CANESM_RUNID}/data
+export FE_RUNPATH_ALT=`echo $RUNPATH_ALT | sed 's/work/sitestore/'`
+ssh $TRUE_HOST_ALT "[ ! -d $RUNPATH_ALT ]" && ssh $TRUE_HOST_ALT mkdir -p -m 1755 $RUNPATH_ALT
+[ ! -d "$FE_RUNPATH_ALT/." ]  && mkdir -p -m 1755 $FE_RUNPATH_ALT
 
 # Root of where code goes on disk at /home/ords
 export ORDS_ROOT=/home/ords/crd/ccrn
