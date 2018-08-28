@@ -1,0 +1,9 @@
+<MODULE name="canesm">
+    <SUBMITS sub_name="setup"/>
+    <TASK name="setup">
+        <SUBMITS sub_name="Runmod" type="user"/>
+    </TASK>
+    <NPASS_TASK name="Runmod">
+    </NPASS_TASK>
+</MODULE>
+

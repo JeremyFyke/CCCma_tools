@@ -1,0 +1,18 @@
+# Where to run
+FRONTEND=eccc-ppp1
+BACKEND=hare
+SEQ_DEFAULT_MACHINE=eccc-ppp1
+
+# Prefix to job/file names
+SEQ_JOBNAME_PREFIX=st7-
+
+# Maestro submission method
+SEQ_CONTAINER_METHOD=immediate
+#SEQ_CONTAINER_METHOD=submit
+
+# Queues 
+BACKEND_XFER_Q=xfer
+FRONTEND_XFER_Q=xfer
+BACKEND_DEFAULT_Q=development
+FRONTEND_DEFAULT_Q=development
+
