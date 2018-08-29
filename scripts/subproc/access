@@ -213,10 +213,16 @@ if [ "$nocp" != 'no' ] ; then
 else
    samefs $file .
    status=$?
-   if [ $status -eq 0 -a ! -d $file -a `stat -c '%U' $file` = `stat -c '%U' .` ] ; then
-     # if files reside on the same file system, make a hard link
-     echo "make hardlink"
-     ln $file $fn
+   if [ $status -eq 0  -a `stat -c '%U' $file` = `stat -c '%U' .` ] ; then
+     # if files reside on the same file system and belong to the same user, make hard links
+     if [ ! -d $file ] ; then
+       echo "make hardlink to a single file"
+       ln $file $fn
+     else
+       echo "make hardlinks to all files in a directory"
+       mkdir -p $fn
+       ln $file/* $fn/
+     fi
    else
      # otherwise, make a copy
      echo "make copy"
