@@ -1,0 +1,18 @@
+[submodule "cmor_tools/cmor"]
+	path = cmor_tools/cmor
+	url = https://github.com/PCMDI/cmor.git
+[submodule "cmor_tools/CMIP6dreq"]
+	path = cmor_tools/CMIP6dreq
+	url = https://github.com/PCMDI/CMIP6dreq
+[submodule "cmor_tools/cmip6-cmor-tables"]
+	path = cmor_tools/cmip6-cmor-tables
+	url = https://github.com/PCMDI/cmip6-cmor-tables.git
+[submodule "conversion_tools/nccrip"]
+	path = conversion_tools/nccrip
+	url = git@gitlab.science.gc.ca:CCCma_tools/nccrip.git
+[submodule "conversion_tools/netcdf-fortran"]
+	path = conversion_tools/netcdf-fortran
+	url = https://github.com/Unidata/netcdf-fortran.git
+[submodule "conversion_tools/netcdf-c"]
+	path = conversion_tools/netcdf-c
+	url = https://github.com/Unidata/netcdf-c.git
