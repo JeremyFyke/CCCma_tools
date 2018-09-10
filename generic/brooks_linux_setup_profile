@@ -91,12 +91,19 @@ else
 fi
 CCC_PBS_JOBSUB=`type jobsub | awk '{print $3;}'`
 export CCC_PBS_JOBSUB
+export Intel_VER='16.0.1.150'
 type ifort >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
 if [ "$Exit_Stat" -eq 0 ] ; then
  :
 else
  Intel_MOD='PrgEnv-intel/5.2.82' ; export Intel_MOD
  module swap PrgEnv-cray $Intel_MOD >> /dev/null 2>> /dev/null || :
+ if [ "$INTEL_VERSION" != "${Intel_VER}" ] ; then
+  module swap intel/${INTEL_VERSION} intel/${Intel_VER}
+ fi
+fi
+if [ "$INTEL_VERSION" != "${Intel_VER}" ] ; then
+ echo "Problem - INTEL_VERSION=$INTEL_VERSION not the expected ${Intel_VER} !"
 fi
 LD_LIBRARY_PATH=`$SCRIPTS/subproc/clnstrng "${LD_LIBRARY_PATH}" ':'` ; export LD_LIBRARY_PATH
 if [ -z "$F_UFMTENDIAN" ] ; then
@@ -195,8 +202,8 @@ RMTSV="$CCRN" ; export RMTSV
 
 if [ -n "$SSH_TTY" ] ; then
  :
- unalias ll h cls cwl cdferd cdfedd cdfetmp emacs hrq brq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
- unset -f ll h cls cwl cdferd cdfedd cdfetmp emacs hrq brq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
+ unalias ll h cls cwl cdferd cdfedd cdfetmp emacs hrq brq brtq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
+ unset -f ll h cls cwl cdferd cdfedd cdfetmp emacs hrq brq brtq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
  alias ll='/bin/ls -al'
  alias h='history'
  alias cls=' clear'
@@ -208,6 +215,7 @@ if [ -n "$SSH_TTY" ] ; then
  alias emacs='wemacs -nw '
  alias hrq=' felxq hare '
  alias brq=' felxq brooks '
+ alias brtq=' felxq brooks-test '
  alias p1q=' felxq eccc-ppp1 '
  alias p2q=' felxq eccc-ppp2 '
  alias lxq=' felxq '
