@@ -10,9 +10,9 @@
 [submodule "conversion_tools/nccrip"]
 	path = conversion_tools/nccrip
 	url = git@gitlab.science.gc.ca:CCCma_tools/nccrip.git
-[submodule "conversion_tools/netcdf-fortran"]
-	path = conversion_tools/netcdf-fortran
-	url = https://github.com/Unidata/netcdf-fortran.git
-[submodule "conversion_tools/netcdf-c"]
-	path = conversion_tools/netcdf-c
-	url = https://github.com/Unidata/netcdf-c.git
+[submodule "external_dependencies/udunits"]
+	path = external_dependencies/udunits
+	url = https://github.com/Unidata/UDUNITS-2.git
+[submodule "external_dependencies/libexpat"]
+	path = external_dependencies/libexpat
+	url = https://github.com/libexpat/libexpat.git
