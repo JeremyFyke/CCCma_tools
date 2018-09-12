@@ -1,0 +1,226 @@
+%META:TOPICINFO{author="VivekArora" date="1362083112" format="1.1" version="1.5"}%
+<!--
+   * Set MyMessage=%URLPARAM{"MyMessage" encode="off"}%
+   * Set RUNNAME=%URLPARAM{"RUNNAME" encode="off"}%
+   * Set Type=%URLPARAM{"Type" encode="off"}%
+   * Set Duration=%URLPARAM{"Duration" encode="off"}%
+   * Set Scenario=%URLPARAM{"Scenario" encode="off"}%
+   * Set Parent=%URLPARAM{"Parent" encode="off"}%
+   * Set ParentRestartYear=%URLPARAM{"ParentRestartYear" encode="off"}%
+   * Set Model=%URLPARAM{"Model" encode="off"}%
+   * Set Project=%URLPARAM{"Project" encode="off"}%
+   * Set ExperimentID=%URLPARAM{"ExperimentID" encode="off"}%
+   * Set RTDVersion=%URLPARAM{"RTDVersion" encode="off"}%
+   * Set FreezingCycle=%URLPARAM{"FreezingCycle" encode="off"}%
+   * Set RunStartDate=%URLPARAM{"RunStartDate" encode="off"}%
+   * Set UserName=%URLPARAM{"UserName" encode="off"}%
+   * Set RunAccount=%URLPARAM{"RunAccount" encode="off"}%
+   * Set AddInfo=%URLPARAM{"AddInfo" encode="off"}%
+   * Set AllCol=%URLPARAM{"AllCol" encode="off"}%
+   * Set ALLOWTOPICCHANGE = VincentStupka, SimonGriffith, VivekArora
+-->
+
+<center>
+
+%INCLUDE{ "ShowDataBase2" section="MenuBar" }%
+
+</center>
+
+
+%STARTSECTION{"SearchMenu"}%
+
+---+ Search Database
+
+<style type="text/css">
+input{
+color: #bb0000;
+background: #ffffff;
+border: 1px solid #777777;
+font-size:16px;
+font-weight:bold;
+}
+
+option{
+color: #000000
+background: #fee3ad;
+border: 1px solid #777777;
+font-size:16px;
+font-weight:bold;
+}
+
+textarea {
+	border-color: black;
+	border-style: solid;
+	border-width: thin;
+	padding: 3px;
+       font-size:16px;
+      font-weight:bold;
+}
+
+
+</style>
+
+<form action="/cgi-bin/twiki/ccc/Vivek/runnames_database2/query_database.exe?" method="post" onsubmit="processData(this);">
+
+<table border="0" cellpadding=0 cellspacing=1 bgcolor='#cfcfcf'>
+<tr><td>
+<table border="0" cellpadding=5 cellspacing=3>
+<tr  bgcolor='#ffffff'>
+      <td bgcolor='#eedfcc' width=15%> *1. Run Name* </td> 
+      <td bgcolor='#eedfcc' width=17%><input name="RUNNAME" value="%RUNNAME%" size=25></td>
+      <td bgcolor='#faebd7' width=15%> *2. Type* </td> 
+      <td bgcolor='#faebd7' width=17%>
+                    <select name="Type" > 
+                     <option value="">Choose a run type ...
+                    <option SELECTED value="%Type%">%Type%
+%INCLUDE{ "TryDataBase2" section="run_types" }%
+                     </select>
+     </td>
+       <td bgcolor='#eedfcc' width=17%> *3. Duration* <br>e.g. 1850, 1850-2005, 2006-2100</td>
+      <td bgcolor='#eedfcc' width=19%><input name="Duration" value="%Duration%" size=25></td>
+</tr>
+<tr bgcolor='#faebd7'>
+       <td> *4. Name of future scenario* <p><font size='-1'> e.g. RCP 2.6, A2 </font></td>
+      <td>       
+                    <select name="Scenario" > 
+                    <option value="">Choose a scenario ...
+                    <option SELECTED value="%Scenario%">%Scenario%
+%INCLUDE{"TryDataBase2" section="Scenario_names"}%
+                    </select>
+       <td bgcolor='#eedfcc'> *5. Parent Run* </td> 
+       <td bgcolor='#eedfcc'>
+                 <input name="Parent" value="%Parent%" size=25>
+        </td>
+       <td bgcolor='#faebd7'> *6. Parent Restart Year* </td> 
+       <td bgcolor='#faebd7'>
+                 <input name="ParentRestartYear" value="%ParentRestartYear%" size=25>
+        </td>
+</tr>
+<tr bgcolor='#ffffff'>
+       <td bgcolor='#eedfcc'> *7. Model* <br>e.g. !CanESM1, !CanAM4, !CanESM2.</td>
+      <td bgcolor='#eedfcc'>
+                 <select name="Model" > 
+                     <option value="">Choose a model ...
+                   <option SELECTED value="%Model%">%Model%
+%INCLUDE{ "TryDataBase2" section="model_names" }%
+                 </select>
+</td>
+       <td bgcolor='#faebd7'> *8. Project/Area* <br>e.g. CMIP5, !GeoMIP.</td>
+      <td bgcolor='#faebd7'><!--  <input name="Project" value="" size=25>  -->
+    <select name="Project">
+<option SELECTED value="%Project%">%Project%
+%INCLUDE{"TryDataBase2" section="project/area"}%
+</select>
+</td>
+       <td bgcolor='#eedfcc'> *9. Experiment ID* </td>
+      <td bgcolor='#eedfcc'><input name="ExperimentID" value="%ExperimentID%" size=25></td>
+</tr>
+<tr bgcolor='#ffffff'>
+       <td bgcolor='#faebd7'> *10. RTD Version:* </td>
+      <td bgcolor='#faebd7'><input name="RTDVersion" value="%RTDVersion%" size=25></td>
+       <td bgcolor='#eedfcc'> *11. Freezing Cycle* </td>
+                    <td bgcolor='#eedfcc'>
+                    <select name="FreezingCycle" > 
+                    <option value="">Choose a freezing cycle ...
+                     <option SELECTED value="%FreezingCycle%">%FreezingCycle%
+%INCLUDE{ "TryDataBase2" section="Freezing_Cycle" }%
+                    </td>
+       <td bgcolor='#faebd7'> *12. Run Start Date:* </td>
+      <td bgcolor='#faebd7'>
+
+        <select name="Year" onChange="RunStartDate.value=parseInt(this.value)*100+parseInt(Month.value)">
+        <option value="0">Choose a year ...
+%INCLUDE{ "TryDataBase2" section="RunStartDate_Year" }%
+       </select>  
+       <select name="Month" onChange="RunStartDate.value=parseInt(Year.value)*100+parseInt(this.value)" > 
+       <option value="0">Choose a month ...
+%INCLUDE{ "TryDataBase2" section="RunStartDate_Month" }%
+       </select>
+
+     <input type="text" name="RunStartDate"  value="%RunStartDate%" size="25" readonly />
+     </td>
+</tr>
+<tr bgcolor='#ffffff'>
+      <td bgcolor='#eedfcc'> *13. Run Account:* </td>
+      <td bgcolor='#eedfcc'><input name="RunAccount" value="%RunAccount%" size=25></td>
+      <td bgcolor='#faebd7'> *14. Name of person running the simulation* </td>
+      <td bgcolor='#faebd7'>
+      <select name="UserName">
+      <option value="">Choose a name ...
+      <option SELECTED value="%UserName%">%UserName%
+%INCLUDE{"TryDataBase2" section="user_names"}%
+      </select>
+      </td>
+      <td bgcolor='#eedfcc'> *15. Additional Info:* </td>
+      <td bgcolor='#eedfcc'><input name="AdditionalInfo" value="%AddInfo%" size=25></td>
+</tr>
+<tr bgcolor='#ffffff'>
+    <td colspan=2 bgcolor='#faebd7'> *16. All columns:*  <br> <font size="-1">Multiple search words are separated by AND i.e. the search becomes more restrictive.</font></td>
+    <td colspan=4 bgcolor='#faebd7'><input name="AllColumns" value="%AllCol%" size=25></td>
+</tr>
+<tr bgcolor='#ffffff'> <!-- Simon included the following lines -->
+<td colspan=6>  <center>
+
+  <font size="+1">
+    Check for graphical output of search results <input type=checkbox  name="Graphical" value="Yes"> 
+
+    <input type=hidden name="useless" value="useless" size=25> <!-- some how we need this last useless field otherwise the last letter of the previous field is cut -->
+
+   <input type=submit value="Submit Database Query"> &nbsp;  &nbsp;  &nbsp;  &nbsp; &nbsp;
+   <input type=reset  value="Reset Fields"> &nbsp;  &nbsp;  &nbsp;  &nbsp; &nbsp;
+    <input type="button" name="clear" value="Clear Form" onclick="clearForm(this.form);"> <!--Button for 'Clear Form -->
+    </font>
+
+    </center></td>
+</tr>
+</table>
+</table>
+
+</form>
+
+<script type "text/javascript">
+function clearForm(form) {
+
+  var elements = form.elements; 
+  form.reset();
+
+  for(i=0; i<elements.length; i++) {
+	field_type = elements[i].type.toLowerCase();
+
+	switch(field_type) {
+		case "text": 
+
+		//case "password": 
+
+		case "textarea":
+
+	        case "hidden":	
+			elements[i].value = ""; 
+			break;
+
+		//case "radio":
+
+		case "select-one":
+                         elements[i].value=""
+		/*case "select-multi":
+            		elements[i].selectedIndex = -1;
+			break;*/
+
+		default: 
+			break;
+	}
+    }
+}
+
+function processData(form){
+
+  for(i=0;i<form.elements.length;i++){
+    form.elements[i].value=form.elements[i].value.replace(/^\s+|\s+$/g,'')
+  }
+  form.AllColumns.value=form.AllColumns.value.replace(/\s+/g,' ')
+}
+</script>
+
+%ENDSECTION{"SearchMenu"}%
+
+

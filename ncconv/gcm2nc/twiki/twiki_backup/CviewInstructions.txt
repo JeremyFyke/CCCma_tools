@@ -1,0 +1,58 @@
+%META:TOPICINFO{author="WarrenLee" date="1366676774" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="NEMODoc"}%
+*How to use Cview to examine 2D Nemo NetCDF data*
+
+April 22, 2013  WG Lee
+
+The following is a set of notes to lead through the process of examining Tri-polar NEMO data using the 
+CView package (Version 2013 and higher). The philosophy is that since CView works with 2D gridded
+data in regular lat-lon grids, a user must perform some data manipulation using some code Bill Bird 
+has provided us within CView so as to be able to view data in one of the standard projections. 
+At this point, it is not automatically done, so the following will give some instruction on how to 
+accomplish this re-mapping task:
+
+
+0) Using a local terminal window, cd to the directory where  
+   the file you want to examine resides, then :</br>
+   - type "cview"</br>
+   A "Select a File" window should appear.</br>
+
+1) Open a nemo file "nc" file by:</br>
+   - choosing the Format as "NetCDF"</br>
+   - selecting a file from the "File Browser" sub-window by double clicking on it.</br>
+
+2) In the "Variables" section, double-click to open "nav_lat"</br>
+   - This will open a second window labelled "Latitude"</br>
+
+3) In the "Variables" section, double-click to open "nav_lon"</br>
+   - This will open a second window labelled "Longitude"</br>
+
+4) In the "Variables" section, double-click to choose the 2D 
+   variable you wish to examine. Another window displaying
+   the raw data will appear.</br>
+   - Select "Pipeline"</br>
+ 
+5) On the newly opened "pipeline Editor" window, double-click
+     "CCCma -Set 2d latitudes/Longitudes"</br>
+
+6) On the left of the same window, a new filter name will appear in
+   the sub-box with the name: "CCCma -Set 2d latitudes/Longitudes"</br>
+   - Double-click on this filter</br>
+
+7) A small window will open requesting inputs of latitudes and
+   longitudes.</br>
+   - select the latitude.  It will look something like: "File_Name - nav_lat "</br>
+   - select the longitude.  It will look something like: "File_Name - nav_lon "</br>
+   - select "ok" button  when done</br>
+
+8) Back to the window displayig the raw, plotted data, select the  
+   "Preferences" button</br>
+   - in the new window, select "Projections"</br>
+   - Choose a "Projection Type" like  "Cylindrical Equidistant"</br>
+
+9) Now you can continue in the window with the raw data plot and</br>
+   - select "Plot"</br>
+   - continue to do other things like choosing overlays etc.</br></br>
+
+
+-- Main.WarrenLee - 2013-04-22

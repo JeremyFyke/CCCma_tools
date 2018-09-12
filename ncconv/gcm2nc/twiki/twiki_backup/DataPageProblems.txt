@@ -1,0 +1,13 @@
+%META:TOPICINFO{author="SlavaKharin" date="1247100263" format="1.1" reprev="1.3" version="1.3"}%
+%META:TOPICPARENT{name="DataPage"}%
+---++ Known Data Problems
+
+---+++ ERA40 reanalysis:
+
+   1 =era40_reanal_isobaric_1977_m09=, =DIV=, time step=77092900, lev=250 seems to be corrupted, see attachment below  (SK, 2009-07-07)
+   1 =era40_reanal_isobaric_1978_m08=, =VORT=, time step=78080106, lev=600 seems to be corrupted, see attachment below (SK, 2009-07-07)
+
+ 
+
+%META:FILEATTACHMENT{name="era40_reanal_isobaric_1977_m09.png" attachment="era40_reanal_isobaric_1977_m09.png" attr="" comment="" date="1247100172" path="era40_reanal_isobaric_1977_m09.png" size="82857" stream="era40_reanal_isobaric_1977_m09.png" tmpFilename="/var/tmp/CGItemp44321" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="era40_reanal_isobaric_1978_m08.png" attachment="era40_reanal_isobaric_1978_m08.png" attr="" comment="" date="1247100215" path="era40_reanal_isobaric_1978_m08.png" size="83144" stream="era40_reanal_isobaric_1978_m08.png" tmpFilename="/var/tmp/CGItemp44276" user="SlavaKharin" version="1"}%

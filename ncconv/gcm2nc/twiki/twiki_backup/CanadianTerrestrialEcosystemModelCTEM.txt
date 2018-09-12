@@ -1,0 +1,45 @@
+%META:TOPICINFO{author="VivekArora" date="1326492925" format="1.1" version="1.3"}%
+---+ Canadian Terrestrial Ecosystem Model (CTEM)
+
+<hr>
+
+<font size="+1">
+1. [[http://www.cccma.ec.gc.ca/ctem/][CTEM documentation]]
+</font>
+
+<font size="+1">
+2. Known CTEM bugs to be corrected in the next model version (i.e. beyond !CanESM2)
+</font>
+
+<ol>
+<li>Switching of two parameters values in the heterotrophic respiration module. See [[CarbonRunIHD][IHD]] run for details and the fix.
+
+<li>Need to check if using WGL instead of THLIQC and THLIQG makes a big difference to simulated vegetation and soil C pools, and even fire.
+
+
+</ol>
+
+
+<font size="+1">
+3. CTEM future model development and beyond AR5
+</font>
+
+<ol>
+<li>Implementation of dynamic wetlands and CH4 emissions.
+
+<li>Implementation of competition between PFTs.
+
+</ol>
+
+
+<font size="+1">
+4. Freezing cycle 4.1, Apr 2012
+</font>
+
+<ol>
+The soil moisture bug ([[SoilMoisBugEffect][see its effect here]]) and the switching of the two heterotriphic respiration parameters ([[CarbonRunIHD][see its effect here]]) 
+have been fixed and included in the CKW run which also includes dynamic wetlands based on a simple soil moisture parameterization (see [[CarbonCycle][Carbon cycle notes from 15 Sep 2011]]).
+
+
+ 
+</ol>

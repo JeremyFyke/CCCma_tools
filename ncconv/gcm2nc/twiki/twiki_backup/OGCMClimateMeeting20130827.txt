@@ -1,0 +1,26 @@
+%META:TOPICINFO{author="OlegSaenko" date="1377714834" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+Ocean Modelling and Analysis Meeting, August 27, 2013 @13:15
+
+On the agenda:
+
+1) Duo's RTDs for ORCA1 NEMO (3.4 vs 3.4.1), 
+
+2) Warren's progress on developing a serially-coupled ocean-atmosphere model (SCM), and the steps towards replacing our MOM with NEMO in the SCM. 
+
+3) Introducing an "age tracer" in ORCA1, as is currently done by Olivier and Jim for ORCA2, followed by implementation of CFC. 
+
+____________________________________________
+
+Summary:
+
+Duo has obtained run-time diagnostics for two NEMO ORCA1 model versions; namely, 3.4 and 3.4.1. The idea was to run two experiments which would be identical (e.g., would start from the same restart, driven by the same atmospheric fields, have the same parameters/options in the name list, etc), except experiment 1 would be based on NEMO 3.4 whereas experiment 2 would be based on NEMO 3.4.1. Somewhat surprisingly, it was found that, after 300 years, the two models produced considerably different e.g. meridional overturning and heat transport. (In addition, there is an inconsistency between the sign of the global-mean heat flux and mean temperature trend in NEMO 3.4, but not in NEMO 3.4.1). To further investigate these results, it was suggested to recompile the two model versions on the same machine and start new runs from the Levitus climatology. 
+
+Warren has put together and tested a serially coupled ocean-atmosphere model (SCM) using our MOM-based ocean model in it (as a preliminary step before using the NEMO). The general idea of SCM is outlined here http://wiki.cccma.ec.gc.ca/twiki/pub/Main/OGCMClimateMeeting20130625/NEMO-AGCM_serial_coupling.pdf. Unlike in CanESM2, the SCM uses prescribed sea-ice concentration and thickness, such as in AGCM runs. In addition, the coupling interval in SCM is currently set to 5 days. After about 70 years, the SCM produced a surface climate and ocean circulation which closely resemble those in CanESM2 (see attached). Warren will next try to replace the MOM-based oceanic component with NEMO in the SCM, which will also require some kind of interpolation of SST from ORCA1 grid to AGCM grid. 
+
+Jim and Olivier are running ORCA2 with the so-called age tracer. We feel that this is a very useful thing to do, particularly if it is followed by implementation of CFC (for which there are observations in the ocean interior). If successful, we will try and implement something similar in ORCA1 and maybe even in ORCA025 (particularly CFC). 
+
+-- Main.OlegSaenko - 2013-08-28
+
+%META:FILEATTACHMENT{name="cux.eps" attachment="cux.eps" attr="" comment="Near-surface ocean temperature in CanESM2" date="1377714481" path="cux.eps" size="1058763" stream="cux.eps" tmpFilename="/tmp/gyjd16BgLQ" user="OlegSaenko" version="1"}%
+%META:FILEATTACHMENT{name="dee.eps" attachment="dee.eps" attr="" comment="Near-surface ocean temperature in SCM" date="1377714587" path="dee.eps" size="1052316" stream="dee.eps" tmpFilename="/tmp/o66ceIdfiR" user="OlegSaenko" version="1"}%

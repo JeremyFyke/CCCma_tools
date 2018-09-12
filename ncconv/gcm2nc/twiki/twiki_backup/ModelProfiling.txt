@@ -1,0 +1,245 @@
+%META:TOPICINFO{author="ClintSeinen" date="1524618723" format="1.1" reprev="1.5" version="1.5"}%
+%META:TOPICPARENT{name="TechnicalDevelopment"}%
+---+ Model Profiling
+
+In order to assess the performance of our existing model and identify bottlenecks and potential improvements, we have been exploring the use of profiling software with our models. At the moment, this work has been limited to using the =CrayPat= and
+=CrayPat-lite= software that has been provided by Cray on the XC40s. This page contains the documentation and progress of this process and *this work is on-going*. Note that in addition to this page, further documentation on these tools can be found at the following locations
+
+   * [[https://pubs.cray.com/content/S-2376/6.4.0/cray-performance-measurement-and-analysis-tools-user-guide-640/about-the-cray-performance-measurement-and-analysis-tools-user-guide][Cray Technical Documentation]]
+   * [[https://gcconnex.gc.ca/file/download/22881131][Cray's Conversion Training Presentation]]
+   * [[https://www.archer.ac.uk/training/course-material/2017/11/sgl-node-ox/CrayPAT-intro.pdf][UK's Archer Supercomputing Service CrayPat Documentation]]
+
+and more throughout the web.
+
+This software offers two types of profiling, Sampling and Tracing. As discussed [[https://www.archer.ac.uk/training/course-material/2017/11/sgl-node-ox/CrayPAT-intro.pdf][here]], Sampling takes regular snapshots throughout the execution of the application and takes note of what routines/functions are running at each point. This type of experiment adds a minimal amount of overhead and can be used as a good first step to understanding the execution of your code but it lacks detailed information, such as how long the code spends in a single routine or loop. To get more detailed information, a Tracing experiment should be used, which depending on what subroutines/functions are specified, will record information each time they are entered and exited; these types of experiments can require a significant amount of overhead in addition to producing large amounts of data.
+
+When using any of the Cray Pat profiling tools, executables must be "instrumented" prior to their execution and the exact steps needed to do so differ for each type of experiment.
+
+---++ !CrayPat-lite
+
+---+++ Usage
+
+At the most basic level, using =CrayPat-lite= is the easiest way to perform a basic sampling experiment on a given application; no code changes or special commands are required and the only step required to instrument your executable is to load the modules =perftools-base= and =perftools-lite= prior to compilation. Specifically, you must execute the following commands prior to calling =make=
+<verbatim>
+module load perftools-base
+module load perftools-lite</verbatim>
+
+once the compilation is completed, you can confirm that the executable has been instrumented by invoking (assuming =a.out= is your executable):
+
+=strings a.out | grep 'CrayPat/X'=
+
+and you should see output similar to
+
+=_CrayPat/X:  Version 6.3.2 Revision rc1/6.3.2  02/25/16 18:26:21=
+
+With an instrumented executable, just run the application via =aprun= (may possibly work without =aprun=, but this hasn't been tested), which can be part of a script submitted through =rsub= or =qsub=, and once the job is completed a =.rpt= and =.ap2= file will be created in the working directory. The generated =.rpt= file is a basic text file containing information about the run and the =.ap2= file can be used to gain some additional insight via the =pat_report= command, which outputs information to =stdout=, and =app2= which opens a gui that can be used to explore the data.
+
+*Ex:*
+
+=app2 example.ap2=
+
+or
+
+=pat_report example.ap2=
+
+The use of =app2= hasn't been tested too much but the use of =pat_report= gives some useful information on where the model seems to be spending most of its time via tables like
+
+<verbatim>
+Table 1:  Profile by Function Group and Function (top 9 functions shown)
+
+  Samp% |    Samp |    Imb. |  Imb. |Group
+        |         |    Samp | Samp% | Function
+        |         |         |       |  PE=HIDE
+       
+ 100.0% | 9,070.5 |      -- |    -- |Total
+|--------------------------------------------------------------
+|  69.7% | 6,320.5 |      -- |    -- |MPI
+||-------------------------------------------------------------
+||  37.8% | 3,426.0 | 1,023.0 | 23.1% |MPI_ALLREDUCE
+||  28.4% | 2,576.0 |   745.0 | 22.5% |mpi_recv
+||   1.5% |   133.0 |    50.0 | 27.4% |MPI_ISEND
+||   1.0% |    94.4 |   185.6 | 66.5% |MPI_WAIT
+||=============================================================
+|  27.0% | 2,449.6 |      -- |    -- |USER
+||-------------------------------------------------------------
+||   2.6% |   234.9 |    36.1 | 13.4% |lib_fortran_mp_ddpdd_
+||   1.9% |   171.4 |    39.6 | 18.8% |traldf_iso_mp_tra_ldf_iso_
+||   1.4% |   125.4 |   110.6 | 47.0% |limrhg_mp_lim_rhg_
+||   1.3% |   117.0 |    43.0 | 26.9% |lib_mpp_mp_mpp_lnk_3d_
+||   1.2% |   104.8 |    34.2 | 24.7% |ldfslp_mp_ldf_slp_
+||   1.1% |    99.1 |    28.9 | 22.6% |zdftke_mp_tke_tke_
+||=============================================================
+|   3.2% |   294.8 |      -- |    -- |ETC
+|==============================================================
+</verbatim>
+
+See =man pat_report= for detailed documentation on what you can get out of the =pat_report= command by giving additional flags and what not. Note that as of April 23rd, 2018, I haven't done excessive testing of =pat_report= with the =CrayPat-lite= results, so I am not sure how much information can be parsed out of these files, but note that it is likely that the use of =pat_report= will be limited compared to its use on the files produced from the full =CrayPat=. Nevertheless, there are some example commands for =pat_report= at the and of the =.rpt= file.
+
+---+++ Preliminary Results
+
+Using =CrayPat-lite= we have been able to successfully instrument and run both the ocean only and coupled model.
+
+---++++ Ocean Only
+
+To instrument the ocean only model, after running =setup-nemo= all that is required is to add the =module load= lines to the extracted compile script, i.e. it should look like
+<verbatim>
+#!/bin/bash
+CWD=`pwd`
+ssh $(whoami)@hare << EOSSH
+cd $CWD
+module load perftools-base
+module load perftools-lite
+
+build-nemo ...
+EOSSH</verbatim>
+
+After the model has successfully completed a nemo chunk, both a =nemo.exe*.rpt= and =nemo.exe*.ap2= file will be found in the working directory; for an example of these files see those stored in =/home/sta104/PRODUCTION/OCEAN_OPTIM/PROFILING/sample_prf_output/=.
+
+---++++ Coupled Model
+
+To instrument the 3 executables associated with the coupled model, things are a bit more complex; loading the modules prior to calling =compile-canesm= causes the compilation to break for both the coupler and the AGCM. At the time of writing this, the exact reasoning behind this is unknown, but it appears to cause problems when =build-exe= tries to determine the dependencies. Therefore, to get a successful instrumentation of all the executables, the =build-exe= script needs to be modified in two places - one for nemo and another for the coupler and agcm.
+
+For the nemo executable, you should add the =module load= commands directly before the =build_CanNEMO= call, i.e.
+<verbatim>
+module load perftools-base 
+module load perftools-lite
+build_CanNEMO</verbatim>
+
+while for the coupler and agcm executables, add it directly before the =make= command,
+<verbatim>
+module load perftools-base
+module load perftools-lite
+time env modver='' make $make_opts 2>make-err >make-out</verbatim>
+
+With a successful instrumentation, the associated =.rpt= files and =.ap2= files _should_ appear in the temporary working directory, which is created in =$CCRNTMP=.
+
+*Future Work*
+
+Using the above method we have been able to successfully instrument all the coupled model executables, but for unknown reasons, only the atmospheric model produces the proper files; we see nothing from nemo, and if memory serves me correctly, only the =.ap2= file for the coupler; this should be dug into further. Note that if the =.ap2= file is created for the coupler, than the report file can be created via =pat_report=. We were able to instrument the coupler and agcm with the full =CrayPat= suite quite easily, so extensive testing wasn't done to assess this problem, which is why I can't say for certain what files were created (unfortunately robust documentation wasn't created either...).
+
+---++ !CrayPat
+
+Using the full =CrayPat= suite affords more flexibility in profiling than the =lite= counter part, allowing for tracing and giving more detailed information on the run.
+
+---+++ Usage
+
+To instrument executables with the full suite, you need to load the =perftools= module instead of the =perftools-lite= module, prior to compiling the code, i.e. you should invoke:
+<verbatim>
+module load perftools-base
+module load perftoos</verbatim>
+
+and then compile your executable, either directly through =ftn= or via =make=, but note that the =.o= files are required for the steps below, so they *must be saved*. Once the executable is generated, *you still need to instrument it manually* via the =pat_build= command, i.e.
+<verbatim>
+pat_build a.out</verbatim>
+
+which will create an instrumented version of your executable, =a.out=, called =a.out+pat=. This new executable should then be ran with
+<verbatim>
+aprun a.out+pat</verbatim>
+
+and again, this can be done via a submitted script. Once completed, an =*.xf= file is created in the working directory, which can be used to generate a text report to =stdout= via the =pat_report= command
+<verbatim>
+pat_report my_example_file.xf</verbatim>
+
+If you wish to store the report, it is a good idea to use output redirection, i.e. =&gt;&gt; my_example_file.rpt=. This text report will include tables like
+<verbatim>
+Table 1:  Profile by Function
+
+  Samp% |     Samp |    Imb. |  Imb. |Group
+        |          |    Samp | Samp% | Function
+        |          |         |       |  PE=HIDE
+        |          |         |       |   Thread=HIDE
+       
+ 100.0% | 62,613.8 |      -- |    -- |Total
+|-----------------------------------------------------------
+|  41.6% | 26,034.8 |      -- |    -- |USER
+||----------------------------------------------------------
+||   7.6% |  4,728.7 | 1,438.3 | 24.1% |raddriv10_
+||   3.3% |  2,088.7 |   537.3 | 21.1% |core18p_
+||   2.0% |  1,224.8 |   213.2 | 15.3% |xttemi2_
+||   1.8% |  1,105.3 |   217.7 | 17.0% |lwtran_mcica2_
+||   1.6% |    986.4 |   228.6 | 19.4% |dyncal4d_
+||   1.5% |    941.5 |    75.5 |  7.7% |qpassf3_
+||   1.1% |    718.6 |   281.4 | 29.0% |vrtdf22_
+||   1.0% |    651.3 |   413.7 | 40.1% |swtran_mcica_
+||   1.0% |    647.7 |   285.3 | 31.6% |abcvdq6_
+||   1.0% |    637.1 |   281.9 | 31.7% |conv17_
+||==========================================================
+|  32.8% | 20,545.6 |      -- |    -- |MPI
+||----------------------------------------------------------
+||  26.0% | 16,275.8 | 5,037.2 | 24.4% |MPI_ALLTOALLV
+||   2.4% |  1,516.2 |   131.8 |  8.3% |mpi_bcast
+||   1.8% |  1,114.3 | 4,963.7 | 84.3% |mpi_gather
+||   1.8% |  1,103.7 |     8.3 |  0.8% |MPI_BARRIER
+||==========================================================
+|  19.0% | 11,914.3 |      -- |    -- |ETC
+||----------------------------------------------------------
+||   8.3% |  5,212.9 | 3,548.1 | 41.8% |__kmp_join_barrier
+||   3.9% |  2,451.5 |   239.5 |  9.2% |__intel_avx_rep_memcpy
+||   1.6% |  1,021.6 |   292.4 | 23.0% |__intel_avx_rep_memset
+||==========================================================
+|   4.9% |  3,080.5 |      -- |    -- |BLAS
+||----------------------------------------------------------
+||   4.9% |  3,080.0 |   983.0 | 25.0% |dgemm_
+|===========================================================</verbatim>
+
+which provides information on what routines were seen during the sampling and how often. This report also provides recommendations on how to use =pat_report= to gain further insight. Once the =pat_report= command is executed, =.ap2= and =.apa= files will be created in the working directory. The =.ap2= file can be used with =app2= to launch a gui to inspect the data, and the =.apa= can be directly used to re-instrument your executable with a more detailed experiment that will trace specific functions. This new executable can be created by launching =pat_build -O example.apa=. Note that you can inspect and modify this =.apa= file to suite your needs prior to re-instrumenting your executable; it essentially is just a text file that contains flags that will be used with the =pat_build= command. Note that at the end of the =.apa= file, there are also stored paths to the original executable and where the new one will be created.
+
+Note that in the above example, the most basic usage of =pat_build= and =pat_report= are used but there are many options to gain additional insight into your executable, some of which are discussed below. For additional insight into this, consult the =man= pages that are provided *once the =perftools-base= module is loaded*. Note that without any additional options given to =pat_build=, it defaults to creating a basic sampling experiment. It should also be noted that in order to function properly with the =.xf= file, the executable (or a link to it) must be available to =pat_report=; I believe it must be in the same directory where =pat_report= is called from.
+
+---+++ Preliminary Results
+
+---++++ Ocean Only
+
+Unfortunately, we have been unable to instrument the nemo executable via the =pat_build= command and so there hasn't been any progress using this tool with the ocean model. An error is thrown back when we try to execute =pat_build my_nemo_exe= that has to do with =fcm=.
+
+*Future Work*
+
+   * this may have been tried before, but set the =build-nemo= flags to keep the temporary directory and try the instrumentation directly inside it.
+
+---++++ Coupled Model
+
+We have successfully been able to instrument both the agcm and coupler via =pat_build= by modifying =build-exe= to include
+<verbatim>
+module load perftools-base
+module load perftools</verbatim>
+
+directly before the =make= command, =time env modver='' make $make_opts 2&gt;make-err &gt;make-out=, and navigating to the =build_agcm= and =build_coupler= directories and calling =pat_build= on the respective executables. Note that to work with the coupled model's software infrastructure, we then need to rename the =*+pat= version of the executable to match the original one, and save them to =$RUNPATH=.
+
+It is also worth noting that for these tests we also instrumented nemo by adding
+<verbatim>
+module load perftools-base
+module load perftools-lite</verbatim>
+
+just before the =build_CanNEMO= command; we are currently unsure of how exactly =CrayPat= (or =CrayPat-lite= for that matter) functions when working with multiple executables, so we can't say for sure if this has any effect on these preliminary results but it seems possible (i.e. it may be required that all executables must be instrumented in some way, but this hasn't been tested).
+
+Now, using the default sampling experiment, we have been able to run the model with the instrumentation laid out above, but again, we don't see any output from =nemo=, and we also note that after one chunk of simulation, while it appears that the model has completed, it seems to get caught on a final coupler step, causing the model the hang until it reaches its wallclock limit, where it is forcibly terminated. Nevertheless, we have been able to get =.xf= files for the coupler and agcm; examples of them are stored here
+
+=/home/cpd107/PRODUCTION/CPLD_PRFLNG/EX_FILES=
+
+Note that in the example report from =cpl_main=, it says that 94.5% of the samples saw =MPI_RECV= being used; this likely the result of the model getting caught in a coupler step. Additionally, we also see in the =GCM= report, that a significant number of samples saw =MPI_ALLTOALLV=, which could also be related, but given that this was only seen for 26.0% of the samples, I am less inclined to believe it was the result of the hanging.
+
+Another thing worth noting, is that above each table in the base report files (created by calling =pat_report= on the specified executables and redirecting the output to these files) there are commands listed that can be used to generate reports containing only the tables directly below them. For example, in =/home/cpd107/PRODUCTION/CPLD_PRFLNG/EX_FILES/GCM+37040-766s.rpt=, above Table 1, it notes that
+
+=pat_report -d sa%@0.95,sa,imb_sa,imb_sa% -b gr,fu,pe=HIDE,th=HIDE GCM+37040-766s.xf=
+
+could be used to reproduce the table. At the time of writing this, I am not 100% on the details but the flags after the =-b= flag seem to be related to what appears in the right most column and I know =gu= = Group, =fu= = Function, =pe= = PE, and =th= = thread, and that =pe=HIDE= and =th=HIDE= causes sampling details for individual processors and threads to be suppressed. The flags directly after the =-d= flag definitely define what columns appear in the table before the rightmost one and =sa%= and  =sa= mean percent and number of samples, while =imb_sa= and =imb_sa%= correspond to imbalanced samples and imbalanced sample % (I'm not too sure on the meaning of these values though..). The =@0.95= that comes after =sa= in the above example also defines what threshold of sampling percent is required in order to appear in this table, i.e. only functions that were seen in more that 0.95% of the samples are shown; you can decrease/increase this threshold as desired.
+
+Once the =pat_report= command was ran on the =GCM= =.xf= file, we were able to re-instrument the executable using =pat_build -O GCM+1234-56s.apa=, but once we ran the model again with the new executable, it seems that the model doesn't even start integrating prior to it getting hung up, and again eventually times out and is force-ably halted. This definitely seems to be caused by the fact that through using the =.apa= file we have instrumented the executable to be a tracing experiment, but the exact reasons are unknown. Once the model eventually halts, we do get =.xf= files again, but all they say is that the coupler was caught in a =mpi_bcast= call, while the GCM gets caught in a =mpi_barrier= call. This needs to be dug into further.
+
+*Future Work*
+
+   * figure out why this instrumenting causes the model to hang up on with the coupler. Maybe add some debugging messages to =cpl_main=
+   * figure out what the tracing experiments are stopping the model from running. *Additional documentation on the attempts to profile the coupled model can be found here* =/home/cpd107/PRODUCTION/CPLD_PRFLNG/README=
+
+---++ NOTES
+
+   * for both versions of the performance tools libraries, model options should be set so that the temporary directories aren't deleted, i.e. set =debug=on= in the =make_job_*= file for the coupled model, and =NEMO_CLEAN_TMP=off= for the ocean only model
+   * if =perftools-base= isn't loaded prior to =perftools-lite= or =perftools=, the program will complain that the =perftools-base= module _should_ be loaded first but it also says that the modules should still behave as expected. It is not obvious as to what the effects of neglecting to load =perftools-base= are.
+   * the necessary modules are only available on the XC40s
+   * it is not certain if a =make= command is required to make =CrayPat-lite=. It is possible that a general =ftn= compile command could work, but you _may_ need to make the compiler save the =*.o= files.
+
+-- %USERSIG{ClintSeinen - 2018-04-23}%
+
+---++ Comments
+
+%COMMENT%

@@ -1,0 +1,20 @@
+%META:TOPICINFO{author="ShaylaRedlin" date="1435000315" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="LightningFiles"}%
+---++ Mask Files
+
+[[LightningFiles][Back]]
+
+[[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/ShaylaRedlinCoopMayAug2015][Shayla Home]]
+
+---+++ File Information
+
+   * [[%ATTACHURL%/land_mask_t63.nc][land_mask_t63.nc]]
+      * Contains a t63 resolution land mask where oceans have value 0, land has value 1, and lakes have value 2.
+   * [[%ATTACHURL%/c2g_fraction_mask.nc][c2g_fraction_mask.nc]]
+      * Contains a t63 resolution mask where each row (ie. each latitude) has a different value. The value is determined by the equation f=0.22*exp(0.0059*abs(latitude)) and it represents the fraction of lightning flashes that are cloud to ground.
+   * [[%ATTACHURL%/Global_Land_Mask_t63_latlonindex.txt][Global_Land_Mask_t63_latlonindex.txt]]
+      * Contains a list of latitudes, longitudes, and indices corresponding to each land cell in land_mask_t63.nc.
+
+
+
+-- Main.ShaylaRedlin - 2015-06-22

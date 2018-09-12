@@ -1,0 +1,34 @@
+%META:TOPICINFO{author="AndrewJackson" date="1398802559" format="1.1" reprev="1.12" version="1.12"}%
+---++ Create MET Files
+
+Cruncep data came from http://dods.extra.cea.fr/store/p529viov/cruncep/V4_1901_2012/
+
+
+---++ Extract Cruncep Data and Interpolate to T47/T63 Resolution and Create 6 hour data
+
+This script extracts the cruncep data from the tar balls downloaded from dods.extra.cea.fr/store/p529viov/cruncep/V4_1901_2012/, converts it to T47 and T63 resolution and creates a 6 hour MET file of the data.
+
+The 6 hour MET file is a table with the columns in the following order: short wave radiation, long wave radiation, precipitation, temperature, humidity, wind, and pressure. 
+Note: the short wave radiation units is Joules summed over 6 hours, so to convert to W/m^2 you need to divide it by 21600. More on the units is described in this link, http://dods.extra.cea.fr/store/p529viov/cruncep/V4_1901_2012/readme.htm
+
+---+++ How to Run
+
+   1 Download the script [[%ATTACHURL%/create_6h_MET_2.py.txt][create_6h_MET_2.py]]
+   2 Adjust the variables so they are correct
+   3 Create two directories where the T47 and T63 files will be stored
+   4 If the files have already been extracted from the tar ball then comment out the extractFiles() function.
+   5 Run the script.
+
+
+---++ Files
+
+   * [[%ATTACHURL%/create_6h_MET_2.py.txt][create_6h_MET_2.py]]
+   * [[%ATTACHURL%/shift_columns_by_6_hours.py.txt][shift_columns_by_6_hours.py]]
+   * [[%ATTACHURL%/plot_daily_seasonal_cycle.R][plot_daily_seasonal_cycle.R]]
+
+
+%META:FILEATTACHMENT{name="shift_columns_by_6_hours.py.txt" attachment="shift_columns_by_6_hours.py.txt" attr="" comment="" date="1397065827" path="shift_columns_by_6_hours.py" size="2537" stream="shift_columns_by_6_hours.py" tmpFilename="/tmp/MTkEFooJHz" user="AndrewJackson" version="1"}%
+%META:FILEATTACHMENT{name="create_6h_MET.py.txt" attachment="create_6h_MET.py.txt" attr="" comment="new2" date="1397765042" path="create_6h_MET_1.py" size="18405" stream="create_6h_MET_1.py" tmpFilename="/tmp/oUzyIbRRC6" user="AndrewJackson" version="2"}%
+%META:FILEATTACHMENT{name="plot_daily_seasonal_cycle.R" attachment="plot_daily_seasonal_cycle.R" attr="" comment="" date="1397688880" path="plot_daily_seasonal_cycle.R" size="5483" stream="plot_daily_seasonal_cycle.R" tmpFilename="/tmp/6elCH2CdPW" user="AndrewJackson" version="1"}%
+%META:FILEATTACHMENT{name="create_6h_MET_1.py.txt" attachment="create_6h_MET_1.py.txt" attr="" comment="new" date="1398192014" path="create_6h_MET_1.py" size="18465" stream="create_6h_MET_1.py" tmpFilename="/tmp/Aa2CupHZ1K" user="AndrewJackson" version="2"}%
+%META:FILEATTACHMENT{name="create_6h_MET_2.py.txt" attachment="create_6h_MET_2.py.txt" attr="" comment="" date="1398192051" path="create_6h_MET_2.py" size="18465" stream="create_6h_MET_2.py" tmpFilename="/tmp/a33UYm770i" user="AndrewJackson" version="1"}%

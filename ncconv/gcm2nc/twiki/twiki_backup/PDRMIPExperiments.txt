@@ -1,0 +1,31 @@
+%META:TOPICINFO{author="YanjunJiao" date="1415909217" format="1.1" reprev="1.9" version="1.9"}%
+%META:TOPICPARENT{name="PDRMIP"}%
+---++ !PDRMIP Experiments
+
+[[PDRMIPVariables][PDRMIP Variables]]
+
+%TABLE{headerrows="2"}% 
+%EDITTABLE{}%
+| *PDRMIP Hansen Experiments* |
+| *Run ID* | *Model ID* | *Experiment ID* | *Experiment* | *RIP* | *Parent Run ID* | *Branch Time Y:M:D:H* | *Forcing* | *Source* | *NetCDF comments* | *Other comments* |
+| pdr_control | !CanAM4 | pdrmip-base | Base | r1i1p1 | | 2321:01:01:00 | N/A | CanAM4 2010 atmosphere: CanAM4 (AGCM15i, T63L35)  land: CLASS2.7 (Note: Adjusted Land Cover and soil albedo relative to that used in CanESM2 and CanCM4) | Specified pre-industrial day (year 1850) CO2, CH4, solar constant, aerosol emissions, SST | |
+| pdr_2xco2 | !CanAM4 | pdrmip-2xco2 | CO2x2 | r1i1p1 | | 2321:01:01:00 | GHG (GHG includes CO2 only) | CanAM4 2010 atmosphere: CanAM4 (AGCM15i, T63L35)  land: CLASS2.7 (Note: Adjusted Land Cover and soil albedo relative to that used in CanESM2 and CanCM4) | 2 x pre-industrial day (year 1850) CO2 concentrations | |
+| pdr_3xch4 | !CanAM4 | pdrmip-3xch4 | CH4x3 | r1i1p1 | | 2321:01:01:00 | GHG (GHG includes CH4 only) | CanAM4 2010 atmosphere: CanAM4 (AGCM15i, T63L35)  land: CLASS2.7 (Note: Adjusted Land Cover and soil albedo relative to that used in CanESM2 and CanCM4) | 3 x pre-industrial day (year 1850) CH4 concentrations | |
+| pdr_solarup2pct | !CanAM4 | pdrmip-solar | Solar | r1i1p1 | | 2321:01:01:00 | Sl | CanAM4 2010 atmosphere: CanAM4 (AGCM15i, T63L35)  land: CLASS2.7 (Note: Adjusted Land Cover and soil albedo relative to that used in CanESM2 and CanCM4) | solar constant increased by 2% | |
+| pdr_5xsul | !CanAM4 | pdrmip-sul | Sul | r1i1p1 | | 2321:01:01:00 | SA | CanAM4 2010 atmosphere: CanAM4 (AGCM15i, T63L35)  land: CLASS2.7 (Note: Adjusted Land Cover and soil albedo relative to that used in CanESM2 and CanCM4) | 5 x present day (year 2005) sulphate emissions | |
+| pdr_10xbc | !CanAM4 | pdrmip-bc | BC | r1i1p1 | | 2321:01:01:00 | BC | CanAM4 2010 atmosphere: CanAM4 (AGCM15i, T63L35)  land: CLASS2.7 (Note: Adjusted Land Cover and soil albedo relative to that used in CanESM2 and CanCM4) | 10 x present day (year 2005) black carbon emissions | |
+
+%TABLE{headerrows="2"}% 
+%EDITTABLE{}%
+| *PDRMIP Gregory Experiments* |
+| *Run ID* | *Model ID* | *Experiment ID* | *Experiment* | *RIP* | *Parent Run ID* | *Branch Time Y:M:D:H* | *Forcing* | *Source* | *NetCDF comments* | *Other comments* |
+| iga | !CanESM2 | pdrmip-base | Base | r1i1p1 | | | N/A | CanESM2 2010 atmosphere: CanAM4 (AGCM15i, T63L35) ocean: CanOM4 (OGCM4.0, 256x192L40) and CMOC1.2 sea ice: CanSIM1 (Cavitating Fluid, T63 Gaussian Grid) land: CLASS2.7 and CTEM1 | Specified pre-industrial day (year 1850) CO2, CH4, solar constant, aerosol emissions | |
+| pdr_2xco2_greg | !CanESM2 | pdrmip-2xco2 | CO2x2 | r1i1p1 | IGA | 1850:01:01:00 | GHG (GHG includes CO2 only) | CanESM2 2010 atmosphere: CanAM4 (AGCM15i, T63L35) ocean: CanOM4 (OGCM4.0, 256x192L40) and CMOC1.2 sea ice: CanSIM1 (Cavitating Fluid, T63 Gaussian Grid) land: CLASS2.7 and CTEM1 | 2 x pre-industrial day (year 1850) CO2 concentrations | |
+| pdr_3xch4_greg | !CanESM2 | pdrmip-3xch4 | CH4x3 | r1i1p1 | IGA | 1850:01:01:00 | GHG (GHG includes CH4 only) | CanESM2 2010 atmosphere: CanAM4 (AGCM15i, T63L35) ocean: CanOM4 (OGCM4.0, 256x192L40) and CMOC1.2 sea ice: CanSIM1 (Cavitating Fluid, T63 Gaussian Grid) land: CLASS2.7 and CTEM1 | 3 x pre-industrial day (year 1850) CH4 concentrations | |
+| pdr_solarup2pct_greg | !CanESM2 | pdrmip-solar | Solar | r1i1p1 | IGA | 1850:01:01:00 | Sl | CanESM2 2010 atmosphere: CanAM4 (AGCM15i, T63L35) ocean: CanOM4 (OGCM4.0, 256x192L40) and CMOC1.2 sea ice: CanSIM1 (Cavitating Fluid, T63 Gaussian Grid) land: CLASS2.7 and CTEM1 | solar constant increased by 2% | |
+| pdr_5xsul_greg | !CanESM2 | pdrmip-sul | Sul | r1i1p1 | IGA | 1850:01:01:00 | SA | CanESM2 2010 atmosphere: CanAM4 (AGCM15i, T63L35) ocean: CanOM4 (OGCM4.0, 256x192L40) and CMOC1.2 sea ice: CanSIM1 (Cavitating Fluid, T63 Gaussian Grid) land: CLASS2.7 and CTEM1 | 5 x present day (year 2005) sulphate emissions | |
+| pdr_10xbc_greg | !CanESM2 | pdrmip-bc | BC | r1i1p1 | IGA | 1850:01:01:00 | BC | CanESM2 2010 atmosphere: CanAM4 (AGCM15i, T63L35) ocean: CanOM4 (OGCM4.0, 256x192L40) and CMOC1.2 sea ice: CanSIM1 (Cavitating Fluid, T63 Gaussian Grid) land: CLASS2.7 and CTEM1 | 10 x present day (year 2005) black carbon emissions | |
+
+-- Main.SlavaKharin - 2014-10-17
+
+%META:TOPICMOVED{by="YanjunJiao" date="1414532974" from="Main.PDRMIPexperiments" to="Main.PDRMIPExperiments"}%

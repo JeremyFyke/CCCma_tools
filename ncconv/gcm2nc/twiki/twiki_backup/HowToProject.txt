@@ -1,0 +1,68 @@
+%META:TOPICINFO{author="MikeBerkley" date="1446856057" format="1.1" version="1.6"}%
+%META:TOPICPARENT{name="CCCmaHowTos"}%
+---+ LCD Projector
+
+The meeting room LCD projector takes a while to start, probably close to a minute to come to full brightness. Once the projector is running, it can take three different input sources:
+   1 Linux workstation: 
+      * Click on "Comp 1/2" on the projector remote until you see "Computer 1 (AUTO)" in the top right corner.
+   1 Laptop: 
+      * Connect laptop to VGA cable in the middle of the tables.
+      * Click on "Comp 1/2" on the projector remote until you see "Computer 1 (AUTO)" in the top right corner, just like the Linux workstation.
+   1 Video conferencing system:
+      * Power on both the amplifier (ROLLS) and the video conference unit (Tandberg).
+      * Pick up the video conference remote, to activate the system.
+      * Pick up the projector remote and click on "BNC", until you see "BNC (Auto)" in the top right corner.
+
+
+---+ Troubleshooting
+
+   * If the Linux workstation login screen does not appear, here are some things to try: 
+      * Make sure the projector is on. It takes a long time to warm up, before you will see any images.
+      * Wiggle the mouse, press the space bar, return key, etc., to get the workstation to respond.
+      * Ensure that the mouse battery has not run out.  A red flashing light indicates that the battery needs to be replaced.
+      * Unplug the USB Bluetooth receiver from the back of the workstation, wait twenty seconds, then plug it back in. Wait another twenty seconds for the USB system to settle.
+      * Ask Mike or Warren to reboot the workstation remotely. 
+         * ==DO NOT USE THE POWER BUTTON TO FORCE THE SYSTEM DOWN UNLESS THERE IS NO OTHER WAY!== <br /> ==FILESYSTEMS HAVE BEEN CORRUPTED AND WORKSTATIONS LOST DOING THINGS LIKE THAT!==
+   * If the laptop screen does not appear: 
+      * Try booting the system with the video projector turned on.
+      * Try the function keys to change screens. On Dell's it is \<Fn\>8.
+      * Use the systems settings dialog in KDE, the Display settings dialog in GNOME, or the graphics settings dialog in Windows to setup the screen.
+   * If the video conference screen does not appear:
+      * Pick up the video conference remote and move it in front of the screen.
+      * Turn off and on power to the system.  The one labelled "Tandberg" is the video conference unit.
+      * Make sure that the projector is on the correct input, which is marked "BNC".
+
+
+---+ Video Conference HOWTO
+
+   * Most video conferences are initiated and controlled by the video conferencing group in Ottawa.  If the Tandberg system is on, and you can see it on the screen (see LCD Projector instructions above), then Ottawa will automatically handle the conference.
+
+   * Our video conference ID is CCCMA-038.
+
+
+
+---+ Video Conference Presentation Mode
+
+   * Presentation mode allows you to display images from a laptop or workstation in a video conference.  Most often, presentation mode is used to make a Power Point presentation over video conference, but it can be used with any software.  Due to video lag, animations will not be very usable, but static graphics will display correctly.
+   * There are four steps to consider:
+   1. Connect workstation or laptop to the projector, as explained in "LCD Projector" above.
+   1. Change the resolution to 1024x768.  This is the maximum resolution supported by the Tandberg video conferencing system.
+      * In KDE, use the "Display" icon in the systems-settings utility.  Set the two screens to be clones of each other and the resolution to be 1024x768.
+      * In GNOME, use gnome-display-properties, and set the screens to have the "same image".
+      * In Windows, you should be able to right-click on the desktop, go into "Properties", then "Settings".
+   1. After setting the resolution, switch the projector to the video conference system, using the "BNC" button.
+   1. To view the workstation/laptop screen through the video conference system, press the "Presentation" button on the video conference remote.  Presentation mode can be toggled on and off throughout the video conference.
+
+
+---+ Microphones
+
+   * There are two sets of microphones, ones for teleconference and one for video conference.
+      * For teleconference, use the Polycom microphones.
+      * For videoconference, use the flat, unlabelled, pentagonal-shaped microphone.
+
+
+
+
+
+
+-- Main.MikeBerkley - 2011 Jun 22

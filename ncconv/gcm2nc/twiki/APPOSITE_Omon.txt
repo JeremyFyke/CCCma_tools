@@ -1,0 +1,34 @@
+%META:TOPICINFO{author="MichaelSigmond" date="1409786951" format="1.1" reprev="1.4" version="1.4"}%
+%META:TOPICPARENT{name="APPOSITE_Amon"}%
+| [[APPOSITE_fx][fx]] | [[APPOSITE_Amon][Amon]] | [[APPOSITE_Omon][Omon]] | [[APPOSITE_OImon][OImon]] | [[APPOSITE_day][day]] | 
+
+---+++ CMOR Table Omon: Monthly Mean Ocean Fields (All Saved on the Ocean Grid)
+
+---++++ In CMOR Table Omon: 2-D Fields
+%EDITTABLE{}% 
+%TABLE{sort="off" caption="Marine Biogeochemical 2-D Fields"}% 
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Sea Surface Temperature | K | tos | sea_surface_temperature | time: mean | | | | | | real | longitude latitude time | ocean | area: areacello | SST | gz | | | gztsdiag5.dk | |
+| Sea Surface Salinity | psu | sos | sea_surface_salinity | time: mean | | | | | | real | longitude latitude time | ocean | area: areacello | SSS | gz | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby1000][mltby1000]] | sss_1000 | gztsdiag5.dk. conversion checked, Duo. | |
+| Ocean Mixed Layer Thickness Defined by Sigma T | m | mlotst | ocean_mixed_layer_thickness_defined_by_sigma_t | time: mean | | | | | | real | longitude latitude time | ocean | area: areacello | MLDL | gz | | | gztsdiag4IPCC_v3.dk. | |
+| Ocean Meridional Overturning Mass Streamfunction | kg s-1 | msftmyz | ocean_meridional_overturning_mass_streamfunction | time: mean longitude: mean | | | | | | real | latitude olevel basin time | ocean | | gotvz aotvz potvz | gz | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/v2m_3bsns][v2m_3bsns]] | otvz | Vert coord = depth; calculate from merpsi or merpsup (have queried PCMDI as to which); mult by rho0 to get mass transport; glob+atl/Arc+Pac/Ind; from (U+UISO, V+VISO). Global Ocean, ARC-ATL, IND-PAC (ibuf(7)=0, 1, 2). | |
+
+---++++ In CMOR Table Omon: 3-D Fields
+%EDITTABLE{}% 
+%TABLE{sort="off" caption="Marine Biogeochemical 2-D Fields"}% 
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* ||
+| Sea Water Potential Temperature | K | thetao | sea_water_potential_temperature | time: mean | | | | | | real | longitude latitude olevel time | ocean | area: areacello volume: volcello | TEMP | gz | | | | |
+| Sea Water Salinity | psu | so | sea_water_salinity | time: mean | | | | | | real | longitude latitude olevel time | ocean | area: areacello volume: volcello | SALT | gz | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby1000][mltby1000]] | salt_1000 | SALT*1000. conversion checked, Duo. | |
+| Sea Water X Velocity | m s-1 | uo | sea_water_x_velocity | time: mean | | | | | | real | longitude latitude olevel time | ocean | area: areacello volume: volcello | U | gz | | | | |
+| Sea Water Y Velocity | m s-1 | vo | sea_water_y_velocity | time: mean |||||| real | longitude latitude olevel time | ocean | area: areacello volume: volcello | V | gz | | | | |
+
+---++++ In CMOR Table Omon: WGOMD Table 2.3
+
+%EDITTABLE{}% 
+%TABLE{sort="off" caption="In CMOR Table Omon: WGOMD Table 2.3"}%
+|*priority*|*long name*|*units*|*comment*|*questions & notes*|*output variable name*|*standard name*|*unconfirmed or proposed standard name*|*unformatted units*|*cell_methods*|*valid min*|*valid max*|*mean absolute min*|*mean absolute max*|*positive*|*type*|*CMOR dimensions*|*CMOR variable name*|*realm*|*frequency*|*cell_measures*|*flag_values*|*flag_meanings*|*CCCma name*|*time series suffix*|*optional deck*|*output name*|*CCCma comment*|*NetCDF comment*|
+|2|Northward Ocean Heat Transport due to Overturning|W||function of latitude, basin|htovovrt|northward_ocean_heat_transport_due_to_overturning||W|time: mean longitude: mean||||||real|latitude basin time|htovovrt|ocean|||||zonal_govht zonal_aovht zonal_povht data_description|gz|[[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/3bsns_latmask][3bsns_latmask]]|ovht|Global Ocean, ARC-ATL, IND-PAC (IBUF(7)=0, 1, 2). gztsdiag4IPCC_v3.dk||
+|2|Northward Ocean Salt Transport due to Overturning|kg s-1||function of latitude, basin|sltovovrt|northward_ocean_salt_transport_due_to_overturning||kg s-1|time: mean longitude: mean||||||real|latitude basin time|sltovovrt|ocean|||||zonal_govst zonal_aovst zonal_povst data_description|gz|[[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/3bsns_latmask][3bsns_latmask]]|ovst|Global Ocean, ARC-ATL, IND-PAC (IBUF(7)=0, 1, 2). gztsdiag4IPCC_v3.dk||
+
+
+-- Main.YanjunJiao - 2014-08-01

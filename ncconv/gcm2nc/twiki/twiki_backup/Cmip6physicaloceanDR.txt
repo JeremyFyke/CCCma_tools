@@ -1,0 +1,168 @@
+%META:TOPICINFO{author="DuoYang" date="1493424229" format="1.1" reprev="1.7" version="1.7"}%
+%META:TOPICPARENT{name="Nemodiag"}%
+---++++ CMIP6 physical ocean data request
+
+<br>
+*%RED%This page is a preparation for CMIP6. The contents of the Tables below have been worked on and filled by DY except otherwise indicated by the initials. Please discuss any concerns / questions with the individuals.* <br><br>
+
+*1) Below are a few selected general requirements from "Sampling the Physical Ocean in CMIP 6 Simulations (Griffies etal, Mar 6, 2015)"* <br><br>
+   1 Spatial sampling<br><br>
+      Vertical sampling: <br><br>
+          For models using z or p vertical coordinates, output can be saved on the model native vertical grid. There is one exception to the above remapping requirement; namely, the overturning mass transport is of scientific interest on both depth/pressure surfaces, and potential density surfaces (referenced to 2000 dbar) (see Section 3.3.6). Any remapping must be performed online using conservative methods, accumulating each model time step.<br><br>
+     Horizontal sampling: <br><br>
+         primary analyses: To support primary analyses of CMIP diagnostics (Section1.1), all level-0 diagnostic fields should be archived on a spherical (longitude-latitude) grid. Scalar fields must be remapped conservatively. Vector fields can be interpolated onto a common A-grid or B-grid (with north-south and east-west components) using conservative or non-conservative interpolation. Diagnostic variables that are stored in both native and spherical grids can have the same standard name and the same CMIP/CMOR name. Within files, the gridded fields will be distinguished by the cell measures, coordinates, and auxiliary CF attributes. The same variable in native and standard form can never coexist in the same file. The WGCM Infrastructure Panel (WIP) will provide means to distinguished the gridded fields.<br>
+         secondary analyses: To support secondary analyses of CMIP diagnostics (Section1.1), all model diagnostics are to be available on the native model grid.<br><br>
+   1 Precision of the archived diagnostics:<br><br>
+      All model data submitted to CMIP6 should follow the netCDF4 protocol.<br><br>
+   1 Specification of grid area: <br><br>
+      In order to calculate ocean area integrals and volume integrals, information is needed to weight the grid cells in a manner consistent with conservation properties of the model. All CMIP6 ocean models have a fixed horizontal grid and hence constant horizontal cell areas. Cell areas (areacello) should be stored in each data file in order to keep this important information within each diagnostic file. <br><br>
+
+<br>
+*%MAROON%2) Additional notes for our CMIP6 submission:*
+<br>
+   1 NEMO has wrap-up row and columns (j = 292 and i = 1 and 362 for ORCA1), where occasionally unphysical values are noticed. These row and columns need to be removed for final CMIP6 submission. 
+   1 CDO will be used for the simple calculations during post-processing.
+<br>
+
+*3) The spreadsheet in xlsx format is attached to this page (see below). The twiki tables here were automatically generated from that spreadsheet. The spreadsheet and the tables are based on v01.00.03 of CMIP6_MIP_tables.xlsx. Below are the differences from the original CMIP6 physical ocean tables from "Sampling the physical ocean in CMIP6 simulations".*
+
+   1 Ofx <br><br>
+      Fields not being listed in CMIP6_MIP_tables.xlsx:<br>
+        sea_water_equation_of_state<br>
+        sea_water_freezing_temperature_equation<br><br>
+   1 Oclim<br><br>
+      new fields:<br><br>
+        priority 1:<br>
+        zhalfo - depth_below_geoid %RED%(requested by at least !FAFMIP, but no reference in the paper by Gregory et al, Nov 2016) %BLACK%<br>
+        zfullo - depth_below_geoid %RED%(requested by at least !FAFMIP, but no reference in the paper by  Gregory et al, Nov 2016) %BLACK%<br><br>
+        priority 3:<br>
+       tnkebto2d - tendency_of_ocean_eddy_kinetic_energy_content_due_to_bolus_transport<br>
+       diftrebo - ocean_tracer_epineutral_biharmonic_diffusivity<br>
+       diftrebo2d - ocean_tracer_epineutral_biharmonic_diffusivity<br>
+       diftrelo2d - ocean_tracer_epineutral_laplacian_diffusivity<br>
+       diftrxybo - ocean_tracer_xy_biharmonic_diffusivity<br>
+       diftrxybo2d - ocean_tracer_xy_biharmonic_diffusivity<br>
+       diftrbbo2d - ocean_tracer_bolus_biharmonic_diffusivity<br>
+       diftrbbo - ocean_tracer_bolus_biharmonic_diffusivity<br>
+       diftrblo2d - ocean_tracer_bolus_laplacian_diffusivity<br>
+       dispkevfo - ocean_kinetic_energy_dissipation_per_unit_area_due_to_vertical_friction<br>
+       difvmfdo - ocean_vertical_momentum_diffusivity_due_to_form_drag<br>
+       difvmto - ocean_vertical_momentum_diffusivity_due_to_tides<br>
+       difvmbo - ocean_vertical_momentum_diffusivity_due_to_background<br>
+       difvmo - ocean_vertical_momentum_diffusivity<br>
+       tnpeotb - tendency_of_ocean_potential_energy_content_due_to_background<br>
+       tnpeot - tendency_of_ocean_potential_energy_content_due_to_tides<br>
+       difvtrto - ocean_vertical_tracer_diffusivity_due_to_tides<br>
+       difvtrbo - ocean_vertical_tracer_diffusivity_due_to_background<br>
+       diftrxylo - ocean_tracer_xy_laplacian_diffusivity<br>
+       diftrxylo2d - ocean_tracer_xy_laplacian_diffusivity<br>
+       difmxybo2d - ocean_momentum_xy_biharmonic_diffusivity (N/A for ORCA1)<br>
+       difmxylo2d - ocean_momentum_xy_laplacian_diffusivity<br>
+       diftrbbo - ocean_tracer_bolus_biharmonic_diffusivity<br>
+       diftrbbo2d - ocean_tracer_bolus_biharmonic_diffusivity<br>
+       dispkexyfo2d - ocean_kinetic_energy_dissipation_per_unit_area_due_to_xy_friction<br><br>
+   1 Odec<br><br>
+       All the fields (requested by OMIP) are new in terms of decadal frequency, which only need post-processing (10 years mean) though based on monthly data. %RED%The nemo related filling needs to be changed later. But no reference in the paper by Griffies et al, Sep, 2016%BLACK%<br><br>
+   1 Oyr<br><br>
+      new fields:<br><br>
+      priority 1:<br>
+      cfc12 - moles_of_cfc12_per_unit_mass_in_sea_water %RED%(requested at least by OMIP, but no reference in the paper by Griffies et al, Sep, 2016)%BLACK%<br><br>
+      priority 2:<br>
+      cfc11 - moles_of_cfc11_per_unit_mass_in_sea_water<br>
+      sf6 - tendency_of_sea_water_potential_temperature_expressed_as_heat_content_due_to_parameterized_eddy_advection<br><br>
+      priority 3:<br>
+      rsdoabsorb - net_rate_of_absorption_of_shortwave_energy_in_ocean_layer<br><br>
+      field name changes:<br>
+      opottempadvect - tendency_of_sea_water_potential_temperature_expressed_as_heat_content_due_to_advection<br>
+      -><br>
+      opottemprmadvect - tendency_of_sea_water_potential_temperature_expressed_as_heat_content_due_to_residual_mean_advection<br><br>
+      osaltadvect - tendency_of_sea_water_salinity_expressed_as_salt_content_due_to_advection<br>
+      -><br>
+      osaltrmadvect - tendency_of_sea_water_salinity_expressed_as_salt_content_due_to_residual_mean_advection<br><br>
+      ocontempadvect - tendency_of_sea_water_conservative_temperature_expressed_as_heat_content_due_to_advection (N/A)<br>
+      -><br>
+      ocontemprmadvect - tendency_of_sea_water_conservative_temperature_expressed_as_heat_content_due_to_residual_mean_advection (N/A)<br><br>
+      field frequency changes (mon -> yr):<br>
+      ocontempmint, opottempmint and somint<br><br>
+      fields removed:<br>
+      ocontemppmadvect - tendency_of_sea_water_conservative_temperature_expressed_as_heat_content_due_to_parameterized_mesoscale_advection<br><br>
+   1 Omon<br><br>  
+      new fields:<br><br>
+      priority 1:<br>
+      wo - upward_sea_water_velocity %RED%(requested at least by OMIP)%BLACK%<br>
+      zfullo - depth_below_geoid %RED%(requested at least by OMIP, but no reference in the paper by Griffies et al, Sep 2016)%BLACK%<br>
+      zhalfo - depth_below_geoid %RED%(requested at least by OMIP, but no reference in the paper by Griffies et al, Sep 2016)%BLACK%<br>
+      mlotstmin - CF standard name missing??? %RED%(minimum MLD over each month, CF standard name: ocean_mixed_layer_thickness_defined_by_sigma_t,
+ requested at least by OMIP)%BLACK%<br>
+      mlotstmax - CF standard name missing ??? %RED%(maximum MLD over each month, CF standard name: ocean_mixed_layer_thickness_defined_by_sigma_t, requested at least by OMIP)%BLACK%<br>
+      hfsifrazil2d - heat_flux_into_sea_water_due_to_freezing_of_frazil_ice %RED%(requested at least by OMIP, but no reference in the paper by Griffies et al, Sep 2016)%BLACK%<br>
+      bigthetao - sea_water_conservative_temperature (N/A)<br><br>
+      priority 2:<br>
+      ficeberg2d - water_flux_into_sea_water_from_icebergs<br>
+      hfibthermds2d - heat_flux_into_sea_water_due_to_iceberg_thermodynamics<br>
+      hfrunoffds2d - temperature_flux_due_to_runoff_expressed_as_heat_flux_into_sea_water<br>
+      hfsnthermds2d - heat_flux_into_sea_water_due_to_snow_thermodynamics<br><br>
+      priority 3:<br>
+      sossq - square_of_sea_surface_salinity<br><br>
+      fields removed:<br><br>
+      priority 2:<br>
+      hfsithermds - heat_flux_into_sea_water_due_to_sea_ice_thermodynamics<br><br>
+      field name changes:<br><br>
+      ocean_meridional_overturning_mass_streamfunction_due_to_parameterized_mesoscale_advection (available):<br>
+      msftmyzmpa -> msftmzmpa<br><br>
+      ocean_meridional_overturning_mass_streamfunction_due_to_parameterized_mesoscale_advection (available):<br>
+      msftmyrhompa -> msftmrhompa<br><br>
+      ocean_y_overturning_mass_streamfunction_due_to_parameterized_mesoscale_advection:<br>
+      msftmympa -> msftyzmpa<br><br>
+      ocean_y_overturning_mass_streamfunction_due_to_parameterized_mesoscale_advection:<br>
+      msftmyrhompa -> msftyrhompa<br><br>
+      ocean_meridional_overturning_mass_streamfunction_due_to_parameterized_submesoscale_advection (N/A):<br>
+      msftmyzsmpa -> msftmzsmpa<br><br>
+      msftmysmpa - ocean_y_overturning_mass_streamfunction_due_to_parameterized_submesoscale_advection<br>
+      -><br>
+      msftyzsmpa - ocean_meridional_overturning_mass_streamfunction_due_to_parameterized_submesoscale_advection (wrong???, should be y_overturning???)<br><br>
+      surface_net_downward_longwave_flux:<br>
+      rlds -> rlntds<br><br>
+      surface_downward_sensible_heat_flux:<br>
+      hfss -> hfsso %RED%(requested by OMIP, but the variable name is still hfss in the paper by Griffies et al, Sep, 2016) %BLACK%<br><br>
+      surface_downward_latent_heat_flux:<br>
+      hfls -> hflso %RED%(requested by OMIP, but the variable name is still hfls in the paper by Griffies et al, Sep, 2016) %BLACK%<br><br>
+      rainfall_flux:<br>
+      pr -> prlq %RED%(requested by at least OMIP, but the variable name is still pr in the paper by Griffies et al, Sep, 2016. If correct, nemo output name needs to be changed. ) %BLACK%<br><br>
+      hfsifrazil:<br>
+      heat_flux_into_sea_water_due_to_frazil_ice_formation  -> heat_flux_into_sea_water_due_to_freezing_of_frazil_ice<br><br>
+      priority changes:<br><br>
+      hfgeou - upward_geothermal_heat_flux_at_sea_floor<br>
+      1 -> 2<br><br>
+   1 Oday<br><br>
+      new fields:<br><br>
+      priority 3:<br>
+      sossq - square_of_sea_surface_salinity<br>
+      sos - sea_surface_salinity<br><br>
+
+
+[[http://wiki.cccma.ec.gc.ca/~acrnrdy/phyocn/phyocn_cccma_ar6_mip_tables_20170405_v01.00.03.xlsx][spreadsheet]]
+
+---+++++ Ofx
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrnrdy/phyocn/phyocn_cccma_ar6_mip_tables_20170405_v01.00.03_Ofx_twiki.txt"}%
+
+---+++++ Oclim
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrnrdy/phyocn/phyocn_cccma_ar6_mip_tables_20170405_v01.00.03_Oclim_twiki.txt"}%
+
+---+++++ Odec
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrnrdy/phyocn/phyocn_cccma_ar6_mip_tables_20170405_v01.00.03_Odec_twiki.txt"}%
+
+---+++++ Oyr
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrnrdy/phyocn/phyocn_cccma_ar6_mip_tables_20170405_v01.00.03_Oyr_twiki.txt"}%
+
+---+++++ Omon
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrnrdy/phyocn/phyocn_cccma_ar6_mip_tables_20170405_v01.00.03_Omon_twiki.txt"}%
+
+---+++++ Oday
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrnrdy/phyocn/phyocn_cccma_ar6_mip_tables_20170405_v01.00.03_Oday_twiki.txt"}%
+
+-- %USERSIG{DuoYang - 2017-03-13}%
+
+---++ Comments
+
+%COMMENT%

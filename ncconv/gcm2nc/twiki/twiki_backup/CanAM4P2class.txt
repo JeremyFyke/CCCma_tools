@@ -1,0 +1,96 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1391719266" format="1.1" reprev="1.4" version="1.4"}%
+%META:TOPICPARENT{name="PhysicsDevelopment"}%
+---+++ Summary of Changes
+
+A summary of processes in CLASS 3.6 is available <a href="%ATTACHURLPATH%/verseghy_CLASS_v3.6_Documentation.pdf">here</a>.
+
+---+++ Summary of Results
+
+Probably the most remarkable change in runs with CLASS 3.6 has been an improvement (reduction) in *temperatures over land*, especially over central North America and the Amazon region. Changes for snow albedos are also remarkable but not relevant given that a new parameterization of snow albedos has been introduces in CanAM4.2 which replaces the snow albedos calculated in CLASS3.6 (which still is available in CanAM4.2 as an option).
+
+There are remarkable changes in vertical profiles of *soil moisture* (http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/CLASS36vs27). In particular, the soil moisture in the first soil layer tends to be higher with CLASS3.6 over North and South America, and Europe. However, the soil moisture is reduced for deeper soil layers.
+
+---+++ Selected Results
+
+%TWISTY{
+mode="div"
+showlink="Clear-sky planetary albedo"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<FONT SIZE=4>Clear-sky planetary albedo difference CLASS 3.6 - CLASS 2.7</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_jja-pa_gcm16_24_2003_2008_jja_anomaly152012191120158_27690.ncgm_2013Dec171313_28443/11.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_djf-pa_gcm16_24_2003_2008_djf_anomaly152012191120203_517.ncgm_2013Dec171314_28949/11.gif" alt="none" width='500' /> |
+<FONT SIZE=4>Clear-sky planetary albedo difference CLASS 3.6 - observations</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_jja-obs_anomaly152012191120254_31319.ncgm_2014Feb061230_21438/11.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_djf-obs_anomaly152012191120346_1986.ncgm_2014Feb061231_22004/11.gif" alt="none" width='500' /> |
+Substantial changes in albedos for snow in CLASS3.6.
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Screen level temperarture"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<FONT SIZE=4>Screen level temperature difference CLASS 3.6 - CLASS 2.7 (K)</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_jja-pa_gcm16_24_2003_2008_jja_anomaly152012191120158_27690.ncgm_2013Dec171313_28443/18.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_djf-pa_gcm16_24_2003_2008_djf_anomaly152012191120203_517.ncgm_2013Dec171314_28949/18.gif" alt="none" width='500' /> |
+<FONT SIZE=4>Screen level temperature difference CLASS 3.6 - observations</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_jja-obs_anomaly152012191120254_31319.ncgm_2014Feb061230_21438/18.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_djf-obs_anomaly152012191120346_1986.ncgm_2014Feb061231_22004/18.gif" alt="none" width='500' /> |
+Temperature changes are beneficial compared to observations, especially over North and South America.
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Precipitable water"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<FONT SIZE=4>Precipitable water difference CLASS 3.6 - CLASS 2.7 (mm)</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_jja-pa_gcm16_24_2003_2008_jja_anomaly152012191120158_27690.ncgm_2013Dec171313_28443/19.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_djf-pa_gcm16_24_2003_2008_djf_anomaly152012191120203_517.ncgm_2013Dec171314_28949/19.gif" alt="none" width='500' /> |
+<FONT SIZE=4>Precipitable water difference CLASS 3.6 - observations</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_jja-obs_anomaly152012191120254_31319.ncgm_2014Feb061230_21438/19.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_djf-obs_anomaly152012191120346_1986.ncgm_2014Feb061231_22004/19.gif" alt="none" width='500' /> |
+Small changes for water cycle.
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Precipitation"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<FONT SIZE=4>Precipitation difference CLASS 3.6 - CLASS 2.7 (mm)</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_jja-pa_gcm16_24_2003_2008_jja_anomaly152012191120158_27690.ncgm_2013Dec171313_28443/5.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_djf-pa_gcm16_24_2003_2008_djf_anomaly152012191120203_517.ncgm_2013Dec171314_28949/5.gif" alt="none" width='500' /> |
+<FONT SIZE=4>Precipitation difference CLASS 3.6 - observations</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_jja-obs_anomaly152012191120254_31319.ncgm_2014Feb061230_21438/5.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_25_t63/urml_pa_gcm16_25_2003_2008_djf-obs_anomaly152012191120346_1986.ncgm_2014Feb061231_22004/5.gif" alt="none" width='500' /> |
+
+%ENDTWISTY%
+
+-- Main.KnutVonSalzen - 2013-12-17
+
+%META:FILEATTACHMENT{name="verseghy_CLASS_v3.6_Documentation.pdf" attachment="verseghy_CLASS_v3.6_Documentation.pdf" attr="" comment="CLASS 3.6 documentation" date="1387313914" path="verseghy_CLASS_v3.6_Documentation.pdf" size="1490031" stream="verseghy_CLASS_v3.6_Documentation.pdf" tmpFilename="/tmp/uxN7v12WRx" user="KnutVonSalzen" version="1"}%

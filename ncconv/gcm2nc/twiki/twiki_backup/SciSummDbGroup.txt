@@ -1,0 +1,10 @@
+%META:TOPICINFO{author="VivekArora" date="1437170971" format="1.1" reprev="1.7" version="1.7"}%
+%META:TOPICPARENT{name="TWikiGroups"}%
+---+!! <nop>SciSummDbGroup
+
+   * Member list: 
+      * Set GROUP = Main.VivekArora, Main.GregFlato, Main.MarjorieShepherd, Main.NathanGillett, Main.KevinAnderson,  Main.ShaylaRedlin, Main.EllenCampbell, Main.AnneWalker
+   * Persons/group who can change the list: 
+      * Set ALLOWTOPICCHANGE = SciSummDbGroup, Main.JamesPardey, Main.ShaylaRedlin
+
+__%MAKETEXT{"Related topics:"}%__ %WIKIUSERSTOPIC%, TWikiGroups, %TWIKIWEB%.TWikiAccessControl

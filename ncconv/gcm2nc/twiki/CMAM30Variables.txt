@@ -1,0 +1,15 @@
+%META:TOPICINFO{author="YanjunJiao" date="1371065795" format="1.1" version="1.5"}%
+%META:TOPICPARENT{name="Cmam30Experiments"}%
+---++ CMAM30 !NetCDF Variables
+
+| [[CMAM30Experiments][CMAM30 Experiments]]  | [[CMAM30Variables][CMAM30 Variables]] | [[CMAM30ExtVariables][CMAM30Ext Variables]] |
+
+
+   * [[CMAM30_fx][fx: Time-Invariant Fields]] 
+   * [[CMAM30_day][day: Atmospheric Fields Sampled Every Day]]
+   * [[CMAM30_6hr][6hr: Atmospheric 2-D Fields Sampled Every 6 Hours]]
+   * [[CMAM30_6hrLev][6hrLev: Atmospheric Fields Sampled Every 6 Hours, model levels ]]
+   * [[CMAM30_6hrPlev][6hrPlev: Atmospheric Fields Sampled Every 6 Hours, pressure levels ]]
+   * [[CMAM30_6hrChem][6hrChem: Chemical Fields Sampled Every 6 Hours, pressure levels or 2D]]
+
+-- Main.YanjunJiao - 2013-04-11

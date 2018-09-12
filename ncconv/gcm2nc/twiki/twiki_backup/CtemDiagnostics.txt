@@ -1,0 +1,9 @@
+%META:TOPICINFO{author="VivekArora" date="1193789127" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="CarbonClimate"}%
+---++ List of variables CTEM saved in the _cm and _cp files. 
+
+*Go back to* *[[CarbonClimate][Coupled Carbon Climate Simulations]]* *Page* 
+
+*CFNB is the net land-atmosphere CO2 flux.* 
+
+<img src="http://www.cccma.ec.gc.ca/ctem/diagnostics/ctem_variables_dictionary.jpg"></img>

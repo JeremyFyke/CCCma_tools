@@ -1,0 +1,157 @@
+%META:TOPICINFO{author="BillBird" date="1230570242" format="1.1" version="1.3"}%
+%META:TOPICPARENT{name="CCIDV"}%
+---+ CCIDV Pipeline Filter Documentation
+
+%TOC%
+
+---++ 1. Background
+
+To provide a flexible method of manipulating data before plotting, CCIDV provides a "pipeline" interface, in which filters can be arranged to incrementally manipulate data. Beginning with the initial input data (generally data loaded from a CCCma binary file and formatted according to the dimensions selected in the viewer window), the pipeline interface passes the data to the first filter in the pipe, then passes the output of that filter to the next in line, and so on until the eventual output data is returned to the viewer window for plotting.
+
+Each pipeline filter is an independent entity, and should depend only upon the input data (whatever it recieves from the pipeline) and its own internal state (user configuration, etc.). Filters have no control (or knowledge) of where they are in a pipeline, or what filters precede or succeed them.
+
+---++++ 1.1 Key Points
+   * Filters are implemented as IDL objects, with a fairly simple interface.
+   * A filter can maintain user-configurable properties internally, but should never depend on anything but the data it receives for information about the data it is processing. For example, a filter that receives a 2d field once should not assume it will receive a 2d field the next time. Instead, the filter should examine whatever data it receives, and simply disregard anything unsuitable.
+   * If a filter is unable to perform its job (e.g. because the data it received is in the wrong format), it should quietly return its input data (and perhaps print out an unintrusive error). Filters should not halt the program because of bad input, since such occurrences are very common in the pipeline interface (for example, as a user rearranges things or changes the selected dimensions).
+
+---++ 2. Implementation Details (incomplete)
+<noautolink>
+---++++ 2.1 VarProxy Objects
+Within the pipeline, data is transferred in a standard format called a VarProxy ([[%ATTACHURL%/varproxy__define.pro][VarProxy source code]]). VarProxy is an IDL object that packages fields of data with ancillary information (e.g. Dimensions, the field name and the units associated with the data). The dimensions associated with a field are also VarProxy objects. For example, a 2d global gaussian grid with a resolution of 96x48 will have two dimension VarProxy objects associated with it - A 1d field containing 96 longitude values, and a 1d field containing 48 latitude values.
+
+VarProxy objects are intended to be immutable (that is, they cannot be modified once created). Instead of modifying a VarProxy object, a new one must be created if any changes are needed. This is relatively painless in most cases, since there is an easy Duplication procedure built in (assume that "var" is a VarProxy object):
+
+<verbatim>
+; Create a duplicate of 'var' with the contents of "newData" used instead of the existing data.
+newVar = var->Duplicate(DATA=newData)
+
+; Create a duplicate of 'var' with the "NEW VAR" substituted for the variable name and "NEW UNITS" substituted for the units
+newVar = var->Duplicate(VARNAME="NEW VAR", UNITS="NEW UNITS")
+
+; Create a duplicate of 'var' with "NEW VAR" substituted for the name and the contents of newData substituted for the data
+newVar = var->Duplicate(VARNAME="NEW VAR",DATA=newData)
+</verbatim>
+
+</noautolink>
+---++++ 2.2 PIPEOBJ_BASE
+All pipeline filters are expected to conform to the interface of the PIPEOBJ_BASE object ([[%ATTACHURL%/pipeobj_base__define.pro][PIPEOBJ_BASE Source Code]]). PIPEOBJ_BASE is an IDL class that defines the pipeline filter interface. All filters should inherit from pipeobj_base (see below for an example) and override any methods that are necessary.
+
+---++++ 2.3 Dimensions of data
+As CCIDV is currently configured, up to 3 axes can be selected (in the viewer) to form the data sent through the pipeline. For example, if one axes is selected, the data sent through the pipeline is a one-dimensional vector, consisting of values along the selected axes. If two axes are selected, the data sent through the pipeline is a 2-dimensional field, with axes corresponding to the two selected axes. If three dimensions are selected, the result is a 3d array, which cannot be rendered directly, and must instead be converted into a 2d or 1d representation with filters (an example of this is the TIMEAVG filter, which takes a 3d field of longitude-by-latitude-by-time and generates a 2d field containing the average along the time axis.
+
+The number of dimensions in the data received by the first pipeline filter (i.e. directly after the data is loaded) will correspond directly to the number of axes selected in the viewer. Furthermore, the order of those dimensions will correspond directly with a subsequence of the following:
+
+Longitude,Latitude,Level,Time
+
+For example, if latitude, longitude and time axes are all selected, the data received will be a 3-dimensional field with dimensions in the following order:
+
+Longitude,Latitude,Time
+
+In IDL syntax, one could access the value of a cell at latitude index 10, longitude index 15 and time index 20 with the following statement:
+
+x = data[15,10,20]
+
+This behavior is guaranteed for the data that is sent into the pipeline. However, filters in the pipeline are free to modify the order of dimensions as they see fit (at the moment, no filters do so; although several filters add or remove dimensions, none modify the order in which the above dimensions appear).
+
+---++ 3. A Simple Filter Object
+Here is the complete IDL code for a filter that takes its input data, multiplies it by a constant A, and adds a constant B to the result (similar in function to the XLIN filter):
+
+<verbatim>
+; sample_filter__define
+;
+; A sample CCIDV filter
+;
+; A. U. Thor - 12/17/08
+
+function sample_filter::GetPipeObjName
+	; This returns the name that will be displayed in the pipeline listing.
+	return,'CCIDV Sample Filter'
+end
+
+; This is the "ProcessVar" method, which is responsible for
+; actually manipulating the data. When the pipeline has some data
+; ready for this filter, this method will be called, and the data
+; (as a VarProxy) will be supplied as the parameter (called "var" in this example)
+function sample_filter::ProcessVar, var
+
+	; Define constants A & B
+	A = 1.0
+	B = 0.0
+
+	; Create a local copy of the variable's data
+	data = var->Data()
+	
+	; Get a list of the defined indices in the data
+	; This is useful to avoid operating on the undefined cells.
+	defined_indices = var->Defined_Indices()
+
+	; Working only with the subset of defined data within the input,
+	; Multiply each element of the data by A and add B, then store the resulting
+	; field back in the data array.
+	; (See asterisk below for details on the particular syntax used here)
+	data[defined_indices] = data[defined_indices] * A + B
+
+	; Now create a duplicate of the input var, with the modified data substituted in
+	; for the original data
+	out_var = var->Duplicate(DATA=data)
+
+	; Return the new variable
+	return,out_var
+end
+
+; This is the object definition for the filter
+; This is where we establish that the object will inherit
+; the interface from PIPEOBJ_BASE, meaning that any component
+; of the interface that isn't explicitly implemented here will default to 
+; PIPEOBJ_BASE. For example, the "Display" method of the PIPEOBJ_BASE
+; interface isn't implemented in sample_filter, so the version located in the
+; PIPEOBJ_BASE class will be used instead.
+pro sample_filter__define
+	struct = {sample_filter		$
+		  ,INHERITS PIPEOBJ_BASE	$
+		  }
+end
+</verbatim>
+
+This filter has an object name of "sample_filter", and should be saved into a file called "sample_filter__define.pro", following IDL convention.
+
+* Since filters generally need to operate on large datasets efficiently, IDL array operations should be used (as above) whenever possible. Those not familiar with IDL can learn about array operations in Chapter 6 of [[%ATTACHURL%/Building_IDL_Applications.pdf][Building IDL Applications]]
+
+---++ 4. Using custom filters
+To use a custom filter in CCIDV, the filter must first be saved into a location specified by the IDL_PATH environment variable.
+
+---++++ 4.1 Setting the IDL_PATH environment variable
+If you do not have an IDL_PATH set, the easiest option is to create an "idl" directory somewhere, and add a line similar to the following in your startup script (.cshrc_usr_linux, for example):
+<verbatim>
+setenv IDL_PATH +${HOME}/idl
+</verbatim>
+This would set the ~/idl directory to be the IDL_PATH. The + sign before the path indicates that IDL should recursively include all subdirectories in the IDL_PATH.
+
+---++++ 4.2 Adding a custom filter to the pipeline
+Once the filter has been saved into the IDL_PATH (for example "~/idl/sample_filter__define.pro"), it can be added to the CCIDV pipeline by entering the object name ("sample_filter", in this case) into the text field in the lower-right of the pipeline viewer and hitting the "ADD" button. IDL will then attempt to parse and compile the source file. If the filter source code is compiled successfully, it will be added to the current pipeline. If there are any errors in the compilation process, the filter will not appear in the pipeline and IDL will print the errors to the console.
+
+---++5. Remarks on existing filters
+---++++ 5.1 ZONAVG
+The Zonal Average filter is an example of a filter that changes the number of dimensions in the field (in this case, from 2d to 1d). Changing the number of dimensions requires more work than most filter operations, since the dimensions (which are VarProxy objects) must themselves be duplicated, and then arranged into a meaningful order. Even so, Zonal Average is fairly straightforward, since only one dimension remains in the output data (that dimension being latitude).
+
+[[%ATTACHURL%/zonavg__define.pro][Commented source code for the Zonal Average Filter]]
+
+---++++ 5.2 XLIN
+The XLIN filter is an example of a filter with a graphical configuration applet. Configuration applets must be designed to be independent from the data they configure. In the case of the XLIN filter, although the selection of the "A" and "B" is done in the configuration applet, the filter must be able to retrieve those values whether or not the applet is currently being displayed.
+
+[[%ATTACHURL%/cccxlin__define.pro][Commented source code for the XLIN Filter]]
+
+---++++ 5.3 TIMEAVG
+The TIMEAVG filter is an example of a filter that process 3-dimensional data. One of the unique concerns faced by the time average filter is the change in defined cells over time. In this case, the filter will set any cell that is undefined in any time step to be undefined in the output 2d grid.
+
+[[%ATTACHURL%/timeavg__define.pro][Commented source code for the TIMEAVG filter]]
+
+-- BillBird - 17 Dec 2008
+
+%META:FILEATTACHMENT{name="cccxlin__define.pro" attr="h" autoattached="1" comment="" date="1229538074" path="cccxlin__define.pro" size="2505" user="Main.BillBird" version="1"}%
+%META:FILEATTACHMENT{name="varproxy__define.pro" attr="h" autoattached="1" comment="" date="1229536931" path="varproxy__define.pro" size="3894" user="Main.BillBird" version="1"}%
+%META:FILEATTACHMENT{name="zonavg__define.pro" attr="h" autoattached="1" comment="" date="1229538061" path="zonavg__define.pro" size="3269" user="Main.BillBird" version="1"}%
+%META:FILEATTACHMENT{name="Building_IDL_Applications.pdf" attr="h" autoattached="1" comment="" date="1229536873" path="Building_IDL_Applications.pdf" size="5997048" user="Main.BillBird" version="1"}%
+%META:FILEATTACHMENT{name="timeavg__define.pro" attr="h" autoattached="1" comment="" date="1229617835" path="timeavg__define.pro" size="3218" user="Main.BillBird" version="1"}%
+%META:FILEATTACHMENT{name="pipeobj_base__define.pro" attr="h" autoattached="1" comment="" date="1229536962" path="pipeobj_base__define.pro" size="1332" user="Main.BillBird" version="1"}%

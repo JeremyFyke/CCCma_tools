@@ -1,0 +1,80 @@
+%META:TOPICINFO{author="JasonCole" date="1321156016" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="AGCMJasonCole"}%
+*Description of COSP*
+
+The CFMIP Observational Simulator Package (COSP) is a software package that houses several different simulators that can be applied to model fields to simulated observed quantities.  The official website is located [[http://cfmip.metoffice.com/COSP.html][here]].  At this point it mainly is for cloud related observations but is flexible enough to house other types of simulators.  It is an evolving piece of software as new simulators are added and exisiting ones are updated.  The description below describes the version used for the CMIP5 simulations and installed with !GCM15I as well as official and unofficial changes made to the code to either make COSP more compatiable with our model or to add new functionality.
+
+*Usage in !GCM15I*
+
+   * CPP directives
+      * To turn on COSP you need to define the follow CPP directive in your job
+<verbatim>
+#      define use_cosp
+</verbatim>
+
+   * Parameters/namelist
+      * Different components and output of COSP can be turned on (.true.) or off (.false.) by defining parameters
+      * Typically one would like to use the ISCCP simulator and/or the CALIPSO simulator
+      * Less frequently one would save the lidar or radar histograms due to the size of the output and somewhat complicated diagnostics.
+      * The Cloudsat radar is currently very computationally expensive so needs to be used sparingly.
+      * COSP is called every ISCOSP timesteps.  The default value is the radiation timestep although COSP can be called any multiple of the radiation timestep.
+      * the parameter use_vgrid interpolates the Cloudsat and CALIPSO results onto a standard height grid that matches the one in the observational dataset.
+
+<verbatim>
+#/ Commonly used COSP options
+
+#/ ISCCP simulator
+#/ By default these ISCCP simulator options are true when 
+#/ COSP turned on
+  Lisccp_sim=.true.
+  Lalbisccp=.true. #/ Cloud albedo
+  Ltclisccp=.true. #/ Total cloud fraction
+  Lctpisccp=.true. #/ Cloud top pressure
+  Ltauisccp=.true. #/ Cloud optical thickness (linear average)
+  Lclisccp2=.true. #/ Cloud top pressure/optical thickness frequency
+
+# CALIPSO
+#/ By default CALIPSO is turned off
+  Llidar_sim=.true.
+  Lclcalipso=.true.  #/ Cloud amount profile from lidar
+  Lclhcalipso=.true. #/ High cloud fraction lidar
+  Lclmcalipso=.true. #/ Middle cloud fraction lidar
+  Lcllcalipso=.true. #/ Low cloud fraction lidar
+  Lcltcalipso=.true. #/ Total cllud fraction lidar
+  Lparasol_refl=.true. #/ Parasol reflectances at 5 angles
+#/  Lcfad_lidarsr532=.true. #/ Backscatter-height histogram
+
+
+# CloudSat
+#/ By default CloudSat is turned off
+#/ !!!WARNING!!! Turning this on is VERY expensive
+#/  Lradar_sim=.false. 
+#/  Lclcalipso2=.false. #/ Cloud fraction detected by lidar but not radar
+#/  Lcltlidarradar=.false. #/ Total cloud detected by lidar and radar
+#/  Lcfad_dbze94=.false. #/ Radar reflectivity-height histogram
+
+#/  use_vgrid=.true. #/ True interpolates vertical profiles to heights
+
+#/ COSP calling frequency
+  ISCOSP=4
+</verbatim>
+
+*Changes to COSP for CCCma*
+
+One major change made to COSP was to change the supplied subgrid-scale cloud generator to the one currently used in GCM15I.  Since our cloud generator accounts for horizontal inhomogeneity in clouds and the simulators did not it was necessary to make some minor adjusts to some of the simulators to account for the horizontal variability.
+
+*Extensions to installed version of COSP*
+
+To support our research, extensions were made to COSP to compute new quantities.  To support cloud and aerosol parameterization development the following fields were diagnosed using quantities from the GCM and simulated by the ISCCP simulator along with thresholds that are approximated from the CERES retrieval algorigthm.
+   * Cloud optical thickness - Saved for low, middle, high and all clouds using linear or logrithmic averaging.
+   * Cloud water path - Saved for low, middle, high and all clouds and separately for liquid and ice clouds using a threshold of 255 K.
+   * Cloud fraction - Saved for low, middle, high and all clouds and separately for liquid and ice clouds using a threshold of 255 K.  We also save a "liquid microphysics" cloud fraction which is used for the diagnosing of the liquid cloud effective radius and cloud droplet number concentration.
+   *  Cloud occurrence -  Saved for low, middle, high and all clouds and separately for liquid and ice clouds using a threshold of 255 K.  We also save a "liquid microphysics" cloud fraction which is used for the diagnosing of the liquid cloud effective radius and cloud droplet number concentration.
+   * Liquid cloud effective radius -  Saved for low, middle, high and all liquid clouds.
+   * Liquid cloud droplet number concentration -  Saved for low, middle, high and all liquid clouds.
+
+*Test of twiki page to show the COSP results*
+
+[[TestCOSPDiagnosticsPage][Test COSP diagnostics page]]
+
+-- Main.JasonCole - 2011-03-10

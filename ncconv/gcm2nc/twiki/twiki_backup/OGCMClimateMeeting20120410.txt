@@ -1,0 +1,34 @@
+%META:TOPICINFO{author="OlegSaenko" date="1334182279" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+OGCM / Climate Meeting 10 Apr 2012 @13:15
+
+On the agenda:
+
+(1) More detailed analysis of the A-O fluxes on the atmosphere and ocean grids, and their consistency with the drift in the global ocean temperature; 
+
+(2) Initial NEMO runs and diagnostics;
+
+(3) OASIS and our strategy for coupling.
+
+<strong><em>____________________________________________</em></strong>
+
+ACTION ITEMS:
+
+- Continue working on relaxing the constrain imposed by the AGCM grid on the continental configuration in our current OGCM (WL, OS, WM).
+
+- Continue working on the standalone NEMO runs, focusing on the ocean physics and climate-related diagnostics (DY, OS, WL, WM);
+
+<strong><em>____________________________________________</em></strong>
+
+Summary:
+
+- The analysis of surface heat fluxes (see attached) seems to suggest that the interpolation from the atmosphere to ocean grid can be ruled out as a potential cause for the global ocean temperature drift. In addition, in the CanESM2 run where heat flux into the ocean was set to zero there does not seem to be any drift in the global ocean temperature (after about 100 years) capable of explaining the drift in the fully-coupled CanESM2.
+
+- As expected, the default NEMO version simulates a reasonably looking SST and ocean circulation, including in the deep ocean. It has been found that we may not need to re-grid NEMO velocities to compute meridional overturning and heat transport. These, as well as some other useful diagnostics, appear to be pre-computed online; i.e., inside of NEMO. Further analysis is underway. 
+
+ 
+
+-- Main.OlegSaenko - 2012-04-11
+   * [[%ATTACHURL%/WL_obeg.pdf][WL_obeg.pdf]]: Warren's analysis of surface heat fluxes in CanESM2
+
+%META:FILEATTACHMENT{name="WL_obeg.pdf" attachment="WL_obeg.pdf" attr="" comment="Warren's analysis of surface heat fluxes in CanESM2" date="1334182134" path="WL_obeg.pdf" size="40003" stream="WL_obeg.pdf" tmpFilename="/tmp/Od7PGjiCad" user="OlegSaenko" version="1"}%

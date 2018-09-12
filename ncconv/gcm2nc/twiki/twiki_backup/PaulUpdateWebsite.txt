@@ -1,0 +1,18 @@
+%META:TOPICINFO{author="PaulSkilton" date="1302216294" format="1.1" reprev="1.6" version="1.6"}%
+%META:TOPICPARENT{name="PaulSkiltonCoopSeptDec2010"}%
+---++Updating Data Section for CCCMA Website
+
+Dec. ??, 2010 --> Data section goes public. Potentially some issues with changes made to data (now old data) after copying information over to new "working" data2 folder that then have to be ported back onto the new data. This was looked into, and any differences found were changed accordingly, although they appeared to be almost non-existant.
+
+October 27, 2010 --> Appear to have fixed issues when switching from English to French. Not all pages were as quick a fix as originally thought since some were programmed in a different manner, but solutions were fairly simple. Now it should just be a matter of checking pages to see which French pages are missing information in the main text body that appear in the English version (and vice versa?).
+
+October 19, 2010 --> When going from English to French (and vice versa) while in a script, an error occurs. Should have it so that the script is restarted, but in the required language.
+
+Finished roughly October 7, 2010 (both English and French).
+
+Some minor bugs with cgi image scripts. Turns out it was just issues with access privileges (wwdmon vs wwman), and the problem is fixed.
+
+Site should be ready to go public any time, barring any other bugs that may be found in the mean time.
+
+Updated data section can be found here: <strike> http://www.cccma.ec.gc.ca/data2/data.shtml </strike> <-- OLD (used as the "working" directory) <br>
+NEW: http://www.cccma.ec.gc.ca/data/data.shtml  <-- replaced original "Data" (old/original Data section has been archived)

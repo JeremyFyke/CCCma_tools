@@ -1,0 +1,15 @@
+%META:TOPICINFO{author="LarrySolheim" date="1464389489" format="1.1" reprev="1.8" version="1.8"}%
+%META:TOPICPARENT{name="LarrySolheim"}%
+---++ Scratch Pad
+
+tcpl_lim25
+   * Reorder serial mode coupling to be cpl-&#62;atm, atm-&#62;cpl, cpl-&#62;oce, ocn-&#62;cpl
+   * Read in initial ocean fields that are used to create the fields that are sent to the atm on the first coupling from a NEMO restart file (either ocen or ice). The restarts are built in nemo_prelude prior to model execution.
+
+-- %BUBBLESIG{LarrySolheim - 2016-05-27}%
+
+%COMMENT{}%
+
+-- Main.LarrySolheim - 07 Dec 2007
+
+%META:FILEATTACHMENT{name="fgco2_list_for_twiki" attachment="fgco2_list_for_twiki" attr="" comment="list of fgco2 that was multiplied by -1" date="1319588068" path="fgco2_list_for_twiki" size="9968" stream="fgco2_list_for_twiki" tmpFilename="/tmp/f_7SNVpcvO" user="LarrySolheim" version="1"}%

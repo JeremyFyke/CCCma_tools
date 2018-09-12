@@ -1,0 +1,37 @@
+%META:TOPICINFO{author="WarrenLee" date="1211407589" format="1.1" version="1.7"}%
+%META:TOPICPARENT{name="CarbonClimate"}%
+---+++ *Interim !CanESM code access (expires May/08)*
+
+An all-inclusive set of routines are being (slowly) worked on to organize all<br/>
+coupled model files, but in the meantime, here is a local pointer to some of<br/>
+the current (Nov 2007-> Feb 2008) carbon model codes:   <br/><br/>
+
+
+[[http://wiki.cccma.ec.gc.ca/~acrngcm/SOURCE/CGCM3.5C][ Coupler/OGCM/CMOC source]] 
+
+[[http://wiki.cccma.ec.gc.ca/~acrngcm/SOURCE/DIAG][ CanCM and CanESM group diag templates]] 
+
+[[http://wiki.cccma.ec.gc.ca/~acrngcm/SOURCE/BASE_STRINGS][ Base strings]] 
+
+
+<br/>
+
+---+++ *Working Notes (for code re-organization)*
+
+OGCM and CGCM code have been managed on different machines, using different source management techniques.<br/>
+The  [[CGCMCodeReorganisationNotes][link here ]] points to some notes on CGCM/OGCM source management for discussion Jan 31/08.
+
+
+---+++ *Officially supported CGCM/carbon source directories*
+
+The following [[CGCMOfficialCode][link points to information for the officially supported CGCM+Carbon]] source code.
+The future plan is that as each version is archived, a sample of a CGCM T47, CGCM T63 and a Carbon T47 run
+will be tested (base files, diagnostics) for each case and samples of output saved for comparison purposes.
+
+---+++ *How the code directories will be structured*
+
+To have an idea how the code and model information will be structured, please see
+this [[http://wiki.cccma.ec.gc.ca/~acrngcm/NOTES/source_dorval_local.txt][link]].
+
+
+-- Main.WarrenLee - 30 Jan 2008

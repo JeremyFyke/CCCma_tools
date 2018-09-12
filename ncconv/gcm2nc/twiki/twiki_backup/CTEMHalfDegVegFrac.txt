@@ -1,0 +1,25 @@
+%META:TOPICINFO{author="VivekArora" date="1288982648" format="1.1" reprev="1.2" version="1.2"}%
+---+++ CTEM half degree vegetated fraction
+
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/CTEMHalfDegVegFrac/CTEM_half_deg_vegetated_fraction.png">
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/CTEMHalfDegVegFrac/CTEM_fveg.txt][Download ASCII file of CTEM vegetated fraction]]. This is a simple ASCII file 360 (rows) x 720 (cols) with South Pole row at the top and North Pole row at the bottom like our usual data. The data are lat-long 0.5 degree resolution (as, of course, the number of rows and columns tell). Vegetated fraction = FCAN(1)+FCAN(2)+FCAN(3)+FCAN(4) which can be individually downloaded below.
+
+[[%ATTACHURL%/CTEM_fcan1.txt][FCAN 1, Needleleaf trees]].<br>
+[[%ATTACHURL%/CTEM_fcan2.txt][FCAN 2, Broadleaf trees]].<br>
+[[%ATTACHURL%/CTEM_fcan3.txt][FCAN 3, Crops]].<br>
+[[%ATTACHURL%/CTEM_fcan4.txt][FCAN 4, Grasses]].<br>
+
+
+
+
+These ASCII files, if you were to save it your hard disk, can be loaded in CView (make sure you select ESRI/ARCINFO ASCII option from the pull down menu for the file type).
+
+
+
+%META:FILEATTACHMENT{name="CTEM_half_deg_vegetated_fraction.png" attachment="CTEM_half_deg_vegetated_fraction.png" attr="" comment="" date="1288902621" path="CTEM_half_deg_vegetated_fraction.png" size="210136" stream="CTEM_half_deg_vegetated_fraction.png" tmpFilename="/tmp/YpAUJQoj1S" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="CTEM_fveg.txt" attachment="CTEM_fveg.txt" attr="" comment="" date="1288902634" path="CTEM_fveg.txt" size="4147622" stream="CTEM_fveg.txt" tmpFilename="/tmp/tAZMMTn0gq" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="CTEM_fcan1.txt" attachment="CTEM_fcan1.txt" attr="" comment="" date="1288982315" path="CTEM_fcan1.txt" size="4147622" stream="CTEM_fcan1.txt" tmpFilename="/tmp/HV_Z6qjH20" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="CTEM_fcan2.txt" attachment="CTEM_fcan2.txt" attr="" comment="" date="1288982341" path="CTEM_fcan2.txt" size="4147622" stream="CTEM_fcan2.txt" tmpFilename="/tmp/DHOjcC3sdp" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="CTEM_fcan3.txt" attachment="CTEM_fcan3.txt" attr="" comment="" date="1288982355" path="CTEM_fcan3.txt" size="4147622" stream="CTEM_fcan3.txt" tmpFilename="/tmp/sJr3E0OwpN" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="CTEM_fcan4.txt" attachment="CTEM_fcan4.txt" attr="" comment="" date="1288982385" path="CTEM_fcan4.txt" size="4147622" stream="CTEM_fcan4.txt" tmpFilename="/tmp/WEos_urH8d" user="VivekArora" version="1"}%

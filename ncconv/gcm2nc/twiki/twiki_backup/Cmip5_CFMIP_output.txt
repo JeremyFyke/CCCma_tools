@@ -1,0 +1,41 @@
+%META:TOPICINFO{author="SlavaKharin" date="1391638550" format="1.1" version="1.29"}%
+%META:TOPICPARENT{name="DataRequestCMIP5"}%
+|[[cmip5_general][general]]|[[cmip5_dims][dims]]|[[cmip5_fx][fx]]|[[cmip5_Oclim][Oclim]]|[[cmip5_Oyr][Oyr]]|[[cmip5_Amon][Amon]]|[[cmip5_Omon][Omon]]|[[cmip5_Lmon][Lmon]]|[[cmip5_LImon][LImon]]|[[cmip5_OImon][OImon]]|[[cmip5_aero][aero]]|[[cmip5_day][day]]|[[cmip5_6hrLev][6hrLev]]|[[cmip5_6hrPlev][6hrPLev]]|[[cmip5_3hr][3hr]]|[[cmip5_cfMon][cfMon]]|[[cmip5_cfOff][cfOff]]|[[cmip5_cfDay][cfDay]]|[[cmip5_cf3hr][cf3hr]]|[[cmip5_cfSites][cfSites]]|[[cmip5_other_output][other_output]]|[[cmip5_CFMIP_output][CFMIP_output]]|
+
+---+++ Requested periods for saving special CFMIP model output
+
+%EDITTABLE{}% 
+%TABLE{sort="off" caption="Requested periods for saving special CFMIP model output"}%
+|Requested periods for saving special CFMIP model output|||appearing in cfMon table|appearing in cfOff||appearing in cfDay||||appearing in cf3hr||||appearing in cfSites|
+|Experiment Name|Experiment Description|Experiment number|CFMIP monthly 3D (A1c_cfmip)||CFMIP monthly 4xCO2 2D||CFMIP monthly 4xCO2 3D||CFMIP monthly inline (A1d,f,g)||CFMIP monthly offline (A1e)||CFMIP daily 2D (A2a,c,f)||CFMIP daily 3D (A2b,d,g)||CFMIP 3-hourly orbital offline (A2e)||CFMIP 3-hourly inline (A4)||CFMIP time-step station data (A3)||||||CCCma run original|CCCma run CFMIP|CCCma_comment|
+||||Year start|Year stop|Year start|Year stop|Year start|Year stop|Year start|Year stop|Year start|Year stop|Year start|Year stop|Year start|Year stop|Year start|Year stop|Year start|Year stop|Year start|Year stop||||||||
+|pre-industrial control|coupled atmosphere/ocean control run|3.1|||1*|20*|||1*|20*|||1*|20*|||||||||||||IGA|IGZ||
+|pre-industrial control|coupled atmosphere/ocean control run|3.1|||||||121*|140*|||121*|140*|121*|140*|||||||||||IGA|IGZ||
+|historical|simulation of recent past (1850-2005)|3.2|||||||1979|2005|||1979|2005|||||||||||||IGM|IGY||
+|AMIP|AMIP (1979-at least 2008)|3.3|1979|2008|1979|2008|1979|2008|1979|2008|2008|2008|1979|2008|1979|2008|2008|2008|2008|2008|1979|2008|||||IFA|IFA|!CanAM4 (!Ens. !Member 1) [[CarbonRunIFA][RTD]]|
+|AMIP|AMIP (1979-at least 2008)|3.3|1979|2008|1979|2008|1979|2008|1979|2008|2008|2008|1979|2008|1979|2008|2008|2008|2008|2008|1979|2008|||||IFB|IFB|Tweaked !CanAM4 [[CarbonRunIFB][RTD]]|
+|AMIP|AMIP (1979-at least 2008)|3.3|1979|2008|1979|2008|1979|2008|1979|2008|2008|2008|1979|2008|1979|2008|2008|2008|2008|2008|1979|2008|||||IFC|IFC|!CanAM4 (!Ens. !Member 2) [[CarbonRunIFC][RTD]]|
+|AMIP|AMIP (1979-at least 2008)|3.3|1979|2008|1979|2008|1979|2008|1979|2008|2008|2008|1979|2008|1979|2008|2008|2008|2008|2008|1979|2008|||||IFD|IFD|!CanAM4 (!Ens. !Member 3) [[CarbonRunIFD][RTD]]|
+|AMIP|AMIP (1979-at least 2008)|3.3|1979|2008|1979|2008|1979|2008|1979|2008|2008|2008|1979|2008|1979|2008|2008|2008|2008|2008|1979|2008|||||IFI|IFI|!CanAM4 (!Ens. !Member 4) [[CarbonRunIFI][RTD]]|
+|ESM fixed climate 1|radiation code "sees" control CO2, but carbon cycle sees 1%/yr rise|5.4-1|||||||121|140|||121|140|||||||||||||IEN|IEN|Diagnostics inline|
+|||||||||||||||||||||||||||||||
+|ESM feedback 1|carbon cycle "sees" control CO2, but radiatation sees 1%/yr rise|5.5-1|||||||121|140|||121|140|||||||||||||IDN|IDN|CFMIP diagnostics inline|
+|||||||||||||||||||||||||||||||
+|1 percent per year CO2|impose a 1%/yr increase in CO2 to quadrupling|6.1|||||||121|140|||121|140|121|140|||||||||||IDK|IDK|CFMIP diagnostics inline|
+|control SST climatology|control run climatological SSTs & sea ice imposed.|6.2a|||1|30|||1|30|||1|30|||||||||||||IJP|IJP||
+|CO2 forcing|as in expt. 6.2a, but with 4XCO2 imposed|6.2b|||||||1|30|||1|30|||||||||||||ICR|ICR||
+|abrupt 4XCO2|impose an instantaneous quadrupling of CO2, then hold fixed|6.3|||||||1|20|||1|20|||||||||||||IDJ|IDJ|Rerun CFMIP diagnostics|
+|abrupt 4XCO2|impose an instantaneous quadrupling of CO2, then hold fixed|6.3|||||||121|140|||121|140|121|140|||||||||||IDJ|IDJ|CFMIP diagnostics inline|
+|abrupt 4XCO2|generate an ensemble of runs like expt. 6.3, initialized in different months, and terminated after 5 years|6.3-E|||||||1|5|||1|5|||||||||||||IIB-IIL|IIB-IIL|CFMIP diagnostics inline|
+|all aerosol forcing|as in expt. 6.2a, but with aerosols from year 2000 of expt. 3.2|6.4a|||||||1|30|||1|30|||||||||||||ICS|ICS||
+|sulfate aerosol forcing|as in expt. 6.2a, but with sulfate aerosols from year 2000 of expt. 3.2|6.4b|||||||1|30|||1|30|||||||||||||ICY|ICY||
+|4xCO2 AMIP|AMIP (1979-2008) conditions (expt. 3.3) but with 4xCO2|6.5|1979|2008|||||1979|2008|2008|2008|1979|2008|1979|2008|2008|2008|||1979|2008|||||IFF|IFF|!CanAM4 [[CarbonRunIFF][RTD]]|
+|AMIP plus patterned anomaly|consistent with CFMIP, patterned SST anomalies added to AMIP conditions (expt. 3.3)|6.6|1979|2008|||||1979|2008|2008|2008|1979|2008|1979|2008|2008|2008|||1979|2008|||||IFE|IFE|!CanAM4 [[CarbonRunIFE][RTD]]|
+|aqua planet control|consistent with CFMIP, zonally uniform SSTs for ocean-covered earth|6.7a|1|5|1|5|1|5|1|5|||1|5|1|5|||||1|5|||||||Not being done|
+|4xCO2 aqua planet|as in expt. 6.7a, but with 4XCO2|6.7b|1|5|||||1|5|||1|5|1|5|||||1|5|||||||Not being done|
+|aqua planet plus 4K anomaly|as in expt. 6.7a, but with a uniform 4K increase in SST|6.7c|1|5|||||1|5|||1|5|1|5|||||1|5|||||||Not being done|
+|AMIP plus 4K anomaly|as in expt. 3.3, but with a uniform 4K increase in SST|6.8|1979|2008|||||1979|2008|2008|2008|1979|2008|1979|2008|2008|2008|||1979|2008|||||IFG|IFG|!CanAM4 [[CarbonRunIFG][RTD]]|
+|||||||||||||||||||||||||||||||
+|* The years specified for the pre-industrial experiment are relative to the point in the control where expts. 6.1 and 6.3 were initiated. 6.1 and 6.3 should be initiated from the same point in the control run, so that the control run sampled output can be compared directly to each of these runs, and any drift in the control can be accounted for.||||||||||||||||||||||||||||||
+
+%META:TOPICMOVED{by="SlavaKharin" date="1276287421" from="Main.Cmip5_CFMIP_expts" to="Main.Cmip5_CFMIP_output"}%

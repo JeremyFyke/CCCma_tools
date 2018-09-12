@@ -1,0 +1,182 @@
+%META:TOPICINFO{author="DuoYang" date="1486508359" format="1.1" version="1.104"}%
+%META:TOPICPARENT{name="StartPage"}%
+---+ *NEMO ACTIVITIES*
+
+It was agreed that we need to make a high-priority group-wide push to couple NEMO to our current Atmospheric model. This effort will have a number of parallel activities, which will be overseen by at least 5 different meetings:
+
+   1 a new weekly NEMO coordinating meeting (Monday's at 1:30-3:30pm) (John)
+   1 the weekly meeting of the AGCM group (Knut) (Wednesday morning 10:00-1:00pm)
+   1 biweekly meeting of the ocean group (Oleg, Bill) (alternating Thursday afternoons at 1:30)
+   1 biweekly meeting of the ocean carbon group (Jim, Nadja, Warren) (alternating Thursday afternoons at 1:30)
+   1 seasonal/decadal prediction (Bill) (Friday)
+
+Below are the identified parallel activities and *[[plan][here the latest development plan by John (05/JAN/2015)]]*.
+
+---++ NEMO RESOLUTION FOR CMIP6
+
+We need to concentrate on one resolution for the physical coupled model and ESM as our first goal. There will be at least four factors going into the decision:
+
+   1 physical arguments (meeting 2)
+   1 Duo's experience with efficiency of ORCA2, ORCA1, ORCA025 (meeting 1)
+   1 Warren's experience efficiency of running with with PISCES (meeting 1)
+   1 Larry's experience with benchmark tests on next-generation supercomputers (meeting 1)
+
+This may take some time, but once it is decided, we can focus on setting up NEMO with the desired resolution and have Bill and Oleg look critically at ocean-only runs with this resolution (meeting 2)
+
+<br /> We currently have several configurations: ORCA2_LIM2, ORCA1_LIM2, ORCA025_LIM2 and ORCA1_CICE5. Click the links in the table below for configurations, footprints, runs, etc for each resolutions.
+
+| | [[orca2conf][ORCA2 (LIM2)]] | [[orca1][ORCA1 (LIM2 or CICE5)]] | [[orca025][ORCA025 (LIM2)]] | ORCA05 |
+| time step | 1h36min | 1 h | 24 min | |
+| horizontal grid | 182X149 | 362X292 | 1442X1021 | 722X511 |
+| vertical grid | 31 | 46 | 46 | |
+| footprints (currently used with land subdomains)  | | ~24 model year per day with 64 tasks (1QCM); <br /> ~20.5 model years per day with 48 tasks (1QCM) | ~2.4 model years per day with 224 tasks on 4QCM | |
+| footprints (land-only sub-domains eliminated)  | | | ~2.84 model years per day with 244 tasks on 4 QCMs;<br /> ~4.4 model years per day with 416 tasks on 8 QCMs. | |
+
+---++ CURRENT VERSIONS OF NEMO USED AT CCCma
+
+There are two released NEMO versions employed at CCCma, i.e., *nemo_v3_4* and *nemo_v3_4_1*. nemo_v3_4_1 is also referred to as the stable version of nemo_v3_4 which combined hundreds of bug-fixes. nemo_v3_4_1 is the only version we have used for PISCES.  <br /> 
+
+The latest release version nemo_v3_6_stable also ran successful for configurations of orca2_lim2 and orca1_lim2 <br />
+
+The NEMO release nemo_v3_4 was announced in February 2012.  <br /> 
+
+The NEMO release nemo_v3_4_1 was announced in February 2013. <br /> 
+
+branches/2013/dev_MERGE_2013/ for 3.6 alpha --> trunk on 14 Mar 2014.
+
+branches/2014/dev_MERGE_2014 --> trunk on 15 Dec 2014.
+
+The NEMO release v3_6_STABLE was announced in 30 June 2015 ([[%ATTACHURL%/XIOS_Yann_Meurdesoif.pdf][XIOS by Yann Meurdesoif]] and [[%ATTACHURL%/issues_XIOS.pdf][XIOS issues by Caubel et al.]]). <br />
+
+branches/2016/dev_merge_2016 --> trunk on 06 Feb 2017.
+
+
+The *code revisions* for nemo_v3_4 and nemo_v3_4_1 scattered in runs at CCCma are summarized [[coderev][here]].
+
+Important *bug fixes* from nemo_tickets that may need to be employed at CCCma can be added [[bugfixes][here]].
+
+*[[%ATTACHURL%/DY_CCCma.pdf][Comparison of NEMO3.4.1 and NEMO3.4]]*
+
+
+---++ COUPLING TECHNOLOGY
+
+There are currently several options for running NEMO (e.g., bulk formula, flux driven, coupled to OASIS). We need to develop one more method in which NEMO is coupled to our new, home-grown coupler. The coupling to OASIS is through a fairly complicated subroutine. Since we are using only the SCRIP routines from Los Alamos we will be looking to simply fill block arrays with the fields from our new, home-grown coupler and have NEMO operate in the same way as it would coupled to OASIS. 
+
+---+++ Understanding of coupling
+
+*[[http://www.nemo-ocean.eu/][NEMO home page]]*
+
+*[[%ATTACHURL%/NEMO_book_3_4.pdf][NEMO_book_3_4]]*
+
+*[[%ATTACHURL%/nemo_sbc_structure.pdf][NEMO sbc structure]]* (Diagrams) 
+
+*[[FieldsPassing][Fields passing through the coupler (HadGEM3)]]* (Tables)
+
+*[[%ATTACHURL%/HadGEM3.pdf][HadGEM3 paper by Hewitt et al (2011)]]*
+
+*[[%ATTACHURL%/ClimDyn2012_Sterletal.pdf][EC-Earth climate model by Sterl et al (2012)]]*
+
+*[[%ATTACHURL%/Marti_et_al_2010.pdf][IPSL coupling paper by Marti et al. (2010)]]*
+
+*[[fieldspassing][Surface boundary conditions in NEMO]]*
+
+*[[%ATTACHURL%/sbc_lim2_flowchart.txt][sbc_lim2_flowchart]]*
+
+*[[%ATTACHURL%/sbc_lim3_flowchart.txt][sbc_lim3_flowchart]]*
+
+*[[%ATTACHURL%/cccma_coupling.pdf][Current CCCma coupling flowchart]]*
+
+
+---+++ Development of the new coupler
+
+*[[%ATTACHURL%/RPN.pdf][RPN Coupling]] by Minwei Qian*
+
+*[[CouplerMain][Coupler (Larry's page)]]*
+
+*[[RIverRouting_and_Spreading][River Routing and River Spreading  (Notes from Vivek and Warren)]]*
+
+---++ SEA ICE
+
+*[[http://oceans11.lanl.gov/trac/CICE][CICE Los Alamos home page]]*
+
+CICE 5.0.4 was released in December 2013<br />
+CICE 5.1 was released in March, 2015<br />
+
+*[[%ATTACHURL%/cicedoc.pdf][CICE_v5.0. guide]]*
+
+*[[%ATTACHURL%/cicedoc_5.1.pdf][CICE_v5.1 guide]]*
+
+*[[504vs512][CICE 5.0.4 vs CICE 5.1.2]]*
+
+*[[%ATTACHURL%/cice_structure.pdf][HadGEM3 CICE structure]]*
+
+*[[%ATTACHURL%/CICE_plan_GF.pdf][CICE plan by Greg (01/DEC/2014)]]*
+
+*[[WorkingProg][Working progress]]*
+
+*[[ConfigExec][CICE configuration and execution]]*
+
+*[[CICEinout][CICE input and output (HadGEM3)]]* (Tables)
+
+*[[CICEruns][RUNS]]*
+
+---++ OCEAN DIAGNOSTICS
+
+*[[nemodiag][NEMO diagnostics]]*
+
+[[cmip6_Omon_nemo][Omon]]
+[[cmip6_LImon_nemo][LImon]]
+
+*[[CviewInstructions][How to use Cview to examine 2D Nemo NetCDF data]]*
+
+*[[NemoPhysicalRTD][Diagnostics v2: NetCDF output and on-the-fly plots]]*
+
+---++ OCEAN CARBON
+
+Early tests using ORCA2 NEMO-LIM2-PISCES show that timing is about 1hr 20 minutes per year compared to about 15 minutes for the non-PISCES version of just ORCA2 NEMO-LIM2. This is based on tests that were done in May 2013 on Hadar, using a single 32 processor QCM.
+
+An initial view of subroutine timing for ORCA2 NEMO-LIM2-PISCES is shown [[PiscesTImingORCA2][here]].
+
+---++ SEASONAL PREDICTION
+
+---++ ADDITIONAL INFORMATION
+
+---+++ Practical Information
+
+To get a copy of nemo_v3_4_1 the following command would be issued: <br />   get-ocn-src ver=nemo_v3.4.1 out=/home/rwl/modelsrc/ <br /> This puts a copy of the NEMO source into Warren's local directory: <br />   /home/rwl/modelsrc/src_nemo_v3.4.1 <br /> <br />To get a copy of, e.g., sbcblk_core.F90, in ~acrnrdy/PRODUCTION/tmp/, using <br /> get-ocn-src ver=nemo_v3.4.1 out=/users/tor/acrn/rdy/PRODUCTION/tmp src=/NEMO/OPA_SRC/SBC/sbcblk_core.F90. <br /> <br />As CCCma maintains copies of the NEMO source using a GIT repository system both in Victoria and in Montreal, the command "get-ocn-src" works on machines in both locations, providing you specify a correct output location.
+
+---+++ 2014 NEMO users meeting related
+
+*[[%ATTACHURL%/DY_CCCma_brief.pdf][Comparison of NEMO3.4.1 and NEMO3.4 and brief of NEMO users meeting]]*
+
+*[[%ATTACHURL%/NEMO_development_strategy-2014.pdf][NEMO development strategy 2014]]*
+
+*[[%ATTACHURL%/Session_I_intro%2bDevStrategyPaper.LeSommer.pdf][NEMO development strategy paper 2014. What is in it? What is it for? by Julien Le Sommer, CNRS]]*
+
+*[[%ATTACHURL%/NEMO_UM_2014_v3.6%2bSimplification.pdf][The NEMO v3.6 release and Toward a simpler and more robust NEMO by Gurvan Madec]]*
+
+*[[%ATTACHURL%/NEMO_UM2014_Consortium.pdf][What's new in NEMO's use and development for the Consortium's institutions? by the 6 NEMO officers:  D. Iovino (CMCC), C. Rousset on behalf of C. Ethé (CNRS), P. Oddo (INGV), C. Bricaud (Mercator océan), T. Graham (Met Office), S. Muller on behalf of A. Coward (NOC)]]*
+
+
+
+%META:FILEATTACHMENT{name="sbc_lim3_flowchart.txt" attachment="sbc_lim3_flowchart.txt" attr="" comment="" date="1359056939" path="sbc_lim3_flowchart.txt" size="5192" stream="sbc_lim3_flowchart.txt" tmpFilename="/tmp/sSWHbqoCPR" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="sbc_lim2_flowchart.txt" attachment="sbc_lim2_flowchart.txt" attr="" comment="" date="1368474064" path="sbc_lim2_flowchart.txt" size="5952" stream="sbc_lim2_flowchart.txt" tmpFilename="/tmp/sW3zMmxuzu" user="DuoYang" version="3"}%
+%META:FILEATTACHMENT{name="RPN.pdf" attachment="RPN.pdf" attr="" comment="" date="1369689185" path="RPN.pdf" size="23911" stream="RPN.pdf" tmpFilename="/tmp/y0oX_toQiX" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="cccma_coupling.pdf" attachment="cccma_coupling.pdf" attr="" comment="" date="1371580324" path="cccma_coupling.pdf" size="15005" stream="cccma_coupling.pdf" tmpFilename="/tmp/ICbWch5ar9" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="cice_structure.pdf" attachment="cice_structure.pdf" attr="" comment="" date="1389990558" path="HadGEM3_cice_structure.pdf" size="13793" stream="HadGEM3_cice_structure.pdf" tmpFilename="/tmp/7MqgtRo2U0" user="DuoYang" version="2"}%
+%META:FILEATTACHMENT{name="HadGEM3.pdf" attachment="HadGEM3.pdf" attr="" comment="" date="1386379282" path="HadGEM3.pdf" size="2261934" stream="HadGEM3.pdf" tmpFilename="/tmp/I8YeJyPJlT" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="nemo_sbc_structure.pdf" attachment="nemo_sbc_structure.pdf" attr="" comment="" date="1389991090" path="nemo_sbc_structure.pdf" size="40710" stream="nemo_sbc_structure.pdf" tmpFilename="/tmp/1tHT8IU7iX" user="DuoYang" version="2"}%
+%META:FILEATTACHMENT{name="NEMO_book_3_4.pdf" attachment="NEMO_book_3_4.pdf" attr="" comment="" date="1398711605" path="NEMO_book_3_4.pdf" size="24888237" stream="NEMO_book_3_4.pdf" tmpFilename="/tmp/zMwFvLQ2tD" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="DY_CCCma.pdf" attachment="DY_CCCma.pdf" attr="" comment="" date="1404419205" path="DY_CCCma.pdf" size="1778008" stream="DY_CCCma.pdf" tmpFilename="/tmp/xWgYpYsrga" user="DuoYang" version="2"}%
+%META:FILEATTACHMENT{name="Session_I_intro+DevStrategyPaper.LeSommer.pdf" attachment="Session_I_intro+DevStrategyPaper.LeSommer.pdf" attr="" comment="" date="1405642563" path="Session_I_intro+DevStrategyPaper.LeSommer.pdf" size="1657144" stream="Session_I_intro+DevStrategyPaper.LeSommer.pdf" tmpFilename="/tmp/L9lH3orzfq" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="NEMO_development_strategy-2014.pdf" attachment="NEMO_development_strategy-2014.pdf" attr="" comment="" date="1405642661" path="NEMO_development_strategy-2014.pdf" size="1485394" stream="NEMO_development_strategy-2014.pdf" tmpFilename="/tmp/7DU5124NKj" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="NEMO_UM_2014_v3.6+Simplification.pdf" attachment="NEMO_UM_2014_v3.6+Simplification.pdf" attr="" comment="" date="1405642995" path="NEMO_UM_2014_v3.6+Simplification.pdf" size="837079" stream="NEMO_UM_2014_v3.6+Simplification.pdf" tmpFilename="/tmp/1uSYrX0UI7" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="NEMO_UM2014_Consortium.pdf" attachment="NEMO_UM2014_Consortium.pdf" attr="" comment="" date="1405643182" path="NEMO_UM2014_Consortium.pdf" size="33745973" stream="NEMO_UM2014_Consortium.pdf" tmpFilename="/tmp/DNEtbc622s" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="DY_CCCma_brief.pdf" attachment="DY_CCCma_brief.pdf" attr="" comment="" date="1405966850" path="DY_CCCma_brief.pdf" size="2349290" stream="DY_CCCma_brief.pdf" tmpFilename="/tmp/n5sFl1RPYq" user="DuoYang" version="4"}%
+%META:FILEATTACHMENT{name="CICE_plan_GF.pdf" attachment="CICE_plan_GF.pdf" attr="" comment="" date="1417464144" path="CICE_plan_GF.pdf" size="41763" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="cicedoc.pdf" attachment="cicedoc.pdf" attr="" comment="" date="1421098485" path="cicedoc.pdf" size="1194177" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="ClimDyn2012_Sterletal.pdf" attachment="ClimDyn2012_Sterletal.pdf" attr="" comment="" date="1428954581" path="ClimDyn2012_Sterletal.pdf" size="11280852" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="Marti_et_al_2010.pdf" attachment="Marti_et_al_2010.pdf" attr="" comment="IPSL coupling paper - Marti et al. 2010" date="1429559693" path="Marti_et_al_2010.pdf" size="2098493" user="NeilSwart" version="1"}%
+%META:FILEATTACHMENT{name="XIOS_Yann_Meurdesoif.pdf" attachment="XIOS_Yann_Meurdesoif.pdf" attr="" comment="" date="1440185889" path="XIOS_Yann_Meurdesoif.pdf" size="1106754" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="issues_XIOS.pdf" attachment="issues_XIOS.pdf" attr="" comment="" date="1442964154" path="issues_XIOS.pdf" size="1542829" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="cicedoc_5.1.pdf" attachment="cicedoc_5.1.pdf" attr="" comment="" date="1447805682" path="cicedoc_5.1.pdf" size="1200371" user="DuoYang" version="1"}%

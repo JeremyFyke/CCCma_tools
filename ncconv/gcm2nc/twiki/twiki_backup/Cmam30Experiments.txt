@@ -1,0 +1,15 @@
+%META:TOPICINFO{author="YanjunJiao" date="1365713803" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="CMAM30"}%
+---++ CMAM30 Experiments
+
+| [[CMAM30Experiments][CMAM30 Experiments]] | [[CMAM30Variables][CMAM30 Variables]] | [[CMAM30ExtVariables][CMAM30Ext Variables]] |
+
+%TABLE{headerrows="2"}% 
+%EDITTABLE{}%
+| *CMAM30 Experiments* ||||||||||
+| *Run ID* | *Model ID* | *Experiment ID* | *Experiment* | *RIP* | *Parent Run ID* | *Branch Time Y:M:D:H* | *Forcing* | *NetCDF comments* | *Other comments* |
+| cmam20_abc001 | !CMAM | CMAM30-SD | CMAM 30-year specified dynamics run | r1i1p1 | N/A | | N/A | | |
+| cmam20x_xyz002 | !CMAM-Ext | CMAM30-SD | CMAM 30-year specified dynamics run | r1i1p1 | N/A | | N/A | | |
+| cmam20x_xyz003 | !CMAM-Ext | CMAM30-SD | CMAM 30-year specified dynamics run | r1i1p1 | N/A | | N/A | | |
+
+-- Main.YanjunJiao - 2013-04-11

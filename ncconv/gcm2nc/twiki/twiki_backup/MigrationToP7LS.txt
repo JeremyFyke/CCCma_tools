@@ -1,0 +1,99 @@
+%META:TOPICINFO{author="LarrySolheim" date="1330554372" format="1.1" reprev="1.20" version="1.20"}%
+%META:TOPICPARENT{name="LarrySolheim"}%
+---+++ Notes
+   * Parallel diagnostics running with a fully coupled !CanESM type run appear to take roughly 630 seconds/month on an almost empty pollux. This does not include file transfers to Victoria.
+------
+
+%TABLE{databg="#ddeeff,#ffeedd" headerrows="2" caption="<font size=+1><b> Specified Boundary Condition runs  --- Migration to P7</b></font>"}%
+|  *runid*  |  *wall clock*  |  *MPI tasks*  ||  *OpenMP threads*  ||  *geometry*  |  *comment*  |  *Job string*  |
+|  * *  |  *sec/month*  |  *atm*  |  *ocn*  |  *atm*  |  *ocn*  |  * *  |  * *  |  * *  |
+| [[MigrationToP7RxyzJob][xyz]] |  485<br>(1 year avg)  |  16  |  1  |  4  |  1  | {(0,1,2,3,16)(4,5,6,7)(8,9,10,11)(12,13,14,15)} | compiled and run on hadar using xlf v13.1.0.08<br>4 nodes used with ocean added to node 0 \
+  | [[%PUBURL%/%WEB%/MigrationToP7RxyzJob/xyz_1870m01_1900m12_job][xyz]] |
+| [[MigrationToP7Rxyz02Job][xyz02]] |  655<br>(1 year avg)  |  16  |  1  |  4  |  1  | {(0,1,2,3,16,4,5,6,7)(8,9,10,11,12,13,14,15)} | compiled and run on hadar using xlf v13.1.0.08<br>2 node used with ocean added to node 0 \
+  | [[%PUBURL%/%WEB%/MigrationToP7Rxyz02Job/xyz02_1870m01_1900m12_job][xyz02]] |
+| [[MigrationToP7Rxyz01Job][xyz01]] |  745<br>(6 month avg)  |  16  |  1  |  4  |  1  | {(0,16,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)} | compiled and run on hadar using xlf v13.1.0.08<br>1 node used \
+  | [[%PUBURL%/%WEB%/MigrationToP7Rxyz01Job/xyz01_1870m01_1900m12_job][xyz01]] |
+
+%TABLE{databg="#ddeeff,#ffeedd" headerrows="2" caption="<font size=+1><b> Coupled Test Runs --- Migration to P7</b></font>"}%
+|  *runid*  |  *wall clock*  |  *MPI tasks*  ||  *OpenMP threads*  ||  *geometry*  |  *comment*  |  *Job string*  |  *Output*  |
+|  * *  |  *sec/month*  |  *atm*  |  *ocn*  |  *atm*  |  *ocn*  |  * *  |  * *  |  * *  |  * *  |
+| [[MigrationToP7Rmigc01Job][migc01]] |  >10800 | 16 | 1 | 4 | 4 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled and run on spica using xlf v13.1.0.7<br>Ran to the end of Jan 14 (~23900 sec/month) | [[%PUBURL%/%WEB%/MigrationToP7Rmigc01Job/migc01_job][migc01]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc01Job/mc_migc01_3667_m01_.sp.128456640][stdout]]  |
+| [[MigrationToP7Rmigc02Job][migc02]] |  4878 | 16 | 1 | 4 | 32 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled and run on spica using xlf v12.1.0.10 | [[%PUBURL%/%WEB%/MigrationToP7Rmigc02Job/migc02_job][migc02]] \
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc02Job/mc_migc02_3667_m01_.sp.128456640][stdout]]  |
+| [[MigrationToP7Rmigc03Job][migc03]] |  8653 | 16 | 1 | 4 | 16 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled and run on spica using xlf v12.1.0.10 | [[%PUBURL%/%WEB%/MigrationToP7Rmigc03Job/migc03_job][migc03]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc03Job/mc_migc03_3667_m01_.sp.128456640][stdout]]  |
+| [[MigrationToP7Rmigc04Job][migc04]] |  >10800 | 16 | 1 | 4 | 8 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled and run on spica using xlf v12.1.0.10<br>Ran to the end of Jan 24 (~13950 sec/month) | [[%PUBURL%/%WEB%/MigrationToP7Rmigc04Job/migc04_job][migc04]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc04Job/mc_migc04_3667_m01_.sp.128456640][stdout]]  |
+| [[MigrationToP7Rmigc05Job][migc05]] |  >10800 | 16 | 1 | 4 | 4 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled and run on spica using xlf v12.1.0.10<br>Ran to the end of Jan 14 (~23900 sec/month) | [[%PUBURL%/%WEB%/MigrationToP7Rmigc05Job/migc05_job][migc05]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc05Job/mc_migc05_3667_m01_.sp.128456640][stdout]]  |
+| [[MigrationToP7Rmigc06Job][migc06]] |  NA | 16 | 1 | 4 | 64 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} \
+   | - compiled on spica using xlf v12.1.0.10 *could not run*  <br> - compiled on hadar using xlf v12.1.0.10 *could not run*  \
+   | [[%PUBURL%/%WEB%/MigrationToP7Rmigc06Job/migc06_job][migc06]]  \
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc06Job/mc_migc06_3667_m01_.sp.128456640][stdout-spica]] <br>\
+      [[%PUBURL%/%WEB%/MigrationToP7Rmigc06Job/mc_migc06_3667_m01_.ha.128456640][stdout-hadar]] |
+| [[MigrationToP7Rmigc07Job][migc07]] |  4870 | 16 | 1 | 4 | 32 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled and run on hadar using xlf v13.1.0.7 | [[%PUBURL%/%WEB%/MigrationToP7Rmigc07Job/migc07_job][migc07]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc07Job/mc_migc07_3667_m01_.ha.128456640][stdout]]  |
+| [[MigrationToP7Rmigc07saJob][migc07sa]] |   | 16 | 1 | 4 | 32 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled and run on saiph - Ran out of time (>10800 sec). <br>The run appeared to be deadlocked since there was no output to CCRNTMP in 3hrs. | [[%PUBURL%/%WEB%/MigrationToP7Rmigc07saJob/migc07sa_job][migc07sa]]\
+   |  |
+| [[MigrationToP7Rmigc08Job][migc08]] |  8637 | 16 | 1 | 4 | 16 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled and run on hadar using xlf v13.1.0.7 | [[%PUBURL%/%WEB%/MigrationToP7Rmigc08Job/migc08_job][migc08]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc08Job/mc_migc08_3667_m01_.ha.128456640][stdout]]  |
+| [[MigrationToP7Rmigc09Job][migc09]] |   | 16 | 1 | 4 | 40 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled on hadar using xlf v13.1.0.7 *could not run* | [[%PUBURL%/%WEB%/MigrationToP7Rmigc09Job/migc09_job][migc09]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc09Job/mc_migc09_3667_m01_.ha.128456640][stdout]]  |
+| [[MigrationToP7Rmigc10Job][migc10]] |   | 16 | 1 | 4 | 40 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled on hadar using xlf v12.1.0.10 *could not run*  \
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc10Job/migc10_job][migc10]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc10Job/mc_migc10_3667_m01_.ha.128456640][stdout]]  |
+| [[MigrationToP7Rmigc11Job][migc11]] |   | 2 | 1 | 32 | 64 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled on hadar using xlf v12.1.0.10 *could not run*  \
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc11Job/migc11_job][migc11]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc11Job/][stdout]]  |
+| [[MigrationToP7Rmigc12Job][migc12]] |   | 16 | 1 | 4 | 44 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled on hadar using xlf v12.1.0.10 *could not run*  \
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc12Job/migc12_job][migc12]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc12Job/mc_migc12_3667_m01_.ha.128456640][stdout]]  |
+| [[MigrationToP7Rmigc13Job][migc13]] |  (1)4854<br>(2)4854 | 2 | 1 | 32 | 32 | {(0,1)(2)} | compiled on spica using xlf v13.1.0.7<br>compiled on hadar using xlf v13.1.0.7<br>In both cases the jobs ran through gcmsub successfully. gcmjcl was submitted, apparently without error, but nothing appeared in the queue.<br>(1)Resubmitted after changes to qsub (affecting geometry) and it ran to completion. <br>(2)Resubmitted after more changes to qsub (max mem/node) and it ran to completion.\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc13Job/migc13_job][migc13]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc13Job/mc_migc13_3667_m01_.sp.128456640][(1)stdout]]<br>[[%PUBURL%/%WEB%/MigrationToP7Rmigc13Job/mc_migc13_3667_m01_.sp.128456640-2][(2)stdout]]  |
+| [[MigrationToP7Rmigc13dJob][migc13d]] |  ha-910<br>sp-995 | 2 | 1 | 32 | 32 | {(0,1)(2)} | compiled and run on hadar and spica using xlf v13.1.0.8 (xlf12104=off)<br>This is the same job string, with runid changed, which was run by Fouad which he copied from migc13 above. He changed the values of runid, initmem, noprint and debug.\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc13dJob/migc13d_job][migc13d]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc13dJob/mc_migc13d_3667_m01_.ha.128456640][stdout]]  |
+| [[MigrationToP7Rmigc13eJob][migc13e]] |  928 | 2 | 1 | 32 | 32 | {(0,1)(2)} | compiled and run on hadar using xlf v13.1.0.8 (xlf12104=off)<br>This is an exact copy of the migc13 job string with runid changed and debug=off.\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc13eJob/migc13e_job][migc13e]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc13eJob/mc_migc13e_3667_m01_.ha.128456640][stdout]]  |
+| [[MigrationToP7Rmigc14Job][migc14]] |  4868 | 16 | 1 | 4 | 32 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled and run on spica using xlf v13.1.0.7<br>This is a rerun of migc07 after an upgrade to LL. \
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc14Job/migc14_job][migc14]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc14Job/mc_migc14_3667_m01_.sp.128456640][stdout]]  |
+| [[MigrationToP7Rmigc15Job][migc15]] |   | 16 | 1 | 4 | 32 | {(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(0,16)} | compiled on spica using xlf v13.1.0.7<br>Died immediately upon execution with the error<br>  ERROR: 0031-161  EOF on socket connection with node c1f03c06n6p1h0.cmc.ec.gc.ca\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc15Job/migc15_job][migc15]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc15Job/mc_migc15_3667_m01_.sp.128456640][stdout]]  |
+| [[MigrationToP7Rmigc16Job][migc16]] |  4867 | 16 | 1 | 4 | 32 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled and run on spica using xlf v12.1.0.10<br>This is a rerun of migc07 with no user_source dir specified. \
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc16Job/migc16_job][migc16]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc16Job/mc_migc16_3667_m01_.sp.128456640][stdout]]  |
+| [[MigrationToP7Rmigc17Job][migc17]] |  4852 | 16 | 1 | 4 | 32 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled and run on hadar using xlf v13.1.0.08<br>This is a rerun of migc07 with<br>cgcm_source=/users/tor/acrn/rls/ocean/can_esm2_v5<br>user_source=/users/tor/acrn/rls/pub/texe_hadar/inc_phsil6 (contains only phsil6.F) \
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc17Job/migc17_job][migc17]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc17Job/mc_migc17_3667_m01_.ha.128456640][stdout]]  |
+| [[MigrationToP7Rmigc18Job][migc18]] |  sp-1009<br>ha-918 | 2 | 1 | 32 | 32 | {(0,1)(2)} | compiled and run on spica and hadar using xlf v13.1.0.08<br>This is a rerun of migc13e with p5lib=on \
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc18Job/migc18_job][migc18]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc18Job/mc_migc18_3667_m01_.sp.128456640][stdout]]  |
+| [[MigrationToP7Rmigc18bJob][migc18b]] |  1066 | 2 | 1 | 32 | 32 | {(0,1)(2)} | This is a rerun of migc18 run on spica after SP3 was installed \
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc18bJob/migc18b_job][migc18b]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc18bJob/mc_migc18b_3667_m01_.sp.128456640][stdout]]  |
+| [[MigrationToP7Rmigc18cJob][migc18c]] |  1036 | 2 | 1 | 32 | 32 | {(0,1)(2)} | This is a rerun of migc18 run on hadar after SP3 was installed \
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc18cJob/migc18c_job][migc18c]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc18cJob/mc_migc18c_3667_m01_.ha.128456640][stdout]]  |
+| [[MigrationToP7Rmigc19Job][migc19]] |  665 | 16 | 1 | 4 | 32 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | compiled and run on hadar using xlf v13.1.0.08<br>This is a rerun of migc13e with p5lib=on and different greometry\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc19Job/migc19_job][migc19]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc19Job/mc_migc19_3667_m01_.ha.128456640][stdout]]  |
+| [[MigrationToP7Rmigc19bJob][migc19b]] |  850 | 16 | 1 | 4 | 32 | {(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)(16)} | This is a rerun of migc19 after SP3 was installed.\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc19bJob/migc19b_job][migc19b]]\
+   |  [[%PUBURL%/%WEB%/MigrationToP7Rmigc19bJob/mc_migc19b_3667_m01_.ha.128456640][stdout]]  |
+
+
+%TABLE{databg="#ddeeff,#ffeedd" headerrows="2" caption="<font size=+1><b>AGCM only Test Runs --- Migration to P7</b></font>"}%
+|  *runid*  |  *wall clock*  |  *MPI tasks*  ||  *OpenMP threads*  ||  *geometry*  |  *comment*  |  *Job string*  |  *Output*  |
+|  * *  |  *sec/month*  |  *atm*  |  *ocn*  |  *atm*  |  *ocn*  |  * *  |  * *  |  * *  |  * *  |
+| mig01 |  2656 | 16 | NA | 4 | NA | phys_node=1 | compiled and run 1 month on saiph using xlf v12.1.0.4 | | |
+| mig02 |  679 | 16 | NA | 4 | NA | phys_node=1 | compiled on saiph and run 1 month on hadar using xlf v12.1.0.4 | | |
+| mig03 |  1188 | 16 | NA | 4 | NA | phys_node=1 | compiled and run 1 month on algol using xlf v12.1.0.4 | | |
+| mig04 |  680 | 16 | NA | 4 | NA | phys_node=1 | compiled on algol and run 1 month on hadar using xlf v12.1.0.4 | | |
+| mig05 |  671 | 16 | NA | 4 | NA | phys_node=1 | compiled and run on spica using xlf v12.1.0.10 <br>first month: 680 sec, next 5 months: 671 sec/month | | |
+
+-- Main.LarrySolheim - 2011-12-16

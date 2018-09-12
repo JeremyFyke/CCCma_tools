@@ -1,0 +1,1890 @@
+table_id: CCMI Table Amon
+modeling_realm: atmos
+
+frequency: mon
+
+cmor_version: 2.6           ! minimum version of CMOR that can read this table
+cf_version:   1.4           ! version of CF that output conforms to
+project_id:   CCMI          ! project id
+table_date:   10 April 2013 ! date this table was constructed
+
+missing_value: 1.e20        ! value used to indicate a missing value
+                            ! in arrays output by netCDF as 32-bit IEEE 
+                            ! floating-point numbers (float or real)
+
+baseURL: http://cmip-pcmdi.llnl.gov/CMIP5/dataLocation 
+product: output
+
+required_global_attributes: creation_date tracking_id forcing model_id parent_experiment_id parent_experiment_rip branch_time contact institute_id ! space separated required global attribute 
+
+forcings:   N/A Nat Ant GHG SD SI SA TO SO Oz LU Sl Vl SS Ds BC MD OC AA
+
+expt_id_ok: 'AMIP plus 4K anomaly' 'amip4K'
+expt_id_ok: 'CCMI specified dynamics run ' 'REF-Z0'
+
+approx_interval:  30.00000     ! approximate spacing between successive time
+                               ! samples (in units of the output time 
+                               ! coordinate.
+
+generic_levels:   alevel alevhalf
+
+!============
+axis_entry: longitude
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    longitude
+units:            degrees_east
+axis:             X             ! X, Y, Z, T (default: undeclared)
+long_name:        longitude
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         lon
+valid_min:        0.0         
+valid_max:        360.0 
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: latitude
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    latitude
+units:            degrees_north
+axis:             Y             ! X, Y, Z, T (default: undeclared)
+long_name:        latitude
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         lat
+valid_min:        -90.0         
+valid_max:        90.0 
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: time
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    time
+units:            day since ?
+axis:             T             ! X, Y, Z, T (default: undeclared)
+long_name:        time
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         time
+stored_direction: increasing
+type:             double
+must_have_bounds: no
+!----------------------------------
+!
+
+
+!============
+axis_entry: smooth_level
+!============
+!
+! This coordinate is a hybrid height coordinate with units of meters (m).
+!  It increases upward.
+!  The values of a(k)*ztop, which appear in the formula below, should be stored as smooth_level. 
+!  Note that in the netCDF file the variable will be named "lev", not smooth_level.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_sleve_coordinate
+units:            m
+axis:             Z
+positive:	      up
+long_name:        atmosphere smooth level vertical (SLEVE) coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: increasing
+valid_min:        -200.
+valid_max:        800000.
+formula:          z = a*ztop + b1*zsurf1 + b2*zsurf2
+z_factors:        a: a b1: b1 b2: b2 ztop: ztop zsurf1: zsurf1 zsurf2: zsurf2
+z_bounds_factors: a: a_bnds b1: b1_bnds b2: b2_bnds ztop: ztop zsurf1: zsurf1 zsurf2: zsurf2
+!----------------------------------	
+!
+!============
+axis_entry: natural_log_pressure
+!============
+!
+!This coordinate is dimensionless and varies from near 0 at the surface and increases upward.
+!  The values of lev(k), which appears in the formula below, should be stored as natural_log_pressure.  
+!  Note that in the netCDF file the variable will be named "lev", not natural_log_pressure.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_ln_pressure_coordinate
+axis:             Z
+long_name:        atmosphere natural log pressure coordinate
+positive:	      down
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        -1.
+valid_max:        20.
+formula:          p = p0 * exp(-lev)
+z_factors:        p0: p0 lev: lev
+z_bounds_factors: p0: p0 lev: lev_bnds
+!----------------------------------	
+!
+!============
+axis_entry: standard_sigma
+!============
+!
+! This coordinate is dimensionless and varies from 0 at the model top to 1.0 at the surface.
+!  The values of sigma(k), which appears in the formula below, should be stored as standard_sigma.  
+!  Note that in the netCDF file the variable will be named "lev", not standard_sigma.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_sigma_coordinate
+axis:             Z
+positive:         down
+long_name:        sigma coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        0.0
+valid_max:        1.0
+formula:          p = ptop + sigma*(ps - ptop)
+z_factors:        ptop: ptop sigma: lev ps: ps
+z_bounds_factors: ptop: ptop sigma: lev_bnds ps: ps
+!----------------------------------	
+!
+!
+!============
+axis_entry:  standard_hybrid_sigma
+!============
+!
+! This coordinate is dimensionless and varies from a small value at the model top to 1.0 at the surface.
+!  The values of a+ b, which appear in the formula below, should be stored as standard_hybrid_sigma.  
+!  Note that in the netCDF file the variable will be named "lev", not standard_hybrid_sigma.
+!
+!---------------------------------
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_hybrid_sigma_pressure_coordinate
+units:            1
+axis:             Z 
+positive:         down
+long_name:        hybrid sigma pressure coordinate
+!----------------------------------
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        0.0
+valid_max:        1.0
+formula:          p = a*p0 + b*ps
+z_factors:        p0: p0 a: a b: b ps: ps
+z_bounds_factors: p0: p0 a: a_bnds b: b_bnds ps: ps
+!----------------------------------		
+!
+!
+!============
+axis_entry:  alternate_hybrid_sigma
+!============
+!
+! This coordinate is dimensionless and varies from a small value at the model top to 1.0 at the surface.
+!  The values of ap/p0 + b, which appear in the formula below, should be stored as alternate_hybrid_sigma.  
+!  Note that in the netCDF file the variable will be named "lev", not alternate_hybrid_sigma.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_hybrid_sigma_pressure_coordinate
+units:            1
+axis:             Z
+positive:         down
+long_name:        hybrid sigma pressure coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        0.0
+valid_max:        1.0
+formula:          p = ap + b*ps
+z_factors:        ap: ap b: b ps: ps
+z_bounds_factors: ap: ap_bnds b: b_bnds ps: ps
+!----------------------------------		
+!
+!
+!============
+axis_entry:  hybrid_height
+!============
+!
+! This coordinate has dimension of meters (m) and increases upward.
+!  The values of a which appear in the formula below, should be stored as hybrid_height.  
+!  Note that in the netCDF file the variable will be named "lev", not hybrid_height.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_hybrid_height_coordinate
+units:            m
+axis:             Z 
+positive:         up
+long_name:        hybrid height coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: increasing
+valid_min:        0.0
+formula:          z = a + b*orog
+z_factors:        a: lev b: b orog: orog
+z_bounds_factors: a: lev_bnds b: b_bnds orog: orog
+!----------------------------------		
+!
+! ***************************************************************
+!
+! Vertical coordinate formula terms:
+!
+! ***************************************************************
+!
+!
+!============
+variable_entry:    orog
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_altitude
+units:             m
+long_name:         Surface Altitude
+comment:           height above the geoid; as defined here, ""the geoid"" is a surface of constant geopotential that, if the ocean were at rest, would coincide with mean sea level. Under this definition, the geoid changes as the mean volume of the ocean changes (e.g., due to glacial melt, or global warming of the ocean).  Report here the height above the present-day geoid.  Over ocean, report as 0.0
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude
+out_name:          orog
+type:              real
+valid_min:         -700
+valid_max:         1.00E+04
+!----------------------------------
+!
+!
+!============
+variable_entry: p0
+!============
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:       vertical coordinate formula term: reference pressure 
+units:           Pa
+!----------------------------------	
+!
+!
+!============
+variable_entry: ptop
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:       pressure at top of model 
+units:           Pa
+!----------------------------------	
+!
+!
+!
+!============
+variable_entry: a
+!============
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: a(k)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: b
+!============
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: b(k)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: a_bnds
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: a(k+1/2)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: b_bnds
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: b(k+1/2)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------
+!
+!
+!============
+variable_entry: ap
+!============
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: ap(k)
+units:           Pa
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: ap_bnds
+!============
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: ap(k+1/2)
+units:           Pa
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: ztop
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:       height of top of model 
+units:           m
+!----------------------------------	
+!
+
+
+!============
+variable_entry:     ps
+!============
+modeling_realm:     atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      surface_air_pressure
+units:              Pa
+cell_methods:       time: mean
+cell_measures:      area: areacella
+long_name:          Surface Air Pressure
+comment:            not, in general, the same as mean sea-level pressure
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time
+out_name:           ps
+type:               real
+valid_min:          4.791e+04
+valid_max:          1.119e+05
+ok_min_mean_abs:    9.165e+04
+ok_max_mean_abs:    1.019e+05
+!----------------------------------
+!
+
+
+!============
+variable_entry:     clt 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      cloud_area_fraction 
+units:              % 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Total Cloud Fraction 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           clt 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     pr 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      precipitation_flux 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Precipitation 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           pr 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hfls 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      surface_upward_latent_heat_flux 
+units:              W m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Surface Upward Latent Heat Flux 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           hfls 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hfss 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      surface_upward_sensible_heat_flux 
+units:              W m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Surface Upward Sensible Heat Flux 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           hfss 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     toz 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      equivalent_thickness_at_stp_of_atmosphere_ozone_content 
+units:              DU 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          O3 Column 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           toz 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tos 
+!============
+modeling_realm:     ocean 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      sea_surface_temperature 
+units:              K 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Sea Surface Temperature 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tos 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     sic 
+!============
+modeling_realm:     ocean 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      sea_ice_area_fraction 
+units:              % 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Sea Ice Area Fraction 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           sic 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     psl 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      air_pressure_at_sea_level 
+units:              Pa 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Sea Level Pressure 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           psl 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     plev 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      air_pressure 
+units:              Pa 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Air Pressure 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           plev 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ta 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      air_temperature 
+units:              K 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Air Temperature 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           ta 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ua 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      eastward_wind 
+units:              m s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Eastward Wind 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           ua 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     va 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      northward_wind 
+units:              m s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Northward Wind 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           va 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hus 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      specific_humidity 
+units:              1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Specific Humidity 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           hus 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wap 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      lagrangian_tendency_of_air_pressure 
+units:              Pa s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Omega (=dp/dt) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           wap 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     zg 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      geopotential_height 
+units:              m 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Geopotential Height 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           zg 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tntlw 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_air_temperature_due_to_longwave_heating 
+units:              K s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Temperature Tendency Due To Longwave Heating 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           tntlw 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tntsw 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_or_air_temperature_due_to_shortwave_heating 
+units:              K s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Temperature Tendency Due To Shortwave Heating 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           tntsw 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmro3 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_ozone_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          O3 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           vmro3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrh2otrcr 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_advected_water_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          H2O 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           vmrh2otrcr 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmroh 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_hydroxyl_radical_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          OH 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           vmroh 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrn2o 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_nitrous_oxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          N2O 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           vmrn2o 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     stmeanage 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      age_of_stratospheric_air 
+units:              years 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Stratospheric Age Of Air Derived From An Idealized Sf6 Tracer With A Linearly Increasing Lower Boundary Condition 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           stmeanage 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrch4 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_methane_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          CH4 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           vmrch4 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrx1 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_passive_carbon_dioxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Latitudinally-Varying CO2 Tracer 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           vmrx1 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrhcl 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_hydrogen_chloride_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          HCl 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           vmrhcl 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrco 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_carbon_monoxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          CO 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           vmrco 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrno 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_nitrogen_monoxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          NO 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           vmrno 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrno2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_nitrogen_dioxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          NO2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           vmrno2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrnoxtrcr 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_advected_nox_expressed_as_nitrogen_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          NOx = NO + NO2 + NO3 + 2*N2O5 (Advected Family) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           vmrnoxtrcr 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrno3 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_nitrate_radical_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          NO3 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           vmrno3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrhno3 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_advected_nitric_acid_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          HNO3 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           vmrhno3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     cl 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      cloud_area_fraction_in_atmosphere_layer 
+units:              % 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Cloud Area Fraction 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           cl 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     clw 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mass_fraction_of_cloud_liquid_water_in_air 
+units:              1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Mass Fraction of Cloud Liquid Water 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           clw 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     cli 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mass_fraction_of_cloud_ice_in_air 
+units:              1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Mass Fraction of Cloud Ice 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           cli 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenlsmch4 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_middle_atmosphere_methane_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Middle Atmosphere Methane 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenlsmch4 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenlsmccl4 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_middle_atmosphere_carbon_tetrachloride_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Middle Atmosphere Carbon Tetrachloride 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenlsmccl4 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenlsmcfcl3 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_middle_atmosphere_cfc11_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Middle Atmosphere CFC11 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenlsmcfcl3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenlsmcf2cl2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_middle_atmosphere_cfc12_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Middle Atmosphere CFC12 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenlsmcf2cl2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenlsmch3br 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_middle_atmosphere_methyl_bromide_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Middle Atmosphere Methyl Bromide 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenlsmch3br 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenlsmch3cl 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_middle_atmosphere_methyl_chloride_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Middle Atmosphere Methyl Chloride 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenlsmch3cl 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenlsmco 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_middle_atmosphere_carbon_monoxide_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Middle Atmosphere Carbon Monoxide 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenlsmco 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenlsmh2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_middle_atmosphere_molecular_hydrogen_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Middle Atmosphere Molecular Hydrogen 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenlsmh2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenlsmchclf2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_middle_atmosphere_hcfc22_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Middle Atmosphere HCFC22 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenlsmchclf2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenlsmn2o 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_middle_atmosphere_nitrous_oxide_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Middle Atmosphere Nitrous Oxide 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenlsmn2o 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenltrch4 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_troposphere_methane_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Troposphere Methane 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenltrch4 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenltrccl4 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_troposphere_carbon_tetrachloride_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Troposphere Carbon Tetrachloride 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenltrccl4 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenltrcfcl3 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_troposphere_cfc11_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Troposphere CFC11 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenltrcfcl3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenltrcf2cl2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_troposphere_cfc12_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Troposphere CFC12 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenltrcf2cl2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenltrch3br 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_troposphere_methyl_bromide_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Troposphere Methyl Bromide 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenltrch3br 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenltrch3cl 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_troposphere_methyl_chloride_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Troposphere Methyl Chloride 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenltrch3cl 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenltrco 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_troposphere_carbon_monoxide_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Troposphere Carbon Monoxide 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenltrco 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenltrh2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_troposphere_molecular_hydrogen_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Troposphere Molecular Hydrogen 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenltrh2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenltrchclf2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_troposphere_hcfc22_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Troposphere HCFC22 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenltrchclf2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tburdenltrn2o 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_troposphere_nitrous_oxide_mole_burden 
+units:              molecules/yr 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Tendency of Troposphere Nitrous Oxide 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tburdenltrn2o 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     burdench4 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_methane_mole_burden 
+units:              molecules 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Atmosphere Methane Mole Burden 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           burdench4 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     burdenccl4 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_carbon_tetrachloride_mole_burden 
+units:              molecules 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Atmosphere Carbon Tetrachloride Mole Burden 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           burdenccl4 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     burdencfcl3 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_cfc11_mole_burden 
+units:              molecules 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Atmosphere CFC11 Mole Burden 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           burdencfcl3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     burdencf2cl2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_cfc12_mole_burden 
+units:              molecules 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Atmosphere CFC12 Mole Burden 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           burdencf2cl2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     burdench3br 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_methyl_bromide_mole_burden 
+units:              molecules 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Atmosphere Methyl Bromide Mole Burden 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           burdench3br 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     burdench3cl 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_methyl_chloride_mole_burden 
+units:              molecules 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Atmosphere Methyl Chloride Mole Burden 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           burdench3cl 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     burdenco 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_carbon_monoxide_mole_burden 
+units:              molecules 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Atmosphere Carbon Monoxide Mole Burden 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           burdenco 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     burdenh2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_molecular_hydrogen_mole_burden 
+units:              molecules 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Atmosphere Molecular Hydrogen Mole Burden 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           burdenh2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     burdenchclf2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_hcfc22_mole_burden 
+units:              molecules 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Atmosphere HCFC22 Mole Burden 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           burdenchclf2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     burdenn2o 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_nitrous_oxide_mole_burden 
+units:              molecules 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Atmosphere Nitrous Oxide Mole Burden 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           burdenn2o 
+type:               real 
+!----------------------------------
+!
+
+

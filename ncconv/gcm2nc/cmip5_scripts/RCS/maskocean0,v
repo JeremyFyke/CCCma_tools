@@ -1,0 +1,61 @@
+head	1.2;
+access;
+symbols;
+locks; strict;
+comment	@# @;
+
+
+1.2
+date	2011.10.20.02.27.53;	author acrnesm;	state Exp;
+branches;
+next	1.1;
+
+1.1
+date	2011.10.20.02.26.53;	author acrnesm;	state Exp;
+branches;
+next	;
+
+
+desc
+@@
+
+
+1.2
+log
+@sk: use 0 over ocean.
+@
+text
+@#!/bin/sh
+set -e
+# mask out ocean by setting 0 over ocean grid boxes
+
+if [ $# -ne 4 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+desc=$3
+out=$4
+
+release inp desc
+access  inp  ${pfx}_${inp}
+access  desc ${pfx}_${desc}
+
+echo "C*SELECT.  STEP         0         0    1         1    1 NAME MASK" | ccc select desc mask
+echo "C* FMSKPLT        -1 NEXT   EQ     -1.00    1     0.E00    1    1" | ccc fmskplt inp ${pfx}_${out} mask
+
+release inp desc mask .ccc_cards
+@
+
+
+1.1
+log
+@Initial revision
+@
+text
+@d3 1
+a3 1
+# mask out ocean
+@

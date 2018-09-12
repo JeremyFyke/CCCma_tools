@@ -1,0 +1,5055 @@
+table_id: CMAM30Ext Table 6hr
+modeling_realm: atmos land landIce SeaIce
+
+frequency: 6hr
+
+cmor_version: 2.6           ! minimum version of CMOR that can read this table
+cf_version:   1.4           ! version of CF that output conforms to
+project_id:   CMAM30Ext     ! project id
+table_date:   10 April 2013 ! date this table was constructed
+
+missing_value: 1.e20        ! value used to indicate a missing value
+                            ! in arrays output by netCDF as 32-bit IEEE 
+                            ! floating-point numbers (float or real)
+
+baseURL: http://cmip-pcmdi.llnl.gov/CMIP5/dataLocation 
+product: output
+
+required_global_attributes: creation_date tracking_id forcing model_id parent_experiment_id parent_experiment_rip branch_time contact institute_id ! space separated required global attribute 
+
+forcings:   N/A Nat Ant GHG SD SI SA TO SO Oz LU Sl Vl SS Ds BC MD OC AA
+
+expt_id_ok: 'AMIP plus 4K anomaly' 'amip4K'
+expt_id_ok: 'CMAM 30-year specified dynamics run ' 'CMAM30-SD'
+
+approx_interval:   0.250000     ! approximate spacing between successive time
+                                ! samples (in units of the output time 
+                                ! coordinate.
+
+!============
+axis_entry: longitude
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    longitude
+units:            degrees_east
+axis:             X             ! X, Y, Z, T (default: undeclared)
+long_name:        longitude
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         lon
+valid_min:        0.0         
+valid_max:        360.0 
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: latitude
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    latitude
+units:            degrees_north
+axis:             Y             ! X, Y, Z, T (default: undeclared)
+long_name:        latitude
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         lat
+valid_min:        -90.0         
+valid_max:        90.0 
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: time
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    time
+units:            days since ?
+axis:             T             ! X, Y, Z, T (default: undeclared)
+long_name:        time
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         time
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: height2m
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    height
+units:            m
+axis:             Z          ! X, Y, Z, T (default: undeclared)
+positive:         up         ! up or down (default: undeclared)
+long_name:        height
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         height
+valid_min:        1.0
+valid_max:        10.0
+stored_direction: increasing
+type:             double
+value:            2.            ! of scalar (singleton) dimension
+must_have_bounds: no
+!----------------------------------
+!
+
+
+!============
+axis_entry: height10m
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    height
+units:            m
+axis:             Z             ! X, Y, Z, T (default: undeclared)
+positive:         up         ! up or down (default: undeclared)
+long_name:        height
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         height
+valid_min:        1.0
+valid_max:        30.0
+stored_direction: increasing
+type:             double
+value:            10.            ! of scalar (singleton) dimension
+must_have_bounds: no
+!----------------------------------
+!
+
+ 
+!============
+axis_entry: sdepth
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    depth
+units:            m
+axis:             Z             ! X, Y, Z, T (default: undeclared)
+positive:         down         ! up or down (default: undeclared)
+long_name:        depth
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         depth
+valid_min:        0.0         
+valid_max:        200.0 
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: sdepth1 
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    depth
+units:            m
+axis:             Z             ! X, Y, Z, T (default: undeclared)
+positive:         down         ! up or down (default: undeclared)
+long_name:        depth
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         depth
+valid_min:        0.0         
+valid_max:        0.2 
+stored_direction: increasing
+type:             double
+value:            0.05            ! of scalar (singleton) dimension 
+bounds_values:    0.0 0.1    ! of scalar (singleton) dimension bounds
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: vegtype
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    area_type
+long_name:        plant functional type
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         type
+type:             character
+must_have_bounds: no
+coords_attrib:    type_description
+!----------------------------------
+!
+
+
+!============
+axis_entry: typebare
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    area_type
+long_name:        surface type
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         type
+type:             character
+value:            bare_ground            ! of scalar (singleton) dimension 
+must_have_bounds: no
+coords_attrib:    type_description
+!----------------------------------
+!
+
+
+!============
+axis_entry: typepdec
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    area_type
+long_name:        surface type
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         type
+type:             character
+value:            primary_deciduous_trees            ! of scalar (singleton) dimension 
+must_have_bounds: no
+coords_attrib:    type_description
+!----------------------------------
+!
+
+
+!============
+axis_entry: typepever
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    area_type
+long_name:        surface type
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         type
+type:             character
+value:            primary_evergreen_trees            ! of scalar (singleton) dimension 
+must_have_bounds: no
+coords_attrib:    type_description
+!----------------------------------
+!
+
+
+!============
+axis_entry: typesdec
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    area_type
+long_name:        surface type
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         type
+type:             character
+value:            secondary_decidous_trees            ! of scalar (singleton) dimension 
+must_have_bounds: no
+coords_attrib:    type_description
+!----------------------------------
+!
+
+
+!============
+axis_entry: typesever 
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    area_type
+long_name:        surface type
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         type
+type:             character
+value:            secondary_evergreen_trees            ! of scalar (singleton) dimension 
+must_have_bounds: no
+coords_attrib:    type_description
+!----------------------------------
+!
+
+
+!============
+axis_entry: typec3pft
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    area_type
+long_name:        surface type
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         type
+type:             character
+value:            c3_plant_functional_types            ! of scalar (singleton) dimension 
+must_have_bounds: no
+coords_attrib:    type_description
+!----------------------------------
+!
+
+
+!============
+axis_entry: typec4pft
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    area_type
+long_name:        surface type
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         type
+type:             character
+value:            c4_plant_functional_types            ! of scalar (singleton) dimension 
+must_have_bounds: no
+coords_attrib:    type_description
+!----------------------------------
+!
+
+!============
+variable_entry:    mrsos
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     moisture_content_of_soil_layer
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Moisture in Upper Portion of Soil Column
+comment:           the mass of water in all phases in a thin surface soil layer.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time sdepth1
+out_name:          mrsos
+type:              real
+valid_min:         -2.008
+valid_max:         146.5
+ok_min_mean_abs:   -35.89
+ok_max_mean_abs:   123.3
+!----------------------------------
+!
+
+!============
+variable_entry:    mrso
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     soil_moisture_content
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Total Soil Moisture Content
+comment:           the mass per unit area  (summed over all soil layers) of water in all phases.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          mrso
+type:              real
+valid_min:         -64.17
+valid_max:         5717
+ok_min_mean_abs:   -1424
+ok_max_mean_abs:   3038
+!----------------------------------
+!
+
+!============
+variable_entry:    mrfso
+!============
+modeling_realm:    land landIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     soil_frozen_water_content
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Soil Frozen Water Content 
+comment:           the mass (summed over all all layers) of frozen water.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          mrfso
+type:              real
+valid_min:         0
+valid_max:         5763
+ok_min_mean_abs:   -419
+ok_max_mean_abs:   940.3
+!----------------------------------
+!
+
+!============
+variable_entry:    mrros
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_runoff_flux
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Surface Runoff
+comment:           the total surface runoff leaving the land portion of the grid cell.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          mrros
+type:              real
+valid_min:         -6.802e-06
+valid_max:         0.0009825
+ok_min_mean_abs:   -5.867e-06
+ok_max_mean_abs:   1.302e-05
+!----------------------------------
+!
+
+!============
+variable_entry:    mrro
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     runoff_flux
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Total Runoff
+comment:           "the total runoff (including ""drainage"" through the base of the soil model) leaving the land portion of the grid cell."
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          mrro
+type:              real
+valid_min:         -0.0002019
+valid_max:         0.001065
+ok_min_mean_abs:   -6.668e-06
+ok_max_mean_abs:   1.874e-05
+!----------------------------------
+!
+
+!============
+variable_entry:    prveg
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     precipitation_flux_onto_canopy
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Precipitation onto Canopy
+comment:           the precipitation flux that is intercepted by the vegetation canopy (if present in model) before reaching the ground.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          prveg
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    evspsblveg
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     water_evaporation_flux_from_canopy
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Evaporation from Canopy
+comment:           the canopy evaporation+sublimation (if present in model).
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          evspsblveg
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:    evspsblsoi
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     water_evaporation_flux_from_soil
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Water Evaporation from Soil
+comment:           includes sublimation.  
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          evspsblsoi
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:    tran
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     transpiration_flux
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Transpiration
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          tran
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:    mrlsl
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     moisture_content_of_soil_layer
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:          Water Content of Soil Layer
+comment:           in each soil layer, the mass of water in all phases, including ice.  Reported as ""missing"" for grid cells occupied entirely by ""sea""
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude sdepth time
+out_name:          mrlsl
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    tsl
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     soil_temperature
+units:             K
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Temperature of Soil
+comment:           "Temperature of each soil layer.  Reported as ""missing"" for grid cells occupied entirely by ""sea""."
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude sdepth time
+out_name:          tsl
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    treeFrac
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Tree Cover Fraction
+comment:           fraction of entire grid cell  that is covered by trees.  
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          treeFrac
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    grassFrac
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Natural Grass Fraction
+comment:           fraction of entire grid cell that is covered by natural grass.  
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          grassFrac
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    shrubFrac
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Shrub Fraction
+comment:           fraction of entire grid cell  that is covered by shrub.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          shrubFrac
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    cropFrac
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Crop Fraction
+comment:           fraction of entire grid cell  that is covered by crop. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          cropFrac
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    pastureFrac
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Anthropogenic Pasture Fraction
+comment:           fraction of entire grid cell  that is covered by anthropogenic pasture. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          pastureFrac
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    baresoilFrac
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Bare Soil Fraction
+comment:           fraction of entire grid cell  that is covered by bare soil.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time typebare
+out_name:          baresoilFrac
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    residualFrac
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Fraction of Grid Cell that is Land but Neither Vegetation-Covered nor Bare Soil
+comment:           fraction of entire grid cell  that is land and is covered by ""non-vegetation"" and ""non-bare-soil"" (e.g., urban, ice, lakes, etc.) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          residualFrac
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    burntArea
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Burnt Area Fraction
+comment:           fraction of entire grid cell  that is covered by burnt vegetation.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          burntArea
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    cVeg
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     vegetation_carbon_content
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass in Vegetation
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          cVeg
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    cLitter
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     litter_carbon_content
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass in Litter Pool
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          cLitter
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    cSoil
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     soil_carbon_content
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass in Soil Pool
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          cSoil
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    cProduct
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     carbon_content_of_products_of_anthropogenic_land_use_change
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass in Products of Land Use Change
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          cProduct
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    lai
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     leaf_area_index
+units:             1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Leaf Area Index
+comment:           a ratio obtained by dividing the total upper leaf surface area of vegetation by the (horizontal) surface area of the land on which it grows.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          lai
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    gpp
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     gross_primary_productivity_of_carbon
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass Flux out of Atmosphere due to Gross Primary Production on Land
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          gpp
+type:              real
+positive:          down
+!----------------------------------
+!
+
+!============
+variable_entry:    ra
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     plant_respiration_carbon_flux
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass Flux into Atmosphere due to Autotrophic (Plant) Respiration on Land
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          ra
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:    npp
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     net_primary_productivity_of_carbon
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass Flux out of Atmosphere due to Net Primary Production on Land
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          npp
+type:              real
+positive:          down
+!----------------------------------
+!
+
+!============
+variable_entry:    rh
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     heterotrophic_respiration_carbon_flux
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass Flux into Atmosphere due to Heterotrophic Respiration on Land
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          rh
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:    fFire
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_emission_from_fires_excluding_anthropogenic_land_use_change
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass Flux into Atmosphere due to CO2 Emission from Fire
+comment:           CO2 emissions (expressed as a carbon mass flux) from natural fires + human ignition fires as calculated by the fire module of the DGVM, but excluding any CO2 flux from fire included in fLuc, defined below (CO2 Flux to Atmosphere from Land Use Change).
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          fFire
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:    fGrazing
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_emission_from_grazing
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass Flux into Atmosphere due to Grazing on Land
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          fGrazing
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:    fHarvest
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_emission_from_crop_harvesting
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass Flux into Atmosphere due to Crop Harvesting
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          fHarvest
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:    fLuc
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_net_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_emission_from_anthropogenic_land_use_change
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Net Carbon Mass Flux into Atmosphere due to Land Use Change
+comment:           human changes to land (excluding forest regrowth) accounting possibly for different time-scales related to fate of the wood, for example.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          fLuc
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:    nbp
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_net_downward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_all_land_processes
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass Flux out of Atmosphere due to Net Biospheric Production on Land
+comment:           This is the net mass flux of carbon between land and atmosphere calculated as photosynthesis MINUS the sum of  plant and soil respiration, carbonfluxes  from fire, harvest, grazing  and land use change. Positive flux  is into the land.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          nbp
+type:              real
+positive:          down
+!----------------------------------
+!
+
+!============
+variable_entry:    fVegLitter
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     litter_carbon_flux
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Total Carbon Mass Flux from Vegetation to Litter
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          fVegLitter
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    fLitterSoil
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     carbon_mass_flux_into_soil_from_litter
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Total Carbon Mass Flux from Litter to Soil
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          fLitterSoil
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    fVegSoil
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     carbon_mass_flux_into_soil_from_vegetation_excluding_litter
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Total Carbon Mass Flux from Vegetation Directly to Soil
+comment:           In some models part of carbon (e.g., root exudate) can go directly into the soil pool without entering litter.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          fVegSoil
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    cLeaf
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     leaf_carbon_content
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass in Leaves
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          cLeaf
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    cWood
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     wood_carbon_content
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass in Wood
+comment:           including sapwood and hardwood.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          cWood
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    cRoot
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     root_carbon_content
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass in Roots
+comment:           including fine and coarse roots.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          cRoot
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    cMisc
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     miscellaneous_living_matter_carbon_content
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass in Other Living Compartments on Land
+comment:           e.g., labile, fruits, reserves, etc.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          cMisc
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    cCwd
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     wood_debris_carbon_content
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass in Coarse Woody Debris
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          cCwd
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    cLitterAbove
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_litter_carbon_content
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass in Above-Ground Litter
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          cLitterAbove
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    cLitterBelow
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     subsurface_litter_carbon_content
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass in Below-Ground Litter
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          cLitterBelow
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    cSoilFast
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     fast_soil_pool_carbon_content
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass in Fast Soil Pool
+comment:           fast is meant as lifetime of less than 10 years for  reference climate conditions (20 C, no water limitations).
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          cSoilFast
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    cSoilMedium
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     medium_soil_pool_carbon_content
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass in Medium Soil Pool
+comment:           medium is meant as lifetime of more than than 10 years and less than 100 years for  reference climate conditions (20 C, no water limitations)
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          cSoilMedium
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    cSoilSlow
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     slow_soil_pool_carbon_content
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass in Slow Soil Pool
+comment:           fast is meant as lifetime of more than 100 years for  reference climate conditions (20 C, no water limitations)
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          cSoilSlow
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    landCoverFrac
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Plant Functional Type Grid Fraction
+comment:           The categories may differ from model to model, depending on their  PFT definitions.   This may include natural PFTs, anthropogenic PFTs, bare soil, lakes, urban areas, etc.   Sum of all should equal the fraction of the grid-cell that is land.     
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude vegtype time
+out_name:          landCoverFrac
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    treeFracPrimDec
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Total Primary Deciduous Tree Fraction
+comment:           "This is the fraction of the entire grid cell  that is covered by ""total primary deciduous trees."""
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time typepdec
+out_name:          treeFracPrimDec
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    treeFracPrimEver
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Total Primary Evergreen Tree Cover Fraction
+comment:           fraction of entire grid cell  that is covered by primary evergreen trees. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time typepever
+out_name:          treeFracPrimEver
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    treeFracSecDec
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Total Secondary Deciduous Tree Cover Fraction
+comment:           fraction of entire grid cell  that is covered by secondary deciduous trees.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time typesdec
+out_name:          treeFracSecDec
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    treeFracSecEver
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Total Secondary Evergreen Tree Cover Fraction
+comment:           fraction of entire grid cell  that is covered by secondary evergreen trees.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time typesever 
+out_name:          treeFracSecEver
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    c3PftFrac
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Total C3 PFT Cover Fraction
+comment:           fraction of entire grid cell  that is covered by C3 PFTs (including grass, crops, and trees).
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time typec3pft
+out_name:          c3PftFrac
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    c4PftFrac
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Total C4 PFT Cover Fraction
+comment:           fraction of entire grid cell  that is covered by C4 PFTs (including grass and crops).
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time typec4pft
+out_name:          c4PftFrac
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    rGrowth
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_upward_carbon_mass_flux_due_to_plant_respiration_for_biomass_growth
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass Flux into Atmosphere due to Growth Autotrophic Respiration on Land
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          rGrowth
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:    rMaint
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_upward_carbon_mass_flux_due_to_plant_respiration_for_biomass_maintenance
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass Flux into Atmosphere due to Maintenance Autotrophic Respiration on Land
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          rMaint
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:    nppLeaf
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     net_primary_productivity_of_carbon_accumulated_in_leaves
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass Flux due to NPP Allocation to Leaf
+comment:           This is the rate of carbon uptake by leaves due to NPP
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          nppLeaf
+type:              real
+positive:          down
+!----------------------------------
+!
+
+!============
+variable_entry:    nppWood
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     net_primary_productivity_of_carbon_accumulated_in_wood
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass Flux due to NPP Allocation to Wood
+comment:           This is the rate of carbon uptake by wood due to NPP
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          nppWood
+type:              real
+positive:          down
+!----------------------------------
+!
+
+!============
+variable_entry:    nppRoot
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     net_primary_productivity_of_carbon_accumulated_in_roots
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Carbon Mass Flux due to NPP Allocation to Roots
+comment:           This is the rate of carbon uptake by roots due to NPP
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          nppRoot
+type:              real
+positive:          down
+!----------------------------------
+!
+
+!============
+variable_entry:    nep
+!============
+modeling_realm:    land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_net_downward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_all_land_processes_excluding_anthropogenic_land_use_change
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Net Carbon Mass Flux out of Atmophere due to Net Ecosystem Productivity on Land.
+comment:           Natural flux of CO2 (expressed as a mass flux of carbon) from the atmosphere to the land calculated as the difference between uptake associated will photosynthesis and the release of CO2 from the sum of plant and soil respiration and fire.  Positive flux is into the land.  emissions from natural fires + human ignition fires as calculated by the fire module of the DGVM, but excluding any CO2 flux from fire included in fLuc, defined below (CO2 Flux to Atmosphere from Land Use Change).
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          nep
+type:              real
+positive:          down
+!----------------------------------
+!
+
+!============
+variable_entry:    snc
+!============
+modeling_realm:    landIce land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_snow_area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Snow Area Fraction
+comment:           Fraction of each grid cell that is occupied by snow that rests on land portion of cell.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          snc
+type:              real
+valid_min:         0
+valid_max:         105
+ok_min_mean_abs:   -29.01
+ok_max_mean_abs:   78.46
+!----------------------------------
+!
+
+!============
+variable_entry:    snw
+!============
+modeling_realm:    landIce land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_snow_amount
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Surface Snow Amount
+comment:           Computed as the mass of surface snow on the land portion of the grid cell divided by the land area in the grid cell; reported as 0.0 where the land fraction is 0; excluded is snow on vegetation canopy or on sea ice.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          snw
+type:              real
+valid_min:         -0.007542
+valid_max:         9.555e+05
+ok_min_mean_abs:   -6025
+ok_max_mean_abs:   1.213e+04
+!----------------------------------
+!
+
+!============
+variable_entry:    snd
+!============
+modeling_realm:    landIce land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_snow_thickness
+units:             m
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Snow Depth
+comment:           where land over land, this is computed as the mean thickness of snow in the land portion of the grid cell (averaging over the entire land portion, including the snow-free fraction).  Reported as 0.0 where the land fraction is 0.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          snd
+type:              real
+valid_min:         0
+valid_max:         962.9
+ok_min_mean_abs:   -1.961
+ok_max_mean_abs:   4.503
+!----------------------------------
+!
+
+!============
+variable_entry:    lwsnl
+!============
+modeling_realm:    landIce land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     liquid_water_content_of_snow_layer
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Liquid Water Content of Snow Layer
+comment:           where land over land: this is computed as the total mass of liquid water contained interstitially within the snow layer of the land portion of a grid cell divided by the area of the land portion of the cell.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          lwsnl
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    sootsn
+!============
+modeling_realm:    landIce land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     soot_content_of_surface_snow
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Snow Soot Content
+comment:           the entire land portion of the grid cell is considered, with snow soot content set to 0.0 in regions free of snow.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          sootsn
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    agesno
+!============
+modeling_realm:    landIce land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     age_of_surface_snow
+units:             day
+cell_methods:      time: mean (with samples weighted by snow mass) area: mean where land
+cell_measures:     area: areacella
+long_name:         Snow Age
+comment:           When computing the time-mean here, the time samples, weighted by the mass of snow on the land portion of the grid cell, are accumulated and then divided by the sum of the weights.  Reported as ""missing in regions free of snow on land.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          agesno
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    tsn
+!============
+modeling_realm:    landIce land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     temperature_in_surface_snow
+units:             K
+cell_methods:      time: mean (with samples weighted by snow mass) area: mean where land
+cell_measures:     area: areacella
+long_name:         Snow Internal Temperature
+comment:           This temperature is averaged over all the snow in the grid cell that rests on land or land ice.  When computing the time-mean here, the time samples, weighted by the mass of snow on the land portion of the grid cell, are accumulated and then divided by the sum of the weights.   Reported as ""missing in regions free of snow on land.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          tsn
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    snm
+!============
+modeling_realm:    landIce land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_snow_melt_flux
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Surface Snow Melt
+comment:           Computed as the total surface melt water on the land portion of the grid cell divided by the land area in the grid cell; report as 0.0 for snow-free land regions; report as 0.0 where the land fraction is 0.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          snm
+type:              real
+valid_min:         0
+valid_max:         0.0003926
+ok_min_mean_abs:   -2.092e-06
+ok_max_mean_abs:   6.123e-06
+!----------------------------------
+!
+
+!============
+variable_entry:    sbl
+!============
+modeling_realm:    landIce land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_snow_and_ice_sublimation_flux
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Surface Snow and Ice Sublimation Flux
+comment:           The snow and ice sublimation flux is the loss of snow and ice mass resulting from their conversion to water vapor.  Computed as the total sublimation on the land portion of the grid cell divided by the land area in the grid cell; reported as 0.0 for snow-free land regions; reported as 0.0 where the land fraction is 0.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          sbl
+type:              real
+valid_min:         -0.004959
+valid_max:         0.0009936
+ok_min_mean_abs:   -5.521e-05
+ok_max_mean_abs:   9.61e-05
+!----------------------------------
+!
+
+!============
+variable_entry:    hfdsn
+!============
+modeling_realm:    landIce land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_downward_heat_flux_in_snow
+units:             W m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Downward Heat Flux into Snow Where Land over Land
+comment:           the net downward heat flux from the atmosphere into the snow that lies on land divided by the land area in the grid cell; reported as 0.0 for snow-free land regions or where the land fraction is 0.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          hfdsn
+type:              real
+positive:          down
+!----------------------------------
+!
+
+!============
+variable_entry:    tpf
+!============
+modeling_realm:    landIce land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     permafrost_layer_thickness
+units:             m
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Permafrost Layer Thickness
+comment:           where land over land: This is the mean thickness of the permafrost layer in the land portion of the grid cell.  Reported as 0.0 in permafrost-free regions.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          tpf
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    pflw
+!============
+modeling_realm:    landIce land
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     liquid_water_content_of_permafrost_layer
+units:             kg m-2
+cell_methods:      time: mean area: mean where land
+cell_measures:     area: areacella
+long_name:         Liquid Water Content of Permafrost Layer
+comment:           ""where land over land"", i.e., this is the total mass of liquid water contained within the permafrost layer within the land portion of a grid cell divided by the area of the land portion of the cell.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          pflw
+type:              real
+!----------------------------------
+!
+
+
+!============
+variable_entry:    sic
+!============
+modeling_realm:    seaIce ocean
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     sea_ice_area_fraction
+units:             %
+cell_methods:      time: mean
+cell_measures:     area: areacello
+long_name:         Sea Ice Area Fraction
+comment:           fraction of grid cell covered by sea ice.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          sic
+type:              real
+valid_min:         -0.000225
+valid_max:         166.1
+ok_min_mean_abs:   -13.33
+ok_max_mean_abs:   36.65
+!----------------------------------
+!
+
+!============
+variable_entry:    sit
+!============
+modeling_realm:    seaIce ocean
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     sea_ice_thickness
+units:             m
+cell_methods:      time: mean area: mean where sea
+cell_measures:     area: areacello
+long_name:         Sea Ice Thickness
+comment:           the mean thickness of sea ice in the ocean portion of the grid cell (averaging over the entire ocean portion, including the ice-free fraction).  Reported as 0.0 in regions free of sea ice.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          sit
+type:              real
+valid_min:         -0.006698
+valid_max:         104.4
+ok_min_mean_abs:   -0.9217
+ok_max_mean_abs:   2.582
+!----------------------------------
+!
+
+!============
+variable_entry:    sim
+!============
+modeling_realm:    seaIce ocean
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     sea_ice_and_surface_snow_amount
+units:             kg m-2
+cell_methods:      time: mean area: mean where sea
+cell_measures:     area: areacello
+long_name:         Sea Ice Plus Surface Snow Amount
+comment:           the  mass per unit area of sea ice plus snow in the ocean portion of the grid cell (averaging over the entire ocean portion, including the ice-free fraction).  Reported as 0.0 in regions free of sea ice.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          sim
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    evap
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     water_evaporation_flux
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where sea_ice over sea
+cell_measures:     area: areacello
+long_name:         Water Evaporation Flux from Sea Ice
+comment:           the average rate that water mass evaporates (or sublimates) from the sea ice surface (i.e., kg/s) divided by the area of the ocean (i.e., open ocean + sea ice) portion of the grid cell. This quantity, multiplied both by the oean area of the grid cell and by the length of the month, should yield the total mass of water evaporated (or sublimated) from the sea ice.  Reported as 0.0 in regions free of sea ice.  [This was computed differently in CMIP3.]
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          evap
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:    ialb
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     sea_ice_albedo
+units:             1
+cell_methods:      time: mean area: mean where sea_ice
+cell_measures:     area: areacello
+long_name:         Sea Ice Albedo
+comment:           "Reported as ""missing"" if there is no sunlight or if a region is free of sea ice. "
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          ialb
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    ssi
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     sea_ice_salinity
+units:             psu
+cell_methods:      time: mean (weighted by mass of sea ice)
+cell_measures:     area: areacello
+long_name:         Sea Ice Salinity
+comment:           When computing the time-mean here, the time-samples, weighted by the mass of sea ice in the grid cell, are accumulated and then divided by the sum of the weights.  Reported as ""missing"" in regions free of sea ice. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          ssi
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    tsice
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_temperature
+units:             K
+cell_methods:      time: mean (weighted by area of sea ice)
+cell_measures:     area: areacello
+long_name:         Surface Temperature of Sea Ice
+comment:           When computing the time-mean here, the time-samples, weighted by the area of sea ice in the grid cell, are accumulated and then divided by the sum of the weights.  Reported as ""missing"" in regions free of sea ice.  Note this will be the surface snow temperature in regions where snow covers the sea ice.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          tsice
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    tsnint
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     sea_ice_surface_temperature
+units:             K
+cell_methods:      time: mean (weighted by area of snow-covered sea ice)
+cell_measures:     area: areacello
+long_name:         Temperature at Interface Between Sea Ice and Snow
+comment:           When computing the time-mean here, the time-samples, weighted by the area of snow-covered sea ice in the grid cell, are accumulated and then divided by the sum of the weights.  Reported as ""missing"" in regions free of snow-covered sea ice. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          tsnint
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    ageice
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     age_of_sea_ice
+units:             years
+cell_methods:      time: mean (weighted b mass of sea ice)
+cell_measures:     area: areacello
+long_name:         Age of Sea Ice
+comment:           When computing the time-mean here, the time samples, weighted by the mass of sea ice in the grid cell, are accumulated and then divided by the sum of the weights.  Reported as ""missing"" in regions free of sea ice. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          ageice
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    grFrazil
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     tendency_of_sea_ice_amount_due_to_frazil_ice_accumulation_in_leads
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where sea
+cell_measures:     area: areacello
+long_name:         Frazil Sea Ice Growth (Leads) Rate
+comment:           the rate of change of sea ice mass due to frazil sea ice formation divided by the area of the ocean portion of the grid cell.  Reported as 0.0 in regions free of sea ice.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          grFrazil
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    grCongel
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     tendency_of_sea_ice_amount_due_to_congelation_ice_accumulation
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where sea
+cell_measures:     area: areacello
+long_name:         Congelation Sea Ice Growth Rate
+comment:           the rate of change of sea ice mass due to congelation sea ice divided by the area of the ocean portion of the grid cell.  Reported as 0.0 in regions free of sea ice.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          grCongel
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:     grLateral
+!============
+modeling_realm:     seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_sea_ice_amount_due_to_lateral_growth_of_ice_floes
+units:              kg m-2 s-1
+cell_methods:       time: mean area: mean where sea
+cell_measures:      area: areacello
+long_name:          Lateral Sea Ice Growth Rate
+comment:            the rate of change of sea ice mass due to lateral growth alone of the sea ice divided by the area of the ocean portion of the grid cell.  Reported as 0.0 in regions free of sea ice.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time
+out_name:           grLateral
+type:               real
+!----------------------------------
+!
+
+!============
+variable_entry:     snoToIce
+!============
+modeling_realm:     seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_sea_ice_amount_due_to_snow_conversion
+units:              kg m-2 s-1
+cell_methods:       time: mean area: mean where sea
+cell_measures:      area: areacello
+long_name:          Snow-Ice Formation Rate
+comment:            the rate of change of sea ice mass due to transformation of snow to sea ice, divided by the area of the ocean portion of the grid cell.  Reported as 0.0 in regions free of snow-covered sea ice.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time
+out_name:           snoToIce
+type:               real
+!----------------------------------
+!
+
+!============
+variable_entry:     snomelt
+!============
+modeling_realm:     seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      surface_snow_melt_flux
+units:              kg m-2 s-1
+cell_methods:       time: mean area: mean where sea
+cell_measures:      area: areacello
+long_name:          Snow Melt Rate
+comment:            the rate of change of snow mass  due to melting, divided by the area of the ocean portion of the grid cell.  Reported as 0.0 in regions free of sea ice.  Includes falling snow that melts on impact with the surface. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time
+out_name:           snomelt
+type:               real
+!----------------------------------
+!
+
+!============
+variable_entry:     tmelt
+!============
+modeling_realm:     seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_sea_ice_amount_due_to_surface_melting
+units:              kg m-2 s-1
+cell_methods:       time: mean area: mean where sea
+cell_measures:      area: areacello
+long_name:          Rate of Melt at Upper Surface of Sea Ice
+comment:            the rate of change of sea ice mass due to melting at its upper surface, divided by the area of the ocean portion of the grid cell.  Reported as 0.0 in regions free of sea ice. Does not include rate of change of snow mass.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time
+out_name:           tmelt
+type:               real
+!----------------------------------
+!
+
+!============
+variable_entry:     bmelt
+!============
+modeling_realm:     seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_sea_ice_amount_due_to_basal_melting
+units:              kg m-2 s-1
+cell_methods:       time: mean area: mean where sea
+cell_measures:      area: areacello
+long_name:          Rate of Melt at Sea Ice Base
+comment:            the rate of change of sea ice mass due to melting at its lower surface, divided by the area of the ocean portion of the grid cell.  Reported as 0.0 in regions free of sea ice. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time
+out_name:           bmelt
+type:               real
+!----------------------------------
+!
+
+!============
+variable_entry:     hcice
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     integral_of_sea_ice_temperature_wrt_depth_expressed_as_heat_content
+units:             J m-2
+cell_methods:      time: mean (weighted by mass of sea ice)
+cell_measures:     area: areacello
+long_name:         Sea Ice Heat Content
+comment:           Ice at 0 Celsius is assumed taken to have a heat content of 0 J.  When averaging over time, this quantity is weighted by the mass of sea ice.   Reported as ""missing in regions free of sea ice.  Does not include heat content of snow.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:           hcice
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:     rsdssi
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_downwelling_shortwave_flux_in_air
+units:             W m-2
+cell_methods:      time: mean area: mean where sea_ice over sea
+cell_measures:     area: areacello
+long_name:         Downwelling Shortwave over Sea Ice
+comment:           the downwelling shortwave flux in regions of sea ice divided by the area of the ocean portion of the grid cell.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:           rsdssi
+type:              real
+positive:          down
+!----------------------------------
+!
+
+!============
+variable_entry:     rsussi
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_upwelling_shortwave_flux_in_air
+units:             W m-2
+cell_methods:      time: mean area: mean where sea_ice over sea
+cell_measures:     area: areacello
+long_name:         Upward Shortwave over Sea Ice
+comment:           the upward shortwave flux in regions of sea ice divided by the area of the ocean portion of the grid cell.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:           rsussi
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:     rldssi
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_downwelling_longwave_flux_in_air
+units:             W m-2
+cell_methods:      time: mean area: mean where sea_ice over sea
+cell_measures:     area: areacello
+long_name:         Downwelling Long Wave over Sea Ice
+comment:           the downwelling longwave flux in regions of sea ice divided by the area of the ocean portion of the grid cell.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:           rldssi
+type:              real
+positive:          down
+!----------------------------------
+!
+
+!============
+variable_entry:     rlussi
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_upwelling_longwave_flux_in_air
+units:             W m-2
+cell_methods:      time: mean area: mean where sea_ice over sea
+cell_measures:     area: areacello
+long_name:         Upward Long Wave over Sea Ice
+comment:           the upward longwave flux in regions of sea ice divided by the area of the ocean portion of the grid cell.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:           rlussi
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:     hfssi
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_upward_sensible_heat_flux
+units:             W m-2
+cell_methods:      time: mean area: mean where sea_ice over sea
+cell_measures:     area: areacello
+long_name:         Surface Upward Sensible Heat Flux over Sea Ice
+comment:           the upward sensible heat flux in regions of sea ice divided by the area of the ocean portion of the grid cell.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:           hfssi
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:     hflssi
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_upward_latent_heat_flux
+units:             W m-2
+cell_methods:      time: mean area: mean where sea_ice over sea
+cell_measures:     area: areacello
+long_name:         Surface Upward Latent Heat Flux over Sea Ice
+comment:           the upward latent heat flux in regions of sea ice divided by the area of the ocean portion of the grid cell.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:           hflssi
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:    sblsi
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_snow_and_ice_sublimation_flux
+units:             kg m-2 s-1
+cell_methods:      time: mean area: mean where sea_ice over sea
+cell_measures:     area: areacello
+long_name:         Sublimation over Sea Ice
+comment:           the upward flux of water vapor to the atmosphere due to sublimation of snow and sea  ice in regions of sea ice divided by the area of the ocean portion of the grid cell.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          sblsi
+type:              real
+positive:          up
+!----------------------------------
+!
+
+!============
+variable_entry:    transix
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     sea_ice_x_transport
+units:             kg s-1
+cell_methods:      time: mean
+long_name:         X-Component of Sea Ice Mass Transport
+comment:           The sea ice mass transport is 0.0 in ice-free regions of the ocean.  Snow is included in calculation of mass.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          transix
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    transiy
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     sea_ice_y_transport
+units:             kg s-1
+cell_methods:      time: mean
+long_name:         Y-Component of Sea Ice Mass Transport
+comment:           The sea ice mass transport is 0.0 in ice-free regions of the ocean.  Snow is included in calculation of mass.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          transiy
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    transifs
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     sea_ice_transport_across_line
+units:             kg s-1
+cell_methods:      time: mean
+long_name:         Sea Ice Mass Transport Through Fram Strait
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        time
+out_name:          transifs
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    strairx
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_downward_x_stress
+units:             N m-2
+cell_methods:      time: mean (weighted by area of sea ice)
+long_name:         X-Component of Atmospheric Stress On Sea Ice
+comment:           When computing the time-mean here, the time samples, weighted by the area of sea ice, are accumulated and then divided by the sum of the weights.   Reported as ""missing"" in regions free of sea ice. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          strairx
+type:              real
+positive:          down
+!----------------------------------
+!
+
+!============
+variable_entry:    strairy
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_downward_y_stress
+units:             N m-2
+cell_methods:      time: mean (weighted by area of sea ice)
+long_name:         Y-Component of Atmospheric Stress On Sea Ice
+comment:           When computing the time-mean here, the time samples, weighted by the area of sea ice, are accumulated and then divided by the sum of the weights.   Reported as ""missing"" in regions free of sea ice. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          strairy
+type:              real
+positive:          down
+!----------------------------------
+!
+
+!============
+variable_entry:    strocnx
+!============
+modeling_realm:    seaIce ocean
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     upward_x_stress_at_sea_ice_base
+units:             N m-2
+cell_methods:      time: mean (weighted by area of sea ice)
+long_name:         X-Component of Ocean Stress On Sea Ice
+comment:           When computing the time-mean here, the time samples, weighted by the area of sea ice, are accumulated and then divided by the sum of the weights.   Report as ""missing"" in regions free of sea ice. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          strocnx
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    strocny
+!============
+modeling_realm:    seaIce ocean
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     upward_y_stress_at_sea_ice_base
+units:             N m-2
+cell_methods:      time: mean (weighted by area of sea ice)
+long_name:         Y-Component of Ocean Stress On Sea Ice
+comment:           When computing the time-mean here, the time samples, weighted by the area of sea ice, are accumulated and then divided by the sum of the weights.   Reported as ""missing"" in regions free of sea ice. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          strocny
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    streng
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     compressive_strength_of_sea_ice
+units:             N m-1
+cell_methods:      time: mean (weighted by area of sea ice)
+cell_measures:     area: areacello
+long_name:         Compressive Sea Ice Strength
+comment:           When computing the time-mean here, the time samples, weighted by the area of sea ice, are accumulated and then divided by the sum of the weights.   Reported as ""missing"" in regions free of sea ice. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          streng
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    divice
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     divergence_of_sea_ice_velocity
+units:             s-1
+cell_methods:      time: mean (weighted by area of sea ice)
+cell_measures:     area: areacello
+long_name:         Strain Rate Divergence of Sea Ice
+comment:           When computing the time-mean here, the time samples, weighted by the area of sea ice, are accumulated and then divided by the sum of the weights.   Reported as ""missing"" in regions free of sea ice. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          divice
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    eshrice
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     eastward_derivative_of_northward_sea_ice_velocity
+units:             s-1
+cell_methods:      time: mean (weighted by area of sea ice)
+cell_measures:     area: areacello
+long_name:         Eastward Derivative of Northward Sea Ice Velocity
+comment:           When computing the time-mean here, the time samples, weighted by the area of sea ice, are accumulated and then divided by the sum of the weights.   Reported as ""missing"" in regions free of sea ice. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          eshrice
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    nshrice
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     northward_derivative_of_eastward_sea_ice_velocity
+units:             s-1
+cell_methods:      time: mean (weighted by area of sea ice)
+cell_measures:     area: areacello
+long_name:         Northward Derivative of Eastward Sea Ice Velocity
+comment:           When computing the time-mean here, the time samples, weighted by the area of sea ice, are accumulated and then divided by the sum of the weights.   Reported as ""missing"" in regions free of sea ice. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          nshrice
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    ridgice
+!============
+modeling_realm:    seaIce
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     tendency_of_sea_ice_area_fraction_due_to_ridging
+units:             s-1
+cell_methods:      time: mean (weighted by area of sea ice)
+cell_measures:     area: areacello
+long_name:         Sea Ice Ridging Rate
+comment:           When computing the time-mean here, the time samples, weighted by the area of sea ice, are accumulated and then divided by the sum of the weights.   Reported as ""missing"" in regions free of sea ice. 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          ridgice
+type:              real
+!----------------------------------
+!
+
+
+!============
+variable_entry:    tas
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     air_temperature
+units:             K
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Near-Surface Air Temperature
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time height2m
+out_name:          tas
+type:              real
+valid_min:         180.6
+valid_max:         335.1
+ok_min_mean_abs:   262.4
+ok_max_mean_abs:   293
+!----------------------------------
+!
+
+!============
+variable_entry:    ts
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_temperature
+units:             K
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Surface Temperature
+comment:           ""skin"" temperature (i.e., SST for open ocean)
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          ts
+type:              real
+valid_min:         176.8
+valid_max:         339.6
+ok_min_mean_abs:   262.8
+ok_max_mean_abs:   293.3
+!----------------------------------
+!
+
+!============
+variable_entry:    psl
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     air_pressure_at_sea_level
+units:             Pa
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Sea Level Pressure
+comment:           not, in general, the same as surface pressure
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          psl
+type:              real
+valid_min:         9.122e+04
+valid_max:         1.137e+05
+ok_min_mean_abs:   9.57e+04
+ok_max_mean_abs:   1.063e+05
+!----------------------------------
+!
+
+!============
+variable_entry:    ps
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_air_pressure
+units:             Pa
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Surface Air Pressure
+comment:           not, in general, the same as mean sea-level pressure
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          ps
+type:              real
+valid_min:         4.791e+04
+valid_max:         1.119e+05
+ok_min_mean_abs:   9.165e+04
+ok_max_mean_abs:   1.019e+05
+!----------------------------------
+!
+
+!============
+variable_entry:    uas
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     eastward_wind
+units:             m s-1
+cell_methods:      time: mean
+long_name:         Eastward Near-Surface Wind
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time height10m
+out_name:          uas
+type:              real
+valid_min:         -19.01
+valid_max:         18.68
+ok_min_mean_abs:   1.668
+ok_max_mean_abs:   4.106
+!----------------------------------
+!
+
+!============
+variable_entry:    vas
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     northward_wind
+units:             m s-1
+cell_methods:      time: mean
+long_name:         Northward Near-Surface Wind
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time height10m
+out_name:          vas
+type:              real
+valid_min:         -18.04
+valid_max:         22.84
+ok_min_mean_abs:   1.065
+ok_max_mean_abs:   2.678
+!----------------------------------
+!
+
+!============
+variable_entry:    huss
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     specific_humidity
+units:             1
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Near-Surface Specific Humidity
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time height2m
+out_name:          huss
+type:              real
+valid_min:         -7.21e-06
+valid_max:         0.02992
+ok_min_mean_abs:   0.006391
+ok_max_mean_abs:   0.008749
+!----------------------------------
+!
+
+!============
+variable_entry:    pr
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     precipitation_flux
+units:             kg m-2 s-1
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Precipitation
+comment:           at surface; includes both liquid and solid phases from all types of clouds (both large-scale and convective)
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          pr
+type:              real
+valid_min:         0
+valid_max:         0.001254
+ok_min_mean_abs:   2.156e-05
+ok_max_mean_abs:   3.215e-05
+!----------------------------------
+!
+
+!============
+variable_entry:    prsn
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     snowfall_flux
+units:             kg m-2 s-1
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Snowfall Flux
+comment:           at surface; includes precipitation of all forms of water in the solid phase
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          prsn
+type:              real
+valid_min:         0
+valid_max:         0.0002987
+ok_min_mean_abs:   1.449e-06
+ok_max_mean_abs:   6.11e-06
+!----------------------------------
+!
+
+!============
+variable_entry:    prc
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     convective_precipitation_flux
+units:             kg m-2 s-1
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Convective Precipitation
+comment:           at surface; includes both liquid and solid phases.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          prc
+type:              real
+valid_min:         0
+valid_max:         0.0006323
+ok_min_mean_abs:   -2.528e-06
+ok_max_mean_abs:   3.209e-05
+!----------------------------------
+!
+
+!============
+variable_entry:    evspsbl
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     water_evaporation_flux
+units:             kg m-2 s-1
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Evaporation
+comment:           at surface; flux of water into the atmosphere due to conversion of both liquid and solid phases to vapor (from underlying surface and vegetation)
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          evspsbl
+type:              real
+!----------------------------------
+!
+
+!============
+variable_entry:    tauu
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_downward_eastward_stress
+units:             Pa
+cell_methods:      time: mean
+long_name:         Surface Downward Eastward Wind Stress
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          tauu
+type:              real
+positive:          down
+valid_min:         -2.729
+valid_max:         2.934
+ok_min_mean_abs:   0.03979
+ok_max_mean_abs:   0.1065
+!----------------------------------
+!
+
+!============
+variable_entry:    tauv
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_downward_northward_stress
+units:             Pa
+cell_methods:      time: mean
+long_name:         Surface Downward Northward Wind Stress
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          tauv
+type:              real
+positive:          down
+valid_min:         -2.472
+valid_max:         2.527
+ok_min_mean_abs:   0.01447
+ok_max_mean_abs:   0.08134
+!----------------------------------
+!
+
+!============
+variable_entry:    hfls
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_upward_latent_heat_flux
+units:             W m-2
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Surface Upward Latent Heat Flux
+comment:           includes both evaporation and sublimation
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          hfls
+type:              real
+positive:          up
+valid_min:         -76.77
+valid_max:         790.7
+ok_min_mean_abs:   50.39
+ok_max_mean_abs:   73.2
+!----------------------------------
+!
+
+!============
+variable_entry:    hfss
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_upward_sensible_heat_flux
+units:             W m-2
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Surface Upward Sensible Heat Flux
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          hfss
+type:              real
+positive:          up
+valid_min:         -264.5
+valid_max:         844.8
+ok_min_mean_abs:   10.7
+ok_max_mean_abs:   34.84
+!----------------------------------
+!
+
+!============
+variable_entry:    rlds
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_downwelling_longwave_flux_in_air
+units:             W m-2
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Surface Downwelling Longwave Radiation
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          rlds
+type:              real
+positive:          down
+valid_min:         30.71
+valid_max:         520.5
+ok_min_mean_abs:   271.2
+ok_max_mean_abs:   323.6
+!----------------------------------
+!
+
+!============
+variable_entry:    rlus
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_upwelling_longwave_flux_in_air
+units:             W m-2
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Surface Upwelling Longwave Radiation
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          rlus
+type:              real
+positive:          up
+valid_min:         43.75
+valid_max:         658
+ok_min_mean_abs:   325.6
+ok_max_mean_abs:   376.3
+!----------------------------------
+!
+
+!============
+variable_entry:    rsds
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_downwelling_shortwave_flux_in_air
+units:             W m-2
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Surface Downwelling Shortwave Radiation
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          rsds
+type:              real
+positive:          down
+valid_min:         -0.002946
+valid_max:         524.4
+ok_min_mean_abs:   143.9
+ok_max_mean_abs:   181.6
+!----------------------------------
+!
+
+!============
+variable_entry:    rsus
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_upwelling_shortwave_flux_in_air
+units:             W m-2
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Surface Upwelling Shortwave Radiation
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          rsus
+type:              real
+positive:          up
+valid_min:         -0.006589
+valid_max:         422.2
+ok_min_mean_abs:   26.22
+ok_max_mean_abs:   43.77
+!----------------------------------
+!
+
+!============
+variable_entry:    rsdscs
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_downwelling_shortwave_flux_in_air_assuming_clear_sky
+units:             W m-2
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Surface Downwelling Clear-Sky Shortwave Radiation
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          rsdscs
+type:              real
+positive:          down
+valid_min:         -1.748e+30
+valid_max:         522.4
+ok_min_mean_abs:   206.9
+ok_max_mean_abs:   239
+!----------------------------------
+!
+
+!============
+variable_entry:    rsuscs
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_upwelling_shortwave_flux_in_air_assuming_clear_sky
+units:             W m-2
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Surface Upwelling Clear-Sky Shortwave Radiation
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          rsuscs
+type:              real
+positive:          up
+valid_min:         -0.01446
+valid_max:         462.2
+ok_min_mean_abs:   31.65
+ok_max_mean_abs:   61.59
+!----------------------------------
+!
+
+!============
+variable_entry:    rldscs
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_downwelling_longwave_flux_in_air_assuming_clear_sky
+units:             W m-2
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Surface Downwelling Clear-Sky Longwave Radiation
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          rldscs
+type:              real
+positive:          down
+valid_min:         33.55
+valid_max:         543.6
+ok_min_mean_abs:   238.6
+ok_max_mean_abs:   293.8
+!----------------------------------
+!
+
+!============
+variable_entry:    rsdt
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     toa_incoming_shortwave_flux
+units:             W m-2
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         TOA Incident Shortwave Radiation
+comment:           at the top of the atmosphere
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          rsdt
+type:              real
+positive:          down
+valid_min:         0
+valid_max:         580.4
+ok_min_mean_abs:   282.6
+ok_max_mean_abs:   315.8
+!----------------------------------
+!
+
+!============
+variable_entry:     rls 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      surface_net_downward_longwave_flux 
+units:              W m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Net Longwave Radiation At The Ground 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           rls 
+type:               real 
+!----------------------------------
+!
+
+!============
+variable_entry:     rst 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      toa_net_downward_shortwave_flux 
+units:              W m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Heat Absorbed By Earth-Atmosphere System 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           rst 
+type:               real 
+!----------------------------------
+!
+
+!============
+variable_entry:     rss 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      surface_net_downward_shortwave_flux 
+units:              W m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Solar Heat Absorbed by Ground 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           rss 
+type:               real 
+!----------------------------------
+!
+
+!============
+variable_entry:     rsut
+!============
+modeling_realm:     atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      toa_outgoing_shortwave_flux
+units:              W m-2
+cell_methods:       time: mean
+cell_measures:      area: areacella
+long_name:          TOA Outgoing Shortwave Radiation
+comment:            at the top of the atmosphere
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time
+out_name:           rsut
+type:               real
+positive:           up
+valid_min:          -0.02689
+valid_max:          421.9
+ok_min_mean_abs:    96.72
+ok_max_mean_abs:    114.1
+!----------------------------------
+!
+
+!============
+variable_entry:     rlut
+!============
+modeling_realm:     atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      toa_outgoing_longwave_flux
+units:              W m-2
+cell_methods:       time: mean
+cell_measures:      area: areacella
+long_name:          TOA Outgoing Longwave Radiation
+comment:            at the top of the atmosphere (to be compared with satellite measurements)
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time
+out_name:           rlut
+type:               real
+positive:           up
+valid_min:          67.48
+valid_max:          383.2
+ok_min_mean_abs:    207.4
+ok_max_mean_abs:    234.4
+!----------------------------------
+!
+
+!============
+variable_entry:     rlutcs
+!============
+modeling_realm:     atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      toa_outgoing_longwave_flux_assuming_clear_sky
+units:              W m-2
+cell_methods:       time: mean
+cell_measures:      area: areacella
+long_name:          TOA Outgoing Clear-Sky Longwave Radiation
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time
+out_name:           rlutcs
+type:               real
+positive:           up
+valid_min:          70.59
+valid_max:          377.5
+ok_min_mean_abs:    228.9
+ok_max_mean_abs:    260.4
+!----------------------------------
+!
+
+!============
+variable_entry:     rsutcs
+!============
+modeling_realm:     atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      toa_outgoing_shortwave_flux_assuming_clear_sky
+units:              W m-2
+cell_methods:       time: mean
+cell_measures:      area: areacella
+long_name:          TOA Outgoing Clear-Sky Shortwave Radiation
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time
+out_name:           rsutcs
+type:               real
+positive:           up
+valid_min:          0
+valid_max:          444
+ok_min_mean_abs:    54.7
+ok_max_mean_abs:    73.36
+!----------------------------------
+!
+
+!============
+variable_entry:     prw
+!============
+modeling_realm:     atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_water_vapor_content
+units:              kg m-2
+cell_methods:       time: mean
+cell_measures:      area: areacella
+long_name:          Water Vapor Path
+comment:            vertically integrated through the atmospheric column
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time
+out_name:           prw
+type:               real
+valid_min:          -0.0006775
+valid_max:          78.04
+ok_min_mean_abs:    12.75
+ok_max_mean_abs:    23.09
+!----------------------------------
+!
+
+!============
+variable_entry:     clt
+!============
+modeling_realm:     atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      cloud_area_fraction
+units:              %
+cell_methods:       time: mean
+cell_measures:      area: areacella
+long_name:          Total Cloud Fraction
+comment:            for the whole atmospheric column, as seen from the surface or the top of the atmosphere. Include both large-scale and convective cloud.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time
+out_name:           clt
+type:               real
+valid_min:          -0.0001822
+valid_max:          105
+ok_min_mean_abs:    39.37
+ok_max_mean_abs:    84.98
+!----------------------------------
+!
+
+!============
+variable_entry:     clwvi
+!============
+modeling_realm:     atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_cloud_condensed_water_content
+units:              kg m-2
+cell_methods:       time: mean
+cell_measures:      area: areacella
+long_name:          Condensed Water Path
+comment:            mass of condensed (liquid + ice) water in the column divided by the area of the column (not just the area of the cloudy portion of the column). Includes precipitating hydrometeors ONLY if the precipitating hydrometeor affects the calculation of radiative transfer in model.  
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time
+out_name:           clwvi
+type:               real
+valid_min:          -3.827e-06
+valid_max:          3.364
+ok_min_mean_abs:    -0.03549
+ok_max_mean_abs:    0.2846
+!----------------------------------
+!
+
+!============
+variable_entry:     clivi
+!============
+modeling_realm:     atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_cloud_ice_content
+units:              kg m-2
+cell_methods:       time: mean
+cell_measures:      area: areacella
+long_name:          Ice Water Path
+comment:            mass of ice water in the column divided by the area of the column (not just the area of the cloudy portion of the column). Includes precipitating frozen hydrometeors ONLY if the precipitating hydrometeor affects the calculation of radiative transfer in model.  
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time
+out_name:           clivi
+type:               real
+valid_min:          -1.872e-06
+valid_max:          1.535
+ok_min_mean_abs:    -0.0348
+ok_max_mean_abs:    0.1187
+!----------------------------------
+!
+
+!============
+variable_entry:     rtmt
+!============
+modeling_realm:     atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      net_downward_radiative_flux_at_top_of_atmosphere_model
+units:              W m-2
+cell_methods:       time: mean
+cell_measures:      area: areacella
+long_name:          Net Downward Flux at Top of Model
+comment:            i.e., at the top of that portion of the atmosphere where dynamics are explicitly treated by the model. This is reported only if it differs from the net downward radiative flux at the top of the atmosphere.
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time
+out_name:           rtmt
+type:               real
+positive:           down
+valid_min:          -232.8
+valid_max:          218.7
+ok_min_mean_abs:    76.91
+ok_max_mean_abs:    89.25
+!----------------------------------
+!
+
+!============
+variable_entry:     rnets 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      surface_net_downward_radiative_flux 
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Radiation Budget At The Ground 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           rnets 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hfns 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      surface_downward_heat_flux_in_air 
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Net Surface Energy Flux (at Ice-Atmosphere Interface Above Sea-Ice) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           hfns 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     rnett 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      toa_net_downward_longwave_flux 
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Net Longwave Emitted By Earth-Atmosphere System 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           rnett 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     an 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      surface_albedo_assuming_deep_snow ? 
+units:              - 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Snow Albedo 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           an 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     bwg 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      surface_downward_water_flux (check sign convention) 
+units:              kg m-2 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Fresh Water Flux (at Ice-Atmosphere Interface Above Sea-Ice) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           bwg 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     cfb 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Total Cloud Forcing At Ground 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           cfb 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     cflb 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Longwave Cloud Forcing At Ground 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           cflb 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     cflt 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      toa_longwave_cloud_radiative_effect 
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Longwave Cloud Forcing At TOA 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           cflt 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     cfsb 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Solar Cloud Forcing At Ground 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           cfsb 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     cfst 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      toa_shortwave_cloud_radiative_effect 
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Solar Cloud Forcing At TOA 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           cfst 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     cft 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      toa_cloud_radiative_effect 
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Total Cloud Forcing At TOA 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           cft 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     dr 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      surface_drag_coefficient_in_air 
+units:              - 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Surface Drag Coefficients 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           dr 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     fla 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_net_rate_of_absorption_of_longwave_energy 
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Net Longwave Absorbed/Emitted By Atmosphere 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           fla 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     flgc 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      surface_net_downward_longwave_flux_assuming_clear_sky 
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Net Clear-Sky Longwave Flux At Ground 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           flgc 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     flgg 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Net Longwave Flux Across Soil Surface 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           flgg 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     flgn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Net Shortwave Flux Into Vegetation 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           flgn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     flgv 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Net Longwave Flux Into Vegetation 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           flgv 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     fltc 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      toa_net_downward_longwave_flux_assuming_clear_sky 
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Net Clear-Sky Longwave Flux At TOA 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           fltc 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     fsa 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_net_rate_of_absorption_of_shortwave_energy 
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Solar Flux Absorbed By Atmosphere 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           fsa 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     fsd 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Direct Beam Flux Received At The Surface 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           fsd 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     fsgg 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Net Shortwave Flux Across Soil Surface 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           fsgg 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     fsgn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Net Shortwave Flux Across Snow Surface 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           fsgn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     fsgv 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Net Shortwave Flux Into Vegetation 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           fsgv 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     fstc 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Net Clear-Sky Solar Flux At TOA 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           fstc 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     fsv 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Visible Flux Received At The Surface 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           fsv 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     fvg 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              % 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Fraction Of Canopy Over Bare Ground 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           fvg 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     fvn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              % 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Fraction Of Canopy Over Snow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           fvn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     gc 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              - 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Ground Cover, -1=land, 0=Open Water,1=Sea Ice 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           gc 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     gta 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              K 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Mean Surface Temperature (accumulated) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           gta 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hfcg 
+!============
+modeling_realm:     land 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Heat Transfer Through Soil Layers Via Percolation And Conduction 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude sdepth time 
+out_name:           hfcg 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hfcn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Heat Transfer Through Snow Via Percolation And Conduction 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           hfcn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hfcv 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Heat Transfer To Vegetation Via Precipitation Interception 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           hfcv 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hflg 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Latent Heat Flux From Soil Surface 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           hflg 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hfln 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Latent Heat Flux From Snow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           hfln 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hflv 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Latent Heat Flux From Vegetation 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           hflv 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hfsg 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Sensible Heat Flux From Soil Surface 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           hfsg 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hfsn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Latent Heat Flux From Snow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           hfsn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hfsv 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Sensible Heat Flux From Vegetation 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           hfsv 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hmfg 
+!============
+modeling_realm:     land 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Energy Used In Melting/ Freezing Of Ice/Water In Soil Layers 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude sdepth time 
+out_name:           hmfg 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hmfn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Net Shortwave Flux Into Vegetation 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           hmfn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hmfv 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Energy Used In Melting/ Freezing Of Ice/Water On Vegetation 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           hmfv 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     mv 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              kg m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Instantaneous Vegetation Canopy Mass 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           mv 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     obeg 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              W m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Net Surface Energy Flux (at Ice-Ocean Interface Below Sea-Ice) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           obeg 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     obwg 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              kg m-2 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Fresh Water Flux (at Ice-Ocean Interface Below Sea-Ice) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           obwg 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     zmla 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_boundary_layer_thickness 
+units:              m 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Height Of Planetary Boundary Layer 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           zmla 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     phis 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      surface_geopotential 
+units:              m 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Surface Geopotential 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           phis 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     pig 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              kg m-2 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Total Water Input (regardless Of Source) Reaching Soil Surface 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           pig 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     pin 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              kg m-2 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Total Water Input (regardless Of Source) Falling On Snow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           pin 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     rhon 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              kg m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Snow Density 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           rhon 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     rofn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              kg m-2 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Water Flow From Bottom Of Snow Pack 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           rofn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     rofv 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              kg m-2 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Total Water Flow From Bottom Of Vegetation Canopy 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           rofv 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     rovg 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              kg m-2 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Water Flow From Bottom Of Vegetation Canopy Onto Bare Soil 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           rovg 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     skyg 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              - 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Sky View Factor For Vegetation Over Ground 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           skyg 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     skyn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              - 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Sky View Factor For Vegetation Over Snow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           skyn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     taua 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              N m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Wind Stress Amplitude 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           taua 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tbas 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              K 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Bedrock Temperature 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tbas 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tcv 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              - 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Top Of Convection 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tcv 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tt 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              - 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Growth Index For Trees 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tt 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tv 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              K 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Canopy Temperature 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tv 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wtrg 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              kg m-2 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Gains/Losses To Surface Soil Water Because Of Freezing Of Surface Water Or Because Of Disappearance Of Vegetation Canopy 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           wtrg 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wtrn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              kg m-2 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Gains/Losses To Snow Pack Because Of Freezing Of Surface Water Or Because Of Disappearance Of Vegetation Canopy 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           wtrn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wtrv 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              kg m-2 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Intercepted Water Transferred From Vegetation Canopy To Soil Or Snow Because Of Canopy Disappearance 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           wtrv 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wvf 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              kg m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Frozen Water On Vegetation 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           wvf 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wvl 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      
+units:              kg m-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Liquid Water On Canopy 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           wvl 
+type:               real 
+!----------------------------------
+!
+
+

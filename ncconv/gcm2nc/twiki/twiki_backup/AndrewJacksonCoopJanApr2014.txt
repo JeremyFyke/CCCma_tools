@@ -1,0 +1,41 @@
+%META:TOPICINFO{author="AndrewJackson" date="1398802532" format="1.1" reprev="1.18" version="1.18"}%
+---+ Andrew Jackson Coop Jan-Apr 2014
+
+   * [[ThingsToDo][Plant Functional Types table]]
+   * Note: I used the hyde data from http://luh.umd.edu/~GCP2012/ as opposed to the data from ftp://ftp.pbl.nl/../hyde/tmp/gcp2012_best/ for the land use change. For the population density, I used the data from ftp://ftp.pbl.nl/../hyde/tmp/gcp2012_best/ because the GCP2012 data from http://luh.umd.edu/~GCP2012/ did not contain any population data.
+   * I also used iPython for some of the scripts because on my account it had the netCDF4 module. So you may need to get the netCDF4 module.
+
+---+++ Shell Practice
+
+   * [[ShellScriptPractice][Shell Script Practice]]
+
+---+++ Data Resolution Reduction
+
+   * [[ResolutionReductionAndPlot][Resolution Reduction and Plot]]
+
+---+++ Land Use Change scripts
+
+   1 [[AdjustPft][Adjust PFT]]
+   2 [[netCDF][netCDF and Plots]]
+   3 [[AndrewJacksonExtractGridData][Extract Grid Data (LUC Files)]]
+
+---+++ Extract 6 Hour Data for MET Files
+
+   * [[CreateMETFiles][Create MET Files]]
+   * [[ShiftMet][Shift MET Files Columns]]
+   * [[PlotMet][Plot MET File]]
+
+---+++ Extraction of Population data and Resolution Reduction
+
+   * [[PopulationDensityScripts][Population Density Scripts]]
+
+
+
+%META:FILEATTACHMENT{name="main_script.R" attachment="main_script.R" attr="" comment="" date="1389747012" path="main_script.R" size="3553" stream="main_script.R" tmpFilename="/tmp/QeBgPw3pcG" user="AndrewJackson" version="1"}%
+%META:FILEATTACHMENT{name="reduce_reso.R" attachment="reduce_reso.R" attr="" comment="" date="1389747025" path="reduce_reso.R" size="2795" stream="reduce_reso.R" tmpFilename="/tmp/8Hte1TI0a5" user="AndrewJackson" version="1"}%
+%META:FILEATTACHMENT{name="unzip_files.sh" attachment="unzip_files.sh" attr="" comment="" date="1389747038" path="unzip_files.sh" size="1164" stream="unzip_files.sh" tmpFilename="/tmp/Xsjkix5w1O" user="AndrewJackson" version="1"}%
+%META:FILEATTACHMENT{name="arcinfo_header.sh" attachment="arcinfo_header.sh" attr="" comment="" date="1389747048" path="arcinfo_header.sh" size="974" stream="arcinfo_header.sh" tmpFilename="/tmp/LgteboMGKZ" user="AndrewJackson" version="1"}%
+%META:FILEATTACHMENT{name="combine_crop_pasture_area_into_columns.sh" attachment="combine_crop_pasture_area_into_columns.sh" attr="" comment="" date="1389747058" path="combine_crop_pasture_area_into_columns.sh" size="2190" stream="combine_crop_pasture_area_into_columns.sh" tmpFilename="/tmp/FWpb1WmAs9" user="AndrewJackson" version="1"}%
+%META:FILEATTACHMENT{name="crop_pasture_area.R" attachment="crop_pasture_area.R" attr="" comment="" date="1389747069" path="crop_pasture_area.R" size="1921" stream="crop_pasture_area.R" tmpFilename="/tmp/8lHzYlvi9y" user="AndrewJackson" version="1"}%
+%META:FILEATTACHMENT{name="crop_pasture_plot.R" attachment="crop_pasture_plot.R" attr="" comment="" date="1389747082" path="crop_pasture_plot.R" size="1299" stream="crop_pasture_plot.R" tmpFilename="/tmp/WCZJ8uK0nH" user="AndrewJackson" version="1"}%
+%META:FILEATTACHMENT{name="land_reso.R" attachment="land_reso.R" attr="" comment="" date="1389747095" path="land_reso.R" size="3040" stream="land_reso.R" tmpFilename="/tmp/gqxGFT2qwL" user="AndrewJackson" version="1"}%

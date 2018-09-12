@@ -1,0 +1,110 @@
+%META:TOPICINFO{author="VivekArora" date="1332179401" format="1.1" version="1.12"}%
+---+++ Help notes for run names database for CCCma climate simulations
+
+This database replaces the old Twiki technology that used to track all run names and the associated
+run time diagnostics (RTD) plots. The under-the-hood technology (if you care) is a SQL database interacting
+with C programs with a Twiki interface.
+
+*Useful buttons*
+<ol>
+<li> http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ShowDataBase/edit.png - Click to edit a run's details
+<li> http://wiki.cccma.ec.gc.ca/twiki/pub/Main/DataBaseSearchResults/graph.png - Click to view a run's run time diagnostics.
+<li> http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ShowDataBase/arrow_up.png - Click to sort runnames in ascending order.
+<li> http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ShowDataBase/arrow_down.png - Click to sort runnames in descending order.
+<li> Click on a hyperlinked runname to view its details.
+</ol>
+
+These help notes are categorized depending on whether you run core/official climate simulations yourself or you are an end user of climate simulations results.
+
+---+++ I run core/official climate simulations
+%TWISTY{showlink="SHOW help notes" hidelink="HIDE help notes"  remember="on"}% 
+<p>
+<ol>
+<li>Enter a runname for the climate simulation you are about to start by clicking on the *Enter a runname into the database* link in the top menu.
+
+   <ul>Provide the necessary fields and some info about your simulation and add your runname to the database. A lot of fields in the form
+          are based on pull-down menus to make things easy. If you would like to see something in a pull down menu please ask Vivek.
+   </ul>
+
+<li> At the bottom of the *Enter a runname into the database* page you are asked if you want to automatically set up plotting run time diagnostics (RTD) for this simulation on Twiki. If yes, just
+      check the checkbox and make sure all the info is correct. The info you see in this section is written to the *CanESM_twiki_run.txt* located in */home/esm/bin_linux* directory and used to process
+     the metacode RTD plot file of the run and throw the plots on Twiki. 
+
+If you were to look at this file you will see entries like 
+
+<pre><b>ibk  Larry/Vivek  CanESM2  CBN  zeta   /home/esm/bin_linux/generic_process_metafile_rtdiag</b></pre>
+
+These entries correspond to 
+
+[Runname] [Babysitter(s)] [CanESM Version] [Account] [Machine] [metafile processor script], where
+
+<noautolink>
+<ol type=square>
+    <li>CanESM version is CanESM1, CanESM1.1, CanESM1.5, CanESM2
+    <li>Account is CBN, ESM, GCM, OCN, or R?? (three-letter personal account)
+    <li>Machine is either zeta, saiph, hadar or spica
+    <li>Metafile processor is a script file appropriate to the rtdiag version you are running. If you are running RTD version 60 or later you will need to specify /home/esm/bin_linux/generic_process_metafile_rtdiag this. 
+</ol>
+</noautolink>
+
+Just make sure that after your simulation is done comment the line corresponding to your simulation with a # in front in the *CanESM_twiki_run.txt* located in */home/esm/bin_linux *directory.
+
+<li> After you have entered your runname into the database, click on *Re-load/Show Database* link in the top menu to make sure your
+     runname has been entered successfully and all your entries appear okay (you will need to sort runnames by Index in descending order to see your newly added run or scroll to the bottom of the last page).
+     Click on the pencil (http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ShowDataBase/edit.png) icon to edit the details of your run, if you need to make changes. Editing does not currently allow to make changes
+to the  info added to the *CanESM_twiki_run.txt* located in */home/esm/bin_linux* directory in Step 2 above. If you want to make changes to this file you will have to do that manually.
+
+<li> You can look at the RTD plots of your simulation by clicking on your runname on the CarbonClimate Twiki page while your simulation is running. Once your simulation is done
+please remove or comment the line (with a # in front) corresponding to your simulation in the *CanESM_twiki_run.txt* file located in */home/esm/bin_linux* directory. 
+
+After this you can view the RTD plots of your simulation through the database. Find your simulation in the database (through its text or graphical search feature) and click on the http://wiki.cccma.ec.gc.ca/twiki/pub/Main/DataBaseSearchResults/graph.png 
+icon beside a simulation's runname to view its RTD.
+
+</ol>
+%ENDTWISTY{}% 
+
+
+
+---+++ I am an end user of climate simulations results
+%TWISTY{showlink="SHOW help notes" hidelink="HIDE help notes" remember="on"}% 
+
+The ever increasing number of simulation runnames and the need to get more organized meant that the older Twiki technology had to be replaced. Now, when people
+running core/official climate model simulations start a new run they enter it in <b><a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/Vivek/runnames_database/show_or_delete_then_show_whats_in_database_get.exe?SortBy=Index1&SortOrder=ASC&PageMin=1&PageMax=100&mode=show" target="_new">CCCma's database of climate simulations runnames</a></b>. When a new run is entered into
+the database a number of necessary fields (click on *Enter a runname into the database* link in the top menu to see them) are required. This information is then 
+later used to search the database.
+
+With all this information a user of the database can  easily find relevant information. For example, you can search for all CMIP5 simulations by selecting
+the CMIP5 option in the pull down menu of the Project/Area field. If you are looking for all Historical simulations done for CMIP5 in addition you will select Historical
+from the pull down menu for the Run Type field. The more fields you select the narrower the search criteria.
+
+Of course, you can always list all runnames in ascending (http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ShowDataBase/arrow_up.png) or descending (http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ShowDataBase/arrow_down.png) order by clicking
+on the relevant arrow for a specific field.
+
+When search results are displayed click on http://wiki.cccma.ec.gc.ca/twiki/pub/Main/DataBaseSearchResults/graph.png to view a run's run time diagnostics and
+click on the pencil (http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ShowDataBase/edit.png) to edit its details. Click on the hyperlinked run name itself to see its details.
+
+One useful feature of search is that the *search results can be displayed graphically*. This option can by turned on by checking the *Check for graphical output of search results* check
+box. When this option is turned on, then the search results are displayed graphically in a tree structure so that it is more obvious where a simulation lies within the
+bigger scheme of things. Again as with the usual text search the more information you provide in the search fields, the narrower the search is going to be.
+
+The graphical search results tree is constructed by tracking parent of each simulation, the parent of its parent and so on. Since this can soon become pretty confusing (like the dreams
+inside dreams in the movie Inception) only tree branches down to 5 levels from the control simulation are plotted. 
+
+Control simulations are almost always initialized from other control runs so it is very easy to run out of this 5 level limit for control simulations. For this reason, all relevant control simulations are 
+shown along the first level and this tree type hierarchy is not followed for control runs.
+
+The graphical search results also show in light gray colour the first few words of a run's description to provide some context. 
+
+Hopefully everybody will find this tool useful. And if you find bugs and or would like additional functionality please feel to leave comments at the bottom of this page.
+
+
+---++++ Bugs and list of features desired for future versions
+
+Please enter your comments below this line by <a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/edit/Main/DataBaseHelp?;nowysiwyg=1" target="_new">editing this page</a>.
+
+
+
+%ENDTWISTY{}% 
+
+
+

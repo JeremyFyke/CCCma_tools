@@ -1,0 +1,11 @@
+%META:TOPICINFO{author="BillMerryfield" date="1256922753" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="SeasonalForecast"}%
+-- Main.BillMerryfield - 2009-10-30
+
+--+ SIP Meeting Files 29 Oct 2009
+
+%META:FILEATTACHMENT{name="Agenda_29oct09.doc" attachment="Agenda_29oct09.doc" attr="" comment="" date="1256920584" path="Agenda_29oct09.doc" size="62976" stream="Agenda_29oct09.doc" tmpFilename="/var/tmp/CGItemp18777" user="BillMerryfield" version="1"}%
+%META:FILEATTACHMENT{name="29oct09.ppt" attachment="29oct09.ppt" attr="" comment="" date="1256922752" path="29oct09.ppt" size="3749888" stream="29oct09.ppt" tmpFilename="/var/tmp/CGItemp18974" user="BillMerryfield" version="2"}%
+%META:FILEATTACHMENT{name="rms_vs_tau_nudged3.pdf" attachment="rms_vs_tau_nudged3.pdf" attr="" comment="" date="1256922084" path="rms_vs_tau_nudged3.pdf" size="347334" stream="rms_vs_tau_nudged3.pdf" tmpFilename="/var/tmp/CGItemp18861" user="BillMerryfield" version="1"}%
+%META:FILEATTACHMENT{name="rms_ocean.pdf" attachment="rms_ocean.pdf" attr="" comment="" date="1256922103" path="rms_ocean.pdf" size="1857855" stream="rms_ocean.pdf" tmpFilename="/var/tmp/CGItemp18970" user="BillMerryfield" version="1"}%
+%META:FILEATTACHMENT{name="rms_vs_time_ocean.pdf" attachment="rms_vs_time_ocean.pdf" attr="" comment="" date="1256922132" path="rms_vs_time_ocean.pdf" size="1482031" stream="rms_vs_time_ocean.pdf" tmpFilename="/var/tmp/CGItemp18904" user="BillMerryfield" version="1"}%

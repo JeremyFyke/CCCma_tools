@@ -1,0 +1,41 @@
+%META:TOPICINFO{author="MikeBerkley" date="1510937466" format="1.1" version="1.6"}%
+%META:TOPICPARENT{name="CCCmaHowTos"}%
+Some web services are licensed by IP address, so you cannot access the service unless your IP address is authorized.  CCCma accesses the web through a firewall in Victoria, through the UVic campus LAN, so all of us appear to be coming from our firewall's IP address.  Because the address is in UVic's range, some web services regard our IP address as a non-Environment-Canada site.
+
+The simplest solution is to redirect affected requests through Montreal, instead of Victoria.  This can be done using the proxy server on "squid.cccma.ec.gc.ca" or using an automatic proxy configuration file.
+
+To use the proxy server on "squid":
+
+   * Click on "Edit->Preferences" (Linux) or "Tools->Options" (MSWindows).
+
+   * Go to "Advanced", then click on "Settings" under the "Network" tab.
+
+   * Configure "Manual proxy configuration URL" with:
+      * Proxy - squid.cccma.ec.gc.ca
+      * Port - 8000
+      * check "Use this proxy server for all protocols".
+
+If you use "squid", then everything will be routed through the proxy server, which will slow down web access and may break certain web sites.  You may want to install a "Proxy Switcher" Firefox extension, which allows you to easily turn the proxy on and off.
+
+
+Web services that may have trouble recognizing our IP address include:
+
+   * Scientific Journals
+      * Most of them see our IP address in the UVic range and will not grant EC journal subscription privileges.
+   * Internal Government of Canada web sites
+      * Some internal !GoC web sites are only supposed to be accessed from !GoC computers, but they do not recognize our IP address as !GoC.
+
+We have tried to get this problem fixed, but it's difficult:
+
+   * Most !HelpDesk personnel do not have the training to understand the problem.
+   * CSB does not deal well with exceptions, therefore the exception does not exist.
+   * Journals do not want to make a special case for CCCma, because it would be more complicated.  Some of the journals have even implied that UVic or CCCma may be violating the terms of the contract, which makes the UVic Library worried.
+   * UVic Library is reluctant to special case CCCma, because they do not want UVic staff (e.g. postdocs and adjuncts) to not be able to access UVic subscriptions.
+
+*Update on Extensions* - With the update to Firefox 57, many old style extensions (like Switch Proxy) no longer function.  There are a number of alternatives, but one good alternative is _FoxyProxy Basic_, which is available at the following URL:</br>
+
+   * https://addons.mozilla.org/en-US/firefox/addon/foxyproxy-basic/ (checked 2017 Nov 17)
+
+
+
+-- Main.MikeBerkley - 2013Nov24

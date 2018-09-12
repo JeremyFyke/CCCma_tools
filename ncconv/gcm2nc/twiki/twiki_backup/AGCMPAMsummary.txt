@@ -1,0 +1,169 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1413836720" format="1.1" reprev="1.4" version="1.4"}%
+%META:TOPICPARENT{name="PhysicsDevelopment"}%
+%TWISTY{
+mode="div"
+showlink="Model submission job changes"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+In the model submission job, the PLA code is activated through the following switch:
+
+<tt>
+cpp1   ---- Use PAM aerosol model. <br>
+#      define pla <br>
+</tt>
+
+There also is the option for extra diagnostic output from PLA calculations (some of this is expensive). Three different sets of output variables are available:
+
+<tt>
+cpp1   ---- Set the saving of results for extra PLA output.<br>
+#      define xtraplafrc <br>
+#      define xtrapla1<br>
+#      define xtrapla2<br>
+</tt>
+
+The first option (<tt>xtraplafrc</tt>) saves information that is required for radiative forcing calculations which can be used in subsequent runs with the code (e.g. for using constant cloud droplet concentrations). The other 2 options save information about aerosol sources/sinks, microphysical or chemical parameters, or binned aerosol size distributions.
+
+In order to use forcing data sets, the following switches can be activated:
+
+<tt>
+#if defined pla <br>
+cpp1   ---- Use aerosol and cloud droplet forcing data set. <br>
+#undef pfrc <br>
+cpp1   ---- Switches for individual forcing agents. <br>
+#undef amradfrc <br>
+#undef ssradfrc <br>
+#undef dsradfrc <br>
+#undef bcradfrc <br>
+#undef ocradfrc <br>
+#undef cdncfrc <br>
+#undef bcicfrc <br>
+#undef bcdpfrc <br>
+#endif
+</tt>
+
+The first switch (<tt>pfrc</tt>) turns on specified fields for forcing calculations from the file <tt>plafrc</tt>. The type of field which is specified (e.g. cloud droplet number concentration, switch <tt>cdncfrc</tt>) in the simulation is controlled by the other switches above.
+
+In addition, size distribution information for aerosol tracers needs to be provided:
+
+<tt>
+# aerosol size distribution information for PAM<br>
+  sdparam=[[http://wiki.cccma.ec.gc.ca/pubplots/PAM/urks_sdpar_pla34][urks_sdpar_pla34]]<br>
+</tt>
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="PLA aerosol tracers"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+There are 24 tracers for the PLA aerosols (tracer index 07 to 30) and 2 additional gas-phase tracers (31 and 32). This replaces all the bulk aerosol tracers (9 tracers, tracer index 03 to 10, 13). DMS, SO2, and HPO are the same tracers for PLA and bulk and there are no conceptual changes for these tracers (previously: index 11, 12, 14).
+
+In order to run the bulk tracers, all that is required is to specify the correct bulk tracer information in the job (as before) and to turn off the PLA-switches in the job. 
+
+[[http://wiki.cccma.ec.gc.ca/pubplots/PAM/PLA_GCM_TRAC_34][Summary of aerosol tracers]]
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Description of initial model changes for CanAM42"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+I had to rip out the gas-phase related calculations for bulk tracers from the chemistry routines for PLA. These gas-phase calculations are still the same for PLA (e.g. oxidation for DMS and SO2). There is now a new subroutine (XTCHEMPAM) for PLA which replaces XTCHEMIE5. Of course, all bulk aerosol calculations had to be eliminated from the code if the PLA code is used and this is accomplished by turning on/off parts of the code by using the new switch IPAM in PHYSICG. Most of the PLA code is called from the PLA model driver (PAMDRIV).
+
+Note that the vertical domain of the PLA physics/chemistry parameterizations is limited to levels 1...LEVA, which covers the region from the surface to the mid-troposphere. Initial tests showed that we don't need to do the prognostic PLA calculations at higher levels of the model since lower tropospheric sources/sinks of aerosols are much more important for radiative effects. This restriction saves a lot of computing time. The current version of the code has limited value for simulations of upper tropospheric and stratospheric aerosols. We still use the specified aerosol optical depth for volcanic/stratospheric aerosols with PLA. However, PLA aerosols are still transported at any level of the model and so aerosol tracer fields are available for the entire domain. But there are no physical sources/sinks of these tracers at the higher levels. The only processes in the upper troposphere and stratosphere are transport through advection, diffusion, convection etc. for the PLA aerosols.
+
+There are also no chemical sources of PLA aerosols in the convection (this was included for bulk, but it always had very minor effects on results). Wet deposition in the convection for PLA is similar to bulk.
+
+There is a bunch of other input files that are required for parameterizations (look-up tables). See changes for gcmjcl.
+
+There are plenty of new modules which will have to be compiled before any other code gets compiled (see updates in lsmod section of the submission job). The setup for gcm17 should take care of this.
+
+Here is a summary of major changes to the model:
+
+1) The frozen version of CanAM4.1/gcm16 was used as the basis for this work (gcm16_01). However, there is a bug fix that I included for the cloud water content in order to prevent problems that I encountered when I tried to debug the code (%id bug...). This has no effect on the results (verified).
+
+2) Diagnostic fields for aerosol single scattering albedo have been removed when I worked on changes to the radiation code for PLA. As I discussed with Jiangnan, we do not need to save this information for aerosol radiative effects since it is redundant (it can be calculated from other output).
+
+3) There is only partly overlap between the output of aerosol radiation fields from bulk and PLA. For instance, we don't save information in band 1 for PLA and there is now information available about the Angstrom exponent (which is a measure of the particle size based on aerosol optical depth at 2 different wavelengths). I tried to re-use diagnostic output fields from bulk as far as I could to keep things simple. The meaning of the main fields is still the same (i.e. all-band aerosol optical depth and absorption) but the meaning has changed for the bulk fine mode results, which now contain the Angstrom exponent. We will have to discuss whether this needs to be rationalized somehow.
+
+4) Emission subroutines had to be revised. The code is set up for transient emissions and I haven't tested other emission data sets. In contrast to the bulk code, we now need to pull out extra information about the emission fields which required changes to basic emission subroutines. This extra information is used to emit primary particles into the atmosphere. For bulk, things were simpler because there were no primary particle emissions for sulphate (all the sulphate was produced as a secondary aerosol in the atmosphere from the gas-phase).
+
+5) We need information from CLASS to calculate dry deposition processes for PLA aerosol. All of this is based on CLASS2.7and will have to be modified for the new version of CLASS.
+
+6) New diagnostic code was added for vertical velocities (large scale WG and subgrid scale velocity WSUB in VRTDF) which are needed for activation of PLA aerosols to cloud droplets.
+
+7) The outputs of the PLA code which affect the model climate are aerosol properties for direct radiative calculations (saved on AERIN in PHYSICG) and the cloud droplet number concentration. The latter is now saved in PHYSICG based on PLA results from the previous time step, which replaces the calculation in COND.
+
+8) Modifications were made to TRINFO so that the PLA aerosol tracers can be distinguished from other tracers in the model. This information is passed to the physics and used in PLA calculations.
+
+9) I did a quick tuning of clouds to improve radiative budgets so that the budgets are within 1 W/m2 (or so) of what we normally get. More tuning will be required in the near future (there are still things that I am changing in PLA which affect radiative budgets). Currently, the main tuning change is TAUPRP in the non-local mixing. Further, I removed contributions of convection to cloud radiative properties in CLOUDS17. We can't calculate cloud droplet number for cumulus with PLA right now so we won't be able to account for convection in radiation calculations. Since cumulus clouds have a small cloud fraction, the effects on radiation are minor and can be omitted.
+
+Potential overlap with other changes: New version of CLASS (diagnosis of parameters that are needed for dry deposition calculations in PAM), COSP updates for COND9 (Jason), semi-direct effect (in-cloud BC concentration in radiation, Jiangnan)
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Description of improvements in CanAM43"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+1) New aerosol optical properties. Input file urks_amdat3 replaced by urks_amdat4, size of lookup table adjusted.
+
+2) Calculations of aerosol properties for radiation calculations and diagnostic code moved out of driver (PAMDRIV) into new subroutine (PAMDIAG). Diagnostic calculations were cleaned up (removal of unused forcing results).
+
+3) Subgrid-scale land and ocean to support tiling in CLASS.
+
+4) Physics improvements for parameterization of cloud droplet number: Account for water associated with aerosol at cloud base in calculations of energy and mass budgets to improve convergence of iterative calculations.
+
+5) Substantial numerics improvements for parameterization of cloud droplet number:
+   * Persistence of results in time when no clouds present
+   * Diagnosed CDNC for cloudy conditions rather than assumed background supersaturation
+   * Increase number of iterations and initialization of iterative calculations
+   * Increase consistency in use of cloud fraction thresholds
+   * More efficient gathering of cloudy layers
+
+6) Replace parameterization for subrgrid-scale cloud/clear-sky concentrations. The concentration difference cloudy/clear-sky is now saved and used to initialize cloud process calculations instead of the ratio. 
+
+7) Corrections of INTENT-statements in various subroutines to address compiler warnings.
+
+8) Correction of accuracy of constants in calculation of in-cloud chemical reaction terms.
+
+9) Tracer field dimension made variable in TRBURD to increase code portability.
+
+10) Tuning of sea salt and mineral dust source parameters. Further tuning of primary particle size and relative humidity thresholds in aerosol radiative calculations.
+
+11) Code cleanup.
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Further documentation"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+[[http://wiki.cccma.ec.gc.ca/pubplots/PAM/PAM_summary_web_new.htm][Summary of PLA Aerosol Model (PAM)]]
+
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMKnutvonSalzen/pladoc_v2.pdf">PLA technical documentation</a>
+
+%ENDTWISTY%
+
+-- Main.KnutVonSalzen - 2013-12-17
+
+%META:FILEATTACHMENT{name="PAM_summary_web_new.htm" attachment="PAM_summary_web_new.htm" attr="" comment="PAM summary" date="1413836720" path="PAM_summary_web_new.htm" size="116815" user="KnutVonSalzen" version="1"}%

@@ -1,0 +1,109 @@
+%META:TOPICINFO{author="SlavaKharin" date="1258134461" format="1.1" reprev="1.3" version="1.3"}%
+%META:TOPICPARENT{name="SolarForcing"}%
+---+ Solar forcing construction
+(Sep. 18, 2009)
+
+---+++Original data
+
+http://www.geo.fu-berlin.de/en/met/ag/strat/forschung/SOLARIS/Input_data/CMIP5_solar_irradiance.html
+
+---++++Annual means:
+
+   *  ftp://strat50.met.fu-berlin.de/pub/outgoing/_matthes/CMIP5_solardata/TSI_WLS_ann_1610_2008.txt
+
+---+++++Spectrally resolved:
+
+   *  ftp://strat50.met.fu-berlin.de/pub/outgoing/_matthes/CMIP5_solardata/spectra_1610_2000a_21Jan09.txt.gz
+   *  ftp://strat50.met.fu-berlin.de/pub/outgoing/_matthes/CMIP5_solardata/spectra_2000_2008a_6May09.txt.gz
+   
+---++++Monthly means:
+
+   * ftp://strat50.met.fu-berlin.de/pub/outgoing/_matthes/CMIP5_solardata/TSI_WLS_mon_1882_2008.txt
+
+---++++Spectrally resolved:
+
+   * ftp://strat50.met.fu-berlin.de/pub/outgoing/_matthes/CMIP5_solardata/spectra_1882_2000m_17Dec08.txt.gz
+   * ftp://strat50.met.fu-berlin.de/pub/outgoing/_matthes/CMIP5_solardata/spectra_2000_2008m_6May09.txt.gz
+
+Spectrally resolved files contain both the total irradiance value and for each band. 
+Please note that year 2000 is available in both spectrally resolved
+datasets. The more resent files for years 2000-2008 appear to be used
+for year 2000.
+
+There are some inconsistencies in the original data:
+
+   1. Spectral bands for annual means don't quite add up to the total
+   TSI. Attached Figure (spectra_1610_2008a_6May09.ps) shows the original
+   annual TSI values (in blue) and the sum of all spectral bands
+   (brown).
+   There is a difference of about +0.08-0.09 in the spectral sum (that
+   is, the sum is greater than the cited TSI value) up to year 2000.
+   There is a discontinuity after year 2000. The difference goes from
+   positive to negative (that is, the sum is slightly smaller in the
+   newer dataset than the cited TSI value).
+   2. The match between the total TSI and the sum of all spectral bands
+   is closer for monthly data (Figure spectra_1882_2008m_6May09.ps). The
+   difference is about -0.012 but it is much larger in years 1882-1883
+   (+0.1-0.2). There is a discontinuity after year 2000 (~-0.03)
+
+---+++ Spectral bands from Jiangnan Li.
+
+JL's spectral bands don't quite add up to the sum of all spectral
+bands. The reason, according to JL, is that the data is from 120nm to
+1000um, but our model (most of GCM) is from 200nm and up.  The total
+in 120-200nm is about 0.1. That is, JL's totals should be lower by
+~0.1 than the totals over all bands. This in fact is the case.
+
+For example, figure (TSI_WLS_189003_190202.ps) shows TSI for one solar
+cycle in 189003-190202. Original annual TSI values are in red, and
+original monthly TSI values are in blue. The solid purple line is the
+sum of all bands in the original data (it is ~0.1 above the annual TSI
+values as discussed above). The dashed yellow line indicates sum of
+all monthly bands in the original files (almost coincides with the
+blue line). JL's totals are in orange for annual and in green for
+monthly. They are about 0.1 lower than the corresponding totals over
+all bands.
+
+---+++ Constructing solar forcing for 1850-2100 and beyond
+
+Solar forcing for the whole period is constructed as follow:
+
+   1. Annual data are used for 1850-1883. Even though monthly data are
+      already available for years 1882-1883, the above discussion
+      indicates that they are somewhat outside of other values.  
+      Figure (TSI_WLS_187812_189003.ps) shows the period 187812-189003. 
+      Monthly data appear to be below the annual values in 1882-1883.
+   2. Monthly data are used for years 1884-2008.  Figure
+      (TSI_WLS_199605_200812.ps) shows solar cycle around 2000. Some
+      discontinuities are noticable around year 2000 in annual data. Due
+      to larger inter-annual variability, the discontinuity is not very
+      noticeable in monthly data.
+   3. The 23rd solar cycle (1997-2008, 12 yrs) based on annual data is
+      replicated into the future for years 2009 and on.
+
+---+++Some issues/questions:
+
+   1. there are slight discontinuities (~0.1) around 1884 and 2000. 
+       Is it ok?
+   2. Should we perhaps consider using annual data throughout? As a
+       result, a record is more consistent, and there is no discontinuity at 1884.
+
+
+-- Main.SlavaKharin - 2009-09-18
+
+   * [[%ATTACHURL%/spectra_1610_2008a_6May09.ps][spectra_1610_2008a_6May09.ps]]: Original annual data
+   * [[%ATTACHURL%/spectra_1882_2008m_6May09.ps][spectra_1882_2008m_6May09.ps]]: Original monthly data
+   * [[%ATTACHURL%/TSI_WLS_189003_190202.ps][TSI_WLS_189003_190202.ps]]: JL, 189003_190202
+   * [[%ATTACHURL%/TSI_WLS_187812_189003.ps][TSI_WLS_187812_189003.ps]]: JL, 187812_189003
+   * [[%ATTACHURL%/TSI_WLS_199605_200812.ps][TSI_WLS_199605_200812.ps]]: JL, 199605_200812
+   * [[%ATTACHURL%/TSI_murged_1850_2100_anom.ps][TSI_murged_1850_2100_anom.ps]]: Solar forcing anomalies
+   * [[%ATTACHURL%/TSI_murged_1850_2100_anom_bands.pdf][TSI_murged_1850_2100_anom_bands.pdf]]: TSI_murged_1850_2100_anom_bands.pdf
+
+%META:FILEATTACHMENT{name="spectra_1610_2008a_6May09.ps" attachment="spectra_1610_2008a_6May09.ps" attr="" comment="" date="1253327504" path="spectra_1610_2008a_6May09.ps" size="30842" stream="spectra_1610_2008a_6May09.ps" tmpFilename="/var/tmp/CGItemp42590" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="spectra_1882_2008m_6May09.ps" attachment="spectra_1882_2008m_6May09.ps" attr="" comment="" date="1253327477" path="spectra_1882_2008m_6May09.ps" size="103897" stream="spectra_1882_2008m_6May09.ps" tmpFilename="/var/tmp/CGItemp42699" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="TSI_WLS_189003_190202.ps" attachment="TSI_WLS_189003_190202.ps" attr="" comment="" date="1254965010" path="TSI_WLS_189003_190202.ps" size="19928" stream="TSI_WLS_189003_190202.ps" tmpFilename="/var/tmp/CGItemp46189" user="SlavaKharin" version="2"}%
+%META:FILEATTACHMENT{name="TSI_WLS_187812_189003.ps" attachment="TSI_WLS_187812_189003.ps" attr="" comment="" date="1254964932" path="TSI_WLS_187812_189003.ps" size="15805" stream="TSI_WLS_187812_189003.ps" tmpFilename="/var/tmp/CGItemp47097" user="SlavaKharin" version="2"}%
+%META:FILEATTACHMENT{name="TSI_WLS_199605_200812.ps" attachment="TSI_WLS_199605_200812.ps" attr="" comment="" date="1254965030" path="TSI_WLS_199605_200812.ps" size="20875" stream="TSI_WLS_199605_200812.ps" tmpFilename="/var/tmp/CGItemp46098" user="SlavaKharin" version="2"}%
+%META:FILEATTACHMENT{name="TSI_murged_1850_2100_anom.ps" attachment="TSI_murged_1850_2100_anom.ps" attr="" comment="" date="1253327623" path="TSI_murged_1850_2100_anom.ps" size="80947" stream="TSI_murged_1850_2100_anom.ps" tmpFilename="/var/tmp/CGItemp42542" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="TSI_murged_1850_2100_anom_bands.pdf" attachment="TSI_murged_1850_2100_anom_bands.pdf" attr="" comment="" date="1258132450" path="TSI_murged_1850_2100_anom_bands.pdf" size="245726" stream="TSI_murged_1850_2100_anom_bands.pdf" tmpFilename="/var/tmp/CGItemp45219" user="SlavaKharin" version="1"}%
+%META:TOPICMOVED{by="SlavaKharin" date="1258133915" from="Main.SolarForcing" to="Main.SolarForcingConstruct"}%

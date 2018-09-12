@@ -1,0 +1,182 @@
+%META:TOPICINFO{author="ShaylaRedlin" date="1450392059" format="1.1" reprev="1.8" version="1.8"}%
+%META:TOPICPARENT{name="BenchmarkingSystem"}%
+---++ Observed Data from Fluxnet Sites
+
+[[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/ShaylaRedlinCoopMayAug2015][Shayla Home]]
+
+[[BenchmarkingSystem][Back: Model Benchmarking System]]
+
+
+| *Site* | *Half Hourly?* | *Hourly?* | *Wrong File Format?* |
+| AU-Cpr | yes |   |   |
+| AU-DaP | yes |   |   |
+| AU-DaS | yes |   |   |
+| AU-Tum |   | yes |   |
+| BR-Sa3 | yes |   |   |
+| CA-Qfo | yes |   |   |
+| CN-Cha | yes |   |   |
+| CN-Cng | yes |   |   |
+| CN-Din | yes |   |   |
+| CN-Qia | yes |   |   |
+| CZ-BK1 | yes |   |   |
+| DE-Hai | yes |   |   |
+| DE-Kli | yes |   |   |
+| DE-SPw | yes |   |   |
+| DE-Tha | yes |  |  |
+| DK-Sor | yes |  |  |
+| FI-Hyy | yes |  |  |
+| FR-Pue | yes |  |  |
+| GF-Guy | yes |  |  |
+| IT-Lav | yes |  |  |
+| IT-SRo | yes |  |  |
+| IT-Tor | yes |  |  |
+| JP-MBF | yes |  |  |
+| JP-SMF | yes |  |  |
+| MY-PSO |  |  | yes |
+| NL-Loo | yes |  |  |
+| PA-SPs | yes |  |  |
+| RU-Che | yes |  |  |
+| RU-Fyo | yes |  |  |
+| RU-Ha1 | yes |  |  |
+| SD-Dem | yes |  |  |
+| US-AR1 | yes |  |  |
+| US-ARM | yes |  |  |
+| US-Ha1 |  | yes |  |
+| US-IB2 | yes |  |  |
+| US-Lin | yes |  |  |
+| US-Me6 | yes |  |  |
+| US-Ne1 |  | yes |  |
+| US-Ne2 |  | yes |  |
+| US-Ne3 |  | yes |  |
+| US-UMd | yes |  |  |
+| US-WCr | yes |  |  |
+| US-Wkg | yes |  |  |
+| ZA-Kru | yes |  |  |
+| ZM-Mon | yes |  |  |
+
+
+
+---+++ Woody Savanna
+
+*Gingin, Australia*
+   * [[http://fluxnet.ornl.gov/site/4172][Fluxnet site]]
+   * [[http://www.ozflux.org.au/monitoringsites/gingin/index.html#intro][OzFlux]]
+      * [[http://data.ozflux.org.au/portal/data/viewColDetails.jspx?collection.id=1883250&collection.owner.id=768&viewType=all][OzFlux - Gingin]]
+   * Citation information - If you make use of this collection in your research, please cite:
+      * Richard Silberstein (2015 ) Gingin !OzFlux: Australian and New Zealand Flux Research and Monitoring hdl: 102.100.100/22677
+
+*Brasilia-Reserva Ecol Aguas Emendadas, Brazil*
+   * [[http://fluxnet.ornl.gov/site/79][Fluxnet site]]
+   * [[http://www.lbaeco.org/][External site]]
+
+---+++ Deciduous Broadleaf Forest
+
+*Chestnut Ridge, USA*
+   * [[http://fluxnet.ornl.gov/site/845][Fluxnet site]]
+   * [[ftp://ftp.atdd.noaa.gov/pub/GEWEX/][Data]]
+      * Data downloaded from folders labeled 2002, 2003, ..., 2015
+   * [[ftp://ftp.atdd.noaa.gov/pub/GEWEX/2002/ag/AG02_DAT.LABELS][List of Variables]]
+   * Includes data for the following meteorology variables:
+      * Longwave radiation (In/Out)
+      * Net radiation (Rg_in-Rg_out+Lw_in-Lw_out)
+      * Precipitation (mm)
+      * Air temperature (deg C)
+      * Wind speed (m/s) and direction (degrees)
+      * Pressure (mb)
+      * Relative humidity (%)
+   * Other variables:
+      * Soil temperature
+      * Soil moisture
+      * Latent heat flux
+      * Sensible heat flux
+      * CO2 flux
+   * Data is in files that are almost the same as the model output files, and will therefore require few changes to make them readable by Grail
+   * Data is half hourly
+   * 2 acre grass field surrounded by eastern hardwood deciduous forest
+   * Days 330 to 335 of 2010 are missing
+   * Includes day 366 in 2007 (which is not a leap year)
+   * Day 74 in 2011 is missing
+   * Day 365 is missing in 2011, 2013, and 2014
+   * Day 366 is missing in 2012
+   * 2015 is complete up to day 103 except for day 99
+
+
+---+++ Deciduous Needleleaf Forest
+
+*Yakutsk-Larch, Russia*
+   * [[http://fluxnet.ornl.gov/site/719][Fluxnet site]]
+   * [[http://gaia.agraria.unitus.it/home/site-details?id=407][European Fluxes Database Cluster]]
+   * Appears to be no data publicly available
+
+---+++ Evergreen Broadleaf Forest
+
+*Palangkaraya, Indonesia*
+   * [[http://fluxnet.ornl.gov/site/2610][Fluxnet site]]
+   * [[http://db.cger.nies.go.jp/gem/en/index.html][External site]]
+
+*Cape Tribulation, Australia*
+   * [[http://fluxnet.ornl.gov/site/29][Fluxnet site]]
+   * [[http://www.ozflux.org.au/monitoringsites/capetribulation/index.html][OzFlux]]
+
+---+++ Mixed Forests
+
+*Duke Forest Hardwoods, USA*
+   * [[http://fluxnet.ornl.gov/site/868][Fluxnet site]]
+   * 
+   * 
+
+*Harvard Forest EMS Tower (HFR1), USA*
+   * [[ftp://ftp.as.harvard.edu/pub/nigec/HU_Wofsy/hf_data/][Data]]
+
+---+++ Grasslands
+
+*AB-Lethbridge Grassland, Canada*
+   * [[http://fluxnet.ornl.gov/site/233][Fluxnet site]]
+   * [[ftp://daac.ornl.gov/data/fluxnet/fluxnet_canada/data/AB-Grassland/Flux&Met&SoilM/CompdFluxes&MetMain/][Data]]
+      * Data from June 1998 to April 2008
+   * Includes data for the following meteorology variables:
+      * Longwave radiation (In/Out)
+      * Net radiation (W/m2)
+      * Precipitation (mm)
+      * Air temperature (deg C, 2m above ground)
+      * Mean wind speed (m/s) and direction (degrees)
+      * Atmospheric pressure (kPa)
+      * Relative humidity (%, 2m above ground)
+   * Other variables:
+      * Soil temperature (depths 2cm, 4cm, 8cm, 16cm)
+      * Soil moisture
+      * Latent heat flux
+      * Sensible heat flux
+      * Net Ecosystem C02 Exchange
+   * Data is in csv files
+   * Data is half hourly
+
+---+++ Open Shrubland
+
+*Chokurdakh / Kytalyk, Russia*
+   * [[http://fluxnet.ornl.gov/site/693][Fluxnet site]]
+   * [[http://gaia.agraria.unitus.it/home/site-details?id=169][European Fluxes Database Cluster]]
+
+*Yatir, Israel*
+   * [[http://fluxnet.ornl.gov/site/522][Fluxnet site]]
+   * [[http://www.weizmann.ac.il/EPS/People/Yakir/YATIR/pages/research_site_met.html][External website]]
+   * [[http://gaia.agraria.unitus.it/home/site-details?id=32][European Fluxes Database Cluster]]
+
+---+++ Croplands
+
+*Gebesee, Germany*
+   * [[http://fluxnet.ornl.gov/site/389][Fluxnet site]]
+   * [[http://gaia.agraria.unitus.it/home/site-details?id=3][European Fluxes Database Cluster]]
+
+*Bugacpuszta, Hungary*
+   * [[http://fluxnet.ornl.gov/site/504][Fluxnet site]]
+   * [[http://gaia.agraria.unitus.it/home/site-details?id=126][European Fluxes Database Cluster]]
+   * 
+*CZECHWET, Czech Republic*
+   * [[http://fluxnet.ornl.gov/site/2628][Fluxnet site]]
+   * [[http://gaia.agraria.unitus.it/home/site-details?id=128][European Fluxes Database Cluster]]
+
+
+
+
+-- Main.ShaylaRedlin - 2015-10-28

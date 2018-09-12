@@ -1,0 +1,165 @@
+%META:TOPICINFO{author="WarrenLee" date="1529011956" format="1.1" version="1.28"}%
+%META:TOPICPARENT{name="StartPage"}%
+<br />
+---++ CFS (and proposed interim Cray) Directory Name Assignments (Incomplete list, mostly "recent"=> Questions to Warren)  <br /><br />
+
+In times before the twiki was used, single run names were assigned to specific accounts, 
+but as this made the reporting in Vivek's run-name table complicated as each name had a different colour
+so that each owner could be identified. To make life easier, the idea of adopting sets of 
+26 run names per user was implemented. Shown below are
+some of those CFS run names. <font color="red"> <b> Warning: this list is very rough and was not thoroughly checked. It is being made available
+as a guide, mostly to aid in keeping track of new CFS run name assignments.</b></font>  WGL June 28, 2016
+
+Note: <font color="green"> <b>available for assignment </b></font> in green indicates model names that can be immediately assigned by a user or help from Warren/Duo/Fouad if needed.
+
+<br />
+---++ CRAY Coupled Models <br /><br />
+|*Name Range*|*Date*| *Owner of Names*|*Description*| *Set-up type*| *Notes* |
+|QAA->QAZ|2017/10|GCM101 (Warren Lee) | CanESM5 Cray coupled models | | |
+|QBA->QBZ|2017/10|CPD104 (Duo Yang) | CanESM5 Cray coupled models | | |
+|QCA->QCZ|2017/11|CMR206 (Mike Lazare) | CanESM5 Cray coupled models | | |
+|QDA->QDZ|2018/03|RWL001 (Warren Lee) | CanESM2 Cray coupled models | CanESM2/4 | |
+
+
+<br />
+---++ CRAY CanSIPS Models <br /><br />
+|*Name Range*|*Date*| *Owner of Names*|*Description*| *Set-up type*| *Notes* |
+|SAA->SAZ|2018/03|RWL001 (Warren Lee) | CanSIPS Cray  models | | |
+
+
+<br />
+---++ NEMO (Mostly under AIX) Models <br /><br />
+|*Name Range*|*Date*| *Owner of Names*|*Description*| *Set-up type*| *Notes* |
+| NAA->NAZ| 2012/03| ACRNRWL (Warren Lee) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NBA->NBZ| 2012/03|ACRNGCM (Warren Lee) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NCA->NCZ| 2012/04|ACRNESM (Duo Yang) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NDA->NDZ| 2012/05|ACRNGCM (Warren Lee) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NEA->NEZ| 2012/10|ACRNESM (Duo Yang) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NFA->NFZ| 2013/01|ACRNESM (Duo Yang) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NGA->NGZ| 2013/04|ACRNESM (Duo Yang) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NHA->NHZ| 2013/04|ACRNGCM (Warren Lee) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NIA->NIZ| 2013/04|ACRNROR (Olivier Riche) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NJA->NJZ| 2013/04|ACRNRJC (Jim Christian) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NKA->NKZ| 2013/04|ACRNROR (Olivier Riche) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NLA->NLZ | 2013/09|ACRNROS (Oleg Saenko) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NMA->NMZ | 2013/09|ACRNRNS (Nadja Steiner) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NNA->NNZ | 2013/10|ACRNRDY (Duo Yang) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NOA->NOZ | 2013/11|ACRNROR (Olivier Riche) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NPA->NPZ | 2013/12|ACRNICE  | Nemo ocean-only runs | mc/dc/pc/sc etc | Ocean Carbon Group |
+| NQA->NQZ | 2014/03|ACRNROR (Olivier Riche) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NRA->NRZ | 2013/11|ACRNRJC (Jim Christian) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NSA->NSZ | 2013/11| ACRNNCS (Neil Swart) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NTA->NTZ | 2013/12| ACRNNCS (Neil Swart) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NUA->NUZ | 2014/05| ACRNNCS (Neil Swart) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NVA->NVZ | 2014/06| ACRNGCM (Warren Lee) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NWA->NWZ | 2014/07| ACRNRDY (Duo Yang) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NXA->NXZ | 2014/07| ACRNESM (Duo Yang) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NYA->NYZ | 2015/07| ACRNESM (Duo Yang) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| NZA->NZZ | 2015/07| ACRNNCS (Neil Swart) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+|*Name Range*|*Date*| *Owner of Names*|*Description*| *Set-up type*| *Notes* |
+| OAA->OAZ| 2015/07| ACRNROR (Olivier Riche) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| OBA->OBZ| 2015/07| ACRNESM (Duo Yang) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| OCA->OCZ| 2015/11| ACRNRWL (Warren Lee) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| ODA->ODZ| 2015/12| ACRNNCS (Neil Swart) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| OEA->OEZ| 2016/06| ACRNRDY (Duo Yang) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| OFA->OFZ | 2016/06  | ACRNNCS (Neil Swart) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| OGA->OGZ | 2016/09  | ACRNRWL (Warren Lee) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+| OHA->OHZ | 2017/03  | ACRNWSL (Woo-Sung Lee)| Nemo ocean-only runs | mc/dc/pc/sc etc | 
+| OJA->OJZ |  2017/03|ACRNRJC (Jim Christian) | Nemo ocean-only runs | mc/dc/pc/sc etc |
+ 
+
+
+<br />
+---++ CRAY ocean-only NEMO Models <br /><br />
+|*Name Range*|*Date*| *Owner of Names*|*Description*| *Set-up type*| *Notes* |
+| PAA->PAZ| 2017/06| NCS001 (Neil Swart) | Nemo ocean-only runs on CRAY  | mc/dc/pc/sc etc | No tape archive space defined, Just model names |
+| PBA->PBZ| 2017/06| RWL001 (Warren Lee) | Nemo ocean-only runs on CRAY  | mc/dc/pc/sc etc | No tape archive space defined, Just model names |
+| PCA->PCZ| 2017/06| RJC001 (Jim Christian) | Nemo ocean-only runs on CRAY  | mc/dc/pc/sc etc | No tape archive space defined, Just model names |
+| PDA->PDZ| 2017/06| RDY001 (Duo Yang) | Nemo ocean-only runs on CRAY  | mc/dc/pc/sc etc | No tape archive space defined, Just model names |
+| PEA->PEZ| 2017/06| WSL001 (WooSung Lee) | Nemo ocean-only runs on CRAY  | mc/dc/pc/sc etc | No tape archive space defined, Just model names |
+| PFA->PFZ| 2017/06| RNS001 (Nadja Steiner) | Nemo ocean-only runs on CRAY  | mc/dc/pc/sc etc | No tape archive space defined, Just model names |
+| PGA->PGZ| 2017/11| CPD106 (Warren Lee) | Nemo ocean-only runs on CRAY  | mc/dc/pc/sc etc | No tape archive space defined, Just model names |
+| PHA->PHZ| 2018/01| ROS001 (Oleg Saenko) | Nemo ocean-only runs on CRAY  | mc/dc/pc/sc etc | No tape archive space defined, Just model names |
+| PIA->PIZ| 2018/02| RAS003 (Andrew Shao) | Nemo ocean-only runs on CRAY  | mc/dc/pc/sc etc | No tape archive space defined, Just model names |
+| PJA->PJZ| 2018/03| CPD106 (Warren Lee) | Nemo ocean-only runs on CRAY  | mc/dc/pc/sc etc | No tape archive space defined, Just model names |
+| PKA->PKZ| 2018/03| CPD106 (Warren Lee) | Nemo ocean-only runs on CRAY -> Changed Caspian Sea  | mc/dc/pc/sc etc | No tape archive space defined, Just model names |
+| PLA->PLZ |   |<font color="green"> <b>available for assignment </b></font>| Nemo ocean-only runs on CRAY | mc/dc/pc/sc etc |<font color="red"> <b>ask Warren/Fouad/Duo if you want help </b></font>|
+| PMA->PMZ |   |<font color="green"> <b>available for assignment </b></font>| Nemo ocean-only runs on CRAY | mc/dc/pc/sc etc |<font color="red"> <b>ask Warren/Fouad/Duo if you want help </b></font>|
+
+<br />
+---++ Coupled Models (and a few AGCM-only models) <br /><br />
+
+|*Name Range*|*Date*| *Owner of Names*|*Description*| *Set-up type*| *Notes* |
+| DAA->DAZ | 2009/04 | ACRNESM | CanESM runs | mc/dc/pc/sc etc | For carbon group |
+| DBA->DBZ | 2009/11 | ACRNSRC (was ACRNRCC) | CanESM runs | mc/dc/pc/sc etc | (Was Charles Curry's runs |
+| DCA->DCZ | 2010/03 | ACRNRVA (Vivek Arora)  | CanESM runs | mc/dc/pc/sc etc | Also under different accounts for Vivek |
+| DDA->DDZ | 2010/04 | ACRNGCM (Warren Lee) | CanESM runs | mc/dc/pc/sc etc |
+| DEA->DEZ | 2013/07 | ACRNGCM (Warren Lee) | CanESM runs | mc/dc/pc/sc etc |
+| DFA->DFZ | 2013/07 | ACRNESM (Mike Lazare; Warren Lee) | CanESM runs | mc/dc/pc/sc etc |
+| DGA->DGZ | 2014/01 | ACRNRWL (Warren Lee)  | CanESM runs | mc/dc/pc/sc etc |
+| DHA->DHZ | 2014/02 | ACRNGCM (Warren Lee)  | CanESM runs | mc/dc/pc/sc etc |
+| DIA->DIZ | 2014/04 | ACRNMCR (Cathy Reader)  | CanESM runs | mc/dc/pc/sc etc |
+| DJA->DJZ | 2014/06 | ACRNCC4 (Mike Lazare; Warren Lee) | CanESM runs | mc/dc/pc/sc etc |
+| DKA->DKZ | 2014/06 | ACRNMR6 (Mike Lazare; Warren Lee) | CanESM runs | mc/dc/pc/sc etc |
+| DLA->DLZ | 2014/09 | ACRNGCM (Warren Lee)  | CanESM runs | mc/dc/pc/sc etc |
+| DMA->DMZ | 2015/04 | ACRNPD1 (Warren Lee)  | CanESM runs | ma/da/pa/sa etc |
+| DNA->DNZ | 2015/04 | ACRNPD1 (Warren Lee)  | CanESM runs | mc/dc/pc/sc etc |
+| DOA->DOZ | 2015/04 | ACRNPD2 (Warren Lee)  | CanESM runs | mc/dc/pc/sc etc |
+| DPA->DPZ | 2015/09 | ACRNGCM (Warren Lee)  | CanESM runs | mc/dc/pc/sc etc |
+| DQA->DQZ| 2016/05|ACRNJOS (John Scinocca) | CanESM runs | mc/dc/pc/sc etc |
+| DRA->DRZ | 200704|ACRNRDR | CanCM runs | mc/dc/pc/sc etc |
+| DSA->DSZ| 2016/05|ACRNRWL (Warren Lee) | CanESM runs | mc/dc/pc/sc etc |
+| DTA->DTZ| 2016/05|ACRNJOS (John Scinocca) | CanESM runs | mc/dc/pc/sc etc |
+| DUA->DUZ| 2016/05|ACRNRSK (Slava Kharin) | CanESM runs | mc/dc/pc/sc etc |
+| DVA->DVZ| 2016/06|ACRNJOS (John Scinocca) | CanESM runs | mc/dc/pc/sc etc |
+| DWA->DWZ | 2016/09   | ACRNRWL (Warren Lee) | CanESM runs | mc/dc/pc/sc etc |
+| DXA->DXZ |   |<font color="green"> <b>available for assignment </b></font>| CanESM runs | mc/dc/pc/sc etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| DYA->DYZ |   |<font color="green"> <b>available for assignment </b></font>| CanESM runs | mc/dc/pc/sc etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| DZA->DZZ |   |<font color="red"> <b>available for assignment </b></font>| CanESM runs | mc/dc/pc/sc etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| EAA->EAZ | 2013/03 | ACRNCBN (Duo Yang) | CanESM runs | mc/dc/pc/sc etc |
+| EBA->EBZ | 2013/0e | ACRNESM (Mike Lazare) | CanESM runs | mc/dc/pc/sc etc |
+| ECA->ECZ | 2013/10 | ACRNCBN (Duo Yang) | CanESM runs | mc/dc/pc/sc etc |
+| EDA->EDZ | 2013/10 | ACRNCC2 (Warren Lee and others)  | CanESM runs | mc/dc/pc/sc etc |  |
+| EEA->EEZ | 2013/10 | ACRNOCN (Mike Lazare) | CanESM runs | mc/dc/pc/sc etc |
+| EFA->EFZ | 2013/12 | ACRNCC3 (Jason Cole + shared) | CanESM runs | mc/dc/pc/sc etc |
+| EGA->EGZ | 2014/03 | ACRNCC2 (Jason cole + shared)  | CanESM runs | mc/dc/pc/sc etc |
+| EHA->EHZ | 2014/03 | ACRNCBN (Duo Yang) | CanESM runs | mc/dc/pc/sc etc |
+| EIA->EIZ | 2014/03 | ACRNOCN (Mike Lazare; Warren Lee) | CanESM runs | mc/dc/pc/sc etc | Large Ensembles |
+| EJA->EJZ | 2015/02 | ACRNOCN (Mike Lazare) | CanESM runs | mc/dc/pc/sc etc |
+| EKA->EKZ | 2015/06 | ACRNCBN (Duo Yang) | CanESM runs | mc/dc/pc/sc etc |
+| ELA->ELZ | 2016/01 | ACRNOCN (Mike Lazare) | CanESM runs | mc/dc/pc/sc etc |
+| EMA->EMZ | 2016/09 |ACRNRMS (Michael Sigmond) | CanESM runs | mc/dc/pc/sc etc |
+| ENA->ENZ | 2017/03  |ACRNRRS (Rudra Shrestha) | CanESM runs | mc/dc/pc/sc etc | |
+| EOA->EOZ | 2016/09 |ACRNRMS (Michael Sigmond) | CanESM runs | mc/dc/pc/sc etc |
+| EPA->EPZ |   |<font color="green"> <b>available for assignment </b></font>| CanESM runs | mc/dc/pc/sc etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| EQA->EQZ |   |<font color="green"> <b>available for assignment </b></font>| CanESM runs | mc/dc/pc/sc etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| ERA | 2007/04 | ACRNSRC | ERA data  | dd/dp/dt | See Fouad |
+| ESA->ESZ |   |<font color="green"> <b>available for assignment </b></font>| CanESM runs | mc/dc/pc/sc etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| ETA->ETZ |   |<font color="green"> <b>available for assignment </b></font>| CanESM runs | mc/dc/pc/sc etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| EUA->EUZ |   | Reserved | CanESM runs | mc/dc/pc/sc etc |eur001 has been already used |
+| EVA->EVZ |   |<font color="green"> <b>available for assignment </b></font>| CanESM runs | mc/dc/pc/sc etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| EWA->EWZ |   |<font color="green"> <b>available for assignment </b></font>| CanESM runs | mc/dc/pc/sc etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| EXA->EXZ |   |<font color="green"> <b>available for assignment </b></font>| CanESM runs | mc/dc/pc/sc etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| EYA->EYZ |   |<font color="red"> <b>available for assignment </b></font>| CanESM runs | mc/dc/pc/sc etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| EZA->EZZ |   |<font color="red"> <b>available for assignment </b></font>| CanESM runs | mc/dc/pc/sc etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+
+<br />
+---++ AGCM-Only Models <br /><br />
+
+|*Name Range*|*Date*| *Owner of Names*|*Description*| *Set-up type*| *Notes* |
+| GAA-GAE | 2008/01  | ACRNOCN (Mike Lazare)  | AGCM-Only runs | ma/da/pa/sa etc |
+| GAF-GAM | 2008/01  | ACRNGCM  | AGCM-Only runs | ma/da/pa/sa etc |
+| GAN->GAZ |    |<font color="purple"> <b> not used </b></font>| AGCM-Only runs | ma/da/pa/sa etc |
+| GBA->GBZ | 2014/11  | ACRNGCM (Warren Lee)  | AGCM-Only GBA-GBD:PLA | ma/da/pa/sa etc |  |
+| GCA->GCZ | 2015/04  | ACRNOCN (Mike Lazare)  | AGCM-Only runs | ma/da/pa/sa etc |
+| GDA->GDZ |   |<font color="green"> <b>available for assignment </b></font>| AGCM-Only runs | ma/da/pa/sa etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| GEA->GEZ |   |<font color="green"> <b>available for assignment </b></font>| AGCM-Only runs | ma/da/pa/sa etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| GFA->GFZ |   |<font color="green"> <b>available for assignment </b></font>| AGCM-Only runs | ma/da/pa/sa etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| GGA->GGZ |   |<font color="red"> <b>available for assignment </b></font>| AGCM-Only runs | ma/da/pa/sa etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| GHA->GHZ |   |<font color="red"> <b>available for assignment </b></font>| AGCM-Only runs | ma/da/pa/sa etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+| GIA->GIZ |   |<font color="red"> <b>available for assignment </b></font>| AGCM-Only runs | ma/da/pa/sa etc |<font color="red"> <b>ask Warren and/or Fouad </b></font>|
+
+<br />
+---++ Datasets <br /><br />
+
+| ERA | 2007/04 | ACRNSRC | ERA DATA  | dd/dp/dt|

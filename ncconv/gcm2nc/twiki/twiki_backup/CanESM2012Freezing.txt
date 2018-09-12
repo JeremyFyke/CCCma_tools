@@ -1,0 +1,38 @@
+%META:TOPICINFO{author="WarrenLee" date="1392232536" format="1.1" reprev="1.9" version="1.9"}%
+<noautolink>
+---+CCCma Planning Meeting, June 12, 2012
+</noautolink>
+
+
+<font size="+1">People please upload or link your material to this Twiki page for the June 12, 2012 meeting.</font>
+
+---+++Atmosphere
+<ol>
+[[YourLink][Put here your link to atmosphere related stuff]].
+
+<a href="PhysicsDevelopment">Atmospheric Physics Development</a>
+</ol>
+
+
+---+++Ocean
+<ol>
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/CanESM2012Freezing/Ocean_Physical_Model_Development.pdf][OGCM Group contribution: CanOM4.1 presentation]].
+</ol>
+
+---+++Carbon cycle
+<ol>
+[[CarbonNotes2012Freezing][Carbon cycle notes for CanESM 4.1 freezing]].
+</ol>
+
+
+
+
+
+
+%META:FILEATTACHMENT{name="Fyfe_CCCma_June12_2012.ppt" attachment="Fyfe_CCCma_June12_2012.ppt" attr="" comment="" date="1339459510" path="Fyfe_CCCma_June12_2012.ppt" size="1497088" stream="Fyfe_CCCma_June12_2012.ppt" tmpFilename="/tmp/9ocydKyMLi" user="JohnFyfe" version="1"}%
+%META:FILEATTACHMENT{name="scinocca_CCCma_planning_overview.ppt" attachment="scinocca_CCCma_planning_overview.ppt" attr="" comment="" date="1339509627" path="scinocca_CCCma_planning_overview.ppt" size="203264" stream="scinocca_CCCma_planning_overview.ppt" tmpFilename="/tmp/08zCQdjNfC" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="scinocca_CanRCM4.ppt" attachment="scinocca_CanRCM4.ppt" attr="" comment="" date="1339509666" path="scinocca_CanRCM4.ppt" size="5253120" stream="scinocca_CanRCM4.ppt" tmpFilename="/tmp/PvrReoQyAD" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="Ocean_Physical_Model_Development.ppt" attachment="Ocean_Physical_Model_Development.ppt" attr="" comment="" date="1339516070" path="Ocean_Physical_Model_Development.ppt" size="6253568" stream="Ocean_Physical_Model_Development.ppt" tmpFilename="/tmp/3FB26zaTUl" user="BillMerryfield" version="1"}%
+%META:FILEATTACHMENT{name="Ocean_Physical_Model_Development.pdf" attachment="Ocean_Physical_Model_Development.pdf" attr="" comment="" date="1339516312" path="Ocean_Physical_Model_Development.pdf" size="4994570" stream="Ocean_Physical_Model_Development.pdf" tmpFilename="/tmp/aUlqkkFG1Y" user="BillMerryfield" version="1"}%
+%META:FILEATTACHMENT{name="CanSIPS_Status_Development.ppt" attachment="CanSIPS_Status_Development.ppt" attr="" comment="" date="1339532649" path="CanSIPS_Status_Development.ppt" size="3064832" stream="CanSIPS_Status_Development.ppt" tmpFilename="/tmp/WCYMgLd4MV" user="BillMerryfield" version="1"}%
+%META:FILEATTACHMENT{name="CanSIPS_Status_Development.pdf" attachment="CanSIPS_Status_Development.pdf" attr="" comment="" date="1339532664" path="CanSIPS_Status_Development.pdf" size="3019471" stream="CanSIPS_Status_Development.pdf" tmpFilename="/tmp/wj5lH49jNa" user="BillMerryfield" version="1"}%

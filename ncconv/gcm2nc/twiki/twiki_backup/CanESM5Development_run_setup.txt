@@ -1,0 +1,85 @@
+%META:TOPICINFO{author="NeilSwart" date="1507336441" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="CanESM5Development"}%
+---+ Instructions for setting up a CanESM5 run from Version Control (CMIP6)
+
+
+* Note, this is in development and not ready for prime-time.*
+
+0. [ONCE OFF]
+
+Make sure that you have access to "/home/ncs001/bin/setup-canesm" (add this to your path, or put a softlink into your bin). 
+
+Make sure that your account .~/profile is CLEAN. That is, make sure the CCCma environment is not being sourced, or it WILL break things (This line should not appear or should be commented out: . /home/scrd101/generic/sc_cccma_setup_profile).
+
+
+1. Call `setup-canesm`, specifying at a minimum the runid and version of the code to use:
+<verbatim>
+        setup-canesm  ver=3be3649b0 runid=XXX
+</verbatim>
+where "ver" is a commit/SHA1 checksum from the CanESM5 "super repo". It can also be a branch.
+setup-canesm will:
+
+   * clone the source code (for ver) to a place called RUNID_ROOT, which is the runtime directory on $RUNPATH.
+   * Extract an example make_job, basefile, and rtd_basefile for the user to edit as they need.
+   * Extract a compilation script for the user to compile the source code.
+   * Create soft links to the "env_setup-file", and to the CanESM source code (under $RUNID_ROOT)
+
+for more help and options see:
+
+<verbatim>
+        setup-canesm  -h
+</verbatim>
+ 
+REMEMBER: source the env_setup_file:
+
+<verbatim>
+        . env_setup_file
+</verbatim>
+
+
+2. Edit the `make_job` and create the job string
+<verbatim>
+        ./make_job_XXX
+</verbatim>
+This is the same as in the old system. This creates a jobstring which is needed for compilation, and which is ultimately submitted to start the run.
+
+3. Compile the executables. <br>
+This is a change from the old system. Executables are currently compiled by the user. "setup-canesm" will have extracted a file called "compile_XXX" 9where XXX is the runid). The user needs to edit this file and insert the name of the jobstring created in step 2 into the variable "MODEL_JOB", e.g.:
+<verbatim>
+        MODEL_JOB=XXX_2652m01_2656m12_job
+</verbatim>
+After this insertion, execute the compile script to do the compilation:
+<verbatim>
+      ./compile_XXX
+</verbatim>
+The compilation will take about 20 minutes. The executables are automatically saved with the correct name onto RUNPATH. Once the executables have been created and the correct restarts are available, the jobstring can be submitted to run the job.
+
+4.  Save restarts to RUNPATH <br>
+As before, make sure you have the correct restarts saved on RUNPATH for your runid. For example, to copy over restarts from an old run:
+<verbatim>
+   runid_in=ccpl03-07b02_xc40v2
+   runid_out=XXX
+   date_in=2651_m12
+   date_out=2651_m12
+
+    access x mc_${runid_in}_${date_in}_an; save x mc_${runid_out}_${date_out}_an ; release x
+    access x mc_${runid_in}_${date_in}_rs; save x mc_${runid_out}_${date_out}_rs ; release x
+    access x mc_${runid_in}_${date_in}_cplrs.tar ; save x mc_${runid_out}_${date_out}_cplrs.tar ; release x
+    access x mc_${runid_in}_${date_in}_nemors.tar ; save x mc_${runid_out}_${date_out}_nemors.tar ; release x
+</verbatim>
+
+
+5. Submit the job, as before:
+<verbatim>
+        rsub brooks XXX_2652m01_2656m12_job
+</verbatim>
+Note that you MUST have sourced the correct environment (see step 1) to have access to rsub.
+
+
+---++ Making changes and recompiling the code
+
+1. Use the link created in the PROD directory and go to the source code. Following [[http://wiki.cccma.ec.gc.ca/~acrnncs/CanESM5_development_guide.pdf][these instructions]], checkout new branches and modify the code:
+
+2. Try recompiling. This can be done using the calls seen in the compilation script (in PROD directory), and following the prompts (yes to re-running make). 
+
+3. If it goes well, then commit and push the changes you made in 1., being sure to be on a unique branch and sure to push changes in the sud-modules and super repo (as in the instructions)

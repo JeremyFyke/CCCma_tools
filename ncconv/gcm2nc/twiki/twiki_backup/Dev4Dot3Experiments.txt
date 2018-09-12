@@ -1,0 +1,17 @@
+%META:TOPICINFO{author="JasonCole" date="1450713003" format="1.1" version="1.3"}%
+%META:TOPICPARENT{name="Dev4Dot3"}%
+---++ Dev4.3 Experiments
+
+%TABLE{headerrows="2"}% 
+%EDITTABLE{}%
+| *Dev4.3 Experiments* |
+| *Run ID* | *Model ID* | *Experiment ID* | *Experiment* | *RIP* | *Parent Run ID* | *Branch Time Y:M:D:H* | *Forcing* | *Source* | *NetCDF comments* | *Other comments* |
+| gca | !DevAM4.3 | amip-gca | | r1i1p1 | | | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.3 dev 2015 | | |
+| gcb | !DevAM4.3 | amip-gcb | | r1i1p1 | | | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.3 dev 2015 | | |
+| gcc | !DevAM4.3 | amip-gcc | | r1i1p1 | | | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.3 dev 2015 | | |
+| ejs_d | !DevESM4.3 | piControl | | r1i1p1 | | | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.3 dev 2015 | | |
+ <nop>
+
+
+
+-- Main.YanjunJiao - 2015-06-10

@@ -1,0 +1,15 @@
+%META:TOPICINFO{author="SlavaKharin" date="1202935014" format="1.1" reprev="1.3" version="1.3"}%
+%META:TOPICPARENT{name="DiagnosticsPage"}%
+<verbatim>
+ccc llagg ll gg << CARD
+C* LLAGG     96   48    1
+CARD
+</verbatim>
+(Linear interpolation of scalar fields from unshifted lat-lon grid to
+96x48 gaussian grid. Input grids must inlcude poles and cyclic longitude.
+output packing density is of input fields. Skip superlabels.)
+
+
+-- Main.SlavaKharin - 24 Oct 2006
+
+%META:TOPICMOVED{by="SlavaKharin" date="1202935014" from="Main.LlaggExample" to="Main.DetailsLlagg"}%

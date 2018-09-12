@@ -1,0 +1,24 @@
+%META:TOPICINFO{author="WarrenLee" date="1265922215" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="CarbonClimate"}%
+<verbatim>
+Table 1. To examine and understand where the differences in the IBA vs IGA results 
+         are coming from, the AGCM code changes going from IBA to IGA were removed 
+         one at a time.   
+
+ Model   Restart  Deep Convect     Memory      */ typo     Results and/or
+         Adjust     bug fix     overwrite fix    fix       comments
+
+  IBA      no         no            no           no       original run
+
+  IGA      yes        yes           yes          no       Current technology
+
+  CIR    1-time_iba   yes           yes          no       same as in IGA
+
+  CIS    1-time_iba   yes           no           no
+
+  CIT    1-time_iba   no            no           no       same as in IBA
+         
+  CIU    1-time_iba   no            yes          no
+~                                                            
+
+-- Main.WarrenLee - 2010-02-11

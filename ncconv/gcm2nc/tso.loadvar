@@ -1,0 +1,297 @@
+#!/bin/ksh -e
+#
+# Usage: tso.loadvar cccma_runid [year][mo] [batmode]"
+#
+bail ()
+{
+  echo ">>> Sorry! $1 is not accepted"; exit
+}
+
+runid=$1
+
+if [[ $# -ge 2 ]]; then
+  shift
+  for kword in $@; do
+    if [[ $kword == +([0-9]) ]]; then
+      load_start_yrmo=$kword
+      if [ ${#load_start_yrmo} -eq 4 ]; then
+        load_start_yrmo=${load_start_yrmo}01
+      fi
+    elif [[ $kword == @(non|int) ]]; then
+      batmode=non
+    fi
+  done
+fi
+
+batmode=${batmode:=yes}
+#----------------------------------------------------------------------------------
+dyr=10    #number of years to be loaded for each job. must greater than the actual chunk size on cfs
+
+# for the moment, only one prefix is accepted, but multiple surfixes are ok
+# for pfx=mx and dx, the file name has format: ${pfx}_${runid}_${year}_m${mo}_${sfx}
+# for pfx=sx and px, the file name has format: ${pfx}_${runid}_${yr1}_${yr2}_${sfx}
+
+# sfxlist, varlist and savmach are optional
+case $runid in
+               chfp2c_e*) start_yrmo=197901; stop_yrmo=201212; pfx=uwsl_mf; cfsid=wsl; sfxlist="ss gs";; 
+
+          qboix[12][abc]) start_yrmo=197901; stop_yrmo=200912; pfx=sa; cfsid=015; sfxlist="gp gp6"; varlist="sv data_description log_pressure_vertical_velocity"; savmach=spica  ;;
+                 qboix3*) start_yrmo=197901; stop_yrmo=200912; pfx=sa; cfsid=015; sfxlist="gp gp6"; varlist="sv data_description log_pressure_vertical_velocity"; savmach=spica  ;;
+
+                qboix5ma) start_yrmo=199305; stop_yrmo=200804; pfx=sa; cfsid=015; sfxlist="gp gp6"; varlist="sv data_description log_pressure_vertical_velocity"; savmach=spica  ;;
+                qboix5na) start_yrmo=199311; stop_yrmo=200810; pfx=sa; cfsid=015; sfxlist="gp gp6"; varlist="sv data_description log_pressure_vertical_velocity"; savmach=spica  ;;
+
+           qboix5a_adapt) start_yrmo=199501; stop_yrmo=199512; pfx=sa; cfsid=015; sfxlist="gp "; varlist="sv data_description "; savmach=spica  ;;
+
+         igl|ide|ied|iec) start_yrmo=185001; stop_yrmo=200512; pfx=sc; cfsid=ofc; sfxlist="dd "; varlist="sst " ;;
+            ei[abcde]-0*) start_yrmo=195001; stop_yrmo=210012; pfx=sc; cfsid=ofc; sfxlist="dd "; varlist="gt sic sicn " ;;
+
+            ei[abcde]-0*) start_yrmo=195001; stop_yrmo=210012; pfx=sc; cfsid=ofc; sfxlist="gz "; varlist="uiso viso "; savmach=spica  ;;
+            ei[fghij]-0*) start_yrmo=195001; stop_yrmo=202012; pfx=sc; cfsid=ofc; sfxlist="gz "; varlist="uiso viso "; savmach=spica  ;;
+            dn[abcde]-0*) start_yrmo=195001; stop_yrmo=202012; pfx=sc; cfsid=ofc; sfxlist="gz "; varlist="uiso viso "; savmach=spica  ;;
+            dn[fghij]-0*) start_yrmo=195001; stop_yrmo=210012; pfx=sc; cfsid=ofc; sfxlist="gz "; varlist="uiso viso "; savmach=spica  ;;
+
+           ccmi1_dp962f) start_yrmo=200101; stop_yrmo=210012; pfx=sm; cfsid=cc1; sfxlist="gp"; varlist="data_description lightning_nox_emission_-_moles_over_m2_over_sec" ;;
+           ccmi1_dp962g) start_yrmo=200101; stop_yrmo=210012; pfx=sm; cfsid=cc1; sfxlist="gp"; varlist="data_description lightning_nox_emission_-_moles_over_m2_over_sec" ;;
+           ccmi1_dp962h) start_yrmo=200101; stop_yrmo=210012; pfx=sm; cfsid=cc1; sfxlist="gp"; varlist="data_description lightning_nox_emission_-_moles_over_m2_over_sec" ;;
+           ccmi1_dp962i) start_yrmo=200101; stop_yrmo=210012; pfx=sm; cfsid=cc1; sfxlist="gp"; varlist="data_description lightning_nox_emission_-_moles_over_m2_over_sec" ;;
+
+       #   nam081_igm44) start_yrmo=194901; stop_yrmo=200512; pfx=sr; cfsid=ofc; sfxlist="1h" ;;
+       #   nam086_ica44) start_yrmo=200601; stop_yrmo=210012; pfx=sr; cfsid=ofc; sfxlist="1h" ;;
+         nae22_v001_mlb) start_yrmo=197901; stop_yrmo=200912; pfx=sr; cfsid=mr3; sfxlist="dd"; varlist=gt ;;
+         nae22_v001_mlb) start_yrmo=197901; stop_yrmo=200912; pfx=sr; cfsid=mr3; sfxlist="1h" ;;
+         nae22_v001_igm) start_yrmo=194901; stop_yrmo=200512; pfx=sr; cfsid=mr3; sfxlist="1h" ;;
+         nae22_v001_ica) start_yrmo=200601; stop_yrmo=210012; pfx=sr; cfsid=mr3; sfxlist="1h" ;;
+
+           nam081_igm44) start_yrmo=194901; stop_yrmo=200512; pfx=sr; cfsid=ofc; sfxlist="3h"; varlist="st sq ps pcp swa fdl fss" ;;
+           nam082_igl44) start_yrmo=194901; stop_yrmo=200512; pfx=sr; cfsid=ofc; sfxlist="3h"; varlist="st sq ps pcp swa fdl fss" ;;
+           nam083_ide44) start_yrmo=194901; stop_yrmo=200512; pfx=sr; cfsid=ofc; sfxlist="3h"; varlist="st sq ps pcp swa fdl fss" ;;
+           nam084_ied44) start_yrmo=194901; stop_yrmo=200512; pfx=sr; cfsid=ofc; sfxlist="3h"; varlist="st sq ps pcp swa fdl fss" ;;
+           nam085_iec44) start_yrmo=194901; stop_yrmo=200512; pfx=sr; cfsid=ofc; sfxlist="3h"; varlist="st sq ps pcp swa fdl fss" ;;
+           nam086_ica44) start_yrmo=200601; stop_yrmo=210012; pfx=sr; cfsid=ofc; sfxlist="3h"; varlist="st sq ps pcp swa fdl fss" ;;
+           nam087_ice44) start_yrmo=200601; stop_yrmo=210012; pfx=sr; cfsid=ofc; sfxlist="3h"; varlist="st sq ps pcp swa fdl fss" ;;
+           nam088_iew44) start_yrmo=200601; stop_yrmo=210012; pfx=sr; cfsid=ofc; sfxlist="3h"; varlist="st sq ps pcp swa fdl fss" ;;
+           nam089_iei44) start_yrmo=200601; stop_yrmo=210012; pfx=sr; cfsid=ofc; sfxlist="3h"; varlist="st sq ps pcp swa fdl fss" ;;
+           nam090_ibv44) start_yrmo=200601; stop_yrmo=210012; pfx=sr; cfsid=ofc; sfxlist="3h"; varlist="st sq ps pcp swa fdl fss" ;;
+
+#          nam081_igm44) start_yrmo=194901; stop_yrmo=200512; pfx=sr; cfsid=ofc; sfxlist="gp dd"; varlist="time_maximum_pcp time_maximum_stmx time_minimum_stmn pcp stmx stmn "  ;;
+#          nam082_igl44) start_yrmo=194901; stop_yrmo=200512; pfx=sr; cfsid=ofc; sfxlist="gp dd"; varlist="time_maximum_pcp time_maximum_stmx time_minimum_stmn pcp stmx stmn "  ;;
+#          nam083_ide44) start_yrmo=194901; stop_yrmo=200512; pfx=sr; cfsid=ofc; sfxlist="gp dd"; varlist="time_maximum_pcp time_maximum_stmx time_minimum_stmn pcp stmx stmn "  ;;
+#          nam084_ied44) start_yrmo=194901; stop_yrmo=200512; pfx=sr; cfsid=ofc; sfxlist="gp dd"; varlist="time_maximum_pcp time_maximum_stmx time_minimum_stmn pcp stmx stmn "  ;;
+#          nam085_iec44) start_yrmo=194901; stop_yrmo=200512; pfx=sr; cfsid=ofc; sfxlist="gp dd"; varlist="time_maximum_pcp time_maximum_stmx time_minimum_stmn pcp stmx stmn "  ;;
+
+#          nam086_ica44) start_yrmo=200601; stop_yrmo=210012; pfx=sr; cfsid=ofc; sfxlist="gp dd"; varlist="time_maximum_pcp time_maximum_stmx time_minimum_stmn pcp stmx stmn "  ;;
+#          nam087_ice44) start_yrmo=200601; stop_yrmo=210012; pfx=sr; cfsid=ofc; sfxlist="gp dd"; varlist="time_maximum_pcp time_maximum_stmx time_minimum_stmn pcp stmx stmn "  ;;
+#          nam088_iew44) start_yrmo=200601; stop_yrmo=210012; pfx=sr; cfsid=ofc; sfxlist="gp dd"; varlist="time_maximum_pcp time_maximum_stmx time_minimum_stmn pcp stmx stmn "  ;;
+#          nam089_iei44) start_yrmo=200601; stop_yrmo=210012; pfx=sr; cfsid=ofc; sfxlist="gp dd"; varlist="time_maximum_pcp time_maximum_stmx time_minimum_stmn pcp stmx stmn "  ;;
+#          nam090_ibv44) start_yrmo=200601; stop_yrmo=210012; pfx=sr; cfsid=ofc; sfxlist="gp dd"; varlist="time_maximum_pcp time_maximum_stmx time_minimum_stmn pcp stmx stmn "  ;;
+
+  nam22_v001_dhfp1_e003) start_yrmo=197901; stop_yrmo=199001; pfx=sr; cfsid=mr3; sfxlist="gp 3h"; varlist="pcp su data_description "  ;;
+                                                                      
+
+                eeq|eel) start_yrmo=195001; stop_yrmo=200912; pfx=sc; cfsid=ofc; sfxlist="gp" ;;
+                                                                      
+             dhfp1_e001) start_yrmo=197401; stop_yrmo=197412; pfx=mc; cfsid=cc3; sfxlist="gs" ;;
+          mmm02_nudging) start_yrmo=197901; stop_yrmo=200912; pfx=ma; cfsid=rml; sfxlist="gs" ;;
+
+                      *) bail runid=$runid ;;
+esac
+#================================================================================
+#usually, nothing need to be changed beyond this point
+dirwork=$RUNPATH/gcm2nc/$runid
+mkdir -p $dirwork
+cd $dirwork
+
+sfxlist=${sfxlist:=..}
+varlist=${varlist:=all}
+
+ux1=`echo $pfx|cut -c1`
+ux2=`echo $pfx|cut -c2`
+
+if [[ $pfx == sr ]]; then
+  vnum=000    #000 means don't save (rcm files usually have version number appended)
+  dirarc=/users/tor/acrn/ryj/arcmind/arclist_${runid}
+  if [[ $cfsid == ofc ]]; then
+    erun=`echo $runid|cut -d_ -f1`
+    dircfs=/home/cfs_ccrd/ccrn/offcl_data/$ux2/$erun/$ux1
+  else
+    dircfs=/home/cfs_ccrd/ccrd_user_archive/$cfsid/$runid
+  fi
+else
+  vnum=867    #000 means don't save (gcm files usually need to be saved)
+  vnum=000    #000 means don't save (gcm files usually need to be saved)
+
+  if [[ $cfsid == ofc ]]; then
+    erun=`echo $runid|cut -c1-3`
+    dirarc=/users/tor/acrn/src/arc_dir/active/ccrn/offcl_data/$ux2/$erun/$ux1/arclist
+    dircfs=/home/cfs_ccrd/ccrn/offcl_data/$ux2/$erun/$ux1
+  else
+    dirarc=/users/tor/acrn/src/arc_dir/active/ccrd_user_archive/$cfsid/arclist
+    dircfs=/home/cfs_ccrd/ccrd_user_archive/$cfsid
+  fi
+fi
+#----------------------------------------------------
+if [[ $load_start_yrmo -lt $start_yrmo ]]; then
+  load_start_yrmo=$start_yrmo
+elif [[ $load_start_yrmo -gt $stop_yrmo ]]; then
+  echo " >>> Sorry! $load_start_yrmo is out of range ${start_yrmo}_${stop_yrmo}"
+  exit
+fi
+load_start_yr=`echo $load_start_yrmo|cut -c1-4`
+load_start_mo=`echo $load_start_yrmo|cut -c5-6`
+
+ryr=$((load_start_yr%dyr))
+if [[ $dyr -eq 1 ]]; then
+  load_stop_yr=$load_start_yr
+elif [[ $ryr -gt 0 ]]; then
+  load_stop_yr=$((load_start_yr+dyr-ryr))
+else
+  load_stop_yr=$((load_start_yr+dyr))
+fi
+
+load_stop_yrmo=${load_stop_yr}12
+if [[ $load_stop_yrmo -gt $stop_yrmo ]]; then
+  load_stop_yrmo=$stop_yrmo
+fi
+load_stop_yr=`echo $load_stop_yrmo|cut -c1-4`
+load_stop_mo=`echo $load_stop_yrmo|cut -c5-6`
+#----------------------------------------------------
+if [[ -n "$BATCH_MPI_CPUS" || $batmode == non ]]; then
+  if [[ -z "$fnamlist" ]]; then
+    if [[ $ux1 == @(m|d) ]]; then 
+      #construct fnamlist for mx or dx files
+      typeset -Z2 mo
+      yearmo=${load_start_yrmo}
+      while [[ ${yearmo} -le ${load_stop_yrmo} ]]; do
+        year=`echo $yearmo|cut -c1-4`
+        mo=`echo $yearmo|cut -c5-6`
+        for sfx in $sfxlist; do
+          fnam=${pfx}_${runid}_${year}_m${mo}_${sfx}
+          if [[ ! -s $fnam ]]; then
+            fnamlist="$fnamlist $fnam"
+          fi
+        done
+  
+        if [[ $mo -eq 12 ]]; then
+          yearmo=$((yearmo+89))
+        else
+          yearmo=$((yearmo+01))
+        fi
+      done
+    elif [[ $ux1 == @(s|p) ]]; then 
+      #construct fnamlist for sx or px files
+      #echo " >>> Be patient ... trying to construct loading file name list for you"
+      mo=`echo $start_yrmo|cut -c5-6`      #don't touch
+      if [[ $mo -eq 01 ]]; then mo=""; fi
+
+      for sfx in $sfxlist; do
+        for var in $varlist; do
+          year=$load_start_yr
+          while [[ $year -le $load_stop_yr ]]; do
+            fnam=${pfx}_${runid}_${year}${mo}_[0-9]{4,6}_${sfx}_
+            if [[ $var == all ]]; then
+              #don't use -w here
+              list=`egrep "$fnam" $dirarc|awk '{print $1}'` 
+            else
+              #use -w to ensure right variable
+              list=`egrep -w "${fnam}${var}" $dirarc|awk '{print $1}'`
+            fi
+
+            fnamlist="$fnamlist $list"
+            year=$((year+1))
+          done
+        done
+      done
+    fi
+  fi
+  
+  fnamlist=`echo ${fnamlist}|sed 's/^ .*//'`
+  [[ -z $fnamlist ]] && bail fnamlist=empty 
+  
+  # construct archive list to be loaded
+  fnamlist=`echo $fnamlist|tr " " "\n" |sort -u |tr "\n" " "`
+  
+  for fnam in $fnamlist; do
+    if [[ -z "`ls $fnam.* 2> /dev/null`" ]]; then
+      #pickup the last one in case the same file has been dumped more than once
+      arcnam=`grep -w "${fnam}" $dirarc|tail -1|awk '{print $3}'`
+      arclist="$arclist $arcnam"
+    fi
+  done 
+  
+  arclist=`echo ${arclist}|sed 's/^ .*//'`
+  if [[ -n $arclist ]]; then 
+    # load archives from cfs
+    arclist=`echo $arclist|tr " " "\n" |sort -u |tr "\n" " "`
+    echo $arclist
+    
+    for arcnam in $arclist; do
+      if [[ ! -e ${arcnam}.done ]]; then
+        echo "Loading ... $arcnam from CFS"
+        rm -f $arcnam
+        srcp -v cfs2:$dircfs/$arcnam . && touch ${arcnam}.done
+      fi
+    done
+    
+    # extract files 
+    typeset -Z3 vnum
+    vnum=${vnum:=000}
+    for fnam in $fnamlist; do
+      echo $fnam
+      if [[ ! -e ${fnam} && ! -e ${fnam}.${vnum} ]]; then
+        echo "Extracting ... $fnam"
+    
+        arcnam=`grep -w "${fnam}" $dirarc|tail -1|awk '{print $3}'`
+        cmcarc -f $arcnam -x $fnam
+        chmod u+w ${fnam}
+    
+        if [[ $vnum -gt 000 ]]; then
+          bnam=`basename ${fnam} .001`
+          mv ${fnam} ${bnam}.$vnum
+          if [[ $savmach == @(hadar|spica) ]]; then
+            ssh $savmach "mkdir -p \$RUNPATH/gcm2nc/$runid;  
+            srcp -v pollux:$dirwork/${bnam}.${vnum} \$RUNPATH/gcm2nc/$runid; 
+            ln -sf \$RUNPATH/gcm2nc/$runid/${bnam}.${vnum} \$DATAPATH/${bnam}.${vnum}"
+          else
+            ln -sf $dirwork/${bnam}.${vnum} $DATAPATH/${bnam}.${vnum}
+          fi
+        fi
+      fi
+    done
+  
+    # delete the archives from the disk
+    for arcnam in $arclist; do
+      rm -f ${arcnam} 
+    done
+  else
+    echo " >>> Files from $load_start_yrmo to $load_stop_yrmo have already been loaded"
+  fi
+
+  load_start_yrmo=$((load_stop_yrmo+89))
+fi
+#-------------------------------------------------------------------------------
+if [[ $load_start_yrmo -le $stop_yrmo ]]; then
+  jobname=loadvar_${runid}_${load_start_yrmo}
+  cat ~acrncc1/bin_aix/gcm2nc/tso.loadvar |sed -e "s%runid=\$1%runid=$runid; load_start_yrmo=${load_start_yrmo}; batmode=$batmode%" > ${jobname}
+  chmod +x ${jobname}
+
+  if [[ $batmode = yes ]]; then
+    set +e
+    . /ssm/net/hpcs/shortcuts/get_ordenv.sh 20140124
+   #. /ssm/net/hpcs/shortcuts/get_ordenv.sh 20141112
+
+    case `hostname` in
+      joul*) batmach=pollux ;;
+      ib3-*) batmach=pollux ;;
+      ib8-*) batmach=mez    ;;
+        c1*) batmach=spica  ;;
+        c2*) batmach=hadar  ;;
+    esac
+
+    /ssm/net/hpcs/base/20141112/all/bin/ord_soumet ${jobname} -mach $batmach -t 10800 -cm 1G -listing `pwd` -jn ${jobname}
+  else
+    ${jobname}
+  fi
+fi
+
+

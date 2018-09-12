@@ -1,0 +1,32 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1340815170" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="AGCMPhysicsMeetings"}%
+Email from June 20 (Note: BEGA now changed to ABEG):
+
+Hi all,
+
+I just checked - the snowfall is available as PCPN - this should also be the case for the IGA run so it wouldn't be hard to re-diagnose the atmospheric energy budgets for this or any other run.
+
+For the run gcm16_05, we have PCP=0.324070E-04 and PCPN=0.192412E-05
+
+The diagnosed change in heat from conversion of water vapour to precipitation in the atmosphere is
+LATA = HV * (PCP-PCPN) + HS * PCPN = 81.69 W/m2
+(with HS=2.834E6, HV=2.501E6)
+
+Compare that to the diagnosed latent heat flux for the ground,
+LAT = HV * QFS = 81.05 W/m2 (with QFS=0.324082E-04).
+
+Hence, the net flux of energy at the bottom of the atmosphere is
+BEGA = BEG - LATA + LAT = 1.41+81.05-81.69 = 0.77 W/m2
+
+With BALX=0.75, we get BALX-BEGA=-0.02 W/m2
+
+So the atmospheric energy budget is indeed very nearly closed, when we use the correct calculation of energy sources/sinks for the atmosphere!
+
+We should try the same calculation for IGA and IOR...
+
+Cheers,
+  Knut
+
+
+
+-- Main.KnutVonSalzen - 2012-06-27

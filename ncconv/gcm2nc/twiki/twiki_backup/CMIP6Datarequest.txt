@@ -1,0 +1,9 @@
+%META:TOPICINFO{author="YanjunJiao" date="1533332075" format="1.1" version="1.5"}%
+%META:TOPICPARENT{name="CCCmaOutput"}%
+---++ CMIP6 data request
+
+
+   * [[CMIP6 Experiments][CMIP6 Experiments]]
+   * [[CMIP6 Variables][CMIP6 Variables]]
+
+%META:TOPICMOVED{by="YanjunJiao" date="1533246910" from="Main.CMIP6" to="Main.CMIP6Datarequest"}%

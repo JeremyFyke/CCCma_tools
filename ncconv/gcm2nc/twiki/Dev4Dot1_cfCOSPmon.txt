@@ -1,0 +1,9 @@
+%META:TOPICINFO{author="JasonCole" date="1457036420" format="1.1" version="1.1"}%
+%META:TOPICPARENT{name="Dev4Dot1Variables"}%
+%EDITTABLE{}% 
+%TABLE{sort="off" caption="In CMOR Table cfMon: CFMIP monthly inline -- monthly mean in line ISCCP and CALIPSO/PARASOL simulator output"}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* |
+| MODIS Cloud Area Fraction | % | clisccp | modis_cloud_area_fraction | time: mean | | | | | | real | longitude latitude plev7 tau time | atmos | area: areacella | MDTP SUNL | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/cospmask_prestau_v2][cospmask_prestau_v2]] | MD_div_SUNL | MDTP/SUNL, mask out points with SUNL=0 |
+
+
+-- Main.JasonCole - 2016-03-03

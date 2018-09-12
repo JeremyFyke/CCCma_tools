@@ -1,0 +1,21 @@
+%META:TOPICINFO{author="WarrenLee" date="1379715099" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="CCCmaHowTos"}%
+If you have a block of text, like a listing or an ascii table,<br/>
+ you may wish it to be displayed with a fixed font like Courier. <br/>
+To do so, you simply enclose the text with the following: <br/>
+<span style="font-size: 12pt; font-family: courier;"> 
+<verbatim>
+
+<pre>
+<span style="font-size: 10pt; font-family: courier;"> 
+
+    "YOUR TEXT OR TABLE GOES HERE"
+
+</span>
+</pre>
+
+</verbatim>
+
+</span>
+
+-- Main.WarrenLee - 2013-09-20

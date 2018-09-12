@@ -1,0 +1,8 @@
+%META:TOPICINFO{author="DuoYang" date="1412015382" format="1.1" version="1.4"}%
+%META:TOPICPARENT{name="NEMODoc"}%
+---++ CICE runs
+
+| run mode | dir | forcing | resolution | length | output | plots | notes |
+| stand-alone | /fs/dev/crb/had02/data/rdyCICE/release-5.0.4/rundir | NCAR_bulk (1997) | 3 degree | 1 month (1998-01) | .../rundir/history | /rc40/data/CICE/sample (note that cview doesn't seem to be correct on latlon grid) | ran on 1 processor (serial) |
+
+-- Main.DuoYang - 2014-07-15

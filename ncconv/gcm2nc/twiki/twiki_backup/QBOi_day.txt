@@ -1,0 +1,25 @@
+%META:TOPICINFO{author="YanjunJiao" date="1450480297" format="1.1" reprev="1.9" version="1.9"}%
+%META:TOPICPARENT{name="QBOi_Amon"}%
+|[[QBOiExperiments][QBOi Experiments]]|[[QBOi_fx][fx]]|[[QBOi_Amon][Amon]]|[[QBOi_ZAmon][ZAmon]]|[[QBOi_day][day]]|[[QBOi_Zday][Zday]]|[[QBOi_6hrPLev][6hrPLev]]|
+---++++ In CMOR Table day: 2D and/or 3D fields on atmospheric grid
+%EDITTABLE{}% 
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Sea Level Pressure | Pa | psl | air_pressure_at_sea_level | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | pmsl | gp24 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | pmsl_100 | | |
+| Precipitation | kg m-2 s-1 | pr | precipitation_flux | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | pcp | gp24 | | | | |
+| Convective Precipitation | kg m-2 s-1 | prc | convective_precipitation_flux | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | pcpc | gp24 | | | | |
+| Near-Surface Air Temperature | K | tas | air_temperature | time: mean | | | | | | real | longitude latitude time height2m | atmos | area: areacella | st | gp24 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/degctok][degctok]] | st_k | | |
+| Eastward Near-Surface Wind | m s-1 | uas | eastward_wind | time: mean | | | | | | real | longitude latitude time height10m | atmos | area: areacella | su | gp24 | | | | |
+| Northward Near-Surface Wind | m s-1 | vas | northward_wind | time: mean | | | | | | real | longitude latitude time height10m | atmos | area: areacella | sv | gp24 | | | | |
+| Air Temperature | K | ta | air_temperature | time: mean | | | | | | real | longitude latitude plev8 time | atmos | area: areacella | t | gp24 | | | | |
+| Eastward Wind | m s-1 | ua | eastward_wind | time: mean | | | | | | real | longitude latitude plev8 time | atmos | area: areacella | u | gp24 | | | | |
+| Geopotential Height | m | zg | geopotential_height | time: mean | | | | | | real | longitude latitude plev8 time | atmos | area: areacella | z | gp24 | | | | |
+| Surface Eastward Wind Stress by Parameterized Orographic Gravity Waves | Pa | tauogu | surface_eastward_wind_stress_by_orographic_gravity_waves | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | surface_eastward_wind_stress_by_oro_gws | gp24 | | | | |
+| Surface Northward Wind Stress by Parameterized Orographic Gravity Waves | Pa | tauogv | surface_northward_wind_stress_by_orographic_gravity_waves | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | surface_northward_wind_stress_by_oro_gws | gp24 | | | | |
+| Eastward Wind Stress by Parameterized Non-Orographic Gravity Waves | Pa | taunoge | Eastward_wind_stress_of_non_orographic_gravity_waves | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | | | | | | |
+| Southward Wind Stress by Parameterized Non-Orographic Gravity Waves | Pa | taunogs | Southward_wind_stress_of_non_orographic_gravity_waves | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | | | | | | |
+| Westward Wind Stress by Parameterized Non-Orographic Gravity Waves | Pa | taunogw | Westward_wind_stress_of_non_orographic_gravity_waves | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | | | | | | |
+| Northward Wind Stress by Parameterized Non-Orographic Gravity Waves | Pa | taunogn | Northward_wind_stress_of_non_orographic_gravity_waves | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | | | | | | |
+
+
+
+-- Main.YanjunJiao - 2015-11-24

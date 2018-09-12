@@ -1,0 +1,36 @@
+%META:TOPICINFO{author="DuoYang" date="1493422464" format="1.1" reprev="1.31" version="1.31"}%
+%META:TOPICPARENT{name="Nemodiag"}%
+---++++ CMIP6 sea ice data request (LIM2) from spreadsheet
+
+*A few remarks regarding the sampling from the guide paper "The CMIP6 Sea-Ice Model Intercomparison Project (SIMIP): understanding sea ice through climate-model simulations"*
+
+   1 Spatial sampling<br><br>
+         All variables are %RED% stored on the model grid on which they actually are used during a model simulation. For most variables that SIMIP asks for, this will usually be the ocean  grid.%BLACK%  However,  for  example,  individual  atmospheric fluxes over the sea-ice covered part of a grid cell are often only  evaluated  in  the  atmosphere  model,  and  should  then simply be stored on the atmospheric grid. <br><br>
+         Note that analogous  to  the  OMIP  (Griffies  et  al.,  2016), files  containing  cell  areas  for  the  oceanic (areacello) and atmospheric (areacella) grid are supplied as part of the SIMIP output to allow for the correct weighting of individual grid cells. Sufficient grid information is provided to allow for the remapping to common grids, as described in the Working Group on Climate Models (WGCM) Infrastructure Panel (WIP) contribution. <br><br>
+   1 Temporal sampling<br><br> 
+         Temporal averages are requested for almost all variables, except for a few variables related to sea-ice dynamics that must  be  stored  as  instantaneous  values  at  some  point  during the averaging period.<br><br>
+         For all variables that are proportional to area fraction, i.e. extensive variables such as volume, mass, or area fraction, a zero should always be averaged in for all time steps where no sea ice is present. This is because the extensive variables naturally approach zero as area fraction approaches zero.<br><br>
+         %RED% For all variables that are not proportional to area fraction, i.e. intensive variables such as albedo, temperature, or heat flux, SIMIP requests the area-weighted average. Hence, all time  samples  with  non-zero  sea-ice  fraction  are  first  multiplied by area fraction, then summed, and then divided by the sum of the area fractions. Ice-free grid cells at any point throughout the averaging period should be treated as missing values and the averaging should only be carried out for those periods where sea ice is present. For continuously ice-free grid cells, missing values should be reported. This is because the intensive variables do not necessarily approach zero as area fraction approaches zero.%BLACK%<br><br>
+
+<br><br>
+
+*%MAROON%Notes in addition to those included in the tables below for our CMIP6 submission:*
+<br>
+   1 NEMO has wrap-up row and columns (j = 292 and i = 1 and 362 for ORCA1), where occasionally unphysical values are noticed. These row and columns need to be removed for final CMIP6 submission. 
+   1 CDO will be used for the simple calculations during post-processing.
+<br>
+
+The spreadsheet in ods format is attached to this page (see below). The twiki tables here were automatically generated from that spreadsheet.
+
+[[http://wiki.cccma.ec.gc.ca/~acrnrdy/seaice/seaice_cccma_ar6_mip_tables_20170405.xlsx][spreadsheet]]
+
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrnrdy/seaice/seaice_cccma_ar6_mip_tables_20170405_SIday_twiki.txt"}%
+
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrnrdy/seaice/seaice_cccma_ar6_mip_tables_20170405_SImon_twiki.txt"}%
+
+
+-- %USERSIG{DuoYang - 2016-11-30}%
+
+---++ Comments
+
+%COMMENT%

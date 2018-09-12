@@ -1,0 +1,5 @@
+%META:TOPICINFO{author="OlegSaenko" date="1371767803" format="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+ Ocean Modelling and Analysis Meeting, June 18, 2013 @13:15<br /><br />On the agenda:<br /><br /><br />1. First samples of NEMO run-time diagnostics (RTD).<br /><br />2. Structure of our current coupler, including communication between OGCM and AGCM. <br /><br />____________________________________________<br /><br />ACTION ITEMS:<br /><br />- Duo will look how NEMO communicates with OASIS, and will further analyze our current coupler. <br /><br />- Warren will keep working on implementation of RTD for NEMO.<br /><br /> 
+
+-- Main.OlegSaenko - 2013-06-20

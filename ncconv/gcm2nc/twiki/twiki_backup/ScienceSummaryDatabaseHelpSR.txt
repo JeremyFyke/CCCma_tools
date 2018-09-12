@@ -1,0 +1,277 @@
+%META:TOPICINFO{author="ShaylaRedlin" date="1436314825" format="1.1" version="1.16"}%
+%META:TOPICPARENT{name="EditCccmaSciSumDatabase"}%
+<!--
+   * Set ALLOWTOPICCHANGE = VivekArora, JamesPardey, LarrySolheim, MikeBerkley, ShaylaRedlin, EllenCampbell
+   * Set COLOR1=E0EEE0
+-->
+
+<style type="text/css">
+.margins
+{
+margin-left:auto;
+margin-right:auto;
+}
+</style>
+
+%INCLUDE{ "ArticleDbTestingAddNewSR" section="MenuBar" }%
+
+<center>
+
+---++  <font color="#004400"> CRD/CCCma Quick Reference Guide for preparing  science summaries <br>on Twiki database and instructions for licenses to publish (LTP) form</font>
+</center>
+
+<font size="+1" color='#002244'>
+<table class="margins" width=70% border=0 bgcolor='#%COLOR1%'>
+<!-- [[%ATTACHURL%/CRD_-_SS__LTP_Quick_Reference_Sheet_with_Twiki_-_2015_03_13_clean.pdf][Instructions]] -->
+
+<tr><td>
+*The following procedures compliment the department’s Publishing Policy, and are to be followed by CRD-CCCma Scientists (Authors and Co-Authors).*
+<br><br>
+Step 1 MUST be done prior to or immediately following submission of manuscript
+
+%TWISTY{
+  mode="div"
+  showlink="<font size='+1'>Step 1: Science Summary [&#9660;]</font>"
+  hidelink="<font size='+1'>Step 1: Science Summary [&#9650;]</font>"
+  showimgleft="%ICONURLPATH{toggleopen-small}%"
+  hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+*Internal Review and Preparation/Review of Science Summary (with manager):*
+
+   * In consultation with your Manager, an internal review of the manuscript is performed. (Manager reviews to ensure paper contains only S&T content.)
+   * At the same time, a Science Summary (SS) is prepared for submission to your Manager (in step 2) for review/approval. (See "Suggestions for Preparing Science Summary", below.) 
+   * *Remember that the first EC author is responsible for the Science Summary.*
+   * An author fills in the form to <a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/ArticleDbTestingAddNewSR?cover=print">add a new publication</a>. He/she uploads the manuscript (or provides a link to a published paper) and the license to publish (LTP) form (attached below).
+   * If an author doesn't see his/her name in the pull down menu on the <a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/ArticleDbTestingAddNewSR?cover=print">add a new publication</a> he/she can add himself/herself to the database via <a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/ArticleDbTestingUpdateAuthoritiesSR?cover=print#addAnchor">Add New Users page</a> (see Step 3). Name, Twiki username, section name (CCCma, CRD, CCMR or CDAS) and email address are required to add an author. If you do not have a Twiki username, you must <a href='#' onclick='RegisterandReload(); return false'>register here</a> to get one.
+   * If you are adding just the name of an internal reviewer (without their Twiki username and email address) then you don’t need to go through the “Add new users” page, although the system will warn you. The name of an internal reviewer can be added right beside field #6 on the <a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/ArticleDbTestingAddNewSR?cover=print">add a new publication</a>  page.
+   * Author saves a draft until he/she is ready to submit to his/her Manager.
+%ENDTWISTY%
+<br>
+</td></tr>
+
+<tr><td>
+Steps 2-4 occur while manuscript is in peer review process
+
+%TWISTY{
+  mode="div"
+  showlink="<font size='+1'>Step 2: Manager Approval [&#9660;]</font>"
+  hidelink="<font size='+1'>Step 2: Manager Approval [&#9650;]</font>"
+  showimgleft="%ICONURLPATH{toggleopen-small}%"
+  hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+   * When the draft is submitted, the Manager receives an email to modify that author's science summary and policy implications. After this point the author cannot change his/her science summary and policy implications. The Manager can view the submitted manuscript that the author uploaded or provided a link to.
+   * If the author marks his/her publication as high profile, the Director and his/her Assistant are also notified, along with the Manager, when the author submits his/her publication for Manager's approval. This way Director and his/her assistant are aware of a high profile publication coming down the pipe line.
+   * Manager modifies the science summary and policy implications and saves his/her draft until he/she is ready to submit it to the Director.
+%ENDTWISTY%
+<br>
+</td></tr>
+
+<tr><td>
+%TWISTY{
+  mode="div"
+  showlink="<font size='+1'>Step 3: Submit to Director [&#9660;]</font>"
+  hidelink="<font size='+1'>Step 3: Submit to Director [&#9650;]</font>"
+  showimgleft="%ICONURLPATH{toggleopen-small}%"
+  hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+   * When the Manager submits the publication for the Director's approval, he/she receives an email to further modify and/or approve science summary and policy implications. After this point Manager can no longer modify the science summary or policy implications.
+   * Director's assistant prints the uploaded LTP form, gets it signed from the Director and uploads the signed scanned version back. The author gets notified and he/she downloads the signed LTP form for sending it to a publisher or their co-author.
+   * Authors: Please ensure that the status of manuscript (e.g., submitted to _Journal_ on _Date_) is up to date. 
+%ENDTWISTY%
+<br>
+</td></tr>
+
+<tr><td>
+%TWISTY{
+  mode="div"
+  showlink="<font size='+1'>Step 4: Director Approval [&#9660;]</font>"
+  hidelink="<font size='+1'>Step 4: Director Approval [&#9650;]</font>"
+  showimgleft="%ICONURLPATH{toggleopen-small}%"
+  hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+   * The Director modifies, if needed, and approves science summary and policy implications.
+   * He/she can view the submitted manuscript that the author uploaded or provided a link to. Once approved the science summary and policy implications can no longer be modified. The author gets notified when the Director approves his/her paper's science summary and policy implications. 
+   * Both the Manager and the Director see a "Send back to author for revision" button. When they are not happy with a science summary or policy implications for a publication they can leave a comment in the comments field and click this button. This notifies the author that their Manager/Director has not approved their science summary and/or policy implications and they have a question. The author can now edit his/her science summary and policy implications again, leave a comment in the comment field addressing their Manager's/Director's concern and then submit to his/her Manager again.
+   * Once the Director approves science summary and policy implications in the Twiki, the author can proceed to the EC Science Summary Management System (see below). Additionally at this stage, the system will automatically generate a request to have the science summary, policy implications, and abstract sent to the Translation Facilitator for translation.
+%ENDTWISTY%
+<br>
+</td></tr>
+
+<tr><td>
+Step 5 occurs once manuscript has been accepted for publication
+
+%TWISTY{
+  mode="div"
+  showlink="<font size='+1'>Step 5: EC Science Summary Management System [&#9660;]</font>"
+  hidelink="<font size='+1'>Step 5: EC Science Summary Management System [&#9650;]</font>"
+  showimgleft="%ICONURLPATH{toggleopen-small}%"
+  hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+   * Author goes to [[http://intranet.ec.gc.ca/st/ss/][EC's intranet page for Science Summary Management System]]. 
+   * Author logs on the above web page, with username and password. Note that this password is different from our typical password for EC's intranet sites. (Note: this site allows the user to reset their password, if necessary).
+   * Author clicks on "Create new summary" after logging in. This requires paper's title, authors, journal name, science summary, policy implications, abstract and key words. At this point, the author must have all this information already approved by their Manager and Director through the Twiki.
+   * One other piece of information is required. This is the Financial Coding Block for later translation of science summary, policy implications and abstract into French. Use T085-H042-36743-148-1841.
+   * Under "Approved by" the author types in the name of their Director (the system auto-completes the name), then selects the "Send for approval" button and clicks on the "Save" button. The science summary is then sent to the Director (who by this point has already approved the science summary via the CCCma system).
+   * If revisions are required, author informed to send revised SS to Director for final approval via Science Alert online system.
+   * Once the Director approves (yet again) the science summary and policy implications (in the EC's system), the author is prompted to identify whether the paper has been accepted by the publishing authority (i.e. the publisher, AGU, AMS, Wiley etc.). When an author selects the "Accepted by the publishing authority" button and then clicks on the "Save" button, a notification is sent to Director and the ADM office.
+   * If further briefing materials are required (e.g. for high-profile publications in Nature or Science), the Director's Assistant will work with Scientist and Manager to prepare required information.
+   * Once the paper is accepted for publication in the journal, the author should update the information on the anticipated publication date in Twiki. 
+   * When the author receives translation of his/her paper's science summary, policy implications, and abstract (via email from the Translator), he/she logs back on to the EC's intranet page for Science Summary Management System, views his/her "Science summary dashboard", and enters the French version of his/her paper's science summary, policy implications, and abstract. Then "Save" again.
+%ENDTWISTY%
+<br>
+</td></tr>
+
+<tr><td>
+%TWISTY{
+  mode="div"
+  showlink="<font size='+1'>Step 6: Update Status in Science Alert [&#9660;]</font>"
+  hidelink="<font size='+1'>Step 6: Update Status in Science Alert [&#9650;]</font>"
+  showimgleft="%ICONURLPATH{toggleopen-small}%"
+  hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+   * Once SS is approved in EC Science Alert system (and translation complete), status must be updated (by scientist) when paper is accepted (notification goes to ADM at this time).
+      * Notify Manager and Director's Assistant that paper has been accepted (provide DOI).
+   * Status updated again in Science Alert when paper is published.
+      * Once the paper is published the author returns, yet again, to EC's science summary site and enters complete bibliographic info including the online publication date and the French translation, if not yet entered.
+      * Notify Manager and Director's Assistant that paper has been published (provide full reference).
+%ENDTWISTY%
+<br>
+</td></tr>
+
+<tr><td>
+%TWISTY{
+  mode="div"
+  showlink="<font size='+1'>Additional Points for CCCma Twiki Users [&#9660;]</font>"
+  hidelink="<font size='+1'>Additional Points for CCCma Twiki Users [&#9650;]</font>"
+  showimgleft="%ICONURLPATH{toggleopen-small}%"
+  hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+   1 Only an author can modify his/her entry into the database.
+   1 The system recognizes everybody (authors, Manager, and Director) via their Twiki logins. That is, everybody needs to log in to Twiki to use this system.
+   1 The database can be <a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/ArticleDbTestingSearchDatabaseSR?cover=print">searched</a> and as a result one can generate a list of publications that were published between certain dates. Basically, this database will become a database of CCCma publications.
+   1 The LTP forms remain online on Twiki for later accessibility.
+   1 The Manager/Director can quickly access their To-Do lists in terms of publications whose science summary and policy implications need their attention.
+   1 The Manager/Director can be changed at any time through the <a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/ArticleDbTestingUpdateAuthoritiesSR?cover=print">Change Manager/Director</a> page, e.g., when someone is away. Only a select group of people are currently allowed to do this.
+%ENDTWISTY%
+<br>
+</td></tr>
+
+<tr><td>
+%TWISTY{
+  mode="div"
+  showlink="<font size='+1'>Suggestions for Preparing Science Summary [&#9660;]</font>"
+  hidelink="<font size='+1'>Suggestions for preparing Science Summary [&#9650;]</font>"
+  showimgleft="%ICONURLPATH{toggleopen-small}%"
+  hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+%STARTSECTION{"PrepareSS"}% 
+
+*Abstract*
+   * This can be copied and pasted directly from the abstract that is part of the publication.
+
+*Science Implications*
+   * In 3–5 plain language sentences, describe the relevance/importance/key findings of the paper.
+   * Try to describe the key points of the paper to someone who is not a climate expert (e.g., a scientist from another discipline, a DG or an ADM).
+   * You can think of this as a “more brief, plain language abstract”
+   * Maximum: 3–5 sentences
+   * Suggested wording to include in the Science Summary for papers relating to climate models:
+      * _“Climate models are used to provide quantitative projections of future climate change, which inform policy and decision making for mitigation and adaptation. This research is aimed at improving the representation of XXXX processes in climate models and hence improving confidence in climate model projections.”_
+
+*Policy Implications*
+   * In 2–3 plain language sentences, describe the potential influence and/or impact of this work on EC’s priorities.
+   * Examples of impacts/influences on EC priorities (statements similar to those listed below could be combined with one or two further sentences to describe the specific case).
+   * This section can be quite brief – 3 sentences is usually enough to describe the “policy implications".
+
+*Examples of Policy Implications*
+
+   * _This work is part of an ongoing international effort to evaluate and improve global climate models used to make projections of future climate change. The simulation of clouds and cloud processes remains an important source of model uncertainty. This sort of research provides quantitative information on this uncertainty and on the improvements in models that underpin the policy-relevant science in the IPCC Assessment reports._
+
+   * _This study provides clearer evidence, based on larger observational records and a larger set of climate model simulations, that anthropogenic influence on the climate has led to increases in extreme temperatures (hot extremes are hotter and cold extremes less cold). The findings continue to support the development of adaptation plans, particularly those related to heat stress. This paper contributes to a growing body of evidence that anthropogenic emissions of greenhouse gases have resulted in an increase in extreme temperature both globally and regionally._
+
+%ENDSECTION{"PrepareSS"}% 
+
+
+%ENDTWISTY%
+<br>
+</td></tr>
+
+<tr><td>
+%TWISTY{
+  mode="div"
+  showlink="<font size='+1'>Further References [&#9660;]</font>"
+  hidelink="<font size='+1'>Further References [&#9650;]</font>"
+  showimgleft="%ICONURLPATH{toggleopen-small}%"
+  hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+   1 [[http://intranet.ec.gc.ca/communications/default.asp?lang=En&n=5906860A-1][Environment Canada's Publishing Policy]]
+      * This is the full publishing policy for all Environment Canada publications.
+      * [[http://intranet.ec.gc.ca/communications/default.asp?lang=En&n=5906860A-1&offset=14&toc=show][Annex 1]] is most relevant to CRD (EC Standard for Scientific and Technical Publications.
+      * See also:
+         * [[http://intranet.ec.gc.ca/ST/default.asp?lang=En&n=D813329C-1][Guide for S&T Authors]] including examples of [[http://intranet.ec.gc.ca/ST/default.asp?lang=En&n=D813329C-1&offset=4&toc=show][Policy Implications]]
+         * [[http://ecollab.ncr.int.ec.gc.ca/org/1275589/IntranetFiles/EC%20Science%20Alert/USER%20MANUAL%20EC%20Science%20Alert_Apr2014_EN.pdf][Science Summary Management System User Guide]]
+         * [[http://ecollab.ncr.int.ec.gc.ca/org/1275589/IntranetFiles/EC%20Science%20Alert/Alert-Workflow_EN.docx][Workflow]] document
+   1 *The License to Publish Form*
+      * Publishers normally require Authors/Co-Authors to sign-over (assign) their copyright when articles are submitted for publication. However, Canadian government scientists do not own the copyright in the scientific papers they author and therefore cannot assign copyright.
+      * Works produced by public servants in association with their work are owned by the Crown, not the Author/Co-Author.
+      * To meet the needs of the publishing community, the current government-wide approach is to grant a full non-exclusive license to the publisher to use, copy and publish the scientist’s work without transferring Crown copyright.
+      * EC does this via the “LICENSE TO PUBLISH A WORK OWNED BY HER MAJESTY THE QUEEN...” form.
+
+*Guidelines for completion of the LTP form are as follows:*
+   a. a LTP form must be completed even in cases where the EC employee is not the lead author;
+   a. internally-funded post-doctoral fellows (i.e., NSERC Visiting Fellows) are required to submit a LTP form;
+   a. non-EC authors who are “affiliates” (e.g. Research Associates and externally funded post-docs) are not required to submit the form, but rather, should use the publishers form;
+   a. a selection of publishers have unique “authorization to publish” forms which have been approved as substitutions for the LTP form by the Intellectual Property Office: These are attached to this Twiki page;
+   a.  any requests for Publisher’s copyright forms other than those cited in e) above are to be discussed with your respective Manager.
+
+%ENDTWISTY%
+</td></tr>
+
+<tr><td id=ltps>
+
+
+<br>
+*LTP Forms:*
+
+   * [[%ATTACHURL%/1_Standard_EC_LTP_Form.pdf][Standard EC License to Publish Form]]
+   * [[%ATTACHURL%/2_LTP_for_AGU_Journals.pdf][LTP Form for AGU Journals]]
+   * [[%ATTACHURL%/3_LTP_for_AMS_Journals.pdf][LTP Form for AMS Journals]]
+   * [[%ATTACHURL%/4_LTP_for_CMOS_journals.pdf][LTP Form for CMOS Journals]]
+   * [[%ATTACHURL%/5_LTP_for_Taylor__Francis_Journals.pdf][LTP Form for Taylor & Francis Journals]]
+   * [[%ATTACHURL%/6_LTP_for_Nature_Journals.pdf][LTP Form for Nature Journals]]
+   * [[%ATTACHURL%/7_LTP_for_Springer_Journals.pdf][LTP Form for Springer Journals]]
+
+</td></tr>
+</table>
+</font>
+
+<script>
+
+LogInandReload = function () {
+    window.open('http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/login/Main/PageReloader?origurl=/cgi-bin/twiki/view/Main/PageReloader')
+}
+RegisterandReload = function () {
+    window.open('http://wiki.cccma.ec.gc.ca/twiki/bin/view/TWiki/TWikiRegistration?cover=print')
+}
+
+</script>
+</noautolink>
+
+%INCLUDE{ "ArticleDbTestingAddNewSR" section="EndBar" }%
+
+%META:FILEATTACHMENT{name="1_Standard_EC_LTP_Form.pdf" attachment="1_Standard_EC_LTP_Form.pdf" attr="" comment="" date="1435258470" path="1_Standard_EC_LTP_Form.pdf" size="11749" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="2_LTP_for_AGU_Journals.pdf" attachment="2_LTP_for_AGU_Journals.pdf" attr="" comment="" date="1435258470" path="2_LTP_for_AGU_Journals.pdf" size="42646" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="3_LTP_for_AMS_Journals.pdf" attachment="3_LTP_for_AMS_Journals.pdf" attr="" comment="" date="1435258470" path="3_LTP_for_AMS_Journals.pdf" size="42646" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="4_LTP_for_CMOS_journals.pdf" attachment="4_LTP_for_CMOS_journals.pdf" attr="" comment="" date="1435258470" path="4_LTP_for_CMOS_journals.pdf" size="54923" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="5_LTP_for_Taylor__Francis_Journals.pdf" attachment="5_LTP_for_Taylor__Francis_Journals.pdf" attr="" comment="" date="1435258470" path="5_LTP_for_Taylor__Francis_Journals.pdf" size="165250" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="6_LTP_for_Nature_Journals.pdf" attachment="6_LTP_for_Nature_Journals.pdf" attr="" comment="" date="1435258470" path="6_LTP_for_Nature_Journals.pdf" size="79147" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="7_LTP_for_Springer_Journals.pdf" attachment="7_LTP_for_Springer_Journals.pdf" attr="" comment="" date="1435258470" path="7_LTP_for_Springer_Journals.pdf" size="68188" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="CRD_-_SS__LTP_Quick_Reference_Sheet_with_Twiki_-_2015_03_13_clean.pdf" attachment="CRD_-_SS__LTP_Quick_Reference_Sheet_with_Twiki_-_2015_03_13_clean.pdf" attr="" comment="" date="1435258470" path="CRD_-_SS__LTP_Quick_Reference_Sheet_with_Twiki_-_2015_03_13_clean.pdf" size="362725" user="ShaylaRedlin" version="1"}%

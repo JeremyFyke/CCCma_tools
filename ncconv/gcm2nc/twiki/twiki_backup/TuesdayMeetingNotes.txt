@@ -1,0 +1,510 @@
+%META:TOPICINFO{author="VivekArora" date="1321554407" format="1.1" reprev="1.77" version="1.77"}%
+---++ John's Tuesday Meeting Notes taken by Vivek
+
+---+++ 17  Nov 2011
+
+
+| *.*  | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %BROWN% IOJ is a *CanESM2 AMIP-type Hansen run* that is forced with climatological sea surface boundary conditions from the control run (IGA) but *with CO2 instantaneously doubled*. Since the full ocean is switched off there are no CMOC related numbers. All other forcings (solar and volcano, aerosols, non-CO2 GHGs and LUC) are at their 1850 values. Restarts are from  2320_m12 from IGA. %ENDCOLOR%  | OCN | Saiph/Zeta | IOJ |
+| 2. | %BROWN% IOK is a *CanESM2 AMIP-type Hansen run* that is forced with climatological sea surface boundary conditions from the control run (IGA) but *with the solar constant reduced by 4%*. Since the full ocean is switched off there are no CMOC related numbers. All other forcings (solar and volcano, aerosols, non-CO2 GHGs and LUC) are at their 1850 values. Restarts are from  2320_m12 from IGA. %ENDCOLOR%  | OCN | Saiph/Zeta | IOK |
+| 3. | %BROWN% IKJ is a *geoengineering !CanESM2 experiment* in which warmer 2m temperatures due to *2xCO2 is compensated by reduction in the solar constant* (???? of its original value).  Restarts are from  2320_m12 from IGA. %ENDCOLOR%  | CBN | Saiph/Zeta | IKJ |
+| 4. | %BROWN% IKK is a *geoengineering !CanESM2 experiment* in which warmer 2m temperatures due to *2xCO2 is compensated using specified stratospheric aerosols*. For this simulation the aerosol particle size is 0.35 microns, the geometric thickness of the aerosol layer is 10 km and the optical thickness at 550 nm is ~????. Restarts are from  2320_m12 from IGA. %ENDCOLOR%  | CBN | Saiph/Zeta | IKK |
+| 5. | %BROWN% IKL is a *biologically uncoupled !CanESM2 geoengineering experiment* in which warmer 2m temperatures due to *2xCO2 are compensated by a reduction in the solar constant* (???? of its original value). Land and ocean will thus see pre-industrial CO2 in this simulation. Hard-coded updates for biological uncoupling will correspond to those used in specified CO2 runs. Restarts are from  2320_m12 from IGA. %ENDCOLOR%  | CBN | Saiph/Zeta | IKL |
+| 6. | %BROWN% IMF is a *biologically uncoupled !CanESM2 geoengineering experiment* in which warmer 2m temperatures due to *2xCO2 are compensated using specified stratospheric aerosols*. For this simulation the aerosol particle size is 0.35 microns, the geometric thickness of the aerosol layer is 10 km and the optical thickness at 550 nm is ~????. Land and ocean will thus see pre-industrial CO2 in this simulation. Hard-coded updates for biological uncoupling will correspond to those used in specified CO2 runs. Restarts are from  2320_m12 from IGA. %ENDCOLOR%  | GCM | Saiph/Zeta | IMF |
+| 7. | %BROWN% IMG is a 140-year  *CanESM2 1% increasing CO2* run until quarupling but with  &gamma;<sub>w</sub>  for CTEM set to 0.425 i.e. the value used in !CanESM1. Restarts are from  2320_m12 from IGA. Take base file from IDK and modify make_model_job to include parallel diagnostics. %ENDCOLOR%  | GCM | Saiph/Zeta | IMG |
+| 8. | %BROWN% ILR is a 140-year  *biologically uncoupled (aka radiatively coupled) version of !CanESM2 1% increasing CO2* run until quarupling but with  &gamma;<sub>w</sub>  for CTEM set to 0.425 i.e. the value used in !CanESM1. Restarts are from  2320_m12 from IGA. Take base file from IDN and modify make_model_job to include parallel diagnostics.  %ENDCOLOR%  | ESM | Saiph/Zeta | ILR |
+| 9. | %BROWN% ILS is a 140-year *raditaively uncoupled (aka biologically coupled) !CanESM2 1% increasing CO2* run until quarupling but with  &gamma;<sub>w</sub>  for CTEM set to 0.425 i.e. the value used in !CanESM1. Restarts are from  2320_m12 from IGA. Take base file from IEN and modify make_model_job to include parallel diagnostics. %ENDCOLOR%  | ESM | Saiph/Zeta | ILS |
+
+
+---+++ 15 Nov 2011
+
+1. 2xCO2 Hansen run. <br>
+2. Four more GeoMIP runs for 2xCO2  similar to what we did for 4 x CO2 - A1, S1 and their biologically uncoupled versions. <br>
+3. Three more runs for Vivek, 1% fully-, radiatively- and biologically coupled with gamma=0.425. <br>
+4. Hansen type run with solar turned down 4%. <br>
+
+Out of these 9 runs - Larry gets 3, Mike gets 1, Warren gets 3, Duo gets 2.
+
+---+++ 8 Nov 2011
+
+
+| *.*  | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %GREEN% IKG is !CanESM2 ensemble #1 of a *re-do of the part historical - part RCP 4.5 1998-2020 simulation* with the difference that global monthly mean observed stratospheric aerosol optical depth is from Solomon et al. for Jan 1998 - Mar 2011 (see Knut for more details) and increase of 5% per year after that until 2020. Restarts are from 1997_m12 from IGM. %ENDCOLOR%  | CBN | Saiph/Zeta | IKG |
+| 2. | %GREEN% IKH is  !CanESM2 ensemble #2 of a *re-do of the part historical - part RCP 4.5 1998-2020 simulation* with the difference that global monthly mean observed stratospheric aerosol optical depth is from Solomon et al. for Jan 1998 - Mar 2011 (see Knut for more details) and increase of 5% per year after that until 2020. Restarts are from 1997_m12 from IGL. %ENDCOLOR%  | CBN | Saiph/Zeta | IKH |
+| 3. | %GREEN% IKI is  !CanESM2 ensemble #3 of a *re-do of the part historical - part RCP 4.5 1998-2020 simulation* with the difference that global monthly mean observed stratospheric aerosol optical depth is from Solomon et al. for Jan 1998 - Mar 2011 (see Knut for more details) and increase of 5% per year after that until 2020. Restarts are from 1997_m12 from IDE. %ENDCOLOR%  | CBN | Saiph/Zeta | IKI |
+| 4. | %GREEN% IMB is  !CanESM2 ensemble #4 of a *re-do of the part historical - part RCP 4.5 1998-2020 simulation* with the difference that global monthly mean observed stratospheric aerosol optical depth is from Solomon et al. for Jan 1998 - Mar 2011 (see Knut for more details) and increase of 5% per year after that until 2020. Restarts are from 1997_m12 from IED. %ENDCOLOR%  | GCM | Saiph/Zeta | IMB |
+| 5. | %GREEN% IMC is  !CanESM2 ensemble #5 of a *re-do of the part historical - part RCP 4.5 1998-2020 simulation* with the difference that global monthly mean observed stratospheric aerosol optical depth is from Solomon et al. for Jan 1998 - Mar 2011 (see Knut for more details) and increase of 5% per year after that until 2020. Restarts are from 1997_m12 from IEC. %ENDCOLOR%  | GCM | Saiph/Zeta | IMC |
+| 6. | %GREEN% IOI is a  !CanESM2 *1870-2010 historical AMIP type simulation* with specified inter-annually varying Hadley's SSTs, SICs and SICNs with CTEM on.  %ENDCOLOR%  | GCM | Saiph/Zeta | IOI |
+
+
+
+
+
+---+++ 24 Oct  2011
+
+| *.*  | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %BLUE% ILQ, just like ILL and IJZ, is a *biologically uncoupled version of !GeoMIP experiment S1 (i.e. IJQ)* in which 4xCO2 is compensated by reduction in the solar constant. Land and ocean will thus see pre-industrial CO2 in this simulation while globally averaged screen temeparture is balanced by reduction in solar constant. Hard-coded updates for biological uncoupling correspond to those used in specified CO2 runs. However, unlike its previous attempts IJZ and ILL, changes to solar constant in ILQ (SOLAR_C = 1365. * 0.9615)  will try to fine tune that temperature stays at ~13.7 C. Restarts are from 2320_m12 of IGA. %ENDCOLOR%  | ESM  | Saiph/Zeta | ILQ|
+
+---+++ 30 Sep 2011
+
+| *.*  | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %BROWN% IOG is a !CanESM2  AMIP-type Hansen run that is forced with climatology boundary conditions through the coupler from the control run (IGA) but with *CFC11 and 12 set to their year 2005 value and without the other halocarbons i.e. essentially ineffective CFCs*. Since the full ocean is switched off there are no CMOC related numbers. All other forcings are at their 1850 values. Restarts are from 2320_m12 of IGA. %ENDCOLOR%  | OCN | Saiph/Zeta | IOG|
+| 2. | %BROWN% IOH is a  !CanESM2 *biologically uncoupled version of the instantaneous 4xCO2 Gregory expt.* (i.e. IDJ, CMIP5 expt 6.3) and will attempt to quantify how much is CO2 radiative forcing affected by vegetation feedbacks.  Restarts are from 2320_m12 of IGA. %ENDCOLOR%  | OCN | Saiph/Zeta | IOH |
+| 3. | %BROWN% ILP is a  !CanESM2 *Gregory type experiment* (i.e. fully coupled atmos-ocean run)  *with all aerosols set to their year 2005 values.  Restarts are from 2320_m12 of IGA. %ENDCOLOR%  | ESM | Saiph/Zeta | ILP |
+| 4. | %BROWN% IHZ is a  !CanESM2 *Hansen experiment*  with everything set to its year 2005 values.  Restarts are from 2320_m12 of IGA. %ENDCOLOR%  | GCM | Saiph/Zeta | IHZ |
+| 5. | %BROWN% IKE is a *stock  !CanCM4 1850  pre-industrial control simulation.*  Restarts are from 2320_m12 of IGA. %ENDCOLOR%  | ESM | Saiph/Zeta | IKE |
+| 6. | %BROWN% IKF is a *modified !CanCM4 1850  pre-industrial control simulation*. Modified here refers to 1) changes made to GLC2000 land cover used by !CanCM4 so that its bare fraction increases and is similar to the land cover used by CTEM, 2) increases to bare soil albedo to somewhat compensate for the increase in  bare fraction and 3) a reduction in dust uplift so that atmospheric dust load doesn't change considerably compared to stock !CanAM4. Restarts are from 2320_m12 of IGA. %ENDCOLOR%  | ESM | Saiph/Zeta | IKF |
+
+
+
+
+
+---+++ 19 Sep 2011
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %GREEN% IOF is a !CanESM2 simulation with *specified interannually varying SSTs, SICs and SICNs based on AMIP data from 1870 to 1883, used repeatedly*. The idea is to spin up CTEM vegetation pools before launching an AMIP-type simulation from 1870 to 2010 that will use observed inter-annually varying  SSTs. Restarts are from 2320_m12 of IGA. %ENDCOLOR%  | OCN | Saiph/Zeta | IOF |
+
+
+
+---+++ 12 Sep 2011
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %BLUE% ILL is a biologically uncoupled version of !GeoMIP experiment S1 (i.e. IJQ) in which 4xCO2 is compensated by reduction in the solar constant. Land and ocean will thus see pre-industrial CO2 in this simulation while globally averaged screen temeparture is balanced by reduction in solar constant. Hard-coded updates for biological uncoupling will correspond to those used in specified CO2 runs. However, unlike its previous attempt IJZ, changes to solar constant in ILL will try to ensure that temperature stays at ~13.7 C. Restarts are from 2320_m12 of IGA. %ENDCOLOR%  | ESM | Saiph/Zeta | ILL |
+| 2. | %BLUE% ILM is a biologically uncoupled version of !GeoMIP experiment A1 (i.e. CLL) in which 4xCO2 is compensated by additional aerosols in the stratosphere. Land and ocean will thus see pre-industrial CO2 in this simulation while globally averaged screen temeparture is balanced by additional aerosols. Hard-coded updates for biological uncoupling will correspond to those used in specified CO2 runs. However, unlike its previous attempt ILI, changes to aerosols in ILM will try to ensure that temperature stays at ~13.7 C. Restarts are from 2320_m12 of IGA. %ENDCOLOR%  | ESM | Saiph/Zeta | ILM |
+| 3. | %BLUE% ILN is a !CanESM2 geoengineering expt G1' which uses specified stratospheric aerosols to compensate for instantaneous quadrupling for CO2. For this simulation, just like CLO, the aerosol particle size is 0.2 µ, the geometric thickness of the aerosol layer is 10 km and the optical thickness at 550 nm is ~0.48.  The difference from CLO is that geo_aero_conc_spec is set to 1.39E-05 g/m3 instead of 1.43E-05. Restarts are from 2320_m12 of IGA.  %ENDCOLOR%  | ESM | Saiph/Zeta | ILN |
+| 4. | %BLUE% ILO is a !CanESM2 geoengineering expt G1' which uses specified stratospheric aerosols to compensate for instantaneous quadrupling for CO2. For this simulation, just like CLQ,  the aerosol particle size is 0.5 µ, the geometric thickness of the aerosol layer is 10 km and the optical thickness at 550 nm is ~0.54. The difference from CLQ is that geo_aero_conc_spec is set to 2.00E-05 g/m3 instead of 2.10E-05.Restarts are from 2320_m12 of IGA. %ENDCOLOR%  | ESM | Saiph/Zeta | ILO |
+| 5. | %BLUE% IOC is ensemble member #1 of !GeoMIP G4 experiment in which the RCP4.5 forcing is applied to !CanESM2 from 1 Jan 2006 to 31 Dec 2100.  Between 1 Jan 2006 and 31 Dec 2019 only the RCP4.5 forcings are applied.  Between 1 Jan 2020 and 31 Dec 2069, in addition to the RCP forcing, a uniform global aerosol layer located between a climatological tropopause and 10 km above the tropopause is specified with 1H2SO4 particles that have an effective radius of 0.35 microns and mass concentration of 1.470402E-6 g/m^3.  The aerosol layer is instantly removed at the end of 2069 and the run continued between 1 Jan 2070 and 31 Dec 2100. Restarts are from 2005_m12 of IGM. %ENDCOLOR%  | OCN | Saiph/Zeta | IOC |
+| 6. | %BLUE% IOD is ensemble member #2 of !GeoMIP G4 experiment in which the RCP4.5 forcing is applied to !CanESM2 from 1 Jan 2006 to 31 Dec 2100.  Between 1 Jan 2006 and 31 Dec 2019 only the RCP4.5 forcings are applied.  Between 1 Jan 2020 and 31 Dec 2069, in addition to the RCP forcing, a uniform global aerosol layer located between a climatological tropopause and 10 km above the tropopause is specified with !H2SO4 particles that have an effective radius of 0.35 microns and mass concentration of 1.470402E-6 g/m^3.  The aerosol layer is instantly removed at the end of 2069 and the run continued between 1 Jan 2070 and 31 Dec 2100. Restarts are from 2005_m12 of IGL. %ENDCOLOR%  | OCN | Saiph/Zeta | IOD |
+| 7. | %BLUE% IOE is ensemble member #3 of !GeoMIP G4 experiment in which the RCP4.5 forcing is applied to !CanESM2 from 1 Jan 2006 to 31 Dec 2100.  Between 1 Jan 2006 and 31 Dec 2019 only the RCP4.5 forcings are applied.  Between 1 Jan 2020 and 31 Dec 2069, in addition to the RCP forcing, a uniform global aerosol layer located between a climatological tropopause and 10 km above the tropopause is specified with !H2SO4 particles that have an effective radius of 0.35 microns and mass concentration of 1.470402E-6 g/m^3.  The aerosol layer is instantly removed at the end of 2069 and the run continued between 1 Jan 2070 and 31 Dec 2100. Restarts are from 2005_m12 of IDE. %ENDCOLOR%  | OCN | Saiph/Zeta | IOE |
+
+
+
+
+---+++ 30 August 2011
+
+New runs
+
+Retuned versions of biologically uncoupled S1 and A1 with 13.7-ish C temperature. Biologically uncoupled S1 needs input from Charles.
+
+ G4, 3 ensemble members.
+
+
+
+---+++ 26 August 2011
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %GREEN% IKB is a !CanESM2 1850-2005 *free CO2* specified emissions historical run like IEP (ensemble #1) with *everything but land use change*. Restarts are from 2000_m12 of IAV, just like for IEP. %ENDCOLOR%  | CBN | Saiph/Zeta | IKB |
+| 2. | %GREEN% IKC is a !CanESM2 1850-2005 *free CO2* specified emissions historical run like IBY (ensemble #2) with *everything but land use change*. Restarts are from 1950_m12 of IAV, just like for IBY. %ENDCOLOR%  | CBN | Saiph/Zeta | IKC |
+| 3. | %GREEN% IKD is a !CanESM2 1850-2005 *free CO2* specified emissions historical run like IEH (ensemble #3) with *everything but land use change*. Restarts are from 1900_m12 of IAV, just like for IEH. %ENDCOLOR%  | CBN | Saiph/Zeta | IKD |
+| 4. | %BLUE% IHW is a !CanESM2 1850-2005 *specified CO2* historical run like IGM (ensemble #1) with *everything but land use change*. Restarts are from 2320_m12 of IGA, just like for IGM. %ENDCOLOR%  | GCM | Saiph/Zeta | IHW |
+| 5. | %BLUE% IHX is a !CanESM2 1850-2005 *specified CO2* historical run like IGL (ensemble #2) with *everything but land use change*. Restarts are from 2270_m12 of IGA, just like for IGL. %ENDCOLOR%  | GCM | Saiph/Zeta | IHX |
+| 6. | %BLUE% IHY is a !CanESM2 1850-2005 *specified CO2* historical run like IDE (ensemble #3) with *everything but land use change*. Restarts are from 2220_m12 of IGA, just like for IDE. %ENDCOLOR%  | GCM | Saiph/Zeta | IHY |
+
+
+
+---+++ 26 July 2011
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %MAROON% CKX is a *biologically uncoupled* emissions driven, i.e. free CO2, RCP 2.6 2006-2100 !CanESM2 simulation. Restarts are from 2005_m12 of IJX. %ENDCOLOR%  | CBN | Saiph/Zeta | CKX |
+| 2. | %MAROON% CKY is a *biologically uncoupled* emissions driven, i.e. free CO2, RCP 4.5 2006-2100 !CanESM2 simulation. Restarts are from 2005_m12 of IJX. %ENDCOLOR%  | CBN | Saiph/Zeta | CKY |
+| 3. | %MAROON% CKZ is a *biologically uncoupled* emissions driven, i.e. free CO2, RCP 8.5 2006-2100 !CanESM2 simulation. Restarts are from 2005_m12 of IJX. %ENDCOLOR%  | CBN | Saiph/Zeta | CKZ |
+| 4. | %MAROON% ICZ is a !CanESM2 50-year *AMIP-type Hansen run* that is forced with climatology boundary conditions through the coupler from the control run (IGA) but with *CO2 set to its 2005 value*. Since the full ocean is switched off there are no CMOC related numbers. All other forcings are at their 1850 values. Restarts are from 2320_m12 of IGA.. %ENDCOLOR%  | CBN | Saiph/Zeta | ICZ |
+| 5. | %ORANGE% ILJ is a !CanESM2 50-year *AMIP-type Hansen run* that is forced with climatology boundary conditions through the coupler from the control run (IGA) but with *CH4 set to its 2005 value*. Since the full ocean is switched off there are no CMOC related numbers. All other forcings are at their 1850 values. Restarts are from 2320_m12 of IGA.. %ENDCOLOR%  | ESM | Saiph/Zeta | ILJ | 
+| 6. | %ORANGE% ILK is a !CanESM2 50-year *AMIP-type Hansen run* that is forced with climatology boundary conditions through the coupler from the control run (IGA) but with *N20 set to its 2005 value*. Since the full ocean is switched off there are no CMOC related numbers. All other forcings are at their 1850 values. Restarts are from 2320_m12 of IGA.. %ENDCOLOR%  | ESM | Saiph/Zeta | ILK |
+| 7. | %RED% IHU is a !CanESM2 100-year *AMIP-type Hansen run* that is forced with climatology boundary conditions through the coupler from the control run (IGA) but with *land cover set to its 2005 value*. Since the full ocean is switched off there are no CMOC related numbers. All other forcings are at their 1850 values. Restarts are from 2320_m12 of IGA.. %ENDCOLOR%  | GCM | Saiph/Zeta | IHU |
+| 8. | %RED% IHV is a 2006-2100 ensemble member #3 !CanESM2 *specified concentration* simulation for the *RCP 2.6* scenario similar to IBZ, ICG and IDV but with the only difference that the *land cover is set at year 2005* to be able to tease out the effect of land cover change. Restarts are from 2005_m12 of IDE. %ENDCOLOR%  | GCM | Saiph/Zeta | IHV |
+| 9. | %BROWN% IOA is a 2006-2100 ensemble member #3 !CanESM2 *specified concentration* simulation for the *RCP 8.5* scenario similar to IDR, ICF and IDU but with the only difference that the *land cover is set at year 2005* to be able to tease out the effect of land cover change. Restarts are from 2005_m12 of IDE. %ENDCOLOR%  | OCN | Saiph/Zeta | IOA |
+| 10. | %BROWN% IOB is a 2006-2100  ensemble member #2 !CanESM2 *emissions driven* simulation for the *RCP 2.6* scenario similar to CKF, CLE and CLF but with the only difference that the *land cover is set at year 2005* to be able to tease out the effect of land cover change. Restarts are from 2005_m12 of IBY. %ENDCOLOR%  | OCN | Saiph/Zeta | IOB |
+| 11. | %MAROON% IKA is a 2006-2100 ensemble member #2  !CanESM2 *emissions driven* simulation for the *RCP 8.5* scenario similar to CKE, CKK and IGR but with the only difference that the *land cover is set at year 2005* to be able to tease out the effect of land cover change. Restarts are from 2005_m12 of IBY.  %ENDCOLOR%  | CBN | Saiph/Zeta | IKA |
+
+
+---+++ 11 Jul 2011
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %GREEN%  ILI is a *biologically uncoupled* version of *GeoMIP* experiment *A1* (i.e. CLL) in which *4xCO2 is compensated by additional aerosols in the stratosphere*. Land and ocean will thus see pre-industrial CO2 in this simulation while globally averaged screen temeparture is balanced by additional aerosols. Hard-coded updates for biological uncoupling will correspond to those used in specified CO2 runs. Restarts are from 2320_m12 of IGA. %ENDCOLOR%  | ESM| Saiph/Zeta | ILI |
+| 2. | %GREEN%  IJZ is a *biologically uncoupled* version of *GeoMIP* experiment *S1* (i.e. IJQ) in which *4xCO2 is compensated by reduction in the solar constant*. Land and ocean will thus see pre-industrial CO2 in this simulation while globally averaged screen temeparture is balanced by reduction in solar constant. Hard-coded updates for biological uncoupling will correspond to those used in specified CO2 runs. Restarts are from 2320_m12 of IGA. %ENDCOLOR%  | OCN | Saiph/Zeta | IJZ |
+
+
+---+++ 30 June 2011
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %BROWN% IHQ is a 2006-2100 ensemble member #2 !CanESM2 *specified concentration* simulation for the *RCP 2.6* scenario similar to IBZ but with the only difference that the *land cover is set at year 2005* to be able to tease out the effect of land cover change. Restarts are from 2005_m12 of IGL. %ENDCOLOR%  | GCM | Saiph/Zeta | IHQ |
+| 2. | %BROWN% IHR is a 2006-2100 ensemble member #2 !CanESM2 *specified concentration* simulation for the *RCP 8.5* scenario similar to IDR but with the only difference that the *land cover is set at year 2005* to be able to tease out the effect of land cover change. Restarts are from 2005_m12 of IGL.%ENDCOLOR%  | GCM| Saiph/Zeta | IHR |
+| 3. | %BROWN% ILF is a 2006-2100  ensemble member #1 !CanESM2 *emissions driven* simulation for the *RCP 2.6* scenario similar to CKF but with the only difference that the *land cover is set at year 2005* to be able to tease out the effect of land cover change. Restarts are from 2005_m12 of IEP. %ENDCOLOR%  | ESM | Saiph/Zeta | ILF |
+| 4. | %BROWN% ILG is a 2006-2100 ensemble member #1  !CanESM2 *emissions driven* simulation for the *RCP 8.5* scenario similar to CKE but with the only difference that the *land cover is set at year 2005* to be able to tease out the effect of land cover change. Restarts are from 2005_m12 of IEP. %ENDCOLOR%  | ESM | Saiph/Zeta | ILG|
+| 5. | %BROWN% ICY is a !CanESM2 50-year *AMIP-type Hansen run* that is forced with climatology boundary conditions through the coupler from the control run (IGA) but with *all anthropogenic sulphate aerosols set to their 2000 values*. Since the full ocean is switched off there are no CMOC related numbers. All other forcings are at their 1850 values. This is experiment 6.4b from the CMIP5 documentation. Restarts are from 2320_m12 of IGA.%ENDCOLOR% | CBN | Saiph/Zeta | ICY |
+| 6. | %BROWN% IJY is a !CanESM2 100-year *AMIP-type Hansen run* that is forced with climatology boundary conditions through the coupler from the control run (IGA) but with *CFC11 and CFC12 set to their 2005 values*. Since the full ocean is switched off there are no CMOC related numbers. All other forcings are at their 1850 values.  Restarts are from 2320_m12 of IGA.%ENDCOLOR% | OCN | Saiph/Zeta | IJY |
+| 7. | %BROWN% ILH is a !CanESM2 100-year *AMIP-type Hansen run* that is forced with climatology boundary conditions through the coupler from the control run (IGA) but with *total ozone set to its 2005 values*. Since the full ocean is switched off there are no CMOC related numbers. All other forcings are at their 1850 values.  Restarts are from 2320_m12 of IGA.%ENDCOLOR% | ESM | Saiph/Zeta | ILH |
+| 8. | %BROWN% IHS is a !CanESM2 100-year *AMIP-type Hansen run* that is forced with climatology boundary conditions through the coupler from the control run (IGA) but with *stratospheric ozone set to its 2005 values*. Since the full ocean is switched off there are no CMOC related numbers. All other forcings are at their 1850 values.  Restarts are from 2320_m12 of IGA.%ENDCOLOR% | GCM | Saiph/Zeta | IHS |
+| 9. | %BROWN% IHT is a !CanESM2 100-year *AMIP-type Hansen run* that is forced with climatology boundary conditions through the coupler from the control run (IGA) but with *tropospheric ozone set to its 2005 values*. Since the full ocean is switched off there are no CMOC related numbers. All other forcings are at their 1850 values.  Restarts are from 2320_m12 of IGA.%ENDCOLOR% | GCM | Saiph/Zeta | IHT |
+
+
+---+++21 June 2011
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %BLUE% CLO is a !CanESM2 geoengineering expt G1' which uses specified stratospheric aerosols to compensate for instantaneous quadrupling for CO2. For this simulation the aerosol particle size is 0.2 &micro;, the geometric thickness of the aerosol layer is 10 km and the optical thickness at 550 nm is ~0.48. Restarts are from 2320_m12 of IGA  | ESM | Saiph/Zeta | CLO |
+| 2. | %BLUE%  CLP is a !CanESM2 geoengineering expt G1' which uses specified stratospheric aerosols to compensate for instantaneous quadrupling for CO2. For this simulation the aerosol particle size is 0.5 &micro;, the geometric thickness of the aerosol layer is 10 km and the optical thickness at 550 nm is ~0.47.  Restarts are from 2320_m12 of IGA  | ESM | Saiph/Zeta | CLP |
+
+---+++ 13 June 2011
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %BROWN% ICU is a 2006-2100 ensemble member #1 !CanESM2 *specified concentration* simulation for the *RCP 2.6* scenario similar to IBZ but with the only difference that the *land cover is set at year 2005* to be able to tease out the effect of land cover change. Restarts are from 2005_m12 of IGM. %ENDCOLOR%  | CBN | Saiph/Zeta | ICU |
+| 2. | %BROWN% ICV is a 2006-2100 ensemble member #1 !CanESM2 *specified concentration* simulation for the *RCP 8.5* scenario similar to IDR but with the only difference that the *land cover is set at year 2005* to be able to tease out the effect of land cover change. Restarts are from 2005_m12 of IGM.%ENDCOLOR%  | CBN | Saiph/Zeta | ICV |
+| 3. | %BROWN% ICW is a 2006-2100  ensemble member #3 !CanESM2 *emissions driven* simulation for the *RCP 2.6* scenario similar to CKF but with the only difference that the *land cover is set at year 2005* to be able to tease out the effect of land cover change. Restarts are from 2005_m12 of IEH. %ENDCOLOR%  | CBN | Saiph/Zeta | ICW |
+| 4. | %BROWN% ICX is a 2006-2100 ensemble member #3  !CanESM2 *emissions driven* simulation for the *RCP 8.5* scenario similar to CKE but with the only difference that the *land cover is set at year 2005* to be able to tease out the effect of land cover change. Restarts are from 2005_m12 of IEH. %ENDCOLOR%  | CBN | Saiph/Zeta | ICX |
+
+
+---+++ 24 May 2011
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %PURPLE% ICT is a !CanESM2 *AMIP-type Hansen run* that is forced with climatology boundary conditions through the coupler from the control run (IGA) but with all *anthropogenic aerosols set instantaneously to their 2005 values corresponding to RCP 2.6 scenario*. Since the full ocean is switched off there are no CMOC related numbers. All other forcings (solar and volcano, GHGs and LUC) are at their 1850 values. Restarts are from 2320_m12 of IGA.%ENDCOLOR%  | CBN | Saiph/Zeta | ICT |
+| 2. | %PURPLE% IIW is a !CanESM2 *AMIP-type Hansen run* that is forced with climatology boundary conditions through the coupler from the control run (IGA) but with all *anthropogenic aerosols set instantaneously to their 2005 values corresponding to RCP 4.5 scenario*. Since the full ocean is switched off there are no CMOC related numbers. All other forcings (solar and volcano, GHGs and LUC) are at their 1850 values. Restarts are from 2320_m12 of IGA.%ENDCOLOR%  | ESM | Saiph/Zeta | IIW |
+| 3. | %PURPLE% IHP is a !CanESM2 *AMIP-type Hansen run* that is forced with climatology boundary conditions through the coupler from the control run (IGA) but with all *anthropogenic aerosols set instantaneously to their 2005 values corresponding to RCP 8.5 scenario*. Since the full ocean is switched off there are no CMOC related numbers. All other forcings (solar and volcano, GHGs and LUC) are at their 1850 values. Restarts are from 2320_m12 of IGA.%ENDCOLOR%  | GCM | Saiph | IHP |
+
+
+
+
+---+++ 28 April 2011
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %BLUE% ICR is a !CanESM2 AMIP-type Hansen run that is forced with climatology BC through the coupler from the control run (IGA) but with CO2 instantaneously quadrupled. Since the full ocean is switched off there are no CMOC related numbers. All other forcings (solar and volcano, aerosols, non-CO2 GHGs and LUC) are at their 1850 values. This is experiment 6.2b from the CMIP5 documentation. Restarts are from 2310_m12 of IGA.%ENDCOLOR% | CBN | Saiph/Zeta | ICR |
+| 2. | %BLUE% ICS is a !CanESM2 AMIP-type Hansen run that is forced with climatology BC through the coupler from the control run (IGA) but with all anthropogenic aerosols set instantaneously to their 2000 values. Since the full ocean is switched off there are no CMOC related numbers. All other forcings (solar and volcano, GHGs and LUC) are at their 1850 values. This is experiment 6.4a from the CMIP5 documentation. Restarts are from 2310_m12 of IGA.%ENDCOLOR% | CBN | Saiph/Zeta | ICS |
+
+---+++ 12 April 2011
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %ORANGE% IJR is ensemble #1 of an attribution type 1850-2012 !CanESM2 run with only *total ozone* increasing over the historical period. All other forcings (solar and volcano, aerosols, GHGs and LUC) are at their 1850 values. Restarts are from 2320_m12 of IGA.%ENDCOLOR% | OCN | Saiph/Zeta | IJR |
+| 2. | %ORANGE% IJS is ensemble #2 of an attribution type 1850-2012 !CanESM2 run with only *total ozone* increasing over the historical period. All other forcings (solar and volcano, aerosols, GHGs and LUC) are at their 1850 values. Restarts are from 2270_m12 of IGA.%ENDCOLOR% | OCN | Saiph/Zeta | IJS |
+| 3. | %ORANGE% IJT is ensemble #3 of an attribution type 1850-2012 !CanESM2 run with only *total ozone* increasing over the historical period. All other forcings (solar and volcano, aerosols, GHGs and LUC) are at their 1850 values. Restarts are from 2220_m12 of IGA.%ENDCOLOR% | OCN | Saiph/Zeta | IJT |
+| 4. | %ORANGE% IJU is ensemble #4 of an attribution type 1850-2012 !CanESM2 run with only *total ozone* increasing over the historical period. All other forcings (solar and volcano, aerosols, GHGs and LUC) are at their 1850 values. Restarts are from 2170_m12 of IGA.%ENDCOLOR% | OCN | Saiph/Zeta | IJU |
+| 5. | %ORANGE% IJV is ensemble #5 of an attribution type 1850-2012 !CanESM2 run with only *total ozone* increasing over the historical period. All other forcings (solar and volcano, aerosols, GHGs and LUC) are at their 1850 values. Restarts are from 2120_m12 of IGA.%ENDCOLOR% | OCN | Saiph/Zeta | IJV |
+| 6. | %BLUE% IHK is ensemble #1 of an attribution type 1850-2012 !CanESM2 run with only *stratospheric-only ozone* increasing over the historical period. All other forcings (tropospheric ozone, solar and volcano, aerosols, GHGs and LUC) are at their 1850 values. Restarts are from 2320_m12 of IGA.%ENDCOLOR% | GCM | Saiph/Zeta | IHK |
+| 7. | %BLUE% IHL is ensemble #2 of an attribution type 1850-2012 !CanESM2 run with only *stratospheric-only ozone* increasing over the historical period. All other forcings (tropospheric ozone, solar and volcano, aerosols, GHGs and LUC) are at their 1850 values. Restarts are from 2270_m12 of IGA.%ENDCOLOR% | GCM | Saiph/Zeta | IHL |
+| 8. | %BLUE% IHM is ensemble #3 of an attribution type 1850-2012 !CanESM2 run with only *stratospheric-only ozone* increasing over the historical period. All other forcings (tropospheric ozone, solar and volcano, aerosols, GHGs and LUC) are at their 1850 values. Restarts are from 2220_m12 of IGA.%ENDCOLOR% | GCM | Saiph/Zeta | IHM |
+| 9. | %BLUE% IHN is ensemble #4 of an attribution type 1850-2012 !CanESM2 run with only *stratospheric-only ozone* increasing over the historical period. All other forcings (tropospheric ozone, solar and volcano, aerosols, GHGs and LUC) are at their 1850 values. Restarts are from 2170_m12 of IGA.%ENDCOLOR% | GCM | Saiph/Zeta | IHN |
+| 10. | %BLUE% IHO is ensemble #5 of an attribution type 1850-2012 !CanESM2 run with only *stratospheric-only ozone* increasing over the historical period. All other forcings (tropospheric ozone, solar and volcano, aerosols, GHGs and LUC) are at their 1850 values. Restarts are from 2120_m12 of IGA.%ENDCOLOR% | GCM | Saiph/Zeta | IHO |
+| 11. | %RED% ILA is ensemble #1 of an attribution type 1850-2012 !CanESM2 run in which all forcings (ozone, solar and volcano, aerosols, GHGs and LUC) change over the historical period *except aerosols* which are set at their 1850 values. Restarts are from 2320_m12 of IGA.%ENDCOLOR% | ESM | Saiph/Zeta | ILA |
+| 12. | %RED% ILB is ensemble #2 of an attribution type 1850-2012 !CanESM2 run in which all forcings (ozone, solar and volcano, aerosols, GHGs and LUC) change over the historical period *except aerosols* which are set at their 1850 values. Restarts are from 2270_m12 of IGA.%ENDCOLOR% | ESM | Saiph/Zeta | ILB |
+| 13. | %RED% ILC is ensemble #3 of an attribution type 1850-2012 !CanESM2 run in which all forcings (ozone, solar and volcano, aerosols, GHGs and LUC) change over the historical period *except aerosols* which are set at their 1850 values. Restarts are from 2220_m12 of IGA.%ENDCOLOR% | ESM | Saiph/Zeta | ILC |
+| 14. | %RED% ILD is ensemble #4 of an attribution type 1850-2012 !CanESM2 run in which all forcings (ozone, solar and volcano, aerosols, GHGs and LUC) change over the historical period *except aerosols* which are set at their 1850 values. Restarts are from 2170_m12 of IGA.%ENDCOLOR% | ESM | Saiph/Zeta | ILD |
+| 15. | %RED% ILE is ensemble #5 of an attribution type 1850-2012 !CanESM2 run in which all forcings (ozone, solar and volcano, aerosols, GHGs and LUC) change over the historical period *except aerosols* which are set at their 1850 values. Restarts are from 2120_m12 of IGA.%ENDCOLOR% | ESM | Saiph/Zeta | ILE |
+
+---+++ 25 February 2011
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %GREEN% ICM is ensemble #1 of a 1850-2012 !CanESM2 run with *only CO2 forcing* . All other forcings (solar and volcano, aerosols, non-CO2 GHGs and LUC) are at their 1850 values. Run using RCP 4.5 forcings from 2006-2012. Restarts are from 2320_m12 of IGA.%ENDCOLOR% | CBN | Saiph/Zeta | ICM |
+| 2. | %GREEN% ICN is ensemble #2 of a 1850-2012 !CanESM2 run with *only CO2 forcing* . All other forcings (solar and volcano, aerosols, non-CO2 GHGs and LUC) are at their 1850 values. Run using RCP 4.5 forcings from 2006-2012. Restarts are from 2270_m12 of IGA.%ENDCOLOR% | CBN | Saiph/Zeta | ICN |
+| 3. | %GREEN% ICO is ensemble #3 of a 1850-2012 !CanESM2 run with *only CO2 forcing* . All other forcings (solar and volcano, aerosols, non-CO2 GHGs and LUC) are at their 1850 values. Run using RCP 4.5 forcings from 2006-2012. Restarts are from 2220_m12 of IGA.%ENDCOLOR% | CBN | Saiph/Zeta | ICO |
+| 4. | %GREEN% ICP is ensemble #4 of a 1850-2012 !CanESM2 run with *only CO2 forcing* . All other forcings (solar and volcano, aerosols, non-CO2 GHGs and LUC) are at their 1850 values. Run using RCP 4.5 forcings from 2006-2012. Restarts are from 2170_m12 of IGA.%ENDCOLOR% | CBN | Saiph/Zeta | ICP |
+| 5. | %GREEN% ICQ is ensemble #5 of a 1850-2012 !CanESM2 run with *only CO2 forcing* . All other forcings (solar and volcano, aerosols, non-CO2 GHGs and LUC) are at their 1850 values. Run using RCP 4.5 forcings from 2006-2012. Restarts are from 2120_m12 of IGA.%ENDCOLOR% | CBN | Saiph/Zeta | ICQ |
+
+---+++ 16 February 2011
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %ORANGE% IHF is ensemble #1 of a 2006-2100 !CanESM2 run with *only GHGs forcing* for the *RCP 8.5* scenario. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is an extension of detection and attribution type CMIP5 run (7.2). Restarts are from 2005 of IBU.%ENDCOLOR% | GCM | Saiph/Zeta | IHF |
+| 2. | %ORANGE% IHG is ensemble #2 of a 2006-2100 !CanESM2 run with *only GHGs forcing* for the *RCP 8.5* scenario. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is an extension of detection and attribution type CMIP5 run (7.2). Restarts are from 2005 of ICC.%ENDCOLOR% | GCM | Saiph/Zeta | IHG |
+| 3. | %ORANGE% IHH is ensemble #3 of a 2006-2100 !CanESM2 run with *only GHGs forcing* for the *RCP 8.5* scenario. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is an extension of detection and attribution type CMIP5 run (7.2). Restarts are from 2005 of IGS.%ENDCOLOR% | GCM | Saiph/Zeta | IHH |
+| 4. | %ORANGE% IHI is ensemble #4 of a 2006-2100 !CanESM2 run with *only GHGs forcing* for the *RCP 8.5* scenario. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is an extension of detection and attribution type CMIP5 run (7.2). Restarts are from 2005 of IGP.%ENDCOLOR% | GCM | Saiph/Zeta | IHI |
+| 5. | %ORANGE% IHJ is ensemble #5 of a 2006-2100 !CanESM2 run with *only GHGs forcing* for the *RCP 8.5* scenario. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is an extension of detection and attribution type CMIP5 run (7.2). Restarts are from 2005 of IDM.%ENDCOLOR% | GCM | Saiph/Zeta | IHJ |
+| 6. | %ORANGE% ICH is ensemble #1 of a 2006-2100 !CanESM2 run with *only GHGs forcing* for the *RCP 2.6* scenario. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is an extension of detection and attribution type CMIP5 run (7.2). Restarts are from 2005 of IBU.%ENDCOLOR% | CBN | Saiph/Zeta | ICH |
+| 7. | %ORANGE% ICI is ensemble #2 of a 2006-2100 !CanESM2 run with *only GHGs forcing* for the *RCP 2.6* scenario. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is an extension of detection and attribution type CMIP5 run (7.2). Restarts are from 2005 of ICC.%ENDCOLOR% | CBN | Saiph/Zeta | ICI |
+| 8. | %ORANGE% ICJ is ensemble #3 of a 2006-2100 !CanESM2 run with *only GHGs forcing* for the *RCP 2.6* scenario. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is an extension of detection and attribution type CMIP5 run (7.2). Restarts are from 2005 of IGS.%ENDCOLOR% | CBN | Saiph/Zeta | ICJ |
+| 9. | %ORANGE% ICK is ensemble #4 of a 2006-2100 !CanESM2 run with *only GHGs forcing* for the *RCP 2.6* scenario. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is an extension of detection and attribution type CMIP5 run (7.2). Restarts are from 2005 of IGP.%ENDCOLOR% | CBN | Saiph/Zeta | ICK |
+| 10. | %ORANGE% ICL is ensemble #5 of a 2006-2100 !CanESM2 run with *only GHGs forcing* for the *RCP 2.6* scenario. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is an extension of detection and attribution type CMIP5 run (7.2). Restarts are from 2005 of IDM.%ENDCOLOR% | CBN | Saiph/Zeta | ICL |
+
+---+++ 15 February 2011
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %GREEN% IIR is ensemble #1 of a 2006-2100 !CanESM2 run with *only GHGs forcing* for the RCP 4.5 scenario. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is an extension of detection and attribution type CMIP5 run (7.2). Restarts are from 2005 of IBU.%ENDCOLOR% | ESM | Saiph/Zeta | IIR |
+| 2. | %GREEN% IIV is ensemble #2 of a 2006-2100 !CanESM2 run with *only GHGs forcing* for the RCP 4.5 scenario. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is an extension of detection and attribution type CMIP5 run (7.2). Restarts are from 2005 of ICC.%ENDCOLOR% | ESM | Saiph/Zeta | IIV |
+| 3. | %GREEN% IIU is ensemble #3 of a 2006-2100 !CanESM2 run with *only GHGs forcing* for the RCP 4.5 scenario. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is an extension of detection and attribution type CMIP5 run (7.2). Restarts are from 2005 of IGS.%ENDCOLOR% | ESM | Saiph/Zeta | IIU |
+| 4. | %GREEN% IIT is ensemble #4 of a 2006-2100 !CanESM2 run with *only GHGs forcing* for the RCP 4.5 scenario. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is an extension of detection and attribution type CMIP5 run (7.2). Restarts are from 2005 of IGP.%ENDCOLOR% | ESM | Saiph/Zeta | IIT |
+| 5. | %GREEN% IIS is ensemble #5 of a 2006-2100 !CanESM2 run with *only GHGs forcing* for the RCP 4.5 scenario. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is an extension of detection and attribution type CMIP5 run (7.2). Restarts are from 2005 of IDM.%ENDCOLOR% | ESM | Saiph/Zeta | IIS |
+
+---+++ 6 January 2011
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %RED% CKS is a specified concentration !CanESM2 2006-2100 run for the RCP 2.6 scenario but with only CO2 increasing over time. Concentrations of non-CO2 GHGs and aerosols are specified at their 1850 values.<br /> Restarts are from 2005_m12 of the CKG run.%ENDCOLOR% | CBN | Saiph/Zeta | CKS |
+
+---+++ 3 December 2010
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %BLUE% CKN is a specified concentration !CanESM2 2006-2100 radiatively uncoupled run for the RCP 2.6 scenario.<br /> Restarts are from 2005_m12 of the IGO run.%ENDCOLOR% | CBN | Saiph/Zeta | CKN |
+| 2. | %BLUE% CKO is specified concentration !CanESM2 2006-2100 biologically uncoupled run for the RCP 2.6 scenario.<br /> Restarts are from 2005_m12 of the IDL run.%ENDCOLOR% | CBN | Saiph/Zeta | CKO |
+| 3. | %BLUE% CKP is a specified emissions !CanESM2 2006-2100 radiatively uncoupled run for the RCP 2.6 scenario. <br /> Restarts are from 2005_m12 of the CNC run.%ENDCOLOR% | CBN | Saiph/Zeta | CKP |
+| 4. | %BLUE% CKQ is a specified emissions !CanESM2 2006-2100 biologically uncoupled run for the RCP 2.6 scenario. <br />Restarts are from 2005_m12 of the CND run.%ENDCOLOR% | CBN | Saiph/Zeta | CKQ |
+| 5. | %BLUE% CKR is a specified emissions !CanESM2 2006-2100 radiatively uncoupled run for the RCP 4.5 scenario. <br /> Restarts are from 2005_m12 of the CNC run.%ENDCOLOR% | CBN | Saiph/Zeta | CKR |
+| 6. | %BLUE% CLG is a specified emissions !CanESM2 2006-2100 biologically uncoupled run for the RCP 4.5 scenario. <br /> Restarts are from 2005_m12 of the CND run.%ENDCOLOR% | ESM | Saiph/Zeta | CLG |
+| 7. | %BLUE% CLH is a specified emissions !CanESM2 2006-2100 radiatively uncoupled run for the RCP 8.5 scenario. <br /> Restarts are from 2005_m12 of the CNC run.%ENDCOLOR% | ESM | Saiph/Zeta | CLH |
+| 8. | %BLUE% COH is a specified emissions !CanESM2 2006-2100 biologically uncoupled run for the RCP 8.5 scenario. <br /> Restarts are from 2005_m12 of the CND run.%ENDCOLOR% | GCM | Saiph/Zeta | COH |
+| 9. | %BLUE% COI is a historical specified CO2 !CanESM2 1850-2005 simulation with only CO2 increasing over the 1850-2005 period. Non-CO2 GHGs and aerosols are specified at their 1850 values. Land use change is, however, ON. Along with other detection and attribution type runs, this simulation can be used to determine warming caused solely by CO2.<br /><br />Restarts are from 2270_m12 of IGA. %ENDCOLOR% | GCM | Saiph/Zeta | COI |
+| 10. | %BLUE% CNJ is a historical specified CO2 !CanESM2 1850-2005 simulation with only CO2 increasing over the 1850-2005 period. Non-CO2 GHGs and aerosols are specified at their 1850 values. Land use change is, however, ON. Along with other detection and attribution type runs, this simulation can be used to determine warming caused solely by CO2.<br /><br />Restarts are from 2220_m12 of IGA. %ENDCOLOR% | OCN | Saiph/Zeta | CNJ |
+| 11. | %BLUE% CNK is a historical specified CO2 !CanESM2 1850-2005 simulation with only CO2 increasing over the 1850-2005 period. Non-CO2 GHGs and aerosols are specified at their 1850 values. Land use change is, however, ON. Along with other detection and attribution type runs, this simulation can be used to determine warming caused solely by CO2.<br /><br />Restarts are from 2170_m12 of IGA. %ENDCOLOR% | OCN | Saiph/Zeta | CNK |
+| 12. | %BLUE% CNL is a historical specified CO2 !CanESM2 1850-2005 simulation with only CO2 increasing over the 1850-2005 period. Non-CO2 GHGs and aerosols are specified at their 1850 values. Land use change is, however, ON. Along with other detection and attribution type runs, this simulation can be used to determine warming caused solely by CO2.<br /><br />Restarts are from 2120_m12 of IGA.%ENDCOLOR% | OCN | Saiph/Zeta | CNL |
+
+---+++ 1 Nov 2010
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %GREEN% CKK is a !CanESM2 2006-2100 specified emissions run for RCP 8.5 scenario. All other forcings (land use change, aerosols, non-CO2 GHGs, and solar) are ON and specified as in a corresponding specified CO2 concentratio run. Restarts are from 2005_m12 of IBY. %ENDCOLOR% | CBN | Saiph | CKK |
+| 2. | %GREEN% CKL is a !CanESM2 2006-2100 specified emissions run for RCP 4.5 scenario. All other forcings (land use change, aerosols, non-CO2 GHGs, and solar) are ON and specified as in a corresponding specified CO2 concentratio run. Restarts are from 2005_m12 of IBY . %ENDCOLOR% | CBN | Saiph | CKL |
+| 3. | %GREEN% CKM is a !CanESM2 2006-2100 specified emissions run for RCP 4.5 scenario. All other forcings (land use change, aerosols, non-CO2 GHGs, and solar) are ON and specified as in a corresponding specified CO2 concentratio run. Restarts are from 2005_m12 of IEH . %ENDCOLOR% | CBN | Saiph | CKM |
+| 4. | %GREEN% CLE is a !CanESM2 2006-2100 specified emissions run for RCP 2.6 scenario. All other forcings (land use change, aerosols, non-CO2 GHGs, and solar) are ON and specified as in a corresponding specified CO2 concentratio run. Restarts are from 2005_m12 of IBY . %ENDCOLOR% | ESM | Zeta (!TopDog) | CLE |
+| 5. | %GREEN% CLF is a !CanESM2 2006-2100 specified emissions run for RCP 2.6 scenario. All other forcings (land use change, aerosols, non-CO2 GHGs, and solar) are ON and specified as in a corresponding specified CO2 concentratio run. Restarts are from 2005_m12 of IEH . %ENDCOLOR% | ESM | Zeta (!TopDog) | CLF |
+| 6. | %GREEN% IIO is a !CanESM2 1850-1919 70-year geoengineering expt G1 (ensemble #1) in which solar constant is reduced by 4% to compensate for instantaneous quadrupling for CO2 (like in IDJ) for 50 years. Then for the last 20 years solar constant is set back to its original value. For this ensemble #1 only, along with the usual output, CFMIP output is generated for all 70 years of the simulation. Note that diagnosed CFMIP output is supposed to be left on CFS and not brought locally to Victoria. Restarts are from 2320_m12 of IGA. %ENDCOLOR% | ESM | Saiph | IIO |
+| 7. | %GREEN% IIP is a !CanESM2 1850-1919 70-year geoengineering expt G1 (ensemble #2) in which solar constant is reduced by 4% to compensate for instantaneous quadrupling for CO2 (like in IDJ) for 50 years. Then for the last 20 years solar constant is set back to its original value. Restarts are from 2270_m12 of IGA. %ENDCOLOR% | ESM | Saiph | IIP |
+| 8. | %GREEN% IHC is a !CanESM2 1850-1919 70-year geoengineering expt G1 (ensemble #3) in which solar constant is reduced by 4% to compensate for instantaneous quadrupling for CO2 (like in IDJ) for 50 years. Then for the last 20 years solar constant is set back to its original value. Restarts are from 2220_m12 of IGA. %ENDCOLOR% | GCM | Saiph | IHC |
+| 9. | %GREEN% COF is a trial run for !CanESM2 1850-1899 50-year geoengineering expt G2 in which solar constant is gradually turned down to compensate for the increased forcing caused by 1%/year increasing CO2 (as in IDK). This trial run will tell if the first guess formula from Charles works well or if we require further changes. Once the BALT anomaly is close to zero, we can then continue for another 20 years with the solar constant set to its usual value. Restarts are from 2320_m12 of IGA. %ENDCOLOR% | GCM | Saiph | COF |
+
+---+++ 26 Oct 2010
+
+3 ensembles of GeoMIP G1 run with 4% reduction in solar, starting from the right points along iGA. Ensembles #1, #2 and #3. Base file same as IDJ. First 50 years with solar reduction, and last 20 years with solar constant back to what it was. Ensemble #1 with CFMIP output for all 70 years, but leave CFMIP related output on CFS.
+
+1st ensemble member of GeoMIP G2 expt. No additional CFMIP output for this run. Charles to give linearly increasing numbers for solar reduction. Larry to put these in IDK and we will see if get BALT close to 0.1 W/m2. First do 50 years only and if that looks okay only then we do the next 20 years with solar back to its usual value.
+
+---+++ 21 Oct 2010
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %ORANGE% CKG is a historical specified CO2 !CanESM2 1850-2005 simulation with only CO2 increasing over the 1850-2005 period. Non-CO2 GHGs and aerosols are specified at their 1850 values. Land use change is, however, ON. The objective is to see the effect of non-CO2 GHGs and aerosols on diagnosed emissions. <br /><br />Restarts are from 2320_m12 of IGA just like for IGM (Ensemble #1 of !CanESM2 historical simulation with all forcings). <br /><br />%ENDCOLOR% | CBN | Saiph | CKG |
+| 2. | %ORANGE% CKH is a 2001-2100 !CanESM2 simulation which uses *A2 scenario* GHGs. Aerosol emissions are, however, specified according to the RCP 4.5 scenario. The objective is to see if !CanESM2 were used for AR4 with SRES scenarios what would have been the simulated warming like. <br /><br />Restarts are from 2000_m12 of IGM (Ensemble #1 of !CanESM2 historical simulation with all forcings). <br /><br />%ENDCOLOR% | CBN | Zeta (!TopDog, if possible) | CKH |
+| 3. | %ORANGE% CKI is a 2001-2100 !CanESM2 simulation which uses *A1B scenario* GHGs. Aerosol emissions are, however, specified according to the RCP 4.5 scenario. The objective is to see if !CanESM2 were used for AR4 with SRES scenarios what would have been the simulated warming like. <br /><br />Restarts are from 2000_m12 of IGM (Ensemble #1 of !CanESM2 historical simulation with all forcings). <br /><br /> %ENDCOLOR% | CBN | Zeta (!TopDog, if possible) | CKI |
+| 4. | %ORANGE% CKJ is a 2001-2100 !CanESM2 simulation which uses *B1 scenario* GHGs. Aerosol emissions are, however, specified according to the RCP 4.5 scenario. The objective is to see if !CanESM2 were used for AR4 with SRES scenarios what would have been the simulated warming like. <br /><br />Restarts are from 2000_m12 of IGM (Ensemble #1 of !CanESM2 historical simulation with all forcings). <br /><br /> %ENDCOLOR% | CBN | Zeta (!TopDog, if possible) | CKJ |
+| 5. | %ORANGE% IEZ is ensemble #1 of 1850-2005 !CanESM2 simulation with *only solar forcing on*. All other forcings (GHGs, volcanoes, land use change and aerosols) are switched off and stay at their 1850 values. This is a detection and attribution type CMIP5 run (7.34).<br /><br />Restarts are from 2320_m12 of IGA.<br /><br /> %ENDCOLOR% | ESM | Zeta (!TopDog, if possible) | IEZ |
+| 6. | %ORANGE% IIM is ensemble #2 of 1850-2005 !CanESM2 simulation with *only solar forcing on*. All other forcings (GHGs, volcanoes, land use change and aerosols) are switched off and stay at their 1850 values. This is a detection and attribution type CMIP5 run (7.34).<br /><br />Restarts are from 2270_m12 of IGA.<br /><br /> %ENDCOLOR% | ESM | Zeta (!TopDog, if possible) | IIM |
+| 7. | %ORANGE% IIN is ensemble #3 of 1850-2005 !CanESM2 simulation with *only solar forcing on*. All other forcings (GHGs, volcanoes, land use change and aerosols) are switched off and stay at their 1850 values. This is a detection and attribution type CMIP5 run (7.34).<br /><br />Restarts are from 2220_m12 of IGA.<br /><br /> %ENDCOLOR% | ESM | Zeta (!TopDog, if possible) | IIN |
+| 8. | %ORANGE% IDW is ensemble #4 of 1850-2005 !CanESM2 simulation with *only solar forcing on*. All other forcings (GHGs, volcanoes, land use change and aerosols) are switched off and stay at their 1850 values. This is a detection and attribution type CMIP5 run (7.34).<br /><br />Restarts are from 2170_m12 of IGA.<br /><br /> %ENDCOLOR% | OCN | Zeta (!TopDog, if possible) | IDW |
+| 9. | %ORANGE% IDX is ensemble #5 of 1850-2005 !CanESM2 simulation with *only solar forcing on*. All other forcings (GHGs, volcanoes, land use change and aerosols) are switched off and stay at their 1850 values. This is a detection and attribution type CMIP5 run (7.34).<br /><br />Restarts are from 2120_m12 of IGA.<br /><br /> %ENDCOLOR% | OCN | Saiph | IDX |
+
+---+++ 19 Oct 2010
+
+Run names for new runs. <br /> Table telling who is going to do which extension of 20 attribution runs.<br /> Add 11 5-year ensembles to AR5 colorful table, and put on Twiki with corrected run descripitions/names without RTD plots.<br /> GeoMIP experiments now on agenda and results to contribute to CMIP5's GeoMIP addon.
+
+---+++ 1 Oct 2010, 12 Oct 2010, 19 Oct 2010
+
+Possible new runs (Greg's coupled model meeting)
+
+1. *SRES conc. scenario with CanESM2*. Use aerosols from RCP 4.5 for A2, A1B and B1 scenarios (for GHGs).
+
+2. *Solar or volcano only* (Do a 5-member ensemble of solar only 1850-2010 (Nathan?) historical run).
+
+3. *Extend natural, GHG, LUC and aerosols forcing attribution runs to 2015*. For GHGs, LUC and aerosols use RCP 4.5. Use same run name as earlier runs and extend all time series to 2015 and submit them for AR5. 20 extensions. (See PaulSkiltonCoopSeptDec2010 for which attribution run was run from which account).
+
+4. *Expt. with enhanced aerosols (2000-2010) to see if this explains temperature 'flattening' in observations*. (Knut's comparison of RCP-based and AEROCOM-based aerosols emissions doesn't show any significant differences so probably not worth doing these simulations).
+
+5. *Extend AMIP runs to 2009* (do-able but AGCM team to think if this is worth the effort involved). Need to repeat 2008 because Dec 2008 was run with sea-ice in Jan 2009 same as Dec. 2008. Plus 2010 sea-ice and SSTs are not available yet, of course. The decision is to run 2008 again and the run goes up to 2009.
+
+6. *AMIP type run but with aerosols at 1950 values* (in addition to coupled model runs already available). Knut to talk to Jason about how to do this. Question of additional output. *This is the IFH run* .
+
+7. *Expand Hansen expts to include full suite of forcing*. Waiting on technology to be tested that reads in specified SSTs thru the coupler (Larry).
+
+8. *Runs to explore radiative effects of volcanoes* (Jiangnan and Jason to look at longwave contribution of explosive volcanoes. Needs 5-year Pinatubo runs. Jason and Jiangnan to take care of this).
+
+9. *5/10-year contemporary runs to save 6 hourly 3D fields including RHS terms to compute energy cycle terms*. Talk to Jason if the energy cycle terms can be calculated based on what is already saved. George can see if the terms he needs are already there in runs with extended CFMIP output.
+
+10. *CanESM2 1% CO2 increase compensated by reduction in solar forcing (geoengineering) expt.* Need technology to reduce solar constant as a function of time.
+
+11. *Warren's control (100 yrs), historical and 3 RCPs with additional ocean output*. Run as segments of existing runs. Waiting on Bill for comments on additional data.
+
+12. *Vivek's historical specified CO2 run with non-CO2 GHGs and aerosols at 1850 values, followed by RCP 2.6.*
+
+13. *AMIP run from 1870-2009 (MUST DO)* (Jiangnan discussed this with some body at Los Alamos). They are asking for other runs as well with perturbations to SSTs (Jason). Results can be used by several people. Jiangnan to talk about science aspects of this run this in Greg's meeting.
+
+---+++ 29 Sep, 2010
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| | 11 five-year ensembles of IDJ starting from last day of January through November of 2320 of IGA run | | | |
+| 1. | %GREEN% IIB is a 5-year (1849_m02 - 1855_m01) !CanESM2 ensemble of IDJ with instantaneous quadrupling of CO2 *starting from 2320_m01 (Jan)* of PI control run IGA, unlike IDJ which started from 2320_m12 of IGA. %ENDCOLOR% | ESM  | Zeta/Saiph | IIB |
+| 2. | %GREEN% IIC is a 5-year (1849_m03 - 1855_m02) !CanESM2 ensemble of IDJ with instantaneous quadrupling of CO2 *starting from 2320_m02 (Feb)* of PI control run IGA, unlike IDJ which started from 2320_m12 of IGA. %ENDCOLOR% | ESM  | Zeta/Saiph | IIC |
+| 3. | %GREEN% IID is a 5-year (1849_m04 - 1855_m03) !CanESM2 ensemble of IDJ with instantaneous quadrupling of CO2 *starting from 2320_m03 (Mar)* of PI control run IGA, unlike IDJ which started from 2320_m12 of IGA. %ENDCOLOR% | ESM  | Zeta/Saiph | IID |
+| 4. | %GREEN% IIE is a 5-year (1849_m05 - 1855_m04) !CanESM2 ensemble of IDJ with instantaneous quadrupling of CO2 *starting from 2320_m04 (Apr)* of PI control run IGA, unlike IDJ which started from 2320_m12 of IGA. %ENDCOLOR% | ESM  | Zeta/Saiph | IIE |
+| 5. | %GREEN% IIF is a 5-year (1849_m06 - 1855_m05) !CanESM2 ensemble of IDJ with instantaneous quadrupling of CO2 *starting from 2320_m05 (May)* of PI control run IGA, unlike IDJ which started from 2320_m12 of IGA. %ENDCOLOR% | ESM  | Zeta/Saiph | IIF |
+| 6. | %GREEN% IIG is a 5-year (1849_m07 - 1855_m06) !CanESM2 ensemble of IDJ with instantaneous quadrupling of CO2 *starting from 2320_m06 (Jun)* of PI control run IGA, unlike IDJ which started from 2320_m12 of IGA. %ENDCOLOR% | ESM  | Zeta/Saiph | IIG |
+| 7. | %GREEN% IIH is a 5-year (1849_m08 - 1855_m07) !CanESM2 ensemble of IDJ with instantaneous quadrupling of CO2 *starting from 2320_m07 (Jul)* of PI control run IGA, unlike IDJ which started from 2320_m12 of IGA. %ENDCOLOR% | ESM  | Zeta/Saiph | IIH |
+| 8. | %GREEN% III is a 5-year (1849_m09 - 1855_m08) !CanESM2 ensemble of IDJ with instantaneous quadrupling of CO2 *starting from 2320_m08 (Aug)* of PI control run IGA, unlike IDJ which started from 2320_m12 of IGA. %ENDCOLOR% | ESM  | Zeta/Saiph | III |
+| 9. | %GREEN% IIJ is a 5-year (1849_m10 - 1855_m09) !CanESM2 ensemble of IDJ with instantaneous quadrupling of CO2 *starting from 2320_m09 (Sep)* of PI control run IGA, unlike IDJ which started from 2320_m12 of IGA. %ENDCOLOR% | ESM  | Zeta/Saiph | IIK |
+| 10. | %GREEN% IIK is a 5-year (1849_m11 - 1855_m10) !CanESM2 ensemble of IDJ with instantaneous quadrupling of CO2 *starting from 2320_m10 (Oct)* of PI control run IGA, unlike IDJ which started from 2320_m12 of IGA. %ENDCOLOR% | ESM  | Zeta/Saiph | IIK |
+| 11. | %GREEN% IIL is a 5-year (1849_m12 - 1855_m11) !CanESM2 ensemble of IDJ with instantaneous quadrupling of CO2 *starting from 2320_m11 (Nov)* of PI control run IGA, unlike IDJ which started from 2320_m12 of IGA. %ENDCOLOR% | ESM  | Zeta/Saiph | IIL |
+| 12. | %BLUE% CNF is a short *10-year !CanESM2 PI control run* initialized from 2320_m12 of our PI control run IGA but with *convective transport of CO2 switched off* to see if seemingly unrealistic interhemispheric CO2 gradient in PI run is caused/affected by convection. Comparison with IAV will tell to what extent convection plays a role in distribution of CO2 in the atmosphere. %ENDCOLOR% | OCN  | Zeta/Saiph | CNF |
+| 13. | %BLUE% CKF is a !CanESM2 2006-2100 *free CO2* specified emissions *RCP 2.6 scenario*. Restarts are from 2005_m12 of IEP %ENDCOLOR% | CBN  | Saiph | CKF |
+
+---+++ 22 Sep, 2010
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %MAROON% IHA is a specified CO2 !CanESM2 historical 1850-2005 run with all forcings. The difference compared to other historical runs done for AR5 is that IHA is initialized from 2706_m12 of PI control run CIY which Warren spun off after removing ~280 Pg C from the deep ocean. CIY has been showing no trend in ocean-atmosphere CO2 flux unlike IGA from which all AR5 runs were initialized. %ENDCOLOR% | GCM  | Zeta | IHA |
+| 2. | %MAROON% IHB is a free CO2 !CanESM2 pre-industrial control run. The difference compared to IAV ( the free CO2 PI control run for AR5) is that IHB is initialized from 2706_m12 of PI control run CIY which Warren spun off after removing ~280 Pg C from the deep ocean. CIY has been showing no trend in ocean-atmosphere CO2 flux unlike IAV. %ENDCOLOR% | GCM  | Zeta | IHB |
+| 3. | %MAROON% CNC is a *radiatively uncoupled* version of free CO2 historical 1850-2005 !CanESM2 run. <br /><br />The restarts are from 2000_m12 of IAV, just like its fully coupled (IEP) and biologically uncoupled (CND) versions. %ENDCOLOR% | OCN | Zeta | CNC  |
+| 4. | %MAROON% CND is a *biologically uncoupled* version of free CO2 historical 1850-2005 !CanESM2 run. <br /><br />The restarts are from 2000_m12 of IAV, just like its fully coupled (IEP) and radiatively uncoupled (CNC) versions. %ENDCOLOR% | OCN | Zeta | CND  |
+
+---+++ 14 Sep, 2010
+
+Historical specified CO2 off CIY. Free CO2 off CIY. 4 future free CO2 runs for Vivek and George feedback analysis.
+
+---+++ 30 Aug, 2010
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %GREEN% CKA is a 2006-2100 *radiatively uncoupled version* of RCP 8.5 with !CanESM2 and *specified CO2*. The fully coupled and biologically uncoupled version of this simulation are IDR and CKB, respectively. Restarts are from 2005_m12 of IGO. %ENDCOLOR% | CBN  | Saiph  | CKA |
+| 2. | %GREEN% CKB is a 2006-2100 *biologically uncoupled version* of RCP 8.5 with !CanESM2 and *specified CO2*. The fully coupled and radiatively uncoupled version of this simulation are IDR and CKA, respectively. Restarts are from 2005_m12 of IDL. %ENDCOLOR% | CBN  | Saiph  | CKB |
+| 3. | %GREEN% CKC is a !CanESM2 2006-2100 *free CO2* specified emissions RCP 4.5 scenario. Restarts are from 2005_m12 of IEP. | CBN  | Zeta  | CKC |
+| 4. | %GREEN% CKE is a !CanESM2 2006-2100 *free CO2* specified emissions RCP 8.5 scenario. Restarts are from 2005_m12 of IEP. | CBN  | Zeta  | CKE |
+| 5. | %GREEN% CLA is a !CanESM2 *free CO2* historical 1850-2005 run with *only LUC forcing*. All other forcings (solar and volcano, aerosols and GHGs) are switched off. This is a detection and attribution type run but with a carbon perspective. Restarts are from 1950_m12 of IAV just like IBY which has all the forcings on. %ENDCOLOR% | ESM  | Saiph  | CLA |
+| 6. | %GREEN% CLB is a !CanESM2 *free CO2* historical 1850-2005 run with *only GHG emissions forcing*. All other forcings (solar and volcano, aerosols and land use change) are switched off. This is a detection and attribution type run but with a carbon perspective. Restarts are from 1950_m12 of IAV just like IBY which has all the forcings on. %ENDCOLOR% | ESM  | Saiph  | CLB |
+| 7. | %GREEN% CLC is a !CanESM2 *free CO2* historical 1850-2005 run with *only volcano and solar forcing*. All other forcings (GHGs, aerosols and land use change) are switched off. This is a detection and attribution type run but with a carbon perspective. Restarts are from 1950_m12 of IAV just like IBY which has all the forcings on. %ENDCOLOR% | ESM  | Zeta  | CLC |
+| 8. | %GREEN% CLD is a !CanESM2 *free CO2* historical 1850-2005 run with *only aerosols forcing*. All other forcings (GHGs, volcano and solar, and land use change) are switched off. This is a detection and attribution type run but with a carbon perspective. Restarts are from 1950_m12 of IAV just like IBY which has all the forcings on. %ENDCOLOR% | ESM  | Zeta  | CLD |
+| 9. | %GREEN% CNA is a !CanESM2 *free CO2* historical 1850-2005 run with *only LUC forcing*. All other forcings (solar and volcano, aerosols and GHGs) are switched off. This is a detection and attribution type run but with a carbon perspective. Restarts are from 2000_m12 of IAV just like IEP which has all the forcings on. %ENDCOLOR% | OCN  | Saiph  | CNA |
+| 10. | %GREEN% CNB is a !CanESM2 *free CO2* historical 1850-2005 run with *only GHG emissions forcing*. All other forcings (solar and volcano, aerosols and land use change) are switched off. This is a detection and attribution type run but with a carbon perspective. Restarts are from 2000_m12 of IAV just like IEP which has all the forcings on. %ENDCOLOR% | OCN  | Zeta  | CNB |
+| 11. | %GREEN% COA is a !CanESM2 *free CO2* historical 1850-2005 run with *only volcano and solar forcing*. All other forcings (GHGs, aerosols and land use change) are switched off. This is a detection and attribution type run but with a carbon perspective. Restarts are from 2000_m12 of IAV just like IEP which has all the forcings on. %ENDCOLOR% | GCM  | Saiph  | COA |
+| 12. | %GREEN% COB is a !CanESM2 *free CO2* historical 1850-2005 run with *only aerosols forcing*. All other forcings (GHGs, volcano and solar, and land use change) are switched off. This is a detection and attribution type run but with a carbon perspective. Restarts are from 2000_m12 of IAV just like IEP which has all the forcings on. %ENDCOLOR% | GCM  | Zeta  | COB |
+
+---+++ 29 Aug, 2010
+
+The following is a replacement run ffor IEV which didn't have any emissions switched on.
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %RED% IEY is a !CanESM2 *free CO2* run with *only GHG emissions forcing*. All other forcings (solar and volcano, aerosols and land use change) are switched off. This is a detection and attribution type run but with a carbon perspective. Restarts are from 1900_m12 of IAV just like IEH which has all the forcings on. %ENDCOLOR% | ESM  | Saiph  | IEY |
+
+---+++ 24 Aug, 2010
+
+RCP 8.5 free CO2 off IEP, along with other 16 runs.
+
+---+++ 9 Aug, 2010
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %MAROON% IEX is a 2101-2300 specified CO2 !CanESM2 *extension of the RCP 2.6 scenario*. Restarts are from 2100_m12 of IBZ. %ENDCOLOR% | ESM  | Saiph | IEX |
+
+---+++ 30 July, 2010
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %GREEN% ICE is a 2006-2100 specified CO2 !CanESM2 run for the *RCP 4.5 scenario*. Restarts are from 2005_m12 of IGL. %ENDCOLOR% | CBN  | Saiph | ICE |
+| 2. | %GREEN% ICF is a 2006-2100 specified CO2 !CanESM2 run for the *RCP 8.5 scenario*. Restarts are from 2005_m12 of IGL. %ENDCOLOR% | CBN  | Zeta (!TopDog) | ICF |
+| 3. | %GREEN% ICG is a 2006-2100 specified CO2 !CanESM2 run for the *RCP 2.6 scenario*. Restarts are from 2005_m12 of IGL. %ENDCOLOR% | CBN  | Zeta (!TopDog) | ICG |
+| 4. | %GREEN% IEW is a 2006-2100 specified CO2 !CanESM2 run for the *RCP 4.5 scenario*. Restarts are from 2005_m12 of IDE. %ENDCOLOR% | ESM  | Zeta | IEW |
+| 5. | %GREEN% IDU is a 2006-2100 specified CO2 !CanESM2 run for the *RCP 8.5 scenario*. Restarts are from 2005_m12 of IDE. %ENDCOLOR% | OCN  | Saiph | IDU |
+| 6. | %GREEN% IDV is a 2006-2100 specified CO2 !CanESM2 run for the *RCP 2.6 scenario*. Restarts are from 2005_m12 of IDE. %ENDCOLOR% | OCN  | Saiph | IDV |
+| 7. | %GREEN% IGV is a 2101-2300 specified CO2 !CanESM2 *extension of the RCP 8.5 scenario*. Restarts are from 2100_m12 of IDR. %ENDCOLOR% | GCM  | Saiph | IGV |
+| 8. | %GREEN% IGW is a 2101-2300 specified CO2 !CanESM2 *extension of the RCP 4.5 scenario*. Restarts are from 2100_m12 of ICA. %ENDCOLOR% | GCM  | Saiph | IGW |
+
+---+++ 21 July, 2010
+
+New detection and attribution type runs but with free CO2.
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %RED% IEU is a !CanESM2 *free CO2* run with *only LUC forcing*. All other forcings (solar and volcano, aerosols and GHGs) are switched off. This is a detection and attribution type run but with a carbon perspective. Restarts are from 1900_m12 of IAV just like IEH which has all the forcings on. %ENDCOLOR% | ESM  | Zeta (!TopDog)  | IEU |
+| 2. | %RED% IEV is a !CanESM2 *free CO2* run with *only GHG emissions forcing*. All other forcings (solar and volcano, aerosols and land use change) are switched off. This is a detection and attribution type run but with a carbon perspective. Restarts are from 1900_m12 of IAV just like IEH which has all the forcings on. %ENDCOLOR% | ESM  | Saiph  | IEV |
+| 3. | %RED% IDS is a !CanESM2 *free CO2* run with *only volcano and solar forcing*. All other forcings (GHGs, aerosols and land use change) are switched off. This is a detection and attribution type run but with a carbon perspective. Restarts are from 1900_m12 of IAV just like IEH which has all the forcings on. %ENDCOLOR% | OCN  | Zeta (!TopDog) since IDR will end today.  | IDS |
+| 4. | %RED% IDT is a !CanESM2 *free CO2* run with *only aerosols forcing*. All other forcings (GHGs, volcano and solar, and land use change) are switched off. This is a detection and attribution type run but with a carbon perspective. Restarts are from 1900_m12 of IAV just like IEH which has all the forcings on. %ENDCOLOR% | OCN  | Saiph  | IDT |
+
+---+++ 12 July, 2010
+
+Having discovered IER and IGT are in error, here are the corresponding new runs with correct restart information this time.
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %MAROON% IET is a 2006-2100 *radiatively uncoupled version of RCP 4.5* with !CanESM2 and specified CO2. The fully coupled and biologically uncoupled version of this simulation are ICA and IGU, respectively. This run corresponds to CMIP5 experiment 5.43. Restarts are from 2005_m12 of IGO. %ENDCOLOR% | ESM  | Zeta (!TopDog) when IEL top dog status becomes available | IET |
+| 2. | %MAROON% IGU is a 2006-2100 *biologically uncoupled version of RCP 4.5* with !CanESM2 and specified CO2. The fully coupled and radiatively uncoupled version of this simulation are ICA and IET, respectively. This run corresponds to CMIP5 experiment 5.53. Restarts are from 2005_m12 of IDL. %ENDCOLOR% | GCM  | Zeta (!TopDog) | IGU |
+
+---+++ 6 July 2010
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %ORANGE% ICB is a 1850-2005 !CanESM2 run with *only LUC forcing*. All other forcings (solar and volcano, aerosols and GHGs) are switched off. This is a detection and attribution type CMIP5 run (7.31). Restarts are from 2270 of IGA just like IGL which has all the forcings on. %ENDCOLOR% | CBN  | Zeta | ICB |
+| 2. | %ORANGE% ICC is a 1850-2005 !CanESM2 run with *only GHGs forcing*. All other forcings (solar and volcano, aerosols and LUC) are switched off. This is a detection and attribution type CMIP5 run (7.2). Restarts are from 2270 of IGA just like IGL which has all the forcings on. %ENDCOLOR% | CBN  | Zeta | ICC |
+| 3. | %ORANGE% ICD is a 1850-2005 !CanESM2 run with *only volcano and solar forcing*. All other forcings (GHGs, aerosols and LUC) are switched off. This is a detection and attribution type CMIP5 run (7.1). Restarts are from 2270 of IGA just like IGL which has all the forcings on. %ENDCOLOR% | CBN  | Saiph | ICD |
+| 4. | %ORANGE% IES is a 1850-2005 !CanESM2 run with *only aerosols forcing*. All other forcings (solar and volcano, GHGs and LUC) are switched off. Restarts are from 2270 of IGA just like IGL which has all the forcings on. %ENDCOLOR% | ESM  | Zeta | IES |
+
+Think about an additional column for AR5 table with info about parent run and branch off year.
+
+---+++ 25 June 2010
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %MAROON% IBZ is a 2006-2100 !CanESM2 run for the *RCP 2.6 scenario*. Restarts are from 2005_m12 of IGM. %ENDCOLOR% | CBN  | Saiph | IBZ |
+| 2. | %MAROON% ICA is a 2006-2100 !CanESM2 run for the *RCP 4.5 scenario*. Restarts are from 2005_m12 of IGM. %ENDCOLOR% | CBN  | Saiph | ICA |
+| 3. | %MAROON% IDR is a 2006-2100 !CanESM2 run for the *RCP 8.5 scenario*. Restarts are from 2005_m12 of IGM. %ENDCOLOR% | OCN  | Saiph | IDR |
+| 4. | %MAROON% IER is a 2006-2100 *radiatively uncoupled version of RCP 4.5* with !CanESM2 and specified CO2. The fully coupled and biologically uncoupled version of this simulation are ICA and IGT, respectively. This run corresponds to CMIP5 experiment 5.43. Restarts are from 2005_m12 of IGM. %ENDCOLOR% | ESM  | Saiph | IER |
+| 5. | %MAROON% IGT is a 2006-2100 *biologically uncoupled version of RCP 4.5* with !CanESM2 and specified CO2. The fully coupled and radiatively uncoupled version of this simulation are ICA and IER, respectively. This run corresponds to CMIP5 experiment 5.53. Restarts are from 2005_m12 of IGM. %ENDCOLOR% | GCM  | Zeta (!TopDog) | IGT |
+
+---+++ 22 June 2010
+
+Include COSP column in my AR5 table. And include the runnames for runs which include additional COSP output and/or make a note for years for which COSP output is available.
+
+Is RCP 6.5 available?
+
+Move IGN lower in my AR5 table.
+
+---+++ 16 June 2010
+
+Stop IAW after it finishes 450 years.
+
+Stop IGJ immediately.
+
+Start another ensemble member of each of the detection and attribution runs.
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %BROWN% IEQ is a 1850-2005 !CanESM2 run with *only solar and volcano forcing*. All other forcings (land use change, aerosols and GHGs) are switched off. This is a detection and attribution type CMIP5 run (7.1). See also IBT, IBW and IEM its ensemble brothers. Restarts are from 2220 of IGA just like IDE which has all the forcings on. %ENDCOLOR% | ESM  | Saiph | IEQ |
+| 2. | %BROWN% IGS is a 1850-2005 !CanESM2 run with *only GHG forcing*. All other forcings (land use change, aerosols and solar and volcano) are switched off. This is a detection and attribution type CMIP5 run (7.2). See also IBU, IDM and IGP its ensemble brothers. Restarts are from 2220 of IGA just like IDE which has all the forcings on. %ENDCOLOR% | GCM | Saiph | IGS |
+| 3. | %BROWN% IDP is a 1850-2005 !CanESM2 run with *only land use change forcing*. All other forcings (solar and volcano, aerosols and GHGs) are switched off. This is a detection and attribution type CMIP5 run (7.31). See also IEJ, IEL and IGQ its ensemble brothers. Restarts are from 2220 of IGA just like IDE which has all the forcings on. %ENDCOLOR% | OCN | Saiph | IDP |
+| 4. | %BROWN% IDQ is a 1850-2005 !CanESM2 run with *only aerosols forcing*. All other forcings (solar and volcano, land use change and GHGs) are switched off. See also IEK, IEO and IBX its ensemble brothers. Restarts are from 2220 of IGA just like IDE which has all the forcings on. %ENDCOLOR% | OCN | Saiph | IDQ |
+
+---+++ 11 June 2010
+
+Based on performance of the three control runs (IAV, IAW, and IGJ) and the 1850-2005 transients launched from them (IEH, IBP and IBQ, respectively) it appears IAV and IEH are the best candidates (click here to see why, coming soon). This may be a wrong decision and to cover that we will keep the other controls running for now. So we have three new runs to launch as follows.
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | %PURPLE% IBY is a *specified emissions* 1850-2005 !CanESM2 transient run launched from 1950_m12 of IAV. IBY is an ensemble brother of IEH and IEP. %ENDCOLOR% | CBN  | Saiph | IBY |
+| 2. | %PURPLE% IEP is a *specified emissions* 1850-2005 !CanESM2 transient run launched from 2000_m12 of IAV. IEP is an ensemble brother of IEH and IBY. %ENDCOLOR% | ESM | Saiph | IEP |
+| 3. | %PURPLE% IGR is *specified emissions* 2006-2100 !CanESM2 RCP 8.5 transient scenario launched from 2005_m12 of IEH. This run corresponds to CMIP5 experiment 5.3. %ENDCOLOR% | GCM | Saiph | IGR |
+
+---+++ 8 June 2010
+
+Launch RCPs from IGM when its done.
+
+Warren to make IGM top dog.
+
+Add info/columns to timeline excel file about if run is done or not, if diagnostics are done and if conversion to netcdf is done.
+
+New runs to start
+
+%EDITTABLE{}%
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* ||
+| 1. | %GREEN% IEN is 1850-1989, 140 years long run launched from an 1850 control run with fixed CO2 (2320_m12 of IGA). This is a 1% annual CO2 increase *radiatively uncoupled* run and just like IDK (which is the fully coupled version of this run) CO2 quadruples in 140 years. IEN corresponds to CMIP5 experiment 5.41. | ESM | Zeta (Top Dog) | IEN ||
+| 2. | %GREEN% IEO is a 1850-2005 !CanESM2 run with *only aerosols forcing*. All other forcings (GHGs, solar and volcanoes, and land use change are switched off. This is a detection and attribution type CMIP5 run (7.32). See also IEK and IBX its ensemble brothers. Restarts are from 2120_m12 of IGA. %ENDCOLOR% | ESM | Saiph | IEO ||
+| 3. | %GREEN% IBX is a 1850-2005 !CanESM2 run with *only aerosols forcing*. All other forcings (GHGs, solar and volcanoes, and land use change are switched off. This is a detection and attribution type CMIP5 run (7.32). See also IEK and IEO its ensemble brothers. Restarts are from 2170 of IGA. %ENDCOLOR% | CBN | Saiph | IBX ||
+| 4. | %GREEN% IDN is 1850-1989, 140 years long run launched from an 1850 control run with fixed CO2 (2320_m12 of IGA). This is a 1% annual CO2 increase *biologically uncoupled* run and just like IDK (which is the fully coupled version of this run) and IEN (its radiatively uncoupled brother) CO2 quadruples in 140 years. IDN corresponds to CMIP5 experiment 5.51. | OCN | Zeta (Top Dog) | IDN | |
+| 5. | %GREEN% IDO is a 2101-2300 *extension of RCP 4.5*. Only GHGs evolve after 2100. Land cover, aerosols and ozone stay fixed at their 2100_m12 values. Restarts are from 2100_m12 of IEI. %ENDCOLOR% | OCN | Saiph | IDO | |
+
+---+++ 25 May 2010
+
+1. Save disk usage info going back at least a week using my script that puts disk usage and quota on our Twiki page. Also add the total disk space usage by all primary accounts.
+
+2. 3rd ensemble for RCPs to come off IGM (we will call this ensemble #1). IDE and IGL need to sit once they get to 2005.
+
+3. Start more of attribution runs 7.1, 7.2, 7.3. These attribution runs to come off where IEC and IED started off IGA i.e 2120 and 2170 of IGA.
+
+4. Start biologically uncoupled run and a RCP 4.5
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | RCPs 4.5 from 2005_m12 IEC. <br /> %BLUE% IBV is a 2006-2100 !CanESM2 run for the RCP 4.5 scenario. Restarts are from 2005_m12 of IEC. See also other ensemble members of RCP 4.5 scenario IEI and IGN. %ENDCOLOR% | CBN | Zeta  | IBV |
+| 2. | Biologically uncoupled (1850-2005) version of IGM (which started from 2320 of IGA). <br /> %BLUE% IDL is a 1850-2005 biologically uncoupled !CanESM2 run in which CTEM and CMOC see preindustrial 284.7 ppm CO2. This is a CMIP5 5.52 run. See also IGM and IGO which are fully coupled and radiatively uncoupled versions of IDL. Restarts are from 2320_m12 of IGA. %ENDCOLOR%  | OCN | Zeta | IDL |
+| 3. | Solar and Volcano only, 7.1, from 2120 of IGA <br /> %BLUE% IBW is a 1850-2005 !CanESM2 run with only solar and volcano forcing. All other forcings (land use change, aerosols and GHGs) are switched off. This is a detection and attribution type CMIP5 run (7.1). See also IBT, its ensemble brother. Restarts are from 2120 of IGA just like IEC which has all the forcings on. %ENDCOLOR% | CBN  | Saiph | IBW  |
+| 4. | GHGs only, 7.2, from 2120 of IGA <br />%BLUE% IDM is a 1850-2005 !CanESM2 run with only GHGs switched on. All other forcings (land use change, solar and volcanoes, and aerosols) are switched off. This is a detection and attribution type CMIP5 run (7.2). See also IBU, its ensemble brother. Restarts are from 2120 of IGA just like IEC which has all the forcings on. %ENDCOLOR% | OCN  | Saiph | IDM  |
+| 5. | LUC only, 7.31, from 2120 of IGA <br />%BLUE% IEL is a 1850-2005 !CanESM2 run with only land use change switched on. All other forcings (GHGs, solar and volcanoes, and aerosols) are switched off. This is a detection and attribution type CMIP5 run (7.31). See also IEJ, its ensemble brother. Restarts are from 2120 of IGA just like IEC which has all the forcings on. %ENDCOLOR%  | ESM  | Zeta | IEL  |
+| 6. | Solar and Volcano only, 7.1, from 2170 of IGA <br /> %BLUE% IEM is a 1850-2005 !CanESM2 run with only solar and volcano forcing. All other forcings (land use change, aerosols and GHGs) are switched off. This is a detection and attribution type CMIP5 run (7.1). See also IBT and IBW, its ensemble brothesr. Restarts are from 2170 of IGA just like IED which has all the forcings on. %ENDCOLOR% | ESM | Saiph | IEM |
+| 7. | GHGs only, 7.2, from 2170 of IGA <br />%BLUE% IGP is a 1850-2005 !CanESM2 run with only GHGs switched on. All other forcings (land use change, solar and volcanoes, and aerosols) are switched off. This is a detection and attribution type CMIP5 run (7.2). See also IBU and IDM, its ensemble brothers. Restarts are from 2170 of IGA just like IED which has all the forcings on. %ENDCOLOR% | GCM | Saiph | IGP |
+| 8. | LUC only, 7.31, from 2120 of IGA <br />%BLUE% IGQ is a 1850-2005 !CanESM2 run with only land use change switched on. All other forcings (GHGs, solar and volcanoes, and aerosols) are switched off. This is a detection and attribution type CMIP5 run (7.31). See also IEJ and IEL, its ensemble brothers. Restarts are from 2170 of IGA just like IED which has all the forcings on. %ENDCOLOR%  | GCM | Zeta | IGQ |
+
+---+++ 18 May 2010
+
+New runs to start
+
+| | *Which new run?* | *Which account to start from?* | *Which machine* | *What's the run name?* |
+| 1. | RCPs 2.6 from IEC. <br /> %RED%IBR is a 2006-2100 !CanESM2 run for the RCP 2.6 scenario. Restarts are from 2005_m12 of IEC. %ENDCOLOR% |  CBN  | Zeta | IBR |
+| 2. | RCPs 8.5 from IEC <br /> %RED%IBS is a 2006-2100 !CanESM2 run for the RCP 8.5 scenario. Restarts are from 2005_m12 of IEC.%ENDCOLOR% |  CBN  | Saiph | IBS |
+| 3. | Gregory type 6.3 from 2320 of IGA. Run first 20 years with COSP additional output as top dog. Plus this run also requires COSP output for last 20 years as well. <br />%RED%IDJ is a 150 year long run (1850-1999) launched from a specified CO2 control run (2320_m12 of IGA). This is a Gregory style CMIP 5 experiment (6.3) in which CO2 is instantaneously quadrupled and held at that level for 150 years. All other forcings (land use change, aerosols, non-CO2 GHGs, solar and volcano) stay at their 1850 values. %ENDCOLOR% |  OCN  | Zeta | IDJ |
+| 4. | Solar and Volcano only, 7.1, from 2320 of IGA <br /> %RED%IBT is a 1850-2005 !CanESM2 run with only solar and volcano forcing. All other forcings (land use change, aerosols and GHGs) are switched off. This is a detection and attribution type CMIP5 run (7.1). See also IBU, IEJ, IEK. Restarts are from 2320 of IGA just like IGM which has all the forcings on. %ENDCOLOR% |  CBN  | Saiph | IBT |
+| 5. | GHGs only, 7.2, from 2320 of IGA <br />%RED%IBU is a 1850-2005 !CanESM2 run with only GHGs switched on. All other forcings (land use change, solar and volcanoes, and aerosols) are switched off. This is a detection and attribution type CMIP5 run (7.2). See also IBT, IEJ, IEK. Restarts are from 2320 of IGA just like IGM which has all the forcings on. %ENDCOLOR% |  CBN  | Zeta (Top Dog) | IBU |
+| 6. | LUC only, 7.31, from 2320 of IGA <br />%RED%IEJ is a 1850-2005 !CanESM2 run with only land use change switched on. All other forcings (GHGs, solar and volcanoes, and aerosols) are switched off. This is a detection and attribution type CMIP5 run (7.31). See also IBT, IBU, IEK. Restarts are from 2320 of IGA just like IGM which has all the forcings on. %ENDCOLOR%  |  ESM  | Saiph | IEJ |
+| 7. | Aerosols only, 7.32, from 2320 of IGA <br />%RED%IEK is a 1850-2005 !CanESM2 run with only aerosols forcing. All other forcings (GHGs, solar and volcanoes, and land use change are switched off. This is a detection and attribution type CMIP5 run (7.32). See also IBT, IBU, IEJ. Restarts are from 2320 of IGA just like IGM which has all the forcings on. %ENDCOLOR% |  ESM  | Zeta (Top Dog) | IEK |
+| 8. | Radiatively uncoupled (1850-2005) version of IGM (which started from 2320 of IGA). <br />%RED% IGO is the radiatively uncoupled version of 1850-2005 !CanESM2 run IGM. This corresponds to CMIP5 experiment 5.41. Restarts are fro, 2320_m12 of IGA just like IGM. %ENDCOLOR% |  GCM  | Zeta (Top Dog) | IGO |
+| 9. | 1% CO2 increase from 1850, 6.1, from 2320 of IGA. Requires COSP additional output from year 121 to 140, i.e last 20 years. <br /> %RED%IDK is 1850-1989, 140 years long run launched from an 1850 control run with fixed CO2 (2320_m12 of IGA). This is a 1% annual CO2 increase run so CO2 quadruples in 140 years. IDK corresponds to CMIP5 experiment 6.1.%ENDCOLOR% |  OCN  | Zeta (Top Dog) | IDK |
+
+---+++ 4 May 2010
+
+1. Warren to start a new transient (specified CO2) from 2320 of IGA. -&gt; To be called IGM
+
+2. Warren to start 2006-2100 RCP 4.5, specified CO2, from 2005_m12 of IBO. Make this top dog. -&gt; To be called IGN

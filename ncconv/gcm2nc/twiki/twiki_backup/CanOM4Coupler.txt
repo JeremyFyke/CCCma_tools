@@ -1,0 +1,29 @@
+%META:TOPICINFO{author="LarrySolheim" date="1464825380" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="CouplerMain"}%
+---+++ AGCM/Coupler data flow diagram
+
+%TWISTY{showlink="AGCM/Coupler data flow diagram" hidelink="Hide data flow diagram" remember="on" firststart="hide" mode="div"}%
+<img src="%ATTACHURL%/atm-ocn_data_flow-page001.svg" alt="AGCM to Coupler data flow diagram" width="1056" height="816">
+%ENDTWISTY%
+
+---+++ AGCM/Coupler data flow outline
+
+%TWISTY{showlink="MPI communication between AGCM and coupler" hidelink="Hide MPI communication" remember="on" firststart="hide" mode="div"}%
+<img src="%ATTACHURL%/cpl-agcm_mpicomm_in_words-page001.svg" alt="AGCM to Coupler data flow outline" width="1056" height="816">
+%ENDTWISTY%
+
+   * The SST (including lake temperatures) is passed from the coupler to the AGCM at the start of each day. This SST is used as the end of day target for temporal interpolation in the AGCM. Therefore the SST at the start of the coupler's day is the same as the SST at the end of the AGCM's day and the AGCM lags the coupler by one day as far as SST is concerned. Nevertheless the calendar date corresponding to this day, that is used in the model, is the same for both the AGCM and the coupler.
+      * SST in the AGCM is also modified when new ice forms or when existing ice melts enough to change ground cover to zero. This obviously has consequences for the interpolation since the target value can change at some points over the course of the day. This results from expedience and likely is not a serious problem, but people should be aware of its existence just in case.
+   * At the same time (at the start of each day) sea ice fraction, sea ice mass and ground cover are passed from the coupler to the AGCM. Sea ice thermodynamics are done in the AGCM over the course of the day so that by the end of the AGCM's day the sea ice and ground cover are consistent with the SST at the end of the AGCM's day (or the start of the ocean's day).
+   * A residual over lake points, interpolated in the coupler from a predetermined climatology, is also passed from the coupler to the AGCM at the start of the day. This residual is used in the AGCM to modify lake temperatures over the course of the AGCM day.
+   * The modified GTPAL array, containing SST in the AGCM, is passed back to the coupler at the end of the day where is is used in LAKES_SUB and FLUXADJ_SUB then used to modify the ocean temperature that is seen by the 3D ocean, but only at lake points. This is done after the 3D ocean has finished its day. The GTPAL data that was received from the AGCM is then discarded.
+      * The fact that GTPAL contains SST data corresponding to the end of the AGCM day, which also corresponds with the start of the ocean's day, implies that the modified lake points also lag the current 3D ocean surface temperature by one day.
+   * Sea ice fraction, sea ice mass and ground cover are also passed from the AGCM to the coupler at the end of each day. This sea ice is advected in ICEDYN_SUB and saved to be used at the start of the next day.
+   * The process then repeats with the new SST and sea ice being passed from the coupler to the AGCM prior to the 3D ocean starting its next day.
+
+---+++ Details about fields sent between the AGCM and the coupler
+
+[[http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/CouplingInfoLS][Details about fields sent between the AGCM and the coupler]]
+
+%META:FILEATTACHMENT{name="atm-ocn_data_flow-page001.svg" attachment="atm-ocn_data_flow-page001.svg" attr="" comment="AGCM - Coupler data flow picture" date="1385071093" moveby="LarrySolheim" movedto="Main.CanOM4Coupler.atm-ocn_data_flow-page001.svg" movedwhen="1464825311" movefrom="Main.CouplerMain.atm-ocn_data_flow-page001.svg" path="atm-ocn_data_flow-page001.svg" size="151803" stream="atm-ocn_data_flow-page001.svg" tmpFilename="/tmp/EeUmPNUE3n" user="LarrySolheim" version="12"}%
+%META:FILEATTACHMENT{name="cpl-agcm_mpicomm_in_words-page001.svg" attachment="cpl-agcm_mpicomm_in_words-page001.svg" attr="" comment="AGCM - Coupler data flow in words" date="1384637250" moveby="LarrySolheim" movedto="Main.CanOM4Coupler.cpl-agcm_mpicomm_in_words-page001.svg" movedwhen="1464825380" movefrom="Main.CouplerMain.cpl-agcm_mpicomm_in_words-page001.svg" path="cpl-agcm_mpicomm_in_words-page001.svg" size="219773" stream="cpl-agcm_mpicomm_in_words-page001.svg" tmpFilename="/tmp/9fCAVT_zku" user="LarrySolheim" version="2"}%

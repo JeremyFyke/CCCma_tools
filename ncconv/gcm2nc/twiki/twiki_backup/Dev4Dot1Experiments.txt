@@ -1,0 +1,196 @@
+%META:TOPICINFO{author="YanjunJiao" date="1504205791" format="1.1" version="1.90"}%
+%META:TOPICPARENT{name="Dev4Dot1"}%
+---++ Dev4.1 Experiments
+
+[[Dev4Dot1Variables][Dev4.1 Variables]]
+
+%TABLE{headerrows="2"}% 
+%EDITTABLE{}%
+| *Dev4.1 Experiments* |
+| *Run ID* | *Model ID* | *Experiment ID* | *Experiment* | *RIP* | *Parent Run ID* | *Branch Time Y:M:D:H* | *Forcing* | *Source* | *NetCDF comments* | *Other comments* |
+| czc | !CanESM4.1 | piControl-czc | pre-industrial control | r1i1p1 | iox | 2221:01:01:00 | N/A | !CanESM4.1 dev 2013 | | testing |
+| ebf | !DevAM4.1 | piControl-ebf | ESM pre-industrial control | r1i1p1 | ctk | 4201:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+| ebi | !DevAM4.1 | piControl-ebi | ESM pre-industrial control | r1i1p1 | ebe | 4351:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+| end | !DevAM4.1 | piControl-end | ESM pre-industrial control | r1i1p1 | ebi | 6001:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+| ene | !DevAM4.1 | piControl-ene | ESM pre-industrial control | r1i1p1 | ebi | 6001:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+| enf | !DevAM4.1 | piControl-ene | ESM pre-industrial control | r1i1p1 | ebi | 6001:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+| enh | !DevAM4.1 | rcp45-enh | RCP4.5 with relaxed CO2 | r1i1p1 | cvu | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| enh-002 | !DevAM4.1 | rcp45-enh | RCP4.5 with relaxed CO2 | r2i1p1 | cvu-002 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| enh-003 | !DevAM4.1 | rcp45-enh | RCP4.5 with relaxed CO2 | r3i1p1 | cvu-003 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| enh-004 | !DevAM4.1 | rcp45-enh | RCP4.5 with relaxed CO2 | r4i1p1 | cvu-004 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| enh-005 | !DevAM4.1 | rcp45-enh | RCP4.5 with relaxed CO2 | r5i1p1 | cvu-005 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| eba | !DevAM4.1 | esmControl-eba | ESM pre-industrial control | r1i1p1 | ctk | 4101:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+| cvt | !DevAM4.1 | historical-cvt | historical with specified CO2 | r1i1p1 | ebf | 2201:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| cvw | !DevAM4.1 | esmHistorical-cvw | ESM historical with free CO2 | r1i1p1 | eba | 2351:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| cvu | !DevAM4.1 | historical-cvu | historical with relaxed CO2 | r1i1p1 | ebi | 4601:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| cvu-002 | !DevAM4.1 | historical-cvu | historical with relaxed CO2 | r2i1p1 | ebi | 4651:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| cvu-003 | !DevAM4.1 | historical-cvu | historical with relaxed CO2 | r3i1p1 | ebi | 4701:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| cvu-004 | !DevAM4.1 | historical-cvu | historical with relaxed CO2 | r4i1p1 | ebi | 4651:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| cvu-005 | !DevAM4.1 | historical-cvu | historical with relaxed CO2 | r5i1p1 | ebi | 4701:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfa | !DevAM4.1 | rcp26-dfa | RCP2.6 with relaxed CO2 | r1i1p1 | cvu | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfa-002 | !DevAM4.1 | rcp26-dfa | RCP2.6 with relaxed CO2 | r2i1p1 | cvu-002 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfa-003 | !DevAM4.1 | rcp26-dfa | RCP2.6 with relaxed CO2 | r3i1p1 | cvu-003 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfa-004 | !DevAM4.1 | rcp26-dfa | RCP2.6 with relaxed CO2 | r4i1p1 | cvu-004 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfa-005 | !DevAM4.1 | rcp26-dfa | RCP2.6 with relaxed CO2 | r5i1p1 | cvu-005 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfb | !DevAM4.1 | rcp45-dfb | RCP4.5 with relaxed CO2 | r1i1p1 | cvu | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfb-002 | !DevAM4.1 | rcp45-dfb | RCP4.5 with relaxed CO2 | r2i1p1 | cvu-002 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfb-003 | !DevAM4.1 | rcp45-dfb | RCP4.5 with relaxed CO2 | r3i1p1 | cvu-003 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfb-004 | !DevAM4.1 | rcp45-dfb | RCP4.5 with relaxed CO2 | r4i1p1 | cvu-004 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfb-005 | !DevAM4.1 | rcp45-dfb | RCP4.5 with relaxed CO2 | r5i1p1 | cvu-005 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfc | !DevAM4.1 | rcp85-dfc | RCP8.5 with relaxed CO2 | r1i1p1 | cvu | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfc-002 | !DevAM4.1 | rcp85-dfc | RCP8.5 with relaxed CO2 | r2i1p1 | cvu-002 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfc-003 | !DevAM4.1 | rcp85-dfc | RCP8.5 with relaxed CO2 | r3i1p1 | cvu-003 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfc-004 | !DevAM4.1 | rcp85-dfc | RCP8.5 with relaxed CO2 | r4i1p1 | cvu-004 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfc-005 | !DevAM4.1 | rcp85-dfc | RCP8.5 with relaxed CO2 | r5i1p1 | cvu-005 | 2006:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| ddl | !DevAM4.1 | piControl-ddl | pre-industrial control | r1i1p1 | cux | 4201:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+| ddm | !DevAM4.1 | piControl-ddm | pre-industrial control | r1i1p1 | cux | 4201:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+| ddn | !DevAM4.1 | piControl-ddn | pre-industrial control | r1i1p1 | cux | 4201:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+| ddo | !DevAM4.1 | abrupt4xCO2-ddo | abrupt 4XCO2 | r1i1p1 | ebf | 2151:01:01:00 | GHG (GHG includes CO2) | !CanESM4.1 dev 2013 | | |
+| ddp | !DevAM4.1 | sstClim-ddp | control SST climatology | r1i1p1 | ebf | 2151:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+| ddr | !DevAM4.1 | sstClimAerosol-ddr | all aerosol forcing | r1i1p1 | ebf | 2151:01:01:00 | AA | !CanESM4.1 dev 2013 | | |
+| dds | !DevAM4.1 | sstClimSulfate-dds | sulfate aerosol forcing | r1i1p1 | ebf | 2151:01:01:00 | SA | !CanESM4.1 dev 2013 | | |
+| ddu | !DevAM4.1 | sstClim4xCO2-ddu | CO2 forcing | r1i1p1 | ebf | 2151:01:01:00 | GHG (GHG includes CO2) | !CanESM4.1 dev 2013 | | |
+| ddw | !DevAM4.1 | sstClimCH4Y2005-ddw | CH4 year 2005 forcing | r1i1p1 | ebf | 2151:01:01:00 | GHG (GHG includes CH4) | !CanESM4.1 dev 2013 | | |
+| ddx | !DevAM4.1 | sstClimALLY2005-ddx | ALL year 2005 forcing | r1i1p1 | ebf | 2151:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| cvx | !DevAM4.1 | sstClimGHGY2005-cvx | GHG year 2005 forcing | r1i1p1 | ebf | 2151:01:01:00 | GHG (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| cvy | !DevAM4.1 | sstClimCO2Y2005-cvy | CO2 year 2005 forcing | r1i1p1 | ebf | 2151:01:01:00 | GHG (GHG includes CO2) | !CanESM4.1 dev 2013 | | |
+| cvz | !DevAM4.1 | sstClimN2OY2005-cvz | !N2O year 2005 forcing | r1i1p1 | ebf | 2151:01:01:00 | GHG (GHG includes !N2O) | !CanESM4.1 dev 2013 | | |
+| dej | !DevAM4.1 | sstClimAerosolY2005-dej | all aerosol year 2005 forcing | r1i1p1 | ebf | 2151:01:01:00 | AA | !CanESM4.1 dev 2013 | | |
+| dek | !DevAM4.1 | sstClimSulfateY2005-dek | sulfate aerosol year 2005 forcing | r1i1p1 | ebf | 2151:01:01:00 | SA | !CanESM4.1 dev 2013 | | |
+| del | !DevAM4.1 | sstClimEffCFCY2005-del | effective CFC year 2005 forcing | r1i1p1 | ebf | 2151:01:01:00 | GHG (GHG includes CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| cux | !DevAM4.1 | piControl-cux | pre-industrial control | r1i1p1 | crc | 3001:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+| csa | !DevAM4.1 | piControl-csa | pre-industrial control as CUX but add in tidal and eddy mxing | r1i1p1 | crc | 3001:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+| csm | !DevAM4.1 | piControl-csm | pre-industrial control as CUX but add in tidal and eddy mxing plus reset barotropic streamfunction | r1i1p1 | crc | 3001:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+| dgx | !DevAM4.1 | piControl-dgx | ESM pre-industrial control no iron limitation | r1i1p1 | ebe | 4351:01:01:00 | N/A | !CanESM4.1 dev 2013 no iron limitation | | |
+| dgz | !DevAM4.1 | historical-dgz | historical with relaxed CO2 no iron limitation | r1i1p1 | dgx | 4601:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 no iron limitation | | |
+| dgd | !DevAM4.1 | piControl-dgd | pre-industrial control as CSM but piston velocity has additional factor of 0.31 | r1i1p1 | csm | 4901:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+| ddv | !DevAM4.1 | piControl-ddv | pre-industrial control with specified climatological winds | r1i1p1 | cux | 4201:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+| edu | !DevAM4.1 | historical-edu | historical with aerosol forcing and specified monthly winds | r1i1p1 | dem | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfd | !DevAM4.1 | historical-dfd | historical with aerosol forcing and specified monthly winds ensemble 2 | r1i1p1 | det | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfe | !DevAM4.1 | historical-dfe | historical with aerosol forcing and specified monthly winds ensemble 3 | r1i1p1 | deu | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dff | !DevAM4.1 | historical-dff | historical with aerosol forcing and specified monthly winds ensemble 4 | r1i1p1 | dev | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfg | !DevAM4.1 | historical-dfg | historical with aerosol forcing and specified monthly winds ensemble 5 | r1i1p1 | dew | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| edu-009 | !DevAM4.1 | historical-edu | historical with aerosol forcing and specified monthly winds | r9i1p1 | | 2011:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfd-009 | !DevAM4.1 | historical-dfd | historical with aerosol forcing and specified monthly winds ensemble 2 | r9i1p1 | | 2011:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfe-009 | !DevAM4.1 | historical-dfe | historical with aerosol forcing and specified monthly winds ensemble 3 | r9i1p1 | | 2011:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dff-009 | !DevAM4.1 | historical-dff | historical with aerosol forcing and specified monthly winds ensemble 4 | r9i1p1 | | 2011:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dfg-009 | !DevAM4.1 | historical-dfg | historical with aerosol forcing and specified monthly winds ensemble 5 | r9i1p1 | | 2011:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dhq | !DevAM4.1 | historical-dhq | historical with aerosol and volcano forcing and specified monthly winds ensemble 1 | r1i1p1 | dev | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dhr | !DevAM4.1 | historical-dhr | historical with aerosol and volcano forcing and specified monthly winds ensemble 2 | r1i1p1 | dev | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dhs | !DevAM4.1 | historical-dhs | historical with aerosol and volcano forcing and specified monthly winds ensemble 3 | r1i1p1 | dev | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dht | !DevAM4.1 | historical-dht | historical with aerosol and volcano forcing and specified monthly winds ensemble 4 | r1i1p1 | dev | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dhu | !DevAM4.1 | historical-dhu | historical with aerosol and volcano forcing and specified monthly winds ensemble 5 | r1i1p1 | dev | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dhq-009 | !DevAM4.1 | historical-dhq | historical with aerosol and volcano forcing and specified monthly winds ensemble 1 | r9i1p1 | | 2011:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dhr-009 | !DevAM4.1 | historical-dhr | historical with aerosol and volcano forcing and specified monthly winds ensemble 2 | r9i1p1 | | 2011:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dhs-009 | !DevAM4.1 | historical-dhs | historical with aerosol and volcano forcing and specified monthly winds ensemble 3 | r9i1p1 | | 2011:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dht-009 | !DevAM4.1 | historical-dht | historical with aerosol and volcano forcing and specified monthly winds ensemble 4 | r9i1p1 | | 2011:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dhu-009 | !DevAM4.1 | historical-dhu | historical with aerosol and volcano forcing and specified monthly winds ensemble 5 | r9i1p1 | | 2011:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| edv | !DevAM4.1 | historical-edv | historical with aerosol forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r1i1p1 | dem | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| edw | !DevAM4.1 | historical-edw | historical with aerosol forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles ensemble 2 | r1i1p1 | det | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| edx | !DevAM4.1 | historical-edx | historical with aerosol forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles ensemble 3 | r1i1p1 | deu | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| edy | !DevAM4.1 | historical-edy | historical with aerosol forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles ensemble 4 | r1i1p1 | dev | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| edz | !DevAM4.1 | historical-edz | historical with aerosol forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles ensemble 5 | r1i1p1 | dew | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| edv-002 | !DevAM4.1 | historical-edv | historical with aerosol forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r2i1p1 | | 2012:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | removed from cnfs |
+| edw-002 | !DevAM4.1 | historical-edw | historical with aerosol forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r2i1p1 | | 2012:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | removed from cnfs |
+| edx-002 | !DevAM4.1 | historical-edx | historical with aerosol forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r2i1p1 | | 2012:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | removed from cnfs |
+| edy-002 | !DevAM4.1 | historical-edy | historical with aerosol forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r2i1p1 | | 2012:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | removed from cnfs |
+| edz-002 | !DevAM4.1 | historical-edz | historical with aerosol forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r2i1p1 | | 2012:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | removed from cnfs |
+| edv-009 | !DevAM4.1 | historical-edv | historical with aerosol forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r9i1p1 | | 2012:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| edw-009 | !DevAM4.1 | historical-edw | historical with aerosol forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r9i1p1 | | 2012:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| edx-009 | !DevAM4.1 | historical-edx | historical with aerosol forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r9i1p1 | | 2012:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| edy-009 | !DevAM4.1 | historical-edy | historical with aerosol forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r9i1p1 | | 2012:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| edz-009 | !DevAM4.1 | historical-edz | historical with aerosol forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r9i1p1 | | 2012:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| egr | !DevAM4.1 | historical-egr | historical with aerosol, volcano forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r1i1p1 | dgi | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| egs | !DevAM4.1 | historical-egs | historical with aerosol, volcano forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles ensemble 2 | r1i1p1 | dhm | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| egt | !DevAM4.1 | historical-egt | historical with aerosol, volcano forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles ensemble 3 | r1i1p1 | dhn | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| egu | !DevAM4.1 | historical-egu | historical with aerosol,volcano forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles ensemble 4 | r1i1p1 | dho | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| egv | !DevAM4.1 | historical-egv | historical with aerosol, volcano forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles ensemble 5 | r1i1p1 | dhp | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dly | !DevAM4.1 | historical-dly | historical with aerosol, volcano forcing and specified monthly winds between 15N and 15S, specified climatology winds from 15 to the poles ensemble 1 | r1i1p1 | dgi | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dlz | !DevAM4.1 | historical-dlz | historical with aerosol, volcano forcing and specified climatology  winds between 15N and 15S, specified monthly winds from 15 to the poles ensemble 1 | r1i1p1 | dgi | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| egr-009 | !DevAM4.1 | historical-egr | historical with aerosol, volcano forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r9i1p1 | | 2011:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| egs-009 | !DevAM4.1 | historical-egs | historical with aerosol, volcano forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r9i1p1 | | 2011:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| egt-009 | !DevAM4.1 | historical-egt | historical with aerosol, volcano forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r9i1p1 | | 2011:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| egu-009 | !DevAM4.1 | historical-egu | historical with aerosol, volcano forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r9i1p1 | | 2011:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| egv-009 | !DevAM4.1 | historical-egv | historical with aerosol, volcano forcing and specified monthly winds between 35N and 35S, specified climatology winds from 35 to the poles | r9i1p1 | | 2011:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dgj | !DevAM4.1 | historical-dgj | historical with aerosol forcing and volcanoes | r1i1p1 | cux | 4451:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dhi | !DevAM4.1 | historical-dhi | historical with aerosol forcing and volcanoes ensemble 2 | r1i1p1 | dgj | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dhj | !DevAM4.1 | historical-dhj | historical with aerosol forcing and volcanoes ensemble 3 | r1i1p1 | dgj | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dhk | !DevAM4.1 | historical-dhk | historical with aerosol forcing and volcanoes ensemble 4 | r1i1p1 | dgj | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dhl | !DevAM4.1 | historical-dhl | historical with aerosol forcing and volcanoes ensemble 5 | r1i1p1 | dgj | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| den | !DevAM4.1 | historical-den | historical with aerosol forcing | r1i1p1 | cux | 4451:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dex | !DevAM4.1 | historical-dex | historical with aerosol forcing ensemble 2 | r1i1p1 | den | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dey | !DevAM4.1 | historical-dey | historical with aerosol forcing ensemble 3 | r1i1p1 | den | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dez | !DevAM4.1 | historical-dez | historical with aerosol forcing ensemble 4 | r1i1p1 | den | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dgc | !DevAM4.1 | historical-dgc | historical with aerosol forcing ensemble 5 | r1i1p1 | den | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dem | !DevAM4.1 | historical-dem | historical with aerosol forcing and specified climatological winds | r1i1p1 | ddv | 4451:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| det | !DevAM4.1 | historical-det | historical with aerosol forcing and specified climatological winds ensemble 2 | r1i1p1 | dem | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| deu | !DevAM4.1 | historical-deu | historical with aerosol forcing and specified climatological winds ensemble 3 | r1i1p1 | dem | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dev | !DevAM4.1 | historical-dev | historical with aerosol forcing and specified climatological winds ensemble 4 | r1i1p1 | dem | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dew | !DevAM4.1 | historical-dew | historical with aerosol forcing and specified climatological winds ensemble 5 | r1i1p1 | dem | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dgi | !DevAM4.1 | historical-dgi | historical with aerosol forcing, volcanoes and specified climatological winds | r1i1p1 | ddv | 4451:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dhm | !DevAM4.1 | historical-dhm | historical with aerosol, volcano forcing and specified climatological winds ensemble 2 | r1i1p1 | dgi | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dhn | !DevAM4.1 | historical-dhn | historical with aerosol, volcano forcing and specified climatological winds ensemble 3 | r1i1p1 | dgi | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dho | !DevAM4.1 | historical-dho | historical with aerosol, volcano forcing and specified climatological winds ensemble 4 | r1i1p1 | dgi | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dhp | !DevAM4.1 | historical-dhp | historical with aerosol, volcano forcing and specified climatological winds ensemble 5 | r1i1p1 | dgi | 1949:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dgv | !DevAM4.1 | historical-dgv | historical with aerosol and volcano forcing and specified monthly winds. windspeed scaled by 0.50. ensemble 1 | r1i1p1 | dev | 1989:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| dgw | !DevAM4.1 | historical-dgw | historical with aerosol and volcano forcing and specified monthly winds. no iron limit in cmoc ensemble 1 | r1i1p1 | dev | 1979:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| ioo | !DevAM4.1 | amip-ioo | AMIP | r1i1p1 | n/a | n/a | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM4.1 dev 2013 | | |
+| enb | !DevAM4.1 | piControl-enb | ESM pre-industrial control | r1i1p1 | ebi | 6001:01:01:00 | N/A | !CanESM4.1 dev 2013 | | |
+
+%TWISTY{mode="div" showlink="Show a list of  valid Experiment IDs..." hidelink="Hide Valid Experiment IDs" remember="on"}%
+---+++ Valid Experiment IDs
+
+%TABLE{caption="Coupled Model Decadal Simulations" id="Ignore_3"}% 
+%EDITTABLE{}%
+| Experiment number | Short Experiment Name | Long Experiment Name | Experiment Description | Number of Years requested |
+| 1.1, 1.2, 1.5 | decadalXXXX | 10- or 30-year run initialized in year XXXX | decadal hindcasts/predictions, some extended to 30 years | 10-30 |
+| 1.3 | noVolcXXXX | volcano-free hindcasts | hindcasts but without volcanoes | 10-30 |
+| 1.4 | volcIn2010 | prediction with 2010 volcano | Pinatubo-like eruption imposed in year 2010 | 10-30 |
+| 1.6 | | chemistry-focused runs | near-term runs with enhanced chemistry/aerosol models | 10-30 |
+
+%TABLE{caption="Coupled Model Long-Term Simulations" id="Ignore_4"}% 
+%EDITTABLE{}%
+| Experiment number | Short Experiment Name | Long Experiment Name | Experiment Description | Number of Years Requested |
+| 3.1 | piControl | pre-industrial control | coupled atmosphere/ocean pre-industrial control run | 500 |
+| 3.2 | historical | historical | simulation of recent past (1850-2005) | 156 |
+| 3.4 | midHolocene | mid-Holocene | consistent with PMIP, impose Mid-Holocene conditions | 100 |
+| 3.5 | lgm | last glacial maximum | consistent with PMIP, impose last glacial maximum conditions | 100 |
+| 3.6 | past1000 | last millennium | consistent with PMIP, impose forcing for 850-1850 | 1000 |
+| 4.1 | rcp45 | RCP4.5 | future projection (2006-2300) forced by RCP4.5 | 95-295 |
+| 4.2 | rcp85 | RCP8.5 | future projection (2006-2300) forced by RCP8.5 | 95-295 |
+| 4.3 | rcp26 | RCP2.6 | future projection (2006-2300) forced by RCP2.6 | 95-295 |
+| 4.4 | rcp60 | RCP6 | future projection (2006-2100) forced by RCP6 | 95 |
+| 5.1 | esmControl | ESM pre-industrial control | as in experiment 3.1, but emissions-forced (with atmospheric CO2 determined by model) | 250 |
+| 5.2 | esmHistorical | ESM historical | as in experiment 3.2, but emissions-forced (with atmospheric CO2 determined by model) | 156 |
+| 5.3 | esmrcp85 | ESM RCP8.5 | as in experiment 4.2, but emissions-forced (with atmospheric CO2 determined by model) | 95 |
+| 5.4-1 | esmFixClim1 | ESM fixed climate 1 | radiation code "sees" control CO2, but carbon cycle sees 1%/yr rise | 140 |
+| 5.4-2 | esmFixClim2 | ESM fixed climate 2 | radiation code "sees" control CO2, but carbon cycle sees historical followed by RCP4.5 rise in CO2 | 251 |
+| 5.5-1 | esmFdbk1 | ESM feedback 1 | carbon cycle "sees" control CO2, but radiation sees 1%/yr rise | 140 |
+| 5.5-2 | esmFdbk2 | ESM feedback 2 | carbon cycle "sees" control CO2, but radiation sees historical followed by RCP4.5 rise in CO2 | 251 |
+| 6.1 | 1pctCO2 | 1 percent per year CO2 | imposed 1%/yr increase in CO2 to quadrupling | 140 |
+| 6.3 | abrupt4xCO2 | abrupt 4XCO2 | impose an instantaneous quadrupling of CO2, then hold fixed | 150 |
+| 7.1 | historicalNat | natural-only | historical simulation but with natural forcing only | 156 |
+| 7.2 | historicalGHG | GHG-only | historical simulation but with greenhouse gas forcing only | 156 |
+| 7.3 | historicalMisc | other historical forcing | historical simulation but with other individual forcing agents or combinations of forcings. | 156 |
+| 7.4 | historicalExt | historical extension | extension of the historical simulation (experiment 3.2) through year 2012. | 7 |
+
+The forcing in the historicalMisc runs will be specified in a global attribute in the file, relying in so far as possible on the controlled vocabulary abbreviations defined in Appendix 1.2. When more than one run of this type is done, the runs will be distinguishable by being assigned different \u201cperturbed physics\u201d numbers, (p in rip).
+
+%TABLE{caption="Atmosphere-Only Simulations" id="Ignore_5"}% 
+%EDITTABLE{}%
+| Experiment number | Short Experiment Name | Long Experiment Name | Experiment Description | Number of Years Requested |
+| 3.3 | amip | AMIP | AMIP (1979- at least 2008) | 30 |
+| 2.1 | sst2030 | 2030 time-slice | conditions for 2026-2035 imposed | 10 |
+| 6.2a | sstClim | control SST climatology | control run climatological SSTs & sea ice imposed | 30 |
+| 6.2b | sstClim4xCO2 | CO2 forcing | as in experiment 6.2a, but with 4XCO2 imposed | 30 |
+| 6.4a | sstClimAerosol | all aerosol forcing | as in experiment 6.2a, but with aerosols from year 2000 of experiment 3.2 | 30 |
+| 6.4b | sstClimSulfate | sulfate aerosol forcing | as in experiment 6.2a, but with sulfate aerosols from year 2000 of experiment 3.2 | 30 |
+| 6.5 | amip4xCO2 | 4xCO2 AMIP | AMIP (1979-2008) conditions (experiment 3.3) but with 4xCO2 | 30 |
+| 6.6 | amipFuture | AMIP plus patterned anomaly | consistent with CFMIP, patterned SST anomalies added to AMIP conditions (experiment 3.3) | 30 |
+| 6.7a | aquaControl | aqua planet control | consistent with CFMIP, zonally uniform SSTs for ocean-covered earth | 5 |
+| 6.7b | aqua4xCO2 | 4xCO2 aqua planet | as in experiment 6.7a, but with 4XCO2 | 5 |
+| 6.7c | aqua4K | aqua planet plus 4K anomaly | as in experiment 6.7a, but with a uniform 4K increase in SST | 5 |
+| 6.8 | amip4K | AMIP plus 4K anomaly | as in experiment 3.3, but with a uniform 4K increase in SST | 30 |
+%ENDTWISTY{}%
+
+%META:TOPICMOVED{by="YanjunJiao" date="1386108061" from="Main.ModelCycle41Experiments" to="Main.Dev4Dot1Experiments"}%

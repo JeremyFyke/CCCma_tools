@@ -1,0 +1,93 @@
+%META:TOPICINFO{author="DuoYang" date="1420503595" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="NEMODoc"}%
+----+ *Development Plan by John (05/JAN/2015)*
+
+   1 AGCM related work<br />
+   - output one set of sea-ice related quantities that serves both the
+     current sea ice scheme and the CICE scheme<br />
+   - run tests to output this data to a file to use in offline testing
+     of CICE<br />
+   - identify a stable version of !CanAM4.3 for coupling to NEMO
+   - finalize treatment and MPI communication of water/sea-ice tile
+     information and put sample data out to file for testing with the
+     new coupler<br />
+   - develop a deck to be run at initsp=on to create AGCM fractional
+     land mask from the binary mask used by ORCA/NEMO.<br />
+   1 CICE related work<br />
+   - use Hadley Centre formulation<br />
+   - remove Hadley Centre hooks that relate to MPI within ORCA<br />
+   - add MPI for new com world associated with new coupler<br />
+   - modify some of the physics to deal with fact that we will be
+     calling CICE over longer periods than each ORCA time step<br />
+   - modify some of the physics (eg related to freeze/melt potential)
+     to suit our needs and preferences<br />
+   - build a driver program to call CICE which will communicate with
+     the new coupler<br />
+   - perform offline tests with CICE in the new coupler but called
+     with AGCM/OGCM data previously output from the AGCM and ORCA<br />
+   - consider calling the existing bulk formulation within NEMO from
+     the coupler. This work must be done carefully with the
+     consideration that we will likely need to port new versions of the
+     bulk formulation in the future<br />
+   - test this new approach to including the bulk formulation against
+     standard ORCA runs using the existing bulk formulation
+     implementation.<br />
+   1 ORCA/NEMO modifications<br />
+   - output the set of CICE related quantities to a file to use in
+     offline testing of CICE<br />
+   - determine the best way to introduce MPI commands within ORCA to
+     allow communication with the new coupler<br />
+   - sort out appropriate gather/scatter for one-task communication with
+     the new coupler<br />
+   - perform stand-alone tests of NEMO driven by fluxes provided by the
+     new coupler and validate against standard flux-driven NEMO runs<br />
+   1 Coupler development<br />
+   - set up optional MPI communication with NEMO<br />
+   - set up MPI communication with CICE<br />
+   - set up infrastructure to execute CICE in stand-alone mode (ie
+     reading input from files that were created from stand-alone AGCM
+     and NEMO runs as described above.<br />
+   - test SCRIP interpolation of tiled output from AGCM<br />
+   - set up infrastructure to optionally read model driving data from a
+     file in place of any component (ie AGCM, OGCM, and CICE)<br />
+   - determine strategy for parallel execution of AGCM, OGCM, sea ice
+     including a serial option<br />
+   - test different parallel coupling options at different coupling
+     frequencies<br />
+   1 stand-alone NEMO scalability tests<br />
+The goal here is to estimate the footprint and speed we will be able to run NEMO with the new version of CMOC at 0.25 degree.<br />
+   - for various configurations ORCA1, ORCA.25, determine the optimal
+     configuration that uses the minimum wall clock time.  This will
+     provide Twc_ORCA1 and Twc_ORCA.25 and the footprint size N_ORCA1
+     and N_ORCA.25 (in terms of numbers of QCMs)<br />
+   - develop ability to add an arbitrary number of tracers to ORCA<br />
+   - determine the overhead associated with introduction of the number
+     of tracers that will be required by the new version of CMOC by
+     redoing the wall-clock configuration tests with passive tracers in
+     ORCA1 and ORCA.25.  This will provide slow-down factors:<br />
+          X1_cmoc_trac and X.25_cmoc_trac for ORCA1 and ORCA.25
+     and footprint factors:<br />
+          F1_cmoc_trac and F.25_cmoc_trac for ORCA1 and ORCA.25
+     associated with just introducing the tracers.  The following
+     ratios:<br />
+          X.25_cmoc_trac/X1_cmoc_trac<br />
+     and<br />
+          F.25_cmoc_trac/F1_cmoc_trac<br />
+     will provide some indication as to whether these factors are
+     resolution dependent.<br />
+   - the development version of the old and new CMOC versions in ORCA1
+     should be tested with newly optimal ORCA1 configuration determined
+     from the work above.  From these new runs we can determine the
+     equivalent factors:<br />
+               X1_cmoc_total and  F1_cmoc_total.    <br />
+     This will allow the following estimate of the the wall-clock time
+     required by an optimal 0.25 degree operational run including CMOC:<br />
+         X1_cmoc_total * (X.25_cmoc_trac/X1_cmoc_trac) * Twc_ORCA.25<br />
+     with the footprint size F.25_cmoc_trac * N_ORCA.25<br />
+From the above we should be able to estimate the fastest wall-clock turnaround time we can expect for the new earth system model when run at 0.25 degrees while still allowing that development effort to go on in parallel.  If the estimate is no where near the canonical 4 years/day wall clock required for CMIP, or it uses an very large number of QCMs to do so, we will have an very good indication of how we should proceed. Also, having performed these tests, all the job files will be set up and available in Neil's new version control methodology to re-run when the new super computer comes in next fall so we can see if any of these estimates are affected by the new platform.<br />
+
+
+
+
+
+-- Main.DuoYang - 2015-01-05

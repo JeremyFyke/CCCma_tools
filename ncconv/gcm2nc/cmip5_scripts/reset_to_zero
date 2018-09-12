@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+# For some fields they should be positive definite but may be negative
+# due to numerical issues.  This script just sets points less than
+# zero to zero.
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+pfx=$1
+inp=$2
+out=$3
+
+access inp ${pfx}_${inp}
+
+echo "C* FMSKPLT        -1 NEXT   GT        0.    1        0.    1" | ccc fmskplt inp ${pfx}_${out}
+
+release inp .ccc_cards
+

@@ -1,0 +1,73 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1338850891" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="AM4ADiag"}%
+---+++ Summary of Changes
+
+*Bug fixes*
+
+Various improvements to radiation were added, in addition to bug fixes and improvements for diagnosed fluxes as described in this <a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMPhysicsMeetings/AGCM_MEETING_8_APRIL_2011.pdf">summary of radiation changes</a> by Jason Cole. See experiment <a href="http://wiki.cccma.ec.gc.ca/pubplots/mbl13_t63/PDF">mbl13</a> (control: <a href="http://wiki.cccma.ec.gc.ca/pubplots/mbl03_t63/PDF">mbl03</a>). {FSR,FSRC,OLR,OLRC} are now saved directly instead of {FSA,FLA,CST,CLT}. The latter fields are now obtained diagnostically in an associated revised diagnostic deck "gsstats3.dk".
+
+Also, there is a correction to the calculation of the way we determine the all-sky and clear-sky planetary albedoes. The proper way is to use the actual solar input in the model, rather than (FSO-FSLO). That is because one needs to be consistent with the true cosine of zenith angle used in the rest of the solar radiative fields: RMUG which includes the sphericity factor. So, a new solar field, FSINPAK is calculated and saved in the model, and this is used in the diagnostic deck for solar all-sky and clear-sky planetary albedoes, instead of FSO.
+
+Finally, it should be noted that calculating the OLR and OLRC directly in the model results in a higher value of both, by about 0.8 W/m2 (and thus a lower BALT by 0.8 W/m2). That is because the existing diagnotic calculation uses FSLO as input. This is valid for the GH=.FALSE. bands but the minor GH-.TRUE. bands use C2 instead of C1 in the radiation driver as input, with (C2-C1) representing attenuation of the solar beam in the overlap AS WELL AS some assumption about the profiles in the moon layer which result in a net increase in C2 compared to C1 (ie greenhouse effect). That is:
+
+C2 (minor) + C1 (major) ~ C1 (minor) + C1 (major) + 0.8
+
+integrated over the full l/w spectrum. Put another way, there is a flux divergence of about 0.8 W/m2 in the moon layer for the l/w that we have not historically included in the vertically-integrated l/w heating rates, ie in the calculation of FLA (unlike what we already do for the solar with FSAMOON); this would have made FLA more negative, thus BALT=FSAG+FLAG more negative.
+
+*Non-LTE*
+
+Code from CMAM was merged with the existing radiation code for radiative transfer calculations in the middle and upper atmosphere, in collaboration with Victor Formichev. This is in preparation for the development of a model version for the middle atmosphere.
+
+*Solar continuum*
+
+Water vapor has its continuum for absorption of both longwave and shortwave radiation. Previously, on the continuum for longwave was considered, but the solar part was missing. The EAR solar continuum was used to develop a parameterization for the model.
+
+*LW radiative transfer*
+
+Assumption of isothermal temperature structure from TG(1)=THROW(2) and accounting for downwelling LW radiation, which was previously omitted in the moon layer.
+
+*Aerosol radiative effects*
+
+Cutoff for relative humidity lowered from 0.98 to 0.95, tuning of size distribution (i.e. coarse vs. fine mode) for sea salt. Bugfixes.
+
+---+++ Summary of Results
+
+*Bug fixes*
+
+Changes to clear-sky albedo (improvements) near terminator at high latitudes and changes to net energy budgets.
+
+*Non-LTE*
+
+Basic results from CMAM were reproduced for radiative heating rates. However, these modifications produce energy imbalances which result from incomplete consideration of the effects of the heating rates on radiative fluxes (flagged for future improvements).
+
+*Solar continuum*
+
+Budgets are about 0.4 W/m2 less negative (good) and atmosphere is slightly warmer and moister (as expected due increased solar
+absorption). This leads to slight improvements in many of the radiation fields (LPA, OLR, BALT) but only slight and local in nature - nothing dramatic. 
+
+*LW radiative transfer*
+
+The main effect is a small reduction in BALT of less than 0.1 W/m2.
+
+*Aerosol radiative effects*
+
+The main noticeable change is a reduction of about 0.5 W/m2 in budgets (less positive). OLR seems a bit better in both JJA and DJF, with perhaps slightly less LPA over the oceans, especially in JJA over the NH oceans. There is lower clear-sky LPA at the NP in JJA (also good) but there is also a worrisome increase in the Bay of Bengal just south of India in JJA which appears to be worse. The sfc temps over land in NH JJA are a bit cooler, which is good.
+
+---+++ Selected Results
+
+*Bug fixes*
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *Experiment* | *Control* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/mbl13_t63/urml_pa_mbl13_2003_2008_jja-obs_anomaly142011089175141_10919.ncgm_2012Jun041548_16375/11.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/mbl03_t63/urml_pa_mbl03_2003_2008_jja-obs_anomaly142011017012852_14486.ncgm_2012Jun041546_15880/11.gif" alt="none" width='500' /> |
+
+*Solar continuum*
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *Experiment* | *Control* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/mbl24_t63/urml_pa_mbl24_2003_2008_jja-obs_anomaly142011112133116_17596.ncgm_2012Jun041313_7921/11.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/mbl22_t63/urml_da_mbl22_2003_jja-obs_anomaly142011100154240_18544.ncgm_2012Jun041318_8932/11.gif" alt="none" width='500' /> |
+
+*Aerosol radiative effects*
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *Experiment* | *Control* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/mbl29_t63/urml_pa_mbl29_2003_2008_jja-obs_anomaly142011196140210_4238.ncgm_2012Jun041316_8428/11.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/mbl01_t63/urml_pa_mbl01_2003_2008_jja-obs_anomaly142010348042657_2200.ncgm_2012Jun041001_4892/11.gif" alt="none" width='500' /> |
+
+-- Main.KnutVonSalzen - 2012-06-04

@@ -1,0 +1,233 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1486157997" format="1.1" reprev="1.13" version="1.13"}%
+---+ CMIP6 Forcings 
+
+---++ What CanESM4.x uses?
+
+   * Land cover - historical and future
+   * Concentrations of GHGs (CO2, CH4, N2O, ozone, CFC11 and CFC12, and CFC11_effective)
+   * Emissions of GHGs (CO2)
+   * Emissions of aerosols 
+   * Solar 
+   * Explosive volcanoes
+
+
+%EDITTABLE{editbutton="Edit this forcing table", buttonrow="top",  header="|*#*|*Forcing name*|*Needed for what time period*|*Who's currently responsible* | *CMIP6 has provided this for the following time period* | *Comments* | " format="| row, -1 | text, 30, Forcing name | checkbox, 1, <br>Pre-industrial, <br>Historical (1850-2014), <br>Future (2015-2100), <br>Future (2101-2300) |  text, 20, Who's responsible |   checkbox, 1, <br>Pre-industrial, <br>Historical (1850-2014), <br>Future (2015-2100), <br>Future (2101-2300) |  textarea, 5,   |   " changerows="on" }%
+| *#* | *Forcing name* | *Needed for what time period* | *Who's currently responsible* | *CMIP6 has provided this for the following time period* | *Comments* |
+| 1 | Land cover | <br>Pre-industrial , <br>Historical (1850-2014) , <br>Future (2015-2100) , <br>Future (2101-2300) | Vivek | <br>Pre-industrial , <br>Historical (1850-2014) | Updated land cover data provided by LUH group in Oct 2016. Vivek still needs to process this. |
+| 2 | CO2 concentration | <br>Pre-industrial , <br>Historical (1850-2014) , <br>Future (2015-2100) , <br>Future (2101-2300) | Vivek | <br>Pre-industrial , <br>Historical (1850-2014) | Vivek has downloaded 0001-2014 CO2.It's monthly with 12 zonal values for 15 deg latitudinal bands. <br /> <br />Vivek has processed 1850-2014 values into annual and monthly global means into netcdf files. |
+| 3 | CH4 concentration | <br>Pre-industrial , <br>Historical (1850-2014) , <br>Future (2015-2100) , <br>Future (2101-2300) | Vivek | <br>Pre-industrial , <br>Historical (1850-2014) | Vivek has downloaded 0001-2014 CH4.It's monthly with 12 zonal values for 15 deg latitudinal bands. <br /> <br />Vivek has processed 1850-2014 values into annual and monthly global means into netcdf files. |
+| 4 | N2O concentration | <br>Pre-industrial , <br>Historical (1850-2014) , <br>Future (2015-2100) , <br>Future (2101-2300) | Vivek | | |
+| 5 | CFC11 and CFC12 concentrations | <br>Pre-industrial , <br>Historical (1850-2014) , <br>Future (2015-2100) , <br>Future (2101-2300) | Vivek | | |
+| 6 | Effective CFC11 concentration | <br>Pre-industrial , <br>Historical (1850-2014) , <br>Future (2015-2100) , <br>Future (2101-2300) | Jason, John Scinocca | | What does effective CFC11 requires other than CFC11? <br /> <br />Use approach from CMIP5 and check RFMIP approach. |
+| 7 | Emissions of CO2 | <br>Pre-industrial , <br>Historical (1850-2014) , <br>Future (2015-2100) , <br>Future (2101-2300) | Vivek | | |
+| 8 | SLCF Emissions | <br>Pre-industrial , <br>Historical (1850-2014) , <br>Future (2015-2100) , <br>Future (2101-2300) | Knut | <br>Pre-industrial, <br>Historical (1750-2014)  | Knut has downloaded the gridded monthly data sets for sulphur, BC, and OC. Start of conversion and data analysis. |
+| 9 | Solar | <br>Pre-industrial , <br>Historical (1850-2014) , <br>Future (2015-2100) , <br>Future (2101-2300) | Jiangnan, Jason, Slava | | |
+| 10 | Explosive volcanoes | <br>Pre-industrial , <br>Historical (1850-2014) | Jason | <br>Pre-industrial , <br>Historical (1850-2014) | What to do for the future?  Have optical properties, need to process. |
+<br>
+
+---++ Technical information about dataset conversion
+
+Described here are information about how forcing datasets are converted from its initial format to the format and values injected by the CCCma models.
+
+The hope is that all of the codes, scripts and information will be captured using the version control system called "git".  To facilitate our distributed work on these codes we can use a remote git repository maintained by SSC with the gitlab website (https://gitlab.science.gc.ca/users/sign_in).  While git is useful it is mainly an aid to help our workflow.  In this regard, I suggest we should use an approach similar to that used proposed by Neil for the NEMO [[NemoVersionControl][development]].  Our requirements are a bit different, people are working on different codes rather than a single code like NEMO, so things are a bit more independent.  For those not familar with git, it can be a bit overwhelming.  To help with this a summary of basic steps one should need to do to interact with git and gitlab for this project is given [[ForcingVersionControl][here]] as are information about how to handle input files.
+
+Ideally one would want to be able to easily recreate the forcings at some point in the future.  To help with this it would be very useful to include with the code some way to produce a particular forcig dataset with minimal effort.  To make this possible everyone should provide scripts, or makefile, or at least detailed instructions about how to ue their conversion program.  This includes compiling any codes, accessing input files, etc..
+
+---+ CMIP/DECK FORCING
+---++ Anthropogenic Emissions
+%TWISTY{
+mode="div"
+showlink="Show details"
+hidelink="Hide details"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%%ENDTWISTY%
+---++ Open Biomass Burning Emissions
+%TWISTY{
+mode="div"
+showlink="Show details"
+hidelink="Hide details"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%%ENDTWISTY%
+---++ Land use
+%TWISTY{
+mode="div"
+showlink="Show details"
+hidelink="Hide details"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%%ENDTWISTY%
+---++ GHG Historical Conentrations
+%TWISTY{
+mode="div"
+showlink="Show details"
+hidelink="Hide details"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%%ENDTWISTY%
+---++ SLCF and GHG Historical Emissions
+%TWISTY{
+mode="div"
+showlink="Show details"
+hidelink="Hide details"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+---+++ Point of Contact
+Knut von Salzen
+---+++ Source of data
+BC-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18_gr_175001-179912.nc<br>
+BC-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18_gr_180001-184912.nc<br>
+BC-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18_gr_185001-185012.nc<br>
+BC-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26_gr_185101-189912.nc<br>
+BC-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26_gr_190001-194912.nc<br>
+BC-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26_gr_195001-199912.nc<br>
+BC-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26_gr_200001-201412.nc<br>
+BC-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2_gr_175001-179912.nc<br>
+BC-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2_gr_180001-184912.nc<br>
+BC-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2_gr_185001-185012.nc<br>
+BC-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim_gr_185101-189912.nc<br>
+BC-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim_gr_190001-194912.nc<br>
+BC-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim_gr_195001-199912.nc<br>
+BC-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim_gr_200001-201412.nc<br>
+BC-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-184912.nc<br>
+BC-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_185001-201512.nc<br>
+BC-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2-supplemental-data_gr_175001-179912.nc<br>
+BC-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2-supplemental-data_gr_180001-184912.nc<br>
+BC-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2-supplemental-data_gr_185001-185012.nc<br>
+BC-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim-supplemental-data_gr_185101-189912.nc<br>
+BC-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim-supplemental-data_gr_190001-194912.nc<br>
+BC-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim-supplemental-data_gr_195001-199912.nc<br>
+BC-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim-supplemental-data_gr_200001-201412.nc<br>
+BC-percentageAGRI-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+BC-percentageBORF-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+BC-percentageDEFO-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+BC-percentagePEAT-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+BC-percentageSAVA-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+BC-percentageTEMF-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+OC-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18_gr_175001-179912.nc<br>
+OC-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18_gr_180001-184912.nc<br>
+OC-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18_gr_185001-185012.nc<br>
+OC-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26_gr_185101-189912.nc<br>
+OC-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26_gr_190001-194912.nc<br>
+OC-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26_gr_195001-199912.nc<br>
+OC-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26_gr_200001-201412.nc<br>
+OC-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2_gr_175001-179912.nc<br>
+OC-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2_gr_180001-184912.nc<br>
+OC-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2_gr_185001-185012.nc<br>
+OC-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim_gr_185101-189912.nc<br>
+OC-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim_gr_190001-194912.nc<br>
+OC-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim_gr_195001-199912.nc<br>
+OC-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim_gr_200001-201412.nc<br>
+OC-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-184912.nc<br>
+OC-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_185001-201512.nc<br>
+OC-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2-supplemental-data_gr_175001-179912.nc<br>
+OC-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2-supplemental-data_gr_180001-184912.nc<br>
+OC-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2-supplemental-data_gr_185001-185012.nc<br>
+OC-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim-supplemental-data_gr_185101-189912.nc<br>
+OC-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim-supplemental-data_gr_190001-194912.nc<br>
+OC-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim-supplemental-data_gr_195001-199912.nc<br>
+OC-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim-supplemental-data_gr_200001-201412.nc<br>
+OC-percentageAGRI-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+OC-percentageBORF-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+OC-percentageDEFO-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+OC-percentagePEAT-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+OC-percentageSAVA-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+OC-percentageTEMF-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+SO2-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18_gr_175001-179912.nc<br>
+SO2-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18_gr_180001-184912.nc<br>
+SO2-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18_gr_185001-185012.nc<br>
+SO2-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26_gr_185101-189912.nc<br>
+SO2-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26_gr_190001-194912.nc<br>
+SO2-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26_gr_195001-199912.nc<br>
+SO2-em-AIR-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26_gr_200001-201412.nc<br>
+SO2-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2_gr_175001-179912.nc<br>
+SO2-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2_gr_180001-184912.nc<br>
+SO2-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2_gr_185001-185012.nc<br>
+SO2-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim_gr_185101-189912.nc<br>
+SO2-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim_gr_190001-194912.nc<br>
+SO2-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim_gr_195001-199912.nc<br>
+SO2-em-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim_gr_200001-201412.nc<br>
+SO2-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-184912.nc<br>
+SO2-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_185001-201512.nc<br>
+SO2-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2-supplemental-data_gr_175001-179912.nc<br>
+SO2-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2-supplemental-data_gr_180001-184912.nc<br>
+SO2-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-06-18-sectorDimV2-supplemental-data_gr_185001-185012.nc<br>
+SO2-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim-supplemental-data_gr_185101-189912.nc<br>
+SO2-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim-supplemental-data_gr_190001-194912.nc<br>
+SO2-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim-supplemental-data_gr_195001-199912.nc<br>
+SO2-em-SOLID-BIOFUEL-anthro_input4MIPs_emissions_CMIP_CEDS-v2016-07-26-sectorDim-supplemental-data_gr_200001-201412.nc<br>
+SO2-percentageAGRI-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+SO2-percentageBORF-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+SO2-percentageDEFO-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+SO2-percentagePEAT-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+SO2-percentageSAVA-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+SO2-percentageTEMF-em-biomassburning_input4MIPs_emissions_CMIP_VUA-CMIP-BB4CMIP6-1-2_gn_175001-201512.nc<br>
+---+++ Information about conversion
+---+++ Additional comments, information, plots, etc..
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/CMIP6Forcings/emissions.pdf">Plots</a>
+
+%ENDTWISTY%
+---++ Stratospheric Aerosols
+%TWISTY{
+mode="div"
+showlink="Show details"
+hidelink="Hide details"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+---+++ Point of Contact
+Jason Cole
+---+++ Source of data
+http://iacftp.ethz.ch/pub_read/luo/CMIP6/CCCma
+---+++ Information about conversion
+---+++ Additional comments, information, plots, etc..
+%ENDTWISTY%
+---++ Ozone
+%TWISTY{
+mode="div"
+showlink="Show details"
+hidelink="Hide details"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%%ENDTWISTY%
+---++ Nitrogen Deposition
+%TWISTY{
+mode="div"
+showlink="Show details"
+hidelink="Hide details"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%%ENDTWISTY%
+---++ Solar
+%TWISTY{
+mode="div"
+showlink="Show details"
+hidelink="Hide details"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%%ENDTWISTY%
+---++ Aerosol Optical Properties and Relative Changes in Cloud Droplet Number Concentration
+%TWISTY{
+mode="div"
+showlink="Show details"
+hidelink="Hide details"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%%ENDTWISTY%
+---++ AMIP Boundary Conditions
+%TWISTY{
+mode="div"
+showlink="Show details"
+hidelink="Hide details"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%%ENDTWISTY%
+
+
+
+
+
+%META:FILEATTACHMENT{name="Matthes_etal_GMDD_Fig1.png" attachment="Matthes_etal_GMDD_Fig1.png" attr="" comment="CMIP6 proposed TSI" date="1477506450" path="Matthes_etal_GMDD_Fig1.png" size="102651" user="DavidPlummer" version="1"}%
+%META:FILEATTACHMENT{name="emissions.pdf" attachment="emissions.pdf" attr="" comment="SLCP emissions" date="1486155919" path="emissions.pdf" size="3312428" user="KnutVonSalzen" version="1"}%

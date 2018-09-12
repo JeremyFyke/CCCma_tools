@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+# approximate conversion from SWS to total sale (assume constant offset of 0.01)
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+out=$3
+
+release inp
+access  inp ${pfx}_${inp}
+
+echo "                  1.      0.01" | ccc xlin inp ${pfx}_${out}
+
+release inp

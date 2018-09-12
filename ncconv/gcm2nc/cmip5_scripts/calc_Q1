@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+# Compute Q1 as requested by MJO hindcast model intercomparison
+
+if [ $# -ne 6 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp1=$2
+inp2=$3
+inp3=$4
+inp4=$5
+out=$6
+
+
+release ttpm ttpc ttps ttpl
+access  ttpm ${pfx}_${inp1}
+access  ttpc ${pfx}_${inp2}
+access  ttps ${pfx}_${inp3}
+access  ttpl ${pfx}_${inp4}
+
+add ttpm ttpc term1
+add ttps ttpl term2
+sub term1 term2 ${pfx}_${out}
+
+
+release ttpm ttpc ttps ttpl term1 term2
+

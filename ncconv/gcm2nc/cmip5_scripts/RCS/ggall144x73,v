@@ -1,0 +1,102 @@
+head	1.5;
+access;
+symbols;
+locks; strict;
+comment	@# @;
+
+
+1.5
+date	2012.06.25.21.28.23;	author acrnesm;	state Exp;
+branches;
+next	1.4;
+
+1.4
+date	2012.06.22.01.27.09;	author acrnesm;	state Exp;
+branches;
+next	1.3;
+
+1.3
+date	2012.06.22.01.24.51;	author acrnesm;	state Exp;
+branches;
+next	1.2;
+
+1.2
+date	2012.06.21.21.55.30;	author acrnesm;	state Exp;
+branches;
+next	1.1;
+
+1.1
+date	2012.06.21.21.55.06;	author acrnesm;	state Exp;
+branches;
+next	;
+
+
+desc
+@@
+
+
+1.5
+log
+@strip off cyclic meridian
+@
+text
+@#!/bin/sh
+set -e
+# interpolate from a global Gaussian grid to uniform unshifted lat/lon grid 144x73 (2.5x2.5 degree)
+
+inp=$1
+out=$2
+
+# interpolate
+echo "C* GGALL    144   73    5" | ccc /home/rsk/bin_linux/ggall $inp ${inp}_145x73
+
+# strip off cyclic meridian
+echo "C*WINDOW      1  144    1   73" | ccc window ${inp}_145x73 $out
+
+release .ccc_cards ${inp}_145x73
+@
+
+
+1.4
+log
+@*** empty log message ***
+@
+text
+@d8 2
+a9 1
+echo "C* GGALL    144   73    5" | ccc /home/rsk/bin_linux/ggall $inp $out
+d11 4
+a14 1
+release .ccc_cards
+@
+
+
+1.3
+log
+@*** empty log message ***
+@
+text
+@d9 2
+@
+
+
+1.2
+log
+@*** empty log message ***
+@
+text
+@d2 1
+@
+
+
+1.1
+log
+@Initial revision
+@
+text
+@d4 4
+a7 3
+ifile=$1
+ofile=$2
+echo "C* GGALL    144   73    5" | ccc /home/rsk/bin_linux/ggall $ifile $ofile
+@

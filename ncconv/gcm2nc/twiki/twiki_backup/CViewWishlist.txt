@@ -1,0 +1,182 @@
+%META:TOPICINFO{author="SlavaKharin" date="1460579499" format="1.1" reprev="1.32" version="1.32"}%
+%INCLUDE{ "MainWindow" section="floating-menu" }%
+
+---+ CView: Wishlist
+ <table width="70%" cellspacing="2" cellpadding="5" border="0"> <tbody><tr><td> If you find there is a feature that is lacking in CView, and you would like to see it added, please describe the feature below. PLEASE also put your name beside your wish so that you can be contacted if needed.
+
+<!---
+   * Wind vectors (Nadja Steiner)
+
+   * Rotated lat-long projection (Slava Kharin)
+
+   * Ability to close all open windows with a single click (Vivek Arora)
+
+   * In .pidvplot files there is a variable called var_index, that points to some variable that is being plotted. The value of var_index can differ for the same variable that is in two different files. I would like a function that can get var_index value for a particular variable in a particular file. The idea would be then use sed to place the var_index value into the pidvplot file, so that many plots for the same variable, from different files , could share the same .pidvplot session file. (Aaron Webster)
+
+   * A bigger font size for field statistics or the ability to change font size of field statistics will be helpful for animations. (Vivek Arora)
+
+   * When a file is closed, it is erased from the pipeline memory (Charles Curry).
+
+   * Ability to overlay two (or more) fields, e.g. to demarcate significance regions. (Charles Curry)
+
+   * Ability to plot line contours (this was present in an older version) (Charles Curry).
+
+   * When a window is closed it should go away from pipeline memory (Vivek Arora).
+
+   * Ability to install and run CView independently on laptops without being connected to the office network (Charles Curry).
+-->
+
+   * Better error reporting / more robustness. Often I get a 'Memory error' reported in the terminal window when I try to open several datasets at once, and CView won't plot what I'm requesting. I don't know if it's because I've done something wrong, or just a crash (Nathan Gillett).
+
+   * Ability to read unpacked CCRN fields. Right now, cview does not open any unpacked fields (Knut von Salzen).
+
+   * Option to use empty title and axis labels (Knut von Salzen).
+
+   * The masking-out of regions such as land/ocean etc. does not work well when there are also missing values in the fields. Both types of grid points need to be distinguishable somehow if cview is used for plotting of observational results, for example (Knut von Salzen). 
+
+   * For plots of zonal mean results, it would be good if the labels and ticks for the latitude axis can be modified. Right now, latitudes at -50, 0 and 50 are marked (Knut von Salzen).
+
+---+++ SK's wish list
+
+   * Remember the last directory location in all file dialogs. Currently, it always points to the current directory. I tend to save all configuration/template files in one location ($HOME/.cview). It would be great if it this location appears in file dialogs.
+
+   * Customizable titles. For example, I want to use the raw variable name IBUF(3), level value, and time step shown in the title.
+
+   * Ability to plot time series for a selected grid point. It is possible to do now but I would like simply to click on the plot, and time series magically appearing in a separate frame (idpro behavior)
+
+   * Ability to type coordinates directly (instead of using slide bars to find the right value)
+
+   * filter for converting model time steps into dates (based on year_offset, and model timestep). Useful for time series plots.
+
+   * Warn me before I check the time box.
+
+   * Move "X/Y Axis ..." from general to 1d, 2d and 3d plot sections. I want to customize these settings separately for 1d and 2d plots. For example, I want to have axis plotted on time series (1d plots) but not on 2d plots.
+
+   * Improve contour interval and color map handling for 2d plots. Currently it is very cumbersome to construct own color map with the corresponding contour levels. It should be very easy to save and load private color maps. Currently I need to go to "Edit colors", the "import", and only after that the color map appears in the menu. This is way too many mouse clicks. All private color maps should appear right away in the color map menu. In fact I should be able to edit this menu at will (for example, to remove all color maps I don't want to see there).
+
+   * Resolve the super-label handling. My suggestion would be to treat records with the same variable name (IBUF(3)) but following different superlabels as different variables. Ideally I would like to see this in the variable selection menu for a file that contains superlabels: <verbatim>
+   SUPERLABEL1 (non selectable, perhaps greyed out)
+     VAR1
+     VAR2
+     ....
+     VARN
+   SUPERLABEL2 (non selectable, perhaps greyed out)
+     VAR1
+     VAR2
+     ....
+     VAR3
+   </verbatim> The variables under different superlabels could be the same or different. The important thing is the they should be treated as different variables in the case when the names are the same. This means, time steps for the variables with the same name should not be merged together if they appear under different superlabels.
+
+   * Ability to show the original order of the variables as they appear in the file. Currently they are order alphabetically. it would be nice if the order could be changed by a simple click, as in tables on twiki pages.
+
+   * I am not sure I like that the time steps are automatically reordered in the increasing order. I would prefer that the order in the "Time" slide bar follows the original order of records in the file. Or make it an option. For example, if I have a variable with two time steps, the first 1, and the second 0, I would prefer that the time slider shows first the record with time 1, and then 0. The time value is shown anyways.
+
+   * The same goes for levels. I would prefer the original order of levels as the appear in the file, as opposite to reordering the levels from min to max. An option would be nice.
+
+   * Ability to "duplicate frame" (as in idpro "duplicate overlay"). For example, I want to compare several frames for a variable. I should be able to click on a button, and a copy of the current figure should be duplicated in a separate frame.
+
+   * Ability to set point markers (as in idpro).
+
+   * Can the zoom window be kept the same when going from one time step to another? (idt behavior). Currently it switches back to the full window when changing time steps.
+
+   * Ability to specify mask from another file (given the filename and the variable name)
+
+   * Ability to restrict plots to some regions. For example, if I want to show upper ocean part in a ocean zonal plot, I should be able to specify maximum depth displayed on the plot, say, 500m.
+
+   * logarithmic y-axis scale does not seem to work if there are negative values in cccma notation
+
+   * use the first/last color value if grid values are outside the specified range. Currently, they are colored in white. (this would marry up with the wish for pointy triangles in color bar, Vivek's list, point 13)
+
+   * don't crash on 1-D grids : for example, 1x180
+
+   * negative levels are not sorted correctly.
+
+   * Support for RCM netcdf files on the rotated pole grid:
+      * CLON = rotated_pole:grid_north_pole_longitude - 180
+      * CLAT = 90 - rotated_pole:grid_north_pole_latitude
+      * GRDX = rlat[2] - rlat[1]
+      * GRDY = rlon[2] - rlon[1]
+      * XREF = -rlon[1] / GRDX + 1
+      * YREF = -rlat[1] / GRDY + 1
+
+   * (NEW): support rotation along the 3rd axis to plot YIN-YAN grids. Currently, roation is support only for 2 axis, along the meridian and along the latidute)
+
+   * (NEW) Crashes on records "MASK"
+
+   * Can I specify colour for missing values?
+
+*Vivek's wish and bug list*
+
+1. Ability to see settings options all the time so that a user accidentally doesn't use a template (when he/she didn't wanted to) and then wonder what the heck happened.
+
+2. Putting spaces in plot title box should make the default plot title do away.
+
+3. In Preferences, under the Projections tab, the 'Center Plot' check box can override the 'Central Longitude' option. Move 'Centre Plot' check box next to 'Central Longitude' box and make this explicitly clear. This will prevent a user from wondering why changing the 'Central Longitude' didn't move his/her plot.
+
+4. The lat long numbers in plots have two significant digits after the decimal i.e. 120.00 W. We may need this for some case. But a Robinson or a Mollweide projections will look much cleaner with 120 W.
+
+5. The option of choosing a user-defined color for undefined values under '2D Plots' tab of 'Preferences' doesn't work.
+
+6. The latitude labels should be changable from [50S 0 50N] to user-defined values.
+
+7. Two-levels of plot dependencies, it seems cannot be handled. If x+y+z = A, and c+d+e = B, then B-A plot doesn't get plotted properly unless the A=x+y+z plot window is refreshed. See /home/rva/2010/material_for Gregs_paper/landc_diff*.pidvplot file. Although, of course, I went around this problem by plotting (c+d+e)-(x+y+z) directly.
+
+8. Cyclic-shift feature of pipe line doesn't seem to work with netcdf files.
+
+9. Would be nice to have boundaries of US states and Canadian provinces since we now do regional climate modelling.
+
+10. It seems when we read in ASCII data it is not possible to specify lats and lons using "Set Latitudes" and "Set Longitudes" filters of the pipeline.
+
+11. The  Longitude label gets corrupted to Latitude when "Specify Longitudes" filter from Pipeline is used. See Vivek's BC_2D_pretty_template example.
+
+12.  Right now cview can plot 2D data associated with a vector of lats and lons but when the data is projected it comes with a 2D array of lats and lons. cview can't handle this. It would be really useful to have this capability - this will virtually eliminate the need for handling special projections, since the projection info is included in the 2D lats and lon arrays. (same as point 1 in Nadja's list)
+
+13.  Can our color bar can have pointy triangles on each end like the followinf figure <br> https://www-pls.llnl.gov/data/assets/images/science_and_technology/earth/climate_modeling/govindasamy2.jpg 
+
+14. Masking doesn't work when one file is CCCma format (the mask) and the other is netcdf
+
+15. Slicer's effect is not seen when applied in Time, but only to be trusted.
+
+16. Does the print option really saves the file in .EMF format. It seems to do something but then it's essentially a 
+     bit map since the image cannot be ungrouped in powerpoint.
+
+17. Can we have superscripts and subscripts in a plot title?
+
+---+++ Nadja's list
+
+1. Ability to read non-regular grids, specifically the tripolar NEMO grid for different resolutions. ( As for CCCma grid various projections, e.g. polar stereographic)
+
+2. Revisit vector plots (wind and ocean currents), they still don't seem to work properly - Would like vector plots were unit vector can be adjusted.
+
+3. Ability to cut out sectors within a stereographic projections. It cuts them out at the moment, but still shows the whole area centered at the North Pole and just "whites out" the unwanted areas.
+
+4. Ability to plot transects following cruise tracks. ( e.g. by defining start, mid, end locations) - this might be too much to ask, but I'll put it there anyway.
+
+---+++ Jason's list
+
+1. It might be possible aready but it would be nice if I could easily take timeries from multiple files and overlay them.
+
+2. There seems to be some problems plotting files containing missing data.  Instead of field being masked out the value is plotted and I have to go into pipeline and mask the missing data.  
+
+3. Same for the pipelines.  I have to first mask the data before performing any data manipulations.  Not a huge problem but a bit of a pain if your doing many times.
+
+4. Probably specific to me but cview will not open ISCCP cloud top pressure/cloud optical thickness histograms submitted to CMIP5 (5-D variable), i.e., clisccp_cfMon_CanAM4_amip_r1i1p1_195001-200912.nc.
+
+</td></tr></tbody></table>
+
+---+++ Warren's list
+
+1) Latitude and longitude locations for GZ file data needs to be coordinated with records in the GZ file: </br></br>
+
+[LONH,LATH]  is used for  U, V</br>
+[LONH,LAT]    is used for UISO</br>
+[LON,LATH]    is used for VISO</br>
+[LON,LAT]      is used for PSIB,TEMP,SALT,OTOP,BASN,ZBOT and can be assumed to be the default for other 2D/3D records</br></br>
+
+2)  It would be good if we could see the actual value for repeat longitudes. For example, if I look at an OGCM record that is 257x192, I would
+like to be able to see the value for 257th longitude and the 1st longitude to sometime be able to quickly see that they are the same value.</br></br>
+
+3) For some reason, zooming into the corners is not permitted. For now, I can examine some edges with zooming in, but you can't seem to be able to do that into a corner. (eg. I cannot zoom in to look at point (1,1).</br></br>
+
+4) If new data appears in the directory cview is running in, it does not appear to be available "on-the-fly". Could a refresh option be added somehow so that new data can also be viewed, without having to reload cview? One way might be that if you hit the filter button on the selection screen, cview not only re-filters the stream ,but maybe it can be made to rescan the whole directory again.
+ 

@@ -1,0 +1,47 @@
+%META:TOPICINFO{author="ShaylaRedlin" date="1435945873" format="1.1" reprev="1.5" version="1.5"}%
+%META:TOPICPARENT{name="EditCccmaSciSumDatabase"}%
+<!--
+   * Set ALLOWTOPICCHANGE = VivekArora, JamesPardey, LarrySolheim, MikeBerkley, ShaylaRedlin
+   * Set UNSETABLE = %IF{"'%WIKINAME%' ingroup 'SciSummDbGroup'" then="TRUE" else="FALSE"}%
+   * Set cover = %ENCODE{%URLPARAM{"cover"}%}%
+   * Set COLOR1=E0EEE0
+
+   Note: To edit the users who can change who is manager, director, or assistant, please visit the SciSummDbGroup page
+   (currently: http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/SciSummDbGroup)
+-->
+
+<style type="text/css">
+.margins
+{
+margin-left:auto;
+margin-right:auto;
+}
+</style>
+
+%IF{"'%cover%'='print' OR '%UNSETABLE%'='TRUE'" then="" else="<meta http-equiv='refresh' content='0; url=http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/ScienceSummaryDatabaseFeedbackSR?cover=print'>"}%
+
+%INCLUDE{ "ArticleDbTestingAddNewSR" section="MenuBar" }%
+
+<table class="margins" width=70% border=0 bgcolor='#%COLOR1%'>
+
+<tr><td>
+<font size="+1" color='#002244'>
+*Science Summary Database: Comments and Suggestions*
+</font>
+</td></tr>
+
+<tr><td>
+If you have any comments or suggestions on the science summary database, please leave a comment below (and your name if you are not logged in).
+</td></tr>
+
+
+
+
+<tr><td>
+<br>
+
+
+%COMMENT{attributes}% 
+</td></tr>
+</table>
+%INCLUDE{ "ArticleDbTestingAddNewSR" section="EndBar" }%

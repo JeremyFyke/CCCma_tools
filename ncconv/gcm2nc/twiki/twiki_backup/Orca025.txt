@@ -1,0 +1,20 @@
+%META:TOPICINFO{author="DuoYang" date="1417201165" format="1.1" version="1.4"}%
+%META:TOPICPARENT{name="NEMODoc"}%
+---++++ ORCA025_LIM 
+
+*[[%ATTACHURL%/orca025_G70.pdf][DRAKKAR ORCA025 report (2006)]]*
+
+*[[orca025conf][Configuration]]*
+
+*[[tests][Footprint tests]]*
+
+*[[design][Footprint design]]*
+
+*Output*: ~34.5 GB/month. <br />
+*5d means only output*: ~22 GB/month.
+
+*[[runsorca025][Runs]]*
+
+-- Main.DuoYang - 2013-05-10
+
+%META:FILEATTACHMENT{name="orca025_G70.pdf" attachment="orca025_G70.pdf" attr="" comment="" date="1416956152" path="orca025_G70.pdf" size="185179" user="DuoYang" version="1"}%

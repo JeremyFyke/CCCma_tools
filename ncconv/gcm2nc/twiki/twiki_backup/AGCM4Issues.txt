@@ -1,0 +1,46 @@
+%META:TOPICINFO{author="JasonCole" date="1295401868" format="1.1" version="1.35"}%
+   1 Various corrections for aerosol optical depths and direct forcings (Li, Peng, Ma, von Salzen).
+   1 Addition of diagnostic output for aerosol optical properties, including aerosol optical depth (Li, Peng, Ma, von Salzen).
+   1 Improvements to closure for deep convection to address noise in high-frequency results for precipitation (von Salzen).
+   1 Revise closure for deep convection to include entrainment effects.
+   1 Updates for shallow cumulus scheme (mixing, vertical velocity, von Salzen).
+   1 Interface for PLA aerosol code (von Salzen).
+   1 Multimoment cloud microphysics (Yau, von Salzen).
+   1 TKE scheme (McFarlane, von Salzen).
+   1 New CLASS version (3.4? 3.5? ???) (Lazare, Ed Chen, Diana Verseghy, Vivek Aurora)
+   1 Computation of deep convection cloud base (Cole, von Salzen)
+   1 Consistent cloud overlap in the cloud microphysics and radiation (Cole)
+   1 Radiative effect of black carbon in snow (Cole, Li, others?)
+   1 Separation of rain/snow in physics to avoid energy inbalance bug (Lazare). Preliminary working updates for CLASS2.7 in ~acrnrml/modljbs/gcm15h/lcl200 but should merge with new CLASS version.
+   1 Modifications for T47, including frequent aborts in classw7 (?)
+   1 Change "level" index of CSAL in restart (both read and write), to use LC and not LH (ie same as changed for SALB). This may have to wait until the next frozen version since we want this frozen version to be the same as used as AR5.
+   1 Instantaneous radiative forcings. Fix to use same temperature fields and to use same sequence of subcolumns for both radiative transfer calculations. (Jason, Larry)
+   1 Consistency between THROW and TFROW used in RADDRIV6. I.e., the value of THROW passed in is that after being modified by several subroutines while TFROW is the value computed at the beginning of PHYSICF. (Jason/Mike). The updates relevant for physicfh are in ~acrnrml/modljbs/gcm15h/lcl254/README.
+   1 Bugfix to emission routines to replace LSO2(L) and LLOW(L) by LSO2(IL) and LLOW(IL). The updates are in ~acrnrml/modljbs/gcm15h/lcl255/README. In addition, correct level index for emission profiles (L -&gt; IL) as well as WGT calculation.
+   1 Add new AEROCOM emissions as option, including time-resolved forest fire emissions and volcanic emissions with daily time resolution.
+   1 Revise HRTOLR4 (new version, HRTOLR5) initialization subroutine to do more accurate calculation of grid square average (integral of cos(lat) becomes sin(lat)). This will require new versions of all the initialization programs which call this subroutine. This will be implemented in conjunction with Knut's new volcanic emissions (as an option) likely, which requires a surface area field and this may be passed in through the AN file, or calculated once in the model in Section 0 (depending on how we decide to do it).
+   1 Update ozone data set in aerosol chemistry. Use transient ozone data sets in aerosol chemistry instead of MOZART results.
+   1 Replace Kettle et al. DMS climatology by new climatology provided by SOLAS (with Nadja and Ken).
+   1 Extension to middle atmosphere.
+   1 Reduce solar constant from 1365 to 1361 W/m2?See e-mail in ~acrnrml/modljbs/gcm15i/solar_constant.eml.
+   1 Pass mineral dust deposition to coupler for eventual iron fertilization of marine biota.
+   1 Computation of solar angles (Meeus versus Berger) (JC)
+   1 In the AR5 runs, there was an incorrect calculation of FDLC which was done <strong>*diagnostically*</strong> (NOT saved in the model) through FDLC=FLGC+FDL-FLG. This is only correct if the surface emissivity is one, which is not the case over oceans in our model. We added the correct calculation of FDLC, a new output diagnostic field, in the new version and for any AR5 runs using Version 6 or later. HOWEVER, we did NOT change the diagnostic deck gsstats2.dk. For the new model version, we should create a new gsstats3.dk which actually uses the new model FDLC instead.
+   1 Bug fix to be corrected in ATTENUE4 for loop 2000. It should be: N = INPT(I) instead of: N = INPT(I) - 1000. Fortunately, because of PFULL(1)~0.5 being between pressure levels in STANDP of routine PREINTP2, this part of the routine is never activated at the moment. Otherwise, there would have been a memory fault.
+   1 Re-think of the use of MDAY and MDAYT, while <strong>*conserving*</strong> bit-for-bit, as per the following <a href="MDAYproposal">proposal</a>
+   1 Move rest of accumulated fields out of restart and init common decks, into zeroacc.cdk.
+   1 Take definition of ISCOSP out of cosp.dk and read-in as do for ISRAD, etc. This would <a href="ICOSPmodl">require</a>
+   1 There is a bug in XTEVOLC2 for gcm15i. A unit conversion is missing for the explosive volcanic emissions from SO2 to S. This can be corrected as follows: %i xtevolc2.134 1 *32.064/64.059. This was correct in the previous version of this subroutine (XTEVOLC). Fortunately, we don't use exposive volcanic emissions for the AR5 runs.
+   1 There is a diagnostic error in vrtdf18. The calculation of UTENDGW in loop 500 and VTENDGW in loop 510 should not be done until the end of the routine, so that the vertical integral UGWTS and VGWTS does not also do the vertical integral of VINT which was done previously.
+   1 Permanently install model nudging capabilities towards reanalysis results.
+   1 Use shallow convection scheme to replace ZM scheme
+   1 Temporally/spatially highly resolved volcanic emissions from AEROCOM for prognostic simulations of volcanic events
+   1 Modify COSP simulator for diagnosis of cloud microphysics results (cloud droplet size, number concentration) and add diagnostic approach by Cole et al. for diagnostics of properties for cloud tops exposed to space.(Cole)
+   1 Check and correct treatment of CO2 in deep convection (spurious behaviour in CanESM, as discovered by Vivek and Jim)
+   1 Issues related to the calculation of the longwave radiative fluxes (problem and solution described in the attached PDF (GCM15I_LW_FLUXES.pdf). (Cole, Li, Lazare)
+   1 Change abort condition just before call to radiation to be T.le.160K or T.ge.340K (suggestion from Jiangnan, Dave, Jason).
+   1 Pass in date/timestamp to coupler. See ~acrnocn/PRODUCTION/specified_bc_bugfix.
+
+-- Main.KnutVonSalzen - 2010-12-08
+
+%META:FILEATTACHMENT{name="GCM15I_LW_FLUXES.pdf" attachment="GCM15I_LW_FLUXES.pdf" attr="" comment="" date="1295401868" path="GCM15I_LW_FLUXES.pdf" size="1378614" stream="GCM15I_LW_FLUXES.pdf" tmpFilename="/tmp/F5XPNokoDY" user="JasonCole" version="1"}%

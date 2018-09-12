@@ -1,0 +1,30 @@
+head	1.1;
+access;
+symbols;
+locks; strict;
+comment	@# @;
+
+
+1.1
+date	2012.06.21.23.06.55;	author acrnesm;	state Exp;
+branches;
+next	;
+
+
+desc
+@@
+
+
+1.1
+log
+@Initial revision
+@
+text
+@#!/bin/sh
+# select 0°E-360°E, 50°S-50°N on native grid
+
+ifile=$1
+ofile=$2
+
+ncks -d latitude,-50.,50. $ifile $ofile
+@

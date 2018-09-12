@@ -1,0 +1,32 @@
+%META:TOPICINFO{author="YanjunJiao" date="1432856732" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="Cmip6_cfMon"}%
+|[[CMIP6_general][general]]|[[CMIP6_dims][dims]]|[[CMIP6_fx][fx]]|[[CMIP6_Oclim][Oclim]]|[[CMIP6_Oyr][Oyr]]|[[CMIP6_Amon][Amon]]|[[CMIP6_Omon][Omon]]|[[CMIP6_Lmon][Lmon]]|[[CMIP6_LImon][LImon]]|[[CMIP6_OImon][OImon]]|[[CMIP6_aero][aero]]|[[CMIP6_day][day]]|[[CMIP6_6hrLev][6hrLev]]|[[CMIP6_6hrPlev][6hrPLev]]|[[CMIP6_3hr][3hr]]|[[CMIP6_cfMon][cfMon]]|[[CMIP6_cfOff][cfOff]]|[[CMIP6_cfDay][cfDay]]|[[CMIP6_cf3hr][cf3hr]]|[[CMIP6_cfSites][cfSites]]|[[CMIP6_other_output][other_output]]|[[CMIP6_CFMIP_output][CFMIP_output]]|
+
+
+---+++ CMOR Table cfOff: CFMIP monthly offline Cloud Diagnostic Fields cfOff mon
+(All Saved on the Atmospheric Grid)
+For further guidance, please see http://cfmip.metoffice.com
+
+The spread sheet CFMIP output specifies the simulations and time-periods for which the cloud diagnostic fields listed on this spread sheet should be saved.
+
+---++++ CMOR Table cfOff: CFMIP monthly offline -- monthly mean !CloudSat/CALIPSO/PARASOL simulator output
+(Calculate monthly means by averaging the orbital curtain output from CFMIP_orbital_offline. The difference between similar variables appearing in this and the previous table is in the spatial sampling and time period requested. The previous table builds monthly means from global fields, whereas this table below uses only data along the satellite track for a short period of time (one year). This will enable studies of the impact of the satellite sampling in the comparisons.)
+
+%EDITTABLE{}%
+%TABLE{sort="off" caption="CMOR Table cfOff: CFMIP monthly offline -- monthly mean !CloudSat/CALIPSO/PARASOL simulator output"}%
+|*priority*|*long name*|*units*|*comment*|*questions & notes*|*output variable name*|*standard name*|*unconfirmed or proposed standard name*|*unformatted units*|*cell_methods*|*valid min*|*valid max*|*mean absolute min*|*mean absolute max*|*positive*|*type*|*CMOR dimensions*|*CMOR variable name*|*realm*|*frequency*|*cell_measures*|*flag_values*|*flag_meanings*|*CCCma name*|*CCCma origin*|*optional deck*|*output name*|*CCCma comment*|
+|1|CALIPSO Cloud Fraction|%||(40 height levels)|clcalipso|cloud_area_fraction_in_atmosphere_layer||%|time: mean||||||real|longitude latitude alt40 time|clcalipso|atmos||area: areacella|||CLCP|orb2gg|[[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mask_minus999][mask_minus999]]|CLCP_MASKED|mask out missing fields defined to be -999 in orb2gg file|
+|1|CALIPSO Cloud Fraction Undetected by !CloudSat|%|Clouds detected by CALIPSO but below the detectability threshold of !CloudSat|40 height levels|clcalipso2|cloud_area_fraction_in_atmosphere_layer||%|time: mean||||||real|longitude latitude alt40 time|clcalipso2|atmos||area: areacella|||CCCP|orb2gg|[[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mask_minus999][mask_minus999]]|CCCP_MASKED|mask out missing fields defined to be -999 in orb2gg file|
+|1|!CloudSat Radar Reflectivity|1|CFADs (Cloud Frequency Altitude Diagrams) are joint height - radar reflectivity (or lidar scattering ratio) distributions.|40 levelsx15 bins|cfadDbze94|histogram_of_equivalent_reflectivity_factor_over_height_above_reference_ellipsoid||1|time: mean||||||real|longitude latitude alt40 dbze time|cfadDbze94|atmos||area: areacella|||ZE01 ZE02 ZE03 ZE04 ZE05 ZE06 ZE07 ZE08 ZE09 ZE10 ZE11 ZE12 ZE13 ZE14 ZE15|orb2gg|[[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/orb2ggmask_ze][orb2ggmask_ze]]|ZE_MASKED|mask out missing fields defined to be -999 in orb2gg file and combine into single file|
+|1|CALIPSO Scattering Ratio|1|CFADs (Cloud Frequency Altitude Diagrams) are joint height - radar reflectivity (or lidar scattering ratio) distributions.|40 levelsx15 bins|cfadLidarsr532|histogram_of_backscattering_ratio_over_height_above_reference_ellipsoid||1|time: mean||||||real|longitude latitude alt40 scatratio time|cfadLidarsr532|atmos||area: areacella|||SR01 SR02 SR03 SR04 SR05 SR06 SR07 SR08 SR09 SR10 SR11 SR12 SR13 SR14 SR15|orb2gg|[[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/orb2ggmask_sr][orb2ggmask_sr]]|SR_MASKED|mask out missing fields defined to be -999 in orb2gg file and combine into single file|
+|1|PARASOL Reflectance|1|Simulated reflectance from PARASOL as seen at the top of the atmosphere for 5 solar zenith angles. Valid only over ocean and for one viewing direction (viewing zenith angle of 30 degrees and relative azimuth angle 320 degrees).||parasolRefl|toa_bidirectional_reflectance||1|time: mean||||||real|longitude latitude sza5 time|parasolRefl|atmos||area: areacella|||PL01 PL02 PL03 PL04 PL05|orb2gg|[[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/orb2ggmask_pl][orb2ggmask_pl]]|PL_MASKED|mask out missing fields defined to be -999 in orb2gg file and combine into single file|
+|1|CALIPSO Total Cloud Fraction|%|||cltcalipso|cloud_area_fraction||%|time: mean||||||real|longitude latitude time|cltcalipso|atmos||area: areacella|||CLTC|orb2gg|[[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mask_minus999][mask_minus999]]|CLTC_MASKED|mask out missing fields defined to be -999 in orb2gg file|
+|1|CALIPSO Low Level Cloud Fraction|%|||cllcalipso|cloud_area_fraction_in_atmosphere_layer||%|time: mean||||||real|longitude latitude time p840|cllcalipso|atmos||area: areacella|||CLLC|orb2gg|[[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mask_minus999][mask_minus999]]|CLLC_MASKED|mask out missing fields defined to be -999 in orb2gg file|
+|1|CALIPSO Mid Level Cloud Fraction|%|||clmcalipso|cloud_area_fraction_in_atmosphere_layer||%|time: mean||||||real|longitude latitude time p560|clmcalipso|atmos||area: areacella|||CLMC|orb2gg|[[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mask_minus999][mask_minus999]]|CLMC_MASKED|mask out missing fields defined to be -999 in orb2gg file|
+|1|CALIPSO High Level Cloud Fraction|%|||clhcalipso|cloud_area_fraction_in_atmosphere_layer||%|time: mean||||||real|longitude latitude time p220|clhcalipso|atmos||area: areacella|||CLHC|orb2gg|[[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mask_minus999][mask_minus999]]|CLHC_MASKED|mask out missing fields defined to be -999 in orb2gg file|
+
+
+
+-- Main.YanjunJiao - 2015-05-27
+
+%META:TOPICMOVED{by="YanjunJiao" date="1432856234" from="Main.Cmip6_cfOff" to="Main.CMIP6_cfOff"}%

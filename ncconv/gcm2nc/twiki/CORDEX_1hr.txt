@@ -1,0 +1,14 @@
+%META:TOPICINFO{author="YanjunJiao" date="1368474310" format="1.1" version="1.1"}%
+%META:TOPICPARENT{name="CORDEX_3hr"}%
+| [[CORDEX_fx][fx]] | [[CORDEX_mon][mon]] | [[CORDEX_day][day]] | [[CORDEX_6hr][6hr]] | [[CORDEX_3hr][3hr]] | [[CORDEX_1hr][1hr]] |
+
+---+++ CMOR Table 1hr: 1-hourly Atmospheric 2D Fields and Some Surface Fields
+ (All Saved on the Atmospheric Grid)
+
+%EDITTABLE{}% 
+%TABLE{sort='on' caption='In CMOR Table 1hr: 2-D fields on atmospheric grid'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Precipitation | kg m-2 s-1 | pr | precipitation_flux | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PCP | 1h | | | | |
+| Convective Precipitation | kg m-2 s-1 | prc | convective_precipitation_flux | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PCPC | 1h | | | this inlcudes shallow conv. precip. | |
+
+-- Main.YanjunJiao - 2013-05-13

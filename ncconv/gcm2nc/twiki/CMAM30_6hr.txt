@@ -1,0 +1,136 @@
+%META:TOPICINFO{author="YanjunJiao" date="1367262396" format="1.1" version="1.8"}%
+%META:TOPICPARENT{name="CMAM30Variables"}%
+| [[CMAM30_fx][fx]] |  [[CMAM30_6hr][6hr]] | [[CMAM30_6hrLev][6hrLev]] | [[CMAM30_6hrPlev][6hrPLev]] | [[CMAM30_6hrChem][6hrChem]] | [[CMAM30_day][day]] |
+
+---+++ CMOR Table 6hr: 6-hourly Atmospheric 2D Fields and Some Surface Fields
+ (All Saved on the Atmospheric Grid)
+
+%EDITTABLE{}% 
+%TABLE{sort='on' caption='In CMOR Table 6hr: 2-D fields on atmospheric grid'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Near-Surface Air Temperature | K | tas | air_temperature | time: mean | | | | | | real | longitude latitude time height2m | atmos | area: areacella | ST | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/degctok][degctok]] | ST_K | ST+273.16 | |
+| Surface Temperature | K | ts | surface_temperature | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | GT | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/degctok][degctok]] | GT_K | GT+273.16 | |
+| Sea Level Pressure | Pa | psl | air_pressure_at_sea_level | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PMSL | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | PMSL_100 | PMSL*100 | |
+| Surface Air Pressure | Pa | ps | surface_air_pressure | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PS | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | PS_100 | PS*100 | |
+| Eastward Near-Surface Wind | m s-1 | uas | eastward_wind | time: mean | | | | | | real | longitude latitude time height10m | atmos | area: areacella | SU | gp6 | | | | |
+| Northward Near-Surface Wind | m s-1 | vas | northward_wind | time: mean | | | | | | real | longitude latitude time height10m | atmos | area: areacella | SV | gp6 | | | | |
+| Near-Surface Specific Humidity | 1 | huss | specific_humidity | time: mean | | | | | | real | longitude latitude time height2m | atmos | area: areacella | SQ | gp6 | | | | |
+| Precipitation | kg m-2 s-1 | pr | precipitation_flux | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PCP | gp6 | | | | |
+| Snowfall Flux | kg m-2 s-1 | prsn | snowfall_flux | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PCPN | gp6 | | | | |
+| Convective Precipitation | kg m-2 s-1 | prc | convective_precipitation_flux | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PCPC | gp6 | | | this inlcudes shallow conv. precip. | |
+| Evaporation | kg m-2 s-1 | evspsbl | water_evaporation_flux | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | QFS | gp6 | | | | |
+| Surface Downward Eastward Wind Stress | Pa | tauu | surface_downward_eastward_stress | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | OUFS UFS | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/subtract][subtract]] | OUFS_minus_UFS | OUFS-UFS, changed 22 Oct 2010 | |
+| Surface Downward Northward Wind Stress | Pa | tauv | surface_downward_northward_stress | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | OVFS VFS | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/subtract][subtract]] | OVFS_minus_VFS | OVFS-VFS, changed 22 Oct 2010 | |
+| Surface Upward Latent Heat Flux | W m-2 | hfls | surface_upward_latent_heat_flux | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | HFL | gp6 | | | | |
+| Surface Upward Sensible Heat Flux | W m-2 | hfss | surface_upward_sensible_heat_flux | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | HFS | gp6 | | | | |
+| Surface Downwelling Longwave Radiation | W m-2 | rlds | surface_downwelling_longwave_flux_in_air | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | FDL | gp6 | | | | |
+| Surface Upwelling Longwave Radiation | W m-2 | rlus | surface_upwelling_longwave_flux_in_air | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | FDL FLG | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/subtract][subtract]] | FDL_minus_FLG | FDL-FLG | |
+| Surface Downwelling Shortwave Radiation | W m-2 | rsds | surface_downwelling_shortwave_flux_in_air | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | FSS | gp6 | | | | |
+| Surface Upwelling Shortwave Radiation | W m-2 | rsus | surface_upwelling_shortwave_flux_in_air | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | FSS FSG | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/subtract][subtract]] | FSS_minus_FSG | FSS-FSG | |
+| TOA Incident Shortwave Radiation | W m-2 | rsdt | toa_incoming_shortwave_flux | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | FSO | gp6 | | | | |
+| Net Longwave Radiation At The Ground | W m-2 | rls | surface_net_downward_longwave_flux | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | FLG | gp6 | | | | |
+| Heat Absorbed By Earth-Atmosphere System | W m-2 | rst | toa_net_downward_shortwave_flux | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | FSAG | gp6 | | | | |
+| Solar Heat Absorbed by Ground | W m-2 | rss | surface_net_downward_shortwave_flux | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | FSG | gp6 | | | | |
+| TOA Outgoing Shortwave Radiation | W m-2 | rsut | toa_outgoing_shortwave_flux | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | FSR | gp6 | | | | |
+| TOA Outgoing Longwave Radiation | W m-2 | rlut | toa_outgoing_longwave_flux | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | OLR | gp6 | | | | |
+| Water Vapor Path | kg m-2 | prw | atmosphere_water_vapor_content | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PWAT | gp6 | | | | |
+| Total Cloud Fraction | % | clt | cloud_area_fraction | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CLDT | gp6 | [[http://wiki.cccma.ec.gc . ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | CLDT_100 | | |
+| Condensed Water Path | kg m-2 | clwvi | atmosphere_cloud_condensed_water_content | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CLWT CICT | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/addtwo][addtwo]] | CLWT_plus_CICT | | |
+| Ice Water Path | kg m-2 | clivi | atmosphere_cloud_ice_content | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CICT | gp6 | | | | |
+| Net Downward Flux at Top of Model | W m-2 | rtmt | net_downward_radiative_flux_at_top_of_atmosphere_model | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | BALT | gp6 | | | | |
+| Surface Runoff | kg m-2 s-1 | mrros | surface_runoff_flux | time: mean area: mean where land | | | | | | real | longitude latitude time | land | area: areacella | ROFO | gp6 | | | | |
+| Total Runoff | kg m-2 s-1 | mrro | runoff_flux | time: mean area: mean where land | | | | | | real | longitude latitude time | land | area: areacella | ROF | gp6 | | | | |
+| Water Content of Soil Layer | kg m-2 | mrlsl | moisture_content_of_soil_layer | time: mean area: mean where land | | | | | | real | longitude latitude sdepth time | land | area: areacella | WGL WGF DATA_DESCRIPTION | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/addtwomaskocean][addtwomaskocean]] | WGLF | | |
+| Temperature of Soil | K | tsl | soil_temperature | time: mean area: mean where land | | | | | | real | longitude latitude sdepth time | land | area: areacella | TG DATA_DESCRIPTION | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/maskocean][maskocean]] | TG_land | | |
+| Snow Area Fraction | % | snc | surface_snow_area_fraction | time: mean | | | | | | real | longitude latitude time | landIce land | area: areacella | FN | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | FN_100 | | |
+| Surface Snow Amount | kg m-2 | snw | surface_snow_amount | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | SNO | gp6 | | | | |
+| Snow Depth | m | snd | surface_snow_thickness | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | ZN | gp6 | | | sk:change ZN/FN to ZN | |
+| Sea Ice Area Fraction | % | sic | sea_ice_area_fraction | time: mean | | | | | | real | longitude latitude time | seaIce ocean | area: areacella | SICN | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | SICN_100 | available on atmospheric grid | |
+| Sea Ice Thickness | m | sit | sea_ice_thickness | time: mean area: mean where sea | | | | | | real | longitude latitude time | seaIce ocean | area: areacella | SIC | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/sicthick][sicthick]] | SIC_THICK | SIC/913,assume sea-ice density=913,available on atmospheric grid | |
+| Radiation Budget At The Ground | W m-2 | rnets | surface_net_downward_radiative_flux | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | BALG | gp6 | | | | |
+| Net Surface Energy Flux (at Ice-Atmosphere Interface Above Sea-Ice) | W m-2 | hfns | surface_downward_heat_flux_in_air | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | BEG | gp6 | | | | |
+
+
+---+++ In CMOR Table 6hr: 2-D fields on atmospheric grid (will not be included in the final netcdf set)(most "CMOR variable name" and "standard name" need to be revised)
+
+%EDITTABLE{}% 
+%TABLE{sort='off' caption='In CMOR Table 6hr: 2-D fields on atmospheric grid'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Snow Albedo | - | an | surface_albedo_assuming_deep_snow ? | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | AN | gp6 | | | | |
+| Fresh Water Flux (at Ice-Atmosphere Interface Above Sea-Ice) | kg m-2 s-1 | bwg | surface_downward_water_flux (check sign convention) | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | BWG | gp6 | | | | |
+| Total Cloud Forcing At Ground | W m-2 | cfb | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | CFB | gp6 | | | | |
+| Longwave Cloud Forcing At Ground | W m-2 | cflb | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | CFLB | gp6 | | | | |
+| Longwave Cloud Forcing At TOA | W m-2 | cflt | toa_longwave_cloud_radiative_effect | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | CFLT | gp6 | | | | |
+| Solar Cloud Forcing At Ground | W m-2 | cfsb | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | CFSB | gp6 | | | | |
+| Solar Cloud Forcing At TOA | W m-2 | cfst | toa_shortwave_cloud_radiative_effect | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | CFST | gp6 | | | | |
+| Total Cloud Forcing At TOA | W m-2 | cft | toa_cloud_radiative_effect | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | CFT | gp6 | | | | |
+| Surface Drag Coefficients | - | dr | surface_drag_coefficient_in_air | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | DR | gp6 | | | | |
+| Net Longwave Absorbed/Emitted By Atmosphere | W m-2 | fla | atmosphere_net_rate_of_absorption_of_longwave_energy | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FLA | gp6 | | | | |
+| Net Clear-Sky Longwave Flux At Ground | W m-2 | flgc | surface_net_downward_longwave_flux_assuming_clear_sky | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FLGC | gp6 | | | | |
+| Net Longwave Flux Across Soil Surface | W m-2 | flgg | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FLGG | gp6 | | | | |
+| Net Shortwave Flux Into Vegetation | W m-2 | flgn | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FLGN | gp6 | | | | |
+| Net Longwave Flux Into Vegetation | W m-2 | flgv | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FLGV | gp6 | | | | |
+| Net Clear-Sky Longwave Flux At TOA | W m-2 | fltc | toa_net_downward_longwave_flux_assuming_clear_sky | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FLTC | gp6 | | | | |
+| Solar Flux Absorbed By Atmosphere | W m-2 | fsa | atmosphere_net_rate_of_absorption_of_shortwave_energy | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FSA | gp6 | | | | |
+| Direct Beam Flux Received At The Surface | W m-2 | fsd | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FSD | gp6 | | | | |
+| Net Shortwave Flux Across Soil Surface | W m-2 | fsgg | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FSGG | gp6 | | | | |
+| Net Shortwave Flux Across Snow Surface | W m-2 | fsgn | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FSGN | gp6 | | | | |
+| Net Shortwave Flux Into Vegetation | W m-2 | fsgv | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FSGV | gp6 | | | | |
+| Net Clear-Sky Solar Flux At TOA | W m-2 | fstc | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FSTC | gp6 | | | | |
+| Visible Flux Received At The Surface | W m-2 | fsv | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FSV | gp6 | | | | |
+| Fraction Of Canopy Over Bare Ground | % | fvg | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FVG | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | FVG_100 | | |
+| Fraction Of Canopy Over Snow | % | fvn | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FVN | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | FVN_100 | | |
+| Ground Cover, -1=land, 0=Open Water,1=Sea Ice | - | gc | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | GC | gp6 | | | | |
+| Mean Surface Temperature (accumulated) | K | gta | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | GTA | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/degctok][degctok]] | GTA_K | GTA+273.16 | |
+| Heat Transfer Through Soil Layers Via Percolation And Conduction | W m-2 | hfcg | | time:mean | | | | | | real | longitude latitude sdepth time | land | area: areacella | HFCG | gp6 | | | | |
+| Heat Transfer Through Snow Via Percolation And Conduction | W m-2 | hfcn | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | HFCN | gp6 | | | | |
+| Heat Transfer To Vegetation Via Precipitation Interception | W m-2 | hfcv | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | HFCV | gp6 | | | | |
+| Latent Heat Flux From Soil Surface | W m-2 | hflg | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | HFLG | gp6 | | | | |
+| Latent Heat Flux From Snow | W m-2 | hfln | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | HFLN | gp6 | | | | |
+| Latent Heat Flux From Vegetation | W m-2 | hflv | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | HFLV | gp6 | | | | |
+| Sensible Heat Flux From Soil Surface | W m-2 | hfsg | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | HFSG | gp6 | | | | |
+| Latent Heat Flux From Snow | W m-2 | hfsn | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | HFSN | gp6 | | | | |
+| Sensible Heat Flux From Vegetation | W m-2 | hfsv | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | HFSV | gp6 | | | | |
+| Energy Used In Melting/ Freezing Of Ice/Water In Soil Layers | W m-2 | hmfg | | time:mean | | | | | | real | longitude latitude sdepth time | land | area: areacella | HMFG | gp6 | | | | |
+| Net Shortwave Flux Into Vegetation | W m-2 | hmfn | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | HMFN | gp6 | | | | |
+| Energy Used In Melting/ Freezing Of Ice/Water On Vegetation | W m-2 | hmfv | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | HMFV | gp6 | | | | |
+| Instantaneous Vegetation Canopy Mass | kg m-2 | mv | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | MV | gp6 | | | | |
+| Net Surface Energy Flux (at Ice-Ocean Interface Below Sea-Ice) | W m-2 | obeg | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | OBEG | gp6 | | | | |
+| Fresh Water Flux (at Ice-Ocean Interface Below Sea-Ice) | kg m-2 s-1 | obwg | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | OBWG | gp6 | | | | |
+| Height Of Planetary Boundary Layer | m | zmla | atmosphere_boundary_layer_thickness | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | PBLH | gp6 | | | | |
+| Surface Geopotential | m | phis | surface_geopotential | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | PHIS | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/divbyg][divbyg]] | ZS | | |
+| Total Water Input (regardless Of Source) Reaching Soil Surface | kg m-2 s-1 | pig | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | PIG | gp6 | | | | |
+| Total Water Input (regardless Of Source) Falling On Snow | kg m-2 s-1 | pin | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | PIN | gp6 | | | | |
+| Snow Density | kg m-2 | rhon | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | RHON | gp6 | | | | |
+| Water Flow From Bottom Of Snow Pack | kg m-2 s-1 | rofn | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | ROFN | gp6 | | | | |
+| Total Water Flow From Bottom Of Vegetation Canopy | kg m-2 s-1 | rofv | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | ROFV | gp6 | | | | |
+| Water Flow From Bottom Of Vegetation Canopy Onto Bare Soil | kg m-2 s-1 | rovg | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | ROVG | gp6 | | | | |
+| Sky View Factor For Vegetation Over Ground | - | skyg | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | SKYG | gp6 | | | | |
+| Sky View Factor For Vegetation Over Snow | - | skyn | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | SKYN | gp6 | | | | |
+| Wind Stress Amplitude | N m-2 | taua | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | TAUA | gp6 | | | | |
+| Bedrock Temperature | K | tbas | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | TBAS | gp6 | | | | |
+| Top Of Convection | - | tcv | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | TCV | gp6 | | | | |
+| Growth Index For Trees | - | tt | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | TT | gp6 | | | | |
+| Canopy Temperature | K | tv | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | TV | gp6 | | | | |
+| Gains/Losses To Surface Soil Water Because Of Freezing Of Surface Water Or Because Of Disappearance Of Vegetation Canopy | kg m-2 s-1 | wtrg | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | WTRG | gp6 | | | | |
+| Gains/Losses To Snow Pack Because Of Freezing Of Surface Water Or Because Of Disappearance Of Vegetation Canopy | kg m-2 s-1 | wtrn | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | WTRN | gp6 | | | | |
+| Intercepted Water Transferred From Vegetation Canopy To Soil Or Snow Because Of Canopy Disappearance | kg m-2 s-1 | wtrv | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | WTRV | gp6 | | | | |
+| Frozen Water On Vegetation | kg m-2 | wvf | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | WVF | gp6 | | | | |
+| Liquid Water On Canopy | kg m-2 | wvl | | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | WVL | gp6 | | | | |
+| Surface Downwelling Clear-Sky Longwave Radiation | W m-2 | rldscs | surface_downwelling_longwave_flux_in_air_assuming_clear_sky | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | FDLC | gp6 | | | FDLC=FLGC+FDL-FLG in gsstats2.dk but FDLC from gs in gsstats3.dk | |
+| TOA Outgoing Clear-Sky Shortwave Radiation | W m-2 | rsutcs | toa_outgoing_shortwave_flux_assuming_clear_sky | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | FSRC | gp6 | | | | |
+| Evaporation from Canopy | kg m-2 s-1 | evspsblveg | water_evaporation_flux_from_canopy | time: mean area: mean where land | | | | | up | real | longitude latitude time | land | area: areacella | QFVL QFVF | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/addtwo][addtwo]] | QFVLF | | |
+| Water Evaporation from Soil | kg m-2 s-1 | evspsblsoi | water_evaporation_flux_from_soil | time: mean area: mean where land | | | | | up | real | longitude latitude time | land | area: areacella | QFG | gp6 | | | | |
+| Transpiration | kg m-2 s-1 | tran | transpiration_flux | time: mean area: mean where land | | | | | up | real | longitude latitude time | land | area: areacella | QFVG | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/soilsum][soilsum]] | QFVG_SUM | | |
+| Soil Frozen Water Content | kg m-2 | mrfso | soil_frozen_water_content | time: mean area: mean where land | | | | | | real | longitude latitude time | land landIce | area: areacella | WGF | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/soilsum][soilsum]] | WGF_SUM | sum(WGF) | |
+| Moisture in Upper Portion of Soil Column | kg m-2 | mrsos | moisture_content_of_soil_layer | time: mean area: mean where land | | | | | | real | longitude latitude time sdepth1 | land | area: areacella | WGL WGF | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/wglfone][wglfone]] | WGLF1 | WGL(1)+WGF(1) | |
+| Total Soil Moisture Content | kg m-2 | mrso | soil_moisture_content | time: mean area: mean where land | | | | | | real | longitude latitude time | land | area: areacella | WGL WGF | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/wglfsum][wglfsum]] | WGLF_SUM | sum(WGL+WGF) | |
+| Precipitation onto Canopy | kg m-2 s-1 | prveg | precipitation_flux_onto_canopy | time: mean area: mean where land | | | | | | real | longitude latitude time | land | area: areacella | PIVL PIVF | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/addtwo][addtwo]] | PIVLF | | |
+| Snow Internal Temperature | K | tsn | temperature_in_surface_snow | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | TN | gp6 | | | | |
+| Surface Snow Melt | kg m-2 s-1 | snm | surface_snow_melt_flux | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | SMLT DATA_DESCRIPTION | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/maskocean0][maskocean0]] | SMLT_LAND | mask out ocean. Changed Oct 19, 2011(by Slava Kharin) | |
+| Surface Snow and Ice Sublimation Flux | kg m-2 s-1 | sbl | surface_snow_and_ice_sublimation_flux | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | QFN | gp6 | | | | |
+| Net Longwave Emitted By Earth-Atmosphere System | W m-2 | rnett | toa_net_downward_longwave_flux | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | FLAG | gp6 | | | | |
+
+<nop>
+
+-- Main.YanjunJiao - 2013-04-11

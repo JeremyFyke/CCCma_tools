@@ -1,0 +1,77 @@
+%META:TOPICINFO{author="AlbertDavid2011FallCoop" date="1322510250" format="1.1" reprev="1.2" version="1.2"}%
+---+++ Albert David Population Density Plots: Ph, and Fsupp
+
+---+++ Ph plots from 1850 to 2005
+<ul>
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_1850.png][Ph for 1850]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_1860.png][Ph for 1860]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_1870.png][Ph for 1870]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_1880.png][Ph for 1880]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_1890.png][Ph for 1890]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_1900.png][Ph for 1900]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_1910.png][Ph for 1910]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_1920.png][Ph for 1920]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_1930.png][Ph for 1930]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_1940.png][Ph for 1940]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_1950.png][Ph for 1950]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_1960.png][Ph for 1960]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_1970.png][Ph for 1970]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_1980.png][Ph for 1980]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_1990.png][Ph for 1990]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_2000.png][Ph for 2000]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/ph_2005.png][Ph for 2005]]<br> 
+
+---+++Fsupp plots from 1850 to 2005
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_1850.png][Fsupp for 1850]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_1860.png][Fsupp for 1860]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_1870.png][Fsupp for 1870]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_1880.png][Fsupp for 1880]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_1890.png][Fsupp for 1890]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_1900.png][Fsupp for 1900]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_1910.png][Fsupp for 1910]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_1920.png][Fsupp for 1920]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_1930.png][Fsupp for 1930]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_1940.png][Fsupp for 1940]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_1950.png][Fsupp for 1950]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_1960.png][Fsupp for 1960]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_1970.png][Fsupp for 1970]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_1980.png][Fsupp for 1980]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_1990.png][Fsupp for 1990]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_2000.png][Fsupp for 2000]]<br> 
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AlbertPopd/fsupp_2005.png][Fsupp for 2005]]<br> 
+</ul>
+
+%META:FILEATTACHMENT{name="fsupp_1850.png" attachment="fsupp_1850.png" attr="" comment="" date="1322509972" path="fsupp_1850.png" size="96668" stream="fsupp_1850.png" tmpFilename="/tmp/gGYivX3qIc" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="fsupp_1860.png" attachment="fsupp_1860.png" attr="" comment="" date="1322509982" path="fsupp_1860.png" size="96911" stream="fsupp_1860.png" tmpFilename="/tmp/g61c44UZcL" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="fsupp_1870.png" attachment="fsupp_1870.png" attr="" comment="" date="1322509994" path="fsupp_1870.png" size="97110" stream="fsupp_1870.png" tmpFilename="/tmp/Rfa5AsVNzA" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="fsupp_1880.png" attachment="fsupp_1880.png" attr="" comment="" date="1322510011" path="fsupp_1880.png" size="97445" stream="fsupp_1880.png" tmpFilename="/tmp/j8QK1bZfhH" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="fsupp_1890.png" attachment="fsupp_1890.png" attr="" comment="" date="1322510024" path="fsupp_1890.png" size="97650" stream="fsupp_1890.png" tmpFilename="/tmp/oPcC4kB0a2" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="fsupp_1900.png" attachment="fsupp_1900.png" attr="" comment="" date="1322510033" path="fsupp_1900.png" size="97424" stream="fsupp_1900.png" tmpFilename="/tmp/BMsdBA0ykb" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="fsupp_1910.png" attachment="fsupp_1910.png" attr="" comment="" date="1322510042" path="fsupp_1910.png" size="97945" stream="fsupp_1910.png" tmpFilename="/tmp/yRCIe7ELC1" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="fsupp_1920.png" attachment="fsupp_1920.png" attr="" comment="" date="1322510059" path="fsupp_1920.png" size="98262" stream="fsupp_1920.png" tmpFilename="/tmp/MqOjo6ic68" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="fsupp_1930.png" attachment="fsupp_1930.png" attr="" comment="" date="1322510085" path="fsupp_1930.png" size="98604" stream="fsupp_1930.png" tmpFilename="/tmp/bl6yyeWMHO" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="fsupp_1940.png" attachment="fsupp_1940.png" attr="" comment="" date="1322510129" path="fsupp_1940.png" size="98698" stream="fsupp_1940.png" tmpFilename="/tmp/G0sAlDSzfH" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="ph_1850.png" attachment="ph_1850.png" attr="" comment="" date="1322081668" path="ph_1850.png" size="106366" stream="ph_1850.png" tmpFilename="/tmp/TSAHKVLecn" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="ph_1860.png" attachment="ph_1860.png" attr="" comment="" date="1322081684" path="ph_1860.png" size="106483" stream="ph_1860.png" tmpFilename="/tmp/EdwCrcTWiU" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="ph_1870.png" attachment="ph_1870.png" attr="" comment="" date="1322081692" path="ph_1870.png" size="106530" stream="ph_1870.png" tmpFilename="/tmp/2BaQOyVebT" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="ph_1970.png" attachment="ph_1970.png" attr="" comment="" date="1322081710" path="ph_1970.png" size="107559" stream="ph_1970.png" tmpFilename="/tmp/ZWT1jWYMcy" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="ph_1890.png" attachment="ph_1890.png" attr="" comment="" date="1322081733" path="ph_1890.png" size="106919" stream="ph_1890.png" tmpFilename="/tmp/fFjcNb4CVS" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="ph_1880.png" attachment="ph_1880.png" attr="" comment="" date="1322081740" path="ph_1880.png" size="106790" stream="ph_1880.png" tmpFilename="/tmp/67zCZS7HOX" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="ph_1900.png" attachment="ph_1900.png" attr="" comment="" date="1322081754" path="ph_1900.png" size="106773" stream="ph_1900.png" tmpFilename="/tmp/V4QGQT8SYz" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="ph_1910.png" attachment="ph_1910.png" attr="" comment="" date="1322081774" path="ph_1910.png" size="107096" stream="ph_1910.png" tmpFilename="/tmp/IHlUQ76sma" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="ph_1920.png" attachment="ph_1920.png" attr="" comment="" date="1322081783" path="ph_1920.png" size="107356" stream="ph_1920.png" tmpFilename="/tmp/QfQsGx6cTk" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="ph_1930.png" attachment="ph_1930.png" attr="" comment="" date="1322081791" path="ph_1930.png" size="107429" stream="ph_1930.png" tmpFilename="/tmp/JswI0a_skU" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="ph_1940.png" attachment="ph_1940.png" attr="" comment="" date="1322081804" path="ph_1940.png" size="107213" stream="ph_1940.png" tmpFilename="/tmp/vRuL2UKjP4" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="ph_1950.png" attachment="ph_1950.png" attr="" comment="" date="1322081813" path="ph_1950.png" size="107381" stream="ph_1950.png" tmpFilename="/tmp/z0kqAevpfa" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="ph_1960.png" attachment="ph_1960.png" attr="" comment="" date="1322081823" path="ph_1960.png" size="107641" stream="ph_1960.png" tmpFilename="/tmp/t4G3lzZe3i" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="fsupp_1980.png" attachment="fsupp_1980.png" attr="" comment="" date="1322510216" path="fsupp_1980.png" size="99798" stream="fsupp_1980.png" tmpFilename="/tmp/vjXrkTlRvV" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="ph_1990.png" attachment="ph_1990.png" attr="" comment="" date="1322081849" path="ph_1990.png" size="107914" stream="ph_1990.png" tmpFilename="/tmp/Bzwb_KOAjA" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="ph_2000.png" attachment="ph_2000.png" attr="" comment="" date="1322081861" path="ph_2000.png" size="107535" stream="ph_2000.png" tmpFilename="/tmp/ksoPPWMtXP" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="ph_2005.png" attachment="ph_2005.png" attr="" comment="" date="1322081872" path="ph_2005.png" size="107791" stream="ph_2005.png" tmpFilename="/tmp/ktoEwViiUn" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="ph_1980.png" attachment="ph_1980.png" attr="" comment="" date="1322081892" path="ph_1980.png" size="107920" stream="ph_1980.png" tmpFilename="/tmp/J2nMHZy8cu" user="AlbertDavid2011FallCoop" version="1"}%
+%META:FILEATTACHMENT{name="fsupp_1950.png" attachment="fsupp_1950.png" attr="" comment="" date="1322510183" path="fsupp_1950.png" size="99012" stream="fsupp_1950.png" tmpFilename="/tmp/AtLuUFB7Oj" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="fsupp_1960.png" attachment="fsupp_1960.png" attr="" comment="" date="1322510191" path="fsupp_1960.png" size="99212" stream="fsupp_1960.png" tmpFilename="/tmp/zJ6OOXVIPJ" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="fsupp_1970.png" attachment="fsupp_1970.png" attr="" comment="" date="1322510208" path="fsupp_1970.png" size="99286" stream="fsupp_1970.png" tmpFilename="/tmp/1IQrvfuNLc" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="fsupp_1990.png" attachment="fsupp_1990.png" attr="" comment="" date="1322510226" path="fsupp_1990.png" size="99798" stream="fsupp_1990.png" tmpFilename="/tmp/bRz8DXQ7fX" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="fsupp_2000.png" attachment="fsupp_2000.png" attr="" comment="" date="1322510239" path="fsupp_2000.png" size="99248" stream="fsupp_2000.png" tmpFilename="/tmp/KsFkgAwnit" user="AlbertDavid2011FallCoop" version="2"}%
+%META:FILEATTACHMENT{name="fsupp_2005.png" attachment="fsupp_2005.png" attr="" comment="" date="1322510250" path="fsupp_2005.png" size="99746" stream="fsupp_2005.png" tmpFilename="/tmp/z5XqZZ0vby" user="AlbertDavid2011FallCoop" version="2"}%

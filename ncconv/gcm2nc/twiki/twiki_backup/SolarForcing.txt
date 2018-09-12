@@ -1,0 +1,13 @@
+%META:TOPICINFO{author="SlavaKharin" date="1258391775" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="ModelDevelopment"}%
+---++ Solar forcing
+
+   * [[%ATTACHURL%/hist_15g_solar_cmip5_lean_6May09_1850_2300_monthly_anom.pdf][hist_15g_solar_cmip5_lean_6May09_1850_2300_monthly_anom.pdf]]: hist_15g_solar_cmip5_lean_6May09_1850_2300_monthly_anom.pdf
+   * [[%ATTACHURL%/TSI_murged_1850_2100_anom_bands.pdf][TSI_murged_1850_2100_anom_bands.pdf]]: TSI_murged_1850_2100_anom_bands.pdf (red - new, blue - old)
+
+---++ [[SolarForcingConstruct][Solar Forcing Construction]]
+
+-- Main.SlavaKharin - 2009-11-13
+
+%META:FILEATTACHMENT{name="TSI_murged_1850_2100_anom_bands.pdf" attachment="TSI_murged_1850_2100_anom_bands.pdf" attr="" comment="" date="1258134033" path="TSI_murged_1850_2100_anom_bands.pdf" size="245726" stream="TSI_murged_1850_2100_anom_bands.pdf" tmpFilename="/var/tmp/CGItemp45078" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="hist_15g_solar_cmip5_lean_6May09_1850_2300_monthly_anom.pdf" attachment="hist_15g_solar_cmip5_lean_6May09_1850_2300_monthly_anom.pdf" attr="" comment="" date="1258391757" path="hist_15g_solar_cmip5_lean_6May09_1850_2300_monthly_anom.pdf" size="364845" stream="hist_15g_solar_cmip5_lean_6May09_1850_2300_monthly_anom.pdf" tmpFilename="/var/tmp/CGItemp52400" user="SlavaKharin" version="2"}%

@@ -1,0 +1,65 @@
+%META:TOPICINFO{author="YanjunJiao" date="1382473997" format="1.1" version="1.7"}%
+%META:TOPICPARENT{name="CCMIVariables"}%
+| [[CCMI_fx][fx]] | [[CCMI_day][day]] | [[CCMI_dayLev][dayLev]] | [[CCMI_Amon][Amon]] | [[CCMI_ZAmon][ZAmon]] |
+
+---+++ CMOR Table dayLev: Instantaneous Fields on model levels at 0 UTC of 1st, 11th and 21st day of each month
+
+(All Saved on the Atmospheric Grid)
+
+%EDITTABLE{}% 
+%TABLE{tableborder='2' sort='off' caption='In CMOR Table dayLev: Instantaneous Fields on model levels at 0 UTC of 1st, 11th and 21st day of each month).'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *time series suffix* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Air Pressure | Pa | plev | air_pressure | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | PE_PRESSURE_PA_ON_ETA_SURFACE | ie | | | | |
+| Air Temperature | K | ta | air_temperature | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | T | ie | | | | |
+| Eastward Wind | m s-1 | ua | eastward_wind | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | U | ie | | | | |
+| Northward Wind | m s-1 | va | northward_wind | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | V | ie | | | | |
+| Omega (=dp/dt) | Pa s-1 | wap | lagrangian_tendency_of_air_pressure | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | W | ie | | | | |
+| Geopotential Height | m | zg | geopotential_height | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | GZ | ie | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/divbyg][divbyg]] | Z | | |
+| O3 | volume mixing ratio | vmro3 | mole_fraction_of_ozone_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | O3 | ie | | | | |
+| N2O | volume mixing ratio | vmrn2o | mole_fraction_of_nitrous_oxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | N2O | ie | | | | |
+| CH4 | volume mixing ratio | vmrch4 | mole_fraction_of_methane_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CH4 | ie | | | | |
+| HCl | volume mixing ratio | vmrhcl | mole_fraction_of_hydrogen_chloride_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | HCL | ie | | | | |
+| H2O | volume mixing ratio | vmrh2otrcr | mole_fraction_of_advected_water_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | H2O | ie | | | | |
+| CFC-11 | volume mixing ratio | vmrcfcl3 | mole_fraction_of_cfc11_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CFCL3 | ie | | | | |
+| CFC-12 | volume mixing ratio | vmrcf2cl2 | mole_fraction_of_cfc12_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CF2CL2 | ie | | | | |
+| CH3Cl | volume mixing ratio | vmrch3cl | mole_fraction_of_methyl_chloride_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CH3CL | ie | | | | |
+| CH3Br | volume mixing ratio | vmrch3br | mole_fraction_of_methyl_bromide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CH3BR | ie | | | | |
+| Cl | volume mixing ratio | vmrcl | mole_fraction_of_atomic_chlorine_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CL | ie | | | | |
+| ClO | volume mixing ratio | vmrclo | mole_fraction_of_chlorine_monoxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CLO | ie | | | | |
+| Cl2O2 | volume mixing ratio | vmrcl2o2 | mole_fraction_of_dichlorine_peroxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CL2O2 | ie | | | | |
+| HOCl | volume mixing ratio | vmrhocl | mole_fraction_of_hypochlorous_acid_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | HOCL | ie | | | | |
+| ClONO2 | volume mixing ratio | vmrclono2 | mole_fraction_of_chlorine_nitrate_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CLONO2 | ie | | | | |
+| OClO | volume mixing ratio | vmroclo | mole_fraction_of_chlorine_dioxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | OCLO | ie | | | | |
+| Cly = Cl + ClO + OClO + 2*(Cl2O2 + Cl2) + HOCl + HCl + ClONO2 + BrCl | volume mixing ratio | vmrcly | mole_fraction_of_inorganic_chlorine_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CLY_-_CL_CLO_OCLO_2XCL2O2_2XCL2_HOCL_HCL_CLONO2_BRCL | ie | | | | |
+| OH | volume mixing ratio | vmroh | mole_fraction_of_hydroxyl_radical_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | OH | ie | | | | |
+| HO2 | volume mixing ratio | vmrho2 | mole_fraction_of_hydroperoxyl_radical_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | HO2 | ie | | | | |
+| H2O2 | volume mixing ratio | vmrh2o2 | mole_fraction_of_hydrogen_peroxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | H2O2 | ie | | | | |
+| H2 | volume mixing ratio | vmrh2 | mole_fraction_of_molecular_hydrogen_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | H2 | ie | | | | |
+| NO | volume mixing ratio | vmrno | mole_fraction_of_nitrogen_monoxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | NO | ie | | | | |
+| NO2 | volume mixing ratio | vmrno2 | mole_fraction_of_nitrogen_dioxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | NO2 | ie | | | | |
+| HNO3 | volume mixing ratio | vmrhno3 | mole_fraction_of_advected_nitric_acid_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | HNO3 | ie | | | | |
+| N2O5 | volume mixing ratio | vmrn2o5 | mole_fraction_of_dinitrogen_pentoxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | N2O5 | ie | | | | |
+| HNO4 | volume mixing ratio | vmrhno4 | mole_fraction_of_peroxynitric_acid_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | HNO4 | ie | | | | |
+| NOy = N + NO + NO2 + NO3 + 2*N2O5 + HNO3 + HNO4 + ClONO2 + BrONO2 | volume mixing ratio | vmrnoytot | mole_fraction_of_total_noy_expressed_as_nitrogen_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | NOY_-_N_NO_NO2_NO3_2XN2O5_HNO3_HNO4_CLONO2_BRONO2 | ie | | | | |
+| Br | volume mixing ratio | vmrbr | mole_fraction_of_atomic_bromine_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | BR | ie | | | | |
+| BrO | volume mixing ratio | vmrbro | mole_fraction_of_bromine_monoxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | BRO | ie | | | | |
+| BrCl | volume mixing ratio | vmrbrcl | mole_fraction_of_bromine_chloride_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | BRCL | ie | | | | |
+| HBr | volume mixing ratio | vmrhbr | mole_fraction_of_hydrogen_bromide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | HBR | ie | | | | |
+| HOBr | volume mixing ratio | vmrhobr | mole_fraction_of_hypobromous_acid_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | HOBR | ie | | | | |
+| BrONO2 | volume mixing ratio | vmrbrono2 | mole_fraction_of_bromine_nitrate_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | BRONO2 | ie | | | | |
+| Bry = Br + BrO + HOBr + BrCl + BrONO2 + HBr | volume mixing ratio | vmrbry | mole_fraction_of_inorganic_bromine_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | BRY_-_BR_BRO_HOBR_BRCL_BRONO2_HBR | ie | | | | |
+| HCHO | volume mixing ratio | vmrch2o | mole_fraction_of_formaldehyde_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CH2O | ie | | | | |
+| CH3OOH | volume mixing ratio | vmrch3ooh | mole_fraction_of_methyl_hydroperoxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CH3OOH | ie | | | | |
+| O | volume mixing ratio | vmro3p | mole_fraction_of_atomic_oxygen_3p_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | O_3P | ie | | | | |
+| Ox = O3 + O(1D) + O | volume mixing ratio | vmro3s | mole_fraction_of_passive_ozone_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | OX_-_O3_O3P_O1D | ie | | | | |
+| O(1D) | volume mixing ratio | vmro1d | mole_fraction_of_atomic_oxygen_1d_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | O_1D | ie | | | | |
+| CO | volume mixing ratio | vmrco | mole_fraction_of_carbon_monoxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CO | ie | | | | |
+| Latitudinally-Varying CO2 Tracer | volume mixing ratio | vmrx1 | mole_fraction_of_passive_carbon_dioxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | PASSIVE_CO2_TRACER | ie | | | | |
+| Stratospheric Age Of Air Derived From An Idealized Sf6 Tracer With A Linearly Increasing Lower Boundary Condition | years | stmeanage | age_of_stratospheric_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | SF6_STRATOSPHERIC_AGE_OF_AIR_-_YEARS | ie | | | | |
+| Temperature Tendency Due To Longwave Heating | K s-1 | tntlw | tendency_of_air_temperature_due_to_longwave_heating | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | TTPL_P | ie | | | | |
+| Temperature Tendency Due To Shortwave Heating | K s-1 | tntsw | tendency_or_air_temperature_due_to_shortwave_heating | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | TTPS_P | ie | | | | |
+| Cloud Area Fraction | % | cl | cloud_area_fraction_in_atmosphere_layer | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | SCLD | ie | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | SCLD_100 | SCLD*100 | |
+
+-- Main.YanjunJiao - 2013-06-12
+
+%META:TOPICMOVED{by="YanjunJiao" date="1372354292" from="Main.CCMI_din" to="Main.CCMI_dayLev"}%

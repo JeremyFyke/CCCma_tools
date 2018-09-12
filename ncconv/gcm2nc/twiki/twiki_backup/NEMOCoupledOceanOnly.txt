@@ -1,0 +1,53 @@
+%META:TOPICINFO{author="WarrenLee" date="1522273145" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="NemoDevelopment"}%
+---+ NEMO Differences in Standalone Ocean-only Mode vs Coupled Mode.
+
+
+---++Land Mask Differences
+
+For ORCA1, there are 2 land masks depending if you are running ocean-only or coupled: </br>
+
+1) nemo3.4.1_orca1_mesh_mask_ngr.nc  is for ocean-only model as it does not have the Caspian Sea </br>
+
+2) nemo_3.4_orca1_mesh_mask.nc.001 is for coupled model runs and it does include the Caspian Sea.</br></br>
+ 
+<strong style="color: red;">  Check sum problem below</strong>
+<verbatim>
+
+Where to find mask files:
+
+Locally in Victoria:
+
+sum /ra29/data/nemo_3.4_orca1_mesh_mask.nc.001
+08060 259103
+sum /raid/rc40/data/ORCA/ORCA1/ngr_ar5/nemo3.4.1_orca1_mesh_mask_ngr.nc.001
+39509 259103
+ 
+
+On PPP1 (Similar on PPP2):
+ 
+sum  /fs/site1/dev/eccc/crd/ccrn/users/scrd101/nemo_3.4_orca1_mesh_mask.nc.001         
+08060 259103
+sum /fs/site1/dev/eccc/crd/ccrn/forcing/nemo/nemo_inputs/ORCA1/nemo3.4.1_orca1_mesh_mask_ngr.nc.001              
+09073 259103
+
+
+On Hare (Similar on Brooks):
+
+sum /fs/xc1lustre1/crd/ccrn/users/scrd101/nemo_3.4_orca1_mesh_mask.nc.001       
+08060 259103
+sum  /fs/xc1lustre1/crd/ccrn/forcing/nemo/nemo_inputs/initial_conditions/p7_defaults/nemo3.4.1_orca1_mesh_mask_ngr.nc.001    
+09073 259103
+
+
+</verbatim>
+
+---++Other
+
+</br></br>
+
+-- %USERSIG{WarrenLee - 2018-03-28}%
+
+---++ Comments
+
+%COMMENT%

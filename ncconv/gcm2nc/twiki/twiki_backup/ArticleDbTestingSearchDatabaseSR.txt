@@ -1,0 +1,309 @@
+%META:TOPICINFO{author="ShaylaRedlin" date="1435255564" format="1.1" reprev="1.10" version="1.10"}%
+%META:TOPICPARENT{name="EditCccmaSciSumDatabase"}%
+<!--
+   * Set ALLOWTOPICCHANGE = VivekArora, JamesPardey, LarrySolheim, MikeBerkley, ShaylaRedlin
+<noautolink>
+   * Set cbnpath = http://wiki.cccma.ec.gc.ca/~acrncbn/science_summary_database_wiki_shayla/
+</noatuolink>
+-->
+<script>
+function setCurrentTwiki(){
+    var elem=document.getElementById("TWIKINAME")
+    var wikiname = '%WIKINAME%'
+    if (wikiname=='TwikiGuest'){
+        alert("You are not logged in!")
+   }
+   elem.value = wikiname
+}
+</script>
+
+<style type="text/css">
+table.mainform
+{
+border:solid #CCC;
+border-top-width:7px;
+border-bottom-width:7px;
+border-left-width:5px;
+border-right-width:5px;
+max-width:1000px;
+}
+td.outer
+{
+padding:10px;
+}
+table.inner
+{
+vertical-align:top;
+padding:0px
+}
+tr.standardrow
+{
+background-color:#E0EEE0;
+color:#112;
+}
+tr.standardrow:nth-child(odd)
+{
+background-color:#D0DED0;
+}
+tr.standardrow:last-child
+{
+border-top:2px solid #191;
+}
+.loginErrorMessage
+{
+width: 75%;
+background-color: #DAE0E5;
+font-size: 26px;
+padding: 8px;
+border: 2px solid #880000;
+}
+.margins
+{
+margin-left:auto;
+margin-right:auto;
+}
+</style>
+
+%INCLUDE{ "ArticleDbTestingAddNewSR" section="MenuBar" }%
+
+<center>
+%IF{"'%WIKINAME%'='TWikiGuest'" then="<div class=loginErrorMessage>Please ensure you are logged in to view edit links. <a href='#' onclick='LogInandReload(); return false'>Log In</a> or <a href='#' onclick='RegisterandReload(); return false'>Register</a></div>" else=""}%<br>
+</center>
+<form action="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/ArticleDbTestingListArticlesSR?" method="get">
+<input type='hidden' id='cover' name='cover' value='print'>
+<table class="mainform margins">
+
+ <tr class=standardrow>
+  <td class=outer>
+   Search all text:
+  </td>
+  <td class=outer>
+   <input name="ALLCOLS" value="" size=25>
+  </td>
+ </tr>
+
+ <tr class=standardrow>
+  <td class=outer>
+   Authors include:
+  </td>
+  <td class=outer>
+   <input name="AUTHORS" value="" size=25>
+  </td>
+ </tr>
+
+ <tr class=standardrow>
+  <td class=outer>
+   Title includes:
+  </td>
+  <td class=outer>
+   <input name="TITLE" value="" size=25>
+  </td>
+ </tr>
+
+ <tr class=standardrow>
+  <td class=outer>
+   Abstract includes:
+  </td>
+  <td class=outer>
+   <input name="ABSTRACT" value="" size=25>
+  </td>
+ </tr>
+
+ <tr class=standardrow>
+  <td class=outer>
+   Science summary includes:
+  </td>
+  <td class=outer>
+   <input name="SCISUMM" value="" size=25>
+  </td>
+ </tr>
+
+ <tr class=standardrow>
+  <td class=outer>
+   Policy implications include:
+  </td>
+  <td class=outer>
+   <input name="POLIMP" value="" size=25>
+  </td>
+ </tr>
+
+<tr class=standardrow>
+  <td class=outer>
+   Sort by:
+  </td>
+  <td class=outer>
+   <label><input type="radio" name="ORDERBY" value="ADD" checked>Date added to database</label>
+   <label><input type="radio" name="ORDERBY" value="PUB">Date published</label>
+   <label><input type="radio" name="ORDERBY" value="COR">Corresponding author</label>
+   <label><input type="radio" name="ORDERBY" value="IDX">Internal row index</label>
+  </td>
+ </tr>
+
+ <tr class=standardrow>
+  <td class=outer>
+   Sorting order:
+  </td>
+  <td class=outer>
+   <label><input type="radio" name="ORDERING" value="DESC" checked>Descending</label>
+   <label><input type="radio" name="ORDERING" value="ASC">Ascending</label>
+  </td>
+ </tr>
+
+
+
+ <tr class=standardrow>
+  <td class=outer>
+   Internal review status:
+  </td>
+  <td class=outer>
+   <label><input type="radio" name="INTREV" value="" checked>Show all</label>
+   <label><input type="radio" name="INTREV" value="TRUE">Only reviewed</label>
+   <label><input type="radio" name="INTREV" value="FALSE">Not reviewed</label>
+  </td>
+ </tr>
+
+ <tr class=standardrow>
+  <td class=outer>
+   High profile flag:
+  </td>
+  <td class=outer>
+   <label><input type="radio" name="HIGHPROF" value="" checked>Show all</label>
+   <label><input type="radio" name="HIGHPROF" value="TRUE">Only high profile</label>
+   <label><input type="radio" name="HIGHPROF" value="FALSE">Not high profile</label>
+  </td>
+ </tr>
+
+ <tr class=standardrow>
+  <td class=outer>
+   License to Publish:
+  </td>
+  <td class=outer>
+   <label><input type="radio" name="LTP" value="" checked>Show all</label>
+   <label><input type="radio" name="LTP" value="NONE">No LTP uploaded</label>
+   <label><input type="radio" name="LTP" value="UNSIGNED">LTP uploaded, unsigned</label>
+   <label><input type="radio" name="LTP" value="SIGNED">LTP signed</label>
+  </td>
+ </tr>
+
+
+ <tr class=standardrow>
+  <td class=outer>
+   Corresponding author:
+  </td>
+  <td class=outer>
+   <select id="corauthlist" name=CORAUTHREF>
+    <option value=""> Show all (loading userlist...)
+   </select>
+  </td>
+ </tr>
+
+ <tr class=standardrow>
+  <td class=outer>
+   Approval levels:
+  </td>
+  <td class=outer>
+   <label><input type="radio" name="STATUS" value="" checked> All </label>
+   <label><input type="radio" name="STATUS" value="1"> Drafts </label>
+   <label><input type="radio" name="STATUS" value="2"> Submitted to manager </label>
+   <label><input type="radio" name="STATUS" value="3"> Submitted to director </label>
+   <label><input type="radio" name="STATUS" value="4"> Approved </label>
+  </td>
+ </tr>
+
+ <tr class=standardrow>
+  <td class=outer>
+   Division:
+  </td>
+  <td class=outer>
+   <label><input type="radio" name="DIVISION" value="" checked> All </label>
+   <label><input type="radio" name="DIVISION" value="CCCma"> CCCma </label>
+   <label><input type="radio" name="DIVISION" value="CDAS"> CDAS </label>
+   <label><input type="radio" name="DIVISION" value="CPS"> CPS </label>
+   <label><input type="radio" name="DIVISION" value="CCMR"> CCMR </label>
+  </td>
+ </tr>
+
+ <tr class=standardrow>
+  <td class=outer>
+   Publication date:
+  </td>
+  <td class=outer>
+   <table class=inner>
+    <tr class=inner>
+     <td class=inner> Published between:
+     </td>
+     <td class=inner>
+
+      <select name="PUBMON_FROM">
+      <option value = ""> Publication month
+      <option value = "1"> January
+      <option value = "2"> February
+      <option value = "3"> March
+      <option value = "4"> April
+      <option value = "5"> May
+      <option value = "6"> June
+      <option value = "7"> July
+      <option value = "8"> August
+      <option value = "9"> September
+      <option value = "10"> October
+      <option value = "11"> November
+      <option value = "12"> December
+      </select>
+      <input name="PUBYEAR_FROM" value="" maxlength=4 size=4>
+     </td>
+
+    </tr>
+
+    <tr class=inner>
+     <td class=inner> And
+     </td>
+     <td class=inner>
+      <select name="PUBMON_TO">
+      <option value = ""> Publication month
+      <option value = "1"> January
+      <option value = "2"> February
+      <option value = "3"> March
+      <option value = "4"> April
+      <option value = "5"> May
+      <option value = "6"> June
+      <option value = "7"> July
+      <option value = "8"> August
+      <option value = "9"> September
+      <option value = "10"> October
+      <option value = "11"> November
+      <option value = "12"> December
+      </select>
+      <input name="PUBYEAR_TO" value="" maxlength=4 size=4>
+     </td>
+    </tr>
+   </table>
+  </td>
+ </tr>
+
+ <tr class=standardrow>
+  <td class=outer>
+   <input type="submit" name="search" value="Search database">
+  </td>
+  <td class=outer>
+   <label><input type="checkbox" name="simpleview" value="TRUE"> Display in bibliographic style</label>
+  </td>
+ </tr>
+
+
+
+</table>
+</form>
+
+
+<script type="text/javascript">
+LogInandReload = function () {
+    window.open('http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/login/Main/PageReloader?origurl=/cgi-bin/twiki/view/Main/PageReloader')
+}
+RegisterandReload = function () {
+    window.open('http://wiki.cccma.ec.gc.ca/twiki/bin/view/TWiki/TWikiRegistration?cover=print')
+}
+</script>
+
+<script type="text/javascript" src="%cbnpath%loaduserxml.js"> </script>
+<script type="text/javascript" src="%cbnpath%searchcorauth.js"> </script>
+%INCLUDE{ "ArticleDbTestingAddNewSR" section="EndBar" }%

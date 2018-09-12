@@ -1,0 +1,14 @@
+%META:TOPICINFO{author="YanjunJiao" date="1368463154" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="CORDEXExperiments"}%
+---++ CORDEX !NetCDF Variables
+
+| [[CORDEXExperiments][CORDEX Experiments]]  | [[CORDEXVariables][CORDEX Variables]] |
+
+   * [[CORDEX_fx][fx: Time-Invariant Fields]]
+   * [[CORDEX_mon][mon: Monthly Mean Atmospheric Fields ]]
+   * [[CORDEX_day][day: Daily Mean Atmospheric Fields ]]
+   * [[CORDEX_6hr][6hr: Atmospheric Fields Sampled Every 6 Hours]]
+   * [[CORDEX_3hr][3hr: Atmospheric Fields Sampled Every 3 Hours]]
+   * [[CORDEX_1hr][1hr: Atmospheric Fields Sampled Every 1 Hours]]
+
+-- Main.YanjunJiao - 2013-05-13

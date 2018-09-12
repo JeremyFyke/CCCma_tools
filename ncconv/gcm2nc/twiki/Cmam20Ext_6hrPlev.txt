@@ -1,0 +1,73 @@
+%META:TOPICINFO{author="YanjunJiao" date="1365702710" format="1.1" version="1.3"}%
+%META:TOPICPARENT{name="Cmam20Ext_6hrLev"}%
+| [[Cmam20Ext_fx][fx]] | [[Cmam20Ext_6hr][6hr]] | [[Cmam20Ext_6hrLev][6hrLev]] | [[Cmam20Ext_6hrPlev][6hrPLev]] | [[Cmam20Ext_6hrChem][6hrChem]] | [[Cmam20Ext_day][day]] |
+
+---+++ CMOR Table 6hrPlev: Atmospheric 3-D fields on pressure levels (For Extended CMAM).
+
+%EDITTABLE{}% 
+%TABLE{tableborder='2' sort='on' caption='In CMOR Table 6hrPlev: Atmospheric 3-D fields on pressure levels.'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *time series suffix* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* ||
+| Air Temperature | K | ta | air_temperature | time: mean |||||| real | longitude latitude plevs time | atmos | area: areacella | T | gp6 | | | | ||
+| Eastward Wind | m s-1 | ua | eastward_wind | time: mean |||||| real | longitude latitude plevs time | atmos | area: areacella | U | gp6 | | | | ||
+| Northward Wind | m s-1 | va | northward_wind | time: mean |||||| real | longitude latitude plevs time | atmos | area: areacella | V | gp6 | | | | ||
+| Specific Humidity | 1 | hus | specific_humidity | time: mean |||||| real | longitude latitude plevs time | atmos | area: areacella | Q | gp6 | | | | ||
+| Relative Humidity | % | hur | relative_humidity | time: mean |||||| real | longitude latitude plevs time | atmos | area: areacella | RH | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | RH_100 | | ||
+| omega (=dp/dt) | Pa s-1 | wap | lagrangian_tendency_of_air_pressure | time: mean |||||| real | longitude latitude plevs time | atmos | area: areacella | W | gp6 | | | | ||
+| Geopotential Height | m | zg | geopotential_height | time: mean |||||| real | longitude latitude plevs time | atmos | area: areacella | GZ | gp6 | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/divbyg][divbyg]] | Z | | ||
+| Upward Eastward Momentum Flux In Air Due To Nonorographic Eastward Gravity Waves | Pa | nogweflux | upward_eastward_momentum_flux_in_air_due_to_nonorographic_eastward_gravity_waves | time:mean |||||| real | longitude latitude plevs time | atmos | area: areacella | FTNE_P | gp6 | | | | ||
+| Upward Eastward Momentum Flux In Air Due To Nonorographic Westward Gravity Waves | Pa | nogwwflux | upward_eastward_momentum_flux_in_air_due_to_nonorographic_westward_gravity_waves | time:mean |||||| real | longitude latitude plevs time | atmos | area: areacella | FTNW_P | gp6 | | | | ||
+| Upward Eastward Momentum Flux In Air Due To Nonorographic Gravity Waves | Pa | nogwfluxe | upward_eastward_momentum_flux_in_air_due_to_nonorographic_gravity_waves | time:mean |||||| real | longitude latitude plevs time | atmos | area: areacella | FTNX_P | gp6 | | | | ||
+| Upward Northward Momentum Flux In Air Due To Nonorographic Gravity Waves | Pa | nogwfluxn | upward_northward_momentum_flux_in_air_due_to_nonorographic_gravity_waves | time:mean |||||| real | longitude latitude plevs time | atmos | area: areacella | FTNY_P | gp6 | | | | ||
+| Upward Eastward Momentum Flux In Air Due To Orographic Gravity Waves | Pa | ogwfluxe | upward_eastward_momentum_flux_in_air_due_to_orographic_gravity_waves | time:mean |||||| real | longitude latitude plevs time | atmos | area: areacella | FTOX_P | gp6 | | | | ||
+| Upward Northward Momentum Flux In Air Due To Orographic Gravity Waves | Pa | ogwfluxn | upward_northward_momentum_flux_in_air_due_to_orographic_gravity_waves | time:mean |||||| real | longitude latitude plevs time | atmos | area: areacella | FTOY_P | gp6 | | | | ||
+| Potential Temperature | K | tpot | air_potential_temperature | time:mean |||||| real | longitude latitude plevs time | atmos | area: areacella | POT_TEMP | gp6 | | | | ||
+| Atmospheric Density Used To Compute Parameterized Orographic Gwd At Midpoint Levels | kg m-3 | rhog | air_density | time:mean |||||| real | longitude latitude plevs time | atmos | area: areacella | RHOG_P | gp6 | | | | ||
+| Tendency Of Eastward Wind Due To Nonorographic Gravity Wave Drag | m s-1 s-1 | accelnogw | tendency_of_eastward_wind_due_to_nonorographic_gravity_wave_drag | time:mean |||||| real | longitude latitude plevs time | atmos | area: areacella | TDNX_P | gp6 | | | | ||
+| Tendency Of Northward Wind Due To Nonorographic Gravity Wave Drag | m s-1 s-1 | accelnogwn | tendency_of_northward_wind_due_to_nonorographic_gravity_wave_drag | time:mean |||||| real | longitude latitude plevs time | atmos | area: areacella | TDNY_P | gp6 | | | | ||
+| Tendency Of Eastward Wind Due To Orographic Gravity Wave Drag | m s-1 s-1 | accelogw | tendency_of_eastward_wind_due_to_orographic_gravity_wave_drag | time:mean |||||| real | longitude latitude plevs time | atmos | area: areacella | TDOX_P | gp6 | | | | ||
+| Tendency Of Northward Wind Due To Orographic Gravity Wave Drag | m s-1 s-1 | accelogwn | tendency_of_northward_wind_due_to_orographic_gravity_wave_drag | time:mean |||||| real | longitude latitude plevs time | atmos | area: areacella | TDOY_P | gp6 | | | | ||
+| Vorticity | s-1 | vort | atmosphere_relative_vorticity ? or is this absolute? | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | VORT | gp6 | | | | ||
+| Density | kg m-3 | rho | air_density | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | DENT_KG_PER_M3 | gp6 | | | | ||
+| Ertel's Potential Vorticity  | K m2 kg-1 s-1 | vorpot | ertel_potential_vorticity | time:mean |||||| real | longitude latitude plevs time | atmos | area: areacella | ERTEL_PV | gp6 ||||||
+| Total Temperature Tendency | K s-1 | tntphy | tendency_of_air_temperature_due_to_model_physics | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | TTP_TOTAL_PHYSICS_HEATING_TEMPERATURE_TENDENCY_K_PER_S | gp6 | | | | | |
+| Temperature Tendency Due To Latent Heating From Deep Convection | K s-1 | tntcnv | tendency_of_air_temperature_due_to_deep_convection | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | TTPC_CONVECTIVE_HEATING_TEMPERATURE_TENDENCY_K_PER_S | gp6 | | | | | |
+| Chemical heating | K s-1 | tntch | tendency_of_air_temperature_due_to_chemical_heating | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | TTPH_TOTAL_CHEMICAL_HEATING_K_PER_S | gp6 | | | | | |
+| Temperature Tendency Due To Longwave Heating | K s-1 | tntlw | tendency_of_air_temperature_due_to_longwave_heating | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | TTPL_TOTAL_LONG_WAVE_COOLING_K_PER_S | gp6 | | | | | |
+| Temperature Tendency Due To Net Radiative Heating | K s-1 | tntnet | tendency_of_air_temperature_due_to_net_radiative_heating | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | TTPN_NET_RADIATIVE_HEATING_TEMPERATURE_TENDENCY_K_PER_S | gp6 | | | | | |
+| Temperature Tendency Due To Shortwave Heating | K s-1 | tntsw | tendency_of_air_temperature_due_to_shortwave_heating | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | TTPS_TOTAL_SOLAR_HEATING_WITHOUT_CHEMICAL_HEATING_K_PER_S | gp6 | | | | | |
+| Temperature Tendency Due To Vertical Diffusion | K s-1 | tntvdiff | tendency_of_air_temperature_due_to_diffusion | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | TTPV_VERTICAL_DIFFUSION_TEMPERATURE_TENDENCY_K_PER_S | gp6 | | | | | |
+| Specific heat capacity at constant pressure. | J K-1 kg-1 | cp | specific_heat_capacity_of_dry_air_at_constant_pressure | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | CP_SPECIFIC_HEAT_CAPACITY_AT_CONSTANT_P_J_PER_K_PER_KG | gp6 | | | | | |
+| Non-orographic GW diffusion coefficient | m2 s-1 | dfgw | atmospheric_diffusion_coefficient_due_to_nonorographic_waves | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | DFGW_NON-OROG_GW_TURBULENT_DIFFUSION_OF_U-WIND_M_PER_S2 | gp6 | | | | | |
+| Day night mask | 1 | dmsk | sunlit_binary_mask | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | DAY_NIGHT_MASK | gp6 | | | | | |
+| Mean molecular mass | g mole-1 | ma | mean_molar_mass_of_air | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | MA_MEAN_MOL_MASS_OF_AIR | gp6 | | | | | |
+| Dry air gas constant | J K-1 kg-1 | rd | specific_gas_constant_of_dry_air | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | RD_DRY_GAS_CONSTANT_J_PER_K_PER_KG | gp6 | | | | | |
+| Gravity | m s-1 s-1 | rg | gravitational_acceleration | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | G_GRAVITY_M_PER_S2 | gp6 | | | | | |
+| Air number density | cm-3 | ro | number_concentration_of_air | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | AIR_NUMBER_DENSITY_MOL_PER_CM3 | gp6 | | | | | |
+| Real geopotential | m2 s-1 s-1 | rphi | geopotential | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | REAL_GEOPOTENTIAL_M2_PER_S2 | gp6 | | | | | |
+| Real height | m | rz | height | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | REAL_HEIGHT_M | gp6 | | | | | |
+| Total Physics Zonal Wind Tendency | m s-1 s-1 | tnmmuphy | tendency_of_eastward_wind_due_to_model_physics | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | UTP_TOTAL_PHYSICS_TENDENCY_ON_U_WIND_M_PER_S2 | gp6 | | | | | |
+| Total GWD tendency | m s-1 s-1 | tnmmugwd | tendency_of_eastward_wind_due_to_gravity_wave_drag | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | UTPGW_TOTAL_GRAVITY_WAVE_DRAG_ON_ZONAL_WIND_M_PER_S2 | gp6 | | | | | |
+| Orographic GWD tendency | m s-1 s-1 | tnmmuogwd | tendency_of_eastward_wind_due_to_orographic_gravity_wave_drag | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | UTPG_OROGRAPHIC_GRAVITY_WAVE_DRAG_ON_ZONAL_WIND_M_PER_S2 | gp6 | | | | | |
+| Ion drag zonal wind tendency | m s-1 s-1 | tnmmuid | tendency_of_eastward_wind_due_to_ion_drag | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | UTPI_ION_DRAG_ON_ZONAL_WIND_M_PER_S2 | gp6 | | | | | |
+| Non-orographic GWD tendency | m s-1 s-1 | tnmmunogwd | tendency_of_eastward_wind_due_to_nonorographic_gravity_wave_drag | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | UTPN_NON-OROGRAPHIC_GRAVITY_WAVE_DRAG_ON_ZONAL_WIND_M_PER_S2 | gp6 | | | | | |
+| physics vertical diffusion drag acting on the zonal wind | m s-1 s-1 | tnmmuvd | tendency_of_eastward_wind_due_to_diffusion | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | UTPV_VERTICAL_DIFFUSION_DRAG_ON_ZONAL_WIND_M_PER_S2 | gp6 | | | | | |
+| Total GWD tendency | m s-1 s-1 | tnmmvgwd | tendency_of_northward_wind_due_to_gravity_wave_drag | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | VTPGW_TOTAL_GW_TENDENCY_ON_V_WIND_M_PER_S2 | gp6 | | | | | |
+| Orographic GWD tendency | m s-1 s-1 | tnmmvogwd | tendency_of_northward_wind_due_to_orographic_gravity_wave_drag | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | VTPG_OROGRAPHIC_GW_TENDENCY_ON_V_WIND_M_PER_S2 | gp6 | | | | | |
+| Non-orographic GWD tendency | m s-1 s-1 | tnmmvnogwd | tendency_of_northward_wind_due_to_nonorographic_gravity_wave_drag | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | VTPN_NON-OROGRAPHIC_GW_TENDENCY_ON_V_WIND_M_PER_S2 | gp6 | | | | | |
+| Total physics meridional wind tendency | m s-1 s-1 | tnmmvphy | tendency_of_northward_wind_due_to_model_physics | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | VTP_TOTAL_PHYSIC_TENDENCY_ON_V_WIND_M_PER_S2 | gp6 | | | | | |
+| Vertical wind | m s-1 | wa | upward_air_velocity | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | WE_EULERIAN_VERTICAL_VELOCITY_M_OVER_S_RD_G_FIXED | gp6 | | | | | |
+| Vertical wind | m s-1 | wav | upward_air_velocity | time:mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | WE_EULERIAN_VERTICAL_VELOCITY_M_PER_S_RD_G_VARIABLE | gp6 | | | | | |
+
+---++++ In CMOR Table 6hrPlev: Atmospheric zonal mean fields on pressure levels.
+
+%EDITTABLE{}% 
+%TABLE{tableborder='2' sort='off' caption='In CMOR Table 6hrPlev: Atmospheric zonal mean fields on pressure levels.'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *time series suffix* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* ||
+| EP Flux Divergence  | DU | acceldiv | ep_flux_divergence | time:mean |||||| real | latitude plevs time | atmos | area: areacella | EP_FLUX_DIVERGENCE | xp6 ||||||
+| Meridional Component EP Flux  | DU | fy | meridional_component_ep_flux | time:mean |||||| real | latitude plevs time | atmos | area: areacella | MERIDIONAL_COMPONENT_EP_FLUX | xp6 ||||||
+| Meridional Heat Flux  | DU | vptp | meridional_heat_flux | time:mean |||||| real | latitude plevs time | atmos | area: areacella | MERIDIONAL_HEAT_FLUX | xp6 ||||||
+| Northward Transformed Eulerian Mean Air Velocity  | m s-1 | vstar | northward_transformed_eulerian_mean_air_velocity | time:mean |||||| real | latitude plevs time | atmos | area: areacella | RESIDUAL_MERIDIONAL_VELOCITY | xp6 ||||||
+| Upward Transformed Eulerian Mean Air Velocity  | m s-1 | wstar | upward_transformed_eulerian_mean_air_velocity | time:mean |||||| real | latitude plevs time | atmos | area: areacella | RESIDUAL_VERTICAL_VELOCITY | xp6 ||||||
+| Vertical Component EP Flux  | DU | fz | vertical_component_ep_flux | time:mean |||||| real | latitude plevs time | atmos | area: areacella | VERTICAL_COMPONENT_EP_FLUX | xp6 ||||||
+
+<nop> -- Main.YanjunJiao - 2013-04-05

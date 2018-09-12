@@ -1,0 +1,64 @@
+%META:TOPICINFO{author="WarrenLee" date="1392340716" format="1.1" version="1.3"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+---+ OGCM4.2 Documenting Runs for Freezing Cycle #2 (December 2013)
+
+<pre>
+<span style="font-size: 11pt; font-family: courier-bold; color: black"> 
+
+Model Descriptions:
+
+CUX => CanESM4.1 control run (from CRC_3000_m12)
+CSA => Modified CUX to allow for different ocean mixing (from CRC_3000_m12)
+CSF => Modified CUX arctic bathymetry (to remove the Arctic
+       problem with barotropic streamfunction (PSIB), which led to
+       ocean carbon  - drtsafe difficulties). 
+       Also for CSF,  return the DRTSAFE parameters back to the
+       original set as used in AR5. (from CRC_3400_m12)
+CSM => Modified mixing from CSA and modified Arctic bathymetry from CSF
+       (from CSA_4400_m12)
+
+---------------------------------------------------------------------------------------------------------------
+
+NetCDF Data available as of Feb 12, 2014 
+
+CUX:   Hadar  4451m01->4950m12
+CSA:   Spica  4701m01->5000m12
+CSF:    Hadar N/A (Do we bother to provide this?)
+CSM:    Hadar N/A (Intention is to provide all that is available once holes are fixed)
+
+In Dorval on the CNFS:
+/users/tor/acrn/rwl/data_cnfs/piControl-cux/
+/users/tor/acrn/rwl/data_cnfs/piControl-csa/
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Current model year and data in CCCma format (in addition to the netCDF data above):
+
+CUX : Completed year 4956
+CSA : Completed year 5130  5001->5030, 5041->5130
+   Being fixed:  5031->5040 then ask Yanjun to finish processing to NetCDF @5200
+CSF : Completed year 5095  4611->4690,  5021->5090
+   Missing: 4691->5020 (we will not fill these in)
+CSM : Completed year 4876  4601->4770, 4781->4790, 4801->4870
+   Being fixed: 4771->4780, 4791->4800 
+
+ 
+
+---------------------------------------------------------------------------------------------------------------------
+
+For Discussion on Feb 13, 2014:
+
+1) How far does the OGCM group think to run these models?
+   -> CUX :  Finish to year 5000 (now at 4956) to have 2000 year run, last 500+ in NetCDF 
+   -> CSA :  Finish to year 5200 (now at 5130) to have 2200 year run, last 500 in NetCDF
+   -> CSF :  Finish to year 5100? It is similar to another run by the AGCM group
+                   maybe just convert what we have to NetCDF w/o fixing holes?
+   -> CSM :   Keep running to 5200? This gives 800 years plus 600 years of NetCDF
+
+
+
+</pre>
+
+
+
+-- Main.WarrenLee - 2013-09-12

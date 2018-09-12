@@ -1,0 +1,25 @@
+%META:TOPICINFO{author="YanjunJiao" date="1415300415" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="HIATUS_Oyr"}%
+[[HIATUSExperiments][HIATUS Experiments]]
+
+||[[HIATUS_fx][fx]]|[[HIATUS_Oclim][Oclim]]|[[HIATUS_Oyr][Oyr]]|[[HIATUS_Amon][Amon]]|[[HIATUS_Omon][Omon]]|[[HIATUS_Lmon][Lmon]]|[[HIATUS_LImon][LImon]]|[[HIATUS_OImon][OImon]]|[[HIATUS_aero][aero]]|[[HIATUS_day][day]]|[[HIATUS_Zmon][Zmon]]|
+
+---+++ CMOR Table LImon: Monthly Mean Land Cryosphere Fields
+
+(All fields should be saved on the atmospheric grid; unless otherwise indicated, values are averaged over only the land portion of each grid cell and report 0.0 where land fraction is 0.)
+
+%EDITTABLE{}% 
+%TABLE{sort="off" caption="CMOR Table LImon: Monthly Mean Land Cryosphere Fields"}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Snow Area Fraction | % | snc | surface_snow_area_fraction | time: mean | | | | | | real | longitude latitude time | landIce land | area: areacella | FN | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | FN_100 | | |
+| Surface Snow Amount | kg m-2 | snw | surface_snow_amount | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | SNO DATA_DESCRIPTION | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/maskocean][maskocean]] | SNO_LAND | mask out ocean MASK!=0 from DATA_DESCRIPTION | |
+| Snow Depth | m | snd | surface_snow_thickness | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | ZN | gp | | | sk:change ZN/FN to ZN | |
+| Liquid Water Content of Snow Layer | kg m-2 | lwsnl | liquid_water_content_of_snow_layer | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | N/A | N/A | | | | |
+| Snow Soot Content | kg m-2 | sootsn | soot_content_of_surface_snow | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | N/A | N/A | | | | |
+| Snow Age | day | agesno | age_of_surface_snow | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | N/A | N/A | | | | |
+| Snow Internal Temperature | K | tsn | temperature_in_surface_snow | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | TN | gp | | | | |
+| Surface Snow Melt | kg m-2 s-1 | snm | surface_snow_melt_flux | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | SMLT DATA_DESCRIPTION | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/maskocean0][maskocean0]] | SMLT_LAND | mask out ocean. Changed Oct 19, 2011(by Slava Kharin) | |
+| Surface Snow and Ice Sublimation Flux | kg m-2 s-1 | sbl | surface_snow_and_ice_sublimation_flux | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | QFN | gp | | | | |
+| Downward Heat Flux into Snow Where Land over Land | W m-2 | hfdsn | surface_downward_heat_flux_in_snow | time: mean area: mean where land | | | | | down | real | longitude latitude time | landIce land | area: areacella | N/A | N/A | | | is it radiative or total? top or bottom of snow layer? | |
+| Permafrost Layer Thickness | m | tpf | permafrost_layer_thickness | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | N/A | N/A | | | | |
+| Liquid Water Content of Permafrost Layer | kg m-2 | pflw | liquid_water_content_of_permafrost_layer | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | N/A | N/A | | | | |

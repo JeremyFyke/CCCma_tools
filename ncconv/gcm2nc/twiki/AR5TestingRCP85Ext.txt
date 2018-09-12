@@ -1,0 +1,3 @@
+%META:TOPICINFO{author="LarrySolheim" date="1298498703" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="AR5"}%
+Netcdf files containing time series for the RCP8.5 extension to 2300 (run IHE) which died in year 2172 are found in *[[file:///rb40/data/AR5/netcdf_testing/CMIP5/output/CCCma/CanESM2/rcp85/mon/][/rb40/data/AR5/netcdf_testing/CMIP5/output/CCCma/CanESM2/rcp85/mon/]]* and subdirectories therein.

@@ -1,0 +1,227 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1529949973" format="1.1" version="1.581"}%
+%META:TOPICPARENT{name="StartPage"}%
+_Please see [[TWiki.CalendarPlugin][Calendar Plugin]] for an explanation of how the "MyCalendar" plugin works_ [[MyCalendar2][To Calendar for Equipment Reservations]]
+
+%TWISTY{showlink="Table of Contents..."}% %TOC% %ENDTWISTY%
+
+---+++ The bullets below refer to the coding that was used to compile that Calendar. Please disregard.
+---++++ Recurring Events
+   * E Mon 06 Jan 2014 - 10:00am /12pm NEMO Tech meeting (Scinocca)
+
+  
+   * E Tue - 10am /1pm Technical support meeting (Scinocca)
+   * E Tue - 2:30pm /3:00pm Coffee Talks (Joe)
+
+
+   * E14 13 Apr 2016 - 10am/1pm Atmospheric Physics (Knut)
+   * E14 6 Apr 2016 - 10am/1pm Land Surface Processes (Vivek)
+   * E14 29 Jan 2014 - 1:30-3:30pm SIP Meeting - (Bill Merryfield)
+
+   * E14 21 Apr 2016 - 11am-12pm CRDSeminar (Gillett)
+   * E14 24 May 2018 - 1:00-3:00pm OGCM/climate meeting - (Neil, Oleg)
+   * E14 17 May 2018 - 1:00-3:00pm Ocean Carbon - (Jim Christian)
+
+
+   * E Fri - 10:30am /1pm RCM meeting (Scinocca)
+
+
+---++++ One-Time Events
+<!--  * 25 Apr 2014 - 11:00-12:00 OHS Committee %RED% RESCHEDULED %ENDCOLOR% (Mike Berkley) --> 
+
+<!--  
+   * 04 Dec 2015 - 9:00am - 10:30am Test for Human Resources Branch MSC (Petersen)
+   * 09 Dec 2015 - 9:30am - 2:00pm CRD videoconference meeting (Tiffany for Nathan)
+   * 10 Dec 2015 - 9:30pm - 2:00pm CRD videoconference meeting (Tiffany for Nathan)
+   * 09 Dec 2015 - 3:00pm - 4:00pm database/twiki/diagnostics development meeting (James)
+   * 18 Jan 2016 - 10:00pm - 5:00pm Meeting with Ulrike Lohmann (Knut)
+   * 13 Jan 2016 - 10:00am - 11:00am CRD videoconference meeting (Tiffany for Vivek)
+   * 15 Jan 2016 - 11:00am - 12:00pm IPCC videoconference meeting (Tiffany for Greg)
+   * 15 Jan 2016 - 1:00pm - 2:00pm IPCC videoconference meeting (Tiffany for Greg)
+   * 19 Jan 2016 - 10:00am - 11:00am  WSTD Videoconference Seminar: Water Security and the Science Agenda - Howard Wheater (Tiffany for all staff)
+   * 19 Jan 2016 - 3:00pm - 5:00pm Intermediate French Class (Beauregard)
+   * 26 Jan 2016 - 3:00pm - 5:00pm Intermediate French Class (Beauregard)
+   * 29 Jan 2016 - 11:00am - 12:00pm Coordinating PC work in CRD (Tiffany for Marjorie)
+   * 04 Feb 2016 - 12:00pm - 1:00pm PSAC AGM (Tiffany)
+   * 08 Feb 2016 - 9:30am - 11:00am Vivek and Reinel, co-op student interviews
+   * 09 Feb 2016 - 10:00am - 11:00am Prep for Bureau Meeting (Tiffany for Greg)
+   * 09 Feb 2016 - 11:00am - 12:30pm  Embedded CS meeting (Warren, Fouad, Mike, Nathan)
+   * 09 Feb 2016 - 10:00am - 1:00pm (Tech meeting postponed Scinocca)
+   * 11 Feb 2016 - 9:30am - 11:00am Vivek and Reinel, co-op student interviews
+   * 23 Feb 2016 - 8:00am - 10:00am UVic A/V (Mike)
+   * 23 Feb 2016 - 1:30pm - 3:00pm Regional DG meeting (Tiffany for Nathan)
+   * 07 Mar 2016 - 10:30am - 11:30am Year-end meeting discussion with Downsview (Tiffany)
+   * 08 Mar 2016 - 11:00am - 1:00pm CRD MC meeting (Tiffany for Nathan)
+   * 08 Mar 2016 - 3:00pm - 5:00pm Intermediate French Class (Beauregard)
+   * 10 Mar 2016 - 9:30am - 11:00am Special AGCM development meeting (Scinocca)
+   * 17 Mar 2016 - 9:30am - 11:00am Special AGCM development meeting (Scinocca)
+   * 22 Mar 2016 - 8:00am - 5:00pm Media Training session (Tiffany for Nathan)
+   * 31 Mar 2016 - 12:15pm - 1:00pm SEOS/CCCMA/WCIRC meeting (Tiffany for Nathan)
+   * 04 Apr 2016 - 10:00am - 1:00pm Exam and interview for MSC (Tiffany)   
+   * 08 Apr 2016 - 1:30pm - 3:30pm Test for Human Resources - Procurement & Contracting Officer (Petersen)
+   * 06 Apr 2016 - 9:45am - 1:00pm Selection process number: 15-DOE-IA-ST-ONT-AA-50061 - Interview (Tiffany for Nathan)
+   * 07 Apr 2016 - 9:45am - 1:00pm Selection process number: 15-DOE-IA-ST-ONT-AA-50061 - Interview (Tiffany for Nathan)
+   * 15 Apr 2016 - 02:00pm - 4:00pm Tutorial on validate (David Fallis)
+   * 18 Apr 2016 - 11:00am - 1:00pm CRD MC meeting (Tiffany for Nathan) (NEMO Tech moved 10am-11am)
+   * 21 Apr 2016 - 12:00pm - 1:30pm ECCC NRC CRD meeting (Tiffany for Nathan) (OGCM moved 1:30pm-2:30pm)
+   * 27 Apr 2016 - 2:30pm - 3:30pm CRD seminar with Marjorie (Tiffany for Nathan)
+   * 3 May 2016 - 12:00pm - 1:30pm Telecon with CMC to discuss GEM hindcasts (Bill)
+   * 10 May 2016 - 9:30am - 10:30am CCCma / CCAR review discussion (Tiffany for Nathan) 
+   * 12 May  2016 - 9:30am - 11:00am Special AP development meeting (Knut) 
+   * 18 May 2016 - 10:30am -11:30am AED Training (Mike - videoconference)
+   * 18 May 2016 - 10:30am -11:30am Land surface meeting cancelled this week
+   * 2 Jun 2016 - 9:30pm - 12:30pm Seasonal Forum (Bill)
+   * 16 May 2016 - 9:30am - 11:30am French Beginner level (Tiffany)
+   * 16 Jun 2016 - 9:30am - 11:30am French Beginner level (Tiffany)
+   * 30 May 2016 - 9:30am - 11:30am French Beginner level (Tiffany)
+   * 06 Jun 2016 - 9:30am - 11:30am French Beginner level (Tiffany)
+   * 13 Jun 2016 - 9:30am - 11:30am French Beginner level (Tiffany)
+   * 20 Jun 2016 - 9:30am - 11:30am French Beginner level (Tiffany)
+   * 27 Jun 2016 - 9:30am - 11:30am French Beginner level (Tiffany)
+   * 16 May 2016 - 11:30am - 1:30pm French Advanced level (Tiffany)
+   * 16 Jun 2016 - 11:30am - 1:30pm French Advanced level (Tiffany)
+   * 30 May 2016 - 11:30am - 1:30pm French Advanced level (Tiffany)
+   * 06 Jun 2016 - 11:30am - 1:30pm French Advanced level (Tiffany)
+   * 13 Jun 2016 - 11:30am - 1:30pm French Advanced level (Tiffany)
+   * 20 Jun 2016 - 11:30am - 1:30pm French Advanced level (Tiffany)
+   * 27 Jun 2016 - 11:30am - 1:30pm French Advanced level (Tiffany)
+   * 17 May 2016 - 3:00pm - 5:00pm French Intermediate level (Tiffany)
+   * 31 May 2016 - 3:00pm - 5:00pm French Intermediate level (Tiffany)  
+   * 14 Jun 2016 - 3:00pm - 5:00pm French Intermediate level (Tiffany)
+   * 28 Jun 2016 - 3:00pm - 5:00pm French Intermediate level (Tiffany)
+   * 27 May 2016 - 1:30am - 3:30pm Interview and Exam for HR (Tiffany)
+   * 09 Jun 2016 - 11:00am - 1:00pm Interview for Climate Processes Section (Tiffany)
+   * 13 Jun 2016 - 1:30pm - 2:00pm Window frosting installation (Tiffany) 
+   * 30 Jun 2016 - 10:30am - 12:00pm Interview for PC-02 position with ESB (Tiffany)
+   * 06 Jul 2016 - 9:00am - 5:00pm Supercomputer training (Tiffany for Nathan)
+   * 07 Jul 2016 - 9:00am - 5:00pm Supercomputer training (Tiffany for Nathan)
+   * 08 Jul 2016 - 9:00am - 5:00pm Supercomputer training (Tiffany for Nathan)
+   * 15 Aug 2016 - 12:30pm - 2:15pm Interview for CEAA (Tiffany)
+   * 15 Sep 2016 - 1:00pm - 2:30pm Web Renewal (Nathan) -> ocean carbon moved
+   * 22 Sep 2016 - 10:00am - 12:00pm Special AP meeting (Knut)
+   * 28 Sep 2016 - 9:00am - 10:00am Digital Communication of Climate Change Information (Nathan)
+   * 04 Oct 2016 - 14:30am - 16:00pm CCDS WET Update (Mike)
+   * 05 Oct 2016 - 9:00am - 10:00pm CCDS - Add pages (Mike)
+   * 06 Oct 2016 - 9:00am - 10:00pm CCDS - visualization template (Mike)
+   * 26 Oct 2016 - 10:00am - 12:00pm CMIP6 meeting  (John S)
+   * 06 Oct 2016 - 10:00am - 12:00pm Special AP meeting (Knut)
+   * 17 Oct 2016 - 12:30pm - 2:00pm Interview for HR (Tiffany)
+   * 20 Oct 2016 - 10:00am - 12:00pm Special AP meeting (Knut)
+   * 03 Nov 2016 - 10:00am - 12:00pm Special AP meeting (Knut)
+   * 09 Nov 2016 - 1:00pm - 3:00pm  $RUNPATH meeting (Neil)
+   * 11 Nov 2016 - 9:00am - 5:00pm  Rememberance Day
+   * 23 Nov 2016 - 13:30pm - 16:00pm  Discussion on model/code/data/library management (Neil)
+   * 29 Nov 2016 - 10:30am - 12:00pm  SC Review (Luc Corbeil + Alain St Denis)
+   * 30 Nov 2016 - 10:30am - 12:00pm  SC Review (Luc Corbeil + Alain St Denis)
+   * 8 Dec 2016 - 10:00am - 11:30pm  CLASS-CTEM meeting (Vivek)
+   * 15 Dec 2016 - 9:00am - 11:00am Interview for HR (Tiffany)
+   * 19 Dec 2016 - 1:00pm - 3:00pm Beginners French (Petersen)
+   *  5 Jan 2017 - 10:00am - 11:30am CLASS-CTEM meeting (Vivek)
+   * 12 Jan 2017 - 12:00pm - 2pm Video conference with Marjorie (Vivek)
+   * 19 Jan 2017 - 8:30am - 1:00pm MSC ADM's Grimes Regional Visit to Victoria (Tiffany for Greg)
+   * 30 Jan 2017 - 1:00pm - 2:30pm WCRP teleconference (Tiffany for George)
+   * 15 Feb 2017 - 1:00pm - 2:00pm Marjorie, Nathan, Scinocca, Vivek, Knut (Tiffany for Jonathan)
+   * 23 Feb 2017 - 3:00pm - 4:00pm Atmospheric Circulation Response to Anthropogenic Forcings:from Annular Modes to Synoptic Activity (Fyfe)
+   * 13 Mar 2017 - 9:00am - 5:00pm Interviews and exams (Tiffany)
+   * 16 Mar 2017 - 9:00am - 5:00pm Interviews and exams (Tiffany)
+   * 17 Mar 2017 - 8:30am - 10:00am Interviews and exams (Tiffany)
+   * 17 Mar 2017 - 1:30pm - 3:00pm Co-op Interviews (Joe)
+   * 21 Mar 2017 - 1:30pm - 3:30pm CHPR presentation Charles Schwartz (Fouad)
+   * 6 Apr 2017 - 10:00am - 13:00pm Seasonal Forecast Forum (Bill)
+   * 13 Apr 2017 - 11:00am - 1:00pm ECCC Innovation discussion (Neil)
+   * 20 Apr 2017 - 9:00am - 1:30pm Interviews (Tiffany)
+   * 20 Apr 2017 - OGCM meeting cancelled
+   * 21 Apr 2017 - 9:00am - 12:00pm Interviews (Tiffany)
+   * 24 Apr 2017 - 9:00am - 3:00pm DG visit, various meetings (Tiffany)
+   * 26 Apr 2017 - 1:30pm - 2:30pm Conference system (Warren/Fouad)
+   * 26 Apr 2017 - 4:30pm - 5:00pm PIPSC meeting (Knut)
+   * 28 Apr 2017 - 10:30am - 2:15pm Interviews (Nathan)
+   * 4 May 2017 - 10:45am - 12:45pm (Fyfe)
+   * 9 May 2017 - 2:00pm - 2:30pm (Warren - ocean carbon)
+   * 11 May 2017 - 10:30am - 12:30pm HPNLS presentation by Daniel Pelissier (Fouad)
+   * 25 May 2017 - 11:00am - 1:00pm Budget, Priorities and Climate Services Program (Marjorie)
+   * 23 Jun 2017 - 1:00pm - 2:30pm interviews for co-op students from UVIC (Tiffany for Regional Director General’s Office) 
+   * 18 Jul 2017 - 8:30am - 2:00pm video interviews for land surface RES position (Vivek and Joe)
+   * 19 Jul 2017 - 8:30am - 2:00pm video interviews for land surface RES position (Vivek and Joe)
+   * 20 Jul 2017 - 8:30am - 2:00pm video interviews for land surface RES position (Vivek and Joe)
+   * 24 Jul 2017 - 1:30pm - 3:00pm meeting with visitors to CCCma  (John and Norm)
+   * 25 Jul 2017 - 10:00am - 12:00pm video interviews for land surface RES position (Vivek and Joe)
+   * 18 Sep 2017 - 10:00am - 12:00pm "hpcarchive" workshop by Daniel Pelissier & Antoine Lebel (Fouad)
+   * 28 Sep 2017 - 10:00am - 1:00pm Seasonal Forum meeting (Bill)
+   * 28 Nov 2017 - 10:30am - 12:00pm Respect Day (Tiffany)
+   * 4 Dec 2017 - 12:30 pm - 12:45 pm - Vivek to test video conferencing system with Anne
+   * 7 Dec 2017 - 9:00am - 11:00am ASTD student seminar series (Tiffany for Vivek)
+   * 7 Dec 2017 - 10:30am - 12:00pm <b>RES interview (Vivek and Joe)</b>
+   * 14 Dec 2017 - 9:00am - 11:00am ASTD student seminar series (Tiffany for Vivek)
+   * 21 Dec 2017 - 9:00am - 11:00am ASTD student seminar series (Tiffany for Vivek)
+   * 18 Dec 2017 - 9:00am - 1:00pm <b>RES interview (Vivek and Joe)</b>
+   * 19 Dec 2017 - 9:00am - 10:30am <b>RES interview (Vivek and Joe), John to start 30 minutes late</b>
+   * 20 Dec 2017 - 10:00am - 11:00am <b>RES interview (Vivek and Joe)</b>Knut knows.
+   * 05 Jan 2018 - 12:00pm - 12:30pm CRD HPC Meeting (Tiffany for Nathan)
+   * 05 Jan 2018 - 12:30pm - 1:30pm Section Meeting (Tiffany for Nathan)
+   * 08 Jan 2018 - 11:30am - 1:30pm CRD seminar with Marjorie (Tiffany for Nathan)
+   * 18 Jan 2018 - 1:00pm - 2:30pm CRD seminar with Marjorie (Tiffany for Nathan)
+   * 23 Jan 2018 - 2:15pm - 2:45pm SEOS candidates group meeting - Hansi Singh (Tiffany for John Fyfe)
+   * 25 Jan 2018 - 10:00am - 1:00pm Seasonal Forum meeting (Bill)
+   * 02 Feb 2018 - 2:15pm - 2:45pm SEOS candidates group meeting - Kelly McCusker (Tiffany for John Fyfe)
+   * 05 Feb 2018 - 12:00pm - 3:00pm Project meeting with UofT (Knut and John F.)
+   * 06 Feb 2018 - 2:15pm - 2:45pm SEOS candidates group meeting - Sarah Larson (Tiffany for John Fyfe)
+   * 09 Feb  2018 - 2:15pm - 2:45pm SEOS candidates group meeting - Angie Pendergrass (Tiffany for John Fyfe)
+   * 08 Mar  2018 - 10:00am - 11:15am Meeting with MSC's ADM (Tiffany for Nathan)
+   * 14 Mar  2018 - 1:30pm - 3:30pm special SIP meeting (Bill)
+   * 16 Apr  2018 - 8:00am - 9:00am ECCC Career Progression Committee for Research Scientists (Tiffany for John Fyfe)
+   * 16 Apr 2018 - 1:30pm - 4:00pm Adam Bourassa visit (Knut)
+   * 26 Apr 2018 - 10:00am - 1:00pm Seasonal Forum (Bill)
+   * 20 Jun 2018 - 1:30pm - 3:30pm SIP meeting (Bill)
+   * 21 Jun 2018 - 10:30am - 1:00pm RCM meeting (John Scinocca)
+   * 22 Jun 2018 - 10:00am - 1:00pm CMIP6 data request meeting (John Scinocca)
+   * 26 Jun 2018 - 1:30pm - 4:00pm Aerosol projects discussion (Knut von Salzen)
+
+ -->
+
+---+++ June 2018
+%CALENDAR{month="6" year="2018" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ July 2018
+%CALENDAR{month="7" year="2018" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ August 2018
+%CALENDAR{month="8" year="2018" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ September 2018
+%CALENDAR{month="9" year="2018" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ October 2018
+%CALENDAR{month="10" year="2018" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ November 2018
+%CALENDAR{month="11" year="2018" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ December 2018
+%CALENDAR{month="12" year="2018" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ january 2019
+%CALENDAR{month="1" year="2019" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ February 2019
+%CALENDAR{month="2" year="2019" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ March 2019
+%CALENDAR{month="3" year="2019" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ April 2019
+%CALENDAR{month="4" year="2019" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ May 2019
+%CALENDAR{month="5" year="2019" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ June 2019
+%CALENDAR{month="6" year="2019" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ July 2019
+%CALENDAR{month="7" year="2019" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ August 2019
+%CALENDAR{month="8" year="2019" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ September 2019
+%CALENDAR{month="9" year="2019" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ October 2019
+%CALENDAR{month="10" year="2019" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ November 2019
+%CALENDAR{month="11" year="2019" bgcolor="white" showweekdayheaders="1" nowrap="1" contentcolor=#"cyan" aslist=0}%
+---+++ December 2019
+
+
+%META:FILEATTACHMENT{name="latexa4528bcde6b96813eb636a9900b5d049.png" attr="h" autoattached="1" comment="" date="1161903125" path="latexa4528bcde6b96813eb636a9900b5d049.png" size="515" user="Main.MarkHatherly" version="1"}%
+%META:FILEATTACHMENT{name="latexd242ae0741af9bace210a09bbfd63e8a.png" attr="h" autoattached="1" comment="" date="1161903126" path="latexd242ae0741af9bace210a09bbfd63e8a.png" size="186" user="Main.MarkHatherly" version="1"}%
+%META:FILEATTACHMENT{name="latex5bd49316ec80fb1c72f695ffc1113dc7.png" attr="h" autoattached="1" comment="" date="1161990414" path="latex5bd49316ec80fb1c72f695ffc1113dc7.png" size="33533" user="Main.MarkHatherly" version="1"}%
+%META:FILEATTACHMENT{name="latex9bdb81c0af274a762d5190c1f928f8c1.png" attr="h" autoattached="1" comment="" date="1161903125" path="latex9bdb81c0af274a762d5190c1f928f8c1.png" size="257" user="Main.MarkHatherly" version="1"}%
+%META:FILEATTACHMENT{name="latex4d6a8de1fc8fea8e42905c2f1905cffe.png" attr="h" autoattached="1" comment="" date="1161903125" path="latex4d6a8de1fc8fea8e42905c2f1905cffe.png" size="192" user="Main.MarkHatherly" version="1"}%
+%META:FILEATTACHMENT{name="latex197c37707eed6e216e937c6e57f9c689.png" attr="h" autoattached="1" comment="" date="1161903125" path="latex197c37707eed6e216e937c6e57f9c689.png" size="197" user="Main.MarkHatherly" version="1"}%
+%META:FILEATTACHMENT{name="latexc1067a24ce1e0a5f24b6d1fd590e73c9.png" attr="h" autoattached="1" comment="" date="1161903126" path="latexc1067a24ce1e0a5f24b6d1fd590e73c9.png" size="186" user="Main.MarkHatherly" version="1"}%
+%META:FILEATTACHMENT{name="latexc12db3bc2dcc4b0cb10b122d65504c24.png" attr="h" autoattached="1" comment="" date="1161903442" path="latexc12db3bc2dcc4b0cb10b122d65504c24.png" size="436" user="Main.MarkHatherly" version="1"}%

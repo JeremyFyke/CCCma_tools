@@ -1,0 +1,125 @@
+#!/bin/ksh -ex
+
+runid=$1
+runid=rsk143
+runid=rsk140
+
+case $runid in
+  rsktmp) pfx=mc; load_start_year=2951; load_stop_year=2951 ;; 
+  rsk143) pfx=mc; load_start_year=2951; load_stop_year=2951 ; load_start_month=06; load_stop_month=08; sfxlist="gs ss" ;;
+
+  rsk140) pfx=dc; load_start_year=2007; load_stop_year=2007 ; load_start_month=09; load_stop_month=12;;
+
+  tmp140) pfx=sc; load_start_year=2007; load_stop_year=2007 ;; 
+
+       *) echo "ERROR: runid=$runid is not defined"; exit 1
+esac
+
+# set default. empty sfxlist means all suffixes will be loaded
+sfxlist=${sfxlist:=""}
+
+# defautly, all 12 months will be loaded
+load_start_month=${load_start_month:=01}
+load_stop_month=${load_stop_month:=12}
+
+# construct timestamp 
+typeset -Z2 m1 m2
+typeset -Z4 year
+year=$load_start_year
+while [[ $year -le $load_stop_year ]]; do
+  m1=${load_start_month}
+  m2=12
+  [[ $year == ${load_stop_year} ]] && m2=${load_stop_month}
+  while [[ $m1 -le $m2 ]]; do
+    timestamp="$timestamp ${year}_m${m1}"
+    m1=$((m1+1))
+  done
+  year=$((year+1))
+done
+
+[[ -z $timestamp ]] && { echo "ERROR: timestamp is empty"; exit 1 ; } 
+#-----------------------------
+dirwork=$RUNPATH/gcm2nc/$runid
+mkdir -p $dirwork
+cd $dirwork
+
+if [[ ${pfx} == @(m?|d?) ]]; then
+  for stamp in $timestamp ; do
+    fnamlist=""
+    if [[ -n ${sfxlist} ]]; then
+      for sfx in $sfxlist; do
+        arcfile=${pfx}_${runid}_${stamp}_${sfx}
+        arclist=$(hpcarchive -U -p crd_cccma -x -f ${arcfile} -l|awk '{print $7}')
+        fnamlist="$fnamlist $arclist"
+      done
+    else
+      arcfile=${pfx}_${runid}_${stamp}
+      arclist=$(hpcarchive -U -p crd_cccma -x -f ${arcfile} -l|awk '{print $7}')
+      fnamlist="$fnamlist $arclist"
+    fi
+
+    # retrive archive from hpnls
+    for fnam in $fnamlist; do
+      (hpcarchive -U -p crd_cccma -f $fnam -r) &
+    done
+    wait
+
+    # save data to database
+    for fnam in $fnamlist; do
+      arcfile=$(basename ${fnam})
+      mv -f $fnam ${dirwork}/${arcfile}.867
+      fdb delete $arcfile 867 || :
+      fdb save $dirwork/${arcfile}.867
+    done
+
+    # clean up
+    for fnam in $fnamlist; do
+      arcname=$(dirname  ${fnam})
+      rm -rf $arcname
+    done
+  done
+elif [[ ${pfx} == @(s?|p?) ]]; then
+  chunk_size=10   #load size in years for each job; don't have to be the chunk size of the archives
+  chunk_start_year=${chunk_start_year:=$load_start_year}
+  while [[ $chunk_start_year -le $load_stop_year ]]; do
+    chunk_stop_year=$((chunk_start_year+chunk_size-1))
+    [[ chunk_stop_year -gt $load_stop_year ]] && chunk_stop_year=$load_stop_year
+  
+    arcfind=$(hpcarchive -U -p crd_cccma -x -c ${pfx}_${runid}_ -l |awk '{print $7}')
+    for arcname in $arcfind; do
+      range=${arcname#*${pfx}_${runid}_}
+      range=${range#block_}
+      year1=`echo $range|cut -d_ -f1|cut -c1-4`
+      year2=`echo $range|cut -d_ -f2|cut -c1-4`
+  
+      if [[ $year1 -le $chunk_stop_year && $year2 -ge $chunk_start_year ]]; then
+        (hpcarchive -U -p crd_cccma  -c ${arcname} -r)&
+        arclist="$arclist $arcname"
+      fi
+    done
+    wait
+
+    # save data to database
+    for arcname in $arclist; do
+      cd $dirwork/$arcname
+      for fnam in $(ls ${pfx}_${runid}_*); do
+        mv -f $fnam ${dirwork}/${fnam}.867
+        fdb delete $fnam 867 || :
+        fdb save $dirwork/${fnam}.867
+      done
+    done
+
+    # clean up
+    cd $dirwork
+    for arcname in $arclist; do
+      rm -rf $arcname
+    done
+    chunk_start_year=$((chunk_stop_year+1))
+  done
+fi
+
+
+
+
+
+

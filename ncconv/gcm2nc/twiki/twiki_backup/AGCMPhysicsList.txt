@@ -1,0 +1,44 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1425401250" format="1.1" version="1.45"}%
+%META:TOPICPARENT{name="PhysicsDevelopment"}%
+*Instructions*: To add an item to this "todo"-list, click on "Edit" at the bottom of the table and then click on "Add row". Fill out the field that describes the item and add names of relevant persons (if available). Include links to additional pages if necessary. Do not delete any items. The group will decide whether items can be taken off the list and will also make decisions regarding work priorities (in "comments"). Items will be archived <a href="AGCMChangesList">here</a> after the end of each model development cycle.
+
+%EDITTABLE{ header="|*N°*|*Short description*|*Comments*|*Author*|*Creation date*|" format="| row, -1 |textarea,3x80,new activity|text,20,run names|text,20,author|label,0,%SERVERTIME{"$day/$mon/$year"}%| " changerows="add" keywordmove="FINISHED|CANCELLED" moverows="topicend" keywordlock="LOCKED"}%
+| *N°* | *Short description* | *Comments* | *Author* | *Creation date* |
+| 1 | Analyze and retune horizontal diffusion or replace | medium priority (1 month) | Scinocca, McFarlane | 17/Apr/2012 |
+| 2 | Add tropospheric and stratospheric chemistry | parallel effort to develop basic technology and dynamical core | Plummer | 17/Apr/2012 |
+| 3 | Check calculation of 10m-winds and correct, if necessary. Potential differences between diagnostic results and parameterization input (e.g. dust emissions) | together with 7 and 23, *high* priority | | 17/Apr/2012 |
+| 4 | Non-orographic gravity wave drag | not this cycle | Scinocca | 17/Apr/2012 |
+| 5 | Diagnostic TKE | not this cycle | McFarlane, von Salzen | 17/Apr/2012 |
+| 6 | Snow thermal conductivity (discussion with Ross Brown) | discuss with Greg and others | CanESM development | 03/May/2012 |
+| 7 | Increase vertical resolution in the boundary layer | with 3 and 23, *high* priority | | 09/May/2012 |
+| 8 | Number of levels and roof drag in upper atmosphere | not this cycle | Scinocca? | 09/May/2012 |
+| 9 | Validation and improvement for snow albedo and aging based on new data sets from Libo Wang and Chris Derksen. | ongoing (med. priority) | Cole | 31/May/2012 |
+| 10 | Surface albedos for bare ground and vegetation in CLASS/CTEM | discuss with Diana and Vivek | | 18/Dec/2013 |
+| 11 | Conversion of snow to permanent ice | discuss with Diana, high priority (time?) | Lazare, Verseghy | 18/Dec/2013 |
+| 12 | Support of tiling capabilities (modification of radiation calculations) | discuss with Diana and Vivek | Cole, Li | 18/Dec/2013 |
+| 13 | Improved calculation of heat flux below sea ice (bias minimization via iterative calculation?) | medium priority | | 18/Dec/2013 |
+| 14 | 4-stream radiation | *high* priority (2 months) | Li | 18/Dec/2013 |
+| 15 | Update gas optical properties in radiation | medium priority, either this or next cycle | Li | 18/Dec/2013 |
+| 16 | Revise optical properties for organic aerosol for bulk and PLA (increased absorption) and revise calculations for PLA | *high* priority (1 month) | Li, von Salzen | 18/Dec/2013 |
+| 17 | Include convective clouds in radiative flux calculations | medium priority (2 months) | Cole, Li, von Salzen | 18/Dec/2013 |
+| 18 | Include falling snow in atmospheric radiative flux calculations | low priority (2 months) | Cole, Li | 18/Dec/2013 |
+| 19 | Ice cloud optical properties | medium priority, still need parameterization of ice effective size (time ?) | Li | 18/Dec/2013 |
+| 20 | Correct vertical melt profile in parameterization of black carbon in snow | *high* priority (1 month) | von Salzen | 18/Dec/2013 |
+| 21 | Warm bias over land with CTEM boundary conditions? | discuss with Diana and Vivek | | 19/Dec/2013 |
+| 22 | Increased frequency of radiation calculations for chemistry | low priority (4-6 months), first start with changing calling frequency for current code | Cole, Li, Plummer | 13/Jan/2014 |
+| 23 | Staggered levels to support new GEM dynamical core and RCM | *high* priority | | 15/Jan/2014 |
+| 24 | tuning of variance in statistical cloud scheme | 108sc8_hf | von Salzen | 06/Feb/2014 |
+| 25 | tuning of precipitation evaporation efficiency | 108sc9_hf | von Salzen | 06/Feb/2014 |
+| 26 | Tuning of heat flux through ice (ice thickness) to improve Arctic temperatures in DJF. | | | 08/Feb/2014 |
+| 27 | Numerical stability of vertical diffusion. Substepping in time? Time-filtering of RI and PBL depth? | new development cycle | von Salzen | 19/Jan/2015 |
+| 28 | tuning of ice crysal sizes | new development cycle | Cole? | 19/Jan/2015 |
+| 29 | Consistency in calculation of saturation water vapour mixing ratio between CLASS and AGCM | new development cycle | Verseghy? | 19/Jan/2015 |
+| 30 | Consistent diagnosis of screen level winds, anemometer temperatures, and surface fluxes (stability dependence of diagnoistic calculations). | new development cycle | ? | 19/Jan/2015 |
+| 31 | investigate semi-implicit treatment of surface drag in VRTDF | new development cycle | von Salzen | 19/Jan/2015 |
+| 32 | Bare ground for dust production: Account for artificial surfaces, soil disturbances (agricultural practices), rock surfaces. | new development cycle | ? | 19/Jan/2015 |
+| 33 | tuning of gravity wave drag. | ? | Sigmond? | 19/Jan/2015 |
+| 34 | distance sun/earth | new development cycle | Cole | 11/Feb/2015 |
+| 35 | Convective closure | new development cycle | ? | 11/Feb/2015 |
+| 36 | Updated calculation of wind drag + roughness for sea surface | ? | Plummer? | 03/Mar/2015 |
+
+-- Main.KnutVonSalzen - 2012-04-17

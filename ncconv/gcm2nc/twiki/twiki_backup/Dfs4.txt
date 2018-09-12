@@ -1,0 +1,23 @@
+%META:TOPICINFO{author="DuoYang" date="1344383292" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="Orca1conf"}%
+*DFS4 Forcing, downloaded from ftp://ftp.noc.soton.ac.uk/omfftp/DFS4.1/*
+
+   1 2004_1d_DFS4.1_lwdn.nc
+   1 2004_1d_DFS4.1_swdn.nc
+   1 2004_1m_DFS4.1_precip.nc
+   1 2004_1m_DFS4.1_snow.nc
+   1 2004_6hr_DFS4.1_q2m.nc
+   1 2004_6hr_DFS4.1_t2m.nc
+   1 2004_6hr_DFS4.1_u10.nc
+   1 2004_6hr_DFS4.1_v10.nc
+   1 weights_grid02_bicubic_orca1.nc
+   1 weights_grid02_bilinear_orca1.nc
+   1 weights_grid03_bicubic_orca1.nc
+   1 weights_grid03_bilinear_orca1.nc
+
+Note:<br>
+
+grid02 are for DFS4.1 (ECMWF) : Turbulent fields (i.e. 6 hourly t2m, q2m, u10, v10)<br />
+grid03 are for DFS4.1 (CORE & CORE2) : Monthly or daily fields (i.e. lwdn, swdn, precip, snow)
+
+-- Main.DuoYang - 2012-08-07

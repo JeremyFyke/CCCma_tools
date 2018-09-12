@@ -1,0 +1,28 @@
+%META:TOPICINFO{author="YanjunJiao" date="1368484473" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="CORDEXVariables"}%
+| [[CORDEX_fx][fx]] | [[CORDEX_mon][mon]] | [[CORDEX_day][day]] | [[CORDEX_6hr][6hr]] | [[CORDEX_3hr][3hr]] | [[CORDEX_1hr][1hr]] |
+
+---+++ CMOR Table 6hr: 6-hourly Atmospheric 2D Fields and Some Surface Fields
+ (All Saved on the Atmospheric Grid)
+
+%EDITTABLE{}% 
+%TABLE{sort='on' caption='In CMOR Table 6hr: 2-D fields on atmospheric grid'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Evaporation | kg m-2 s-1 | evspsbl | water_evaporation_flux | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | QFS | 6h | | | | |
+| Soil Frozen Water Content | kg m-2 | mrfso | soil_frozen_water_content | time: mean area: mean where land | | | | | | real | longitude latitude time | land landIce | area: areacella | WGF | 6h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/soilsum][soilsum]] | WGF_SUM | sum(WGF) | |
+| Surface Runoff | kg m-2 s-1 | mrros | surface_runoff_flux | time: mean area: mean where land | | | | | | real | longitude latitude time | land | area: areacella | ROFO | 6h | | | | |
+| Total Runoff | kg m-2 s-1 | mrro | runoff_flux | time: mean area: mean where land | | | | | | real | longitude latitude time | land | area: areacella | ROF | 6h | | | | |
+| Total Soil Moisture Content | kg m-2 | mrso | soil_moisture_content | time: mean area: mean where land | | | | | | real | longitude latitude time | land | area: areacella | WGL WGF | 6h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/wglfsum][wglfsum]] | WGLF_SUM | sum(WGL+WGF) | |
+| Surface Snow Amount | kg m-2 | snw | surface_snow_amount | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | SNO | 6h | | | | |
+| Surface Snow Melt | kg m-2 s-1 | snm | surface_snow_melt_flux | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | SMLT DATA_DESCRIPTION | 6h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/maskocean0][maskocean0]] | SMLT_LAND | mask out ocean. Changed Oct 19, 2011(by Slava Kharin) | |
+| TOA Outgoing Longwave Radiation | W m-2 | rlut | toa_outgoing_longwave_flux | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | OLR | 6h | | | | |
+| TOA Incident Shortwave Radiation | W m-2 | rsdt | toa_incoming_shortwave_flux | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | FSO | 6h | | | | |
+| TOA Outgoing Shortwave Radiation | W m-2 | rsut | toa_outgoing_shortwave_flux | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | FSR | 6h | | | | |
+| Surface Downward Eastward Wind Stress | Pa | tauu | surface_downward_eastward_stress | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | OUFS UFS | 6h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/subtract][subtract]] | OUFS_minus_UFS | OUFS-UFS, changed 22 Oct 2010 | |
+| Surface Downward Northward Wind Stress | Pa | tauv | surface_downward_northward_stress | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | OVFS VFS | 6h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/subtract][subtract]] | OVFS_minus_VFS | OVFS-VFS, changed 22 Oct 2010 | |
+| Height Of Planetary Boundary Layer | m | zmla | atmosphere_boundary_layer_thickness | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | PBLH | 6h | | | | |
+| Water Vapor Path | kg m-2 | prw | atmosphere_water_vapor_content | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PWAT | 6h | | | | |
+| Condensed Water Path | kg m-2 | clwvi | atmosphere_cloud_condensed_water_content | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CLWT CICT | 6h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/addtwo][addtwo]] | CLWT_plus_CICT | | |
+| Ice Water Path | kg m-2 | clivi | atmosphere_cloud_ice_content | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CICT | 6h | | | | |
+
+-- Main.YanjunJiao - 2013-05-13

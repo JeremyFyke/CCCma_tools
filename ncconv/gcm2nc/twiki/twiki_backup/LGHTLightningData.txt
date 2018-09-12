@@ -1,0 +1,56 @@
+%META:TOPICINFO{author="ShaylaRedlin" date="1435004639" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="LightningFiles"}%
+---++ Lightning Data
+
+[[LightningFiles][Back]]
+
+[[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/ShaylaRedlinCoopMayAug2015][Shayla Home]]
+
+---+++ File Information
+
+*Fire MIP Data:*
+   * [[%ATTACHURL%/lightning30_1871-2010.nc][lightning30_1871-2010.nc]]
+      * *From here:* /raid/rd40/data/CTEM/OBSERVATION_DATASETS/Lightning/FireMIP_lightning
+      * *Years:* 1871 - 2010
+      * *Units:* flashes/(km^2*day)
+      * *Resolution:* 360x720
+      * *Description:* !NetCDF4 file containing monthly lightning data
+   * [[%ATTACHURL%/final_lightning_1871-2010_t63.nc][final_lightning_1871-2010_t63.nc]]
+      * *Years:* 1871 - 2010
+      * *Units:* flashes/(km^2*day)
+      * *Resolution:* t63
+      * *Description:* !NetCDF3 file containing lightning data with no scale, offset, or missing/Fill values
+   * [[%ATTACHURL%/lightning_1991_2010_t63.nc][lightning_1991_2010_t63.nc]]
+      * *Years:* 1991 - 2010
+      * *Units:* flashes/(km^2*day)
+      * *Resolution:* t63
+      * *Description:* !NetCDF3 file containing monthly lightning data over 20 years 
+   * [[%ATTACHURL%/ymonmean_lightning_1991_2010_t63_year.nc][ymonmean_lightning_1991_2010_t63_year.nc]]
+      * *Years:* monthly means averaged over 1991 - 2010
+      * *Units:* flashes/(km^2*year)
+      * *Resolution:* t63
+      * *Description:* !NetCDF3 file containing lightning monthly means
+   * [[%ATTACHURL%/fireMIP_lightning_1991_2010_t63_month.nc][fireMIP_lightning_1991_2010_t63_month.nc]]
+      * *Years:* monthly means averaged over 1991 - 2010
+      * *Units:* flashes/(km^2*month)
+      * *Resolution:* t63
+      * *Description:* !NetCDF3 file containing lightning monthly means
+
+
+*Original Lightning Data:*
+   * [[%ATTACHURL%/t63_monthly_lightning.nc][t63_monthly_lightning.nc]]
+      * *From here:* /home/010/Conner_McConkey_May_Aug_2014/make_INI_CTM_files/
+      * *Units:* flashes/(km^2*year)
+      * *Resolution:* t63
+   * [[%ATTACHURL%/orig_lightning_t63_month.nc][orig_lightning_t63_month.nc]]
+      * *Units:* flashes/(km^2*month)
+      * *Resolution:* t63
+      * *Description:* !NetCDF3 file containing cloud to cloud and cloud to ground lightning data
+   * [[%ATTACHURL%/orig_lightning_t63_c2g_month.nc][orig_lightning_t63_c2g_month.nc]]
+      * *Units:* flashes/(km^2*month)
+      * *Resolution:* t63
+      * *Description:* !NetCDF3 file containing cloud to ground lightning data only 
+
+
+
+-- Main.ShaylaRedlin - 2015-06-22

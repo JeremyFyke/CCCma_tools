@@ -1,0 +1,275 @@
+%META:TOPICINFO{author="ShaylaRedlin" date="1431560319" format="1.1" reprev="1.3" version="1.3"}%
+%META:TOPICPARENT{name="ShaylaRedlinCoopMayAug2015"}%
+---++ Soil Moisture Comparison
+
+[[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/ShaylaRedlinCoopMayAug2015][Shayla Home]]
+
+---+++ File Information
+
+*Initial !NetCDF Files:*
+   * mrlsl_Lmon_CanESM2_historical_r1ip1_185001-200512.nc
+      * Download from [[http://www.cccma.ec.gc.ca/data/cgcm4/CanESM2/historical/mon/land/mrlsl/index.shtml][here]].
+      * Water content of soil layer (in mm)
+   * [[%ATTACHURL%/THL_feb20_hist_1851-2012_CLASSCTEM_M.nc][THL_feb20_hist_1851-2012_CLASSCTEM_M.nc]]
+      * Porosity of soil layer in terms of liquid water
+   * [[%ATTACHURL%/THI_feb20_hist_1851-2012_CLASSCTEM_M.nc][THI_feb20_hist_1851-2012_CLASSCTEM_M.nc]]
+      * Porosity of soil layer in terms of frozen water (ice)
+   * [[%ATTACHURL%/soil_depth_t63.nc][soil_depth_t63.nc]]
+      * Total soil depth (ie. not the soil depth of each level)
+
+*Shell Scripts:*
+   * [[%ATTACHURL%/1_fix_time_month_5_dimension_problem_in_THL_THI.sh][1_fix_time_month_5_dimension_problem_in_THL_THI.sh]]
+      * *In Files*: THL_feb20_hist_1851-2012_CLASSCTEM_M.nc and THI_feb20_hist_1851-2012_CLASSCTEM_M.nc
+      * *Out Files*: THL_feb20_hist_1983_2012.nc and THI_feb20_hist_1983_2012.nc
+      * *Description*: Removes the 5th dimension by combining the time and month dimensions.
+   * [[%ATTACHURL%/2_monthly_mean_10years.sh][2_monthly_mean_10years.sh]]
+      * *In Files*: THL_feb20_hist_1983_2012.nc and THI_feb20_hist_1983_2012.nc
+      * *Out Files*: ymonmean_THL_THI_feb20_hist_1983_2012.nc
+      * *Description*: Extracts the last 10 years from each in file and determines the THL or THI monthly mean over those 10 years. Adds the THL and THI monthly means.
+   * [[%ATTACHURL%/3_monthly_mean_10years2.sh][3_monthly_mean_10years2.sh]]
+      * *In Files*: mrlsl_Lmon_CanESM2_historical_r1i1p1_185001-200512.nc
+      * *Out Files*: ymonmean_mrlsl_Lmon_CanESM2_hist_1996_2005.nc
+      * *Description*: Extracts the last 10 years from the in file and determines the water depth monthly mean over those 10 years.
+   * [[%ATTACHURL%/4_soil_depth.sh][4_soil_depth.sh]]
+      * *In Files*: soil_depth_t63.nc
+      * *Out Files*: depth1.nc, depth2.nc, and depth3.nc
+      * *Description*: Determines the depth of soil at each of the 3 layers of soil.
+   * [[%ATTACHURL%/5_water_depth.sh][5_water_depth.sh]]
+      * *In Files*: ymonmean_THL_THI_feb20_hist_1983_2012.nc and ymonmean_mrlsl_Lmon_CanESM2_hist_1996_2005.nc
+      * *Out Files*: total_diff.nc, layer1_diff.nc, layer2_diff.nc, and layer3_diff.nc
+      * *Description*: Multiplies each level of the THL/THI data with the corresponding soil depth (depth1.nc, depth2.nc, or depth3.nc) to get the soil water content and then changes the units to mm by multiplying by 1000. Extracts the soil water content from each level of the !CanESM2 data (which is in mm). Adds the soil water content from each level for each data set to get the total soil water content. Determines the total, layer 1, layer 2, and layer 3 soil water content difference between the !CanESM2 model and the offline run data (in mm).
+   * [[%ATTACHURL%/6_generate_plots.sh][6_generate_plots.sh]]
+      * Generates plots for the soil water content difference of each layer averaged over time, the soil water content difference of layer 1 for each month, the total soil water content difference averaged over time, and the total soil water content for each month.
+
+---+++ How to Run
+   1 Download the input files and shell scripts into the same folder
+   2 Run shell scripts 1 through 5
+   3 Create 16 pidvplot files using CView
+      i. layer1_diff_time_avg.pidvplot:
+         * Open layer1_diff.nc
+         * Overlay continents
+         * Apply "Time Average" and "Scalar Mask" with value 90 in Pipeline
+         * Change the title to "Layer 1 Soil Water Content Difference (mm) (!CanESM2 - CLASS-CTEM offline run)"
+         * Set the colour bar title to be "mm"
+         * Set the min and max values to -35 and 35 respectively
+         * Check the box next to time in the top left corner
+      i. layer1_diff_mon1.pidvplot to layer1_diff_mon12.pidvplot (one for each month):
+         * Open layer1_diff.nc
+         * Overlay continents
+         * Apply "Scalar Mask" with value 90
+         * Change the title to "(Month) Layer 1 Soil Water Content Difference (mm) (!CanESM2 - CLASS-CTEM offline run)"
+         * Set the colour bar title to be "mm"
+         * Set the min and max values to -35 and 35
+      i. layer2_diff_time_avg.pidvplot:
+         * Same procedure as layer 1, but min and max are -55 and 55, the Scalar Mask value is 200, and the title starts with "Layer 2"
+      i. layer3_diff_time_avg.pidvplot:
+         * Same procedure as layer 1, but min and max are -300 and 300, the Scalar Mask value is 1000, and the title starts with "Layer 3"
+      i. total_diff_time_avg.pidvplot:
+         * Same procedure as layer 1, but min and max are -300 and 300, the Scalar Mask value is 2000, and the title starts with "Total"
+      i. total_diff_mon1.pidvplot to total_diff_mon12.pidvplot (one for each month):
+         * Open total_diff.nc
+         * Overlay continents
+         * Apply "Scalar Mask" with value 2000
+         * Change the title to "(Month) Total Soil Water Content Difference (mm) (!CanESM2 - CLASS-CTEM offline run)"
+         * Set the colour bar title to be "mm"
+         * Set the min and max values to -300 and 300 respectively
+   4 Create a folder called "plots" in the current folder
+   5 Run shell script 6
+
+---+++ Plots
+
+<center>
+<img src="%ATTACHURLPATH%/layer1_diff_time_avg.png" alt="layer1_diff_time_avg.png" width='825' height='600' />
+</center>
+
+<center>
+<img src="%ATTACHURLPATH%/layer2_diff_time_avg.png" alt="layer2_diff_time_avg.png" width='825' height='600' />
+</center>
+
+<center>
+<img src="%ATTACHURLPATH%/layer3_diff_time_avg.png" alt="layer3_diff_time_avg.png" width='825' height='600' />
+</center>
+
+<center>
+<img src="%ATTACHURLPATH%/total_diff_time_avg.png" alt="total_diff_time_avg.png" width='825' height='600' />
+</center>
+
+%SLIDESHOWSTART%
+
+---+++ Total Soil Water Content Difference
+The following 12 slides show the total soil water content difference for each month.
+
+---+++ January
+<center>
+<img src="%ATTACHURLPATH%/total_diff_mon1.png" alt="total_diff_mon1.png" width='825' height='600' />
+</center>
+
+---+++ February
+<center>
+<img src="%ATTACHURLPATH%/total_diff_mon2.png" alt="total_diff_mon2.png" width='825' height='600' />
+</center>
+
+---+++ March
+<center>
+<img src="%ATTACHURLPATH%/total_diff_mon3.png" alt="total_diff_mon3.png" width='825' height='600' />
+</center>
+
+---+++ April
+<center>
+<img src="%ATTACHURLPATH%/total_diff_mon4.png" alt="total_diff_mon4.png" width='825' height='600' />
+</center>
+
+---+++ May
+<center>
+<img src="%ATTACHURLPATH%/total_diff_mon5.png" alt="total_diff_mon5.png" width='825' height='600' />
+</center>
+
+---+++ June
+<center>
+<img src="%ATTACHURLPATH%/total_diff_mon6.png" alt="total_diff_mon6.png" width='825' height='600' />
+</center>
+
+---+++ July
+<center>
+<img src="%ATTACHURLPATH%/total_diff_mon7.png" alt="total_diff_mon7.png" width='825' height='600' />
+</center>
+
+---+++ August
+<center>
+<img src="%ATTACHURLPATH%/total_diff_mon8.png" alt="total_diff_mon8.png" width='825' height='600' />
+</center>
+
+---+++ September
+<center>
+<img src="%ATTACHURLPATH%/total_diff_mon9.png" alt="total_diff_mon9.png" width='825' height='600' />
+</center>
+
+---+++ October
+<center>
+<img src="%ATTACHURLPATH%/total_diff_mon10.png" alt="total_diff_mon10.png" width='825' height='600' />
+</center>
+
+---+++ November
+<center>
+<img src="%ATTACHURLPATH%/total_diff_mon11.png" alt="total_diff_mon11.png" width='825' height='600' />
+</center>
+
+---+++ December
+<center>
+<img src="%ATTACHURLPATH%/total_diff_mon12.png" alt="total_diff_mon12.png" width='825' height='600' />
+</center>
+
+---+++ Layer 1 Soil Water Content Difference
+The following 12 slides show the layer 1 soil water content difference for each month.
+
+
+---+++ January
+<center>
+<img src="%ATTACHURLPATH%/layer1_diff_mon1.png" alt="layer1_diff_mon1.png" width='825' height='600' />
+</center>
+
+---+++ February
+<center>
+<img src="%ATTACHURLPATH%/layer1_diff_mon2.png" alt="layer1_diff_mon2.png" width='825' height='600' />
+</center>
+
+---+++ March
+<center>
+<img src="%ATTACHURLPATH%/layer1_diff_mon3.png" alt="layer1_diff_mon3.png" width='825' height='600' />
+</center>
+
+---+++ April
+<center>
+<img src="%ATTACHURLPATH%/layer1_diff_mon4.png" alt="layer1_diff_mon4.png" width='825' height='600' />
+</center>
+
+---+++ May
+<center>
+<img src="%ATTACHURLPATH%/layer1_diff_mon5.png" alt="layer1_diff_mon5.png" width='825' height='600' />
+</center>
+
+---+++ June
+<center>
+<img src="%ATTACHURLPATH%/layer1_diff_mon6.png" alt="layer1_diff_mon6.png" width='825' height='600' />
+</center>
+
+---+++ July
+<center>
+<img src="%ATTACHURLPATH%/layer1_diff_mon7.png" alt="layer1_diff_mon7.png" width='825' height='600' />
+</center>
+
+---+++ August
+<center>
+<img src="%ATTACHURLPATH%/layer1_diff_mon8.png" alt="layer1_diff_mon8.png" width='825' height='600' />
+</center>
+
+---+++ September
+<center>
+<img src="%ATTACHURLPATH%/layer1_diff_mon9.png" alt="layer1_diff_mon9.png" width='825' height='600' />
+</center>
+
+---+++ October
+<center>
+<img src="%ATTACHURLPATH%/layer1_diff_mon10.png" alt="layer1_diff_mon10.png" width='825' height='600' />
+</center>
+
+---+++ November
+<center>
+<img src="%ATTACHURLPATH%/layer1_diff_mon11.png" alt="layer1_diff_mon11.png" width='825' height='600' />
+</center>
+
+---+++ December
+<center>
+<img src="%ATTACHURLPATH%/layer1_diff_mon12.png" alt="layer1_diff_mon12.png" width='825' height='600' />
+</center>
+
+%SLIDESHOWEND%
+
+
+---+++ Glossary
+
+   $ THL: Theta Liquid -  liquid water content in soil
+   $ THI: Theta Ice - frozen water content in soil
+
+
+
+
+-- Main.ShaylaRedlin - 2015-05-13
+
+%META:FILEATTACHMENT{name="layer1_diff_time_avg.png" attachment="layer1_diff_time_avg.png" attr="" comment="" date="1431551166" path="layer1_diff_time_avg.png" size="153892" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="layer2_diff_time_avg.png" attachment="layer2_diff_time_avg.png" attr="" comment="" date="1431551382" path="layer2_diff_time_avg.png" size="154841" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="layer3_diff_time_avg.png" attachment="layer3_diff_time_avg.png" attr="" comment="" date="1431551382" path="layer3_diff_time_avg.png" size="152121" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="total_diff_mon1.png" attachment="total_diff_mon1.png" attr="" comment="" date="1431551382" path="total_diff_mon1.png" size="152682" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="total_diff_mon2.png" attachment="total_diff_mon2.png" attr="" comment="" date="1431551382" path="total_diff_mon2.png" size="152791" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="total_diff_mon3.png" attachment="total_diff_mon3.png" attr="" comment="" date="1431551382" path="total_diff_mon3.png" size="152976" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="total_diff_mon4.png" attachment="total_diff_mon4.png" attr="" comment="" date="1431551444" path="total_diff_mon4.png" size="152556" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="total_diff_mon5.png" attachment="total_diff_mon5.png" attr="" comment="" date="1431551444" path="total_diff_mon5.png" size="152317" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="total_diff_mon6.png" attachment="total_diff_mon6.png" attr="" comment="" date="1431551444" path="total_diff_mon6.png" size="152097" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="total_diff_mon7.png" attachment="total_diff_mon7.png" attr="" comment="" date="1431551444" path="total_diff_mon7.png" size="152547" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="total_diff_mon8.png" attachment="total_diff_mon8.png" attr="" comment="" date="1431551444" path="total_diff_mon8.png" size="152889" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="total_diff_mon9.png" attachment="total_diff_mon9.png" attr="" comment="" date="1431551444" path="total_diff_mon9.png" size="152668" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="total_diff_mon10.png" attachment="total_diff_mon10.png" attr="" comment="" date="1431551444" path="total_diff_mon10.png" size="152495" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="total_diff_mon11.png" attachment="total_diff_mon11.png" attr="" comment="" date="1431551444" path="total_diff_mon11.png" size="152997" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="total_diff_mon12.png" attachment="total_diff_mon12.png" attr="" comment="" date="1431551444" path="total_diff_mon12.png" size="152979" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="total_diff_time_avg.png" attachment="total_diff_time_avg.png" attr="" comment="" date="1431551444" path="total_diff_time_avg.png" size="152059" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="1_fix_time_month_5_dimension_problem_in_THL_THI.sh" attachment="1_fix_time_month_5_dimension_problem_in_THL_THI.sh" attr="" comment="" date="1431552192" path="1_fix_time_month_5_dimension_problem_in_THL_THI.sh" size="661" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="2_monthly_means_10years.sh" attachment="2_monthly_means_10years.sh" attr="" comment="" date="1431552192" path="2_monthly_means_10years.sh" size="802" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="3_monthly_means_10years2.sh" attachment="3_monthly_means_10years2.sh" attr="" comment="" date="1431557627" path="3_monthly_means_10years2.sh" size="453" user="ShaylaRedlin" version="2"}%
+%META:FILEATTACHMENT{name="4_soil_depth.sh" attachment="4_soil_depth.sh" attr="" comment="" date="1431552192" path="4_soil_depth.sh" size="3324" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="5_water_depth.sh" attachment="5_water_depth.sh" attr="" comment="" date="1431557588" path="5_water_depth.sh" size="1960" user="ShaylaRedlin" version="2"}%
+%META:FILEATTACHMENT{name="6_generate_plots.sh" attachment="6_generate_plots.sh" attr="" comment="" date="1431557627" path="6_generate_plots.sh" size="1113" user="ShaylaRedlin" version="2"}%
+%META:FILEATTACHMENT{name="THI_feb20_hist_1851-2012_CLASSCTEM_M.nc" attachment="THI_feb20_hist_1851-2012_CLASSCTEM_M.nc" attr="" comment="" date="1431555164" path="THI_feb20_hist_1851-2012_CLASSCTEM_M.nc" size="35392100" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="THL_feb20_hist_1851-2012_CLASSCTEM_M.nc" attachment="THL_feb20_hist_1851-2012_CLASSCTEM_M.nc" attr="" comment="" date="1431555180" path="THL_feb20_hist_1851-2012_CLASSCTEM_M.nc" size="35392100" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="soil_depth_t63.nc" attachment="soil_depth_t63.nc" attr="" comment="" date="1431555203" path="soil_depth_t63.nc" size="36084" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="layer1_diff_mon1.png" attachment="layer1_diff_mon1.png" attr="" comment="" date="1431557997" path="layer1_diff_mon1.png" size="153280" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="layer1_diff_mon2.png" attachment="layer1_diff_mon2.png" attr="" comment="" date="1431557997" path="layer1_diff_mon2.png" size="153520" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="layer1_diff_mon3.png" attachment="layer1_diff_mon3.png" attr="" comment="" date="1431557997" path="layer1_diff_mon3.png" size="153779" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="layer1_diff_mon4.png" attachment="layer1_diff_mon4.png" attr="" comment="" date="1431557997" path="layer1_diff_mon4.png" size="153629" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="layer1_diff_mon5.png" attachment="layer1_diff_mon5.png" attr="" comment="" date="1431557997" path="layer1_diff_mon5.png" size="154267" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="layer1_diff_mon6.png" attachment="layer1_diff_mon6.png" attr="" comment="" date="1431557997" path="layer1_diff_mon6.png" size="153208" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="layer1_diff_mon7.png" attachment="layer1_diff_mon7.png" attr="" comment="" date="1431558017" path="layer1_diff_mon7.png" size="153579" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="layer1_diff_mon8.png" attachment="layer1_diff_mon8.png" attr="" comment="" date="1431558017" path="layer1_diff_mon8.png" size="154423" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="layer1_diff_mon9.png" attachment="layer1_diff_mon9.png" attr="" comment="" date="1431558017" path="layer1_diff_mon9.png" size="154154" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="layer1_diff_mon10.png" attachment="layer1_diff_mon10.png" attr="" comment="" date="1431558017" path="layer1_diff_mon10.png" size="153689" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="layer1_diff_mon11.png" attachment="layer1_diff_mon11.png" attr="" comment="" date="1431558017" path="layer1_diff_mon11.png" size="153910" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="layer1_diff_mon12.png" attachment="layer1_diff_mon12.png" attr="" comment="" date="1431558017" path="layer1_diff_mon12.png" size="153889" user="ShaylaRedlin" version="1"}%

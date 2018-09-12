@@ -1,0 +1,16 @@
+%META:TOPICINFO{author="DuoYang" date="1242856985" format="1.1" version="1.1"}%
+%META:TOPICPARENT{name="NewDiagnosticPackage"}%
+<font color='black'><strong><verbatim>
+1. cfsoff runid m (e.g. cfsoff cce m)    --- display model data
+2. cfsoff runid d                        --- display diagnostic data
+3. cfsoff runid s                        --- display time series data
+4. cfsoff runid p                        --- display pooling data
+
+Note that if you don't have cfsoff in your bin directory, do a link 
+ln -s /home/crb_ccrn/pollux/acrn/rwl/bin_irix/cfsoff cfsoff in you bin directory
+
+Now you are able to use it - have fun!
+
+
+
+-- Main.DuoYang - 20 May 2009

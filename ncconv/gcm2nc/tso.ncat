@@ -1,0 +1,420 @@
+#!/bin/ksh -e
+#
+# Usage: tso.ncat cccma_runid
+#
+# Author: Yanjun Jiao
+#
+# Purpose: Concatenate and/or split NetCDF files.
+#
+# The file name must have CMIP5 standard format:
+# ${var}_${ctab}_${modid}_${expid}_${ensemble}_yyyy[mmddhh]-yyyy[mmddhh].nc
+#
+# before account acrnopt was created, follwoing nco was used:
+# ncobin=/users/tor/acrn/rls/local/aix64/bin
+#----------------------------------------------------------------
+runid=$1
+
+#get project modid expid and ensemble from twiki table
+. tso.runinfo $runid
+
+### Generally, one should avoid manipulating data on cetus3
+ncdisk=gpfs
+dirwork=$RUNPATH/gcm2nc/$project/output/CCCma/$modid/$expid
+
+if [[ ${ncdisk} == cetus3 ]]; then
+  dirwork=/fs/cetus3/fs2/crb/CCCma_Output/$project/output/CCCma/$modid/$expid
+  echo -e "\033[41;1;32m >>> Warning! You are targeting data on cetus3 <<<\033[m"
+  echo -e "\033[42;1;31m >>> Answer yes to process! Anything else will be quit <<<\033[m"
+
+  typeset -l answer
+  read answer
+  answer=${answer:=non}
+
+  if [[ $answer == yes ]]; then
+    :
+  else
+    exit
+  fi
+fi
+
+# limit the maximum output file size to 10GB
+maxsize=$((10*1024*1024*1024))   
+
+# maximum years for each concatenated block (defaults for CMIP5)
+maxfold00=yes
+maxyear2D=200                  # histoical run covers 156 years
+maxyear2D=100 
+maxyear3D=10                   # for daily 3D variables
+maxyearHR=10; hrvaris=inst     # hourly data have been tested (both cat and split). NB: accu and inst vars have different time stamps
+maxyear1X=0000:0               # irregular block year:size
+
+
+# overwrite any defs for different project
+case $project in
+  LOWWARMING) maxyear2D=50 ; maxyear3D=5   ;;  
+     CanSISE) maxyear2D=50 ; maxyear3D=5   ;;  
+      FAFMIP) maxyear2D=50 ; maxyear3D=10  ;;
+       CCMI1) maxyear2D=50 ; maxyear3D=50  ;; # maxyear1X=1960:1 ;;  
+#       QBOi) maxyear2D=50 ; maxyear3D=5   ; maxyear1X=2004:1; maxfold00=non;; #means chunk started with 2004 is 51/6 years
+        QBOi) maxyear2D=50 ; maxyear3D=5   ;;
+     CMAMdyn) maxyear2D=200; maxyear3D=200 ;;
+      Dev4.1) maxyear2D=200; maxyear3D=10  ;;
+   CMAM18dyn) maxyear2D=20 ; maxyear3D=20  ;;   #for testing
+esac
+
+year1X=$(echo $maxyear1X|cut -d: -f1)
+maxyear1X=$(echo $maxyear1X|cut -d: -f2)
+
+if [[ $expid == QBOiExp[234] ]]; then  #years of these runs are 0001-0031
+  year1X=$((year1X-1978))
+fi
+
+#start month of the chunks. 
+case $expid in
+  QBOiExp5May) chunkmo1=05; echo "Charles wants them to be 1-year chunk"; exit ;;
+  QBOiExp5Nov) chunkmo1=11; echo "Charles wants them to be 1-year chunk"; exit ;;
+
+            *) chunkmo1=01 ;; 
+esac
+#------------------------------------------------------------------------------------------
+#usually, only yearly, monthly and daily data need to be concatenated
+#hourly data have been tested (NB: freq may have different name like hr, [136]hr or hourly)
+#[[ $project == CCMI1 ]] && freqlist=$(ls $dirwork|grep -E "yr|mon|day|hr")      
+
+freqlist=$(ls $dirwork|grep -E "yr|mon|day")
+
+for freq in $freqlist; do 
+  fnamcheck=yes    #control weither or not the continuity of the files to be checked before concatenating
+  if [[ $project == CCMI1 && $freq == day ]]; then
+    fnamcheck=non  #some daily data are saved every 3 years, don't chechk the continuity
+  fi
+
+  cd $dirwork/$freq
+  realmlist=$(ls )
+
+  for realm in $realmlist; do
+    cd $dirwork/$freq/$realm
+    varlist=$(ls )
+    for var in $varlist; do   #varloop
+      cd $dirwork/$freq/$realm/$var/$ensemble
+
+      #there could be more than one set of data come from different cmor tables 
+      #saved in the same directory(for example, prc|clt from day and cfDay)
+      ctablist=""
+      for fnam in $(ls $var_*_${modid}_${expid}_*.nc); do
+        ctab=$(echo $fnam|cut -d_ -f2)
+        ctablist="$ctablist $ctab"
+      done
+      ctablist=$(echo $ctablist | tr " " "\n" |sort -u |tr "\n" " ")
+  
+      for ctab in $ctablist; do    #ctabloop
+        #maxyear for hourly data
+        if [[ $freq == @(*hr|hourly) ]]; then
+          maxyear=$maxyearHR
+        #maxyear for monthly 3d ocean variables and daily 3d atmospheric variables
+        #note that daily variables come from different cmor tables
+        elif [[ $ctab == Omon && $var == @(vo|uo|vmo|umo|cccuiso|cccviso|so|thetao|wmo|otr*) || \
+                $ctab == @(day|cfDay) && $var == @(ua|va|ta|hus|hur|zg|wap|tos|tossq|omldamax|clisccp|clcalipso|cl|clw|cli|mc) ]]; then
+          maxyear=$maxyear3D
+        else
+          maxyear=$maxyear2D
+        fi
+
+        yrbeg=$(ls ${var}_${ctab}_${modid}_${expid}_*.nc|head -1|cut -d_ -f6|cut -d\- -f1|cut -c1-4)
+        yrend=$(ls ${var}_${ctab}_${modid}_${expid}_*.nc|tail -1|cut -d_ -f6|cut -d\- -f2|cut -c1-4)
+        yrtot=$((yrend-yrbeg+1)) 
+
+        #concatenated blocks are ended with maxyear-fold or not (don't touch)
+        maxfold=${maxfold00:=yes}
+        if [[ $yrtot -le $maxyear ]]; then
+          maxfold="non"
+        fi
+
+        #---------------------------------------
+        #check continuity of all qualified files 
+        typeset -Z2 mo1 mo2 dd1 dd2
+
+        mo1=$chunkmo1
+        if [[ $mo1 -eq 01 ]]; then
+          mo2=12
+        else
+          mo2=$((mo1-1))
+        fi
+
+        dd1=01
+        case $mo2 in
+                   02) dd2=28 ;;
+          04|06|09|11) dd2=30 ;;
+                    *) dd2=31 ;;
+        esac
+
+        case $freq in
+           yr) nyr=1   ; mdh1=""              ; mdh2=""               ;;
+          mon) nyr=12  ; mdh1="${mo1}"        ; mdh2="${mo2}"         ;;
+          day) nyr=365 ; mdh1="${mo1}${dd1}"  ; mdh2="${mo2}${dd2}"   ;;
+        esac
+
+        if [[ $hrvaris == inst ]]; then
+          case $freq in
+            6hr) nyr=1460; mdh1="${mo1}${dd1}0600"; mdh2="${mo1}${dd1}0000" ;;   #for instantaneous variables
+            3hr) nyr=2920; mdh1="${mo1}${dd1}0300"; mdh2="${mo1}${dd1}0000" ;;   #for instantaneous variables
+             hr) nyr=8760; mdh1="${mo1}${dd1}0100"; mdh2="${mo1}${dd1}0000" ;;   #for instantaneous variables
+          esac
+        else
+          case $freq in
+            6hr) nyr=1460; mdh1="${mo1}${dd1}00"; mdh2="${mo2}${dd2}18" ;;       #for accumulated variables
+            3hr) nyr=2920; mdh1="${mo1}${dd1}00"; mdh2="${mo2}${dd2}21" ;;       #for accumulated variables
+             hr) nyr=8760; mdh1="${mo1}${dd1}00"; mdh2="${mo2}${dd2}23" ;;       #for accumulated variables
+          esac
+        fi
+
+        if [[ $project != PDRMIP && $freq == mon && $var == @(concbc|concdms|concdust|concoa|concso2|concso4|concss) ]]; then 
+          mdh3=989      #these monthly 3D tracers have been saved every 10 years
+        fi
+ 
+        if [[ -z $mdh1 ]]; then
+          mdh3=1
+        elif [[ $mdh1 -gt $mdh2 ]]; then
+          mdh3=$((mdh1-mdh2))
+        else
+          mdh3=$((1${mdh1}-mdh2))
+        fi
+
+        if [[ $fnamcheck == yes ]]; then
+          date3=""
+          for fnam in $(ls ${var}_${ctab}_${modid}_${expid}_*.nc); do
+            date1=$(basename $fnam .nc|cut -d_ -f6|cut -d\- -f1)
+            date2=$(basename $fnam .nc|cut -d_ -f6|cut -d\- -f2)
+          
+            #make sure all files have same time stamp pattern
+            if [[ ${date1}-${date2} != [0-9][0-9][0-9][0-9]${mdh1}-[0-9][0-9][0-9][0-9]${mdh2} ]]; then
+              echo ">>> Sorry! $fnam doesn't contain full year data"
+              exit
+            fi
+
+            #check the continuity
+            if [[ -n $date3 ]]; then
+              if [[ $date3 -gt $date1 ]]; then
+                echo ">>> Sorry! chunk ${date1}-$((date3-mdh3)) is overlapped at: "
+                echo "$dirsrcs/$freq/$realm/$var/$ensemble \n"
+                ls -l ${var}_${ctab}_${modid}_${expid}_*.nc
+                exit
+              elif [[ $date3 -lt $date1 ]]; then
+                echo ">>> Sorry! chunk ${date3}-$((date1-mdh3)) is missing at: "
+                echo "$dirsrcs/$freq/$realm/$var/$ensemble \n"
+                ls -l ${var}_${ctab}_${modid}_${expid}_*.nc
+                exit
+              fi
+            fi
+            date3=$((date2+mdh3))
+          done
+        fi
+
+        #-----------------------------------------------------------------------------
+        #split files (if necessary)
+        if [[ $fnamcheck == yes ]]; then
+          typeset -Z4 yr1 yr2 yr3
+          yr1=$yrbeg
+          while [[ $yr1 -le $yrend ]]; do
+            fnamlist=""
+            if [[ $maxfold == "yes" ]]; then
+              remyear=$((yr1%maxyear))
+              if [[ ${yr1} -eq $year1X ]]; then 
+                yr2=$((yr1+maxyear+maxyear1X-1))
+              else
+                yr2=$((yr1+maxyear-remyear))
+              fi
+            else
+              yr2=$((yr1+maxyear-1))
+              if [[ ${yr1} -eq $year1X ]]; then 
+                yr2=$((yr2+maxyear1X))
+              fi
+            fi
+            if [[ ${yr2} -ge $yrend ]]; then yr2=$yrend; fi
+
+            #time stamps of split files 
+            yr3=$((yr2+1))    #to ensure it has 4 digits. Don't touch!
+            if [[ -z $mdh1 || $mo1 -eq 01 && $mdh2 != *00 ]]; then
+              date3=${yr2}${mdh2}
+              date4=${yr3}${mdh1}
+            else
+              date3=${yr3}${mdh2}
+              date4=${yr3}${mdh1}
+            fi
+
+            for fnam in $(ls ${var}_${ctab}_${modid}_${expid}_*.nc); do
+              date1=$(basename $fnam .nc|cut -d_ -f6|cut -d\- -f1)
+              date2=$(basename $fnam .nc|cut -d_ -f6|cut -d\- -f2)
+              
+              if [[ $date3 -ge $date1 && $date3 -lt $date2 ]]; then
+                year1=$(echo $date1|cut -c1-4)
+
+                idx=$((yr2-year1+1))
+                idx=$((idx*nyr))
+
+                echo "Spliting ...  ... $expid/$freq/$realm/$var/$ensemble/$fnam"
+                fnam1=$(echo $fnam | sed "s/-${date2}/-${date3}/")
+                fnam2=$(echo $fnam | sed "s/_${date1}/_${date4}/")
+
+                # ncks is the command should be used to split nc files, but it will modify the meta data 
+                # ncea is the alternative to split nc file without modifying meta data.
+                # in the newer version of nco, ncea has been renamed as nces.
+                ncea -h -O -F -d time,1,$idx      $fnam $fnam1
+                ncea -h -O -F -d time,$((idx+1)), $fnam $fnam2
+                rm -f $fnam
+              fi
+            done
+            yr1=$yr3
+          done
+        fi
+          
+        #-----------------------------------------
+        #concatenate files
+        yr1=$yrbeg
+        while [[ $yr1 -le $yrend ]]; do
+          fnamlist=""
+          if [[ $maxfold == "yes" ]]; then
+            remyear=$((yr1%maxyear))
+            if [[ ${yr1} -eq $year1X ]]; then 
+              yr2=$((yr1+maxyear+maxyear1X-1))
+            else
+              yr2=$((yr1+maxyear-remyear))
+            fi
+          else
+            yr2=$((yr1+maxyear-1))
+            if [[ ${yr1} -eq $year1X ]]; then 
+              yr2=$((yr2+maxyear1X))
+            fi
+          fi
+          if [[ ${yr2} -ge $yrend ]]; then yr2=$yrend; fi
+
+          #time stamps of the block
+          yr3=$((yr2+1))   #to ensure it has 4 digits. Don't touch!
+          if [[ $mo1 -eq 01 && $mdh2 != *00 ]]; then
+            date3=${yr1}${mdh1} 
+            date4=${yr2}${mdh2}
+          else
+            date3=${yr1}${mdh1} 
+            date4=${yr3}${mdh2}
+          fi
+
+          #build file list for each block
+          for fnam in $(ls ${var}_${ctab}_${modid}_${expid}_*.nc); do
+            date1=$(basename $fnam .nc|cut -d_ -f6|cut -d\- -f1)
+            date2=$(basename $fnam .nc|cut -d_ -f6|cut -d\- -f2)
+            if [[ $date1 -ge $date3 && $date2 -le $date4 ]]; then
+              fnamlist="$fnamlist $fnam"
+            fi
+          done
+
+          #check continuity of the files in the block
+          if [[ $(echo ${fnamlist}|wc -w) -gt 1 ]]; then
+            date3=""
+            for fnam in ${fnamlist}; do
+              date1=$(basename $fnam .nc|cut -d_ -f6|cut -d\- -f1)
+              date2=$(basename $fnam .nc|cut -d_ -f6|cut -d\- -f2)
+        
+              if [[ $fnamcheck == yes ]]; then
+                if [[ ${date1}-${date2} != [0-9][0-9][0-9][0-9]${mdh1}-[0-9][0-9][0-9][0-9]${mdh2} ]]; then
+                  echo ">>> Sorry! $fnam doesn't contain full year data"
+                  exit
+                fi
+
+                if [[ -n $date3 ]]; then
+                  if [[ $date3 -gt $date1 ]]; then
+                    echo ">>> Sorry! chunk ${date1}-$((date3-mdh3)) is overlapped at: "
+                    echo "$dirsrcs/$freq/$realm/$var/$ensemble \n"
+                    ls -l ${var}_${ctab}_${modid}_${expid}_*.nc
+                    exit
+                  elif [[ $date3 -lt $date1 ]]; then
+                    echo ">>> Sorry! chunk ${date3}-$((date1-mdh3)) is missing at: "
+                    echo "$dirsrcs/$freq/$realm/$var/$ensemble \n"
+                    ls -l ${var}_${ctab}_${modid}_${expid}_*.nc
+                    exit
+                  fi
+                fi
+              fi
+              date3=$((date2+mdh3))
+            done
+ 
+            #construct output filename
+            outfnam=$(ls ${fnamlist} |head -1)
+            outfnam=${outfnam%-*.nc}-${date2}.nc
+
+            # determine the total size of output file     
+            outsize=$(ls -l ${fnamlist} |awk -F" " 'BEGIN { sum=0 } { sum+=$5 } END { printf "%d\n", sum }')
+
+            if [[ $outsize -le $maxsize ]]; then #concatenate
+              echo "Concatenating ... $expid/$freq/$realm/$var/$ensemble/$outfnam"
+              #echo  ${fnamlist} $outfnam 
+              ncrcat -h ${fnamlist} $outfnam && rm -f $fnamlist
+
+              #kludge to correct lat/lon on ocean u/v grid
+              #if [[ $dirwork == */gcm2nc/* && $freq == mon && $var == @(umo|vmo|uo|vo) ]]; then
+              #  ncks -h -A ~/ovbin/uvmo_latlon.nc $outfnam
+              #fi
+
+              #kludge to fill land with fillValue (all ocean variables affected)
+              #if [[ $dirwork == */gcm2nc/* && $freq == mon && $var == tos ]]; then
+              #  ncap2 -h -O -s "where(tos==0.0) tos=tos@_FillValue" $outfnam $outfnam
+              #fi
+
+              #kludge to add longitude dimension for ccmi zonal mean data 
+              if [[ $project == CCMI1 ]]; then
+                if [[ $freq == day && $var == @(acceldivf|fy|fz|vstar|wstar|zmbro|zmclo|zmh2o|zmnoy|zmo3|zmta|zmua|zmzg) || \
+                      $freq == mon && $var == @(acceldivf|fy|nogwfluxw|vt100|zmbrcl|zmbry|zmcfcl3|zmch3br|zmch3ooh|zmchclf2|zmclo|zmco|zmh2o2|zmhno3|zmhobr|zmn2o|zmno2|zmoclo|zmtnt|zmzg|accelnogw|fz|ogwflux|wstar|zmbro|zmccl4|zmch2br2|zmch3ccl3|zmch4|zmcl|zmclono2|zmh2|zmhbr|zmhno4|zmhocl|zmn2o5|zmnoy|zmoh|zmua|accelogw|nogwfluxe|vstar|zmbr|zmbrono2|zmcf2cl2|zmch2o|zmch3cl|zmchbr3|zmcl2o2|zmcly|zmh2o|zmhcl|zmho2|zmmnstrage|zmno|zmo3|zmta|zmva) ]]; then
+
+                  rm -f $outfnam.tmp
+                  #add degenerate record dimension
+                  ncecat -h -O $outfnam $outfnam.tmp
+                  # rename record to lon     
+                  ncrename -h -d record,lon $outfnam.tmp
+                  #reorganize data to make time record dimension
+                  ncpdq -h -O -a time,plev,lat,lon $outfnam.tmp $outfnam.tmp
+                  
+                  # define a lon value for the axis
+                  ncap2 -h -O -s "lon_bnds[lon,bnds]={0.0, 360.0};" $outfnam.tmp $outfnam.tmp
+                  ncap2 -h -O -s "lon[lon]={0.};" $outfnam.tmp $outfnam.tmp
+                  
+                  ncatted -h -a bounds,lon,o,c,"lon_bnds"       \
+                             -a units,lon,o,c,"degrees_east"    \
+                             -a axis,lon,o,c,"X"                \
+                             -a long_name,lon,o,c,"longitude"   \
+                             -a standard_name,lon,o,c,"longitude" $outfnam.tmp
+                  mv $outfnam.tmp $outfnam
+                fi
+              fi
+            else
+              echo ">>> Sorry! the total size of output file $outsize is larger than $maxsize "
+              echo ">>> Check files in $dirwork/$freq/$realm/$var/$ensemble"
+              exit
+            fi
+          fi
+
+          yr1=$((yr2+1))
+        done 
+
+        #---------------------------------------------
+        #kludge to correct lath/lonh on ocean u/v grid
+        if [[ $ncdisk == gpfs && $ctab == Omon && $var == @(uo|vo|umo|vmo|cccuiso) ]]; then
+          for fnam in $(ls ${var}_${ctab}_${modid}_${expid}_*.nc); do
+            if [[ $(ncks -C -v lon -m $fnam|grep "dimension 0"|cut -d' ' -f 7) -eq 256 ]]; then
+              ncks -h -A ~/ovbin/uvmo_lonh.nc $fnam
+            fi
+          done
+        fi
+
+        if [[ $ncdisk == gpfs && $ctab == Omon && $var == @(uo|vo|umo|vmo|cccviso) ]]; then
+          for fnam in $(ls ${var}_${ctab}_${modid}_${expid}_*.nc); do
+            if [[ $(ncks -C -v lat -m $fnam|grep "dimension 0"|cut -d' ' -f 7) -eq 192 ]]; then
+              ncks -h -A ~/ovbin/uvmo_lath.nc $fnam
+            fi
+          done
+        fi
+
+      done   #ctabloop
+    done   #varloop
+  done
+done
+
+

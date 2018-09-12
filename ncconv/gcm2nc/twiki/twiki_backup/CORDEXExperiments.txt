@@ -1,0 +1,18 @@
+%META:TOPICINFO{author="YanjunJiao" date="1498259763" format="1.1" version="1.8"}%
+%META:TOPICPARENT{name="CORDEX"}%
+---++ !CORDEX Experiments
+
+| [[CORDEXExperiments][CORDEX Experiments]] | [[CORDEXVariables][CORDEX Variables]] |
+%TABLE{headerrows="2"}%
+%EDITTABLE{}%
+| *CORDEX Experiments* |||||||||||
+| *Run ID* | *Model ID* | *Experiment ID* | *Experiment* | *RIP* | *Parent Run ID* | *Branch Time Y:M:D:H* | *Forcing* | *Source* | *NetCDF comments* | *Other comments* |
+| eurz01_mlb44 | !CanRCM4 | EUR-44_ECMWF-ERAINT_evaluation | Evaluation run with ECMWF INTERIM reanalysis forcing | r1i1p1 | N/A | | Valid choices are "N/A, Nat, Ant, GHG, SD, SI, SA, TO, SO, Oz, LU, Sl, Vl, SS, Ds, BC, MD, OC, AA" | | Anything here in this column will be written in the comment of netcdf fomat. Don't put any double quotation in the sentence | |
+| nam049_igm44 | !CanRCM4 | NAM-44_CCCma-CanESM2_historical | Historical run driven by CCCma-CanESM2 | r1i1p1 | N/A | | | | | |
+| nam050_ica44 | !CanRCM4 | NAM-44_CCCma-CanESM2_rcp45 | RCP4.5 run driven by CCCma-CanESM2 | r1i1p1 | N/A | | | | | |
+| nam051_idr44 | !CanRCM4 | NAM-44_CCCma-CanESM2_rcp85 | RCP8.5 run driven by CCCma-CanESM2 | r1i1p1 | N/A | | | | | |
+| arc032_idr22 | !CanRCM4 | ARC-22_CCCma-CanESM2_rcp85 | RCP8.5 run driven by CCCma-CanESM2 | r1i1p1 | N/A | | | | | |
+| nam060_mlb44 | !CanRCM4 | NAM-44_ECMWF-ERAINT_evaluation | Evaluation run with ECMWF INTERIM reanalysis forcing, no spectral nudging | r1i1p2 | N/A | | | | | |
+| afr033_mlb44 | !CanRCM4 | AFR-44_ECMWF-ERAINT_evaluation | Evaluation run with ECMWF INTERIM reanalysis forcing, no spectral nudging | r1i1p2 | N/A | | | | | |
+
+-- Main.YanjunJiao - 2013-05-13

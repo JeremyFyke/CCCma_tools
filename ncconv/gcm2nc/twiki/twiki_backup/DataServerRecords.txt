@@ -1,0 +1,38 @@
+%META:TOPICINFO{author="SlavaKharin" date="1194655938" format="1.1" reprev="1.4" version="1.4"}%
+%META:TOPICPARENT{name="StartPage"}%
+<tr><td>
+<table border=0 cellpadding=5 cellspacing=1 bgcolor="#ffffff" width="100%">
+  <tr>
+    <td valign=top align=center bgcolor="#dfdfdf"><font size="+1"><b>Data Server Records </b></font> (contact <a href="mailto:Vivek.Arora@ec.gc.ca">Vivek Arora</a>)</td>
+  </tr>
+<tr>
+  <td>
+    <ul>
+	<li><font size="+0"><a href="http://www.cccma.ec.gc.ca/cgi-bin/data_access/show_all.exe">List of
+	persons who currently have access to CCCma GCM data</a></font>
+	<p>
+	<li><font size="+0"><a href="http://www.cccma.ec.gc.ca/cgi-bin/emails/show_messages.exe">Broadcast messages
+	sent to CCCma data users</a></font>
+	<p>
+	<li><font size="+0"><a href="http://www.cccma.ec.gc.ca/cgi-bin/data_access/data_stats/show_stats2">Basic
+	statistics for data downloaded from CCCma web site</a></font>
+	<p>
+
+	<li><font size="+0"><a href="http://www.cccma.ec.gc.ca/cgi-bin/hccd/data_stats/show_stats">Basic statistics for
+	data downloaded from the HCCD web site</a></font>
+	<p>
+	<li><font size="+0"><a href="http://www.cccma.ec.gc.ca/cgi-bin/hccd/data_stats/show_users?slot=1">List of HCCD
+	web site data users</a></font>
+        <p>
+	<li><font size="+0"><a href="/records/send_email.html">Send email to all
+	persons who currently have access to CCCma GCM  data</a> (Restricted Access)</font>
+
+      </ul>
+
+    </td>
+  </tr>
+
+  </table></td></tr>
+</table>
+</td></tr>
+</table>

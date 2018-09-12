@@ -1,0 +1,68 @@
+%META:TOPICINFO{author="VincentStupka" date="1347667043" format="1.1" version="1.2"}%
+<!--
+   * Set ALLOWTOPICCHANGE = VincentStupka, SimonGriffith, VivekArora, JohnScinocca
+   * Set Message=%URLPARAM{"Message" default="NONE"}%
+-->
+<center>
+%INCLUDE{"RequestDiskSpace2" section="MenuBar"}%
+<hr>
+
+
+<font size="+2" color="#630000">Local AR5 and other partitions disk usage</font>
+%IF{" '%Message%' != 'NONE'" then="<br><br><b><center><font size=\'+1\' color=\"#D40000\">%Message%</font></b></center>" else=" "}%
+</center>
+
+<style type="text/css">
+.button {
+color: #990000;
+border: 1px solid #777777;
+font-weight:bold;
+width: 205px;
+}
+</style>
+
+<b><font color='blue'>Updated every day</font><br> 
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrncbn/local_disk_usage2/local_disk_usage.txt"}%</b>
+<font size="" color="#808080">Note: Partitions in the above table can be edited by changing /usr/local/TWiki_4.3.1/bin/ccc/Vivek/disk_use_database2/all_partitions_for_disk_use.txt</font>
+
+<br>
+<br>
+<noautolink>
+<input type="button" value="Hide out-of-date Projects" class="button" id="HideOutOfDate" onclick="ToggleButton(this);ShowHide('NotCurrent');"> %INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrncbn/disk_use_database2/refresh_button.txt" warn="off"}%
+</noautolink>
+<br><font size="-1">Click on <img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ShowDataBase/edit.png" alt="edit.png"> to edit a request</font>
+
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrncbn/disk_use_database2/local_disk_usage.html"}%
+<br>
+
+<font size="" color="#808080">Note: The script used to create this data is /usr/local/TWiki_4.3.1/bin/ccc/Vivek/disk_use_database2/disk_stats.sh and is run as a cronjob by acrnesm on lxsrv</font>
+<script type "text/javascript">
+
+function ShowHide(which){
+items=getElementsByClassName(which)
+  for (var i = 0; i < items.length; i++) {
+     if (items[i].style.display=="block")
+       items[i].style.display="none"
+    else
+       items[i].style.display="block"
+  }
+}
+
+function ToggleButton(identity){
+if (identity.value=="Hide out-of-date Projects")
+      identity.value="Show all Projects";
+else
+    identity.value="Hide out-of-date Projects";
+}
+
+function getElementsByClassName(classname, node)  {
+    if(!node) node = document.getElementsByTagName("body")[0];
+    var a = [];
+    var re = new RegExp('\\b' + classname + '\\b');
+    var els = node.getElementsByTagName("*");
+    for(var i=0,j=els.length; i<j; i++)
+        if(re.test(els[i].className))a.push(els[i]);
+    return a;
+}
+
+</script>

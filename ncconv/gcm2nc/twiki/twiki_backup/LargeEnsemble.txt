@@ -1,0 +1,83 @@
+%META:TOPICINFO{author="YanjunJiao" date="1469050293" format="1.1" version="1.4"}%
+%META:TOPICPARENT{name="StartPage"}%
+<PRE>
+
+
+For each of the sets of runs, 5 CMIP5 restarts were used to initiate 10
+separate runs (all restarts were month 12 of year 1949 as shown below).
+For example, in the first set, there were 10 runs which started from the
+CCCma model run "IGM" and each of these 10 large ensemble runs differ
+by having a slightly different treatment of how clouds were handled so as
+to be separate realizations. The CCCma model names for the 10 runs
+using this "IGM" restart are named EIS-001, EIA-002 ... EIA-010.
+
+As can be seen in set #1, there are the 5 restarts (using restarts from
+ IGM, IGL, IDE, IED, and IEC) thus there are 50 model runs in each set. 
+
+Currently (December 2015), the NetCDF data for these runs are available
+in Dorval on the CNFS in subdirectories in:
+
+     /cnfs/dev/crb/cccma/CCCma_Output/CanSISE/output/CCCma/CanESM2/
+
+Start from Feb. 2016, all data have been moved to:
+     /fs/cetus/fs2/crb/CCCma_Output/CanSISE/output/CCCma/CanESM2/
+
+Start from Jul. 2016, all data have been moved to:
+     /fs/cetus3/fs2/crb/CCCma_Output/CanSISE/output/CCCma/CanESM2/
+
+Please note that sets #3 and #4 at this directory level are in the same
+  historicalMisc-r* directories and are separated deeper in the directory structure.
+If there are any questions please contact Warren or Yanjun.
+
+
+
+Set #1   Historical Large Ensemble + RCP8.5 1950->2100
+         July 2014 -> December 2014
+
+    EIA-001 to EIA-010   historical-r1      r1i1p1 -> r10i1p1   mc_igm_1949_m12_rs
+    EIB-001 to EIB-010   historical-r2      r1i1p1 -> r10i1p1   mc_igl_1949_m12_rs
+    EIC-001 to EIC-010   historical-r3      r1i1p1 -> r10i1p1   mc_ide_1949_m12_rs
+    EID-001 to EID-010   historical-r4      r1i1p1 -> r10i1p1   mc_ied_1949_m12_rs
+    EIE-001 to EIE-010   historical-r5      r1i1p1 -> r10i1p1   mc_iec_1949_m12_rs
+
+
+
+Set #2   Historical Natural (Solar/Volcano) + RCP8.5 1950->2020
+         October 2014 -> November 2014
+
+    EIF-001 to EIF-010   historicalNat-r1   r1i1p1 -> r10i1p1   mc_ibt_1949_m12_rs
+    EIG-001 to EIG-010   historicalNat-r2   r1i1p1 -> r10i1p1   mc_icd_1949_m12_rs
+    EIH-001 to EIH-010   historicalNat-r3   r1i1p1 -> r10i1p1   mc_ieq_1949_m12_rs
+    EII-001 to EII-010   historicalNat-r4   r1i1p1 -> r10i1p1   mc_iem_1949_m12_rs
+    EIJ-001 to EIJ-010   historicalNat-r5   r1i1p1 -> r10i1p1   mc_ibw_1949_m12_rs
+
+
+
+Set #3   Attribution runs : Aerosols-only 1950->2020 
+         April 2015 -> May 2015
+
+    DNA-001 to DNA-010   historicalMisc-r1  r1i1p4 -> r10i1p4   mc_iek_1949_m12_rs
+    DNB-001 to DNB-010   historicalMisc-r2  r1i1p4 -> r10i1p4   mc_ies_1949_m12_rs
+    DNC-001 to DNC-010   historicalMisc-r3  r1i1p4 -> r10i1p4   mc_idq_1949_m12_rs
+    DND-001 to DND-010   historicalMisc-r4  r1i1p4 -> r10i1p4   mc_ibx_1949_m12_rs
+    DNE-001 to DNE-010   historicalMisc-r5  r1i1p4 -> r10i1p4   mc_ieo_1949_m12_rs
+
+
+
+Set #4  Attribution runs : Ozone 1950->2100
+        September 2015 -> December 2015
+
+    DNF-001 to DNF-010   historicalMisc-r1  r1i1p6 -> r10i1p6   mc_ihk_1949_m12_rs
+    DNG-001 to DNG-010   historicalMisc-r2  r1i1p6 -> r10i1p6   mc_ihl_1949_m12_rs
+    DNH-001 to DNH-010   historicalMisc-r3  r1i1p6 -> r10i1p6   mc_ihm_1949_m12_rs
+    DNI-001 to DNI-010   historicalMisc-r4  r1i1p6 -> r10i1p6   mc_ihn_1949_m12_rs
+    DNJ-001 to DNJ-010   historicalMisc-r5  r1i1p6 -> r10i1p6   mc_iho_1949_m12_rs
+    
+
+</pre>
+
+More technical information for the CanSISE runs is [[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/CanSISE][available here]].
+
+
+
+-- Main.WarrenLee - 2016-01-22

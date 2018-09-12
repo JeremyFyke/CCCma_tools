@@ -1,0 +1,95 @@
+%META:TOPICINFO{author="BillBird" date="1364504313" format="1.1" version="1.15"}%
+%META:TOPICPARENT{name="CView"}%
+%INCLUDE{ "MainWindow" section="floating-menu" }%
+---+ CView: Preferences Dialog Box
+
+The preferences dialog box allows the configuration of plot visualization parameters.
+
+---+++ Main Functionalty <a name="functionality"></a>
+ <table width="70%" cellspacing="5" cellpadding="2" border="0"> <tbody><tr> <td>
+   1 *Replot* - <a name="replot"></a>Replots current field, refreshes all selected pipeline filters, and reflects changes made in the preferences window.
+   1 *Close* - <a name="close"></a>Closes preferences window.
+   1 *Load* - <a name="load"></a>Loads a previously saved customized preference scheme.
+   1 *Save* - <a name="save"></a>Saves the current preference scheme to a .pidvcfg file. Note that this does not save overlays, it only saves what is in the Preferences window. Use *Save Session* if you want to save overlays, and edited colours. Saving preferences is a useful feature if you want to use a specific color scheme, min and max values on the color bar and a specified color scheme repeatedly for a number of plots.
+   1 *Save as Default* - <a name="save_default"></a>Saves the current preference scheme as your default preferences for future sessions.
+
+At the top of the preferences dialog box there are four tabs to choose from. They are explained in detail below. Customization options that are similar between the four tabs are only explained the first time they are encountered.
+</td> </tr> </tbody></table>
+
+---+++ General Tab<a name="general"></a>
+ <table width="70%" cellspacing="5" cellpadding="2" border="0"> <tbody><tr> <td> <img alt="" src="%PUBURL%/Main/CView/preferences_general_2012.png" /> </td> </tr><tr> <td>
+   1 *Renderer for 1d plots* - <a name="rend_1d"></a>Line Plot is the only available option.
+   1 *Renderer for 2d plots* - <a name="rend_2d"></a>Choose from *Filled Contour*, *Line Contour*, or *Box*.
+   1 *Renderer for 3d plots* - <a name="rend_3d"></a>Currently, *Vector (U,V)* is the only option. To create a vector plot, use the "Construct UV Vectors" pipeline filter (see PipelineEditor for more details).
+   1 *Custom Plot Title* - <a name="custom"></a>Specify a custom plot title. To remove the plot title altogether, enter a space in this field. The following substitutions will be made if the corresponding string is found in the specified title: 
+      * $name - Variable Name
+      * $units - Variable units
+      * $level, $timestep, etc. - The value of the specified dimension.
+   1 *X-Axis/Y-Axis title* - <a name="custom_axis_title"></a>Specify custom axis titles
+   1 *Reverse X/Y-Axis* - <a name="reverse"></a>Reverses axes
+   1 *X/Y Axis Scale* - <a name="scale"></a>Choose from *linear* or *logarithmic* scales
+   1 *Show X/Y Axis Title* - <a name="show_title"></a>select box to show titles, deselect to remove titles
+   1 *Show X/Y Axis Ticks* - <a name="show_ticks"></a>select to show grid ticks, deselect to remove grid ticks
+   1 <strong>Reverse X/Y Axis </strong>- Check this box to flip the plot data horizontally or vertically.
+   1 <strong>Use X/Y Indices </strong>- Check this box when you want to use indices (1,2,3,4,...) instead of the actual values of the x or y dimension. For instance, on a time vs latitude plot, where time is plotted on the x-axis (with x-values of 200101, 200102, ..., 220111, 200112, 200201), the plot will appear choppy at the end of a year. In this example, this occurs when time goes from 200112 to 200201. Enabling *Use X Indices* plots the data in the correct manner.
+   1 <strong>Hold Zoom on Replot </strong>-When this option is enabled, the selected zoom region will be maintained when the plot is refreshed (otherwise, the zoom will be reset on every replot). This option will also cause the zoom region to be saved with the Save Session option and allow zoomed-in plots to be printed.
+   1 *Typeset text with LaTeX* - When this option is enabled, all text on the plot (including axis ticks, labels and titles) will be typeset with the LaTeX typesetting system, allowing advanced formatting functionality (such as mathematical notation and font selection). This option will only work on machines with LaTeX installed.
+</td> </tr> </tbody></table> 
+---+++ 1d Plots Tab<a name="1d"></a>
+ <table width="70%" cellspacing="5" cellpadding="2" border="0"> <tbody><tr> <td> <img alt="" src="%PUBURL%/Main/CView/preferences_1d_2012.png" /> </td> </tr> <tr> <td>
+   1 *Line Thickness* - <a name="thickness"></a>Changes thickness of line. Values should be of type integer and be between 1 and 10.
+   1 *Override Y Axis Range* - <a name-"override_yrange></a>Allows range of Y Axis to be manually selected. To do this, type the Y Axis range wanted into the *Override Y Axis Minimum/Maximum* fields, and then click the *Enable* checkbox.
+   1 *Datapoint Style* - <a name="data_style></a>Change the look of the datapoints by selecting the type desired from the drop-down menu.
+   1 *Line Style* - <a name="line_style"></a>Change the look of the line by selecting the type desired from the drop-down menu.
+   1 *X Ticks/Y Ticks* - These boxes allow the ticks for each axis to be manually specified (separated by spaces).
+</td></tr> </tbody></table> 
+---+++ 2d Plots Tab <a name="2d"></a>
+ <table width="70%" cellspacing="5" cellpadding="2" border="0"> <tbody><tr> <td> <img alt="" src="%PUBURL%/Main/CView/preferences_2d_2012.png" /> </td></tr> <tr> <td>
+   1 *Show Colour Bar* - <a name="colour_bar"></a>Deselect to remove the colour bar from the plot.
+   1 *Custom Colour Bar Title* -<a name="custom_colour_bar"></a> Customizes the title displayed beside the colour bar.
+   1 *Reverse Colour Order* - <a name="reverse_colour"></a>Select to reverse the order of the current colour scheme.
+   1 *Colour Bar Levels* - <a name="colour_bar_levels"></a>Select the level scale desired from the drop-down menu on the right.
+   1 *Number of Intervals* - <a name="intervals"></a>Changes the number of colours being displayed. If the selected colour scheme has a different number of colours than the requested value, colour values will be interpolated.
+   1 *X Ticks/Y Ticks* - These boxes allow the ticks for each axis to be manually specified (separated by spaces).
+   1 *Antialias Contours* - <a name="antialias"></a>Select to smooth out the contours.
+   1 *Smaller margins* - <a name="margins"></a>Select to reduce margin size and enlarge current field view.
+   1 *Keep data aspect ratio* - <a name="aspectratio"></a>Force the plot area to conform to the aspect ratio of the input data. When this option is disabled, the plot will be stretched to fill the plot area.
+   1 *Colour for Undefined Values* - <a name="undef"></a>Click *Select* to select a colour for undefined values. Once *Select* has been clicked a *Select Colour* window will pop up. The use of this window is explained below. The typical value of missing/undefined data in CCCma format files is 1E+38. These values will be plotted using this colour.
+   1 *Align colour intervals to multiples of* - <a name="align"></a>If non-zero, force automatically generated interval boundaries to be divisible by this value. This is primarily useful for automated plotting scripts where the range of the data is not known in advance.
+   1 *Draw Contour Outlines* - <a name="contouroutlines"></a>If enabled, outline contour levels with the specified colour.
+   1 *Outline Colour* - <a name="contouroutlinecolour"></a>Set the colour of the contour outlines.
+   1 *Override min/max levels* - <a name="2doverridelevels"></a>When enabled, set the minimum and maximum of the plot's colour bar. This setting is ignored completely when using a colour bar with preset levels or if manual levels are specified
+   1 *Treat off-scale values as undefined* - This option only applies to plots where the minimum and maximum levels are manually defined, either by the 'Override min/max levels' option above, the 'Manual Levels' box, or when using a colour bar with preset levels. When enabled, any data points outside the defined range are treated as undefined (and plotted with the 'Colour for Undefined Values' specified above). Otherwise, all values less than the minimum are plotted with the first (leftmost) colour and all values greater than the maximum are plotted with the last (rightmost) colour in the colour bar. The extremities of the colour bar are represented by triangles to indicate this.
+   1 *Manual Levels* - <a name="manuallevels"></a>A list of level values for the colour bar. For n colours, n+1 levels should be provided, similar to the behavior of ggplot. If blank, colour levels are generated automatically based on the range of the input data. This setting is ignored completely when using a colour bar with preset levels. It is recommended to use a colour bar with preset levels (see ColourEditor) instead of this feature.
+</td></tr> </tbody></table> 
+---+++ 3d Plots Tab <a name="3d"></a>
+ Currently the only renderer for 3d plots is the *Vector (U,V)* renderer, which creates vector plots from fields of 2-element vectors. To create a vector field out of 2d fields, use the *Construct UV Vectors* pipeline filter (see PipelineEditor for more details).<br /> <a href="%PUBURL%/Main/CView/velocity_vectors.png">Example</a> - Zonal/Meridional velocity vectors. <table width="70%" cellspacing="5" cellpadding="2" border="0"> <tbody><tr> <td> <img alt="" src="%PUBURL%/Main/CView/preferences_3d_2012.png" /> </td></tr> <tr> <td>
+   1 *Show Legend Vector* - If enabled, show a labeled legend vector at the top left of the plot.
+   1 *Reference Vector Length* - Set the length, in data units, of a vector from the centre of a grid cell to its edge. All vectors will be scaled to be consistent with this length. If this is set to zero, the length will be determined automatically based on the length of the longest vector in the input data.
+   1 *Legend Vector Length* - Set the length, in data units, of the legend vector. This setting does not affect the scaling of the vectors in the plot; it only determines the displayed length of the legend vector.
+   1 *Override Units* - A string containing the units of the data (e.g. "m/s"). If blank, the units from the input data (if present) will be used.
+   1 *X Ticks/Y Ticks* - These boxes allow the ticks for each axis to be manually specified (separated by spaces).
+</td></tr> </tbody></table> 
+---+++ Projections Tab<a name="projections"></a>
+ <table width="70%" cellspacing="5" cellpadding="2" border="0"> <tbody><tr> <td> <img alt="" src="%PUBURL%/Main/CView/preferences_projections_2012.png" /> </td></tr> <tr><td>
+   1 *Projection Type* - Changes how the field is geographically and graphically presented. If "None/Default" is selected, no projection is used and the input data is displayed directly. Note that the settings below have no effect when "None/Default" is selected.<br />Projection examples: 
+      * <a href="%PUBURL%/Main/CView/cyl.png">Cylindrical Equidistant</a>
+      * <a href="%PUBURL%/Main/CView/gall.png">Gall Stereographic Cylindrical</a>
+      * <a href="%PUBURL%/Main/CView/geos.png">Geostationary</a>
+      * <a href="%PUBURL%/Main/CView/mbtfpq.png">McBryde-Thomas Flat-Polar Quartic</a>
+      * <a href="%PUBURL%/Main/CView/mill.png">Miller Cylindrical</a>
+      * <a href="%PUBURL%/Main/CView/moll.png">Mollweide</a>
+      * <a href="%PUBURL%/Main/CView/npaeqd.png">North-Polar Azimuthal Equidistant</a>
+      * <a href="%PUBURL%/Main/CView/nplaea.png">North-Polar Lambert Azimuthal</a>
+      * <a href="%PUBURL%/Main/CView/npstere.png">North-Polar Stereographic</a>
+      * <a href="%PUBURL%/Main/CView/ortho.png">Orthographic</a>
+      * <a href="%PUBURL%/Main/CView/robin.png">Robinson</a>
+      * <a href="%PUBURL%/Main/CView/sinu.png">Sinusoidal</a>
+   1 *Central Longitude/Central Latitude* - Set the global coordinates of the center of the plot.
+   1 <strong>Center Plot </strong>- Automatically set the central longitude and latitude based on the plotted data. Note that if this is enabled, the values of the Central Longitude and Central Latitude settings are ignored.
+   1 *Bounding Latitude* - This is used for polar stereographic plots. Type the desired bounding latitude into the text field in order to project the field view up to the desired latitude.
+   1 *Show Latitude/Longitude label* - When projections are used the latitude/longitude ticks and labels dissappear. Check these boxes if you want latitude/longitude labels. The latitude/longitude lines and ticks are retained by using "Meridians/Parallels" option in "Overlays", as explained earlier.
+   1 *Fit plot boundaries to field* - Set the plot boundaries to tightly contain the plotted data, instead of showing a global map. This only works for regional plots.
+   1 <strong>Sort projected data</strong> - Some types of data (particularly transformed data) may cause garbled output with certain projections. This option provides a workaround in some cases.
+   1 <strong>Enable wraparound </strong>- By default, when projections are enabled, the data is treated as global and wrapped around. In some cases, particularly with regional plots, this can cause strange anomalies in the plot. Disabling the wrap around manually with this option can help in these cases.
+</td></tr> </tbody></table>

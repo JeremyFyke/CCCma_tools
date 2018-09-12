@@ -1,0 +1,48 @@
+%META:TOPICINFO{author="AndrewJackson" date="1398192516" format="1.1" version="1.8"}%
+---++ Population Density Script
+
+*NOTE:* Population files were downloaded from ftp://ftp.pbl.nl/../hyde/tmp/gcp2012_best/ because the data from http://luh.umd.edu/~GCP2012 did not contain population data.
+
+This script takes in population density files at 2160x4320 resolution and converts to a netCDF file. Any value below 0 is then masked and converted to 0 before remapping the netcdf file to T47 and T63 resolutions. Once the masked values are converted to 0 then it is remapped to T47 and T63 resolutions using remapcon and then multiplied by their land masks using cdo.
+
+Another script extracts the data from each file and creates a table containing the year and population density for each grid coordinate. The files created have names corresponding to each grid coordinate, for example, at the grid coordinate 75 longitude and 35 latitude the file will be called 75_35.POPD
+
+---++ How To Run
+
+Interpolate population density files and create T47 and T63 resolution data.
+   * Create a new directory.
+   * Add the population density files to this directory.
+   * If the population density is only needed from 1850-2012 but you have 1500-2012 data, then delete the unwanted files.
+   * Extract [[%ATTACHURL%/landmask_grid_areas_and_grid_templates.tar][landmask_grid_areas_and_grid_templates.tar]] in some directory.
+   * Change the variables in the [[%ATTACHURL%/interpolate_and_convert_to_netcdf_T47_T63_1.py.txt][interpolate_and_convert_to_netcdf_T47_T63_1.py]] script such that string matching patterns and the directory pointers are correct (Some of the files are located in the [[%ATTACHURL%/landmask_grid_areas_and_grid_templates.tar][landmask_grid_areas_and_grid_templates.tar]] file). 
+   * Run the [[%ATTACHURL%/interpolate_and_convert_to_netcdf_T47_T63_1.py.txt][interpolate_and_convert_to_netcdf_T47_T63_1.py]] script.
+   * Produces the output in *Ouput1*
+   * If you want to check the global population you can use this command. cdo -output -fldsum -mul netcdf_file_that_was_created grid_area_file_for_that_resolution
+
+Extract population density for each grid cell at T47 and T63 resolution
+   * create a directory for the T47 and T63 grid data
+   * change the variables in the extract_grid_data.sh script such that they point to the right directories and have correct start and end year.
+   * Run the [[%ATTACHURL%/extract_grid_data.sh][extract_grid_data.sh]] script
+   * Should get population density data for each year at each grid coordinate in the save directory.
+
+
+---+++++ Output1:
+   
+   * Annual population density files 
+   * Netcdf file of population density at 2160x4320 resolution
+   * Netcdf file of population density at 2160x4320 with masked missing values
+   * Netcdf file of population density at 2160x4320 with masked values set to 0
+   * Netcdf file of population density at T47 and T63 resolution
+   * Netcdf file of population density at T47 and T63 resolution with data multiplied with land mask files
+
+
+---++ Files
+
+   * [[%ATTACHURL%/interpolate_and_convert_to_netcdf_T47_T63_1.py.txt][interpolate_and_convert_to_netcdf_T47_T63_1.py]]
+   * [[%ATTACHURL%/extract_grid_data.sh][extract_grid_data.sh]]
+   * [[%ATTACHURL%/landmask_grid_areas_and_grid_templates.tar][landmask_grid_areas_and_grid_templates.tar]]
+
+%META:FILEATTACHMENT{name="interpolate_and_convert_to_netcdf_T47_T63.py.txt" attachment="interpolate_and_convert_to_netcdf_T47_T63.py.txt" attr="" comment="new3" date="1397155089" path="interpolate_and_convert_to_netcdf_T47_T63.py" size="14987" stream="interpolate_and_convert_to_netcdf_T47_T63.py" tmpFilename="/tmp/DU03vcluhe" user="AndrewJackson" version="2"}%
+%META:FILEATTACHMENT{name="extract_grid_data.sh" attachment="extract_grid_data.sh" attr="" comment="" date="1396983855" path="extract_grid_data.sh" size="3916" stream="extract_grid_data.sh" tmpFilename="/tmp/OuwrNGMgRo" user="AndrewJackson" version="1"}%
+%META:FILEATTACHMENT{name="landmask_grid_areas_and_grid_templates.tar" attachment="landmask_grid_areas_and_grid_templates.tar" attr="" comment="" date="1396985004" path="landmask_grid_areas_and_grid_templates.tar" size="47595520" stream="landmask_grid_areas_and_grid_templates.tar" tmpFilename="/tmp/apcYVTy7fR" user="AndrewJackson" version="1"}%
+%META:FILEATTACHMENT{name="interpolate_and_convert_to_netcdf_T47_T63_1.py.txt" attachment="interpolate_and_convert_to_netcdf_T47_T63_1.py.txt" attr="" comment="" date="1397155657" path="interpolate_and_convert_to_netcdf_T47_T63_1.py" size="14987" stream="interpolate_and_convert_to_netcdf_T47_T63_1.py" tmpFilename="/tmp/2D57ihmiKE" user="AndrewJackson" version="1"}%

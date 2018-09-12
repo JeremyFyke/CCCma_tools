@@ -1,0 +1,38 @@
+%META:TOPICINFO{author="DuoYang" date="1489684632" format="1.1" reprev="1.11" version="1.11"}%
+%META:TOPICPARENT{name="NEMODoc"}%
+---++++ CMIP6 physical ocean data request (ORCA1)
+
+Click [[cmip6physicaloceanDR][here]] for the latest version of the CMIP6 physical ocean tables based on the spreadsheet from https://earthsystemcog.org/projects/wip/CMIP6DataRequest.
+
+Click [[cmip6physicaloceanrequest][here]] for the original CMIP6 physical ocean tables from "Sampling the physical ocean in CMIP6 simulations" by CLIVAR Ocean Model Development Panel (OMDP) Committee on CMIP6 Ocean Model Output (March 6, 2015)
+
+---++++ CMIP6 sea ice data request (LIM2)
+
+Click [[cmip6seaicerequest][here]] for CMIP6 sea ice tables
+
+---++++ CMIP6 biogeochemical ocean data request (CMOC)
+
+Click [[cmip6biogeochemicaloceanrequest][here]] for CMIP6 biogeochemical ocean tables 
+
+---++++ CMIP6 biogeochemical ocean data request (CaNOE)
+
+Click [[cmip6CaNOErequest][here]] for CMIP6 biogeochemical ocean tables 
+
+---++++ A list of the NEMO output fields defined in nemo_v3.4.1
+
+NEMO output contains two major steps: defining the fields intended to output in the model code and activating the fields in a xml file to actually output. Click [[nemooutlist][here]] for a full list of the NEMO (physical ocean and LIM2) output fields defined in nemo_v3.4.1, including those imported from nemo_v3.6_stable.
+
+---++++ A list of the NEMO output fields aimed for CMIP6 
+
+Click [[nemooutput][here]] for a tentative list of the NEMO output fields for CMIP6. This list is currently a combination of the CMIP5 requested fields that are available in nemo_v3.4.1, and part of the tendency fields requested in !FAFMIP (Flux-Anomaly-Forced Model Intercomparison Project). The fields still needs to be tuned to meet the CMIP6 requirements. And some of new recommendations from CMIP6 may need to be digested and incorporated.
+
+---++++ A list of the fields requested by CMIP6 but not available in NEMO
+
+Click [[cmip6missingfields][here]] for physical ocean fields that are requested by CMIP6 but not available in NEMO yet.
+
+
+
+
+
+
+-- Main.DuoYang - 2016-02-04

@@ -1,0 +1,89 @@
+%META:TOPICINFO{author="YanjunJiao" date="1393893327" format="1.1" version="1.18"}%
+%META:TOPICPARENT{name="CCMIVariables"}%
+| [[CCMI_fx][fx]] | [[CCMI_day][day]] | [[CCMI_dayLev][dayLev]] | [[CCMI_Amon][Amon]] | [[CCMI_ZAmon][ZAmon]] |
+
+---+++ CMOR Table Amon: 2D or 3D Monthly Mean Fields on Pressure Levels
+ (All Saved on the Atmospheric Grid)
+
+%EDITTABLE{}% 
+%TABLE{tableborder='2' sort='off' caption='In CMOR Table Amon: 2D or 3D Monthly Mean Fields on Pressure Levels).'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *time series suffix* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Surface Air Pressure | Pa | ps | surface_air_pressure | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PS | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | PS_100 | PS*100 | |
+| Total Cloud Fraction | % | clt | cloud_area_fraction | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CLDT | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | CLDT_100 | | |
+| Precipitation | kg m-2 s-1 | pr | precipitation_flux | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PCP | gp | | | | |
+| Surface Upward Latent Heat Flux | W m-2 | hfls | surface_upward_latent_heat_flux | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | HFL | gp | | | | |
+| Surface Upward Sensible Heat Flux | W m-2 | hfss | surface_upward_sensible_heat_flux | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | HFS | gp | | | | |
+| O3 Column | DU | toz | equivalent_thickness_at_stp_of_atmosphere_ozone_content | time:mean | | | | | | real | longitude latitude time | atmos | area: areacella | O3_COLUMN_-_DU | gp | | | | |
+| Sea Surface Temperature | K | tos | sea_surface_temperature | time: mean | | | | | | real | longitude latitude time | ocean | area: areacella | GT | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/degctok][degctok]] | GT_K | atmospheric grid | |
+| Sea Ice Area Fraction | % | sic | sea_ice_area_fraction | time: mean | | | | | | real | longitude latitude time | ocean | area: areacella | SICN | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | SICN_100 | atmospheric grid | |
+
+---+++ In CMOR Table Amon: Atmospheric 3-D fields on CCMI standard pressure levels.
+
+%EDITTABLE{}% 
+%TABLE{tableborder='2' sort='off' caption='In CMOR Table Amon: Atmospheric 3-D fields on standard pressure levels.'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *time series suffix* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Sea Level Pressure | Pa | psl | air_pressure_at_sea_level | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PMSL | ge | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | PMSL_100 | PMSL*100 | |
+| Air Pressure | Pa | plev | air_pressure | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | PLEV | ge | | | | |
+| Air Temperature | K | ta | air_temperature | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | T | ge | | | | |
+| Eastward Wind | m s-1 | ua | eastward_wind | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | U | ge | | | | |
+| Northward Wind | m s-1 | va | northward_wind | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | V | ge | | | | |
+| Specific Humidity | 1 | hus | specific_humidity | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | Q | ge | | | | |
+| omega (=dp/dt) | Pa s-1 | wap | lagrangian_tendency_of_air_pressure | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | W | ge | | | | |
+| Geopotential Height | m | zg | geopotential_height | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | Z | ge | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/divbyg][divbyg]] | Z | | |
+| Temperature Tendency Due To Longwave Heating | K s-1 | tntlw | tendency_of_air_temperature_due_to_longwave_heating | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | TTPL | ge | | | | |
+| Temperature Tendency Due To Shortwave Heating | K s-1 | tntsw | tendency_or_air_temperature_due_to_shortwave_heating | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | TTPS | ge | | | | |
+| O3 | volume mixing ratio | vmro3 | mole_fraction_of_ozone_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | O3 | ge | | | | |
+| H2O | volume mixing ratio | vmrh2otrcr | mole_fraction_of_advected_water_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | H2O | ge | | | | |
+| OH | volume mixing ratio | vmroh | mole_fraction_of_hydroxyl_radical_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | OH | ge | | | | |
+| N2O | volume mixing ratio | vmrn2o | mole_fraction_of_nitrous_oxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | N2O | ge | | | | |
+| Stratospheric Age Of Air Derived From An Idealized Sf6 Tracer With A Linearly Increasing Lower Boundary Condition | years | stmeanage | age_of_stratospheric_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | AGE | ge | | | | |
+| CH4 | volume mixing ratio | vmrch4 | mole_fraction_of_methane_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CH4 | ge | | | | |
+| Latitudinally-Varying CO2 Tracer | volume mixing ratio | vmrx1 | mole_fraction_of_passive_carbon_dioxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CO2 | ge | | | | |
+| HCl | volume mixing ratio | vmrhcl | mole_fraction_of_hydrogen_chloride_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | HCL | ge | | | | |
+| CO | volume mixing ratio | vmrco | mole_fraction_of_carbon_monoxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CO | ge | | | | |
+| NO | volume mixing ratio | vmrno | mole_fraction_of_nitrogen_monoxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | NO | ge | | | | |
+| NO2 | volume mixing ratio | vmrno2 | mole_fraction_of_nitrogen_dioxide_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | NO2 | ge | | | | |
+| NOx = NO + NO2 + NO3 + 2*N2O5 (Advected Family) | volume mixing ratio | vmrnoxtrcr | mole_fraction_of_advected_nox_expressed_as_nitrogen_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | NOX | ge | | | | |
+| NO3 | volume mixing ratio | vmrno3 | mole_fraction_of_nitrate_radical_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | NO3 | ge | | | | |
+| HNO3 | volume mixing ratio | vmrhno3 | mole_fraction_of_advected_nitric_acid_in_air | time:mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | HNO3 | ge | | | | |
+| Cloud Area Fraction | % | cl | cloud_area_fraction_in_atmosphere_layer | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | SCLD | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | SCLD_100 | SCLD*100 | |
+| Mass Fraction of Cloud Liquid Water | 1 | clw | mass_fraction_of_cloud_liquid_water_in_air | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CLW | gp | | | | |
+| Mass Fraction of Cloud Ice | 1 | cli | mass_fraction_of_cloud_ice_in_air | time: mean | | | | | | real | longitude latitude alevel time | atmos | area: areacella | CIC | gp | | | | |
+
+---+++ In CMOR Table Amon: Atmospheric 1-D fields.
+
+%EDITTABLE{}% 
+%TABLE{tableborder='2' sort='off' caption='In CMOR Table Amon: Atmospheric 3-D fields on standard pressure levels.'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *time series suffix* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Tendency of Middle Atmosphere Methane | molecules/yr | tburdenlsmch4 | tendency_of_middle_atmosphere_methane_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CH4_STRAT_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Middle Atmosphere Carbon Tetrachloride | molecules/yr | tburdenlsmccl4 | tendency_of_middle_atmosphere_carbon_tetrachloride_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CCL4_STRAT_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Middle Atmosphere CFC11 | molecules/yr | tburdenlsmcfcl3 | tendency_of_middle_atmosphere_cfc11_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CFC-11_STRAT_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Middle Atmosphere CFC12 | molecules/yr | tburdenlsmcf2cl2 | tendency_of_middle_atmosphere_cfc12_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CFC-12_STRAT_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Middle Atmosphere Methyl Bromide | molecules/yr | tburdenlsmch3br | tendency_of_middle_atmosphere_methyl_bromide_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CH3BR_STRAT_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Middle Atmosphere Methyl Chloride | molecules/yr | tburdenlsmch3cl | tendency_of_middle_atmosphere_methyl_chloride_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CH3CL_STRAT_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Middle Atmosphere Carbon Monoxide | molecules/yr | tburdenlsmco | tendency_of_middle_atmosphere_carbon_monoxide_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CO_STRAT_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Middle Atmosphere Molecular Hydrogen | molecules/yr | tburdenlsmh2 | tendency_of_middle_atmosphere_molecular_hydrogen_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | H2_STRAT_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Middle Atmosphere HCFC22 | molecules/yr | tburdenlsmchclf2 | tendency_of_middle_atmosphere_hcfc22_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | HCFC-22_STRAT_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Middle Atmosphere Nitrous Oxide | molecules/yr | tburdenlsmn2o | tendency_of_middle_atmosphere_nitrous_oxide_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | N2O_STRAT_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Troposphere Methane | molecules/yr | tburdenltrch4 | tendency_of_troposphere_methane_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CH4_TROP_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Troposphere Carbon Tetrachloride | molecules/yr | tburdenltrccl4 | tendency_of_troposphere_carbon_tetrachloride_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CCL4_TROP_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Troposphere CFC11 | molecules/yr | tburdenltrcfcl3 | tendency_of_troposphere_cfc11_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CFC-11_TROP_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Troposphere CFC12 | molecules/yr | tburdenltrcf2cl2 | tendency_of_troposphere_cfc12_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CFC-12_TROP_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Troposphere Methyl Bromide | molecules/yr | tburdenltrch3br | tendency_of_troposphere_methyl_bromide_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CH3BR_TROP_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Troposphere Methyl Chloride | molecules/yr | tburdenltrch3cl | tendency_of_troposphere_methyl_chloride_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CH3CL_TROP_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Troposphere Carbon Monoxide | molecules/yr | tburdenltrco | tendency_of_troposphere_carbon_monoxide_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CO_TROP_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Troposphere Molecular Hydrogen | molecules/yr | tburdenltrh2 | tendency_of_troposphere_molecular_hydrogen_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | H2_TROP_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Troposphere HCFC22 | molecules/yr | tburdenltrchclf2 | tendency_of_troposphere_hcfc22_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | HCFC-22_TROP_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Tendency of Troposphere Nitrous Oxide | molecules/yr | tburdenltrn2o | tendency_of_troposphere_nitrous_oxide_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | N2O_TROP_CHEM_TENDENCY_-_MOLEC_OVER_CM2_OVER_SEC | gp | | | | |
+| Atmosphere Methane Mole Burden | molecules | burdench4 | atmosphere_methane_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CH4_BURDEN_-_MOLEC_OVER_CM2 | gp | | | | |
+| Atmosphere Carbon Tetrachloride Mole Burden | molecules | burdenccl4 | atmosphere_carbon_tetrachloride_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CCL4_BURDEN_-_MOLEC_OVER_CM2 | gp | | | | |
+| Atmosphere CFC11 Mole Burden | molecules | burdencfcl3 | atmosphere_cfc11_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CFC-11_BURDEN_-_MOLEC_OVER_CM2 | gp | | | | |
+| Atmosphere CFC12 Mole Burden | molecules | burdencf2cl2 | atmosphere_cfc12_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CFC-12_BURDEN_-_MOLEC_OVER_CM2 | gp | | | | |
+| Atmosphere Methyl Bromide Mole Burden | molecules | burdench3br | atmosphere_methyl_bromide_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CH3BR_BURDEN_-_MOLEC_OVER_CM2 | gp | | | | |
+| Atmosphere Methyl Chloride Mole Burden | molecules | burdench3cl | atmosphere_methyl_chloride_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CH3CL_BURDEN_-_MOLEC_OVER_CM2 | gp | | | | |
+| Atmosphere Carbon Monoxide Mole Burden | molecules | burdenco | atmosphere_carbon_monoxide_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CO_BURDEN_-_MOLEC_OVER_CM2 | gp | | | | |
+| Atmosphere Molecular Hydrogen Mole Burden | molecules | burdenh2 | atmosphere_molecular_hydrogen_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | H2_BURDEN_-_MOLEC_OVER_CM2 | gp | | | | |
+| Atmosphere HCFC22 Mole Burden | molecules | burdenchclf2 | atmosphere_hcfc22_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | HCFC-22_BURDEN_-_MOLEC_OVER_CM2 | gp | | | | |
+| Atmosphere Nitrous Oxide Mole Burden | molecules | burdenn2o | atmosphere_nitrous_oxide_mole_burden | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | N2O_BURDEN_-_MOLEC_OVER_CM2 | gp | | | | |
+
+-- Main.YanjunJiao - 2013-06-12

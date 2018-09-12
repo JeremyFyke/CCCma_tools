@@ -1,0 +1,90 @@
+%META:TOPICINFO{author="AaronWebster" date="1270759488" format="1.1" version="1.13"}%
+%META:TOPICPARENT{name="AaronCoopJanApr2010"}%
+
+---++Fire area burned and emissions
+[[%ATTACHURL%/fire_ceu_cev_and_cfj_cfk.xls][Excel file of area burned and total fire emissions from CEU, CEV, CFJ and CFK]].
+
+
+---++LUHaV1 Plots
+
+| *Plot* | *Associated Files* | *Date* |
+| [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/SmallTasks/cropCover1850to2100.png][LUHaV1 Incremented 3 Percent (Crop Only)]] | | Jan 5, 2010 |
+| [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/SmallTasks/LUHaInc3Percent.png][LUHaV1 Incremented 3 percent (Crops, trees, grass)]] | | Jan 5, 2010 |
+| [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/SmallTasks/LUHaV1Crops.png][LUHaV1 (Crop Only)]] | [[%ATTACHURL%/LUHaV1.ods][ods]] | Jan 5, 2010 |
+| [[%ATTACHURL%/luc.gif][LUHaV1 (Crop Only), Change in crop area, Total LUC related deforestation]] | [[%ATTACHURL%/aim_minicam_message_image_dcc_chn_dcg.xls][excel]], [[%ATTACHURL%/aim_minicam_message_image_dcc_chn_dcg.ppt][powerpoint]] | April 1, 2010 |
+
+---++Copy of CTEM Website
+
+<ul>
+<li>[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/SmallTasks/CTEM_website.doc][Word Document]]</ul>
+
+---++Afforestation
+These following plots show where afforestation would occur in the model.  They show that forests will increase, resulting in a decrease in cropland.  The first set of plots assume that afforestation would recover lost forests by 100 percent, and the second set of plots assume that afforestation would recover lost forests by 50 percent. *Note* - Plots and sessions about grasses are not included here as there is no change recorded.
+
+CView sessions are also included so that changes can be made to the way these plots were done.
+
+---+++100 percent
+   *Sessions*
+      <ul><li>[[%ATTACHURL%/uva_afforest_100_2010_2100_crops_210012minus201101.001.pidvplot][Crops]] ~ Decrease in cropland from from 2011 to 2100
+      <li>[[%ATTACHURL%/uva_afforest_100_2010_2100_trees_210012minus201101.001.pidvplot][Trees]] ~ Increase in forested land from 2011 to 2100
+</ul>
+   *Plots*
+      <ul><li>[[%ATTACHURL%/crops_100.png][Crops]] ~ Decrease in cropland from from 2011 to 2100
+      <li>[[%ATTACHURL%/trees_100.png][Trees]] ~ Increase in forested land from 2011 to 2100
+      </ul>
+---+++50 Percent
+   *Sessions*
+      <ul><li>[[%ATTACHURL%/uva_afforest_50_2010_2100_crops_210012minus201101.001.pidvplot][Crops]] ~ Decrease in cropland from from 2011 to 2100
+      <li>[[%ATTACHURL%/uva_afforest_50_2010_2100_trees_210012minus201101.001.pidvplot][Trees]] ~ Increase in forested land from 2011 to 2100
+      </ul>
+   *Plots*
+      <ul>
+      <li>[[%ATTACHURL%/crops_50.png][Crops]] ~ Decrease in cropland from from 2011 to 2100
+       <li>[[%ATTACHURL%/trees_50.png][Trees]] ~ Increase in forested land from 2011 to 2100
+      </ul>
+
+---+++Afforestation
+   *Boreal Only*
+   * [[%ATTACHURL%/trees.png][Trees ~ 50N and above only]]
+   * [[%ATTACHURL%/crops.png][Crops ~ 50N and above only]]
+   * [[%ATTACHURL%/grasses.png][Grasses ~ 50N and above only]]
+
+   *Temperate Only*
+   * [[%ATTACHURL%/afforestation_temp_trees.png][Trees]]
+   * [[%ATTACHURL%/afforestation_temp_crops.png][Crops]]
+   * [[%ATTACHURL%/afforestation_temp_grass.png][Grass]]
+
+
+   *Tropical Only*
+   * [[%ATTACHURL%/afforestation_tropical_trees.png][Trees]]
+   * [[%ATTACHURL%/afforestation_tropical_crops.png][Crops]]
+   * [[%ATTACHURL%/afforestation_tropical_grass.png][Grass]]
+
+
+%META:FILEATTACHMENT{name="LUHaInc3Percent.png" attachment="LUHaInc3Percent.png" attr="" comment="LUHa incremented 3 percent (showing all vegetation)" date="1262727834" moveby="AaronWebster" movedto="Main.SmallTasks.LUHaInc3Percent.png" movedwhen="1262816179" movefrom="Main.AaronCoopJanApr2010.LUHaInc3Percent.png" path="LUHaInc3Percent.png" size="37850" stream="LUHaInc3Percent.png" tmpFilename="/var/tmp/CGItemp15900" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="LUHaV1Crops.png" attachment="LUHaV1Crops.png" attr="" comment="LUHaV1 Crop Plot" date="1262736761" moveby="AaronWebster" movedto="Main.SmallTasks.LUHaV1Crops.png" movedwhen="1262816212" movefrom="Main.AaronCoopJanApr2010.LUHaV1Crops.png" path="LUHaV1Crops.png" size="22020" stream="LUHaV1Crops.png" tmpFilename="/var/tmp/CGItemp19712" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="cropCover1850to2100.png" attachment="cropCover1850to2100.png" attr="" comment="LUHa incremented 3 percent (just showing crop cover)" date="1262727788" moveby="AaronWebster" movedto="Main.SmallTasks.cropCover1850to2100.png" movedwhen="1262816233" movefrom="Main.AaronCoopJanApr2010.cropCover1850to2100.png" path="cropCover1850to2100.png" size="25197" stream="cropCover1850to2100.png" tmpFilename="/var/tmp/CGItemp15792" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="CTEM_website.doc" attachment="CTEM_website.doc" attr="" comment="" date="1262816979" path="CTEM_website.doc" size="3649536" stream="CTEM_website.doc" tmpFilename="/var/tmp/CGItemp17398" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="uva_afforest_100_2010_2100_crops_210012minus201101.001.pidvplot" attachment="uva_afforest_100_2010_2100_crops_210012minus201101.001.pidvplot" attr="" comment="" date="1264115569" path="uva_afforest_100_2010_2100_crops_210012minus201101.001.pidvplot" size="28105" stream="uva_afforest_100_2010_2100_crops_210012minus201101.001.pidvplot" tmpFilename="/tmp/JtaR8deZ64" user="AaronWebster" version="3"}%
+%META:FILEATTACHMENT{name="uva_afforest_100_2010_2100_grasses_210012minus201101.001.pidvplot" attachment="uva_afforest_100_2010_2100_grasses_210012minus201101.001.pidvplot" attr="" comment="Change of grassland due to afforestation ~ 2011 to 2100 (100 Percent)" date="1263865384" path="uva_afforest_100_2010_2100_grasses_210012minus201101.001.pidvplot" size="26632" stream="uva_afforest_100_2010_2100_grasses_210012minus201101.001.pidvplot" tmpFilename="/tmp/ZKFOEkFGrk" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="uva_afforest_100_2010_2100_trees_210012minus201101.001.pidvplot" attachment="uva_afforest_100_2010_2100_trees_210012minus201101.001.pidvplot" attr="" comment="" date="1264115583" path="uva_afforest_100_2010_2100_trees_210012minus201101.001.pidvplot" size="38515" stream="uva_afforest_100_2010_2100_trees_210012minus201101.001.pidvplot" tmpFilename="/tmp/eDupcmClL7" user="AaronWebster" version="3"}%
+%META:FILEATTACHMENT{name="uva_afforest_50_2010_2100_crops_210012minus201101.001.pidvplot" attachment="uva_afforest_50_2010_2100_crops_210012minus201101.001.pidvplot" attr="" comment="" date="1264115517" path="uva_afforest_50_2010_2100_crops_210012minus201101.001.pidvplot" size="28067" stream="uva_afforest_50_2010_2100_crops_210012minus201101.001.pidvplot" tmpFilename="/tmp/1mjk6wGIBT" user="AaronWebster" version="2"}%
+%META:FILEATTACHMENT{name="uva_afforest_50_2010_2100_trees_210012minus201101.001.pidvplot" attachment="uva_afforest_50_2010_2100_trees_210012minus201101.001.pidvplot" attr="" comment="" date="1264115529" path="uva_afforest_50_2010_2100_trees_210012minus201101.001.pidvplot" size="38275" stream="uva_afforest_50_2010_2100_trees_210012minus201101.001.pidvplot" tmpFilename="/tmp/xnVLcIS30p" user="AaronWebster" version="3"}%
+%META:FILEATTACHMENT{name="trees_50.png" attachment="trees_50.png" attr="" comment="" date="1264115502" path="trees_50.png" size="115405" stream="trees_50.png" tmpFilename="/tmp/RUDseYnRb1" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="crops_100.png" attachment="crops_100.png" attr="" comment="" date="1264115544" path="crops_100.png" size="117176" stream="crops_100.png" tmpFilename="/tmp/1veJPyD4Oa" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="trees_100.png" attachment="trees_100.png" attr="" comment="" date="1264115554" path="trees_100.png" size="117973" stream="trees_100.png" tmpFilename="/tmp/X76NO5Ho1C" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="crops_50.png" attachment="crops_50.png" attr="" comment="" date="1264115744" path="crops_50.png" size="116845" stream="crops_50.png" tmpFilename="/tmp/TbfF_ndQ0h" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="trees.png" attachment="trees.png" attr="" comment="boreal(upper nh only) 2100 minus 2011" date="1266440214" path="trees.png" size="107521" stream="trees.png" tmpFilename="/tmp/bruJsGwk_q" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="grasses.png" attachment="grasses.png" attr="" comment="grasses (upper nh only) 2100 minus 2011" date="1266440253" path="grasses.png" size="104381" stream="grasses.png" tmpFilename="/tmp/0lyHzEj5pI" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="crops.png" attachment="crops.png" attr="" comment="crops (upper nh only) 2100 minus 2011" date="1266440468" path="crops.png" size="108546" stream="crops.png" tmpFilename="/tmp/46aAfP0ZPv" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="afforestation_temp_grass.png" attachment="afforestation_temp_grass.png" attr="" comment="Afforestation, grass, temp only plot" date="1267664418" path="afforestation_temp_grass.png" size="109210" stream="afforestation_temp_grass.png" tmpFilename="/tmp/WB7Z6HJtIT" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="afforestation_temp_crops.png" attachment="afforestation_temp_crops.png" attr="" comment="Afforestation, crops, temp only plot" date="1267732737" path="afforestation_temp_crops.png" size="112977" stream="afforestation_temp_crops.png" tmpFilename="/tmp/vRAMvWV1qN" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="afforestation_temp_trees.png" attachment="afforestation_temp_trees.png" attr="" comment="Afforestation, trees, temp only plot" date="1267732755" path="afforestation_temp_trees.png" size="112756" stream="afforestation_temp_trees.png" tmpFilename="/tmp/YgBJNhsw25" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="afforestation_tropical_crops.png" attachment="afforestation_tropical_crops.png" attr="" comment="Afforestation, crops, tropical only plot" date="1268265275" path="afforestation_tropical_crops.png" size="112514" stream="afforestation_tropical_crops.png" tmpFilename="/tmp/7jYQ8ZLHj_" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="afforestation_tropical_grass.png" attachment="afforestation_tropical_grass.png" attr="" comment="Afforestation, grass, tropical only plot" date="1268265288" path="afforestation_tropical_grass.png" size="109067" stream="afforestation_tropical_grass.png" tmpFilename="/tmp/9JxzT4iQS6" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="afforestation_tropical_trees.png" attachment="afforestation_tropical_trees.png" attr="" comment="Afforestation, trees, tropical only plot" date="1268265304" path="afforestation_tropical_trees.png" size="111951" stream="afforestation_tropical_trees.png" tmpFilename="/tmp/KCpjPOI7Vg" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="luc.gif" attachment="luc.gif" attr="" comment="4 plots with comparing dcc (message), chn (image), dcg (minicam), LUC, crop cover" date="1270163536" path="luc.gif" size="135016" stream="luc.gif" tmpFilename="/tmp/3NwQQ_OqMZ" user="AaronWebster" version="2"}%
+%META:FILEATTACHMENT{name="aim_minicam_message_image_dcc_chn_dcg.xls" attachment="aim_minicam_message_image_dcc_chn_dcg.xls" attr="" comment="" date="1270164218" path="aim_minicam_message_image_dcc_chn_dcg.xls" size="80384" stream="aim_minicam_message_image_dcc_chn_dcg.xls" tmpFilename="/tmp/oWcEEiYavt" user="AaronWebster" version="3"}%
+%META:FILEATTACHMENT{name="aim_minicam_message_image_dcc_chn_dcg.ppt" attachment="aim_minicam_message_image_dcc_chn_dcg.ppt" attr="" comment="" date="1270163590" path="aim_minicam_message_image_dcc_chn_dcg.ppt" size="75264" stream="aim_minicam_message_image_dcc_chn_dcg.ppt" tmpFilename="/tmp/NK4AsP1Y5u" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="LUHaV1.ods" attachment="LUHaV1.ods" attr="" comment="" date="1270164388" path="LUHaV1.ods" size="214142" stream="LUHaV1.ods" tmpFilename="/tmp/X4x1fBnQ3Z" user="AaronWebster" version="1"}%
+%META:FILEATTACHMENT{name="fire_ceu_cev_and_cfj_cfk.xls" attachment="fire_ceu_cev_and_cfj_cfk.xls" attr="" comment="" date="1270759488" path="fire_ceu_cev_and_cfj_cfk.xls" size="173568" stream="fire_ceu_cev_and_cfj_cfk.xls" tmpFilename="/tmp/g4SXd6E5PY" user="AaronWebster" version="3"}%

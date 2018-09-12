@@ -1,0 +1,29 @@
+%META:TOPICINFO{author="YanjunJiao" date="1462913825" format="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OROGWDVariables"}%
+---+++ CMOR Table 6hrLev: Fields (Sampled Every 6 Hours) for Driving Regional Models
+
+The 6-hourly data on model levels should be sampled as "snapshots" (not as 6-hour means) at 0Z, 6Z, 12Z, and 18Z and should be collected only for the following experiments and years:
+
+%TABLE{id="Ignore_1"}%
+| *experiment* | *reporting time-period* | *ensemble size* | *priority* |
+| historical | Jan 1950 - Dec 2005 | 1 | highest |
+| AMIP | all years | 1 | highest |
+| RCP4.5 and RCP8.5 | Jan 2006 - Dec 2100 | 1 for each expt. | highest |
+| decadal hindcasts/forecasts runs inititalized in late 2005 and late 1980 | late 2016 - Dec 2035 and late 1991 - Dec 2010 | 3 for each period | lower |
+| decadal hindcasts/forecasts runs inititalized in late 1990 | late 1990 - Dec 2000 | 3 | lower |
+
+%EDITTABLE{}% 
+%TABLE{sort="off" caption="CMOR Table 6hrLev: Fields (Sampled Every 6 Hours) for Driving Regional Models"}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Air Temperature | K | ta | air_temperature | | | | | | | real | longitude latitude alevel time1 | atmos | area: areacella | TEMP | ds | | | | |
+| Eastward Wind | m s-1 | ua | eastward_wind | | | | | | | real | longitude latitude alevel time1 | atmos | area: areacella | U | ds | | | | |
+| Northward Wind | m s-1 | va | northward_wind | | | | | | | real | longitude latitude alevel time1 | atmos | area: areacella | V | ds | | | | |
+| Specific Humidity | 1 | hus | specific_humidity | | | | | | | real | longitude latitude alevel time1 | atmos | area: areacella | SHUM | ds | | | | |
+| Surface Air Pressure | Pa | ps | surface_air_pressure | | | | | | | real | longitude latitude time1 | atmos | area: areacella | PS | ds | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | PS_100 | PS*100 | |
+| Geopotential Height | m | zg | geopotential_height | |||||| real | longitude latitude alevel time1 | atmos | area: areacella | PHI | ds | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/divbyg][divbyg]] | Z | | |
+
+-- %USERSIG{YanjunJiao - 2016-05-10}%
+
+---++ Comments
+
+%COMMENT%

@@ -1,0 +1,21 @@
+%META:TOPICINFO{author="OlegSaenko" date="1331677981" format="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+OGCM / Climate Meeting 13 Mar 2012 @13:15
+
+On the agenda:
+
+(1) Update on the post AR5 CanESM2 control and 1% CO2 experiments;
+
+(2) Summary of the known problems in the CanES2 ocean (global drift, Arctic barotropic circulation, momentum flux seen by the ocean, and the constrain on the minimum shelf depth);
+
+(3) Other: atmosphere-ice-ocean coupling, as implemented in the NEMO-HadGEM3 (Hewitt et al, 2011, Geosci. Model. Dev., 4, 223-253).
+
+<strong><em>________________________________________________</em></strong>
+
+ACTION ITEMS:
+
+- Investigate the drift in the global ocean temperature in more detail, including by running CanESM2 with zero heat flux at the ocean surface,<a rel="nofollow" href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/edit/Main/CanESM2?topicparent=Main.OGCMClimateMeeting20120228" title="CanESM2 (this topic does not yet exist; you can create it)"></a> and also by doing some offline calculations using the existing model data (WM, WL, OS);
+
+- Continue working on relaxing the constrain imposed by the AGCM grid on the continental configuration, starting with ocean-only model (WL).
+
+-- Main.OlegSaenko - 2012-03-13

@@ -1,0 +1,13 @@
+%META:TOPICINFO{author="NeilSwart" date="1523052982" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="CanESM5Development"}%
+---+ List of CanESM runs (canesm_runs.db)
+
+| *runid* | *date* | *user* | *config* | *ver* | *repo* | *sha1* | *Notes* |
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrnncs/canesmdb.txt"}%
+
+
+-- %USERSIG{NeilSwart - 2016-05-17}%
+
+---++ Comments
+
+%COMMENT%

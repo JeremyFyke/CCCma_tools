@@ -1,0 +1,70 @@
+%META:TOPICINFO{author="ShaylaRedlin" date="1432763216" format="1.1" version="1.4"}%
+%META:TOPICPARENT{name="ShaylaRedlinCoopMayAug2015"}%
+---++ MET, LUC, INI, and CTM Files
+
+[[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/ShaylaRedlinCoopMayAug2015][Shayla Home]]
+
+---+++ File Information
+
+*Initial Files:*
+   * [[%ATTACHURL%/pft_data_1850_2012_NAmer_grid_cell_1deg_fixed.nc][pft_data_1850_2012_NAmer_grid_cell_1deg_fixed.nc]] (optional)
+      * Contains PFT data over North America. This file was produced in the process outlined [[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/PftLucFilesNorthAmerica][here]].
+   * [[%ATTACHURL%/lightning_1deg_NAmer_mon.nc][lightning_1deg_NAmer_mon.nc]] (optional)
+      * Contains monthly lightning data over North America. This file was produced in the process outlined [[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/IniCtmFiles][here]].
+
+*Shell Scripts:*
+   * [[%ATTACHURL%/1_create_new_land_mask.sh][1_create_new_land_mask.sh]]
+      * *In Files:* North_America_land_mask.nc and Masked_Land_Ice_noFillVal_noMissVal.nc (These do not need to be downloaded since their paths are hard coded.)
+      * *Out Files:* North_America_land_mask_combined.nc
+      * *Description:* Produces a land mask where a cell is only land if that cells was identified as land in both input land masks.
+   * [[%ATTACHURL%/2_extract_lat_lon_index_from_NA_land_mask.sh][2_extract_lat_lon_index_from_NA_land_mask.sh]]
+      * *In Files:* North_America_land_mask_combined.nc
+      * *Out Files:* N_America_Land_latlonindex.txt
+      * *Description:* Extracts the latitudes, longitudes, and their indices from the land mask produced in script 1.
+   * [[%ATTACHURL%/3_extract_pft_data_for_each_cell.sh][3_extract_pft_data_for_each_cell.sh]] (optional)
+      * *In Files:* pft_data_1850_2012_NAmer_grid_cell_1deg_fixed.nc and N_America_Land_latlonindex.txt
+      * *Out Files:* LUC files for each land cell, named in the form: ###_###.LUC
+      * *Description:* Creates a LUC file for each land cell in the land mask created in script 1. Run this program if LUC files have not been created for any mask.
+   * [[%ATTACHURL%/4_make_INI_CTM_files.sh][4_make_INI_CTM_files.sh]] (optional)
+      * *In Files:* lightning_1deg_NAmer_mon.nc, N_America_Land_latlonindex.txt
+      * *Out Files:* INI and CTM files for each land cell, named in the form: ###_###.INI and ###_###.CTM
+      * *Description:* Creates INI and CTM files for each land cell in the land mask created in script 1. Run this program if INI and CTM files have not been created for any mask. Script 3 must be run before running script 4.
+   * [[%ATTACHURL%/5_extract_files_corresponding_to_mask.sh][5_extract_files_corresponding_to_mask.sh]]
+      * *In Files:* N_America_Land_latlonindex.txt and MET files
+      * *Out Files:* LUC, INI, CTM, and MET files corresponding to the land cells in the mask created in script 1 are copied into appropriate folders.
+      * *Description:* Assuming the process outlined in [[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/IniCtmFiles][project 3]] has been completed and MET files have been downloaded into the folder identified in the script, this script copies LUC, INI, CTM, and MET files into folders named LUC_files_North_America, INI_files_NAmer, CTM_files_NAmer, and 6_hourly_MET_data_new respectively.
+   * [[%ATTACHURL%/6_extract_MET_data_into_nc_file.sh][6_extract_MET_data_into_nc_file.sh]] (optional)
+      * *In Files:* N_America_Land_latlonindex.txt, North_America_land_mask_combined.nc, and MET files for each land cell
+      * *Out Files:* North_America_temperature.nc
+      * *Description:* Produces a !netCDF file where the value of ocean cells is 0 and the value of land cells is their average temperature. The temperatures are averaged from the data in column 4 of the MET files.
+   * [[%ATTACHURL%/7_extract_monthly_MET_data.sh][7_extract_monthly_MET_data.sh]] (optional)
+      * *In Files:* N_America_Land_latlonindex.txt, North_America_land_mask_combined.nc, and MET files for each land cell
+      * *Out Files:* North_America_temperature.nc
+      * *Description:* Produces a !netCDF file with monthly average temperature data.
+   * [[%ATTACHURL%/8_extract_monthly_MET_data_allvar.sh][8_extract_monthly_MET_data_allvar.sh]]
+      * *In Files:* N_America_Land_latlonindex.txt, North_America_land_mask_combined.nc, and MET files for each land cell
+      * *Out Files:* North_America_var.nc where var is a variable used in the MET files
+      * *Description:* Produces 7 !netCDF files with average monthly data for each variable.
+   * [[%ATTACHURL%/9_merge_all_variables.sh][9_merge_all_variables.sh]]
+      * *In Files:* North_America_var.nc where var is a variable used in the MET files
+      * *Out Files:* North_America_all_var_monthly.nc
+      * *Description:* Produces a single !netCDF file that contains monthly averages for all of the variables.
+
+---+++ How to Run
+
+   1 Run __scripts 1__ and __2__
+   1 Make the LUC, INI, and CTM files if needed (optional) by running __scripts 3__ and __4__
+      * The initial files will need to be downloaded into the same folder as scripts 3 and 4 prior to running them
+   1 Run __script 5__
+   1 Run __script 6__ or __7__ to obtain only the average temperature, or average monthly temperature
+   1 Run __script 8__ to obtain the monthly average for all variables
+   1 Run __script 9__ to merge all variables into one file
+
+---+++ Example MET, LUC, INI, and CTM Files
+   * [[%ATTACHURL%/003_046.MET][003_046.MET]]
+   * [[%ATTACHURL%/003_046.LUC][003_046.LUC]]
+   * [[%ATTACHURL%/003_046.INI][003_046.INI]]
+   * [[%ATTACHURL%/003_046.CTM][003_046.CTM]]
+
+
+-- Main.ShaylaRedlin - 2015-05-25

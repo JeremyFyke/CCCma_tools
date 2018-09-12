@@ -1,0 +1,29 @@
+%META:TOPICINFO{author="LarrySolheim" date="1337706243" format="1.1" reprev="1.9" version="1.9"}%
+%META:TOPICPARENT{name="LarrySolheim"}%
+---++ mix42 tuning history
+
+   * mix42 tuning started from iteration 32 of mix34 tuning
+   * [[%ATTACHURL%/xtune_mix42_3yr_xrefs.pdf][XREF's as a function of iteration while tuning mix42]]
+   * The final 5 iterations from a total of 38 are shown in the table below
+
+|  *Tracer*  |  *Last 5 Iteration values*  |  *Avg*  |
+|  BCO  |  3.4711e-10   3.4711e-10   3.4711e-10   3.4711e-10   3.4711e-10  |    3.47e-10  |
+|  BCY  |   2.7693e-10   2.7693e-10   2.7693e-10   2.7693e-10   2.7693e-10  |    2.77e-10  |
+|  OCO |  1.2225e-09   1.2225e-09   1.2225e-09   1.2225e-09   1.2225e-09  |    1.22e-09  |
+|  OCY  |   1.7654e-09   1.7654e-09   1.7654e-09   1.7654e-09   1.7654e-09 |   1.77e-09  |
+|  SSA  |   1.1395e-08   1.1395e-08   1.1395e-08   1.1395e-08   1.1395e-08 |     1.14e-08  |
+|  SSC  |    9.4340e-08   9.4340e-08   9.4340e-08   9.4340e-08   9.4340e-08  |     9.43e-08  |
+|  DUA  |   4.7688e-07   4.7688e-07   4.7688e-07   4.7688e-07   4.7688e-07 |    4.77e-07  |
+|  DUC  |  2.5034e-06   2.5034e-06   2.5034e-06   2.5034e-06   2.5034e-06 |     2.50e-06  |
+|  DMS  |   2.7092e-10   2.7092e-10   2.7092e-10   2.7092e-10   2.7092e-10  |     2.71e-10  |
+|  SO2  |    5.7912e-09   5.7912e-09   5.7912e-09   5.7912e-09   5.7912e-09 |     5.79e-09  |
+|  SO4  |   1.3720e-09   1.3720e-09   1.3720e-09   1.3720e-09   1.3720e-09  |     1.37e-09  |
+|  MOIST  |    7.1106e-03   7.1106e-03   7.1106e-03   7.1106e-03   7.1106e-03 |    7.11e-03  |
+
+---++ mix34 tuning history
+
+   * [[%ATTACHURL%/xtune_mix34_xrefs.pdf][XREF's as a function of iteration while tuning mix34]]
+
+%META:FILEATTACHMENT{name="xtune_mix34_xrefs.pdf" attachment="xtune_mix34_xrefs.pdf" attr="" comment="XREFs as a function of iteration while tuning mix34" date="1332952808" path="xtune_mix34_xrefs.pdf" size="10491" stream="xtune_mix34_xrefs.pdf" tmpFilename="/tmp/mC29RdIbNa" user="LarrySolheim" version="2"}%
+%META:FILEATTACHMENT{name="xtune_mix42_xrefs.pdf" attachment="xtune_mix42_xrefs.pdf" attr="" comment="XREFs as a function of iteration while tuning mix42" date="1336169649" path="xtune_mix42_xrefs.pdf" size="10961" stream="xtune_mix42_xrefs.pdf" tmpFilename="/tmp/hISZX1CxCV" user="LarrySolheim" version="7"}%
+%META:FILEATTACHMENT{name="xtune_mix42_3yr_xrefs.pdf" attachment="xtune_mix42_3yr_xrefs.pdf" attr="" comment="XREFs as a function of iteration while tuning mix42 (3 yr itteration)" date="1337705984" path="xtune_mix42_3yr_xrefs.pdf" size="11470" stream="xtune_mix42_3yr_xrefs.pdf" tmpFilename="/tmp/sP9MasTgem" user="LarrySolheim" version="1"}%

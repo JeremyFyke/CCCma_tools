@@ -1,0 +1,62 @@
+head	1.2;
+access;
+symbols;
+locks; strict;
+comment	@# @;
+
+
+1.2
+date	2010.06.15.20.59.21;	author acrnesm;	state Exp;
+branches;
+next	1.1;
+
+1.1
+date	2010.06.12.00.04.31;	author acrnesm;	state Exp;
+branches;
+next	;
+
+
+desc
+@@
+
+
+1.2
+log
+@sk: add release inp
+@
+text
+@#!/bin/sh
+set -e
+# compute sum of 3 soil layers
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+out=$3
+
+release inp
+access  inp ${pfx}_${inp}
+
+echo "          3" | ccc bins inp inpbin
+echo "                  3." | ccc xlin inpbin ${pfx}_${out}
+
+release inp inpbin
+@
+
+
+1.1
+log
+@Initial revision
+@
+text
+@d4 1
+d9 1
+d13 4
+a16 1
+access inp ${pfx}_${inp}
+d19 1
+@

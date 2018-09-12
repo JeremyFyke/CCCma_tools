@@ -1,0 +1,17 @@
+%META:TOPICINFO{author="JasonCole" date="1437096219" format="1.1" version="1.3"}%
+%META:TOPICPARENT{name="CAUSES"}%
+---++ CAUSES data request
+
+   * [[CAUSES_expt1a][Expt1a: 5-day hindcast (site)]]
+   * [[causes_expt1c][Expt1c: 5-day hindcast (1-hour sampled)]]
+   * [[causes_expt1d][Expt1d: 5-day hindcast (1-hour average)]]
+   * [[causes_expt2a][Expt2a: 4-month hindcast (3-hour average)]]
+   * [[causes_expt2b][Expt2b: 4-month hindcast (monthly average)]]
+   * [[causes_expt3a][Expt3a: 10-year AMIP simulation (monthly average)]]
+   * [[causes_expt3b][Expt3b: 10-year AMIP simulation (site)]]
+   * [[causes_expt4a][Expt4a: Nudged 10-year AMIP simulation (monthly average)]]
+   * [[causes_expt4b][Expt4b: Nudged 10-year AMIP simulation (site)]]
+
+[[CAUSESreadme][Model Description and other information regarding data submission]]
+
+-- Main.JasonCole - 2015-06-29

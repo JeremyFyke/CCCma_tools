@@ -1,0 +1,26 @@
+%META:TOPICINFO{author="ToniMitovski" date="1462373483" format="1.1" reprev="1.4" version="1.4"}%
+%META:TOPICPARENT{name="ToniMitovski"}%
+<!--
+Customise this topic; samples and ideas available at TWiki:TWiki.WebLeftBarCookbook.
+-->
+*My links:*
+   * [[Main.ToniMitovski][My home page]]
+   * [[%SCRIPTURL{search}%/%BASEWEB%/?search=ToniMitovski;order=modified;limit=50;reverse=on][My %BASEWEB% activities]]
+   * [[%SCRIPTURL{search}%/%BASEWEB%/?search=ToniMitovski;order=modified;limit=50;reverse=on][March 2016]]
+<a class="twikiSmallish" href="%SCRIPTURLPATH{"edit"}%/%WEB%/%TOPIC%?t=%GMTIME{"$epoch"}%">edit</a>
+   * [[%SCRIPTURL{search}%/%BASEWEB%/?search=ToniMitovski;order=modified;limit=50;reverse=on][April 2016]]
+<a class="twikiSmallish" href="%SCRIPTURLPATH{"edit"}%/%WEB%/%TOPIC%?t=%GMTIME{"$epoch"}%">edit</a>
+   * [[%SCRIPTURL{search}%/%BASEWEB%/?search=ToniMitovski;order=modified;limit=50;reverse=on][Model Runs]]
+%TWISTY{
+mode="div"
+showlink="Show table of Cloud Feedback simulations"
+hidelink="Hide table of Cloud Feedback simulations"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+%EDITTABLE{ header="|*N°*|*Run name*|*Description*|*Control*|*<NOBR>Code and plots</NOBR>*|*Author*|*Creation date*|" format="| row, -1 |text,10,run name|textarea,3x80,brief summary<br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/README][Details]]|text,12,run name|textarea,3x85, [[http://wiki.cccma.ec.gc.ca/pubplots/rundir/runid_base][Model Job]]<br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/runid_diag][<NOBR>Diagnostic job</NOBR>]]<br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/PDF][Plots]]|text,10,author|label,0,%SERVERTIME{"$day/$mon/$year"}% | " changerows="add" keywordmove="FINISHED|CANCELLED" moverows="topicend" keywordlock="LOCKED"}%
+| *N°* | *Run name* | *Description* | *Control* | *<NOBR>Code and plots</NOBR>* | *Author* | *Creation date* |
+| 1 | rtm_015i_011 | Run based on EFU except that it used the boundary conditions for PI SST and PI CO2, i.e., it is like our CanESM2 Hansen control (runid=IJP). <br />The change for this run is that the upper limit for shallow cloud growth is removed using this update, <br /> <br />%d transc7.438 <br />        IF ( LNB(IL).EQ.IDEF) THEN <br />%d scprp5.1236,1243 <br /> <br /> | run name | [[http://wiki.cccma.ec.gc.ca/pubplots/rundir/runid_base][Model Job]] <br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/runid_diag][<NOBR>Diagnostic job</NOBR>]] <br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/PDF][Plots]] | Toni Mitovski | 04/May/2016 |
+
+%ENDTWISTY%

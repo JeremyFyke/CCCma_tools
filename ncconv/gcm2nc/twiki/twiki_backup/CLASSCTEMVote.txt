@@ -1,0 +1,37 @@
+%META:TOPICINFO{author="VivekArora" date="1487196427" format="1.1" reprev="1.2" version="1.2"}%
+---+ Please help us choose a new name for the CLASS-CTEM  modelling framework
+
+<font size="+1">
+The options we have finalized are ...
+<noautolink>
+
+<ol>
+<li>Canadian LAnd Surface Scheme Including biogeochemical Cycles (CLASSIC)
+<li>Canadian Land Model (CanLM)
+<li>CAnadian Land Model (CALM)
+<li>Canadian LAnd model Representing ENergy, water, and Carbon Exchanges (CLARENCE)
+<li>Canadian LAnd model Representing ENergy, water, and biogeoChemical Exchanges (CLARENCE)
+<li>Canadian LAnd model Including Representation of energy, water and biogeochemical Exchanges (CLAIRE)
+</ol>
+</noautolink>
+<br>
+Please choose an option from the pull down menu and your vote will be registered.
+%VOTE{id="NewNameForCLASSCTEM1" select1="New name for CLASS-CTEM" options1="1. Canadian LAnd Surface Scheme Including biogeochemical Cycles (CLASSIC),2. Canadian Land Model (CanLM),3. CAnadian Land Model (CALM),4. Canadian LAnd model Representing ENergy&#44; water&#44; and Carbon Exchanges (CLARENCE),5. Canadian LAnd model Representing ENergy&#44; water&#44; and biogeoChemical Exchanges (CLARENCE), 6. Canadian LAnd model Including Representation of energy&#44; water and biogeochemical Exchanges (CLAIRE)" }%
+
+</font>
+<br>
+<hr>
+
+%COMMENT{type="bulletabove" inputsize="110" button="Add any comments you may have."}% 
+
+<br>
+<br>
+<br>
+
+<br>
+
+<br>
+
+<br>
+
+<br>

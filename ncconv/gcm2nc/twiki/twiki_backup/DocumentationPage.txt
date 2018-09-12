@@ -1,0 +1,408 @@
+%META:TOPICINFO{author="SlavaKharin" date="1195239284" format="1.1" version="1.6"}%
+%META:TOPICPARENT{name="StartPage"}%
+<!-- Documentation --------------->
+<table border=0 cellpadding=0 cellspacing=0 bgcolor="#777777" width="100%">
+<tr><td>
+<table border=0 cellpadding=5 cellspacing=1 bgcolor="#ffffff" width="100%">
+
+  <tr>
+    <td valign=top align=center bgcolor="#dfdfdf"><font size="+1"><b>Documentation</b></font></td>
+  </tr>
+  <tr><td><table>
+
+  <tr valign=top>
+    <td><font size="+0"><a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/viewauth/Main/FacultyPage">Faculty</a></font></td>
+    <td> Create, view, and edit staff profiles.</td>
+  </tr>
+  <tr valign=top>
+    <td><font size="+0"><a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/viewauth/Main/GettingStarted">Getting Started</a></font></td>
+    <td> Documentation for beginners.</td>
+  </tr>
+  <tr valign=top>
+    <td><font size="+0"><a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/DiagnosticsReferenceGuideOld">CCCma Diagnostic Library Quick Reference Guide</a></font></td>
+    <td> For quick access to various information regarding the diagnostic library.</td>
+  </tr>
+  <tr valign=top>
+    <td><font size="+0"><a href="http://www.cccma.ec.gc.ca/internal/documentation/index.shtml">Diagnostics Package</a></font></td>
+    <td> Diagnostics Package.</td>
+  </tr>
+</table></td></tr>
+</table>
+</td></tr>
+</table>
+
+Original non-wiki documentation page:
+
+
+
+
+
+
+<!-- This is arbitrary. Please do not change. -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="en">
+<!-- "fr" for French -->
+<head>
+
+<!-- English Template -->
+
+<!-- You will want to change this -->
+<title>CCCma: CCCma: Documentation</title>
+
+<link rel="StyleSheet" href="/style.css" type="text/css">
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" >
+<meta name="dc.title" content="CCCma: Documentation">
+<!-- "fre" for french, or "fra" -->
+<meta name="dc.language" scheme="ISO639-2" content="eng">
+
+<!-- You may want to change this -->
+<meta name="dc.creator" content="Canadian Centre for Climate Modelling and Analysis">
+
+<!-- You will want to change this -->
+<meta name="dc.subject" scheme="gccore" content="">
+
+<!-- Please change this when creating your document. Use the date format specified (Y-M-D) -->
+<meta name="dc.date.created" content="2003-01-22">
+<!-- The plan here is to use RCS tags to manage this -->
+<meta name="dc.date.modified" content="2004-11- 8">
+</head>
+
+<body bgcolor="#FFFFFF">
+
+<!-- Common menu bar -->
+<!-- BEGIN TOP HEADER -->
+<table border=0 cellPadding=0 cellSpacing=0 width=600>
+<tr><td width=132 align="right" valign="top"><a name="Top"><img src="/images/canada_flag_colour.gif" alt=""></a></td>
+  <td width=18><img src="/images/14px.png" height=14 width=18 alt=""></td>
+<td width=450>
+<img src="/images/topelement.png" alt="Environment Canada -- Canada" border=0>
+</td></tr>
+  <tr><td height=7 width=600 colspan=3><a href="#skipnav" accesskey="1"><img src="/images/14px.png" alt="Skip first menu (access key: 1)" width=14 height=7 border=0></a><a href="#snav" accesskey="2"><img src="/images/14px.png" alt="Skip all menus (access key: 2)" width=14 height=7 border=0></a></td></tr>
+  <tr><td width=132></td><td width=18></td><td valign="top" width=450>
+<table width=450 border=0 cellspacing=1 cellpadding=0 bgcolor="#FFFFFF"><tbody>
+
+<tr>
+<td class="common" bgcolor="#000000" width=89>
+<a href="/french/internal/documentation/index.shtml" class="common">Fran&ccedil;ais</a>
+
+</td>
+<td class="common" bgcolor="#000000" width=89>
+<a href="/feedback/feedback.shtml" class="common">Contact Us</a>
+</td>
+<td class="common" bgcolor="#000000" width=89>
+<a href="/help/help.shtml" class="common">Help</a>
+</td>
+<td class="common" bgcolor="#000000" width=89>
+<a href="/search/search.shtml" class="common">Search</a>
+
+</td>
+<td class="common" bgcolor="#000000" width=90>
+<a href="http://canada.gc.ca/main_e.html" class="common">Canada Site</a>
+</td>
+</tr>
+</table><table width=450 border=0 cellspacing=1 cellpadding=0 bgcolor="#FFFFFF"><tbody>
+<tr>
+<td class="inst" bgcolor="#0099CC" width=89>
+<a href="/eng_index.shtml" class="common">Introduction</a>
+</td>
+<td class="inst" bgcolor="#0099CC" width=89>
+<a href="/research/research.shtml" class="common">Overview</a>
+</td>
+<td class="inst" bgcolor="#0099CC" width=89>
+
+<a href="/models/models.shtml" class="common">Models</a>
+</td>
+<td class="inst" bgcolor="#0099CC" width=89>
+<a href="/data/data.shtml" class="common">Data</a>
+</td>
+<td class="inst" bgcolor="#0099CC" width=90>
+<a href="/diagnostics/diagnostics.shtml" class="common">Plots &amp; Animations</a>
+</td>
+</tr>
+<tr>
+<td class="inst" bgcolor="#0099CC" width=89>
+<a href="/public/public.shtml" class="common">Publications</a>
+
+</td>
+<td class="inst" bgcolor="#0099CC" width=89>
+<a href="/people/people.shtml" class="common">People</a>
+</td>
+<td class="inst" bgcolor="#0099CC" width=89>
+<a href="/student/student.shtml" class="common">Graduate Study</a>
+</td>
+<td class="inst" bgcolor="#0099CC" width=89>
+<a href="/employ/employ.shtml" class="common">Postdoctoral Positions</a>
+</td>
+<td class="inst" bgcolor="#0099CC" width=90>
+<a href="/links/links.shtml" class="common">Links</a>
+</td>
+
+</tbody></table>
+
+
+
+<tr><td colspan=3 class="topbar" bgcolor="#FFFFFF" width=132><img src="/images/en_top_bar.png" alt="" width=600 height=80 border=0></td></tr>
+
+<tr>
+  <td width=132 valign="top" bgcolor="#0099CC"><table width=132 border=0 cellspacing=0 cellpadding=0 bgcolor="#FFFFFF"><tbody>
+<tr><td class="side" bgcolor="#FFFFFF" width=132><a name="skipnav"><img src="/images/blank.png" alt="" width=1 height=1 border=0></a></td></tr>
+
+<tr><td bgcolor="#FFFFFF" height=1 width=132></td></tr>
+<tr><td class="side" width=132 align="center">
+<a href="/eng_index.shtml" class="side">Introduction</a>
+</td></tr>
+<tr><td bgcolor="#FFFFFF" height=1 width=132></td></tr>
+
+<tr><td class="side" width=132 align="center">
+<a href="/research/research.shtml" class="side">Overview</a>
+</td></tr>
+<tr><td bgcolor="#FFFFFF" height=1 width=132></td></tr>
+<tr><td class="side" width=132 align="center">
+<a href="/models/models.shtml" class="side">Models</a>
+</td></tr>
+<tr><td bgcolor="#FFFFFF" height=1 width=132></td></tr>
+<tr><td class="side" width=132 align="center">
+<a href="/data/data.shtml" class="side">Data</a>
+</td></tr>
+<tr><td bgcolor="#FFFFFF" height=1 width=132></td></tr>
+<tr><td class="side" width=132 align="center">
+<a href="/diagnostics/diagnostics.shtml" class="side">Plots &amp; Animations</a>
+
+</td></tr>
+<tr><td bgcolor="#FFFFFF" height=1 width=132></td></tr>
+<tr><td class="side" width=132 align="center">
+<a href="/public/public.shtml" class="side">Publications</a>
+</td></tr>
+<tr><td bgcolor="#FFFFFF" height=1 width=132></td></tr>
+<tr><td class="side" width=132 align="center">
+<a href="/people/people.shtml" class="side">People</a>
+</td></tr>
+<tr><td bgcolor="#FFFFFF" height=1 width=132></td></tr>
+<tr><td class="side" width=132 align="center">
+<a href="/student/student.shtml" class="side">Graduate Study</a>
+</td></tr>
+<tr><td bgcolor="#FFFFFF" height=1 width=132></td></tr>
+
+<tr><td class="side" width=132 align="center">
+<a href="/employ/employ.shtml" class="side">Postdoctoral Positions</a>
+</td></tr>
+<tr><td bgcolor="#FFFFFF" height=1 width=132></td></tr>
+<tr><td class="side" width=132 align="center">
+<a href="/links/links.shtml" class="side">Links</a>
+</td></tr>
+<tr><td bgcolor="#FFFFFF" height=1 width=132></td></tr>
+
+</tbody></table>
+  <!-- Section nav bar -->
+  </td>
+  <td width=18>
+
+  </td>
+  <td width=450 valign="top">
+  <!-- Make absolute -->
+  <font class="title"><a name="snav">CCCma: Documentation</a></font>
+
+
+<!-- Below here is the content -->
+
+<p>
+<table border=0 cellpadding=0 cellspacing=0 width="100%" bgcolor="#ccccff">
+<tr><td>
+<table border=0 cellpadding=3 cellspacing=1 width="100%">
+
+<tr bgcolor="#ccccff">
+  <td>
+    <font size="+1" ace="arial, helvetica" color="#990000">
+      <b>Getting Started</b>
+    </font>
+  </td>
+</tr>
+<tr bgcolor="#ffffff">
+  <td>
+
+    <font size="+0" ace="arial, helvetica" color="#000000">
+      <ul>
+	<li> Getting started at the CCCma &nbsp;&nbsp; 
+<!--	  <a href="GettingStarted.pdf"><font color="#000000"><img src="/images/pdf.png" align="top" border=0></font>[PDF]</a>-->
+	  <a href="GettingStarted.book.pdf"><font color="#000000"><img src="/images/pdf.png" align="top" border=0></font>[PDF]</a>
+	</li>
+      </ul>
+    </font>
+
+  </td>
+</tr>
+
+<tr bgcolor="#ccccff">
+  <td>
+    <font size="+1" ace="arial, helvetica" color="#990000">
+      <b>Diagnostics</b>
+    </font>
+  </td>
+</tr>
+
+<tr bgcolor="#ffffff">
+  <td>
+    <font size="+0" ace="arial, helvetica" color="#000000">
+      <ul>
+	<li> 
+	  <a href="quickref/html/quickref_tf.html"> CCCma Diagnostic Library Quick Reference Guide</a>:<br>
+	  <a href="quickref/quickref.pdf"><font color="#000000"><img src="/images/pdf.png" align="top" border=0></font>[PDF]</a>&nbsp;
+	  <a href="quickref/quickref_booklet.ps"><font color="#000000"><img src="/images/kghostview.png" align="top" border=0></font>[PostScript Booklet]</a>
+
+	</li>
+	<li> Source code:<br>
+	  &nbsp;&nbsp;<a href="source/diag3a/diag3a.html">diag3a</a> - diagnostic library, <br>
+	  &nbsp;&nbsp;<a href="source/diag4t/diag4t.html">diag4t</a> - diagnostic library, <br>
+	  &nbsp;&nbsp;<a href="source/lspgm/lspgm.html">lspgm</a> - fortran programs,<br>
+
+	  &nbsp;&nbsp;<a href="source/lspgm_new/lspgm_new.html">graphics</a> - new graphics,<br>
+	  &nbsp;&nbsp;<a href="source/unix_docpgm.html">unix_docpgm</a> - fortran program list. 
+	</li>
+	<li> Diagnostics Package:
+	  &nbsp;&nbsp;<a href="Diagnostics_Package.pdf"><font color="#000000"><img src="/images/pdf.png" align="top" border=0></font>[PDF]</a>
+	</li>
+
+	<li>
+	  <a href="/~rharvey/diag4/intro.html"> AGCM3 physics diagnostics web page</a> &nbsp;&nbsp;
+	</li>
+	<li> <a href="http://www.cccma.bc.ec.gc.ca/~ocean/"> Ocean Diagnostics web page</a> &nbsp;&nbsp;
+	  <!--<a href="/~bmiville/ocean/ocean_diag.pdf"><font color="#000000"><img src="/images/pdf.png" align="top" border=0></font>[PDF]</a>-->
+
+	</li>
+      </ul>
+    </font>
+  </td>
+</tr>
+
+<tr bgcolor="#ccccff">
+  <td>
+    <font size="+1" ace="arial, helvetica" color="#990000">
+      <b>Data Archives</b>
+
+    </font>
+  </td>
+</tr>
+<tr bgcolor="#ffffff">
+  <td>
+    <font size="+0" ace="arial, helvetica" color="#000000">
+      <ul>
+	<li> Observational datasets at the CCCma &nbsp;&nbsp;
+	  <a href="datasets/data.book.pdf"><font color="#000000"><img src="/images/pdf.png" align="top" border=0></font>[PDF]</a>&nbsp;
+
+	  <a href="datasets/html/data.book.htm"><font color="#000000"><img src="/images/html.png" align="top" border=0></font>[HTML]</a>
+	</li>
+	<!--
+	<li> Data Compression
+	</li>
+	<li> Tape Archive
+	</li>
+        -->
+      </ul>
+    </font>
+  </td>
+</tr>
+
+<tr bgcolor="#ccccff">
+  <td>
+
+    <font size="+1" ace="arial, helvetica" color="#990000">
+      <b>General Circulation Models</b>
+    </font>
+  </td>
+</tr>
+<tr bgcolor="#ffffff">
+  <td>
+    <font size="+0" ace="arial, helvetica" color="#000000">
+      <ul>
+
+	<li> AGCM2 &nbsp;&nbsp;
+	  <a href="GCM.pdf"><font color="#000000"><img src="/images/pdf.png" align="top" border=0></font>[PDF]</a>
+	</li>
+	<li> <a href="http://www.cccma.bc.ec.gc.ca/~rharvey/agcm3doc/index.shtml">AGCM3</a>
+	</li>
+<!--
+	<li> CGCM1
+	</li>
+	<li> CGCM2
+	</li>
+-->
+      </ul>
+
+    </font>
+  </td>
+</tr>
+
+<tr bgcolor="#ccccff">
+  <td>
+    <font size="+1" ace="arial, helvetica" color="#990000">
+      <b>Affiliated Models</b>
+    </font>
+  </td>
+
+</tr>
+<tr bgcolor="#ffffff">
+  <td>
+    <font size="+0" ace="arial, helvetica" color="#000000">
+      <ul>
+	<li> Regional Climate Model
+	  &nbsp;&nbsp;<a href="Regional_Climate_Model.pdf"><font color="#000000"><img src="/images/pdf.png" align="top" border=0></font>[PDF]</a>
+	</li>
+	<!--
+	<li> Middle Atmosphere Model
+	</li>
+	-->
+
+      </ul>
+    </font>
+  </td>
+</tr>
+
+<tr bgcolor="#ccccff">
+  <td>
+    <font size="+1" ace="arial, helvetica" color="#990000">
+      <b>Graphics and Visualization</b>
+    </font>
+
+  </td>
+</tr>
+<tr bgcolor="#ffffff">
+  <td>
+    <font size="+0" ace="arial, helvetica" color="#000000">
+      <ul>
+	<li> Visualization Tools
+	  &nbsp;&nbsp;<a href="Visualization_Tools.pdf"><font color="#000000"><img src="/images/pdf.png" align="top" border=0></font>[PDF]</a>
+	</li>
+
+	<li> IDpro
+	  &nbsp;&nbsp;<a href="idpro_manual.pdf"><font color="#000000"><img src="/images/pdf.png" align="top" border=0></font>[PDF]</a>
+	</li>
+      </ul>
+    </font>
+  </td>
+</tr>
+</table>
+
+</td></tr>
+
+</table>
+
+
+  <hr noshade size=1 width="100%">
+
+  Last&nbsp;modified:&nbsp;2004-11-08
+
+    <!-- BEGIN SIDEBAR FOOTER -->
+  <!-- Need "Important Notices" link here -->
+  <br><a href="http://www.ec.gc.ca/copy_e.html">Important Notices</a>
+  </td>
+
+  </tr>
+
+  </table>
+
+
+  <!-- END SIDEBAR FOOTER -->
+  <!-- BEGIN FOOTER -->
+  </body>
+</html>
+<!-- END FOOTER -->

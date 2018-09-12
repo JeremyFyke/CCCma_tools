@@ -1,0 +1,58 @@
+%META:TOPICINFO{author="WarrenLee" date="1242069395" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="CCCmaComputerNotes"}%
+<verbatim>
+
+RSA SecurID Token Initialization
+--------------------------------
+
+Before you can use your SecurID card, you have to initialize it with the ACE server.
+
+You will also need a private PIN code to use with your SecurID card. This PIN can
+be a word or number, 4-8 characters long. If your card is stolen or lost, nobody
+can use the card, as long as you keep your PIN secret (no post-it notes!).
+
+Your SecurID card is like a clock. Every minute, it creates a time string, encrypts it
+with a secret code, and displays the result on the face of the card. A passcode is
+your PIN and the current number on the SecurID card.
+
+Initializing the card is similar to synchronizing the ACE server and SecurID card
+clocks. Once initialized, the server can deduce what is being displayed on the face
+of your SecurID card by encrypting the current time with the SecurID's secret
+internal key. Instead of a password, you will be asked to give your passcode (PIN 
+and the currently displayed SecurID card number), when you first login to Environment
+Canada. After the passcode, you will be prompted for your computer account password. 
+
+Note: each passcode can only be used once.
+
+To initialize your card:
+
+1. Call Mike Berkley at 250-363-8234 or Warren Lee at 250-363-8235. We will
+   walk you through the initialization process.
+2. At the left of your SecurID card will be a number of little bars. Those bars
+   represent about ten seconds of time. When no bars are left, the card calculates a
+   new passcode. Wait until there are three bars left in the display before the next step.
+3. In Victoria, Mike or Warren will connect to CCCma's access server and enter
+   your username (usually last name and first initial, e.g. BerkleyM).
+4. Next, we will enter the passcode number shown on the front of your SecurID
+   card.
+5. The ACE server will verify the passcode and ask for a PIN code. You will have to
+   give us your PIN, and we will enter it.
+6. To verify that everything worked correctly, the ACE server will again ask for the
+   PIN and passcode. You have to wait until all of the "bars" are gone, and you have
+   a new passcode number. Read the new passcode to myself or Warren and we
+   will enter it. If that succeeds, then you're ready to go!
+
+For further information, contact:
+Mike Berkley
+Canadian Centre for Climate Modelling and Analysis  (CCCma)
+Climate Research Division, Environment Canada
+c/o   University of Victoria, P.O. Box 3065, STN CSC,
+Victoria, B.C.,  CANADA  V8W 3V6
+Phone: (250)363-8228 Fax: (250)363-8234
+Mike.Berkley@ec.gc.ca
+</verbatim>
+MikeBerkley
+
+
+
+-- Main.WarrenLee - 11 May 2009

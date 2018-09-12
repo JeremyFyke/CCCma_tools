@@ -1,0 +1,71 @@
+%META:TOPICINFO{author="SlavaKharin" date="1227551952" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="DiagnosticsReferenceGuideGraphics"}%
+---++ Known problems
+---+++ Hatching on top of color plots.
+   * Hatching on top of color plots does not always work correctly. For example, consider the following excerpt from a deck that plots a mean difference between two scalar fields =mdif= and hatches the areas where the differences are statistically significant according to file =kvalu= (output from =tteste= program);
+   <pre>
+# plot mean difference (use contour line and shading icosh1=2)
+ccc ggplot mdif << CARD
+GGPLOT.           -1   -1   -12   0      1.E0    -1.0E0     1.0E0      1.000 0+8
+ENNI-EN MAR FLA 
+              7  186  183  180  140  104  102  100 
+              -3.0E0    -2.0E0    -1.0E0    1.0E+0     2.0E0     3.0E0 99999999.
+CARD
+# plot statistical significance of the difference (use shading icosh1=4)
+ccc ggplot kvalu << CARD
+GGPLOT.           -1   -1   -14   0      1.E0     -1.E1      1.E1       1.00 0+8
+AREAS SIGNIFICANT AT THE 5 PERCENT LEVEL ARE CROSS-HATCHED
+              3   24   43   27
+               -1.E0      1.E0      1.E6
+CARD
+# plot hatching of statistically significant areas on top of the mean difference (icosh1=2, icosh2=4)
+ccc ggplot mdif _ _ kvalu << CARD
+GGPLOT.           -1   -1   -124  0      1.E0    -1.0E0     1.0E0      1.000 0+8
+ENNI-EN MAR FLA 
+              7  186  183  180  140  104  102  100 
+              -3.0E0    -2.0E0    -1.0E0    1.0E+0     2.0E0     3.0E0 99999999.
+GGPLOT.           -1   -1   -1   -1      1.E0     -1.E1      1.E1       1.03 0+8
+AREAS SIGNIFICANT AT THE 5 PERCENT LEVEL ARE CROSS-HATCHED
+              3   24   43   27
+               -1.E0      1.E0      1.E6
+CARD
+   </pre>
+   The corresponding plot is attached  [[%ATTACHURL%/ttest_24_FLA.ps][%ICON{ps}%ttest_24_FLA.ps]]. Note that statistically significant areas (second frame) are very small. However, when put on top of the mean difference, the hatched areas are  erroneously much larger.
+   * *Work-around:* Use box shading for hatching (=icosh2=8=).
+   <pre>
+# plot mean difference (use contour line and shading icosh1=2)
+ccc ggplot mdif << CARD
+GGPLOT.           -1   -1   -12   0      1.E0    -1.0E0     1.0E0      1.000 0+8
+ENNI-EN MAR FLA 
+              7  186  183  180  140  104  102  100 
+              -3.0E0    -2.0E0    -1.0E0    1.0E+0     2.0E0     3.0E0 99999999.
+CARD
+# plot statistical significance of the difference (use shading icosh1=8)
+ccc ggplot kvalu << CARD
+GGPLOT.           -1   -1   -18   0      1.E0     -1.E1      1.E1       1.00 0+8
+AREAS SIGNIFICANT AT THE 5 PERCENT LEVEL ARE CROSS-HATCHED
+              3   24   43   27
+               -1.E0      1.E0      1.E6
+CARD
+# plot hatching of statistically significant areas on top of the mean difference (icosh1=2, icosh2=8)
+ccc ggplot mdif _ _ kvalu << CARD
+GGPLOT.           -1   -1   -128  0      1.E0    -1.0E0     1.0E0      1.000 0+8
+ENNI-EN MAR FLA 
+              7  186  183  180  140  104  102  100 
+              -3.0E0    -2.0E0    -1.0E0    1.0E+0     2.0E0     3.0E0 99999999.
+GGPLOT.           -1   -1   -1   -1      1.E0     -1.E1      1.E1       1.03 0+8
+AREAS SIGNIFICANT AT THE 5 PERCENT LEVEL ARE CROSS-HATCHED
+              3   24   43   27
+               -1.E0      1.E0      1.E6
+CARD
+   </pre>
+   The corresponding plot is attached [[%ATTACHURL%/ttest_28_FLA.ps][%ICON{ps}%ttest_28_FLA.ps]].
+
+
+-- Main.SlavaKharin - 18 Nov 2008
+
+   * [[%ATTACHURL%/ttest_24_FLA.ps][ttest_24_FLA.ps]]: erroneous hatching
+   * [[%ATTACHURL%/ttest_28_FLA.ps][ttest_28_FLA.ps]]: correct hatching
+
+%META:FILEATTACHMENT{name="ttest_24_FLA.ps" attr="" autoattached="1" comment="errorneous hatching" date="1227551406" path="ttest_24_FLA.ps" size="6670009" user="Main.SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="ttest_28_FLA.ps" attr="" autoattached="1" comment="correct hatching" date="1227551490" path="ttest_28_FLA.ps" size="6575057" user="Main.SlavaKharin" version="1"}%

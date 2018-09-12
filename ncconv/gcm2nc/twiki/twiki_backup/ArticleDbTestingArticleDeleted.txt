@@ -1,0 +1,169 @@
+%META:TOPICINFO{author="VivekArora" date="1413390835" format="1.1" reprev="1.7" version="1.7"}%
+%META:TOPICPARENT{name="ArticleDbTesting"}%
+<!--
+<noautolink>
+   * Set ALLOWTOPICCHANGE = VivekArora, JamesPardey, LarrySolheim, MikeBerkley, YumengWang
+   * Set cbnpath = http://wiki.cccma.ec.gc.ca/~acrncbn/science_summary_database_wiki/
+   * Set N_del = %URLPARAM{"n_del" default=''}%
+
+   * Set EntryNumber=%URLPARAM{"n_del"}%
+   * Set PAGETITLE = Displaying Article
+</noautolink>
+-->
+
+<style type="text/css">
+.button
+{
+color: #006600;
+font-weight:bold;
+}
+.error{color:#ff0000; font-size:200%}
+.announce{color:#0000e0; font-size:200%}
+.title{font-weight:bold;}
+.category{font-weight:bold;}
+a.titlelink:link {color:#000055; } 
+a.titlelink:visited {color:#111133; }
+.authors{color:#000000; }
+.journal{color:#aa0000 }
+.maintext{border:2px solid; background:#EAEAFF; width: 100% }
+div.information
+{
+text-align:left;
+border:1px solid black;
+left:60px;
+width:60%;
+padding-left:10px;
+padding-right:10px;
+background-color:#F5FFFD;
+}
+p.presentPara {}
+p.presentPara + p.presentPara 
+{
+text-indent: 1.5em;
+margin-top: 0.5em;
+}
+.section
+{
+width:auto;
+position:relative;
+font-weight:bold;
+padding:3px;
+top:10px;
+margin-left:5px;
+margin-right:5px;
+margin-bottom:5px;
+border:1px solid #AACCAA;
+background-color:#DFEFE3;
+left:-70px;
+}
+.articleid
+{
+width:auto;
+font-size: 120%;
+font-weight:bold;
+position:relative;
+top:-10px;
+padding:3px;
+/*
+margin-left:5px;
+margin-right:5px;
+margin-bottom:5px;
+*/
+left: 43%;
+border:1px solid #AACCAA;
+background-color:#DFEFE3;
+}
+.plaintext
+{
+margin-top:15px;
+margin-bottom:5px;
+}
+.buttonsection
+{
+width:auto;
+position:relative;
+font-weight:bold;
+padding:0px;
+top:10px;
+border:0px solid #AACCAA;
+left:-70px;
+}
+div.offsettext
+{
+margin-left: 10px;
+border-left: 2px solid #7FBFA3;
+padding-left: 3px;
+}
+.editbutton
+{
+position:relative;
+margin-left:5px;
+padding-left:0px;
+color: #002288;
+background: #DFEFE3;
+border: 1px solid #AACCAA;
+font-size:16px;
+font-weight:bold;
+}
+span.highprof
+{
+display: block;
+margin-left: auto;
+margin-right: auto;
+text-align: center;
+padding: 4px;
+background: #DFEFE3;
+border: 2px solid #00C000;
+font-size: 16px;
+font-weight: bold;
+color: #603000;
+}
+.review
+.status
+.section
+div.outer
+{
+}
+</style>
+
+%INCLUDE{ "ArticleDbTestingAddNew" section="MenuBar" }%
+
+<center>
+<form action=http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/Vivek/science_summary_database_wiki/del.py>
+</center>
+
+<input type='hidden' id='n_del' name='n_del' value='%N_del%'>
+<input type='hidden' id='curWIKINAME' name='curWIKINAME' value='%WIKINAME%'>
+<input type='hidden' value='NONE' name='buttonselected' id='buttonselected'>
+
+<center>
+<font size="+1" color="red">Once a publication is deleted from the database it cannot be recovered. </font>
+
+<font size="+1" color="red">If you want to delete this  publication please click this <input type="submit" class='button' value="Delete" name="Delete" id="Delete" onclick="return submitDel();"> button. </font>
+</form>
+</center>
+
+<script type="text/javascript">
+function submitDel(){
+if (confirm("Are you sure you want to delete this publication from the database??")){
+document.getElementById("buttonselected").value="DEL";
+return true;
+}
+else{
+return false;
+}
+}
+</script>
+
+<noautolink>
+<center>
+<br><br>
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/Vivek/science_summary_database_wiki/displayentry2.py?num=%EntryNumber%&edWiki=%WIKINAME% " raw="on"}%
+</center>
+</noautolink>
+
+<script type="text/javascript">
+LogInandReload = function () {
+    window.open('http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/login/Main/PageReloader?origurl=/cgi-bin/twiki/view/Main/PageReloader')
+}
+</script>

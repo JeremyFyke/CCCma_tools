@@ -1,0 +1,35 @@
+%META:TOPICINFO{author="YanjunJiao" date="1432857706" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="CCCmaOutput"}%
+---++ CMIP6 data request
+
+
+   * [[CMIP6 Experiments][CMIP6 Experiments]]
+
+|[[CMIP6_general][general]]|[[CMIP6_dims][dims]]|[[CMIP6_fx][fx]]|[[CMIP6_Oclim][Oclim]]|[[CMIP6_Oyr][Oyr]]|[[CMIP6_Amon][Amon]]|[[CMIP6_Omon][Omon]]|[[CMIP6_Lmon][Lmon]]|[[CMIP6_LImon][LImon]]|[[CMIP6_OImon][OImon]]|[[CMIP6_aero][aero]]|[[CMIP6_day][day]]|[[CMIP6_6hrLev][6hrLev]]|[[CMIP6_6hrPlev][6hrPLev]]|[[CMIP6_3hr][3hr]]|[[CMIP6_cfMon][cfMon]]|[[CMIP6_cfOff][cfOff]]|[[CMIP6_cfDay][cfDay]]|[[CMIP6_cf3hr][cf3hr]]|[[CMIP6_cfSites][cfSites]]|[[CMIP6_other_output][other_output]]|[[CMIP6_CFMIP_output][CFMIP_output]]|
+
+   * [[CMIP6_general][General]]
+   * [[CMIP6_dims][Dims]]
+   * [[CMIP6_fx][Time-Invariant Fields]] (ML,SK,WM)
+   * [[CMIP6_Oclim][Monthly Mean Ocean Climatology (Jan. 1986-Dec. 2005)]] (WM)
+   * [[CMIP6_Oyr][Annual Mean Ocean Fields, Including Biogechemical Fields]] (JC)
+   * [[CMIP6_Amon][Monthly Mean Atmospheric Fields and Some Surface Fields]] (ML,SK)
+   * [[CMIP6_Omon][Monthly Mean Ocean Fields, Including Biogechemical Fields]] (WM,JC,WL)
+   * [[CMIP6_Lmon][Monthly Mean Land Fields, Including Physical, Vegetation, Soil, and Biogeochemical Variables]] (ML,VA,SK)
+   * [[CMIP6_LImon][Monthly Mean Land Cryosphere Fields]] (ML,SK)
+   * [[CMIP6_OImon][Monthly Mean Ocean Cryosphere Fields]] (GF,WM)
+   * [[CMIP6_aero][Monthly Mean Aerosol-Related Fields]] (KS)
+   * [[CMIP6_day][Daily Mean Atmosphere, Ocean and Surface Fields]] (ML,SK)
+   * [[CMIP6_6hrLev][Atmospheric Fields Sampled Every 6 Hours, model levels]] (ML,SK)
+   * [[CMIP6_6hrPlev][Atmospheric Fields Sampled Every 6 Hours, pressure levels]] (ML,SK)
+   * [[CMIP6_3hr][2-D Atmospheric and Surface Fields Sampled Every 3 Hours]] (ML,SK)
+   * [[CMIP6_cfMon][CFMIP monthly]] (Jason)
+   * [[CMIP6_cfOff][CFMIP monthly averaged from model output sampled along orbit]] (Jason)
+   * [[CMIP6_cfDay][CFMIP daily]] (Jason)
+   * [[CMIP6_cf3hr][CFMIP 3 hour sampled, full grid and along orbit]] (Jason)
+   * [[CMIP6_cfSites][CFMIP data sampled at single gridpoints every 30 minutes]] (Jason)
+   * [[CMIP6_CFMIP_output][Requested periods for saving special CFMIP model output]]
+
+
+
+
+-- Main.YanjunJiao - 2015-05-27

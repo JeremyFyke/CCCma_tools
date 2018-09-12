@@ -1,0 +1,29 @@
+head	1.1;
+access;
+symbols;
+locks; strict;
+comment	@# @;
+
+
+1.1
+date	2012.06.19.23.34.22;	author acrnesm;	state Exp;
+branches;
+next	;
+
+
+desc
+@@
+
+
+1.1
+log
+@Initial revision
+@
+text
+@#!/bin/sh
+# select 60°E-160°E, 10°S-10°N on native grid
+
+ifile=$1
+ofile=$2
+cdo sellonlatbox,60,160,-10,10 $ifile $ofile
+@

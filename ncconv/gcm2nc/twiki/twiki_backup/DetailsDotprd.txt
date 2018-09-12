@@ -1,0 +1,12 @@
+%META:TOPICINFO{author="SlavaKharin" date="1202936654" format="1.1" reprev="1.3" version="1.3"}%
+%META:TOPICPARENT{name="DiagnosticsPage"}%
+<verbatim>
+    dotprd x eof ts
+</verbatim>
+(calculate =ts=<x*eof>= for each grid in =eof=)
+
+
+
+-- Main.SlavaKharin - 24 Oct 2006
+
+%META:TOPICMOVED{by="SlavaKharin" date="1202936654" from="Main.DotprdComment" to="Main.DetailsDotprd"}%

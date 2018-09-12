@@ -1,0 +1,23 @@
+%META:TOPICINFO{author="OlegSaenko" date="1369177726" format="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+Ocean Modelling and Analysis Meeting 21 May 2013 @13:15
+
+On the agenda:
+
+1. Current status of our main NEMO activities (runs, ocean physics, resolution, etc).
+
+2. First steps towards implementing run-time diagnostics for NEMO ocean-only (and, eventually, coupled) runs.
+
+<strong><em>____________________________________________</em></strong>
+
+ACTION ITEMS:
+
+ - Development of initial version of run-time diagnostic package (programs, deck) to be run with ocean-only NEMO runs and (eventually) with coupled NEMO-AGCM runs (OS, WL, DY).
+
+ <strong><em>__________________________________________</em></strong>
+
+Summary:
+
+For many purposes (e.g., for testing different ocean mixing schemes) it would be very useful to be able to quickly analyze some of the basic ocean variables during the run time. This would be similar to what we currently have for ocean diagnostics in CanESM, except we will take advantage of the ocean fields written in NetCDF inside of NEMO and we will work with the fields on the original NEMO-ORCA grid(s) (i.e., without interpolating them on a regular grid - see the Minutes from our previous meeting for advantages and disadvantages of this approach).  <br /><br />We will start with the basic quantities (global-mean ocean temperature and salinity, including on different levels. If all goes the way we want it to, we will then add other diagnostics (e.g., ocean overturning, heat transport, some key carbon-related quantities, etc).
+
+-- Main.OlegSaenko - 2013-05-21

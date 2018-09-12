@@ -1,0 +1,264 @@
+%META:TOPICINFO{author="NeilSwart" date="1490899273" format="1.1" reprev="1.18" version="1.18"}%
+%META:TOPICPARENT{name="Xnemo_upgrade"}%
+<h1 id="documentation-for-the-nemo-cccma-git-based-version-control-system.">Documentation for the CanNEMO git based version control system.</h1>
+<p><strong>Neil Swart <code>neil.swart@canada.ca</code>, 21 November 2014</strong></p>
+<p>This document contains:</p>
+%TOC%
+
+**To log comments or issues please go [[NemoVersionControlComments][here]] or email neil.swart@canada.ca**
+
+<div width=500>
+#IntroSection
+
+---++ Introduction
+<p>We have adopted a git-based version control system for the NEMO source and associated code at CCCma. Some benefits of using version control at CCCma are:</p>
+<ul>
+<li><p>Ability to methodically track the history of changes to code.</p></li>
+<li><p>Controlled, but nearly-automatic merging of code from different developers.</p></li>
+<li><p>Roll back changes when required.</p></li>
+<li><p>Complusory documentation of development work and code changes through commit messages.</p></li>
+<li><p>Enhancing collaboration by allowing easy passing of code between users and machines. Also, allowing users to feedback improvements not only to NEMO code but also to the CCCma cccjob modules etc. used to run NEMO.</p></li>
+<li><p>Easier integration of the ocean model code into the ESM development cycle through merging.</p></li>
+</ul>
+<p>There is a detailed description below of the CanNEMO repository and its usage. In addition to implementing the version control system there has been significant work done to make running the model easier and more systematic. This is reflected in changes to the cccjob module XNEMO and development of new &quot;helper&quot; scripts, which are also described in detail below.</p>
+
+#GitIntro
+---++ A quick intro to git
+%TWISTY{
+         mode="div"
+         showlink="expand"
+         hidelink="Hide"
+         showimgleft="%ICONURLPATH{toggleopen-small}%"
+         hideimgleft="%ICONURLPATH{toggleclose-small}%"
+         remember="on"
+         }%
+<p>Git is an industry standard version control system and is also fully open source. It was developed as the version control system for the linux kernel, and is behind rapidly developing open-source colloboration initatives such as github and bitbucket. For help with git here is the <a href="http://git-scm.com/doc">official documentation</a>. There are also usefull beginner tutorials from <a href="https://www.atlassian.com/git/tutorials/">Atlassian</a> and for your reference the github <a href="https://training.github.com/kit/downloads/github-git-cheat-sheet.%20pdf">cheatsheet</a>. </p>
+
+ Git is a Distributed Version Control System (DVCS). In a DVCS users fully mirror the central repository. That means that every user has a full copy of all the data, yet git still  has a low overhead. Every commit to a git repository saves a snapshot of all files (not differences), and all operations are local to your machine.</p>
+<p>Git is installed and available on all our machines, including the backend. Git is open-source, and you can freely install it on you personal machines too. Before you start out with git, you need to do an initial setup, and this should be done on each machine that you use. The most important thing is to enter your identity, so we can track you down after you introduce a massive bug into the code. Seriously. To set your identity</p>
+<pre><code>git config --global user.name &quot;John Doe&quot;
+git config --global user.email johndoe@example.com</code></pre>
+<p>You can also set things like your preferential editor etc (see the docs). You can find help on any git command by issuing</p>
+<pre><code>git help &lt;command&gt;</code></pre>
+<p>Now that you're rolling with git, you can use version control for any files or project you like by setting up a git repository. To start a new git repository in a given directory, simply do</p>
+<pre><code>git init</code></pre>
+<p>You are now ready to version control the files in this directory. Git has three &quot;levels&quot;: Level 1 is the &quot;working directory&quot;, level 2 is the &quot;staging area&quot; and level 3 is &quot;commiting&quot; changes to the repo. Once you have some files in you directory that you want to track, you have to add them to &quot;staging area&quot; using</p>
+<pre><code>git add .</code></pre>
+<p>which will add all files in the directory to the staging area to be tracked. You can add individual files too by entering their names instead of the period &quot;.&quot;. Also, using</p>
+<pre><code>git add -A </code></pre>
+<p>will add all new/modified files to the staging area, as well as removing any files from the staging area that have been deleted in the working directory. Finally you have to commit the files (or changes) you added to the staging area using</p>
+<pre><code>git commit</code></pre>
+<p>This will open your default editor, and request a &quot;commit message&quot; before the files are save. The commit message is important, and in fact, mandatory. Your commit message should start with a one line-subject, followed by a space and then a full description of the changes you are making, which can be as long as you need, including standard email-like formatting with lists (-), indentation, etc.</p>
+<p>If you just want to commit all files in your working directory without worrying about tracking them via the stagging area, you can simply use <code>git commit -a</code>. Where the staging area comes in handy is when you want to craft commits that only add certain files, but not others.</p>
+<p>After you have made you first commit, you can carry on making changes to files, and once you are happy with the result, stage the files again using <code>git add .</code>, and then commit the changes as above. Always remember to both STAGE and COMMIT your changes or use <code>git commit -a</code>, else they will not enter the repository. You can check the status of files in you current repo by doing:</p>
+<pre><code>git status</code></pre>
+<p>which will tell you the status of all tracked files. At any point in the future, you can roll back to a previous commit. To view your history, and all previous commits (and their commit messages) use</p>
+<pre><code>git log</code></pre>
+<p>You can also undo changes, move files, and all sorts of other stuff as described in the docs. We will be working with remote repositories. To clone an existing repository, do:</p>
+<pre><code>git clone &lt;url_or_path_to_repo&gt; my_repo</code></pre>
+<p>This will clone the git repository residing at url_or_path_to_repo into the local directory called my_repo. As noted above, you will have a full copy of the project. Specific examples for the NEMO repository are given below. Now that you have your own copy of the repository, you can make any changes that you wish, stage and commit them, and even push your changes back to the &quot;origin&quot;, the remote repository you originally cloned from. Its also possible to add additional remote repositories that you can push to and pull from. This can help you to share code with another developer, or to sync your work over different machines.</p>
+<p>We will also be using branches very prominently. A branch is &quot;a lightweight movable pointer to a commit&quot;. By default when you initialize (or clone) a repository you start off on the so-called &quot;master branch&quot;. Normally when we develop a new feature or make some changes, we will do that on a dedicated branch which we set up especially for that job. To create a branch off master to develop your new feature do:</p>
+<pre><code>git checkout -b my_feature master</code></pre>
+<p>this creates and switches to the new branch called &quot;my_feature&quot; which comes off the master branch. You can now make changes on the my_feature branch as you will, and commit them, without affecting the master branch at all. You can always switch back to the master branch by doing:</p>
+<pre><code>git checkout master</code></pre>
+<p>This will replace all the files in your &quot;pwd&quot; with the ones from the &quot;master branch&quot;. Thus you will only be allowed to do this switch if you have already committed any changes to my_feature. If you try to switch branches without first committing the changes on the current branch, git will complain to let you know. You can always check which branch you are currently on by doing:</p>
+<pre><code>git branch -v -a</code></pre>
+<p>which will give you a list of all branches, with an asterisk next to the branch that you are currently on. Once you have created the branch my_feature, made changes and committed them, you can merge the changes back onto the master branch, and/or push the changes to the remote repository (the origin). However, users should NOT merge onto the master branch or push to the origin of the <code>CanNEMO</code> repository. Finally, by this stage someone else might have made changes to the master branch at the origin. To get those updates and merge them into your local copy of the repository, first change onto the master branch, then &quot;pull&quot; updates from the origin:</p>
+<pre><code>git checkout master
+git pull origin master</code></pre>
+<p>The Atlassian <a href="https://www.atlassian.com/dms/wac/images/landing/git/%20atlassian_git_cheatsheet.pdf">git cheat sheet</a> provides a quick reference to git commands and there is also a <a href="https://training.github.com/kit/downloads/github-git-cheat-sheet.%20pdf">github cheatsheet</a>.</p>
+
+%ENDTWISTY%
+
+#RepoStructure
+---++ The CanNEMO repository structure
+
+<h3 id="general-structure">General structure</h3>
+<p>The CanNEMO.git &quot;central&quot; (or blessed or origin) repository is a bare git repository with universal read/write access located at</p>
+<pre><code>$CCRNSRC/ocean_dir/nemo-CCCma.git</code></pre>
+
+**NOTE: this official repository has migrated to [[https://gitlab.science.gc.ca/CanESM/CanNEMO.git][gitlab]]**
+
+<p>This is the &quot;official&quot; CCCma NEMO source code repository, from which code extraction occurs and executables are built by default. The respository can be cloned to any local machine/directory for you to work in. At the top level the repository is divided into four directories: bin, rtd, lib and nemo. We'll describe the contents of each of those directly below.</p>
+
+     <img src="%ATTACHURLPATH%/top-structure.png" alt="top-structure.png" width="400" />
+
+[[%ATTACHURLPATH%/nemo-structure.png][Diagram of full repository structure]]
+
+<h3 id="bin">bin</h3>
+<p>The bin directory contains CCCma-specific tools for seting-up, compiling and running the model or RTD. Specifically:</p>
+<ul>
+<li><p><strong>setup-nemo</strong> : extract files needed to run a given config. from a CanNEMO repo.</p></li>
+<li><p><strong>build-nemo</strong> : compile the nemo source code, save exe to RUNPATH.</p></li>
+<li><p><strong>build-nemo-rtd</strong> : compile the RTD source code, save exe to RUNPATH.</p></li>
+<li><p><strong>get-nemo-src</strong> : extract the NEMO source code from a CanNEMO repo.</p></li>
+</ul>
+<p>Both <code>setup-nemo</code> and <code>build-nemo-rtd</code> are new, and described in more detailed below.</p>
+<h3 id="lib">lib</h3>
+<p>lib contains the cccjob module XNEMO (xnemo_jobdef). When calling XNEMO, the system will point to the XNEMO version on the master branch of the &quot;origin&quot; CanNEMO respository ($CCRNSRC/ocean_dir/nemo-CCCma.git), but users can specify a local version be used. Users are encouraged to make available any updates to xnemo they implement, by issuing a pull request (see guide on developing code below).</p>
+<h3 id="rtd">rtd</h3>
+<p>The rtd directory contains the locally developed RTD source code:</p>
+<ul>
+<li>ccc_nemo_physical_rtd.F90</li>
+<li>ccc_nemo_carbon-pisces_rtd.F90</li>
+<li>ccc_nemo_carbon-cmoc_rtd.F90</li>
+<li>various UVic netcdf libraries.</li>
+</ul>
+<h3 id="nemo">nemo</h3>
+<p>
+ <img src="%ATTACHURLPATH%/config-structure.png" alt="config-structure.png" width="350" align="right" />
+ The nemo directory houses the nemo source code and associated tools. Some important places are:</p>
+<ul>
+<li><strong>nemo/NEMO</strong> : the NEMO source code (*ONLY make global changes here*)</li>
+<li><strong>nemo/CONFIG</strong> : all configurations, including CCCma-specific configs like CCC_ORCA1_LIM are stored here.</li>
+</ul>
+<p>Each configuration directory contains a cpp*.fcm file, that contains the build keys for that configuration. Also within each configuration is the <code>MY_SRC</code> directory where any and all configuration-specific source code changes are saved. *DO NOT* save configuration (e.g. ORCA1) specific changes in <code>nemo/NEMO/</code> - only modify code in that location for global changes to be applied to all configurations. The <code>EXP00</code> directory houses the configuration-specific namelists. It also holds the README.md file which documents model changes, as well as a compile script script and a makenemo_job script. The make_orca_job script calls the CCCjob module XNEMO to set up a run. No binary data (e.g. input files) are stored in the git archive, but the make_orca_job scripts do contain the names of input files used (which are on DATAPATH). The structure of these CONFIG directories is defined by NEMO and we simply follow their convention.</p>
+<h3 id="important-notes.">Important notes.</h3>
+<p>Different configurations are saved in different config files at <code>/nemo/CONFIG</code> not using separate git &quot;branches&quot;. The manner in which the CanNEMO repository advances in time is discussed in later sections.</p>
+<p><strong>NEVER just push your personal changes back to the origin because you might comprimise the central repo that everyone is relying on.</strong></p>
+<p><strong>ONLY make global changes applicable to all configurations in <code>nemo/NEMO</code>, and make all config specific changes in the <code>/nemo/CONFIG</code> directories.</strong></p>
+
+#RunNemo
+---++ Setting up a NEMO run
+
+<p>Historically when starting a run, one might copy some &quot;configuration files&quot; like namelists, make_orca_job, a compile script, etc, to a new directory before making modifications and launching the run.</p>
+<p>A new tool called <code>setup-nemo</code> has been developed to help make setting up a new NEMO easier and more robust. Using this system any user should be able to setup and run their choice of CCC configuration within seconds. <code>setup-nemo</code> will copy in all the files that you need to do a nemo run, and optionally save the required namelists to DATAPATH. Lets learn by example. To start, move to a directory within PRODUCTION where you want to build a run:</p>
+<pre><code>cd PRODUCTION/ntl</code></pre>
+<p>This directory corresponding to runid <code>ntl</code> is empty. Lets setup an CCC_ORCA1_LIM_PISCES run using <code>setup-nemo</code>.</p>
+<pre><code>setup-nemo ver=ccc_nemo_v0.1 runid=ntl config=CCC_ORCA1_LIM_PISCES save=on </code></pre>
+<p>The option <code>ver=develop</code> specified the version of ccc_nemo to use from the repo (only one for now, but in the future there will be many). The option <code>save=on</code> means save the required namelists to RUNPATH using a defined naming structure (starting with runid_CONFIGNAME).</p>
+<p>After running setup-nemo the directory contains the following files:</p>
+<pre><code>compile_ntl*
+make_orca_job_ntl*
+namelists/</code></pre>
+<p><code>compile_ntl</code> is a script that when run will compile the model source, and save the executable to RUNPATH with a defined naming convention starting with runid_CONFIGNAME. <code>namelists</code> is a directory that contains all the required namelists (linked to those on RUNPATH, if <code>save=on</code>).</p>
+<p><code>make_orca_job_ntl</code> is the custom script to create the jobstring. The namelist variables in <code>make_orca_job_ntl</code> have been pre-set to point to the files saved on RUNPATH (if <code>save=on</code>). By default the run is set for 10 years, with no deleting or dumping, but these can easily be changed by the user. The user can of course also set their own custom namelist files to be used if they prefer. Once you have run <code>setup-nemo</code>, all the is required is to compile the code using</p>
+<pre><code>./compile_ntl</code></pre>
+<p>and then to build the jobstring with</p>
+<pre><code>./make_orca_job_ntl</code></pre>
+<p>Finally, submit the job to your machine of choice with:</p>
+<pre><code>rsub spica ntl_001m01_010m12_job</code></pre>
+<p>Viola! You NEMO run is going and with only four commands! Any valid CCC config can be built in this way. Supported CCC configs are currently:</p>
+<ul>
+<li>CCC_ORCA025_LIM</li>
+<li>CCC_ORCA1_LIM</li>
+<li>CCC_ORCA1_LIM_CMOC</li>
+<li>CCC_ORCA1_LIM_CANOE</li>
+<li>CCC_ORCA1_OFF_CANOE</li>
+<li>CCC_ORCA1_OFF_CMOC</li>
+
+</ul>
+
+Old, no longer supported configurations include:
+<ul>
+<li>CCC_ORCA1_LIM_PISCES</li>
+<li>CCC_ORCA2_LIM_CMOC</li>
+<li>CCC_ORCA2_LIM_PISCES</li>
+<li>CCC_ORCA2_LIM_CANOE</li>
+<li>CCC_ORCA2_OFF_CANOE</li>
+<li>CCC_ORCA2_OFF_CMOC</li>
+<li>CCC_ORCA2_OFF_PISCES</li>
+</ul>
+<p>These configurations are based on code submitted by various developers. The sections below describe how these configurations can be modified by individual users, and how the &quot;official&quot; versions will change in time. For more help on <code>setup-nemo</code> type:</p>
+<pre><code>setup-nemo -h</code></pre>
+
+#DevelopNemo
+---++ Developing with the CanNEMO repository
+
+<h3>Work starts with an issue</h3>
+To keep track of what development is being done we use the gitlab issue tracker. Every piece of work that is done / branch that is created should start with an issue on the [[https://gitlab.science.gc.ca/CanESM/CanNEMO/issues][official issue tracker]]. If it is not on the issue tracker you should open an new issue BEFORE starting work. Only code which has an open issue which has been discussed will be merged back onto the official CanNEMO branches.
+
+<h3 id="cloning-the-central-repo">Cloning the central repo</h3>
+<p>To start developing you need your own copy of the CanNEMO repository. Get it using:</p>
+<pre><code>git clone joule.cmc.ec.gc.ca:/users/tor/acrn/src/ocean_dir/nemo-CCCma.git my_nemo_repo
+cd my_nemo_repo
+ </code></pre>
+
+**NOTE: the official central repository has changed to: https://gitlab.science.gc.ca/CanESM/CanNEMO.git**
+
+<p>Now you have your own full copy of the CanNEMO repo. You can create many copies: one on each machine, or even multiple repos on one machine for different purposes (but don't do that, it kinda defeats the point of VC). There should be two branches <code>master</code> and <code>develop</code>, which we can check using branch:</p>
+<pre><code>
+&gt git branch -av
+* master                 1eb64cf Merge branch 'develop'
+  remotes/origin/HEAD    -> origin/master
+  remotes/origin/develop 33f35d3 Merge branch 'CCC_configs' into develop
+  remotes/origin/master  1eb64cf Merge branch 'develop'
+
+</code></pre>
+<p>The latest commit of the <code>master</code> branch is always the latest frozen version of the model, by definition. The <code>develop</code> branch is where the latest features have been integrated.</p>
+<h3 id="implementing-code-changes-on-a-feature-branch">Implementing code changes on a feature branch</h3>
+<p>To start developing your code, you should checkout a new feature branch. In the following section we'll discuss the logic for this and the branching strategy, but for now we'll just describe the steps to developing new code. All development should start from the last frozen branch (i.e. master) or the most recent development code (i.e. <code>develop</code>), so to create our new feature branch we could do</p>
+<pre><code> git checkout -b new-feature master</code></pre>
+<p>We now make whatever changes are necessary (by manually changing the files, or copying modified files in from elsewhere). For changes to the Fortran source, note once again that only global changes (applied to all and every configuration) are made in <code>nemo/NEMO</code>, while all configuration specific changes to the Fortran code should be made in the <code>nemo/CONFIG/CCC_*/My_SRC/"</code> directory. We then stage and commit the changes:</p>
+<pre><code>make some changes to the code
+
+git add -A
+git commit</code></pre>
+<p>You absolutely must leave a meaningful commit message, since this is our documentation. The commit message should start with a one line (&lt;82 char) subject, followed by a detailed description of all changes (use full markdown formatting is desired). You can now carry on making changes and commits until your are done.</p>
+<p>Note that it is important to keep your code up-to-date with the central repository to make sure that it works correctly. From time to time you will want to merge in changes in the <code>master</code> and <code>develop</code> branches from the origin (especially after a new frozen version is locked down). To update your local repo you can do</p>
+<pre><code>git pull origin master
+git pull origin develop</code></pre>
+<p>This will fetch updates from the <code>master</code> and <code>develop</code> branches of the origin, and merge them into your local branches. This is especially important before you try to submit any code modifications. (Note that in git the <code>origin</code> is by default the remote location from which you cloned the repo. The above assumes that you cloned from the central $CCRNSRC location).</p>
+<h3 id="launching-a-run-from-a-custom-repo">Launching a run from a custom repo</h3>
+<p>Now that we have committed some changes to our repo, we want to test them out by doing a run. We can use <code>setup-nemo</code> again, but this time we have to specify that it must use our copy of the repository (not the central, default one), as follows:</p>
+<pre><code>setup-nemo ver=new-feature repo=/users/tor/acrn/ncs/my_nemo_repo runid=ntl config=CCC_ORCA1_LIM_PISCES save=on</code></pre>
+<p>Note that we have specified the location of the repo to use and that we have specified that the version to use if our new feature branch using <code>ver=new-feature</code>. You can build a run from any arbitrary custom nemo repo and branch using setup-nemo in this way.</p>
+<p>Note that you can still build modified versions of the NEMO executable in the &quot;old-way&quot;, by using <code>build-nemo</code> and specifying a <code>src</code> directory. One important note is that <code>src</code> as used by <code>build-nemo</code> contains the full intact directory structure. If on the other hand you are modifying the source code of a specific config in <code>/nemo/CONFIGS/CCC_ORCA*/MY_SRC/</code> of the repo, there are no intact directories, just a flat direcotry with all modified .F90 files.</p>
+<h3 id="sharing-changes-with-a-team-mate">Sharing changes with a team mate</h3>
+<p>If you're developing code with a group member, but it's not quite ready for the main stage, you can share branches with each other, without going through the central repo. To do this, you need to add your team-member's repo to your list of remotes, and checkout the appropriate branch. Let's imagine Duo want to use the changes Neil just made to the new-feature branch. She could do so like this:</p>
+<pre><code>cd duo_nemo_repo
+git remote add neils-repo /users/tor/acrn/ncs/my_nemo_repo
+git fetch neils-repo new-feature
+git checkout new-feature </code></pre>
+<p>The above commands add Neil's copy of the repo as a remote with the name <code>neils-repos</code>. You can define as many remotes as you like. Note that by default the remote <code>origin</code> is defined as the location from which you cloned your repo. The checkout commands create a branch called new-feature which tracks the new-feature branch of <code>neils-repo</code>. Duo can now look around, further modify, or launch a run from neil-feature. At some later time if Neil tells Duo that he has made further changes, she can update her copy using</p>
+<pre><code>git checkout new-feature
+git pull neils-repo new-feature</code></pre>
+
+#WorkFlow
+---++ Integration of new code and the CCCma freezing cycle.
+
+<p>It's crucial to understand the &quot;workflow&quot; we'll be using, which defines how users interact with the CanNEMO repository. Most importantly, it also affects how newly developed code is formally incorporated into the central repo and ultimately the frozen version of the model.</p>
+<p>We have opted to adapt what is known as the &quot;gitflow workflow&quot; to our own needs for organizing how changes are committed the CanNEMO repository (for more on gitflow see <a href="http://nvie.com/posts/a-successful-git-branching-model/">here</a> and <a href="https://www.atlassian.com/git/tutorials/comparing-workflows/feature-%20branch-workflow">here</a>). The way that branches are created, edited, merged and deleted is strictly defined. There are several branches, and the workflow describes the specific roles of each branch as well as how and when they interact. The diagram below presents an overview, and the following text describes the function of each branch in detail.</p>
+
+     <img src="%ATTACHURLPATH%/ccc_nemo_workflow.png" alt="ccc_nemo_workflow.png" width="750" />
+
+<h3 id="the-master-branch-freezing">The master branch: freezing</h3>
+<p>The &quot;master branch&quot; always reflects the &quot;frozen version&quot; of the model code from the previous development cycle, and has a version number <code>tag</code> associated with it (e.g. <code>ccc_nemo_v0.1</code>). Changes to the master branch are committed only once, at the end of each development cycle. By definition, each commit on the master branch reflects the locking down of a new &quot;frozen&quot; model version, and is associated with an increment in the version number of the model. <strong>No development is ever done on the master branch itself.</strong></p>
+<h3 id="development-with-develop-and-feature-branches">Development with develop and feature branches</h3>
+<p>Each new model feature or bug-fix developed is done on a dedicated &quot;feature&quot; branch. These feature branches can be shared amongst developers, and ultimately incorporated back in the develop branch. Each feature branch comes off <code>develop</code>.</p>
+<p>The <code>develop</code> branch, serves as the integration branch for new model features and bug-fixes. At the beginning of each development cycle, <code>develop</code> is branched off <code>master</code>. That means, within each cycle all model development is started from the most recent frozen version.</p>
+<p>At regular intervals over the development cycle, the integration manager will issue a call for &quot;pull requests&quot;, whereby individual developers can indicated that they have new &quot;feature branches&quot; to be merged back onto <code>develop</code>. The integration manager will work with the developers to make sure the feature branches are merged successfully onto <code>develop</code>. Any bug-fixes are handled in a similar way to new features, except that they are implemented on the <code>bugfix</code> branch.</p>
+<h3 id="release-branches-to-preprare-for-a-new-frozen-version">Release branches to preprare for a new frozen version</h3>
+<p>Approaching the end of the development cycle, its time to get ready for locking down a new frozen version. To do this, a dedicated <code>release</code> branch is created off <code>develop</code>. Thus, all the accepted features and bug fixes are included. Final tests and tuning are done on the release branch. Once the release is ready, the release branch is merged onto the master, thereby defining the new frozen version of the model. The advancement of the repository in time is shown below.</p>
+
+
+     <img src="%ATTACHURLPATH%/NEMO_cccma_development_organizational_diagram.png" alt="NEMO_cccma_development_organizational_diagram.png" width="500" />
+
+<p>A similar process will be happening in all groups (ocean, ocean carbon, atmosphere, land carbon) and at the higher level, a similar process will be happening for the ESM. Thus, this workflow takes on a kind of fractal nature, looking similar at all levels. John has developed some figures showing how he imagines the whole system coordinates at the group level.</p>
+
+#ReportingIssues
+---++ Reporting issues and bugs
+To report an issue or a bug, visit the issue tracker at:
+
+https://gitlab.science.gc.ca/CanESM/CanNEMO/issues
+
+</div>
+-- Main.NeilSwart - 2014-11-25
+
+
+
+
+
+
+
+
+
+
+
+
+
+%META:FILEATTACHMENT{name="config-structure.png" attachment="config-structure.png" attr="" comment="nemo-CCCma repository structure" date="1416966247" path="config-structure.png" size="29137" user="NeilSwart" version="1"}%
+%META:FILEATTACHMENT{name="NEMO_cccma_development_organizational_diagram.png" attachment="NEMO_cccma_development_organizational_diagram.png" attr="" comment="nemo-CCCma repo evolution" date="1416966286" path="NEMO_cccma_development_organizational_diagram.png" size="72303" user="NeilSwart" version="1"}%
+%META:FILEATTACHMENT{name="nemo-structure.png" attachment="nemo-structure.png" attr="" comment="Full nemo-CCCma repository structure" date="1417059718" path="nemo-structure.png" size="64984" user="NeilSwart" version="2"}%
+%META:FILEATTACHMENT{name="top-structure.png" attachment="top-structure.png" attr="" comment="top structure" date="1416966363" path="top-structure.png" size="43479" user="NeilSwart" version="1"}%
+%META:FILEATTACHMENT{name="ccc_nemo_workflow.png" attachment="ccc_nemo_workflow.png" attr="" comment="nemo-CCCma workflow" date="1416967546" path="ccc_nemo_workflow.png" size="166275" user="NeilSwart" version="1"}%

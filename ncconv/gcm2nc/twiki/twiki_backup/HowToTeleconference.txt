@@ -1,0 +1,33 @@
+%META:TOPICINFO{author="MikeBerkley" date="1521468520" format="1.1" reprev="1.6" version="1.6"}%
+%META:TOPICPARENT{name="CCCmaHowTos"}%
+Using the Government Teleconferencing Service (GTS) is painless
+
+The government is trying to encourage teleconferencing over travel by making the teleconferencing service a basic service.  You register for the service using an ECCC billing code, and there is no direct charge to CCCma.
+
+As of 2018 March 18, instructions for registering and using the service could be found at:
+   * http://service.ssc-spc.gc.ca/en/services/teleconferencing/users
+
+In particular, note the "Government Teleconferencing Billing Codes" document, which gives you ECCC's billing code, 9993140.
+
+There is also some information at GCconnex and GCpedia:
+   * https://gcconnex.gc.ca/file/group/27581245/all
+   * http://www.gcpedia.gc.ca/wiki/Government_Teleconferencing_Service
+
+<br>
+========================================================================================================
+<br>
+*Three-way calling with a desktop phone*
+<br>(Taken from Telus documentation for our phone system.)
+
+   * Ask the current caller to stay on the line, then press the switch hook (i.e. under the handset) for one second to put the first person on hold.<br>*HOLD* the hook for a second - clicking it does not work.
+
+   * Listen for the dial tone and dial the third person's number.
+
+   * After they answer, press the switch hook again to establish your 3-way call.
+
+   * Everyone is disconnected when you hang up.
+
+<br>
+
+
+-- Main.MikeBerkley - 31 Mar 2011

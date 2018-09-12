@@ -1,0 +1,11 @@
+%META:TOPICINFO{author="AjayaRavindran" date="1240444156" format="1.1" version="1.1"}%
+%META:TOPICPARENT{name="AjayaRavindran"}%
+Customise this topic; samples and ideas available at TWiki:TWiki.WebLeftBarCookbook.
+
+%STARTINCLUDE%
+*My links:*
+   * [[Main.AjayaRavindran][My home page]]
+   * [[%SCRIPTURL{search}%/%BASEWEB%/?search=AjayaRavindran;order=modified;limit=50;reverse=on][My %BASEWEB% activities]]
+   * 
+<a class="twikiSmallish" href="%SCRIPTURLPATH{"edit"}%/%WEB%/%TOPIC%?t=%GMTIME{"$epoch"}%">edit</a>
+%STOPINCLUDE%

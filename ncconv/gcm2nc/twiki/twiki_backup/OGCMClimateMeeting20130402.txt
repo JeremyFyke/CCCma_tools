@@ -1,0 +1,42 @@
+%META:TOPICINFO{author="JimChristian" date="1366326420" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+OGCM / Climate Meeting 02 Apr. 2013 @13:15
+
+On the agenda: <br />(1) OGCM development <br /><br />a) Impact of modification to diapycnal mixing in abyss on the ocean physical state and
+
+b) on the ocean carbon <br /> <br />(2) ORCA025 NEMO development
+
+a) Initialization and forcing of ORCA025 (1/4 deg) NEMO <br /><br />b) problem with interpolation of forcing from AGCM grid to ORCA025 grid in the Arctic
+
+c) problem with sea surface height (SSH) in a single location in the Arctic Ocean
+
+<strong><em>____________________________________________</em></strong>
+
+ACTION ITEMS:
+
+<br />- Interpolation from ORCA1 to ORCA025 (OS, DY); <br /><br />- Investigation of the Arctic SSH problem (DY, OS); <br /><br />- Further analysis of the implemented in CanESM2.1 modification to the diapycnal mixing in the abyss driven by eddy energy (OS, WM, JC); <br /><br />- Continue running the version of CanESM2.1 with the modified abyssal mixing energy (WL);
+
+- Analysis of ENSO spectra in CanESM2.1 run with modified abyssal mixing (WM);
+
+- Obs vs model analysis of ocean carbon in the same CanESM2.1 run (JC).
+
+<strong><em>__________________________________________</em></strong>
+
+Summary:
+
+- We have developed and are in the process of testing a procedure which will allow us to spin-up NEMO at ORCA1 (1 deg) resolution and then interpolate the final physical state to ORCA025 (1/4 deg) grid. Initial tests have shown that the developed interpolation algorithm is robust. A similar procedure can be implemented to ocean carbon, when it comes to such runs. <br /><br />- Initial tests with ORCA025 NEMO have been performed by Duo, forced by both the observed atmospheric climatology and by outputs from CanESM2. For illustration, attached is a movie showing seasonal cycle of near-surface ocean temperature in the South Atlantic. <br /><br />- When running ORCA025 NEMO, we have identified at least two problems: <br /><br />1) One is related to interpolation of "noisy" atmospheric fields, such as snow precipitation, from the AGCM grid near the North Pole to the ORCA025 grid. This problem should be given more attention, particularly when it comes to coupling this high resolution version of NEMO to our AGCM. It may lead locally to unphysical structure in the upper ocean temperature and sea ice thickness. <br /><br />2) The second problem is related to an unphysical behavior of SSH in a single point in the Arctic ocean (i=382, j=1021; i.e., j=jmt). The SSH in this point drifts to unphysical values without any apparent impact on the surrounding points. The problem is being further investigated, including with the help from CMC people. <br /><br />- The proposed modification to the energy sustaining small-scale mixing in the CanESM2.1 ocean works to reduce temperature bias in the deep ocean. This was what we were hoping and aiming for. However, the modified abyssal mixing also seems to improve the simulated ENSO spectra, although further analysis is needed (will be done by Bill). Otherwise, the impact of the modified mixing on both the physical state and carbon (as illustrated by Jim) appears to be small. Jim will do further analysis of the corresponding CanESM2 run, including by using some carbon-related observations.
+
+-- Main.OlegSaenko - 2013-04-09
+   * [[%ATTACHURL%/S_Atlantic.mpeg][S_Atlantic.mpeg]]: Seasonal cycle of near surface ocean temperature in the S. Atlantic in one of the first 1/4 deg NEMO runs (driven by CanESM2 forcing).
+
+-- Main.JimChristian - 2013-04-18
+
+   * Carbon conservation in CSA/CUX experiments.
+
+   * [[%ATTACHURL%/all_Cflux_components_timeseries.pdf][all_Cflux_components_timeseries.pdf]]: Cumulative FCOO along with the total DIC change, the change due to 'virtual' fluxes associated with surface freshwater flux (E-P), and the residual when the three are summed.
+
+   * [[%ATTACHURL%/cumulative_fcoo_with_decade_means.pdf][cumulative_fcoo_with_decade_means.pdf]]: Cumulative air-sea flux (FCOO) for CSA and CUX, and the means for the decades of the 3120s, 3190s and 3300s.
+
+%META:FILEATTACHMENT{name="S_Atlantic.mpeg" attachment="S_Atlantic.mpeg" attr="" comment="Seasonal cycle of near surface ocean temperature in the S. Atlantic in one of the first 1/4 deg NEMO runs (driven by CanESM2 forcing)." date="1365529017" path="S_Atlantic.mpeg" size="468215" stream="S_Atlantic.mpeg" tmpFilename="/tmp/NnOE5bIfDp" user="OlegSaenko" version="1"}%
+%META:FILEATTACHMENT{name="all_Cflux_components_timeseries.pdf" attachment="all_Cflux_components_timeseries.pdf" attr="" comment="Cumulative FCOO along with the total DIC change, the change due to 'virtual' fluxes associated with surface freshwater flux (E-P), and the residual when the three are summed." date="1366326321" path="all_Cflux_components_timeseries.pdf" size="23938" stream="all_Cflux_components_timeseries.pdf" tmpFilename="/tmp/KFZcwhLTco" user="JimChristian" version="1"}%
+%META:FILEATTACHMENT{name="cumulative_fcoo_with_decade_means.pdf" attachment="cumulative_fcoo_with_decade_means.pdf" attr="" comment="Cumulative air-sea flux (FCOO) for CSA and CUX, and the means for the decades of the 3120s, 3190s and 3300s." date="1366326419" path="cumulative_fcoo_with_decade_means.pdf" size="15199" stream="cumulative_fcoo_with_decade_means.pdf" tmpFilename="/tmp/lKWpCno3Yq" user="JimChristian" version="1"}%

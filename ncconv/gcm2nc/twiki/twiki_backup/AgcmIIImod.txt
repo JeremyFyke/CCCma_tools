@@ -1,0 +1,15 @@
+%META:TOPICINFO{author="SlavaKharin" date="1236372874" format="1.1" reprev="1.3" version="1.3"}%
+%META:TOPICPARENT{name="StartPage"}%
+---+ AGCMIII model
+
+
+<a href="http://www.cccma.bc.ec.gc.ca/~rharvey/agcm3doc/index.shtml">AGCM3 Online Documentation</a>
+
+---++ AGCM Energy Budget Diagram
+
+   * [[%ATTACHURL%/flux_fig_mod_6.pdf][flux_fig_mod_6.pdf]]: AGCM Energy Budget Diagram
+
+   * [[%ATTACHURL%/flux_fig_mod_6.ppt][flux_fig_mod_6.ppt]]: AGCM Energy Budget Diagram (powerpoint file)
+
+%META:FILEATTACHMENT{name="flux_fig_mod_6.ppt" attr="" autoattached="1" comment="AGCM Energy Budget Diagram (powerpoint file)" date="1208377867" path="flux_fig_mod_6.ppt" size="56832" user="Main.SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="flux_fig_mod_6.pdf" attr="" autoattached="1" comment="AGCM Energy Budget Diagram" date="1208377824" path="flux_fig_mod_6.pdf" size="14733" user="Main.SlavaKharin" version="1"}%

@@ -1,0 +1,88 @@
+%META:TOPICINFO{author="VivekArora" date="1271895236" format="1.1" reprev="1.6" version="1.6"}%
+---+ Preliminary results from afforestation runs
+
+| <b>Run</b> | <b>Details</b> (All runs are for the period 2011-2100) |
+| CFL | *No afforestation*, land cover doesn't change after 2010, A2 Scenario |
+| CGS | *100% afforestation* over all cropland area by 2060, land cover doesn't change after 2060, A2 Scenario |
+| CGT | *50% afforestation* over all cropland area by 2060, land cover doesn't change after 2060, A2 Scenario |
+| CGU | Land cover doesn't change after 2010, but use specified CO2 from CGS which has 100% afforestation, A2 Scenario |
+| CGX | 50% afforestation but only over the *boreal* region, A2 Scenario |
+| DCA | 50% afforestation but only over the *temperate* region, A2 Scenario |
+| DCF | 50% afforestation but only over the *tropical* regions, A2 Scenario |
+
+
+---++ Afforested area
+
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AfforestationRuns/afforested_area.png">
+
+---++ Bang for buck
+
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AfforestationRuns/afforestation_bang_for_buck.png">
+
+
+---++ Decrease in crop area, increase in tree area
+
+---+++100% Afforestation<br>
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/SmallTasks/crops_100.png" width=600"> 
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/SmallTasks/trees_100.png" width=600"> 
+<hr>
+---+++50% Afforestation<br>
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/SmallTasks/crops_50.png" width=600"> 
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/SmallTasks/trees_50.png" width=600"> 
+
+---++ Changes in surface albedo
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/2090s_surface_albedo_diff_100_afforest.png" width=600"> 
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/2090s_surface_albedo_diff_50_afforest.png" width=600"> 
+
+---++ Changes in screen temperature
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/2090s_temp_diff_100_afforest.png" width=600"> 
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/2090s_temp_diff_50_afforest.png" width=600"> 
+
+---++ Temperature effects of CO2 and albedo for the 100% afforestation case
+
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AfforestationRuns/2090s_temp_diff_100_afforest_albedo_effect.png" width=600"> 
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AfforestationRuns/2090s_temp_diff_100_afforest_CO2_effect.png" width=600"> 
+
+---++ Temperature effects of CO2 and albedo are ADDITIVE for the 100% afforestation case
+
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AfforestationRuns/2090s_temp_diff_100_afforest_albedo+CO2_effect.png" width=600"> 
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/2090s_temp_diff_100_afforest.png" width=600"> 
+
+---++ Effect of 50% afforestation over croplands in the boreal region (50N - 90N).
+
+<table border=0 cellpadding=2>
+<tr>
+<td><img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AfforestationRuns/2090s_temp_diff_50_boreal_afforest_compared_to_no_afforest.png" width=600></td>
+<td>Compared to no afforestation, 50% boreal afforestation does not change the globally averaged temperature but causes warming at high latitudes (where trees were afforested) and few other spots and cooling as well. </td>
+</tr>
+<tr>
+<td><img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AfforestationRuns/2090s_temp_diff_50_boreal_afforest_compared_to_50_global_afforest.png" width=600></td>
+<td>Compared to 50% global afforestation, 50% boreal afforestation simulation is warmer. That is, better to plant trees globally than only in the boreal regions. </td>
+</tr>
+</table>
+
+
+---++ Effect of 50% afforestation over croplands in the temperate region (20N - 50N ).
+
+<table border=0 cellpadding=2>
+<tr>
+<td><img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AfforestationRuns/2090s_temp_diff_50_temperate_afforest_compared_to_no_afforest.png" width=600></td>
+<td>Compared to no afforestation, 50% temperate afforestation does not change the globally averaged temperature but causes warming at mid latitudes (where trees were afforested) and few other spots and cooling as well. </td>
+</tr>
+<tr>
+<td><img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AfforestationRuns/2090s_temp_diff_50_temperate_afforest_compared_to_50_global_afforest.png" width=600></td>
+<td>Compared to 50% global afforestation, 50% temperate afforestation simulation is warmer. That is, better to plant trees globally than only in the temperate regions. </td>
+</tr>
+</table>
+
+
+
+%META:FILEATTACHMENT{name="2090s_temp_diff_100_afforest_albedo_effect.png" attachment="2090s_temp_diff_100_afforest_albedo_effect.png" attr="" comment="" date="1268097272" path="2090s_temp_diff_100%25_afforest_albedo_effect.png" size="277608" stream="2090s_temp_diff_100%25_afforest_albedo_effect.png" tmpFilename="/tmp/OwQEurCrnN" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="2090s_temp_diff_100_afforest_CO2_effect.png" attachment="2090s_temp_diff_100_afforest_CO2_effect.png" attr="" comment="" date="1268097290" path="2090s_temp_diff_100%25_afforest_CO2_effect.png" size="256836" stream="2090s_temp_diff_100%25_afforest_CO2_effect.png" tmpFilename="/tmp/wBCnhqmMsr" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="2090s_temp_diff_100_afforest_albedo+CO2_effect.png" attachment="2090s_temp_diff_100_afforest_albedo+CO2_effect.png" attr="" comment="" date="1268097309" path="2090s_temp_diff_100%25_afforest_albedo+CO2_effect.png" size="258928" stream="2090s_temp_diff_100%25_afforest_albedo+CO2_effect.png" tmpFilename="/tmp/wxzb1zM0eu" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="2090s_temp_diff_50_boreal_afforest_compared_to_no_afforest.png" attachment="2090s_temp_diff_50_boreal_afforest_compared_to_no_afforest.png" attr="" comment="" date="1269454727" path="2090s_temp_diff_50%25_boreal_afforest_compared_to_no_afforest.png" size="186511" stream="2090s_temp_diff_50%25_boreal_afforest_compared_to_no_afforest.png" tmpFilename="/tmp/ys8Al1SIb0" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="2090s_temp_diff_50_boreal_afforest_compared_to_50_global_afforest.png" attachment="2090s_temp_diff_50_boreal_afforest_compared_to_50_global_afforest.png" attr="" comment="" date="1269454743" path="2090s_temp_diff_50%25_boreal_afforest_compared_to_50%25_global_afforest.png" size="210885" stream="2090s_temp_diff_50%25_boreal_afforest_compared_to_50%25_global_afforest.png" tmpFilename="/tmp/GXHE91NoxT" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="2090s_temp_diff_50_temperate_afforest_compared_to_50_global_afforest.png" attachment="2090s_temp_diff_50_temperate_afforest_compared_to_50_global_afforest.png" attr="" comment="" date="1270071059" path="2090s_temp_diff_50%25_temperate_afforest_compared_to_50%25_global_afforest.png" size="234975" stream="2090s_temp_diff_50%25_temperate_afforest_compared_to_50%25_global_afforest.png" tmpFilename="/tmp/NxCpNeSrQb" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="2090s_temp_diff_50_temperate_afforest_compared_to_no_afforest.png" attachment="2090s_temp_diff_50_temperate_afforest_compared_to_no_afforest.png" attr="" comment="" date="1270071069" path="2090s_temp_diff_50%25_temperate_afforest_compared_to_no_afforest.png" size="244533" stream="2090s_temp_diff_50%25_temperate_afforest_compared_to_no_afforest.png" tmpFilename="/tmp/la8MUu2ydP" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="afforested_area.png" attachment="afforested_area.png" attr="" comment="" date="1271895080" path="afforested_area.png" size="3195" stream="afforested_area.png" tmpFilename="/tmp/b4M1mjWnWB" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="afforestation_bang_for_buck.png" attachment="afforestation_bang_for_buck.png" attr="" comment="" date="1271895088" path="afforestation_bang_for_buck.png" size="5935" stream="afforestation_bang_for_buck.png" tmpFilename="/tmp/3kzxWo439r" user="VivekArora" version="1"}%

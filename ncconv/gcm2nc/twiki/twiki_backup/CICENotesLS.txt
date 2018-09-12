@@ -1,0 +1,177 @@
+%META:TOPICINFO{author="LarrySolheim" date="1453417175" format="1.1" version="1.13"}%
+%META:TOPICPARENT{name="LarrySolheim"}%
+The calling sequence in NEMO, down to the initialization and invocation of CICE, 
+%TWISTY{mode="div" showlink="is shown here." hidelink="hide calling sequence"}%
+   * PROGRAM nemo
+      * CALL nemo_gcm
+         * CALL nemo_init
+            * CALL sbc_init
+               * CALL cice_sbc_init( nsbc )
+                  * CALL cice_initialize
+                     * %RED% CALL cice_init %ENDCOLOR%     !--- Initialize CICE
+         * DO WHILE ( istp <= nitend .AND. nstop == 0 )
+            * CALL stp( istp )
+               * CALL sbc( istp ) !--- Surface boundary conditions are updated before any other fields each time step
+                  * %BLUE% CALL sbc_cpl_rcv( istp, nn_fsbc, nn_ice ) %ENDCOLOR% !--- Receive data from the coupler
+                  * %RED% CALL sbc_ice_cice( istp, nsbc ) %ENDCOLOR% !--- Run CICE once every coupling interval
+               * %BLUE% CALL sbc_cpl_snd( istp ) %ENDCOLOR% !--- Sending data to the coupler is the last thing done each time step
+            * istp = istp + 1
+         * END DO
+%ENDTWISTY%
+
+The subroutine ==sbc_ice_cice== is found in the module sbcice_cice (in the file sbcice_cice.F90). It functions as shown in the following code snippet.
+<verbatim>
+SUBROUTINE sbc_ice_cice( kt, nsbc )
+    !--- kt is the ocean time step counter
+    !--- nsbc flags the type of surface forcing used in NEMO
+    !---     nsbc = 2 means read forcing data from a file
+    !---     nsbc = 5 means the model is coupled
+    !--- nn_fsbc is the number of NEMO time steps in each coupling interval
+    IF( MOD( kt-1, nn_fsbc ) == 0 ) THEN
+        !--- This is an ice time step from NEMO's perspective
+        IF ( nsbc == 2 ) CALL cice_sbc_force( kt )
+        !--- fr_i is the ice fraction defined on the NEMO grid (equivalent to aice on the CICE grid)
+        IF ( nsbc == 5 ) CALL sbc_cpl_ice_flx( 1.0-fr_i  )
+        CALL cice_sbc_in ( kt, nsbc )
+        CALL CICE_Run
+        CALL cice_sbc_out ( kt, nsbc )
+        IF ( nsbc == 5 ) CALL cice_sbc_hadgam( kt+1 )
+    ENDIF
+END SUBROUTINE sbc_ice_cice
+</verbatim>
+
+%TWISTY{mode="div" showlink="Variables are defined on the NEMO grid in the subroutine ==sbc_cpl_ice_flx== using data received from the coupler." hidelink="Hide ==sbc_cpl_ice_flx== variables"}%
+The subroutine ==sbc_cpl_ice_flx== is found in the module ==sbccpl== (in the file sbccpl.F90) and it defines the following NEMO variables that depend on data received from the coupler.
+==sbc_cpl_ice_flx== will transform the fields received from the atmosphere into surface heat and fresh water boundary condition for the ice-ocean system.
+The following fields are provided: total (meaning weighted ice-ocean fluxes) non solar, solar and freshwater (qns_tot,  qsr_tot and emp_tot, NB: emp_tot includes runoff and calving), fluxes over ice (qns_ice, qsr_ice, emp_ice) where emp_ice = sublimation - solid precipitation since liquid
+precipitation is re-routed directly to the ocean and runoff and calving directly enter the ocean.
+Solid precipitation (sprecip) is add to qns_tot to account for the heat loss associated with melting solid precipitation over the ocean fraction.
+Total precipitation (tprecip) is used by CICE routines.
+
+%TABLE{caption="<font size=+1><b>Table 1. NEMO variables defined in sbc_cpl_ice_flx</b></font>" headerrows="1" }%
+|  *NEMO name*  |  *Description*  |  *Units*  |  *Coupled variables required*  |
+| <font size=+1>Moisture flux when sn_rcv_emp%cldes = "conservative"</font> ||||
+| sprecip | Snowfall rate | kg m-2 s-1 | frcv(jpr_snow) |
+| tprecip | total precipitation (rain plus snow) | kg m-2 s-1 | frcv(jpr_rain) + frcv(jpr_snow) |
+| emp_tot | total evaporation minus total precipitation | kg m-2 s-1 | frcv(jpr_tevp) - frcv(jpr_rain) - frcv(jpr_snow) - frcv(jpr_rnf) |
+| emp_ice | sublimation minus solid precipitation over sea ice | kg m-2 s-1 | frcv(jpr_ievp) - frcv(jpr_snow) |
+| <font size=+1>Moisture flux when sn_rcv_emp%cldes = "oce and ice"</font> ||||
+| sprecip | Snowfall rate | kg m-2 s-1 | - frcv(jpr_semp) + frcv(jpr_ievp) |
+| tprecip | total precipitation (rain plus snow) | kg m-2 s-1 | - frcv(jpr_sbpr) + frcv(jpr_ievp) |
+| emp_tot | total evaporation minus total precipitation | kg m-2 s-1 | (1-fr_i) * frcv(jpr_oemp) + fr_i * frcv(jpr_sbpr) |
+| emp_ice | sublimation minus solid precipitation over sea ice | kg m-2 s-1 | frcv(jpr_semp) |
+| <font size=+1>Non-solar heat flux when sn_rcv_qns%cldes = "oce and ice"</font> ||||
+| qns_tot | total non-solar heat flux | W m-2 | (1-fr_i) * frcv(jpr_qnsoce) + fr_i * frcv(jpr_qnsice) |
+| qns_ice | non-solar heat flux over ice | W m-2 | frcv(jpr_qnsice) |
+| <font size=+1>Solar heat flux when sn_rcv_qsr%cldes = "oce and ice"</font> ||||
+| qsr_tot | total solar heat flux | W m-2 | (1-fr_i) * frcv(jpr_qsroce) + fr_i * frcv(jpr_qsrice) |
+| qsr_ice | solar heat flux over ice | W m-2 | frcv(jpr_qsrice) |
+| <font size=+1>CICE heat flux variables on the top of sea ice</font> ||||
+| topmelt | net flux minus conductive flux at the top of the ice | W m-2 | frcv(jpr_topm) |
+| botmelt | conductive flux at the top of the ice (positive down) | W m-2 | frcv(jpr_botm) |
+
+In the coupled model, with CICE in NEMO, the NEMO namelist (namsbc_cpl) must define sn_rcv_qsr%cldes and sn_rcv_qns%cldes as "oce and ice".
+An example of namsbc_cpl in a coupled configuration follows.
+<verbatim>
+sn_snd_temp   =       'weighted oce and ice' ,    'no'    ,     ''      ,         ''           ,   ''    
+sn_snd_alb    =       'none'                 ,    'no'    ,     ''      ,         ''           ,   ''    
+sn_snd_thick  =       'ice and snow'         ,    'no'   ,     ''      ,         ''           ,   ''    
+sn_snd_crt    =       'none'                 ,    'no'    , 'spherical' , 'eastward-northward' ,  'T'       
+sn_snd_co2    =       'none'                 ,    'no'    ,     ''      ,         ''           ,   ''        
+
+sn_rcv_w10m   =       'coupled'              ,    'no'    ,     ''      ,         ''          ,   ''    
+sn_rcv_taumod =       'coupled'              ,    'no'    ,     ''      ,         ''          ,   ''    
+sn_rcv_tau    =       'oce and ice'          ,    'no'    , 'spherical' , 'eastward-northward',   'T'   
+sn_rcv_dqnsdt =       'none'                 ,    'no'    ,     ''      ,         ''          ,   ''    
+sn_rcv_qsr    =       'oce and ice'          ,    'no'    ,     ''      ,         ''          ,   ''    
+sn_rcv_qns    =       'oce and ice'          ,    'no'    ,     ''      ,         ''          ,   ''    
+sn_rcv_emp    =       'oce and ice'          ,    'no'    ,     ''      ,         ''          ,   ''    
+sn_rcv_rnf    =       'coupled'              ,    'no'    ,     ''      ,         ''          ,   ''    
+sn_rcv_cal    =       'none'                 ,    'no'    ,     ''      ,         ''          ,   ''    
+sn_rcv_iceflx =       'coupled'              ,    'yes'   ,     ''      ,         ''          ,   ''    
+sn_rcv_co2    =       'none'                 ,    'no'    ,     ''      ,         ''          ,   ''    
+</verbatim>
+%ENDTWISTY%
+
+%TWISTY{mode="div" showlink="Variables are defined on the CICE grid in the subroutine ==cice_sbc_in== using variables defined in ==sbc_cpl_ice_flx== and elsewhere in NEMO." hidelink="Hide ==cice_sbc_in== variables"}%
+The subroutine ==cice_sbc_in== is found in the module ==sbcice_cice== (in the file sbcice_cice.F90) and defines variables on the CICE grid as shown in table 2b.
+==cice_sbc_in== also defines qla_ice and the freezmelt potential on the NEMO grid.
+
+%TABLE{caption="<font size=+1><b>Table 2a. NEMO variables defined in cice_sbc_in</b></font>" headerrows="1" }%
+|  *NEMO name*  |  *Description*  |  *Units*  |  *Definition*  |
+| qla_ice | latent heat flux at the top of the ice | W m-2 | - ( emp_ice + sprecip ) * Lsub = - frcv(jpr_ievp) * Lsub |
+| nfrzmlt | freezing/melting potential | | rau0*rcp * fse3t_m * (Tocnfrz-sst_m)/(2*dt) |
+
+%TABLE{caption="<font size=+1><b>Table 2b. CICE variables defined in cice_sbc_in</b></font>" headerrows="1" }%
+|  *CICE name*  |  *Description*  |  *Units*  |  *NEMO variables required*  |  *CanAM variables required*  |
+| strax | x comp of wind stress (CI_1) | N m-2 | fr_i * utau | OUFS |
+| stray | y comp of wind stress (CI_2) | N m-2 | fr_i * vtau | OVFS |
+| flatn_f | surface downward latent heat flux (CI_5) | W m-2 | qla_ice | - HFLI |
+| fcondtopn_f | conductive flux at top of ice (CI_6) | W m-2 | botmelt | - HSEA |
+| fsurfn_f | net surface heat flux over ice (CI_7) | W m-2 | topmelt + botmelt | BEGI - HSEA |
+| fsnow | solid precipitation rate (snow) | kg m-2 s-1 | fr_i * sprecip | SNOW |
+| frain | liquid precipitation rate (rain) | kg m-2 s-1 | fr_i * (tprecip - sprecip) | RAIN |
+| frzmlt | freezing/melting potential | W m-2 | nfrzmlt | |
+| sst | sea surface temperature | C | sst_m | |
+| sss | sea surface salinity | psu | sss_m | |
+| uocn | x component of surface ocean current | m s-1 | ssu_m | |
+| vocn | y component of surface ocean current | m s-1 | ssv_m | |
+| ss_tltx | x component of sea surface slope | | ssh_m / e1u | |
+| ss_tlty | y component of sea surface slope | | ssh_m / e2v | |
+
+%TABLE{caption="<b>CICE Constants</b>"}%
+| Latent heat for sublimation of freshwater | Lsub | 2.835E6 J kg-1 |
+| Freezing temp of seawater | Tocnfrz   | -1.8 C |
+| Reference density for sea water | rau0 | 1026 kg m-3 |
+| Ocean specific heat capacity | rcp | 4000 J kg-1 K-1 |
+%ENDTWISTY%
+
+%TWISTY{mode="div" showlink="The subroutine ==CICE_Run== will integrate the CICE ice model for one coupling interval (e.g. one day)." hidelink="Hide ==CICE_Run== description"}%
+The subroutine ==CICE_Run== is found in the module ==CICE_RunMod== (in the file CICE_RunMod.F90). This subroutine simply contains the time loop shown below.
+   * Begin time loop
+      * Integrate the CICE ice model for one time step
+         * call ice_step
+      * Increment time counters and determine the time and date at the end of the current time step
+         * istep  = istep  + 1
+         * istep1 = istep1 + 1
+         * time = time + dt
+         * call calendar(time)
+      * Reinitialize atmosphere and ocean fluxes to zero
+         * call init_flux_atm   !--- strairxT, strairyT, fsens, flat, fswabs, flwout, evap, Tref, Qref
+         * call init_flux_ocn   !--- fresh, fsalt, fhocn, fswthru, faero_ocn, flux_bio
+      * Exit the time loop when stop_now = 1 (stop_now is set in the subroutine calendar)
+   * End time loop
+%ENDTWISTY%
+
+%TWISTY{mode="div" showlink="The subroutine ==cice_sbc_out== transforms CICE variables back onto NEMO surface fields." hidelink="Hide ==cice_sbc_out== variables"}%
+The subroutine ==cice_sbc_out== is found in the module ==sbcice_cice== (in the file sbcice_ciceF90). This subroutine will assign the NEMO variables shown in table 3. These variables are defined in the order they appear in this table.
+
+%TABLE{caption="<font size=+1><b>Table 3. NEMO variables defined in cice_sbc_out</b></font>" headerrows="1" sort="off"}%
+|  *NEMO name*  |  *Description*  |  *Units*  |  *Variables required*  |
+| ss_iou | x comp of ocean-ice stress (U grid) | N m-2 | strocnx |
+| ss_iov | y comp of ocean-ice stress (V grid) | N m-2 | strocny |
+| utau | x comp of combined wind stress and ocean-ice stress | N m-2 | (1-fr_iu)*utau - ss_iou |
+| vtau | y comp of combined wind stress and ocean-ice stress | N m-2 | (1-fr_iv)*vtau - ss_iov |
+| emp | freshwater flux (T grid) | kg m-2 s-1 | emp_tot + emp_ice + sprecip |
+| emps | freshwater flux used in salinity calc (T grid) | kg m-2 s-1 | emp_tot + fr_i*tprecip - fresh_gbm + 1000*fsalt_gbm/sss_m |
+| qsr | solar penetrative radiation (T grid) | W m-2 | qsr_tot + fswthru_gbm |
+| qns | non solar surface heat flux (T grid) | W m-2 | qns_tot + nfrzmlt + fhocn_gbm |
+| fr_i | sea ice fraction (T grid) |  | aice |
+| a_i | sea ice fraction for each ice catagory (T grid) |  | aicen |
+| fr_iu | sea ice fraction (U grid) |  | fr_i |
+| fr_iv | sea ice fraction (V grid) |  | fr_i |
+%ENDTWISTY%
+
+%TWISTY{mode="div" showlink="The subroutine ==cice_sbc_hadgam== transforms a few extra CICE variables back onto the NEMO grid." hidelink="Hide ==cice_sbc_hadgam== variables"}%
+The subroutine ==cice_sbc_hadgam== is found in the module ==sbcice_cice== (in the file sbcice_ciceF90). This subroutine assigns the NEMO variables shown in table 4.
+
+%TABLE{caption="<font size=+1><b>Table 4. NEMO variables defined in cice_sbc_hadgam</b></font>" headerrows="1" }%
+|  *NEMO name*  |  *Description*  |  *Units*  |  *Variables required*  |
+| u_ice | x component of ice velocity (F grid) | m s-1 | uvel |
+| v_ice | y component of ice velocity (F grid) | m s-1 | vvel |
+| ht_i | ice thickness for each ice category (T grid) | m ?? | vicen |
+| ht_s | snow thickness for each ice category (T grid) | m ?? | vsnon |
+
+%ENDTWISTY%
+
+%META:FILEATTACHMENT{name="CMCCCESMNEMO.pdf" attachment="CMCCCESMNEMO.pdf" attr="" comment="Coupling NEMO with CICE example" date="1453145842" path="CMCCCESMNEMO.pdf" size="712652" user="LarrySolheim" version="1"}%

@@ -1,0 +1,94 @@
+%META:TOPICINFO{author="LarrySolheim" date="1409945622" format="1.1" version="1.8"}%
+%META:TOPICPARENT{name="CccJobInfo"}%
+<style> 
+div.box
+{
+width:60%;
+}
+div.newbox
+{
+box-sizing:border-box;
+-moz-box-sizing:border-box;
+width:100%;
+border:7px solid red;
+float:top;
+}
+div.oldbox
+{
+box-sizing:border-box;
+-moz-box-sizing:border-box;
+width:100%;
+border:7px solid grey;
+float:top;
+}
+</style>
+---+++ <center>Using JHOME</center>
+When using the cccjob _block_ module to run a standard model/pdiag job string, one can define a parmsub parameter _use_jhome=on_ that will cause each time series chunk to run in a temporary directory. This tmp directory is isolated in such a way that if the job fails at any time during a given time series chunk you can simply resubmit the job from the standard crawork directory and it will start over again from the beginning of the time series chunk. Upon restart the previous temporary directory in which the job was running is removed, after extracting anything found in the (local to tmp dir) .queue directory and writing it to a log directory.
+
+%TWISTY{mode="div" showlink="Example make script for a JHOME job" hidelink="Hide code"}%
+%CODE{"sh"}%
+%INCLUDE{"%PUBURL%/%WEB%/CccJobUsingJhome/example_make_jhome_job"}%
+%ENDCODE%
+%ENDTWISTY%
+
+In addition to the make script, some changes must be made to the model base file and diagnostic base file (if any). The environment variables =JHOME= and =JHOME_DATA= must be present but undefined. This will allow a value for JHOME to be added by the user via a value supplied on the cccjob command line. The value for JHOME_DATA will then be defined appropriately in the base job when a value for JHOME is provided by the user.
+
+An example of the required changes to the model base file is provided by the following code snippet. The grey box surrounds code that is found in all model base files (or something similar). This is the top of the =Model_Input= "here" document.The red boxes highlight the new code that must be added to the model base string. There must be a JHOME definition both inside and prior to the =Model_Input= here document. The same code that appears in one of these red boxes must also be inserted into any diagnostic base file provided by the user. This can appear anywhere prior to the first sourced deck found in the diagnostic base file (typically this is the  " =. delmodinfo.dk= " line).
+
+%TWISTY{mode="div" showlink="Code to be added to a model base string" hidelink="Hide code"}%
+<div class="box">
+<div class="newbox">
+%CODE{"sh"}%
+  # Alternate path to a directory where .queue/.crawork will be found
+  JHOME=''
+  # Assign variables with the values of HOME and JHOME that have any
+  # trailing slash removed, to be used in the following comparison
+  jhomenoslash=`echo $JHOME|sed 's/\/$//'`
+  homenoslash=`echo $HOME|sed 's/\/$//'`
+  # If JHOME is set and not equal to HOME then JHOME is in use
+  if [ -n "$JHOME" -a x"$jhomenoslash" != x"$homenoslash" ]; then
+    # Allow optional reset of DATAPATH/RUNPATH
+    JHOME_DATA=''
+    DATAPATH=${JHOME_DATA:=$DATAPATH}
+    RUNPATH=${JHOME_DATA:=$RUNPATH}
+   # Allow optional reset of CCRNTMP
+   JHOME_RUN=''
+   CCRNTMP=${JHOME_RUN:=$CCRNTMP}
+  fi
+%ENDCODE%
+</div>
+<div class="oldbox">
+%CODE{"sh"}%
+  #  * ............................. Deck Definition .............................
+  . gcmsub.dk
+  cat > Model_Input <<'end_of_data'
+   ### parmsub ###
+  . betapath2  # sets path for beta test version of new diagnostics package
+%ENDCODE%
+</div>
+<div class="newbox">
+%CODE{"sh"}%
+   # Alternate path to a directory where .queue/.crawork will be found
+  JHOME=''
+  # Assign variables with the values of HOME and JHOME that have any
+  # trailing slash removed, to be used in the following comparison
+  jhomenoslash=`echo $JHOME|sed 's/\/$//'`
+  homenoslash=`echo $HOME|sed 's/\/$//'`
+  # If JHOME is set and not equal to HOME then JHOME is in use
+  if [ -n "$JHOME" -a x"$jhomenoslash" != x"$homenoslash" ]; then
+    # Allow optional reset of DATAPATH/RUNPATH
+    JHOME_DATA=''
+    DATAPATH=${JHOME_DATA:=$DATAPATH}
+    RUNPATH=${JHOME_DATA:=$RUNPATH}
+   # Allow optional reset of CCRNTMP
+   JHOME_RUN=''
+   CCRNTMP=${JHOME_RUN:=$CCRNTMP}
+  fi
+%ENDCODE%
+</div>
+<div style="clear:both;"></div>
+</div>
+%ENDTWISTY%
+
+
+%META:FILEATTACHMENT{name="example_make_jhome_job" attachment="example_make_jhome_job" attr="" comment="Example of a %22make%22 script for a JHOME job" date="1400024412" path="example_make_jhome_job" size="10412" stream="example_make_jhome_job" tmpFilename="/tmp/Vp6xUf7dAv" user="LarrySolheim" version="2"}%

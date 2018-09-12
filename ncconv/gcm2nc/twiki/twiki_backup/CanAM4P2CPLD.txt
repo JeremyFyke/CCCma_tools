@@ -1,0 +1,18 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1387410466" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="PhysicsDevelopment"}%
+| *Model version* | *Summary* | *Run-time diag* | *Additional diag* |
+| CanESM4.2 + CanAM4.2 | Test for frozen CanAM4.2 with bulk aerosols | <a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/GenericRTDTemplate67?RUNNAME=EEF&runname=eef&MODEL=CanESM4.1&RUNTYPE=FullCarbon&RTDVERSION=67">EEF</a> | |
+| CanESM4.2 + CanAM4.2 | Test for frozen CanAM4.2 with PLA aerosol microphysics | <a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/GenericRTDTemplate67?RUNNAME=EDA&runname=eda&MODEL=CanESM4.2&RUNTYPE=FullCarbon&RTDVERSION=67">EDA</a> | <a href="%ATTACHURLPATH%/sss_diff_eda-obs.pdf">sss_diff_eda-obs</a>, <a href="%ATTACHURLPATH%/sst_diff_eda-obs.pdf">sst_diff_eda-obs</a>, <a href="%ATTACHURLPATH%/over_eda.pdf">over_eda </a>  |
+| CanESM2 + CanAM4.1 | Test for frozen CanAM4.1 | <a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/GenericRTDTemplate606162?RUNNAME=IOP&runname=iop&MODEL=CanESM2&RUNTYPE=FullCarbon&RTDVERSION=64">IOP</a> | |
+| CanESM2 + CanAM4.1 | IOP, retuning of energy budgets (increased ice fall velocity)</br>and improvements to moon layer (extension of O3 profile) | <a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/GenericRTDTemplate606162?RUNNAME=IOR&runname=ior&MODEL=&RUNTYPE=FullCarbon&RTDVERSION=64">IOR</a> | |
+| CanESM2 + CanAM4.1 | IOP, no moon layer</br>and improved energy conservation at land surface | CTA <a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/GenericRTDTemplate606162?RUNNAME=CTA&runname=cta&MODEL=CanESM2&RUNTYPE=FullCarbon&RTDVERSION=64">old</a> <a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/GenericRTDTemplate65?RUNNAME=CTA&runname=cta&MODEL=CanESM4.1&RUNTYPE=FullCarbon&RTDVERSION=65">new</a> | |
+| CanESM2 | | <a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/Green58RTD?RUNNAME=IGA&runname=iga">IGA</a> | |
+
+-- Main.KnutVonSalzen - 2013-12-18
+
+%META:FILEATTACHMENT{name="sss_diff_eda-obs.pdf" attachment="sss_diff_eda-obs.pdf" attr="" comment="Salinity difference EDA-OBS" date="1387404137" path="sss_diff_eda-obs.pdf" size="227873" stream="sss_diff_eda-obs.pdf" tmpFilename="/tmp/OEw0R22WQk" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="sss_diff_cux-obs.pdf" attachment="sss_diff_cux-obs.pdf" attr="" comment="Salinity difference CUX-OBS" date="1387404157" path="sss_diff_cux-obs.pdf" size="233257" stream="sss_diff_cux-obs.pdf" tmpFilename="/tmp/n0vyWySGni" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="sst_diff_eda-obs.pdf" attachment="sst_diff_eda-obs.pdf" attr="" comment="SST difference EDA - OBS" date="1387404176" path="sst_diff_eda-obs.pdf" size="220582" stream="sst_diff_eda-obs.pdf" tmpFilename="/tmp/Z91BUCnFug" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="sst_diff_cux-obs.pdf" attachment="sst_diff_cux-obs.pdf" attr="" comment="SST difference CUX - OBS" date="1387404197" path="sst_diff_cux-obs.pdf" size="225310" stream="sst_diff_cux-obs.pdf" tmpFilename="/tmp/se6j4V7B9X" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="over_eda.pdf" attachment="over_eda.pdf" attr="" comment="North Atlantic overturning stream function for EDA" date="1387404245" path="over_eda.pdf" size="35197" stream="over_eda.pdf" tmpFilename="/tmp/XizLEYUIfg" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="over_cux.pdf" attachment="over_cux.pdf" attr="" comment="North Atlantic overturning stream function for CUX" date="1387404260" path="over_cux.pdf" size="38010" stream="over_cux.pdf" tmpFilename="/tmp/gfPDXoWvWh" user="KnutVonSalzen" version="1"}%

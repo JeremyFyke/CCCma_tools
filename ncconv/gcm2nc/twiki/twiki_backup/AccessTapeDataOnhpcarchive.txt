@@ -1,0 +1,114 @@
+%META:TOPICINFO{author="ClintSeinen" date="1516824568" format="1.1" version="1.3"}%
+---+ Accessing data that has been stored on tape
+
+It is now possible to archive data to tape using [[http://hpc-archive.science.gc.ca/][hpcarchive]], and if desired, the maestro suite is capable of doing this automatically as ocean only runs progress. To list/retrieve this data, a convenient wrapper called ==hpcwrap== has been created.This page provides some basic usage examples of how to use it, but users can also access a 'help' message through the =hpcarch -h= command, while on the sci-network. 
+
+*Notes:* 
+   * as a minimum the wrapper expects =(-r | -l) RUNID= as arguments.
+   * this wrapper is that it supports =*= wildcard matching for RUNID, for instance the command =hpcwrap -l pah-*= would look for files associated with all runids matching =pah-*=.
+   * accessing the records on tape takes time, so the output/results from these commands are not instant.
+   * to retrieve data, the wrapper submits batch jobs to do so.
+   * when retrieving data, the wrapper defaults to placing it in the user's $RUNPATH, which depends on which machine =hpcwrap= is called from (it will use the same hall as where it is called; if called from the landing pad, it defaults to using hall1).
+   * this wrapper assumes that the data has been archived with the same archive structure done by the maestro-suite. If someone has archived data manually with [[http://hpc-archive.science.gc.ca/][hpcarchive]] using a different structure, than this wrapper will not find the data.
+   * as its *default* behaviour, this wrapper will only list/retrieve the most up-to-date files on tape. What this means is that if a file has been archived more than once in separate archives, only the most recently archived version will be listed/retrieved. To override this behaviour, the =-astrc= flag can be added to the command. See the notes below on retrieving data for how this affects the retrieved data structure.
+   
+---++++ Listing data
+
+*All data*
+
+To list data give the =-l= flag. As an example, to list *all* the archived data for runid =csdev4=, the command is as follows:
+
+=hpcwrap -l csdev=
+
+which produces the following output:
+
+<verbatim>
+Checking tape (hpcarchive) for files associated with runids matching: csdev4
+
+Files for runid: csdev4
+Archive Date            Filename
+2018-01-10 00:28:40     csdev4_00011231_restart.tar
+2018-01-10 00:28:40     csdev4_1m_00010101_00011231_ptrc_T.nc
+2018-01-10 00:28:40     csdev4_1m_00010101_00011231_icemod.nc
+2018-01-10 00:28:40     csdev4_1m_00010101_00011231_grid_V.nc
+2018-01-10 00:28:40     csdev4_1m_00010101_00011231_grid_U.nc
+2018-01-10 00:28:40     csdev4_1m_00010101_00011231_diad_T.nc
+2018-01-10 00:28:40     csdev4_1m_00010101_00011231_grid_T.nc
+2018-01-10 00:28:40     csdev4_1m_00010101_00011231_grid_W.nc
+2018-01-10 00:31:00     csdev4_1m_00020101_00021231_diad_T.nc
+2018-01-10 00:31:00     csdev4_1m_00020101_00021231_grid_T.nc
+2018-01-10 00:31:00     csdev4_1m_00020101_00021231_grid_U.nc
+2018-01-10 00:31:00     csdev4_1m_00020101_00021231_grid_W.nc
+2018-01-10 00:31:00     csdev4_1m_00020101_00021231_ptrc_T.nc
+2018-01-10 00:31:00     csdev4_00021231_restart.tar
+2018-01-10 00:31:00     csdev4_1m_00020101_00021231_grid_V.nc
+2018-01-10 00:31:00     csdev4_1m_00020101_00021231_icemod.nc
+
+ If you wish to retrieve these files please redo your command with '-r' instead of '-l'
+</verbatim>
+
+If you wish to limit the output to only be the final list of files (suppressing the archive times), add the =-s= flag, i.e.
+
+=hpcwrap -ls csdev4=
+
+which produces
+
+<verbatim>
+csdev4_00011231_restart.tar
+csdev4_1m_00010101_00011231_ptrc_T.nc
+csdev4_1m_00010101_00011231_icemod.nc
+csdev4_1m_00010101_00011231_grid_V.nc
+csdev4_1m_00010101_00011231_grid_U.nc
+csdev4_1m_00010101_00011231_diad_T.nc
+csdev4_1m_00010101_00011231_grid_T.nc
+csdev4_1m_00010101_00011231_grid_W.nc
+csdev4_1m_00020101_00021231_diad_T.nc
+csdev4_1m_00020101_00021231_grid_T.nc
+csdev4_1m_00020101_00021231_grid_U.nc
+csdev4_1m_00020101_00021231_grid_W.nc
+csdev4_1m_00020101_00021231_ptrc_T.nc
+csdev4_00021231_restart.tar
+csdev4_1m_00020101_00021231_grid_V.nc
+csdev4_1m_00020101_00021231_icemod.nc
+</verbatim>
+
+*Limit query to specific filetypes*
+
+The wrapper has the ability to limit its queries to specific filetypes by adding the =-ft= flag. Say we wish to limit the queries above to just the grid_T and restart files, then the suitable command is:
+
+=hpcwrap -l csdev4 -ft grid_T,restart=
+
+*Note:* the filetype specifications are *case-insensitive*
+
+*Limit query to specific simulation years*
+
+Additionally, this wrapper can also limit the queries to specific simulation years by adding the =-d= flag; as an example, to limit the query to simulation years 5-10 the user should add =-d 5,10= to any call. 
+
+---++++ Retrieving Data
+
+By default, when retrieving data, =hpcwrap= creates and place the data in a directory titled =tp_RUNID_STARTYEAR_ENDYEAR= in the user's =$RUNPATH= directory (this depends on what hall the command was launched from, and if launched from the landing pad, hall1 is chosen). Note that if no simulation times were given, =STARTYEAR= and =ENDYEAR= are set to the min/max record years, respectively. To place the files in another location the =-t= flag can be given, i.e. to place them in =/my/target/dir=, the user should add =-t /my/target/dir= to the call. 
+
+The retrieval queries remain much the same as those shown for listing data above, the only difference being that the =-r= flag must be given instead of =-l=. For instance, to retrieve all the data associated with runid =csdev= for years 5-6, placing it in =$RUNPATH/csdev_0005_0006=, the command is
+
+=hpcwrap -r csdev -d 5,6=
+
+which gives
+
+<verbatim>
+Checking tape (hpcarchive) for files associated with runids matching: csdev
+Files available, creating batch jobs to pull them off tape
+retrieval job for runid csdev submitted. Data will be placed in $RUNPATH
+job id: 6175898.cs1fe01
+</verbatim>
+
+Note if the =-s= flag is given, all the output will be suppressed.
+
+*Using the -astrc flag*
+
+By default, when retrieving data, =hpcwrap= will place all the data inside the =RUNID_STARTYEAR_ENDYEAR= folder using a flat directory structure, meaning that all the data will be found directly inside =RUNID_STARTYEAR_ENDYEAR/=. If the user adds the =-astrc= flag to the query (ex: =hpcwrap -r csdev -d 5,6 -astrc=) then instead subdirectories for each archive that was accessed is created beneath =RUNID_STARTYEAR_ENDYEAR/= and the corresponding data is placed there. This functionality allows users to retrieve all files matching their query, even if there are duplicate filenames across archives.
+
+-- %USERSIG{ClintSeinen - 2018-01-17}%
+
+---++ Comments
+
+%COMMENT%

@@ -1,0 +1,55 @@
+%META:TOPICINFO{author="VivekArora" date="1325288323" format="1.1" reprev="1.7" version="1.7"}%
+%STARTSECTION{"floating-menu"}%
+<style>
+div.floating-menu {position:fixed;background:#EEE9E5; opacity:0; border: 1px solid #333333;border-style:outset;width:180px;bottom:15px; left:15px;font:bold;opacity:1.0;}
+div.floating-menu a, div.floating-menu h3 {display:block;margin:0 0.5em;text-shadow: 1px 1px 1px #555;}
+#nav{
+  list-style-type: none;
+  padding:0;
+  margin:0;
+}
+#nav li{
+  padding:0;
+  margin:0;
+}
+#nav a:link,
+#nav a:visited{
+  color:#630000;
+  text-decoration:none;
+  font:bold;
+}
+#nav a:hover{
+  color:#FFF;
+  background:#FACC84;
+}
+</style>
+
+<div class="floating-menu">
+<table border=0 cellpadding=2 cellspacing=1 width=100%>
+
+<tr>
+    <td bgcolor='#FFCC66'><b>Core simulations</b></td>
+</tr>
+<tr>
+    <td bgcolor='#FFFF66'><b>Tier 1 simulations</b></td>
+</tr>
+<tr>
+    <td bgcolor='#99FF66'><b>Tier 2 simulations</b></td>
+</tr>
+<tr>
+    <td bgcolor='#ffcbad'><b>GeoMIP simulations</b></td>
+</tr>
+<tr>
+    <td bgcolor='#c9c9fa'><b>LUC CMIP5 simulations</b></td>
+</tr>
+<tr>
+    <td bgcolor='#FF99FF'><b>CCCma choice simulations</b></td>
+</tr>
+
+<tr>
+    <td bgcolor='#DFDFDF'>%PURPLE%<font size="-1">Diagnostic status last updated on <b>%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrncbn/diagnostics_status_on_CFS/date_output.txt"}%</b>. Go to Twiki pages of individual runs, and click on CFS/local files tab for more details</font>.%ENDCOLOR%</td>
+</tr>
+
+</table>
+</div>
+%ENDSECTION{"floating-menu"}%

@@ -1,0 +1,1716 @@
+%META:TOPICINFO{author="VivekArora" date="1294361350" format="1.1" version="1.12"}%
+<!--
+   * Set RUNNAME=IDA
+   * Set runname =ida
+
+   * Set MODEL=CanESM2
+   * Set RUNTYPE=FullCarbon
+   * Set RTDVERSION=61
+-->
+<!--
+
+ /* use CanESM1, CanESM1.5 or CanESM2  for MODEL*/
+ /* use FullCarbon or PhysOnly for RUNTYPE */   
+ /* use 60, 61 or 62 for RTDVERSION */   
+
+-->
+
+
+%STARTSECTION{"rtd_template_base"}%
+
+%STARTSECTION{"primary_code"}%
+
+<script type="text/javascript" src="http://wiki.cccma.ec.gc.ca/~acrncbn/tabs_for_twiki/tabber.js"></script>
+<link rel="stylesheet" href="http://wiki.cccma.ec.gc.ca/~acrncbn/tabs_for_twiki/example5.css" TYPE="text/css" MEDIA="screen">
+<link rel="stylesheet" href="http://wiki.cccma.ec.gc.ca/~acrncbn/tabs_for_twiki/example-print.css" TYPE="text/css" MEDIA="print">
+
+<script type="text/javascript">
+
+/* Optional: Temporarily hide the "tabber" class so it does not "flash"
+   on the page as plain HTML. After tabber runs, the class is changed
+   to "tabberlive" and it will appear.
+*/
+document.write('<style type="text/css">.tabber{display:none;}<\/style>');
+
+var tabberOptions = {
+
+  /* Optional: instead of letting tabber run during the onload event,
+     we'll start it up manually. This can be useful because the onload
+     even runs after all the images have finished loading, and we can
+     run tabber at the bottom of our page to start it up faster. See the
+     bottom of this page for more info. Note: this variable must be set
+     BEFORE you include tabber.js.
+  */
+  'manualStartup':true,
+
+  /* Optional: code to run after each tabber object has initialized */
+
+  'onLoad': function(argsObj) {
+    /* Display an alert only after tab2 */
+    if (argsObj.tabber.id == 'tab2') {
+      alert('Finished loading tab2!');
+    }
+  },
+
+  /* Optional: code to run when the user clicks a tab. If this
+     function returns boolean false then the tab will not be changed
+     (the click is canceled). If you do not return a value or return
+     something that is not boolean false, */
+
+  'onClick': function(argsObj) {
+
+    var t = argsObj.tabber; /* Tabber object */
+    var id = t.id; /* ID of the main tabber DIV */
+    var i = argsObj.index; /* Which tab was clicked (0 is the first tab) */
+    var e = argsObj.event; /* Event object */
+
+    if (id == 'tab2') {
+      return confirm('Swtich to '+t.tabs[i].headingText+'?\nEvent type: '+e.type);
+    }
+  },
+
+  /* Optional: set an ID for each tab navigation link */
+  'addLinkId': true
+
+};
+
+function toggleDiv(id,flagit) {
+  if (flagit=="1"){
+   if (document.layers) document.layers[''+id+''].visibility = "show"
+   else if (document.all) document.all[''+id+''].style.visibility = "visible"
+   else if (document.getElementById) document.getElementById(''+id+'').style.visibility = "visible"
+}
+else
+  if (flagit=="0"){
+   if (document.layers) document.layers[''+id+''].visibility = "hide"
+   else if (document.all) document.all[''+id+''].style.visibility = "hidden"
+   else if (document.getElementById) document.getElementById(''+id+'').style.visibility = "hidden"
+  }
+}
+
+</script>
+
+<style type="text/css">
+
+a.tooltip2 {color:#c00;}
+a.tooltip2 b {display:none;}
+a.tooltip2:hover {border:0; position:relative; z-index:500; text-decoration:none;}
+a.tooltip2:hover b {display:block; position:absolute; top:20px; left:-150px; padding:5px; font-weight:normal; color:#fff; border:1px solid #000; background:#a00; width:300px;}
+a.tooltip2:hover b em.outer {position:absolute; left:20px; top:-8px; width:0; height:0; display:block; background:transparent; border-left:7px dashed transparent; border-right:7px dashed transparent; border-bottom:7px solid #ff0; overflow:hidden; z-index:100;}
+a.tooltip2:hover b em.inner {position:absolute; left:20px; top:-7px; width:0; height:0; display:block; background:transparent; border-left:7px dashed transparent; border-right:7px dashed transparent; border-bottom:7px solid #8cc; overflow:hidden;; z-index:100;}
+
+.clear {clear:both;}
+
+</style>
+
+%ENDSECTION{"primary_code"}%
+
+---++ !CanESM run time diagnostics (RTD) from the %RUNNAME% run
+
+*Go back to* *[[CarbonClimate][Coupled Carbon Climate Simulations]]*  or *[[CarbonRunNamesA][Runs]]*  *Page* 
+---
+%STARTSECTION{"include_runs"}%
+
+
+%INCLUDE{ "CarbonRunRTDPlotsCA" section="runs_menu" }%
+
+---
+%ENDSECTION{"include_runs"}%
+
+<div class="tabber" id="tab1">
+
+  <div class="tabbertab">
+    <h2>Header</h2>
+
+ 
+ <center>
+<table border=0 cellpadding=5 cellspacing=1 width=75%>
+<tr>
+
+   <td width=38% valign=top>
+    <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_HEADER.gif"><br>
+   </td>
+
+  <td valign=top align=left>
+  <font color='blue'>
+  %INCLUDE{"CarbonRunNamesAllRuns" pattern="^.*<!--START_%RUNNAME%_DESP-->(.*?)<!--STOP_%RUNNAME%_DESP-->.*"}%
+  </font>
+    <p>
+   <font size="-2">
+   [[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/CarbonRunNamesAllRuns][Edit this text by editing the page with all runs' descriptions]]<br>
+   </font>
+   </td>
+
+</tr>
+</table>
+
+    Look for %RUNNAME% in the figures below for the big picture. The long graphic we had is now broken into parts. <br>
+Or go to the [[CanESMRunsGraphic][page showing all the parts]].<br>
+
+%INCLUDE{"RunFigureTemplate"}%
+
+</center>
+        
+     </p>
+  </div>
+
+<!--   ------------  -->
+
+<!-- make a note of where the following if statement ends -->
+
+%IF{"$'RUNTYPE'='FullCarbon'"  then="
+
+  <div class=\"tabbertab\">
+    <h2>Atmos. Carbon</h2>
+    <div class=\"tabber\" id=\"tab1-1\">
+
+     <div class=\"tabbertab\">
+      <h2>CO2</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CO2.gif\">
+
+      </center>
+     </p>
+     </div>
+
+<!-- +++++++++++++++++++++++++++ -->
+
+     <div class=\"tabbertab\">
+     <h2>Atmos C Burden</h2>
+
+     <div class=\"tabber\" id=\"tab3-1\">
+
+     <div class=\"tabbertab\">
+      <h2>Atmos C Burden</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_ATMOS_C_BURDEN.gif\">
+      </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+      <h2>Cum. Atmos C Burden Change</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CUM_ATMOS_C_BURDEN_CHANGE.gif\">
+      </center>
+     </p>
+     </div>
+
+      </div>
+     </div>
+
+<!-- +++++++++++++++++++++++++++ -->
+
+
+     <div class=\"tabbertab\">
+     <h2>Emissions</h2>
+
+     <div class=\"tabber\" id=\"tab3-1\">
+
+
+  <!-- +++++++++++++++++++++++++++++++ -->
+
+     <div class=\"tabbertab\">
+     <h2>ECO2</h2>
+     <p>
+      <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_ECO2.gif\">
+     </center>
+     </p>
+     </div>
+
+    <div class=\"tabbertab\">
+     <h2>Cum. ECO2</h2>
+     <p>
+      <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CUM_ECO2.gif\">
+     </center>
+     </p>
+     </div>
+
+
+   <div class=\"tabbertab\">
+     <h2>Diagnosed ECO2</h2>
+      <center>
+      Diagnosed emissions only make sense for a run with specified CO2 concentrations. For a run with specified emissions<br>
+     diagnosed emissions will be same as the emissions put into the atmosphere.
+      <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_DIAG_ECO2.gif\">
+     </center>
+     </p>
+     </div>
+
+    <div class=\"tabbertab\">
+     <h2>Cum. Diagnosed ECO2</h2>
+      <center>
+      Cumulative diagnosed emissions only make sense for a run with specified CO2 concentrations. For a run with specified emissions<br>
+      cumulative diagnosed emissions will be same as the cumulative emissions put into the atmosphere.
+      <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CUM_DIAG_ECO2.gif\">
+     </center>
+     </p>
+     </div>
+
+  <!-- +++++++++++++++++++++++++++++++ -->
+
+   </div>
+   </div>
+
+
+
+     <div class=\"tabbertab\">
+      <h2>CO2 flux entering atmos</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CO2_FLUX_INTO_ATMOS.gif\">
+      </center>
+     </p>
+     </div>
+
+      <div class=\"tabbertab\">
+      <h2>Cum. !IntoAtmos</h2>
+     <p>
+     <center>
+      <b>Cumulative flux entering atmosphere (Pg C)</b>, +ve values means atmosphere gains C, -ve means atmosphere looses C<p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CUM_XF01.gif\">
+      </center>
+     </p>
+     </div>
+
+
+<!-- +++++++++++++++++++++++++++ -->
+
+     <div class=\"tabbertab\">
+     <h2>Budget Checks</h2>
+
+     <div class=\"tabber\" id=\"tab3-1\">
+
+     <div class=\"tabbertab\">
+      <h2>Check 1</h2>
+    <center>
+     Check 1 tests that CO2 which enters the atmosphere is indeed the sum of emissions, atmosphere-land CO2 flux <br>
+    and atmosphere-ocean CO2 flux based on quantities reported in the run time diagnostics.<br>
+    *This quantity must be zero*.
+    <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CO2_CHECK1.gif\">
+      </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+      <h2>Check 2</h2>
+     <center>
+    Check 2 tests whether CO2 budget is conserved in the atmosphere in a run with prognostic CO2. It checks <br>
+     if change in burden minus what enters the atmosphere is zero. <b>This quantity should be zero in a run with<br>
+       prognostic CO2 (i.e. specified emissions run) but not in a run with specified CO2</b> .
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CO2_CHECK2.gif\">
+      </center>
+     </p>
+     </div>
+
+      </div>
+     </div>
+
+<!-- +++++++++++++++++++++++++++ -->
+
+
+
+      </div>
+     </div>
+
+<!--   ------------  -->
+
+  <div class=\"tabbertab\">
+    <h2>Ocean Carbon</h2>
+    <div class=\"tabber\" id=\"tab1-1\">
+
+
+
+     <div class=\"tabbertab\">
+      <h2>AO CO2 flux</h2>
+     <p>
+     <center>
+
+      <b>Atmosphere-ocean CO2 flux x (-1)</b>, +ve downward<p>
+      FCOO (+ve upward) x (-1) = FCOO plotted here (+ve downward)<p>
+
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_FCOO.gif\">
+      </center>
+     </p>
+     </div>
+
+
+     <div class=\"tabbertab\">  <!--- Other ocean C and N fluxes -->
+      <h2>Other Ocean C and N fluxes</h2>
+     <div class=\"tabber\" id=\"tab6-1\">
+
+
+      <div class=\"tabbertab\">
+      <h2>PP</h2>
+     <p>
+     <center>
+     <b>Ocean NPP</b><p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OFNP.gif\">
+      </center>
+     </p>
+     </div>
+
+
+      <div class=\"tabbertab\">
+      <h2>ExpOrg</h2>
+     <p>
+     <center>
+      <b>Export production, organic carbon</b><p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OFXO.gif\">
+      </center>
+     </p>
+     </div>
+
+
+      <div class=\"tabbertab\">
+      <h2>ExpInorg</h2>
+     <p>
+     <center>
+      <b>Export production, inorganic carbon</b><p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OFXI.gif\">
+      </center>
+     </p>
+     </div>
+
+      <div class=\"tabbertab\">
+      <h2>DNF</h2>
+     <p>
+     <center>
+      <b>Ocean Dinitrogen Fixation</b><p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OFNF.gif\">
+      </center>
+     </p>
+     </div>
+
+      <div class=\"tabbertab\">
+      <h2>SediOrg</h2>
+     <p>
+     <center>
+      <b>Flux to sediments, organic carbon</b><p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OFSO.gif\">
+      </center>
+     </p>
+     </div>
+
+      <div class=\"tabbertab\">
+      <h2>SediInorg</h2>
+     <p>
+     <center>
+      <b>Flux to sediments, inorganic carbon</b><p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OFSI.gif\">
+      </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+      <h2>Virtual C flux</h2>
+     <p>
+     <center>
+      <b>Ocean surface virtual C flux</b>, global total<p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OVIC.gif\">
+      </center>
+     </p>
+     </div>
+
+
+    </div>
+    </div> <!--- Other ocean C and N fluxes -->
+
+
+     <div class=\"tabbertab\">  <!--- DIC, NO3 and ALK -->
+      <h2>DIC, NO3 and ALK</h2>
+     <div class=\"tabber\" id=\"tab7-1\">
+
+      <div class=\"tabbertab\">
+      <h2>DIC at Selected Depths</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     %IF{"$'MODEL'='CanESM1' " then="
+     <img src='http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ocean_depths_color_lines_CanESM1.jpg'>"
+      else="<img src='http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ocean_depths_color_lines.jpg'>
+      "}%
+     <p>
+     <table border=0 cellpadding=3 cellspacing=1><tr>
+    <td>    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCEAN_DIC_AT_DEPTHS.gif\" width=400>  </td>
+    <td></td>
+    <td>    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCEAN_DIC_ANOMALIES_AT_DEPTHS.gif\" width=400>  </td>
+     </tr></table>
+      </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+      <h2>NO3 at Selected Depths</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     %IF{"$'MODEL'='CanESM1' " then="
+     <img src='http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ocean_depths_color_lines_CanESM1.jpg'>"
+      else="<img src='http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ocean_depths_color_lines.jpg'>
+      "}%
+     <p>
+     <table border=0 cellpadding=3 cellspacing=1><tr>
+    <td>    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCEAN_NITRATE_AT_DEPTHS.gif\" width=400>  </td>
+    <td></td>
+    <td>    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCEAN_NITRATE_ANOMALIES_AT_DEPTHS.gif\" width=400>  </td>
+     </tr></table>
+      </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+      <h2>Alkalinity at Selected Depths</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     %IF{"$'MODEL'='CanESM1' " then="
+     <img src='http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ocean_depths_color_lines_CanESM1.jpg'>"
+      else="<img src='http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ocean_depths_color_lines.jpg'>
+      "}%
+     <p>
+     <table border=0 cellpadding=3 cellspacing=1><tr>
+    <td>    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCEAN_ALK_AT_DEPTHS.gif\" width=400>  </td>
+    <td></td>
+    <td>    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCEAN_ALK_ANOMALIES_AT_DEPTHS.gif\" width=400>  </td>
+     </tr></table>
+      </center>
+     </p>
+     </div>
+
+    </div>
+    </div> <!--- DIC, NO3 and ALK -->
+
+
+     <div class=\"tabbertab\">
+      <h2>pCO2</h2>
+     <p>
+     <center>
+      <b>Ocean Surface pCO2</b>, global mean<p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OPCO.gif\">
+      </center>
+     </p>
+     </div>
+
+
+     <div class=\"tabbertab\">
+      <h2>&Delta;pCO2</h2>
+     <p>
+     <center>
+      <b>Ocean-Atmosphere &Delta;pCO2</b>, global mean<p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_ODPC.gif\">
+      </center>
+     </p>
+     </div>
+
+      <div class=\"tabbertab\">
+      <h2>pH</h2>
+     <p>
+     <center>
+      <b>Surface pH value</b><p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OPH.gif\">
+      </center>
+     </p>
+     </div>
+
+      <div class=\"tabbertab\">
+      <h2>Cum. AO CO2 flux</h2>
+     <p>
+     <center>
+      <b>Cumulative atmosphere-ocean CO2 flux (Pg C)</b>, +ve values means ocean gains C, -ve means ocean looses C<p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CUM_FCOO.gif\">
+      </center>
+     </p>
+     </div>
+      </div>
+     </div>
+
+<!--   ------------  -->
+
+  <div class=\"tabbertab\">
+    <h2>Land Carbon</h2>
+
+   <div class=\"tabber\" id=\"tab1-1\">
+     <div class=\"tabbertab\">
+
+  <!-- +++++++++++++++++++++++++++++++ -->
+
+     <h2>CTEM Pools and fluxes</h2>
+
+     <div class=\"tabber\" id=\"tab5-1\">
+
+     <div class=\"tabbertab\">
+          <h2>Vege.</h2>
+	  <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_VEGE.gif\">
+      </center>
+     </p>
+     </div>
+
+
+     <div class=\"tabbertab\">
+	  <h2>SoilC</h2>
+	  <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SOILC.gif\">
+     </center>
+     </p>
+     </div>
+
+    <div class=\"tabbertab\">
+	  <h2>Litter</h2>
+	  <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_LITTER.gif\">
+     </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+	  <h2>NBP</h2>
+	  <p>
+     <center>
+    <b> Atmosphere-land CO2 flux / Net Biome Productivity (NBP),</b> +ve downward<br>
+    NBP (+ve downward) x (-1) = FCOL (+ve upward)<p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_NBP.gif\">
+     </center>
+     </p>
+     </div>
+
+
+    <div class=\"tabbertab\">
+	  <h2>NPP</h2>
+	  <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_NPP.gif\">
+     </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+	  <h2>GPP</h2>
+	  <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_GPP.gif\">
+     </center>
+     </p>
+     </div>
+
+
+     <div class=\"tabbertab\">
+	  <h2>AutoRes</h2>
+	  <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_AUTORES.gif\">
+     </center>
+     </p>
+     </div>
+
+
+     <div class=\"tabbertab\">
+	  <h2>SoilCResp</h2>
+	  <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SOILC_RESP.gif\">
+     </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+	  <h2>LitterResp</h2>
+	  <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_LITTER_RESP.gif\">
+     </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+	  <h2>Humification</h2>
+	  <p>
+     <center>
+     <b>Humification Transfer</b><br>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_HUMIFI.gif\">
+     </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+	  <h2>LitterFall</h2>
+	  <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_LITTER_FALL.gif\">
+     </center>
+     </p>
+     </div>
+
+    <div class=\"tabbertab\">
+     <h2>CUM. AL</h2>
+     <p>
+      <center>
+     <b>Cumulative atmosphere-land CO2 flux (Pg C)</b>, +ve values means land gains C, -ve means land looses C<p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CUM_CFNB.gif\">
+     </center>
+     </p>
+     </div>
+
+
+    </div>
+    </div>
+
+  <!-- +++++++++++++++++++++++++++++++ -->
+
+     <div class=\"tabbertab\">
+     <h2>LUC</h2>
+
+     While a part of deforested biomass is burned, the remaining is put into CTEM's litter and soil C pools. The *LUC Total* tab shows the 
+     sum of all these three and the *Cumulative LUC Total*, of course, shows the total biomass deforested up to 
+    any given time.
+     <div class=\"tabber\" id=\"tab5-1\">
+
+     <div class=\"tabbertab\">
+	  <h2>Cum. LUC Total</h2>
+	  <p>
+     <center>
+    <b>Cumulative total biomass deforested/chopped</b><br>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CUM_LUC_TOTAL.gif\">
+     </center>
+     </p>
+     </div>
+
+
+     <div class=\"tabbertab\">
+	  <h2>LUC Total</h2>
+	  <p>
+     <center>
+    <b>Sum of all land use change treatments (basically the total biomass chopped)</b><br>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_LUC_TOTAL.gif\">
+     </center>
+     </p>
+     </div>
+
+     </div>
+     </div>
+
+  <!-- +++++++++++++++++++++++++++++++ -->
+
+     <div class=\"tabbertab\">
+     <h2>Fire</h2>
+     So far fire is switched ON only in selected runs.
+     <div class=\"tabber\" id=\"tab5-2\">
+
+     <div class=\"tabbertab\">
+	  <h2>Area Burned</h2>
+	  <p>
+     <center>
+    <b>Global area burned</b><br>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_AREA_BURNED.gif\">
+     </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+	  <h2>Total Fire Emissions</h2>
+	  <p>
+     <center>
+    <b>Fire emissions from burning litter and vegetation</b><br>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_TOTAL_FIRE_EMIS.gif\">
+     </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+	  <h2>Litter Fire Emissions</h2>
+	  <p>
+     <center>
+    <b>Fire emissions from burning litter</b><br>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_LITTER_FIRE_EMIS.gif\">
+     </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+	  <h2>Veg. Fire Emissions</h2>
+	  <p>
+     <center>
+    <b>Fire emissions from burning vegetation</b><br>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_VEGE_FIRE_EMIS.gif\">
+     </center>
+     </p>
+     </div>
+     </div>
+     </div>
+    </div>
+  </div>
+
+<!-- If RUNTYPE=FullCarbon loop closes here -->
+" }%
+
+  <!-- +++++++++++++++++++++++++++++++ -->
+ 
+
+
+
+<!--   ------------  -->
+
+  <div class="tabbertab">
+    <h2>Phys Atmos</h2>
+    <div class="tabber" id="tab1-1">
+
+     <div class="tabbertab"> <!-- energy balance -->
+      <h2>Energy Related Quantities</h2>
+ 
+   <div class="tabber" id="tab5-1">
+
+     <div class="tabbertab">
+	  <h2>ST</h2>
+	  <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+    <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_ST_ALL.gif" width=700>
+     </center>
+     </p>
+     </div>
+
+
+     <div class="tabbertab">
+	  <h2>BALT</h2>
+	  <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+    <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_BALT.gif">
+     </center>
+     </p>
+     </div>
+
+
+     <div class="tabbertab">
+	  <h2>BEG</h2>
+	  <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+      <p>
+      <img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/beg_obeg_color_lines.jpg" alt="BEG solid line, OBEG dashed line">
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_GLOBAL_O_BEG.gif">
+      </center>
+       </p>
+     </div>
+
+     <div class="tabbertab">
+	  <h2>(BALT-BEG)</h2>
+	  <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+     <b>Positive values of (BALT-BEG) imply heating of the atmosphere and vice versa.</b>
+     <p>
+    <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_BALT_MINUS_BEG.gif">
+     </center>
+     </p>
+     </div>
+
+     <div class="tabbertab">
+	  <h2>FSO</h2>
+	  <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+    <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_FSO.gif">
+     </center>
+     </p>
+     </div>
+
+     <div class="tabbertab">
+	  <h2>FSS</h2>
+	  <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+    <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_FSS.gif">
+     </center>
+     </p>
+     </div>
+
+%IF{"$'MODEL'='CanESM2'"  then="
+     <div class=\"tabbertab\">
+	  <h2>FSSC</h2>
+	  <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_FSSC.gif\">
+     </center>
+     </p>
+     </div>
+" }%
+
+     </div>
+
+    </div> <!-- energy balance -->
+
+
+     <div class="tabbertab">   <!-- Water balance -->
+      <h2>Water Related Quantities</h2>
+ 
+
+   <div class="tabber" id="tab5-1">
+
+     <div class="tabbertab">
+      <h2>Precipitation</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif"><br>
+      <b>EXCL G&A</b> means excluding Greenland and Antarctic.
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_PCP.gif" width=700>
+      </center>
+     </p>
+     </div>
+
+     <div class="tabbertab">
+      <h2>Evaporation</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif"><br>
+      <b>EXCL G&A</b> means excluding Greenland and Antarctic.
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_EVAP.gif" width=700>
+      </center>
+     </p>
+     </div>
+
+     <div class="tabbertab">
+      <h2>(P-E)</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif"><br>
+      <b>EXCL G&A</b> means excluding Greenland and Antarctic.
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_P_minus_E.gif" width=700>
+      </center>
+     </p>
+     </div>
+
+
+     <div class="tabbertab">
+      <h2>Runoff</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif"><br>
+      <b>EXCL G&A</b> means excluding Greenland and Antarctic.
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_ROF.gif" width=700>
+      </center>
+     </p>
+     </div>
+
+
+     <div class="tabbertab">
+      <h2>Ocean P-E+R</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif"><br>
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCN_P_minus_E_plus_R.gif">
+      </center>
+     </p>
+     </div>
+
+     <div class="tabbertab">
+      <h2>Precip. Water</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif"><br>
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_PWAT.gif">
+      </center>
+     </p>
+     </div>
+
+%IF{"$'MODEL'='CanESM2'"  then="
+      <div class=\"tabbertab\">
+      <h2>Liquid and Ice Water Contents</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\"><br>
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_LWC_IWC.gif\" width=700>
+      </center>
+     </p>
+     </div>
+" }%
+
+     <div class="tabbertab">
+      <h2>Cloud Fraction</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif"><br>
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CLDT.gif">
+      </center>
+     </p>
+     </div>
+
+     </div>
+
+     </div>  <!-- Water balance -->
+
+
+     <div class="tabbertab">    <!-- ice and snow -->
+      <h2>Ice and Snow</h2>
+
+      <div class="tabber" id="tab5-1">
+
+      <div class="tabbertab">
+      <h2>Ice Volume</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_ICE_VOL.gif" width=700>
+      </center>
+     </p>
+     </div>     
+
+      <div class="tabbertab">
+      <h2>Ice Cover</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_ICE_CVR.gif" width=700>
+      </center>
+     </p>
+     </div>
+
+     <div class="tabbertab">
+      <h2>Snow Cover</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SNOW_CVR.gif" width=700>
+      </center>
+     </p>
+     </div>
+
+
+     </div>
+     </div>     <!-- ice and snow -->
+
+<!-- non-co2 tracers -->
+%IF{"$'MODEL'='CanESM2'"  then="
+     <div class=\"tabbertab\">  
+      <h2>non-CO2 tracers</h2>
+      <div class=\"tabber\" id=\"tab5-1\">
+
+     <div class=\"tabbertab\">
+      <h2>Liquid and Ice Water Contents</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\"><br>
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_LWC_IWC.gif\" width=700>
+      </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+      <h2>Black Carbon</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\"><br>
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_BCO_BCY.gif\" width=700>
+      </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+      <h2>Organic Carbon</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\"><br>
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCO_OCY.gif\" width=700>
+      </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+      <h2>Sea Salt</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\"><br>
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SSA_SSC.gif\" width=700>
+      </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+      <h2>Mineral Dust</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\"><br>
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_DUA_DUC.gif\" width=700>
+      </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+      <h2>DMS and SO<sub>2</sub></h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\"><br>
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_DMS_SO2.gif\" width=700>
+      </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+      <h2>SO<sub>4</sub></h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\"><br>
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO4.gif\">
+      </center>
+     </p>
+     </div>
+
+      </div>
+     </div> 
+" }% <!-- non-co2 tracers -->
+
+  </div>
+     </div>
+    
+
+<!--   ------------  -->
+
+  <div class="tabbertab">
+    <h2>Phys Ocean</h2>
+    <div class="tabber" id="tab1-1">
+
+     <div class="tabbertab">
+      <h2>BEG</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+      <p>
+      <img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/beg_obeg_color_lines.jpg" alt="BEG solid line, OBEG dashed line">
+      <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCEAN_O_BEG.gif">
+      </center>
+     </p>
+     </div>
+
+     <div class="tabbertab">  <!-- ocean temperatures -->
+      <h2>OCN Temperatures</h2>
+     <div class="tabber" id="tab5-1">
+
+     <div class="tabbertab">
+      <h2>SST</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCN_SST.gif">
+      </center>
+     </p>
+     </div>
+
+     <div class="tabbertab">
+      <h2>Global 3D Ocean Temperature</h2>
+     <p>
+     <center>
+     <b>Global ocean temperature</b>, surrogate for ocean heat content<p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCN_TEMP_3D.gif">
+      </center>
+     </p>
+     </div>
+
+     <div class="tabbertab">
+      <h2>Ocean Temperature at Selected Depths</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+     %IF{"$'MODEL'='CanESM1'" then="
+     <img src='http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ocean_depths_color_lines_CanESM1.jpg'>"
+      else="<img src='http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ocean_depths_color_lines.jpg'>
+      "}%
+     <p>
+     <table border=0 cellpadding=3 cellspacing=1><tr>
+    <td>    <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCEAN_TEMPS_AT_DEPTHS.gif" width=400>  </td>
+    <td></td>
+    <td>    <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCEAN_TEMPS_ANOMALIES_AT_DEPTHS.gif" width=400>  </td>
+     </tr></table>
+      </center>
+     </p>
+     </div>
+
+     <div class="tabbertab">
+      <h2>Ocean Temperature Integrated to Selected Depths</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+     %IF{"$'MODEL'='CanESM1' " then="
+     <img src='http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ocean_depths_intg_color_lines.jpg'>"
+      else="<img src='http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ocean_depths_intg_color_lines.jpg'>
+      "}%
+     <p>
+     <table border=0 cellpadding=3 cellspacing=1><tr>
+    <td>    <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCEAN_TEMP_INTG_TO_DEPTHS.gif" width=400>  </td>
+    <td></td>
+    <td>    <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCEAN_TEMP_INTG_TO_DEPTHS_ANOMALIES.gif	" width=400>  </td>
+     </tr></table>
+      </center>
+     </p>
+     </div>
+
+
+     </div>
+    </div>  <!-- ocean temperatures -->
+
+     <div class="tabbertab">  <!-- ocean salinities -->
+      <h2>OCN Salinities</h2>
+     <div class="tabber" id="tab5-1">
+
+     <div class="tabbertab">
+      <h2>SSS</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCN_SFC_SALT.gif">
+      </center>
+     </p>
+     </div>
+
+
+     <div class="tabbertab">
+      <h2>Global 3D Ocean Salinity</h2>
+     <p>
+     <center>
+    <b>Global ocean salinity</b><p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCN_SALT_3D.gif">
+      </center>
+     </p>
+     </div>
+
+     <div class="tabbertab">
+      <h2>Ocean Salinity at Selected Depths</h2>
+     <p>
+     <center>
+    <b>Global ocean salinity</b><p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+     %IF{"$'MODEL'='CanESM1' " then="
+     <img src='http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ocean_depths_color_lines_CanESM1.jpg'>"
+      else="<img src='http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ocean_depths_color_lines.jpg'>
+      "}%
+     <p>
+     <table border=0 cellpadding=3 cellspacing=1><tr>
+    <td>    <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCEAN_SALT_AT_DEPTHS.gif" width=400>  </td>
+    <td></td>
+    <td>    <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCEAN_SALT_ANOMALIES_AT_DEPTHS.gif" width=400>  </td>
+     </tr></table>
+     </center>
+     </p>
+     </div>
+
+
+     <div class="tabbertab">
+      <h2>Ocean Salinity Integrated to Selected Depths</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+     %IF{"$'MODEL'='CanESM1' " then="
+     <img src='http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ocean_depths_intg_color_lines.jpg'>"
+      else="<img src='http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ocean_depths_intg_color_lines.jpg'>
+      "}%
+     <p>
+     <table border=0 cellpadding=3 cellspacing=1><tr>
+    <td>    <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCEAN_SALT_INTG_TO_DEPTHS.gif" width=400>  </td>
+    <td></td>
+    <td>    <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCEAN_SALT_INTG_TO_DEPTHS_ANOMALIES.gif	" width=400>  </td>
+     </tr></table>
+      </center>
+     </p>
+     </div>
+
+
+     </div>
+     </div> <!-- ocean salinities -->
+
+     <div class="tabbertab">
+      <h2>Transports</h2>
+
+  <!-- +++++++++++++++++++++++++++++++ -->
+%IF{"$'RTDVERSION' ='60'or $'RTDVERSION' ='61' " then="
+      <div class=\"tabber\" id=\"tab5-1\">
+ 
+    <div class=\"tabbertab\">
+	  <h2>MOC</h2>
+	  <p>
+     <center>
+    <b>Meridional Overturning Circulation</b>, North Atlantic<br>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_MAXPSI.gif\">
+     </center>
+     </p>
+     </div>
+
+
+     <div class=\"tabbertab\">
+     <h2>Drake</h2>
+     <p>
+     <center>
+    <b>Drake Passage transport</b><br>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_DRAKE.gif\">
+     </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+     <h2>ITF</h2>
+     <p>
+     <center>
+    <b>Indonesian Throughflow transport</b><br>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_ITF.gif\">
+     </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+     <h2>Bering</h2>
+     <p>
+     <center>
+    <b>Transport through Bering Strait </b>(should normally be zero in !CanESM1)<br>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+    <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_BERINGSTRAIT.gif\">
+     </center>
+     </p>
+     </div>
+
+     </div>
+"}%
+
+%IF{"$'RTDVERSION' ='62'" then="
+
+     <div class=\"tabber\" id=\"tab5-1\">
+
+        <div class=\"tabbertab\">
+        <h2>MOC</h2>
+	  <p>
+         <center>
+         <b>Meridional Overturning Circulation</b>, North Atlantic<br>
+        <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+         <p>
+        <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_MAXPSI.gif\" width=700>
+         </center>
+         </p>
+        </div>
+
+      <div class=\"tabbertab\">
+      <h2>Other Transports</h2>
+	  <p>
+         <center>
+        <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+         <p>
+        <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OTHER_TRANSPORTS.gif\" width=700>
+         </center>
+         </p>
+     </div>
+
+     </div>
+"}%
+
+     </div>
+
+  <!-- +++++++++++++++++++++++++++++++ -->
+
+%IF{"$'RTDVERSION'='62'" then="
+    <div class=\"tabbertab\">
+    <h2>El Nino Indices</h2>
+     <div class=\"tabber\">
+
+      <center>
+    Sea surface temperature anomalies in tropical Pacific regions *Nino4 (150W-160E 5N-5S)*, *Nino3.4 (120W-170W 5N-5S)*, <br>
+    *Nino3 (90W-150W 5N-5S)*, and the *combined Nino1+Nino2 regions (80W-90W 5S-10S)+(80W-90W 0S-5S)*. Anomalies <br>
+    are calculated relative to monthly/annual climatology for the entire simulation.
+       </center>
+
+        <div class=\"tabbertab\">
+          <h2>Monthly</h2>
+	  <p>
+         <center>
+        <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+         <p>
+        <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_EL_NINO_MONTHLY.gif\" width=700>
+         </center>
+         </p>
+        </div>
+
+        <div class=\"tabbertab\">
+          <h2>Annual</h2>
+ 	  <p>
+         <center>
+        <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+         <p>
+        <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_EL_NINO_ANNUAL.gif\" width=700>
+         </center>
+         </p>
+       </div>
+
+      </div>
+     </div>
+
+"}%
+
+
+    <div class="tabbertab">
+    <h2>Fresh Water</h2>
+     <div class="tabber">
+     <div class="tabbertab">
+      <h2>OBWA</h2>
+     <p>
+     <center>
+     <b>Freshwater flux into the ocean</b> = PCP over ocean - EVAP over ocean + ROF from land spread over ocean<p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OBWA.gif">
+      </center>
+     </p>
+     </div>
+
+     <div class="tabbertab">
+      <h2>Ocean P-E+R</h2>
+     <p>
+     <center>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif"><br>
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCN_P_minus_E_plus_R.gif">
+      </center>
+     </p>
+     </div>
+    </div>
+  </div>
+%IF{"$'RUNTYPE'='FullCarbon'"  then="
+     <div class=\"tabbertab\">
+      <h2>OCN Surface Wind</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCN_WIND.gif\">
+      </center>
+     </p>
+     </div>     
+
+      <div class=\"tabbertab\">
+      <h2>OCN Insolation</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCN_INSOLATION.gif\">
+      </center>
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+      <h2>OCN MSLP</h2>
+     <p>
+     <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_OCN_MSLP.gif\">
+      </center>
+     </p>
+     </div>
+"}%
+
+      </div>
+     </div>
+
+
+<!--   ------------  -->
+%IF{"$'RUNTYPE'='FullCarbon'"  then="
+<div class=\"tabbertab\">
+    <h2>Primary CO2 Fluxes</h2>
+   <div class=\"tabber\" id=\"tab2-1\">
+
+ 
+     <div class=\"tabbertab\">
+     <h2>AL-flux</h2>
+     <p>
+    <center>
+
+%STARTSECTION{\"NBP_info\"}%
+      <b>Atmosphere-land CO2 flux / Net Biome Productivity (NBP)</b>, +ve downward<br>
+      NBP (+ve downward) x (-1) = FCOL (+ve upward)<p>
+%ENDSECTION{\"NBP_info\"}%
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_NBP.gif\">
+     </center>
+
+     </p>
+     </div>
+
+     <div class=\"tabbertab\">
+     <h2>AO-flux</h2>
+     <p>
+      <center>
+
+%STARTSECTION{\"FCOO_info\"}%
+      <b>Atmosphere-ocean CO2 flux x (-1)</b>, +ve downward<p>
+      FCOO (+ve upward) x (-1) = FCOO plotted here (+ve downward)<p>
+ %ENDSECTION{\"FCOO_info\"}%
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+      <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_FCOO.gif\">
+        </center>
+     </p>
+     </div>
+
+   <div class=\"tabbertab\">
+     <h2>IntoAtmos</h2>
+     <p>
+      <center>
+     <b>Sum of atmosphere-land flux, atmosphere-ocean flux and emissions</b>, +ve upward <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CO2_FLUX_INTO_ATMOS.gif\">
+     </center>
+     </p>
+     </div>
+
+
+     <div class=\"tabbertab\">
+     <h2>ECO2</h2>
+
+     <div class=\"tabber\" id=\"tab3-1\">
+
+
+  <!-- +++++++++++++++++++++++++++++++ -->
+
+     <div class=\"tabbertab\">
+     <h2>ECO2</h2>
+     <p>
+      <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_ECO2.gif\">
+     </center>
+     </p>
+     </div>
+
+  <div class=\"tabbertab\">
+     <h2>Diagnosed ECO2</h2>
+     <p>
+      <center>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_DIAG_ECO2.gif\">
+     </center>
+     </p>
+     </div>
+
+  <!-- +++++++++++++++++++++++++++++++ -->
+
+   </div>
+   </div>
+
+    <div class=\"tabbertab\">
+     <h2>CUM. AL</h2>
+     <p>
+      <center>
+     <b>Cumulative atmosphere-land CO2 flux (Pg C)</b>, +ve values means land gains C, -ve means land looses C<p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CUM_CFNB.gif\">
+     </center>
+     </p>
+     </div>
+
+    <div class=\"tabbertab\">
+     <h2>CUM. AO</h2>
+     <p>
+      <center>
+     <b>Cumulative atmosphere-ocean CO2 flux (Pg C)</b>, +ve values means ocean gains C, -ve means ocean looses C<p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CUM_FCOO.gif\">
+     </center>
+     </p>
+     </div>
+
+      <div class=\"tabbertab\">
+      <h2>Cum. !IntoAtmos</h2>
+     <p>
+     <center>
+      <b>Cumulative flux entering atmosphere (Pg C)</b>, +ve values means atmosphere gains C, -ve means atmosphere looses C<p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif\">
+     <p>
+     <img src=\"http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CUM_XF01.gif\">
+      </center>
+     </p>
+     </div>
+
+    </div>
+  </div>
+<!-- If RUNTYPE=FullCarbon loop closes here -->
+" }%
+<!--   ------------  -->
+
+    <div class="tabbertab">
+     <h2>CO2</h2>
+    <center>
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_CO2.gif">
+     </center>
+     </p>
+     </div>
+
+     <div class="tabbertab">
+     <h2>ST</h2>
+     <p>
+      <center>
+     <b>Screen (2m) temperature</b><p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_SO_FAR.gif">
+     <p>
+     <img src="http://wiki.cccma.ec.gc.ca/~acrncbn/run_status_figures_rtdiag54/%runname%_ST.gif">
+     </center>
+     </p>
+     </div>
+
+  <div class="tabbertab">
+
+     %INCLUDE{ "CarbonRunRTDBaseTemplate" section="CFS_local_files" }%
+ 
+  </div>
+
+
+
+</div>
+
+%ENDSECTION{"rtd_template_base"}%
+ 

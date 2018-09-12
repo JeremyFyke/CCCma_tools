@@ -1,0 +1,75 @@
+%META:TOPICINFO{author="DuoYang" date="1336160930" format="1.1" reprev="1.56" version="1.56"}%
+%META:TOPICPARENT{name="StartPage"}%
+---++ How to run the official diagnostic jobs
+
+*We have six "press a button" scripts to generate the official diagnostic job strings for !CanESM2 which are located in /users/tor/acrn/esm/PRODUCTION/CCCJOB_TEMPLATE/diag_template on alef. Click the respective script's names below for the usages. Note that you will be able to see the usages during the course of running the scripts.*
+
+   1 *[[generic][MAKE_DIAG_JOB_CanESM2_GEN]]: a generic template for generating the STANDARD job strings with same length of time series.*
+   1 *[[1850-2005][MAKE_DIAG_JOB_CanESM2_1850_2005_v2]]: a specific template for the historic runs during 1850_2005.*
+   1 *[[1850-2005-xtra][MAKE_DIAG_JOB_CanESM2_1850_2005_xtra]]: a specific template for xtrachem.dk and xtraconv.dk (xtra) only during 1850_2005, wich is a patch for MAKE_DIAG_JOB_CanESM2_1850_2005 which does not contains xtra.*
+   1 *[[1850-2005-nortrans][MAKE_DIAG_JOB_CanESM2_1850_2005_no_rtrans]]: a specific template for the historic runs during 1850_2005, same to MAKE_DIAG_JOB_CanESM2_1850_2005_v2 except the data not being transferred to rc40.*
+   1 *[[2006-2100][MAKE_DIAG_JOB_CanESM2_2006_2100_v2]]: a specific template for the scenario runs during 2006_2100.*
+   1 *[[2006-2100-nortrans][MAKE_DIAG_JOB_CanESM2_2006_2100_no_rtrans]]: a specific template for the scenario runs during 2006_2100, same to .MAKE_DIAG_JOB_CanESM2_2006_2100_v2 except the data not being transferred to rc40.*
+   1 *[[2101-2300][MAKE_DIAG_JOB_CanESM2_2101_2300]]: a specific template for the extended scenario runs during 2101_2300.* 
+   1 *[[control][MAKE_DIAG_JOB_CanESM2_control]]: a specific template for the control runs.* 
+   1 *[[control_xtra][MAKE_DIAG_JOB_CanESM2_iga_xtra]]: a specific template for xtrachem.dk and xtraconv.dk (xtra) only in iga during 2015-2310.* 
+   1 *[[genericCFMIP][MAKE_DIAG_JOB_CFMIP_dsd3D_GEN]]: a generic template for generating the STANDARD + CFMIP job strings with same length of time series.*
+
+%RED%Attention:<br> 
+1. MAKE_DIAG_JOB_CanESM2_1850_2005_v2 contains xtrachem.dk and xtraconv.dk. We should use this version.<br>
+2. MAKE_DIAG_JOB_CanESM2_2006_2100_v2 fixed a bug. Please use this version.%ENDCOLOR%
+
+
+---++ Time Series Variable Lists.
+
+   1 *[[gpfile][gp Files]]: Time series that have the origin of gp (xp) files (CCCma units)*
+   1 *[[cpfile][cp Files]]: Time series that have the origin of cp files (CCCma units)*
+   1 *[[gzfile][gz Files]]: Time series that have the origin of gz files (CCCma units)*
+   1 *[[ddfile][dd Files]]: Time series of all 2D daily mean fields requested by CMIP5*
+   1 *[[dpfile][dp Files]]: Time series of daily mean atmospheric fields on 1000, 850, 700, 500, 250, 100, 50 an 10 hPa, and 6-h "snapshots" fields on 850, 500 and 250 hPa requested by CMIP5*
+   1 *[[dsfile][ds Files]]: Time series of 6-h fields on model levels requested by CMIP5*
+   1 *[[defile][de Files]]: Time series of some extra 2-D variables, which are not in CMIP5 table. Removed.*
+   1 *[[gzofflnfile][gztsdiag5 Files (13)]]: Time series of the ocean variables that are post-processed from gz files for both internal usage and CMIP5(CCCma units)*
+   1 *[[gzofflnfile3][gztsdiag5 Files for IPCC only]]: Time series of the ocean variables that are post-processed from gz files for both internal usage and CMIP5 (on top of gztsdiag Files (13)) (CCCma units)*
+   1 *[[gzofflnfile4][gztsdiag4IPCC_v3 Files for IPCC]]: Time series of the ocean variables that are post-processed from cm and gz files for CMIP5. (CMIP5 units)*
+   1 *[[constants][Constants]]: Questions<br>*
+
+---++ MJO project
+
+   1 *[[Mjogpfile][MJO Files]]: Time series that are originated from dp_nh, ds_nh and dd_nh files*
+.
+
+
+Below are not updated. <br>
+================================================================================================
+---++ Run Time Diagnostic Variable List
+
+*Note: run time diagnostics is running together with model, but can also run in a stand-alone mode.*
+
+[[RTDVariables][RTD Variables]]
+
+---++ Diagnostic Status
+
+   1 The current diagnostic status is updated in the last column of [[CarbonRunNamesA][List of carbon-climate simulations]] <p> </p> <p> </p>
+   1 Don't know how to check data on CFS? Click [[ONCFS][here]] <p> </p> <p> </p>
+   1 [[TimeSeriesList][Time Series Variable List From Earlier Diagnostic Deck]] <p> </p> <p> </p>
+
+---++ Flow Chart of Diagnostic Job String for IPCC
+
+*Click [[%ATTACHURL%/IPCC_diag_flowchart_mod5.ppt][Flow Chart]]*
+
+---++ Items in the !CanESM package
+
+<strong>We now have a new diagnostic package for !CanESM that includes these </strong>[[here][<strong>items</strong>]]<strong>. Some of the functions are currently disabled, such as items 6, 10, 11 and 12. Let Duo know if you need any of them.</strong>
+---++ !CanESM Templates
+
+*Since the* *diagnostic job strings are pretty stable and efficient running on alef, the cccjob templates (scripts) are now put in the directory /users/tor/acrn/esm/PRODUCTION/CCCJOB_TEMPLATE/diag_template for users to use. The current templates are for !CanESM1 runs starting from 1850 and 2001, respectively.*
+
+*The scripts that generate the diagnostic job strings for CMIP5 are tested, click [[%ATTACHURL%/home/rdy/doc/cccma/MAKE_DIAG_JOB][diag script]] for detail.*
+
+   * [[%ATTACHURL%/heat_transport_brief.ppt][heat_transport_brief.ppt]]: brief
+
+%META:FILEATTACHMENT{name="IPCC_diag_flowchart_mod4.ppt" attachment="IPCC_diag_flowchart_mod4.ppt" attr="" comment="" date="1255567073" path="IPCC_diag_flowchart_mod5.ppt" size="19968" stream="IPCC_diag_flowchart_mod5.ppt" tmpFilename="/var/tmp/CGItemp19585" user="DuoYang" version="2"}%
+%META:FILEATTACHMENT{name="IPCC_diag_flowchart_mod5.ppt" attachment="IPCC_diag_flowchart_mod5.ppt" attr="" comment="" date="1255644659" path="IPCC_diag_flowchart_mod5.ppt" size="19968" stream="IPCC_diag_flowchart_mod5.ppt" tmpFilename="/var/tmp/CGItemp14917" user="DuoYang" version="2"}%
+%META:FILEATTACHMENT{name="windstress.ppt" attachment="windstress.ppt" attr="" comment="wind stress" date="1297360089" path="windstress.ppt" size="1046528" stream="windstress.ppt" tmpFilename="/tmp/LfFJYhOtoe" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="heat_trans_brief_1987_1996.ppt" attachment="heat_trans_brief_1987_1996.ppt" attr="" comment="heat transport" date="1298914298" path="heat_trans_brief_1987_1996.ppt" size="1027072" stream="heat_trans_brief_1987_1996.ppt" tmpFilename="/tmp/wAeIyb2jAJ" user="DuoYang" version="1"}%

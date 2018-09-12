@@ -1,0 +1,33 @@
+%META:TOPICINFO{author="ThomasGrieve" date="1471563529" format="1.1" version="1.2"}%
+---+ Source Code for Generating River Parameters Ascii Files
+
+Changes made from original (2008) implementation: ocean cells now have inflow neighbours if a river flows into them, internally drained cells are drained to the nearest ocean cell.
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverParameters2016/6_run_riverparameters_2016.sh][Script]]: Sets input files and sets the x and y resolutions, minimum land slope, and river meandering adjustment.
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverParameters2016/riv_param_src.tar][Source FIles]]: Creates the river parameters program.
+Must be contained in a subdirectory named RiverParameters/src/
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverParameters2016/riv_param_gauss.tar][Gauss Files]]: For finding the area of grid cells based on their latitude.
+Must be contained in a subdirectory named RiverParameters/gauss/
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverParameters2016/riv_param_generics.tar][Generics Files]]: For reading the ini file needed to provide this program with input
+Must be contained in a subdirectory named RiverParameters/generics/
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverParameters2016/riv_param_funcs.tar][Fortran Function FIles]]: From the CCCma source code database. Various functions needed for writing to CCCma binary files
+Must be contained in a subdirectory named RiverParameters/fortran_funcs/
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverParameters2016/Makefile][Makefile]]: compile and link all source files
+This must be kept in the subdirectory  RiverParameters/
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverParameters2016/5_compile_riverparameters.sh][Compilation Script]]: runs the Makefile, moves object files created to RiverParameters/obj/ 
+Note: if RiverParameters/obj/ does not exist, he creation of the files will not fail, but the object files will not be removed and the script will output an error message.
+
+%META:FILEATTACHMENT{name="riv_param_funcs.tar" attachment="riv_param_funcs.tar" attr="" comment="" date="1471557336" path="riv_param_funcs.tar" size="327680" user="ThomasGrieve" version="1"}%
+%META:FILEATTACHMENT{name="riv_param_gauss.tar" attachment="riv_param_gauss.tar" attr="" comment="" date="1471557336" path="riv_param_gauss.tar" size="50688" user="ThomasGrieve" version="1"}%
+%META:FILEATTACHMENT{name="riv_param_generics.tar" attachment="riv_param_generics.tar" attr="" comment="" date="1471557336" path="riv_param_generics.tar" size="5632" user="ThomasGrieve" version="1"}%
+%META:FILEATTACHMENT{name="riv_param_src.tar" attachment="riv_param_src.tar" attr="" comment="" date="1471557336" path="riv_param_src.tar" size="81408" user="ThomasGrieve" version="1"}%
+%META:FILEATTACHMENT{name="Makefile" attachment="Makefile" attr="" comment="" date="1471557336" path="Makefile" size="1809" user="ThomasGrieve" version="1"}%
+%META:FILEATTACHMENT{name="README" attachment="README" attr="" comment="" date="1471558765" path="README" size="1028" user="ThomasGrieve" version="1"}%
+%META:FILEATTACHMENT{name="5_compile_riverparameters.sh" attachment="5_compile_riverparameters.sh" attr="" comment="" date="1471558765" path="5_compile_riverparameters.sh" size="118" user="ThomasGrieve" version="1"}%
+%META:FILEATTACHMENT{name="6_run_riverparameters_2016.sh" attachment="6_run_riverparameters_2016.sh" attr="" comment="" date="1471558765" path="6_run_riverparameters_2016.sh" size="1492" user="ThomasGrieve" version="1"}%

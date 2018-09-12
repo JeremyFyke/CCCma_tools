@@ -1,0 +1,54 @@
+%META:TOPICINFO{author="NeilSwart" date="1477089065" format="1.1" version="1.20"}%
+%META:TOPICPARENT{name="NemoDevelopment"}%
+---+ NEMO carbon development priorities
+
+See [[OGCMCarbonGroup][OGCMCarbonGroup]] page for carbon meeting minutes and notes
+
+[[AR6BGCNames][Abbreviated AR6 variable list]]
+
+%TWISTY{mode="div" showlink="List of tasks to complete for !CMIP6 preparation" hidelink="<font color=#cf00ff>Hide</font>" remember="on"}%
+%TABLE{caption="<font size=+1><b>List of tasks to complete for !CMIP6 preparation</b></font>" headerrows="1" }%
+
+| *Row*                          | *Priority* | *Topic*           | *Description*                                           | *Person responsible* | *Branch/Commit/runid/Note of completion* |
+| %CALC{"$ROW(-1)"}% |    2         | Diagnostics    | Implement and check required CMIP6 carbon diagnostics     | SHARED                                |                                                         |  
+| %CALC{"$ROW(-1)"}% |    2         | Diagnostics    | Implement and check required new CMIP6 passive travers (bio, natural)     | SHARED                                |                                         |  
+| %CALC{"$ROW(-1)"}% |    1         | BGC-physics       | Ensure consistency btwn physics and carbon runs (see issues below). Lee wave + nn_fsbc      | Warren/Neil                    | Fixed merged to develop June 2016. See runs odz/ofa/ofb/ocn/oco/orc-004 (off: ea81f5f5e) |  
+| %CALC{"$ROW(-1)"}% |    1         | OFFLINE       | Test restarting inline runs from offline       | Neil/Warren                    | Fortran code + deck to modify restarts. Successfull PISCES OFFLINE->INLINE run oce-003        |  
+| %CALC{"$ROW(-1)"}% |    1         | OFFLINE       | Generate OFFLINE driving fields with updated !CanNEMO physics       | Warren                    |  ORCA 1: OFA-202 ; ORCA2 : NHR and OCF         |  
+| %CALC{"$ROW(-1)"}% |    1         | restarts       | Move from tiled to single restart     | Neil                    | Script ~acrnncs/bin_aix/rebuild_rs does the rebuild. Branch "rebuilt_restart" in the central repo will (only) accept, and continue to use rebuilt restarts.             |  
+| %CALC{"$ROW(-1)"}% |    1         | Spinup       | Run ORCA1, ORCA2 and OFFLINE runs with May 2016 CMOC updates in a !piControl experiment with CMIP6 CO2. Repeat with !CanESM2 iga variable forcing.      | Neil/Warren                    | Warren runs nhx, nhy, nhz are CMOC !O1, !O2, !O2OFF versions with !COREv2 forcing. Note key_zdftmx is missing. CO2 is 280. // Update June 2016: ocn/ofb/ocr/ofj are the CMOC (CORE, IGA) and CanOE (CORE, IGA) versions of these runs with updated physics. Also, oco/ofa are physical runs to check against bit-pattern.       |  
+| %CALC{"$ROW(-1)"}% |    3         | Passive tracers       | Test CFC11/12 and SF6 tracers for OMIP and historical experiments. Fix idea age tracer units and move to my_trc.      | Neil                    |   Ideal age-> develop (9268c2bc). CFCs/SF6 to come.            |  
+| %CALC{"$ROW(-1)"}% |    2         | historical tests      | Run ORCA1, ORCA2 and !OFFLINE runs with May 2016 !CanOE and !CMOC updates in a historical experiment with !CanESM2 bulk forcing and CO2  | Neil   |              |  
+| %CALC{"$ROW(-1)"}% |    2         | radiation    | Solar radiation needs to be daily average coming into BGC, ala v3.6, before coupling | Neil  |      |
+| %CALC{"$ROW(-1)"}% |    1         | !CanOE   | Carbon and Nitrogen conservation to be enforced and checked in !CanOE (balance CaCO3 burial; DNF/denitrification). | Jim  |      |
+| %CALC{"$ROW(-1)"}% |    1         | !CanOE   | Parameters to be locked down. Finalized code made available in VCS. Documenting/spinup runs. | Jim  | June 2016 (jim_canoe:  63b2df26). Run ocr-004.    |
+| %CALC{"$ROW(-1)"}% |    2         | !CMOC  | Check restarting nhz run back inline.  | Warren/Neil  | Run OCS (Sept 1/16) is and ORCA2 CMOC run starting with NHX2800 physical fields and carbon tracers from NHZ 8300.   |
+| %CALC{"$ROW(-1)"}% |    2         | !CMOC  | ORCA2-CMOC offline to ORCA1-CMOC inline.  | Warren  |   Run OCT (not running yet)   |
+| %CALC{"$ROW(-1)"}% |    2         | !CMOC  | ORCA2-CMOC offline to ORCA1-CMOC inline.  | Warren  |   Run OCU (not running yet)   |
+| %CALC{"$ROW(-1)"}% |    1         | !CanOE | TIming for multiple nodex and nemo_jpni,nemo-jpnj   | Warren  |      |
+| %CALC{"$ROW(-1)"}% |    1         | !CanOE | Verify bit-for-bit ORCA1 -> 5 identical runs : single months for a year. Each separately compiled/run on Spica   | Warren  | OCV-001 to OCV-005 test started in acrnrwl     |
+| %CALC{"$ROW(-1)"}% |    3         | ALL | Test MPI optimization, specifically key_vec_opt and ln_nnogather=.true.   |  |   |
+%ENDTWISTY%
+
+
+
+%TWISTY{mode="div" showlink="List of carbon model bugs/issues to address" hidelink="<font color=#cf00ff>Hide</font>" remember="on"}%
+%TABLE{caption="<font size=+1><b>List of carbon model bugs/issues to address</b></font>" headerrows="1" }%
+
+| *Row*                          | *Priority* |*Date*                  |  *Branch*                     | *CONFIG*         | *Files*                        | *Description*              | *Raised by*       | *Responsible person* | *Branch/Commit/runid/Note of completion** | 
+| %CALC{"$ROW(-1)"}% | 1 | 10/04/2016           |   develop and children  | All CCC BGC    | namelist_top               | rn_ahtrc_0       =  2000., but it is lower for active tracers        | Neil                  |                      |                                    |
+| %CALC{"$ROW(-1)"}% | 2 | 10/04/2016           |   develop and children  | All CCC CMOC | trcini_pisces.F90         | CMOC constant NO3 initialized with PISCES Redfield ratio   | Neil                  |                      |                                    |
+| %CALC{"$ROW(-1)"}% | 2 | 22/06/2016           |   develop and children  | All CCC CMOC | trcini_pisces.F90/p4zsed         | rno3 and other ratios incorrectly set to PISCES not CMOC values   | Neil                  |                      |                                    |
+| %CALC{"$ROW(-1)"}% | 2 | 22/06/2016           |   develop and children  | All CCC CMOC | p4zsink     | EPCALC100 output /rday but should be rfact2   | Neil                  |                      |                                    |
+| %CALC{"$ROW(-1)"}% | 1 | 10/04/2016           |   develop and children  | All CCC CMOC | trcwri_pisces.F90        | All tracers output are scaled by 1e-6, even non-pisces tracers | Neil                  |                      |                                    |
+| %CALC{"$ROW(-1)"}% | 2 | 10/04/2016           |   develop and children  | All CCC BGC    | p4zrem.F90                | Ideal age tracer adds 1e-6 instead of the timestep. Therefore inconsistent across resolutions and even runs | Neil | | | 
+| %CALC{"$ROW(-1)"}%  | 1 | 11/04/2016          |   jim_canoe                 | CCC_ORCA1_LIM_CANOE | ? | DFE goes !NaN | Neil | Jim | Due to error in interpolated dFe init file. Neil to produce updated version. |
+|%CALC{"$ROW(-1)"}%  | 1 | 11/04/2016          |   jim_canoe                 | CCC_ORCA2_OFF_CANOE | ccc_nemo_carbon-canoe_rtd.F90 | Offline RTDs filled with zeros (see nhq-003) | Neil | | |
+|%CALC{"$ROW(-1)"}%  | 1 | 11/19/2016          |   develop                 | CCC_ORCA2* |  |Even though nn_fwb=3, the net FW flux is non zero in ORCA2 run (but is zero in ORCA1 equivalents). | Neil | | |
+| %CALC{"$ROW(-1)"}% |    1   | 06/2016      | develop |  carbon | | ORCA1 runs with physics/carbon are not b4b w.r.t. T (but ORCA2 equivalents are). We expect slight differences at the surface due to chl differences, however, these differences are arising from the lower layers. Compare ORCA2 runs nhx & ocb with ORCA1 runs NHY & OCA. [turns out key_zdftmx was missing in all BGC configs.]   | Neil   | Firstly, it was discover that key_zdftmx was accidently not activated in all BGC configs (plus CCC_ORCA2_LIM). This accounted for part of the difference. At ORCA1, nn_fsbc=3 for physics and 6 for BGC. When setting these both to 3 or 6, all results are b4b, except salinity in RTD appears to change. It was found that nemo_freq=3m for CMOC and 1y for physics. This should not make a difference, yet when setting both =3m, salinity RTD results are also b4b, as shown by tests in the ocm series. The odu series of runs shows testing alternative formulations of the global mean S calculation in RTD (excluding free surface). The divergence between nemo_freq=3m and 1y reduces but does not dissappear.  |
+| %CALC{"$ROW(-1)"}% |    2   | 06/2016      | develop |  carbon | ALL CCC BGC | Why do BGC models crash with a low (<6) nn_fsbc? Physics runs with nn_fsbc=3 | Neil/Warren   | Warren/Neil     |  |
+| %CALC{"$ROW(-1)"}% |    2   | 06/2016      | jim_canoe | CANOE |  | missing dealloc leads to memory leak. (NOTE: fix only applied to ORCA2, not ORCA1/OFFLINE.)  | Tessa/Neil     | Jim |
+| %CALC{"$ROW(-1)"}% |    3   | 09/2016      | ALL | TOP/PISCES |  | nsec1jan000 and isecond nemo counters as ints likely cause crashes around yr 70.  |      | |
+%ENDTWISTY%
+
+-- %USERSIG{NeilSwart - 2016-05-11}%

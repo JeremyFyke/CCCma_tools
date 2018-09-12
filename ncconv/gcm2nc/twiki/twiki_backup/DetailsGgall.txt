@@ -1,0 +1,14 @@
+%META:TOPICINFO{author="SlavaKharin" date="1203039926" format="1.1" version="1.4"}%
+%META:TOPICPARENT{name="DiagnosticsPage"}%
+An example of usage
+<verbatim>
+ccc ggall gg ll << CARD
+C*GGALL      72   37    1
+CARD
+</verbatim>
+(linear interpolation of scalar fields from gaussian grid to unshifted
+73x37 lat-lon grid. Output grids include poles and cyclic longitude.
+Output packing density is that of input fields. Skip superlabels.)
+
+
+%META:TOPICMOVED{by="SlavaKharin" date="1202934597" from="Main.GgallExample" to="Main.DetailsGgall"}%

@@ -1,0 +1,33 @@
+%META:TOPICINFO{author="OlegSaenko" date="1330477525" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+OGCM / Climate Meeting 28 Feb 2012 @13:15
+
+On the agenda:
+
+(1) Update on the CanESM2 climate change experiment with the 2D GM etc; 
+
+(2) Arctic Ocean problem in the standard CanESM2 model;
+
+(3) Progress and future plans for long physical OGCM NEMO runs.
+
+ <strong><em>________________________________________________</em></strong>
+
+ACTION ITEMS:
+
+- Investigate in more detail the Arctic Ocean problem in CanESM2 (all);
+
+- Continue working on relaxing the constrain imposed by the AGCM grid on the continental configuration, starting with ocean-only model (WL).
+
+<strong><em>________________________________________________</em></strong>
+
+Summary:
+
+- CanESM2 test run, with the updated ocean physics and with CO2 increasing at 1% per year, was briefly discussed. The global mean SST evolves as expected after about 70 years into the run. One interesting difference to note, as compared to a similar run but with the standard AR5 ocean physics, is the response of the Drake Passage transport.The plan is to continue this run, maybe until 4xCO2 (~140 years). 
+
+- The Arctic Ocean problem (see attached file) is related to relatively large (~ 1 m/s) local velocities. The corresponding flow field has unphysical structure. The problem seems to develop gradually in time (this needs to be confirmed), on time scale of 1000 years. It does not seem to have affected our AR5 outputs. The problem does not develop in the ocean-only long-term simulations; i.e., it develops only in the coupled model. The large Arctic Ocean velocities are mostly confined to the barotropic mode (this has been confirmed by setting the barotropic mode to zero, without changing the T & S fields and baroclinic velocity). Several sensitivity experiments, based on CanESM2, are underway to try and understand the cause of the problem. 
+
+-Plans for long ocean-ice NEMO runs were briefly discussed. It was proposed to have several model configurations tested, corresponding to 2, 1 and 0.5 degree resolution (maybe also 0.25 degree). Most of the ocean carbon development could be done at 2 degree, whereas for the ocean physics development it seems reasonable to focus mostly on the 0.5 degree model. 
+ 
+-- Main.OlegSaenko - 2012-02-28
+
+%META:FILEATTACHMENT{name="Arctic_instability_problem.pdf" attachment="Arctic_instability_problem.pdf" attr="" comment="Arctic Ocean problem in the long CanESM2 run" date="1330477342" path="Arctic_instability_problem.pdf" size="402258" stream="Arctic_instability_problem.pdf" tmpFilename="/tmp/oeXtNVqpmE" user="OlegSaenko" version="1"}%

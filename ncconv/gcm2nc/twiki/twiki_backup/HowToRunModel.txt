@@ -1,0 +1,108 @@
+%META:TOPICINFO{author="SteveDelorme" date="1422640637" format="1.1" reprev="1.6" version="1.6"}%
+%META:TOPICPARENT{name="StartPage"}%
+---++ Introduction
+
+*Intro 1. The Machines*
+
+There are generally 4 types of machines we will be working with: Back-end computers Front-end computers, CFS, and Local (Victoria) servers. </br>
+- The 2 back-end machines are IBM P7 (Power7) supercomputers named Hadar and Spica. Hadar is the primary research computer that we mostly use here at CCCma, Spica is primarily for weather/short-term climate forecast, but we have access to this machine as well. These are the machines where we currently run the models and are currently doing much of our production diagnostics work.</br>
+- The front-end machines are Pollux, Alef and Erg.  They are the ones that have been the work horses for doing much of the production run diagnostics until only very recently. They are also the main machines used for building job scripts, managing jobs and running other types of model data diagnostic jobs. You could probably just use Pollux and not worry about the other 2 for now.
+- The CFS is a centralized file system that has a very large disk store, combined with robot operated tape units to archive large amounts of data. Currently, we have about 5PB of data stored on the CFS, most of it is duplicated. We write about 11TB a day, read about 9TB/day. Peak write was about 22TB.
+- The local servers local access to files and we also have a data server here for people outside of EC to access some of our data such as our CMIP5 contribution, older CGCM runs, regional data etc.
+
+
+*Intro 2. The Production Directory*
+
+   In each account running a model, we generally prepare the jobstrings in the account's "PRODUCTION" directory, which is always located in the account's home directory. As a minimum, you will see a "BASE" file and a "make" script. For example when logged onto Pollux, look in the directory: </br>
+/users/tor/acrn/gcm/PRODUCTION/cud </br>
+
+You will see cud_base and make_model_job_1850_1900 where the former is the model setup file and the latter is used to generate the jobstring.
+
+*Intro 3. Twiki : Runs page*
+
+   If you look at the page: </br>
+
+http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/CarbonClimate  </br>
+
+you will see the currently running jobs. also, from here there are links to examine  these and older  model runs.
+
+*Intro 3. Files you will encounter*
+
+Model output data: cm, gs, gz, ss 
+Model executables: ab, ob </br></br>
+Model runtime diagnostic files: rtd </br></br>
+Model restart files: cs, os, rs</br></br>
+
+
+---++ Steps to run a model
+
+*Step1. Generate a model job string*
+
+    Assuming we already have been provided a make file named =make_model_job=, running it would generate a job string named =model_job=.
+Note that when generating a jobstring, they typically may be 50 years long and this should be done on Pollux or Alef.
+
+*Step2. Submit =model_job= to remote machine as a batch job*
+
+typing
+<br> =rsub ha model_job= <br>
+
+where =ha= (or =sp=) is an alias for the back end machine named hadar (or spica). You can get online information about the =rsub= command by typing<br>
+ =aid rsub=
+
+After submission, the job string is copied to =.crawork= directory (using alias =cwl=), where the job gets to run (and then delete) one by one.
+In our example for the CUD run, it was executed under account acrngcm, so its crawork path is: </br>
+/users/tor/acrn/gcm/.queue/.crawork </br> When a model is running, you will see various smaller files come and go in this directory.</br>
+
+Log files go to =.queue= directory ( ./users/tor/acrn/gcm/.queue  ) </br></br>
+
+*Step3. Check the status of the job*
+
+=haq own=: to check the jobs on hadar from your account<br>
+=spq own=: to check the jobs on spica from your account
+
+e.g.
+
+acrnesm@c1hn1h0 ~/.queue/.crawork 11:11pm 130% haq own
+
+As of Thu Nov  1 16:11:11 PDT 2012:
+
+=== hadar check:<br>
+Step Id                  Job Name             Owner       Queue Date  ST PRI Class      NM   Running On<br>              
+------------------------ -------------------- ----------- ----------- -- --- ---------- ---- -----------<br>
+c2sn3h0.240805.0         mc_clr_1980_m07__693 acrnesm     11/01 22:44 R  50  developmen 3    c2f01c05n5p1h0<br>          
+      
+1 job step(s) in query, 0 waiting, 0 pending, 1 running, 0 held, 0 preempted<br>
+
+---++ Other useful commands and other info:
+
+*How to kill a job*
+
+=qdel id=
+
+id is listed in the 1st column of the status list (e.g.,  c2sn3h0.240805.0 above). Note that as this job is running on Hadar, you must be logged in on Hadar, as the qdel must be initiated there.
+
+*How to look at what is on CFS for a particular model*
+
+If you you are on pollux or alef, type: </br></br>
+/users/tor/acrn/gcm/bin_linux64/cfsoff cud </br></br>
+you will see that there are 4 directories for different data for model cud: m-> is where the model history files are saved, d-> is where the diagnostic files are saved, p-> is where model pool files are saved and s-> is where timeseries are saved. Also, you can see what account must have been running the model based on the directory account  ownership. </br></br>
+To see what model history files have been saved to CFS,  type: </br></br>
+/users/tor/acrn/gcm/bin_linux64/cfsoff cud m </br></br>
+Similarly, to see what diagnostic files have been saved, you would type: </br></br>
+/users/tor/acrn/gcm/bin_linux64/cfsoff cud d </br></br>
+
+Ok, the list of files you see are arc files, which are a collection of files in an archive, similar to the idea of tar files.  To see the actual files, you have within an arc file, you need to issue a command. For the cud model, we found that there are arc files saving model history files every 2 months. To view the actual name of files stored,
+we might issue the command (on either the front-end or the back-end) for one of these arc files:  
+</br></br>
+arc_lst  mc_cud_1850m01_1850m02_2012307210750_arc
+
+*Where to look for model files on the backend*
+
+When running the model, the files (and/or copies) are processed in temporary workspace. These are generally specified in temporary directories within the directory specified in the environment variable $CCRNTMP. If you look there, then you will find temporary directories corresponding to each running model.  </br></br>
+When a particular model month has completed, output will be saved from the temporary directory to a user's data partition. Each account when operating either in batch or interactive mode will have a default enviroment variable called: $RUNPATH that points to the actual subdirectory where data will be written. Depending on what machine you are running on, this $RUNPATH directory may be shared or unique to individual accounts. Since there are many accounts that point to different $RUNPATH locations, to make life easier for scripts there is also an environment variable called $DATAPATH, which points to a directory and in there are links to all files in each of the different $RUNPATHs.  So, for example, from any account on Hadar, if we wanted to know if there are diagnostic files for model cud, but did not know what directory they are saved, you could find out by typing: </br></br>
+ls -sla $DATAPATH/dc_cud*
+
+*More on $DATAPATH and $RUNPATH*
+
+Since the machines Hadar and Spica have independent filesystems for their large data directories, there is a different $DATAPATH and $RUNPATH for each machine. This is different from frontend mahines: Erg/Alef/Pollux. For a given account, the $DATAPATH and $RUNPATH are the same for these three machines. Similarly, this the same here in Victoria, where all workstations and servers recognize the same $DATAPATH and $RUNPATH. 
+ 

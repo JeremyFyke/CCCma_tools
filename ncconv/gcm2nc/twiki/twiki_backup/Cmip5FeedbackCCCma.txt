@@ -1,0 +1,237 @@
+%META:TOPICINFO{author="SlavaKharin" date="1276286905" format="1.1" version="1.3"}%
+%META:TOPICPARENT{name="DataRequestCMIP5"}%
+---++ Questions/comments for discussion at CCCma
+
+---+++O_mon:
+
+Calcite and aragonite saturation depths should be calculated as part of model diagnostics. I will write the code for this. Basically this code will read the 3D ODIC and OALK fields and write a 2D output fields of saturation depth. Not sure which file this should be appended to; maybe just save as a 2D timeseries file. Most 2D timeseries files are monthly; these could be monthly if they are calculated directly from the GZ files.
+
+When we get to T63L40 we need a strategy for interpolating export fluxes to 100 m depth.
+
+---+++O_ann:
+
+pH is requested as a 3D field (which I don't necessarily agree with) and anyway we don't currently save it. If we are going to do this we need to modify the code to save it, or calculate it offline from ODIC and OALK. In the latter case it's not clear that there is much point to this (redundant data that end-users can easily calculate themselves).
+
+---+++A_mon:
+
+L10: surface air pressure: 
+
+Do we use sampled PS or accumulated PSA?
+
+L13: near-surface wind speed
+
+Should we rename SWMX to SWA, and
+introduce daily max wind speed SWMX, and its components SUMX and SVMX
+(which are requested in daily section)?
+
+L14: near surface relative humidity
+
+Add to model? Name SRH? Should it be accumulated similar to ST?
+Also introduce max/min SRHX and SRHN (requested in daily section)
+
+L21: surface snow and ice sublimation flux
+
+Is this correct QFN+QFVF?
+
+L23-24 surface stress
+
+Is sign correct?
+
+L32-34: clear sky fluxes
+
+Are the formulae correct? Should they be computed in model? Expressions
+in L32-33 are non-linear. 
+
+L48-51: 200hPa net sw and lw fluxes (including clear sky)
+
+Add to model? Is it possible to interpolate to 200hPa?
+
+L53-57: convection related quantities
+
+Add to model? Are they for deep or shallow convection?
+
+L58: anthropogenic carbon flux
+
+Ask carbon group. Is it perhaps surface flux XF01 ?
+
+L61-64: cloud related 3D variables
+
+Revise computations?
+
+L69: relative humidity
+
+Interpolate RH to pressure levels.
+
+L72-76: Are these available?
+
+
+---+++LI_mon:
+
+L5: surface snow area fraction where land
+
+Is this FN?
+
+L6: Does SNO includes snow over ground and canopy? Do we need a new
+variable SNOG?
+
+L7: How mean 'surface snow thickness' should be computed? Is it
+    timavg(ZN*FN)/timavg(FN)?
+
+L18: surface albedo"
+
+Is it "snow albedo"? Is AN correct?
+
+L21: surface snow and ice sublimation flux where land over land
+
+Is it the same as L21 in A_mon?
+
+L25: Downward heat flux into snow where land over land
+
+?? - Radiative or ? Top or base?
+
+
+---+++L_mon:
+
+L13: root depth
+
+defined for 4 classes. Weighted average?
+
+L17:liquid water content of soil layer
+
+The same as L12?
+
+L83: soil water content at each vertical level
+
+The same as L18?
+
+L85: soil temperature at each vertical level
+
+The same as L23?
+
+L84 Fraction of soil water that is frozen
+
+non-linear operation. Should it be done for daily values in gsstats2.dk?
+
+
+---+++Daily:
+
+L13: sea surface temperature
+
+Add daily SST (and SSS) to cm files?
+
+L22-24: relative humidity
+
+Add to model.
+
+L27-29: dew point temperature
+
+Add to model? This is also requested for another project (seasonal
+predictions CHFP)
+
+L38-39: wind components of maximum wind speed
+
+Add to model?
+
+L40: PS or PSA?
+
+L48: mean square of sea surface temperature
+
+Ask ocean guys.
+
+L40-50: sea-ice velocity
+
+Is it available?
+
+
+---+++6-hourly:
+
+No questions
+
+
+---+++3-hourly:
+
+L12: 2-m temperature
+
+ST is accumulated but instantenous is requested.
+Should we add instantenous STI?
+
+L13-18 energy fluxes are accumulated but instantenous are requested.
+
+L21-22 near surface wind
+
+SU and SV are accumulated but instantenous is requested.
+Should we add instantenous SUI and SVI?
+
+L25: water skin temperature
+
+Report over open water only?
+
+L29-31: clear sky fluxes
+
+Are the formulae correct? Add to model?
+Accumulated but instantenous are requested.
+
+L34: fraction of downwelling shortwave flux that is diffuse (rather
+than direct)
+
+Is it available?
+
+---+++Aerosol
+
+* Why are there separate variables for SOA (secondary organic matter) and
+  POA (primary organic matter)? Many models account for emissions for SOA 
+  and POA but include only a single tracer for total organic carbon. 
+  Consequently, it is not possible to provide results for SOA and POA in lines
+  16, 18, 19, 21, 48, 56, 71, and 74. 
+
+* Liquid cloud-top droplet effective radius (line 65) and liquid cloud droplet
+  number concentration (line 66) are requested for cloud-top resp. uppermost
+  cloud layer. Some models account for subgrid-scale variations in cloud top 
+  heights whereas much simpler approaches are used in other models. 
+  Different criteria for cloud tops are also used in different models (e.g. 
+  optical thickness or temperature). How is consistency with results in 
+  the section "Cloud Diagnostic Fields" (e.g. line 121) ensured?
+
+---+++Clouds
+
+* There is no tendency of air temperature due to diffusion. However, a tendency
+  of specific humidity due to diffusion is requested (line 25). It appears
+  corresponding results would be required to close diagnosed heat and moisture 
+  budgets.
+
+* Separate results are requested for tendencies due to stratiform condensation
+  and diffusion (lines 25 and 26). However, some models implicitly account 
+  for condensation and evaporation in non-local mixing schemes. Does
+  line 25 refer to the net effects of mixing, including condensation and 
+  evaporation?
+
+* The meaning of the variable in line 65 is unclear: Does this include the 
+  conversion rate from cloud ice to cloud liquid water from melting with
+  subsequent evaporation of cloud liquid water and/or the sublimation rate? 
+
+* Melting of snow and evaporation of rain seems to be missing?
+
+---+++From Jason For CCCma discussion
+
+* Most of the CFMIP portion of CMIP5 are extra diagnostics, mainly
+  related to cloud properties and COSP output, for existing
+  simulations.  Simulator diagnostics are only requested for a portion
+  of the longer GCM simulations.
+
+* COSP simulator has extra overhead associated with it.  Require that
+  groups use new version of ISCCP simulator, mainly due to new
+  diagnostics, most frequently; use CALPISO/PARASOL simulator equally
+  frequently (about the same computational time as ISCCP simulator).
+  Will this be a computational issue?  Thankfully use of the CloudSat
+  (radar) simulator is limited to a few years as it is computationally
+  expensive.
+
+*  Request to save high frequency fields (30 minutes) at many locations 
+  that overlap observational sites.  Is there interest in saving
+  output at a few other observational sites for which such high
+  frequency output would be useful?
+
+* CFMIP specific simulations are largely variations on AMIP
+  experiment.  The only new experiment for CFMIP are short aqua planet
+  simulations to look at cloud feedbacks in a simplied model
+  configuration.  Is this feasible with our model?

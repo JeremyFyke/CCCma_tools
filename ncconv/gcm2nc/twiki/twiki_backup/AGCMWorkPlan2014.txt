@@ -1,0 +1,35 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1398379744" format="1.1" version="1.3"}%
+%META:TOPICPARENT{name="AGCMWorkPlans"}%
+---+ Potential features of CanAM4.3 (April 2014)
+
+   * Changes to vertical grid: Staggering, lowest model level, and instantaneous 10 m winds (support of RCM, CLASS, and physics)
+ 
+   * Fractional and binary land masks (for coupling with ocean)
+
+   * Specified land boundary conditions (i.e. replacement of CTEM by specified vegetation fraction)
+
+   * Increased number of iterations in CLASS
+
+   * Improved cryospheric processes: Snow fraction, conversion of snow to ice, prognostic ice sheets, snow on sea ice: density and thermal conductivity
+
+   * Snow melt effects on black carbon in snow
+
+   * Improvements for PLA aerosol: New optical properties, accuracy of calculations of cloud droplet number, diagnostic calculations 
+
+   * Horizontal diffusion
+
+   * Improvements to deep convection
+
+   * Update of the orthographic GWD scheme.  This is to clean up the code for transfer to RPN and to include a number of extra optional diagnostic quantities included for MIPs that never made it into the libraries. 
+
+Other topics:
+
+   * SCM
+
+   * Ice cloud optical properties 
+
+   * 4-stream radiative transfer
+
+   * TKE (next year?)
+
+-- Main.KnutVonSalzen - 2014-04-24

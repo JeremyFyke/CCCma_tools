@@ -1,0 +1,52 @@
+head	1.1;
+access;
+symbols;
+locks; strict;
+comment	@# @;
+
+
+1.1
+date	2014.02.27.22.26.32;	author acrnesm;	state Exp;
+branches;
+next	;
+
+
+desc
+@@
+
+
+1.1
+log
+@Initial revision
+@
+text
+@#!/bin/sh
+set -e
+# subtract dthr_fslo from dthr_olrc
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp1=$2
+out=$3
+
+mtype=`uname -s|tr '[A-Z]' '[a-z]'`
+case $mtype in
+    aix) BINDIR=~acrnesm/PRODUCTION/cmip5_scripts/bin_aix ;;
+  linux) BINDIR=~acrnesm/PRODUCTION/cmip5_scripts/bin_linux ;;
+      *) echo "Unkown kernel type $mtype"
+         exit 1 ;;
+esac
+PATH="${BINDIR}:$PATH"
+export PATH
+
+access olrc ${pfx}_${inp1}
+access fslo sa_extract_fslo_1979_1979_dthr_fslo
+
+gsubl olrc fslo ${pfx}_${out}
+
+release olrc fslo
+@

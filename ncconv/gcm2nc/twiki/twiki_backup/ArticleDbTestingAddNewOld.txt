@@ -1,0 +1,486 @@
+%META:TOPICINFO{author="JamesPardey" date="1389126967" format="1.1" reprev="1.70" version="1.70"}%
+%META:TOPICPARENT{name="ArticleDbTesting"}%
+<!--
+<noautolink>
+   * Set ALLOWTOPICCHANGE = VivekArora, JamesPardey
+   * Set Message=%URLPARAM{"message"}%
+
+   * Set cbnpath = http://wiki.cccma.ec.gc.ca/~acrncbn/science_summary_database/
+   * Set newsubmission = %IF{"defined 'n_edit'" then="FALSE" else="TRUE"}%
+   * Set N_edit = %URLPARAM{"n_edit"}%
+   * Set Status = %IF{"(defined 'n_edit') and (defined 'STATUS')" then="%URLPARAM{STATUS}%" else="1"}%
+   * Set User = %IF{"defined 'user'" then="%URLPARAM{user}%" else="1" }%
+
+TWiki, I suppose for some weird security reasons, seems to have no way to unsafely include pages.
+No matter what I include, or what parameters I use on the include statement, "Set"s will not execute.
+As such, to make parameters global and editable, I'm including the individual names separately. This
+is an extremely annoying technique, and I hope to use javascript and python requests wherever possible.
+
+The ENCODE seems to be necessary for some reason. Trailing space? Trailing newline? Either
+way, this works, and comparisons fail without it.
+   * Set ManagerName = %ENCODE{%INCLUDE{"%cbnpath%auth/ManagerTwiki"}%}%
+   * Set DirectorName = %ENCODE{%INCLUDE{"%cbnpath%auth/DirectorTwiki"}%}%
+
+   * Set LoggedInUser = %IF{"'%WIKINAME%'='TWikiGuest'" then="FALSE" else="TRUE"}%
+   * Set AuthorName = %IF{"defined 'dbTWIKINAME'" then="%URLPARAM{dbTWIKINAME}%" else="%WIKINAME%"}%
+   * Set AuthorIsEditing =%IF{"'%AuthorName%' = '%WIKINAME%' and '%LoggedInUser%'='TRUE'" then="TRUE" else="FALSE"}%
+
+A bunch of logic for determining what edit levels are available.
+
+
+   * Set DirectorEdit = %IF{"('%WIKINAME%' = '%DirectorName%') and (%User%=3) and (%Status%=3)" then="TRUE" else="FALSE" }%
+   * Set ManagerEdit = %IF{"('%WIKINAME%' = '%ManagerName%') and (%User%=2) and (%Status%=2)" then="TRUE" else="FALSE" }%
+   * Set AuthorEdit = %IF{"%Status%=1 and '%ManagerEdit%'='FALSE' and '%DirectorEdit%'='FALSE' and '%AuthorIsEditing%'='TRUE'" then="TRUE" else="FALSE" }%
+   * Set Editable = %IF{"'%ManagerEdit%'='TRUE' or '%DirectorEdit%'='TRUE' or '%AuthorEdit%'='TRUE'" then="TRUE" else="FALSE"  }%
+
+
+   * Set DisabledString = %IF{"('%Editable%'='FALSE') or ('%LoggedInUser%'='FALSE')" then=" disabled class=greyedout" else=""}%
+   * Set DraftSaveDisabled = %IF{"('%Editable%'='FALSE') and ('%AuthorIsEditing%'='FALSE' )" then=" disabled class=greyedout" else=""}%
+   * Set NoEditString = %IF{"'%AuthorIsEditing%'='FALSE'" then=" disabled class=greyedout" else=""}%
+   * Set OnlyDirectorUploadString = %IF{"'%DirectorEdit%'='TRUE'" then="" else=" disabled class=greyedout"}%
+
+The strings that show up at the top of the page.
+
+   * Set UnsubmittedStage = %IF{"'%newsubmission%'='TRUE'" then="New Publication."}%
+   * Set AuthorStage = %IF{"'%newsubmission%'='FALSE' and %Status%=1" then="Unsubmitted draft." else=""}%
+   * Set ManagerStage = %IF{"%Status%=2" then="Submitted for Manager's approval." else=""}%
+   * Set DirectorStage = %IF{"%Status%=3" then="Submitted for Director's approval." else=""}%
+   * Set ApprovedStage = %IF{"%Status%=4" then="Approved by the Director." else=""}%
+   * Set StageString = %UnsubmittedStage%%AuthorStage%%ManagerStage%%DirectorStage%%ApprovedStage%
+
+   * Set ManagerEditString = %IF{"'%ManagerEdit%'='TRUE'" then="Editing as manager."}%
+   * Set DirectorEditString = %IF{"'%DirectorEdit%'='TRUE'" then="Editing as director."}%
+   * Set AuthorEditString = %IF{"'%AuthorEdit%'='TRUE'" then="Editing as author."}%
+   * Set NotLoggedInString = %IF{"'%LoggedInUser%'='FALSE'" then="You need to be logged in to use this page."}%
+
+   * Set ManagerPermissionString = %IF{"'%ManagerEdit%'='TRUE' and '%AuthorIsEditing%'='FALSE'" then="You can only change policy implications and science summary."}%%IF{"'%ManagerEdit%'='TRUE' and '%AuthorIsEditing%'='TRUE'" then="You can modify all fields."}%
+   * Set DirectorPermissionString = %IF{"'%DirectorEdit%'='TRUE' and '%AuthorIsEditing%'='FALSE'" then="You can only change policy implications and science summary."}%%IF{"'%DirectorEdit%'='TRUE' and '%AuthorIsEditing%'='TRUE'" then="You can modify all fields."}%
+   * Set AuthorPermissionString = %IF{"'%AuthorEdit%'='TRUE'" then="You can modify every field."}%%IF{"'%AuthorIsEditing%'='TRUE' and '%Editable%'='FALSE'" then="You can modify every field excluding science summary and policy implications."}%
+   * Set UnprivledgedString = %IF{"'%Editable%'='FALSE' and '%AuthorIsEditing%'='FALSE'" then="You do not have permission to edit publication details."}%
+
+
+   * Set WhoAmIString = %DirectorEditString%%ManagerEditString%%AuthorEditString%%NotLoggedInString%
+   * Set WhatICanEditString = %DirectorPermissionString%%ManagerPermissionString%%AuthorPermissionString%%UnprivledgedString%
+
+   * Set DraftButtonString = %IF{"%Status%=4" then="Save Details" else="Save a Draft"}%
+
+These show up when policy implications or science summary cannot be edited by the current user. 
+
+   * Set onlyManagerString = %IF{"'%Editable%'='FALSE' and %Status%=2" then="Policy summary and science implications are now only editable by the manager, %ManagerName%. If you are the manager, please ensure you are logged in, and used the manager edit link provided." else=""}%
+   * Set onlyDirectorString = %IF{"'%Editable%'='FALSE' and %Status%=3" then="Policy summary and science implications are now only editable by the director, %DirectorName%. If you are the director, please ensure you are logged in, and used the director edit link provided." else=""}%
+   * Set setinstoneString = %IF{"%Status%=4" then="Policy summary and science implications for this publication have been approved by the CCCma director, and are no longer editable." else=""}%
+   * Set authortoeditString = %IF{"'%Editable%'='TRUE' and %Status%=1" then="You can currently edit the policy implications and science summary of this article. After submitting, only the manager (currently set to %ManagerName%) will be able to edit these fields."}%
+   * Set managertoeditString = %IF{"'%Editable%'='TRUE' and %Status%=2" then="You can currently edit the policy implications and science summary of this article. After submitting, only the director (currently set to %DirectorName%) will be able to edit these fields."}%
+   * Set directortoeditString = %IF{"'%Editable%'='TRUE' and %Status%=3" then="You can currently edit the policy implications and science summary of this article. After approving, these fields will be immutable" else=""}%
+   * Set iseditableString= <font color='#FF0000'>%onlyManagerString%%onlyDirectorString%%setinstoneString%</font>%authortoeditString%%managertoeditString%%directortoeditString%
+
+The strings that show up for the forapproval button, and beside it.
+
+   * Set ToAcceptedString = %IF{"%Status%=3 and '%Editable%'='TRUE'" then="Save and mark as accepted" else=""}%
+   * Set ToDirectorString = %IF{"%Status%=2 and '%Editable%'='TRUE'" then="Save and submit to director" else=""}%
+   * Set ToManagerString = %IF{"%Status%=1 and '%Editable%'='TRUE'" then="Save and submit to manager" else=""}%
+   * Set ButtonString = %ToAcceptedString%%ToDirectorString%%ToManagerString%
+
+
+   * Set ToDirectorName = %IF{"%Status%=2 and '%Editable%'='TRUE'" then="Your director is %DirectorName%" else=""}%
+   * Set ToManagerName = %IF{"%Status%=1 and '%Editable%'='TRUE'" then="Your manager is %ManagerName%" else=""}%
+   * Set AuthorityString = %ToDirectorName%%ToManagerName%
+
+   * Set Errormessage=%URLPARAM{"errormessage"}%
+   * Set Article=%URLPARAM{"ARTICLE"}%
+   * Set Corauthor=%URLPARAM{"CORAUTHOR"}%
+   * Set Authors=%URLPARAM{"AUTHORS"}%
+   * Set Intrev=%URLPARAM{"INTREV"}%
+   * Set Link=%URLPARAM{"LINK"}%
+   * Set Reviewer1=%URLPARAM{"REVIEWER1"}%
+   * Set Reviewer2=%URLPARAM{"REVIEWER2"}%
+   * Set Reviewer3=%URLPARAM{"REVIEWER3"}%
+   * Set Reviewer4=%URLPARAM{"REVIEWER4"}%
+   * Set Journal=%URLPARAM{"JOURNAL"}%
+   * Set Volume=%URLPARAM{"VOLUME"}%
+   * Set Journref=%URLPARAM{"JOURNREF"}%
+   * Set Pubmon = %URLPARAM{"PUBMON"}%
+   * Set Pubyear = %IF{"defined 'PUBYEAR'" then="%URLPARAM{PUBYEAR}%" else="%DISPLAYTIME{'$year'}%"}%
+
+   * Set Origp2p=%URLPARAM{"ORIGP2P"}%
+   * Set Signedp2p=%URLPARAM{"SIGNEDP2P"}%
+
+   * Set Abstractfile = %URLPARAM{"ABSTRACT"}%
+   * Set Abstract = %IF{"defined 'ABSTRACT'" then="%INCLUDE{"%cbnpath%tmp/%Abstractfile%"}%" else=""}%
+
+   * Set Polimpfile=%URLPARAM{"POLIMP"}%
+   * Set Polimp = %IF{"defined 'POLIMP'" then="%INCLUDE{"%cbnpath%tmp/%Polimpfile%"}%" else=""}%
+
+   * Set Scisummfile = %URLPARAM{"SCISUMM"}%
+   * Set Scisumm= %IF{"defined 'SCISUMM'" then="%INCLUDE{"%cbnpath%tmp/%Scisummfile%"}%" else=""}%
+
+   * Set PAGETITLE = %IF{"defined 'n_edit'" then="Editing publication with id %N_edit%" else="Add a publication to the database"}%
+   * Set COLOR1=E0EEE0
+   * Set COLOR2=D0DED0
+
+
+   * Set NECESSARY_COLOR=008B00
+</noautolink>
+-->
+
+
+<style type="text/css">
+input{
+color: #000000;
+background: #FFFFFF;
+border: 1px solid #777777;
+font-size:16px;
+font-weight:bold;
+}
+option{
+color: #000000;
+background: #fee3ad;
+border: 1px solid #777777;
+font-size:16px;
+font-weight:bold;
+}
+textarea{
+border-color: black;
+border-style: solid;
+border-width: thin;
+padding: 3px;
+font-size: 14px;
+font-family: Palatino, serif;
+}
+.greyedout{
+background: #DDDDDD
+}
+</style>
+
+%STARTSECTION{"MenuBar"}% 
+<div style="width:100%">
+
+<center>
+---+ <font color="#%NECESSARY_COLOR%"> Database of CCCma publications and their science summaries </font>
+<font size=+1>[[ArticleDbTestingAddNew][Add a new publication]] | [[ArticleDbTestingListArticles][Show database]] | [[ArticleDbTestingSearchDatabase][Search database]] | To-do list for [[http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/ArticleDbTestingListArticles?STATUS=2][Manager]] / [[http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/ArticleDbTestingListArticles?STATUS=3][Director]] | [[ArticleDbTestingUpdateAuthorities][Change manager and/or director]] | [[ScienceSummaryDatabaseHelp][Help]]</font>
+</center></div>
+<hr noshade>
+
+%ENDSECTION{"MenuBar"}%
+
+<noautolink>
+
+
+%IF{"defined 'errormessage'" then="<h1><font color='#FF0000'>%Errormessage%</font>"}%%IF{"defined 'message'" <font color='#0000FF'>%Message%</font></h1>"}%
+<center>
+<div style="width:80%">
+<bold>
+<font color='#003311' size=+2>%StageString% </font><font color='#557711' size=+2> %WhoAmIString%</font><br><br>
+<font size=+1><bold>%WhatICanEditString%</bold></font>
+
+</bold>
+<br>
+<b>Fields in <font color='#%NECESSARY_COLOR%' bgcolor='#A7D2FF'>this colour</font> are necessary and must be filled in before a draft can saved.</b>
+
+</div>
+
+<form action="/cgi-bin/twiki/ccc/Vivek/science_summary_database/AddEntry.py"  method=post onsubmit="return validate_input(this);">
+
+
+<!-- Hidden values to pass on to the script, if they are defined. -->
+%IF{"defined 'n_edit'" then="<input type='hidden' name='n_edit' value='%N_edit%'> " else=""}%
+%IF{"defined 'user'" then="<input type='hidden' name='user' value='%User%'> " else=""}%
+%IF{"defined 'STATUS'" then="<input type='hidden' name='STATUS' value='%Status%'> " else=""}%
+
+<input type='hidden' name='curWIKINAME' value='%WIKINAME%'>
+<input type='hidden' name='dbTWIKINAME' value='%AuthorName%'>
+
+<table border="0" cellpadding=0 cellspacing=0 bgcolor='#cfcfcf' width=80%>
+<tr><td valign=top>
+<table border="0" cellpadding=5 cellspacing=2>
+
+<tr  bgcolor='#%COLOR1%'>
+      <td width=30%> <font color='#%NECESSARY_COLOR%'><b>1. Article Name</b></font></td> 
+      <td colspan=2><input name="ARTICLE" value='%Article%' size=80 charset=iso-8859-1%NoEditString%></td>
+</tr>
+
+<tr  bgcolor='#%COLOR2%'>
+      <td> <font color='#%NECESSARY_COLOR%'><b>2. CCCma Corresponding Author</b></font><p></td> 
+      <td  colspan=2> 
+
+
+<select onChange="form.CORAUTHOR.value=this.value"%NoEditString%> 
+            <option value="">Select a corresponding author...
+
+%STARTSECTION{"user_names"}%
+          <noautolink>
+           %INCLUDE{ "http://wiki.cccma.ec.gc.ca/~acrncbn/science_summary_database/reviewerlist.txt" }%
+           </noautolink>
+%ENDSECTION{"user_names"}%
+
+            <input name="CORAUTHOR" value="%Corauthor%" size=25 charset=iso-8859-1%NoEditString%></td>
+
+</tr>
+
+<tr  bgcolor='#%COLOR1%'>
+      <td> <font color='#%NECESSARY_COLOR%'><b>3. Authors</b></font><p></td> 
+      <td colspan=2><font size = -1>e.g. Stinson, G., Kurz, W., Smyth, C., Neilson, E., Dymond, C., Metsaranta, J., Boisvenue, and Blain, D. </font><br>
+      <input name="AUTHORS" value="%Authors%" size=80 charset=iso-8859-1%NoEditString%></td>
+</tr>
+
+<tr  bgcolor='#%COLOR2%'>
+      <td> <font color='#%NECESSARY_COLOR%'><b>4. Internally Reviewed?</td> 
+      <td colspan=2> 
+                 <select name="INTREV"%NoEditString%> 
+                    <option value="">Choose yes or no...
+                    <option value="TRUE" %IF{"$'URLPARAM{INTREV}'='TRUE'" then="selected"}%>Yes
+                    <option value="FALSE" %IF{"$'URLPARAM{INTREV}'='FALSE'" then="selected"}%>No
+                 </select>
+     </td>
+</tr>
+
+
+<tr  bgcolor='#%COLOR1%'>
+    <td valign=top> <font><b>5. Reviewers</b></font></td> 
+      <td valign=top colspan=2> 
+      <table>
+      <tr>
+            <td>Choose reviewers' names</td><td>Or enter them here</td>
+     </tr>
+      <tr>
+            <td><select onChange="form.REVIEWER1.value=this.value"%NoEditString%> 
+            <option value="">Please select a name from this list  ...
+
+%INCLUDE{ "ArticleDbTestingAddNew" section="user_names" }%
+
+            </td>
+
+            <td>
+            <input name="REVIEWER1" value="%Reviewer1%" size=25 charset=iso-8859-1%NoEditString%>
+            </td>
+      </tr>
+
+
+      <tr>
+            <td><select onChange="form.REVIEWER2.value=this.value"%NoEditString%> 
+            <option value="">Please select a name from this list  ...
+
+%INCLUDE{ "ArticleDbTestingAddNew" section="user_names" }%
+
+            </td>
+
+            <td>
+            <input name="REVIEWER2" value="%Reviewer2%" size=25 charset=iso-8859-1%NoEditString%>
+            </td>
+      </tr>
+
+      <tr>
+            <td><select onChange="form.REVIEWER3.value=this.value"%NoEditString%> 
+            <option value="">Please select a name from this list  ...
+
+%INCLUDE{ "ArticleDbTestingAddNew" section="user_names" }%
+
+            </td>
+
+            <td>
+            <input name="REVIEWER3" value="%Reviewer3%" size=25 charset=iso-8859-1%NoEditString%>
+            </td>
+      </tr>
+
+      <tr>
+            <td><select onChange="form.REVIEWER4.value=this.value"%NoEditString%> 
+            <option value="">Please select a name from this list  ...
+
+%INCLUDE{ "ArticleDbTestingAddNew" section="user_names" }%
+
+            </td>
+
+            <td>
+            <input name="REVIEWER4" value="%Reviewer4%" size=25 charset=iso-8859-1%NoEditString%>
+            </td>
+      </tr>
+
+      </table>
+      </td>
+</tr>
+
+<tr  bgcolor='#%COLOR2%'>
+      <td><b>6. Article Link</b></td> 
+      <td colspan=1><input name="LINK" id="alink" value="%Link%" size=55 charset=iso-8859-1%NoEditString%></td>
+      <td><input type="button" value="Upload File" onClick='openUpload("alink")' %NoEditString%></td>
+</tr>
+
+<tr  bgcolor='#%COLOR1%'>
+      <td> <font><b>7. Journal Name</b></font> <p><font size='-1'>If the article has been published, or if you know which journal you will submit to.</font></td> 
+
+            <td><select onChange="form.JOURNAL.value=this.value"%NoEditString%> 
+            <option value="">Select a journal...
+
+          <noautolink>
+           %INCLUDE{ "http://wiki.cccma.ec.gc.ca/~acrncbn/science_summary_database/journallist.txt" }%
+           </noautolink>
+
+            <input name="JOURNAL" value="%Journal%" size=25 charset=iso-8859-1%NoEditString%>
+
+      <td bgcolor="#cfcfcf" rowspan=4 width=30% valign=top> <b>Publication details</b><p>Journal name, publication month, journal volume and page numbers or DOI are required if an article has been published. 
+       <p>If your article hasn't been published, please leave these fields blank but come back to fill these fields once your article is published.  </td>
+
+
+
+</tr>
+
+<tr  bgcolor='#%COLOR2%'>
+      <td> <font><b>8. Publication Date</b></font></td>
+ 
+      <td>
+      <select name="PUBMON"%NoEditString%>
+      <option value = ""> Publication month, if published
+      <option value = "1" %IF{"$'URLPARAM{PUBMON}'='1'" then="selected"}%> January
+      <option value = "2" %IF{"$'URLPARAM{PUBMON}'='2'" then="selected"}%> February
+      <option value = "3" %IF{"$'URLPARAM{PUBMON}'='3'" then="selected"}%> March
+      <option value = "4" %IF{"$'URLPARAM{PUBMON}'='4'" then="selected"}%> April
+      <option value = "5" %IF{"$'URLPARAM{PUBMON}'='5'" then="selected"}%> May
+      <option value = "6" %IF{"$'URLPARAM{PUBMON}'='6'" then="selected"}%> June
+      <option value = "7" %IF{"$'URLPARAM{PUBMON}'='7'" then="selected"}%> July
+      <option value = "8" %IF{"$'URLPARAM{PUBMON}'='8'" then="selected"}%> August
+      <option value = "9" %IF{"$'URLPARAM{PUBMON}'='9'" then="selected"}%> September
+      <option value = "10" %IF{"$'URLPARAM{PUBMON}'='10'" then="selected"}%> October
+      <option value = "11" %IF{"$'URLPARAM{PUBMON}'='11'" then="selected"}%> November
+      <option value = "12" %IF{"$'URLPARAM{PUBMON}'='12'" then="selected"}%> December
+
+
+      <input name="PUBYEAR" value=%Pubyear% maxlength=4 size=4 charset=iso-8859-1%NoEditString%>
+
+     </td>
+</tr>
+
+<tr  bgcolor='#%COLOR1%'>
+      <td> <font><b>9. Journal Volume</b></font></font></td> 
+      <td><input name="VOLUME" value="%Volume%" size=50 charset=iso-8859-1%NoEditString%>
+
+     </td>
+</tr>
+
+<tr  bgcolor='#%COLOR2%'>
+      <td> <font><b>10. Page Number or DOI</b></font> <p></td> 
+      <td><input name="JOURNREF" value="%Journref%" size=50 charset=iso-8859-1%NoEditString%>
+
+     </td>
+</tr>
+
+
+
+<tr  bgcolor='#%COLOR1%'>
+       <td valign=top> <b>11. Abstract</b>
+
+      <font size="-1"> Please enter the article's abstract here. Text sanitation rules may be added over time
+      </font>
+      </td>
+<noautolink>
+      <td colspan=2><textarea name="ABSTRACT" rows=13 cols=70 charset=iso-8859-1%NoEditString%>%Abstract%</textarea></td>
+</noautolink>
+</tr>
+
+<tr  bgcolor='#%COLOR2%'>
+      <td><b>12. Author's filled in License to Publish (LTP) form</b></td> 
+      <td colspan=1><input name="ORIGP2P" id="origp2p" value="%Origp2p%" size=55 charset=iso-8859-1%NoEditString%></td>
+      <td><input type="button" value="Upload File" onClick='openUpload("origp2p")' %NoEditString%></td>
+</tr>
+
+<tr  bgcolor='#%COLOR1%'>
+      <td><b>13. Approved/signed LTP form</b></td> 
+      <td colspan=1><input name="SIGNEDP2P" id="signedp2p" value="%Signedp2p%" size=55 charset=iso-8859-1%OnlyDirectorUploadString%></td>
+      <td><input type="button" value="Upload File" onClick='openUpload("signedp2p")' %OnlyDirectorUploadString%> %IF{"'%DirectorEdit%'='FALSE'" then="Only the director can attach this."}%</td>
+</tr>
+
+<tr  bgcolor='#%COLOR2%'>
+      <td valign=top> <b>14. Science Summary</b>
+      <br>
+      </td>
+      <td ><textarea name="SCISUMM" rows=10 cols=70 charset=iso-8859-1%DisabledString%>%Scisumm%</textarea> 
+      </td>
+      <td  rowspan=2 bgcolor='#dfdfdf'>%iseditableString%
+      </td>
+
+</tr>
+<tr  bgcolor='#%COLOR1%'>
+       <td valign=top> <b>15. Policy implications</b> 
+      </td>
+      <td><textarea name="POLIMP" rows=10 cols=70 charset=iso-8859-1%DisabledString%>%Polimp%</textarea></td>
+
+</tr>
+
+
+<tr  bgcolor='#%COLOR2%'>
+   <td colspan=3>  
+    <input type=hidden size=25> <!-- some how we need this last useless field otherwise the last letter of the previous field is cut.
+    Note: I just took that from one of the other forms, but given the possibility of Internet Explorer, best to not tempt fate. -->
+   <input onClick="pressedbutton=0;" type="submit" name="savedraft" value='%DraftButtonString%' %DraftSaveDisabled%>
+   %IF{"'%Editable%'='TRUE'" then='<input onClick="pressedbutton=1;" type="submit" name="forapproval" value="%ButtonString%">'}%
+   <b> %AuthorityString%</b>
+   </td>
+</tr>
+</table>
+
+</td></tr></table>
+
+</form>
+</center>
+%IF{"defined 'ABSTRACT'" then="%INCLUDE{"http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/Vivek/science_summary_database/deletetempfile.py?FILE=%Abstractfile%"}%" else=""}%
+%IF{"defined 'POLIMP'" then="%INCLUDE{"http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/Vivek/science_summary_database/deletetempfile.py?FILE=%Polimpfile%"}%" else=""}%
+%IF{"defined 'SCISUMM'" then="%INCLUDE{"http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/Vivek/science_summary_database/deletetempfile.py?FILE=%Scisummfile%"}%" else=""}%
+
+
+
+<script type "text/javascript">
+
+var pressedbutton = 0;
+
+function validate_input(form) {
+
+    var message="\n\nThe following are necessary fields ...\n\n1) Article Name,\n2) Authors,\n3) CCCma Corresponding Author, \n4) Internally reviewed."
+    message += "\nOn submission, please include a permission to publish form."
+    message += "\nThe director must also include a signed permission to publish form."
+    var submitto=""
+    switch ('TRUE'){
+         case '%DirectorEdit%':
+             submitto="Are you sure you want to mark this publication as approved?";
+             break;
+          case '%ManagerEdit%':
+             submitto="Are you sure you want to submit this to the director (currently set to %DirectorName%)?";
+             break;
+          default:
+             submitto="Are you sure you want to submit this to the manager (currently set to %ManagerName%)?";
+    }
+
+    if  (form.ARTICLE.value==""){
+        alert("Please include the article's name."+message)
+        return false;
+    } 
+    if  (form.AUTHORS.value==""){
+        alert("Please include a list of authors"+message)
+        return false;
+    } 
+    if  (form.INTREV.value==""){
+        alert("Please specify if the article has been reviewed internally."+message)
+        return false;
+    }
+    if  (form.CORAUTHOR.value==""){
+        alert("Please include CCCma's corresponding author."+message)
+        return false;
+    }
+    if  ( (form.ORIGP2P.value=="") &&((pressedbutton==1) || ('%newsubmission%'=='FALSE')) ){
+        alert("Please include a permission to publish form before submitting."+message)
+    }
+    if (pressedbutton==1){
+        return confirm(submitto)        
+    }
+
+    return true;
+}
+
+
+function openUpload(elemname)
+{
+    window.open("http://wiki.cccma.ec.gc.ca/~acrncbn/science_summary_database/fileulpopup.html?linkelem=" + elemname, "", "height=600, width=800")
+}
+</script>
+
+</noautolink>
+
+%META:TOPICMOVED{by="JamesPardey" date="1389126950" from="Main.ArticleDbTestingAddNew" to="Main.ArticleDbTestingAddNewOld"}%

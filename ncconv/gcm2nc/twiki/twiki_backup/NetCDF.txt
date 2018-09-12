@@ -1,0 +1,57 @@
+%META:TOPICINFO{author="AndrewJackson" date="1397671665" format="1.1" reprev="1.17" version="1.17"}%
+%META:TOPICPARENT{name="AndrewJacksonCoopJanApr2014"}%
+---++ Program Information
+
+This program does several things. It combines the 9 plant functional types from 1850 to 2012 into a netCDF file, converts the netCDF file into T47 and T63 resolutions, creates table data containing the global area PFT's of T47, T63, AV1-T47, AV1-T63 data, and finally plots all the table against the original 0.5 degree global area PFT data that was created in a previous script. 
+
+All the variables (or most of them) should be in the Main function. Although some minor things may need to be adjusted depending on the scenario. But hopefully only the variables in the main function will need to be changed. On that note, depending on the data, If the units are different there is a boolean argument in the plot_data() function. If set to true you can change the number the data gets divided by to convert to fractional data in the plot_data() function. By default it is set to false, and the data gets divided by 1000000.
+
+The conversion to T47 and T63 resolution uses CDO remapcon command. It also should ignore water values as the remap is done when the 0.5 degree data is divided by the 0.5 land mask creating nan values on the ocean. It is then multiplied by the T47/T63 land mask to create the final T47/T63 resolution netcdf files. Note: multiplying the the T47/T63 netcdf file by the land mask did not get rid of all the "missing value" points. So I used cdo setmisstoc,0 to change the missing values to a constant 0.
+
+---++ How To Run
+
+First off, we need to create a netCDF file of the 0.5 degree data from 1850-2012. These files should have been created in the PFT extrapolation script. 
+   1 Download the [[%ATTACHURL%/extract_av1_t47_t63_data.sh][extract_av1_t47_t63_data.sh]] script and run it in some directory, for example, create a directory called av1_data and run the script inside that. 
+   2 Download the [[%ATTACHURL%/landmask_grid_areas_and_grid_templates.tar][landmask_grid_areas_and_grid_templates.tar]] file and store in some location. 
+   3 Modify the program variables in [[%ATTACHURL%/create_netcdf.py.txt][create_netcdf.py]] and [[%ATTACHURL%/convert_to_T47_T63_resolutions_and_plot.py.txt][convert_to_T47_T63_resolutions_and_plot]] such that everything points to the right directory/file and have correct string matching patterns.
+   4 Run the create_netcdf.py program. Note: this program runs the functions in the [[%ATTACHURL%/convert_to_T47_T63_resolutions_and_plot.py.txt][convert_to_T47_T63_resolutions_and_plot]] file, so need both scripts in the same directory.
+   5 This should create a netcdf file in the save directory.
+   6 Run the [[%ATTACHURL%/convert_to_T47_T63_resolutions_and_plot.py.txt][convert_to_T47_T63_resolutions_and_plot]] program and it should create a T47 and T63 resolution of the netcdf file.
+   * If everything went well then a you should netCDF files of T47 and T63 resolutions and the global area of each pft in table format with plots against the original 0.5 degree data.
+
+---++ Other side stuff
+
+These files have already been generated and are attached in the Files section at the bottom of the page. But if you need the scripts that generated them, then take a look at these:
+   * This  [[%ATTACHURL%/create_netCDF_one_level.py.txt][create_netCDF_one_level.py.txt]] program is used to convert a land mask at 0.5 degree text file to netcdf format such that you can use cdo commands.
+   * This [[%ATTACHURL%/get_t47_t63_land_mask.sh][get_t47_t63_land_mask.sh]] script is used to generate the T47 and T63 land mask files.
+
+---+ Files
+
+---++++ Main Script
+
+Need convert_to_T47_T63_resolutions_and_plot.py to run the create_netcdf.py script.
+   * [[%ATTACHURL%/create_netcdf.py.txt][create_netcdf_and_plots.py]]
+   * [[%ATTACHURL%/convert_to_T47_T63_resolutions_and_plot.py.txt][convert_to_T47_T63_resolutions_and_plot]]
+
+---++++ Land mask, grid areas, and T47/T63 grid template files
+
+This tar file contains land mask files for T47, T63, and 0.5 degree resolutions. Also has the grid areas for 0.5 degree, T47, and T63 and contains the grid templates for T47 and T63 for the conversion to netcdf using cdo.
+   * [[%ATTACHURL%/landmask_grid_areas_and_grid_templates.tar][landmask_grid_areas_and_grid_templates.tar]]
+
+
+---++++ AV1 script
+
+   * [[%ATTACHURL%/extract_av1_t47_t63_data.sh][extract_av1_t47_t63_data.sh]]
+
+---++++ Other files
+
+   * [[%ATTACHURL%/create_netCDF_one_level.py.txt][create_netCDF_one_level.py.txt]]
+   * [[%ATTACHURL%/get_t47_t63_land_mask.sh][get_t47_t63_land_mask.sh]]
+
+
+%META:FILEATTACHMENT{name="create_netcdf.py.txt" attachment="create_netcdf.py.txt" attr="" comment="new9" date="1395256589" path="create_netcdf.py" size="1693" stream="create_netcdf.py" tmpFilename="/tmp/HIpbYFUMCg" user="AndrewJackson" version="7"}%
+%META:FILEATTACHMENT{name="landmask_grid_areas_and_grid_templates.tar" attachment="landmask_grid_areas_and_grid_templates.tar" attr="" comment="land masks for 0.5 degree, T47, and T63 data. Grid area files for t47, t63. and t47. t63 grid templates" date="1397671662" path="landmask_grid_areas_and_grid_templates.tar" size="47595520" stream="landmask_grid_areas_and_grid_templates.tar" tmpFilename="/tmp/sn6UEiAyDE" user="AndrewJackson" version="4"}%
+%META:FILEATTACHMENT{name="extract_av1_t47_t63_data.sh" attachment="extract_av1_t47_t63_data.sh" attr="" comment="script that extracts av1 data" date="1394229734" path="extract_av1_t47_t63_data.sh" size="1503" stream="extract_av1_t47_t63_data.sh" tmpFilename="/tmp/0by12Oyf3v" user="AndrewJackson" version="3"}%
+%META:FILEATTACHMENT{name="create_netCDF_one_level.py.txt" attachment="create_netCDF_one_level.py.txt" attr="" comment="new" date="1395784503" path="create_netCDF_one_level.py" size="3164" stream="create_netCDF_one_level.py" tmpFilename="/tmp/PQszEGI5Nh" user="AndrewJackson" version="2"}%
+%META:FILEATTACHMENT{name="get_t47_t63_land_mask.sh" attachment="get_t47_t63_land_mask.sh" attr="" comment="" date="1394063303" path="get_t47_t63_land_mask.sh" size="926" stream="get_t47_t63_land_mask.sh" tmpFilename="/tmp/z01uVUmJuh" user="AndrewJackson" version="1"}%
+%META:FILEATTACHMENT{name="convert_to_T47_T63_resolutions_and_plot.py.txt" attachment="convert_to_T47_T63_resolutions_and_plot.py.txt" attr="" comment="new5" date="1397669965" path="convert_to_T47_T63_resolutions_and_plot.py" size="26078" stream="convert_to_T47_T63_resolutions_and_plot.py" tmpFilename="/tmp/DA0y9ZZtst" user="AndrewJackson" version="6"}%

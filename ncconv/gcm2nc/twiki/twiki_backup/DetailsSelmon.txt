@@ -1,0 +1,26 @@
+%META:TOPICINFO{author="SlavaKharin" date="1202936206" format="1.1" reprev="1.9" version="1.9"}%
+%META:TOPICPARENT{name="DiagnosticsPage"}%
+<verbatim>
+ccc selmon x m << CARD
+C*SELMON     12   02    YYYYMM
+CARD
+</verbatim>
+(select DJF, start with the first full season, last season may be incomplete)
+
+<verbatim>
+ccc selmon x m << CARD
+C*SELMON    -12   02    YYYYMM
+CARD
+</verbatim>
+(select all DJF)
+
+<verbatim>
+ccc selmon x m << CARD
+C*SELMON  -1201 0228YYYYMMDDHH    1
+CARD
+</verbatim>
+(select all days between Dec 1 and Feb 28)
+
+-- Main.SlavaKharin - 23 Oct 2006
+
+%META:TOPICMOVED{by="SlavaKharin" date="1202936187" from="Main.SelmonExample" to="Main.DetailsSelmon"}%

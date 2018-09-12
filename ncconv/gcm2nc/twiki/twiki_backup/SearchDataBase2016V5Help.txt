@@ -1,0 +1,66 @@
+%META:TOPICINFO{author="JamesAnstey" date="1466548202" format="1.1" reprev="1.5" version="1.5"}%
+%META:TOPICPARENT{name="RunnamesDatabase"}%
+[[RunnamesDatabase][Go to main runnames database page]]
+
+---+ Help / info / guidelines page for [[http://rundbwiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/SearchDataBase2016V5?cover=print][CCCma model runs database search engine]]
+
+---++ The basics
+
+You can navigate the search options using *mouse or keyboard*. See below for info on keyboard navigation (although we hope it's pretty intuitive). Here "clicking" means clicking with the left mouse key.
+
+A *search row* corresponds to searching for parameter=value in the database, e.g. Model="CanESM2". (The terms *"parameter"* and *"criteria"* are here used interchangeably.) Multiple values can be specified by typing a comma-separated list in the "Select value(s)" box, by clicking on the "Type Your Own" button at right. These combine as an *OR* condition: e.g. entering "CanESM2, <nop>CanAM4" searches  for Model="CanESM2" *OR* Model="CanAM4".
+
+Only one search row is displayed by default, but clicking the *"Add Criteria"* button will display a new row. Any number of rows can be created, and the "Delete" button at far right will remove a row. The rows combine as *AND* conditions, e.g. search for Model="CanESM2" *AND* Experiment="Historical". 
+
+*Available values* for a parameter are shown in the "Select value(s)" drop-down menu. 
+
+The available values in the "Select value(s)" drop-down are *automatically filtered* based on selections made in the other rows. E.g. if one row specifies Model="CanESM2" and a second row to search for "Project (e.g. MIP)" is then created, the drop-down for the "Project (e.g. MIP)" row will only show projects for which there are records in the database with Model="CanESM2" for that project. In other words, you can use this filtering feature to quickly find out what types of experiments have been done for a given model version, what model version was used for a given MIP, etc. 
+
+
+---++ Keyboard navigation
+
+%RED% Tab %ENDCOLOR% to jump forward between elements, %RED% Shift+Tab %ENDCOLOR% to jump backward.
+
+Hitting %RED% Enter %ENDCOLOR% at any time will launch the search. This does the same thing as clicking the big green "Search" button.
+
+Hitting %RED% Space %ENDCOLOR% when a button is active (e.g. "Type Your Own") is the same as clicking on that button.
+
+%RED% Ctrl+R %ENDCOLOR% (reload) will re-initialize the webpage. This does the same thing as clicking the big red "Reset" button.
+
+When page loads (%RED%Ctrl+R%ENDCOLOR% or %RED%Reset%ENDCOLOR%), active element becomes the "Select criteria" box. You can then select a search parameter by: </br>
+- using %RED%arrow%ENDCOLOR% keys to scroll through the options (note: the %RED%Down%ENDCOLOR% and %RED%Right Arrow%ENDCOLOR% keys both scroll down the list, and %RED%Up%ENDCOLOR% and %RED%Left Arrow%ENDCOLOR% keys both scroll up the list) </br>
+- type the first letter(s) of desired parameter (e.g. "m" for "Model", and it's not case sensitive) </br>
+- using %RED%Page Down%ENDCOLOR% or %RED%End%ENDCOLOR% to go to the last option, and likewise, %RED%Page Up%ENDCOLOR% or %RED%Home%ENDCOLOR% to go to the first option </br>
+
+Once a parameter is selected, use %RED%Tab%ENDCOLOR% to jump to the "Select value(s)" box, which is navigated in the same way. You can also mouse click on "Type Your Own" and then a cursor will appear in the "Select value(s)" box (to avoid the mouse: %RED%Tab%ENDCOLOR% to make "Type Your Own" the active element, then hit %RED%Space%ENDCOLOR%). Start typing, and autocomplete will show the valid completions. The %RED%Right Arrow%ENDCOLOR% key or %RED%Tab%ENDCOLOR% (not %RED%Enter%ENDCOLOR%!) will select a completion from the list that the autocomplete provides. A comma-separated list can be used to search for more than one value (combining values as an OR condition). 
+
+Note that %RED%Page Up/Down%ENDCOLOR% and %RED%Home/End%ENDCOLOR% will scroll the whole webpage up/down UNLESS the active element is one of the drop-down menus, in which case they'll navigate within that menu. 
+
+
+---++ Further info
+
+The *"Select criteria to display"* section indicates which parameters will be displayed in the results. The default selection includes any parameter that has been selected in a search row. "Run name (runid)" must always be included. If "Netcdf Path" is selected, the location of netcdf-converted output files on cetus will be displayed, provided that (1) there was sufficient information in the TWiki tables to generate the path, and (2) that the path exists on cetus.
+
+When search results are returned, there is an option to download them as a CSV file by clicking on *"Download Results"*. 
+
+The column titles in the search results have little arrows on them; clicking on one of these will *sort the search results* by that parameter.
+
+If a model run is part of an *ensemble*, as indicated by its Run Name (runid), then by default only the first ensemble member is shown in the results, but the "Index" column displays a little arrow next to the Index value. Clicking on the arrow expands the results to show all ensemble members, with green background for members following the first one.
+
+When the *"Search All Columns"* criteria is selected, all columns in the database that contain text will be searched for the value entered. Numeric fields are not searched. Numbers entered into the search are treated as text (and thus a search such as '1850 land cover' is valid). Currently, 'Duration' and 'Run Start Date' are stored as text, though (most) entries in these fields do look numeric, so these fields will be searched. The value entered is treated as a prefix for a word or phrase within the text. Suppose a given run had a field that was the text "This is an example value." then:
+   * 'example' would generate a match (a whole word can be matched)
+   * 'exam' would generate a match (the start of a word can be matched)
+   * 'ample' would NOT generate a match (the ending of a word can not be matched without the start)
+   * 'am' would NOT generate a match (the middle of a word is not matched - only prefixes or complete terms)
+   * 'an exam' would generate a match (searches can include spaces and are treated as a prefix for a phrase)
+   * 'is value' would NOT generate a match (this ordering of characters is actually not within the text at all as 'an example' is between 'is' and 'value') 
+
+
+
+---++ Comments
+
+You can request features, report bugs, or make any other comments at the *[[RunnamesDatabaseWishlist][runnames database wishlist page]]*. 
+
+<!-- 
+let's have no comments on this page - we want them on the wishlist page.
+%COMMENT%

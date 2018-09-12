@@ -1,0 +1,7 @@
+%META:TOPICINFO{author="LarrySolheim" date="1310518262" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="PhysicsDevelopment"}%
+[[%ATTACHURL%/Development_Cycle.pdf][[Preliminary notes on version control and update]]
+
+-- Main.LarrySolheim - 2011-07-12
+
+%META:FILEATTACHMENT{name="Development_Cycle.pdf" attachment="Development_Cycle.pdf" attr="" comment="" date="1310518226" path="Development_Cycle.pdf" size="149572" stream="Development_Cycle.pdf" tmpFilename="/tmp/D1dwcHXW4m" user="LarrySolheim" version="1"}%

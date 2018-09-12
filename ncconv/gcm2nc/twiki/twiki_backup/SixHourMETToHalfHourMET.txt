@@ -1,0 +1,56 @@
+%META:TOPICINFO{author="ConnerMcConkey" date="1400186338" format="1.1" version="1.3"}%
+---+ Six hour MET To Half Hour MET
+
+---+++ six_hourly_to_half_hourly.py
+   * [[%ATTACHURL%/six_hourly_to_half_hourly_T47.py.txt][six_hourly_to_half_hourly_T47.py.txt]]: python script for T47
+   * [[%ATTACHURL%/six_hourly_to_half_hourly_T63.py.txt][six_hourly_to_half_hourly_T63.py.txt]]: python script for T63
+
+This python script was created to convert 6hour MET files into half hour MET files.The MET files contain 112 years of data from 1901 to 2012; the 6 hour file have 4 lines per day and the half hourly have 48 lines per day. The MET files contain 7 measurements: sw radiation, lw radiation, precipitation, temperature, humidity, wind, and pressure. The half hourly data has been formatted to include the data and time for each line of data in the format hour, minute, day of year, and year.
+
+---+++++The program uses 4 different methods to produce the half hourly data:
+
+   1. linear interpolation - used for temperature, humidity, wind, and pressure
+   1. uniform distribution - used for lw radiation
+   1. random distribution  - used for precipitation
+   1. diurnal distribution - used for sw radiation
+
+---+++++Parameters to run the python script:
+
+   1. program - ./six_hourly_to_half_hourly.py
+   1. input file with path from home
+   1. output file with path from home
+
+---+++++Example: 
+=./six_hourly_to_half_hourly.py /home/010/Conner_McConkey_May_Aug_2014/6h_to_hh_MET/9_42_6h.MET /home/010/Conner_McConkey_May_Aug_2014/6h_to_hh_MET 09_42.MET=
+
+
+---+++++Input: 6 hour MET file
+<verbatim>
+      79629.7          235.47        0.814813         264.448      0.00169585         1.78015         99524.2
+       216274         229.156         0.32795         264.084      0.00166151         1.94141         99927.6
+      83781.9         220.937       0.0229053         263.506      0.00160158         2.66971          100053
+      79629.7         210.466      0.00616297          263.78      0.00162546         3.90417          100053
+      79629.7         211.099      0.00616297          265.09      0.00182985         4.56242         99905.3 
+</verbatim>
+
+---+++++Output: half hour MET file
+<verbatim>
+  0  0    1  1901     0.00   220.94    1.2725E-05    -9.49   1.616E-03    3.39   100053.00
+  0 30    1  1901     0.00   220.94    0.0000E+00    -9.47   1.618E-03    3.49   100053.00
+  1  0    1  1901     0.00   220.94    0.0000E+00    -9.45   1.619E-03    3.60   100053.00
+  1 30    1  1901     0.00   220.94    0.0000E+00    -9.43   1.621E-03    3.70   100053.00
+  2  0    1  1901     0.00   220.94    0.0000E+00    -9.40   1.623E-03    3.80   100053.00 
+</verbatim>
+
+---+++ convert_6h_2_hh_T47.sh
+   * [[%ATTACHURL%/convert_6h_2_hh_T47.sh][convert_6h_2_hh_T47.sh]]: shell script
+   * [[%ATTACHURL%/convert_6h_2_hh_T63_parallel.sh][convert_6h_2_hh_T63_parallel.sh]]: shell script
+
+This shell script is used to execute the python script for each MET file in a directory of 6 hour MET files. The script also generates the output file and specifies the output files' directory. This script runs the python scripts in parallel (by default 4), then waits until there completion to move and zip the 4 MET files.
+
+
+
+%META:FILEATTACHMENT{name="convert_6h_2_hh_T47.sh" attachment="convert_6h_2_hh_T47.sh" attr="" comment="shell script for T47" date="1400176540" path="convert_6h_2_hh_T47.sh" size="1580" stream="convert_6h_2_hh_T47.sh" tmpFilename="/tmp/3R3mfEUZC0" user="ConnerMcConkey" version="2"}%
+%META:FILEATTACHMENT{name="six_hourly_to_half_hourly_T47.py.txt" attachment="six_hourly_to_half_hourly_T47.py.txt" attr="" comment="python script for T47" date="1400176511" path="six_hourly_to_half_hourly_T47.py" size="14929" stream="six_hourly_to_half_hourly_T47.py" tmpFilename="/tmp/H9bEiin_rZ" user="ConnerMcConkey" version="1"}%
+%META:FILEATTACHMENT{name="six_hourly_to_half_hourly_T63.py.txt" attachment="six_hourly_to_half_hourly_T63.py.txt" attr="" comment="python script for T63" date="1400176561" path="six_hourly_to_half_hourly_T63.py" size="15029" stream="six_hourly_to_half_hourly_T63.py" tmpFilename="/tmp/9iEt2VNyV6" user="ConnerMcConkey" version="1"}%
+%META:FILEATTACHMENT{name="convert_6h_2_hh_T63_parallel.sh" attachment="convert_6h_2_hh_T63_parallel.sh" attr="" comment="shell script for T63" date="1400176592" path="convert_6h_2_hh_T63_parallel.sh" size="1380" stream="convert_6h_2_hh_T63_parallel.sh" tmpFilename="/tmp/CZvbuEh7WJ" user="ConnerMcConkey" version="1"}%

@@ -1,0 +1,173 @@
+%META:TOPICINFO{author="VivekArora" date="1413306625" format="1.1" version="1.6"}%
+<!--
+   * Set MyMessage=%URLPARAM{"MyMessage" encode="off"}%
+   * Set RUNNAME=%URLPARAM{"RUNNAME" encode="off"}%
+   * Set Type=%URLPARAM{"Type" encode="off"}%
+   * Set Duration=%URLPARAM{"Duration" encode="off"}%
+   * Set Scenario=%URLPARAM{"Scenario" encode="off"}%
+   * Set Parent=%URLPARAM{"Parent" encode="off"}%
+   * Set ParentRestartYear=%URLPARAM{"ParentRestartYear" encode="off"}%
+   * Set Model=%URLPARAM{"Model" encode="off"}%
+   * Set Project=%URLPARAM{"Project" encode="off"}%
+   * Set ExperimentID=%URLPARAM{"ExperimentID" encode="off"}%
+   * Set RTDVersion=%URLPARAM{"RTDVersion" encode="off"}%
+   * Set FreezingCycle=%URLPARAM{"FreezingCycle" encode="off"}%
+   * Set RunStartDate=%URLPARAM{"RunStartDate" encode="off"}%
+   * Set RunAccount=%URLPARAM{"RunAccount" encode="off"}%
+   * Set UserName=%URLPARAM{"UserName" encode="off"}%
+   * Set AddInfo=%URLPARAM{"AddInfo" encode="off" encode="off"}%
+   * Set ALLOWTOPICCHANGE = LarrySolheim, VivekArora
+
+   * Set PAGETITLE = %RUNNAME%'s details
+
+-->
+
+<script type="text/javascript">
+function show_confirm()
+{
+var r=confirm("Delete %RUNNAME%?");
+if (r==true)
+{
+  window.location = "http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/Vivek/runnames_database2/show_or_delete_then_show_whats_in_database_get.exe?RUNNAME=%RUNNAME%";
+}
+else
+{
+
+}
+}
+</script>
+
+<noautolink>
+
+<center>
+%INCLUDE{ "ShowDataBase2" section="MenuBar" }%
+
+<style type="text/css">
+input{
+color: #000000
+background: #fee3ad;
+border: 1px solid #777777;
+font-size:16px;
+font-weight:bold;
+}
+
+option{
+color: #000000
+background: #fee3ad;
+border: 1px solid #777777;
+font-size:16px;
+font-weight:bold;
+}
+
+textarea {
+	border-color: black;
+	border-style: solid;
+	border-width: thin;
+	padding: 3px;
+       font-size:16px;
+      font-weight:bold;
+}
+
+
+
+</style>
+
+</center>
+
+<hr>
+<center>
+---+ %RED% %MyMessage% %ENDCOLOR%
+<div style = "visibility:%IF{"'%MyMessage%' ~'*No*database*entry*for*'" then="hidden" else="inline"}%">
+<table border=0 cellpadding=0 cellspacing=1 width=90%>
+
+   <tr>
+   <td align=left>
+---+Details of the %BLUE% %RUNNAME% %ENDCOLOR% run 
+   </td>
+
+   <td align=right>
+    <font size='+1'>[[http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/TryDataBaseEdit2?MyMessage=&RUNNAME=%RUNNAME%&Type=%Type%&Duration=%Duration%&Scenario=%Scenario%&Parent=%Parent%&ParentRestartYear=%ParentRestartYear%&Model=%Model%&Project=%Project%&ExperimentID=%ExperimentID%&RTDVersion=%RTDVersion%&FreezingCycle=%FreezingCycle%&RunStartDate=%RunStartDate%&RunAccount=%RunAccount%&UserName=%UserName%&AddInfo=%AddInfo%][Edit %RUNNAME%'s details]] </font>
+    </td>
+    </tr>
+</table>
+
+<form action="/cgi-bin/twiki/ccc/Vivek/runnames_database2/update_database_row.exe" method=post>
+
+<table border="0" cellpadding=0 cellspacing=1 width=90% bgcolor='#dfdfdf'>
+<tr><td>
+<table border="0" cellpadding=5 cellspacing=3 width=100%>
+<tr  bgcolor='#eedfcc'>
+      <td width=30%>1. *Run Name* </td> 
+      <td><input type=hidden name="RUNNAME" value="%RUNNAME%" size=25> %RUNNAME% </td>
+</tr>
+<tr  bgcolor='#faebd7'>
+      <td>2. *Type* </td> 
+      <td><input type=hidden name="Type" value="%Type%" size=25> %Type% </td>
+</tr>
+<tr bgcolor='#eedfcc'>
+       <td>3. *Duration* </td>
+      <td><input type=hidden name="Duration" value="%Duration%" size=25> %Duration% </td>
+</tr>
+<tr bgcolor='#faebd7'>
+       <td>4. *Name of the future scenario* </td>
+      <td><input type=hidden name="Scenario" value="%Scenario%" size=25> %Scenario% </td>
+</tr>
+<tr bgcolor='#eedfcc'>
+     <td>5. *Parent Run* </td> 
+      <td>
+                 <input type=hidden name="Parent" value="%Parent%" size=25> %Parent%  </td>
+</tr>
+<tr bgcolor='#faebd7'>
+     <td>6. *Parent Restart Year* </td> 
+      <td>
+                 <input type=hidden name="ParentRestartYear" value="%ParentRestartYear%" size=25> %ParentRestartYear%  </td>
+</tr>
+<tr bgcolor='#eedfcc'>
+       <td>7. *Model* </td>
+      <td><input type=hidden name="Model" value="%Model%" size=25> %Model% </td> 
+</tr>
+<tr bgcolor='#faebd7'>
+       <td>8. *Project/Area* </td>
+      <td><input type=hidden name="Project" value="%Project%" size=25> %Project% </td>
+</tr>
+<tr bgcolor='#eedfcc'>
+       <td>9. *Experiment ID* </td>
+      <td><input type=hidden name="ExperimentID" value="%ExperimentID%" size=25> %ExperimentID% </td>
+</tr>
+<tr bgcolor='#faebd7'>
+       <td>10. *RTD Version* </td>
+     <td><a href="%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrncbn/runnames_database2_wiki/RTD_descriptions/%RUNNAME%_RTD_description.txt" literal="on"}%" target="_blank">%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrncbn/runnames_database2_wiki/RTD_descriptions/%RUNNAME%_RTD_description.txt" literal="on"}%</a> </td>
+</tr>
+<tr bgcolor='#eedfcc'>
+       <td>11. *FreezingCycle* </td>
+      <td><input type=hidden name="FreezingCycle" value="%FreezingCycle%" size=25> %FreezingCycle% </td> 
+</tr>
+<tr bgcolor='#faebd7'>
+       <td>12. *Run Start Date* </td>
+      <td><input type=hidden name="RunStartDate" value="%RunStartDate%" size=25> %RunStartDate% </td> 
+</tr>
+<tr bgcolor='#eedfcc'>
+       <td>13. *Account the simulation is run from* </td>
+      <td><input type=hidden name="RunAccount" value="%RunAccount%" size=25> %RunAccount% </td> 
+</tr>
+<tr bgcolor='#faebd7'>
+       <td>14. *Name of the person running the simulation* </td>
+      <td><input type=hidden name="UserName" value="%UserName%" size=25> %UserName% </td> 
+</tr>
+<tr bgcolor='#eedfcc' valign=top>
+      <td>15. *Additional Info:* </td>
+      <td>%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrncbn/runnames_database2_wiki/runs_descriptions/%RUNNAME%_run_description.txt"}% </td>
+</tr>
+</table>
+</td></tr></table>
+
+</form>
+</div>
+</center>
+
+
+
+
+</noautolink>
+
+

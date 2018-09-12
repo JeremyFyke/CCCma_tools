@@ -1,0 +1,74 @@
+%META:TOPICINFO{author="LarrySolheim" date="1444075075" format="1.1" version="1.7"}%
+%META:TOPICPARENT{name="LarrySolheim"}%
+---+++ <center>Model Job Submission &mdash; gcmsub and gcmjcl</center>
+A typical user supplied model submission job might be similar to this \
+%TWISTY{mode="div" showlink="Model job template" hidelink="Hide model job template"}%
+<verbatim>
+#!/bin/sh
+Define global shell variables
+# gcmsub inserts some header lines (e.g. defines jobname=gcmsub, inserts comjcl.cdk, ...)
+# and creates a local file named Execute_Script
+. gcmsub.dk
+cat > Model_Input <<'end_of_data'
+  ### parmsub ###
+  ### condef ###
+  ### update script ###
+  %c gcmjcl
+  ### update model ###
+  ### update sub ###
+end_of_data
+# endjcl executes the file Execute_Script that was created by gcmsub.dk
+. endjcl.cdk
+#end_of_job
+</verbatim>
+%ENDTWISTY%
+The file Execute_Script that is created by gcmsub in the user supplied submission job will do the following.
+   * source =multisub.cdk= and =parmxtrct.cdk=
+   * If samerun&ne;on then update model source code using directives from the Model_Input file
+   * If samerun&ne;on then perform gcmparm substitution (ie replace $...$ with job specific values)
+   * Update scripts using directives from the Model_Input file (=gcmjcl.dk= is included via the "%c gcmjcl" update directive)
+   * Create a local file named gcmjob that will contain the "gcmjcl" job %TWISTY{mode="span" showlink="...show details" hidelink="...hide details"}%
+      * Include the parmsub section from the users submission job
+      * Include the condef section from the users submission job
+      * Include the result of updating scripts (this will insert =gcmjcl.dk=)
+      * Optionally include PARM and PARC sections
+      * If samerun&ne;on then include updated model source code %ENDTWISTY%
+   * Submit the "gcmjcl" job to the batch queue
+
+When the "gcmjcl" job submitted from the user's model submission job runs it will perform the following tasks
+   * Create the file Execute_Script %TWISTY{mode="span" showlink="...show details" hidelink="...hide details"}%
+      * Define certain env variables (e.g. F77, LOMODEL, LOCOMM, ...)
+      * Compile AGCM and OGCM binaries if samerun&ne;on, otherwise copy the binaries from DATAPATH
+      * Run AGCM initialization decks on start up, otherwise access existing AN, RS, CS files from DATAPATH
+      * Save the gcmjob file created in gcmjcl to DATAPATH, replacing any existing saved gcmjob file
+      * Create a local file named "job" that will
+         * Create a tmp directory named $CCRNTMP/tmp${PID}_${HOSTID}_gcmjob0_${model} and change to it
+         * Access the saved gcmjob script and run it in the tmp directory
+      * Submit the file "job" created above to the batch queue
+      * Optionally copy gcmjob to ~/.queue/${model}_script %ENDTWISTY%
+   * Generate some input files for the AGCM (source =icntrldat.cdk=, =nlcjcl.cdk=, create intrac.dat)
+   * Create a local file named gcmjob that will run the model after being submitted to the batch queue %TWISTY{mode="span" showlink="...show details" hidelink="...hide details"}%
+      * Define a number of variables that may appear in the parmsub or condef parameter sections of the user's model submission job.
+        These variables will be passed along to subsequent invocations of gcmjob.
+      * Create the file Execute_Script1 &hellip;this will actually run the model %TWISTY{mode="span" showlink="...show details" hidelink="...hide details"}%
+         * Access files required to run the model (e.g. executables and input files)
+         * Loop over the the AGCM time step index KOUNT in increments of KSTEPS from KSTART to KFINAL
+            * Access restart files at the start of each loop iteration and then run the model
+         * Create a local file named "job" that will
+            * Create a tmp directory named $CCRNTMP/tmp${PID}_${HOSTID}_gcmjob0_${model} and change to it
+            * Access the saved gcmjob script and run it in the tmp directory but reset the KOUNT value
+         * Submit the file "job" created above to the batch queue %ENDTWISTY%
+      * Create the file Execute_Script2 &hellip;this will check if the AGCM has run successfully %TWISTY{mode="span" showlink="...show details" hidelink="...hide details"}%
+         * Check if the AGCM has run successfully by looking in the file "./Switches"
+         * If the AGCM has run successfully then exit with a zero exit status, otherwise exit with a non-zero exit status %ENDTWISTY%
+      * Create certain files required as model input at run time (e.g. modl0.dat, modl.dat, topcoupler.dat, ...)
+      * Source =endgcm.cdk=  %TWISTY{mode="span" showlink="...show details" hidelink="...hide details"}%
+         * Define shell variables crnt_monthd and crnt_year from the variable model
+         * Loop for the number of months in a single submission job and do the following on each iteration
+            * Run Execute_Script1
+            * If Execute_Script1 finishes with a non-zero exit status then run Execute_Script2 %TWISTY{mode="span" showlink="...note" hidelink="...hide note"}%
+               * if coupled == on then Execute_Script1 will always finish with a non-zero exit status %ENDTWISTY%
+            * Source =gcmnext.cdk= which will redefine shell variables crnt_monthd, crnt_year, kount, kfinal, model. \
+              On the last month in the loop save ${model}(ab|ob|an|...) to DATAPATH.
+         * If there were no errors in the above loop then resubmit ${crawork}_string to the batch queue %ENDTWISTY% %ENDTWISTY%
+   * Run the file Execute_Script that was created above

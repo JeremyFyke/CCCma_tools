@@ -1,0 +1,135 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1387409208" format="1.1" reprev="1.4" version="1.4"}%
+%META:TOPICPARENT{name="PhysicsDevelopment"}%
+---+++ Summary of Changes
+
+The GCL2000 data set for land properties has been replaced by CTEM. CTEM can either be run interactively or climatological boundary conditions from CTEM can be specified. In any case, the coupler needs to be used for simulations with the AGCM.
+
+CTEM produces a substantially higher bare ground fraction (http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/VegDiff). Consequently, parameterizations for bare ground albedo and dust emissions needed to be retuned for the frozen version of the model.
+
+---+++ Summary of Results
+
+The main change is that the land is noticeably warmer in simulations with *interactive CTEM* compared to simulations with GCL2000. This leads to drying over NH land (especially), less clouds, more positive budgets, reduced s/w cloud forcing, etc. The precipitation seems slightly better and the clear-sky planetary albedo (ie a proxy for surface albedo) has good and bad changes.
+
+Reductions in cloud albedo in JJA seem to coincide boreal forest regions and are not beneficial when compared to satellite data. This needs to be investigated in future model development cycles.
+
+Results with specified *CTEM boundary conditions* (http://wiki.cccma.ec.gc.ca/pubplots/ins108scc_t63/PDF/) are extremely similar to results with fully interactive CTEM (http://wiki.cccma.ec.gc.ca/pubplots/ins108sc_t63/PDF/). The budgets decrease slightly, from +1.38 W/m2 to +1.25 W/m2. 
+
+---+++ Selected Results
+
+Note: Results shown below are intermediate results which have not been tuned.
+
+%TWISTY{
+mode="div"
+showlink="Clear-sky planetary albedo"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<FONT SIZE=4>Clear-sky planetary albedo difference CTEM - GLC2000</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_jja-pa_gcm16_05_2003_2008_jja_anomaly152013308035744_1455567.ncgm_2013Dec180931_14095/11.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_djf-pa_gcm16_05_2003_2008_djf_anomaly152013308035857_1363772.ncgm_2013Dec180932_14598/11.gif" alt="none" width='500' /> |
+<FONT SIZE=4>Clear-sky planetary albedo difference vs. Obs</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_jja-obs_anomaly152012325014739_18941.ncgm_2013Dec181514_23369/11.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_djf-obs_anomaly152012325014759_26212.ncgm_2013Dec181515_23854/11.gif" alt="none" width='500' /> |
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="All-sky planetary albedo"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<FONT SIZE=4>All-sky planetary albedo difference CTEM - GLC2000</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_jja-pa_gcm16_05_2003_2008_jja_anomaly152013308035744_1455567.ncgm_2013Dec180931_14095/10.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_djf-pa_gcm16_05_2003_2008_djf_anomaly152013308035857_1363772.ncgm_2013Dec180932_14598/10.gif" alt="none" width='500' /> |
+<FONT SIZE=4>All-sky planetary albedo difference vs. Obs</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_jja-obs_anomaly152012325014739_18941.ncgm_2013Dec181514_23369/10.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_djf-obs_anomaly152012325014759_26212.ncgm_2013Dec181515_23854/10.gif" alt="none" width='500' /> |
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Shortwave cloud radiative forcing"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<FONT SIZE=4>Shortwave cloud radiative forcing difference CTEM - GLC2000</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_jja-pa_gcm16_05_2003_2008_jja_anomaly152013308035744_1455567.ncgm_2013Dec180931_14095/14.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_djf-pa_gcm16_05_2003_2008_djf_anomaly152013308035857_1363772.ncgm_2013Dec180932_14598/14.gif" alt="none" width='500' /> |
+<FONT SIZE=4>Shortwave cloud radiative forcing difference vs. Obs</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_jja-obs_anomaly152012325014739_18941.ncgm_2013Dec181514_23369/14.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_djf-obs_anomaly152012325014759_26212.ncgm_2013Dec181515_23854/14.gif" alt="none" width='500' /> |
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Screen level temperarture"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<FONT SIZE=4>Screen level temperature difference CTEM - GLC2000</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_jja-pa_gcm16_05_2003_2008_jja_anomaly152013308035744_1455567.ncgm_2013Dec180931_14095/18.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_djf-pa_gcm16_05_2003_2008_djf_anomaly152013308035857_1363772.ncgm_2013Dec180932_14598/18.gif" alt="none" width='500' /> |
+<FONT SIZE=4>Screen level temperature difference vs. Obs</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_jja-obs_anomaly152012325014739_18941.ncgm_2013Dec181514_23369/18.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_djf-obs_anomaly152012325014759_26212.ncgm_2013Dec181515_23854/18.gif" alt="none" width='500' /> |
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Precipitable water"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<FONT SIZE=4>Precipitable water difference CTEM - GLC2000</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_jja-pa_gcm16_05_2003_2008_jja_anomaly152013308035744_1455567.ncgm_2013Dec180931_14095/19.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_djf-pa_gcm16_05_2003_2008_djf_anomaly152013308035857_1363772.ncgm_2013Dec180932_14598/19.gif" alt="none" width='500' /> |
+<FONT SIZE=4>Precipitable water difference vs. Obs</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_jja-obs_anomaly152012325014739_18941.ncgm_2013Dec181514_23369/19.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_djf-obs_anomaly152012325014759_26212.ncgm_2013Dec181515_23854/19.gif" alt="none" width='500' /> |
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Precipitation"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<FONT SIZE=4>Precipitation difference CTEM - GLC2000</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_jja-pa_gcm16_05_2003_2008_jja_anomaly152013308035744_1455567.ncgm_2013Dec180931_14095/5.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_djf-pa_gcm16_05_2003_2008_djf_anomaly152013308035857_1363772.ncgm_2013Dec180932_14598/5.gif" alt="none" width='500' /> |
+<FONT SIZE=4>Precipitation difference vs. Obs</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_jja-obs_anomaly152012325014739_18941.ncgm_2013Dec181514_23369/5.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/gcm16_37_t63/urml_pc_gcm16_37_2003_2008_djf-obs_anomaly152012325014759_26212.ncgm_2013Dec181515_23854/5.gif" alt="none" width='500' /> |
+
+%ENDTWISTY%
+
+-- Main.KnutVonSalzen - 2013-12-17

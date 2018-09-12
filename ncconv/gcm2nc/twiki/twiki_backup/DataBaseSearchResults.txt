@@ -1,0 +1,48 @@
+%META:TOPICINFO{author="SimonGriffith" date="1329526260" format="1.1" version="1.12"}%
+<!--
+   * Set ALLOWTOPICCHANGE = SimonGriffith, VivekArora
+-->
+<!--
+   * Set MyMessage=%URLPARAM{"MyMessage" encode="off"}%
+   * Set RUNNAME=%URLPARAM{"RUNNAME" encode="off"}%
+   * Set Type=%URLPARAM{"Type" encode="off"}%
+   * Set Duration=%URLPARAM{"Duration" encode="off"}%
+   * Set Scenario=%URLPARAM{"Scenario" encode="off"}%
+   * Set Parent=%URLPARAM{"Parent" encode="off"}%
+   * Set ParentRestartYear=%URLPARAM{"ParentRestartYear" encode="off"}%
+   * Set Model=%URLPARAM{"Model" encode="off"}%
+   * Set Project=%URLPARAM{"Project" encode="off"}%
+   * Set ExperimentID=%URLPARAM{"ExperimentID" encode="off"}%
+   * Set RTDVersion=%URLPARAM{"RTDVersion" encode="off"}%
+   * Set FreezingCycle=%URLPARAM{"FreezingCycle" encode="off"}%
+   * Set RunStartDate=%URLPARAM{"RunStartDate" encode="off"}%
+   * Set RunAccount=%URLPARAM{"RunAccount" encode="off"}%
+   * Set AddInfo=%URLPARAM{"AddInfo" encode="off"}%
+   * Set AllCol=%URLPARAM{"AllCol" encode="off"}%
+ 
+-->
+
+<center>
+%INCLUDE{ "ShowDataBase" section="MenuBar" }%
+<hr>
+---+++++ %MyMessage%
+</center>
+
+<noautolink>
+
+%INCLUDE{"SearchDataBase" section="SearchMenu"}%
+
+
+---+ Results
+
+%BLUE%  <font size="+1">  %INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrncbn/runnames_database/search_hits.txt"}%  </font> %ENDCOLOR%
+
+
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrncbn/runnames_database/database_query.txt"}%
+
+</noautolink>
+
+
+
+%META:FILEATTACHMENT{name="edit.png" attachment="edit.png" attr="" comment="" date="1324333798" path="edit.png" size="403" stream="edit.png" tmpFilename="/tmp/EjN_GidJN4" user="BraydonDeWit" version="1"}%
+%META:FILEATTACHMENT{name="graph.png" attachment="graph.png" attr="" comment="" date="1328322273" path="graph.png" size="901" stream="graph.png" tmpFilename="/tmp/XWXC62kSq0" user="VivekArora" version="3"}%

@@ -1,0 +1,24 @@
+#!/bin/sh
+set -e
+# Ocean Grid-Cell Volume
+#grido gz BETA DA DX DY DZ, BETA*DA*DZ,
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+desc=$2
+out=$3
+
+release desc
+access  desc ${pfx}_${desc}
+
+grido desc beta da dx dy dz
+$RTEXTBLS/lopgm_o4xa/gmlt dz da daz
+$RTEXTBLS/lopgm_o4xa/mlt daz beta ${pfx}_${out}
+#$RTEXTBLS/lopgm_o4xa/mlt daz beta vol
+#echo "C*FMSKPLT         -1 NEXT   GT      0.00    1     1.E38    1" | ccc fmskplt vol ${pfx}_${out}
+
+release desc beta da dx dy dz daz

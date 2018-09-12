@@ -1,0 +1,117 @@
+%META:TOPICINFO{author="YiranPeng" date="1367533646" format="1.1" version="1.77"}%
+-- Main.YiranPeng - 30 Dec 2008
+
+---++ Lunch Time Seminar
+
+---+++ Time and Location
+
+* Time: Thursday noon 12:00 - 13:00
+
+* Location: Room A319 at Bob Wright Center
+
+---+++ Upcoming Talks (contact with [[mailto:yiran.peng@ec.gc.ca][Yiran_Peng]] )
+
+---++++ 2013 Fall
+
+| Date  | Speaker  |
+
+---+++ Previous Talks
+
+---++++ 2013 Spring
+| Date  | Speaker  | Title of talk |
+| 18 Apr | Carsten Abraham | Modelling light penetration in sea ice |
+| 2 May | Kelly McCusker | Climate response to stratospheric solar radiation management |
+
+%TWISTY{
+mode="div"
+showlink="Previous Talks"
+hidelink="Hide Previous Talks"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}% <br />
+
+---++++ 2012 Fall
+| Date  | Speaker  | Title of talk |
+| 1 Nov | Yiran Peng | An analysis of the simulated historical terrestrial carbon budget for the province of British Columbia |
+| 8 Nov | Norm McFarlane | Progress on Development of a TKE-based Atmospheric Boundary-Layer Scheme |
+| 22 Nov | Nathan Gillett | Attribution of observed sea level pressure trends to greenhouse gas, aerosol and ozone changes |
+| 29 Nov | Jiangnan Li | Evaluation of aerosol semi-direct radiative forcing in CanAM4 |
+| 6 Dec | Slava Kharin | Multi-model statistics for ensembles of different sizes |
+| 12 Dec | George Boer | Decadal predictability and forecast skill |
+
+---++++ 2011 Fall
+| Date  | Speaker  | Title of talk |
+| 10 Nov | Nadja Steiner | Gas fluxes in ice covered regions &ndash; do climate modellers need to care? - A view from the Canadian Earth System Model (CanESM2) |
+| 1 Dec | Nathan Gillett | Assessing the causes of observed atmospheric circulation changes using CMIP5 simulations |
+| 8 Dec | Bill Merryfield | Recent progress in seasonal to decadal forecasting at CCCma |
+
+---++++ 2011 Spring
+| Date  | Speaker  | Title of talk |
+| 20 Jan | John Scinocca | Ozone time series analysis in the 2010 SPARC ozone report |
+| 17 Feb | Francis Zwiers | Detection and attribution of changes in extremes - current approaches |
+| 21 Apr | Knut von Salzen | Short-term cloud feedbacks in CanAM4 |
+| 5 May | George Boer | Land and Ocean Temperature Change under Global Warming |
+
+---++++ 2010 Fall
+| Date  | Speaker  | Title of talk |
+| 14 Oct | Fabian Lienert | CCCma seasonal to decadal prediction of North Pacific sea surface temperature variability |
+| 21 Oct | Cathy Reader | The Effect of Ozone Depletion and Greenhouse Gas Warming on the Southern Ocean in Coupled Transient Simulations using the CMAM Middle Atmosphere Chemistry Climate Model |
+| 4 Nov | Nathan Gillett | Testing the consistency of simulated and observed temperature trends over the past 30 years: Do climate models warm too much? |
+| 25 Nov | Nadja Steiner | Time Management and Work-Life Balance |
+| 2 Dec | Slava Kharin | The impact of model fidelity on seasonal predictive skill |
+| 16 Dec | James Anstey | Modelling the quasi-biennial oscillation of tropical stratospheric winds: results from the Canadian Middle Atmosphere Model |
+
+---++++ 2010 Spring
+| Date  | Speaker  | Title of talk |
+| 21 Jan | Nadja Steiner | A view of the Arctic Ocean in the Canadian Earth System Model with a grain of Arctic Ocean Acidification  |
+| 11 Feb | George Boer | Carbon feedbacks in the climate system |
+| 18 Feb | Vivek Arora | Uncertainty of historical LUC emissions estimated using CanESM1 |
+| 25 Feb | Trevor Murdock | RCM historical simulations and future projections for BC from the North American Regional Climate Change Assessment Project (NARCCAP) |
+| 18 Mar | Charles Curry | Changes in 21st Century Climate and Carbon Balance as Simulated by the Canadian Earth System Model CanESM1 |
+| 25 Mar | Rong Li | The coupling of CTEM with CLASS3.4: How the mosaic representation of vegetation affects the carbon balance |
+| 1 Apr | Jim Christian | The ocean carbon cycle in the Canadian earth system model: some recent developments |
+| 29 Apr | Knut von Salzen | Recent Advances in Modelling of Aerosol and Clouds at CCCma: Introducing PAM |
+| 6 May | Ken Denman | Ocean acidification and geoengineering of our climate |
+| 13 May | Bill Merryfield | CCCma subseasonal to decadal climate forecasting |
+
+---++++ 2009 Fall
+| Date  | Speaker  | Title of talk |
+| 1 Oct  | Adam Monahan | Empirical Orthogonal Functions: The Medium is the Message  |
+| 8 Oct  | Daniel Godlovitch | Monte Carlo Modelling of Sea Ice Population Dynamics |
+| 22 Oct | Gerd Buerger | Expanded Downscaling of weather and climate |
+| 29 Oct | James Anstey | Simulating the quasi-biennial oscillation (QBO) in the Canadian Middle Atmosphere Model (CMAM) |
+| 5 Nov  | Kirsten Zickfeld | Nonlinearity of carbon cycle feedbacks |
+| 12 Nov | Katrina Bennett | Uncertainties in Hydrologic and Climate Change Impact Analyses in a Headwater Basin of the Peace River Watershed |
+| 19 Nov | Fabian Lienert | The PDO and Its Relation to ENSO in an Ensemble of AOGCMs |
+| 26 Nov | Ken Denman | Marine Ecosystems in a Changing Climate |
+| 3 Dec | Nathan Gillett | Irreversible climate change: Climate evolution following a complete cessation of carbon dioxide emissions |
+
+---++++ 2009 Spring
+| Date  | Speaker  | Title of talk |
+| 15 Jan  | Katrina Bennett  | Hydrologic Modelling: Applying the Variable Infiltration Capacity Model in BC Watersheds |
+| 22 Jan  | Cathy Reader  | Simulations of Catastrophic Sea-ice Collapse and its Effect on Arctic Ozone |
+| 29 Jan  | George Boer  | What are the prospects for decadal prediction? |
+| 5 Feb  | Jiangnan Li  | Solar radiative effect of CH4, what IPCC missed  |
+| 19 Feb | Bill Merryfield  | Likelihood and predictability of cooling episodes in a warming climate |
+| 26 Feb | Norm McFarlane  | Ozone depletion and Climate Change - the world avoided |
+| 19 Mar | Laura Bianucci  | Low oxygen and acidification on Vancouver Island Shelf |
+| 26 Mar | Knut von Salzen  | Representation of clouds and aerosol indirect effects in AGCM4 |
+| 2 Apr  | Yiran Peng  | Aerosol dispersion effect on cloud droplet size distribution and aerosol indirect effect |
+| 9 Apr  | Slava Kharin  | Exploiting temporal and spatial dependence in a statistical forecast improvement scheme |
+| 16 Apr | Martin Fyfe  | Exploring the Use of Daily Data for HFP2 |
+| 23 Apr | Kirsten Zickfeld  | Setting cumulative emissions targets to reduce the risk of dangerous climate change |
+| 30 Apr | Jim Christian  | The Southern Ocean carbon source/sink |
+| 7 May  | Aquila Flower  | Assessing the potential impacts of climate change on spruce and Douglas fir forests in BC using bioclimatic envelope models |
+| 14 May | Xiaoyi Yang  | Arctic warming, poleward energy transport and weakening of the North American trough |
+
+---++++ 2008 Fall
+| Date  | Speaker  | Title of talk |
+| 30 Oct | Charles Curry | Exploring present and future Southern BC wind climatology with a Regional Climate Model |
+| 6 Nov | Vivek Arora | The 20th century carbon budget as simulated with CCCma's first generation earth system model (CanESM1) |
+| 13 Nov | Alexey Karpechko | Southern Annular Mode in CMIP3 models: climate impacts and trend |
+| 20 Nov | John Sinocca | The impact of gravity-wave drag on climate change |
+| 27 Nov | Nathan Gillett | Observational constraints on carbon-climate feedbacks |
+| 4 Dec | Nadja Steiner | Sea-Ice in the CCCma GCM - Status and Outlook & Coupling the Marine and Atmospheric Sulphur cycles in 1-D |
+| 11 Dec | Ajaya Mohan | Simulation of tropical intraseasonal variability (MJO) in CCCma models |
+
+%ENDTWISTY%

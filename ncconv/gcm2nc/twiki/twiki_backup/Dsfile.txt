@@ -1,0 +1,10 @@
+%META:TOPICINFO{author="DuoYang" date="1263594059" format="1.1" reprev="1.5" version="1.5"}%
+%META:TOPICPARENT{name="NewDiagnosticPackage"}%
+| *CCCma Name/NEW* | *IPCC Name* | *Variable Definitions/long name* | *CCCma Units* | *IPCC Unit* | *Dim* | *Sample Time Series File Names* | *Comments* |
+|TEMP|ta |Air Temperature |K |K | 3D|sc_cbj_2001_2010_ds_temp| 6h |
+|U|ua |Eastward Wind  |m s-1 |m s-1 |3D| sc_cbj_2001_2010_ds_u| 6h |
+|V|va |Northward Wind |m s-1 |m s-1 |3D|sc_cbj_2001_2010_ds_v| 6h |
+|SHUM|hus |Specific Humidity |kg/kg |1 |3D |sc_cbj_2001_2010_ds_shum| 6h |
+|PS|ps |Surface Air Pressure | |Pa |2D |sc_cbj_2001_2010_ds_ps| PS*100, 6h |
+
+-- Main.DuoYang - 2009-12-16

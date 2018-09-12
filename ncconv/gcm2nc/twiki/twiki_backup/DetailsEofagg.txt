@@ -1,0 +1,12 @@
+%META:TOPICINFO{author="SlavaKharin" date="1202934392" format="1.1" reprev="1.3" version="1.3"}%
+%META:TOPICPARENT{name="DiagnosticsPage"}%
+<verbatim>
+ccc eofagg eof pc gg <<CARD
+C*EOFAGG      5
+CARD
+</verbatim>
+Calculate =gg(j,t)=Sum(eof(j,i)*pc(t,i),i=1..5)=
+
+-- Main.SlavaKharin - 24 Oct 2006
+
+%META:TOPICMOVED{by="SlavaKharin" date="1202934377" from="Main.EofaggExample" to="Main.DetailsEofagg"}%

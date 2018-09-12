@@ -1,0 +1,36 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1387327406" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="PhysicsDevelopment"}%
+---+++ Summary of Changes
+
+Calculations of DMS fluxes in CanAM4.1 and earlier versions were based on the approach in ECHAM from the late 1990's, as described by <a href="%ATTACHURLPATH%/feichter_sulphur_cycle_ECHAM_1996.pdf">Feichter et al. (1996)</a>. Since then, an updated climatological data set for DMS concentrations in the ocean has become available. In addition, most models now use different parameterizations for air-sea fluxes. 
+
+The following revisions were made:
+
+   * Replace developmental version of ocean DMS data set from <a href="%ATTACHURLPATH%/Kettle_DMS_1999.pdf">Kettle et al. (1999)</a> by climatological data set by <a href="%ATTACHURLPATH%/lana_DMS_climatology_2011.pdf">Lana et al. (2010)</a>
+   * Replace Schmidt number in parameterization of air-sea flux based on parameterization from <a href="%ATTACHURLPATH%/bates_dms_flux_1987.pdf">Bates et al. (1987)</a> by <a href="%ATTACHURLPATH%/saltzmann_DMS_parameterization_schmidt_number_1993.pdf">Saltzman et al. (1993)</a>
+   * Parameterization of piston velocity according to Liss and Merlivat (1986) replaced by parameterization from <a href="%ATTACHURLPATH%/nightingale_DMS_parameterization_gas_transfer_velocity_2000.pdf">Nightingale et al. (2000)</a> 
+   * Modified transfer velocity according to <a href="%ATTACHURLPATH%/mcgillis_DMS_emissions_parameterization_gas_transfer_velocity_2000.pdf">McGillis et al. (2000)</a> 
+
+---+++ Summary of Results
+
+Minor changes for temperatures, humidity, clouds etc., probably within natural variability. However, sulphate concentrations change locally as described below.
+
+---+++ Selected Results
+
+<FONT SIZE=4>Sulphate burdens for JJA (kg/m2)</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *with improvements for DMS* | *control* |
+| <img src="%ATTACHURLPATH%/vec02a_so4.png" alt="none" width='500' /> | <img src="%ATTACHURLPATH%/vec01a_so4.png" alt="none" width='500' /> |
+Model changes cause sulphate burdens to nearly double over Southern Ocean. Very small differences for aerosol source regions.
+
+-- Main.KnutVonSalzen - 2013-12-17
+
+%META:FILEATTACHMENT{name="vec02a_so4.png" attachment="vec02a_so4.png" attr="" comment="Sulphate burden after improvements" date="1387325160" path="vec02a_so4.png" size="93203" stream="vec02a_so4.png" tmpFilename="/tmp/ds6VkWwFOM" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="vec01a_so4.png" attachment="vec01a_so4.png" attr="" comment="Sulphate burden in original model" date="1387325190" path="vec01a_so4.png" size="90337" stream="vec01a_so4.png" tmpFilename="/tmp/rh8wcll_fT" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="lana_DMS_climatology_2011.pdf" attachment="lana_DMS_climatology_2011.pdf" attr="" comment="Lana et al. (2010)" date="1387326078" path="lana_DMS_climatology_2011.pdf" size="2105631" stream="lana_DMS_climatology_2011.pdf" tmpFilename="/tmp/GHBXoHfHwp" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="Kettle_DMS_1999.pdf" attachment="Kettle_DMS_1999.pdf" attr="" comment="Kettle et al. (1999)" date="1387326119" path="Kettle_DMS_1999.pdf" size="5004355" stream="Kettle_DMS_1999.pdf" tmpFilename="/tmp/JivoUvKHNW" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="saltzmann_DMS_parameterization_schmidt_number_1993.pdf" attachment="saltzmann_DMS_parameterization_schmidt_number_1993.pdf" attr="" comment="Saltzmann et al. (1993)" date="1387326152" path="saltzmann_DMS_parameterization_schmidt_number_1993.pdf" size="570760" stream="saltzmann_DMS_parameterization_schmidt_number_1993.pdf" tmpFilename="/tmp/vyBGFy8qXa" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="mcgillis_DMS_emissions_parameterization_gas_transfer_velocity_2000.pdf" attachment="mcgillis_DMS_emissions_parameterization_gas_transfer_velocity_2000.pdf" attr="" comment="McGillis et al. (2000)" date="1387326180" path="mcgillis_DMS_emissions_parameterization_gas_transfer_velocity_2000.pdf" size="615145" stream="mcgillis_DMS_emissions_parameterization_gas_transfer_velocity_2000.pdf" tmpFilename="/tmp/oh0A9dqbSd" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="nightingale_DMS_parameterization_gas_transfer_velocity_2000.pdf" attachment="nightingale_DMS_parameterization_gas_transfer_velocity_2000.pdf" attr="" comment="Nightingale et al. (2000)" date="1387326209" path="nightingale_DMS_parameterization_gas_transfer_velocity_2000.pdf" size="1455886" stream="nightingale_DMS_parameterization_gas_transfer_velocity_2000.pdf" tmpFilename="/tmp/xKj8nusii7" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="feichter_sulphur_cycle_ECHAM_1996.pdf" attachment="feichter_sulphur_cycle_ECHAM_1996.pdf" attr="" comment="Feichter et al. (1996)" date="1387326423" path="feichter_sulphur_cycle_ECHAM_1996.pdf" size="1334917" stream="feichter_sulphur_cycle_ECHAM_1996.pdf" tmpFilename="/tmp/Z0A57Wrxnk" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="bates_dms_flux_1987.pdf" attachment="bates_dms_flux_1987.pdf" attr="" comment="Bates et al. (1987)" date="1387326457" path="bates_dms_flux_1987.pdf" size="956911" stream="bates_dms_flux_1987.pdf" tmpFilename="/tmp/swycyaq2vv" user="KnutVonSalzen" version="1"}%

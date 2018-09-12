@@ -1,0 +1,5 @@
+%META:TOPICINFO{author="OlegSaenko" date="1372894532" format="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+ Ocean Modelling and Analysis Meeting, July 02, 2013 @13:15<br /><br />On the agenda:<br /><br />1. More on the NEMO-AGCM serial coupling.<br /><br />____________________________________________<br /><br />Summary: <br /><br />It appears that we should be able to construct a coupled NEMO-AGCM model which would be based on the serial coupling idea (for more details, see http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/OGCMClimateMeeting20130625). Warren has been able to re-run the most recent version of the AGCM and sort out the forcing it needs, whereas Duo will keep working on the interpolation of NEMO SST to the AGCM grid. <br /><br />Once all the steps, outlined in http://wiki.cccma.ec.gc.ca/twiki/pub/Main/OGCMClimateMeeting20130625/NEMO-AGCM_serial_coupling.pdf, are tested "offline", Warren will try to put them together. 
+
+-- Main.OlegSaenko - 2013-07-03

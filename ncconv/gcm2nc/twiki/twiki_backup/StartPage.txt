@@ -1,0 +1,271 @@
+%META:TOPICINFO{author="NeilSwart" date="1528147583" format="1.1" version="1.333"}%
+%TWISTY{showlink="Table of Contents..." hidelink="Hide Table of Contents" remember="on"}% %TOC% %ENDTWISTY%
+
+---+++ Working Groups
+
+[[AGCMTuningforCMIP6][AGCM Tuning for CMIP6]] <br/>
+[[CanESM5Development][CanESM5 development]] <br/>
+[[SeasonalForecast][Seasonal/Interannual Prediction]] (contact: [[mailto:Bill.Merryfield@canada.ca][Bill_Merryfield]])<br /> 
+[[ESMDevelopment][Earth System Model Development]] ESM model development group (contact: [[mailto:john.scinocca@ec.gc.ca][John Scinocca]])<br /> 
+[[RegionalModel][Regional Climate Modelling]] (contact: [[mailto:John.Scinocca@canada.ca][John Scinocca]])<br />
+[[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/CLASSCTEMDevelopment][CLASS and CTEM development meetings]] <br>
+[[PhysicsDevelopment][Physics Model Development]] Atmospheric and land surface process physics model development groups (contact: [[mailto:Knut.vonSalzen@ec.gc.ca][Knut von Salzen]])<br /> 
+[[NemoDevelopment][NEMO Development]] (contact: [[mailto:neil.swart@canada.ca][Neil Swart]])<br /> 
+[[TechnicalDevelopment][Technical Development]] (contact: [[mailto:neil.swart@canada.ca][Neil Swart]])<br /> 
+[[OGCM Climate group][Ocean Modelling and Analysis]] (contact: [[mailto:Oleg.Saenko@ec.gc.ca][Oleg Saenko]])<br /> 
+[[OGCMCarbonGroup][Ocean Carbon Group]] (contact: [[mailto:Jim.Christian@ec.gc.ca][Jim Christian]])<br />
+[[ApplicationAnalysisMeetings][Applications and Analysis]] (contact: [[mailto:John.Fyfe@ec.gc.ca][John Fyfe]])<br /> 
+[[OccupationalHealthandSafety][CCCma Occupational Health and Safety Committee minutes]] (contact: [[mailto:Warren.Lee@canada.ca][Warren Lee]])<br /> 
+
+[[OldWorkingGroups][Old working groups (pre-CMIP6)]] 
+
+---+++ SC Conversion 2017
+   * [[TechnicalDevelopmentConversion2017][Tips and tricks]]
+   * [[TechnicalDevelopmentConversion2017-nemo-maestro-instructions][NEMO maestro instructions (ocean-only)]]
+   * [[SampleCanSIPSRunforCray][Sample of a converted-for-Cray CanSIPS run on Hare]]
+
+---+++ CCCma Group Meeting Presentations
+
+   * [[EsmWorkshops][ESM Workshop presentations 2008]] (contact: [[mailto:ken.denman@ec.gc.ca][Ken_Denman]])<br /> 
+   * [[CanESM2012Freezing][CanESM 4.1 June 2012 Freezing meeting]]<br /> 
+   * [[CanESM2013Freezing][CanESM 4.2 December 19, 2013 Freezing Meeting]]<br />
+   * [[CRDEarthSystemScienceMeetingMarch2017][ CRD Earth System Science Meeting March 14-15, 2017 Victoria B.C.]]<br />
+
+
+<!-- Documentation -------------->
+---+++ Model Documentation
+
+   * [[ModelRuns][Details of official model runs]] <nop>CanESM, <nop>CanCM, <nop>CanAM, <nop>CanOM, (contact: [[mailto:Warren.Lee@ec.gc.ca][Warren_Lee]])
+   * [[http://www.cccma.ec.gc.ca/ctem/][CTEM Documentation]] Canadian Terrestrial Ecosystem Model (contact: [[mailto:Vivek.Arora@ec.gc.ca][Vivek_Arora]])
+   *  [[CTEM Discussion Page]] (contact: [[mailto:joe.melton@ec.gc.ca][Joe Melton]])
+   * [[AgcmIImod][AGCM II]] AGCM II Model
+   * [[AgcmIIImod][AGCM III]] AGCM III Model
+   * [[AgcmEnergyBudget][AGCM Energy Budget]] AGCM Energy Budget Diagrams (contact: [[mailto:Slava.Kharin@ec.gc.ca][Slava_Kharin]])
+   * [[Rcmmod][RCM]] Regional Climate Model
+   * [[AgcmIIImodVariables][AGCM III Variables]] Dictionary of AGCM III Model Output Variables
+   * [[AgcmIVmodVariables][AGCM IV Variables]] Dictionary of AGCM IV Model Output Variables (contact: [[mailto:Mike.Lazare@ec.gc.ca][Mike_Lazare]])
+   * [[OGCMVariablesGZ][OGCM/CMOC GZ file variables]] Dictionary of OGCM GZ file (model output) files. (contact: [[mailto:Warren.Lee@ec.gc.ca][Warren_Lee]])
+   * [[GEMCLIMDoc][GEMCLIM Documentation]] How to Run Model and Diagnostics for GEM with CCCma Physics (contact: [[mailto:Mike.Lazare@ec.gc.ca][Mike_Lazare]])
+   * [[http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/search_source][%ICON{searchtopic}% Search through !CCCma source code or file names for a specific pattern]] (contact: [[mailto:Larry.Solheim@ec.gc.ca][Larry_Solheim]])
+   * [[NEMODoc][NEMO Development]] (contact: [[mailto:Duo.Yang@ec.gc.ca][Duo_Yang]])
+   * [[CouplerMain][Coupler]] (contact: [[mailto:Larry.Solheim@ec.gc.ca][Larry_Solheim]])
+   * [[RIverRouting_and_Spreading][River Routing and River Spreading  (Notes from Vivek and Warren)]]
+   * [[CanAM_GEMdocumentation][CanAM_GEM documentation]] (contact: [[mailto:Cynthia.Whaley@canada.ca][Cynthia_Whaley]])
+   * [[CCCmaTechnicalReports][CCCma technical reports]]
+
+---+++ Coupled Carbon-Climate Simulations
+   * [[CarbonClimate][Carbon Climate]] All info about CCCma's coupled carbon-climate simulations including run names, <br />
+   * [[CarbonClimateRunsDiagnosticsStatus][diagnostic status]] and variable names and other related documentation. (contact: [[mailto:Vivek.Arora@ec.gc.ca][Vivek_Arora]]) <br />
+   * [[http://rundbwiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/Vivek/runnames_database2/show_or_delete_then_show_whats_in_database_get.exe?SortBy=Index1&SortOrder=DESC&PageMin=1&PageMax=100&mode=show][Database of runnames for CCCma climate simulations]].<br />
+   * [[RunnamesDatabase][Discussion page for the runnames database]]<br/>
+   * [[CCCmaOutput][CCCma Output]]  (Meta-data tables for NetCDF-formatted model timeseries data sorted by project )<br />
+   * [[LargeEnsemble][CCCma Large Ensemble Runs (CanSISE)]]
+   * [[CanESM4onCRAY][CRAY-Run CanESM4.x Experiments by Model Name]]
+   * [[CrayConversionEEY][Example of running CanESM4.1 EEY (on P7)  but as EEY-504 on the Cray (May 2018)]]
+
+---+++ Run-time Diagnostics
+%ICON{led-green}% [[CarbonClimate][CanESM RTD for currently running models, plus link to other CanESM runs and information]]<br />
+%ICON{led-green}% [[http://lxwrk2:8100][CanESM RTD viewer for comparing model runs - stable version (lxwrk2:8100)]]<br />
+%ICON{led-red}% [[http://lxwrk2:8101][CanESM RTD viewer for comparing model runs - bleeding edge (lxwrk2:8101)]]<br />
+%ICON{led-blue}% [[http://lxwrk2:9107][NEMO RTD viewer for comparing physical ocean model runs (lxwrk2:9107)]]<br />
+%ICON{led-blue}% [[http://lxwrk2:9108][NEMO RTD viewer for comparing ocean carbon model runs (lxwrk2:9108)]]<br />
+%ICON{led-green}%  [[http://lxwrk2:9106][Coupler RTD viewer for comparing coupled model runs (lxwrk2:9106)]]<br />
+%ICON{led-green}%  [[NemoRTDTransfer][Current info on crontabs bringing back NEMO RTDs from PPP1/PPP2/Hare/Brooks ]] <br />
+%ICON{led-green}%    [[ValidationDiagnostics][Validation diagnostics]]<br />
+%ICON{led-yellow}%  [[RtdViewProxyConfig][How to use RTD viewer from home]] <br />
+%ICON{led-yellow}% [[http://wiki.cccma.ec.gc.ca/NemoVal/][NemoVal]]
+
+---+++ Model Simulations
+
+   * [[CoupledModelSimulations][Coupled Model Simulations]]
+   * [[AMIPSimulations][AMIP Simulations]]
+   * [[AR5RunsNearterm][Near term AR5 runs (decadal)]]
+   * [[AR5Runs][Long term AR5 runs (century and longer)]]
+   * [[http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/IPCCBook][IPCC AR5 book of run names]]
+   *[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/Timeline_for_CMIP5_runs.xls][Excel spreadsheet of time line for CMIP5 Runs]]. | *[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/Timeline_for_CMIP5_runs_2.xls][Spread out version of the time line]]*
+   * <strong>[[http://www.pik-potsdam.de/~mmalte/rcps/index.htm][RCP release candidate RC1]]</strong>
+   * [[GeoMIP][GeoMIP and geoengineering simulations]]<br />[[http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/Vivek/disk_use_database2/goto_disk_usage_graph.sh][Disk Usage]]
+   * [[AccmipIntro][ACCMIP]] Atmospheric Chemistry and Climate Model Intercomparison Project
+   * [[MJO_GCSS][MJO Diabatic Hindcast Project]] Vertical Structure and Diabatic Processes of the MJO
+   * [[RegionalModel][Regional Climate Modelling]]
+   * [[CAUSES_GASS][CAUSES]] Clouds Above the United States and Errors at the Surface
+
+---+++ [[AR5][All AR5 related info]]
+
+[[AR5][All AR5 related info]]<br />[[DataRequestCMIP5][CMIP5 data request]]<br />
+[[AR5Errata][AR5 Errata]]<br />
+[[Information on the CMIP5 multi-model archive][Information on the CMIP5 multi-model archive]]
+
+---+++ [[AllCMIP6Info][All CMIP6 related info]]
+[[http://wiki.cccma.ec.gc.ca/~acrnncs/CMIP6_MIP_tables.xlsx][CMIP6 data request version 1 spreadsheet]] <br>
+[[CMIP6][CMIP6 data request]]<br />
+[[http://www.wcrp-climate.org/index.php/wgcm-cmip/wgcm-cmip6][ WCRP CMIP 6 webpage]]<br />
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/StartPage/CMIP6FinalDesign_WGCMMeeting_141110_Sent-1.pdf][CMIP  6 Design Nov 10, 2014 slides]]<br />
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/StartPage/CMIP6_ocean_version1p0.pdf][Sampling the Physical Ocean in CMIP 6 Simulations (Griffies etal Nov 25, 2014)]]<br />
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/StartPage/CMIP6_OMIP_physics_diagnostics_20150306.pdf][Sampling the Physical Ocean in CMIP 6 Simulations (Griffies etal, Mar 6, 2015)]]<br />
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/StartPage/CMIP6_OMIP_physics_diagnostics_protocol.pdf][Experimental and diagnostic protocol for the physical component of the CMIP6 Ocean Model Intercomparison Project (OMIP) (Griffies etal, Apr 12, 2016)]]<br />
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/StartPage/Griffies_20160919.pdf][OMIP contribution to CMIP6 (Griffies etal, Sep 19, 2016, finalized version)]]<br />
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/StartPage/SIMIP.pdf][The CMIP6 sea ice model intercomparison projest (SIMIP) (Notz etal, 2016, finalized version)]]<br />
+
+[[CMIP6Forcings][CMIP6 Forcings]] (Vivek and Knut) <br>
+[[NoteonSurfaceCO2][Some notes on CMIP6 surface CO2 : 1700-2014]] <br \>
+[[CMIP6OceanForcingInitialization][Ocean model initialization and other data files]]<br />
+---+++ Diagnostics
+ 
+[[DiagnosticsPage][CCCma Diagnostics]] All about the CCCma diagnostics package (contact: [[mailto:Slava.Kharin@ec.gc.ca][Slava_Kharin]])<br />[[NewDiagnosticPackage][New CanESM Diagnostic Package]] (contact: [[mailto:Duo.Yang@ec.gc.ca][Duo_Yang]])<br />[[OceanDiagnosticsPage][Ocean Diagnostics]] All about the CCCma ocean diagnostics (contact: [[mailto:Oleg.Saenko@ec.gc.ca][Oleg_Saenko]])<br />
+[[OceanCarbonDiagnosticsPage][Ocean Carbon Diagnostics]] New CCCma ocean carbon diagnostics (contact: [[mailto:Neil.Swart@ec.gc.ca][Neil Swart]])
+
+---+++ Processed Data at CCCma
+
+[[DataPage][Data Page]] Inventory of observation-based data held by CCCma (contact: [[mailto:Steven.Lambert@ec.gc.ca][Steve_Lambert]])
+
+---+++ Computer-Related Documentation
+   * [[HowToRunModel][How to run the model]] A short tutorial on how to run the CCCma Can... family of models
+      *  [[Running CLASS-CTEM on the backend machines]] (contact: [[mailto:joe.melton@ec.gc.ca][Joe Melton]])
+   * [[GettingStarted][Getting Started]] An introduction to job strings and more at CCCma (contact: [[mailto:Fouad.Majaess@ec.gc.ca][Fouad_Majaess]])
+   * [[TWiki.TWikiTopics#Reviewing_and_Reverting][ TWikiTopics]] : A place to look for information on creating/editting topics and how to revert to previous editions of Wiki pages
+   * [[CCCmaHowTos][CCCma How To's]]
+   * %ICON{led-green}%  [[CFSNameAssignments][ Three-letter Model Name Assignments  (Contacts: Warren and Fouad) ]]
+   * [[ProductionAccountAssignments][ Production Account Assignments  (Contact: Warren and John Scinocca) ]]
+   * [[DataServerRecords][Data Server Records]] OBSOLETE Data Server Records (contact: [[mailto:Vivek.Arora@ec.gc.ca][Vivek_Arora]])
+   * [[http://www.cccma.ec.gc.ca/cgi-bin/data_access/data_stats/show_stats6][Basic statistics for climate data downloaded from CCCma's web site]] (contact: Vivek Arora)
+   * [[CCCmaComputerNotes][Computer Notes: a place to (eventually) find things like supercomputer timing etc]]
+   * [[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/CCIDV][CCIDV]] first generation CCCma Interactive Data Viewer and [[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/CCIDVComments][CCIDV Comment/Feedback page]]
+   * [[CView][CView]] - 3rd generation CCCma interactive data viewer.
+   * [[IBMContractToDec2011][IBM Supercomputer Contract (To Dec 2011) Notes]]
+   * [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/StartPage/16802-environment-and-climate-change-canada-hpc-renewal-project-procurement-results-1.pdf ][IBM - Cray October 2016 Supercomputer Notes  Alain St Denis presented at ECMWF]]
+   * [[http://wiki/~acrnrwl/HPCR-Update-201703-HPCI-Victoria-V3.pdf][Charles Schwartz HPCR presentation in March 2017 at CCCma in Victoria]]
+   * [[CccJobInfo][cccjob info]]
+   * [[PythonSupportGroup][Python support group]]
+   * [[http://wiki.cccma.ec.gc.ca/Ergonomics][Ergonomics Information from PYR OHS]]
+   * [[IRAC_Pre_2017_Allotment][ IRAC Back-end and Front-End SC Allocation - Pre 2017]]
+   * [[http://wiki/~acrnrwl/espace_disque_HPC_2018-02-26-1.xlsx][HPC disk allocations - Accepted by HPC-MAC April 6, 2018  ]]  
+<!-- [[FacultyPage][Faculty]] Create, view, and edit staff profiles. -->
+
+---+++ Browse Source
+%ICON{led-green}% [[http://wiki.cccma.ec.gc.ca/cccmainternal/acrnsrc/source][Atmosphere]] 
+%ICON{led-green}% [[http://wiki.cccma.ec.gc.ca/cccmainternal/acrnsrc/ocean][Ocean]] 
+%ICON{led-green}% [[http://wiki.cccma.ec.gc.ca/cccmainternal/acrnsrc/scripts][Scripts]] 
+%ICON{led-green}% [[http://wiki.cccma.ec.gc.ca/cccmainternal/agcm_updates][AGCM Updates]] 
+%ICON{led-green}% [[file:///plots/pubplots][Pubplots]] 
+%ICON{led-green}% [[http://wiki.cccma.ec.gc.ca/cccmainternal/acrnsrc/source_asis][Source_AsIs]] 
+%ICON{led-green}% [[http://wiki.cccma.ec.gc.ca/cccmainternal/acrnsrc/info/samples_dir][Samples_dir]]
+
+<!-- Travel Infomation -------------->
+---+++ Travel Information
+
+
+%ICON{led-green}%[[EventPlan][EventPlan]]
+
+
+<!-- Scientific Publications -------------->
+---+++ Procedures for Scientific Publications
+%ICON{led-green}%[[ScientificPublications][Scientific Publications Procedures]] <br>
+%ICON{led-green}%[[http://ssdwiki.cccma.ec.gc.ca/][CCCma science summaries database (July 2015 version)]]
+
+---+++ Applicants for graduate / post-doc opportunities
+   * [[PdfApplicants][Applicants list]] (contact: [[mailto:neil.swart@ec.gc.ca][Neil Swart]])
+
+---+++ Other CCCma Links
+%ICON{led-red}%[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/StartPage/CCCma_18-19_workplan.pdf][CCCma Workplan for 2018-2019]] <br>
+%ICON{led-red}%[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/StartPage/CCCma_3yr_plan.pdf][CCCma 3-yr Workplan for 2018-2021]] <br>
+%ICON{led-green}%[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/StartPage/CCCma_Staff_ContactList.pdf][CCCma Phone Numbers]] <br>
+%ICON{led-green}%[[http://www.cccma.ec.gc.ca/eng_index.shtml][CCCma non-Wiki pages]]<br>
+%ICON{led-green}% [[MyCalendar][LAB Calendar]]
+%ICON{led-green}% [[VacationCalendar][Vacation Calendar]]<br>
+%ICON{led-green}% [[CCCmaOfficeAdmin.VisitorPlan][Visitors Plan (%ORANGE%Private%ENDCOLOR%)]] 
+%ICON{led-green}% [[CCCmaOfficeAdmin.VisitorCalendar][Visitor Calendar (%ORANGE%Private%ENDCOLOR%)]] <br>
+%ICON{led-blue}% [[Coffee Talks][Coffee Talks]]<br>
+%ICON{led-blue}% [[LunchTimeSeminar][Lunch Time Seminar]] <br>
+%ICON{led-yellow}% [[HugeCCCmaPoster][CCCma huge poster for the hallway]]<br>
+%ICON{led-purple}% [[http://ecollab.ncr.int.ec.gc.ca/org/1263801-2/priv/1263802/Shared%20Documents/Forms/AllItems.aspx][Link to the ECollab CRD-CCCma documents page]]<br>
+
+---+++ UVic Queenswood Property/Building  
+%ICON{led-red}%[[UVIcQueenswood][UVic info and local news articles on UVic's Queenswood site]]<br>
+%ICON{led-red}%[[http://wiki/~acrnrwl/Vivek_posters_from_Vancouver.pdf][Vivek's photos of Office 2.0 posters (Vancouver Open House Feb 2018)]] </br> 
+%ICON{led-red}%[[ONC_Update_May_05_2018][Photos from ONC's Queenswood Update Bulletin Board]]
+
+
+---+++  Twiki Info
+
+%ICON{led-green}% [[FrequentlyAskedQuestions][Frequently Asked Twiki Questions]] <br>
+%ICON{led-green}% [[PluginsPage][Plugin Experimentation and Demos]] <br>
+%ICON{led-green}% [[%PUBURLPATH%/%WEB%/LarrySolheim/wikitalk.ppt][Introduction to CCCma wiki slides]] <br>
+
+---+++ Federal Employees - Links and Contact info
+
+%ICON{led-yellow}% [[CCCmaAdminitstraionLinks][Federal Government Info]]
+
+
+
+   * [[%ATTACHURL%/gillett_DG_update.pptx][gillett_DG_update.pptx]]: DG update - Nathan Gillett
+
+   * [[%ATTACHURL%/gillett_DG_update2.pptx][gillett_DG_update2.pptx]]: Nathan Gillett - DG update (vn2)
+
+   * [[%ATTACHURL%/download_stats.pptx][download_stats.pptx]]: CMIP5 download statistics
+
+   * [[%ATTACHURL%/Copy_of_CanESM2_download_statistics.xlsx][Copy_of_CanESM2_download_statistics.xlsx]]: CMIP5 download statistics spreadsheet
+
+
+
+   * [[%ATTACHURL%/CCCma_workplan_for_2016-17_final.pdf][CCCma_workplan_for_2016-17_final.pdf]]: CCCma workplan 2016-17
+
+   * [[%ATTACHURL%/CCCma_workplan_for_17-18.pdf][CCCma_workplan_for_17-18.pdf]]: CCCma workplan for 2017-2018
+
+   * [[%ATTACHURL%/CCCma_18-19_workplan.docx][CCCma_18-19_workplan.docx]]: CCCma 2018-19 workplan
+
+%META:FILEATTACHMENT{name="Publications_-_Procedures_for_Scientific_Publications_-_FZ_e-mail_1_August_2008.htm" attr="" autoattached="1" comment="email from F.Zwiers for the Publication Policy for CRD" date="1229039675" path="Publications_-_Procedures_for_Scientific_Publications_-_FZ_e-mail_1_August_2008.htm" size="2910" user="Main.StephanyPryce" version="1"}%
+%META:FILEATTACHMENT{name="EC_Publishing_Policy_en.pdf" attr="" autoattached="1" comment="Permission to Publish Documentation" date="1242944926" path="EC_Publishing_Policy_en.pdf" size="305888" user="Main.StephanyPryce" version="1"}%
+%META:FILEATTACHMENT{name="CRD_Procedures_for_Scientific_Publications_-_July_2008.doc" attr="" autoattached="1" comment="CRD Procedures for Scientific Publications" date="1242944422" path="CRD_Procedures_for_Scientific_Publications_-_July_2008.doc" size="305888" user="Main.StephanyPryce" version="2"}%
+%META:FILEATTACHMENT{name="Science_Summary_Sommaire_scientifique.doc" attr="" autoattached="1" comment="Science Summary Form" date="1229042892" path="Science_Summary_Sommaire_scientifique.doc" size="46080" user="Main.StephanyPryce" version="1"}%
+%META:FILEATTACHMENT{name="pulse_experiments.pdf" attachment="pulse_experiments.pdf" attr="" comment="" date="1248975959" path="pulse_experiments.pdf" size="79218" stream="pulse_experiments.pdf" tmpFilename="/var/tmp/CGItemp49909" user="KirstenZickfeld" version="1"}%
+%META:FILEATTACHMENT{name="LicensetoPublishForm-En.doc" attachment="LicensetoPublishForm-En.doc" attr="" comment="" date="1267751915" path="LicensetoPublishForm-En.doc" size="59392" stream="LicensetoPublishForm-En.doc" tmpFilename="/tmp/2HyhHTuvkl" user="JimChristian" version="1"}%
+%META:FILEATTACHMENT{name="FYFE_AA_meeting_Feb28_2010.ppt" attachment="FYFE_AA_meeting_Feb28_2010.ppt" attr="" comment="" date="1298913006" path="FYFE_AA_meeting_Feb28_2010.ppt" size="2667520" stream="FYFE_AA_meeting_Feb28_2010.ppt" tmpFilename="/tmp/nOvxRIBujs" user="JohnFyfe" version="1"}%
+%META:FILEATTACHMENT{name="dhfp_schematic.pdf" attachment="dhfp_schematic.pdf" attr="" comment="" date="1298921556" path="dhfp_schematic.pdf" size="6346" stream="dhfp_schematic.pdf" tmpFilename="/tmp/9WqvX78xTd" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="constrain.pdf" attachment="constrain.pdf" attr="" comment="Draft GRL attribution paper" date="1305306271" path="constrain.pdf" size="549986" stream="constrain.pdf" tmpFilename="/tmp/UvEhWiF9mV" user="NathanGillett" version="1"}%
+%META:FILEATTACHMENT{name="CCCma_overview_for_Assoc_DM_visit_Feb_2014.ppt.pdf" attachment="CCCma_overview_for_Assoc_DM_visit_Feb_2014.ppt.pdf" attr="" comment="" date="1392832170" path="CCCma_overview_for_Assoc_DM_visit_Feb_2014.ppt.pdf" size="2660282" stream="CCCma_overview_for_Assoc_DM_visit_Feb_2014.ppt.pdf" tmpFilename="/tmp/qieAv093GB" user="NathanGillett" version="1"}%
+%META:FILEATTACHMENT{name="CCCma_Staff_ContactList.pdf" attachment="CCCma_Staff_ContactList.pdf" attr="" comment="CCCma Staff Contact List" date="1413307165" path="CCCma_Staff_ContactList.pdf" size="89899" user="MikeBerkley" version="2"}%
+%META:FILEATTACHMENT{name="CMIP6_ocean_version1p0.pdf" attachment="CMIP6_ocean_version1p0.pdf" attr="" comment="" date="1416956730" path="CMIP6_ocean_version1p0.pdf" size="553873" user="WarrenLee" version="1"}%
+%META:FILEATTACHMENT{name="CMIP6FinalDesign_WGCMMeeting_141110_Sent-1.pdf" attachment="CMIP6FinalDesign_WGCMMeeting_141110_Sent-1.pdf" attr="" comment="" date="1416957786" path="CMIP6FinalDesign_WGCMMeeting_141110_Sent-1.pdf" size="296457" user="WarrenLee" version="1"}%
+%META:FILEATTACHMENT{name="JohnScinnoca.jpg" attachment="JohnScinnoca.jpg" attr="" comment="" date="1422558903" path="JohnScinnoca.jpg" size="145716" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="JCLI-CanRCM4.pdf" attachment="JCLI-CanRCM4.pdf" attr="" comment="" date="1426181069" path="JCLI-CanRCM4.pdf" size="1894200" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="CCCma_workplan_for_2015-2016.pdf" attachment="CCCma_workplan_for_2015-2016.pdf" attr="" comment="CCCma workplan 2015-2016" date="1427140334" path="CCCma_workplan_for_2015-2016.pdf" size="209293" user="NathanGillett" version="1"}%
+%META:FILEATTACHMENT{name="CLDOensemble.pdf" attachment="CLDOensemble.pdf" attr="" comment="" date="1434475363" path="CLDOensemble.pdf" size="11710" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="LPAensemble.pdf" attachment="LPAensemble.pdf" attr="" comment="" date="1434475363" path="LPAensemble.pdf" size="10972" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="OLRensemble.pdf" attachment="OLRensemble.pdf" attr="" comment="" date="1434475363" path="OLRensemble.pdf" size="11666" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="PCPensemble.pdf" attachment="PCPensemble.pdf" attr="" comment="" date="1434475363" path="PCPensemble.pdf" size="11789" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="TOAeemulator1.pdf" attachment="TOAeemulator1.pdf" attr="" comment="" date="1434475363" path="TOAeemulator1.pdf" size="8742" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="TOAensemble.pdf" attachment="TOAensemble.pdf" attr="" comment="" date="1434475363" path="TOAensemble.pdf" size="11777" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="Wave1Report.pdf" attachment="Wave1Report.pdf" attr="" comment="" date="1435166308" path="Wave1Report.pdf" size="6662063" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="OutputCompare.pdf" attachment="OutputCompare.pdf" attr="" comment="" date="1435166357" path="OutputCompare.pdf" size="41378" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="OutputCompare2.pdf" attachment="OutputCompare2.pdf" attr="" comment="" date="1435167053" path="OutputCompare2.pdf" size="30703" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="IMM5802E.pdf" attachment="IMM5802E.pdf" attr="" comment="" date="1435167483" path="IMM5802E.pdf" size="20146" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="CLDOemulator2.pdf" attachment="CLDOemulator2.pdf" attr="" comment="" date="1435167713" path="CLDOemulator2.pdf" size="20075" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="JCLI-D-15-0161.pdf" attachment="JCLI-D-15-0161.pdf" attr="" comment="" date="1437691371" path="JCLI-D-15-0161.pdf" size="11538786" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="CanRCM4_supp_mat.pdf" attachment="CanRCM4_supp_mat.pdf" attr="" comment="" date="1437691370" path="CanRCM4_supp_mat.pdf" size="6328169" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="Proposed_tracer_tests.pdf" attachment="Proposed_tracer_tests.pdf" attr="" comment="" date="1445023474" path="Proposed_tracer_tests.pdf" size="560275" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="gillett_DG_update.pptx" attachment="gillett_DG_update.pptx" attr="" comment="DG update - Nathan Gillett" date="1449472878" path="gillett_DG_update.pptx" size="12146532" user="NathanGillett" version="1"}%
+%META:FILEATTACHMENT{name="Fyfe_DG_update.pptx" attachment="Fyfe_DG_update.pptx" attr="" comment="Fyfe science highlights" date="1449508177" path="Fyfe_DG_update.pptx" size="5722895" user="JohnFyfe" version="3"}%
+%META:FILEATTACHMENT{name="gillett_DG_update2.pptx" attachment="gillett_DG_update2.pptx" attr="" comment="Nathan Gillett - DG update (vn2)" date="1449510766" path="gillett_DG_update2.pptx" size="12140570" user="NathanGillett" version="1"}%
+%META:FILEATTACHMENT{name="scinocca_dec_7_2015_split.pdf" attachment="scinocca_dec_7_2015_split.pdf" attr="" comment="" date="1449525216" path="scinocca_dec_7_2015_split.pdf" size="1189122" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="download_stats.pptx" attachment="download_stats.pptx" attr="" comment="CMIP5 download statistics" date="1449597809" path="download_stats.pptx" size="265333" user="NathanGillett" version="1"}%
+%META:FILEATTACHMENT{name="Copy_of_CanESM2_download_statistics.xlsx" attachment="Copy_of_CanESM2_download_statistics.xlsx" attr="" comment="CMIP5 download statistics spreadsheet" date="1449597863" path="Copy_of_CanESM2_download_statistics.xlsx" size="543533" user="NathanGillett" version="1"}%
+%META:FILEATTACHMENT{name="CMIP6_OMIP_physics_diagnostics_20150306.pdf" attachment="CMIP6_OMIP_physics_diagnostics_20150306.pdf" attr="" comment="" date="1454352321" path="CMIP6_OMIP_physics_diagnostics_20150306.pdf" size="942593" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="CCCma_workplan_for_2016-17_wm.docx" attachment="CCCma_workplan_for_2016-17_wm.docx" attr="" comment="CCCma draft workplan" date="1456529722" path="CCCma_workplan_for_2016-17_wm.docx" size="24828" user="NathanGillett" version="1"}%
+%META:FILEATTACHMENT{name="CCCma_workplan_for_2016-17_final.pdf" attachment="CCCma_workplan_for_2016-17_final.pdf" attr="" comment="CCCma workplan 2016-17" date="1458680184" path="CCCma_workplan_for_2016-17_final.pdf" size="215775" user="NathanGillett" version="1"}%
+%META:FILEATTACHMENT{name="CMIP6_OMIP_physics_diagnostics_protocol.pdf" attachment="CMIP6_OMIP_physics_diagnostics_protocol.pdf" attr="" comment="" date="1471288979" path="CMIP6_OMIP_physics_diagnostics_protocol.pdf" size="742970" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="3_LTP_for_AMS_Journals_for_signature.pdf" attachment="3_LTP_for_AMS_Journals_for_signature.pdf" attr="h" comment="" date="1475604640" path="3_LTP_for_AMS_Journals_for_signature.pdf" size="37631" user="BillMerryfield" version="1"}%
+%META:FILEATTACHMENT{name="CMIP6FinalDesign_WGCMMeeting_150116_Sent.pdf" attachment="CMIP6FinalDesign_WGCMMeeting_150116_Sent.pdf" attr="" comment="" date="1476461963" path="CMIP6FinalDesign_WGCMMeeting_150116_Sent.pdf" size="392056" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="gmd-9-1937-2016.pdf" attachment="gmd-9-1937-2016.pdf" attr="" comment="" date="1476461964" path="gmd-9-1937-2016.pdf" size="1442811" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="CMIP6_ModelGroups_POCs_Template_CCCma_Apr_10.xlsx" attachment="CMIP6_ModelGroups_POCs_Template_CCCma_Apr_10.xlsx" attr="" comment="" date="1476461964" path="CMIP6_ModelGroups_POCs_Template_CCCma_Apr_10.xlsx" size="15933" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="CMIP6_ModelGroups_MIPinterest_Template_Summary_final_oct_2016.xlsx" attachment="CMIP6_ModelGroups_MIPinterest_Template_Summary_final_oct_2016.xlsx" attr="" comment="" date="1476461964" path="CMIP6_ModelGroups_MIPinterest_Template_Summary_final_oct_2016.xlsx" size="24565" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="modelinggroupsurvey.pdf" attachment="modelinggroupsurvey.pdf" attr="" comment="" date="1476468503" path="modelinggroupsurvey.pdf" size="37209" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="16802-environment-and-climate-change-canada-hpc-renewal-project-procurement-results-1.pdf" attachment="16802-environment-and-climate-change-canada-hpc-renewal-project-procurement-results-1.pdf" attr="" comment="" date="1477679214" path="16802-environment-and-climate-change-canada-hpc-renewal-project-procurement-results-1.pdf" size="1152097" user="WarrenLee" version="1"}%
+%META:FILEATTACHMENT{name="SIMIP.pdf" attachment="SIMIP.pdf" attr="" comment="" date="1481064881" path="SIMIP.pdf" size="277604" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="CCCma_workplan_for_17-18.pdf" attachment="CCCma_workplan_for_17-18.pdf" attr="" comment="CCCma workplan for 2017-2018" date="1489081749" path="CCCma_workplan_for_17-18.pdf" size="216443" user="NathanGillett" version="1"}%
+%META:FILEATTACHMENT{name="bams-d-16-00192E1.pdf" attachment="bams-d-16-00192E1.pdf" attr="" comment="" date="1489452981" path="bams-d-16-00192E1.pdf" size="3547796" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="Progress_towards_development_of_the_N_cycle_scheme_Nov_2017.pdf" attachment="Progress_towards_development_of_the_N_cycle_scheme_Nov_2017.pdf" attr="" comment="" date="1510958441" path="Progress_towards_development_of_the_N_cycle_scheme_Nov_2017.pdf" size="6245774" user="AliAsaadi" version="1"}%
+%META:FILEATTACHMENT{name="CCCma_18-19_workplan.pdf" attachment="CCCma_18-19_workplan.pdf" attr="" comment="CCCma 2018-19 workplan" date="1523057390" path="CCCma_18-19_workplan.pdf" size="89665" user="NathanGillett" version="1"}%
+%META:FILEATTACHMENT{name="CCCma_3yr_plan.pdf" attachment="CCCma_3yr_plan.pdf" attr="" comment="CCCma 3-yr plan (2018-21)" date="1523057453" path="CCCma_3yr_plan.pdf" size="171882" user="NathanGillett" version="1"}%
+%META:FILEATTACHMENT{name="Griffies_20160919.pdf" attachment="Griffies_20160919.pdf" attr="" comment="OMIP" date="1524092329" path="Griffies_20160919.pdf" size="987354" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="swtran_mcica_problem.txt" attachment="swtran_mcica_problem.txt" attr="" comment="" date="1527100513" path="swtran_mcica_problem.txt" size="2333" user="SlavaKharin" version="1"}%

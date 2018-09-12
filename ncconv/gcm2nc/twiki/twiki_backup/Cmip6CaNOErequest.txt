@@ -1,0 +1,24 @@
+%META:TOPICINFO{author="DuoYang" date="1493932777" format="1.1" reprev="1.11" version="1.11"}%
+%META:TOPICPARENT{name="Nemodiag"}%
+---+++ CMIP6 biogeochemical ocean data request (!CaNOE) from spreadsheet
+<br>
+
+The spreadsheet in ods format is attached to this page (see below). The twiki tables here were
+automatically generated from that spreadsheet.
+
+[[http://wiki.cccma.ec.gc.ca/~acrnrdy/canoe/canoe_cccma_ar6_mip_tables_JRC_sortedbyshortname_20170504.xlsx][spreadsheet]]
+
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrnrdy/canoe/canoe_cccma_ar6_mip_tables_JRC_sortedbyshortname_20170504_Oday_twiki.txt"}%
+
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrnrdy/canoe/canoe_cccma_ar6_mip_tables_JRC_sortedbyshortname_20170504_Omon_twiki.txt"}%
+
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrnrdy/canoe/canoe_cccma_ar6_mip_tables_JRC_sortedbyshortname_20170504_Oyr_twiki.txt"}%
+
+-- %USERSIG{DuoYang - 2016-11-08}%
+
+---++ Comments
+
+%COMMENT%
+
+%META:FILEATTACHMENT{name="canoe_cccma_ar6_mip_tables.xlsx" attachment="canoe_cccma_ar6_mip_tables.xlsx" attr="" comment="" date="1484184213" path="canoe_cccma_ar6_mip_tables.xlsx" size="22277" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="canoe_cccma_ar6_mip_tables_JRC_sortedbyshortname.xlsx" attachment="canoe_cccma_ar6_mip_tables_JRC_sortedbyshortname.xlsx" attr="" comment="CMIP6 data request spreadsheet - CanOE" date="1493931078" path="canoe_cccma_ar6_mip_tables_JRC_sortedbyshortname.xlsx" size="58925" user="JimChristian" version="1"}%

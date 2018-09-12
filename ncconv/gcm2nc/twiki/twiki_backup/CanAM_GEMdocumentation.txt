@@ -1,0 +1,129 @@
+%META:TOPICINFO{author="CynthiaWhaley" date="1528747107" format="1.1" reprev="1.4" version="1.4"}%
+%META:TOPICPARENT{name="StartPage"}%
+---+ *CanAM_GEM*
+
+CanAM_GEM is the atmospheric climate model that runs with the GEM (v4.8-LTS.13) dynamical core and CCCma physics (v15i). This code and the maestro suite to run it are on the GIT repo here: *[[https://gitlab.science.gc.ca/CanAM_GEM][gitlab.science.gc.ca/CanAM_GEM]]* .
+
+Instruction for how to get the model and run it are below.
+
+---++ *1) Get the code:*
+*On ppp1 or ppp2:*
+
+> cd code_dir	# usually in ~/gem , ~/code, or /home/ords/ directory
+
+> git clone git@gitlab.science.gc.ca:CanAM_GEM/cccmaphy_v15i.git codename	# codename should be informative (e.g., contain version number or branch name)
+
+---++ *2)	Get the suite:*
+*On ppp1 or ppp2:*
+
+> cd suite_dir	# usually in ~/.suites  or /home/ords/.suites directory
+
+> git clone git@gitlab.science.gc.ca:CanAM_GEM/maestro_suite_forCanAM_GEM.git  expname
+
+> cd expname
+
+> SEQ_EXP_HOME=`pwd`
+
+> mkdir hub logs listings sequencing	# want to fix this so that empty dirs come down with the clone. But for now, just make them.
+
+> makelinks	# this will put all of the symbolic links in your hub directory
+
+---++ *3)	Compile the code:*
+*On hare or brooks:*
+
+> cd code_dir/codename
+
+> . r.load.dot GEM/4.8-LTS.13
+
+> export rpnphy=$(pwd)
+
+> SEQ_EXP_HOME=~/.suites/expname		# see expname above. This is in your “run directory”.
+
+> ouv_exp_gem -v
+
+> linkit –v
+
+> make dep		# if there have been any changes to the code. Skip otherwise
+
+> make -j6 libcccma
+
+> make gemdm		# take note of the last part of the message on the screen. This shows you where the executable has been saved*
+
+---++ *4)	Get the diagnostics (optional):*
+
+Clone down the cccma diagnostics files to your ~/bin directory:
+
+> cd ~
+
+> git clone git@gitlab.science.gc.ca:CanAM_GEM/cccma_diagnostics.git bin
+
+If you don’t do this step, that’s ok for now, since the maestro suite is set up to look for these files in ~rcw001/bin anyway. If you do get these files and want to modify them, then update your maestro module to look for them in ~/bin instead.
+
+
+---++ *5)	Configure your set up and run the model:*
+*On ppp1 or ppp2:*
+
+-In your run directory, edit experiment.cfg :
+
+•	runid= your experiment name		# e.g. guz011, cyn002, etc
+
+•	GEM_ovbin= the path of your executable		# *the .Abs file, which you noted above
+
+•	GEM_xfer= the path you want your rpn-formatted output	# you should make that directory on sitestore  yourself.
+
+-In /configs, edit gem_settings.nml and outcfg.out if you want to customize your experiment (e.g., start date, physics options, output options, etc).
+
+-Open maestro window:
+
+> xflow &
+
+-Once window open, set the date to when you really want to start (e.g., 1978010100), and click the checkmark to the right. Should be yearmmddhh
+
+-Right-click on “main” box and select: “submit” &#61664; “submit”. 
+
+-If all boxes turned blue, then it worked! rpn files will be in the xfer directory. cccma files (ma_*, pa_*, da_*) will be in the traditional database, as well as in your gem4post directory on sitestore. 
+
+-If a box turns red, right click on box and “select listings” --> “latest abort listings” to see the log with error message.
+
+---++ *5)	Coming back to your experiment (aka compiling for another platform/arch)*
+*On hare or brooks:*
+
+> cd ~/code/codename	
+
+> .  ./.ssmuse_gem
+
+> linkit –v
+
+> make dep		# if code changed.
+
+> make -j6 libcccma
+
+> make gemdm
+
+---++ *6)	Making your own branch for development, starting from a branch already on the git repo:*
+*On ppp1 or ppp2:*
+
+> cd code_dir	# usually in ~/gem , ~/code, or /home/ords/ directory
+
+> git clone git@gitlab.science.gc.ca:CanAM_GEM/cccmaphy_v15i.git newbranchname		# newbranchname should be informative
+
+> cd newbranchname
+
+> git checkout -b newbranchname
+
+> git commit -m “started a new branch for development of …”
+
+> git push origin newbranchname
+
+This new branch will appear in the repo online as well: *[[https://gitlab.science.gc.ca/CanAM_GEM/cccmaphy_v15i/branches][gitlab.science.gc.ca/CanAM_GEM/cccmaphy_v15i/branches ]]* . Similar steps can be taken for the maestro suite as well. For example, you may have special gem_settings or modules for your development branch, so the corresponding maestro branch should be created and pushed to the repo too.
+
+When you want to clone down a specific branch (instead of the master):
+
+> git clone -b branchname git@gitlab.science.gc.ca:CanAM_GEM/cccmaphy_v15i.git  branchname
+
+
+-- %USERSIG{CynthiaWhaley - 2018-05-16}%
+
+---++ Comments
+
+%COMMENT%

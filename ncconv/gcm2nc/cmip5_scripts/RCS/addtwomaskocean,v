@@ -1,0 +1,79 @@
+head	1.3;
+access;
+symbols;
+locks; strict;
+comment	@# @;
+
+
+1.3
+date	2011.01.27.06.13.53;	author acrnesm;	state Exp;
+branches;
+next	1.2;
+
+1.2
+date	2011.01.27.06.00.31;	author acrnesm;	state Exp;
+branches;
+next	1.1;
+
+1.1
+date	2011.01.27.01.23.36;	author acrnesm;	state Exp;
+branches;
+next	;
+
+
+desc
+@@
+
+
+1.3
+log
+@sk: set missing values to 1.e38
+@
+text
+@#!/bin/sh
+set -e
+# add two files and mask out ocean
+
+if [ $# -ne 5 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp1=$2
+inp2=$3
+desc=$4
+out=$5
+
+access inp1 ${pfx}_${inp1}
+access inp2 ${pfx}_${inp2}
+access desc ${pfx}_${desc}
+
+add inp1 inp2 inp12
+echo "C*SELECT.  STEP         0         0    1         1    1 NAME MASK" | ccc select desc mask
+echo "C* FMSKPLT        -1 NEXT   EQ     -1.00    1     1.E38    1    1" | ccc fmskplt inp12 ${pfx}_${out} mask
+
+release inp1 inp2 inp12 desc mask .ccc_cards
+@
+
+
+1.2
+log
+@sk: remove .ccc_cards
+@
+text
+@d22 1
+a22 1
+echo "C* FMSKPLT        -1 NEXT   NE      0.00    1     0.E00    1    1" | ccc fmskplt inp12 ${pfx}_${out} mask
+@
+
+
+1.1
+log
+@Initial revision
+@
+text
+@d24 1
+a24 1
+release inp1 inp2 inp12 desc mask
+@

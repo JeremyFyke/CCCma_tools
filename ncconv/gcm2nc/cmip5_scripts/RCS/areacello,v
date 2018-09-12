@@ -1,0 +1,45 @@
+head	1.1;
+access;
+symbols;
+locks; strict;
+comment	@# @;
+
+
+1.1
+date	2010.06.19.01.52.14;	author acrnesm;	state Exp;
+branches;
+next	;
+
+
+desc
+@@
+
+
+1.1
+log
+@Initial revision
+@
+text
+@#!/bin/sh
+set -e
+# Ocean Grid-Cell Area
+#grido gz BETA DA DX DY DZ, DA
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+desc=$2
+out=$3
+
+release desc
+access  desc ${pfx}_${desc}
+
+grido desc beta da dx dy dz
+
+$RTEXTBLS/lopgm_o4xa/gmlt da beta ${pfx}_${out}
+
+release desc beta dx dy dz
+@

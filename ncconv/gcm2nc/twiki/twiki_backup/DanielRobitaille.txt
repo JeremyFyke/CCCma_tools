@@ -1,0 +1,34 @@
+%META:TOPICINFO{author="DanielRobitaille" date="1158697576" format="1.0" version="1.1"}%
+%META:TOPICPARENT{name="TWikiUsers"}%
+	* Name: Daniel Robitaille
+	* Email: Daniel.Y.Robitaille@ec.gc.ca
+	* Company Name: 
+	* Company URL: 
+	* Country: Canada
+	* Comment: 
+
+__My Links__
+	* %TWIKIWEB%.WelcomeGuest to learn TWiki
+	* Sandbox.WebHome web to try out TWiki
+	* Sandbox.%TOPIC%Sandbox just for me
+	*  
+	* DanielRobitailleRuns
+
+__Personal Preferences (details in %TWIKIWEB%.TWikiVariables)__
+	* Show tool-tip topic info on mouse-over of %TWIKIWEB%.WikiWord links, on or off: (see details in %TWIKIWEB%.%WIKIPREFSTOPIC%)
+		* Set LINKTOOLTIPINFO = off
+	* Horizontal size of text edit box:
+		* Set EDITBOXWIDTH = 70
+	* Vertical size of text edit box:
+		* Set EDITBOXHEIGHT = 22
+	* Style of text edit box. =width: 99%= for full window width (default), =width: auto= to disable.
+		* Set EDITBOXSTYLE = width: 99%
+	* Optionally write protect your home page: (set it to your %TWIKIWEB%.WikiName)
+		* Set ALLOWTOPICCHANGE =
+
+__Related topics__
+	* ChangePassword
+	* %TWIKIWEB%.%WIKIPREFSTOPIC% has site-level preferences of %WIKITOOLNAME%.
+	* %WEBPREFSTOPIC% has preferences of the %WIKITOOLNAME%.%WEB% web.
+	* %MAINWEB%.%WIKIUSERSTOPIC% has a list of other TWiki users.
+

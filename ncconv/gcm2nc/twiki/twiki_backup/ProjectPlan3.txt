@@ -1,0 +1,23 @@
+%META:TOPICINFO{author="BillMerryfield" date="1446799162" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="SeasonalForecast"}%
+<strong>Seasonal prediction of WMO Climate Indices</strong>
+
+Project team: W.-S. Lee, S. Kharin, W. Merryfield
+
+Project plan:
+
+1. Prepare scripts to compute each of these indices (WSL)
+
+2. Prepare seasonal and monthly hindcast datasets in standard-format text files (WSL)
+
+3. Prepare basic summary of deterministic skill as a pilot project to give guidance on whether to proceed (WSL)
+
+4. If proceeding, evaluate larger set of deterministic and probabilistic skill measures, prepare summaries of skill information, add to CanSIPS Explorer if feasible and results warrant. (SK, WSL)
+
+5. Evaluate these results, decide whether to migrate products into operations to test in real time (WM/WSL/SK)
+
+6. If migrated into operations, assess qualities of real time forecasts in relation to hindcasts.
+
+7. Decide whether to propose to Seasonal Forum as new CanSIPS product(s) (SIP group)
+
+8. If yes, propose to Seasonal Forum, prepare supporting documentation (WM/WSL/SK)

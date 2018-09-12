@@ -1,0 +1,84 @@
+head	1.3;
+access;
+symbols;
+locks; strict;
+comment	@# @;
+
+
+1.3
+date	2010.07.07.00.03.05;	author acrnesm;	state Exp;
+branches;
+next	1.2;
+
+1.2
+date	2010.07.06.23.59.16;	author acrnesm;	state Exp;
+branches;
+next	1.1;
+
+1.1
+date	2010.06.12.00.04.27;	author acrnesm;	state Exp;
+branches;
+next	;
+
+
+desc
+@@
+
+
+1.3
+log
+@sk: add flag to release.
+@
+text
+@#!/bin/sh
+set -e
+# compute OLR from FSLO FLA FLG
+if [ $# -ne 5 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+fslo=$2
+fla=$3
+flg=$4
+olr=$5
+
+release fslo fla flg
+access  fslo ${pfx}_${fslo}
+access  fla  ${pfx}_${fla}
+access  flg  ${pfx}_${flg}
+
+add fla flg flag
+sub fslo flag ${pfx}_${olr}
+
+release fslo fla flg flag
+@
+
+
+1.2
+log
+@sk: fix spelling mistake 'flso' -> 'fslo'. add release.
+@
+text
+@d23 1
+a23 1
+release fslo fla flg
+@
+
+
+1.1
+log
+@Initial revision
+@
+text
+@d8 1
+d14 6
+a19 3
+access fslo ${pfx}_${fslo}
+access fla ${pfx}_${fla}
+access flg ${pfx}_${flg}
+d21 2
+a22 1
+sub flso flag ${pfx}_${olr}
+@

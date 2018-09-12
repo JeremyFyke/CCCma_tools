@@ -1,0 +1,17 @@
+%META:TOPICINFO{author="BillMerryfield" date="1229114367" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="SeasonalForecast"}%
+-- Main.BillMerryfield - 12 Dec 2008
+
+--+ SIP Meeting Files 11 Dec 2008
+
+[[http://wiki.cccma.ec.gc.ca/~acrnrwm/chfp_mean_skill.pdf][chfp_mean_skill.pdf]]
+
+
+%META:FILEATTACHMENT{name="ws08_init_old_vs_ncep.pdf" attr="" autoattached="1" comment="" date="1229112898" path="ws08_init_old_vs_ncep.pdf" size="499879" user="Main.BillMerryfield" version="1"}%
+%META:FILEATTACHMENT{name="class_engy_storage-4.pdf" attr="" autoattached="1" comment="" date="1229112777" path="class_engy_storage-4.pdf" size="17542" user="Main.BillMerryfield" version="1"}%
+%META:FILEATTACHMENT{name="ws08_init_bc_ncep_vs_ncep_anomalies.pdf" attr="" autoattached="1" comment="" date="1229112914" path="ws08_init_bc_ncep_vs_ncep_anomalies.pdf" size="367124" user="Main.BillMerryfield" version="1"}%
+%META:FILEATTACHMENT{name="chfp_mean_skill_vs.pdf" attr="" autoattached="1" comment="" date="1229112834" path="chfp_mean_skill_vs.pdf" size="4798478" user="Main.BillMerryfield" version="1"}%
+%META:FILEATTACHMENT{name="class_dict_2-4.pdf" attr="" autoattached="1" comment="" date="1229112813" path="class_dict_2-4.pdf" size="39251" user="Main.BillMerryfield" version="1"}%
+%META:FILEATTACHMENT{name="chfp_boot.pdf" attr="" autoattached="1" comment="" date="1229112884" path="chfp_boot.pdf" size="1179562" user="Main.BillMerryfield" version="1"}%
+%META:FILEATTACHMENT{name="class_moisture_storage-3.pdf" attr="" autoattached="1" comment="" date="1229112799" path="class_moisture_storage-3.pdf" size="17820" user="Main.BillMerryfield" version="1"}%
+%META:FILEATTACHMENT{name="Agenda_11dec08.doc" attr="" autoattached="1" comment="" date="1229112956" path="Agenda_11dec08.doc" size="33792" user="Main.BillMerryfield" version="1"}%

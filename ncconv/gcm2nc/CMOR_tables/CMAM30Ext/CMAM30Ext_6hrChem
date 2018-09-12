@@ -1,0 +1,2359 @@
+table_id: CMAM30Ext Table 6hrChem
+modeling_realm: atmosChem
+
+frequency: 6hr
+
+cmor_version: 2.6           ! minimum version of CMOR that can read this table
+cf_version:   1.4           ! version of CF that output conforms to
+project_id:   CMAM30Ext     ! project id
+table_date:   10 April 2013 ! date this table was constructed
+
+missing_value: 1.e20        ! value used to indicate a missing value
+                            ! in arrays output by netCDF as 32-bit IEEE 
+                            ! floating-point numbers (float or real)
+
+baseURL: http://cmip-pcmdi.llnl.gov/CMIP5/dataLocation 
+product: output
+
+required_global_attributes: creation_date tracking_id forcing model_id parent_experiment_id parent_experiment_rip branch_time contact institute_id ! space separated required global attribute 
+
+forcings:   N/A Nat Ant GHG SD SI SA TO SO Oz LU Sl Vl SS Ds BC MD OC AA
+
+expt_id_ok: 'AMIP plus 4K anomaly' 'amip4K'
+expt_id_ok: 'CMAM 30-year specified dynamics run ' 'CMAM30-SD'
+
+approx_interval:  0.250000     ! approximate spacing between successive time
+                               ! samples (in units of the output time 
+                               ! coordinate.
+
+generic_levels:   alevel alevhalf
+
+!============
+axis_entry: longitude
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    longitude
+units:            degrees_east
+axis:             X             ! X, Y, Z, T (default: undeclared)
+long_name:        longitude
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         lon
+valid_min:        0.0         
+valid_max:        360.0 
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: latitude
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    latitude
+units:            degrees_north
+axis:             Y             ! X, Y, Z, T (default: undeclared)
+long_name:        latitude
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         lat
+valid_min:        -90.0         
+valid_max:        90.0 
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: plevs
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    air_pressure
+units:            Pa
+axis:             Z             ! X, Y, Z, T (default: undeclared)
+positive:         down         ! up or down (default: undeclared)
+long_name:        pressure
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         plev
+stored_direction: decreasing
+tolerance:        0.001
+type:             double
+requested:        100000. 92500. 85000. 70000. 60000. 50000. 40000. 30000. 25000. 20000. 15000. 10000. 7000. 5000. 3000. 2000. 1000.        ! space-separated list of requested coordinates
+must_have_bounds: no
+!----------------------------------
+!
+
+
+!============
+axis_entry: time
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    time
+units:            day since ?
+axis:             T             ! X, Y, Z, T (default: undeclared)
+long_name:        time
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         time
+stored_direction: increasing
+type:             double
+must_have_bounds: no
+!----------------------------------
+!
+
+
+!============
+axis_entry: height2m
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    height
+units:            m
+axis:             Z          ! X, Y, Z, T (default: undeclared)
+positive:         up         ! up or down (default: undeclared)
+long_name:        height
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         height
+valid_min:        1.0         
+valid_max:        10.0 
+stored_direction: increasing
+type:             double
+value:            2.            ! of scalar (singleton) dimension 
+must_have_bounds: no
+!----------------------------------
+!
+
+
+!============
+axis_entry: height10m
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    height
+units:            m
+axis:             Z             ! X, Y, Z, T (default: undeclared)
+positive:         up         ! up or down (default: undeclared)
+long_name:        height
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         height
+valid_min:        1.0         
+valid_max:        30.0 
+stored_direction: increasing
+type:             double
+value:            10.            ! of scalar (singleton) dimension 
+must_have_bounds: no
+!----------------------------------
+!
+ 
+
+!============
+axis_entry: sdepth
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    depth
+units:            m
+axis:             Z             ! X, Y, Z, T (default: undeclared)
+positive:         down         ! up or down (default: undeclared)
+long_name:        depth
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         depth
+valid_min:        0.0
+valid_max:        200.0
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: smooth_level
+!============
+!
+! This coordinate is a hybrid height coordinate with units of meters (m).
+!  It increases upward.
+!  The values of a(k)*ztop, which appear in the formula below, should be stored as smooth_level. 
+!  Note that in the netCDF file the variable will be named "lev", not smooth_level.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_sleve_coordinate
+units:            m
+axis:             Z
+positive:	      up
+long_name:        atmosphere smooth level vertical (SLEVE) coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: increasing
+valid_min:        -200.
+valid_max:        800000.
+formula:          z = a*ztop + b1*zsurf1 + b2*zsurf2
+z_factors:        a: a b1: b1 b2: b2 ztop: ztop zsurf1: zsurf1 zsurf2: zsurf2
+z_bounds_factors: a: a_bnds b1: b1_bnds b2: b2_bnds ztop: ztop zsurf1: zsurf1 zsurf2: zsurf2
+!----------------------------------	
+!
+!============
+axis_entry: natural_log_pressure
+!============
+!
+!This coordinate is dimensionless and varies from near 0 at the surface and increases upward.
+!  The values of lev(k), which appears in the formula below, should be stored as natural_log_pressure.  
+!  Note that in the netCDF file the variable will be named "lev", not natural_log_pressure.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_ln_pressure_coordinate
+axis:             Z
+long_name:        atmosphere natural log pressure coordinate
+positive:	      down
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        -1.
+valid_max:        20.
+formula:          p = p0 * exp(-lev)
+z_factors:        p0: p0 lev: lev
+z_bounds_factors: p0: p0 lev: lev_bnds
+!----------------------------------	
+!
+!============
+axis_entry: standard_sigma
+!============
+!
+! This coordinate is dimensionless and varies from 0 at the model top to 1.0 at the surface.
+!  The values of sigma(k), which appears in the formula below, should be stored as standard_sigma.  
+!  Note that in the netCDF file the variable will be named "lev", not standard_sigma.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_sigma_coordinate
+axis:             Z
+positive:         down
+long_name:        sigma coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        0.0
+valid_max:        1.0
+formula:          p = ptop + sigma*(ps - ptop)
+z_factors:        ptop: ptop sigma: lev ps: ps
+z_bounds_factors: ptop: ptop sigma: lev_bnds ps: ps
+!----------------------------------	
+!
+!
+!============
+axis_entry:  standard_hybrid_sigma
+!============
+!
+! This coordinate is dimensionless and varies from a small value at the model top to 1.0 at the surface.
+!  The values of a+ b, which appear in the formula below, should be stored as standard_hybrid_sigma.  
+!  Note that in the netCDF file the variable will be named "lev", not standard_hybrid_sigma.
+!
+!---------------------------------
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_hybrid_sigma_pressure_coordinate
+units:            1
+axis:             Z 
+positive:         down
+long_name:        hybrid sigma pressure coordinate
+!----------------------------------
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        0.0
+valid_max:        1.0
+formula:          p = a*p0 + b*ps
+z_factors:        p0: p0 a: a b: b ps: ps
+z_bounds_factors: p0: p0 a: a_bnds b: b_bnds ps: ps
+!----------------------------------		
+!
+!
+!============
+axis_entry:  alternate_hybrid_sigma
+!============
+!
+! This coordinate is dimensionless and varies from a small value at the model top to 1.0 at the surface.
+!  The values of ap/p0 + b, which appear in the formula below, should be stored as alternate_hybrid_sigma.  
+!  Note that in the netCDF file the variable will be named "lev", not alternate_hybrid_sigma.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_hybrid_sigma_pressure_coordinate
+units:            1
+axis:             Z
+positive:         down
+long_name:        hybrid sigma pressure coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        0.0
+valid_max:        1.0
+formula:          p = ap + b*ps
+z_factors:        ap: ap b: b ps: ps
+z_bounds_factors: ap: ap_bnds b: b_bnds ps: ps
+!----------------------------------		
+!
+!
+!============
+axis_entry:  hybrid_height
+!============
+!
+! This coordinate has dimension of meters (m) and increases upward.
+!  The values of a which appear in the formula below, should be stored as hybrid_height.  
+!  Note that in the netCDF file the variable will be named "lev", not hybrid_height.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_hybrid_height_coordinate
+units:            m
+axis:             Z 
+positive:         up
+long_name:        hybrid height coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: increasing
+valid_min:        0.0
+formula:          z = a + b*orog
+z_factors:        a: lev b: b orog: orog
+z_bounds_factors: a: lev_bnds b: b_bnds orog: orog
+!----------------------------------		
+!
+! ***************************************************************
+!
+! Vertical coordinate formula terms:
+!
+! ***************************************************************
+!
+!
+!============
+variable_entry:    orog
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_altitude
+units:             m
+long_name:         Surface Altitude
+comment:           height above the geoid; as defined here, ""the geoid"" is a surface of constant geopotential that, if the ocean were at rest, would coincide with mean sea level. Under this definition, the geoid changes as the mean volume of the ocean changes (e.g., due to glacial melt, or global warming of the ocean).  Report here the height above the present-day geoid.  Over ocean, report as 0.0
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude
+out_name:          orog
+type:              real
+valid_min:         -700
+valid_max:         1.00E+04
+!----------------------------------
+!
+!
+!============
+variable_entry: p0
+!============
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:       vertical coordinate formula term: reference pressure 
+units:           Pa
+!----------------------------------	
+!
+!
+!============
+variable_entry: ptop
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:       pressure at top of model 
+units:           Pa
+!----------------------------------	
+!
+!
+!
+!============
+variable_entry: a
+!============
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: a(k)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: b
+!============
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: b(k)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: a_bnds
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: a(k+1/2)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: b_bnds
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: b(k+1/2)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------
+!
+!
+!============
+variable_entry: ap
+!============
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: ap(k)
+units:           Pa
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: ap_bnds
+!============
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: ap(k+1/2)
+units:           Pa
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: ztop
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:       height of top of model 
+units:           m
+!----------------------------------	
+!
+!
+!
+
+
+!============
+variable_entry:     vmrbrcl 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_bromine_chloride_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          BrCl 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrbrcl 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrbrono2 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_bromine_nitrate_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          BrONO2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrbrono2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrbro 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_bromine_monoxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          BrO 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrbro 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrbr 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_atomic_bromine_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Br 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrbr 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrbrxtrcr 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_advected_brox_expressed_as_bromine_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          BrOx Family (BrO + HOBr + Br + BrCl + BrONO2) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrbrxtrcr 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrhbr 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_hydrogen_bromide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          HBr 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrhbr 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrhobr 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_hypobromous_acid_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          HOBr 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrhobr 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrcl 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_atomic_chlorine_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Cl 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrcl 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrcl2 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_dichlorine_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Cl2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrcl2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrclo 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_chlorine_monoxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          ClO 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrclo 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrclono2 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_chlorine_nitrate_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          ClONO2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrclono2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrcl2o2 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_dichlorine_peroxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Cl2O2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrcl2o2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrhocl 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_hypochlorous_acid_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          HOCl 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrhocl 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrhcl 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_hydrogen_chloride_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          HCl 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrhcl 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrclxtrcr 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_advected_clox_expressed_as_chlorine_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          ClOx Family (ClO + HOCl + Cl + OClO + ClONO2 + 2*Cl2 + 2*Cl2O2 + Hcl) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrclxtrcr 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmroclo 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_chlorine_dioxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          OClO 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmroclo 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrch3br 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_methyl_bromide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          CH3Br 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrch3br 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrcfcl3 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_cfc11_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          CFC Group 1: Proxy CFC Tracer Used As Chlorine Source From Multiple Transient CFCs 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrcfcl3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrcf2cl2 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_cfc12_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          CFC Group 2: Proxy CFC Tracer Used As Chlorine Source From Multiple Transient CFCs 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrcf2cl2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrco 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_carbon_monoxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          CO 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrco 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrco2 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_carbon_dioxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          CO2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrco2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     nmdco2 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_concentration_of_carbon_dioxide_in_air 
+units:              mole m-3 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          CO2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           nmdco2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrch2o 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_formaldehyde_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          CH2O 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrch2o 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrch3o2 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_methyl_peroxy_radical_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          CH3O2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrch3o2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrch3ooh 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_methyl_hydroperoxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          CH3OOH 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrch3ooh 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrch4 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_methane_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          CH4 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrch4 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     nmdch4 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_concentration_of_methane_in_air 
+units:              mole m-3 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          CH4 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           nmdch4 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrh2o2 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_hydrogen_peroxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          H2O2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrh2o2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrh 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_atomic_hydrogen_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          H 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrh 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmroh 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_hydroxyl_radical_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          OH 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmroh 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrho2 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_hydroperoxyl_radical_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          HO2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrho2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrh2 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_molecular_hydrogen_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          H2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrh2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrhoxtrcr 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_advected_hox_expressed_as_hydrogen_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          HOx Family (OH + H + HO2 + 2*H2O2) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrhoxtrcr 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrn2i 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_ionized_molecular_nitrogen_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          N2+ 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrn2i 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrni 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_ionized_atomic_nitrogen_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          N+ 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrni 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrnoi 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_ionized_nitrogen_monoxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          NO+ 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrnoi 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmro2i 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_ionized_molecular_oxygen_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          O2+ 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmro2i 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmroi 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_ionized_atomic_oxygen_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          O+ 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmroi 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrn 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_atomic_nitrogen_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          N 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrno 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_nitrogen_monoxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          NO 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrno 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrno2 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_nitrogen_dioxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          NO2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrno2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrn2 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_advected_molecular_nitrogen_including_ions_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          N2 Family (N2 + N2+) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrn2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrno3 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_nitrate_radical_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          NO3 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrno3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrn2o5 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_dinitrogen_pentoxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          N2O5 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrn2o5 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrhno3trcr 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_advected_nitric_acid_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          HNO3 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrhno3trcr 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrhno4 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_peroxynitric_acid_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          HNO4 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrhno4 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrnoxtrcr 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_advected_nox_expressed_as_nitrogen_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          NOx Family (N + NO + NO2 + NO3 +2*N2O5 + NO+ + N+) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrnoxtrcr 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrn2o 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_nitrous_oxide_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          N2O 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrn2o 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmro1d 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_atomic_oxygen_1d_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          O(1D) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmro1d 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmro2 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_advected_molecular_oxygen_including_ions_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          O2 Family (O2 + O2+) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmro2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmro3 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_ozone_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          O3 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmro3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmro3p 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_atomic_oxygen_3p_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          O 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmro3p 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrox 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_ox_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Ox Family (O + O3 + O(1D) + O+) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrox 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     stmeanage 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      age_of_stratospheric_air 
+units:              years 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Stratospheric Age Of Air 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           stmeanage 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrsf6 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_idealized_sulfur_hexafluoride 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Idealized Sf6 Tracer 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrsf6 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ntvegrnline 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mesospheric_nighttime_volume_emission_rate_atomic_oxygen_green_line 
+units:              photon cm-3 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Green Line Nighttime Airglow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           ntvegrnline 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ntveo200 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mesospheric_nighttime_volume_emission_rate_molecular_oxygen_atmospheric_band_0_0 
+units:              photon cm-3 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          O2(0-0) Nighttime Airglow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           ntveo200 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ntveo201 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mesospheric_nighttime_volume_emission_rate_molecular_oxygen_atmospheric_band_0_1 
+units:              photon cm-3 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          O2(0-1) Nighttime Airglow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           ntveo201 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ntveoh94 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mesospheric_nighttime_volume_emission_rate_hydroxyl_radical_meinel_band_9_4 
+units:              photon cm-3 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          OH(9-4) Nighttime Airglow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           ntveoh94 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ntveoh83 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mesospheric_nighttime_volume_emission_rate_hydroxyl_radical_meinel_band_8_3 
+units:              photon cm-3 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          OH(8-3) Nighttime Airglow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           ntveoh83 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ntveoh74 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mesospheric_nighttime_volume_emission_rate_hydroxyl_radical_meinel_band_7_4 
+units:              photon cm-3 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          OH(7-4) Nighttime Airglow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           ntveoh74 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ntveoh62 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mesospheric_nighttime_volume_emission_rate_hydroxyl_radical_meinel_band_6_2 
+units:              photon cm-3 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          OH(6-2) Nighttime Airglow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           ntveoh62 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrh2os 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_polar_stratospheric_cloud_water_ice_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          H2O (Aerosol Phase) (PSC) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrh2os 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrh2o 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_water_vapor_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          H2O (Gas Phase) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrh2o 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrbrtot 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_total_bromine_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Brz Family (Br + BrO + HOBr + BrCl + BrONO2 + HBr + CH3Br ) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrbrtot 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrbrox 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_brox_expressed_as_bromine_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          BrOx = Br + BrO + HOBr + BrCl 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrbrox 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrbry 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_inorganic_bromine_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Bry = Br + BrO + HOBr + BrCl + BrONO2 + HBr 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrbry 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrclox 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_clox_expressed_as_chlorine_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          ClOx = Cl + ClO + OClO + 2*(Cl2O2 + Cl2) + HOCl + BrCl 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrclox 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrcly 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_inorganic_chlorine_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Cly = Cl + ClO + OClO + 2*(Cl2O2 + Cl2) + HOCl + HCl + ClONO2 + BrCl 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrcly 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrcltot 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_total_chlorine_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Clz = Cly + 3*CFCl3 + 2*CF2Cl2 + 4*CCl4 + 3*CH3CCl3 + CHF2Cl + CH3Cl 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrcltot 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     nmdh2os 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_concentration_of_polar_stratospheric_cloud_water_ice_in_air 
+units:              mole m-3 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          H2O (Aerosol Phase) (PSC) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           nmdh2os 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrhtot 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_total_hydrogen_expressed_as_water_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          2*CH4 + H2O + H2 + (1/2)*HOx 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrhtot 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrh2otot 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_total_water_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          2*CH4 + H2O 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrh2otot 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     numden 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_concentration_of_air 
+units:              mole m-3 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Air Number Density 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           numden 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrhox 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_hox_expressed_as_hydrogen_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          HOx = OH + HO2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrhox 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     nmdhno3s 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_concentration_of_stratospheric_ternary_solution_nitric_acid_in_air 
+units:              mole m-3 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          HNO3 (Aerosol Phase) (PSC) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           nmdhno3s 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrhno3s 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_stratospheric_ternary_solution_nitric_acid_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          HNO3 (Aerosol Phase) (PSC) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrhno3s 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrhno3g 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_nitric_acid_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          HNO3 (Gas Phase) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrhno3g 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrnox 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_nox_expressed_as_nitrogen_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          NOx = NO + NO2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrnox 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrnoytot 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_total_noy_expressed_as_nitrogen_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          NOy = N + NO + NO2 + NO3 + 2*N2O5 + HNO3 + HNO4 + ClONO2 + BrONO2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrnoytot 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vmrnoy 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mole_fraction_of_noy_expressed_as_nitrogen_in_air 
+units:              volume mixing ratio 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          NOy = N + NO + NO2 + NO3 + 2*N2O5 + HNO3(g) + HNO4 + ClONO2 + BrONO2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vmrnoy 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     toz 
+!============
+modeling_realm:     atmosChem 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      equivalent_thickness_at_stp_of_atmosphere_ozone_content 
+units:              DU 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Ozone Column 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           toz 
+type:               real 
+!----------------------------------
+!
+
+

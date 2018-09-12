@@ -1,0 +1,52 @@
+%META:TOPICINFO{author="WarrenLee" date="1201814289" format="1.1" reprev="1.3" version="1.3"}%
+%META:TOPICPARENT{name="CanESMSource"}%
+---++ Historical source code management for CGCM/OGCM                                                                                          
+*Go back to [[CarbonClimate][Coupled Carbon Climate Simulations]] Page*
+
+| * MODEL *  | *Notes*  | *Development Site *  | *Mirror Site (other than CFS backups)* | *Source Management Program* | 
+| OGCM1<br /> | WGL | SX ~acrnrwl | local ~acrnrwl | None |  
+| CGCM1<br /> | Ramsden | SX ~acrnrdr | None | None |  
+| OGCM2<br /> | WGL | SX ~acrnrwl | local ~acrnrwl | RCS |  
+| CGCM2<br /> | Ramsden | SX ~acrnrdr | local ~acrnrwl | None |  
+| OGCM3<br /> | WGL | SX ~acrnrwl | local ~acrnrwl | RCS |  
+| CGCM3<br /> | ST/DYR/WGL | SX ~acrngcm | None | None |
+| OGCM3.1<br /> | WGL | IBM ~acrnocn/acrnrwl | local ~acrnrwl/acrnocn Pollux~acrngcm | CVS considered |  
+| CGCM3.1<br /> | DYR/WGL | IBM ~acrngcm/acrnrdr | local ~acrngcm/acrnrdr | CVS considered |
+| CGCM3.1C<br /> | DYR | IBM ~acrnrdr | local ~acrnrdr | CVS considered |
+| OGCM/CGCM3.5 (+DRC053/64) | DYR/WGL | IBM ~acrngcm | local ~acrngcm | BZR on Linux, auto-SVN |
+| CGCM3.6<br /> | WGL | IBM ~acrnocn | local ~acrnrwl | None |
+| CanESM now<br /> | VA/WGL | IBM ~acrncbn | local ~acrngcm | None|
+| CanESM now<br /> | VA/WGL | IBM ~acrncbn | local ~acrngcm | SVN |
+<br/>
+
+---++ Source Code used in !CanESM runs
+             
+| * MODEL *  | *Account where source resides* | *Code Version*  | *Source Management Software* |
+| CAA (DRC052/053)| acrnrdr | source.beta.c.rev024 |BZR |
+| CAB (DRC063/064) |acrnrdr | source.beta.c.rev045/49/52/53 | BZR |
+|<span style="color: purple;"> ADW (CM0018) </span>| <span style="color: purple;"> acrngcm</span> | <span style="color: purple;"> source.beta.c.rev042 </span>| <span style="color: purple;"> BZR </span>| 
+| <span style="color: red;"> DRC066 </span>| <span style="color: red;">acrngcm </span> | <span style="color: red;"> source.rev057 </span>| <span style="color: red;"> BZR  and locally under SVN</span>|
+| CAC | acrncbn | source.rev061 | None|
+| CAD | acrncbn | source.rev061 | None|
+| CAE | acrncbn | source.rev061 | None|
+| CAF | acrncbn | source.rev061 | None|
+| CAG | acrncbn | source.rev061 | None|
+| CAH | acrncbn | source.rev061 | None|
+| CAI | acrncbn| source.rev061 | None|
+| CAJ | acrncbn | source.rev061 | None|
+| CAK | acrncbn | source.rev061 | None|
+| CAL | acrncbn | source.rev061 | None|
+| CAM | acrncbn | source.rev061 | None|
+| CAN | acrncbn | source.rev061 | None |
+| CAO | acrncbn | source.rev061 | None |
+| CAP | acrncbn | source.rev061 | None |
+| CAQ | acrncbn | source.rev061 | None |
+| CAR | acrncbn | source.rev061 | None |
+| CAS | acrncbn | source.rev061 | None |
+| CAT | acrncbn | source.rev061 | None |
+| CAU | acrncbn | source.rev072 | None |
+| CAV | acrncbn | source.rev072 | None |
+| CAW| acrncbn | source.rev072 | None |
+
+
+-- Main.WarrenLee - 31 Jan 2008

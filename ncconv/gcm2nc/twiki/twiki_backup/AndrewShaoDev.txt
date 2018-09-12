@@ -1,0 +1,38 @@
+%META:TOPICINFO{author="AndrewShao" date="1520878330" format="1.1" reprev="1.3" version="1.3"}%
+%META:TOPICPARENT{name="NemoDevelopment"}%
+---+ Andrew Shao's NEMO Development
+
+%TOC%
+
+---++Running CFC-11, CFC-12, and SF6 in CanNEMO
+
+As of 8 March 2018, =update_cfcs_add_sf6= has not been merged into =develop= do a =git pull origin update_cfcs_add_sf6= to merge the branch manually into your current working directory
+CFC-11, CFC-12, and SF_6 (hereafter CFCs) are inert, passive tracers used as tracers of ventilation due to their known atmospheric history and solubility functions. Here the instructions on how to add these tracers to an existing NEMO configuration is presented. Note that because the CFC routines were modified at the top-level and so should be available in both the CanOE and CMOC variants of CanNEMO.<br /><br />
+   * In the =compile_runid= script, append: =add_key="key_cfc"=
+   * In experiment.cfg search for given line and add the additional fields directly afterwards:
+      * After =nemo_cmoc=, add a line =nemo_cfc=on=
+      * After =nemo_bathy_orca=, add a line =nemo_cfc_atmhist= and the path to the atmospheric history file (should be ras003_nemo_cfc_atmhist.nc)
+      * After =ToF nemoval_diag=, add a line =ToF nemo_cfc=
+      * After =nemo_namelist_top=, add a line =${SEQ_EXP_HOME}/namelists/namelist_cfc=
+   * =cd= into the =$runid/namelists= directory and issue
+              =ln -s ../CanNEMO_tmp_src/nemo/CONFIG/CCC_ORCA1_LIM_CFCS/EXP00/namelist_cfc ./=
+   * In $runid/modules/CanNEMO/loop_run/nemo_pre.tsk
+      * After the =if [$nemo_trc -eq 1] ...= block, add the following:<br /><span>if [ $nemo_cfc -eq 1 ]; then</span><br /><span> [ -z "$nemo_namelist_cfc" ] && bail "nemo_namelist_cfc is not defined"</span><br /><span> acc_cp namelist_cfc $nemo_namelist_cfc</span><br /><span>fi</span>
+      * After the =Access or copy files required to run NEMO= line add
+               <br /><span>if [ $nemo_cfc -eq 1 ]; then</span><br /><span> acc_cp nemo_cfc_atmhist.nc $nemo_cfc_atmhist</span><br /><span>fi</span>
+   * Modify =namelist_top=, =namelist_cfc=, and =iodef.xml= accordingly based on the modifications in the CCC_ORCA1_LIM_CFCS configurations
+
+---++Using the Allinea DDT debugger with NEMO
+
+NOTE: As of 8 March 2018, the changes to build-nemo and the ARCH files can be on the =add_debug_compile= branch and not on =develop=
+
+The Allinea DDT debugger effectively lets you watch the model run in real-time and can be extraordinarily useful for tracking down bugs and errors in the code. To do this however, an executable must have been configured with the suitable debugger flags.
+   1. ssh into hare/brooks
+   2. Add the =-d= flag to =build-nemo= (note that this needs the changes in the add_debug_compile branch) in the compile script and run   
+   3. Copy the new executable with the =debug= suffix into a work directory that has already been setup
+   4. Launch an 'interactive' session with =qsub -I -X -l ncpus=36,nodes=1,walltime=01:00:00=
+      Note that the =-I= and =-X= flags are mandatory, but that ncpus,nodes, etc. can all be adjusted as needed
+   5. Modify =namelist= to make sure that you're using the same amount of jobs allocated in the previous =qsub= call
+   5. Change into the work directory and run =ddt debug-nemo.exe=
+   6. Ensure that the MPI option is checked and that it's using the Cray MPI (aprun) command
+   7. Uncheck the OpenMP options

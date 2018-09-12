@@ -1,0 +1,641 @@
+%META:TOPICINFO{author="VivekArora" date="1218610562" format="1.1" reprev="1.27" version="1.27"}%
+---+ How to run CanESM   
+*Vivek Arora*      
+---
+*Go back to* *[[CarbonClimate][Coupled Carbon Climate Simulations]]* *Page* 
+---
+
+
+<b>This document explains how to run  CanESM explaining almost everything from setting up the model code, its updates, where the ocean and carbon cycle code resides, how to set up various
+run parameters, run time diagnostics and re-starting the runs after they crash</b>. Some of the things mentioned here may be quite obvious to people who do this on a regular basis. Also, as expected
+I mention only the things that I understand and which are sufficient to run the fully coupled transient carbon-climate simulations.
+
+---+++ 1. The model code  
+
+%TWISTY{showlink="SHOW this section" hidelink="HIDE this section" firststart="hide" remember="on"}%
+
+There is single runname.base file for each run that contains information about the primary model code, updates to the code and reference to location
+where the ocean and carbon cycle code resides. Recall that while AGCM code can be updated by including updates there is no such mechanism for
+ocean and carbon cycle code, except a poor man's way of handling this (metioned later). The runname.base file also contains sections for 
+
+1) dumping files to the central file server (CFS) once the run has completed, 
+
+2) deleting those files that have already been dumped, 
+
+3) run time diagnostics for terrestrial and ocean carbon cycle components, and 
+
+4) real time plotting of terrestrial carbon run time diagnostics.
+
+*Here is sample .base file from the [[http://wiki.cccma.ec.gc.ca/~acrncbn/NOTES/HowToRunCanESM/cbi.base][CBI]] run*. 
+The .base file is used to generate the run job using the
+create_run command which has the following calling syntax ...
+
+create_run runid=cbi years=50 year=2001 months=12
+
+Type *create_run* on your screen to get more info about this script. This is one of CCCma's standard script and its the job that
+is generated from this script that is submitted. I will mention *create_run_va* (my modified version of this script) later that plots
+carbon run time diagnostics every 4 years.
+
+*Lets go thru the .base file.* I am only going to cover things which I think are important and, of course, things which I understand. 
+
+
+*CONDEF Parameters*
+
+samerun=on : This is left to *on* in the .base file but once the job_script is generated using the *create_run/va* script, this is set to *off* for the
+first year of the run if the code has not been previously compiled - for example if we change some switch settings or, of course,
+if you change the updates. If the code has been previously compiled and you just want to continue your run then leave the setting
+for the first year to *on*. 
+
+*number of nodes and processors* : I don't understand this completely but I have been told and using the following two configurations for
+running on maia and naos respectively. Using less nodes and processors on naos means less waiting time so that the job doesn't get
+pre-empted too often.
+
+|nproc_a=16<br> nnode_a=3<br> nproc_o=16<br> nnode_o=1 <br> phys_node=2| on maia |
+|nproc_a=12<br> nnode_a=2<br> nproc_o=12<br> nnode_o=1 <br> phys_node=1| on naos |
+
+
+*PARAMSUB Parameters*
+
+Along with the usual paramsub parameters what's new in the carbon cycle CanESM code is a lot of switches that control the
+carbon cycle code. Lets go thru these one by one.
+
+Of course, when you are running the carbon cycle you need to be able to specify anthropogenic emissions of CO2 and other GHGs. These emissions
+are spatially distributed (96x48, T47 resolution currently) and available at a monthly resolution in a file whose name is specified later
+in the .base file. The emissions are converted to concentration in the model depending on how much CO2 is taken up by the land and the oceans.
+
+We do not have emissions of non-CO2 GHGs yet and therefore we need to specify their concentrations. Note the difference between
+emissions and concentrations. Remember for CanESM1 - CO2 emissions and non-CO2 GHGs and aerosols concentrations. But as you will
+see we have the ability to run the code with CO2 concentrations as well, but we will discuss this a little later.
+
+The emissions of CO2 are specified using the following code ...
+
+<pre>
+# em_xxx =   -1     continuously update emission from 1850 to 2100 
+#           = yyyymmdd  use the emission of day "dd" of month "mm" of the year "yyyy" 
+#           =  -12   use first 12 fields in emission file to do a yearly repeating cycle 
+#           =    0   turn it off 
+# 
+# em_xxx_offset = offset between model year and calendar year (model + offset = calendar) 
+</pre>
+
+xxx is CO2 or some other GHG or aerosols and rest is self explanatory. As you can see we have the option of continuously updating
+our emissions as read from a file specified later, turn off the emissions all together or use emissions from a specified date. A number
+of time the model year is not same as the actual calender year and in that case we can use an offset as well.
+
+So in a run with continuously updated emissions, I would use the following.
+
+<pre>
+  em_co2="      -1"    em_co2_offset="00000";
+</pre>
+
+Since we don't have emissions for non-CO2 GHGs we need to specify their concentrations and that is done as follows. Also,
+note since we are specifying emissions for CO2 we don't need to specify its concentrations - got to do one of 
+the either - can't do both. Thus ghg_co2 is set to 0. Also, see that in the following example, non-CO2 GHGs are 
+specified at their Jan 1, 1850 values.
+
+<pre>
+# GHG Scenarios to use by the AGCM
+#
+  ghg_co2="       0"    ghg_co2_offset="00000";
+# ghg_co2="18500101"    ghg_co2_offset="00000";
+
+# ghg_ch4="      -1"    ghg_ch4_offset="00000";
+  ghg_ch4="18500101"    ghg_ch4_offset="00000";
+
+# ghg_n2o="      -1"    ghg_n2o_offset="00000";
+  ghg_n2o="18500101"    ghg_n2o_offset="00000";
+
+# ghg_cfc11="      -1"    ghg_cfc11_offset="00000";
+  ghg_cfc11="18500101"    ghg_cfc11_offset="00000";
+
+# ghg_cfc12="      -1"    ghg_cfc12_offset="00000";
+  ghg_cfc12="18500101"    ghg_cfc12_offset="00000";
+</pre>
+
+And what about aerosols. Well, just like non-CO2 gases their concentrations can be updated regularly, turned off (which
+basically means zero) or we could use aerosols concentrations for a specific date (Jan 1, 1850) as shown below.
+
+<pre>
+# Aerosols loading patterns
+#
+  aerosols="18500101"    aerosols_offset="00000";
+</pre>
+
+Now all trace gases and aerosols have been taken care of, we move onto the treatment of CO2. CO2 is a 3-D passive
+tracer which is moved around in the atmosphere (in my simple words) but is not involved in any reactions, so its concentration/amount
+only changes via interactions with the land and the oceans.  The *trac3dr* switch is used to specify the manner in
+which CO2 is treated as a tracer.
+
+There are number of ways we want to do this. In our usual simulations with CO2 emissions and land (Canadian Terrestrial Ecosystem Model
+, CTEM) and ocean (Canadian Model of Ocean Carbon, CMOC) carbon cycle components active we, of course, want CO2 to be a 
+3-D passive tracer. But we also want to do simulations where radiation component of the model sees some specified CO2 but CTEM
+and CMOC see the evolving CO2. This is what we do, for example, in C4MIP type radiatively uncoupled simulations. In this case,
+the radiation component of the atmosphere sees 288 ppm CO2 all the time, but the rest of the carbon cycle including the land
+and the oceans see a higher CO2 as we put in emissions in the atmosphere. A third type of simulation is where we want to
+specify CO2 concentrations but still have CTEM and CMOC on. In this case, we ask the question what should the emissions be
+to achieve a given CO2 concentration scenario given that land and ocean will do their thing as CO2 increases and climate
+warms. 
+
+Corresponding to these three types of simulations we have *trac3dr* set to 1, 0 and -1.
+
+<pre>
+# trac3dr   = 1,  3D tracer in radiation 
+#           = 0,  globally uniform tracer in radiation 
+#           = -1, globally uniform tracer in radiation (conc. scenario) 
+#
+# Note:  - if ntrac = 0, trac3dr = 0; but other permutations are allowed.
+#        - trac3dr enters model as ITR3DR
+#  
+  trac3dr="    1"
+# trac3dr="    0"
+# trac3dr="   -1"
+  if [ "$ghg_co2" = "      -1" ] ; then
+    trac3dr="   -1"
+  fi
+</pre>
+
+Note that when ghg_co2 = -1, which means CO2 concentrations are being updated continuously and thus are specified, then trac3dr is set to -1
+to make sure that same CO2 value is used everywhere in the 3-D array and that CO2 is not moved around as such. When doing radiatively 
+uncoupled simulation so that radiation sees 288 ppm CO2 then one would set ghg_co2="18500101" because CO2 concentration around this time
+is 288 in the file specified later.
+
+Next we move on to CTEM related switches. Note that whether CTEM and CMOC are switched on is done a bit later. The following 
+CTEM-related switches matter only if CTEM is switched on.
+
+<pre>
+# initpool     = 0               initialize pools from zero
+#              = year            initialize pools from that year from file on disk
+#              = negative value  initialize pools from coupler restart file
+#
+# lndcvrmod    = 12345  continuously update land cover from 1850 to 2100
+#              = year   use the land cover of July of that year continously
+#
+# lndcvr_offset = offset between model year and calendar year (model + offset = calendar)
+
+  initpool="-1000"; lndcvrmod="02000"; lndcvr_offset="00000";
+# initpool="-1000"; lndcvrmod="12345"; lndcvr_offset="00000";
+
+  ctem_an="uva_ctem_an_file";
+  lndcvr="uva_monthly_land_cover_v3_1850_2000";
+# lndcvr="uva_monthly_land_cover_v3_a2_2001_2100";
+</pre>
+
+Everything is more or less self-explanatory here. The *lndcvr* is the file that contains monthly land cover (fractional coverage
+of CTEM's 9 vegetation types). I have the following 4 files on maia, one for historical data and the other for 3 scenarios.
+
+<pre>
+-rw-r-----   1 acrncbn  ccrn_shr  609416928 Jun 11 2007  uva_monthly_land_cover_v3_1850_2000.001
+-r--r-----   1 acrncbn  ccrn_shr  403478352 Jun 11 2007  uva_monthly_land_cover_v3_a1b_2001_2100.001
+-r--r-----   1 acrncbn  ccrn_shr  403478352 Jun 14 2007  uva_monthly_land_cover_v3_a2_2001_2100.001
+-r--r-----   1 acrncbn  ccrn_shr  403478352 Jun 14 2007  uva_monthly_land_cover_v3_b1_2001_2100.001
+</pre>
+
+Okay, now we move on to the standard coupler switches along with the CTEM and CMOC switches as shown
+below.
+
+<pre>
+#  * .................... Begin Coupled Model Parameters ...........................
+#
+#     ocnmod: 0 = specified ocean temperature
+#             1 = slab ocean
+#             2 = 3D ocean model
+#
+#     icemod: 0 = specified ice
+#             1 = thermodynamic + cavitating ice dynamics
+#
+#     rivmod: 0 = no targetting of land runoff to oceans
+#             1 = targetting of land runoff using River Routing Scheme
+#
+#      iflux: 0 = adaptation (climatology file required)
+#             1 = flux adjustment (flux correction file required)
+#             2 = no flux correction
+#
+#  couplermod 0 = Standard mode
+#             1 = OGCM/Coupler only mode
+#
+#  biogeochem 0 = no oceanic biogeochemical code
+#             1 - use oceanic biogeochemical code
+#
+#     ctemmod 0 = no ctem
+#             1 - use ctem
+#
+    ocnmod="00002";
+    icemod="00001";
+    rivmod="00001";
+     iflux="00002";
+couplermod="00000";
+biogeochem="00001";
+   ctemmod="00001";
+#
+# Notes:  ocnmod=0, icemod=0, rivmod=0, and couplermod=1  are unsupported
+#         biogeochem and ctemmod must be set to same value than
+#            OGCM CPP options biogeochem and coupler_ctem below
+
+</pre>
+
+Everything again is here self-explanatory. Although is not so obvious here the essence is that *biogeochem is the CMOC switch* and
+*ctemmod is the CTEM switch*. One other thing to *keep in mind* here is that if biogeochem and ctemmod are either set to 1 than their
+corresponding CPP declarations must be made in the code a little bit later.
+
+As I mentioned above while the AGCM code is stored in proper libraries and updates via updates in the .base file, the same
+process is not available for ocean physical as well as carbon cycle code and CTEM. First, we need to tell the .base file where
+the ocean and carbon cycle code (CMOC + CTEM) sits. This is done using the following ....
+
+<pre>
+ cgcm_source="/users/tor/acrn/cbn/ocean_plus_ctem_code/cgcm3.5/source.rev072";
+</pre>
+
+Then, and this is the poor man's way of updating code, if one wants to change the standard code that 
+is taken from the cgcm_source directory and then all you need to do is put the modified file from the
+cgcm_source directory in the user_source directory specified below and the code will replace that
+particular file from the cgcm_source directory with that you put in the user_source directory when
+compiling the binary.
+
+<pre>
+ user_source="/users/tor/acrn/cbn/PRODUCTION/caw/use_this_cpl_driver/";
+</pre>
+
+Of course, if you want to use the standard code you comment the above line.
+
+
+*UPDATE script*
+
+Later on in the code where all the CPP stuff is defined, we need to define biogeochem and ctemmod
+if both of these were set to "00001" above.
+
+<pre>
+..cpp1   ---- Flag for selecting use of the biogeochem option.
+..#define   biogeochem
+..
+..cpp1   ---- Flag for using the ctem code
+..#define   coupler_ctem
+</pre>
+
+I don't understand the rest of the CPP switches, although I can make intelligent guesses, so I will not
+try to explain their purpose. Of course, if both biogeochem and ctemmod are set to "00000" above then
+one should use the following.
+
+<pre>
+..cpp1   ---- Flag for selecting use of the biogeochem option.
+..#define   nobiogeochem
+..
+..cpp1   ---- Flag for using the ctem code
+..#define   nocoupler_ctem
+</pre>
+
+Next we move onto files that contains concentration and emissions of GHGs and aerosols. Recall all that switches
+for emissions and aerosols - well those have to be read from a file and these are specified as below. All these
+files are sitting on maia.
+
+<pre>
+#   access AEROSOLS ipcc4_boucher_aod_t47_a1b
+    access AEROSOLS ipcc4_boucher_aod_t47_b1
+#   access AEROSOLS ipcc4_boucher_aod_t47_a1fi
+#   access AEROSOLS ipcc4_boucher_aod_t47_a2
+
+#   access EM_CO2  cgcm3.5_co2_nolu_a1b_1850-2100_96x48_mm
+    access EM_CO2  cgcm3.5_co2_nolu_b1_1850-2100_96x48_mm    
+#   access EM_CO2  cgcm3.5_co2_nolu_a1fi_1850-2100_96x48_mm
+#   access EM_CO2  cgcm3.5_co2_nolu_a2_1850-2100_96x48_mm
+
+#   access EM_CH4  # we don't have emissions of non-CO2 GHGs
+#   access EM_N2O
+#   access EM_CFC11
+#   access EM_CFC12
+
+
+#   access GHG_SCENARIO ipcc4_ghg_a1b_1850-2100
+    access GHG_SCENARIO ipcc4_ghg_b1_1850-2100
+#   access GHG_SCENARIO ipcc4_ghg_a1fi_1850-2100
+#   access GHG_SCENARIO ipcc4_ghg_a2_1850-2100
+</pre>
+
+As you can see the respective pointers need to point to the right file for a given IPCC scenario.
+
+The rest of the code contains updates for the AGCM and these are explained in the next section.
+
+
+%ENDTWISTY%
+
+---+++ 2. The updates to the AGCM code.
+
+%TWISTY{showlink="SHOW this section" hidelink="HIDE this section" firststart="hide" remember="on"}%
+
+There are basically 3 set of updates in here. These are ...
+
+<ol>
+<li> <b>CTEM related updates</b>: These are updates where CTEM generated vegetation attributes over write those
+     read from the AN file. Of course, there are the ROW and PAK variables that go along. Changes are made to CLASS
+    code and in particular TSOLVC from where the PHTSYN (photosynthesis) subroutine is called and APREP. Of course,
+    CTEM grows vegetation based on the PHTSYN code and the rest of the code that sits cgcm_source directory
+   specified above.
+
+<li> <b>3-D CO2 and tracer conservation</b>: All of these updates are written by Charles Curry and they make
+     CO2 a passive 3D tracer as well as take care of a conservation issue that was identified a while ago.
+
+<li> <b>Aerosols albedo</b>: Well those aerosols that we read in from a file and recall that we had a switch
+     for aerosols, if they are turned off, regularly updated or used from a certain date - well those aerosols affect
+     the land surface albedo. This is a parameterization in AGCM3 to account for aerosols and in the next version of the model, i.e.
+    AGCM4 this won't be needed because aerosols there are handled explicitly. 
+
+</ol>
+
+While everything else seem to work smoothly, the glitch here, it seems, is that CTEM cannot be switched off because
+both CTEM related updates and aerosol albedo updates make changes to the CLASS code. As far as our recollection
+goes this problem arose after aerosol albedo updates. In principle, one should be able to switch off CTEM and then
+CLASS would use vegetation attributes from the AN file. We use to be able to do this. In fact Warren can do this
+with an older version of the code without aerosols. 
+
+If this problem can be fixed then a single piece of code can be used to do simulations with specified CO2 or emissions
+and with or without CTEM and/or CMOC. Without the ability to switch CTEM off, basically right now we lack the ability
+to do AR4 type simulations. As soon as CTEM is switched off the code crashes in CLASS.
+
+Also, while the aerosols can be turned off by the following ...
+<pre>
+  aerosols="       0"    aerosols_offset="00000";
+</pre>
+
+we cannot switch off the aerosols related code. Me and Warren, think, that by isolating the aerosol albedo related
+code we can track down the "inability to switch CTEM off" bug. I tried taking out all the aerosol albedo related
+code at one point but couldn't compile the code and didn't had time to pursue this further.
+
+%ENDTWISTY%
+
+---+++ 3. How to set up various runs
+
+%TWISTY{showlink="SHOW this section" hidelink="HIDE this section" firststart="show" remember="on"}%
+
+Using various combinations of the switches mentioned above one can do a variety of runs, in principle. In reality, however, 
+some switch settings do not work and they crash the code or the run times out. Let me mention these switch settings up front,
+although I will mention them in the table below assuming they work. The first, of course, is the inability to switch off CTEM 
+which should allow CLASS to use all vegetation attributes from the AN file. The second, which I have recently discovered (20 June, 2008)
+is that setting trac3dr=0 does not work and therefore radiatively uncoupled simulations cannot be done using this version of
+the code. Of course, I have done radiatively uncoupled simulations in the past, but that was using a slightly different version
+of the code (for example, see code from run CBA) in which the radiatively uncoupled part is hard coded in.
+
+Nevertheless, assuming CTEM can be switched off and that trac3dr switch works in all its glory, the following table gives
+an idea what kind of runs can be done by setting various switches.
+
+| | *ctemmod* | *biogeochem* | *em_co2* | *ghg_co2* | *ghg_ch4* | *ghg_n2o* | *ghg_cfc11* | *ghg_cfc12* | *aerosols* | *trac3dr* | *lndcvrmod* | *Run information* |
+|*1.* |1|1|0|0|18500101|18500101|18500101|18500101|18500101|1|01850| 1850 Control run with emissions of CO2 turned off and all non-CO2 GHGs and aerosols are set to their Jan 1, 1850 values. Land cover is also set for year 1850. trac3dr=1 means CO2 is considered as a 3D variable that is moved around and radiation, land and ocean all see same CO2. ghg_co2=0 means that CO2 will be simulated internally and need not be read from a file. |
+|*2.* |1|1|-1|0|18500101|18500101|18500101|18500101|18500101|1|12345| This would be a typical setting for a historical 1850-2000 C4MIP type run with CO2 emissions being read in (em_co2=-1) and concentrations of non-CO2 GHGs and aerosols at their Jan 1, 1850 values. lndcvrmod=12345 which means that land cover should now be updated regularly. Note that with land cover regularly updated land use emissions are now calculated by CTEM. For example, if crop area increases and forest area decreases then forests will be chopped and burned.|
+|*3.* |1|1|-1|0|-1|-1|-1|-1|-1|1|12345| Same as above but now concentrations of non-CO2 GHGs and aerosols will be read from a file(s) and provided to the model. This means more warming as the run progresses because of the non-CO2 GHGs. This is our usual historical run.|
+|*4.* |1|1|0|-1|-1|-1|-1|-1|-1|-1|12345|Note here that emissions are turned off by setting em_co2=0 but ghg_co2=-1 which implies CO2 concentrations are specified and read from a file. And since both CTEM and CMOC are ON they will respond to the specified CO2 concentrations. This means that permissible emissions can now be diagnosed for a given CO2 concentration scenario. Land cover can be continuously updated or used from a certain year depending on what we want to do and if or not we want the diagnosed emissions to include land use change emissions. Note that, however, at this stage we have land cover only for 1850-2000 duration and for 2001-2100 for A1B, A2 and B1 scenarios.|
+|*5.* | 1 | 1 | 19870701 | 0 | 19850101 | 19850101 | 19850101 | 19850101 | 19850101 | 1 | 02000 | These are the settings for the CBM run where from year 2000 onwards I used fixed emissions of ~6 Pg C/yr. Non-CO2 GHGs and aerosols were set at their Jan 1, 1850 values. em_co2=19870701 because using this date yields annual emissions around ~6 Pg C/yr. The emissions data are in scenario-specific files and at a monthly resolution. The interpolation to daily values is done in the coupler and it is a little tricky to exactly judge before hand using emissions corresponding to what day would yield the annual value one wants. So there is some trial and error here.  And since this run will run for more than 100 years and since we do not have any land cover data beyond 2100, I set the lndcvrmod=02000 so that year 2000 land cover is used throughout.|
+|*6.* | 0 | 0 | 0| -1| -1| -1| -1 | -1 | -1 | -1 | Doesn't matter | This would be our standard AR4 type non-carbon simulation in which both CTEM and CMOC are switched off and CO2, non-CO2 GHGs and aerosols are all continuously updated from a file. However, since CTEM cannot be  switched off at the moment it is not possible to use this setting of switches.|
+
+
+%ENDTWISTY%
+
+---+++ 4. The run time diagnostics and its real time plotting
+
+%TWISTY{showlink="SHOW this section" hidelink="HIDE this section" firststart="hide" remember="on"}%
+
+One neat thing about the CanESM1 runs is that it is possible to see the basic C related and selected physical quantities in
+near-real time. This is done using a number of scripts as explained below. Of course, the first part of plotting run time
+diagnostics (RTD) is to generate them. At the end of every year, and in the YEARLY SECTION of the base file (
+[[http://wiki.cccma.ec.gc.ca/~acrncbn/NOTES/HowToRunCanESM/cbi.base][cbi.base]]) you will find that other
+than tdumper (to dump files to CFS) and delet jobs there are calls to 3 other scripts. 
+
+<ol>
+<li>[[http://wiki.cccma.ec.gc.ca/~acrncbn/NOTES/HowToRunCanESM/ctem_global_results_bin_v3.dk][ASCII version of RTD for CTEM]], 
+<li>[[http://wiki.cccma.ec.gc.ca/~acrncbn/NOTES/HowToRunCanESM/cmoc_stat.dk][ASCII version of RTD for CMOC]], and
+<li>[[http://wiki.cccma.ec.gc.ca/~acrncbn/NOTES/HowToRunCanESM/rtd_ctem_with_ST.dk][CCCma format version of CTEM RTD]].
+</ol>
+
+The ASCII versions of RTD for CTEM and CMOC calculate basic C related quantities for land and ocean, respectively, and these
+are dumped to a directory whose name is specified in the jobs. The CCCma format version of CTEM RTD deck generates mostly
+the same basic diagnostics as the ASCII version but saves all quantities as proper time series in a CCCma format binary file. This
+file is then easily read by CCCma programs for plotting and/or further processing. 
+
+The CCCma format CTEM RTD file (referred to as CTEM RTD file from here on) is updated at the end of every run year. Now, for its
+real time plotting I made changes to the *create_run* script. The modified version *[[http://wiki.cccma.ec.gc.ca/~acrncbn/NOTES/HowToRunCanESM/create_run_va][create_run_va]]*
+has all the changes marked (look for Vivek) and it basically takes an additional section from the *.base* file and adds it every four
+year in the job script. This is done by the following lines in the *create_run_va* script ...
+
+<pre>
+# Vivek -----------------------------\
+  if ( $fourYflag>0 ) {
+    $temp_value= ($year%4);
+    if ( $temp_value==0 ){
+
+     $fourYbase=~s/\n(.*)\byear=[^;]*;(.*)/\n${1}year="${year}";${2}/mg;
+      print SCRIPT $fourYbase;
+    }
+  }
+# Vivek -----------------------------/
+</pre>
+
+Of course, replacing $year%4 by say $year%5 will add that additional section from the *.base* file every 5 years. This additonal
+section that I am mentioning is the call to the plotting deck that plots the quantities from the CTEM RTD file. See the end of the [[http://wiki.cccma.ec.gc.ca/~acrncbn/NOTES/HowToRunCanESM/cbi.base][cbi.base]]
+file and you will see a section starting with 
+
+<pre>
+#MARKER:  Four Year Section
+</pre>
+
+and ending with
+
+<pre>
+#MARKER:  End of Four Year
+</pre>
+
+Anything between these lines will be inserted every four (or what ever) years in the job script. The plotting deck that this
+sections calls is 
+[[http://wiki.cccma.ec.gc.ca/~acrncbn/NOTES/HowToRunCanESM/ctem_rtd_plots2_with_ST.dk][ctem_rtd_plots2_with_ST.dk]]. In here, the following line 
+
+<pre>
+    libncar plunit=VIC
+</pre>
+
+ensures that the metacode file containing the plots is dumped to Victoria (ax01 or ax02) account of acrncbn/acrnesm,
+who ever is doing the run. This essentially means that the metacode files from a run will keep dumping every four years filling up
+the local /home/cbn/plots directory. 
+
+We will worry about the filling up of the ~/plots directory a little later. First let me tell how to convert the plots from the metacode
+file to gif images that we will transfer to the web server or a web-viewable local directory. Mike Berkley has put together a program
+called *gifframe* (type gifframe on your linux xterm to get more info) that can convert selected or all plots from a metacode file to
+gif images. I use *gifframe* for this same purpose, then rename the gif images to meaningful names and finally transfer these images
+to our web server using scp. All this is done using a script called *process_metafile* 
+[[http://wiki.cccma.ec.gc.ca/~acrncbn/NOTES/HowToRunCanESM/process_metafile][shown here]].  As you will see, I fist delete all
+existing gif files, then run gifframe, then rename gif files and finally scp them to the web server. The *process_metafile* script
+takes two arguments - the name of the metacode file and the run name (in small letters). For example,
+
+<pre>
+process_metafile ugcm_ccc1920_ctem_rtd_plots_with_st2008221011052_119032.ncgm ccc
+</pre>
+
+There are 2 more things to be done here. First, like I mentioned a little earlier is to make sure that the plots directory shouldn't get 
+filled up and the *process_metafile* script is run on only the latest metacode file for a given run. This is done using a script called
+*twiki_carbon_plots2.c* ([[http://wiki.cccma.ec.gc.ca/~acrncbn/NOTES/HowToRunCanESM/twiki_carbon_plots2.c.txt][shown here]]). Unfortunately, this is in C and not the more preferable awk or perl (which I am not too familiar 
+with). If you know awk or perl the same task can be done in 3-4 times as much fewer lines.
+
+*twiki_carbon_plots2.c* is compiled using
+<pre>
+cc twiki_carbon_plots2.c -o twiki_carbon_plots2
+</pre>
+and then run as follows
+<pre>
+twiki_carbon_plots2 3 cao cbs cbr
+</pre>
+or
+<pre>
+twiki_carbon_plots2 1 cao 
+</pre>
+Basically, number of runs followed by run names (in small letters) of runs whose latest metacode files are to be processed
+with the *process_metafile* script. The *twiki_carbon_plots2* program lists (*ls -lt*) the metacode files in a specified plots
+directory for a given run. Pretty obvious here that *ls -lt* lists file according to the last modified date. The code only
+processes the latest meta code with the *process_metafile* script and deletes the remaining. And this is done for all 
+the runs whose names were specified when calling *twiki_carbon_plots2*. So *twiki_carbon_plots2* basically runs gifframe
+on the latest metacode file from a run, dumps the gif files to our web server, and deletes the remaining metacode files.
+
+Now to do this automatically I use cron. cron is a unix utility that allows tasks to be automatically run in the background 
+at regular intervals by the cron daemon. This [[http://www.adminschoice.com/docs/crontab.htm][web page]]
+explains the syntax for crontab which is what I use to run *twiki_carbon_plots2* twice a day.
+crontab (CRON TABle) is a file which contains the schedule of cron entries to be run and at specified times.
+You can use *crontab -e* to edit your cronjob. Somehow I wasn't able to run *twiki_carbon_plots2 3 cao cbs cbr* from cron
+so I had to put this call to *twiki_carbon_plots2* in a separate file which I call *call_twiki_carbon_plots2* 
+([[http://wiki.cccma.ec.gc.ca/~acrncbn/NOTES/HowToRunCanESM/call_twiki_carbon_plots2][shown here]]) which I then
+call from my cronjob. *call_twiki_carbon_plots2* is a simple text file with one line and, as expected, the file has to be made executable 
+by setting the proper permissions.
+
+My cronjob looks as follows ...
+
+<pre>
+00 05,13 * * * /usr/bin/csh -c /home/cbn/bin_aix/call_twiki_carbon_plots2 2>&1 | Mail -s Wikigif acrnrva > /dev/null 2>&1
+</pre>
+
+which basically means - run *call_twiki_carbon_plots2* at 0500 and 1300 hrs every day and mail the output to acrnrva.
+For some reason this doesn't seem to work if I do not pipe the output to Mail. But I am sure there must be some way around 
+this. For now, I have directed my email software to move these emails to the junk folder.
+
+So in summary so far (and we are not done yet) the CCCma format CTEM run time diagnostics file is updated after every run year
+and its plotting is done every four years (using the *create_run_va* and other scripts). The metacode files are dumped to Victoria where
+they fill up the ~/plots directory. The *call_twiki_carbon_plots2* one line script (that runs twice a day using cron) calls the *twiki_carbon_plots2* executable (from a C program) with names of the runs that processes the latest metacode
+file from a run using the *process_metafile* script. The rest of the metacode files from that run are deleted. The 
+*process_metafile* script runs *gifframe* on the specified metacode file, renames the .gif files and scp them to a directory
+on the web server from where they can be viewed on Twiki. Phew!
+
+Instead of scp-ing gif files to the web server one can also copy them locally to any directory (I think) as long as that
+directory is viewable from Twiki. Mike Berkley can set this up. For example, 
+[[http://wiki.cccma.ec.gc.ca/~acrncbn/NOTES/HowToRunCanESM/call_twiki_carbon_plots2][call_twiki_carbon_plots2]]
+that is viewable on Twiki is actually the */home/cbn/public_html/Notes/HowToRunCanESM/call_twiki_carbon_plots2* file.
+In this case, Mike has set up the local directory *[[http://wiki.cccma.ec.gc.ca/~acrncbn/][/home/cbn/public_html/]]* to be Twiki viewable. 
+
+Whenever I start a new run or when a run is done all I have to do is add or delete its name from the *call_twiki_carbon_plots2* file and
+that's it. As a run is running the updated gif images are dumped to the web server and they can be viewed on Twiki. The new
+gif images from a run replace the old ones and the RTD can be viewed in near-real time. 
+
+In making  all these scripts work, care has to be taken (of course) to make sure that when scripts point at each
+other their paths are properly specified.
+
+But we are not done yet because I still need to discuss the Twiki part. Now that we have the gif files from runs sitting on the
+web server (or a local Twiki viewable directory) we need a Twiki web page showing those images.
+
+The good thing about the Twiki web pages showing CTEM RTD ([[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/CarbonRunCBC][Click here]])
+is that all images are NOT displayed one after another resulting
+in a long page that has to be scrolled through. Rather, I use Javascript based tabs. To get an idea of how these tabs work have
+a look at [[http://www.cccma.ec.gc.ca/ctem/results/results.shtml][this web page]]. Note how each tab contains separate plots.
+You can view source of this web page (Click *View -> Page Source* in Firefox) and find these
+[[http://wiki.cccma.ec.gc.ca/~acrncbn/NOTES/HowToRunCanESM/tabs_code.txt][lines of code]] that do all the tabs
+work. Note how I first call the Javascript tabber.js and then ALL the tabs are enclosed between 
+
+<pre>
+&lt;div class="tabber"&gt;
+</pre>
+and
+<pre>
+&lt;/div&gt;
+</pre>
+
+The individual tabs are enclosed between
+
+<pre>
+&lt;div class="tabbertab"&gt;
+</pre>
+and
+<pre>
+&lt;/div&gt;
+</pre>
+
+As long as these div tags are done properly the tabs must work as they are expected too. The neat thing here is
+that tabs cab be nested a I have done on the [[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/CarbonRunCBC][CTEM RTD]]
+pages. This makes it very easy to include multiple figures on a single Twiki page in an organized manner.
+
+Note that the CTEM RTD pages for different runs have the same structure. What I have done here is
+that I have put together the main page structure where I use the runname as a variable. Then by using the
+INCLUDE directive of Twiki, I can include that main page structure on any Twiki web page and ask runname to be
+replaced by the name of a given run. For example, go to this 
+[[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/CarbonRunCBS][Twiki page of CTEM RTD]]. Then click on
+the *Edit* button. You will see that the Twiki code for this web page is only the following few lines.
+
+<pre>
+&lt;!--
+   * Set RUNNAME = CBS
+   * Set runname = cbs
+--&gt;
+
+<font color="white">/</font>%INCLUDE{ "CarbonRunCAC" section="cac_base" }<font color="white">/</font>%
+</pre>
+
+This basically means take the cac_base section of the CarbonRunCAC Twiki page and substitute RUNNAME 
+with CBS and runname with cbs. This also implies that once I want to change the structure of the these
+pages, for example, if I want to add more plots, then I only have to make changes to the Twiki code of the
+CarbonRunCAC page. 
+
+Now lets look at the Twiki code of the CarbonRunCAC page. [[CarbonRunCAC][Click here]] for going to CarbonRunCAC
+page and then click on the *Edit* button. Here you will first see the calls to Javascript that handles the tabs
+and few Javscript functions followed by the actual page text. And then finally all the nested tabs. I won't go through
+the nested tabs code because its pretty straight forward if you understand how tabs work. As I mentioned earlier,
+if all div tags are taken care of then every thing should hold together.
+
+%ENDTWISTY%
+
+
+---+++ 5. How to run an actual run?
+
+%TWISTY{showlink="SHOW this section" hidelink="HIDE this section" firststart="show" remember="on"}%
+
+To do an actual run we first need restart files to initialize the model. There are three restarts for CanESM1,
+atmosphere restart (*_rs*), ocean restart (*_os*) and coupler restart (*_cs*) (which along with some ocean related material also
+contains restart information for CTEM). The reason there are restarts is that if the model crashes in the
+middle of run then it can be restarted. And the model does crash.
+
+For example, the following three files show the restarts for the CBE run that ran from 2001-2100. 
+<pre>
+-r--r-----   1 acrncbn  ccrn_shr    8607264 Apr 03 13:57 mc_cbe_2000_m12_cs.001
+-r--r-----   1 acrncbn  ccrn_shr  101007144 Apr 03 13:57 mc_cbe_2000_m12_os.001
+-r--r-----   1 acrncbn  ccrn_shr   31268136 Apr 03 13:57 mc_cbe_2000_m12_rs.001
+</pre>
+
+We almost always do 1850 control simulations with every new model. Once the model reaches equilibrium
+we then take restarts from any year and then from there do our 1850-2000 historical simulations. But this
+requires changing time stamps on the restart files. For example, if we started a 1850 control simulation
+in 1850 and let it go for 1000 years to reach equilibrium, then at the end of 1000 years the model run
+year would be 2850.  To start a historical 1850-2000 simulation we need to change the time stamp
+on the restarts from year 2850 so that the time stamp essentially corresponds to last day of 1849.
+Warren Lee has written code that does this. 
+
+
+
+To be continued ...
+
+
+
+%ENDTWISTY%
+
+---+++ 6. What to do after a crash
+
+
+---+++ 7. Scripts that make my life easy
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,94 @@
+%META:TOPICINFO{author="JimChristian" date="1529523305" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="NemoDevelopment"}%
+---+ Jim's notes on a new (May 23/18) set of initialization files
+<br>
+
+%ICON{led-red}%  [[http://wiki/~acrnrwl/OMIP_initialization_interpolation_issues.pdf][ Jim's notes on:OMIP_initialization_interpolation_issues.pdf ]] </br> 
+%ICON{led-red}%  [[http://wiki/~acrnrwl/interpolate_oa2013_to_model_grid_TS_new.sh][ Jim's interpolation script: interpolate_oa2013_to_model_grid_TS_new.sh]] </br> 
+
+
+Runs PCR-009 and PCR-010 (ORCA1-CMOC) and PCS-007 and PCS-008 (ORCA1-CanOE) use respectively<br>
+
+- the new biogeochemistry (but not T,S) initialization files (PCR-009, PCS-007), from rest<br>
+- spun up restart with the global totals for DIC, TA, NO3 and O2 adjusted to be the same as the new initialization files (PCR-010, PCS-008)<br>
+- spun up restarts were from year 8000 of OFB-502 and Year 3500 of PCO-001
+
+<verbatim>
+
+From: Christian, Jim (EC)
+Sent: May 23, 2018 6:05 PM
+To: Lee, Warren (EC); Swart, Neil (EC); Shao, Andrew (EC); Saenko, Oleg (EC); Yang, Duo (EC); Merryfield, Bill (EC)
+Subject: OMIP initialization files
+ 
+
+I made new initialization files based on the OMIP and OMIP-BGC data files.
+
+
+-r--r--r--   1 ice101 eccc_ccrn_shr 253690992 May 23 21:07 nemo_3.4_omip_potemp_1m_z46_nomask.nc.001
+-r--r--r--   1 ice101 eccc_ccrn_shr 253690988 May 23 21:07 nemo_3.4_omip_salin_1m_z46_nomask.nc.001
+
+-r--r-----  1 rjc001 eccc_ccrn_shr  20297916 May 22 23:18 urjc_orca1_data_dic_nomask.nc.002
+-r--r-----  1 rjc001 eccc_ccrn_shr  20297956 May 22 23:18 urjc_orca1_data_alkalini_nomask.nc.002
+-r--r-----  1 rjc001 eccc_ccrn_shr 234242428 May 22 23:18 urjc_orca1_data_no3_nomask.nc.002
+-r--r-----  1 rjc001 eccc_ccrn_shr 234242420 May 22 23:18 urjc_orca1_data_o2_nomask.nc.002
+-r--r-----  1 rjc001 eccc_ccrn_shr 234242428 May 22 23:18 urjc_orca1_data_po4_nomask.nc.002
+-r--r-----  1 rjc001 eccc_ccrn_shr 234242428 May 22 23:18 urjc_orca1_data_si_nomask.nc.002
+
+
+Files are monthly except for DIC and alkalinity, but they contain the same data in all 12 months.
+PCQ-040 (running) is the same as PCQ-037 except it uses these new (biogeochemistry) initialization files.
+Attached PDF describes some of the issues I encountered.
+
+
+Script :   interpolate_oa2013_to_model_grid_TS_new.sh
+
+
+#!/bin/bash
+
+filein='ts_WOA13_Jan_IC_1deg_20160714.nc'
+
+for var in PTMP SALT
+
+do
+
+ fileout=$var'.nc'
+
+# extract data and change variable name to the generic 'data' (from here on we will use generic filenames abcde....nc that will be deleted at the end of
+ the loop)
+ cdo -select,name=${var} $filein a.nc
+ cdo chname,${var},data a.nc b.nc
+# interpolate to ORCA1 vertical levels
+ cdo intlevelx,3.046773,9.454049,16.36397,23.89871,32.20929,41.48185,51.94513,63.87905,77.62451,93.59412,112.2835,134.2823,160.284,191.0925,227.6233,270
+.8962,322.0169,382.1444,452.4429,534.0197,627.8525,734.715,855.1112,989.2289,1136.922,1297.724,1470.893,1655.472,1850.365,2054.414,2266.454,2485.371,271
+0.133,2939.812,3173.588,3410.756,3650.712,3892.95,4137.047,4382.654,4629.485,4877.303,5125.919,5375.177,5624.952,5875.141 b.nc c.nc
+# reset MDV to mean for deepest 5 layers: this necessary because in these layers (where there are few ocean points), cdo fillmiss leaves some MDV points
+ which causes havoc if the mdv is e.g. -1.e34
+ if [ $var = PTMP ]
+ then
+  cdo setmissval,0.7196 c.nc d.nc
+ fi
+ if [ $var = SALT ]
+ then
+  cdo setmissval,34.72 c.nc d.nc
+ fi
+# interpolate across continents (bilinear interpolation)
+ cdo fillmiss d.nc e.nc
+# interpolate data to ORCA1 grid
+ cdo -remapnn,/raid/ra12/data/nemo3.4.1_orca1_mesh_mask_12months_mdv.nc.001 e.nc f.nc
+# overwrite generic name with original name
+ cdo chname,data,${var} f.nc $fileout
+
+ rm a.nc b.nc c.nc d.nc e.nc f.nc
+
+done
+
+
+
+
+</verbatim>
+
+-- %USERSIG{WarrenLee - 2018-05-24}%
+
+---++ Comments
+
+%COMMENT%

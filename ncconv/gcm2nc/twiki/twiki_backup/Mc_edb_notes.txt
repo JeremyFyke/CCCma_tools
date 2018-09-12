@@ -1,0 +1,33 @@
+%META:TOPICINFO{author="WarrenLee" date="1383590911" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+From Discussions on Oct 31, 2013 with John Scinocca regarding examination of the role of the freezecheck option in the OGCM, a 
+test run was launched (EDB) which is based on making a few small changes to the control run CSF
+(CanESM4.1 development). The launch point was from year 4700m12
+of CSF, which is 1300 years into the CSF run.  </br>
+
+The plan was that EDB had 2 changes to disable the freezecheck option as directly switching off the CPP_I flag was found to not be sufficient: 
+The procedure was to take the OGCM source code from CSF and to provide the following patches:  </br>
+
+1) coding to ensure that OBEI was not used (set to ZERO) </br>
+2) coding so that OGCM temperatures within the freezecheck section of </br>
+     both tracer.F and tracerp.F were not set to the freezing point if SST<freezing point.</br></br>
+
+At least two things were to be examined: (1) To see if ice volume changed and (2) to see if tracer conservation improved. </br></br>
+
+Not surprisingly, EDB crashed early in year 4704, just a few months after 3 years were completed. </br>
+
+In the attachments for this page (see below), you will find a temperature plot for the area around northern Russia about a month before the 
+model crashes. As well, for February for the 3rd year, you will find level plots for SST and the 2nd level (15m) presented using 2 contour limits each, so as to emphasis different areas.
+
+Also [[MCedb4704m02txt][included here is a statistics page which shows a summary of min/max/average values for the same year 4703m02 of EDB.]]
+
+
+
+
+-- Main.WarrenLee - 2013-11-04
+
+%META:FILEATTACHMENT{name="mc_edb_4703_m02_narrow_sst.pdf" attachment="mc_edb_4703_m02_narrow_sst.pdf" attr="" comment="" date="1383589801" path="mc_edb_4703_m02_narrow_sst.pdf" size="2591027" stream="mc_edb_4703_m02_narrow_sst.pdf" tmpFilename="/tmp/ZR0YdpRKHE" user="WarrenLee" version="1"}%
+%META:FILEATTACHMENT{name="mc_edb_4703_m02_narrow_temp_level_2_15m.pdf" attachment="mc_edb_4703_m02_narrow_temp_level_2_15m.pdf" attr="" comment="" date="1383589827" path="mc_edb_4703_m02_narrow_temp_level_2_15m.pdf" size="2590574" stream="mc_edb_4703_m02_narrow_temp_level_2_15m.pdf" tmpFilename="/tmp/x_a7ATTRZ2" user="WarrenLee" version="1"}%
+%META:FILEATTACHMENT{name="mc_edb_4703_m02_sst.pdf" attachment="mc_edb_4703_m02_sst.pdf" attr="" comment="" date="1383589843" path="mc_edb_4703_m02_sst.pdf" size="2576366" stream="mc_edb_4703_m02_sst.pdf" tmpFilename="/tmp/SDrj3lwrrt" user="WarrenLee" version="1"}%
+%META:FILEATTACHMENT{name="mc_edb_4703_m02_temp_level2.pdf" attachment="mc_edb_4703_m02_temp_level2.pdf" attr="" comment="" date="1383589858" path="mc_edb_4703_m02_temp_level2.pdf" size="2573003" stream="mc_edb_4703_m02_temp_level2.pdf" tmpFilename="/tmp/0XfL2ouJJu" user="WarrenLee" version="1"}%
+%META:FILEATTACHMENT{name="mc_edb_4704_m02_sst_northern_russia.pdf" attachment="mc_edb_4704_m02_sst_northern_russia.pdf" attr="" comment="" date="1383589884" path="mc_edb_4704_m02_sst_northern_russia.pdf" size="2848888" stream="mc_edb_4704_m02_sst_northern_russia.pdf" tmpFilename="/tmp/W6VIMcrz6j" user="WarrenLee" version="1"}%

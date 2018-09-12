@@ -1,0 +1,31 @@
+%META:TOPICINFO{author="SlavaKharin" date="1202933174" format="1.1" reprev="1.3" version="1.3"}%
+%META:TOPICPARENT{name="DiagnosticsPage"}%
+<verbatim>
+ccc subarea << CARD
+C*SUBAREA                                                      -6    1    1  0 1
+CARD
+</verbatim>
+(create plinfo for CRCM WCAN2 80x80 polar stereographic)
+
+<verbatim>
+ccc subarea << CARD
+c*SUBAREA                                                25.   -9    1    1  0 1
+c*SUBAREA    80   80      50.5     118.8    4.50e4
+CARD
+</verbatim>
+(equivalent to the above card)
+
+<verbatim>
+ccc subarea << CARD
+c*SUBAREA.                                               25.   -9    1    1  0 1
+c*SUBAREA    80   80-122.27799  56.72898    4.50e4    1
+CARD
+</verbatim>
+(equivalent to the above card)
+
+
+
+
+-- Main.SlavaKharin - 24 Oct 2006
+
+%META:TOPICMOVED{by="SlavaKharin" date="1202933174" from="Main.SubareaExample" to="Main.DetailsSubarea"}%

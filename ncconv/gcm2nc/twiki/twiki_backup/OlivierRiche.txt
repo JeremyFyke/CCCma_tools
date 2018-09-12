@@ -1,0 +1,52 @@
+%META:TOPICINFO{author="OlivierRiche" date="1481682115" format="1.1" reprev="1.6" version="1.6"}%
+%META:TOPICPARENT{name="TWikiUsers"}%
+---++ My Links
+
+
+   * [[TWiki.ATasteOfTWiki][ATasteOfTWiki]] - view a short introductory presentation on TWiki for beginners
+   * [[TWiki.WelcomeGuest][WelcomeGuest]] - starting points on TWiki
+   * [[TWiki.TWikiUsersGuide][TWikiUsersGuide]] - complete TWiki documentation, Quick Start to Reference
+   * [[Sandbox.WebHome][WebHome]] - try out TWiki on your own
+   * [[Sandbox.OlivierRicheSandbox][OlivierRicheSandbox]] - just for me
+   * [[Sandbox.DocumentationOfCMOC1RunsSinceDevelopBranchORicheNov052015]] - Documentation Of CMOC1 and CanOE Runs Since Develop Branch (O Riche Oct 12th 2016)
+   * 
+
+
+---++ My Personal Preferences
+
+   * Show tool-tip topic info on mouse-over of [[TWiki.WikiWord][WikiWord]] links, on or off:
+      * Set LINKTOOLTIPINFO = off
+
+
+%INCLUDE{%SYSTEMWEB%.PersonalPreferencesHelp}%
+
+
+---++ Related Topics
+
+   * [[TWiki.ChangePassword][ChangePassword]] for changing your password
+   * [[TWiki.ChangeEmailAddress][ChangeEmailAddress]] for changing your email address
+   * [[Main.TWikiUsers][TWikiUsers]] has a list of other TWiki users
+   * [[TWiki.UserDocumentationCategory][UserDocumentationCategory]] is a list of TWiki user documentation
+   * [[TWiki.UserToolsCategory][UserToolsCategory]] lists all TWiki user tools
+
+
+
+
+
+%META:FORM{name="%25TWIKIWEB%25.UserForm"}%
+%META:FIELD{name="FirstName" title="First Name" value="Olivier"}%
+%META:FIELD{name="LastName" title="Last Name" value="Riche"}%
+%META:FIELD{name="Titles" title="Titles" value=""}%
+%META:FIELD{name="Email" title="Email" value="olivier.riche@canada.ca; olivier.gj.riche@gmail.com"}%
+%META:FIELD{name="Telephone" title="Telephone" value=""}%
+%META:FIELD{name="Mobile" title="Mobile" value="778-679-5414"}%
+%META:FIELD{name="SkypeID" title="Skype ID" value=""}%
+%META:FIELD{name="Department" title="Department" value="Ocean Carbon Group"}%
+%META:FIELD{name="Organization" title="Organization" value=""}%
+%META:FIELD{name="URL" title="URL" value=""}%
+%META:FIELD{name="Location" title="Location" value=""}%
+%META:FIELD{name="Region" title="Region" value=""}%
+%META:FIELD{name="Country" title="Country" value="Canada"}%
+%META:FIELD{name="Image" title="Image" value=""}%
+%META:FIELD{name="StatusUpdate" title="Status Update" value=""}%
+%META:PREFERENCE{name="VIEW_TEMPLATE" title="VIEW_TEMPLATE" type="Local" value="UserView"}%

@@ -1,0 +1,51 @@
+%META:TOPICINFO{author="BillMerryfield" date="1413580666" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="SeasonalForecast"}%
+*Cases*
+
+- each forecast month/season
+
+- each verification product
+
+- GCM34/GCM4/GCM4-R50
+
+*Regions*
+
+- all land
+
+- Canada
+
+- Canada south of 60N?
+
+- western provinces? (S of 60N, W of 110W)
+
+- CONUS
+
+- western states? (W of 100 or 105W)
+
+- Mexico?
+
+*Fields*
+
+- bias
+
+- ACC
+
+- MSSS
+
+<strong>Statistics </strong>(area weighted, land only)<strong><br /></strong>
+
+- mean
+
+- MAE (bias only)
+
+- RMSE (bias only)
+
+*Variables*
+
+- ST
+
+- PCP
+
+- SNO (vs MERRA)?
+
+ - soil moisture (vs ERA and/or MERRA)?

@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+# compute sea-ice thickness as SIC/913
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+out=$3
+
+release inp
+access  inp ${pfx}_${inp}
+
+echo "                913.        0.         1" | ccc xlin inp ${pfx}_${out}
+
+release inp

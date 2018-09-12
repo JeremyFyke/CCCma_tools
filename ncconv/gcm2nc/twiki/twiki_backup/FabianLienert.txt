@@ -1,0 +1,59 @@
+%META:TOPICINFO{author="FabianLienert" date="1196705534" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="TWikiUsers"}%
+
+
+---++ My Links
+
+   * %TWIKIWEB%.ATasteOfTWiki - view a short introductory presentation on TWiki for beginners
+   * %TWIKIWEB%.WelcomeGuest - starting points on TWiki
+   * %TWIKIWEB%.TWikiUsersGuide - complete TWiki documentation, Quick Start to Reference
+   * Sandbox.%HOMETOPIC% - try out TWiki on your own
+   * Sandbox.%TOPIC%Sandbox - just for me
+   * 
+   * 
+
+---++ My Personal Data
+
+Note: if personal data is being stored using a secret database, then it is only visible to the user and to administrators.
+
+| E-mail | %USERINFO{"%TOPIC%" format="$emails"}% |
+
+---++ My Personal Preferences
+
+Uncomment preferences variables to activate them (remove the #-sign). Help and details on preferences variables are available in %TWIKIWEB%.%WIKIPREFSTOPIC%.
+
+   * Show tool-tip topic info on mouse-over of %TWIKIWEB%.WikiWord links, on or off:
+      * #Set LINKTOOLTIPINFO = off
+   * Horizontal size of text edit box:
+      * #Set EDITBOXWIDTH = 70
+   * Vertical size of text edit box:
+      * #Set EDITBOXHEIGHT = 22
+   * Style of text edit box. =width: 99%= for full window width (default), =width: auto= to disable.
+      * #Set EDITBOXSTYLE = width: 99%
+   * Write protect your home page: (set it to your %TWIKIWEB%.WikiName)
+      * #Set ALLOWTOPICCHANGE = Main.FabianLienert
+
+---++ Related Topics
+
+   * %TWIKIWEB%.ChangePassword for changing your password
+   * %TWIKIWEB%.ChangeEmailAddress for changing your email address
+   * %MAINWEB%.%WIKIUSERSTOPIC% has a list of other TWiki users
+   * %TWIKIWEB%.UserDocumentationCategory is a list of TWiki user documentation
+   * %TWIKIWEB%.UserToolsCategory lists all TWiki user tools
+
+
+%META:FORM{name="%25MAINWEB%25.UserForm"}%
+%META:FIELD{name="FirstName" attributes="" title="<nop>FirstName" value="Fabian"}%
+%META:FIELD{name="LastName" attributes="" title="<nop>LastName" value="Lienert"}%
+%META:FIELD{name="OrganisationName" attributes="" title="<nop>OrganisationName" value="CCCma"}%
+%META:FIELD{name="OrganisationURL" attributes="" title="<nop>OrganisationURL" value="http://www.cccma.bc.ec.gc.ca/"}%
+%META:FIELD{name="Profession" attributes="" title="Profession" value="PhD Student"}%
+%META:FIELD{name="Country" attributes="" title="Country" value="Canada"}%
+%META:FIELD{name="Province" attributes="" title="Province" value=""}%
+%META:FIELD{name="Address" attributes="" title="Address" value=""}%
+%META:FIELD{name="Location" attributes="" title="Location" value=""}%
+%META:FIELD{name="Telephone" attributes="" title="Telephone" value="+1(250)363-8242"}%
+%META:FIELD{name="Email" attributes="" title="Email" value="cccma-student-003@ec.gc.ca"}%
+%META:FIELD{name="HomePage" attributes="" title="<nop>HomePage" value="http://lienert.org/"}%
+%META:FIELD{name="Comment" attributes="" title="Comment" value=""}%
+%META:PREFERENCE{name="VIEW_TEMPLATE" title="VIEW_TEMPLATE" type="Local" value="UserView"}%

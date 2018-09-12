@@ -1,0 +1,56 @@
+%META:TOPICINFO{author="BillMerryfield" date="1327596721" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+OGCM / Climate Meeting 24 Jan 2012 @13:15
+
+On the agenda:
+
+(1) Short-term plans (before April 1st)
+
+- Ocean/climate in the post-AR5 runs (CPK, CJV, etc)
+
+- New runs.
+
+(2) Long-term plans
+
+- Further improvements in ocean physics (small-scale mixing, etc)
+
+- Moving to higher horizontal resolution.
+
+____________________________________________________
+
+ACTION ITEMS:
+
+- Start new climate change experiments, preferably 1% CO2 increase, 
+with the AR5 ocean physics and with the updated ocean physics (WL).  
+
+- Consider relaxing the constrain imposed by the AGCM grid on the 
+continental configuration (All ocean group).
+
+____________________________________________________
+
+Summary:
+
+- The ocean group has implemented and tested two changes to the 
+subgrid-scale mixing parametrizations that we currently use. These are 
+based on the published advances in the field. The tests have been 
+done both in ocean-only configuration and in a coupled mode 
+(within CanESM2). The long-term ocean-only runs show that the 
+updated ocean mixing improves stratification and reduces the 
+cold bias in our abyssal ocean. When run in coupled 
+mode, the transport of ACC becomes closer to its observed ranges, 
+and the SSS bias in the subtropical south Pacific weakens. The 
+ENSO variability as well as the seasonal cycle in the tropics are not 
+strongly affected. 
+
+- It is recommended that when a new physics is introduced into a 
+component of our coupled model, it should be tested both 
+in a stand-alone mode and in a coupled mode. If needed, the OGCM 
+group would provide an assistance to the AGCM group (land group, 
+etc) in evaluation of the impact on the ocean. Ideally, such tests
+in a fully coupled configuration should be done before the freeze-up 
+deadline. This is to insure that things like, e.g., ocean 
+overturning circulation, mixed layer depth and ENSO are 
+simulated reasonably well. 
+
+%META:FILEATTACHMENT{name="test_runs_24jan2012_1.pdf" attachment="test_runs_24jan2012_1.pdf" attr="" comment="Comparison of coupled test runs imd,cju,cjv,cjt,cpk,cpj" date="1327596706" path="test_runs_24jan2012_1.pdf" size="6699957" stream="test_runs_24jan2012_1.pdf" tmpFilename="/tmp/MyQSfkPmtH" user="BillMerryfield" version="1"}%
+%META:FILEATTACHMENT{name="test_runs_24jan2012_2.pdf" attachment="test_runs_24jan2012_2.pdf" attr="" comment="" date="1327596720" path="test_runs_24jan2012_2.pdf" size="6700500" stream="test_runs_24jan2012_2.pdf" tmpFilename="/tmp/j82IrjaijV" user="BillMerryfield" version="1"}%

@@ -1,0 +1,15 @@
+%META:TOPICINFO{author="OlegSaenko" date="1396308633" format="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+Ocean Modelling and Analysis meeting, Mar 27, 2014 @13:30
+
+On the agenda:
+
+1) Analysis of ocean-only runs with energy-conserving formulation for deep ocean mixing; <br /><br />2) Update on the current NEMO runs <br /><br />3) New NEMO ORCA1 test runs with surface flux formulation (i.e., without sea ice). <br /><br /> 
+
+<strong><em>___________________________________</em></strong>
+
+<br />Summary:
+
+Analysis of MOM-based simulation with the energy-conserving approach for deep ocean mixing, run for 5000 years, shows a marked reduction in the cold bias in the deep ocean below ~ 2500m. The upper ocean is not much affected, as we intended. The overturning circulation associated with the Antarctic Bottom Water intensified, becoming closer to observational estimates. Some further analysis is required to understand the origin of the recirculation cell in the abyssal Pacific. <br />It was decided that it would be useful to run a test coupled case to see how it holds together in the fully-coupled CanESM2 setting. <br /> <br />NEMO run based on its 3.4.1 version shows signs of century-scale oscillations of unknown origin, after 1000+ years into the run. These oscillations are not present in the corresponding 3.4 NEMO run. It was decided to check the sensitivity of these oscillations to model parameters and employed parametrizations (i.e., formulation for 2D GM coefficient). <br /><br />It was also decided that it would be useful to run similar experiments, but based on ocean-only NEMO formulation (i.e., forcing it with fluxes of heat, water and momentum, rather than computing these fluxes based on bulk formulas).        
+
+-- Main.OlegSaenko - 2014-03-31

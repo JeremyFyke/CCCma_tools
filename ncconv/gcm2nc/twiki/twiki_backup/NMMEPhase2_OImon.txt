@@ -1,0 +1,10 @@
+%META:TOPICINFO{author="BillMerryfield" date="1400272054" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="NMMEPhase2Variables"}%
+---+++ CMOR Table OImon: Monthly Mean Ocean Cryosphere Fields
+ (All saved on the ocean grid; unless otherwise indicated, values are averaged over only the ocean portion of each grid cell and report 0.0 where ocean fraction is 0.)
+
+%EDITTABLE{}% 
+%TABLE{sort="off" caption="CMOR Table OImon: Monthly Mean Ocean Cryosphere Fields"}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* ||
+| Sea Ice Area Fraction | % | sic | sea_ice_area_fraction | time: mean |||||| real | longitude latitude time | seaIce ocean | area: areacello | SICN | gp | | | multiplied by 100 in NMME deck, available on atmospheric grid |||
+| Sea Ice Thickness | m | sit | sea_ice_thickness | time: mean area: mean where sea |||||| real | longitude latitude time | seaIce ocean | area: areacello | SIT | gp |  |  | SIC/913,pre-computed for NMME |||

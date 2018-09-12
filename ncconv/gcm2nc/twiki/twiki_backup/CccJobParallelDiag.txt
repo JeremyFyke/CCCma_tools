@@ -1,0 +1,334 @@
+%META:TOPICINFO{author="LarrySolheim" date="1328211451" format="1.1" reprev="1.4" version="1.4"}%
+%META:TOPICPARENT{name="CccJobInfo"}%
+---+++ Summary of what happens when parallel diagnostics are used
+
+Parallel diagnostics may be added to a model job string using cccjob with a job description similar to =--job&#61;"xyz_base:m pdiag&#61;stdiag:y"=.
+This will insert a model base string named =xyz_base= into the job string that will run the model for the requested number of months per submission. The requested number of months is the value of the user supplied variable =months=.
+It will also insert a =pdiag= job that will run at then end of every model year. In the summary that follows, the string YYYY that appears in file names indicates the year that the model string has just completed and the string NNNN represents a string of integers used to uniquely identify the file.
+
+At the end of every year a =pdiag= job runs on the back end. This job will
+   1 Create a job (=pxdiag=) that will in turn create another job to do the dumping,
+        diagnostics and time series etc.
+   1 Create the lock_pdiag_${runid}_YYYYm01_YYYYm12_NNNN file containing the
+       =pxdiag= job that it has just created.
+   1 Submit the =pxdiag= job to the front end.
+   1 Insert the run time diagnostic (=rtd=) job into the model string so that it will run before the
+       model starts the next year.
+
+The =pxdiag= job will run on the front end in parallel with the model string and create a crawork string named pxdiag_${runid}_YYYYm01_YYYYm12_NNNN. It is this string that will do all the dumping, diagnostics, time series, pooling, etc. This job will
+   A. Every =mdump_months= months (set by the user but a typical value is =mdump_months= &#61; 3)
+      1 Dump =mdump_months= of history files to cfs from the back end and then
+          save them on the front end.
+      1 Create the diagnostic files for these months
+      1 Delete these history files from the front end.
+   A. At the end of every year
+      1 Dump the past year of diagnostic files to cfs.
+      1 Delete the history file from the back end (this is done by the =pxdel= job).
+   A. At the end of every pooling interval (e.g. 10yrs)
+      1 Create time series from diagnostic files and dump to cfs (if requested)
+      1 Transfer time series to Victoria (if requested)
+      1 Pool diagnostic files and dump them to cfs (if pooling is requested)
+      1 Delete diagnostic files for this pooling interval from the front end
+      1 Clean up lock files, pooled files, time series files, etc.
+
+---+++ Commonly modified parameters used by pdiag
+%TABLE{}% 
+| *Name* | *Description* |
+| pdiag_chunk_size | Chunk size (in months) for pooling and creating time series |
+| pdiag_first_chunk_size | Chunk size (in months) of the first pooling interval |
+| pdiag_with_rtd | "on" means include run time diagnostics<br>"off" means do not create run time diagnostics |
+| pdiag_with_time_series | "on" means include creation of time series<br>"off" means do not create time series |
+| pdiag_with_pool | "on" means include creation of pooled files<br>"off" means do not create pooled files |
+| pdiag_transfer_time_series | "on" means transfer time series to UVic<br>"off" means do not transfer time series to UVic |
+| pdiag_RMTRUNPATH | The name of the directory in which time series files that are transferred to UVic will be saved.<br>This directory need not exist but the user must have permission to create it if it does not exist. |
+| pdiag_front_end | The name of the front end machine on which the diagnostics will run |
+| pdiag_type | Used to indicate the type of diagnostic files that will be created.<br>This is required for specified boundary condition coupled runs but pdiag_type should not be defined otherwise. |
+| run_start_year | The first year of the run. This is used to determine when special processing is required (e.g. is there a diag file for the previous Dec, etc)<br>\
+This is also used to calculate when the end of each pooling interval occurs. |
+
+---+++ Troubleshooting parallel diagnostics
+Occasionally a running job string will die. When this happens manual intervention is required by the user. Most often this means simply resubmitting the failed job but there are exceptions to this.
+   A. Most of the time the user can simply resubmit a crawork file named pxdiag_${runid}_YYYYm01_YYYYm12_NNNN, if this file exists. See above for a summary of what this file does.
+      1. Check the ~/.queue directory for a file that looks like it might contain information about the error that caused the =pxdiag= string to die.
+          If one exists, then ascertain what the error was and fix it if necessary. This error file will usually be created by and/or be related to the first job found in the =pxdiag= string.
+      1. It is important that you do not resubmit a running job string. This will usually result in an unrecoverable error, so be 100% sure that this =pxdiag= string is not running before resubmitting.
+          You can check this by looking at the first job in the string and compare it with what is in the queue on the (front end) machine on which the job should be running.
+          If that first job does not appear in the queue then you are likely ok to resubmit.
+   A. A =pxdiag= job typically operates on files for a single year. You can tell if the =pxdiag= job was created and started to run because some diagnostic files and some history files are present on pollux and possibly some history files are on cfs for that year.
+      If a =pxdiag= file is missing (e.g. because of a disk error or a mistaken delete) and it is clear that it has already run for part of the year, you will need to go back to the =pdiag= job that was saved in the lock_pdiag_${runid}_YYYYm01_YYYYm12_NNNN file. See above for a description of this file.
+      1. Edit the lock_pdiag_... file and set "DBG_submit=off", which is found near the bottom of the file. This will cause the job to create the dump/diag string ( =pxdiag= job) for the current year but not submit it.
+          Submit this modified lock_pdiag_... file to the front end (e.g. pollux). The new =pxdiag= string it creates will be saved it in the crawork dir.
+      1. Edit this new =pxdiag= string to remove any of the jobs that have already run. You can determine which jobs have already run by determining which diagnostic and history files for that year are still on pollux.
+          Once you have removed these jobs you can submit the remainder of the string to pollux.
+   A. If a =pxdiag= file is missing and it has not run at all then there will be no diagnostic or history files on the front end or on cfs for the current year.
+        In this case you can simply submit the (unmodified) lock_pdiag_${runid}_YYYYm01_YYYYm12_NNNN, if it iexists, to the front end (e.g. pollux). This will created the dump/diag string and submit it to the front end.
+      1. Occasionally the model job string will time out while running the pdiag job in the single queue on the back end. This is an intermittent problem and hopefully temporary.
+          If this happens the lock_pdiag_${runid}_YYYYm01_YYYYm12_NNNN file usually gets created. In this case you will need to remove the lock_pdiag_... file from your crawork directory then resubmit the model string to the back end.
+          The model string will then create and submit the =pxdiag= job in a normal fashion and continue without timing out (usually).
+   A. It can happen that the model string dies while attempting to run the =pdiag= job at the end of the model year.
+      1. This would most commonly happen because lock files for more than a preset number of years (currently 10) exist in the crawork directory.
+          You will need to clean up lock files by running the associated =pxdiag= jobs that have not completed and then resubmit the model string.
+         i. If the =pxdiag= job associated with any of these lock files failed then you will need to correct the problem that caused the job to fail, if necessary, then resubmit these pxdiag jobs.
+             It is a good idea to fix and resubmit these =pxdiag= jobs in ascending order (sequential by year).
+             This way you minimize the possibility that the final job in each string, which deletes history files from the back end, will get sidelined because of existing lock files.
+         i. If the =pxdiag= job associated with any of these  lock files is still running on the front end then you must wait until it finishes on its own before restarting the model string.
+      1. This can also happen when the model string times out while running the pdiag job in the single queue. If the lock_pdiag_YYYYm01_YYYYm12_NNNN file does not exist then simply resubmit the model string to the back end.
+           If the lock_pdiag_... file does exist then see the previous stanza.
+
+---+++ Examples of scripts that create job strings with parallel diagnostics
+   * %TWISTY{showlink="Use parallel diagnostics in a coupled model run that reads specified boundary conditions from a file." hidelink="Hide parallel diagnostics in a coupled model run" remember="on"}%
+    <br><br>This assumes there is a model base string named "${runid}_base" in the directory from which this script is executed.
+    <verbatim>
+#!/bin/sh
+#
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+# Create a coupled run with parallel diagnostics that will
+# read specified boundary conditions from files, through
+# the coupler. The 3D ocean will not run but CTEM will.
+# LS201201
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+# Commonly changed parameters
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+
+# Model file names will begin with the string "${uxxx}_${runid}_"
+uxxx=mc
+runid=xyz
+
+# model_base is the name of a file in the current working directory that
+# contains the model job template. This template is modified by redefining
+# the variables that are passed to the cccjob command below and modifying
+# date/time and user related information.
+# model_base=${runid}_base
+model_base=${runid}_base
+
+# Set the start and stop dates of the current run segment
+# The values for start and stop must be of the form
+#      Year
+#   or Year:Month
+# where Year and Month are integers. Month will default
+# to 1 for start and 12 for stop if it is not present.
+start=1870
+stop=1900
+
+# samerun = off means recompile before submission
+# samerun = on  means do not recompile before submission
+samerun=off
+
+# months is the number of months the model will run before resubmission
+months=12
+
+# Set restart appropriately if restarting from a different run.
+# Use restart=mc_${runid}_${rsyear}_m12_rs if this is the continuation
+# of a previous run where the restarts are still on disk.
+rsyear=`echo $start|awk -F':' '{printf "%3.3d",$1-1}' -`
+restart=mc_${runid}_${rsyear}_m12_rs
+
+# year_rtdiag_start is the first year in which the run time diagnostics were done
+# It is used as part of the rtd file names and should not change over the run period
+year_rtdiag_start=1850
+
+# run_start_year is the first year of the run and is used by the parallel
+# diagnostics to determine when special processing is required
+# (e.g. is there a diag file for the previous Dec, etc)
+run_start_year=1850
+
+# pdiag_type is used to indicate the type of diagnostic files that will be created
+# This is required for specified boundary condition coupled runs
+# pdiag_type=spbc_dd_dp_rf_mcosp
+pdiag_type=spbc_dd_dp
+
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+# End of commonly changed parameters
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+# Other parameters that may also be changed
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+
+this_usr=`whoami`
+case $this_usr in
+    acrnocn) runpath=/data/cava_ccrnj01/data ;;
+    acrncbn) runpath=/data/cava_ccrnj03/data ;;
+    acrngcm) runpath=/data/cava_ccrnj05/data ;;
+    acrnesm) runpath=/data/cava_ccrnj10/data ;;
+    acrncc2) runpath=/data/cava_ccrnj05/data ;;
+    acrnxxx) runpath=/data/cava_ccrnj11/data ;;  # This could be you
+          *) runpath='' ;;
+esac
+if [ -z "$runpath" ]; then
+    echo "You must set RUNPATH"
+    exit 1
+else
+    # this_RUNPATH and this_CCRNTMP are the RUNPATH and CCRNTMP
+    # used on the front end for the dumping/diagnostics/pooling/etc.
+    this_RUNPATH=$runpath
+    this_CCRNTMP=$runpath/utmp
+fi
+
+# All variable definitions in the following here document will be passed to the
+# cccjob command below and used to modify the base string for the current run.
+# Note that variables of the same name as those defined here must already exist
+# in the base string in order for them to be changed by cccjob.
+job_defs=job_defs$$
+cat <<end_job_defs >$job_defs
+  uxxx=$uxxx
+  runid=$runid
+  samerun=$samerun
+  months=$months
+# mdump_months is the number of months of history files
+# that will be dumped to cfs in a single arc file
+  mdump_months=3
+
+  shortermdir=off
+  masterdir=on
+  nolist=on
+  noprint=on
+  coupled=on
+  ocnmod="00002"
+  icemod="00001"
+  ksteps=96
+  float1=off
+
+# xlf12104 toggles the use of the xlf12.1.0.10 compiler on spica or hadar
+  xlf12104=off
+# p5lib toggles the use of P5 libraries when running on P7 (spica or hadar)
+  p5lib=on
+
+# Define node geometry for MPI and OpenMP
+  nnode_a=16
+  nproc_a=4
+  nnode_o=1
+  nproc_o=1
+  geometry='{(0,1,2,3,16,4,5,6,7)(8,9,10,11,12,13,14,15)}'
+
+# Define the location of the ocean source code
+  cgcm_source=/users/tor/acrn/rls/ocean/can_esm2_v5
+#  user_source=''
+
+# Define execution dir (CCRNTMP) and data dir (RUNPATH) used on front end
+  mdump_RUNPATH=$this_RUNPATH
+  mdump_CCRNTMP=$this_CCRNTMP
+
+# These variables are used with run time diagnostics
+  PhysA=on    # physical atmosphere variables
+  PhysO=off   # physical ocean variables
+  CarbA=on    # atmosphere carbon variables
+  CarbO=off   # ocean carbon variables
+  CarbL=on    # land carbon variables
+
+# iyear is only used when starting from initial conditions
+  iyear=$run_start_year
+
+  run_start_year=$run_start_year
+
+# pdiag_with_rtd toggles run time diagnostics
+  pdiag_with_rtd=on
+  year_rtdiag_start=$year_rtdiag_start
+  rtd_diag_deck=rtdiag62.dk
+  rtd_plot_deck=plot_rtdiag62.dk
+# pldir is the name of a directory in Victoria into which rtd plots will be copied
+# default is pldir=/misc/pubplots/CanESM_run_plots/
+#  pldir=/another/rtd/plot/dir/
+
+# The following variables are related to diagnostics/pooling/time series
+# pdiag_front_end is the name of the machine to which the diagnostic job will be submitted
+  pdiag_front_end=pollux
+# pdiag_type is used to indicate the type of diagnostic files that will be created
+# This is required for specified boundary condition coupled runs
+# pdiag_type should not be defined otherwise
+  pdiag_type=$pdiag_type
+# pdiag_with_time_series toggles creation of time series from diag files
+  pdiag_with_time_series=on
+# pdiag_with_pool toggles pooling of diag files
+  pdiag_with_pool=on
+# pdiag_transfer_time_series toggles copying time series files to Victoria
+  pdiag_transfer_time_series=off
+# pdiag_RMTRUNPATH is the Victoria directory into which time series will be copied
+  pdiag_RMTRUNPATH=/rd40/data/AR5/CanESM2/$runid
+# pdiag_chunk_size is the number of months that are pooled and/or
+# the length of time series that is put into a single file
+  pdiag_chunk_size=120
+# pdiag_first_chunk_size is used for the first pooling/time series interval
+  pdiag_first_chunk_size=132
+# diag2ts_gztsdiag_deck2 identifies the second "gz" diagnostic deck to be used
+  diag2ts_gztsdiag_deck2=gztsdiag4IPCC_v4.dk 
+end_job_defs
+
+start_year=`echo $start|awk -F':' '{printf "%3.3d",$1}' -`
+start_mon=`echo $start|awk -F':' '{if ($2~/^[0-9][0-9]*$/) printf "%2.2d",$2; else print "01"}' -`
+stop_year=`echo $stop|awk -F':' '{printf "%3.3d",$1}' -`
+stop_mon=`echo $stop|awk -F':' '{if ($2~/^[0-9][0-9]*$/) printf "%2.2d",$2; else print "12"}' -`
+outpfx=${runid}_${start_year}m${start_mon}_${stop_year}m$stop_mon
+
+JOBDESC="${model_base}:m pdiag=stdiag:y"
+
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+# Create the job string from the template
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+
+cccjob --out=${outpfx}_job --job="$JOBDESC" \
+       --restart=$restart --start="$start" --stop="$stop" $job_defs
+
+rm -f $job_defs
+    </verbatim>
+%ENDTWISTY{}%
+
+   * %TWISTY{showlink="Create a stand alone diagnostic string.." hidelink="Hide stand alone diagnostic string" remember="on"}%
+    <verbatim>
+#!/bin/sh
+#
+# Create a stand alone diagnostic string using pdiag
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+# the runid for this run
+runid=xyz
+
+# start and stop are the first and last years of the job segment to be created
+# Note that the values of start and stop will impact what values should be used for
+# pdiag_chunk_size and pdiag_first_chunk_size
+start=2006
+stop=2050
+
+# The first year of the model run that is being diagnosed (not necessarily the same as start above)
+run_start_year=2006
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+
+# Set RUNPATH and CCRNTMP dependent on the invoking user
+# If you are not in the case list below then add you user name
+this_usr=`whoami`
+case $this_usr in
+    acrnocn) runpath=/data/cava_ccrnj01/data ;;
+    acrncbn) runpath=/data/cava_ccrnj03/data ;;
+    acrngcm) runpath=/data/cava_ccrnj05/data ;;
+    acrncc2) runpath=/data/cava_ccrnj05/data ;;
+    acrnesm) runpath=/data/cava_ccrnj10/data ;;
+          *) runpath='' ;;
+esac
+if [ -z "$runpath" ]; then
+    echo "You must set RUNPATH"
+    exit 1
+else
+    this_RUNPATH=$runpath
+    this_CCRNTMP=$runpath/utmp
+fi
+
+start_year=`echo $start|awk -F':' '{printf "%3.3d",$1}' -`
+stop_year=`echo $stop|awk -F':' '{printf "%3.3d",$1}' -`
+outpfx=${runid}_diag_${start_year}_$stop_year
+
+cccjob --out=${outpfx}_job --job="pdiag=stdiag:5y" --start=$start --stop=$stop \
+     uxxx=mc runid=$runid months=12 mdump_months=12 shortermdir=off masterdir=on \
+     coupled=on ocnmod="00002" icemod="00001" ksteps=96 float1=off \
+     mdump_RUNPATH=$this_RUNPATH \
+     mdump_CCRNTMP=$this_CCRNTMP \
+     PhysA="on" PhysO="on" CarbA="on" CarbO="on" CarbL="on" \
+     pdiag_chunk_size=120 pdiag_first_chunk_size=60 \
+     pdiag_with_rtd=off pdiag_with_time_series=on pdiag_with_pool=on \
+     pdiag_transfer_time_series=off pdiag_RMTRUNPATH=/rd40/data/AR5/CanESM2/$runid \
+     pdiag_run_stand_alone=on \
+     run_start_year=$run_start_year
+   </verbatim>
+%ENDTWISTY{}%
+
+-- Main.LarrySolheim - 2011-08-24

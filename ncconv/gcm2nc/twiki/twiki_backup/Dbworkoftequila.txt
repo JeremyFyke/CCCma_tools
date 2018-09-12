@@ -1,0 +1,33 @@
+%META:TOPICINFO{author="VivekArora" date="1413395428" format="1.1" version="1.6"}%
+%META:TOPICPARENT{name="YumengWangCoopSepDec2014"}%
+---+++ Feature Addition to Science Summary Database
+
+=Modified on [[ArticleDbTesting][Database Articles]]=
+
+   * Adding Translator Role
+=Modified on [[ArticleDbTestingUpdateAuthorities][Change manager and/or director]]=
+
+It's important to set display pages before modifying code. The translator role was inserted manually at the beginning in order to get display pages working. 
+
+Note: dictionaries stored separately with updateauth; auth is javascript file to create temporary file to store names of roles. 
+
+   * Adding Functionality to send translating request automatically via email
+=Modified on python file addentry=
+
+Note: translator would only get email when director approved the publication.
+
+   * Adding Keywords Field to Add New Entry and Display
+=Modified on [[ArticleDbTestingAddNew][Add New entry]] and [[ArticleDbTestingViewArticle][Display]]=
+
+To insert a new column into database, I did "alter table t1 add column keywords TEXT COLLATE NOCASE;" Caution must be taken, to make sure everything goes smooth at the first stage, because every single change after initializing in sqlite3 requires a relatively high cost.
+
+Note: keywords would only be necessary to submit; in order to process smoothly, I have to initialize keywords field of all existing entries to null. 
+
+   * Adding functionality to delete a publication.
+=Created [[ArticleDbTestingArticleDeleted][Deletion]]=
+
+The deletion functionality is specifically available to authors, that is, only corresponding authors can delete their publications. For this restriction, I designed a "Delete publication" button only visible to authors who submitted that specific publications on [[ArticleDbTestingListArticles][Display Publications]] page. After single click on this button, the web page will be redirected to [[ArticleDbTestingArticleDeleted][Deletion]]. on Deletion page, minor exceptions were deigned to be caught, and a second check is performed to see whether the current Wiki user is the original author or not. If all checks are positive, then the entry would be deleted, then the page would redirect to Display Publications page, and a success message would be printed on the top. The details of this publication has been added by including python file displayentry2.
+
+Note: watch decoding issue, and for more information, please go to [[MoveSciSumDB][Movement of Science Summary Database from lxsrv to wiki]] page.
+
+General: all HTML requests are handled by javascript under acrncbn, and execution of database are done by Python cdoes under acrnrva, plus communication between them are happened on Twiki pages.

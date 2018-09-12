@@ -1,0 +1,18 @@
+%META:TOPICINFO{author="DavidPlummer" date="1439322301" format="1.1" version="1.5"}%
+%META:TOPICPARENT{name="CCMI1_daily"}%
+|[[CCMI1Experiments][CCMI1 Experiments]]|[[CCMI1_fixed][fixed]]|[[CCMI1_annual][annual]]|[[CCMI1_monthly][monthly]]|[[CCMI1_daily][daily]]|[[CCMI1_hourly][hourly]]|
+
+%EDITTABLE{}% 
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Surface Air Pressure | Pa | ps | surface_air_pressure | time: point | 0 | 1000000 | | | up | real | longitude latitude time1 | atmos | area: areacella | INSTANTANEOUS_SURFACE_PRESSURE_-_PA | cc | | | | |
+| Ozone Volume Mixing Ratio in the Lowest Model Layer | mole mole-1 | sfvmro3 | mole_fraction_of_ozone_in_air | time: point | 0 | 1 | | | | real | longitude latitude time1 | atmos | area: areacella | INSTANTANEOUS_O3_IN_BOTTOM_MODEL_LAYER | cc | | | | |
+| NO2 Volume Mixing Ratio in the Lowest Model Layer | mole mole-1 | sfvmrno2 | mole_fraction_of_nitrogen_dioxide_in_air | time: point | 0 | 1 | | | | real | longitude latitude time1 | atmos | area: areacella | INSTANTANEOUS_NO2_IN_BOTTOM_MODEL_LAYER | cc | | | | |
+| CO Volume Mixing Ratio in the Lowest Model Layer | mole mole-1 | sfvmrco | mole_fraction_of_carbon_monoxide_in_air | time: point | 0 | 1 | | | | real | longitude latitude time1 | atmos | area: areacella | INSTANTANEOUS_CO_IN_BOTTOM_MODEL_LAYER | cc | | | | |
+| PM2.5 Mass Mixing Ratio in the Lowest Model Layer | kg kg-1 | sfmmrpm2p5 | mass_fraction_of_pm2p5_ambient_aerosol_in_air | time: point | 0 | 1 | | | | real | longitude latitude time1 | atmos | area: areacella | | | | | | |
+| Dry Deposition Rate of O3 | kg m-2 s-1 | dryo3 | tendency_of_atmosphere_mass_content_of_ozone_due_to_dry_deposition | time: point | 0 | 1000000 | | | down | real | longitude latitude time1 | atmos | area: areacella | INSTANTANEOUS_O3_DRYDEP_FLUX_-_MOLES_OVER_M2_OVER_SEC | cc | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mlt_o3mw][mlt_o3mw]] | INSTANTANEOUS_O3_DRYDEP_FLUX_-_KG_OVER_M2_OVER_SEC | | |
+| Stomatal Conductance of Water Vapour | mmol m-2 s-1 | gsto | | time: point | 0 | 1000000 | | | | real | longitude latitude time1 | atmos | area: areacella | | | | | | |
+| Dry Deposition Rate of O3 in Stomata | kg m-2 s-1 | stoo3 | tendency_of_atmosphere_mass_content_of_ozone_due_to_dry_deposition_into_stomata | time: point | 0 | 1000000 | | | down | real | longitude latitude time1 | atmos | area: areacella | INSTANTANEOUS_O3_STOMATAL_FLUX_-_MOLES_OVER_M2_OVER_SEC | cc | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mlt_o3mw][mlt_o3mw]] | INSTANTANEOUS_O3_STOMATAL_FLUX_-_KG_OVER_M2_OVER_SEC | | |
+| Ozone Volume Mixing Ratio at Canopy Height | mole mole-1 | vmro3cnp | mole_fraction_of_ozone_in_air | time: point | 0 | 1 | | | | real | longitude latitude time1 | atmos | area: areacella | | | | | | |
+
+
+-- Main.YanjunJiao - 2015-07-14

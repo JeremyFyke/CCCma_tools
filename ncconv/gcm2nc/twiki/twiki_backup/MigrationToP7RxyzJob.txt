@@ -1,0 +1,5 @@
+%META:TOPICINFO{author="LarrySolheim" date="1326497877" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="MigrationToP7LS"}%
+-- Main.LarrySolheim - 2012-01-13
+
+%META:FILEATTACHMENT{name="xyz_1870m01_1900m12_job" attachment="xyz_1870m01_1900m12_job" attr="" comment="Submission job for test run xyz" date="1326497876" path="xyz_1870m01_1900m12_job" size="2761870" stream="xyz_1870m01_1900m12_job" tmpFilename="/tmp/e4SV8dEaPq" user="LarrySolheim" version="1"}%

@@ -1,0 +1,168 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1338411057" format="1.1" version="1.10"}%
+%META:TOPICPARENT{name="AGCMWorkPlans"}%
+---+ Objectives
+
+*Main objectives*
+
+   * Develop new version of the atmospheric physics package in CanAM4.
+   * Extend tropospheric modelling capabilities to stratosphere.
+   * Introduce modelling capabilities for indirect effects of non-sulphate aerosols, improvements for sulphate effects (next-generation aerosol scheme).
+   * Enhance model diagnostic capabilities (bug fixes, satellite simulators).
+   * Support development of RCM and seasonal forecast model system (nudging, T127).
+   * Initiate implementation of chemistry package.
+
+*Optional (if resources permit)*
+
+   * Modelling capabilities for air quality/climate interactions (focus on BC).
+   * Simulation of stratospheric aerosol for climate, seasonal forecasting, and geoengineering.
+   * Improved representation of clouds on global and regional scales (climate feedbacks, grid point storms, albedo biases for low clouds).
+
+---+ Planned activities
+
+Based on discussions with different people, a scenario for model development during the first 12 months of the next 18-month long CCCma development cycle was designed. The overarching purpose of this scenario is the development of new model functionality to support the development of other model components and applications. Another, equally important aspect for development activities is model credibility. A highly functional model makes little sense if the model output cannot be trusted or if important parameterizations are known to be outdated, for instance. The challenge is to come up with a plan that balances these different needs. For the first development cycle, the main emphasis will be on technical aspects of the model to support other projects at CCCma. More fundamental physics improvements will mainly be carried out via optional activities, if resources permit.
+
+Summary of activities during 4 3-monthly periods (AMJ, JAS, OND, JFM) in 2011/2012 in 2 tiers. The first tier is for activities that can be accomplished using permanently available resources at CCCma. The second tier is for activities that will require renewal of funding and/or new funding and/or new collaborations with external people. Tier 2 activities are not necessarily less important than tier 1 activities. Tier 2 activities tend to be more long-term with less impact expected on shorter-term model development objectives. The impact of tier 2 activities on tier 1 activities is therefore limited.
+
+Move mouse over task id to see details (or skip to bottom of this page).
+
+<!--
+
+  Set TABLEATTRIBUTES = tableborder="0" cellpadding="0" cellspacing="0"
+
+-->
+
+%STARTSECTION{"tasks_menu"}%
+
+---++ Tier 1
+
+*Tasks*
+%TABLE{ sort="on" tableborder="0" cellpadding="4" cellspacing="3" cellborder="0"  dataalign="left,left,center,center,center,center"}%
+| *Task* | *Description* | *AMJ* | *JAS* | *OND* | *JFM* |
+| <a class="tooltip2">1.1<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_TASK1.1_DESP-->(.*?)<!--STOP_TASK1.1_DESP-->.*"}%</b></a>| <a href="AGCMChangesList">Bug fixes</a> |  X | X | | | 
+| <a class="tooltip2">1.2<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_TASK1.2_DESP-->(.*?)<!--STOP_TASK1.2_DESP-->.*"}%</b></a>| Lift model lid | X | X | | |
+| <a class="tooltip2">1.3<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_TASK1.3_DESP-->(.*?)<!--STOP_TASK1.3_DESP-->.*"}%</b></a>| New supercomputer | X | X | X | |
+| <a class="tooltip2">1.4<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_TASK1.4_DESP-->(.*?)<!--STOP_TASK1.4_DESP-->.*"}%</b></a>| Aerosol & cloud microphysics | | X | X | |
+| <a class="tooltip2">1.5<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_TASK1.5_DESP-->(.*?)<!--STOP_TASK1.5_DESP-->.*"}%</b></a>| Relaxation/nudging | | | X | |
+| <a class="tooltip2">1.6<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_TASK1.6_DESP-->(.*?)<!--STOP_TASK1.6_DESP-->.*"}%</b></a>| T127 | | | X | |
+| <a class="tooltip2">1.7<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_TASK1.7_DESP-->(.*?)<!--STOP_TASK1.7_DESP-->.*"}%</b></a>| Chemistry (trop + strat) | | | X | X |
+| <a class="tooltip2">1.8<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_TASK1.8_DESP-->(.*?)<!--STOP_TASK1.8_DESP-->.*"}%</b></a>| Chemistry data sets | | | | X |
+| <a class="tooltip2">1.9<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_TASK1.9_DESP-->(.*?)<!--STOP_TASK1.9_DESP-->.*"}%</b></a>| TKE scheme | | | | X |
+| <a class="tooltip2">1.10<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_TASK1.10_DESP-->(.*?)<!--STOP_TASK1.10_DESP-->.*"}%</b></a>| Freeze physics package (AM4.1) | | | | X |
+
+*Main human resources (with references to tasks shown in table above)*
+%TABLE{ sort="on" tableborder="0" cellpadding="4" cellspacing="3" cellborder="0"  dataalign="left,left,left,left,left"}%
+| *Person* | *AMJ* | *JAS* | *OND* | *JFM* |
+| <a class="tooltip2">ML<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_ML_DESP-->(.*?)<!--STOP_ML_DESP-->.*"}%</b></a> | 1, 2, 3 | 1, 2, 3, 4 | 3, 4, 5, 6, 7 | 7, 8, 9, 10 |
+| <a class="tooltip2">LS<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_LS_DESP-->(.*?)<!--STOP_LS_DESP-->.*"}%</b></a> | 1, 2, 3 | 1, 2, 3, 4 | 3, 4, 6 | 8, 10 |
+| <a class="tooltip2">KS<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_KS_DESP-->(.*?)<!--STOP_KS_DESP-->.*"}%</b></a> | 1, 2 | 1, 2, 4 | 4, 5 | 8, 10 |
+| <a class="tooltip2">JS<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_JS_DESP-->(.*?)<!--STOP_JS_DESP-->.*"}%</b></a> | 2 | 2 | 5, 6, 7 | 7 |
+| <a class="tooltip2">JL<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_JL_DESP-->(.*?)<!--STOP_JL_DESP-->.*"}%</b></a> | 1, 2 | 4 | 4 | |
+| <a class="tooltip2">DP<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_DP_DESP-->(.*?)<!--STOP_DP_DESP-->.*"}%</b></a> | | | 7 | 8 |
+| <a class="tooltip2">(JC)<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_JC_DESP-->(.*?)<!--STOP_JC_DESP-->.*"}%</b></a> | 1, 2 | 1, 2, 4 | 4 | |
+
+---++ Tier 2
+
+*Tasks*
+%TABLE{ sort="on" tableborder="0" cellpadding="4" cellspacing="3" cellborder="0"  dataalign="left,left,left"}%
+| *Task* | *Description* | *Potential funding* |
+| <a class="tooltip2">2.1<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_TASK2.1_DESP-->(.*?)<!--STOP_TASK2.1_DESP-->.*"}%</b></a>| Radiation | Climate Adaptation renewal, CSA? |
+| <a class="tooltip2">2.2<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_TASK2.2_DESP-->(.*?)<!--STOP_TASK2.2_DESP-->.*"}%</b></a>| Air quality/climate interactions | CARA renewal |
+| <a class="tooltip2">2.3<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_TASK2.3_DESP-->(.*?)<!--STOP_TASK2.3_DESP-->.*"}%</b></a>| Stratospheric aerosol | NSERC VF? |
+| <a class="tooltip2">2.4<b>%INCLUDE{"AGCMTaskList" pattern="^.*<!--START_TASK2.4_DESP-->(.*?)<!--STOP_TASK2.4_DESP-->.*"}%</b></a>| Clouds and convection | G&C? CFCAS? NSERC? |
+
+%ENDSECTION{"tasks_menu"}%
+
+
+%STARTSECTION{"cac_base"}%
+
+<script type="text/javascript" src="http://www.cccma.ec.gc.ca/ctem/results/tabber.js"></script>
+<link rel="stylesheet" href="http://www.cccma.ec.gc.ca/ctem/results/example.css" TYPE="text/css" MEDIA="screen">
+<link rel="stylesheet" href="http://www.cccma.ec.gc.ca/ctem/results/example-print.css" TYPE="text/css" MEDIA="print">
+
+<script type="text/javascript">
+
+/* Optional: Temporarily hide the "tabber" class so it does not "flash"
+   on the page as plain HTML. After tabber runs, the class is changed
+   to "tabberlive" and it will appear.
+*/
+document.write('<style type="text/css">.tabber{display:none;}<\/style>');
+
+var tabberOptions = {
+
+  /* Optional: instead of letting tabber run during the onload event,
+     we'll start it up manually. This can be useful because the onload
+     even runs after all the images have finished loading, and we can
+     run tabber at the bottom of our page to start it up faster. See the
+     bottom of this page for more info. Note: this variable must be set
+     BEFORE you include tabber.js.
+  */
+  'manualStartup':true,
+
+  /* Optional: code to run after each tabber object has initialized */
+
+  'onLoad': function(argsObj) {
+    /* Display an alert only after tab2 */
+    if (argsObj.tabber.id == 'tab2') {
+      alert('Finished loading tab2!');
+    }
+  },
+
+  /* Optional: code to run when the user clicks a tab. If this
+     function returns boolean false then the tab will not be changed
+     (the click is canceled). If you do not return a value or return
+     something that is not boolean false, */
+
+  'onClick': function(argsObj) {
+
+    var t = argsObj.tabber; /* Tabber object */
+    var id = t.id; /* ID of the main tabber DIV */
+    var i = argsObj.index; /* Which tab was clicked (0 is the first tab) */
+    var e = argsObj.event; /* Event object */
+
+    if (id == 'tab2') {
+      return confirm('Swtich to '+t.tabs[i].headingText+'?\nEvent type: '+e.type);
+    }
+  },
+
+  /* Optional: set an ID for each tab navigation link */
+  'addLinkId': true
+
+};
+
+function toggleDiv(id,flagit) {
+  if (flagit=="1"){
+   if (document.layers) document.layers[''+id+''].visibility = "show"
+   else if (document.all) document.all[''+id+''].style.visibility = "visible"
+   else if (document.getElementById) document.getElementById(''+id+'').style.visibility = "visible"
+}
+else
+  if (flagit=="0"){
+   if (document.layers) document.layers[''+id+''].visibility = "hide"
+   else if (document.all) document.all[''+id+''].style.visibility = "hidden"
+   else if (document.getElementById) document.getElementById(''+id+'').style.visibility = "hidden"
+  }
+}
+
+</script>
+
+<style type="text/css">
+
+a.tooltip2 {color:#c00;}
+a.tooltip2 b {display:none;}
+a.tooltip2:hover {border:0; position:relative; z-index:500; text-decoration:none;}
+a.tooltip2:hover b {display:block; position:absolute; top:20px; left:-180px; padding:5px; font-weight:normal; color:#000; border:1px solid #000; background:#aeb; width:300px;}
+a.tooltip2:hover b em.outer {position:absolute; left:20px; top:-8px; width:0; height:0; display:block; background:transparent; border-left:7px dashed transparent; border-right:7px dashed transparent; border-bottom:7px solid #ff0; overflow:hidden; z-index:100;}
+a.tooltip2:hover b em.inner {position:absolute; left:20px; top:-7px; width:0; height:0; display:block; background:transparent; border-left:7px dashed transparent; border-right:7px dashed transparent; border-bottom:7px solid #8cc; overflow:hidden;; z-index:100;}
+
+.clear {clear:both;}
+
+</style>
+
+
+%ENDSECTION{"cac_base"}%
+
+---++ Details
+
+<a href="AGCMTaskList">List of tasks</a>
+
+-- Main.KnutVonSalzen - 2011-02-15

@@ -1,0 +1,125 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1387319394" format="1.1" reprev="1.5" version="1.5"}%
+---+++ Summary of Changes
+
+The PLA aerosol model (PAM) has been installed in CanAM4.2 as an option for simulations of aerosol mass and number size distributions. The bulk scheme is still used by default.
+
+<img src="%ATTACHURLPATH%/aerosol_schematic.png" alt="none" width='600' />
+
+</b>
+
+A summary of processes in PAM and instructions for users is available <a href="AGCMPAMsummary">here</a>.
+
+---+++ Summary of Results
+
+(from Mike Lazare)
+
+Compared to ins98psc, results for ins108psc are quite similar.
+
+Compared to the bulk run ins108sc, the budgets have reduced to 
++1.38 W/m2 to +0.91 W/m2. There is slightly more precip due to 
+somewhat moisture and cloudy conditions in the tropics (generally
+good but pattern shifts). There are improvements over the NH and
+South America cloud/ST patterns and, of course, less LWP over
+the oceans towards the poles. The l/w cloud forcing is a bit
+less and not as good, but the OLR is a bit better, suggesting
+that the problem lies with the clear-sky OLRC. The s/w
+cloud forcing is a bit better towards the NP in JJA. Overall,
+the PLA apparently makes the budgets more positive due to a
+reduction in LWP over oceans towards the poles, but makes them
+more negative due to increased cloudiness in tropics and over
+land, and the latter wins out.
+
+Compared to gcm16_37, the main improvements show up in fields
+over the Amazon, colder screen temps, more clouds and moisture
+in the tropics/extratropics and less cloud/LWP/cloud forcing
+over the oceans towards the poles.
+
+---+++ Selected Results
+
+%TWISTY{
+mode="div"
+showlink="Aerosol burden"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<FONT SIZE=4>Ammonium sulphate burden (kg/m2)</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *CanAM4.2/PAM * | *CanAM4.2/bulk* |
+| <img src="%ATTACHURLPATH%/vef05_as.png" alt="none" width='500' /> | <img src="%ATTACHURLPATH%/vef06_as.png" alt="none" width='500' /> |
+Increased aerosol concentrations in polluted source regions and reduced concentrations in remote regions from introduction of aerosol microphysics.
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Cloud droplet number concentration"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<FONT SIZE=4>Cloud droplet number concentration in low clouds</FONT>
+</br>
+</br>
+<img src="%ATTACHURLPATH%/cdnc.png" alt="none" width=800' />
+</br>
+Improvements in cloud microphysical results from introduction of more realistic representation of aerosol/cloud interactions. CanAM4.2/PAM tends to produce higher cloud droplet number concentrations over polluted regions and lower concentrations over remote regions of the oceans. A poster which summarizes these results and the modelling approach can be found <a href="%ATTACHURLPATH%/SF2013.pdf">here</a>.
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Shotwave cloud radiative forcing"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<FONT SIZE=4>Shotwave cloud radiative forcing difference CanAM4.2/PAM - CanAM4.2/bulk (W/m2)</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *JJA* | *DJF* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/ins108psc_t63/urml_pc_ins108psc_2004m01_2008m12_jja-pc_ins108sc_2004m01_2008m12_jja_anomaly152013348112807_10879106.ncgm_2013Dec161404_18246/14.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/ins108psc_t63/urml_pc_ins108psc_2004m01_2008m12_djf-pc_ins108sc_2004m01_2008m12_djf_anomaly152013348112811_7143502.ncgm_2013Dec161403_16481/14.gif" alt="none" width='500' /> |
+Differences in representation of aerosol indirect effects leads to differences in cloud radiative forcings. The simulation with aerosol microphysics tends to produces lower cloud droplet number concentrations and therefore lower cloud albedos and weaker shortwave cloud radiative forcings over remote oceans. Stronger cloud forcings over land are at least partly caused by increased cloud droplet number concentrations.
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Absorption aerosol optical depth"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<FONT SIZE=4>Absorption aerosol optical depth</FONT>
+| <FONT SIZE=4> PAM (run vea22) </FONT> <br/>  <br/> <img src="http://wiki.cccma.ec.gc.ca/pubplots/PAM/plots/vea22_jja_ABSA.png" alt="sh925" width='500' /> <br/>  <FONT SIZE=4> bulk (run vea02) </FONT> <br/> <br/>  <img src="http://wiki.cccma.ec.gc.ca/pubplots/PAM/plots/vea02_jja_ABSA.png" alt="sh850" width='500' /> | Absorption aerosol optical depth approximately doubles in PAM compared to bulk, which leads to better agreement with observations from AERONET. |
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Anthropogenic aerosol radiative forcings at TOA"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<FONT SIZE=4>Anthropogenic aerosol radiative forcings at TOA in CanAM4.2/PAM for 2007-2010 (W/m2)</FONT>
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *Net all-sky* | *Shortwave clear-sky* |
+| <img src="%ATTACHURLPATH%/vef04_vef03_balt.png" alt="none" width='500' /> | <img src="%ATTACHURLPATH%/vef04_vef03_fsrc.png" alt="none" width='500' /> |
+Global mean forcing -1 W/m2. This is slightly larger than the forcing for bulk aerosol in CanAM4 (ca. -0.9 W/m2, http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/CanESM2RadiativeForcing). Compared to bulk, the contrast in forcing between polluted and remote regions tends to be greater with aerosol microphysics. Also, improvements for clear-sky radiative transfer and snow albedos lead to increased forcings (warming) over the Arctic. 
+
+%ENDTWISTY%
+
+-- Main.KnutVonSalzen - 2013-12-16
+
+%META:FILEATTACHMENT{name="vef04_vef03_balt.png" attachment="vef04_vef03_balt.png" attr="" comment="Annual mean all-sky TOA forcing anthropogenic aerosol emissions 2007-2010" date="1387237516" path="vef04_vef03_balt.png" size="142482" stream="vef04_vef03_balt.png" tmpFilename="/tmp/eXG3lZ7iY3" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="vef04_vef03_fsrc.png" attachment="vef04_vef03_fsrc.png" attr="" comment="Annual mean clear-sky TOA forcing anthropogenic aerosol emissions 2007-2010" date="1387237540" path="vef04_vef03_fsrc.png" size="113229" stream="vef04_vef03_fsrc.png" tmpFilename="/tmp/lWAYP_Onby" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="cdnc.png" attachment="cdnc.png" attr="" comment="CDNC comparison for 2007-2009" date="1387237602" path="cdnc.png" size="761111" stream="cdnc.png" tmpFilename="/tmp/AY0H162JtQ" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="vef05_as.png" attachment="vef05_as.png" attr="" comment="Sulphate burden with PAM" date="1387301863" path="vef05_as.png" size="91468" stream="vef05_as.png" tmpFilename="/tmp/PVBw6V1qD4" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="vef06_as.png" attachment="vef06_as.png" attr="" comment="Sulphate burden with bulk" date="1387301847" path="vef06_as.png" size="87911" stream="vef06_as.png" tmpFilename="/tmp/EbeWdrJEPy" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="aerosol_schematic.png" attachment="aerosol_schematic.png" attr="" comment="Aerosol processes overview" date="1387309575" path="aerosol_schematic.png" size="86051" stream="aerosol_schematic.png" tmpFilename="/tmp/czoAjOcNmZ" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="SF2013.pdf" attachment="SF2013.pdf" attr="" comment="Poster at AGU fall meeting 2013" date="1387319283" path="SF2013.pdf" size="721993" stream="SF2013.pdf" tmpFilename="/tmp/ztpYmpuM5L" user="KnutVonSalzen" version="1"}%

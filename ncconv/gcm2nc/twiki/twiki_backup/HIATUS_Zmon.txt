@@ -1,0 +1,31 @@
+%META:TOPICINFO{author="MichaelSigmond" date="1528760210" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="HIATUSVariables"}%
+[[HIATUSExperiments][HIATUS Experiments]]
+
+||[[HIATUS_fx][fx]]|[[HIATUS_Oclim][Oclim]]|[[HIATUS_Oyr][Oyr]]|[[HIATUS_Amon][Amon]]|[[HIATUS_Omon][Omon]]|[[HIATUS_Lmon][Lmon]]|[[HIATUS_LImon][LImon]]|[[HIATUS_OImon][OImon]]|[[HIATUS_aero][aero]]|[[HIATUS_day][day]]|[[HIATUS_Zmon][Zmon]]|
+
+---+++ CMOR Table Zmon: Monthly Zonal Mean Fields (latitude-pressure)
+
+(All Saved on the Atmospheric Grid)
+
+%EDITTABLE{}% 
+%TABLE{tableborder='2' sort='off' caption='In CMOR Table ZAmon: Monthly zonal mean Fields (latitude-pressure).'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *time series suffix* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Air Temperature | K | ta | air_temperature | time: mean | | | | | | real | latitude plevs time | atmos | area: areacella | TR | xp | | | | |
+| Eastward Wind | m s-1 | ua | eastward_wind | time: mean | | | | | | real | latitude plevs time | atmos | area: areacella | UR | xp | | | | |
+| Northward Wind | m s-1 | va | northward_wind | time: mean | | | | | | real | latitude plevs time | atmos | area: areacella | VR | xp | | | | |
+| Geopotential Height | m | zg | geopotential_height | time: mean | | | | | | real | latitude plevs time | atmos | area: areacella | GZR | xp | | | | |
+| EP Flux Divergence | m s-2 | acceldiv | ep_flux_divergence | time:mean | | | | | | real | latitude plevs time | atmos | area: areacella | EP_FLUX_DIVERGENCE | xp | | | | |
+| Meridional Component EP Flux | kg s-2 | fy | meridional_component_ep_flux | time:mean | | | | | | real | latitude plevs time | atmos | area: areacella | MERIDIONAL_COMPONENT_EP_FLUX | xp | | | | |
+| Vertical Component EP Flux | kg s-2 | fz | vertical_component_ep_flux | time:mean | | | | | | real | latitude plevs time | atmos | area: areacella | VERTICAL_COMPONENT_EP_FLUX | xp | | | | |
+| Northward Transformed Eulerian Mean Air Velocity | m s-1 | vstar | northward_transformed_eulerian_mean_air_velocity | time:mean | | | | | | real | latitude plevs time | atmos | area: areacella | RESIDUAL_MERIDIONAL_VELOCITY | xp | | | | |
+| Upward Transformed Eulerian Mean Air Velocity | m s-1 | wstar | upward_transformed_eulerian_mean_air_velocity | time:mean | | | | | | real | latitude plevs time | atmos | area: areacella | RESIDUAL_VERTICAL_VELOCITY | xp | | | | |
+| Tendency Of Eastward Wind Due To Nonorographic Gravity Wave Drag | m s-1 s-1 | accelnogw | tendency_of_eastward_wind_due_to_nonorographic_gravity_wave_drag | time:mean | | | | | | real | latitude plevs time | atmos | area: areacella | TDNX_P | xp | | | | |
+| Tendency Of Eastward Wind Due To Orographic Gravity Wave Drag | m s-1 s-1 | accelogw | tendency_of_eastward_wind_due_to_orographic_gravity_wave_drag | time:mean | | | | | | real | latitude plevs time | atmos | area: areacella | TDOX_P | xp | | | | |
+| Tendency Of Eastward Wind Due To Gravity Wave Drag | m s-1 s-1 | accelgw | tendency_of_eastward_wind_due_to_gravity_wave_drag | time:mean | | | | | | real | latitude plevs time | atmos | area: areacella | TDNX_P | xp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plevsel_ccmi][plevsel_ccmi]] | TDNX_ADD_TDOX | | TDOX_P is input implicitly |
+| Upward Eastward Momentum Flux In Air Due To Nonorographic Eastward Gravity Waves | Pa | nogweflux | upward_eastward_momentum_flux_in_air_due_to_nonorographic_eastward_gravity_waves | time:mean | | | | | | real | latitude plevs time | atmos | area: areacella | FTNE_P | xp | | | | |
+| Upward Eastward Momentum Flux In Air Due To Nonorographic Westward Gravity Waves | Pa | nogwwflux | upward_eastward_momentum_flux_in_air_due_to_nonorographic_westward_gravity_waves | time:mean | | | | | | real | latitude plevs time | atmos | area: areacella | FTNW_P | xp | | | | |
+| Upward Eastward Momentum Flux In Air Due To Nonorographic Gravity Waves | Pa | nogwfluxe | upward_eastward_momentum_flux_in_air_due_to_nonorographic_gravity_waves | time:mean | | | | | | real | latitude plevs time | atmos | area: areacella | FTNX_P | xp | | | | |
+| Meridional Heat Flux | K m s-1 | vt100 | northward_heat_flux_in_air_due_to_eddy_advection | time:mean | | | | | | real | latitude time | atmos | area: areacella | MERIDIONAL_HEAT_FLUX | xp | | | | |
+
+-- Main.YanjunJiao - 2014-11-04

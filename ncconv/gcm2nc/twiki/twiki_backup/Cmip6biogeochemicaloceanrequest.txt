@@ -1,0 +1,23 @@
+%META:TOPICINFO{author="DuoYang" date="1499802265" format="1.1" reprev="1.15" version="1.15"}%
+%META:TOPICPARENT{name="Nemodiag"}%
+---+++ CMIP6 biogeochemical ocean data request (CMOC) from spreadsheet
+<br>
+
+The spreadsheet in ods format is attached to this page (see below). The twiki tables here were
+automatically generated from that spreadsheet.
+
+[[http://wiki.cccma.ec.gc.ca/~acrnrdy/cmoc/cmoc_cccma_ar6_mip_tables_20170706.xlsx]]
+
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrnrdy/cmoc/cmoc_cccma_ar6_mip_tables_20170706_Oday_twiki.txt"}%
+
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrnrdy/cmoc/cmoc_cccma_ar6_mip_tables_20170706_Omon_twiki.txt"}%
+
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrnrdy/cmoc/cmoc_cccma_ar6_mip_tables_20170706_Oyr_twiki.txt"}%
+
+---++ Comments
+
+%COMMENT%
+
+
+
+-- %USERSIG{DuoYang - 2016-10-21}%

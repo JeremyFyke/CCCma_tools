@@ -1,0 +1,39 @@
+%META:TOPICINFO{author="VivekArora" date="1426183805" format="1.1" version="1.20"}%
+%META:TOPICPARENT{name="StartPage"}%
+-- Main.AnneCooper - 22 Sep 2010 <!--[if gte mso 9]><xml> <w:WordDocument> <w:View>Normal</w:View> <w:Zoom>0</w:Zoom> <w:PunctuationKerning/> <w:ValidateAgainstSchemas/> <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid> <w:IgnoreMixedContent>false</w:IgnoreMixedContent> <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText> <w:Compatibility> <w:BreakWrappedTables/> <w:SnapToGridInCell/> <w:WrapTextWithPunct/> <w:UseAsianBreakRules/> <w:DontGrowAutofit/> </w:Compatibility> <w:BrowserLevel>MicrosoftInternetExplorer4</w:BrowserLevel> </w:WordDocument> </xml><![endif]--><!--[if gte mso 9]><xml> <w:LatentStyles DefLockedState="false" LatentStyleCount="156"> </w:LatentStyles> </xml><![endif]--> <!-- /* Font Definitions */ @font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; mso-font-charset:2; mso-generic-font-family:auto; mso-font-pitch:variable; mso-font-signature:0 268435456 0 0 -2147483648 0;} @font-face {font-family:SimSun; panose-1:2 1 6 0 3 1 1 1 1 1; mso-font-alt:"Arial Unicode MS"; mso-font-charset:134; mso-generic-font-family:auto; mso-font-format:other; mso-font-pitch:variable; mso-font-signature:1 135135232 16 0 262144 0;} @font-face {font-family:"\@SimSun"; panose-1:0 0 0 0 0 0 0 0 0 0; mso-font-charset:134; mso-generic-font-family:auto; mso-font-format:other; mso-font-pitch:variable; mso-font-signature:1 135135232 16 0 262144 0;} /* Style Definitions */ p.MsoNormal, li.MsoNormal, div.MsoNormal {mso-style-parent:""; margin:0cm; margin-bottom:.0001pt; mso-pagination:widow-orphan; font-size:12.0pt; font-family:"Times New Roman"; mso-fareast-font-family:SimSun; mso-fareast-language:ZH-CN;} a:link, span.MsoHyperlink {color:blue; text-decoration:underline; text-underline:single;} a:visited, span.MsoHyperlinkFollowed {color:purple; text-decoration:underline; text-underline:single;} @page Section1 {size:612.0pt 792.0pt; margin:72.0pt 90.0pt 72.0pt 90.0pt; mso-header-margin:35.4pt; mso-footer-margin:35.4pt; mso-paper-source:0;} div.Section1 {page:Section1;} /* List Definitions */ @list l0 {mso-list-id:646670207; mso-list-type:hybrid; mso-list-template-ids:-1583822560 269025281 269025281 269025307 269025295 269025305 269025307 269025295 269025305 269025307;} @list l0:level1 {mso-level-number-format:bullet; mso-level-text:; mso-level-tab-stop:54.0pt; mso-level-number-position:left; margin-left:54.0pt; text-indent:-18.0pt; font-family:Symbol;} @list l0:level2 {mso-level-number-format:bullet; mso-level-text:; mso-level-tab-stop:90.0pt; mso-level-number-position:left; margin-left:90.0pt; text-indent:-18.0pt; font-family:Symbol;} @list l1 {mso-list-id:1111826562; mso-list-type:hybrid; mso-list-template-ids:-1038870020 269025281 269025281 269025307 269025295 269025305 269025307 269025295 269025305 269025307;} @list l1:level1 {mso-level-number-format:bullet; mso-level-text:; mso-level-tab-stop:54.0pt; mso-level-number-position:left; margin-left:54.0pt; text-indent:-18.0pt; font-family:Symbol;} @list l1:level2 {mso-level-number-format:bullet; mso-level-text:; mso-level-tab-stop:90.0pt; mso-level-number-position:left; margin-left:90.0pt; text-indent:-18.0pt; font-family:Symbol;} @list l2 {mso-list-id:1247960000; mso-list-type:hybrid; mso-list-template-ids:419692950 269025295 269025281 269025307 269025295 269025305 269025307 269025295 269025305 269025307;} @list l2:level1 {mso-level-tab-stop:36.0pt; mso-level-number-position:left; text-indent:-18.0pt;} @list l2:level2 {mso-level-number-format:bullet; mso-level-text:; mso-level-tab-stop:72.0pt; mso-level-number-position:left; text-indent:-18.0pt; font-family:Symbol;} @list l3 {mso-list-id:1743327230; mso-list-type:hybrid; mso-list-template-ids:1327942992 269025281 269025283 269025285 269025281 269025283 269025285 269025281 269025283 269025285;} @list l3:level1 {mso-level-number-format:bullet; mso-level-text:; mso-level-tab-stop:54.0pt; mso-level-number-position:left; margin-left:54.0pt; text-indent:-18.0pt; font-family:Symbol;} @list l3:level2 {mso-level-number-format:bullet; mso-level-text:o; mso-level-tab-stop:90.0pt; mso-level-number-position:left; margin-left:90.0pt; text-indent:-18.0pt; font-family:"Courier New";} @list l4 {mso-list-id:2041322042; mso-list-type:hybrid; mso-list-template-ids:-892706870 269025281 269025283 269025285 269025281 269025283 269025285 269025281 269025283 269025285;} @list l4:level1 {mso-level-number-format:bullet; mso-level-text:; mso-level-tab-stop:54.0pt; mso-level-number-position:left; margin-left:54.0pt; text-indent:-18.0pt; font-family:Symbol;} ol {margin-bottom:0cm;} ul {margin-bottom:0cm;} --> <!--[if gte mso 10]> <style> /* Style Definitions */ table.MsoNormalTable {mso-style-name:"Table Normal"; mso-tstyle-rowband-size:0; mso-tstyle-colband-size:0; mso-style-noshow:yes; mso-style-parent:""; mso-padding-alt:0cm 5.4pt 0cm 5.4pt; mso-para-margin:0cm; mso-para-margin-bottom:.0001pt; mso-pagination:widow-orphan; font-size:10.0pt; font-family:"Times New Roman"; mso-ansi-language:#0400; mso-fareast-language:#0400; mso-bidi-language:#0400;} </style> <![endif]-->
+
+---+++ Scientific Publications procedures for CCCma
+
+
+---++[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ScientificPublications/CRD_-_SS__LTP_Quick_Reference_Sheet_with_Twiki_-_2014_11_13_clean.doc][Science summary procedure for CCCma authors, click here for Word file]]
+
+
+
+1. For scientfiic publications to be submitted to a peer review journal:
+   * Print out 2 draft copies of the paper
+   * Prepare, but do not yet submit via the website, a draft &ldquo;Science Summary&rdquo; at http://intranet.ec.gc.ca/st/ss/?lang=En
+   * Fill out the EC &ldquo;Permission to Publish&rdquo; form [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ScientificPublications/LicensetoPublishForm-En.doc][LicensetoPublishForm-En.doc]]
+
+2. Provide GREG:
+   * The 2 draft copies of the paper for internal review
+   * The draft Science Summary for his review and approval.
+   * Do not submit the Science Summary on the web site until you have Greg's approval.
+
+3. Email to OFFICE [[mailto:cccma_office@ec.gc.ca]]:
+   * The &ldquo;Permission to Publish&rdquo; form
+   * The &ldquo;Science Summary&rdquo;
+   * A copy of the manuscript
+
+Deborah will forward the Permission to Publish form to the Director/CRD for approval. Once signed approval is received from the Director, Deborah will forward both the electronic approval and the original to you. A copy will be kept for CCCma's master records.
+
+4. After the internal review of the paper and science summary is complete:
+   * Submit the Science Summary for &ldquo;Review or Approval&rdquo; (by Director) via the website
+   * Submit the paper to the Journal
+
+5. More information (than you want to know) about publication procedures is available under &ldquo;Tools and References&rdquo; at [[http://intranet.ec.gc.ca/ST/default.asp?lang=En&n=9F2D7E6A-1]]
+
+
+
+
+%META:FILEATTACHMENT{name="LicensetoPublishForm-En.doc" attachment="LicensetoPublishForm-En.doc" attr="" comment="" date="1396289359" path="LicensetoPublishForm-En.doc" size="40448" stream="LicensetoPublishForm-En.doc" tmpFilename="/tmp/JJ49nwR7WQ" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="CRD_-_SS__LTP_Quick_Reference_Sheet_with_Twiki_-_2014_11_13_clean.doc" attachment="CRD_-_SS__LTP_Quick_Reference_Sheet_with_Twiki_-_2014_11_13_clean.doc" attr="" comment="" date="1426183603" path="CRD_-_SS__LTP_Quick_Reference_Sheet_with_Twiki_-_2014_11_13_clean.doc" size="1326592" user="VivekArora" version="1"}%

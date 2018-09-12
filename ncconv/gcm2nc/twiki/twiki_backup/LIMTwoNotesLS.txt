@@ -1,0 +1,25 @@
+%META:TOPICINFO{author="LarrySolheim" date="1453417239" format="1.1" reprev="1.4" version="1.4"}%
+%META:TOPICPARENT{name="LarrySolheim"}%
+The calling sequence in NEMO, down to the initialization and invocation of LIM,\
+%TWISTY{mode="div" showlink="is shown here." hidelink="hide calling sequence"}%
+   * PROGRAM nemo
+      * CALL nemo_gcm
+         * CALL nemo_init
+            * CALL sbc_init
+         * DO WHILE ( istp <= nitend .AND. nstop == 0 )
+            * CALL stp( istp )
+               * CALL sbc( istp )   !--- Surface boundary conditions are updated before any other fields each time step
+                  * %BLUE% CALL sbc_cpl_rcv( istp, nn_fsbc, nn_ice ) %ENDCOLOR% !--- Receive data from the coupler
+                  * %RED% CALL sbc_ice_lim_2( istp, nsbc ) %ENDCOLOR% !--- Run LIM2 once every coupling interval
+               * %BLUE% CALL sbc_cpl_snd( istp ) %ENDCOLOR% !--- Sending data to the coupler is the last thing done each time step
+            * istp = istp + 1
+         * END DO
+%ENDTWISTY%
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/LIMTwoNotesLS/LIM2-Sea-Ice-Model.pdf][LIM2 Sea Ice Model documentation]]
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/LIMTwoNotesLS/IPSL_EARTH_SYSTEM_MODEL.pdf][Description of IPSL ESM containing namsbc_cpl namelist values]]
+
+
+%META:FILEATTACHMENT{name="LIM2-Sea-Ice-Model.pdf" attachment="LIM2-Sea-Ice-Model.pdf" attr="" comment="description of the LIM2 sea ice model used in NEMO" date="1452642587" path="LIM2-Sea-Ice-Model.pdf" size="238052" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="IPSL_EARTH_SYSTEM_MODEL.pdf" attachment="IPSL_EARTH_SYSTEM_MODEL.pdf" attr="" comment="Description of IPSL ESM containing namsbc_cpl namelist values" date="1453148614" path="IPSL_EARTH_SYSTEM_MODEL.pdf" size="5138632" user="LarrySolheim" version="1"}%

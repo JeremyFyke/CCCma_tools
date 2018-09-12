@@ -1,0 +1,302 @@
+#!/bin/ksh -e
+#
+# Usage: tso.ncxfer cccma_runid [dest]"
+#
+# Author: Yanjun Jiao
+#
+# one can control transfer by specifying freqlist, ctablist, varlist, riplist and/or chklist
+#
+runid=$1; dest=$2
+#get project modid expid and ensemble from twiki table
+. ~/gcm2nc/tso.runinfo $runid 
+
+if [[ -z "$dest" ]]; then
+  echo -e "\033[44;1;37mSelect transfer destination (cnfs,cetus3,cfs,www,dap,vic,ftp or depot):\033[m"
+  read dest
+fi
+
+typeset -l dest
+[[ $dest != @(cnfs|cetus3|cfs|www|ftp|dap|vic|depot) ]] && bail "destination=$dest is not accepted"
+#--------------------------------------------------------------------------------------------------
+# only cc1 has the power to transfer
+if [[ $USER != ccc101 ]]; then
+  printf ">>> Sorry! You are not the right person to transfer data to $dest\n"
+  exit
+fi
+
+#rcm data has different structure. Don't use this script
+if [[ $project == CORDEX ]]; then
+  printf ">>> Sorry! Please use yj_ncxfer_rcm to transfer CORDEX data \n"
+  exit
+fi
+
+#in most cases, transfer data only from linux machine
+if [[ $dest != cetus3 && `uname` != Linux ]]; then
+  printf ">>> Sorry! Please transfer data from frontend machine\n"
+  exit 
+fi
+#-------------------------------------------------------------------------------------------------
+chklist=${chklist:=chkstar*-*}
+
+if [[ $dest == diecnfs ]]; then 
+  machid=datasvr
+
+  riplist=$ensemble  #ne touche pas! always transfer one ensemble to cnfs each time
+
+  dirsrcs=$RUNPATH/gcm2nc 
+
+  dirdest=/cnfs/dev/crb/cccma/CCCma_Output
+elif [[ $dest == cetus3 ]]; then
+  machid=ppp1
+
+  riplist=$ensemble  #ne touche pas! always transfer only the ensemble associated with the runid
+
+  dirsrcs=$RUNPATH/gcm2nc 
+
+# dirdest=/fs/cetus/fs2/crb/RCM
+# dirdest=/fs/cetus3/fs2/crb/CCCma_Output
+  dirdest=/space/hall1/sitestore/eccc/crd/cetus3_data/CCCma_Output
+elif [[ $dest == "cfs" ]]; then  #to be tested
+  machid=cfs2
+
+  riplist=${riplist:=ripstar*}   #transfer all ensembles
+
+  dirsrcs=/fs/cetus3/fs2/crb/CCCma_Output
+
+  dirdest=/home/cfs_ccrd/CCCma_Output
+elif [[ $dest == "depot" ]]; then
+ #machid=accessdepot
+ #dirdest=/depot/cccma/www
+
+  machid=accessdepot.cmc.ec.gc.ca
+  dirdest=/data/depot/cccma/acrnryj/www
+
+# chklist="2006*-2100*"
+# riplist=${riplist:=ripstar*}   #transfer all ensembles
+  riplist=$ensemble              #transfer only one ensemble
+
+# dirsrcs=/fs/cetus/fs2/crb/RCM
+# dirsrcs=$RUNPATH/gcm2nc 
+# dirsrcs=/fs/cetus3/fs2/crb/CCCma_Output
+  dirsrcs=/space/hall1/sitestore/eccc/crd/cetus3_data/CCCma_Output
+elif [[ $dest == www ]]; then
+  machid=www
+
+  riplist=${riplist:=ripstar*}   #transfer all ensembles
+
+  dirsrcs=/fs/cetus3/fs2/crb/CCCma_Output
+
+  if [[ $project == LUCID ]]; then
+    dirdest=/data2
+  else
+    dirdest=/data3
+  fi
+elif [[ $dest == ftp ]]; then
+  machid=www
+
+  riplist=${riplist:=ripstar*}   #transfer all ensembles
+
+  dirsrcs=/fs/cetus3/fs2/crb/CCCma_Output
+
+  dirdest=/data1/ftp/pub/yjiao
+elif [[ $dest == vic ]]; then
+  machid=lxwrk2
+
+# riplist=$ensemble                #transfer only one ensemble
+# riplist="r1i1p1 r2i1p1 r3i1p1"
+  riplist=${riplist:=ripstar*}     #transfer all ensembles
+
+  dirsrcs=/fs/cetus/fs2/crb/RCM            
+  dirsrcs=$RUNPATH/gcm2nc 
+  dirsrcs=/fs/cetus3/fs2/crb/CCCma_Output
+
+ #dirdest=/rc40/data/CCCma_Output
+  dirdest=/misc/npdata22a/Ouranos        #ouranos
+  dirdest=/raid/rd40/data                #ccmi1
+elif [[ $dest == dap ]]; then
+  machid=dapp2p
+
+  riplist=${riplist:=ripstar*}   #transfer all ensembles
+
+  dirsrcs=/fs/cetus3/fs2/crb/CCCma_Output
+
+  dirdest=/esg/data/AR5
+else
+  bail "destination=$dest is not accepted"
+fi
+
+#------------------------------------------------------------------------------
+if [[ $dest == "cnfs" && $modid == "CMAM30-Ext" ]]; then
+  project=CMAM30Ext    #this is the project name on GPFS and twiki
+fi
+
+freqlist=`ls $dirsrcs/${project}/output/CCCma/$modid/$expid|grep -E "fx|mon|day|6hr|3hr|hr|yr"` 
+
+if [[ $dest == @(cetus3|depot|ftp) && $project == @(CMIP5|CanSISE) ]]; then
+# freqlist="mon"
+# freqlist="fx mon day"
+# freqlist="day 6hr";       #6-hourly forcing data to Ouranos
+# freqlist="day ";          #CMIP5 forcing data to UQAM
+  freqlist="6hr ";          #CMIP5 forcing data to UQAM
+fi
+
+for freq in $freqlist; do   #loop1
+  cd $dirsrcs
+  fnamlist=""
+
+  if [[ $freq == fx ]]; then
+    fnamlist=`find ${project}/output/CCCma/$modid/$expid/$freq -type f -name *_f*_${modid}_${expid}_r0i0p0.nc`
+  else
+    ctablist="ctabstar*" 
+
+    if [[ $dest == @(depot|ftp) && $project == @(CMIP5|CanSISE) ]]; then
+      case $freq in
+        mon) ctablist="Omon " ;;
+        mon) ctablist="Amon Lmon LImon OImon Omon aero" ;;
+        day) ctablist="day" ;; 
+        6hr) ctablist="6hrLev" ;; 
+      esac
+    fi
+
+    if [[ $dest == "depot" && $project == "PDRMIP" ]]; then
+      case $freq in
+        mon) ctablist="Amon " ;;
+      # mon) ctablist="Amon aero " ;;
+        day) ctablist="day" ;; 
+      esac
+    fi
+
+    for ctab in $ctablist; do    #loop2
+      varlist="varstar*"
+
+      if [[ $dest == @(depot|ftp) && $project == @(CMIP5|CanSISE) ]]; then
+        case $ctab in
+           aero) varlist="sconcso4 loadso4" ;;
+           Amon) varlist="ps psl tas tasmax tasmin pr rsds rsus rlds rlus uas vas evspsbl hfss prc zg prsn ta ua va rsdscs rldscs cl" ;;  
+           Omon) varlist="fgco2 mlotst" ;;
+        #  Omon) varlist="tos uos vos sos msftmyz" ;;
+           Lmon) varlist="mrro mrros mrso mrsos evspsblsoi evspsblveg tran tsl" ;;
+          LImon) varlist="snw snc sbl snd" ;;
+          OImon) varlist="sic sim pr prsn rldssi rsdssi sit snd snomelt strairx strairy tsice" ;;
+        #   day) varlist="tas pr tasmax tasmin snw snc uas vas zg psl mrro evspsbl sic sit usi vsi tslsi prsn prc" ;;
+            day) varlist="sic sit tslsi   " ;;  #to ouranos
+         6hrLev) varlist="ps hus ta ua va " ;;  #to ouranos; and amip runs to guy in spain
+        esac
+      fi
+
+      if [[ $dest == "depot" && $project == "PDRMIP" ]]; then
+        case $ctab in
+          Amon) varlist="ua va hus zg" ;;
+        # Amon) varlist="tas psl ps uas vas sfcWind hurs huss pr prsn prc evspsbl hfls hfss rlds rlus rsds rsus rsdscs rsuscs rldscs rsdt rsut \
+        #                rlut rlutcs rsutcs prw clt clwvi clivi rtmt ci sci cl clw cli ta hur wap" ;;
+          aero) varlist="emibc emiso2 emiso4 loadbc loadso4 concbc concso4" ;;
+           day) varlist="tasmin tasmax pr sfcWind rhs prc sfcWindmax" ;;
+        esac
+      fi
+
+      #-----------------------------------------------------------------------------------------
+      for var in $varlist; do   #loop3
+        for rip in $riplist; do   #loop4
+          for chk in $chklist; do   #loop5
+            fnam=`find ${project}/output/CCCma/$modid/$expid/${freq} -type f -name "${var#varstar}_${ctab#ctabstar}_${modid}_${expid}_${rip#ripstar}_${chk#chkstar}.nc"`
+            fnamlist="$fnamlist $fnam"
+          done   #loop5
+        done   #loop4
+      done   #loop3
+    done   #loop2
+  fi
+
+  if [[ -z ${fnamlist} ]]; then
+    printf ">>> Sorry! No netcdf file found in $dirsrcs/${project}/output/CCCma/$modid/$expid/$freq \n"
+    exit 9
+  fi
+
+  #-----------------------------------------------------------------------------------------
+  xferec=/fs/cetus/fs2/crb/users/acrncc1/xfer/xxxfer_${project}_${modid}_${expid}_to_${dest}.txt
+  xferec=$RUNPATH/gcm2nc/xfer/xxxfer_${project}_${modid}_${expid}_to_${dest}.txt
+  touch $xferec
+  
+  for fnam in $fnamlist; do
+    if [[ `grep -c ${fnam} $xferec` -eq 0 ]]; then
+      echo "Transferring ... $fnam to $dest"
+
+      fsiz=`ls -l $fnam | awk '{printf "%012d", $5}'`
+      timestamp=`date +%Y%m%d-%H:%M`
+  
+      if [[ $dest == "www" ]]; then
+        ftmp=/rc40/data/CCCma_Output/`basename $fnam` 
+        scp -p -o NoneSwitch=yes $fnam lxwrk2.cccma.ec.gc.ca:$ftmp && ssh acrnryj@lxwrk2.cccma.ec.gc.ca \
+          "ssh acrnryj@$machid mkdir -p $dirdest/`dirname $fnam`;scp $ftmp $machid.cccma.ec.gc.ca:$dirdest/$fnam; rm -f $ftmp" \
+          && echo $timestamp $USER $fsiz $fnam >> $xferec
+        #time dd if=$fnam |ssh -o noneswitch=yes lxwrk2.cccma.ec.gc.ca dd of=$ftmp && ssh lxwrk2.cccma.ec.gc.ca \
+        #  "ssh $machid mkdir -p $dirdest/`dirname $fnam`;scp $ftmp $machid.cccma.ec.gc.ca:$dirdest/$fnam; rm -f $ftmp" \
+        #  && echo $timestamp $USER $fsiz $fnam >> $xferec
+      elif [[ $dest == ftp ]]; then
+        ssh -l acrnryj -p 50 ${machid}.cccma.ec.gc.ca "mkdir -m 755 -p $dirdest/$(dirname $fnam)"
+        rsync -av -e "ssh -l acrnryj -p 50" $fnam ${machid}.cccma.ec.gc.ca:$dirdest/$fnam
+      elif [[ $dest == "dap" ]]; then
+        ssh -l acrnesm -p 50 ${machid}.cccma.ec.gc.ca "mkdir -m 755 -p $dirdest/`dirname $fnam`"
+        rsync -av -e "ssh -l acrnesm -p 50" $fnam ${machid}.cccma.ec.gc.ca:$dirdest/$fnam 
+
+        #ftmp=/rc40/data/CCCma_Output/`basename $fnam` 
+        #scp -p -o NoneSwitch=yes $fnam acrnesm@lxwrk2.cccma.ec.gc.ca:$ftmp && ssh acrnesm@lxwrk2.cccma.ec.gc.ca \
+        #  "ssh acrnesm@$machid mkdir -p $dirdest/`dirname $fnam`;scp $ftmp acrnesm@$machid.cccma.ec.gc.ca:$dirdest/$fnam; rm -f $ftmp" \
+        #  && echo $timestamp $USER $fsiz $fnam >> $xferec
+      elif [[ $dest == "vic" ]]; then
+        ssh ${machid}.cccma.ec.gc.ca "mkdir -m 755 -p $dirdest/`dirname $fnam`"
+        #scp -p -o NoneSwitch=yes $fnam ${machid}.cccma.ec.gc.ca:$dirdest/$fnam  && echo $timestamp $USER $fsiz $fnam >> $xferec
+        rsync -rptv $fnam ${machid}.cccma.ec.gc.ca:$dirdest/$fnam 
+      elif [[ $dest == "cfs" ]]; then
+        ssh $machid "mkdir -m 755 -p $dirdest/`dirname $fnam`"
+        srcp -pv $fnam $machid:$dirdest/$fnam && echo $timestamp $USER $fsiz $fnam >> $xferec
+      elif [[ $dest == "depot" ]]; then
+        ssh acrnryj@$machid "mkdir -m 755 -p $dirdest/`dirname $fnam`"
+
+       #scp -p $fnam acrnryj@$machid:$dirdest/$fnam && echo $timestamp $USER $fsiz $fnam >> $xferec
+        rsync -rptv $fnam acrnryj@$machid:$dirdest/$fnam 
+      elif [[ $dest == "cnfs" ]]; then
+        if [[ $modid == "CMAM30-Ext" ]]; then   #change the project and file names 
+          project=CMAM30
+          fnew=`echo $fnam|sed 's%CMAM30Ext%${project}%'`
+        else
+          fnew=$fnam
+        fi
+
+        ssh $machid "umask 022; mkdir -p $dirdest/`dirname $fnew`"
+        srcp -pv $fnam $machid:$dirdest/$fnew && echo $timestamp $USER $fsiz $fnam >> $xferec
+        #rsync -rptv $fnam $machid:$dirdest/$fnew
+      elif [[ $dest == "cetus3" ]]; then
+        ssh $machid "umask 022; mkdir -p $dirdest/`dirname $fnam`"
+        rsync -Pav $fnam $machid:$dirdest/$fnam 
+        #rsync -rptv $fnam $machid:$dirdest/$fnam 
+        #srcp -pv $fnam $machid:$dirdest/$fnam && echo $timestamp $USER $fsiz $fnam >> $xferec
+      fi
+    fi
+  done
+
+  printf "~~~ All requested files in $dirsrcs/${project}/output/CCCma/$modid/$expid/$freq have been transfered to $dest \n"
+done   #loop1
+#------------------------------------------------------------------------------
+if [[ $dest == "cetus3" ]]; then
+  ssh $machid "cd $dirdest ;
+    find ${project}/output/CCCma/$modid/$expid -type d |xargs chmod 755 ; 
+    find ${project}/output/CCCma/$modid/$expid -type f |xargs chmod 644 "
+fi
+
+if [[ $dest == "cnfs" ]]; then
+  ssh $machid "cd $dirdest ;
+    find ${project}/output/CCCma/$modid/$expid -type d |xargs chmod 755 ; 
+    find ${project}/output/CCCma/$modid/$expid -type f |xargs chmod 644 ; 
+    chgrp -R ccrn_dat ${project}/output/CCCma/$modid/$expid"
+fi
+
+if [[ $dest == "depot" ]]; then
+  ssh acrnryj@$machid "cd $dirdest ;
+    find ${project}/output/CCCma/$modid/$expid -type d |xargs chmod 755 ; 
+    find ${project}/output/CCCma/$modid/$expid -type f |xargs chmod 644 "
+fi
+
+
+
+
+

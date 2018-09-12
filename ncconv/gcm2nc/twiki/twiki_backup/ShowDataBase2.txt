@@ -1,0 +1,91 @@
+%META:TOPICINFO{author="VivekArora" date="1453395737" format="1.1" reprev="1.20" version="1.20"}%
+<!--
+   * Set ALLOWTOPICCHANGE =   VivekArora,  AlexLi 
+-->
+%INCLUDE{ "DataBaseFloatingMenu" section="floating-menu" }%
+
+<!--
+   * Set MyMessage=%URLPARAM{"MyMessage" encode="off"}%
+-->
+
+<center>
+
+%STARTSECTION{"MenuBar"}% 
+
+---+ %BLACK% CCCma  database of run names for climate model simulations %ENDCOLOR%
+---+ %RED% <font size="+2">This is the old version of CCCma runnames database.</font>%ENDCOLOR%
+---+%RED%<font size="+2">[[http://rundbwiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/Vivek/runnames_database2/show_or_delete_then_show_whats_in_database_get.exe?SortBy=Index1&SortOrder=DESC&PageMin=1&PageMax=100&mode=show&cover=print][The new version can be found here.]]</font>%ENDCOLOR%
+---+ %RED% <font size="+2">Note the change in URL address. The new address is *rundbwiki*.cccma.ec.gc.ca as opposed to *wiki*.cccma.ec.gc.ca</font>%ENDCOLOR%
+
+
+<font size='+1'>[[/cgi-bin/twiki/ccc/Vivek/runnames_database2/show_or_delete_then_show_whats_in_database_get.exe?SortBy=Index1&SortOrder=DESC&PageMin=1&PageMax=100&mode=show][Re-Load/Show database]] | [[http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/TryDataBase2?MyMessage=Please enter  your run name and the details of your simulation below][Enter a runname into the database]] | [[SearchDataBase2][Search database]] |  [[CarbonClimate][Currently running runs]] | [[/cgi-bin/twiki/ccc/Vivek/runnames_database2/build_runname_table.exe][Run Names Table]]</font>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br><br>
+<br><br>
+<br><br>
+<br><br>
+<br><br>
+<br><br>
+<br>
+
+
+
+<form action="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/Vivek/runnames_database2/goto_rtd.exe"  method="POST" onsubmit="return validate_runname(this);">
+      
+<!--
+Go directly to RTD of 
+<input type="text" name="RTDRunname" value=""> run
+<input type="submit" value="Submit">
+-->
+<input type="text" name="RTDRunname" size="42" onfocus="if(this.value==this.defaultValue){this.value='';}" value="Type a runname and hit enter to view its RTD" />
+ 
+</form>
+
+<script type "text/javascript">
+function validate_runname(form) {
+  var pattern=/[A-z]{3,}/
+  if  (!pattern.test(form.RTDRunname.value) || form.RTDRunname.value.replace(/\s/g,"")=="" || form.RTDRunname.value.replace(/\s/g,"").length<3){
+        alert("Please specify a Runname of at least 3 alphanumeric characters.")
+        return false;
+    } 
+}
+</script>
+
+
+%INCLUDE{ "DataBaseFloatingMenu" section="floating-menu" }%
+
+%ENDSECTION{"MenuBar"}%
+
+<hr>
+---++%MyMessage%
+</center>
+
+<noautolink> 
+
+<center>
+
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrncbn/runnames_database2_wiki/runname_page_ranges.txt"}%</center>
+
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrncbn/runnames_database2_wiki/database.txt"}%
+
+</noautolink> 
+
+
+
+
+%META:FILEATTACHMENT{name="arrow_down.png" attachment="arrow_down.png" attr="" comment="" date="1352923219" path="arrow_down.png" size="591" stream="arrow_down.png" tmpFilename="/tmp/T4BfDHWx5a" user="VincentStupka" version="1"}%
+%META:FILEATTACHMENT{name="arrow_up.png" attachment="arrow_up.png" attr="" comment="" date="1352923232" path="arrow_up.png" size="533" stream="arrow_up.png" tmpFilename="/tmp/t_rN4d4pXv" user="VincentStupka" version="1"}%
+%META:FILEATTACHMENT{name="edit.png" attachment="edit.png" attr="" comment="" date="1352923255" path="edit.png" size="403" stream="edit.png" tmpFilename="/tmp/xrVvebO2Or" user="VincentStupka" version="1"}%
+%META:FILEATTACHMENT{name="load_bar.gif" attachment="load_bar.gif" attr="" comment="" date="1352923302" path="load_bar.gif" size="7629" stream="load_bar.gif" tmpFilename="/tmp/BCYFt8lvKG" user="VincentStupka" version="1"}%
+%META:FILEATTACHMENT{name="load_bar.png" attachment="load_bar.png" attr="" comment="" date="1352923315" path="load_bar.png" size="7629" stream="load_bar.png" tmpFilename="/tmp/ptUCNsn9GV" user="VincentStupka" version="1"}%
+%META:FILEATTACHMENT{name="copy.png" attachment="copy.png" attr="" comment="" date="1404847362" path="copy.png" size="623" stream="copy.png" tmpFilename="/tmp/EbHK5l9QUi" user="VivekArora" version="8"}%

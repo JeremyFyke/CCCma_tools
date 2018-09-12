@@ -1,0 +1,44 @@
+%META:TOPICINFO{author="DuoYang" date="1417116261" format="1.1" version="1.12"}%
+%META:TOPICPARENT{name="NEMODoc"}%
+%TABLE{caption="<font size=+1><b> ORCA025 tests for the optimal number of the MPI tasks with eliminated land-points-only processors.  </b></font>" tablerules="cols" headerrows="1" footerrows="1"}%
+|max number of  tasks to get layout | jpniXjpnj=sub-domains | #QCM to run model | ocean tasks (jpnij) | land tasks (eliminated) | Elapsed Time (min/model month) | CPU Time (min/model month) | Ratio CPU/Elapsed |
+| 256 (4 QCMs) | 23X11=253 | 4 | 216 | 37 | 48 | 26.2 | 0.546 |
+| 256 (4 QCMs) | 7X32=224 | 4 | 204 | 20 | 50.4 | 28.4 | 0.563 |
+| 256 (4 QCMs) | 8X32=256 | 4 | 224 | 32 | 45.2 | 24.3 | 0.537 |
+| 256 (8 QCMs) | 8X32=256 | 8 | 224 | 32 | 41.4 | 32.1 | 0.777 |
+| 256 (4 QCMs) | 15X17=255 | 4 | 220 | 35 | 45.7 | 24.7 | 0.541|
+| 320 (5 QCMs) | 17X18=306 | 5 | 260 | 46 | 40 | 22.3 | 0.557 |
+| 320 (5 QCMs) | 16X20=320 | 5 | 275 | 45 | 38.4 | 20.8 | 0.541|
+| *320 (5 QCMs)* | *17X17=289* | *4* | *244* | *45* | *42.3* | *21.7* | *0.512* |
+| 384 (6 QCMs) | 17X22=374 | 5 | 310 | 64 | 35.5 | 17.9 | 0.506 |
+| *512 (8 QCMs)* | *17X30=510* | *8* | *416* | *94* | *27.1* | *15.1* | *0.557* |
+
+ <br />
+
+%TABLE{caption="<font size=+1><b> ORCA025 tests for the optimal number of the MPI tasks with all the land points included </b></font>" tablerules="cols" headerrows="1" footerrows="1"}%
+| index | #mpi tasks (=jpniXjpnj) | #QCM | Elapsed Time (hr/model month) | CPU Time (hr/model month) | Ratio CPU/Elapsed |
+| 1 | 64 (=2X32) | 2 | 2.461 | 1.781 | 0.723 |
+| 2 | 64 (=8X8) | 2 | 2.486 | 1.804 | 0.726 |
+| 3 | 96 (=3X32) | 2 | 1.626 | 1.296 | 0.797 |
+| *4* | *128 (=4X32)* | *2* | *1.450* | *0.706* | *0.487* |
+| 5 | 128 (=4X32) | 3 | Not working! | | |
+| *6* | *128 (=4X32)* | *4* | *1.266* | *0.912* | *0.720* |
+| 7 | 128 (=32X4) | 4 | 1.455 | 1.047 | 0.719 |
+| 8 | 128 (=8X16) | 4 | 1.304 | 0.932 | 0.715 |
+| 9 | 128 (=16X8) | 4 | 1.388 | 0.993 | 0.715 |
+| 10 | 160 (=5X32) | 4 | 1.068 | 0.667 | 0.624 |
+| 11 | 192 (=6X32) | 4 | 0.937 | 0.536 | 0.572 |
+| *12* | *224 (=7X32)* | *4* | *0.840 (50.4 min/mon)* | *0.443* | *0.527* |
+| 13 | 256 (=8X32) | 4 | 0.907 (54.4 min/mon) | 0.431 | 0.475 |
+
+Notes:
+   1 ORCA025 grid:1442X1021X46.  
+   1 Time step:24 min.
+   1 Calling/updating frequency of sea ice model and surface boundary conditions: every 5 time steps (120 minutes).
+   1 =jpni= and =jpnj= are the numbers of processors or the sub-domains following i and j directions in the model. 
+   1 The =Elapsed Time= and =CPU Time= refer to the averaged values among all the MPI tasks.
+   1 The =model month= != 31 days here.
+   1 Efficiency Ep is defined as Ep=T1/p/Tp, where p is number of MPI tasks, T1 is execution time of sequential algorithm, and Tp is execution time of parallel algorithm with p MPI tasks. The efficiencies here however are referenced to the test with 64(=2X32) MPI tasks, rather than the sequential algorithm.
+
+
+-- Main.DuoYang - 2013-02-27

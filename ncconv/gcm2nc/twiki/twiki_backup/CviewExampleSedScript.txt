@@ -1,0 +1,70 @@
+%META:TOPICINFO{author="VivekArora" date="1266360495" format="1.1" reprev="1.1" version="1.1"}%
+%INCLUDE{ "MainWindow" section="floating-menu" }%
+
+---+CView: Additional Features
+---+++CView: Example sed script for generating plots in a batch mode
+
+<pre>
+#! /bin/sh
+
+echo "arg = " $#
+if [ $# -ne 3 ]; then
+
+  echo " "
+  echo "This script will generate PNG files of a given variable based on an input"
+  echo ".pidvplot file saved from CCIDV2."
+  echo " "
+  echo "It needs a start year (e.g. 1851), a end year (e.g. 1991), a run name, "
+  echo "and assumes its accessing files like pc_RUN_1851_1860_ann_cp from a "
+  echo "hard coded RUNPATH".
+  echo " "
+  echo "Name of .pidvplot is also hard coded."
+  echo " "
+  echo "Usage example: $0 1851 1991 cfp"
+  echo " "
+
+elif [ $# -eq 3 ]; then
+
+  year=$1
+  end_year=$2
+  run=$3
+
+  RUN=`echo "${run}"|tr '[a-z]' '[A-Z]'`;
+
+  while [ $year -le $end_year ];
+  do
+
+   year1=$year
+   year2=`expr $year1 + 9`
+
+   echo "Year 1 = " $year1
+   echo "Year 2 = " $year2
+
+   sub1=pc_cfp_1851_1860_ann_cp.001
+   sub2=pc_${run}_${year1}_${year2}_ann_cp.001
+
+   echo "replacing" $sub1 "with" $sub2
+
+   eval sed \'s\/$sub1\/$sub2\/\' fcoo_save_session.pidvplot > temp.pidvplot
+
+   sub1="Atmos-ocean CO2 flux";
+   sub2="Atmos-Ocean CO2 flux (${year1}-${year2}) $RUN gC\/m2.year";
+
+   echo "replacing" $sub1 "with" $sub2
+
+   eval sed \'s\/$sub1\/$sub2\/\' temp.pidvplot > temp1.pidvplot
+
+   /ra03/ccidv2/bin/ccidv2 -o ${run}_fcoo_${year1}_${year2}.png temp1.pidvplot
+
+   echo " "
+   echo "A PNG file called ${run}_fcoo_${year1}_${year2}.png should be generated."
+   echo " "
+
+   rm -f temp.temp.pidvplot temp1.pidvplot
+
+  year=`expr $year + 10`
+  done
+
+
+fi
+</pre>

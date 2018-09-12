@@ -1,0 +1,518 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1508364599" format="1.1" version="1.137"}%
+%META:TOPICPARENT{name="PhysicsDevelopment"}%
+---+ Discussion Material
+
+%TWISTY{
+mode="div"
+showlink="Archived documents"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+---+++ CMAM oxidants (May 10, 2017)
+
+%TWISTY{
+mode="div"
+showlink="Sulphur species "
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMKnutvonSalzen/comp_oxidants_complete_H2O2.pdf][H2O2 comparison]]
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMKnutvonSalzen/comp_oxidants_complete_HNO3.pdf][HNO3 comparison]]
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMKnutvonSalzen/comp_oxidants_complete_NO3.pdf][NO3 comparison]]
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMKnutvonSalzen/comp_oxidants_complete_O3.pdf][O3 comparison]]
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMKnutvonSalzen/comp_oxidants_complete_OH.pdf][OH comparison]]
+
+| *Zonal mean MMR (ppt, on pressure levels)*  | |
+| SO4, CanAM4.3 | SO4, Modified |
+| <img src="%ATTACHURLPATH%/pa_gcm18_02_bugfixes_2004m01_2008m12_ann_SO401_zonavg.png" width='500' /> |  <img src="%ATTACHURLPATH%/pa_gcm18_02_iphoxlp_2004m01_2008m12_ann_SO401_zonavg.png" width='500' />|
+| SO2, CanAM4.3 | SO2, Modified |
+| <img src="%ATTACHURLPATH%/pa_gcm18_02_bugfixes_2004m01_2008m12_ann_SO201_zonavg.png" width='500' /> |  <img src="%ATTACHURLPATH%/pa_gcm18_02_iphoxlp_2004m01_2008m12_ann_SO201_zonavg.png" width='500' />|
+| DMS, CanAM4.3 | DMS, Modified |
+| <img src="%ATTACHURLPATH%/pa_gcm18_02_bugfixes_2004m01_2008m12_ann_DMS01_zonavg.png" width='500' /> |  <img src="%ATTACHURLPATH%/pa_gcm18_02_iphoxlp_2004m01_2008m12_ann_DMS01_zonavg.png" width='500' />|
+
+| *Change in near-surface concentrations (percent)* |
+| SO4 |
+| <img src="%ATTACHURLPATH%/so4_change.png" width='500' /> |
+| SO2 |
+| <img src="%ATTACHURLPATH%/so2_change.png" width='500' /> |
+| DMS |
+| <img src="%ATTACHURLPATH%/dms_change.png" width='500' /> |
+
+| *Zonal and vertical mean oxidation rates (kg S/m2/sec)*  | |
+| DMS + NO3, CanAM4.3 | DMS + N03, Modified |
+| <img src="%ATTACHURLPATH%/bugfixes_noxd.png" width='500' /> |  <img src="%ATTACHURLPATH%/iphoxlp_noxd.png" width='500' />|
+| DMS + OH, CanAM4.3 | DMS + OH, Modified |
+| <img src="%ATTACHURLPATH%/bugfixes_doxd.png" width='500' /> |  <img src="%ATTACHURLPATH%/iphoxlp_doxd.png" width='500' />|
+| SO2 + OH, CanAM4.3 | SO2 + OH, Modified |
+| <img src="%ATTACHURLPATH%/bugfixes_dox4.png" width='500' /> |  <img src="%ATTACHURLPATH%/iphoxlp_dox4.png" width='500' />|
+
+| *DMS lifetime (days)*  | |
+| CanAM4.3 | Modified |
+| <img src="%ATTACHURLPATH%/bugfixes_dmslife.png" width='500' /> |  <img src="%ATTACHURLPATH%/iphoxlp_dmslife.png" width='500' />|
+
+| *Changes in vertically integrated oxidation rates (percent)* |
+| DMS + NO3 |
+| <img src="%ATTACHURLPATH%/noxd_change.png" width='500' /> |
+| DMS + OH |
+| <img src="%ATTACHURLPATH%/doxd_change.png" width='500' /> |
+| SO2 + OH |
+| <img src="%ATTACHURLPATH%/dox4_change.png" width='500' /> |
+
+
+| *Surface VMR (pptv, on pressure levels)*  | |
+| Boucher et al. (2003) | Modified | CanAM4.3 |
+| <img src="%ATTACHURLPATH%/boucher.png" width='500' /> |  <img src="%ATTACHURLPATH%/DMSsfc_iphoxlp.png" width='500' />| <img src="%ATTACHURLPATH%/DMSsfc_bugfixes.png" width='500' />|
+%ENDTWISTY%
+
+---+++ Bare ground fraction (Dec. 15, 2014)
+
+%TWISTY{
+mode="div"
+showlink="Vegetation fraction "
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+| *Vegetation fraction*  | |
+| CanAM4.3 | ECHAM |
+| <img src="%ATTACHURLPATH%/fcan_canam.png" alt="mam" width='500' /> |  <img src="%ATTACHURLPATH%/fcan_echam.png" alt="jja" width='500' />|
+
+%ENDTWISTY%
+
+---+++ Direct radiative forcings with PLA (April 8, 2014)
+
+%TWISTY{
+mode="div"
+showlink="Net clear-sky flux perturbations at TOA (rsutcs) "
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+Control run ndg10 with ECLIPSE emissions for 2010. Perturbation experiments with anthropogenic emissions (including fire emissions) removed.
+
+| *Total burden perturbations (load)*  | |
+| total aerosol | sulphate |
+|  |  <img src="%ATTACHURLPATH%/burd_s_10.png" alt="jja" width='500' />|
+| organic carbon | black carbon |
+| <img src="%ATTACHURLPATH%/burd_oc_10.png" alt="mam" width='500' /> |  <img src="%ATTACHURLPATH%/burd_bc_10.png" alt="jja" width='500' />|
+
+| *Net clear-sky sw flux perturbations at TOA (rsutcs)*  | |
+| total aerosol (-559,9) | sulphate (-684.1) |
+| <img src="%ATTACHURLPATH%/rsutcs_all_10.png" alt="mam" width='500' /> |  <img src="%ATTACHURLPATH%/rsutcs_s_10.png" alt="jja" width='500' />|
+| organic carbon (-776.6) | black carbon (+557.5)|
+| <img src="%ATTACHURLPATH%/rsutcs_oc_10.png" alt="mam" width='500' /> |  <img src="%ATTACHURLPATH%/rsutcs_bc_10.png" alt="jja" width='500' />|
+
+| *Net all-sky sw flux perturbations at TOA (rsut)*  | |
+| total aerosol (+443.2) | sulphate (-7.2) |
+| <img src="%ATTACHURLPATH%/rsut_all_10.png" alt="mam" width='500' /> |  <img src="%ATTACHURLPATH%/rsut_s_10.png" alt="jja" width='500' />|
+| organic carbon (-1022.7) | black carbon (+1016.8)|
+| <img src="%ATTACHURLPATH%/rsut_oc_10.png" alt="mam" width='500' /> |  <img src="%ATTACHURLPATH%/rsut_bc_10.png" alt="jja" width='500' />|
+
+| *Total cloud fraction perturbations (cldt)*  | |
+| total aerosol | sulphate |
+| <img src="%ATTACHURLPATH%/cldt_all_10.png" alt="mam" width='500' /> |  <img src="%ATTACHURLPATH%/cldt_s_10.png" alt="jja" width='500' />|
+| organic carbon | black carbon |
+| <img src="%ATTACHURLPATH%/cldt_oc_10.png" alt="mam" width='500' /> |  <img src="%ATTACHURLPATH%/cldt_bc_10.png" alt="jja" width='500' />|
+
+| *Total cloud liquid water path perturbations (clwt)*  | |
+| total aerosol | sulphate |
+| <img src="%ATTACHURLPATH%/clwt_all_10.png" alt="mam" width='500' /> |  <img src="%ATTACHURLPATH%/clwt_s_10.png" alt="jja" width='500' />|
+| organic carbon | black carbon |
+| <img src="%ATTACHURLPATH%/clwt_oc_10.png" alt="mam" width='500' /> |  <img src="%ATTACHURLPATH%/clwt_bc_10.png" alt="jja" width='500' />|
+
+| *Total absorption aerosol optical depth perturbations (abst)*  | |
+| total aerosol | sulphate |
+| <img src="%ATTACHURLPATH%/abs_all_10.png" alt="mam" width='500' /> |  <img src="%ATTACHURLPATH%/abs_s_10.png" alt="jja" width='500' />|
+| organic carbon | black carbon |
+| <img src="%ATTACHURLPATH%/abs_oc_10.png" alt="mam" width='500' /> |  <img src="%ATTACHURLPATH%/abs_bc_10.png" alt="jja" width='500' />|
+
+| *Total aerosol optical depth perturbations (odst)*  | |
+| total aerosol | sulphate |
+| <img src="%ATTACHURLPATH%/aod_all_10.png" alt="mam" width='500' /> |  <img src="%ATTACHURLPATH%/aod_s_10.png" alt="jja" width='500' />|
+| organic carbon | black carbon |
+| <img src="%ATTACHURLPATH%/aod_oc_10.png" alt="mam" width='500' /> |  <img src="%ATTACHURLPATH%/aod_bc_10.png" alt="jja" width='500' />|
+
+
+%ENDTWISTY%
+
+---+++ Temperatures and net surface energy fluxes in AGCM and coupled runs (Oct 22, 2013)
+
+%TWISTY{
+mode="div"
+showlink="Comparison AGCM, coupled model"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+   * OBEG strongly negative in AGCM and coupled model
+   * Negative OBEG caused by a flawed tuning of the AGCM towards surface energy budgets that are too negative?
+   * Strongly negative AGCM surface energy budgets are unphysical and are at least partly caused by spurious sink of energy near the poles.
+   * A correction of the spurious polar sink of energy would lead to more consistent energy budgets at surface and TOA (from higher temperatures and OLR).
+   * Consequently, tuning of energy budgets at TOA for positive values would lead to a more positive OBEG.
+
+| ins99sc 2004-2008 (AGCM) | |
+| OBEG (-1.4) | BEG (+0.5) |
+| <img src="%ATTACHURLPATH%/OBEG.png" alt="mam" width='400' /> |  <img src="%ATTACHURLPATH%/BEG.png" alt="jja" width='400' />|
+| BEG - OBEG | RES - OBEG |
+| <img src="%ATTACHURLPATH%/BEGMOBEG.png" alt="mam" width='400' /> |  <img src="%ATTACHURLPATH%/RESMOBEG.png" alt="jja" width='400' />|
+| Screen level temperature anomaly JJA | Screen level temperature anomaly DJF |
+| <img src="%ATTACHURLPATH%/jjat.png" alt="mam" width='400' /> |  <img src="%ATTACHURLPATH%/djft.png" alt="jja" width='400' />|
+| ebj 1861-1865 | |
+| Screen level temperature anomaly JJA | Screen level temperature anomaly DJF |
+| <img src="%ATTACHURLPATH%/jjatebj.png" alt="mam" width='400' /> |  <img src="%ATTACHURLPATH%/djftebj.png" alt="jja" width='400' />|
+
+Potential reasons for larger effects of spurious heat sink on winter temperatures:
+   * The boundary layer is stably stratified
+   * The affected area (sea ice?) is larger
+   * The relative contribution of the conductive ground heat flux to the total energy budget is larger.
+
+| ebj 1861-1865 (coupled)  | |
+| OBEG (-0.9) | BEG (-0.03) |
+| <img src="%ATTACHURLPATH%/OBEGebj.png" alt="mam" width='400' /> |  <img src="%ATTACHURLPATH%/BEGebj.png" alt="jja" width='400' />|
+| BEG - OBEG | |
+| <img src="%ATTACHURLPATH%/BEGMOBEGebj.png" alt="mam" width='400' /> | |
+
+%ENDTWISTY%
+
+---+++ Clear-sky albedo anomalies vs. CERES (Oct 2, 2013)
+
+%TWISTY{
+mode="div"
+showlink="Clear-sky albedo in the Arctic"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+| New parameterization of snow albedo (ins96pc) | |
+| mam | jja |
+| <img src="%ATTACHURLPATH%/ins96pc_7_mam.png" alt="mam" width='400' /> |  <img src="%ATTACHURLPATH%/ins96pc_7_jja.png" alt="jja" width='400' />|
+
+| Old parameterization of snow albedo (ins101pc) | |
+| mam | jja |
+| <img src="%ATTACHURLPATH%/ins101pc_7_mam.png" alt="mam" width='400' /> |  <img src="%ATTACHURLPATH%/ins101pc_7_jja.png" alt="jja" width='400' />|
+%ENDTWISTY%
+
+---+++ DMS fluxes (Feb 12, 2013)
+
+%TWISTY{
+mode="div"
+showlink="Link"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMKnutvonSalzen/nightingale_DMS_parameterization_gas_transfer_velocity_2000.pdf">Parameterization of gas transfer velocity at Sc=600</a>
+
+| *run* | *description* | *DMS emissions (kg-sulphur/m2/sec)* | *TOA net flux (W/m2)* |
+| gcm16_05 | control (Kettle et al.) | 0.114647E-11 |  |
+| gcm16_44 | L10 DMS sea water concentration | 0.128680E-11 | -0.31|
+| gcm16_49 | gcm16_44 + Schmidt number by Saltzman et al. (1993) and piston velocity according to Nightingale et al. (2000) | 0.197472E-11 | -0.55 |
+| gcm16_50 | gcm16_49 + modified transfer velocity, McGillis et al. (2000) | 0.182255E-11 | -0.73 |
+
+%ENDTWISTY%
+
+
+---+++ PLA aerosol model (PAM) in CanAM (Jan 30, 2013)
+
+<a href="AGCMPAMsummary">Summary</a>
+
+---+++ Energy and water cycles (Jan 24, 2013)
+
+%TWISTY{
+mode="div"
+showlink="Link"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMKnutvonSalzen/energy_water_cycle.pdf">Schematic</a>
+
+A schematic of energy and water cycles in an highly idealized climate system is shown here (first slide). The idealization is not necessary and the same concepts can be extended to the real atmosphere in principle. However, this helps to focus on the main problem with BEG.
+
+The idealization here is to assume that all the precipitation that falls out of the atmosphere is in the form of snow and ice. There is no liquid precipitation, there are no net radiative fluxes. Furthermore, we are on an aqua-planet without any sea ice or land. The ocean has the same temperature as the lower atmosphere (no sensible heat flux). All fluxes and energy reservoirs are in equilibrium.
+
+Assume that water vapour evaporates from the surface of the ocean, subsequently condenses in clouds and then falls back to the ocean in the form of snow from where it eventually evaporates again in the form of water vapour to complete the water cycle.
+
+In the atmosphere, the formation of precipitation involves the following steps: Condensation of water vapour in clouds, freezing (both can happen at the same time) and subsequent removal of the snow. All these processes together lead to a net warming of the atmosphere which is proportional to the latent heat of sublimation multiplied by the amount of water which is converted (Li * dq).
+
+In the ocean, the snow melts and eventually evaporates back into the atmosphere. The net cooling of the ocean due to these 2 processes is -Li * dq, which exactly balances the change in the sensible heat in the atmosphere.
+
+Everything is energetically consistent so far. However, let's now try to diagnose the flux of energy that has been exchanged between the atmosphere and the ocean, i.e. "BEG". Since it was assumed that there is no net radiation and sensible heat flux and that changes in the water cycle are the only processes, one might be tempted to calculate BEG from the flux of water vapour which is evaporating from the surface of the idealized ocean, i.e. BEG is proportional to Lv * dq. However, this is clearly not the flux of energy that has been exchanged between the atmosphere and the ocean because it doesn't balance the net sources and sinks of energy there (which are proportional to Li * dq).
+
+The difference in BEG and the real surface net energy flux is due to the freezing and melting that the water has undergone which is omitted in the calculation of BEG. So BEG is an incorrect diagnostic.
+
+Again, the same principle applies in the real atmosphere and the ocean when there are phase changes of the water between liquid and ice.
+
+%ENDTWISTY%
+
+---+++ Cloud Amount Biases, Low Clouds (Nov 25, 2011)
+
+%TWISTY{
+mode="div"
+showlink="Link"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+| <img src="%ATTACHURLPATH%/sh925.png" alt="sh925" width='500' /> <br/>  <img src="%ATTACHURLPATH%/sh850.png" alt="sh850" width='500' /> | <img src="%ATTACHURLPATH%/cf925.png" alt="925" width='500' />  <br/> <img src="%ATTACHURLPATH%/cf850.png" alt="850" width='500' /> | 
+%ENDTWISTY%
+
+---+++ Clear-sky albedo (Oct 26, 2011)
+
+%TWISTY{
+mode="div"
+showlink="Clear-sky albedo in mbl01 (CLASS2.7)"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+| <img src="%ATTACHURLPATH%/urml_pa_mbl01_2003_2008_mam-obs_anomaly142010348042942_14609.png" alt="mam" width='500' /> <br/>  <img src="%ATTACHURLPATH%/urml_pa_mbl01_2003_2008_son-obs_anomaly142010348042848_4790.png" alt="son" width='500' /> | <img src="%ATTACHURLPATH%/urml_pa_mbl01_2003_2008_jja-obs_anomaly142010348042657_2200.png" alt="jja" width='500' />  <br/> <img src="%ATTACHURLPATH%/urml_pa_mbl01_2003_2008_djf-obs_anomaly142010348042752_26630.png" alt="djf" width='500' /> | 
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Clear-sky albedo in mbl48 (CLASS3.5)"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+| <img src="%ATTACHURLPATH%/urml_pa_mbl48_2003_2008_mam-obs_anomaly142011289193313_27375.png" alt="mam" width='500' /> <br/>  <img src="%ATTACHURLPATH%/urml_pa_mbl48_2003_2008_son-obs_anomaly142011289193219_5528.png" alt="son" width='500' /> | <img src="%ATTACHURLPATH%/urml_pa_mbl48_2003_2008_jja-obs_anomaly142011289193035_19984.png" alt="jja" width='500' />  <br/> <img src="%ATTACHURLPATH%/urml_pa_mbl48_2003_2008_djf-obs_anomaly142011289193129_29816.png" alt="djf" width='500' /> | 
+%ENDTWISTY%
+
+---+++ Cloud Feedbacks (Sept 26, 2011)
+
+%TWISTY{
+mode="div"
+showlink="Precipitation response to surface air temperature changes"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+%TWISTY{
+mode="div"
+showlink="Observations: GPCP/GISS"
+hidelink="Hide Observations GPCP/GISS"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+| <img src="%ATTACHURLPATH%/pcp_amip_mlt1_rc_giss_tmon6.x.regr.f1.ccrn.-4._4..png" alt="pcp_amip_mlt1_rc_giss_tmon6.x.regr.f1.ccrn.-4._4..png" width='500' />  |
+%ENDTWISTY%
+%TWISTY{
+mode="div"
+showlink="gcm15h ifa"
+hidelink="Hide gcm15h ifa"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+| <img src="%ATTACHURLPATH%/pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.ccrn.-4._4..png" alt="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.ccrn.-4._4..png" width='500' />  |
+%ENDTWISTY%
+%TWISTY{
+mode="div"
+showlink="gcm15i spec_olr2"
+hidelink="Hide gcm15i spec_olr2"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+| <img src="%ATTACHURLPATH%/pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2.ccrn.-4._4..png" alt="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2.ccrn.-4._4..png" width='500' />  |
+%ENDTWISTY%
+%TWISTY{
+mode="div"
+showlink="gcm15i WEIGHT=0.25 spec_olr2_weight_025"
+hidelink="Hide gcm15i WEIGHT=0.25 spec_olr2_weight_025"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+| <img src="%ATTACHURLPATH%/pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2_weight_025.ccrn.-4._4..png" alt="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2_weight_025.ccrn.-4._4..png" width='500' />  |
+%ENDTWISTY%
+%TWISTY{
+mode="div"
+showlink="gcm15i entrainment-CAPE spec_olr2_pe_2e4"
+hidelink="Hide gcm15i entrainment-CAPE spec_olr2_pe_2e4"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+| <img src="%ATTACHURLPATH%/pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2_pe_2e4.ccrn.-4._4..png" alt="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2_pe_2e4.ccrn.-4._4..png" width='500' />  |
+%ENDTWISTY%
+
+%ENDTWISTY%
+
+---+++ Stratospheric Clouds (May 18, 2011)
+
+%TWISTY{
+mode="div"
+showlink="Link"
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+| <img src="%ATTACHURLPATH%/mam03a_rhc.png" alt="mam03a_rhc.png" width='500' /> <br /> <img src="%ATTACHURLPATH%/mam03a_cld.png" alt="mam03a_cld.png" width='500' /> <br />  <img src="%ATTACHURLPATH%/mam03a_agg.png" alt="mam03a_agg.png" width='500' /> <br /> <img src="%ATTACHURLPATH%/mam03a_cnd.png" alt="mam03a_cnd.png" width='500' /> | <img src="%ATTACHURLPATH%/mam03b_rhc.png" alt="mam03a_rhc.png" width='500' /> <br /> <img src="%ATTACHURLPATH%/mam03a_cld.png" alt="mam03b_cld.png" width='500' /> <br /> <img src="%ATTACHURLPATH%/mam03b_agg.png" alt="mam03a_agg.png" width='500' /> <br /> <img src="%ATTACHURLPATH%/mam03b_cnd.png" alt="mam03a_cnd.png" width='500' /> |
+
+%ENDTWISTY%
+
+%ENDTWISTY%
+
+---+ CMIP6
+
+<a href="AGCMExpListCMIP6">Experiments, account cmr209</a>
+
+---+ AMAP
+
+<a href="AGCMExpListAMAP1">AMIP Experiments</a>
+
+<a href="AGCMExpListAMAP2">BC Forcing Experiments</a>
+
+<a href="AGCMExpListAMAP3">S Forcing Experiments</a>
+
+<a href="AGCMExpListAMAP4">OA Forcing Experiments</a>
+
+---+ Model Tests
+
+<a href="AGCMExpList1">Experiments vdw-vea</a>
+
+<a href="AGCMExpList2">Experiments veb (gcm16)</a>
+
+<a href="AGCMExpList3">Other experiments with gcm16</a>
+
+<a href="AGCMExpList4">Experiments with gcm17, vef</a>
+
+<a href="AGCMExpList5">Experiments with gcm18, veg-</a>
+
+---+ References
+
+<a href="http://web.uvic.ca/~kvonsalz/">Home page</a>
+
+-- Main.KnutVonSalzen - 2011-02-03
+
+%META:FILEATTACHMENT{name="mam03a_rhc.png" attachment="mam03a_rhc.png" attr="" comment="mam03_rhc" date="1305585544" path="mam03a_rhc.png" size="23319" stream="mam03a_rhc.png" tmpFilename="/tmp/zNfJUoF3mC" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="mam03b_rhc.png" attachment="mam03b_rhc.png" attr="" comment="mam03b_rhc" date="1305585633" path="mam03b_rhc.png" size="23518" stream="mam03b_rhc.png" tmpFilename="/tmp/GihsH8spmS" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="mam03b_agg.png" attachment="mam03b_agg.png" attr="" comment="mam03b_agg" date="1305586091" path="mam03b_agg.png" size="25000" stream="mam03b_agg.png" tmpFilename="/tmp/hEBBm4kIop" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="mam03a_agg.png" attachment="mam03a_agg.png" attr="" comment="mam03a_agg" date="1305586115" path="mam03a_agg.png" size="24427" stream="mam03a_agg.png" tmpFilename="/tmp/eKhA24sObL" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="mam03b_cnd.png" attachment="mam03b_cnd.png" attr="" comment="mam03b_cld" date="1305586151" path="mam03b_cnd.png" size="24890" stream="mam03b_cnd.png" tmpFilename="/tmp/qViSsRXNBZ" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="mam03a_cnd.png" attachment="mam03a_cnd.png" attr="" comment="mam03a_cld" date="1305586179" path="mam03a_cnd.png" size="24218" stream="mam03a_cnd.png" tmpFilename="/tmp/JAt8QSR9M4" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="mam03a_cld.png" attachment="mam03a_cld.png" attr="" comment="mam03a_cld" date="1305586220" path="mam03a_cld.png" size="22898" stream="mam03a_cld.png" tmpFilename="/tmp/jLZrKeT47m" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="mam03b_cld.png" attachment="mam03b_cld.png" attr="" comment="mam03b_cld" date="1305586241" path="mam03b_cld.png" size="22932" stream="mam03b_cld.png" tmpFilename="/tmp/3Yi06kZke_" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2.ccrn.-4._4..png" attachment="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2.ccrn.-4._4..png" attr="" comment="spec_olr2" date="1317071243" path="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2.ccrn.-4._4..png" size="164352" stream="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2.ccrn.-4._4..png" tmpFilename="/tmp/H9UCtuK0vg" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2_weight_025.ccrn.-4._4..png" attachment="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2_weight_025.ccrn.-4._4..png" attr="" comment="spec_olr2_weight_025" date="1317071271" path="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2_weight_025.ccrn.-4._4..png" size="162801" stream="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2_weight_025.ccrn.-4._4..png" tmpFilename="/tmp/U6fgn1GUXA" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2_pe_2e4.ccrn.-4._4..png" attachment="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2_pe_2e4.ccrn.-4._4..png" attr="" comment="spec_olr2_pe_2e4" date="1317071293" path="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2_pe_2e4.ccrn.-4._4..png" size="169901" stream="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.spec_olr2_pe_2e4.ccrn.-4._4..png" tmpFilename="/tmp/MKujTACZ43" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.ccrn.-4._4..png" attachment="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.ccrn.-4._4..png" attr="" comment="gcm15h_ifa" date="1317071466" path="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.ccrn.-4._4..png" size="151343" stream="pcp_amip_mlt1_rc_giss_tmon6.y.regr.f1.ccrn.-4._4..png" tmpFilename="/tmp/jFXsXdVYo8" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pcp_amip_mlt1_rc_giss_tmon6.x.regr.f1.ccrn.-4._4..png" attachment="pcp_amip_mlt1_rc_giss_tmon6.x.regr.f1.ccrn.-4._4..png" attr="" comment="GPCP/GISS" date="1317071515" path="pcp_amip_mlt1_rc_giss_tmon6.x.regr.f1.ccrn.-4._4..png" size="146772" stream="pcp_amip_mlt1_rc_giss_tmon6.x.regr.f1.ccrn.-4._4..png" tmpFilename="/tmp/cEnRNgEeMK" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="urml_pa_mbl01_2003_2008_mam-obs_anomaly142010348042942_14609.png" attachment="urml_pa_mbl01_2003_2008_mam-obs_anomaly142010348042942_14609.png" attr="" comment="clear-sky albedo mam" date="1319055439" path="urml_pa_mbl01_2003_2008_mam-obs_anomaly142010348042942_14609.png" size="132804" stream="urml_pa_mbl01_2003_2008_mam-obs_anomaly142010348042942_14609.png" tmpFilename="/tmp/4raXtJ06ui" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="urml_pa_mbl01_2003_2008_son-obs_anomaly142010348042848_4790.png" attachment="urml_pa_mbl01_2003_2008_son-obs_anomaly142010348042848_4790.png" attr="" comment="clear-sky albedo son" date="1319055464" path="urml_pa_mbl01_2003_2008_son-obs_anomaly142010348042848_4790.png" size="126506" stream="urml_pa_mbl01_2003_2008_son-obs_anomaly142010348042848_4790.png" tmpFilename="/tmp/vpcLMaqL0f" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="urml_pa_mbl01_2003_2008_jja-obs_anomaly142010348042657_2200.png" attachment="urml_pa_mbl01_2003_2008_jja-obs_anomaly142010348042657_2200.png" attr="" comment="clear-sky albedo jja" date="1319055482" path="urml_pa_mbl01_2003_2008_jja-obs_anomaly142010348042657_2200.png" size="118668" stream="urml_pa_mbl01_2003_2008_jja-obs_anomaly142010348042657_2200.png" tmpFilename="/tmp/M3JNsgGYgI" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="urml_pa_mbl01_2003_2008_djf-obs_anomaly142010348042752_26630.png" attachment="urml_pa_mbl01_2003_2008_djf-obs_anomaly142010348042752_26630.png" attr="" comment="clear-sky albedo djf" date="1319055502" path="urml_pa_mbl01_2003_2008_djf-obs_anomaly142010348042752_26630.png" size="124022" stream="urml_pa_mbl01_2003_2008_djf-obs_anomaly142010348042752_26630.png" tmpFilename="/tmp/DRXAmCQwKI" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="urml_pa_mbl48_2003_2008_son-obs_anomaly142011289193219_5528.png" attachment="urml_pa_mbl48_2003_2008_son-obs_anomaly142011289193219_5528.png" attr="" comment="clear-sky albedo son" date="1319059979" path="urml_pa_mbl48_2003_2008_son-obs_anomaly142011289193219_5528.png" size="133927" stream="urml_pa_mbl48_2003_2008_son-obs_anomaly142011289193219_5528.png" tmpFilename="/tmp/juzUPmaY_A" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="urml_pa_mbl48_2003_2008_mam-obs_anomaly142011289193313_27375.png" attachment="urml_pa_mbl48_2003_2008_mam-obs_anomaly142011289193313_27375.png" attr="" comment="clear-sky albedo mam" date="1319059996" path="urml_pa_mbl48_2003_2008_mam-obs_anomaly142011289193313_27375.png" size="136305" stream="urml_pa_mbl48_2003_2008_mam-obs_anomaly142011289193313_27375.png" tmpFilename="/tmp/omlKozgGCL" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="urml_pa_mbl48_2003_2008_jja-obs_anomaly142011289193035_19984.png" attachment="urml_pa_mbl48_2003_2008_jja-obs_anomaly142011289193035_19984.png" attr="" comment="clear-sky albedo jja" date="1319060012" path="urml_pa_mbl48_2003_2008_jja-obs_anomaly142011289193035_19984.png" size="122165" stream="urml_pa_mbl48_2003_2008_jja-obs_anomaly142011289193035_19984.png" tmpFilename="/tmp/S1UrieXfdQ" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="urml_pa_mbl48_2003_2008_djf-obs_anomaly142011289193129_29816.png" attachment="urml_pa_mbl48_2003_2008_djf-obs_anomaly142011289193129_29816.png" attr="" comment="clear-sky albedo djf" date="1319060028" path="urml_pa_mbl48_2003_2008_djf-obs_anomaly142011289193129_29816.png" size="130108" stream="urml_pa_mbl48_2003_2008_djf-obs_anomaly142011289193129_29816.png" tmpFilename="/tmp/eNKppDPEkL" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="cf850.png" attachment="cf850.png" attr="" comment="cloud fraction 850 hpa" date="1322246811" path="cf850.png" size="227227" stream="cf850.png" tmpFilename="/tmp/OAyTysDBME" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="cf925.png" attachment="cf925.png" attr="" comment="cloud fraction 925 hpa" date="1322246833" path="cf925.png" size="223689" stream="cf925.png" tmpFilename="/tmp/KGyQ3mIIJ_" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="sh850.png" attachment="sh850.png" attr="" comment="specific humidity 850 hpa" date="1322246855" path="sh850.png" size="149734" stream="sh850.png" tmpFilename="/tmp/pAcevpCnjO" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="sh925.png" attachment="sh925.png" attr="" comment="specific humidity 925 hpa" date="1322246876" path="sh925.png" size="155770" stream="sh925.png" tmpFilename="/tmp/BsELUzNK3r" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="vea18_base" attachment="vea18_base" attr="" comment="vea18 base file" date="1359047790" path="vea18_base" size="7002890" stream="vea18_base" tmpFilename="/tmp/Y7I8f27Hbc" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="energy_water_cycle.pdf" attachment="energy_water_cycle.pdf" attr="" comment="Energy and water cycle" date="1359072024" path="energy_water_cycle.pdf" size="132168" stream="energy_water_cycle.pdf" tmpFilename="/tmp/oXRFAtahpG" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pladoc_v2.pdf" attachment="pladoc_v2.pdf" attr="" comment="PLA technical document" date="1359493100" path="pladoc_v2.pdf" size="164901" stream="pladoc_v2.pdf" tmpFilename="/tmp/SRZ5IbUQgm" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="mcgillis_DMS_emissions_parameterization_gas_transfer_velocity_2000.pdf" attachment="mcgillis_DMS_emissions_parameterization_gas_transfer_velocity_2000.pdf" attr="" comment="DMS emission parameterization 3" date="1360690230" path="mcgillis_DMS_emissions_parameterization_gas_transfer_velocity_2000.pdf" size="615145" stream="mcgillis_DMS_emissions_parameterization_gas_transfer_velocity_2000.pdf" tmpFilename="/tmp/gUmHAiJ8Sy" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="nightingale_DMS_parameterization_gas_transfer_velocity_2000.pdf" attachment="nightingale_DMS_parameterization_gas_transfer_velocity_2000.pdf" attr="" comment="DMS emission parameterization 2" date="1360690252" path="nightingale_DMS_parameterization_gas_transfer_velocity_2000.pdf" size="1455886" stream="nightingale_DMS_parameterization_gas_transfer_velocity_2000.pdf" tmpFilename="/tmp/nYRaUcEuoA" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="saltzmann_DMS_parameterization_schmidt_number_1993.pdf" attachment="saltzmann_DMS_parameterization_schmidt_number_1993.pdf" attr="" comment="DMS emission parameterization 1" date="1360690273" path="saltzmann_DMS_parameterization_schmidt_number_1993.pdf" size="570760" stream="saltzmann_DMS_parameterization_schmidt_number_1993.pdf" tmpFilename="/tmp/cdEzccraY8" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="Irradiance_vs_sulfate.png" attachment="Irradiance_vs_sulfate.png" attr="" comment="Ensemble runs for DMS (vec01, vec02)" date="1365637901" path="Irradiance_vs_sulfate.png" size="104407" stream="Irradiance_vs_sulfate.png" tmpFilename="/tmp/0PoEqBrM1Z" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="ins96pc_jja.png" attachment="ins96pc_jja.png" attr="" comment="LPAC new snow albedo parameterization jja" date="1380730761" path="ins96pc_jja.png" size="111874" stream="ins96pc_jja.png" tmpFilename="/tmp/0MpJUA3Sjt" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="ins96pc_mam.png" attachment="ins96pc_mam.png" attr="" comment="LPAC new snow albedo parameterization mam" date="1380730795" path="ins96pc_mam.png" size="131576" stream="ins96pc_mam.png" tmpFilename="/tmp/Mgph8Xpzh2" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="ins101pc_jja.png" attachment="ins101pc_jja.png" attr="" comment="LPAC old snow albedo parameterization jja" date="1380730817" path="ins101pc_jja.png" size="121356" stream="ins101pc_jja.png" tmpFilename="/tmp/Lht7gJk_OH" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="ins101pc_mam.png" attachment="ins101pc_mam.png" attr="" comment="LPAC old snow albedo parameterization mam" date="1380730842" path="ins101pc_mam.png" size="137490" stream="ins101pc_mam.png" tmpFilename="/tmp/xzlDeLl20g" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="ins96pc_7_jja.png" attachment="ins96pc_7_jja.png" attr="" comment="LPAC new snow albedo parameterization jja" date="1380823544" path="ins96pc_7_jja.png" size="119367" stream="ins96pc_7_jja.png" tmpFilename="/tmp/70x_3Byuvp" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="ins96pc_7_mam.png" attachment="ins96pc_7_mam.png" attr="" comment="LPAC new snow albedo parameterization mam" date="1380823564" path="ins96pc_7_mam.png" size="141830" stream="ins96pc_7_mam.png" tmpFilename="/tmp/6sO6Whz31m" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="ins101pc_7_jja.png" attachment="ins101pc_7_jja.png" attr="" comment="LPAC old snow albedo parameterization jja" date="1380823584" path="ins101pc_7_jja.png" size="129341" stream="ins101pc_7_jja.png" tmpFilename="/tmp/iniPj05jql" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="ins101pc_7_mam.png" attachment="ins101pc_7_mam.png" attr="" comment="LPAC old snow albedo parameterization mam" date="1380823605" path="ins101pc_7_mam.png" size="146906" stream="ins101pc_7_mam.png" tmpFilename="/tmp/kXhirctXYF" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="BEGMOBEG.png" attachment="BEGMOBEG.png" attr="" comment="BEG minus OBEG" date="1382470877" path="BEGMOBEG.png" size="117072" stream="BEGMOBEG.png" tmpFilename="/tmp/GEWNUhmukW" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="RESMOBEG.png" attachment="RESMOBEG.png" attr="" comment="RES minus OBEG" date="1382470899" path="RESMOBEG.png" size="108607" stream="RESMOBEG.png" tmpFilename="/tmp/0RYxDUJsRH" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="OBEG.png" attachment="OBEG.png" attr="" comment="OBEG" date="1382470918" path="OBEG.png" size="121373" stream="OBEG.png" tmpFilename="/tmp/O3pVY4HOFb" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="BEG.png" attachment="BEG.png" attr="" comment="BEG" date="1382470935" path="BEG.png" size="121806" stream="BEG.png" tmpFilename="/tmp/mUr4zyoSLE" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="djf.ps" attachment="djf.ps" attr="" comment="DJF Temps" date="1382471667" path="djf.ps" size="2194340" stream="djf.ps" tmpFilename="/tmp/JOdtOLjM3w" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="djft.png" attachment="djft.png" attr="" comment="DJF Temps" date="1382471685" path="djft.png" size="275806" stream="djft.png" tmpFilename="/tmp/HavIlKtjgk" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="jjat.png" attachment="jjat.png" attr="" comment="JJA Temps" date="1382471702" path="jjat.png" size="273069" stream="jjat.png" tmpFilename="/tmp/Sm9X2oDvl0" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="djftebj.png" attachment="djftebj.png" attr="" comment="DJF Temps" date="1382484112" path="djftebj.png" size="335884" stream="djftebj.png" tmpFilename="/tmp/XCwudy20eH" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="jjatebj.png" attachment="jjatebj.png" attr="" comment="JJA Temps" date="1382484131" path="jjatebj.png" size="332277" stream="jjatebj.png" tmpFilename="/tmp/EqesEVH_c6" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="BEGMOBEGebj.png" attachment="BEGMOBEGebj.png" attr="" comment="BEG minus OBEG" date="1382484583" path="BEGMOBEGebj.png" size="117558" stream="BEGMOBEGebj.png" tmpFilename="/tmp/y5Lp8BapZT" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="OBEGebj.png" attachment="OBEGebj.png" attr="" comment="OBEG" date="1382484601" path="OBEGebj.png" size="119563" stream="OBEGebj.png" tmpFilename="/tmp/6HycrkkJeX" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="BEGebj.png" attachment="BEGebj.png" attr="" comment="BEG" date="1382484619" path="BEGebj.png" size="120649" stream="BEGebj.png" tmpFilename="/tmp/YpWt2eDyBo" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="director_CCCma_visit_BC.pdf" attachment="director_CCCma_visit_BC.pdf" attr="" comment="AMAP project summary slides" date="1389832573" path="director_CCCma_visit_BC.pdf" size="3867189" stream="director_CCCma_visit_BC.pdf" tmpFilename="/tmp/KAQaHAiHKd" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="rsutcs_bc.png" attachment="rsutcs_bc.png" attr="" comment="rsutcs_bc" date="1397000945" path="rsutcs_bc.png" size="116656" stream="rsutcs_bc.png" tmpFilename="/tmp/Hryx__Bx5I" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="rsutcs_oc.png" attachment="rsutcs_oc.png" attr="" comment="rsutcs_oc" date="1397000968" path="rsutcs_oc.png" size="112558" stream="rsutcs_oc.png" tmpFilename="/tmp/lSyBwghF1q" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="rsutcs_s.png" attachment="rsutcs_s.png" attr="" comment="rsutcs_s" date="1397000989" path="rsutcs_s.png" size="113975" stream="rsutcs_s.png" tmpFilename="/tmp/6M0CQo171a" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="rsutcs_all.png" attachment="rsutcs_all.png" attr="" comment="rsutcs_all" date="1397001008" path="rsutcs_all.png" size="114448" stream="rsutcs_all.png" tmpFilename="/tmp/viCVjtkpqo" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="rsutcs_bc_10.png" attachment="rsutcs_bc_10.png" attr="" comment="rsutcs_bc_10" date="1397082922" path="rsutcs_bc_10.png" size="117204" stream="rsutcs_bc_10.png" tmpFilename="/tmp/9MntARKlIW" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="rsutcs_all_10.png" attachment="rsutcs_all_10.png" attr="" comment="rsutcs_all_10" date="1397082946" path="rsutcs_all_10.png" size="115420" stream="rsutcs_all_10.png" tmpFilename="/tmp/P8xgPym5Ja" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="rsutcs_oc_10.png" attachment="rsutcs_oc_10.png" attr="" comment="rsutcs_oc_10" date="1397082965" path="rsutcs_oc_10.png" size="113365" stream="rsutcs_oc_10.png" tmpFilename="/tmp/bxUVmnALIA" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="rsutcs_s_10.png" attachment="rsutcs_s_10.png" attr="" comment="rsutcs_s_10" date="1397082984" path="rsutcs_s_10.png" size="114910" stream="rsutcs_s_10.png" tmpFilename="/tmp/SZ3u0RN41f" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="rsut_s_10.png" attachment="rsut_s_10.png" attr="" comment="rsut_s_10" date="1397083189" path="rsut_s_10.png" size="126944" stream="rsut_s_10.png" tmpFilename="/tmp/iMsreIa_bU" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="rsut_oc_10.png" attachment="rsut_oc_10.png" attr="" comment="rsut_oc_10" date="1397083207" path="rsut_oc_10.png" size="122041" stream="rsut_oc_10.png" tmpFilename="/tmp/PmYnVjTxI6" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="rsut_all_10.png" attachment="rsut_all_10.png" attr="" comment="rsut_all_10" date="1397083231" path="rsut_all_10.png" size="126065" stream="rsut_all_10.png" tmpFilename="/tmp/zIzy5OEBXy" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="rsut_bc_10.png" attachment="rsut_bc_10.png" attr="" comment="rsut_bc_10" date="1397083251" path="rsut_bc_10.png" size="126226" stream="rsut_bc_10.png" tmpFilename="/tmp/ao4JVmZjJx" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="clwt_all_10.png" attachment="clwt_all_10.png" attr="" comment="clwt_all_10" date="1397085285" path="clwt_all_10.png" size="130923" stream="clwt_all_10.png" tmpFilename="/tmp/2gCyUTtK4u" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="cldt_all_10.png" attachment="cldt_all_10.png" attr="" comment="cldt_all_10" date="1397085315" path="cldt_all_10.png" size="134478" stream="cldt_all_10.png" tmpFilename="/tmp/1HY_hJSTgd" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="cldt_oc_10.png" attachment="cldt_oc_10.png" attr="" comment="cldt_oc_10" date="1397085337" path="cldt_oc_10.png" size="135385" stream="cldt_oc_10.png" tmpFilename="/tmp/VTO1SacagQ" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="clwt_oc_10.png" attachment="clwt_oc_10.png" attr="" comment="clwt_oc_10" date="1397085354" path="clwt_oc_10.png" size="131476" stream="clwt_oc_10.png" tmpFilename="/tmp/9CVUBk_YB_" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="clwt_bc_10.png" attachment="clwt_bc_10.png" attr="" comment="clwt_bc_10" date="1397085375" path="clwt_bc_10.png" size="130890" stream="clwt_bc_10.png" tmpFilename="/tmp/GzeswWUNxY" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="cldt_bc_10.png" attachment="cldt_bc_10.png" attr="" comment="cldt_bc_10" date="1397085396" path="cldt_bc_10.png" size="135371" stream="cldt_bc_10.png" tmpFilename="/tmp/lY75sXdgWo" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="cldt_s_10.png" attachment="cldt_s_10.png" attr="" comment="cldt_s_10" date="1397085413" path="cldt_s_10.png" size="135390" stream="cldt_s_10.png" tmpFilename="/tmp/VILHDfoe6J" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="clwt_s_10.png" attachment="clwt_s_10.png" attr="" comment="clwt_s_10" date="1397085432" path="clwt_s_10.png" size="131261" stream="clwt_s_10.png" tmpFilename="/tmp/hcmDFhXJVQ" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="burd_s_10.png" attachment="burd_s_10.png" attr="" comment="burd_s" date="1397085986" path="burd_s_10.png" size="109998" stream="burd_s_10.png" tmpFilename="/tmp/qNSC2QZHVV" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="burd_oc_10.png" attachment="burd_oc_10.png" attr="" comment="burd_oc" date="1397086000" path="burd_oc_10.png" size="109892" stream="burd_oc_10.png" tmpFilename="/tmp/RHF6Ess5U3" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="burd_bc_10.png" attachment="burd_bc_10.png" attr="" comment="burd_bc" date="1397086019" path="burd_bc_10.png" size="110142" stream="burd_bc_10.png" tmpFilename="/tmp/D1TUQE6o1a" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="abs_all_10.png" attachment="abs_all_10.png" attr="" comment="abs_all_10" date="1397086830" path="abs_all_10.png" size="112291" stream="abs_all_10.png" tmpFilename="/tmp/9_5JMzYGKR" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="abs_s_10.png" attachment="abs_s_10.png" attr="" comment="abs_s" date="1397086847" path="abs_s_10.png" size="111917" stream="abs_s_10.png" tmpFilename="/tmp/_lwyZgoEdq" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="abs_oc_10.png" attachment="abs_oc_10.png" attr="" comment="abs_oc_10" date="1397086865" path="abs_oc_10.png" size="113311" stream="abs_oc_10.png" tmpFilename="/tmp/3JAUi_gUl_" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="abs_bc_10.png" attachment="abs_bc_10.png" attr="" comment="abs_bc_10" date="1397086883" path="abs_bc_10.png" size="112891" stream="abs_bc_10.png" tmpFilename="/tmp/SD3YezQlAj" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="aod_bc_10.png" attachment="aod_bc_10.png" attr="" comment="aod_bc_10" date="1397087559" path="aod_bc_10.png" size="108258" stream="aod_bc_10.png" tmpFilename="/tmp/u8Y9fFPrmX" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="aod_s_10.png" attachment="aod_s_10.png" attr="" comment="aod_s_10" date="1397087575" path="aod_s_10.png" size="110994" stream="aod_s_10.png" tmpFilename="/tmp/7z_LMv8_CD" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="aod_oc_10.png" attachment="aod_oc_10.png" attr="" comment="aod_oc_10" date="1397087594" path="aod_oc_10.png" size="111861" stream="aod_oc_10.png" tmpFilename="/tmp/schNd6Qto0" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="aod_all_10.png" attachment="aod_all_10.png" attr="" comment="aod_all_10" date="1397087614" path="aod_all_10.png" size="111158" stream="aod_all_10.png" tmpFilename="/tmp/Iy5YFeoz0b" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="fcan_canam.png" attachment="fcan_canam.png" attr="" comment="FCAN CanAM4.3" date="1418685633" path="fcan_canam.png" size="78826" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="fcan_echam.png" attachment="fcan_echam.png" attr="" comment="FCAN ECHAM" date="1418685650" path="fcan_echam.png" size="84680" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="CESS_model_summary_kvs.pdf" attachment="CESS_model_summary_kvs.pdf" attr="" comment="PAM model summary" date="1452893400" path="CESS_model_summary_kvs.pdf" size="7830938" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="CESS_seminar_kvs.pdf" attachment="CESS_seminar_kvs.pdf" attr="" comment="Arctic aerosol and climate" date="1452893426" path="CESS_seminar_kvs.pdf" size="7240758" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="CCCma2016.pdf" attachment="CCCma2016.pdf" attr="" comment="Ulrike Lohmann" date="1453139610" path="CCCma2016.pdf" size="28348131" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pa_gcm18_02_iphoxlp_2004m01_2008m12_ann_SO401_zonavg.png" attachment="pa_gcm18_02_iphoxlp_2004m01_2008m12_ann_SO401_zonavg.png" attr="" comment="" date="1494458955" path="pa_gcm18_02_iphoxlp_2004m01_2008m12_ann_SO401_zonavg.png" size="19122" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pa_gcm18_02_iphoxlp_2004m01_2008m12_ann_SO201_zonavg.png" attachment="pa_gcm18_02_iphoxlp_2004m01_2008m12_ann_SO201_zonavg.png" attr="" comment="" date="1494459007" path="pa_gcm18_02_iphoxlp_2004m01_2008m12_ann_SO201_zonavg.png" size="19528" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pa_gcm18_02_iphoxlp_2004m01_2008m12_ann_DMS01_zonavg.png" attachment="pa_gcm18_02_iphoxlp_2004m01_2008m12_ann_DMS01_zonavg.png" attr="" comment="" date="1494459032" path="pa_gcm18_02_iphoxlp_2004m01_2008m12_ann_DMS01_zonavg.png" size="18325" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pa_gcm18_02_bugfixes_2004m01_2008m12_ann_SO401_zonavg.png" attachment="pa_gcm18_02_bugfixes_2004m01_2008m12_ann_SO401_zonavg.png" attr="" comment="" date="1494459213" path="pa_gcm18_02_bugfixes_2004m01_2008m12_ann_SO401_zonavg.png" size="19091" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pa_gcm18_02_bugfixes_2004m01_2008m12_ann_DMS01_zonavg.png" attachment="pa_gcm18_02_bugfixes_2004m01_2008m12_ann_DMS01_zonavg.png" attr="" comment="" date="1494459232" path="pa_gcm18_02_bugfixes_2004m01_2008m12_ann_DMS01_zonavg.png" size="19161" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pa_gcm18_02_bugfixes_2004m01_2008m12_ann_SO201_zonavg.png" attachment="pa_gcm18_02_bugfixes_2004m01_2008m12_ann_SO201_zonavg.png" attr="" comment="" date="1494459562" path="pa_gcm18_02_bugfixes_2004m01_2008m12_ann_SO201_zonavg.png" size="19827" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="bugfixes_dox4.png" attachment="bugfixes_dox4.png" attr="" comment="" date="1494524628" path="bugfixes_dox4.png" size="30108" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="bugfixes_doxd.png" attachment="bugfixes_doxd.png" attr="" comment="" date="1494524645" path="bugfixes_doxd.png" size="30737" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="bugfixes_noxd.png" attachment="bugfixes_noxd.png" attr="" comment="" date="1494524657" path="bugfixes_noxd.png" size="26504" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="iphoxlp_dox4.png" attachment="iphoxlp_dox4.png" attr="" comment="" date="1494524683" path="iphoxlp_dox4.png" size="31270" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="iphoxlp_doxd.png" attachment="iphoxlp_doxd.png" attr="" comment="" date="1494524699" path="iphoxlp_doxd.png" size="29284" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="iphoxlp_noxd.png" attachment="iphoxlp_noxd.png" attr="" comment="" date="1494524718" path="iphoxlp_noxd.png" size="29877" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="iphoxlp_dmslife.png" attachment="iphoxlp_dmslife.png" attr="" comment="" date="1494525973" path="iphoxlp_dmslife.png" size="83053" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="bugfixes_dmslife.png" attachment="bugfixes_dmslife.png" attr="" comment="" date="1494525987" path="bugfixes_dmslife.png" size="100927" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="noxd_change.png" attachment="noxd_change.png" attr="" comment="" date="1494526004" path="noxd_change.png" size="117725" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="dox4_change.png" attachment="dox4_change.png" attr="" comment="" date="1494531092" path="dox4_change.png" size="120883" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="doxd_change.png" attachment="doxd_change.png" attr="" comment="" date="1494531108" path="doxd_change.png" size="109619" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="dms_change.png" attachment="dms_change.png" attr="" comment="" date="1494531123" path="dms_change.png" size="96565" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="so2_change.png" attachment="so2_change.png" attr="" comment="" date="1494531152" path="so2_change.png" size="125612" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="so4_change.png" attachment="so4_change.png" attr="" comment="" date="1494531353" path="so4_change.png" size="122890" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="comp_oxidants_complete_H2O2.pdf" attachment="comp_oxidants_complete_H2O2.pdf" attr="" comment="" date="1494870447" path="comp_oxidants_complete_H2O2.pdf" size="1959909" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="comp_oxidants_complete_HNO3.pdf" attachment="comp_oxidants_complete_HNO3.pdf" attr="" comment="" date="1494870559" path="comp_oxidants_complete_HNO3.pdf" size="2016348" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="comp_oxidants_complete_NO3.pdf" attachment="comp_oxidants_complete_NO3.pdf" attr="" comment="" date="1494870576" path="comp_oxidants_complete_NO3.pdf" size="1982754" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="comp_oxidants_complete_O3.pdf" attachment="comp_oxidants_complete_O3.pdf" attr="" comment="" date="1494870588" path="comp_oxidants_complete_O3.pdf" size="1870651" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="comp_oxidants_complete_OH.pdf" attachment="comp_oxidants_complete_OH.pdf" attr="" comment="" date="1494870600" path="comp_oxidants_complete_OH.pdf" size="1888525" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="DMSsfc_bugfixes.png" attachment="DMSsfc_bugfixes.png" attr="" comment="" date="1494887990" path="DMSsfc_bugfixes.png" size="99284" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="DMSsfc_iphoxlp.png" attachment="DMSsfc_iphoxlp.png" attr="" comment="" date="1494888003" path="DMSsfc_iphoxlp.png" size="97264" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="boucher.png" attachment="boucher.png" attr="" comment="" date="1494887529" path="boucher.png" size="51970" user="KnutVonSalzen" version="1"}%

@@ -1,0 +1,78 @@
+%META:TOPICINFO{author="DavidPlummer" date="1518103236" format="1.1" version="1.8"}%
+%META:TOPICPARENT{name="PhysicsDevelopment"}%
+[[ CompCmamh2o ][ GCM15i parameterized water vapour ]]
+
+
+Cross-sections of zonally-averaged seasonal average temperatures from CMAM 940c and the GCM15i runs mam01 and mam03. The GCm15i mam03 run includes non-LTE effects on the middle atmosphere radiation.
+
+%TWISTY{
+
+mode="div"
+showlink="Show the DJF seasonal average temperature."
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<img width="875" alt="" src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMDavidPlummer/comp_T_mam01_mam03_p0.png" height="900" />
+
+%ENDTWISTY%
+
+%TWISTY{
+
+mode="div"
+showlink="Show the MAM seasonal average temperature."
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<img width="875" alt="" src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMDavidPlummer/comp_T_mam01_mam03_p1.png" height="900" />
+
+%ENDTWISTY%
+
+%TWISTY{
+
+mode="div"
+showlink="Show the JJA seasonal average temperature."
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<img width="875" alt="" src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMDavidPlummer/comp_T_mam01_mam03_p2.png" height="900" />
+
+%ENDTWISTY%
+
+%TWISTY{
+
+mode="div"
+showlink="Show the SON seasonal average temperature."
+hidelink="Hide"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+<img width="875" alt="" src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMDavidPlummer/comp_T_mam01_mam03_p3.png" height="900" />
+
+%ENDTWISTY%
+
+Tests of CMIP6 ozone
+
+%EDITTABLE{ header="|*N°*|*Run name*|*Description*|*Control*|*<NOBR>Code and plots</NOBR>*|*Author*|*Creation date*|" format="| row, -1 |text,12,run name|textarea,3x50,brief summary<br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/README][Details]]|text,12,run name|textarea,3x85, [[http://wiki.cccma.ec.gc.ca/pubplots/rundir/runid_base][Model Job]]<br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/runid_diag][<NOBR>Diagnostic job</NOBR>]]<br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/PDF][Plots]]|text,10,author|label,0,%SERVERTIME{"$day/$mon/$year"}% | " changerows="add" keywordmove="FINISHED|CANCELLED" moverows="topicend" keywordlock="LOCKED"}%
+| *N°* | *Run name* | *Description* | *Control* | *<NOBR>Code and plots</NOBR>* | *Author* | *Creation date* |
+| 1 | cmip6o3_1 | Based on gcm18_02 XC40 bugfix with new ioztyp=6 to read CMIP6 ozone. The external ozone file is a zonal field and the PAK/PAL arrays are kept as 2-D zonal (lat, pressure) throughout. <br />[[http://wiki.cccma.ec.gc.ca/pubplots/cmip6o3/README][Details]] | gcm18_02 | [[http://wiki.cccma.ec.gc.ca/pubplots/cmip6o3_1/gcm18_cmip6o3_01][Model Job]] <br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/runid_diag][<NOBR>Diagnostic job</NOBR>]] <br />[[http://wiki.cccma.ec.gc.ca/pubplots/cmip6o3_1/PDF][Plots]] | D. Plummer | 15/Jan/2018 |
+| 2 | cmip5zo3 | From cmip6o3, but using ioztyp=4 and a zonal version of the standard rcp45_ozone_rad for oz_rad_trans. This job is bit-for-bit identical with the default gcm18_02 XC40 job with bugfixes at the end of the first year. <br />[[http://wiki.cccma.ec.gc.ca/pubplots/cmip5zo3/README][Details]] | cmip6o3 | [[http://wiki.cccma.ec.gc.ca/pubplots/cmip5zo3/gcm18_cmip5zo3_01][Model Job]] <br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/runid_diag][<NOBR>Diagnostic job</NOBR>]] <br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/PDF][Plots]] | DavidPlummer | 15/Jan/2018 |
+| 3 | cmip6o3_2 | Based on gcm18_02 XC40 bugfix with new ioztyp=6 to read CMIP6 ozone. The external ozone file is a zonally averaged, but written as a 3-D field. Ozone in the model is always 3-D, as has been used in the past. <br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/README][Details]] | gcm18_02 | [[http://wiki.cccma.ec.gc.ca/pubplots/cmip6_o3_2/gcm18_cmip6o3_2][Model Job]] <br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/runid_diag][<NOBR>Diagnostic job</NOBR>]] <br />[[http://wiki.cccma.ec.gc.ca/pubplots/cmip6o3_2/PDF][Plots]] | D. Plummer | 08/Feb/2018 |
+
+
+---
+
+-- Main.DavidPlummer - 2011-05-11
+
+%META:FILEATTACHMENT{name="comp_T_mam01_mam03.pdf" attachment="comp_T_mam01_mam03.pdf" attr="" comment="Cross-sections of seasonal average temperature from CMAM 941c and GCM15i runs mam01 and mam03" date="1305729490" path="comp_T_mam01_mam03.pdf" size="1017414" stream="comp_T_mam01_mam03.pdf" tmpFilename="/tmp/5aWLSgnItm" user="DavidPlummer" version="1"}%
+%META:FILEATTACHMENT{name="comp_T_mam01_mam03_p0.png" attachment="comp_T_mam01_mam03_p0.png" attr="" comment="DJF Average Temperature for CMAM 940c and the GCM15i runs mam01 and mam03" date="1305730340" path="comp_T_mam01_mam03_p0.png" size="478917" stream="comp_T_mam01_mam03_p0.png" tmpFilename="/tmp/SPzpOtlFjB" user="DavidPlummer" version="1"}%
+%META:FILEATTACHMENT{name="comp_T_mam01_mam03_p1.png" attachment="comp_T_mam01_mam03_p1.png" attr="" comment="MAM Average Temperature for CMAM 940c and the GCM15i runs mam01 and mam03" date="1305730384" path="comp_T_mam01_mam03_p1.png" size="429300" stream="comp_T_mam01_mam03_p1.png" tmpFilename="/tmp/RCRy2qTgP8" user="DavidPlummer" version="1"}%
+%META:FILEATTACHMENT{name="comp_T_mam01_mam03_p2.png" attachment="comp_T_mam01_mam03_p2.png" attr="" comment="JJA Average Temperature for CMAM 940c and the GCM15i runs mam01 and mam03" date="1305730416" path="comp_T_mam01_mam03_p2.png" size="579355" stream="comp_T_mam01_mam03_p2.png" tmpFilename="/tmp/6zUHqbhRpY" user="DavidPlummer" version="1"}%
+%META:FILEATTACHMENT{name="comp_T_mam01_mam03_p3.png" attachment="comp_T_mam01_mam03_p3.png" attr="" comment="SON Average Temperature for CMAM 940c and the GCM15i runs mam01 and mam03" date="1305730444" path="comp_T_mam01_mam03_p3.png" size="449475" stream="comp_T_mam01_mam03_p3.png" tmpFilename="/tmp/ppmzmG6MND" user="DavidPlummer" version="1"}%
+%META:FILEATTACHMENT{name="Ocean_drag_calc_Feb25_2015.pdf" attachment="Ocean_drag_calc_Feb25_2015.pdf" attr="" comment="Presentation on ocean drag parameterization Feb 25, 2015" date="1424882313" path="Ocean_drag_calc_Feb25_2015.pdf" size="1298216" user="DavidPlummer" version="1"}%

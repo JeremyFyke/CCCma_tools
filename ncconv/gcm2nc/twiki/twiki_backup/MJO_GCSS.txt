@@ -1,0 +1,20 @@
+%META:TOPICINFO{author="SlavaKharin" date="1337736305" format="1.1" reprev="1.11" version="1.11"}%
+%META:TOPICPARENT{name="StartPage"}%
+---+++ MJO Diabatic Hindcast Project 
+
+[[DataRequestMJO][MJO Diabatic Hindcast Project Data Request]]
+
+The objectives, and details, for the project can be found [[http://www.ucar.edu/yotc/mjodiab.html][here]] and [[http://climate.ncas.ac.uk/pmwiki/MJO_Diabatic_Hindcast/index.php/Main/HomePage][here]].
+
+The latest pdf document with simulation details is found [[http://www.ucar.edu/yotc/mjodiab.docs.html/mjo_project_output_scheme.pdf][here]].
+
+For this intercomparison we are using !CanCM4 to participate in the three groups of simulations: 20-year climate simulation (1991-2010), 2-day forecasts and 20-day forecasts. As with other model intercomparisons new diagnostic output is requested and in different ways (grids and time sampling). Details are given on official pages and information about the CCCma specific output can be found on this [[%ATTACHURL%/MJO_DATA_REQUEST_v2.xls][spreadsheet]].
+
+
+-- Main.JasonCole - 2012-04-10
+
+[[%ATTACHURL%/MJO_DATA_REQUEST_v2.ods][Updated spreadsheet]] and [[%ATTACHURL%/mjo_project_output_scheme.pdf][pdf file]] containing details of the simulations
+
+%META:FILEATTACHMENT{name="MJO_DATA_REQUEST_v2.xls" attachment="MJO_DATA_REQUEST_v2.xls" attr="" comment="CCCma specific output for MJO (10 April 2012)" date="1334069673" path="MJO_DATA_REQUEST_v2.xls" size="28160" stream="MJO_DATA_REQUEST_v2.xls" tmpFilename="/tmp/xglEP5i8rf" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="MJO_DATA_REQUEST_v2.ods" attachment="MJO_DATA_REQUEST_v2.ods" attr="" comment="" date="1336159062" path="MJO_DATA_REQUEST_v2.ods" size="21961" stream="MJO_DATA_REQUEST_v2.ods" tmpFilename="/tmp/3rsIs7w5gh" user="DuoYang" version="7"}%
+%META:FILEATTACHMENT{name="mjo_project_output_scheme.pdf" attachment="mjo_project_output_scheme.pdf" attr="" comment="" date="1335469878" path="mjo_project_output_scheme.pdf" size="717944" stream="mjo_project_output_scheme.pdf" tmpFilename="/tmp/pBOtYPoVpK" user="DuoYang" version="1"}%

@@ -1,0 +1,34 @@
+%META:TOPICINFO{author="VivekArora" date="1267574525" format="1.1" reprev="1.22" version="1.22"}%
+---+ AR5 Long term Runs
+
+---++ Table B: Summary of long-term experiments and estimates of years of simulation
+
+%TABLE{ sort="off" tableborder="1" cellpadding="2" cellspacing="5" tableframe="border" tablerules="columns"}%
+| *#* | *Experiment* | *Core* | *Tier1* | *Tier2* | *Model to be used* | *Who* | *Other 1* | *Other 2* |
+| | | | | | | | | |
+| |  *ALL MODELS*  | | | | | | | |
+| 3.1 | Coupled model, pre-industrial control | &gt;=500 | | | !CanCM4 | M.Lazare | | |
+| 3.2 and 3.2-E | historical (1850-2005) ensemble | 156 | (&gt;=2)x156 | | <p>CanCM4</p><p>CanESM2 </p> | M.Lazare-0 | | |
+| 3.3 & 3.3-E | AMIP ensemble (1979-2008) | 30 | (&gt;=2)x30 | | !CanAM4 | !J. Cole | | |
+| 3.4 | Mid-Holocene | | &gt;=100 | | !CanCM4 | D.Yang | | |
+| 3.5 | Last Glacial Maximum (21 kyr ago) | | &gt;=100 | | !CanCM4 | D.Yang | | |
+| 3.6 | Last Millennium (850-1850) | | | 1000 | | !YourName | | |
+| 4.1, 4.2, 4.3 & 4.4 | Projected responses to concentrations based on RCP&rsquo;s 4.5 & 8.5 (core) and RCP&rsquo;s 2.X & 6 (tier 1) | 2x95 | 2x95 | | !CanESM2 <br /> !CanAM4 | K. Zickfeld | | |
+| 4.1-L | Extension of RCP4.5 through year 2300 | | 200 | | !CanESM2 <br /> !CanAM4  | K. Zickfeld | | |
+| 4.2-L & 4.3-L | Extension of RCP8.5 and RCP2.X through year 2300 | | | 400 | <p>CanESM2 CanAM4</p> | K. Zickfeld | | |
+| 6.1 | Idealized 1%/yr simulations | 140 | | | !CanESM2 | N. Gillett | C. Curry | |
+| 6.2 a&b | Prescribed SST expts. to diagnose "fast" responses to 4xCO2 | 2x(&gt;=30) | | | !CanAM4 | C. Curry | | |
+| 6.3 | Diagnosis of climate system "slow" responses to abrupt quadrupling of CO2 | 150 | | | !CanAM4 | C. Curry | | |
+| 6.3-E | Ensemble of 5-year simulations to diagnose "fast" responses to abrupt 4xCO2 increase | | 11x5 | | | !YourName | | |
+| 6.4 | Prescribed SST expts. to diagnose "fast" responses to sulfate aerosols (ca. 2000) | | (&gt;=30) | | | !YourName | | |
+| 6.5, 6.6 & 6.8 | Prescribed change in CO2 concentration (tier1), and "patterned" (tier1) and uniform (tier2) changes in SST for diagnosing cloud responses | | 2x30 | 30 | !CanAM4 | !J. Cole | | |
+| 6.7a&b&c | Aqua-planet cloud responses (control, 4xCO2 and +4K experiments) | | 3x5 | | !CanAM4 | !J. Cole | | |
+| 7.1 & 7.2 | historical runs with only natural forcing and only GHG forcing | | 2x156 | | !CanESM2 | N. Gillett | | |
+| 7.3 | historical runs forced by individual agents | | | (&gt;=1)x156 | !CanAM4 | K. von Salzen | N. Gillett | |
+| (7.1-7.3)-E | Additional ensemble members of 7.1-7.3 | | | (&gt;=1)x(&gt;=2)x156 | | !YourName | | |
+| |  *Earth System Models*  | | | | | | | |
+| 5.1 | Pre-industrial control with CO2 concentration determined by model | &gt;=251 | | | !CanESM2 | V. Arora | | |
+| 5.2 & 5.3 | Emission-driven historical and RCP8.5 simulations | 251 | | | !CanESM2 | V. Arora | | |
+| 5.4 & 5.5 | Diagnosis of carbon climate feedback components in prescribed CO2, experiments (following &ldquo;idealized&rdquo; or more &ldquo;realistic&rdquo; pathways) in which CO2 surface fluxes are saved and allowable emissions computed | | 140 or 251* | 140 or 251* | !CanESM2 | V. Arora | K. Zickfeld | |
+
+---++ [[AR5RunsNearterm][Table A: Summary of near-term experiments and estimates of years of simulation]]

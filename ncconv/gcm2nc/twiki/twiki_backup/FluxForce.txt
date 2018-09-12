@@ -1,0 +1,16 @@
+%META:TOPICINFO{author="NeilSwart" date="1402422674" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="Xnemo_upgrade"}%
+-- Main.NeilSwart - 2014-06-10
+
+<verbatim>
+# These are for flux forcing. If don't use flux forcing, provide any
+# forcing data files existing on the disk.
+  nemo_utau=nemo_3.4_orca1_t_10.15june2009.nc
+  nemo_vtau=nemo_3.4_orca1_t_10.15june2009.nc
+  nemo_qtot=nemo_3.4_orca1_t_10.15june2009.nc
+  nemo_qsr=nemo_3.4_orca1_t_10.15june2009.nc
+  nemo_emp=nemo_3.4_orca1_t_10.15june2009.nc
+  nemo_weights_bicubic3=nemo_3.4_weights_grid03_bicubic_orca1.nc
+  nemo_weights_bilinear3=nemo_3.4_weights_grid03_bilinear_orca1.nc
+
+</verbatim>

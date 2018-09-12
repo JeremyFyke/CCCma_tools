@@ -1,0 +1,65 @@
+%META:TOPICINFO{author="NeilSwart" date="1404922525" format="1.1" version="1.14"}%
+%META:TOPICPARENT{name="Xnemo_upgrade"}%
+-- Main.NeilSwart - 2014-04-14
+
+---+ Towards version control of CCCma NEMO
+
+*The official version control page is now [[NemoVersionControl][here]]*
+
+---++ Problem
+ There is currently no central, controlled, reference version of the CCCma NEMO configurations, which leads to: 
+   * Multiple, diverging configurations (e.g. ORCA2 - PISCES vs. ORCA1 ).
+   * No ability to quickly and reliably distribute important changes (e.g. netcdf4 chunking setting).
+   * Runs are not easily reproducible on a given machine, and the configuration is not easily ported to other machines.
+   * No version control - individual changes are hard to merge back into the main code, and no ability to roll back or "assign blame".
+   * xnemo has not kept pace with configuration development and can't handle basic needs.
+
+---++ Solution : Version control of CCCma NEMO configurations using git
+   * A set of CCCma default configurations, which include all required inputs (SBCs, initialization, namelists etc). 
+      * a user can just 'checkout' a configuration, generate a job string and run.
+      * users can checkout their own branches to develop their personalized experiments (make any required changes, merge back if required).
+      * each configuration has a reference simulation, which results can be compared against.
+   * Regular (monthly, bi-weekly?) commit of updates.
+
+---++ Required work
+   * Setup default configurations for ORCA0.25, ORCA1 and ORCA2
+      * Gather initialization fields, surface forcing and namelists.
+         * Organize a default location on the runpath and a naming convention for the binary files.
+      * Update RTD
+         * Separate physics and carbon
+         * Generalize RTD to be resolution independent as far as possible.
+   * Implement git repository, 
+      * design a git-workflow, and repository structure.
+      * Init the repo
+      * Move from NEMO v3.4.1 to CCCma-NEMO v0.0.1 : bring in required bugfixes etc.
+      * bring the CCCma-specific configurations into the NEMO CONFIG folder.
+      * establish methods and user training for checkout, merging etc.
+   * Update XNEMO to handle required cases. 
+      * Handle physical and PISCES runs (input, saving)
+      * Switches for physics / carbon and resolution? (ORCA1/ORCA2)?
+      * Run NEMO in sub-monthly chunks, but perform RTD only annually.
+         * separate ndf and dfq, and have delete work even for non-annual runs.  
+      * Read namelists from the git repo, unless specified otherwise?
+      * Incorporate updated RTD
+      * Remove Larry's initial RTD which is no longer used.
+
+---++ Benefits
+   * Consistent setup used across the group.
+   * Changes tracked, reversible, and easily shared. 
+      * easy integration into ESM freezing cycle
+   * Configurations easily transferred to other users and new machines.
+
+---++ Implementation Questions
+   * How should we ensure consistency between the git repository and the runpath?
+      * For example, in the repo we have the namelist file literally called "namelist", however, when actually deploying the code we need to reference a namelist file on the runpath, something like ccc_nemo_orca2_lim_pisces_default_namelist. Firstly we need to ensure that "namelist" in the repo and  "ccc_nemo_orca2_lim_pisces_default_namelist" are the same. Next, we need to make sure that the "make_nemo_job" file in the repo refers to the correct file on runpath.
+   * What should the default settings be re:
+      * DUMP
+      * DELETE
+      * print / debug
+
+
+
+
+%META:FILEATTACHMENT{name="NEMO_cccma_development_organizational_diagram.png" attachment="NEMO_cccma_development_organizational_diagram.png" attr="" comment="Nemo configurations" date="1397499000" path="NEMO_cccma_development_organizational_diagram.png" size="42196" stream="NEMO_cccma_development_organizational_diagram.png" tmpFilename="/tmp/xBZH6zyqk_" user="NeilSwart" version="2"}%
+%META:FILEATTACHMENT{name="config.png" attachment="config.png" attr="" comment="Example configuration directory" date="1397503282" path="config.png" size="36639" stream="config.png" tmpFilename="/tmp/a5jp0txltY" user="NeilSwart" version="2"}%
+%META:FILEATTACHMENT{name="output.png" attachment="output.png" attr="" comment="potential version control for the NEMO ocean source" date="1397769048" path="output.png" size="64221" stream="output.png" tmpFilename="/tmp/f_izhBFCQW" user="NeilSwart" version="1"}%

@@ -1,0 +1,5 @@
+%META:TOPICINFO{author="LarrySolheim" date="1330551898" format="1.1" version="1.3"}%
+%META:TOPICPARENT{name="MigrationToP7LS"}%
+-- Main.LarrySolheim - 2012-02-23
+%META:FILEATTACHMENT{name="mc_migc19b_3667_m01_.ha.128456640" attachment="mc_migc19b_3667_m01_.ha.128456640" attr="" comment="STDOUT from run migc19b" date="1330543375" path="mc_migc19b_3667_m01_.ha.128456640" size="1887901" stream="mc_migc19b_3667_m01_.ha.128456640" tmpFilename="/tmp/X_XBdCYtX7" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="migc19b_job" attachment="migc19b_job" attr="" comment="Submission job for test run migc19b" date="1330551898" path="migc19b_job" size="734232" stream="migc19b_job" tmpFilename="/tmp/kIm349pYBl" user="LarrySolheim" version="1"}%

@@ -1,0 +1,35 @@
+%META:TOPICINFO{author="OlegSaenko" date="1336517977" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+OGCM / Climate Meeting 08 May 2012 @13:15
+
+On the agenda:
+
+1) OGCM/CanESM2 development (update) and
+
+2) Preliminary results from several NEMO sensitivity runs: <br /> <br />    a) default parameter setting,
+
+   b) meso-scale eddy mixing,
+
+    c) small-scale vertical mixing,
+
+    d) damping in Med Sea and Red Sea,
+
+    e) geothermal heating at the bottom.
+
+<strong><em>____________________________________________</em></strong>
+
+ACTION ITEMS:
+
+- Continue analyzing the standalone NEMO sensitivity runs, and compare with the similar runs based on the old OGCM (OS); 
+
+- Consider running NEMO at a resolution higher than ORCA2 (DY); 
+
+- Continue working on relaxing the constrain imposed by the AGCM grid on the continental configuration in our current OGCM (WL, OS, WM).
+
+<strong><em>____________________________________________</em></strong>
+
+Summary:
+
+- The default NEMO (on ORCA2 grid) simulates reasonably looking ocean circulation, stratification, mixed layer depth and sea ice. <br /><br />- It employs mixing schemes to deal with small-scale turbulence and mesoscale processes which are not unlike what we use in our old OGCM (i.e., tidal mixing; GM-like eddy mixing).       <br /><br />- Unlike in our OGCM, there is a non-uniform geothermal heating at the bottom (~0.08 W/m2 on average) and 3D restoring to temperature in Med and Red seas. The temperature towards which the Red Sea temperature is restored is, apparently, too cold below the surface. <br /><br />- Sensitivity runs are underway to test some of the related parameters. 
+
+-- Main.OlegSaenko - 2012-05-08

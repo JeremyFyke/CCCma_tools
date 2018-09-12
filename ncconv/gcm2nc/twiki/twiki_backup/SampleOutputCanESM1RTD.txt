@@ -1,0 +1,107 @@
+%META:TOPICINFO{author="DuoYang" date="1239301696" format="1.1" reprev="1.3" version="1.3"}%
+*List of variables saved in the new !CanESM1 RTD file*
+
+These variables are controlled by five switches
+<ol>
+<li> !PhysA
+<li> !PhysO
+<li> !CarbA
+<li> !CarbO
+<li> !CarbL
+</ol>
+
+<pre>
+<font size="-1" color="#000000"><b>
+    Monthly
+
+    375 LABL         0  LABL         0      10       1        0  1  =    SCREEN TEMPERATURE GLOBAL (K)    (DEC  YEARS 1850-1895)
+    377 LABL         0  LABL         0      10       1        0  1  =    SNOW COVER NH (M**2)             (DEC  YEARS 1850-1895)
+    379 LABL         0  LABL         0      10       1        0  1  =    SNOW COVER SH (M**2)             (DEC  YEARS 1850-1895)
+    381 LABL         0  LABL         0      10       1        0  1  =    SEA ICE VOLUME NH (M**3)         (DEC  YEARS 1850-1895)
+    383 LABL         0  LABL         0      10       1        0  1  =    SEA ICE VOLUME SH (M**3)         (DEC  YEARS 1850-1895)
+    385 LABL         0  LABL         0      10       1        0  1  =    SEA ICE COVER NH (M**2)          (DEC  YEARS 1850-1895)
+    387 LABL         0  LABL         0      10       1        0  1  =    SEA ICE COVER SH (M**2)          (DEC  YEARS 1850-1895)
+    389 LABL         0  LABL         0      10       1        0  1  =    MAX SEA ICE THICKNESS NH (M)     (DEC  YEARS 1850-1895)
+    391 LABL         0  LABL         0      10       1        0  1  =    MAX SEA ICE THICKNESS SH (M)     (DEC  YEARS 1850-1895)
+    393 LABL         0  LABL         0      10       1        0  1  =    OCEAN SFC TEMPERATURE GLOBAL (K) (DEC  YEARS 1850-1895)
+    395 LABL         0  LABL         0      10       1        0  1  =    OCEAN SFC SALINITY GLOBAL (PSU)  (DEC  YEARS 1850-1895)
+    397 LABL         0  LABL         0      10       1        0  1  =    OCEAN TEMPERATURE GLOBAL (K)     (DEC  YEARS 1850-1895)
+    399 LABL         0  LABL         0      10       1        0  1  =    SURFACE WIND SPEED GLOBAL (M*S-1)(DEC  YEARS 1850-1895)
+    401 LABL         0  LABL         0      10       1        0  1  =    SURFACE WIND SPEED OCEAN (M*S-1) (DEC  YEARS 1850-1895)
+    403 LABL         0  LABL         0      10       1        0  1  =    INSOLATION OVER OCEAN (W*M-2)    (DEC  YEARS 1850-1895)
+    405 LABL         0  LABL         0      10       1        0  1  =    SEA-LEVEL PRESSURE GLOBAL (MB)   (DEC  YEARS 1850-1895)
+    407 LABL         0  LABL         0      10       1        0  1  =    SEA-LEVEL PRESSURE OCEAN (MB)    (DEC  YEARS 1850-1895)
+
+    Annual
+
+    409 LABL         0  LABL         0      10       1        0  1  =    SCREEN TEMPERATURE GLOBAL (K)    (ANN  YEARS 1850-1895)
+    411 LABL         0  LABL         0      10       1        0  1  =    SCREEN TEMPERATURE OVER LAND (K) (ANN  YEARS 1850-1895)
+    413 LABL         0  LABL         0      10       1        0  1  =    SCREEN TEMPERATURE OVER OCEAN (K)(ANN  YEARS 1850-1895)
+    415 LABL         0  LABL         0      10       1        0  1  =    SCREEN TEMP OVR LAND EXCL G&A (K)(ANN  YEARS 1850-1895)
+    417 LABL         0  LABL         0      10       1        0  1  =    GLOBAL PRECIPITATION (MM/DAY)    (ANN  YEARS 1850-1895)
+    419 LABL         0  LABL         0      10       1        0  1  =    GLOBAL LAND PRECIP. (MM/DAY)     (ANN  YEARS 1850-1895)
+    421 LABL         0  LABL         0      10       1        0  1  =    GLOBAL OCEAN PRECIP. (MM/DAY)    (ANN  YEARS 1850-1895)
+    423 LABL         0  LABL         0      10       1        0  1  =    GLOB LAND PREC EXCL G&A  (MM/DAY)(ANN  YEARS 1850-1895)
+    425 LABL         0  LABL         0      10       1        0  1  =    GLOBAL EVAPORATION   (MM/DAY)    (ANN  YEARS 1850-1895)
+    427 LABL         0  LABL         0      10       1        0  1  =    GLOBAL LAND EVAPORATION  (MM/DAY)(ANN  YEARS 1850-1895)
+    429 LABL         0  LABL         0      10       1        0  1  =    GLOBAL OCEAN EVAPORATION (MM/DAY)(ANN  YEARS 1850-1895)
+    431 LABL         0  LABL         0      10       1        0  1  =    GLOB LAND EVAP EXCL G&A  (MM/DAY)(ANN  YEARS 1850-1895)
+    433 LABL         0  LABL         0      10       1        0  1  =    GLOBAL LAND RUNOFF       (MM/DAY)(ANN  YEARS 1850-1895)
+    435 LABL         0  LABL         0      10       1        0  1  =    GLOB LAND RNOF EXCL G&A  (MM/DAY)(ANN  YEARS 1850-1895)
+    437 LABL         0  LABL         0      10       1        0  1  =    NET TOA ENERGY GLOBAL BALT (W/M2)(ANN  YEARS 1850-1895)
+    439 LABL         0  LABL         0      10       1        0  1  =    NET SFC ENERGY GLOBAL BEG (W/M2) (ANN  YEARS 1850-1895)
+    441 LABL         0  LABL         0      10       1        0  1  =    NET SFC ENERGY OCEAN BEG (W/M2)  (ANN  YEARS 1850-1895)
+    443 LABL         0  LABL         0      10       1        0  1  =    NET SFC ENERGY GLOBAL OBEG (W/M2)(ANN  YEARS 1850-1895)
+    445 LABL         0  LABL         0      10       1        0  1  =    NET SFC ENERGY OCEAN OBEG (W/M2) (ANN  YEARS 1850-1895)
+
+    447 LABL         0  LABL         0      10       1        0  1  =    ATMOSPHERIC CO2 BURDEN (PG C)    (ANN  YEARS 1850-1895)
+    449 LABL         0  LABL         0      10       1        0  1  =    CO2 FLUX ENTERING ATMOS.(PG C/YR)(ANN  YEARS 1850-1895)
+    451 LABL         0  LABL         0      10       1        0  1  =    SURFACE CO2 CONCENTRATION (PPM)  (ANN  YEARS 1850-1895)
+    453 LABL         0  LABL         0      10       1        0  1  =    ANTHROPOGENIC EMISSIONS (PG C/YR)(ANN  YEARS 1850-1895)
+
+    455 LABL         0  LABL         0      10       1        0  1  =    OCEAN SFC TEMPERATURE GLOBAL (K) (ANN  YEARS 1850-1895)
+    457 LABL         0  LABL         0      10       1        0  1  =    OCEAN SFC SALINITY GLOBAL (PSU)  (ANN  YEARS 1850-1895)
+    459 LABL         0  LABL         0      10       1        0  1  =    OCEAN TEMPERATURE GLOBAL (K)     (ANN  YEARS 1850-1895)
+    461 LABL         0  LABL         0      10       1        0  1  =    MAX MERIDIONAL PSI NATL (SV)     (ANN  YEARS 1850-1895)
+    463 LABL         0  LABL         0      10       1        0  1  =    DRAKE PASSAGE TRANSPORT (SV)     (ANN  YEARS 1850-1895)
+    465 LABL         0  LABL         0      10       1        0  1  =    INDONESIAN PASSAGE TRANSPORT(SV) (ANN  YEARS 1850-1895)
+    467 LABL         0  LABL         0      10       1        0  1  =    BERING STRAIT TRANSPORT (SV)     (ANN  YEARS 1850-1895)
+    469 LABL         0  LABL         0      10       1        0  1  =    CAPE OF GOOD HOPE TRANSPORT (SV) (ANN  YEARS 1850-1895)
+    471 LABL         0  LABL         0      10       1        0  1  =    NET SFC ENERGY GLOBAL OBET (W/M2)(ANN  YEARS 1850-1895)
+    473 LABL         0  LABL         0      10       1        0  1  =    SURFACE WIND SPEED GLOBAL (M*S-1)(ANN  YEARS 1850-1895)
+    475 LABL         0  LABL         0      10       1        0  1  =    SURFACE WIND SPEED OCEAN (M*S-1) (ANN  YEARS 1850-1895)
+    477 LABL         0  LABL         0      10       1        0  1  =    INSOLATION OVER OCEAN (W*M-2)    (ANN  YEARS 1850-1895)
+    479 LABL         0  LABL         0      10       1        0  1  =    SEA-LEVEL PRESSURE GLOBAL (MB)   (ANN  YEARS 1850-1895)
+    481 LABL         0  LABL         0      10       1        0  1  =    SEA-LEVEL PRESSURE OCEAN (MB)    (ANN  YEARS 1850-1895)
+ 
+    483 LABL         0  LABL         0      10       1        0  1  =    OCEAN-ATMOS CO2 FLUX (PG C/YR)   (ANN  YEARS 1850-1895)
+    485 LABL         0  LABL         0      10       1        0  1  =    DIC VIRTUAL FLUX (PG C/YR)       (ANN  YEARS 1850-1895)
+    487 LABL         0  LABL         0      10       1        0  1  =    PRIMARY PRODUCTION (PG C/YR)     (ANN  YEARS 1850-1895)
+    489 LABL         0  LABL         0      10       1        0  1  =    EXPORT FLUX ORGANIC (PG C/YR)    (ANN  YEARS 1850-1895)
+    491 LABL         0  LABL         0      10       1        0  1  =    EXPORT FLUX INORGANIC (PG C/YR)  (ANN  YEARS 1850-1895)
+    493 LABL         0  LABL         0      10       1        0  1  =    N2 FIXATION (TG N/YR)            (ANN  YEARS 1850-1895)
+    495 LABL         0  LABL         0      10       1        0  1  =    ORGANIC FLUX TO SEDS (PG C/YR)   (ANN  YEARS 1850-1895)
+    497 LABL         0  LABL         0      10       1        0  1  =    INORGANIC FLUX TO SEDS (PG C/YR) (ANN  YEARS 1850-1895)
+    499 LABL         0  LABL         0      10       1        0  1  =    SURFACE OCEAN PH                 (ANN  YEARS 1850-1895)
+
+    501 LABL         0  LABL         0      10       1        0  1  =    VEGETATION BIOMASS (PG C)        (ANN  YEARS 1850-1895)
+    503 LABL         0  LABL         0      10       1        0  1  =    LITTER MASS (PG C)               (ANN  YEARS 1850-1895)
+    505 LABL         0  LABL         0      10       1        0  1  =    SOIL CARBON MASS (PG C)          (ANN  YEARS 1850-1895)
+    507 LABL         0  LABL         0      10       1        0  1  =    GLOBAL BURNED AREA (KM2/YEAR)    (ANN  YEARS 1850-1895)
+    509 LABL         0  LABL         0      10       1        0  1  =    NET PRIM. PRODUCTIVITY (PG C/YR) (ANN  YEARS 1850-1895)
+    511 LABL         0  LABL         0      10       1        0  1  =    NET ECOS. PRODUCTIVITY (PG C/YR) (ANN  YEARS 1850-1895)
+    513 LABL         0  LABL         0      10       1        0  1  =    AUTOTROPHIC RESPIRATION (PG C/YR)(ANN  YEARS 1850-1895)
+    515 LABL         0  LABL         0      10       1        0  1  =    GROSS PRIM.PRODUCTIVITY (PG C/YR)(ANN  YEARS 1850-1895)
+    517 LABL         0  LABL         0      10       1        0  1  =    NET BIOME PRODUCTIVITY (PG C/YR) (ANN  YEARS 1850-1895)
+    519 LABL         0  LABL         0      10       1        0  1  =    LUC VEG. COMBUST. EMISS.(PG C/YR)(ANN  YEARS 1850-1895)
+    521 LABL         0  LABL         0      10       1        0  1  =    LUC LITTER INPUTS (PG C/YR)      (ANN  YEARS 1850-1895)
+    523 LABL         0  LABL         0      10       1        0  1  =    LUC SOIL CARBON INPUTS (PG C/YR) (ANN  YEARS 1850-1895)
+    525 LABL         0  LABL         0      10       1        0  1  =    SOIL CARBON RESPIRATION (PG C/YR)(ANN  YEARS 1850-1895)
+    527 LABL         0  LABL         0      10       1        0  1  =    LITTER TO SOIL C TRANSF.(PG C/YR)(ANN  YEARS 1850-1895)
+    529 LABL         0  LABL         0      10       1        0  1  =    LITTER FALL (PG C/YR)            (ANN  YEARS 1850-1895)
+    531 LABL         0  LABL         0      10       1        0  1  =    LITTER RESPIRATION (PG C/YR)     (ANN  YEARS 1850-1895)
+    533 LABL         0  LABL         0      10       1        0  1  =    FIRE EMISS. FROM LITTER (PG C/YR)(ANN  YEARS 1850-1895)
+    535 LABL         0  LABL         0      10       1        0  1  =    FIRE EMISS. FROM VEGET.(PG C/YR) (ANN  YEARS 1850-1895)
+</b></font>
+</pre>
+

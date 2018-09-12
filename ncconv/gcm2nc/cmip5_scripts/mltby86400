@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+# multiply input file by 100.
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+out=$3
+
+release inp
+access  inp ${pfx}_${inp}
+
+echo "              86400." | ccc xlin inp ${pfx}_${out}
+
+release inp

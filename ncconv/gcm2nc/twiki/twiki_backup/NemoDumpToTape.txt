@@ -1,0 +1,74 @@
+%META:TOPICINFO{author="WarrenLee" date="1528502166" format="1.1" reprev="1.5" version="1.5"}%
+---+ Dumping data to tape/deleting data off sitestore with maestro
+
+As part of the maestro suite, It is now possible to dump data produced by ocean only runs to tape, using [[http://hpc-archive.science.gc.ca/][hpcarchive]], and/or delete the data off sitestore (in $RUNPATH). This functionality can be launched as its own job (much like  [[NemoRTDonly][running an rtd only job]]), or as part of the full maestro suite, where it will dump/delete data according to the user's specifications as it is produced.
+
+*Warning:* to allow users to clear data that is no longer needed, or already archived, it is possible to delete files without archiving them.
+
+---++ Dump/Delete as part of the full maestro suite
+
+To use this functionality as part of the full suite, the steps to set up a run remains unchanged and the user should follow the steps laid out [[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/TechnicalDevelopmentConversion2017-nemo-maestro-instructions-steps][here]], but set the variables discussed below to their desired settings. Note that the default behaviour is to archive all the data files produced by the run, including the restart files, but not delete them off sitestore.
+
+*NOTE:*  there are some known problems with [[http://hpc-archive.science.gc.ca/][hpcarchive]] and that the dump/delete task may crash due to connections problems. If this occurs, simply resubmit the task. At the time of writing this (February 22, 2018) the occurrence of these problems has greatly decreased and this functionality is considered stable, nevertheless, if a crash happens, try to resubmit the task; if this doesn't fix the issue, feel free to contact [[mailto:clint.seinen@canada.ca][Clint Seinen]].
+
+---++ Dump/Delete only (for existing data)
+
+To use the dump/delete functionality for an existing run, lets say with a runid of =abc=, the user should go through the following steps (on the sci-network):
+   1. Navigate to =~/PRODUCTION/abc= (or where ever they would like to keep the dumpdel directory)
+   2. =setup-nemo -d runid=abc=
+   3. =cd abc-dumpdel/=
+   4. Compare the =experiment.cfg= file from the original experiment directory with the one in the current directory, and set the variables discussed below to match the desired settings
+      * note that if the user would like to only perform this on a subrange of the existing data, alter the =start= and =end= variables in =experiment.cfg=
+   5. =./bin/config-maestro=
+   6. =export SEQ_EXP_HOME=`pwd`=
+   7. =xflow= and submit
+
+---++ Pertinent variables and settings
+
+When using this functionality, users must consider the following settings in their =experiment.cfg= file:
+
+   * ==RUNID==
+      * Should have been already set properly from the setup-nemo command, but check...
+   * ==start==
+      * Set the start year:month
+   * ==end==
+      * Set the end year:month
+   * ==hall==
+      * Be sure to select either hall1 (if data is on sitestore1) or hall2 (if data is on sitestore2)
+   * ==nemo_dump==
+      * on/off (defaults to on)
+      * if set to on, maestro will archive data files laid out by ==nemo_dump_file_suff== and ==nemo_dump_file_freq== in chunks set by ==nemo_freq==
+   * ==nemo_dump_file_suff==
+      * lays out what file types (grid_T, icemod, etc..) will be archived (*note:* this list that must the same length as ==nemo_dump_file_freq==)
+      * when being used as part of the full suite, if a known config is given, then this list and ==nemo_dump_file_freq== are automatically populated to include *all* data files produced by the run.
+        The default, for example, does NOT have file types diad_T and ptrc_T, which would be standard in a CMOC run.
+   * ==nemo_dump_file_freq==
+      * lays out what file frequencies will be archived (i.e. 1 month averages, 5 days averages, etc.) 
+   * ==nemo_dump_rs==
+      * on/off (defaults to on)
+      * if set to on, maestro will archive restart files as well
+   * ==nemo_del==
+      * on/off (defaults to off)
+      * if set to on, maestro will delete the files laid out by ==nemo_del_file_suff== and ==nemo_del_file_freq==
+   * ==nemo_del_file_suff==
+      * lays out what file types will be deleted off sitestore (*note:* this list must be the same length as ==nemo_del_file_freq==)
+      * when being used as part of the full suite, with a known config, then this list and ==nemo_del_file_freq== are automatically populated to include *all* data files produced by the run
+   * ==nemo_del_file_freq==
+      * lays out what file frequencies will be deleted off sitestore
+   * ==nemo_del_rs==
+      * on/off (defaults to off)
+      * if set to on, then maestro deletes restart files off sitestore as well.
+
+---++ Archive structure
+
+As mentioned above, when data is dumped to tape, it is done so using [[http://hpc-archive.science.gc.ca/][hpcarchive]] and it is done so in a specific structure.  For each nemo chunk, the data to be archived is placed into a temporary directory identified by =${runid}_${NEMO_CHUNK_START_DATE}_${NEMO_CHUNK_END_DATE}/= and then archived with an archive name of =${runid}_${NEMO_CHUNK_START_DATE}_${NEMO_CHUNK_END_DATE}_DATEOFARCHIVING= where the date of archiving is specified in the julian date.
+
+To access the data that has been archived users can refer to [[http://hpc-archive.science.gc.ca/][hpcarchive documentation]], but a convenient wrapper has also been written called =hpcwrap=, which is described [[AccessTapeDataOnhpcarchive][here]].
+
+-- %USERSIG{ClintSeinen - 2018-01-06}%
+
+---++ Comments
+
+%COMMENT%
+
+%META:TOPICMOVED{by="ClintSeinen" date="1515534741" from="Main.NemoDumpToTapeOnly" to="Main.NemoDumpToTape"}%

@@ -1,0 +1,35 @@
+%META:TOPICINFO{author="YanjunJiao" date="1478566722" format="1.1" version="1.1"}%
+%META:TOPICPARENT{name="FAFMIPVariables"}%
+| [[FAFMIP_fx][fx]] | [[FAFMIP_Oclim][Oclim]] | [[FAFMIP_Oyr][Oyr]] | [[FAFMIP_Amon][Amon]] | [[FAFMIP_Omon][Omon]] | [[FAFMIP_Lmon][Lmon]] | [[FAFMIP_LImon][LImon]] | [[FAFMIP_OImon][OImon]] | [[FAFMIP_aero][aero]] | [[FAFMIP_day][day]] | [[FAFMIP_6hrLev][6hrLev]] | [[FAFMIP_6hrPlev][6hrPLev]] | [[FAFMIP_3hr][3hr]] | [[FAFMIP_cfMon][cfMon]] | [[FAFMIP_cfOff][cfOff]] | [[FAFMIP_cfDay][cfDay]] | [[FAFMIP_cf3hr][cf3hr]] | [[FAFMIP_cfSites][cfSites]] | 
+
+---+++ CMOR Table fx: Time-Invariant Fields
+
+---++++ on atmospheric grid
+
+Atmospheric and land fields may be submitted on a (single) grid of the modeling group's choosing. We expect most groups will elect to save output on the native grid. If data is "interpolated" to a different grid, it is important to preserve certain global mean properties (e.g., the total surface fluxes of heat, momentum, and water mass).
+
+%EDITTABLE{}% 
+%TABLE{tableborder='2' sort='off' caption='CMOR Table fx: Time-Invariant Fields on atmospheric grid'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Atmosphere Grid-Cell Area | m2 | areacella | cell_area || 1.00E+05 | 1.00E+12 | 1.00E+05 | 1.00E+12 || real | longitude latitude | atmos land || DATA_DESCRIPTION | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/areacella][areacella]] | areacella | Use =mkwght=; afrac*4*Pi*R^2 ||
+| Surface Altitude | m | orog | surface_altitude || -700 | 1.00E+04 |||| real | longitude latitude | atmos | area: areacella | PHIS DATA_DESCRIPTION | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/orog][orog]] | orog | PHIS/9.80616, set to 0 over ocean ||
+| Surface Altitude | m | orograw | surface_altitude || -700 | 1.00E+04 |||| real | longitude latitude | atmos | area: areacella |PHIS| gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/orograw][orograw]] | orograw | PHIS/9.80616, do not set to 0 over ocean ||
+| Land Area Fraction | % | sftlf | land_area_fraction || 0 | 100 |||| real | longitude latitude | atmos | area: areacella | DATA_DESCRIPTION | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/landfrac][landfrac]] | landfrac | (MASK==-1)*100 ||
+| Fraction of Grid Cell Covered with Glacier | % | sftgif | land_ice_area_fraction || 0 | 100 |||| real | longitude latitude | land | area: areacella | DATA_DESCRIPTION | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/glacier][glacier]] | glacier | (DPTH==0)*100 ||
+| Capacity of Soil to Store Water | kg m-2 | mrsofc | soil_moisture_content_at_field_capacity ||||||| real | longitude latitude | land | area: areacella | DATA_DESCRIPTION | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/soilstore][soilstore]] | porg | sum(DZ*PORG) ||
+| Maximum Root Depth | m | rootd | root_depth || 0 | 30 |||| real | longitude latitude | land | area: areacella | DATA_DESCRIPTION | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/maxroot][maxroot]] | rootd | max(ROOT) ||
+
+---++++ On ocean grid
+
+The WGOMD has recommended that all ocean fields be saved on the model's native ocean grid. Many groups will also elect to save the sea ice fields on the ocean grid. (The alternative is to save sea ice fields on the atmosphere grid.) If data is "interpolated" from its native grid, it is important to preserve certain global mean properties (e.g., the total surface fluxes of heat, momentum, and water mass into the ocean).
+
+%EDITTABLE{}% 
+%TABLE{tableborder='2' sort='off' caption='CMOR Table fx: Time-Invariant Fields on ocean grid'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Sea Floor Depth | m | deptho | sea_floor_depth_below_geoid || 0 | 10000 | 2000 | 5000 || real | longitude latitude | ocean | area: areacello | DATA_DESCRIPTION | gz | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/zbot][zbot]] | zbot | ZBOT ||
+| Ocean Grid-Cell Volume | m3 | volcello | ocean_volume || 1.00E+05 | 1.00E+15 | 1.00E+05 | 1.00E+15 || real | longitude latitude olevel | ocean || DATA_DESCRIPTION | gz | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/volcello][volcello]] | volcello | grido gz beta da dx dy dz, beta*da*dz ||
+| Ocean Grid-Cell Area | m2 | areacello | cell_area || 1.00E+05 | 1.00E+12 | 1.00E+05 | 1.00E+12 || real | longitude latitude | ocean || DATA_DESCRIPTION | gz | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/areacello][areacello]] | areacello | grido gz beta da dx dy dz, da ||
+| Sea Area Fraction | % | sftof | sea_area_fraction || 0 | 100 |||| real | longitude latitude | ocean | area: areacello | DATA_DESCRIPTION | gz | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/oceanfrac][oceanfrac]] | oceanfrac |||
+| Region Selection Index | 1 | basin | region || 1 | 10 |||| integer | longitude latitude | ocean | area: areacello | DATA_DESCRIPTION | gz | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/basin][basin]] | basin | use uwl_ar5_256x192_basin.001 ||
+| Upward Geothermal Heat Flux at Sea Floor | W m-2 | hfgeou | upward_geothermal_heat_flux_at_sea_floor | area: mean where sea ||||| up | real | longitude latitude | ocean | area: areacello |||||||
+| Ocean Model Cell Thickness | m | thkcello | cell_thickness | time: mean |||||| real | longitude latitude olevel | ocean | area: areacello volume: volcello | DATA_DESCRIPTION | gz | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/thkcello][thkcello]] | thkcello | grido gz beta da dx dy dz, beta*dz ||

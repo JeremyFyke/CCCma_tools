@@ -1,0 +1,20 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1390422474" format="1.1" reprev="1.36" version="1.36"}%
+%META:TOPICPARENT{name="PhysicsDevelopment"}%
+*Instructions*: To add an item to this "todo"-list, click on "Edit" at the bottom of the table and then click on "Add row". Fill out the field that describes the item and add names of relevant persons (if available). Include links to additional pages if necessary. Do not delete any items. The group will decide whether items can be taken off the list and will also make decisions regarding work priorities (in "comments"). Items will be archived <a href="AGCMChangesList">here</a> after the end of each model development cycle.
+
+%EDITTABLE{ header="|*N°*|*Short description*|*Comments*|*Author*|*Creation date*|" format="| row, -1 |textarea,3x80,new activity|text,20,run names|text,20,author|label,0,%SERVERTIME{"$day/$mon/$year"}%| " changerows="add" keywordmove="FINISHED|CANCELLED" moverows="topicend" keywordlock="LOCKED"}%
+| *N°* | *Short description* | *Comments* | *Author* | *Creation date* |
+| 1 | hybrid variable transformation for zero tracer concentration in the physics | meaning not clear | | 18/Apr/2012 |
+| 2 | single column model version | *high* priority, support of TKE development and MIP's (1 month) | | 26/Apr/2012 |
+| 3 | T47 version for chemistry and aerosol work | no longer critical | | 26/Apr/2012 |
+| 4 | Simplify radiation code in preparation for adding new changes | med. priority (1 month) | Cole, Li, Lazare | 18/Dec/2013 |
+| 5 | Supercomputer conversion (new computer in summer of 2015)? | next cycle | | 19/Dec/2013 |
+| 6 | Update COSP (cloud phase for CALIPSO and code format) | *high* priority (1 month) | Cole | 13/Jan/2014 |
+| 7 | Extension of diagnostic capabilities based on MIP's (CMIP5, MJO) | med. priority (1 month) | Cole | 13/Jan/2014 |
+| 8 | Fractional land mask, multiple physics columns | discussion/planning in context of CLASS/CTEM development | Lazare | 15/Jan/2014 |
+| 9 | Incorporate updates from CanESM-development | *high* priority (1 month) | Lazare | 15/Jan/2014 |
+| 10 | AGCM simulations with coupler and CTEM from initial conditions without need to customize restart files. | discussion/planning in context of CLASS/CTEM development | | 21/Jan/2014 |
+
+-- Main.KnutVonSalzen - 2012-04-17
+
+%META:FILEATTACHMENT{name="GCM15I_LW_FLUXES.pdf" attachment="GCM15I_LW_FLUXES.pdf" attr="" comment="" date="1296605158" path="GCM15I_LW_FLUXES.pdf" size="1378614" stream="GCM15I_LW_FLUXES.pdf" tmpFilename="/tmp/kaZZ8URYjm" user="KnutVonSalzen" version="1"}%

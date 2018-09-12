@@ -1,0 +1,41 @@
+%META:TOPICINFO{author="OlegSaenko" date="1340754148" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+ OGCM / Climate Meeting 26 June 2012 @13:15
+
+On the agenda:
+
+1) CanESM2 ocean vs NEMO comparison,
+
+2) NEMO forced with CanESM2 data, and
+
+3) Development of new coastline for our MOM-based OGCM.
+
+<strong><em>____________________________________________</em></strong>
+
+ACTION ITEMS:
+
+- Moving to ORCA1 and higher resolution in NEMO (DY);
+
+- Work on improved coasline in the current OGCM (WL);
+
+- Work on developing an improved representation of mesoscale and small-scale mixing in the ocean (OS,WM)
+
+<strong><em>____________________________________________</em></strong>
+
+Summary:
+
+- The default NEMO (on ORCA2 grid) simulates ocean heat transport and Atlantic overturning circulation that compare reasonably well with 
+the corresponding diagnostics in CanESM2 (and with obs.; see the attached pdf); 
+
+- When forced with the projected by CanESM2 surface climate anomalies,
+the ORCA2 NEMO simulates the upper ocean and sea ice response which appears to be largely consistent with that projected by CanESM2;
+
+- Our MOM-based OGCM will soon have an improved coastline, as allowed by its current resolution (see the attached pdf).
+
+  
+
+
+-- Main.OlegSaenko - 2012-06-26
+   * [[%ATTACHURL%/NEMO_forced_with_CCCma_data.pdf][NEMO_forced_with_CCCma_data.pdf]]: NEMO vs CanESM2 ocean, NEMO forced with CanESM2 data, etc
+
+%META:FILEATTACHMENT{name="NEMO_forced_with_CCCma_data.pdf" attachment="NEMO_forced_with_CCCma_data.pdf" attr="" comment="NEMO vs CanESM2 ocean, NEMO forced with CanESM2 data, etc" date="1340753325" path="NEMO_forced_with_CCCma_data.pdf" size="3855421" stream="NEMO_forced_with_CCCma_data.pdf" tmpFilename="/tmp/_lKT11h4sU" user="OlegSaenko" version="1"}%

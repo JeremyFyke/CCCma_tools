@@ -1,0 +1,10 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1387405207" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="PhysicsDevelopment"}%
+<img src="%ATTACHURLPATH%/fyfe_stratospheric_aerosol_changes_climate_2013.png" alt="none" width='600' />
+
+Data set for stratospheric aerosol optical depth described in a paper by <a href="%ATTACHURLPATH%/fyfe_stratospheric_aerosol_changes_climate_2013.pdf">Fyfe et al. (2013)</a>.
+
+-- Main.KnutVonSalzen - 2013-12-18
+
+%META:FILEATTACHMENT{name="fyfe_stratospheric_aerosol_changes_climate_2013.png" attachment="fyfe_stratospheric_aerosol_changes_climate_2013.png" attr="" comment="Volcanic AOD" date="1387404985" path="fyfe_stratospheric_aerosol_changes_climate_2013.png" size="69922" stream="fyfe_stratospheric_aerosol_changes_climate_2013.png" tmpFilename="/tmp/hiOEN3IKut" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="fyfe_stratospheric_aerosol_changes_climate_2013.pdf" attachment="fyfe_stratospheric_aerosol_changes_climate_2013.pdf" attr="" comment="Fyfe et al. (2013)" date="1387405206" path="fyfe_stratospheric_aerosol_changes_climate_2013.pdf" size="239805" stream="fyfe_stratospheric_aerosol_changes_climate_2013.pdf" tmpFilename="/tmp/q98o5gxw1X" user="KnutVonSalzen" version="1"}%

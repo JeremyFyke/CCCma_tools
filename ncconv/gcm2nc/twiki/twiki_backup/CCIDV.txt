@@ -1,0 +1,140 @@
+%META:TOPICINFO{author="AaronWebster" date="1262890940" format="1.1" version="1.9"}%
+---+ CCCma Interactive Data Viewer (CCIDV)  
+
+Thanks to IDL code provided by Ed Wiebe (SEOS) and work done by Bill Bird (co-op student at CCCma, Sep-Dec, 2008) under
+supervision of Mike Berkley and Vivek Arora, we now have our first generation IDL-based interactive data viewer. We currently
+have six licenses for IDL so no more than five people can simultaneously use CCIDV (because we expect John Fyfe to be using
+IDL all the time).
+
+This short Twiki page explains the basic functioning of CCIDV. Please provide your [[CCIDVComments][feedbacks and comments]]
+after you have given this a try.
+
+---++ Main Window  
+%TWISTY{showlink="SHOW this section" hidelink="HIDE this section" firststart="hide" remember="on"}%
+
+Type *ccidv* while on your *linux* machines to start interactive data viewer. In its current form CCIDV can only handle CCCma
+format binary files. Support for NetCDF files is not present at the moment. The welcome window (see below) shows the current
+list of files in your directory. When the user clicks on a CCCma format binary files (with GRID, TIME or ZONL variables) the right
+hand side window displays the alphabetical list of variables in that file.
+
+When you click on a file for which you don't have permissions or a file which is not a CCCma binary format file then the error
+message appear in the xterm window from which CCIDV was launched. It is usually a good idea to keep an eye on this xterm
+window for any other error messages as well.
+
+<img src="%PUBURL%/Main/VivekArora/ccidv_main_window.jpg"></img>
+
+%ENDTWISTY%
+---++ Viewer Window  
+%TWISTY{showlink="SHOW this section" hidelink="HIDE this section" firststart="hide" remember="on"}%
+
+Clicking on any of the variable names from a file in the right hand side column shows that variable in the viewer window.
+
+<img src="%ATTACHURL%/viewer-4.png"></img>
+
+The viewer window allows for following functionality.
+
+   1 Dimension Selectors (selection buttons to the left of the sliders) - These buttons select the active dimensions, and determine what data is passed into the pipeline and ultimately plotted. The selected dimensions are those which will comprise the axes of the data loaded. For example:
+      * Selecting "Latitude" and "Longitude" will produce the familiar 2d map at the selected timestep and level (if applicable). <br />
+      * Selecting "Latitude" and "Level" will produce a 2d cross-section at the selected longitude and timestep (if applicable). <br />
+      * Selecting only "Latitude" will produce a 1d plot of the cell's value across the selected longitude at the selected timestep and level
+      * Selecting only "Timestep" will produce a 1d time series of the cell at the selected latitude, longitude and level.
+      * Selecting three dimensions (Latitude/Longitude/Level or Latitude/Longitude/Time) will produce a 3d field, which cannot be plotted directly. Instead, a 3d field can be converted to a 2d or 1d field with pipeline filters (see "Pipeline Viewer" below). An example of this would be a 2d time average of a 3d Latitude/Longitude/Timestep field.<br />Note that selecting Timestep and Level together is not currently supported, and will be ignored by the viewer.<br />
+   1 Dimension Sliders - The time and level sliders at the top left of the viewing window allow selection of different levels and timesteps (if available) for the current variable. Dimensions that have been selected as axes will have their sliders grayed out (since all values from the dimension will be plotted).<br />
+   1 "Plot" Button - Reloads the current field and refreshes all selected pipeline filters (see "Pipeline Editor" below).
+   1 "Preferences" Button - Opens the preferences dialog (see below) to allow configuration of plot visualization parameters.
+   1 "Save/Load Preferences" - Plotting preferences can be saved for later use. The file generated is a binary IDL SAV file.
+   1 "Pipeline" Button - Opens the Pipeline Editor to allow configuration of pre-plot filters (explained below).
+   1 Colour Table Selection (Dropdown list at top right) - Selects a colour palette for plotting.
+   1 "Animate" Button - Opens the animation dialog to save series of plots (for example, on a time axis or a level axis) as an MPEG file using IDL's standard, not so great, animation functionality. This is similar to animation functionality in IDPro.
+   1 "Show Landmask" selector - Toggles the landmask overlay (2D fields only). The process by which the landmask is loaded is as follows:<br />
+      * If a "MASK" or "GC" field exists in the current file, that field is used as the land mask by default
+      * If such a field cannot be found in the current file, a default land mask, corresponding to the resolution of the current field, will be loaded from the CCIDV directory. The land masks used currently are 94x48 and 128x64.
+      * For ocean variables no model land mask is shown because there resolutions are different. This will have to be addressed later. But people looking at ocean variables may choose to switch on the continental edges by toggling the "Draw Continents" selector (which doesn't work perfectly with the "Cyclic Displacement" feature in the preferences dialog box at the moment).
+   1 Plot Area - The appearance of the plot area (plotting style, scale, etc.) is set within the Preferences menu. To zoom in on a sub-area of the current plot, hold down the right mouse button and drag to select an area. To unzoom click the left mouse button anywhere on the plot.
+
+Note also that when the mouse is kept over the plot window the corresponding value of the variable is shown in the top right hand side location as well.
+
+%ENDTWISTY%
+---++ Preferences Dialog Box  
+%TWISTY{showlink="SHOW this section" hidelink="HIDE this section" firststart="hide" remember="on"}%
+
+The preferences dialog box allows the configuration of plot visualization parameters.
+
+<img src="%ATTACHURL%/prefs_viewer2.png"></img>
+
+   1 "Hold Scale" toggle - Suppress automatic minimum/maximum calculation when changing level/timestep. When this is enabled, the scale used for the currently plotted field will be retained if the level or timestep is changed.
+   1 "Logarithmic Levels" - Enable logarithmic spacing of contour levels. This feature does produce the intended effect, but currently the results (specifically, the colour bar at the bottom of the plot) are not aesthetically pleasing.
+   1 "Show Colour Bar" - Toggle the display of the colour legend underneath the plot.
+   1 "User levels" toggle - Allow manual configuration of minimum and maximum values.
+      * "Min. Contour" - The minimum value to be plotted
+      * "Max. Contour" - The maximum value to be plotted
+      * Note that any value outside the range defined by Min. Contour &amp; Max. Contour will appear as an undefined value in the plot (and thus coloured black). Standard CCCma missing values (1E+38) are shown as black.
+   1 "Number of intervals" - The total number of gradients used in the plot. The higher this number the more smoother the transitions between the colours.
+   1 Plot-style selector (Dropdown list at top right) - Select a plotting style:
+      * ccontour - Filled colour contour.
+      * bwcontour - Filled monochrome contour with outline and contour labels.<br />
+      * ccontourline - Filled colour contour with outline and contour labels.
+      * cline - Unfilled colour contour with outline and contour labels.
+      * box - Filled cell plot.
+   1 "Line Thickness" (outline plots only) - Thickness of outlines.
+   1 "Label intervals" (labelled plots only) - Interval between labels. A value of 2 will put a label at every 2nd contour level.
+   1 "Use Custom Plot Title" - Manually override the plot title. (Title will be replaced with whatever you type into the box at the right)
+   1 "X/Y Axis Title" - Manually override the X/Y Axis titles. If these text boxes are non-empty, their contents will override the corresponding title. Otherwise, the default title will be used.
+   1 "Use Custom Plot Title" - Manually override the label for the colour bar of the plot. This can be used to add units to the color bar (e.g., Kg C/m2).
+   1 "Write Animation Frames" - When this option is enabled and when an animation is created, the individual frames of the animation will each be written to disk as PNG files, in addition to creating an MPEG file of the animation. When this option is disabled, only the MPG file will be created.
+   1 "Animation Axis" - Select the axis along which the animation should be made. In most cases, this will likely be the Time axis.
+
+%ENDTWISTY%
+---++ Pipeline Editor  
+%TWISTY{showlink="SHOW this section" hidelink="HIDE this section" firststart="hide" remember="on"}%
+To provide a flexible method of manipulating input data for plotting, a *"pipeline"* of filter objects is used to incrementally manipulate the data. The filters, for example, can be used 
+to plot the difference, sum or product of two variables, apply a XLIN type function on your variable, take zonal average of your variable and so on as explained below. The idea here
+is that people can write their own filters or more standard filters can be written to manipulate the data. Click on the pipeline button to manipulate data with filters. <br /> 
+
+<img src="%PUBURL%/Main/CCIDV/pipeline_new.png"></img>
+
+To add a filter in the pipeline listing, double click on its name. Once the filter is seen in the "Current Pipeline" listing double click on it to bring up a configuration applet. Note that some filters (e.g. Zonal Average) are not configurable and do not have an associated configuration applet.
+
+   1 "Current Pipeline" listing - This is the list of filters currently in use. When the field is plotted, the initial input field (loaded from a CCCma binary file) will be provided as input to the first filter in the list. The output from that filter will then be provided as input to the next filter in the list, and so on, until the end of the list is reached, at which point the output from the final filter will be plotted in the viewer when the plot button is clicked. <br />
+   1 "Add Filter" listing - This is a list of pre-compiled filter modules. To create an instance of a filter in this list, double click on its name to add it to the end of the current pipeline listing.
+   1 "Custom Type" field - This allows the use of custom filters provided by the user (Documentation forthcoming)
+   1 Up/Down buttons - These buttons move the currently selected filter up or down the filter chain.
+   1 Del button - Remove the currently selected filter from the list.
+   1 Save button - Saves the contents of the current pipeline (including all settings) to an IDL binary file.
+   1 Load button - Loads a previously saved pipeline file. Note that loading a saved pipeline will clear the current pipeline.
+
+<noautolink>
+---+++ Notes on Filters  
+
+   * Most filters expect to recieve a certain type of input. This is represented beside the filter's name in the Add Filter list:
+      * "(2d =&gt; 1d)" denotes a filter that expects a 2-dimensional grid as input, and produces a 1-dimensional field as output.
+      * "(2d/1d =&gt; 2d/1d)" denotes a filter that can accept either a 2d or 1d field, and will produce a field with the same number of dimensions as its input.
+      * "(FieldArray =&gt; 2d/1d)" denotes a filter that accepts an array of either 2d or 1d fields, and produces a single field with the same number of dimensions as the input fields. (See below for more information on FieldArrays)<br />
+      * "(2d/1d =&gt; FieldArray)" denotes a filter that accepts a 2d or 1d field and produces an array of fields, each with the same number of dimensions as the input field.
+      * "(n-dim =&gt; n-dim)" denotes a filter that can accept a field with any number of dimensions, and will return a field with the same number of dimensions
+      * "(n-dim =&gt; (n-1)-dim)" denotes a filter that can accept a field with any number of dimensions, and will return a field with one dimension less
+   * If the input provided to a filter does not meet the requirements, the filter will do nothing, and simply pass the data it recieved on to the next filter.
+
+---+++ Provided Filters  
+
+   * Zonal Average - Given a 2d grid, calculates the zonal average
+   * XLIN - Identical in behavior to the CCCma XLIN utility (Y = a.X + b). Parameters can be set in the configuration panel (by double clicking on the filter)
+   * Scalar Mask - Set values matching the provided criteria (set in the configuration applet) as undefined (which are then plotted as black).
+   * Clamp - Given a minimum and maximum value, the Clamp filter sets all values above the maximum to the maximum value, and all values below the minimum to the minimum value. This is useful to adjust the scale of the color plot.
+   * CCCma Field Reader - Loads a second field from a CCCma binary file and puts it into a FieldArray with the field provided by the pipeline input.
+   * Difference/Sum/Product/Division - Given a FieldArray containing two fields (presumably created by a CCCma Field Reader filter), these filters produce a single field containing the difference/sum/product/quotient of the two fields. In the case of difference and division, the order of operations can be configured in the configuration applet for the filter.
+   * Field Mask - Given a FieldArray containing two fields, this filter uses one field as a mask for the other.
+   * Hovmuller - Given a 3-dimensional field (presumably latitude-longitude-time), this filter generates a 2d Hovmuller plot of zonal-average over time. It is recommended that the "Use Y Indices" option in the preferences menu be enabled when using this filter, to remedy a "choppy" effect associated with using the timestep numbers as the Y-axis.
+   * Zonally Averaged Cross Section - Given a 3-dimensional field (presumably latitude-longitude-level), this filter generates a 2d cross-section of the zonal average of each level.
+   * TIMEAVG - Given a 3d field (latitude-longitude-time), this filter generates a single 2d field containing the time average.
+   * "Pipeline" - This is a pipeline object, which can be recursively added as a filter to the current pipeline. The configuration applet for this filter is a pipeline viewer. This is useful for loading previously saved pipelines as a component of a current pipeline, and allows commonly used configurations (for example, a scalar mask followed by a zonal average filter) to be easily inserted into other configurations.
+   * Write ASCII File - This filter writes an ASCII file (the name of which can be set in the configuration applet) containing the data it recieves. If it recieves a 1d field, the data will be written with one value per line. If it recieves a 2d field, the data will be written as an ASCII grid, with row 1 on the first line. Note that row 1 corresponds to the southern extremity of global maps.
+
+---+++ Custom Filters
+   * [[CCIDVFilters][Custom Filter Documentation]]
+</noautolink>
+%ENDTWISTY%
+
+%META:FILEATTACHMENT{name="viewer-4.png" attr="h" autoattached="1" comment="" date="1229464664" path="viewer-4.png" size="59517" user="Main.BillBird" version="2"}%
+%META:FILEATTACHMENT{name="prefs_viewer2.png" attr="h" autoattached="1" comment="" date="1229464061" path="prefs_viewer2.png" size="23037" user="Main.BillBird" version="1"}%
+%META:FILEATTACHMENT{name="pipeline_new.png" attr="h" autoattached="1" comment="" date="1229118260" path="pipeline_new.png" size="15743" user="Main.BillBird" version="1"}%

@@ -1,0 +1,35 @@
+%META:TOPICINFO{author="OlegSaenko" date="1348610703" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+ OGCM / Climate Meeting 11 Sept. 2012 @13:15
+
+On the agenda:
+
+1) Sensitivity to horizontal viscosity NEMO ORCA1,
+
+2) First OGCM4.2 run with new land configuration and 
+
+3) Progress on fractional land mask in the AGCM
+
+<strong><em>____________________________________________</em></strong>
+
+ACTION ITEMS:
+
+- Moving to flux forcing in NEMO ORCA1; first observed and then from the CanESM2 (DY);
+
+- Testing the sensitivity of OGCM4.2 to the rate of Mediterranean Sea - Atlantic exchange and also to the transport through the Canadian Archipelago (WL);
+
+- Continue working on improved representation of mesoscale and small-scale mixing in the ocean (OS,WM)
+
+<strong><em>____________________________________________</em></strong>
+
+Summary:
+
+- Moving to higher (ORCA1) resolution (Duo) has allowed us to significantly reduce the horizontal viscosity in the NEMO. This substantially improved ocean circulation (see the attached pdf). Next step (towards coupling it to the AGCM) is to run NEMO ORCA1 in the so-called flux mode, including by using heat/water/momentum fluxes directly from the CanESM2 and/or AGCM (on our grid). 
+
+- Relaxing the constrain imposed by the atmosphere grid on the continental mask (Warren) has allowed us to explicitly simulated the transport of mass through the Canadian Archipelago and the Med. Sea - Atlantic exchange. Work is underway where Warren  is trying to adjust ocean bathymetry in several places. This is needed to make sure that we have 1) some deep water formation in the GIN Sea, 2) more realistic representation of the Med. Sea - Atlantic exchange, and 3) weaker inflow of Kuroshio waters into the Sea of Japan. These modifications are needed to reduce the possibility of regional SST biases upon coupling. 
+
+
+-- Main.OlegSaenko - 2012-09-25
+   * [[%ATTACHURL%/NEMO_OGCM4.2_analysis.pdf][NEMO_OGCM4.2_analysis.pdf]]: Analysis of preliminary NEMO ORCA1 and OGCM4.2 runs
+
+%META:FILEATTACHMENT{name="NEMO_OGCM4.2_analysis.pdf" attachment="NEMO_OGCM4.2_analysis.pdf" attr="" comment="Analysis of preliminary NEMO ORCA1 and OGCM4.2 runs" date="1348610703" path="NEMO_OGCM4.2_analysis.pdf" size="1721446" stream="NEMO_OGCM4.2_analysis.pdf" tmpFilename="/tmp/4Y7iH2whT3" user="OlegSaenko" version="1"}%

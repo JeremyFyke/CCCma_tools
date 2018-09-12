@@ -1,0 +1,10 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1296603643" format="1.1" version="1.1"}%
+%META:TOPICPARENT{name="PhysicsDevelopment"}%
+---+!! <nop>AGCMPhysics
+
+   * Member list: 
+      * Set GROUP = Main.KnutVonSalzen, Main.Others...
+   * Persons/group who can change the list: 
+      * Set ALLOWTOPICCHANGE = AGCMPhysics
+
+__%MAKETEXT{"Related topics:"}%__ %WIKIUSERSTOPIC%, TWikiGroups, %TWIKIWEB%.TWikiAccessControl

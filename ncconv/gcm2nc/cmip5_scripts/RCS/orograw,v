@@ -1,0 +1,80 @@
+head	1.2;
+access;
+symbols;
+locks
+	acrnesm:1.2; strict;
+comment	@# @;
+
+
+1.2
+date	2014.02.28.00.05.02;	author acrnesm;	state Exp;
+branches;
+next	1.1;
+
+1.1
+date	2013.06.05.18.10.33;	author acrnesm;	state Exp;
+branches;
+next	;
+
+
+desc
+@@
+
+
+1.2
+log
+@modified to use model phis.
+@
+text
+@#!/bin/sh
+set -e
+# compute surface altitude, m
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+phis=$2
+out=$3
+
+release phis
+access  phis ${pfx}_${phis}
+
+echo "C*XLIN       9.80616        0.         1" | ccc xlin phis ${pfx}_${out} 
+
+release phis
+@
+
+
+1.1
+log
+@Initial revision
+@
+text
+@d5 1
+a5 1
+if [ $# -ne 4 ] ; then
+d12 1
+a12 2
+desc=$3
+out=$4
+d14 2
+a15 3
+release phis desc
+access  phis  ${pfx}_${phis}
+access  desc  ${pfx}_${desc}
+d17 1
+a17 7
+echo "C*RCOPY            1         1" | ccc rcopy phis phis1
+echo "C*XLIN       9.80616        0.         1" | ccc xlin phis1 zs
+echo "C*SELECT.  STEP         0         0    1         1    1 NAME MASK" | ccc select desc mask
+# set to 0 over oceans, lakes are unchanged
+echo "C* FMSKPLT        -1 NEXT   NE      0.00    1     0.E00    1    1" | ccc fmskplt zs ${pfx}_${out} mask
+# # this set 0 over lakes as well
+# echo "C* FMSKPLT        -1 NEXT   EQ      -1.0    1     0.E00    1    1" | ccc fmskplt zs ${pfx}_${out} mask
+d19 1
+a19 1
+release phis desc phis1 zs mask
+@

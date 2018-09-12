@@ -1,0 +1,59 @@
+%META:TOPICINFO{author="WarrenLee" date="1228503932" format="1.1" version="1.4"}%
+%META:TOPICPARENT{name="CarbonClimate"}%
+
+<font color="black"></font>
+<verbatim>
+Re:     Restart File Modifications
+ Date:   November 2008
+ From:   Warren Lee
+
+
+To determine what needs to be changed going from the T47 CanESM1 run 'CAO'
+to a T63 version utilizing the T63 code from the non-carbon T63  CanCM3.8 run 'CGO'
+we need to sort out variables in the restarts, which also gives us some ideas of the code
+ that needs to be modified.
+
+
+* AGCM restart differences:
+
+We need to get a modified PARM/PARC set of records, if we can't use the
+ ones from the current T63 AGO run. For now, I am assuming if there is a
+ match in AGCM RS file records between the CAO and AGO runs, then it is 
+not a problem.
+
+    Need 3D fields:
+
+        X001
+        XM001
+        W001
+
+    Need 2d Fields:
+
+        XS01
+        XT01
+        XK01
+        XL01
+        VI01
+        AA
+        OFSL
+        PHIS
+        PMSL
+        PSLL
+        SWML
+        XF01
+        ARCS - CTEM variable, put this equal to zero.
+        ARCG - CTEM variable, put this equal to zero.
+
+
+* CGCM restart differences:
+
+* OGCM restart differences:
+
+
+* These were determined by using scripts in:
+    
+      /home/cbn/Notes/restart_conversion
+
+</verbatim>
+
+<font color="black"> *-- WarrenLee - 24 Nov 2008* </font>

@@ -1,0 +1,382 @@
+%META:TOPICINFO{author="YumengWang" date="1424910282" format="1.1" reprev="1.33" version="1.33"}%
+<!--
+   * Set ALLOWTOPICCHANGE = VivekArora, JamesPardey, LarrySolheim, MikeBerkley, YumengWang
+   * Set cbnpath = http://wiki.cccma.ec.gc.ca/~acrncbn/science_summary_database_bkup/
+   * Set PAGETITLE = Update Manager and Director Information
+   * Set Message = %URLPARAM{"message"}%
+   * Set COLOR1=E0EEE0
+   * Set COLOR2=D0DED0
+   * Set UNSETABLE = %IF{"'%WIKINAME%' ingroup 'SciSummDbGroup'" then="" else="disabled=disabled"}%
+
+   Note: To edit the users who can change who is manager, director, or assistant, please visit the SciSummDbGroup page
+   (currently: http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/SciSummDbGroup)
+-->
+
+%INCLUDE{ "ArticleDbTestingAddNew2" section="MenuBar" }%
+
+
+
+
+
+<style type="text/css">
+input
+{
+color: #006600;
+background: #ffffff;
+border: 1px solid #777777;
+font-size:14px;
+font-weight:bold;
+z-index:50
+}
+input[disabled]
+{
+background: #777777;
+}
+option
+{
+color: #000000;
+background: #fee3ad;
+border: 1px solid #777777;
+font-size:14px;
+font-weight:bold;
+}
+textarea
+{
+border-color: black;
+border-style: solid;
+border-width: thin;
+padding: 3px;
+font-size:14px;
+font-weight:bold;
+}
+.message
+{
+font-size:200%;
+color:#EE4444;
+}
+.ident
+{
+font-weight:bold;
+}
+.topcell
+{
+width:400px;
+}
+.topcell div
+{
+width:250px;
+background-color:#D0E0DF;
+}
+.buttonholder
+{
+position:relative;
+}
+.inputabove
+{
+position:relative;
+}
+.imgfg
+{
+z-index:0;
+position:absolute;
+left:110px;
+top:10.5px;
+}
+.arrowbg
+{
+filter: alpha(opacity=0);
+z-index:0;
+opacity:0;
+position:absolute;
+left:107px;
+top:10.5px;
+}
+.secondrow
+{
+position:relative;
+z-index:-0;
+}
+.forkholder
+{
+position:absolute;
+width:200px;
+height:125px;
+top:-60px;
+left:340px;
+}
+.intheading
+{
+font-size:22px;
+/*width:380px;*/
+padding:3px;
+}
+.note
+{
+font-size:12px;
+/*width:380px;*/
+padding:3px;
+}
+.intheading span
+{
+background-color:#D0DED0;
+}
+.intheading span:last-child
+{
+padding-right: 10px;
+}
+:target
+{
+color: #0077FF;
+}
+.loginErrorMessage
+{
+width: 80%;
+background-color: #DAE0E5;
+font-size: 26px;
+padding: 8px;
+border: 2px solid #880000;
+}
+.margins
+{
+margin-left:auto;
+margin-right:auto;
+}
+</style>
+
+
+<center>
+
+%IF{"'%WIKINAME%'='TWikiGuest'" then="<div class=loginErrorMessage>You must be <a href='#' onclick='LogInandReload(); return false'>logged in</a> to edit users with proper permissions</div>" else=""}%
+
+---++  <font color="#004400"> Edit current Manager's and Director's info or add a new one.</font>
+%IF{"defined 'message'" then="<font class=message> %URLPARAM{"message"}% </font>"}%
+</center>
+<form action=http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/Vivek/science_summary_database_bkup/updateAuth1.py>
+<center>
+<!--
+Hidden form value here, for submitting to the form, and for javascript to interact with the outside world. 
+-->
+<input type='hidden' value='%WIKINAME%' name='userwiki' id='userwiki'>
+<input type='hidden' value='' name='timestamp' id='timestamp'>
+<input type='hidden' value='FALSE' name='editmode' id='editmode'>
+<input type='hidden' value='' name='seluser' id='seluser'>
+<input type='hidden' value='NONE' name='buttonselected' id='buttonselected'>
+
+<h1 id=errormessage></h1>
+
+<input type="button" value="Click to reload users" onClick="auth_load()">
+</center>
+<table class="margins" width=800px border=0 bgcolor='#%COLOR1%'>
+<tr>
+<td colspan=3>
+<div class="intheading"> <span>1: At present</span> </div><br>
+</td>
+</tr>
+<tr class='headline'>
+<td class='topcell' width=60%><div>Current User:</div></td>
+<td  width=2%></td>
+<td class='topcell' width=38%><div>Current Translation Facilitator:</div></td>
+</tr>
+<tr>
+<td>
+<font class='ident'>Name:</font>
+<span class='dbdata' id="cName"></span><br>
+<font class='ident'>Email:</font>
+<span class='dbdata' id ="cEmail"></span><br>
+<font class='ident'>Twiki name:</font>
+<span class='dbdata' id="cTwiki"></span><br>
+<font class='ident'> Division:</font>
+<span class='dbdata' id="cDivision"></span>
+</td>
+<td></td>
+<td>
+<font class='ident'>Known as Translator</font><br>
+<font class='ident'>Name:</font>
+<span class='dbdata' id="tName"></span><br>
+<font class='ident'>Email:</font>
+<span class='dbdata' id ="tEmail"></span><br>
+<font class='ident'>Twiki name:</font>
+<span class='dbdata' id="tTwiki"></span><br>
+</td>
+
+
+</tr>
+<tr class='headline'>
+<td class='topcell'><div>Current Director's Assistant:</div></td>
+<td></td>
+<td class='topcell'><div>Current Director:</div></td>
+</tr>
+<tr>
+<td>
+<font class='ident'>Name:</font>
+<span class='dbdata' id="aName"></span><br>
+<font class='ident'>Email:</font>
+<span class='dbdata' id ="aEmail"></span><br>
+<font class='ident'>Twiki name:</font>
+<span class='dbdata' id="aTwiki"></span><br>
+</td>
+<td></td>
+<td>
+<font class='ident'>Name:</font>
+<span class='dbdata' id="dName"></span><br>
+<font class='ident'>Email:</font>
+<span class='dbdata' id ="dEmail"></span><br>
+<font class='ident'>Twiki name:</font>
+<span class='dbdata' id="dTwiki"></span><br>
+</td>
+</tr>
+
+<tr class='headline'>
+<td class='topcell'><div>Current Manager of CCCma:</div></td>
+<td></td>
+<td class='topcell'><div>Current Manager of CDAS:</div></td>
+</tr>
+<tr>
+<td>
+<font class='ident'>Name:</font>
+<span class='dbdata' id="mName"></span><br>
+<font class='ident'>Email:</font>
+<span class='dbdata' id ="mEmail"></span><br>
+<font class='ident'>Twiki name:</font>
+<span class='dbdata' id="mTwiki"></span><br>
+<font class='ident'> Division:</font>
+<span class='dbdata' id="mDivision"></span>
+</td>
+<td></td>
+<td>
+<font class='ident'>Name:</font>
+<span class='dbdata' id="mtwoName"></span><br>
+<font class='ident'>Email:</font>
+<span class='dbdata' id ="mtwoEmail"></span><br>
+<font class='ident'>Twiki name:</font>
+<span class='dbdata' id="mtwoTwiki"></span><br>
+<font class='ident'> Division:</font>
+<span class='dbdata' id="mtwoDivision"></span>
+</td>
+</tr>
+
+</tr>
+<tr class='headline'>
+<td class='topcell'><div>Current Manager of CPS:</div></td>
+<td></td>
+<td class='topcell'><div>Current Manager of CCMR:</div></td>
+</tr>
+<tr>
+<td>
+<font class='ident'>Name:</font>
+<span class='dbdata' id="mthreeName"></span><br>
+<font class='ident'>Email:</font>
+<span class='dbdata' id ="mthreeEmail"></span><br>
+<font class='ident'>Twiki name:</font>
+<span class='dbdata' id="mthreeTwiki"></span><br>
+<font class='ident'> Division:</font>
+<span class='dbdata' id="mthreeDivision"></span>
+</td>
+<td></td>
+<td>
+<font class='ident'>Name:</font>
+<span class='dbdata' id="mfourName"></span><br>
+<font class='ident'>Email:</font>
+<span class='dbdata' id ="mfourEmail"></span><br>
+<font class='ident'>Twiki name:</font>
+<span class='dbdata' id="mfourTwiki"></span><br>
+<font class='ident'> Division:</font>
+<span class='dbdata' id="mfourDivision"></span>
+</td>
+</tr>
+
+<td colspan=3><br>
+<div class="intheading"><span> 2: Select a new Manager/Director/Director's assistant/Translation facilitator</span></div><br>
+</td>
+
+<tr><td colspan=3><select id="authSelect" name="authSelect" onChange="selectPerson(this);">
+<option value="">Select to edit information or choose a new role for ..</option>
+</select><br></td></tr>
+
+<tr>
+<td>
+<!--
+<div class="secondrow"><img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ArticleDbTestingUpdateAuthorities2/arrow_1.png" class="forkholder"></img></div>
+-->
+<font class='ident'>Name: </font><span id="sName"></span><br>
+<font class='ident'>Email: </font><span id ="sEmail"></span><br>
+<font class='ident'>Twiki: </font><span id="sTwiki"></span><br>
+<font class='ident'>Division: </font><span id="sDivision"></span></td>
+
+<td valign="top">
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ArticleDbTestingUpdateAuthorities2/arrow_1.png" width=40 height=88>
+</td>
+
+<td valign="top" align=left ><div align="left"><select onchange=disabled>
+<span style="z-index:10; display:inline-block;">
+<option value="">Select this person as ......</option>
+<option value="<"input type="submit" %UNSETABLE% name="changeDirector" id="changeDirector" onclick="return submitChangeDirector();">Director</option>
+<option value="<input type="submit" %UNSETABLE% name="changeTranslator" id="changeTranslator" onclick="return submitChangeTranslator();">Translation facilitator</option>
+<option value="<input type="submit" %UNSETABLE% name="changeAssist" id="changeAssist" onclick="return submitChangeAssist();">Director's Assistant</option>
+<option value="input type="submit" %UNSETABLE% name="changeManager" id="changeManager" onclick="return submitChangeManager();">CCCma's Manager</option>
+<option value="input type="submit" %UNSETABLE% name="changeManagertwo" id="changeManagertwo" onclick="return submitChangeManagertwo();">CDAS's Manager</option>
+<option value="input type="submit" %UNSETABLE% name="changeManagerthree" id="changeManagerthree" onclick="return submitChangeManagerthree();">CPS's Manager</option>
+<option value="input type="submit" %UNSETABLE% name="changeManagerfour" id="changeManagerfour" onclick="return submitChangeManagerfour();">CCMR's Manager</option>
+</select>
+</span>
+<input type="submit" class='inputabove' %UNSETABLE% value="Select new role">
+<br><br><br><div class='buttonholder' valign=top><img id="imgfg" class="imgfg" src='%ATTACHURL%/arrow_2.png'><img id="arrowbg" class="arrowbg" src='%ATTACHURL%/ArrowDownBG1.png'><input type="button" class="inputabove" value="Click here to edit this person’s info!"  name="authEdit" id="authEdit" onclick="editSelected()"></div>
+</td></tr>
+
+<tr>
+<td width=400px %IF{"'%WIKINAME%'='TWikiGuest'" then='' else='id=addAnchor'}%>
+<div class="buttonholder"><br><div class="intheading" style={position:absolute;}><span> 3: </span><span id="addedit">Add new user</span></div></div><br>
+</td>
+<td colspan=2>
+</td>
+</tr>
+
+<tr>
+<td colspan=3>
+<span style="display: inline-block; width:100px">Name: </span>&nbsp;<input value="" id="authname" name="authname" size=42 charset=iso-8859-1><br>
+<span style="display: inline-block; width:100px">Email: </span>&nbsp;<input value="" id="authemail" name="authemail" size=42 charset=iso-8859-1><br>
+<span style="display: inline-block; width:100px">TWikiName: </span>&nbsp;<input value="" id="authtwiki" name="authtwiki" size=42 charset=iso-8859-1><br>
+<span style="display: inline-block; width:100px">Division: </span><span style="#006600">
+<select id="authdivision" name="authdivision" onchange=disabled>
+<option value="">Select your division if you are associated with one</option>
+<option value="Canadian Centre for Climate Modelling and Analysis">Canadian Centre for Climate Modelling and Analysis</option>
+<option value="Climate Data and Analysis Section">Climate Data and Analysis Section</option>
+<option value="Climate Processes Section">Climate Processes Section</option>
+<option value="Climate Chemistry Measurements and Research">Climate Chemistry Measurements and Research</option>
+</select></span>
+<br>
+<br>
+<div class="note"> <span style="font-weight:bold;">Note: Canadian Centre for Climate Modelling and Analysis (CCCma), Climate Data and Analysis Section (CDAS), Climate Processes Section (CPS) or Climate Chemistry Measurements and Research (CCMR).</span> </div><br>
+</td>
+</tr>
+
+<tr>
+<td text-align=right>
+<input type="submit" value="Add new user" id="addeditbutton" name="addedit" onclick="return submitAddEdit()">
+</td>
+
+<td text-align=right align=right colspan=2>
+<input type="button" value="Clear form to add new Manager/Director" id="clear" name="clear" onclick="clearForm()">
+</td>
+</tr>
+</table>
+</form>
+
+
+<script>
+LogInandReload = function () {
+    window.open('http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/login/Main/PageReloader?origurl=/cgi-bin/twiki/view/Main/PageReloader')
+}
+</script>
+
+<script type="text/javascript" src="%cbnpath%loaduserxml1.js"></script>
+<script type="text/javascript" src="%cbnpath%auth_change_page1.js"></script> 
+<!-- <script type "text/javascript" src="%cbnpath%authoritiesform.js"></script> -->
+
+
+%META:FILEATTACHMENT{name="ArrowDown.png" attachment="ArrowDown.png" attr="" comment="" date="1424811052" path="ArrowDown.png" size="5518" user="YumengWang" version="1"}%
+%META:FILEATTACHMENT{name="ArrowDown1.png" attachment="ArrowDown1.png" attr="" comment="" date="1424819649" path="ArrowDown1.png" size="4863" user="YumengWang" version="10"}%
+%META:FILEATTACHMENT{name="ArrowDownBG1.png" attachment="ArrowDownBG1.png" attr="" comment="" date="1424907255" path="ArrowDownBG1.png" size="18967" user="VivekArora" version="4"}%
+%META:FILEATTACHMENT{name="Sideways1.png" attachment="Sideways1.png" attr="" comment="" date="1424821509" path="Sideways1.png" size="2425" user="YumengWang" version="12"}%
+%META:FILEATTACHMENT{name="arrow_1.png" attachment="arrow_1.png" attr="" comment="" date="1424907075" path="arrow_1.png" size="18854" user="VivekArora" version="3"}%
+%META:FILEATTACHMENT{name="arrow_2.png" attachment="arrow_2.png" attr="" comment="" date="1424907087" path="arrow_2.png" size="18884" user="VivekArora" version="3"}%

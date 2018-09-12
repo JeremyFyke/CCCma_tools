@@ -1,0 +1,11 @@
+%META:TOPICINFO{author="AaronWebster" date="1276130224" format="1.1" reprev="1.22" version="1.22"}%
+---+++Current Projects
+<ul>
+<li>[[AaronMonitorRuns][Run Diagnostics]]
+<li>[[StandardDevComp][Standard deviations of selected quantities for free and fixed CO2 runs]]
+<li>[[WetLands][WetLands]]
+<li>[[CView][CView Manual]]
+<li>[[SmallTasks][SmallTasks]]
+</ul>
+
+%META:FILEATTACHMENT{name="control_transient_comparison.xls" attachment="control_transient_comparison.xls" attr="" comment="Comparing IBP and IAW, IBQ and IGJ, IEH and IAV, using surface co2 conc., cum. l-a flux, cum. o-a flux" date="1276130182" path="control_transient_comparison.xls" size="413184" stream="control_transient_comparison.xls" tmpFilename="/tmp/AxJDP1PU0T" user="AaronWebster" version="1"}%

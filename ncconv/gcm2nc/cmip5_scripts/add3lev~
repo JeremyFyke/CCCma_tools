@@ -1,0 +1,28 @@
+#!/bin/sh
+set -e
+# add top 3 model levels with zeros
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+out=$3
+
+release inp
+access  inp ${pfx}_${inp}
+
+echo "C*SELLEV      1  995" | ccc sellev inp lev1
+echo "C*XLIN          0.E0      0.E0" | ccc xlin lev1 lev1zero
+echo "C*RELABL
+C*RELABL                       -102" | ccc relabl lev1zero lev1zero1
+echo "C*RELABL
+C*RELABL                       -265" | ccc relabl lev1zero lev1zero2
+echo "C*RELABL
+C*RELABL                       -612" | ccc relabl lev1zero lev1zero3
+rmerge lev3 lev1zero1 lev1zero2 lev1zero3
+murge inp lev3 ${pfx}_${out}
+
+release inp lev1 lev1zero lev1zero1 lev1zero2 lev1zero3 lev3 .ccc_cards

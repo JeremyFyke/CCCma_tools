@@ -1,0 +1,212 @@
+%META:TOPICINFO{author="YanjunJiao" date="1498776119" format="1.1" reprev="1.17" version="1.17"}%
+%META:TOPICPARENT{name="CanSISE"}%
+---++ CanSISE Experiments 
+[[LargeEnsemble][CCCma Large Ensemble Runs (CanSISE)]]
+
+%TABLE{headerrows="2"}%
+%EDITTABLE{}%%EDITTABLE{}%
+| *CanSISE Experiments* |
+| *Run ID* | *Model ID* | *Experiment ID* | *Experiment* | *RIP* | *Parent Run ID* | *Branch Time Y:M:D:H* | *Forcing* | *Source* | *NetCDF comments* | *Other comments* |
+| eia-001 | !CanESM2 | historical-r1 | historical run | r1i1p1 | igm | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eia-002 | !CanESM2 | historical-r1 | historical run | r2i1p1 | igm | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| dnp-002 | !CanESM2 | historical-dnp-r1 | historical run | r2i1p1 | igm | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | Identical to eia-002 (bit-by-bit the same for 2006-2020) but RHS diags saved and uiso/viso converted to NetCDF |
+| eia-003 | !CanESM2 | historical-r1 | historical run | r3i1p1 | igm | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eia-004 | !CanESM2 | historical-r1 | historical run | r4i1p1 | igm | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eia-005 | !CanESM2 | historical-r1 | historical run | r5i1p1 | igm | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eia-006 | !CanESM2 | historical-r1 | historical run | r6i1p1 | igm | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eia-007 | !CanESM2 | historical-r1 | historical run | r7i1p1 | igm | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eia-008 | !CanESM2 | historical-r1 | historical run | r8i1p1 | igm | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eia-009 | !CanESM2 | historical-r1 | historical run | r9i1p1 | igm | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eia-010 | !CanESM2 | historical-r1 | historical run | r10i1p1 | igm | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eib-001 | !CanESM2 | historical-r2 | historical run | r1i1p1 | igl | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eib-002 | !CanESM2 | historical-r2 | historical run | r2i1p1 | igl | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eib-003 | !CanESM2 | historical-r2 | historical run | r3i1p1 | igl | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eib-004 | !CanESM2 | historical-r2 | historical run | r4i1p1 | igl | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eib-005 | !CanESM2 | historical-r2 | historical run | r5i1p1 | igl | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eib-006 | !CanESM2 | historical-r2 | historical run | r6i1p1 | igl | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eib-007 | !CanESM2 | historical-r2 | historical run | r7i1p1 | igl | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eib-008 | !CanESM2 | historical-r2 | historical run | r8i1p1 | igl | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eib-009 | !CanESM2 | historical-r2 | historical run | r9i1p1 | igl | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eib-010 | !CanESM2 | historical-r2 | historical run | r10i1p1 | igl | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eic-001 | !CanESM2 | historical-r3 | historical run | r1i1p1 | ide | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eic-002 | !CanESM2 | historical-r3 | historical run | r2i1p1 | ide | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eic-003 | !CanESM2 | historical-r3 | historical run | r3i1p1 | ide | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eic-004 | !CanESM2 | historical-r3 | historical run | r4i1p1 | ide | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eic-005 | !CanESM2 | historical-r3 | historical run | r5i1p1 | ide | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eic-006 | !CanESM2 | historical-r3 | historical run | r6i1p1 | ide | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eic-007 | !CanESM2 | historical-r3 | historical run | r7i1p1 | ide | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eic-008 | !CanESM2 | historical-r3 | historical run | r8i1p1 | ide | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eic-009 | !CanESM2 | historical-r3 | historical run | r9i1p1 | ide | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eic-010 | !CanESM2 | historical-r3 | historical run | r10i1p1 | ide | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eid-001 | !CanESM2 | historical-r4 | historical run | r1i1p1 | ied | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eid-002 | !CanESM2 | historical-r4 | historical run | r2i1p1 | ied | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eid-003 | !CanESM2 | historical-r4 | historical run | r3i1p1 | ied | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eid-004 | !CanESM2 | historical-r4 | historical run | r4i1p1 | ied | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eid-005 | !CanESM2 | historical-r4 | historical run | r5i1p1 | ied | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eid-006 | !CanESM2 | historical-r4 | historical run | r6i1p1 | ied | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eid-007 | !CanESM2 | historical-r4 | historical run | r7i1p1 | ied | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eid-008 | !CanESM2 | historical-r4 | historical run | r8i1p1 | ied | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eid-009 | !CanESM2 | historical-r4 | historical run | r9i1p1 | ied | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eid-010 | !CanESM2 | historical-r4 | historical run | r10i1p1 | ied | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eie-001 | !CanESM2 | historical-r5 | historical run | r1i1p1 | iec | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eie-002 | !CanESM2 | historical-r5 | historical run | r2i1p1 | iec | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eie-003 | !CanESM2 | historical-r5 | historical run | r3i1p1 | iec | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eie-004 | !CanESM2 | historical-r5 | historical run | r4i1p1 | iec | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eie-005 | !CanESM2 | historical-r5 | historical run | r5i1p1 | iec | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eie-006 | !CanESM2 | historical-r5 | historical run | r6i1p1 | iec | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eie-007 | !CanESM2 | historical-r5 | historical run | r7i1p1 | iec | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eie-008 | !CanESM2 | historical-r5 | historical run | r8i1p1 | iec | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eie-009 | !CanESM2 | historical-r5 | historical run | r9i1p1 | iec | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eie-010 | !CanESM2 | historical-r5 | historical run | r10i1p1 | iec | 1950:01:01:00 | GHG,Oz,SA,BC,OC,LU,Sl,Vl (GHG includes CO2,CH4,N2O,CFC11,effective CFC12) | !CanESM2 | | |
+| eif-001 | !CanESM2 | historicalNat-r1 | historical dectection and attribution run | r1i1p1 | ibt | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eif-002 | !CanESM2 | historicalNat-r1 | historical dectection and attribution run | r2i1p1 | ibt | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eif-003 | !CanESM2 | historicalNat-r1 | historical dectection and attribution run | r3i1p1 | ibt | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eif-004 | !CanESM2 | historicalNat-r1 | historical dectection and attribution run | r4i1p1 | ibt | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eif-005 | !CanESM2 | historicalNat-r1 | historical dectection and attribution run | r5i1p1 | ibt | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eif-006 | !CanESM2 | historicalNat-r1 | historical dectection and attribution run | r6i1p1 | ibt | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eif-007 | !CanESM2 | historicalNat-r1 | historical dectection and attribution run | r7i1p1 | ibt | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eif-008 | !CanESM2 | historicalNat-r1 | historical dectection and attribution run | r8i1p1 | ibt | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eif-009 | !CanESM2 | historicalNat-r1 | historical dectection and attribution run | r9i1p1 | ibt | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eif-010 | !CanESM2 | historicalNat-r1 | historical dectection and attribution run | r10i1p1 | ibt | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eig-001 | !CanESM2 | historicalNat-r2 | historical dectection and attribution run | r1i1p1 | icd | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eig-002 | !CanESM2 | historicalNat-r2 | historical dectection and attribution run | r2i1p1 | icd | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eig-003 | !CanESM2 | historicalNat-r2 | historical dectection and attribution run | r3i1p1 | icd | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eig-004 | !CanESM2 | historicalNat-r2 | historical dectection and attribution run | r4i1p1 | icd | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eig-005 | !CanESM2 | historicalNat-r2 | historical dectection and attribution run | r5i1p1 | icd | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eig-006 | !CanESM2 | historicalNat-r2 | historical dectection and attribution run | r6i1p1 | icd | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eig-007 | !CanESM2 | historicalNat-r2 | historical dectection and attribution run | r7i1p1 | icd | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eig-008 | !CanESM2 | historicalNat-r2 | historical dectection and attribution run | r8i1p1 | icd | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eig-009 | !CanESM2 | historicalNat-r2 | historical dectection and attribution run | r9i1p1 | icd | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eig-010 | !CanESM2 | historicalNat-r2 | historical dectection and attribution run | r10i1p1 | icd | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eih-001 | !CanESM2 | historicalNat-r3 | historical dectection and attribution run | r1i1p1 | ieq | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eih-002 | !CanESM2 | historicalNat-r3 | historical dectection and attribution run | r2i1p1 | ieq | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eih-003 | !CanESM2 | historicalNat-r3 | historical dectection and attribution run | r3i1p1 | ieq | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eih-004 | !CanESM2 | historicalNat-r3 | historical dectection and attribution run | r4i1p1 | ieq | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eih-005 | !CanESM2 | historicalNat-r3 | historical dectection and attribution run | r5i1p1 | ieq | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eih-006 | !CanESM2 | historicalNat-r3 | historical dectection and attribution run | r6i1p1 | ieq | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eih-007 | !CanESM2 | historicalNat-r3 | historical dectection and attribution run | r7i1p1 | ieq | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eih-008 | !CanESM2 | historicalNat-r3 | historical dectection and attribution run | r8i1p1 | ieq | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eih-009 | !CanESM2 | historicalNat-r3 | historical dectection and attribution run | r9i1p1 | ieq | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eih-010 | !CanESM2 | historicalNat-r3 | historical dectection and attribution run | r10i1p1 | ieq | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eii-001 | !CanESM2 | historicalNat-r4 | historical dectection and attribution run | r1i1p1 | iem | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eii-002 | !CanESM2 | historicalNat-r4 | historical dectection and attribution run | r2i1p1 | iem | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eii-003 | !CanESM2 | historicalNat-r4 | historical dectection and attribution run | r3i1p1 | iem | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eii-004 | !CanESM2 | historicalNat-r4 | historical dectection and attribution run | r4i1p1 | iem | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eii-005 | !CanESM2 | historicalNat-r4 | historical dectection and attribution run | r5i1p1 | iem | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eii-006 | !CanESM2 | historicalNat-r4 | historical dectection and attribution run | r6i1p1 | iem | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eii-007 | !CanESM2 | historicalNat-r4 | historical dectection and attribution run | r7i1p1 | iem | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eii-008 | !CanESM2 | historicalNat-r4 | historical dectection and attribution run | r8i1p1 | iem | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eii-009 | !CanESM2 | historicalNat-r4 | historical dectection and attribution run | r9i1p1 | iem | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eii-010 | !CanESM2 | historicalNat-r4 | historical dectection and attribution run | r10i1p1 | iem | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eij-001 | !CanESM2 | historicalNat-r5 | historical dectection and attribution run | r1i1p1 | ibw | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eij-002 | !CanESM2 | historicalNat-r5 | historical dectection and attribution run | r2i1p1 | ibw | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eij-003 | !CanESM2 | historicalNat-r5 | historical dectection and attribution run | r3i1p1 | ibw | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eij-004 | !CanESM2 | historicalNat-r5 | historical dectection and attribution run | r4i1p1 | ibw | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eij-005 | !CanESM2 | historicalNat-r5 | historical dectection and attribution run | r5i1p1 | ibw | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eij-006 | !CanESM2 | historicalNat-r5 | historical dectection and attribution run | r6i1p1 | ibw | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eij-007 | !CanESM2 | historicalNat-r5 | historical dectection and attribution run | r7i1p1 | ibw | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eij-008 | !CanESM2 | historicalNat-r5 | historical dectection and attribution run | r8i1p1 | ibw | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eij-009 | !CanESM2 | historicalNat-r5 | historical dectection and attribution run | r9i1p1 | ibw | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| eij-010 | !CanESM2 | historicalNat-r5 | historical dectection and attribution run | r10i1p1 | ibw | 1950:01:01:00 | Sl,Vl | !CanESM2 | | |
+| dna-001 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r1i1p4 | iek | 1950:01:01:00 | AA | !CanESM2 | | |
+| dna-002 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r2i1p4 | iek | 1950:01:01:00 | AA | !CanESM2 | | |
+| dna-003 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r3i1p4 | iek | 1950:01:01:00 | AA | !CanESM2 | | |
+| dna-004 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r4i1p4 | iek | 1950:01:01:00 | AA | !CanESM2 | | |
+| dna-005 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r5i1p4 | iek | 1950:01:01:00 | AA | !CanESM2 | | |
+| dna-006 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r6i1p4 | iek | 1950:01:01:00 | AA | !CanESM2 | | |
+| dna-007 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r7i1p4 | iek | 1950:01:01:00 | AA | !CanESM2 | | |
+| dna-008 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r8i1p4 | iek | 1950:01:01:00 | AA | !CanESM2 | | |
+| dna-009 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r9i1p4 | iek | 1950:01:01:00 | AA | !CanESM2 | | |
+| dna-010 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r10i1p4 | iek | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnb-001 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r1i1p4 | ies | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnb-002 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r2i1p4 | ies | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnb-003 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r3i1p4 | ies | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnb-004 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r4i1p4 | ies | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnb-005 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r5i1p4 | ies | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnb-006 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r6i1p4 | ies | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnb-007 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r7i1p4 | ies | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnb-008 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r8i1p4 | ies | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnb-009 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r9i1p4 | ies | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnb-010 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r10i1p4 | ies | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnc-001 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r1i1p4 | idq | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnc-002 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r2i1p4 | idq | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnc-003 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r3i1p4 | idq | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnc-004 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r4i1p4 | idq | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnc-005 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r5i1p4 | idq | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnc-006 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r6i1p4 | idq | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnc-007 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r7i1p4 | idq | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnc-008 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r8i1p4 | idq | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnc-009 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r9i1p4 | idq | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnc-010 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r10i1p4 | idq | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnd-001 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r1i1p4 | ibx | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnd-002 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r2i1p4 | ibx | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnd-003 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r3i1p4 | ibx | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnd-004 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r4i1p4 | ibx | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnd-005 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r5i1p4 | ibx | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnd-006 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r6i1p4 | ibx | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnd-007 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r7i1p4 | ibx | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnd-008 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r8i1p4 | ibx | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnd-009 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r9i1p4 | ibx | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnd-010 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r10i1p4 | ibx | 1950:01:01:00 | AA | !CanESM2 | | |
+| dne-001 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r1i1p4 | ieo | 1950:01:01:00 | AA | !CanESM2 | | |
+| dne-002 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r2i1p4 | ieo | 1950:01:01:00 | AA | !CanESM2 | | |
+| dne-003 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r3i1p4 | ieo | 1950:01:01:00 | AA | !CanESM2 | | |
+| dne-004 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r4i1p4 | ieo | 1950:01:01:00 | AA | !CanESM2 | | |
+| dne-005 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r5i1p4 | ieo | 1950:01:01:00 | AA | !CanESM2 | | |
+| dne-006 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r6i1p4 | ieo | 1950:01:01:00 | AA | !CanESM2 | | |
+| dne-007 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r7i1p4 | ieo | 1950:01:01:00 | AA | !CanESM2 | | |
+| dne-008 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r8i1p4 | ieo | 1950:01:01:00 | AA | !CanESM2 | | |
+| dne-009 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r9i1p4 | ieo | 1950:01:01:00 | AA | !CanESM2 | | |
+| dne-010 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r10i1p4 | ieo | 1950:01:01:00 | AA | !CanESM2 | | |
+| dnf-001 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r1i1p6 | ihk | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnf-002 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r2i1p6 | ihk | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnf-003 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r3i1p6 | ihk | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnf-004 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r4i1p6 | ihk | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnf-005 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r5i1p6 | ihk | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnf-006 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r6i1p6 | ihk | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnf-007 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r7i1p6 | ihk | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnf-008 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r8i1p6 | ihk | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnf-009 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r9i1p6 | ihk | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnf-010 | !CanESM2 | historicalMisc-r1 | historical detection and attribution | r10i1p6 | ihk | 1950:01:01:00 | SO | !CanESM2 | | |
+| dng-001 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r1i1p6 | ihl | 1950:01:01:00 | SO | !CanESM2 | | |
+| dng-002 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r2i1p6 | ihl | 1950:01:01:00 | SO | !CanESM2 | | |
+| dng-003 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r3i1p6 | ihl | 1950:01:01:00 | SO | !CanESM2 | | |
+| dng-004 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r4i1p6 | ihl | 1950:01:01:00 | SO | !CanESM2 | | |
+| dng-005 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r5i1p6 | ihl | 1950:01:01:00 | SO | !CanESM2 | | |
+| dng-006 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r6i1p6 | ihl | 1950:01:01:00 | SO | !CanESM2 | | |
+| dng-007 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r7i1p6 | ihl | 1950:01:01:00 | SO | !CanESM2 | | |
+| dng-008 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r8i1p6 | ihl | 1950:01:01:00 | SO | !CanESM2 | | |
+| dng-009 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r9i1p6 | ihl | 1950:01:01:00 | SO | !CanESM2 | | |
+| dng-010 | !CanESM2 | historicalMisc-r2 | historical detection and attribution | r10i1p6 | ihl | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnh-001 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r1i1p6 | ihm | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnh-002 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r2i1p6 | ihm | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnh-003 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r3i1p6 | ihm | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnh-004 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r4i1p6 | ihm | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnh-005 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r5i1p6 | ihm | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnh-006 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r6i1p6 | ihm | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnh-007 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r7i1p6 | ihm | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnh-008 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r8i1p6 | ihm | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnh-009 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r9i1p6 | ihm | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnh-010 | !CanESM2 | historicalMisc-r3 | historical detection and attribution | r10i1p6 | ihm | 1950:01:01:00 | SO | !CanESM2 | | |
+| dni-001 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r1i1p6 | ihn | 1950:01:01:00 | SO | !CanESM2 | | |
+| dni-002 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r2i1p6 | ihn | 1950:01:01:00 | SO | !CanESM2 | | |
+| dni-003 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r3i1p6 | ihn | 1950:01:01:00 | SO | !CanESM2 | | |
+| dni-004 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r4i1p6 | ihn | 1950:01:01:00 | SO | !CanESM2 | | |
+| dni-005 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r5i1p6 | ihn | 1950:01:01:00 | SO | !CanESM2 | | |
+| dni-006 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r6i1p6 | ihn | 1950:01:01:00 | SO | !CanESM2 | | |
+| dni-007 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r7i1p6 | ihn | 1950:01:01:00 | SO | !CanESM2 | | |
+| dni-008 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r8i1p6 | ihn | 1950:01:01:00 | SO | !CanESM2 | | |
+| dni-009 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r9i1p6 | ihn | 1950:01:01:00 | SO | !CanESM2 | | |
+| dni-010 | !CanESM2 | historicalMisc-r4 | historical detection and attribution | r10i1p6 | ihn | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnj-001 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r1i1p6 | iho | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnj-002 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r2i1p6 | iho | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnj-003 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r3i1p6 | iho | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnj-004 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r4i1p6 | iho | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnj-005 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r5i1p6 | iho | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnj-006 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r6i1p6 | iho | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnj-007 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r7i1p6 | iho | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnj-008 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r8i1p6 | iho | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnj-009 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r9i1p6 | iho | 1950:01:01:00 | SO | !CanESM2 | | |
+| dnj-010 | !CanESM2 | historicalMisc-r5 | historical detection and attribution | r10i1p6 | iho | 1950:01:01:00 | SO | !CanESM2 | | |
+
+<!--edittable1-->-- Main.SlavaKharin - 2014-09-02

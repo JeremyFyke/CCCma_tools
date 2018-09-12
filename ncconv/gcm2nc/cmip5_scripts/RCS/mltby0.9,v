@@ -1,0 +1,41 @@
+head	1.1;
+access;
+symbols;
+locks
+	acrnesm:1.1; strict;
+comment	@# @;
+
+
+1.1
+date	2010.06.12.00.04.30;	author acrnesm;	state Exp;
+branches;
+next	;
+
+
+desc
+@@
+
+
+1.1
+log
+@Initial revision
+@
+text
+@#!/bin/sh
+set -e
+# multiply input file by 0.9
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+out=$3
+
+access inp ${pfx}_${inp}
+echo "                 0.9" | ccc xlin inp ${pfx}_${out}
+
+release inp
+@

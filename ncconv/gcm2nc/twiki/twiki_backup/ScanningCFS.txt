@@ -1,0 +1,30 @@
+%META:TOPICINFO{author="WarrenLee" date="1195511218" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="ModelRuns"}%
+
+---+++ Scanning CFS Official Files (if you know the model name)  
+
+If you want to know how many years of an official run are available on the CFS,
+you can use the script cfsoff, which is in my pollux bin directory.
+For example, if you want to find out how many model and diagnostic
+years are available for the CAE run, then on Pollux (or Maia/Naos/Rigel),
+submit the commands:
+
+   /users/tor/acrn/rwl/bin_irix/cfsoff  cae m <br />
+   /users/tor/acrn/rwl/bin_irix/cfsoff  cae d
+
+To find pool or timeseries files for official run CAE, you would submit the following commands:
+
+   /users/tor/acrn/rwl/bin_irix/cfsoff  cae p<br />
+   /users/tor/acrn/rwl/bin_irix/cfsoff  cae s
+
+These 2 commands will give you the names of the model and diag arc files,
+which have year information in the name. If you want to know the names
+of files in an arc file (example: mc_cae_2070_2007258123937_arc),
+use the command:
+
+   arc_lst  mc_cae_2070_2007258123937_arc
+
+Note that it is taking over 10 seconds to execute each arc_lst command on Pollux
+these days...
+
+-- WarrenLee - 19 Nov 2007

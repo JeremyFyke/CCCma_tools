@@ -1,0 +1,7 @@
+%META:TOPICINFO{author="DuoYang" date="1257549505" format="1.1" version="1.3"}%
+%META:TOPICPARENT{name="NewDiagnosticPackage"}%
+| *CCCma Name* | *IPCC Name* | *Variable Definitions/long name*  | *CCCma Units* | *IPCC Unit* | *Dim* | *Sample Time Series File Names*  | *Comments* |
+
+
+
+-- Main.DuoYang - 2009-11-06

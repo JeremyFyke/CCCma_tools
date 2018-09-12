@@ -1,0 +1,31 @@
+%META:TOPICINFO{author="YumengWang" date="1414528999" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="AssistClassCtem1"}%
+---+++ Assistance on the Research of CLASS and CTEM
+
+=Created [[%ATTACHURL%/combo.R][R scripts for TCAN and TA]]=
+
+   * Plot Data Frequency Distribution Histograms for Temperature of Canopy and Air
+
+Intention: it's to discover if the change of number of iterations would influence the output
+
+Before plotting: the objects to be analyzed are data sets from Grid cells 96_27, 08_43 and 96_36 under T47 resolution. The examining period is one year, and the model outputs half hourly, so the size of each data set is approximately 48*365. The variable is ITERMX of TSOLVC.f, and the others remains the same. For each Grid cells, there are one data set containing the temperature of air, and two data sets of temperature of canopy generated separately by the Model with respect to ITERMX=12 and ITERMX=50.
+
+Note: the data of air temperature is column 8 from .MET file, but be careful here, since the .MET file contains 150 years' data, and we are examining one year.
+
+Plotting is done by R and plots are following:
+
+Africa_96_27<br />
+     <img src="%ATTACHURLPATH%/Africa_96_27_Plot.png" alt="Africa_96_27_Plot.png" width="800" height="600" />
+
+Gridcell_08_43<br />
+     <img src="%ATTACHURLPATH%/Gridcell_08_43_Plot.png" alt="Gridcell_08_43_Plot.png" width="800" height="600" />
+
+Gridcell_96_36<br />
+     <img src="%ATTACHURLPATH%/Gridcell_96_36_Plot.png" alt="Gridcell_96_36_Plot.png" width="800" height="600" />
+
+Note: [[%ATTACHURL%/combo.pdf][Combination]]: this is the pdf version for downloading purposes.
+
+Conclusion: since those grid cells are widely spread, and the curves of temperature of canopy with 12 iterations and with 50 iterations overlapped perfectly, which means, no matter how the number of iterations change, the output remains the same, so we have reason to believe, 12 iterations is sufficient for further experiments.
+
+
+

@@ -1,0 +1,29 @@
+%META:TOPICINFO{author="DuoYang" date="1345134991" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="Orca1conf"}%
+*ORCA1_LIM CPP_keys:*
+
+| *Key* | *Description* ||
+| key_orca_r1 | Global ORCA configuration at resolution of 1° ||
+| key_dynspg_flt | Filtered free surface algorithm ||
+| key_zdftke | Vertical diffusion based on the TKE closure scheme ||
+| key_trabbl | Advective or diffusive bottom boundary layer  ||
+| key_ldfslp | Lateral diffusion scheme for tracers  ||
+| key_traldf_c2d | Horizontally varying coefficients (tracer) ||
+| key_traldf_eiv | Tracer lateral diffusion eddy induced velocity parameterization  ||
+| key_dynldf_c3d | Dynamic lateral viscosity (3d) ||
+| key_zdfddm | Tracer vertical double diffusive mixing ||
+| key_zdftmx | Tides induced vertical mixing ||
+| key_diaeiv | Enable Eddy Induced Velocities diagnostics ||
+| key_mpp_mpi | Enable mutli processing using MPI ||
+| key_lim2 | Enable the LIM2 version  ||
+| key_iomput | Use Input Output Manager code for IOs ||
+
+*[[%ATTACHURL%/mc_ncm_nemo_3.4_orca1_lim_namelist][ORCA1 namelist]]*
+
+*[[%ATTACHURL%/mc_ncd_nemo_3.4_orca1_lim_namelist_ice][LIM2 namelist]]*
+
+
+-- Main.DuoYang - 2012-08-15
+
+%META:FILEATTACHMENT{name="mc_ncm_nemo_3.4_orca1_lim_namelist" attachment="mc_ncm_nemo_3.4_orca1_lim_namelist" attr="" comment="" date="1345075115" path="mc_ncm_nemo_3.4_orca1_lim_namelist" size="69277" stream="mc_ncm_nemo_3.4_orca1_lim_namelist" tmpFilename="/tmp/7zDjCeNdFX" user="DuoYang" version="1"}%
+%META:FILEATTACHMENT{name="mc_ncd_nemo_3.4_orca1_lim_namelist_ice" attachment="mc_ncd_nemo_3.4_orca1_lim_namelist_ice" attr="" comment="" date="1345134924" path="mc_ncd_nemo_3.4_orca1_lim_namelist_ice" size="9294" stream="mc_ncd_nemo_3.4_orca1_lim_namelist_ice" tmpFilename="/tmp/kWoa0_AhOs" user="DuoYang" version="1"}%

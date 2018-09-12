@@ -1,0 +1,34 @@
+#!/bin/ksh -e
+#
+# Usage: tso.nclist runid 
+# Purpose: list all NetCDF files on gpfs/cetus3
+#
+
+runid=$1
+
+# interpret command line key words 
+keyword=""
+if [[ $# -ge 2 ]]; then 
+  shift
+  keyword=$@
+  for args in $keyword ;  do
+    if [[ $args == @(gpfs|cnfs|cetus3) ]]; then
+      ncdisk=$args
+    fi
+  done
+fi
+
+ncdisk=${ncdisk:=gpfs}
+if [[ $ncdisk == cnfs ]]; then
+  dirsrcs=/cnfs/dev/crb/cccma/CCCma_Output
+elif [[ $ncdisk == cetus3 ]]; then
+  dirsrcs=/fs/cetus3/fs2/crb/CCCma_Output
+else
+  dirsrcs=$RUNPATH/gcm2nc
+fi
+
+#get project modid expid and ensemble from twiki table. 
+. tso.runinfo $runid
+
+find $dirsrcs/$project/output/CCCma/$modid/$expid -type f -name "*_${modid}_${expid}_${ensemble}_*"|xargs ls 
+

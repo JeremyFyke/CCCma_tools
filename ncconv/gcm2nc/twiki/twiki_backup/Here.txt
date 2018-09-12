@@ -1,0 +1,183 @@
+%META:TOPICINFO{author="DuoYang" date="1253231278" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="NewDiagnosticPackage"}%
+*1. Load 1 year *gs, *ss, *gz, *cm.*
+
+*2. AGCM diagnostics (*gx, *xp) and cmstats.dk (*cp) for 1 year.*
+<blockquote>
+
+Example:
+
+dc_cbx_1850_m01_gp.004
+
+dc_cbx_1850_m01_xp.004
+
+dc_cbx_1850_m01_cp.001
+</blockquote>
+
+*3. Dump gp, xp, cp files to CFS for 1 year.*
+<blockquote>
+
+Example:
+
+dc_cbx_1850_2009096233052_arc
+</blockquote>
+
+*4. 10 years' seasonal (DJF, MAM, JJA, SON) and annual pooling for gp, xp, cp files.*
+<blockquote>
+
+Example:
+
+pc_cbx_1851_1860_djf_gp.001
+
+pc_cbx_1851_1860_djf_xp.001
+
+pc_cbx_1851_1860_djf_cp.001
+
+pc_cbx_1851_1860_mam_gp.001
+
+pc_cbx_1851_1860_mam_xp.001
+
+pc_cbx_1851_1860_mam_cp.001
+
+pc_cbx_1851_1860_jja_gp.001
+
+pc_cbx_1851_1860_jja_xp.001
+
+pc_cbx_1851_1860_jja_cp.001
+
+pc_cbx_1851_1860_son_gp.001
+
+pc_cbx_1851_1860_son_xp.001
+
+pc_cbx_1851_1860_son_cp.001
+
+pc_cbx_1851_1860_ann_gp.001
+
+pc_cbx_1851_1860_ann_xp.001
+
+pc_cbx_1851_1860_ann_cp.001
+
+Note: In DJF, Dec. is from the previous year.
+</blockquote>
+
+*5. Dump pooled gp, xp, cp files every 50 years*
+<blockquote>
+
+Example:
+
+pc_cbx_1851_1900_2009126223226_arc
+</blockquote>
+
+*6. Generate plot files (ncgm) for the 10 years' seasonal pooled files, including heat transport.*
+<blockquote>
+
+Example:
+
+ucbn_cda_djf_2001_2010_plotmixk2009072174538_233832321.ncgm
+
+ucbn_cda_jja_2001_2010_plotmixk2009072174705_224612939.ncgm
+
+ucbn_cda_mam_2001_2010_plotmixk2009072174934_229776588.ncgm
+
+ucbn_cda_son_2001_2010_plotmixk2009072175105_233942333.ncgm
+
+ucbn_pc_cda_2001_2010_heatrans2_era402009072174814_233996953.ncgm
+</blockquote>
+
+*7. 10 (11) years' time series for the variables in gp, (xp), cp and gz files*
+<blockquote>
+
+Example:
+
+sc_cbx_1850_1860_gp_u.001
+
+sc_cbx_1850_1860_gz_temp.001
+
+sc_cbx_1850_1860_xp_ur.001
+
+sc_cbx_1850_1860_cp_xco2.001
+</blockquote>
+
+*8. Calculate extra monthly ocean variables diagnostically from gz time series*
+
+*9. Dump 10 (11) years' time series from gp, cp and gz files*
+<blockquote>
+
+Example:
+
+sc_cfc_1850_1860_cp_2009126175105_arc
+
+sc_cfc_1850_1860_gp1_2009126173733_arc
+
+sc_cfc_1850_1860_gp2_2009126173846_arc
+
+sc_cfc_1850_1860_gz1_2009126174028_arc
+
+sc_cfc_1850_1860_gz2_2009126174028_arc
+</blockquote>
+
+*10. Transfer 10 years' seasonal and annual pooling to VIC*
+<blockquote>
+
+Location: /ra42/data/CanESM1/cbx on ax01
+
+Structure:
+
+drwxrws--- 2 acrncbn aes_vic 256 Apr 06 21:19 diag/
+
+drwxrws--- 2 acrncbn aes_vic 256 Apr 06 21:19 doc/
+
+drwxrws--- 2 acrncbn aes_vic 256 Apr 06 21:19 model/
+
+drwxrws--- 2 acrncbn aes_vic 256 Apr 06 21:19 plots/
+
+drwxrws--- 2 acrncbn aes_vic 8192 Apr 07 22:57 pool/
+
+drwxrws--- 2 acrncbn aes_vic 73728 Apr 27 14:43 time/
+</blockquote>
+
+*11. Transfer 10 (11) years' time series of selected variables to VIC and then turn them into full time series (e.g. 100/150 years).*
+<blockquote>
+
+Location: /ra42/data/CanESM1/cbx/time on ax01
+</blockquote>
+
+*12. Transfer the plot files to VIC*
+<blockquote>
+
+Location: /ra42/data/CanESM1/cbx/plots on ax01
+</blockquote>
+
+*13. Delete*
+
+*14. Space and transferring speed estimation*
+<li>
+
+</li><li>
+
+%BLACK%<strong><verbatim>
+
+==========================================================
+               CanESM1 (T47)                                                           
+         grid points    factor        size                                                  
+gz        193X96X29        1        140GB/100yrs                         
+gs (rs)   97X48X31         1        15.6GB/100yrs (gp,xp,cp files)  
+time series                         97GB/100yrs
+pooling                             4.2GB/100yrs
+total                               ~257GB/100yrs
+
+Partition available now:
+alef and dorval-ib: 1.7 TB
+pollux: 100GB
+
+              CanESM1.5 (T63)
+         grid points     factor        size   
+gz       256X192X40  3.66 (1+10%)   563GB/100yrs  ==> ~845GB/150 yrs
+gs (rs)   129X64X31      1.76       27.6GB/100yrs (gp,xp,cp files) ==> 41.35GB/150yrs
+time series                         391GB/100yrs 
+pooling                             17GB/100yrs
+total                               ~999GB/100yrs
+=========================================================</verbatim></strong>%ENDCOLOR%
+
+-- Main.DuoYang - 2009-07-16
+</li>

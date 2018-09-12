@@ -1,0 +1,47 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1517613857" format="1.1" version="1.35"}%
+%META:TOPICPARENT{name="AGCMKnutvonSalzen"}%
+%EDITTABLE{ header="|*N°*|*Run name*|*Description*|*Control*|*Author*|*Creation date*|" format="| row, -1 |text,12,run name|textarea,3x50,brief summary|text,12,run name|text,10,von Salzen|label,0,%SERVERTIME{"$day/$mon/$year"}% | " changerows="add" keywordmove="FINISHED|CANCELLED" moverows="topicend" keywordlock="LOCKED"}%
+| *N°* | *Run name* | *Description* | *Control* | *Author* | *Creation date* |
+| 1 | rks_tst2 | CMIP6 emissions for aerosol precursors | e327e54a, rks_tst1 | von Salzen | 18/Oct/2017 |
+| 2 | rks_tst3 | Internal mixing of aerosols for calculation of aerosol optical properties. 2nd indirect effect. | 10b7f03c, rks_tst2 | von Salzen | 20/Oct/2017 |
+| 3 | rks_tst4 | CMIP6 emissions for aerosol precursors and CMAM oxidants. *FAILED* - CMAM oxidants were not accessed by the model. They will need to be included in the an-file. | e327e54a, rks_tst2 | von Salzen | 20/Oct/2017 |
+| 4 | rks_tst5 | CMIP6 emissions and aerosol changes. Diagnosis of radiative forcing based on nudging method. Bugfix for nudging/relax. | rks_tst2,3,4 | von Salzen | 20/Oct/2017 |
+| 5 | rks_tst6 | CMAM oxidants. | e327e54a, rks_tst1 | von Salzen | 31/Oct/2017 |
+| 6 | rks_tst7 | For 1850 | rks_tst5 | von Salzen | 26/Oct/2017 |
+| 7 | rks_tst8 | Diagnosis of radiative forcing based on nudging method. Bugfix for nudging/relax. Current model with CMIP6 emissions | e327e54a, rks_tst1 | von Salzen | 31/Oct/2017 |
+| 8 | rks_tst9 | For 1850 | rks_tst8 | von Salzen | 01/Nov/2017 |
+| 9 | rks_tst10 | With CMAM oxidants | rks_tst5 | von Salzen | 03/Nov/2017 |
+| 10 | rks_tst11 | For 1850, with CMAM oxidants | rks_tst10 | von Salzen | 03/Nov/2017 |
+| 11 | rks_tst12 | Free run with all the aerosol improvements. Tuning of icefall velocity (4800->4200) and accretion (12->9) | rks_tst10 | von Salzen | 07/Nov/2017 |
+| 12 | rks_tst13 | ver=1c3a2cc2 <br />with accretion tuning factor 11 <br /> | rks_tst12 | von Salzen | 10/Nov/2017 |
+| 13 | rks_tst14 | with accretion tuning factor 1, autoconversion tuning factor 1 | rks_tst13 | von Salzen | 20/Nov/2017 |
+| 14 | rks_tst15 | WIth nudging toward rks_tst13, with recipe | rks_tst13 | von Salzen | 22/Nov/2017 |
+| 15 | rks_tst16 | autoconversion tuning factor 0.5 | rks_tst14 | von Salzen | 22/Nov/2017 |
+| 16 | rks_tst17 | For 1850 | rks_tst15 | von Salzen | 23/Nov/2017 |
+| 17 | rks_tst18 | autoconversion turning factor 0.45 | rks_tst16 | von Salzen | 24/Nov/2017 |
+| 18 | rks_tst19 | autoconversion turning factor 0.45, accretion 1, with nudging toward rks_tst13 | rks_tst15 | von Salzen | 28/Nov/2017 |
+| 19 | rks_tst20 | For 1850 | rks_tst19 | von Salzen | 28/Nov/2017 |
+| 20 | rks_tst21 | rerun, bugfix in radiation common blocks, commit=f1c3135e | rks_tst15 | von Salzen | 07/Dec/2017 |
+| 21 | rks_pla2 | First test with PLA code, no interactions with meteorology, fixed CDNC | 949adb44eb | von Salzen | 19/Dec/2017 |
+| 22 | rks_pla3 | With interactive meteorology | 949adb44eb, rks_pla2 | von Salzen | 19/Dec/2017 |
+| 23 | rks_pla4 | Interactive met, bugfix ANGSR calc | 2c82e196, rks_pla3 | von Salzen | 20/Dec/2017 |
+| 24 | rks_pla2a | with constant cloud updraft over ocean and land | rks_pla2 | von Salzen | 20/Dec/2017 |
+| 25 | rks_pla5 | large cloud mixing length for land, lower max. updraft, reduced nucleation scaling factor (0.1 -> 0.001), no tuning of vertical wind over land, COSP simulator | 2c82e196, pla4 | von Salzen | 21/Dec/2017 |
+| 26 | rks_pla6 | Bugfix sfproc, no CDNC tuning in pam.f90 | 46c57012, rks_pla5 | von Salzen | 22/Dec/2017 |
+| 27 | rks_pla7 | Nucleation scaling factor 0.01 | rks_pla6 | von Salzen | 29/Dec/2017 |
+| 28 | rks_pla8 | Nucleation scaling factor 0.1 | rks_pla6 | von Salzen | 30/Dec/2017 |
+| 29 | rks_pla9 | Updraft tuning factor ocean 0.1 -> 0.07, FACAUT=1.3E+09/1.08E+10, FACACC=11. <br />BF size 0.075 -> 0.02 | a6292071, rks_pla6 | von Salzen | 03/Jan/2018 |
+| 30 | rks_pla10 | Updraft tuning factor ocean 0.1 -> 0.05 <br />BF size 0.075 -> 0.02 | rks_pla9 | von Salzen | 04/Jan/2018 |
+| 31 | rks_pla11 | BF size 0.075 -> 0.05 <br />FF size 0.03 -> 0.05 | rks_pla9 | von Salzen | 04/Jan/2018 |
+| 32 | rks_pla12 | Kerminen and Kulmaala parameterization in nucleation | rks_pla9 | von Salzen | 04/Jan/2018 |
+| 33 | rks_pla13 | revised cloud treatment: in-cloud aerosol concentrations, henry coefficients for cloudy-sky; addition of H2O2 oxidation fraction, addition of H2SO4 option, BF size 0.05, FF size 0.02; kerminen and kulmala; tuning autoconversion, daytime diagnostic remote sensing results | rks_pla6, e7e5f4b6 | von Salzen | 22/Jan/2018 |
+| 34 | rks_pla14 | With revised aerosol optical properties: New mixing approach and organic aerosol refractive index. <br /> <br />Bug in the data, needs to be repeated | rks_pla13 | von Salzen | 23/Jan/2018 |
+| 35 | rks_tst22 | revised aerosol opt properties (new mixing rule, OA prop) | rks_tst21, 1a881299 | von Salzen | 24/Jan/2018 |
+| 36 | rks_tst23 | For 1850 | rks_tst22 | von Salzen | 24/Jan/2018 |
+| 37 | rks_pla15 | Tuninng of nucleation (factor 0.1) and autoconversion/accretion | rks_pla13, e7e5f4b6 | von Salzen | 25/Jan/2018 |
+| 38 | rks_pla16 | Tuning of fossil fuel particle size (0.02 -> 0.03) and autoconversion | rks_pla13 | von Salzen | 25/Jan/2018 |
+| 39 | rks_pla17 | Tuninng of nucleation (factor 0.01) and autoconversion/accretion | rks_pla13 | von Salzen | 26/Jan/2018 |
+
+-- %USERSIG{KnutVonSalzen - 2017-10-18}%
+
+%COMMENT%

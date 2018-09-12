@@ -1,0 +1,47 @@
+%META:TOPICINFO{author="YanjunJiao" date="1368551737" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="CORDEX_6hr"}%
+| [[CORDEX_fx][fx]] | [[CORDEX_mon][mon]] | [[CORDEX_day][day]] | [[CORDEX_6hr][6hr]] | [[CORDEX_3hr][3hr]] | [[CORDEX_1hr][1hr]] |
+
+---+++ CMOR Table 3hr: 3-hourly Atmospheric 2D Fields and Some Surface Fields
+ (All Saved on the Atmospheric Grid)
+
+%EDITTABLE{}% 
+%TABLE{sort='on' caption='In CMOR Table 3hr: 2-D fields on atmospheric grid'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Near-Surface Air Temperature | K | tas | air_temperature | time: mean | | | | | | real | longitude latitude time height2m | atmos | area: areacella | ST | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/degctok][degctok]] | ST_K | ST+273.16 | |
+| Precipitation | kg m-2 s-1 | pr | precipitation_flux | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PCP | 3h | | | | |
+| Surface Air Pressure | Pa | ps | surface_air_pressure | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PS | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | PS_100 | PS*100 | |
+| Sea Level Pressure | Pa | psl | air_pressure_at_sea_level | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PMSL | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | PMSL_100 | PMSL*100 | |
+| Near-Surface Specific Humidity | 1 | huss | specific_humidity | time: mean | | | | | | real | longitude latitude time height2m | atmos | area: areacella | SQ | 3h | | | | |
+| Near-Surface Wind Speed | m s-1 | sfcWind | wind_speed | time: mean | | | | | | real | longitude latitude time height10m | atmos | area: areacella | SWA | 3h | | | | |
+| Total Cloud Fraction | % | clt | cloud_area_fraction | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CLDT | 3h | [[http://wiki.cccma.ec.gc . ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | CLDT_100 | | |
+| Surface Downwelling Shortwave Radiation | W m-2 | rsds | surface_downwelling_shortwave_flux_in_air | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | FSS | 3h | | | | |
+| Surface Downwelling Longwave Radiation | W m-2 | rlds | surface_downwelling_longwave_flux_in_air | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | FDL | 3h | | | | |
+| Surface Upward Latent Heat Flux | W m-2 | hfls | surface_upward_latent_heat_flux | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | HFL | 3h | | | | |
+| Surface Upward Sensible Heat Flux | W m-2 | hfss | surface_upward_sensible_heat_flux | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | HFS | 3h | | | | |
+| Surface Upwelling Shortwave Radiation | W m-2 | rsus | surface_upwelling_shortwave_flux_in_air | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | FSS FSG | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/subtract][subtract]] | FSS_minus_FSG | FSS-FSG | |
+| Surface Upwelling Longwave Radiation | W m-2 | rlus | surface_upwelling_longwave_flux_in_air | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | FDL FLG | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/subtract][subtract]] | FDL_minus_FLG | FDL-FLG | |
+| Convective Precipitation | kg m-2 s-1 | prc | convective_precipitation_flux | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PCPC | 3h | | | this inlcudes shallow conv. precip. | |
+| Eastward Near-Surface Wind | m s-1 | uas | eastward_wind | time: mean | | | | | | real | longitude latitude time height10m | atmos | area: areacella | SU | 3h | | | | |
+| Northward Near-Surface Wind | m s-1 | vas | northward_wind | time: mean | | | | | | real | longitude latitude time height10m | atmos | area: areacella | SV | 3h | | | | |
+| Surface Temperature | K | ts | surface_temperature | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | GT | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/degctok][degctok]] | GT_K | GT+273.16 | |
+| Eastward Wind | m s-1 | ua1000 | eastward_wind | time: mean | | | | | | real | longitude latitude plev1000 time | atmos | area: areacella | U | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev1000][plev1000]] | UA1000 | | |
+| Northward Wind | m s-1 | va1000 | northward_wind | time: mean | | | | | | real | longitude latitude plev1000 time | atmos | area: areacella | V | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev1000][plev1000]] | VA1000 | | |
+| Air Temperature | K | ta1000 | air_temperature | time: mean | | | | | | real | longitude latitude plev1000 time | atmos | area: areacella | TEMP | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev1000][plev1000]] | TA1000 | | |
+| Specific Humidity | 1 | hus1000 | specific_humidity | time: mean | | | | | | real | longitude latitude plev1000 time | atmos | area: areacella | SHUM | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev1000][plev1000]] | HUSS1000 | | |
+| Geopotential Height | m | zg1000 | geopotential_height | time: mean | | | | | | real | longitude latitude plev1000 time | atmos | area: areacella | PHI | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev1000][plev1000]] | ZG1000 | | |
+| Omega (=dp/dt) | Pa s-1 | wap1000 | lagrangian_tendency_of_air_pressure | time: mean | | | | | | real | longitude latitude plev1000 time | atmos | area: areacella | OMEG | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev1000][plev1000]] | WAP1000 | | |
+| Eastward Wind | m s-1 | ua850 | eastward_wind | time: mean | | | | | | real | longitude latitude plev850 time | atmos | area: areacella | U | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev850][plev850]] | UA850 | | |
+| Northward Wind | m s-1 | va850 | northward_wind | time: mean | | | | | | real | longitude latitude plev850 time | atmos | area: areacella | V | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev850][plev850]] | VA850 | | |
+| Air Temperature | K | ta850 | air_temperature | time: mean | | | | | | real | longitude latitude plev850 time | atmos | area: areacella | TEMP | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev850][plev850]] | TA850 | | |
+| Specific Humidity | 1 | hus850 | specific_humidity | time: mean | | | | | | real | longitude latitude plev850 time | atmos | area: areacella | SHUM | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev850][plev850]] | HUSS850 | | |
+| Geopotential Height | m | zg850 | geopotential_height | time: mean | | | | | | real | longitude latitude plev850 time | atmos | area: areacella | PHI | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev850][plev850]] | ZG850 | | |
+| Omega (=dp/dt) | Pa s-1 | wap850 | lagrangian_tendency_of_air_pressure | time: mean | | | | | | real | longitude latitude plev850 time | atmos | area: areacella | OMEG | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev850][plev850]] | WAP850 | | |
+| Eastward Wind | m s-1 | ua500 | eastward_wind | time: mean | | | | | | real | longitude latitude plev500 time | atmos | area: areacella | U | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev500][plev500]] | UA500 | | |
+| Northward Wind | m s-1 | va500 | northward_wind | time: mean | | | | | | real | longitude latitude plev500 time | atmos | area: areacella | V | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev500][plev500]] | VA500 | | |
+| Air Temperature | K | ta500 | air_temperature | time: mean | | | | | | real | longitude latitude plev500 time | atmos | area: areacella | TEMP | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev500][plev500]] | TA500 | | |
+| Geopotential Height | m | zg500 | geopotential_height | time: mean | | | | | | real | longitude latitude plev500 time | atmos | area: areacella | PHI | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev500][plev500]] | ZG500 | | |
+| Specific Humidity | 1 | hus500 | specific_humidity | time: mean | | | | | | real | longitude latitude plev500 time | atmos | area: areacella | SHUM | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev500][plev500]] | HUSS500 | | |
+| Omega (=dp/dt) | Pa s-1 | wap500 | lagrangian_tendency_of_air_pressure | time: mean | | | | | | real | longitude latitude plev500 time | atmos | area: areacella | OMEG | 3h | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/plev500][plev500]] | WAP500 | | |
+
+-- Main.YanjunJiao - 2013-05-13

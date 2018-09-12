@@ -1,0 +1,3013 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1529511321" format="1.1" reprev="1.566" version="1.566"}%
+* Agenda June 20 *
+
+1) Data sets for the RCM (RIchard Harvey)
+
+2) Review of CanESM5/AM5 development runs (Jason)
+
+3) Climatological vs transient ozone (Mike)
+
+4) Aerosols (Knut) [[%ATTACHURL%/so4changes.pdf][History]],  [[%ATTACHURL%/bulk_aerosol_comparison.pdf][Validation]]
+   * Mineral dust
+   * Sulfate
+
+6) CMIP6 data request (John)
+
+<!--- 
+END current agenda
+-->
+
+%TWISTY{
+mode="div"
+showlink="Past meetings"
+hidelink="Hide Past meetings"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%\
+
+%TWISTY{
+mode="div"
+showlink="Meetings in 2014/15"
+hidelink="Hide meetings in 2014/15"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%\
+
+* Agenda June 6 *
+
+1) CMIP6 preparations
+   * Review of atmospheric parameter tuning for CanESM5 (Jason and John)  [[%ATTACHURL%/CanESM5_tuning_23_May_2018.pdf][pdf]]
+   * Control runs
+   * Data request in individual projects
+
+2) Model experiments and analysis to support CanESM5 development (all)
+
+3) CMIP6 GHG emission data sets (Barbara, Mike)
+
+4) ‘Age of air’ tracer in CanAM4.3 (Charles, Dave)  [[%ATTACHURL%/age_tracer_profs_diagtser_gcm18_02a_vs_gcm18_02q.pdf][pdf]]
+
+5) Running CanAM in 32-bit mode (Slava)
+
+6) Volcanic aerosol and middle atmosphere model version (Jason, Knut, Charles)
+
+7) PLA aerosol option in CanAM5 (Knut)
+
+* Agenda Jan 17*
+
+1) Tracer tests & age of air in CanAM4.3 (Charles)
+   * AOA in troposphere (GCM13e vs GCM18) [[%ATTACHURL%/aoa_tser_eq_trop_gcm13e_gcm18.pdf][pdf]]
+   * Vertical integral AOA tracer [[%ATTACHURL%/vrt_int_tser_aoa_tracer_gcm18_3exps.pdf][pdf]]
+   * Vertical profiles AOA tracer [[%ATTACHURL%/profs_aoa_tracer_gcm18.pdf][pdf]]
+   * Vertical integral AOA tracer with/without physics [[%ATTACHURL%/aoa_tracer_tser_eq_trop_gcm18_phys_vs_nophys.pdf][pdf]]
+   * AOA with/without physics [[%ATTACHURL%/aoa_tser_eq_trop_gcm13e_gcm18_phys_vs_nophys.pdf][pdf]]   
+   * AOA tracer vertical integral diagnostics [[%ATTACHURL%/globavg_tser_vi17_vt17_etc_gcm18.pdf][pdf]]   
+
+2) Diagnosis of physical tendencies (Knut)
+
+3) Finalize CMIP6 forcings in preparation for model tuning (all)
+   * Volcanic forcing (Jason)
+   * Ozone (Dave)
+   * SLCF emissions (Knut)
+   * Improved aerosols (Knut)
+   * Solar constant [[%ATTACHURL%/FSO_CMIP5_CMIP6.png][png]]
+   * specified GHGs
+   * Bug fixes, random number generator, CTEM changes (Mike)
+
+4) Merging and testing of new CMIP6 code and data sets (all)
+
+5) Running the AGCM in 32-bit mode (Mike)
+
+
+* Agenda Dec 13*
+
+1) Update on CMIP6 forcings (all)
+   * Volcanic forcing (Jason)
+   * Ozone (Dave)
+   * SLCF emissions (Knut)
+   * Improved aerosols (Knut)
+   * Solar constant [[%ATTACHURL%/TSI_cmip6_murged_1850_2300_anom.pdf][pdf]]
+   * specified GHGs
+   * Bug fixes, random number generator, CTEM changes (Mike)
+
+
+* Agenda Dec 6*
+
+1) Welcome Barbara Winter!
+
+2) Running gcm18 on XC40 - user experience and feedback
+
+3) Lakes in CanAM, implications for CMIP6 development (Mike)
+
+4) Update on CMIP6 forcings (all)
+   * Volcanic forcing (Jason)
+   * Ozone (Dave)
+   * SLCF emissions (Knut)
+   * Solar constant [[%ATTACHURL%/TSI_cmip6_murged_1850_2300_anom.pdf][pdf]]
+   * Improved aerosols (Knut)
+   * specified GHGs
+   * Bug fixes, random number generator, CTEM changes (Mike)
+
+5) Next meeting
+
+*Agenda Nov 22*
+
+1) Running gcm18 on xc40 [[%ATTACHURL%/Running_on_xc40_Nov_21_2017.pdf][pdf]]
+
+%COMMENT{type="bulletabove" inputsize="110" button="Add comment"}% 
+
+2) Progress on CMIP6 development
+   * Volcanic forcing (Jason)
+   * Ozone (Dave)
+   * SLCF emissions (Knut)
+   * Solar constant [[%ATTACHURL%/TSI_cmip6_murged_1850_2300_anom.pdf][pdf]]
+   * Improved aerosols (Knut)
+   * specified GHGs
+   * Bug fixes, random number generator, CTEM changes (Mike)
+
+%COMMENT{type="bulletabove" inputsize="110" button="Add comment"}% 
+
+3) Volcanic aerosol. Welcome Landon Rieger.
+   * Stratospheric oxidants
+
+%COMMENT{type="bulletabove" inputsize="110" button="Add comment"}% 
+
+4) Age of air diagnostic problems (Dave, Charles)
+
+%COMMENT{type="bulletabove" inputsize="110" button="Add comment"}% 
+
+<!--- 
+END current agenda
+-->
+
+
+*Agenda Oct 25*
+
+1) Forcing version control (Jason) [[%ATTACHURL%/CanForce_Summary_AP_group_25_Oct_2017.pdf][pdf]]
+
+   * To do: Save ozone forcings under version control (Dave to discuss with Jason)
+%COMMENT{type="bulletabove" inputsize="110" button="Add comment"}% 
+
+2) Progress on CMIP6 development
+   * Volcanic forcing (Jason)
+   * Ozone (Dave)
+   * SLCF emissions (Knut)
+   * Solar constant [[%ATTACHURL%/TSI_cmip6_murged_1850_2300_anom.pdf][pdf]]
+   * Improved aerosols (Knut)
+   * specified GHGs
+   * Bug fixes, random number generator, CTEM changes (Mike)
+
+To do:
+   * Continue to debug volcanic forcings (Jason)
+   * Generate files for model input for ozone (Dave)
+   * Test CMIP6 solar constant changes in model and supply solar constant in model base file (Jason) 
+   * Provide annual and global mean GHG concentrations via input file (Jason, MIke)
+   * Continue analysis of changes to SLCF emissions, aerosol optical properties, 2nd indirect effect, and CMAM oxidants (Knut)
+   * Make random number generators and seeds available via basefile (Mike)
+   * Continue work on Lakes and CTEM technological changes (MIke, John)
+%COMMENT{type="bulletabove" inputsize="110" button="Add comment"}% 
+
+*Agenda Oct 25, 2017*
+
+1)  Development strategy for CMIP6, version control. Summary of topics connected to AP development: (from John):
+
+   * CanAM5 lakes.Tasks(issues): note that  1.1 must be done first while 1.2x can be done in parallel
+
+                    1.1 - reproduce P7 AMIP run with lakes (Mike)
+
+                    1.2a -  settle on LLAK input dataset (Ed/Mike/John)
+
+                    1.2b - put nudging of large lakes into CanAM5 (Slava/John/Mike)
+
+                    1.2c - fresh water budget over lakes (Slava/John/Vivek)
+
+                    1.2d - river routing and lakes (issue 28, Vivek)
+
+   * CanAM5 CMIP6 forcings (Knut, Jason, Mike): we need list (eg solar, explosive vol, aerosols, GHG, ..)
+
+   * CanAM5 bug fixes arising after CanAM4.3 frozen (Mike)
+
+   * CTEM technical work (Mike)
+
+   * CanAM5 CO2 specification (Mike): functionality of specified, free, relaxed
+
+   * CanAM5 alternate aerosols treatment (Knut, issue 44): need to define tasks (eg install now, update as CanAM finalized to have this version ready to tune along with the standard treatment of aerosols)
+
+   * CTEM diagnostics (Vivek)
+
+   * CanAM5 tuning (all): present day, 1870, repeated annual cycle 1870 no anthropogenic forcings
+
+   *  CanAM5 data request (all)
+
+2) Review of forcings for CMIP6:
+   * Gas forcings for CMIP6 (Jason, Larry)
+   * Volcanic forcings (Jason)
+   * Aerosol forcings (Knut)
+   * Solar (Jason, Jiangnan)
+   * Ozone (Dave)
+
+3) Version control for forcings (Jason) [[%ATTACHURL%/CanForce_Summary_AP_group_25_Oct_2017.pdf][pdf]]
+
+*Agenda Oct 4*
+
+1) Update on conversion of CanAM4.3 from P7 to XC40
+
+2) Volcanic forcings for CMIP6 (Jason)
+
+*Agenda Sept 6*
+
+1) Update on conversion of CanAM4.3 from P7 to XC40
+
+2) CMIP6-version of model
+   * Chemistry boundary conditions
+   * Tests and tuning
+
+3)  Impact of aerosol changes (radiation, 2nd ind. effect) on cloud feedbacks [[%ATTACHURL%/Cloud_feedbacks.pdf][pdf]]
+
+*Agenda Aug 23*
+
+1) Update on conversion of CanAM4.3 from P7 to PPP (Mike)
+
+2) Review of model changes for CMIP6-version of model
+
+1. Revised HD:                                                                            gcm18_02_del8 </br>
+2. Revised GWD:                                                                         gcm18_134 </br>
+3. Jiagnan's continuum bugfix                                                    gcm18_02_a_cont </br>
+4. Bugfixes. Both update sets for contra9 in:           gcm18_02_bugfixes </br>
+5. Consistent vapour pressure calculations in CLASS (vs atm): gcm18_02_qsat1_t63 </br>
+6. New oxidants file from CMAM (just input file name change: gcm18_02_iphoxlp
+
+*Agenda Aug 9*
+
+1) Conversion of CanAM4.3 from P7 to PPP
+
+2) Evaluation of impacts of aerosol changes on clouds
+
+*Agenda Jule 26*
+
+1) Welcome to new AP developer Cynthia Wahley
+
+2) MAM development, proposals for correction of non-LTE code at high CO2
+
+3) Update on coupling CanAM and LIM2
+
+4) Energy budgets (Mike)
+
+5) Update on aerosol radiative forcings
+
+*Agenda June 14*
+
+1) MAM development (Charles)
+
+*Agenda May 31*
+
+1) MAM development (Charles)
+
+2) Code fixes for conversion to XC40 (Mike)
+
+3) CMIP6 forcings: Emissions (Knut)
+
+4) Lakes (Mike)
+
+
+*Agenda May 17*
+
+1) MAM development (Charles)
+
+2) CMIP6 forcings: Volcanoes, solar constant
+
+3) Oxidant concentrations in MAM and in CanAM
+
+4) Running CanAM on the new supercomputer (Mike)
+
+
+*Agenda May 3*
+
+1) Model crashes for MAM (Charles)
+
+2) CMIP6 forcings: Volcanoes, [[%ATTACHURL%/TSI_cmip6_murged_1850_2100_anom.pdf][solar]]
+
+3) Diagnosis of various forcings in CLASS
+
+4) Direct radiative effect of BC
+
+5) Interim model version for conversion (Mike)
+
+
+*Agenda Apr 19*
+
+1) CMIP6 AGCM development (Mike)
+
+2) Bug in chemistry, initialization of AMSO4
+
+3) Model crashes for MAM, restriction of vertical range of chemistry calculations
+
+4) Update on lakes
+
+5) Work with Adam Bourassa (Jason)
+
+
+*Agenda Mar 8*
+
+1) Tropospheric vs. upper atmospheric aerosol processes, crash with MAM extension
+
+2) Horizontal diffusion - crash resolved
+
+3) bugfix to initialization of QAVPAT for CLASS 
+
+4) bugfix, sea-ice thermodynamics crash in AMIP BC with very small SICN values
+
+5) Timetable for current development cycle
+
+6) Mineral dust radiation calculations (Jiangnan)
+
+7) 4-stream radiation (Jason, Jiangnan)
+
+
+
+*Agenda Feb 22*
+
+1) Convection and TKE (Norm)
+
+2) Horizontal diffusion
+   * Crash
+   * Tracers (Knut)
+
+3) 4-stream radiation (Jason, Jiangnan)
+
+4) Saturation vapour pressure (Knut)
+
+*Agenda Feb 1*
+
+1) Freezing of model
+
+2) Horizontal diffusion
+
+3) IJPAK vs IP0J usage in model driver and NaN's at KOUNT=0.
+
+4) CMIP6 forcings
+   * Stratospheric aerosol (Jason)
+   * Emissions (Knut)
+
+5) Update on lakes (Mike)
+
+<!--- 
+TKE
+
+4) Radiation crash in MAM version (Jason, Mike)
+
+END current agenda
+-->
+
+*Agenda Dec 7*
+
+1) Update on bigmix (Mike)
+
+2) Horizontal diffusion (Mike)
+
+3) AMIP boundary conditions (Mike)
+
+4) Radiation crash in MAM version (Jason, Mike)
+
+5) Radiation tiling vs other code changes (Mike, Jason)
+
+6) Update on lakes (Mike)
+
+*Agenda Sep 22*
+
+1) CanAM4 dynamical CMAM (John)
+
+2) Freezing
+
+3) Lakes
+
+*Agenda Sep 14*
+
+1) Class improvements (SNOALB etc.)
+
+2) Lakes, F90 coding (Mike, Fouad)
+
+3) Update on 4-stream (Jason)
+
+4) Freezing
+
+*Agenda Aug 31*
+
+1) Inland lakes (Mike)
+
+2) Update on 4-stream (Jason) [[%ATTACHURL%/AP_meeting_31_Aug_2016.pdf][Slides]]
+
+3) Plans for radiation and interactions with RPN (Howard)
+
+
+*Agenda Aug 3*
+
+1) CTEM (Mike)
+
+2) Surface emissivity (Jiangnan)
+
+3) 4-stream (Jiangnan)
+
+4) Running the AGCM in CTM mode (Knut)
+
+*Agenda July 20*
+
+1) Model benchmark for supercomputer conversion (Fouad)
+
+2) Surface emissivity (Jiangnan)
+
+3) Crashes with 4-stream code (Jiangnan)
+
+4) Tiling (Jason)
+
+5) TKE, convection (Norm)
+
+
+*Agenda May 25*
+
+1) non-LTE, 4-stream radiation (Jiangnan)
+
+2) Tiling (Jason) [[%ATTACHURL%/AP_meeting_8_June_2016.pdf][Slides]]
+
+3) TKE, convection (Norm)
+
+*Agenda May 25*
+
+1) Update on recent activities:
+   * Radiation:  non-LTE, 4-stream radiation (Jiangnan), tiling in radiation (Jason), request by Craig Stroud, Air Quality Res. Division (Knut)
+   * Debugging coupled model with PLA (Mike)
+
+*Agenda April 13*
+
+<!--- 
+timing in physics (for Howard)
+-->
+
+1) Radiation (Jiangnan)
+   * non-LTE
+   * 4-stream radiation
+
+2) Stratospheric aerosol for CMIP6 (Jason) [[%ATTACHURL%/AP_meeting_Strat_Aerosol_CMIP6_13_April_2016.pdf][Slide]]
+
+3) Simulations of TKE and convection (Norm)
+
+4) Testing and installation of PLA code (Mike)
+
+5) update simulation with shorter time step for high CO2
+
+6) Freezing of CanAM for CMIP6 (John)
+
+7) Interaction with RPN (John)
+
+*Agenda March 2*
+
+<!--- 
+timing in physics (for Howard)
+-->
+
+1) ZDAYL calculation in chemistry.
+
+2) Radiation (Jiangnan, Jason)
+   * Water vapour continuum changes
+   * non-LTE
+   * 4-stream radiation
+
+3) Simulations of TKE and convection (Norm)
+
+4) GWD routine revisions (Mike)
+
+5) Testing and installation of PLA code
+
+6) update simulation with shorter time step for high CO2
+
+7) Diagnosis of climate sensitivity (Jason) [[%ATTACHURL%/AP_2_March_2016_Cld_Feedbacks.pdf][Cloud Feedbacks]]
+
+*Agenda March 2*
+
+0) ZDAYL calculation in chemistry.
+
+1) Radiation (Jiangnan, Jason)
+   * Water vapour continuum changes
+   * non-LTE
+   * 4-stream radiation
+
+2) Simulations of TKE and convection (Norm)
+
+3) GWD routine revisions (Mike)
+
+4) Testing and installation of PLA code
+
+5) update simulation with shorter time step for high CO2
+
+6) Diagnosis of climate sensitivity (Jason) 
+
+*Agenda Feb 17*
+
+1) Radiation (Jiangnan, Jason)
+   * Water vapour continuum changes
+   * non-LTE
+   * 4-stream radiation
+
+2) Simulations of TKE and convection (Norm)
+
+3) GWD routine revisions (Mike)
+
+4) Testing and installation of PLA code
+
+5) update simulation with shorter time step for high CO2
+
+6) Diagnosis of climate sensitivity (Jason) 
+
+*Agenda Feb 3*
+
+1) Tests for water vapour continuum changes (Mike)
+
+2) Testing and installation of PLA code
+
+3) high-CO2 simulations
+
+4) Simulations of TKE and convection (Norm)
+
+5) Staggered levels (Mike)
+
+6) Diagnosis of climate sensitivity (Jason)  [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMJasonCole/Results_11_JAN_2016_JNSC.pdf][Sherwood results]] [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMJasonCole/Zelinka_LW_cloud_feedbacks_3_Feb_2016.pdf][Zelinka LW cloud feedback]]
+
+*Agenda Jan 6*
+
+1) high-CO2 simulations [[%ATTACHURL%/thermal_tropical_8xCO2_CCCma_LBL.pdf][Thermal tropical]]
+
+2) Simulations of TKE (Norm)
+
+3) Diagnosis of climate sensitivity (Jason)
+
+*Agenda Dec 23*
+
+1) Crash in transient simulation with high CO2
+
+2) Salinity drift, update
+
+3) Simulations of TKE (Norm)
+
+4) Lakes (John)
+
+5) Diagnosis of climate sensitivity (Jason)
+
+6) Stratospheric aerosol data set (Jason)  [[%ATTACHURL%/AP_23_Dec_Stratospheric_aerosol.pdf][Slides]]
+
+*Agenda Nov 25*
+
+1) Roadmap towards freezing CanAM for CMIP6
+   * Status of current simulations with CanAM4.3*
+   * What pieces are still missing?
+
+2) Radiation, continuation of discussion from last meeting about:
+   * high CO2 [[%ATTACHURL%/AP_25_Nov_2015_high_CO2_runs.pdf][Slides]]
+   * water vapour continuum
+   * snow albedos
+
+3) Simulations of TKE (Norm)
+
+*Agenda Oct 28*
+
+1) Simulations for high CO2 concentrations (8xCO2?) (Jason, Jiangnan)
+
+2) Impact of changes to water vapour continuum in band 6 (Jiangnan)
+
+3) Impact of BC size in snow on snow albedo (Jason) [[%ATTACHURL%/28_Oct_2015_Snow_Albedo.pdf][Slides]]
+
+4) Roadmap towards freezing CanAM for CMIP6
+
+*Agenda Oct 14* (lead: John)
+
+1) Support for high CO2 concentrations in CamnAM4.3 radiative transfer
+(8xCO2?) (Jason Jiangnan)
+
+2) Impact of changes to water vapour continuum in band 6 (Jiangnan)
+
+3) others?
+
+4) transfer of CanESM4.2 a)-g) mods to CanESM4.3* 
+
+*Agenda Sep 30* (lead: John)
+
+1) recent convective closure tests (Norm, Mike, John)
+
+2) del-2, del-4, del-6 HD test results (Mike, John)
+
+3) support of staggered levels in CanAM4.3 physics (GEM4 supports only
+staggered levels and so testing of the global and RCM configs of GEM4
+requires robust support of staggering in our physics)
+
+4) Support for high CO2 concentrations in CamnAM4.3 radiative transfer
+(8xCO2?)
+
+5) others? 
+
+*Agenda Sep 16*
+
+1) Convective closure update
+
+2) Preparations for CMIP6 and coupling with NEMO
+
+*Agenda Sep 2*
+
+1) Convective closure update
+
+2) Summary of coupled runs and tests of changes to CLASS/CTEM
+
+*Agenda Aug 5*
+
+1) Convective closure update
+
+2) Aquaplanet version of the model (Jason) [[http://people.atmos.ucla.edu/brianpm/cfmip2_aqua.html][Requested CFMIP-2 setup]]
+
+3) Review coupled runs:
+   * Combined tuning mixing length & autoconversion
+   * Shallow convection tuning
+
+*Agenda July 22*
+
+1) Brief summary of activities in land-surface group (Vivek)
+
+2) Convective closure (Norm)
+
+3) Sensitivity tests: 
+   * Combined tuning mixing length & autoconversion
+   * ?
+
+4) Irrigation sensitivity test
+
+*Agenda July 8*
+
+1) Irrigation sensitivity test
+
+2) s/w radiation bug-fix (Jiangnan, Mike)
+
+3) Automatic tuning (John)
+
+4) Combined tuning mixing length & autoconversion (Knut)
+
+5) Convective closure (Norm)
+
+6) Coupled runs update (Mike)
+
+*Agenda June 24*
+
+1) Automatic tuning (John)
+
+2) s/w radiation crash (Mike)
+
+3) CTEM coupled tests (Mike)
+
+4) Combined tuning mixing length & autoconversion (Knut)
+
+5) Convective closure (Norm)
+
+*Agenda June 10*
+
+1) Automatic tuning (John)
+
+2) Climate/clouds/radiation in coupled runs vs. AMIP (Knut)
+
+3) Pooling of long AMIP runs with COSP (Jason)
+
+4) Time levels of instantaneous and accumulated fields
+
+5) Tiling in vertical diffusion and radiation
+
+6) Review of documenting runs (Mike)
+   * AMIP documenting runs
+   * Coupled model tests with CanAM4.3 for 1850
+
+*Agenda May 27*
+
+1) Automatic tuning (John)
+
+2) Dust radiation calculations (Jiangnan) [[%ATTACHURL%/dustradiation.pdf][Slides]]
+
+3) Climate/clouds/radiation in coupled runs vs. AMIP
+
+4) Error in ocean surface albedo calculation (Jason)
+
+5) Pooling of long AMIP runs with COSP (Jason)
+
+6) Review of documenting runs (Mike)
+   * AMIP documenting run
+   * Coupled model tests with CanAM4.3 for 1850
+
+*Agenda May 13*
+
+1) Convection (Norm) [[%ATTACHURL%/Presentation1.pdf][Slides]]
+
+2) PLA crash, tuning of XREF's (Mike)
+
+3) Tests and documenting runs (Mike)
+   * AMIP documenting run
+   * Coupled model tests with CanAM4.3 for 1850
+
+4) Automatic tuning (John)
+
+5) Dust radiation calculations (Jiangnan)
+
+6) Melting of snow in the ocean
+
+
+*Agenda April 29*
+
+1) Tuning of surface albedos and snow
+
+2) 4-stream (Jiangnan) [[%ATTACHURL%/com8a.pdf][Slides]]
+
+3) New crashes (Mike)
+
+4) Standard basefiles and scripts for development of CanAM4.4 (Mike)
+
+5) Coupled model tests with CanAM4.3 for 1850 (Mike)
+
+*Agenda April 15*
+
+1) Tuning of surface albedos
+
+2) COSP results (Mike)
+
+3) Coupled model tests with CanAM4.3 for 1850 (Mike)
+
+4) Heisenbug, restart problems (Mike)
+
+5) Compiler flags for stack/heap and array bounds checking (Fouad)
+
+
+*Agenda April 2*
+
+1) Coupled model tests with CanAM4.3 (Mike)
+
+2) Code installation progress (Mike)
+
+3) Compiler flags for stack/heap and array bounds checking (Fouad)
+
+4) Restart bug (Mike)
+
+5) Documenting runs
+
+6) Tuning of bare ground surface albedo (Jason) [[%ATTACHURL%/AP_meeting_March_25_2015.pdf][Slides]]
+
+7) TOA radiation budgets (Jason)
+
+*Agenda March 25*
+
+*Meeting start: 10:30 PDT*
+
+1) 4-stream radiation (Jiangnan) [[%ATTACHURL%/com8.pdf][Slide]]
+
+2) Coupled model tests with CanAM4.3 (Mike)
+
+3) Installation progress, supercomputer stack (Mike)
+
+4) Planning of documentation runs
+
+5) Tuning of bare ground surface albedo (Jason) [[%ATTACHURL%/AP_meeting_March_25_2015.pdf][Slides]]
+
+6) TOA radiation budgets (Jason)
+
+*Agenda March 4*
+
+1) 4-stream radiation (Jiangnan) [[%ATTACHURL%/amspaper.pdf][Paper]]
+
+2) Coupled run tests with CanAM4.3, planning of new runs (Mike)
+
+3) Installation (Mike)
+
+4) Separate meetings for atmospheric physics and land surface processes
+
+5) Next meeting
+
+*Agenda Feb 25*
+
+1) Latent heat fluxes over water and ice, land surface processes (Diana, Mike)
+
+2) Analysis of winds and circulation in CanAM4.3 (Michael, Neil) [[%ATTACHURL%/jet_canesm_v3_clims.pdf][Slides]]
+
+3) Sea surface drag and atmospheric circulation (Dave) [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMDavidPlummer/Ocean_drag_calc_Feb25_2015.pdf][Slides]]
+
+4) Diagnosis of clouds and convection in recent simulations (Jason) [[%ATTACHURL%/gcm17_mix14_amip_jja_plot_cosp.pdf][COSP]] [[%ATTACHURL%/gcm17_mix14_amip_jja_plot_xtraconv2.pdf][xtraconv2]] [[%ATTACHURL%/eis2-gcm17_mix14_amip_pi_jja_plot_cosp_anom.pdf][COSP/ISCCP anom]] [[%ATTACHURL%/eis2-gcm17_mix14_amip_pi_jja_plot_xtraconv2_anom.pdf][xtraconv2 anom]]
+
+5) Coupled run tests with CanAM4.3 (Mike)
+
+6) Installation (Mike)
+   * Progress update
+   * Diagnosis of EMIS,HSEA,RAIN,SNOW,OBEG,OBWG,OBEI
+   * Tuning of XREFs
+
+*Agenda Feb 18*
+
+1) Analysis of winds and circulation in CanAM4.3 (Michael, Neil) [[%ATTACHURL%/cmip5_uas_vas_wspd_zonal_AMIP.pdf][Slides]]
+
+2) Sea surface drag and atmospheric circulation (Dave)
+
+3) Coupled run tests with CanAM4.3
+
+4) Diagnosis of clouds and convection in recent simulations (Jason)
+
+*Agenda Feb 11*
+
+1) Analysis of winds and circulation in CanAM4.3 (Michael)
+
+2) Sea surface drag and atmospheric circulation (Dave) [[%ATTACHURL%/Ocean_drag_calc.pdf][Slides]]
+
+3) Installation of CanAM4.3 (Mike)
+
+4) Coupled run tests with CanAM4.3 (Mike)
+
+5) Energy budgets in coupled and AMIP runs
+
+6) Calculation of Earth-sun distance (Jason)  [[%ATTACHURL%/solar_distance_11_Feb_2015.pdf][Slides]]
+
+*Agenda Jan 28*
+
+1) Analysis of winds and circulation in CanAM4.3 (Michael)
+
+2) Development of TKE and convection parameterizations (Norm)
+
+3) Installation of CanAM4.3
+
+4) Tuning of XREF's (Larry, Mike)
+
+5) Coupled run tests with CanAM4.3 (Mike)
+
+6) Tuning of energy budgets in coupled model
+
+7) Next meeting
+
+*Agenda Jan 21*
+
+1) Land surface (Diana, Vivek)
+   * Effects of averaging of roughness lengths [[%ATTACHURL%/Urban_z0.pptx][Slide]]
+   * Bug in calculation of urban albedos
+   * Canopy resistance CTEM vs. CLASS
+   * Field and wilting capacities rationalized
+
+2) Coordination of CLASS v3.6 installation activities (Mike, Diana)
+
+3) Timetable for installation of CanAM4.3
+
+4) Installation of CTEM in AGCM (Vivek)
+<!-- 
+4) Do we need a weekly land/atmosphere meeting?
+-->
+
+5) Analysis of winds and circulation in CanAM4.3 (Michael) [[%ATTACHURL%/jet_canesm.pdf][Slide]]
+
+6) Coupled run tests with CanAM4.3 (Mike)
+
+7) Tuning of XREF's (Larry, Mike)
+   * results and energy budgets for bulk
+   * PLA
+
+*Agenda Jan 7*
+
+1) Land surface (Diana, Vivek)
+   * LAI threshold
+   * Canopy resistance, field and wilting capacities
+   * Bare ground fraction for dust production  [[%ATTACHURL%/glc2000_lc22.jpg][Artificial surface coverage]]
+
+2) Analysis of winds and circulation in CanAM4.3 (Michael)
+
+3) Coupled run tests with CanAM4.3 (Mike)
+
+4) Tuning of energy budgets in CanAM4.3
+
+5) Tuning of XREF's (Larry)
+
+6) Installation of the code
+
+7) Next meeting
+
+*Agenda Dec 17*
+
+1) Bare ground fraction and mineral dust emissions (Knut, Vivek)
+
+2) 4-Stream radiation code development (Jiangnan)
+
+3) Eddy diffusivities (Knut, Norm)
+
+4) Horizontal winds (Knut) [[%ATTACHURL%/cmip5_uas_vas_wspd_zonal.pdf][plots]]
+
+5) Update on model energy budgets (Mike, John)
+
+*Agenda Dec 3*
+
+1) Energy sources/sinks in AGCM [[%ATTACHURL%/energy_water_cycle.ppt][plots]]
+
+2) Hot canopy layers (Diana, Vivek, Mike) [[%ATTACHURL%/Canopy_temperature_tests.pptx][plots]]
+
+3) Review of tuning experiments with the bigmix (Mike)
+
+4) Coupled model tests (Mike)
+
+*Agenda Nov 26*
+
+1) Energy budgets in AGCM and surface processes [[%ATTACHURL%/ABEG_vs_BEG.pptx][plots]]
+
+<!-- 
+2) Hot canopy layers (Diana, Vivek, Mike)
+-->
+
+2) BALT in different versions of the model (Jason) [[%ATTACHURL%/BALT_26_Novermber_2014.xls][spreadsheet]]
+
+3) Review of tuning experiments with the bigmix (Mike)
+
+4) Coupled model tests (Mike)
+
+*Agenda Nov 19*
+
+1) Energy budgets in AGCM and surface processes (Diana) [[%ATTACHURL%/CLASS_schematic.ppt][plots]]
+
+<!-- 
+2) Hot canopy layers (Diana, Vivek, Mike)
+-->
+
+2) Current tuning experiments with the bigmix (Mike)
+
+3) First test with coupled model (Mike)H{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%\
+
+
+*Agenda Nov 12*
+
+1) Offline simulations with CLASS and CTEM, driven by AGCM boundary conditions (Jason, Vivek, Diana)
+
+2) Impact of CTEM on AGCM energy budgets (Mike, Vivek)
+
+  [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMPhysicsMeetings/combo.pdf][TCAN vs TA distributions for three sites]].<br>
+  [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMPhysicsMeetings/Africa_96_27_ITCis1.png][Effect of 385 ppm vs 285 ppm CO2 on TCAN for the Africa site]].<br>
+  [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMPhysicsMeetings/grl50166.pdf][Fyfe et al., GRL 2013, Geoengineering]].<br>
+
+3) Tuning of eneryg budgets in AGCM for PD vs. PI (Knut, Mike)
+
+*Agenda Oct 29*
+
+1) New subroutine names in CLASS-related code (Mike)
+
+2) Present-day vs. pre-industrial climate (Mike)
+
+   * Developmental CanAM4.3 with specified boundary conditions
+   * Developmental CanAM4.3 with CTEM
+   * CanAM4.2
+
+3) PLA test
+
+4) Tests in coupled mode?
+
+5) BCSN (Mike)
+
+6) Model biases in CanAM4.1 (Mike, John)
+
+*Agenda Oct 22*
+
+1) Bigmix (Mike)
+
+   * Initial mix (mix01)
+   * Tuning of sea salt and dust (mix02)
+   * Initial tuning of energy budgets (mix03)
+   * First results for pre-industrial time period (mix03_pi)
+
+2) Aerosol optical depth (Knut)
+
+3) Planning of next steps for bigmix
+
+   * Further tuning of energy budgets?
+   * Tuning of X0's
+   * CTEM
+   * PLA
+   * Impacts of radiative forcings vs. SST/ice boundary conditions
+   * Radiative forcings from volcanoes
+   * 10-year climatological boundary conditions
+   * Coupled model tests?
+
+*Agenda Oct 8*
+
+1) Diagnosis of screen level variables using neutral stability (Norm, Mike, Diana) [[%ATTACHURL%/ISLFD_comparison_plots.pptx][plots]]
+
+2) Test with modified version of DRCOEF (Norm, Mike, Diana)
+
+3) Tests for higher threshold for conversion of snow to ice and modifications for non-glacier points (Mike, Diana)  [[%ATTACHURL%/SNO_gcm17_46ts_48ts.pdf][plots]]
+
+4) Dry convective adjustment (Norm, Mike)
+
+5) Bigmix (Mike)
+
+6) Next meeting
+
+*Agenda Oct 1*
+
+1) Cold screen level temperatures (Mike, Diana) [[%ATTACHURL%/ST_and_GT_gcm17_23tsf_gcm_22tsf.pdf][GT and ST plots]] [[%ATTACHURL%/ISLFD_SFCT_comparison.pptx][Slides from Diana]]
+
+2) Bigmix (Mike)
+
+*Agenda Sept 24*
+
+1) Substitution of unresolved lakes by grass (Mike)
+
+2) IDISP change (Mike, Diana) [[%ATTACHURL%/ST_and_GT_gcm17_23tsf_gcm_22tsf.pdf][GT and ST plots]]
+
+3) Test with no lower bound on total water (Mike)
+
+4) Mineral dust production (Knut, Mike)
+
+5) Bigmix (Mike)
+
+6) Hansen experiments (Jason)  [[%ATTACHURL%/AP_meeting_24_Sept_2014_Hansen_2005.pdf][Slides]]
+
+*Agenda Sept 17*
+
+1) Substitution of unresolved lakes by grass (Mike)
+
+2) Statcld crashes in CanESM4.1 and CLASS (Mike) [[%ATTACHURL%/Effect_of_d_on_cdh.pptx][Slides]]
+
+3) Mineral dust production (Knut, Mike)
+
+4) Bigmix (Mike)
+
+*Agenda Sept 10*
+
+1) Unresolved lakes (Mike) [[%ATTACHURL%/Albedo_anomaly_and_sub-grid_lakes.pptx][Slides]]
+
+2) Statcld crashes in CanESM4.2 (Mike)
+
+3) Mineral dust production (Knut)
+
+4) Bigmix (Mike)
+
+5) 19th century AMIP run (Mike)
+
+6) Autoconversion term in shallow cumulus parameterization (Knut) [[%ATTACHURL%/autoconversion_shallow_cu.pdf][Notes]]
+
+*Agenda Sept 3*
+
+1) Calculation of autoconversion in shallow convection (Knut)
+
+2) Statcld crashes in CanESM4.2 (Mike)
+
+3) PLA changes (Knut)
+
+4) Bigmix (Mike)
+
+5) 19th century AMIP run (Mike)
+
+*Agenda August 27*
+
+1) Soil colour in albedo calculations (Mike) [[%ATTACHURL%/31tsf-25tsf_salb_jja.pdf][Comparison with CERES]]
+
+2) Calculation of autoconversion in shallow convection (Knut)
+
+3) Crashes in CanESM4.2 (Mike)
+
+4) 4-stream (Jiangnan)
+
+5) Planning of next steps in current model development cycle
+
+*Agenda July 16*
+
+1) Albedos at high latitudes (Libo) [[%ATTACHURL%/albedo_bias_in_CanAM4.2_July15.pdf][Slides]]
+   * Biases in recent simulation (gcm17_23tsf)
+   * Potential model tests
+
+2) Organic soil layers under forests (Mike, Diana)
+
+3) Soil colour in albedo calculations (Mike)
+
+4) Whitecap albedos (Jason, Jiangnan) [[%ATTACHURL%/AP_meeting_16_July_2014.pdf][Slides]]
+
+5) Neutral drag coefficient over the ocean (Mike)
+
+6) Upper bound on BC concentration in snow
+
+7) Modifications for direct and diffuse radiation (Jason)
+
+8) Discussion of remaining issues to finalize approach for staggering
+
+9) Next meeting
+
+*Agenda July 2*
+
+1) Recent model tests with modified processes for ground and PBL (Mike):
+   * Modified screen level variable calculations
+   * ISLFD=1
+   * Weaker drainage (DRNGAT=0.005 instead of 0.1)
+
+2) Organic soil layers under forests and ground temperatures (Diana, Mike)
+ 
+3) Winds in parameterization of whitecaps
+
+4) Surface radiation: Bare ground albedos, soil colours, surface emissivity (Mike, Jason) [[%ATTACHURL%/AP_meeting_2_July_2014.pdf][Slides]]
+
+5) Modifications for direct and diffuse radiation (Jason)
+
+6) Modifications of snow albedo calculation, model crashes (Mike, Jason)
+
+7) NCEP SST's and sea ice boundary conditions (Mike)
+
+8) Planning of new activities: Horizontal diffusion, PLA...
+
+9) Offline radiative transfer code intercomparison (Jason) [[%ATTACHURL%/present-day.pdf][Present]]  [[%ATTACHURL%/4xco2-forcing.pdf][4xCO2]]
+
+*Agenda June 18*
+
+1) Warming in runs with CTEM
+   * Analysis of surface energy budgets (Vivek)
+   * Snow, surface air temperatures, and albedos in CanAM4.2 (Libo) [[%ATTACHURL%/CanAM4.2_short_run.pdf][Slides]]
+
+2) Fractional land and sea ice masks, tiling, aerosol surface fluxes (Mike)
+
+3) Screen level variables: Coding errors and physics options (Mike)
+
+4) Boundary layer processes in CLASS and VRTDF (Mike)
+
+5) Organic soil under forest (Diana)
+
+<!--
+6) Bare ground albedos and albedo biases (Jason)
+-->
+
+6) NCEP SST's and sea ice boundary conditions (Mike)
+
+<!--
+4) Whitecaps and winds
+4) Modifications for direct and diffuse radiation (Jason)
+-->
+
+7) Next meeting
+
+*Agenda June 11*
+
+1) Warming in runs with CTEM (Vivek)
+
+2) Fractional land and sea ice masks, tiling, aerosol surface fluxes (Mike)
+
+3) Bare ground albedos and albedo biases (Jason)
+
+<!--
+4) Modifications for direct and diffuse radiation (Jason)
+-->
+
+4) Black carbon in snow
+
+*Agenda June 4*
+
+1) Warming in runs with CTEM (Vivek)
+
+<ul>
+[[http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/VivekSlideShow?slideshow=on;skin=print#GoSlide1][Vivek's slides]]
+</ul>
+
+2) Fractional land and sea ice masks, tiling, aerosol fluxes (Mike)
+
+<!--
+3) Bare ground albedos and albedo biases (Jason)
+-->
+
+3) Black carbon in snow (Knut, Maryam)
+   * BC concentration threshold
+   * Snow temperature response
+
+4) AMIP boundary conditions for sea ice (Mike)
+
+*Agenda May 28*
+
+1) Diagnosis of screen temperature and humidity
+
+<!--
+2) Warming in runs with CTEM (Vivek)
+-->
+
+2) Fractional land and sea ice masks, tiling, aerosol fluxes (Mike)
+
+3) Bare ground albedos and albedo biases (Jason)   [[%ATTACHURL%/Soil_color_plot_NCAR.png][Plot]]
+
+4) Black carbon in snow (Knut, Maryam)
+   * BC concentration threshold
+   * Snow temperature response  [[%ATTACHURL%/AMIP_results.pdf][Plots]]
+
+5) Staggered levels
+
+*Agenda May 21*
+
+1) Cryospheric processes (Greg, Diana et al.)
+   * Parameterization of snow fraction [[%ATTACHURL%/snow_fraction_tests_13_May_2014.pdf][Plots]]
+   * GLC2000-based ice sheet mask [[%ATTACHURL%/land_ice_test_16_May_2014.pdf][Plots]]
+   * Snow and ice sheet budgets
+
+2) Calculation of screen temperature and humidity (Diana)
+
+<!--
+3) Warming in runs with CTEM (Vivek)
+-->
+
+3) Fractional land and sea ice masks, tiling (Mike)
+
+<!--
+4) Bare ground albedos and albedo biases (Jason)
+-->
+
+4) Staggered levels
+
+5) Review of model development activities for CanAM4.3
+
+*Agenda May 14*
+
+1) Cryospheric processes (Greg, Diana et al.)
+   * Parameterization of snow fraction [[%ATTACHURL%/snow_fraction_tests_13_May_2014.pdf][Plots]]
+   * Snow and ice sheet budgets
+   * Fractional sea ice cover and tiling
+
+2) Warming in runs with CTEM (Vivek)
+<ul>
+<b>
+CLASS+CTEM minus CLASS runs, CTEM variables read from file, specified SST runs, 2004-2008
+</B>
+<br>
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ST_diff_JJA.png"> JJA ST difference</a><br>
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ST_diff_DJF.png"> DJF ST difference</a><br>
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ST_diff_ANN.png">ANN ST difference</a><br>
+<br>
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/SALB_diff_ANN.png">ANN SALB difference</a><br>
+<br>
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/HFL_diff_ANN.png">ANN HFL difference global</a><br>
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/HFL_masked_over_ocean_diff_JJA.png">JJA HFL difference land-only</a><br>
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/HFL_masked_over_ocean_diff_DJF.png">DJF HFL difference land-only</a><br>
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/HFL_masked_over_ocean_diff_ANN.png">ANN HFL difference land-only</a><br>
+<br>
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/HFLV_diff_ANN.png">ANN HFLV difference </a><br>
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/HFLG_diff_ANN.png">ANN HFLG difference land-only</a><br>
+
+</ul>
+
+3) Fractional land and sea ice masks, tiling (Mike)
+   * Ocean surface albedo calculations
+   * Aerosol code
+
+4) Bare ground albedos and albedo biases (Jason)
+
+5) Staggered levels
+
+6) Ice cloud optical properties (Jiangnan)
+
+7) Review of model development activities for CanAM4.3
+
+*Agenda May 7*
+
+1) Cryospheric processes (Greg, Diana et al.)
+
+   * Parameterization of snow fraction
+   * Snow and ice sheet budgets
+   * Fractional sea ice cover and tiling
+
+2) Warming in runs with CTEM (Vivek)
+<br>
+<ul>
+      [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/eau_PAIC_max_for_CLASS_PFT_1.png][Max.  LAI for PFT1 simulated by CTEM, seen by CLASS.]]<br>
+      [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/eau_PAIC_max_for_CLASS_PFT_2.png][Max.  LAI for PFT2 simulated by CTEM, seen by CLASS.]]<br>
+      [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/eau_PAIC_max_for_CLASS_PFT_3.png][Max.  LAI for PFT3 simulated by CTEM, seen by CLASS.]]<br>
+      [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/eau_PAIC_max_for_CLASS_PFT_4.png][Max.  LAI for PFT4 simulated by CTEM, seen by CLASS.]]<br>
+</ul>
+
+3) Staggered levels (Mike)
+
+4) Consistency of binary and fractional land masks, tiling (Mike)
+
+5) Bare ground albedos and albedo biases (Jason)
+
+6) Base version for model development
+
+7) Review of model development activities for CanAM4.3
+
+*Agenda Apr 30*
+
+1) Discussion with Diana, Vivek, and Greg
+
+- Snow and ice processes
+   * Parameterization of snow fraction, density, and thermal conductivity
+   * Application of CLASS snow model to lakes and sea ice
+   * Prognostic ice sheets
+
+- Bare ground albedos and albedo biases
+
+- Iterative surface energy budget calculation
+
+- Runs with new GLC2000 data set, with and without CTEM
+
+2) Review of model development activities for CanAM4.3
+
+3) Benchmark for model development
+
+4) Consistency of binary and fractional land masks, tiling
+
+*Land/atmosphere meeting, April 30 - CANCELED*
+
+1) Snow and ice processes
+   * Prognostic ice sheets
+   * Application of CLASS snow model to lakes and sea ice
+   * Parameterization of snow fraction
+
+2) Bare ground albedos and albedo biases
+
+3) Tiling
+   * Tests with ocean tiles
+   * Other tests
+
+4) Iterative surface energy budget calculation
+
+*Agenda Apr. 23*
+
+1) Snow fraction parameterization (Greg)
+
+[[%ATTACHURL%/snow_area_parameterization_notes_17_Apr_2014.pdf][Notes]]
+
+2) Snow thermal conductivity
+
+3) Model crash due to apparently inconsistent land/ocean masks (Mike)
+
+[[%ATTACHURL%/tile14x_flnd.png][flnd]], [[%ATTACHURL%/tile14x_mask.png][mask]], [[%ATTACHURL%/tile14x_mask_flnd_diff.png][mask/flnd difference]]
+
+4) Increased number of iterations in CLASS (Mike)
+
+5) Staggered levels (Mike, Knut)
+
+*Agenda Apr. 16*
+
+1) Snow/ice processes (Greg, all)
+
+2) Ocean and land tiles (Mike)
+
+3) 4xCO2 and 2xCO2 simulations with specified boundary conditions from previous model versions (Jason, Larry)
+
+4) Staggered levels: Changes for CLASS and cumulus momentum transport (Mike, Knut)
+
+5) Vertical resolution in the PBL (Mike, Norm)
+
+*Land/atmosphere meeting, April 11*
+
+1) Land and baresoil fractions
+
+2) Winds, temperature, and humidity in the atmosphere
+
+3) Snow and permanent ice processes
+
+4) Bare ground albedos and albedo biases
+
+5) Tiling - further tests and plans? 
+
+*Agenda Apr. 9*
+
+1) 4xCO2 and 2xCO2 simulations with specified boundary conditions from previous model versions (Jason, Larry)
+
+2) Staggered levels: Changes for CLASS and cumulus momentum transport (Mike, Knut)
+
+3) Accumulation of snow over bare ground (Knut)
+
+4) Preparation of Land/atmosphere meeting on Friday: Discussion of bare ground albedos etc. 
+
+*Agenda Apr. 2*
+
+1) 4xCO2 and 2xCO2 simulations with specified boundary conditions from previous model versions (Jason) [[%ATTACHURL%/AP_2_April_2014.pdf][Slides]]
+
+2) Tests of modifications to deep convection (Mike, Norm)
+
+3) Recent changes and plans for atmosphere/land interactions (Mike, Knut)
+
+4) Staggered levels
+
+5) Snow albedo tests (Mike, Jason, Knut)
+
+6) Tuning of physics in CanESM4.2 (Mike, John)
+
+7) Mass conservation (CMIP5 inquiry)
+
+8) Next meeting of atmosphere/land group 
+
+Agenda Land/Atmosphere Meeting, Feb. 21*
+
+1) Height of lowest atmospheric model level
+
+2) Tiling capability
+   * General tiling capability and tests for land, lake, water
+   * Tiling capability for glaciers
+   * New 1/12x1/12 GLC2000 and land mask
+   * Fractional land mask
+
+3) Surface albedos, fractions of bare ground and vegetation
+
+*Agenda Land/Atmosphere Meeting, Feb. 7*
+
+Knut: Brief summary of AP development for CanAM4.2 and CanAM4.3
+
+Diana: CLASS development overview [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/PhysicsDevelopment/CLASS_for_CRD_science_workshop.pdf][Slides]]
+
+Vivek: CTEM development overview
+
+General discussion of issues from the last and new AGCM development cycles:
+
+1) Introduction of prognostic land ice sheets
+
+2) Surface albedos, fractions of bare ground and vegetation
+
+3) Land temperature biases in CanAM4.2
+
+4) Height of lowest atmospheric model level
+
+5) Tiling capability: Where do we stand and where do we want to go? What are the implications for CTEM, AGCM, RCM, and coupled model development?
+
+*Agenda Feb 5*
+
+1) Staggered levels
+
+2) Analysis of precipitation spectra and related parameterization development
+
+3) Cloud variance and precipitation evaporation efficiency
+
+4) land processes meeting on Friday
+
+*Agenda Jan 29*
+
+1) CLASS tiles
+
+2) Bug in restart for BC emission fields
+
+3) Staggered levels
+
+4) Horizontal diffusion
+
+*Agenda Jan 22*
+
+1) Planning of model development activities in the current development cycle (cont.)
+
+2) Discussion of land-surface processes and CTEM
+
+3) Planning of meeting on land surface processes
+
+*Agenda Jan 15*
+
+1) Summary of runs (Mike)
+
+2) Runs in support of CanESM4.2. development and coordination of activities
+
+3) Planning of model development activities in the current development cycle
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Meetings in 2013"
+hidelink="Hide meetings in 2013"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%\
+
+
+*Agenda Dec 4*
+
+1) CTEM restart bug (Vivek)
+
+2) AMIP and coupled documenting runs (Mike)
+
+3) Control runs for PLA (Mike)
+
+4) PLA tracer tuning (Larry)
+
+5) Updated plotting decks (Jason) [[%ATTACHURL%/ujcl_pa_ins82_2004m01_2008m12_jja__plotmix15_12013275115115_54264042.pdf][plotmix]] [[%ATTACHURL%/ujcl_pc_ins107sc_2004m01_2008m12_jja-obs_anomaly152013338122616_7537588.pdf][anomaly]]
+
+6) Next meeting
+
+*Agenda Nov 27*
+
+1) Tuning of AGCM for coupling (Mike)
+
+2) CTEM boundary conditions and energy budgets (Mike)
+
+3) Control runs for PLA (Mike)
+
+4) PLA tracer tuning (Larry)
+
+5) Some technical issues (rtdiag and restart bugfix for CTEM)
+
+6) Update on development of CLASS tiling (Mike)
+
+*Agenda Nov 20*
+
+1) Control runs for PLA (Mike)
+
+2) Installation of code/freezing (Mike)
+
+3) PLA tracer tuning (Larry)
+
+4) Tuning of energy budgets in CanAM4.2 (Mike)
+
+5) Development of CLASS tiling (Mike)
+
+*Agenda Nov 13*
+
+1) Update on control runs for bulk and PLA (Mike)
+
+2) Tests for black carbon in snow (Mike)
+
+3) Tuning of energy budgets in CanAM4.2 (Mike) [[%ATTACHURL%/diff_ebt-ddp_1881_1890.pdf][plots]]
+
+4) PLA tracer tuning (Larry)
+
+5) Installation of code/freezing (Mike)
+
+*Agenda Nov 6*
+
+1) Update on control runs for bulk and PLA (Mike)
+
+2) Run with AGCM for preindustial conditions (Mike)
+
+3) output of BCSN (Mike)
+
+4) Review of differences between AGCM simulations with CanAM4.1 and CanAM4.2 (Knut, Mike)
+
+5) Rtdiag (Mike, Slava)
+
+6) Phase changes for hydrometeors at the surface (Mike, Knut)
+
+*Agenda Oct 30*
+
+1) Update on control runs for bulk and PLA (Mike)
+
+2) Review of differences between current model and previous CanESM4.2
+   * ICADJST and other differences in the coupled model (Mike)
+   * AGCM simulations with CanAM4.1 and CanAM4.2 (Knut)
+
+3) Plannig of new tests with the coupled model
+
+4) Installation of updates (Mike)
+
+5) Diagnosis of radiative forcings for BC in snow (Jason)
+
+*Agenda Oct 23*
+
+1) Control runs for bulk and PLA
+   * cold drift for bulk
+   * melting of snow in the ocean
+   * temperatures and surface energy budgets in AGCM (Knut)
+   * high amounts of snow in the Arctic (Jason)
+
+2) Diagnosis of radiative forcings for BC in snow (Jason) [[%ATTACHURL%/SNOW_ALBEDO_RAD_FORCE_23_October_2013.pdf][plots]]
+
+3) Tracer tuning for PLA (Larry)
+
+*Agenda Oct 16*
+
+1) Tuning of model versions with new snow albedo parameterization (Mike, Knut)
+
+2) Tracer tuning for bulk and PLA (Larry, Mike)
+   * Progress with tuning
+   * Effects on energy budgets
+
+3) Control runs (bulk and PLA)
+
+4) Additional runs: Snow albedo, 1950-2009 AMIP? (Knut)
+
+*Agenda Oct 9*
+
+1) Bug in parameterization of snow albedo (Jason, Mike)
+
+2) Tuning of model versions with new snow albedo parameterization (Mike, Knut)
+
+3) Tracer tuning for bulk and PLA (Larry)
+
+4) Preparations for control runs (bulk and PLA)
+
+*Agenda Oct 2*
+
+1) Update on tuning and validation of PLA-version of the model (Knut)
+
+2) Results with new snow albedo formulation (Knut, Mike)
+
+3) Tracer tuning for bulk and PLA (Larry)
+
+4) New version of CERES data set (Jason) [[%ATTACHURL%/ujcl_pa_ins82_2004m01_2008m12_jja__plotmix15_12013275115115_54264042.pdf][plots]]
+
+*Agenda Sep 25*
+
+1) Automatic mapping of F90 module dependencies (Fouad)
+
+2) Tests and improvement of new snow albedo formulation (Jason) [[%ATTACHURL%/SNOW_ALBEDO_RAD_FORCE_25_SEPT_2013.pdf][Plots]]
+
+3) rtdiag (Slava)
+
+4) Tuning of PLA code (Knut)
+
+5) Control run for PLA-version of the model (Knut)
+
+6) Tracer tuning update (Larry)
+
+*Agenda Sep 18*
+
+1) Tests of new snow albedo formulation (Jason, Knut)
+
+2) Tracer tuning (Larry)
+
+3) Tuning of PLA code (Knut)
+
+4) Documenting runs (Knut, John)
+
+5) rtdiag (Slava)[[%ATTACHURL%/Slava_email][(email)]]
+
+*Agenda Sep 11*
+
+1) Tests of new snow albedo formulation (Jason) [[%ATTACHURL%/SNOW_ALBEDO_RAD_FORCE_11_SEPT_2013.pdf][Plots]]
+
+2) Run with CTEM boundary conditions (Mike, Larry)
+
+3) Planning of AGCM tuning experiments
+   * Mineral dust
+   * Dry and wet albedos for bare ground?
+   * Boreal forest?
+   * Clouds (autoconversion, mixing length, ice fall velocity, etc.)
+   * Tracer XREF's
+   * Other parameters?
+
+4) Diagnostic deck for CLASS3.6 (Mike, Fouad)
+
+*Agenda Sep 4*
+
+1) AGCM and CTEM documenting runs (John, Vivek)
+
+2) Tests of new snow albedo formulation (Knut, Mike)
+
+3) CTEM boundary conditions (Larry, Mike)
+
+*Agenda Aug 28*
+
+1) Debugging and tests of new snow albedo formulation (Mike, Jason)
+
+2) Bigmix and installation update (Mike)
+
+3) Debugging of simulation with CTEM boundary conditions (Vivek, Mike)
+
+Agenda Aug 21*
+
+1) Surface moisture fluxes (Mike):
+   * Negative atmospheric humidities
+   * Land moisture budgets
+
+2) Debugging and tests of new snow albedo formulation (Mike, Jason)
+
+3) Bigmix and installation update (Mike)
+
+4) Simulation with CTEM boundary conditions (all)
+
+*Agenda Aug 7*
+
+1) Tuning of CTEM and CLASS (Vivek)
+
+2) Bigmix and installation update (Mike)
+
+3) Simulation with CTEM boundary conditions (all)
+
+*Agenda July 31*
+
+1) Tuning of CTEM and CLASS (Vivek)
+
+2) gcmjcl and modules (Fouad)
+
+3) Bigmix and installation update (Mike)
+
+4) Simulation with CTEM boundary conditions (all)
+
+*Agenda July 24*
+
+1) Dryness in CLASS (Vivek)
+
+2) Installation of modules (Fouad) [[%ATTACHURL%/Fouad_email][(email)]]
+
+3) gcmjcl (Mike, Fouad)
+
+4) Bigmix and installation update (Mike)
+
+5) Negative humidities, model aborts in STATCLD (Mike)
+
+6) Planning of model experiments with installed code (all)
+
+*Agenda July 17*
+
+1) Dryness in CLASS (Vivek, Knut)
+
+2) Installation of modules (Fouad)
+
+3) gcmjcl (Mike, Fouad)
+
+4) Bigmix and installation update (Mike)
+
+5) Negative humidities, model aborts in STATCLD (Mike)
+
+6) Planning of model experiments with installed code (all)
+
+*Agenda July 10*
+
+1) Dryness in CLASS (Vivek, Diana)
+
+2) Tuning of CLASS, CTEM and further tests (Vivek)
+
+3) CLASS crash (Mike)
+
+4) Update on installation of modules (Fouad)
+
+5) Bigmix and installation update (Mike)
+
+6) Historic AMIP run (Mike)
+
+7) New CERES EBAF data set (Jason) ([[%ATTACHURL%/mix16_03_jja_TOA.pdf][mix16_03_jja_toa]])([[%ATTACHURL%/mix16_03_jja_SFC.pdf][mix16_03_jja_sfc]])([[http://ceres.larc.nasa.gov/documents/STM/2013-05/11-Loeb_EBAF-TOA.pdf][Loeb]])([[http://ceres.larc.nasa.gov/documents/STM/2013-05/11-Rose.Sfc_Ebaf_Updates.CERES.LaRc.201305.pdf][Kato]])
+
+*Agenda June 19*
+
+1) Installation of modules (Fouad, Larry)
+
+2) CLASS crash and radiation (Mike)
+
+3) Bigmix and installation update (Mike)
+
+4) 1850 control run (Mike)
+
+5) Tuning of CTEM and further tests (Vivek)
+
+6) Snow albedo tests and plans (Knut, Jason)
+
+*Agenda June 5*
+
+1) Preparation of bigmix, installation of modules (Mike, Larry)
+
+2) Tuning of CTEM
+
+3) Snow albedo tests and plans (Knut, Jason)
+
+*Agenda May 29*
+
+1) Installation of modules (Mike)
+
+2) Preparation of bigmix (Mike)
+
+3) Snow albedo (Maryam) [[%ATTACHURL%/sno_gcm16_57.pdf][(gcm16_57)]] [[%ATTACHURL%/sno_gcm16_58.pdf][(gcm16_58)]]
+
+*Agenda May 22*
+
+1) CTEM/CLASS (Vivek)
+
+2) Snow albedos (Jason, Knut) [[%ATTACHURL%/SNOW_ALBEDO_DIAG_AP_22_MAY_2013.pdf][(PDF)]]
+
+3) Preparation of bigmix (Mike)
+
+*Agenda May 15*
+
+1) CTEM/CLASS (Vivek)
+
+2) Snow albedos (Knut)
+
+3) Preparation of bigmix (Mike)
+
+*Agenda May 8*
+
+1) CTEM/CLASS (Mike, Vivek, Diana)
+
+2) Snow albedos (Maryam)
+
+3) Aerosol microphysics update (Knut)
+
+4) Stratospheric aerosol optical depth (Mike)
+
+5) Preparation of bigmix (Mike)
+
+*Agenda May 1*
+
+1) CTEM/CLASS (Mike, Vivek)
+
+2) Snow albedos (Jason)
+
+3) Aerosol microphysics update (Knut)
+
+4) Stratospheric aerosol optical depth (Knut)
+
+5) Preparation of bigmix (all)
+
+*Agenda Apr 24*
+
+1) CTEM/CLASS (Mike, Vivek)
+
+2) Diagnosis of CLASS results (Mike)
+
+3) Snow albedos (Jason)
+
+4) Aerosol microphysics update (Knut)
+
+*Agenda Apr 17*
+
+1) CTEM/CLASS (Mike, Vivek)
+
+2) Snow albedos (Mike)
+
+3) Review of activities and plans for current development cycle (all)
+
+4) Model sensitivity to mixing length in clouds (Knut)
+
+5) Potential changes for CanESM (John)
+
+6) Aerosol microphysics update (Knut)
+
+7) More robust estimates of energy budgets from ensemble runs (Knut)
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMKnutvonSalzen/Irradiance_vs_sulfate.png">DMS runs</a>
+
+*Agenda Apr 10*
+
+1) CTEM/CLASS (Mike, Vivek)
+
+2) Snow albedos (Jason)
+
+3) Review of activities and plans for current development cycle (Knut)
+
+4) Aerosol microphysics update (Knut)
+
+5) Treatment of lakes (Knut)
+
+6) More robust estimates of energy budgets from ensemble runs (Knut)
+
+*Agenda Apr 3*
+
+1) CTEM/CLASS (Mike, Vivek)
+
+2) Snow albedos (Jason)
+
+3) Review of activities and plans for current development cycle (Knut)
+
+4) Aerosol microphysics update (Knut)
+
+*Agenda Mar 27*
+
+1) Energy budgets for sea ice, subgrid-scale conductivity (Mike, Greg)
+
+2) Snow albedo, CLASS, and sea ice (Mike, Greg, Jason, Maryam)
+
+3) CTEM/CLASS (Mike, Vivek)
+
+4) Plotting job on backend and simplified procedure for running the AGCM (Mike)
+
+5) Modified emissions (Knut)
+
+6) Aerosol microphysics update (Knut)
+
+7) Review of activities and plans for current development cycle
+
+*Agenda Mar 20*
+
+1) CTEM/CLASS (Mike, Vivek)
+
+2) CLASS modifications for snow albedo and BC in snow (Jason, Mike)
+
+3) Diffuse radiation (Mike, Jason)
+
+4) Cabonaceous volcanic aerosol (Jason, Jiangnan)
+
+5) CanESM crashes (Mike)
+
+6) Recipe for short model tests for users without use of CFS, running plotting jobs on hadar and spica (Mike)
+
+7) Aerosol microphysics update (Knut)
+
+8) Review of activities and plans for current development cycle
+
+*Agenda Mar 6*
+
+1) CTEM/CLASS (Mike, Vivek)
+
+2) CLASS modifications for snow albedo and BC in snow (Jason, Mike)
+
+3) Cabonaceous volcanic aerosol (Jiangnan)
+
+4) Updated optical properties for organic aerosols (Jiangnan)
+
+5) Subgrid-scale sea ice processes (Mike)
+
+6) CanESM crashes (Mike)
+
+7) Recipe for short model tests for users without use of CFS (Mike)
+
+8) Aerosol microphysics update (Knut)
+
+9) Date of next meeting
+
+[[%ATTACHURL%/Mike_email_agenda][(Mike's email)]]
+
+*Agenda Feb 27*
+
+1) Bug in emission routines (Mike)
+
+2) CTEM/CLASS and CLASS modifications for BC in snow (Mike, Vivek)
+
+3) Parameterization of snow albedo (Jason)[[%ATTACHURL%/CLASS_SNOW_ALBEDO_Feb_13_2013.pdf][(PDF)]]([[%ATTACHURL%/Snow_albedo_time_series_plots.pdf][Time-series]])
+
+4) Cabonaceous volcanic aerosol (Jiangnan)
+
+5) Energy budgets update (Mike)
+
+6) Aerosol microphysics update (Knut)
+
+*Agenda Feb 20*
+
+1) Bug in emission routines (Knut)
+
+2) Parameterization of snow albedo (Jason)[[%ATTACHURL%/CLASS_SNOW_ALBEDO_Feb_13_2013.pdf][(PDF)]]
+
+3) Longwave cloud optical properties (Jason) [[%ATTACHURL%/LW_CLOUD_OPTICAL_PROPS.pdf][(PDF)]]
+
+*Agenda Feb 13*
+
+1) Update on aerosol microphysics (Knut)
+
+2) DMS emissions (Knut)
+
+3) Parameterization of snow albedo (Jason)[[%ATTACHURL%/CLASS_SNOW_ALBEDO_Feb_13_2013.pdf][(PDF)]]
+
+4) Longwave cloud optical properties (Jason) [[%ATTACHURL%/LW_CLOUD_OPTICAL_PROPS.pdf][(PDF)]]
+
+*Agenda Feb 6*
+
+1) Review of thermodynamic processes and energy budgets (Mike)
+
+2) Progress towards merging of CTEM and CLASS3.6 in CanAM (Vivek, Mike)
+
+3) Update on aerosol microphysics (Knut)
+
+*Agenda Jan 30*
+
+1) Review of thermodynamic processes and energy budgets (Mike)
+
+2) Progress towards merging of CTEM and CLASS3.6 in CanAM (Vivek, Mike)
+
+3) Introduction of aerosol microphysics (Knut)
+
+*Agenda Jan 24*
+
+1) Review of thermodynamic processes and energy budgets for sea ice (Greg, Mike)
+
+2) Progress towards merging of CTEM and CLASS3.6 in CanAM (Vivek, Mike)
+
+3) Temperature range in radiation, 8 x CO2 run (Jiangnan, Mike)
+
+*Agenda Jan 16*
+
+1) Cloud bug (Mike, Knut).
+
+2) Tests of energy budgets, review of coupled runs (Mike).
+
+3) Volcanic aerosol chemical composition (Jason, Knut).[[%ATTACHURL%/Stratospheric_aerosol_optical_thickness_1985_2000.png][Global time-series]]
+
+*Agenda Jan 9*
+
+1) Cloud bug (Mike, Knut).
+
+2) Tests of energy budgets (Mike).
+
+3) New DMS data set (Knut, Mike).
+
+4) Volcanic aerosol chemical composition (Jason, Knut).[[%ATTACHURL%/Stratospheric_aerosol_optical_thickness_1985_2000.png][Global time-series]]
+
+5) Testing of staggered thermodynamic and momentum levels (John).
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Meetings in 2012"
+hidelink="Hide meetings in 2012"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%\
+
+*Agenda Dec 12, 2012*
+
+1) CTEM in CanAM4.1 (Vivek, Larry, Mike).
+
+2) Radiative transfer calculations for different ice habits (Jiangnan).
+
+3) Coupled runs (Mike).
+
+4) Cloud diagnostics and COSP bugfixes (Jason, Mike).
+
+*Agenda Nov 21*
+
+1) CTEM in AGCM (Vivek, Larry, Mike).
+
+2) Downward flux for the "minor" bands in the solar (Jason, Jiangnan).[[%ATTACHURL%/Solar_minor_Jan_2004-2008.png][(January)]][[%ATTACHURL%/Solar_minor_July_2004-2008.png][(July)]][[%ATTACHURL%/tau_cld_gas_SGP.png][(CIRC Case 6)]][[%ATTACHURL%/SW_flux_difference_CIRC_Case_6.png][(Flux CIRC Case 6)]][[%ATTACHURL%/SW_heating_rate_difference_CIRC_Case_6.png][(HR CIRC Case 6)]]
+
+3) Radiative transfer calculations for different ice habits (Jiangnan).
+
+4) Coupled runs and run-time diagnostics (Mike).
+
+5) Calculations for sea ice (Mike).
+
+6) Diagnosis of aerosol optical properties (Yiran).
+
+7) Date of next meeting.
+
+*Agenda Nov 7*
+
+1) CTEM in AGCM (Vivek).
+
+2) Downward flux for the "minor" bands in the solar (Jason, Jiangnan).[[%ATTACHURL%/Solar_minor_Jan_2004-2008.png][(January)]][[%ATTACHURL%/Solar_minor_July_2004-2008.png][(July)]][[%ATTACHURL%/tau_cld_gas_SGP.png][(CIRC Case 6)]][[%ATTACHURL%/SW_flux_difference_CIRC_Case_6.png][(Flux CIRC Case 6)]][[%ATTACHURL%/SW_heating_rate_difference_CIRC_Case_6.png][(HR CIRC Case 6)]]
+
+3) Radiative transfer calculations for different ice habits (Jiangnan).
+
+4) Date of next meeting (Knut).
+
+*Agenda Oct 31*
+
+1) CTEM in AGCM (Larry).
+
+2) Downward flux for the "minor" bands in the solar (Jason, Jiangnan).[[%ATTACHURL%/Solar_minor_Jan_2004-2008.png][(January)]][[%ATTACHURL%/Solar_minor_July_2004-2008.png][(July)]][[%ATTACHURL%/tau_cld_gas_SGP.png][(CIRC)]]
+
+3) Coupled run without moon layer (Mike).
+
+4) Technical model improvements and other work plans.
+
+*Agenda Oct 24*
+
+1) MJO (Norm)
+
+2) Data sets for validation and model development for snow (Jason, Knut).
+
+3) Black carbon in clouds (Mike, Jiangnan).
+
+4) News on CTEM development (Vivek)?
+
+5) Downward flux for the "minor" bands in the solar (Jason, Jiangnan).[[%ATTACHURL%/Solar_minor_Jan_2004-2008.png][(January)]][[%ATTACHURL%/Solar_minor_July_2004-2008.png][(July)]]
+
+6) Coupled run without moon layer (Mike).
+
+7) COSP bug (Jason).[[%ATTACHURL%/COSP_problem_Oct_15_2012.pdf][(slides)]]
+
+8) Technical model improvements and other work plans.
+
+*Agenda Oct 15*
+
+1) CanAM4 paper (Knut)
+
+2) Data sets for validation and model development for snow (Jason, Knut).
+
+3) Black carbon in clouds (Jiangnan).
+
+4) News on CTEM bug (Vivek)?
+
+5) Downward flux for the "minor" bands in the solar (Jason)
+
+6) Coupled run without moon layer (Mike).
+
+7) COSP bug (Jason).[[%ATTACHURL%/COSP_problem_Oct_15_2012.pdf][(slides)]]
+
+8) Technical model improvements and other work plans.
+
+*Agenda Sep 26*
+
+1) Moon layer and energy conservation. Final decision (Mike, Jason).
+
+2) Snow. Data sets for validation and model development (Jason, Knut).[[%ATTACHURL%/Surface_albedo2.png][(plot)]]
+
+3) Black carbon in clouds (Jiangnan).
+
+4) Split ITCZ. Results from JPL (Knut, Jason). [[%ATTACHURL%/CCCMA_WCtro_mean_small.png][Means]] [[%ATTACHURL%/CCCMA_WPmap_small.png][Maps]] [[%ATTACHURL%/jiang_cloud_liquid_ice_water_path_cmip5_gcms_intercomparison_2012.pdf][Paper]]
+
+5) Technical model improvements and other work plans.
+
+6) CanAM4 paper (Knut)
+
+*Agenda Sep 12*
+
+1) MAM. Review of model changes.
+
+2) Chemistry?
+
+3) Single Column Model?
+
+4) Model experiments for energy budgets. [[%ATTACHURL%/Mike_email_budgets][(email)]]
+
+*Agenda Sep 5*
+
+1) Review of model development plans
+   * Coupling with CTEM
+   * MAM
+   * SCM
+   * Others
+
+2) CanAM4 paper (Knut)
+
+*Agenda July 18*
+
+1) Prognostic temperature perturbation in moon layer (Norm)
+
+2) Review of energy budgets in coupled runs
+   * IGA (Jason)
+   * IOR and IOP (Knut)
+
+3) Tests for BEG (Mike)
+
+4) Summer schedule for group
+
+*Agenda July 4*
+
+1) MODIS snow data set [[%ATTACHURL%/Surface_albedo2.png][(plot)]] (Jason)
+
+2) Test with CLASS3.6 (Mike, Ed)
+
+3) Crashes in MAM-version of the model
+
+4) Prognostic temperature perturbation in moon layer
+
+5) BALX (ABEG) in IGA run [[%ATTACHURL%/Moon_Layer_IGA_July_4_2012.pdf][(slides)]]
+
+6) Time of next meeting
+
+*Agenda June 27*
+
+1) Incomplete saving of model output (Fouad)
+
+2) MAM tests
+
+3) Energy conservation
+   * Radiation (Jason)
+   * Atmosphere, <a href="APhysABEG">ABEG</a> (Knut)
+   * Improvements for energy budgets in the ground (Mike)
+
+4) Prognostic temperature perturbation in moon layer
+
+5) MODIS snow data set [[%ATTACHURL%/Surface_albedo2.png][(plot)]] (Jason)
+
+6) Test with CLASS3.6 (Mike, Ed)
+
+*Agenda June 20*
+
+1) Absorption of solar radiation in clouds (Jiangnan, Mike)
+
+2) Energy conservation in radiation (Mike, Jason)
+
+3) Prognostic moon layer temperature
+
+4) MAM run
+
+*Agenda June 13*
+
+1) Absorption of solar radiation in clouds (Jiangnan, Mike)
+
+2) Energy conservation
+   * Energy divergence of energy, BALX-BEG &lt; 0, [[%ATTACHURL%/energy_water_cycle.ppt][BEG]] (Knut)
+   * Conservation of energy in radiation (Jason)
+
+3) Options for moon layer
+   * Upward extension of ozone and temperature profiles
+   * Prognostic moon layer temperature
+   * Lifting of model lid to 0.1 hPa
+
+4) CMAM run
+
+5) MODIS snow data set [[%ATTACHURL%/Surface_albedo.png][(plot)]] (Jason)
+
+*Agenda June 6*
+
+1) Discussion of plans for this year in preparation for CCCma meeting
+   * General plan (Knut)
+   * [[%ATTACHURL%/CMAM_to_CanAM4.ppt][Chemistry (Dave)]]
+
+2) AMIP simulations with gcm13 and CanAM4 (Mike)
+
+3) CanAM4.1 benchmarks: coupled 1850 and AMIP run (Mike)
+   * status of runs and diagnostics for IOP and IOO
+   * New test with retuned atmosphere and moon layer (IOR)
+
+4) Options for moon layer
+   * Upward extension of ozone and temperature profiles
+   * Prognostic moon layer temperature
+   * Lifting of model lid to 0.1 hPa
+
+5) CMAM run
+
+*Agenda May 30*
+
+1) CLASS and CTEM in CanAM4.1 (Mike)
+
+2) Solar absorption by clouds (Jiangnan)
+
+3) Forcings for repeated annual cycle run (all)
+
+4) CanAM4.1 benchmarks: coupled 1850 and AMIP run (Mike)
+   * status of runs and diagnostics
+
+5) Energy balance in moon layer and elsewhere [[%ATTACHURL%/Moon_Layer_May_30_2012.pdf][Moon layer RT]]
+   * Test with MAM configuration
+   * Radiative equilibrium in moon layer
+   * Energy conservation in parameterizations
+
+6) Horizontal diffusion
+
+*Agenda May 23*
+
+1) CanAM4.1 benchmarks: coupled 1850 and AMIP run (Mike)
+   * status of runs
+   * diagnostics - status, missing variables, merged time series results
+   * energy budgets
+   * warm bias in coupled run
+
+2) New CERES data set (Jason)
+
+3) Forcings for repeated annual cycle run (all)
+
+4) Installation of code (Mike)
+
+5) CLASS in CanAM4.1, new run (Mike)
+
+6) Solar absorption by clouds (Jiangnan)
+
+7) Single column model (Knut)
+
+*Agenda May 9*
+
+1) Tuning run (Larry)
+
+2) CanAM4.1 benchmarks: coupled run, AMIP runs, repeated annual cycle (Mike)
+   * status of runs
+   * run-time diagnostics for BALTX
+   * cccjob/diagnostics and parallel diagnostics
+
+3) Code installation (Mike)
+
+4) Supercomputer conversion (Mike)
+
+5) Date of next meeting
+
+*Agenda April 25*
+
+1) Code installation
+   * Use of F90 modules in the short- and long-term (Fouad)
+   * Compiler version
+   * Other issues (COSP etc.)
+
+2) Tuning run (Larry)
+
+3) CanAM4.1 benchmarks: coupled run, AMIP runs, repeated annual cycle (Mike)
+
+4) Supercomputer conversion (Mike)
+
+5) AP email list (Knut)
+
+*Agenda April 18*
+
+1) Tracer tuning
+   * Status of tuning run (Larry)
+   * Test of new xref's (Mike)
+   * Crash in TENDCL7 (Mike)
+
+2) Code installation (Mike)
+
+3) Supercomputer conversion (Mike)
+
+4) Documenting runs (all)
+   * Comparison with AGCM3 (available AGCM3 runs? CanAM4 model setup)
+   * AMIP run
+   * Coupled run (restart from existing run?)
+
+5) Synthesis of model changes over the current development cycle (all)
+   * What are the milestones and how can we document them?
+   * How to explain new model features (COSP, nudging)
+   * Twiki as a platform for documentation? What are other CCCma groups doing?
+
+*Agenda April 11*
+
+1) Review progress towards finalizing development of CanAM4.1 (gcm16)
+   * tuning of xref's (Larry)
+   * installation of code (Mike)
+
+2) Supercomputer conversion (Mike)
+
+3) Evaluation of model improvements in context of earlier model versions (Knut)
+
+4) Planning of runs (all)
+
+*Agenda April 4*
+
+1) Review progress towards finalizing development of CanAM4.1 (gcm16)
+   * tuning of xref's (Larry)
+   * installation of code (Mike)
+
+2) Supercomputer conversion (Mike)
+
+3) CanAM4 paper (Knut)
+
+4) Planning of runs (all)
+
+*Agenda March 28*
+
+1) Review progress towards finalizing development of CanAM4.1 (gcm16)
+   * tuning of xref's (Larry)
+   * installation of code. Two different libraries? (Mike)
+
+2) Supercomputer conversion (Mike)
+
+3) CanAM4 paper (Knut)
+
+4) Planning of runs (all)
+
+*Agenda March 7*
+
+1) Bugs (Mike)
+   * Dust and bit-for-bit
+   * Crash in OXISTR, QVCRIT
+
+2) Supercomputer conversion (Mike)
+
+3) Plans for new runs (all)
+
+4) CLASS3.6 testing (Mike)
+
+5) Date of next meeting
+
+*Agenda February 29*
+
+1) Crash in OXISTR and bit-for-bit for bigmix (Mike)
+
+2) Tuning of aerosols and their radiative properties (Mike, Yiran)
+   * Tests with new sea salt radiation code
+
+3) CTEM in CanAM (Larry)
+
+4) Tuning of hybrid tracer variables (Larry)
+
+5) Tests/runs for cloud diagnostics and COSP (Mike, Jason)
+
+6) Supercomputer conversion (Mike)
+
+7) Plans for new runs, documentation etc. (all)
+
+*Agenda February 22*
+
+1) CTEM in CanAM (Larry)
+
+2) Supercomputer conversion (Mike)
+
+3) Cloud diagnostics and COSP (Jason)
+
+4) Tuning tests for aerosols (Yiran)
+
+5) Sea salt radiation code (Jiangnan)
+
+6) Comparisons of aerosol concentrations using network data (Knut)
+   * [[%ATTACHURL%/mix30_2003_m01_2008_m12_gp_species.pdf][mix30]]
+   * [[%ATTACHURL%/ifc_2003_m01_2008_m12_gp_species.pdf][ifc/gcm15i]]
+   * [[%ATTACHURL%/times_examples.pdf][Individual sites]]
+
+7) Plans for new runs, documentation etc. (all)
+
+*Agenda February 15*
+
+1) Tuning tests (Mike)
+   * Winds, gravity wave drag, vertical diffusion
+   * tuning of energy budgets
+
+2) Supercomputer conversion (Mike)
+
+3) Cloud diagnostics and COSP (Jason)
+
+4) Plans for new runs, documentation etc. (all)
+
+*Agenda February 8*
+
+1) Tuning tests (Mike)
+
+2) Supercomputer conversion (Mike)
+
+3) Horizontal diffusion (Mike)
+
+4) Plans for new runs, documentation etc. (all)
+
+*Agenda February 1*
+
+1) Random number generator (Jason) ([[GCM15IDevHist][run mbl106]])
+
+2) Test for surface momentum and cumulus momentum transport (Mike)
+
+3) Surface albedo (Jiangnan)
+
+4) Supercomputer conversion (Mike)
+
+5) New CERES EBAF data (Jason) ([[http://ceres.larc.nasa.gov/documents/DQ_summaries/CERES_EBAF_Ed2.6r_DQS.pdf][EBAF QR]])
+
+6) Getting ready for the big mix (all)
+   * Merging of updates
+   * Runs and documentation of results
+
+*Agenda January 25*
+
+1) 5-year tests for COSP and random number generator, other tests (Mike)
+
+2) Crash in SWTRAN (Jiangnan, Jason)
+
+3) TRACE common block (Mike)
+
+4) Supercomputer conversion (Mike)
+
+5) Cumulus momentum transport (Knut)
+
+6) Effects of gravity waves on ocean surface drag (John)
+
+7) Getting ready for the big mix (all, Fouad)
+   * Merging of updates for tuning and big mix
+   * Name for model and libraries
+   * Documenting runs and documentation of results
+
+8) Land surface albedo (Jiangnan)
+
+*Agenda January 19*
+
+1) Random number generator tests for seeds (Jason)([[%ATTACHURL%/Random_number_18_Jan_2012.pdf][attached file]])
+
+2) Supercomputer conversion, COSP, new control runs (Mike)
+
+3) Increased vertical resolution (Mike)
+
+4) Getting ready for the big mix - continuation of discussion (all)
+
+*Agenda January 11*
+
+1) Random number generator tests for seeds (Jason) ([[%ATTACHURL%/Random_number_11_Jan_2012.pdf][attached file]])
+
+2) Differences in forcing fields for AGCM experiments since Nov. (Mike)
+
+3) Supercomputer conversion, differences for 32bit (Mike)
+
+4) Getting ready for the big mix - continuation of discussion (all)
+   * Model name
+   * Documentation of new model version
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Meetings in 2011"
+hidelink="Hide meetings in 2011"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%\
+
+*Agenda December 21*
+
+1) COSP (Mike)
+   * Random number generator test
+   * Other revisions
+
+2) Nudging updates (Mike)
+
+3) Complete set of aerosol updates (Mike)
+
+4) Coupler version (Mike)
+
+5) Supercomputer conversion (Mike)
+
+6) cccjob - issues and make scripts (Mike, Larry)
+
+7) Getting ready for the big mix - continuation of discussion (all)
+   * Summary of model changes
+   * Sign off on strategy
+   * Model name
+   * Documentation of new model version
+
+*Agenda December 14*
+
+1) Random number generator (Jason)
+
+2) Surface fluxes for ocean model (Mike)
+
+3) Tests with reduced excess velocity drag (Mike)
+
+4) Supercomputer conversion (Mike)
+
+5) Getting ready for the big mix - continuation of discussion (all)
+   * Model name
+   * Review of model modifications, open questions
+   * Documentation of new model version
+
+*Agenda December 7*
+
+1) Tests for mineral dust (Mike)
+
+2) COSP simulator tests (Mike)
+
+3) Random number generator (Jason)
+
+4) Supercomputer conversion (Mike)
+
+5) Changes to gcmjcl and other decks (Mike, Fouad)
+
+6) Getting ready for the big mix (all)
+   * Model name
+   * Review of model modifications, open questions
+   * Documentation of new model version
+
+*Agenda November 30*
+
+1) Model validation tools (Jason)
+   * CFMIP model validation tool ([[CREMCloudMetric][link]])
+   * Updates to COSP simulator ([[COSPUsage][link]])
+   * Problems with implementation of new COSP
+
+2) CanAM4 paper (Knut)
+
+3) Coupled runs for stratospheric aerosol optical depth effects (Knut)
+
+4) Terrestrial mask for dust emission scheme (Yiran)
+
+5) Update on CLASS3.5 (Mike)
+
+6) Supercomputer conversion (Mike)
+   * Status and plans
+   * Random generator in AGCM
+
+7) Getting ready for the big mix - discussion of loose ends (all)
+
+*Agenda November 16*
+
+1) CanAM4 paper (Knut)
+
+2) Tests for snow albedo (Mike)
+
+3) Update on CLASS development (Mike)
+
+4) Coupled runs for stratospheric aerosol optical depth effects (Knut)
+
+5) Latest changes and tests for aerosols (Yiran)
+   * Bug fix
+   * Bare ground fraction
+
+6) Discussion of development activities and "big mix" (Knut)
+
+*Agenda November 2, 2011*
+
+1) CanRCM AMIP run (Yanjun, John)
+
+2) Albedos over land and sea ice (Mike, Jason, Jiangnan)
+   * GCM tests for modified snow albedo in CLASS3.5
+   * Parameterization of effects fresh snow production on albedo
+   * Spectrally resolved albedo?
+
+3) New/updated stratospheric/volcanic aerosol data sets (Jason, Larry) ([[%ATTACHURL%/Sato_vs_Solomon_OT.png][Aerosol 1985-2010]])
+
+4) Update on CLASS development (Mike)
+
+*Agenda October 26, 2011*
+
+1) Snow albedos over land and sea ice (Knut, Jason)
+
+[[%ATTACHURL%/snow_albedo_gcm15i_oct_19_2011.png][snow albedo]], [[http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/AGCMKnutvonSalzen][Clear-sky albedo]] [[%ATTACHURL%/PCPN_gcm15i_frac_gt_0.0.png][snowfall occurrence]],[[%ATTACHURL%/PCPN_gcm15i_frac_gt_1.4E-6.png][snowfall occurrence &gt; 1.4E-6]],[[%ATTACHURL%/PCPN_gcm15i_frac_gt_5.5E-6.png][snowfall occurrence &gt; 5.5E-6]],[[%ATTACHURL%/PCPN_gcm15i_frac_5.5E-6_1.4E-6.png][snowfall occurrence 5.5E-6-1.4E-6]]
+
+2) Volcanic aerosol (Yiran, Jason)
+   * Contributions to total AOD
+   * Updated [[http://data.giss.nasa.gov/modelforce/strataer/][GISS data set]] ([[%ATTACHURL%/solomon_stratospheric_aerosol_trends_climate_2011.pdf][attached paper]])
+
+3) Update on CLASS development (Mike)
+
+4) Update on supercomputer? (Mike)
+
+*Agenda October 19, 2011*
+
+1) Ocean surface albedo update (Jiangnan)
+   * Comparisons for surface albedo, new vs. old table, similar to paper
+   * GCM tests
+
+2) Update on mineral dust (Yiran)
+
+3) Update on CLASS development (Mike, Knut, Jason)
+   * Tuning of surface albedos, latest test
+   * Snow albedos over land and sea ice ([[%ATTACHURL%/snow_albedo_gcm15i_oct_19_2011.png][attached file]])
+   * Diagnostic output
+
+4) Volcanic aerosol (Yiran, Jason)
+   * Contributions to total AOD
+   * Updated [[http://data.giss.nasa.gov/modelforce/strataer/][GISS data set]] ([[%ATTACHURL%/solomon_stratospheric_aerosol_trends_climate_2011.pdf][attached paper]])
+
+5) Update on CanAM4 paper (Knut)
+
+*Agenda October 5, 2011*
+
+1) Surface albedo update (Jiangnan)
+   * Offline tests and communication with Jin
+   * New table
+
+2) Methane proxy code (Dave)
+   * mam runs
+   * specification of CH4 for transient runs
+
+3) Update on CLASS development (Mike)
+   * Latest 5-year run
+   * Diagnosis of relative humidity, screen temperature etc.
+
+4) Status CanAM4 paper (Knut)
+
+5) Plans for meeting next week (Knut)
+
+*Agenda September 28, 2011*
+
+1) Surface albedo and aerosols (Mike)
+
+2) Methane proxy code, mam-runs (Dave)
+
+3) Status CanAM4 paper (Knut)
+
+4) Tests with modified cumulus momentum transport (Mike)
+
+5) Update on CLASS modifications/bugs (Mike)
+
+6) New supercomputer (Mike)
+
+7) Next steps for development? Nudging capability? T127?
+
+*Agenda September 21, 2011*
+
+1) Discussion of RCM results (Yanjun)
+
+2) Tuning of aerosol/radiation code (Yiran, Mike)
+
+3) Status of methane proxy code development (Dave)
+
+4) Status CanAM4 paper (Knut)
+
+5) Tests with modified cumulus momentum transport (Mike)
+
+6) Changes for new version of CLASS (Mike)
+
+*Agenda September 14, 2011*
+
+1) Latest tests for mineral dust (Yiran, Mike)
+
+2) Status of methane proxy code development (Dave)
+
+3) Status CanAM4 paper (Knut)
+
+4) Snow melt onset (Jason) ([[%ATTACHURL%/Snow_melt_onset_Sept_14_2011.pdf][attached file]])
+
+*Agenda September 7, 2011*
+
+Discussion of radiative forcings
+
+*Agenda August 31, 2011*
+
+1) Mineral dust changes (Yiran)
+
+2) Capabilities for diagnosis of aerosol radiative forcings (Yiran)
+
+3) Status of methane proxy development (Dave)
+
+4) CanAM4 paper (Knut)
+
+5) Update on new supercomputer (Mike)
+
+*Agenda July 20, 2011*
+
+1) Latest 5-year run with non-LTE (Mike)
+
+2) 5-year run with aerosol changes and plans (Yiran, Mike)
+
+3) Radiation comparisons with line-by-line results (Jiangnan)
+
+4) Summer meeting schedule
+
+*Agenda July 13, 2011*
+
+1) Code repositories (Larry)
+
+2) Latest tests for non-LTE (Mike)
+
+3) Updates and tests for aerosol changes (Mike)
+
+4) Diagnosis of rain and snow (Mike)
+
+5) Solar constant (Jason)
+
+*Agenda July 8, 2011*
+
+1) Non-LTE (Victor, Jiangnan)
+
+2) Aerosol changes for gcm15i (Yiran)
+
+3) ECMWF parameterization and chemistry in middle atmosphere (Dave)
+
+4) Code repositories (Larry)
+
+Solar constant and diagnosis of rain/snow will be discussed at the next meeting
+
+*Agenda June 29, 2011*
+
+1) Aerosol changes for gcm15i (Yiran)
+
+2) ECMWF parameterization and chemistry in middle atmosphere (Dave)
+
+3) Solar constant (Jason) ([[%ATTACHURL%/Solar_constant_June_29.pdf][attached file]])
+
+4) Separate diagnosis of snow and rain for layer clouds (Mike)
+
+*Agenda June 22, 2011*
+
+1) Negative non-LTE s/w heating rates and column model tests (Mike, Jiangnan)
+
+2) Quick summary of work on land surface scheme (John, Mike)
+
+*Agenda June 15, 2011*
+
+1) Chemical rates for ECMWF parameterization (Dave, Norm)
+
+2) Non-LTE (Jiangnan)
+
+4) Quick summary of latest microphysics changes (Knut)
+
+5) Aerosol code changes (Yiran)
+
+6) Strategies for atmospheric physics code development (Larry, Knut)
+
+*Agenda June 1, 2011*
+
+1) CMAM results for stratospheric chemical rates and ECWMF parameterization (Dave, Norm)
+
+2) Diagnosis of heating rates/fluxes for non-LTE (Mike)
+
+3) Vertical domain for cloud and radiation calculations (Knut, Jiangnan, Mike)
+
+4) Debugging CMIP5 crashes (Mike)
+
+5) Discussion of next steps for AP development (Knut)
+
+*Agenda May 25, 2011*
+
+1) ECMWF parameterization for methane oxidation. Comparisons with CMAM and discussion of way forward (Dave, Norm)
+
+2) Results from 5-year run with new ozone data set (Dave, Mike)
+
+3) Apparent inconsistencies in diagnostic results for clouds (Knut, Mike)
+
+4) Debugging CMIP5 crashes (Mike)
+
+5) Non-LTE radiation:
+   * Discussion with Victor (Jiangnan)
+   * Diagnosis of energy imbalance from non-LTE radiation parameterizations (Mike, all)
+
+6) Postponed discussion of energy non-conservation from tuning of hybrid moisture parameter
+
+*Agenda May 18, 2011*
+
+1) Stratospheric water vapour profiles: Are current parameterizations (i.e. methane oxidation) sufficient? (Norm, John, Dave)
+
+2) Stratospheric clouds: Modifications for relative humidity and discussion of microphysical results from latest tests. (Knut, Mike)
+
+3) First results from simulations with new ozone data set (Dave, Mike)
+
+4) Non-LTE radiation:
+   * Comparison of results (mam03 vs. mam01, Mike)
+   * Energy imbalance from non-LTE radiation parameterizations (i.e. consistency between atmospheric heating and radiative fluxes): What can we do about this? (Jiangnan)
+
+5) Energy non-conservation from tuning of hybrid moisture parameter (earlier discussion): Can we establish whether this could be a potential issue for model applications? (Knut)
+
+6) Modifications of STATCLD3 for debugging of model crashes (Mike, Fouad)
+
+*Agenda May 11, 2011*
+
+1. MAM issues (not radiation)
+   * update on ozone datasets suitable for MAM (Dave)
+   * evaluation of MAM (run mam01) stratospheric water vapour (Dave)(see attached file: [[%ATTACHURL%/wmo_h2o_comp_HALOE_941c_mam01.pdf][wmo_h2o_comp_HALOE_941c_mam01.pdf]])
+   * specification of methane and water vapour in the stratosphere (Dave, Norm, Mike)
+   * treatment of clouds and the calculation of relative humidity in the middle and upper atmosphere (Knut)
+
+2. MAM issues (radiation)
+   * overview of Victor's approach for non-LTE radiation (Jiangnan)
+   * results of using Jiangnan's updates in raddriv7 which support MAM (without mam switch) - run mbl25 (Mike)
+   * results of running MAM with non-LTE (run mam03 vs mam01) (Mike)
+   * results of running MAM with radiation called every timestep (run mam02 vs mam01) (Mike)
+   * issues related to budget with current implementation of non-LTE in MAM (Mike)
+
+3. Adding water vapour continuum to the solar radiative transfer, run mbl24 (Jiangnan)
+
+4. Discussion of simulations to infer the magnitude of energy budget issues. (Knut)
+
+*Agenda April 29, 2011*
+
+1. Brief update on Git repositories at CCCma. (Larry, Phil)
+
+2. Issues related to lifting of the model lid.
+   * status and results from current !GCM15I MAM runs (Mike) [[http://wiki.cccma.ec.gc.ca/pubplots/mam01_t63/PDF/][mam01 plots]]
+   * ozone data datasets (Dave, John) (attached file: [[%ATTACHURL%/x_941c_o3_day-night_comp_p0.pdf][x_941c_o3_day-night_comp_p0.pdf]])
+   * use of the methane-water specification in the stratosphere (Norm)
+   * issues with statcloud above 10 hPa
+   * adding non-LTE radiation code to !GCM15I (Jiangnan, Mike)
+
+3. Brief discussion/summary of energy budget issues. (Norm, John)
+
+*Agenda April 15, 2011*
+
+1) Middle atmosphere extension - summary of previous work and planning of model tests (Mike and others)
+
+2) Update on code repositories (Larry)
+
+3) AGCM energy budgets (Mike) , <a href="AGCMEngBudgetEmail">email</a>
+
+*Agenda April 8, 2011*
+
+1) Handling of model changes: Should we think about supplementing the current approach by adding distributed code repositories to facilitate merging and installation of physics code?
+
+2) Summary of recent modifications for gcm15i for radiation (Mike, Jason, Jiangnan)
+
+3) Planning of new activities. Are we ready to start working on an extension of the model to the middle atmosphere? 
+%ENDTWISTY%
+%ENDTWISTY%
+
+---+++ Information for non-Victoria participants
+
+Government conference call service, toll-free dial-in: 1-877-413-4790, conference ID: 2717526
+
+Webex: <br>
+1. Go to <a href="https://gts-ee.webex.com/gts-ee/j.php?MTID=m8619d40dacb7a43ed7871127eeda477d">Webex site</a> <br>
+2. Enter your name and email address. <br>
+3. Enter the meeting password: CCCma <br>
+4. Click "Join Now". <br>
+5. Follow the instructions that appear on your screen. <br>
+
+---+++ Email list
+
+<a href="APmemlist">List</a><br>
+
+-- Main.KnutvonSalzen - 2011-10-04
+
+%META:FILEATTACHMENT{name="AGCM_MEETING_8_APRIL_2011.pdf" attachment="AGCM_MEETING_8_APRIL_2011.pdf" attr="" comment="Summary of changes to GCM15I radiative transfer (8 April 2011)" date="1302532810" path="AGCM_MEETING_8_APRIL_2011.pdf" size="32377" stream="AGCM_MEETING_8_APRIL_2011.pdf" tmpFilename="/tmp/fpQdS5PQC1" user="JasonCole" version="3"}%
+%META:FILEATTACHMENT{name="x_941c_o3_day-night_comp_p0.pdf" attachment="x_941c_o3_day-night_comp_p0.pdf" attr="" comment="Slide about ozone from Dave Plummer" date="1304092312" path="x_941c_o3_day-night_comp_p0.pdf" size="888395" stream="x_941c_o3_day-night_comp_p0.pdf" tmpFilename="/tmp/LD2DcChhxM" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="wmo_h2o_comp_HALOE_941c_mam01.pdf" attachment="wmo_h2o_comp_HALOE_941c_mam01.pdf" attr="" comment="Water vapour comparison with mam01" date="1305130971" path="wmo_h2o_comp_HALOE_941c_mam01.pdf" size="149850" stream="wmo_h2o_comp_HALOE_941c_mam01.pdf" tmpFilename="/tmp/XrvV5yaOWH" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Solar_constant_June_29.pdf" attachment="Solar_constant_June_29.pdf" attr="" comment="" date="1309358295" path="Solar_constant_June_29.pdf" size="862844" stream="Solar_constant_June_29.pdf" tmpFilename="/tmp/8EluHjyL46" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="201106-AOD-bulk-gcm15i.pdf" attachment="201106-AOD-bulk-gcm15i.pdf" attr="h" comment="Aerosol modifications in gcm15i" date="1310142872" path="201106-AOD-bulk-gcm15i.pdf" size="1571075" stream="201106-AOD-bulk-gcm15i.pdf" tmpFilename="/tmp/JGUfv2E9Se" user="YiranPeng" version="2"}%
+%META:FILEATTACHMENT{name="201108-dust-emission.pdf" attachment="201108-dust-emission.pdf" attr="h" comment="Dust emission scheme update in gcm15i" date="1314809328" path="201108-dust-emission.pdf" size="361691" stream="201108-dust-emission.pdf" tmpFilename="/tmp/ucj2PMK31i" user="YiranPeng" version="1"}%
+%META:FILEATTACHMENT{name="Radiative_forcing_Sept_7_2011.pdf" attachment="Radiative_forcing_Sept_7_2011.pdf" attr="" comment="Radiative forcing slides 7 Sept 2011" date="1315414710" path="Radiative_forcing_Sept_7_2011.pdf" size="277649" stream="Radiative_forcing_Sept_7_2011.pdf" tmpFilename="/tmp/pqvOB1PvHp" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Snow_melt_onset_Sept_14_2011.pdf" attachment="Snow_melt_onset_Sept_14_2011.pdf" attr="" comment="Snow melt onset diagnostics (Sept 14, 2011)" date="1316018759" path="Snow_melt_onset_Sept_14_2011.pdf" size="395165" stream="Snow_melt_onset_Sept_14_2011.pdf" tmpFilename="/tmp/sedcFDOKNj" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="201109-dust-emission-norad.pdf" attachment="201109-dust-emission-norad.pdf" attr="h" comment="Dust emission scheme update in std gcm15i" date="1316019303" path="201109-dust-emission-norad.pdf" size="432542" stream="201109-dust-emission-norad.pdf" tmpFilename="/tmp/ai_tuOY9qL" user="YiranPeng" version="1"}%
+%META:FILEATTACHMENT{name="201109-AOD-tuning.pdf" attachment="201109-AOD-tuning.pdf" attr="h" comment="AOD tuning" date="1316623725" path="201109-AOD-tuning.pdf" size="852610" stream="201109-AOD-tuning.pdf" tmpFilename="/tmp/rcn3aPF7QB" user="YiranPeng" version="1"}%
+%META:FILEATTACHMENT{name="solomon_stratospheric_aerosol_trends_climate_2011.pdf" attachment="solomon_stratospheric_aerosol_trends_climate_2011.pdf" attr="" comment="Solomon et al. - stratospheric/volcanic aerosol and climate" date="1366920176" path="solomon_stratospheric_aerosol_trends_climate_2011.pdf" size="822823" stream="solomon_stratospheric_aerosol_trends_climate_2011.pdf" tmpFilename="/tmp/HFMdKGnNBX" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="snow_albedo_gcm15i_oct_19_2011.png" attachment="snow_albedo_gcm15i_oct_19_2011.png" attr="" comment="Snow albedo (19 Oct 2011)" date="1319041148" path="snow_albedo_gcm15i_oct_19_2011.png" size="60171" stream="snow_albedo_gcm15i_oct_19_2011.png" tmpFilename="/tmp/2KTKJRgpi_" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="201110-dust-emission.pdf" attachment="201110-dust-emission.pdf" attr="" comment="dust emission tests" date="1319043351" path="201110-dust-emission.pdf" size="1052489" stream="201110-dust-emission.pdf" tmpFilename="/tmp/0uggRZVnut" user="YiranPeng" version="1"}%
+%META:FILEATTACHMENT{name="201110_volc_aer_blk081_ann_aodplt.pdf" attachment="201110_volc_aer_blk081_ann_aodplt.pdf" attr="" comment="volcano AOD year 1991" date="1319490704" path="201110_volc_aer_blk081_ann_aodplt.pdf" size="396374" stream="201110_volc_aer_blk081_ann_aodplt.pdf" tmpFilename="/tmp/cqG6fcXpuJ" user="YiranPeng" version="1"}%
+%META:FILEATTACHMENT{name="PCPN_gcm15i_frac_5.5E-6_1.4E-6.png" attachment="PCPN_gcm15i_frac_5.5E-6_1.4E-6.png" attr="" comment="Difference in the frequency of snowfall rates greater than 5.5E-6 and 1.4E-6 kgm^-2s^-1" date="1319637730" path="PCPN_gcm15i_frac_5.5E-6_1.4E-6.png" size="192175" stream="PCPN_gcm15i_frac_5.5E-6_1.4E-6.png" tmpFilename="/tmp/C5PZC1zu1W" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="PCPN_gcm15i_frac_gt_0.0.png" attachment="PCPN_gcm15i_frac_gt_0.0.png" attr="" comment="Frequency of snowfall rates greater than 0.0 kgm^-2s^-1" date="1319637780" path="PCPN_gcm15i_frac_gt_0.0.png" size="89293" stream="PCPN_gcm15i_frac_gt_0.0.png" tmpFilename="/tmp/hGMpA0coX4" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="PCPN_gcm15i_frac_gt_1.4E-6.png" attachment="PCPN_gcm15i_frac_gt_1.4E-6.png" attr="" comment="Frequency of snowfall rates greater than 1.4E-6 kgm^-2s^-1" date="1319637805" path="PCPN_gcm15i_frac_gt_1.4E-6.png" size="96068" stream="PCPN_gcm15i_frac_gt_1.4E-6.png" tmpFilename="/tmp/fhqHddgmJ3" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="PCPN_gcm15i_frac_gt_5.5E-6.png" attachment="PCPN_gcm15i_frac_gt_5.5E-6.png" attr="" comment="Frequency of snowfall rates greater than 5.5E-6 kgm^-2s^-1" date="1319637824" path="PCPN_gcm15i_frac_gt_5.5E-6.png" size="97320" stream="PCPN_gcm15i_frac_gt_5.5E-6.png" tmpFilename="/tmp/vJ5SX6FOFn" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Sato_vs_Solomon_OT.png" attachment="Sato_vs_Solomon_OT.png" attr="" comment="New GISS versus Solomon stratospheric aerosol mean" date="1320252822" path="Sato_vs_Solomon_OT.png" size="55335" stream="Sato_vs_Solomon_OT.png" tmpFilename="/tmp/rgKOlUJSel" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Du-sfc-mass-seas.png" attachment="Du-sfc-mass-seas.png" attr="h" comment="" date="1321329434" path="Du-sfc-mass-seas.png" size="1047507" stream="Du-sfc-mass-seas.png" tmpFilename="/tmp/m3EYyoSrWH" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="Du-burden.png" attachment="Du-burden.png" attr="h" comment="" date="1321329468" path="Du-burden.png" size="94010" stream="Du-burden.png" tmpFilename="/tmp/DU6A4K1UGu" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="201111-dust-emission.pdf" attachment="201111-dust-emission.pdf" attr="" comment="Terrestrial mask for dust emission" date="1322675991" path="201111-dust-emission.pdf" size="329533" stream="201111-dust-emission.pdf" tmpFilename="/tmp/lmCseCCs0P" user="YiranPeng" version="2"}%
+%META:FILEATTACHMENT{name="dust_burden_ann_mbl01a_mbl65.png" attachment="dust_burden_ann_mbl01a_mbl65.png" attr="" comment="Dust burden" date="1323216474" path="dust_burden_ann_mbl01a_mbl65.png" size="43588" stream="dust_burden_ann_mbl01a_mbl65.png" tmpFilename="/tmp/TBANy9RD6N" user="YiranPeng" version="1"}%
+%META:FILEATTACHMENT{name="dust_sfc_conc_seas_mbl01a_mbl65.png" attachment="dust_sfc_conc_seas_mbl01a_mbl65.png" attr="" comment="Dust surface conc" date="1323216509" path="dust_sfc_conc_seas_mbl01a_mbl65.png" size="98427" stream="dust_sfc_conc_seas_mbl01a_mbl65.png" tmpFilename="/tmp/m2bxxEn7va" user="YiranPeng" version="1"}%
+%META:FILEATTACHMENT{name="Random_number_11_Jan_2012.pdf" attachment="Random_number_11_Jan_2012.pdf" attr="" comment="Random number discussion 11 Jan 2012" date="1326303728" path="Random_number_11_Jan_2012.pdf" size="249367" stream="Random_number_11_Jan_2012.pdf" tmpFilename="/tmp/Mtjho4XYoK" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Random_number_18_Jan_2012.pdf" attachment="Random_number_18_Jan_2012.pdf" attr="" comment="Random number discussion 18 Jan 2012" date="1326895807" path="Random_number_18_Jan_2012.pdf" size="106651" stream="Random_number_18_Jan_2012.pdf" tmpFilename="/tmp/h4SZ7A41T_" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="times_examples.pdf" attachment="times_examples.pdf" attr="" comment="Example: Validation of aerosol results for individual sites" date="1329848068" path="times_examples.pdf" size="351865" stream="times_examples.pdf" tmpFilename="/tmp/ExkyJutNOi" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="mix30_2003_m01_2008_m12_gp_species.pdf" attachment="mix30_2003_m01_2008_m12_gp_species.pdf" attr="" comment="Validation of aerosol results in mix30" date="1329848109" path="mix30_2003_m01_2008_m12_gp_species.pdf" size="2067369" stream="mix30_2003_m01_2008_m12_gp_species.pdf" tmpFilename="/tmp/zstQVXDW55" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="ifc_2003_m01_2008_m12_gp_species.pdf" attachment="ifc_2003_m01_2008_m12_gp_species.pdf" attr="" comment="Validation of aerosol results in ifc/gcm15i" date="1329848149" path="ifc_2003_m01_2008_m12_gp_species.pdf" size="2074367" stream="ifc_2003_m01_2008_m12_gp_species.pdf" tmpFilename="/tmp/MnGaxJQg63" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="Moon_Layer_May_30_2012.pdf" attachment="Moon_Layer_May_30_2012.pdf" attr="" comment="Moon layer RT May 30 2012" date="1338396262" path="Moon_Layer_May_30_2012.pdf" size="50638" stream="Moon_Layer_May_30_2012.pdf" tmpFilename="/tmp/dJ_LAs5lsc" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="CMAM_to_CanAM4.ppt" attachment="CMAM_to_CanAM4.ppt" attr="" comment="Transfer CMAM to CanAM4" date="1338998825" path="CMAM_to_CanAM4.ppt" size="40960" stream="CMAM_to_CanAM4.ppt" tmpFilename="/tmp/u3SM8XC3_v" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="energy_water_cycle.ppt" attachment="energy_water_cycle.ppt" attr="" comment="Energy and water cycles in atmosphere" date="1417628491" path="energy_water_cycle.ppt" size="133632" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="Surface_albedo.png" attachment="Surface_albedo.png" attr="" comment="Mean January MODIS surface albedo" date="1340818343" path="Surface_albedo.png" size="149266" stream="Surface_albedo.png" tmpFilename="/tmp/8_zkw007CL" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Surface_albedo2.png" attachment="Surface_albedo2.png" attr="" comment="Mean January MODIS surface albedo" date="1340818553" path="Surface_albedo2.png" size="149266" stream="Surface_albedo2.png" tmpFilename="/tmp/xCWaNq_bBe" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Moon_Layer_IGA_July_4_2012.pdf" attachment="Moon_Layer_IGA_July_4_2012.pdf" attr="" comment="IGA Moon layer RT July 4 2012" date="1341420574" path="Moon_Layer_IGA_July_4_2012.pdf" size="47946" stream="Moon_Layer_IGA_July_4_2012.pdf" tmpFilename="/tmp/h6cv18cnti" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Mike_email_budgets" attachment="Mike_email_budgets" attr="" comment="Mike email (budgets)" date="1347468744" path="Mike_email_budgets" size="3992" stream="Mike_email_budgets" tmpFilename="/tmp/XuZyw8jXmR" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="CCCMA_WPmap_small.png" attachment="CCCMA_WPmap_small.png" attr="" comment="JPL results - split ITCZ" date="1348593340" path="CCCMA_WPmap_small.png" size="740848" stream="CCCMA_WPmap_small.png" tmpFilename="/tmp/9EQcHHpYUM" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="CCCMA_WCtro_mean_small.png" attachment="CCCMA_WCtro_mean_small.png" attr="" comment="JPL results - split ITCZ II" date="1348593389" path="CCCMA_WCtro_mean_small.png" size="52415" stream="CCCMA_WCtro_mean_small.png" tmpFilename="/tmp/9jpjwzfwfr" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="jiang_cloud_liquid_ice_water_path_cmip5_gcms_intercomparison_2012.pdf" attachment="jiang_cloud_liquid_ice_water_path_cmip5_gcms_intercomparison_2012.pdf" attr="" comment="Cloud liquid ice water path" date="1348593780" path="jiang_cloud_liquid_ice_water_path_cmip5_gcms_intercomparison_2012.pdf" size="8061338" stream="jiang_cloud_liquid_ice_water_path_cmip5_gcms_intercomparison_2012.pdf" tmpFilename="/tmp/qcDFPuAwTk" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="COSP_problem_Oct_15_2012.pdf" attachment="COSP_problem_Oct_15_2012.pdf" attr="" comment="Description of error in COSP found Oct 2012" date="1350319619" path="COSP_problem_Oct_15_2012.pdf" size="121127" stream="COSP_problem_Oct_15_2012.pdf" tmpFilename="/tmp/8kh78z0qYK" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Solar_minor_Jan_2004-2008.png" attachment="Solar_minor_Jan_2004-2008.png" attr="" comment="Downward solar flux in minor bands January" date="1351002414" path="Solar_minor_Jan_2004-2008.png" size="117255" stream="Solar_minor_Jan_2004-2008.png" tmpFilename="/tmp/SRZTFgrnvB" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Solar_minor_July_2004-2008.png" attachment="Solar_minor_July_2004-2008.png" attr="" comment="Downward solar flux in minor bands July" date="1351002439" path="Solar_minor_July_2004-2008.png" size="109552" stream="Solar_minor_July_2004-2008.png" tmpFilename="/tmp/3wssvkOo1h" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="tau_cld_gas_SGP.png" attachment="tau_cld_gas_SGP.png" attr="" comment="Cloud tau versus gas tau for solar minor bands over SGP on 3/17/2000" date="1351702065" path="tau_cld_gas_SGP.png" size="123534" stream="tau_cld_gas_SGP.png" tmpFilename="/tmp/EJ6oGG7b1L" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="SW_flux_difference_CIRC_Case_6.png" attachment="SW_flux_difference_CIRC_Case_6.png" attr="" comment="Shortwave flux profiles CIRC Case 6" date="1352293984" path="SW_flux_difference_CIRC_Case_6.png" size="42356" stream="SW_flux_difference_CIRC_Case_6.png" tmpFilename="/tmp/V4LV2OoJ9y" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="SW_heating_rate_difference_CIRC_Case_6.png" attachment="SW_heating_rate_difference_CIRC_Case_6.png" attr="" comment="Shortwave heating rates CIRC Case 6" date="1352294006" path="SW_heating_rate_difference_CIRC_Case_6.png" size="41736" stream="SW_heating_rate_difference_CIRC_Case_6.png" tmpFilename="/tmp/z986CahcDl" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="lana_DMS_climatology_2011.pdf" attachment="lana_DMS_climatology_2011.pdf" attr="" comment="SOLAS DMS climatology" date="1357584694" path="lana_DMS_climatology_2011.pdf" size="2105631" stream="lana_DMS_climatology_2011.pdf" tmpFilename="/tmp/6l_yxvy8IS" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="2012-Andersson-ACPD.pdf" attachment="2012-Andersson-ACPD.pdf" attr="" comment="Volcanic aerosol chemical composition" date="1357584859" path="2012-Andersson-ACPD.pdf" size="1178099" stream="2012-Andersson-ACPD.pdf" tmpFilename="/tmp/41KiX0wARh" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="Stratospheric_aerosol_optical_thickness_1985_2000.png" attachment="Stratospheric_aerosol_optical_thickness_1985_2000.png" attr="" comment="Comparison of Vernier and Sato time-series of volcanic optical thickness" date="1357753764" path="Stratospheric_aerosol_optical_thickness_1985_2000.png" size="54574" stream="Stratospheric_aerosol_optical_thickness_1985_2000.png" tmpFilename="/tmp/_FrxSLojmP" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="LW_CLOUD_OPTICAL_PROPS.pdf" attachment="LW_CLOUD_OPTICAL_PROPS.pdf" attr="" comment="CCCma cloud optical properties in the longwave (liquid and ice)" date="1360775643" path="LW_CLOUD_OPTICAL_PROPS.pdf" size="971002" stream="LW_CLOUD_OPTICAL_PROPS.pdf" tmpFilename="/tmp/r1ZeFMYkxM" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="CLASS_SNOW_ALBEDO_Feb_13_2013.pdf" attachment="CLASS_SNOW_ALBEDO_Feb_13_2013.pdf" attr="" comment="Snow albedo parameterization" date="1360777366" path="CLASS_SNOW_ALBEDO_Feb_13_2013.pdf" size="109051" stream="CLASS_SNOW_ALBEDO_Feb_13_2013.pdf" tmpFilename="/tmp/PGG8dZaz_h" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Snow_albedo_time_series_plots.pdf" attachment="Snow_albedo_time_series_plots.pdf" attr="" comment="Time-series of snow albedo (Updated Feb 27, 2013)" date="1361986618" path="Snow_albedo_time_series_plots.pdf" size="232656" stream="Snow_albedo_time_series_plots.pdf" tmpFilename="/tmp/iRauLgnWDG" user="JasonCole" version="2"}%
+%META:FILEATTACHMENT{name="Mike_email_agenda" attachment="Mike_email_agenda" attr="" comment="Mike email (agenda)" date="1362588833" path="Mike_email_agenda" size="4631" stream="Mike_email_agenda" tmpFilename="/tmp/DWF67FpPb4" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="SNOW_ALBEDO_DIAG_AP_22_MAY_2013.pdf" attachment="SNOW_ALBEDO_DIAG_AP_22_MAY_2013.pdf" attr="" comment="Initial snow albedo diagnostics for 22 may 2013 meeting" date="1369241132" path="SNOW_ALBEDO_DIAG_AP_22_MAY_2013.pdf" size="406276" stream="SNOW_ALBEDO_DIAG_AP_22_MAY_2013.pdf" tmpFilename="/tmp/dq5GlZlL40" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="sno_gcm16_57.pdf" attachment="sno_gcm16_57.pdf" attr="" comment="sno gcm16_57" date="1369775923" path="sno_gcm16_57.pdf" size="110187" stream="sno_gcm16_57.pdf" tmpFilename="/tmp/UbAuNdLANX" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="sno_gcm16_58.pdf" attachment="sno_gcm16_58.pdf" attr="" comment="sno gcm16_58" date="1369775943" path="sno_gcm16_58.pdf" size="109218" stream="sno_gcm16_58.pdf" tmpFilename="/tmp/MPNw9nsYdE" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="mix16_03_jja_TOA.pdf" attachment="mix16_03_jja_TOA.pdf" attr="" comment="Compare JJA from mix16_03 with new CERES EBAF TOA datasets" date="1373469337" path="mix16_03_jja_TOA.pdf" size="8819840" stream="mix16_03_jja_TOA.pdf" tmpFilename="/tmp/0ugdftvKGn" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="mix16_03_jja_SFC.pdf" attachment="mix16_03_jja_SFC.pdf" attr="" comment="Compare JJA from mix16_03 with new CERES EBAF surface datasets" date="1373469369" path="mix16_03_jja_SFC.pdf" size="4931051" stream="mix16_03_jja_SFC.pdf" tmpFilename="/tmp/m8dYKTHQv7" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Fouad_email" attachment="Fouad_email" attr="" comment="Fouad email (Modules)" date="1374263419" path="Fouad_email" size="6772" stream="Fouad_email" tmpFilename="/tmp/3deCdTF4Pa" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="SNOW_ALBEDO_RAD_FORCE_11_SEPT_2013.pdf" attachment="SNOW_ALBEDO_RAD_FORCE_11_SEPT_2013.pdf" attr="" comment="Snow albedo radiative forcing (11 Sept 2013)" date="1378917187" path="SNOW_ALBEDO_RAD_FORCE_11_SEPT_2013.pdf" size="536363" stream="SNOW_ALBEDO_RAD_FORCE_11_SEPT_2013.pdf" tmpFilename="/tmp/hJ6BLXUEuA" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Slava_email" attachment="Slava_email" attr="" comment="List of rtdiag changes" date="1379523043" path="Slava_email" size="20512" stream="Slava_email" tmpFilename="/tmp/d18jTY86YK" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="SNOW_ALBEDO_RAD_FORCE_25_SEPT_2013.pdf" attachment="SNOW_ALBEDO_RAD_FORCE_25_SEPT_2013.pdf" attr="" comment="Snow albedo radiative forcing (25 Sept 2013)" date="1380127730" path="SNOW_ALBEDO_RAD_FORCE_25_SEPT_2013.pdf" size="790139" stream="SNOW_ALBEDO_RAD_FORCE_25_SEPT_2013.pdf" tmpFilename="/tmp/L2vNiuRvhM" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="ujcl_pa_ins82_2004m01_2008m12_jja__plotmix15_12013275115115_54264042.pdf" attachment="ujcl_pa_ins82_2004m01_2008m12_jja__plotmix15_12013275115115_54264042.pdf" attr="" comment="New plotmix with CERES 2.7 TOA and SFC radiation" date="1380733207" path="ujcl_pa_ins82_2004m01_2008m12_jja__plotmix15_12013275115115_54264042.pdf" size="5569160" stream="ujcl_pa_ins82_2004m01_2008m12_jja__plotmix15_12013275115115_54264042.pdf" tmpFilename="/tmp/avEa5DwwoX" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="SNOW_ALBEDO_RAD_FORCE_23_October_2013.pdf" attachment="SNOW_ALBEDO_RAD_FORCE_23_October_2013.pdf" attr="" comment="Snow albedo radiative forcing and SWE (23 Oct 2013)" date="1382546474" path="SNOW_ALBEDO_RAD_FORCE_23_October_2013.pdf" size="484754" stream="SNOW_ALBEDO_RAD_FORCE_23_October_2013.pdf" tmpFilename="/tmp/SF17pIEK2i" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="diff_ebt-ddp_1881_1890.pdf" attachment="diff_ebt-ddp_1881_1890.pdf" attr="" comment="Differences in ST, OLR, FSR, CLDT, HFL, PCP between runs EBT and DDP" date="1384363178" path="diff_ebt-ddp_1881_1890.pdf" size="291447" stream="diff_ebt-ddp_1881_1890.pdf" tmpFilename="/tmp/olJws6yyQb" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="ebt-ddp_soil_moisture.pdf" attachment="ebt-ddp_soil_moisture.pdf" attr="" comment="Differences in soil moisture between runs EBT and DDP" date="1384366211" path="ebt-ddp_soil_moisture.pdf" size="138390" stream="ebt-ddp_soil_moisture.pdf" tmpFilename="/tmp/I6YiKUe9Zc" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="ujcl_pc_ins107sc_2004m01_2008m12_jja-obs_anomaly152013338122616_7537588.pdf" attachment="ujcl_pc_ins107sc_2004m01_2008m12_jja-obs_anomaly152013338122616_7537588.pdf" attr="" comment="New anomaly with surface radiation applied to run ins107sc (JJA)" date="1386179755" path="ujcl_pc_ins107sc_2004m01_2008m12_jja-obs_anomaly152013338122616_7537588.pdf" size="11063973" stream="ujcl_pc_ins107sc_2004m01_2008m12_jja-obs_anomaly152013338122616_7537588.pdf" tmpFilename="/tmp/0cJiW00zuG" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="AP_2_April_2014.pdf" attachment="AP_2_April_2014.pdf" attr="" comment="Cole slides AP meeting 2 April 2014" date="1396452952" path="AP_2_April_2014.pdf" size="119408" stream="AP_2_April_2014.pdf" tmpFilename="/tmp/vxtaSUfQCy" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="albedo_jja.png" attachment="albedo_jja.png" attr="" comment="Surface albedo comparison GCM17 and MODIS" date="1397232996" path="albedo_jja.png" size="779498" stream="albedo_jja.png" tmpFilename="/tmp/Yyq56vjCs_" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="snow_area_parameterization_notes_17_Apr_2014.pdf" attachment="snow_area_parameterization_notes_17_Apr_2014.pdf" attr="" comment="Snow fraction parameterization notes by Greg" date="1398181858" path="snow_area_parameterization_notes_17_Apr_2014.pdf" size="269155" stream="snow_area_parameterization_notes_17_Apr_2014.pdf" tmpFilename="/tmp/U9uySCxIBh" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="tile14x_flnd.png" attachment="tile14x_flnd.png" attr="" comment="flnd" date="1398187637" path="tile14x_flnd.png" size="46015" stream="tile14x_flnd.png" tmpFilename="/tmp/COea5CZ2eC" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="tile14x_mask.png" attachment="tile14x_mask.png" attr="" comment="mask" date="1398187658" path="tile14x_mask.png" size="36210" stream="tile14x_mask.png" tmpFilename="/tmp/Dddi7w53H6" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="tile14x_mask_flnd_diff.png" attachment="tile14x_mask_flnd_diff.png" attr="" comment="mask/flnd difference" date="1398187684" path="tile14x_mask_flnd_diff.png" size="35550" stream="tile14x_mask_flnd_diff.png" tmpFilename="/tmp/adCsY4lS53" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="snow_fraction_tests_13_May_2014.pdf" attachment="snow_fraction_tests_13_May_2014.pdf" attr="" comment="Results of simulations to test changing b parameter in Greg snow fraction parameterization" date="1400683289" path="snow_fraction_tests_13_May_2014.pdf" size="1056968" stream="snow_fraction_tests_13_May_2014.pdf" tmpFilename="/tmp/HFE8PZ0BEd" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="land_ice_test_16_May_2014.pdf" attachment="land_ice_test_16_May_2014.pdf" attr="" comment="Compare effect of changing permanent land ice mask (gcm17_06ts versus gcm17_05ts)" date="1400683343" path="land_ice_test_16_May_2014.pdf" size="564349" stream="land_ice_test_16_May_2014.pdf" tmpFilename="/tmp/tujTTHnApa" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="AMIP_results.pdf" attachment="AMIP_results.pdf" attr="" comment="Black carbon in snow (sensitivity study)" date="1401294051" path="AMIP_results.pdf" size="1798289" stream="AMIP_results.pdf" tmpFilename="/tmp/JklAvSWcNR" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="Soil_color_plot_NCAR.png" attachment="Soil_color_plot_NCAR.png" attr="" comment="Soil colour index from NCAR CLM model" date="1401289338" path="Soil_color_plot_NCAR.png" size="90020" stream="Soil_color_plot_NCAR.png" tmpFilename="/tmp/g1CwxdyuAY" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="CanAM4.2_short_run.pdf" attachment="CanAM4.2_short_run.pdf" attr="" comment="Slides from Libo Wang" date="1403108491" path="CanAM4.2 short run.pdf" size="1753472" stream="CanAM4.2 short run.pdf" tmpFilename="/tmp/R0USuKM0s3" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="AP_meeting_2_July_2014.pdf" attachment="AP_meeting_2_July_2014.pdf" attr="" comment="Jason's slides for AP meeting 2 July 2014" date="1404316724" path="AP_meeting_2_July_2014.pdf" size="326650" stream="AP_meeting_2_July_2014.pdf" tmpFilename="/tmp/ajKoRsL7An" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="present-day.pdf" attachment="present-day.pdf" attr="" comment="Preliminary CIRC/RFMIP results for present day" date="1404316886" path="present-day.pdf" size="12077" stream="present-day.pdf" tmpFilename="/tmp/wEw9WEahH_" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="4xco2-forcing.pdf" attachment="4xco2-forcing.pdf" attr="" comment="Preliminary CIRC/RFMIP plots for 4xCO2 forcing" date="1404316918" path="4xco2-forcing.pdf" size="9019" stream="4xco2-forcing.pdf" tmpFilename="/tmp/7jN94aIyqn" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="albedo_bias_in_CanAM4.2_July15.pdf" attachment="albedo_bias_in_CanAM4.2_July15.pdf" attr="" comment="Slides from Libo Wang" date="1405527157" path="albedo_bias_in_CanAM4.2_July15.pdf" size="692275" stream="albedo_bias_in_CanAM4.2_July15.pdf" tmpFilename="/tmp/iJ24A3LlNP" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="AP_meeting_16_July_2014.pdf" attachment="AP_meeting_16_July_2014.pdf" attr="" comment="Jason's slides for 16 July 2014 AP meeting" date="1405528311" path="AP_meeting_16_July_2014.pdf" size="268937" stream="AP_meeting_16_July_2014.pdf" tmpFilename="/tmp/QqL6tsYbeP" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="31tsf-25tsf_salb_jja.pdf" attachment="31tsf-25tsf_salb_jja.pdf" attr="" comment="Surface albedo : CERES vs 31tsf vs 25tsf" date="1409153192" path="31tsf-25tsf_salb_jja.pdf" size="871954" stream="31tsf-25tsf_salb_jja.pdf" tmpFilename="/tmp/PRflQiLqsF" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="autoconversion_shallow_cu.pdf" attachment="autoconversion_shallow_cu.pdf" attr="" comment="Notes on parameterization of autoconversion in shallow cumulus" date="1410216086" path="autoconversion_shallow_cu.pdf" size="110115" stream="autoconversion_shallow_cu.pdf" tmpFilename="/tmp/jdQsuvK9cG" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="Albedo_anomaly_and_sub-grid_lakes.pptx" attachment="Albedo_anomaly_and_sub-grid_lakes.pptx" attr="" comment="Slides from Diana" date="1410365467" path="Albedo_anomaly_and_sub-grid_lakes.pptx" size="401915" stream="Albedo_anomaly_and_sub-grid_lakes.pptx" tmpFilename="/tmp/cROhlJSjI_" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="Effect_of_d_on_cdh.pptx" attachment="Effect_of_d_on_cdh.pptx" attr="" comment="Slides from Diana, CDH calculation" date="1410971932" path="Effect_of_d_on_cdh.pptx" size="94600" stream="Effect_of_d_on_cdh.pptx" tmpFilename="/tmp/uOY1puL0h5" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="AP_meeting_24_Sept_2014_Hansen_2005.pdf" attachment="AP_meeting_24_Sept_2014_Hansen_2005.pdf" attr="" comment="Hansen experiment, 2005 all forcings" date="1411576338" path="AP_meeting_24_Sept_2014_Hansen_2005.pdf" size="236105" stream="AP_meeting_24_Sept_2014_Hansen_2005.pdf" tmpFilename="/tmp/Z0JEjxASfl" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="ST_and_GT_gcm17_23tsf_gcm_22tsf.pdf" attachment="ST_and_GT_gcm17_23tsf_gcm_22tsf.pdf" attr="" comment="Difference between gcm17_22tsf gcm17_23tsf" date="1411583420" path="ST_and_GT_gcm17_23tsf_gcm_22tsf.pdf" size="437337" stream="ST_and_GT_gcm17_23tsf_gcm_22tsf.pdf" tmpFilename="/tmp/MMf9O3g3VJ" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="ISLFD_SFCT_comparison.pptx" attachment="ISLFD_SFCT_comparison.pptx" attr="" comment="SDLDIAG tests" date="1412181820" path="ISLFD_SFCT_comparison.pptx" size="425880" stream="ISLFD_SFCT_comparison.pptx" tmpFilename="/tmp/PUjo7peNUq" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="SNO_gcm17_46ts_48ts.pdf" attachment="SNO_gcm17_46ts_48ts.pdf" attr="" comment="Annual mean SWE for gcm17_ts46 and gcm17_ts48" date="1412709747" path="SNO_gcm17_46ts_48ts.pdf" size="92192" stream="SNO_gcm17_46ts_48ts.pdf" tmpFilename="/tmp/GHx2MsNXgC" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="ISLFD_comparison_plots.pptx" attachment="ISLFD_comparison_plots.pptx" attr="" comment="Plots from Diana" date="1412785829" path="ISLFD_comparison_plots.pptx" size="385052" stream="ISLFD_comparison_plots.pptx" tmpFilename="/tmp/7oIanVxkrQ" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="combo.pdf" attachment="combo.pdf" attr="" comment="" date="1415812810" path="combo.pdf" size="174241" user="VivekArora" version="2"}%
+%META:FILEATTACHMENT{name="grl50166.pdf" attachment="grl50166.pdf" attr="" comment="Fyfe et al. GRL biogeochemical coupling geoengineering" date="1415812503" path="grl50166.pdf" size="552773" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="Africa_96_27_ITCis1.png" attachment="Africa_96_27_ITCis1.png" attr="" comment="" date="1415815035" path="Africa_96_27_ITCis1.png" size="89776" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="CLASS_schematic.ppt" attachment="CLASS_schematic.ppt" attr="" comment="CLASS energy budget" date="1416418363" path="CLASS_schematic.ppt" size="329728" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="SWE_GCM18_19_Nov_2014.pdf" attachment="SWE_GCM18_19_Nov_2014.pdf" attr="" comment="SWE for CanAM4.2 development and coupled test" date="1416420503" path="SWE_GCM18_19_Nov_2014.pdf" size="125160" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="CanAM_budget_email_19_Nov_2014.txt" attachment="CanAM_budget_email_19_Nov_2014.txt" attr="" comment="CanAM4, 4.1, 4.2, 4.3 budgets (email form Mike on 19 Nov. 2014)" date="1416420792" path="CanAM_budget_email_19_Nov_2014.txt" size="3298" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="ABEG_vs_BEG.pptx" attachment="ABEG_vs_BEG.pptx" attr="" comment="ABEG vs. BEG, slides from Diana" date="1417022094" path="ABEG_vs_BEG.pptx" size="67719" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="BALT_26_Novermber_2014.xls" attachment="BALT_26_Novermber_2014.xls" attr="" comment="BALT from different CanAM and CanESM runs" date="1417023805" path="BALT_26_Novermber_2014.xls" size="11264" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Canopy_temperature_tests.pptx" attachment="Canopy_temperature_tests.pptx" attr="" comment="Canopy temperature tests by Diana" date="1417628628" path="Canopy_temperature_tests.pptx" size="320680" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="cmip5_uas_vas_wspd_zonal.pdf" attachment="cmip5_uas_vas_wspd_zonal.pdf" attr="" comment="Wind speed biases CanESM2" date="1418763357" path="cmip5_uas_vas_wspd_zonal.pdf" size="459743" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="glc2000_lc22.jpg" attachment="glc2000_lc22.jpg" attr="" comment="Urban surface coverage" date="1420569235" path="glc2000_lc22.jpg" size="45918" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="Urban_z0.pptx" attachment="Urban_z0.pptx" attr="" comment="Averaging of roughness length (from Diana)" date="1421779698" path="Urban_z0.pptx" size="221142" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="jet_canesm.pdf" attachment="jet_canesm.pdf" attr="" comment="Jet winds in CanESM (from Michael S.)" date="1421858738" path="jet_canesm.pdf" size="1306818" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="Ocean_drag_calc.pdf" attachment="Ocean_drag_calc.pdf" attr="" comment="Slides from Dave on sea surface drag and atmospheric circulation" date="1423601609" path="Ocean_drag_calc.pdf" size="4760106" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="solar_distance_11_Feb_2015.pdf" attachment="solar_distance_11_Feb_2015.pdf" attr="" comment="Earth-Sun distance change (11 Feb 2015 AP meeting)" date="1423672136" path="solar_distance_11_Feb_2015.pdf" size="160965" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="jet_canesm_v2_clims.pdf" attachment="jet_canesm_v2_clims.pdf" attr="" comment="" date="1423681057" path="jet_canesm_v2_clims.pdf" size="1416556" user="MichaelSigmond" version="1"}%
+%META:FILEATTACHMENT{name="cmip5_uas_vas_wspd_zonal_AMIP.pdf" attachment="cmip5_uas_vas_wspd_zonal_AMIP.pdf" attr="" comment="CanAM + CMIP5 surface winds, from Neil and Michael" date="1424886887" path="cmip5_uas_vas_wspd_zonal_AMIP.pdf" size="456363" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="ua_1000hpa.tif" attachment="ua_1000hpa.tif" attr="" comment="" date="1424284280" path="ua_1000hpa.tif" size="169743" user="MichaelSigmond" version="1"}%
+%META:FILEATTACHMENT{name="ua_1000hpa_anom.tif" attachment="ua_1000hpa_anom.tif" attr="" comment="" date="1424284307" path="ua_1000hpa_anom.tif" size="168843" user="MichaelSigmond" version="1"}%
+%META:FILEATTACHMENT{name="gcm17_mix14_amip_jja_plot_cosp.pdf" attachment="gcm17_mix14_amip_jja_plot_cosp.pdf" attr="" comment="gcm17_mix14_amip_jja COSP plots (25 Feb 2015 AP meeting)" date="1424883367" path="gcm17_mix14_amip_jja_plot_cosp.pdf" size="8500268" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="gcm17_mix14_amip_jja_plot_xtraconv2.pdf" attachment="gcm17_mix14_amip_jja_plot_xtraconv2.pdf" attr="" comment="gcm17_mix14_amip_jja xtraconv2 plots (25 Feb 2015 AP meeting)" date="1424883443" path="gcm17_mix14_amip_jja_plot_xtraconv2.pdf" size="2343218" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="eis2-gcm17_mix14_amip_pi_jja_plot_xtraconv2_anom.pdf" attachment="eis2-gcm17_mix14_amip_pi_jja_plot_xtraconv2_anom.pdf" attr="" comment="eis2-gcm17_mix14_amip_jja xtraconv2 anomaly convection occurrence plots (25 Feb 2015 AP meeting)" date="1424883520" path="eis2-gcm17_mix14_amip_pi_jja_plot_xtraconv2_anom.pdf" size="397043" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="eis2-gcm17_mix14_amip_pi_jja_plot_cosp_anom.pdf" attachment="eis2-gcm17_mix14_amip_pi_jja_plot_cosp_anom.pdf" attr="" comment="eis2-gcm17_mix14_amip_jja COSP ISCCP anomaly plots (25 Feb 2015 AP meeting)" date="1424883599" path="eis2-gcm17_mix14_amip_pi_jja_plot_cosp_anom.pdf" size="1190748" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="jet_canesm_v3_clims.pdf" attachment="jet_canesm_v3_clims.pdf" attr="" comment="Jets in CanAM, slides from Michael" date="1424887353" path="jet_canesm_v3_clims.pdf" size="1773133" user="MichaelSigmond" version="2"}%
+%META:FILEATTACHMENT{name="amspaper.pdf" attachment="amspaper.pdf" attr="" comment="4-stream, from Jiangnan" date="1425490034" path="amspaper.pdf" size="21386210" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="AP_meeting_March_25_2015.pdf" attachment="AP_meeting_March_25_2015.pdf" attr="" comment="Soil albedo and present day TOA fluxes (25 March 2015)" date="1427906423" path="AP_meeting_March_25_2015.pdf" size="609535" user="JasonCole" version="2"}%
+%META:FILEATTACHMENT{name="com8.pdf" attachment="com8.pdf" attr="" comment="4-stream, from Jiangnan" date="1427300348" path="com8.pdf" size="3529273" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="com8a.pdf" attachment="com8a.pdf" attr="" comment="4-stream LW, from Jiangnan" date="1430326279" path="com8a.pdf" size="3270983" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="Presentation1.pdf" attachment="Presentation1.pdf" attr="" comment="Norm's slides for convection" date="1431373619" path="Presentation1.pdf" size="1120378" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="dustradiation.pdf" attachment="dustradiation.pdf" attr="" comment="Dust radiation changes (Jiangnan)" date="1432742240" path="dustradiation.pdf" size="6958683" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="AP_meeting_June_10_2015.pdf" attachment="AP_meeting_June_10_2015.pdf" attr="" comment="Uncertainties for TOA fluxes and clouds" date="1433948646" path="AP_meeting_June_10_2015.pdf" size="808294" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="gmeta_ncep_10year_vpot.ps" attachment="gmeta_ncep_10year_vpot.ps" attr="" comment="" date="1443633738" path="gmeta_ncep_10year_vpot.ps" size="427542" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="gmeta_ecmwf_10year_vpot.ps" attachment="gmeta_ecmwf_10year_vpot.ps" attr="" comment="" date="1443633738" path="gmeta_ecmwf_10year_vpot.ps" size="399616" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="gmeta_gcm18_62_5year_vpot.ps" attachment="gmeta_gcm18_62_5year_vpot.ps" attr="" comment="" date="1442423727" path="gmeta_gcm18_62_5year_vpot.ps" size="343664" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="gmeta_gcm18_59_5year_vpot.ps" attachment="gmeta_gcm18_59_5year_vpot.ps" attr="" comment="" date="1442423727" path="gmeta_gcm18_59_5year_vpot.ps" size="333353" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_57_gcm18_58_gcm18_59_gcm18_60_gcm18_62____PCHF.ps" attachment="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_57_gcm18_58_gcm18_59_gcm18_60_gcm18_62____PCHF.ps" attr="" comment="" date="1442424134" path="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_57_gcm18_58_gcm18_59_gcm18_60_gcm18_62____PCHF.ps" size="741517" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_57_gcm18_58_gcm18_59_gcm18_60_gcm18_62____PLHF.ps" attachment="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_57_gcm18_58_gcm18_59_gcm18_60_gcm18_62____PLHF.ps" attr="" comment="" date="1442424134" path="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_57_gcm18_58_gcm18_59_gcm18_60_gcm18_62____PLHF.ps" size="743015" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="talk_CAOS_emb-14_33.pdf" attachment="talk_CAOS_emb-14_33.pdf" attr="" comment="" date="1443633738" path="talk_CAOS_emb-14_33.pdf" size="159674" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_71_gcm18_72_gcm18_75_gcm18_76_gcm18_77_gcm18_78___PCHF.ps" attachment="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_71_gcm18_72_gcm18_75_gcm18_76_gcm18_77_gcm18_78___PCHF.ps" attr="" comment="" date="1443633738" path="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_71_gcm18_72_gcm18_75_gcm18_76_gcm18_77_gcm18_78___PCHF.ps" size="835502" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_71_gcm18_72_gcm18_75_gcm18_76_gcm18_77_gcm18_78___PLHF.ps" attachment="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_71_gcm18_72_gcm18_75_gcm18_76_gcm18_77_gcm18_78___PLHF.ps" attr="" comment="" date="1443633738" path="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_71_gcm18_72_gcm18_75_gcm18_76_gcm18_77_gcm18_78___PLHF.ps" size="836600" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_71_gcm18_72_gcm18_75_gcm18_76_gcm18_77_gcm18_78___PSHF.ps" attachment="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_71_gcm18_72_gcm18_75_gcm18_76_gcm18_77_gcm18_78___PSHF.ps" attr="" comment="" date="1443633738" path="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_71_gcm18_72_gcm18_75_gcm18_76_gcm18_77_gcm18_78___PSHF.ps" size="815702" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_71_gcm18_72_gcm18_75_gcm18_76_gcm18_77_gcm18_78___PTHF.ps" attachment="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_71_gcm18_72_gcm18_75_gcm18_76_gcm18_77_gcm18_78___PTHF.ps" attr="" comment="" date="1443633738" path="gmeta_jja_gcm18_02_gcm18_02_nocvsg_gcm18_71_gcm18_72_gcm18_75_gcm18_76_gcm18_77_gcm18_78___PTHF.ps" size="838304" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="gmeta_gcm18_78_5year_vpot.ps" attachment="gmeta_gcm18_78_5year_vpot.ps" attr="" comment="" date="1443634434" path="gmeta_gcm18_78_5year_vpot.ps" size="358020" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="gmeta_gcm18_77_5year_vpot.ps" attachment="gmeta_gcm18_77_5year_vpot.ps" attr="" comment="" date="1443634527" path="gmeta_gcm18_77_5year_vpot.ps" size="333416" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="gmeta_mt1_002_200mb_VPOT.ps" attachment="gmeta_mt1_002_200mb_VPOT.ps" attr="" comment="" date="1443635043" path="gmeta_mt1_002_200mb_VPOT.ps" size="22126" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="28_Oct_2015_Snow_Albedo.pdf" attachment="28_Oct_2015_Snow_Albedo.pdf" attr="" comment="AP meeting 28 Oct 2015 (Snow albedo)" date="1446049546" path="28_Oct_2015_Snow_Albedo.pdf" size="256533" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="AP_25_Nov_2015_high_CO2_runs.pdf" attachment="AP_25_Nov_2015_high_CO2_runs.pdf" attr="" comment="AP_25_Nov_2015_high_CO2_runs" date="1448470613" path="AP_25_Nov_2015_high_CO2_runs.pdf" size="665197" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="AP_23_Dec_Stratospheric_aerosol.pdf" attachment="AP_23_Dec_Stratospheric_aerosol.pdf" attr="" comment="" date="1450889491" path="AP_23_Dec_Stratospheric_aerosol.pdf" size="191666" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="thermal_tropical_8xCO2_CCCma_LBL.pdf" attachment="thermal_tropical_8xCO2_CCCma_LBL.pdf" attr="" comment="Thermal calculations using tropical profile from 8xCO2 run" date="1452102995" path="thermal_tropical_8xCO2_CCCma_LBL.pdf" size="30262" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Figure_2a_5a.eps" attachment="Figure_2a_5a.eps" attr="" comment="Sherwood figures 2a and 5a" date="1452104754" path="Figure_2a_5a.eps" size="52505" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="AP_2_March_2016_Cld_Feedbacks.pdf" attachment="AP_2_March_2016_Cld_Feedbacks.pdf" attr="" comment="Cloud feedbacks using radiative kernels (CanESM2 vs CanESM4.3)" date="1456939651" path="AP_2_March_2016_Cld_Feedbacks.pdf" size="331110" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Apr7PPT.pdf" attachment="Apr7PPT.pdf" attr="" comment="Norm's notes on convection" date="1459961876" path="Apr7PPT.pdf" size="2812235" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="turbsuprev10.pdf" attachment="turbsuprev10.pdf" attr="" comment="Norm's notes on convection 2" date="1459961904" path="turbsuprev10.pdf" size="4533746" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="AP_meeting_Strat_Aerosol_CMIP6_13_April_2016.pdf" attachment="AP_meeting_Strat_Aerosol_CMIP6_13_April_2016.pdf" attr="" comment="" date="1460549983" path="AP_meeting_Strat_Aerosol_CMIP6_13_April_2016.pdf" size="41579" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="may11PPT.pdf" attachment="may11PPT.pdf" attr="" comment="Norm's notes on convection 3" date="1463004481" path="may11PPT.pdf" size="3010686" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="AP_meeting_8_June_2016.pdf" attachment="AP_meeting_8_June_2016.pdf" attr="" comment="" date="1465405070" path="AP_meeting_8_June_2016.pdf" size="358885" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="AP_meeting_31_Aug_2016.pdf" attachment="AP_meeting_31_Aug_2016.pdf" attr="" comment="4-stream update 31 August 2016" date="1472662444" path="AP_meeting_31_Aug_2016.pdf" size="408601" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="qsat.pdf" attachment="qsat.pdf" attr="" comment="Saturation vapour pressure" date="1487626937" path="qsat.pdf" size="77873" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="del8.pdf" attachment="del8.pdf" attr="" comment="Del8 2D plots" date="1487633607" path="del8.pdf" size="1152678" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="gcm18_02r_2004_m01_2013_m12_gp_species_AS_BC_OA.pdf" attachment="gcm18_02r_2004_m01_2013_m12_gp_species_AS_BC_OA.pdf" attr="" comment="gcm18_02 aerosol vs. obs" date="1487633743" path="gcm18_02r_2004_m01_2013_m12_gp_species_AS_BC_OA.pdf" size="1432196" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="gcm18_02_del8r_2004_m01_2013_m12_gp_species_AS_BC_OA.pdf" attachment="gcm18_02_del8r_2004_m01_2013_m12_gp_species_AS_BC_OA.pdf" attr="" comment="gcm18_del8 aerosol vs obs" date="1487633782" path="gcm18_02_del8r_2004_m01_2013_m12_gp_species_AS_BC_OA.pdf" size="1419525" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="AP_meeting_8_march_2017_Four-Stream.pdf" attachment="AP_meeting_8_march_2017_Four-Stream.pdf" attr="" comment="" date="1488996123" path="AP_meeting_8_march_2017_Four-Stream.pdf" size="337946" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="TSI_cmip6_murged_1850_2100_anom.pdf" attachment="TSI_cmip6_murged_1850_2100_anom.pdf" attr="" comment="Solar forcing anomalies for CMIP6 using version 1 input data" date="1493830085" path="TSI_cmip6_murged_1850_2100_anom.pdf" size="517200" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="gavg_temp_lw_sw_CO2_exps_gcm18_LTE_vs_nLTE.pdf" attachment="gavg_temp_lw_sw_CO2_exps_gcm18_LTE_vs_nLTE.pdf" attr="" comment="non-LTE vs. LTE, slides from Charles" date="1499790942" path="gavg_temp_lw_sw_CO2_exps_gcm18_LTE_vs_nLTE.pdf" size="27840" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="gavg_lw_CO2_1500ppm_nlte720ppm.pdf" attachment="gavg_lw_CO2_1500ppm_nlte720ppm.pdf" attr="" comment="non-LTE vs. LTE temperature impacts, slides from Charles" date="1499876060" path="gavg_lw_CO2_1500ppm_nlte720ppm.pdf" size="4605" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="Charles_updates.pdf" attachment="Charles_updates.pdf" attr="" comment="Charles updates" date="1499876297" path="Charles_updates.pdf" size="83963" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="bc_radiation.pdf" attachment="bc_radiation.pdf" attr="" comment="Aerosol radiative forcings in different versions of CanAM" date="1499877666" path="bc_radiation.pdf" size="354008" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="Cloud_feedbacks.pdf" attachment="Cloud_feedbacks.pdf" attr="" comment="Cloud feedbacks comparing GCM18 against GCM18+aerosol_optical_props+second indirect effect" date="1504715701" path="Cloud_feedbacks.pdf" size="499456" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="CanForce_Summary_AP_group_25_Oct_2017.pdf" attachment="CanForce_Summary_AP_group_25_Oct_2017.pdf" attr="" comment="CanForce_Summary_AP_group_25_Oct_2017.pdf" date="1508946872" path="CanForce_Summary_AP_group_25_Oct_2017.pdf" size="185190" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Atmosphere_CMIP6_milestones.pdf" attachment="Atmosphere_CMIP6_milestones.pdf" attr="" comment="CMIP6 AGCM milestones" date="1509993515" path="Atmosphere_CMIP6_milestones.pdf" size="54910" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="TSI_cmip6_murged_1850_2300_anom.pdf" attachment="TSI_cmip6_murged_1850_2300_anom.pdf" attr="" comment="CMIP6 solar anomalies" date="1510162020" path="TSI_cmip6_murged_1850_2300_anom.pdf" size="796127" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Running_on_xc40_Nov_21_2017.pdf" attachment="Running_on_xc40_Nov_21_2017.pdf" attr="" comment="How-to run gcm18 on xc40 (21 Nov 2017)" date="1511372309" path="Running_on_xc40_Nov_21_2017.pdf" size="33064" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="Emission.pdf" attachment="Emission.pdf" attr="" comment="CMIP6 emissions" date="1511372780" path="Emission.pdf" size="1588137" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="newradiation.pdf" attachment="newradiation.pdf" attr="" comment="AAOD and AOD new vs. CanAM4.3" date="1516053291" path="newradiation.pdf" size="4909929" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="aoa_tracer_tser_eq_trop_gcm18_phys_vs_nophys.pdf" attachment="aoa_tracer_tser_eq_trop_gcm18_phys_vs_nophys.pdf" attr="" comment="" date="1516133382" path="aoa_tracer_tser_eq_trop_gcm18_phys_vs_nophys.pdf" size="11548" user="CharlesMcLandress" version="1"}%
+%META:FILEATTACHMENT{name="aoa_tser_eq_trop_gcm13e_gcm18_phys_vs_nophys.pdf" attachment="aoa_tser_eq_trop_gcm13e_gcm18_phys_vs_nophys.pdf" attr="" comment="" date="1516133431" path="aoa_tser_eq_trop_gcm13e_gcm18_phys_vs_nophys.pdf" size="21026" user="CharlesMcLandress" version="1"}%
+%META:FILEATTACHMENT{name="aoa_tser_eq_trop_gcm13e_gcm18.pdf" attachment="aoa_tser_eq_trop_gcm13e_gcm18.pdf" attr="" comment="" date="1516133468" path="aoa_tser_eq_trop_gcm13e_gcm18.pdf" size="45226" user="CharlesMcLandress" version="1"}%
+%META:FILEATTACHMENT{name="vrt_int_tser_aoa_tracer_gcm18_3exps.pdf" attachment="vrt_int_tser_aoa_tracer_gcm18_3exps.pdf" attr="" comment="" date="1516133498" path="vrt_int_tser_aoa_tracer_gcm18_3exps.pdf" size="29288" user="CharlesMcLandress" version="1"}%
+%META:FILEATTACHMENT{name="profs_aoa_tracer_gcm18.pdf" attachment="profs_aoa_tracer_gcm18.pdf" attr="" comment="" date="1516133514" path="profs_aoa_tracer_gcm18.pdf" size="10985" user="CharlesMcLandress" version="1"}%
+%META:FILEATTACHMENT{name="globavg_tser_vi17_vt17_etc_gcm18.pdf" attachment="globavg_tser_vi17_vt17_etc_gcm18.pdf" attr="" comment="" date="1516205509" path="globavg_tser_vi17_vt17_etc_gcm18.pdf" size="44271" user="CharlesMcLandress" version="2"}%
+%META:FILEATTACHMENT{name="FSO_CMIP5_CMIP6.png" attachment="FSO_CMIP5_CMIP6.png" attr="" comment="" date="1516211235" path="FSO_CMIP5_CMIP6.png" size="64886" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="CanESM5_tuning_23_May_2018.pdf" attachment="CanESM5_tuning_23_May_2018.pdf" attr="" comment="CanESM5 tuning summary 23 May 2018" date="1527091439" path="CanESM5_tuning_23_May_2018.pdf" size="1051603" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="age_tracer_profs_diagtser_gcm18_02a_vs_gcm18_02q.pdf" attachment="age_tracer_profs_diagtser_gcm18_02a_vs_gcm18_02q.pdf" attr="" comment="Age tracer tests" date="1527092065" path="age_tracer_profs_diagtser_gcm18_02a_vs_gcm18_02q.pdf" size="63391" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="bulk_aerosol_comparison.pdf" attachment="bulk_aerosol_comparison.pdf" attr="" comment="Validation, AOD and sulfate" date="1529511116" path="bulk_aerosol_comparison.pdf" size="3502961" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="so4changes.pdf" attachment="so4changes.pdf" attr="" comment="History, SO4 burden" date="1529511148" path="so4changes.pdf" size="83138" user="KnutVonSalzen" version="1"}%

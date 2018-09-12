@@ -1,0 +1,15 @@
+%META:TOPICINFO{author="DuoYang" date="1432328027" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="NEMODoc"}%
+---+++ CMOR Table OImon: Monthly Mean Ocean Cryosphere Fields
+
+| *NEMO Name* | *CMIP5 name* | *NEMO Variable Definitions* | *CMIP5 long name* | *NEMO Unit* | *CMIP5 Unit* | *Dim* | *NEMO grid type* | *availability* |
+| isnwmlt_cea | | Snow over Ice melting (cell average) |  | kg/m2/s  |  | | grid_T | key_diaar5, to be defined in iodef file |
+| bicemel_cea | | Rate of Melt at Sea Ice Base (cell average) |  | kg/m2/s |  | | grid_T | key_diaar5, to be defined in iodef file |
+| licepro_cea | | Lateral Sea Ice Growth Rate (cell average) |  | kg/m2/s | | | grid_T | key_diaar5, to be defined in iodef file |
+| snowmel_cea | | Snow Melt Rate (cell average) |  | kg/m2/s | | | grid_T | key_diaar5, to be defined in iodef file |
+| sntoice_cea | | Snow-Ice Formation Rate (cell average) |  | kg/m2/s | | | grid_T | key_diaar5, to be defined in iodef file |
+| ticemel_cea | | Rate of Melt at Upper Surface of Sea Ice (cell average) |  | kg/m2/s | | | grid_T | key_diaar5, to be defined in iodef file |
+| fram_trans | mfo? | Sea Ice Mass Transport Through Fram Strait | Sea Water Transport | kg/s | kg/s | time / oline time  | scalar | key_diaar5, to be defined in iodef file |
+
+
+-- Main.DuoYang - 2015-05-13

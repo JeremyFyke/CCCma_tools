@@ -1,0 +1,198 @@
+%META:TOPICINFO{author="VivekArora" date="1439224472" format="1.1" version="1.4"}%
+<script type="text/javascript" src="http://wiki.cccma.ec.gc.ca/~acrncbn/tabs_for_twiki/tabber.js"></script>
+<link rel="stylesheet" href="http://wiki.cccma.ec.gc.ca/~acrncbn/tabs_for_twiki/example6.css" TYPE="text/css" MEDIA="screen">
+<link rel="stylesheet" href="http://wiki.cccma.ec.gc.ca/~acrncbn/tabs_for_twiki/example-print.css" TYPE="text/css" MEDIA="print">
+
+<script type="text/javascript">
+
+/* Optional: Temporarily hide the "tabber" class so it does not "flash"
+   on the page as plain HTML. After tabber runs, the class is changed
+   to "tabberlive" and it will appear.
+*/
+document.write('<style type="text/css">.tabber{display:none;}<\/style>');
+
+var tabberOptions = {
+
+  /* Optional: instead of letting tabber run during the onload event,
+     we'll start it up manually. This can be useful because the onload
+     even runs after all the images have finished loading, and we can
+     run tabber at the bottom of our page to start it up faster. See the
+     bottom of this page for more info. Note: this variable must be set
+     BEFORE you include tabber.js.
+  */
+  'manualStartup':true,
+
+  /* Optional: code to run after each tabber object has initialized */
+
+  'onLoad': function(argsObj) {
+    /* Display an alert only after tab2 */
+    if (argsObj.tabber.id == 'tab2') {
+      alert('Finished loading tab2!');
+    }
+  },
+
+  /* Optional: code to run when the user clicks a tab. If this
+     function returns boolean false then the tab will not be changed
+     (the click is canceled). If you do not return a value or return
+     something that is not boolean false, */
+
+  'onClick': function(argsObj) {
+
+    var t = argsObj.tabber; /* Tabber object */
+    var id = t.id; /* ID of the main tabber DIV */
+    var i = argsObj.index; /* Which tab was clicked (0 is the first tab) */
+    var e = argsObj.event; /* Event object */
+
+    if (id == 'tab2') {
+      return confirm('Swtich to '+t.tabs[i].headingText+'?\nEvent type: '+e.type);
+    }
+  },
+
+  /* Optional: set an ID for each tab navigation link */
+  'addLinkId': true
+
+};
+
+function toggleDiv(id,flagit) {
+  if (flagit=="1"){
+   if (document.layers) document.layers[''+id+''].visibility = "show"
+   else if (document.all) document.all[''+id+''].style.visibility = "visible"
+   else if (document.getElementById) document.getElementById(''+id+'').style.visibility = "visible"
+}
+else
+  if (flagit=="0"){
+   if (document.layers) document.layers[''+id+''].visibility = "hide"
+   else if (document.all) document.all[''+id+''].style.visibility = "hidden"
+   else if (document.getElementById) document.getElementById(''+id+'').style.visibility = "hidden"
+  }
+}
+
+</script>
+
+<style type="text/css">
+
+a.tooltip2 {color:#c00;}
+a.tooltip2 b {display:none;}
+a.tooltip2:hover {border:0; position:relative; z-index:500; text-decoration:none;}
+a.tooltip2:hover b {display:block; position:absolute; top:20px; left:-150px; padding:5px; font-weight:normal; color:#fff; border:1px solid #000; background:#a00; width:300px;}
+a.tooltip2:hover b em.outer {position:absolute; left:20px; top:-8px; width:0; height:0; display:block; background:transparent; border-left:7px dashed transparent; border-right:7px dashed transparent; border-bottom:7px solid #ff0; overflow:hidden; z-index:100;}
+a.tooltip2:hover b em.inner {position:absolute; left:20px; top:-7px; width:0; height:0; display:block; background:transparent; border-left:7px dashed transparent; border-right:7px dashed transparent; border-bottom:7px solid #8cc; overflow:hidden;; z-index:100;}
+
+.clear {clear:both;}
+
+</style>
+
+
+ <div class="tabbertab">
+    <h2>CanESM2 and CanESM4.2 temperature and precipitation anomalies compared to observations</h2>
+    <div class="tabber" id="tab1-1">
+
+
+     <div class="tabbertab">
+       <h2>Temperature</h2>
+
+      <noautolink>
+       <b>Since the absolute temperatures for the 1991-2000 decade are different in CanESM2 and CanESM4.2 it's tricky to compare them to ERA. We know that CanESM4.2 is cooler than CanESM2 (in fact 1.18 &deg;C cooler during 1991-2000 period). This is seen in tabs A) and C). 
+
+However, compared  to ERA, CanESM2 is 0.23 &deg;C warmer and CanESM4.2 is 0.95 &deg;C cooler for the 1991-2000 period. When the spatial anomalies compared to ERA are subtracted by 0.23 &deg;C for CanESM2 and bumped up by 0.95 &deg;C for CanESM4.2 then perhaps it is more fair comparison, since the global average of anomalies is zero. If we had simulated globally-averaged screen temperature perfectly then  we would have gotten these spatial patterns. This is shown in tabs B) and D). 
+
+Comparing tabs B) and D) it seems we have improved warm temperature biases over both North America and the Amazonian region.
+
+Note that the low precipitation bias over Amazonian region has also improved.
+
+CanESM4.2  results are from free-CO2 simulations (EHT and EHU) for which simulated CO2 compares well with obs from 1970 onwards, so we don't the results to be much different in specified CO2 simulations.
+
+</b>
+
+      </noautolink>
+
+
+       <div class="tabber" id="tab5-1">
+
+         <div class="tabbertab">
+           <h2>A) CanESM2</h2>
+           <p>
+           <center>
+           <p>
+           <img src="%ATTACHURL%/CanESM2_minus_ERA_TAS.png">
+           </center>
+           </p>
+         </div>
+
+         <div class="tabbertab">
+           <h2>B) CanESM2 - 0.23 &deg;C</h2>
+           <p>
+           <center>
+           <p>
+           <img src="%ATTACHURL%/CanESM2_minus_ERA_TAS_minus_0.23.png">
+           </center>
+           </p>
+         </div>
+
+         <div class="tabbertab">
+           <h2>C) CanESM4.2</h2>
+           <p>
+           <center>
+           <p>
+             <img src="%ATTACHURL%/CanESM4.2_minus_ERA_tas_1991_2000.png">
+           </center>
+           </p>
+         </div>
+
+         <div class="tabbertab">
+           <h2>D) CanESM4.2 + 0.95 &deg;C</h2>
+           <p>
+           <center>
+           <p>
+             <img src="%ATTACHURL%/CanESM4.2_minus_Xie_Arkin_pcp_1991_2000_plus_0.95.png">
+           </center>
+           </p>
+         </div>
+
+       </div>
+     </div>
+
+
+     <div class="tabbertab">
+       <h2>Precipitation</h2>
+       <div class="tabber" id="tab5-1">
+
+         <div class="tabbertab">
+           <h2>CanESM2</h2>
+           <p>
+           <center>
+           <p>
+           <img src="%ATTACHURL%/CanESM2_minus_Xie_Arkin_PCP.png">
+           </center>
+           </p>
+         </div>
+
+         <div class="tabbertab">
+           <h2>CanESM4.2</h2>
+           <p>
+           <center>
+           <p>
+           <img src="%ATTACHURL%/CanESM4.2_minus_Xie_Arkin_pcp_1991_2000.png">
+           </center>
+           </p>
+         </div>
+
+       </div>
+     </div>
+
+
+  </div>
+</div>
+
+
+
+
+
+
+
+%META:FILEATTACHMENT{name="CanESM2_minus_Xie_Arkin_PCP.png" attachment="CanESM2_minus_Xie_Arkin_PCP.png" attr="" comment="" date="1313609315" path="CanESM2_minus_Xie_Arkin_PCP.png" size="250210" stream="CanESM2_minus_Xie_Arkin_PCP.png" tmpFilename="/tmp/3z29I0Gpfy" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="CanESM2_minus_ERA_TAS.png" attachment="CanESM2_minus_ERA_TAS.png" attr="" comment="" date="1313609327" path="CanESM2_minus_ERA_TAS.png" size="278349" stream="CanESM2_minus_ERA_TAS.png" tmpFilename="/tmp/E3sgFZq45k" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="CanESM4.2_minus_Xie_Arkin_pcp_1991_2000.png" attachment="CanESM4.2_minus_Xie_Arkin_pcp_1991_2000.png" attr="" comment="" date="1438880285" path="CanESM4.2_minus_Xie_Arkin_pcp_1991_2000.png" size="251096" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="CanESM4.2_minus_ERA_tas_1991_2000.png" attachment="CanESM4.2_minus_ERA_tas_1991_2000.png" attr="" comment="" date="1438880373" path="CanESM4.2_minus_ERA_tas_1991_2000.png" size="276095" user="VivekArora" version="1"}%
+%META:FILEATTACHMENT{name="CanESM4.2_minus_Xie_Arkin_pcp_1991_2000_plus_0.95.png" attachment="CanESM4.2_minus_Xie_Arkin_pcp_1991_2000_plus_0.95.png" attr="" comment="" date="1438882685" path="CanESM4.2_minus_Xie_Arkin_pcp_1991_2000_plus_0.95.png" size="279551" user="VivekArora" version="2"}%
+%META:FILEATTACHMENT{name="CanESM2_minus_ERA_TAS_minus_0.23.png" attachment="CanESM2_minus_ERA_TAS_minus_0.23.png" attr="" comment="" date="1438883153" path="CanESM2_minus_ERA_TAS_minus_0.23.png" size="277707" user="VivekArora" version="1"}%

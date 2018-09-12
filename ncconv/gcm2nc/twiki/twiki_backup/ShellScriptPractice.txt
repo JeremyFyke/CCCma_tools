@@ -1,0 +1,15 @@
+%META:TOPICINFO{author="AndrewJackson" date="1389305912" format="1.1" reprev="1.2" version="1.2"}%
+---++ Shell Script Practice
+
+Pick a country at [[http://www.worldweatheronline.com/country.aspx][World Weather Online]] and navigate to the weather averages. For Example, Navigate to [[http://www.worldweatheronline.com/Victoria-weather-averages/British-Columbia/CA.aspx][Victoria]] and copy the url and use it as an argument such as:
+
+./extract_climate.sh http://www.worldweatheronline.com/Victoria-weather-averages/British-Columbia/CA.aspx
+
+This script will extract the Max Temperature, Min Temperature, Precipitation, and Wet Days in a text file.
+The script can accept multiple arguments but it needs at least one argument to run.
+
+
+---+++ Files
+   * [[%ATTACHURL%/extract_climate.sh][extract_climate.sh]]
+
+%META:FILEATTACHMENT{name="extract_climate.sh" attachment="extract_climate.sh" attr="" comment="Extract weather averages from the site World Weather Online" date="1389142080" path="extract_climate.sh" size="2159" stream="extract_climate.sh" tmpFilename="/tmp/njbH3MlJdk" user="AndrewJackson" version="1"}%

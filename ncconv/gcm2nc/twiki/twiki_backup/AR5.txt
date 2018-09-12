@@ -1,0 +1,136 @@
+%META:TOPICINFO{author="WarrenLee" date="1412725978" format="1.1" reprev="1.33" version="1.33"}%
+---++ All AR5 related Information
+
+<table width="100%" cellspacing="2" cellpadding="10" border="0"> <tbody><tr> <td width="70%" bgcolor="#faebd7" valign="top">
+---+++ Info for general AR5 data users
+
+[[AR5RunsOverallStatus][Overall Status of AR5 runs]] tells if a run and its diagnostics have been completed or not.
+
+Check out */rd40/data/AR5/publish/CMIP5/output/CCCma* (current) or */rd40/data/AR5/preview/CMIP5/output/CCCma/* (depreciated) or */rb40/data/AR5/netcdf_preview/*  (depreciated) locally in Victoria to access netcdf files of AR5 data for runs for which netcdf conversion has already taken place.
+
+For runs for which the netcdf files have not been generated you will still be able to find the CCCma format diagnostics files either locally or on CFS. Check out the Twiki page of a run (accessible from [[AR5RunsOverallStatus][Overall Status of AR5 runs]] ) and then click on extreme right hand side tab called *CFS/local files*.
+
+Big ticket globally-averaged variables from historical and future RCPs are summarized by Vivek in [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/AR5_hist_rcp_big_numbers.pdf][this PDF file]] which also shows the concentration of GHGs used.
+
+
+A list of the CCCma model names for standard CMIP5 Specified CO2 runs is [[ListCCCmaspecifiedco2][ here]].
+
+View info about testing of the *[[AR5TestingRCP85Ext][RCP8.5 extension to 2300]]* (run IHE) which died in year 2172.
+
+---++++ Decadal spatial plots of selected physical and carbon variables
+
+<ol>
+<li> [[CarbonRun2DHist][Ensemble-average of historical simulations with all forcings]].
+<li> [[CarbonRun2DRCP26][Ensemble-averaged RCP 2.6 scenario with all forcings]].
+<li> [[CarbonRun2DRCP45][Ensemble-averaged RCP 4.5 scenario with all forcings]].
+<li> [[CarbonRun2DRCP85][Ensemble-averaged RCP 8.5 scenario with all forcings]].
+</ol>
+
+---++++ !CanESM2 vs. !CanCM4 historical runs comparison
+      
+   * [[%ATTACHURL%/canesm2-vs-cancm4.pdf][canesm2-vs-cancm4.pdf]]: !CanESM2 vs. !CanCM4 historical runs comparison.
+
+---++++ Forcings
+   1 [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/AR5_crop_areas.xls][Excel file with crop areas]] used to reconstruct land cover maps on the basis of which land use change emissions are modelled as explained in [[http://onlinelibrary.wiley.com/doi/10.1111/j.1365-2486.2010.02202.x/abstract][Arora and Boer, 2010]]. 
+      * %TWISTY{showlink="Show AR5_crop_areas.jpg..." hidelink="Hide AR5_crop_areas.jpg..." remember="on"}% <br /> <img alt="" src="%PUBURL%/Main/VivekArora/AR5_crop_areas.jpg" border="1" /> %ENDTWISTY{}%
+   1 Explosive volcanoes 
+      * source, author? http://data.giss.nasa.gov/modelforce/strataer/
+      * original CCCma file: =zeta:/fs/dev/crb/mad01/data/sato_volcanic_4_tau_t63_1850_2002_monthly.001= 
+         * %TWISTY{showlink="Show sato_volcanic_4_tau_t63_1850_2002_monthly.png..." hidelink="Hide sato_volcanic_4_tau_t63_1850_2002_monthly.png..." remember="on"}% <img width="506" alt="sato_volcanic_4_tau_t63_1850_2002_monthly.png" src="%ATTACHURLPATH%/sato_volcanic_4_tau_t63_1850_2002_monthly.png" height="688" /> %ENDTWISTY{}%
+         * global and zonal mean plot: [[%ATTACHURL%/sato_volcanic_4_tau_t63_1850_2002_monthly.pdf][sato_volcanic_4_tau_t63_1850_2002_monthly.pdf]] (by Slava Kharin)
+      * Extended to 2300 dataset: =zeta:/fs/dev/crb/mad01/data/sato_volcanic_4_tau_t63_1850_2002_monthly.001= (extended by Slava Kharin) 
+         * %TWISTY{showlink="Show sato_volcanic_4_tau_t63_1850_2300_monthly.png..." hidelink="Hide sato_volcanic_4_tau_t63_1850_2300_monthly.png..." remember="on"}% <img width="506" alt="sato_volcanic_4_tau_t63_1850_2300_monthly.png" src="%ATTACHURLPATH%/sato_volcanic_4_tau_t63_1850_2300_monthly.png" height="688" /> %ENDTWISTY{}%
+         * global and zonal mean plot: [[%ATTACHURL%/sato_volcanic_4_tau_t63_1850_2300_monthly.pdf][sato_volcanic_4_tau_t63_1850_2300_monthly.pdf]] (by Slava Kharin)
+   1 Solar variability 
+      * source: http://www.geo.fu-berlin.de/en/met/ag/strat/forschung/SOLARIS/Input_data/CMIP5_solar_irradiance.html
+      * CCCma file: =zeta:/fs/dev/crb/mad01/data/hist_15g_solar_cmip5_lean_6may09_1850_2300_monthly_anom.001=. This 12-band anomaly dataset is prepared by Jiangnan Li and Slava Kharin. The original data set covers the period up to 2008. It was extended to year 2300 by repeating the last (23rd) 12-yr solar cycle (1997-2008).
+      * %TWISTY{showlink="Show TSI_murged_1850_2100_anom.png..." hidelink="Hide TSI_murged_1850_2100_anom.png..." remember="on"}% <br /> <img width="594" alt="TSI_murged_1850_2100_anom.png" src="%ATTACHURLPATH%/TSI_murged_1850_2100_anom.png" height="684" /> %ENDTWISTY{}%
+      * [[%ATTACHURL%/TSI_murged_1850_2100_anom_bands.pdf][TSI_murged_1850_2100_anom_bands.pdf]]: TSI_murged_1850_2100_anom_bands.pdf
+   1 GHGs 
+      * source: http://www.iiasa.ac.at/web-apps/tnt/RcpDb/dsd?Action=htmlpage&page=welcome (Larry)
+      * %TWISTY{showlink="Show CO2 concentrations..." hidelink="Hide CO2 concentrations..." remember="on"}%<br /> <img alt="rcp_conc-0.png" src="%ATTACHURLPATH%/rcp_conc-0.png" /> %ENDTWISTY{}%
+      * %TWISTY{showlink="Show CH4 concentrations..." hidelink="Hide CH4 concentrations..." remember="on"}% <br /> <img alt="rcp_conc-1.png" src="%ATTACHURLPATH%/rcp_conc-1.png" /> %ENDTWISTY{}%
+      * %TWISTY{showlink="Show !N2O concentrations..." hidelink="Hide !N2O concentrations..." remember="on"}% <br /> <img alt="rcp_conc-2.png" src="%ATTACHURLPATH%/rcp_conc-2.png" /> %ENDTWISTY{}%
+      * %TWISTY{showlink="Show effective CFC11 concentrations..." hidelink="Hide effective CFC11 concentrations..." remember="on"}% <br /> <img alt="rcp_conc-3.png" src="%ATTACHURLPATH%/rcp_conc-3.png" /> %ENDTWISTY{}%
+      * %TWISTY{showlink="Show CFC12 concentrations..." hidelink="Hide CFC12 concentrations..." remember="on"}% <br /> <img alt="rcp_conc-4.png" src="%ATTACHURLPATH%/rcp_conc-4.png" /> %ENDTWISTY{}%
+      * GHGs as coded in =alef:/users/tor/acrn/ocn/PRODUCTION/CANESM2_transient_v07_base=: [[%ATTACHURL%/rcp_conc.R][rcp_conc.R]] (R-script, Slava Kharin) 
+         * pdf GHGs plot: [[%ATTACHURL%/rcp_conc.pdf][rcp_conc.pdf]] (produced by the above script, Slava Kharin)
+   1 Aerosols 
+      * source/author: http://cmip-pcmdi.llnl.gov/cmip5/forcing.html?submenuheader=2 (see section 3)
+      * emission files: (?) 
+         * =zeta:/fs/dev/crb/mad01/data/emi_ar5_rcp26_1850_2100_128_64.001=,
+         * =zeta:/fs/dev/crb/mad01/data/emi_ar5_rcp45_1850_2100_128_64.001=,
+         * =zeta:/fs/dev/crb/mad01/data/emi_ar5_rcp60_1850_2100_128_64.001=,
+         * =zeta:/fs/dev/crb/mad01/data/emi_ar5_rcp85_1850_2100_128_64.001=
+      * global mean emission plot: [[%ATTACHURL%/emi_ar5_1850_2100.pdf][emi_ar5_1850_2100.pdf]]
+      * SO4 global loadings plot: %TWISTY{showlink="Show global SO4 loadings..." hidelink="Hide global SO4 loadings..." remember="on"}% <br /> <img alt="so4_ar5_1850_2100.png" src="%ATTACHURLPATH%/so4_ar5_1850_2100.png" /> %ENDTWISTY{}% 
+         * global mean SO4 loading 20th century: =lxsrv:/rc40/data/CanESM2/igm/time_merged/sc_igm_1850_2005_gp_vi13_gavg.001=
+         * global mean SO4 loading RCP4.5: =lxsrv:/rc40/data/CanESM2/ica/time_merged/sc_ica_2006_2100_gp_vi13_gavg.001=
+         * global mean SO4 loading RCP8.5: =lxsrv:/rc40/data/CanESM2/idr/time_merged/sc_idr_2006_2100_gp_vi13_gavg.001=
+         * global mean SO4 loading RCP2.6: =lxsrv:/rc40/data/CanESM2/ibz/time_merged/sc_ibz_2006_2100_gp_vi13_gavg.001=
+
+---++++ Radiative Forcing for !CanESM2
+
+The radiative forcings for !CanESM2 can be found [[CanESM2RadiativeForcing][here]].
+
+---++++ Papers
+
+*Estimates of carbon emissions limits required to satisfy future representative concentration pathways of greenhouse gases* <br /> V. K. Arora, J. F. Scinocca, G. J. Boer, J. R. Christian, K. L. Denman, G. M. Flato, S. Kharin, W. G. Lee, and W. J. Merryfield<br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/CanESM2_big_numbers_paper_12_%2b_Aux_Info.pdf][PDF file of paper]].<br /> %GREEN% Submitted to GRL, 1December 2010 %ENDCOLOR%.
+
+*The Canadian Earth System Model, CanESM2: its simulation of past climate and projections of the future* <br /> This will be a multi-author paper: Flato et al. <br /> Here is a rough [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AR5/CanESM2_overview_outline_ver_1.doc][draft outline]] -- looking for contributions of text and figures from all (in many cases it will be apparent who is most appropriate)
+
+*The Canadian Fourth Generation Atmospheric Global Circulation Model (CanAM4): Simulation of Clouds and Precipitation and Their Responses to Short-Term Climate Variability* <br />
+K. von Salzen, J. F. Scinocca, N. A. McFarlane, J. Li, J. N. S. Cole, M. C. Reader, M. Lazare, L. Solheim <br />
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AR5/CanAM4_v1.pdf][PDF file of zero order draft]].<br /> 
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AR5/CanAM4_v5.pdf][PDF file of latest version (November 2011)]].<br /> 
+[[CanAM4Paper][Preliminary results and plots for cloud variability]]<br />
+%GREEN% In preparation for Atmosphere-Ocean %ENDCOLOR%.
+
+</td>
+
+<td width="30%" bgcolor="#dfdfdf" valign="top">
+---+++ Info for people involved in AR5 runs and diagnostics
+
+[[AR5Naming][IPCC AR5 Simulation Definitions]]<br /> [[DataRequestCMIP5][CMIP5 data request]]<br /> [[AR5NetcdfConversion][Conversion to Netcdf]]<br /> [[GlobalAttributesForcing][Global Attributes: Forcing]]<br />
+ [[http://cmip-pcmdi.llnl.gov/cmip5/modeling_documents.html][CMIP5 Modeling Documents Page]]
+
+
+</td>
+
+</tr> </tbody></table>
+
+   * [[%ATTACHURL%/fixaer_anomaly.pdf][fixaer_anomaly.pdf]]: Temperature response to fixed aerosols
+
+   * [[%ATTACHURL%/fixaer.pdf][fixaer.pdf]]: Temperature response to fixed aerosols in RCP4.5
+
+   * [[%ATTACHURL%/aerosols.pdf][aerosols.pdf]]: Comparison of RCP SO2 emissions with other estimates
+
+%META:FILEATTACHMENT{name="sato_volcanic_4_tau_t63_1850_2002_monthly.pdf" attachment="sato_volcanic_4_tau_t63_1850_2002_monthly.pdf" attr="" comment="" date="1287260374" path="sato_volcanic_4_tau_t63_1850_2002_monthly.pdf" size="407430" stream="sato_volcanic_4_tau_t63_1850_2002_monthly.pdf" tmpFilename="/tmp/Kvo8ijDs5w" user="SlavaKharin" version="2"}%
+%META:FILEATTACHMENT{name="sato_volcanic_4_tau_t63_1850_2300_monthly.pdf" attachment="sato_volcanic_4_tau_t63_1850_2300_monthly.pdf" attr="" comment="" date="1287260428" path="sato_volcanic_4_tau_t63_1850_2300_monthly.pdf" size="1168442" stream="sato_volcanic_4_tau_t63_1850_2300_monthly.pdf" tmpFilename="/tmp/U3CtVR0lvF" user="SlavaKharin" version="2"}%
+%META:FILEATTACHMENT{name="hist_15g_solar_cmip5_lean_6May09_1850_2300_monthly_anom.pdf" attachment="hist_15g_solar_cmip5_lean_6May09_1850_2300_monthly_anom.pdf" attr="" comment="" date="1287087831" path="hist_15g_solar_cmip5_lean_6May09_1850_2300_monthly_anom.pdf" size="364845" stream="hist_15g_solar_cmip5_lean_6May09_1850_2300_monthly_anom.pdf" tmpFilename="/tmp/1URW4Rbm1U" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="ghg_conc.R" attachment="ghg_conc.R" attr="" comment="" date="1287095674" path="rcp_conc.R" size="308066" stream="rcp_conc.R" tmpFilename="/tmp/hJ7cB3zqVx" user="SlavaKharin" version="2"}%
+%META:FILEATTACHMENT{name="ghg_conc.pdf" attachment="ghg_conc.pdf" attr="" comment="" date="1287089240" path="ghg_conc.pdf" size="11856" stream="ghg_conc.pdf" tmpFilename="/tmp/9W6IVID1lf" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="rcp_conc.R" attachment="rcp_conc.R" attr="" comment="" date="1287103262" path="rcp_conc.R" size="307056" stream="rcp_conc.R" tmpFilename="/tmp/LUDdb2BAvz" user="SlavaKharin" version="3"}%
+%META:FILEATTACHMENT{name="rcp_conc.pdf" attachment="rcp_conc.pdf" attr="" comment="" date="1287103275" path="rcp_conc.pdf" size="47453" stream="rcp_conc.pdf" tmpFilename="/tmp/1QDaW1GR3R" user="SlavaKharin" version="3"}%
+%META:FILEATTACHMENT{name="sato_volcanic_4_tau_t63_1850_2002_monthly.png" attachment="sato_volcanic_4_tau_t63_1850_2002_monthly.png" attr="" comment="" date="1287269853" path="sato_volcanic_4_tau_t63_1850_2002_monthly.png" size="79465" stream="sato_volcanic_4_tau_t63_1850_2002_monthly.png" tmpFilename="/tmp/yuy5tCs_tY" user="SlavaKharin" version="3"}%
+%META:FILEATTACHMENT{name="sato_volcanic_4_tau_t63_1850_2300_monthly.png" attachment="sato_volcanic_4_tau_t63_1850_2300_monthly.png" attr="" comment="" date="1287269882" path="sato_volcanic_4_tau_t63_1850_2300_monthly.png" size="57134" stream="sato_volcanic_4_tau_t63_1850_2300_monthly.png" tmpFilename="/tmp/UhOslctUpb" user="SlavaKharin" version="3"}%
+%META:FILEATTACHMENT{name="sato_volcanic_4_tau_t63_1850_2300_monthly.gif" attachment="sato_volcanic_4_tau_t63_1850_2300_monthly.gif" attr="" comment="" date="1287260535" path="sato_volcanic_4_tau_t63_1850_2300_monthly.gif" size="27560" stream="sato_volcanic_4_tau_t63_1850_2300_monthly.gif" tmpFilename="/tmp/Q3yVHqeeL2" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="sato_volcanic_4_tau_t63.R" attachment="sato_volcanic_4_tau_t63.R" attr="" comment="" date="1287262802" path="sato_volcanic_4_tau_t63.R" size="1543" stream="sato_volcanic_4_tau_t63.R" tmpFilename="/tmp/H9_yst6Ek1" user="SlavaKharin" version="2"}%
+%META:FILEATTACHMENT{name="rcp_conc-0.png" attachment="rcp_conc-0.png" attr="" comment="" date="1287261243" path="rcp_conc-0.png" size="40495" stream="rcp_conc-0.png" tmpFilename="/tmp/gyXpDrDmHL" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="rcp_conc-1.png" attachment="rcp_conc-1.png" attr="" comment="" date="1287261266" path="rcp_conc-1.png" size="41499" stream="rcp_conc-1.png" tmpFilename="/tmp/WSUnDKFOu5" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="rcp_conc-2.png" attachment="rcp_conc-2.png" attr="" comment="" date="1287261286" path="rcp_conc-2.png" size="44347" stream="rcp_conc-2.png" tmpFilename="/tmp/fqwQDcfrPj" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="rcp_conc-3.png" attachment="rcp_conc-3.png" attr="" comment="" date="1287261314" path="rcp_conc-3.png" size="48306" stream="rcp_conc-3.png" tmpFilename="/tmp/_ijQG6hUAu" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="rcp_conc-4.png" attachment="rcp_conc-4.png" attr="" comment="" date="1287261343" path="rcp_conc-4.png" size="50438" stream="rcp_conc-4.png" tmpFilename="/tmp/ZyKcX6T4M5" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="TSI_murged_1850_2100_anom.png" attachment="TSI_murged_1850_2100_anom.png" attr="" comment="" date="1287269514" path="TSI_murged_1850_2100_anom.png" size="24936" stream="TSI_murged_1850_2100_anom.png" tmpFilename="/tmp/1OeLyM69Wv" user="SlavaKharin" version="4"}%
+%META:FILEATTACHMENT{name="TSI_murged_1850_2100_anom_bands.pdf" attachment="TSI_murged_1850_2100_anom_bands.pdf" attr="" comment="" date="1287265502" path="TSI_murged_1850_2100_anom_bands.pdf" size="231774" stream="TSI_murged_1850_2100_anom_bands.pdf" tmpFilename="/tmp/F_Qd8iz14f" user="SlavaKharin" version="2"}%
+%META:FILEATTACHMENT{name="emi_ar5_1850_2100.pdf" attachment="emi_ar5_1850_2100.pdf" attr="" comment="" date="1287275527" path="emi_ar5_1850_2100.pdf" size="429140" stream="emi_ar5_1850_2100.pdf" tmpFilename="/tmp/rqSEt71ANw" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="so4_ar5_1850_2100.png" attachment="so4_ar5_1850_2100.png" attr="" comment="" date="1287539643" path="so4_ar5_1850_2100.png" size="93526" stream="so4_ar5_1850_2100.png" tmpFilename="/tmp/gDvfB04kn_" user="SlavaKharin" version="4"}%
+%META:FILEATTACHMENT{name="CanESM2_overview_outline_ver_1.doc" attachment="CanESM2_overview_outline_ver_1.doc" attr="" comment="first draft outline" date="1288033188" path="CanESM2_overview_outline_ver_1.doc" size="31232" stream="CanESM2_overview_outline_ver_1.doc" tmpFilename="/tmp/Z_abJkQutI" user="GregFlato" version="1"}%
+%META:FILEATTACHMENT{name="CanAM4_v1.pdf" attachment="CanAM4_v1.pdf" attr="" comment="first draft" date="1289600828" path="CanAM4_v1.pdf" size="426407" stream="CanAM4_v1.pdf" tmpFilename="/tmp/8Z20JePh9L" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="canesm2-vs-cancm4.pdf" attachment="canesm2-vs-cancm4.pdf" attr="" comment="CanESM2 vs CanCM4 historical runs comparison" date="1316561712" path="canesm2-vs-cancm4.pdf" size="3011439" stream="canesm2-vs-cancm4.pdf" tmpFilename="/tmp/SCWYFwiq3H" user="SlavaKharin" version="1"}%
+%META:FILEATTACHMENT{name="CanAM4_v4.pdf" attachment="CanAM4_v4.pdf" attr="" comment="CanAM4 paper, 1st complete draft" date="1319229244" path="CanAM4_v4.pdf" size="4726953" stream="CanAM4_v4.pdf" tmpFilename="/tmp/67KUTAvRd_" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="CanAM4_v5.pdf" attachment="CanAM4_v5.pdf" attr="" comment="CanAM4 paper, 2nd draft" date="1322673386" path="CanAM4_v5.pdf" size="5633125" stream="CanAM4_v5.pdf" tmpFilename="/tmp/a6GhnVOib6" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="vonSalzen_AO.pdf" attachment="vonSalzen_AO.pdf" attr="" comment="CanAM4 manuscript, submitted to Atmosphere-Ocean" date="1344986585" moveby="KnutVonSalzen" movedto="Main.AR5.vonSalzen_AO.pdf" movedwhen="1344986824" movefrom="Main.PhysicsDevelopment.vonSalzen_AO.pdf" path="vonSalzen_AO.pdf" size="5634192" stream="vonSalzen_AO.pdf" tmpFilename="/tmp/l7rRULmwcO" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="fixaer_anomaly.pdf" attachment="fixaer_anomaly.pdf" attr="" comment="Temperature response to fixed aerosols" date="1349382518" path="fixaer_anomaly.pdf" size="13302" stream="fixaer_anomaly.pdf" tmpFilename="/tmp/IjL5odVROC" user="NathanGillett" version="1"}%
+%META:FILEATTACHMENT{name="fixaer.pdf" attachment="fixaer.pdf" attr="" comment="Temperature response to fixed aerosols in RCP4.5" date="1349382552" path="fixaer.pdf" size="35363" stream="fixaer.pdf" tmpFilename="/tmp/dDRghc8LzE" user="NathanGillett" version="1"}%
+%META:FILEATTACHMENT{name="aerosols.pdf" attachment="aerosols.pdf" attr="" comment="Comparison of RCP SO2 emissions with other estimates" date="1349382728" path="aerosols.pdf" size="504083" stream="aerosols.pdf" tmpFilename="/tmp/bJeCbekYwi" user="NathanGillett" version="1"}%

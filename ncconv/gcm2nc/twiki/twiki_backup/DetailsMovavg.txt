@@ -1,0 +1,24 @@
+%META:TOPICINFO{author="SlavaKharin" date="1202935322" format="1.1" version="1.5"}%
+%META:TOPICPARENT{name="DiagnosticsPage"}%
+The program =[[file:///home/rsk/pub/programs/movavg.f][movavg.f]]= calculates the moving average of input file. It requires an input card to specify the length of the moving window =MAVG= (=I5=) and, optionally, the number of records to be skipped at the beginning of the file =NSKP= (=I5=). The programs operates on multi-level grids, spectral or fourrier coefficients, and on timeseries files. The number of timesteps, or the length of timeseries in the output file will be =MAVG-1= shorter than that of the input file.
+
+Examples:
+
+1.
+<verbatim>
+ccc movavg x mavg <<CARD
+C*MOVAVG     12
+CARD
+</verbatim>
+Calculate 12-timestep moving average of gridded fields =x=.
+
+2.
+<verbatim>
+ccc movavg ts tsmavg <<CARD
+C*MOVAVG     12
+CARD
+</verbatim>
+Calculate 12-timestep moving average for timeseries file =ts=.
+
+-- Main.SlavaKharin - 24 Oct 2006
+%META:TOPICMOVED{by="SlavaKharin" date="1202935322" from="Main.MovavgExample" to="Main.DetailsMovavg"}%

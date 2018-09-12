@@ -1,0 +1,13 @@
+%META:TOPICINFO{author="SlavaKharin" date="1202935744" format="1.1" reprev="1.3" version="1.3"}%
+%META:TOPICPARENT{name="DiagnosticsPage"}%
+<verbatim>
+ccc recmax x xx <<CARD
+C*RECMAX    4
+CARD
+</verbatim>
+(calculate daily maxima from 4-time daily data)
+
+
+-- Main.SlavaKharin - 24 Oct 2006
+
+%META:TOPICMOVED{by="SlavaKharin" date="1202935744" from="Main.RecmaxExample" to="Main.DetailsRecmax"}%

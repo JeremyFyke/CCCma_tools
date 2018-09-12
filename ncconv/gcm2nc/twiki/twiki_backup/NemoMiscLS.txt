@@ -1,0 +1,13 @@
+%META:TOPICINFO{author="LarrySolheim" date="1338929505" format="1.1" reprev="1.10" version="1.10"}%
+%META:TOPICPARENT{name="LarrySolheim"}%
+<!--- This will display the attached file in a separate window --->
+[[%PUBURL%/%WEB%/NemoMiscLS/make_nemo_job][Single page view of make_nemo_job]]
+
+<!--- This will display the attached file on the current page an add syntax highlighting --->
+%TWISTY{mode="div" showlink="Inline view of make_nemo_job" hidelink="Hide code"}%
+%CODE{"sh"}%
+%INCLUDE{"%PUBURL%/%WEB%/NemoMiscLS/make_nemo_job"}%
+%ENDCODE%
+%ENDTWISTY%
+
+%META:FILEATTACHMENT{name="make_nemo_job" attachment="make_nemo_job" attr="" comment="A script that can be used to run NEMO" date="1338929505" path="make_nemo_job" size="16735" stream="make_nemo_job" tmpFilename="/tmp/HfldezAEnn" user="LarrySolheim" version="14"}%

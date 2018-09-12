@@ -1,0 +1,168 @@
+%META:TOPICINFO{author="JasonCole" date="1521136950" format="1.1" reprev="1.58" version="1.58"}%
+%META:TOPICPARENT{name="StartPage"}%
+---+ Overview
+
+The purpose of this group is to work on the development and validation of the atmospheric  and land surface physics package, which is used in models at CCCma for global climate projections, seasonal forecasting, regional downscaling, and research. All atmospheric processes relevant to different climate model configurations are being addressed, including radiative transfer, clouds, convection, aerosols, transport, fluxes between the atmosphere and sea/land/ice. The main tool for the development of parameterization and new model technology is the AGCM. Offline model,s including single column and box models, are used to address specific science questions. Techniques and data sets for model validation are also developed by this group, particularly including satellite emulators/simulators.
+
+---+ Known Issues and Ideas for Development
+
+The following pages are continuously updated by everybody in the group for quick access to information about any open issues that are relevant to the development of the atmospheric physics package during the current and future development cycles. The format is "quick and dirty", with background information provided if deemed useful by individual contributors to the list. The idea for this section is to get discussions going in the group (typically through subsequent meetings) rather than to present a polished list of model issues.
+
+<a href="AGCMBugsList">Bugs and Technical Issues</a>
+
+<a href="AGCMPhysicsList">Physics Changes</a>
+
+Plans and ideas from previous development cycles are available <a href="AGCMChangesList">here</a>.
+
+---+ Work Plans
+
+<a href="AGCMWorkPlans">Work plans</a> for the group during each development cycle, including information about timelines and assembling of model components for the bigmix.
+
+---+ Development History
+
+Simulations that are performed by the atmospheric physics development group during each development cycle based on previously frozen versions of the AGCM are summarized here.
+| *Development cycle* | *Model tests<br />(reference model)* |
+| <b>4.1</b>, 12/2010 -  03/2012 | <a href="GCM15IDevHist">CanAM4</a> <br /> [[GCM15IBudgets][gcm15i budgets]] |
+| <b>4.2</b>, 04/2012 - 09/2013 | <a href="CanAM41DevHist">CanAM4.1</a> |
+| <b>4.3</b>, 10/2013 - 03/2015 | <a href="CanAM42DevHist">CanAM4.2</a> |
+| <b>4.4</b>,  04/2015 - 09/2016| <a href="CanAM43DevHist">CanAM4.3</a> |
+
+---+ Documentation and Diagnostic Results
+
+Frozen model versions are described and documented here. Further results of official runs, such as run-time diagnostics (RTD), are also accessible via the
+[[http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/Vivek/runnames_database/show_or_delete_then_show_whats_in_database_get.exe?SortBy=Index1&SortOrder=ASC&PageMin=1&PageMax=100&mode=show][CCCma database of run names for climate model simulations]]</font>. <br>
+
+| *Model version* | *Time of freezing* |
+| <a href="GCM15IDiag">CanAM4</a> | 12/2010 |
+| <a href="AM4ADiag">CanAM4.1</a> | 04/2012 |
+| <a href="AM42Diag">CanAM4.2</a> | 10/2013 |
+| <a href="AM43Diag">CanAM4.3</a> | 04/2015 |
+| <a href="AM5Diag">CanAM5</a> |  |
+
+---+ High Performance Computer Migration
+
+In August 2017 we transferred from the P7 to the XC40.  This required modifications to the AGCM to run on the new system.  Below are basefiles and cccjob "makefiles" to run gcm18 and earlier versions of the AGCM.  Note that models will be converted to the XC40 on an "as needed" basis (support development and research).
+
+NOTE - 6 Dec 2017:
+
+There are now two model basefiles for gcm18, gcm18_02_xc40 which is run gcm18_02 from the P7 with only updates to allow code to run on the XC40 and gcm18_02_xc40_bugfix which is gcm18_02_xc40 plus several bug fixes.  Both are provided so people can use the run appropriate to their needs, i.e., gcm18_02_xc40 to continue work from the P7 and gcm18_02_xc40_bugfix for new development.
+
+NOTE - 28 Nov. 2017:
+
+   * It is necessary to submit separate jobs for the model and for the diagnostics.  See details for each version of AGCM below.  The model will run on the "back-end" and the diagnostics will run on the "front-end", where the model and diagnostics need to be run on a particular pair of machines.  E.g., if you run the model on "brooks" then the diagnostics must be run on "ppp2" and if you run the model on "hare" then the diagnostics must be run on "ppp1".  This is due to the pair of machines being separated.  For now the model and diagnostics should be submitted to ppp2/brooks.
+
+   * If there are issues transferring files, verify that your ".bashrc" in your Science home directory is set correctly.  It should contain the lines
+
+<verbatim>
+if [ -z "$CCRNSRC" ] ; then
+ . /home/scrd101/generic/sc_cccma_setup_profile
+fi
+</verbatim>
+
+If you are uncertain please ask Fouad.
+
+%TWISTY{mode="div" showlink="<font size=+1>&bull; gcm18 </font>" hidelink="<font color=#cf00ff><b>Hide</b></font>" remember="on"}%
+
+gcm18_02_xc40 (model and diagnostics)
+   * [[http://wiki.cccma.ec.gc.ca/~acrnjcl/XC40_Conversion/gcm18/amip/gcm18_02_xc40_base][Model basefile]]
+   * [[http://wiki.cccma.ec.gc.ca/~acrnjcl/XC40_Conversion/gcm18/amip/make_model_job_gcm18_02_xc40][Model cccjob (2003-2008)]]
+   * [[http://wiki.cccma.ec.gc.ca/~acrnjcl/XC40_Conversion/gcm18/amip/gcm18_02_xc40_diag][Diagnostic basefile]]
+   * [[http://wiki.cccma.ec.gc.ca/~acrnjcl/XC40_Conversion/gcm18/amip/make_diag_job_gcm18_02_xc40_2003_2008][Diagnostic cccjob (2003-2008, pooling and time-series)]]
+
+gcm18_02_xc40_bugfix (model and diagnostics)
+   * [[http://wiki.cccma.ec.gc.ca/~acrnjcl/XC40_Conversion/gcm18/amip/gcm18_02_xc40_bugfix_base][Model basefile]]
+   * [[http://wiki.cccma.ec.gc.ca/~acrnjcl/XC40_Conversion/gcm18/amip/make_model_job_gcm18_02_xc40_bugfix][Model cccjob (2003-2008)]]
+   * [[http://wiki.cccma.ec.gc.ca/~acrnjcl/XC40_Conversion/gcm18/amip/gcm18_02_xc40_bugfix_diag][Diagnostic basefile]]
+   * [[http://wiki.cccma.ec.gc.ca/~acrnjcl/XC40_Conversion/gcm18/amip/make_diag_job_gcm18_02_xc40_bugfix_2003_2008][Diagnostic cccjob (2003-2008, pooling and time-series)]]
+
+Plotting
+   * [[http://wiki.cccma.ec.gc.ca/~acrnjcl/XC40_Conversion/gcm18/amip/pooled_plot_string][Plot job]]
+
+*Model Notes*
+
+To submit a model job, log into "ppp2",
+   * As before edit the runid in the basefile and make_model_job_XXXX, where XXXX is the runid.
+   * Create the model job using "make_model_job_XXXX", where XXXX is the runid.
+   * Submit the model job to brooks using something like "rsub XXXX_2003_2008_job brooks", where XXXX is the runid.
+
+The basefile is slightly different from that run before
+
+   * There are several updates that contain a "recipe" to allow the job to run on the new machine (*caution needed if they are to be removed or modified*).
+   * The line "cmd_runx='/usr/bin/time aprun -j 1 -n 32 -N 16 -S 8 -d 2 -cc depth env OMP_NUM_THREADS=2 GCM'" is used to submit the job.
+   * Some of the forcing file names have "_${year}" on the end.  This is to use a new method to read in the time varying files one year at a time which is more efficient on the new machine.  This is handled when the job is submitted.
+
+Diagnostics are no longer done in parallel with the model.  The diagnostics must be submitted after the run is complete.
+
+*Diagnostic Notes*
+
+To submit a diagnostic job, log into "ppp2",
+   * Edit the diagnostic basefile and cccjob as needed, update runid, etc..
+   * Create the diagnostic job using "make_diag_job_XXXX_2003_2008", where XXXX is the runid.
+   * After the model finishes submit the diagnostic job using something like "rsub XXXX_2003m01_2008m12_diag_job ppp2", where XXXX is the runid.
+
+The diagnostic basefile is basically identical to that used before.
+
+The cccjob for the diagnostics is quite different from that used before.  Note that there is a "preamble" at the top of the basefile.  This must *not* be changed.  
+
+The job does the following,
+   * Transfer history files on "brooks" on the "lustre" files system to a location where the "ppp2" can see them using new job "xc2ppp".
+   * Run the diagnostics.
+   * Create timeseries.
+   * Create pooled files.
+   * Remove history files.
+
+Many of the traditional flags are present in the cccjob but where are a few important flags to control the job
+   * xc2ppp_delete_files, when set to "off" it leaves model history files (ss, gs, etc.) on lustre and when set to "on" removes model history files from lustre.  It should be set to "on" so files don't pile up on lustre.
+   * To remove the diagnostic files "da_*", set diag2ts_delete_diag=on
+   * To remove the timeseries files "sa_*", set diag2ts_delete_time_series=on
+   
+*Plotting notes*
+
+Edit the provided plot string as needed, at minimum replace the runid throughout the string, and submit to ppp2 using "rsub pooled_plot_string ppp2".  The plots will be transferred to the usual locations.
+
+%ENDTWISTY%
+
+---+ Member Pages
+
+Members of this group may use this space to document their own activities for easy access to information about their simulations and code changes. For sharing of information with others or in support of personal research activities, depending on personal preference.
+
+<a href="AGCMKnutvonSalzen">Knut von Salzen</a>
+
+<a href="AGCMJasonCole">Jason Cole</a>
+
+<a href="AGCMJiangnanLi">Jiangnan Li</a>
+
+<a href="AGCMDavidPlummer">David Plummer</a>
+
+<a href="AGCMLarrySolheim">Larry Solheim</a> (<a href="http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/LarrySolheim">twiki home page</a>)
+
+<a href="AGCMJohnScinocca">John Scinocca</a>
+
+
+---+ Miscellaneous
+
+<a href="AGCMTemplates">AGCM templates and recipe</a> for CanAM4.1
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/PhysicsDevelopment/vonSalzen_AO.1-75.pdf][CanAM4 manuscript, submitted to Atmosphere-Ocean (October 2012)]].
+
+---+ Meetings
+
+<a href="AGCMPhysicsMeetings"> Atmospheric Physics Meetings</a>
+
+<a href="CollabMeetings"> Meeting with RPN</a>
+
+-- Main.KnutVonSalzen - 2011-02-01
+
+%META:FILEATTACHMENT{name="vonSalzen_AO.1-74.pdf" attachment="vonSalzen_AO.1-74.pdf" attr="" comment="CanAM4 manuscript, submitted to Atmosphere-Ocean (revised)" date="1349221118" path="vonSalzen_AO.1-74.pdf" size="2589418" stream="vonSalzen_AO.1-74.pdf" tmpFilename="/tmp/B27EqMwY2g" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="vonSalzen_AO.1-75.pdf" attachment="vonSalzen_AO.1-75.pdf" attr="" comment="CanAM4 manuscript, submitted to Atmosphere-Ocean (accepted)" date="1351185036" path="vonSalzen_AO.1-75.pdf" size="2543364" stream="vonSalzen_AO.1-75.pdf" tmpFilename="/tmp/Qa0Z8HlHaR" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="Angstrom-compare-2001m01-2009m12.pdf" attachment="Angstrom-compare-2001m01-2009m12.pdf" attr="" comment="Angstrom exponent comparison with satellite data" date="1353463342" path="Angstrom-compare-2001m01-2009m12.pdf" size="1201183" stream="Angstrom-compare-2001m01-2009m12.pdf" tmpFilename="/tmp/VFpTgCmjez" user="YiranPeng" version="1"}%
+%META:FILEATTACHMENT{name="AOD-compare-2001m01-2009m12.pdf" attachment="AOD-compare-2001m01-2009m12.pdf" attr="" comment="AOD comparison with satellite data" date="1353463437" path="AOD-compare-2001m01-2009m12.pdf" size="1129250" stream="AOD-compare-2001m01-2009m12.pdf" tmpFilename="/tmp/QRtmNbkBsU" user="YiranPeng" version="1"}%
+%META:FILEATTACHMENT{name="Z-Mmods.pdf" attachment="Z-Mmods.pdf" attr="" comment="" date="1391623065" path="Z-Mmods.pdf" size="415035" stream="Z-Mmods.pdf" tmpFilename="/tmp/umevbAGlIn" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="CLASS_for_CRD_science_workshop.pdf" attachment="CLASS_for_CRD_science_workshop.pdf" attr="" comment="CLASS development summary" date="1391727195" path="CLASS for CRD science workshop.pdf" size="1797200" stream="CLASS for CRD science workshop.pdf" tmpFilename="/tmp/XPricme0Cb" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="tuning_param.pdf" attachment="tuning_param.pdf" attr="" comment="" date="1433261643" path="tuning_param.pdf" size="57662" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="UVIC1.pdf" attachment="UVIC1.pdf" attr="" comment="" date="1433264988" path="UVIC1.pdf" size="675265" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="cumpopbrev5.pdf" attachment="cumpopbrev5.pdf" attr="" comment="Norm's slides on convection" date="1457547327" path="cumpopbrev5.pdf" size="5663953" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="cumpres_mar_2016.pdf" attachment="cumpres_mar_2016.pdf" attr="" comment="Norm's slides on convection 2" date="1457632260" path="cumpres_mar_2016.pdf" size="2600112" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="development_cycle_summary.pptx" attachment="development_cycle_summary.pptx" attr="" comment="" date="1476883085" path="development_cycle_summary.pptx" size="1164134" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="OUTCM_Jan_3.png" attachment="OUTCM_Jan_3.png" attr="" comment="NaNs in CanESM2 on XC40" date="1521136184" path="OUTCM_Jan_3.png" size="70955" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="OUTCM_Jan_1.png" attachment="OUTCM_Jan_1.png" attr="" comment="CanESM2 Day 1" date="1521136949" path="OUTCM_Jan_1.png" size="69033" user="JasonCole" version="1"}%

@@ -1,0 +1,12 @@
+%META:TOPICINFO{author="JohnScinocca" date="1450891914" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="PhysicsDevelopment"}%
+
+
+
+
+-- Main.JohnScinocca - 2015-12-23
+
+%META:FILEATTACHMENT{name="lake_status_NA_T720.pdf" attachment="lake_status_NA_T720.pdf" attr="" comment="" date="1450891913" path="lake_status_NA_T720.pdf" size="743891" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="lake_depth_NA_T720.pdf" attachment="lake_depth_NA_T720.pdf" attr="" comment="" date="1450891912" path="lake_depth_NA_T720.pdf" size="783452" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="lake_frac_NA_T720.pdf" attachment="lake_frac_NA_T720.pdf" attr="" comment="" date="1450891911" path="lake_frac_NA_T720.pdf" size="800373" user="JohnScinocca" version="1"}%
+%META:FILEATTACHMENT{name="lake_frac_T63.pdf" attachment="lake_frac_T63.pdf" attr="" comment="" date="1450891910" path="lake_frac_T63.pdf" size="1171809" user="JohnScinocca" version="1"}%

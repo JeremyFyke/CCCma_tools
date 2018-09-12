@@ -1,0 +1,151 @@
+%META:TOPICINFO{author="SlavaKharin" date="1422578317" format="1.1" reprev="1.37" version="1.37"}%
+%META:TOPICPARENT{name="StartPage"}%
+<div align="center">
+---++ AR5 Errata
+</div>
+
+---+++++ FCCO -> fgco2 has the wrong sign
+   * Discovered Jul 29, 2011
+   * Solution: current values need to be multiplied by -1; revise the script [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/c2kg][c2kg]] to change the conversion factor from -0.044 to 0.044.
+   * The  script [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/c2kg][c2kg]] is revised Oct 12, 2011 (Slava Kharin).
+%TWISTY{mode="div" showlink="Show a table of all fgco2 files that were affected and when they were modified (Larry Solheim)" hidelink="Hide table"}%
+%INCLUDE{"%ATTACHURL%/fgco2_files_affected.txt"}%
+%ENDTWISTY%
+
+%TWISTY{mode="div" showlink="Script used to multiply fgco2 by -1 (Larry Solheim)" hidelink="Hide script"}%
+%CODE{"sh"}%
+%INCLUDE{"%ATTACHURL%/fgco2_mult_-1"}%
+%ENDCODE% %ENDTWISTY%
+
+---+++++ In all files containing model level atm fields, the variable "ap"  should be divided by 100.
+   * Discovered Aug 17,2011
+   * Solution: Replace ap with ap/100 so that  the formula "p = ap + b*ps" is correct.
+   * Also replaced ap_bnds with ap_bnds/100 to be consistent with ap.
+%TWISTY{mode="div" showlink="Show a table of all model level atm files that were affected and when they were modified (Larry Solheim)" hidelink="Hide table"}%
+%INCLUDE{"%ATTACHURL%/ap_files_affected.txt"}%
+%ENDTWISTY%
+
+%TWISTY{mode="div" showlink="Script used to divide ap by 100 (Larry Solheim)" hidelink="Hide script"}%
+%CODE{"sh"}%
+%INCLUDE{"%ATTACHURL%/ap_div_100"}%
+%ENDCODE%
+%ENDTWISTY%
+
+---+++++ A subset of variables from the first !CanESM2 historical ensemble member (r1i1p1 aka IGM)  have overlapping time periods in separate files.
+   * This was a result of runs that were repeated for the time period 197901-200512 in order to generated extra diagnostics.
+   * The historical time period is 185001-200512 but some !CFMIP variables were only requested for 197901-200512.
+   * Solution: Delete all IGM files with overlapping time period 197901-200512 except those that were specifically created as !CFMIP output.
+%TWISTY{mode="div" showlink="Show a table of all !IGM files that were affected and when they were modified (Larry Solheim)" hidelink="Hide table"}%
+%INCLUDE{"%ATTACHURL%/overlap_files_affected.txt"}%
+%ENDTWISTY%
+
+---+++++ CO2 -> co2. Incorrect conversion factor due to incorrect input card in co2toppmv.
+   * Discovered Sep 19, 2011
+   * Solution: all co2_Amon_* files should be multiplied by 658244.530/58244.530=11.30140; revise the script [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/co2toppmv][co2toppmv]] to move the input card by one position to the right.
+   * The script [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/co2toppmv][co2toppmv]] is revised Oct 12, 2011 (Slava Kharin).
+%TWISTY{mode="div" showlink="Show a table of all co2 files that were affected and when they were modified (Larry Solheim)" hidelink="Hide table"}%
+%INCLUDE{"%ATTACHURL%/co2_files_affected.txt"}%
+%ENDTWISTY%
+
+%TWISTY{mode="div" showlink="Script used to multiply co2 by  11.30140(Larry Solheim)" hidelink="Hide script"}%
+%CODE{"sh"}%
+%INCLUDE{"%ATTACHURL%/co2_mul_11.30140"}%
+%ENDCODE%
+%ENDTWISTY%
+
+---+++++ Land mask was not applied to htovovrt as required
+   * Discovered May 2011
+   * The permissions for all files htovovrt_Omon_*.nc  on the server were changed to 400 because of a masking error in the CCCma binary data.
+   * Solution: The script [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/3bsns_latmask][3bsns_latmask]] was created to apply the proper land mask.
+   * This problem was actually fixed shortly after it was discovered but all htovovrt netcdf files were recreated on Oct 12, 2011 as a precaution, because there was some uncertainty regarding the files whose permissions were changed.
+%TWISTY{mode="div" showlink="Show a table of all htovovrt files that were affected and when they were modified (Larry Solheim)" hidelink="Hide table"}%
+%INCLUDE{"%ATTACHURL%/htovovrt_files_affected.txt"}%
+%ENDTWISTY%
+
+---+++++ Land mask was not applied to Surface Snow Melt in the LImon section
+   * Discovered Oct 19 2011 (Robitaille,Daniel)
+   * Solution: set ocean point values to 0. The LImon twiki page is modified Oct 19, 2011 by Slava Kharin.
+
+%TWISTY{mode="div" showlink="Show a table of all LImon snm files that were affected and when they were modified (Larry Solheim)" hidelink="Hide table"}%
+%INCLUDE{"%ATTACHURL%/snm_files_affected.txt"}%
+%ENDTWISTY%
+
+---+++++ Surface Snow Melt in the OImon section is not available
+   * Discovered Oct 19 2011 (Robitaille,Daniel)
+   * Solution: add snm variable (SMLT) to the OImon twiki page (Oct 19, 2011 by Slava Kharin)
+
+%TWISTY{mode="div" showlink="Show a table of all OImon snomelt files that were affected and when they were modified (Larry Solheim)" hidelink="Hide table"}%
+%INCLUDE{"%ATTACHURL%/snomelt_files_affected.txt"}%
+%ENDTWISTY%
+
+---+++++ The forcing meta data in historicalGHG runs is incorrect
+   * Discovered Oct 21 2011 (Nathan Gillet)
+   * Netcdf files for these historicalGHG runs (!IBU, !ICC, !IGS, !IGP and !IDM) contain a peice of meta data named "forcing" with the value "GHG,Oz (GHG includes CO2,CH4,N2O,CFC11,effective CFC12)" suggesting ozone was varying, but it was in fact held at 1850 values.
+   * Solution: Modify the "AR5Naming" TWiki page so that the forcing column contains the correct string, namely GHG (GHG includes CO2,CH4,N2O,CFC11,effective CFC12). Also change existing files on the server so that the forcing meta data has correct value.
+
+%TWISTY{mode="div" showlink="Show a table of all historicalGHG files that were affected and when they were modified (Larry Solheim)" hidelink="Hide table"}%
+%INCLUDE{"%ATTACHURL%/histGHG_files_affected.txt"}%
+%ENDTWISTY%
+
+%TWISTY{mode="div" showlink="Script used to change the forcing attribute in these historicalGHG files (Larry Solheim)" hidelink="Hide script"}%
+%CODE{"sh"}%
+%INCLUDE{"%ATTACHURL%/chg_forcing_attr"}%
+%ENDCODE%
+%ENDTWISTY%
+
+---+++++ The units of near-surface relative humidity (hurs) should be % instead of fraction.
+   * Discovered Jan 13 2012 (Jason Cole)
+   * Solution: multiply values in hurs_Amon netcdf files by 100.
+   * The [[http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/Cmip5_Amon][Amon]] twiki page is modified by adding the [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] script to the hurs variable on Jan 13, 2012 (Slava Kharin)
+
+%TWISTY{mode="div" showlink="Show a table of all hurs files that were affected and when they were modified (Larry Solheim)" hidelink="Hide table"}%
+%INCLUDE{"%ATTACHURL%/hurs_list_for_twiki"}%
+%ENDTWISTY%
+
+%TWISTY{mode="div" showlink="Script used to multiply hurs by 100 in files residing on the opendap server (Larry Solheim)" hidelink="Hide script"}%
+%CODE{"sh"}%
+%INCLUDE{"%ATTACHURL%/hurs_mult_100"}%
+%ENDCODE%
+%ENDTWISTY%
+
+---+++++ The mass-concentrations of tracers are incorrectly computed in xstats5.dk/gstracx.f.
+   * Discovered Jun 23 2012 (Knut)
+   * Solution: retract from dap server 7 variables: concoa, concbc, concso4, concso2, concdms, concss, concdust in the aero section.
+   * Curt Covey (covey1@llnl.gov) is notified on Jul 3, 2012 to add an entry to the CMIP5 errata page http://cmip-pcmdi.llnl.gov/cmip5/errata/cmip5errata.html
+
+---+++++ Error in COSP output
+   * Discovered Oct 15 2012 (Jason Cole)
+   * Issue:  Incorrect pressures supplied to COSP from GCM resulting.  Seems to have small effect on ISCCP output and larger effect on CALIPSO, CloudSat and PARASOL output.
+   * Solution:  Rerun the affected simulations (bit-for-bit) and replaced on the CMIP5 archive.  
+   * Curt Covey (covey1@llnl.gov) was notified on 7 Nov. 2012 and an entry added to the CMIP5 errata page http://cmip-pcmdi.llnl.gov/cmip5/errata/cmip5errata.html.  Also contacted authors of know published papers about error.
+
+---+++++ Error in cfSite relative humidity
+   * Discovered Oct 18 2013 (Jason Cole)
+   * Issue:  High frequency instantaneous relative humidity at sites is not physical.  Do to error in diagnostic code used to produce the relative humidity.
+   * Solution: Fields needed to compute relative humidity was also saved in cfSiate data request so write program to read in these fields and compute proper relative humidity.
+
+---+++++ Error in dpco2 files
+   * Discovered Aug 16 2011 (Jim Christian), re-discovered Jun 14, 2012 (Jim), re-re-discovered Jan 27, 2015 (Neil Swart)
+   * Issue:  The conversion applied is 1e6 / 101325 = 9.869 but it should be 101325 / 1e6 = 0.101325. The conversion script (http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/uatm2pa) was revised on Oct 12, 2011 (Slava Kharin) but the dpco2 files have never been fixed.
+   * Solution: All dpco2 files created before Oct 12 2011 need to be multiplied by 0.101325^2=0.010266755625.
+
+---+++++ Error in fgco2 files
+   * Discovered Jan 29 2015 (Neil Swart)
+   * Issue:  The conversion applied is 0.044 but it should be 0.012011. The conversion script (http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/c2kg) is revised on Jan 29, 2015 (Slava Kharin).
+   * Solution: The existing fgco2 files created before Jan 29 2015 need to be multiplied by 12.011/44=0.2729773.
+
+%META:FILEATTACHMENT{name="histGHG_files_affected.txt" attachment="histGHG_files_affected.txt" attr="" comment="List of affected historicalGHG files" date="1319648185" path="histGHG_files_affected.txt" size="249172" stream="histGHG_files_affected.txt" tmpFilename="/tmp/pcNfAvoizr" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="co2_files_affected.txt" attachment="co2_files_affected.txt" attr="" comment="List of affected co2 files" date="1319654614" path="co2_files_affected.txt" size="9621" stream="co2_files_affected.txt" tmpFilename="/tmp/ZvSNnhKvR3" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="fgco2_files_affected.txt" attachment="fgco2_files_affected.txt" attr="" comment="List of affected fgco2 files" date="1319654783" path="fgco2_files_affected.txt" size="10055" stream="fgco2_files_affected.txt" tmpFilename="/tmp/XIm8IfzM5C" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="htovovrt_files_affected.txt" attachment="htovovrt_files_affected.txt" attr="" comment="List of affected htovovrt files" date="1319654858" path="htovovrt_files_affected.txt" size="86045" stream="htovovrt_files_affected.txt" tmpFilename="/tmp/UK56IHLLvZ" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="ap_files_affected.txt" attachment="ap_files_affected.txt" attr="" comment="List of affected atmosphere model level files" date="1319654985" path="ap_files_affected.txt" size="380655" stream="ap_files_affected.txt" tmpFilename="/tmp/xDibFmY57f" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="overlap_files_affected.txt" attachment="overlap_files_affected.txt" attr="" comment="List of affected IGM time overlapping files" date="1319655054" path="overlap_files_affected.txt" size="12123" stream="overlap_files_affected.txt" tmpFilename="/tmp/XGf8YTPKS9" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="spco2_files_affected.txt" attachment="spco2_files_affected.txt" attr="" comment="List of affected spco2 files" date="1319655104" path="spco2_files_affected.txt" size="10055" stream="spco2_files_affected.txt" tmpFilename="/tmp/3bprCrgj0Y" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="chg_forcing_attr" attachment="chg_forcing_attr" attr="" comment="Script used to change forcing attr in historicalGHG files" date="1319658909" path="chg_forcing_attr" size="1269" stream="chg_forcing_attr" tmpFilename="/tmp/IZdGFqUndY" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="snomelt_files_affected.txt" attachment="snomelt_files_affected.txt" attr="" comment="List of affected snomelt files" date="1319844847" path="snomelt_files_affected.txt" size="86167" stream="snomelt_files_affected.txt" tmpFilename="/tmp/VJZZ4RAEC_" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="snm_files_affected.txt" attachment="snm_files_affected.txt" attr="" comment="List of affected snm files (from table LImon)" date="1319845931" path="snm_files_affected.txt" size="84403" stream="snm_files_affected.txt" tmpFilename="/tmp/QUUXlAEIf1" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="fgco2_mult_-1" attachment="fgco2_mult_-1" attr="" comment="Script used to multiply fgco2 by -1" date="1320273416" path="fgco2_mult_-1" size="1292" stream="fgco2_mult_-1" tmpFilename="/tmp/oqhvdu_DzS" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="co2_mul_11.30140" attachment="co2_mul_11.30140" attr="" comment="Script used to multiply co2 by 11.30140" date="1320273583" path="co2_mul_11.30140" size="1227" stream="co2_mul_11.30140" tmpFilename="/tmp/yG7CMBmiJQ" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="ap_div_100" attachment="ap_div_100" attr="" comment="Script used to divide ap by 100" date="1320273687" path="ap_div_100" size="2485" stream="ap_div_100" tmpFilename="/tmp/K5_ycThvn0" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="hurs_list_for_twiki" attachment="hurs_list_for_twiki" attr="" comment="List of affected hurs files" date="1327530315" path="hurs_list_for_twiki" size="83727" stream="hurs_list_for_twiki" tmpFilename="/tmp/dLuARQN_7K" user="LarrySolheim" version="2"}%
+%META:FILEATTACHMENT{name="hurs_mult_100" attachment="hurs_mult_100" attr="" comment="Script used to multiply hurs by 100" date="1327529860" path="hurs_mult_100" size="1486" stream="hurs_mult_100" tmpFilename="/tmp/YzQnjvr4It" user="LarrySolheim" version="1"}%

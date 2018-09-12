@@ -1,0 +1,13 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1291743520" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="AGCM4Issues"}%
+- Modify class15i.dk so MDAYC and MDAY are passed in; MDAYC used where MDAY used (1 place) and MDAY used where MDAYT used (1 place). 
+
+- Modify physicfi.dk so MDAYC and MDAY are passed to class15i.dk, also MDAYC now where MDAY was, and MDAY where MDAYT was. 
+
+- Modify rstarti.dk so MDAY,MDAYT become MDAYC,MDAY passed in and written to restart file.
+
+- Modify ingcm__ (new routine) so that order in common block is MDAYC,MDAY and read from restart file.
+
+- Modify com15i.cdk so that order in common block is MDAYC,MDAY THEN, major mods to gcm15i for MDAY-&gt; MDAYC and MDAYT-&gt;MDAY, including revision to I/O routines to <strong>*not*</strong> recalculate MDAY (check those in intemi.cdk and getemi.cdk), plus call to new routine getmday.f (like getlday.f) wherever this is done to calculate MDAY, plus defining of MDAY in coupled section to MDAYC.
+
+-- Main.KnutVonSalzen - 2010-12-07

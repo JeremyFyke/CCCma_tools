@@ -1,0 +1,16 @@
+%META:TOPICINFO{author="YanjunJiao" date="1437079249" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="CCMI1"}%
+---++ CCMI1 !NetCDF Variables
+
+|[[CCMI1Experiments][CCMI1 Experiments]]|[[CCMI1_fixed][fixed]]|[[CCMI1_annual][annual]]|[[CCMI1_monthly][monthly]]|[[CCMI1_daily][daily]]|[[CCMI1_hourly][hourly]]|
+
+   * [[CCMI1_fixed][fixed: Time-Invariant Fields]]
+   * [[CCMI1_annual][annual: Annual-mean 0-d atmosphere or land surface data on a certain pressure level ]] 
+   * [[CCMI1_monthly][monthly: Monthly mean fields on pressure (gp) and model levels (ge), zonal mean on pressure levels (xp)]]
+   * [[CCMI1_daily][daily: Daily mean 2D on pressure levels (ip), daily zonal mean (ix), and instantaneous data at 0 UTC on the 1st, 11th, 21st of each month (ie) ]]
+   * [[CCMI1_hourly][hourly: Hourly 2D fields (cc)]]
+
+
+
+
+-- Main.YanjunJiao - 2015-07-14

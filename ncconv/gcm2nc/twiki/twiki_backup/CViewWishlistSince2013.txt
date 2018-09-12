@@ -1,0 +1,51 @@
+%META:TOPICINFO{author="ScottTheriault" date="1472080603" format="1.1" reprev="1.15" version="1.15"}%
+%INCLUDE{ "MainWindow" section="floating-menu" }%
+
+---+ CView: Wishlist
+ <table width="70%" cellspacing="2" cellpadding="5" border="0"> <tbody><tr><td> If you find there is a feature that is lacking in CView, and you would like to see it added, please describe the feature below. PLEASE also put your name beside your wish so that you can be contacted if needed.
+
+---++ ADD your wishes and/or discovered bugs since CView2013 here.
+
+   * BUG: When trying to use the mouse to view data at specific locations, areas to the west of Grenwich do not get longitudes. As a work-around, for some reason if you open "pipeline" and select "Cyclic Shift" then things work properly.  (July 13/15 WGL) 
+   * NetCDF4 compatbility (Bill Merryfield).
+   * Ability to use scaling and offset coefficients in a netCDF file (Warren Lee)
+   * Ability to use $time and $level has disappeared in CView 2013. (Vivek)
+   * Some CCCma format files which can be opened in CView2010 can't be opened in CView2013. E.g. /home/rva/2011/Amazon_behaviour_in_RCPs/print2ccc_amazon_mask/2D_Congo_mask.cccma (Vivek)
+   * After clicking on the "Preferences" button, have the resulting dialogue window open near the button that was just clicked. <font color = 'ff0000'>(Fixed - Scott, Aug 2016)</font>
+   * Allow two or even better four bounding latitudes for polar stereographic projections. Currently the bounding latitude is the same for all 4 sides of the plotting region (SlavaKharin).
+   * Add the definition of the reference latitude in the Polar Stereographic pipeline. Currently, the reference latitude is set to 60N but some grids (e.g. NASA) use 70N as the reference latitude (SlavaKharin). <font color = 'ff0000'>(A GUI change is written in the code but it is commented out, as the reference latitude change function has not been implemented - Scott, Aug 2016)</font>
+   * What mask is used for CCCma land mask in Overlays? Can it be user-specified? Currently it seems to use some default mask from older model version which may not be the same for newer runs (SlavaKharin).
+   * Preferences -&gt; 2D Plots -&gt; Draw contour lines. This feature doesn't seem to work. (Vivek). <font color = 'ff0000'>(Individual renderings for Filled Contour, Box, and Line Contour function properly. The overlay of line contours on top of the Filled Contour or Box renderers has not been implemented, but there is a pre-existing empty function in the code - Scott, Aug 2016)</font>
+   * Make it so you can have only one part of the range undefined (the little arrows on the scale bars) (Joe)
+   * displaying the correct lat/lon for ocean variables when viewing CCCma data (Warren)
+   * When using a continuous color scheme, make it so that you can specify the steps in the colour bar labels (Joe) <font color = 'ff0000'>("Edit Colours" - Scott, Aug 2016)</font>
+   * If a CCCma format file contains 2 records with the same name (same ibuf3) but at different resolutions (different ibuf5,ibuf6) then cview will assume the resolution of the first record when plotting either record. (Larry)
+   * Slava's 15 March 2015 email. 
+
+I noticed that the cview behaviour on lxsrv3 is slightly different
+from that on lxsrv2/lxwrk2/lxlp07. Attached are two plots, the first
+produced on lxsrv3 (correct) and the second one on lxwrk2 (incorrect).
+You notice that the latter plot does not have continent outlines and
+lat/lon lines. Do you have any idea why?
+
+You can try to reproduce the problem with this file:
+
+cview /raid/rc40/data/CanSIPS/nasa/td_nsidc_merged_north_197811_201312_fixed.001
+
+This file is on polar stereorgaphic grid and you will need to select a
+template:
+
+1) check "Use template?"
+2) use this file /home/rsk/.cview/ARC_PS_304x448.pidvplot
+in the  "Template File" field before you select the variable (MSK).
+
+   * Jason's 30 March 2015  email. 
+  I am having problems with CView on my new laptop. When creating lat/lon plots it will not show plots rendered with "Filled Contour" (the map is blank) but it will show plots rendered with "Box". 
+
+   * If the data has a cyclic (repeated longitude) boundary, have an option to be able to examine both values (Warren).  
+
+   * Next item. 
+
+<font color = 'ff000'>Issues with some pipeline filters including Rotated Lat/Lon Transform and Polar Stereographic Transform are due a python version error. Mike is aware of the issue and is working on a fix. </font>
+
+</td></tr></tbody></table>

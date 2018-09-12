@@ -1,0 +1,55 @@
+%META:TOPICINFO{author="YanjunJiao" date="1496765636" format="1.1" version="1.6"}%
+%META:TOPICPARENT{name="HAPPIVariables"}%
+| [[HAPPI Experiments][HAPPI Experiments]] | [[HAPPI_fx][fx]] | [[HAPPI_Amon][Amon]] | [[HAPPI_day][day]] |
+
+---+++ CMOR Table Amon: Monthly Mean Atmospheric Fields and Some Surface Fields
+
+(All Saved on the Atmospheric Grid)
+
+---++++ In CMOR Table Amon: 2-D fields on atmospheric grid
+
+%EDITTABLE{}%
+%TABLE{sort='off' changerows='on' caption='In CMOR Table Amon: 2-D fields on atmospheric grid'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Near-Surface Air Temperature | K | tas | air_temperature | time: mean | | | | | | real | longitude latitude time height2m | atmos | area: areacella | ST | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/degctok][degctok]] | ST_K | ST+273.16 | |
+| Surface Temperature | K | ts | surface_temperature | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | GT | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/degctok][degctok]] | GT_K | GT+273.16 | |
+| Daily Minimum Near-Surface Air Temperature | K | tasmin | air_temperature | time: minimum within days time: mean over days | | | | | | real | longitude latitude time height2m | atmos | area: areacella | STMN | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/degctok][degctok]] | STMN_K | STMN+273.16 | |
+| Daily Maximum Near-Surface Air Temperature | K | tasmax | air_temperature | time: maximum within days time: mean over days | | | | | | real | longitude latitude time height2m | atmos | area: areacella | STMX | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/degctok][degctok]] | STMX_K | STMX+273.16 | |
+| Sea Level Pressure | Pa | psl | air_pressure_at_sea_level | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PMSL | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | PMSL_100 | PMSL*100 | |
+| Surface Air Pressure | Pa | ps | surface_air_pressure | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PS | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | PS_100 | PS*100 | |
+| Near-Surface Relative Humidity | % | hurs | relative_humidity | time: mean | | | | | | real | longitude latitude time height2m | atmos | area: areacella | SRH | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | SRH_100 | SRH*100 | |
+| Near-Surface Specific Humidity | 1 | huss | specific_humidity | time: mean | | | | | | real | longitude latitude time height2m | atmos | area: areacella | SQ | gp | | | | |
+| Precipitation | kg m-2 s-1 | pr | precipitation_flux | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | PCP | gp | | | | |
+| Surface Downward Eastward Wind Stress | Pa | tauu | surface_downward_eastward_stress | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | OUFS UFS | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/subtract][subtract]] | OUFS_minus_UFS | OUFS-UFS, changed 22 Oct 2010 | |
+| Surface Downward Northward Wind Stress | Pa | tauv | surface_downward_northward_stress | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | OVFS VFS | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/subtract][subtract]] | OVFS_minus_VFS | OVFS-VFS, changed 22 Oct 2010 | |
+| Surface Upward Latent Heat Flux | W m-2 | hfls | surface_upward_latent_heat_flux | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | HFL | gp | | | | |
+| Surface Upward Sensible Heat Flux | W m-2 | hfss | surface_upward_sensible_heat_flux | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | HFS | gp | | | | |
+| Surface Downwelling Longwave Radiation | W m-2 | rlds | surface_downwelling_longwave_flux_in_air | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | FDL | gp | | | | |
+| Surface Upwelling Longwave Radiation | W m-2 | rlus | surface_upwelling_longwave_flux_in_air | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | FDL FLG | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/subtract][subtract]] | FDL_minus_FLG | FDL-FLG | |
+| Surface Downwelling Shortwave Radiation | W m-2 | rsds | surface_downwelling_shortwave_flux_in_air | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | FSS | gp | | | | |
+| Surface Upwelling Shortwave Radiation | W m-2 | rsus | surface_upwelling_shortwave_flux_in_air | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | FSS FSG | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/subtract][subtract]] | FSS_minus_FSG | FSS-FSG | |
+| TOA Incident Shortwave Radiation | W m-2 | rsdt | toa_incoming_shortwave_flux | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | FSO | gp | | | | |
+| TOA Incident Longwave Radiation | W m-2 | rldt | toa_incoming_longwave_flux | time: mean | | | | | down | real | longitude latitude time | atmos | area: areacella | FSLO | gp | | | | |
+| TOA Outgoing Shortwave Radiation | W m-2 | rsut | toa_outgoing_shortwave_flux | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | FSR | gp | | | | |
+| TOA Outgoing Longwave Radiation | W m-2 | rlut | toa_outgoing_longwave_flux | time: mean | | | | | up | real | longitude latitude time | atmos | area: areacella | OLR | gp | | | | |
+| Total Cloud Fraction | % | clt | cloud_area_fraction | time: mean | | | | | | real | longitude latitude time | atmos | area: areacella | CLDT | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | CLDT_100 | | |
+| Moisture in Upper Portion of Soil Column | kg m-2 | mrsos | moisture_content_of_soil_layer | time: mean area: mean where land | | | | | | real | longitude latitude time sdepth1 | land | area: areacella | WGF WGL | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/wglfone][wglfone]] | WGLF1 | WGL(1)+WGF(1) | |
+| Snow Area Fraction | % | snc | surface_snow_area_fraction | time: mean | | | | | | real | longitude latitude time | landIce land | area: areacella | FN | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | FN_100 | | |
+| Surface Snow Amount | kg m-2 | snw | surface_snow_amount | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | SNO DATA_DESCRIPTION | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/maskocean][maskocean]] | SNO_LAND | mask out ocean MASK!=0 from DATA_DESCRIPTION | |
+| Snow Depth | m | snd | surface_snow_thickness | time: mean area: mean where land | | | | | | real | longitude latitude time | landIce land | area: areacella | ZN | gp | | | sk:change ZN/FN to ZN | |
+
+---++++ In CMOR Table Amon: Atmospheric 3-D fields on standard pressure levels, except 4 cloud fields which are on model levels.
+
+Include the following mandatory pressure levels (which are available from all available reanalyses and CMIP3): 1000, 925, 850, 700, 600, 500, 400, 300, 250, 200, 150, 100, 70, 50, 30, 20, and 10 hPa; Also include, when appropriate, output on the following additional pressure levels: 7, 5, 3, 2, 1 and 0.4 hPa.
+
+%EDITTABLE{}%
+%TABLE{tableborder='2' sort='off' caption='In CMOR Table Amon: Atmospheric 3-D fields on standard pressure levels, except 4 cloud fields which are on model levels.'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Air Temperature | K | ta | air_temperature | time: mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | T | gp | | | | |
+| Eastward Wind | m s-1 | ua | eastward_wind | time: mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | U | gp | | | | |
+| Northward Wind | m s-1 | va | northward_wind | time: mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | V | gp | | | | |
+| Specific Humidity | 1 | hus | specific_humidity | time: mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | Q | gp | | | | |
+| Relative Humidity | % | hur | relative_humidity | time: mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | RH | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/mltby100][mltby100]] | RH_100 | | |
+| omega (=dp/dt) | Pa s-1 | wap | lagrangian_tendency_of_air_pressure | time: mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | W | gp | | | | |
+| Geopotential Height | m | zg | geopotential_height | time: mean | | | | | | real | longitude latitude plevs time | atmos | area: areacella | GZ | gp | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/divbyg][divbyg]] | Z | | |
+<nop>

@@ -1,0 +1,134 @@
+%META:TOPICINFO{author="DuoYang" date="1460663099" format="1.1" version="1.48"}%
+%META:TOPICPARENT{name="NEMODoc"}%
+---++++ NEMO output fields for CMIP6
+
+*The table below lists the fields requested by cmip5 and available  in iodef_ar5.xml, including the tendency fields requested by cmip6 that are extracted from nemo_v3.6_stable (e.g., nyc).* <br>
+
+%EDITTABLE{}%
+| *CMOR name* | *CF standard name* | *cmip5/6 units* | *nemo name* | *nemo output name* | *nemo definition* | *nemo units* | *dim* | *time & grids* | *notes* |
+| tossq | square_of_sea_surface_temperature | K2 | sst2 | sst2 | square of sea surface temperature | degC2 | 2D | day, grid_T_table2.2 | |
+| tos | sea_surface_temperature | K | sst | sosstsst | sea surface temperature | degC | 2D | day, grid_T_table2.2 | |
+| omldamax | ocean_mixed_layer_thickness_defined_by_mixing_scheme | m | mldkz5 | somixhgt | mixing layer depth (Turbocline) | m | 2D | day, grid_T_table2.2 | |
+| omldamax | ocean_mixed_layer_thickness_defined_by_mixing_scheme | m | mldkz5 | somixhgt | mixing layer depth (Turbocline) | m | 2D | Omon, grid_T_table2.2 | Need to check what exactly the max refers to??? Output name is currently omlmax (WRONG). |
+| thetao | sea_water_potential_temperature | K | toce | votemper | temperature | degC | 3D | Omon, grid_T_table2.2 | |
+| so | sea_water_salinity | psu | soce | vosaline | salinity | psu | 3D | Omon, grid_T_table2.2 | |
+| tos | sea_surface_temperature | K | sst | sosstsst | sea surface temperature | degC | 2D | Omon, grid_T_table2.2 | |
+| tossq | square_of_sea_surface_temperature | K2 | sst2 | sst2 | square of sea surface temperature | degC2 | 2D | Omon, grid_T_table2.2 | |
+| sos | sea_surface_salinity | psu | sss | | sea surface salinity | psu | 2D | Omon, grid_T_table2.2 | |
+| zos | sea_surface_height_above_geoid | m | ssh | sossheig | sea surface height | m | 2D | Omon, grid_T_table2.2 | |
+| zossq | square_of_sea_surface_height_above_geoid | m2 | ssh2 | ssh2 | square of sea surface height | m2 | 2D | Omon, grid_T_table2.2 | |
+| rhopoto | sea_water_potential_density | kg m-3 | rhop | | potential density (sigma0) | kg m-3 | 2D | Omon, grid_T_table2.2 | |
+| pso | sea_water_pressure_at_sea_water_surface | dbar | | | | | | | zero | 
+| pbo | sea_water_pressure_at_sea_floor | dbar | botpres | botpres | Pressure at sea floor | dbar | 2D | Omon, grid_T_table2.2 | key_diaar5; there is no adjustment to account for spurious mass source in the Boussinesq fluid; see note in pbo_calculation.txt. |
+| thkcello | cell_thickness | m | cellthc | cellthc | Cell thickness | m | 2D | Omon, grid_T_table2.2 | key_diaar5; Not change in time. |
+| volo | sea_water_volume | m3 | voltot | voltot | global mean volume | m3 | 0D | Omon, scalar_table2.2 | key_diaar5 |
+| zosga | global_average_sea_level_change | m | sshtot | | global mean ssh | m | 0D | Omon, scalar_table2.2 | key_diaar5 | 
+| zossga | global_average_steric_sea_level_change | m | sshsteric | sshsteric | global mean ssh steric | m | 0D | Omon, scalar_table2.2 | key_diaar5 |
+| zostoga | global_average_thermosteric_sea_level_change | m | sshthster | sshthster | global mean ssh thermosteric | m | 0D | Omon, scalar_table2.2 | key_diaar5 | 
+| masso | sea_water_mass | kg | masstot | masstot | global mean mass | kg | 0D | Omon, scalar_table2.2 | key_diaar5 |
+| thetaoga | sea_water_potential_temperature | K | temptot | temptot | global mean temperature | degC | 0D | Omon, scalar_table2.2 | key_diaar5 |
+| soga | sea_water_salinity | psu | saltot | saltot | global mean salinity | psu | 0D | Omon, scalar_table2.2 | key_diaar5 |
+| uo | sea_water_x_velocity | m s-1| uoce | vozocrtx | ocean current along i-axis | m s-1 | 3D | Omon, grid_U_table2.3 | |
+| umo | ocean_mass_x_transport | kg s-1 | u_masstr | u_masstr | ocean eulerian mass transport along i-axis | kg s-1 | 3D | Omon, grid_U_table2.3 | key_diaar5 |
+| hfx | ocean_heat_x_transport | W | u_heattr | u_heattr | ocean eulerian heat transport along i-axis | W | 2D | Omon, grid_U_table2.3 | key_diaar5 |
+| hfxba | ocean_heat_x_transport_due_to_bolus_advection | W | ueiv_heattr | ueiv_heattr | ocean bolus heat transport along i-axis | W | 2D | Omon, grid_U_table2.3 | key_diaar5 |
+| hfxdiff | ocean_heat_x_transport_due_to_diffusion | W | udiff_heattr | | ocean diffusion heat transport along i-axis | W | 2D | Omon, grid_U_table2.3 | key_diaar5; isolated big values north of ACC??? |
+| vo | sea_water_y_velocity | m s-1 | voce | vomecrty | ocean current along j-axis | m s-1 | 3D | Omon, grid_V_table2.3 | |
+| vmo | ocean_mass_y_transport | v_masstr | kg s-1 | v_masstr | ocean eulerian mass transport along j-axis | kg s-1 | 3D | Omon, grid_V_table2.3 | key_diaar5 |
+| hfy | ocean_heat_y_transport | W | v_heattr | v_heattr | ocean eulerian heat transport along j-axis | W | 2D | Omon, grid_V_table2.3 | key_diaar5 |
+| hfyba | ocean_heat_y_transport_due_to_bolus_advection | w | veiv_heattr | veiv_heattr | ocean bolus heat transport along j-axis | W | 2D | Omon, grid_V_table2.3 | key_diaar5 |
+| hfydiff | ocean_heat_y_transport_due_to_diffusion | W | vdiff_heattr | vdiff_heattr | ocean diffusion heat transport along j-axis | W | 2D | Omon, grid_V_table2.3 | key_diaar5 |
+| wmo | upward_ocean_mass_transport | kg2 s-1 | w_masstr | w_masstr | vertical mass transport | kg s-1 | 3D | Omon, grid_W_table2.3 | key_diaar5 |
+| wmosq | square_pf_upward_ocean_mass_transport | kg2 s-2 | w_masstr2 | w_masstr2 | square of vertical mass trasport | kg2 s-2 | 3D | Omon, grid_W_table2.3 | key_diaar5 |
+| pr | rainfall_flux | kg m-2 s-1 | rain | | Liquid precipitation | kg m-2 s-1 | | Omon, grid_T_table2.5 | key_coupled + sn_rcv_emp%cldes='conservative', not available yet. |
+| prsn | snowfall_flux | kg m-2 s-1 | snow_ao_cea | | Snow over ice-free ocean (cell average) | kg m-2 s-1 | 2D | Omon, grid_T_table2.5 | key_coupled, not available yet. |
+| evs | water_evaporation_flux | kg m-2 s-1 | evap_ao_cea | | Evaporation over ice-free ocean (cell average) | kg/m2/s | 2D | Omon, grid_T_table2.5 | key_coupled + conservative method, not available yet. |
+| friver | water_flux_into_sea_water_from_rivers | Kg m-2 s-1 | runoffs | | River Runoffs | kg m-2 s-1 | 2D | Omon, grid_T_table2.5 | |
+| ficeberg | water_flux_into_sea_water_from_icebergs | kg m-2 s-1 | calving | | Calving | kg m-2 s-1 | 2D | Omon, grid_T_table2.5 | key_coupled and key_diaar5. zero |
+| fsitherm | water_flux_into_sea_water_due_to_sea_ice_thermodynamics | kg m-2 s-1 | isnwmlt_cea | | Snow over Ice melting (cell average) | kg m-2 s-1 | 2D | Omon, grid_T_table2.5 | key_diaar5 and lim2 |
+| wfo | water_flux_into_sea_water | kg m-2 s-1 | empmr | sowaflup | Net Upward Water Flux | kg m-2 s-1 | 2D | Omon, grid_T_table2.5 | emp  - rnf |
+| wfcorr | water_flux_correction | kg m-2 s-1 | erp | sowafldp | Surface Water Flux: Damping | kg m-2 s-1 | 2D | Omon, grid_T_table2.5 | usually zero |
+| vsfpr | virtual_salt_flux_into_sea_water_due_to_rainfall | kg m-2 s-1 | | | | | | | zero |
+| vsfevap | virtual_salt_flux_into_sea_water_due_to_evaporation | kg m-2 s-1 | | | | | | | zero |
+| vsfriver | virtual_salt_flux_into_sea_water_from_rivers | kg m-2 s-1 | | | | | | | zero |
+| vsfsit | virtual_salt_flux_into_sea_water_due_to_sea_ice_thermodynamics | kg m-2 s-1 | fsal_virt_cea | | Virtual salt flux due to ice formation (cell average) | kg m-2 s-1 | 2D | Omon, grid_T_table2.6 | key_diaar5 & lim2; same as  sfdsi? |
+| vsf | virtual_salt_flux_into_sea_water | kg m-2 s-1 | | | | | | | fsal_virtual + fsal_real? |
+| vsfcorr |virtual_salt_flux_correction | kg m-2 s-1 | | | | | | | zero |
+| sfdsi | downward_sea_ice_basal_salt_flux | kg m-2 s-1 | fsal_virt_cea ? | | Virtual salt flux due to ice formation (cell average) | kg m-2 s-1 | 2D | Omon, grid_T_table2.6 | key_diaar5 & lim2 | 
+| sfriver | salt_flux_into_sea_water_from_rivers | kg m-2 s-1 | | | | | | | zero |
+| hfgeou | upward_geothermal_heat_flux_at_sea_floor | W m-2 | | | | | | | currently zero in orca1 |
+| hfrainds | temperature_flux_due_to_rainfall_expressed_as_heat_flux_into_sea_water | W m-2 | hflx_rain_cea | hflx_rain_cea | heat flux due to rainfall | W m-2 | 2D | Omon, grid_T_table2.7 | key_diaar5 & key_coupled & 'conservative' (frcv(jpr_rain)%z3(:,:,1) * rcp * tsn(:,:,1,jp_tem)), not available yet. |
+| hfevapds | temperature_flux_due_to_evaporation_expressed_as_heat_flux_out_of_sea_water | W m-2 | hflx_evap_cea | hflx_evap_cea | heat flux due to evaporation | W m-2 | 2D | Omon, grid_T_table2.7 | key_diaar5 & key_coupled & 'conservative' (frcv(jpr_tevp)%z3(:,:,1) - frcv(jpr_ievp)%z3(:,:,1) * zicefr(:,:) * rcp * tsn(:,:,1,jp_tem)), not available yet. | 
+| hfrunoffds | temperature_flux_due_to_runoff_expressed_as_heat_flux_into_sea_water | W m-2 | hflx_rnf_cea | hflx_rnf_cea | heat flux due to runoffs | W m-2 | 2D | Omon, grid_T_table2.7 | key_diaar5 & key_coupled (frcv(jpr_rnf)%z3(:,:,1) * rcp * tsn(:,:,1,jp_tem)), not available yet. | 
+| hfsnthermds | heat_flux_into_sea_water_due_to_snow_thermodynamics | W m-2 | hflx_snow_cea | | heat flux due to snow falling over ice-free ocean | W m-2 | 2D | Omon, grid_T_table2.7 | key_diaar5 & key_coupled, not available yet. |
+| hfsithermds | heat_flux_into_sea_water_due_to_sea_ice_thermodynamics | W m-2 | hflx_ice_cea | hflx_ice_cea | heat flux due to ice thermodynamics | W m-2 | 2D | Omon, grid_T_table2.7 | key_diaar5 & lim2 |
+| hfibthermds | heat_flux_into_sea_water_due_to_iceberg_thermodynamics | W m-2 | hflx_cal_cea | hflx_cal_cea | heat flux due to calving | W m-2 | 2D | Omon, grid_T_table2.7 | key_diaar5 & key_coupled; zero??? | 
+| rsntds | surface_net_downward_shortwave_flux | W m-2 | qsr | soshfldo | Shortwave Radiation | W m-2 | 2D | Omon, grid_T_table2.7 |  |
+| hfcorr | heat_flux_correction | W m-2 | qrp | | Surface Heat Flux: Damping | W m-2 | 2D | Omon, grid_T_table2.7 | zero |
+| hfds | surface_downward_heat_flux_in_sea_water | W m-2 | qns + qsr | sohefldo | non solar Downward Heat Flux + Shortwave Radiation | W m-2 | 2D | Omon, grid_T_table2.7 | |
+| nshfls | surface_net_downward_non_solar_flux | W m-2 | qns | | non solar Downward Heat Flux | W m-2 | 2D | grid_T_table2.7 | each components of nshfls are requested in cmip6. |
+| rsds | downwelling_shortwave_flux_in_sea_water | W m-2 | qsr3d | | Shortwave Radiation 3D distribution | W m-2 | 3D | Omon, grid_T_table2.7 | | 
+| tauuo | surface_downward_x_stress | N m-2 | utau | sozotaux | Wind Stress along i-axis | N m-2 | 2D | Omon, grid_U_table2.8 | |
+| tauvo | surface_downward_y_stress | N m-2 | vtau | sometauy | Wind Stress along j-axis | N m-2 | 2D | Omon, grid_V_table2.8 | | 
+| tauucorr | surface_downward_x_stress_correction | N m-2 | | | | | 2D | | zero |
+| tauvcorr | surface_downward_y_stress_correction | N m-2 | | | | | 2D | | zero |
+| difvho | ocean_vertical_heat_diffusivity | m2 s-1 | avt | | vertical eddy diffusivity | m2 s-1 | 3D | Oclim, grid_W_table2.9 | |
+| difvmo | ocean_vertical_momentum_diffusivity | m2 s-1 | avm | | vertical eddy viscosity | m2 s-1 | 3D | Oclim, grid_W_table2.9 | |
+| difvso | ocean_vertical_salt_diffusivity | m2 s-1 | avs | | salt vertical eddy diffusivity | m2 s-1 | 3D | Oclim, grid_W_table2.9 | key_zdfddm |
+| difvtrto | ocean_vertical_tracer_diffusivity_due_to_tides | m2 s-1 | av_tide | | tidal vertical diffusivity | m2 s-1 | 3D | Oclim, grid_W_table2.9 | key_zdftmx | 
+| difvmto | ocean_vertical_momentum_diffusivity_due_to_tides | m2 s-1 | av_tide | | tidal vertical diffusivity | m2 s-1 | 3D | Oclim, grid_W_table2.9 | key_zdftmx |
+| diftrblo | ocean_tracer_bolus_laplacian_diffusivity | m2 s-1 | aht2d_eiv | soleaeiw | EIV lateral eddy diffusivity | m2 s-1 | 2D | Oclim, grid_W_table2.10 | key_traldf_eiv and key_traldf_c2d |
+| sic | sea_ice_area_fraction | 1 | ice_cover | soicecov | Ice fraction | 1 | 2D | OImon, icemod_table2.2 | ln_blk_core=true, lim2 |
+| rsdssi | surface_downwelling_shortwave_flux_in_air | W m-2 | qsr_ai_cea | | Air-Ice downward solar heat flux (cell average) | W m-2 | 2D | OImon, icemod_table2.2 | ln_blk_core=true, lim2 |
+| snd | surface_snow_thickness | m | snowthic_cea | isnowthi | Snow thickness (cell average) | m | 2D | OImon, icemod_table2.2 | ln_blk_core=true,lim2 | 
+| sit| sea_ice_thickness | m | icethic_cea | iicethic | Ice thickness (cell average) | m | 2D | OImon, icemod_table2.2 | lim2 | 
+| tsice | Surface Temperature of Sea Ice | degC | ist_cea | | Ice surface temperature (cell average) | degC | 2D | OImon, icemod_table2.2 | ln_blk_core=true,lim2 | 
+| strairx | Eastward Atmospheric Stress On Sea Ice | N m-2 | utau_ice | iicestru | Wind stress along i-axis over the ice at i-point | N m-2 | 2D | OImon, icemod_table2.2 | ln_blk_core=true or key_coupled, lim2 |
+| strairy | Northward Atmospheric Stress On Sea Ice | N m-2 | vtau_ice | iicestrv | Wind stress along j-axis over the ice at i-point | N m-2 | 2D | OImon, icemod_table2.2 | ln_blk_core=true or key_coupled, lim2 |
+| transix | Eastward Sea Ice Transport | kg s-1 | u_imasstr | | Sea-ice mass transport along i-axis | kg s-1 | 2D | OImon, icemod_table2.2 | ln_blk_core=true, lim2 |
+| transiy | Northward Sea Ice Transport | kg s-1 | v_imasstr | | Sea-ice mass transport along j-axis | kg s-1 | 2D | OImon, icemod_table2.2 | ln_blk_core=true,lim2 |
+| prsn | Surface Snowfall Rate into the Sea Ice Portion of the Grid Cell | kg m-2 s-1 | snow_ai_cea | | Snow over sea-ice (cell average) | kg m-2 s-1 | 2D | OImon, icemod_table2.2 | lim2; key_coupled, not available yet. |
+| evap | water_evaporation_flux | kg m-2 s-1 | subl_ai_cea | | Sublimation over sea-ice (cell average) | kg m-2 s-1 | 2D | OImon, icemod_table2.2 | lim2; key_coupled, not available yet. |
+| sblsi | surface_snow_and_ice_sublimation_flux | kg m-2 s-1 | subl_ai_cea | | Sublimation over sea-ice (cell average) | kg m-2 s-1 | 2D | OImon, icemod_table2.2 | lim2; key_coupled, not available yet. |
+| ialb | Bare Sea Ice Albedo | 1 | icealb_cea | | Ice albedo (cell average) | 1 | 2D | OImon, icemod_table2.2 | lim2; key_coupled, not available yet. | 
+| bmelt | Rate of Melt at Sea Ice Base | kg m-2 s-1 | bicemel_cea | | Rate of Melt at Sea Ice Base (cell average) | kg m-2 s-1 | 2D | icemod_table2.2 | key_diaar5, lim2 | 
+| grLateral | Lateral Sea Ice Growth Rate | kg m-2 s-1 | licepro_cea | | Lateral Sea Ice Growth Rate (cell average) | kg m-2 s-1 | 2D | OImon, icemod_table2.2 | key_diaar5, lim2 | 
+| snomelt | Snow Melt Rate | kg m-2 s-1 | snowmel_cea | | Snow Melt Rate (cell average) | kg m-2 s-1 | 2D | OImon, icemod_table2.2 | key_diaar5, lim2 |
+| snoToIce | Snow-Ice Formation Rate | kg m-2 s-1 | sntoice_cea | | Snow-Ice Formation Rate (cell average) | kg m-2 s-1 | 2D | OImon, icemod_table2.2 | key_diaar5, lim2 | 
+| bmelt | Rate of Melt at Sea Ice Base | kg m-2 s-1 | bicemel_cea | | Rate of Melt at Sea Ice Base (cell average) | kg m-2 s-1 | 2D | OImon, icemod_table2.2 | key_diaar5, lim2 |
+| tmelt | Rate of Melt at Upper Surface of Sea Ice | kg m-2 s-1 | ticemel_cea | | Rate of Melt at Upper Surface of Sea Ice (cell average) | kg m-2 s-1 | 2D | OImon, icemod_table2.2 | key_diaar5, lim2 |
+| transifs | Sea Ice Mass Transport Through Fram Strait | kg s-1 | fram_trans | | Sea Ice Mass Transport Through Fram Strait | kg s-1 | 0D | icemod_table2.2 (should be in scalar_table2.2?) | key_diaar5, lim2. Only defined for orca2 in the code. |
+| opottempadvect | tendency_of_sea_water_potential_temperature_expressed_as_heat_content_due_to_advection | W m-2 | ttrd_xad + ttrd_yad + ttrd_zad | ttrd_xad, ttrd_yad & ttrd_zad | tendency_of_sea_water_temperature_due_to_advection | degC s-1 | 3D | Oyr, derived from grid_T_table2.10 | Needs post-processing using next three components; then multiply (rhozero * cpocean * dz).  |
+| | | | ttrd_xad | ttrd_xad | temperature-trend: i-advection | degC s-1 | 3D | Oyr, grid_T_table2.10 | key_trdtra & key_diaar5; imported from v3.6_stable |
+| | | | ttrd_yad | ttrd_yad | temperature-trend: j-advection | degC s-1 | 3D | Oyr, grid_T_table2.10 | key_trdtra & key_diaar5; imported from v3.6_stable |
+| | | | ttrd_zad | ttrd_zad | temperature-trend: k-advection | degC s-1 | 3D | Oyr, grid_T_table2.10 | key_trdtra & key_diaar5; imported from v3.6_stable |
+| osaltadvect | tendency_of_sea_water_salinity_expressed_as_salt_content_due_to_advection | kg m-2 s-1 | strd_xad + strd_yad + strd_zad | strd_xad, strd_yad & strd_zad | tendency_of_sea_water_salinity_due_to_advection | 1e-3 s-1 | 3D | Oyr, derived from grid_T_table2.10 | Needs post-processing using next three components; then multiply (rhozero * dz / 1000). |
+| | | | strd_xad | strd_xad | salinity-trend: i-advection | 1e-3 s-1 | 3D | Oyr, grid_T_table2.10 | key_trdtra & key_diaar5; imported from v3.6_stable |
+| | | | strd_yad | strd_yad | salinity-trend: j-advection | 1e-3 s-1 | 3D | Oyr, grid_T_table2.10 | key_trdtra & key_diaar5; imported from v3.6_stable |
+| | | | strd_zad | strd_zad | salinity-trend: k-advection | 1e-3 s-1 | 3D | Oyr, grid_T_table2.10 | key_trdtra & key_diaar5; imported from v3.6_stable |
+| opottemppmdiff | tendency_of_sea_water_potential_temperature_expressed_as_heat_content_due_to_parameterized_mesoscale_diffusion| W m-2 | ttrd_ldf + ttrd_zdf - ttrd_zdfp | ttrd_ldf, ttrd_zdf & ttrd_zdfp | tendency_of_temperature_due_to_lateral  diffusion | degC s-1 | 3D | Oyr, derived from grid_T_table2.10 | needs post-processing using next three components; then multiply (rhozero * cpocean * dz). |
+| | | | ttrd_ldf | ttrd_ldf | temperature-trend: lateral  diffusion ((5.10) of p74 excluding  the vertical 2nd derivative when iso-neutral diffusion is used.) | degC s-1 | 3D | Oyr, grid_T_table2.10 | key_trdtra & key_diaar5; imported from v3.6_stable |
+| | | | ttrd_zdf | ttrd_zdf | temperature-trend: vertical  diffusion (including the vertical 2nd derivative of rotated laplacian operator in (5.10) of p74 from nemo book when iso-neutral diffusion is used.) | degC s-1 | 3D | Oyr, grid_T_table2.10 | key_trdtra & key_diaar5; imported from v3.6_stable |
+| opottempdiff | tendency_of_sea_water_potential_temperature_expressed_as_heat_content_due_to_parameterized_dianeutral_mixing | W m-2 | ttrd_zdfp | ttrd_zdfp | temperature-trend: pure vert. diffusion (vertical diffusion in (5.11) of p76; iso-neutral diffusion only; otherwise same as ttrd_zdf) | degC s-1 | 3D | Oyr, grid_T_table2.10 | key_trdtra & key_diaar5; imported from v3.6_stable. Needs to multiply (rhozero * cpocean * dz). |
+| osaltpmdiff | tendency_of_sea_water_salinity_expressed_as_salt_content_due_to_parameterized_mesoscale_diffusion | kg m-2 s-1 | strd_ldf + strd_zdf - strd_zdfp | strd_ldf, strd_zdf & strd_zdfp | tendency_of_salinity_due_to_lateral diffusion | 1e-3 s-1 | 3D | Oyr, derived from grid_T_table2.10 | needs post-processing using next three components; then multiply (rhozero * dz / 1000). |
+| | | | strd_ldf | strd_ldf | salinity-trend: lateral  diffusion ((5.10) of p74 excluding  the vertical 2nd derivative when iso-neutral diffusion is used.) | 1e-3 s-1 | 3D | Oyr, grid_T_table2.10 | key_trdtra & key_diaar5; imported from v3.6_stable |
+| | | | strd_zdf | strd_zdf | salinity-trend: vertical diffusion (including the vertical 2nd derivative of rotated laplacian operator in (5.10) of p74 from nemo book when iso-neutral diffusion is used.)  | 1e-3 s-1 | 3D | Oyr, grid_T_table2.10 | key_trdtra & key_diaar5; imported from v3.6_stable |
+| osaltdiff | tendency_of_sea_water_salinity_expressed_as_salt_content_due_to_parameterized_dianeutral_mixing | kg m-2 s-1 | strd_zdfp | strd_zdfp | salinity-trend: pure vert. diffusion (vertical diffusion in (5.11) of p76; iso-neutral diffusion only; otherwise same as ttrd_zdf) | 1e-3 s-1 | 3D | Oyr, grid_T_table2.10 | key_trdtra & key_diaar5; imported from v3.6_stable. Needs to multiply (rhozero * dz / 1000). |
+| opottemppmadvect | tendency_of_sea_water_potential_temperature_expressed_as_heat_content_due_to_parameterized_mesoscale_advection | W m-2 | | | | | | | Included in opottempadvect currently. |
+| osaltpmadvect | tendency_of_sea_water_salinity_expressed_as_salt_content_due_to_parameterized_mesoscale_advection | kg m-2 s-1 | | | | | | | Included in osaltadvect currently. |
+| opottemptend | tendency_of_sea_water_potential_temperature_expressed_as_heat_content | W m-2 | ttrd_atf? |  | temperature-trend: asselin time filter | degC s-1 | 3D | Oyr, grid_T_table2.10 | key_trdtra & key_diaar5; imported from v3.6_stable. Needs to multiply (rhozero * cpocean * dz). |
+| osalttend | tendency_of_sea_water_salinity_expressed_as_salt_content | kg m-2 s-1 | strd_atf? | |salinity-trend: asselin time filter | 1e-3 s-1 | 3D | Oyr, grid_T_table2.10 | key_trdtra & key_diaar5; imported from v3.6_stable Needs to multiply (rhozero * dz / 1000). )  |
+| | | | ttrd_sad | | temperature-trend: surface adv. (no-vvl) | degC/s | 2D | grid_T | imported from v3.6_stable |
+| | | | strd_sad | | salinity-trend: surface adv. (no-vvl) | 1e-3/s | 2D | grid_T | imported from v3.6_stable |
+| | | | ttrd_bbl | | temperature-trend: bottom boundary layer | degC/s | 3D | grid_T | imported from v3.6_stable |
+| | | | strd_bbl | | salinity-trend: bottom boundary layer | 1e-3/s | 3D | grid_T | imported from v3.6_stable |
+| | | | ttrd_npc | | temperature-trend: non-penetrative conv. | degC/s | 3D | grid_T | imported from v3.6_stable |
+| | | | strd_npc | | salinity-trend: non-penetrative conv. | 1e-3/s | 3D | grid_T | imported from v3.6_stable |
+| | | | ttrd_qns | | temperature-trend: non-solar flux + runoff | degC/s | 3D | grid_T | imported from v3.6_stable |
+| | | | strd_cdt | | salinity-trend: C/D term + runoff | degC/s | 3D | grid_T | imported from v3.6_stable |
+| | | | ttrd_qsr | | temperature-trend: solar penetr. heating | degC/s | 3D | grid_T | imported from v3.6_stable |
+| | | | ttrd_bbc | | temperature-trend: geothermal heating | degC/s | 3D | grid_T | imported from v3.6_stable |
+
+<nop>
+
+-- Main.DuoYang - 2015-06-19

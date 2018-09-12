@@ -1,0 +1,54 @@
+%META:TOPICINFO{author="OlegSaenko" date="1386798646" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+Ocean Modelling and Analysis meeting, Dec 05, 2013 @13:30
+
+On the agenda:
+
+1) Sea-ice formation on the ocean grid in CanESM2 (with Greg) 
+
+2) Test runs with revisited formulation for brine rejection in CanESM2 (Warren)
+
+3) Update on the GM coefficient in NEMO (Neil)
+
+_______________________________________
+
+<br />Summary:
+
+<font face="arial, verdana, sans-serif">1) Sea-ice formation has been reformulated in CanESM2 to make sure that the energy associated with keeping the upper ocean temperature above freezing point is converted to sea-ice. </font>
+
+<font face="arial, verdana, sans-serif"><br /></font>
+
+<font face="arial, verdana, sans-serif">2) The associated brine rejection is now done on the ocean side. The corresponding equation for the upper ocean salinity has been modified to take the form: </font>
+
+<font face="arial, verdana, sans-serif"><br /></font>
+
+<font face="arial, verdana, sans-serif">dS/dt = -div(uS) + mixing + source,</font>
+
+<font face="arial, verdana, sans-serif"><br /></font>
+
+<font face="arial, verdana, sans-serif">with the "source" term having the following form: </font>
+
+<font face="arial, verdana, sans-serif"></font>source = S_ref*CPW*tad/(HF*dt) (units 1/s or psu/s) 
+
+where
+
+tad is the temperature difference (= Tf - SST),
+
+<font face="arial, verdana, sans-serif">CPW is the heat capacity of water ( = 3.990E+3 J/kg/K), </font>
+
+<font face="arial, verdana, sans-serif">HF is the latent heat of fusion,</font>
+
+<font face="arial, verdana, sans-serif">S_ref is the reference salinity, and </font>
+
+<font face="arial, verdana, sans-serif">dt is the time step.</font>
+
+<font face="arial, verdana, sans-serif"><br /></font>
+
+<font face="arial, verdana, sans-serif">Warren has started 3 sensitivity runs where the brine goes either to the uppermost layer (run "EDO"), or is spread uniformly over the upper ~100m ("EDN") or 200m ("EDM"). </font>
+
+<font face="arial, verdana, sans-serif"><br /></font>
+
+<font face="arial, verdana, sans-serif">The preliminary results from these runs are available on Twiki. </font>
+See also Warren's notes: http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/Brine_rejection
+
+-- Main.OlegSaenko - 2013-12-11

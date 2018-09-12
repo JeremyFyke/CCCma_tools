@@ -1,0 +1,15 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1488402859" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="AM43Diag"}%
+---+ Parameterization of ice crystal optical properties
+
+In GCM17 and previous versions, the ice crystals in the model are considered as the hexagonal shape, and the corresponding optical properties are calculated and implemented in the model. However, more and more observations show that the ice cloud contains many types of ice crystals, like the plate, column,  hexagonal etc. and the aggregations of different shapes. The portion of pure hexagonal ice crystals is very rare. in the ice cloud. In addition, the observations show that the surface of the ice crystal is usually not smooth and the roughness is important for the ice crystal optical property. The research groups in Michigan University and Texas A&M University have done many observations from airplanes and satellites. They have found the reasonable global averaged value for the portions of each ice crystal shapes. They used the advanced non-spherical scattering technology to calculate the ice crystal optical property and generated the database. By collaboration with them, we update the ice crystal optical property in GCM18. The GCM results show that new ice cloud optical property parameterization can improve the outgoing longwave radiation by comparing with CERES data. 
+
+Compared to the previous parameterization, the parameterization produces improvements in OLR, especially over the ocean. Differences in shortwave fluxes are small.
+
+---+ References
+
+P. Yang and B. Lei and B. A. Baum and K-N Liou and G. W. Kattawar and M. I. Mishchenko and B. Cole, 2013:  Spectrally Consistent Scattering, Absorption, and Polarization Properties of Atmospheric Ice Crystals at Wavelengths from 0.2 to 100 um.  J. Atmos. Sci., 70, 330-347
+
+P. Yang and K. Liou and L. Bi and C. Liu and B. Yi and B. Baum, 2015:  On the radiative properties of ice clouds: Light scattering, remote sensing, and radiation parameterization,  Adv. Atmos. Sci, 32, 32-63
+
+-- %USERSIG{KnutVonSalzen - 2017-03-01}%

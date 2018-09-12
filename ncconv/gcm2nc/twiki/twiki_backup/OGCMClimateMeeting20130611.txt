@@ -1,0 +1,28 @@
+%META:TOPICINFO{author="OlegSaenko" date="1371767073" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+Ocean Modelling and Analysis Meeting, June 11, 2013 @13:15
+
+On the agenda:
+
+<br />1. Can we work out a straightforward and, relatively, easy way of coupling NEMO to AGCM keeping the current sea-ice component?
+
+<br />2. Interpolations from NEMO to AGCM grid, particularly over areas which are seen as "ocean" on the ORCA1 grid but are in fact either "land" or "lakes" on the current AGCM grid.
+
+<strong><em>____________________________________________</em></strong>
+
+ACTION ITEMS:
+
+ - Try to make some "lakes" (e.g. Baltic Sea) to become closed ocean basins, such as Mediterranean Sea in the current CanESM2 (WL, with the help from ML). <br /><br />- Think of the ways to minimize the inconsistency between the NEMO ORCA1 grid and the current AGCM grid, in terms of the ocean-ocean and land-land overlap (whole group).  
+
+- Warren will keep working on implementation of run-time diagnostics for NEMO.
+
+<strong><em>__________________________________________</em></strong>
+
+Summary:
+
+- NEMO can be run in ocean-only mode (i.e., without any sea-ice model coupled to it), forced by fluxes of heat, water and momentum, just like our current OGCM. It opens a possibility for replacing the OGCM with NEMO in CanESM2, while keeping, as the first step, our current sea ice component (both its dynamic and thermodynamic). 
+
+- When interpolating from NEMO grid to AGCM grid it seems essential to make sure that all ocean (SST) points explicitly affect the atmosphere above. While this may not be essential for initial NEMO-AGCM coupling tests, it will have to be addressed at some point. 
+
+
+-- Main.OlegSaenko - 2013-06-13

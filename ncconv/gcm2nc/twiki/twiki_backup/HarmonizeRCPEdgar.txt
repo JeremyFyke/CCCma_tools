@@ -1,0 +1,132 @@
+%META:TOPICINFO{author="YumengWang" date="1421257675" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="YumengWangCoopSepDec2014"}%
+
+PREPARATION
+
+Before compiling the following procdeures, make a directory named OriPack , and make
+two sub directories under OriPack named RCP and Edgar, then download Edgar
+dataset(.zip) from http://edgar.jrc.ec.europa.eu/datasets_grid_list.php#d into
+Edgar, and download RCP dataset(.zip) from
+http://tntcat.iiasa.ac.at:8787/RcpDb/dsd?Action=htmlpage&page=download. Edgar.zip is
+a double-compressed file, which contains .zip files for 16 individual sectors, and
+each sector's .zip file contains 1970-2008 yearly files. Since they are not dated,
+we assume they are centralized at June 1st for each year; RCP.zip is also a
+double-compressed file, consisting of ANT, BIO and SHP three components. Each of
+these three components contains 1850-2009 monthly decadal data files, including 10
+sectors in total.
+
+Formula: RCPfixed = [(Edgar1970-RCP1970)*(CurrYear-1856) *(CurrRCP-MinRCP)] / [(1970-1856)*(1970RCP-MinRCP)]
+
+PROCEDURES
+
+STEP 1 OriginalDataPackageToRaw
+It unzips Edgar.zip file from OriPack/Edgar into a temporary directory named
+EdgarTotalToSecotrsZips, and then unzips sectors’ .zip files from this temporary
+directory into a new directory named as its sector’s name under RawEdgar. STEP1 also
+unzips ANT.zip, BIO.zip and SHP.zip files from OriPack/RCP into a sub-directory
+named as the name of .zip files under RawRCP.
+
+STEP 2 MergeDiffEdgarSectorsInTime
+After STEP 1, Edgar yearly data files are categorized by sectors in RawEdgar, and
+they are not dated, so set time of these files to the middle of the corresponding
+years.  For each sector, STEP 2 merges yearly data files from this sector in time,
+and stores the merged files into MergedEdgar.
+
+STEP 3 MergeDiffRCPSectorsInTime
+RCP dataset are classified as ANT, BIO and SHP components. Each component contains
+monthly data files of a number of sectors for a single decade, and these components
+are saved under RawRCP by STEP 1. As usual, we assume the data is centralized,
+although the timestamps of RCP dataset were set as the first day of the year in that
+decade, we have to reset the timestamp to the middle of the decade. For example, for
+1850 data file, suppose the coverage of this file is from beginning of 1850 to the
+end of 1859, so we have to reset the date from 1850-01-01 to 1856-07-01. From
+RawRCP/(component), STEP 3 merges all the data files together, and isolates
+different sectors’ entries from the merged file into MergedRCP. These sectors are
+named by variables’ names extracted from a random file under the corresponding
+component. At the end of this step, OriPack, RawRCP and RawEdgar are deleted, as
+preparing directories.
+
+STEP 4 SumUpSectors
+There is an exception in MergedRCP, that is, BIO components, unlike the others, the
+sectors from this component misses values between 1860 and 1890, and for 1850 and
+1900, the values are identical. Therefore, we decided to run this step to copy the
+1850’s value for the missing four decades to obtain a data entry which matched
+length with the other sectors. Then this step sums up the all the sectors from
+MergedRCP, resulting in a file of total emission over time period from 1850 to 2010
+into SumofEmission. For ANT and SHP components, although they are monthly decadal
+data, but there is no monthly cycle inside of any of them, but BIO does. Plotting in
+the final stage is based on yearly numbers without considering monthly cycles, so
+this step also calculates the mean of the year for sectors from BIO component after
+summing up. This step also sums up all the sectors from MergedEdgar, which leads to
+a file of total emission over time period from 1970 to 2008 into SumofEmission.
+While retaining the files of total emissions for both sectors, STEP 4 generates
+files of total emission without biomass burning emission, and save these files in
+the SumofEmission directory in the end.
+
+
+STEP 5 ReduceSumWoBioBurnToT63
+RCP and Edgar datasets are in 0.5*0.5 and 0.1*0.1 resolutions respectively, so the
+files of total emission are massive, which consumes enormous computing power to
+analyze them. In order to improve the efficiency of analyzing, the resolutions have
+to be reduced. In this case, the resolutions were reduced to 96*192, known as T63
+resolution. Before bash this step, it’s necessary to prepare a T63 template, so STEP
+5 was set to fail to emphasis the necessity of modification. After reducing to T63
+resolution, the T63 total emissions are interpolated to monthly, but these
+interpolation works for plotting in RCPEdgarBasic only, and they are not designed to
+influence RCPEdgarTest, or final version of datasets under no circumstances.
+
+STEP 6 ScalingRCPDowntoMatchEdgar
+In order to harmonize the advantages from both datasets in T63, the RCP dataset
+needs to be scaled down by a difference generated from the product of delta of
+emission in 1970, ratio by time and ratio by emission, as shown in formula (RCPfixed
+= [(Edgar1970-RCP1970)*(CurrYear-1856) *(CurrRCP-MinRCP)] /
+[(1970-1856)*(1970RCP-MinRCP)]. Before scaling RCP dataset down to match Edgar
+dataset, since monthly decadal RCP dataset literally acts as yearly decadal data,
+the RCP dataset was simplified to yearly by extracting the mean of the years. After
+applying the formula, the difference over time period from 1856 to 1970 is
+calculated, and is added to the original dataset to get the fixed dataset.
+Unfortunately however, there exist some negative infinity values in the fixed
+dataset, which are set to zero. To make up the missing value between 1850 and 1856,
+the 1846 value was calculated by the sum of RCP1850 and the difference between
+RCP1860 and RCP1850. Therefore, the result is yearly decadal RCP data from 1846 to
+1970 and is saved in Harmonization.
+
+STEP 7 AnnualOriginalRCPandHarmonizedFineData
+This step generates the annual harmonization, original RCP and interpolated original
+RCP from Harmonization into Annual. For annual harmonized Edgar and RCP data, it
+interpolates the yearly decadal RCP prepared in STEP6 to annual data, and merges
+this annual data with annual Edgar data from T63 in time. For annual interpolated
+RCP, STEP 7 summarizes RCPSumWoBioBurnT63 from T63 to decadal yearly data, and
+interpolates it linearly into yearly data. For annual original RCP, it takes the
+center value from decadal yearly data for the rest of years in that decade.  
+
+STEP 8 ExtractPureNumbers
+This step applies for every single netcdf file saved in MergedEdgar, MergedRCP,
+Annual, SumofEmission, Harmonization, T63 and MergedRCP. For each netcdf file, STEP
+8 multiplies it with its own gridarea, and extracts the fldsum, then transfer the
+fldsum from kg/m2.s to tg/year, known as global numbers, and those pure values are
+stored in the directory with a same name but under Rnumbers, which is parallel with
+STEPs.
+
+STEP 9 RCPEdgarAnalysis.R
+This R script takes pure numbers from Rnumbers, and plot RCPEdgarBasic in RPlots. 
+
+STEP 10A Test Harmonized Dataset
+This step prepares R numbers for single gridcells in Test for plotting in 10B.
+
+STEP 10B HarmonziedDatasetAnalysis
+This R script takes numbers from Rnumbers and Test, and plot RCPEdgarTest in RPlots.
+
+STEP 11 WrapUp
+This step cleans up all the transiting files temporary files, so only global numbers
+of InterpolatedOriRCP and Harmonized datasets, and 2D Monthly Harmonized dataset are
+saved. They are starting from 1850, as well as plots.
+
+RESULTS 
+
+   * [[%ATTACHURL%/RCPEdgarBasic.pdf][RCPEdgarBasic]]
+
+   * [[%ATTACHURL%/RCPEdgarTest.pdf][RCPEdgarTest]]
+
+%META:FILEATTACHMENT{name="RCPEdgarBasic.pdf" attachment="RCPEdgarBasic.pdf" attr="h" comment="" date="1421257635" path="RCPEdgarBasic.pdf" size="27631" user="YumengWang" version="1"}%
+%META:FILEATTACHMENT{name="RCPEdgarTest.pdf" attachment="RCPEdgarTest.pdf" attr="h" comment="" date="1421257635" path="RCPEdgarTest.pdf" size="34141" user="YumengWang" version="1"}%

@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+# compute heterogeneous nucleation rate
+if [ $# -ne 4 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+pfx=$1
+inp1=$2
+inp2=$3
+out=$4
+
+access inp1 ${pfx}_${inp1}
+access inp2 ${pfx}_${inp2}
+
+add inp1 inp2 temp
+echo "                 -1." | ccc xlin temp ${pfx}_${out}
+release inp1 inp2
+rm temp
+

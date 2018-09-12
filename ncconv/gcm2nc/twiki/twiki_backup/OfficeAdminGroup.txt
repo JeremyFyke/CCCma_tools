@@ -1,0 +1,23 @@
+%META:TOPICINFO{author="MikeBerkley" date="1501094772" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="TWikiGroups"}%
+---+!! %PARENTBC% <nop>OfficeAdminGroup
+
+Use this group for [[%SYSTEMWEB%.TWikiAccessControl][access control]] of webs and topics.
+
+%EDITPREFERENCES{ "%SYSTEMWEB%.TWikiPreferencesForm" editbutton="Edit Group Settings" }%
+
+   * Member list:
+      * Set GROUP = MikeBerkley, WarrenLee, TiffanyPetersen, NathanGillett, VivekArora, TestBerkley
+
+   * Purpose of this group:
+      * Set DESCRIPTION = Group concerned with running CCCma offices.
+
+   * Persons/group who can change the list: 
+      * Set ALLOWTOPICCHANGE = OfficeAdminGroup
+
+%T% The GROUP and ALLOWTOPICCHANGE settings accept a comma-space delimited list of users and groups in [[%SYSTEMWEB%.WikiWord][WikiFord]] format. Groups may be nested.
+
+<!--
+   * #Set READONLYSKINMODE = 1
+-->
+__%MAKETEXT{"Related topics:"}%__ [[TWikiGroups]], [[%SYSTEMWEB%.TWikiAccessControl][TWikiAccessControl]], [[UserList]], [[%WIKIUSERSTOPIC%]]

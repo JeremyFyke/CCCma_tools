@@ -1,0 +1,178 @@
+%META:TOPICINFO{author="VincentStupka" date="1353626239" format="1.1" reprev="1.4" version="1.4"}%
+<!--
+   * Set MyMessage=%URLPARAM{"MyMessage" encode="off"}%
+   * Set rowid=%URLPARAM{"rowid" encode="off"}%
+   * Set CCCmaName=%URLPARAM{"CCCmaName" encode="off"}%
+   * Set SuperLabel=%URLPARAM{"SuperLabel" encode="off"}%
+   * Set CCCmaUnits=%URLPARAM{"CCCmaUnits" encode="off"}%
+   * Set Positive=%URLPARAM{"Positive" encode="off"}%
+   * Set Model=%URLPARAM{"Model" encode="off"}%
+   * Set CCCmaComponent=%URLPARAM{"CCCmaComponent" encode="off"}%
+   * Set FileType=%URLPARAM{"FileType" encode="off"}%
+   * Set TimeInfo=%URLPARAM{"TimeInfo" encode="off"}%
+   * Set StandardName=%URLPARAM{"StandardName" encode="off"}%
+   * Set LongName=%URLPARAM{"LongName" encode="off"}%
+   * Set NetCDFName=%URLPARAM{"NetCDFName" encode="off"}%
+   * Set NetCDFUnits=%URLPARAM{"NetCDFUnits" encode="off"}%
+   * Set NetCDFDependencies=%URLPARAM{"NetCDFDependencies" encode="off"}%
+   * Set Conversion=%URLPARAM{"Conversion" encode="off"}%
+   * Set Comments=%URLPARAM{"Comments" encode="off"}%
+   * Set ALLOWTOPICCHANGE = VincentStupka, VivekArora
+
+   * Set PAGETITLE = %CCCmaName%'s details
+
+-->
+
+<script type="text/javascript">
+function show_confirm()
+{
+var r=confirm("Delete %CCCmaName%?");
+if (r==true)
+{
+  window.location = "http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/Vivek/variables_database/show_or_delete_then_show_whats_in_database_get.exe?mode=delete&CCCmaName=%CCCmaName%&rowid=%rowid%;
+}
+else
+{
+
+}
+}
+</script>
+
+<noautolink>
+
+<center>
+%INCLUDE{ "VariableDatabase" section="MenuBar" }%
+
+<style type="text/css">
+input{
+color: #000000
+background: #fee3ad;
+border: 1px solid #777777;
+font-size:16px;
+font-weight:bold;
+}
+
+option{
+color: #000000
+background: #fee3ad;
+border: 1px solid #777777;
+font-size:16px;
+font-weight:bold;
+}
+
+textarea {
+	border-color: black;
+	border-style: solid;
+	border-width: thin;
+	padding: 3px;
+       font-size:16px;
+      font-weight:bold;
+}
+
+
+
+</style>
+
+</center>
+
+<hr>
+<center>
+---+ %RED% %MyMessage% %ENDCOLOR%
+<div style = "visibility:%IF{"'%MyMessage%' ~'*No*database*entry*for*'" then="hidden" else="inline"}%">
+<table border=0 cellpadding=0 cellspacing=1 width=90%>
+
+   <tr>
+   <td align=left>
+---+Details of the variable %BLUE% %CCCmaName% %ENDCOLOR%
+   </td>
+
+   <td align=right>
+    <font size='+1'>[[http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/EditVariable?MyMessage=&rowid=%rowid%&CCCmaName=%CCCmaName%&SuperLabel=%SuperLabel%&CCCmaUnits=%CCCmaUnits%&Positive=%Positive%&Model=%Model%&CCCmaComponent=%CCCmaComponent%&FileType=%FileType%&TimeInfo=%TimeInfo%&StandardName=%StandardName%&LongName=%LongName%&NetCDFName=%NetCDFName%&NetCDFUnits=%NetCDFUnits%&NetCDFDependencies=%NetCDFDependencies%&Conversion=%Conversion%&Comments=%Comments%][Edit %CCCmaName%'s details]] </font>
+    </td>
+    </tr>
+</table>
+
+<form action="/cgi-bin/twiki/ccc/Vivek/variables_database/update_database_row.exe" method=post>
+
+<table border="0" cellpadding=0 cellspacing=1 width=90% bgcolor='#dfdfdf'>
+<tr><td>
+<table border="0" cellpadding=5 cellspacing=3 width=100%>
+<tr  bgcolor='#B0CFAF'>
+      <td width=30%>1. *CCCma Variable Name* </td> 
+      <td>
+          <input type=hidden name="rowid" value="%rowid%"> 
+          <input type=hidden name="CCCmaName" value="%CCCmaName%" size=25> %CCCmaName% 
+     </td>
+</tr>
+<tr  bgcolor='#D1EED0'>
+      <td>2. *Superlabel* </td> 
+      <td><input type=hidden name="SuperLabel" value="%Type%" size=25> %SuperLabel% </td>
+</tr>
+<tr bgcolor='#B0CFAF'>
+       <td>3. *CCCma Variable Units* </td>
+      <td><input type=hidden name="CCCmaUnits" value="%CCCmaUnits%" size=25> %CCCmaUnits% </td>
+</tr>
+<tr bgcolor='#D1EED0'>
+       <td>4. *Positive* </td>
+      <td><input type=hidden name="Positive" value="%Positive%" size=25> %Positive% </td>
+</tr>
+<tr bgcolor='#B0CFAF'>
+     <td>5. *Model* </td> 
+      <td>
+                 <input type=hidden name="Model" value="%Model%" size=25> %Model%  </td>
+</tr>
+<tr bgcolor='#D1EED0'>
+     <td>6. *CCCma Component* </td> 
+      <td>
+                 <input type=hidden name="CCCmaComponent" value="%CCCmaComponent%" size=25> %CCCmaComponent%  </td>
+</tr>
+<tr bgcolor='#B0CFAF'>
+       <td>7. *File Type* </td>
+      <td><input type=hidden name="FileType" value="%FileType%" size=25> %FileType% </td> 
+</tr>
+<tr bgcolor='#D1EED0'>
+       <td>8. *Time Info* </td>
+      <td><input type=hidden name="TimeInfo" value="%TimeInfo%" size=25> %TimeInfo% </td>
+</tr>
+<tr bgcolor='#B0CFAF'>
+       <td>9. *Standard Name* </td>
+      <td><input type=hidden name="StandardName" value="%StandardName%" size=25> %StandardName% </td>
+</tr>
+<tr bgcolor='#D1EED0'>
+       <td>10. *Long Name* </td>
+     <td><input type=hidden name="LongName" value="%LongName%" size=25> %LongName% </td>
+</tr>
+<tr bgcolor='#B0CFAF'>
+       <td>11. *NetCDF Variable Name* </td>
+      <td><input type=hidden name="NetCDFName" value="%NetCDFName%" size=25> %NetCDFName% </td> 
+</tr>
+<tr bgcolor='#D1EED0'>
+       <td>12. *NetCDF Variable Units* </td>
+      <td><input type=hidden name="NetCDFUnits" value="%NetCDFUnits%" size=25> %NetCDFUnits% </td> 
+</tr>
+<tr bgcolor='#B0CFAF'>
+       <td>13. *NetCDF Dependencies* </td>
+      <td><input type=hidden name="NetCDFDependencies" value="%NetCDFDependencies%" size=25> %NetCDFDependencies% </td> 
+</tr>
+<tr bgcolor='#D1EED0'>
+       <td>14. *Conversion (CCCma to NetCDF)* </td>
+      <td><input type=hidden name="Conversion" value="%Conversion%" size=25> %Conversion% </td> 
+</tr>
+<tr bgcolor='#B0CFAF' valign=top>
+      <td>15. *Comments* </td>
+      <td><input type=hidden name="Comments" value="%Comments%" size=25> %Comments% </td>
+</tr>
+</table>
+</td></tr></table>
+
+</form>
+</div>
+</center>
+
+
+
+
+</noautolink>
+
+
+-- Main.VincentStupka - 2012-11-09

@@ -1,0 +1,46 @@
+%META:TOPICINFO{author="ShaylaRedlin" date="1435009355" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="LightningFiles"}%
+---++ Plots
+
+[[LightningFiles][Back]]
+
+[[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/ShaylaRedlinCoopMayAug2015][Shayla Home]]
+
+---+++ File Information
+
+   * [[%ATTACHURL%/1_create_plot.py.txt][1_create_plot.py]]
+      * *In Files:* /home/010/Shayla_Redlin_Coop_May_Aug_2015/7_Lightning_Files_for_Joe/LGHT_files_Global/101_030.LGHT
+      * *Out Files:* See Figure 1 below
+      * *Description:* Creates a plot using the data in one of the LGHT files.
+   * [[%ATTACHURL%/monthly_means.txt][monthly_means.txt]]
+      * Contains the global, southern hemisphere, and northern hemisphere averages of the original and fireMIP data in units of flashes/(km^2*month).
+   * [[%ATTACHURL%/2_create_monthly_mean_plots.py.txt][2_create_monthly_mean_plots.py]]
+      * *In Files:* monthly_means.txt
+      * *Out Files:* Produces a pop-up window containing the plot
+      * *Description:* Creates a plot comparing the original and fireMIP data globally, in the southern hemisphere, and in the northern hemisphere.
+   * [[%ATTACHURL%/3_create_monthly_mean_plots.R][3_create_monthly_mean_plots.R]]
+      * *In Files:* monthly_means.txt
+      * *Out Files:* See Figure 2 below
+      * *Description:* Creates a plot comparing the original and fireMIP data globally, in the southern hemisphere, and in the northern hemisphere.
+
+---+++ Plots
+
+<center>
+<img src="%ATTACHURLPATH%/lightning_data_101_030.png" alt="lightning_data_101_030.png" width='875' height='350' />
+</center>
+
+<center>
+<img src="%ATTACHURLPATH%/monthly_means_comparison_plot_perMonth.png" alt="monthly_means_comparison_plot_perMonth.png" width='550' height='550' />
+</center>
+
+
+
+
+-- Main.ShaylaRedlin - 2015-06-22
+
+%META:FILEATTACHMENT{name="1_create_plot.py.txt" attachment="1_create_plot.py.txt" attr="" comment="" date="1435001018" path="1_create_plot.py.txt" size="920" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="2_create_monthly_mean_plots.py.txt" attachment="2_create_monthly_mean_plots.py.txt" attr="" comment="" date="1435001018" path="2_create_monthly_mean_plots.py.txt" size="1601" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="3_create_monthly_mean_plots.R" attachment="3_create_monthly_mean_plots.R" attr="" comment="" date="1435001018" path="3_create_monthly_mean_plots.R" size="1593" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="monthly_means.txt" attachment="monthly_means.txt" attr="" comment="" date="1435001018" path="monthly_means.txt" size="722" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="lightning_data_101_030.png" attachment="lightning_data_101_030.png" attr="" comment="" date="1435001018" path="lightning_data_101_030.png" size="149938" user="ShaylaRedlin" version="1"}%
+%META:FILEATTACHMENT{name="monthly_means_comparison_plot_perMonth.png" attachment="monthly_means_comparison_plot_perMonth.png" attr="" comment="" date="1435009354" path="monthly_means_comparison_plot_perMonth.png" size="37928" user="ShaylaRedlin" version="3"}%

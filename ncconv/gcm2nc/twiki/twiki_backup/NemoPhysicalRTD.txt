@@ -1,0 +1,109 @@
+%META:TOPICINFO{author="NeilSwart" date="1450891279" format="1.1" version="1.6"}%
+%META:TOPICPARENT{name="NEMODoc"}%
+-- Main.NeilSwart - 2015-12-23
+
+
+---+!! Ocean physics RTD
+The ocean and ocean carbon groups agreed to divide diagnostics into two separate streams: one for physical ocean diagnostics and one for ocean carbon diagnostics. These notes explain the NEMO-PISCES based physical RTD.
+
+   %TOC%
+ 
+---++ Changes from rtd v02 to v03c (Dec 2015):
+
+   * Adds sea-ice RTD
+   * Moves calculation time-frame from annual to monthly. This also allows RTD to be used by ORCA025. Updates visualization front-end to handle monthly RTD. In general bit-for-bit consistency with old RTD was maintained.
+   * Core RTD computations moved into a module (ccc_nemo_rtd_utils.F90), shared by all RTD codes for sub-areas (cmoc, pisces, physical, ice).
+   * The north-fold point was removed from all RTD calculations. This breaks bit-for-bit consistency with old RTD for some fields (e.g. fresh water flux), but is the correct calculation.
+   * Despite the description below, there is no longer an independent RTD deck. RTD is done from within XNEMO. Flags in XNEMO/makefile allow one to choose whether to do RTD or not. (Also, one can choose not to run the model,
+     and only do RTD).
+   * RTD viewing servers have moved to lxwrk2. See twiki start page under "Run time diagnostics" for the latest links.
+
+---++ Changes from rtd v01a (Saenko/Yang version) to v02:
+   * Weighted annual mean is applied to all files, not just T and S. 
+   * Out is sent to NetCDF not CCCma format.
+---++ Changes from rtd v02 to v02b:
+   * Resolution independent
+   * Indonesian passage transport calculated as net transport between Africa and Australia at 20S
+   * Transition to freeform F90.
+
+---++ System overview
+   * RTD is done on the backend via an RTD deck which calls a pre-compiled F90 program, saved on the RUNPATH. 
+   * The inputs are 1-year's worth of NEMO history files with monthly time resolution and outputs are various annual mean fields.
+   * The latest output file is copied back to lxsrv for plotting. All yearly output files are backed up separately.
+   * Dynamic plots of the RTD are created on demand and viewed online.
+
+---++ Using the physical RTD for your runs 
+---+++To start the RTD along with a new run.
+   * Edit your make_orcaXXYY job file that generates the jobstring. You need to do three things:
+      1. Near the bottom of the script, but above JOBDESC add the following line (note this is for version v02b):
+      <verbatim>
+      physicalrtdbase_dir=/users/tor/acrn/ncs/physical_rtd_v02b
+      </verbatim>
+      1. Modify the JOBDESC line so that it contains the following:
+      <verbatim>
+      ${physicalrtdbase_dir}/nemo_physical_rtd_base:1y ${physicalrtdbase_dir}/delete_files_for_physical_rtd_base:1y
+      </verbatim>     
+      Your JOBDESC line should look something like:
+      <verbatim>
+      JOBDESC="xnemo:$nfq  ${physicalrtdbase_dir}/nemo_physical_rtd_base:1y ${physicalrtdbase_dir}/delete_files_for_physical_rtd_base:1y $DUMPJOB $DELJOB" 
+      </verbatim>    
+---+++To do RTD for files on tape:
+   * Follow the above instructions, but in the JOBDESC replace <verbatim> xnemo:$nfq</verbatim> with 
+      <verbatim>
+      ${physicalrtdbase_dir}/tload_physical_files_for_rtd_spica:1y
+      </verbatim>
+     if you are running on spica. If you are running on hadar then use:
+      <verbatim>
+      ${physicalrtdbase_dir}/tload_physical_files_for_rtd:1y
+      </verbatim>
+     You should also remove the
+      <verbatim>
+      $DUMPJOB $DELJOB" 
+      </verbatim>    
+      and replace it with 
+      <verbatim>
+      ${physicalrtdbase_dir}/nemo_delete_annual:1y
+      </verbatim>
+    So you JOBDESC would look something like:
+      <verbatim>
+      JOBDESC="${physicalrtdbase_dir}/tload_physical_files_for_rtd_spica:1y  ${physicalrtdbase_dir}/nemo_physical_rtd_base:1y ${physicalrtdbase_dir}/delete_files_for_physical_rtd_base:1y ${physicalrtdbase_dir}/nemo_delete_annual:1y" 
+      </verbatim>
+
+---++ Viewing the RTD results online 
+   * The plot server will run on Slava's machine until the lxsrv machines have the required software updates (summer 2014, I hope):
+   * To view RTD visit:
+
+    http://lx07:9102/
+
+   * Enter the runid and select a variable of interest from one of the four drop-down lists.
+   * Click the "change" selection box at the top left to produce an anomaly plot, x = x - x(t=0) .
+
+---++ Modifying the  RTD and contributing to development and bug-fixes 
+   * The best way to get the RTD code is to clone the git repository:
+    <verbatim>
+    git clone spica:/users/tor/acrn/ncs/physical_rtd.git  my_physical_rtd
+    cd my_physical_rtd
+    </verbatim>
+   * Before making modifications, check out a branch off develop to create your features in:
+    <verbatim>
+    git checkout -b my_feature develop
+    </verbatim>
+   * All this branching might seem like alot - but it's easy, and it follows a well designed, logically thought-out workflow called the [[https://www.atlassian.com/git/workflows#!workflow-gitflow][gitflow]], which is perfect for our needs.
+   * After checking out your my_feature branch, make your changes (edit in the files, or copy in modified versions from elsewhere), then stage your changes and commit them:
+    <verbatim>
+    git add .
+    git commit
+    </verbatim>
+   * When committing changes, git will open an editor for you to record a commit message in. Document you changes here. Start with a one line subject, skip a line, then add details.
+   * If you want your feature or bug fix to be added to the origin repository (i.e. the stable version), email Neil.Swart@ec.gc.ca with a pull request which states the location of your git repository and the branch to pull and I will merge in your changes.
+   * If you need help with git see the [[http://git-scm.com/documentation][official documentation]] or these [[https://www.atlassian.com/git/tutorial][helpful tutorials]]. If you are using git for the first time do this simple configuration: 
+    <verbatim>
+     git config --global user.name "John Doe"
+     git config --global user.email johndoe@example.com
+    </verbatim>
+---++ Known bugs and things to be fixed
+   * Make resolution independent
+   * Bring up to an F90 standard
+   * Account for  tracer*w in the surface flux terms.
+
+%META:TOPICMOVED{by="NeilSwart" date="1401743354" from="Main.NemoPhysical_RTD" to="Main.NemoPhysicalRTD"}%

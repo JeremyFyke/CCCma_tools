@@ -1,0 +1,13 @@
+%META:TOPICINFO{author="SlavaKharin" date="1345686727" format="1.1" reprev="1.4" version="1.4"}%
+%META:TOPICPARENT{name="MJO_GCSS"}%
+---++ MJO data request
+
+   * [[mjo_6hr][Expt1: climate simulation - 6 hour sampled]]
+   * [[mjo_1hr][Expt2: 2-day hindcasts - 1 hour sampled]]
+   * [[mjo_3hr][Expt3: 20-day hindcasts - 3 hour sampled]]
+
+[[MJONaming]]
+
+The pdf document with simulation details is found [[http://www.ucar.edu/yotc/mjodiab.docs.html/mjo_project_output_scheme.pdf][here]].
+
+[[MJOreadme][Model Description and other information regarding data submission]]

@@ -1,0 +1,199 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1297100731" format="1.1" reprev="1.19" version="1.19"}%
+%META:TOPICPARENT{name="AR5"}%
+---++ Questions and Hypotheses
+
+* Does CanAM4 faithfully reproduce cloud radiative effects and precipitation during the last few decades? Hypothesis: Yes, for low and high clouds, except for regional biases. Specific issues to be addressed:
+   * mean climatological 3D cloud fractions, radiative effects of clouds and precipitation,
+   * variability in cloud radiative effects and precipitation on time scales ranging from interannual to multi-decadal,
+   * key relationships for cloud feedbacks, i.e. between clouds and precipitation and large-scale thermodynamic and dynamic properties of the atmosphere
+
+* Is there a long-term trend in cloud radiative effects and precipitation over the last few decades? Hypothesis: Clouds tend to (slightly) counteract the warming trend over this time period, with associated reductions in precipitation over land and shifts from north to south.
+
+* What large-scale thermodynamic or dynamic properties of the atmosphere need to be considered to explain trends in clouds and precipitation? Hypothesis: Omega for shifts in patterns of cloud amounts, precipitation, and LW cloud radiative effects; LTS for changes in albedo. Changes in patterns of deep clouds and omega are connected through cloud formation in lower tropospheric convergence regions (e.g. as explicitly assumed by some closures for deep convection) and enhancement of an overturning circulation through latent heating of the large-scale environment by deep clouds (i.e. from large-scale subsidence and formation of precipitation). On the other hand, mixing in the planetary boundary layer in CanAM4 depends on the buoyancy flux and thermal structure of the lower atmosphere which explains why LTS is important for low clouds in the model. On the other hand, the latent heating associated with low clouds would be small.
+
+---++ Simulations
+
+Results from simulations with specified SST's (AMIP approach) for 3 ensemble members for the time period 1950-2009 were used (CMIP5 runs ifa, ifc, ifd).
+
+Numerous studies have shown that the representation of cloud feedbacks in GCMs causes substantial uncertainties in climate sensitivity in models. In order to improve the understanding of the role of clouds for climate, the focus of the study is on clouds, their associated radiative effects, and precipitation during the time period 1950-2008. The amount and quality of cloud observations have substantially increased over the last few years, leading to a substantially improved foundation for tests of model skill compared to earlier studies.
+
+Radiative properties of clouds and precipitation are tightly connected to each other through thermodynamic and dynamic processes. Particularly changes in the amounts of deep convective clouds can be expected to lead to coherent changes in radiative fluxes and precipitation. Taken together, changes in radiative fluxes and precipitation will therefore provide important clues about systematic changes in clouds and their feedbacks on climate.
+
+The CFMIP model intercomparison has shown that an earlier version of CanAM4 had substantial skill in simulating clouds and their radiative effects compared to other GCMs (Williams et al., 2009). We also have access to new satellite data sets from CERES and CLOUDSAT and tools that allow us to do direct comparisons with these data sets (i.e. COSP simulator tool in CanAM4) and which will allow us to look at clouds and their changes in detail, especially during the first decade of the 21st century.
+
+Parameterizations for clouds and radiation have changed substantially in CanAM4 compared to earlier model versions so a description of the modelling approach will represent a substantial part of the CanAM4 paper.
+
+---++ Mean Climatological Results
+
+* %TWISTY{showlink="Cloud Fraction vs. ISCCP D2" hidelink="Hide Cloud Fraction  vs. ISCCP D2" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/isccp_comp.png" border="1" /> %ENDTWISTY{}%
+
+This figure shows average cloud fractions over the time period of the ISCCP D2 observations (Jan 1996 - Dec 2005). Model results (left column) were computed using the COSP simulator tool in CanAM4. According to previous model intercomparisons, a common feature for all models is that they tend to underestimate the amounts of mid-level clouds compared to ISCCP D2. CanAM4 has a similar bias for mid-level clouds. Low clouds in coastal regions are particularly important for climate feedbacks in models. Models produce different trends for these highly reflective clouds in transient simulations. These types of clouds are reasonably well represented in CanAM4 compared to other models. However, biases exist, especially for their optical properties as will be shown in this study (additional figures possibly to be added for ISCCP D2 histograms from Phil Austin).
+
+* %TWISTY{showlink="Calipso Cloud Fraction (zonal mean)" hidelink="Hide Calipso Cloud Fraction (zonal mean)" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/mz_obs.png" border="1" /> %ENDTWISTY{}%
+
+* %TWISTY{showlink="Simulated Cloud Fraction (zonal mean)" hidelink="Hide Simulated Cloud Fraction (zonal mean)" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/mz_gcm.png" border="1" /> %ENDTWISTY{}%
+
+Figures above are for a comparison of zonal mean cloud fractions during the time period of the Calipso satellite data set (June 2006 - June 2009).
+
+* %TWISTY{showlink="Mean Cloud Radiative Properties and Precipitation" hidelink="Hide Mean Cloud Radiative Properties and Precipitation" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/mean_comp.png" border="1" /> %ENDTWISTY{}%
+
+This figure shows comparisons for mean Cloud Radiative Effects (CREs) and precipitation. CRE effects are also often referred to as Cloud Radiative Forcings (CRF).
+
+The top row (A and B) shows the net CRE, which is determined as the difference between the outgoing net all-sky and clear-sky radiative fluxes at TOA. The second row shows the normalized SW CRE (C and D) which was determined here as the difference between the outgoing shortwave all-sky and clear-sky fluxes at TOA divided by the incoming shortwave flux at TOA. This quantity represents a measure of the total cloud albedo. The third row (E and F) shows the longwave CRE, which is determined is the difference between the outgoing longwave all-sky and clear-sky radiative fluxes at TOA. Finally, mean preciptation rates at the surface are shown at the bottom (G and H). Results represent averages over the time periods of the observations (CERES/EBAF, Mar 2000 to Dec 2009 for A-F; GPCP, Jan 1979 to Sept 2009 for G and H).
+
+For CREs, the sign convention here is positive for downward fluxes of radiant energy (i.e. positive sign corresponds to a warming effect).
+
+Global and zonal mean results for CanAM4 agree well with observations (see table below). However, as can be seen from the figures, there are some noticeable differences on regional scales, including a lack of precipitation over the Amazon region in CanAM4.
+
+| | Net CRE (W/m2) | Norm. SW CRE | SW CRE (W/m2) | LW CRE (W/m2) | Precipitation (mm/day) |
+| CanAM4 | -19.96/-19.81 | 0.1471/0.1466 | -48.26/-48.09 | 28.30/28.29 | 2.858/2.874 |
+| Obs | -20.63/-24.35 | 0.1451/0.1537 | -47.13/-50.45 | 26.49/26.10 | 2.753/2.731 |
+
+The first number in each one of the first 4 columns refer to estimates corresponding to the CERES/EBAF data set (time period Mar 2000 to Dec 2009), the second number to the ISCCP FD data set (time period Jul 1983 to Dec 2007). For precipitation, the first number in the column refers to GPCP (time period Jan 1979 to Sep 2009), the second to CMAP (same time period).
+
+* %TWISTY{showlink="Normalized Standard Deviations" hidelink="Hide Normalized Standard Deviations" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/stddv_comp.png" border="1" /> %ENDTWISTY{}%
+
+The plots above show monthly mean standard deviations. Normalized results relative to mean results are shown. The agreement is generally good although there are some noticeable biases on regional scales which may indicate problems with the representation of microphysical processes (e.g. low standard deviation for precipitation for coastal stratus clouds in the SH).
+
+---++++++ Difference Plots
+
+* %TWISTY{showlink="Cloud Fraction GCM-ISCCP D2" hidelink="Hide Cloud Fraction  GCM-ISCCP D2" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/isccp_comp_diff.png" border="1" /> %ENDTWISTY{}%
+
+* %TWISTY{showlink="Zonal Mean Cloud Fraction GCM-Calipso" hidelink="Hide Zonal Mean Cloud Fraction GCM-Calipso" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/mz_diff.png" border="1" /> %ENDTWISTY{}%
+
+---++++++ Comparison with Published Results
+
+* %TWISTY{showlink="Model intercomparison for cloud fraction (Zhang et al., 2005)" hidelink="Hide Model intercomparison for cloud fraction (Zhang et al., 2005)" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/zhang_fig.png" border="1" /> %ENDTWISTY{}%
+
+---++ Variability and Trends
+
+Clouds and precipitation are variable over a wide range of time scales. The seasonal variability is particularly strong and can be exploited to test the response of simulated clouds and precipitation to changes in solar forcing. Over multi-decadal time scales, changes in climate and feedbacks between climate and clouds are expected to lead to changes in the radiative properties of clouds and precipitation. Compared to seasonal variability, multi-decadal changes are more suble, with rather uncertain sign and magnitude of the changes. Both of these aspects of variability will be addressed in the following.
+
+* %TWISTY{showlink="Seasonal Differences for JJA-DJF" hidelink="Hide Seasonal Differences for JJA-DJF" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/season_comp.png" border="1" /> %ENDTWISTY{}%
+
+Seasonal differences in CREs and precipitation in the figure above were determined as the difference of seasonal mean results for JJA and DJF during the time period of the observations. Both the model results and observations exhibit very coherent seasonal differences, with very good correlation between net, SW, and LW CREs and precipitation in the tropics. Differences in the extratropics are associated with processes predominantly involving stratiform clouds, which respond somewhat differently to changes in solar forcing than convective clouds. Simulated and observed seasonal differences are generally very similar, which provides evidence for a realistic representation of feedbacks between clouds and climate for this particular type of forcing.
+
+* %TWISTY{showlink="Simulated Trends vs. Observations (Radiative Properties)" hidelink="Hide Simulated Trends vs Observations (Radiative Properties)" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/ts_td_cre_comp.png" border="1" /> %ENDTWISTY{}%
+
+Annually averaged anomalies for cloud radiative effects are shown (i.e. the mean seasonal cycle was removed for these results). A sliding average was performed using monthly mean results from the individual data sets.
+
+The black line in the figure above is the ensemble mean result. Gray lines (only partially visible) are the results from the individual members of the ensemble. Observations from CERES/EBAF are shown in red, observations from ISCCP-FD in blue. Thick straight lines refer to linear trends over the time period common to all data sets (i.e. Mar 2000 to Jul 2007) whereas thick dashed lines refer to linear trends over the entire time periods for each data set.
+
+Over the time period considered in this study, there are significant linear trends in the annual and global mean simulated CRE anomalies (A, C, and E). The SW and LW CRE both tend to counteract the warming trend over this time period, with similar contributions from SW and LW CREs in terms of the magnitude of the change (slopes are -0.16 W/m2/decade for the net CRE, -0.085 W/m2 for the SW CRE, and -0.077 W/m2 for the LW CRE).
+
+Satellite observations of TOA radiative fluxes are available from CERES/EBAF after Mar 2003. The time period of the comparison appears to be too short to capture multi-decadal trends in CREs. According to figure, simulation results and CERES observations agree regarding the sign of the trends. Anomalies from ISCCP show substantial discontinuities and are otherwise much more variable than anomalies from the other data sets. Trends for this data set are opposite during this time period than trends in the other data sets. However, there are some notable differences for individual members of the ensemble, indicating that internal, unforced climate variability is considerable for clouds at these time scales. Results are sensitive to the exact time period that is selected for the trend analysis.
+
+The simulated trends over this time period are smaller than the trends over the 60 year time period. Over the time period of the comparisons, the normalized SW CRE decreases according to CERES whereas the model produces an increasing trend over the entire time period (see above). In contrary, ISCCP-FD produces a strongly increasing trend. A notable discontinuity occurs at ca. 2000.
+
+* %TWISTY{showlink="Simulated Trends vs. Observations (Precip)" hidelink="Hide Simulated Trends vs Observations (Precip)" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/ts_td_pcp_comp.png" border="1" /> %ENDTWISTY{}%
+
+Simulated precipitation rates are decreasing during the first few decades and are increasing over the last few decades of the simulation (A). Overall, changes in global mean precipitation are small over this time period (+0.0088 mm/day/decade). However, there is a noticeable decrease in global mean precipitation rates over land (+0.014 mm/day/decade, E). Precipitation over the ocean increases slightly (+0.0038 mm/day/decade, C).
+
+Observations for total global mean precipitation and precipitation and over the ocean are from GPCP (blue, time period Jan 1979 to Sept 2009) and CMAP (green, same time period). Observations for precipitation over land are also available from GHCN (red, for the entire time period). The agreement between model results and observations is rather good over land, both in terms of trends and variability. However, according to GPCP and CMAP, the variability in precipitation is higher over the ocean and in the global mean than is simulated by the model. The reductions in precipitation for GPCP at high latitudes in the northern hemisphere are regionally confined to the North Atlantic. This region can be expected to be affected by sea ice and so satellite retrievals of precipitation in GPCP may be less reliable at these latitudes. There are large reductions in precipitation according to CMAP which are mainly explained by changes in the tropics. GHCN agrees very well with the simulation results. Increases in the equatorial region and at latitudes &gt; 40N are well captured by the model. Comparisons of zonal mean trends at high latitudes in the NH are generally more robust given the greater amount of observational data which is available there compared to regions at lower latitudes, especially in the SH.
+
+Note the local minimum in precip after 1991 which is related to the eruption of Pinatubo in June 1991. This feature seems to be well captured.
+
+* %TWISTY{showlink="Simulated Trends (zonal mean)" hidelink="Hide Simulated Trends (zonal mean)" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/td_modl.png" border="1" /> %ENDTWISTY{}%
+
+Zonally averages of the simulated trends over the time period 1950-2009 are rather different from the trends over the shorter time periods used above. The longer-term simulated trends give evidence for very coherent changes in the tropics which can be described as general shift in the activity of clouds towards the south over the time period of the simulation. Although this trend is less apparent for the net CRE because of rather subtle cancellation of contributions from SW and LW CREs. Regionally, increases in cloud activity are large in the western Indian Ocean and western tropical Pacific, consistent with an overall acceleration of the vertical overturning circulation over the tropical Pacific as indicated by changes in omega (not shown) - it's not clear whether this is consistent with what others have found (probably not - see Zhang et al., 2006)? Changes in Walker circulation: Vecchi et al. (2006).
+
+Other relevant papers for cloud feedbacks: FAT hypothesis (Zelinka and Hartmann, 2010), thermostat hypothesis (Ramanathan and Collins, 1991), iris hypothesis (Lindzen et al., 2001), comparisons with observations (Del Genio et al., 2005). Comparisons with observations: Norris (2005), Fotiadi et al. (2005), Warren et al. (2007) , Eleftheratos et al. (2007), Karlsson et al. (2008), Heidinger et al. (2008), Trenberth et al. (2009, 2010).
+
+---++++++ Comparison with Published Results
+
+* %TWISTY{showlink="Precipitation Trends: AR4, Chapter 9" hidelink="Hide Precipitation Trends: AR4, Chapter 9" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/ipcc_ar4_pcp.png" border="1" /> %ENDTWISTY{}%
+
+* %TWISTY{showlink="Precipitation Trends: Zhang et al., 2007, Nature" hidelink="Hide Precipitation Trends: Zhang et al., 2007, Nature" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/nature06025_fig.png" border="1" /> %ENDTWISTY{}%
+
+---++ Response of Clouds and Precipitation to Changes in Large-Scale Atmospheric Thermodynamic and Dynamic Properties
+
+Past studies on clouds and their feedbacks to climate either considered relationships between clouds and large-scale vertical velocity (Bony et al., 2004; WIlliams et al., 2006; Medeiros et al., 2009), surface temperature (Clement et al., 2009), or lower tropospheric stability (WIlliams et al., 2006; Medeiros et al., 2009). Some authors pointed out that no simple relationships between these variables and cloud properties such as cloud fraction, radiative forcings, and precipitation exist. There does not seem to be a consensus yet whether clouds should be preferentially analyzed based one or the other variable (e.g. Broccoli, 2020).
+
+* %TWISTY{showlink="Correlations with Omega" hidelink="Hide Correlations with Omega" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/corr_omeg.png" border="1" /> %ENDTWISTY{}%
+
+Monthly mean anomalies were correlated with vertical velocities at 500hPa from the model (left column) and from observations (right column). For the observations, 500 hPa vertical velocities from ERA Interim were used. There is generally good agreement between model results and observations, giving evidence for relatistic relationships between simulated clouds and large-scale atmosperic dynamics in CanAM4. However, the net CRE is strongly anti-correlated with omega over Greenland and Antarctica according to CanAM4, mainly because of the LW contribution to the net CRE. The observations generally produce much weaker relationships between the clouds and omega in these regions, pointing at potential problems in the model with the representation of deep clouds in these regions.
+
+According to model results and observations, the normalized SW CRE (and therefore SW CRE) is strongly anti-correlated with omega throughout large portions of the subtropics. This largely explains the positive correlations for the net CRE in these regions. However, correlations are rather weak in regions that are associated with coastal stratocumulus, which cause a considerable portion of the SW CRE. These clouds tend to form under a capping inversion in areas of large subsidence. According to the results here, omega is not a good predictor for SW CRE in regions of high subsidence. This is in contrast to work by Bony et al. which focused on differences in cloud radiative fluxes between models and observations in regions with large subsidence.
+
+The LW CRE and precipitation are both anti-correlated with omega for most regions on the globe. This is particularly true in regions that are strongly affected by deep convection, i.e. in the equatorial regions. Results are largely uncorrelated in subtropical subsidence regions, where amounts of precipitation and deep convection are low.
+
+A partial cancellation of SW and LW CREs in regions of deep convection implies that the net CRE is only relatively weakly correlated with omega.
+
+Changes in simulated precipitation patterns and LW CRE over the time period 1950-2009 agree very well with simulated changes in omega patterns over this time period. The very good and realistic correlation between these variables provides further evidence that changes in precipitation and deep clouds over this time period are mainly related to shifts in atmospheric circulation. In particular, reductions in precipitation over land appear to be caused by increasing subsidence over land during this time period (do we know how the dynamic may change in the future?).
+
+* %TWISTY{showlink="Correlations with Lower Tropospheric Stability" hidelink="Hide Correlations with Lower Tropospheric Stability" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/corr_lts.png" border="1" /> %ENDTWISTY{}%
+
+In the global mean, correlations between lower tropospheric stability (LTS, i.e. difference between potential temperatures at 700hPa and 1000hPa) and net cloud CRE relatively weak in observations and results from CanAM4. However, a strong positive correlation is found between the normalized SW CRE and LTS in subtropical subsidence regions. Evidently, the LTS is a much better predictor of cloud feedbacks than omega in these regions (see previous figure).
+
+The maxima in correlations for normalized SW CRE in subsidence regions coincide with regions with increasing LTS during the time period 1950-2009. This seems to explain at least part of the increase in SW CRE during this time period (should we show these patterns?).
+
+Overall, results presented here provide evidence for realistic relationships between clouds and important large-scale dynamic and thermodynamic properties of the atmosphere, despite some shortcomings on regional scales. This provides confidence that broad features of cloud feedbacks on climate are realistically represented in CanAM4.
+
+Here we could add some results between correlations SST/clouds. However, these correlations are generally weaker than the above so I am not sure if this would be meaningful/necessary?
+
+---++ Appendix: More results
+
+Regional trends are shown here:
+
+* %TWISTY{showlink="Trend in simulated precipitation 1950-2008 " hidelink="Hide Trend in simulated precipitation 1950-2008" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/pcp_modl_195001_200812.y.mon.ano.slope1.ccrn.-1._1..png" border="1" /> %ENDTWISTY{}%
+
+* %TWISTY{showlink="Trend in simulated vertical velocity (omega) at 500 hPa 1950-2008 " hidelink="Hide Trend in simulated vertical velocity (omega) at 500 hPa 1950-2008" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/omeg_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.01_0.01.png" border="1" /> %ENDTWISTY{}%
+
+* %TWISTY{showlink="Trend in simulated mean sea level pressure 1950-2008 " hidelink="Hide Trend in simulated mean sea level pressure 1950-2008" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/pmsl_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.5_0.5.png" border="1" /> %ENDTWISTY{}%
+
+The same results, using logarithmic scales:
+
+* %TWISTY{showlink="Trend in simulated precipitation 1950-2008 " hidelink="Hide Trend in simulated precipitation 1950-2008" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/pcp_modl_195001_200812.y.mon.ano.slope1.ccrn.-1.024_1.024_log.png" border="1" /> %ENDTWISTY{}%
+
+* %TWISTY{showlink="Trend in simulated vertical velocity (omega) at 500 hPa 1950-2008 " hidelink="Hide Trend in simulated vertical velocity (omega) at 500 hPa 1950-2008" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/omeg_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.01_0.01_log.png" border="1" /> %ENDTWISTY{}%
+
+* %TWISTY{showlink="Trend in simulated mean sea level pressure 1950-2008 " hidelink="Hide Trend in simulated mean sea level pressure 1950-2008" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/pmsl_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.5_0.5_log.png" border="1" /> %ENDTWISTY{}%
+
+Here are comparisons with GHCN observations (same logarithmic scale as above):
+
+* %TWISTY{showlink="Trend in simulated precipitation 1950-2008 " hidelink="Hide Trend in simulated precipitation 1950-2008" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/pcp_ghcn_195001_200812.y.mon.ano.slope1.ccrn.-1.024_1.024.png" border="1" /> %ENDTWISTY{}%
+
+* %TWISTY{showlink="Trend in observed precipitation 1950-2008 " hidelink="Hide Trend in observed precipitation 1950-2008" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/pcp_ghcn_195001_200812.x.mon.ano.slope1.ccrn.-1.024_1.024.png" border="1" /> %ENDTWISTY{}%
+
+relevant papers: Rotstayn and Lohmann (2002), Chung and Ramanathan (2006), Kang, Fyfe, et al. (2010), Held and Soden (2006)
+
+Here are comparisons with observations for CanESM2 (runs IGM+ICA, IGL+ICE, IDE+IEW) instead of the AMIP runs:
+
+* %TWISTY{showlink="Simulated Trends vs. Observations (Radiative Properties)" hidelink="Hide Simulated Trends vs Observations (Radiative Properties)" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/ts_td_cre_cm_comp.png" border="1" /> %ENDTWISTY{}%
+
+* %TWISTY{showlink="Simulated Trends vs. Observations (Precip)" hidelink="Hide Simulated Trends vs Observations (Precip)" remember="on"}% <br /> <img width="800" alt="" src="%ATTACHURL%/ts_td_cm_pcp_comp.png" border="1" /> %ENDTWISTY{}%
+
+-- Main.KnutVonSalzen - 2010-12-06
+
+%META:FILEATTACHMENT{name="isccp_comp.ps" attachment="isccp_comp.ps" attr="" comment="Mean Cloud Fractions" date="1290121063" path="isccp_comp.ps" size="6431916" stream="isccp_comp.ps" tmpFilename="/tmp/muaJZCtcPA" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="isccp_comp.png" attachment="isccp_comp.png" attr="" comment="Mean Cloud Fractions (ISCCP)" date="1291246704" path="isccp_comp.png" size="938007" stream="isccp_comp.png" tmpFilename="/tmp/O4briuPO1M" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="mean_comp.png" attachment="mean_comp.png" attr="" comment="Mean CRE and Precip" date="1291246868" path="mean_comp.png" size="994604" stream="mean_comp.png" tmpFilename="/tmp/TFGXNcqIGo" user="KnutVonSalzen" version="3"}%
+%META:FILEATTACHMENT{name="season_comp.png" attachment="season_comp.png" attr="" comment="Differences JJA-DJF" date="1291246843" path="season_comp.png" size="988642" stream="season_comp.png" tmpFilename="/tmp/9k4SWdw9jo" user="KnutVonSalzen" version="3"}%
+%META:FILEATTACHMENT{name="corr_omeg.png" attachment="corr_omeg.png" attr="" comment="Correlations with Omega" date="1291246542" path="corr_omeg.png" size="1203722" stream="corr_omeg.png" tmpFilename="/tmp/DSeoXjFt37" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="corr_lts.png" attachment="corr_lts.png" attr="" comment="Correlations with Lower Tropospheric Stability" date="1291246518" path="corr_lts.png" size="1344507" stream="corr_lts.png" tmpFilename="/tmp/Z1P5hzeg4_" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="ts_modl.png" attachment="ts_modl.png" attr="" comment="Simulated Trends" date="1291246090" path="ts_modl.png" size="204568" stream="ts_modl.png" tmpFilename="/tmp/FyDUsZLZA7" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="td_modl.png" attachment="td_modl.png" attr="" comment="Simulated Trends (zonal)" date="1291246123" path="td_modl.png" size="166859" stream="td_modl.png" tmpFilename="/tmp/YULe5bhZLP" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="ts_td_cre_comp.png" attachment="ts_td_cre_comp.png" attr="" comment="Simulated vs. Observed Trends (Radiative Properties)" date="1291398564" path="ts_td_cre_comp.png" size="219867" stream="ts_td_cre_comp.png" tmpFilename="/tmp/Dda5higF4y" user="KnutVonSalzen" version="3"}%
+%META:FILEATTACHMENT{name="ts_td_pcp_comp.png" attachment="ts_td_pcp_comp.png" attr="" comment="Simulated vs. Observed Trends (Precipitation)" date="1291398531" path="ts_td_pcp_comp.png" size="244238" stream="ts_td_pcp_comp.png" tmpFilename="/tmp/Drg5hrs7Xo" user="KnutVonSalzen" version="3"}%
+%META:FILEATTACHMENT{name="ipcc_ar4_pcp.png" attachment="ipcc_ar4_pcp.png" attr="" comment="AR4 Precip" date="1290125741" path="ipcc_ar4_pcp.png" size="975290" stream="ipcc_ar4_pcp.png" tmpFilename="/tmp/IHgs0BMRlp" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="nature06025_fig.png" attachment="nature06025_fig.png" attr="" comment="Nature paper Precip" date="1290125792" path="nature06025_fig.png" size="27883" stream="nature06025_fig.png" tmpFilename="/tmp/Fm7YR5kOZl" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="zhang_fig.png" attachment="zhang_fig.png" attr="" comment="" date="1290204578" path="zhang_fig.png" size="461450" stream="zhang_fig.png" tmpFilename="/tmp/Y_VnN0mm4V" user="KnutVonSalzen" version="2"}%
+%META:FILEATTACHMENT{name="pmsl_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.5_0.5.png" attachment="pmsl_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.5_0.5.png" attr="" comment="PMSL trend" date="1290626392" path="pmsl_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.5_0.5.png" size="154188" stream="pmsl_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.5_0.5.png" tmpFilename="/tmp/ujIutfsnEx" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="omeg_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.01_0.01.png" attachment="omeg_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.01_0.01.png" attr="" comment="omega trend" date="1290626430" path="omeg_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.01_0.01.png" size="130615" stream="omeg_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.01_0.01.png" tmpFilename="/tmp/r_gmPLYBvr" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pcp_modl_195001_200812.y.mon.ano.slope1.ccrn.-1._1..png" attachment="pcp_modl_195001_200812.y.mon.ano.slope1.ccrn.-1._1..png" attr="" comment="Precip trend" date="1290626456" path="pcp_modl_195001_200812.y.mon.ano.slope1.ccrn.-1._1..png" size="120322" stream="pcp_modl_195001_200812.y.mon.ano.slope1.ccrn.-1._1..png" tmpFilename="/tmp/s4QDc98ld_" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pmsl_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.5_0.5_log.png" attachment="pmsl_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.5_0.5_log.png" attr="" comment="PMSL trend (log)" date="1290635309" path="pmsl_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.5_0.5_log.png" size="167878" stream="pmsl_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.5_0.5_log.png" tmpFilename="/tmp/LL5EyGCcGh" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="omeg_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.01_0.01_log.png" attachment="omeg_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.01_0.01_log.png" attr="" comment="omega trend (log)" date="1290635335" path="omeg_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.01_0.01_log.png" size="240577" stream="omeg_modl_195001_200812.y.mon.ano.slope1.ccrn.-0.01_0.01_log.png" tmpFilename="/tmp/0uy1QXt9pI" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pcp_modl_195001_200812.y.mon.ano.slope1.ccrn.-1.024_1.024_log.png" attachment="pcp_modl_195001_200812.y.mon.ano.slope1.ccrn.-1.024_1.024_log.png" attr="" comment="Precip trend (log)" date="1290635361" path="pcp_modl_195001_200812.y.mon.ano.slope1.ccrn.-1.024_1.024_log.png" size="230715" stream="pcp_modl_195001_200812.y.mon.ano.slope1.ccrn.-1.024_1.024_log.png" tmpFilename="/tmp/7IrC_wpIPe" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pcp_ghcn_195001_200812.x.mon.ano.slope1.ccrn.-1.024_1.024.png" attachment="pcp_ghcn_195001_200812.x.mon.ano.slope1.ccrn.-1.024_1.024.png" attr="" comment="PMSL trend (log) - from GHCN" date="1290636490" path="pcp_ghcn_195001_200812.x.mon.ano.slope1.ccrn.-1.024_1.024.png" size="165982" stream="pcp_ghcn_195001_200812.x.mon.ano.slope1.ccrn.-1.024_1.024.png" tmpFilename="/tmp/acsF2karDW" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pcp_ghcn_195001_200812.y.mon.ano.slope1.ccrn.-1.024_1.024.png" attachment="pcp_ghcn_195001_200812.y.mon.ano.slope1.ccrn.-1.024_1.024.png" attr="" comment="Precip trend (log) - from CanAM4" date="1290636547" path="pcp_ghcn_195001_200812.y.mon.ano.slope1.ccrn.-1.024_1.024.png" size="160443" stream="pcp_ghcn_195001_200812.y.mon.ano.slope1.ccrn.-1.024_1.024.png" tmpFilename="/tmp/t3YIxG2RdK" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="ccc_cards" attachment="ccc_cards" attr="" comment="Calipso Cloud Fraction" date="1291246304" path=".ccc_cards" size="16" stream=".ccc_cards" tmpFilename="/tmp/GATfonpz9u" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="mz_obs.png" attachment="mz_obs.png" attr="" comment="Calipso Cloud Fraction" date="1291246387" path="mz_obs.png" size="21897" stream="mz_obs.png" tmpFilename="/tmp/PGtdyP3uLe" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="mz_gcm.png" attachment="mz_gcm.png" attr="" comment="CanAM4 Cloud Fraction" date="1291246410" path="mz_gcm.png" size="22352" stream="mz_gcm.png" tmpFilename="/tmp/xgCvk3buru" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="stddv_comp.png" attachment="stddv_comp.png" attr="" comment="Standard deviations" date="1291665840" path="stddv_comp.png" size="920931" stream="stddv_comp.png" tmpFilename="/tmp/pgGRI2MWpB" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="ts_td_cre_cm_comp.png" attachment="ts_td_cre_cm_comp.png" attr="" comment="CRE comparisos (coupled model)" date="1291677467" path="ts_td_cre_cm_comp.png" size="222943" stream="ts_td_cre_cm_comp.png" tmpFilename="/tmp/AWITQZIJ4q" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="ts_td_cm_pcp_comp.png" attachment="ts_td_cm_pcp_comp.png" attr="" comment="PCP comparison (coupled model)" date="1291677533" path="ts_td_cm_pcp_comp.png" size="240827" stream="ts_td_cm_pcp_comp.png" tmpFilename="/tmp/MWs4dAuoTW" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="mz_diff.png" attachment="mz_diff.png" attr="" comment="CanAM4 - Calipso" date="1291764562" path="mz_diff.png" size="21805" stream="mz_diff.png" tmpFilename="/tmp/FDC8e8I_lE" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="isccp_comp_diff.png" attachment="isccp_comp_diff.png" attr="" comment="CanAM4 - ISCCP D2" date="1291764626" path="isccp_comp_diff.png" size="1130302" stream="isccp_comp_diff.png" tmpFilename="/tmp/ix9BJilVeB" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="corr_comp_tmon6.png" attachment="corr_comp_tmon6.png" attr="" comment="Correlation pcp for CanAM4, 8 models from AR4, and obs" date="1297100308" path="corr_comp_tmon6.png" size="104730" stream="corr_comp_tmon6.png" tmpFilename="/tmp/2J7KmSG0ZM" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pcp_mlt10_ar4_198001_199912.ts.l.mon.ano.png" attachment="pcp_mlt10_ar4_198001_199912.ts.l.mon.ano.png" attr="" comment="PCP time series for land. CanAM4 (black - mean, gray - ensemble members) vs. 8 models from AR4 and obs (dashed lines - GCHN, GPCP)" date="1297100658" path="pcp_mlt10_ar4_198001_199912.ts.l.mon.ano.png" size="81688" stream="pcp_mlt10_ar4_198001_199912.ts.l.mon.ano.png" tmpFilename="/tmp/3y_LWhOL2L" user="KnutVonSalzen" version="1"}%
+%META:FILEATTACHMENT{name="pcp_mlt10_ar4_198001_199912.ts.mon.ano.png" attachment="pcp_mlt10_ar4_198001_199912.ts.mon.ano.png" attr="" comment="PCP time series CanAM4 (black - mean, gray - ensemble members) vs. 8 models from AR4 and obs (dashed line - GPCP)" date="1297100731" path="pcp_mlt10_ar4_198001_199912.ts.mon.ano.png" size="65597" stream="pcp_mlt10_ar4_198001_199912.ts.mon.ano.png" tmpFilename="/tmp/dLx5YeZhOP" user="KnutVonSalzen" version="1"}%

@@ -1,0 +1,32 @@
+%META:TOPICINFO{author="VivekArora" date="1219786418" format="1.1" reprev="1.5" version="1.5"}%
+%META:TOPICPARENT{name="CarbonClimate"}%
+---+++ Contents of CTEM's Run Time Diagnostics (RTD) file   
+
+*Go back to* *[[CarbonClimate][Coupled Carbon Climate Simulations]]* *Page* 
+
+Globally averaged annual values of following variables are saved in CTEM's RTD file. 
+
+*Click here for an <a href="http://www.cccma.ec.gc.ca/~varora/carbon_twiki/ctem_rtd.txt">example ggstat</a> from CTEM's RTD file*.
+
+| <br /> | <b>Variable Name<br /></b> | *Type* | *Direction* |
+| 1<br /> | Vegetation biomass (Pg C) | Amount<br /> | <br /> |
+| 2<br /> | Litter mass (Pg C) | Amount<br /> | <br /> |
+| 3<br /> | Soil carbon mass (Pg C) | Amount<br /> | <br /> |
+| 4<br /> | Net primary productivity (Pg C/yr) | Flux<br /> | +ve down<br /> |
+| 5<br /> | Net ecosystem productivity (Pg C/yr) | Flux<br /> | +ve down |
+| 6<br /> | Autotrophic respiration (Pg C/yr) | Flux<br /> | +ve up|
+| 7<br /> | Gross primary productivity (Pg C/yr) | Flux<br /> | +ve down |
+| 8<br /> | Net biome productivity / *Net land-atmosphere flux* (Pg C/yr) | Flux<br /> | +ve down |
+| 9<br /> | Land use change vegetation combustion emissions (Pg C/yr) | Flux<br /> | +ve up|
+| 10<br /> | Land use change litter inputs (Pg C/yr) | Flux<br /> | +ve transfer|
+| 11<br /> | Land use change soil carbon inputs (Pg C/yr) | Flux<br /> | +ve transfer|
+| 12<br /> | Soil carbon respiration (Pg C/yr) | Flux<br /> | +ve up|
+| 13<br /> | Litter to soil carbon transfer (Pg C/yr) | Flux<br /> | +ve down |
+| 14<br /> | Litter fall (Pg C/yr) | Flux<br /> | +ve down |
+| 15<br /> | Litter respiration (Pg C/yr) | Flux<br /> | +ve up|
+| 16<br /> | *Anthropogenic emissions* (Pg C/yr) | Flux<br /> | +ve up|
+| 17<br /> | *Net ocean-atmosphere CO2 flux* (Pg C/yr) | Flux<br /> | +ve down |
+| 18<br /> | Atmospheric C burden (Pg C) | Amount<br /> | <br /> |
+| 19<br /> | Net CO2 flux entering atmosphere (Pg C/yr)  (8+16+17)| Flux<br /> | +ve up |
+| 20<br /> | *Surface CO2 concentration*  (ppmv) | Amount<br /> | <br /> |
+| 21<br /> | *Screen (2m) temperature* (Celcius) <br>| Quantity<br /> | <br /> |

@@ -1,0 +1,28 @@
+%META:TOPICINFO{author="DanielRobitaille" date="1158698126" format="1.0" version="1.1"}%
+%META:TOPICPARENT{name="DanielRobitaille"}%
+---+++ My CGCM Runs
+<verbatim> 
+
+ drc001 t47 gcm13e CGCM3.1c/rev001  CGCM3.1 version 2 (repeat of dr081_2250)
+ drc002 t47 gcm13e CGCM3.1c/rev002  modifications to cpl_send and cpl_recv for multi-level MPI calls
+ drc003 t47 gcm13e CGCM3.1c/rev003  updated the ogcm to the latest Kos/Warren merged code (lmbmod July 19th 2005)
+ drc004 t47 gcm13e CGCM3.1c/rev003  now use Pre-industrial GHG in agcm; restarts: mc_ym_2850_m12)
+ drc005 t47 gcm13e CGCM3.1c/rev003  tested with original Charles + Mike Lazare updates (using mc_ym_2850_m12 restarts)
+ drc006 t47 gcm13e agcm only runs using Charles + Mike Lazare updates starting for initial conditions (1-year run)
+ drc007 t47 gcm13e CGCM3.1c/rev004  Charles + Mike Lazare updates using ma_drc006_001_m12 restarts
+ drc008 t47 gcm13e CGCM3.1c/rev005  Add agcm-coupler mpi calls for pmsl/ofsg/swmx
+ drc009 t47 gcm13e agcm only runs using Charles + Mike Lazare updates starting for initial conditions (1-year run) and with removal of wrong pkzeros in updates (as in drc006)
+ drc010 t47 gcm13e CGCM3.1c/rev006	test of multi-level MPI
+================================================================================================
+ drc011 t47 gcm13e agcm only run. same as drc009 but with a modified upgrade for %i oifprp4.135 
+ drc012 t47 gcm13e CGCM3.1c/rev007  Transfers xco2/fc02 between coupler/agcm
+ drc013 t47 gcm13e CGCM3.1c/rev008  Merge in the coupler code from Kos to pass/interpolate/and save to cd various fields
+ drc014 t47 gcm13e CGCM3.1c/rev009  bug fixes version drc013 (lon/lat was used instead of olon/olat for some carbon fields)
+ drc015 t47 gcm13e CGCM3.1c/rev010  replaced a2ogridt and a2ogridu by a more general a2ogrid and removed udrreadogi since official readogi is now correct
+ drc016 t47 gcm13e CGCM3.1c/rev011  introduce code to limit interpolations in a2ogrid (for use with SICN)
+ drc017 t47 gcm13e CGCM3.1c/rev012  added CPP option bio_Fe_mask to read the iron mask file
+ drc018 t47 gcm13e CGCM3.1c/rev013  replace CPP option carbon by biotic to turn on full ogcm carbon
+ drc019 t47 gcm13e CGCM3.1c/rev014  New ogcm version from Kos using dtts=86400
+
+</verbatim>
+

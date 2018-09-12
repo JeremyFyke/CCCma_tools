@@ -1,0 +1,9 @@
+%META:TOPICINFO{author="SlavaKharin" date="1163038076" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="DiagnosticsMeetings"}%
+<verbatim>
+ccc seasdev tsin tscyc tsdev <<CARD
+C* SEASDEV    5
+CARD
+</verbatim>
+
+-- Main.SlavaKharin - 24 Oct 2006

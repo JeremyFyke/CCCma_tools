@@ -1,0 +1,44 @@
+%META:TOPICINFO{author="LarrySolheim" date="1226351063" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="LarrySolheim"}%
+---++ CPP Directives (AIX specific)
+All cpp directive lines must begin with a # (pound sign) followed by zero or more spaces, then a directive keyword, then (possibly) names, tokens etc. These directives are:
+
+   * *#define* Name !TokenString<BR>  Replaces subsequent instances of Name with !TokenString. If !TokenString is missing then Name is set to 1 (true).
+   * *#define* Name(Argument,...,Argument) !TokenString<BR>
+   Replaces subsequent instances of the sequence Name (Argument, . . . ,Argument) with !TokenString, where each occurrence of an Argument in !TokenString is replaced by the corresponding token in the comma-separated list. Note that there must not be any space between Name and the left parenthesis.
+   * *#undef* Name<BR>Ignores the definition of Name from this point on.
+   * *#include* "File" or #include <File><BR>
+   Includes at this point the contents of File, which cpp then processes. If you enclose File in " " (double quotation marks) the cpp command searches first in the directory of InFile, second in directories named with the -I flag, and last in directories on a standard list. If you use the <File> notation, the cpp command searches for File only in the standard directories. It does not search the directory in which InFile resides.
+   * *#line* Number ["File"]<BR>
+   Causes the implementation to behave as if the following sequence of source lines begins with a source line that has a line number as specified by Number. If File is supplied, the presumed name of the file is changed to be File.
+   * *#error* !TokenString<BR>Produces a diagnostic message that includes !TokenString.
+   * *#pragma* !TokenString<BR>An implementation-defined instruction to the compiler.
+   * *#endif* <BR>Ends a section of lines begun by a test directive (#if, #ifdef, or #ifndef). Each test directive must have a matching #endif.
+   * *#ifdef* Name<BR>Places the subsequent lines in the output only if:<BR>
+   Name has been defined by a previous #define<BR>
+   OR<BR>
+   Name has been defined by the -D flag,<BR>
+   OR<BR>
+   Name is a special name recognized by the cpp command,<BR>
+   AND<BR>
+   Name has not been undefined by an intervening #undef,<BR>
+   OR<BR>
+   Name has not been undefined with the -U flag.
+   * *#ifndef* Name<BR>
+   Places the subsequent lines in the output only if:<BR>
+   Name has never been defined by a previous #define,<BR>
+   AND<BR>
+   Name is not a special name recognized by the cpp command,<BR>
+   OR<BR>
+   Name has been defined by a previous #define but it has been undefined by an intervening #undef,<BR>
+   OR<BR>
+   Name is a special name recognized by the cpp command, but it has been undefined with the -U flag.
+   * *#if* Expression<BR>
+   Places subsequent lines in the output only if Expression evaluates to nonzero. All the binary nonassignment C operators, the ?: operator, and the unary -, !, and - operators are legal in Expression. The precedence of the operators is the same as that defined in the C Language. There is also a unary operator defined, which can be used in Expression in these two forms: defined (Name) or defined Name. This allows the utility of #ifdef and #ifndef in a #if directive. Only these operators, integer constants, and names that are known by cpp should be used in Expression. The sizeof operator is not available.
+   * *#elif* Expression<BR>
+   Places subsequent lines in the output only if the expression in the preceding #if or #elif directive evaluates to false or is undefined, and this Expression evaluates to true.
+   * *#else* <BR>
+   Places subsequent lines in the output only if the expression in the preceding #if or #elif directive evaluates to false or is undefined (and hence the lines following the #if and preceding the #else have been ignored). Each test directive's condition is checked in order. If it evaluates to false (0), the group that it controls is skipped. Directives are processed only through the name that determines the directive in order to keep track of the level of nested conditionals; the rest of the directives' preprocessing tokens are ignored, as are the other preprocessing tokens in the group. Only the first group whose control condition evaluates to true (nonzero) is processed. If none of the conditions evaluates to true, and there is a #else directive, the group controlled by the #else is processed; lacking a #else directive, all the groups until the #endif are skipped.
+----
+
+-- Main.LarrySolheim - 10 Nov 2008

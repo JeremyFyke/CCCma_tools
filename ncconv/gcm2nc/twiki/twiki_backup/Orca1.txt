@@ -1,0 +1,33 @@
+%META:TOPICINFO{author="DuoYang" date="1452821715" format="1.1" version="1.3"}%
+%META:TOPICPARENT{name="NEMODoc"}%
+---++++ NEMO 3.4
+
+*[[orca1conf][Configuration]]*: mainly based on the configuration and input data from [[http://www.noc.soton.ac.uk/nemo/?page=main][NOCS]] except the namelists that do not exist there.
+
+*[[%ATTACHURL%/ncq_mpitasks.pdf][A figure for the optimal number of the MPI tasks and domain decompositions.pdf]]*
+
+*[[runs][Runs]]*: some selected data are transfered to  /rb40/data/ORCA/ORCA1.
+
+*[[todolist][ORCA1 to-do list]]* 
+
+<br />
+
+---++++ NEMO 3.4.1
+
+*[[runs1][Runs]]*
+
+<br />
+
+---++++ ccc_nemo_v0.1-cice5.0_v1.0 (based on NEMO 3.4.1)
+
+*[[runs2][Runs]]*
+
+<br />
+
+---++++ NEMO 3.6_STABLE
+
+*[[runs3][Runs]]*
+
+-- Main.DuoYang - 2013-05-10
+
+%META:FILEATTACHMENT{name="ncq_mpitasks.pdf" attachment="ncq_mpitasks.pdf" attr="" comment="" date="1368213018" path="ncq_mpitasks.pdf" size="48066" stream="ncq_mpitasks.pdf" tmpFilename="/tmp/FCUKQXaUXI" user="DuoYang" version="1"}%

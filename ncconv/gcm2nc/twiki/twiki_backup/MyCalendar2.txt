@@ -1,0 +1,55 @@
+%META:TOPICINFO{author="LarrySolheim" date="1196989434" format="1.1" reprev="1.4" version="1.4"}%
+%META:TOPICPARENT{name="StartPage"}%
+_Please see PluginsPage for an explanation of how the "My<nop>Calendar" plugin works_ <br>
+[[MyCalendar][To Calendar for Lab Use]]
+---++Calendars for Equipment Reservation - LCD projectors, travel laptops, etc.
+
+%TWISTY{showlink="Table of Contents..."}% %TOC% %ENDTWISTY%
+
+---+++October 2007
+%CALENDAR{month="10" year="2007" bgcolor="white" showweekdayheaders="1"}%
+
+---+++November 2007
+%CALENDAR{month="11" year="2007" bgcolor="white" showweekdayheaders="1"}%
+
+---+++December 2007
+%CALENDAR{month="12" year="2007" bgcolor="white" showweekdayheaders="1"}%
+
+---+++January 2008
+%CALENDAR{month="1" year="2008" bgcolor="white" showweekdayheaders="1"}%
+
+---+++February 2008
+%CALENDAR{month="2" year="2008" bgcolor="white" showweekdayheaders="1"}%
+
+---+++March 2008
+%CALENDAR{month="3" year="2008" bgcolor="white" showweekdayheaders="1"}%
+
+---+++April 2008
+%CALENDAR{month="4" year="2008" bgcolor="white" showweekdayheaders="1"}%
+
+---+++May 2008
+%CALENDAR{month="5" year="2008" bgcolor="white" showweekdayheaders="1"}%
+
+---+++June 2008
+%CALENDAR{month="6" year="2008" bgcolor="white" showweekdayheaders="1"}%
+
+---+++July 2008
+%CALENDAR{month="7" year="2008" bgcolor="white" showweekdayheaders="1"}%
+
+---+++August 2008
+%CALENDAR{month="8" year="2008" bgcolor="white" showweekdayheaders="1"}%
+
+---+++September 2008
+%CALENDAR{month="9" year="2008" bgcolor="white" showweekdayheaders="1"}%
+
+---+++October 2008
+%CALENDAR{month="10" year="2008" bgcolor="white" showweekdayheaders="1"}%
+
+---+++November 2008
+%CALENDAR{month="11" year="2008" bgcolor="white" showweekdayheaders="1"}%
+
+---+++December 2008
+%CALENDAR{month="12" year="2008" bgcolor="white" showweekdayheaders="1"}%
+
+
+-- Main.MarkHatherly - 08 Dec 2006

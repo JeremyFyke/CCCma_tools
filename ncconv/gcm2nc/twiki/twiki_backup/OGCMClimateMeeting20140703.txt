@@ -1,0 +1,30 @@
+%META:TOPICINFO{author="OlegSaenko" date="1404430586" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+Ocean Modelling and Analysis meeting, July 3, 2014 @13:30
+
+On the agenda:
+
+<font face="arial, verdana, sans-serif">1) Low daily values of SSS in CanESM ocean</font>
+
+2) Offline calculation of "w"
+
+<strong style="font-family: arial, verdana, sans-serif; font-size: 14px; line-height: 20.474998474121094px"><em>___________________________________</em></strong>
+
+<br />Summary:
+
+<font face="arial, verdana, sans-serif">Low values of SSS, mostly in the regions of strong river inflows in the Arctic Ocean, are causing problems for ocean carbon and may also have implications for density. It was proposed to try and impose a low limit on SSS, by spreading the difference evenly over the upper ~100m of the ocean and making sure that salinity is conserved. </font>
+
+
+<font face="arial, verdana, sans-serif">It may be useful, particularly at 0.25 deg resolution, to compute vertical velocity offline in NEMO runs, using u and v. This would save a lot of space. A routine (tested) which can do this can be found  [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/OGCMClimateGroup/NEMO_w_offline.f][here]]  
+
+
+
+</font>
+
+
+
+
+
+
+
+-- Main.OlegSaenko - 2014-07-03

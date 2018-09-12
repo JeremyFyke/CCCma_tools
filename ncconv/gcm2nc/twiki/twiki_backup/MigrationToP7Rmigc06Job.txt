@@ -1,0 +1,11 @@
+%META:TOPICINFO{author="LarrySolheim" date="1324330663" format="1.1" reprev="1.3" version="1.3"}%
+%META:TOPICPARENT{name="MigrationToP7LS"}%
+[[%ATTACHURL%/migc06_job][migc06 job string]]
+
+[[%ATTACHURL%/mc_migc06_3667_m01_.sp.128456640][Ouput from run migc06 done on spica]]
+
+[[%ATTACHURL%/mc_migc06_3667_m01_.ha.128456640][Ouput from run migc06 done on hadar]]
+
+%META:FILEATTACHMENT{name="migc06_job" attachment="migc06_job" attr="" comment="Submission job for test run migc06" date="1324320470" path="migc06_job" size="733841" stream="migc06_job" tmpFilename="/tmp/xTsCtMAYL8" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="mc_migc06_3667_m01_.sp.128456640" attachment="mc_migc06_3667_m01_.sp.128456640" attr="" comment="STDOUT from run migc06 done on spica" date="1324321934" path="mc_migc06_3667_m01_.sp.128456640" size="28036" stream="mc_migc06_3667_m01_.sp.128456640" tmpFilename="/tmp/NLzk46ZnIX" user="LarrySolheim" version="1"}%
+%META:FILEATTACHMENT{name="mc_migc06_3667_m01_.ha.128456640" attachment="mc_migc06_3667_m01_.ha.128456640" attr="" comment="STDOUT from run migc06 done on hadar" date="1324330569" path="mc_migc06_3667_m01_.ha.128456640" size="28009" stream="mc_migc06_3667_m01_.ha.128456640" tmpFilename="/tmp/P6uytgUGb4" user="LarrySolheim" version="1"}%

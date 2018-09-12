@@ -1,0 +1,17 @@
+%META:TOPICINFO{author="OlegSaenko" date="1399489064" format="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+ Ocean Modelling and Analysis meeting, Apr 24, 2014 @13:30
+
+On the agenda:
+
+1) Ocean-only NEMO runs, with SST constrained to be at or above freezing point. 
+
+<strong><em>___________________________________</em></strong>
+
+<br />Summary:
+
+<font face="arial, verdana, sans-serif">As decided at the previous meeting, Duo started two new runs based on ocean-only NEMO (i.e., without sea ice). This procedure is much like what we do with our MOM-based OGCM. The idea was to test the two NEMO versions (3.4 and 3.4.1) in the ocean-only mode and see if their solutions would still significantly diverge. The main atmospheric forcing fields (heat, water and momentum fluxes) were compiled from a recent AGCM run. </font>
+
+The preliminary results (after 300 years, based on RTD) suggest that in the difference in the ocean states simulated by the two NEMO versions is smaller then when these models are run in the ocean-ice mode (i.e., with surface fluxes computed through bulk formulas). 
+
+-- Main.OlegSaenko - 2014-05-07

@@ -1,0 +1,20 @@
+%META:TOPICINFO{author="OlegSaenko" date="1392417679" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+Ocean Modelling and Analysis meeting, Feb 13, 2014 @13:30
+
+On the agenda:
+
+1) A brief discussion of Chelton et al. "Global observations of nonlinear mesoscale eddies", Progress in Oceanography, 2011.
+
+2) NetCDF data for some older CanESM2 runs and proposed new CanESM2 runs (Warren, all)
+
+3) Update on the tracer acceleration in the deep ocean (Neil)
+
+<strong><em>___________________________________</em></strong>
+
+<br />Summary:
+
+1) There is a growing evidence suggesting that the eddy scale (L_e) decreases with latitude much slower than the Rossby radius (L_r). (see Fig.12 and the associated discussion in Chelton et al., 2011). The larger than Rossby radius scale of eddies outside of the tropics is consistent with the inverse energy cascade (expected in the 2D geostrophic turbulence and observed recently in the ocean). This adds confidence for our choice of L_e as being proportional to square root of L_r, rather than L_r, in our representation of variable GM eddy coefficient in NEMO ORCA1 (and in our estimate of eddy dissipation and associated small-scale turbulence in the frozen version of CanESM2 ocean). <br /><br />2) The outputs from some of the control runs that were done in support of the previous CanESM freezing cycle have been converted into NetCDF. <br /><br />For the next freezing cycle, Warren will start two new control runs using Levitus temperature and salinity as initial conditions, and the most up to date ocean physics with the brine rejection scheme (the latter has so far been tested only based on the older ocean version and using restarts with too cold ocean state). These will serve us as the controls against which we will compare several modifications to ocean physics in our "old" ocean model. <br /><br />3) Neil presented some results where he increased tracer time step in the NEMO's deep ocean. Comparison with the equivalent runs, but without this deep ocean acceleration, is encouraging. It was proposed that it would be useful to try this in CanESM.
+
+
+-- Main.OlegSaenko - 2014-02-14

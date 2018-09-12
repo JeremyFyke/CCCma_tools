@@ -1,0 +1,46 @@
+%META:TOPICINFO{author="VivekArora" date="1413308659" format="1.1" version="1.6"}%
+%META:TOPICPARENT{name="ArticleDbTestingAddNew"}%
+<!--
+   * Set ALLOWTOPICCHANGE = VivekArora, JamesPardey, LarrySolheim, MikeBerkley
+-->
+<style>
+
+.loginErrorMessage{
+width: 60%;
+background-color: #DAE0E5;
+font-size: 26px;
+padding: 8px;
+border: 2px solid #880000;
+}
+</style>
+<center>
+<font size=+1>%IF{"'%WIKINAME%' != 'TWikiGuest'" then="<span id='goforit'>Loading...</span>" else ="<div class=loginErrorMessage>Please <a href='#' onclick='LogInandReload(); return false'>log in</a> to see your publications.</div>"}%</font>
+</center>
+
+<script>
+var wikiname = "%WIKINAME%"
+if (document.getElementById("goforit")){
+    var corauthrefs;
+    var datarequest = new XMLHttpRequest() 
+    datarequest.onreadystatechange=function()
+    {
+        if (datarequest.readyState==4 && datarequest.status==200 ){
+            
+            window.location = "http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/ArticleDbTestingListArticles?" + datarequest.responseText;
+        }
+        else if (datarequest.readyState==4)
+        {
+             document.getElementById("goforit").innerHTML = "Error loading your articles. Are you sure you are using the same TWiki account?"
+        }
+    }
+
+datarequest.open("GET","http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/ccc/Vivek/science_summary_database_wiki/whoami.py?WIKINAME="+wikiname, true)
+datarequest.send(null);
+
+}
+
+LogInandReload = function () {
+    window.open('http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/login/Main/PageReloader?origurl=/cgi-bin/twiki/view/Main/PageReloader')
+}
+
+</script>

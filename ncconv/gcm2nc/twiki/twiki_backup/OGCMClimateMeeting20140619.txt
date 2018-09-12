@@ -1,0 +1,15 @@
+%META:TOPICINFO{author="OlegSaenko" date="1404429524" format="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMClimateGroup"}%
+Ocean Modelling and Analysis meeting, June 19, 2014 @13:30
+
+On the agenda:
+
+<font face="arial, verdana, sans-serif">Strongly vs weakly constrained NEMO runs (3.4 & 3.4.1) </font>
+
+<strong><em>___________________________________</em></strong>
+
+<br />Summary:
+
+<font face="arial, verdana, sans-serif">Long-term (&gt;1000 years) NEMO simulations have shown that the difference between the NEMO 3.4 and 3.4.1 solutions (in terms of such key ocean characteristics as heat transport and meridional overturning) is smaller if the models are "strongly" constrained at the surface. The latter means restoring to both SST and SSS. If, instead, the restoring is applied only to SSS (with bulk formulation for heat flux, plus sea ice model), then such "weakly" constrained NEMO 3.4 and 3.4.1 solutions diverge considerably after several hundred years.  </font>
+
+-- Main.OlegSaenko - 2014-07-03

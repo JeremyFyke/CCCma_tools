@@ -1,0 +1,25 @@
+%META:TOPICINFO{author="LarrySolheim" date="1289324556" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="LarrySolheim"}%
+---+++ IOCEAN in gcm15h:
+
+   * IOCEAN == 0
+      * call PHSIL5 in class15h
+         * interpolate GT, SIC, SICN between mid month days
+         * adjust land cover (GCROW)
+         * adjust change in sea ice mass over timestep (DSICROW)
+      * call GETBNDX in gcm15h
+         * read GT, SIC, SICN, MASK from "AN" file
+      * save UFS, VFS, BEG, BWG, RES, CBGO, ROFO to the history file
+
+   * IOCEAN &gt; 0
+      * call ICADJST3 in class15h
+         * when target temperature is below freezing over ocean, grow ice
+         * when target temperature is above freezing over ocean, melt ice
+         * calculate fresh water flux for either case
+         * SIC, SICN, SNO, OGT, GC are all modified
+      * call INTGTIO2 in class15h
+         * interpolate GT over ocean only
+         * interpolate toward MDAY which is set to the end of the current day in gcm15h (ie target GTPAL is read from coupler at the start of the day)
+      * accumulate  BWG, BEG, FMI, RES, CBGO in class15h
+
+-- Main.LarrySolheim - 2010-11-08

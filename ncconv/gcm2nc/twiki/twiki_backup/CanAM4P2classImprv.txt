@@ -1,0 +1,12 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1387313811" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="PhysicsDevelopment"}%
+| *Version* | *Date* | *Summary of changes* |
+| 3.0 | Dec 2002 | Improved treatment of soil evaporation; complete treatment of organic soils; new canopy conductance formulation; preliminary routines for lateral movement of soil water; enhanced snow density and snow interception; improved turbulent transfer from vegetation; mosaic formulation. |
+| 3.1 | Apr 2005 | Faster surface temperature iteration scheme; refinements to leaf boundary resistance formulation; improved treatment of snow sublimation and interception; transition to Fortran 90 and single precision variables.|
+| 3.2 | May 2006 | Option for multiple soil layers at depth; additional liquid water content of snow pack; revised radiation transmission in vegetation. |
+| 3.3 | Dec 2006 | Separate temperature profile curve fit for snow and soil; multiple-layer option for ice sheets; water and energy balance checks for each time step; modifications to soil hydraulic conductivity calculations. |
+| 3.4 | Apr 2008 | Streamline and clean up code; updated soil thermal conductivity calculations; revisions to handling of water stored on vegetation. |
+| 3.5 | Dec 2010 | Updated field capacity calculation; revised treatment of water on canopy; reworked calculation of baseflow. |
+| 3.6 | Dec 2011 | Revised ponding depth over organic soils; revised snow albedo refreshment threshold; new snow thermal conductivity algorithm; interface with Canadian Terrestrial Ecosystem Model (CTEM) |
+
+-- Main.KnutVonSalzen - 2013-12-17

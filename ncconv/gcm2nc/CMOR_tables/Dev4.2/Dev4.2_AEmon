@@ -1,0 +1,2595 @@
+table_id: Table AEmon
+modeling_realm: atmos
+
+frequency: mon
+
+cmor_version: 2.6           ! minimum version of CMOR that can read this table
+cf_version:   1.4           ! version of CF that output conforms to
+project_id:   Dev4.2        ! project id
+table_date:   16 April 2014 ! date this table was constructed
+
+missing_value: 1.e20      ! value used to indicate a missing value
+                          !   in arrays output by netCDF as 32-bit IEEE 
+                          !   floating-point numbers (float or real)
+
+baseURL: http://cmip-pcmdi.llnl.gov/CMIP5/dataLocation 
+product: output
+
+required_global_attributes: creation_date tracking_id forcing model_id parent_experiment_id parent_experiment_rip branch_time contact institute_id ! space separated required global attribute 
+
+forcings:   N/A Nat Ant GHG SD SI SA TO SO Oz LU Sl Vl SS Ds BC MD OC AA
+
+expt_id_ok: '10- or 30-year run initialized in year XXXX' 'decadalXXXX'
+expt_id_ok: 'volcano-free hindcast initialized in year XXXX' 'noVolcXXXX'
+expt_id_ok: 'prediction with 2010 volcano' 'volcIn2010'
+expt_id_ok: 'pre-industrial control' 'piControl'
+expt_id_ok: 'historical' 'historical'
+expt_id_ok: 'historical extension' 'historicalExt'
+expt_id_ok: 'other historical forcing' 'historicalMisc'
+expt_id_ok: 'mid-Holocene' 'midHolocene'
+expt_id_ok: 'last glacial maximum' 'lgm'
+expt_id_ok: 'last millennium' 'past1000'
+expt_id_ok: 'RCP4.5' 'rcp45'
+expt_id_ok: 'RCP8.5' 'rcp85'
+expt_id_ok: 'RCP2.6' 'rcp26'
+expt_id_ok: 'RCP6' 'rcp60'
+expt_id_ok: 'ESM pre-industrial control' 'esmControl'
+expt_id_ok: 'ESM historical' 'esmHistorical'
+expt_id_ok: 'ESM RCP8.5' 'esmrcp85'
+expt_id_ok: 'ESM fixed climate 1' 'esmFixClim1'
+expt_id_ok: 'ESM fixed climate 2' 'esmFixClim2'
+expt_id_ok: 'ESM feedback 1' 'esmFdbk1'
+expt_id_ok: 'ESM feedback 2' 'esmFdbk2'
+expt_id_ok: '1 percent per year CO2' '1pctCO2'
+expt_id_ok: 'abrupt 4XCO2' 'abrupt4xCO2'
+expt_id_ok: 'natural-only' 'historicalNat'
+expt_id_ok: 'GHG-only' 'historicalGHG'
+expt_id_ok: 'AMIP' 'amip'
+expt_id_ok: '2030 time-slice' 'sst2030'
+expt_id_ok: 'control SST climatology' 'sstClim'
+expt_id_ok: 'CO2 forcing' 'sstClim4xCO2'
+expt_id_ok: 'all aerosol forcing' 'sstClimAerosol'
+expt_id_ok: 'sulfate aerosol forcing' 'sstClimSulfate'
+expt_id_ok: '4xCO2 AMIP' 'amip4xCO2'
+expt_id_ok: 'AMIP plus patterned anomaly' 'amipFuture'
+expt_id_ok: 'aqua planet control' 'aquaControl'
+expt_id_ok: '4xCO2 aqua planet' 'aqua4xCO2'
+expt_id_ok: 'aqua planet plus 4K anomaly' 'aqua4K'
+expt_id_ok: 'AMIP plus 4K anomaly' 'amip4K'
+
+
+approx_interval:  30.000000     ! approximate spacing between successive time
+                                !   samples (in units of the output time 
+                                !   coordinate.
+
+generic_levels:   alevel alevhalf
+
+!============
+axis_entry: longitude
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    longitude
+units:            degrees_east
+axis:             X             ! X, Y, Z, T (default: undeclared)
+long_name:        longitude
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         lon
+valid_min:        0.0         
+valid_max:        360.0 
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: latitude
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    latitude
+units:            degrees_north
+axis:             Y             ! X, Y, Z, T (default: undeclared)
+long_name:        latitude
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         lat
+valid_min:        -90.0         
+valid_max:        90.0 
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: plevs
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    air_pressure
+units:            Pa
+axis:             Z             ! X, Y, Z, T (default: undeclared)
+positive:         down         ! up or down (default: undeclared)
+long_name:        pressure
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         plev
+stored_direction: decreasing
+tolerance:        0.001
+type:             double
+requested:        100000. 92500. 85000. 70000. 60000. 50000. 40000. 30000. 25000. 20000. 15000. 10000. 7000. 5000. 3000. 2000. 1000.        ! space-separated list of requested coordinates 
+must_have_bounds: no
+!----------------------------------
+!
+
+
+!============
+axis_entry: time
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    time
+units:            days since ?
+axis:             T             ! X, Y, Z, T (default: undeclared)
+long_name:        time
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         time
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: time2
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    time
+units:            days since ?
+axis:             T             ! X, Y, Z, T (default: undeclared)
+long_name:        time
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         time
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+climatology:      yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: height2m
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    height
+units:            m
+axis:             Z             ! X, Y, Z, T (default: undeclared)
+positive:         up         ! up or down (default: undeclared)
+long_name:        height
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         height
+valid_min:        1.0         
+valid_max:        10.0 
+stored_direction: increasing
+type:             double
+value:            2.            ! of scalar (singleton) dimension 
+must_have_bounds: no
+!----------------------------------
+!
+
+
+!============
+axis_entry: height10m
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    height
+units:            m
+axis:             Z             ! X, Y, Z, T (default: undeclared)
+positive:         up         ! up or down (default: undeclared)
+long_name:        height
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         height
+valid_min:        1.0         
+valid_max:        30.0 
+stored_direction: increasing
+type:             double
+value:            10.            ! of scalar (singleton) dimension 
+must_have_bounds: no
+!----------------------------------
+!
+
+!============
+axis_entry: smooth_level
+!============
+!
+! This coordinate is a hybrid height coordinate with units of meters (m).
+!  It increases upward.
+!  The values of a(k)*ztop, which appear in the formula below, should be stored as smooth_level. 
+!  Note that in the netCDF file the variable will be named "lev", not smooth_level.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_sleve_coordinate
+units:            m
+axis:             Z
+positive:	      up
+long_name:        atmosphere smooth level vertical (SLEVE) coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: increasing
+valid_min:        -200.
+valid_max:        800000.
+formula:          z = a*ztop + b1*zsurf1 + b2*zsurf2
+z_factors:        a: a b1: b1 b2: b2 ztop: ztop zsurf1: zsurf1 zsurf2: zsurf2
+z_bounds_factors: a: a_bnds b1: b1_bnds b2: b2_bnds ztop: ztop zsurf1: zsurf1 zsurf2: zsurf2
+!----------------------------------	
+!
+!============
+axis_entry: natural_log_pressure
+!============
+!
+!This coordinate is dimensionless and varies from near 0 at the surface and increases upward.
+!  The values of lev(k), which appears in the formula below, should be stored as natural_log_pressure.  
+!  Note that in the netCDF file the variable will be named "lev", not natural_log_pressure.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_ln_pressure_coordinate
+axis:             Z
+long_name:        atmosphere natural log pressure coordinate
+positive:	      down
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        -1.
+valid_max:        20.
+formula:          p = p0 * exp(-lev)
+z_factors:        p0: p0 lev: lev
+z_bounds_factors: p0: p0 lev: lev_bnds
+!----------------------------------	
+!
+!============
+axis_entry: standard_sigma
+!============
+!
+! This coordinate is dimensionless and varies from 0 at the model top to 1.0 at the surface.
+!  The values of sigma(k), which appears in the formula below, should be stored as standard_sigma.  
+!  Note that in the netCDF file the variable will be named "lev", not standard_sigma.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_sigma_coordinate
+axis:             Z
+positive:         down
+long_name:        sigma coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        0.0
+valid_max:        1.0
+formula:          p = ptop + sigma*(ps - ptop)
+z_factors:        ptop: ptop sigma: lev ps: ps
+z_bounds_factors: ptop: ptop sigma: lev_bnds ps: ps
+!----------------------------------	
+!
+!
+!============
+axis_entry:  standard_hybrid_sigma
+!============
+!
+! This coordinate is dimensionless and varies from a small value at the model top to 1.0 at the surface.
+!  The values of a+ b, which appear in the formula below, should be stored as standard_hybrid_sigma.  
+!  Note that in the netCDF file the variable will be named "lev", not standard_hybrid_sigma.
+!
+!---------------------------------
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_hybrid_sigma_pressure_coordinate
+units:            1
+axis:             Z 
+positive:         down
+long_name:        hybrid sigma pressure coordinate
+!----------------------------------
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        0.0
+valid_max:        1.0
+formula:          p = a*p0 + b*ps
+z_factors:        p0: p0 a: a b: b ps: ps
+z_bounds_factors: p0: p0 a: a_bnds b: b_bnds ps: ps
+!----------------------------------		
+!
+!
+!============
+axis_entry:  alternate_hybrid_sigma
+!============
+!
+! This coordinate is dimensionless and varies from a small value at the model top to 1.0 at the surface.
+!  The values of ap/p0 + b, which appear in the formula below, should be stored as alternate_hybrid_sigma.  
+!  Note that in the netCDF file the variable will be named "lev", not alternate_hybrid_sigma.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_hybrid_sigma_pressure_coordinate
+units:            1
+axis:             Z
+positive:         down
+long_name:        hybrid sigma pressure coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        0.0
+valid_max:        1.0
+formula:          p = ap + b*ps
+z_factors:        ap: ap b: b ps: ps
+z_bounds_factors: ap: ap_bnds b: b_bnds ps: ps
+!----------------------------------		
+!
+!
+!============
+axis_entry:  hybrid_height
+!============
+!
+! This coordinate has dimension of meters (m) and increases upward.
+!  The values of a which appear in the formula below, should be stored as hybrid_height.  
+!  Note that in the netCDF file the variable will be named "lev", not hybrid_height.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_hybrid_height_coordinate
+units:            m
+axis:             Z 
+positive:         up
+long_name:        hybrid height coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: increasing
+valid_min:        0.0
+formula:          z = a + b*orog
+z_factors:        a: lev b: b orog: orog
+z_bounds_factors: a: lev_bnds b: b_bnds orog: orog
+!----------------------------------		
+!
+! ***************************************************************
+!
+! Vertical coordinate formula terms:
+!
+! ***************************************************************
+!
+!
+!============
+variable_entry:    orog
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_altitude
+units:             m
+long_name:         Surface Altitude
+comment:           height above the geoid; as defined here, ""the geoid"" is a surface of constant geopotential that, if the ocean were at rest, would coincide with mean sea level. Under this definition, the geoid changes as the mean volume of the ocean changes (e.g., due to glacial melt, or global warming of the ocean).  Report here the height above the present-day geoid.  Over ocean, report as 0.0
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude
+out_name:          orog
+type:              real
+valid_min:         -700
+valid_max:         1.00E+04
+!----------------------------------
+!
+!
+!============
+variable_entry: p0
+!============
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:       vertical coordinate formula term: reference pressure 
+units:           Pa
+!----------------------------------	
+!
+!
+!============
+variable_entry: ptop
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:       pressure at top of model 
+units:           Pa
+!----------------------------------	
+!
+!
+!
+!============
+variable_entry: a
+!============
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: a(k)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: b
+!============
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: b(k)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: a_bnds
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: a(k+1/2)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: b_bnds
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: b(k+1/2)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------
+!
+!
+!============
+variable_entry: ap
+!============
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: ap(k)
+units:           Pa
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: ap_bnds
+!============
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: ap(k+1/2)
+units:           Pa
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: ztop
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:       height of top of model 
+units:           m
+!----------------------------------	
+!
+!
+
+
+!============                                                                                          
+variable_entry:     refc                                                                               
+!============                                                                                          
+modeling_realm:     atmos                                                                              
+!----------------------------------                                                                    
+! Variable attributes:                                                                                 
+!----------------------------------                                                                    
+standard_name:      specified effective_radius_of_snow_over_land_and_sea-ice                           
+units:              m                                                                                  
+cell_methods:       time: mean                                                                         
+cell_measures:      area: areacella                                                                    
+long_name:          Specified Effective Radius of Snow Over Land and Sea-ice                           
+!----------------------------------                                                                    
+! Additional variable information:                                                                     
+!----------------------------------                                                                    
+dimensions:         longitude latitude time                                                            
+out_name:           refc                                                                               
+type:               real                                                                               
+!----------------------------------                                                                    
+!                                                                                                      
+                                                                                                       
+                                                                                                       
+!============                                                                                          
+variable_entry:     bcsc                                                                               
+!============                                                                                          
+modeling_realm:     atmos                                                                              
+!----------------------------------                                                                    
+! Variable attributes:                                                                                 
+!----------------------------------                                                                    
+standard_name:      specified black_carbon_concentration_on_top_layer_of_snow                          
+units:              kg m-3                                                                             
+cell_methods:       time: mean                                                                         
+cell_measures:      area: areacella                                                                    
+long_name:          Specified Black Carbon Concentration on Top Layer of Snow                          
+!----------------------------------                                                                    
+! Additional variable information:                                                                     
+!----------------------------------                                                                    
+dimensions:         longitude latitude time                                                            
+out_name:           bcsc                                                                               
+type:               real                                                                               
+!----------------------------------                                                                    
+!                                                                                                      
+
+
+!
+!============
+variable_entry:    ps
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_air_pressure
+units:             Pa
+cell_methods:      time: mean
+cell_measures:     area: areacella
+long_name:         Surface Air Pressure
+comment:           not, in general, the same as mean sea-level pressure
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude time
+out_name:          ps
+type:              real
+valid_min:         4.791e+04
+valid_max:         1.119e+05
+ok_min_mean_abs:   9.165e+04
+ok_max_mean_abs:   1.019e+05
+!----------------------------------
+!
+
+
+!============
+variable_entry:     emibc 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_black_carbon_dry_aerosol_due_to_emission 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Emission Rate of Black Carbon Aerosol Mass 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           emibc 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     emias 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_ammonium_sulphate_dry_aerosol_due_to_emission 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Emission Rate of Ammonium Sulphate Aerosol Mass 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           emias 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     emioa 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_organic_aerosol_dry_aerosol_due_to_emission 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Emission Rate of Organic Aerosol Mass 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           emioa 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     emimd 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_ mineral_dust_dry_aerosol_due_to_emission 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Emission Rate of Mineral Dust Areosol Mass 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           emimd 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     emiss 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_sea_salt_dry_aerosol_due_to_emission 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Emission Rate of Sea Salt Aerosol Mass 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           emiss 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     loadbc1 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_mass_content_of_black_carbon_dry_aerosol_section_1 
+units:              kg m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Load of Black Carbon Aerosol section 1 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           loadbc1 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     loadbc2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_mass_content_of_black_carbon_dry_aerosol_section_2 
+units:              kg m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Load of Black Carbon Aerosol section 2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           loadbc2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     loadbc3 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_mass_content_of_black_carbon_dry_aerosol_section_3 
+units:              kg m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Load of Black Carbon Aerosol section 3 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           loadbc3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     loadbc4 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_mass_content_of_black_carbon_dry_aerosol_section_4 
+units:              kg m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Load of Black Carbon Aerosol section 4 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           loadbc4 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     loadoa1 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_mass_content_of_organic_aerosol_dry_aerosol_section_1 
+units:              kg m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Load of Organic Aerosol section 1 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           loadoa1 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     loadoa2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_mass_content_of_organic_aerosol_dry_aerosol_section_2 
+units:              kg m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Load of Organic Aerosol section 2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           loadoa2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     loadoa3 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_mass_content_of_organic_aerosol_dry_aerosol_section_3 
+units:              kg m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Load of Organic Aerosol section 3 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           loadoa3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     loadoa4 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_mass_content_of_organic_aerosol_dry_aerosol_section_4 
+units:              kg m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Load of Organic Aerosol section 4 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           loadoa4 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     loadas1 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_mass_content_of_ammonium_sulphate_dry_aerosol_section_1 
+units:              kg m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Load of Ammonium Sulphate Aerosol section 1 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           loadas1 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     loadas2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_mass_content_of_ammonium_sulphate_dry_aerosol_section_2 
+units:              kg m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Load of Ammonium Sulphate Aerosol section 2 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           loadas2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     loadas3 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_mass_content_of_ammonium_sulphate_dry_aerosol_section_3 
+units:              kg m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Load of Ammonium Sulphate Aerosol section 3 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           loadas3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     drybc 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_black_carbon_dry_aerosol_due_to_dry_deposition 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Dry Deposition Rate of Black Carbon Aerosol Mass 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           drybc 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wetbcl 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_black_carbon_dry_aerosol_due_to_wet_deposition_due_to_layer_clouds 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Wet Deposition Rate of Black Carbon Aerosol Mass due to Layer Clouds 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           wetbcl 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wetbcc 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_black_carbon_dry_aerosol_due_to_wet_deposition_due_to_convection 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Wet Deposition Rate of Black Carbon Aerosol Mass due to Convection 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           wetbcc 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     gtpbc 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      net_gas_to_particle_conversion_of_black_carbon 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Net gas to Particle Conversion of Black Carbon 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           gtpbc 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     dryas 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_ammonium_sulphate_dry_aerosol_due_to_dry_deposition 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Dry Deposition Rate of Ammonium Sulphate Aerosol Mass 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           dryas 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wetasl 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_ammonium_sulphate_dry_aerosol_due_to_wet_deposition_due_to_layer_clouds 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Wet Deposition Rate of Ammonium Sulphate Aerosol Mass due to Layer Clouds 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           wetasl 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wetasc 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_ammonium_sulphate_dry_aerosol_due_to_wet_deposition_due_to_convection 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Wet Deposition Rate of Ammonium Sulphate Aerosol Mass due to Convection 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           wetasc 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     gtpas 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      net_gas_to_particle_conversion_of_ammonium_sulphate 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Net gas to Particle Conversion of Ammonium Sulphate 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           gtpas 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     dryoa 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_organic_dry_aerosol_due_to_dry_deposition 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Dry Deposition Rate of Organic Aerosol Mass 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           dryoa 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wetoal 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_organic_dry_aerosol_due_to_wet_deposition_due_to_layer_clouds 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Wet Deposition Rate of Organic Aerosol Mass due to Layer Clouds 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           wetoal 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wetoac 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_organic_dry_aerosol_due_to_wet_deposition_due_to_convection 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Wet Deposition Rate of Organic Aerosol Mass due to Convection 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           wetoac 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     gtpoa 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      net_gas_to_particle_conversion_of_organic 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Net gas to Particle Conversion of Organic 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           gtpoa 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     drymd 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_mineral_dust_dry_aerosol_due_to_dry_deposition 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Dry Deposition Rate of Mineral Dust Aerosol Mass 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           drymd 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wetmdl 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_mineral_dust_dry_aerosol_due_to_wet_deposition_due_to_layer_clouds 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Wet Deposition Rate of Mineral Dust Aerosol Mass due to Layer Clouds 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           wetmdl 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wetmdc 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_mineral_dust_dry_aerosol_due_to_wet_deposition_due_to_convection 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Wet Deposition Rate of Mineral Dust Aerosol Mass due to Convection 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           wetmdc 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     gtpmd 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      net_gas_to_particle_conversion_of_mineral_dust 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Net gas to Particle Conversion of Mineral Dust 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           gtpmd 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     dryss 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_sea_salt_dry_aerosol_due_to_dry_deposition 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Dry Deposition Rate of Sea Salt Aerosol Mass 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           dryss 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wetssl 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_sea_salt_dry_aerosol_due_to_wet_deposition_due_to_layer_clouds 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Wet Deposition Rate of Sea Salt Aerosol Mass due to Layer Clouds 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           wetssl 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wetssc 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_atmosphere_mass_content_of_sea_salt_dry_aerosol_due_to_wet_deposition_due_to_convection 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Wet Deposition Rate of Sea Salt Aerosol Mass due to Convection 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           wetssc 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     gtpss 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      net_gas_to_particle_conversion_of_sea_salt 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Net gas to Particle Conversion of Sea Salt 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           gtpss 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     od550aer 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_optical_thickness_due_to_ambient_aerosol 
+units:              1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Ambient Aerosol Optical Thickness at 550 nm 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           od550aer 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     abs550aer 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_absorption_optical_thickness_due_to_ambient_aerosol 
+units:              1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Ambient Aerosol Absorption Optical Thickness at 550 nm 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           abs550aer 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vasi 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      ammonium_sulphate_in-cloud_oxidation_flux 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Ammonium Sulphate in-cloud Oxidation Flux 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           vasi 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vas1 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      stratiform_cloud_in-cloud_scavenging_flux_of_ammonium_sulphate 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Stratiform Cloud in-cloud Scavenging Flux of Ammonium Sulphate 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           vas1 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vas2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      stratiform_cloud_below-cloud_scavenging_flux_of_ammonium_sulphate 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Stratiform Cloud Below-cloud Scavenging Flux of Ammonium Sulphate 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           vas2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vas3 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      stratiform_cloud_below-cloud_re-evaporation_flux_of_ammonium_sulphate 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Stratiform Cloud Below-cloud Re-evaporation Flux of Ammonium Sulphate 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           vas3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vscd 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      vertical_integral_of_gas-to-particle_condensation_rate_of_ammonium_sulphate 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Vertical Integral of Gas-to-particle Condensation Rate of Ammonium Sulphate 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           vscd 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vncn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      vertical_integral_of_gas-to-particle_nucleation_rate_of_aerosol_number 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Vertical Integral of Gas-to-particle Nucleation Rate of Aerosol Number 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           vncn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vasn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      vertical_integral_of_ gas-to-particle_nucleation_rate_of_ammonium_sulphate 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Vertical Integral of Gas-to-particle Nucleation Rate of Ammonium Sulphate 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           vasn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vgsp 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      vertical_integral_of_ gas-phase_production_rate_of_sulphuric_acid 
+units:              kg m-2 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Vertical Integral of Gas-phase Production Rate of Sulphuric Acid 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           vgsp 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ersn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      effective_radius_of_snow_over_land_and_sea-ice 
+units:              m 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Effective Radius of Snow Over Land and Sea-ice 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           ersn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     concbcsnow 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      black_carbon_concentration_on_top_layer_of_snow 
+units:              kg m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Black Carbon Concentration on Top Layer of Snow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           concbcsnow 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     mrbcsnow 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      black_carbon_mixing_ratio_on_top_layer_of_snow 
+units:              kg kg-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Black Carbon Mixing Ratio on Top Layer of Snow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           mrbcsnow 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     sconcbc1 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mass_concentration_of_black_carbon_dry_aerosol_section_1_in_air 
+units:              kg m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Mass concentration of Black Carbon Aerosol section 1 in air in model lowest layer 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           sconcbc1 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     sconcbc2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mass_concentration_of_black_carbon_dry_aerosol_section_2_in_air 
+units:              kg m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Mass concentration of Black Carbon Aerosol section 2 in air in model lowest layer 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           sconcbc2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     sconcbc3 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mass_concentration_of_black_carbon_dry_aerosol_section_3_in_air 
+units:              kg m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Mass concentration of Black Carbon Aerosol section 3 in air in model lowest layer 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           sconcbc3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     sconcbc4 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mass_concentration_of_black_carbon_dry_aerosol_section_4_in_air 
+units:              kg m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Mass concentration of Black Carbon Aerosol section 4 in air in model lowest layer 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           sconcbc4 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     sconcoa1 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mass_concentration_of_organic_aerosol_dry_aerosol_section_1_in_air 
+units:              kg m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Mass concentration of Organic Aerosol section 1 in air in model lowest layer 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           sconcoa1 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     sconcoa2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mass_concentration_of_organic_aerosol_dry_aerosol_section_2_in_air 
+units:              kg m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Mass concentration of Organic Aerosol section 2 in air in model lowest layer 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           sconcoa2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     sconcoa3 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mass_concentration_of_organic_aerosol_dry_aerosol_section_3_in_air 
+units:              kg m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Mass concentration of Organic Aerosol section 3 in air in model lowest layer 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           sconcoa3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     sconcoa4 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mass_concentration_of_organic_aerosol_dry_aerosol_section_4_in_air 
+units:              kg m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Mass concentration of Organic Aerosol section 4 in air in model lowest layer 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           sconcoa4 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     sconcas1 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mass_concentration_of_ammonium_sulphate_dry_aerosol_section_1_in_air 
+units:              kg m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Mass concentration of Ammonium Sulphate Aerosol section 1 in air in model lowest layer 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           sconcas1 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     sconcas2 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mass_concentration_of_ammonium_sulphate_dry_aerosol_section_2_in_air 
+units:              kg m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Mass concentration of Ammonium Sulphate Aerosol section 2 in air in model lowest layer 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           sconcas2 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     sconcas3 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      mass_concentration_of_ammonium_sulphate_dry_aerosol_section_3_in_air 
+units:              kg m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Mass concentration of Ammonium Sulphate Aerosol section 3 in air in model lowest layer 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           sconcas3 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vcne 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      vertical_integral_of_cloud_droplet_number_concentration 
+units:              m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Vertical Integral of Cloud Droplet Number Concentration 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           vcne 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     scf 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      snow_cover_fraction 
+units:              1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Snow Cover Fraction 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           scf 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tsnow 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      snow_temperature 
+units:              K 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Snow Temperature 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           tsnow 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     swe 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      snow_water_equivalent 
+units:              kg m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Snow Water Equivalent 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           swe 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     snowalb 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      snow_albedo 
+units:              1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Snow Albedo 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           snowalb 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     rsns 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      net_shortwave_flux_across_snow_surface 
+units:              W m-2 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Net Shortwave Flux Across Snow Surface 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           rsns 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     refmsk 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      snow_grain_size_mask 
+units:              1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Snow Grain Size Mask 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           refmsk 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     refc 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      specified effective_radius_of_snow_over_land_and_sea-ice 
+units:              m 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Specified Effective Radius of Snow Over Land and Sea-ice 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           refc 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     bcsc 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      specified black_carbon_concentration_on_top_layer_of_snow 
+units:              kg m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Specified Black Carbon Concentration on Top Layer of Snow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           bcsc 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ps 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      surface_air_pressure 
+units:              Pa 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Surface Air Pressure 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude time 
+out_name:           ps 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     alti 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      altitude 
+units:              m 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Altitude 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           alti 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     o3fr 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      fraction_of_ozone_oxidation_in_total_in-cloud_oxidation_of_sulphur 
+units:              1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Fraction of Ozone Oxidation in Total in-cloud Oxidation of Sulphur 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           o3fr 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     henr 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      Henry's_law_constant_for_sulphur_dioxide_in cloud_liquid_water 
+units:              1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Henry's Law Constant for Sulphur Dioxide in-cloud Liquid Water 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           henr 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     gtpcas 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      gas-to-particle_condensation_rate_of_ammonium_sulphate 
+units:              kg m-3 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Gas-to-particle Condensation Rate of Ammonium Sulphate 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           gtpcas 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     gtpnan 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      gas-to-particle_nucleation_rate_of_aerosol_number 
+units:              m-3 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Gas-to-particle Nucleation Rate of Aerosol Number 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           gtpnan 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     gtpnas 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      gas-to-particle_nucleation_rate_of_ammonium_sulphate 
+units:              kg m-3 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Gas-to-particle Nucleation Rate of Ammonium Sulphate 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           gtpnas 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     gppsa 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      gas-phase_production_rate_of_sulphuric_acid 
+units:              kg m-3 s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Gas-phase Production Rate of Sulphuric Acid 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           gppsa 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     cldnc 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      cloud_droplet_number_concentration 
+units:              m-3  
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Cloud Droplet Number Concentration 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           cldnc 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ccnc02 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      CCN_concentration_at_0.2%_supersaturation 
+units:              m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          CCN Concentration at 0.2% Supersaturation 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           ccnc02 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ccnc04 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      CCN_concentration_at_0.4%_supersaturation 
+units:              m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          CCN Concentration at 0.4% Supersaturation 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           ccnc04 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ccnc08 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      CCN_concentration_at_0.8%_supersaturation 
+units:              m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          CCN Concentration at 0.8% Supersaturation 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           ccnc08 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ccnc16 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      CCN_concentration_at_1.6%_supersaturation 
+units:              m-3 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          CCN Concentration at 1.6% Supersaturation 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           ccnc16 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wpar 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      parcel_vertical_velocity_in_calculation_of_cloud_droplet_number_concentration 
+units:              m s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Parcel Vertical Velocity in Calculation of Cloud Droplet Number Concentration 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           wpar 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     rcri 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      critical_radius_in_calculation_of_cloud_droplet_number_concentration 
+units:              m  
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Critical Radius in Calculation of Cloud Droplet Number Concentration 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           rcri 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     sups 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      maximum_supersaturation_in_calculation_of_cloud_droplet_number_concentration 
+units:              1  
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Maximum Supersaturation in Calculation of Cloud Droplet Number Concentration 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           sups 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ccne 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      cloud_droplet_number_concentration_diagnosed_based_on_aerosol_ mass_concentrations  
+units:              m-3  
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Cloud Droplet Number Concentration Diagnosed Based on Aerosol Mass Concentrations  
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           ccne 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     irfb 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      instantaneous_net_radiative_forcing_due_to_bcsn_and_ref_in_the_snow 
+units:              W m-2  
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Instantaneous Net Radiative Forcing due to BCSN and REF in the snow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           irfb 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     irfbcs 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      instantaneous_net_radiative_forcing_due_to_bcsn_and_ref_in_the_snow_assuming_clear_sky  
+units:              W m-2  
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Clear-Sky Instantaneous Net Radiative Forcing due to BCSN and REF in the snow 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude alevel time 
+out_name:           irfbcs 
+type:               real 
+!----------------------------------
+!
+
+

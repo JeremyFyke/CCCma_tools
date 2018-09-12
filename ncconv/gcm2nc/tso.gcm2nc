@@ -1,0 +1,497 @@
+#!/bin/ksh -e
+#
+# Usage: tso.gcm2nc cccma_runid [anyword]"
+#
+# Author: Yanjun Jiao
+# 
+# History:
+#   Oct 09 2014 - Y.Jiao: Add start_mo and stop_mo for APPOSITE runs
+#   Oct 09 2014 - Y.Jiao: Add OMP loop over the years for APPOSITE forecast runs
+#   May 08 2013 - Y.Jiao: Change chksz into an array
+#   Oct 20 2013 - Y.Jiao: Intial version
+#---------------------------------------
+runid=$1;  sub2q=$2
+sub2q=${sub2q:=yes}   #any 2nd word other than yes will be considered as non
+
+#get project modid expid and ensemble from twiki table
+. tso.runinfo $runid
+
+echo $0
+set -x
+typeset -l loomp
+loomp=${loomp:=chunk}
+
+if [[ $project == APPOSITE ]]; then
+  # runid=app_e001_i1979m01 or runid=app_e001_i1979m07
+  echo "This is APPOSITE forecast run. Please select the way of OMP loop (year or chunk)"
+  echo "The default is year (enter/year); quit/stop/exit=exit; anything else=chunk)"
+  read loomp
+
+  loomp=${loomp:=year}
+  if [[ $loomp == @(quit|exit|stop) ]]; then
+    exit
+  elif [[ $loomp == year ]]; then
+    enum=`echo $runid|cut -d_ -f2|sed 's/^e0*//'`
+    imon=`echo $runid|cut -d_ -f3|cut -c6-8`
+    runid=`echo $runid|cut -d_ -f1-2`
+    expid=${expid%%-*}
+
+    case $imon in
+      m01) cmon=Jan ;;
+      m02) cmon=Feb ;;
+      m03) cmon=Mar ;;
+      m04) cmon=Apr ;;
+      m05) cmon=May ;;
+      m06) cmon=Jun ;;
+      m07) cmon=Jul ;;
+      m08) cmon=Aug ;;
+      m09) cmon=Sep ;;
+      m10) cmon=Oct ;;
+      m11) cmon=Nov ;;
+      m12) cmon=Dec ;;
+    esac
+  else
+    loomp=chunk
+
+    mtot=12    #total forecast months
+    chknum=1   #all time series are in one chunk
+
+    start_year=`echo $runid|cut -c11-14`
+    stop_year=$start_year
+
+    start_mo=`echo $runid|cut -c16-17`
+    stop_mo=$((start_mo+mtot-1))
+    
+    while [[ $stop_mo -gt 12 ]]; do
+      stop_mo=$((stop_mo-12))
+      stop_year=$((stop_year+1))
+    done
+
+    typeset -Z2 start_mo stop_mo
+    if [[ $start_mo -eq 01 && $stop_mo -eq 12 ]]; then
+      chunk_range="${start_year}_${stop_year}"
+    else
+      chunk_range="${start_year}${start_mo}_${stop_year}${stop_mo}"
+    fi
+  fi
+fi
+
+if [[ $project == CCMI1 ]]; then
+  #ccmi1 variables list 
+  vargp="ps clt ptp tatp pr hfls hfss toz tropoz tos sic dryo3 stoo3 lwclrefc swclrefc lcc icc lwp clivi albs albsrfc cod ccn ttop lts rsut rsutcs rlut rlutcs rsds rsus rlds rlus swtoaasch4 lwtoaasch4 swtoaasn2o lwtoaasn2o swtoaashc lwtoaashc swtoaaso3 lwtoaaso3 swtropaso3 lwtropaso3 swtoaasso4 swtoaasbcff swtoacsbcff swtoaasoaff swtoacsoaff swtoaasbb swtoacsbb swtoaassoa swtoaasno3 swtoaasss swtoaasdust lwtoaasdust swtoacsdust swtoaasaer swtoacsaer lwtoaasaer lwtoacsaer eminox emianox dryhno3 dryno2 wethno3 wetnoy flashrate tpo3chm lso3chm emipom emipcb153 emiahch reemipcb153 reemiahch emiapom emiasoa emiisop vgd lai cnpz gsto vmro3cnp snc o3steflx drynoy"
+
+  varxp="zmta zmua zmva zmzg zmo3 zmn2o zmch4 zmh2o zmmnstrage zmch3cl zmch3ccl3 zmccl4 zmcfcl3 zmcf2cl2 zmchclf2 zmch3ccl2f zmch3cclf2 zmcbrclf2 zmcbrf3 zmc2br2f4 zmch3br zmch2br2 zmchbr3 zmhno3 zmhcl zmclono2 zmnoy zmcly zmbry zmcl zmclo zmcl2o2 zmhocl zmoclo zmoh zmho2 zmh2o2 zmh2 zmn zmno zmno2 zmn2o5 zmhno4 zmbr zmbro zmbrcl zmhbr zmhobr zmbrono2 fy fz acceldivf vstar wstar accelgw accelogw ogwflux accelnogw nogwfluxe nogwfluxw diabdrag zmch2o zmch3ooh zmco zmtnt vt100" 
+
+  varge="ta zg ua va wa tntsw tntlw vmro3 vmrh2o mnstrage vmrn2o vmrch4 vmrco2 vmrhcl vmrco vmrno2 vmrno vmrc2h6 vmrc2h2 vmrhcn cl clc vmroh mmrpm10 mmrpm2p5 mmrpm1 prodo1d prodoh prodo3viaho2 prodo3viach3o2 prodo3viaro2 losso3viaoh losso3viaho2 losso3viaalkenes lossch4 lossco photo1d hus dh airmass mmraerh2o mmroa mmrsoa mmrbc mcu clw cli mmraerso4 vmrso2 vmrisop vmrch2o vmrdms emilnox chegpso4 cheaqpso4 cheaqph2o2so4 cheaqpo3so4 mmraerno3 mmraernh4 vmrhno3 vmrpan mmrss mmrdust do3chm vmrnh5 vmrnh50 vmrnh50w vmraoanh vmrst8025 vmrco25 vmrco50 vmrco50ea vmrco50na vmrco50eu vmrco50sa vmrso2t vmro3s vmrsf6 altaoa o3prod o3loss jno2 losso1dviah2o ohloss prodh2o2viaho2 prodhno3viano2oh prodhpx hno3hetprod lossso2viaoh lossro2viano lossro2viano3 lossro2viaho2 lossro2viaro2 lossrcoo2viano2 tntmp vmrch3ccl3 vmrch3cn vmro3ste vmre90 vmre90n vmre90s"
+
+  varie="ta ua va wap zg vmrn2o vmrch4 vmrhcl vmrh2o vmro3psv sadsulf sadnat sadice vmrcfcl3 vmrcf2cl2 vmrch3cl vmrch3br vmrcl vmrclo vmrcl2o2 vmrhocl vmrclono2 vmroclo vmrcly vmroh vmrho2 vmrh2o2 vmrh2 vmrn vmrno vmrno2 vmrhno3 vmrn2o5 vmrhno4 vmrnoy vmrbr vmrbro vmrbrcl vmrhbr vmrhobr vmrbrono2 vmrbry vmrch2o vmrch3ooh vmrco vmrco2 mnstrage vmrc2h6 vmrc2h2 vmrhcn tntsw tntlw cl clc vmro3ste vmre90 vmre90n vmre90s pmlev pilev "
+
+  varip="ps ua10 ua100 ua500 ua850 ua1000 va10 va50 va100 va500 va1000 wa50 ta5 ta10 ta30 ta40 ta50 ta70 ta100 ta1000 tas ts zg10 zg100 zg500 zg1000 vorpot840 vorpot480 dytoz dyrsds dyrsdscs dyrlut snd snw tasmin tasmax tpp sfvmrco25 sfmmrso2t sfmmraerno3 sfmmraerso4 sfmmraernh4 sfmmrbc sfmmrpom sfmmrsoa sfmmrss sfmmrdust sfmmraerh2o sfvmro3 pr maxpblz minpblz cod clt vmrco50ea700 vmrco50na700 vmrco50eu700 vmrco50sa700 sic"
+
+  varix="zmta zmzg zmua vstar wstar fy fz acceldivf zmo3 zmh2o zmnoy zmclo zmbro nh50psca sh50psca nh50area188k nh50area195k sh50area188k sh50area195k "
+  varhr="ps sfvmrco sfvmrno2 sfvmro3"
+fi
+
+#----------------------------------------------------------------------------------------------------
+# for monthly means data, default time_shift=1, which means time is always in the middle of the month
+# for daily, sub-houly data, default time_shift=0, ie time is the begining of the interval.
+typeset -Z2 num
+for num in $joblist; do
+  jobnum=job${num}
+  var=""; xvar=""; desc=""; time_shift=""; ib2_fmt=""; psfile=""; rlev_out=off;
+  
+  case $jobnum in
+    job00) jobtime=1000; ctablist="Amon "; var="tas psl"                   ;; # convert selected variables only
+
+    job01) jobtime=1800; ctablist="fx LImon Lmon OImon Amon "  ;; 
+    job02) jobtime=3600; ctablist="Oyr Omon "; desc=gz_data_description    ;; # need gz_data_description
+    job03) jobtime=600 ; ctablist="aero cfMon "; xvar="parasolRefl concbc concdms concdust concoa concso2 concso4 concss" ;;   
+    job04) jobtime=100 ; ctablist="cfMon ";  var="parasolRefl "; rlev_out=on            ;; # these variables need -rlev_out option on command line
+    job05) jobtime=7200; ctablist="day "; time_shift=1     ;; 
+
+    #happi (slava)
+    job33) jobtime=1200; ctablist="fx Amon day"; time_shift=1; var="snc snd snw"     ;; 
+    job34) jobtime=7200; ctablist="fx Amon day"; time_shift=1     ;; 
+
+    #for cmamdyn runs (charles)
+#   job35) jobtime=3600; ctablist="Amon ZAmon"; time_shift=1  ib2_fmt="YYYYMM "                          ;; # gp and xp files for cmamdyn
+    job35) jobtime=3600; ctablist="Amon ZAmon"; time_shift=1  ib2_fmt="YYYYMM time_offset='-1979 years'" ;; # gp and xp files for cmamdyn
+
+    job36) jobtime=3600; ctablist="Zday      "; time_shift=1; ib2_fmt="MODEL " ;;                   # xp24 of cmam 
+
+    #for qboi runs (charles)
+    job37) jobtime=3600; ctablist="Amon ZAmon"; time_shift=1  ib2_fmt=YYYYMM     ;;  # gp and xp files
+    job38) jobtime=3600; ctablist="day Zday  "; time_shift=1; ib2_fmt=YYYYMMDD   ;;  # gp24 and xp24 files
+    job39) jobtime=3600; ctablist="6hrPLev   "; time_shift=0; ib2_fmt="YYYYMMDDHH lat='-16.7001175910027 -12.9889884792482 -9.27785314866787 -5.56671352507359 -1.85557138315326 1.85557138315326 5.56671352507359 9.27785314866787 12.9889884792482 16.7001175910027'" ;;  # gp6 files
+
+    #for cfp and cgf (nathan)
+    job41) jobtime=7200; ctablist="LImon Lmon OImon Amon aero"; xvar="rlutcs snm snw mrlsl tsl sim snomelt concbc concdms concdust concoa concso2 concso4 concss "  ;; 
+    job42) jobtime=7200; ctablist="Oyr Omon    "; desc=gz_data_description; xvar="mfo "    ;; # need gz_data_description
+
+#   # for ccmi runs 
+#   jobo51) jobtime=3600; ctablist="fx Amon ZAmon"; psfile=gp_ps                     ;;  # gp ge xp files
+#   jobo52) jobtime=3600; ctablist="day          "; time_shift=1                     ;;  # dd file
+#   jobo53) jobtime=1800; ctablist="dayLev       "; time_shift=0; ib2_fmt=YYYYMMDDHH ;;  # ie file
+
+    # for ccmi1 runs (david)
+    job50) jobtime=7800; ctablist="hourly "; var="$varhr"; ib2_fmt="MODEL delt=450 time_interval='1 hours' time_offset='1949 years'" ;; 
+    job51) jobtime=1800; ctablist="fixed annual"; ib2_fmt="YYYY" ;;
+    job52) jobtime=3600; ctablist="monthly"; var="$vargp"; time_shift=1; psfile=gp_ps_accumulated; desc=gp_data_description ;; 
+    job53) jobtime=3600; ctablist="monthly"; var="$varge"; time_shift=1; psfile=gp_ps_accumulated; desc=gp_data_description ;;
+    job54) jobtime=3600; ctablist="monthly"; var="$varxp"; time_shift=1; psfile=gp_ps_accumulated; desc=gp_data_description ;;
+
+    job55) jobtime=7200; ctablist="daily  "; var="$varie"; time_shift="0 time_interval='1 days'"; ib2_fmt=YYYYMMDDHH; psfile=ie_instantaneous_ps; desc=gp_data_description ;;  # ie file
+    job56) jobtime=7200; ctablist="daily  "; var="$varip"; time_shift="0 time_interval='1 days'"; ib2_fmt="MODEL delt=450 time_offset='1949 years'" ;;  
+    job57) jobtime=7200; ctablist="daily  "; var="$varix"; time_shift="0 time_interval='1 days'"; ib2_fmt="MODEL delt=450 time_offset='1949 years'" ;; 
+    job58) jobtime=7200; ctablist="daily  "; var="vmro3 "; time_shift="0 time_interval='1 days'"; ib2_fmt=YYYYMMDDHH; psfile=ie_instantaneous_ps_allyear; desc=gp_data_description ;; # ie file
+
+    # for apposite runs (michael)
+    job61) jobtime=1200 ; ctablist="fx Amon OImon day"               ;; 
+    job62) jobtime=1200 ; ctablist="Omon" ; desc=gz_data_description ;;
+
+    # pdrmip runs (slava)
+    job64) jobtime=7200 ; ctablist="fx Amon aero "; time_shift=1 ;;     #include 3d traces concbc concdms concdust concoa concso2 concso4 concss in aero table
+    job65) jobtime=7200 ; ctablist="day"; time_shift=1; xvar="hur hus ta va ua wap zg tos tossq omldamax" ;; 
+
+    #for lucid (vivek)
+    job74) jobtime=7200; ctablist="day    "; time_shift=1; xvar="evspsbl radtoa rsdsdiff" ;; # exclude 3 variables without data (qfs,fso,fsd)
+
+    #eff and efn (jason)
+    job75) jobtime=7200; ctablist="day   "; time_shift=1 ;; # 
+    job77) jobtime=7200; ctablist="cfDay "; time_shift=1; xvar="parasolRefl clisccp cl clw cli ua va ta hus wap zg hur mc" ;;  #2d
+
+    # for hansen runs and most in-house runs (warren)
+    job80) jobtime=1800; ctablist="AEmon "  ;;          # new AEmon
+
+    job81) jobtime=7200; ctablist="fx LImon Lmon OImon Amon aero"; xvar="concbc concdms concdust concoa concso2 concso4 concss "  ;;  #no sim for eel
+    job82) jobtime=7200; ctablist="Oyr Omon    "; desc=gz_data_description; xvar="htovgyre htovovrt mfo msftmrhoz msftmrhozba msftmyz msftmyzba msftyrhoz msftyrhozba msftyyz msftyyzba sltovgyre sltovovrt"    ;; # need gz_data_description
+    job83) jobtime=1800; ctablist="cfMon       "; xvar="parasolRefl clisccp " ;;
+    job84) jobtime=1800; ctablist="cfMon cfDay Omon";  var="parasolRefl clisccp mfo "; rlev_out=on ;; # these variables need -rlev_out option on command line
+    job85) jobtime=7200; ctablist="day   "; time_shift=1; xvar="rsdsdiff" ;; 
+    job87) jobtime=7200; ctablist="cfDay "; time_shift=1; xvar="parasolRefl clisccp cl clw cli ua va ta hus wap zg hur mc" ;;  #2d only
+
+    job88) jobtime=10800; ctablist="cfDay "; time_shift=1; var="cl clw cli mc ps      "; desc=gp_data_description ;;  #3d on model levels
+    job89) jobtime=10800; ctablist="cfDay "; time_shift=1; var="hus hur wap clcalipso "; desc=gp_data_description ;;  #3d on pressure levels (dsd files) and scosp file
+    job90) jobtime=10800; ctablist="cfDay "; time_shift=1; var="ua va ta zg           "; desc=gp_data_description ;;  #3d on pressure levels (dsd files)
+
+    # for cmip5 decadal runs (slava)
+    job91) jobtime=1800; ctablist="fx LImon Lmon OImon Amon aero"; xvar="concbc concdms concdust concoa concso2 concso4 concss"  ;;
+    job92) jobtime=2400; ctablist="Oyr Omon "; desc=gz_data_description    ;;   # need gz_data_description
+    job93) jobtime=6000; ctablist="day "; xvar="evspsbl radtoa rsdsdiff hur hus ta va ua wap zg"; time_shift=1      ;;   # exclude 3D 
+
+    # for patches (yanjun) 
+    job95) jobtime=7200; ctablist="Oyr  "; desc=gz_data_description; var="opottemprmadvect opottemppadvect opottemppmdiff opottempdiff opottemptend prthetao pathetao osaltrmadvect osaltpadvect osaltpmdiff osaltdiff osalttend "  ;; # need gz_data_description
+    job96) jobtime=1800; ctablist="Omon "; desc=gz_data_description; var="htovovrt sltovovrt msftmyz msftmyzba msftyyz msftyyzba"    ;; # need gz_data_description
+    job97) jobtime=1800; ctablist="Omon "; var="parasolRefl clisccp mfo "; rlev_out=on ;; # these variables need -rlev_out option on command line
+
+    job98) jobtime=1800; ctablist="Amon cfMon cfDay"; desc=gp_data_description; var="mc mcd smc dmc mcu "    ;; # need gz_data_description
+
+    job99) jobtime=1800; ctablist="Omon "; var="cccuiso cccviso " ;; 
+#   job99) jobtime=1800; ctablist="Omon "; desc=gz_data_description; var="msftmrhoz msftmrhozba msftyrhoz msftyrhozba "    ;; # need gz_data_description
+
+        *) echo ">>> Sorry! jobnum=$jobnum is not defined"; exit ;;
+  esac
+
+  #----------------------------------------------------------------------
+  if [[ -z $chunk_range ]]; then
+    #construct chunk_range using start_year stop_year and chksz
+    #gcm sc files are usually saved in 5- or 10-year chunk, but the first chunk could be different.
+    #if [[ -z ${chksz[1]} ]]; then chksz[1]=$((chkszd-$start_year%chkszd+1)) ; fi
+
+    typeset -Z2 mo1 mo2
+    yr1=$start_year
+    mo1=$start_mo
+    chknum=0
+    while [[ $yr1$mo1 -le ${stop_year}${stop_mo} ]]; do
+      chknum=$((chknum+1))
+      if [[ $chknum -gt $chkmax ]]; then
+        echo ">>> Sorry! chknum is out of range. please redefined chkmax in runinfo!"
+        exit 
+      fi
+
+      if [[ ${chksz[$chknum]} == [0-9]*m ]]; then
+        chkszm=${chksz[$chknum]%%[a-z]*}
+      else
+        chkszm=${chksz[$chknum]%%[a-z]*}
+        chkszm=$((chkszm*12))
+      fi
+        
+      mon=$((mo1+chkszm-1))
+      
+      #loop mon down to 2 digits
+      yr2=$yr1
+      while [[ $mon -gt 12 ]]; do 
+        mon=$((mon-12))
+        yr2=$((yr2+ 1))
+      done
+    
+      #now assaign mon to mo2 to ensure it has 2 digits
+      mo2=$mon
+      if [[ $yr2$mo2 -gt ${stop_year}${stop_mo} ]]; then
+        yr2=${stop_year}
+        mo2=${stop_mo}
+      fi
+      
+      if [[ $mo1 -eq 01 && $mo2 -eq 12 ]]; then
+        chunk_range="$chunk_range ${yr1}_${yr2}"
+      else
+        chunk_range="$chunk_range ${yr1}${mo1}_${yr2}${mo2}"
+      fi
+      
+      if [[ $mo2 -eq 12 ]]; then
+        yr1=$((yr2+1))
+        mo1=01
+      else
+        yr1=$yr2
+        mo1=$((mo2+1))
+      fi
+    done
+
+    #chknum=0
+    #yr1=$start_year
+    #while [[ $yr1 -le $stop_year ]]; do
+    #  chknum=$((chknum+1))
+    #  if [[ $chknum -gt 100 ]]; then
+    #    echo ">>> Sorry! chknum is out of range. please redefined chkmax!"
+    #    exit 
+    #  fi
+    #
+    #  yr2=$((yr1+chksz[$chknum]-1))
+    #  if [[ $yr2 -ge $stop_year ]]; then
+    #    yr2=$stop_year
+    #  fi
+    #  chunk_range="$chunk_range ${yr1}_${yr2}"
+    #
+    #  yr1=$((yr2+1))
+    #done
+  elif [[ ${chunk_range} == gpdata ]]; then 
+    #construct chunk_range using gp_data_description
+    chunk_range=""
+    chknum=0
+    chklist=`fdb ls -l '*gp_data_description*'|grep _${runid}_ |sed -e "s/.*${pfx}_${runid}_//" -e "s/_gp_data_.*//"|sort -u`
+   #chklist=`ls $DATAPATH/${pfx}_${runid}_[0-9][0-9][0-9]*_*gp_data_description* |sed -e "s/.*${pfx}_${runid}_//" -e "s/_gp_data_.*//"|sort -u`
+    for chunk in ${chklist}; do
+      chknum=$((chknum+1))
+      yr1=`echo $chunk|cut -d\_ -f1`
+      yr2=`echo $chunk|cut -d\_ -f2`
+  
+      chunk_range="$chunk_range ${yr1}_${yr2}"
+    done
+  fi
+
+  # get model time step from gp file
+  if [[ $ib2_fmt = *MODEL* ]]; then
+    gpfile=$(fdb ls -l '*gp_data_description*'|grep _${runid}_|head -1)
+    bin2txt $gpfile > gpout
+    delt=$(fetchcfg delt gpout)
+    ib2_fmt="$ib2_fmt delt=$delt"
+  fi
+  #--------------------------------------------
+  if [[ $TRUE_HOST != *${machid} ]]; then
+    echo ">>> Sorry! launch machine is not consistent with machid=$machid in tso.runinfo "
+    exit 
+  fi
+
+  #--------------------------------------------
+  dirwork=$RUNPATH/gcm2nc 
+  dirjobs=$dirwork/$runid/$jobnum 
+  mkdir -p $dirjobs 
+  cd $dirjobs        
+
+  if [[ $project == @(CMIP5|GeoMIP|LUCID) ]]; then
+    runmap=AR5Naming
+  else
+    twikiproj=`echo $project|sed 's/\./Dot/'`
+    runmap=${twikiproj}Experiments
+  fi
+
+  options="-cmor"
+  if [[ $rlev_out == on ]]; then 
+    options="$options -rlev_out"
+  fi
+
+  #----------------------------
+  if [[ $loomp == year ]]; then
+    #omp loop is year 
+    ts2ncmd="ts2nc $options project=$project runid=${runid}_i\${year}${imon} model_id=$modid experiment_id=${expid}-\${year}${cmon}${enum} \\
+             dataout=$dirwork datain=$dirwork/$runid table=\"${ctablist}\" cccpfx=${pfx} runid_map=${runmap}"
+    [[ -n "$desc" ]] && ts2ncmd="$ts2ncmd desc=${pfx}_${runid}_i\${year}${imon}_\${range}_$desc "
+
+    cat > gcm2nc.script << eof         
+#!/bin/ksh 
+#
+mtot=$mtot
+
+start_year=\$1
+stop_year=\$start_year
+
+start_mo=${imon#m}
+stop_mo=\$((start_mo+mtot-1))
+
+while [[ \$stop_mo -gt 12 ]]; do
+  stop_mo=\$((stop_mo-12))
+  stop_year=\$((stop_year+1))
+done
+
+typeset -Z2 start_mo stop_mo
+if [[ \$start_mo -eq 01 && \$stop_mo -eq 12 ]]; then
+  range="\${start_year}_\${stop_year}"
+else
+  range="\${start_year}\${start_mo}_\${stop_year}\${stop_mo}"
+fi
+
+$ts2ncmd
+
+eof
+    chmod +x gcm2nc.script
+
+    cat > gcm2nc.ftn90 << eoftn
+      program gcm2nc
+      integer nth
+      integer  omp_get_thread_num
+      external omp_get_thread_num
+      character cmd*512, cyear*4
+
+!\$omp parallel private (cmd)
+!\$omp do 
+      do nth=$start_year, $stop_year
+        write (cyear,'(I4.4)') nth
+        cmd='cd $dirjobs; gcm2nc.script '//cyear//' 1> gcm2nc_'//cyear//'.log 2>&1'
+        call system(cmd)
+        call sleep(2)
+        print*,'Converting ... year=',nth,'on thread num=',omp_get_thread_num()
+      end do
+!\$omp enddo
+!\$omp end parallel
+
+      end program
+eoftn
+  else
+    #omp loop is chunk (general cases)
+
+    ts2ncmd="ts2nc $options project=$project runid=$runid model_id=$modid experiment_id=$expid rip=$ensemble  \\
+             wrkd=\$CCRNTMP/tmp_ts2nc_${runid}_${jobnum}_\${range}_\$$ \\
+             datain=$dirwork/$runid \\
+             dataout=$dirwork \\
+             table=\"${ctablist}\" \\
+             range=\${range} cccpfx=${pfx} runid_map=${runmap}"
+
+    [[ -n "$xvar"         ]] && ts2ncmd="$ts2ncmd xvar=\"$xvar\" "
+    [[ -n "$desc"         ]] && ts2ncmd="$ts2ncmd desc=${pfx}_${runid}_\${range}_$desc "
+    [[ -n "$psfile"       ]] && ts2ncmd="$ts2ncmd psfile=${pfx}_${runid}_\${range}_$psfile "
+    [[ -n "$time_shift"   ]] && ts2ncmd="$ts2ncmd time_shift=$time_shift "
+    [[ -n "$ib2_fmt"      ]] && ts2ncmd="$ts2ncmd ib2_fmt=$ib2_fmt "
+    [[ -n "$var"          ]] && ts2ncmd="$ts2ncmd var=\"$var\" "
+    [[ $expid == decadal*  ]] && ts2ncmd="$ts2ncmd experiment=\"$experiment\" source=\"$source\" "
+    [[ $runid == iga       ]] && ts2ncmd="$ts2ncmd time_offset=\"-471 years\" "
+
+    [[ $project == CCMI1    ]] && ts2ncmd="$ts2ncmd time_units=\"days since 1860-01-01\" "
+    [[ $project == CMAM*dyn ]] && ts2ncmd="$ts2ncmd time_units=\"days since 0001-01-01\" "
+
+    if [[ $project == QBOi ]] then
+      if [[ $runid == qboix[15]* ]] then
+        ts2ncmd="$ts2ncmd time_units=\"days since 1979-01-01\" "
+      else
+        ts2ncmd="$ts2ncmd time_units=\"days since 0001-01-01\" time_offset=\"-1978 years\" "
+      fi
+    fi
+
+    cat > gcm2nc.script << eof         
+#!/bin/ksh
+
+range=\$1
+$ts2ncmd
+
+eof
+
+    chmod +x gcm2nc.script
+
+    chkvar=""
+    for chunk in $chunk_range; do 
+      chkvar="${chkvar} '$chunk'"
+    done
+    chkvar=`echo ${chkvar}|sed 's/ /,/g'`
+  
+    cat > gcm2nc.ftn90 << eoftn
+      program gcm2nc
+      integer nth
+      integer  omp_get_thread_num
+      external omp_get_thread_num
+      character cmd*512, chunk($chknum)*15
+      data chunk/$chkvar/
+
+!\$omp parallel private (cmd)
+!\$omp do 
+      do nth=1, $chknum
+        cmd='cd $dirjobs; gcm2nc.script '//chunk(nth)//' 1> gcm2nc_'//trim(chunk(nth))//'.log 2>&1'
+        call system(cmd)
+        call sleep(2)
+        print*,'Converting ... chunk=',chunk(nth),'on thread num=',omp_get_thread_num()
+      end do
+!\$omp enddo
+!\$omp end parallel
+
+      end program
+eoftn
+  fi
+
+#  export ARCH=AIX-powerpc7/xlf13
+#  export ARMNLIB=/home/dormrb02/ibmenv/armnlib
+#  export PATH=./:$PATH:$ARMNLIB/bin:$ARMNLIB/scripts:$HOME/ECssm/multi/bin
+#  mkdir -p $TMPDIR
+
+  rm -f gcm2nc.Abs gcm2nc.f90 gcm2nc.o
+  s.compile -o gcm2nc.Abs -src gcm2nc.ftn90 -O 3 -openmp
+  #--------------------------------------------------
+  # omp threads 
+  if [[ $loomp == year ]]; then
+    cpuomp=$((stop_year-start_year+1))
+  else
+    cpuomp=$chknum
+  fi
+
+  # If cpuomp is more than 32, turn smt on
+  #if [[ $cpuomp -gt 32 ]]; then
+  #  smt="-smt"
+  #
+  #  # The maximum omp threads can be used are 32*smt=64
+  #  if [[ $cpuomp -gt 64 ]]; then
+  #    nc=`echo $cpuomp |awk '{print int(($1+63)/64)}'`
+  #    jobtime=$((jobtime*nc))    
+  #    cpuomp=64
+  #  fi
+  #fi
+
+  # The maximum omp threads can be used are 44 on ppp
+  cpumax=44
+  if [[ $cpuomp -gt $cpumax ]]; then
+    nc=`echo $cpuomp $cpumax|awk '{print int(($1+$2-1)/$2)}'`
+    jobtime=$((jobtime*nc))
+    cpuomp=$cpumax
+  fi
+
+  cat > gcm2nc.batch << eof
+#!/bin/ksh
+ulimit -c 0
+
+cd $dirjobs
+export OMP_NUM_THREADS=$cpuomp
+gcm2nc.Abs
+eof
+
+  chmod +x gcm2nc.batch
+  #----------------------
+  typeset -l sub2q
+  if [[ $sub2q == yes ]]; then
+    ord_soumet $dirjobs/gcm2nc.batch -cpus 1x1x$cpuomp -mach $machid $smt -t $jobtime -listing ${dirjobs} -jn gcm2nc_${runid}_$jobnum
+    sleep 5 
+  fi
+  
+  echo "rm -f gcm2nc.Abs gcm2nc.f90 gcm2nc.o" > ${dirjobs}/gcm2nc.soumet
+  echo "s.compile -o gcm2nc.Abs  -src gcm2nc.ftn90 -O 3 -openmp" >> ${dirjobs}/gcm2nc.soumet
+  echo "ord_soumet $dirjobs/gcm2nc.batch -cpus 1x1x$cpuomp -mach $machid $smt -t $jobtime -listing ${dirjobs} -jn gcm2nc_${runid}_$jobnum" >> ${dirjobs}/gcm2nc.soumet
+
+done
+
+
+

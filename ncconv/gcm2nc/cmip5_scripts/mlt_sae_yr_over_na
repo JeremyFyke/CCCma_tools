@@ -1,0 +1,25 @@
+#!/bin/sh
+set -e
+#
+# convert a global average expressed per cm^2 per second to a
+# global integral per year by multiplying by the surface
+# area of the Earth (cm^2) and the length of a year (sec) and 
+# then converting to moles by dividing by Avogadro's number
+#
+#  with R_earth = 6.37122E+08 cm
+#  with year = 3.1536E7 sec
+#  factor = 5.100997E+18*3.1536E7/6.0221413E+23
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+out=$3
+
+release inp
+access  inp ${pfx}_${inp}
+echo "          267.122662" | ccc xlin inp ${pfx}_${out}
+release inp

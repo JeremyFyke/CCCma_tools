@@ -1,0 +1,43 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1338848241" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="AM4ADiag"}%
+---+++ Summary of Changes
+
+Particle-size dependent emission fluxes for four soil populations (coarse sand, medium/fine sand, silt, and clay) are calculated based on maps for 12 different soil types and 5 additional Asian soil types. For the fraction of dust emitting areas, the bare ground fraction from CTEM is used. Particles are emitted once the friction velocity exceeds a threshold friction velocity, which depends on particle size, soil moisture, and roughness of the surface. The emitted flux of dust is proportional to the third power of the friction velocity.
+
+More details and results can be found <a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMPhysicsMeetings/dust_sfc_conc_seas_mbl01a_mbl65.png">here</a>, 
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMPhysicsMeetings/201111-dust-emission.pdf">here</a>, or
+<a href="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMPhysicsMeetings/201110-dust-emission.pdf">here</a>,
+
+A slightly modified version of the approach for simulations with the PLA aerosol scheme and results were published in <a href="http://www.atmos-chem-phys-discuss.net/11/26477/2011/acpd-11-26477-2011.html">ACPD</a>.
+
+---+++ Summary of Results
+
+(from Mike Lazare)
+
+mbl65: There is not very much difference between in and mbl01a. Budgets are nearly the same. There is a bit more clear-sky planetary albedo over the Sahara in JJA (good and bad), and a bit better simulation over Asia and Europe in DJF (but lower and a bit worse over NA in DJF). 
+
+mbl77: Retuned version, based on mbl65: The budgets are 0.9 W/m2 less positive compared to mbl01a, primarily due to increased clear-sky reflected solar flux in the Sahara, Saudi Arabia and Gobi deserts and points downwind. Some of this helps areas where clear-sky results are too low, but unfortunately in general it creates more of a positive bias, which is worse.
+
+*Note*: The SIC boundary forcing file in mbl65 and mbl77 was damaged and the run was repeated as mbl77y, with additional necessary modifications to sea salt radiation calculations. Summary of mbl77y: The overall budgets are considerably less positive, from 0.90 W/m2 in the stock gcm15i down to 0.07 W/m2 in this run. This is due to a bit more cloud and s/w forcing, with a similar increase in clear-sky reflectivity. This has good and bad aspects, but the noticeable deficit in clear-sky planetary albedo over the northern oceans in DJF seen in early test runs with this code is still apparent. mbl01a is the control run with the damaged SIC file (without changes to aerosol radiation and dust).
+
+(from Knut von Salzen)
+
+mbl77: As we saw before, the dust burden is more in line with results from <a href="http://aerocom.met.no/cgi-bin/aerocom/aerocom_work_annualrs.pl">other models</a>. The agreement between simulated and observed AOD results is better in mbl77 than in mbl29, particularly for the Sahara and North America. In particular the seasonality of the dust cycle is considerably improved.
+
+The dust AOD in mbl77 is maybe slightly too large overall and so we should indeed do a test with a lower value of FACDU. I think this test can probably wait until later when all the other model changes are included. The differences in AOD are small enough so that we don't have to address the tuning right away.
+
+---+++ Selected Results
+
+<img src="http://wiki.cccma.ec.gc.ca/twiki/pub/Main/AGCMPhysicsMeetings/dust_burden_ann_mbl01a_mbl65.png" alt="none" width='1000' />
+
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *Experiment* | *Control* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/mbl65_t63/urml_pa_mbl65_2003_2008_jja-obs_anomaly142011338204409_5269.ncgm_2012Jun041500_13302/11.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/mbl01a_t63/urml_pa_mbl01a_2003_2008_jja-obs_anomaly142011337153732_10694.ncgm_2012Jun041453_12684/11.gif" alt="none" width='500' /> |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/mbl77y_t63/urml_pa_mbl77y_2003_2008_jja-obs_anomaly142012023110344_10661.ncgm_2012Jun041449_12165/11.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/mbl29_t63/urml_pa_mbl29_2003_2008_jja-obs_anomaly142011196140210_4238.ncgm_2012Jun041316_8428/11.gif" alt="none" width='500' /> |
+
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *Experiment* | *Control* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/mbl65_t63/urml_pa_mbl65_2003_2008_jja-obs_anomaly142011338204409_5269.ncgm_2012Jun041500_13302/13.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/mbl01a_t63/urml_pa_mbl01a_2003_2008_jja-obs_anomaly142011337153732_10694.ncgm_2012Jun041453_12684/13.gif" alt="none" width='500' /> |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/mbl77y_t63/urml_pa_mbl77y_2003_2008_jja-obs_anomaly142012023110344_10661.ncgm_2012Jun041449_12165/13.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/mbl29_t63/urml_pa_mbl29_2003_2008_jja-obs_anomaly142011196140210_4238.ncgm_2012Jun041316_8428/13.gif" alt="none" width='500' /> |
+
+-- Main.KnutVonSalzen - 2012-06-04

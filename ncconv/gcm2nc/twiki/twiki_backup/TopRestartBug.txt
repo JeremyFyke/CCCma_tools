@@ -1,0 +1,31 @@
+%META:TOPICINFO{author="NeilSwart" date="1401384396" format="1.1" reprev="1.1" version="1.1"}%
+%META:TOPICPARENT{name="OGCMCarbonGroup"}%
+-- Main.NeilSwart - 2014-05-29
+
+There is a bug in the setup for NEMO-PISCES setup which was passed around. Specifically, the XNEMO (i.e. runid_base) distributed
+failed to switch the top namelist parameters ln_rsttr, cn_trcrst_in and cn_trcrst_out. This results in every year of a run being reinitialized
+from initial conditions. Apparently Olivier and Jim have hacked this by running for the first year with one namelist, then forcibly switching
+the input namelist for subsequent years. However, this is not necessary. XNEMO has the capacity to "smartly" modify the namelist parameters,
+and indeed this is done for the ln_rstart switch in the physical-model namelist. To modify the XNEMO base to behave correctly, do the the following:
+
+   1. Add  ln_rsttr=.false. near line 312
+    <verbatim>
+     308     #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+     309     #=#=#=#    Start from rest    #=#=#=#
+     310     #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+     311     ln_rstart=.false.
+     312     ln_rsttr=.false.
+    </verbatim>
+   2. Add ln_rssttr=.true. near line 359
+    <verbatim>
+     355     #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+     356     #=#=#=#   Start from a restart  #=#=#=#
+     357     #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+     358     ln_rstart=.true.
+     359     ln_rsttr=.true.
+   </verbatim>
+   3. Add in this call to modify the namelist before the execution starts
+    <verbatim>
+     552  # Modify the input top namelist
+     553   mod_nl namelist_top ln_rsttr cn_trcrst_in cn_trcrst_out
+    </verbatim>

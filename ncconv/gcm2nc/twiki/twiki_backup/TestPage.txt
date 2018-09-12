@@ -1,0 +1,90 @@
+%META:TOPICINFO{author="AaronWebster" date="1279056121" format="1.1" version="1.2"}%
+---+ Coupled Carbon-Climate (!CanESM) Simulations
+
+---+++ Run names and status
+<font size="+1">[[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/CarbonRunCAC][Go to RTD plots of CanESM runs]]</font>.
+
+Following !CanESM runs are currently running. 
+<p>
+Information on how to add your run so that its run time diagnostics are plotted on Twiki is [[HowToPutRunOnTwiki][available here.]]
+<p>
+<span style="background-color: #FFFF00"> *Top dog runs* </span> are also identified (thru */home/esm/bin_linux/Top_Dog_Runs.txt* file). The information displayed below is based 
+on */home/esm/bin_linux/CanESM_Twiki_Runs.txt* file available locally in Victoria and writable by group. It is a user's responsibility to make sure that the following information is up to date. If you change
+the machine for your run (zeta vs. saiph) or stop your run please update this file.
+<p>
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrncbn/Notes/current_carbon_runs/table_with_includes_temp.txt"}%
+
+---+++Meetings
+
+[[TuesdayMeetingNotes][Notes from Tuesday meetings]] chaired by John Scinocca. ([[AR5RunsOverallStatus][Overall status of AR5/CMIP5 runs]])<br>
+CarbonCycle meeting notes chaired by Vivek Arora.
+
+---+++ Model Documentation
+
+[[http://www.cccma.ec.gc.ca/ctem/][Canadian Terrestrial Ecosystem Model]] (CTEM)<br /> [Use username ( *CGC3Mgroup*) and password ( *class+CTEM*) to access <a href="http://www.cccma.ec.gc.ca/ctem/code/">CTEM code and documentation</a>.] <br /> [[Cmoc][Canadian Model of Ocean Carbon]] (CMOC).<br /> [[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/HowtoRunCanESM][How to run CanESM]]<br /> [[CanESMSwitchesList][List of CanESM1 switches]]<br /> [[RICCSLandCover][Generation of T47 & T63 Fractional Land Cover]]<br /> [[CanESM1_t47_to_t63_restarts][Notes relating to restart changes needed for T63 (from T47)]]<br /> [[IAB_Etc_Notes][Notes on differences between the CanESM2.0 run IBA and other closely related runs (Jan 13, 2010)]]
+
+---+++ Source Code and Jobstrings
+ !CanESM [[CanESMSource][ Coupler, OGCM and diagnostics codes]] (contact: [[mailto:Warren.Lee@ec.gc.ca][Warren_Lee]])
+
+---+++ Updates
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/latitudinal_structure_compared_to_TransCom.pdf][Latitudinal structure compared to TransCom]]<br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/Carbon_update_27Mar08.pdf][Carbon Update 27 Mar 08]]<br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/albedo_co2_effect_luc_figures.pdf][Albedo and CO2 temperature effect of LUC]]<br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/CharlesCurry/CanESM_Cfractions.pdf][CanESM carbon fractions in land, ocean, and atmosphere]]<br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/co2_from_CBC_etc.ppt][Vivek's 28 Aug 2008 Update]]<br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/Carbon_update_11Sep08.ppt][Vivek's 11 Sep 2008 Update]]<br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/Carbon_update_9Oct08.ppt][Vivek's 9 Oct 2008 Update]] <br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/cbc_cct_co2.png][CBC, CCT CO2]], [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/cbc_cct_st.png][CBC, CCT ST]].<br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/CanESM1_CCE2.png][Nathan's CCS]], [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/nathan_ccs_break_up.png][CCS Break up]], [[http://wiki.cccma.ec.gc.ca/~acrnrng/CCS.pdf][Why is CCS constant?]].<br /> [[http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/SampleOutputCanESM1RTD][List of variables saved in new CanESM1 RTD file]], 19 Mar 2009. <br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/CharlesCurry/AR5_CO2_emissions.pdf][Updated CO2 emissions for AR5]], Jan 26, 2010. <br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/CharlesCurry/RCP30_ann_anim_2f5.gif][GIF animation of RCP3.0 CO2 emissions]] <br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/ctem_downregulation_parameter.png][CTEM down-regulation dependence on parameter &gamma;<sub>gd</sub>]].<br /> [[Feb11_2010_BugFixTesting][Comparing IBA/IGA by examining AGCM adjustments/fixes for restarts, deep convection, memory-overwrite, */ typo bug]] Feb 11, 2010 <br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/CharlesCurry/CvsE_Cuptake.pdf][Anomalous land C uptake in uniform concentration runs]]<br>
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/IDA_carbon_budget.png][CanESM2 IDA run carbon budget]]<br>
+
+[[CarbonRunIDAIDC][Comparison of !CanESM2 IDA (specified CO2) and IDC (specified emissions) runs]]<br>
+[[CarbonRunIDCIDB][Comparison of !CanESM2 IDC (specified emissions) and IDB (specified emissions, but without volcanoes and solar cycle oscillations+secular trend) runs]]<br>
+[[CarbonRunIDAIBJIECIED][Comparison of IDA, IBJ, IEC and IED runs. All are !CanESM2 specified CO2 runs. IBJ has aerosols specified at 1850 values]].<br>
+[[CarbonRunIBMIGKIGI][Comparison of !CanESM2 IBM, IGI, IGK. Effect of CTEM's GAMMA_W on land carbon uptake, and ocean too]]<br>
+[[CarbonRunIDAIBO][Comparison of !CanESM2 IDA and IBO.]] Effect of using effective CFC11 from 1950-2005.<br>
+[[CarbonRunCFLCGSDCM][Comparison of !CanESM1 CFL CGS DCM.]] CFL has fixed landcover from 2011-2100.  CGS's croplands are linearly decreased to 0 while forests are increased respectively, from 2011-2060, and then all landcover stays constant through to 2100.  DCM's forests linearly decrease to 0, and replaced by grasslands from 2011-2060, and then all landcover stays constant through to 2100. <br>
+[[CarbonRunIEHIBPIBQ][Comparison of !CanESM2 IEH. IBP and IBQ.]]<br>
+[[CarbonRunIDIIEIIDH][Comparison of CanESM2 IDI, IEI and IDH]] (RCP 2.6, 4.5 and 8.5, respectively, all launched from IED).<br>
+[[CarbonRunIEDIEG][Comparison of !CanESM2 IED and IEG]]<br>
+[[http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/StandardDevComp][CanESM2 more variable than any other model]].
+
+---++++ Zero emissions runs
+ [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/big_picture_for_zero_emissions_runs.png][Planned simulations for Gillet et al. zero emissions paper]] | [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/zero_emissions_runs_results.jpg][CO2 and ST results from zero emissions runs]] | [[http://wiki.cccma.ec.gc.ca/~acrnrng/zec.png][Ocean temperature, rainfall and sea ice results from zero emissions runs]]| [[http://wiki.cccma.ec.gc.ca/~acrnrng/cfm_ann_st_2350-2100.png][Map of SAT changes, 2360-2100]] | [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/zero_emissions_runs_carbon_results.png][Carbon results from zero emissions runs without LUC]] | [[ZeroEmissionsRunsCarbonResults][Carbon Plots from Zero Emissions Runs]]
+
+---++++ Afforestation runs
+   * [[AfforestationRuns][Afforestation runs page]]
+   * [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/afforestation_prelim_results.png][Preliminary afforestation expts results]]
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/fire_results.pdf][Fire results from CanESM1]].<br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/fire_paper.pdf][Fire paper - in preparation]]. <br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/StartPage/pulse_experiments.pdf][Results of pulse experiments]].<br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/emissions_scenarios.png][Same cumulative emissions of 2500 Pg C but emitted differently]]<br /> [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/VivekArora/animation.gif][GIF animation of aerosol optical depths (AOD) used in CanESM1]]. Note the time in the top left hand corner.<br /> [[VegDiff][Differences in CTEM used 1850 total vegetated fraction compared to Wilson and Henderson-Sellers based and GLC2000 based land cover used by CLASS]].<br /> [[CarbonRunRTDBaseTemplate55][Twiki RTD template for CanESM2]].<br /> Physical coupled model (summer 2009 version) runs done in late fall 2009 are available for [[CanCM4RunLSC072][RCP 3.0]], [[CanCM4RunLSC073][RCP 4.5]] and [[CanCM4RunLSC074][RCP 8.5]] scenarios.
+
+---+++ Papers currently being written
+
+---+++ Carbon Model Run Diagnostics and Status
+
+[[CarbonClimateRunsDiagnosticsStatus][Diagnostics status]] of various !CanESM runs.(contact: [[mailto:Warren.Lee@ec.gc.ca][Warren_Lee]])<br /> <font size="-0"> [[http://wiki.cccma.ec.gc.ca/~acrngcm/NOTES/cfs_carbon_ts_files.txt][Sample list of carbon model diagnostic timeseries files on the CFS for model CAK years 2001-2050]] </font><br /> [[TwikiRTD][How does RTD get plotted on Twiki ?]]
+
+*CTEM related diagnostics stuff*
+   * [[CtemDiagnostics][CTEM variable names]] saved in the _cm and _cp files.
+   * [[CtemReducedStructure][Structure of reduced CTEM]] for diagnostics.
+   * [[CtemRTD][Variables saved in CTEM's RTD file]].
+
+*CMOC related diagnostic stuff*
+   * [[OGCMVariablesGZ][Dictionary of CMOC and OGCM variables]] saved in the gz files.
+
+
+<head> <script language="Javascript"> <!--
+function toggleDiv(id,flagit) {
+if (flagit=="1"){
+  if (document.layers) 
+       document.layers[''+id+''].visibility = "show"
+    else if (document.all) 
+        document.all[''+id+''].style.visibility = "visible"
+    else if (document.getElementById) 
+      document.getElementById(''+id+'').style.visibility = "visible"
+  }
+else
+if (flagit=="0"){
+if (document.layers) document.layers[''+id+''].visibility = "hide"
+else if (document.all) document.all[''+id+''].style.visibility = "hidden"
+else if (document.getElementById) document.getElementById(''+id+'').style.visibility = "hidden"
+}
+}
+//--> </script>
+
+<style>#div1, #div2, #div3, #div4, #div5, #div6, #div7, #div8, #div9, #div10, #div11, #div12, #div13, #div14, #div15, #div16, #div17, #div18, #div19, #div20, #div21, #div22, #div23, #div24, #div25, #div26, #div27, #div28, #div29, #div30, #div31, #div32, #div33, #div34, #div35, #div36, #div37, #div38, #div39, #div40, #div41, #div42, #div43, #div44, #div45, #div46, #div47, #div48, #div49, #div50 {font-family:Verdana,Arial,Helvetica,san-serif;font-size:8pt;color:#000000}H3{font-family:Arial,Verdana, Helvetica,san-serif;font-size:12pt}hr{color:#EDE177} #div1, #div2, #div3, #div4, #div5, #div6, #div7, #div8, #div9, #div10, #div11, #div12, #div13, #div14, #div15, #div16, #div17, #div18, #div19, #div20, #div21, #div22, #div21, #div23, #div24, #div25, #div26, #div27, #div28, #div29, #div30, #div31, #div32, #div33, #div34, #div35, #div36, #div37, #div38, #div39, #div40, #div41, #div42, #div43, #div44, #div45, #div46, #div47, #div48, #div49, #div50  {position:fixed; bottom: 10px; right: 10px; width:25%; visibility:hidden; background-color:#87cefa; padding:4px; border:2px solid; border-color: #000000} </style> </head>
+
+   * [[%ATTACHURL%/path_independency_results.pdf][path_independency_results.pdf]]: Results of runs with 2500 PgC cumulative emissions

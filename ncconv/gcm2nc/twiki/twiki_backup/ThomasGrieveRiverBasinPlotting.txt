@@ -1,0 +1,28 @@
+%META:TOPICINFO{author="ThomasGrieve" date="1471632268" format="1.1" reprev="1.2" version="1.2"}%
+---+ Plotting Rainfall vs Outflow for Major River Basins
+
+For plotting the amount of rainfall a river basin receives vs the amount of water flowing out of the river mouth. Note python files have the extension .py.txt instead of .py because TWIKI changed them upon upload. Do not include .txt extension if downloading. 
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverBasinPlotting/plot_values.sh][plot_values.sh]]: Takes rainfall and outflow files and averages them for each month, then plots the results. Calls [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverBasinPlotting/plot.py.txt][plot.py]] (seen below)
+
+Input: basin name, basin mask filename, x and y resolutions, longitude and latitude of river mouth (indices in netCDF file, not actual latitude and longitude)
+
+Requires a subdirectory basin_masks/ which contains a basin mask netCDF file for the basin requested. Also requires a netCDF file with the area of each cell, like [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverBasinPlotting/t63_gridarea.nc][t63_gridarea.nc]]. This file must have name t(y_resolution - 1)_gridarea.nc.
+
+Output: A png file for the basin input and output, saved in subdirectory basin_plots/
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverBasinPlotting/plot.py.txt][plot.py]]:  Takes a rainfall and an outflow ascii file (1 column each) and the basin name, creates a png file of the plot.
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverBasinPlotting/plot_all_rivers.py.txt][plot_all_rivers.py]]: From input x and y resolutions, creates png files for each of the largest river basins from river parameters file creation. This calls [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverBasinPlotting/plot_values.sh][plot_values.sh]] to do so. If some of these basins do not have data for plotting, it prints them to the screen for the user to manually plot.
+
+Relies on files basin_drainage_targets_(x_resolution)_(y_resolution).dat and basin_file_names_(x_resolution)_(y_resolution).dat, which are generated in creating river parameters netCDF files.
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverBasinPlotting/t63_gridarea.nc][t63_gridarea.nc]]: Gives the area of each grid cell for 128 x 64 resolution.
+
+
+
+
+%META:FILEATTACHMENT{name="plot.py.txt" attachment="plot.py.txt" attr="" comment="" date="1471630466" path="plot.py.txt" size="4323" user="ThomasGrieve" version="1"}%
+%META:FILEATTACHMENT{name="plot_all_rivers.py.txt" attachment="plot_all_rivers.py.txt" attr="" comment="" date="1471630466" path="plot_all_rivers.py.txt" size="4244" user="ThomasGrieve" version="1"}%
+%META:FILEATTACHMENT{name="plot_values.sh" attachment="plot_values.sh" attr="" comment="" date="1471630466" path="plot_values.sh" size="2198" user="ThomasGrieve" version="1"}%
+%META:FILEATTACHMENT{name="t63_gridarea.nc" attachment="t63_gridarea.nc" attr="" comment="" date="1471630466" path="t63_gridarea.nc" size="67960" user="ThomasGrieve" version="1"}%

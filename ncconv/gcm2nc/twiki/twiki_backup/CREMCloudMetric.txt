@@ -1,0 +1,13 @@
+%META:TOPICINFO{author="JasonCole" date="1322007422" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="AGCMJasonCole"}%
+---++++ Cloud regime error metric 
+
+This metric is described in described in a 2009 article by Williams and Webb [[http://www.springerlink.com/content/t4612gv626q2hn44/][link]] in which they define a metric to evaluate the simulation of cloud regimes by global climate models under present day conditions.  In the paper they note that the results submitted to CFMIP-I (GCM15e) was the best overall for this metric.  During the summer of 2011 Williams provided a Python script that can be used to generate compute the metric [[http://cfmip.metoffice.com/codes.html][link]] which we have used to evaluate the AMIP simulations submitted to CMIP5.
+
+As an example, the relative frequency of occurrence, net cloud radiative effect and cloud regime error metric (CREM) for each regime and for the period March 1985-February 1990 is shown for the AMIP fourth ensemble member (run IFI).  For the CREM a value of zero is a perfect score, however, a total CREM less than 0.96 is within the uncertainty due to using different observational datasets.
+
+%ATTACHURL%/Williams_CREMpd_IFI.png
+
+-- Main.JasonCole - 2011-11-12
+
+%META:FILEATTACHMENT{name="Williams_CREMpd_IFI.png" attachment="Williams_CREMpd_IFI.png" attr="" comment="" date="1322007421" path="Williams_CREMpd.png" size="52725" stream="Williams_CREMpd.png" tmpFilename="/tmp/sVTx049xhy" user="JasonCole" version="2"}%

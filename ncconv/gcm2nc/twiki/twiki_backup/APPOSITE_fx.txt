@@ -1,0 +1,21 @@
+%META:TOPICINFO{author="YanjunJiao" date="1409788395" format="1.1" version="1.3"}%
+%META:TOPICPARENT{name="APPOSITEVariables"}%
+| [[APPOSITE_fx][fx]] |  [[APPOSITE_Amon][Amon]] | [[APPOSITE_Omon][Omon]] | [[APPOSITE_OImon][OImon]] | [[APPOSITE_day][day]] | 
+
+---+++ CMOR Table fx: Time-Invariant Fields
+
+---++++ on atmospheric grid
+
+Atmospheric and land fields may be submitted on a (single) grid of the modeling group's choosing. We expect most groups will elect to save output on the native grid. If data is "interpolated" to a different grid, it is important to preserve certain global mean properties (e.g., the total surface fluxes of heat, momentum, and water mass).
+
+
+---++++ On ocean grid
+
+The WGOMD has recommended that all ocean fields be saved on the model's native ocean grid. Many groups will also elect to save the sea ice fields on the ocean grid. (The alternative is to save sea ice fields on the atmosphere grid.) If data is "interpolated" from its native grid, it is important to preserve certain global mean properties (e.g., the total surface fluxes of heat, momentum, and water mass into the ocean).
+
+%EDITTABLE{}% 
+%TABLE{tableborder='2' sort='off' caption='CMOR Table fx: Time-Invariant Fields on ocean grid'}%
+| *long name* | *units* | *CMOR variable name* | *standard name* | *cell_methods* | *valid min* | *valid max* | *mean absolute min* | *mean absolute max* | *positive* | *type* | *CMOR dimensions* | *realm* | *cell_measures* | *CCCma name* | *CCCma origin* | *optional deck* | *output name* | *CCCma comment* | *NetCDF comment* |
+| Ocean Model Cell Thickness | m | thkcello | cell_thickness | time: mean |||||| real | longitude latitude olevel | ocean | area: areacello volume: volcello | DATA_DESCRIPTION | gz | [[http://wiki.cccma.ec.gc.ca/cccmainternal/users/esm/AR5_ccc2mip_scripts/thkcello][thkcello]] | thkcello | grido gz beta da dx dy dz, beta*dz ||
+
+-- Main.YanjunJiao - 2014-08-01

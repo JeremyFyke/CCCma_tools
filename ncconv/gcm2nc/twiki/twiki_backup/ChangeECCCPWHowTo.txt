@@ -1,0 +1,22 @@
+%META:TOPICINFO{author="MikeBerkley" date="1510934483" format="1.1" reprev="1.7" version="1.7"}%
+%META:TOPICPARENT{name="CCCmaHowTos"}%
+You can change your ECCC Windows password on the CMC Microsoft terminal server or on one of the local virtual Win7 machines.
+
+  *rdesk -s eccmcwts3 username eccmc*
+  *rdesk -s wints1 username ecpacific*
+
+When you login, you may be prompted to change your password, at which point you're done.
+
+If not, navigate from the start menu (bottom left hand corner)<br /> *Start* %ICON{right}% *Settings* %ICON{right}% *Windows Security* %ICON{right}% *Change Password*...<br /> to get the change password dialog.
+
+(Note - The "Start" menu is a personalized menu. Some users might find "Windows Security" under "Settings", while others will find it under the main "Start" menu.)
+
+For _User name:_ type in your ECCC Microsoft domain and user name (e.g. !ECMC\LastNameFirstInitial)<br /> Type in your old password then your new password twice and click _OK_.
+
+There are certain restrictions on what you can use for a password. If it complains about your new password, simply retry with a modified new password until you get one it will accept.
+
+-- Main.LarrySolheim - 20 Dec 2007 updated - 30 May 2008
+
+-- Main.MikeBerkley - 2011-03-25
+
+%META:TOPICMOVED{by="MikeBerkley" date="1510934483" from="Main.ChangeElrsPWHowTo" to="Main.ChangeECCCPWHowTo"}%

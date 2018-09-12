@@ -1,0 +1,1417 @@
+table_id: CMAM30 Table 6hrPlev
+modeling_realm: atmos
+
+frequency: 6hr
+
+cmor_version: 2.6           ! minimum version of CMOR that can read this table
+cf_version:   1.4           ! version of CF that output conforms to
+project_id:   CMAM30        ! project id
+table_date:   10 April 2013 ! date this table was constructed
+
+missing_value: 1.e20        ! value used to indicate a missing value
+                            ! in arrays output by netCDF as 32-bit IEEE 
+                            ! floating-point numbers (float or real)
+
+baseURL: http://cmip-pcmdi.llnl.gov/CMIP5/dataLocation 
+product: output
+
+required_global_attributes: creation_date tracking_id forcing model_id parent_experiment_id parent_experiment_rip branch_time contact institute_id ! space separated required global attribute 
+
+forcings:   N/A Nat Ant GHG SD SI SA TO SO Oz LU Sl Vl SS Ds BC MD OC AA
+
+expt_id_ok: 'AMIP plus 4K anomaly' 'amip4K'
+expt_id_ok: 'CMAM 30-year specified dynamics run ' 'CMAM30-SD'
+
+approx_interval:  0.250000     ! approximate spacing between successive time
+                               ! samples (in units of the output time 
+                               ! coordinate.
+
+generic_levels:   alevel alevhalf
+
+!============
+axis_entry: longitude
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    longitude
+units:            degrees_east
+axis:             X             ! X, Y, Z, T (default: undeclared)
+long_name:        longitude
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         lon
+valid_min:        0.0         
+valid_max:        360.0 
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: latitude
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    latitude
+units:            degrees_north
+axis:             Y             ! X, Y, Z, T (default: undeclared)
+long_name:        latitude
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         lat
+valid_min:        -90.0         
+valid_max:        90.0 
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: plevs
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    air_pressure
+units:            Pa
+axis:             Z             ! X, Y, Z, T (default: undeclared)
+positive:         down         ! up or down (default: undeclared)
+long_name:        pressure
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         plev
+stored_direction: decreasing
+tolerance:        0.001
+type:             double
+requested:        100000. 92500. 85000. 70000. 60000. 50000. 40000. 30000. 25000. 20000. 15000. 10000. 7000. 5000. 3000. 2000. 1000.        ! space-separated list of requested coordinates
+must_have_bounds: no
+!----------------------------------
+!
+
+
+!============
+axis_entry: time
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    time
+units:            day since ?
+axis:             T             ! X, Y, Z, T (default: undeclared)
+long_name:        time
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         time
+stored_direction: increasing
+type:             double
+must_have_bounds: no
+!----------------------------------
+!
+
+
+!============
+axis_entry: height2m
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    height
+units:            m
+axis:             Z          ! X, Y, Z, T (default: undeclared)
+positive:         up         ! up or down (default: undeclared)
+long_name:        height
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         height
+valid_min:        1.0         
+valid_max:        10.0 
+stored_direction: increasing
+type:             double
+value:            2.            ! of scalar (singleton) dimension 
+must_have_bounds: no
+!----------------------------------
+!
+
+
+!============
+axis_entry: height10m
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    height
+units:            m
+axis:             Z             ! X, Y, Z, T (default: undeclared)
+positive:         up         ! up or down (default: undeclared)
+long_name:        height
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         height
+valid_min:        1.0         
+valid_max:        30.0 
+stored_direction: increasing
+type:             double
+value:            10.            ! of scalar (singleton) dimension 
+must_have_bounds: no
+!----------------------------------
+!
+ 
+
+!============
+axis_entry: sdepth
+!============
+!----------------------------------
+! Axis attributes:
+!----------------------------------
+standard_name:    depth
+units:            m
+axis:             Z             ! X, Y, Z, T (default: undeclared)
+positive:         down         ! up or down (default: undeclared)
+long_name:        depth
+!----------------------------------
+! Additional axis information:
+!----------------------------------
+out_name:         depth
+valid_min:        0.0
+valid_max:        200.0
+stored_direction: increasing
+type:             double
+must_have_bounds: yes
+!----------------------------------
+!
+
+
+!============
+axis_entry: smooth_level
+!============
+!
+! This coordinate is a hybrid height coordinate with units of meters (m).
+!  It increases upward.
+!  The values of a(k)*ztop, which appear in the formula below, should be stored as smooth_level. 
+!  Note that in the netCDF file the variable will be named "lev", not smooth_level.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_sleve_coordinate
+units:            m
+axis:             Z
+positive:	      up
+long_name:        atmosphere smooth level vertical (SLEVE) coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: increasing
+valid_min:        -200.
+valid_max:        800000.
+formula:          z = a*ztop + b1*zsurf1 + b2*zsurf2
+z_factors:        a: a b1: b1 b2: b2 ztop: ztop zsurf1: zsurf1 zsurf2: zsurf2
+z_bounds_factors: a: a_bnds b1: b1_bnds b2: b2_bnds ztop: ztop zsurf1: zsurf1 zsurf2: zsurf2
+!----------------------------------	
+!
+!============
+axis_entry: natural_log_pressure
+!============
+!
+!This coordinate is dimensionless and varies from near 0 at the surface and increases upward.
+!  The values of lev(k), which appears in the formula below, should be stored as natural_log_pressure.  
+!  Note that in the netCDF file the variable will be named "lev", not natural_log_pressure.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_ln_pressure_coordinate
+axis:             Z
+long_name:        atmosphere natural log pressure coordinate
+positive:	      down
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        -1.
+valid_max:        20.
+formula:          p = p0 * exp(-lev)
+z_factors:        p0: p0 lev: lev
+z_bounds_factors: p0: p0 lev: lev_bnds
+!----------------------------------	
+!
+!============
+axis_entry: standard_sigma
+!============
+!
+! This coordinate is dimensionless and varies from 0 at the model top to 1.0 at the surface.
+!  The values of sigma(k), which appears in the formula below, should be stored as standard_sigma.  
+!  Note that in the netCDF file the variable will be named "lev", not standard_sigma.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_sigma_coordinate
+axis:             Z
+positive:         down
+long_name:        sigma coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        0.0
+valid_max:        1.0
+formula:          p = ptop + sigma*(ps - ptop)
+z_factors:        ptop: ptop sigma: lev ps: ps
+z_bounds_factors: ptop: ptop sigma: lev_bnds ps: ps
+!----------------------------------	
+!
+!
+!============
+axis_entry:  standard_hybrid_sigma
+!============
+!
+! This coordinate is dimensionless and varies from a small value at the model top to 1.0 at the surface.
+!  The values of a+ b, which appear in the formula below, should be stored as standard_hybrid_sigma.  
+!  Note that in the netCDF file the variable will be named "lev", not standard_hybrid_sigma.
+!
+!---------------------------------
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_hybrid_sigma_pressure_coordinate
+units:            1
+axis:             Z 
+positive:         down
+long_name:        hybrid sigma pressure coordinate
+!----------------------------------
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        0.0
+valid_max:        1.0
+formula:          p = a*p0 + b*ps
+z_factors:        p0: p0 a: a b: b ps: ps
+z_bounds_factors: p0: p0 a: a_bnds b: b_bnds ps: ps
+!----------------------------------		
+!
+!
+!============
+axis_entry:  alternate_hybrid_sigma
+!============
+!
+! This coordinate is dimensionless and varies from a small value at the model top to 1.0 at the surface.
+!  The values of ap/p0 + b, which appear in the formula below, should be stored as alternate_hybrid_sigma.  
+!  Note that in the netCDF file the variable will be named "lev", not alternate_hybrid_sigma.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_hybrid_sigma_pressure_coordinate
+units:            1
+axis:             Z
+positive:         down
+long_name:        hybrid sigma pressure coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: decreasing
+valid_min:        0.0
+valid_max:        1.0
+formula:          p = ap + b*ps
+z_factors:        ap: ap b: b ps: ps
+z_bounds_factors: ap: ap_bnds b: b_bnds ps: ps
+!----------------------------------		
+!
+!
+!============
+axis_entry:  hybrid_height
+!============
+!
+! This coordinate has dimension of meters (m) and increases upward.
+!  The values of a which appear in the formula below, should be stored as hybrid_height.  
+!  Note that in the netCDF file the variable will be named "lev", not hybrid_height.
+!
+!------------
+!
+! Axis attributes:
+!----------------------------------	
+standard_name:    atmosphere_hybrid_height_coordinate
+units:            m
+axis:             Z 
+positive:         up
+long_name:        hybrid height coordinate
+!----------------------------------	
+!
+! Additional axis information:
+!----------------------------------	
+out_name:         lev
+must_have_bounds: yes
+stored_direction: increasing
+valid_min:        0.0
+formula:          z = a + b*orog
+z_factors:        a: lev b: b orog: orog
+z_bounds_factors: a: lev_bnds b: b_bnds orog: orog
+!----------------------------------		
+!
+! ***************************************************************
+!
+! Vertical coordinate formula terms:
+!
+! ***************************************************************
+!
+!
+!============
+variable_entry:    orog
+!============
+modeling_realm:    atmos
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:     surface_altitude
+units:             m
+long_name:         Surface Altitude
+comment:           height above the geoid; as defined here, ""the geoid"" is a surface of constant geopotential that, if the ocean were at rest, would coincide with mean sea level. Under this definition, the geoid changes as the mean volume of the ocean changes (e.g., due to glacial melt, or global warming of the ocean).  Report here the height above the present-day geoid.  Over ocean, report as 0.0
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:        longitude latitude
+out_name:          orog
+type:              real
+valid_min:         -700
+valid_max:         1.00E+04
+!----------------------------------
+!
+!
+!============
+variable_entry: p0
+!============
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:       vertical coordinate formula term: reference pressure 
+units:           Pa
+!----------------------------------	
+!
+!
+!============
+variable_entry: ptop
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:       pressure at top of model 
+units:           Pa
+!----------------------------------	
+!
+!
+!
+!============
+variable_entry: a
+!============
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: a(k)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: b
+!============
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: b(k)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: a_bnds
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: a(k+1/2)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: b_bnds
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: b(k+1/2)
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------
+!
+!
+!============
+variable_entry: ap
+!============
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: ap(k)
+units:           Pa
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: ap_bnds
+!============
+!
+! Variable attributes:
+!----------------------------------	
+long_name:   vertical coordinate formula term: ap(k+1/2)
+units:           Pa
+!----------------------------------	
+!
+! Additional variable information:
+!----------------------------------	
+dimensions:         alevel
+type:               double
+!----------------------------------	
+!
+!
+!============
+variable_entry: ztop
+!============
+!
+!------------
+!
+! Variable attributes:
+!----------------------------------	
+long_name:       height of top of model 
+units:           m
+!----------------------------------	
+!
+!
+!
+
+
+!============
+variable_entry:     ta 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      air_temperature 
+units:              K 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Air Temperature 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           ta 
+type:               real 
+valid_min:          157.1
+valid_max:          336.3
+ok_min_mean_abs:    194.3
+ok_max_mean_abs:    299.8
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ua 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      eastward_wind 
+units:              m s-1 
+cell_methods:       time: mean 
+long_name:          Eastward Wind 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           ua 
+type:               real 
+valid_min:          -68.65
+valid_max:          136.6
+ok_min_mean_abs:    1.101
+ok_max_mean_abs:    22.42
+!----------------------------------
+!
+
+
+!============
+variable_entry:     va 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      northward_wind 
+units:              m s-1 
+cell_methods:       time: mean 
+long_name:          Northward Wind 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           va 
+type:               real 
+valid_min:          -71.1
+valid_max:          69.93
+ok_min_mean_abs:    0.9886
+ok_max_mean_abs:    4.679
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hus 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      specific_humidity 
+units:              1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Specific Humidity 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           hus 
+type:               real 
+valid_min:          -0.000299
+valid_max:          0.02841
+ok_min_mean_abs:    -0.0003539
+ok_max_mean_abs:    0.01041
+!----------------------------------
+!
+
+
+!============
+variable_entry:     hur 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      relative_humidity 
+units:              % 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Relative Humidity 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           hur 
+type:               real 
+valid_min:          -2.642
+valid_max:          135.7
+ok_min_mean_abs:    -10.31
+ok_max_mean_abs:    97
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wap 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      lagrangian_tendency_of_air_pressure 
+units:              Pa s-1 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Omega (=dp/dt) 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           wap 
+type:               real 
+valid_min:          -1.126
+valid_max:          2.319
+ok_min_mean_abs:    -0.005083
+ok_max_mean_abs:    0.04256
+!----------------------------------
+!
+
+
+!============
+variable_entry:     zg 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      geopotential_height 
+units:              m 
+cell_methods:       time: mean 
+cell_measures:      area: areacella 
+long_name:          Geopotential Height 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           zg 
+type:               real 
+valid_min:          -719.7
+valid_max:          3.437e+04
+ok_min_mean_abs:    -113.4
+ok_max_mean_abs:    3.299e+04
+!----------------------------------
+!
+
+
+!============
+variable_entry:     nogweflux 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      upward_eastward_momentum_flux_in_air_due_to_nonorographic_eastward_gravity_waves 
+units:              Pa 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Upward Eastward Momentum Flux In Air Due To Nonorographic Eastward Gravity Waves 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           nogweflux 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     nogwwflux 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      upward_eastward_momentum_flux_in_air_due_to_nonorographic_westward_gravity_waves 
+units:              Pa 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Upward Eastward Momentum Flux In Air Due To Nonorographic Westward Gravity Waves 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           nogwwflux 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     nogwfluxe 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      upward_eastward_momentum_flux_in_air_due_to_nonorographic_gravity_waves 
+units:              Pa 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Upward Eastward Momentum Flux In Air Due To Nonorographic Gravity Waves 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           nogwfluxe 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     nogwfluxn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      upward_northward_momentum_flux_in_air_due_to_nonorographic_gravity_waves 
+units:              Pa 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Upward Northward Momentum Flux In Air Due To Nonorographic Gravity Waves 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           nogwfluxn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ogwfluxe 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      upward_eastward_momentum_flux_in_air_due_to_orographic_gravity_waves 
+units:              Pa 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Upward Eastward Momentum Flux In Air Due To Orographic Gravity Waves 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           ogwfluxe 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     ogwfluxn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      upward_northward_momentum_flux_in_air_due_to_orographic_gravity_waves 
+units:              Pa 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Upward Northward Momentum Flux In Air Due To Orographic Gravity Waves 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           ogwfluxn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tpot 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      air_potential_temperature 
+units:              K 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Potential Temperature 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           tpot 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     accelnogw 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_eastward_wind_due_to_nonorographic_gravity_wave_drag 
+units:              m s-1 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Tendency Of Eastward Wind Due To Nonorographic Gravity Wave Drag 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           accelnogw 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     accelnogwn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_northward_wind_due_to_nonorographic_gravity_wave_drag 
+units:              m s-1 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Tendency Of Northward Wind Due To Nonorographic Gravity Wave Drag 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           accelnogwn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     accelogw 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_eastward_wind_due_to_orographic_gravity_wave_drag 
+units:              m s-1 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Tendency Of Eastward Wind Due To Orographic Gravity Wave Drag 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           accelogw 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     accelogwn 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_northward_wind_due_to_orographic_gravity_wave_drag 
+units:              m s-1 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Tendency Of Northward Wind Due To Orographic Gravity Wave Drag 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           accelogwn 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     rho 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      air_density 
+units:              kg m-3 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Density 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           rho 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wa 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      eulerian_vertical_velocity_with_fixed_rd_and_g 
+units:              m s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Eulerian Vertical Velocity 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           wa 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tntphy 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_air_temperature_due_to_model_physics 
+units:              K s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Total Temperature Tendency 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           tntphy 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tntcnv 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_air_temperature_due_to_deep_convection 
+units:              K s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Temperature Tendency Due To Latent Heating From Deep Convection 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           tntcnv 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tntdrg 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_air_temperature_due_to_drag 
+units:              K s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Temperature Tendency Due To Drag On The Momentum Fields 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           tntdrg 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tntlw 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_air_temperature_due_to_longwave_heating 
+units:              K s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Temperature Tendency Due To Longwave Heating 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           tntlw 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tntls 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_air_temperature_due_to_large_scale_condensation_and_convective_adjustment 
+units:              K s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Temperature Tendency Due To Latent Heating From Large-Scale Condensation And Dry Convective Adjustment 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           tntls 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tntsw 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_or_air_temperature_due_to_shortwave_heating 
+units:              K s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Temperature Tendency Due To Shortwave Heating 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           tntsw 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tntvdiff 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_air_temperature_due_to_diffusion 
+units:              K s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Temperature Tendency Due To Vertical Diffusion 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           tntvdiff 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tnmmuphy 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_eastward_wind_due_to_model_physics 
+units:              m s-1 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Total Physics Zonal Wind Tendency 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           tnmmuphy 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     tnmmvphy 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      tendency_of_northward_wind_due_to_model_physics 
+units:              m s-1 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Total Physics Meridional Wind Tendency 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           tnmmvphy 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vorpot 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      ertel_potential_vorticity 
+units:              K m2 kg-1 s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Ertel's Potential Vorticity 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vorpot 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vorrel 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      atmosphere_relative_vorticity 
+units:              s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Atmospheric Relative Vorticity 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           vorrel 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     slmask 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      sunlit_binary_mask 
+units:              1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Day Night Mask 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         longitude latitude plevs time 
+out_name:           slmask 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     acceldiv 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      ep_flux_divergence 
+units:              m s-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          EP Flux Divergence 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         latitude plevs time 
+out_name:           acceldiv 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     fy 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      meridional_component_ep_flux 
+units:              kg s-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Meridional Component EP Flux 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         latitude plevs time 
+out_name:           fy 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vptp 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      meridional_heat_flux 
+units:              K m s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Meridional Heat Flux 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         latitude plevs time 
+out_name:           vptp 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     vstar 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      northward_transformed_eulerian_mean_air_velocity 
+units:              m s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Northward Transformed Eulerian Mean Air Velocity 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         latitude plevs time 
+out_name:           vstar 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     wstar 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      upward_transformed_eulerian_mean_air_velocity 
+units:              m s-1 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Upward Transformed Eulerian Mean Air Velocity 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         latitude plevs time 
+out_name:           wstar 
+type:               real 
+!----------------------------------
+!
+
+
+!============
+variable_entry:     fz 
+!============
+modeling_realm:     atmos 
+!----------------------------------
+! Variable attributes:
+!----------------------------------
+standard_name:      vertical_component_ep_flux 
+units:              kg s-2 
+cell_methods:       time:mean 
+cell_measures:      area: areacella 
+long_name:          Vertical Component EP Flux 
+!----------------------------------
+! Additional variable information:
+!----------------------------------
+dimensions:         latitude plevs time 
+out_name:           fz 
+type:               real 
+!----------------------------------
+!
+
+

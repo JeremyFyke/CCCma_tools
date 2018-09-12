@@ -1,0 +1,19 @@
+%META:TOPICINFO{author="ThomasGrieve" date="1471563749" format="1.1" reprev="1.1" version="1.1"}%
+---+ Updated River Routing Algorithm 
+
+Reads from netCDF files now instead of CCCma binary, also writes to netCDF. Accomodating for the use of a fractional landmask, it treats all water cells as ocean, unlike the previous version which would have separate function for each.
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverRouting/run_river_routing.sh][Script]]: Inputs x and y resolutions and a number of years to simulate river flow for, creates a netCDF file for the water output and velocity for each gridcell for each day it runs for.
+
+This script will move the output file to subdirectory output_data/. If that directory doesn't exist, it will print an error message.
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveRiverRouting/riv_rout_src.tar][Source FIles]]: Compile and run the river routing algorithm. Must be contained in a subdirectory src/. Written in Fortran 77, except for python file create_constants_file.py, which creates a file defining constants (like a header file in C) for running the river routing program.
+
+Contains a subdirectory src/funcs/ which has functions from the CCCma code database.
+
+Contains a subdirectory src/obj/ which stores object files created during compilation.
+
+
+
+%META:FILEATTACHMENT{name="riv_rout_src.tar" attachment="riv_rout_src.tar" attr="" comment="" date="1471563390" path="riv_rout_src.tar" size="168448" user="ThomasGrieve" version="1"}%
+%META:FILEATTACHMENT{name="run_river_routing.sh" attachment="run_river_routing.sh" attr="" comment="" date="1471563390" path="run_river_routing.sh" size="997" user="ThomasGrieve" version="1"}%

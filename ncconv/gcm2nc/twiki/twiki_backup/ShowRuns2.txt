@@ -1,0 +1,33 @@
+%META:TOPICINFO{author="VivekArora" date="1413307188" format="1.1" version="1.4"}%
+<!--
+   * Set ALLOWTOPICCHANGE = VincentStupka, SimonGriffith, VivekArora
+-->
+<center>
+%INCLUDE{ "ShowDataBase2" section="MenuBar" }%
+<hr>
+</center>
+
+
+This page is designed to help show all run names in the database at a single place. <b>The run names that exist in the database are automatically highlighted and linked to
+a run name's record in the database</b>.
+<p>
+<table border=0 cellpadding=5 cellspacing=1>
+<tr>
+<td valign=top>
+%INCLUDE{"http://wiki.cccma.ec.gc.ca/~acrncbn/runnames_database2_wiki/Runname_Table/Runname_Table.txt"}%
+</td>
+<td valign=top>
+<font color="#888888">
+This page is generated using information from the <b>/home/cbn/public_html/runnames_database2_wiki/Runname_Table/Runname_info.txt</B> file which is editable by all. 
+<p>
+People (usually acrncbn, acrnesm, acrnocn, acrngcm) who run ESM/climate model simulations please use this information to self allocate yourself run names for
+new simulations. Note that NOT having a 
+highlighted and linked runname in this database does not mean that a run name is not being used. For example, if ACRNCBN starts a simulation using a run name
+and does not enter it in the database, then this table WILL show that run name as still being available. It is our combined responsibility to keep this database up to date.
+</font>
+</td>
+</tr>
+</table>
+
+
+

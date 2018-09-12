@@ -1,0 +1,73 @@
+%META:TOPICINFO{author="AndrewJackson" date="1397167733" format="1.1" reprev="1.17" version="1.17"}%
+---++ Adjust Plant Function Types
+
+*NOTE:* The crop data came from http://luh.umd.edu/~GCP2012
+
+The script [[%ATTACHURL%/main_adjust_pft.R][main_adjust_pft.R]] reduces a land and grid area files resolution, adjusts the pfts based on hyde crop data, and calculates the global pft areas for the year 1850. It then uses the adjusted pfts and extrapolates the data to find the pfts from 1850 to 2012 (or year of your choice). The extrapolated pfts are calculated from the hyde crop data using a linear distribution. For example, if the crop data increases then each of the pft has to decrease proportionately. 
+
+Water has also been removed from each grid cell. If there was water in a grid cell then all the pfts are readjusted in proportion to the water such that they all add up to 1 and water becomes 0.
+
+There were a few special cases that needed to be taken into account. Cases included areas where each pft was zero except for the crop areas. In the case where the crop data has to increase based on the hyde data, then all the pfts should decrease proportionately; however, since the pfts are already zero they can not decrease any further and is left at zero while assuming the bare land decreases. In the case where the crop data decreases and all the pfts are also zero, then the pfts are left at zero and it is assumed that the bare land increases. The last special case occurs when the crop area increases drastically and there is not enough pft area to remove. In this case, the pfts will be distributed proportionately over the remaining land. For example, if the crop data increases from 0.1 to 0.9 of the grid area. then the pfts can not decrease in such a substantial manner and instead is distributed evenly among the remaining 0.1 of land.
+
+NOTE: to find the global area for each pft we need to multiply each cell by the grid area. But, the grid area file used does not seem to be the correct one so the values may actually be incorrect in the plot and grid table. The grid area file should contain the same value across each latitude cell; however, the grid file I used did not do this and had a smaller value on the coastal edges (probably caused from the resolution reduction). In the netcdf generation code and T47 conversion I recalculate the global areas by using the grid areas generated using cdo (which computes the correct grid area file in netcdf format).
+
+---++ Input Files
+
+   * PFT data from 1850 (PFT data is adjusted based on new crop data)
+   * crop data in the same resolution
+   * grid area file
+
+---++ How To Run
+
+   * Create the save directory
+   * Inside the save directory create another directory called 1850
+   * Extract the PFT data from the PFT image files using [[%ATTACHURL%/extract_all.sh][extract_all.sh]] and [[%ATTACHURL%/extract.py.txt][extract.py]] script.
+   * Change the variables in main_adjust_pft.R such that everything is pointing to the right location and have correct string matching names.
+   * Some variables may also need to be adjusted in the adjust_pft.R and pft_extrapolation.R script ( there should be a comment telling you what variables need to be changed).
+   * Run the main_adjust_pft.R script.
+
+---++ File Info
+
+<b>main_adjust_pft.R:</b> This file calls all other scripts located at the bottom of the page. It also contains the major variables that may need to be adjusted. Directory locations need to be changed.
+
+<b>reduce_mland_garea.R:</b> This file reduces the land and grid area files from the resolution specified in the main script. It changes the resolution to a 0.5 degree resolution and saves the file in directory containing the hyde files.
+
+<b>adjust_pft.R:</b> adjusts the pft based on the old pft data and the new hyde crop data. A few thing may need to be changed in this file as it reads the data from the old pft files and the hyde files. The files need to be in fractional data, and if they are not then it needs to be converted into fractional data.
+
+<b>area_pfts_hyde.R:</b> This file contains 4 functions. The first one calculates the global area of each individual pft by multiplying the pft data with the grid area. It returns the global area of each pft and the total global area of all the pfts combined in a list. The second function calculates the global crop area for the adjusted CTEM data, this is C3 and C4 crop data. The third function calculates the hyde crop area, which is used to compare with the adjusted CTEM C3 and C4 crop area. The last function moves the adjusted pft files to the specified location.
+
+<b>pft_extrapolation:</b> This script extrapolates the 1850 pft data to calculate the pft data for the years to follow. This uses the known hyde crop data and does a linear distribution to calculate the pfts for each year. May need to change some of the string matching patterns in the file, depending on the naming of the hyde and pft files.
+
+<b>combine_data_to_table.R:</b> This script combines the adjusted and extrapolated pft data into a table to be plotted.
+
+<b>CTEM_plot.R:</b> This script plots the table produced in the combine_data_to_table.R script. Three plots is made from this script. The first plot is Area_plot1.png which produces an area plot of all 9 pfts. The second plot is called Area_plot2.png which is also produces an area plot of all 9 pfts with larger font sizes. The last plot produces a line plot of all 9 pfts.
+
+---+++ Files
+
+Tar file of all the needed files
+   * [[%ATTACHURL%/adjust_pfts_and_extrapolate.tar][adjust_pfts_and_extrapolate.tar]]
+
+Scripts to extract image file
+   * [[%ATTACHURL%/extract_all.sh][extract_all.sh]]
+   * [[%ATTACHURL%/extract.py.txt][extract.py]]
+
+Individual files
+   * [[%ATTACHURL%/main_adjust_pft.R][main_adjust_pft.R]]
+   * [[%ATTACHURL%/reduce_mland_garea.R][reduce_mland_garea.R]]
+   * [[%ATTACHURL%/adjust_pft.R][adjust_pft.R]]
+   * [[%ATTACHURL%/area_pfts_hyde.R][area_pfts_hyde.R]]
+   * [[%ATTACHURL%/pft_extrapolation.R][pft_extrapolation.R]]
+   * [[%ATTACHURL%/combine_data_to_table.R][combine_data_to_table.R]]
+   * [[%ATTACHURL%/CTEM_plot.R][CTEM_plot.R]]
+
+%META:FILEATTACHMENT{name="adjust_pft.R" attachment="adjust_pft.R" attr="" comment="new4" date="1395254315" path="adjust_pft.R" size="8988" stream="adjust_pft.R" tmpFilename="/tmp/UEs2zdInrS" user="AndrewJackson" version="5"}%
+%META:FILEATTACHMENT{name="arcinfo_header.sh" attachment="arcinfo_header.sh" attr="" comment="new" date="1394579553" path="arcinfo_header.sh" size="848" stream="arcinfo_header.sh" tmpFilename="/tmp/0RWxUR1xyw" user="AndrewJackson" version="3"}%
+%META:FILEATTACHMENT{name="area_pfts_hyde.R" attachment="area_pfts_hyde.R" attr="" comment="new3" date="1394579567" path="area_pfts_hyde.R" size="4045" stream="area_pfts_hyde.R" tmpFilename="/tmp/dMHwyVRNJ_" user="AndrewJackson" version="2"}%
+%META:FILEATTACHMENT{name="main_adjust_pft.R" attachment="main_adjust_pft.R" attr="" comment="new5" date="1397167732" path="main_adjust_pft.R" size="11561" stream="main_adjust_pft.R" tmpFilename="/tmp/HiOvnf6caX" user="AndrewJackson" version="6"}%
+%META:FILEATTACHMENT{name="combine_data_to_table.R" attachment="combine_data_to_table.R" attr="" comment="new3" date="1394579578" path="combine_data_to_table.R" size="2000" stream="combine_data_to_table.R" tmpFilename="/tmp/rC6Oj4Pv1P" user="AndrewJackson" version="3"}%
+%META:FILEATTACHMENT{name="CTEM_plot.R" attachment="CTEM_plot.R" attr="" comment="new3" date="1394579519" path="CTEM_plot.R" size="5723" stream="CTEM_plot.R" tmpFilename="/tmp/AyW1DxAr8Y" user="AndrewJackson" version="3"}%
+%META:FILEATTACHMENT{name="pft_extrapolation.R" attachment="pft_extrapolation.R" attr="" comment="new3" date="1394579601" path="pft_extrapolation.R" size="5232" stream="pft_extrapolation.R" tmpFilename="/tmp/w1W2A8BWaP" user="AndrewJackson" version="2"}%
+%META:FILEATTACHMENT{name="reduce_mland_garea.R" attachment="reduce_mland_garea.R" attr="" comment="new3" date="1394579614" path="reduce_mland_garea.R" size="2670" stream="reduce_mland_garea.R" tmpFilename="/tmp/iV3mbqbtJV" user="AndrewJackson" version="2"}%
+%META:FILEATTACHMENT{name="adjust_pfts_and_extrapolate.tar" attachment="adjust_pfts_and_extrapolate.tar" attr="" comment="new5" date="1397167701" path="adjust_pfts_and_extrapolate.tar" size="51200" stream="adjust_pfts_and_extrapolate.tar" tmpFilename="/tmp/TIJr4IP4hn" user="AndrewJackson" version="7"}%
+%META:FILEATTACHMENT{name="extract.py.txt" attachment="extract.py.txt" attr="" comment="" date="1397162448" path="extract.py" size="1428" stream="extract.py" tmpFilename="/tmp/MHTq4ZwDmy" user="AndrewJackson" version="1"}%
+%META:FILEATTACHMENT{name="extract_all.sh" attachment="extract_all.sh" attr="" comment="" date="1397162467" path="extract_all.sh" size="1413" stream="extract_all.sh" tmpFilename="/tmp/fbAIQTrDvz" user="AndrewJackson" version="1"}%

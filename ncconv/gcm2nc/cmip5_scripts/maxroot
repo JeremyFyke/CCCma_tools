@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+# maximum root depth, m
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+anfile=$2 # not used
+out=$3
+
+release anfile
+access  anfile mc_igm_1850_m12_an
+
+echo "C*SELECT.  STEP         0 999999999    1         0    4 NAME MASK ROOT" | ccc select anfile mask root
+echo "C*RELABL
+C*RELABL                          1" | ccc relabl root root1
+
+timmax root1 root2
+echo "C*RELABL
+C*RELABL                0         1" | ccc relabl root2  root3
+
+echo "C*FMSKPLT         -1 NEXT   EQ     -1.00    1     1.E38    1" | ccc fmskplt root3 ${pfx}_${out} mask
+
+release anfile root root1 root2 root3 mask

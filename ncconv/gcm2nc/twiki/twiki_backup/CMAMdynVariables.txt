@@ -1,0 +1,14 @@
+%META:TOPICINFO{author="YanjunJiao" date="1467230315" format="1.1" version="1.1"}%
+%META:TOPICPARENT{name="CMAMdyn"}%
+|[[CMAMdynExperiments][CMAMdyn Experiments]]|[[CMAMdyn_fx][fx]]|[[CMAMdyn_Amon][Amon]]|[[CMAMdyn_ZAmon][ZAmon]]|[[CMAMdyn_Zday][Zday]]|
+
+   * [[CMAMdyn_fx][fx: Time-Invariant Fields]]
+   * [[CMAMdyn_Amon][Amon: Monthly mean 2D, 3D (gp)]]
+   * [[CMAMdyn_ZAmon][ZAmon: Monthly zonal mean fields (xp)]]
+   * [[CMAMdyn_Zday][Zday: Daily zonal mean (xp24)]]
+
+-- %USERSIG{YanjunJiao - 2016-06-29}%
+
+---++ Comments
+
+%COMMENT%

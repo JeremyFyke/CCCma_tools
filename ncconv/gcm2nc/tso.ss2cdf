@@ -1,0 +1,329 @@
+#!/bin/ksh -e
+#
+# Load ss files year by year; convert into rpn or netcdf format
+#
+runid=$1
+
+if [[ $# -ge 2 ]]; then
+  shift
+  for kword in $@; do
+    if [[ $kword == +([0-9]) ]]; then
+      load_year=$kword
+    elif [[ $kword == @(batch|inter) ]]; then
+      jobmode=$kword
+    fi
+  done
+fi
+#--------------------------------------------------------------------------
+#Don't use pfx, start_year and stop_year, they have been used in tso.runinfo
+
+outfmt=cdf    #ss in ccc/rpn/cdf; ss means no conversion job (i.e load only)
+vnum=001      #version number to be saved after loading ss files; 000 means don't save
+
+sspfx=mc; sfx=ss;
+m1=01; m2=12; 
+
+case $runid in 
+  # cmip5 historical/rcp runs for ouranos
+                  iga) load_start_year=3127; load_stop_year=3127 ;;    # piControl
+  igm|igl|ide|ied|iec) load_start_year=1950; load_stop_year=2005 ;;    # historical
+  ibz|icg|idv|idi|ibr) load_start_year=2006; load_stop_year=2100 ;;    # rcp26
+  ica|ice|iew|iei|ibv) load_start_year=2006; load_stop_year=2100 ;;    # rcp45
+  idr|icf|idu|idh|ibs) load_start_year=2006; load_stop_year=2100 ;;    # rcp85
+
+  # cmip5 amip runs for guy in Spain
+  ife|iff|ifg) sspfx=ma; load_start_year=1979; load_stop_year=2009 ;;
+  ifc|ifd|ifi) sspfx=ma; load_start_year=1979; load_stop_year=2009 ;;
+
+  # cansise large ensemble runs for driving rcm
+  eia-0*) load_start_year=1950; load_stop_year=2100; outfmt=ss ;;
+  eib-0*) load_start_year=1950; load_stop_year=2100; outfmt=ss ;;
+  eic-0*) load_start_year=1950; load_stop_year=2100; outfmt=ss ;;
+  eid-0*) load_start_year=1950; load_stop_year=2100; outfmt=ss ;;
+  eie-0*) load_start_year=1950; load_stop_year=2100; outfmt=ss ;;
+
+       *) echo ">>> Sorry! runid=$runid is not defined";  exit  ;;
+esac
+#----------------------------------------------------------------
+#usually, nothing needs to be changed beyond this points.
+typeset -Z4 load_start_year load_stop_year load_year
+typeset -Z2 mth m1 m2
+  
+jobmode=${jobmode:=batch}
+
+dirwork=$RUNPATH/gcm2nc/$runid
+mkdir -p $dirwork
+cd $dirwork
+
+load_year=${load_year:=$load_start_year} 
+rm -f ss2cdf_${runid}_$((load_year-1))*
+
+if [[ -n "$BATCH_MPI_CPUS" || $jobmode == inter ]]; then 
+  ux1=`echo $sspfx|cut -c1`
+  ux2=`echo $sspfx|cut -c2`
+  
+  #size of gcm ss files
+  if [[ $sspfx == ma ]]; then
+    ssiz2=991305104 
+    ssiz3=1097194160
+    ssiz4=1061897808
+  else
+    if [[ $runid == ei* ]]; then
+      ssiz2=1054560224
+      ssiz3=1167481760
+      ssiz4=1129841248
+    else    
+      ssiz2=1054558304
+      ssiz3=1167479840
+      ssiz4=1129839328
+    fi
+  fi
+  
+  # construct file list to be loaded/deleted
+  mth=$m1
+  while [[ ${mth} -le $m2 ]]; do
+    fnam=${sspfx}_${runid}_${load_year}_m${mth}_${sfx}
+
+    #check if rcm/pilot has a copy of ss file
+    dirpilot=${RUNPATH%/*}/cmr201/RCM/PILOT
+
+    if [[ $outfmt != ss ]]; then
+      if [[ -e $dirpilot/$runid/${fnam} ]]; then  
+        cp -p $dirpilot/$runid/$fnam .
+      fi
+    fi
+  
+    if [[ -s $fnam ]]; then   
+      ssize=`ls -l -L $fnam|awk '{print $5}'`
+      if [[ $ssize == @($ssiz2|$ssiz3|$ssiz4) ]]; then 
+        :   #do nothing if file has already existed with the right size
+      else
+        rm -f $fnam
+        fnamlist="$fnamlist $fnam"
+      fi
+    else
+      fnamlist="$fnamlist $fnam"
+    fi
+  
+    mth=$((mth+1))
+  done
+  
+  fnamlist=`echo ${fnamlist}|sed 's/^ .*//'`
+  if [[ -n $fnamlist ]]; then
+    # construct archive list to be loaded
+    arcload=""
+    ssfload=""
+    erun=`echo $runid|cut -c1-3`
+    arclist=/users/tor/acrn/src/arc_dir/active/ccrn/offcl_data/$ux2/$erun/$ux1/arclist
+    arclist=~scrd101/arc_dir/active/ccrn/offcl_data/$ux2/$erun/$ux1/arclist
+  
+    for fnam in $fnamlist; do
+      if [[ -z "`ls $fnam.* 2> /dev/null`" ]]; then
+        #pickup the last one in case the same file has been dumped more than once
+        arcnam=`grep -w ${fnam} $arclist|tail -1|awk '{print $3}'`
+        if [[ -z "$arcnam" ]]; then
+          #some ss files have been saved directly to cfs
+          ssfload="$ssfload $fnam"
+        else
+          arcload="$arcload $arcnam"
+        fi
+      fi
+    done 
+    
+    arcload=`echo ${arcload}|sed 's/^ .*//'`
+    ssfload=`echo ${ssfload}|sed 's/^ .*//'`
+    if [[ -z $arcload && -z $ssfload ]]; then
+      echo ">>> Sorry! no file/archive will be loaded from cfs"; exit
+    fi
+    
+    # load all archives from cfs
+    arcload=`echo $arcload|tr " " "\n" |sort -u |tr "\n" " "`
+    dircfs=/archive_ro/eccc/crd/ccrn/offcl_data/$ux2/$erun/$ux1
+
+    for arcnam in $arcload $ssfload; do
+      if [[ ! -s ${arcnam} ]]; then
+        echo "Loading ... $arcnam from CFS"
+        xit=1
+        while [[ $xit -ne 0 ]]; do
+          rm -f $arcnam
+          ssh hpnls hsmcp $dircfs/$arcnam $dirwork && xit=$?
+        done
+      fi
+    done
+    
+    # extract all files 
+    typeset -Z3 vnum
+    vnum=${vnum:=000}
+    for fnam in $fnamlist; do
+      echo "Extracting ... $fnam"
+      if [[ ! -e ${fnam} ]]; then
+        arcnam=`grep -w ${fnam} $arclist|tail -1|awk '{print $3}'`
+
+        ssfile=`cmcarc -f $arcnam -t |grep ${sspfx}_${runid}_.*_.*_ss`
+        cmcarc -f $arcnam -x $ssfile
+      
+        if [[ $vnum -gt 0 ]]; then
+          fdb delete ${fnma} ${vnum} || :
+          fdb save $dirwork/${fnam}.${vnum}
+        fi
+      fi
+    done
+
+    # delete archives from the disk
+    for arcnam in $arcload; do
+      rm -f ${arcnam} 
+    done
+  fi
+
+  ###if [[ $outfmt == ss ]]; then
+  ###  ssh acrnryj@cetus mkdir -p $dirpilot/$runid
+  ###  for fnam in ${sspfx}_${runid}_${load_year}_m*_${sfx}; do
+  ###    #srcp -pv $fnam cetus:$dirpilot/$runid
+  ###    rsync -av  -e "ssh -l acrnryj" $fnam cetus:$dirpilot/$runid && rm -f $fnam
+  ###  done
+  ###fi
+  ####------------------------
+  if [[ "$outfmt" != ss ]]; then
+    #Gaussian grid numbers; all other parameters can be found in ss file (see critical.param)
+    lon="  128"; lat="   64";
+    
+    if [[ $m1 -eq 01 && $m2 -eq 12 ]]; then
+      range=${load_year}_${load_year}
+    else
+      range=${load_year}${m1}_${load_year}${m2}
+    fi
+
+    #ds is the suffix used in 6hrLev table;
+    #prefix of time-series. Doesn't matter what you're using, as long as consistant with cccpfx on ts2nc command
+    tspfx=s${ux2}
+    dsfile=${tspfx}_${runid}_${range}_ds
+    rm -f ${dsfile}_* ${dsfile}.ca
+    
+    mth=$m1
+    while [[ $mth -le $m2 ]]; do 
+      mkdir -p $dirwork/${runid}_${load_year}_m${mth}
+      cd $dirwork/${runid}_${load_year}_m${mth}
+      
+      ssfile=${sspfx}_${runid}_${load_year}_m${mth}_ss
+      if [[ ! -e ../$ssfile ]]; then
+        echo ">>> Sorry!; $ssfile is not found"
+        exit
+      else
+        spltall ../$ssfile
+      fi
+      
+      bin2txt PARM critical.param.1
+      cat critical.param.1 |sed -n  '/Begin Critical Parameters/,/End Critical Parameters/ p' > critical.param.2
+      .   critical.param.2
+      rm -f critical.param.[12]
+    
+      #gcm time-step in minutes
+      deltmin=`echo $delt|awk '{printf "%5d", $1/60}'`
+      
+      printf "COFAGG.   $lon$lat    0    1" |ccc cofagg PHIS gsphis
+      printf "COFAGG.   $lon$lat    0    1" |ccc cofagg LNSP gslnsp
+      
+      # calculate surface pressure
+      expone gslnsp sfprx
+      printf "NEWNAM       PS" |ccc newnam sfprx gsps
+    
+      # calculate gses.
+      printf "COFAGG.   $lon$lat    0$npg " |ccc cofagg ES   gses
+      
+      # calculate gstemp.
+      printf "COFAGG.   $lon$lat    0$npg " |ccc cofagg TEMP gstemp
+      
+      # calculates gsshum, gsrhum.
+      printf "GSHUMH.   $coord$moist$plid$sref$spow"|ccc gshumh gses gstemp gslnsp gsshum gsrhum
+      
+      # calculate gsphi. 
+      printf "XLIN.      174.52032    287.04 RGAS"|ccc xlin gsshum gsrgasm 
+      printf "TAPHI.    $coord$lay$plid"|ccc taphi gstemp gsphis gslnsp gsrgasm gsphi 
+    
+      # calculate msl pressure
+      printf "GSMSLPH       6.5E-3    0$lay$coord$plid"|ccc gsmslph gstemp gslnsp gsphis pmsl
+      
+      # calculate u and v on Gaussian grid.
+      cwinds VORT DIV ssbigu ssbigv
+      printf "COFAGG.   $lon$lat    1$npg " |ccc cofagg ssbigu gsu
+      printf "COFAGG.   $lon$lat    1$npg " |ccc cofagg ssbigv gsv
+      
+      #-----------------------------------
+      if [[ $outfmt == rpn ]]; then
+        rpnfile=${runid}_${load_year}_m${mth}.rpn
+        rm -f tmp tmpa ../$rpnfile 
+    
+        ../yj_gcmab ../$ssfile
+        r.diag convert -rpn ../$rpnfile -ccrn gcmab.ccc -keep ccc -levtyp 3 -etiket $runid
+    
+        # surface pressure (gsps is in Pa; but pn in rpn format is hPa, unit is changed by r.diag convert) 
+        echo "C*TSTEP   $deltmin" | ccc tstep gsps tmp
+        echo "XLIN.           100.        0." | ccc xlin tmp tmpa
+        r.diag convert -ccrn tmpa -rpn ../$rpnfile -keep ccc -levtyp 3 -etiket $runid
+    
+        # temp in ccc is in K, but tt in rpn is C (-273.15)
+        # u/v in ccc is in m/s, but uu/vv in rpn is knot (/0.514444)
+        for var in gsphi gstemp gsu gsv gsshum; do
+          echo "C*TSTEP   $deltmin" | ccc tstep $var tmp
+    
+          r.diag convert -ccrn tmp -rpn ../$rpnfile -keep ccc -levtyp 5 -etiket $runid
+        done
+        
+        # cleanup and archive rpn file
+        cd $dirwork
+        cmcarc -f ${dsfile}.ca -a $rpnfile 
+    
+        rm -rf ${runid}_${load_year}_m${mth} $rpnfile 
+      else  #sc files in ccc format
+        echo "XFIND.        DATA DESCRIPTION"|ccc xfind ../$ssfile ../${dsfile}_data_description.001
+        for var in ps u v phi temp shum ; do
+          rm -f gstmp
+          echo "C*TSTEP   $deltmin" | ccc tstep gs$var gstmp
+          cat gstmp  >> ../${dsfile}_${var}.001
+        done
+      fi
+    
+      cd $dirwork
+      rm -rf ${runid}_${load_year}_m${mth}
+    
+      mth=$((mth+1))
+    done
+    
+    if [[ $outfmt == cdf ]]; then
+      #create links in database; to be used by ts2nc
+      for var in ps u v phi temp shum data_description; do
+        fdb delete ${dsfile}_${var} 001 || :
+        fdb save ${dsfile}_${var}.001
+      done
+    
+      #run runinfo as sub-process
+      . ~/gcm2nc/tso.runinfo $runid
+    
+      #convert ccc into netcdf
+      ts2nc -cmor project=$project runid=$runid experiment_id=$expid rip=$ensemble \
+                  wrkd=$RUNPATH/gcm2nc/$runid/tmp_ts2nc_${runid}_$$ \
+                  datain=$RUNPATH/gcm2nc/$runid \
+                  dataout=$RUNPATH/gcm2nc \
+                  cccpfx=${tspfx} range=${range} table=6hrLev desc=${dsfile}_data_description && \
+                  rm -f $dirwork/${dsfile}_*.001 ${sspfx}_${runid}_${load_year}_m??_ss
+
+     #rsync -av $RUNPATH/gcm2nc/$project/output/CCCma/$modid/$expid cetus:/fs/cetus/fs2/crb/RCM/$project/output/CCCma/$modid
+     #rsync -av $RUNPATH/gcm2nc/$project/output/CCCma/$modid/$expid cetus3:/fs/cetus3/fs2/crb/CCCma_Output/$project/output/CCCma/$modid
+    fi
+  fi
+
+  load_year=$((load_year+1))
+fi
+#-------------------------------------------
+if [[ $load_year -le $load_stop_year ]]; then
+  jobname=ss2cdf_${runid}_${load_year}
+  cat ~/gcm2nc/tso.ss2cdf |sed -e "s%runid=\$1%runid=$runid; load_year=${load_year}; jobmode=$jobmode;%" > $jobname 
+  chmod +x $jobname 
+
+  if [[ ${jobmode} == batch ]]; then
+    ord_soumet $jobname -mach ${TRUE_HOST#*-} -t 10800 -cm 5G -listing $dirwork -jn $jobname 
+  else
+    $jobname
+  fi
+fi
+

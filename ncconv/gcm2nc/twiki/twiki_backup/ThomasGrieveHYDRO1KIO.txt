@@ -1,0 +1,72 @@
+%META:TOPICINFO{author="ThomasGrieve" date="1472685599" format="1.1" version="1.7"}%
+---+ Reading USGS HYDRO1K data and Writing to netCDF
+
+Read HYDRO1K climate data. This is very fine resolution, one grid cell being a square kilometer. Each continent must be downloaded separately.
+
+The dataset can be found [[http://earthexplorer.usgs.gov/][here]], following these steps:
+
+1. Click Data Sets on the top menu
+
+2. Select Digital Elevation
+
+3. Select GTOPO30 HYDRO1K
+
+4. Click Results on bottom menu
+
+Python FIles: Note files have the extension .py.txt instead of .py because TWIKI changed them upon upload. Do not include .txt extension if downloading. 
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveHYDRO1KIO/read_continent.py.txt][read_continent.py]]: Takes a continent code (ex. Africa = AF), reads the data and writes to netCDF.
+
+Note: this link does not go to the current version. In Attachments, download r3 for this file for current version (3).
+
+Options:
+
+To skip writing to netCDF file, include flag      --no-write
+
+To print the largest basin numbers, include flag  --print-basins
+
+To not connect basins in output, include flag --no-connect
+
+Update: version 3 onwards supports:
+
+To set the number of basin levels to write to file, include flag --num-basins= immediately followed by the basin level
+
+Ex. --num-basins=3
+
+Default number if flag is not used is 2, any number from 0-6 is valid.
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveHYDRO1KIO/ncpython.py.txt][ncpython.py]]: Python module for reading from and writing to netCDF files
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveHYDRO1KIO/bil_file_reader.py.txt][bil_file_reader.py]]: Python module to read data from .bil rasterized image format
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveHYDRO1KIO/e00_file_reader.py.txt][e00_file_reader]]: Python module to read data from .e00 ArcInfo Interchange ascii files
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveHYDRO1KIO/basin_operations.py.txt][basin_operations.py]]: Python module to find the largest basins and to connect unassigned areas to the basin that surrounds them.
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveHYDRO1KIO/fix_basin_colour.py.txt][fix_basin_colour.py]]:Fixes the basin number for a list of points in a netCDF file to a given basin number
+
+Input is the filename, a list of points, and an integer basin number. There is no limit to the length of the list of points. Each point must be of the form x_index,y_index ex. 50,65. There must not be spaces between the numbers and the comma. The basin number to change these points to must be the last parameter.
+
+Note: the algorithm will spread out from the point given in the list of points. Only one point for each area to fix is necessary.
+
+Ex. anaconda python example.nc 40,60 50,40 70,120 4
+
+Changes the top level basins and carries the result down to lower basin levels. Reads from and writes to the same file.
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveHYDRO1KIO/image_file_reader.py.txt][image_file_reader.py]]: Python module for reading any image file. Can read any of the file formats from [[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveHYDRO1KIO/gdal_formats.txt][here]]
+
+[[http://wiki.cccma.ec.gc.ca/twiki/pub/Main/ThomasGrieveHYDRO1KIO/Documentation.txt][Documentation.txt]]: includes more detail on all these files, and it is up to date with version 3.
+
+
+
+
+
+%META:FILEATTACHMENT{name="basin_operations.py.txt" attachment="basin_operations.py.txt" attr="" comment="" date="1472586302" path="basin_operations.py.txt" size="7146" user="ThomasGrieve" version="3"}%
+%META:FILEATTACHMENT{name="bil_file_reader.py.txt" attachment="bil_file_reader.py.txt" attr="" comment="" date="1471633790" path="bil_file_reader.py.txt" size="7771" user="ThomasGrieve" version="1"}%
+%META:FILEATTACHMENT{name="e00_file_reader.py.txt" attachment="e00_file_reader.py.txt" attr="" comment="" date="1472678914" path="e00_file_reader.py.txt" size="7076" user="ThomasGrieve" version="2"}%
+%META:FILEATTACHMENT{name="ncpython.py.txt" attachment="ncpython.py.txt" attr="" comment="" date="1472148883" path="ncpython.py.txt" size="3349" user="ThomasGrieve" version="2"}%
+%META:FILEATTACHMENT{name="read_continent.py.txt" attachment="read_continent.py.txt" attr="" comment="" date="1472685599" path="read_continent.py.txt" size="11073" user="ThomasGrieve" version="6"}%
+%META:FILEATTACHMENT{name="Documentation.txt" attachment="Documentation.txt" attr="" comment="" date="1472505637" path="Documentation.txt" size="7745" user="ThomasGrieve" version="2"}%
+%META:FILEATTACHMENT{name="fix_basin_colour.py.txt" attachment="fix_basin_colour.py.txt" attr="" comment="" date="1472492146" path="fix_basin_colour.py.txt" size="2570" user="ThomasGrieve" version="1"}%
+%META:FILEATTACHMENT{name="image_file_reader.py.txt" attachment="image_file_reader.py.txt" attr="" comment="" date="1472505711" path="image_file_reader.py.txt" size="2179" user="ThomasGrieve" version="1"}%
+%META:FILEATTACHMENT{name="gdal_formats.txt" attachment="gdal_formats.txt" attr="" comment="" date="1472505840" path="gdal_formats.txt" size="4672" user="ThomasGrieve" version="1"}%

@@ -1,0 +1,22 @@
+%META:TOPICINFO{author="YanjunJiao" date="1498259643" format="1.1" version="1.13"}%
+%META:TOPICPARENT{name="CMAM30"}%
+---++ CMAM30 Experiments
+
+| [[CMAM30Experiments][CMAM30 Experiments]] | [[CMAM30Variables][CMAM30 Variables]] | [[CMAM30ExtVariables][CMAM30Ext Variables]] |
+
+%TABLE{headerrows="2"}%
+%EDITTABLE{}%
+| *CMAM30 Experiments (Standard CMAM)* |||||||||||
+| *Run ID* | *Model ID* | *Experiment ID* | *Experiment* | *RIP* | *Parent Run ID* | *Branch Time Y:M:D:H* | *Forcing* | *Source* | *NetCDF comments* | *Other comments* |
+| cmam20_abc001 | !CMAM | CMAM30-SD | CMAM 30-year specified dynamics run | r1i1p1 | N/A | | N/A | | The CMAM30 team gratefully acknowledges the Canadian Space Agency for providing the financial support, through grant 10SSTCMAM, that made the CMAM30 project possible. We also thank the Canadian Foundation for Climate and Atmospheric Sciences for past support of CMAM development. | |
+| cmam20_abc002 | !CMAM | CMAM30-SD-ERA | CMAM 30-year specified dynamics run using uncorrected ERA-Interim | r1i1p1 | N/A | | N/A | | The CMAM30 team gratefully acknowledges the Canadian Space Agency for providing the financial support, through grant 10SSTCMAM, that made the CMAM30 project possible. We also thank the Canadian Foundation for Climate and Atmospheric Sciences for past support of CMAM development. | |
+| cmam20_abc003 | !CMAM | CMAM30-FR | CMAM 30-year free run | r1i1p1 | N/A | | N/A | | The CMAM30 team gratefully acknowledges the Canadian Space Agency for providing the financial support, through grant 10SSTCMAM, that made the CMAM30 project possible. We also thank the Canadian Foundation for Climate and Atmospheric Sciences for past support of CMAM development. | |
+
+%TABLE{headerrows="2"}%
+%EDITTABLE{}%
+| *CMAM30 Experiments (Extended CMAM)* |
+| *Run ID* | *Model ID* | *Experiment ID* | *Experiment* | *RIP* | *Parent Run ID* | *Branch Time Y:M:D:H* | *Forcing* | *Source* | *NetCDF comments* | *Other comments* |
+| cmam20x_xyz002 | !CMAM-Ext | CMAM20-SD | CMAM 20-year specified dynamics run (1989-2010) | r1i1p1 | N/A | | N/A, Nat, Ant, GHG, SD, SI, SA, TO, SO, Oz, LU, Sl, Vl, SS, Ds, BC, MD, OC, AA | | Anything in this column will be written into the global attribute of comment in the netcdf file. Don't put any double quotation in the sentence | |
+| cmam20x_xyz003 | !CMAM-Ext | CMAM30-SD | CMAM 30-year specified dynamics run | r1i1p1 | N/A | | N/A | | The CMAM30 team gratefully acknowledges the Canadian Space Agency for providing the financial support, through grant 10SSTCMAM, that made the CMAM30 project possible. We also thank the Canadian Foundation for Climate and Atmospheric Sciences for past support of CMAM development. | |
+
+-- Main.YanjunJiao - 2013-04-11

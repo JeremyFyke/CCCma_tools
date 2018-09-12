@@ -1,0 +1,26 @@
+%META:TOPICINFO{author="KnutVonSalzen" date="1339000474" format="1.1" reprev="1.2" version="1.2"}%
+%META:TOPICPARENT{name="AM4ADiag"}%
+---+++ Selected Results
+
+Summary of diagnostic capabilities in CanAM4 from Jason Cole's [[%ATTACHURL%/JPL_May_14_2012.pdf][talk at JPL, 2012]]. See slides 14-18 for results from COSP satellite simulator.
+
+*Aerosol optical depth for different types of aerosol (model vs. AEROCOM mean)*
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center,center" dataalign="center,center,center" databg="#ffffff, #ffffff, #ffffff" }%
+| *Zonal mean (dashed: AEROCOM)* | ** | ** |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/mix41_t63/urks_pa_mix41_2003_2008_ann__plotaero_ann2012157220244_17257.ncgm_2012Jun051509_3697/49.gif" alt="none" width='300' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/mix41_t63/urks_pa_mix41_2003_2008_ann__plotaero_ann2012157220244_17257.ncgm_2012Jun051509_3697/51.gif " alt="none" width='300' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/mix41_t63/urks_pa_mix41_2003_2008_ann__plotaero_ann2012157220244_17257.ncgm_2012Jun051509_3697/53.gif" alt="none" width='300' /> |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/mix41_t63/urks_pa_mix41_2003_2008_ann__plotaero_ann2012157220244_17257.ncgm_2012Jun051509_3697/55.gif " alt="none" width='300' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/mix41_t63/urks_pa_mix41_2003_2008_ann__plotaero_ann2012157220244_17257.ncgm_2012Jun051509_3697/57.gif" alt="none" width='300' /> |  |
+
+*Aerosol optical depth for different types of aerosol (model vs. satellite and AEROCOM mean)*
+%TABLE{ sort="on" tableborder="0" cellpadding="0" cellspacing="0" cellborder="0" headeralign="center,center" dataalign="center,center" databg="#ffffff, #ffffff" }%
+| *CanAM4.1* | *Reference* |
+| <img src="http://wiki.cccma.ec.gc.ca/pubplots/mix41_t63/urks_pa_mix41_2003_2008_ann__plotaero_ann2012157220244_17257.ncgm_2012Jun051509_3697/58.gif" alt="none" width='500' /> | <img src="http://wiki.cccma.ec.gc.ca/pubplots/mix41_t63/urks_pa_mix41_2003_2008_ann__plotaero_ann2012157220244_17257.ncgm_2012Jun051509_3697/59.gif " alt="none" width='500' /> |
+|  | <img src="http://wiki.cccma.ec.gc.ca/pubplots/mix41_t63/urks_pa_mix41_2003_2008_ann__plotaero_ann2012157220244_17257.ncgm_2012Jun051509_3697/63.gif " alt="none" width='500' /> |
+
+| ** | *Mean AOD* |
+| CanAM4.1 | 0.121 |
+| AEROCOM | 0.124 |
+| Satellite | 0.151 |
+
+-- Main.KnutVonSalzen - 2012-06-05
+
+%META:FILEATTACHMENT{name="JPL_May_14_2012.pdf" attachment="JPL_May_14_2012.pdf" attr="" comment="CanAM4 diagnostic summary" date="1339000241" path="JPL_May_14_2012.pdf" size="4438020" stream="JPL_May_14_2012.pdf" tmpFilename="/tmp/P0hlq1trbY" user="KnutVonSalzen" version="1"}%

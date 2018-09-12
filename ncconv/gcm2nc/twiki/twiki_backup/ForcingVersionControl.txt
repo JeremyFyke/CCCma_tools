@@ -1,0 +1,140 @@
+%META:TOPICINFO{author="JasonCole" date="1481854540" format="1.1" version="1.2"}%
+%META:TOPICPARENT{name="CMIP6Forcings"}%
+---+ Version control for forcing datasets
+
+To centralize and version control programs used to convert forcing datasets used by the GCM we are using the version control system called git.  There is a bit of a learning curve to use git and a small change in how we work.  To help get started using git, in the context of version control for forcing datasets, information is provided below to use git on the command line and some basic information about gitlab.
+
+Note that the git repository is only for code, scripts, and small text files, etc..  No input files, output files or binaries should be committed since doing so will cause the size of the repository to grow very quickly.
+
+Version control for data files is not as mature as for codes.  For now we are putting the files in a known location on the system with appropriate file names that hopefully indicate version number and perhaps using checksums to verify that we retrieve the expected input files.
+
+%TWISTY{
+mode="div"
+showlink="Show Using git on the command line"
+hidelink="Hide Using git on the command line"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+Given here are the basic instructions to get started on the command line with a local version of the git repository that is held on the SSC git repository.
+
+If you are starting from scratch you need to "clone" (make a local copy) of the repository which is done using,
+
+git clone git@gitlab.science.gc.ca:jcl001/CCCma_forcing.git (initialize local version of remote git repo)
+- by default you are in the "master" branch.  *We don't want to work in this branch.*
+
+If you have already "cloned" the repository the above step can be skipped.  However, you will want to make sure the code you are working on is consistent with that on the central repository.  You can do this with the command,
+
+git pull origin master
+git pull origin dev
+
+We want to start our work from the development branch.  This can pulled to the local machine using,
+
+git checkout dev (pulls down the "dev" branch).
+- this command also moves you locally into the "dev" branch.  
+- When you change branches the changes in the code are applied.  For example, if the dev branch was created from the master branch and had added a single file, moving from the master to dev branch would make it appear while moving from the dev to master branch would remove it.
+
+It would be difficult to quickly see what is being changed if everyone works with the "dev" branch,  so it is best if a new branch is created using,
+
+git checkout --track -b "new_code" (creates new branch "new_code" and moves into it).
+- use something descriptive for your changes instead of "new_code".  I'd suggest combination of project name and subdirectory, e.g., CMIP6-CMIP_DECK-Solar.  This will help when merge requests are made, i.e., the conversion code is ready to be frozen.
+
+At this point you can start working on your code, either adding to it or modifying what is there.  If you want some additional information about common git commands, simply use "git help" at the command like to get a listing of commands.  Some of the more useful ones are,
+
+git branch -a (shows all of the branches and indicates your current branch with a "*").
+git mv old_file new_file (git will track that a file was renamed from old_file to new_file).
+git rm file (git will track that "file" was removed).
+git status -u (show all files that have been added, removed or modified).
+
+Once we are happy with the conversion code in our current branch, we need to commit the changes.  Until this is done the changes to the code are tracked but not "official".  First we need to add the files we want to commit.  This can be done using,
+
+git add filename1 filename2 ... filenameNN
+- this allows you to check and control which files are added,
+
+or 
+
+git add --all
+- this will add all codes in the current directory and subdirectories.
+
+Now that the files have been added we "commit" them to the repository using,
+
+git commit -m "Descriptive message."
+
+It is important that the message associated with the commit describes what was done, e.g., a message like "Minor change to code" is not very useful while a message like "Changed size of input array in subroutine XXX to fix out of bounds error." is more helpful and allows us to generate a meaningful summary of how the code has changed (done using the command "git log").
+
+At this point the changes to the code in this branch only exist on your local machine but we want the code in the central repository so other can see it.  To transfer your local changes to the SSC repository you need to "push" them.  This can be done using
+
+git push origin new_code
+
+where "new_code" is the name of your branch. *Note that before you can do this for the first time you'll need to be added to this repository by Jason Cole.*
+
+Now your branch is available on the central repository and can be pulled down by others.  In particular, you will want to have your programs within it added to the rest of the frozen codes.  This is done by merging your branch back onto the "dev" and "master" branches.  
+
+*Do not merge your changes onto the development or master branches.*  
+
+The merges will be performed by a single person, Jason Cole.  You can let Jason know that your code is ready for merging using a "merge request" in gitlab, described below or if gitlab is broken via email.
+
+After the merge is performed and the codes are frozen the branch "new_code" will be removed from the SSC repository since all of the changes having been captured in the master and dev branches.  If new updates are need to the code it is necessary to repeat the process of creating a new "new_code" branch after having "pulled" to your local machine the new dev and master branches using,
+
+git pull origin master
+git pull origin dev
+
+%ENDTWISTY%
+
+%TWISTY{
+mode="div"
+showlink="Show Using gitlab"
+hidelink="Hide Using gitlab"
+showimgleft="%ICONURLPATH{toggleopen-small}%"
+hideimgleft="%ICONURLPATH{toggleclose-small}%"
+}%
+
+The web interface for gitlab exists at: https://gitlab.science.gc.ca/users/sign_in.  To access the site you should be able to use your supercomputer credentials.
+
+There are many projects being hosted on this site but the one for this project is called "CCCma_forcing".  Here we describe the basic steps needed to interact with gitlab so that the repository can be interacted with and a "merge request" can be made.  There are many other features on the site.
+
+----+ Setting up keys
+
+To transfer the git repository between the remote and local machines it is necessary to share ssh keys.  This can be done on gitlab using,
+
+Profile Setting (upper right on webpage) --> SSH keys (top of page under maple leaf)
+
+and then following the instructions.
+
+----+ Making a merge request
+
+When your code is ready to be used to produce forcing files, send a "merge request" to Jason Cole so that the branch with the new or updated code will be merged with the dev branch and eventually the master (frozen code) branch.  
+
+*Do not merge your changes onto the development or master branches.*
+
+Before merge the branch onto the dev branch, Jason will check that the conversion program works, i.e., anyone will be able to use the conversion code and nothing extra is tied to a particular account.  
+
+Shown in the three snapshots below are the steps to be taken in gitlab to make a merge request.
+
+Step 1 (click on branches)
+
+%ATTACHURL%/gitlab_1.png
+
+Step 2 (click on "Merge Request" for the branch you want to merge).
+
+%ATTACHURL%/gitlab_2.png
+
+Step 3 (Give some information about the merge request)
+
+Use the following settings
+
+Assignee -> Jason Cole
+
+Target Branch -> dev
+
+and then submit the merge request.
+
+%ATTACHURL%/gitlab_3.png
+
+%ENDTWISTY%
+
+-- %USERSIG{JasonCole - 2016-12-12}%
+
+%META:FILEATTACHMENT{name="gitlab_1.png" attachment="gitlab_1.png" attr="" comment="gitlab merge request step 1" date="1481564517" path="gitlab_1.png" size="58274" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="gitlab_3.png" attachment="gitlab_3.png" attr="" comment="gitlab merge request step 3" date="1481564563" path="gitlab_3.png" size="70543" user="JasonCole" version="1"}%
+%META:FILEATTACHMENT{name="gitlab_2.png" attachment="gitlab_2.png" attr="" comment="gitlab merge request step 2" date="1481564595" path="gitlab_2.png" size="78029" user="JasonCole" version="1"}%

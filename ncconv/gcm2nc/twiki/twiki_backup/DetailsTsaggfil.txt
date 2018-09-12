@@ -1,0 +1,13 @@
+%META:TOPICINFO{author="SlavaKharin" date="1202936350" format="1.1" reprev="1.3" version="1.3"}%
+%META:TOPICPARENT{name="DiagnosticsPage"}%
+<verbatim>
+tsaggfil ts gg
+</verbatim>
+Create a series of grids =gg= filled with constant values taken from the time series =ts=. The dimension of teh grid are reconstructed from =IBUF(7)= in ts that must be in the =CCCRRRKQ= or =LRLMTQ= format.
+Output =IBUF(2)= varies from 1 to the length of the time series in =ts=.
+
+
+
+-- Main.SlavaKharin - 24 Oct 2006
+
+%META:TOPICMOVED{by="SlavaKharin" date="1202936350" from="Main.TsaggfilExample" to="Main.DetailsTsaggfil"}%
