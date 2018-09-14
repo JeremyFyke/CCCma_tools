@@ -139,6 +139,7 @@ if [ -z "$hpcarc_project" ] ; then
   eccc_ccmr) hpcarc_project='crd_ccmr' ;;
   eccc_ccrm) hpcarc_project='crd_cdas' ;;
   eccc_ccrp) hpcarc_project='crd_cps' ;;
+  eccc_ccdp) hpcarc_project='crd_ccdp' ;;
   *) : ;;
  esac
 fi
@@ -152,8 +153,9 @@ fi
 
 HpCnW=`hpcarchive -w | sed -n -e "s/^- ${hpcarc_project} *$/Yes/gp"`
 if [ "$HpCnW" != 'Yes' ] ; then
- echo "" ; echo "  archive: Sorry, $hpcarc_project is not a valid project name to target writing into!"
- exit 1
+#echo "" ; echo "  archive: Sorry, $hpcarc_project is not a valid project name to target writing into!"
+#exit 1
+ echo "" ; echo "  archive: Will attempt archiving despite not able to validate $hpcarc_project project name!"
 fi 
 
 #  * If necessary, adjust hpcarchive options to use.
