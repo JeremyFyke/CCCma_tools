@@ -1781,7 +1781,7 @@ if [ "$nextjob" = 'on' -a "$continue" != 'yes' -a "$resume" != 'yes' ] ; then
 
 #  Setup "create_string_now" to control creating the string file by "submit3" (=yes) 
 #  or within the submitted job upon executing (=no).
-if [ "$SITE_ID" = 'DrvlSC' -a "$string_dir" = "${HOME}/.queue/.crawork" ] ; then
+if [ "$SITE_ID" = 'DrvlSC' -a "$string_dir" = "${HOME}/.queue/.crawork" -a "$script" != 'yes' -a "$nonqs" != 'yes' ] ; then
  create_string_now='yes'
 else
  create_string_now='no'
@@ -1846,30 +1846,33 @@ fi
 
 # if [ "$SITE_ID" = Victoria ] ; then
 touch $jobname
-if [ -n "$CCCSHELL" -a "$CCCSHELL" = '/bin/bsh' ] ; then
-
- ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/bsh/g' ) >> $jobname 2>/dev/null
-
-elif [ -n "$CCCSHELL" -a "$CCCSHELL" = '/bin/ash' ] ; then
-
- ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/ash/g' ) >> $jobname 2>/dev/null
-
-elif [ -n "$CCCSHELL" -a "$CCCSHELL" = '/bin/bash' ] ; then
-
- ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/bash/g' ) >> $jobname 2>/dev/null
-
-elif [ -n "$CCCSHELL" -a "$CCCSHELL" = '/bin/dash' ] ; then
-
- ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/dash/g' ) >> $jobname 2>/dev/null
-
-else
-
- cat begin* jobfile end* >> $jobname 2>/dev/null
-
-fi
 if [ "$create_string_now" = 'yes' ] ; then
  [ -f $string_dir/${crawork}_string ] && \rm -f $string_dir/${crawork}_string && sleep 2 || : ; touch $string_dir/${crawork}_string ; sleep 1
  ( cat begin2 jobfile | sed 's/\/bin\/sh/\/bin\/bash/g' | sed 's/\/bin\/bsh/\/bin\/sh/g' ) >> $string_dir/${crawork}_string 2>/dev/null
+ ( cat begin* end* | sed 's/\/bin\/sh/\/bin\/bash/g' ) >> $jobname 2>/dev/null
+ # echo "---- jobname file:" ; cat $jobname ; echo " ---- "
+else
+ if [ -n "$CCCSHELL" -a "$CCCSHELL" = '/bin/bsh' ] ; then
+ 
+  ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/bsh/g' ) >> $jobname 2>/dev/null
+ 
+ elif [ -n "$CCCSHELL" -a "$CCCSHELL" = '/bin/ash' ] ; then
+ 
+  ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/ash/g' ) >> $jobname 2>/dev/null
+ 
+ elif [ -n "$CCCSHELL" -a "$CCCSHELL" = '/bin/bash' ] ; then
+ 
+  ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/bash/g' ) >> $jobname 2>/dev/null
+ 
+ elif [ -n "$CCCSHELL" -a "$CCCSHELL" = '/bin/dash' ] ; then
+ 
+  ( cat begin* jobfile end* | sed 's/\/bin\/sh/\/bin\/dash/g' ) >> $jobname 2>/dev/null
+ 
+ else
+ 
+  cat begin* jobfile end* >> $jobname 2>/dev/null
+ 
+ fi
 fi
 
 # if [ "$mdest" = 'pollux' -a "$SITE_ID" = 'Dorval' -a "$host" != 'pollux' ] ; then
