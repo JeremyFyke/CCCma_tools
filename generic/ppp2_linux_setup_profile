@@ -193,8 +193,8 @@ RMTSV="$CCRN" ; export RMTSV
 
 if [ -n "$SSH_TTY" ] ; then
  :
- unalias ll h cls cwl cdferd cdfedd cdfetmp emacs hrq brq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
- unset -f ll h cls cwl cdferd cdfedd cdfetmp emacs hrq brq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
+ unalias ll h cls cwl cdferd cdfedd cdfetmp emacs hrq brq brtq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
+ unset -f ll h cls cwl cdferd cdfedd cdfetmp emacs hrq brq brtq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
 #ls () { /bin/ls -xF "$@" ; }
  alias ll='/bin/ls -al'
  alias h='history'
@@ -207,6 +207,7 @@ if [ -n "$SSH_TTY" ] ; then
  alias emacs='wemacs -nw '
  alias hrq=' felxq hare '
  alias brq=' felxq brooks '
+ alias brtq=' felxq brooks-test '
  alias p1q=' felxq eccc-ppp1 '
  alias p2q=' felxq eccc-ppp2 '
  alias lxq=' felxq '

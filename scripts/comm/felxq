@@ -18,9 +18,10 @@
 #pr      ri     = interval time between the checks in seconds (=20)
 #pr      dy     = interval delay time between NODES of a given 
 #pr               check in seconds (=2)
-#pr      target = target Linux "po" cluster/node to do the check on.
-#pr               (="local host" if invoked from one of the Linux front-end(s),
-#pr                ="pollux", otherwise)
+#pr      target = target cluster/node to do the check on.
+#pr               Valid options on Science: hare/hr,brooks/br,brooks-test/brt,
+#pr                                         eccc-ppp1/ppp1/p1,eccc-ppp2/ppp2/p2.
+#pr               ="local host")
 #pr       user  = username - used only in conjunction with the "own"
 #pr               parameter below (=$USER)
 #pr
@@ -40,10 +41,15 @@
 #ex  The above will result in performing the check up to 5 times
 #ex  at the default "ri" interval.
 #ex  
-#ex    felxq wide nt=5 po
+#ex    felxq nt=5 p2
 #ex
 #ex  The above will result in performing the check up to 5 times
-#ex  at the default "ri" interval on Pollux with wide format 
+#ex  at the default "ri" interval on eccc-ppp2.
+#ex  
+#ex    felxq wide nt=5 brt
+#ex
+#ex  The above will result in performing the check up to 5 times
+#ex  at the default "ri" interval on brooks-test with wide format 
 #ex  enabled for "job name" column.
 #ex  
 
@@ -75,11 +81,16 @@ fi
 HOSTID=${HOSTID:-`/bin/hostname| cut -d'.' -f1 `}
 # HOSTIDf=`echo $HOSTID | cut -c 1-3`
 HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
+HOSTIDf6=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-6`
 if [ -z "$target" ] ; then
  if [ "$OS" = 'Linux' -a "$HOSTIDf" = 'xc1' ] ; then
   target='hare'
  elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'xc2' ] ; then
-  target='brooks'
+  if [ "$HOSTIDf6" = 'xc2net' ] ; then
+    target='brooks-test'
+  else
+    target='brooks'
+  fi
  elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'cs1' ] ; then
   target='eccc-ppp1'
  elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'cs2' ] ; then
@@ -98,6 +109,8 @@ if [ -z "$target" ] ; then
 fi
 if [ "$target" = 'hr' -o "$target" = 'hare' ] ; then
  target='hare'
+elif [ "$target" = 'brt' -o "$target" = 'brooks-test' ] ; then
+ target='brooks-test'
 elif [ "$target" = 'br' -o "$target" = 'brooks' ] ; then
  target='brooks'
 elif [ "$target" = 'p1' -o "$target" = 'ppp1' -o "$target" = 'eccc-ppp1' ] ; then
@@ -116,7 +129,8 @@ else
  echo "Sorry, $target is invalid!" 
 fi 
 
-if [ "$OS" != 'Linux' -o \( "$OS" = 'Linux' -a \( \( "$HOSTIDf" = 'cnf' -o "$HOSTIDf" = 'jou' -o "$HOSTIDf" = 'usr' -o "$HOSTIDf" = 'sci' \) -o \( "$HOSTIDf" = 'xc1' -a "$target" != 'hare' \) -o \( "$HOSTIDf" = 'xc2' -a "$target" != 'brooks' \) -o \( "$HOSTIDf" = 'cs1' -a "$target" != 'eccc-ppp1' \) -o \( "$HOSTIDf" = 'cs2' -a "$target" != 'eccc-ppp2' \) -o \( "$HOSTIDf" = 'ib8' -a "$target" != 'mez' \) -o \( "$HOSTIDf" = 'dat' -a "$target" != 'dataq' \) -o \( "$HOSTIDf" = 'ib3' -a "$target" != 'pollux' \) -o \( "$HOSTIDf" = 'ib4' -a "$target" != 'castor' \) \) \)  ] ; then
+# if [ "$OS" != 'Linux' -o \( "$OS" = 'Linux' -a \( \( "$HOSTIDf" = 'cnf' -o "$HOSTIDf" = 'jou' -o "$HOSTIDf" = 'usr' -o "$HOSTIDf" = 'sci' \) -o \( "$HOSTIDf" = 'xc1' -a "$target" != 'hare' \) -o \( "$HOSTIDf" = 'xc2' -a "$target" != 'brooks' \) -o \( "$HOSTIDf" = 'cs1' -a "$target" != 'eccc-ppp1' \) -o \( "$HOSTIDf" = 'cs2' -a "$target" != 'eccc-ppp2' \) -o \( "$HOSTIDf" = 'ib8' -a "$target" != 'mez' \) -o \( "$HOSTIDf" = 'dat' -a "$target" != 'dataq' \) -o \( "$HOSTIDf" = 'ib3' -a "$target" != 'pollux' \) -o \( "$HOSTIDf" = 'ib4' -a "$target" != 'castor' \) \) \)  ] ; then
+if [ "$OS" != 'Linux' -o \( "$OS" = 'Linux' -a \( \( "$HOSTIDf" = 'cnf' -o "$HOSTIDf" = 'jou' -o "$HOSTIDf" = 'usr' -o "$HOSTIDf" = 'sci' \) -o \( "$HOSTIDf" = 'xc1' -a "$target" != 'hare' \) -o \( "$HOSTIDf" = 'xc2' -a "$HOSTIDf6" != 'xc2net' -a "$target" != 'brooks' \) -o \( "$HOSTIDf6" = 'xc2net' -a "$target" != 'brooks-test' \) -o \( "$HOSTIDf" = 'cs1' -a "$target" != 'eccc-ppp1' \) -o \( "$HOSTIDf" = 'cs2' -a "$target" != 'eccc-ppp2' \) -o \( "$HOSTIDf" = 'ib8' -a "$target" != 'mez' \) -o \( "$HOSTIDf" = 'dat' -a "$target" != 'dataq' \) -o \( "$HOSTIDf" = 'ib3' -a "$target" != 'pollux' \) -o \( "$HOSTIDf" = 'ib4' -a "$target" != 'castor' \) \) \)  ] ; then
  if [ "$SITE_ID" = 'DrvlSC' ] ; then
   # exec echo "echo felxq $*" | ssh $target "bash -l"
   # exec ssh $target "felxq $*"

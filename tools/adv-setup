@@ -206,13 +206,14 @@ case $CANESM_CONFIG in
 esac
 
 # Get the make_job, basefile and compile script in the PROD dir
-[ -s ${CANESM_CONFIG_PATH}/make_job           ] && cp ${CANESM_CONFIG_PATH}/make_job           ${WRK_DIR}/make_job_${CANESM_RUNID}      || bail "Could not extract make_job"
+[ -s ${CONFIG_PATH}/COMMON/make_job           ] && cp ${CONFIG_PATH}/COMMON/make_job           ${WRK_DIR}/make_job_${CANESM_RUNID}      || bail "Could not extract make_job"
+[ -s ${CONFIG_PATH}/COMMON/make_diag_job      ] && cp ${CONFIG_PATH}/COMMON/make_diag_job      ${WRK_DIR}/make_diag_job_${CANESM_RUNID} || bail "Could not extract make_diag_job"
+[ -s ${CONFIG_PATH}/COMMON/make_pool_job      ] && cp ${CONFIG_PATH}/COMMON/make_pool_job      ${WRK_DIR}/make_pool_job_${CANESM_RUNID} || bail "Could not extract make_pool_job"
+[ -s ${CONFIG_PATH}/COMMON/make_dump_job      ] && cp ${CONFIG_PATH}/COMMON/make_dump_job      ${WRK_DIR}/make_dump_job_${CANESM_RUNID} || bail "Could not extract make_dump_job"
+
 [ -s ${CANESM_CONFIG_PATH}/compile-canesm.sh  ] && cp ${CANESM_CONFIG_PATH}/compile-canesm.sh  ${WRK_DIR}/compile_${CANESM_RUNID}       || bail "Could not extract compile script"
-[ -s ${CANESM_CONFIG_PATH}/make_diag_job      ] && cp ${CANESM_CONFIG_PATH}/make_diag_job      ${WRK_DIR}/make_diag_job_${CANESM_RUNID} || bail "Could not extract make_diag_job"
-[ -s ${CANESM_CONFIG_PATH}/make_pool_job      ] && cp ${CANESM_CONFIG_PATH}/make_pool_job      ${WRK_DIR}/make_pool_job_${CANESM_RUNID} || bail "Could not extract make_pool_job"
-[ -s ${CANESM_CONFIG_PATH}/make_dump_job      ] && cp ${CANESM_CONFIG_PATH}/make_dump_job      ${WRK_DIR}/make_dump_job_${CANESM_RUNID} || bail "Could not extract make_dump_job"
 [ -s ${CANESM_CONFIG_PATH}/save_restart_files ] && cp ${CANESM_CONFIG_PATH}/save_restart_files ${WRK_DIR}/save_restart_files_${CANESM_RUNID} && rs_script=1 || rs_script=0
-[ -s ${CANESM_CONFIG_PATH}/canesm.cfg         ] && cp ${CANESM_CONFIG_PATH}/canesm.cfg         ${WRK_DIR}/canesm.cfg                    || bail "Could not extract make_job"
+[ -s ${CANESM_CONFIG_PATH}/canesm.cfg         ] && cp ${CANESM_CONFIG_PATH}/canesm.cfg         ${WRK_DIR}/canesm.cfg                    || bail "Could not extract canesm.cfg"
 
 [ -s ${CONFIG_PATH}/COMMON/make_merged_diag_deck ] && cp ${CONFIG_PATH}/COMMON/make_merged_diag_deck ${WRK_DIR}/make_merged_diag_deck       || bail "Could not extract make_merged_diag_deck"
 [ -s ${CONFIG_PATH}/COMMON/plotmix_job           ] && cp ${CONFIG_PATH}/COMMON/plotmix_job           ${WRK_DIR}/plotmix_job_${CANESM_RUNID} || bail "Could not extract plotmix_job"
