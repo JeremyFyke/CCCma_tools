@@ -24,6 +24,8 @@ fi
 
 # CCRNSRC=${CCRNSRC:-"${RUNID_ROOT}/code"}
 CCRNSRC=${CCRNSRC:-"${RUNID_ROOT}"}
+SRC_ROOT="/space/hall2/sitestore/eccc/crd/ppp_src"
+MACHINE=ppp2
 
 # If "model_float1_mode=yes"; it leads to creating libraries and
 # executables in support of running the model simulation in float1
@@ -59,7 +61,7 @@ else
   exit 1
 fi
 OUTPUTQ=${ROUTPUTQ:-"$HOME/.queue"} ; export OUTPUTQ
-set -x
+#set -x
 # Make sure "RTEXTBLS" is pointing to the valid subdirectory.
 # Create it if necessary.
 
@@ -94,7 +96,7 @@ if [ "$plot_pgms" = 'yes' ] ; then
   LODIAG_float1="$RTEXTBLS/libLOSUB_diag_float1.a" ; export LODIAG_float1
   LOMODEL_float1="" ; export LOMODEL_float1
   LOPLOT_float1="$RTEXTBLS/libLOSUB_plots_float1.a" ; export LOPLOT_float1
-  NCARG_ROOT="/space/hall2/sitestore/eccc/crd/ppp_src/ncar_lnx64_32i/ncarg_4.4.2" ; export NCARG_ROOT
+  NCARG_ROOT="${SRC_ROOT}/ncar_lnx64_32i/ncarg_4.4.2" ; export NCARG_ROOT
   NCAR_LIB_PATH="$NCARG_ROOT/lib" ; export NCAR_LIB_PATH
   LINKNCAR_float1="-L${NCAR_LIB_PATH} -lncarg -lncarg_gks -lncarg_c -L/usr/lib -lX11 -lXext -lxcb -ldl -lXau -lXdmcp -lm" ; export LINKNCAR_float1
   LINKEXT_float1='' ; export LINKEXT_float1
@@ -147,12 +149,12 @@ fi
 #         "cofaps/ggaps/subarea" programs
 # ----------------------------------------------------------
 cd $CCRNSRC/source/lssub/plots/ccrn
-time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float2 float2 ${febg_wait_option} mdest=ppp2
+time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float2 float2 ${febg_wait_option} mdest=${MACHINE}
 if [ "$model_float1_mode" = 'yes' ] ; then
-  time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float1_openmp float1 openmp ${febg_wait_option} mdest=ppp2
+  time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float1_openmp float1 openmp ${febg_wait_option} mdest=${MACHINE}
 fi
 if [ "$openmp_mode" = 'yes' ] ; then
-  time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_openmp openmp ${febg_wait_option} mdest=ppp2
+  time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_openmp openmp ${febg_wait_option} mdest=${MACHINE}
 fi
 
 # -----------------------------------------------------------
@@ -177,48 +179,48 @@ fi
 
 echo " " ; echo "==== Processing lssub/comm " ; echo " "
 cd $CCRNSRC/source/lssub/comm
-time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float2 float2 ${febg_wait_option} mdest=ppp2
+time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float2 float2 ${febg_wait_option} mdest=${MACHINE}
 if [ "$model_float1_mode" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1_openmp float1 openmp ${febg_wait_option} mdest=ppp2
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1_openmp float1 openmp ${febg_wait_option} mdest=${MACHINE}
 fi
 if [ "$openmp_mode" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_openmp openmp ${febg_wait_option} mdest=ppp2
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_openmp openmp ${febg_wait_option} mdest=${MACHINE}
 fi
 if [ "$plot_pgms" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1 float1 ${febg_wait_option} mdest=ppp2
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1 float1 ${febg_wait_option} mdest=${MACHINE}
 fi
 echo " " ; echo "==== Processing lssub/diag" ; echo " "
 cd $CCRNSRC/source/lssub/diag
-time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float2 float2 ${febg_wait_option} mdest=ppp2
+time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float2 float2 ${febg_wait_option} mdest=${MACHINE}
 if [ "$model_float1_mode" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1_openmp float1 openmp ${febg_wait_option} mdest=ppp2
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1_openmp float1 openmp ${febg_wait_option} mdest=${MACHINE}
 fi
 if [ "$openmp_mode" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_openmp openmp ${febg_wait_option} mdest=ppp2
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_openmp openmp ${febg_wait_option} mdest=${MACHINE}
 fi
 if [ "$plot_pgms" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1 float1  ${febg_wait_option} mdest=ppp2
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1 float1  ${febg_wait_option} mdest=${MACHINE}
 fi
 
 if [ "$plot_pgms" = 'yes' ] ; then
   echo " " ; echo "==== Processing lssub/plots" ; echo " "
   cd $CCRNSRC/source/lssub/plots
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_plots_float1 float1 ${febg_wait_option} mdest=ppp2
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_plots_float1 float1 ${febg_wait_option} mdest=${MACHINE}
 fi
 
 # Needed to satisfy references for some program executables:
 
 echo " " ; echo "==== Processing lssub/model/.../gcm6u" ; echo " "
 cd $CCRNSRC/source/lssub/model/agcm/gcm6u
-time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float2 float2 ${febg_wait_option} mdest=ppp2
+time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float2 float2 ${febg_wait_option} mdest=${MACHINE}
 if [ "$model_float1_mode" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1_openmp float1 openmp ${febg_wait_option} mdest=ppp2
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1_openmp float1 openmp ${febg_wait_option} mdest=${MACHINE}
 fi
 if [ "$openmp_mode" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_openmp openmp ${febg_wait_option} mdest=ppp2
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_openmp openmp ${febg_wait_option} mdest=${MACHINE}
 fi
 if [ "$plot_pgms" = 'yes' ] ; then
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1 float1 ${febg_wait_option} mdest=ppp2
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1 float1 ${febg_wait_option} mdest=${MACHINE}
 fi
 
 
@@ -289,7 +291,7 @@ time genabs *.f float2 nolist dir=$RTEXTBLS/lopgm_r8i8
 (\rm -f *.f || : )
 hash -r
 
-time genpgm *.vd nolist float2 fdir=`pwd` ppp2 << woof
+time genpgm *.vd nolist float2 fdir=`pwd` ${MACHINE} << woof
 y
 woof
 
@@ -322,7 +324,7 @@ if [ "$plot_pgms" = 'yes' ] ; then
   /usr/bin/find -L $CCRNSRC/source/lspgm/plots -name '*.vd' -exec \cp {} . \;
   chmod u+w *.vd
   chmod g+r *.vd
-  time genpgm *.vd nolist float1 fdir=`pwd` ppp2 << woof
+  time genpgm *.vd nolist float1 fdir=`pwd` ${MACHINE} << woof
 y
 woof
   # If desired to disable "ld" output, enable the next line.
@@ -342,15 +344,22 @@ if [ "$model_float1_mode" = 'yes' ] ; then
   (\rm -rf $HMTMP/code_lspgm/svpgm_float1 || : )
   (mkdir -m 1755 $HMTMP/code_lspgm/svpgm_float1 || : )
   cd $HMTMP/code_lspgm/svpgm_float1
-  List='ggstat joinpio joinup murge pakgcm8 pakgcm9 pakrs pakrs2 paktnd separmc unpakrs gcmrcpy select rstime'
+  List='ggstat joinpio joinup murge pakgcm8 pakgcm9 pakrs pakrs2 paktnd separmc unpakrs gcmrcpy select'
+  List_asis='rstime perturb perturb_winds'
+
   for prog in $List
   do
     /usr/bin/find -L $CCRNSRC/source/lspgm/diag -name "${prog}.vd" -exec \cp {} . \;
   done
+  for prog in $List_asis
+  do
+    /usr/bin/find -L $CCRNSRC/source/lspgm/asis -name "${prog}.f" -exec \cp {} . \;
+  done
+  List="$List $List_asis"
   chmod u+w *.vd
   chmod a+r *.vd
 
-  time genpgm *.vd nolist float1 openmp fdir=`pwd` ppp2 \
+  time genpgm *.vd nolist float1 openmp fdir=`pwd` ${MACHINE} \
     bln=640 blt=481 lat=481 lmt=128 lon=640 lrt=128 ilev=100 plv=100 << woof
 y
 woof
@@ -369,7 +378,7 @@ fi
 # cd
 ( \rm -rf $HMTMP/code_lspgm || : )
 [ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split ] && cp -p /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "Copied from /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split " || :
-# [ ! -s "$RTEXTBLS/svpgm/dirplist" ] && echo "Missing $RTEXTBLS/svpgm/dirplist binary!" && [ -s /space/hall2/sitestore/eccc/crd/ppp_src/Linux_executables64_3.2i_161/svpgm/dirplist ] && cp -p /space/hall2/sitestore/eccc/crd/ppp_src/Linux_executables64_3.2i_161/svpgm/dirplist $RTEXTBLS/svpgm/dirplist && echo "Copied from /space/hall2/sitestore/eccc/crd/ppp_src/Linux_executables64_3.2i_161/svpgm/dirplist " || :
+# [ ! -s "$RTEXTBLS/svpgm/dirplist" ] && echo "Missing $RTEXTBLS/svpgm/dirplist binary!" && [ -s ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/dirplist ] && cp -p ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/dirplist $RTEXTBLS/svpgm/dirplist && echo "Copied from ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/dirplist " || :
 [ -d "$OUTPUTQ/." ] && (cd $OUTPUTQ ; \rm -f libLOSUB* || : ) || :
 echo " " ; echo "==== End of generating archive libraries and executable binaries at - `date`"
 # exit

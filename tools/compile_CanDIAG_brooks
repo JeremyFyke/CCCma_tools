@@ -33,6 +33,7 @@ fi
 
 # CCRNSRC=${CCRNSRC:-"${RUNID_ROOT}/code"}
 CCRNSRC=${CCRNSRC:-"${RUNID_ROOT}"}
+SRC_ROOT="/space/hall2/work/eccc/crd/brd_src"
 
 # If "model_float1_mode=yes"; it leads to creating libraries and
 # executables in support of running the model simulation in float1
@@ -68,7 +69,7 @@ else
   exit 1
 fi
 OUTPUTQ=${ROUTPUTQ:-"$HOME/.queue"} ; export OUTPUTQ
-set -x
+#set -x
 # Make sure "RTEXTBLS" is pointing to the valid subdirectory.
 # Create it if necessary.
 
@@ -103,7 +104,7 @@ if [ "$plot_pgms" = 'yes' ] ; then
   LODIAG_float1="$RTEXTBLS/libLOSUB_diag_float1.a" ; export LODIAG_float1
   LOMODEL_float1="" ; export LOMODEL_float1
   LOPLOT_float1="$RTEXTBLS/libLOSUB_plots_float1.a" ; export LOPLOT_float1
-  NCARG_ROOT="/space/hall2/work/eccc/crd/brd_src/ncar_lnx64_32ix/ncarg_4.4.2" ; export NCARG_ROOT
+  NCARG_ROOT="${SRC_ROOT}/ncar_lnx64_32ix/ncarg_4.4.2" ; export NCARG_ROOT
   NCAR_LIB_PATH="$NCARG_ROOT/lib" ; export NCAR_LIB_PATH
   LINKNCAR_float1="-L${NCAR_LIB_PATH} -lncarg -lncarg_gks -lncarg_c -L/usr/lib -lX11 -lXext -lxcb -ldl -lXau -lXdmcp -lm" ; export LINKNCAR_float1
   LINKEXT_float1='' ; export LINKEXT_float1
@@ -514,7 +515,7 @@ if [ "$model_float1_mode" = 'yes' ] ; then
   (mkdir -m 1755 $HMTMP/code_lspgm/svpgm_float1 || : )
   cd $HMTMP/code_lspgm/svpgm_float1
   List='ggstat joinpio joinup murge pakgcm8 pakgcm9 pakrs pakrs2 paktnd separmc unpakrs gcmrcpy select'
-  List_asis='rstime'
+  List_asis='rstime perturb perturb_winds'
 
   if [ "$comp_full" == "yes" ]; then
     # copy compile all progress regardless
@@ -610,8 +611,8 @@ fi
 # cd
 ( \rm -rf $HMTMP/code_lspgm || : )
 [ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split ] && ln -sf /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "linked to /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split " || :
-# [ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split ] && cp -p /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "Copied from /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/f90split " || :
-# [ ! -s "$RTEXTBLS/svpgm/dirplist" ] && echo "Missing $RTEXTBLS/svpgm/dirplist binary!" && [ -s /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/dirplist ] && cp -p /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/dirplist $RTEXTBLS/svpgm/dirplist && echo "Copied from /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/svpgm/dirplist " || :
+# [ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/f90split ] && cp -p ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "Copied from ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/f90split " || :
+# [ ! -s "$RTEXTBLS/svpgm/dirplist" ] && echo "Missing $RTEXTBLS/svpgm/dirplist binary!" && [ -s ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/dirplist ] && cp -p ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/dirplist $RTEXTBLS/svpgm/dirplist && echo "Copied from ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/dirplist " || :
 
 # A workaround the problem in creating plotting programs on Brooks
 # is to copy PPP generated versions from standard executables location.
@@ -620,7 +621,7 @@ fi
 PLOTexecs_list='bar barg blt budplot budplt6 crvplot ggplot hdplot hovplot msdplot shadtst spplot txtplot xmplot xplot zlnplot zxplot'
 for prgexec in $PLOTexecs_list ; do
   if [ ! -s "$RTEXTBLS/lopgm_r8i8/$prgexec" -a -s "/home/ords/crd/ccrn/scrd101/ref_env/code/executables/lopgm_r8i8/$prgexec" ] ; then
-    #cp -p /space/hall2/work/eccc/crd/brd_src/Linux_executables64_3.2i_161/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
+    #cp -p ${SRC_ROOT}/Linux_executables64_3.2i_161/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
     ln -sf /home/ords/crd/ccrn/scrd101/ref_env/code/executables/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
   fi
 done
