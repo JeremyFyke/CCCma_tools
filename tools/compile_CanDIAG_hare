@@ -69,7 +69,7 @@ else
   exit 1
 fi
 OUTPUTQ=${ROUTPUTQ:-"$HOME/.queue"} ; export OUTPUTQ
-set -x
+#set -x
 # Make sure "RTEXTBLS" is pointing to the valid subdirectory.
 # Create it if necessary.
 
