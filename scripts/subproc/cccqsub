@@ -1902,6 +1902,8 @@ fi
        fi
        #echo "#PBS -l select=1:ncpus=1:mem=3000M:vntype=cray_transfer:arch=linux" >> $TMPJOBCMDFILE
        #echo "#PBS -l select=1:ncpus=1:mem=${JOBMEMORY}:vntype=cray_transfer:arch=linux" >> $TMPJOBCMDFILE
+       # Hard-code to the 3000MB enforced maximum limit.
+        HJOBMEMORY="3000M"
         echo "#PBS -l select=1:ncpus=1:mem=${HJOBMEMORY}:vntype=cray_transfer:arch=linux" >> $TMPJOBCMDFILE
       else
        #echo "#PBS -l select=1:vntype=cray_compute:ncpus=1:mem=3000M" >> $TMPJOBCMDFILE
