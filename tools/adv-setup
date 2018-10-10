@@ -246,6 +246,7 @@ fi
 
 # Create post_jobs directory in $CCRNSRC and link it to $WRK_DIR
 mkdir -p $CCRNSRC/post_jobs
+rm -f $WRK_DIR/post_jobs
 ln -s $CCRNSRC/post_jobs $WRK_DIR/post_jobs
 
 # Link in environment files
