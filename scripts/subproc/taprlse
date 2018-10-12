@@ -211,6 +211,9 @@ else
     if [ -n "$hpcarc_indvdl" ] ; then
      Tarcoptns="$Tarcoptns hpcarc_indvdl='""$hpcarc_indvdl""'"
     fi &&
+    if [ -n "$hpcarc_nobundle" ] ; then
+     Tarcoptns="$Tarcoptns hpcarc_nobundle='""$hpcarc_nobundle""'"
+    fi &&
     if [ -n "$hpcarc_name" ] ; then
      Tarcoptns="$Tarcoptns hpcarc_name=$hpcarc_name" &&
      if [ "$Tnlst" = 'all' ] ; then
