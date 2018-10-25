@@ -8,7 +8,7 @@ Run_Base_dir=`pwd`
 
 # =========== Adjust this section as necessary:
 # RUNID
-runid='amip01_ad07_jclb005' ; export runid
+runid='gcm18_02xxx' ; export runid
 # target host
 hst='brooks' ; export hst
 RUNPATH_ROOT=${RUNPATH_ROOT:-"/space/hall2/work/eccc/crd/ccrn"} ; export RUNPATH_ROOT

@@ -219,7 +219,7 @@ esac
 [ -s ${CONFIG_PATH}/COMMON/plotmix_job           ] && cp ${CONFIG_PATH}/COMMON/plotmix_job           ${WRK_DIR}/plotmix_job_${CANESM_RUNID} || bail "Could not extract plotmix_job"
 [ -s ${CONFIG_PATH}/COMMON/PHYS_PARM             ] && cp ${CONFIG_PATH}/COMMON/PHYS_PARM             ${WRK_DIR}/PHYS_PARM_${CANESM_RUNID}   || bail "Could not extract PHYS_PARM"
 
-[ -s ${CONFIG_PATH}/COMMON/tapeload_rs             ] && cp ${CONFIG_PATH}/COMMON/tapeload_rs             ${WRK_DIR}/tapeload_rs_${CANESM_RUNID}   || echo "Could not extract tapeload_rs"
+[ -s ${CONFIG_PATH}/COMMON/tapeload_rs           ] && cp ${CONFIG_PATH}/COMMON/tapeload_rs           ${WRK_DIR}/tapeload_rs_${CANESM_RUNID} || echo "Could not extract tapeload_rs"
 
 # Do some substitutions like inserting RUNID and the path to source
 # in make_job
