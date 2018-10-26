@@ -118,17 +118,6 @@ basefn=$(basename ${pfn})
 file="${basefn%.[0-9][0-9][0-9]}"
 ed="${basefn##*.}"
 
-# remove from RUNPATH
-chmod -R u+w $pfn
-rm -rf $pfn
-
-if [ -f "$pfn" ] ; then
-
-  echo "  Abort in DELETE: Unable to delete $pfn file!"
-  exit 1
-
-fi
-
 # replace colons with spaces
 DATAPATH_DBs=`echo $DATAPATH_DB | sed 's/:/ /g'`
 
@@ -137,17 +126,40 @@ DATAPATH_DB=`echo $DATAPATH_DBs | cut -f1 -d' '`
 export DATAPATH_DB
 
 # Remove from database
-fdb delete $file $ed && status="$?" || status="$?"
-
-if [ $status -eq 1 ]; then
-    # File not in database. Issue warning.
+ntrymax=50 # maximum number of attempts to retrieve file name from the database.
+ntry=1
+while true ; do
+  fdb delete $file $ed && status="$?" || status="$?"
+  if [ $status -eq 0 ]; then
+    # Successful deletion from database
+    break
+  elif [ $status -eq 1 ]; then
+    # File is not in database. Issue warning.
     echo "Warning in DELETE: File $pfn does not exist in the database $DATAPATH_DB. $file"
     echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER "Warning in DELETE: file $pfn does not exist in the database $DATAPATH_DB. status=$status" >> ${DATAPATH_DB}_warnings.txt
-elif [ $? -eq 2 ]; then
-    # fdb failed. Issue error.
-    echo "$error in DELETE: fdb failed to get fullpath for $pfn from $DATAPATH_DB. status=$status"
-    echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER "ERROR in DELETE: Cannot delete $file $ed from the database $DATAPATH_DB. status=$status" >> ${DATAPATH_DB}_failures.txt
-    exit 1
+    exit $level
+  elif [ $? -eq 2 ]; then
+    # fdb failed - try again.
+    if [ $ntry -gt $ntrymax ] ; then
+      echo "$error in DELETE: fdb failed to get fullpath for $pfn from $DATAPATH_DB. status=$status"
+      echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER "Abort in DELETE: Failure in fdb $DATAPATH_DB. $file ntry=$ntry status=$status" >> ${DATAPATH_DB}_failures.txt
+      # fdb failed.
+      exit 1
+    else
+      echo "Warning in DELETE: Failure in fdb. $file ntry=$ntry status=$status"
+      echo `date -u +'%Y-%m-%d %H:%M:%S'` $USER "Warning in DELETE: Failure in fdb $DATAPATH_DB. $file ntry=$ntry status=$status" >> ${DATAPATH_DB}_failures.txt
+      sleep 10
+    fi
+  fi
+  ntry=$((ntry+1))
+done # ntry
+
+# remove from RUNPATH
+chmod -R u+w $pfn
+rm -rf $pfn
+if [ -f "$pfn" ] ; then
+  echo "  Abort in DELETE: Unable to delete $pfn file!"
+  exit 1
 fi
 
 # Remove local file and links
