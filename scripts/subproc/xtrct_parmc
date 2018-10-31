@@ -98,7 +98,7 @@ if [ -s "parmsub.in" ] ; then
    (echo "" ; echo "xtrct_parmc: Sorry; detected parmsub lines exceeding 128 characters long:" ; echo "") >> haltit
    diff parmsub.in c128_parmsub.in || :
    diff parmsub.in c128_parmsub.in >> haltit || :
-   exit 1
+#   exit 1
  fi
 
  unset C128_Test_Passed
