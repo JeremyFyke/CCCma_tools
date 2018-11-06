@@ -85,6 +85,9 @@ cp -r $TMP_ROOT/* .
 rm -rf $TMP_ROOT
 cd CanESM
 
+# Repopulate index -> required for strict checking
+git status > /dev/null || bail "Error in executing 'git status' in adv-setup !! Please try setup again."
+
 # Get the checksums of each major subcomponent
 CANESM_SHA1=`git rev-parse HEAD`
 cd CanAM
