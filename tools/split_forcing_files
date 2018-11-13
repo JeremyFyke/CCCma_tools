@@ -79,7 +79,7 @@ mkdir -p $RUNPATH/$base
 for yr in `seq $year1 1 $year2` ; do
   echo $yr
   yrm=`expr $yr - 1`
-  yrp=`expr $yr + 1`
+  yrp=`expr $yr + 2`
   if [ "$datefmt" = "YYYYMM" ] ; then
     echo "C*SELECT.  STEP   -${yrm}12    ${yrp}01    1     -9001 1000 NAME  ALL" | ccc select base ${base}_${yr}
   elif [ "$datefmt" = "YYYYMMDD" ] ; then
@@ -90,8 +90,15 @@ for yr in `seq $year1 1 $year2` ; do
     echo "ERROR: invalid datefmt=$datefmt"
     exit 1
   fi
-  env RUNPATH=$RUNPATH/${base} save ${base}_${yr} ${base}_${yr} ed=$ed
-  release ${base}_${yr}
+  
+  if [ -s $RUNPATH/${base}/${base}_${yr}.999 ] ; then
+    # can't be saved, make a copy without saving
+    mkdir -p $RUNPATH/${base}_unsaved
+    mv ${base}_${yr} $RUNPATH/${base}_unsaved/${base}_${yr}
+  else
+    env RUNPATH=$RUNPATH/${base} save ${base}_${yr} ${base}_${yr} ed=$ed
+    release ${base}_${yr}
+  fi
 done
 
 # cleanup
