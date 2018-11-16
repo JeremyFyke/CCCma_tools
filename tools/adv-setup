@@ -186,6 +186,9 @@ if [ -s "$CCRNSRC/generic/raw_env_setup_file" ] ; then
     cat $CCRNSRC/generic/raw_env_setup_file >> $CCRNSRC/generic/env_setup_file
     mv $CCRNSRC/generic/env_setup_file $WRK_DIR
 
+    # prepend local database to the master database
+    echo "export DATAPATH_DB=\"\$RUNID_ROOT/datapath_local.db:\$DATAPATH_DB\"" >> $WRK_DIR/env_setup_file
+
     ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
 else
     bail "Expected $CCRNSRC/generic/raw_env_setup_file file is missing!"
@@ -199,9 +202,10 @@ fi
 
 # Figure out which config to use / what files to extract
 CONFIG_PATH="${CCRNSRC}/CanESM/CONFIG"
+JOBDEF_PATH="${CCRNSRC}/CanESM/CCCma_tools/cccjob_dir/lib/jobdefs"
 case $CANESM_CONFIG in
-    ESM)       CANESM_CONFIG_PATH="${CONFIG_PATH}/ESM/" ;;
-    AMIP)      CANESM_CONFIG_PATH="${CONFIG_PATH}/AMIP/" ;;
+    ESM)       CANESM_CONFIG_PATH="${CONFIG_PATH}/ESM/" ; CANESM_basefile=canesm_cgcm_jobdef ;;
+    AMIP)      CANESM_CONFIG_PATH="${CONFIG_PATH}/AMIP/"; CANESM_basefile=canesm_agcm_jobdef ;;
                      *) bail "Invalid configuration --> $arg <-- ...config MUST be 'ESM' or 'AMIP'." ;;
 esac
 
@@ -211,9 +215,13 @@ esac
 [ -s ${CONFIG_PATH}/COMMON/make_pool_job      ] && cp ${CONFIG_PATH}/COMMON/make_pool_job      ${WRK_DIR}/make_pool_job_${CANESM_RUNID} || bail "Could not extract make_pool_job"
 [ -s ${CONFIG_PATH}/COMMON/make_dump_job      ] && cp ${CONFIG_PATH}/COMMON/make_dump_job      ${WRK_DIR}/make_dump_job_${CANESM_RUNID} || bail "Could not extract make_dump_job"
 
+
 [ -s ${CANESM_CONFIG_PATH}/compile-canesm.sh  ] && cp ${CANESM_CONFIG_PATH}/compile-canesm.sh  ${WRK_DIR}/compile_${CANESM_RUNID}       || bail "Could not extract compile script"
 [ -s ${CANESM_CONFIG_PATH}/save_restart_files ] && cp ${CANESM_CONFIG_PATH}/save_restart_files ${WRK_DIR}/save_restart_files_${CANESM_RUNID} && rs_script=1 || rs_script=0
 [ -s ${CANESM_CONFIG_PATH}/canesm.cfg         ] && cp ${CANESM_CONFIG_PATH}/canesm.cfg         ${WRK_DIR}/canesm.cfg                    || bail "Could not extract canesm.cfg"
+
+[ -s ${CANESM_CONFIG_PATH}/cppdefs     ] && rm -f CONFIG/ESM/cppdefs/cppdefs          && ln -sf ${CANESM_CONFIG_PATH}/cppdefs     ${WRK_DIR}/cppdefs_${CANESM_RUNID}  || bail "Could not extract ccpdefs"
+[ -s ${JOBDEF_PATH}/${CANESM_basefile} ] && rm -f ${WRK_DIR}/basefile_${CANESM_RUNID} && ln -sf ${JOBDEF_PATH}/${CANESM_basefile} ${WRK_DIR}/basefile_${CANESM_RUNID} || bail "Could not extract basefile"
 
 [ -s ${CONFIG_PATH}/COMMON/make_merged_diag_deck ] && cp ${CONFIG_PATH}/COMMON/make_merged_diag_deck ${WRK_DIR}/make_merged_diag_deck       || bail "Could not extract make_merged_diag_deck"
 [ -s ${CONFIG_PATH}/COMMON/plotmix_job           ] && cp ${CONFIG_PATH}/COMMON/plotmix_job           ${WRK_DIR}/plotmix_job_${CANESM_RUNID} || bail "Could not extract plotmix_job"
