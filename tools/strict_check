@@ -1,0 +1,129 @@
+#!/bin/bash
+
+# define error function
+bail(){
+    printf "\n*** STRICT CHECKING ERROR ***\n\t $1\n"
+    exit 1
+}
+
+# make sure script has access to pertinent vars
+[ -z "$runid" ] && { runid=$CANESM_RUNID ; [ -z "$runid" ] && bail "runid not inherited!"; }
+[ -z "$WRK_DIR" ] && "setup up directory not inherited!" 
+[ -z "$CCRNSRC" ] && "CCRNSRC not inherited!"
+
+# define important vars
+SCINET_RUN_DB="/home/scrd104/dbs/setup-canesm.db"
+LOG_DB="$WRK_DIR/.${runid}-log.db"
+SRC_DIR="$CCRNSRC/CanESM"
+LOG_F=".setup-canesm.log"
+
+SUBMODS=("CanAM" "CanDIAG" "CanCPL" "CanNEMO" "CCCma_tools")
+SPR_REPO_ID="CanESM"
+SPR_REPO_ADD="https://gitlab.science.gc.ca/CanESM/CanESM5"
+CFG_REPO="$WRK_DIR/.config-repo"
+CFG_REPO_ADD="https://gitlab.science.gc.ca/CanESM/CanESM_run_config"
+
+# default behaviour 
+PRODUCTION=1
+HTML_DUMP=0
+
+# process flags
+while getopts td opt
+do
+    case $opt in
+    d) PRODUCTION=0 ;;
+    t) HTML_DUMP=1 ;;
+    -) shift; break ;; # end of options
+    ?) bail "$opt: UNKNOWN OPTION" ;;
+    esac
+done
+# process arguments
+shift $((OPTIND-1))
+EVENT=$1 ; shift 
+FILES2UPDATE="$LOG_F "$@
+
+#----------------- Check for clean source code
+cd $SRC_DIR
+printf "Checking for clean source code...\n"
+
+#-- check for modified content
+#   - catches untracked content in submodules and uncommitted changes
+#     in super-repo and submodules
+git diff-index --quiet HEAD || mods="yes"
+if [ -n "$mods" ] ; then
+    printf "\t UNCOMMITED OR UNTRACKED CONTENT FOUND IN\n"
+    printf "\t\t $SRC_DIR\n"
+    [[ "$PRODUCTION" -eq "1" ]] && bail "ALL PRODUCTION RUNS MUST HAVE THEIR CODE COMMITTED!" 
+fi
+#-- check for untracked content in top level of super-repo
+untracked_files=`git ls-files --other --exclude-standard`
+if [ -n "$untracked_files" ] ; then
+    printf "\t UNTRACKED CONTENT FOUND IN\n\t\t $SRC_DIR\n"
+    [[ "$PRODUCTION" -eq "1" ]] && bail "ALL PRODUCTION RUNS MUST HAVE THEIR CODE COMMITTED!"
+fi
+
+#-- repo is clean
+printf "Source code is clean...\n"
+
+#----------------- Check that commits match those in .setup-canesm.log
+printf "Comparing source code hashes to .setup-canesm.log\n"
+
+#-- compare CanESM hash
+SRC_CANESM_SHA1=`git rev-parse HEAD`
+# extract most recent hash for super-repo and trip whitespace with awk
+LOG_CANESM_SHA1=`sed -n -e "/^$SPR_REPO_ID:/ s/$SPR_REPO_ID://p" $WRK_DIR/$LOG_F | tail -1 | awk '{print $1}'`
+[ -z "$LOG_CANESM_SHA1" ] && bail "Failed to extract $SPR_REPO_ID SHA1 from $LOG_F"
+if [ "$SRC_CANESM_SHA1" == "$LOG_CANESM_SHA1" ]; then
+    #-- hash agrees, and source code clean, log must be up to date
+    printf ".setup-canesm.log up to date with run source code\n"
+else
+    #-- logs need updating
+    printf "Logged SHA1s out of date with source code\n\t..updating logs\n"
+
+    #-- get hashes from submodules
+    counter=0
+    for MODULE in "${SUBMODS[@]}"; do
+        REPO_DIR="$SRC_DIR/$MODULE"
+        cd $REPO_DIR
+        SRC_MODHASHES[$counter]=`git rev-parse HEAD`
+        counter=$((counter+1))
+        cd $SRC_DIR
+    done
+
+    #-- update .setup-canesm.log
+    echo "~~~Source Code Update" >> $WRK_DIR/$LOG_F
+    echo `date` >> $WRK_DIR/$LOG_F
+    echo "New code corresponds to SHA1s:" >> $WRK_DIR/$LOG_F
+    echo "$SPR_REPO_ID: $SRC_CANESM_SHA1" >> $WRK_DIR/$LOG_F
+    for ((i=0;i<${#SUBMODS[@]};++i)); do
+        echo "${SUBMODS[i]}: ${MODHASHES[i]}" >> $WRK_DIR/$LOG_F
+    done
+fi
+
+#----------------- update config repo with desired file list
+printf "Updating config repo... \n"
+cd $CFG_REPO
+FILES_UPDATED=""
+for cfg_f in $FILES2UPDATE; do
+    for f in `ls ${cfg_f}*`; do 
+        FILES_UPDATED="$FILES_UPDATE $f"
+        git add $f 
+    done
+done
+git commit -m "$EVENT : Updated $FILES_UPDATED"
+git push
+CFG_SHA1=`git rev-parse HEAD`
+
+#----------------- update run log database
+printf "Updating run log database... \n"
+datef=`date +"%Y-%m-%d %T"`
+CANESM_SHA1_HREF='<a href="'$SPR_REPO_ADD'/tree/'$SRC_CANESM_SHA1'">'$SRC_CANESM_SHA1'<\a>'
+CFG_SHA1_HREF='<a href="'$CFG_REPO_ADD'/tree/'$CFG_SHA1'">'$CFG_SHA1'<\a>'
+run_log_db_update="INSERT INTO events (Date, Event, Config_SHA1, CanESM_SHA1, Random_Seed)\
+                    values('$datef','$EVENT','$CFG_SHA1_HREF','$CANESM_SHA1_HREF','Untracked')"
+sqlite3 $LOG_DB "$run_log_db_update"
+
+#----------------- dump run log database to html text file
+if [ $HTML_DUMP -eq 1 ]; then
+    bail "Dumping to html file not yet supported"
+fi

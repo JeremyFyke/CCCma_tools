@@ -294,6 +294,11 @@ userf=`whoami`
 #                                   '${CANESM_VER}', '${CANESM_REPO}', '${CANESM_SHA1}', '${WRK_DIR}');
 #EOF
 
+### Initiate .${runid}-log.db
+log_db=".${runid}-log.db"
+touch $log_db
+sqlite3 $log_db "CREATE TABLE events (Date VARCHAR, Event VARCHAR, Config_SHA1 VARCHAR, CanESM_SHA1 VARCHAR, Random_Seed VARCHAR)"
+
 ### Define config files and initiate repo, using hardlinks for files in WRK_DIR
 config_repo=".config-repo"
 config_files=".setup-canesm.log canesm.cfg make_ compile_ save_restart_files_ tapeload_"
