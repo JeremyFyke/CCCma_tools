@@ -106,12 +106,13 @@ cd $CFG_REPO
 FILES_UPDATED=""
 for cfg_f in $FILES2UPDATE; do
     for f in `ls ${cfg_f}*`; do 
-        FILES_UPDATED="$FILES_UPDATE $f"
+        DIFF=`git diff $f`
+        [ -z "$DIFF" ] && continue
         git add $f 
+        FILES_UPDATED="$FILES_UPDATED $f"
     done
 done
-git commit -m "$EVENT : Updated $FILES_UPDATED"
-git push
+git commit -m "$EVENT : Updated $FILES_UPDATED" && git push || printf "Nothing to update... \n"
 CFG_SHA1=`git rev-parse HEAD`
 
 #----------------- update run log database
