@@ -299,6 +299,8 @@ config_repo=".config-repo"
 config_files=".setup-canesm.log canesm.cfg make_ compile_ save_restart_files_ tapeload_"
 if [[ ! -d $config_repo ]]; then
     git clone -b Init --single-branch git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git $config_repo || bail "Failed to create config repo!"
+    git checkout -b $CANESM_RUNID
+    git push -u origin $CANESM_RUNID
 fi
 for cfg_f in $config_files; do
     for f in `ls ${cfg_f}*`; do
