@@ -79,6 +79,9 @@ mkdir -p -m 1755 ${CCRNSRC}
 ########################################################################
 # 2. Copy repositories from tmp /clone location
 
+# initiate run-cfg repo in WRK_DIR
+git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git $WRK_DIR
+
 cd $CCRNSRC
 # TMP_ROOT is the /tmp location
 cp -r $TMP_ROOT/* . 
@@ -288,11 +291,11 @@ echo 'CCCma_tools:' $CANTOOLS_SHA1 >> .setup-canesm.log
 datef=`date +"%Y-%m-%d %T"`
 userf=`whoami`
 
-sqlite3 /home/scrd104/dbs/setup-canesm.db  << EOF
-                            INSERT INTO runs (runid, date, user, config, ver, repo, sha1, wrkdir)
-                            values('${CANESM_RUNID}', '${datef}', '${userf}', '${CANESM_CONFIG}', 
-                                   '${CANESM_VER}', '${CANESM_REPO}', '${CANESM_SHA1}', '${WRK_DIR}');
-EOF
+#sqlite3 /home/scrd104/dbs/setup-canesm.db  << EOF
+#                            INSERT INTO runs (runid, date, user, config, ver, repo, sha1, wrkdir)
+#                            values('${CANESM_RUNID}', '${datef}', '${userf}', '${CANESM_CONFIG}', 
+#                                   '${CANESM_VER}', '${CANESM_REPO}', '${CANESM_SHA1}', '${WRK_DIR}');
+#EOF
 
 ### AUTOMATED compiling / saving / running
 if [ "$ALL" == "1" ] ; then
