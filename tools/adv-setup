@@ -288,7 +288,7 @@ userf=`whoami`
 #EOF
 
 ### Initiate .${runid}-log.db
-log_db="${RUNID_ROOT}/.${runid}-log.db"
+log_db="${RUNID_ROOT}/${runid}-log.db"
 if [ ! -f $log_db ]; then
     touch $log_db
     sqlite3 $log_db "CREATE TABLE events (Date VARCHAR, Event VARCHAR, Config_SHA1 VARCHAR, CanESM_SHA1 VARCHAR, Random_Seed VARCHAR)"

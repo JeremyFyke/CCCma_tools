@@ -14,7 +14,7 @@ bail(){
 
 # define important vars
 SCINET_RUN_DB="/home/scrd104/dbs/setup-canesm.db"
-LOG_DB="$RUNID_ROOT/.${runid}-log.db"
+LOG_DB="$RUNID_ROOT/${runid}-log.db"
 SRC_DIR="$CCRNSRC/CanESM"
 LOG_F=".setup-canesm.log"
 
@@ -70,6 +70,7 @@ printf "Source code is clean...\n"
 printf "Comparing source code hashes to .setup-canesm.log\n"
 
 #-- compare CanESM hash
+echo "PWD: `pwd`"
 SRC_CANESM_SHA1=`git rev-parse HEAD`
 # extract most recent hash for super-repo and trip whitespace with awk
 LOG_CANESM_SHA1=`sed -n -e "/^$SPR_REPO_ID:/ s/$SPR_REPO_ID://p" $WRK_DIR/$LOG_F | tail -1 | awk '{print $1}'`
