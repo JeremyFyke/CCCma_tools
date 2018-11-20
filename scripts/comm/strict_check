@@ -9,7 +9,7 @@ bail(){
 # make sure script has access to pertinent vars
 [ -z "$runid" ] && { runid=$CANESM_RUNID ; [ -z "$runid" ] && bail "runid not inherited!"; }
 [ -z "$WRK_DIR" ] && bail "setup up directory not inherited!" 
-[ -z "$CCRNSRC" ] && { CCRNSRC=$RUNID_ROOT/code ; [-z "$CCRNSRC" ] && bail "CCRNSRC not inherited!"; }
+[ -z "$CCRNSRC" ] && { CCRNSRC=$RUNID_ROOT/code ; [ -z "$CCRNSRC" ] && bail "CCRNSRC not inherited!"; }
 [ -z "$RUNID_ROOT" ] && RUNID_ROOT=`dirname $CCRNSRC`
 
 # define important vars
@@ -107,8 +107,9 @@ cd $CFG_REPO
 FILES_UPDATED=""
 for cfg_f in $FILES2UPDATE; do
     for f in `ls ${cfg_f}*`; do 
-        DIFF=`git diff $f`
-        [ -z "$DIFF" ] && continue
+        # only add files if they are untracked or have changed
+        git ls-files --error-unmatch $f >> /dev/null 2>&1 && 
+            ( DIFF=`git diff $f`; [ -z "$DIFF" ] && continue ) 
         git add $f 
         FILES_UPDATED="$FILES_UPDATED $f"
     done
