@@ -296,8 +296,10 @@ userf=`whoami`
 
 ### Initiate .${runid}-log.db
 log_db=".${runid}-log.db"
-touch $log_db
-sqlite3 $log_db "CREATE TABLE events (Date VARCHAR, Event VARCHAR, Config_SHA1 VARCHAR, CanESM_SHA1 VARCHAR, Random_Seed VARCHAR)"
+if [ ! -f $log_db ]; then
+    touch $log_db
+    sqlite3 $log_db "CREATE TABLE events (Date VARCHAR, Event VARCHAR, Config_SHA1 VARCHAR, CanESM_SHA1 VARCHAR, Random_Seed VARCHAR)"
+fi
 
 ### Define config files and initiate repo, using hardlinks for files in WRK_DIR
 config_repo=".config-repo"
