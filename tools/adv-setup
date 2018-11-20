@@ -80,7 +80,17 @@ mkdir -p -m 1755 ${CCRNSRC}
 # 2. Copy repositories from tmp /clone location
 
 # initiate run-cfg repo in WRK_DIR
-git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git $WRK_DIR
+CFG_GIT_REPO="git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git"
+CFG_GIT_DIR="${WRK_DIR}/.git"
+if [[ ! -d $CFG_GIT_DIR ]]; then
+    git clone -b Init --single-branch $CFG_GIT_REPO $WRK_DIR
+else
+    # check that WRK_DIR is a run-cfg repo
+    git --git-dir=${CFG_GIT_DIR} remote -v | grep $CFG_GIT_REPO > dev/null 2>&1
+    if [[ ! $? -eq 0 ]]; then
+        bail "Improper git repo detected... bailing... the only allowed repo is $CFG_GIT_REPO"
+    fi
+fi
 
 cd $CCRNSRC
 # TMP_ROOT is the /tmp location
