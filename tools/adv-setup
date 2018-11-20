@@ -318,7 +318,7 @@ for cfg_f in $config_files; do
 done
 
 ### Log Setup Event
-strict_check setup canesm.cfg make_ compile_ save_restart_files_ tapeload_
+$CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check setup canesm.cfg make_ compile_ save_restart_files_ tapeload_
 
 ### AUTOMATED compiling / saving / running
 if [ "$ALL" == "1" ] ; then
