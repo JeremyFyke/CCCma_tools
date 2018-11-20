@@ -264,14 +264,7 @@ ln -s $CCRNSRC/CanESM ${WRK_DIR}/CanESM_source_link
 ########################################################################
 # 8. Wrap-up 
 
-# Give them a message for that really fuzzy feeling that everything worked...
-printf "\n\n \t *** SETUP-CANESM *** \n\n"
-printf "\t Successfully cloned $CANESM_REPO into ${CCRNSRC} and checked out ${CANESM_VER}. \n\n"
-printf "\t Setup the interactive CCCma environment (now) by executing the following line: \n"
-printf "\n\t\t . env_setup_file \n\n\t *** \n\n"
-
-
-# WRITE LOG FILE
+### WRITE LOG FILE
 cd ${WRK_DIR}
 echo '~~~' >> .setup-canesm.log
 echo `date` >> .setup-canesm.log
@@ -295,7 +288,7 @@ userf=`whoami`
 #EOF
 
 ### Initiate .${runid}-log.db
-log_db="${CCRNSRC}/.${runid}-log.db"
+log_db="${RUNID_ROOT}/.${runid}-log.db"
 if [ ! -f $log_db ]; then
     touch $log_db
     sqlite3 $log_db "CREATE TABLE events (Date VARCHAR, Event VARCHAR, Config_SHA1 VARCHAR, CanESM_SHA1 VARCHAR, Random_Seed VARCHAR)"
@@ -319,6 +312,12 @@ done
 
 ### Log Setup Event
 $CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check setup canesm.cfg make_ compile_ save_restart_files_ tapeload_
+
+### Give them a message for that really fuzzy feeling that everything worked...
+printf "\n\n \t *** SETUP-CANESM *** \n\n"
+printf "\t Successfully cloned $CANESM_REPO into ${CCRNSRC} and checked out ${CANESM_VER}. \n\n"
+printf "\t Setup the interactive CCCma environment (now) by executing the following line: \n"
+printf "\n\t\t . env_setup_file \n\n\t *** \n\n"
 
 ### AUTOMATED compiling / saving / running
 if [ "$ALL" == "1" ] ; then
