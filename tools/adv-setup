@@ -304,7 +304,7 @@ if [[ ! -d $config_repo ]]; then
 fi
 for cfg_f in $config_files; do
     for f in `ls ${cfg_f}*`; do
-        ln $f ${config_repo}/${f}
+        ln -f $f ${config_repo}/${f}
     done
 done
 
