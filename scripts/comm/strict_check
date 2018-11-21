@@ -31,8 +31,7 @@ EVENT=$1 ; shift
 FILES2UPDATE="$LOG_F "$@
 
 #----------------- define important vars
-SCINET_RUN_DB="/home/scrd104/dbs/setup-canesm.db"
-LOG_DB="${CCRNSRC}/${RUNID}-log.db"
+LOG_DB="$CCRNSRC/../${RUNID}-log.db"
 SRC_DIR="$CCRNSRC/CanESM"
 LOG_F=".setup-canesm.log"
 
