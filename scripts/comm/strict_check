@@ -62,9 +62,6 @@ if [ -n "$untracked_files" ] ; then
     [[ "$PRODUCTION" -eq "1" ]] && bail "ALL PRODUCTION RUNS MUST HAVE THEIR CODE COMMITTED!"
 fi
 
-#-- repo is clean
-printf "Source code is clean...\n"
-
 #----------------- Check that commits match those in .setup-canesm.log
 printf "Comparing source code hashes to .setup-canesm.log\n"
 
@@ -108,7 +105,8 @@ for cfg_f in $FILES2UPDATE; do
     for f in `ls ${cfg_f}*`; do 
         # only add files if they are untracked or have changed
         git ls-files --error-unmatch $f >> /dev/null 2>&1 && 
-            ( DIFF=`git diff $f`; echo "$f : no diff" ; [ -z "$DIFF" ] && continue ) 
+            { DIFF=`git diff $f`; [ -z "$DIFF" ] && { echo "$f : no diff"; continue; }; } 
+        echo "$f : diff detected"
         git add $f 
         FILES_UPDATED="$FILES_UPDATED $f"
     done
@@ -117,7 +115,7 @@ git commit -m "$EVENT : Updated $FILES_UPDATED" && git push || printf "Nothing t
 CFG_SHA1=`git rev-parse HEAD`
 
 #----------------- update run log database
-printf "Updating run log database $LOG_DB... \n"
+printf "Updating run log database $LOG_DB ... \n"
 datef=`date +"%Y-%m-%d %T"`
 CANESM_SHA1_HREF='<a href="'$SPR_REPO_ADD'/tree/'$SRC_CANESM_SHA1'">'$SRC_CANESM_SHA1'<\a>'
 CFG_SHA1_HREF='<a href="'$CFG_REPO_ADD'/tree/'$CFG_SHA1'">'$CFG_SHA1'<\a>'
