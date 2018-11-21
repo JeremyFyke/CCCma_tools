@@ -11,7 +11,8 @@
 #
 
 # Verify that necessary variables have been inherited from setup-canesm
-[ -z "$CANESM_RUNID" ] && bail "adv-setup: CANESM_RUNID not inherited" 
+[ -z "$CANESM_RUNID" ] && bail "adv-setup: CANESM_RUNID not inherited" ||
+    { runid=$CANESM_RUNID; export runid;}
 [ -z "$CANESM_VER" ] && bail "adv-setup: CANESM_VER not inherited" 
 [ -z "$CANESM_REPO" ] && bail "adv-setup: CANESM_REPO not inherited"
 [ -z "$CANESM_CONFIG" ] && bail "adv-setup: CANESM_CONFIG not inherited"
@@ -73,7 +74,7 @@ fi
 
 # Create the runtime directory. This is where the source code is going to be placed later.
 [ ! -d "$RUNID_ROOT/." ]  && mkdir -p -m 1755 $RUNID_ROOT
-CCRNSRC=${RUNID_ROOT}/code
+CCRNSRC=${RUNID_ROOT}/code ; export CCRNSRC
 mkdir -p -m 1755 ${CCRNSRC}
 
 ########################################################################

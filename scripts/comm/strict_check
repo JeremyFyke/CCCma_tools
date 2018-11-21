@@ -8,13 +8,8 @@ bail(){
 
 # make sure script has access to pertinent vars
 [ -z "$WRK_DIR" ] && bail "setup up directory not inherited!" 
-[ -z "$CCRNSRC" ] && { CCRNSRC=$RUNID_ROOT/code ; [ -z "$CCRNSRC" ] && bail "CCRNSRC not inherited!"; }
-[ -z "$RUNID_ROOT" ] && RUNID_ROOT=`dirname $CCRNSRC`
+[ -z "$CCRNSRC" ] && bail "CCRNSRC not inherited!"
 [ -z "$runid" ] && runid=$CANESM_RUNID  
-if [ -z "$runid" ]; then
-    runid=`basename $RUNID_ROOT`
-    [ -z "$runid" ] && bail "runid not inherited!"
-fi
 
 # define important vars
 SCINET_RUN_DB="/home/scrd104/dbs/setup-canesm.db"
