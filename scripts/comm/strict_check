@@ -93,7 +93,7 @@ else
     echo "New code corresponds to SHA1s:" >> $WRK_DIR/$LOG_F
     echo "$SPR_REPO_ID: $SRC_CANESM_SHA1" >> $WRK_DIR/$LOG_F
     for ((i=0;i<${#SUBMODS[@]};++i)); do
-        echo "${SUBMODS[i]}: ${MODHASHES[i]}" >> $WRK_DIR/$LOG_F
+        echo "${SUBMODS[i]}: ${SRC_MODHASHES[i]}" >> $WRK_DIR/$LOG_F
     done
 fi
 
