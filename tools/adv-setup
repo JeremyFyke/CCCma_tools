@@ -311,7 +311,7 @@ for cfg_f in $config_files; do
 done
 
 ### Log Setup Event
-$CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check setup canesm.cfg make_ compile_ save_restart_files_ tapeload_
+$CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check $CANESM_RUNID setup canesm.cfg make_ compile_ save_restart_files_ tapeload_
 
 ### Give them a message for that really fuzzy feeling that everything worked...
 printf "\n\n \t *** SETUP-CANESM *** \n\n"

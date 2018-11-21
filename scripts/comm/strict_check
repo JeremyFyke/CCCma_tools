@@ -9,27 +9,13 @@ bail(){
 # make sure script has access to pertinent vars
 [ -z "$WRK_DIR" ] && bail "setup up directory not inherited!" 
 [ -z "$CCRNSRC" ] && bail "CCRNSRC not inherited!"
-[ -z "$runid" ] && bail "runid not inherited!"
 
 echo CCRNSRC : $CCRNSRC
 
-# define important vars
-SCINET_RUN_DB="/home/scrd104/dbs/setup-canesm.db"
-LOG_DB="$RUNID_ROOT/${runid}-log.db"
-SRC_DIR="$CCRNSRC/CanESM"
-LOG_F=".setup-canesm.log"
-
-SUBMODS=("CanAM" "CanDIAG" "CanCPL" "CanNEMO" "CCCma_tools")
-SPR_REPO_ID="CanESM"
-SPR_REPO_ADD="https://gitlab.science.gc.ca/CanESM/CanESM5"
-CFG_REPO="$WRK_DIR/.config-repo"
-CFG_REPO_ADD="https://gitlab.science.gc.ca/CanESM/CanESM_run_config"
-
+#----------------- process flags and arguments
 # default behaviour 
 PRODUCTION=1
 HTML_DUMP=0
-
-# process flags
 while getopts td opt
 do
     case $opt in
@@ -39,10 +25,22 @@ do
     ?) bail "$opt: UNKNOWN OPTION" ;;
     esac
 done
-# process arguments
 shift $((OPTIND-1))
+RUNID=$1 ; shift
 EVENT=$1 ; shift 
 FILES2UPDATE="$LOG_F "$@
+
+#----------------- define important vars
+SCINET_RUN_DB="/home/scrd104/dbs/setup-canesm.db"
+LOG_DB="${CCRNSRC}/${RUNID}-log.db"
+SRC_DIR="$CCRNSRC/CanESM"
+LOG_F=".setup-canesm.log"
+
+SUBMODS=("CanAM" "CanDIAG" "CanCPL" "CanNEMO" "CCCma_tools")
+SPR_REPO_ID="CanESM"
+SPR_REPO_ADD="https://gitlab.science.gc.ca/CanESM/CanESM5"
+CFG_REPO="$WRK_DIR/.config-repo"
+CFG_REPO_ADD="https://gitlab.science.gc.ca/CanESM/CanESM_run_config"
 
 #----------------- Check for clean source code
 cd $SRC_DIR
