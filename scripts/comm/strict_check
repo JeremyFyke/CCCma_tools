@@ -7,10 +7,14 @@ bail(){
 }
 
 # make sure script has access to pertinent vars
-[ -z "$runid" ] && { runid=$CANESM_RUNID ; [ -z "$runid" ] && bail "runid not inherited!"; }
 [ -z "$WRK_DIR" ] && bail "setup up directory not inherited!" 
 [ -z "$CCRNSRC" ] && { CCRNSRC=$RUNID_ROOT/code ; [ -z "$CCRNSRC" ] && bail "CCRNSRC not inherited!"; }
 [ -z "$RUNID_ROOT" ] && RUNID_ROOT=`dirname $CCRNSRC`
+[ -z "$runid" ] && runid=$CANESM_RUNID  
+if [ -z "$runid" ]; then
+    runid=`basename $RUNID_ROOT`
+    [ -z "$runid" ] && bail "runid not inherited!"
+fi
 
 # define important vars
 SCINET_RUN_DB="/home/scrd104/dbs/setup-canesm.db"
@@ -119,7 +123,7 @@ git commit -m "$EVENT : Updated $FILES_UPDATED" && git push || printf "Nothing t
 CFG_SHA1=`git rev-parse HEAD`
 
 #----------------- update run log database
-printf "Updating run log database... \n"
+printf "Updating run log database $LOG_DB... \n"
 datef=`date +"%Y-%m-%d %T"`
 CANESM_SHA1_HREF='<a href="'$SPR_REPO_ADD'/tree/'$SRC_CANESM_SHA1'">'$SRC_CANESM_SHA1'<\a>'
 CFG_SHA1_HREF='<a href="'$CFG_REPO_ADD'/tree/'$CFG_SHA1'">'$CFG_SHA1'<\a>'
