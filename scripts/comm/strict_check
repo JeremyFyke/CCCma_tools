@@ -28,12 +28,13 @@ done
 shift $((OPTIND-1))
 RUNID=$1 ; shift
 EVENT=$1 ; shift 
-FILES2UPDATE="$LOG_F "$@
+CFG_FILES2UPDATE=$@
 
 #----------------- define important vars
 LOG_DB="$CCRNSRC/../${RUNID}-log.db"
 SRC_DIR="$CCRNSRC/CanESM"
 LOG_F=".setup-canesm.log"
+FILES2UPDATE="$LOG_F $CFG_FILES2UPDATE"
 
 SUBMODS=("CanAM" "CanDIAG" "CanCPL" "CanNEMO" "CCCma_tools")
 SPR_REPO_ID="CanESM"
