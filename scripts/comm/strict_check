@@ -107,7 +107,7 @@ for cfg_f in $FILES2UPDATE; do
     for f in `ls ${cfg_f}*`; do 
         # only add files if they are untracked or have changed
         git ls-files --error-unmatch $f >> /dev/null 2>&1 && 
-            ( DIFF=`git diff $f`; [ -z "$DIFF" ] && continue ) 
+            ( DIFF=`git diff $f`; echo "$f : no diff" ; [ -z "$DIFF" ] && continue ) 
         git add $f 
         FILES_UPDATED="$FILES_UPDATED $f"
     done
