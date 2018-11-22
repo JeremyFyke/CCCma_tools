@@ -16,8 +16,6 @@
 #       and Config repo sha1, in addition to the 'event' that called the script.
 # 
 
-set -x
-
 # define error function
 bail(){
     printf "\n*** STRICT CHECKING ERROR ***\n\t $1\n"
@@ -32,11 +30,12 @@ bail(){
 # default behaviour 
 PRODUCTION=1
 HTML_DUMP=0
-while getopts td opt
+while getopts tdx opt
 do
     case $opt in
     d) PRODUCTION=0 ;;
     t) HTML_DUMP=1 ;;
+    x) set -x ;;
     -) shift; break ;; # end of options
     ?) bail "$opt: UNKNOWN OPTION" ;;
     esac
