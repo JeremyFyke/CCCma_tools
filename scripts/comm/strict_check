@@ -38,9 +38,7 @@ FILES2UPDATE="$LOG_F $CFG_FILES2UPDATE"
 
 SUBMODS=("CanAM" "CanDIAG" "CanCPL" "CanNEMO" "CCCma_tools")
 SPR_REPO_ID="CanESM"
-SPR_REPO_ADD="https://gitlab.science.gc.ca/CanESM/CanESM5"
 CFG_REPO="$WRK_DIR/.config-repo"
-CFG_REPO_ADD="https://gitlab.science.gc.ca/CanESM/CanESM_run_config"
 
 #----------------- Check for clean source code
 cd $SRC_DIR
@@ -117,10 +115,8 @@ CFG_SHA1=`git rev-parse HEAD`
 #----------------- update run log database
 printf "Updating run log database $LOG_DB ... \n"
 datef=`date +"%Y-%m-%d %T"`
-CANESM_SHA1_HREF='<a href="'$SPR_REPO_ADD'/tree/'$SRC_CANESM_SHA1'">'$SRC_CANESM_SHA1'<\a>'
-CFG_SHA1_HREF='<a href="'$CFG_REPO_ADD'/tree/'$CFG_SHA1'">'$CFG_SHA1'<\a>'
 run_log_db_update="INSERT INTO events (Date, Event, Config_SHA1, CanESM_SHA1, Random_Seed)\
-                    values('$datef','$EVENT','$CFG_SHA1_HREF','$CANESM_SHA1_HREF','Untracked')"
+                    values('$datef','$EVENT','$CFG_SHA1','$SRC_CANESM_SHA1','Untracked')"
 sqlite3 $LOG_DB "$run_log_db_update"
 
 #----------------- dump run log database to html text file
