@@ -10,7 +10,8 @@ bail(){
 [ -z "$WRK_DIR" ] && bail "setup up directory not inherited!" 
 [ -z "$CCRNSRC" ] && bail "CCRNSRC not inherited!"
 
-echo CCRNSRC : $CCRNSRC
+echo $WRK_DIR
+echo $CCRNSRC
 
 #----------------- process flags and arguments
 # default behaviour 
@@ -38,7 +39,11 @@ FILES2UPDATE="$LOG_F $CFG_FILES2UPDATE"
 
 SUBMODS=("CanAM" "CanDIAG" "CanCPL" "CanNEMO" "CCCma_tools")
 SPR_REPO_ID="CanESM"
+SPR_REPO_ADD="https://gitlab.science.gc.ca/CanESM/CanESM5"
 CFG_REPO="$WRK_DIR/.config-repo"
+CFG_REPO_ADD="https://gitlab.science.gc.ca/CanESM/CanESM_run_config"
+
+LOG_DISPLAY_DIR='/home/scrd104/public_html/canesm-run-logs'
 
 #----------------- Check for clean source code
 cd $SRC_DIR
@@ -121,5 +126,37 @@ sqlite3 $LOG_DB "$run_log_db_update"
 
 #----------------- dump run log database to html text file
 if [ $HTML_DUMP -eq 1 ]; then
-    bail "Dumping to html file not yet supported"
+    RUN_DISP_DIR=$LOG_DISPLAY_DIR/$runid
+
+    # create directory if it doesn't already exist
+    [ ! -d $RUN_DISP_DIR ] && mkdir $RUN_DISP_DIR
+    HTML_FILE=$RUN_DISP_DIR/${runid}-log.html 
+
+    # create header information
+    printf "<!DOCTYPE html>\n" > $HTML_FILE
+    printf "<head>\n" >> $HTML_FILE
+    printf "<style>\n" >> $HTML_FILE
+    printf "table, th, td {\n\tborder: 1px solid black;\n}\n" >> $HTML_FILE
+    printf "</style>\n" >> $HTML_FILE
+    printf "</head>\n" >> $HTML_FILE
+
+    # start body
+    printf "<body>\n" >> $HTML_FILE
+    printf "<h2>Run: ${runid}</h2>\n" >> $HTML_FILE
+    printf "<tabel style='100%'>\n" >> $HTML_FILE
+
+    # insert titles
+    printf "<TR>\n" >> $HTML_FILE
+    for title in "Date Event Config_Sha1 CanESM_Sha1 Random_Seed"; do
+        printf "<TH>${title}</TH>\n"
+    done
+    printf "</TR>\n" >> $HTML_FILE
+
+    # Dump database
+    sqlite3 -html $LOG_DB "select * from events" >> $HTML_FILE
+
+    # close table
+    printf "</TR>\n" >> $HTML_FILE
+    printf "</body>\n" >> $HTML_FILE
+    printf "</html>\n" >> $HTML_FILE
 fi
