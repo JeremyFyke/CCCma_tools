@@ -1,4 +1,22 @@
 #!/bin/bash
+#
+# This script was written to keep track of changes that occur to the CanESM source 
+# code, along with the various config files needed to run the model.
+#
+# This script:
+#   1. Checks for clean source code, printing warnings if uncommitted changes 
+#       are noted. Unless the '-d' (or development) flag is given, this will
+#       also cause a non-zero exit status.
+#   2. Checks that the commits in the source code match those in .setup-canesm.log, 
+#       and updates them if not
+#   3. Checks if the config files, provided as arguments, have been changed
+#       and adds/commits/pushes them to a config repo if they have.
+#   4. Lastly, it updates a run log database by giving it an entry each time
+#       this script is called. This database keeps track of the CanESM sha1
+#       and Config repo sha1, in addition to the 'event' that called the script.
+# 
+
+set -x
 
 # define error function
 bail(){
@@ -9,9 +27,6 @@ bail(){
 # make sure script has access to pertinent vars
 [ -z "$WRK_DIR" ] && bail "setup up directory not inherited!" 
 [ -z "$CCRNSRC" ] && bail "CCRNSRC not inherited!"
-
-echo $WRK_DIR
-echo $CCRNSRC
 
 #----------------- process flags and arguments
 # default behaviour 
@@ -42,7 +57,6 @@ SPR_REPO_ID="CanESM"
 SPR_REPO_ADD="https://gitlab.science.gc.ca/CanESM/CanESM5"
 CFG_REPO="$WRK_DIR/.config-repo"
 CFG_REPO_ADD="https://gitlab.science.gc.ca/CanESM/CanESM_run_config"
-
 LOG_DISPLAY_DIR='/home/scrd104/public_html/canesm-run-logs'
 
 #----------------- Check for clean source code
@@ -110,11 +124,18 @@ for cfg_f in $FILES2UPDATE; do
         git ls-files --error-unmatch $f >> /dev/null 2>&1 && 
             { DIFF=`git diff $f`; [ -z "$DIFF" ] && { echo "$f : no diff"; continue; }; } 
         echo "$f : diff detected"
-        git add $f 
+
+        # files can only be staged from the head nodes
+        [[ "$HOST" == *"mom"* ]] && ssh $HDNODE "cd $CFG_REPO && git add $f" || git add $f
         FILES_UPDATED="$FILES_UPDATED $f"
     done
 done
-git commit -m "$EVENT : Updated $FILES_UPDATED" && git push || printf "Nothing to update... \n"
+
+# must be committed on the head node
+CMMT_MSG="$EVENT : Updated $FILES_UPDATED"
+[[ "$HOST" == *"mom"* ]] && 
+    ssh $HDNODE "cd $CFG_REPO && ( git commit -m \"$CMMT_MSG\" && git push || printf \"Nothing to update.. \n\" )" ||
+    git commit -m "$CMMT_MSG" && git push || printf "Nothing to update... \n"
 CFG_SHA1=`git rev-parse HEAD`
 
 #----------------- update run log database
@@ -127,6 +148,7 @@ sqlite3 $LOG_DB "$run_log_db_update"
 #----------------- dump run log database to html text file
 if [ $HTML_DUMP -eq 1 ]; then
     RUN_DISP_DIR=$LOG_DISPLAY_DIR/$runid
+    COLUMN_TITLES=`sqlite3 $LOG_DB "Pragma table_info(events)" | awk -F"|" '{print $2}'`
 
     # create directory if it doesn't already exist
     [ ! -d $RUN_DISP_DIR ] && mkdir $RUN_DISP_DIR
@@ -147,7 +169,7 @@ if [ $HTML_DUMP -eq 1 ]; then
 
     # insert titles
     printf "<TR>\n" >> $HTML_FILE
-    for title in "Date Event Config_Sha1 CanESM_Sha1 Random_Seed"; do
+    for title in "$COLUMN_TITLES"; do
         printf "<TH>${title}</TH>\n"
     done
     printf "</TR>\n" >> $HTML_FILE
