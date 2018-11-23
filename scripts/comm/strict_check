@@ -153,7 +153,7 @@ if [ $HTML_DUMP -eq 1 ]; then
 
     # create directory if it doesn't already exist
     [ ! -d $RUN_DISP_DIR ] && mkdir $RUN_DISP_DIR
-    HTML_FILE=$RUN_DISP_DIR/${runid}-log.html 
+    HTML_FILE=$RUN_DISP_DIR/run-log.html 
 
     # insert titles
     echo "<TR>" > $HTML_FILE
