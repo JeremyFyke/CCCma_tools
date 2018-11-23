@@ -11,7 +11,7 @@
 #
 
 # Verify that necessary variables have been inherited from setup-canesm
-[ -z "$CANESM_RUNID" ] && bail "adv-setup: CANESM_RUNID not inherited" || export runid=$CANESM_RUNID
+[ -z "$CANESM_RUNID" ] && bail "adv-setup: CANESM_RUNID not inherited"
 [ -z "$CANESM_VER" ] && bail "adv-setup: CANESM_VER not inherited" 
 [ -z "$CANESM_REPO" ] && bail "adv-setup: CANESM_REPO not inherited"
 [ -z "$CANESM_CONFIG" ] && bail "adv-setup: CANESM_CONFIG not inherited"
@@ -312,6 +312,7 @@ done
 
 ### Log Setup Event
 $CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check $CANESM_RUNID setup canesm.cfg make_ compile_ save_restart_files_ tapeload_
+[ $? -ne 0 ] && bail "Failed to log setup event!"
 
 ### Give them a message for that really fuzzy feeling that everything worked...
 printf "\n\n \t *** SETUP-CANESM *** \n\n"
