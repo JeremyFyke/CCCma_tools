@@ -74,9 +74,11 @@ fi
 #-- check for untracked content in top level of super-repo
 untracked_files=`git ls-files --other --exclude-standard`
 if [ -n "$untracked_files" ] ; then
+    mods="yes"
     printf "\t UNTRACKED CONTENT FOUND IN\n\t\t $SRC_DIR\n"
     [[ "$PRODUCTION" -eq "1" ]] && bail "ALL PRODUCTION RUNS MUST HAVE THEIR CODE COMMITTED!"
 fi
+[ -n "$mods" ] || printf "Source code clean...\n"
 
 #----------------- Check that commits match those in .setup-canesm.log
 printf "Comparing source code hashes to .setup-canesm.log\n"
