@@ -153,20 +153,6 @@ if [ $HTML_DUMP -eq 1 ]; then
     [ ! -d $RUN_DISP_DIR ] && mkdir $RUN_DISP_DIR
     HTML_FILE=$RUN_DISP_DIR/${runid}-log.html 
 
-    # create header information
-    echo "<!DOCTYPE html>" > $HTML_FILE
-    echo "<html>" >> $HTML_FILE
-    echo "<head>" >> $HTML_FILE
-    echo "<style>" >> $HTML_FILE
-    printf "table, th, td {\n\tborder: 1px solid black;\n}\n" >> $HTML_FILE
-    echo "</style>" >> $HTML_FILE
-    echo "</head>" >> $HTML_FILE
-
-    # start body
-    echo "<body>" >> $HTML_FILE
-    echo "<h2>Run: ${runid}</h2>" >> $HTML_FILE
-    echo "<table style=\'width:100\%\'>" >> $HTML_FILE
-
     # insert titles
     echo "<TR>" >> $HTML_FILE
     for title in $COLUMN_TITLES; do
@@ -176,9 +162,4 @@ if [ $HTML_DUMP -eq 1 ]; then
 
     # Dump database
     sqlite3 -html $LOG_DB "select * from events" >> $HTML_FILE
-
-    # close table
-    echo "</TR>" >> $HTML_FILE
-    echo "</body>" >> $HTML_FILE
-    echo "</html>" >> $HTML_FILE
 fi
