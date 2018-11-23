@@ -156,7 +156,7 @@ if [ $HTML_DUMP -eq 1 ]; then
     HTML_FILE=$RUN_DISP_DIR/${runid}-log.html 
 
     # insert titles
-    echo "<TR>" >> $HTML_FILE
+    echo "<TR>" > $HTML_FILE
     for title in $COLUMN_TITLES; do
         echo "<TH>${title}</TH>" >> $HTML_FILE
     done
