@@ -281,11 +281,11 @@ echo 'CCCma_tools:' $CANTOOLS_SHA1 >> .setup-canesm.log
 datef=`date +"%Y-%m-%d %T"`
 userf=`whoami`
 
-#sqlite3 /home/scrd104/dbs/setup-canesm.db  << EOF
-#                            INSERT INTO runs (runid, date, user, config, ver, repo, sha1, wrkdir)
-#                            values('${CANESM_RUNID}', '${datef}', '${userf}', '${CANESM_CONFIG}', 
-#                                   '${CANESM_VER}', '${CANESM_REPO}', '${CANESM_SHA1}', '${WRK_DIR}');
-#EOF
+sqlite3 /home/scrd104/dbs/setup-canesm.db  << EOF
+                            INSERT INTO runs (runid, date, user, config, ver, repo, sha1, wrkdir)
+                            values('${CANESM_RUNID}', '${datef}', '${userf}', '${CANESM_CONFIG}', 
+                                   '${CANESM_VER}', '${CANESM_REPO}', '${CANESM_SHA1}', '${WRK_DIR}');
+EOF
 
 ### Initiate .${runid}-log.db
 log_db="$CCRNSRC/../${runid}-log.db"
