@@ -382,18 +382,34 @@ if [ "$hpcarc_mode" = 'yes' -o "$hpcarc_mode" = 'on' ] ; then
   ArcLbl_RGX='^'"$arclabel"
   Options="$Options -c $ArcLbl_RGX"
  fi
+ if [ -n "$hpcarc_nobundle" -a \( "$hpcarc_nobundle" = 'on' -o "$hpcarc_nobundle" = 'yes' \) ] ; then
+  if [ -n "$hpcarc_name" ] ; then
+   hpcarc_nobundle='yes'
+  else
+   echo "" ; echo "  archive: Sorry, hpcarc_nobundle=$hpcarc_nobundle not allowed unless valid archivename is specified in hpcarc_name parameter!"
+   exit 1
+  fi
+ fi
  (\rm -f .cmd_list || : )
  touch .cmd_list
  bad='no'
  Mfile_list=''
  if [ "$hpcarc_indvdl" = 'yes' ] ; then
   # Cmd1="#time hpcarchive -p $hpcarc_project -r $Options -s -b -x -n "
-  Cmd1="#time hpcarchive -p $hpcarc_project -r $Options -s -b -x "
+  if [ "$hpcarc_nobundle" = 'yes' ] ; then
+   Cmd1="#time hpcarchive -p $hpcarc_project -r $Options -s -x "
+  else
+   Cmd1="#time hpcarchive -p $hpcarc_project -r $Options -s -b -x "
+  fi
   prfx=''
  else
   prfx='# '
-  # Cmd1="time hpcarchive -p $hpcarc_project -r $Options -s -b -x -n "
-  Cmd1="time hpcarchive -p $hpcarc_project -r $Options -s -b -x "
+  if [ "$hpcarc_nobundle" = 'yes' ] ; then
+   Cmd1="time hpcarchive -p $hpcarc_project -r $Options -s -x "
+  else
+   # Cmd1="time hpcarchive -p $hpcarc_project -r $Options -s -b -x -n "
+   Cmd1="time hpcarchive -p $hpcarc_project -r $Options -s -b -x "
+  fi
  fi
 
  # Procced in searching for requested files to retriev and setup 
@@ -403,16 +419,27 @@ if [ "$hpcarc_mode" = 'yes' -o "$hpcarc_mode" = 'on' ] ; then
   # Attempt the retrieval of "all" files contained under "hpcarc_name" archive name.
   unset file_list
   First_Last_fname="$hpcarc_name -- "
-  line=`hpcarchive -p $hpcarc_project -l -x $Options -s 2>> /dev/null | sed -n -e '/^total/p' | $AWK '{ print $2 ; }'`
+  line=`hpcarchive -p $hpcarc_project -l -x $Options 2>> /dev/null | sed -n -e '/^total/p' | $AWK '{ print $2 ; }'`
   if [ -n "$line" -a "$line" -gt 0 ] ; then
-   # echo "time hpcarchive -p $hpcarc_project -r $Options -b -x -n " >> .cmd_list
-   echo "time hpcarchive -p $hpcarc_project -r $Options -b -x " >> .cmd_list
-   # file_list=`hpcarchive -p $hpcarc_project -l -x $Options -s 2>> /dev/null | sed -e '/^total/d' -e '/^ *$/d' -e '/^@/d' | sed -e 's/^.* //g' |  sed -e 's/^.*\// /' | tr '\012' '\040'`
-   file_list=`hpcarchive -p $hpcarc_project -l -x $Options -s 2>> /dev/null | sed -e '/^total/d' -e '/^ *$/d' -e '/^@/d' | $AWK -F '/' '{ print $NF ;}' | tr '\012' '\040'`
+   if [ -n "$hpcarc_nobundle" -a \( "$hpcarc_nobundle" = 'on' -o "$hpcarc_nobundle" = 'yes' \) ] ; then
+    hpcarc_nobundle='yes'
+    file_list=`hpcarchive -p $hpcarc_project -l -x $Options 2>> /dev/null | sed -e '/^total/d' -e '/^ *$/d' -e '/^@/d' | $AWK -F '/' '{ print $2 ;}' | sort | uniq | tr '\012' '\040'`
+    echo "time hpcarchive -p $hpcarc_project -r $Options -x &&" >> .cmd_list
+    # echo "ls -al &&" >> .cmd_list
+    # echo "cd $hpcarc_name &&" >> .cmd_list
+    # echo "mv $file_list .. && " >> .cmd_list
+    # echo "cd .. && rmdir $hpcarc_name || exit 1 " >> .cmd_list
+    # echo "ls -ld $file_list" >> .cmd_list
+   else
+     # echo "time hpcarchive -p $hpcarc_project -r $Options -b -x -n " >> .cmd_list
+     echo "time hpcarchive -p $hpcarc_project -r $Options -b -x " >> .cmd_list
+     # file_list=`hpcarchive -p $hpcarc_project -l -x $Options -s 2>> /dev/null | sed -e '/^total/d' -e '/^ *$/d' -e '/^@/d' | sed -e 's/^.* //g' |  sed -e 's/^.*\// /' | tr '\012' '\040'`
+     file_list=`hpcarchive -p $hpcarc_project -l -x $Options -s 2>> /dev/null | sed -e '/^total/d' -e '/^ *$/d' -e '/^@/d' | $AWK -F '/' '{ print $NF ;}' | tr '\012' '\040'`
+     # echo "ls -ld $file_list" >> .cmd_list
+   fi
    First_fname1=`echo $hpcarc_name | $AWK '{ print $1 " -- " ; }'`
    First_Last_fname2=`echo $file_list | $AWK '{ print $1 " ... " $NF ; }'`
    First_Last_fname="$First_fname1 $First_Last_fname2"
-   # echo "ls -ld $file_list" >> .cmd_list
   else
    echo "" ; echo "  retriev: no matching $hpcarc_name archive name entry. Please correct and re-submit." ; echo ""
    exit 1
@@ -423,8 +450,16 @@ if [ "$hpcarc_mode" = 'yes' -o "$hpcarc_mode" = 'on' ] ; then
 
   for fln in $file_list
    do
-    flnRGX='.*\/'"$fln"'$'
-    line=`hpcarchive -p $hpcarc_project -l -x $Options -s -f ${flnRGX} 2>> /dev/null | sed -e '/^total/d' -e '/^ *$/d' | sed -e 's/^.* //g' | head -2 |  tr '\012' '\040' | sed -e 's/ .*\// /'` 
+    if [ "$hpcarc_nobundle" = 'yes' ] ; then
+     flnRGX="$fln"
+     line=`hpcarchive -p $hpcarc_project -l -x $Options -s -f ${flnRGX} 2>> /dev/null | sed -e '/^total/d' -e '/^ *$/d' | sed -e 's/^.* //g' | head -1`
+     if [ -n "$line" ] ; then
+      line="$line $fln"
+     fi
+    else
+     flnRGX='.*\/'"$fln"'$'
+     line=`hpcarchive -p $hpcarc_project -l -x $Options -s -f ${flnRGX} 2>> /dev/null | sed -e '/^total/d' -e '/^ *$/d' | sed -e 's/^.* //g' | head -2 |  tr '\012' '\040' | sed -e 's/ .*\// /'` 
+    fi
     #set +x
     if [ -z "$line" ] ; then
      scnd=' '
@@ -433,12 +468,24 @@ if [ "$hpcarc_mode" = 'yes' -o "$hpcarc_mode" = 'on' ] ; then
     fi
     if [ -n "$line" -a "$scnd" = "$fln" ] ; then
      set +x
-     # echo $line | sed -e 's/ *$//g' | $AWK -v Options="$Options" -v fln="$fln" -v prfx="$prfx" '{ if ( $2 == fln ) { print prfx " time hpcarchive -p $hpcarc_project -r " Options " -b -x -n -c ^" $1 "$ -f " fln ; } ; }' >> .cmd_list
-     echo $line | sed -e 's/ *$//g' | $AWK -v Options="$Options" -v fln="$fln" -v prfx="$prfx" '{ if ( $2 == fln ) { print prfx " time hpcarchive -p $hpcarc_project -r " Options " -b -x -c ^" $1 "$ -f " fln ; } ; }' >> .cmd_list
-     if [ -n "$Mfile_list" ] ; then
-      Mfile_list="$Mfile_list"'|.*\/'"$fln"'$'
+     if [ "$hpcarc_nobundle" = 'yes' ] ; then
+      echo $line | sed -e 's/ *$//g' | $AWK -v Options="$Options" -v fln="$fln" -v prfx="$prfx" '{ if ( $2 == fln ) { print prfx " time hpcarchive -p $hpcarc_project -r " Options " -x -c ^" $1 "$ -f " fln ; } ; }' >> .cmd_list
      else
-      Mfile_list='.*\/'"$fln"'$'
+      # echo $line | sed -e 's/ *$//g' | $AWK -v Options="$Options" -v fln="$fln" -v prfx="$prfx" '{ if ( $2 == fln ) { print prfx " time hpcarchive -p $hpcarc_project -r " Options " -b -x -n -c ^" $1 "$ -f " fln ; } ; }' >> .cmd_list
+      echo $line | sed -e 's/ *$//g' | $AWK -v Options="$Options" -v fln="$fln" -v prfx="$prfx" '{ if ( $2 == fln ) { print prfx " time hpcarchive -p $hpcarc_project -r " Options " -b -x -c ^" $1 "$ -f " fln ; } ; }' >> .cmd_list
+     fi
+     if [ "$hpcarc_nobundle" = 'yes' ] ; then
+      if [ -n "$Mfile_list" ] ; then
+       Mfile_list="$Mfile_list"'|'"$fln"
+      else
+       Mfile_list="$fln"
+      fi
+     else
+      if [ -n "$Mfile_list" ] ; then
+       Mfile_list="$Mfile_list"'|.*\/'"$fln"'$'
+      else
+       Mfile_list='.*\/'"$fln"'$'
+      fi
      fi
     else
      set +x
@@ -457,6 +504,12 @@ if [ "$hpcarc_mode" = 'yes' -o "$hpcarc_mode" = 'on' ] ; then
  if [ "$bad" != 'yes' ] ; then
 
   if [ -s "./.cmd_list" ] ; then
+   if [ "$hpcarc_nobundle" = 'yes' ] ; then
+    echo "ls -al &&" >> .cmd_list
+    echo "cd $hpcarc_name &&" >> .cmd_list
+    echo "mv $file_list .. && " >> .cmd_list
+    echo "cd .. && rmdir $hpcarc_name || exit 1 " >> .cmd_list
+   fi
 
   #  * Test for access to the archive server.
   
@@ -478,15 +531,15 @@ if [ "$hpcarc_mode" = 'yes' -o "$hpcarc_mode" = 'on' ] ; then
    set -x 
    . .cmd_list
    set +x
-   echo "" ; echo " retriev: List of expected retrieved file(s):" ; echo ""
+   echo "" ; echo " retriev: List of expected retrieved data:" ; echo ""
    \ls -ld $file_list
    \rm -f .cmd_list
   fi
-  echo " " ; echo " retriev: Final check on retrieved files:" ; echo ""
+  echo " " ; echo " retriev: Final check on retrieved data:" ; echo ""
   xitno=0
   for fln in $file_list
    do
-    if [ -s "./$fln" ] ; then
+    if [ -s "./$fln" -o -d "./$fln/." ] ; then
      chmod u+w $fln
      if [ "$nocheck" != 'yes' ] ; then
       filszck $fln || xitno=7
