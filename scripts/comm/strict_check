@@ -154,7 +154,7 @@ if [ $HTML_DUMP -eq 1 ]; then
     # create directory if it doesn't already exist
     if [ ! -d $RUN_DISP_DIR ]; then
         mkdir -p $RUN_DISP_DIR || bail "Failed to create the runlog hpfx directory : $RUN_DISP_DIR"
-        cp $RUNLOG_HTML_TMPLT ${RUN_DISP_DIR}/run-log.html
+        ln -s $RUNLOG_HTML_TMPLT ${RUN_DISP_DIR}/run-log.html
     fi
     TABLE=$RUN_DISP_DIR/table
 
