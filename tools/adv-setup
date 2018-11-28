@@ -357,4 +357,3 @@ if [ "$RUN" == "1" ] ; then
    echo "Submitting default job $found_job to brooks"
    rsub $TRUE_HOST $found_job
 fi
-
