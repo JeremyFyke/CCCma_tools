@@ -323,8 +323,6 @@ if [[ ! -d $config_repo ]]; then
     printf "### List of Changes/Interventions\n\n" >> README.md
     ln README.md ${WRK_DIR}/README.md
 
-    echo $WRK_DIR
-
     cd $WRK_DIR
 fi
 for cfg_f in $config_files; do
