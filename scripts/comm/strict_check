@@ -150,15 +150,7 @@ if [ $HTML_DUMP -eq 1 ]; then
     COLUMN_TITLES=`sqlite3 $LOG_DB "Pragma table_info(events)" | awk -F"|" '{print $2}'`
 
     # check if the hpfx runlog display directory has been created.. it shouldve been created in 'adv-setup'
-    [ ! -d $RUN_DISP_DIR ] && 
-        ( mkdir -p $RUN_DISP_DIR || bail "hpfx run-log dir, $RUN_DISP_DIR, wasn't initialized during setup and strict_check failed to create it!" )
-
-    # check if there are any new html templates that have been created
-    for f in `ls ${HPFX_RUNLOG_DIR}/templates/`; do
-        [ -e ${RUN_DISP_DIR}/${f} ] || 
-            ( cp ${HPFX_RUNLOG_DIR}/templates/${f} ${RUN_DISP_DIR}/${f} && chmod g+w ${RUN_DISP_DIR}/${f} )
-    done
-
+    [ ! -d $RUN_DISP_DIR ] && bail "hpfx run-log dir, $RUN_DISP_DIR, doesn't exist! Did something fail during the setup of this run?"
     TABLE=$RUN_DISP_DIR/table
 
     # insert titles
