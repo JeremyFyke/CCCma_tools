@@ -306,7 +306,8 @@ fi
 config_repo=".config-repo"
 config_files=".setup-canesm.log canesm.cfg make_ compile_ save_restart_files_ tapeload_"
 if [[ ! -d $config_repo ]]; then
-    git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git $config_repo || bail "Failed to create config repo!"
+    git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.gits --branch master --single-branch $config_repo || 
+        bail "Failed to create config repo!"
     cd $config_repo
     git checkout -b $CANESM_RUNID || bail "Config repo already tracking a branch for this runid. Unique ID must be used!"
     git push -u origin $CANESM_RUNID
