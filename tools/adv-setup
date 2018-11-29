@@ -313,7 +313,7 @@ if [[ ! -d $config_repo ]]; then
     git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git --branch master --single-branch $config_repo || 
         bail "Failed to create config repo!"
     cd $config_repo
-    du . -h --max-depth=1
+    du -h . --max-depth=1
     git checkout -b $CANESM_RUNID || bail "Config repo already tracking a branch for this runid. Unique ID must be used!"
     git push -u origin $CANESM_RUNID
     cd -
@@ -333,9 +333,6 @@ if [ ! -d $hpfx_rnlg_dir ] ; then
     # copy in html templates and set permissions so they can be updated
     cp -r ${HPFX_RUNLOG_DIR}/templates/* ${hpfx_rnlg_dir}/ || bail "Failed to copy html templates into $hpfx_rnlg_dir"
     chmod g+w ${hpfx_rnlg_dir}/*.html
-
-    echo "created hpfx runlog dir!"
-    echo `ls ${hpfx_rnlg_dir}`
 fi
 
 ### Log Setup Event

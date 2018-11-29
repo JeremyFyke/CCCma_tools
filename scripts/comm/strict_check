@@ -146,7 +146,7 @@ sqlite3 $LOG_DB "$run_log_db_update"
 
 #----------------- dump run log database to html text file
 if [ $HTML_DUMP -eq 1 ]; then
-    RUN_DISP_DIR=${HPFX_RUNLOG_DIR}/${runid}
+    RUN_DISP_DIR=${HPFX_RUNLOG_DIR}/${RUNID}
     COLUMN_TITLES=`sqlite3 $LOG_DB "Pragma table_info(events)" | awk -F"|" '{print $2}'`
 
     # check if the hpfx runlog display directory has been created.. it shouldve been created in 'adv-setup'
