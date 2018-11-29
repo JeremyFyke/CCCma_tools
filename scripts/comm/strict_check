@@ -142,8 +142,8 @@ CFG_SHA1=`git rev-parse HEAD`
 #----------------- update run log database
 printf "Updating run log database $LOG_DB ... \n"
 datef=`date +"%Y-%m-%d %T"`
-run_log_db_update="INSERT INTO events (Date, Event, Config_SHA1, CanESM_SHA1, Random_Seed)\
-                    values('$datef','$EVENT','$CFG_SHA1','$SRC_CANESM_SHA1','Untracked')"
+run_log_db_update="INSERT INTO events (Date, Event, Config_SHA1, CanESM_SHA1, Production)\
+                    values('$datef','$EVENT','$CFG_SHA1','$SRC_CANESM_SHA1','$PRODUCTION')"
 sqlite3 $LOG_DB "$run_log_db_update"
 
 #----------------- dump run log database to html text file
