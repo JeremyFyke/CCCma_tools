@@ -178,6 +178,9 @@ ln -s source source_ppp_linux64
 # where the latter will be executed to setup the run environment.
 hst=${TRUE_HOST}
 
+# define hpfx run-logging dir
+HPFX_RUNLOG_DIR="/home/scrd104/public_html/canesm-run-logs"; export HPFX_RUNLOG_DIR
+
 [ -s "$CCRNSRC/generic/env_setup_file" ] && bail "$CCRNSRC/generic/env_setup_file already exists!"
 
 if [ -s "$CCRNSRC/generic/raw_env_setup_file" ] ; then
@@ -185,6 +188,7 @@ if [ -s "$CCRNSRC/generic/raw_env_setup_file" ] ; then
     echo "CUSTOM_ENV_FILE=$WRK_DIR/env_setup_file ; export CUSTOM_ENV_FILE" >> $CCRNSRC/generic/env_setup_file
     echo "CCRNSRC=$CCRNSRC ; export CCRNSRC" >> $CCRNSRC/generic/env_setup_file
     echo "WRK_DIR=$WRK_DIR ; export WRK_DIR" >> $CCRNSRC/generic/env_setup_file
+    echo "HPFX_RUNLOG_DIR=${HPFX_RUNLOG_DIR} ; export HPFX_RUNLOG_DIR" >> $CCRNSRC/generic/env_setup_file
     echo "DIAGJOB_SFX=`date "+%j%H%M%S"`$$ ; export DIAGJOB_SFX" >> $CCRNSRC/generic/env_setup_file
     cat $CCRNSRC/generic/raw_env_setup_file >> $CCRNSRC/generic/env_setup_file
     mv $CCRNSRC/generic/env_setup_file $WRK_DIR
@@ -309,6 +313,7 @@ if [[ ! -d $config_repo ]]; then
     git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.gits --branch master --single-branch $config_repo || 
         bail "Failed to create config repo!"
     cd $config_repo
+    du . -h --max-depth=1
     git checkout -b $CANESM_RUNID || bail "Config repo already tracking a branch for this runid. Unique ID must be used!"
     git push -u origin $CANESM_RUNID
     cd -
@@ -319,8 +324,22 @@ for cfg_f in $config_files; do
     done
 done
 
+### Setup hpfx runlog directory
+hpfx_rnlg_dir="${HPFX_RUNLOG_DIR}/${CANESM_RUNID}"
+if [ ! -d $hpfx_rnlg_dir ] ; then
+    # make runid directory
+    mkdir -p $hpfx_rnlg_dir || bail "Failed to create the runlog hpfx directory : $hpfx_rnlg_dir"
+    
+    # copy in html templates and set permissions so they can be updated
+    cp -r ${HPFX_RUNLOG_DIR}/templates/* ${hpfx_rnlg_dir}/ || bail "Failed to copy html templates into $hpfx_rnlg_dir"
+    chmod g+w ${hpfx_rnlg_dir}/*.html
+
+    echo "created hpfx runlog dir!"
+    echo `ls ${hpfx_rnlg_dir}`
+fi
+
 ### Log Setup Event
-$CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check $CANESM_RUNID setup canesm.cfg make_ compile_ save_restart_files_ tapeload_
+$CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check -t $CANESM_RUNID setup canesm.cfg make_ compile_ save_restart_files_ tapeload_
 [ $? -ne 0 ] && bail "Failed to log setup event!"
 
 ### Give them a message for that really fuzzy feeling that everything worked...
