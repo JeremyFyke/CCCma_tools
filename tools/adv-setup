@@ -313,9 +313,19 @@ if [[ ! -d $config_repo ]]; then
     git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git --branch master --single-branch $config_repo || 
         bail "Failed to create config repo!"
     cd $config_repo
+    # create branch
     git checkout -b $CANESM_RUNID || bail "Config repo already tracking a branch for this runid. Unique ID must be used!"
     git push -u origin $CANESM_RUNID
-    cd -
+
+    # set README for this branch and hard link it into the setup directory
+    printf "# ${CANESM_RUNID}\n\n" > README.md
+    printf "### Description\n\n" >> README.md
+    printf "### List of Changes/Interventions\n\n" >> README.md
+    ln README.md ${WRK_DIR}/README.md
+
+    echo $WRK_DIR
+
+    cd $WRK_DIR
 fi
 for cfg_f in $config_files; do
     for f in `ls ${cfg_f}*`; do
