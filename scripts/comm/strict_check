@@ -49,13 +49,11 @@ CFG_FILES2UPDATE=$@
 LOG_DB="$CCRNSRC/../${RUNID}-log.db"
 SRC_DIR="$CCRNSRC/CanESM"
 LOG_F=".setup-canesm.log"
-FILES2UPDATE="$LOG_F $CFG_FILES2UPDATE"
+FILES2UPDATE="README.md $LOG_F $CFG_FILES2UPDATE"
 
 SUBMODS=("CanAM" "CanDIAG" "CanCPL" "CanNEMO" "CCCma_tools")
 SPR_REPO_ID="CanESM"
-SPR_REPO_ADD="https://gitlab.science.gc.ca/CanESM/CanESM5"
 CFG_REPO="$WRK_DIR/.config-repo"
-CFG_REPO_ADD="https://gitlab.science.gc.ca/CanESM/CanESM_run_config"
 LOG_DISPLAY_DIR='/home/scrd104/public_html/canesm-run-logs'
 
 #----------------- Check for clean source code
@@ -142,23 +140,17 @@ CFG_SHA1=`git rev-parse HEAD`
 #----------------- update run log database
 printf "Updating run log database $LOG_DB ... \n"
 datef=`date +"%Y-%m-%d %T"`
-run_log_db_update="INSERT INTO events (Date, Event, Config_SHA1, CanESM_SHA1, Random_Seed)\
-                    values('$datef','$EVENT','$CFG_SHA1','$SRC_CANESM_SHA1','Untracked')"
+run_log_db_update="INSERT INTO events (Date, Event, Config_SHA1, CanESM_SHA1, Production)\
+                    values('$datef','$EVENT','$CFG_SHA1','$SRC_CANESM_SHA1','$PRODUCTION')"
 sqlite3 $LOG_DB "$run_log_db_update"
 
 #----------------- dump run log database to html text file
 if [ $HTML_DUMP -eq 1 ]; then
-    RUN_DISP_DIR=$LOG_DISPLAY_DIR/$runid
+    RUN_DISP_DIR=${HPFX_RUNLOG_DIR}/${RUNID}
     COLUMN_TITLES=`sqlite3 $LOG_DB "Pragma table_info(events)" | awk -F"|" '{print $2}'`
 
-    # create directory if it doesn't already exist
-    if [ ! -d $RUN_DISP_DIR ]; then
-        mkdir -p $RUN_DISP_DIR || bail "Failed to create the runlog hpfx directory : $RUN_DISP_DIR"
-
-        # bring in table template and allow group members to edit it
-        cp $RUNLOG_HTML_TMPLT ${RUN_DISP_DIR}/run-log.html
-        chmod g+w ${RUN_DISP_DIR}/run-log.html
-    fi
+    # check if the hpfx runlog display directory has been created.. it shouldve been created in 'adv-setup'
+    [ ! -d $RUN_DISP_DIR ] && bail "hpfx run-log dir, $RUN_DISP_DIR, doesn't exist! Did something fail during the setup of this run?"
     TABLE=$RUN_DISP_DIR/table
 
     # insert titles
