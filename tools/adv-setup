@@ -11,7 +11,7 @@
 #
 
 # Verify that necessary variables have been inherited from setup-canesm
-[ -z "$CANESM_RUNID" ] && bail "adv-setup: CANESM_RUNID not inherited" 
+[ -z "$CANESM_RUNID" ] && bail "adv-setup: CANESM_RUNID not inherited"
 [ -z "$CANESM_VER" ] && bail "adv-setup: CANESM_VER not inherited" 
 [ -z "$CANESM_REPO" ] && bail "adv-setup: CANESM_REPO not inherited"
 [ -z "$CANESM_CONFIG" ] && bail "adv-setup: CANESM_CONFIG not inherited"
@@ -73,7 +73,7 @@ fi
 
 # Create the runtime directory. This is where the source code is going to be placed later.
 [ ! -d "$RUNID_ROOT/." ]  && mkdir -p -m 1755 $RUNID_ROOT
-CCRNSRC=${RUNID_ROOT}/code
+CCRNSRC=${RUNID_ROOT}/code ; export CCRNSRC
 mkdir -p -m 1755 ${CCRNSRC}
 
 ########################################################################
@@ -84,6 +84,9 @@ cd $CCRNSRC
 cp -r $TMP_ROOT/* . 
 rm -rf $TMP_ROOT
 cd CanESM
+
+# Repopulate index -> required for strict checking
+git status > /dev/null || bail "Error in executing 'git status' in adv-setup !! Please try setup again."
 
 # Get the checksums of each major subcomponent
 CANESM_SHA1=`git rev-parse HEAD`
@@ -269,14 +272,7 @@ ln -s $CCRNSRC/CanESM ${WRK_DIR}/CanESM_source_link
 ########################################################################
 # 8. Wrap-up 
 
-# Give them a message for that really fuzzy feeling that everything worked...
-printf "\n\n \t *** SETUP-CANESM *** \n\n"
-printf "\t Successfully cloned $CANESM_REPO into ${CCRNSRC} and checked out ${CANESM_VER}. \n\n"
-printf "\t Setup the interactive CCCma environment (now) by executing the following line: \n"
-printf "\n\t\t . env_setup_file \n\n\t *** \n\n"
-
-
-# WRITE LOG FILE
+### WRITE LOG FILE
 cd ${WRK_DIR}
 echo '~~~' >> .setup-canesm.log
 echo `date` >> .setup-canesm.log
@@ -293,11 +289,44 @@ echo 'CCCma_tools:' $CANTOOLS_SHA1 >> .setup-canesm.log
 datef=`date +"%Y-%m-%d %T"`
 userf=`whoami`
 
-sqlite3 /home/ncs001/ocean_runs/canesm_runs.db  << EOF
-                            INSERT INTO runs (runid, date, user, config, ver, repo, sha1)
+sqlite3 /home/scrd104/dbs/setup-canesm.db  << EOF
+                            INSERT INTO runs (runid, date, user, config, ver, repo, sha1, wrkdir)
                             values('${CANESM_RUNID}', '${datef}', '${userf}', '${CANESM_CONFIG}', 
-                                   '${CANESM_VER}', '${CANESM_REPO}', '${CANESM_SHA1}');
+                                   '${CANESM_VER}', '${CANESM_REPO}', '${CANESM_SHA1}', '${WRK_DIR}');
 EOF
+
+### Initiate .${runid}-log.db
+log_db="$CCRNSRC/../${runid}-log.db"
+if [ ! -f $log_db ]; then
+    touch $log_db
+    sqlite3 $log_db "CREATE TABLE events (Date VARCHAR, Event VARCHAR, Config_SHA1 VARCHAR, CanESM_SHA1 VARCHAR, Random_Seed VARCHAR)"
+fi
+
+### Define config files and initiate repo, using hardlinks for files in WRK_DIR
+config_repo=".config-repo"
+config_files=".setup-canesm.log canesm.cfg make_ compile_ save_restart_files_ tapeload_"
+if [[ ! -d $config_repo ]]; then
+    git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git $config_repo || bail "Failed to create config repo!"
+    cd $config_repo
+    git checkout -b $CANESM_RUNID || bail "Config repo already tracking a branch for this runid. Unique ID must be used!"
+    git push -u origin $CANESM_RUNID
+    cd -
+fi
+for cfg_f in $config_files; do
+    for f in `ls ${cfg_f}*`; do
+        ln -f $f ${config_repo}/${f}
+    done
+done
+
+### Log Setup Event
+$CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check $CANESM_RUNID setup canesm.cfg make_ compile_ save_restart_files_ tapeload_
+[ $? -ne 0 ] && bail "Failed to log setup event!"
+
+### Give them a message for that really fuzzy feeling that everything worked...
+printf "\n\n \t *** SETUP-CANESM *** \n\n"
+printf "\t Successfully cloned $CANESM_REPO into ${CCRNSRC} and checked out ${CANESM_VER}. \n\n"
+printf "\t Setup the interactive CCCma environment (now) by executing the following line: \n"
+printf "\n\t\t . env_setup_file \n\n\t *** \n\n"
 
 ### AUTOMATED compiling / saving / running
 if [ "$ALL" == "1" ] ; then
