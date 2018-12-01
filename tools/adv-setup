@@ -318,10 +318,10 @@ if [[ ! -d $config_repo ]]; then
     git push -u origin $CANESM_RUNID
 
     # set README for this branch and hard link it into the setup directory
-    printf "# ${CANESM_RUNID}\n\n" > README.md
-    printf "### Description\n\n" >> README.md
-    printf "### List of Changes/Interventions\n\n" >> README.md
-    ln README.md ${WRK_DIR}/README.md
+    printf "# ${CANESM_RUNID}\n\n" > ${WRK_DIR}/README.md
+    printf "### Description\n\n" >> ${WRK_DIR}/README.md
+    printf "### List of Changes/Interventions\n\n" >> ${WRK_DIR}/README.md
+    ln ${WRK_DIR}/README.md README.md
 
     cd $WRK_DIR
 fi
