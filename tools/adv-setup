@@ -306,7 +306,7 @@ if [ ! -f $log_db ]; then
     sqlite3 $log_db "CREATE TABLE events (Date VARCHAR, Event VARCHAR, Config_SHA1 VARCHAR, CanESM_SHA1 VARCHAR, Production VARCHAR)"
 fi
 
-### Define config files and initiate repo, using hardlinks for files in WRK_DIR
+### Define config files and initiate repo, hard copying in the files from the WRK_DIR
 config_repo=".config-repo"
 config_files=".setup-canesm.log canesm.cfg make_ compile_ save_restart_files_ tapeload_"
 if [[ ! -d $config_repo ]]; then
@@ -328,9 +328,14 @@ if [[ ! -d $config_repo ]]; then
 fi
 for cfg_f in $config_files; do
     for f in `ls ${cfg_f}*`; do
-        ln -f $f ${config_repo}/${f}
+        cp -f $f ${config_repo}/${f}
     done
 done
+# set README for this branch and hard link it into the setup directory
+printf "# ${CANESM_RUNID}\n\n" > README.md
+printf "### Description\n\n" >> README.md
+printf "### List of Changes/Interventions\n\n" >> README.md
+cp -f README.md ${config_repo}/README.md
 
 ### Setup hpfx runlog directory
 hpfx_rnlg_dir="${HPFX_RUNLOG_DIR}/${CANESM_RUNID}"
