@@ -321,14 +321,14 @@ if [[ ! -d $config_repo ]]; then
 fi
 for cfg_f in $config_files; do
     for f in `ls ${cfg_f}*`; do
-        cp -f $f ${config_repo}/${f}
+        rm -f ${config_repo}/${f} && cp $f ${config_repo}/${f}
     done
 done
 # set README for this branch and hard link it into the setup directory
 printf "# ${CANESM_RUNID}\n\n" > README.md
 printf "### Description\n\n" >> README.md
 printf "### List of Changes/Interventions\n\n" >> README.md
-cp -f README.md ${config_repo}/README.md
+rm -f ${config_repo}/README.md && cp README.md ${config_repo}/README.md
 
 ### Setup hpfx runlog directory
 hpfx_rnlg_dir="${HPFX_RUNLOG_DIR}/${CANESM_RUNID}"
