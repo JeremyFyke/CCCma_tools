@@ -119,7 +119,7 @@ cd $CFG_REPO
 FILES_UPDATED=""
 for cfg_f in $FILES2UPDATE; do
     for wd_f in `ls ${WRK_DIR}/${cfg_f}*`; do 
-        f=$(basename $f)
+        f=$(basename $wd_f)
 
         # update file via hard copy
         cp -f $wd_f $f
