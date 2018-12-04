@@ -332,7 +332,7 @@ rm -f ${config_repo}/README.md && cp README.md ${config_repo}/README.md
 
 ### Setup hpfx runlog directory and add entry into hpfx runlist
 hpfx_rnlg_dir="${HPFX_RUNLOG_DIR}/${CANESM_RUNID}"
-hpfx_rnlst_entry="<TR><TD>${CANESM_RUNID}</TD><TD>${date_f}</TD></TR>"
+hpfx_rnlst_entry="<TR><TD>${CANESM_RUNID}</TD><TD>${datef}</TD></TR>"
 if [ ! -d $hpfx_rnlg_dir ] ; then
     # make runid directory
     mkdir -p $hpfx_rnlg_dir || bail "Failed to create the runlog hpfx directory : $hpfx_rnlg_dir"
