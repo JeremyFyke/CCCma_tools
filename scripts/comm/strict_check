@@ -118,7 +118,12 @@ printf "Updating config repo... \n"
 cd $CFG_REPO
 FILES_UPDATED=""
 for cfg_f in $FILES2UPDATE; do
-    for f in `ls ${cfg_f}*`; do 
+    for wd_f in `ls ${WRK_DIR}/${cfg_f}*`; do 
+        f=$(basename $wd_f)
+
+        # update file via hard copy
+        cp -f $wd_f $f
+
         # only add files if they are untracked or have changed
         git ls-files --error-unmatch $f >> /dev/null 2>&1 && 
             { DIFF=`git diff $f`; [ -z "$DIFF" ] && { echo "$f : no diff"; continue; }; } 
