@@ -346,7 +346,7 @@ if [ ! -d $hpfx_rnlg_dir ] ; then
 else
     # replace existing runlist entry with updated date
     entry_id="<TR><TD>${CANESM_RUNID}</TD>"
-    grep -F "$entry_id" &&                                                              # check that identifier is present
+    grep -F "$entry_id" ${HPFX_RUNLOG_DIR}/runlist &&                                   # check that identifier is present
         sed -i "s#${entry_id}.*#${hpfx_rnlst_entry}#" ${HPFX_RUNLOG_DIR}/runlist ||     # replace if so
         echo "$hpfx_rnlst_entry" >> ${HPFX_RUNLOG_DIR}/runlist                          # add entry if not
 fi
