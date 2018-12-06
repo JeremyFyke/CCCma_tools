@@ -308,7 +308,7 @@ fi
 
 ### Define config files and initiate repo, hard copying in the files from the WRK_DIR
 config_repo=".config-repo"
-config_files="canesm.cfg make_*_${CANESM_RUNID} compile_${CANESM_RUNID} save_restart_files_${CANESM_RUNID} tapeload_rs_${CANESM_RUNID}"
+config_files="canesm.cfg make_*_${CANESM_RUNID} make_merged_diag_deck compile_${CANESM_RUNID} save_restart_files_${CANESM_RUNID} tapeload_rs_${CANESM_RUNID}"
 
 # clean old one if necessary and create new config repo
 [ -d $config_repo ] && rm -rf $config_repo
@@ -349,9 +349,14 @@ if [ ! -d $hpfx_rnlg_dir ] ; then
 else
     # replace existing runlist entry with updated date
     entry_id="<TR><TD>${CANESM_RUNID}</TD>"
-    grep -F "$entry_id" ${HPFX_RUNLOG_DIR}/runlist >> /dev/null &&                      # check that identifier is present
-        sed -i "s#${entry_id}.*#${hpfx_rnlst_entry}#" ${HPFX_RUNLOG_DIR}/runlist ||     # replace if so
-        echo "$hpfx_rnlst_entry" >> ${HPFX_RUNLOG_DIR}/runlist                          # add entry if not
+    grep -F "$entry_id" ${HPFX_RUNLOG_DIR}/runlist >> /dev/null || present="no"     # check if identifier is present in the runlist
+    if [ -z "$present" ] ; then
+        echo "runid entry exists in hpfx runlist.. updating" 
+        sed -i "s#${entry_id}.*#${hpfx_rnlst_entry}#" ${HPFX_RUNLOG_DIR}/runlist
+    else
+        echo "adding new entry to hpfx runlist.."
+        echo "$hpfx_rnlst_entry" >> ${HPFX_RUNLOG_DIR}/runlist                          
+    fi
 fi
 
 ### Log Setup Event
