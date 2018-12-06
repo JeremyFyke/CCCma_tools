@@ -309,16 +309,19 @@ fi
 ### Define config files and initiate repo, hard copying in the files from the WRK_DIR
 config_repo=".config-repo"
 config_files=".setup-canesm.log canesm.cfg make_ compile_ save_restart_files_ tapeload_"
-if [[ ! -d $config_repo ]]; then
-    git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git --branch master --single-branch $config_repo || 
-        bail "Failed to create config repo!"
-    # create branch
-    cd $config_repo
-    git checkout -b $CANESM_RUNID || bail "Config repo already tracking a branch for this runid. Unique ID must be used!"
-    git push -u origin $CANESM_RUNID
 
-    cd $WRK_DIR
-fi
+# clean old one if necessary and create new config repo
+[ -d $config_repo ] && rm -rf $config_repo
+git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git --branch master --single-branch $config_repo || 
+    bail "Failed to create config repo!"
+
+# create branch and override existing remote branch 
+cd $config_repo
+git checkout -b $CANESM_RUNID || bail "Failed to create config repo branch for this runid"
+git push --force -u origin $CANESM_RUNID || bail "Failed to push config repo!"
+cd $WRK_DIR
+
+# copy files into config repo
 for cfg_f in $config_files; do
     for f in `ls ${cfg_f}*`; do
         rm -f ${config_repo}/${f} && cp $f ${config_repo}/${f}
