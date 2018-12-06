@@ -308,7 +308,7 @@ fi
 
 ### Define config files and initiate repo, hard copying in the files from the WRK_DIR
 config_repo=".config-repo"
-config_files=".setup-canesm.log canesm.cfg make_ compile_ save_restart_files_ tapeload_"
+config_files="canesm.cfg make_*_${CANESM_RUNID} compile_${CANESM_RUNID} save_restart_files_${CANESM_RUNID} tapeload_rs_${CANESM_RUNID}"
 
 # clean old one if necessary and create new config repo
 [ -d $config_repo ] && rm -rf $config_repo
@@ -321,9 +321,9 @@ git checkout -b $CANESM_RUNID || bail "Failed to create config repo branch for t
 git push --force -u origin $CANESM_RUNID || bail "Failed to push config repo!"
 cd $WRK_DIR
 
-# copy files into config repo
-for cfg_f in $config_files; do
-    for f in `ls ${cfg_f}*`; do
+# copy config files into config repo
+for cfg_f in .setup-canesm.log $config_files; do
+    for f in `ls ${cfg_f}`; do
         rm -f ${config_repo}/${f} && cp $f ${config_repo}/${f}
     done
 done
@@ -355,7 +355,7 @@ else
 fi
 
 ### Log Setup Event
-$CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check -t $CANESM_RUNID setup canesm.cfg make_ compile_ save_restart_files_ tapeload_
+$CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check -t $CANESM_RUNID setup $config_files
 [ $? -ne 0 ] && bail "Failed to log setup event!"
 
 ### Give them a message for that really fuzzy feeling that everything worked...

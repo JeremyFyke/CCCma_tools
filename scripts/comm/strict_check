@@ -14,8 +14,6 @@
 #   4. Lastly, it updates a run log database by giving it an entry each time
 #       this script is called. This database keeps track of the CanESM sha1
 #       and Config repo sha1, in addition to the 'event' that called the script.
-# 
-
 # define error function
 bail(){
     printf "\n*** STRICT CHECKING ERROR ***\n\t $1\n"
@@ -118,7 +116,8 @@ printf "Updating config repo... \n"
 cd $CFG_REPO
 FILES_UPDATED=""
 for cfg_f in $FILES2UPDATE; do
-    for wd_f in `ls ${WRK_DIR}/${cfg_f}*`; do 
+    # list files in case the input has a wild card in it
+    for wd_f in `ls ${WRK_DIR}/${cfg_f}`; do 
         f=$(basename $wd_f)
 
         # update file via hard copy
