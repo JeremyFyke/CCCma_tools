@@ -124,21 +124,39 @@ for cfg_f in $FILES2UPDATE; do
         cp -f $wd_f $f
 
         # only add files if they are untracked or have changed
-        git ls-files --error-unmatch $f >> /dev/null 2>&1 && 
-            { DIFF=`git diff $f`; [ -z "$DIFF" ] && { echo "$f : no diff"; continue; }; } 
-        echo "$f : diff detected"
+        git ls-files --error-unmatch $f >> /dev/null 2>&1 || untracked="yes"
+        if [ "$untracked" = "yes" ] ; then  
+            # add
+            printf "$f: \t untracked .. adding\n"
+        else
+            # check for differences
+            DIFF=`git diff $f`
+            [ -z "$DIFF" ] && { printf "$f: \t no diff\n" ; continue ; } # skip file if no diff is present
+            printf "$f: \t diff detected\n"  
+        fi
 
-        # files can only be staged from the head nodes
-        [[ "$HOST" == *"mom"* ]] && ssh $HDNODE "cd $CFG_REPO && git add $f" || git add $f
+        # files cant be staged from mom nodes, so jump to headnode if necessary
+        if [[ "$HOST" == *"mom"* ]]; then
+            ssh $HDNODE "cd $CFG_REPO && git add $f"
+        else
+            git add $f
+        fi
         FILES_UPDATED="$FILES_UPDATED $f"
     done
 done
 
 # must be committed on the head node
 CMMT_MSG="$EVENT : Updated $FILES_UPDATED"
-[[ "$HOST" == *"mom"* ]] && 
-    ssh $HDNODE "cd $CFG_REPO && ( git commit -m \"$CMMT_MSG\" && git push || printf \"Nothing to update.. \n\" )" ||
-    git commit -m "$CMMT_MSG" && git push || printf "Nothing to update... \n"
+if [[ "$HOST" == *"mom"* ]] ; then
+    ssh $HDNODE "
+        cd $CFG_REPO 
+        git commit -m \"$CMMT_MSG\" || printf \"Nothing to update.. \n\"
+        git push || { printf \"STRICT CHECKING ERROR! Failed to push config repo modifications \n\"; exit 1; }
+        "
+else
+    git commit -m "$CMMT_MSG" || printf "Nothing to update... \n"
+    git push || bail "Failed to push config repo modifications!"
+fi
 CFG_SHA1=`git rev-parse HEAD`
 
 #----------------- update run log database
