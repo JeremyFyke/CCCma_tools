@@ -127,12 +127,12 @@ for cfg_f in $FILES2UPDATE; do
         git ls-files --error-unmatch $f >> /dev/null 2>&1 || untracked="yes"
         if [ "$untracked" = "yes" ] ; then  
             # add
-            printf "$f: \t untracked .. adding\n"
+            printf "$f: untracked .. adding\n"
         else
             # check for differences
             DIFF=`git diff $f`
-            [ -z "$DIFF" ] && { printf "$f: \t no diff\n" ; continue ; } # skip file if no diff is present
-            printf "$f: \t diff detected\n"  
+            [ -z "$DIFF" ] && { printf "$f: no diff\n" ; continue ; } # skip file if no diff is present
+            printf "$f: diff detected\n"  
         fi
 
         # files cant be staged from mom nodes, so jump to headnode if necessary
