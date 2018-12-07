@@ -151,8 +151,9 @@ if [[ "$HOST" == *"mom"* ]] ; then
     ssh $HDNODE "
         cd $CFG_REPO 
         git commit -m \"$CMMT_MSG\" || printf \"Nothing to update.. \n\"
-        git push || { printf \"STRICT CHECKING ERROR! Failed to push config repo modifications \n\"; exit 1; }
+        git push || exit 1
         "
+        [ $? -eq 1 ] && bail "Failed to push config repo modifications!"
 else
     git commit -m "$CMMT_MSG" || printf "Nothing to update... \n"
     git push || bail "Failed to push config repo modifications!"
