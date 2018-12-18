@@ -31,7 +31,7 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, positive='down',
     cmor.setup(inpath='cmip6-cmor-tables/Tables',netcdf_file_action=cmor.CMOR_REPLACE_4)
 
     # This is the PCMDI example dummy "static" table, it does not contain CCCma specific data.
-    cmor.dataset_json("cccma_static_metadata.json")
+    cmor.dataset_json("cccma_user_input.json")
     #cmor.dataset_json("common_user_input.json")
 
     tables = []

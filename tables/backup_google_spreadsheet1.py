@@ -20,7 +20,7 @@ url_google_drive = 'https://drive.google.com/drive/u/1/folders/1UPZoy0oSWz3ZQPiH
 url_google_sheet = 'https://docs.google.com/spreadsheets/d/1WAQHs70JMRw1VA8AEiP4QBv74m_k0EDapx29MxWdO84'
 
 # Directory in which to save the backup spreadsheet.
-backup_dir = '/space/hall2/sitestore/eccc/crd/ccrn/users/ncs001/cmor/'
+backup_dir = '.' #'/space/hall2/sitestore/eccc/crd/ccrn/users/ncs001/cmor/'
 
 
 
@@ -40,10 +40,10 @@ assert len(l) == 1
 l_filename = l
 
 # Add date & time of backup to the filename.
-time_fmt = '%d%b%Y_%Hh%Mm%SsUTC'	# use h,m,s characters to indicate hours, min, seconds because using ':' can cause problems when manipulating the filename later
-s_date = datetime.datetime.utcnow().strftime(time_fmt)
-l_filename += ['_BACKUP']
-l_filename += [s_date]
+#time_fmt = '%d%b%Y_%Hh%Mm%SsUTC'	# use h,m,s characters to indicate hours, min, seconds because using ':' can cause problems when manipulating the filename later
+#s_date = datetime.datetime.utcnow().strftime(time_fmt)
+#l_filename += ['_BACKUP']
+#l_filename += [s_date]
 ext = 'xlsx'
 filename = '_'.join(l_filename) + '.' + ext
 
