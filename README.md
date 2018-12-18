@@ -12,7 +12,7 @@ NCS, 12/2018 - updates for pycmor
 - clone this ncconv repository and checkout the pycmor branch
     - to do this is one command, plus get the submodules run 
       `git clone --recursive -b pycmor git@gitlab.science.gc.ca:CanESM/ncconv.git`
-- setup the anaconda environment (`ncconv/bin/pycmor/ens-setup.sh`)
+- setup the anaconda environment (`ncconv/bin/pycmor/env-setup.sh`)
 - get the spreadsheet by executing `ncconv/tables/backup_google_spreadsheet1.py`, 
   which will place it in what ever directory the python script is executed from.
 - create a working directory (`WRK_DIR`) and:
