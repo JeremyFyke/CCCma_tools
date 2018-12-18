@@ -4,8 +4,8 @@
 
 conda config --set ssl_verify False
 
-conda create -n tCMOR
-source activate tCMOR
+conda create -n CMOR
+source activate CMOR
 conda install ipython xarray netCDF4 openpyxl
 conda install -c conda-forge cmor
 
