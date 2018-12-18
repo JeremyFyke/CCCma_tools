@@ -11,7 +11,8 @@ NCS, 12/2018 - updates for pycmor
 
 - clone this ncvonv repository and checkout the pycmor branch
 - setup the anaconda environment (bin/pycmor/ens-setup.sh)
-- get the spreadsheet (tables/backup_google_spreadsheet1.py)
+- get the spreadsheet (tables/backup_google_spreadsheet1.py) and store 
+  with an .xlsx extension.
 - link the pycmor utilities from "bin/pycmor/*" to your working directory
 - link the cmor table directory into your working directory (cmor_tools/cmip6-cmor-tables)
 - link the user json file into your directory (tables/cccma_user_input.json)
