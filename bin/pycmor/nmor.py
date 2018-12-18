@@ -1,6 +1,15 @@
-# Module for defining CCCma NEMO grids, reading NEMO netCDF and handing
-# over to CMOR for writing in CMIP6/CF compliant output.
-# NCS, 12/2018
+""" Module for defining CCCma NEMO grids, reading NEMO netCDF and handing
+    over to CMOR for writing in CMIP6/CF compliant output.
+
+    NCS, 12/2018
+
+    TO DO:
+      - Implement proper masking of NEMO data (for land points). Currently var=0.0 is masked.
+      - Fix defintion of z-grid bounds
+      - Figure out where to determine if positive=up or down
+      - Implement addition "grid types", including "basin" and "oline" dimensions
+   
+"""
 import cmor             
 import xarray as xr
 import numpy as np
@@ -98,6 +107,7 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, positive='down',
         axes=[itime, idep, grid_id]
         varid = cmor.variable(cmorvar, cccunits, [itime, idep, grid_id])
     elif 'nav_lon' and 'nav_lat' and 'time_counter' in dr.coords and len(dr.nav_lon)>1:
+    # The >1 condition above is because even 1d timseries files have x,y defined for some reason.
     # Data contains x,y,t dimension
         axes=[itime, grid_id]
         print "2d x,y,t field"
@@ -109,13 +119,15 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, positive='down',
 
     varid = cmor.variable(cmorvar, cccunits, axes, positive=positive,
                           original_name=cccvar, history=ccchistory, 
-                          comment=ccccomment)
+                          comment=ccccomment, 
+                          missing_value=0.0 # this is a TERRIBLE assumption and should be replace with proper masking ASAP. But mostly works :).
+                         )
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Do the CMOR writing
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     for i in range(12): #len(dr.time_counter.values)):
         print "Writing time chunk", i
-        vardat = dr[cccvar][i,...].values     
+        vardat = dr[cccvar][i,...].values
         blist=[(dr.time_counter_bnds.values[i][0],dr.time_counter_bnds.values[i][1])]
         cmor.write(varid, vardat, 1, time_vals=dr.time_counter.values[i],
                    time_bnds=blist)
@@ -123,4 +135,4 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, positive='down',
 
 if __name__ == '__main__':
     #nemo_to_cmor('CMIP6_Omon.json', 'thetao', 'K', 'sc_rc2-hist_1980_2014_1m_grid_t_votemper.nc.001', 'votemper')
-    nemo_to_cmor('CMIP6_Oday.json', 'tos', 'degC', 'sc_rc2-hist_1980_2014_1d_grid_t_tos.nc.001', 'tos')
+    #nemo_to_cmor('CMIP6_Oday.json', 'tos', 'degC', 'sc_rc2-hist_1980_2014_1d_grid_t_tos.nc.001', 'tos')

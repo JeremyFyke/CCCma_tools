@@ -1,5 +1,16 @@
-# Try to parse the CCCma CMIP6 spreadsheet for use in CMORization
-# NCS 12/2018
+""" Parse the CCCma CMIP6 variable tables (spreadsheet) for use in CMORization   
+    Loop over rows in the table and call conversion functions.
+
+    NCS 12/2018
+
+    TO DO:
+    ------
+
+    - move from spreadsheet to json for storing values.
+    - implement parsing of experiment table and modification of cccma_user_input.json for each run/variable
+    - generalize to AGCM vars and improve coding
+
+"""
 
 import openpyxl as xp
 import os
@@ -8,12 +19,15 @@ import nmor
 import traceback
 
 def parse_varsheet(filename, cmor_table):
-    """ parse the spreadsheet and do some munging to extract only rows with variables
+    """ parse the spreadsheet and do some munging to extract only rows with variables.
+     
+        This is pretty hacky and should be replaced with json tables which can be stored
+        reasonably in git, unlike the binary spreadsheet.
     """
     wb = xp.load_workbook(filename, read_only=True, data_only=True)
     tab=wb[cmor_table] # example using Omon
     allrows=[[c.value for c in row] for row in tab.rows]
-    tabrows = [row for row in allrows if len(row) >5 and row[0] is not None and 'CMOR' not in                row[0] and row[6] is not None and row[7] is not None]
+    tabrows = [row for row in allrows if len(row) >5 and row[0] is not None and 'CMOR' not in row[0] and row[6] is not None and row[7] is not None]
     return wb, tabrows
 
 def convert_table(rowsvar, runid, cmor_table, datapath, cmorvars=None):
