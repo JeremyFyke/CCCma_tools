@@ -43,7 +43,6 @@ def convert_table(rowsvar, runid, cmor_table, datapath, cmorvars=None):
     if cmorvars:
         print cmorvars
         rowsvar = (row for row in rowsvar if str(row[0]) in cmorvars)
-
     # Loop over each row in the table, and try to do the CMORization
     for row in rowsvar:
         nrows+=1
