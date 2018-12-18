@@ -15,7 +15,7 @@ NCS, 12/2018 - updates for pycmor
 - setup the anaconda environment (`ncconv/bin/pycmor/ens-setup.sh`)
 - get the spreadsheet by executing `ncconv/tables/backup_google_spreadsheet1.py`, 
   which will place it in what ever directory the python script is executed from.
-- create a working directory (`WRK_DIR` and:
+- create a working directory (`WRK_DIR`) and:
     - link in the pycmor utilities from "`ncconv/bin/pycmor/*`" to your working directory
     - link in the cmor table directory into your working directory (`ncconv/cmor_tools/cmip6-cmor-tables`)
     - link the user json file into your directory (`ncconv/tables/cccma_user_input.json`)
