@@ -14,6 +14,6 @@ NCS, 12/2018 - updates for pycmor
 - get the spreadsheet (tables/backup_google_spreadsheet1.py)
 - link the pycmor utilities from "bin/pycmor/*" to your working directory
 - link the cmor table directory into your working directory (cmor_tools/cmip6-cmor-tables)
-- link the use static json file into your directory (tables/cccma_user_input.json)
+- link the user json file into your directory (tables/cccma_user_input.json)
 - Edit the callcp.sh script, defining parameters as appropriate and execute.
 - Examine the CMIP6 directory for output, and the log files for info & errors.
