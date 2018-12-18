@@ -1,0 +1,35 @@
+#
+# Driver program for converting CCCma data to CMORized NetCDF
+import argparse
+import parsess as ps
+
+# Add command line arguements
+parser = argparse.ArgumentParser()
+parser.add_argument("-r", "--runid", type=str, help="The runid to CMORize")
+parser.add_argument("-t", "--ctables", type=str, help="A whitespace separated list of the CMOR table(s) to process (e.g. Omon)")
+parser.add_argument("-c", "--cmorvars", type=str, help="A whitespace separated list of the CMOR variables to process (e.g. 'tos thetao')") 
+parser.add_argument("-p", "--tspath", type=str, help="Fullpath to timeseries file location")
+parser.add_argument("-s", "--spreadsheet", type=str, help="The CCCma variable table spreadsheet to use")
+ 
+args = parser.parse_args()
+
+# Split the space-separated cmor table input string into a list
+ctable_list = args.ctables.split(' ')
+cvars_list = args.cmorvars.split(' ') if args.cmorvars else None
+print 'cvars:', cvars_list
+
+for tab in ctable_list:
+    print tab
+    wb, tabrows = ps.parse_varsheet(args.spreadsheet, tab)
+    ps.convert_table(tabrows, args.runid, tab, args.tspath, cvars_list)
+
+## TODO
+# Check the timeseries path exists
+
+# Load the spreadsheet, check that the provided table names are valid and 
+# appear with values in the sheet
+
+# Check that the provided cmorvars are valid and exist in at least one of the tables.
+
+
+

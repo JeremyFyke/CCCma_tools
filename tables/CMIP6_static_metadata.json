@@ -2,26 +2,68 @@
            "_control_vocabulary_file": "CMIP6_CV.json",
            "_AXIS_ENTRY_FILE":         "CMIP6_coordinate.json",
            "_FORMULA_VAR_FILE":        "CMIP6_formula_terms.json",
-           "#_cmip6_option":           "used to trigger validation for CMIP6 only",
            "_cmip6_option":           "CMIP6",
 
+           "tracking_prefix":        "hdl:21.14100",
            "activity_id":            "CMIP",
 
+
+           "#output":                "Output Path where files are written",
+           "outpath":                "CMIP6",
+
+           "#experiment_id":         "CMIP6 valid experiment_ids are found in CMIP6_CV.json",
+           "experiment_id":          "piControl",
+           "sub_experiment_id":      "none",
+           "sub_experiment":         "none",
+
            "source_type":            "AOGCM",
+           "parent_mip_era":         "N/A",
            "mip_era":                "CMIP6",
            "calendar":               "365_day",
+
+           "realization_index":      "1",
+           "initialization_index":   "1",
+           "physics_index":          "1",
+           "forcing_index":          "1",
 
            "#contact ":              "Not required",
            "contact ":               "",
 
-           "institution":            "CCCma",
+           "#history":               "not required, supplemented by CMOR",
+           "history":                "Output from $runid",
+
+           "#comment":               "Not required",
+           "comment":                "",
+
+           "#references":            "Not required",
+           "references":             "Model described by 'CCCma et al., Geophysical Model Development Special issue on CanESM5'",
+
+           "grid":                   "ORCA1",
+           "grid_label":             "gn",
+           "nominal_resolution":     "100 km",
+
            "institution_id":         "CCCma",
+
+           "parent_experiment_id":   "piControl-spinup",
+           "parent_activity_id":     "CMIP6",
+           "parent_mip_era":         "CMIP6",
+
+           "parent_source_id":       "CanESM5",
+           "parent_time_units":      "days since 1970-01-01",
+           "parent_variant_label":   "r1i1p1f1",
+
+           "branch_method":          "Spin-up documentation",
+           "branch_time_in_child":   2310.0,
+           "branch_time_in_parent":  12345.0,
+
+           "#run_variant":           "Description of run variant (Recommended).",
+           "run_variant":            "",
 
            "#source_id":              "Model Source",
            "source_id":               "CanESM5",
 
            "#source":                "source title, first part is source_id",
-           "source":                 "CanESM5 (2017)",
+           "source":                 "CanESM5 (2018)",
 
            "_history_template":       "%s ;rewrote data to be consistent with <activity_id> for variable <variable_id> found in table <table_id>.",
            "#output_path_template":   "Template for output path directory using tables keys or global attributes",
