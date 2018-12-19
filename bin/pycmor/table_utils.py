@@ -17,6 +17,7 @@ import os
 import glob
 import nmor
 import traceback
+import xarray as xr
 
 def parse_varsheet(filename, cmor_table):
     """ parse the spreadsheet and do some munging to extract only rows with variables.
@@ -30,7 +31,7 @@ def parse_varsheet(filename, cmor_table):
     tabrows = [row for row in allrows if len(row) >5 and row[0] is not None and 'CMOR' not in row[0] and row[6] is not None and row[7] is not None]
     return wb, tabrows
 
-def convert_table(rowsvar, runid, cmor_table, datapath, cmorvars=None):
+def convert_table(rowsvar, runid, cmor_table, datapath, gridpath, cmorvars=None):
     """Loops over variables in a CMOR table and convert them
     
     Inputs:
@@ -38,6 +39,7 @@ def convert_table(rowsvar, runid, cmor_table, datapath, cmorvars=None):
         runid      (str)  : the runid being converted
         cmor_table (str)  : the cmore table to process
         datapath   (str)  : the path location to timeseries data
+        gridpath   (str)  : the path location to the grid file
         cmorvars   (list) : list of cmor variable names to process
     
     Outputs:
@@ -50,6 +52,8 @@ def convert_table(rowsvar, runid, cmor_table, datapath, cmorvars=None):
     notfound=0
     hardfail=0
     nrows=0
+    # Load the grid file
+    nemo_grid = xr.open_dataset(gridpath)
 
     # We (optionally) only want to process the variables listed in the
     # cmorvars argument (default is to do all). To achieve this, create
@@ -89,7 +93,8 @@ def convert_table(rowsvar, runid, cmor_table, datapath, cmorvars=None):
                              str(row[0]), 
                              str(row[8]),
                              found_ts_files[0],
-                             str(tsvarname), 
+                             str(tsvarname),
+                             nemo_grid,
                              positive='down',)
 #                             ccchistory=str(row[9]),
 #                             ccccomment=str(row[11])

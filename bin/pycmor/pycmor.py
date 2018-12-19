@@ -26,6 +26,7 @@ parser.add_argument("-r", "--runid", type=str, help="The runid to CMORize")
 parser.add_argument("-t", "--ctables", type=str, help="A whitespace separated list of the CMOR table(s) to process (e.g. Omon)")
 parser.add_argument("-c", "--cmorvars", type=str, help="A whitespace separated list of the CMOR variables to process (e.g. 'tos thetao')") 
 parser.add_argument("-p", "--tspath", type=str, help="Fullpath to timeseries file location")
+parser.add_argument("-g", "--gridpath", type=str, help="Fullpath to grid file location")
 parser.add_argument("-s", "--spreadsheet", type=str, help="The CCCma variable table spreadsheet to use")
 args = parser.parse_args()
 
@@ -37,8 +38,4 @@ cvars_list = args.cmorvars.split(' ') if args.cmorvars else None
 for tab in ctable_list:
     print tab
     wb, tabrows = tu.parse_varsheet(args.spreadsheet, tab)
-    tu.convert_table(tabrows, args.runid, tab, args.tspath, cvars_list)
-
-
-
-
+    tu.convert_table(tabrows, args.runid, tab, args.tspath, args.gridpath, cvars_list)
