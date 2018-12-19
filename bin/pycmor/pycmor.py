@@ -39,7 +39,7 @@ for tab in ctable_list:
     print tab
     try: 
         tab_dat = tu.get_vartab(args.vtabdir, tab)
-        tu.convert_table(tab_dat, args.runid, tab, args.tspath, cvars_list)
+        tu.convert_table(tab_dat, args.runid, tab, args.tspath, args.gridpath, cvars_list)
     except Exception as exc:
         print("Exception occured when extraction variable table for {} in {}\n Error output:".format(tab,args.vtabdir)) 
         print(traceback.format_exc())
