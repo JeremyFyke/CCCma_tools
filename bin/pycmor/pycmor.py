@@ -17,7 +17,7 @@
 
     -Check that the provided cmorvars are valid and exist in at least one of the tables.
 """
-import argparse
+import argparse, traceback
 import table_utils as tu
 
 # Add command line arguements
@@ -26,7 +26,7 @@ parser.add_argument("-r", "--runid", type=str, help="The runid to CMORize")
 parser.add_argument("-t", "--ctables", type=str, help="A whitespace separated list of the CMOR table(s) to process (e.g. Omon)")
 parser.add_argument("-c", "--cmorvars", type=str, help="A whitespace separated list of the CMOR variables to process (e.g. 'tos thetao')") 
 parser.add_argument("-p", "--tspath", type=str, help="Fullpath to timeseries file location")
-parser.add_argument("-s", "--spreadsheet", type=str, help="The CCCma variable table spreadsheet to use")
+parser.add_argument("-d", "--vtabdir", type=str, help="Fullpath to variable json tables")
 args = parser.parse_args()
 
 # Split the space-separated cmor table and variable input strings into lists
@@ -36,8 +36,14 @@ cvars_list = args.cmorvars.split(' ') if args.cmorvars else None
 # For each cmor table, parse the associated CCCma variable table and call the conversion scripts.
 for tab in ctable_list:
     print tab
-    wb, tabrows = tu.parse_varsheet(args.spreadsheet, tab)
-    tu.convert_table(tabrows, args.runid, tab, args.tspath, cvars_list)
+    try: 
+        tab_dat = tu.get_vartab(args.vtabdir, tab)
+    except Exception as e:
+        print("Exception occured when extraction variable table for {} in {}\n Error output:".format(tab,vtabdir)) 
+        print(traceback.exc())
+        print("skipping {}".format(tab))
+        continue
+    tu.convert_table(tab_dat, args.runid, tab, args.tspath, cvars_list)
 
 
 
