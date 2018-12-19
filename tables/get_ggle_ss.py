@@ -15,6 +15,9 @@ import openpyxl as xp
 import json
 
 
+#-----------------
+# Define Locations 
+#-----------------
 # URL of the google drive dir containing the spreadsheet to backup. 
 # This is used to find the file name, e.g. 'output_variables_not_in_piControl_priority123_dreq01.00.27_13Dec2018'.
 url_google_drive = 'https://drive.google.com/drive/u/1/folders/1UPZoy0oSWz3ZQPiH5twI1T5mWAzvpWNs'
@@ -24,13 +27,15 @@ url_google_drive = 'https://drive.google.com/drive/u/1/folders/1UPZoy0oSWz3ZQPiH
 url_google_sheet = 'https://docs.google.com/spreadsheets/d/1WAQHs70JMRw1VA8AEiP4QBv74m_k0EDapx29MxWdO84'
 
 # Directory in which to save the backup spreadsheet.
-backup_dir = '/HOME/rja/code/cmip6/cccma/google_spreadsheet_backups'
+backup_dir = '/home/rcs001/REPOS/ncconv/tables'
 
-# Directory in which to put the json files.
-json_dir = os.path.join(backup_dir, 'json')
+# Directory in which to put the variable json files.
+variable_dir = os.path.join(backup_dir, 'variable_tables')
 
-
-download_google_sheet 	= not True
+#----------
+# Set Flags
+#----------
+download_google_sheet 	= True
 
 export_sheet_as_json	= True
 
@@ -159,15 +164,15 @@ if export_sheet_as_json:
 				d_gs[miptable][v] = d
 
 	
-	if not os.path.isdir(json_dir): 
-		os.makedirs(json_dir)
-		os.chmod(json_dir, 0755)
+	if not os.path.isdir(variable_dir): 
+		os.makedirs(variable_dir)
+		os.chmod(variable_dir, 0755)
 	
 	l_miptable = sorted( d_gs.keys(), key=str.lower )
 	
 	for miptable in l_miptable:
 		jsonfile = 'CMIP6_' + miptable + '.json'
-		filepath = os.path.join(json_dir, jsonfile)
+		filepath = os.path.join(variable_dir, jsonfile)
 		
 		if add_json_metadata:
 			# Include info about where the json contents came from
