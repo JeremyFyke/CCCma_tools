@@ -1,0 +1,41 @@
+{
+  "_metadata_": {
+    "MIP table": "CF3hr", 
+    "Source file": "output_variables_piControl_priority123_dreq01.00.27_15Nov2018__BACKUP_19Dec2018_00h37m05sUTC.xlsx"
+  }, 
+  "psl": {
+    "CCCma NetCDF comment": null, 
+    "CCCma TS var name": "??", 
+    "CCCma check": null, 
+    "CCCma comment": null, 
+    "CCCma diag file": "??", 
+    "CCCma hist file": "3hr", 
+    "CCCma hist var frequency": "IS3HR=12 (for all)", 
+    "CCCma hist var names": "PMSL", 
+    "CCCma optional deck": "??", 
+    "CCCma target horizontal grid": null, 
+    "CCCma target vertical grid": null, 
+    "CCCma units": "Pa", 
+    "CF Standard Name": "air_pressure_at_mean_sea_level", 
+    "CMOR Name": "psl", 
+    "CMOR Name, any freq": "psl", 
+    "Long name": "Sea Level Pressure", 
+    "MIPs (requesting)": "  HighResMIP(1)", 
+    "Variable Name": "psl", 
+    "cell_measures": "area: areacella", 
+    "cell_methods": "area: mean time: point", 
+    "comment": "Sea level pressure", 
+    "description": "Sea Level Pressure", 
+    "dimensions": "longitude latitude time1", 
+    "frequency": "3hrPt", 
+    "modeling_realm": "atmos", 
+    "ok_max_mean_abs": null, 
+    "ok_min_mean_abs": null, 
+    "positive": null, 
+    "priority": 1.0, 
+    "type": "real", 
+    "units": "Pa", 
+    "valid_max": null, 
+    "valid_min": null
+  }
+}

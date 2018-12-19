@@ -13,28 +13,30 @@
 """
 
 import openpyxl as xp
+import json
 import os
 import glob
 import nmor
 import traceback
 
-def parse_varsheet(filename, cmor_table):
-    """ parse the spreadsheet and do some munging to extract only rows with variables.
-     
-        This is pretty hacky and should be replaced with json tables which can be stored
-        reasonably in git, unlike the binary spreadsheet.
+def get_vartab(vtabdir, cmor_table):
+    """ 
+        load the desired variable json table
     """
-    wb = xp.load_workbook(filename, read_only=True, data_only=True)
-    tab=wb[cmor_table] # example using Omon
-    allrows=[[c.value for c in row] for row in tab.rows]
-    tabrows = [row for row in allrows if len(row) >5 and row[0] is not None and 'CMOR' not in row[0] and row[6] is not None and row[7] is not None]
-    return wb, tabrows
+    # get table
+    table_fl    = "CMIP6_{}.json".format(cmor_table)
+    table_pth   = os.path.join(vtabdir,table_fl)
+    with open(table_pth) as jsf:
+        table = json.load(jsf)
+    print table
+    return table
 
-def convert_table(rowsvar, runid, cmor_table, datapath, cmorvars=None):
+def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
     """Loops over variables in a CCCma variable table and convert them
-    
+
     Inputs:
         rowsvar    (list) : list structure of the table, as returned by parse_varsheet
+        tab_dat    (dict) : nested dict containing dict for each variable row in the table
         runid      (str)  : the runid being converted
         cmor_table (str)  : the cmor table to process
         datapath   (str)  : the path location to timeseries data
@@ -47,6 +49,7 @@ def convert_table(rowsvar, runid, cmor_table, datapath, cmorvars=None):
 
     # Open a logfile, and ints for stats on failures
     logfile= open('pycmor-driver-log_' + runid + '_' + cmor_table + '.log',"w")
+    diagf_ndef=0
     notfound=0
     hardfail=0
     nrows=0
@@ -56,21 +59,26 @@ def convert_table(rowsvar, runid, cmor_table, datapath, cmorvars=None):
     # a generator with only the rows containing 'cmorvars', if it is defined
     if cmorvars:
         print cmorvars
-        rowsvar = (row for row in rowsvar if str(row[0]) in cmorvars)
+        tab_dat = { var : tab_dat[var] for var in cmorvars }
 
-    # Loop over each row in the table/generator, and try to do the CMORization
-    for row in rowsvar:
-        nrows+=1 # increment stats
-
+    # Loop over each row in the table, and try to do the CMORization
+    for var, row in tab_dat.iteritems():
+        # skip '_metadata_' row
+        if var == '_metadata_': continue
+        nrows+=1
         # Figure out which filename to look for and find it on disk
-        diagfile=row[7].replace(' ','').lower() # saved files are lowercase
-        tsvarname=row[6].replace(' ', '')       # invalid assumption that there is only one var per cell.
- 
-       # At this point add functionality to i. parse multiple var names and ii. run the
-       # optinal pre-processing deck. Also modify the below so that both NEMO and AGCM files
-       # will be found. (NCS).
+        #   - note: saved files in lowercase
+        diagfile=row['CCCma diag file']
+        if diagfile:
+            diagfile = diagfile.replace(' ','').lower() 
+        else:
+            logfile.write("Diag file not defined for {}\n\n".format(var))
+            diagf_ndef += 1
+            nrows -= 1
+            continue
 
-       fn='sc_{runid}_*_{diagfile}_{tsvarname}.nc*'.format(runid=runid, 
+        tsvarname=row['CCCma TS var name'].replace(' ', '')       # invalid assumption that there is only one var per cell.
+        fn='sc_{runid}_*_{diagfile}_{tsvarname}.nc*'.format(runid=runid, 
                                                             diagfile=diagfile,
                                                             tsvarname=tsvarname.lower())
         fp=os.path.join(datapath, fn)
@@ -81,7 +89,7 @@ def convert_table(rowsvar, runid, cmor_table, datapath, cmorvars=None):
         print ' '
         print '****************************************************************'
         print ' '  
-        print "Working on", row[0], tsvarname
+        print "Working on", var, tsvarname
 
         if found_ts_files:
         # If the ts file was found, try to CMORize it, catching exceptions
@@ -93,8 +101,8 @@ def convert_table(rowsvar, runid, cmor_table, datapath, cmorvars=None):
 
                 # call nemo_to_cmor with args from the variable table
                 nmor.nemo_to_cmor('CMIP6_' + cmor_table + '.json', 
-                             str(row[0]), 
-                             str(row[8]),
+                             str(var), 
+                             str(row['CCCma units']),
                              found_ts_files[0],
                              str(tsvarname), 
                              positive='down',)
@@ -105,17 +113,18 @@ def convert_table(rowsvar, runid, cmor_table, datapath, cmorvars=None):
             except Exception as exc:
                 print traceback.format_exc()
                 print exc
-                logfile.write("CMOR exception on " + row[0] + "\n\n")
+                logfile.write("CMOR exception on " + var + "\n\n")
                 hardfail+=1
         else:
             # the ts file was not found on disk, so log this.
-            logfile.write("TS file not found for " + row[0] + "\n\n")    
+            logfile.write("TS file not found for " + var + "\n\n")    
             notfound+=1
 
     stats='\n-----------------------------------------\n'
-    stats+='nrows:      {nrows}\n'.format(nrows=nrows)
-    stats+='not found:  {notfound}\n'.format(notfound=notfound) 
-    stats+='hard fails: {hardfail}\n'.format(hardfail=hardfail)
+    stats+='undefined diag files:           {diagf_ndef}\n\n'.format(diagf_ndef=diagf_ndef)
+    stats+='nrows with defined diag files:  {nrows}\n'.format(nrows=nrows)
+    stats+='not found:                      {notfound}\n'.format(notfound=notfound) 
+    stats+='hard fails:                     {hardfail}\n'.format(hardfail=hardfail)
     logfile.write(stats)
     logfile.close()
 
