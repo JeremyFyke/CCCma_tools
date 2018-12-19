@@ -9,7 +9,7 @@
     - move from spreadsheet to json for storing values.
     - implement parsing of experiment table and modification of cccma_user_input.json for each run/variable
     - generalize to AGCM vars and improve coding
-
+    - implement execution of "optional deck", including processing of mulitple variables into one.
 """
 
 import openpyxl as xp
@@ -23,24 +23,24 @@ def get_vartab(vtabdir, cmor_table):
     """ 
         load the desired variable json table
     """
-
     # get table
     table_fl    = "CMIP6_{}.json".format(cmor_table)
     table_pth   = os.path.join(vtabdir,table_fl)
     with open(table_pth) as jsf:
         table = json.load(jsf)
+    print table
     return table
 
 def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
-    """Loops over variables in a CMOR table and convert them
-    
+    """Loops over variables in a CCCma variable table and convert them
+
     Inputs:
         rowsvar    (list) : list structure of the table, as returned by parse_varsheet
         tab_dat    (dict) : nested dict containing dict for each variable row in the table
         runid      (str)  : the runid being converted
-        cmor_table (str)  : the cmore table to process
+        cmor_table (str)  : the cmor table to process
         datapath   (str)  : the path location to timeseries data
-        cmorvars   (list) : list of cmor variable names to process
+        cmorvars   (list) : optional list of cmor variable names to process
     
     Outputs:
         stderr/stdout from CMOR
@@ -60,6 +60,7 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
     if cmorvars:
         print cmorvars
         tab_dat = { var : tab_dat[var] for var in cmorvars }
+
     # Loop over each row in the table, and try to do the CMORization
     for var, row in tab_dat.iteritems():
         # skip '_metadata_' row
@@ -75,6 +76,7 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
             diagf_ndef += 1
             nrows -= 1
             continue
+
         tsvarname=row['CCCma TS var name'].replace(' ', '')       # invalid assumption that there is only one var per cell.
         fn='sc_{runid}_*_{diagfile}_{tsvarname}.nc*'.format(runid=runid, 
                                                             diagfile=diagfile,

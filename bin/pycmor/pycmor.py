@@ -13,7 +13,7 @@
     - Check the timeseries path exists
 
     - Load the spreadsheet, check that the provided table names are valid and 
-    appear with values in the sheet
+      appear with values in the sheet
 
     -Check that the provided cmorvars are valid and exist in at least one of the tables.
 """
@@ -38,12 +38,13 @@ for tab in ctable_list:
     print tab
     try: 
         tab_dat = tu.get_vartab(args.vtabdir, tab)
-    except Exception as e:
-        print("Exception occured when extraction variable table for {} in {}\n Error output:".format(tab,vtabdir)) 
-        print(traceback.exc())
+        tu.convert_table(tab_dat, args.runid, tab, args.tspath, cvars_list)
+    except Exception as exc:
+        print("Exception occured when extraction variable table for {} in {}\n Error output:".format(tab,args.vtabdir)) 
+        print(traceback.format_exc())
         print("skipping {}".format(tab))
         continue
-    tu.convert_table(tab_dat, args.runid, tab, args.tspath, cvars_list)
+
 
 
 
