@@ -13,9 +13,10 @@
 import cmor             
 import xarray as xr
 import numpy as np
+import warnings
 
 def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid, positive='down',
-                 ccchistory=None, ccccomment=None):
+                 ccchistory=None, ccccomment=None, strictfail = False):
     """Read a CCCma timeseries, define grids, and pass to CMOR
 
        Inputs:
@@ -28,11 +29,13 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid, positiv
           positive   (str)    : 'up' or 'down' for fluxes
           ccchistory (str)    : Operations on original vars to get the cccvar
           ccccomment (str)    : Additional comments
+          strictfail (bool)   : Any warnings lead to an exception
       Outputs:
           CMOR output is written to stdout/stderr
           If successfull, the CMORized file will appear in the CMIP6 directory.
     """
 
+    misval = -1.e20 # Set the missing value to use for masked variable
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Load & setup CMOR tables
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -96,7 +99,7 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid, positiv
     elif not has_x and not has_y and not has_z:
         field_type = 'timeseries'
     else:
-        raise Exception("Unknown field type")
+        raise_error("Unknown field type")
 
     # Determine which grid this variable lives on
     hor_stagger = None
@@ -108,7 +111,7 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid, positiv
         else:
             hor_stagger = deduce_horizontal_stagger(cmorvar, cccts, has_z)        
 
-     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+    #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Define grid & variable using CMOR table properties
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # TODO:
@@ -135,13 +138,17 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid, positiv
         grid_id = cmor.grid([ilat, ilon], lat_coords, lon_coords)
 
     if has_z:
-        depth_coords = dr.depth_var.values # depths
-        # This next part needs some work
-        # For a t-grid, the cell bounds are top and bottom interface of the column
-        # For a w-grid it should be the t-grid shited by one?
+        # Note here that the bottom level of all files is identically 0.
+        depth_coords = dr.depth_var.values[:-1] # depths
+        # For a t-grid, the cell bounds are top and bottom interface (w-points)
+        if   vertical_stagger == 'w':
+            cell_bounds = np.append(0.,nemo_grid['gdept_0'][0,-1])
+        elif vertical_stagger == 't':
+            cell_bounds = np.append(0.,nemo_grid['gdepw_0'][0,-1])
+
         idep = cmor.axis(table_entry='depth_coord',
                          units='m', coord_vals=depth_coords,
-                         cell_bounds=np.append(0.,depth_coords[-1])
+                         cell_bounds=np.append(0.,cell_bounds)
 
     # Time axis
     cmor.set_table(tables[1]) # the actual CMOR table being used, e.g. Omon
@@ -156,13 +163,16 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid, positiv
 
     varid = cmor.variable(cmorvar, cccunits, axes, positive=positive,
                           original_name=cccvar, history=ccchistory, 
-                          comment=ccccomment, missing_value=-1.e20)
+                          comment=ccccomment, missing_value=misval)
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Do the CMOR writing
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     for i in range(12): #len(dr.time_counter.values)):
         print "Writing time chunk", i
         vardat = dr[cccvar][i,...].values
+        vardat = apply_mask(vardat, hor_stagger, ver_stagger, nemo_grid, field_type)
+        if has_z: # Remove the bottom layer
+            vardat = vardat[:-1,...]
         blist=[(dr.time_counter_bnds.values[i][0],dr.time_counter_bnds.values[i][1])]
         cmor.write(varid, vardat, 1, time_vals=dr.time_counter.values[i],
                    time_bnds=blist)
@@ -175,52 +185,63 @@ def deduce_horizontal_stagger(variable, filename, has_z):
        model. For a 3d variable a second consistency check is done by ensuring that the last letter
        of the 'depth' variable denotes the same grid.
     """
+    stagger = dict.from_keys( ['filename','depthname','longname'], None )
     ## First see if we can deduce the grid from the filename
     # Define the filenames corresponding to the t, u, and v points
     t_grid_names = ['grid_t', 'grid_w', 'ptrc_t', 'diad_t']
     u_grid_names = ['grid_u']
     v_grid_names = ['grid_v']
     f_grid_names = [None]
-    stagger_from_name = None
-
     # Check to see if the filename matches any of the known grid conventions
     for file_id in t_grid_names:
         if file_id in filename:
-            stagger_from_name = 't'
+            stagger['filename'] = 't'
             break
     for file_id in u_grid_names:
         if file_id in filename:
-            stagger_from_name = 'u'
+            stagger['filename'] = 'u'
             break
     for file_id in v_grid_names:
         if file_id in filename:
-            stagger_from_name = 'v'
+            stagger['filename'] = 'v'
             break
     for file_id in f_grid_names:
         if file_id in filename:
-            stagger_from_name = 'f'
+            stagger['filename'] = 'f'
             break
-
-    # NEMO appends a u, v, t, or w to the vertical coordinate 'depth' depending on the variable type
+    ## If a 3d variable, try to determine stagger from the name of the depth variable
     depth_names = ['deptht','depthu','depthv','depthw']
-    stagger_from_depth = None
     if has_z:
         for depth_name in depth_names:
             if depth_name in coords:
-                stagger_from_depth = depth_name[-1]
+                stagger['depthname'] = depth_name[-1]
                 # depthw seems like it always corresponds to the horizontal t-point
-                if stagger_from_depth = 'w':
-                    stagger_from_depth = 't':
+                if stagger['depthname'] = 'w':
+                    stagger['depthname'] = 't':
                 break
 
-    # Do some sanity checking
-    if stagger_from_name is None and stagger_from_depth is None:
-        raise Exception("Could not determine horizontal staggering of variable")
-    if stagger_from_name is not None and stagger_from_depth is not None:
-        if stagger_from_name != stagger_from_depth:
-            raise Exception(
-                          "Horizontal staggering inconsistent between depth variable and filename"
-                           )
+    ## Lastly check to see if we can figure out the stagger from the long name of the variable
+    longnames = [ cmorvar[var].attrs['long_name'].short() for var in cmorvar.variables 
+                                                          if long_name in cmorvar[var].attrs ]
+    u_keywords = ['eastward',  'i-axis', 'u point']
+    v_keywords = ['northward', 'j-axis', 'v point']
+    for longname in longnames:
+        if any( [ key in longname for key in u_keywords ] ):
+            stagger['longname'] = 'u'
+        if any( [ key in longname for key in v_keywords ] ):
+            stagger['longname'] = 'v'
+
+    # Return any of the staggering methods that are not none and then do some sanity checking
+    stagger_returns = [ stagger_name for stagger_name in stagger if stagger_name is not none ]
+    if len( stagger_returns ) == 0:
+        raise_error("Horizontal stagger not determined, default to t", 'WARNING', strictfail)
+        horizontal_stagger = 't'
+    elif len(stagger_returns) > len(set(stagger_returns)):
+        for i in stagger:
+            print i, stagger[i]
+        raise_error("Horizontal stagger inconsistent between methods")
+    else: # All the methods are consistent
+        horizontal_stagger = stagger_returns[0]
 
     return horizontal_stagger
 
@@ -239,7 +260,60 @@ def deduce_vertical_stagger(variable, filename):
         vertical_stagger = 'w'
     else:
         vertical_stagger = 't'
-    return vertical_stagger
+
+return vertical_stagger
+
+def apply_mask(vardat, horizontal_stagger, vertical_stagger, nemo_grid, field_type, misval = -1.e20):
+    """
+    Figure out which mask to use and set masked places to misval
+    Inputs:
+        vardat             (numpy array) : Actual unmasked data
+        horizontal_stagger (str)         : Horizontal grid of the variable
+        vertical_stagger   (str)         : Vertical grid of the variable
+        nemo_grid          (xarray data) : Contains nemo grid from mesh_mask file
+        field_type         (str)         : Type of field to be masked
+        misval             (real)        : Missing value to use for masked fields
+    Outputs:
+        var_masked         (real)        : Array with masked value set to misval
+    """
+    if   field_type == 'timeseries':
+        return vardat
+    elif field_type in ['x-section', 'y-section']:
+        # We don't have a good way to deal with this other than assuming that 0. is a missing value
+        return np.where( vardat == 0., misval, vardat )
+    elif field_type == '2d':
+        if  horizontal_stagger == 't':
+            mask = nemo_grid['tmask'][0,0,...].values()
+        elif horizontal_stagger == 'u':
+            mask = nemo_grid['umask'][0,0,...].values()
+        elif horizontal_stagger == 'v':
+            mask = nemo_grid['vmask'][0,0,...].values()
+    elif field_type == '3d':
+        if  horizontal_stagger == 't':
+            mask = nemo_grid['tmask'][0,...].values()
+        elif horizontal_stagger == 'u':
+            mask = nemo_grid['umask'][0,...].values()
+        elif horizontal_stagger == 'v':
+            mask = nemo_grid['vmask'][0,...].values()
+
+    return np.where( mask == 0., misval, vardat )
+
+def raise_error(message, err_type = 'WARNING', strictfail = False):
+    """
+    Raise an error or a warning with the option to allow all warnings to be exceptions
+    Inputs:
+        message    (str)  : A message string explaining the reason for failure
+        err_type   (str)  : Can be FATAL or WARNING
+        strictfail (bool) : If true, all warnings treated as fatal
+    """
+    err_type = err_type.upper()
+    if strictfail or err_type == 'FATAL':
+        raise Exception(message)
+    elif err_type == 'WARNING':
+        warnings.warn(message)
+    else:
+        raise Exception("Unknown error type: %s in raise_error" % err_type)
+    return
 
 if __name__ == '__main__':
     nemo_to_cmor('CMIP6_Omon.json', 'thetao', 'K', 'sc_rc2-hist_1980_2014_1m_grid_t_votemper.nc.001', 'votemper')
