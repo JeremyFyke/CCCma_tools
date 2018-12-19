@@ -13,7 +13,7 @@
     - Check the timeseries path exists
 
     - Load the spreadsheet, check that the provided table names are valid and 
-    appear with values in the sheet
+      appear with values in the sheet
 
     -Check that the provided cmorvars are valid and exist in at least one of the tables.
 """

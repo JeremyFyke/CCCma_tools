@@ -9,7 +9,7 @@
     - move from spreadsheet to json for storing values.
     - implement parsing of experiment table and modification of cccma_user_input.json for each run/variable
     - generalize to AGCM vars and improve coding
-
+    - implement execution of "optional deck", including processing of mulitple variables into one.
 """
 
 import openpyxl as xp
@@ -31,14 +31,14 @@ def parse_varsheet(filename, cmor_table):
     return wb, tabrows
 
 def convert_table(rowsvar, runid, cmor_table, datapath, cmorvars=None):
-    """Loops over variables in a CMOR table and convert them
+    """Loops over variables in a CCCma variable table and convert them
     
     Inputs:
         rowsvar    (list) : list structure of the table, as returned by parse_varsheet
         runid      (str)  : the runid being converted
-        cmor_table (str)  : the cmore table to process
+        cmor_table (str)  : the cmor table to process
         datapath   (str)  : the path location to timeseries data
-        cmorvars   (list) : list of cmor variable names to process
+        cmorvars   (list) : optional list of cmor variable names to process
     
     Outputs:
         stderr/stdout from CMOR
@@ -57,13 +57,20 @@ def convert_table(rowsvar, runid, cmor_table, datapath, cmorvars=None):
     if cmorvars:
         print cmorvars
         rowsvar = (row for row in rowsvar if str(row[0]) in cmorvars)
-    # Loop over each row in the table, and try to do the CMORization
+
+    # Loop over each row in the table/generator, and try to do the CMORization
     for row in rowsvar:
-        nrows+=1
+        nrows+=1 # increment stats
+
         # Figure out which filename to look for and find it on disk
         diagfile=row[7].replace(' ','').lower() # saved files are lowercase
         tsvarname=row[6].replace(' ', '')       # invalid assumption that there is only one var per cell.
-        fn='sc_{runid}_*_{diagfile}_{tsvarname}.nc*'.format(runid=runid, 
+ 
+       # At this point add functionality to i. parse multiple var names and ii. run the
+       # optinal pre-processing deck. Also modify the below so that both NEMO and AGCM files
+       # will be found. (NCS).
+
+       fn='sc_{runid}_*_{diagfile}_{tsvarname}.nc*'.format(runid=runid, 
                                                             diagfile=diagfile,
                                                             tsvarname=tsvarname.lower())
         fp=os.path.join(datapath, fn)
