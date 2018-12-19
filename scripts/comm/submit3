@@ -535,9 +535,15 @@ if [ "$continue" = 'yes' ] ; then
 
         (chmod g+r jobfile || : )
         [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold && sleep 2 || : ; touch $string_dir/.${job}_hold ; sleep 1
-        cp -p jobfile $string_dir/.${job}_hold
-        [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 1 || : 
-        mv $string_dir/.${job}_hold $string_dir/$job
+        cp -p jobfile $string_dir/.${job}_hold && ExtSts=$? || ExtSts=$?
+        if [ $ExtSts -eq 0 ] ; then
+         [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 1 || :
+         mv $string_dir/.${job}_hold $string_dir/$job
+        else
+         echo "Submit3 - problem detected in --> cp -p jobfile $string_dir/.${job}_hold <--"
+         echo "          process will terminate leaving jobfile in `pwd`"
+         exit 1
+        fi
     else
       [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 2 || : 
       # mv jobfile $CCwd/end_auto
@@ -629,11 +635,20 @@ if [ "$continue" = 'yes' ] ; then
 
         (chmod g+r job_string || : )
         # mv job_string $string_dir/.${job}_hold
-        [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold && sleep 2 || :  ; touch $string_dir/.${job}_hold ; cp -p job_string $string_dir/.${job}_hold ; \rm job_string
-        [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 2 || : 
-        mv $string_dir/.${job}_hold $string_dir/$job
-        #  * Delete the updating signal file.
-        (\rm -f $string_dir/.${job}_updtng || : )
+        [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold && sleep 2 || :  ; touch $string_dir/.${job}_hold ;
+        cp -p job_string $string_dir/.${job}_hold && ExtSts=$? || ExtSts=$?
+        if [ $ExtSts -eq 0 ] ; then
+         \rm job_string
+         [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 2 || :
+         mv $string_dir/.${job}_hold $string_dir/$job
+         #  * Delete the updating signal file.
+         (\rm -f $string_dir/.${job}_updtng || : )
+        else
+         echo "Submit3 - problem detected in --> cp -p job_string $string_dir/.${job}_hold <--"
+         echo "          process will terminate leaving job_string in `pwd`"
+         echo "          and skipping removal of $string_dir/.${job}_updtng"
+         exit 1
+        fi
 
       else
         \rm $string_dir/$job
@@ -806,7 +821,12 @@ end_of_awk_script
  fi
 
  touch job.info01
- cat job.info0 | sed -e 's/#.*$//' -e '/^ *set /d' -e '/^ *\. /d' | sed -e '/^ *$/d' >> job.info01
+ DelBndLn=`cat job.info0 | sed -n '/^#!/=' | tail -1`
+ if [ -n "$DelBndLn" ] ; then
+  cat job.info0 | sed -e "1,${DelBndLn}d" | sed -e 's/#.*$//' -e '/^ *set /d' -e '/^ *\. /d' | sed -e '/^ *$/d' >> job.info01
+ else
+  cat job.info0 | sed -e 's/#.*$//' -e '/^ *set /d' -e '/^ *\. /d' | sed -e '/^ *$/d' >> job.info01
+ fi
  mv job.info01 job.info0
  if [ -s job.info0 ] ; then
 
@@ -1848,7 +1868,8 @@ fi
 touch $jobname
 if [ "$create_string_now" = 'yes' ] ; then
  [ -f $string_dir/${crawork}_string ] && \rm -f $string_dir/${crawork}_string && sleep 2 || : ; touch $string_dir/${crawork}_string ; sleep 1
- ( cat begin2 jobfile | sed 's/\/bin\/sh/\/bin\/bash/g' | sed 's/\/bin\/bsh/\/bin\/sh/g' ) >> $string_dir/${crawork}_string 2>/dev/null
+ # ( cat begin2 jobfile | sed 's/\/bin\/sh/\/bin\/bash/g' | sed 's/\/bin\/bsh/\/bin\/sh/g' ) >> $string_dir/${crawork}_string 2>/dev/null
+ ( cat jobfile | sed 's/\/bin\/sh/\/bin\/bash/g' | sed 's/\/bin\/bsh/\/bin\/sh/g' ) >> $string_dir/${crawork}_string 2>/dev/null
  ( cat begin* end* | sed 's/\/bin\/sh/\/bin\/bash/g' ) >> $jobname 2>/dev/null
  # echo "---- jobname file:" ; cat $jobname ; echo " ---- "
 else
