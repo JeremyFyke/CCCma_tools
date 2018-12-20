@@ -6,8 +6,8 @@
     TO DO:
     ------
 
-    - move from spreadsheet to json for storing values.
-    - implement parsing of experiment table and modification of cccma_user_input.json for each run/variable
+    - add variable specific modifications to 'create_user_table'
+    - add branch time field consideration to 'set_exp_info'
     - generalize to AGCM vars and improve coding
     - implement execution of "optional deck", including processing of mulitple variables into one.
 """
@@ -19,9 +19,17 @@ import glob
 import nmor
 import traceback
 
+
 def get_vartab(vtabdir, cmor_table):
     """ 
         load the desired variable json table
+
+        Inputs:
+            vtabdir     (str)   : absolute path of directory containing the variable json tables
+            cmor_table  (str)   : cmor table identifier
+
+        Outputs:
+            table       (dict)  : dictionary containing the desired variable table data
     """
     # get table
     table_fl    = "CMIP6_{}.json".format(cmor_table)
@@ -35,7 +43,6 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:
-        rowsvar    (list) : list structure of the table, as returned by parse_varsheet
         tab_dat    (dict) : nested dict containing dict for each variable row in the table
         runid      (str)  : the runid being converted
         cmor_table (str)  : the cmor table to process
@@ -48,11 +55,11 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
     """
 
     # Open a logfile, and ints for stats on failures
-    logfile= open('pycmor-driver-log_' + runid + '_' + cmor_table + '.log',"w")
-    diagf_ndef=0
-    notfound=0
-    hardfail=0
-    nrows=0
+    logfile     = open('pycmor-driver-log_' + runid + '_' + cmor_table + '.log',"w")
+    diagf_ndef  = 0
+    notfound    = 0
+    hardfail    = 0
+    nrows       = 0
 
     # We (optionally) only want to process the variables listed in the
     # cmorvars argument (default is to do all). To achieve this, create
@@ -72,9 +79,10 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
         if diagfile:
             diagfile = diagfile.replace(' ','').lower() 
         else:
+            # update stats and skip
             logfile.write("Diag file not defined for {}\n\n".format(var))
-            diagf_ndef += 1
-            nrows -= 1
+            diagf_ndef  += 1
+            nrows       -= 1
             continue
 
         tsvarname=row['CCCma TS var name'].replace(' ', '')       # invalid assumption that there is only one var per cell.
@@ -99,13 +107,18 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
             # but prevent the code from stopping due to an
             # error in one variable
 
+                # create user table and get name of generated json file
+                user_f, setusertab_err = create_user_table(runid, row) 
+                logfile.write(setusertab_err)
+
                 # call nemo_to_cmor with args from the variable table
                 nmor.nemo_to_cmor('CMIP6_' + cmor_table + '.json', 
                              str(var), 
                              str(row['CCCma units']),
                              found_ts_files[0],
                              str(tsvarname), 
-                             positive='down',)
+                             positive='down',
+                             user_f=user_f)
 #                             ccchistory=str(row[9]),
 #                             ccccomment=str(row[11])
 #                            )
@@ -128,4 +141,172 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
     logfile.write(stats)
     logfile.close()
 
+def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
+    """
+        Using the variable table, experiment table, and default cccma_user_input.json table
+        create custom user table for this variable.
 
+        Inputs:
+            runid           (str)   : runid for the experiment that produced the data
+            vardat          (dict)  : dictionary containing information for the specified variable (should come from variable table)
+            user_f_template (str)   : default file used as template for the user table (information from exp and var tables will
+                                        be used to modify some of these values)
+
+        Outputs:
+            user_f_output   (str)   : modified user json filename
+            err_log         (str)   : log of errors that occur during the process
+
+        To Do:
+            - Add variable info to table
+    """
+    err_log = ""
+
+    # define user name
+    user_f_output = "cccma_{runid}_{CMORname}_user_input.json".format(
+                        runid=runid, CMORname=vardat['CMOR Name'])
+
+    # get template data
+    with open(user_f_template, 'r') as f:
+        user_tab = json.load(f)
+
+    # replace with pertinent experiment info
+    user_tab, setexp_err = set_exp_info(user_tab, runid)
+    err_log += setexp_err
+
+    # replace with pertinent variable info
+    #******** ADD ***********# 
+
+    # write new file
+    with open(user_f_output, 'w') as f:
+        json.dump(user_tab,f)
+
+    return user_f_output, err_log
+
+def set_exp_info(user_tab, runid, exptable='cmip6_experiment.txt'):
+    """
+        Take in an existing user table and replace values with information defined in experiment table
+
+        Inputs:
+            user_tab            (dict)  : dictionary containing the user table info to be modified
+            runid               (str)   : runid for the experiment that produced the data
+            exptable            (str)   : absolute file name of the table containing info for CCCma experiments
+
+        Outputs:
+            updated_user_tab    (dict)  : dictionary containing the updated user table
+            err_log             (str)   : string that contains error logging
+
+        To Do:
+            - Add Branch Time info to table
+    """
+
+    # define trivial key pairs to be replaced in new user table
+    #   keys    : user table keys to be replaced
+    #   values  : experiment info to set in user table
+    replace_dict = {
+        'activity_id'   : 'Activity ID',
+        'experiment_id' : 'Experiment ID',
+        'source_id'     : 'Source ID',
+        'run_variant'   : 'Variant Info',
+        'comment'       : 'Comment',
+                    }
+
+    # define variant info tuple
+    variant_indices = [ ('realization_index','r'),
+                        ('initialization_index','i'),
+                        ('physics_index','p'),
+                        ('forcing_index','f') ]
+
+    # init error log and updated user table
+    err_log = ""
+    updated_user_tab = user_tab.copy()
+
+    #=========================
+    # extract experiment info
+    #=========================
+    expdict = parse_exptable(exptable)
+    try:
+        runid_dat = expdict[runid]
+    except KeyError as exc:
+        err_log += "Runid {} not found in {}\n".format(runid,exptable)   
+        err_log += "\t Not setting experiment info\n\n"
+        return updated_user_tab, err_log
+
+    #============================
+    # execute simple replacements
+    #============================
+    for user_key, exp_key in replace_dict.iteritems():
+        updated_user_tab[user_key] = runid_dat[exp_key]    
+
+    #=====================================
+    # perform "more involved" replacements
+    #=====================================
+    # realization, initialization, physics, forcing
+    expvariant = runid_dat['Variant Label']
+    for var_inf in variant_indices:
+        ind = expvariant.split(var_inf[1])[1][0]
+        updated_user_tab[var_inf[0]] = ind
+
+    # parent experiment ID and variant lable
+    parent_runid = runid_dat['Parent Run ID']
+    if not parent_runid == 'none':
+        try: 
+            parent_expID    = expdict[parent_runid]['Experiment ID']
+            parent_varlbl   = expdict[parent_runid]['Variant Label']
+            updated_user_tab['parent_experiment_id'] = parent_expID
+            updated_user_tab['parent_variant_label'] = parent_varlbl
+        except KeyError as exc:
+            err_log += "Parent runid {} not found in {}\n".format(parent_runid,exptable)
+            err_log += "Failed to set 'parent_experiment_id' and 'parent_variant_label' in user table\n\n"
+
+    # **** ADD BRANCH TIME INFO ***** #
+
+    #===========================
+    # add CCCma specific fields 
+    #===========================
+    # runid and parent runid
+    updated_user_tab['CCCma_runid']         = runid
+    updated_user_tab['CCCma_parent_runid']  = parent_runid
+
+    return updated_user_tab, err_log
+
+def parse_exptable(exptable):
+    """
+        parse the pipe delimited experiment table turning it into a nested dictionary
+        where the first key represents the runid.
+
+        Inputs:
+            exptable    (str)   : absolute location of the pipe delimieted experiment table
+
+        Ouputs:
+            expdict     (dict)  : dictionary of the data contained in exptable
+    """
+    #--- get experiment table
+    with open(exptable,'r') as f:
+        table = f.readlines()
+
+    #--- parse out column names
+    # skip first and last entries in split list, which are null entries
+    cnames_tmp = table[0].strip().split('|')[1:-1]
+    cnames = [ cname.strip() for cname in cnames_tmp ]
+
+    #--- create experiment dictionary
+    expdict = {}
+    for row in table[1:]: 
+        runid_dict      = {}
+        row_entries_tmp = row.strip().split('|')[1:-1]
+        row_entries     = [ entry.strip() for entry in row_entries_tmp ]
+        
+        # if row in empty, skip
+        if not row_entries: continue
+
+        # loop over row entries and create dictionary for desired runid
+        for key,entry in zip(cnames,row_entries):
+            # skip runid
+            if key == 'Run ID': 
+                runid = entry
+                continue
+            runid_dict[key] = entry
+
+        # insert into expdict
+        expdict[runid] = runid_dict
+    return expdict
