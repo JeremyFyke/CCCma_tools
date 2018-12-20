@@ -28,7 +28,6 @@ def get_vartab(vtabdir, cmor_table):
     table_pth   = os.path.join(vtabdir,table_fl)
     with open(table_pth) as jsf:
         table = json.load(jsf)
-    print table
     return table
 
 def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
@@ -73,7 +72,7 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
         else:
             logfile.write("Diag file not defined for {}\n\n".format(var))
             diagf_ndef += 1
-            nrows -= 1
+            nrows -= 1 
             continue
 
         tsvarname=row['CCCma TS var name'].replace(' ', '')       # invalid assumption that there is only one var per cell.
@@ -87,13 +86,12 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
         # find the NEMO mesh mask file
         # mc_rc2-hist-002_2014_m01_mesh_mask.nc 
         fn='mc_{runid}_*_mesh_mask.nc*'.format(runid=runid, 
-                                                            diagfile=diagfile,
-                                                            tsvarname=tsvarname.lower())
+                                               diagfile=diagfile,
+                                               tsvarname=tsvarname.lower())
         fp=os.path.join(datapath, fn)     
         gridpath=glob.glob(fp)
-
         if gridpath:
-            gridpath=gridpath[0] # location on disk of any matched
+            gridpath=gridpath[0] 
         else:
             logfile.write("Could not find NEMO mesh mask file: " + fp)
  
@@ -119,10 +117,10 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
                              found_ts_files[0],
                              str(tsvarname),
                              gridpath,
-                             positive='down',)
-#                             ccchistory=str(row[9]),
-#                             ccccomment=str(row[11])
-#                            )
+                             positive='down',
+                             ccchistory=str(row['CCCma optional deck']),
+                             ccccomment=str(row['CCCma comment'])
+                            )
 
             except Exception as exc:
                 print traceback.format_exc()
