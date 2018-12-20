@@ -89,10 +89,14 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
         fn='mc_{runid}_*_mesh_mask.nc*'.format(runid=runid, 
                                                             diagfile=diagfile,
                                                             tsvarname=tsvarname.lower())
-        fp=os.path.join(datapath, fn)
-        print fp
-        gridpath=glob.glob(fp)[0] # location on disk of any matched
-        
+        fp=os.path.join(datapath, fn)     
+        gridpath=glob.glob(fp)
+
+        if gridpath:
+            gridpath=gridpath[0] # location on disk of any matched
+        else:
+            logfile.write("Could not find NEMO mesh mask file: " + fp)
+ 
         # Control prints to stdout
         print '\n\n\n'
         print ' '
