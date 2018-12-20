@@ -36,7 +36,6 @@ def get_vartab(vtabdir, cmor_table):
     table_pth   = os.path.join(vtabdir,table_fl)
     with open(table_pth) as jsf:
         table = json.load(jsf)
-    print table
     return table
 
 def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
