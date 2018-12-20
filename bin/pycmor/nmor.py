@@ -15,8 +15,8 @@ import xarray as xr
 import numpy as np
 import warnings
 
-def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid, positive='down',
-                 ccchistory=None, ccccomment=None, strictfail_in = False):
+def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid_file, 
+                 positive='down', ccchistory=None, ccccomment=None, strictfail_in = False):
     """Read a CCCma timeseries, define grids, and pass to CMOR
 
        Inputs:
@@ -25,7 +25,7 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid, positiv
           cccunits   (str)    : Units of the data provided in cccts/cccvar (e.g. 'K').
           cccts      (str)    : filename (or fullpath) of the nemo netcdf timeseries.
           cccvar     (str)    : The CCCma variable name, as found in the cccts file.
-          nemo_grid  (xarray) : Dataset with grid-related variables
+          nemo_grid  (str)    : Specifies the grid ("mesh_mask") file to use
           positive   (str)    : 'up' or 'down' for fluxes
           ccchistory (str)    : Operations on original vars to get the cccvar
           ccccomment (str)    : Additional comments
@@ -59,6 +59,9 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid, positiv
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Open NEMO file and parse grid dimensions
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+    # Load the NEMO grid definition file
+    nemo_grid = xr.open_dataset(nemo_grid_file)
+
     # Load the grid dimension data from NEMO time-series (cccts file) using xarray
     # Actual data and times will be read later
     dr = xr.open_dataset(cccts, decode_times=False)

@@ -12,12 +12,10 @@ vtabdir='/home/rcs001/REPOS/ncconv/tables/variable_tables'
 
 # This is the location of the timeseries data on disk.
 datapath='/space/hall2/sitestore/eccc/crd/ccrn/users/cpd103/rc2-hist/data/retrieve_ocean_1980_2014/'
-# Path to the NEMO grid
-gridpath='/space/hall2/sitestore/eccc/crd/ccrn/users/cpd103/rc2-hist/data/mc_rc2-hist-002_2014_m01_mesh_mask.nc'
 
 # Define the table, and call the pycmor module with python, send stdout/err to a logfile
 cmor_table='SImon'
-python pycmor.py -r $runid -t $cmor_table -p $datapath -d $vtabdir -g $gridpath > cmor-${cmor_table}.log 2>&1
+python pycmor.py -r $runid -t $cmor_table -p $datapath -d $vtabdir > cmor-${cmor_table}.log 2>&1
 
 # Other tables tested:
 

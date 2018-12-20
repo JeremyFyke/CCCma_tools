@@ -18,7 +18,6 @@ import os
 import glob
 import nmor
 import traceback
-import xarray as xr
 
 def get_vartab(vtabdir, cmor_table):
     """ 
@@ -32,7 +31,7 @@ def get_vartab(vtabdir, cmor_table):
     print table
     return table
 
-def convert_table(tab_dat, runid, cmor_table, datapath, gridpath, cmorvars=None):
+def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:
@@ -40,7 +39,6 @@ def convert_table(tab_dat, runid, cmor_table, datapath, gridpath, cmorvars=None)
         runid      (str)  : the runid being converted
         cmor_table (str)  : the cmor table to process
         datapath   (str)  : the path location to timeseries data
-        gridpath   (str)  : the path location to the grid file
         cmorvars   (list) : optional list of cmor variable names to process
     
     Outputs:
@@ -54,8 +52,6 @@ def convert_table(tab_dat, runid, cmor_table, datapath, gridpath, cmorvars=None)
     notfound=0
     hardfail=0
     nrows=0
-    # Load the grid file
-    nemo_grid = xr.open_dataset(gridpath)
 
     # We (optionally) only want to process the variables listed in the
     # cmorvars argument (default is to do all). To achieve this, create
@@ -84,9 +80,19 @@ def convert_table(tab_dat, runid, cmor_table, datapath, gridpath, cmorvars=None)
         fn='sc_{runid}_*_{diagfile}_{tsvarname}.nc*'.format(runid=runid, 
                                                             diagfile=diagfile,
                                                             tsvarname=tsvarname.lower())
+        # find the timeseries file
         fp=os.path.join(datapath, fn)
         found_ts_files=glob.glob(fp) # location on disk of any matched
 
+        # find the NEMO mesh mask file
+        # mc_rc2-hist-002_2014_m01_mesh_mask.nc 
+        fn='mc_{runid}_*_mesh_mask.nc*'.format(runid=runid, 
+                                                            diagfile=diagfile,
+                                                            tsvarname=tsvarname.lower())
+        fp=os.path.join(datapath, fn)
+        print fp
+        gridpath=glob.glob(fp)[0] # location on disk of any matched
+        
         # Control prints to stdout
         print '\n\n\n'
         print ' '
@@ -108,7 +114,7 @@ def convert_table(tab_dat, runid, cmor_table, datapath, gridpath, cmorvars=None)
                              str(row['CCCma units']),
                              found_ts_files[0],
                              str(tsvarname),
-                             nemo_grid,
+                             gridpath,
                              positive='down',)
 #                             ccchistory=str(row[9]),
 #                             ccccomment=str(row[11])
