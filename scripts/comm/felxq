@@ -161,7 +161,8 @@ if [ "$wide" = 'yes' -a "$SITE_ID" = 'DrvlSC' -a \( "$HOSTIDf" = 'xc1' -o "$HOST
   Optns="$Optns -w -n -1 "
  else
   # Optns="$Optns -w -n -1 -f " # "-n -1" Can produce long list of nodes...
-  Optns="$Optns -w -f "
+  # Optns="$Optns -w -f "
+  Optns="$Optns -w -a "
  fi
 elif [ "$wide" = 'yes' -a "$SITE_ID" = 'DrvlSC' -a \( "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'cs2' \) ] ; then
  echo "Note - 'wide' option not supported yet on ppp and is ignored"
