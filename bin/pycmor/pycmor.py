@@ -40,7 +40,7 @@ for tab in ctable_list:
         tab_dat = tu.get_vartab(args.vtabdir, tab)
         tu.convert_table(tab_dat, args.runid, tab, args.tspath, cvars_list)
     except Exception as exc:
-        print("Exception occured when extraction variable table for {} in {}\n Error output:".format(tab,args.vtabdir)) 
+        print("Exception occured when extracting variable table for {} in {}\n Error output:".format(tab,args.vtabdir)) 
         print(traceback.format_exc())
         print("skipping {}".format(tab))
         continue
