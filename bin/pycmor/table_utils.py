@@ -18,6 +18,7 @@ import os
 import glob
 import nmor
 import traceback
+import subprocess
 
 def get_vartab(vtabdir, cmor_table):
     """ 
@@ -56,7 +57,6 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
     # cmorvars argument (default is to do all). To achieve this, create
     # a generator with only the rows containing 'cmorvars', if it is defined
     if cmorvars:
-        print cmorvars
         tab_dat = { var : tab_dat[var] for var in cmorvars }
 
     # Loop over each row in the table, and try to do the CMORization
@@ -75,10 +75,26 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
             nrows -= 1 
             continue
 
-        tsvarname=row['CCCma TS var name'].replace(' ', '')       # invalid assumption that there is only one var per cell.
+        # At this point add functionality to read AGCM/NEMO files and
+        # call the optional deck.
+
+        # Get TS variable names. There might be one or more, in which case
+        # they should be processed by an optional deck.
+        tsvars=row['CCCma TS var name'] 
+        print tsvars      
+        print row['modeling_realm']
+
+        # Simple, invalid assumption of 1 TS name per row. Also name
+        # defined below as fn is only valid for NEMO.
+        tsvarname=row['CCCma TS var name'].replace(' ', '')
         fn='sc_{runid}_*_{diagfile}_{tsvarname}.nc*'.format(runid=runid, 
                                                             diagfile=diagfile,
                                                             tsvarname=tsvarname.lower())
+ 
+        fn='sc_{runid}_*_{diagfile}_{tsvarname}.nc*'.format(runid=runid, 
+                                                            diagfile=diagfile,
+                                                            tsvarname=tsvarname.lower())
+        print row['modeling_realm']
         # find the timeseries file
         fp=os.path.join(datapath, fn)
         found_ts_files=glob.glob(fp) # location on disk of any matched
