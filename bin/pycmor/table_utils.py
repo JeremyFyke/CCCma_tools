@@ -131,7 +131,7 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
                              str(tsvarname),
                              gridpath,
                              positive='down',
-                             user_f=user_f)
+                             user_f=user_f,
                              ccchistory=str(row['CCCma optional deck']),
                              ccccomment=str(row['CCCma comment'])
                             )
