@@ -308,19 +308,22 @@ fi
 
 ### Define config files and initiate repo, hard copying in the files from the WRK_DIR
 config_repo=".config-repo"
-config_files=".setup-canesm.log canesm.cfg make_ compile_ save_restart_files_ tapeload_"
-if [[ ! -d $config_repo ]]; then
-    git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git --branch master --single-branch $config_repo || 
-        bail "Failed to create config repo!"
-    # create branch
-    cd $config_repo
-    git checkout -b $CANESM_RUNID || bail "Config repo already tracking a branch for this runid. Unique ID must be used!"
-    git push -u origin $CANESM_RUNID
+config_files="canesm.cfg make_*_${CANESM_RUNID} make_merged_diag_deck compile_${CANESM_RUNID} save_restart_files_${CANESM_RUNID} tapeload_rs_${CANESM_RUNID}"
 
-    cd $WRK_DIR
-fi
-for cfg_f in $config_files; do
-    for f in `ls ${cfg_f}*`; do
+# clean old one if necessary and create new config repo
+[ -d $config_repo ] && rm -rf $config_repo
+git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git --branch master --single-branch $config_repo || 
+    bail "Failed to create config repo!"
+
+# create branch and override existing remote branch 
+cd $config_repo
+git checkout -b $CANESM_RUNID || bail "Failed to create config repo branch for this runid"
+git push --force -u origin $CANESM_RUNID || bail "Failed to push config repo!"
+cd $WRK_DIR
+
+# copy config files into config repo
+for cfg_f in .setup-canesm.log $config_files; do
+    for f in `ls ${cfg_f}`; do
         rm -f ${config_repo}/${f} && cp $f ${config_repo}/${f}
     done
 done
@@ -346,13 +349,18 @@ if [ ! -d $hpfx_rnlg_dir ] ; then
 else
     # replace existing runlist entry with updated date
     entry_id="<TR><TD>${CANESM_RUNID}</TD>"
-    grep -F "$entry_id" ${HPFX_RUNLOG_DIR}/runlist >> /dev/null &&                      # check that identifier is present
-        sed -i "s#${entry_id}.*#${hpfx_rnlst_entry}#" ${HPFX_RUNLOG_DIR}/runlist ||     # replace if so
-        echo "$hpfx_rnlst_entry" >> ${HPFX_RUNLOG_DIR}/runlist                          # add entry if not
+    grep -F "$entry_id" ${HPFX_RUNLOG_DIR}/runlist >> /dev/null || present="no"     # check if identifier is present in the runlist
+    if [ "$present" = "no" ] ; then
+        echo "adding new entry to hpfx runlist.."
+        echo "$hpfx_rnlst_entry" >> ${HPFX_RUNLOG_DIR}/runlist                          
+    else
+        echo "runid entry exists in hpfx runlist.. updating" 
+        sed -i "s#${entry_id}.*#${hpfx_rnlst_entry}#" ${HPFX_RUNLOG_DIR}/runlist
+    fi
 fi
 
 ### Log Setup Event
-$CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check -t $CANESM_RUNID setup canesm.cfg make_ compile_ save_restart_files_ tapeload_
+$CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check -t $CANESM_RUNID setup $config_files
 [ $? -ne 0 ] && bail "Failed to log setup event!"
 
 ### Give them a message for that really fuzzy feeling that everything worked...
