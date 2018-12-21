@@ -88,9 +88,22 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
         fn='sc_{runid}_*_{diagfile}_{tsvarname}.nc*'.format(runid=runid, 
                                                             diagfile=diagfile,
                                                             tsvarname=tsvarname.lower())
+        # find the timeseries file
         fp=os.path.join(datapath, fn)
         found_ts_files=glob.glob(fp) # location on disk of any matched
 
+        # find the NEMO mesh mask file
+        # mc_rc2-hist-002_2014_m01_mesh_mask.nc 
+        fn='mc_{runid}_*_mesh_mask.nc*'.format(runid=runid, 
+                                               diagfile=diagfile,
+                                               tsvarname=tsvarname.lower())
+        fp=os.path.join(datapath, fn)     
+        gridpath=glob.glob(fp)
+        if gridpath:
+            gridpath=gridpath[0] 
+        else:
+            logfile.write("Could not find NEMO mesh mask file: " + fp)
+ 
         # Control prints to stdout
         print '\n\n\n'
         print ' '
@@ -115,12 +128,13 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
                              str(var), 
                              str(row['CCCma units']),
                              found_ts_files[0],
-                             str(tsvarname), 
+                             str(tsvarname),
+                             gridpath,
                              positive='down',
                              user_f=user_f)
-#                             ccchistory=str(row[9]),
-#                             ccccomment=str(row[11])
-#                            )
+                             ccchistory=str(row['CCCma optional deck']),
+                             ccccomment=str(row['CCCma comment'])
+                            )
 
             except Exception as exc:
                 print traceback.format_exc()

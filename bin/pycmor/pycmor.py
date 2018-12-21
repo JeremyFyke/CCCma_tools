@@ -44,8 +44,3 @@ for tab in ctable_list:
         print(traceback.format_exc())
         print("skipping {}".format(tab))
         continue
-
-
-
-
-
