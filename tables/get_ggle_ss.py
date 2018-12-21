@@ -15,9 +15,6 @@ import openpyxl as xp
 import json
 
 
-#-----------------
-# Define Locations 
-#-----------------
 # URL of the google drive dir containing the spreadsheet to backup. 
 # This is used to find the file name, e.g. 'output_variables_not_in_piControl_priority123_dreq01.00.27_13Dec2018'.
 url_google_drive = 'https://drive.google.com/drive/u/1/folders/1UPZoy0oSWz3ZQPiH5twI1T5mWAzvpWNs'
@@ -42,6 +39,19 @@ export_sheet_as_json	= True
 add_json_metadata = True
 
 use_dreqPy = not True	# 18dec.18, JA: don't turn this on, but I'm leaving the option here in case we want to incorporate this later
+
+
+json_column_sort = True
+if json_column_sort:
+	# Show the parameters (columns) in the json file ordered in the same way as columns in the spreadsheet. 
+	# For json_column_sort=False the parameters (columns) will show up in case-sensitive alphabetical order.
+	from collections import OrderedDict as odict
+	def make_odict(d, l):
+		'''Create an ordered dict (odict) by adding keys of dict d in the order given by list l.'''
+		d1 = odict()
+		for p in l: d1.update({p: d[p]})
+		return d1
+		
 
 ###############################################################################
 
@@ -141,7 +151,7 @@ if export_sheet_as_json:
 				if len(col) < len(col0): continue # skip the row if it has too few columns
 				d = {s : col[k] for k,s in enumerate(col0)}
 				ld += [d]
-			
+						
 			# Populate the d_gs[miptable] dict.
 			for d in ld:
 			#for k,d in enumerate(ld):
@@ -162,6 +172,10 @@ if export_sheet_as_json:
 				if v in d_gs[miptable]: 
 					print 'Warning: overwriting CMOR variable ' + v + ' in MIP table ' + miptable
 				d_gs[miptable][v] = d
+				
+				if json_column_sort:
+					d_gs[miptable][v] = make_odict(d, col0)
+									
 
 	
 	if not os.path.isdir(variable_dir): 
@@ -183,10 +197,16 @@ if export_sheet_as_json:
 			,	'MIP table'			: miptable
 			}
 			d_gs[miptable][s] = d
+	
+		sort_keys = True
+		if json_column_sort:
+			d_gs[miptable] = make_odict( d_gs[miptable], sorted(d_gs[miptable].keys()) )
+			sort_keys = False
+			# If input is an ordered dict, need to turn off alphabetical sorting (the sort_keys=True option) to preserve the order that's already specified in the dict. 
 		
 		with open(filepath, 'w') as f:
 			#json.dump(d_gs[miptable], f, indent=2)
-			w = json.dumps(d_gs[miptable], indent=2, sort_keys=True)
+			w = json.dumps(d_gs[miptable], indent=2, sort_keys=sort_keys)			
 			f.write(w)
 			os.chmod(filepath, 0744)
 			print 'Wrote output file: ' + filepath

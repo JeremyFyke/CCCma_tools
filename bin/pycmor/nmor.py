@@ -16,7 +16,8 @@ import numpy as np
 import warnings
 
 def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid_file, 
-                 positive='down', ccchistory=None, ccccomment=None, strictfail_in = False):
+                 positive='down', user_f='cccma_user_input.json', ccchistory=None, 
+                 ccccomment=None, strictfail_in = False):
     """Read a CCCma timeseries, define grids, and pass to CMOR
 
        Inputs:
@@ -27,9 +28,11 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid_file,
           cccvar     (str)    : The CCCma variable name, as found in the cccts file.
           nemo_grid  (str)    : Specifies the grid ("mesh_mask") file to use
           positive   (str)    : 'up' or 'down' for fluxes
+          user_f     (str)    : filename (or fullpath) of the user json file to be used by cmor
           ccchistory (str)    : Operations on original vars to get the cccvar
           ccccomment (str)    : Additional comments
           strictfail (bool)   : Any warnings lead to an exception
+
       Outputs:
           CMOR output is written to stdout/stderr
           If successfull, the CMORized file will appear in the CMIP6 directory.
@@ -44,8 +47,8 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid_file,
     # CMOR tables location and setup
     cmor.setup(inpath='cmip6-cmor-tables/Tables',netcdf_file_action=cmor.CMOR_REPLACE_4)
 
-    # This is the PCMDI example dummy "static" table, it does not contain CCCma specific data.
-    cmor.dataset_json("cccma_user_input.json")
+    # Define user json file
+    cmor.dataset_json(user_f)
     #cmor.dataset_json("common_user_input.json")
 
     tables = []
