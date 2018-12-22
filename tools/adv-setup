@@ -227,7 +227,7 @@ esac
 [ -s ${CANESM_CONFIG_PATH}/save_restart_files ] && cp ${CANESM_CONFIG_PATH}/save_restart_files ${WRK_DIR}/save_restart_files_${CANESM_RUNID} && rs_script=1 || rs_script=0
 [ -s ${CANESM_CONFIG_PATH}/canesm.cfg         ] && cp ${CANESM_CONFIG_PATH}/canesm.cfg         ${WRK_DIR}/canesm.cfg                    || bail "Could not extract canesm.cfg"
 
-[ -s ${CANESM_CONFIG_PATH}/cppdefs     ] && rm -f ${WRK_DIR}/cppdefs_${CANESM_RUNID}  && ln -sf ${CANESM_CONFIG_PATH}/cppdefs     ${WRK_DIR}/cppdefs_${CANESM_RUNID}  || bail "Could not extract ccpdefs"
+[ -s ${CANESM_CONFIG_PATH}/cppdefs     ] && rm -f ${WRK_DIR}/cppdir_${CANESM_RUNID}   && ln -sf ${CANESM_CONFIG_PATH}/cppdefs     ${WRK_DIR}/cppdir_${CANESM_RUNID}  || bail "Could not extract ccpdefs"
 [ -s ${JOBDEF_PATH}/${CANESM_basefile} ] && rm -f ${WRK_DIR}/basefile_${CANESM_RUNID} && ln -sf ${JOBDEF_PATH}/${CANESM_basefile} ${WRK_DIR}/basefile_${CANESM_RUNID} || bail "Could not extract basefile"
 
 [ -s ${CONFIG_PATH}/COMMON/make_merged_diag_deck ] && cp ${CONFIG_PATH}/COMMON/make_merged_diag_deck ${WRK_DIR}/make_merged_diag_deck       || bail "Could not extract make_merged_diag_deck"
