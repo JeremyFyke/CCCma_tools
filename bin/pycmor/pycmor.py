@@ -36,7 +36,7 @@ cvars_list = args.cmorvars.split(' ') if args.cmorvars else None
 
 # For each cmor table, parse the associated CCCma variable table and call the conversion scripts.
 for tab in ctable_list:
-    print tab
+    print "Processing CMOR table: {}".format(tab)
     try: 
         tab_dat = tu.get_vartab(args.vtabdir, tab)
         tu.convert_table(tab_dat, args.runid, tab, args.tspath, args.chunk,cvars_list)

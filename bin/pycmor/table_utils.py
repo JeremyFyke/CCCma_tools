@@ -20,8 +20,6 @@ import nmor
 import traceback
 import subprocess
 
-
-
 def get_vartab(vtabdir, cmor_table):
     """ 
         load the desired variable json table
@@ -75,11 +73,11 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
         nrows+=1
 
         # Control prints to stdout
-        print '\n\n\n'
+        print '\n\n'
         print ' '
         print '****************************************************************'
         print ' '  
-        print "Working on", var
+        print "Working on CMOR variable: {}".format(var)
 
         # Figure out which filename to look for and find it on disk
         #   - note: saved files in lowercase
@@ -170,8 +168,6 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
                 logfile.write(setusertab_err)
 
                 # call nemo_to_cmor with args from the variable table
-                print "b4 nmor"
-                print var
                 nmor.nemo_to_cmor('CMIP6_' + cmor_table + '.json', 
                              str(var), 
                              str(row['CCCma units']),
