@@ -17,8 +17,19 @@ datapath='/space/hall2/sitestore/eccc/crd/ccrn/users/cpd103/rc3-pictrl/data/'
 chunk='5101_5200'
 
 # Define the table, and call the pycmor module with python, send stdout/err to a logfile
-cmor_table='Amon'
-python pycmor.py -r $runid -t $cmor_table -p $datapath -d $vtabdir -k $chunk -c 'tas'
+
+
+# OCEAN example for 1 variable
+cmor_table='Omon'
+pycmor.py -r $runid -t $cmor_table -p $datapath -d $vtabdir -k $chunk -c 'thetao'
+
+# AGCM example for 1 variable
+#cmor_table='Amon'
+#pycmor.py -r $runid -t $cmor_table -p $datapath -d $vtabdir -k $chunk -c 'tas'
+
+
+
+# older examples
 #> cmor-${cmor_table}.log 2>&1
 
 # Other tables tested:
