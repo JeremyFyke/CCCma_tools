@@ -8,7 +8,7 @@
 runid='rc3-pictrl'
 
 # Name of directory containing the variable tables 
-vtabdir='/home/rcs001/REPOS/ncconv/tables/variable_tables'
+vtabdir='../ncconv/tables/variable_tables'
 
 # This is the location of the timeseries data on disk.
 datapath='/space/hall2/sitestore/eccc/crd/ccrn/users/cpd103/rc3-pictrl/data/'

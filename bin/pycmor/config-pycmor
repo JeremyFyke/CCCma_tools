@@ -1,0 +1,28 @@
+#!/bin/bash
+# helper utility to help setup cmorization using python
+
+dirver=00
+
+while [ -d wrk${dirver} ]; do  
+    dirver=`echo $dirver | awk '{printf "%02d",$1+1}'`  
+done
+
+CWD=`pwd`
+NCCONV_DIR=$CWD/ncconv
+WRK_DIR=wrk${dirver}
+mkdir $WRK_DIR
+cd $WRK_DIR
+
+cp $NCCONV_DIR/bin/pycmor/callcp.sh .
+ln -s $NCCONV_DIR/cmor_tools/cmip6-cmor-tables/ .
+ln -s $NCCONV_DIR/tables/cccma_user_input.json .
+ln -s $NCCONV_DIR/cmip6_experiments/cmip6_experiment.txt .
+
+echo "You should now:"
+echo "export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH"
+echo ""
+echo "and set the correct DATAPATH, e.g.:"
+echo "export DATAPATH_DB=/space//hall2/sitestore/eccc/crd/ccrn/users/cpd103/rc3-pictrl/datapath_local.db"
+echo "cd $WRK_DIR"
+echo "edit callcp.sh as needed and execute"
+

@@ -1,3 +1,4 @@
+#!/usr/bin/env python
 """ Driver program for converting CCCma data to CMORized NetCDF
     
     Parses command line args, and call table_utils / nmor to do 
