@@ -39,7 +39,7 @@ def get_vartab(vtabdir, cmor_table):
         table = json.load(jsf)
     return table
 
-def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
+def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:
@@ -72,6 +72,14 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
         # skip '_metadata_' row
         if var == '_metadata_': continue
         nrows+=1
+
+        # Control prints to stdout
+        print '\n\n\n'
+        print ' '
+        print '****************************************************************'
+        print ' '  
+        print "Working on", var
+
         # Figure out which filename to look for and find it on disk
         #   - note: saved files in lowercase
         diagfile=row['CCCma diag file']
@@ -84,52 +92,73 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
             nrows       -= 1
             continue
 
-        # At this point add functionality to read AGCM/NEMO files and
-        # call the optional deck.
+        # Get TS variable names from the variable table. There might be one 
+        # or more, in which cas they should be processed by an optional deck.
+        tsvars=row['CCCma TS var name'].split(' ')
+        tsvars = list(filter(None, tsvars))        # remove empty strings.
+        tsvars = [ v.lower() for v in tsvars ] # lower case needed.
 
-        # Get TS variable names. There might be one or more, in which case
-        # they should be processed by an optional deck.
-        tsvars=row['CCCma TS var name'] 
-        print tsvars      
-        print row['modeling_realm']
+        # Test if there is an optional deck, and apply it if it exists.
+        pfx='sc_{runid}_{chunk}_{diagfile}'.format(runid=runid, 
+                                                   diagfile=diagfile,
+                                                   chunk=chunk)
+        optdeck=row['CCCma optional deck'] # The CCCma deck
+        inv=' '.join(tsvars)               # space separated input TS vars
+        out='derived'                      # Output suffix
 
-        # Simple, invalid assumption of 1 TS name per row. Also name
-        # defined below as fn is only valid for NEMO.
-        tsvarname=row['CCCma TS var name'].replace(' ', '')
-        fn='sc_{runid}_*_{diagfile}_{tsvarname}.nc*'.format(runid=runid, 
-                                                            diagfile=diagfile,
-                                                            tsvarname=tsvarname.lower())
- 
-        fn='sc_{runid}_*_{diagfile}_{tsvarname}.nc*'.format(runid=runid, 
-                                                            diagfile=diagfile,
-                                                            tsvarname=tsvarname.lower())
-        print row['modeling_realm']
-        # find the timeseries file
-        fp=os.path.join(datapath, fn)
-        found_ts_files=glob.glob(fp) # location on disk of any matched
+        if optdeck:
+            print "Applying optional deck: {deck}".format(deck=optdeck)
+            subprocess.call([optdeck, pfx, inv, out])
+            file4cmor=pfx + '_' + out
+            if not os.path.exists(file4cmor):
+            # verify the output file was created
+                logfile.write("Failed to produce output from optional deck: {}")
+                continue 
+        elif (not optdeck) and (len(tsvars) == 1):
+            # No optional deck, and exactly 1 input variable
+            file4cmor=pfx + '_' + inv            
+        elif (not optdeck) and (len(tvars) == 1):
+            # There should not be mulitple input variables without an optional deck
+            logfile.write("Multiple variables: {}, but no optional deck\n".format(inv))
+            continue
 
-        # find the NEMO mesh mask file
-        # mc_rc2-hist-002_2014_m01_mesh_mask.nc 
-        fn='mc_{runid}_*_mesh_mask.nc*'.format(runid=runid, 
-                                               diagfile=diagfile,
-                                               tsvarname=tsvarname.lower())
-        fp=os.path.join(datapath, fn)     
-        gridpath=glob.glob(fp)
-        if gridpath:
-            gridpath=gridpath[0] 
-        else:
-            logfile.write("Could not find NEMO mesh mask file: " + fp)
- 
-        # Control prints to stdout
-        print '\n\n\n'
-        print ' '
-        print '****************************************************************'
-        print ' '  
-        print "Working on", var, tsvarname
 
-        if found_ts_files:
-        # If the ts file was found, try to CMORize it, catching exceptions
-            print found_ts_files[0] 
+        # All ocean/NEMO related realms
+        orealms=['ocean', 'seaIce', 'ocnBgchem', 'ocean seaIce',
+                 'seaIce ocean']
+        # All AGCM related realms
+        arealms=['atmos', 'land', 'landIce', 'land landIce',
+                 'landIce land']
+
+        modeling_realm=row['modeling_realm']  # realm of the current variable
+
+
+        # Call CMOR, either for AGCM or NEMO related variables
+        if modeling_realm in orealms:
+        # OCEAN VARS DONE HERE
+
+            # If an optional deck was called above, we already have
+            # the ouput file locally, and it is named in file4cmor.
+            # Otherwise, we need to try and access the file now.
+            if not optdeck:
+                file4cmor=file4cmor + '.nc'
+                result = access_file(file4cmor, logfile)
+                if result == 1:
+                    # The file was not accessed successfully.
+                    print 'failed to access {}'.format(file4cmor)  
+                    notfound+=1
+                    continue
+                    
+            # find the NEMO mesh mask file
+            # mc_rc2-hist-002_2014_m01_mesh_mask.nc 
+            fn='mc_{runid}_*_mesh_mask.nc*'.format(runid=runid)
+            fp=os.path.join(datapath, fn)     
+            gridpath=glob.glob(fp)
+            if gridpath:
+                gridpath=gridpath[0] 
+            else:
+                logfile.write("Could not find NEMO mesh mask file: " + fp)
+
             try:
             # This try-except block will print any errors
             # but prevent the code from stopping due to an
@@ -140,11 +169,13 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
                 logfile.write(setusertab_err)
 
                 # call nemo_to_cmor with args from the variable table
+                print "b4 nmor"
+                print var
                 nmor.nemo_to_cmor('CMIP6_' + cmor_table + '.json', 
                              str(var), 
                              str(row['CCCma units']),
-                             found_ts_files[0],
-                             str(tsvarname),
+                             file4cmor,
+                             str(tsvars[0]),
                              gridpath,
                              positive='down',
                              user_f=user_f,
@@ -157,9 +188,29 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
                 print exc
                 logfile.write("CMOR exception on " + var + "\n\n")
                 hardfail+=1
+
+        elif modeling_realm in arealms:
+        # AGCM VARS DONE HERE
+
+            # If an optional deck was called above, we already have
+            # the ouput file locally, and it is named in file4cmor.
+            # Otherwise, we need to try and access the file now.
+            if not optdeck:
+                result = access_file(file4cmor, logfile)
+                if result == 1:
+                    # The file was not accessed successfully.
+                    print 'failed to access {}'.format(file4cmor)  
+                    notfound+=1
+                    continue
+
+            # James to insert here...
+
+            # amor.agcm_to_cmor(...)
+            print "Passing on AGCM processing cmorizing, which is yet to be implemented."
+
         else:
-            # the ts file was not found on disk, so log this.
-            logfile.write("TS file not found for " + var + "\n\n")    
+            # Don't recognize the realm
+            print "Realm {} not known by pycmor".format(modeling_realm)
             notfound+=1
 
     stats='\n-----------------------------------------\n'
@@ -169,6 +220,20 @@ def convert_table(tab_dat, runid, cmor_table, datapath, cmorvars=None):
     stats+='hard fails:                     {hardfail}\n'.format(hardfail=hardfail)
     logfile.write(stats)
     logfile.close()
+
+
+def access_file(fn, logfile):
+    """ Tries to access file fn, and writes errors to logfile
+    """
+    print "trying to access {}".format(fn)
+    subprocess.call(['access', fn, fn])
+
+    if not os.path.exists(fn):
+    # verify the output file was created
+        logfile.write("Failed to access: {}".format(file4cmor))
+        return 1
+    else:
+        return 0
 
 def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
     """

@@ -169,6 +169,8 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid_file,
     elif field_type == 'timeseries':
         axes=[itime]
 
+    print "here"
+    print cmorvar
     varid = cmor.variable(cmorvar, cccunits, axes, positive=positive,
                           original_name=cccvar, history=ccchistory, 
                           comment=ccccomment, missing_value=misval)
