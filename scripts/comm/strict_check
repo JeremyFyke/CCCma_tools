@@ -83,32 +83,45 @@ printf "Comparing source code hashes to .setup-canesm.log\n"
 SRC_CANESM_SHA1=`git rev-parse HEAD`
 # extract most recent hash for super-repo and trip whitespace with awk
 LOG_CANESM_SHA1=`sed -n -e "/^$SPR_REPO_ID:/ s/$SPR_REPO_ID://p" $WRK_DIR/$LOG_F | tail -1 | awk '{print $1}'`
-[ -z "$LOG_CANESM_SHA1" ] && bail "Failed to extract $SPR_REPO_ID SHA1 from $LOG_F"
-if [ "$SRC_CANESM_SHA1" == "$LOG_CANESM_SHA1" ]; then
-    #-- hash agrees, and source code clean, log must be up to date
-    printf ".setup-canesm.log up to date with run source code\n"
+if [[ -z "$LOG_CANESM_SHA1" ]]; then 
+    if [[ $PRODUCTION -eq 1 ]]; then 
+        # hard fail
+        bail "Failed to extract $SPR_REPO_ID SHA1 from $LOG_F"
+    else
+        # give warning and skip checking of hashes
+        printf "\n*** STRICT CHECKING WARNING ***\n"
+        printf "\t Failed to extract $SPR_REPO_ID SHA1 from ${LOG_F}\n"
+        printf "\t Has something strange been done to the log file?\n"
+        printf "\t ... skipping hash repo hash comparisons ... \n"
+    fi
 else
-    #-- logs need updating
-    printf "Logged SHA1s out of date with source code\n\t..updating logs\n"
+    # compare hashes 
+    if [ "$SRC_CANESM_SHA1" == "$LOG_CANESM_SHA1" ]; then
+        #-- hash agrees, and source code clean, log must be up to date
+        printf ".setup-canesm.log up to date with run source code\n"
+    else
+        #-- logs need updating
+        printf "Logged SHA1s out of date with source code\n\t..updating logs\n"
 
-    #-- get hashes from submodules
-    counter=0
-    for MODULE in "${SUBMODS[@]}"; do
-        REPO_DIR="$SRC_DIR/$MODULE"
-        cd $REPO_DIR
-        SRC_MODHASHES[$counter]=`git rev-parse HEAD`
-        counter=$((counter+1))
-        cd $SRC_DIR
-    done
+        #-- get hashes from submodules
+        counter=0
+        for MODULE in "${SUBMODS[@]}"; do
+            REPO_DIR="$SRC_DIR/$MODULE"
+            cd $REPO_DIR
+            SRC_MODHASHES[$counter]=`git rev-parse HEAD`
+            counter=$((counter+1))
+            cd $SRC_DIR
+        done
 
-    #-- update .setup-canesm.log
-    echo "~~~Source Code Update" >> $WRK_DIR/$LOG_F
-    echo `date` >> $WRK_DIR/$LOG_F
-    echo "New code corresponds to SHA1s:" >> $WRK_DIR/$LOG_F
-    echo "$SPR_REPO_ID: $SRC_CANESM_SHA1" >> $WRK_DIR/$LOG_F
-    for ((i=0;i<${#SUBMODS[@]};++i)); do
-        echo "${SUBMODS[i]}: ${SRC_MODHASHES[i]}" >> $WRK_DIR/$LOG_F
-    done
+        #-- update .setup-canesm.log
+        echo "~~~Source Code Update" >> $WRK_DIR/$LOG_F
+        echo `date` >> $WRK_DIR/$LOG_F
+        echo "New code corresponds to SHA1s:" >> $WRK_DIR/$LOG_F
+        echo "$SPR_REPO_ID: $SRC_CANESM_SHA1" >> $WRK_DIR/$LOG_F
+        for ((i=0;i<${#SUBMODS[@]};++i)); do
+            echo "${SUBMODS[i]}: ${SRC_MODHASHES[i]}" >> $WRK_DIR/$LOG_F
+        done
+    fi
 fi
 
 #----------------- update config repo with desired file list
@@ -145,19 +158,34 @@ for cfg_f in $FILES2UPDATE; do
     done
 done
 
-# must be committed on the head node
+# Commit/Push Changes
+#   - must be committed on the head node
 CMMT_MSG="$EVENT : Updated $FILES_UPDATED"
 if [[ "$HOST" == *"mom"* ]] ; then
     ssh $HDNODE "
         cd $CFG_REPO 
         git commit -m \"$CMMT_MSG\" || printf \"Nothing to update.. \n\"
-        git push || exit 1
+        git push origin $RUNID || exit 1
         "
-        [ $? -eq 1 ] && bail "Failed to push config repo modifications!"
+        [[ $? -eq 1 ]] && pushfail="yes"
 else
     git commit -m "$CMMT_MSG" || printf "Nothing to update... \n"
-    git push || bail "Failed to push config repo modifications!"
+    git push origin $RUNID || pushfail="yes"
 fi
+
+# handle push errors
+if [[ -z "$pushfail" ]]; then 
+    if [[ $PRODUCTION -eq 1 ]]; then
+        # hard fail
+        bail "Failed to push config repo modifications! Make sure account $(whoami) is added to the CanESM gitlab group!"
+    else
+        # send warning
+        printf "\n*** STRICT CHECKING WARNING ***\n"
+        printf "\tA non-zero exit status was returned when trying to push the config repo in ${CFG_REPO}\n"
+        printf "\tMake sure account $(whoami) is part of the CanESM gitlab group!\n"
+    fi
+fi
+
 CFG_SHA1=`git rev-parse HEAD`
 
 #----------------- update run log database
@@ -173,16 +201,28 @@ if [ $HTML_DUMP -eq 1 ]; then
     COLUMN_TITLES=`sqlite3 $LOG_DB "Pragma table_info(events)" | awk -F"|" '{print $2}'`
 
     # check if the hpfx runlog display directory has been created.. it shouldve been created in 'adv-setup'
-    [ ! -d $RUN_DISP_DIR ] && bail "hpfx run-log dir, $RUN_DISP_DIR, doesn't exist! Did something fail during the setup of this run?"
-    TABLE=$RUN_DISP_DIR/table
+    if [[ ! -d $RUN_DISP_DIR ]]; then
+        if [[ $PRODUCTION -eq 1 ]]; then
+            # hard fail
+            bail "hpfx run-log dir, $RUN_DISP_DIR, doesn't exist! Did something fail during the setup of this run?"
+        else
+            # send warning
+            printf "\n*** STRICT CHECKING WARNING ***\n"
+            printf "\t hpfx run-log dir, $RUN_DISP_DIR, doesn't exist! Did something fail during the setup of this run?\n" 
+            printf "\t skipping the population of hpfx runlog\n"
+        fi
+    else
+        # runlog display dir exists, populate the runlog
+        TABLE=$RUN_DISP_DIR/table
 
-    # insert titles
-    echo "<TR>" > $TABLE
-    for title in $COLUMN_TITLES; do
-        echo "<TH>${title}</TH>" >> $TABLE
-    done
-    echo "</TR>" >> $TABLE
+        # insert titles
+        echo "<TR>" > $TABLE
+        for title in $COLUMN_TITLES; do
+            echo "<TH>${title}</TH>" >> $TABLE
+        done
+        echo "</TR>" >> $TABLE
 
-    # Dump database
-    sqlite3 -html $LOG_DB "select * from events" >> $TABLE
+        # Dump database
+        sqlite3 -html $LOG_DB "select * from events" >> $TABLE
+    fi
 fi
