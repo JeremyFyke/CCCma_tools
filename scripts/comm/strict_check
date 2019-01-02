@@ -174,7 +174,7 @@ else
 fi
 
 # handle push errors
-if [[ -z "$pushfail" ]]; then 
+if [[ -n "$pushfail" ]]; then 
     if [[ $PRODUCTION -eq 1 ]]; then
         # hard fail
         bail "Failed to push config repo modifications! Make sure account $(whoami) is added to the CanESM gitlab group!"
