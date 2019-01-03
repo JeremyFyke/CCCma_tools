@@ -255,7 +255,7 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
 
     # write new file
     with open(user_f_output, 'w') as f:
-        json.dump(user_tab,f)
+        json.dump(user_tab,f,indent=2)
 
     return user_f_output, err_log
 
