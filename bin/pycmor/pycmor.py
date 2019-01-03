@@ -1,3 +1,4 @@
+#!/usr/bin/env python
 """ Driver program for converting CCCma data to CMORized NetCDF
     
     Parses command line args, and call table_utils / nmor to do 
@@ -27,6 +28,7 @@ parser.add_argument("-t", "--ctables", type=str, help="A whitespace separated li
 parser.add_argument("-c", "--cmorvars", type=str, help="A whitespace separated list of the CMOR variables to process (e.g. 'tos thetao')") 
 parser.add_argument("-p", "--tspath", type=str, help="Fullpath to timeseries file location")
 parser.add_argument("-d", "--vtabdir", type=str, help="Fullpath to variable json tables")
+parser.add_argument("-k", "--chunk", type=str, help="Time chunk, yyyy_yyyy")
 args = parser.parse_args()
 
 # Split the space-separated cmor table and variable input strings into lists
@@ -35,10 +37,10 @@ cvars_list = args.cmorvars.split(' ') if args.cmorvars else None
 
 # For each cmor table, parse the associated CCCma variable table and call the conversion scripts.
 for tab in ctable_list:
-    print tab
+    print "Processing CMOR table: {}".format(tab)
     try: 
         tab_dat = tu.get_vartab(args.vtabdir, tab)
-        tu.convert_table(tab_dat, args.runid, tab, args.tspath, cvars_list)
+        tu.convert_table(tab_dat, args.runid, tab, args.tspath, args.chunk,cvars_list)
     except Exception as exc:
         print("Exception occured when extracting variable table for {} in {}\n Error output:".format(tab,args.vtabdir)) 
         print(traceback.format_exc())
