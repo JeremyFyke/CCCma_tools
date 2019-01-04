@@ -91,19 +91,28 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
             nrows       -= 1
             continue
 
-        # Get TS variable names from the variable table. There might be one 
-        # or more, in which cas they should be processed by an optional deck.
-        tsvars=row['CCCma TS var name'].split(' ')
-        tsvars = list(filter(None, tsvars))        # remove empty strings.
-        tsvars = [ v.lower() for v in tsvars ] # lower case needed.
+        if row['CCCma TS var name'] and row['CCCma TS var name'].strip():
+            # Get TS variable names from the variable table. There might be one 
+            # or more, in which cas they should be processed by an optional deck.
+            tsvars=row['CCCma TS var name'].split(' ')
+            tsvars = list(filter(None, tsvars))        # remove empty strings.
+            tsvars = [ v.lower() for v in tsvars ] # lower case needed.
+            print "yes tsvars", len(tsvars)
+        else:
+            # update stats and skip
+            logfile.write("TS var name not defined for {}\n\n".format(var))
+            diagf_ndef  += 1
+            nrows       -= 1
+            print "No tvars...continue"
+            continue
 
         # Test if there is an optional deck, and apply it if it exists.
         pfx='sc_{runid}_{chunk}_{diagfile}'.format(runid=runid, 
                                                    diagfile=diagfile,
                                                    chunk=chunk)
-        optdeck=row['CCCma optional deck'] # The CCCma deck
-        inv=' '.join(tsvars)               # space separated input TS vars
-        out='derived'                      # Output suffix
+        optdeck=row['CCCma optional deck'].strip() if row['CCCma optional deck'] else None # The CCCma deck
+        inv=' '.join(tsvars)                       # space separated input TS vars
+        out='derived'                              # Output suffix
 
         if optdeck:
             print "Applying optional deck: {deck}".format(deck=optdeck)
@@ -116,7 +125,7 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
         elif (not optdeck) and (len(tsvars) == 1):
             # No optional deck, and exactly 1 input variable
             file4cmor=pfx + '_' + inv            
-        elif (not optdeck) and (len(tvars) == 1):
+        elif (not optdeck) and (len(tsvars) > 1):
             # There should not be mulitple input variables without an optional deck
             logfile.write("Multiple variables: {}, but no optional deck\n".format(inv))
             continue
