@@ -175,7 +175,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 # call nemo_to_cmor with args from the variable table
                 nmor.nemo_to_cmor('CMIP6_' + cmor_table + '.json', 
                              str(var), 
-                             str(row['CCCma units']),
+                             str(row['units']),
                              file4cmor,
                              str(tsvars[0]),
                              nemo_mesh_mask_file,
