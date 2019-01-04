@@ -21,9 +21,10 @@ including conversion to timeseries, unit conversion, and CMOR-ization.
 
 4. Finally, follow the instructions to:
   - modify your PATH to include the ncconv/bin and ncconv/bin/pycmor dirs
-  - ensure the correct database is set to access saved files (e.g. export DATAPATH_DB=/space/hall2/sitestore/eccc/crd/ccrn/users/cpd103/rc3-pictrl/datapath_local.db)
   - Edit the `callcp.sh` script, defining parameters as appropriate and execute.
   - ensure cmor table directory is correctly set in callcp.sh (`ncconv/cmor_tools/cmip6-cmor-tables`)
+  - ensure the correct database is set in callcp.sh 
+  - Then you can execute ./callcp.sh
   - Examine the `WRK_DIR/CMIP6` directory for output, and the log files for info & errors.
 
 

@@ -5,29 +5,24 @@
 # NCS 12/2018
 
 # The runid of the run being converted
-runid='rc3-pictrl'
+runid='rc3.1-pictrl'
 
 # Name of directory containing the variable tables 
 vtabdir='../ncconv/tables/variable_tables'
 
-# This is the location of the timeseries data on disk.
-datapath='/space/hall2/sitestore/eccc/crd/ccrn/users/cpd103/rc3-pictrl/data/'
-
 # Time chunk to process
-chunk='5101_5200'
+chunk='5201_5201'
 
-# Define the table, and call the pycmor module with python, send stdout/err to a logfile
-
+# Define the (normally) local run DATABASE which contains the files
+export DATAPATH_DB='/space//hall2/sitestore/eccc/crd/ccrn/users/cpd103/rc3.1-pictrl/datapath_local.db'
 
 # OCEAN example for 1 variable
 cmor_table='Omon'
-pycmor.py -r $runid -t $cmor_table -p $datapath -d $vtabdir -k $chunk -c 'thetao'
+pycmor.py -r $runid -t $cmor_table -d $vtabdir -k $chunk 
 
 # AGCM example for 1 variable
 #cmor_table='Amon'
 #pycmor.py -r $runid -t $cmor_table -p $datapath -d $vtabdir -k $chunk -c 'tas'
-
-
 
 # older examples
 #> cmor-${cmor_table}.log 2>&1

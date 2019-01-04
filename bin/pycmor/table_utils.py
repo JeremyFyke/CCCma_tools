@@ -38,16 +38,16 @@ def get_vartab(vtabdir, cmor_table):
         table = json.load(jsf)
     return table
 
-def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
+def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc'):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:
         tab_dat    (dict) : nested dict containing dict for each variable row in the table
         runid      (str)  : the runid being converted
         cmor_table (str)  : the cmor table to process
-        datapath   (str)  : the path location to timeseries data
         cmorvars   (list) : optional list of cmor variable names to process
-    
+        nemo_mesh_mask_file (str) : The name of a saved nemo mesh mask file to use.
+     
     Outputs:
         stderr/stdout from CMOR
         A logfile detailing failures & stats with prefix 'pycmore-driver-log_'.
@@ -97,13 +97,11 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
             tsvars=row['CCCma TS var name'].split(' ')
             tsvars = list(filter(None, tsvars))        # remove empty strings.
             tsvars = [ v.lower() for v in tsvars ] # lower case needed.
-            print "yes tsvars", len(tsvars)
         else:
             # update stats and skip
             logfile.write("TS var name not defined for {}\n\n".format(var))
             diagf_ndef  += 1
             nrows       -= 1
-            print "No tvars...continue"
             continue
 
         # Test if there is an optional deck, and apply it if it exists.
@@ -158,15 +156,13 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
                     continue
                     
             # find the NEMO mesh mask file
-            # mc_rc2-hist-002_2014_m01_mesh_mask.nc 
-            fn='mc_{runid}_*_mesh_mask.nc*'.format(runid=runid)
-            fp=os.path.join(datapath, fn)     
-            gridpath=glob.glob(fp)
-            if gridpath:
-                gridpath=gridpath[0] 
-            else:
-                logfile.write("Could not find NEMO mesh mask file: " + fp)
 
+            if not os.path.exists(nemo_mesh_mask_file):
+                result = access_file(nemo_mesh_mask_file, logfile)
+                if result == 1:
+                    # The file was not accessed successfully.
+                    print 'failed to access {}'.format(nemo_mesh_mask_file)  
+                       
             try:
             # This try-except block will print any errors
             # but prevent the code from stopping due to an
@@ -182,7 +178,7 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
                              str(row['CCCma units']),
                              file4cmor,
                              str(tsvars[0]),
-                             gridpath,
+                             nemo_mesh_mask_file,
                              positive='down',
                              user_f=user_f,
                              ccchistory=str(row['CCCma optional deck']),
