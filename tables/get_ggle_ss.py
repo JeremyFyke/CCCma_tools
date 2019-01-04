@@ -24,7 +24,7 @@ url_google_drive = 'https://drive.google.com/drive/u/1/folders/1UPZoy0oSWz3ZQPiH
 url_google_sheet = 'https://docs.google.com/spreadsheets/d/1WAQHs70JMRw1VA8AEiP4QBv74m_k0EDapx29MxWdO84'
 
 # Directory in which to save the backup spreadsheet.
-backup_dir = '/home/rcs001/REPOS/ncconv/tables'
+backup_dir = '.'
 
 # Directory in which to put the variable json files.
 variable_dir = os.path.join(backup_dir, 'variable_tables')
