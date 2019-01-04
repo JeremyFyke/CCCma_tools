@@ -235,7 +235,7 @@ def access_file(fn, logfile):
 
     if not os.path.exists(fn):
     # verify the output file was created
-        logfile.write("Failed to access: {}".format(file4cmor))
+        logfile.write("Failed to access: {}".format(fn))
         return 1
     else:
         return 0

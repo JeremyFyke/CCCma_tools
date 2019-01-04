@@ -14,6 +14,7 @@ import cmor
 import xarray as xr
 import numpy as np
 import warnings
+import traceback
 
 def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid_file, 
                  positive='down', user_f='cccma_user_input.json', ccchistory=None, 
@@ -63,7 +64,12 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid_file,
     # Open NEMO file and parse grid dimensions
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Load the NEMO grid definition file
-    nemo_grid = xr.open_dataset(nemo_grid_file)
+    try:
+        nemo_grid = xr.open_dataset(nemo_grid_file)
+    except Exception as exc:
+        print traceback.format_exc()
+        print exc
+        raise ValueError("Could not open NEMO mesh_mask file: {}".format(nemo_grid_file))
 
     # Load the grid dimension data from NEMO time-series (cccts file) using xarray
     # Actual data and times will be read later
