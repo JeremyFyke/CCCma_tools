@@ -14,7 +14,7 @@ vtabdir='../ncconv/tables/variable_tables'
 chunk='5201_5201'
 
 # Define the (normally) local run DATABASE which contains the files
-export DATAPATH_DB='/space//hall2/sitestore/eccc/crd/ccrn/users/cpd103/rc3.1-pictrl/datapath_local.db'
+export DATAPATH_DB='/space//hall2/sitestore/eccc/crd/ccrn/users/cpd103/rc3.1-pictrl/datapath_local.db:/space/hall2/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp2.db'
 
 # OCEAN example for 1 variable
 cmor_table='Omon'
