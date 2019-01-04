@@ -1,8 +1,10 @@
 #!/bin/bash
 # helper utility to help setup cmorization using python
 
-dirver=00
+# Set name of working dir
+dirver=01
 
+# If working dir name is already used, increment its number until an unused dir name is found
 while [ -d wrk${dirver} ]; do  
     dirver=`echo $dirver | awk '{printf "%02d",$1+1}'`  
 done
@@ -18,6 +20,10 @@ ln -s $NCCONV_DIR/cmor_tools/cmip6-cmor-tables/ .
 ln -s $NCCONV_DIR/tables/cccma_user_input.json .
 ln -s $NCCONV_DIR/cmip6_experiments/cmip6_experiment.txt .
 
+
+b=2
+case "$b" in 
+  0)
 echo "You should now:"
 echo "export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH"
 echo ""
@@ -25,4 +31,33 @@ echo "and set the correct DATAPATH, e.g.:"
 echo "export DATAPATH_DB=/space//hall2/sitestore/eccc/crd/ccrn/users/cpd103/rc3-pictrl/datapath_local.db"
 echo "cd $WRK_DIR"
 echo "edit callcp.sh as needed and execute"
+  ;;
+  1)
+# note: need to deal with user and runid that are included in cmds below
+cat > path_export.sh <<EOF
+export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH
+. /home/cpd103/PRODUCTION/rc3-pictrl/env_setup_file
+export DATAPATH_DB=/space//hall2/sitestore/eccc/crd/ccrn/users/cpd103/rc3-pictrl/datapath_local.db
+EOF
+echo "You should now:"
+echo "  cd $WRK_DIR"
+echo "  source path_export.sh"
+echo "and then edit callcp.sh as needed and execute."
+  ;;
+  2)
+cat > path_export.sh <<EOF
+export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH
+EOF
+echo "You should now:"
+echo "  cd $WRK_DIR"
+echo "  source path_export.sh"
+echo "and then edit callcp.sh as needed and execute."
+  ;;
+esac
+
+
+
+
+#################################################
+
 

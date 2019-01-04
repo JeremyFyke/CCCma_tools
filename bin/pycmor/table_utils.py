@@ -17,6 +17,7 @@ import json
 import os
 import glob
 import nmor
+import amor
 import traceback
 import subprocess
 
@@ -91,6 +92,8 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
             nrows       -= 1
             continue
 
+        #print ' '*140, diagfile
+
         # Get TS variable names from the variable table. There might be one 
         # or more, in which cas they should be processed by an optional deck.
         tsvars=row['CCCma TS var name'].split(' ')
@@ -141,6 +144,9 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
             # Otherwise, we need to try and access the file now.
             if not optdeck:
                 file4cmor=file4cmor + '.nc'
+                print ' '*140, file4cmor
+                print ' '*140, os.getcwd()
+                print ' '*140, datapath
                 result = access_file(file4cmor, logfile)
                 if result == 1:
                     # The file was not accessed successfully.
@@ -148,6 +154,8 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
                     notfound+=1
                     continue
                     
+            #for s in os.listdir(os.getcwd()): print ' '*4, s
+
             # find the NEMO mesh mask file
             # mc_rc2-hist-002_2014_m01_mesh_mask.nc 
             fn='mc_{runid}_*_mesh_mask.nc*'.format(runid=runid)
@@ -200,10 +208,50 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
                     notfound+=1
                     continue
 
-            # James to insert here...
+            print 'accessed file: ' + file4cmor
+            #print os.getcwd()
 
-            # amor.agcm_to_cmor(...)
-            print "Passing on AGCM processing cmorizing, which is yet to be implemented."
+            try: 
+            # This try-except block will print any errors
+            # but prevent the code from stopping due to an
+            # error in one variable
+
+                # create user table and get name of generated json file
+                user_f, setusertab_err = create_user_table(runid, row) 
+                logfile.write(setusertab_err)
+                
+                # call agcm_to_cmor with args from the variable table
+                d = {
+	                'cmortable'		: 'CMIP6_' + cmor_table + '.json'
+                , 	'cmorvar'		: str(var)
+
+                , 	'cccunits'		: str(row['CCCma units'])
+                , 	'cccts'			: file4cmor
+                , 	'cccvar'		: str(tsvars[0])
+
+                ,   'positive'      : 'down'
+                ,   'dimensions'    : str(row['dimensions'])
+
+                ,   'user_f'        : user_f
+                ,   'ccchistory'    : str(row['CCCma optional deck'])
+                ,   'ccccomment'    : str(row['CCCma comment'])
+                }
+                
+                if True:
+                    # should remove this later? 
+                    # correct info should in the spreadsheet
+                    # or, the opt deck determines the units?
+                    if optdeck:
+                        if optdeck in ['degctok']: d['cccunits'] = 'K'
+                
+                amor.agcm_to_cmor(**d) 
+
+            except Exception as exc:
+                print traceback.format_exc()
+                print exc
+                logfile.write("CMOR exception on " + var + "\n\n")
+                hardfail+=1            
+            
 
         else:
             # Don't recognize the realm
@@ -236,6 +284,7 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
         To Do:
             - Add variable info to table
     """
+    
     err_log = ""
 
     # define user name
@@ -255,134 +304,10 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
 
     # write new file
     with open(user_f_output, 'w') as f:
-        json.dump(user_tab,f)
+        json.dump(user_tab, f, indent=2, sort_keys=True)
+        print 'Wrote file: ' + user_f_output
 
     return user_f_output, err_log
-
-def set_exp_info(user_tab, runid, exptable='cmip6_experiment.txt'):
-    """
-        Take in an existing user table and replace values with information defined in experiment table
-
-        Inputs:
-            user_tab            (dict)  : dictionary containing the user table info to be modified
-            runid               (str)   : runid for the experiment that produced the data
-            exptable            (str)   : absolute file name of the table containing info for CCCma experiments
-
-        Outputs:
-            updated_user_tab    (dict)  : dictionary containing the updated user table
-            err_log             (str)   : string that contains error logging
-
-        To Do:
-            - Add Branch Time info to table
-    """
-
-    # define trivial key pairs to be replaced in new user table
-    #   keys    : user table keys to be replaced
-    #   values  : experiment info to set in user table
-    replace_dict = {
-        'activity_id'   : 'Activity ID',
-        'experiment_id' : 'Experiment ID',
-        'source_id'     : 'Source ID',
-        'run_variant'   : 'Variant Info',
-        'comment'       : 'Comment',
-                    }
-
-    # define variant info tuple
-    variant_indices = [ ('realization_index','r'),
-                        ('initialization_index','i'),
-                        ('physics_index','p'),
-                        ('forcing_index','f') ]
-
-    # init error log and updated user table
-    err_log = ""
-    updated_user_tab = user_tab.copy()
-
-    #=========================
-    # extract experiment info
-    #=========================
-    expdict = parse_exptable(exptable)
-    try:
-        runid_dat = expdict[runid]
-    except KeyError as exc:
-        err_log += "Runid {} not found in {}\n".format(runid,exptable)   
-        err_log += "\t Not setting experiment info\n\n"
-        return updated_user_tab, err_log
-
-    #============================
-    # execute simple replacements
-    #============================
-    for user_key, exp_key in replace_dict.iteritems():
-        updated_user_tab[user_key] = runid_dat[exp_key]    
-
-    #=====================================
-    # perform "more involved" replacements
-    #=====================================
-    # realization, initialization, physics, forcing
-    expvariant = runid_dat['Variant Label']
-    for var_inf in variant_indices:
-        ind = expvariant.split(var_inf[1])[1][0]
-        updated_user_tab[var_inf[0]] = ind
-
-    # parent experiment ID and variant lable
-    parent_runid = runid_dat['Parent Run ID']
-    if not parent_runid == 'none':
-        try: 
-            parent_expID    = expdict[parent_runid]['Experiment ID']
-            parent_varlbl   = expdict[parent_runid]['Variant Label']
-            updated_user_tab['parent_experiment_id'] = parent_expID
-            updated_user_tab['parent_variant_label'] = parent_varlbl
-        except KeyError as exc:
-            err_log += "Parent runid {} not found in {}\n".format(parent_runid,exptable)
-            err_log += "Failed to set 'parent_experiment_id' and 'parent_variant_label' in user table\n\n"
-
-    # **** ADD BRANCH TIME INFO ***** #
-
-    #===========================
-    # add CCCma specific fields 
-    #===========================
-    # runid and parent runid
-    updated_user_tab['CCCma_runid']         = runid
-    updated_user_tab['CCCma_parent_runid']  = parent_runid
-
-    return updated_user_tab, err_log
-
-def parse_exptable(exptable):
-    """
-        parse the pipe delimited experiment table turning it into a nested dictionary
-        where the first key represents the runid.
-
-        Inputs:
-            exptable    (str)   : absolute location of the pipe delimieted experiment table
-
-        Ouputs:
-            expdict     (dict)  : dictionary of the data contained in exptable
-    """
-    #--- get experiment table
-    with open(exptable,'r') as f:
-        table = f.readlines()
-
-    #--- parse out column names
-    # skip first and last entries in split list, which are null entries
-    cnames_tmp = table[0].strip().split('|')[1:-1]
-    cnames = [ cname.strip() for cname in cnames_tmp ]
-
-    #--- create experiment dictionary
-    expdict = {}
-    for row in table[1:]: 
-        runid_dict      = {}
-        row_entries_tmp = row.strip().split('|')[1:-1]
-        row_entries     = [ entry.strip() for entry in row_entries_tmp ]
-        
-        # if row in empty, skip
-        if not row_entries: continue
-
-        # loop over row entries and create dictionary for desired runid
-        for key,entry in zip(cnames,row_entries):
-            # skip runid
-            if key == 'Run ID': 
-                runid = entry
-                continue
-            runid_dict[key] = entry
 
 def access_file(fn, logfile):
     """ Tries to access file fn, and writes errors to logfile
@@ -396,47 +321,6 @@ def access_file(fn, logfile):
         return 1
     else:
         return 0
-
-def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
-    """
-        Using the variable table, experiment table, and default cccma_user_input.json table
-        create custom user table for this variable.
-
-        Inputs:
-            runid           (str)   : runid for the experiment that produced the data
-            vardat          (dict)  : dictionary containing information for the specified variable (should come from variable table)
-            user_f_template (str)   : default file used as template for the user table (information from exp and var tables will
-                                        be used to modify some of these values)
-
-        Outputs:
-            user_f_output   (str)   : modified user json filename
-            err_log         (str)   : log of errors that occur during the process
-
-        To Do:
-            - Add variable info to table
-    """
-    err_log = ""
-
-    # define user name
-    user_f_output = "cccma_{runid}_{CMORname}_user_input.json".format(
-                        runid=runid, CMORname=vardat['CMOR Name'])
-
-    # get template data
-    with open(user_f_template, 'r') as f:
-        user_tab = json.load(f)
-
-    # replace with pertinent experiment info
-    user_tab, setexp_err = set_exp_info(user_tab, runid)
-    err_log += setexp_err
-
-    # replace with pertinent variable info
-    #******** ADD ***********# 
-
-    # write new file
-    with open(user_f_output, 'w') as f:
-        json.dump(user_tab,f)
-
-    return user_f_output, err_log
 
 def set_exp_info(user_tab, runid, exptable='cmip6_experiment.txt'):
     """

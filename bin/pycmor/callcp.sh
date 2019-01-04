@@ -7,6 +7,12 @@
 # The runid of the run being converted
 runid='rc3-pictrl'
 
+# The user who did the run (not necessarily the same as the user doing the netcdf conversion)
+user='cpd103'
+
+. /home/$user/PRODUCTION/$runid/env_setup_file
+export DATAPATH_DB=/space//hall2/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db
+
 # Name of directory containing the variable tables 
 vtabdir='../ncconv/tables/variable_tables'
 
@@ -20,12 +26,12 @@ chunk='5101_5200'
 
 
 # OCEAN example for 1 variable
-cmor_table='Omon'
-pycmor.py -r $runid -t $cmor_table -p $datapath -d $vtabdir -k $chunk -c 'thetao'
+#cmor_table='Omon'
+#pycmor.py -r $runid -t $cmor_table -p $datapath -d $vtabdir -k $chunk -c 'thetao'
 
 # AGCM example for 1 variable
-#cmor_table='Amon'
-#pycmor.py -r $runid -t $cmor_table -p $datapath -d $vtabdir -k $chunk -c 'tas'
+cmor_table='Amon'
+pycmor.py -r $runid -t $cmor_table -p $datapath -d $vtabdir -k $chunk -c 'tas'
 
 
 
