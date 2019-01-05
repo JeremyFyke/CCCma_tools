@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_priority123_dreq01.00.27_15Nov2018__BACKUP_04Jan2019_21h50m32sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_05Jan2019_00h35m13sUTC.xlsx", 
     "MIP table": "EdayZ"
   }, 
   "epfy": {
@@ -36,7 +36,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1)"
+    "MIPs (requesting)": "  DynVar(1,1)", 
+    "experiments": "  piControl (DynVar:1), historical (DynVar:1)"
   }, 
   "epfz": {
     "CMOR Name": "epfz", 
@@ -71,7 +72,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1)"
+    "MIPs (requesting)": "  DynVar(1,1)", 
+    "experiments": "  piControl (DynVar:1), historical (DynVar:1)"
   }, 
   "hus": {
     "CMOR Name": "hus", 
@@ -106,7 +108,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1)"
+    "MIPs (requesting)": "  DAMIP(1,1)", 
+    "experiments": "  piControl (DAMIP:1), historical (DAMIP:1)"
   }, 
   "psitem": {
     "CMOR Name": "psitem", 
@@ -141,7 +144,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1)"
+    "MIPs (requesting)": "  DynVar(1,1)", 
+    "experiments": "  piControl (DynVar:1), historical (DynVar:1)"
   }, 
   "ta": {
     "CMOR Name": "ta", 
@@ -176,7 +180,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1)"
+    "MIPs (requesting)": "  DAMIP(1,1)", 
+    "experiments": "  piControl (DAMIP:1), historical (DAMIP:1)"
   }, 
   "ua": {
     "CMOR Name": "ua", 
@@ -211,7 +216,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1), DynVar(1)"
+    "MIPs (requesting)": "  DAMIP(1,1), DynVar(1,1)", 
+    "experiments": "  piControl (DAMIP:1,DynVar:1), historical (DAMIP:1,DynVar:1)"
   }, 
   "utendepfd": {
     "CMOR Name": "utendepfd", 
@@ -246,7 +252,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1)"
+    "MIPs (requesting)": "  DynVar(1,1)", 
+    "experiments": "  piControl (DynVar:1), historical (DynVar:1)"
   }, 
   "utendnogw": {
     "CMOR Name": "utendnogw", 
@@ -281,7 +288,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1)"
+    "MIPs (requesting)": "  DynVar(1,1)", 
+    "experiments": "  piControl (DynVar:1), historical (DynVar:1)"
   }, 
   "utendogw": {
     "CMOR Name": "utendogw", 
@@ -316,7 +324,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1)"
+    "MIPs (requesting)": "  DynVar(1,1)", 
+    "experiments": "  piControl (DynVar:1), historical (DynVar:1)"
   }, 
   "utendvtem": {
     "CMOR Name": "utendvtem", 
@@ -351,7 +360,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1)"
+    "MIPs (requesting)": "  DynVar(1,1)", 
+    "experiments": "  piControl (DynVar:1), historical (DynVar:1)"
   }, 
   "utendwtem": {
     "CMOR Name": "utendwtem", 
@@ -386,7 +396,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1)"
+    "MIPs (requesting)": "  DynVar(1,1)", 
+    "experiments": "  piControl (DynVar:1), historical (DynVar:1)"
   }, 
   "va": {
     "CMOR Name": "va", 
@@ -421,7 +432,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1)"
+    "MIPs (requesting)": "  DAMIP(1,1)", 
+    "experiments": "  piControl (DAMIP:1), historical (DAMIP:1)"
   }, 
   "vtem": {
     "CMOR Name": "vtem", 
@@ -456,7 +468,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1)"
+    "MIPs (requesting)": "  DynVar(1,1)", 
+    "experiments": "  piControl (DynVar:1), historical (DynVar:1)"
   }, 
   "wtem": {
     "CMOR Name": "wtem", 
@@ -491,7 +504,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1)"
+    "MIPs (requesting)": "  DynVar(1,1)", 
+    "experiments": "  piControl (DynVar:1), historical (DynVar:1)"
   }, 
   "zg": {
     "CMOR Name": "zg", 
@@ -526,6 +540,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1), DynVar(1)"
+    "MIPs (requesting)": "  DAMIP(1,1), DynVar(1,1)", 
+    "experiments": "  piControl (DAMIP:1,DynVar:1), historical (DAMIP:1,DynVar:1)"
   }
 }

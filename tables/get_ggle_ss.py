@@ -20,8 +20,7 @@ import json
 url_google_drive = 'https://drive.google.com/drive/u/1/folders/1UPZoy0oSWz3ZQPiH5twI1T5mWAzvpWNs'
 
 # URL of the the spreadsheet to backup.
-#url_google_sheet = 'https://docs.google.com/spreadsheets/d/16EBRb-HR_K2-5YxB7I0U7YKSeo4tS-yoSBzVUILu-XM'
-url_google_sheet = 'https://docs.google.com/spreadsheets/d/1WAQHs70JMRw1VA8AEiP4QBv74m_k0EDapx29MxWdO84'
+url_google_sheet = 'https://docs.google.com/spreadsheets/d/17PRU53FCW8R_Rfcx1MtMuAvBHUavJQRIuOR7T4jkdZs'
 
 # Directory in which to save the backup spreadsheet.
 backup_dir = '.'

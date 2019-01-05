@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_priority123_dreq01.00.27_15Nov2018__BACKUP_04Jan2019_21h50m32sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_05Jan2019_00h35m13sUTC.xlsx", 
     "MIP table": "day"
   }, 
   "clt": {
@@ -36,7 +36,8 @@
     "ok_min_mean_abs": 10.0, 
     "ok_max_mean_abs": 90.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1), CORDEX(1), DAMIP(1), HighResMIP(1,1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), CORDEX(1), DAMIP(1,1), DCPP(2), HighResMIP(1,1), PAMIP(2), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CORDEX:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,DCPP:2,PAMIP:2,VIACSAB:2)"
   }, 
   "hfls": {
     "CMOR Name": "hfls", 
@@ -71,7 +72,8 @@
     "ok_min_mean_abs": 30.0, 
     "ok_max_mean_abs": 110.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1), DAMIP(1), HighResMIP(1,1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), DCPP(3), HighResMIP(1,1), LUMIP(1), PAMIP(3), VIACSAB(1), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,LUMIP:1,VIACSAB:1,DCPP:3,PAMIP:3)"
   }, 
   "hfss": {
     "CMOR Name": "hfss", 
@@ -106,7 +108,8 @@
     "ok_min_mean_abs": 5.0, 
     "ok_max_mean_abs": 60.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1), DAMIP(1), HighResMIP(1,1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), DCPP(3), HighResMIP(1,1), LUMIP(1), PAMIP(3), VIACSAB(1), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,LUMIP:1,VIACSAB:1,DCPP:3,PAMIP:3)"
   }, 
   "hur": {
     "CMOR Name": "hur", 
@@ -141,7 +144,8 @@
     "ok_min_mean_abs": 10.0, 
     "ok_max_mean_abs": 90.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "hurs": {
     "CMOR Name": "DREQ: hurs, TWIKI: rhs", 
@@ -176,7 +180,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), CORDEX(1), DAMIP(1), HighResMIP(1), PMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), CORDEX(1), DAMIP(1,1), HighResMIP(1,1), PMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CORDEX:1,DAMIP:1,HighResMIP:1,PMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "hursmax": {
     "CMOR Name": "DREQ: hursmax, TWIKI: rhsmax", 
@@ -211,7 +216,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), PMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), PMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,PMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "hursmin": {
     "CMOR Name": "DREQ: hursmin, TWIKI: rhsmin", 
@@ -246,7 +252,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), PMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), PMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,PMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "hus": {
     "CMOR Name": "hus", 
@@ -281,7 +288,8 @@
     "ok_min_mean_abs": 1e-05, 
     "ok_max_mean_abs": 0.01, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), CORDEX(1), DAMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), CORDEX(1), DAMIP(1,1), HighResMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CORDEX:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "huss": {
     "CMOR Name": "huss", 
@@ -316,7 +324,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), CORDEX(1), DAMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), CORDEX(1), DAMIP(1,1), HighResMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CORDEX:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "mrro": {
     "CMOR Name": "mrro", 
@@ -351,7 +360,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), VIACSAB(1), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1)"
   }, 
   "mrso": {
     "CMOR Name": "mrso", 
@@ -386,7 +396,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), DCPP(3), HighResMIP(1,1), PAMIP(3), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,DCPP:3,PAMIP:3)"
   }, 
   "mrsos": {
     "CMOR Name": "mrsos", 
@@ -421,7 +432,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "pr": {
     "CMOR Name": "pr", 
@@ -456,7 +468,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1,1,1), CORDEX(1), DAMIP(1), DynVar(1), GeoMIP(1), HighResMIP(1), PMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1,1), CMIP(1,1), CORDEX(1), DAMIP(1,1), DCPP(1), DynVar(1,1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(1), PMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CORDEX:1,DAMIP:1,DynVar:1,GeoMIP:1,HighResMIP:1,PMIP:1,VolMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,DynVar:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "prc": {
     "CMOR Name": "prc", 
@@ -491,7 +504,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1), DAMIP(1), GeoMIP(1), HighResMIP(1,1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), GeoMIP(1,1), HighResMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "prsn": {
     "CMOR Name": "prsn", 
@@ -526,7 +540,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), DCPP(3), HighResMIP(1,1), PAMIP(3), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2,DCPP:3,PAMIP:3)"
   }, 
   "psl": {
     "CMOR Name": "psl", 
@@ -561,7 +576,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), CORDEX(1), DAMIP(1,1), DynVar(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), CORDEX(1), DAMIP(1,1,1,1), DCPP(1), DynVar(1,1), HighResMIP(1,1), PAMIP(1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CORDEX:1,DAMIP:1,DAMIP:1,DynVar:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,DAMIP:1,DCPP:1,DynVar:1,HighResMIP:1,PAMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "rlds": {
     "CMOR Name": "rlds", 
@@ -596,7 +612,44 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1), DAMIP(1), HighResMIP(1,1), VolMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1,1), CMIP(1,1), DAMIP(1,1), DCPP(3), HighResMIP(1,1), PAMIP(3), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2,DCPP:3,PAMIP:3)"
+  }, 
+  "rls": {
+    "CMOR Name": "rls", 
+    "CMOR Name, any freq": "rls", 
+    "CCCma check": "Done.", 
+    "CCCma hist file": "gs", 
+    "CCCma hist var names": "FLG", 
+    "CCCma hist var frequency": "ISRAD", 
+    "CCCma TS var name": "FLG", 
+    "CCCma diag file": "dd", 
+    "CCCma units": "W m-2", 
+    "CCCma optional deck": null, 
+    "CCCma comment": null, 
+    "CCCma NetCDF comment": null, 
+    "CCCma target vertical grid": null, 
+    "CCCma target horizontal grid": null, 
+    "Long name": "Net Longwave Surface Radiation", 
+    "units": "W m-2", 
+    "description": "Net longwave surface radiation", 
+    "comment": "Net longwave radiation", 
+    "Variable Name": "rls", 
+    "CF Standard Name": "surface_net_downward_longwave_flux", 
+    "cell_methods": "area: time: mean", 
+    "positive": "down", 
+    "type": "real", 
+    "dimensions": "longitude latitude time", 
+    "modeling_realm": "atmos", 
+    "frequency": "day", 
+    "cell_measures": "area: areacella", 
+    "valid_min": null, 
+    "valid_max": null, 
+    "ok_min_mean_abs": null, 
+    "ok_max_mean_abs": null, 
+    "priority": 3.0, 
+    "MIPs (requesting)": "  DCPP(3), PAMIP(3)", 
+    "experiments": "  historical (DCPP:3,PAMIP:3)"
   }, 
   "rlus": {
     "CMOR Name": "rlus", 
@@ -631,7 +684,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1), DAMIP(1), HighResMIP(1,1), VolMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "rlut": {
     "CMOR Name": "rlut", 
@@ -666,7 +720,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1,1), DAMIP(1), HighResMIP(1,1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1,1,1), DAMIP(1,1), DCPP(3), HighResMIP(1,1), PAMIP(3), VIACSAB(1), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,DCPP:3,PAMIP:3)"
   }, 
   "rsds": {
     "CMOR Name": "rsds", 
@@ -701,7 +756,44 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1), DAMIP(1), HighResMIP(1,1), VolMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1,1), CMIP(1,1), DAMIP(1,1), DCPP(1), HighResMIP(1,1), PAMIP(1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,HighResMIP:1,PAMIP:1,VIACSAB:1,VIACSAB:2)"
+  }, 
+  "rss": {
+    "CMOR Name": "rss", 
+    "CMOR Name, any freq": "rss", 
+    "CCCma check": "Done.", 
+    "CCCma hist file": "gs", 
+    "CCCma hist var names": "FSG", 
+    "CCCma hist var frequency": "ISRAD", 
+    "CCCma TS var name": "FSG", 
+    "CCCma diag file": "dd", 
+    "CCCma units": "W m-3", 
+    "CCCma optional deck": null, 
+    "CCCma comment": null, 
+    "CCCma NetCDF comment": null, 
+    "CCCma target vertical grid": null, 
+    "CCCma target horizontal grid": null, 
+    "Long name": "Net Shortwave Surface Radiation", 
+    "units": "W m-2", 
+    "description": "Net downward shortwave radiation at the surface", 
+    "comment": "Net shortwave radiation", 
+    "Variable Name": "rss", 
+    "CF Standard Name": "surface_net_downward_shortwave_flux", 
+    "cell_methods": "area: time: mean", 
+    "positive": "down", 
+    "type": "real", 
+    "dimensions": "longitude latitude time", 
+    "modeling_realm": "atmos", 
+    "frequency": "day", 
+    "cell_measures": "area: areacella", 
+    "valid_min": null, 
+    "valid_max": null, 
+    "ok_min_mean_abs": null, 
+    "ok_max_mean_abs": null, 
+    "priority": 3.0, 
+    "MIPs (requesting)": "  DCPP(3), PAMIP(3)", 
+    "experiments": "  historical (DCPP:3,PAMIP:3)"
   }, 
   "rsus": {
     "CMOR Name": "rsus", 
@@ -736,7 +828,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1), DAMIP(1), HighResMIP(1,1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "sfcWind": {
     "CMOR Name": "sfcWind", 
@@ -771,7 +864,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "sfcWindmax": {
     "CMOR Name": "sfcWindmax", 
@@ -806,7 +900,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), PMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), DCPP(1), HighResMIP(1,1), PAMIP(1), PMIP(1,1), VIACSAB(1), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,PMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,HighResMIP:1,PAMIP:1,PMIP:1,VIACSAB:1)"
   }, 
   "snc": {
     "CMOR Name": "snc", 
@@ -841,7 +936,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1,1,1), DAMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1,1,1), DAMIP(1,1), HighResMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "snw": {
     "CMOR Name": "snw", 
@@ -876,7 +972,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), VIACSAB(1), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1)"
   }, 
   "ta": {
     "CMOR Name": "ta", 
@@ -911,7 +1008,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), CORDEX(1), DAMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), CORDEX(1), DAMIP(1,1), HighResMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CORDEX:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "tas": {
     "CMOR Name": "tas", 
@@ -946,7 +1044,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1,1,1), CORDEX(1), DAMIP(1), DynVar(1), HighResMIP(1), PMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1,1), CMIP(1,1), CORDEX(1), DAMIP(1,1), DCPP(1), DynVar(1,1), HighResMIP(1,1), PAMIP(1), PMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CORDEX:1,DAMIP:1,DynVar:1,HighResMIP:1,PMIP:1,VolMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,DynVar:1,HighResMIP:1,PAMIP:1,PMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "tasmax": {
     "CMOR Name": "tasmax", 
@@ -981,7 +1080,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1,1,1), CORDEX(1), DAMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1,1), CMIP(1,1), CORDEX(1), DAMIP(1,1), DCPP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(1), PMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CORDEX:1,DAMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,VolMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "tasmin": {
     "CMOR Name": "tasmin", 
@@ -1016,7 +1116,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1,1,1), CORDEX(1), DAMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1,1), CMIP(1,1), CORDEX(1), DAMIP(1,1), DCPP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(1), PMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CORDEX:1,DAMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,VolMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "tslsi": {
     "CMOR Name": "tslsi", 
@@ -1051,7 +1152,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), CORDEX(1), DAMIP(1), HighResMIP(1), PMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), CORDEX(1), DAMIP(1,1), HighResMIP(1,1), PMIP(1,1), VIACSAB(1), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CORDEX:1,DAMIP:1,HighResMIP:1,PMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1)"
   }, 
   "ua": {
     "CMOR Name": "ua", 
@@ -1086,7 +1188,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1,1), CORDEX(1), DAMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1,1,1), CORDEX(1), DAMIP(1,1), HighResMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CMIP:1,CORDEX:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "uas": {
     "CMOR Name": "uas", 
@@ -1121,7 +1224,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), CORDEX(1), DAMIP(1), DynVar(1), GeoMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1,1), CMIP(1,1), CORDEX(1), DAMIP(1,1), DCPP(2), DynVar(1,1), GeoMIP(1,1), HighResMIP(1,1), PAMIP(2), VIACSAB(1), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CORDEX:1,DAMIP:1,DynVar:1,GeoMIP:1,HighResMIP:1,VolMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,GeoMIP:1,HighResMIP:1,VIACSAB:1,DCPP:2,PAMIP:2)"
   }, 
   "va": {
     "CMOR Name": "va", 
@@ -1156,7 +1260,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1,1), CORDEX(1), DAMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1,1,1), CORDEX(1), DAMIP(1,1), HighResMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CMIP:1,CORDEX:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "vas": {
     "CMOR Name": "vas", 
@@ -1191,7 +1296,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), CORDEX(1), DAMIP(1), DynVar(1), GeoMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1,1), CMIP(1,1), CORDEX(1), DAMIP(1,1), DCPP(2), DynVar(1,1), GeoMIP(1,1), HighResMIP(1,1), PAMIP(2), VIACSAB(1), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CORDEX:1,DAMIP:1,DynVar:1,GeoMIP:1,HighResMIP:1,VolMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,GeoMIP:1,HighResMIP:1,VIACSAB:1,DCPP:2,PAMIP:2)"
   }, 
   "wap": {
     "CMOR Name": "wap", 
@@ -1226,7 +1332,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), VIACSAB(1,2), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2)"
   }, 
   "zg": {
     "CMOR Name": "zg", 
@@ -1261,6 +1368,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(2), CMIP(2), CORDEX(1), DAMIP(2), HighResMIP(2), VolMIP(2)"
+    "MIPs (requesting)": "  CFMIP(2,2), CMIP(2,2), CORDEX(1), DAMIP(2,2), HighResMIP(2,2), VIACSAB(1), VolMIP(2)", 
+    "experiments": "  piControl (CORDEX:1,CFMIP:2,CMIP:2,DAMIP:2,HighResMIP:2,VolMIP:2), historical (VIACSAB:1,CFMIP:2,CMIP:2,DAMIP:2,HighResMIP:2)"
   }
 }

@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_priority123_dreq01.00.27_15Nov2018__BACKUP_04Jan2019_21h50m32sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_05Jan2019_00h35m13sUTC.xlsx", 
     "MIP table": "IfxGre"
   }, 
   "areacellg": {
@@ -36,7 +36,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "hfgeoubed": {
     "CMOR Name": "hfgeoubed", 
@@ -71,7 +72,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  ISMIP6(3)"
+    "MIPs (requesting)": "  ISMIP6(3,3)", 
+    "experiments": "  piControl (ISMIP6:3), historical (ISMIP6:3)"
   }, 
   "lithk": {
     "CMOR Name": "lithk", 
@@ -106,7 +108,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2)"
+    "MIPs (requesting)": "  ISMIP6(2,2)", 
+    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
   }, 
   "topg": {
     "CMOR Name": "topg", 
@@ -141,6 +144,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2)"
+    "MIPs (requesting)": "  ISMIP6(2,2)", 
+    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
   }
 }

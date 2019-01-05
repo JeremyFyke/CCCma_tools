@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_priority123_dreq01.00.27_15Nov2018__BACKUP_04Jan2019_21h50m32sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_05Jan2019_00h35m13sUTC.xlsx", 
     "MIP table": "Lmon"
   }, 
   "baresoilFrac": {
@@ -35,8 +35,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1,1,1,1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "burntFractionAll": {
     "CMOR Name": "burntFractionAll", 
@@ -46,7 +47,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": null, 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
@@ -70,8 +71,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1,1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "c3PftFrac": {
     "CMOR Name": "c3PftFrac", 
@@ -105,8 +107,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(1,2), FAFMIP(2), GeoMIP(2), HighResMIP(2), PMIP(1), RFMIP(2), VolMIP(2)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(1,1,2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), PMIP(1,1), RFMIP(2,2), VIACSAB(1,1), VolMIP(2,2)", 
+    "experiments": "  piControl (CMIP:1,PMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (CMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "c4PftFrac": {
     "CMOR Name": "c4PftFrac", 
@@ -140,8 +143,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(1,2), FAFMIP(2), GeoMIP(2), HighResMIP(2), PMIP(1), RFMIP(2), VolMIP(2)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(1,1,2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), PMIP(1,1), RFMIP(2,2), VIACSAB(1,1), VolMIP(2,2)", 
+    "experiments": "  piControl (CMIP:1,PMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (CMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "cCwd": {
     "CMOR Name": "cCwd", 
@@ -151,7 +155,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "N/A", 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": "This and the next two lines are one pool in CTEM, which is the litter pool CDEB. We don't make these distinctions.", 
@@ -175,8 +179,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 2.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
   }, 
   "cLeaf": {
     "CMOR Name": "cLeaf", 
@@ -210,8 +215,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), C4MIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 2.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), C4MIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), LUMIP(2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  piControl (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
   }, 
   "cLitter": {
     "CMOR Name": "cLitter", 
@@ -245,8 +251,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2)"
   }, 
   "cLitterAbove": {
     "CMOR Name": "cLitterAbove", 
@@ -256,7 +263,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "N/A", 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
@@ -280,8 +287,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 2.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1), VolMIP(2,2)", 
+    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "cLitterBelow": {
     "CMOR Name": "cLitterBelow", 
@@ -291,7 +299,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "N/A", 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
@@ -315,8 +323,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 2.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1), VolMIP(2,2)", 
+    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "cProduct": {
     "CMOR Name": "cProduct", 
@@ -326,7 +335,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": null, 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": "LUC products are not saved explicitly", 
@@ -350,8 +359,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2)"
   }, 
   "cRoot": {
     "CMOR Name": "cRoot", 
@@ -385,8 +395,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), C4MIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 2.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), C4MIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), LUMIP(2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  piControl (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
   }, 
   "cSoilFast": {
     "CMOR Name": "cSoilFast", 
@@ -396,7 +407,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "N/A", 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": "we have only 1 soil carbon pool for this and the next 2 lines and that is CHUM.", 
@@ -420,8 +431,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 2.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
   }, 
   "cSoilMedium": {
     "CMOR Name": "cSoilMedium", 
@@ -431,7 +443,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "N/A", 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
@@ -455,8 +467,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 2.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
   }, 
   "cSoilSlow": {
     "CMOR Name": "cSoilSlow", 
@@ -466,7 +479,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "N/A", 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
@@ -490,8 +503,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 2.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
   }, 
   "cVeg": {
     "CMOR Name": "cVeg", 
@@ -525,8 +539,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CMIP(1,1,1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2)"
   }, 
   "cropFrac": {
     "CMOR Name": "cropFrac", 
@@ -560,8 +575,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1,1,1,1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "evspsblsoi": {
     "CMOR Name": "evspsblsoi", 
@@ -595,8 +611,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "evspsblveg": {
     "CMOR Name": "evspsblveg", 
@@ -630,8 +647,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "fFire": {
     "CMOR Name": "fFire", 
@@ -641,7 +659,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": null, 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": "addmltby12em9", 
     "CCCma comment": "(CFFV + CFFD)*12.011E-9 ( CFFV CFFD are zero in !CanESM2 runs - VA)", 
@@ -665,8 +683,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "fGrazing": {
     "CMOR Name": "fGrazing", 
@@ -676,7 +695,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": null, 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
@@ -700,8 +719,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "fHarvest": {
     "CMOR Name": "fHarvest", 
@@ -711,7 +731,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": null, 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
@@ -735,8 +755,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "fLitterSoil": {
     "CMOR Name": "fLitterSoil", 
@@ -770,8 +791,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "fVegLitter": {
     "CMOR Name": "fVegLitter", 
@@ -805,8 +827,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "fVegSoil": {
     "CMOR Name": "fVegSoil", 
@@ -816,7 +839,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": null, 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
@@ -840,8 +863,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "gpp": {
     "CMOR Name": "gpp", 
@@ -875,8 +899,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CMIP(1,1,1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2)"
   }, 
   "grassFrac": {
     "CMOR Name": "grassFrac", 
@@ -910,8 +935,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1,1,1,1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "lai": {
     "CMOR Name": "lai", 
@@ -945,8 +971,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CMIP(1,1,1), DAMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1,1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CMIP(1,1), DAMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2)"
   }, 
   "landCoverFrac": {
     "CMOR Name": "landCoverFrac", 
@@ -980,8 +1007,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), PMIP(1), RFMIP(2), VolMIP(2)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), PMIP(1,1), RFMIP(2,2), VIACSAB(1,1), VolMIP(2,2)", 
+    "experiments": "  piControl (PMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (PMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "mrfso": {
     "CMOR Name": "mrfso", 
@@ -1015,8 +1043,9 @@
     "valid_max": 5763.0, 
     "ok_min_mean_abs": -419.0, 
     "ok_max_mean_abs": 940.3, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), DCPP(1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "mrro": {
     "CMOR Name": "mrro", 
@@ -1050,8 +1079,9 @@
     "valid_max": 0.001065, 
     "ok_min_mean_abs": -6.668e-06, 
     "ok_max_mean_abs": 1.874e-05, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1,1,1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), DCPP(1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "mrros": {
     "CMOR Name": "mrros", 
@@ -1085,8 +1115,9 @@
     "valid_max": 0.0009825, 
     "ok_min_mean_abs": -5.867e-06, 
     "ok_max_mean_abs": 1.302e-05, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "mrso": {
     "CMOR Name": "mrso", 
@@ -1120,8 +1151,9 @@
     "valid_max": 5717.0, 
     "ok_min_mean_abs": -1424.0, 
     "ok_max_mean_abs": 3038.0, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1,1,1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), DCPP(1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1)"
   }, 
   "mrsos": {
     "CMOR Name": "mrsos", 
@@ -1155,8 +1187,9 @@
     "valid_max": 146.5, 
     "ok_min_mean_abs": -35.89, 
     "ok_max_mean_abs": 123.3, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1,1,1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "nbp": {
     "CMOR Name": "nbp", 
@@ -1190,8 +1223,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), CMIP(1,1,1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2)"
   }, 
   "npp": {
     "CMOR Name": "npp", 
@@ -1225,8 +1259,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2)"
   }, 
   "nppLeaf": {
     "CMOR Name": "nppLeaf", 
@@ -1236,7 +1271,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "N/A", 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": "We don't save this but we can.", 
@@ -1260,8 +1295,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), C4MIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 2.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), C4MIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), LUMIP(2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  piControl (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
   }, 
   "nppRoot": {
     "CMOR Name": "nppRoot", 
@@ -1271,7 +1307,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "N/A", 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
@@ -1295,8 +1331,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), C4MIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 2.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), C4MIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), LUMIP(2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  piControl (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
   }, 
   "nppWood": {
     "CMOR Name": "nppWood", 
@@ -1306,7 +1343,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "N/A", 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": "We don't save this but we can.", 
@@ -1330,8 +1367,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 2.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
   }, 
   "pastureFrac": {
     "CMOR Name": "pastureFrac", 
@@ -1341,7 +1379,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": null, 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": "This is again not easy to provide explcitly, because the land cover scenarios may or may not include historical pasture increase. And in any case this is externally specified for generating land cover maps.", 
@@ -1365,8 +1403,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1,1,1,1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "prveg": {
     "CMOR Name": "prveg", 
@@ -1400,8 +1439,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), C4MIP(2), CFMIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 2.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), C4MIP(2,2), CFMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), LUMIP(2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  piControl (AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
   }, 
   "rGrowth": {
     "CMOR Name": "rGrowth", 
@@ -1435,8 +1475,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 2.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
   }, 
   "rMaint": {
     "CMOR Name": "rMaint", 
@@ -1470,8 +1511,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 2.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
   }, 
   "ra": {
     "CMOR Name": "ra", 
@@ -1505,8 +1547,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2)"
   }, 
   "residualFrac": {
     "CMOR Name": "residualFrac", 
@@ -1516,7 +1559,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": null, 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": "Lets not bother with this. In non-carbon run there is a very small fraction of land that is considered urban. See FCAN (level 5) in an AN file. There is no urban in !CanESM runs with CTEM. And, of course, we don't yet have fractional coverage of lakes or ice within a grid cell. We have grid cells that are full lakes or glacial cells, but no we don't have fractional lakes or land ice.", 
@@ -1540,8 +1583,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "rh": {
     "CMOR Name": "rh", 
@@ -1575,8 +1619,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2)"
   }, 
   "shrubFrac": {
     "CMOR Name": "shrubFrac", 
@@ -1586,7 +1631,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": null, 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": "We don't have shrubs in the model.", 
@@ -1610,8 +1655,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1,1,1,1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "tran": {
     "CMOR Name": "tran", 
@@ -1645,8 +1691,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "treeFrac": {
     "CMOR Name": "treeFrac", 
@@ -1680,8 +1727,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(1), C4MIP(1), CFMIP(1), CMIP(1,1,1,1), FAFMIP(1), GeoMIP(1), HighResMIP(1), PMIP(1), RFMIP(1), VolMIP(1)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
   }, 
   "treeFracPrimDec": {
     "CMOR Name": "treeFracPrimDec", 
@@ -1691,7 +1739,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": null, 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": "Land cover data are input into the model. This is basically sum of fractional coverage of vegetation types 2, 4 and 5.", 
@@ -1715,8 +1763,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(1,2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(1,1,2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,1), VolMIP(2,2)", 
+    "experiments": "  piControl (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (CMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "treeFracPrimEver": {
     "CMOR Name": "treeFracPrimEver", 
@@ -1726,7 +1775,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": null, 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": "Land cover data are input into the model. This is basically sum of fractional coverage of vegetation types 1 and 3", 
@@ -1750,8 +1799,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(1,2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(1,1,2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,1), VolMIP(2,2)", 
+    "experiments": "  piControl (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (CMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "treeFracSecDec": {
     "CMOR Name": "treeFracSecDec", 
@@ -1761,7 +1811,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": null, 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
@@ -1785,8 +1835,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(1,2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(1,1,2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  piControl (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (CMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
   }, 
   "treeFracSecEver": {
     "CMOR Name": "treeFracSecEver", 
@@ -1796,7 +1847,7 @@
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": null, 
-    "CCCma diag file": "N/A", 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
@@ -1820,8 +1871,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), CMIP(1,2), FAFMIP(2), GeoMIP(2), HighResMIP(2), RFMIP(2), VolMIP(2)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(1,1,2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  piControl (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (CMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
   }, 
   "tsl": {
     "CMOR Name": "tsl", 
@@ -1855,7 +1907,8 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "MIPs (requesting)": "  AerChemMIP(2), C4MIP(2), CFMIP(2), CMIP(2), FAFMIP(2), GeoMIP(2), HighResMIP(2), PMIP(1), RFMIP(2), VolMIP(2)", 
-    "priority": 1.0
+    "priority": 1.0, 
+    "MIPs (requesting)": "  AerChemMIP(2,2), C4MIP(2,2), CFMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), LUMIP(2), PMIP(1,1), RFMIP(2,2), VIACSAB(1,1,2), VolMIP(2,2)", 
+    "experiments": "  piControl (PMIP:1,AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (PMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
   }
 }

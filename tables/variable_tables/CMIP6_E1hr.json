@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_priority123_dreq01.00.27_15Nov2018__BACKUP_04Jan2019_21h50m32sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_05Jan2019_00h35m13sUTC.xlsx", 
     "MIP table": "E1hr"
   }, 
   "pr": {
@@ -36,7 +36,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }, 
   "prc": {
     "CMOR Name": "prc", 
@@ -71,6 +72,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }
 }

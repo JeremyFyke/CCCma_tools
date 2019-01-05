@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_priority123_dreq01.00.27_15Nov2018__BACKUP_04Jan2019_21h50m32sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_05Jan2019_00h35m13sUTC.xlsx", 
     "MIP table": "ImonGre"
   }, 
   "acabf": {
@@ -36,7 +36,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2)"
+    "MIPs (requesting)": "  ISMIP6(2,2)", 
+    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
   }, 
   "hfls": {
     "CMOR Name": "hfls", 
@@ -71,7 +72,8 @@
     "ok_min_mean_abs": 30.0, 
     "ok_max_mean_abs": 110.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "hfss": {
     "CMOR Name": "hfss", 
@@ -106,7 +108,8 @@
     "ok_min_mean_abs": 5.0, 
     "ok_max_mean_abs": 60.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "icem": {
     "CMOR Name": "icem", 
@@ -141,7 +144,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  ISMIP6(3)"
+    "MIPs (requesting)": "  ISMIP6(3,3)", 
+    "experiments": "  piControl (ISMIP6:3), historical (ISMIP6:3)"
   }, 
   "libmassbffl": {
     "CMOR Name": "libmassbffl", 
@@ -176,7 +180,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2)"
+    "MIPs (requesting)": "  ISMIP6(2,2)", 
+    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
   }, 
   "libmassbfgr": {
     "CMOR Name": "libmassbfgr", 
@@ -211,7 +216,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2)"
+    "MIPs (requesting)": "  ISMIP6(2,2)", 
+    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
   }, 
   "licalvf": {
     "CMOR Name": "licalvf", 
@@ -246,7 +252,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  ISMIP6(3)"
+    "MIPs (requesting)": "  ISMIP6(3,3)", 
+    "experiments": "  piControl (ISMIP6:3), historical (ISMIP6:3)"
   }, 
   "lifmassbf": {
     "CMOR Name": "lifmassbf", 
@@ -281,7 +288,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  ISMIP6(3)"
+    "MIPs (requesting)": "  ISMIP6(3,3)", 
+    "experiments": "  piControl (ISMIP6:3), historical (ISMIP6:3)"
   }, 
   "litempbotfl": {
     "CMOR Name": "litempbotfl", 
@@ -316,7 +324,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2)"
+    "MIPs (requesting)": "  ISMIP6(2,2)", 
+    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
   }, 
   "litempbotgr": {
     "CMOR Name": "litempbotgr", 
@@ -351,7 +360,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2)"
+    "MIPs (requesting)": "  ISMIP6(2,2)", 
+    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
   }, 
   "litemptop": {
     "CMOR Name": "litemptop", 
@@ -386,7 +396,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2)"
+    "MIPs (requesting)": "  ISMIP6(2,2)", 
+    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
   }, 
   "mrroLi": {
     "CMOR Name": "mrroLi", 
@@ -421,7 +432,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "orog": {
     "CMOR Name": "orog", 
@@ -456,7 +468,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "prra": {
     "CMOR Name": "prra", 
@@ -491,7 +504,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "prsn": {
     "CMOR Name": "prsn", 
@@ -526,7 +540,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "rlds": {
     "CMOR Name": "rlds", 
@@ -561,7 +576,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "rlus": {
     "CMOR Name": "rlus", 
@@ -596,7 +612,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "rsds": {
     "CMOR Name": "rsds", 
@@ -631,7 +648,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "rsus": {
     "CMOR Name": "rsus", 
@@ -666,7 +684,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "sbl": {
     "CMOR Name": "sbl", 
@@ -701,7 +720,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "snc": {
     "CMOR Name": "snc", 
@@ -736,7 +756,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "snicefreez": {
     "CMOR Name": "snicefreez", 
@@ -771,7 +792,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2)"
+    "MIPs (requesting)": "  ISMIP6(2,2)", 
+    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
   }, 
   "snicem": {
     "CMOR Name": "snicem", 
@@ -806,7 +828,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2)"
+    "MIPs (requesting)": "  ISMIP6(2,2)", 
+    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
   }, 
   "snm": {
     "CMOR Name": "snm", 
@@ -841,7 +864,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "tas": {
     "CMOR Name": "tas", 
@@ -876,7 +900,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "ts": {
     "CMOR Name": "ts", 
@@ -911,7 +936,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }, 
   "tsn": {
     "CMOR Name": "tsn", 
@@ -946,6 +972,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1)"
+    "MIPs (requesting)": "  ISMIP6(1,1)", 
+    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
   }
 }
