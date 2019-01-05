@@ -92,10 +92,8 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
             nrows       -= 1
             continue
 
-        #print ' '*140, diagfile
-
         # Get TS variable names from the variable table. There might be one 
-        # or more, in which cas they should be processed by an optional deck.
+        # or more, in which case they should be processed by an optional deck.
         tsvars=row['CCCma TS var name'].split(' ')
         tsvars = list(filter(None, tsvars))        # remove empty strings.
         tsvars = [ v.lower() for v in tsvars ] # lower case needed.
@@ -104,13 +102,22 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
         pfx='sc_{runid}_{chunk}_{diagfile}'.format(runid=runid, 
                                                    diagfile=diagfile,
                                                    chunk=chunk)
+
+        indent = ' '*100
+        print indent, diagfile
+        print indent, pfx
+
+
         optdeck=row['CCCma optional deck'] # The CCCma deck
         inv=' '.join(tsvars)               # space separated input TS vars
         out='derived'                      # Output suffix
 
         if optdeck:
             print "Applying optional deck: {deck}".format(deck=optdeck)
-            subprocess.call([optdeck, pfx, inv, out])
+            #subprocess.call([optdeck, pfx, inv, out])
+            l = [optdeck, pfx, inv, out]
+            print  ' '.join(l)
+            subprocess.call(l)
             file4cmor=pfx + '_' + out
             if not os.path.exists(file4cmor):
             # verify the output file was created
@@ -123,6 +130,8 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
             # There should not be mulitple input variables without an optional deck
             logfile.write("Multiple variables: {}, but no optional deck\n".format(inv))
             continue
+            
+        print indent, file4cmor
 
 
         # All ocean/NEMO related realms
@@ -304,7 +313,7 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
 
     # write new file
     with open(user_f_output, 'w') as f:
-        json.dump(user_tab, f, indent=2, sort_keys=True)
+        json.dump(user_tab, f, indent=2, sort_keys=True) # indenting and sorting make the json file readable by humans
         print 'Wrote file: ' + user_f_output
 
     return user_f_output, err_log

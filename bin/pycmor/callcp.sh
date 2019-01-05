@@ -12,6 +12,7 @@ user='cpd103'
 
 . /home/$user/PRODUCTION/$runid/env_setup_file
 export DATAPATH_DB=/space//hall2/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db
+echo DATAPATH_DB=$DATAPATH_DB
 
 # Name of directory containing the variable tables 
 vtabdir='../ncconv/tables/variable_tables'

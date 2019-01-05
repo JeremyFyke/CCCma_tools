@@ -498,7 +498,14 @@ def agcm_to_cmor(
                 print ' '*4 + w
             print
         print '* '*50
-        
+    
+    if not True:
+        # debugging
+        import pickle
+        pf = open('debug.pkl', 'wb')
+        pickle.dump(d_var, pf, pickle.HIGHEST_PROTOCOL)
+        pf.close()
+    
 
     # Convert variable to CMOR-ized netcdf using the CMOR python API.
     
@@ -540,6 +547,7 @@ def agcm_to_cmor(
 
         # Define user json file
         #cmor.dataset_json("common_user_input.json")
+        #cmor.dataset_json("cccma_user_input.json")
         cmor.dataset_json(user_f)
         
         #miptable='CMIP6_6hrPlev'
@@ -550,7 +558,7 @@ def agcm_to_cmor(
         
         
         subset_times = None    # retain all times in the input file (sometimes for testing it's useful to reduce the number of times)
-        #subset_times = np.arange(15)    
+        subset_times = np.arange(15)    
         #subset_times = np.arange(2,17)        
         
         a = dv['field']
@@ -601,8 +609,12 @@ def agcm_to_cmor(
             #a = a.transpose([1,0,2,3])    
         
         axis_ids = []        
-        #for dn in dims:
-        for dn in dims_req:
+        for dn in dims:
+        #for dn in dims_req:
+        # This loop needs to be over dims, not dims_req. 
+        # Otherwise CMOR doesn't know about all the dimensions of the data array. 
+        # The conversion can appear to work (CMOR completes with only warnings, not errors) but the output is wrong. 
+        # This is what caused my problem with wonky output for tas_Amon (4jan.19).
 
             g = dv[dn]
 
@@ -633,7 +645,7 @@ def agcm_to_cmor(
             elif    dn in ['level']:
             
                 #g = dv['level']        
-                if True:
+                if not True:
                     # Extract a given set of levels
                     level_set = 'plev19'
                     assert False  # where to get the levels info?
@@ -675,7 +687,11 @@ def agcm_to_cmor(
                     ,   'units'         : g_units
                     ,   'coord_vals'    : g
                     }
-                    axis_ids += [cmor.axis(**d)]        
+                    axis_ids += [cmor.axis(**d)]
+                
+                elif cmor_var in ['tas']:
+                    pass
+                        
                 else:
                     # what to do about levels?
                     assert False        
