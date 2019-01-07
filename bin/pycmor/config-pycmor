@@ -13,12 +13,15 @@ WRK_DIR=wrk${dirver}
 mkdir $WRK_DIR
 cd $WRK_DIR
 
+# bring in pertinent files
 cp $NCCONV_DIR/bin/pycmor/callcp.sh .
 ln -s $NCCONV_DIR/cmor_tools/cmip6-cmor-tables/ .
 ln -s $NCCONV_DIR/tables/cccma_user_input.json .
-ln -s $NCCONV_DIR/cmip6_experiments/cmip6_experiment.txt .
 
-echo "You should now:\n\n"
+# clone in experiment table (most up-to-date master branch)
+git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch
+
+printf "\nYou should now:\n\n"
 echo "export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH"
 echo ""
 echo "cd $WRK_DIR"
