@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_priority123_dreq01.00.27_15Nov2018__BACKUP_04Jan2019_21h50m32sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_07Jan2019_19h27m05sUTC.xlsx", 
     "MIP table": "CFday"
   }, 
   "albisccp": {
@@ -36,7 +36,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "ccb": {
     "CMOR Name": "ccb", 
@@ -71,7 +72,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "cct": {
     "CMOR Name": "cct", 
@@ -106,7 +108,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "cl": {
     "CMOR Name": "cl", 
@@ -141,7 +144,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }, 
   "clcalipso": {
     "CMOR Name": "clcalipso", 
@@ -176,7 +180,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }, 
   "clhcalipso": {
     "CMOR Name": "clhcalipso", 
@@ -211,7 +216,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "cli": {
     "CMOR Name": "cli", 
@@ -246,7 +252,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }, 
   "clisccp": {
     "CMOR Name": "clisccp", 
@@ -281,7 +288,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }, 
   "clivi": {
     "CMOR Name": "clivi", 
@@ -316,7 +324,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "cllcalipso": {
     "CMOR Name": "cllcalipso", 
@@ -351,7 +360,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "clmcalipso": {
     "CMOR Name": "clmcalipso", 
@@ -386,7 +396,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "cltcalipso": {
     "CMOR Name": "cltcalipso", 
@@ -421,7 +432,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "cltisccp": {
     "CMOR Name": "cltisccp", 
@@ -456,7 +468,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "clw": {
     "CMOR Name": "clw", 
@@ -491,7 +504,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }, 
   "clwvi": {
     "CMOR Name": "clwvi", 
@@ -526,7 +540,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "hur": {
     "CMOR Name": "hur", 
@@ -561,7 +576,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }, 
   "hus": {
     "CMOR Name": "hus", 
@@ -596,7 +612,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }, 
   "mc": {
     "CMOR Name": "mc", 
@@ -631,7 +648,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }, 
   "pctisccp": {
     "CMOR Name": "pctisccp", 
@@ -666,7 +684,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "pfull": {
     "CMOR Name": "pfull", 
@@ -701,7 +720,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }, 
   "phalf": {
     "CMOR Name": "phalf", 
@@ -736,7 +756,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }, 
   "ps": {
     "CMOR Name": "ps", 
@@ -771,7 +792,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1,1), HighResMIP(1,1), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1,VolMIP:1), historical (AerChemMIP:1,CFMIP:1,HighResMIP:1)"
   }, 
   "rldscs": {
     "CMOR Name": "rldscs", 
@@ -806,7 +828,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "rlutcs": {
     "CMOR Name": "rlutcs", 
@@ -841,7 +864,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "rsdscs": {
     "CMOR Name": "rsdscs", 
@@ -876,7 +900,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (AerChemMIP:1,CFMIP:1,HighResMIP:1)"
   }, 
   "rsdt": {
     "CMOR Name": "rsdt", 
@@ -911,7 +936,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), DCPP(3), HighResMIP(1,1), PAMIP(3)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1,DCPP:3,PAMIP:3)"
   }, 
   "rsuscs": {
     "CMOR Name": "rsuscs", 
@@ -946,7 +972,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "rsut": {
     "CMOR Name": "rsut", 
@@ -981,7 +1008,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), DCPP(3), HighResMIP(1,1), PAMIP(3)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1,DCPP:3,PAMIP:3)"
   }, 
   "rsutcs": {
     "CMOR Name": "rsutcs", 
@@ -1016,7 +1044,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "ta": {
     "CMOR Name": "ta", 
@@ -1051,7 +1080,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }, 
   "ta700": {
     "CMOR Name": "ta700", 
@@ -1086,7 +1116,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
   }, 
   "ua": {
     "CMOR Name": "ua", 
@@ -1121,7 +1152,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }, 
   "va": {
     "CMOR Name": "va", 
@@ -1156,7 +1188,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }, 
   "wap": {
     "CMOR Name": "wap", 
@@ -1191,7 +1224,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }, 
   "wap500": {
     "CMOR Name": "wap500", 
@@ -1226,7 +1260,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1), PMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1), PMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,HighResMIP:1,PMIP:1), historical (CFMIP:1,HighResMIP:1,PMIP:1)"
   }, 
   "zg": {
     "CMOR Name": "zg", 
@@ -1261,6 +1296,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1)"
+    "MIPs (requesting)": "  HighResMIP(1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
   }
 }

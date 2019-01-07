@@ -15,34 +15,14 @@ WRK_DIR=wrk${dirver}
 mkdir $WRK_DIR
 cd $WRK_DIR
 
+# bring in pertinent files
 cp $NCCONV_DIR/bin/pycmor/callcp.sh .
 ln -s $NCCONV_DIR/cmor_tools/cmip6-cmor-tables/ .
 ln -s $NCCONV_DIR/tables/cccma_user_input.json .
-ln -s $NCCONV_DIR/cmip6_experiments/cmip6_experiment.txt .
 
+# clone in experiment table (most up-to-date master branch)
+git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch
 
-b=2
-case "$b" in 
-  0)
-echo "You should now:"
-echo "export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH"
-echo ""
-echo "cd $WRK_DIR"
-echo "edit callcp.sh as needed and execute"
-  ;;
-  1)
-# note: need to deal with user and runid that are included in cmds below
-cat > path_export.sh <<EOF
-export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH
-. /home/cpd103/PRODUCTION/rc3-pictrl/env_setup_file
-export DATAPATH_DB=/space//hall2/sitestore/eccc/crd/ccrn/users/cpd103/rc3-pictrl/datapath_local.db
-EOF
-echo "You should now:"
-echo "  cd $WRK_DIR"
-echo "  source path_export.sh"
-echo "and then edit callcp.sh as needed and execute."
-  ;;
-  2)
 cat > path_export.sh <<EOF
 export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH
 EOF
@@ -51,9 +31,6 @@ echo "  cd $WRK_DIR"
 echo "  source path_export.sh"
 echo "  source activate CMOR  [if this environment isn't already activated in the shell session]"
 echo "and then edit callcp.sh as needed and execute."
-  ;;
-esac
-
 
 
 

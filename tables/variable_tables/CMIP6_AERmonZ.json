@@ -1,12 +1,12 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_priority123_dreq01.00.27_15Nov2018__BACKUP_04Jan2019_21h50m32sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_07Jan2019_19h27m05sUTC.xlsx", 
     "MIP table": "AERmonZ"
   }, 
   "bry": {
     "CMOR Name": "bry", 
     "CMOR Name, any freq": "bry", 
-    "CCCma check": null, 
+    "CCCma check": "?", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -36,12 +36,13 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "ch4": {
     "CMOR Name": "ch4", 
     "CMOR Name, any freq": "ch4", 
-    "CCCma check": null, 
+    "CCCma check": "See Amon", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -71,12 +72,13 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "cly": {
     "CMOR Name": "cly", 
     "CMOR Name, any freq": "cly", 
-    "CCCma check": null, 
+    "CCCma check": "?", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -106,7 +108,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "h2o": {
     "CMOR Name": "h2o", 
@@ -141,12 +144,13 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "hcl": {
     "CMOR Name": "hcl", 
     "CMOR Name, any freq": "hcl", 
-    "CCCma check": null, 
+    "CCCma check": "?", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -176,12 +180,13 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "hno3": {
     "CMOR Name": "hno3", 
     "CMOR Name, any freq": "hno3", 
-    "CCCma check": null, 
+    "CCCma check": "?", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -211,12 +216,13 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "ho2": {
     "CMOR Name": "ho2", 
     "CMOR Name, any freq": "ho2", 
-    "CCCma check": null, 
+    "CCCma check": "?", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -246,7 +252,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "meanage": {
     "CMOR Name": "meanage", 
@@ -281,12 +288,13 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1), DynVar(1), VolMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), DynVar(1,1), VolMIP(1)", 
+    "experiments": "  piControl (AerChemMIP:1,DynVar:1,VolMIP:1), historical (AerChemMIP:1,DynVar:1)"
   }, 
   "n2o": {
     "CMOR Name": "n2o", 
     "CMOR Name, any freq": "n2o", 
-    "CCCma check": null, 
+    "CCCma check": "See Amon", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -316,12 +324,13 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "noy": {
     "CMOR Name": "noy", 
     "CMOR Name, any freq": "noy", 
-    "CCCma check": null, 
+    "CCCma check": "?", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -351,12 +360,13 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "o3": {
     "CMOR Name": "o3", 
     "CMOR Name, any freq": "o3", 
-    "CCCma check": null, 
+    "CCCma check": "See Amon", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -386,12 +396,13 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "oh": {
     "CMOR Name": "oh", 
     "CMOR Name, any freq": "oh", 
-    "CCCma check": null, 
+    "CCCma check": "?", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -421,15 +432,16 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "ta": {
     "CMOR Name": "ta", 
     "CMOR Name, any freq": "ta", 
-    "CCCma check": null, 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
-    "CCCma hist var frequency": null, 
+    "CCCma check": "Jason", 
+    "CCCma hist file": "ss", 
+    "CCCma hist var names": "TEMP", 
+    "CCCma hist var frequency": "Spectral at ISSP", 
     "CCCma TS var name": null, 
     "CCCma diag file": null, 
     "CCCma units": null, 
@@ -456,15 +468,16 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1), DynVar(1), VolMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), DCPP(3), DynVar(1,1), PAMIP(3), VolMIP(1)", 
+    "experiments": "  piControl (AerChemMIP:1,DynVar:1,VolMIP:1), historical (AerChemMIP:1,DynVar:1,DCPP:3,PAMIP:3)"
   }, 
   "ua": {
     "CMOR Name": "ua", 
     "CMOR Name, any freq": "ua", 
-    "CCCma check": null, 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
-    "CCCma hist var frequency": null, 
+    "CCCma check": "Jason", 
+    "CCCma hist file": "ss", 
+    "CCCma hist var names": "P,C", 
+    "CCCma hist var frequency": "Spectral at ISSP", 
     "CCCma TS var name": null, 
     "CCCma diag file": null, 
     "CCCma units": null, 
@@ -491,15 +504,16 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), DCPP(3), PAMIP(3)", 
+    "experiments": "  piControl (AerChemMIP:1), historical (AerChemMIP:1,DCPP:3,PAMIP:3)"
   }, 
   "va": {
     "CMOR Name": "va", 
     "CMOR Name, any freq": "va", 
-    "CCCma check": null, 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
-    "CCCma hist var frequency": null, 
+    "CCCma check": "Jason", 
+    "CCCma hist file": "ss", 
+    "CCCma hist var names": "P,C", 
+    "CCCma hist var frequency": "Spectral at ISSP", 
     "CCCma TS var name": null, 
     "CCCma diag file": null, 
     "CCCma units": null, 
@@ -526,12 +540,13 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "vt100": {
     "CMOR Name": "vt100", 
     "CMOR Name, any freq": "vt100", 
-    "CCCma check": null, 
+    "CCCma check": "?", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -561,15 +576,16 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "zg": {
     "CMOR Name": "zg", 
     "CMOR Name, any freq": "zg", 
-    "CCCma check": null, 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
-    "CCCma hist var frequency": null, 
+    "CCCma check": "Jason", 
+    "CCCma hist file": "ss", 
+    "CCCma hist var names": "PHIS", 
+    "CCCma hist var frequency": "ISSP", 
     "CCCma TS var name": null, 
     "CCCma diag file": null, 
     "CCCma units": null, 
@@ -596,6 +612,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1), historical (AerChemMIP:1)"
   }
 }

@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_priority123_dreq01.00.27_15Nov2018__BACKUP_04Jan2019_21h50m32sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_07Jan2019_19h27m05sUTC.xlsx", 
     "MIP table": "Ofx"
   }, 
   "areacello": {
@@ -36,7 +36,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1,1,1,1), OMIP(1), PMIP(1)"
+    "MIPs (requesting)": "  CMIP(1,1), DCPP(1), OMIP(1,1), PAMIP(1), PMIP(1,1), VIACSAB(1)", 
+    "experiments": "  piControl (CMIP:1,OMIP:1,PMIP:1), historical (CMIP:1,DCPP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1)"
   }, 
   "basin": {
     "CMOR Name": "basin", 
@@ -71,7 +72,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1,1,1), OMIP(1), PMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DCPP(1), OMIP(1,1), PAMIP(1), PMIP(1,1), VIACSAB(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,OMIP:1,PMIP:1), historical (CFMIP:1,CMIP:1,DCPP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1)"
   }, 
   "deptho": {
     "CMOR Name": "deptho", 
@@ -106,7 +108,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1,1), OMIP(1), PMIP(1)"
+    "MIPs (requesting)": "  CMIP(1,1), DCPP(1), OMIP(1,1), PAMIP(1), PMIP(1,1), VIACSAB(1)", 
+    "experiments": "  piControl (CMIP:1,OMIP:1,PMIP:1), historical (CMIP:1,DCPP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1)"
   }, 
   "hfgeou": {
     "CMOR Name": "hfgeou", 
@@ -141,7 +144,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1,2), OMIP(1), PMIP(2)"
+    "MIPs (requesting)": "  CMIP(1,1,2,2), DCPP(2), OMIP(1,1), PAMIP(2), PMIP(2,2)", 
+    "experiments": "  piControl (CMIP:1,OMIP:1,CMIP:2,PMIP:2), historical (CMIP:1,OMIP:1,CMIP:2,DCPP:2,PAMIP:2,PMIP:2)"
   }, 
   "masscello": {
     "CMOR Name": "masscello", 
@@ -176,7 +180,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), OMIP(1)"
+    "MIPs (requesting)": "  CMIP(1,1), OMIP(1,1)", 
+    "experiments": "  piControl (CMIP:1,OMIP:1), historical (CMIP:1,OMIP:1)"
   }, 
   "sftof": {
     "CMOR Name": "sftof", 
@@ -211,7 +216,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1,1), OMIP(1), PMIP(1)"
+    "MIPs (requesting)": "  CMIP(1,1), DCPP(1), OMIP(1,1), PAMIP(1), PMIP(1,1), VIACSAB(1)", 
+    "experiments": "  piControl (CMIP:1,OMIP:1,PMIP:1), historical (CMIP:1,DCPP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1)"
   }, 
   "thkcello": {
     "CMOR Name": "thkcello", 
@@ -246,7 +252,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,2), PMIP(2)"
+    "MIPs (requesting)": "  CMIP(1,1,2,2), DCPP(2), PAMIP(2), PMIP(2,2), VIACSAB(1)", 
+    "experiments": "  piControl (CMIP:1,CMIP:2,PMIP:2), historical (CMIP:1,VIACSAB:1,CMIP:2,DCPP:2,PAMIP:2,PMIP:2)"
   }, 
   "ugrid": {
     "CMOR Name": "ugrid", 
@@ -281,7 +288,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1)"
+    "MIPs (requesting)": "  CMIP(1,1)", 
+    "experiments": "  piControl (CMIP:1), historical (CMIP:1)"
   }, 
   "volcello": {
     "CMOR Name": "volcello", 
@@ -316,6 +324,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1), CMIP(1,1), GeoMIP(1), OMIP(1), PMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), DCPP(1), GeoMIP(1,1), OMIP(1,1), PAMIP(1), PMIP(1,1), VIACSAB(1)", 
+    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1), historical (AerChemMIP:1,CMIP:1,DCPP:1,GeoMIP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1)"
   }
 }

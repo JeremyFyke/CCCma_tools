@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_priority123_dreq01.00.27_15Nov2018__BACKUP_04Jan2019_21h50m32sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_07Jan2019_19h27m05sUTC.xlsx", 
     "MIP table": "fx"
   }, 
   "areacella": {
@@ -36,7 +36,8 @@
     "ok_min_mean_abs": 100000.0, 
     "ok_max_mean_abs": 1000000000000.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1), CMIP(1,1,1,1), PMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CFMIP(1,1), CMIP(1,1), DCPP(1), LS3MIP(1), PAMIP(1), PMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,CFMIP:1,CMIP:1,PMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DCPP:1,LS3MIP:1,PAMIP:1,PMIP:1)"
   }, 
   "areacellr": {
     "CMOR Name": "areacellr", 
@@ -71,7 +72,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), PMIP(1)"
+    "MIPs (requesting)": "  CMIP(1,1), DCPP(1), PAMIP(1), PMIP(1,1)", 
+    "experiments": "  piControl (CMIP:1,PMIP:1), historical (CMIP:1,DCPP:1,PAMIP:1,PMIP:1)"
   }, 
   "mrsofc": {
     "CMOR Name": "mrsofc", 
@@ -106,7 +108,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1,1,1), PMIP(1)"
+    "MIPs (requesting)": "  CMIP(1,1), DCPP(1), LS3MIP(1), PAMIP(1), PMIP(1,1)", 
+    "experiments": "  piControl (CMIP:1,PMIP:1), historical (CMIP:1,DCPP:1,LS3MIP:1,PAMIP:1,PMIP:1)"
   }, 
   "orog": {
     "CMOR Name": "orog", 
@@ -141,7 +144,8 @@
     "ok_min_mean_abs": "Item <X.1 Core Attributes>: [ok_min_mean_abs] Minimum expected value of the global mean absolute value at each point in time", 
     "ok_max_mean_abs": "Item <X.1 Core Attributes>: [ok_max_mean_abs] Maximum expected value of the global mean absolute value at each point in time", 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1), CMIP(1,1), PMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CFMIP(1,1), CMIP(1,1), DCPP(1), LS3MIP(1), PAMIP(1), PMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,CFMIP:1,CMIP:1,PMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DCPP:1,LS3MIP:1,PAMIP:1,PMIP:1)"
   }, 
   "rootd": {
     "CMOR Name": "rootd", 
@@ -176,7 +180,8 @@
     "ok_min_mean_abs": "Item <X.1 Core Attributes>: [ok_min_mean_abs] Minimum expected value of the global mean absolute value at each point in time", 
     "ok_max_mean_abs": "Item <X.1 Core Attributes>: [ok_max_mean_abs] Maximum expected value of the global mean absolute value at each point in time", 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), PMIP(1)"
+    "MIPs (requesting)": "  CMIP(1,1), DCPP(1), LS3MIP(1), PAMIP(1), PMIP(1,1)", 
+    "experiments": "  piControl (CMIP:1,PMIP:1), historical (CMIP:1,DCPP:1,LS3MIP:1,PAMIP:1,PMIP:1)"
   }, 
   "sftgif": {
     "CMOR Name": "sftgif", 
@@ -211,7 +216,8 @@
     "ok_min_mean_abs": "Item <X.1 Core Attributes>: [ok_min_mean_abs] Minimum expected value of the global mean absolute value at each point in time", 
     "ok_max_mean_abs": "Item <X.1 Core Attributes>: [ok_max_mean_abs] Maximum expected value of the global mean absolute value at each point in time", 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), ISMIP6(1), PMIP(1)"
+    "MIPs (requesting)": "  CMIP(1,1), DCPP(1), ISMIP6(1,1), LS3MIP(1), PAMIP(1), PMIP(1,1)", 
+    "experiments": "  piControl (CMIP:1,ISMIP6:1,PMIP:1), historical (CMIP:1,DCPP:1,ISMIP6:1,LS3MIP:1,PAMIP:1,PMIP:1)"
   }, 
   "sftlf": {
     "CMOR Name": "sftlf", 
@@ -246,7 +252,8 @@
     "ok_min_mean_abs": "Item <X.1 Core Attributes>: [ok_min_mean_abs] Minimum expected value of the global mean absolute value at each point in time", 
     "ok_max_mean_abs": "Item <X.1 Core Attributes>: [ok_max_mean_abs] Maximum expected value of the global mean absolute value at each point in time", 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1), CMIP(1,1,1,1), PMIP(1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CFMIP(1,1), CMIP(1,1), DCPP(1), PAMIP(1), PMIP(1,1)", 
+    "experiments": "  piControl (AerChemMIP:1,CFMIP:1,CMIP:1,PMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DCPP:1,PAMIP:1,PMIP:1)"
   }, 
   "zfull": {
     "CMOR Name": "zfull", 
@@ -281,6 +288,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1), historical (CFMIP:1,CMIP:1)"
   }
 }

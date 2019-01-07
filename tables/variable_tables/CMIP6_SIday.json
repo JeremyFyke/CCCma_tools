@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_priority123_dreq01.00.27_15Nov2018__BACKUP_04Jan2019_21h50m32sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_07Jan2019_19h27m05sUTC.xlsx", 
     "MIP table": "SIday"
   }, 
   "siconc": {
@@ -36,7 +36,8 @@
     "ok_min_mean_abs": 1.0, 
     "ok_max_mean_abs": 40.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1,1), CORDEX(1), DAMIP(1), HighResMIP(1), SIMIP(1,1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1,1,1), CORDEX(1), DAMIP(1,1), DCPP(3), HighResMIP(1,1), PAMIP(3), SIMIP(1,1), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CMIP:1,CORDEX:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,DCPP:3,PAMIP:3)"
   }, 
   "siconca": {
     "CMOR Name": "siconca", 
@@ -71,7 +72,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1), SIMIP(1)"
+    "MIPs (requesting)": "  CMIP(1,1), SIMIP(1,1)", 
+    "experiments": "  piControl (CMIP:1,SIMIP:1), historical (CMIP:1,SIMIP:1)"
   }, 
   "sisnthick": {
     "CMOR Name": "sisnthick", 
@@ -106,7 +108,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  SIMIP(1)"
+    "MIPs (requesting)": "  SIMIP(1,1)", 
+    "experiments": "  piControl (SIMIP:1), historical (SIMIP:1)"
   }, 
   "sispeed": {
     "CMOR Name": "sispeed", 
@@ -141,7 +144,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  SIMIP(1)"
+    "MIPs (requesting)": "  SIMIP(1,1)", 
+    "experiments": "  piControl (SIMIP:1), historical (SIMIP:1)"
   }, 
   "sitemptop": {
     "CMOR Name": "sitemptop", 
@@ -176,7 +180,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  SIMIP(1)"
+    "MIPs (requesting)": "  DCPP(3), PAMIP(3), SIMIP(1,1)", 
+    "experiments": "  piControl (SIMIP:1), historical (SIMIP:1,DCPP:3,PAMIP:3)"
   }, 
   "sithick": {
     "CMOR Name": "sithick", 
@@ -211,7 +216,8 @@
     "ok_min_mean_abs": 0.05, 
     "ok_max_mean_abs": 4.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), SIMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), SIMIP(1,1), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1)"
   }, 
   "sitimefrac": {
     "CMOR Name": "sitimefrac", 
@@ -246,7 +252,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  SIMIP(1)"
+    "MIPs (requesting)": "  SIMIP(1,1)", 
+    "experiments": "  piControl (SIMIP:1), historical (SIMIP:1)"
   }, 
   "siu": {
     "CMOR Name": "siu", 
@@ -281,7 +288,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), SIMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), SIMIP(1,1), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1)"
   }, 
   "siv": {
     "CMOR Name": "siv", 
@@ -316,6 +324,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), SIMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), SIMIP(1,1), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1)"
   }
 }

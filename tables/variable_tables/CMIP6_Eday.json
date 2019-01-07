@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_priority123_dreq01.00.27_15Nov2018__BACKUP_04Jan2019_21h50m32sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_07Jan2019_19h27m05sUTC.xlsx", 
     "MIP table": "Eday"
   }, 
   "ccldncl": {
@@ -36,7 +36,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "cldnci": {
     "CMOR Name": "cldnci", 
@@ -71,7 +72,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "cldnvi": {
     "CMOR Name": "cldnvi", 
@@ -106,7 +108,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "clivic": {
     "CMOR Name": "clivic", 
@@ -141,7 +144,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "clwvic": {
     "CMOR Name": "clwvic", 
@@ -176,7 +180,44 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+  }, 
+  "hursminCrop": {
+    "CMOR Name": "hursminCrop", 
+    "CMOR Name, any freq": "hursminCrop", 
+    "CCCma check": null, 
+    "CCCma hist file": null, 
+    "CCCma hist var names": null, 
+    "CCCma hist var frequency": null, 
+    "CCCma TS var name": null, 
+    "CCCma diag file": null, 
+    "CCCma units": null, 
+    "CCCma optional deck": null, 
+    "CCCma comment": null, 
+    "CCCma NetCDF comment": null, 
+    "CCCma target vertical grid": null, 
+    "CCCma target horizontal grid": null, 
+    "Long name": "Daily Minimum Near-Surface Relative Humidity over Crop Tile", 
+    "units": "%", 
+    "description": "minimum near-surface (usually, 2 meter) relative humidity (add cell_method attribute \"time: min\")", 
+    "comment": "minimum near-surface (usually, 2 meter) relative humidity (add cell_method attribute \"time: min\")", 
+    "Variable Name": "hursminCrop", 
+    "CF Standard Name": "relative_humidity", 
+    "cell_methods": "area: mean time: minimum", 
+    "positive": null, 
+    "type": "real", 
+    "dimensions": "longitude latitude time", 
+    "modeling_realm": "atmos", 
+    "frequency": "day", 
+    "cell_measures": "area: areacella", 
+    "valid_min": null, 
+    "valid_max": null, 
+    "ok_min_mean_abs": null, 
+    "ok_max_mean_abs": null, 
+    "priority": 1.0, 
+    "MIPs (requesting)": "  VIACSAB(1)", 
+    "experiments": "  historical (VIACSAB:1)"
   }, 
   "hus": {
     "CMOR Name": "hus", 
@@ -211,7 +252,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1), VolMIP(1)"
+    "MIPs (requesting)": "  DynVar(1,1), VolMIP(1)", 
+    "experiments": "  piControl (DynVar:1,VolMIP:1), historical (DynVar:1)"
   }, 
   "hus850": {
     "CMOR Name": "hus850", 
@@ -246,7 +288,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  PMIP(1)"
+    "MIPs (requesting)": "  PMIP(1,1)", 
+    "experiments": "  piControl (PMIP:1), historical (PMIP:1)"
   }, 
   "lai": {
     "CMOR Name": "lai", 
@@ -281,7 +324,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  C4MIP(1)"
+    "MIPs (requesting)": "  C4MIP(1,1)", 
+    "experiments": "  piControl (C4MIP:1), historical (C4MIP:1)"
   }, 
   "loadbc": {
     "CMOR Name": "loadbc", 
@@ -316,7 +360,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "loaddust": {
     "CMOR Name": "loaddust", 
@@ -351,7 +396,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "loadnh4": {
     "CMOR Name": "loadnh4", 
@@ -386,7 +432,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "loadno3": {
     "CMOR Name": "loadno3", 
@@ -421,7 +468,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "loadoa": {
     "CMOR Name": "loadoa", 
@@ -456,7 +504,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "loadpoa": {
     "CMOR Name": "loadpoa", 
@@ -491,7 +540,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "loadso4": {
     "CMOR Name": "loadso4", 
@@ -526,7 +576,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "loadsoa": {
     "CMOR Name": "loadsoa", 
@@ -561,7 +612,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "loadss": {
     "CMOR Name": "loadss", 
@@ -596,7 +648,44 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+  }, 
+  "mlotst": {
+    "CMOR Name": "mlotst", 
+    "CMOR Name, any freq": "mlotst", 
+    "CCCma check": null, 
+    "CCCma hist file": null, 
+    "CCCma hist var names": null, 
+    "CCCma hist var frequency": null, 
+    "CCCma TS var name": null, 
+    "CCCma diag file": null, 
+    "CCCma units": null, 
+    "CCCma optional deck": null, 
+    "CCCma comment": null, 
+    "CCCma NetCDF comment": null, 
+    "CCCma target vertical grid": null, 
+    "CCCma target horizontal grid": null, 
+    "Long name": "Ocean Mixed Layer Thickness Defined by Sigma T", 
+    "units": "m", 
+    "description": "Sigma T is potential density referenced to ocean surface.", 
+    "comment": "Sigma T is potential density referenced to ocean surface.", 
+    "Variable Name": "mlotst", 
+    "CF Standard Name": "ocean_mixed_layer_thickness_defined_by_sigma_t", 
+    "cell_methods": "area: mean where sea time: mean", 
+    "positive": null, 
+    "type": "real", 
+    "dimensions": "longitude latitude time", 
+    "modeling_realm": "ocean", 
+    "frequency": "day", 
+    "cell_measures": "area: areacello", 
+    "valid_min": null, 
+    "valid_max": null, 
+    "ok_min_mean_abs": null, 
+    "ok_max_mean_abs": null, 
+    "priority": 2.0, 
+    "MIPs (requesting)": "  DCPP(2), PAMIP(2)", 
+    "experiments": "  historical (DCPP:2,PAMIP:2)"
   }, 
   "mrsfl": {
     "CMOR Name": "mrsfl", 
@@ -631,7 +720,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  C4MIP(1)"
+    "MIPs (requesting)": "  C4MIP(1,1)", 
+    "experiments": "  piControl (C4MIP:1), historical (C4MIP:1)"
   }, 
   "mrsll": {
     "CMOR Name": "mrsll", 
@@ -666,7 +756,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  C4MIP(1)"
+    "MIPs (requesting)": "  C4MIP(1,1)", 
+    "experiments": "  piControl (C4MIP:1), historical (C4MIP:1)"
   }, 
   "mrsol": {
     "CMOR Name": "mrsol", 
@@ -701,7 +792,44 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  C4MIP(1)"
+    "MIPs (requesting)": "  C4MIP(1,1)", 
+    "experiments": "  piControl (C4MIP:1), historical (C4MIP:1)"
+  }, 
+  "prCrop": {
+    "CMOR Name": "prCrop", 
+    "CMOR Name, any freq": "prCrop", 
+    "CCCma check": null, 
+    "CCCma hist file": null, 
+    "CCCma hist var names": null, 
+    "CCCma hist var frequency": null, 
+    "CCCma TS var name": null, 
+    "CCCma diag file": null, 
+    "CCCma units": null, 
+    "CCCma optional deck": null, 
+    "CCCma comment": null, 
+    "CCCma NetCDF comment": null, 
+    "CCCma target vertical grid": null, 
+    "CCCma target horizontal grid": null, 
+    "Long name": "Precipitation over Crop Tile", 
+    "units": "kg m-2 s-1", 
+    "description": "includes both liquid and solid phases", 
+    "comment": "includes both liquid and solid phases", 
+    "Variable Name": "prCrop", 
+    "CF Standard Name": "precipitation_flux", 
+    "cell_methods": "area: time: mean", 
+    "positive": null, 
+    "type": "real", 
+    "dimensions": "longitude latitude time", 
+    "modeling_realm": "atmos", 
+    "frequency": "day", 
+    "cell_measures": "area: areacella", 
+    "valid_min": null, 
+    "valid_max": null, 
+    "ok_min_mean_abs": null, 
+    "ok_max_mean_abs": null, 
+    "priority": 1.0, 
+    "MIPs (requesting)": "  VIACSAB(1)", 
+    "experiments": "  historical (VIACSAB:1)"
   }, 
   "prhmax": {
     "CMOR Name": "prhmax", 
@@ -736,7 +864,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  PMIP(1)"
+    "MIPs (requesting)": "  DCPP(1), PAMIP(1), PMIP(1,1)", 
+    "experiments": "  piControl (PMIP:1), historical (DCPP:1,PAMIP:1,PMIP:1)"
   }, 
   "prw": {
     "CMOR Name": "prw", 
@@ -771,7 +900,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CORDEX(1), DAMIP(1)"
+    "MIPs (requesting)": "  CORDEX(1), DAMIP(1,1)", 
+    "experiments": "  piControl (CORDEX:1,DAMIP:1), historical (DAMIP:1)"
   }, 
   "reffcclwtop": {
     "CMOR Name": "reffcclwtop", 
@@ -806,7 +936,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "reffsclwtop": {
     "CMOR Name": "reffsclwtop", 
@@ -841,7 +972,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "rsdscsdiff": {
     "CMOR Name": "rsdscsdiff", 
@@ -876,7 +1008,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "rsdsdiff": {
     "CMOR Name": "rsdsdiff", 
@@ -911,7 +1044,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
   }, 
   "scldncl": {
     "CMOR Name": "scldncl", 
@@ -946,7 +1080,80 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1)", 
+    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+  }, 
+  "snd": {
+    "CMOR Name": "snd", 
+    "CMOR Name, any freq": "snd", 
+    "CCCma check": null, 
+    "CCCma hist file": null, 
+    "CCCma hist var names": null, 
+    "CCCma hist var frequency": null, 
+    "CCCma TS var name": null, 
+    "CCCma diag file": null, 
+    "CCCma units": null, 
+    "CCCma optional deck": null, 
+    "CCCma comment": null, 
+    "CCCma NetCDF comment": null, 
+    "CCCma target vertical grid": null, 
+    "CCCma target horizontal grid": null, 
+    "Long name": "Snow Depth", 
+    "units": "m", 
+    "description": "where land over land, this is computed as the mean thickness of snow in the land portion of the grid cell (averaging over the entire land portion, including the snow-free fraction).  Reported as 0.0 where the land fraction is 0.", 
+    "comment": "where land over land, this is computed as the mean thickness of snow in the land portion of the grid cell (averaging over the entire land portion, including the snow-free fraction).  Reported as 0.0 where the land fraction is 0.", 
+    "Variable Name": "snd", 
+    "CF Standard Name": "surface_snow_thickness", 
+    "cell_methods": "area: mean where land time: mean", 
+    "positive": null, 
+    "type": "real", 
+    "dimensions": "longitude latitude time", 
+    "modeling_realm": "landIce land", 
+    "frequency": "day", 
+    "cell_measures": "area: areacella", 
+    "valid_min": null, 
+    "valid_max": null, 
+    "ok_min_mean_abs": null, 
+    "ok_max_mean_abs": null, 
+    "priority": 3.0, 
+    "MIPs (requesting)": "  DCPP(3), PAMIP(3)", 
+    "experiments": "  historical (DCPP:3,PAMIP:3)"
+  }, 
+  "t20d": {
+    "CMOR Name": "t20d", 
+    "CMOR Name, any freq": "t20d", 
+    "CCCma check": null, 
+    "CCCma hist file": null, 
+    "CCCma hist var names": null, 
+    "CCCma hist var frequency": null, 
+    "CCCma TS var name": null, 
+    "CCCma diag file": null, 
+    "CCCma units": null, 
+    "CCCma optional deck": null, 
+    "CCCma comment": null, 
+    "CCCma NetCDF comment": null, 
+    "CCCma target vertical grid": null, 
+    "CCCma target horizontal grid": null, 
+    "Long name": "20C isotherm depth", 
+    "units": "m", 
+    "description": "This quantity, sometimes called the \"isotherm depth\", is the depth (if it exists) at which the sea water potential temperature equals some specified value. This value should be specified in a scalar coordinate variable. Depth is the vertical distance below the surface. Potential temperature is the temperature a parcel of air or sea water would have if moved adiabatically to sea level pressure.", 
+    "comment": "This quantity, sometimes called the \"isotherm depth\", is the depth (if it exists) at which the sea water potential temperature equals some specified value. This value should be specified in a scalar coordinate variable. Depth is the vertical distance below the surface. Potential temperature is the temperature a parcel of air or sea water would have if moved adiabatically to sea level pressure.", 
+    "Variable Name": "t20d", 
+    "CF Standard Name": "depth_of_isosurface_of_sea_water_potential_temperature", 
+    "cell_methods": "area: mean where sea time: mean", 
+    "positive": null, 
+    "type": "real", 
+    "dimensions": "longitude latitude time", 
+    "modeling_realm": "ocean", 
+    "frequency": "day", 
+    "cell_measures": "area: areacello", 
+    "valid_min": null, 
+    "valid_max": null, 
+    "ok_min_mean_abs": null, 
+    "ok_max_mean_abs": null, 
+    "priority": 2.0, 
+    "MIPs (requesting)": "  DCPP(2), PAMIP(2)", 
+    "experiments": "  historical (DCPP:2,PAMIP:2)"
   }, 
   "ta": {
     "CMOR Name": "ta", 
@@ -981,7 +1188,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1), VolMIP(1)"
+    "MIPs (requesting)": "  DynVar(1,1), VolMIP(1)", 
+    "experiments": "  piControl (DynVar:1,VolMIP:1), historical (DynVar:1)"
   }, 
   "ta500": {
     "CMOR Name": "ta500", 
@@ -1016,7 +1224,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  PMIP(1)"
+    "MIPs (requesting)": "  PMIP(1,1)", 
+    "experiments": "  piControl (PMIP:1), historical (PMIP:1)"
   }, 
   "ta850": {
     "CMOR Name": "ta850", 
@@ -1051,7 +1260,80 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  PMIP(1)"
+    "MIPs (requesting)": "  DCPP(1), PAMIP(1), PMIP(1,1)", 
+    "experiments": "  piControl (PMIP:1), historical (DCPP:1,PAMIP:1,PMIP:1)"
+  }, 
+  "tasmaxCrop": {
+    "CMOR Name": "tasmaxCrop", 
+    "CMOR Name, any freq": "tasmaxCrop", 
+    "CCCma check": null, 
+    "CCCma hist file": null, 
+    "CCCma hist var names": null, 
+    "CCCma hist var frequency": null, 
+    "CCCma TS var name": null, 
+    "CCCma diag file": null, 
+    "CCCma units": null, 
+    "CCCma optional deck": null, 
+    "CCCma comment": null, 
+    "CCCma NetCDF comment": null, 
+    "CCCma target vertical grid": null, 
+    "CCCma target horizontal grid": null, 
+    "Long name": "Daily Maximum Near-Surface Air Temperature over Crop Tile", 
+    "units": "K", 
+    "description": "maximum near-surface (usually, 2 meter) air temperature (add cell_method attribute \"time: max\")", 
+    "comment": "maximum near-surface (usually, 2 meter) air temperature (add cell_method attribute \"time: max\")", 
+    "Variable Name": "tasmaxCrop", 
+    "CF Standard Name": "air_temperature", 
+    "cell_methods": "area: mean time: maximum", 
+    "positive": null, 
+    "type": "real", 
+    "dimensions": "longitude latitude time", 
+    "modeling_realm": "atmos", 
+    "frequency": "day", 
+    "cell_measures": "area: areacella", 
+    "valid_min": null, 
+    "valid_max": null, 
+    "ok_min_mean_abs": null, 
+    "ok_max_mean_abs": null, 
+    "priority": 1.0, 
+    "MIPs (requesting)": "  VIACSAB(1,1)", 
+    "experiments": "  historical (VIACSAB:1,VIACSAB:1)"
+  }, 
+  "tasminCrop": {
+    "CMOR Name": "tasminCrop", 
+    "CMOR Name, any freq": "tasminCrop", 
+    "CCCma check": null, 
+    "CCCma hist file": null, 
+    "CCCma hist var names": null, 
+    "CCCma hist var frequency": null, 
+    "CCCma TS var name": null, 
+    "CCCma diag file": null, 
+    "CCCma units": null, 
+    "CCCma optional deck": null, 
+    "CCCma comment": null, 
+    "CCCma NetCDF comment": null, 
+    "CCCma target vertical grid": null, 
+    "CCCma target horizontal grid": null, 
+    "Long name": "Daily Minimum Near-Surface Air Temperature over Crop Tile", 
+    "units": "K", 
+    "description": "minimum near-surface (usually, 2 meter) air temperature (add cell_method attribute \"time: min\")", 
+    "comment": "minimum near-surface (usually, 2 meter) air temperature (add cell_method attribute \"time: min\")", 
+    "Variable Name": "tasminCrop", 
+    "CF Standard Name": "air_temperature", 
+    "cell_methods": "area: mean time: minimum", 
+    "positive": null, 
+    "type": "real", 
+    "dimensions": "longitude latitude time", 
+    "modeling_realm": "atmos", 
+    "frequency": "day", 
+    "cell_measures": "area: areacella", 
+    "valid_min": null, 
+    "valid_max": null, 
+    "ok_min_mean_abs": null, 
+    "ok_max_mean_abs": null, 
+    "priority": 1.0, 
+    "MIPs (requesting)": "  VIACSAB(1,1)", 
+    "experiments": "  historical (VIACSAB:1,VIACSAB:1)"
   }, 
   "tauu": {
     "CMOR Name": "tauu", 
@@ -1086,7 +1368,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1), HighResMIP(1)"
+    "MIPs (requesting)": "  DCPP(3), DynVar(1,1), HighResMIP(1,1), PAMIP(3)", 
+    "experiments": "  piControl (DynVar:1,HighResMIP:1), historical (DynVar:1,HighResMIP:1,DCPP:3,PAMIP:3)"
   }, 
   "tauupbl": {
     "CMOR Name": "tauupbl", 
@@ -1121,7 +1404,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1)"
+    "MIPs (requesting)": "  DynVar(1,1)", 
+    "experiments": "  piControl (DynVar:1), historical (DynVar:1)"
   }, 
   "tauv": {
     "CMOR Name": "tauv", 
@@ -1156,7 +1440,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1), HighResMIP(1)"
+    "MIPs (requesting)": "  DCPP(3), DynVar(1,1), HighResMIP(1,1), PAMIP(3)", 
+    "experiments": "  piControl (DynVar:1,HighResMIP:1), historical (DynVar:1,HighResMIP:1,DCPP:3,PAMIP:3)"
   }, 
   "tauvpbl": {
     "CMOR Name": "tauvpbl", 
@@ -1191,7 +1476,44 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1)"
+    "MIPs (requesting)": "  DynVar(1,1)", 
+    "experiments": "  piControl (DynVar:1), historical (DynVar:1)"
+  }, 
+  "tdps": {
+    "CMOR Name": "tdps", 
+    "CMOR Name, any freq": "tdps", 
+    "CCCma check": null, 
+    "CCCma hist file": null, 
+    "CCCma hist var names": null, 
+    "CCCma hist var frequency": null, 
+    "CCCma TS var name": null, 
+    "CCCma diag file": null, 
+    "CCCma units": null, 
+    "CCCma optional deck": null, 
+    "CCCma comment": null, 
+    "CCCma NetCDF comment": null, 
+    "CCCma target vertical grid": null, 
+    "CCCma target horizontal grid": null, 
+    "Long name": "2m dewpoint temperature", 
+    "units": "K", 
+    "description": "Dew point temperature is the temperature at which a parcel of air reaches saturation upon being cooled at constant pressure and specific humidity.", 
+    "comment": "Dew point temperature is the temperature at which a parcel of air reaches saturation upon being cooled at constant pressure and specific humidity.", 
+    "Variable Name": "tdps", 
+    "CF Standard Name": "dew_point_temperature", 
+    "cell_methods": "area: time: mean", 
+    "positive": null, 
+    "type": "real", 
+    "dimensions": "longitude latitude time", 
+    "modeling_realm": "atmos", 
+    "frequency": "day", 
+    "cell_measures": "area: areacella", 
+    "valid_min": null, 
+    "valid_max": null, 
+    "ok_min_mean_abs": null, 
+    "ok_max_mean_abs": null, 
+    "priority": 2.0, 
+    "MIPs (requesting)": "  DCPP(2), PAMIP(2)", 
+    "experiments": "  historical (DCPP:2,PAMIP:2)"
   }, 
   "ts": {
     "CMOR Name": "ts", 
@@ -1226,7 +1548,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1), HighResMIP(1)"
+    "MIPs (requesting)": "  DAMIP(1,1), HighResMIP(1,1)", 
+    "experiments": "  piControl (DAMIP:1,HighResMIP:1), historical (DAMIP:1,HighResMIP:1)"
   }, 
   "tsl": {
     "CMOR Name": "tsl", 
@@ -1261,7 +1584,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  C4MIP(2)"
+    "MIPs (requesting)": "  C4MIP(2,2)", 
+    "experiments": "  piControl (C4MIP:2), historical (C4MIP:2)"
   }, 
   "ua": {
     "CMOR Name": "ua", 
@@ -1296,7 +1620,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  DynVar(1,1), HighResMIP(1,1), VolMIP(1)", 
+    "experiments": "  piControl (DynVar:1,HighResMIP:1,VolMIP:1), historical (DynVar:1,HighResMIP:1)"
   }, 
   "va": {
     "CMOR Name": "va", 
@@ -1331,7 +1656,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  DynVar(1,1), HighResMIP(1,1), VolMIP(1)", 
+    "experiments": "  piControl (DynVar:1,HighResMIP:1,VolMIP:1), historical (DynVar:1,HighResMIP:1)"
   }, 
   "wap": {
     "CMOR Name": "wap", 
@@ -1366,7 +1692,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1), VolMIP(1)"
+    "MIPs (requesting)": "  DynVar(1,1), VolMIP(1)", 
+    "experiments": "  piControl (DynVar:1,VolMIP:1), historical (DynVar:1)"
   }, 
   "zg": {
     "CMOR Name": "zg", 
@@ -1401,7 +1728,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1), DynVar(1), VolMIP(1)"
+    "MIPs (requesting)": "  DAMIP(1,1), DynVar(1,1), VolMIP(1)", 
+    "experiments": "  piControl (DAMIP:1,DynVar:1,VolMIP:1), historical (DAMIP:1,DynVar:1)"
   }, 
   "zmla": {
     "CMOR Name": "zmla", 
@@ -1436,6 +1764,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  PMIP(1)"
+    "MIPs (requesting)": "  PMIP(1,1)", 
+    "experiments": "  piControl (PMIP:1), historical (PMIP:1)"
   }
 }

@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_priority123_dreq01.00.27_15Nov2018__BACKUP_04Jan2019_21h50m32sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_07Jan2019_19h27m05sUTC.xlsx", 
     "MIP table": "6hrLev"
   }, 
   "hus": {
@@ -36,12 +36,13 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CORDEX(1), PMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CMIP(1), CORDEX(1,1), PMIP(1,1), VIACSAB(3), VolMIP(1)", 
+    "experiments": "  piControl (CORDEX:1,PMIP:1,VolMIP:1), historical (CMIP:1,CORDEX:1,PMIP:1,VIACSAB:3)"
   }, 
   "pfull": {
     "CMOR Name": "pfull", 
     "CMOR Name, any freq": "pfull", 
-    "CCCma check": "To be provided diagnostically.", 
+    "CCCma check": "To be provided diagnostically using LNSP..", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -71,7 +72,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  PMIP(1)"
+    "MIPs (requesting)": "  PMIP(1,1)", 
+    "experiments": "  piControl (PMIP:1), historical (PMIP:1)"
   }, 
   "ps": {
     "CMOR Name": "ps", 
@@ -106,7 +108,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CORDEX(1), PMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CMIP(1), CORDEX(1,1), PMIP(1,1), VIACSAB(3), VolMIP(1)", 
+    "experiments": "  piControl (CORDEX:1,PMIP:1,VolMIP:1), historical (CMIP:1,CORDEX:1,PMIP:1,VIACSAB:3)"
   }, 
   "ta": {
     "CMOR Name": "ta", 
@@ -141,7 +144,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CORDEX(1), PMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CMIP(1), CORDEX(1,1), PMIP(1,1), VIACSAB(1,1,3), VolMIP(1)", 
+    "experiments": "  piControl (CORDEX:1,PMIP:1,VolMIP:1), historical (CMIP:1,CORDEX:1,PMIP:1,VIACSAB:1,VIACSAB:1,VIACSAB:3)"
   }, 
   "ua": {
     "CMOR Name": "ua", 
@@ -176,7 +180,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CORDEX(1), PMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CMIP(1), CORDEX(1,1), PMIP(1,1), VIACSAB(1,3), VolMIP(1)", 
+    "experiments": "  piControl (CORDEX:1,PMIP:1,VolMIP:1), historical (CMIP:1,CORDEX:1,PMIP:1,VIACSAB:1,VIACSAB:3)"
   }, 
   "va": {
     "CMOR Name": "va", 
@@ -211,6 +216,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CORDEX(1), PMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CMIP(1), CORDEX(1,1), PMIP(1,1), VIACSAB(1,3), VolMIP(1)", 
+    "experiments": "  piControl (CORDEX:1,PMIP:1,VolMIP:1), historical (CMIP:1,CORDEX:1,PMIP:1,VIACSAB:1,VIACSAB:3)"
   }
 }

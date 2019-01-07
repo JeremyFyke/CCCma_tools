@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_priority123_dreq01.00.27_15Nov2018__BACKUP_04Jan2019_21h50m32sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_07Jan2019_19h27m05sUTC.xlsx", 
     "MIP table": "Oday"
   }, 
   "chlos": {
@@ -36,7 +36,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  OMIP(3)"
+    "MIPs (requesting)": "  OMIP(3,3)", 
+    "experiments": "  piControl (OMIP:3), historical (OMIP:3)"
   }, 
   "omldamax": {
     "CMOR Name": "omldamax", 
@@ -71,7 +72,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1)"
   }, 
   "phycos": {
     "CMOR Name": "phycos", 
@@ -106,7 +108,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  C4MIP(2), OMIP(3)"
+    "MIPs (requesting)": "  C4MIP(2,2), OMIP(3,3)", 
+    "experiments": "  piControl (C4MIP:2,OMIP:3), historical (C4MIP:2,OMIP:3)"
   }, 
   "sos": {
     "CMOR Name": "sos", 
@@ -141,7 +144,8 @@
     "ok_min_mean_abs": 28.0, 
     "ok_max_mean_abs": 40.0, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  OMIP(3)"
+    "MIPs (requesting)": "  OMIP(3,3)", 
+    "experiments": "  piControl (OMIP:3), historical (OMIP:3)"
   }, 
   "sossq": {
     "CMOR Name": "sossq", 
@@ -176,7 +180,8 @@
     "ok_min_mean_abs": 780.0, 
     "ok_max_mean_abs": 1600.0, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  OMIP(3)"
+    "MIPs (requesting)": "  OMIP(3,3)", 
+    "experiments": "  piControl (OMIP:3), historical (OMIP:3)"
   }, 
   "tos": {
     "CMOR Name": "tos", 
@@ -211,7 +216,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), CORDEX(1), DAMIP(1), HighResMIP(1), OMIP(3), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), CORDEX(1), DAMIP(1,1), HighResMIP(1,1), OMIP(3,3), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,CORDEX:1,DAMIP:1,HighResMIP:1,VolMIP:1,OMIP:3), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,OMIP:3)"
   }, 
   "tossq": {
     "CMOR Name": "tossq", 
@@ -246,6 +252,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1), CMIP(1), DAMIP(1), HighResMIP(1), OMIP(3), VolMIP(1)"
+    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), OMIP(3,3), VolMIP(1)", 
+    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,VolMIP:1,OMIP:3), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,OMIP:3)"
   }
 }
