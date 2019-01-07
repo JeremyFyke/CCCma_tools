@@ -2,7 +2,7 @@
 '''
 Back up google spreadsheet. Requires that the sheet is viewable to the world.
 Can run this at the bash prompt like so:
-	pythona get_ggle_ss.py 
+    python get_ggle_ss.py 
 Also output spreadsheet content to json files. 
 
 Last Updated: 2019-01-07 Clint Seinen
@@ -48,20 +48,20 @@ l_gs += [d]
 # Set Flags
 #----------
 delete_ss               = True
-export_sheet_as_json	= True
+export_sheet_as_json    = True
 add_json_metadata       = True
 use_dreqPy              = not True	# 18dec.18, JA: don't turn this on, but I'm leaving the option here in case we want to incorporate this later
 json_column_sort        = True
 
 if json_column_sort:
-	# Show the parameters (columns) in the json file ordered in the same way as columns in the spreadsheet. 
-	# For json_column_sort=False the parameters (columns) will show up in case-sensitive alphabetical order.
-	from collections import OrderedDict as odict
-	def make_odict(d, l):
-		'''Create an ordered dict (odict) by adding keys of dict d in the order given by list l.'''
-		d1 = odict()
-		for p in l: d1.update({p: d[p]})
-		return d1
+    # Show the parameters (columns) in the json file ordered in the same way as columns in the spreadsheet. 
+    # For json_column_sort=False the parameters (columns) will show up in case-sensitive alphabetical order.
+    from collections import OrderedDict as odict
+    def make_odict(d, l):
+        '''Create an ordered dict (odict) by adding keys of dict d in the order given by list l.'''
+        d1 = odict()
+        for p in l: d1.update({p: d[p]})
+        return d1
 
 ##################
 # Download sheets
@@ -188,18 +188,18 @@ if export_sheet_as_json:
         if delete_ss:
             print("Wrote {} into dictionary.. \n\t .. deleting xlsx file".format(filepath))
             os.remove(filepath)
-	
+    
     # write dictionary to JSON files
     if not os.path.isdir(variable_dir): 
         os.makedirs(variable_dir)
         os.chmod(variable_dir, 0755)
-	
-	l_miptable = sorted( d_gs.keys(), key=str.lower )
-	
+    
+    l_miptable = sorted( d_gs.keys(), key=str.lower )
+    
     for miptable in l_miptable:
         jsonfile = 'CMIP6_' + miptable + '.json'
         filepath = os.path.join(variable_dir, jsonfile)
-		
+
         if add_json_metadata:
             # Include info about where the json contents came from
             s = '_metadata_'
@@ -210,7 +210,7 @@ if export_sheet_as_json:
             ,	'MIP table'			: miptable
             }
             d_gs[miptable][s] = d
-	
+
         sort_keys = True
         if json_column_sort:
             d_gs[miptable] = make_odict( d_gs[miptable], sorted(d_gs[miptable].keys()) )
