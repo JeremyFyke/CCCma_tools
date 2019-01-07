@@ -56,6 +56,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     # Open a logfile, and ints for stats on failures
     logfile     = open('pycmor-driver-log_' + runid + '_' + cmor_table + '.log',"w")
     diagf_ndef  = 0
+    optdeck_pbl = 0
     notfound    = 0
     hardfail    = 0
     nrows       = 0
@@ -119,13 +120,15 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             if not os.path.exists(file4cmor):
             # verify the output file was created
                 logfile.write("Failed to produce output from optional deck: {}")
+                optdeck_pbl += 1
                 continue 
         elif (not optdeck) and (len(tsvars) == 1):
             # No optional deck, and exactly 1 input variable
             file4cmor=pfx + '_' + inv            
         elif (not optdeck) and (len(tsvars) > 1):
             # There should not be mulitple input variables without an optional deck
-            logfile.write("Multiple variables: {}, but no optional deck\n".format(inv))
+            logfile.write("Multiple variables: {}, but no optional deck. Skipping ..\n\n".format(inv))
+            optdeck_pbl += 1
             continue
 
 
@@ -218,6 +221,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     stats='\n-----------------------------------------\n'
     stats+='undefined diag files:           {diagf_ndef}\n\n'.format(diagf_ndef=diagf_ndef)
     stats+='nrows with defined diag files:  {nrows}\n'.format(nrows=nrows)
+    stats+='optional deck pblms:            {optdeck_pbl}\n'.format(optdeck_pbl=optdeck_pbl)
     stats+='not found:                      {notfound}\n'.format(notfound=notfound) 
     stats+='hard fails:                     {hardfail}\n'.format(hardfail=hardfail)
     logfile.write(stats)
