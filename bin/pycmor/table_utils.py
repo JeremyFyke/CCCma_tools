@@ -277,7 +277,7 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
 
     return user_f_output, err_log
 
-def set_exp_info(user_tab, runid, exptable='cmip6_experiment.txt'):
+def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.txt'):
     """
         Take in an existing user table and replace values with information defined in experiment table
 
