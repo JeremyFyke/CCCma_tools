@@ -5,36 +5,36 @@
 # NCS 12/2018
 
 # The runid of the run being converted
-runid='rc3-pictrl'
+runid='rc3.1-pictrl'
+#runid='rc3-pictrl'
 
 # The user who did the run (not necessarily the same as the user doing the netcdf conversion)
 user='cpd103'
 
-. /home/$user/PRODUCTION/$runid/env_setup_file
-export DATAPATH_DB=/space//hall2/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db
-echo DATAPATH_DB=$DATAPATH_DB
-
 # Name of directory containing the variable tables 
 vtabdir='../ncconv/tables/variable_tables'
 
-# This is the location of the timeseries data on disk.
-datapath='/space/hall2/sitestore/eccc/crd/ccrn/users/cpd103/rc3-pictrl/data/'
-
 # Time chunk to process
-chunk='5101_5200'
+chunk='5201_5201'
+#chunk='5101_5200'
 
-# Define the table, and call the pycmor module with python, send stdout/err to a logfile
+# Set up the environement for this runid
+. /home/$user/PRODUCTION/$runid/env_setup_file
 
+# Define the (normally) local run DATABASE which contains the files
+#export DATAPATH_DB='/space//hall2/sitestore/eccc/crd/ccrn/users/cpd103/rc3.1-pictrl/datapath_local.db:/space/hall2/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp2.db'
+#export DATAPATH_DB=/space//hall2/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db
+export DATAPATH_DB=/space/hall2/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall2/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp2.db
+echo DATAPATH_DB=$DATAPATH_DB
 
 # OCEAN example for 1 variable
 #cmor_table='Omon'
-#pycmor.py -r $runid -t $cmor_table -p $datapath -d $vtabdir -k $chunk -c 'thetao'
+#pycmor.py -r $runid -t $cmor_table -d $vtabdir -k $chunk 
 
 # AGCM example for 1 variable
 cmor_table='Amon'
-pycmor.py -r $runid -t $cmor_table -p $datapath -d $vtabdir -k $chunk -c 'tas'
-
-
+#pycmor.py -r $runid -t $cmor_table -p $datapath -d $vtabdir -k $chunk -c 'tas'
+pycmor.py -r $runid -t $cmor_table -d $vtabdir -k $chunk -c 'tas'
 
 # older examples
 #> cmor-${cmor_table}.log 2>&1

@@ -39,16 +39,16 @@ def get_vartab(vtabdir, cmor_table):
         table = json.load(jsf)
     return table
 
-def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
+def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc'):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:
         tab_dat    (dict) : nested dict containing dict for each variable row in the table
         runid      (str)  : the runid being converted
         cmor_table (str)  : the cmor table to process
-        datapath   (str)  : the path location to timeseries data
         cmorvars   (list) : optional list of cmor variable names to process
-    
+        nemo_mesh_mask_file (str) : The name of a saved nemo mesh mask file to use.
+     
     Outputs:
         stderr/stdout from CMOR
         A logfile detailing failures & stats with prefix 'pycmore-driver-log_'.
@@ -92,11 +92,18 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
             nrows       -= 1
             continue
 
-        # Get TS variable names from the variable table. There might be one 
-        # or more, in which case they should be processed by an optional deck.
-        tsvars=row['CCCma TS var name'].split(' ')
-        tsvars = list(filter(None, tsvars))        # remove empty strings.
-        tsvars = [ v.lower() for v in tsvars ] # lower case needed.
+        if row['CCCma TS var name'] and row['CCCma TS var name'].strip():
+            # Get TS variable names from the variable table. There might be one 
+            # or more, in which cas they should be processed by an optional deck.
+            tsvars=row['CCCma TS var name'].split(' ')
+            tsvars = list(filter(None, tsvars))        # remove empty strings.
+            tsvars = [ v.lower() for v in tsvars ] # lower case needed.
+        else:
+            # update stats and skip
+            logfile.write("TS var name not defined for {}\n\n".format(var))
+            diagf_ndef  += 1
+            nrows       -= 1
+            continue
 
         # Test if there is an optional deck, and apply it if it exists.
         pfx='sc_{runid}_{chunk}_{diagfile}'.format(runid=runid, 
@@ -107,10 +114,9 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
         print indent, diagfile
         print indent, pfx
 
-
-        optdeck=row['CCCma optional deck'] # The CCCma deck
-        inv=' '.join(tsvars)               # space separated input TS vars
-        out='derived'                      # Output suffix
+        optdeck=row['CCCma optional deck'].strip() if row['CCCma optional deck'] else None # The CCCma deck
+        inv=' '.join(tsvars)                       # space separated input TS vars
+        out='derived'                              # Output suffix
 
         if optdeck:
             print "Applying optional deck: {deck}".format(deck=optdeck)
@@ -126,7 +132,7 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
         elif (not optdeck) and (len(tsvars) == 1):
             # No optional deck, and exactly 1 input variable
             file4cmor=pfx + '_' + inv            
-        elif (not optdeck) and (len(tvars) == 1):
+        elif (not optdeck) and (len(tsvars) > 1):
             # There should not be mulitple input variables without an optional deck
             logfile.write("Multiple variables: {}, but no optional deck\n".format(inv))
             continue
@@ -166,15 +172,13 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
             #for s in os.listdir(os.getcwd()): print ' '*4, s
 
             # find the NEMO mesh mask file
-            # mc_rc2-hist-002_2014_m01_mesh_mask.nc 
-            fn='mc_{runid}_*_mesh_mask.nc*'.format(runid=runid)
-            fp=os.path.join(datapath, fn)     
-            gridpath=glob.glob(fp)
-            if gridpath:
-                gridpath=gridpath[0] 
-            else:
-                logfile.write("Could not find NEMO mesh mask file: " + fp)
 
+            if not os.path.exists(nemo_mesh_mask_file):
+                result = access_file(nemo_mesh_mask_file, logfile)
+                if result == 1:
+                    # The file was not accessed successfully.
+                    print 'failed to access {}'.format(nemo_mesh_mask_file)  
+                       
             try:
             # This try-except block will print any errors
             # but prevent the code from stopping due to an
@@ -187,10 +191,10 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
                 # call nemo_to_cmor with args from the variable table
                 nmor.nemo_to_cmor('CMIP6_' + cmor_table + '.json', 
                              str(var), 
-                             str(row['CCCma units']),
+                             str(row['units']),
                              file4cmor,
                              str(tsvars[0]),
-                             gridpath,
+                             nemo_mesh_mask_file,
                              positive='down',
                              user_f=user_f,
                              ccchistory=str(row['CCCma optional deck']),
@@ -231,12 +235,12 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
                 
                 # call agcm_to_cmor with args from the variable table
                 d = {
-	                'cmortable'		: 'CMIP6_' + cmor_table + '.json'
-                , 	'cmorvar'		: str(var)
+                    'cmortable'     : 'CMIP6_' + cmor_table + '.json'
+                ,   'cmorvar'       : str(var)
 
-                , 	'cccunits'		: str(row['CCCma units'])
-                , 	'cccts'			: file4cmor
-                , 	'cccvar'		: str(tsvars[0])
+                ,   'cccunits'      : str(row['CCCma units'])
+                ,   'cccts'         : file4cmor
+                ,   'cccvar'        : str(tsvars[0])
 
                 ,   'positive'      : 'down'
                 ,   'dimensions'    : str(row['dimensions'])
@@ -274,6 +278,19 @@ def convert_table(tab_dat, runid, cmor_table, datapath, chunk, cmorvars=None):
     stats+='hard fails:                     {hardfail}\n'.format(hardfail=hardfail)
     logfile.write(stats)
     logfile.close()
+
+def access_file(fn, logfile):
+    """ Tries to access file fn, and writes errors to logfile
+    """
+    print "trying to access {}".format(fn)
+    subprocess.call(['access', fn, fn])
+
+    if not os.path.exists(fn):
+    # verify the output file was created
+        logfile.write("Failed to access: {}".format(fn))
+        return 1
+    else:
+        return 0
 
 def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
     """
@@ -318,20 +335,8 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
 
     return user_f_output, err_log
 
-def access_file(fn, logfile):
-    """ Tries to access file fn, and writes errors to logfile
-    """
-    print "trying to access {}".format(fn)
-    subprocess.call(['access', fn, fn])
-
-    if not os.path.exists(fn):
-    # verify the output file was created
-        logfile.write("Failed to access: {}".format(file4cmor))
-        return 1
-    else:
-        return 0
-
 def set_exp_info(user_tab, runid, exptable='cmip6_experiment.txt'):
+#def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.txt'):
     """
         Take in an existing user table and replace values with information defined in experiment table
 

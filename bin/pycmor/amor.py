@@ -579,7 +579,7 @@ def agcm_to_cmor(
         
         
         subset_times = None    # retain all times in the input file (sometimes for testing it's useful to reduce the number of times)
-        subset_times = np.arange(15)    
+        #subset_times = np.arange(15)    
         #subset_times = np.arange(2,17)        
         
         a = dv['field']

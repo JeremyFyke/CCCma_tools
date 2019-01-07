@@ -14,8 +14,9 @@ import cmor
 import xarray as xr
 import numpy as np
 import warnings
+import traceback
 
-def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid_file, 
+def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file, 
                  positive='down', user_f='cccma_user_input.json', ccchistory=None, 
                  ccccomment=None, strictfail_in = False):
     """Read a CCCma timeseries, define grids, and pass to CMOR
@@ -23,7 +24,7 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid_file,
        Inputs:
           cmortable  (str)    : The CMOR table being used (e.g. 'CMIP6_Omon.json')
           cmorvar    (str)    : The CMOR variable name (e.g. 'thetao')
-          cccunits   (str)    : Units of the data provided in cccts/cccvar (e.g. 'K').
+          units      (str)    : Units of the data provided in cccts/cccvar (e.g. 'K').
           cccts      (str)    : filename (or fullpath) of the nemo netcdf timeseries.
           cccvar     (str)    : The CCCma variable name, as found in the cccts file.
           nemo_grid  (str)    : Specifies the grid ("mesh_mask") file to use
@@ -63,7 +64,12 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid_file,
     # Open NEMO file and parse grid dimensions
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Load the NEMO grid definition file
-    nemo_grid = xr.open_dataset(nemo_grid_file)
+    try:
+        nemo_grid = xr.open_dataset(nemo_grid_file)
+    except Exception as exc:
+        print traceback.format_exc()
+        print exc
+        raise ValueError("Could not open NEMO mesh_mask file: {}".format(nemo_grid_file))
 
     # Load the grid dimension data from NEMO time-series (cccts file) using xarray
     # Actual data and times will be read later
@@ -169,7 +175,7 @@ def nemo_to_cmor(cmortable, cmorvar, cccunits, cccts, cccvar, nemo_grid_file,
     elif field_type == 'timeseries':
         axes=[itime]
 
-    varid = cmor.variable(cmorvar, cccunits, axes, positive=positive,
+    varid = cmor.variable(cmorvar, units, axes, positive=positive,
                           original_name=cccvar, history=ccchistory, 
                           comment=ccccomment, missing_value=misval)
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

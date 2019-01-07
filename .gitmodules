@@ -20,3 +20,4 @@
 [submodule "cmip6_experiments"]
 	path = cmip6_experiments
 	url = git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git
+	branch = master
