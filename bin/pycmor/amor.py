@@ -8,6 +8,7 @@ import os
 import sys
 machine = os.uname()[1]
 import cmor
+import json
 import numpy as np
 import time
 import inspect
@@ -28,6 +29,14 @@ if define_outpath:
         outpath='.'
     else:
         assert False, machine
+###############################################################################
+if True:
+    # make sure no tab characters in this module (they can sneak in when I cut-paste code from other places)
+    frame = inspect.currentframe()
+    filepath = inspect.getfile(frame)
+    with open(filepath, 'r') as f:
+        w = f.read()
+    assert '\t' not in w, 'tabs found in file ' + filepath
 ###############################################################################
 # Load module that reads CCCma binary format.
 lib_dir = None
@@ -66,29 +75,6 @@ if not True:
 
 import cccma_py
 print 'Using cccma_py version: ' + cccma_py.__file__
-###############################################################################
-# Get info from CMIP6 json tables, if needed.
-d_table = {}
-if True:
-    import json
-
-    path_miptables = 'cmip6-cmor-tables/Tables'
-    # this relies on the link in the working dir created by config-pycmor, e.g. 
-    #     cmip6-cmor-tables -> /home/rja001/netcdf_conversion/ncconv/cmor_tools/cmip6-cmor-tables/
-
-    l_miptable = []
-    l_miptable += ['CMIP6_coordinate']
-    #l_miptable += ['CMIP6_Amon']
-    
-    for miptable in l_miptable:
-        # Get json file contents as a python dict
-        tablepath = os.path.join(path_miptables, miptable + '.json')
-        with open(tablepath, 'r') as f:
-            d = json.load(f)
-            print 'Loaded contents of table: ' + miptable
-        assert miptable not in d_table
-        d_table.update({miptable : d})
-
 ###############################################################################
 def chksme(x):
     '''
@@ -188,10 +174,34 @@ def decode_cccma_level(y, scheme=''):
         assert False, scheme
     return x
 
+###############################################################################
+d_table = {}
+def get_table_info(cmortable):
+    '''  
+    Get info from CMIP6 json tables.    
+    Input:
+        cmortable (str)     Name of the CMOR table ('CMIP6_Amon', 'CMIP6_coordinate', etc)
+    '''
 
+    path_cmortables = 'cmip6-cmor-tables/Tables'
+    # this relies on the link in the working dir created by config-pycmor, e.g. 
+    #     cmip6-cmor-tables -> /home/rja001/netcdf_conversion/ncconv/cmor_tools/cmip6-cmor-tables/
 
+    ext = '.json'
+
+    # If .json extension is part of cmortable, remove it
+    if cmortable.endswith(ext): cmortable = os.path.splitext(cmortable)[0]
+
+    # Get json file contents as a python dict
+    tablepath = os.path.join(path_cmortables, cmortable + ext)
+    with open(tablepath, 'r') as f:
+        d = json.load(f)
+        print 'Loaded contents of table: ' + cmortable
+    #assert cmortable not in d_table
+    d_table.update({cmortable : d})
 ###############################################################################
 
+        
 def agcm_to_cmor(
         cmortable       = None
     ,   cmorvar         = None
@@ -218,6 +228,7 @@ def agcm_to_cmor(
     show_elapsed_time = True
     if show_elapsed_time:
         time_start = time.time()
+
 
 
     if True: 
@@ -383,6 +394,7 @@ def agcm_to_cmor(
             # So for now (17dec.18) I'll leave sort_vars=True and rearrange levels here as needed.
             
             #print d['level']
+       
             
             #ind = np.where(d['level'] < 0)[0]
             #stop
@@ -523,6 +535,9 @@ def agcm_to_cmor(
     l_convert_cmor_var = [cmorvar]    
     
     cccvar = cccvar.upper() # table_utils.py converts this to lowercase, but for cccma_py output we need uppercase
+
+    # Remove .json extension from cmortable, e.g. "CMIP_Amon.json" --> "CMIP_Amon" 
+    if cmortable.endswith('.json'): cmortable = os.path.splitext(cmortable)[0] 
     
     for cmor_var in l_convert_cmor_var:
 
@@ -536,6 +551,7 @@ def agcm_to_cmor(
         #print 'Tables ids:', tables
         
         '''
+        
 
         #cccma_var = d_varname_cmor2cccma[cmor_var]
         #dv = d_var[cccma_var]
@@ -554,7 +570,12 @@ def agcm_to_cmor(
         #miptable='CMIP6_6hrLev'
         #miptable='CMIP6_Amon'
         #cmor.load_table(miptable + '.json')
-        cmor.load_table(cmortable)
+        cmor.load_table(cmortable + '.json')
+
+
+        # Get some info from the CMOR tables
+        get_table_info(cmortable) # 
+        get_table_info('CMIP6_coordinate')
         
         
         subset_times = None    # retain all times in the input file (sometimes for testing it's useful to reduce the number of times)
@@ -644,8 +665,29 @@ def agcm_to_cmor(
                 
             elif    dn in ['level']:
             
+                print dimensions
+                
+                #level_set = 'plev19'
+                #print d_table['CMIP6_coordinate']['axis_entry'][level_set]
+                #print d_table[cmortable]['variable_entry'][cmorvar]
+                
+                # List of valid level sets
+                l_level_set = []
+                d = d_table['CMIP6_coordinate']['axis_entry']
+                l_level_set += [str(s) for s in d if 'plev' in s]
+                
+                print l_level_set
+                
+                level_set = None
+                for s in dims_req:
+                    if s in l_level_set: 
+                        level_set = s
+                        break
+                
+                #l = [s for s in dimensions 
+            
                 #g = dv['level']        
-                if not True:
+                if level_set in l_level_set:
                     # Extract a given set of levels
                     level_set = 'plev19'
                     assert False  # where to get the levels info?
@@ -688,13 +730,6 @@ def agcm_to_cmor(
                     ,   'coord_vals'    : g
                     }
                     axis_ids += [cmor.axis(**d)]
-                
-                elif cmor_var in ['tas']:
-                    pass
-                        
-                else:
-                    # what to do about levels?
-                    assert False        
             
             elif    dn in ['time']:
         
