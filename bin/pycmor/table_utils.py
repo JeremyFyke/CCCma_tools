@@ -119,7 +119,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             file4cmor=pfx + '_' + out
             if not os.path.exists(file4cmor):
             # verify the output file was created
-                logfile.write("Failed to produce output from optional deck: {}")
+                logfile.write("Failed to produce output from optional deck {} for variable {}".format(optdeck,var))
                 optdeck_pbl += 1
                 continue 
         elif (not optdeck) and (len(tsvars) == 1):
@@ -127,7 +127,8 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             file4cmor=pfx + '_' + inv            
         elif (not optdeck) and (len(tsvars) > 1):
             # There should not be mulitple input variables without an optional deck
-            logfile.write("Multiple variables: {}, but no optional deck. Skipping ..\n\n".format(inv))
+            logfile.write("Multiple input variables defined for {}, but no optional deck.\n".format(var))
+            logfile.write("\t input vars: {}.... skipping\n\n".format(inv))
             optdeck_pbl += 1
             continue
 
