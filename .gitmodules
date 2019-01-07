@@ -17,7 +17,3 @@
 	path = nccrip
 	url = git@gitlab.science.gc.ca:CCCma_tools/nccrip.git
 	branch = cmip6-nc
-[submodule "cmip6_experiments"]
-	path = cmip6_experiments
-	url = git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git
-	branch = master
