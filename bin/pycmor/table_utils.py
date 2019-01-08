@@ -115,10 +115,16 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
         if optdeck:
             print "Applying optional deck: {deck}".format(deck=optdeck)
-            subprocess.call([optdeck, pfx, inv, out])
+            
+            # build argument list
+            args = [optdeck, pfx]
+            for v in tsvars: args.append(v) # add input variable - must be in list format
+            args.append(out)                # add output suffix
+
+            # call optional deck and verify that the output file was created
+            subprocess.call(args)
             file4cmor=pfx + '_' + out
             if not os.path.exists(file4cmor):
-            # verify the output file was created
                 logfile.write("Failed to produce output from optional deck {} for variable {}".format(optdeck,var))
                 optdeck_pbl += 1
                 continue 
