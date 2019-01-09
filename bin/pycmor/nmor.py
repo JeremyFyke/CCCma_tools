@@ -175,6 +175,8 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     elif field_type == 'timeseries':
         axes=[itime]
 
+    if ccccomment == "None": ccccomment = None                      # needed incase a null comment was cast to a string
+    if ccchistory == "None": ccchistory = None
     varid = cmor.variable(cmorvar, units, axes, positive=positive,
                           original_name=cccvar, history=ccchistory, 
                           comment=ccccomment, missing_value=misval)

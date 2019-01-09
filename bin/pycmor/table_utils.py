@@ -203,7 +203,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                              positive='down',
                              user_f=user_f,
                              ccchistory=str(row['CCCma optional deck']),
-                             ccccomment=str(row['CCCma comment'])
+                             ccccomment=str(row['CCCma NetCDF comment'])
                             )
 
             except Exception as exc:
