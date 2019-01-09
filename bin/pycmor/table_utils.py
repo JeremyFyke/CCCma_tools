@@ -95,9 +95,9 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         if row['CCCma TS var name'] and row['CCCma TS var name'].strip():
             # Get TS variable names from the variable table. There might be one 
             # or more, in which cas they should be processed by an optional deck.
-            tsvars=row['CCCma TS var name'].split(' ')
-            tsvars = list(filter(None, tsvars))        # remove empty strings.
-            tsvars = [ v.lower() for v in tsvars ] # lower case needed.
+            tsvars      = row['CCCma TS var name'].split(' ')
+            tsvars      = list(filter(None, tsvars))         # remove empty strings.
+            tsvars_L    = [ v.lower() for v in tsvars ]      # lower case needed in order to access files.
         else:
             # update stats and skip
             logfile.write("TS var name not defined for {}\n\n".format(var))
@@ -110,24 +110,35 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                                                    diagfile=diagfile,
                                                    chunk=chunk)
         optdeck=row['CCCma optional deck'].strip() if row['CCCma optional deck'] else None # The CCCma deck
-        inv=' '.join(tsvars)                       # space separated input TS vars
-        out='derived'                              # Output suffix
+        inv=' '.join(tsvars_L)  # space separated input TS vars (lower case for access purposes)
+        out='derived'           # Output suffix
 
         if optdeck:
             print "Applying optional deck: {deck}".format(deck=optdeck)
             
             # build argument list
             args = [optdeck, pfx]
-            for v in tsvars: args.append(v) # add input variable - must be in list format
-            args.append(out)                # add output suffix
+            for v in tsvars_L: args.append(v)   # add input variable - must be in list format
+            args.append(out)                    # add output suffix
 
             # call optional deck and verify that the output file was created
-            subprocess.call(args)
-            file4cmor=pfx + '_' + out
-            if not os.path.exists(file4cmor):
-                logfile.write("Failed to produce output from optional deck {} for variable {}".format(optdeck,var))
-                optdeck_pbl += 1
-                continue 
+            try: 
+                subprocess.call(args)
+                file4cmor=pfx + '_' + out
+                if not os.path.exists(file4cmor):
+                    logfile.write("Failed to produce output from optional deck {} for variable {}\n".format(optdeck,var))
+                    optdeck_pbl += 1
+                    continue 
+            except OSError as e:
+                    err_str  = "Failed to run the optional deck {} for CMOR var {}\n".format(optdeck,var)
+                    err_str += "\tBe sure to confirm the deck is in the ncconv bin directory and is an executable"
+                    logfile.write(err_str+"\n\n")
+                    print(err_str)
+                    print("Error output:")
+                    print(traceback.format_exc())
+                    optdeck_pbl += 1
+                    continue
+
         elif (not optdeck) and (len(tsvars) == 1):
             # No optional deck, and exactly 1 input variable
             file4cmor=pfx + '_' + inv            
@@ -187,7 +198,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                              str(var), 
                              str(row['units']),
                              file4cmor,
-                             str(tsvars[0]),
+                             str(tsvars[0]),                            # first index hard coded to deal with how optional deck operations name the variable
                              nemo_mesh_mask_file,
                              positive='down',
                              user_f=user_f,
