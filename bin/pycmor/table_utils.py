@@ -238,7 +238,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                     'cmortable'     : 'CMIP6_' + cmor_table + '.json'
                 ,   'cmorvar'       : str(var)
 
-                ,   'cccunits'      : str(row['CCCma units'])
+                ,   'cccunits'      : str(row['units'])
                 ,   'cccts'         : file4cmor
                 ,   'cccvar'        : str(tsvars[0])
 

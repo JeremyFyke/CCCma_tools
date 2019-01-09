@@ -12,6 +12,11 @@ import json
 import numpy as np
 import time
 import inspect
+import pprint as pp
+import model_time as mt
+
+reload(mt)  # testing
+
 np.core.set_printoptions(linewidth=250)
 np.core.set_printoptions(edgeitems=2)
 ###############################################################################
@@ -230,8 +235,7 @@ def agcm_to_cmor(
         time_start = time.time()
 
 
-
-    if True: 
+    if not True: 
         # show input args & their values
         # (https://stackoverflow.com/questions/582056/getting-list-of-parameter-names-inside-python-function)
         frame = inspect.currentframe()
@@ -266,6 +270,7 @@ def agcm_to_cmor(
     sort_vars = True
     ###########################################################################
         
+    # Open ccc file ("ccc" = CCCma binary format)
     f = cccma_py.open(filepath, always_use_superlabels, sort_vars)
     assert f is not None, 'Failed to open file: ' + filepath
     print 'Opened file: ' + filepath
@@ -273,7 +278,7 @@ def agcm_to_cmor(
     lv = f.getvarlist()
     
     ###########################################################################
-    show_file_info = True
+    show_file_info = not True
     if show_file_info:
         # Display info to user about the variables found in the ccc file
     
@@ -348,7 +353,13 @@ def agcm_to_cmor(
     assert chksme(l_varname) == l_varname    # require that variable name uniquely identifies each variable
     d_var = {}
 
+    # Get info from the "dataset" json file (it will be used below to define the time grid, which depends on the calendar type)
+    with open(user_f, 'r') as f:
+        d_user_f = json.load(f)
+
     #lv = lv[:3]    # testing
+    
+    # Loop over variables in the file
     for v in lv:
         # Initialize empty array
         a = v.load_field(0,0)
@@ -366,23 +377,23 @@ def agcm_to_cmor(
                 assert b.shape == (nlat, nlon)
                 a[:,:,m,k] = b
         assert not any( np.isnan ( a.flatten() ) )    # ensure all the nan values were overwritten with data from the file
-        d = {
+        dv = {
             'field'         : a
         ,   'ibuf'          : v.load_ibuf(0,0)
         ,   'latitude'      : cccma_py.get_lats(nlat)
         ,   'level'         : np.array( v.levels )
         ,   'time'          : np.array( v.timesteps )
         }
-        assert isinstance( d['latitude'], np.ndarray )
+        assert isinstance( dv['latitude'], np.ndarray )
                 
         if True:
             # Make assumption about longitude (17dec.18)
-            d['longitude'] = np.linspace(0, 360., nlon)
+            dv['longitude'] = np.linspace(0, 360., nlon)
             
         if True:
             # Remove redundant longitude
-            d['field'] = d['field'][:,:-1,:,:]
-            d['longitude'] = d['longitude'][:-1]
+            dv['field'] = dv['field'][:,:-1,:,:]
+            dv['longitude'] = dv['longitude'][:-1]
             
         if True:
             # Assume any negative values in the 'level' array are CCCma level encoding for pressure levels above 10 hPa. 
@@ -393,14 +404,13 @@ def agcm_to_cmor(
             # Not sure why, and I can't see under the hood in cccma_py. 
             # So for now (17dec.18) I'll leave sort_vars=True and rearrange levels here as needed.
             
-            #print d['level']
-       
+            #print dv['level']
             
-            #ind = np.where(d['level'] < 0)[0]
+            #ind = np.where(dv['level'] < 0)[0]
             #stop
             #if len(ind) > 0:
-            if any(d['level'] < 0):
-                g1 = d['level']
+            if any(dv['level'] < 0):
+                g1 = dv['level']
                 nlev = len(g1)
                 g2 = np.array( [ decode_cccma_level(m) for m in g1 ] )
                 assert all(g2 == np.array( chksme(g2) ))    # levels must be unique
@@ -409,7 +419,7 @@ def agcm_to_cmor(
                 ind = [t[2] for t in lt]
                 assert ind == chksme(ind)    # ensure no repeated indices
                 assert len(ind) == nlev
-                a = d['field']
+                a = dv['field']
                 b = np.zeros(a.shape)
                 b.fill(np.nan)
                 g = np.zeros(nlev)
@@ -418,8 +428,8 @@ def agcm_to_cmor(
                     b[:,:,k,:] = a[:,:,m,:]
                     g[k] = lt[k][0]
                 assert not any( np.isnan ( a.flatten() ) )    # ensure all the nan values were overwritten with data from the file
-                d['field'] = a
-                d['level'] = g
+                dv['field'] = a
+                dv['level'] = g
                 
             if True:
                 # Convert units of time array.
@@ -427,18 +437,30 @@ def agcm_to_cmor(
                 time_output = 'seconds'
                 time_output = 'days'
                 
-                t = d['time']
+                tv = dv['time']  # time grid as provided in the ccc file
 
                 # dpm = days per month, for our model (assumes no leap years)               
-                dpm = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-                dpy = sum(dpm) # days per year
-                spd = 86400. # seconds per day
+                #dpm = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+                #dpy = sum(dpm) # days per year
+                #spd = 86400. # seconds per day
                 
+                calendar = str(d_user_f['calendar'])
+                dpm = mt.get_dpm(calendar)
+
+                # Reference date will be set according to experiment. 
+                # The user_f file should have the required info.
+                # For now (8jan.18) just assume 1 Jan 1850 as the reference date.
+                d_ref = {'year' : 1850, 'month' : 1, 'day' : 1}
+                
+                d_ref = {'year' : 5200, 'month' : 1, 'day' : 1} # testing
+                #d_ref = {'year' :    0, 'month' : 1, 'day' : 1} # ==> date as given in the ccc file will be used
+                #d_ref = {'year' : 5203, 'month' : 1, 'day' : 1} # CMOR doesn't mind having negative values (tested this with year 5201 data)
+
                 if time_input in ['YYYYMM']:
-                    # Assume d['time'] indicates the year & month, like so:
+                    # Assume dv['time'] indicates the year & month, like so:
                     #   510101, 510102, 510103, 510104, ...
                     # indicating year 5101 month 01, year 5101 month 02, etc.
-                    l = [str(m) for m in t]
+                    l = [str(m) for m in tv]
                     yr = np.array([int(s[:4]) for s in l])
                     mn = np.array([int(s[4:]) for s in l])
                     assert np.all(mn <= len(dpm))
@@ -448,23 +470,52 @@ def agcm_to_cmor(
                     assert l == l2, 'Time values incorrectly parsed'
 
                     if True:
+
+                        ld = [{'year': t[0], 'month': t[1], 'day': 1} for t in lt]
+                        #print ld
+                        # Compute total time (i.e. time elapsed since the reference date) for the dates in ld:
+                        td = np.array([mt.date_diff(d, d_ref, calendar, t_units='days') for d in ld])
+                        #print td
+                        # td should now give the total time (in days) of the first day of each month since the reference date. 
+                        
+                        # Get days per month for each month in td
+                        t_dpm = np.array([dpm[ d['month']-1 ] for d in ld])
+
+                        # Remember the total time at first and last of each month
+                        td_first = np.array(td)
+                        #td_last  = td + t_dpm - 1
+                        td_last = td + t_dpm  # oops, CMOR seems to want first day of the next month (it doesn't like gaps in the bounds)
+                        # Create time bounds array from this
+                        td_bnds = np.array( zip(td_first, td_last) )
+                        
+                        # Set td to indicate the midpoint day of each month (do we want this? 8jan.19)
+                        td += t_dpm/2.
+ 
+                    else:
                         # for testing, fix later (3jan.19)
                         dpm = 30.
-                        nt = len(t)
-                        td = np.arange(nt)*dpm
-                        ts = td*spd
+                        spd = 86400. # seconds per day
+                        nt = len(tv)
+                        td = np.arange(nt)*dpm 
+                        td_first = np.array(td)
+                        #td_last  = td + dpm - 1
+                        td_last  = td + dpm
+                        td_bnds = np.array( zip(td_first, td_last) )
                         
-                    if not True:
-                        m = 15
-                        #print t[:m]
-                        #print lt[:m]
-                        print td[:m]
-                        print ts[:m]
+                        td += dpm/2. 
+                        # add dpm/2 to 'td' so that time bounds indicate start/stop times of month
+                        # this makes CMOR produce the correct time string in the file name
+                        # it's a temporary fix until I properly handle time grids (7jan.19)
+                        
                         
                     if time_output in ['seconds']:
-                        d['time'] = ts
+                        ts      = spd*td
+                        ts_bnds = spd*td_bnds
+                        dv['time'] = ts
+                        dv['time_bnds'] = ts_bnds
                     elif time_output in ['days']:
-                        d['time'] = td
+                        dv['time'] = td
+                        dv['time_bnds'] = td_bnds
                 
                 else:
                     assert False, time_input
@@ -473,7 +524,7 @@ def agcm_to_cmor(
         varname = v.varname
         varname = varname.strip()    # remove any leading or trailing blank spaces
         
-        d['units'] = cccunits
+        dv['units'] = cccunits
         if not True:
             # Make assumption about units
             if         varname in ['U', 'V']:
@@ -481,11 +532,12 @@ def agcm_to_cmor(
             else:
                 u = ''
                 #assert False, varname + ' units?'
-            d['units'] = u
+            dv['units'] = u
         
         
         assert varname not in d_var
-        d_var[varname] = d
+        d_var[varname] = dv
+        
     
     # Dict d_var now holds all variables found in the file. Each key of dict d_var is a variable.
     if True:
@@ -556,6 +608,7 @@ def agcm_to_cmor(
         #cccma_var = d_varname_cmor2cccma[cmor_var]
         #dv = d_var[cccma_var]
         dv = d_var[cccvar]    # dv = dict containing the desired variable from the ccc file
+        
 
         # CMOR tables location and setup
         #cmor.setup(inpath='Tables',netcdf_file_action=cmor.CMOR_REPLACE_4)
@@ -565,13 +618,15 @@ def agcm_to_cmor(
         #cmor.dataset_json("common_user_input.json")
         #cmor.dataset_json("cccma_user_input.json")
         cmor.dataset_json(user_f)
+
+
         
         #miptable='CMIP6_6hrPlev'
         #miptable='CMIP6_6hrLev'
         #miptable='CMIP6_Amon'
         #cmor.load_table(miptable + '.json')
         cmor.load_table(cmortable + '.json')
-
+        
 
         # Get some info from the CMOR tables
         get_table_info(cmortable) # 
@@ -733,9 +788,13 @@ def agcm_to_cmor(
             
             elif    dn in ['time']:
         
-                #g = dv['time']
                 g = np.array(g, float)
-                b = get_bounds(g)
+                b = np.array( dv['time_bnds'], float )
+                
+                #b = get_bounds(g)  # was just for testing
+                
+                #print g
+                #print b
 
                 if subset_times is not None:
                     g = np.take( g, subset_times, 0 )
@@ -858,7 +917,7 @@ def agcm_to_cmor(
     if show_elapsed_time:
         time_stop = time.time()
         t = time_stop - time_start
-        print 'Time for conversion in agcm_to_cmor: ' + str('%.2f' % t) + ' s (' + str('%.2g' % float(t/60.)) + ' min)'
+        print 'Time for conversion in amor.agcm_to_cmor(): ' + str('%.2f' % t) + ' s (' + str('%.2g' % float(t/60.)) + ' min)'
         
     print '\n * finished agcm_to_cmor *\n'
 
