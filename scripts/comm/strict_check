@@ -137,9 +137,9 @@ for cfg_f in $FILES2UPDATE; do
 
         # files cant be staged from mom nodes, so jump to headnode if necessary
         if [[ "$HOST" == *"mom"* ]]; then
-            ssh $HDNODE "cd $CFG_REPO && git add $f"
+            ssh $HDNODE "cd $CFG_REPO && git add -f $f"
         else
-            git add $f
+            git add -f $f
         fi
         FILES_UPDATED="$FILES_UPDATED $f"
     done
