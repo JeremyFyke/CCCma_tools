@@ -36,7 +36,7 @@
     "experiments": "  piControl (PMIP:1), historical (PMIP:1)"
   }, 
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_07Jan2019_19h27m05sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_10Jan2019_18h37m01sUTC.xlsx", 
     "MIP table": "Emon"
   }, 
   "c13Land": {
@@ -8286,7 +8286,7 @@
   "reffclic": {
     "CMOR Name": "reffclic", 
     "CMOR Name, any freq": "reffclic", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8358,7 +8358,7 @@
   "reffclwc": {
     "CMOR Name": "reffclwc", 
     "CMOR Name, any freq": "reffclwc", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8898,13 +8898,13 @@
   "rss": {
     "CMOR Name": "rss", 
     "CMOR Name, any freq": "rss", 
-    "CCCma check": null, 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
-    "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
-    "CCCma diag file": null, 
-    "CCCma units": null, 
+    "CCCma check": "Done, Jason", 
+    "CCCma hist file": "gs", 
+    "CCCma hist var names": "FSG", 
+    "CCCma hist var frequency": "ISRAD", 
+    "CCCma TS var name": "FSG", 
+    "CCCma diag file": "gp", 
+    "CCCma units": "W/m^2", 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
@@ -9906,7 +9906,7 @@
   "tnhuspbl": {
     "CMOR Name": "tnhuspbl", 
     "CMOR Name, any freq": "tnhuspbl", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -9942,7 +9942,7 @@
   "tnhusscp": {
     "CMOR Name": "tnhusscp", 
     "CMOR Name, any freq": "tnhusscp", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -9978,7 +9978,7 @@
   "tntd": {
     "CMOR Name": "tntd", 
     "CMOR Name, any freq": "tntd", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -10050,7 +10050,7 @@
   "tntpbl": {
     "CMOR Name": "tntpbl", 
     "CMOR Name, any freq": "tntpbl", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -10230,7 +10230,7 @@
   "tntscp": {
     "CMOR Name": "tntscp", 
     "CMOR Name, any freq": "tntscp", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 

@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_07Jan2019_19h27m05sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_10Jan2019_18h37m01sUTC.xlsx", 
     "MIP table": "AERday"
   }, 
   "cod": {
@@ -116,7 +116,7 @@
     "CMOR Name, any freq": "od550aer", 
     "CCCma check": "Knut/Jason", 
     "CCCma hist file": "gs", 
-    "CCCma hist var names": "OBST (should be ODST ? ryj)", 
+    "CCCma hist var names": "ODST", 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "ODST", 
     "CCCma diag file": "dd", 

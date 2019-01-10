@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_07Jan2019_19h27m05sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_10Jan2019_18h37m01sUTC.xlsx", 
     "MIP table": "Ofx"
   }, 
   "areacello": {
@@ -158,7 +158,7 @@
     "CCCma diag file": "1y_grid_t", 
     "CCCma units": " m", 
     "CCCma optional deck": null, 
-    "CCCma comment": "1. The post-processing procedure is based on the document checked by DY (set key_diaar5). 2. Post-processing: (1) thkcello * rhozero; (2) rename.", 
+    "CCCma comment": "1. The post-processing procedure is based on the document checked by DY (set key_diaar5). 2. Post-processing: (1) thkcello * rhozero.", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
