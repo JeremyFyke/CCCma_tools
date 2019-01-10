@@ -16,7 +16,7 @@ RUNPATH_USER="$RUNID_ROOT/data" ; export RUNPATH_USER
 RUNPATH="$RUNID_ROOT/data" ; export RUNPATH
 CCRNTMP=${CCRNTMP:-"$RUNPATH_ROOT/../ccrn_tmp"} ; export CCRNTMP
 BERUNPATH="$RUNPATH" ; export BERUNPATH
-if [ $CANESM_PRODUCTION -eq 1 ] ; then
+if [ $CANESM_CMIP -eq 1 ] ; then
  DATAPATH_DB="/space/hall1/work/eccc/crd/hrd_data/database_dir/datapath_hare_cmip6.db" ; export DATAPATH_DB
 else
  DATAPATH_DB="/space/hall1/work/eccc/crd/hrd_data/database_dir/datapath_hare.db" ; export DATAPATH_DB
