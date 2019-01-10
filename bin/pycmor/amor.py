@@ -229,6 +229,12 @@ def agcm_to_cmor(
     '''
 
     print '\n * starting agcm_to_cmor *\n'
+
+    test1 = not True
+    
+    if test1:
+        user_f = 'cccma_user_input2.json'  # testing
+
     
     show_elapsed_time = True
     if show_elapsed_time:
@@ -357,6 +363,20 @@ def agcm_to_cmor(
     with open(user_f, 'r') as f:
         d_user_f = json.load(f)
 
+    calendar = str(d_user_f['calendar'])
+
+    td_units = 'days'
+
+    # Reference date will be set according to experiment. 
+    # The user_f file should have the required info.
+    # For now (8jan.18) just assume 1 Jan 1850 as the reference date.
+    d_ref = {'year' : 1850, 'month' : 1, 'day' : 1}
+    
+    d_ref = {'year' : 5100, 'month' : 1, 'day' : 1} # testing
+    #d_ref = {'year' :    0, 'month' : 1, 'day' : 1} # ==> date as given in the ccc file will be used
+    #d_ref = {'year' : 5203, 'month' : 1, 'day' : 1} # CMOR doesn't mind having negative values (tested this with year 5201 data)
+
+
     #lv = lv[:3]    # testing
     
     # Loop over variables in the file
@@ -444,17 +464,10 @@ def agcm_to_cmor(
                 #dpy = sum(dpm) # days per year
                 #spd = 86400. # seconds per day
                 
-                calendar = str(d_user_f['calendar'])
+                if test1:
+                    calendar = '365_day'  # testing
+                    
                 dpm = mt.get_dpm(calendar)
-
-                # Reference date will be set according to experiment. 
-                # The user_f file should have the required info.
-                # For now (8jan.18) just assume 1 Jan 1850 as the reference date.
-                d_ref = {'year' : 1850, 'month' : 1, 'day' : 1}
-                
-                d_ref = {'year' : 5200, 'month' : 1, 'day' : 1} # testing
-                #d_ref = {'year' :    0, 'month' : 1, 'day' : 1} # ==> date as given in the ccc file will be used
-                #d_ref = {'year' : 5203, 'month' : 1, 'day' : 1} # CMOR doesn't mind having negative values (tested this with year 5201 data)
 
                 if time_input in ['YYYYMM']:
                     # Assume dv['time'] indicates the year & month, like so:
@@ -474,7 +487,8 @@ def agcm_to_cmor(
                         ld = [{'year': t[0], 'month': t[1], 'day': 1} for t in lt]
                         #print ld
                         # Compute total time (i.e. time elapsed since the reference date) for the dates in ld:
-                        td = np.array([mt.date_diff(d, d_ref, calendar, t_units='days') for d in ld])
+                        td = np.array([mt.date2time(d, d_ref, calendar, t_units=td_units) for d in ld])
+                        
                         #print td
                         # td should now give the total time (in days) of the first day of each month since the reference date. 
                         
@@ -684,6 +698,8 @@ def agcm_to_cmor(
             #dims = ['time', 'level', 'longitude', 'latitude']
             #a = a.transpose([1,0,2,3])    
         
+        timeStr = None
+        
         axis_ids = []        
         for dn in dims:
         #for dn in dims_req:
@@ -795,6 +811,17 @@ def agcm_to_cmor(
                 
                 #print g
                 #print b
+                
+                if True:
+                    t0 = b[0,0]
+                    t1 = b[-1,-1]-1
+                    
+                    d_ref_cmor = {'year' : 0, 'month' : 1, 'day' : 1}
+                    
+                    ld = [mt.time2date(t, d_ref_cmor, calendar, t_units=td_units) for t in [t0, t1]]
+                    #for d in ld: mt.date_print(d)
+                    timeStr = '-'.join([str('%.4i' % d['year']) + str('%.2i' % d['month']) for d in ld])                    
+                    #print 'Expect CMOR to put this time string in the filename: ' + timeStr
 
                 if subset_times is not None:
                     g = np.take( g, subset_times, 0 )
@@ -913,6 +940,8 @@ def agcm_to_cmor(
             else:
                 print 'Original array and array from CMORized nc file do NOT match'
                 
+    if timeStr:
+        print 'Expected CMOR to put this time string in the filename: ' + timeStr 
 
     if show_elapsed_time:
         time_stop = time.time()

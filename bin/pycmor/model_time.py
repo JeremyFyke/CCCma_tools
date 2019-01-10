@@ -12,20 +12,19 @@ import numpy as np
 import calendar as cal
 
 # Define constants that set how many seconds per day, days per month, etc.
+conversion_factors = {
+    'hours per day'         : 24.
+,   'minutes per hour'      : 60.
+,   'seconds per minute'    : 60.
+}
+conversion_factors.update({
+    'minutes per day'       : conversion_factors['minutes per hour']*conversion_factors['hours per day']
+,   'seconds per hour'      : conversion_factors['seconds per minute']*conversion_factors['minutes per hour']
+})
+conversion_factors.update({
+    'seconds per day'       : conversion_factors['seconds per hour']*conversion_factors['hours per day']
+})
 
-hpd = 24.           # hours per day
-mph = 60.           # minutes per hour
-spm = 60.           # seconds per minute
-mpd = mph*hpd       # minutes per day
-#spd = 86400.        # seconds per day
-spd = spm*mph*hpd   # seconds per day
-sph = spm*mph       # seconds per hour
-
-
-# dr = date dict corresponding to the zero time. 
-# Also defines the allowed time fields. 
-# DO NOT CHANGE THIS. Functions below assume it has the value given. 
-dr = {'year' : 0, 'month' : 1, 'day' : 1, 'hour' : 0, 'minute' : 0, 'second' : 0}
 
 date_order = ['year', 'month', 'day', 'hour', 'minute', 'second']
 
@@ -41,35 +40,6 @@ def calendar_check(calendar):
     # check that calendar is one of the valid types
     assert calendar in valid_calendars, 'Unknown calendar type: ' + calendar
     
-def get_dpm(calendar):
-    '''
-    Return array giving number of days per month for a given calendar type.    
-    '''
-    calendar_check(calendar)   
-    if      calendar in ['gregorian', 'standard', 'proleptic_gregorian', 'julian',
-                         'noleap', '365_day']:
-        dpm = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-        
-    elif    calendar in ['all_leap', '366_day']:
-        dpm = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-
-    elif    calendar in ['360_day']:
-        dpm = 30*np.ones(12)
-        
-    elif    calendar in ['none']:
-        # Appropriate for model runs that simulate a fixed time of year.
-        # (See http://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/cf-conventions.html#calendar)
-        # Not sure what value of dpm would be useful here, if any.
-        # Specifying dpm = [30], say, means that each "year" has 30 days and "month" is always 1. 
-        # Specifying dpm = 30*np.ones( some big enough number ) means that each "month" has 30 days and "year" is always 1. 
-        dpm = [30]
-        #dpm = 30*np.ones(1000)
-
-    else:
-        assert False, 'Unknown calendar type: ' + calendar
-
-    return np.array(dpm)
-
 def has_leap_years(calendar):
     '''
     Return True if the calendar type has leap years
@@ -134,11 +104,76 @@ def is_leap_year(y, calendar):
     else:
         return False
 
+def get_dpm(calendar):
+    '''
+    Return array giving number of days per month for a given calendar type.
+    Note, this does NOT return the days per month in a leap year. It doesn't take the year as input.
+    (Leap years are handled elsewhere in this module.)
+    '''
+    calendar_check(calendar)
+    if      calendar in ['gregorian', 'standard', 'proleptic_gregorian', 'julian',
+                         'noleap', '365_day']:
+        dpm = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+        
+    elif    calendar in ['all_leap', '366_day']:
+        dpm = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+    elif    calendar in ['360_day']:
+        dpm = 30*np.ones(12)
+        
+    elif    calendar in ['none']:
+        # Appropriate for model runs that simulate a fixed time of year.
+        # (See http://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/cf-conventions.html#calendar)
+        # Not sure what value of dpm would be useful here, if any.
+        # Specifying dpm = [30], say, means that each "year" has 30 days and "month" is always 1. 
+        # Specifying dpm = 30*np.ones( some big enough number ) means that each "month" has 30 days and "year" is always 1. 
+        dpm = [30]
+        #dpm = 30*np.ones(1000)
+
+    else:
+        assert False, 'Unknown calendar type: ' + calendar
+
+    return np.array(dpm)
+
+def get_dpmy(y0, y1, calendar):
+    '''
+    Return year x month matrix giving days per month for each month. 
+    '''
+    dpm = get_dpm(calendar)
+    y0, y1 = np.sort([y0,y1]) # ensure y0 = min value, y1 = max value
+    years = np.arange(y0, y1+1) # years (the actual year numbers, not indices)
+    y = np.ones(len(years))
+    y.shape = (len(y),1)
+    nm = len(dpm)
+    dpm.shape = (1,nm)
+    dpmy = y*dpm
+    #print dpmy.shape, leap_years
+    ind = [m for m,y in enumerate(years) if is_leap_year(y, calendar)]
+    #print years, ind
+    for m in ind: dpmy[m][1] += 1 # change Feb from 28 to 29 days
+    months = np.arange(nm) + 1  # month numbers (1 = Jan, 2 = Feb, ...)
+    a = np.ones(dpmy.shape)
+    years.shape  = (len(years), 1)
+    months.shape = (1, len(months))
+    years = years*a
+    months = months*a
+    assert years.shape == dpmy.shape
+    assert months.shape == dpmy.shape
+    return dpmy, years, months
+
 def date_check(d):
     assert isinstance(d, dict)
-    for s in d: assert s in dr
-    for s in dr: 
-        if s not in d: d[s] = dr[s]
+    # df = default values for date dicts, and defines the allowed time fields. 
+    df = {'year' : 0, 'month' : 1, 'day' : 1, 'hour' : 0, 'minute' : 0, 'second' : 0}
+    no_default = ['year', 'month'] # require these inputs be defined by the user (i.e. no default is allowed)
+    for s in d: # loop over time fields passed into the function (in 'd')
+        assert s in df, 'Unknown time field: ' + s
+    for s in df: # loop over allowed time fields
+        if s not in d: # if an allowed time field is not found in the input dict 'd'
+            if s in no_default:
+                assert False, 'User must provide time field: ' + s
+            else:
+                d[s] = df[s] # assign the time field its default value
 
 def date_print(d, return_str=False):
     '''
@@ -147,7 +182,7 @@ def date_print(d, return_str=False):
     date_check(d)
     #d_fmt = {s : '%g' for s in date_order}
     d_fmt = {s : '%.2i' for s in date_order}
-    d_fmt['year'] = '%.4i'
+    d_fmt['year'] = '%5.4i' # extra space to allow for possible negative sign
     l = [str(str('%s : ' + d_fmt[s]) % (s, d[s])) for s in date_order]
     w = ', '.join(l)
     if return_str:
@@ -155,70 +190,67 @@ def date_print(d, return_str=False):
     else:
         print w
 
-def date2time(d, calendar, t_units='days'):
+def date2time(d, d_ref, calendar, t_units='days'):
     '''
-    Convert date, given in dict 'd', to monotonic time.
-    Here "monotonic time" refers to the time elapsed since a reference time.
-
-    The monotonic time takes year zero of the date dict, 'd', as the reference time. 
-    Hence time zero corresponds to
+    Return elapsed time (i.e. a monotonic time coordinate) at a given date since a reference date. 
+    Input dict 'd' is the given date, and input dict 'd_ref' is the reference date.
+    t_units sets the units of the output time.
+    
+    Format of the date dicts, 'd' and 'd_ref', is
         {'year' : 0, 'month' : 1, 'day' : 1, 'hour' : 0, 'minute' : 0, 'second' : 0}
-    i.e. day=1 of year=0, NOT day=0, gives time zero. 
-    hour=0 refers to midnight (i.e. 12am).
-    minute=0 is the first minute of an hour, e.g. 1:00am. 
-    In other words: 
-    - hour-minute-second follows the usual timekeeping convention.
-    - reference year is arbitrary and so we choose zero.
-    - month,day follow the usual convention that first values in a year are 1,1 (rather than 0,0).
+    Note that:
+    - hour-minute-second follows the usual timekeeping convention: hour=0 refers to midnight (i.e. 12am), 
+      and minute=0 is the first minute of an hour, e.g. 1:00am. 
+    - month,day follow the usual convention that first values in a year are 1,1 (rather than 0,0). So
+      day=1 of a given year, NOT day=0, gives time zero in that year.
     
-    To compute monotonic time relative to an arbitrary reference time, call this 
-    function for that reference time as well, and then difference the results.
-    
-    Different calendar types can be accounted for by changing dpm (days per month). 
-    Leap years, if present, are handled by using the 365-day calendar to do the calculation 
-    and then applying a correction to account for the extra days due to leap years.
+    Handles the calendar types listed in valid_calendars.
     '''
-    date_check(d)
     calendar_check(calendar)
-    
-    # Days per month
-    dpm = get_dpm(calendar)
-    # Day of year (sum of dpm to get cumulative days in year for each month)
-    doy = np.array( [ dpm[:m].sum() for m in range(len(dpm)) ] )
-    # Days per year
-    dpy = sum(dpm)
-    
-    use_leap_years = has_leap_years(calendar)
-    leap_year_correction = 0 # number of days to add to t_day due to leap years (will remain zero if there are no leap years)
-    if use_leap_years:
-        # leap_years = number of leap years that have occurred from the reference year until the year before the current year
-        #leap_years = np.array( [ y for y in np.arange(dr['year'], d['year']) if cal.isleap(y) ] )
-        leap_years = np.array( [ y for y in np.arange(dr['year'], d['year']) if is_leap_year(y, calendar) ] )
- 
-        if not True:
-            print
-            print 'leap years in range:' 
-            print leap_years
-            print len(leap_years)
-            print
 
-        #if cal.isleap(d['year']):
-        if is_leap_year(d['year'], calendar):
-            # If current year is a leap year, redefine dpm & doy accordingly.
-            assert dpm[1] == 28
-            dpm[1] += 1
-            # Day of year (sum of dpm to get cumulative days in year for each month)
-            doy = np.array( [ dpm[:m].sum() for m in range(len(dpm)) ] )
-            # do NOT redefine dpy at this point! Only doy needs to be redefined.
-        leap_year_correction = len(leap_years)
+    date_check(d)
+    date_check(d_ref)
+
+    d_tar = dict(d)
+    d_ref = dict(d_ref)
     
-    t_day = d['year']*dpy + doy[ d['month']-1 ] + ( d['day'] - 1 ) + d['hour']/hpd + d['minute']/mpd + d['second']/spd + leap_year_correction
+    dpmy, years, months = get_dpmy(d_ref['year'], d_tar['year'], calendar)
+
+    if not True:
+        print dpmy
+        print years
+        print months
+    
+    dpmy   = dpmy.flatten()
+    years  = years.flatten()
+    months = months.flatten()
+
+    te = np.array( [ dpmy[:m].sum() for m in range(len(dpmy)) ] ) # time elapsed prior to start of month
+    assert te.shape == dpmy.shape
+    
+    hpd = conversion_factors['hours per day']
+    mpd = conversion_factors['minutes per day']
+    spd = conversion_factors['seconds per day']
+    
+    lt = []
+    for d in [d_tar, d_ref]:
+        ind = np.where( np.logical_and( years == d['year'], months == d['month'] ) )[0]
+        assert len(ind) == 1
+        m = ind[0]
+        # te[m] = elapsed time (in days) at the start of the month for this date
+        #print m, years[m], months[m],  date_print(d, return_str=True)
+        t_day = te[m] + d['day'] - 1 + d['hour']/hpd + d['minute']/mpd + d['second']/spd
+        lt += [t_day]
+        
+    t_day = lt[0] - lt[1] # time (in days) elapsed since the reference date
     
     if not True:
         print
-        date_print(d)
-        print t_day
-    
+        print '    calendar:', calendar
+        print '    ref date:', date_print(d_ref, return_str=True)
+        print ' target date:', date_print(d_tar, return_str=True)
+        print 'elapsed time:', t_day
+
     if      t_units in ['days', 'd']: 
         return t_day
     elif    t_units in ['s']:   
@@ -226,93 +258,98 @@ def date2time(d, calendar, t_units='days'):
     else:   
         assert False, 'Unrecognized units: ' + t_units
     
-def time2date(t, calendar, t_units='days'):
+def time2date(t, d_ref, calendar, t_units='days'):
     '''
-    Inverse of date2time().
-    't' is in days unless other units are given.
+    Return date dict giving the date at which input time 't' has elapsed since the reference date, 'd_ref'
+    This is the inverse of date2time(). See that function for comments on the format of the date dict.
+    t_units gives the units of the input time 't'.
+    Handles the calendar types listed in valid_calendars.
     '''
     assert isinstance(t, (int, float))
     calendar_check(calendar)
-    
-    # Days per month
-    dpm = get_dpm(calendar)
-    # Day of year (sum of dpm to get cumulative days in year for each month)
-    doy = np.array( [ dpm[:m].sum() for m in range(len(dpm)) ] )
-    # Days per year
-    dpy = sum(dpm)
 
+    spd = conversion_factors['seconds per day']
+    
     if      t_units in ['days', 'd']: 
-        pass
+        t_day = t
     elif    t_units in ['s']:   
-        t /= spd    # convert seconds to days
+        t_day = t/spd    # convert seconds to days
     else:   
         assert False, 'Unrecognized units: ' + t_units
-
-    d = {}
-        
-    d['year'], day = np.divmod(t, dpy)
-    #print d['year'], day
-
-    use_leap_years = has_leap_years(calendar)
-    if use_leap_years:
-        years = np.arange(dr['year'], d['year']+1)
-        y = np.ones(len(years))
-        y.shape = (len(y),1)
-        nm = len(dpm)
-        dpm.shape = (1,nm)
-        dpmy = y*dpm
-        #leap_years = np.array( [ y for y in years if cal.isleap(y) ] )
-        #print dpmy.shape, leap_years
-        #ind = [m for m,y in enumerate(years) if cal.isleap(y)]
-        ind = [m for m,y in enumerate(years) if is_leap_year(y, calendar)]
-        #print years, ind
-        for m in ind: dpmy[m][1] += 1
-        #print dpmy
-        a = dpmy.flatten()
-        doy = np.array( [ a[:m].sum() for m in range(len(a)) ] )
-        m = np.where( doy <= t )[0][-1]
-        d['day'], frac_day = np.divmod(t - doy[m] + 1, 1)
-        #print doy
-        #print m, doy[m], t
-        #print m, nm
-        k, m = np.divmod(m, nm)
-        #print k,m
-        d['year'] = years[k]
-        d['month'] = m + 1
-
-        if not True:
-            dpm = dpmy[k]
-            print dpm
-            doy = np.array( [ dpm[:m].sum() for m in range(len(dpm)) ] )
-            print doy
-
-    else:    
-        m = np.where( doy <= day )[0][-1]
-        d['month'] = m + 1
-
-        d['day'], frac_day = np.divmod(day - doy[m] + 1, 1)
- 
+    del t
     
+    date_check(d_ref)
+    d_tar = {}
+
+    y0 = d_ref['year']
+    max_dpy = sum( get_dpm(calendar) ) # max possible number of days in the calendar
+    t_day = float(t_day)
+    #y1 = int( np.ceil( t_day/max_dpy ) )
+    y1 = int( np.sign(t_day)*np.ceil( abs(t_day)/max_dpy ) )
+    
+    #print t_day, max_dpy
+    #print y0, y1
+
+    dpmy, years, months = get_dpmy(d_ref['year'], d_ref['year'] + y1, calendar)
+    
+    if not True:
+        print dpmy
+        print years
+        print months
+
+    
+    dpmy   = dpmy.flatten()
+    years  = years.flatten()
+    months = months.flatten()
+
+    te = np.array( [ dpmy[:m].sum() for m in range(len(dpmy)) ] ) # time elapsed prior to start of month
+    assert te.shape == dpmy.shape
+    
+    # Find location in 'te' of the reference date's year & month
+    ind = np.where( np.logical_and( years == d_ref['year'], months == d_ref['month'] ) )[0]
+    assert len(ind) == 1
+    m = ind[0]
+    
+    hpd = conversion_factors['hours per day']
+    mpd = conversion_factors['minutes per day']
+    
+    d = d_ref
+    t_day_ref = te[m] + d['day'] - 1 + d['hour']/hpd + d['minute']/mpd + d['second']/spd
+
+    #print te
+    #print t_day + t_day_ref
+
+    m = np.where( te <= t_day + t_day_ref )[0][-1]
+    d_tar['day'], frac_day = np.divmod(t_day + t_day_ref - te[m] + 1, 1)
+    
+    d_tar['year'] = years[m]
+    d_tar['month'] = months[m]
+
     if frac_day != 0:
         # compute hours, minutes, seconds
-        if True:
-            ts = np.round(frac_day*spd) # integer number of seconds
-            d['hour'], ts   = np.divmod( ts, sph )
-            d['minute'], ts = np.divmod( ts, spm )
-            d['second']     = ts
-        else:
-            # can result in small errors, so use the method above instead
-            d['hour'], frac_hour        = np.divmod( frac_day*hpd, 1 )
-            d['minute'], frac_minute    = np.divmod( frac_hour*mph, 1 )
-            d['second'], frac_second    = np.divmod( frac_minute*spm, 1 )
-            print frac_second
+        sph = conversion_factors['seconds per hour']
+        spm = conversion_factors['seconds per minute']
+        
+        ts = np.round(frac_day*spd) # integer number of seconds
+        d_tar['hour'], ts   = np.divmod( ts, sph )
+        d_tar['minute'], ts = np.divmod( ts, spm )
+        d_tar['second']     = ts
 
-    date_check(d)
+
+    if not True:
+        print
+        print '    calendar:', calendar
+        print 'elapsed time:', t_day
+        print '    ref date:', date_print(d_ref, return_str=True)
+        print ' target date:', date_print(d_tar, return_str=True)
+        
+    date_check(d_tar)
    
     for s in date_order:
-        if np.sign(d[s]) == 0: d[s] = np.abs(d[s]) # this just stops 0 being displayed as -0.
+        if np.sign(d_tar[s]) == 0: d_tar[s] = np.abs(d_tar[s]) # this just stops 0 being displayed as -0.
 
-    return d
+    return d_tar
+
     
 def date_diff(d1, d0, calendar, t_units='days'):
     '''
@@ -325,7 +362,7 @@ def date_diff(d1, d0, calendar, t_units='days'):
     if      t_units in ['days', 'd']: 
         return t_day
     elif    t_units in ['s']:   
-        return t_day*spd
+        return t_day*conversion_factors['seconds per day']
     else:   
         assert False, 'Unrecognized units: ' + t_units
 
