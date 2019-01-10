@@ -179,6 +179,37 @@ def decode_cccma_level(y, scheme=''):
         assert False, scheme
     return x
 
+def file_size_str(filepath):
+    '''
+    Return a string showing size of a file in a human-readable way (like the -h option for ls).
+    Input: 
+        a = file size, units = B (bytes)
+    Note that if
+        b = os.stat(filepath) 
+    or
+        b = os.path.getsize(filepath)
+    then b.st_size is the file size in B.
+    '''
+    a = os.path.getsize(filepath)
+    m = 1024.
+    d_b = {
+        'B' : 1.
+    ,   'KB': 1 / m
+    ,   'MB': 1 / m**2
+    ,   'GB': 1 / m**3
+    ,   'TB': 1 / m**4
+    ,   'PB': 1 / m**5
+    }
+    # list of units, in order of descending size of the unit
+    uo = sorted([(d_b[s], s) for s in d_b])
+    # choose the most sensible size to display
+    for tu in uo:
+        if (a*tu[0]) > 1: break
+    su = tu[1]
+    a *= tu[0]
+    sa = str('%.3g' % a)
+    return sa + ' ' + su
+
 ###############################################################################
 d_table = {}
 def get_table_info(cmortable):
@@ -275,11 +306,12 @@ def agcm_to_cmor(
     #             store out of band information.
     sort_vars = True
     ###########################################################################
-        
+
     # Open ccc file ("ccc" = CCCma binary format)
     f = cccma_py.open(filepath, always_use_superlabels, sort_vars)
     assert f is not None, 'Failed to open file: ' + filepath
-    print 'Opened file: ' + filepath
+    s_size = '  (' + file_size_str(filepath) + ')'
+    print 'Opened file: ' + filepath + s_size
 
     lv = f.getvarlist()
     
@@ -414,6 +446,11 @@ def agcm_to_cmor(
             # Remove redundant longitude
             dv['field'] = dv['field'][:,:-1,:,:]
             dv['longitude'] = dv['longitude'][:-1]
+            
+        if True:
+            # Assume that the levels are pressure levels with units of hPa
+            # It won't be true for all fields - how to tell which ones? (ccc files have no metadata)
+            dv['level_units'] = 'hPa'
             
         if True:
             # Assume any negative values in the 'level' array are CCCma level encoding for pressure levels above 10 hPa. 
@@ -657,6 +694,13 @@ def agcm_to_cmor(
         # 'dims' identifies the order of dimensions of the data array 'a'.
         # This is the order of dims produced by loading the data using cccma_py (not the dims order required by CMOR).
         dims = ['latitude', 'longitude', 'level', 'time']
+        d_axis_dims = {
+            # 'axis' attribute from CMOR tables corresponding to the dimension names given in 'dims'
+            'latitude'      : 'Y'
+        ,   'longitude'     : 'X'
+        ,   'level'         : 'Z'
+        ,   'time'          : 'T'
+        }
         '''
         How does CMOR know what are the dimensions of the data array?
         It seems to be from the order of axes in axis_ids. 
@@ -675,18 +719,39 @@ def agcm_to_cmor(
         assert dims == chksme(dims) # no repeated dimensions in the list
         assert len(dims) == len(a.shape) # ensures dims has the correct number of dimensions for the data array
         dims_req = dimensions.split()  # the dimensions requested (in the CMIP6 data request) for the variable
-        #print dims_req
         assert dims_req == chksme(dims_req) # no repeated dimensions in the list
-        for dn in dims_req:
-            # Check that requested dimension is present in the data array
-            assert dn in dims, 'Expected to find dimension ' + dn
-        for dn in dims:
-            if dn not in dims_req:
-                # If a dimension in dims isn't requested, it should have size 1.
-                dim = dims.index(dn) # index of this dimension in the data array
-                #print dn, dim, dims, a.shape[dim]                
-                assert a.shape[dim] == 1, 'For dimension ' + dn + ', unexpected size: ' + str(a.shape[dim])
+        if True:
+            # Need to compare 'axes', rather than 'dimensions', because dimensions may have different names
+            # in the data dict defined from the ccc file and the data request. 
+            # Here an 'axis' is a spatial direction or time.
+            axis_dims = [d_axis_dims[dn] for dn in dims]
+            axis_dims_req = [str(d_table['CMIP6_coordinate']['axis_entry'][dn]['axis']) for dn in dims_req]
+            if True:
+                print 'ccc file:'
+                print '    dimensions: ' + ', '.join(dims)
+                print '          axes: ' + ', '.join(axis_dims)
+                print 'requested:'
+                print '    dimensions: ' + ', '.join(dims_req)
+                print '          axes: ' + ', '.join(axis_dims_req)
+            for ax in axis_dims_req:
+                assert ax in axis_dims, 'Expected to find axis: ' + ax
+            for ax in axis_dims:
+                if ax not in axis_dims_req:
+                    # If a dimension in dims isn't requested, it should have size 1.
+                    dim = axis_dims.index(ax) # index of this dimension in the data array
+                    #print dn, dim, dims, a.shape[dim]                
+                    assert a.shape[dim] == 1, 'For axis ' + ax + ', unexpected size: ' + str(a.shape[dim])
+        else:    
+            for dn in dims_req:
+                # Check that requested dimension is present in the data array
+                assert dn in dims, 'Expected to find dimension ' + dn
         
+            for dn in dims:
+                if dn not in dims_req:
+                    # If a dimension in dims isn't requested, it should have size 1.
+                    dim = dims.index(dn) # index of this dimension in the data array
+                    #print dn, dim, dims, a.shape[dim]                
+                    assert a.shape[dim] == 1, 'For dimension ' + dn + ', unexpected size: ' + str(a.shape[dim])
         dim_time = dims.index('time')
         if subset_times is not None:
             a = np.take(a, subset_times, dim_time)
@@ -735,8 +800,6 @@ def agcm_to_cmor(
                 axis_ids += [cmor.axis(**d)]
                 
             elif    dn in ['level']:
-            
-                print dimensions
                 
                 #level_set = 'plev19'
                 #print d_table['CMIP6_coordinate']['axis_entry'][level_set]
@@ -746,31 +809,34 @@ def agcm_to_cmor(
                 l_level_set = []
                 d = d_table['CMIP6_coordinate']['axis_entry']
                 l_level_set += [str(s) for s in d if 'plev' in s]
+                # Any other level sets to account for besides the 'plev' ones? 
                 
-                print l_level_set
+                print 'Valid level sets: ' + ', '.join(l_level_set)
                 
                 level_set = None
                 for s in dims_req:
                     if s in l_level_set: 
                         level_set = s
                         break
-                
-                #l = [s for s in dimensions 
+                        
+                if level_set is None:
+                    assert a.shape[2] == 1, 'Vertical dimension has size > 1 but level set not recognized'
             
                 #g = dv['level']        
                 if level_set in l_level_set:
                     # Extract a given set of levels
-                    level_set = 'plev19'
-                    assert False  # where to get the levels info?
+                    
+                    #level_set = 'plev19'
+                    #assert False  # where to get the levels info?
                     
                     d = d_table['CMIP6_coordinate']['axis_entry'][level_set]
                     gr = np.array( [float(s) for s in d['requested'] ])  # requested levels
                     g_conv = 1.
-                    g_units = d['units']
-                    if g_units in ['Pa']:
+                    g_units = d['units'] # requested units
+                    if g_units in ['Pa'] and dv['level_units'] in ['hPa']:
                         g_conv = 1e2
                     else:
-                        assert False, d['units']
+                        assert False, d['units'] + ', ' + dv['level_units']
                     gr /= g_conv
                     ind = []
                     nr = len(gr)
@@ -782,7 +848,9 @@ def agcm_to_cmor(
                         elif    len(d1) == 0:    # level is not found
                             continue
                         else:    # should not happen
-                            assert False
+                            assert False, str(d1)
+                    assert len(ind) == nr, 'Not all requested levels were found'
+                    # Create a new array of correct shape to hold the requested level set
                     shp = list(a.shape)
                     shp[2] = nr
                     b = np.ones(tuple(shp))
@@ -791,8 +859,8 @@ def agcm_to_cmor(
                         b[:,:,k,:] = a[:,:,m,:]
                     assert not any( np.isnan ( b.flatten() ) )    # ensure all the nan values were overwritten with data from the file
                     a = b
-                    gr *= g_conv
-                    g = gr
+                    gr *= g_conv # change units of requested levels back to their original ones
+                    g = gr # replace levels grid from ccc file with the requested levels
                     del b, gr
 
                     d = {
@@ -813,6 +881,13 @@ def agcm_to_cmor(
                 #print b
                 
                 if True:
+                    '''
+                    determine the time string that CMOR will put in the filename
+                    not required for anything except that I just want to see how CMOR gets it
+                    it seems to assume a reference year of zero, consistent with metadata that ends up in the nc file:
+                        time:units = "days since 0"
+                    but how do I change that to indicate specified reference date? 
+                    '''
                     t0 = b[0,0]
                     t1 = b[-1,-1]-1
                     
