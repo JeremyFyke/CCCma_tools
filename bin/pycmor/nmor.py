@@ -191,6 +191,9 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
         blist=[(dr.time_counter_bnds.values[i][0],dr.time_counter_bnds.values[i][1])]
         cmor.write(varid, vardat, 1, time_vals=dr.time_counter.values[i],
                    time_bnds=blist)
+
+    # close CMOR and dataset
+    dr.close()                  # explicit close is req'd to avoid caching issues
     cmor.close()
 
 def deduce_horizontal_stagger(cmorvar, filename, has_z):
