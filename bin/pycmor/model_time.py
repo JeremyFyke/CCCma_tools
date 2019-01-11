@@ -138,6 +138,16 @@ def get_dpm(calendar):
 def get_dpmy(y0, y1, calendar):
     '''
     Return year x month matrix giving days per month for each month. 
+    (row = year, column = month)
+    
+    If the gap between y0 & y1 is large, the matrix dpmy could get big and the function
+    could slow down. This could slow things down when dealing with dates that are a long
+    way from a reference date, e.g. y1 - y0 ~ 1000 or more. Most model runs are not this
+    long, so with appropriate choice of reference dates we should be able to ignore this 
+    problem. If it's necessary to fix it, one possibility is to generate dpmy with only 
+    a few rows, including years y0 and y1, and supply a separate value giving the count 
+    of days for all the intervening years. Those values could be pre-computed for specific 
+    year ranges and supplied in a lookup table.
     '''
     dpm = get_dpm(calendar)
     y0, y1 = np.sort([y0,y1]) # ensure y0 = min value, y1 = max value

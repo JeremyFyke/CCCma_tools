@@ -21,6 +21,23 @@ import amor
 import traceback
 import subprocess
 
+capture_stdout = not True
+if capture_stdout:
+    # https://stackoverflow.com/questions/16571150/how-to-capture-stdout-output-from-a-python-function-call
+    # probably won't use this... but leave in for now just in case (10jan.19)
+    from cStringIO import StringIO
+    import sys
+    class Capturing(list):
+        def __enter__(self):
+            self._stdout = sys.stdout
+            sys.stdout = self._stringio = StringIO()
+            return self
+        def __exit__(self, *args):
+            self.extend(self._stringio.getvalue().splitlines())
+            del self._stringio    # free up some memory
+            sys.stdout = self._stdout
+
+
 def get_vartab(vtabdir, cmor_table):
     """ 
         load the desired variable json table
@@ -68,8 +85,14 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     if cmorvars:
         tab_dat = { var : tab_dat[var] for var in cmorvars }
 
+    if '_metadata_' in tab_dat: tab_dat.pop('_metadata_')
+    num_vars_to_convert = len(tab_dat)
+    print 'No. of variables to attempt converting from CMOR table ' + str(cmor_table) + ': ' + str(num_vars_to_convert)
+
     # Loop over each row in the table, and try to do the CMORization
-    for var, row in tab_dat.iteritems():
+    #for var, row in tab_dat.iteritems():
+    # sort the iterator so that CMOR variables are done in alphabetical order (as they appear in the spreadsheet)
+    for var, row in sorted( tab_dat.iteritems() ): 
         # skip '_metadata_' row
         if var == '_metadata_': continue
         nrows+=1
@@ -129,8 +152,11 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
             # call optional deck and verify that the output file was created
             try: 
+                file4cmor=pfx + '_' + out # will be the filename of the output produced by the optional deck
+                if os.path.exists(file4cmor):
+                    os.system('rm ' + file4cmor) # remove any existing previous file with the same name, to ensure it's not accidentally used below
                 subprocess.call(args)
-                file4cmor=pfx + '_' + out
+                #file4cmor=pfx + '_' + out
                 if not os.path.exists(file4cmor):
                     logfile.write("Failed to produce output from optional deck {} for variable {}\n".format(optdeck,var))
                     optdeck_pbl += 1
@@ -253,17 +279,17 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 
                 # call agcm_to_cmor with args from the variable table
                 d = {
-                    'cmortable'     : 'CMIP6_' + cmor_table + '.json'
+                    'cmortable'     : 'CMIP6_' + str(cmor_table) + '.json'
                 ,   'cmorvar'       : str(var)
 
                 ,   'cccunits'      : str(row['units'])
-                ,   'cccts'         : file4cmor
+                ,   'cccts'         : str(file4cmor)
                 ,   'cccvar'        : str(tsvars[0])
 
                 ,   'positive'      : 'down'
                 ,   'dimensions'    : str(row['dimensions'])
 
-                ,   'user_f'        : user_f
+                ,   'user_f'        : str(user_f)
                 ,   'ccchistory'    : str(row['CCCma optional deck'])
                 ,   'ccccomment'    : str(row['CCCma comment'])
                 }
@@ -275,7 +301,18 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                     if optdeck:
                         if optdeck in ['degctok']: d['cccunits'] = 'K'
                 
-                amor.agcm_to_cmor(**d) 
+                #amor.agcm_to_cmor(**d)
+                if capture_stdout:
+                    with Capturing() as output:
+                        amor.agcm_to_cmor(**d) 
+                    print '*'*50
+                    print 'redirected output from amor.agcm_to_cmor():'
+                    for s in output: print s
+                    print '*'*50
+                else:
+                
+                    #print 'time to do agcm_to_cmor() for ' + d['cmorvar'] + '_' + d['cmortable']
+                    amor.agcm_to_cmor(**d)
 
             except Exception as exc:
                 print traceback.format_exc()
@@ -290,6 +327,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             notfound+=1
 
     stats='\n-----------------------------------------\n'
+    stats+='no. of variables attempted:     {num_vars_to_convert}\n\n'.format(num_vars_to_convert=num_vars_to_convert)
     stats+='undefined diag files:           {diagf_ndef}\n\n'.format(diagf_ndef=diagf_ndef)
     stats+='nrows with defined diag files:  {nrows}\n'.format(nrows=nrows)
     stats+='optional deck pblms:            {optdeck_pbl}\n'.format(optdeck_pbl=optdeck_pbl)

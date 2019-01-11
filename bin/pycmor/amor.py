@@ -14,11 +14,14 @@ import time
 import inspect
 import pprint as pp
 import model_time as mt
+import datetime
 
 reload(mt)  # testing
 
 np.core.set_printoptions(linewidth=250)
 np.core.set_printoptions(edgeitems=2)
+
+
 ###############################################################################
 define_outpath = not True
 # Should not redefine output path unless it can be done consistently for all of model (atmos + ocean)  (3jan.19)
@@ -190,7 +193,10 @@ def file_size_str(filepath):
         b = os.path.getsize(filepath)
     then b.st_size is the file size in B.
     '''
-    a = os.path.getsize(filepath)
+    try:
+        a = os.path.getsize(filepath)
+    except:
+        return ''
     m = 1024.
     d_b = {
         'B' : 1.
@@ -210,7 +216,6 @@ def file_size_str(filepath):
     sa = str('%.3g' % a)
     return sa + ' ' + su
 
-###############################################################################
 d_table = {}
 def get_table_info(cmortable):
     '''  
@@ -235,7 +240,18 @@ def get_table_info(cmortable):
         print 'Loaded contents of table: ' + cmortable
     #assert cmortable not in d_table
     d_table.update({cmortable : d})
-###############################################################################
+
+def logfile(w, excep=False):
+    write_logfile = True
+    assert isinstance(w, (str, unicode))
+    if write_logfile: 
+        logfile = 'amor.log'
+        if excep: w += '\nAborting'
+        with open(logfile, 'a') as f:
+            f.write(w + '\n')
+    if excep:
+        # replace this later with proper exception handling (10jan.19)
+        assert False, w
 
         
 def agcm_to_cmor(
@@ -271,6 +287,7 @@ def agcm_to_cmor(
     if show_elapsed_time:
         time_start = time.time()
 
+    logfile('\n' + datetime.datetime.now().strftime('%d %b %Y, %H:%M:%S') + ', processing ' + cmorvar + '_' + cmortable)
 
     if not True: 
         # show input args & their values
@@ -309,9 +326,10 @@ def agcm_to_cmor(
 
     # Open ccc file ("ccc" = CCCma binary format)
     f = cccma_py.open(filepath, always_use_superlabels, sort_vars)
-    assert f is not None, 'Failed to open file: ' + filepath
+    if f is None: logfile('Failed to open ccc time series file: ' + filepath, excep=True)
     s_size = '  (' + file_size_str(filepath) + ')'
-    print 'Opened file: ' + filepath + s_size
+    w = 'Opened file: ' + filepath + s_size
+    logfile(w)
 
     lv = f.getvarlist()
     
@@ -407,7 +425,7 @@ def agcm_to_cmor(
     d_ref = {'year' : 5100, 'month' : 1, 'day' : 1} # testing
     #d_ref = {'year' :    0, 'month' : 1, 'day' : 1} # ==> date as given in the ccc file will be used
     #d_ref = {'year' : 5203, 'month' : 1, 'day' : 1} # CMOR doesn't mind having negative values (tested this with year 5201 data)
-
+    logfile('Using reference date:  {' + mt.date_print(d_ref, return_str=True) + '}')
 
     #lv = lv[:3]    # testing
     
@@ -544,6 +562,7 @@ def agcm_to_cmor(
  
                     else:
                         # for testing, fix later (3jan.19)
+                        
                         dpm = 30.
                         spd = 86400. # seconds per day
                         nt = len(tv)
@@ -595,7 +614,7 @@ def agcm_to_cmor(
         print '* '*50
         print 'Fields in ccc file:', d_var.keys()
         print
-        for k in d_var.keys()[:1]:
+        for k in d_var.keys(): #[:1]:
             dv = d_var[k]
             '''
             Info stored for a given variable:
@@ -639,6 +658,34 @@ def agcm_to_cmor(
     
     cccvar = cccvar.upper() # table_utils.py converts this to lowercase, but for cccma_py output we need uppercase
 
+    if True:
+        # Some variables have a name in the ccc file that differs from that given in the time series file name (cccts)
+        # The name used in the filename is the one that appears in the google spreadsheet's "CCCma TS var name" column.
+        if True:
+            # If the ccc file only contains one variable, assume that it's the correct one.
+            if cccvar not in d_var:
+                if len(d_var.keys()) == 1:
+                    cccvar = d_var.keys()[0]        
+        else:
+            # Explicitly switch variable names for known mismatches.
+            d_cccvar_switch = {
+                # name used in filename     name appearing in ccc file
+                'GZ'                        : 'PHI'
+            ,   'T'                         : 'TEMP'
+            ,   'W'                         : 'OMEG'
+            ,   'CLWT'                      : 'ADD'
+            ,   'FDL'                       : 'SUB'
+            ,   'FSS'                       : 'SUB'
+            ,   'FSSC'                      : 'SUB'
+            ,   'Q'                         : 'SHUM'
+            ,   'TCDCB'                     : 'CDCB'
+            ,   'TCSCB'                     : 'CSCB'        
+            }
+            if cccvar in d_cccvar_switch:
+                cccvar = d_cccvar_switch[cccvar]
+
+
+
     # Remove .json extension from cmortable, e.g. "CMIP_Amon.json" --> "CMIP_Amon" 
     if cmortable.endswith('.json'): cmortable = os.path.splitext(cmortable)[0] 
     
@@ -658,6 +705,9 @@ def agcm_to_cmor(
 
         #cccma_var = d_varname_cmor2cccma[cmor_var]
         #dv = d_var[cccma_var]
+        if cccvar not in d_var:
+            logfile('CCCma time series variable not found in ccc file: ' + cccvar + ' (variables in file: ' + ', '.join( sorted(d_var.keys()) ) + ')', excep=True)
+        
         dv = d_var[cccvar]    # dv = dict containing the desired variable from the ccc file
         
 
@@ -829,6 +879,8 @@ def agcm_to_cmor(
                     #level_set = 'plev19'
                     #assert False  # where to get the levels info?
                     
+                    logfile('Extracting level set: ' + level_set)
+                    
                     d = d_table['CMIP6_coordinate']['axis_entry'][level_set]
                     gr = np.array( [float(s) for s in d['requested'] ])  # requested levels
                     g_conv = 1.
@@ -895,7 +947,7 @@ def agcm_to_cmor(
                     
                     ld = [mt.time2date(t, d_ref_cmor, calendar, t_units=td_units) for t in [t0, t1]]
                     #for d in ld: mt.date_print(d)
-                    timeStr = '-'.join([str('%.4i' % d['year']) + str('%.2i' % d['month']) for d in ld])                    
+                    timeStr = '-'.join([str('%.4i' % d['year']) + str('%.2i' % d['month']) for d in ld])
                     #print 'Expect CMOR to put this time string in the filename: ' + timeStr
 
                 if subset_times is not None:
@@ -961,12 +1013,14 @@ def agcm_to_cmor(
         cmor.write(varid, a)
         outfile=cmor.close(varid, file_name=True)
         cmor.close()
-
+        
         if define_outpath:
             os.chdir(current_dir)
             outfile = os.path.join(outpath, outfile)
 
         print 'Wrote file: ' + outfile
+        logfile('Output file: ' + outfile)
+        
 
 
         if not True:
@@ -1016,7 +1070,9 @@ def agcm_to_cmor(
                 print 'Original array and array from CMORized nc file do NOT match'
                 
     if timeStr:
-        print 'Expected CMOR to put this time string in the filename: ' + timeStr 
+        #print 'Expected CMOR to put this time string in the filename: ' + timeStr 
+        s = 'and it did' if timeStr in outfile else 'but it didn\'t'
+        logfile('Expected CMOR to put this time string in the filename: ' + timeStr + ' (' + s + ')')
 
     if show_elapsed_time:
         time_stop = time.time()
