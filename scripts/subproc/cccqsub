@@ -1568,10 +1568,12 @@ fi
       #  JOBCLASS='projects'
       #elif [ "$premtn" = 'yes' ] ; then
       #  JOBCLASS='preemptable'
-      #else
+       if [ "$TOPDOG" = 'on' -o "$TOPDOG" = 'yes' ] ; then
+         JOBCLASS='project'
+       else
          # JOBCLASS='workq'
          JOBCLASS='development'
-      #fi
+       fi
         #Preemption=1
          Preemption=0
      elif [ "$qName" = 'brooks' ] ; then
@@ -1579,10 +1581,12 @@ fi
       #  JOBCLASS='projects'
       #elif [ "$premtn" = 'yes' ] ; then
       #  JOBCLASS='preemptable'
-      #else
+       if [ "$TOPDOG" = 'on' -o "$TOPDOG" = 'yes' ] ; then
+         JOBCLASS='project'
+       else
          # JOBCLASS='workq'
          JOBCLASS='development'
-      #fi
+       fi
          Preemption=1
         #Preemption=0
       elif [ "$qName" = 'development' ] ; then
@@ -1817,7 +1821,8 @@ fi
      # Toggle these 2 lines to switch the default for serial jobs from "development" (1st line active) 
      # to  "xfer_dev" (2nd line active)
      # if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$bexfer" = 'on' ] ; then
-     if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$bexfer" != 'off' ] ; then
+     # if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$bexfer" != 'off' ] ; then
+     if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' -o "$JOBCLASS" = 'project' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$bexfer" != 'off' ] ; then
      #JOBTIME=2700
       JOBTIME=${JOBTIME:-1800}
       if [ "$JOBTIME" -lt 1800 ] ; then JOBTIME=1800 ; fi
