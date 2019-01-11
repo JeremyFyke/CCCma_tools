@@ -20,6 +20,7 @@ import nmor
 import amor
 import traceback
 import subprocess
+import datetime
 
 capture_stdout = not True
 if capture_stdout:
@@ -78,6 +79,9 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     notfound    = 0
     hardfail    = 0
     nrows       = 0
+
+    use_cmor_logfile = True
+    l_cmor_logfile = []
 
     # We (optionally) only want to process the variables listed in the
     # cmorvars argument (default is to do all). To achieve this, create
@@ -194,6 +198,17 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         modeling_realm=row['modeling_realm']  # realm of the current variable
 
 
+        cmor_logfile = None # cmor_logfile = None ==> don't use a logfile. In that case any CMOR warnings or errors will appear in the stdout. 
+        if use_cmor_logfile:
+            time_fmt = '%d%b%Y_%Hh%Mm%SsUTC' # use h,m,s characters to indicate hours, min, seconds because using ':' can cause problems when manipulating the filename later
+            s_date = datetime.datetime.utcnow().strftime(time_fmt)
+            cmor_logfile = str(var) + '__' + s_date
+            cmor_logfile_dir = os.path.join( 'logfiles', 'cmor', os.path.splitext( str(cmor_table) )[0].split('_')[-1] )
+            if not os.path.isdir(cmor_logfile_dir): os.makedirs(cmor_logfile_dir)
+            cmor_logfile = os.path.join(cmor_logfile_dir, cmor_logfile)
+            l_cmor_logfile += [cmor_logfile]
+
+
         # Call CMOR, either for AGCM or NEMO related variables
         if modeling_realm in orealms:
         # OCEAN VARS DONE HERE
@@ -292,6 +307,8 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 ,   'user_f'        : str(user_f)
                 ,   'ccchistory'    : str(row['CCCma optional deck'])
                 ,   'ccccomment'    : str(row['CCCma comment'])
+                
+                ,   'cmor_logfile'  : cmor_logfile
                 }
                 
                 if True:
@@ -335,6 +352,17 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     stats+='hard fails:                     {hardfail}\n'.format(hardfail=hardfail)
     logfile.write(stats)
     logfile.close()
+
+    if use_cmor_logfile:
+        for cmor_logfile in l_cmor_logfile:
+            os.system('chmod a-w ' + cmor_logfile) # ensure logfiles are read-only
+        print 'Variable-specific logfiles with errors & warnings from the CMOR routines are in: ' + cmor_logfile_dir
+            
+        # Clint: code to parse the logfiles could go here
+        
+        
+
+
 
 def access_file(fn, logfile):
     """ Tries to access file fn, and writes errors to logfile

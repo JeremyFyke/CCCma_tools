@@ -246,8 +246,11 @@ def logfile(w, excep=False):
     assert isinstance(w, (str, unicode))
     if write_logfile: 
         logfile = 'amor.log'
+        logfile_dir = 'logfiles'
+        if not os.path.isdir(logfile_dir): os.makedirs(logfile_dir)
+        logfile_path = os.path.join(logfile_dir, logfile)
         if excep: w += '\nAborting'
-        with open(logfile, 'a') as f:
+        with open(logfile_path, 'a') as f:
             f.write(w + '\n')
     if excep:
         # replace this later with proper exception handling (10jan.19)
@@ -270,6 +273,7 @@ def agcm_to_cmor(
     ,   ccccomment      = None
 
     ,   strictfail_in   = False
+    ,   cmor_logfile    = None
     ):
     '''
     Convert AGCM data in CCCma binary format to CMOR-ized netcdf.
@@ -281,6 +285,20 @@ def agcm_to_cmor(
     
     if test1:
         user_f = 'cccma_user_input2.json'  # testing
+
+    if not True:
+        # testing
+        cmor_table = cmortable
+        var = cmorvar
+        
+        time_fmt = '%d%b%Y_%Hh%Mm%SsUTC' # use h,m,s characters to indicate hours, min, seconds because using ':' can cause problems when manipulating the filename later
+        s_date = datetime.datetime.utcnow().strftime(time_fmt)
+        cmor_logfile = str(var) + '__' + s_date
+        logfile_dir = os.path.join( 'logfiles', 'cmor', os.path.splitext( str(cmor_table) )[0].split('_')[-1] )
+        if not os.path.isdir(logfile_dir): os.makedirs(logfile_dir)
+        cmor_logfile = os.path.join(logfile_dir, cmor_logfile)
+        
+        del cmor_table, var
 
     
     show_elapsed_time = True
@@ -713,7 +731,18 @@ def agcm_to_cmor(
 
         # CMOR tables location and setup
         #cmor.setup(inpath='Tables',netcdf_file_action=cmor.CMOR_REPLACE_4)
-        cmor.setup(inpath='cmip6-cmor-tables/Tables',netcdf_file_action=cmor.CMOR_REPLACE_4)
+        #cmor.setup(inpath='cmip6-cmor-tables/Tables', netcdf_file_action=cmor.CMOR_REPLACE_4)
+        #cmor.setup(inpath='cmip6-cmor-tables/Tables', netcdf_file_action=cmor.CMOR_REPLACE_4, logfile='whydidntitrythisearlier.log')
+        d = {
+            'inpath'                : 'cmip6-cmor-tables/Tables'
+        ,   'netcdf_file_action'    : cmor.CMOR_REPLACE_4
+        }
+        if cmor_logfile and isinstance(cmor_logfile, (str, unicode)): d.update({'logfile' : cmor_logfile})
+        cmor.setup(**d)
+        
+        
+        
+        
 
         # Define user json file
         #cmor.dataset_json("common_user_input.json")
@@ -1008,7 +1037,19 @@ def agcm_to_cmor(
 
         if define_outpath:
             current_dir = os.getcwd()
-            os.chdir(outpath) # is there a better way to specify the output dir than changing dir here?
+            os.chdir(outpath) 
+            '''
+            is there a better way to specify the output dir than changing dir here?
+            
+            yes, by setting the 'output' attribute in the dataset json file (the user_f input arg to this function)
+            it can be a path relative to the current dir, or an absolute path
+            the python API just passes things straight to cmor functions 
+                see ~/.conda/envs/CMOR/lib/python2.7/site-packages/cmor/pywrapper.py
+                it goes to the _cmor module
+                the _cmor.py file is a frontend for the _cmor.so binary
+            there doesn't seem to be a way to modify the info once it is ingested by cmor functions
+            so to modify the output path here in this script, probably best to modify the user_f file prior to loading it using cmor.dataset_json()
+            '''
 
         cmor.write(varid, a)
         outfile=cmor.close(varid, file_name=True)
@@ -1020,55 +1061,9 @@ def agcm_to_cmor(
 
         print 'Wrote file: ' + outfile
         logfile('Output file: ' + outfile)
+        # note, cmor.get_final_filename() also can provide the final filename
         
-
-
-        if not True:
-            # Check that the array was written correctly.
-            import netCDF4
-
-            data_dir = os.path.join(outpath, 'CMIP6/CMIP6/ISMIP6/PCMDI/PCMDI-test-1-0/piControl-withism/r11i1p1f1/Amon/ua/gr/v20181217')
-            filename = 'ua_Amon_PCMDI-test-1-0_piControl-withism_r11i1p1f1_gr_000005-000005.nc'
-
-            filepath = os.path.join(data_dir, filename)
-
-            f = netCDF4.Dataset(filepath, 'r')
-            print 'Loaded file: ' + filepath
-
-            print
-            print 'loaded file: ' + filename
-            print 'from dir:    ' + data_dir
-
-            v = f.variables['ua']
-            b = v[:]
-            
-            #print a.shape, b.shape
-
-            d_dims_convert = {
-                'latitude'  : 'lat'
-            ,   'longitude' : 'lon'
-            ,   'level'     : 'plev'
-            ,   'time'      : 'time'
-            }
-            
-            #dims = ['latitude', 'longitude', 'level', 'time']
-            
-            dims2 = [d_dims_convert[dn] for dn in dims]
-            perm = []
-            assert len(dims2) == len(v.dimensions)
-            assert dims2 == chksme(dims2)
-            for dn in v.dimensions:
-                perm += [dims2.index(str(dn))]
-
-            c = a.transpose(perm)    # c = original array, but shape is rearranged to match the order of dimensions in the CMORized nc file
-            #print a.shape, c.shape, b.shape
-            assert c.shape == b.shape
-            
-            if np.allclose(b, c, atol=1e-8):
-                print 'Original and CMORized array match'
-            else:
-                print 'Original array and array from CMORized nc file do NOT match'
-                
+              
     if timeStr:
         #print 'Expected CMOR to put this time string in the filename: ' + timeStr 
         s = 'and it did' if timeStr in outfile else 'but it didn\'t'
