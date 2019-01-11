@@ -84,7 +84,8 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         #   - note: saved files in lowercase
         diagfile=row['CCCma diag file']
         if diagfile:
-            diagfile = diagfile.replace(' ','').lower() 
+            diagfile = diagfile.strip().lower()
+            #diagfile = diagfile.replace(' ','').lower() 
         else:
             # update stats and skip
             logfile.write("Diag file not defined for {}\n\n".format(var))
@@ -92,6 +93,8 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             nrows       -= 1
             continue
 
+        # Note: the 'and' statement seems redundant here.
+        #   - shouldn't the stripped string be enough?
         if row['CCCma TS var name'] and row['CCCma TS var name'].strip():
             # Get TS variable names from the variable table. There might be one 
             # or more, in which cas they should be processed by an optional deck.
@@ -110,7 +113,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                                                    diagfile=diagfile,
                                                    chunk=chunk)
         optdeck=row['CCCma optional deck'].strip() if row['CCCma optional deck'] else None # The CCCma deck
-        inv=' '.join(tsvars_L)  # space separated input TS vars (lower case for access purposes)
+        #inv=' '.join(tsvars_L)  # space separated input TS vars (lower case for access purposes)
         out='derived'           # Output suffix
 
         if optdeck:
@@ -120,6 +123,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             args = [optdeck, pfx]
             for v in tsvars_L: args.append(v)   # add input variable - must be in list format
             args.append(out)                    # add output suffix
+            print(args)
 
             # call optional deck and verify that the output file was created
             try: 
@@ -141,11 +145,12 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
         elif (not optdeck) and (len(tsvars) == 1):
             # No optional deck, and exactly 1 input variable
-            file4cmor=pfx + '_' + inv            
+            file4cmor = "{}_{}".format(pfx,tsvars_L[0])
+            #file4cmor=pfx + '_' + inv            
         elif (not optdeck) and (len(tsvars) > 1):
             # There should not be mulitple input variables without an optional deck
             logfile.write("Multiple input variables defined for {}, but no optional deck.\n".format(var))
-            logfile.write("\t input vars: {}.... skipping\n\n".format(inv))
+            logfile.write("\t input vars: {}.... skipping\n\n".format(" ".join(tsvars)))
             optdeck_pbl += 1
             continue
 
