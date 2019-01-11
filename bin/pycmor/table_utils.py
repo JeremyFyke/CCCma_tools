@@ -138,10 +138,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                                                    diagfile=diagfile,
                                                    chunk=chunk)
 
-        indent = ' '*100
-        print indent, diagfile
-        print indent, pfx
-
         optdeck=row['CCCma optional deck'].strip() if row['CCCma optional deck'] else None # The CCCma deck
         inv=' '.join(tsvars_L)  # space separated input TS vars (lower case for access purposes)
         out='derived'           # Output suffix
@@ -185,8 +181,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             optdeck_pbl += 1
             continue
             
-        print indent, file4cmor
-
 
         # All ocean/NEMO related realms
         orealms=['ocean', 'seaIce', 'ocnBgchem', 'ocean seaIce',
@@ -218,17 +212,12 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # Otherwise, we need to try and access the file now.
             if not optdeck:
                 file4cmor=file4cmor + '.nc'
-                print ' '*140, file4cmor
-                print ' '*140, os.getcwd()
-                print ' '*140, datapath
                 result = access_file(file4cmor, logfile)
                 if result == 1:
                     # The file was not accessed successfully.
                     print 'failed to access {}'.format(file4cmor)  
                     notfound+=1
                     continue
-                    
-            #for s in os.listdir(os.getcwd()): print ' '*4, s
 
             # find the NEMO mesh mask file
 
@@ -257,7 +246,8 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                              positive='down',
                              user_f=user_f,
                              ccchistory=str(row['CCCma optional deck']),
-                             ccccomment=str(row['CCCma NetCDF comment'])
+                             ccccomment=str(row['CCCma NetCDF comment']),
+                             cmor_logfile=cmor_logfile
                             )
 
             except Exception as exc:

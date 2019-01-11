@@ -285,21 +285,6 @@ def agcm_to_cmor(
     
     if test1:
         user_f = 'cccma_user_input2.json'  # testing
-
-    if not True:
-        # testing
-        cmor_table = cmortable
-        var = cmorvar
-        
-        time_fmt = '%d%b%Y_%Hh%Mm%SsUTC' # use h,m,s characters to indicate hours, min, seconds because using ':' can cause problems when manipulating the filename later
-        s_date = datetime.datetime.utcnow().strftime(time_fmt)
-        cmor_logfile = str(var) + '__' + s_date
-        logfile_dir = os.path.join( 'logfiles', 'cmor', os.path.splitext( str(cmor_table) )[0].split('_')[-1] )
-        if not os.path.isdir(logfile_dir): os.makedirs(logfile_dir)
-        cmor_logfile = os.path.join(logfile_dir, cmor_logfile)
-        
-        del cmor_table, var
-
     
     show_elapsed_time = True
     if show_elapsed_time:

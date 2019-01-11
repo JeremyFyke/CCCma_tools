@@ -18,7 +18,7 @@ import traceback
 
 def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file, 
                  positive='down', user_f='cccma_user_input.json', ccchistory=None, 
-                 ccccomment=None, strictfail_in = False):
+                 ccccomment=None, strictfail_in = False, cmor_logfile=None):
     """Read a CCCma timeseries, define grids, and pass to CMOR
 
        Inputs:
@@ -46,7 +46,14 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
   
     # CMOR tables location and setup
-    cmor.setup(inpath='cmip6-cmor-tables/Tables',netcdf_file_action=cmor.CMOR_REPLACE_4)
+    #cmor.setup(inpath='cmip6-cmor-tables/Tables',netcdf_file_action=cmor.CMOR_REPLACE_4)
+    d = {
+        'inpath'                : 'cmip6-cmor-tables/Tables'
+    ,   'netcdf_file_action'    : cmor.CMOR_REPLACE_4
+    }
+    if cmor_logfile and isinstance(cmor_logfile, (str, unicode)): d.update({'logfile' : cmor_logfile})
+    cmor.setup(**d)
+
 
     # Define user json file
     cmor.dataset_json(user_f)
