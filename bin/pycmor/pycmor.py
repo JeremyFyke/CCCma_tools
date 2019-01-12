@@ -29,6 +29,8 @@ parser.add_argument("-c", "--cmorvars", type=str, help="A whitespace separated l
 parser.add_argument("-d", "--vtabdir", type=str, help="Fullpath to variable json tables")
 parser.add_argument("-k", "--chunk", type=str, help="Time chunk, yyyy_yyyy")
 parser.add_argument("-m", "--nemo_mesh_file", type=str, help="NEMO mesh mask file",default='nemo_mesh_mask_rc3.nc')
+parser.add_argument("-L", "--cmorvarlogs", help="activates individual variable logs for CMOR output",
+                        dest='use_cmorvar_logs', action='store_true', default=False)
 args = parser.parse_args()
 
 # Split the space-separated cmor table and variable input strings into lists
@@ -40,7 +42,8 @@ for tab in ctable_list:
     print "Processing CMOR table: {}".format(tab)
     try: 
         tab_dat = tu.get_vartab(args.vtabdir, tab)
-        tu.convert_table(tab_dat, args.runid, tab, args.chunk,cvars_list, args.nemo_mesh_file)
+        tu.convert_table(tab_dat, args.runid, tab, args.chunk,cvars_list, 
+                            args.nemo_mesh_file, use_cmorvar_logfile=args.use_cmorvar_logs)
     except Exception as exc:
         print("Exception occured when extracting variable table for {} in {}\n Error output:".format(tab,args.vtabdir)) 
         print(traceback.format_exc())
