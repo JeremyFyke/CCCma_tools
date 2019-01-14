@@ -1,12 +1,12 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_07Jan2019_19h27m05sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_14Jan2019_17h34m36sUTC.xlsx", 
     "MIP table": "Eday"
   }, 
   "ccldncl": {
     "CMOR Name": "ccldncl", 
     "CMOR Name, any freq": "ccldncl", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -42,7 +42,7 @@
   "cldnci": {
     "CMOR Name": "cldnci", 
     "CMOR Name, any freq": "cldnci", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -114,7 +114,7 @@
   "clivic": {
     "CMOR Name": "clivic", 
     "CMOR Name, any freq": "clivic", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -150,7 +150,7 @@
   "clwvic": {
     "CMOR Name": "clwvic", 
     "CMOR Name, any freq": "clwvic", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -906,7 +906,7 @@
   "reffcclwtop": {
     "CMOR Name": "reffcclwtop", 
     "CMOR Name, any freq": "reffcclwtop", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
