@@ -368,9 +368,13 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
     
     err_log = ""
 
-    # define user name
-    user_f_output = "cccma_{runid}_{CMORname}_user_input.json".format(
+    usertab_dir     = "user_tables"                                         # user table directory
+    user_f_output   = "cccma_{runid}_{CMORname}_user_input.json".format(    # user table filename
                         runid=runid, CMORname=vardat['CMOR Name'])
+    user_f_output   = os.path.join(usertab_dir,user_f_output) 
+
+    # create dir for user json files
+    if not os.path.isdir(usertab_dir): os.makedirs(usertab_dir)
 
     # get template data
     with open(user_f_template, 'r') as f:
