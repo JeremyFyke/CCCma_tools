@@ -18,6 +18,7 @@ import os
 import glob
 import nmor
 import amor
+import shutil
 import traceback
 import subprocess
 import datetime
@@ -66,6 +67,14 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     notfound        = 0
     hardfail        = 0
     nrows           = 0
+
+    # create clean log dir for this table
+    if use_cmorvar_logfile:
+        if os.path.isdir(cmortab_logdir): 
+            old_logs = os.listdir(cmortab_logdir)
+            for f in old_logs: os.remove(os.path.join(cmortab_logdir,f))
+            os.rmdir(cmortab_logdir) 
+        os.makedirs(cmortab_logdir)
 
     # We (optionally) only want to process the variables listed in the
     # cmorvars argument (default is to do all). To achieve this, create
@@ -176,17 +185,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
 
         if use_cmorvar_logfile:
-            # create individual CMOR log file for each var and store in 
-            #   subdirectory for each CMOR table
-
-            # create table subdir
-            if not os.path.isdir(cmortab_logdir): 
-                os.makedirs(cmortab_logdir)
-
-            # define file
-            #   Note: if we want unique filenames everytime its ran,
-            #         we will need to store the filenames in each call
-            #         in order to know what to parse.
+            # define variable specific log file
             cmor_logfile = "{}_cmor.log".format(var)
             cmor_logfile = os.path.join(cmortab_logdir, cmor_logfile)
         else:
