@@ -1,8 +1,10 @@
 #!/bin/bash
 # helper utility to help setup cmorization using python
 
-dirver=00
+# Set name of working dir
+dirver=01
 
+# If working dir name is already used, increment its number until an unused dir name is found
 while [ -d wrk${dirver} ]; do  
     dirver=`echo $dirver | awk '{printf "%02d",$1+1}'`  
 done
@@ -21,9 +23,15 @@ ln -s $NCCONV_DIR/tables/cccma_user_input.json .
 # clone in experiment table (most up-to-date master branch)
 git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch
 
-printf "\nYou should now:\n\n"
-echo "export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH"
-echo ""
-echo "cd $WRK_DIR"
-echo "edit callcp.sh as needed and execute"
+cat > path_export.sh <<EOF
+export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH
+EOF
+echo "You should now:"
+echo "  cd $WRK_DIR"
+echo "  source path_export.sh"
+echo "  source activate CMOR  [if this environment isn't already activated in the shell session]"
+echo "and then edit callcp.sh as needed and execute."
 
+
+
+#################################################
