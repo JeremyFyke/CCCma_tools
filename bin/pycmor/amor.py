@@ -59,7 +59,7 @@ if         machine in ['lxlp14.cccma.ec.gc.ca']:
     the reload(cccma_py), below, is necessary, otherwise the previous version will be used
     but as long as reload is used, and the lib_dir has changed, the new module version is loaded
     '''
-elif    machine in ['eccc1-ppp1', 'eccc1-ppp2','usr-svc-sci-ctn044']:
+elif    machine in ['eccc1-ppp1', 'eccc1-ppp2']:
     #lib_dir = './cview2015/lib/x86_64'
     lib_dir = '/space/hall2/sitestore/eccc/crd/ccrn/users/rja001/CMIP6_work/cview2015/lib/x86_64'
     '''
@@ -423,12 +423,46 @@ def agcm_to_cmor(
     # Reference date will be set according to experiment. 
     # The user_f file should have the required info.
     # For now (8jan.18) just assume 1 Jan 1850 as the reference date.
-    d_ref = {'year' : 1850, 'month' : 1, 'day' : 1}
+    #
     
-    d_ref = {'year' : 5100, 'month' : 1, 'day' : 1} # testing
+    #d_ref = {'year' : 5200, 'month' : 1, 'day' : 1} # testing
     #d_ref = {'year' :    0, 'month' : 1, 'day' : 1} # ==> date as given in the ccc file will be used
     #d_ref = {'year' : 5203, 'month' : 1, 'day' : 1} # CMOR doesn't mind having negative values (tested this with year 5201 data)
+
+    '''
+    Following the 16 Jan 2019 data request meeting, we decided to use 1 Jan 1850 as the time origin for the monotonic time grid
+    appearing in the netcdf files for all of our CMIP6 model output. (The monotonic time grid doesn't come from the ccc file, it 
+    is defined here in this function.)
+    
+    This involves no relabelling of model time as it appears in the original model output files. It only affects the numerical
+    value of the monotonic time grid. When CMOR is passed the correct units of the time grid, specified here by ref_date_str,
+    it automatically converts the monotonic time grid values into a date range and uses that in the time string appearing in the
+    netcdf file name. 
+    
+    In other words, if a CCCma diag time series file is labelled as year 5200, then CMOR-ized output file will also be labelled
+    as 5200. 
+    
+    At some point we could decide to relabel model years, e.g. to indicate "year 0" of the piControl as being the first year that
+    we submitted after allowing for spinup, not the first year of the model run. If so, this can be accomplished by relabelling
+    the date stamps obtained from the ccc files. relabel_model_years=True does this. But we decided (16 Jan 2019) to NOT do this
+    for our CMIP6 output since there's no need for it.
+    '''
+    d_ref = {'year' : 1850, 'month' : 1, 'day' : 1}    
+    
     logfile('Using reference date:  {' + mt.date_print(d_ref, return_str=True) + '}')
+    
+    # Make string indicating the reference date, e.g. 'days since 1850-01-01 12:0:0.0'.
+    # It's formatted in the same way as the cdtime module uses when it prints a date, since CMOR seems to understand this format.
+    # (According to the CMOR manual, cdtime is what CMOR uses internally to convert between date and monotonic time.)
+    ref_date_str = 'days since ' + str('%i-%i-%i %i:%i:%.1f' % tuple([d_ref[s] for s in mt.date_order]))
+
+ 
+    relabel_model_years = not True
+    if relabel_model_years:
+        # model_year_offset = the model year that will be treated as year zero.
+        # e.g. if the model ran 5000 years but we want to label year 4000 as year zero, set model_year_offset = 4000.
+        model_year_offset = 5200
+    
 
     #lv = lv[:3]    # testing
     
@@ -536,6 +570,8 @@ def agcm_to_cmor(
                     calendar = '365_day'  # testing
                     
                 dpm = mt.get_dpm(calendar)
+                
+                check_date_parsing = True
 
                 if time_input in ['YYYYMM']:
                     # Assume dv['time'] indicates the year & month, like so:
@@ -545,11 +581,14 @@ def agcm_to_cmor(
                     yr = np.array([int(s[:4]) for s in l])
                     mn = np.array([int(s[4:]) for s in l])
                     assert np.all(mn <= len(dpm))
-                    lt = zip(yr,mn)                    
-                    # Recreate the list of times to ensure that we've parsed the values correctly
-                    #l2 = [str('%.4i' % y) + str('%.2i' % m) for (y,m) in lt]
-                    l2 = [str('%.4i%.2i' % (y,m)) for (y,m) in lt]
-                    assert l == l2, 'Time values incorrectly parsed'
+                    if relabel_model_years: yr -= model_year_offset
+                    lt = zip(yr,mn)
+
+                    if check_date_parsing:
+                        # Recreate the list of times to ensure that we've parsed the values correctly
+                        lt2 = [(y + model_year_offset, m) for (y,m) in lt] if relabel_model_years else lt
+                        l2 = [str('%.4i%.2i' % (y,m)) for (y,m) in lt2]
+                        assert l == l2, 'Time values incorrectly parsed'
 
                     if True:
 
@@ -602,16 +641,22 @@ def agcm_to_cmor(
                     dy = np.array([int(s[6:]) for s in l])
                     assert np.all(mn <= len(dpm)) # no month numbers larger than 12
                     assert np.all(dy <= 31) # no day numbers larger than 31
+                    
                     if not True:
                         print l
                         print yr
                         print mn
                         print dy
+                        
+                    if relabel_model_years: yr -= model_year_offset
+
                     lt = zip(yr,mn,dy)
-                    # Recreate the list of times to ensure that we've parsed the values correctly
-                    #l2 = [str('%.4i' % y) + str('%.2i' % m) + + str('%.2i' % d) for (y,m,d) in lt]
-                    l2 = [str('%.4i%.2i%.2i' % (y,m,d)) for (y,m,d) in lt]
-                    assert l == l2, 'Time values incorrectly parsed'
+                    
+                    if check_date_parsing:
+                        # Recreate the list of times to ensure that we've parsed the values correctly
+                        lt2 = [(y + model_year_offset, m) for (y,m) in lt] if relabel_model_years else lt
+                        l2 = [str('%.4i%.2i%.2i' % (y,m,d)) for (y,m,d) in lt2]
+                        assert l == l2, 'Time values incorrectly parsed'
 
                     
                     #print
@@ -844,8 +889,9 @@ def agcm_to_cmor(
         get_table_info('CMIP6_coordinate')
         
         
-        subset_times = None    # retain all times in the input file (sometimes for testing it's useful to reduce the number of times)
-        subset_times = np.arange(5)    
+        # Allow subsetting of times. This is just for testing.
+        subset_times = None    # retain all times in the input file
+        #subset_times = np.arange(5)    
         #subset_times = np.arange(2,17)        
         
         a = dv['field']
@@ -1066,7 +1112,7 @@ def agcm_to_cmor(
                 
                 d = {
                     'table_entry'       : 'time'
-                ,   'units'             : 'days since 0'
+                ,   'units'             : ref_date_str # e.g. 'days since 1-1-1 0:0:0'
                 ,   'coord_vals'        : g
                 ,   'cell_bounds'       : b
                 }
