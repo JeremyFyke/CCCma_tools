@@ -46,18 +46,21 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
   
     # CMOR tables location and setup
-    #cmor.setup(inpath='cmip6-cmor-tables/Tables',netcdf_file_action=cmor.CMOR_REPLACE_4)
     d = {
         'inpath'                : 'cmip6-cmor-tables/Tables'
     ,   'netcdf_file_action'    : cmor.CMOR_REPLACE_4
     }
-    if cmor_logfile and isinstance(cmor_logfile, (str, unicode)): d.update({'logfile' : cmor_logfile})
+    # if log file defined and has a unicode string name set into cmor
+    if cmor_logfile:
+        if isinstance(cmor_logfile, (str, unicode)): 
+            d.update({'logfile' : cmor_logfile})
+        else:
+            print("cmor log filename must be a unicoded string...")
+            print("\tsending cmor output to stdout")
     cmor.setup(**d)
-
 
     # Define user json file
     cmor.dataset_json(user_f)
-    #cmor.dataset_json("common_user_input.json")
 
     tables = []
     a = cmor.load_table("CMIP6_grids.json")
