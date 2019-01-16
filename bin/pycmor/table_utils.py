@@ -80,7 +80,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     hardfail    = 0
     nrows       = 0
 
-    use_cmor_logfile = True
+    use_cmor_logfile = not True
     l_cmor_logfile = []
 
     # We (optionally) only want to process the variables listed in the
@@ -187,19 +187,27 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                  'seaIce ocean']
         # All AGCM related realms
         arealms=['atmos', 'land', 'landIce', 'land landIce',
-                 'landIce land']
+                 'landIce land', 'aerosol']
 
         modeling_realm=row['modeling_realm']  # realm of the current variable
+        
+        if True:
+            if 'DREQ' in modeling_realm and 'TWIKI' in modeling_realm:
+                # where the spreadsheet has something like "DREQ: landIce, TWIKI: landIce land", just use the dreq value
+                # eventually we should just remove mention of the TWiki values
+                # for now just correct it here (14jan.19)
+                modeling_realm = modeling_realm.split(',')[0].strip('DREQ: ')
 
 
         cmor_logfile = None # cmor_logfile = None ==> don't use a logfile. In that case any CMOR warnings or errors will appear in the stdout. 
         if use_cmor_logfile:
             time_fmt = '%d%b%Y_%Hh%Mm%SsUTC' # use h,m,s characters to indicate hours, min, seconds because using ':' can cause problems when manipulating the filename later
             s_date = datetime.datetime.utcnow().strftime(time_fmt)
-            cmor_logfile = str(var) + '__' + s_date
-            cmor_logfile_dir = os.path.join( 'logfiles', 'cmor', os.path.splitext( str(cmor_table) )[0].split('_')[-1] )
+            cmor_table_name = os.path.splitext( str(cmor_table) )[0].split('_')[-1]
+            cmor_logfile = str(var) + '_' + cmor_table_name + '__' + s_date
+            cmor_logfile_dir = os.path.join( 'logfiles', 'cmor', cmor_table_name )
             if not os.path.isdir(cmor_logfile_dir): os.makedirs(cmor_logfile_dir)
-            cmor_logfile = os.path.join(cmor_logfile_dir, cmor_logfile)
+            cmor_logfile = os.path.join(cmor_logfile_dir, cmor_logfile) + '.log'
             l_cmor_logfile += [cmor_logfile]
 
 
@@ -345,8 +353,10 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
     if use_cmor_logfile:
         for cmor_logfile in l_cmor_logfile:
-            os.system('chmod a-w ' + cmor_logfile) # ensure logfiles are read-only
-        print 'Variable-specific logfiles with errors & warnings from the CMOR routines are in: ' + cmor_logfile_dir
+            if os.path.exists(cmor_logfile):
+                os.system('chmod a-w ' + cmor_logfile) # ensure logfiles are read-only
+        if len(l_cmor_logfile) > 0:
+            print 'Variable-specific logfiles with errors & warnings from the CMOR routines are in: ' + cmor_logfile_dir
             
         # Clint: code to parse the logfiles could go here
         
