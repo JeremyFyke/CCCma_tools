@@ -42,7 +42,7 @@ def get_vartab(vtabdir, cmor_table):
     return table
 
 def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
-                    use_cmorvar_logfile=False):
+                    use_cmorvar_logfile=False, outpath='output'):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:
@@ -228,7 +228,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # error in one variable
 
                 # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row) 
+                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath) 
                 pycmor_logfile.write(setusertab_err)
 
                 # call nemo_to_cmor with args from the variable table
@@ -274,7 +274,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # error in one variable
 
                 # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row) 
+                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath) 
                 pycmor_logfile.write(setusertab_err)
                 
                 # call agcm_to_cmor with args from the variable table
@@ -360,7 +360,7 @@ def access_file(fn, logfile):
     else:
         return 0
 
-def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
+def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', outpath='output'):
     """
         Using the variable table, experiment table, and default cccma_user_input.json table
         create custom user table for this variable.
@@ -399,6 +399,12 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
 
     # replace with pertinent variable info
     #******** ADD ***********# 
+
+    if isinstance(outpath, (str, unicode)):
+        # Specify output dir where CMOR-ized netcdf files will be placed
+        if len(outpath) > 0:
+            if not os.path.exists(outpath): os.makedirs(outpath)
+            user_tab['outpath'] = outpath
 
     # write new file
     with open(user_f_output, 'w') as f:

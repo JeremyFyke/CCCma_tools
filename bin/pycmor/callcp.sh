@@ -23,6 +23,10 @@ chunk='5201_5201'
 export DATAPATH_DB=/space/hall2/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall2/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp2.db
 echo DATAPATH_DB=$DATAPATH_DB
 
+# Specify output path (this will contain the directory structure and output netcdf files produced by CMOR)
+outpath='output'
+#outpath=/space/hall2/sitestore/eccc/crd/ccrn/users/rja001/netcdf_conversion/$CMOR_WRK_DIR  
+
 cmor_table='Amon'
-pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -c 'tas'
+pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -c 'tas'
 

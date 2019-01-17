@@ -16,7 +16,8 @@ use_cftime = True
 
 if use_cdtime:
     import cdtime   
-#    print cdtime.__file__
+    #print cdtime.__file__
+    method_cdtime = 2
 if use_cftime:
     import cftime
 
@@ -264,16 +265,40 @@ def date2time(d, d_ref, calendar, t_units='days'):
             for s in date_order[:-1]: 
                 d[s] = int(d[s])
 
-        cdtime.DefaultCalendar = d_cdtime[ calendar ] # this must be set for cdtime to produce the correct results for the given calendar
-        
-        tc_tar = cdtime.comptime( *tuple([ d_tar[s] for s in date_order ]) )
-        tr_tar = tc_tar.torel(t_units)
+        if method_cdtime == 1:
 
-        tc_ref = cdtime.comptime( *tuple([ d_ref[s] for s in date_order ]) )
-        tr_ref = tc_ref.torel(t_units)
-        
-        t_day = tr_tar.value - tr_ref.value
+            cdtime.DefaultCalendar = d_cdtime[ calendar ] # this must be set for cdtime to produce the correct results for the given calendar
+            
+            #print ' '*100 + '--->', cdtime.DefaultCalendar, d_cdtime
+            
+            tc_tar = cdtime.comptime( *tuple([ d_tar[s] for s in date_order ]) )
+            tr_tar = tc_tar.torel(t_units)
+
+            tc_ref = cdtime.comptime( *tuple([ d_ref[s] for s in date_order ]) )
+            tr_ref = tc_ref.torel(t_units)
+            
+            t_day = tr_tar.value - tr_ref.value
+            
+            #print tc_tar, tc_ref
+            #print tr_tar, tr_ref
     
+        elif method_cdtime == 2:
+
+            tc_tar = cdtime.comptime( *tuple([ d_tar[s] for s in date_order ]) )
+            tc_ref = cdtime.comptime( *tuple([ d_ref[s] for s in date_order ]) )
+            ref_date_str = t_units + ' since ' + str(tc_ref)
+            tr_tar = cdtime.c2r(tc_tar, ref_date_str, d_cdtime[calendar])
+            '''
+            In the latest CMOR env, CMOR ver 3.4, the above call to cdtime.c2r is invalid. 
+            (In the CMOR env for CMOR ver 3.3 it works fine.)
+            According to the docstring the function should take an optional argument specifying the calendar,
+            but instead we get:
+                TypeError: c2r() takes exactly 2 arguments (3 given)
+            Having tried method_cdtime = 1 and 2, neither seems to work properly in for the ver 3.4 CMOR env.
+            So use cftime instead. (16jan.19)
+            '''
+            t_day = tr_tar.value
+            
     else:
     
         dpmy, years, months = get_dpmy(d_ref['year'], d_tar['year'], calendar)
@@ -357,17 +382,27 @@ def time2date(t, d_ref, calendar, t_units='days'):
         for s in date_order[:-1]: 
             d_ref[s] = int(d_ref[s])    
             
-        cdtime.DefaultCalendar = d_cdtime[ calendar ] # this must be set for cdtime to produce the correct results for the given calendar
+        if method_cdtime == 1:
+                
+            cdtime.DefaultCalendar = d_cdtime[ calendar ] # this must be set for cdtime to produce the correct results for the given calendar
+                
+            tc_ref = cdtime.comptime( *tuple([ d_ref[s] for s in date_order ]) )
+            tr_ref = tc_ref.torel(t_units)
             
-        tc_ref = cdtime.comptime( *tuple([ d_ref[s] for s in date_order ]) )
-        tr_ref = tc_ref.torel(t_units)
-        
-        t_day += tr_ref.value
-        
-        tr_tar = cdtime.reltime(t_day, 'days')
-        tc_tar = tr_tar.tocomp()
-        
+            t_day += tr_ref.value
+            
+            tr_tar = cdtime.reltime(t_day, 'days')
+            tc_tar = tr_tar.tocomp()
+            
+        elif method_cdtime == 2:
+            
+            tc_ref = cdtime.comptime( *tuple([ d_ref[s] for s in date_order ]) )
+            ref_date_str = t_units + ' since ' + str(tc_ref)
+            tr_tar = cdtime.reltime(t_day, ref_date_str)
+            tc_tar = cdtime.r2c(tr_tar, d_cdtime[calendar])
+            
         d_tar = {s : getattr(tc_tar,s) for s in date_order}
+
 
     else:
 

@@ -866,11 +866,12 @@ def agcm_to_cmor(
     
     # Allow subsetting of times. This is just for testing.
     subset_times = None    # retain all times in the input file
-    #subset_times = np.arange(5)    
+    #subset_times = np.arange(2)    
     #subset_times = np.arange(2,17)        
     
     a = dv['field']
 
+    #a = np.random.rand( *a.shape )
 
     # 'dims' identifies the order of dimensions of the data array 'a'.
     # This is the order of dims produced by loading the data using cccma_py (not the dims order required by CMOR).
@@ -1101,7 +1102,7 @@ def agcm_to_cmor(
                 'original_name'     : cccvar
             ,   'history'           : ccchistory
             ,   'comment'           : ccccomment 
-            ,   'missing_value'     : misval
+            #,   'missing_value'     : misval
             }
             if d_table[cmortable]['variable_entry'][cmorvar]['positive'] not in ['']: d.update({'positive' : positive})
             

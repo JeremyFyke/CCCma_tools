@@ -26,6 +26,7 @@ git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master 
 cat > path_export.sh <<EOF
 export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH
 source activate CMOR
+export CMOR_WRK_DIR=$WRK_DIR
 EOF
 echo "You should now:"
 echo "  cd $WRK_DIR"
