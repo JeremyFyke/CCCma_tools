@@ -280,11 +280,6 @@ def agcm_to_cmor(
     '''
 
     print '\n * starting agcm_to_cmor *\n'
-
-    test1 = not True
-    
-    if test1:
-        user_f = 'cccma_user_input2.json'  # testing
     
     show_elapsed_time = True
     if show_elapsed_time:
@@ -454,7 +449,9 @@ def agcm_to_cmor(
     # Make string indicating the reference date, e.g. 'days since 1850-01-01 12:0:0.0'.
     # It's formatted in the same way as the cdtime module uses when it prints a date, since CMOR seems to understand this format.
     # (According to the CMOR manual, cdtime is what CMOR uses internally to convert between date and monotonic time.)
-    ref_date_str = 'days since ' + str('%i-%i-%i %i:%i:%.1f' % tuple([d_ref[s] for s in mt.date_order]))
+    #time_output = 'seconds'
+    time_output = 'days'
+    ref_date_str = time_output + ' since ' + str('%i-%i-%i %i:%i:%.1f' % tuple([d_ref[s] for s in mt.date_order]))
 
  
     relabel_model_years = not True
@@ -462,7 +459,6 @@ def agcm_to_cmor(
         # model_year_offset = the model year that will be treated as year zero.
         # e.g. if the model ran 5000 years but we want to label year 4000 as year zero, set model_year_offset = 4000.
         model_year_offset = 5200
-    
 
     #lv = lv[:3]    # testing
     
@@ -555,20 +551,6 @@ def agcm_to_cmor(
                 else:
                     assert False, time_input
                 
-                time_output = 'seconds'
-                time_output = 'days'
-                
-                
-                
-
-                # dpm = days per month, for our model (assumes no leap years)               
-                #dpm = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-                #dpy = sum(dpm) # days per year
-                #spd = 86400. # seconds per day
-                
-                if test1:
-                    calendar = '365_day'  # testing
-                    
                 dpm = mt.get_dpm(calendar)
                 
                 check_date_parsing = True
@@ -1118,7 +1100,22 @@ def agcm_to_cmor(
                 }
                 axis_ids += [cmor.axis(**d)]
 
-                varid = cmor.variable(cmor_var, dv['units'], axis_ids)
+                if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
+                if ccchistory == "None": ccchistory = None
+                misval = -1.e20 # Set the missing value to use for masked variable
+                d = {
+                    'original_name'     : cccvar
+                ,   'history'           : ccchistory
+                ,   'comment'           : ccccomment 
+                ,   'missing_value'     : misval
+                }
+                if d_table[cmortable]['variable_entry'][cmor_var]['positive'] not in ['']: d.update({'positive' : positive})
+                
+                #for k,v in d_table[cmortable]['variable_entry'][cmor_var].iteritems(): print str('%-20s : %-20s' % (k, v))
+                
+                varid = cmor.variable(cmor_var, dv['units'], axis_ids, **d)
+
+    
     
         if not True:
             '''
