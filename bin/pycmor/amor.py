@@ -255,6 +255,8 @@ def logfile(w, excep=False):
     if excep:
         # replace this later with proper exception handling (10jan.19)
         assert False, w
+    else:
+        print w
 
         
 def agcm_to_cmor(
@@ -443,6 +445,7 @@ def agcm_to_cmor(
     for our CMIP6 output since there's no need for it.
     '''
     d_ref = {'year' : 1850, 'month' : 1, 'day' : 1}    
+    #d_ref = {'year' : 5201, 'month' : 1, 'day' : 1} # testing    
     
     logfile('Using reference date:  {' + mt.date_print(d_ref, return_str=True) + '}')
     
@@ -594,6 +597,10 @@ def agcm_to_cmor(
                         
                         # Set td to indicate the midpoint day of each month (do we want this? 8jan.19)
                         td += t_dpm/2.
+                        
+                        print td
+                        print td_bnds
+                        #stop
  
                     else:
                         # for testing, fix later (3jan.19)
@@ -640,10 +647,6 @@ def agcm_to_cmor(
                         l2 = [str('%.4i%.2i%.2i' % (y,m,d)) for (y,m,d) in lt2]
                         assert l == l2, 'Time values incorrectly parsed'
 
-                    
-                    #print
-                    #import cdtime
-                    #cdtime.DefaultCalendar = cdtime.Calendar360
                     
                     t0 = time.time()
                     if not True:
@@ -778,10 +781,6 @@ def agcm_to_cmor(
     #d_convert_varname_inv = {d_convert_varname[s] : s for s in d_convert_varname}
     #assert len(d_convert_varname) == len(d_convert_varname_inv) # ensure mapping is one-to-one
     
-    #l_convert_cmor_var = ['ua', 'va']
-    
-    l_convert_cmor_var = [cmorvar]    
-    
     cccvar = cccvar.upper() # table_utils.py converts this to lowercase, but for cccma_py output we need uppercase
 
     if True:
@@ -810,383 +809,326 @@ def agcm_to_cmor(
             if cccvar in d_cccvar_switch:
                 cccvar = d_cccvar_switch[cccvar]
 
-
-
     # Remove .json extension from cmortable, e.g. "CMIP_Amon.json" --> "CMIP_Amon" 
     if cmortable.endswith('.json'): cmortable = os.path.splitext(cmortable)[0] 
+
+
+    '''
+    need this? it's in nmor
+
+    tables = []
+    a = cmor.load_table("CMIP6_grids.json")
+    tables.append(a)
+    tables.append(cmor.load_table(cmortable))
+    #print 'Tables ids:', tables
     
-    for cmor_var in l_convert_cmor_var:
+    '''
+    
 
-        '''
-        need this? it's in nmor
+    #cccma_var = d_varname_cmor2cccma[cmorvar]
+    #dv = d_var[cccma_var]
+    if cccvar not in d_var:
+        logfile('CCCma time series variable not found in ccc file: ' + cccvar + ' (variables in file: ' + ', '.join( sorted(d_var.keys()) ) + ')', excep=True)
+    
+    dv = d_var[cccvar]    # dv = dict containing the desired variable from the ccc file
+    
 
-        tables = []
-        a = cmor.load_table("CMIP6_grids.json")
-        tables.append(a)
-        tables.append(cmor.load_table(cmortable))
-        #print 'Tables ids:', tables
-        
-        '''
-        
+    # CMOR tables location and setup
+    #cmor.setup(inpath='Tables',netcdf_file_action=cmor.CMOR_REPLACE_4)
+    #cmor.setup(inpath='cmip6-cmor-tables/Tables', netcdf_file_action=cmor.CMOR_REPLACE_4)
+    #cmor.setup(inpath='cmip6-cmor-tables/Tables', netcdf_file_action=cmor.CMOR_REPLACE_4, logfile='whydidntitrythisearlier.log')
+    d = {
+        'inpath'                : 'cmip6-cmor-tables/Tables'
+    ,   'netcdf_file_action'    : cmor.CMOR_REPLACE_4
+    }
+    if cmor_logfile and isinstance(cmor_logfile, (str, unicode)): d.update({'logfile' : cmor_logfile})
+    cmor.setup(**d)
+    
 
-        #cccma_var = d_varname_cmor2cccma[cmor_var]
-        #dv = d_var[cccma_var]
-        if cccvar not in d_var:
-            logfile('CCCma time series variable not found in ccc file: ' + cccvar + ' (variables in file: ' + ', '.join( sorted(d_var.keys()) ) + ')', excep=True)
-        
-        dv = d_var[cccvar]    # dv = dict containing the desired variable from the ccc file
-        
-
-        # CMOR tables location and setup
-        #cmor.setup(inpath='Tables',netcdf_file_action=cmor.CMOR_REPLACE_4)
-        #cmor.setup(inpath='cmip6-cmor-tables/Tables', netcdf_file_action=cmor.CMOR_REPLACE_4)
-        #cmor.setup(inpath='cmip6-cmor-tables/Tables', netcdf_file_action=cmor.CMOR_REPLACE_4, logfile='whydidntitrythisearlier.log')
-        d = {
-            'inpath'                : 'cmip6-cmor-tables/Tables'
-        ,   'netcdf_file_action'    : cmor.CMOR_REPLACE_4
-        }
-        if cmor_logfile and isinstance(cmor_logfile, (str, unicode)): d.update({'logfile' : cmor_logfile})
-        cmor.setup(**d)
-        
-        
-        
-        
-
-        # Define user json file
-        #cmor.dataset_json("common_user_input.json")
-        #cmor.dataset_json("cccma_user_input.json")
-        cmor.dataset_json(user_f)
+    # Define user json file
+    #cmor.dataset_json("common_user_input.json")
+    #cmor.dataset_json("cccma_user_input.json")
+    cmor.dataset_json(user_f)
 
 
-        
-        #miptable='CMIP6_6hrPlev'
-        #miptable='CMIP6_6hrLev'
-        #miptable='CMIP6_Amon'
-        #cmor.load_table(miptable + '.json')
-        cmor.load_table(cmortable + '.json')
-        
+    
+    #miptable='CMIP6_6hrPlev'
+    #miptable='CMIP6_6hrLev'
+    #miptable='CMIP6_Amon'
+    #cmor.load_table(miptable + '.json')
+    cmor.load_table(cmortable + '.json')
+    
 
-        # Get some info from the CMOR tables
-        get_table_info(cmortable) # 
-        get_table_info('CMIP6_coordinate')
-        
-        
-        # Allow subsetting of times. This is just for testing.
-        subset_times = None    # retain all times in the input file
-        #subset_times = np.arange(5)    
-        #subset_times = np.arange(2,17)        
-        
-        a = dv['field']
+    # Get some info from the CMOR tables
+    get_table_info(cmortable) # 
+    get_table_info('CMIP6_coordinate')
+    
+    
+    # Allow subsetting of times. This is just for testing.
+    subset_times = None    # retain all times in the input file
+    #subset_times = np.arange(5)    
+    #subset_times = np.arange(2,17)        
+    
+    a = dv['field']
 
 
-        # 'dims' identifies the order of dimensions of the data array 'a'.
-        # This is the order of dims produced by loading the data using cccma_py (not the dims order required by CMOR).
-        dims = ['latitude', 'longitude', 'level', 'time']
-        d_axis_dims = {
-            # 'axis' attribute from CMOR tables corresponding to the dimension names given in 'dims'
-            'latitude'      : 'Y'
-        ,   'longitude'     : 'X'
-        ,   'level'         : 'Z'
-        ,   'time'          : 'T'
-        }
-        '''
-        How does CMOR know what are the dimensions of the data array?
-        It seems to be from the order of axes in axis_ids. 
-        So the list 'dims' needs to give the correct order of dimensions in the array 'a'.
-        In the output CMORized netcdf file, the variable's history will contain a line like this:
-            2018-12-17T23:45:06Z altered by CMOR: Reordered dimensions, original order: lat lon plev time. 
-        The original order as given corresponds to 'dims', above. 
-        If e.g. I rearrange dims to swap lat & lon, but do NOT actually change the order of dims in 'a', 
-        (i.e. I make 'dims' and 'a' inconsistent) then the history in the netcdf output file will say:
-            2018-12-17T23:46:42Z altered by CMOR: Reordered dimensions, original order: lon lat plev time.
-        and CMOR will appear to have succeeded in writing the file (no error message or abort occurs), but 
-        the output is incorrect.
-        '''
-        
-        # Check that dimensions are as expected.
-        assert dims == chksme(dims) # no repeated dimensions in the list
-        assert len(dims) == len(a.shape) # ensures dims has the correct number of dimensions for the data array
-        dims_req = dimensions.split()  # the dimensions requested (in the CMIP6 data request) for the variable
-        assert dims_req == chksme(dims_req) # no repeated dimensions in the list
+    # 'dims' identifies the order of dimensions of the data array 'a'.
+    # This is the order of dims produced by loading the data using cccma_py (not the dims order required by CMOR).
+    dims = ['latitude', 'longitude', 'level', 'time']
+    d_axis_dims = {
+        # 'axis' attribute from CMOR tables corresponding to the dimension names given in 'dims'
+        'latitude'      : 'Y'
+    ,   'longitude'     : 'X'
+    ,   'level'         : 'Z'
+    ,   'time'          : 'T'
+    }
+    '''
+    How does CMOR know what are the dimensions of the data array?
+    It seems to be from the order of axes in axis_ids. 
+    So the list 'dims' needs to give the correct order of dimensions in the array 'a'.
+    In the output CMORized netcdf file, the variable's history will contain a line like this:
+        2018-12-17T23:45:06Z altered by CMOR: Reordered dimensions, original order: lat lon plev time. 
+    The original order as given corresponds to 'dims', above. 
+    If e.g. I rearrange dims to swap lat & lon, but do NOT actually change the order of dims in 'a', 
+    (i.e. I make 'dims' and 'a' inconsistent) then the history in the netcdf output file will say:
+        2018-12-17T23:46:42Z altered by CMOR: Reordered dimensions, original order: lon lat plev time.
+    and CMOR will appear to have succeeded in writing the file (no error message or abort occurs), but 
+    the output is incorrect.
+    '''
+    
+    # Check that dimensions are as expected.
+    assert dims == chksme(dims) # no repeated dimensions in the list
+    assert len(dims) == len(a.shape) # ensures dims has the correct number of dimensions for the data array
+    dims_req = dimensions.split()  # the dimensions requested (in the CMIP6 data request) for the variable
+    assert dims_req == chksme(dims_req) # no repeated dimensions in the list
+    if True:
+        # Need to compare 'axes', rather than 'dimensions', because dimensions may have different names
+        # in the data dict defined from the ccc file and the data request. 
+        # Here an 'axis' is a spatial direction or time.
+        axis_dims = [d_axis_dims[dn] for dn in dims]
+        axis_dims_req = [str(d_table['CMIP6_coordinate']['axis_entry'][dn]['axis']) for dn in dims_req]
         if True:
-            # Need to compare 'axes', rather than 'dimensions', because dimensions may have different names
-            # in the data dict defined from the ccc file and the data request. 
-            # Here an 'axis' is a spatial direction or time.
-            axis_dims = [d_axis_dims[dn] for dn in dims]
-            axis_dims_req = [str(d_table['CMIP6_coordinate']['axis_entry'][dn]['axis']) for dn in dims_req]
-            if True:
-                print 'ccc file:'
-                print '    dimensions: ' + ', '.join(dims)
-                print '          axes: ' + ', '.join(axis_dims)
-                print 'requested:'
-                print '    dimensions: ' + ', '.join(dims_req)
-                print '          axes: ' + ', '.join(axis_dims_req)
-            for ax in axis_dims_req:
-                assert ax in axis_dims, 'Expected to find axis: ' + ax
-            for ax in axis_dims:
-                if ax not in axis_dims_req:
-                    # If a dimension in dims isn't requested, it should have size 1.
-                    dim = axis_dims.index(ax) # index of this dimension in the data array
-                    #print dn, dim, dims, a.shape[dim]                
-                    assert a.shape[dim] == 1, 'For axis ' + ax + ', unexpected size: ' + str(a.shape[dim])
-        else:    
-            for dn in dims_req:
-                # Check that requested dimension is present in the data array
-                assert dn in dims, 'Expected to find dimension ' + dn
-        
-            for dn in dims:
-                if dn not in dims_req:
-                    # If a dimension in dims isn't requested, it should have size 1.
-                    dim = dims.index(dn) # index of this dimension in the data array
-                    #print dn, dim, dims, a.shape[dim]                
-                    assert a.shape[dim] == 1, 'For dimension ' + dn + ', unexpected size: ' + str(a.shape[dim])
-        dim_time = dims.index('time')
-        if subset_times is not None:
-            a = np.take(a, subset_times, dim_time)
-        
-        if not True:
-            # testing to see if I can mess up the dimensions
-            dims = ['longitude', 'latitude', 'level', 'time']
-            #dims = ['level', 'longitude', 'latitude', 'time']
-            #dims = ['time', 'level', 'longitude', 'latitude']
-            #a = a.transpose([1,0,2,3])    
-        
-        timeStr = None
-        
-        axis_ids = []        
+            print 'ccc file:'
+            print '    dimensions: ' + ', '.join(dims)
+            print '          axes: ' + ', '.join(axis_dims)
+            print 'requested:'
+            print '    dimensions: ' + ', '.join(dims_req)
+            print '          axes: ' + ', '.join(axis_dims_req)
+        for ax in axis_dims_req:
+            assert ax in axis_dims, 'Expected to find axis: ' + ax
+        for ax in axis_dims:
+            if ax not in axis_dims_req:
+                # If a dimension in dims isn't requested, it should have size 1.
+                dim = axis_dims.index(ax) # index of this dimension in the data array
+                #print dn, dim, dims, a.shape[dim]                
+                assert a.shape[dim] == 1, 'For axis ' + ax + ', unexpected size: ' + str(a.shape[dim])
+    else:    
+        for dn in dims_req:
+            # Check that requested dimension is present in the data array
+            assert dn in dims, 'Expected to find dimension ' + dn
+    
         for dn in dims:
-        #for dn in dims_req:
-        # This loop needs to be over dims, not dims_req. 
-        # Otherwise CMOR doesn't know about all the dimensions of the data array. 
-        # The conversion can appear to work (CMOR completes with only warnings, not errors) but the output is wrong. 
-        # This is what caused my problem with wonky output for tas_Amon (4jan.19).
+            if dn not in dims_req:
+                # If a dimension in dims isn't requested, it should have size 1.
+                dim = dims.index(dn) # index of this dimension in the data array
+                #print dn, dim, dims, a.shape[dim]                
+                assert a.shape[dim] == 1, 'For dimension ' + dn + ', unexpected size: ' + str(a.shape[dim])
+    dim_time = dims.index('time')
+    if subset_times is not None:
+        a = np.take(a, subset_times, dim_time)
+    
+    if not True:
+        # testing to see if I can mess up the dimensions
+        dims = ['longitude', 'latitude', 'level', 'time']
+        #dims = ['level', 'longitude', 'latitude', 'time']
+        #dims = ['time', 'level', 'longitude', 'latitude']
+        #a = a.transpose([1,0,2,3])    
+    
+    timeStr = None
+    
+    axis_ids = []        
+    for dn in dims:
+    #for dn in dims_req:
+    # This loop needs to be over dims, not dims_req. 
+    # Otherwise CMOR doesn't know about all the dimensions of the data array. 
+    # The conversion can appear to work (CMOR completes with only warnings, not errors) but the output is wrong. 
+    # This is what caused my problem with wonky output for tas_Amon (4jan.19).
 
-            g = dv[dn]
+        g = dv[dn]
 
-            if        dn in ['latitude']:        
+        if        dn in ['latitude']:        
+    
+            #g = dv['latitude']
+            b = get_bounds(g, -90, 90)
+            d = {
+                'table_entry'       : 'latitude'
+            ,   'units'             : 'degrees_north'
+            ,   'coord_vals'        : g
+            ,   'cell_bounds'       : b
+            }
+            axis_ids += [cmor.axis(**d)]
+    
+        elif    dn in ['longitude']:
+    
+            #g = dv['longitude']#[:64]
+            b = get_bounds(g)
+            d = {
+                'table_entry'       : 'longitude'
+            ,   'units'             : 'degrees_east'
+            ,   'coord_vals'        : g
+            ,   'cell_bounds'       : b
+            }
+            axis_ids += [cmor.axis(**d)]
+            
+        elif    dn in ['level']:
+            
+            #level_set = 'plev19'
+            #print d_table['CMIP6_coordinate']['axis_entry'][level_set]
+            #print d_table[cmortable]['variable_entry'][cmorvar]
+            
+            # List of valid level sets
+            l_level_set = []
+            d = d_table['CMIP6_coordinate']['axis_entry']
+            l_level_set += [str(s) for s in d if 'plev' in s]
+            # Any other level sets to account for besides the 'plev' ones? 
+            
+            print 'Valid level sets: ' + ', '.join(l_level_set)
+            
+            level_set = None
+            for s in dims_req:
+                if s in l_level_set: 
+                    level_set = s
+                    break
+                    
+            if level_set is None:
+                assert a.shape[2] == 1, 'Vertical dimension has size > 1 but level set not recognized'
         
-                #g = dv['latitude']
-                b = get_bounds(g, -90, 90)
-                d = {
-                    'table_entry'       : 'latitude'
-                ,   'units'             : 'degrees_north'
-                ,   'coord_vals'        : g
-                ,   'cell_bounds'       : b
-                }
-                axis_ids += [cmor.axis(**d)]
-        
-            elif    dn in ['longitude']:
-        
-                #g = dv['longitude']#[:64]
-                b = get_bounds(g)
-                d = {
-                    'table_entry'       : 'longitude'
-                ,   'units'             : 'degrees_east'
-                ,   'coord_vals'        : g
-                ,   'cell_bounds'       : b
-                }
-                axis_ids += [cmor.axis(**d)]
-                
-            elif    dn in ['level']:
+            #g = dv['level']        
+            if level_set in l_level_set:
+                # Extract a given set of levels
                 
                 #level_set = 'plev19'
-                #print d_table['CMIP6_coordinate']['axis_entry'][level_set]
-                #print d_table[cmortable]['variable_entry'][cmorvar]
+                #assert False  # where to get the levels info?
                 
-                # List of valid level sets
-                l_level_set = []
-                d = d_table['CMIP6_coordinate']['axis_entry']
-                l_level_set += [str(s) for s in d if 'plev' in s]
-                # Any other level sets to account for besides the 'plev' ones? 
+                logfile('Extracting level set: ' + level_set)
                 
-                print 'Valid level sets: ' + ', '.join(l_level_set)
-                
-                level_set = None
-                for s in dims_req:
-                    if s in l_level_set: 
-                        level_set = s
-                        break
-                        
-                if level_set is None:
-                    assert a.shape[2] == 1, 'Vertical dimension has size > 1 but level set not recognized'
-            
-                #g = dv['level']        
-                if level_set in l_level_set:
-                    # Extract a given set of levels
-                    
-                    #level_set = 'plev19'
-                    #assert False  # where to get the levels info?
-                    
-                    logfile('Extracting level set: ' + level_set)
-                    
-                    d = d_table['CMIP6_coordinate']['axis_entry'][level_set]
-                    gr = np.array( [float(s) for s in d['requested'] ])  # requested levels
-                    g_conv = 1.
-                    g_units = d['units'] # requested units
-                    if g_units in ['Pa'] and dv['level_units'] in ['hPa']:
-                        g_conv = 1e2
-                    else:
-                        assert False, d['units'] + ', ' + dv['level_units']
-                    gr /= g_conv
-                    ind = []
-                    nr = len(gr)
-                    for m in range(nr):
-                        d1 = np.where( g == gr[m] )[0]
-                        #print m, gr[m], d1
-                        if         len(d1) == 1:    # level is found
-                            ind += [ d1[0] ]
-                        elif    len(d1) == 0:    # level is not found
-                            continue
-                        else:    # should not happen
-                            assert False, str(d1)
-                    assert len(ind) == nr, 'Not all requested levels were found'
-                    # Create a new array of correct shape to hold the requested level set
-                    shp = list(a.shape)
-                    shp[2] = nr
-                    b = np.ones(tuple(shp))
-                    b.fill(np.nan)
-                    for k,m in enumerate(ind):
-                        b[:,:,k,:] = a[:,:,m,:]
-                    assert not any( np.isnan ( b.flatten() ) )    # ensure all the nan values were overwritten with data from the file
-                    a = b
-                    gr *= g_conv # change units of requested levels back to their original ones
-                    g = gr # replace levels grid from ccc file with the requested levels
-                    del b, gr
+                d = d_table['CMIP6_coordinate']['axis_entry'][level_set]
+                gr = np.array( [float(s) for s in d['requested'] ])  # requested levels
+                g_conv = 1.
+                g_units = d['units'] # requested units
+                if g_units in ['Pa'] and dv['level_units'] in ['hPa']:
+                    g_conv = 1e2
+                else:
+                    assert False, d['units'] + ', ' + dv['level_units']
+                gr /= g_conv
+                ind = []
+                nr = len(gr)
+                for m in range(nr):
+                    d1 = np.where( g == gr[m] )[0]
+                    #print m, gr[m], d1
+                    if         len(d1) == 1:    # level is found
+                        ind += [ d1[0] ]
+                    elif    len(d1) == 0:    # level is not found
+                        continue
+                    else:    # should not happen
+                        assert False, str(d1)
+                assert len(ind) == nr, 'Not all requested levels were found'
+                # Create a new array of correct shape to hold the requested level set
+                shp = list(a.shape)
+                shp[2] = nr
+                b = np.ones(tuple(shp))
+                b.fill(np.nan)
+                for k,m in enumerate(ind):
+                    b[:,:,k,:] = a[:,:,m,:]
+                assert not any( np.isnan ( b.flatten() ) )    # ensure all the nan values were overwritten with data from the file
+                a = b
+                gr *= g_conv # change units of requested levels back to their original ones
+                g = gr # replace levels grid from ccc file with the requested levels
+                del b, gr
 
-                    d = {
-                        'table_entry'   : level_set
-                    ,   'units'         : g_units
-                    ,   'coord_vals'    : g
-                    }
-                    axis_ids += [cmor.axis(**d)]
-            
-            elif    dn in ['time']:
-        
-                g = np.array(g, float)
-                b = np.array( dv['time_bnds'], float )
-                
-                #b = get_bounds(g)  # was just for testing
-                
-                #print g
-                #print b
-                
-                if True:
-                    '''
-                    determine the time string that CMOR will put in the filename
-                    not required for anything except that I just want to see how CMOR gets it
-                    it seems to assume a reference year of zero, consistent with metadata that ends up in the nc file:
-                        time:units = "days since 0"
-                    but how do I change that to indicate specified reference date? 
-                    '''
-                    t0 = b[0,0]
-                    t1 = b[-1,-1]-1
-                    
-                    d_ref_cmor = {'year' : 0, 'month' : 1, 'day' : 1}
-                    
-                    ld = [mt.time2date(t, d_ref_cmor, calendar, t_units=td_units) for t in [t0, t1]]
-                    #for d in ld: mt.date_print(d)
-                    timeStr = '-'.join([str('%.4i' % d['year']) + str('%.2i' % d['month']) for d in ld])
-                    #print 'Expect CMOR to put this time string in the filename: ' + timeStr
-
-                if subset_times is not None:
-                    g = np.take( g, subset_times, 0 )
-                    b = np.take( b, subset_times, 0 )
-                
                 d = {
-                    'table_entry'       : 'time'
-                ,   'units'             : ref_date_str # e.g. 'days since 1-1-1 0:0:0'
-                ,   'coord_vals'        : g
-                ,   'cell_bounds'       : b
+                    'table_entry'   : level_set
+                ,   'units'         : g_units
+                ,   'coord_vals'    : g
                 }
                 axis_ids += [cmor.axis(**d)]
-
-                if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
-                if ccchistory == "None": ccchistory = None
-                misval = -1.e20 # Set the missing value to use for masked variable
-                d = {
-                    'original_name'     : cccvar
-                ,   'history'           : ccchistory
-                ,   'comment'           : ccccomment 
-                ,   'missing_value'     : misval
-                }
-                if d_table[cmortable]['variable_entry'][cmor_var]['positive'] not in ['']: d.update({'positive' : positive})
-                
-                #for k,v in d_table[cmortable]['variable_entry'][cmor_var].iteritems(): print str('%-20s : %-20s' % (k, v))
-                
-                varid = cmor.variable(cmor_var, dv['units'], axis_ids, **d)
-
+        
+        elif    dn in ['time']:
     
-    
-        if not True:
-            '''
-            How does CMOR know what are the dimensions of the data array?
-            It seems to be from the order of axes in axis_ids.
-            Below is some code to rearrange axes, but I think it's not needed since as long as 
-            axis_ids is created in the same order as the actual order of dimensions in 'a' the results
-            come out correctly. 
+            g = np.array(g, float)
+            b = np.array( dv['time_bnds'], float )
             
-            So don't use this code, but leaving it here in case it turns out to be useful for anything (3jan.19).
-            '''
+            #b = get_bounds(g)  # was just for testing
+            
+            #print g
+            #print b
+            
+            if True:
+                '''
+                determine the time string that CMOR will put in the filename
+                not required for anything except that I just want to see how CMOR gets it
+                it seems to assume a reference year of zero, consistent with metadata that ends up in the nc file:
+                    time:units = "days since 0"
+                but how do I change that to indicate specified reference date? 
+                '''
+                t0 = b[0,0]
+                t1 = b[-1,-1]-1
+                
+                #d_ref_cmor = {'year' : 0, 'month' : 1, 'day' : 1}
+                d_ref_cmor = d_ref
+                
+                ld = [mt.time2date(t, d_ref_cmor, calendar, t_units=td_units) for t in [t0, t1]]
+                #for d in ld: mt.date_print(d)
+                timeStr = '-'.join([str('%.4i' % d['year']) + str('%.2i' % d['month']) for d in ld])
+                #print 'Expect CMOR to put this time string in the filename: ' + timeStr
 
-            d_dim2axis = {
-                # Identify the CMOR 'axis' names corresponding to these dimensions.
-                # This is the 'axis' property found in the CMIP6_coordinate.json file. 
-                'latitude'  : 'Y'
-            ,   'longitude' : 'X'
-            ,   'level'     : 'Z'
-            ,   'time'      : 'T'
+            if subset_times is not None:
+                g = np.take( g, subset_times, 0 )
+                b = np.take( b, subset_times, 0 )
+            
+            d = {
+                'table_entry'       : 'time'
+            ,   'units'             : ref_date_str # e.g. 'days since 1-1-1 0:0:0'
+            ,   'coord_vals'        : g
+            ,   'cell_bounds'       : b
             }
-            dimsa = [d_dim2axis[dn] for dn in dims]
+            axis_ids += [cmor.axis(**d)]
 
-            s = d_table[miptable]['variable_entry'][cmor_var]['dimensions']
-            dims_r = s.split()    # the requested dimensions of the field
-            dimsa_r = []
-            for dn in dims_r: 
-                d = d_table['CMIP6_coordinate']['axis_entry'][dn]
-                dimsa_r += [ str(d['axis']) ]
-                
-            #dimsa_r = ['T', 'Z', 'Y', 'X']
-                
-            assert dimsa == chksme(dimsa)
-            assert dimsa_r == chksme(dimsa_r)
-            assert len(dimsa) == len(dimsa_r)
-            perm = []
-            for dn in dimsa_r:
-                perm += [dimsa.index(dn)]
+            if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
+            if ccchistory == "None": ccchistory = None
+            misval = -1.e20 # Set the missing value to use for masked variable
+            d = {
+                'original_name'     : cccvar
+            ,   'history'           : ccchistory
+            ,   'comment'           : ccccomment 
+            ,   'missing_value'     : misval
+            }
+            if d_table[cmortable]['variable_entry'][cmorvar]['positive'] not in ['']: d.update({'positive' : positive})
             
-            print a.shape
-            a = a.transpose(perm)
-            print a.shape
-
-
-        if define_outpath:
-            current_dir = os.getcwd()
-            os.chdir(outpath) 
-            '''
-            is there a better way to specify the output dir than changing dir here?
+            # display the variable info from the CMOR table
+            #for k,v in d_table[cmortable]['variable_entry'][cmorvar].iteritems(): print str('%-20s : %-20s' % (k, v))
             
-            yes, by setting the 'output' attribute in the dataset json file (the user_f input arg to this function)
-            it can be a path relative to the current dir, or an absolute path
-            the python API just passes things straight to cmor functions 
-                see ~/.conda/envs/CMOR/lib/python2.7/site-packages/cmor/pywrapper.py
-                it goes to the _cmor module
-                the _cmor.py file is a frontend for the _cmor.so binary
-            there doesn't seem to be a way to modify the info once it is ingested by cmor functions
-            so to modify the output path here in this script, probably best to modify the user_f file prior to loading it using cmor.dataset_json()
-            '''
+            varid = cmor.variable(cmorvar, dv['units'], axis_ids, **d)
 
-        cmor.write(varid, a)
-        outfile=cmor.close(varid, file_name=True)
-        cmor.close()
-        
-        if define_outpath:
-            os.chdir(current_dir)
-            outfile = os.path.join(outpath, outfile)
-
-        print 'Wrote file: ' + outfile
-        logfile('Output file: ' + outfile)
-        # note, cmor.get_final_filename() also can provide the final filename
-        
+    cmor.write(varid, a)
+    outfile=cmor.close(varid, file_name=True)
+    cmor.close()
+    
+    print 'Wrote file: ' + outfile
+    logfile('Output file: ' + outfile)
+    '''
+    Notes:
+    - cmor.get_final_filename() also can provide the final filename. But it only works after cmor.close() is called.
+    - can the output dir be specified as something other than the current dir?
+        yes, by setting the 'output' attribute in the dataset json file (the user_f input arg to this function)
+        it can be a path relative to the current dir, or an absolute path
+        the python API just passes things straight to cmor functions 
+            see ~/.conda/envs/CMOR/lib/python2.7/site-packages/cmor/pywrapper.py
+            it goes to the _cmor module
+            the _cmor.py file is a frontend for the _cmor.so binary
+        there doesn't seem to be a way to modify the info once it is ingested by cmor functions
+        so to modify the output path here in this script, probably best to modify the user_f file prior to loading it using cmor.dataset_json()
+    '''
               
     if timeStr:
         #print 'Expected CMOR to put this time string in the filename: ' + timeStr 

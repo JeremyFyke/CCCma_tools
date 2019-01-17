@@ -317,6 +317,13 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             print "Realm {} not known by pycmor".format(modeling_realm)
             notfound+=1
 
+        if os.path.exists(file4cmor):
+            # Move input file (diag time series file) to a subdir, just to tidy up the working dir
+            cmor_files_dir = './cmor_input_files'
+            if not os.path.exists(cmor_files_dir): os.makedirs(cmor_files_dir)
+            os.system('mv ' + file4cmor + ' ' + cmor_files_dir)
+
+
     stats='\n-----------------------------------------\n'
     stats+='no. of variables attempted:     {num_vars_to_convert}\n\n'.format(num_vars_to_convert=num_vars_to_convert)
     stats+='undefined diag files:           {diagf_ndef}\n\n'.format(diagf_ndef=diagf_ndef)

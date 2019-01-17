@@ -11,9 +11,16 @@ JA, Jan 2019
 import numpy as np
 import calendar as cal
 
-use_cdtime = True
+use_cdtime = not True
+use_cftime = True
+
 if use_cdtime:
-    import cdtime
+    import cdtime   
+#    print cdtime.__file__
+if use_cftime:
+    import cftime
+
+assert not (use_cftime and use_cdtime), 'pick one'
 
 # Define constants that set how many seconds per day, days per month, etc.
 conversion_factors = {
@@ -244,7 +251,15 @@ def date2time(d, d_ref, calendar, t_units='days'):
     d_tar = dict(d)
     d_ref = dict(d_ref)
     
-    if use_cdtime:
+    if use_cftime:
+        t_tar = tuple([ d_tar[s] for s in date_order ])
+        dt_tar = cftime.datetime(*t_tar)
+        t_ref = tuple([ d_ref[s] for s in date_order ])
+        dt_ref = cftime.datetime(*t_ref)
+        ref_date_str = t_units + ' since ' + str(dt_ref)
+        t_day = cftime.date2num(dt_tar, ref_date_str, calendar=calendar)
+    
+    elif use_cdtime:
         for d in [d_tar, d_ref]:
             for s in date_order[:-1]: 
                 d[s] = int(d[s])
@@ -327,8 +342,17 @@ def time2date(t, d_ref, calendar, t_units='days'):
     del t
     
     date_check(d_ref)
+ 
+    if use_cftime:
+      
+        t_ref = tuple([ d_ref[s] for s in date_order ])
+        dt_ref = cftime.datetime(*t_ref)
+        ref_date_str = t_units + ' since ' + str(dt_ref)
+        dt_tar = cftime.num2date(t_day, ref_date_str, calendar=calendar)
+        
+        d_tar = {s : getattr(dt_tar,s) for s in date_order}
     
-    if use_cdtime:
+    elif use_cdtime:
         
         for s in date_order[:-1]: 
             d_ref[s] = int(d_ref[s])    
