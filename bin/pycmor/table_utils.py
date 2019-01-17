@@ -22,7 +22,7 @@ import shutil
 import traceback
 import subprocess
 import datetime
-
+import cftime 
 def get_vartab(vtabdir, cmor_table):
     """ 
         load the desired variable json table
@@ -393,7 +393,6 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
 
     return user_f_output, err_log
 
-#def set_exp_info(user_tab, runid, exptable='cmip6_experiment.txt'):
 def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.txt'):
     """
         Take in an existing user table and replace values with information defined in experiment table
@@ -410,6 +409,11 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
         To Do:
             - Add Branch Time info to table
     """
+
+    # define static parent time units and calendar
+    #   - used for branch time meta data
+    prnt_time_units = 'days since 1850-01-01'
+    calendar        = '365_day'
 
     # define trivial key pairs to be replaced in new user table
     #   keys    : user table keys to be replaced
@@ -470,8 +474,23 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
             err_log += "Parent runid {} not found in {}\n".format(parent_runid,exptable)
             err_log += "Failed to set 'parent_experiment_id' and 'parent_variant_label' in user table\n\n"
 
-    # **** ADD BRANCH TIME INFO ***** #
-
+    # set branch time information
+    #   -- get experiment table info 
+    exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
+    exptbl_brncht_chld = runid_dat['Branch Time in Child']
+    
+    #   -- convert to floats
+    tmp = conv_str2date(exptbl_brncht_prnt)
+    flt_brncht_prnt = cftime.date2num(tmp,prnt_time_units,calendar)
+    tmp = conv_str2date(exptbl_brncht_chld)
+    flt_brncht_chld = cftime.date2num(tmp,prnt_time_units,calendar)
+    
+    #   -- set values in updated user table
+    updated_user_tab['parent_time_units']       = prnt_time_units
+    updated_user_tab['calendar']                = calendar
+    updated_user_tab['branch_time_in_parent']   = flt_brncht_prnt
+    updated_user_tab['branch_time_in_child']    = flt_brncht_chld
+    
     #===========================
     # add CCCma specific fields 
     #===========================
@@ -522,3 +541,62 @@ def parse_exptable(exptable):
         # insert into expdict
         expdict[runid] = runid_dict
     return expdict
+
+def conv_str2date(date):
+    """
+        take in a string and convert to cftime datetime object. Accepts dates seperated by "-" or 
+        ":".
+
+        Note:   - this was written because we want to use cftime, which is the time package used
+                  by the maintainers of netCDF (Unidata), but, as of 2019-01-19, it doesn't have
+                  a function to do this.
+
+                - the cftime.datetime object has a value for 'dayofwk' and 'dayofyr', and through 
+                  our construction here, it populates them with default values of -1 and 1. It is
+                  not clear what they do. Nevertheless, they don't seem to affect our date calcs.
+
+        Inputs:
+            date        (str)   : string to be converted
+
+        Outputs:
+            otp_date    (cftime datetime object)    : converted output date
+    """
+
+    # set default error string
+    err_str = "Unsupported date format! {}".format(date)
+        
+    # enforce formatting requirements
+    if "-" in date and ":" in date: 
+        raise ValueError(err_str)
+    elif "-" in date:
+        delim = "-"
+    elif ":" in date:
+        delim = ":"
+    else:
+        raise ValueError(err_str)
+    splt_date = date.split(delim) 
+
+    if len(splt_date) < 3:
+        err_str += "\n\t Expecting a date with year, month, and day"
+        raise ValueError(err_str)
+    if len(splt_date) > 4:
+        err_str += "\n\t Too many fields given. conv_str2date only accepts values for years, months, days, and hours"
+        raise ValueError(err_str)
+    if len(splt_date) == 3:
+        splt_date.append("00")
+    for val,var in zip(splt_date,['year','month','day','hour']):
+        assert not "." in val,"Expecting an integer for {}".format(var) 
+
+    # extract values and assert expectations
+    yr = int(splt_date[0])
+    mn = int(splt_date[1])
+    dy = int(splt_date[2])
+    hr = int(splt_date[3])
+    assert yr > 0,"Years must be positive"
+    assert 1 <= mn <= 12,"Months must be within 1-12"
+    assert 1 <= dy <= 31,"Days must be within 1-31"
+    assert 0 <= hr <= 23,"Hr must be within 0-23"
+    
+    # FINALLY construct cftime datetime object
+    otp_date = cftime.datetime(yr,mn,dy,hr)
+    return otp_date
