@@ -7,7 +7,7 @@ JA, Jan 2019
 import os
 import sys
 machine = os.uname()[1]
-import cmor
+import cmor  # This is the python interface to the CMOR software ( https://cmor.llnl.gov/ )
 import json
 import numpy as np
 import time
@@ -16,7 +16,7 @@ import pprint as pp
 import model_time as mt
 import datetime
 
-reload(mt)  # testing
+reload(mt)  # for testing
 
 np.core.set_printoptions(linewidth=250)
 np.core.set_printoptions(edgeitems=2)
@@ -84,6 +84,40 @@ if not True:
 import cccma_py
 print 'Using cccma_py version: ' + cccma_py.__file__
 ###############################################################################
+# Stuff for error logging
+
+logfile_dir = '.'
+if not os.path.isdir(logfile_dir): os.makedirs(logfile_dir)
+logfile = os.path.join(logfile_dir, 'amor.log') # full path to logfile
+'''
+logfile = logfile written by code in amor.py, to catch info & errors about what
+happens here. Not the same as cmor_logfile in agcm_to_cmor(), which is to catch
+messages from the CMOR functions (the python cmor module is the interface to these).
+
+Note, if the cmor_logfile is specified then CMOR's messages only go to the logfile, 
+not to the stdout. For the amor.py logfile, can chose to write to logfile and/or
+display to stdout.
+'''
+def msg(w, excep=False):
+    write_logfile = True
+    show_msgs = True
+    w = str(w)
+    if excep: w += '\nAborting'
+    if show_msgs:
+        print w
+    if write_logfile: 
+        # Append to logfile.
+        # If we don't want to see the results of previous calls, the calling 
+        # program can remove the logfile. 
+        with open(logfile, 'a') as f:
+            f.write(w + '\n')
+    if excep:
+        # replace this later with proper exception handling (10jan.19)
+        assert False
+
+###############################################################################
+# General functions
+
 def chksme(x):
     '''
     Return unique entries of input list (i.e. filter out any duplicates).
@@ -241,23 +275,9 @@ def get_table_info(cmortable):
     #assert cmortable not in d_table
     d_table.update({cmortable : d})
 
-def logfile(w, excep=False):
-    write_logfile = True
-    assert isinstance(w, (str, unicode))
-    if write_logfile: 
-        logfile = 'amor.log'
-        logfile_dir = 'logfiles'
-        if not os.path.isdir(logfile_dir): os.makedirs(logfile_dir)
-        logfile_path = os.path.join(logfile_dir, logfile)
-        if excep: w += '\nAborting'
-        with open(logfile_path, 'a') as f:
-            f.write(w + '\n')
-    if excep:
-        # replace this later with proper exception handling (10jan.19)
-        assert False, w
-    else:
-        print w
 
+###############################################################################
+# Main function for converting AGCM data to CMORized netcdf
         
 def agcm_to_cmor(
         cmortable       = None
@@ -281,13 +301,13 @@ def agcm_to_cmor(
     Convert AGCM data in CCCma binary format to CMOR-ized netcdf.
     '''
 
-    print '\n * starting agcm_to_cmor *\n'
+    msg( ' * starting agcm_to_cmor * ' )
     
     show_elapsed_time = True
     if show_elapsed_time:
         time_start = time.time()
 
-    logfile('\n' + datetime.datetime.now().strftime('%d %b %Y, %H:%M:%S') + ', processing ' + cmorvar + '_' + cmortable)
+    msg( datetime.datetime.now().strftime('%d %b %Y, %H:%M:%S') + ', processing ' + cmorvar + '_' + cmortable )
 
     if not True: 
         # show input args & their values
@@ -326,15 +346,13 @@ def agcm_to_cmor(
 
     # Open ccc file ("ccc" = CCCma binary format)
     f = cccma_py.open(filepath, always_use_superlabels, sort_vars)
-    if f is None: logfile('Failed to open ccc time series file: ' + filepath, excep=True)
-    s_size = '  (' + file_size_str(filepath) + ')'
-    w = 'Opened file: ' + filepath + s_size
-    logfile(w)
+    if f is None: msg('Failed to open ccc time series file: ' + filepath, excep=True)
+    msg('Opened file: ' + filepath + '  (' + file_size_str(filepath) + ')')
 
     lv = f.getvarlist()
     
     ###########################################################################
-    show_file_info = True
+    show_file_info = not True
     if show_file_info:
         # Display info to user about the variables found in the ccc file
     
@@ -446,15 +464,18 @@ def agcm_to_cmor(
     '''
     d_ref = {'year' : 1850, 'month' : 1, 'day' : 1}    
     #d_ref = {'year' : 5201, 'month' : 1, 'day' : 1} # testing    
-    
-    logfile('Using reference date:  {' + mt.date_print(d_ref, return_str=True) + '}')
-    
+        
     # Make string indicating the reference date, e.g. 'days since 1850-01-01 12:0:0.0'.
     # It's formatted in the same way as the cdtime module uses when it prints a date, since CMOR seems to understand this format.
     # (According to the CMOR manual, cdtime is what CMOR uses internally to convert between date and monotonic time.)
     #time_output = 'seconds'
     time_output = 'days'
-    ref_date_str = time_output + ' since ' + str('%i-%i-%i %i:%i:%.1f' % tuple([d_ref[s] for s in mt.date_order]))
+    mt.date_check(d_ref)
+    ref_date = str('%i-%i-%i %i:%i:%.1f' % tuple([d_ref[s] for s in mt.date_order]))
+    ref_date_str = time_output + ' since ' + ref_date
+
+    #msg('Using reference date:  {' + mt.date_print(d_ref, return_str=True) + '}')
+    msg( 'Using reference date: ' + ref_date )
 
  
     relabel_model_years = not True
@@ -598,8 +619,8 @@ def agcm_to_cmor(
                         # Set td to indicate the midpoint day of each month (do we want this? 8jan.19)
                         td += t_dpm/2.
                         
-                        print td
-                        print td_bnds
+                        #print td
+                        #print td_bnds
                         #stop
  
                     else:
@@ -681,7 +702,7 @@ def agcm_to_cmor(
                         #print td
                     
                     t1 = time.time()
-                    print t1 - t0
+                    #print t1 - t0
                     
                     #print td
                     #print np.diff(td)
@@ -740,27 +761,31 @@ def agcm_to_cmor(
     
     # Dict d_var now holds all variables found in the file. Each key of dict d_var is a variable.
     if True:
-        print '* '*50
-        print 'Fields in ccc file:', d_var.keys()
-        print
-        for k in d_var.keys(): #[:1]:
-            dv = d_var[k]
+        lw = []
+        l_field = sorted( d_var.keys() )
+        lw.append('-'*50)
+        lw.append( 'List of fields in ccc file (by CCCma variable name found in the file): ' + ', '.join( l_field ) )
+        lw.append( 'Details of each field:' )
+        indent = [' '*4*m for m in [1,2]]
+        for field in l_field:
+            dv = d_var[field]
             '''
             Info stored for a given variable:
                 dv.keys() = ['units', 'latitude', 'longitude', 'field', 'level', 'ibuf', 'time']
             '''
-            print k
+            lw.append( indent[0] + field )
             for s in dv.keys():
                 v = dv[s]
                 if isinstance(v, np.ndarray):
-                    w = s + ', array shape: ' + str(v.shape)
+                    sv = s + ', array shape: ' + str(v.shape)
                 elif isinstance(v, (str, unicode)):    
-                    w = s + ': ' + v
+                    sv = s + ': ' + v
                 else:
-                    w = s + ': ' + str(v)
-                print ' '*4 + w
-            print
-        print '* '*50
+                    sv = s + ': ' + str(v)
+                lw.append( indent[1] + sv )
+        lw.append('-'*50)
+        msg('\n'.join(lw))
+        
     
     if not True:
         # debugging
@@ -828,7 +853,7 @@ def agcm_to_cmor(
     #cccma_var = d_varname_cmor2cccma[cmorvar]
     #dv = d_var[cccma_var]
     if cccvar not in d_var:
-        logfile('CCCma time series variable not found in ccc file: ' + cccvar + ' (variables in file: ' + ', '.join( sorted(d_var.keys()) ) + ')', excep=True)
+        msg('CCCma time series variable not found in ccc file: ' + cccvar + ' (variables in file: ' + ', '.join( sorted(d_var.keys()) ) + ')', excep=True)
     
     dv = d_var[cccvar]    # dv = dict containing the desired variable from the ccc file
     
@@ -836,7 +861,6 @@ def agcm_to_cmor(
     # CMOR tables location and setup
     #cmor.setup(inpath='Tables',netcdf_file_action=cmor.CMOR_REPLACE_4)
     #cmor.setup(inpath='cmip6-cmor-tables/Tables', netcdf_file_action=cmor.CMOR_REPLACE_4)
-    #cmor.setup(inpath='cmip6-cmor-tables/Tables', netcdf_file_action=cmor.CMOR_REPLACE_4, logfile='whydidntitrythisearlier.log')
     d = {
         'inpath'                : 'cmip6-cmor-tables/Tables'
     ,   'netcdf_file_action'    : cmor.CMOR_REPLACE_4
@@ -866,7 +890,7 @@ def agcm_to_cmor(
     
     # Allow subsetting of times. This is just for testing.
     subset_times = None    # retain all times in the input file
-    #subset_times = np.arange(2)    
+    subset_times = np.arange(5)    
     #subset_times = np.arange(2,17)        
     
     a = dv['field']
@@ -909,12 +933,14 @@ def agcm_to_cmor(
         axis_dims = [d_axis_dims[dn] for dn in dims]
         axis_dims_req = [str(d_table['CMIP6_coordinate']['axis_entry'][dn]['axis']) for dn in dims_req]
         if True:
-            print 'ccc file:'
-            print '    dimensions: ' + ', '.join(dims)
-            print '          axes: ' + ', '.join(axis_dims)
-            print 'requested:'
-            print '    dimensions: ' + ', '.join(dims_req)
-            print '          axes: ' + ', '.join(axis_dims_req)
+            lw = []
+            lw.append( 'ccc file:' )
+            lw.append( '    dimensions: ' + ', '.join(dims) )
+            lw.append( '          axes: ' + ', '.join(axis_dims) )
+            lw.append( 'requested:' )
+            lw.append( '    dimensions: ' + ', '.join(dims_req) )
+            lw.append( '          axes: ' + ', '.join(axis_dims_req) )
+            msg('\n'.join(lw))
         for ax in axis_dims_req:
             assert ax in axis_dims, 'Expected to find axis: ' + ax
         for ax in axis_dims:
@@ -993,7 +1019,7 @@ def agcm_to_cmor(
             l_level_set += [str(s) for s in d if 'plev' in s]
             # Any other level sets to account for besides the 'plev' ones? 
             
-            print 'Valid level sets: ' + ', '.join(l_level_set)
+            #print 'Valid level sets: ' + ', '.join(l_level_set)
             
             level_set = None
             for s in dims_req:
@@ -1011,7 +1037,7 @@ def agcm_to_cmor(
                 #level_set = 'plev19'
                 #assert False  # where to get the levels info?
                 
-                logfile('Extracting level set: ' + level_set)
+                msg('Extracting level set: ' + level_set)
                 
                 d = d_table['CMIP6_coordinate']['axis_entry'][level_set]
                 gr = np.array( [float(s) for s in d['requested'] ])  # requested levels
@@ -1097,12 +1123,12 @@ def agcm_to_cmor(
 
             if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
             if ccchistory == "None": ccchistory = None
-            misval = -1.e20 # Set the missing value to use for masked variable
+            misval = 1.e20
             d = {
                 'original_name'     : cccvar
             ,   'history'           : ccchistory
             ,   'comment'           : ccccomment 
-            #,   'missing_value'     : misval
+            ,   'missing_value'     : misval
             }
             if d_table[cmortable]['variable_entry'][cmorvar]['positive'] not in ['']: d.update({'positive' : positive})
             
@@ -1111,12 +1137,24 @@ def agcm_to_cmor(
             
             varid = cmor.variable(cmorvar, dv['units'], axis_ids, **d)
 
+    a = np.array(a, 'float32')
+    #print a.dtype
+    '''
+    Should the array be explicitly case as single precision? 
+    If it's not done here, then in the netcdf output file the 'history' attribute shows this:
+        altered by CMOR: Converted type from \'d\' to \'f\'." ;
+    i.e. in any case CMOR converts it to single precision. 
+    Precision of the output doesn't seem to be specified in cccma_user_input.json.
+    Since we're running the model at 32-bit for CMIP6, single precision output is fine.
+    In future it would be good if we could specify the output precision depending on what model configuration
+    was used, and tell CMOR to keep that precision. (17jan.19)
+    '''
+
     cmor.write(varid, a)
     outfile=cmor.close(varid, file_name=True)
     cmor.close()
     
-    print 'Wrote file: ' + outfile
-    logfile('Output file: ' + outfile)
+    msg('Output file: ' + outfile)
     '''
     Notes:
     - cmor.get_final_filename() also can provide the final filename. But it only works after cmor.close() is called.
@@ -1132,16 +1170,15 @@ def agcm_to_cmor(
     '''
               
     if timeStr:
-        #print 'Expected CMOR to put this time string in the filename: ' + timeStr 
         s = 'and it did' if timeStr in outfile else 'but it didn\'t'
-        logfile('Expected CMOR to put this time string in the filename: ' + timeStr + ' (' + s + ')')
+        msg('Expected CMOR to put this time string in the filename: ' + timeStr + ' (' + s + ')')
 
     if show_elapsed_time:
         time_stop = time.time()
         t = time_stop - time_start
-        print 'Time for conversion in amor.agcm_to_cmor(): ' + str('%.2f' % t) + ' s (' + str('%.2g' % float(t/60.)) + ' min)'
+        msg('Time for conversion in amor.agcm_to_cmor(): ' + str('%.2f' % t) + ' s (' + str('%.2g' % float(t/60.)) + ' min)')
         
-    print '\n * finished agcm_to_cmor *\n'
+    msg(' * finished agcm_to_cmor * ')
 
 
 
