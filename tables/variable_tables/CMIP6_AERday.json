@@ -1,12 +1,12 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_15Jan2019_18h36m20sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_17Jan2019_21h48m27sUTC.xlsx", 
     "MIP table": "AERday"
   }, 
   "cod": {
     "CMOR Name": "cod", 
     "CMOR Name, any freq": "cod", 
-    "CCCma check": "TBA", 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -42,7 +42,7 @@
   "maxpblz": {
     "CMOR Name": "maxpblz", 
     "CMOR Name, any freq": "maxpblz", 
-    "CCCma check": "TBA", 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -78,7 +78,7 @@
   "minpblz": {
     "CMOR Name": "minpblz", 
     "CMOR Name, any freq": "minpblz", 
-    "CCCma check": "TBA", 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 

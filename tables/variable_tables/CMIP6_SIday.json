@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_15Jan2019_18h36m20sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_17Jan2019_21h48m27sUTC.xlsx", 
     "MIP table": "SIday"
   }, 
   "siconc": {
@@ -266,7 +266,7 @@
     "CCCma diag file": "1d_grid_u", 
     "CCCma units": " m s-1 ", 
     "CCCma optional deck": " ", 
-    "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests area-weighted average; siu_cea = u_ice * fr_iu, where u_ice is ice velocity along i-axis and fr_iu is ice fraction at u grid. 2. Pos-processing: (1) siu_cea / fr_iu (if fr_iu > 0.0, both siu_cea and fr_iu are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing values.", 
+    "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests area-weighted average; siu_cea = u_ice * fr_iu, where u_ice is ice velocity along i-axis and fr_iu is ice fraction at u grid. 2. Post-processing: (1) siu_cea / fr_iu (if fr_iu > 0.0, both siu_cea and fr_iu are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing values.", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 

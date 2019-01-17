@@ -36,7 +36,7 @@
     "experiments": "  piControl (PMIP:1), historical (PMIP:1)"
   }, 
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_15Jan2019_18h36m20sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_17Jan2019_21h48m27sUTC.xlsx", 
     "MIP table": "Emon"
   }, 
   "c13Land": {
@@ -1302,7 +1302,7 @@
   "clwvic": {
     "CMOR Name": "clwvic", 
     "CMOR Name, any freq": "clwvic", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -4614,7 +4614,7 @@
   "lwsrfasdust": {
     "CMOR Name": "lwsrfasdust", 
     "CMOR Name, any freq": "lwsrfasdust", 
-    "CCCma check": null, 
+    "CCCma check": "Not going to provide, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -4650,7 +4650,7 @@
   "lwsrfcsdust": {
     "CMOR Name": "lwsrfcsdust", 
     "CMOR Name, any freq": "lwsrfcsdust", 
-    "CCCma check": null, 
+    "CCCma check": "Not going to provide, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -4686,7 +4686,7 @@
   "lwtoaasdust": {
     "CMOR Name": "lwtoaasdust", 
     "CMOR Name, any freq": "lwtoaasdust", 
-    "CCCma check": null, 
+    "CCCma check": "Not going to provide, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -4722,7 +4722,7 @@
   "lwtoacsaer": {
     "CMOR Name": "lwtoacsaer", 
     "CMOR Name, any freq": "lwtoacsaer", 
-    "CCCma check": null, 
+    "CCCma check": "Not going to provide, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -4758,7 +4758,7 @@
   "lwtoacsdust": {
     "CMOR Name": "lwtoacsdust", 
     "CMOR Name, any freq": "lwtoacsdust", 
-    "CCCma check": null, 
+    "CCCma check": "Not going to provide, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -6378,7 +6378,7 @@
   "od443dust": {
     "CMOR Name": "od443dust", 
     "CMOR Name, any freq": "od443dust", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -6486,7 +6486,7 @@
   "od865dust": {
     "CMOR Name": "od865dust", 
     "CMOR Name, any freq": "od865dust", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -10122,7 +10122,7 @@
   "tntrlcs": {
     "CMOR Name": "tntrlcs", 
     "CMOR Name, any freq": "tntrlcs", 
-    "CCCma check": null, 
+    "CCCma check": "TBA, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -10194,7 +10194,7 @@
   "tntrscs": {
     "CMOR Name": "tntrscs", 
     "CMOR Name, any freq": "tntrscs", 
-    "CCCma check": null, 
+    "CCCma check": "TBA, Jason", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
