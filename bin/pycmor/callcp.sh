@@ -16,6 +16,9 @@ vtabdir='../ncconv/tables/variable_tables'
 # Time chunk to process
 chunk='5201_5201'
 
+# Set up the environement for this runid 
+. /home/$user/PRODUCTION/$runid/env_setup_file
+
 # Define the (normally) local run DATABASE which contains the files
 export DATAPATH_DB=/space/hall2/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall2/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp2.db
 echo DATAPATH_DB=$DATAPATH_DB

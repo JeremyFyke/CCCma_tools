@@ -30,7 +30,6 @@ EOF
 echo "You should now:"
 echo "  cd $WRK_DIR"
 echo "  source path_export.sh"
-echo "  source activate CMOR  [if this environment isn't already activated in the shell session]"
 echo "and then edit callcp.sh as needed and execute."
 
 
