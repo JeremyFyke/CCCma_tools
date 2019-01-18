@@ -303,6 +303,13 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                     if optdeck:
                         if optdeck in ['degctok']: d['cccunits'] = 'K'
               
+                if os.path.exists(amor.logfile):  
+                    #os.system('rm ' + amor.logfile)  # remove previous amor.py logfile if it exists
+                    filestat = os.stat(amor.logfile)
+                    #ts = filestat.st_mtime # UTC
+                    ts = filestat.st_ctime # local time
+                    os.system( 'mv ' + amor.logfile + ' ' + amor.logfile + '_' + datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S') )
+             
                 amor.agcm_to_cmor(**d)
 
             except Exception as exc:
@@ -319,7 +326,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
         if os.path.exists(file4cmor):
             # Move input file (diag time series file) to a subdir, just to tidy up the working dir
-            cmor_files_dir = './cmor_input_files'
+            cmor_files_dir = './input_files'
             if not os.path.exists(cmor_files_dir): os.makedirs(cmor_files_dir)
             os.system('mv ' + file4cmor + ' ' + cmor_files_dir)
 

@@ -86,7 +86,7 @@ print 'Using cccma_py version: ' + cccma_py.__file__
 ###############################################################################
 # Stuff for error logging
 
-logfile_dir = '.'
+logfile_dir = './amor_logs'
 if not os.path.isdir(logfile_dir): os.makedirs(logfile_dir)
 logfile = os.path.join(logfile_dir, 'amor.log') # full path to logfile
 '''
@@ -890,7 +890,7 @@ def agcm_to_cmor(
     
     # Allow subsetting of times. This is just for testing.
     subset_times = None    # retain all times in the input file
-    subset_times = np.arange(5)    
+    #subset_times = np.arange(5)    
     #subset_times = np.arange(2,17)        
     
     a = dv['field']
@@ -1123,7 +1123,7 @@ def agcm_to_cmor(
 
             if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
             if ccchistory == "None": ccchistory = None
-            misval = 1.e20
+            misval = 1.e20 # seems that CMOR will set this automatically and override any value we specify here. Remove this?
             d = {
                 'original_name'     : cccvar
             ,   'history'           : ccchistory
