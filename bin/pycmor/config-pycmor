@@ -10,7 +10,7 @@ while [ -d wrk${dirver} ]; do
 done
 
 CWD=`pwd`
-NCCONV_DIR=$CWD/ncconv
+NCCONV_DIR=$CWD
 WRK_DIR=wrk${dirver}
 mkdir $WRK_DIR
 cd $WRK_DIR
