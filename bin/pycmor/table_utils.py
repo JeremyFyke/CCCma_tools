@@ -76,6 +76,13 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             os.rmdir(cmortab_logdir) 
         os.makedirs(cmortab_logdir)
 
+    if os.path.exists(amor.logfile):  
+        #os.system('rm ' + amor.logfile)  # remove previous amor.py logfile if it exists
+        filestat = os.stat(amor.logfile)
+        #ts = filestat.st_mtime # UTC
+        ts = filestat.st_ctime # local time
+        os.system( 'mv ' + amor.logfile + ' ' + amor.logfile + '_' + datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S') )
+
     # We (optionally) only want to process the variables listed in the
     # cmorvars argument (default is to do all). To achieve this, create
     # a generator with only the rows containing 'cmorvars', if it is defined
@@ -302,13 +309,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                     # or, the opt deck determines the units?
                     if optdeck:
                         if optdeck in ['degctok']: d['cccunits'] = 'K'
-              
-                if os.path.exists(amor.logfile):  
-                    #os.system('rm ' + amor.logfile)  # remove previous amor.py logfile if it exists
-                    filestat = os.stat(amor.logfile)
-                    #ts = filestat.st_mtime # UTC
-                    ts = filestat.st_ctime # local time
-                    os.system( 'mv ' + amor.logfile + ' ' + amor.logfile + '_' + datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S') )
              
                 amor.agcm_to_cmor(**d)
 
