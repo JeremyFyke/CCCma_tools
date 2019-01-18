@@ -83,7 +83,13 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
 
     # Load the grid dimension data from NEMO time-series (cccts file) using xarray
     # Actual data and times will be read later
+    #   - Before progressing make sure there isn't a cached dr lying around.
+    #     Instead of doing this, we could instead do some explicit garbage 
+    #     collecting when a cmor exception is thrown, but this will work for now
     dr = xr.open_dataset(cccts, decode_times=False)
+    if not cccvar in dr.variables: 
+        dr.close()
+        dr = xr.open_dataset(cccts, decode_times=False)
 
     # One way to figure out the dimensionality
     ndim=len(dr.coords)
