@@ -28,8 +28,47 @@ echo DATAPATH_DB=$DATAPATH_DB
 
 # Specify output path (this will contain the directory structure and output netcdf files produced by CMOR)
 outpath='output'
-#outpath=/space/hall2/sitestore/eccc/crd/ccrn/users/rja001/netcdf_conversion/$CMOR_WRK_DIR  
+#outpath=/space/hall2/sitestore/eccc/crd/ccrn/users/rja001/netcdf_conversion/$CMOR_WRK_DIR/output
 
 cmor_table='Amon'
 pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -c 'tas'
+
+atmos_tables_mon='Amon AERmon AERmonZ CFmon Emon EmonZ LImon Lmon'
+
+for cmor_table in $atmos_tables_mon
+do
+  echo $cmor_table
+  #pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath
+done
+
+
+# cmor tables organized by frequency of output
+cmor_tables_subhr='         CFsubhr Esubhr'
+cmor_tables_1hr='           AERhr E1hr'
+cmor_tables_1hrClimMon='    E1hrClimMon'
+cmor_tables_3hr='           3hr CF3hr E3hr E3hrPt'
+cmor_tables_6hr='           6hrLev 6hrPlev 6hrPlevPt E6hrZ'
+
+cmor_tables_day='           AERday CFday day Eday EdayZ Oday SIday'
+
+cmor_tables_mon='           AERmon AERmonZ Amon CFmon Emon EmonZ ImonAnt ImonGre LImon Lmon Omon SImon'
+cmor_tables_monClim='       Oclim'
+
+cmor_tables_yr='            Eyr IyrAnt IyrGre Oyr'
+
+cmor_tables_decadal='       Odec'
+
+cmor_tables_fx='            AERfx Efx fx IfxAnt IfxGre Ofx'
+
+# for sub-daily, all tables are atmos
+atmos_tables_day='AERday CFday day Eday EdayZ'
+atmos_tables_mon='AERmon AERmonZ Amon CFmon Emon EmonZ LImon Lmon'
+atmos_tables_yr='Eyr'
+
+
+for cmor_table in $atmos_tables_mon
+do
+  echo $cmor_table 
+  #pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath
+done
 

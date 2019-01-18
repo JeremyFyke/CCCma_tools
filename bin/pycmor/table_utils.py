@@ -76,6 +76,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             os.rmdir(cmortab_logdir) 
         os.makedirs(cmortab_logdir)
 
+    amor.logfile = os.path.join(amor.logfile_dir, 'amor_' + cmor_table + '.log') 
     if os.path.exists(amor.logfile):  
         #os.system('rm ' + amor.logfile)  # remove previous amor.py logfile if it exists
         filestat = os.stat(amor.logfile)
@@ -326,7 +327,8 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
         if os.path.exists(file4cmor):
             # Move input file (diag time series file) to a subdir, just to tidy up the working dir
-            cmor_files_dir = './input_files'
+            #cmor_files_dir = './input_files'
+            cmor_files_dir = os.path.join( os.path.split(outpath.rstrip('/'))[0], 'input' )
             if not os.path.exists(cmor_files_dir): os.makedirs(cmor_files_dir)
             os.system('mv ' + file4cmor + ' ' + cmor_files_dir)
 
@@ -350,8 +352,29 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             
         # Clint: code to parse the logfiles could go here
         
-        
-
+    
+    if True:
+        # quick summary of info for amor.py
+        with open(amor.logfile, 'r') as f:
+            w = f.read()
+            l = w.split('\n')
+            l = [s for s in l if 'Output file' in s]
+            n_output = len(l) # number of output netcdf files produced
+        lw = []
+        lw += ['no. of variables attempted:     ' + str(num_vars_to_convert)]
+        lw += ['no. of netcdf files produced:   ' + str(n_output) + ' (by amor.py)']
+        #fmt = '%.1f'
+        fmt = '%i'
+        lw += ['    ' + str(fmt % float(100*n_output/num_vars_to_convert)) + '% of all variables attempted in CMOR table ' + cmor_table]
+        lw += ['    ' + str(fmt % float(100*n_output/nrows)) + '% of variables with defined diag files in CMOR table ' + cmor_table]
+        lw += ['defined diag files:             ' + str(nrows)]
+        lw += ['undefined diag files:           ' + str(diagf_ndef)]
+        lw += ['optional deck problems:         ' + str(optdeck_pbl)]
+        lw += ['not found:                      ' + str(notfound)]
+        lw = ['Summary of conversion attempts for CMOR table ' + cmor_table + ':'] + [' '*4 + s for s in lw]
+        border = '*'*60
+        lw = ['\n' + border] + lw + [border]
+        amor.msg('\n'.join(lw))
 
 
 def access_file(fn, logfile):

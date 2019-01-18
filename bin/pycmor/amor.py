@@ -86,9 +86,12 @@ print 'Using cccma_py version: ' + cccma_py.__file__
 ###############################################################################
 # Stuff for error logging
 
+# Default location and name for logfile (but the calling script could change it if desired)
 logfile_dir = './amor_logs'
-if not os.path.isdir(logfile_dir): os.makedirs(logfile_dir)
+if not os.path.isdir(logfile_dir): os.makedirs(logfile_dir) 
+logfile = 'amor.log'    # default name for logfile
 logfile = os.path.join(logfile_dir, 'amor.log') # full path to logfile
+
 '''
 logfile = logfile written by code in amor.py, to catch info & errors about what
 happens here. Not the same as cmor_logfile in agcm_to_cmor(), which is to catch
@@ -108,7 +111,7 @@ def msg(w, excep=False):
     if write_logfile: 
         # Append to logfile.
         # If we don't want to see the results of previous calls, the calling 
-        # program can remove the logfile. 
+        # program can remove the logfile.
         with open(logfile, 'a') as f:
             f.write(w + '\n')
     if excep:
