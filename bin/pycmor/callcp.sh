@@ -21,5 +21,8 @@ export DATAPATH_DB=/space/hall2/sitestore/eccc/crd/ccrn/users/$user/$runid/datap
 echo DATAPATH_DB=$DATAPATH_DB
 
 cmor_table='Amon'
-pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk
+pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -c 'tas'
+cmor_table='Omon'
+pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -c 'thetao uo vo obvfsq'
+
 
