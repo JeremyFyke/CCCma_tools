@@ -14,8 +14,8 @@ setup_and_run:
         - source activate CMOR
         - ./callcp.sh
         - OUTFILES=$(find ./CMIP6/ -name '*.nc')
-        - (if [[ $OUTFILES != 'thetao' ]]; then exit -1; fi)
-        - (if [[ $OUTFILES != 'vo' ]];     then exit -1; fi)
-        - (if [[ $OUTFILES != 'uo' ]];     then exit -1; fi)
-        - (if [[ $OUTFILES != 'obvfsq' ]]; then exit -1; fi)
-        - (if [[ $OUTFILES != 'tas' ]];    then exit -1; fi)
+        - (if [[ $OUTFILES != *'thetao'* ]]; then exit -1; fi)
+        - (if [[ $OUTFILES != *'vo'*     ]]; then exit -1; fi)
+        - (if [[ $OUTFILES != *'uo'*     ]]; then exit -1; fi)
+        - (if [[ $OUTFILES != *'obvfsq'* ]]; then exit -1; fi)
+        - (if [[ $OUTFILES != *'tas'*    ]]; then exit -1; fi)
