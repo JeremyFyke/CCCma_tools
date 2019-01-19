@@ -4,8 +4,10 @@ before_script:
 
 stages:
     - run_pycmor
-    - check_files
-run_pycmor:
+    - test_output
+
+setup_and_run:
+    stage: run_pycmor
     script:
         - bin/pycmor/config-pycmor-ci
         - cd wrk01
@@ -14,6 +16,7 @@ run_pycmor:
         - ./callcp.sh
 
 check_files:
+    stage: test_output
     script:
         - cd wrk01
         - OUTFILES=$(find ./CMIP6/ -name '*.nc')
