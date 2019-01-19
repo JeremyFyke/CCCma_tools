@@ -19,7 +19,7 @@ import traceback
 
 def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
                  positive='down', user_f='cccma_user_input.json', ccchistory=None,
-                 ccccomment=None, strictfail_in = False):
+                 ccccomment=None, strictfail_in = False, cmor_logfile=None):
     """Read a CCCma timeseries, define grids, and pass to CMOR
 
        Inputs:
@@ -48,11 +48,21 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
     # CMOR tables location and setup
-    cmor.setup(inpath='cmip6-cmor-tables/Tables',netcdf_file_action=cmor.CMOR_REPLACE_4)
+    d = {
+        'inpath'                : 'cmip6-cmor-tables/Tables'
+    ,   'netcdf_file_action'    : cmor.CMOR_REPLACE_4
+    }
+    # if log file defined and has a unicode string name set into cmor
+    if cmor_logfile:
+        if isinstance(cmor_logfile, (str, unicode)):
+            d.update({'logfile' : cmor_logfile})
+        else:
+            print("cmor log filename must be a unicoded string...")
+            print("\tsending cmor output to stdout")
+    cmor.setup(**d)
 
     # Define user json file
     cmor.dataset_json(user_f)
-    #cmor.dataset_json("common_user_input.json")
 
     tables = []
     a = cmor.load_table("CMIP6_grids.json")
@@ -74,10 +84,21 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
         print exc
         raise ValueError("Could not open NEMO mesh_mask file: {}".format(nemo_grid_file))
 
+    # Load the grid dimension data from NEMO time-series (cccts file) using xarray
+    # Actual data and times will be read later
+    #   - Before progressing make sure there isn't a cached dr lying around.
+    #     Instead of doing this, we could instead do some explicit garbage
+    #     collecting when a cmor exception is thrown, but this will work for now
+
     # Load the variable into the 'nmor_var' class which contains the xarray dataset and additional
     # grid information
+    # ashao: @Clint I wonder now because if because I'm constructing a new variable if we'll still
+    # run into the xarray issue. Was there a repeatable case?
     dr = nmor_var(cccts,cccvar)
     dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z)
+    if not cccvar in dr.vardata.variables:
+        dr.vardata.close()
+        dr.vardata = xr.open_dataset(cccts, decode_times=False)
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Define grid & variable using CMOR table properties

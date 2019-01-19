@@ -17,9 +17,12 @@ import json
 import os
 import glob
 import nmor
+import amor
+import shutil
 import traceback
 import subprocess
-
+import datetime
+import cftime 
 def get_vartab(vtabdir, cmor_table):
     """ 
         load the desired variable json table
@@ -38,28 +41,52 @@ def get_vartab(vtabdir, cmor_table):
         table = json.load(jsf)
     return table
 
-def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc'):
+def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
+                    use_cmorvar_logfile=False):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:
-        tab_dat    (dict) : nested dict containing dict for each variable row in the table
-        runid      (str)  : the runid being converted
-        cmor_table (str)  : the cmor table to process
-        cmorvars   (list) : optional list of cmor variable names to process
-        nemo_mesh_mask_file (str) : The name of a saved nemo mesh mask file to use.
+        tab_dat             (dict)  : nested dict containing dict for each variable row in the table
+        runid               (str)   : the runid being converted
+        cmor_table          (str)   : the cmor table to process
+        cmorvars            (list)  : optional list of cmor variable names to process
+        nemo_mesh_mask_file (str)   : The name of a saved nemo mesh mask file to use.
+        use_cmorvar_logfile (bool)  : if set to True, stores individual CMOR logs in 'cmor_logs' directory
      
     Outputs:
         stderr/stdout from CMOR
         A logfile detailing failures & stats with prefix 'pycmore-driver-log_'.
     """
 
-    # Open a logfile, and ints for stats on failures
-    logfile     = open('pycmor-driver-log_' + runid + '_' + cmor_table + '.log',"w")
-    diagf_ndef  = 0
-    optdeck_pbl = 0
-    notfound    = 0
-    hardfail    = 0
-    nrows       = 0
+    # define log dirs and files
+    pycmor_logfile  = 'pycmor-driver-log_{}_{}.log'.format(runid,cmor_table)
+    cmor_logdir     = 'cmor_logs'
+    cmortab_logdir  = os.path.join(cmor_logdir, cmor_table)
+    pycmor_logfile  = open(pycmor_logfile,"w")
+
+    # init stats and lists to track what happens 
+    diagf_ndef      = 0
+    ndiag_ncheck    = 0
+    tsvar_ndef      = 0
+    optdeck_pbl     = 0
+    notfound        = 0
+    hardfail        = 0
+    nrows           = 0
+    no_excpt        = 0
+    ndiag_ncheck_vars   = []
+    tsvar_ndef_vars     = []
+    optdeck_pbl_vars    = []
+    notfound_vars       = []
+    hardfail_vars       = []    # could be split into CMOR fails and other fails
+    no_excpt_vars       = []
+
+    # create clean log dir for this table
+    if use_cmorvar_logfile:
+        if os.path.isdir(cmortab_logdir): 
+            old_logs = os.listdir(cmortab_logdir)
+            for f in old_logs: os.remove(os.path.join(cmortab_logdir,f))
+            os.rmdir(cmortab_logdir) 
+        os.makedirs(cmortab_logdir)
 
     # We (optionally) only want to process the variables listed in the
     # cmorvars argument (default is to do all). To achieve this, create
@@ -67,10 +94,14 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     if cmorvars:
         tab_dat = { var : tab_dat[var] for var in cmorvars }
 
+    # remove _metadata_ row
+    if '_metadata_' in tab_dat: tab_dat.pop('_metadata_')
+    num_vars_to_convert = len(tab_dat)
+    print("Attempting to convert {} variables from CMOR table {}".format(num_vars_to_convert, cmor_table))
+
     # Loop over each row in the table, and try to do the CMORization
-    for var, row in tab_dat.iteritems():
-        # skip '_metadata_' row
-        if var == '_metadata_': continue
+    #   - iterator is sorted to perserve alphabetical order
+    for var, row in sorted( tab_dat.iteritems() ): 
         nrows+=1
 
         # Control prints to stdout
@@ -86,8 +117,17 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         if diagfile:
             diagfile = diagfile.replace(' ','').lower() 
         else:
+            # check if there is a value for 'CCCma check'
+            if not row['CCCma check'] or not row['CCCma check']:
+                log_txt         =  "Diag file not defined for {} and no text in 'CCCma Check'\n".format(var)
+                log_txt         += "\tAre we providing this variable?\n\n"
+                ndiag_ncheck    += 1
+                ndiag_ncheck_vars.append(var)
+            else:
+                log_txt = "Diag file not defined for {}. 'CCCma Check': {}\n\n".format(var,row['CCCma check'])
+
             # update stats and skip
-            logfile.write("Diag file not defined for {}\n\n".format(var))
+            pycmor_logfile.write(log_txt) 
             diagf_ndef  += 1
             nrows       -= 1
             continue
@@ -100,15 +140,17 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             tsvars_L    = [ v.lower() for v in tsvars ]      # lower case needed in order to access files.
         else:
             # update stats and skip
-            logfile.write("TS var name not defined for {}\n\n".format(var))
-            diagf_ndef  += 1
+            pycmor_logfile.write("TS var name not defined for {}\n\n".format(var))
+            tsvar_ndef  += 1
             nrows       -= 1
+            tsvar_ndef_vars.append(var)
             continue
 
         # Test if there is an optional deck, and apply it if it exists.
         pfx='sc_{runid}_{chunk}_{diagfile}'.format(runid=runid, 
                                                    diagfile=diagfile,
                                                    chunk=chunk)
+
         optdeck=row['CCCma optional deck'].strip() if row['CCCma optional deck'] else None # The CCCma deck
         inv=' '.join(tsvars_L)  # space separated input TS vars (lower case for access purposes)
         out='derived'           # Output suffix
@@ -123,20 +165,26 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
             # call optional deck and verify that the output file was created
             try: 
+                file4cmor=pfx + '_' + out           # filename of the output produced by the optional deck
+                # if previous file used by cmor has the same name, remove it
+                # to ensure its not accidentally used.
+                if os.path.exists(file4cmor):
+                    os.system('rm ' + file4cmor)    
                 subprocess.call(args)
-                file4cmor=pfx + '_' + out
                 if not os.path.exists(file4cmor):
-                    logfile.write("Failed to produce output from optional deck {} for variable {}\n".format(optdeck,var))
+                    pycmor_logfile.write("Failed to produce output from optional deck {} for variable {}\n".format(optdeck,var))
                     optdeck_pbl += 1
+                    optdeck_pbl_vars.append(var)
                     continue 
             except OSError as e:
                     err_str  = "Failed to run the optional deck {} for CMOR var {}\n".format(optdeck,var)
                     err_str += "\tBe sure to confirm the deck is in the ncconv bin directory and is an executable"
-                    logfile.write(err_str+"\n\n")
+                    pycmor_logfile.write(err_str+"\n\n")
                     print(err_str)
                     print("Error output:")
                     print(traceback.format_exc())
                     optdeck_pbl += 1
+                    optdeck_pbl_vars.append(var)
                     continue
 
         elif (not optdeck) and (len(tsvars) == 1):
@@ -144,9 +192,10 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             file4cmor=pfx + '_' + inv            
         elif (not optdeck) and (len(tsvars) > 1):
             # There should not be mulitple input variables without an optional deck
-            logfile.write("Multiple input variables defined for {}, but no optional deck.\n".format(var))
-            logfile.write("\t input vars: {}.... skipping\n\n".format(inv))
+            pycmor_logfile.write("Multiple input variables defined for {}, but no optional deck.\n".format(var))
+            pycmor_logfile.write("\t input vars: {}.... skipping\n\n".format(inv))
             optdeck_pbl += 1
+            optdeck_pbl_vars.append(var)
             continue
 
 
@@ -160,6 +209,14 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         modeling_realm=row['modeling_realm']  # realm of the current variable
 
 
+        if use_cmorvar_logfile:
+            # define variable specific log file
+            cmor_logfile = "{}_cmor.log".format(var)
+            cmor_logfile = os.path.join(cmortab_logdir, cmor_logfile)
+        else:
+            # print CMOR warnings and errors to stdout
+            cmor_logfile    = None
+
         # Call CMOR, either for AGCM or NEMO related variables
         if modeling_realm in orealms:
         # OCEAN VARS DONE HERE
@@ -169,17 +226,18 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # Otherwise, we need to try and access the file now.
             if not optdeck:
                 file4cmor=file4cmor + '.nc'
-                result = access_file(file4cmor, logfile)
+                result = access_file(file4cmor, pycmor_logfile)
                 if result == 1:
                     # The file was not accessed successfully.
                     print 'failed to access {}'.format(file4cmor)  
                     notfound+=1
+                    notfound_vars.append(var)
                     continue
-                    
+
             # find the NEMO mesh mask file
 
             if not os.path.exists(nemo_mesh_mask_file):
-                result = access_file(nemo_mesh_mask_file, logfile)
+                result = access_file(nemo_mesh_mask_file, pycmor_logfile)
                 if result == 1:
                     # The file was not accessed successfully.
                     print 'failed to access {}'.format(nemo_mesh_mask_file)  
@@ -191,7 +249,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
                 # create user table and get name of generated json file
                 user_f, setusertab_err = create_user_table(runid, row) 
-                logfile.write(setusertab_err)
+                pycmor_logfile.write(setusertab_err)
 
                 # call nemo_to_cmor with args from the variable table
                 nmor.nemo_to_cmor('CMIP6_' + cmor_table + '.json', 
@@ -203,14 +261,17 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                              positive='down',
                              user_f=user_f,
                              ccchistory=str(row['CCCma optional deck']),
-                             ccccomment=str(row['CCCma NetCDF comment'])
+                             ccccomment=str(row['CCCma NetCDF comment']),
+                             cmor_logfile=cmor_logfile
                             )
+                no_excpt += 1
 
             except Exception as exc:
                 print traceback.format_exc()
                 print exc
-                logfile.write("CMOR exception on " + var + "\n\n")
+                pycmor_logfile.write("CMOR exception on " + var + "\n\n")
                 hardfail+=1
+                hardfail_vars.append(var)
 
         elif modeling_realm in arealms:
         # AGCM VARS DONE HERE
@@ -219,31 +280,128 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # the ouput file locally, and it is named in file4cmor.
             # Otherwise, we need to try and access the file now.
             if not optdeck:
-                result = access_file(file4cmor, logfile)
+                result = access_file(file4cmor, pycmor_logfile)
                 if result == 1:
                     # The file was not accessed successfully.
                     print 'failed to access {}'.format(file4cmor)  
                     notfound+=1
+                    notfound_vars.append(var)
                     continue
 
-            # James to insert here...
+            print 'accessed file: ' + file4cmor
+            #print os.getcwd()
 
-            # amor.agcm_to_cmor(...)
-            print "Passing on AGCM processing cmorizing, which is yet to be implemented."
+            try: 
+            # This try-except block will print any errors
+            # but prevent the code from stopping due to an
+            # error in one variable
+
+                # create user table and get name of generated json file
+                user_f, setusertab_err = create_user_table(runid, row) 
+                pycmor_logfile.write(setusertab_err)
+                
+                # call agcm_to_cmor with args from the variable table
+                d = {
+                    'cmortable'     : 'CMIP6_' + str(cmor_table) + '.json'
+                ,   'cmorvar'       : str(var)
+
+                ,   'cccunits'      : str(row['units'])
+                ,   'cccts'         : str(file4cmor)
+                ,   'cccvar'        : str(tsvars[0])
+
+                ,   'positive'      : 'down'
+                ,   'dimensions'    : str(row['dimensions'])
+
+                ,   'user_f'        : str(user_f)
+                ,   'ccchistory'    : str(row['CCCma optional deck'])
+                ,   'ccccomment'    : str(row['CCCma comment'])
+                
+                ,   'cmor_logfile'  : cmor_logfile
+                }
+                
+                if True:
+                    # should remove this later? 
+                    # correct info should in the spreadsheet
+                    # or, the opt deck determines the units?
+                    if optdeck:
+                        if optdeck in ['degctok']: d['cccunits'] = 'K'
+              
+                amor.agcm_to_cmor(**d)
+                no_excpt += 1
+
+            except Exception as exc:
+                print traceback.format_exc()
+                print exc
+                pycmor_logfile.write("CMOR exception on " + var + "\n\n")
+                hardfail+=1            
+                hardfail_vars.append(var)
 
         else:
             # Don't recognize the realm
-            print "Realm {} not known by pycmor".format(modeling_realm)
-            notfound+=1
+            print("Realm {} not known by pycmor".format(modeling_realm))
+            logtxt  = "Defined realm for {} is unknown by pycmor: {}\n\n".format(var,modeling_realm)
+            hardfail+=1
+            hardfail_vars.append(var)
+            pycmor_logfile.write(logtxt)
 
-    stats='\n-----------------------------------------\n'
-    stats+='undefined diag files:           {diagf_ndef}\n\n'.format(diagf_ndef=diagf_ndef)
-    stats+='nrows with defined diag files:  {nrows}\n'.format(nrows=nrows)
-    stats+='optional deck pblms:            {optdeck_pbl}\n'.format(optdeck_pbl=optdeck_pbl)
-    stats+='not found:                      {notfound}\n'.format(notfound=notfound) 
-    stats+='hard fails:                     {hardfail}\n'.format(hardfail=hardfail)
-    logfile.write(stats)
-    logfile.close()
+    stats   =  '\n-----------------------------------------\n'
+    stats   += 'pycmor stats:\n'
+    stats   += '\tno. of variables inspected:           {num_vars_to_convert}\n'.format(num_vars_to_convert=num_vars_to_convert)
+    stats   += '\tno. vars with undefined diag files:   {diagf_ndef}\n\n'.format(diagf_ndef=diagf_ndef)
+
+    stats   += '\tno. vars with undefined diag files AND \n'
+    stats   += '\tw/o CCCma Check:                      {ndiag_ncheck}\n\n'.format(ndiag_ncheck=ndiag_ncheck)
+
+    stats   += '\tAttempted conversions:                {nrows}\n'.format(nrows=nrows)
+    stats   += '\tno. vars with no TS var val:          {tsvar_ndef}\n'.format(tsvar_ndef=tsvar_ndef)
+    stats   += '\toptional deck pblms:                  {optdeck_pbl}\n'.format(optdeck_pbl=optdeck_pbl)
+    stats   += '\tnot found:                            {notfound}\n'.format(notfound=notfound) 
+    stats   += '\thard fails:                           {hardfail}\n\n'.format(hardfail=hardfail)
+    stats   += '\tvars converted w/o exceptions:        {no_excpt}\n'.format(no_excpt=no_excpt)
+
+    if use_cmorvar_logfile:
+        print('\nVariable-specific logfiles with errors & warnings from the CMOR routines are in: {}'.format(cmortab_logdir))
+        stats += summarize_CMOR_output(cmortab_logdir)
+
+    # write stats and close log file
+    pycmor_logfile.write(stats)
+    pycmor_logfile.close()
+
+def summarize_CMOR_output(logdir):
+    """
+        Given the log directory, this function parses the output files from CMOR and 
+        provides useful output to the user. 
+
+        Note: this function assumes that the logfiles are named as ${varname}_*
+        
+        Inputs:
+            logdir  (str)   : directory containing the log files. Note, this function does 
+                              not do a recursive search, so the files must live in this directory.
+
+        Outputs:
+            summary (str)   : summary text about the log files. 
+    """
+    logfiles = os.listdir(logdir)
+        
+    # count how many log files were produced, and determine the distribution of errors and warnings
+    vars_wth_err = []
+    vars_wth_wrn = []
+    for logfile in logfiles:
+        var = logfile.split('_')[0]    # extract variable name
+
+        # check its log for warnings/errors
+        logfile_apath = os.path.join(logdir,logfile) 
+        with open(logfile_apath) as f:
+            lg_txt = f.read()
+        if 'Error:' in lg_txt: vars_wth_err.append(var)
+        if 'Warning:' in lg_txt: vars_wth_wrn.append(var)
+
+    summary =  '\n-----------------------------------------\n'
+    summary += 'CMOR output stats:\n'
+    summary += '\tCMOR logs produced:             {}\n'.format(len(logfiles))
+    summary += '\tNo. logs with CMOR warnings:    {}\n'.format(len(vars_wth_wrn))
+    summary += '\tNo. logs with CMOR errors:      {}\n'.format(len(vars_wth_err))
+    return summary
 
 def access_file(fn, logfile):
     """ Tries to access file fn, and writes errors to logfile
@@ -276,11 +434,16 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
         To Do:
             - Add variable info to table
     """
+    
     err_log = ""
 
-    # define user name
-    user_f_output = "cccma_{runid}_{CMORname}_user_input.json".format(
+    usertab_dir     = "user_tables"                                         # user table directory
+    user_f_output   = "cccma_{runid}_{CMORname}_user_input.json".format(    # user table filename
                         runid=runid, CMORname=vardat['CMOR Name'])
+    user_f_output   = os.path.join(usertab_dir,user_f_output) 
+
+    # create dir for user json files
+    if not os.path.isdir(usertab_dir): os.makedirs(usertab_dir)
 
     # get template data
     with open(user_f_template, 'r') as f:
@@ -295,7 +458,8 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
 
     # write new file
     with open(user_f_output, 'w') as f:
-        json.dump(user_tab,f,indent=2)
+        json.dump(user_tab, f, indent=2, sort_keys=True) # indenting and sorting make the json file readable by humans
+        print 'Wrote file: ' + user_f_output
 
     return user_f_output, err_log
 
@@ -315,6 +479,11 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
         To Do:
             - Add Branch Time info to table
     """
+
+    # define static parent time units and calendar
+    #   - used for branch time meta data
+    prnt_time_units = 'days since 1850-01-01'
+    calendar        = '365_day'
 
     # define trivial key pairs to be replaced in new user table
     #   keys    : user table keys to be replaced
@@ -375,8 +544,23 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
             err_log += "Parent runid {} not found in {}\n".format(parent_runid,exptable)
             err_log += "Failed to set 'parent_experiment_id' and 'parent_variant_label' in user table\n\n"
 
-    # **** ADD BRANCH TIME INFO ***** #
-
+    # set branch time information
+    #   -- get experiment table info 
+    exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
+    exptbl_brncht_chld = runid_dat['Branch Time in Child']
+    
+    #   -- convert to floats
+    tmp = conv_str2date(exptbl_brncht_prnt)
+    flt_brncht_prnt = cftime.date2num(tmp,prnt_time_units,calendar)
+    tmp = conv_str2date(exptbl_brncht_chld)
+    flt_brncht_chld = cftime.date2num(tmp,prnt_time_units,calendar)
+    
+    #   -- set values in updated user table
+    updated_user_tab['parent_time_units']       = prnt_time_units
+    updated_user_tab['calendar']                = calendar
+    updated_user_tab['branch_time_in_parent']   = flt_brncht_prnt
+    updated_user_tab['branch_time_in_child']    = flt_brncht_chld
+    
     #===========================
     # add CCCma specific fields 
     #===========================
@@ -427,3 +611,62 @@ def parse_exptable(exptable):
         # insert into expdict
         expdict[runid] = runid_dict
     return expdict
+
+def conv_str2date(date):
+    """
+        take in a string and convert to cftime datetime object. Accepts dates seperated by "-" or 
+        ":".
+
+        Note:   - this was written because we want to use cftime, which is the time package used
+                  by the maintainers of netCDF (Unidata), but, as of 2019-01-19, it doesn't have
+                  a function to do this.
+
+                - the cftime.datetime object has a value for 'dayofwk' and 'dayofyr', and through 
+                  our construction here, it populates them with default values of -1 and 1. It is
+                  not clear what they do. Nevertheless, they don't seem to affect our date calcs.
+
+        Inputs:
+            date        (str)   : string to be converted
+
+        Outputs:
+            otp_date    (cftime datetime object)    : converted output date
+    """
+
+    # set default error string
+    err_str = "Unsupported date format! {}".format(date)
+        
+    # enforce formatting requirements
+    if "-" in date and ":" in date: 
+        raise ValueError(err_str)
+    elif "-" in date:
+        delim = "-"
+    elif ":" in date:
+        delim = ":"
+    else:
+        raise ValueError(err_str)
+    splt_date = date.split(delim) 
+
+    if len(splt_date) < 3:
+        err_str += "\n\t Expecting a date with year, month, and day"
+        raise ValueError(err_str)
+    if len(splt_date) > 4:
+        err_str += "\n\t Too many fields given. conv_str2date only accepts values for years, months, days, and hours"
+        raise ValueError(err_str)
+    if len(splt_date) == 3:
+        splt_date.append("00")
+    for val,var in zip(splt_date,['year','month','day','hour']):
+        assert not "." in val,"Expecting an integer for {}".format(var) 
+
+    # extract values and assert expectations
+    yr = int(splt_date[0])
+    mn = int(splt_date[1])
+    dy = int(splt_date[2])
+    hr = int(splt_date[3])
+    assert yr > 0,"Years must be positive"
+    assert 1 <= mn <= 12,"Months must be within 1-12"
+    assert 1 <= dy <= 31,"Days must be within 1-31"
+    assert 0 <= hr <= 23,"Hr must be within 0-23"
+    
+    # FINALLY construct cftime datetime object
+    otp_date = cftime.datetime(yr,mn,dy,hr)
+    return otp_date

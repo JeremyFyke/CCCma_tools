@@ -306,5 +306,3 @@ class nmor_var( object ):
         self.cccvar   = cccvar
         self.vardata  = xr.open_dataset(filename, decode_times = False)
         self.set_variable_coords()
-        print("Staggger is: ", self.hor_stagger)
-        print(self.field_type) 

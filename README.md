@@ -15,12 +15,18 @@ including conversion to timeseries, unit conversion, and CMOR-ization.
 
         source activate CMOR
 
-3. Configure a working directory by executing the script: 
+3. Change into the ncconv repo
 
-        ncconv/bin/pycmor/config-pycmor
+        cd ncconv
 
-4. Finally, follow the instructions to:
+4. Configure a working directory by executing the script: 
+
+        bin/pycmor/config-pycmor
+
+5. Finally, follow the instructions to:
   - modify your PATH to include the ncconv/bin and ncconv/bin/pycmor dirs
+    - this can be done by sourcing the `path_export.sh` file that gets placed in working 
+      directory after you call the `config-pycmor` script.
   - Edit the `callcp.sh` script, defining parameters as appropriate and execute.
   - ensure cmor table directory is correctly set in callcp.sh (`ncconv/cmor_tools/cmip6-cmor-tables`)
   - ensure the correct database is set in callcp.sh 
@@ -40,8 +46,10 @@ including conversion to timeseries, unit conversion, and CMOR-ization.
 
 This script will:
 
-- create a new working directory (`WRK[09][0-9]`) and:
-  - link in the pycmor utilities from "`ncconv/bin/pycmor/*`" to `WRK_DIR`
+- create a new working directory (`wrk[09][0-9]`) and:
   - link in the CMOR table directory (`ncconv/cmor_tools/cmip6-cmor-tables/`)
   - link in the default user json file to `WRK_DIR` (`ncconv/tables/cccma_user_input.json`)
-  - link in the experiment table to `WRK_DIR` (`ncconv/cmip6_experiments/cmip6_experiment.txt`) 
+  - clones in the latest experiment table to `WRK_DIR` (`ncconv/cmip6_experiments/cmip6_experiment.txt`) 
+  - log what commit hash for `ncconv` was used when the `config-pycmor` was ran
+  - creates `path_export.sh` file, which can be sourced to include `ncconv/bin` and `ncconv/bin/pycmor` dirs
+    in your `$PATH` var.
