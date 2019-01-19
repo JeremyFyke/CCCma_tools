@@ -11,7 +11,7 @@
 """
 import cmor
 import nmor_types
-
+from nmor_types import nmor_var
 import xarray as xr
 import numpy as np
 import warnings
@@ -39,6 +39,7 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
           CMOR output is written to stdout/stderr
           If successfull, the CMORized file will appear in the CMIP6 directory.
     """
+    nmor_types
     global strictfail
     strictfail = strictfail_in
     misval = -1.e20 # Set the missing value to use for masked variable
@@ -57,7 +58,6 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     a = cmor.load_table("CMIP6_grids.json")
     tables.append(a)
     tables.append(cmor.load_table(cmortable))
-    #print 'Tables ids:', tables
 
     cmor.set_table(tables[0])
 
@@ -66,8 +66,9 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Load the NEMO grid definition file
     try:
+        print(nemo_grid_file)
         nemo_grid = xr.open_dataset(nemo_grid_file)
-        nemo_grid = strip_extra_row_cols(nemo_grid)
+        nemo_grid = strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False)
     except Exception as exc:
         print traceback.format_exc()
         print exc
@@ -75,8 +76,8 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
 
     # Load the variable into the 'nmor_var' class which contains the xarray dataset and additional
     # grid information
-    dr = nmor_var(cccts)
-    dr.vardata = strip_extra_row_cols(dr.vardata)
+    dr = nmor_var(cccts,cccvar)
+    dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z)
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Define grid & variable using CMOR table properties
@@ -85,24 +86,26 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     # For the NEMO tripolar grid we need to define the index axes first, and
     # then define the actual grid with 2D lon/lat using cmor.grid.
 
-    if d.has_x:
-        lon_coords = dr.vardata.nav_lon.values
+    if dr.has_x:
+        lon_coords = np.mod(dr.vardata.nav_lon.values,360.)
         x = dr.vardata.x.values
         ilon = cmor.axis(table_entry= 'i_index',
                          units= '1', coord_vals=x)
     if dr.has_y:
-        lat_coords = dr.nav_lat.values
+        lat_coords = dr.vardata.nav_lat.values
         y = dr.vardata.y.values
         ilat = cmor.axis(table_entry= 'j_index',
                          units= '1', coord_vals=y)
     if dr.has_x and dr.has_y:
         # Data contains x & y dimensions and grid needs to be defined
-        grid_id = cmor.grid([ilat, ilon], lat_coords, lon_coords)
+        lat_vertices, lon_vertices = dr.calc_vertices(nemo_grid)
+        lon_vertices = np.mod(lon_vertices,360)
+        grid_id = cmor.grid([ilat, ilon], lat_coords, lon_coords, lat_vertices, lon_vertices)
 
     # Time axis
     cmor.set_table(tables[1]) # the actual CMOR table being used, e.g. Omon
     itime = cmor.axis(table_entry='time',
-                      units=dr.time_counter.units)
+                      units=dr.vardata.time_counter.units)
 
     if dr.has_z:
         # Note here that the bottom level of all files is identically 0.
@@ -116,6 +119,9 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
         idep = cmor.axis(table_entry='depth_coord',
                          units='m', coord_vals=depth_coords,
                          cell_bounds=cell_bounds)
+    else: # No z coordinate so reset the default 'positive' value to None
+        positive = None
+
 
     if   dr.field_type == '3d':
         axes=[itime, idep, grid_id]
@@ -126,6 +132,7 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
 
     if ccccomment == "None": ccccomment = None                      # needed incase a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
+
     varid = cmor.variable(cmorvar, units, axes, positive=positive,
                           original_name=cccvar, history=ccchistory,
                           comment=ccccomment, missing_value=misval)
@@ -144,7 +151,7 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
 def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zvar = 'z', xidx = [0,361],
                           yidx = [0,291], zidx = [0, 46] ):
     """
-    Given an xarray object, strip out the leftmost and rightmost columns and bottom row of the data for
+    <F5>Given an xarray object, strip out the leftmost and rightmost columns and bottom row of the data for
     2d and 3d files
 
     Inputs:
@@ -165,11 +172,11 @@ def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zva
     # Create the dictionary of indexers to retain
     retain_idx = {}
     if has_x:
-        retain_idx[xvar] = [ x for x in range(0,len(data[xvar])) if x not in xidx )) ]
+        retain_idx[xvar] = [ x for x in range(0,len(data[xvar])) if x not in xidx ]
     if has_y:
-        retain_idx[yvar] = [ y for y in range(0,len(data[yvar])) if y not in yidx )) ]
+        retain_idx[yvar] = [ y for y in range(0,len(data[yvar])) if y not in yidx ]
     if has_z:
-        retain_idx[zvar] = [ z for z in range(0,len(data[zvar])) if z not in zidx )) ]
+        retain_idx[zvar] = [ z for z in range(0,len(data[zvar])) if z not in zidx ]
 
     return data.isel(**retain_idx)
 
