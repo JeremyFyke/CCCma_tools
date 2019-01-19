@@ -8,6 +8,8 @@ stages:
 
 setup_and_run:
     stage: run_pycmor
+    artifacts:
+        - untracked: true
     script:
         - bin/pycmor/config-pycmor-ci
         - cd wrk01
@@ -17,6 +19,8 @@ setup_and_run:
 
 check_files:
     stage: test_output
+    dependencies:
+        - setup_and_run
     script:
         - cd wrk01
         - OUTFILES=$(find ./CMIP6/ -name '*.nc')
