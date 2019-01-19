@@ -78,6 +78,7 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     try:
         print(nemo_grid_file)
         nemo_grid = xr.open_dataset(nemo_grid_file)
+        # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound for the depth cordinate
         nemo_grid = strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False)
     except Exception as exc:
         print traceback.format_exc()
@@ -87,7 +88,10 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     # Load the variable into the 'nmor_var' class which contains the xarray dataset and additional
     # grid information
     dr = nmor_var(cccts,cccvar)
-    dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z)
+    dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var)
+    if not cccvar in dr.vardata.variables:
+        dr.vardata.close()
+        dr.vardata = xr.open_dataset(cccts, decode_times=False)
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Define grid & variable using CMOR table properties
@@ -119,19 +123,18 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
 
     if dr.has_z:
         # Note here that the bottom level of all files is identically 0.
-        depth_coords = dr.depth_var.values[:-1] # depths
+        depth_coords = dr.vardata[dr.depth_var].values # depths
         # For a t-grid, the cell bounds are top and bottom interface (w-points)
-        if   ver_stagger == 'w':
-           cell_bounds = np.append(0.,nemo_grid['gdept_0'][0,0:-1])
-        elif ver_stagger == 't':
-           cell_bounds = np.append(0.,nemo_grid['gdepw_0'][0,1:])
+        if   dr.ver_stagger == 'w':
+            cell_bounds = np.append(0.,nemo_grid['gdept_0'][0,:-1])
+        elif dr.ver_stagger == 't':
+            cell_bounds = np.append(0.,nemo_grid['gdepw_0'][0,1:])
 
         idep = cmor.axis(table_entry='depth_coord',
                          units='m', coord_vals=depth_coords,
                          cell_bounds=cell_bounds)
     else: # No z coordinate so reset the default 'positive' value to None
         positive = None
-
 
     if   dr.field_type == '3d':
         axes=[itime, idep, grid_id]
@@ -159,9 +162,9 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     cmor.close()
 
 def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zvar = 'z', xidx = [0,361],
-                          yidx = [0,291], zidx = [0, 46] ):
+                          yidx = [291], zidx = [45] ):
     """
-    <F5>Given an xarray object, strip out the leftmost and rightmost columns and bottom row of the data for
+    Given an xarray object, strip out the leftmost and rightmost columns and bottom row of the data for
     2d and 3d files
 
     Inputs:
