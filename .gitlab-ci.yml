@@ -17,9 +17,8 @@ check_files:
     script:
         - cd wrk01
         - OUTFILES=$(find ./CMIP6/ -name '*.nc')
-          - # Test for the existence of variables in the output
-          - (if [[ $OUTFILES != 'thetao' ]]; then exit -1; fi)
-          - (if [[ $OUTFILES != 'vo' ]];     then exit -1; fi)
-          - (if [[ $OUTFILES != 'uo' ]];     then exit -1; fi)
-          - (if [[ $OUTFILES != 'obvfsq' ]]; then exit -1; fi)
-          - (if [[ $OUTFILES != 'tas' ]];    then exit -1; fi)
+        - (if [[ $OUTFILES != 'thetao' ]]; then exit -1; fi)
+        - (if [[ $OUTFILES != 'vo' ]];     then exit -1; fi)
+        - (if [[ $OUTFILES != 'uo' ]];     then exit -1; fi)
+        - (if [[ $OUTFILES != 'obvfsq' ]]; then exit -1; fi)
+        - (if [[ $OUTFILES != 'tas' ]];    then exit -1; fi)
