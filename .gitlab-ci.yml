@@ -4,12 +4,9 @@ before_script:
 
 stages:
     - run_pycmor
-    - test_output
 
 setup_and_run:
     stage: run_pycmor
-    artifacts:
-        - untracked: true
     script:
         - bin/pycmor/config-pycmor-ci
         - cd wrk01
@@ -18,7 +15,7 @@ setup_and_run:
         - ./callcp.sh
 
 check_files:
-    stage: test_output
+    stage: run_pycmor
     dependencies:
         - setup_and_run
     script:
