@@ -47,7 +47,7 @@ class nmor_var( object ):
         # with 'depth' in the name exists
         for coord in self.vardata.coords:
             if 'depth' in coord or 'z' in coord:
-                self.self.has_z = True
+                self.has_z = True
                 self.depth_var = coord
                 break
 
@@ -56,11 +56,11 @@ class nmor_var( object ):
         self.has_x = 'x' in self.vardata.dims
         if self.has_x: # Need to additionally check that the coordinate is more than 1 entry
             if self.vardata.dims['x'] < 2:
-                self.self.has_x = False
+                self.has_x = False
         self.has_y = 'y' in self.vardata.dims
         if self.has_y: # Need to additionally check that the coordinate is more than 1 entry
             if self.vardata.dims['y'] < 2:
-                self.self.has_y = False
+                self.has_y = False
 
         # Determine what type of variable this is (2d, 3d, x-section, y-section, timeseries)
         field_type = None
@@ -154,7 +154,7 @@ class nmor_var( object ):
         else: # All the methods are consistent
             self.hor_stagger = stagger_returns[0]
 
-    def deduce_vertical_stagger(self, filename):
+    def deduce_vertical_stagger(self):
         """
         Determines on which point of the vertical grid the variable lives
 
@@ -164,12 +164,12 @@ class nmor_var( object ):
            Outputs:
                vertical_stagger   (str)   : Point on the vertical grid, possible values t, w
         """
-        coords = variable.coords
+        coords = self.vardata.coords
         # Only depthw is defined at the interface
         if 'depthw' in coords:
-            self.vertical_stagger = 'w'
+            self.ver_stagger = 'w'
         else:
-            self.vertical_stagger = 't'
+            self.ver_stagger = 't'
 
     def apply_mask(self, nemo_grid, misval = -1.e20):
         """
@@ -237,19 +237,25 @@ class nmor_var( object ):
 
         vertices_latitude  = np.zeros( (nlat, nlon, nvert) )
         vertices_longitude = np.zeros( (nlat, nlon, nvert) )
-        # This is done explicitly in a loop to make it clearer how this is actually calculated
-        # Note that the bottom bound is 1 because the boundary needs to be handled differently
-        for i in range(1,nlat):
-            for j in range(1,nlon):
-                vertices_latitude[i,j,0] = lats[i,   j]
-                vertices_latitude[i,j,1] = lats[i-1, j]
-                vertices_latitude[i,j,2] = lats[i-1, j-1]
-                vertices_latitude[i,j,3] = lats[i,   j-1]
 
-                vertices_longitude[i,j,0] = lons[i,   j]
-                vertices_longitude[i,j,1] = lons[i-1, j]
-                vertices_longitude[i,j,2] = lons[i-1, j-1]
-                vertices_longitude[i,j,3] = lons[i,   j-1]
+        vertices_latitude[:,  :,  0] = lats[:   , :   ]
+        vertices_latitude[1:, :,  1] = lats[0:-1, :   ]
+        vertices_latitude[1:, 1:, 2] = lats[0:-1, 0:-1]
+        vertices_latitude[:,  1:, 3] = lats[:   , 0:-1]
+
+#        # This is done explicitly in a loop to make it clearer how this is actually calculated
+#        # Note that the bottom bound is 1 because the boundary needs to be handled differently
+#        for i in range(1,nlat):
+#            for j in range(1,nlon):
+#                vertices_latitude[i,j,0] = lats[i,   j]
+#                vertices_latitude[i,j,1] = lats[i-1, j]
+#                vertices_latitude[i,j,2] = lats[i-1, j-1]
+#                vertices_latitude[i,j,3] = lats[i,   j-1]
+#
+#                vertices_longitude[i,j,0] = lons[i,   j]
+#                vertices_longitude[i,j,1] = lons[i-1, j]
+#                vertices_longitude[i,j,2] = lons[i-1, j-1]
+#                vertices_longitude[i,j,3] = lons[i,   j-1]
         # Calculate the vertices of the bottom left corner by assuming distances are the same
         # from the cell center and to an edge on east/west or north/south are the same
         i = 0 ; j =0
