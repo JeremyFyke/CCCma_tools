@@ -5,7 +5,7 @@ Module defining various types used by the NEMO portion of pycmor.
 import xarray as xr
 import numpy as np
 
-class nmor_var:
+class nmor_var( object ):
     """
     Given the path to a netcdf file,  deduce and store the grid information needed to
     completely define the axes/grid metatdata
@@ -20,6 +20,7 @@ class nmor_var:
         hor_stagger (char)   : Which of the horizontal staggered grids the variable 'lives' on
         ver_stagger (char)   : Which of the vertical staggered grids the variable 'lives' on
         vardata     (xarray) : xarray dataset or variable (assigned on construction)
+
     """
     # Set initial values for all of attributes of this class
     has_x = False
@@ -46,56 +47,53 @@ class nmor_var:
         # with 'depth' in the name exists
         for coord in self.vardata.coords:
             if 'depth' in coord or 'z' in coord:
-                self.has_z = True
+                self.self.has_z = True
                 self.depth_var = coord
                 break
 
         # Check for existence of x and y to determine whether the variable has a longitudinal
         # and/or latitudinal extent
-        has_x = 'x' in self.dims
-        if has_x: # Need to additionally check that the coordinate is more than 1 entry
-            if self.dims['x'] < 2:
-                self.has_x = False
-        has_y = 'y' in self.dims
-        if has_y: # Need to additionally check that the coordinate is more than 1 entry
-            if self.dims['y'] < 2:
-                self.has_y = False
+        self.has_x = 'x' in self.vardata.dims
+        if self.has_x: # Need to additionally check that the coordinate is more than 1 entry
+            if self.vardata.dims['x'] < 2:
+                self.self.has_x = False
+        self.has_y = 'y' in self.vardata.dims
+        if self.has_y: # Need to additionally check that the coordinate is more than 1 entry
+            if self.vardata.dims['y'] < 2:
+                self.self.has_y = False
 
         # Determine what type of variable this is (2d, 3d, x-section, y-section, timeseries)
         field_type = None
-        if   has_x and has_y and not has_z:
+        if   self.has_x and self.has_y and not self.has_z:
             self.field_type = '2d'
-        elif has_x and has_y and has_z:
+        elif self.has_x and self.has_y and self.has_z:
             self.field_type = '3d'
-        elif has_y and has_z:
+        elif self.has_y and self.has_z:
             self.field_type = 'y-section'
-        elif has_x and has_z:
+        elif self.has_x and self.has_z:
             self.field_type = 'x-section'
-        elif not has_x and not has_y and not has_z:
+        elif not self.has_x and not self.has_y and not self.has_z:
             self.field_type = 'timeseries'
         else:
             raise_error("Unknown field type")
 
         # Determine which grid this variable lives on
-        if field_type != 'timeseries':
-            if has_z :
-                self.hor_stagger = deduce_horizontal_stagger(self, cccts, has_z)
-                self.ver_stagger = deduce_vertical_stagger(self, cccts)
+        if self.field_type != 'timeseries':
+            if self.has_z :
+                self.deduce_horizontal_stagger()
+                self.deduce_vertical_stagger()
             else:
-                self.hor_stagger = deduce_horizontal_stagger(self, cccts, has_z)
+                self.deduce_horizontal_stagger()
 
-    def deduce_horizontal_stagger(self, filename):
+    def deduce_horizontal_stagger(self):
         """Determine where on the horizontal grid the variable exists
 
            For a 2d variable, at CCCma all variables in a file exist on the same grid for the ocean
            model. For a 3d variable a second consistency check is done by ensuring that the last letter
            of the 'depth' variable denotes the same grid.
 
-           Inputs:
-               filename (str)            : The name of the 'diag' file that contains the variable
-
         """
-        coords = vardata.coords
+        coords = self.vardata.coords
         stagger = dict.fromkeys( ['filename','depthname','longname'], None )
         ## First see if we can deduce the grid from the filename
         # Define the filenames corresponding to the t, u, and v points
@@ -106,19 +104,19 @@ class nmor_var:
 
         # Check to see if the filename matches any of the known grid conventions
         for file_id in t_grid_names:
-            if file_id in filename:
+            if file_id in self.filename:
                 stagger['filename'] = 't'
                 break
         for file_id in u_grid_names:
-            if file_id in filename:
+            if file_id in self.filename:
                 stagger['filename'] = 'u'
                 break
         for file_id in v_grid_names:
-            if file_id in filename:
+            if file_id in self.filename:
                 stagger['filename'] = 'v'
                 break
         for file_id in f_grid_names:
-            if file_id in filename:
+            if file_id in self.filename:
                 stagger['filename'] = 'f'
                 break
         ## If a 3d variable, try to determine stagger from the name of the depth variable
@@ -133,8 +131,8 @@ class nmor_var:
                     break
 
         ## Lastly check to see if we can figure out the stagger from the long name of the variable
-        longnames = [ vardata[var].attrs['long_name'].lower() for var in vardata.variables 
-                                                              if 'long_name' in vardata[var].attrs ]
+        longnames = [ self.vardata[var].attrs['long_name'].lower() for var in self.vardata.variables
+                                                                   if 'long_name' in self.vardata[var].attrs ]
         u_keywords = ['eastward',  'i-axis', 'u point']
         v_keywords = ['northward', 'j-axis', 'v point']
         for longname in longnames:
@@ -164,7 +162,7 @@ class nmor_var:
                variable (xarray variable) : Contains all the coordinates of the given file
                                           : Note that this assumes one variable per file
            Outputs:
-               vertical_stagger   (str)   : Point on the vertical grid, possible values t, w 
+               vertical_stagger   (str)   : Point on the vertical grid, possible values t, w
         """
         coords = variable.coords
         # Only depthw is defined at the interface
@@ -189,21 +187,115 @@ class nmor_var:
             # We don't have a good way to deal with this other than assuming that 0. is a missing value
             return np.where( self == 0., misval, self )
         elif self[field_type] == '2d':
-            if   self[hor_stagger] == 't':
+            if   self.hor_stagger == 't':
                 mask = nemo_grid['tmask'][0,0,...]
-            elif self[hor_stagger] == 'u':
+            elif self.hor_stagger == 'u':
                 mask = nemo_grid['umask'][0,0,...]
-            elif self[hor_stagger] == 'v':
+            elif self.hor_stagger == 'v':
                 mask = nemo_grid['vmask'][0,0,...]
         elif self[field_type] == '3d':
-            if   self[hor_stagger] == 't':
+            if   self.hor_stagger == 't':
                 mask = nemo_grid['tmask'][0,...]
-            elif self[hor_stagger] == 'u':
+            elif self.hor_stagger == 'u':
                 mask = nemo_grid['umask'][0,...]
-            elif self[hor_stagger] == 'v':
+            elif self.hor_stagger == 'v':
                 mask = nemo_grid['vmask'][0,...]
 
         self.vardata[self.cccvar] = self.vardata[self.cccvar].where( mask )
+
+    # See the docs directory for how these vertices are calculated
+    def calc_vertices(self, grid):
+        """
+        Returns the lat,lon of the boundaries of the every point in lat/lon. See ncconv/docs for a more detailed
+        description
+        """
+
+        # Set the correct name for the lat/lon variable to use
+        lat_varname = 'gphi'
+        lon_varname = 'glam'
+        center_lats = np.array(grid[lat_varname+self.hor_stagger][0,...])
+        center_lons = np.array(grid[lon_varname+self.hor_stagger][0,...])
+
+        if self.hor_stagger == 't':
+            lat_varname += 'f'
+            lon_varname += 'f'
+        elif self.hor_stagger == 'u':
+            lat_varname += 'v'
+            lon_varname += 'v'
+        elif self.hor_stagger == 'v':
+            lat_varname += 'u'
+            lon_varname += 'u'
+        else:
+            raise ValueError("Undefined horizontal stagger")
+
+        lats = np.array(grid[lat_varname][0,...])
+        lons = np.array(grid[lon_varname][0,...])
+
+        # Every lat/lon point is a rectangular box, so it must have 4 vertices
+        nlat, nlon = lats.shape
+        nvert = 4
+
+        vertices_latitude  = np.zeros( (nlat, nlon, nvert) )
+        vertices_longitude = np.zeros( (nlat, nlon, nvert) )
+        # This is done explicitly in a loop to make it clearer how this is actually calculated
+        # Note that the bottom bound is 1 because the boundary needs to be handled differently
+        for i in range(1,nlat):
+            for j in range(1,nlon):
+                vertices_latitude[i,j,0] = lats[i,   j]
+                vertices_latitude[i,j,1] = lats[i-1, j]
+                vertices_latitude[i,j,2] = lats[i-1, j-1]
+                vertices_latitude[i,j,3] = lats[i,   j-1]
+
+                vertices_longitude[i,j,0] = lons[i,   j]
+                vertices_longitude[i,j,1] = lons[i-1, j]
+                vertices_longitude[i,j,2] = lons[i-1, j-1]
+                vertices_longitude[i,j,3] = lons[i,   j-1]
+        # Calculate the vertices of the bottom left corner by assuming distances are the same
+        # from the cell center and to an edge on east/west or north/south are the same
+        i = 0 ; j =0
+        dlat = lats[i,j] - center_lats[i,j]
+        dlon = lons[i,j] - center_lons[i,j]
+
+        vertices_latitude[i,j,0] = lats[i,j]
+        vertices_latitude[i,j,1] = lats[i,j] - 2.*dlat
+        vertices_latitude[i,j,2] = lats[i,j] - 2.*dlat
+        vertices_latitude[i,j,3] = lats[i,j]
+
+        vertices_longitude[i,j,0] = lons[i,j]
+        vertices_longitude[i,j,1] = lons[i,j]
+        vertices_longitude[i,j,2] = lons[i,j] - 2.*dlon
+        vertices_longitude[i,j,3] = lons[i,j] - 2.*dlon
+
+        # Now deal with the rest of the bottom row
+        i = 0
+        for j in range(1,nlon):
+            dlat = lats[i,j] - center_lats[i,j]
+            vertices_latitude[i,j,0] = lats[i,   j]
+            vertices_latitude[i,j,1] = lats[i-1, j]
+            vertices_latitude[i,j,2] = lats[i,   j] - 2.*dlat
+            vertices_latitude[i,j,3] = lats[i,   j] - 2.*dlat
+
+            vertices_longitude[i,j,0] = lons[i,   j]
+            vertices_longitude[i,j,1] = lons[i-1, j]
+            # Assume that the left side is all at the same longitude
+            vertices_longitude[i,j,2] = lons[i, j-1]
+            vertices_longitude[i,j,3] = lons[i, j-1]
+
+        # Now deal with the rest of the left column
+        j = 0
+        for i in range(1,nlat):
+            dlon = lons[i,j] - center_lons[i,j]
+            vertices_latitude[i,j,0] = lats[i,   j]
+            vertices_latitude[i,j,1] = lats[i-1, j]
+            vertices_latitude[i,j,2] = lats[i-1, j]
+            vertices_latitude[i,j,3] = lats[i,   j]
+
+            vertices_longitude[i,j,0] = lons[i,   j]
+            vertices_longitude[i,j,1] = lons[i-1, j]
+            vertices_longitude[i,j,2] = lons[i-1, j] - 2*dlon
+            vertices_longitude[i,j,3] = lons[i,   j] - 2*dlon
+
+        return vertices_latitude, vertices_longitude
 
     def __init__(self, filename, cccvar):
         """
@@ -212,5 +304,5 @@ class nmor_var:
         """
         self.filename = filename
         self.cccvar   = cccvar
-        self.vardata  = xarray.open_dataset(filename, decode_times = False)
+        self.vardata  = xr.open_dataset(filename, decode_times = False)
         self.set_variable_coords()
