@@ -12,7 +12,7 @@ setup_and_run:
         - bin/pycmor/config-pycmor-ci
         - cd wrk01
         - source path_export.sh
-        - source_activate CMOR
+        - source activate CMOR
         - ./callcp.sh
 
 check_files:
