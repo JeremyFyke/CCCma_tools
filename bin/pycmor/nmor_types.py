@@ -243,19 +243,7 @@ class nmor_var( object ):
         vertices_latitude[1:, 1:, 2] = lats[0:-1, 0:-1]
         vertices_latitude[:,  1:, 3] = lats[:   , 0:-1]
 
-#        # This is done explicitly in a loop to make it clearer how this is actually calculated
-#        # Note that the bottom bound is 1 because the boundary needs to be handled differently
-#        for i in range(1,nlat):
-#            for j in range(1,nlon):
-#                vertices_latitude[i,j,0] = lats[i,   j]
-#                vertices_latitude[i,j,1] = lats[i-1, j]
-#                vertices_latitude[i,j,2] = lats[i-1, j-1]
-#                vertices_latitude[i,j,3] = lats[i,   j-1]
-#
-#                vertices_longitude[i,j,0] = lons[i,   j]
-#                vertices_longitude[i,j,1] = lons[i-1, j]
-#                vertices_longitude[i,j,2] = lons[i-1, j-1]
-#                vertices_longitude[i,j,3] = lons[i,   j-1]
+        # The left and bottom edges are done explicitly in a loop to make it clearer how this is actually calculated
         # Calculate the vertices of the bottom left corner by assuming distances are the same
         # from the cell center and to an edge on east/west or north/south are the same
         i = 0 ; j =0
