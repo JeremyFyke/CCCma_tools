@@ -13,7 +13,6 @@ setup_and_run:
         - source path_export.sh
         - source activate CMOR
         - ./callcp.sh
-        - cd wrk01
         - OUTFILES=$(find ./CMIP6/ -name '*.nc')
         - (if [[ $OUTFILES != 'thetao' ]]; then exit -1; fi)
         - (if [[ $OUTFILES != 'vo' ]];     then exit -1; fi)
