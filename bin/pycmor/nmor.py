@@ -66,7 +66,6 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     a = cmor.load_table("CMIP6_grids.json")
     tables.append(a)
     tables.append(cmor.load_table(cmortable))
-    #print 'Tables ids:', tables
 
     cmor.set_table(tables[0])
 
