@@ -31,15 +31,7 @@ outpath='output'
 #outpath=/space/hall2/sitestore/eccc/crd/ccrn/users/rja001/netcdf_conversion/$CMOR_WRK_DIR/output
 
 cmor_table='Amon'
-pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -c 'tas'
-
-atmos_tables_mon='Amon AERmon AERmonZ CFmon Emon EmonZ LImon Lmon'
-
-for cmor_table in $atmos_tables_mon
-do
-  echo $cmor_table
-  #pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath
-done
+pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -c 'tas pr'
 
 
 # cmor tables organized by frequency of output
@@ -64,7 +56,6 @@ cmor_tables_fx='            AERfx Efx fx IfxAnt IfxGre Ofx'
 atmos_tables_day='AERday CFday day Eday EdayZ'
 atmos_tables_mon='AERmon AERmonZ Amon CFmon Emon EmonZ LImon Lmon'
 atmos_tables_yr='Eyr'
-
 
 for cmor_table in $atmos_tables_mon
 do

@@ -310,6 +310,9 @@ def agcm_to_cmor(
     if show_elapsed_time:
         time_start = time.time()
 
+    # Remove .json extension from cmortable, e.g. "CMIP_Amon.json" --> "CMIP_Amon" 
+    if cmortable.endswith('.json'): cmortable = os.path.splitext(cmortable)[0] 
+
     msg( datetime.datetime.now().strftime('%d %b %Y, %H:%M:%S') + ', processing ' + cmorvar + '_' + cmortable )
 
     if not True: 
@@ -565,183 +568,203 @@ def agcm_to_cmor(
                 assert not any( np.isnan ( a.flatten() ) )    # ensure all the nan values were overwritten with data from the file
                 dv['field'] = a
                 dv['level'] = g
-                
-            if True:
-                # Convert units of time array.
-                tv = dv['time']  # time grid as provided in the ccc file
-                
-                t = str(tv[0])
-                if len(t) == 6:
-                    time_input = 'YYYYMM'
-                elif len(t) == 8:
-                    time_input = 'YYYYMMDD'
-                else:
-                    assert False, time_input
-                
-                dpm = mt.get_dpm(calendar)
-                
-                check_date_parsing = True
+               
+        
+        convert_time_units = True
+        
+        if cmortable in ['CMIP6_fx']:
+            convert_time_units = False
+               
+        if convert_time_units:
+            # Convert units of time array.
+            tv = dv['time']  # time grid as provided in the ccc file
+            
+            #print tv
+            
+            t = str(tv[0])
+            if len(t) == 6:
+                time_input = 'YYYYMM'
+            elif len(t) == 8:
+                time_input = 'YYYYMMDD'
+            else:
+                assert False, 'what kind of time input?'
+            
+            dpm = mt.get_dpm(calendar)
+            
+            check_date_parsing = True
 
-                if time_input in ['YYYYMM']:
-                    # Assume dv['time'] indicates the year & month, like so:
-                    #   510101, 510102, 510103, 510104, ...
-                    # indicating year 5101 month 01, year 5101 month 02, etc.
-                    l = [str(m) for m in tv]
-                    yr = np.array([int(s[:4]) for s in l])
-                    mn = np.array([int(s[4:]) for s in l])
-                    assert np.all(mn <= len(dpm))
-                    if relabel_model_years: yr -= model_year_offset
-                    lt = zip(yr,mn)
+            if time_input in ['YYYYMM']:
+                # Assume dv['time'] indicates the year & month, like so:
+                #   510101, 510102, 510103, 510104, ...
+                # indicating year 5101 month 01, year 5101 month 02, etc.
+                l = [str(m) for m in tv]
+                yr = np.array([int(s[:4]) for s in l])
+                mn = np.array([int(s[4:]) for s in l])
+                assert np.all(mn <= len(dpm))
+                if relabel_model_years: yr -= model_year_offset
+                lt = zip(yr,mn)
 
-                    if check_date_parsing:
-                        # Recreate the list of times to ensure that we've parsed the values correctly
-                        lt2 = [(y + model_year_offset, m) for (y,m) in lt] if relabel_model_years else lt
-                        l2 = [str('%.4i%.2i' % (y,m)) for (y,m) in lt2]
-                        assert l == l2, 'Time values incorrectly parsed'
+                if check_date_parsing:
+                    # Recreate the list of times to ensure that we've parsed the values correctly
+                    lt2 = [(y + model_year_offset, m) for (y,m) in lt] if relabel_model_years else lt
+                    l2 = [str('%.4i%.2i' % (y,m)) for (y,m) in lt2]
+                    assert l == l2, 'Time values incorrectly parsed'
 
-                    if True:
+                if True:
 
-                        ld = [{'year': t[0], 'month': t[1], 'day': 1} for t in lt]
-                        #print ld
-                        # Compute total time (i.e. time elapsed since the reference date) for the dates in ld:
-                        td = np.array([mt.date2time(d, d_ref, calendar, t_units=td_units) for d in ld])
-                        
-                        #print td
-                        # td should now give the total time (in days) of the first day of each month since the reference date. 
-                        
-                        # Get days per month for each month in td
-                        t_dpm = np.array([dpm[ d['month']-1 ] for d in ld])
-
-                        # Remember the total time at first and last of each month
-                        td_first = np.array(td)
-                        #td_last  = td + t_dpm - 1
-                        td_last = td + t_dpm  # oops, CMOR seems to want first day of the next month (it doesn't like gaps in the bounds)
-                        # Create time bounds array from this
-                        td_bnds = np.array( zip(td_first, td_last) )
-                        
-                        # Set td to indicate the midpoint day of each month (do we want this? 8jan.19)
-                        td += t_dpm/2.
-                        
-                        #print td
-                        #print td_bnds
-                        #stop
- 
-                    else:
-                        # for testing, fix later (3jan.19)
-                        
-                        dpm = 30.
-                        spd = 86400. # seconds per day
-                        nt = len(tv)
-                        td = np.arange(nt)*dpm 
-                        td_first = np.array(td)
-                        #td_last  = td + dpm - 1
-                        td_last  = td + dpm
-                        td_bnds = np.array( zip(td_first, td_last) )
-                        
-                        td += dpm/2. 
-                        # add dpm/2 to 'td' so that time bounds indicate start/stop times of month
-                        # this makes CMOR produce the correct time string in the file name
-                        # it's a temporary fix until I properly handle time grids (7jan.19)
-                        
-                
-                elif time_input in ['YYYYMMDD']:
-                    # Assume dv['time'] indicates the year, month, and day, like so:
-                    #   51010101, 51010102, ...
-                    # indicating year 5101 month 01 day 01, year 5101 month 01 day 02, etc.
-                    l = [str(m) for m in tv]
-                    yr = np.array([int(s[:4]) for s in l])
-                    mn = np.array([int(s[4:6]) for s in l])
-                    dy = np.array([int(s[6:]) for s in l])
-                    assert np.all(mn <= len(dpm)) # no month numbers larger than 12
-                    assert np.all(dy <= 31) # no day numbers larger than 31
-                    
-                    if not True:
-                        print l
-                        print yr
-                        print mn
-                        print dy
-                        
-                    if relabel_model_years: yr -= model_year_offset
-
-                    lt = zip(yr,mn,dy)
-                    
-                    if check_date_parsing:
-                        # Recreate the list of times to ensure that we've parsed the values correctly
-                        lt2 = [(y + model_year_offset, m) for (y,m) in lt] if relabel_model_years else lt
-                        l2 = [str('%.4i%.2i%.2i' % (y,m,d)) for (y,m,d) in lt2]
-                        assert l == l2, 'Time values incorrectly parsed'
-
-                    
-                    t0 = time.time()
-                    if not True:
-                        ld = [{'year': t[0], 'month': t[1], 'day': t[2]} for t in lt[:1]]
-                        #print ld
-                        # Compute total time (i.e. time elapsed since the reference date) for the dates in ld:
-                        td = np.array([mt.date2time(d, d_ref, calendar, t_units=td_units) for d in ld])
-                        
-                        print ld
-                        print td
-                    
-                    elif not True:
-                        ct_ref = cdtime.comptime( *tuple( [d_ref[s] for s in ['year', 'month', 'day']] ) )
-                        td_ref = ct_ref.torel('day')
-                        print ct_ref
-                        print td_ref
-                        
-                    
-                        ld = [ cdtime.comptime(*t) for t in lt ]
-                        td = [ d.torel('day').value - td_ref.value for d in ld ] 
-                        print ld
-                        print td
-                        
-                    
-                    else:
-                        ld = [{'year': t[0], 'month': t[1], 'day': t[2]} for t in lt]
-                        #print ld
-                        # Compute total time (i.e. time elapsed since the reference date) for the dates in ld:
-                        td = np.array([mt.date2time(d, d_ref, calendar, t_units=td_units) for d in ld])
-                        
-                        #print 'kasdlfjlasdfjldf'
-                        #print td
-                    
-                    t1 = time.time()
-                    #print t1 - t0
+                    ld = [{'year': t[0], 'month': t[1], 'day': 1} for t in lt]
+                    #print ld
+                    # Compute total time (i.e. time elapsed since the reference date) for the dates in ld:
+                    td = np.array([mt.date2time(d, d_ref, calendar, t_units=td_units) for d in ld])
                     
                     #print td
-                    #print np.diff(td)
-                    #print np.all(np.diff(td) == 1)
-
                     # td should now give the total time (in days) of the first day of each month since the reference date. 
+                    
+                    # Get days per month for each month in td
+                    t_dpm = np.array([dpm[ d['month']-1 ] for d in ld])
 
                     # Remember the total time at first and last of each month
                     td_first = np.array(td)
-                    td_last = td_first + 1
+                    #td_last  = td + t_dpm - 1
+                    td_last = td + t_dpm  # oops, CMOR seems to want first day of the next month (it doesn't like gaps in the bounds)
                     # Create time bounds array from this
                     td_bnds = np.array( zip(td_first, td_last) )
                     
-                    '''
-                    issues:
-                    - I pass td as integer days to CMOR, but it changes these to halfway points. based on time_bnds I presume?
-                      does cmor use cell_methods to tell it how to modify td based on time_bnds? 
-                      is td even used, or just time_bnds? does it always require td?
-                    - I've assumed here that YYYYMMDD time fmt indicates daily data. safe assumption for cccma data?
-                      could add a check on the cmor_table name (is freq always uniquely associated w/ cmor_table? check the dreq)
-                    '''
+                    # Set td to indicate the midpoint day of each month (do we want this? 8jan.19)
+                    td += t_dpm/2.
                     
+                    #print td
+                    #print td_bnds
+                    #stop
+
                 else:
-                    assert False, time_input
-
+                    # for testing, fix later (3jan.19)
                     
-                if time_output in ['seconds']:
-                    ts      = spd*td
-                    ts_bnds = spd*td_bnds
-                    dv['time'] = ts
-                    dv['time_bnds'] = ts_bnds
-                elif time_output in ['days']:
-                    dv['time'] = td
-                    dv['time_bnds'] = td_bnds
+                    dpm = 30.
+                    spd = 86400. # seconds per day
+                    nt = len(tv)
+                    td = np.arange(nt)*dpm 
+                    td_first = np.array(td)
+                    #td_last  = td + dpm - 1
+                    td_last  = td + dpm
+                    td_bnds = np.array( zip(td_first, td_last) )
+                    
+                    td += dpm/2. 
+                    # add dpm/2 to 'td' so that time bounds indicate start/stop times of month
+                    # this makes CMOR produce the correct time string in the file name
+                    # it's a temporary fix until I properly handle time grids (7jan.19)
+                    
+            
+            elif time_input in ['YYYYMMDD']:
+                # Assume dv['time'] indicates the year, month, and day, like so:
+                #   51010101, 51010102, ...
+                # indicating year 5101 month 01 day 01, year 5101 month 01 day 02, etc.
+                l = [str(m) for m in tv]
+                yr = np.array([int(s[:4]) for s in l])
+                mn = np.array([int(s[4:6]) for s in l])
+                dy = np.array([int(s[6:]) for s in l])
+                assert np.all(mn <= len(dpm)) # no month numbers larger than 12
+                assert np.all(dy <= 31) # no day numbers larger than 31
+                
+                if not True:
+                    print l
+                    print yr
+                    print mn
+                    print dy
+                    
+                if relabel_model_years: yr -= model_year_offset
 
- 
+                lt = zip(yr,mn,dy)
+                
+                if check_date_parsing:
+                    # Recreate the list of times to ensure that we've parsed the values correctly
+                    lt2 = [(y + model_year_offset, m) for (y,m) in lt] if relabel_model_years else lt
+                    l2 = [str('%.4i%.2i%.2i' % (y,m,d)) for (y,m,d) in lt2]
+                    assert l == l2, 'Time values incorrectly parsed'
+
+                
+                t0 = time.time()
+                if not True:
+                    ld = [{'year': t[0], 'month': t[1], 'day': t[2]} for t in lt[:1]]
+                    #print ld
+                    # Compute total time (i.e. time elapsed since the reference date) for the dates in ld:
+                    td = np.array([mt.date2time(d, d_ref, calendar, t_units=td_units) for d in ld])
+                    
+                    print ld
+                    print td
+                
+                elif not True:
+                    ct_ref = cdtime.comptime( *tuple( [d_ref[s] for s in ['year', 'month', 'day']] ) )
+                    td_ref = ct_ref.torel('day')
+                    print ct_ref
+                    print td_ref
+                    
+                
+                    ld = [ cdtime.comptime(*t) for t in lt ]
+                    td = [ d.torel('day').value - td_ref.value for d in ld ] 
+                    print ld
+                    print td
+                    
+                
+                else:
+                    ld = [{'year': t[0], 'month': t[1], 'day': t[2]} for t in lt]
+                    #print ld
+                    # Compute total time (i.e. time elapsed since the reference date) for the dates in ld:
+                    td = np.array([mt.date2time(d, d_ref, calendar, t_units=td_units) for d in ld])
+                    
+                    #print 'kasdlfjlasdfjldf'
+                    #print td
+                
+                t1 = time.time()
+                #print t1 - t0
+                
+                #print td
+                #print np.diff(td)
+                #print np.all(np.diff(td) == 1)
+
+                # td should now give the total time (in days) of the first day of each month since the reference date. 
+
+                # Remember the total time at first and last of each month
+                td_first = np.array(td)
+                td_last = td_first + 1
+                # Create time bounds array from this
+                td_bnds = np.array( zip(td_first, td_last) )
+                
+                '''
+                issues:
+                - I pass td as integer days to CMOR, but it changes these to halfway points. based on time_bnds I presume?
+                  does cmor use cell_methods to tell it how to modify td based on time_bnds? 
+                  is td even used, or just time_bnds? does it always require td?
+                - I've assumed here that YYYYMMDD time fmt indicates daily data. safe assumption for cccma data?
+                  could add a check on the cmor_table name (is freq always uniquely associated w/ cmor_table? check the dreq)
+                '''
+                
+            else:
+                assert False, time_input
+
+                
+            if time_output in ['seconds']:
+                ts      = spd*td
+                ts_bnds = spd*td_bnds
+                dv['time'] = ts
+                dv['time_bnds'] = ts_bnds
+            elif time_output in ['days']:
+                dv['time'] = td
+                dv['time_bnds'] = td_bnds
+                
+        else:
+        
+            tv = dv['time']  # time grid as provided in the ccc file
+            
+            if len(tv) == 1:
+                dv['time_bnds'] = np.concatenate((tv, tv),0)
+            else:
+                assert False, 'time to do something about time'
+            
+            #print dv['time']
+            #print dv['time_bnds']
+            #stop
+
                 
             
         varname = v.varname
@@ -760,6 +783,8 @@ def agcm_to_cmor(
         
         assert varname not in d_var
         d_var[varname] = dv
+        
+        # end of loop over vars in the ccc file
         
     
     # Dict d_var now holds all variables found in the file. Each key of dict d_var is a variable.
@@ -836,10 +861,6 @@ def agcm_to_cmor(
             }
             if cccvar in d_cccvar_switch:
                 cccvar = d_cccvar_switch[cccvar]
-
-    # Remove .json extension from cmortable, e.g. "CMIP_Amon.json" --> "CMIP_Amon" 
-    if cmortable.endswith('.json'): cmortable = os.path.splitext(cmortable)[0] 
-
 
     '''
     need this? it's in nmor
@@ -935,6 +956,8 @@ def agcm_to_cmor(
         # Here an 'axis' is a spatial direction or time.
         axis_dims = [d_axis_dims[dn] for dn in dims]
         axis_dims_req = [str(d_table['CMIP6_coordinate']['axis_entry'][dn]['axis']) for dn in dims_req]
+        assert axis_dims        == chksme(axis_dims)
+        assert axis_dims_req    == chksme(axis_dims_req)
         if True:
             lw = []
             lw.append( 'ccc file:' )
@@ -975,6 +998,30 @@ def agcm_to_cmor(
         #a = a.transpose([1,0,2,3])    
     
     timeStr = None
+    
+    
+    if cmortable in ['CMIP6_fx']:
+        #print dims
+        #print axis_dims
+        #print dims_req
+        #print axis_dims_req
+        #for ax in ['T']:
+        keep = []
+        for m,ax in enumerate(axis_dims):
+            if ax not in axis_dims_req:
+                dim = axis_dims.index(ax)
+                assert a.shape[dim] == 1
+            else:
+                keep += [m]
+        a = a.squeeze()
+        dims        = [dims[m] for m in keep]
+        axis_dims   = [axis_dims[m] for m in keep]
+        
+        #print a.shape
+        #print dims
+        #print axis_dims
+            
+    
     
     axis_ids = []        
     for dn in dims:
@@ -1093,7 +1140,7 @@ def agcm_to_cmor(
             #print g
             #print b
             
-            if True:
+            if not True:
                 '''
                 determine the time string that CMOR will put in the filename
                 not required for anything except that I just want to see how CMOR gets it
@@ -1123,22 +1170,23 @@ def agcm_to_cmor(
             ,   'cell_bounds'       : b
             }
             axis_ids += [cmor.axis(**d)]
+            
 
-            if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
-            if ccchistory == "None": ccchistory = None
-            misval = 1.e20 # seems that CMOR will set this automatically and override any value we specify here. Remove this?
-            d = {
-                'original_name'     : cccvar
-            ,   'history'           : ccchistory
-            ,   'comment'           : ccccomment 
-            ,   'missing_value'     : misval
-            }
-            if d_table[cmortable]['variable_entry'][cmorvar]['positive'] not in ['']: d.update({'positive' : positive})
-            
-            # display the variable info from the CMOR table
-            #for k,v in d_table[cmortable]['variable_entry'][cmorvar].iteritems(): print str('%-20s : %-20s' % (k, v))
-            
-            varid = cmor.variable(cmorvar, dv['units'], axis_ids, **d)
+    if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
+    if ccchistory == "None": ccchistory = None
+    misval = 1.e20 # seems that CMOR will set this automatically and override any value we specify here. Remove this?
+    d = {
+        'original_name'     : cccvar
+    ,   'history'           : ccchistory
+    ,   'comment'           : ccccomment 
+    ,   'missing_value'     : misval
+    }
+    if d_table[cmortable]['variable_entry'][cmorvar]['positive'] not in ['']: d.update({'positive' : positive})
+    
+    # display the variable info from the CMOR table
+    #for k,v in d_table[cmortable]['variable_entry'][cmorvar].iteritems(): print str('%-20s : %-20s' % (k, v))
+    
+    varid = cmor.variable(cmorvar, dv['units'], axis_ids, **d)
 
     a = np.array(a, 'float32')
     #print a.dtype

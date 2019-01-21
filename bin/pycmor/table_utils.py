@@ -187,7 +187,9 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                  'seaIce ocean']
         # All AGCM related realms
         arealms=['atmos', 'land', 'landIce', 'land landIce',
-                 'landIce land', 'aerosol']
+                 'landIce land', 'aerosol',
+                 'atmos land'
+                 ]
 
         modeling_realm=row['modeling_realm']  # realm of the current variable
         
@@ -353,8 +355,8 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         # Clint: code to parse the logfiles could go here
         
     
-    if True:
-        # quick summary of info for amor.py
+    # quick summary of info for amor.py
+    if os.path.exists(amor.logfile):
         with open(amor.logfile, 'r') as f:
             w = f.read()
             l = w.split('\n')
