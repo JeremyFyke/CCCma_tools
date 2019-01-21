@@ -76,7 +76,6 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Load the NEMO grid definition file
     try:
-        print(nemo_grid_file)
         nemo_grid = xr.open_dataset(nemo_grid_file)
         # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound for the depth cordinate
         nemo_grid = strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False)
