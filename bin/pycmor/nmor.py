@@ -133,6 +133,8 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
         idep = cmor.axis(table_entry='depth_coord',
                          units='m', coord_vals=depth_coords,
                          cell_bounds=cell_bounds)
+    else: # No z coordinate so reset the default 'positive' value to None
+        positive = None
 
     if   dr.field_type == '3d':
         axes=[itime, idep, grid_id]
