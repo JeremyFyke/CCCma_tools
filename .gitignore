@@ -2,4 +2,4 @@
 *.swo
 *.swp
 *.pyc
-wrk*
+wrk*/

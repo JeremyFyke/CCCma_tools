@@ -11,7 +11,7 @@ runid='rc3.1-pictrl'
 user='cpd103'
 
 # Name of directory containing the variable tables 
-vtabdir='../ncconv/tables/variable_tables'
+vtabdir='../tables/variable_tables'
 
 # Time chunk to process
 chunk='5201_5201'
