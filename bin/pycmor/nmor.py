@@ -17,23 +17,25 @@ import numpy as np
 import warnings
 import traceback
 
-def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
+def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid,
                  positive='down', user_f='cccma_user_input.json', ccchistory=None,
                  ccccomment=None, strictfail_in = False, cmor_logfile=None):
     """Read a CCCma timeseries, define grids, and pass to CMOR
 
        Inputs:
-          cmortable  (str)    : The CMOR table being used (e.g. 'CMIP6_Omon.json')
-          cmorvar    (str)    : The CMOR variable name (e.g. 'thetao')
-          units      (str)    : Units of the data provided in cccts/cccvar (e.g. 'K').
-          cccts      (str)    : filename (or fullpath) of the nemo netcdf timeseries.
-          cccvar     (str)    : The CCCma variable name, as found in the cccts file.
-          nemo_grid  (str)    : Specifies the grid ("mesh_mask") file to use
-          positive   (str)    : 'up' or 'down' for fluxes
-          user_f     (str)    : filename (or fullpath) of the user json file to be used by cmor
-          ccchistory (str)    : Operations on original vars to get the cccvar
-          ccccomment (str)    : Additional comments
-          strictfail (bool)   : Any warnings lead to an exception
+          cmortable  (str)          : The CMOR table being used (e.g. 'CMIP6_Omon.json')
+          cmorvar    (str)          : The CMOR variable name (e.g. 'thetao')
+          vardata    (xr.dataset)   : Dataset containing all the data in cccts 
+          units      (str)          : Units of the data provided in cccts/cccvar (e.g. 'K').
+          cccts      (str)          : filename (or fullpath) of the nemo netcdf timeseries
+                                    : Note that this is only used to determine the grid stagger
+          cccvar     (str)          : The CCCma variable name, as found in the cccts file.
+          nemo_grid  (xr.dataset)   : Specifies the grid ("mesh_mask") file to use
+          positive   (str)          : 'up' or 'down' for fluxes
+          user_f     (str)          : filename (or fullpath) of the user json file to be used by cmor
+          ccchistory (str)          : Operations on original vars to get the cccvar
+          ccccomment (str)          : Additional comments
+          strictfail (bool)         : Any warnings lead to an exception
 
       Outputs:
           CMOR output is written to stdout/stderr
@@ -74,23 +76,10 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Open NEMO file and parse grid dimensions
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-    # Load the NEMO grid definition file
-    try:
-        nemo_grid = xr.open_dataset(nemo_grid_file)
-        # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound for the depth cordinate
-        nemo_grid = strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False)
-    except Exception as exc:
-        print traceback.format_exc()
-        print exc
-        raise ValueError("Could not open NEMO mesh_mask file: {}".format(nemo_grid_file))
-
     # Load the variable into the 'nmor_var' class which contains the xarray dataset and additional
     # grid information
-    dr = nmor_var(cccts,cccvar)
+    dr = nmor_var(vardata, cccts,cccvar)
     dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var)
-    if not cccvar in dr.vardata.variables:
-        dr.vardata.close()
-        dr.vardata = xr.open_dataset(cccts, decode_times=False)
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Define grid & variable using CMOR table properties
@@ -125,10 +114,9 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
         depth_coords = dr.vardata[dr.depth_var].values # depths
         # For a t-grid, the cell bounds are top and bottom interface (w-points)
         if   dr.ver_stagger == 'w':
-            cell_bounds = np.append(0.,nemo_grid['gdept_0'][0,:-1])
+            cell_bounds = np.append(0.,nemo_grid['gdept_0'][0,:-1].copy())
         elif dr.ver_stagger == 't':
-            cell_bounds = np.append(0.,nemo_grid['gdepw_0'][0,1:])
-
+            cell_bounds = np.append(0.,nemo_grid['gdepw_0'][0,1:].copy())
         idep = cmor.axis(table_entry='depth_coord',
                          units='m', coord_vals=depth_coords,
                          cell_bounds=cell_bounds)
@@ -155,9 +143,7 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
         cmor.write(varid, vardat, 1, time_vals=dr.vardata.time_counter.values[i], time_bnds=blist)
 
     # close CMOR and dataset
-    dr.vardata.close()                  # explicit close is req'd to avoid caching issues
     cmor.close()
-    nemo_grid.close()
 
 def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zvar = 'z', xidx = [0,361],
                           yidx = [291], zidx = [45] ):
@@ -189,7 +175,7 @@ def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zva
     if has_z:
         retain_idx[zvar] = [ z for z in range(0,len(data[zvar])) if z not in zidx ]
 
-    return data.isel(**retain_idx)
+    return data.isel(**retain_idx).copy()
 
 def raise_error(message, err_type = 'WARNING'):
     """

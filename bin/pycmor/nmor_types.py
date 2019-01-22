@@ -75,7 +75,7 @@ class nmor_var( object ):
         elif not self.has_x and not self.has_y and not self.has_z:
             self.field_type = 'timeseries'
         else:
-            raise_error("Unknown field type")
+            raise Exception("Ocean variable is not 2d, 3d, y-section, x-section, or timeseries")
 
         # Determine which grid this variable lives on
         if self.field_type != 'timeseries':
@@ -291,12 +291,18 @@ class nmor_var( object ):
 
         return vertices_latitude, vertices_longitude
 
-    def __init__(self, filename, cccvar):
+    def __init__(self, vardata, filename, cccvar):
         """
         As part of the initialization set the filename, load the data, and set all the coordinate info needed
 
         """
         self.filename = filename
         self.cccvar   = cccvar
-        self.vardata  = xr.open_dataset(filename, decode_times = False)
+        self.vardata  = vardata.copy() 
         self.set_variable_coords()
+    def __repr__(self):
+        print("has_x: {} has_y: {} has_z: {}".format(self.has_x, self.has_y, self.has_z))
+        print("depth_var: {} field_type: {} filename: {} hor_stagger: {} ver_stagger: {}".format(self.depth_var, self.field_type, self.filename, self.hor_stagger, self.ver_stagger))
+        print(self.vardata)
+
+        return "Contents of nnmor_var"
