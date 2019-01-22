@@ -32,7 +32,7 @@ fi
 # If we can't then install the CMOR environment and then load it
 {
     echo "Activating CMOR"
-    source activate CMOR
+    source activate CMOR > /dev/null 2>&1
 } ||
 {
     echo "CMOR environment not found, installing..."
