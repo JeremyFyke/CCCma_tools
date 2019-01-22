@@ -157,6 +157,7 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     # close CMOR and dataset
     dr.vardata.close()                  # explicit close is req'd to avoid caching issues
     cmor.close()
+    nemo_grid.close()
 
 def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zvar = 'z', xidx = [0,361],
                           yidx = [291], zidx = [45] ):
