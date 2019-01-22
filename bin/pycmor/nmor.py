@@ -8,17 +8,16 @@
       - Fix defintion of z-grid bounds
       - Figure out where to determine if positive=up or down
       - Implement addition "grid types", including "basin" and "oline" dimensions
+   
 """
-import cmor
-import nmor_types
-from nmor_types import nmor_var
+import cmor             
 import xarray as xr
 import numpy as np
 import warnings
 import traceback
 
-def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
-                 positive='down', user_f='cccma_user_input.json', ccchistory=None,
+def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file, 
+                 positive='down', user_f='cccma_user_input.json', ccchistory=None, 
                  ccccomment=None, strictfail_in = False, cmor_logfile=None):
     """Read a CCCma timeseries, define grids, and pass to CMOR
 
@@ -39,14 +38,13 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
           CMOR output is written to stdout/stderr
           If successfull, the CMORized file will appear in the CMIP6 directory.
     """
-    nmor_types
     global strictfail
     strictfail = strictfail_in
     misval = -1.e20 # Set the missing value to use for masked variable
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Load & setup CMOR tables
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
+  
     # CMOR tables location and setup
     d = {
         'inpath'                : 'cmip6-cmor-tables/Tables'
@@ -54,7 +52,7 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     }
     # if log file defined and has a unicode string name set into cmor
     if cmor_logfile:
-        if isinstance(cmor_logfile, (str, unicode)):
+        if isinstance(cmor_logfile, (str, unicode)): 
             d.update({'logfile' : cmor_logfile})
         else:
             print("cmor log filename must be a unicoded string...")
@@ -68,6 +66,7 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     a = cmor.load_table("CMIP6_grids.json")
     tables.append(a)
     tables.append(cmor.load_table(cmortable))
+    #print 'Tables ids:', tables
 
     cmor.set_table(tables[0])
 
@@ -76,10 +75,7 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Load the NEMO grid definition file
     try:
-        print(nemo_grid_file)
         nemo_grid = xr.open_dataset(nemo_grid_file)
-        # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound for the depth cordinate
-        nemo_grid = strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False)
     except Exception as exc:
         print traceback.format_exc()
         print exc
@@ -88,118 +84,254 @@ def nemo_to_cmor(cmortable, cmorvar, units, cccts, cccvar, nemo_grid_file,
     # Load the grid dimension data from NEMO time-series (cccts file) using xarray
     # Actual data and times will be read later
     #   - Before progressing make sure there isn't a cached dr lying around.
-    #     Instead of doing this, we could instead do some explicit garbage
+    #     Instead of doing this, we could instead do some explicit garbage 
     #     collecting when a cmor exception is thrown, but this will work for now
+    dr = xr.open_dataset(cccts, decode_times=False)
+    if not cccvar in dr.variables: 
+        dr.close()
+        dr = xr.open_dataset(cccts, decode_times=False)
 
-    # Load the variable into the 'nmor_var' class which contains the xarray dataset and additional
-    # grid information
-    # ashao: @Clint I wonder now because if because I'm constructing a new variable if we'll still
-    # run into the xarray issue. Was there a repeatable case?
-    dr = nmor_var(cccts,cccvar)
-    dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var)
-    if not cccvar in dr.vardata.variables:
-        dr.vardata.close()
-        dr.vardata = xr.open_dataset(cccts, decode_times=False)
+    # One way to figure out the dimensionality
+    ndim=len(dr.coords)
+
+    # Determine whether the variable has a vertical dimension by searching to see if a coordinate
+    # with 'depth' in the name exists
+    has_z = False
+    depth_var = None
+    # Loop through coordinates and 
+    for coord in dr.coords:
+        if 'depth' in coord:
+            has_z = True
+            depth_var = coord
+            break
+
+    # Check for existence of x and y
+    has_x = 'x' in dr.dims
+    if has_x: # Need to additionally check that the coordinate is more than 1 entry
+        if dr.dims['x'] < 2:
+            has_x = False
+    has_y = 'y' in dr.dims
+    if has_y: # Need to additionally check that the coordinate is more than 1 entry
+        if dr.dims['y'] < 2:
+            has_y = False
+
+    # Determine what type of variable this is (2d, 3d, x-section, y-section, timeseries)
+    field_type = None
+    if   has_x and has_y and not has_z:
+        field_type = '2d'
+    elif has_x and has_y and has_z:
+        field_type = '3d'
+    elif has_y and has_z:
+        field_type = 'y-section'
+    elif has_x and has_z:
+        field_type = 'x-section'
+    elif not has_x and not has_y and not has_z:
+        field_type = 'timeseries'
+    else:
+        raise_error("Unknown field type")
+
+    # Determine which grid this variable lives on
+    hor_stagger = None
+    ver_stagger = None
+    if field_type != 'timeseries':
+        if has_z :
+            hor_stagger = deduce_horizontal_stagger(dr, cccts, has_z)
+            ver_stagger = deduce_vertical_stagger(dr, cccts)
+        else:
+            hor_stagger = deduce_horizontal_stagger(dr, cccts, has_z)        
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Define grid & variable using CMOR table properties
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-    # horizontal axes
-    # For the NEMO tripolar grid we need to define the index axes first, and
-    # then define the actual grid with 2D lon/lat using cmor.grid.
+    # TODO:
+    # - mask with appropriate mask
+    # - parse according to dims in file (partly done)
+    # - Set proper depth bounds (currently fake)
 
-    if dr.has_x:
-        lon_coords = np.mod(dr.vardata.nav_lon.values,360.)
-        x = dr.vardata.x.values
+    # horizontal axes
+    # For the NEMO tripolar grid we need to define the index axes first, and 
+    # then define the actual grid with 2D lon/lat using cmor.grid.
+ 
+    if has_x:
+        lon_coords = dr.nav_lon.values
+        x = dr.x.values
         ilon = cmor.axis(table_entry= 'i_index',
                          units= '1', coord_vals=x)
-    if dr.has_y:
-        lat_coords = dr.vardata.nav_lat.values
-        y = dr.vardata.y.values
+    if has_y:
+        lat_coords = dr.nav_lat.values
+        y = dr.y.values
         ilat = cmor.axis(table_entry= 'j_index',
-                         units= '1', coord_vals=y)
-    if dr.has_x and dr.has_y:
+                         units='1', coord_vals=y)
+    if has_x and has_y:
         # Data contains x & y dimensions and grid needs to be defined
-        lat_vertices, lon_vertices = dr.calc_vertices(nemo_grid)
-        lon_vertices = np.mod(lon_vertices,360)
-        grid_id = cmor.grid([ilat, ilon], lat_coords, lon_coords, lat_vertices, lon_vertices)
+        grid_id = cmor.grid([ilat, ilon], lat_coords, lon_coords)
 
     # Time axis
     cmor.set_table(tables[1]) # the actual CMOR table being used, e.g. Omon
     itime = cmor.axis(table_entry='time',
-                      units=dr.vardata.time_counter.units)
+                      units=dr.time_counter.units)
 
-    if dr.has_z:
+    if has_z:
         # Note here that the bottom level of all files is identically 0.
-        depth_coords = dr.vardata[dr.depth_var].values # depths
+        depth_coords = dr[depth_var].values[:-1] # depths
         # For a t-grid, the cell bounds are top and bottom interface (w-points)
-        if   dr.ver_stagger == 'w':
-            cell_bounds = np.append(0.,nemo_grid['gdept_0'][0,:-1])
-        elif dr.ver_stagger == 't':
-            cell_bounds = np.append(0.,nemo_grid['gdepw_0'][0,1:])
+        if   ver_stagger == 'w':
+           cell_bounds = np.append(0.,nemo_grid['gdept_0'][0,1:])
+        elif ver_stagger == 't':
+           cell_bounds = np.append(0.,nemo_grid['gdepw_0'][0,1:])
 
         idep = cmor.axis(table_entry='depth_coord',
                          units='m', coord_vals=depth_coords,
                          cell_bounds=cell_bounds)
-    else: # No z coordinate so reset the default 'positive' value to None
-        positive = None
 
-    if   dr.field_type == '3d':
+    if   field_type == '3d':
         axes=[itime, idep, grid_id]
-    elif dr.field_type == '2d':
+    elif field_type == '2d': 
         axes=[itime, grid_id]
-    elif dr.field_type == 'timeseries':
+    elif field_type == 'timeseries':
         axes=[itime]
 
     if ccccomment == "None": ccccomment = None                      # needed incase a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
-
     varid = cmor.variable(cmorvar, units, axes, positive=positive,
-                          original_name=cccvar, history=ccchistory,
+                          original_name=cccvar, history=ccchistory, 
                           comment=ccccomment, missing_value=misval)
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Do the CMOR writing
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     for i in range(12): #len(dr.time_counter.values)):
-        vardat = dr.vardata[cccvar][i,...].values
-        blist=[(dr.vardata.time_counter_bnds.values[i][0], dr.vardata.time_counter_bnds.values[i][1])]
-        cmor.write(varid, vardat, 1, time_vals=dr.vardata.time_counter.values[i], time_bnds=blist)
+        vardat = dr[cccvar][i,...].values
+        vardat = apply_mask(vardat, hor_stagger, ver_stagger, nemo_grid, field_type)
+        if has_z: # Remove the bottom layer
+            vardat = vardat[:-1,...]
+        blist=[(dr.time_counter_bnds.values[i][0],dr.time_counter_bnds.values[i][1])]
+        cmor.write(varid, vardat, 1, time_vals=dr.time_counter.values[i],
+                   time_bnds=blist)
 
     # close CMOR and dataset
-    dr.vardata.close()                  # explicit close is req'd to avoid caching issues
+    dr.close()                  # explicit close is req'd to avoid caching issues
     cmor.close()
 
-def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zvar = 'z', xidx = [0,361],
-                          yidx = [291], zidx = [45] ):
-    """
-    Given an xarray object, strip out the leftmost and rightmost columns and bottom row of the data for
-    2d and 3d files
+def deduce_horizontal_stagger(cmorvar, filename, has_z):
+    """Determine where on the horizontal grid the variable exists
 
-    Inputs:
-        data  (xarray dataset) : xarray dataset or variables
-        has_x (bool)           : True if extra longitudes should be removed
-        has_y (bool)           : True if extra latitude should be
-        has_z (bool)           : True if extra depths should be removed
-    Inputs (optional):
-        NOTE: All values are set to default values for CanESM5 using the ORCA1 grid
-        xvar  (str)            : Name of the zonal dimension variable
-        yvar  (str)            : Name of the meridional dimension variable
-        zvar  (str)            : Name of the vertical dimension variable
-        xidx  (list)           : Indices to remove in the x-variable
-        yidx  (list)           : Indices to remove in the y-variable
-        zidx  (list)           : Indices to remove in the z-variable
+       For a 2d variable, at CCCma all variables in a file exist on the same grid for the ocean
+       model. For a 3d variable a second consistency check is done by ensuring that the last letter
+       of the 'depth' variable denotes the same grid.
     """
-
-    # Create the dictionary of indexers to retain
-    retain_idx = {}
-    if has_x:
-        retain_idx[xvar] = [ x for x in range(0,len(data[xvar])) if x not in xidx ]
-    if has_y:
-        retain_idx[yvar] = [ y for y in range(0,len(data[yvar])) if y not in yidx ]
+    coords = cmorvar.coords
+    stagger = dict.fromkeys( ['filename','depthname','longname'], None )
+    ## First see if we can deduce the grid from the filename
+    # Define the filenames corresponding to the t, u, and v points
+    t_grid_names = ['grid_t', 'grid_w', 'ptrc_t', 'diad_t']
+    u_grid_names = ['grid_u']
+    v_grid_names = ['grid_v']
+    f_grid_names = ['grid_f']
+    # Check to see if the filename matches any of the known grid conventions
+    for file_id in t_grid_names:
+        if file_id in filename:
+            stagger['filename'] = 't'
+            break
+    for file_id in u_grid_names:
+        if file_id in filename:
+            stagger['filename'] = 'u'
+            break
+    for file_id in v_grid_names:
+        if file_id in filename:
+            stagger['filename'] = 'v'
+            break
+    for file_id in f_grid_names:
+        if file_id in filename:
+            stagger['filename'] = 'f'
+            break
+    ## If a 3d variable, try to determine stagger from the name of the depth variable
+    depth_names = ['deptht','depthu','depthv','depthw']
     if has_z:
-        retain_idx[zvar] = [ z for z in range(0,len(data[zvar])) if z not in zidx ]
+        for depth_name in depth_names:
+            if depth_name in coords:
+                stagger['depthname'] = depth_name[-1]
+                # depthw seems like it always corresponds to the horizontal t-point
+                if stagger['depthname'] == 'w':
+                    stagger['depthname'] = 't'
+                break
 
-    return data.isel(**retain_idx)
+    ## Lastly check to see if we can figure out the stagger from the long name of the variable
+    longnames = [ cmorvar[var].attrs['long_name'].lower() for var in cmorvar.variables 
+                                                          if 'long_name' in cmorvar[var].attrs ]
+    u_keywords = ['eastward',  'i-axis', 'u point']
+    v_keywords = ['northward', 'j-axis', 'v point']
+    for longname in longnames:
+        if any( [ key in longname for key in u_keywords ] ):
+            stagger['longname'] = 'u'
+        if any( [ key in longname for key in v_keywords ] ):
+            stagger['longname'] = 'v'
+
+    # Return any of the staggering methods that are not none and then do some sanity checking
+    stagger_returns = [ stagger[stagger_name] for stagger_name in stagger if stagger[stagger_name] is not None ]
+    if len( stagger_returns ) == 0:
+        raise_error("Horizontal stagger not determined, default to t", 'WARNING')
+        horizontal_stagger = 't'
+    elif len(set(stagger_returns)) > 1:
+        print stagger_returns
+        for i in stagger:
+            print i, stagger[i]
+        raise_error("Horizontal stagger inconsistent between methods")
+    else: # All the methods are consistent
+        horizontal_stagger = stagger_returns[0]
+
+    return horizontal_stagger
+
+def deduce_vertical_stagger(variable, filename):
+    """Determines on which point of the vertical grid the variable lives
+
+       Inputs:
+           variable (xarray variable) : Contains all the coordinates of the given file
+                                      : Note that this assumes one variable per file
+       Outputs:
+           vertical_stagger   (str)   : Point on the vertical grid, possible values t, w 
+    """
+    coords = variable.coords
+    # Only depthw is defined at the interface
+    if 'depthw' in coords:
+        vertical_stagger = 'w'
+    else:
+        vertical_stagger = 't'
+
+    return vertical_stagger
+
+def apply_mask(vardat, horizontal_stagger, vertical_stagger, nemo_grid, field_type, misval = -1.e20):
+    """
+    Figure out which mask to use and set masked places to misval
+    Inputs:
+        vardat             (numpy array) : Actual unmasked data
+        horizontal_stagger (str)         : Horizontal grid of the variable
+        vertical_stagger   (str)         : Vertical grid of the variable
+        nemo_grid          (xarray data) : Contains nemo grid from mesh_mask file
+        field_type         (str)         : Type of field to be masked
+        misval             (real)        : Missing value to use for masked fields
+    Outputs:
+        var_masked         (real)        : Array with masked value set to misval
+    """
+    if   field_type == 'timeseries':
+        return vardat
+    elif field_type in ['x-section', 'y-section']:
+        # We don't have a good way to deal with this other than assuming that 0. is a missing value
+        return np.where( vardat == 0., misval, vardat )
+    elif field_type == '2d':
+        if  horizontal_stagger == 't':
+            mask = nemo_grid['tmask'][0,0,...]
+        elif horizontal_stagger == 'u':
+            mask = nemo_grid['umask'][0,0,...]
+        elif horizontal_stagger == 'v':
+            mask = nemo_grid['vmask'][0,0,...]
+    elif field_type == '3d':
+        if  horizontal_stagger == 't':
+            mask = nemo_grid['tmask'][0,...]
+        elif horizontal_stagger == 'u':
+            mask = nemo_grid['umask'][0,...]
+        elif horizontal_stagger == 'v':
+            mask = nemo_grid['vmask'][0,...]
+    return np.where( mask == 0., misval, vardat )
 
 def raise_error(message, err_type = 'WARNING'):
     """
