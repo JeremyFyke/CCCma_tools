@@ -21,6 +21,15 @@ while getopts ":hf" opt; do
 done
 SCRIPTPATH="$(dirname -- "$(readlink -f -- "$0")")"
 
+# check for conda acces
+which conda ||
+{ 
+echo "conda is not available!"
+echo "conda must be available to setup the environment!"
+echo "... bailing on environment setup"
+exit 1
+}
+
 conda config --set ssl_verify False
 
 # Remove the current CMOR environment if requested
