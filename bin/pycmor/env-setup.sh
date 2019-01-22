@@ -2,10 +2,9 @@
 # setup the Anaconda environment for pycmor 
 # ncs 12/2018, modified from the CMOR website
 
+SCRIPT=$(readlink -f "$0")
+SCRIPTPATH=$(dirname "$SCRIPT")
+
 conda config --set ssl_verify False
 
-conda create -n CMOR
-source activate CMOR
-conda install ipython xarray netCDF4 openpyxl
-conda install -c conda-forge cmor
-
+conda env create -f $SCRIPTPATH/CMOR.yml
