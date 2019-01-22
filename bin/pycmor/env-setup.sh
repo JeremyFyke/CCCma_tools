@@ -1,10 +1,43 @@
 #!/bin/bash
-# setup the Anaconda environment for pycmor 
-# ncs 12/2018, modified from the CMOR website
+usage() {
+    echo -e  "Usage: env-setup.sh [-f -h]"
+    echo -e  "\tPurpose: Setup a conda environment for a standard CMOR environment"
+    echo -e  "\tOptions:"
+    echo -e  "\t\t-f   ...Remove the current 'CMOR' envirionment and reinstall from scratch"
+    echo -e  "\t\t-h   ...Display this usage"
+    exit
+}
 
-SCRIPT=$(readlink -f "$0")
-SCRIPTPATH=$(dirname "$SCRIPT")
+FORCE_REINSTALL=0
+
+while getopts ":hf" opt; do
+    case ${opt} in
+        h ) usage ;;
+        f ) FORCE_REINSTALL=1 ;;
+        /? ) echo "Invalid option"
+             usage
+            ;;
+    esac
+done
+SCRIPTPATH="$(dirname -- "$(readlink -f -- "$0")")"
 
 conda config --set ssl_verify False
 
-conda env create -f $SCRIPTPATH/CMOR.yml
+# Remove the current CMOR environment if requested
+if [ $FORCE_REINSTALL -eq 1 ]; then
+    conda env remove -y -n CMOR
+fi
+
+# Check to see if we can load the CMOR environment
+# If we can't then install the CMOR environment and then load it
+{
+    echo "Activating CMOR"
+    source activate CMOR
+} ||
+{
+    echo "CMOR environment not found, installing..."
+    YML_PATH=$(find . -name CMOR.yml)
+    echo $YML_PATH
+    conda env create -f $YML_PATH
+    source activate CMOR
+}
