@@ -7,6 +7,14 @@ stages:
 
 setup_and_run:
     stage: run_pycmor
+    artifacts:
+        name: "$CI_JOB_NAME-$CI_COMMIT_REF_NAME"
+        paths:
+            - wrk01/cmor_logs/
+            - wrk01/logfiles/
+            - wrk01/.config_pycmor.log
+        expire_in: 1 week
+
     script:
         - bin/pycmor/config-pycmor-ci
         - cd wrk01
