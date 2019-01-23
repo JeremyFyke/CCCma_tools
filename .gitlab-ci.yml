@@ -13,9 +13,5 @@ setup_and_run:
         - source path_export.sh
         - source activate CMOR
         - ./callcp.sh
-        - OUTFILES=$(find ./CMIP6/ -name '*.nc')
-        - (if [[ $OUTFILES != *'thetao'* ]]; then exit -1; fi)
-        - (if [[ $OUTFILES != *'vo'*     ]]; then exit -1; fi)
-        - (if [[ $OUTFILES != *'uo'*     ]]; then exit -1; fi)
-        - (if [[ $OUTFILES != *'obvfsq'* ]]; then exit -1; fi)
-        - (if [[ $OUTFILES != *'tas'*    ]]; then exit -1; fi)
+        - mv -f pycmor-driver-log_rc3.1-pictrl_*.log ../bin/pycmor/continuous_integration/
+        - if [[ `git status --porcelain` ]]; then git diff; git status; exit -1; fi 
