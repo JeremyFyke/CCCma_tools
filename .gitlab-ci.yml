@@ -1,0 +1,17 @@
+before_script:
+    - git submodule sync --recursive
+    - git submodule update --init --recursive
+
+stages:
+    - run_pycmor
+
+setup_and_run:
+    stage: run_pycmor
+    script:
+        - bin/pycmor/config-pycmor-ci
+        - cd wrk01
+        - source path_export.sh
+        - source activate CMOR
+        - ./callcp.sh
+        - mv -f pycmor-driver-log_rc3.1-pictrl_*.log ../bin/pycmor/continuous_integration/
+        - if [[ `git status --porcelain` ]]; then git diff; git status; exit -1; fi 
