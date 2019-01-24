@@ -144,8 +144,9 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             diagfile = diagfile.replace(' ','').lower()
         else:
             # check if there is a value for 'CCCma check'
-            if not row['CCCma check'] or not row['CCCma check']:
-                logtxt          =  "Diag file not defined for {} and no text in 'CCCma Check'\n".format(var)
+            #   - check for None type, empty string, or '?'
+            if not row['CCCma check'] or not row['CCCma check'].strip() or row['CCCma check'].strip() == '?':
+                logtxt          =  "Diag file not defined for {} and no confirmation text in 'CCCma Check'\n".format(var)
                 logtxt         += "\tAre we providing this variable?\n"
                 ndiag_ncheck   += 1
                 ndiag_ncheck_vars.append(var)
