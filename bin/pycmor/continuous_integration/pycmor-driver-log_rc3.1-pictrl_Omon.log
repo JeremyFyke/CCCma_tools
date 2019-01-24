@@ -1,0 +1,23 @@
+
+-----------------------------------------
+pycmor stats:
+	no. of variables inspected:           4
+	no. vars with undefined diag files:   0
+
+	no. vars with undefined diag files AND 
+	w/o CCCma Check:                      0
+
+	Attempted conversions:                4
+	table definition errors:              0
+	optional deck pblms:                  0
+	not found:                            0
+	CMOR exceptions:                      0
+	pycmor exceptions:                    0
+
+	vars converted w/o exceptions:        4
+
+-----------------------------------------
+CMOR output stats:
+	CMOR logs produced:             4
+	No. logs with CMOR warnings:    4
+	No. logs with CMOR errors:      0
