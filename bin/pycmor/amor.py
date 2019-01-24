@@ -246,7 +246,7 @@ def logfile(w, excep=False):
     assert isinstance(w, (str, unicode))
     if write_logfile: 
         logfile = 'amor.log'
-        logfile_dir = 'logfiles'
+        logfile_dir = 'pycmor_logs'
         if not os.path.isdir(logfile_dir): os.makedirs(logfile_dir)
         logfile_path = os.path.join(logfile_dir, logfile)
         if excep: w += '\nAborting'
