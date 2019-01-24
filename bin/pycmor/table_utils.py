@@ -186,10 +186,9 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         orealms=['ocean', 'seaIce', 'ocnBgchem', 'ocean seaIce',
                  'seaIce ocean']
         # All AGCM related realms
-        arealms=['atmos', 'land', 'landIce', 'land landIce',
-                 'landIce land', 'aerosol',
-                 'atmos land'
-                 ]
+        arealms=['atmos', 'land', 'atmos land',
+                 'landIce', 'land landIce',
+                 'landIce land', 'aerosol']
 
         modeling_realm=row['modeling_realm']  # realm of the current variable
         

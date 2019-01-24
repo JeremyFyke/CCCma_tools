@@ -90,7 +90,7 @@ print 'Using cccma_py version: ' + cccma_py.__file__
 logfile_dir = './amor_logs'
 if not os.path.isdir(logfile_dir): os.makedirs(logfile_dir) 
 logfile = 'amor.log'    # default name for logfile
-logfile = os.path.join(logfile_dir, 'amor.log') # full path to logfile
+logfile = os.path.join(logfile_dir, logfile) # full path to logfile
 
 '''
 logfile = logfile written by code in amor.py, to catch info & errors about what
