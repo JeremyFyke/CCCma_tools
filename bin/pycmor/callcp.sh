@@ -11,7 +11,7 @@ runid='rc3.1-pictrl'
 user='cpd103'
 
 # Name of directory containing the variable tables 
-#vtabdir='../ncconv/tables/variable_tables'
+#vtabdir='../tables/variable_tables'
 # NCCONV_DIR is set in config-pycmor. By using it in the vtabdir path, we can just change NCCONV_DIR in config-pycmor
 # to a full path and then run the software from any dir. E.g. software can be in user's home dir but can run it on sitestore.
 vtabdir=$NCCONV_DIR/tables/variable_tables
@@ -31,7 +31,13 @@ outpath='output'
 #outpath=/space/hall2/sitestore/eccc/crd/ccrn/users/rja001/netcdf_conversion/$CMOR_WRK_DIR/output
 
 cmor_table='Amon'
+#pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -c 'tas'
 pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -c 'tas pr'
+
+cmor_table='Omon'
+#pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -c 'thetao uo vo obvfsq'
+pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -c 'thetao uo vo obvfsq'
+
 
 
 # cmor tables organized by frequency of output

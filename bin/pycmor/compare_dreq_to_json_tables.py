@@ -379,7 +379,7 @@ if compare_to_dreq:
         if json_version0 is None: json_version0 = json_version
         assert json_version == json_version0 # all json files should be for same version of the dreq
     if fail_on_version_mismatch:
-        assert dreq_version == json_version, 'Version mistmatch for CMOR table ' + cmortable + ': ' + dreq_version + ' for dreq, ' + json_version + ' for json'
+        assert dreq_version == json_version, 'Version mismatch for CMOR table ' + cmortable + ': ' + dreq_version + ' for dreq, ' + json_version + ' for json'
         print '\nUsing dreq version: ' + dreq_version + '\n'
     else:
         print '\nComparing dreq version ' + dreq_version + ' to json tables made for dreq version ' + json_version + '\n'

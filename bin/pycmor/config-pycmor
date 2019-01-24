@@ -10,8 +10,8 @@ while [ -d wrk${dirver} ]; do
 done
 
 CWD=`pwd`
-NCCONV_DIR=$CWD/ncconv
 #NCCONV_DIR=/home/rja001/netcdf_conversion/ncconv
+NCCONV_DIR=$CWD
 WRK_DIR=wrk${dirver}
 mkdir $WRK_DIR
 cd $WRK_DIR
@@ -24,6 +24,14 @@ ln -s $NCCONV_DIR/tables/cccma_user_input.json .
 
 # clone in experiment table (most up-to-date master branch)
 git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch
+
+# Log hashes of both the current ncconv repo and any other external repos
+NCCONV_HASH=$(git rev-parse HEAD)
+EXPTAB_HASH=$(cd cmip6_experiments/ ; git rev-parse HEAD)
+cat > .config_pycmor.log <<EOF
+ncconv            commit: $NCCONV_HASH
+cmip6_experiments commit: $EXPTAB_HASH
+EOF
 
 cat > path_export.sh <<EOF
 export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH

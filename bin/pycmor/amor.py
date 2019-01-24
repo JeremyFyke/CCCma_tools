@@ -278,7 +278,6 @@ def get_table_info(cmortable):
     #assert cmortable not in d_table
     d_table.update({cmortable : d})
 
-
 ###############################################################################
 # Main function for converting AGCM data to CMORized netcdf
         
