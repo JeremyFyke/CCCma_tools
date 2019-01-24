@@ -393,6 +393,14 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             tbl_def_err_vars,tbl_def_err = log_err(logtxt,tbl_def_err,var,tbl_def_err_vars,pycmor_logfile)
             print(logtxt)
 
+        if os.path.exists(file4cmor):
+            # Move input file (diag time series file) to a subdir, just to tidy up the working dir
+            #cmor_files_dir = './input_files'
+            cmor_files_dir = os.path.join( os.path.split(outpath.rstrip('/'))[0], 'input' )
+            if not os.path.exists(cmor_files_dir): os.makedirs(cmor_files_dir)
+            os.system('mv ' + file4cmor + ' ' + cmor_files_dir)
+
+
     #===================================
     # Output stats and create final logs
     #===================================
