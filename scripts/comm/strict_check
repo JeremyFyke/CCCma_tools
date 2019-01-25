@@ -47,7 +47,7 @@ CFG_FILES2UPDATE=$@
 LOG_DB="$CCRNSRC/../${RUNID}-log.db"
 SRC_DIR="$CCRNSRC/CanESM"
 LOG_F=".setup-canesm.log"
-FILES2UPDATE="README.md $LOG_F $CFG_FILES2UPDATE"
+FILES2UPDATE="README.md env_setup_file $LOG_F $CFG_FILES2UPDATE"
 
 SUBMODS=("CanAM" "CanDIAG" "CanCPL" "CanNEMO" "CCCma_tools")
 SPR_REPO_ID="CanESM"
@@ -150,9 +150,9 @@ for cfg_f in $FILES2UPDATE; do
 
         # files cant be staged from mom nodes, so jump to headnode if necessary
         if [[ "$HOST" == *"mom"* ]]; then
-            ssh $HDNODE "cd $CFG_REPO && git add $f"
+            ssh $HDNODE "cd $CFG_REPO && git add -f $f"
         else
-            git add $f
+            git add -f $f
         fi
         FILES_UPDATED="$FILES_UPDATED $f"
     done

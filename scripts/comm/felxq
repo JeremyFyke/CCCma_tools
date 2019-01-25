@@ -2,13 +2,14 @@
  
 #    Dec 03/08 - F.Majaess
  
-#id  felxq   - Used to check the sge queues on front-end Linux clusters
+#id  felxq   - Used to check the batch queues on Linux clusters
  
 #    AUTHOR  - F.Majaess
  
-#hd  PURPOSE - "felxq" script is used to check the sge queues on 
-#hd            "pollux","castor" or "mez" Linux cluster at "ri" 
-#hd            seconds repeat interval and up to "nt" times.
+#hd  PURPOSE - "felxq" script is used to check the batch queues on 
+#hd            "hare","brooks","brooks-test","eccc-ppp1" or "eccc-ppp2" 
+#hd            Linux cluster at "ri" seconds repeat interval and up to 
+#hd            "nt" times.
  
 #pr  PARAMETERS:
 #pr
@@ -30,7 +31,6 @@
 #pr        own = switch to list only user's own files
 #pr
 #pr       wide = switch to enable wide column format
-#pr              (not available yet on PPP)
 #pr              (=no/yes)
 #pr
  
@@ -95,16 +95,10 @@ if [ -z "$target" ] ; then
   target='eccc-ppp1'
  elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'cs2' ] ; then
   target='eccc-ppp2'
- elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'ib3' ] ; then
-  target='pollux'
- elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'ib4' ] ; then
-  target='castor'
- elif [ "$OS" = 'Linux' -a "$HOSTIDf" = 'ib8' ] ; then
-  target='mez'
- elif [ "$OS" = 'Linux' -a \( "$HOSTIDf" = 'dat' -o "$HOSTIDf" = 'cnf' \)  ] ; then
-  target='dataq'
  else
-  target='pollux'
+  # target='pollux'
+  echo "Sorry, $target cluster must be specified!"
+  exit 1
  fi
 fi
 if [ "$target" = 'hr' -o "$target" = 'hare' ] ; then
@@ -117,20 +111,12 @@ elif [ "$target" = 'p1' -o "$target" = 'ppp1' -o "$target" = 'eccc-ppp1' ] ; the
  target='eccc-ppp1'
 elif [ "$target" = 'p2' -o "$target" = 'ppp2' -o "$target" = 'eccc-ppp2' ] ; then
  target='eccc-ppp2'
-elif [ "$target" = 'po' -o "$target" = 'pollux' ] ; then
- target='pollux'
-elif [ "$target" = 'ca' -o "$target" = 'castor' ] ; then
- target='castor'
-elif [ "$target" = 'da' -o "$target" = 'dataq' ] ; then
- target='dataq'
-elif [ "$target" = 'mz' -o "$target" = 'mez' ] ; then
- target='mez'
 else
  echo "Sorry, $target is invalid!" 
+ exit 1
 fi 
 
-# if [ "$OS" != 'Linux' -o \( "$OS" = 'Linux' -a \( \( "$HOSTIDf" = 'cnf' -o "$HOSTIDf" = 'jou' -o "$HOSTIDf" = 'usr' -o "$HOSTIDf" = 'sci' \) -o \( "$HOSTIDf" = 'xc1' -a "$target" != 'hare' \) -o \( "$HOSTIDf" = 'xc2' -a "$target" != 'brooks' \) -o \( "$HOSTIDf" = 'cs1' -a "$target" != 'eccc-ppp1' \) -o \( "$HOSTIDf" = 'cs2' -a "$target" != 'eccc-ppp2' \) -o \( "$HOSTIDf" = 'ib8' -a "$target" != 'mez' \) -o \( "$HOSTIDf" = 'dat' -a "$target" != 'dataq' \) -o \( "$HOSTIDf" = 'ib3' -a "$target" != 'pollux' \) -o \( "$HOSTIDf" = 'ib4' -a "$target" != 'castor' \) \) \)  ] ; then
-if [ "$OS" != 'Linux' -o \( "$OS" = 'Linux' -a \( \( "$HOSTIDf" = 'cnf' -o "$HOSTIDf" = 'jou' -o "$HOSTIDf" = 'usr' -o "$HOSTIDf" = 'sci' \) -o \( "$HOSTIDf" = 'xc1' -a "$target" != 'hare' \) -o \( "$HOSTIDf" = 'xc2' -a "$HOSTIDf6" != 'xc2net' -a "$target" != 'brooks' \) -o \( "$HOSTIDf6" = 'xc2net' -a "$target" != 'brooks-test' \) -o \( "$HOSTIDf" = 'cs1' -a "$target" != 'eccc-ppp1' \) -o \( "$HOSTIDf" = 'cs2' -a "$target" != 'eccc-ppp2' \) -o \( "$HOSTIDf" = 'ib8' -a "$target" != 'mez' \) -o \( "$HOSTIDf" = 'dat' -a "$target" != 'dataq' \) -o \( "$HOSTIDf" = 'ib3' -a "$target" != 'pollux' \) -o \( "$HOSTIDf" = 'ib4' -a "$target" != 'castor' \) \) \)  ] ; then
+if [ "$OS" != 'Linux' -o \( "$OS" = 'Linux' -a \( \( "$HOSTIDf" = 'xc1' -a "$target" != 'hare' \) -o \( "$HOSTIDf" = 'xc2' -a "$HOSTIDf6" != 'xc2net' -a "$target" != 'brooks' \) -o \( "$HOSTIDf6" = 'xc2net' -a "$target" != 'brooks-test' \) -o \( "$HOSTIDf" = 'cs1' -a "$target" != 'eccc-ppp1' \) -o \( "$HOSTIDf" = 'cs2' -a "$target" != 'eccc-ppp2' \) \) \)  ] ; then
  if [ "$SITE_ID" = 'DrvlSC' ] ; then
   # exec echo "echo felxq $*" | ssh $target "bash -l"
   # exec ssh $target "felxq $*"
@@ -145,6 +131,7 @@ fi
 
 # Set the other defaults.
  
+AWK=${AWK:='awk'} ; export AWK
 nt=${nt:='500'}
 ri=${ri:='20'}
 dy=${dy:='2'}
@@ -156,24 +143,33 @@ wide=${wide:='no'}
 # fi
 old=${old:='no'}
 user=${user:=$USER}
-if [ "$wide" = 'yes' -a "$SITE_ID" = 'DrvlSC' -a \( "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'xc2' \) ] ; then
+if [ "$wide" = 'yes' -a "$SITE_ID" = 'DrvlSC' ] ; then
+ line1="                                                                                                            Req'd     Req'd      Elap"
+ line2='Job ID               Username Queue           Jobname                                            NDS  TSK   Memory    Time     S Time'
+ line3='-------------------- -------- --------------- -------------------------------------------------- ---- ----- --------- -------- - --------'
+#line3='12345678901234567890 12345678 123456789012345 12345678901234567890123456789012345678901234567890 1234 12345 123456789 12345678 1 12345678'
+ # if [ "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'cs2' ] ; then
+ #  Optns=' -- -f 2>>/dev/null '
+ # fi
  if [ "$own" = 'yes' ] ; then
-  Optns="$Optns -w -n -1 "
+  #Optns="$Optns -w -n -1 "
+  FilTR="egrep ' ${user} '"
  else
   # Optns="$Optns -w -n -1 -f " # "-n -1" Can produce long list of nodes...
   # Optns="$Optns -w -f "
-  Optns="$Optns -w -a "
+  # Optns="$Optns -w -a "
+  FilTR=' cat '
  fi
-elif [ "$wide" = 'yes' -a "$SITE_ID" = 'DrvlSC' -a \( "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'cs2' \) ] ; then
- echo "Note - 'wide' option not supported yet on ppp and is ignored"
- wide='no'
+# elif [ "$wide" = 'yes' -a "$SITE_ID" = 'DrvlSC' -a \( "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'cs2' \) ] ; then
+#  echo "Note - 'wide' option not supported yet on ppp and is ignored"
+#  wide='no'
 fi
 if [ "$own" = 'yes' ] ; then
- if [ "$SITE_ID" = 'DrvlSC' -a \( "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'cs2' \) ] ; then
-  Optns="$Optns -u $user | egrep '"'^info:|^Job id|^-------|'" $user '"
- else
+#if [ "$SITE_ID" = 'DrvlSC' -a \( "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'cs2' \) ] ; then
+# Optns="$Optns -u $user | egrep '"'^info:|^Job id|^-------|'" $user '"
+#else
   Optns="$Optns -u $user"
- fi
+#fi
 fi
 
 #set -x
@@ -184,52 +180,6 @@ if [ "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'xc2' ] ; then
 elif [ "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'cs2' ] ; then
  cmd=${cmd:="$Optns"}
  FEid_list="$target"
-elif [ "$HOSTIDf" = 'ib3' ] ; then
-#eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3-cmc0-lucid_multi`"
-#eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3_multi`"
-#eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm `"
-#SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
- . ssmuse-sh -d /ssm/net/gridengine/pollux.cmc.ec.gc.ca
-#cmd=${cmd:='$Optns -q benchmark,dev,dev-ht,exclusive,shared,test,xfer,xxfer,cfsxfer'}
-#cmd=${cmd:='$Optns -q dev,cfsxfer,xfer,xxfer,test,benchmark'}
- cmd=${cmd:="$Optns"}
- FEid_list='pollux'
-elif [ "$HOSTIDf" = 'ib4' ] ; then
- . ssmuse-sh -d /ssm/net/gridengine/castor.cmc.ec.gc.ca
- cmd=${cmd:="$Optns"}
- FEid_list='castor'
-elif [ "$HOSTIDf" = 'ib8' ] ; then
- . ssmuse-sh -d /ssm/net/gridengine/mez.cmc.ec.gc.ca
- cmd=${cmd:="$Optns"}
- FEid_list='mez'
-elif [ "$HOSTIDf" = 'dat' ] ; then
- eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u3_multi`"
- SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
- cmd=${cmd:='$Optns -q dev.cnfs.dataq,dev.s.dataq.datamover,test'}
- FEid_list='dataq'
-## elif [ "$HOSTIDf" = 'ale' ] ; then
-##  eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1u5_multi`"
-##  SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
-## #cmd=${cmd:='$Optns -q dev.e.alef,dev.s.alef-xfer,dev.s.geng,dev.s.alef,development'}
-## #cmd=${cmd:='$Optns -q dev.e.alef,dev.e.alef.*-2-*,dev.e.alef.*-4-*,dev.e.alef.*-8-*,dev.s.alef-hi,dev.s.alef-xfer,dev.s.geng,dev.s.alef,development'}
-## #cmd=${cmd:='$Optns -q dev.e.alef,dev.e.alef.*-*-*,dev.s.alef-hi,dev.s.alef-xfer,dev.s.geng,dev.s.alef,development'}
-## 
-## #cmd=${cmd:='$Optns -q exp.s.alef.*,dev.e.alef,dev.e.alef.*-*-*,dev.s.alef-hi,dev.s.alef-xfer,dev.s.geng,dev.s.alef,dev.s.alef.*,development'}
-## #cmd=${cmd:='$Optns -q exp.s.alef.*,dev.e.alef,dev.e.alef.*-*-*,dev.s.alef-*,dev.s.geng,dev.s.alef,dev.s.alef.*,development'}
-##  cmd=${cmd:="$Optns"}
-## 
-## #cmd=${cmd:='$Optns -q dev.e.alef,dev.e.alef.x86-2-3200,dev.e.alef.x86-4-2600,dev.e.alef.x86-8-1860,dev.e.alef.x86-8-2330,dev.e.alef.x86_64-8-2330,dev.s.alef-hi,dev.s.alef-xfer,dev.s.geng,dev.s.alef,development'}
-##  FEid_list='alef'
-## elif [ "$HOSTIDf" = 'ib-' ] ; then
-##  eval "`/opt/ssm/all/bin/ssmuse sh -d /opt/ssm -p gridengine_6.1_multi`"
-##  SGE_QMASTER_PORT=6444 ; export SGE_QMASTER_PORT
-## # cmd=${cmd:='$Optns -q dev.s.${FEid}-lo,dev.s.${FEid}-med0,dev.s.${FEid}-med1,dev.s.${FEid}-hi,dev.s.${FEid}-xfer'}
-## #cmd=${cmd:='$Optns -q dev.e.ib,dev.s.geng,dev.s.ib,development'}
-## #cmd=${cmd:='$Optns -q dev.e.ib,dev.s.ib-xfer,dev.s.geng,dev.s.ib,development'}
-## #cmd=${cmd:='$Optns -q dev.e.ib,dev.e.ib.x86-8-2330,dev.s.ib-xfer,dev.s.ib-hi,dev.s.geng,dev.s.ib,development'}
-## #cmd=${cmd:='$Optns -q dev.e.ib,dev.e.ib.*-*-*,dev.s.ib-xfer,dev.s.ib-hi,dev.s.geng,dev.s.ib,development'}
-##  cmd=${cmd:='$Optns -q dev.e.ib,dev.e.ib.*-*-*,dev.s.ib-*,dev.s.geng,dev.s.ib,development'}
-##  FEid_list='dorval-ib'
 else
  echo "Sorry, 'felxq' is not valid on current platform!"
  exit 1
@@ -239,9 +189,9 @@ fi
 #   ****   Task of the script...   ****
  
 # * Perform the check "nt" times at "ri" sec. repeat interval.
-if [ "$wide" = 'yes' -a "$SITE_ID" != 'DrvlSC' ] ; then
- export SGE_LONG_QNAMES=-1
-fi
+# if [ "$wide" = 'yes' -a "$SITE_ID" != 'DrvlSC' ] ; then
+#  export SGE_LONG_QNAMES=-1
+# fi
  
 while [ $nt -gt 0 ] 
 do
@@ -249,34 +199,14 @@ do
   for FEid in $FEid_list
     do
      echo "=== ${FEid} check:"
-     if [ "$own" = 'yes' ] ; then
-      if [ "$wide" = 'yes' ] ; then
-       if [ "$SITE_ID" != 'DrvlSC' ] ; then
-         echo "" ; eval ".mod_qstatus ${user}"
-       else
-         eval "qstat $cmd"
-       fi
-      else
-       if [ "$FEid" = 'eccc-ppp1' -o "$FEid" = 'eccc-ppp2' ] ; then
-        eval "jobst -c $FEid $cmd"
-       else
-        eval "qstat $cmd"
-       fi
-      fi
+     if [ "$wide" = 'yes' ] ; then
+       echo "$line1" ; echo "$line2" ; echo "$line3"
+       jobst -c $FEid -- -f 2>>/dev/null | egrep -v '^info:' | egrep '^Job Id:|Job_Name =|Job_Owner =|resources_used.walltime =|job_state =|queue =|exec_host =|Resource_List.mem =|Resource_List.ncpus =|Resource_List.nodect =|Resource_List.walltime =' | sed -e 's/@.*$//g' | $AWK ' BEGIN { cntr=0 ; } { if ( $1 == "Job" && $2 == "Id:" ) { JID=$3 ; getline ; JN=substr($3,1,50) ; getline ; OWNR=$3 ; getline ; if ( $1 == "resources_used.walltime" ) { RUWT=$3 ; getline ; } else { RUWT="--:--:--" ; } ;  JS=$3 ; getline ; QU=$3 ; getline ; if ( $1 == "exec_host" ) { Ppos=index($3,"+") ; if ( Ppos > 1 ) { EXHST=substr($3,1,Ppos) ; } else { EXHST=$3 ;} ;  getline ; } else { EXHST=" " ; } ; if ( $1 == "Resource_List.mem" ) { RLMEM=$3 ; getline ; } else { RLMEM="--" ; }  ; TSK=$3 ; getline ; NDS=$3 ; getline ; RLWT=$3 ; cntr=cntr+1 ; printf "%-20s%1s%-8s%1s%-15s%1s%-50s%1s%4s%1s%5s%1s%9s%1s%-s%1s%-s%1s%-s%1s%s\n",JID," ",OWNR," ",QU," ",JN," ",NDS," ",TSK," ",RLMEM," ",RLWT," ",JS," ",RUWT," ",EXHST ; } ; } '  | sort -b -k3,3 -k2,2 | eval $FilTR
      else
-      if [ "$SITE_ID" = 'DrvlSC' ] ; then
-       if [ "$FEid" = 'eccc-ppp1' -o "$FEid" = 'eccc-ppp2' ] ; then
-        eval "jobst -c $FEid $cmd"
-       else
-        eval "qstat $cmd"
-       fi
+      if [ "$FEid" = 'eccc-ppp1' -o "$FEid" = 'eccc-ppp2' ] ; then
+       eval "jobst -c $FEid $cmd"
       else
-       if [ "$wide" = 'yes' ] ; then
-        echo "" ; eval ".mod_qstatus -a -s owner"
-       #echo "" ; eval ".mod_qstatus -a "
-       else
-        eval "qstat -u '*' $cmd"
-       fi
+       eval "qstat $cmd"
       fi
      fi
 #    echo "************************************************************" ; echo ""
