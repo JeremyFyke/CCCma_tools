@@ -12,7 +12,6 @@
     - implement execution of "optional deck", including processing of mulitple variables into one.
 """
 
-import openpyxl as xp
 import json
 import re
 import os
@@ -176,7 +175,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         else:
             # update stats and skip
             logtxt       = "TS var name not defined for {}\n".format(var)
-            tbl_def_err_vars, tbl_def_err = log_error(logtxt,tbl_def_err,var,tbl_def_err_vars,pycmor_logfile)
+            tbl_def_err_vars, tbl_def_err = log_err(logtxt,tbl_def_err,var,tbl_def_err_vars,pycmor_logfile)
             attpt_conv  -= 1
             continue
 
