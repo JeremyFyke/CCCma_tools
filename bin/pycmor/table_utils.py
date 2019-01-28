@@ -102,11 +102,15 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
     amor.logfile = os.path.join(amor.logfile_dir, 'amor_' + cmor_table + '.log') 
     if os.path.exists(amor.logfile):  
-        #os.system('rm ' + amor.logfile)  # remove previous amor.py logfile if it exists
-        filestat = os.stat(amor.logfile)
-        #ts = filestat.st_mtime # UTC
-        ts = filestat.st_ctime # local time
-        os.system( 'mv ' + amor.logfile + ' ' + amor.logfile + '_' + datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S') )
+        remove_previous_logfile = True
+        rename_previous_logfile = not True
+        if remove_previous_logfile:
+            os.system('rm ' + amor.logfile)  # remove previous amor.py logfile if it exists
+        elif rename_previous_logfile:
+            filestat = os.stat(amor.logfile)
+            #ts = filestat.st_mtime # UTC
+            ts = filestat.st_ctime # local time
+            os.system( 'mv ' + amor.logfile + ' ' + amor.logfile + '_' + datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S') )
 
     # We (optionally) only want to process the variables listed in the
     # cmorvars argument (default is to do all). To achieve this, create
