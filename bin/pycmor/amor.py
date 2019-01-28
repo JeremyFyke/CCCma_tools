@@ -223,15 +223,17 @@ def decode_cccma_level(y, scheme=''):
 
 ###############################################################################
 # Functions dealing with json tables or other data request info
-d_table = {}
-def get_table_info(cmortable):
+#d_table = {}
+
+path_cmortables = 'cmip6-cmor-tables/Tables'
+
+def get_table_info(cmortable, path_cmortables):
     '''  
     Get info from CMIP6 json tables.    
     Input:
         cmortable (str)     Name of the CMOR table ('CMIP6_Amon', 'CMIP6_coordinate', etc)
     '''
 
-    path_cmortables = 'cmip6-cmor-tables/Tables'
     # this relies on the link in the working dir created by config-pycmor, e.g. 
     #     cmip6-cmor-tables -> /home/rja001/netcdf_conversion/ncconv/cmor_tools/cmip6-cmor-tables/
 
@@ -252,7 +254,8 @@ def get_table_info(cmortable):
             l += ['data request version: ' + dreq_version]
         print 'Loaded contents of table: ' + str('%-20s' % cmortable) + ' (' + ', '.join(l) + ')'
     #assert cmortable not in d_table
-    d_table.update({cmortable : d})
+    #d_table.update({cmortable : d})
+    return d
 
 def show_json_info(cmortable, cmorvar):
     d = d_table[cmortable]['variable_entry'][cmorvar]
@@ -273,6 +276,71 @@ def load_dreq_info(filepath='dreq_info.pkl'):
     with open(filepath, 'rb') as pf:
         f = pickle.load(pf)
     return f
+
+###############################################################################
+# Functions and data dealing with vertical levels.
+
+def get_requested_z_grids(d_json):
+    '''
+    Return list of valid names of requested vertical grids.
+    
+    Input dict 'd' = dict with contents of CMIP6_coordinate.json file.
+    The grid names returned are the names as requested in the dreq. 
+    This if often but not always the same as the grid name appearing in the json file.
+    For model levels, the requested grid name is 'alevel' or 'ahalflev' but the json
+    file indicates the specific grid type (e.g. 'alternate_hybrid_sigma'). 
+    Here we loop over specific grid types (in the json file) and use the 
+    generic_level_name attribute to find what requested grid name the specific 
+    one corresponds to.
+    '''
+    d = d_json['axis_entry']
+    l = []
+    for dn in d:
+        if d[dn]['axis'] in ['Z']: 
+            s = dn
+            k = 'generic_level_name'
+            if k in d[dn]: 
+                if len(d[dn][k]) > 0:
+                    s = d[dn][k]
+            l += [str(s)]
+    return chksme(sorted(l))
+
+def get_requested_levels(d_json):
+    '''
+    Return dict with specifying the levels and units of requested vertical grids.
+    
+    Input dict 'd' = dict with contents of CMIP6_coordinate.json file.
+    Keys of the output dict are specific grid names as given in the json file. 
+    '''
+    d_coord = d_json['axis_entry']
+    d_levs_req = {}
+    l_lev_type = sorted( [gn for gn in d_coord if d_coord[gn]['axis'] in ['Z']] )
+    for gn in l_lev_type:
+        
+        levs_req = d_coord[gn]['requested']
+        levs_req_bnds = d_coord[gn]['requested_bounds']
+        levs_val = d_coord[gn]['value']
+        levs_units = d_coord[gn]['units']
+
+        if not True:
+            print gn, len(levs_req), len(levs_req_bnds), len(levs_req) == len(levs_req_bnds)
+            print ' '*4, levs_req
+            print ' '*4, levs_req_bnds
+            print ' '*4, 'val:', levs_val, 'units:', levs_units
+
+        levs = None
+        if levs_req not in ['']:
+            assert len(levs_req) > 0
+            levs = [float(s) for s in levs_req]
+        elif levs_val not in ['']:
+            if gn in ['p840']: 
+                if levs_val == 'm': levs_val = '840' # presume this is an error in the json tables (26jan.19)
+            levs = [float(levs_val)]
+        if levs is not None:
+            d_levs_req[str(gn)] = {'levels' : np.array(levs), 'units' : levs_units}
+    return d_levs_req
+    
+
 
 ###############################################################################
 # Main function for converting AGCM data to CMORized netcdf       
@@ -297,6 +365,9 @@ def agcm_to_cmor(
     '''
     Convert AGCM data in CCCma binary format to CMOR-ized netcdf.
     '''    
+
+    d_table = {}
+
     show_elapsed_time = True
     show_ccc_file_info = True
     one_field_per_input_file = True
@@ -320,7 +391,7 @@ def agcm_to_cmor(
             print "    %s = %s (%s)" % (i, values[i], values[i].__class__.__name__)
         print
     ###########################################################################
-    msg( ' * starting agcm_to_cmor * ' )
+    msg( '\n * starting agcm_to_cmor * ' )
     
     if show_elapsed_time:
         # time how long it takes to convert this variable
@@ -330,9 +401,16 @@ def agcm_to_cmor(
     if cmortable.endswith('.json'): cmortable = os.path.splitext(cmortable)[0] 
 
     msg( datetime.datetime.now().strftime('%d %b %Y, %H:%M:%S') + ', processing ' + cmorvar + '_' + cmortable )
-
+ 
+    # Get info from the "dataset" json file.
+    # This includes CCCma-specific information including model information such as the model name, its
+    # calendar type, etc.
+    with open(user_f, 'r') as f:
+        d_user_f = json.load(f)
+    
     # Get variable info from json tables
-    get_table_info(cmortable) # 
+    #get_table_info(cmortable, path_cmortables)
+    d_table[cmortable] = get_table_info(cmortable, path_cmortables)
   
     #show_json_info(cmortable, cmorvar)
 
@@ -351,17 +429,15 @@ def agcm_to_cmor(
         msg('\n'.join(lw))
         dimensions = s
 
-    # Get coordinates info from json tables    
-    get_table_info('CMIP6_coordinate')
-    d_coord = d_table['CMIP6_coordinate']['axis_entry']
+
     use_dreq_info = not True
     if use_dreq_info:
-        # Get some info from the data request (from file created by dreq_info.py)
+        # Get info directly from the data request (from a file created by dreq_info.py)
         dreq_info = load_dreq_info()
         assert dreq_info['dreq version'] == d_table[cmortable]['Header']['data_specs_version'], \
             'version mismatch between dreq (' + dreq_info['dreq version'] + ') and json tables (' + d_table[cmortable]['Header']['data_specs_version'] + ')'
-    if use_dreq_info:
-        Z_grids = dreq_info['grid names by axis']['Z']
+
+        z_grids = dreq_info['grid names by axis']['Z']
         '''
         Note:
         - grid names in the dreq are unique, so it's not possible to mistake the name of a vertical
@@ -369,18 +445,23 @@ def agcm_to_cmor(
         - info about grid names, units, etc, could be obtained from the CMIP6_coordinate.json file. 
         However this file does not indicate its data request version! Need to validate this info. 
         '''
-    else:
-        d = d_coord
-        l = []
-        for dn in d:
-            if d[dn]['axis'] in ['Z']: 
-                s = dn
-                k = 'generic_level_name'
-                if k in d[dn]: 
-                    if len(d[dn][k]) > 0:
-                        s = d[dn][k]
-                l += [str(s)]
-        Z_grids = chksme(sorted(l))
+        # 27jan.19: Instead I'm going to just use info from the json tables. This is simpler. 
+        # I'll leave this code here since it works, in case I change my mind later. 
+        assert False
+
+
+    # Get coordinates info from json tables    
+    #get_table_info('CMIP6_coordinate', path_cmortables)
+    d_table['CMIP6_coordinate'] = get_table_info('CMIP6_coordinate', path_cmortables)
+        
+    # Get list of all possible requested altitude grids.
+    z_grids = get_requested_z_grids( d_table['CMIP6_coordinate'] )
+
+    # Get info (levels, units) about requested level sets.
+    # Will need to check that the requested levels are all present, and perhaps also subset the 
+    # ccc file data to retain only the requested levels.  
+    d_levs_req = get_requested_levels( d_table['CMIP6_coordinate'] )
+
     '''
     d_levs_req2out maps from requested levels to levels used in the output. 
     For pressure levels (plev19, etc) the requested and output level set are the same.
@@ -388,45 +469,15 @@ def agcm_to_cmor(
     different models have different types of levels we need to convert this to the specific levels
     type used in our model.
     This levels type must be one of the types allowed in the in the json file (CMIP6_coordinate.json).
-    
-    At a later stage we may want some logic here to select the levels type based on the model used. (26jan.19)
     '''
-    d_levs_req2out = {
-        'alevel'        : 'alternate_hybrid_sigma'
-    ,   'alevhalf'      : 'alternate_hybrid_sigma_half'
-    }
-    d_levs_req2out.update({s : s for s in Z_grids if s not in d_levs_req2out})
-
-    # Find out requested level sets.
-    # Will need to check that the requested levels are all present, and perhaps also subset the 
-    # ccc file data to retain only the requested levels.  
-    d_levs_req = {}
-    for gn in Z_grids:
-        gn = d_levs_req2out[gn]
-        if gn not in d_coord: continue
-            
-        levs_req = d_coord[gn]['requested']
-        levs_req_bnds = d_coord[gn]['requested_bounds']
-        levs_val = d_coord[gn]['value']
-        levs_units = d_coord[gn]['units']
-
-        if not True:
-            print gn, len(levs_req), len(levs_req_bnds), len(levs_req) == len(levs_req_bnds)
-            print ' '*4, levs_req
-            print ' '*4, levs_req_bnds
-            print ' '*4, 'val:', levs_val, 'units:', levs_units
-
-        levs = None
-        if levs_req not in ['']:
-            assert len(levs_req) > 0
-            levs = [float(s) for s in levs_req]
-        elif levs_val not in ['']:
-            if gn in ['p840']: 
-                if levs_val == 'm': levs_val = '840' # presume this is an error in the json tables (26jan.19)
-            levs = [float(levs_val)]
-        if levs is not None:
-            d_levs_req[gn] = {'levels' : levs, 'units' : levs_units}
-
+    model = d_user_f['source_id']
+    if model in ['CanESM5']:
+        d_levs_req2out = {
+            'alevel'        : 'alternate_hybrid_sigma'
+        ,   'alevhalf'      : 'alternate_hybrid_sigma_half'
+        }
+    else:
+        assert False, 'Unknown model: ' + model
 
     # Load ccc input file (ccc = CCCma binary format)
     dirpath = '.'
@@ -536,10 +587,6 @@ def agcm_to_cmor(
         # Ensure that assumption of one variable per file is correct.
         assert len(lv) == 1
  
-    # Get info from the "dataset" json file (it will be used below to define the time grid, which depends on the calendar type)
-    with open(user_f, 'r') as f:
-        d_user_f = json.load(f)
-
     calendar = str(d_user_f['calendar'])
 
     td_units = 'days'
@@ -625,11 +672,12 @@ def agcm_to_cmor(
         if True:
             # Find what is the requested vertical dimension
             dims_req = dimensions.split()
-            l = [dn for dn in dims_req if dn in Z_grids]
+            l = [dn for dn in dims_req if dn in z_grids]
             if len(l) == 1:
                 dn0 = l[0]
                 
                 dn = dn0
+                d_coord = d_table['CMIP6_coordinate']['axis_entry']
                 if dn in d_levs_req2out: dn = d_levs_req2out[dn]
                 assert dn in d_coord, 'Grid not found in json table: ' + dn
                 units = d_coord[dn]['units']
@@ -656,12 +704,13 @@ def agcm_to_cmor(
             #ind = np.where(dv['level'] < 0)[0]
             #stop
             #if len(ind) > 0:
+
             if any(dv['level'] < 0):
                 g1 = dv['level'] # g1 = levels as found in the ccc file
                 nlev = len(g1)   # no. of levels
                 g2 = np.array( [ decode_cccma_level(m) for m in g1 ] ) 
-                print g1
-                print g2
+                #print g1
+                #print g2
                 assert all(g2 == np.array( chksme(g2) ))    # levels must be unique
                 lt = zip(g2,g1,range(nlev))
                 lt = sorted(lt)
@@ -992,12 +1041,14 @@ def agcm_to_cmor(
     
     dv = d_var[cccvar]    # dv = dict containing the desired variable from the ccc file
     
+    
 
     # CMOR tables location and setup
     #cmor.setup(inpath='Tables',netcdf_file_action=cmor.CMOR_REPLACE_4)
     #cmor.setup(inpath='cmip6-cmor-tables/Tables', netcdf_file_action=cmor.CMOR_REPLACE_4)
     d = {
-        'inpath'                : 'cmip6-cmor-tables/Tables'
+        #'inpath'                : 'cmip6-cmor-tables/Tables'
+        'inpath'                : path_cmortables
     ,   'netcdf_file_action'    : cmor.CMOR_REPLACE_4
     }
     if cmor_logfile and isinstance(cmor_logfile, (str, unicode)): d.update({'logfile' : cmor_logfile})
@@ -1059,6 +1110,7 @@ def agcm_to_cmor(
         # Need to compare 'axes', rather than 'dimensions', because dimensions may have different names
         # in the data dict defined from the ccc file and the data request. 
         # Here an 'axis' is a spatial direction or time.
+        d_coord = d_table['CMIP6_coordinate']['axis_entry']
         axis_dims = [d_axis_dims[dn] for dn in dims]
         #axis_dims_req = [str(d_table['CMIP6_coordinate']['axis_entry'][dn]['axis']) for dn in dims_req]
         axis_dims_req = [str(d_coord[dn]['axis']) for dn in dims_req]
@@ -1184,8 +1236,8 @@ def agcm_to_cmor(
             '''
             Just to recap:
                 dn          = name of dimension in ccc file (which here is 'level')
-                dn_req      = name of dimension requested in dreq
-                level_set   = name of altitude grid in coordinates json table (d_coord) corresponding to dn_req
+                dn_req      = name of dimension as requested in dreq (e.g. 'alevel', 'plev19', etc)
+                level_set   = name of altitude grid in coordinates CMIP6 json table corresponding to dn_req
             For pressure level sets, dn_req & level_set are the same.
             For model levels, dn_req is 'alevel' or 'alevhalf' and level_set indicates the specific type of 
             vertical level used in our model.
@@ -1193,9 +1245,11 @@ def agcm_to_cmor(
             if dn not in d_dn: continue
             
             dn_req = d_dn[dn]
-            assert dn_req in Z_grids
-            level_set = d_levs_req2out[ dn_req ]
-
+            assert dn_req in z_grids
+            level_set = dn_req
+            if level_set in d_levs_req2out: 
+                level_set = d_levs_req2out[level_set]
+            
             if level_set not in d_levs_req:
             
                 assert dn_req in ['alevel', 'alevhalf']
@@ -1209,6 +1263,9 @@ def agcm_to_cmor(
                     b = get_bounds(g, 0, 1.) 
                 
                 # Full set of levels in the input file can be used in the output file.
+
+                d_coord = d_table['CMIP6_coordinate']['axis_entry']
+                
                 d = {
                     'table_entry'   : level_set
                 ,   'units'         : dv['level_units']
@@ -1240,7 +1297,7 @@ def agcm_to_cmor(
             
             elif len( d_levs_req[level_set]['levels'] ) > 1: 
                 # If more than a single level is requested in level_set, we end up here. 
-                # Check that a requested set of levels is present.
+                # Check that a requested set of levels is present (e.g. 'plev19', a set of 19 pressure levels).
                 # Extract the required levels.
                 
                 #print level_set
@@ -1248,23 +1305,26 @@ def agcm_to_cmor(
                 
                 msg('Extracting level set: ' + level_set)
                 
-                gr      = d_levs_req[level_set]['levels']
-                g_units = d_levs_req[level_set]['units']
-    
+                gr      = d_levs_req[level_set]['levels']   # requested levels
+                g_units = d_levs_req[level_set]['units']    # units of the requested levels
+                
                 if True:
                     # confirm new way is consistent with old way (26jan.19)
                     d = d_table['CMIP6_coordinate']['axis_entry'][level_set]
                     gr2 = np.array( [float(s) for s in d['requested'] ])  # requested levels
                     g_units2 = d['units'] # requested units
-                    assert gr2 == gr
+                    assert np.all(gr2 == gr)
                     assert g_units2 == g_units
+
+                    #print len(gr), gr
+                    #print len(gr2), gr2
                 
                 g_conv = 1.
                 if g_units in ['Pa'] and dv['level_units'] in ['hPa']:
                     g_conv = 1e2
                 else:
                     assert False, g_units + ', ' + dv['level_units']
-                gr /= g_conv
+                gr /= g_conv  # requested levels, expressed in units of the ccc file's levels
                 ind = []
                 nr = len(gr)
                 for m in range(nr):
@@ -1396,5 +1456,5 @@ def agcm_to_cmor(
         t = time_stop - time_start
         msg('Time for conversion in amor.agcm_to_cmor(): ' + str('%.2f' % t) + ' s (' + str('%.2g' % float(t/60.)) + ' min)')
         
-    msg(' * finished agcm_to_cmor * ')
+    msg(' * finished agcm_to_cmor * \n')
 
