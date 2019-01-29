@@ -1,4 +1,4 @@
-#!/usr/bin/python/
+#!/usr/bin/python
 '''
 Compare content in CMIP6 data request (dreqPy software, aka "dreq") to content in CMIP6 json tables (https://github.com/PCMDI/cmip6-cmor-tables).
 

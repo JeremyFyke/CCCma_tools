@@ -343,6 +343,22 @@ def get_requested_levels(d_json):
 
 
 ###############################################################################
+
+validate_cmorvar_info = True
+'''
+validate_cmorvar_info = True  ==>  check info against what's given in the CMIP6 json tables.
+E.g. variables dimensions are passed as input to the function. They originally come from the 
+google spreadsheet, and got in there from the data request. 
+With validate_cmorvar_info = True, we check this info against the CMIP6 json tables, and if 
+it's wrong then replace it with what's found in the CMIP6 json tables.
+
+At some point Clint will add info validation at a higher stage in pycmor, and at that point
+we should set validate_cmorvar_info = not True. This could be done from the calling script
+(table_utils.py) by setting:
+    amor.validate_cmorvar_info = False.
+'''
+
+
 # Main function for converting AGCM data to CMORized netcdf       
 def agcm_to_cmor(
         cmortable       = None
@@ -376,8 +392,7 @@ def agcm_to_cmor(
     # To subset times, set subset_times = array of indices to retain from time grid
     subset_times = None    # retain all times in the input file
     #subset_times = np.arange(5)    
-    #subset_times = np.arange(2,17)        
-
+    #subset_times = np.arange(2,17)  
 
     ###########################################################################
     if not True: 
@@ -414,20 +429,21 @@ def agcm_to_cmor(
   
     #show_json_info(cmortable, cmorvar)
 
-    # Validate the dimensions passed as input against the requested dimensions indicated in the json table
-    s = d_table[cmortable]['variable_entry'][cmorvar]['dimensions']
-    #assert dimensions == s, 'dimensions mismatch. \n    input:     ' + dimensions + '\n    requested: ' + s
-    if dimensions != s:
-        # override input dimensions with requested ones
-        lw = []
-        lw += ['-'*50]
-        lw += ['Dimensions mismatch!']
-        lw += ['    input dimensions:     ' + dimensions]
-        lw += ['    requested dimensions: ' + s]
-        lw += ['Overriding input dimensions with requested ones']
-        lw += ['-'*50]
-        msg('\n'.join(lw))
-        dimensions = s
+    if validate_cmorvar_info:
+        # Validate the dimensions passed as input against the requested dimensions indicated in the json table
+        s = d_table[cmortable]['variable_entry'][cmorvar]['dimensions']
+        #assert dimensions == s, 'dimensions mismatch. \n    input:     ' + dimensions + '\n    requested: ' + s
+        if dimensions != s:
+            # override input dimensions with requested ones
+            lw = []
+            lw += ['-'*50]
+            lw += ['Dimensions mismatch!']
+            lw += ['    input dimensions:     ' + dimensions]
+            lw += ['    requested dimensions: ' + s]
+            lw += ['Overriding input dimensions with requested ones']
+            lw += ['-'*50]
+            msg('\n'.join(lw))
+            dimensions = s
 
 
     use_dreq_info = not True
@@ -471,6 +487,30 @@ def agcm_to_cmor(
     This levels type must be one of the types allowed in the in the json file (CMIP6_coordinate.json).
     '''
     model = d_user_f['source_id']
+    '''
+    The CMIP6_CV.json file contains info about our model. For the version using dreq 01.00.27, which 
+    has this version info at the top:
+        "version_metadata":{
+            "CV_collection_modified":"Tue Jul 17 18:23:10 2018 -0700",
+            "CV_collection_version":"6.2.10.0",
+            "author":"Paul J. Durack <durack1@llnl.gov>",
+            "experiment_id_CV_modified":"Tue Jul 17 18:04:43 2018 -0700",
+            "experiment_id_CV_note":"Revise experiment_id land-future",
+            "institution_id":"PCMDI",
+            "previous_commit":"298e48f4476de3890752e8372813720d1b685f9c",
+            "specs_doc":"v6.2.6 (20th December 2017; https://goo.gl/v1drZl)"
+    the CanESM5 info is:    
+            "source_id":"CanESM5",
+            "source":  "CanESM5 (2017): 
+                        aerosol: interactive
+                        atmos: CanAM5 (T63L49 native atmosphere, T63 Linear Gaussian Grid; 128 x 64 longitude/latitude; 49 levels; top level 1 hPa)
+                        atmosChem: fast chemistry, aerosol only
+                        land: CLASS3.6/CTEM1.2
+                        landIce: none
+                        ocean: NEMO3.4.1 (ORCA1, tripolar grid, 1 deg with refinement to 1/3 deg within 20 degrees of the equator; 362 x 292 longitude/latitude; 41 vertical levels; top grid cell 0-10 m)
+                        ocnBgchem: CanOE
+                        seaIce: LIM2"
+    '''
     if model in ['CanESM5']:
         d_levs_req2out = {
             'alevel'        : 'alternate_hybrid_sigma'
@@ -1101,7 +1141,10 @@ def agcm_to_cmor(
     assert len(dims) == len(a.shape) # ensures dims has the correct number of dimensions for the data array
     
     s = d_table[cmortable]['variable_entry'][cmorvar]['dimensions']
-    assert dimensions == s, 'dimensions mismatch. input: ' + dimensions + ', requested: ' + s
+    #assert dimensions == s, 'dimensions mismatch. input: ' + dimensions + ', requested: ' + s
+    if dimensions != s:
+        msg('Dimensions mismatch. Input dimensions: ' + dimensions + ', requested dimensions: ' + s, excep=validate_cmorvar_info)
+    
     
     dims_req = dimensions.split()  # the dimensions requested (in the CMIP6 data request) for the variable
     assert dims_req == chksme(dims_req) # no repeated dimensions in the list
