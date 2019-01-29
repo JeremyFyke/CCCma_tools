@@ -185,6 +185,8 @@ else
  exit 1
 fi 
  
+FEid_list=`echo $FEid_list | sed -e 's/eccc-//g'`
+
 # set -x
 #   ****   Task of the script...   ****
  
