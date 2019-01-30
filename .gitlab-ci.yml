@@ -12,8 +12,7 @@ setup_and_run:
         paths:
             - wrk01/cmor_logs/
             - wrk01/pycmor_logs/
-            - wrk01/.config_pycmor.log
-            - wrk01/pycmor-driver-log* 
+            - wrk01/*.log
         expire_in: 1 week
 
     script:
