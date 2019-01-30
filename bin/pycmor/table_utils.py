@@ -419,6 +419,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
                 ,   'positive'      : 'down'
                 ,   'dimensions'    : str(row['dimensions'])
+                ,   'frequency'     : str(row['frequency'])
 
                 ,   'user_f'        : str(user_f)
                 ,   'ccchistory'    : str(row['CCCma optional deck'])

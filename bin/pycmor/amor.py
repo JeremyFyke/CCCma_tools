@@ -370,6 +370,7 @@ def agcm_to_cmor(
 
     ,   positive        = 'down'
     ,   dimensions      = None
+    ,   frequency       = 'geddylee'
 
     ,   user_f          = 'cccma_user_input.json'
     ,   ccchistory      = None
@@ -381,6 +382,7 @@ def agcm_to_cmor(
     '''
     Convert AGCM data in CCCma binary format to CMOR-ized netcdf.
     '''    
+    
 
     d_table = {}
 
@@ -391,7 +393,7 @@ def agcm_to_cmor(
     # Allow subsetting of times. This is just for testing. 
     # To subset times, set subset_times = array of indices to retain from time grid
     subset_times = None    # retain all times in the input file
-    #subset_times = np.arange(5)    
+    subset_times = np.arange(19)    
     #subset_times = np.arange(2,17)  
 
     ###########################################################################
@@ -444,7 +446,11 @@ def agcm_to_cmor(
             lw += ['-'*50]
             msg('\n'.join(lw))
             dimensions = s
-
+            
+        s = d_table[cmortable]['variable_entry'][cmorvar]['frequency']
+        if frequency != s:
+            msg('Frequency mismatch. Overriding input (' + frequency + ') with requested (' + s + ').')
+            frequency = s 
 
     use_dreq_info = not True
     if use_dreq_info:
@@ -516,6 +522,7 @@ def agcm_to_cmor(
             'alevel'        : 'alternate_hybrid_sigma'
         ,   'alevhalf'      : 'alternate_hybrid_sigma_half'
         }
+        delt = 900. # AGCM timestep, in seconds
     else:
         assert False, 'Unknown model: ' + model
 
@@ -772,22 +779,52 @@ def agcm_to_cmor(
         
         convert_time_units = True
         
-        if cmortable in ['CMIP6_fx']:
+        #if cmortable in ['CMIP6_fx']:
+        if frequency in ['fx']:
             convert_time_units = False
                
         if convert_time_units:
             # Convert units of time array.
             tv = dv['time']  # time grid as provided in the ccc file
+
+            time_input = None
             
+            spd = mt.conversion_factors['seconds per day']
+
             #print tv
             
-            t = str(tv[0])
-            if len(t) == 6:
-                time_input = 'YYYYMM'
-            elif len(t) == 8:
-                time_input = 'YYYYMMDD'
+            if True:
+                '''
+                Valid 'frequency' attribute values appearing in the data request:
+                    1hr, 1hrCM, 1hrPt, 3hr, 3hrPt, 6hr, 6hrPt, day, dec, fx, mon, monC, monPt, subhrPt, yr, yrPt
+                I'm setting time_input based on the frequency of the field. 
+                Not sure if this is the best way. Would checking 'CCCma diag file' be a better way to do it?  (29jan.19)
+                '''
+                
+                if frequency in ['mon']:
+                    time_input = 'YYYYMM'
+                elif frequency in ['day']:
+                    time_input = 'YYYYMMDD'
+                elif frequency in ['3hr']:
+                    time_input = 'model timestep'
+                else:
+                    msg('Unknown frequency: ' + frequency + ', first time value in ccc file = ' + t, excep=True)
+            
+                t = str(tv[0])
+                if time_input in ['YYYYMM', 'YYYYMMDD']:
+                    assert len(t) == len(time_input)
+            
             else:
-                assert False, 'what kind of time input?'
+                # old way, before 29jan.19
+            
+                t = str(tv[0])
+                
+                if len(t) == 6:
+                    time_input = 'YYYYMM'
+                elif len(t) == 8:
+                    time_input = 'YYYYMMDD'
+                else:
+                    assert False, 'what kind of time input? found in ccc file: ' + t
             
             dpm = mt.get_dpm(calendar)
             
@@ -836,12 +873,11 @@ def agcm_to_cmor(
                     #print td
                     #print td_bnds
                     #stop
-
                 else:
                     # for testing, fix later (3jan.19)
                     
                     dpm = 30.
-                    spd = 86400. # seconds per day
+                    #spd = 86400. # seconds per day
                     nt = len(tv)
                     td = np.arange(nt)*dpm 
                     td_first = np.array(td)
@@ -924,10 +960,12 @@ def agcm_to_cmor(
 
                 # td should now give the total time (in days) of the first day of each month since the reference date. 
 
-                # Remember the total time at first and last of each month
+                # Create time bounds array
                 td_first = np.array(td)
-                td_last = td_first + 1
-                # Create time bounds array from this
+                if frequency in ['day']:
+                    td_last = td_first + 1
+                else:
+                    assert False, td_last
                 td_bnds = np.array( zip(td_first, td_last) )
                 
                 '''
@@ -938,6 +976,42 @@ def agcm_to_cmor(
                 - I've assumed here that YYYYMMDD time fmt indicates daily data. safe assumption for cccma data?
                   could add a check on the cmor_table name (is freq always uniquely associated w/ cmor_table? check the dreq)
                 '''
+            
+            elif time_input in ['model timestep']:
+                
+                
+                #print tv[:5], len(tv), tv.dtype
+                #print delt, spd
+                
+                # tv = no. of timesteps since start of model run
+                # td = no. of days since start of model run
+                # delt = model timestep, in seconds
+                # spd = seconds per day
+                td = tv*delt/spd
+                
+                # Date at which the model starts running.
+                d_model_start = {'year' : 1, 'month' : 1, 'day' : 1}
+                mt.date_check(d_model_start)
+
+                td_ref = mt.date2time(d_ref, d_model_start, calendar, t_units=td_units)
+                
+                #print td[:5]
+                #print td_ref
+                
+                td -= td_ref
+
+                #print td[:5]
+
+                # Create time bounds array
+                td_first = np.array(td)
+                if frequency in ['3hr']:
+                    td_last = td_first + 1/8.
+                else:
+                    assert False, td_last
+                td_bnds = np.array( zip(td_first, td_last) )
+                
+                #print td_bnds[:3,:]
+
                 
             else:
                 assert False, time_input
@@ -952,11 +1026,11 @@ def agcm_to_cmor(
                 dv['time'] = td
                 dv['time_bnds'] = td_bnds
                 
-        else:
+        else:   # if not convert_time_units
         
             tv = dv['time']  # time grid as provided in the ccc file
             
-            if len(tv) == 1:
+            if len(tv) == 1: # time dimension has size=1
                 dv['time_bnds'] = np.concatenate((tv, tv),0)
             else:
                 assert False, 'time to do something about time'
