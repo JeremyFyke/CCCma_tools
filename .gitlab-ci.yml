@@ -21,5 +21,5 @@ setup_and_run:
         - source path_export.sh
         - source activate CMOR
         - ./callcp.sh
-        - mv -f pycmor-driver-log_rc3.1-pictrl_*.log ../bin/pycmor/continuous_integration/
+        - cp -f pycmor-driver-log_rc3.1-pictrl_*.log ../bin/pycmor/continuous_integration/
         - if [[ `git status --porcelain` ]]; then git diff; git status; exit -1; fi 
