@@ -144,13 +144,13 @@ class nmor_var( object ):
         # Return any of the staggering methods that are not none and then do some sanity checking
         stagger_returns = [ stagger[stagger_name] for stagger_name in stagger if stagger[stagger_name] is not None ]
         if len( stagger_returns ) == 0:
-            raise_error("Horizontal stagger not determined, default to t", 'WARNING')
-            horizontal_stagger = 't'
+            self.hor_stagger = 't'
+            return
         elif len(set(stagger_returns)) > 1:
             print stagger_returns
             for i in stagger:
                 print i, stagger[i]
-            raise_error("Horizontal stagger inconsistent between methods")
+            raise Exception("Horizontal stagger inconsistent between methods")
         else: # All the methods are consistent
             self.hor_stagger = stagger_returns[0]
 
