@@ -393,7 +393,7 @@ def agcm_to_cmor(
     # Allow subsetting of times. This is just for testing. 
     # To subset times, set subset_times = array of indices to retain from time grid
     subset_times = None    # retain all times in the input file
-    subset_times = np.arange(19)    
+    #subset_times = np.arange(19)    
     #subset_times = np.arange(2,17)  
 
     ###########################################################################
