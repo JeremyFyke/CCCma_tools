@@ -205,7 +205,7 @@ do
        echo "$line1" ; echo "$line2" ; echo "$line3"
        jobst -c $FEid -- -f 2>>/dev/null | egrep -v '^info:' | egrep '^Job Id:|Job_Name =|Job_Owner =|resources_used.walltime =|job_state =|queue =|exec_host =|Resource_List.mem =|Resource_List.ncpus =|Resource_List.nodect =|Resource_List.walltime =' | sed -e 's/@.*$//g' | $AWK ' BEGIN { cntr=0 ; } { if ( $1 == "Job" && $2 == "Id:" ) { JID=$3 ; getline ; JN=substr($3,1,50) ; getline ; OWNR=$3 ; getline ; if ( $1 == "resources_used.walltime" ) { RUWT=$3 ; getline ; } else { RUWT="--:--:--" ; } ;  JS=$3 ; getline ; QU=$3 ; getline ; if ( $1 == "exec_host" ) { Ppos=index($3,"+") ; if ( Ppos > 1 ) { EXHST=substr($3,1,Ppos) ; } else { EXHST=$3 ;} ;  getline ; } else { EXHST=" " ; } ; if ( $1 == "Resource_List.mem" ) { RLMEM=$3 ; getline ; } else { RLMEM="--" ; }  ; TSK=$3 ; getline ; NDS=$3 ; getline ; RLWT=$3 ; cntr=cntr+1 ; printf "%-20s%1s%-8s%1s%-15s%1s%-50s%1s%4s%1s%5s%1s%9s%1s%-s%1s%-s%1s%-s%1s%s\n",JID," ",OWNR," ",QU," ",JN," ",NDS," ",TSK," ",RLMEM," ",RLWT," ",JS," ",RUWT," ",EXHST ; } ; } '  | sort -b -k3,3 -k2,2 | eval $FilTR
      else
-      if [ "$FEid" = 'eccc-ppp1' -o "$FEid" = 'eccc-ppp2' ] ; then
+      if [ "$FEid" = 'eccc-ppp1' -o "$FEid" = 'eccc-ppp2' -o "$FEid" = 'ppp1' -o "$FEid" = 'ppp2' ] ; then
        # eval "jobst -c $FEid $cmd"
        eval "jobst -c $FEid -- $cmd"
       else
