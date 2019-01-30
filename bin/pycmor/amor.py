@@ -797,17 +797,18 @@ def agcm_to_cmor(
                 '''
                 Valid 'frequency' attribute values appearing in the data request:
                     1hr, 1hrCM, 1hrPt, 3hr, 3hrPt, 6hr, 6hrPt, day, dec, fx, mon, monC, monPt, subhrPt, yr, yrPt
-                I'm setting time_input based on the frequency of the field. 
+                I'm setting time_input based on the frequency of the field.
                 Not sure if this is the best way. Would checking 'CCCma diag file' be a better way to do it?  (29jan.19)
+                It's unfortunate that all ccc files don't always have the time information in the same format.
                 '''
                 
-                if frequency in ['mon']:
+                if frequency in ['mon', 'monPt']: # 30jan.19: not tested monPt yet
                     time_input = 'YYYYMM'
                 elif frequency in ['day']:
                     time_input = 'YYYYMMDD'
-                elif frequency in ['6hrPt']:
+                elif frequency in ['6hr', '6hrPt']:
                     time_input = 'YYYYMMDDHH'
-                elif frequency in ['3hr']:
+                elif frequency in ['3hr', '3hrPt', '1hr', '1hrPt']: # 30jan.19: not tested on any 1hr data yet, or 3hrPt
                     time_input = 'model timestep'
                 else:
                     msg('Unknown frequency: ' + frequency, excep=True)
