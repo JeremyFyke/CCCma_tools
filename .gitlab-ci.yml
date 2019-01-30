@@ -8,11 +8,12 @@ stages:
 setup_and_run:
     stage: run_pycmor
     artifacts:
-        name: "$CI_JOB_NAME-$CI_COMMIT_REF_NAME"
+        name: "$CI_PROJECT_NAME-$CI_PIPELINE_ID-$GITLAB_USER_ID"
         paths:
             - wrk01/cmor_logs/
-            - wrk01/logfiles/
+            - wrk01/pycmor_logs/
             - wrk01/.config_pycmor.log
+            - wrk01/pycmor-driver-log* 
         expire_in: 1 week
 
     script:
