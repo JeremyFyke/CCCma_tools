@@ -1,0 +1,346 @@
+<?xml version="1.0" ?>
+<defDoc 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xmlns="urn:w3id.org:cmip6.dreq.framework:a"
+xsi:schemaLocation="http://w3id.org/cmip6dr/ns vocabFrameworkSchema_v01beta.xsd">
+<table label="requestVarGroup" uid="SECTION:requestVarGroup" title="3.1 Request variable group: a collection of request variables" id="rqvg" itemLabelMode="def" level="3" maxOccurs="1" labUnique="Yes" description="A group of request variables, or a table, which can be referred to from a request link.">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4d9f2e4-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4da2d40-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4da6648-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4daa860-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="" useClass="recordId" techNote="" description="" uid="e4daf324-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="mip" type="xs:string" title="Endorsed MIP defining the variable group" useClass="internalLink" techNote="" description="The MIP which specified this collection of variables. The collection may be re-used by other MIPs through the requestLink records." uid="e4dafda6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="ref" type="xs:string" title="Reference" useClass="" techNote="" description="Information about the origins of this group" uid="e4db010c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="refNote" type="xs:string" title="Reference Note" useClass="" techNote="" description="Further information about the origins of this group." uid="e4db03c8-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="requestItem" uid="SECTION:requestItem" title="3.2 Request Item: specifying the number of years for an experiment" id="rqi" itemLabelMode="def" level="5" maxOccurs="1" labUnique="No" description="The request item links a collection of variables with a specific experiment or group of experiments, and a temporal range for output. The 'esid' attribute links to an experiment, and experiment group or a MIP. In the latter case, the request applies to all experiments defined by that MIP.">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4db14bc-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4db17f0-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4db1caa-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4db20f6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="" useClass="recordId" techNote="" description="" uid="e4db2402-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="mip" type="xs:string" title="The MIP making the request. " useClass="Redundant" techNote="" description="" uid="e4db2736-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="tab" type="xs:string" title="Redundant?" useClass="" techNote="" description="" uid="e4db2a60-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="expt" type="xs:string" title="Name of experiment or group of experiments" useClass="" techNote="" description="" uid="e4db2d9e-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="rlid" type="xs:string" title="Identifier of corresponding requestLink" useClass="internalLink" techNote="" description="" uid="e4db3154-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="esid" type="xs:string" title="Identifier experiment(s): a link to an experiment, an experiment group or a MIP" useClass="internalLink" techNote="" description="" uid="e4db3514-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="esidComment" type="xs:string" title="Comment on experiment(s) linked to." useClass="" techNote="" description="" uid="e4db425c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="preset" type="xs:integer" title="Option to override priority set in each variable group" useClass="" techNote="" description="If, for example, preset is set to 2, all priority one variables in the variable group associated with this request are treated as priority 2 variables." uid="e4db48a6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="treset" type="xs:integer" title="Option to override tier set for experiment(s)" useClass="" techNote="" description="If, for example, treset is set to 1, all tier 2 and 3 experiments associated with this request are treated as tier 1 variables." uid="e4db4b6c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="ny" type="xs:integer" title="Default number of years." useClass="" techNote="" description="Default number of years, only used if experiment specifications are incomplete: will be redundant in final request." uid="e4db4e00-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="nexmax" type="xs:integer" title="Maximum number of experiments requested." useClass="Redundant" techNote="" description="Used to provide volume estimate before the links to experiment groups was fully functional." uid="e4db506c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="nenmax" type="xs:integer" title="Number of ensemble members requested." useClass="" techNote="" description="" uid="e4db52e2-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="nymax" type="xs:float" title="Number of years requested." useClass="" techNote="" description="Will be redundant when links to temporal slices are implemented." uid="e4db551c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="tslice" type="xs:string" title="Selection of years from experiment" useClass="internalLink" techNote="" description="Optional link to a time slice specifier which will define subset of the years from an experiment." uid="e4db576a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required="false"/>
+</table>
+<table label="exptgroup" uid="SECTION:exptgroup" title="1.9 Experiment Group" id="exg" itemLabelMode="def" level="0" maxOccurs="1" labUnique="No" description="The experiment group defines a collection of experiments within a MIP which might be part of a collective data request.">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4db6192-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4db6390-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4db657a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4db67c8-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="Record identifier" useClass="recordId" techNote="" description="" uid="e4db6a16-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="tierMin" type="xs:integer" title="Minimum tier of experiments in group" useClass="" techNote="" description="Minimum tier of experiments associated with this group." uid="e4db6c3c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="ntot" type="xs:integer" title="Total number of years" useClass="" techNote="" description="Total number of simulation years associated with experiments in this group." uid="e4db6e80-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="CMORvar" uid="SECTION:CMORvar" title="1.3 CMOR Variable" id="cmv" itemLabelMode="def" level="1" maxOccurs="1" labUnique="No" description="Each Output variable record corresponds to a MIP table variable specification. In a change from the August draft, this record does not contain the 'priority' attribute: the priority is now set in the 'Request Variable' record. The other change is that a collection of attributes specifying dimensions etc have been moved into the 'structure' record, and each CMOR Variable record links to one structure record. This will fa-cilitate provision of clear and consistent definitions of output formats.">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4db7830-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4db7a24-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4db7c18-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4db7e2a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="" useClass="recordId" techNote="" description="" uid="e4db805a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Long name" useClass="" techNote="" description="The long name is used as the long_name variable attribute in the NetCDF files." uid="e4db826c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="stid" type="xs:string" title="Link to a record specifying the structure of the variable (dimensions and associated variable attributes)." useClass="internalLink" techNote="structure" description="" uid="e4db84ba-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="vid" type="xs:string" title="MIP Variable" useClass="internalLink" techNote="var" description="The MIP Variable specifies the physical quantity." uid="e4db8708-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="valid_min" type="xs:float" title="Minimum expected value for this variable." useClass="" techNote="" description="The minimum expected value will be used, if set, in quality control tests, and files containing data values below this value will be marked as containing errors." uid="e4db8942-ed2b-11e5-b35f-5404a60d96b5" superclass="" required="false"/>
+  <rowAttribute label="valid_max" type="xs:float" title="Maximum expected value for this variable." useClass="" techNote="" description="The maximum expected value will be used, if set, in quality control tests, and files containing data values above this value will be marked as containing errors." uid="e4db8b7c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required="false"/>
+  <rowAttribute label="ok_min_mean_abs" type="xs:float" title="Minimum expected value of the mean absolute value at each point in time" useClass="" techNote="" description="This value, if set, will be used  in quality control tests, and files containing data values above this value will be marked as containing errors." uid="e4db8dac-ed2b-11e5-b35f-5404a60d96b5" superclass="" required="false"/>
+  <rowAttribute label="ok_max_mean_abs" type="xs:float" title="Maximum expected value of the mean absolute value at each point in time" useClass="" techNote="" description="This value, if set, will be used  in quality control tests, and files containing data values above this value will be marked as containing errors." uid="e4db8fe6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required="false"/>
+  <rowAttribute label="deflate" type="xs:string" title="Deflate: NetCDF compression parameter" useClass="" techNote="" description="" uid="e4db920c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="deflate_level" type="xs:string" title="Deflate Level: NetCDF compression parameter" useClass="" techNote="" description="" uid="e4db9446-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="shuffle" type="xs:string" title="Shuffle: NetCDF compression parameter" useClass="" techNote="" description="" uid="e4db9658-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="defaultPriority" type="xs:integer" title="Indicative priority for this parameter, which is over-ruled by the requestVar priority setting, but provides a reference for organisation of the CMORvariables" useClass="" techNote="" description="" uid="e4db986a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="type" type="xs:string" title="Data value type, e.g. float or double" useClass="" techNote="" description="" uid="e4db9a90-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="modeling_realm" type="xs:string" title="Modeling Realm" useClass="drsVocab" techNote="" description="" uid="e4db9cb6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="positive" type="xs:string" title="CMOR Directive Positive" useClass="CMORdirective" techNote="" description="" uid="e4db9efa-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="mipTableSection" type="xs:string" title="Section of a table" useClass="subsubsection" techNote="" description="" uid="e4dba12a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="mipTable" type="xs:string" title="The MIP table: each table identifies a collection of variables" useClass="subsection" techNote="" description="" uid="e4dba350-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="prov" type="xs:string" title="Provenance" useClass="" techNote="" description="" uid="e4dba56c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="provNote" type="xs:string" title="Provenance Note" useClass="" techNote="" description="" uid="e4dba788-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="frequency" type="xs:string" title="Frequency of time steps to be archived." useClass="drsVocab" techNote="" description="" uid="e4dbaa94-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="rowIndex" type="xs:integer" title="Row index of entry in source sheet" useClass="" techNote="" description="" uid="e4dbac9c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="description" type="xs:string" title="Description" useClass="" techNote="" description="" uid="e4dbaeb8-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="subGroup" type="xs:string" title="Sub-group of variables in a table" useClass="" techNote="" description="Identify a sub-group, for ease of processing. A sub-group can be copied to a request variable group." uid="e4dbb0de-ed2b-11e5-b35f-5404a60d96b5" superclass="" required="false"/>
+</table>
+<table label="objective" uid="SECTION:objective" title="1.6 Scientific objectives" id="obj" itemLabelMode="def" level="0" maxOccurs="1" labUnique="No" description="The objectives defined by each MIP can be used to select data requirements. ">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dbbb88-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dbbd7c-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4dbbf70-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dbc18c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="Record identifier" useClass="recordId" techNote="" description="" uid="e4dbc3c6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="description" type="xs:string" title="Description" useClass="freeText" techNote="" description="" uid="e4dbc5e2-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="mip" type="xs:string" title="Endorsed MIP" useClass="internalLink" techNote="" description="" uid="e4dbc7fe-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="spatialShape" uid="SECTION:spatialShape" title="2.1 Spatial dimensions" id="ss" itemLabelMode="def" level="3" maxOccurs="1" labUnique="Yes" description="The spatial shape record contains the spatial dimensions of the field, and also, for convenience, an integer specifying the number of levels if that number is specified. A boolean level flag is set to 'true' if the number of vertical levels is specified.">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dbcdd0-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dbcfa6-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="A string of the form 'hh-vv' where 'hh' and 'vv' are short mnemonics for the horizontal and vertical structure respectively, each set to 'na', for 'not applicable', if there are no relevant dimensions. " uid="e4dbd19a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dbd460-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="" useClass="recordId" techNote="" description="" uid="e4dbd802-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="dimensions" type="xs:string" title="List of spatial dimensions" useClass="" techNote="" description="" uid="e4dbda64-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="shape" type="xs:string" title="Shape - as used in input " useClass="" techNote="" description="" uid="e4dbdc76-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="levels" type="xs:integer" title="Number of vertical levels (ignored if levelFlag=false)" useClass="" techNote="" description="The number of vertical levels, if fixed." uid="e4dbdea6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="levelFlag" type="xs:boolean" title="Flag set to *false* if number of levels is optional (e.g. determined by the model)" useClass="" techNote="" description="True is there is a fixed number of levels specified by the 'levels' attribute." uid="e4dbe18a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="requestLink" uid="SECTION:requestLink" title="3.3 Request link: linking a set of variables and a set of experiments" id="rql" itemLabelMode="def" level="4" maxOccurs="1" labUnique="No" description="The request link records specify some additional information about variable groups, concerning shared output requirements and objectives.">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dbed7e-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dbf0a8-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4dbf3dc-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dbf760-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="" useClass="recordId" techNote="" description="" uid="e4dbfaee-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="mip" type="xs:string" title="Endorsed MIP requesting the data" useClass="internalLink" techNote="" description="" uid="e4dbfea4-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="tab" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dc020a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="objective" type="xs:string" title="Science objectives associated with this request" useClass="" techNote="" description="Every request for model ouput is linked to one or more objectives. The XML link is made via objectiveLink records, each of which associates one requestLink with one objective record." uid="e4dc28c0-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="grid" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dc2cb2-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="gridreq" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dc3036-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="comment" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dc339c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="ref" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dc3716-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="refNote" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dc3a68-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="refid" type="xs:string" title="reference to a request Variable Group" useClass="internalLink" techNote="" description="" uid="e4dc3dec-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="opt" type="xs:string" title="option for selecting a subset of variables" useClass="" techNote="" description="" uid="e4dc4148-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="opar" type="xs:string" title="parameter associated with *opt*" useClass="" techNote="" description="" uid="e4dc44e0-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="tableSection" uid="SECTION:tableSection" title="3.4 CMOR Table Sections" id="tbs" itemLabelMode="def" level="1" maxOccurs="1" labUnique="No" description="">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dc5160-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dc54da-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4dc5818-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dc5bb0-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="" useClass="recordId" techNote="" description="" uid="e4dc5f34-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="gpid" type="xs:string" title="Identifier for CMOR Tables" useClass="internalLink" techNote="requestVarGroup" description="" uid="e4dc62d6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="mip" type="xs:string" title="Project" useClass="" techNote="" description="" uid="e4dc6632-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="ref" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dc6984-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="refNote" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dc6cea-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="modelConfig" uid="SECTION:modelConfig" title="3.5 Model configuration options" id="mcfg" itemLabelMode="an" level="0" maxOccurs="1" labUnique="Yes" description="">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dc7384-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dc755a-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4dc7744-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dc7956-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="Record identifier" useClass="recordId" techNote="" description="" uid="e4dc7b7c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dc7d84-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="MIPs" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dc7f82-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="usage" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dc8176-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="type" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dc8374-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="range" type="xs:string" title="Range of valid values, e.g. xs:boolean" useClass="" techNote="" description="" uid="e4dc8586-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="varChoiceLinkC" uid="SECTION:varChoiceLinkC" title="3.6 Links a variable to a choice element" id="vclc" itemLabelMode="def" level="0" maxOccurs="1" labUnique="Yes" description="">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dc8c20-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dc8df6-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4dc8fd6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dc91e8-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="Record identifier" useClass="recordId" techNote="" description="" uid="e4dc940e-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="vid" type="xs:string" title="Variable" useClass="internalLink" techNote="" description="" uid="e4dc962a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="cfgid" type="xs:string" title="Configuration Option" useClass="internalLink" techNote="" description="" uid="e4dc986e-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="cfg" type="xs:boolean" title="Configuration Value" useClass="" techNote="" description="" uid="e4dc9a80-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="cid" type="xs:string" title="Choice -- can provide a link to related variables" useClass="internalLink" techNote="" description="" uid="e4dc9c9c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="objectiveLink" uid="SECTION:objectiveLink" title="3.7 Link between scientific objectives and requests" id="objl" itemLabelMode="def" level="0" maxOccurs="1" labUnique="No" description="Each objective link record joins one objective to one request link. Some requests are linked to multiple objectives and most objectives are linked to multiple requests. ">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dca1ec-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dca3b8-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4dca5a2-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dca7b4-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="Record identifier" useClass="recordId" techNote="" description="" uid="e4dca9c6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="oid" type="xs:string" title="Identifier for a scientific objective" useClass="internalLink" techNote="objective" description="" uid="e4dcabec-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="rid" type="xs:string" title="Identifier for a request link" useClass="internalLink" techNote="requestLink" description="" uid="e4dcae12-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="remarks" uid="SECTION:remarks" title="3.8 Remarks about other items" id="rmk" itemLabelMode="def" level="10" maxOccurs="1" labUnique="No" description="The remarks section contains additional comments about other records. It can be used to add detail without adding to the complexity of the other sections.">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dcb45c-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dcb628-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4dcb812-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dcba24-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="" useClass="recordId" techNote="" description="" uid="e4dcbc36-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="tid" type="xs:string" title="Target identifier: the record ID of the item this refers to." useClass="internalLink" techNote="" description="" uid="e4dcbe66-ed2b-11e5-b35f-5404a60d96b5" superclass="" required="false"/>
+  <rowAttribute label="tattr" type="xs:string" title="Target attribute: an attribute of the target item, or 'ALL'" useClass="" techNote="" description="" uid="e4dcc096-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="description" type="xs:string" title="Free text remarks -- unless there are specific restrictions associated with the class attribute of this remark" useClass="" techNote="" description="" uid="e4dcc2b2-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="class" type="xs:string" title="Different classes of remark support a range of specialised usages: free (a free text comment), modelTypeReq (a model type requirement), modelTypeExcl (a model type exclusion), varAlt (an alternative variable that my be used instead of this one), varSup (an alternative variable which, if selected makes this one redundant), attChange (a change in the value of an attribute -- old value provided in 'techNote')." useClass="" techNote="" description="" uid="e4dcc4c4-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="qid" type="xs:string" title="Identifier required for classes modelTypeReq, modelTypeExcl, varAlt, varSup. For the first two classes, the identifier points to a model type specification, for the last two it points to an output variable specification." useClass="" techNote="" description="" uid="e4dcc6e0-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="techNote" type="xs:string" title="Optional additional machine readable content (though not restricted by the schema)" useClass="" techNote="" description="" uid="e4dcc8fc-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="prov" type="xs:string" title="Provenance" useClass="" techNote="" description="" uid="e4dccb04-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="experiment" uid="SECTION:experiment" title="1.5 Experiments" id="exp" itemLabelMode="def" level="0" maxOccurs="1" labUnique="No" description="The experiment record contains the key information from the 'Experiment' sheet of the request template, including the tier of the experiment, the duration and start and end dates.">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dcd324-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dcd4f0-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4dcd6c6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dcd8d8-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="Record identifier" useClass="recordId" techNote="" description="" uid="e4dcdafe-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="description" type="xs:string" title="Description" useClass="freeText" techNote="" description="" uid="e4dcdd1a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="egid" type="xs:string" title="Identifier for experiment group" useClass="internalLink" techNote="" description="" uid="e4dcdf40-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="mip" type="xs:string" title="MIP defining experiment" useClass="internalLink" techNote="" description="" uid="e4dce17a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="mcfg" type="xs:string" title="Model category" useClass="" techNote="" description="" uid="e4dce396-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="tier" type="aa:st__integerListMonInc" title="Tier of experiment" useClass="" techNote="" description="Experiments are assigned a tier by the MIP specifying the tier, tier 1 experiments being the most important." uid="e4dce5bc-ed2b-11e5-b35f-5404a60d96b5" superclass="" usage="Must be a list of the same length as ensz." required=""/>
+  <rowAttribute label="nstart" type="xs:integer" title="Number of start dates" useClass="" techNote="" description="" uid="e4dce7f6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="starty" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dce9fe-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="endy" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dcebfc-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="yps" type="xs:integer" title="Years per simulation" useClass="" techNote="" description="" uid="e4dcee04-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="ensz" type="aa:st__integerListMonInc" title="Ensemble size" useClass="" techNote="" description="" uid="e4dcf106-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="ntot" type="xs:integer" title="Total number of years" useClass="" techNote="" description="" uid="e4dcf322-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="comment" type="xs:string" title="Comment" useClass="" techNote="" description="" uid="e4dcf52a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="requestVar" uid="SECTION:requestVar" title="1.4 Request variable (carrying priority and link to group)" id="rqv" itemLabelMode="def" level="3" maxOccurs="1" labUnique="No" description="The request variable is now a short record which combines a CMOR variable with a priority and assigns it to a request group.">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dcfc0a-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dcfdd6-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4dcffb6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dd01be-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="" useClass="recordId" techNote="" description="" uid="e4dd03d0-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="priority" type="xs:integer" title="Variable priority" useClass="" techNote="" description="" uid="e4dd05e2-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="vid" type="xs:string" title="Identifier for MIP Output Variable" useClass="internalLink" techNote="ovar" description="" uid="e4dd0812-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="vgid" type="xs:string" title="Identifier for Variable Group" useClass="internalLink" techNote="requestVarGroup" description="" uid="e4dd0a38-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="mip" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dd0c36-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="standardname" uid="SECTION:standardname" title="1.8 CF Standard Names" id="sn" itemLabelMode="an" level="0" maxOccurs="1" labUnique="Yes" description="">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dd129e-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dd146a-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4dd164a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dd1852-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="CF Standard Name" useClass="recordId" techNote="" description="" uid="e4dd1a6e-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="description" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dd1c76-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dd1e7e-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="label" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dd2072-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="units" type="xs:string" title="Canonical Units" useClass="" techNote="" description="" uid="e4dd227a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="varChoiceLinkR" uid="SECTION:varChoiceLinkR" title="3.9 Links a variable to a choice element" id="vclr" itemLabelMode="def" level="0" maxOccurs="1" labUnique="Yes" description="">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dd27e8-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dd29aa-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4dd2b80-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dd2d92-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="Record identifier" useClass="recordId" techNote="" description="" uid="e4dd2fae-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="vid" type="xs:string" title="Variable" useClass="internalLink" techNote="" description="" uid="e4dd31ca-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="cid" type="xs:string" title="Choice" useClass="internalLink" techNote="" description="" uid="e4dd33e6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="rank" type="xs:integer" title="For ranked choices, the rank of this variable (higher rank makes lower ranks redundant)" useClass="" techNote="" description="" uid="e4dd35ee-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="var" uid="SECTION:var" title="1.2 MIP Variable" id="var" itemLabelMode="def" level="0" maxOccurs="1" labUnique="No" description="Each MIP variable record defines a MIP variable name, associated with a CF Standard Name.">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dd3c92-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dd3e54-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Variable Name" useClass="" techNote="" description="" uid="e4dd4048-ed2b-11e5-b35f-5404a60d96b5" superclass="skos:prefLabel" usage="A short name for the variable, consistent, where possible, with names of related variables." required=""/>
+  <rowAttribute label="sn" type="xs:string" title="CF Standard Name" useClass="internalLink" techNote="" description="The CF Standard Name is part of an extensive vocabulary maintained within the CF Convention." uid="e4dd4282-ed2b-11e5-b35f-5404a60d96b5" superclass="" usage="The CF Standard Name must be approved and published in the CF Convention" required=""/>
+  <rowAttribute label="units" type="xs:string" title="Units" useClass="" techNote="" description="" uid="e4dd44c6-ed2b-11e5-b35f-5404a60d96b5" superclass="" usage="Units " required=""/>
+  <rowAttribute label="description" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dd46c4-ed2b-11e5-b35f-5404a60d96b5" superclass="dc:description" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Long name" useClass="" techNote="" description="The long name is used as the long_name variable attribute in the NetCDF files." uid="e4dd48f4-ed2b-11e5-b35f-5404a60d96b5" superclass="dc:title" usage="A short phrase to be used in the long_name NetCDF variable attribute" required=""/>
+  <rowAttribute label="procnote" type="aa:st__stringList" title="Processing notes" useClass="list" techNote="" description="" uid="e4dd4b38-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="procComment" type="xs:string" title="Processing comments" useClass="freeText" techNote="" description="" uid="e4dd4d54-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="prov" type="xs:string" title="Provenance" useClass="freeText" techNote="" description="" uid="e4dd4f7a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="Record identifier" useClass="recordId" techNote="" description="" uid="e4dd5196-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="provmip" type="xs:string" title="MIP defining this variables" useClass="internalLink" techNote="" description="The MIP responsible for the original definition of this quantity" uid="e4dd53b2-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="mip" uid="SECTION:mip" title="1.1 Model Intercomparison Project" id="mip" itemLabelMode="def" level="0" maxOccurs="1" labUnique="Yes" description="">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dd598e-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dd5b50-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4dd5d1c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dd5f2e-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="Record identifier" useClass="recordId" techNote="" description="" uid="e4dd614a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="description" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dd6348-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="url" type="xs:string" title="Project Home Page" useClass="externalUrl" techNote="" description="Link to external site" uid="e4dd655a-ed2b-11e5-b35f-5404a60d96b5" superclass="xlink:href" required=""/>
+</table>
+<table label="varChoice" uid="SECTION:varChoice" title="3.10 Indicates variables for which a there is a range of potential CMOR Variables" id="vc" itemLabelMode="def" level="0" maxOccurs="1" labUnique="Yes" description="There are several instances where variables defined in the tables are mutually exclusive options of which only one should be requested. The varChoice section is designed to hold this information, but is not yet complete. Examples are between ocean cell volume on a fixed grid for some models and monthly means for others, or between 6 hourly pressure level data on 8 levels vs. 4 levels for different objectives in the HighResMIP request. ">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dd6b90-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dd6d5c-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4dd6f32-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dd713a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="Record identifier" useClass="recordId" techNote="" description="" uid="e4dd7356-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="class" type="xs:string" title="Class of choice: heirarchy|cfg" useClass="" techNote="" description="" uid="e4dd7572-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dd7770-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="description" type="xs:string" title="" useClass="" techNote="" description="" uid="e4dd796e-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="varList" type="xs:string" title="A colon separated list of variable names" useClass="" techNote="" description="" uid="e4dd7b76-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="optionList" type="xs:string" title="A list of options, one for each variable" useClass="" techNote="" description="" uid="e4dd7d7e-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="temporalShape" uid="SECTION:temporalShape" title="2.2 Temporal dimension" id="ts" itemLabelMode="def" level="3" maxOccurs="1" labUnique="Yes" description="The temporal shape record contains the temporal dimensions.">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dd8300-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dd84c2-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4dd8698-ed2b-11e5-b35f-5404a60d96b5" superclass="skos:prefLabel" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dd88aa-ed2b-11e5-b35f-5404a60d96b5" superclass="dc:title" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="" useClass="recordId" techNote="" description="" uid="e4dd8b0c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="dimensions" type="xs:string" title="Dimensions" useClass="" techNote="" description="" uid="e4dd8d28-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="description" type="xs:string" title="Description" useClass="" techNote="" description="" uid="e4dd8f30-ed2b-11e5-b35f-5404a60d96b5" superclass="dc:description" required=""/>
+</table>
+<table label="structure" uid="SECTION:structure" title="2.3 Dimensions and related information" id="str" itemLabelMode="def" level="3" maxOccurs="1" labUnique="Yes" description="The structure record combines specification of dimensions, cell_measures and cell_methods attributes. Spatial and temporal dimensions are specified through links to 'spatialshape' and 'temporalshape' records.">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4dd9660-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4dd982c-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Record Label" useClass="" techNote="" description="" uid="e4dd9a0c-ed2b-11e5-b35f-5404a60d96b5" superclass="skos:prefLabel" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" useClass="" techNote="" description="" uid="e4dd9c28-ed2b-11e5-b35f-5404a60d96b5" superclass="dc:title" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="" useClass="recordId" techNote="" description="" uid="e4dd9e3a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="spid" type="xs:string" title="Spatial Shape" useClass="internalLink" techNote="spatialShape" description="" uid="e4dda060-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="tmid" type="xs:string" title="Temporal Shape" useClass="internalLink" techNote="temporalShape" description="" uid="e4dda29a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="odims" type="xs:string" title="Other Dimensions" useClass="" techNote="" description="Dimensions other than temporal and spatial dimensions." uid="e4dda4a2-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="coords" type="xs:string" title="Coordinates" useClass="" techNote="" description="" uid="e4dda6be-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="cell_methods" type="xs:string" title="Cell Methods" useClass="" techNote="" description="Text for the NetCDF cell_methods attribute: describes processing used to generate the data values." uid="e4dda8c6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="cell_measures" type="xs:string" title="Cell Measures" useClass="" techNote="" description="" uid="e4ddaae2-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="flag_values" type="xs:string" title="Flag Values" useClass="" techNote="" description="" uid="e4ddacf4-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="flag_meanings" type="xs:string" title="FLag Meanings" useClass="" techNote="" description="" uid="e4ddaefc-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="description" type="xs:string" title="Description" useClass="" techNote="" description="" uid="e4ddb0fa-ed2b-11e5-b35f-5404a60d96b5" superclass="dc:description" required=""/>
+  <rowAttribute label="procNote" type="xs:string" title="Processing Note" useClass="" techNote="" description="" uid="e4ddb30c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="prov" type="xs:string" title="Provenance" useClass="" techNote="" description="" uid="e4ddb50a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="grids" uid="SECTION:grids" title="1.7 Specification of dimensions" id="grd" itemLabelMode="def" level="4" maxOccurs="1" labUnique="Yes" description="">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4ddbdc0-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4ddbf64-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="tables" type="xs:string" title="CMOR table(s)" useClass="" techNote="" description="List of tables which make use of this dimension" uid="e4ddc11c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="Identifier" useClass="recordId" techNote="" description="" uid="e4ddc31a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="label" type="xs:string" title="CMOR dimension" useClass="" techNote="" description="Unique label" uid="e4ddc50e-ed2b-11e5-b35f-5404a60d96b5" superclass="skos:prefLabel" required=""/>
+  <rowAttribute label="altLabel" type="xs:string" title="output dimension name" useClass="" techNote="" description="Name used for the dimension in NetCDF files" uid="e4ddc716-ed2b-11e5-b35f-5404a60d96b5" superclass="skos:altLabel" required=""/>
+  <rowAttribute label="description" type="xs:string" title="description" useClass="" techNote="" description="" uid="e4ddc928-ed2b-11e5-b35f-5404a60d96b5" superclass="dc:description" required=""/>
+  <rowAttribute label="standardName" type="xs:string" title="standard name" useClass="internalLink" techNote="" description="CF Standard Name" uid="e4ddcb26-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="long name" useClass="" techNote="" description="Used for the variable long_name attribute" uid="e4ddcd24-ed2b-11e5-b35f-5404a60d96b5" superclass="dc:title" required=""/>
+  <rowAttribute label="axis" type="xs:string" title="axis" useClass="" techNote="" description="For spatial or temporal dimensions, set to X, Y, Z or T." uid="e4ddcf2c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="units" type="xs:string" title="units" useClass="" techNote="" description="" uid="e4ddd120-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="isIndex" type="xs:string" title="index axis?" useClass="" techNote="" description="" uid="e4ddd300-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="coords" type="xs:string" title="coords_attrib" useClass="" techNote="" description="" uid="e4ddd4ea-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="bounds" type="xs:string" title="bounds?" useClass="" techNote="" description="" uid="e4ddd6ca-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="direction" type="xs:string" title="stored direction" useClass="" techNote="" description="" uid="e4ddd8aa-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="valid_min" type="xs:float" title="valid_min" useClass="" techNote="" description="" uid="e4ddda8a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="valid_max" type="xs:float" title="valid_max" useClass="" techNote="" description="" uid="e4dddc6a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="type" type="xs:string" title="type" useClass="" techNote="" description="" uid="e4ddde54-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="positive" type="xs:string" title="positive" useClass="" techNote="" description="" uid="e4dde052-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="value" type="xs:string" title="value" useClass="" techNote="" description="" uid="e4dde23c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="boundsValues" type="xs:string" title="bounds _values" useClass="" techNote="" description="" uid="e4dde41c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="requested" type="xs:string" title="requested" useClass="" techNote="" description="" uid="e4dde5f2-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="boundsRequested" type="aa:st__floatList" title="bounds_ requested" useClass="" techNote="" description="" uid="e4dde822-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="tolRequested" type="xs:string" title="tol_on_requests: variance from requested values that is tolerated" useClass="" techNote="" description="" uid="e4ddea3e-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="isGrid" type="xs:string" title="grid?" useClass="" techNote="" description="" uid="e4ddec46-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<table label="timeSlice" uid="SECTION:timeSlice" title="3.11 Time Slices for Output Requests" id="tsl" itemLabelMode="def" level="4" maxOccurs="1" labUnique="Yes" description="">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4ddf52e-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4ddf718-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="type" type="xs:string" title="Type of time slice" useClass="" techNote="" description="This is a string indicating how the year selection is described: 'simpleRange' is a single span of years indicated by a start and duration; 'yearList' is a collection of single years indicated by a start, number of years and a step; 'sliceList' is a list of multi-year time slices, indicated by a start year, a slice length, a total number of years (which must be an integer multiple of the slice length) and a step between slice starts." uid="e4ddf8f8-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="start" type="xs:integer" title="Start year" useClass="" techNote="" description="" uid="e4ddfb32-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="end" type="xs:integer" title="End year" useClass="" techNote="" description="" uid="e4ddfd4e-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="step" type="xs:float" title="Step (years)" useClass="" techNote="" description="" uid="e4ddff56-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="sliceLen" type="xs:integer" title="Length of slice" useClass="" techNote="" description="" uid="e4de0168-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="nyears" type="xs:float" title="Total number of years" useClass="" techNote="" description="" uid="e4de037a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="Unique identifier" useClass="" techNote="" description="" uid="e4de0582-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</table>
+<annextable label="tags" uid="SECTION:_tags" title="6.1 Tags" id="tag" itemLabelMode="def" level="6" maxOccurs="1" labUnique="Yes" description="">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4de0af0-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4de0cbc-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Label" useClass="" techNote="" description="" uid="e4de0e9c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Title" useClass="" techNote="" description="" uid="e4de10ae-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="description" type="xs:string" title="Description" useClass="" techNote="" description="" uid="e4de12b6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="Identifier" useClass="" techNote="" description="" uid="e4de14c8-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</annextable>
+<annextable label="varRelations" uid="SECTION:_varRelations" title="6.2 Relationships between CMOR variables" id="vrln" itemLabelMode="und" level="6" maxOccurs="1" labUnique="Yes" description="Defines relationships between variables which have a common short name (label).">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4de19e6-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4de1bbc-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Label" useClass="" techNote="" description="" uid="e4de1d92-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Title" useClass="" techNote="" description="" uid="e4de1fa4-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="description" type="xs:string" title="Description" useClass="" techNote="" description="" uid="e4de21b6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="Identifier" useClass="" techNote="" description="" uid="e4de23be-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="relation" type="xs:string" title="Relationship" useClass="" techNote="" description="Keyword identifying the relationship (e.g. 'masking', 'vertical', 'time-mean')" uid="e4de25c6-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</annextable>
+<annextable label="varRelLnk" uid="SECTION:_varRelLnk" title="6.3 CMOR Variable Relation Links" id="vrln" itemLabelMode="und" level="6" maxOccurs="1" labUnique="Yes" description="Makes the link between CMOR Variable Relations and the variable records.">
+  <rowAttribute label="label" type="xs:string" title="Record Label" uid="e4de2c56-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="title" type="xs:string" title="Record Title" uid="e4de2dfa-ed2b-11e5-b35f-5404a60d96b5" required="True"/>
+  <rowAttribute label="label" type="xs:string" title="Label" useClass="" techNote="" description="" uid="e4de2fb2-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="title" type="xs:string" title="Title" useClass="" techNote="" description="" uid="e4de319c-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="uid" type="xs:string" title="Identifier" useClass="" techNote="" description="" uid="e4de3386-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="rlid" type="xs:string" title="Relationship" useClass="internalLink" techNote="" description="Link to a record defining a relationship" uid="e4de357a-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+  <rowAttribute label="rid" type="xs:string" title="Record" useClass="internalLink" techNote="" description="Link to one of the records associated with the rlid relationship." uid="e4de3782-ed2b-11e5-b35f-5404a60d96b5" superclass="" required=""/>
+</annextable>
+</defDoc>

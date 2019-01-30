@@ -1,9 +1,6 @@
 [submodule "cmor_tools/cmor"]
 	path = cmor_tools/cmor
 	url = https://github.com/PCMDI/cmor.git
-[submodule "cmor_tools/CMIP6dreq"]
-	path = cmor_tools/CMIP6dreq
-	url = https://github.com/PCMDI/CMIP6dreq
 [submodule "cmor_tools/cmip6-cmor-tables"]
 	path = cmor_tools/cmip6-cmor-tables
 	url = https://github.com/PCMDI/cmip6-cmor-tables.git
