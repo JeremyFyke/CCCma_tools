@@ -163,28 +163,28 @@ def find_attValue(v, l_sec=[], l_att=[]):
     return li
 
 def getItemsByAttr(secName='', attName='', l=[], assertUnique=False):
-	'''
-	Get list containing the items in a section corresponding to a list of attribute values.
-	E.g. l = list of itm.label values, then a list of items (itm) corresponding to these values are returned.
-	Here itm denotes an item in the section, i.e. an element from the dq.coll[secName].items list.
-	For this to work, the association between the attribute (e.g. label) and need not be unique, but set unique=True if we want it to be.
-	'''
-	if assertUnique: assert checkUnique(secName,attName,dq), 'Not a unique association between attribute = ' + attName + ' and items in section = ' + secName
-	l_att = l
-	l_itm = []
-	assert secName in dq.coll
-	preserve_order = True	# True ==> items returned in l_itm will have same order as given in the input list of attributes, l
-	if preserve_order: lo = []
-	for itm in dq.coll[secName].items:
-		att = getattr(itm,attName)
-		if att in l_att:
-			l_itm += [itm]
-			if preserve_order: lo += [l_att.index(att)]
-	if preserve_order:
-		l = zip(lo,l_itm)
-		l.sort()
-		l_itm = list(zip(*l)[1])
-	return l_itm
+    '''
+    Get list containing the items in a section corresponding to a list of attribute values.
+    E.g. l = list of itm.label values, then a list of items (itm) corresponding to these values are returned.
+    Here itm denotes an item in the section, i.e. an element from the dq.coll[secName].items list.
+    For this to work, the association between the attribute (e.g. label) and need not be unique, but set unique=True if we want it to be.
+    '''
+    if assertUnique: assert checkUnique(secName,attName,dq), 'Not a unique association between attribute = ' + attName + ' and items in section = ' + secName
+    l_att = l
+    l_itm = []
+    assert secName in dq.coll
+    preserve_order = True    # True ==> items returned in l_itm will have same order as given in the input list of attributes, l
+    if preserve_order: lo = []
+    for itm in dq.coll[secName].items:
+        att = getattr(itm,attName)
+        if att in l_att:
+            l_itm += [itm]
+            if preserve_order: lo += [l_att.index(att)]
+    if preserve_order:
+        l = zip(lo,l_itm)
+        l.sort()
+        l_itm = list(zip(*l)[1])
+    return l_itm
 
 def di_add_section_link(di, secName, d_link):
     # new version (12sep.18) that can follow more than just one link

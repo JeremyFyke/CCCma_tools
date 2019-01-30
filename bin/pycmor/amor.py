@@ -370,7 +370,7 @@ def agcm_to_cmor(
 
     ,   positive        = 'down'
     ,   dimensions      = None
-    ,   frequency       = 'geddylee'
+    ,   frequency       = None
 
     ,   user_f          = 'cccma_user_input.json'
     ,   ccchistory      = None
@@ -805,13 +805,15 @@ def agcm_to_cmor(
                     time_input = 'YYYYMM'
                 elif frequency in ['day']:
                     time_input = 'YYYYMMDD'
+                elif frequency in ['6hrPt']:
+                    time_input = 'YYYYMMDDHH'
                 elif frequency in ['3hr']:
                     time_input = 'model timestep'
                 else:
-                    msg('Unknown frequency: ' + frequency + ', first time value in ccc file = ' + t, excep=True)
+                    msg('Unknown frequency: ' + frequency, excep=True)
             
                 t = str(tv[0])
-                if time_input in ['YYYYMM', 'YYYYMMDD']:
+                if time_input in ['YYYYMM', 'YYYYMMDD', 'YYYYMMDDHH']:
                     assert len(t) == len(time_input)
             
             else:
@@ -914,7 +916,8 @@ def agcm_to_cmor(
                 
                 if check_date_parsing:
                     # Recreate the list of times to ensure that we've parsed the values correctly
-                    lt2 = [(y + model_year_offset, m) for (y,m) in lt] if relabel_model_years else lt
+                    #lt2 = [(y + model_year_offset, m) for (y,m) in lt] if relabel_model_years else lt
+                    lt2 = [(y + model_year_offset, m, d) for (y,m,d) in lt] if relabel_model_years else lt
                     l2 = [str('%.4i%.2i%.2i' % (y,m,d)) for (y,m,d) in lt2]
                     assert l == l2, 'Time values incorrectly parsed'
 
@@ -976,6 +979,71 @@ def agcm_to_cmor(
                 - I've assumed here that YYYYMMDD time fmt indicates daily data. safe assumption for cccma data?
                   could add a check on the cmor_table name (is freq always uniquely associated w/ cmor_table? check the dreq)
                 '''
+
+            elif time_input in ['YYYYMMDDHH']:
+                # Assume dv['time'] indicates the year, month, and day, like so:
+                #   51010101, 51010102, ...
+                # indicating year 5101 month 01 day 01, year 5101 month 01 day 02, etc.
+                l = [str(m) for m in tv]
+                yr = np.array([int(s[:4])  for s in l])
+                mn = np.array([int(s[4:6]) for s in l])
+                dy = np.array([int(s[6:8]) for s in l])
+                hr = np.array([int(s[8:])  for s in l])
+                assert np.all(mn <= len(dpm)) # no month numbers larger than 12
+                assert np.all(dy <= 31) # no day numbers larger than 31
+                assert np.all(hr <= 24) # no hours larger than 24
+                
+                if not True:
+                    print l
+                    print yr
+                    print mn
+                    print dy
+                    
+                if relabel_model_years: yr -= model_year_offset
+
+                lt = zip(yr,mn,dy,hr)
+                
+                if check_date_parsing:
+                    # Recreate the list of times to ensure that we've parsed the values correctly
+                    #lt2 = [(y + model_year_offset, m) for (y,m) in lt] if relabel_model_years else lt
+                    lt2 = [(y + model_year_offset, m) for (y,m,d,h) in lt] if relabel_model_years else lt
+                    l2 = [str('%.4i%.2i%.2i%.2i' % (y,m,d,h)) for (y,m,d,h) in lt2]
+                    assert l == l2, 'Time values incorrectly parsed'
+
+                
+                t0 = time.time()
+
+                ld = [{'year': t[0], 'month': t[1], 'day': t[2], 'hour' : t[3]} for t in lt]
+                #print ld
+                # Compute total time (i.e. time elapsed since the reference date) for the dates in ld:
+                td = np.array([mt.date2time(d, d_ref, calendar, t_units=td_units) for d in ld])
+                
+                t1 = time.time()
+                #print t1 - t0
+                
+                #print td
+                #print np.diff(td)
+                #print np.all(np.diff(td) == 1)
+
+                # td should now give the total time (in days) of the first day of each month since the reference date. 
+
+                # Create time bounds array
+                td_first = np.array(td)
+                if frequency in ['6hrPt']:
+                    td_last = td_first + 1/4.
+                else:
+                    assert False, td_last
+                td_bnds = np.array( zip(td_first, td_last) )
+                
+                '''
+                issues:
+                - I pass td as integer days to CMOR, but it changes these to halfway points. based on time_bnds I presume?
+                  does cmor use cell_methods to tell it how to modify td based on time_bnds? 
+                  is td even used, or just time_bnds? does it always require td?
+                - I've assumed here that YYYYMMDD time fmt indicates daily data. safe assumption for cccma data?
+                  could add a check on the cmor_table name (is freq always uniquely associated w/ cmor_table? check the dreq)
+                '''
+
             
             elif time_input in ['model timestep']:
                 
@@ -1506,9 +1574,12 @@ def agcm_to_cmor(
             if subset_times is not None:
                 g = np.take( g, subset_times, 0 )
                 b = np.take( b, subset_times, 0 )
+                
+            table_entry = 'time'
+            if 'time1' in dimensions:  table_entry = 'time1' # quick fix, 30jan.19
             
             d = {
-                'table_entry'       : 'time'
+                'table_entry'       : table_entry
             ,   'units'             : ref_date_str # e.g. 'days since 1-1-1 0:0:0'
             ,   'coord_vals'        : g
             ,   'cell_bounds'       : b
