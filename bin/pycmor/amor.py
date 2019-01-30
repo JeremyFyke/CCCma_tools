@@ -34,7 +34,8 @@ if         machine in ['lxlp14.cccma.ec.gc.ca']:
     '''
 elif    machine in ['eccc1-ppp1', 'eccc1-ppp2']:
     #lib_dir = './cview2015/lib/x86_64'
-    lib_dir = '/space/hall2/sitestore/eccc/crd/ccrn/users/rja001/CMIP6_work/cview2015/lib/x86_64'
+    #lib_dir = '/space/hall2/sitestore/eccc/crd/ccrn/users/rja001/CMIP6_work/cview2015/lib/x86_64'
+    lib_dir = '/home/ords/crd/ccrn/rja001/CMIP6_work/cview2015/lib/x86_64'
     '''
     To make the cccma_py module available on ppp, I simply copied the binary on my laptop to ppp:
         acrnrja@lxlp14:/usr/local/cview2015/lib/x86_64$ rsync -tpu cccma_py.so rja001@sci-eccc-in.science.gc.ca:/space/hall2/sitestore/eccc/crd/ccrn/users/rja001/CMIP6_work/cview2015/lib/x86_64
