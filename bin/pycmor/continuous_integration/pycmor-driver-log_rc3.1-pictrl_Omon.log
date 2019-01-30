@@ -1,3 +1,11 @@
+Converted obvfsq without exceptions
+
+Converted thetao without exceptions
+
+Converted uo without exceptions
+
+Converted vo without exceptions
+
 
 -----------------------------------------
 pycmor stats:
@@ -8,10 +16,11 @@ pycmor stats:
 	w/o CCCma Check:                      0
 
 	Attempted conversions:                4
-	no. vars with no TS var val:          0
+	table definition errors:              0
 	optional deck pblms:                  0
 	not found:                            0
-	hard fails:                           0
+	CMOR exceptions:                      0
+	pycmor exceptions:                    0
 
 	vars converted w/o exceptions:        4
 
