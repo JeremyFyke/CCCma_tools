@@ -44,9 +44,18 @@ fi
     source activate CMOR > /dev/null 2>&1
 } ||
 {
+    # basic setup
     echo "CMOR environment not found, installing..."
     YML_PATH=$(find . -name CMOR.yml)
     echo $YML_PATH
     conda env create -f $YML_PATH
     source activate CMOR
+
+    # install 3.1.0 cf checker
+    wget https://github.com/cedadev/cf-checker/archive/3.1.0.tar.gz
+    tar -zxf 3.1.0.tar.gz
+    cd cf-checker-3.1.0
+    python setup.py install
+    cd ..
+    rm -rf cf-checker-3.1.0 3.1.0.tar.gz
 }
