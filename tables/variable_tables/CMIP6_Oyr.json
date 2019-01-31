@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_24Jan2019_20h28m14sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_31Jan2019_19h02m23sUTC.xlsx", 
     "MIP table": "Oyr"
   }, 
   "arag": {
@@ -1014,7 +1014,7 @@
   "difmxybo": {
     "CMOR Name": "difmxybo", 
     "CMOR Name, any freq": "difmxybo", 
-    "CCCma check": "DY", 
+    "CCCma check": "N/A for ORCA1, DY", 
     "CCCma hist file": " N/A for orca1 ", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2202,7 +2202,7 @@
   "ocontempdiff": {
     "CMOR Name": "ocontempdiff", 
     "CMOR Name, any freq": "ocontempdiff", 
-    "CCCma check": "DY", 
+    "CCCma check": "N/A, DY", 
     "CCCma hist file": " N/A ", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2238,7 +2238,7 @@
   "ocontempmint": {
     "CMOR Name": "ocontempmint", 
     "CMOR Name, any freq": "ocontempmint", 
-    "CCCma check": "DY", 
+    "CCCma check": "N/A, DY", 
     "CCCma hist file": "N/A", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2274,7 +2274,7 @@
   "ocontemppadvect": {
     "CMOR Name": "ocontemppadvect", 
     "CMOR Name, any freq": "ocontemppadvect", 
-    "CCCma check": "DY", 
+    "CCCma check": "N/A, DY", 
     "CCCma hist file": " N/A ", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2310,7 +2310,7 @@
   "ocontemppmdiff": {
     "CMOR Name": "ocontemppmdiff", 
     "CMOR Name, any freq": "ocontemppmdiff", 
-    "CCCma check": "DY", 
+    "CCCma check": "N/A, DY", 
     "CCCma hist file": " N/A ", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2346,7 +2346,7 @@
   "ocontemppsmadvect": {
     "CMOR Name": "ocontemppsmadvect", 
     "CMOR Name, any freq": "ocontemppsmadvect", 
-    "CCCma check": "DY", 
+    "CCCma check": "N/A, DY", 
     "CCCma hist file": " N/A ", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2382,7 +2382,7 @@
   "ocontemprmadvect": {
     "CMOR Name": "ocontemprmadvect", 
     "CMOR Name, any freq": "ocontemprmadvect", 
-    "CCCma check": "DY", 
+    "CCCma check": "N/A, DY", 
     "CCCma hist file": "N/A", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2418,7 +2418,7 @@
   "ocontemptend": {
     "CMOR Name": "ocontemptend", 
     "CMOR Name, any freq": "ocontemptend", 
-    "CCCma check": "DY", 
+    "CCCma check": "N/A, DY", 
     "CCCma hist file": " N/A ", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2598,7 +2598,7 @@
   "opottemppsmadvect": {
     "CMOR Name": "opottemppsmadvect", 
     "CMOR Name, any freq": "opottemppsmadvect", 
-    "CCCma check": "DY", 
+    "CCCma check": "N/A, DY", 
     "CCCma hist file": "N/A ", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2785,7 +2785,7 @@
     "CCCma TS var name": " strd_ldf strd_zdf strd_zdfp ", 
     "CCCma diag file": "1y_grid_t", 
     "CCCma units": " 1e-3 s-1 ", 
-    "CCCma optional deck": " ", 
+    "CCCma optional deck": "sum2sub1_mltby_rhozero_1em3_e3t", 
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) strd_ldf + strd_zdf - strd_zdfp; (2) unit conversion ( * 1.e-3 * rhozero * e3t ); (3) archive rhozero in the same file.", 
     "CCCma NetCDF comment": "rhozero = 1035 kg/m3", 
     "CCCma target vertical grid": null, 
@@ -2814,7 +2814,7 @@
   "osaltpsmadvect": {
     "CMOR Name": "osaltpsmadvect", 
     "CMOR Name, any freq": "osaltpsmadvect", 
-    "CCCma check": "DY", 
+    "CCCma check": "N/A, DY", 
     "CCCma hist file": "N/A ", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2857,7 +2857,7 @@
     "CCCma TS var name": "strd_xad strd_yad strd_zad ", 
     "CCCma diag file": "1y_grid_t", 
     "CCCma units": "1e-3 s-1", 
-    "CCCma optional deck": " ", 
+    "CCCma optional deck": "sum3_mltby_rhozero_1em3_e3t", 
     "CCCma comment": "1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) strd_xad + strd_yad + strd_zad; (2) unit conversion ( * 1.e-3 * rhozero * e3t ); (3) archive rhozero in the same file.", 
     "CCCma NetCDF comment": "rhozero = 1035 kg/m3", 
     "CCCma target vertical grid": null, 

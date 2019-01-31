@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_24Jan2019_20h28m14sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_31Jan2019_19h02m23sUTC.xlsx", 
     "MIP table": "6hrPlevPt"
   }, 
   "cldicemxrat27": {
@@ -589,7 +589,7 @@
     "CCCma TS var name": "TEMP", 
     "CCCma diag file": "6h", 
     "CCCma units": null, 
-    "CCCma optional deck": "selplev3", 
+    "CCCma optional deck": null, 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -805,7 +805,7 @@
     "CCCma TS var name": "U", 
     "CCCma diag file": "6h", 
     "CCCma units": null, 
-    "CCCma optional deck": "selplev3", 
+    "CCCma optional deck": null, 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -913,7 +913,7 @@
     "CCCma TS var name": "V", 
     "CCCma diag file": "6h", 
     "CCCma units": null, 
-    "CCCma optional deck": "selplev3", 
+    "CCCma optional deck": null, 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 

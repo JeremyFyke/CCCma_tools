@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_24Jan2019_20h28m14sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018__BACKUP_31Jan2019_19h02m23sUTC.xlsx", 
     "MIP table": "6hrPlev"
   }, 
   "bldep": {
@@ -85,7 +85,7 @@
     "CCCma TS var name": "SHUM", 
     "CCCma diag file": "6h", 
     "CCCma units": "-", 
-    "CCCma optional deck": "selplev4", 
+    "CCCma optional deck": null, 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -481,7 +481,7 @@
     "CCCma TS var name": "OMEG", 
     "CCCma diag file": "6h", 
     "CCCma units": "Pa s-1", 
-    "CCCma optional deck": "selplev4", 
+    "CCCma optional deck": null, 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
