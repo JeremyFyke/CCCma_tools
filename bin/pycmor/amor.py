@@ -341,7 +341,55 @@ def get_requested_levels(d_json):
             d_levs_req[str(gn)] = {'levels' : np.array(levs), 'units' : levs_units}
     return d_levs_req
     
+###############################################################################
+# Unethical functions
 
+def remove_plev_decks(optdeck, cmor_table, cmorvar):
+    '''
+    Only to retain in pycmor_agcm branch for a limited time, for testing. (30jan.19)
+    '''
+    if optdeck is None: return
+    if 'plev' in optdeck:
+        # Ignore an optional deck if it's not needed.
+        # Put this here for pressure levels selection because amor.py handles this.
+        
+        # Extract name of level set from the optional deck name. 
+        # This depends on a consistent naming convention having been used for them.
+        # I'm just basing this on what I see people have entered in the google spreadsheet. (27jan.19)
+        if optdeck.startswith('plev'): 
+            level_set = 'p' + optdeck.strip('plev') # e.g. 'plev500' --> 'p500'
+        elif optdeck.startswith('sel'):
+            level_set = optdeck.strip('sel')
+        else:
+            assert False, optdeck
+
+        # Get info from CMIP6 json tables 
+        d_table = {}
+        d_table['CMIP6_coordinate'] = get_table_info('CMIP6_coordinate', path_cmortables) # get contents of CMIP6_coordinate.json as a python dict
+        z_grids =    get_requested_z_grids( d_table['CMIP6_coordinate'] )
+        d_levs_req = get_requested_levels(  d_table['CMIP6_coordinate'] )
+
+        cmortable = 'CMIP6_' + cmor_table
+        d_table[cmortable] = get_table_info(cmortable, path_cmortables)
+        # Dimensions requested for this variable, according to the CMIP6 json tables:
+        dimensions = d_table[cmortable]['variable_entry'][cmorvar]['dimensions']
+
+        # Check that name of level set was correctly extracted from the optional deck name
+        assert level_set in z_grids, 'Unknown level set: ' + level_set
+        
+        # Check if level_set appears in the dimensions list
+        if len( d_levs_req[level_set]['levels'] ) > 1:
+            assert level_set in dimensions
+            '''
+            Should level_set be in the dimensions list if it is only one level?
+            In the current google spreadsheet (27jan.19) it's not.
+            It might change in a future version, if so revise the logic here.
+            '''
+        #print d_table[cmortable]['variable_entry'][cmorvar]
+        #print dimensions
+        print '(TEMPORARY, FOR TESTING) Not using optional deck ' + optdeck
+        optdeck = None
+    return optdeck
 
 ###############################################################################
 
