@@ -10,7 +10,6 @@ while [ -d wrk${dirver} ]; do
 done
 
 CWD=`pwd`
-#NCCONV_DIR=/home/rja001/netcdf_conversion/ncconv
 NCCONV_DIR=$CWD
 WRK_DIR=wrk${dirver}
 mkdir $WRK_DIR
@@ -33,6 +32,7 @@ ncconv            commit: $NCCONV_HASH
 cmip6_experiments commit: $EXPTAB_HASH
 EOF
 
+# create script to set up env and output directions
 cat > path_export.sh <<EOF
 export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH
 source activate CMOR
@@ -43,7 +43,3 @@ echo "You should now:"
 echo "  cd $WRK_DIR"
 echo "  source path_export.sh"
 echo "and then edit callcp.sh as needed and execute."
-
-
-
-#################################################
