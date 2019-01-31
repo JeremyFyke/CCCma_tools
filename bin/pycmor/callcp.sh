@@ -11,9 +11,7 @@ runid='rc3.1-pictrl'
 user='cpd103'
 
 # Name of directory containing the variable tables 
-#vtabdir='../tables/variable_tables'
-# NCCONV_DIR is set in config-pycmor. By using it in the vtabdir path, we can just change NCCONV_DIR in config-pycmor
-# to a full path and then run the software from any dir. E.g. software can be in user's home dir but can run it on sitestore.
+#   - NCCONV_DIR is set in config-pycmor. 
 vtabdir=$NCCONV_DIR/tables/variable_tables
 
 # Time chunk to process
@@ -27,45 +25,10 @@ export DATAPATH_DB=/space/hall2/sitestore/eccc/crd/ccrn/users/$user/$runid/datap
 echo DATAPATH_DB=$DATAPATH_DB
 
 # Specify output path (this will contain the directory structure and output netcdf files produced by CMOR)
-outpath='output'
-#outpath=/space/hall2/sitestore/eccc/crd/ccrn/users/rja001/netcdf_conversion/$CMOR_WRK_DIR/output
+outpath='./'
 
 cmor_table='Amon'
-#pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -c 'tas'
 pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -c 'tas pr'
 
 cmor_table='Omon'
-#pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -c 'thetao uo vo obvfsq'
 pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -c 'thetao uo vo obvfsq'
-
-
-
-# cmor tables organized by frequency of output
-cmor_tables_subhr='         CFsubhr Esubhr'
-cmor_tables_1hr='           AERhr E1hr'
-cmor_tables_1hrClimMon='    E1hrClimMon'
-cmor_tables_3hr='           3hr CF3hr E3hr E3hrPt'
-cmor_tables_6hr='           6hrLev 6hrPlev 6hrPlevPt E6hrZ'
-
-cmor_tables_day='           AERday CFday day Eday EdayZ Oday SIday'
-
-cmor_tables_mon='           AERmon AERmonZ Amon CFmon Emon EmonZ ImonAnt ImonGre LImon Lmon Omon SImon'
-cmor_tables_monClim='       Oclim'
-
-cmor_tables_yr='            Eyr IyrAnt IyrGre Oyr'
-
-cmor_tables_decadal='       Odec'
-
-cmor_tables_fx='            AERfx Efx fx IfxAnt IfxGre Ofx'
-
-# for sub-daily, all tables are atmos
-atmos_tables_day='AERday CFday day Eday EdayZ'
-atmos_tables_mon='AERmon AERmonZ Amon CFmon Emon EmonZ LImon Lmon'
-atmos_tables_yr='Eyr'
-
-for cmor_table in $atmos_tables_mon
-do
-  echo $cmor_table 
-  #pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath
-done
-
