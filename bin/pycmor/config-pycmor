@@ -10,6 +10,7 @@ while [ -d wrk${dirver} ]; do
 done
 
 CWD=`pwd`
+#NCCONV_DIR=/home/rja001/netcdf_conversion/ncconv
 NCCONV_DIR=$CWD
 WRK_DIR=wrk${dirver}
 mkdir $WRK_DIR
@@ -17,6 +18,7 @@ cd $WRK_DIR
 
 # bring in pertinent files
 cp $NCCONV_DIR/bin/pycmor/callcp.sh .
+if [ $? -eq 1  ]; then echo 'Could not locate NCCONV_DIR. Exiting.'; exit; fi # if copying callcp.sh fails, abort
 ln -s $NCCONV_DIR/cmor_tools/cmip6-cmor-tables/ .
 ln -s $NCCONV_DIR/tables/cccma_user_input.json .
 
@@ -33,11 +35,13 @@ EOF
 
 cat > path_export.sh <<EOF
 export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH
+source activate CMOR
+export CMOR_WRK_DIR=$WRK_DIR
+export NCCONV_DIR=$NCCONV_DIR
 EOF
 echo "You should now:"
 echo "  cd $WRK_DIR"
 echo "  source path_export.sh"
-echo "  source activate CMOR  [if this environment isn't already activated in the shell session]"
 echo "and then edit callcp.sh as needed and execute."
 
 

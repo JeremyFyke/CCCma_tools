@@ -11,6 +11,18 @@ JA, Jan 2019
 import numpy as np
 import calendar as cal
 
+use_cdtime = not True
+use_cftime = True
+
+if use_cdtime:
+    import cdtime   
+    #print cdtime.__file__
+    method_cdtime = 2
+if use_cftime:
+    import cftime
+
+assert not (use_cftime and use_cdtime), 'pick one'
+
 # Define constants that set how many seconds per day, days per month, etc.
 conversion_factors = {
     'hours per day'         : 24.
@@ -34,6 +46,22 @@ valid_calendars = ['gregorian', 'standard', 'proleptic_gregorian', 'julian',
                    '360_day',
                    'none'
                    ]
+
+if use_cdtime:
+    # Map calendar names in valid_calendars to corresponding cases handled by the cdtime module.
+    # https://cdat.llnl.gov/documentation/cdms/cdms_3.html
+    d_cdtime = {
+        'standard'              : cdtime.MixedCalendar  # there's also cdtime.StandardCalendar, what is that?
+    ,   'gregorian'             : cdtime.GregorianCalendar
+    ,   'proleptic_gregorian'   : cdtime.GregorianCalendar
+    ,   'julian'                : cdtime.JulianCalendar
+
+    ,   '365_day'               : cdtime.NoLeapCalendar
+    ,   'noleap'                : cdtime.NoLeapCalendar
+    
+    ,   '360_day'               : cdtime.Calendar360
+    }
+    valid_calendars = [s for s in valid_calendars if s in d_cdtime]
 
 def calendar_check(calendar):
     assert isinstance(calendar, str), 'Calendar should be string'
@@ -224,36 +252,86 @@ def date2time(d, d_ref, calendar, t_units='days'):
     d_tar = dict(d)
     d_ref = dict(d_ref)
     
-    dpmy, years, months = get_dpmy(d_ref['year'], d_tar['year'], calendar)
+    if use_cftime:
+        t_tar = tuple([ d_tar[s] for s in date_order ])
+        dt_tar = cftime.datetime(*t_tar)
+        t_ref = tuple([ d_ref[s] for s in date_order ])
+        dt_ref = cftime.datetime(*t_ref)
+        ref_date_str = t_units + ' since ' + str(dt_ref)
+        t_day = cftime.date2num(dt_tar, ref_date_str, calendar=calendar)
+    
+    elif use_cdtime:
+        for d in [d_tar, d_ref]:
+            for s in date_order[:-1]: 
+                d[s] = int(d[s])
 
-    if not True:
-        print dpmy
-        print years
-        print months
-    
-    dpmy   = dpmy.flatten()
-    years  = years.flatten()
-    months = months.flatten()
+        if method_cdtime == 1:
 
-    te = np.array( [ dpmy[:m].sum() for m in range(len(dpmy)) ] ) # time elapsed prior to start of month
-    assert te.shape == dpmy.shape
+            cdtime.DefaultCalendar = d_cdtime[ calendar ] # this must be set for cdtime to produce the correct results for the given calendar
+            
+            #print ' '*100 + '--->', cdtime.DefaultCalendar, d_cdtime
+            
+            tc_tar = cdtime.comptime( *tuple([ d_tar[s] for s in date_order ]) )
+            tr_tar = tc_tar.torel(t_units)
+
+            tc_ref = cdtime.comptime( *tuple([ d_ref[s] for s in date_order ]) )
+            tr_ref = tc_ref.torel(t_units)
+            
+            t_day = tr_tar.value - tr_ref.value
+            
+            #print tc_tar, tc_ref
+            #print tr_tar, tr_ref
     
-    hpd = conversion_factors['hours per day']
-    mpd = conversion_factors['minutes per day']
-    spd = conversion_factors['seconds per day']
+        elif method_cdtime == 2:
+
+            tc_tar = cdtime.comptime( *tuple([ d_tar[s] for s in date_order ]) )
+            tc_ref = cdtime.comptime( *tuple([ d_ref[s] for s in date_order ]) )
+            ref_date_str = t_units + ' since ' + str(tc_ref)
+            tr_tar = cdtime.c2r(tc_tar, ref_date_str, d_cdtime[calendar])
+            '''
+            In the latest CMOR env, CMOR ver 3.4, the above call to cdtime.c2r is invalid. 
+            (In the CMOR env for CMOR ver 3.3 it works fine.)
+            According to the docstring the function should take an optional argument specifying the calendar,
+            but instead we get:
+                TypeError: c2r() takes exactly 2 arguments (3 given)
+            Having tried method_cdtime = 1 and 2, neither seems to work properly in for the ver 3.4 CMOR env.
+            So use cftime instead. (16jan.19)
+            '''
+            t_day = tr_tar.value
+            
+    else:
     
-    lt = []
-    for d in [d_tar, d_ref]:
-        ind = np.where( np.logical_and( years == d['year'], months == d['month'] ) )[0]
-        assert len(ind) == 1
-        m = ind[0]
-        # te[m] = elapsed time (in days) at the start of the month for this date
-        #print m, years[m], months[m],  date_print(d, return_str=True)
-        t_day = te[m] + d['day'] - 1 + d['hour']/hpd + d['minute']/mpd + d['second']/spd
-        lt += [t_day]
+        dpmy, years, months = get_dpmy(d_ref['year'], d_tar['year'], calendar)
+
+        if not True:
+            print dpmy
+            print years
+            print months
         
-    t_day = lt[0] - lt[1] # time (in days) elapsed since the reference date
-    
+        dpmy   = dpmy.flatten()
+        years  = years.flatten()
+        months = months.flatten()
+
+        te = np.array( [ dpmy[:m].sum() for m in range(len(dpmy)) ] ) # time elapsed prior to start of month
+        assert te.shape == dpmy.shape
+        
+        hpd = conversion_factors['hours per day']
+        mpd = conversion_factors['minutes per day']
+        spd = conversion_factors['seconds per day']
+        
+        lt = []
+        for d in [d_tar, d_ref]:
+            ind = np.where( np.logical_and( years == d['year'], months == d['month'] ) )[0]
+            assert len(ind) == 1
+            m = ind[0]
+            # te[m] = elapsed time (in days) at the start of the month for this date
+            #print m, years[m], months[m],  date_print(d, return_str=True)
+            t_day = te[m] + d['day'] - 1 + d['hour']/hpd + d['minute']/mpd + d['second']/spd
+            lt += [t_day]
+            
+        t_day = lt[0] - lt[1] # time (in days) elapsed since the reference date
+        
+        
     if not True:
         print
         print '    calendar:', calendar
@@ -289,61 +367,100 @@ def time2date(t, d_ref, calendar, t_units='days'):
     del t
     
     date_check(d_ref)
-    d_tar = {}
-
-    y0 = d_ref['year']
-    max_dpy = sum( get_dpm(calendar) ) # max possible number of days in the calendar
-    t_day = float(t_day)
-    #y1 = int( np.ceil( t_day/max_dpy ) )
-    y1 = int( np.sign(t_day)*np.ceil( abs(t_day)/max_dpy ) )
-    
-    #print t_day, max_dpy
-    #print y0, y1
-
-    dpmy, years, months = get_dpmy(d_ref['year'], d_ref['year'] + y1, calendar)
-    
-    if not True:
-        print dpmy
-        print years
-        print months
-
-    
-    dpmy   = dpmy.flatten()
-    years  = years.flatten()
-    months = months.flatten()
-
-    te = np.array( [ dpmy[:m].sum() for m in range(len(dpmy)) ] ) # time elapsed prior to start of month
-    assert te.shape == dpmy.shape
-    
-    # Find location in 'te' of the reference date's year & month
-    ind = np.where( np.logical_and( years == d_ref['year'], months == d_ref['month'] ) )[0]
-    assert len(ind) == 1
-    m = ind[0]
-    
-    hpd = conversion_factors['hours per day']
-    mpd = conversion_factors['minutes per day']
-    
-    d = d_ref
-    t_day_ref = te[m] + d['day'] - 1 + d['hour']/hpd + d['minute']/mpd + d['second']/spd
-
-    #print te
-    #print t_day + t_day_ref
-
-    m = np.where( te <= t_day + t_day_ref )[0][-1]
-    d_tar['day'], frac_day = np.divmod(t_day + t_day_ref - te[m] + 1, 1)
-    
-    d_tar['year'] = years[m]
-    d_tar['month'] = months[m]
-
-    if frac_day != 0:
-        # compute hours, minutes, seconds
-        sph = conversion_factors['seconds per hour']
-        spm = conversion_factors['seconds per minute']
+ 
+    if use_cftime:
+      
+        t_ref = tuple([ d_ref[s] for s in date_order ])
+        dt_ref = cftime.datetime(*t_ref)
+        ref_date_str = t_units + ' since ' + str(dt_ref)
+        dt_tar = cftime.num2date(t_day, ref_date_str, calendar=calendar)
         
-        ts = np.round(frac_day*spd) # integer number of seconds
-        d_tar['hour'], ts   = np.divmod( ts, sph )
-        d_tar['minute'], ts = np.divmod( ts, spm )
-        d_tar['second']     = ts
+        d_tar = {s : getattr(dt_tar,s) for s in date_order}
+    
+    elif use_cdtime:
+        
+        for s in date_order[:-1]: 
+            d_ref[s] = int(d_ref[s])    
+            
+        if method_cdtime == 1:
+                
+            cdtime.DefaultCalendar = d_cdtime[ calendar ] # this must be set for cdtime to produce the correct results for the given calendar
+                
+            tc_ref = cdtime.comptime( *tuple([ d_ref[s] for s in date_order ]) )
+            tr_ref = tc_ref.torel(t_units)
+            
+            t_day += tr_ref.value
+            
+            tr_tar = cdtime.reltime(t_day, 'days')
+            tc_tar = tr_tar.tocomp()
+            
+        elif method_cdtime == 2:
+            
+            tc_ref = cdtime.comptime( *tuple([ d_ref[s] for s in date_order ]) )
+            ref_date_str = t_units + ' since ' + str(tc_ref)
+            tr_tar = cdtime.reltime(t_day, ref_date_str)
+            tc_tar = cdtime.r2c(tr_tar, d_cdtime[calendar])
+            
+        d_tar = {s : getattr(tc_tar,s) for s in date_order}
+
+
+    else:
+
+        d_tar = {}
+
+        y0 = d_ref['year']
+        max_dpy = sum( get_dpm(calendar) ) # max possible number of days in the calendar
+        t_day = float(t_day)
+        #y1 = int( np.ceil( t_day/max_dpy ) )
+        y1 = int( np.sign(t_day)*np.ceil( abs(t_day)/max_dpy ) )
+        
+        #print t_day, max_dpy
+        #print y0, y1
+
+        dpmy, years, months = get_dpmy(d_ref['year'], d_ref['year'] + y1, calendar)
+        
+        if not True:
+            print dpmy
+            print years
+            print months
+
+        
+        dpmy   = dpmy.flatten()
+        years  = years.flatten()
+        months = months.flatten()
+
+        te = np.array( [ dpmy[:m].sum() for m in range(len(dpmy)) ] ) # time elapsed prior to start of month
+        assert te.shape == dpmy.shape
+        
+        # Find location in 'te' of the reference date's year & month
+        ind = np.where( np.logical_and( years == d_ref['year'], months == d_ref['month'] ) )[0]
+        assert len(ind) == 1
+        m = ind[0]
+        
+        hpd = conversion_factors['hours per day']
+        mpd = conversion_factors['minutes per day']
+        
+        d = d_ref
+        t_day_ref = te[m] + d['day'] - 1 + d['hour']/hpd + d['minute']/mpd + d['second']/spd
+
+        #print te
+        #print t_day + t_day_ref
+
+        m = np.where( te <= t_day + t_day_ref )[0][-1]
+        d_tar['day'], frac_day = np.divmod(t_day + t_day_ref - te[m] + 1, 1)
+        
+        d_tar['year'] = years[m]
+        d_tar['month'] = months[m]
+
+        if frac_day != 0:
+            # compute hours, minutes, seconds
+            sph = conversion_factors['seconds per hour']
+            spm = conversion_factors['seconds per minute']
+            
+            ts = np.round(frac_day*spd) # integer number of seconds
+            d_tar['hour'], ts   = np.divmod( ts, sph )
+            d_tar['minute'], ts = np.divmod( ts, spm )
+            d_tar['second']     = ts
 
 
     if not True:
@@ -359,21 +476,5 @@ def time2date(t, d_ref, calendar, t_units='days'):
         if np.sign(d_tar[s]) == 0: d_tar[s] = np.abs(d_tar[s]) # this just stops 0 being displayed as -0.
 
     return d_tar
-
-    
-def date_diff(d1, d0, calendar, t_units='days'):
-    '''
-    Compute elapsed time between two dates given in date dicts 'd1' & 'd2'.
-    '''
-    calendar_check(calendar)
-    t1 = date2time(d1, calendar, t_units)
-    t0 = date2time(d0, calendar, t_units)
-    t_day = t1 - t0
-    if      t_units in ['days', 'd']: 
-        return t_day
-    elif    t_units in ['s']:   
-        return t_day*conversion_factors['seconds per day']
-    else:   
-        assert False, 'Unrecognized units: ' + t_units
 
 

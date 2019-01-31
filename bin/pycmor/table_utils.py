@@ -12,7 +12,6 @@
     - implement execution of "optional deck", including processing of mulitple variables into one.
 """
 
-import openpyxl as xp
 import json
 import re
 import os
@@ -42,10 +41,11 @@ def get_vartab(vtabdir, cmor_table):
     table_pth   = os.path.join(vtabdir,table_fl)
     with open(table_pth) as jsf:
         table = json.load(jsf)
+        print 'Loaded json table: ' + table_pth
     return table
 
 def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
-                    use_cmorvar_logfile=False):
+                    use_cmorvar_logfile=False, outpath='output'):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:
@@ -67,9 +67,12 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     # All ocean/NEMO related realms
     orealms=['ocean', 'seaIce', 'ocnBgchem', 'ocean seaIce',
              'seaIce ocean']
+    
     # All AGCM related realms
-    arealms=['atmos', 'land', 'landIce', 'land landIce',
-             'landIce land']
+    arealms=['atmos', 'land', 'atmos land',
+             'landIce', 'land landIce', 'landIce land', 
+             'aerosol']
+
 
     #-- define log dirs and files
     pycmor_logfile  = 'pycmor-driver-log_{}_{}.log'.format(runid,cmor_table)
@@ -110,6 +113,18 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             os.rmdir(cmorlogtab_dir) 
         os.makedirs(cmorlogtab_dir)
 
+    amor.logfile = os.path.join(amor.logfile_dir, 'amor_' + cmor_table + '.log') 
+    if os.path.exists(amor.logfile):  
+        remove_previous_logfile = True
+        rename_previous_logfile = not True
+        if remove_previous_logfile:
+            os.system('rm ' + amor.logfile)  # remove previous amor.py logfile if it exists
+        elif rename_previous_logfile:
+            filestat = os.stat(amor.logfile)
+            #ts = filestat.st_mtime # UTC
+            ts = filestat.st_ctime # local time
+            os.system( 'mv ' + amor.logfile + ' ' + amor.logfile + '_' + datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S') )
+
     # -- if given, limit the table data to variables in cmorvars,
     #       else consider entire table
     if cmorvars:
@@ -147,6 +162,14 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         print("Working on CMOR variable: {}".format(var))
 
         modeling_realm = row['modeling_realm']  # realm of the current variable
+
+        if True:
+            if 'DREQ' in modeling_realm and 'TWIKI' in modeling_realm:
+                # where the spreadsheet has something like "DREQ: landIce, TWIKI: landIce land", just use the dreq value
+                # eventually we should just remove mention of the TWiki values
+                # for now just correct it here (14jan.19)
+                modeling_realm = modeling_realm.split(',')[0].strip('DREQ: ')
+
         attpt_conv    +=1
 
         # -- initiate CMOR log file 
@@ -200,6 +223,54 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         diagfiles   = diagfile.split(" ") 
         optdeck     = row['CCCma optional deck'].strip() if row['CCCma optional deck'] else None # The CCCma deck
         out         ='derived'           # Output suffix
+
+
+        if optdeck:
+            if 'plev' in optdeck:
+                # Ignore an optional deck if it's not needed.
+                # Put this here for pressure levels selection because amor.py handles this.
+                
+                # Extract name of level set from the optional deck name. 
+                # This depends on a consistent naming convention having been used for them.
+                # I'm just basing this on what I see people have entered in the google spreadsheet. (27jan.19)
+                if optdeck.startswith('plev'): 
+                    level_set = 'p' + optdeck.strip('plev') # e.g. 'plev500' --> 'p500'
+                elif optdeck.startswith('sel'):
+                    level_set = optdeck.strip('sel')
+                else:
+                    assert False, optdeck
+
+                # Get info from CMIP6 json tables 
+                d_table = {}
+                path_cmortables = amor.path_cmortables
+                d_table['CMIP6_coordinate'] = amor.get_table_info('CMIP6_coordinate', path_cmortables) # get contents of CMIP6_coordinate.json as a python dict
+                z_grids =    amor.get_requested_z_grids( d_table['CMIP6_coordinate'] )
+                d_levs_req = amor.get_requested_levels(  d_table['CMIP6_coordinate'] )
+
+                cmorvar = str(var)
+                cmortable = 'CMIP6_' + cmor_table
+                d_table[cmortable] = amor.get_table_info(cmortable, path_cmortables)
+                # Dimensions requested for this variable, according to the CMIP6 json tables:
+                dimensions = d_table[cmortable]['variable_entry'][cmorvar]['dimensions']
+
+                # Check that name of level set was correctly extracted from the optional deck name
+                assert level_set in z_grids, 'Unknown level set: ' + level_set
+                
+                # Check if level_set appears in the dimensions list
+                if len( d_levs_req[level_set]['levels'] ) > 1:
+                    assert level_set in dimensions
+                    '''
+                    Should level_set be in the dimensions list if it is only one level?
+                    In the current google spreadsheet (27jan.19) it's not.
+                    It might change in a future version, if so revise the logic here.
+                    '''
+                #print d_table[cmortable]['variable_entry'][cmorvar]
+                #print dimensions
+                print 'Not using optional deck ' + optdeck
+                optdeck = None
+
+
+
         if optdeck:
             print "Applying optional deck: {deck}".format(deck=optdeck)
 
@@ -288,7 +359,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 vardata = xr.open_dataset(file4cmor, decode_times = False)
 
                 # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row)
+                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath) 
                 pycmor_logfile.write(setusertab_err)
 
                 # call nemo_to_cmor with args from the variable table
@@ -334,7 +405,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # error in one variable
 
                 # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row)
+                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath) 
                 pycmor_logfile.write(setusertab_err)
 
                 # call agcm_to_cmor with args from the variable table
@@ -348,6 +419,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
                 ,   'positive'      : 'down'
                 ,   'dimensions'    : str(row['dimensions'])
+                ,   'frequency'     : str(row['frequency'])
 
                 ,   'user_f'        : str(user_f)
                 ,   'ccchistory'    : str(row['CCCma optional deck'])
@@ -384,6 +456,14 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             logtxt = "Defined realm for {} (Priority {:.0f}) is unknown by pycmor: {}\n".format(var,row['priority'],modeling_realm)
             tbl_def_err_vars,tbl_def_err = log_err(logtxt,tbl_def_err,var,tbl_def_err_vars,pycmor_logfile)
             print(logtxt)
+
+        if os.path.exists(file4cmor):
+            # Move input file (diag time series file) to a subdir, just to tidy up the working dir
+            #cmor_files_dir = './input_files'
+            cmor_files_dir = os.path.join( os.path.split(outpath.rstrip('/'))[0], 'input' )
+            if not os.path.exists(cmor_files_dir): os.makedirs(cmor_files_dir)
+            os.system('mv ' + file4cmor + ' ' + cmor_files_dir)
+
 
     #===================================
     # Output stats and create final logs
@@ -438,6 +518,42 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
     pycmor_logfile.write(stats)
     pycmor_logfile.close()
+
+    '''
+
+    old code from James's branch, delete once confirm no longer needed (24jan.19)
+    
+    if use_cmorvar_logfile:
+        for cmor_logfile in os.listdir(cmortab_logdir):
+            cmor_logfile_apath = os.path.join(cmortab_logdir,cmor_logfile)
+            os.system('chmod a-w ' + cmor_logfile_apath) # ensure logfiles are read-only
+        print('Variable-specific logfiles with errors & warnings from the CMOR routines are in: {}'.format(cmortab_logdir))
+            
+        # Clint: code to parse the logfiles could go here
+  
+    # quick summary of info for amor.py
+    if os.path.exists(amor.logfile):
+        with open(amor.logfile, 'r') as f:
+            w = f.read()
+            l = w.split('\n')
+            l = [s for s in l if 'Output file' in s]
+            n_output = len(l) # number of output netcdf files produced
+        lw = []
+        lw += ['no. of variables attempted:     ' + str(num_vars_to_convert)]
+        lw += ['no. of netcdf files produced:   ' + str(n_output) + ' (by amor.py)']
+        #fmt = '%.1f'
+        fmt = '%i'
+        lw += ['    ' + str(fmt % float(100*n_output/num_vars_to_convert)) + '% of all variables attempted in CMOR table ' + cmor_table]
+        lw += ['    ' + str(fmt % float(100*n_output/nrows)) + '% of variables with defined diag files in CMOR table ' + cmor_table]
+        lw += ['defined diag files:             ' + str(nrows)]
+        lw += ['undefined diag files:           ' + str(diagf_ndef)]
+        lw += ['optional deck problems:         ' + str(optdeck_pbl)]
+        lw += ['not found:                      ' + str(notfound)]
+        lw = ['Summary of conversion attempts for CMOR table ' + cmor_table + ':'] + [' '*4 + s for s in lw]
+        border = '*'*60
+        lw = ['\n' + border] + lw + [border]
+        amor.msg('\n'.join(lw))
+    '''
 
 def log_err(logtxt, cntr, var, dct, logf_obj, add_txt = None):
     """
@@ -522,7 +638,7 @@ def access_file(fn, logfile=None):
     else:
         return 0
 
-def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
+def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', outpath='output'):
     """
         Using the variable table, experiment table, and default cccma_user_input.json table
         create custom user table for this variable.
@@ -561,6 +677,12 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
 
     # replace with pertinent variable info
     #******** ADD ***********#
+
+    if isinstance(outpath, (str, unicode)):
+        # Specify output dir where CMOR-ized netcdf files will be placed
+        if len(outpath) > 0:
+            if not os.path.exists(outpath): os.makedirs(outpath)
+            user_tab['outpath'] = outpath
 
     # write new file
     with open(user_f_output, 'w') as f:
