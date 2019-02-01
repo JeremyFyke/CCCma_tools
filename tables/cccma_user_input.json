@@ -8,8 +8,8 @@
            "activity_id":            "CMIP",
 
 
-           "#output":                "Output Path where files are written",
-           "outpath":                "CMIP6",
+           "#outpath":               "Output Path where files are written",
+           "outpath":                "output",
 
            "#experiment_id":         "CMIP6 valid experiment_ids are found in CMIP6_CV.json",
            "experiment_id":          "piControl",

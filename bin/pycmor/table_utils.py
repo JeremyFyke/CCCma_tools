@@ -12,7 +12,6 @@
     - implement execution of "optional deck", including processing of mulitple variables into one.
 """
 
-import openpyxl as xp
 import json
 import re
 import os
@@ -50,10 +49,11 @@ def get_vartab(vtabdir, cmor_table):
     table_pth   = os.path.join(vtabdir,table_fl)
     with open(table_pth) as jsf:
         table = json.load(jsf)
+        print 'Loaded json table: ' + table_pth
     return table
 
 def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
-                    use_cmorvar_logfile=False, check_compliance=True):
+                    use_cmorvar_logfile=False, check_compliance=True, outpath='output'):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:
@@ -64,6 +64,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         nemo_mesh_mask_file (str)   : The name of a saved nemo mesh mask file to use.
         use_cmorvar_logfile (bool)  : if set to True, stores individual CMOR logs in 'cmor_logs' directory
         check_compliance    (bool)  : if set to True, run output files through predicted compliance pipeline
+        outpath             (str)   : location where CMOR should write the output 
 
     Outputs:
         stderr/stdout from CMOR
@@ -76,9 +77,12 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     # All ocean/NEMO related realms
     orealms=['ocean', 'seaIce', 'ocnBgchem', 'ocean seaIce',
              'seaIce ocean']
+    
     # All AGCM related realms
-    arealms=['atmos', 'land', 'landIce', 'land landIce',
-             'landIce land']
+    arealms=['atmos', 'land', 'atmos land',
+             'landIce', 'land landIce', 'landIce land', 
+             'aerosol']
+
 
     #-- define log dirs and files
     pycmor_logfile  = 'pycmor-driver-log_{}_{}.log'.format(runid,cmor_table)
@@ -120,6 +124,18 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             for f in old_logs: os.remove(os.path.join(cmorlogtab_dir,f))
             os.rmdir(cmorlogtab_dir) 
         os.makedirs(cmorlogtab_dir)
+
+    amor.logfile = os.path.join(amor.logfile_dir, 'amor_{}.log'.format(cmor_table)) 
+    if os.path.exists(amor.logfile):  
+        remove_previous_logfile = True
+        rename_previous_logfile = not True
+        if remove_previous_logfile:
+            os.remove(amor.logfile)  # remove previous amor.py logfile if it exists
+        elif rename_previous_logfile:
+            filestat = os.stat(amor.logfile)
+            #ts = filestat.st_mtime # UTC
+            ts = filestat.st_ctime # local time
+            shutil.move(amor.logfile,"{}_{}".format(amor.logfile, datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S')))
 
     # -- if given, limit the table data to variables in cmorvars,
     #       else consider entire table
@@ -220,6 +236,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         diagfiles   = diagfile.split(" ") 
         optdeck     = row['CCCma optional deck'].strip() if row['CCCma optional deck'] else None # The CCCma deck
         out         ='derived'           # Output suffix
+
         if optdeck:
             print("Applying optional deck: {deck}".format(deck=optdeck))
 
@@ -308,7 +325,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 vardata = xr.open_dataset(file4cmor, decode_times = False)
 
                 # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row)
+                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath) 
                 pycmor_logfile.write(setusertab_err)
 
                 # call nemo_to_cmor with args from the variable table
@@ -360,7 +377,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # error in one variable
 
                 # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row)
+                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath) 
                 pycmor_logfile.write(setusertab_err)
 
                 # call agcm_to_cmor with args from the variable table
@@ -374,6 +391,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
                 ,   'positive'      : 'down'
                 ,   'dimensions'    : str(row['dimensions'])
+                ,   'frequency'     : str(row['frequency'])
 
                 ,   'user_f'        : str(user_f)
                 ,   'ccchistory'    : str(row['CCCma optional deck'])
@@ -415,6 +433,12 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             logtxt = "Defined realm for {} (Priority {:.0f}) is unknown by pycmor: {}\n".format(var,row['priority'],modeling_realm)
             cccma_tbl_def_err_vars,cccma_tbl_def_err = log_err(logtxt,cccma_tbl_def_err,var,cccma_tbl_def_err_vars,pycmor_logfile)
             print(logtxt)
+
+        # cleanup input files
+        if os.path.exists(file4cmor):
+            cmor_files_dir = os.path.join( os.path.split(outpath.rstrip('/'))[0], 'input' )
+            if not os.path.exists(cmor_files_dir): os.makedirs(cmor_files_dir)
+            os.system('mv ' + file4cmor + ' ' + cmor_files_dir)
 
     #===================================
     # Output stats and create final logs
@@ -609,7 +633,7 @@ def access_file(fn, logfile=None):
     else:
         return 0
 
-def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
+def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', outpath='output'):
     """
         Using the variable table, experiment table, and default cccma_user_input.json table
         create custom user table for this variable.
@@ -648,6 +672,12 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
 
     # replace with pertinent variable info
     #******** ADD ***********#
+
+    if isinstance(outpath, (str, unicode)):
+        # Specify output dir where CMOR-ized netcdf files will be placed
+        if len(outpath) > 0:
+            if not os.path.exists(outpath): os.makedirs(outpath)
+            user_tab['outpath'] = outpath
 
     # write new file
     with open(user_f_output, 'w') as f:
