@@ -1,0 +1,43 @@
+#!/bin/sh
+set -e
+# get surface temperature on tile
+
+if [ $# -ne 4 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp1=$2
+inp2=$3
+out=$4
+
+release inp1 inp2
+access  inp1 ${pfx}_${inp1}
+access  inp2 ${pfx}_${inp2}
+
+
+echo "C*SELLEV      1    1" > ic.sellev1
+sellev inp1  gtts1  input=ic.sellev1
+sellev inp2  fare1  input=ic.sellev1
+mlt gtts1 fare1 gtst1
+
+echo "C*SELLEV      1    2" > ic.sellev2
+sellev inp1  gtts2  input=ic.sellev2
+sellev inp2  fare2  input=ic.sellev2
+mlt gtts2 fare2 gtst2
+
+echo "C*SELLEV      1    6" > ic.sellev6
+sellev inp1  gtts6  input=ic.sellev6
+sellev inp2  fare6  input=ic.sellev6
+mlt gtts6 fare6 gtst6
+
+add gtst1 gtst2 gtst12
+add gtst6 gtst12 gtst126
+
+add fare1 fare2 fare12
+add fare6 fare12 fare126
+
+div gtst126 fare126 ${pfx}_${out} 
+
+release inp1 inp2 gtts* fare* gtst*
