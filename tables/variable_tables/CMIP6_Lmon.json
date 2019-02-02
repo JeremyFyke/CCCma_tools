@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_31Jan2019_23h02m05sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_02Feb2019_01h29m05sUTC.xlsx", 
     "MIP table": "Lmon"
   }, 
   "baresoilFrac": {
@@ -1273,8 +1273,8 @@
     "CCCma TS var name": "CFNL", 
     "CCCma diag file": null, 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
-    "CCCma comment": null, 
+    "CCCma optional deck": "mltby12em9", 
+    "CCCma comment": "CFNL*12.011E-9", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -1309,8 +1309,8 @@
     "CCCma TS var name": "CFNR", 
     "CCCma diag file": null, 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
-    "CCCma comment": null, 
+    "CCCma optional deck": "mltby12em9", 
+    "CCCma comment": "CFNR*12.011E-9", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -1346,7 +1346,7 @@
     "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
-    "CCCma comment": "CFNR+CFNS", 
+    "CCCma comment": "(CFNR+CFNS)*12.011E-9", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 

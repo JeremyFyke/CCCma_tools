@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_31Jan2019_23h02m05sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_02Feb2019_01h29m05sUTC.xlsx", 
     "MIP table": "Omon"
   }, 
   "agessc": {
@@ -8009,7 +8009,7 @@
     "CCCma comment": "1. This field includs rain falling on sea ice as seen by CanNEMO (key_coupled + conservative method), DY.", 
     "CCCma NetCDF comment": "CanNEMO employs a virtual salt flux, but water flux is used in the free surface formulation, and hence useful to report. This field includes rain falling on sea ice as seen by CanNEMO.", 
     "CCCma target vertical grid": null, 
-    "CCCma target horizontal grid": null, 
+    "CCCma target horizontal grid": "ocean_native_t", 
     "long_name": "Rainfall Flux where Ice Free Ocean over Sea", 
     "units": "kg m-2 s-1", 
     "description": "computed as the total mass of liquid water falling as liquid rain  into the ice-free portion of the ocean divided by the area of the ocean portion of the grid cell.", 
@@ -8045,7 +8045,7 @@
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (key_coupled + conservative method). ", 
     "CCCma NetCDF comment": "CanNEMO employs a virtual salt flux, but water flux is used in the free surface formulation, and hence useful to report.", 
     "CCCma target vertical grid": null, 
-    "CCCma target horizontal grid": null, 
+    "CCCma target horizontal grid": "ocean_native_t", 
     "long_name": "Snowfall Flux where Ice Free Ocean over Sea", 
     "units": "kg m-2 s-1", 
     "description": "computed as the total mass per unit time of solid-phase precipitation falling into the ice-free portion of the ocean divided by the area of the ocean portion of the grid cell.   (Snowfall flux includes all types of solid-phase precipitation.)", 

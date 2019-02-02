@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_31Jan2019_23h02m05sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_02Feb2019_01h29m05sUTC.xlsx", 
     "MIP table": "day"
   }, 
   "clt": {
@@ -949,7 +949,7 @@
     "CCCma TS var name": "SNW", 
     "CCCma diag file": "dd", 
     "CCCma units": "kg m-2", 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "bindtwo", 
     "CCCma comment": "SNOT(1), binning 4 ISGG saves to one daily save.", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
