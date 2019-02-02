@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_31Jan2019_23h02m05sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_02Feb2019_01h29m05sUTC.xlsx", 
     "MIP table": "Ofx"
   }, 
   "areacello": {
@@ -82,10 +82,10 @@
     "CCCma hist file": " ", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": " ", 
-    "CCCma diag file": null, 
+    "CCCma TS var name": "areacello", 
+    "CCCma diag file": "1y_grid_t", 
     "CCCma units": " ", 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "e3tmlttmask_integral", 
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (on tracer grid). 2. - vertical sums of (e3t*tmask) from surface to bottom. ", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -258,7 +258,7 @@
   "ugrid": {
     "CMOR Name": "ugrid", 
     "CMOR Name, any freq": "ugrid", 
-    "CCCma check": "DY", 
+    "CCCma check": "N/A, DY", 
     "CCCma hist file": "N/A", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 

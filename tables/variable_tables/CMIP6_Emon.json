@@ -36,13 +36,13 @@
     "experiments": "  piControl (PMIP:1), historical (PMIP:1)"
   }, 
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_31Jan2019_23h02m05sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_02Feb2019_01h29m05sUTC.xlsx", 
     "MIP table": "Emon"
   }, 
   "c13Land": {
     "CMOR Name": "c13Land", 
     "CMOR Name, any freq": "c13Land", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -78,7 +78,7 @@
   "c13Litter": {
     "CMOR Name": "c13Litter", 
     "CMOR Name, any freq": "c13Litter", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -114,7 +114,7 @@
   "c13Soil": {
     "CMOR Name": "c13Soil", 
     "CMOR Name, any freq": "c13Soil", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -150,7 +150,7 @@
   "c13Veg": {
     "CMOR Name": "c13Veg", 
     "CMOR Name, any freq": "c13Veg", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -186,7 +186,7 @@
   "c14Land": {
     "CMOR Name": "c14Land", 
     "CMOR Name, any freq": "c14Land", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -222,7 +222,7 @@
   "c14Litter": {
     "CMOR Name": "c14Litter", 
     "CMOR Name, any freq": "c14Litter", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -258,7 +258,7 @@
   "c14Soil": {
     "CMOR Name": "c14Soil", 
     "CMOR Name, any freq": "c14Soil", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -294,7 +294,7 @@
   "c14Veg": {
     "CMOR Name": "c14Veg", 
     "CMOR Name, any freq": "c14Veg", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -366,7 +366,7 @@
   "cLitterCwd": {
     "CMOR Name": "cLitterCwd", 
     "CMOR Name, any freq": "cLitterCwd", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -402,7 +402,7 @@
   "cLitterGrass": {
     "CMOR Name": "cLitterGrass", 
     "CMOR Name, any freq": "cLitterGrass", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -438,7 +438,7 @@
   "cLitterShrub": {
     "CMOR Name": "cLitterShrub", 
     "CMOR Name, any freq": "cLitterShrub", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -474,7 +474,7 @@
   "cLitterSubSurf": {
     "CMOR Name": "cLitterSubSurf", 
     "CMOR Name, any freq": "cLitterSubSurf", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -510,7 +510,7 @@
   "cLitterSurf": {
     "CMOR Name": "cLitterSurf", 
     "CMOR Name, any freq": "cLitterSurf", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -546,7 +546,7 @@
   "cLitterTree": {
     "CMOR Name": "cLitterTree", 
     "CMOR Name, any freq": "cLitterTree", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -618,7 +618,7 @@
   "cOther": {
     "CMOR Name": "cOther", 
     "CMOR Name, any freq": "cOther", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -690,7 +690,7 @@
   "cSoilAbove1m": {
     "CMOR Name": "cSoilAbove1m", 
     "CMOR Name, any freq": "cSoilAbove1m", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -726,7 +726,7 @@
   "cSoilGrass": {
     "CMOR Name": "cSoilGrass", 
     "CMOR Name, any freq": "cSoilGrass", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -762,7 +762,7 @@
   "cSoilLevels": {
     "CMOR Name": "cSoilLevels", 
     "CMOR Name, any freq": "cSoilLevels", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -798,7 +798,7 @@
   "cSoilPools": {
     "CMOR Name": "cSoilPools", 
     "CMOR Name, any freq": "cSoilPools", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -834,7 +834,7 @@
   "cSoilShrub": {
     "CMOR Name": "cSoilShrub", 
     "CMOR Name, any freq": "cSoilShrub", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -870,7 +870,7 @@
   "cSoilTree": {
     "CMOR Name": "cSoilTree", 
     "CMOR Name, any freq": "cSoilTree", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -908,9 +908,9 @@
     "CMOR Name, any freq": "cStem", 
     "CCCma check": null, 
     "CCCma hist file": null, 
-    "CCCma hist var names": null, 
+    "CCCma hist var names": "CVGS", 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
+    "CCCma TS var name": "CVGS", 
     "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
@@ -942,7 +942,7 @@
   "cTotFireLut": {
     "CMOR Name": "cTotFireLut", 
     "CMOR Name, any freq": "cTotFireLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -978,7 +978,7 @@
   "cVegGrass": {
     "CMOR Name": "cVegGrass", 
     "CMOR Name, any freq": "cVegGrass", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -1014,7 +1014,7 @@
   "cVegShrub": {
     "CMOR Name": "cVegShrub", 
     "CMOR Name, any freq": "cVegShrub", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -1050,7 +1050,7 @@
   "cVegTree": {
     "CMOR Name": "cVegTree", 
     "CMOR Name, any freq": "cVegTree", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -1093,7 +1093,7 @@
     "CCCma TS var name": "CVGS", 
     "CCCma diag file": "tp", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "Kg C/m2", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -1338,7 +1338,7 @@
   "co23D": {
     "CMOR Name": "co23D", 
     "CMOR Name, any freq": "co23D", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2058,7 +2058,7 @@
   "fAnthDisturb": {
     "CMOR Name": "fAnthDisturb", 
     "CMOR Name, any freq": "fAnthDisturb", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2094,7 +2094,7 @@
   "fBNF": {
     "CMOR Name": "fBNF", 
     "CMOR Name, any freq": "fBNF", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2130,7 +2130,7 @@
   "fCLandToOcean": {
     "CMOR Name": "fCLandToOcean", 
     "CMOR Name, any freq": "fCLandToOcean", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2166,15 +2166,15 @@
   "fDeforestToAtmos": {
     "CMOR Name": "fDeforestToAtmos", 
     "CMOR Name, any freq": "fDeforestToAtmos", 
-    "CCCma check": null, 
+    "CCCma check": "Done. Vivek", 
     "CCCma hist file": null, 
-    "CCCma hist var names": null, 
+    "CCCma hist var names": "CFLV", 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
-    "CCCma diag file": null, 
-    "CCCma units": null, 
-    "CCCma optional deck": null, 
-    "CCCma comment": null, 
+    "CCCma TS var name": "CFLV", 
+    "CCCma diag file": "tp", 
+    "CCCma units": "u-mol CO2-C/m2.s", 
+    "CCCma optional deck": "mltby12em9", 
+    "CCCma comment": "(CFLV)*12.011E-09 = Kg C/m2.s", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -2202,7 +2202,7 @@
   "fDeforestToProduct": {
     "CMOR Name": "fDeforestToProduct", 
     "CMOR Name, any freq": "fDeforestToProduct", 
-    "CCCma check": "Done. Can be calculated from 2 eisting variables. Vivek.", 
+    "CCCma check": "Done. Can be calculated from 2 existing variables. Vivek.", 
     "CCCma hist file": "tm", 
     "CCCma hist var names": "CFLD+CFLH", 
     "CCCma hist var frequency": "daily", 
@@ -2238,7 +2238,7 @@
   "fFireAll": {
     "CMOR Name": "fFireAll", 
     "CMOR Name, any freq": "fFireAll", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2274,7 +2274,7 @@
   "fFireNat": {
     "CMOR Name": "fFireNat", 
     "CMOR Name, any freq": "fFireNat", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2310,7 +2310,7 @@
   "fHarvestToAtmos": {
     "CMOR Name": "fHarvestToAtmos", 
     "CMOR Name, any freq": "fHarvestToAtmos", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2346,7 +2346,7 @@
   "fHarvestToProduct": {
     "CMOR Name": "fHarvestToProduct", 
     "CMOR Name, any freq": "fHarvestToProduct", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2382,7 +2382,7 @@
   "fLitterFire": {
     "CMOR Name": "fLitterFire", 
     "CMOR Name, any freq": "fLitterFire", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2418,7 +2418,7 @@
   "fLuc": {
     "CMOR Name": "fLuc", 
     "CMOR Name, any freq": "fLuc", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2454,7 +2454,7 @@
   "fLulccAtmLut": {
     "CMOR Name": "fLulccAtmLut", 
     "CMOR Name, any freq": "fLulccAtmLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2490,7 +2490,7 @@
   "fLulccProductLut": {
     "CMOR Name": "fLulccProductLut", 
     "CMOR Name, any freq": "fLulccProductLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2526,7 +2526,7 @@
   "fLulccResidueLut": {
     "CMOR Name": "fLulccResidueLut", 
     "CMOR Name, any freq": "fLulccResidueLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2562,7 +2562,7 @@
   "fN2O": {
     "CMOR Name": "fN2O", 
     "CMOR Name, any freq": "fN2O", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2598,7 +2598,7 @@
   "fNAnthDisturb": {
     "CMOR Name": "fNAnthDisturb", 
     "CMOR Name, any freq": "fNAnthDisturb", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2634,7 +2634,7 @@
   "fNLandToOcean": {
     "CMOR Name": "fNLandToOcean", 
     "CMOR Name, any freq": "fNLandToOcean", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2670,7 +2670,7 @@
   "fNLitterSoil": {
     "CMOR Name": "fNLitterSoil", 
     "CMOR Name, any freq": "fNLitterSoil", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2706,7 +2706,7 @@
   "fNOx": {
     "CMOR Name": "fNOx", 
     "CMOR Name, any freq": "fNOx", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2742,7 +2742,7 @@
   "fNProduct": {
     "CMOR Name": "fNProduct", 
     "CMOR Name, any freq": "fNProduct", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2778,7 +2778,7 @@
   "fNVegLitter": {
     "CMOR Name": "fNVegLitter", 
     "CMOR Name, any freq": "fNVegLitter", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2814,7 +2814,7 @@
   "fNVegSoil": {
     "CMOR Name": "fNVegSoil", 
     "CMOR Name, any freq": "fNVegSoil", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2850,7 +2850,7 @@
   "fNdep": {
     "CMOR Name": "fNdep", 
     "CMOR Name, any freq": "fNdep", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2886,7 +2886,7 @@
   "fNfert": {
     "CMOR Name": "fNfert", 
     "CMOR Name, any freq": "fNfert", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2922,7 +2922,7 @@
   "fNgas": {
     "CMOR Name": "fNgas", 
     "CMOR Name, any freq": "fNgas", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2958,7 +2958,7 @@
   "fNgasFire": {
     "CMOR Name": "fNgasFire", 
     "CMOR Name, any freq": "fNgasFire", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2994,7 +2994,7 @@
   "fNgasNonFire": {
     "CMOR Name": "fNgasNonFire", 
     "CMOR Name, any freq": "fNgasNonFire", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3030,7 +3030,7 @@
   "fNleach": {
     "CMOR Name": "fNleach", 
     "CMOR Name, any freq": "fNleach", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3066,7 +3066,7 @@
   "fNloss": {
     "CMOR Name": "fNloss", 
     "CMOR Name, any freq": "fNloss", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3102,7 +3102,7 @@
   "fNnetmin": {
     "CMOR Name": "fNnetmin", 
     "CMOR Name, any freq": "fNnetmin", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3138,7 +3138,7 @@
   "fNup": {
     "CMOR Name": "fNup", 
     "CMOR Name, any freq": "fNup", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3174,7 +3174,7 @@
   "fProductDecomp": {
     "CMOR Name": "fProductDecomp", 
     "CMOR Name, any freq": "fProductDecomp", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3210,7 +3210,7 @@
   "fProductDecompLut": {
     "CMOR Name": "fProductDecompLut", 
     "CMOR Name, any freq": "fProductDecompLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3246,7 +3246,7 @@
   "fVegFire": {
     "CMOR Name": "fVegFire", 
     "CMOR Name, any freq": "fVegFire", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3282,7 +3282,7 @@
   "fVegLitterMortality": {
     "CMOR Name": "fVegLitterMortality", 
     "CMOR Name, any freq": "fVegLitterMortality", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3318,15 +3318,15 @@
   "fVegLitterSenescence": {
     "CMOR Name": "fVegLitterSenescence", 
     "CMOR Name, any freq": "fVegLitterSenescence", 
-    "CCCma check": null, 
+    "CCCma check": "Done. Vivek.", 
     "CCCma hist file": null, 
-    "CCCma hist var names": null, 
+    "CCCma hist var names": "CFLF", 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
-    "CCCma diag file": null, 
-    "CCCma units": null, 
-    "CCCma optional deck": null, 
-    "CCCma comment": null, 
+    "CCCma TS var name": "CFLF", 
+    "CCCma diag file": "tp", 
+    "CCCma units": "u-mol CO2-C/m2.s", 
+    "CCCma optional deck": "mltby12em9", 
+    "CCCma comment": "(CFLF)*12.011E-09 = Kg C/m2.s", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -3354,7 +3354,7 @@
   "fVegSoilMortality": {
     "CMOR Name": "fVegSoilMortality", 
     "CMOR Name, any freq": "fVegSoilMortality", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3390,7 +3390,7 @@
   "fVegSoilSenescence": {
     "CMOR Name": "fVegSoilSenescence", 
     "CMOR Name, any freq": "fVegSoilSenescence", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3570,7 +3570,7 @@
   "fracLut": {
     "CMOR Name": "fracLut", 
     "CMOR Name, any freq": "fracLut", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3606,7 +3606,7 @@
   "gppGrass": {
     "CMOR Name": "gppGrass", 
     "CMOR Name, any freq": "gppGrass", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3642,7 +3642,7 @@
   "gppLut": {
     "CMOR Name": "gppLut", 
     "CMOR Name, any freq": "gppLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3678,7 +3678,7 @@
   "gppShrub": {
     "CMOR Name": "gppShrub", 
     "CMOR Name, any freq": "gppShrub", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3714,7 +3714,7 @@
   "gppTree": {
     "CMOR Name": "gppTree", 
     "CMOR Name, any freq": "gppTree", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3750,7 +3750,7 @@
   "gppc13": {
     "CMOR Name": "gppc13", 
     "CMOR Name, any freq": "gppc13", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3786,7 +3786,7 @@
   "gppc14": {
     "CMOR Name": "gppc14", 
     "CMOR Name, any freq": "gppc14", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3930,7 +3930,7 @@
   "hflsLut": {
     "CMOR Name": "hflsLut", 
     "CMOR Name, any freq": "hflsLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3966,7 +3966,7 @@
   "hfssLut": {
     "CMOR Name": "hfssLut", 
     "CMOR Name, any freq": "hfssLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -4110,7 +4110,7 @@
   "hussLut": {
     "CMOR Name": "hussLut", 
     "CMOR Name, any freq": "hussLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -4290,7 +4290,7 @@
   "irrLut": {
     "CMOR Name": "irrLut", 
     "CMOR Name, any freq": "irrLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -4326,7 +4326,7 @@
   "laiLut": {
     "CMOR Name": "laiLut", 
     "CMOR Name, any freq": "laiLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -4724,12 +4724,12 @@
     "CMOR Name, any freq": "mrlso", 
     "CCCma check": "Note that mrlso and mrslo are related but different variables.", 
     "CCCma hist file": null, 
-    "CCCma hist var names": "WGF, WGL", 
+    "CCCma hist var names": "WGL", 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": "WGF WGL", 
+    "CCCma TS var name": "WGL", 
     "CCCma diag file": "gp", 
     "CCCma units": null, 
-    "CCCma optional deck": "wglfsum", 
+    "CCCma optional deck": "soilsum", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -4801,7 +4801,7 @@
     "CCCma TS var name": "WGF", 
     "CCCma diag file": "gp", 
     "CCCma units": null, 
-    "CCCma optional deck": "soilsum", 
+    "CCCma optional deck": null, 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -4837,7 +4837,7 @@
     "CCCma TS var name": "WGL", 
     "CCCma diag file": "gp", 
     "CCCma units": null, 
-    "CCCma optional deck": "soilsum", 
+    "CCCma optional deck": null, 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -4866,7 +4866,7 @@
   "mrsoLut": {
     "CMOR Name": "mrsoLut", 
     "CMOR Name, any freq": "mrsoLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided. This is confusing. mrsol is already provided and this I believe is for land use tiles whch we don't do.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -4938,7 +4938,7 @@
   "mrsosLut": {
     "CMOR Name": "mrsosLut", 
     "CMOR Name, any freq": "mrsosLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided. This is confusing. mrsol is already provided and this I believe is for land use tiles whch we don't do.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5010,7 +5010,7 @@
   "nLand": {
     "CMOR Name": "nLand", 
     "CMOR Name, any freq": "nLand", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5046,7 +5046,7 @@
   "nLeaf": {
     "CMOR Name": "nLeaf", 
     "CMOR Name, any freq": "nLeaf", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5082,7 +5082,7 @@
   "nLitter": {
     "CMOR Name": "nLitter", 
     "CMOR Name, any freq": "nLitter", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5118,7 +5118,7 @@
   "nLitterCwd": {
     "CMOR Name": "nLitterCwd", 
     "CMOR Name, any freq": "nLitterCwd", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5154,7 +5154,7 @@
   "nLitterSubSurf": {
     "CMOR Name": "nLitterSubSurf", 
     "CMOR Name, any freq": "nLitterSubSurf", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5190,7 +5190,7 @@
   "nLitterSurf": {
     "CMOR Name": "nLitterSurf", 
     "CMOR Name, any freq": "nLitterSurf", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5226,7 +5226,7 @@
   "nMineral": {
     "CMOR Name": "nMineral", 
     "CMOR Name, any freq": "nMineral", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5262,7 +5262,7 @@
   "nMineralNH4": {
     "CMOR Name": "nMineralNH4", 
     "CMOR Name, any freq": "nMineralNH4", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5298,7 +5298,7 @@
   "nMineralNO3": {
     "CMOR Name": "nMineralNO3", 
     "CMOR Name, any freq": "nMineralNO3", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5334,7 +5334,7 @@
   "nOther": {
     "CMOR Name": "nOther", 
     "CMOR Name, any freq": "nOther", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5370,7 +5370,7 @@
   "nProduct": {
     "CMOR Name": "nProduct", 
     "CMOR Name, any freq": "nProduct", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5406,7 +5406,7 @@
   "nRoot": {
     "CMOR Name": "nRoot", 
     "CMOR Name, any freq": "nRoot", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5442,7 +5442,7 @@
   "nSoil": {
     "CMOR Name": "nSoil", 
     "CMOR Name, any freq": "nSoil", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5478,7 +5478,7 @@
   "nStem": {
     "CMOR Name": "nStem", 
     "CMOR Name, any freq": "nStem", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5514,7 +5514,7 @@
   "nVeg": {
     "CMOR Name": "nVeg", 
     "CMOR Name, any freq": "nVeg", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5550,7 +5550,7 @@
   "necbLut": {
     "CMOR Name": "necbLut", 
     "CMOR Name, any freq": "necbLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5622,7 +5622,7 @@
   "netAtmosLandC13Flux": {
     "CMOR Name": "netAtmosLandC13Flux", 
     "CMOR Name, any freq": "netAtmosLandC13Flux", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5658,7 +5658,7 @@
   "netAtmosLandC14Flux": {
     "CMOR Name": "netAtmosLandC14Flux", 
     "CMOR Name, any freq": "netAtmosLandC14Flux", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5730,7 +5730,7 @@
   "nppGrass": {
     "CMOR Name": "nppGrass", 
     "CMOR Name, any freq": "nppGrass", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5766,7 +5766,7 @@
   "nppLut": {
     "CMOR Name": "nppLut", 
     "CMOR Name, any freq": "nppLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5802,7 +5802,7 @@
   "nppOther": {
     "CMOR Name": "nppOther", 
     "CMOR Name, any freq": "nppOther", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5838,7 +5838,7 @@
   "nppShrub": {
     "CMOR Name": "nppShrub", 
     "CMOR Name, any freq": "nppShrub", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5874,7 +5874,7 @@
   "nppStem": {
     "CMOR Name": "nppStem", 
     "CMOR Name, any freq": "nppStem", 
-    "CCCma check": null, 
+    "CCCma check": "Done. Vivek.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -5910,15 +5910,15 @@
   "nppTree": {
     "CMOR Name": "nppTree", 
     "CMOR Name, any freq": "nppTree", 
-    "CCCma check": null, 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
-    "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
-    "CCCma diag file": null, 
-    "CCCma units": null, 
-    "CCCma optional deck": null, 
-    "CCCma comment": null, 
+    "CCCma check": "Not providing, Vivek", 
+    "CCCma hist file": "tm", 
+    "CCCma hist var names": "CFNS", 
+    "CCCma hist var frequency": "daily", 
+    "CCCma TS var name": "CFNS", 
+    "CCCma diag file": "tp", 
+    "CCCma units": "u-mol CO2-C/m2.s", 
+    "CCCma optional deck": "mltby12em9", 
+    "CCCma comment": "(CFNS)*12.011E-09 = Kg C/m2.s", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -5946,7 +5946,7 @@
   "nwdFracLut": {
     "CMOR Name": "nwdFracLut", 
     "CMOR Name, any freq": "nwdFracLut", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -6954,7 +6954,7 @@
   "pastureFracC3": {
     "CMOR Name": "pastureFracC3", 
     "CMOR Name, any freq": "pastureFracC3", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -6990,7 +6990,7 @@
   "pastureFracC4": {
     "CMOR Name": "pastureFracC4", 
     "CMOR Name, any freq": "pastureFracC4", 
-    "CCCma check": "N/A", 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -7350,7 +7350,7 @@
   "prCrop": {
     "CMOR Name": "prCrop", 
     "CMOR Name, any freq": "prCrop", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not providing. No tiles in CanESM5.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -7746,7 +7746,7 @@
   "raGrass": {
     "CMOR Name": "raGrass", 
     "CMOR Name, any freq": "raGrass", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -7782,7 +7782,7 @@
   "raLeaf": {
     "CMOR Name": "raLeaf", 
     "CMOR Name, any freq": "raLeaf", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -7818,7 +7818,7 @@
   "raLut": {
     "CMOR Name": "raLut", 
     "CMOR Name, any freq": "raLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -7854,7 +7854,7 @@
   "raOther": {
     "CMOR Name": "raOther", 
     "CMOR Name, any freq": "raOther", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -7890,7 +7890,7 @@
   "raRoot": {
     "CMOR Name": "raRoot", 
     "CMOR Name, any freq": "raRoot", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -7926,7 +7926,7 @@
   "raShrub": {
     "CMOR Name": "raShrub", 
     "CMOR Name, any freq": "raShrub", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -7962,7 +7962,7 @@
   "raStem": {
     "CMOR Name": "raStem", 
     "CMOR Name, any freq": "raStem", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -7998,7 +7998,7 @@
   "raTree": {
     "CMOR Name": "raTree", 
     "CMOR Name, any freq": "raTree", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8034,7 +8034,7 @@
   "rac13": {
     "CMOR Name": "rac13", 
     "CMOR Name, any freq": "rac13", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8070,7 +8070,7 @@
   "rac14": {
     "CMOR Name": "rac14", 
     "CMOR Name, any freq": "rac14", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8286,7 +8286,7 @@
   "rhGrass": {
     "CMOR Name": "rhGrass", 
     "CMOR Name, any freq": "rhGrass", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8322,7 +8322,7 @@
   "rhLitter": {
     "CMOR Name": "rhLitter", 
     "CMOR Name, any freq": "rhLitter", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8358,7 +8358,7 @@
   "rhLut": {
     "CMOR Name": "rhLut", 
     "CMOR Name, any freq": "rhLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8394,7 +8394,7 @@
   "rhShrub": {
     "CMOR Name": "rhShrub", 
     "CMOR Name, any freq": "rhShrub", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8430,7 +8430,7 @@
   "rhSoil": {
     "CMOR Name": "rhSoil", 
     "CMOR Name, any freq": "rhSoil", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8466,7 +8466,7 @@
   "rhTree": {
     "CMOR Name": "rhTree", 
     "CMOR Name, any freq": "rhTree", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8502,7 +8502,7 @@
   "rhc13": {
     "CMOR Name": "rhc13", 
     "CMOR Name, any freq": "rhc13", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8538,7 +8538,7 @@
   "rhc14": {
     "CMOR Name": "rhc14", 
     "CMOR Name, any freq": "rhc14", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8610,7 +8610,7 @@
   "rlusLut": {
     "CMOR Name": "rlusLut", 
     "CMOR Name, any freq": "rlusLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8790,7 +8790,7 @@
   "rsusLut": {
     "CMOR Name": "rsusLut", 
     "CMOR Name, any freq": "rsusLut", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not provided.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -9510,7 +9510,7 @@
   "tasmaxCrop": {
     "CMOR Name": "tasmaxCrop", 
     "CMOR Name, any freq": "tasmaxCrop", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not providing. No tiles in CanESM5.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -9546,7 +9546,7 @@
   "tasminCrop": {
     "CMOR Name": "tasminCrop", 
     "CMOR Name, any freq": "tasminCrop", 
-    "CCCma check": null, 
+    "CCCma check": "Vivek says - not providing. No tiles in CanESM5.", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -10842,7 +10842,7 @@
   "vegHeightCrop": {
     "CMOR Name": "vegHeightCrop", 
     "CMOR Name, any freq": "vegHeightCrop", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -10878,7 +10878,7 @@
   "vegHeightGrass": {
     "CMOR Name": "vegHeightGrass", 
     "CMOR Name, any freq": "vegHeightGrass", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -10914,7 +10914,7 @@
   "vegHeightPasture": {
     "CMOR Name": "vegHeightPasture", 
     "CMOR Name, any freq": "vegHeightPasture", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -10950,7 +10950,7 @@
   "vegHeightShrub": {
     "CMOR Name": "vegHeightShrub", 
     "CMOR Name, any freq": "vegHeightShrub", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -10986,7 +10986,7 @@
   "vegHeightTree": {
     "CMOR Name": "vegHeightTree", 
     "CMOR Name, any freq": "vegHeightTree", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -11310,7 +11310,7 @@
   "wetlandCH4cons": {
     "CMOR Name": "wetlandCH4cons", 
     "CMOR Name, any freq": "wetlandCH4cons", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -11346,15 +11346,15 @@
   "wetlandCH4prod": {
     "CMOR Name": "wetlandCH4prod", 
     "CMOR Name, any freq": "wetlandCH4prod", 
-    "CCCma check": null, 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
-    "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
-    "CCCma diag file": null, 
-    "CCCma units": null, 
+    "CCCma check": "Vivek working on this.", 
+    "CCCma hist file": "tm", 
+    "CCCma hist var names": "CW1D", 
+    "CCCma hist var frequency": "daily", 
+    "CCCma TS var name": "CW1D", 
+    "CCCma diag file": "tp", 
+    "CCCma units": "u-mol CH4/m2.s", 
     "CCCma optional deck": null, 
-    "CCCma comment": null, 
+    "CCCma comment": "(CW1D)*12.011E-09 = Kg CH4/m2.s", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -11418,7 +11418,7 @@
   "wtd": {
     "CMOR Name": "wtd", 
     "CMOR Name, any freq": "wtd", 
-    "CCCma check": null, 
+    "CCCma check": "Not providing, Vivek", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
