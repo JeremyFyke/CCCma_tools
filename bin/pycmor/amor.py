@@ -8,14 +8,18 @@ JA, Jan 2019
 ###############################################################################
 import os
 import sys
-import cmor  # This is the python interface to the CMOR software ( https://cmor.llnl.gov/ )
 import json
 import numpy as np
 import time
 import model_time as mt
 import datetime
 import pickle
-
+try: 
+    import cmor  # This is the python interface to the CMOR software ( https://cmor.llnl.gov/ )
+    # import cmor is in a try-except block so that I can import functions from amor.py into
+    # other scripts that don't require the cmor module. 
+except : 
+    pass
 np.core.set_printoptions(linewidth=200)
 np.core.set_printoptions(edgeitems=2)
 ###############################################################################
@@ -344,7 +348,7 @@ def get_requested_levels(d_json):
 ###############################################################################
 # Unethical functions
 
-def remove_plev_decks(optdeck, cmor_table, cmorvar):
+def remove_plev_decks(optdeck, cmor_table, cmorvar, show_warning=True):
     '''
     Only to retain in pycmor_agcm branch for a limited time, for testing. (30jan.19)
     '''
@@ -377,6 +381,9 @@ def remove_plev_decks(optdeck, cmor_table, cmorvar):
         # Check that name of level set was correctly extracted from the optional deck name
         assert level_set in z_grids, 'Unknown level set: ' + level_set
         
+        #print dimensions
+        #print level_set
+        
         # Check if level_set appears in the dimensions list
         if len( d_levs_req[level_set]['levels'] ) > 1:
             assert level_set in dimensions
@@ -387,7 +394,8 @@ def remove_plev_decks(optdeck, cmor_table, cmorvar):
             '''
         #print d_table[cmortable]['variable_entry'][cmorvar]
         #print dimensions
-        print '(TEMPORARY, FOR TESTING) Not using optional deck ' + optdeck
+        if show_warning:
+            print '(TEMPORARY, FOR TESTING) Not using optional deck ' + optdeck
         optdeck = None
     return optdeck
 
@@ -527,7 +535,7 @@ def agcm_to_cmor(
         
     # Get list of all possible requested altitude grids.
     z_grids = get_requested_z_grids( d_table['CMIP6_coordinate'] )
-
+    
     # Get info (levels, units) about requested level sets.
     # Will need to check that the requested levels are all present, and perhaps also subset the 
     # ccc file data to retain only the requested levels.  
@@ -544,7 +552,8 @@ def agcm_to_cmor(
     model = d_user_f['source_id']
     '''
     The CMIP6_CV.json file contains info about our model. For the version using dreq 01.00.27, which 
-    has this version info at the top:
+    has this version info at the top (note that it doesn't indicate the data request version, but it's
+    from the set of CMIP6 json tables for dreq 01.00.27):
         "version_metadata":{
             "CV_collection_modified":"Tue Jul 17 18:23:10 2018 -0700",
             "CV_collection_version":"6.2.10.0",
@@ -786,6 +795,8 @@ def agcm_to_cmor(
                 assert len(l) == 0
                 dv['level_units'] = ''
                 
+            print dims_req
+            stop
             
         if True:
             # Assume any negative values in the 'level' array are CCCma level encoding for pressure levels above 10 hPa. 

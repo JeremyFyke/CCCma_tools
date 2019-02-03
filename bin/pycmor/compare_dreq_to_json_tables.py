@@ -29,7 +29,7 @@ show_dreq_grids_info = not True
 test1 = True # testing on James's laptop
 
 
-dreq_version = '01.00.27'
+dreq_version = '01.00.29'
 '''
 IMPORTANT: if changing the dreq version, a new python instance needs to be started. 
 If running this as part of pycmor, this is no problem because a new python instance is always started when running it.
@@ -361,6 +361,9 @@ if __name__ == "__main__":
             path_cmortables = os.path.join('/HOME/rja/code/cmip6/cccma/env/CMIP6_work', 'cmip6-cmor-tables__01.00.29/Tables')
         else:
             assert False, dreq_version
+            
+        #path_cmortables = os.path.join('/HOME/rja/code/cmip6/cccma/env/CMIP6_work', 'cmip6-cmor-tables__01.00.29/Tables')
+        #path_cmortables = os.path.join('/HOME/rja/code/cmip6/cccma/env/CMIP6_work', 'cmip6-cmor-tables__01.00.27/Tables')
 
     print 'Using CMOR tables in: '  + path_cmortables
     ext = '.json'
@@ -545,6 +548,7 @@ if __name__ == "__main__":
             nvar += len(l_cmorvar)
             for cmorvar in l_cmorvar:
                 ti = (cmortable, cmorvar)
+                if ti not in d_CMORvar: continue
                 di = {'CMORvar' : d_CMORvar[ti]}
                 di_add_grids(di, d_link)
                 
@@ -749,6 +753,7 @@ if __name__ == "__main__":
         I'm not sure if the _grids & _formula_terms ones have corresponding info in the 
         data request. (26jan.19)
         '''
+        cmortable = 'coordinates'
         print '-'*80
         print '\nChecking ' + cmortable + ' json table against dreq info:\n'
 
