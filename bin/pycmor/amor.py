@@ -452,14 +452,14 @@ def agcm_to_cmor(
     Convert AGCM data in CCCma binary format to CMOR-ized netcdf.
     '''    
     
-
     d_table = {}
 
-    show_elapsed_time = True
     one_field_per_input_file = True
+
+    show_elapsed_time = True
     show_ccc_file_info = True
     show_d_var_info = True    
-
+    show_dimensions_info = True
 
     # Subsetting of times. This is just for testing. 
     # To subset times, set subset_times = array of indices to retain from time grid
@@ -601,6 +601,9 @@ def agcm_to_cmor(
         delt = 900. # AGCM timestep, in seconds
     else:
         assert False, 'Unknown model: ' + model
+
+    model_levels_req = ['alevel', 'alevhalf']
+    for dn in model_levels_req: assert dn in d_levs_req2out
 
     # Load ccc input file (ccc = CCCma binary format)
     dirpath = '.'
@@ -819,10 +822,6 @@ def agcm_to_cmor(
                 # clearer way, 2feb.19, use this once sure it works
             
                 dims_req = dimensions.split()
-                #model_levels = ['alevel', 'alevhalf'] # valid dims_req entries for specifying model levels
-                #print z_grids
-                #for dn in model_levels: assert dn not in z_grids
-                #l = [dn for dn in dims_req if dn in z_grids + model_levels]
                 l = [dn for dn in dims_req if dn in z_grids]
                 if len(l) == 0:
                     # The requested variable has no vertical dimension specified.
@@ -891,8 +890,6 @@ def agcm_to_cmor(
                 g1 = dv['level'] # g1 = integers specifying verticals levels as found in the ccc file
                 nlev = len(g1)   # no. of levels
                 g2 = np.array( [ decode_cccma_level(m) for m in g1 ] ) # decode the integers into floats
-                print g1
-                print g2
                 assert all(g2 == np.array( chksme(g2) ))    # levels must be unique
                 # g2 now contains the levels as floats, in the order as was loaded from the ccc file 
                 # (i.e. the order of levels in the data array). 
@@ -912,7 +909,7 @@ def agcm_to_cmor(
                 g.fill(np.nan)
                 # Loop over ind to put the levels in the correct order.
                 for k,m in enumerate(ind):
-                    print k,m
+                    #print k,m
                     b[:,:,k,:] = a[:,:,m,:]
                     g[k] = lt[k][0]
                 del a
@@ -1427,7 +1424,7 @@ def agcm_to_cmor(
     '''
 
     d_axis_dims = {
-        # 'axis' attribute from CMOR tables corresponding to the dimension names (for the ccc input file) given in 'dims'
+        # 'axis' attribute from CMOR tables corresponding to the dimension names given in 'dims' (for the ccc input file)
         'latitude'      : 'Y'
     ,   'longitude'     : 'X'
     ,   'level'         : 'Z'
@@ -1438,23 +1435,25 @@ def agcm_to_cmor(
     assert len(dims) == len(a.shape) # ensures dims has the correct number of dimensions for the data array
     
     s = d_table[cmortable]['variable_entry'][cmorvar]['dimensions']
-    #assert dimensions == s, 'dimensions mismatch. input: ' + dimensions + ', requested: ' + s
     if dimensions != s:
         msg('Dimensions mismatch. Input dimensions: ' + dimensions + ', requested dimensions: ' + s, excep=validate_cmorvar_info)
     
     dims_req = dimensions.split()  # the dimensions requested (in the CMIP6 data request) for the variable
-    assert dims_req == chksme(dims_req) # no repeated dimensions in the list
+    assert dims_req == chksme(dims_req) # ensure no repeated dimensions in the list
 
     # Need to compare 'axes', rather than 'dimensions', because dimensions may have different names
     # in the data dict defined from the ccc file and the data request. 
     # Here an 'axis' is a spatial direction or time.
     d_coord = d_table['CMIP6_coordinate']['axis_entry']
     axis_dims = [d_axis_dims[dn] for dn in dims]
-    #axis_dims_req = [str(d_table['CMIP6_coordinate']['axis_entry'][dn]['axis']) for dn in dims_req]
-    axis_dims_req = [str(d_coord[dn]['axis']) for dn in dims_req]
-    assert axis_dims        == chksme(axis_dims)
-    assert axis_dims_req    == chksme(axis_dims_req)
-    if True:
+    axis_dims_req = []
+    for dn in dims_req:
+        if dn in model_levels_req: ax = 'Z'
+        else: ax = str(d_coord[dn]['axis'])
+        axis_dims_req += [ax]
+    assert axis_dims        == chksme(axis_dims) # ensure no repeated axes for data array dimensions
+    assert axis_dims_req    == chksme(axis_dims_req) # ensure no repeated axes for requested dimensions
+    if show_dimensions_info:
         # Display info about the given and requested dimensions.
         lw = []
         lw.append( 'ccc file:' )
@@ -1472,7 +1471,7 @@ def agcm_to_cmor(
         if ax not in axis_dims_req:
             # If a dimension in dims isn't requested, it should have size 1.
             dim = axis_dims.index(ax) # index of this dimension in the data array
-            #print dn, dim, dims, a.shape[dim]                
+            #print dn, dim, dims, a.shape[dim]
             assert a.shape[dim] == 1, 'For axis ' + ax + ', unexpected size: ' + str(a.shape[dim])
 
     # Create mapping from input file dimension name (in 'dims') to output file dimension name (in 'dims_req')
