@@ -378,6 +378,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 ,   'cccunits'      : str(row['units'])
                 ,   'cccts'         : str(file4cmor)
                 ,   'cccvar'        : str(tsvars[0])
+                ,   'chunk'         : str(chunk)
 
                 ,   'positive'      : 'down'
                 ,   'dimensions'    : str(row['dimensions'])
