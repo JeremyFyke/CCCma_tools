@@ -163,6 +163,18 @@ def get_dpm(calendar):
 
     return np.array(dpm)
 
+def get_dpy(calendar, year=None):
+    '''
+    Return number of days per year.
+    '''
+    calendar_check(calendar)
+    dpy = sum( get_dpm(calendar) )
+    if has_leap_years(calendar):
+        assert year is not None, 'Year is required for calulating days per year for calendar: ' + calendar
+        if is_leap_year(year, calendar):
+            dpy += 1
+    return dpy
+    
 def get_dpmy(y0, y1, calendar):
     '''
     Return year x month matrix giving days per month for each month. 
