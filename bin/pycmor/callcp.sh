@@ -9,7 +9,7 @@ bail(){
 echo " *** ERROR *** $1"
 exit 1
 }
-[ -z "$NCCONV" ] && bail 'variable NCCONV not set.. be sure to source path_export.sh'
+[ -z "$NCCONV_DIR" ] && bail 'variable NCCONV not set.. be sure to source path_export.sh'
 which pycmor.py > /dev/null 2>&1 || bail 'pycmor.py not on your $PATH variable... source path_export.sh and try again'
 
 # define conversion vars

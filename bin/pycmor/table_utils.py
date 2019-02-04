@@ -76,16 +76,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     #=================
     # General Preamble
     #=================
-    # All ocean/NEMO related realms
-    orealms=['ocean', 'seaIce', 'ocnBgchem', 'ocean seaIce',
-             'seaIce ocean']
-    
-    # All AGCM related realms
-    arealms=['atmos', 'land', 'atmos land',
-             'landIce', 'land landIce', 'landIce land', 
-             'aerosol']
-
-
     #-- define log dirs and files
     pycmor_logfile  = 'pycmor-driver-log_{}_{}.log'.format(runid,cmor_table)
     pycmor_logfile  = open(pycmor_logfile,"w")
@@ -173,7 +163,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         print(' ')
         print("Working on CMOR variable: {}".format(var))
 
-        modeling_realm = row['modeling_realm']  # realm of the current variable
         attpt_conv    +=1
 
         # -- initiate CMOR log file 
@@ -184,6 +173,17 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         else:
             # print CMOR warnings and errors to stdout
             cmor_logfile = None
+
+        #-- determine 'conversion_realm'
+        try: 
+            conv_realm = deduce_conversion_realm(row)
+        except Exception as exc:
+            logtxt  = "Unable to determine conversion realm for {} (Priority {:.0f})\n".format(var,row['priority'])
+            logtxt += "See below for details:\n"
+            logtxt += "{}\n".format(traceback.format_exc())
+            print(logtxt)
+            tbl_def_err_vars, tbl_def_err = log_err(logtxt,tbl_def_err,var,tbl_def_err_vars,pycmor_logfile)
+            continue
 
         #--- Check for presence of diagfile
         diagfile=row['CCCma diag file']
@@ -291,7 +291,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # -- set CMOR input file and access it
             pfx += "_{diagfile}".format(diagfile=diagfile)
             file4cmor = "{}_{}".format(pfx,tsvars_L[0])
-            if modeling_realm in orealms: file4cmor += ".nc"
+            if conv_realm == 'ocean': file4cmor += ".nc"
             result = access_file(file4cmor)
             if result == 1:
                 # The file was not accessed successfully.
@@ -306,7 +306,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         # Run conversion
         #===============
         #-- Ocean Realms
-        if modeling_realm in orealms:
+        if conv_realm == 'ocean':
             try:
                 # This try-except block will print any errors
                 # but prevent the code from stopping due to an
@@ -355,7 +355,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 vardata.close()
 
         #-- AGCM realms
-        elif modeling_realm in arealms:
+        elif conv_realm == 'atmos':
             try:
             # This try-except block will print any errors
             # but prevent the code from stopping due to an
@@ -408,12 +408,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                     pycmorfail_vars,pycmorfail = log_err(logtxt,pycmorfail,var,pycmorfail_vars,pycmor_logfile,errtxt)
                 print(logtxt)
                 print(errtxt)
-
-        else:
-            # Don't recognize the realm
-            logtxt = "Defined realm for {} (Priority {:.0f}) is unknown by pycmor: {}\n".format(var,row['priority'],modeling_realm)
-            tbl_def_err_vars,tbl_def_err = log_err(logtxt,tbl_def_err,var,tbl_def_err_vars,pycmor_logfile)
-            print(logtxt)
 
         # cleanup input files
         if os.path.exists(file4cmor):
@@ -825,6 +819,14 @@ def deduce_conversion_realm(var_dat):
         cases the conversion realm will match the modeling realm, but if text is present in the 
         'CCCma target horizontal/vertical grid' fields, then these data take precedence.
 
+        Note that this function assumes that the information in the 'CCCma target horizontal/vertical grid' fields
+        follows the following format:
+            
+            ocean_*, or atmos_*
+
+        where the first field in a "_" seperated string represents the 'conversion realm', which can be
+        'ocean' or 'atmos'
+
         Inputs: 
             var_dat     (dict)  : dictionary of CMOR table data associated with the variable of interest
 
@@ -832,18 +834,22 @@ def deduce_conversion_realm(var_dat):
             conv_realm  (str)   : the resulting conversion realm (ocean/atmos)
     """
 
+    # define conversion realms
+    conv_realms = ['ocean','atmos']
+
     # group modeling realms
     orealms = ['ocean', 'seaIce', 'ocnBgchem', 'ocean seaIce',
                 'seaIce ocean']
 
-    arealms = ['atmos', 'land', 'atmos land',
-                'landIce', 'land landIce', 'landIce land', 
-                'aerosol']
+    arealms = ['atmos', 'land', 'atmos land', 'landIce', 
+                'land landIce', 'landIce land', 'aerosol']
 
+    #=====================
     # get target grid text
+    #=====================
     if var_dat['CCCma target horizontal grid']:
         horz_conv_realm = var_dat['CCCma target horizontal grid'].strip()   # strip whitespace
-        horz_conv_realm = horz.target.split("_")[0]                         # pull out conversion grid
+        horz_conv_realm = horz_conv_realm.split("_")[0]                     # pull out conversion grid
     else:
         horz_conv_realm = None
 
@@ -853,15 +859,19 @@ def deduce_conversion_realm(var_dat):
     else:
         vert_conv_realm = None
 
+    #=============
     # deduce realm
+    #=============
     modeling_realm = var_dat['modeling_realm']
     if horz_conv_realm and vert_conv_realm: 
-        assert horz_conv_realm == vert_conv_realm
-        # add check for ocean/atmos
+        # assert conversion realms are consistent before assigning
+        if not horz_conv_realm == vert_conv_realm:
+            raise Exception("CCCma horz/vert target grids have inconsistent conversion realms!")
+        if any(rlm in horz_conv_realm for rlm in conv_realms):
+            conv_realm = horz_conv_realm
+    elif horz_conv_realm and any(rlm == horz_conv_realm for rlm in conv_realms):
         conv_realm = horz_conv_realm
-    elif horz_conv_realm and # add check for 'ocean/atmos':
-        conv_realm = horz_conv_realm
-    elif vert_conv_realm and # add check for 'ocean/atmos':
+    elif vert_conv_realm and any(rlm == vert_conv_realm for rlm in conv_realms):
         conv_realm = vert_conv_realm
     else:
         if modeling_realm in arealms: 
