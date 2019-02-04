@@ -1501,22 +1501,22 @@ def agcm_to_cmor(
                 if level_set in ['alternate_hybrid_sigma', 'alternate_hybrid_sigma_half']:
                     # "formula": "p = ap + b*ps"
                 
-                    # testing
-                    msg('MODEL LEVELS: USING PLACEHOLDER VALUES FOR LEVEL COEFFICIENTS AND SURFACE PRESSURE, FIX LATER (1 FEB 2019)')
-                    nlev = len(g)
-                    ap = np.ones(nlev)/float(nlev)
-                    b  = np.ones(nlev)/float(nlev)
-                    dim = dims.index(dn)
-                    shp = list(ad.shape)
-                    shp[dim] = 1
-                    ps = 1e5*np.ones(tuple(shp)) # stand-in for surface pressure
-                    ps_units = 'Pa'
-                    #print ps.shape
-                    ps_dims = [dn1 for dn1 in dims if dn1 != dn] # ps has all dims except vertical
-                    write_ps = True
-
-                    ap_bnds = np.ones(nlev+1)/float(nlev+1)
-                    b_bnds  = np.ones(nlev+1)/float(nlev+1)
+                    if True:
+                        # testing
+                        msg('MODEL LEVELS: USING PLACEHOLDER VALUES FOR LEVEL COEFFICIENTS AND SURFACE PRESSURE, FIX LATER (1 FEB 2019)')
+                        nlev = len(g)
+                        ap = np.ones(nlev)/float(nlev)
+                        b  = np.ones(nlev)/float(nlev)
+                        ap_bnds = np.ones(nlev+1)/float(nlev+1)
+                        b_bnds  = np.ones(nlev+1)/float(nlev+1)
+                        dim = dims.index(dn)
+                        shp = list(ad.shape)
+                        shp[dim] = 1
+                        ps = 1e5*np.ones(tuple(shp)) # stand-in for surface pressure
+                        ps_units = 'Pa'
+                        #print ps.shape
+                        ps_dims = [dn1 for dn1 in dims if dn1 != dn] # ps has all dims except vertical
+                        write_ps = True
                     
                     if not True:
                         print ap
@@ -1672,7 +1672,7 @@ def agcm_to_cmor(
             axis_ids += [ d_cmor_axis[dn] ]
             
 
-    if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
+    if ccccomment == "None": ccccomment = None # needed in case a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
     misval = 1.e20 # seems that CMOR will set this automatically and override any value we specify here. Remove this?
     d = {
