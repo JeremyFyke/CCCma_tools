@@ -571,8 +571,10 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', ou
             - Add variable info to table
     """
 
-    err_log = ""
-
+    # initiate useful vars
+    cwd         = os.getcwd()                                               # current directory
+    pycmordir   = os.path.dirname(os.path.realpath(__file__))               # directory of running script
+    err_log = ""                                                            # error log
     usertab_dir     = "user_tables"                                         # user table directory
     user_f_output   = "cccma_{runid}_{CMORname}_user_input.json".format(    # user table filename
                         runid=runid, CMORname=vardat['CMOR Name'])
@@ -591,6 +593,12 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', ou
 
     # replace with pertinent variable info
     #******** ADD ***********#
+
+    # log pycmor hash
+    os.chdir(pycmordir)
+    pycmor_hsh = subprocess.check_output(['git','rev-parse','HEAD']).strip()
+    os.chdir(cwd) 
+    user_tab['CCCma_pycmor_hash'] = pycmor_hsh
 
     if isinstance(outpath, (str, unicode)):
         # Specify output dir where CMOR-ized netcdf files will be placed
