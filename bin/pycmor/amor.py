@@ -671,7 +671,11 @@ def agcm_to_cmor(
             lw.append( 'data (timestep, level, array shape, min, max):' )
             n = 0
             n_tot = len(v.timesteps)*len(v.levels)
-            n_max = 40 # max number of horizontal fields for which to show info
+
+            # n_max = max number of horizontal fields for which to show info
+            #n_max = 40 
+            n_max = len(v.levels)
+
             for k, t in enumerate(v.timesteps):
                 for m, lev in enumerate(v.levels):
                     a = v.load_field(k,m) 
@@ -824,64 +828,28 @@ def agcm_to_cmor(
             # just give numbers for the vertical levels.
             # So instead we check the requested levels, and assume that whatever is in the ccc file has been put on the correct 
             # requested levels.
-            if True:
-                # clearer way, 2feb.19, use this once sure it works
-            
-                dims_req = dimensions.split()
-                l = [dn for dn in dims_req if dn in z_grids]
-                if len(l) == 0:
-                    # The requested variable has no vertical dimension specified.
-                    level_units = None
-                    level_type = 'no requested levels'
-                elif len(l) == 1:
-                    # The requested variable has a vertical dimension.
-                    dn = l[0]
-                    if dn in d_levs_req2out: dn = d_levs_req2out[dn]
-                    d_coord = d_table['CMIP6_coordinate']['axis_entry']
-                    assert dn in d_coord, 'Grid not found in json table: ' + dn
-                    level_units = d_coord[dn]['units'] # units of the requested vertical levels
-                    if level_units in ['Pa']:
-                        # If pressure in Pa is requested, assume that ccc file gives pressure in hPa. 
-                        level_units = 'hPa'
-                    level_type = dn
-                else:
-                    # More than one vertical dimension was found in dims_req. This should not happen!
-                    assert False, 'More than one vertical dimension was found: ' + ', '.join(l)
-                dv.update({'level_units' : level_units, 'level_type' : level_type})
-            
-            else:
-     
-                dims_req = dimensions.split()
-                l = [dn for dn in dims_req if dn in z_grids]
+        
+            dims_req = dimensions.split()
+            l = [dn for dn in dims_req if dn in z_grids]
+            if len(l) == 0:
+                # The requested variable has no vertical dimension specified.
                 level_units = None
-                if len(l) == 1:
-                    # A match to one of the grids listed in z_grids has been found in dims_req.
-                    dn0 = l[0]                
-                    dn = dn0
-                    d_coord = d_table['CMIP6_coordinate']['axis_entry']
-                    if dn in d_levs_req2out: dn = d_levs_req2out[dn]
-                    assert dn in d_coord, 'Grid not found in json table: ' + dn
-                    units = d_coord[dn]['units'] # units of the requested vertical levels
-                    if units in ['Pa']:
-                        # If pressure in Pa is requested, assume that ccc file contains pressure in hPa. 
-                        level_units = 'hPa'
-                    else:
-                        # What units are given in the ccc file for these requested units? 
-                        assert False, 'Need to define ccc file units for requested units: ' + units
-                    if dn0 not in d_coord: d_coord[dn0] = d_coord[dn] # convenient to have this info available under both names (if they differ)
-                elif len(l) == 0:
-                    # No match was found. This occurs when there is no vertical dimension (some horizontal fields have
-                    # no vertical dimension specified) or when the vertical dimension is model levels. For model levels,
-                    # dims_req will contain 'alevel' or 'alevhalf', but these are not contained in z_grids. Instead z_grids
-                    # contains specific kinds of model levels, e.g. "sigma". 
-                    model_levels = ['alevel', 'alevhalf']
-                    l = [dn for dn in dims_req if dn in model_levels]
-                    
-                    
-                    level_units = ''
-                else:
-                    assert False, 'More than one vertical grid was found: ' + ', '.join(l)
-                dv['level_units'] = level_units                
+                level_type = 'no requested levels'
+            elif len(l) == 1:
+                # The requested variable has a vertical dimension.
+                dn = l[0]
+                if dn in d_levs_req2out: dn = d_levs_req2out[dn]
+                d_coord = d_table['CMIP6_coordinate']['axis_entry']
+                assert dn in d_coord, 'Grid not found in json table: ' + dn
+                level_units = d_coord[dn]['units'] # units of the requested vertical levels
+                if level_units in ['Pa']:
+                    # If pressure in Pa is requested, assume that ccc file gives pressure in hPa. 
+                    level_units = 'hPa'
+                level_type = dn
+            else:
+                # More than one vertical dimension was found in dims_req. This should not happen!
+                assert False, 'More than one vertical dimension was found: ' + ', '.join(l)
+            dv.update({'level_units' : level_units, 'level_type' : level_type})
             
         if decode_levels:
             # Assume any negative values in the 'level' array are CCCma level encoding for pressure levels above 10 hPa. 
@@ -1311,24 +1279,24 @@ def agcm_to_cmor(
     # E.g. for Amon in CMIP6 data request, cmortable = 'CMIP6_Amon'.
     cmor.load_table(cmortable + '.json')
             
-    a = dv['field']  # data array (contains the physical field being written to the netcdf file)
+    ad = dv['field']  # data array (contains the physical field being written to the netcdf file)
  
     ###########################################################################
     # Define the dimensions in the field as given, and the requested dimensions.
     
-    # 'dims' identifies the order of dimensions of the data array 'a'.
+    # 'dims' identifies the order of dimensions of the data array 'ad'.
     # This is the order of dims produced by loading the data using cccma_py (not the dims order required by CMOR).
-    # Do not redefine 'dims' after this point (unless the corresponding timensions of 'a' are also redefined). 
+    # Do not redefine 'dims' after this point (unless the corresponding timensions of 'ad' are also redefined). 
     dims = ['latitude', 'longitude', 'level', 'time']
     '''
     How does CMOR know what are the dimensions of the data array?
     It seems to be from the order of axes in axis_ids. 
-    So the list 'dims' needs to give the correct order of dimensions in the array 'a'.
+    So the list 'dims' needs to give the correct order of dimensions in the array 'ad'.
     In the output CMORized netcdf file, the variable's history will contain a line like this:
         2018-12-17T23:45:06Z altered by CMOR: Reordered dimensions, original order: lat lon plev time. 
     The original order as given corresponds to 'dims', above. 
-    If e.g. I rearrange dims to swap lat & lon, but do NOT actually change the order of dims in 'a', 
-    (i.e. I make 'dims' and 'a' inconsistent) then the history in the netcdf output file will say:
+    If e.g. I rearrange dims to swap lat & lon, but do NOT actually change the order of dims in 'ad', 
+    (i.e. I make 'dims' and 'ad' inconsistent) then the history in the netcdf output file will say:
         2018-12-17T23:46:42Z altered by CMOR: Reordered dimensions, original order: lon lat plev time.
     and CMOR will appear to have succeeded in writing the file (no error message or abort occurs), but 
     the output is incorrect.
@@ -1343,7 +1311,7 @@ def agcm_to_cmor(
     }
     # Check that dimensions are as expected.
     assert dims == chksme(dims) # no repeated dimensions in the list
-    assert len(dims) == len(a.shape) # ensures dims has the correct number of dimensions for the data array
+    assert len(dims) == len(ad.shape) # ensures dims has the correct number of dimensions for the data array
     
     s = d_table[cmortable]['variable_entry'][cmorvar]['dimensions']
     if dimensions != s:
@@ -1382,8 +1350,8 @@ def agcm_to_cmor(
         if ax not in axis_dims_req:
             # If a dimension in dims isn't requested, it should have size 1.
             dim = axis_dims.index(ax) # index of this dimension in the data array
-            #print dn, dim, dims, a.shape[dim]
-            assert a.shape[dim] == 1, 'For axis ' + ax + ', unexpected size: ' + str(a.shape[dim])
+            #print dn, dim, dims, ad.shape[dim]
+            assert ad.shape[dim] == 1, 'For axis ' + ax + ', unexpected size: ' + str(ad.shape[dim])
 
     # Create mapping from input file dimension name (in 'dims') to output file dimension name (in 'dims_req')
     d_dn = {}
@@ -1398,7 +1366,7 @@ def agcm_to_cmor(
     if subset_times is not None:
         # Reduce the number of times in the data. This is just for testing.
         dim_time = dims.index('time')
-        a = np.take(a, subset_times, dim_time)
+        ad = np.take(ad, subset_times, dim_time)
 
 
         
@@ -1419,28 +1387,35 @@ def agcm_to_cmor(
             for m,ax in enumerate(axis_dims):
                 if ax not in axis_dims_req:
                     dim = axis_dims.index(ax)
-                    assert a.shape[dim] == 1
+                    assert ad.shape[dim] == 1
                 else:
                     keep += [m]
-            a = a.squeeze()
+            ad = ad.squeeze()
             dims        = [dims[m] for m in keep]
             axis_dims   = [axis_dims[m] for m in keep]
             
-            #print a.shape
+            #print ad.shape
             #print dims
             #print axis_dims
     ##################################
 
 
     '''
-    Note: the loop below is over 'dims', the dimensions in the array 'a', not the requested dims, 'dims_req'.
+    Note: the loop below is over 'dims', the dimensions in the array 'ad', not the requested dims, 'dims_req'.
     Trying the loop over 'dims_req' produced an error causing wrong dimensions in the output netcdf file but
     no CMOR failure, which is a dangerous error (i.e. CMOR appeared to succeed, but the output was wrong). 
     I'm not sure why this is a problem since in the loop (over 'dims') below, we skip dimensions that have 
     size=1. But the loop over 'dims' works, so I'm leaving it as-is. (1feb.19)
-    It does have the advantage that we have explicitly handle each dimension defined in the data ('a').
+    It does have the advantage that we have explicitly handle each dimension defined in the data ('ad').
     '''
-    axis_ids = []        
+    axis_ids = []
+    d_cmor_axis = {} # dict to store defined CMOR axes
+    d_cmor_zfactor = {} # dict to store defined CMOR zfactors
+    write_ps = not True # for model levels data
+    ps = None
+    ps_dims = None
+    
+
     for dim,dn in enumerate(dims):
         g = dv[dn]
         
@@ -1448,20 +1423,22 @@ def agcm_to_cmor(
         # Size=1 dimensions are ok in the data array. CMOR will remove them when it writes the
         # output netcdf file, we don't have to remove them here and it's simpler not to.
         if len(g) <= 1: 
-            assert a.shape[dim] == len(g)
+            assert ad.shape[dim] == len(g)
             continue
 
         if        dn in ['latitude']:        
     
-            b = get_bounds(g, -90, 90)
+            b = get_bounds(g, -90, 90) # need to replace with proper bounds for Gaussian grid
             d = {
                 'table_entry'       : 'latitude'
             ,   'units'             : 'degrees_north'
             ,   'coord_vals'        : g
             ,   'cell_bounds'       : b
             }
-            axis_ids += [cmor.axis(**d)]
-    
+            #axis_ids += [cmor.axis(**d)]
+            d_cmor_axis[dn] = cmor.axis(**d)
+            axis_ids += [ d_cmor_axis[dn] ]
+            
         elif    dn in ['longitude']:
             
             b = get_bounds(g)
@@ -1471,7 +1448,9 @@ def agcm_to_cmor(
             ,   'coord_vals'        : g
             ,   'cell_bounds'       : b
             }
-            axis_ids += [cmor.axis(**d)]
+            #axis_ids += [cmor.axis(**d)]
+            d_cmor_axis[dn] = cmor.axis(**d)
+            axis_ids += [ d_cmor_axis[dn] ]
             
         elif    dn in ['level']:
             '''
@@ -1483,61 +1462,101 @@ def agcm_to_cmor(
             For model levels, dn_req is 'alevel' or 'alevhalf' and level_set indicates the specific type of 
             vertical level used in our model.
             '''
-            if dn not in d_dn: continue
+            #if dn not in d_dn: continue  # checking dim size =1 at start of loop should take of care of this now...
             
             dn_req = d_dn[dn]
             assert dn_req in z_grids
             level_set = dn_req
             if level_set in d_levs_req2out: 
                 level_set = d_levs_req2out[level_set]
-                        
-            if level_set not in d_levs_req:
-            
-                assert dn_req in ['alevel', 'alevhalf']
+
+            if dn_req in model_levels_req:
+                # Since the data are requested on model levels, assume that the full set of levels 
+                # in the input file can be used in the output file.
+                #
+                # Example of CMOR-izing model levels data:
+                #   https://cmor.llnl.gov/mydoc_cmor3_python/#example-6-treatment-of-a-3-d-field-on-model-levels-cloud-fraction-a-function-of-longitude-latitude-model-level-month
+               
                 g /= 1e3  # model levels values stored in ccc file are 1000*eta
                 assert np.all(np.diff(g) > 0)
                 
                 if True:
                     # TEMPORARY - PUT IN CORRECT BOUNDS LATER (26jan.19)
-                    msg('MODEL LEVELS BOUNDS NOT YET CORRECT - FIX LATER (25 JAN 2019)')
+                    msg('MODEL LEVELS: BOUNDS NOT YET CORRECT, FIX LATER (25 JAN 2019)')
                     if g[-1] >= 1: g[-1] = .999
                     b = get_bounds(g, 0, 1.) 
-                
-                # Full set of levels in the input file can be used in the output file.
-
-                d_coord = d_table['CMIP6_coordinate']['axis_entry']
                 
                 d = {
                     'table_entry'   : level_set
                 ,   'units'         : dv['level_units']
                 ,   'coord_vals'    : g
                 ,   'cell_bounds'   : b
-
-                #,   'zfactors'      : d_coord[dn_req]['z_factors']
                 }
-                axis_ids += [cmor.axis(**d)]
+                #cmor_lev = cmor.axis(**d)
+                #axis_ids += [cmor_lev]
+                d_cmor_axis[dn] = cmor.axis(**d)
+                axis_ids += [ d_cmor_axis[dn] ]
                 
-                '''
-                this generates a CMOR error:
                 
-                !!!!!!!!!!!!!!!!!!!!!!!!!
-                !
-                ! Error: could not find the zfactor variable: ap. 
-                ! Please define zfactor before defining the
-                ! variable ta (table CFmon).
-                ! 
-                ! Also zfactor dimensions must match variable's dimensions.
-                ! 
-                !
-                !!!!!!!!!!!!!!!!!!!!!!!!!               
+                if level_set in ['alternate_hybrid_sigma', 'alternate_hybrid_sigma_half']:
+                    # "formula": "p = ap + b*ps"
                 
-                apparently can't just pass zfactor to cmor.axis()  (tried a few variations)
-                need to define a separate variable for this?
-                need to find an example of using CMOR for model levels (26jan.19)
-                '''
+                    # testing
+                    msg('MODEL LEVELS: USING PLACEHOLDER VALUES FOR LEVEL COEFFICIENTS AND SURFACE PRESSURE, FIX LATER (1 FEB 2019)')
+                    nlev = len(g)
+                    ap = np.ones(nlev)/float(nlev)
+                    b  = np.ones(nlev)/float(nlev)
+                    dim = dims.index(dn)
+                    shp = list(ad.shape)
+                    shp[dim] = 1
+                    ps = 1e5*np.ones(tuple(shp)) # stand-in for surface pressure
+                    ps_units = 'Pa'
+                    #print ps.shape
+                    ps_dims = [dn1 for dn1 in dims if dn1 != dn] # ps has all dims except vertical
+                    write_ps = True
+
+                    ap_bnds = np.ones(nlev+1)/float(nlev+1)
+                    b_bnds  = np.ones(nlev+1)/float(nlev+1)
+                    
+                    if not True:
+                        print ap
+                        print ap_bnds
+                        print ap.shape, ap_bnds.shape
+
+                    d = {
+                        'zaxis_id'          : d_cmor_axis[dn]
+                    ,   'axis_ids'          : [d_cmor_axis[dn],]
+                    ,   'zfactor_name'      : 'ap'
+                    ,   'units'             : ps_units
+                    ,   'zfactor_values'    : ap
+                    ,   'zfactor_bounds'    : ap_bnds
+                    }
+                    cmor.zfactor(**d)
+                    
+                    d = {
+                        'zaxis_id'          : d_cmor_axis[dn]
+                    ,   'axis_ids'          : [d_cmor_axis[dn],]
+                    ,   'zfactor_name'      : 'b'
+                    ,   'zfactor_values'    : b
+                    ,   'zfactor_bounds'    : b_bnds
+                    }
+                    cmor.zfactor(**d)
+
+                    
+                else:
+                    assert False, 'Unknown type of model level: ' + level_set
+
+                
+                                
             
-            elif len( d_levs_req[level_set]['levels'] ) > 1: 
+            #elif len( d_levs_req[level_set]['levels'] ) > 1: --> WRONG, the level set could be a single level
                 # If more than a single level is requested in level_set, we end up here. 
+
+
+            else:
+                # If not using model levels, then it must be a specific set of requested levels (e.g. a pressure levels set). 
+                assert level_set in d_levs_req
+                
                 # Check that a requested set of levels is present (e.g. 'plev19', a set of 19 pressure levels).
                 # Extract the required levels.
                 # Quick ref for CMIP6 pressure level sets: https://www.earthsystemcog.org/site_media/projects/wip/CMIP6_pressure_levels.pdf
@@ -1584,14 +1603,14 @@ def agcm_to_cmor(
                         assert False, str(d1)
                 assert len(ind) == nr, 'Not all requested levels were found'
                 # Create a new array of correct shape to hold the requested level set
-                shp = list(a.shape)
+                shp = list(ad.shape)
                 shp[2] = nr
                 b = np.ones(tuple(shp))
                 b.fill(np.nan)
                 for k,m in enumerate(ind):
-                    b[:,:,k,:] = a[:,:,m,:]
+                    b[:,:,k,:] = ad[:,:,m,:]
                 assert not any( np.isnan ( b.flatten() ) )    # ensure all the nan values were overwritten with data from the file
-                a = b
+                ad = b
                 gr *= g_conv # change units of requested levels back to their original ones
                 g = gr # replace levels grid from ccc file with the requested levels
                 del b, gr
@@ -1601,7 +1620,10 @@ def agcm_to_cmor(
                 ,   'units'         : g_units
                 ,   'coord_vals'    : g
                 }
-                axis_ids += [cmor.axis(**d)]
+                #axis_ids += [cmor.axis(**d)]
+                d_cmor_axis[dn] = cmor.axis(**d)
+                axis_ids += [ d_cmor_axis[dn] ]
+
         
         elif    dn in ['time']:
     
@@ -1645,7 +1667,9 @@ def agcm_to_cmor(
             ,   'coord_vals'        : g
             ,   'cell_bounds'       : b
             }
-            axis_ids += [cmor.axis(**d)]
+            #axis_ids += [cmor.axis(**d)]
+            d_cmor_axis[dn] = cmor.axis(**d)
+            axis_ids += [ d_cmor_axis[dn] ]
             
 
     if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
@@ -1664,8 +1688,8 @@ def agcm_to_cmor(
     
     varid = cmor.variable(cmorvar, dv['units'], axis_ids, **d)
 
-    a = np.array(a, 'float32')
-    #print a.dtype
+    ad = np.array(ad, 'float32')
+    #print ad.dtype
     '''
     Should the array be explicitly case as single precision? 
     If it's not done here, then in the netcdf output file the 'history' attribute shows this:
@@ -1677,8 +1701,21 @@ def agcm_to_cmor(
     was used, and tell CMOR to keep that precision. (17jan.19)
     '''
 
+    if write_ps:
+        # Add surface pressure to output file (for model levels output)
+        d = {
+            'zaxis_id'          : d_cmor_axis['level']
+        ,   'axis_ids'          : [ d_cmor_axis[dn] for dn in ps_dims ]
+        ,   'zfactor_name'      : 'ps'
+        ,   'units'             : ps_units
+        }
+        d_cmor_zfactor['ps'] = cmor.zfactor(**d)
 
-    cmor.write(varid, a)
+    cmor.write(varid, ad)
+
+    if write_ps:
+        cmor.write(d_cmor_zfactor['ps'], ps, store_with=varid)
+
     outfile=cmor.close(varid, file_name=True)
     cmor.close()
     

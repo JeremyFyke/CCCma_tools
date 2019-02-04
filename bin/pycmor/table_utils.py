@@ -482,41 +482,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     pycmor_logfile.write(stats)
     pycmor_logfile.close()
 
-    '''
-
-    old code from James's branch, delete once confirm no longer needed (24jan.19)
-    
-    if use_cmorvar_logfile:
-        for cmor_logfile in os.listdir(cmortab_logdir):
-            cmor_logfile_apath = os.path.join(cmortab_logdir,cmor_logfile)
-            os.system('chmod a-w ' + cmor_logfile_apath) # ensure logfiles are read-only
-        print('Variable-specific logfiles with errors & warnings from the CMOR routines are in: {}'.format(cmortab_logdir))
-            
-        # Clint: code to parse the logfiles could go here
-  
-    # quick summary of info for amor.py
-    if os.path.exists(amor.logfile):
-        with open(amor.logfile, 'r') as f:
-            w = f.read()
-            l = w.split('\n')
-            l = [s for s in l if 'Output file' in s]
-            n_output = len(l) # number of output netcdf files produced
-        lw = []
-        lw += ['no. of variables attempted:     ' + str(num_vars_to_convert)]
-        lw += ['no. of netcdf files produced:   ' + str(n_output) + ' (by amor.py)']
-        #fmt = '%.1f'
-        fmt = '%i'
-        lw += ['    ' + str(fmt % float(100*n_output/num_vars_to_convert)) + '% of all variables attempted in CMOR table ' + cmor_table]
-        lw += ['    ' + str(fmt % float(100*n_output/nrows)) + '% of variables with defined diag files in CMOR table ' + cmor_table]
-        lw += ['defined diag files:             ' + str(nrows)]
-        lw += ['undefined diag files:           ' + str(diagf_ndef)]
-        lw += ['optional deck problems:         ' + str(optdeck_pbl)]
-        lw += ['not found:                      ' + str(notfound)]
-        lw = ['Summary of conversion attempts for CMOR table ' + cmor_table + ':'] + [' '*4 + s for s in lw]
-        border = '*'*60
-        lw = ['\n' + border] + lw + [border]
-        amor.msg('\n'.join(lw))
-    '''
 
 def log_err(logtxt, cntr, var, dct, logf_obj, add_txt = None):
     """
