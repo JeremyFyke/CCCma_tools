@@ -25,6 +25,7 @@ import datetime
 import cftime
 import xarray as xr
 import cmor
+
 def get_vartab(vtabdir, cmor_table):
     """
         load the desired variable json table
@@ -113,17 +114,17 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             os.rmdir(cmorlogtab_dir) 
         os.makedirs(cmorlogtab_dir)
 
-    amor.logfile = os.path.join(amor.logfile_dir, 'amor_' + cmor_table + '.log') 
+    amor.logfile = os.path.join(amor.logfile_dir, 'amor_{}.log'.format(cmor_table)) 
     if os.path.exists(amor.logfile):  
         remove_previous_logfile = True
         rename_previous_logfile = not True
         if remove_previous_logfile:
-            os.system('rm ' + amor.logfile)  # remove previous amor.py logfile if it exists
+            os.remove(amor.logfile)  # remove previous amor.py logfile if it exists
         elif rename_previous_logfile:
             filestat = os.stat(amor.logfile)
             #ts = filestat.st_mtime # UTC
             ts = filestat.st_ctime # local time
-            os.system( 'mv ' + amor.logfile + ' ' + amor.logfile + '_' + datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S') )
+            shutil.move(amor.logfile,"{}_{}".format(amor.logfile, datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S')))
 
     # -- if given, limit the table data to variables in cmorvars,
     #       else consider entire table
@@ -162,15 +163,14 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         print("Working on CMOR variable: {}".format(var))
 
         modeling_realm = row['modeling_realm']  # realm of the current variable
-
-        if True:
-            if 'DREQ' in modeling_realm and 'TWIKI' in modeling_realm:
-                # where the spreadsheet has something like "DREQ: landIce, TWIKI: landIce land", just use the dreq value
-                # eventually we should just remove mention of the TWiki values
-                # for now just correct it here (14jan.19)
-                modeling_realm = modeling_realm.split(',')[0].strip('DREQ: ')
-
         attpt_conv    +=1
+
+        # **** TEMPORARY: remove once spreadsheet is updated 
+        #   parse out DREQ modelling realm when we encounter things like
+        #   "DREQ: landlIce, TWIKI: landIce land"
+        if 'DREQ' in modeling_realm and 'TWIKI' in modeling_realm:
+            modeling_realm = modeling_realm.split(',')[0].strip('DREQ: ')
+        # ************************
 
         # -- initiate CMOR log file 
         if use_cmorvar_logfile:
@@ -223,15 +223,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         diagfiles   = diagfile.split(" ") 
         optdeck     = row['CCCma optional deck'].strip() if row['CCCma optional deck'] else None # The CCCma deck
         out         ='derived'           # Output suffix
-
-
-
-        ###############################################################
-        # REMOVE THIS LATER - JUST FOR TESTING (30 Jan 2019)
-        if modeling_realm in arealms: optdeck = amor.remove_plev_decks(optdeck, cmor_table, str(var))
-        ###############################################################
-        
-        
 
         if optdeck:
             print "Applying optional deck: {deck}".format(deck=optdeck)
@@ -420,13 +411,11 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             tbl_def_err_vars,tbl_def_err = log_err(logtxt,tbl_def_err,var,tbl_def_err_vars,pycmor_logfile)
             print(logtxt)
 
+        # cleanup input files
         if os.path.exists(file4cmor):
-            # Move input file (diag time series file) to a subdir, just to tidy up the working dir
-            #cmor_files_dir = './input_files'
             cmor_files_dir = os.path.join( os.path.split(outpath.rstrip('/'))[0], 'input' )
             if not os.path.exists(cmor_files_dir): os.makedirs(cmor_files_dir)
             os.system('mv ' + file4cmor + ' ' + cmor_files_dir)
-
 
     #===================================
     # Output stats and create final logs
@@ -481,7 +470,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
     pycmor_logfile.write(stats)
     pycmor_logfile.close()
-
 
 def log_err(logtxt, cntr, var, dct, logf_obj, add_txt = None):
     """
