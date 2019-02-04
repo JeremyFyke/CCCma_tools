@@ -9,9 +9,19 @@ while [ -d wrk${dirver} ]; do
     dirver=`echo $dirver | awk '{printf "%02d",$1+1}'`  
 done
 
-CWD=`pwd`
-NCCONV_DIR=$CWD
-WRK_DIR=wrk${dirver}
+# set useful environment variables
+CWD=`pwd`           
+NCCONV_DIR=$CWD                     # ncconv repo dir
+WRK_DIR=wrk${dirver}                # working directory
+NCCONV_HASH=$(git rev-parse HEAD)   # hash of ncconv
+datef=$(date +"%Y-%m-%d %T")        # date
+case $(hostname) in 
+    *ppp1*  ) HALLN=1 ;;
+    *ppp2*  ) HALLN=2 ;;
+    *       ) echo "pycmor must be ran on ppp1 or ppp2"; exit 1 ;;
+esac
+
+# create working directory
 mkdir $WRK_DIR
 cd $WRK_DIR
 
@@ -21,13 +31,11 @@ if [ $? -eq 1  ]; then echo 'Could not locate NCCONV_DIR. Exiting.'; exit; fi # 
 ln -s $NCCONV_DIR/cmor_tools/cmip6-cmor-tables/ .
 ln -s $NCCONV_DIR/tables/cccma_user_input.json .
 
-# clone in experiment table (most up-to-date master branch)
+# clone in experiment table (most up-to-date master branch) and store hash in variable
 git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch
+EXPTAB_HASH=$(cd cmip6_experiments/ ; git rev-parse HEAD)
 
 # Log hashes of both the current ncconv repo and any other external repos
-NCCONV_HASH=$(git rev-parse HEAD)
-EXPTAB_HASH=$(cd cmip6_experiments/ ; git rev-parse HEAD)
-datef=$(date +"%Y-%m-%d %T")
 cat > .config_pycmor.log <<EOF
 config-pycmor
 Date: ${datef}
@@ -42,7 +50,10 @@ export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH
 source activate CMOR
 export CMOR_WRK_DIR=$WRK_DIR
 export NCCONV_DIR=$NCCONV_DIR
+export HALLN=$HALLN
 EOF
+
+# print directions
 echo "You should now:"
 echo "  cd $WRK_DIR"
 echo "  source path_export.sh"

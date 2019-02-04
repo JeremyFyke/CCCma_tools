@@ -10,6 +10,7 @@ echo " *** ERROR *** $1"
 exit 1
 }
 [ -z "$NCCONV_DIR" ] && bail 'variable NCCONV not set.. be sure to source path_export.sh'
+[ -z "$HALLN" ] && bail 'variable HALLN not set.. be sure to source path_export.sh'
 which pycmor.py > /dev/null 2>&1 || bail 'pycmor.py not on your $PATH variable... source path_export.sh and try again'
 
 # define conversion vars
@@ -21,7 +22,7 @@ outpath='.'                                 # output location
 
 # Set up additional environment considerations
 . /home/$user/PRODUCTION/$runid/env_setup_file
-export DATAPATH_DB=/space/hall2/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall2/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp2.db
+export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
 
 # Specify output path (this will contain the directory structure and output netcdf files produced by CMOR)
 outpath='.'
