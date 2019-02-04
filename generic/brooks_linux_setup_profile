@@ -16,7 +16,11 @@ RUNPATH_USER="$RUNID_ROOT/data" ; export RUNPATH_USER
 RUNPATH="$RUNID_ROOT/data" ; export RUNPATH
 CCRNTMP=${CCRNTMP:-"$RUNPATH_ROOT/../ccrn_tmp"} ; export CCRNTMP
 BERUNPATH="$RUNPATH" ; export BERUNPATH
-DATAPATH_DB="/space/hall2/work/eccc/crd/brd_data/database_dir/datapath_brooks_cmip6.db" ; export DATAPATH_DB
+if [ "$CANESM_CMIP" == "1" ] ; then
+ DATAPATH_DB="/space/hall2/work/eccc/crd/brd_data/database_dir/datapath_brooks_cmip6.db" ; export DATAPATH_DB
+else
+ DATAPATH_DB="/space/hall2/work/eccc/crd/brd_data/database_dir/datapath_brooks.db" ; export DATAPATH_DB
+fi
 SITE_ID='DrvlSC' ; export SITE_ID
 BE_CCRNSRC="$CCRNSRC" ; export BE_CCRNSRC
 FE_CCRNSRC="$CCRNSRC" ; export FE_CCRNSRC
@@ -213,11 +217,11 @@ if [ -n "$SSH_TTY" ] ; then
  alias cdfedd='cd $DATAPATH'
  alias cdfetmp='cd $CCRNTMP'
  alias emacs='wemacs -nw '
- alias hrq=' felxq hare '
- alias brq=' felxq brooks '
- alias brtq=' felxq brooks-test '
- alias p1q=' felxq eccc-ppp1 '
- alias p2q=' felxq eccc-ppp2 '
+ alias hrq=' felxq hare wide=yes '
+ alias brq=' felxq brooks wide=yes '
+ alias brtq=' felxq brooks-test wide=yes '
+ alias p1q=' felxq eccc-ppp1 wide=yes '
+ alias p2q=' felxq eccc-ppp2 wide=yes '
  alias lxq=' felxq '
  alias psuf=' /bin/ps -l -u $USER'
  alias dfhpnls=' ssh hpnls df -h /archive/eccc/crd/ccrn'
