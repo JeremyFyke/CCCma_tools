@@ -5,11 +5,22 @@
 
     TO DO:
     ------
-
     - add variable specific modifications to 'create_user_table'
     - add branch time field consideration to 'set_exp_info'
     - generalize to AGCM vars and improve coding
-    - implement execution of "optional deck", including processing of mulitple variables into one.
+
+    fnctns:
+    -------
+        get_vartab
+        convert_table
+        log_err
+        sumamrize_CMOR_output
+        access_file
+        create_user_table
+        set_exp_info
+        parse_exptable
+        conv_str2date
+        deduce_conversion_realm
 """
 
 import json
@@ -164,13 +175,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
         modeling_realm = row['modeling_realm']  # realm of the current variable
         attpt_conv    +=1
-
-        # **** TEMPORARY: remove once spreadsheet is updated 
-        #   parse out DREQ modelling realm when we encounter things like
-        #   "DREQ: landlIce, TWIKI: landIce land"
-        if 'DREQ' in modeling_realm and 'TWIKI' in modeling_realm:
-            modeling_realm = modeling_realm.split(',')[0].strip('DREQ: ')
-        # ************************
 
         # -- initiate CMOR log file 
         if use_cmorvar_logfile:
@@ -814,3 +818,57 @@ def conv_str2date(date):
     # FINALLY construct cftime datetime object
     otp_date = cftime.datetime(yr,mn,dy,hr)
     return otp_date
+
+def deduce_conversion_realm(var_dat):
+    """
+        take in dictionary of data associated with variables and deduce the 'conversion' realm. In most 
+        cases the conversion realm will match the modeling realm, but if text is present in the 
+        'CCCma target horizontal/vertical grid' fields, then these data take precedence.
+
+        Inputs: 
+            var_dat     (dict)  : dictionary of CMOR table data associated with the variable of interest
+
+        Ouputs:
+            conv_realm  (str)   : the resulting conversion realm (ocean/atmos)
+    """
+
+    # group modeling realms
+    orealms = ['ocean', 'seaIce', 'ocnBgchem', 'ocean seaIce',
+                'seaIce ocean']
+
+    arealms = ['atmos', 'land', 'atmos land',
+                'landIce', 'land landIce', 'landIce land', 
+                'aerosol']
+
+    # get target grid text
+    if var_dat['CCCma target horizontal grid']:
+        horz_conv_realm = var_dat['CCCma target horizontal grid'].strip()   # strip whitespace
+        horz_conv_realm = horz.target.split("_")[0]                         # pull out conversion grid
+    else:
+        horz_conv_realm = None
+
+    if var_dat['CCCma target vertical grid']:
+        vert_conv_realm = var_dat['CCCma target vertical grid'].strip()     # strip whitespace
+        vert_conv_realm = vert_conv_realm.split("_")[0]                     # pull out conversion grid
+    else:
+        vert_conv_realm = None
+
+    # deduce realm
+    modeling_realm = var_dat['modeling_realm']
+    if horz_conv_realm and vert_conv_realm: 
+        assert horz_conv_realm == vert_conv_realm
+        # add check for ocean/atmos
+        conv_realm = horz_conv_realm
+    elif horz_conv_realm and # add check for 'ocean/atmos':
+        conv_realm = horz_conv_realm
+    elif vert_conv_realm and # add check for 'ocean/atmos':
+        conv_realm = vert_conv_realm
+    else:
+        if modeling_realm in arealms: 
+            conv_realm = 'atmos' 
+        elif modeling_realm in orealms:
+            conv_realm = 'ocean'
+        else:
+            raise Exception("{} : unknown realm".format(modeling_realm))
+    
+    return conv_realm
