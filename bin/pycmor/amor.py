@@ -1126,6 +1126,7 @@ def agcm_to_cmor(
                 td -= td_ref
 
                 # Create time bounds array
+                nt = len(td)
                 td_first = np.array(td)
                 if frequency in ['3hr', '3hrPt']:
                     td_gap = np.ones(nt)/(hpd/3.)
