@@ -183,6 +183,10 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         if 'DREQ' in modeling_realm and 'TWIKI' in modeling_realm:
             modeling_realm = modeling_realm.split(',')[0].strip('DREQ: ')
         # ************************
+        
+        # include CMOR table in row so that it's accessible to create_user_table()
+        # (perhaps cleaner to incorporate this in CCCma json tables at the get_ggle_ss.py stage?)
+        row['CMOR table'] = cmor_table
 
         # -- initiate CMOR log file 
         if use_cmorvar_logfile:
@@ -586,8 +590,8 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', ou
     err_log = ""
 
     usertab_dir     = "user_tables"                                         # user table directory
-    user_f_output   = "cccma_{runid}_{CMORname}_user_input.json".format(    # user table filename
-                        runid=runid, CMORname=vardat['CMOR Name'])
+    user_f_output   = "cccma_{runid}_{CMORtable}_{CMORname}_user_input.json".format(    # user table filename
+                        runid=runid, CMORtable=vardat['CMOR table'], CMORname=vardat['CMOR Name'])
     user_f_output   = os.path.join(usertab_dir,user_f_output)
 
     # create dir for user json files
