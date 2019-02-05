@@ -126,6 +126,18 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             ts = filestat.st_ctime # local time
             shutil.move(amor.logfile,"{}_{}".format(amor.logfile, datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S')))
 
+    # create dir where input files will be moved after processing
+    cmor_files_dir = os.path.join( os.path.split(outpath.rstrip('/'))[0], 'input' )
+    if not os.path.exists(cmor_files_dir): os.makedirs(cmor_files_dir)
+    # if outpath or cmor_files_dir aren't in current dir, for user's convenience create links in current dir to them
+    cwd = os.path.normpath(os.getcwd())
+    for path in [outpath, cmor_files_dir]:
+        path = os.path.normpath(path)
+        if not os.path.exists(path): continue
+        head, tail = os.path.split(path)
+        if head != cwd and not os.path.exists(tail):
+            os.symlink(path, tail)
+
     # -- if given, limit the table data to variables in cmorvars,
     #       else consider entire table
     if cmorvars:
@@ -413,8 +425,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
         # cleanup input files
         if os.path.exists(file4cmor):
-            cmor_files_dir = os.path.join( os.path.split(outpath.rstrip('/'))[0], 'input' )
-            if not os.path.exists(cmor_files_dir): os.makedirs(cmor_files_dir)
             os.system('mv ' + file4cmor + ' ' + cmor_files_dir)
 
     #===================================
