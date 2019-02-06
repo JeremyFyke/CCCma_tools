@@ -32,7 +32,7 @@ else
   # for CanESM5; land fraction is flnd (dry land only)
   #release anfile
   #access  anfile mc_canesm5_1850_m01_an.001   #todo need access model an file
-  ln -sf /fs/site1/dev/eccc/crd/ccrn/users/cmr203/cmip6nc/mc_canesm5_1850_m01_an.001 anfile
+  ln -sf /fs/site[12]/dev/eccc/crd/ccrn/users/cmr203/cmip6nc/mc_canesm5_1850_m01_an.001 anfile
   
   echo "C*SELECT.  STEP         0 999999999    1         0 4001 NAME FLND ROOT" | ccc select anfile flnd root
   printf "C*RELABL\nC*RELABL                          1\n" | ccc relabl root root1
