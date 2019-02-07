@@ -198,6 +198,9 @@ if [ -s "$CCRNSRC/generic/raw_env_setup_file" ] ; then
     # prepend local database to the master database
     echo "export DATAPATH_DB=\"\$RUNID_ROOT/datapath_local.db:\$DATAPATH_DB\"" >> $WRK_DIR/env_setup_file
 
+    # set TOPDOG=off by default
+    echo "export TOPDOG=off" >> $WRK_DIR/env_setup_file
+
     ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
 else
     bail "Expected $CCRNSRC/generic/raw_env_setup_file file is missing!"
