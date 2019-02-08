@@ -373,11 +373,11 @@ def get_requested_levels(d_json):
     l_lev_type = sorted( [gn for gn in d_coord if d_coord[gn]['axis'] in ['Z']] )
     for gn in l_lev_type:
         
-        levs_req 		= d_coord[gn]['requested']
-        levs_req_bnds 	= d_coord[gn]['requested_bounds']
-        levs_val    	= d_coord[gn]['value']
-        levs_units 		= d_coord[gn]['units']
-        levs_type  		= d_coord[gn]['long_name']
+        levs_req         = d_coord[gn]['requested']
+        levs_req_bnds     = d_coord[gn]['requested_bounds']
+        levs_val        = d_coord[gn]['value']
+        levs_units         = d_coord[gn]['units']
+        levs_type          = d_coord[gn]['long_name']
 
         if not True:
             print gn, len(levs_req), len(levs_req_bnds), len(levs_req) == len(levs_req_bnds)
@@ -477,7 +477,7 @@ d_model = {
           h41="  885"; h42="  902"; h43="  916"; h44="  930"; h45="  944";
           h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
             ''')
-        ,	'p_min'			: 1.	# lowest pressure (units: hPa) that the model can provide
+        ,    'p_min'            : 1.    # lowest pressure (units: hPa) that the model can provide
             # Specific type of model levels (to map requested levels to actual levels):
         ,   'd_levs_req2out' : {
                 'alevel'        : 'alternate_hybrid_sigma'
@@ -1380,6 +1380,8 @@ def agcm_to_cmor(
     cmor.load_table(cmortable + '.json')
             
     ad = dv['field']  # data array (contains the physical field being written to the netcdf file)
+    
+    misval = 1.e20 # seems that CMOR will set this automatically and override any value we specify here. Remove this?
  
     ###########################################################################
     # Define the dimensions in the field as given, and the requested dimensions.
@@ -1660,19 +1662,12 @@ def agcm_to_cmor(
                 # Check that a requested set of levels is present (e.g. 'plev19', a set of 19 pressure levels).
                 # Extract the required levels.
                 # Quick ref for CMIP6 pressure level sets: https://www.earthsystemcog.org/site_media/projects/wip/CMIP6_pressure_levels.pdf
-                
-                #print level_set
-                #print d_levs_req[level_set]
-                
-                if not True:
-                    print '\n\n * * * TESTING, CHANGING PLEV SET * * * \n\n'
-                    level_set = 'plev8'
 
                 msg('Extracting level set: ' + level_set)
                 
                 gr       = d_levs_req[level_set]['levels']  # requested levels
                 gr_units = d_levs_req[level_set]['units']   # units of the requested levels
-                gr_type	 = d_levs_req[level_set]['type']	# what kind of level ('pressure', etc)
+                gr_type  = d_levs_req[level_set]['type']    # what kind of level ('pressure', etc)
                 
                 #model_levels = np.array([ decode_cccma_level(m) for m in d_model[model]['resolution']['alevel'] ]) # decode the integers into floats
                 
@@ -1689,7 +1684,7 @@ def agcm_to_cmor(
                 
                 g_conv = 1.
                 if gr_units in ['Pa'] and dv['level_units'] in ['hPa']:
-                	# requested levels are pressure levels
+                    # requested levels are pressure levels
                     g_conv = 1e2
                     assert gr_type in ['pressure']
                 else:
@@ -1697,10 +1692,27 @@ def agcm_to_cmor(
                 gr /= g_conv  # requested levels, expressed in units of the ccc file's levels
                 
                 if gr_type in ['pressure']:
-                	# Remove requested levels that lie outside of what the model can provide
-                	p_min = d_model[model]['resolution']['p_min'] # highest altitude (lowest pressure) that model can provide for pressure levels
-                	ind = np.where( gr >= p_min )[0]
-                	gr = np.take(gr, ind)
+
+                    #missing_levels_method = 'remove missing levels'
+                    missing_levels_method = 'fill with missing values'
+                    
+                    p_min = d_model[model]['resolution']['p_min'] # highest altitude (lowest pressure) that model can provide for pressure levels
+                    if missing_levels_method in ['remove missing levels']:
+                        # Remove requested levels that lie outside of what the model can provide
+                        # --> oops, this doesn't work - CMOR objects if any requested level isn't provided. (8feb.19)
+                        ind = np.where( gr >= p_min )[0]
+                        gr = np.take(gr, ind)
+                    elif missing_levels_method in ['fill with missing values']:
+                        ind_missing = np.where( gr < p_min )[0]
+                        # pretend these levels are in the ccc file by attaching them to the data array
+                        gr_missing = gr[ind_missing]
+                        for gval in gr_missing: assert not np.any( np.isclose( gval, g, atol=1e-4 ) ) # be absolutely sure the levels are missing!
+                        g = np.concatenate((gr_missing, g), 0)
+                        dim = dims.index(dn)
+                        shp = list(ad.shape)
+                        shp[dim] = len(gr_missing)
+                        ad_missing = np.ones(tuple(shp))*misval
+                        ad = np.concatenate((ad_missing, ad), dim)
                 
                 ind = []
                 nr = len(gr)
@@ -1786,7 +1798,6 @@ def agcm_to_cmor(
 
     if ccccomment == "None": ccccomment = None # needed in case a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
-    misval = 1.e20 # seems that CMOR will set this automatically and override any value we specify here. Remove this?
     d = {
         'original_name'     : cccvar
     ,   'history'           : ccchistory
