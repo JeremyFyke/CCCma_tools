@@ -25,7 +25,7 @@ export DATAPATH_DB=/space/hall2/sitestore/eccc/crd/ccrn/users/$user/$runid/datap
 echo DATAPATH_DB=$DATAPATH_DB
 
 # Specify output path (this will contain the directory structure and output netcdf files produced by CMOR)
-outpath='./'
+outpath='.'
 
 cmor_table='Amon'
 pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -c 'tas pr'
