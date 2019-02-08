@@ -373,10 +373,11 @@ def get_requested_levels(d_json):
     l_lev_type = sorted( [gn for gn in d_coord if d_coord[gn]['axis'] in ['Z']] )
     for gn in l_lev_type:
         
-        levs_req = d_coord[gn]['requested']
-        levs_req_bnds = d_coord[gn]['requested_bounds']
-        levs_val = d_coord[gn]['value']
-        levs_units = d_coord[gn]['units']
+        levs_req 		= d_coord[gn]['requested']
+        levs_req_bnds 	= d_coord[gn]['requested_bounds']
+        levs_val    	= d_coord[gn]['value']
+        levs_units 		= d_coord[gn]['units']
+        levs_type  		= d_coord[gn]['long_name']
 
         if not True:
             print gn, len(levs_req), len(levs_req_bnds), len(levs_req) == len(levs_req_bnds)
@@ -393,7 +394,8 @@ def get_requested_levels(d_json):
                 if levs_val == 'm': levs_val = '840' # presume this is an error in the json tables (26jan.19)
             levs = [float(levs_val)]
         if levs is not None:
-            d_levs_req[str(gn)] = {'levels' : np.array(levs), 'units' : levs_units}
+            d_levs_req[str(gn)] = {'levels' : np.array(levs), 'units' : levs_units, 'type' : levs_type}
+            
     return d_levs_req
     
 ###############################################################################
@@ -473,8 +475,9 @@ d_model = {
           h31="  474"; h32="  531"; h33="  592"; h34="  648"; h35="  698";
           h36="  742"; h37="  780"; h38="  813"; h39="  841"; h40="  865";
           h41="  885"; h42="  902"; h43="  916"; h44="  930"; h45="  944";
-          h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";	          
-            ''') 
+          h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
+            ''')
+        ,	'p_min'			: 1.	# lowest pressure (units: hPa) that the model can provide
             # Specific type of model levels (to map requested levels to actual levels):
         ,   'd_levs_req2out' : {
                 'alevel'        : 'alternate_hybrid_sigma'
@@ -534,7 +537,11 @@ def agcm_to_cmor(
 
     one_field_per_input_file = True
 
+    test1 = not True # 7feb.19, remove later
+
     relabel_model_years = not True # Jan 2019: we agreed NOT to do this for our CMIP6 output.
+
+    if test1: relabel_model_years = True
 
     show_elapsed_time = True
     show_ccc_file_info = True
@@ -838,6 +845,8 @@ def agcm_to_cmor(
         # model_year_offset = the model year that will be treated as year zero.
         # e.g. if the model ran 5000 years but we want to label year 4000 as year zero, set model_year_offset = 4000.
         model_year_offset = 5200
+        
+        if test1: model_year_offset = 4
 
     ###########################################################################    
     # Loop over variables in the file.
@@ -975,10 +984,12 @@ def agcm_to_cmor(
         #######################################################################        
         # Check that spatial dimensions are as expected    
         d_expected = d_model[model]['resolution']
+        nlat0 = d_expected['nlat']
+        nlon0 = d_expected['nlon']
         if ibuf['KIND'] in ['ZONL']: nlon0 = 1 # zonal-mean data
         # Check horizontal grids
-        assert nlon == d_expected['nlon'], 'Unexpected size of longitude dimension: ' + str(nlon) + ' (' + str(d_expected['nlon']) + ' expected)'
-        assert nlat == d_expected['nlat'], 'Unexpected size of latitude dimension: '  + str(nlat) + ' (' + str(d_expected['nlat']) + ' expected)'
+        assert nlat == nlat0, 'Unexpected size of latitude dimension: '  + str(nlat) + ' (' + str(nlat0) + ' expected)'
+        assert nlon == nlon0, 'Unexpected size of longitude dimension: ' + str(nlon) + ' (' + str(nlon0) + ' expected)'
         # Check number of model levels
         # (Should we do this? Are model levels data always the full set of model levels or might they be truncated?)
         if 'level_type' in dv:
@@ -1350,7 +1361,7 @@ def agcm_to_cmor(
     # CMOR tables location and setup
     d = {
         'inpath'                : path_cmortables
-    ,   'netcdf_file_action'    : cmor.CMOR_REPLACE_4
+    ,   'netcdf_file_action'    : cmor.CMOR_REPLACE_4 # output netcdf file type: netCDF-4 classic model
     }
     if cmor_logfile and isinstance(cmor_logfile, (str, unicode)): 
         d.update({'logfile' : cmor_logfile})
@@ -1358,6 +1369,11 @@ def agcm_to_cmor(
     
     # Define user json file
     cmor.dataset_json(user_f)
+    
+    if test1:
+        #print cmor.get_cur_dataset_attribute('version')
+        cmor.set_cur_dataset_attribute('version', 'test1')
+
 
     # Load CMOR table (aka "MIP table") for the variable.
     # E.g. for Amon in CMIP6 data request, cmortable = 'CMIP6_Amon'.
@@ -1654,26 +1670,38 @@ def agcm_to_cmor(
 
                 msg('Extracting level set: ' + level_set)
                 
-                gr      = d_levs_req[level_set]['levels']   # requested levels
-                g_units = d_levs_req[level_set]['units']    # units of the requested levels
+                gr       = d_levs_req[level_set]['levels']  # requested levels
+                gr_units = d_levs_req[level_set]['units']   # units of the requested levels
+                gr_type	 = d_levs_req[level_set]['type']	# what kind of level ('pressure', etc)
+                
+                #model_levels = np.array([ decode_cccma_level(m) for m in d_model[model]['resolution']['alevel'] ]) # decode the integers into floats
                 
                 if True:
                     # confirm new way is consistent with old way (26jan.19)
                     d = d_table['CMIP6_coordinate']['axis_entry'][level_set]
                     gr2 = np.array( [float(s) for s in d['requested'] ])  # requested levels
-                    g_units2 = d['units'] # requested units
+                    gr_units2 = d['units'] # requested units
                     assert np.all(gr2 == gr)
-                    assert g_units2 == g_units
+                    assert gr_units2 == gr_units
 
                     #print len(gr), gr
                     #print len(gr2), gr2
                 
                 g_conv = 1.
-                if g_units in ['Pa'] and dv['level_units'] in ['hPa']:
+                if gr_units in ['Pa'] and dv['level_units'] in ['hPa']:
+                	# requested levels are pressure levels
                     g_conv = 1e2
+                    assert gr_type in ['pressure']
                 else:
-                    assert False, g_units + ', ' + dv['level_units']
+                    assert False, gr_units + ', ' + dv['level_units']
                 gr /= g_conv  # requested levels, expressed in units of the ccc file's levels
+                
+                if gr_type in ['pressure']:
+                	# Remove requested levels that lie outside of what the model can provide
+                	p_min = d_model[model]['resolution']['p_min'] # highest altitude (lowest pressure) that model can provide for pressure levels
+                	ind = np.where( gr >= p_min )[0]
+                	gr = np.take(gr, ind)
+                
                 ind = []
                 nr = len(gr)
                 for m in range(nr):
@@ -1701,7 +1729,7 @@ def agcm_to_cmor(
 
                 d = {
                     'table_entry'   : level_set
-                ,   'units'         : g_units
+                ,   'units'         : gr_units
                 ,   'coord_vals'    : g
                 }
                 #axis_ids += [cmor.axis(**d)]
