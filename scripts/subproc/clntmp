@@ -97,7 +97,8 @@ else
   :
 fi
 HOSTHW=${HOSTHW:=`uname -m`}
-ntimes=10
+# ntimes=10
+ntimes=20
  
 #set -x
 #set -v

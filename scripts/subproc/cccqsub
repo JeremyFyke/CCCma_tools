@@ -2521,12 +2521,12 @@ fi
      if [ "$qName" = 'ppp1' -o "$qName" = 'ppp2' -o "$qName" = 'xfer' -o "$qName" = 'fexfer' ] ; then
       # CCC_PBS_JOBSUB=${CCC_PBS_JOBSUB:-'qsub'}
       if [ "$qNamex" = 'eccc-ppp1' -o "$qName" = 'ppp1' -o \( \( "$qName" = 'xfer' -o "$qName" = 'fexfer' \) -a \( "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'cs1' \) \)  ] ; then
-       CCC_PBS_JOBSUB='jobsub -c eccc-ppp1'
+       CCC_PBS_JOBSUB='jobsub -c ppp1'
       elif [ "$qNamex" = 'eccc-ppp2' -o "$qName" = 'ppp2' -o \( \( "$qName" = 'xfer' -o "$qName" = 'fexfer' \) -a \( "$HOSTIDf" = 'pp2' -o "$HOSTIDf" = 'xc2' -o "$HOSTIDf" = 'cs2' \) \)  ] ; then
-       CCC_PBS_JOBSUB='jobsub -c eccc-ppp2'
+       CCC_PBS_JOBSUB='jobsub -c ppp2'
       else
        echo '------------' ; echo "QSUB - Due to parsing limitation, go with the default of CCC_PBS_JOBSUB=$CCC_PBS_JOBSUB" ; echo '------------'
-       CCC_PBS_JOBSUB='jobsub -c eccc-ppp2'
+       CCC_PBS_JOBSUB='jobsub -c ppp2'
       fi
       [ -s "./.jbstqsub_jid_${stampid}" ] && (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : ) && sleep 1 || :
       touch ./.jbstqsub_jid_${stampid} ; sleep 1

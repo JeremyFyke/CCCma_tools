@@ -51,7 +51,7 @@ export FE_RUNPATH=`echo $RUNPATH | sed 's/work/sitestore/'`
 export RUNPATH_ALT=$RUNPATH_ROOT_ALT/users/$USER/${CANESM_RUNID}/data
 export FE_RUNPATH_ALT=`echo $RUNPATH_ALT | sed 's/work/sitestore/'`
 ssh $TRUE_HOST_ALT "[ ! -d $RUNPATH_ALT ]" && ssh $TRUE_HOST_ALT mkdir -p -m 1755 $RUNPATH_ALT
-[ ! -d "$FE_RUNPATH_ALT/." ]  && mkdir -p -m 1755 $FE_RUNPATH_ALT
+ssh $FE_TRUE_HOST_ALT "[ ! -d $FE_RUNPATH_ALT ]" && ssh $FE_TRUE_HOST_ALT mkdir -p -m 1755 $FE_RUNPATH_ALT
 
 # Root of where code goes on disk at /home/ords
 export ORDS_ROOT=/home/ords/crd/ccrn
