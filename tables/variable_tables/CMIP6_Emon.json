@@ -36,7 +36,7 @@
     "experiments": "  piControl (PMIP:1), historical (PMIP:1)"
   }, 
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_04Feb2019_20h03m48sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_08Feb2019_21h26m24sUTC.xlsx", 
     "MIP table": "Emon"
   }, 
   "c13Land": {
@@ -586,8 +586,8 @@
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": "N/A", 
-    "CCCma diag file": "N/A", 
+    "CCCma TS var name": null, 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
@@ -1092,8 +1092,8 @@
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "CVGS", 
     "CCCma diag file": "tp", 
-    "CCCma units": null, 
-    "CCCma optional deck": "Kg C/m2", 
+    "CCCma units": "Kg C/m2", 
+    "CCCma optional deck": null, 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -2422,8 +2422,8 @@
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": "N/A", 
-    "CCCma diag file": "N/A", 
+    "CCCma TS var name": null, 
+    "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": "We can't save this because of the model structure.", 
@@ -10518,7 +10518,7 @@
   "utendnogw": {
     "CMOR Name": "utendnogw", 
     "CMOR Name, any freq": "utendnogw", 
-    "CCCma check": null, 
+    "CCCma check": "N/A, MS", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -10554,7 +10554,7 @@
   "utendogw": {
     "CMOR Name": "utendogw", 
     "CMOR Name, any freq": "utendogw", 
-    "CCCma check": null, 
+    "CCCma check": "MS TBD", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -11094,7 +11094,7 @@
   "vtendnogw": {
     "CMOR Name": "vtendnogw", 
     "CMOR Name, any freq": "vtendnogw", 
-    "CCCma check": null, 
+    "CCCma check": "N/A MS", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -11130,7 +11130,7 @@
   "vtendogw": {
     "CMOR Name": "vtendogw", 
     "CMOR Name, any freq": "vtendogw", 
-    "CCCma check": null, 
+    "CCCma check": "TBD, MS", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -11141,7 +11141,7 @@
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
-    "CCCma target horizontal grid": null, 
+    "CCCma target horizontal grid": "NB: GMD paper says this is priority 1", 
     "long_name": "Northward Acceleration Due to Orographic Gravity Wave Drag", 
     "units": "m s-2", 
     "description": "Tendency of the northward wind by parameterized orographic gravity waves.  (Note that CF name tables only have a general northward tendency for all gravity waves, and we need it separated by type.)", 
