@@ -8,7 +8,7 @@ stages:
 setup_and_run:
     stage: run_pycmor
     script:
-        - bin/pycmor/config-pycmor-ci
+        - bin/pycmor/continuous_integration/config-pycmor-ci
         - cd wrk01
         - source path_export.sh
         - source activate CMOR

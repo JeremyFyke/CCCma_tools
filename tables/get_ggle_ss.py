@@ -31,16 +31,16 @@ url_google_drive = 'https://drive.google.com/drive/u/1/folders/1UPZoy0oSWz3ZQPiH
 # -- Main spreadsheet
 l_gs = []
 d = {
-    'url_google_sheet'  : 'https://docs.google.com/spreadsheets/d/17PRU53FCW8R_Rfcx1MtMuAvBHUavJQRIuOR7T4jkdZs',
+    'url_google_sheet'  : 'https://docs.google.com/spreadsheets/d/1ym9vbcKtDyUxyGK9eOSP2JWNDr92ldBqOI132CQRFvo',
     'url_google_drive'  : url_google_drive,
-    'filename'          : 'output_variables_piControl_historical_priority123_dreq01.00.27_18Dec2018.xlsx',
+    'filename'          : 'output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019.xlsx',
 }
 l_gs += [d]
 # -- CANOE override sheet
 #d = {
-#    'url_google_sheet'  : 'https://docs.google.com/spreadsheets/d/1fQ4svFPYBkjMvQrRxKqhuyNYLrGIW8AX6CqXEohYHuk',
+#    'url_google_sheet'  : 'https://docs.google.com/spreadsheets/d/1tsymjjjWPVU1Jf5wfsgp8jUE2Y-yJb5qVNPD0hRIAM4',
 #    'url_google_drive'  : url_google_drive,
-#    'filename'          : 'output_variables_piControl_historical_priority123_dreq01.00.27_19Dec2018_CANOE.xlsx',
+#    'filename'          : 'output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019_CANOE.xlsx',
 #}
 #l_gs += [d]
 
