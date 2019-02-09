@@ -137,7 +137,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid,
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Do the CMOR writing
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-    for i in range(12): #len(dr.time_counter.values)):
+    for i in range(len(dr.vardata.time_counter.values)):
         vardat = dr.vardata[cccvar][i,...].values
         blist=[(dr.vardata.time_counter_bnds.values[i][0], dr.vardata.time_counter_bnds.values[i][1])]
         cmor.write(varid, vardat, 1, time_vals=dr.vardata.time_counter.values[i], time_bnds=blist)
