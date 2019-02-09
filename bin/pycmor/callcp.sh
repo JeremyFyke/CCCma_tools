@@ -27,8 +27,11 @@ echo DATAPATH_DB=$DATAPATH_DB
 # Specify output path (this will contain the directory structure and output netcdf files produced by CMOR)
 outpath='.'
 
+# Specify output version (final component of the variable-specific output path):
+version='version'
+
 cmor_table='Amon'
-pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -c 'tas pr'
+pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -v $version -c 'tas pr'
 
 cmor_table='Omon'
-pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -c 'thetao uo vo obvfsq'
+pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -v $version -c 'thetao uo vo obvfsq'

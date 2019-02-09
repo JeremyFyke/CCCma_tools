@@ -46,7 +46,7 @@ def get_vartab(vtabdir, cmor_table):
     return table
 
 def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
-                    use_cmorvar_logfile=False, outpath='output'):
+                    use_cmorvar_logfile=False, outpath='output', version='version'):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:
@@ -56,6 +56,8 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         cmorvars            (list)  : optional list of cmor variable names to process
         nemo_mesh_mask_file (str)   : The name of a saved nemo mesh mask file to use.
         use_cmorvar_logfile (bool)  : if set to True, stores individual CMOR logs in 'cmor_logs' directory
+        outpath             (str)   : path at which output is stored
+        version             (str)   : last component of the pathname, indicating the version of the data
 
     Outputs:
         stderr/stdout from CMOR
@@ -328,7 +330,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 vardata = xr.open_dataset(file4cmor, decode_times = False)
 
                 # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath) 
+                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath, version=version) 
                 pycmor_logfile.write(setusertab_err)
 
                 # call nemo_to_cmor with args from the variable table
@@ -374,7 +376,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # error in one variable
 
                 # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath) 
+                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath, version=version) 
                 pycmor_logfile.write(setusertab_err)
 
                 # call agcm_to_cmor with args from the variable table
@@ -568,7 +570,7 @@ def access_file(fn, logfile=None):
     else:
         return 0
 
-def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', outpath='output'):
+def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', outpath='output', version='version'):
     """
         Using the variable table, experiment table, and default cccma_user_input.json table
         create custom user table for this variable.
@@ -613,6 +615,9 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', ou
         if len(outpath) > 0:
             if not os.path.exists(outpath): os.makedirs(outpath)
             user_tab['outpath'] = outpath
+    if isinstance(version, (str, unicode)):
+        # Specify the final component of the pathname
+        if len(version) > 0: user_tab['version'] = version
 
     # write new file
     with open(user_f_output, 'w') as f:
