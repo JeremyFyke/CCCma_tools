@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_04Feb2019_16h58m15sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_08Feb2019_21h26m24sUTC.xlsx", 
     "MIP table": "Amon"
   }, 
   "ccb": {
@@ -186,7 +186,7 @@
   "ch4": {
     "CMOR Name": "ch4", 
     "CMOR Name, any freq": "ch4", 
-    "CCCma check": "Done but question about TS units.", 
+    "CCCma check": "Done.", 
     "CCCma hist file": "gs", 
     "CCCma hist var names": "CH4", 
     "CCCma hist var frequency": "ISDAY", 
@@ -194,7 +194,7 @@
     "CCCma diag file": null, 
     "CCCma units": "Mole fraction (dimensionless)", 
     "CCCma optional deck": null, 
-    "CCCma comment": "Change units to fraction (mol/mol) as opposed to ppb. IBUF(7)=10, only one value in record", 
+    "CCCma comment": "IBUF(7)=10, only one value in record", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -402,7 +402,7 @@
   "cli": {
     "CMOR Name": "cli", 
     "CMOR Name, any freq": "cli", 
-    "CCCma check": "DREQ vs Twiki?", 
+    "CCCma check": null, 
     "CCCma hist file": "gs", 
     "CCCma hist var names": "CIC", 
     "CCCma hist var frequency": "ISGG", 
@@ -474,7 +474,7 @@
   "clt": {
     "CMOR Name": "clt", 
     "CMOR Name, any freq": "clt", 
-    "CCCma check": "Long Name is \"fraction\" but units is %??? ", 
+    "CCCma check": null, 
     "CCCma hist file": "gs", 
     "CCCma hist var names": "CLDT", 
     "CCCma hist var frequency": "ISRAD", 
@@ -510,7 +510,7 @@
   "clw": {
     "CMOR Name": "clw", 
     "CMOR Name, any freq": "clw", 
-    "CCCma check": "DREQ vs Twiki?", 
+    "CCCma check": null, 
     "CCCma hist file": "gs", 
     "CCCma hist var names": "CLW", 
     "CCCma hist var frequency": "ISGG", 
@@ -1158,7 +1158,7 @@
   "n2o": {
     "CMOR Name": "n2o", 
     "CMOR Name, any freq": "n2o", 
-    "CCCma check": "Done but question about TS units.", 
+    "CCCma check": "Done.", 
     "CCCma hist file": "gs", 
     "CCCma hist var names": "N2O", 
     "CCCma hist var frequency": "ISDAY", 
