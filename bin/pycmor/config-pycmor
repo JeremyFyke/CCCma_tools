@@ -38,8 +38,10 @@ export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH
 source activate CMOR
 export CMOR_WRK_DIR=$WRK_DIR
 export NCCONV_DIR=$NCCONV_DIR
+python $NCCONV_DIR/bin/pycmor/set_version.py
 EOF
 echo "You should now:"
 echo "  cd $WRK_DIR"
 echo "  source path_export.sh"
 echo "and then edit callcp.sh as needed and execute."
+
