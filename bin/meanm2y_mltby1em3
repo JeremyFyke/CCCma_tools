@@ -21,7 +21,7 @@ access  inp ${pfx}_${inp}.nc
 # yearly mean of monthly data
 cdo yearmonmean inp tmp1
 
-# multiply by 1E-6
+# multiply by 1E-3
 cdo mulc,1e-3 tmp1 ${pfx}_${out}
 
 release inp
