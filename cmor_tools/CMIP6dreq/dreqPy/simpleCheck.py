@@ -1,5 +1,17 @@
-from __init__ import DOC_DIR
-import string, os, sys
+scr = __name__ == '__main__'
+try:
+  from __init__ import DOC_DIR
+except:
+  from dreqPy.__init__ import DOC_DIR
+##if scr:
+  ##from __init__ import DOC_DIR
+##else:
+  ##from . import __init__
+  ##DOC_DIR = __init__.DOC_DIR
+
+import os, sys, collections
+
+usingPython3 = sys.version_info >= (3,0)
 
 try:
   import pkgutil
@@ -44,6 +56,12 @@ class checkbase(object):
     self.lab = lab
     self.ok = True
     self.entryPoint = sys.argv[0].split( '/' )[-1]
+    ##if os.path.isdir( 'out' ):
+      ##self.docdir = 'out'
+    ##elif os.path.isdir( 'docs' ):
+      ##self.docdir = 'docs'
+    ##else:
+      ##assert False, 'Document directory not found'
 
 #document directory
     self.docdir = DOC_DIR
@@ -72,31 +90,46 @@ class checkbase(object):
        
 class check1(checkbase):
   def _ch01_importDreq(self):
-    import dreq
+    try:
+      import dreq
+    except:
+      from . import dreq
     print ( 'Dreq software import checked' )
     self.ok = True
 
   def _ch02_importSample(self):
-    import dreq
-    self.dq = dreq.loadDreq( dreqXML=self.sampleXml,configdoc=self.defnXml )
+    try:
+      import dreq
+    except:
+      from . import dreq
+    self.dq = dreq.loadDreq( manifest='%s/dreqManifest.txt' % self.docdir  )
     print ( 'Dreq sample load checked' )
     self.ok = True
 
   def _ch03_linkCheck(self):
+    try:
+      import dreq
+    except:
+      from . import dreq
+
     nn = 0
-    import dreq
-    self.dq = dreq.loadDreq(  )
+    self.dq = dreq.loadDreq( manifest='%s/dreqManifest.txt' % self.docdir  )
     for section in self.dq.coll :
       ks=[k for k in self.dq.coll[section].attDefn.keys() if self.dq.coll[section].attDefn[k].useClass == 'internalLink']
       nerr = 0
+      cc = collections.defaultdict( int )
       for i in self.dq.coll[section].items:
         for k in ks :
           if k in i.__dict__:
             if i.__dict__[k] not in self.dq.inx.uid:
               nerr += 1
-              ##print section, k, i.__dict__[k]
+              cc[k] += 1
+              print ('Bad link found: section: %s: %s   %s [%s]' % (section, k, i.__dict__[k], i.uid) )
       if nerr > 0:
-           print ( 'Section %s: bad links: %s' % (section,nerr) )
+           msg = ''
+           for k in cc:
+             msg += '%s: %s; ' % (k,cc[k])
+           print ( 'Section %s: bad links: %s %s' % (section,nerr,msg) )
            nn += nerr
       ##print section, ks, nerr
     if nn == 0:
@@ -113,14 +146,42 @@ class check2(checkbase):
     os.unlink( '.simpleCheck_check2_err.txt' )
     os.unlink( '.simpleCheck_check2.txt' )
 
+  def _getCmd(self):
+    if self.entryPoint == 'drq':
+       self.cmd = 'drq'
+    else:
+       if usingPython3:
+         self.cmd = 'python3 dreqCmdl.py'
+       else:
+         self.cmd = 'python dreqCmdl.py'
+
+  def _ch05_checkMcfg(self):
+    self._getCmd()
+    thisCmd = '%s -m CMIP -e historical --mcfg 259200,60,64800,40,20,5,100' % self.cmd
+    os.popen( '%s 2> .simpleCheck_check5_err.txt 1>.simpleCheck_check5.txt' % thisCmd ).readlines()
+
+    ii = open( '.simpleCheck_check5_err.txt' ).readlines()
+    if len(ii) > 0:
+      print ( 'WARNING[005]: failed to get volume est. with command line call' )
+      self.ok = False
+      ##self._clear_ch04()
+      return
+
+    ii = open( '.simpleCheck_check5.txt' ).readlines()
+    if len(ii) < 1:
+      print ( 'WARNING[006]: failed to get get volume est. with command line call' )
+      self.ok = False
+      ##self._clear_ch04()
+      return
+
+    self.ok = True
+    return
+
   def _ch04_checkCmd(self):
     import os
-    if self.entryPoint == 'drq':
-       cmd = 'drq'
-    else:
-       cmd = 'python dreqCmdl.py'
+    self._getCmd()
 
-    os.popen( '%s -v  2> .simpleCheck_check2_err.txt 1>.simpleCheck_check2.txt' % cmd ).readlines()
+    os.popen( '%s -v  2> .simpleCheck_check2_err.txt 1>.simpleCheck_check2.txt' % self.cmd ).readlines()
 
     ii = open( '.simpleCheck_check2_err.txt' ).readlines()
     if len(ii) > 0:
