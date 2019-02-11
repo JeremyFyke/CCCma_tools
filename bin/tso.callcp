@@ -84,14 +84,12 @@ while [[ $year -le $stop_year ]]; do
     export DATAPATH_DB=/space/hall2/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db:/space/hall2/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp2.db
     
     echo " Start converting ... ${runid}_${chunk} " 
-    for ctab in $ctablist; do
-      if [[ $varslist ]]; then
-        varslist=$(echo $varslist|sed 's/^ //')
-        (pycmor.py -L -r $runid -t $ctab -d $vtabdir -k $chunk -o $dirwrk00 -v $version -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
-      else
-        (pycmor.py -L -r $runid -t $ctab -d $vtabdir -k $chunk -o $dirwrk00 -v $version > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
-      fi  
-    done
+    if [[ $varslist ]]; then
+      varslist=$(echo $varslist|sed 's/^ //')
+      (pycmor.py -L -r $runid -t $ctablist -d $vtabdir -k $chunk -o $dirwrk00 -v $version -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+    else
+      (pycmor.py -L -r $runid -t $ctablist -d $vtabdir -k $chunk -o $dirwrk00 -v $version > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+    fi  
   fi
 
   [[ $((year%20)) -eq 0 ]] && wait
