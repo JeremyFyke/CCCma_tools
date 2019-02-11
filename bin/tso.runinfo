@@ -1,0 +1,48 @@
+#!/bin/ksh -e
+#
+#  Usage: tso.runinfo cccma_runid
+# Author: Yanjun Jiao --- Aug. 08, 2018
+
+runid=`echo $1|tr "[A-Z]" "[a-z]"`
+runid=${runid%/}
+[[ -z "$runid" ]] && { echo "runid=$runid is not accepted"; exit; }
+
+direxper=$RUNPATH/ncconv/wrk00/cmip6_experiments
+if [[ -d $direxper ]]; then
+  cd $direxper
+  git pull git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git > /dev/null 2>&1
+else
+  # clone in experiment table (most up-to-date master branch)
+  git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch
+fi
+
+expline=`cat $direxper/cmip6_experiment.txt| gawk -v runid=$runid -F\| 'BEGIN {IGNORECASE=1} NF==13 && $2~runid'`
+
+mipera=CMIP6
+activity=`echo $expline|cut -d\| -f3|gawk '{print $1}'|sed 's/[! ]//g'|sed 's/\./-/'`
+modid=`   echo $expline|cut -d\| -f4|gawk '{print $1}'|sed 's/[! ]//g'|sed 's/\./-/'`
+expid=`   echo $expline|cut -d\| -f5|gawk '{print $1}'|sed 's/[! ]//g'`             #only the first word is valid
+ripid=`   echo $expline|cut -d\| -f6|gawk '{print $1}'|sed 's/[! ]//g'`             #only the first word is valid
+
+
+runinfo=">>> RUNINFO: runid=$runid; mipera=$mipera; activity=$activity; modid=$modid; expid=$expid; ripid=$ripid;"
+char=`echo $runinfo|wc -m`
+printf "%${char}s\n" |tr " " "~"
+printf "%${char}s\n" "$runinfo"
+printf "%${char}s\n" |tr " " "~"
+#--------------------------------------------------------------------------------------------------------------
+#echo "NetCDF data on sitestore: /space/hall1/sitestore/eccc/crd/cetus3_data/CCCma_Output/$mipera/$activity/CCCma/$modid/$expid/$ripid "
+#---------------------------------------
+# The hpcuser who did the run (not necessarily the same as the user doing the netcdf conversion)
+hpcuser=${hpcuser:=cpd103}
+
+case $runid in
+   rc3.1-his01) start_year=1850; stop_year=2014; hpcuser=cpd103 ;; 
+
+  rc3.1-pictrl) start_year=5201; stop_year=5400; hpcuser=cpd103 ;; 
+
+             *) echo " ERROR: runid=$runid is not defined in tso.runinfo "; exit ;; 
+esac
+
+# full list of CMOR tables
+cmorlist="fx 3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day E1hr E3hr E3hrPt Eday EdayZ Efx Emon EmonZ Eyr IfxAnt IfxGre ImonAnt ImonGre LImon Lmon Oclim Oday Ofx Omon Oyr SIday SImon "

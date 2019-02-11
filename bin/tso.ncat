@@ -1,0 +1,304 @@
+#!/bin/ksh -e
+#
+# Usage: tso.ncat cccma_runid [cmortable ...]
+#
+# Author: Yanjun Jiao
+#
+# Purpose: Split and concatenate NetCDF files into big chunk.
+#
+# The filenames must have CMIP6 standard format:
+# fnamtype=${var}_${ctab}_${modid}_${expid}_${ripid}_gn_yyyy[mmddhh]-yyyy[mmddhh].nc
+#----------------------------------------------------------------
+runid=$1
+runid=${runid%/}
+
+#get project modid expid and ensemble from cmip6_experiments.txt table
+. tso.runinfo $runid
+
+# interpret command line key words 
+ctablist=""
+varslist=""
+if [[ $# -ge 2 ]]; then 
+  shift; argslist=$@
+  for args in $argslist ;  do
+    if [[ $cmorlist =~ $args ]]; then
+      ctablist="$ctablist ${args}"
+    else
+      # any other input is considered to be the variable name, even a typo
+      varslist="$varslist ${args}"
+    fi
+  done
+fi
+
+# limit the maximum output file size to 3GB
+maxsize=$((3*1024*1024*1024))   
+
+### Generally, one should avoid manipulating data on cetus3
+dirwrk00=$RUNPATH/ncconv/wrk00
+dirwork=$dirwrk00/$mipera/$activity/CCCma/$modid/$expid/$ripid
+
+cd $dirwork
+[[ $ctablist ]] || ctablist=$(ls )
+
+for ctab in $ctablist; do
+  case $ctab in
+    # maximum years for each concatenated chunk in different frequencies
+     *yr*) freq=yr  ; maxyear2D=200; maxyear3D=10 ;;
+    *mon*) freq=mon ; maxyear2D=200; maxyear3D=10 ;;    # histoical runs covers 165 years
+    *day*) freq=day ; maxyear2D=200; maxyear3D=10 ;;
+    *6hr*) freq=6hr ; maxyear2D=200; maxyear3D=10 ;;
+    *3hr*) freq=3hr ; maxyear2D=200; maxyear3D=10 ;;
+    *1hr*) freq=1hr ; maxyear2D=200; maxyear3D=10 ;;
+  esac
+
+  cd $dirwork/$ctab
+  [[ $varslist ]] || varslist=$(ls )
+
+  for var in $varslist; do   #varloop
+    cd $dirwork/$ctab/$var/gn
+    vdatelist=$(ls -rt|tail -1)
+    for vdate in $vdatelist; do
+      cd $dirwork/$ctab/$var/gn/$vdate
+      fnamtype=${var}_${ctab}_${modid}_${expid}_${ripid}_gn_
+      fnamlist=$(ls )
+
+      #---------------------------------------
+      #check continuity of all qualified files 
+      typeset -Z2 mo1 mo2 dd1 dd2
+
+      mo1=01
+      if [[ $mo1 -eq 01 ]]; then
+        mo2=12
+      else
+        mo2=$((mo1-1))
+      fi
+
+      dd1=01
+      case $mo2 in
+                 02) dd2=28 ;;
+        04|06|09|11) dd2=30 ;;
+                  *) dd2=31 ;;
+      esac
+
+      case $freq in
+         yr) nyr=1   ; mdh1=""              ; mdh2=""               ;;
+        mon) nyr=12  ; mdh1="${mo1}"        ; mdh2="${mo2}"         ;;
+        day) nyr=365 ; mdh1="${mo1}${dd1}"  ; mdh2="${mo2}${dd2}"   ;;
+        6hr) if [[ $var == @(ins|insv) ]]; then
+               nyr=1460; mdh1="${mo1}${dd1}0600"; mdh2="${mo1}${dd1}0000" 
+             else
+               nyr=1460; mdh1="${mo1}${dd1}0300"; mdh2="${mo2}${dd2}2100"
+             fi ;;
+        3hr) if [[ $var == @(ps|tos) ]]; then
+               nyr=2920; mdh1="${mo1}${dd1}0130"; mdh2="${mo2}${dd2}2230" 
+             else
+               nyr=2920; mdh1="${mo1}${dd1}0430"; mdh2="${mo1}${dd1}0130"
+             fi ;;
+      esac
+
+      ##if [[ $hrvaris == inst ]]; then
+      ##  case $freq in
+      ##    6hr) nyr=1460; mdh1="${mo1}${dd1}0600"; mdh2="${mo1}${dd1}0000" ;;   #for instantaneous variables
+      ##    3hr) nyr=2920; mdh1="${mo1}${dd1}0300"; mdh2="${mo1}${dd1}0000" ;;   #for instantaneous variables
+      ##    1hr) nyr=8760; mdh1="${mo1}${dd1}0100"; mdh2="${mo1}${dd1}0000" ;;   #for instantaneous variables
+      ##  esac
+      ##else
+      ##  case $freq in
+      ##    6hr) nyr=1460; mdh1="${mo1}${dd1}00"; mdh2="${mo2}${dd2}18" ;;       #for accumulated variables
+      ##    3hr) nyr=2920; mdh1="${mo1}${dd1}00"; mdh2="${mo2}${dd2}21" ;;       #for accumulated variables
+      ##    1hr) nyr=8760; mdh1="${mo1}${dd1}00"; mdh2="${mo2}${dd2}23" ;;       #for accumulated variables
+      ##  esac
+      ##fi
+
+      if [[ -z $mdh1 ]]; then
+        mdh3=1
+      elif [[ $mdh1 -gt $mdh2 ]]; then
+        mdh3=$((mdh1-mdh2))
+      else
+        mdh3=$((1${mdh1}-mdh2))
+      fi
+
+      date3=""
+      for fnam in $(ls ${fnamtype}*.nc); do
+        date1=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f1)
+        date2=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f2)
+      
+        #make sure all files have same time stamp pattern
+        if [[ ${date1}-${date2} != [0-9][0-9][0-9][0-9]${mdh1}-[0-9][0-9][0-9][0-9]${mdh2} ]]; then
+          echo ${date1}-${date2} != [0-9][0-9][0-9][0-9]${mdh1}-[0-9][0-9][0-9][0-9]${mdh2} 
+          echo ">>> ERROR: $fnam doesn't contain full year data"
+          exit
+        fi
+
+        #check the continuity and submit patch job if some year is missing
+        if [[ -n $date3 ]]; then
+          if [[ $date3 -gt $date1 ]]; then
+            echo ">>> ERROR: chunk ${date1}-$((date3-mdh3)) is overlapped at: "
+            echo "$dirwork/$ctab/$var/gn/$vdate \n"
+            ls -l ${fnamtype}*.nc
+            exit
+          elif [[ $date3 -lt $date1 ]]; then
+            yearmiss=$(echo $date3|cut -c1-4)
+            tso.callcp $runid $yearmiss $ctab $var
+            #echo ">>> ERROR: chunk ${date3}-$((date1-mdh3)) is missing at: "
+            #echo "$dirwork/$ctab/$var/gn/$vdate \n"
+            #ls -l ${fnamtype}*.nc
+            #exit
+          fi
+        fi
+        date3=$((date2+mdh3))
+      done
+
+      #-----------------------------------------
+      yrbeg=$(ls ${fnamtype}*.nc|head -1|cut -d_ -f7|cut -d\- -f1|cut -c1-4)
+      yrend=$(ls ${fnamtype}*.nc|tail -1|cut -d_ -f7|cut -d\- -f2|cut -c1-4)
+      yrtot=$((yrend-yrbeg+1)) 
+
+      #concatenated chunks are ended with maxyear-fold or not (don't touch)
+      if [[ $freq == mon && $var == @(zooc|so|rsdo|dissicabio|talk|dissic|dissicnat|dissi14cabio|o2|no3|phyn|phyc|chl|thetao|agessc|sf6|obvfsq|cfc12|uo|umo|cfc11|pon|detoc|vo|vmo|wo|wmo) || \
+            $freq == day && $var == @(zg|ta|hur|hus|ua|va|wap) ]]; then
+        maxyear=$maxyear3D
+      else
+        maxyear=$maxyear2D
+      fi
+
+      maxfold=${maxfold00:=yes}
+      if [[ $yrtot -le $maxyear ]]; then
+        maxfold="non"
+      fi
+
+      #split files (if necessary)
+      typeset -Z4 yr1 yr2 yr3
+      yr1=$yrbeg
+      while [[ $yr1 -le $yrend ]]; do
+        fnamlist=""
+        if [[ $maxfold == "yes" ]]; then
+          remyear=$((yr1%maxyear))
+          yr2=$((yr1+maxyear-remyear))
+        else
+          yr2=$((yr1+maxyear-1))
+        fi
+
+        if [[ ${yr2} -ge $yrend ]]; then yr2=$yrend; fi
+
+        #time stamps of split files 
+        yr3=$((yr2+1))    #to ensure it has 4 digits. Don't touch!
+        if [[ -z $mdh1 || $mo1 -eq 01 && $mdh2 != *00 ]]; then
+          date3=${yr2}${mdh2}
+          date4=${yr3}${mdh1}
+        else
+          date3=${yr3}${mdh2}
+          date4=${yr3}${mdh1}
+        fi
+
+
+        for fnam in $(ls ${fnamtype}*.nc); do
+          date1=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f1)
+          date2=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f2)
+          
+          if [[ $date3 -ge $date1 && $date3 -lt $date2 ]]; then
+            year1=$(echo $date1|cut -c1-4)
+
+            idx=$((yr2-year1+1))
+            idx=$((idx*nyr))
+
+            echo "Spliting ...  ... $dirwork/$ctab/$var/gn/$vdate/$fnam"
+            fnam1=$(echo $fnam | sed "s/-${date2}/-${date3}/")
+            fnam2=$(echo $fnam | sed "s/_${date1}/_${date4}/")
+
+            # ncks is the command should be used to split nc files, but it will modify the meta data 
+            # ncea is the alternative to split nc file without modifying meta data.
+            # in the newer version of nco, ncea has been renamed as nces.
+            ncea -h -O -F -d time,1,$idx      $fnam $fnam1
+            ncea -h -O -F -d time,$((idx+1)), $fnam $fnam2
+            rm -f $fnam
+          fi
+        done
+        yr1=$yr3
+      done
+
+      #concatenate files
+      yr1=$yrbeg
+      while [[ $yr1 -le $yrend ]]; do
+        fnamlist=""
+        if [[ $maxfold == "yes" ]]; then
+          remyear=$((yr1%maxyear))
+          yr2=$((yr1+maxyear-remyear))
+        else
+          yr2=$((yr1+maxyear-1))
+        fi
+        if [[ ${yr2} -ge $yrend ]]; then yr2=$yrend; fi
+
+        #time stamps of the chunk
+        yr3=$((yr2+1))   #to ensure it has 4 digits. Don't touch!
+        if [[ $mo1 -eq 01 && $mdh2 != *00 ]]; then
+          date3=${yr1}${mdh1} 
+          date4=${yr2}${mdh2}
+        else
+          date3=${yr1}${mdh1} 
+          date4=${yr3}${mdh2}
+        fi
+
+        #build file list for each chunk
+        for fnam in $(ls ${fnamtype}*.nc); do
+          date1=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f1)
+          date2=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f2)
+          if [[ $date1 -ge $date3 && $date2 -le $date4 ]]; then
+            fnamlist="$fnamlist $fnam"
+          fi
+        done
+
+        #check continuity of the files in the chunk
+        if [[ $(echo ${fnamlist}|wc -w) -gt 1 ]]; then
+          date3=""
+          for fnam in ${fnamlist}; do
+            date1=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f1)
+            date2=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f2)
+      
+            if [[ ${date1}-${date2} != [0-9][0-9][0-9][0-9]${mdh1}-[0-9][0-9][0-9][0-9]${mdh2} ]]; then
+              echo ">>> ERROR: $fnam doesn't contain full year data"
+              echo "$dirwork/$ctab/$var/gn/$vdate/$fname \n"
+              exit
+            fi
+
+            if [[ -n $date3 ]]; then
+              if [[ $date3 -gt $date1 ]]; then
+                echo ">>> ERROR: chunk ${date1}-$((date3-mdh3)) is overlapped at: "
+                echo "$dirwork/$ctab/$var/gn/$vdate \n"
+                ls -l ${fnamtype}*.nc
+                exit
+              elif [[ $date3 -lt $date1 ]]; then
+                echo ">>> ERROR: chunk ${date3}-$((date1-mdh3)) is missing at: "
+                echo "$dirwork/$ctab/$var/gn/$vdate \n"
+                ls -l ${fnamtype}*.nc
+                exit
+              fi
+            fi
+
+            date3=$((date2+mdh3))
+          done
+ 
+          #construct output filename
+          outfnam=$(ls ${fnamlist} |head -1)
+          outfnam=${outfnam%-*.nc}-${date2}.nc
+
+          # determine the total size of output file     
+          outsize=$(ls -l ${fnamlist} |awk -F" " 'BEGIN { sum=0 } { sum+=$5 } END { printf "%d\n", sum }')
+
+          if [[ $outsize -le $maxsize ]]; then #concatenate
+            echo "Concatenating ... $mipera/$activity/CCCma/$modid/$expid/$ripid/$ctab/$var/gn/$vdate/$outfnam"
+            #echo  ${fnamlist} $outfnam 
+            ncrcat -h ${fnamlist} $outfnam && rm -f $fnamlist
+          else
+            echo ">>> ERROR: the total size of output file $outsize is larger than $maxsize "
+            echo ">>> Check files in $dirwork"
+            exit
+          fi
+        fi
+
+        yr1=$((yr2+1))
+      done 
+    done
+  done
+done
+
