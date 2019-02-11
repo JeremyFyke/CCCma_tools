@@ -46,9 +46,9 @@ for ctab in $ctablist; do
      *yr*) freq=yr  ; maxyear2D=200; maxyear3D=10 ;;
     *mon*) freq=mon ; maxyear2D=200; maxyear3D=10 ;;    # histoical runs covers 165 years
     *day*) freq=day ; maxyear2D=200; maxyear3D=10 ;;
-    *6hr*) freq=6hr ; maxyear2D=200; maxyear3D=10 ;;
-    *3hr*) freq=3hr ; maxyear2D=200; maxyear3D=10 ;;
-    *1hr*) freq=1hr ; maxyear2D=200; maxyear3D=10 ;;
+    *6hr*) freq=6hr ; maxyear2D=10 ; maxyear3D=10 ;;
+    *3hr*) freq=3hr ; maxyear2D=10 ; maxyear3D=10 ;;
+    *1hr*) freq=1hr ; maxyear2D=10 ; maxyear3D=10 ;;
   esac
 
   cd $dirwork/$ctab
