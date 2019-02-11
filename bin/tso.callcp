@@ -87,9 +87,9 @@ while [[ $year -le $stop_year ]]; do
     for ctab in $ctablist; do
       if [[ $varslist ]]; then
         varslist=$(echo $varslist|sed 's/^ //')
-        (pycmor.py -L -r $runid -t $ctab -d $vtabdir -k $chunk -o $dirwrk00 -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+        (pycmor.py -L -r $runid -t $ctab -d $vtabdir -k $chunk -o $dirwrk00 -v $version -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
       else
-        (pycmor.py -L -r $runid -t $ctab -d $vtabdir -k $chunk -o $dirwrk00 > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+        (pycmor.py -L -r $runid -t $ctab -d $vtabdir -k $chunk -o $dirwrk00 -v $version > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
       fi  
     done
   fi
