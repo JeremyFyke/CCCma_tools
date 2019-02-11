@@ -18,17 +18,12 @@ runid='rc3.1-pictrl'                        # The runid of the run being convert
 user='cpd103'                               # The user who did the run (not necessarily the same as the user doing the netcdf conversion)
 vtabdir=$NCCONV_DIR/tables/variable_tables  # Name of directory containing the variable tables 
 chunk='5201_5201'                           # Time chunk to process
-outpath='.'                                 # output location
+outpath='.'                                 # output location of netcdf files produced by CMOR
+version='version'                           # specify output version (final component of variable-specific output path)
 
 # Set up additional environment considerations
 . /home/$user/PRODUCTION/$runid/env_setup_file
 export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
-
-# Specify output path (this will contain the directory structure and output netcdf files produced by CMOR)
-outpath='.'
-
-# Specify output version (final component of the variable-specific output path):
-version='version'
 
 cmor_table='Amon'
 pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -v $version -c 'tas pr'
