@@ -1,12 +1,12 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_08Feb2019_21h26m24sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_12Feb2019_18h06m18sUTC.xlsx", 
     "MIP table": "EdayZ"
   }, 
   "epfy": {
     "CMOR Name": "epfy", 
     "CMOR Name, any freq": "epfy", 
-    "CCCma check": "MS TBD", 
+    "CCCma check": "Michael TBD", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -42,7 +42,7 @@
   "epfz": {
     "CMOR Name": "epfz", 
     "CMOR Name, any freq": "epfz", 
-    "CCCma check": "MS TBD", 
+    "CCCma check": "Michael TBD", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -78,7 +78,7 @@
   "hus": {
     "CMOR Name": "hus", 
     "CMOR Name, any freq": "hus", 
-    "CCCma check": "MS TBD", 
+    "CCCma check": "Michael TBD", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -114,7 +114,7 @@
   "psitem": {
     "CMOR Name": "psitem", 
     "CMOR Name, any freq": "psitem", 
-    "CCCma check": "MS TBD", 
+    "CCCma check": "Michael TBD", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -150,7 +150,7 @@
   "ta": {
     "CMOR Name": "ta", 
     "CMOR Name, any freq": "ta", 
-    "CCCma check": "MS TBD", 
+    "CCCma check": "Michael TBD", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -186,7 +186,7 @@
   "ua": {
     "CMOR Name": "ua", 
     "CMOR Name, any freq": "ua", 
-    "CCCma check": "MS TBD", 
+    "CCCma check": "Michael TBD", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -222,7 +222,7 @@
   "utendepfd": {
     "CMOR Name": "utendepfd", 
     "CMOR Name, any freq": "utendepfd", 
-    "CCCma check": "MS TBD", 
+    "CCCma check": "Michael TBD", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -258,7 +258,7 @@
   "utendnogw": {
     "CMOR Name": "utendnogw", 
     "CMOR Name, any freq": "utendnogw", 
-    "CCCma check": "N/A MS", 
+    "CCCma check": "N/A, Michael", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -294,7 +294,7 @@
   "utendogw": {
     "CMOR Name": "utendogw", 
     "CMOR Name, any freq": "utendogw", 
-    "CCCma check": "MS TBD", 
+    "CCCma check": "Michael TBD", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -330,7 +330,7 @@
   "utendvtem": {
     "CMOR Name": "utendvtem", 
     "CMOR Name, any freq": "utendvtem", 
-    "CCCma check": "MS TBD", 
+    "CCCma check": "Michael TBD", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -366,7 +366,7 @@
   "utendwtem": {
     "CMOR Name": "utendwtem", 
     "CMOR Name, any freq": "utendwtem", 
-    "CCCma check": "MS TBD", 
+    "CCCma check": "Michael TBD", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -402,7 +402,7 @@
   "va": {
     "CMOR Name": "va", 
     "CMOR Name, any freq": "va", 
-    "CCCma check": "MS TBD", 
+    "CCCma check": "Michael TBD", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -438,7 +438,7 @@
   "vtem": {
     "CMOR Name": "vtem", 
     "CMOR Name, any freq": "vtem", 
-    "CCCma check": "MS TBD", 
+    "CCCma check": "Michael TBD", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -474,7 +474,7 @@
   "wtem": {
     "CMOR Name": "wtem", 
     "CMOR Name, any freq": "wtem", 
-    "CCCma check": "MS TBD", 
+    "CCCma check": "Michael TBD", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -510,7 +510,7 @@
   "zg": {
     "CMOR Name": "zg", 
     "CMOR Name, any freq": "zg", 
-    "CCCma check": "MS TBD", 
+    "CCCma check": "Michael TBD", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
