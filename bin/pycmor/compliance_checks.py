@@ -3,7 +3,8 @@
     The functions here can be imported or it can be called from the command line.
 """
 import table_utils as tu
-import subprocess
+import subprocess, re
+from subprocess import PIPE
 
 class CMORtableError(Exception):
     """
@@ -58,10 +59,10 @@ def parse_PrePARE(output):
         or how many resulted in errors.
         
         Inputs:
-            output  (str) : output from PrePARE
+            output  (str)   : output from PrePARE
 
         Ouputs:
-            stats   (dict)
+            stats   (dict)  : dictionary containing the number of files scanned and files with errors
     """
     # initiate dict object
     stats = {}
@@ -74,7 +75,8 @@ def parse_PrePARE(output):
     rm_clrcds = re.compile(r'\x1b.*')
     
     # loop through output lines and grab stats from the stats lines
-    for line in output:
+    output_lines = output.split('\n')
+    for line in output_lines:
         if num_files_str in line:
             num_files = line.split()[-1]
         elif num_errs_str in line:
@@ -87,12 +89,46 @@ def parse_PrePARE(output):
     # store stats and return 
     stats['files_scanned']  = num_files
     stats['files_w_errs']   = num_errs
-        
+    return stats
 
 def parse_cfcheck(output):
     """
-        Take in output from cfchecks and parse it, returning the stats.
+        Take in output from cfchecks and parse it, returning the stats on errors, 
+        warnings and information messages.
+
+        Inputs:
+            output  (str)   : output from cfcheck
+
+        Outputs:
+            stats   (dict)  : dictionary containing stats that were ouput from cfcheck, specifically
+                                how many error, warning, and information messages were thrown.
     """
+    # initiate dict object
+    stats = {}
+
+    # define stat line identifiers
+    num_errs_str    = 'ERRORS detected:'
+    num_wrns_str    = 'WARNINGS given:'
+    inf_msg_str     = 'INFORMATION messages:'
+
+    # loop through output lines and grab stats
+    output_lines = output.split('\n')
+    for line in output_lines:
+        if num_errs_str in line:
+            num_errs = line.split()[-1]
+        elif num_wrns_str in line:
+            num_wrns = line.split()[-1]
+        elif inf_msg_str in line:
+            num_inf_msg = line.split()[-1]
+
+    # convert to integers and return generated dict
+    num_errs    = int(num_errs)
+    num_wrns    = int(num_wrns)
+    num_inf_msg = int(num_inf_msg)
+    stats['Errors_detected']    = num_errs
+    stats['Warnings_given']     = num_wrns
+    stats['Information_msgs']   = num_inf_msg
+    return stats
 
 def test_compliance(fls, log_f, cmip6_cmor_tables_pth='cmip6-cmor-tables/Tables'):
     """
@@ -110,14 +146,19 @@ def test_compliance(fls, log_f, cmip6_cmor_tables_pth='cmip6-cmor-tables/Tables'
     # define static strings
     file_seperator  = "\n***************************************************************************\n"
     PrePARE_head    = "PrePARE\n++++++++++\n"
-    CFchecker_head  = "\n\nCFchecker\n++++++++++++++\n"
+    CFchck_head     = "\n\nCFchecker\n++++++++++++++\n"
     stdout_head     = "......................\n        stdout        \n......................\n"
     stderr_head     = "......................\n        stderr        \n......................\n"
 
-    # init lists
-    PrePARE_errs = []
-    cfcheck_errs = []
-    cfcheck_wrns = []
+    # init stats dictionary
+    stats = {
+                'PrePARE_errs' : 
+                    { 'files' : [] },
+                'cfcheck_errs' :
+                    { 'files' : [] },
+                'cfcheck_wrns' :
+                    { 'files' : [] },
+            }
 
     # check if a single file or list of files was given
     # and create single element list if so
@@ -127,15 +168,25 @@ def test_compliance(fls, log_f, cmip6_cmor_tables_pth='cmip6-cmor-tables/Tables'
     for fl in fls:
         # PrePARE
         cmd = ['PrePARE', '--table-path', cmip6_cmor_tables_pth, fl]
-        pp_proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        (pp_stdout,pp_stderr)   = pp_proc.communicate()
-        pp_rc                   = pp_proc.returncode
+        PrePARE_proc = subprocess.Popen(cmd, stdin=PIPE, stdout=PIPE, stderr=PIPE)
+        (PrePARE_stdout,PrePARE_stderr) = PrePARE_proc.communicate()
+        PrePARE_rc                      = PrePARE_proc.returncode
 
         # cf-checker
         cmd = ['cfchecks',fl]
-        CFchck_proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        CFchck_proc = subprocess.Popen(cmd, stdin=PIPE, stdout=PIPE, stderr=PIPE)
         (CFchck_stdout,CFchck_stderr)   = CFchck_proc.communicate()
         CFchck_rc                       = CFchck_proc.returncode
+
+        # check/store information on stats
+        PrePARE_stats   = parse_PrePARE(PrePARE_stdout)
+        CFchck_stats    = parse_cfcheck(CFchck_stdout)
+        if PrePARE_stats['files_w_errs'] > 0:
+            stats['PrePARE_errs']['files'].append(fl)
+        if CFchck_stats['Errors_detected'] > 0:
+            stats['cfcheck_errs']['files'].append(fl)
+        if CFchck_stats['Warnings_given'] > 0:
+            stats['cfcheck_wrns']['files'].append(fl)
 
         # write output to log_f
         with open(log_f,'w') as f:
@@ -146,18 +197,24 @@ def test_compliance(fls, log_f, cmip6_cmor_tables_pth='cmip6-cmor-tables/Tables'
 
             # write PrePARE output
             f.write(PrePARE_head)
-            f.write("Return code: {}\n".format(pp_rc))
+            f.write("Return code: {}\n".format(PrePARE_rc))
             f.write(stdout_head)
-            f.write(pp_stdout)
+            f.write(PrePARE_stdout)
             f.write(stderr_head)
-            f.write(pp_stderr)
+            f.write(PrePARE_stderr)
 
             # write CF checker output
-            f.write(CFchecker_head)
+            f.write(CFchck_head)
             f.write("Return code: {}\n".format(CFchck_rc))
             f.write(stdout_head)
             f.write(CFchck_stdout)
             f.write(stderr_head)
             f.write(CFchck_stderr)
             f.write("\n")
+
+    # count number of files and return dictionary
+    stats['PrePARE_errs']['nfiles'] = len(stats['PrePARE_errs']['files'])
+    stats['cfcheck_errs']['nfiles'] = len(stats['cfcheck_errs']['files'])
+    stats['cfcheck_wrns']['nfiles'] = len(stats['cfcheck_wrns']['files'])
+    return stats
 
