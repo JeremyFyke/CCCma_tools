@@ -502,7 +502,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     stats   += '\tvars converted w/o exceptions:          \t{no_excpt}\n'.format(no_excpt=no_excpt)
     if test_compliance:
         stats += '\n-----------------------------------------\n'
-        stats += 'compliance stats:\n'
+        stats += 'compliance stats on output files:\n'
         stats += '\tno. output files with PrePARE errors:   {PrePARE_errs}\n'.format(PrePARE_errs=PrePARE_errs)
         stats += '\tno. output files with cfcheck errors:   {cfcheck_errs}\n'.format(cfcheck_errs=cfcheck_errs)
         stats += '\tno. output files with cfcheck warnings: {cfcheck_wrns}\n'.format(cfcheck_wrns=cfcheck_wrns)
