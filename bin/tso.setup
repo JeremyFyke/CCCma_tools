@@ -1,9 +1,11 @@
 
 NCCONV_DIR=$RUNPATH/ncconv
-[[ $(which tso.runinfo) ]] || export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:$PATH
-source activate CMOR
+if [[ -z $(which tso.runinfo) ]]; then
+  export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:$PATH
+  source ~/ords/.conda/envs/CMOR/bin/activate CMOR
+fi
 
-# create working directory
+# create massive conversion working directory (this will contain the directory tree and output netcdf files produced by CMOR)
 dirwrk00=$NCCONV_DIR/wrk00
 mkdir -p $dirwrk00
 cd $dirwrk00
