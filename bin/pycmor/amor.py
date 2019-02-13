@@ -36,7 +36,8 @@ if         machine in ['lxlp14.cccma.ec.gc.ca']:
     the reload(cccma_py), below, is necessary, otherwise the previous version will be used
     but as long as reload is used, and the lib_dir has changed, the new module version is loaded
     '''
-elif    machine in ['eccc1-ppp1', 'eccc1-ppp2']:
+#elif    machine in ['eccc1-ppp1', 'eccc1-ppp2']:
+else:
     #lib_dir = './cview2015/lib/x86_64'
     #lib_dir = '/space/hall2/sitestore/eccc/crd/ccrn/users/rja001/CMIP6_work/cview2015/lib/x86_64'
     lib_dir = '/home/ords/crd/ccrn/rja001/CMIP6_work/cview2015/lib/x86_64'

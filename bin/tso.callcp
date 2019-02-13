@@ -1,17 +1,17 @@
 #!/bin/bash -e
+# Usage: tso.callcp runid [year CMOR_tables variable in any orders]
 #
 # The runid of the run being converted
 runid=$1
 runid=${runid%/}
 
 # make sure this runid has been defined in cmip6_experiments.txt
-. tso.runinfo $runid
+. $RUNPATH/ncconv/bin/tso.runinfo $runid
 
 # interpret command line key words 
 yearlist=""
 ctablist=""
 varslist=""
-cmorlist="fx 3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day E1hr E3hr E3hrPt Eday EdayZ Efx Emon EmonZ Eyr IfxAnt IfxGre ImonAnt ImonGre LImon Lmon Oclim Oday Ofx Omon Oyr SIday SImon "
 
 if [[ $# -ge 2 ]]; then 
   shift; argslist=$@
@@ -35,12 +35,6 @@ if [[ $# -ge 2 ]]; then
 fi
 ctablist=${ctablist:=$cmorlist}
 #echo $start_year $stop_year $yearlist $varslist $ctablist
-
-# Specify local ncconv path 
-NCCONV_DIR=$RUNPATH/ncconv
-
-# Specify massive conversion path (this will contain the directory structure and output netcdf files produced by CMOR)
-dirwrk00=$NCCONV_DIR/wrk00
 
 year=$start_year
 while [[ $year -le $stop_year ]]; do
@@ -86,9 +80,9 @@ while [[ $year -le $stop_year ]]; do
     echo " Start converting ... ${runid}_${chunk} " 
     if [[ $varslist ]]; then
       varslist=$(echo $varslist|sed 's/^ //')
-      (pycmor.py -L -r $runid -t "$ctablist" -d $vtabdir -k $chunk -o $dirwrk00 -v $version -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+      (pycmor.py -L -r $runid -t "$ctablist" -d $vtabdir -k $chunk -o $dirwrk00 -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
     else
-      (pycmor.py -L -r $runid -t "$ctablist" -d $vtabdir -k $chunk -o $dirwrk00 -v $version > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+      (pycmor.py -L -r $runid -t "$ctablist" -d $vtabdir -k $chunk -o $dirwrk00                > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
     fi  
   fi
 
