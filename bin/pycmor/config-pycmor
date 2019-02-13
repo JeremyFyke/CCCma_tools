@@ -30,6 +30,8 @@ cp $NCCONV_DIR/bin/pycmor/callcp.sh .
 if [ $? -eq 1  ]; then echo 'Could not locate NCCONV_DIR. Exiting.'; exit; fi # if copying callcp.sh fails, abort
 ln -s $NCCONV_DIR/cmor_tools/cmip6-cmor-tables/ .
 ln -s $NCCONV_DIR/tables/cccma_user_input.json .
+# set version component of output file path
+python $NCCONV_DIR/bin/pycmor/set_dataset_version.py
 
 # clone in experiment table (most up-to-date master branch) and store hash in variable
 git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch
@@ -58,3 +60,4 @@ echo "You should now:"
 echo "  cd $WRK_DIR"
 echo "  source path_export.sh"
 echo "and then edit callcp.sh as needed and execute."
+

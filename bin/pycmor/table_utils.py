@@ -72,7 +72,7 @@ def mkclean_dir(dirpth):
     os.makedirs(dirpth)
 
 def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
-                    use_cmorvar_logfile=False, test_compliance=True, outpath='output'):
+                    use_cmorvar_logfile=False, test_compliance=True, outpath='output', version='version'):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:
@@ -84,6 +84,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         use_cmorvar_logfile (bool)  : if set to True, stores individual CMOR logs in 'cmor_logs' directory
         test_compliance     (bool)  : if set to True, run output files through predicted compliance pipeline
         outpath             (str)   : location where CMOR should write the output 
+        version             (str)   : last component of the pathname, indicating the version of the data
 
     Outputs:
         stderr/stdout from CMOR
@@ -143,6 +144,18 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             ts = filestat.st_ctime # local time
             shutil.move(amor.logfile,"{}_{}".format(amor.logfile, datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S')))
 
+    # create dir where input files will be moved after processing
+    cmor_files_dir = os.path.join( os.path.split(outpath.rstrip('/'))[0], 'input' )
+    if not os.path.exists(cmor_files_dir): os.makedirs(cmor_files_dir)
+    # if outpath or cmor_files_dir aren't in current dir, for user's convenience create links in current dir to them
+    cwd = os.path.normpath(os.getcwd())
+    for path in [outpath, cmor_files_dir]:
+        path = os.path.normpath(path)
+        if not os.path.exists(path): continue
+        head, tail = os.path.split(path)
+        if head != cwd and not os.path.exists(tail):
+            os.symlink(path, tail)
+
     # -- if given, limit the table data to variables in cmorvars,
     #       else consider entire table
     if cmorvars:
@@ -180,6 +193,10 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         print("Working on CMOR variable: {}".format(var))
 
         attpt_conv +=1
+
+        # store cmor_table in data structure to be used by create_user_table()
+        #   - could maybe be moved to the get_ggle_ss.py script
+        row['CMOR table'] = cmor_table
 
         #-- verify consistency with actual CMIP CMOR tables
         try:
@@ -341,7 +358,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 vardata = xr.open_dataset(file4cmor, decode_times = False)
 
                 # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath) 
+                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath, version=version) 
                 pycmor_logfile.write(setusertab_err)
 
                 # call nemo_to_cmor with args from the variable table
@@ -350,7 +367,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                              vardata,
                              str(row['units']),
                              file4cmor,
-                             str(tsvars[0]),                            # first index hard coded to deal with how optional deck operations name the variable
+                             str(tsvars[0]), # first index hard coded to deal with how optional deck operations name the variable
                              nemo_grid,
                              positive='down',
                              user_f=user_f,
@@ -400,7 +417,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # error in one variable
 
                 # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath) 
+                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath, version=version) 
                 pycmor_logfile.write(setusertab_err)
 
                 # call agcm_to_cmor with args from the variable table
@@ -461,8 +478,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
         # cleanup input files
         if os.path.exists(file4cmor):
-            cmor_files_dir = os.path.join( os.path.split(outpath.rstrip('/'))[0], 'input' )
-            if not os.path.exists(cmor_files_dir): os.makedirs(cmor_files_dir)
             os.system('mv ' + file4cmor + ' ' + cmor_files_dir)
 
     #===================================
@@ -617,7 +632,7 @@ def access_file(fn, logfile=None):
     else:
         return 0
 
-def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', outpath='output'):
+def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', outpath='output', version='version'):
     """
         Using the variable table, experiment table, and default cccma_user_input.json table
         create custom user table for this variable.
@@ -641,8 +656,8 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', ou
     pycmordir   = os.path.dirname(os.path.realpath(__file__))               # directory of running script
     err_log = ""                                                            # error log
     usertab_dir     = "user_tables"                                         # user table directory
-    user_f_output   = "cccma_{runid}_{CMORname}_user_input.json".format(    # user table filename
-                        runid=runid, CMORname=vardat['CMOR Name'])
+    user_f_output   = "cccma_{runid}_{CMORtable}_{CMORname}_user_input.json".format(    # user table filename
+                        runid=runid, CMORtable=vardat['CMOR table'], CMORname=vardat['CMOR Name'])
     user_f_output   = os.path.join(usertab_dir,user_f_output)
 
     # create dir for user json files
@@ -670,6 +685,9 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', ou
         if len(outpath) > 0:
             if not os.path.exists(outpath): os.makedirs(outpath)
             user_tab['outpath'] = outpath
+    if isinstance(version, (str, unicode)):
+        # Specify the final component of the pathname
+        if len(version) > 0: user_tab['version'] = version
 
     # write new file
     with open(user_f_output, 'w') as f:

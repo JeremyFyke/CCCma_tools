@@ -1,12 +1,12 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_04Feb2019_23h27m44sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_13Feb2019_19h07m23sUTC.xlsx", 
     "MIP table": "Ofx"
   }, 
   "areacello": {
     "CMOR Name": "areacello", 
     "CMOR Name, any freq": "areacello", 
-    "CCCma check": "Need for u & v grids as well - please comment, DY ", 
+    "CCCma check": "DY ", 
     "CCCma hist file": "1y_grid_t", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -14,7 +14,7 @@
     "CCCma diag file": "1m_grid_t", 
     "CCCma units": " m2 ", 
     "CCCma optional deck": " ", 
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5; e1t * e2t * tmask_i, area for (:,jmt), (1,:) and (imt,:) is already set to zeros); computing online is to account for the potential mask changes. 2. Post-processing: should store in each data files. ", 
+    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (only for the tracer cell, see the guide paper p3253; set key_diaar5; e1t * e2t * tmask_i, area for (:,jmt), (1,:) and (imt,:) is already set to zeros); computing online is to account for the potential mask changes. 2. Post-processing: should store in each data files. ", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -42,7 +42,7 @@
   "basin": {
     "CMOR Name": "basin", 
     "CMOR Name, any freq": "basin", 
-    "CCCma check": "DY (please comment!)", 
+    "CCCma check": "on T,U,V grids, DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -114,7 +114,7 @@
   "hfgeou": {
     "CMOR Name": "hfgeou", 
     "CMOR Name, any freq": "hfgeou", 
-    "CCCma check": "DY", 
+    "CCCma check": "zeros, DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -158,7 +158,7 @@
     "CCCma diag file": "1y_grid_t", 
     "CCCma units": " m", 
     "CCCma optional deck": "mltbyrhozero", 
-    "CCCma comment": "1. The post-processing procedure is based on the document checked by DY (set key_diaar5). 2. Post-processing: (1) thkcello * rhozero.", 
+    "CCCma comment": "1. The post-processing procedure is based on the document checked by DY (only on tracer grid, see the guide paper p3243; set key_diaar5). 2. Post-processing: (1) thkcello * rhozero.", 
     "CCCma NetCDF comment": "rhozero = 1035 kg/m3", 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -186,7 +186,7 @@
   "sftof": {
     "CMOR Name": "sftof", 
     "CMOR Name, any freq": "sftof", 
-    "CCCma check": null, 
+    "CCCma check": "on T,U,V grids, DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
