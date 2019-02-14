@@ -19,12 +19,12 @@ if [[ $# -ge 2 ]]; then
     if [[ $args == [0-9][0-9][0-9][0-9] ]]; then
       yearlist="$yearlist ${args}"
     elif [[ $args == [0-9][0-9][0-9][0-9]: ]]; then
-      start_year=${args%:*}
+      nccv_start_year=${args%:*}
     elif [[ $args == :[0-9][0-9][0-9][0-9] ]]; then
-      stop_year=${args#*:}
+      nccv_stop_year=${args#*:}
     elif [[ $args == [0-9][0-9][0-9][0-9]:[0-9][0-9][0-9][0-9] ]]; then
-      start_year=${args%:*}
-      stop_year=${args#*:}
+      nccv_start_year=${args%:*}
+      nccv_stop_year=${args#*:}
     elif [[ $cmorlist =~ $args ]]; then
       ctablist="$ctablist ${args}"
     else
@@ -34,10 +34,10 @@ if [[ $# -ge 2 ]]; then
   done
 fi
 ctablist=${ctablist:=$cmorlist}
-#echo $start_year $stop_year $yearlist $varslist $ctablist
+#echo $nccv_start_year $nccv_stop_year $yearlist $varslist $ctablist
 
-year=$start_year
-while [[ $year -le $stop_year ]]; do
+year=$nccv_start_year
+while [[ $year -le $nccv_stop_year ]]; do
   if [[ -z "$yearlist" || $yearlist =~ $year ]]; then
     chunk=${year}_${year}
 
