@@ -161,7 +161,8 @@ for ctab in $ctablist; do
 
     #concatenated chunks are ended with maxyear-fold or not (don't touch)
     if [[ $freq == mon && $var == @(zooc|so|rsdo|dissicabio|talk|dissic|dissicnat|dissi14cabio|o2|no3|phyn|phyc|chl|thetao|agessc|sf6|obvfsq|cfc12|uo|umo|cfc11|pon|detoc|vo|vmo|wo|wmo) || \
-          $freq == day && $var == @(zg|ta|hur|hus|ua|va|wap|sos|sossq|tos|tossq) ]]; then
+          $freq == day && $var == @(zg|ta|hur|hus|ua|va|wap|sos|sossq|tos|tossq|siconc|sisnthick|sispeed|sitemptop|sithick|siu|siv) || \
+          $freq == yr && $var == @(pp|sf6) ]]; then
       maxyear=$maxyear3D
     else
       maxyear=$maxyear2D
@@ -296,7 +297,7 @@ for ctab in $ctablist; do
           ncrcat -h ${fnamlist} $outfnam && rm -f $fnamlist
         else
           echo ">>> ERROR: the total size of output file $outsize is larger than $maxsize "
-          echo ">>> Check files in $dirwork"
+          echo ">>> Check files in ... $mipera/$activity/CCCma/$modid/$expid/$ripid/$ctab/$var"
           exit
         fi
       fi

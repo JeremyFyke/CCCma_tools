@@ -26,6 +26,8 @@ printf "%${char}s\n" |tr " " "~"
 #--------------------------------------------------------------------------------------------------------------
 #echo "NetCDF data on sitestore: /space/hall1/sitestore/eccc/crd/cetus3_data/CCCma_Output/$mipera/$activity/CCCma/$modid/$expid/$ripid "
 #---------------------------------------
+version=version
+version=v20190211    #this is my working version
 
 case $runid in
    # The hpcuser is who did the run (not necessarily the same as the user doing the netcdf conversion)

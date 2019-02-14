@@ -80,9 +80,9 @@ while [[ $year -le $nccv_stop_year ]]; do
     echo " Start converting ... ${runid}_${chunk} " 
     if [[ $varslist ]]; then
       varslist=$(echo $varslist|sed 's/^ //')
-      (pycmor.py -L -r $runid -t "$ctablist" -d $vtabdir -k $chunk -o $dirwrk00 -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+      (pycmor.py -L -r $runid -t "$ctablist" -d $vtabdir -k $chunk -v $version -o $dirwrk00 -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
     else
-      (pycmor.py -L -r $runid -t "$ctablist" -d $vtabdir -k $chunk -o $dirwrk00                > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+      (pycmor.py -L -r $runid -t "$ctablist" -d $vtabdir -k $chunk -v $version -o $dirwrk00                > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
     fi  
   fi
 
