@@ -1501,11 +1501,15 @@ def agcm_to_cmor(
     # For each requested axis, check that it's present in the ccc input file
     for ax in axis_dims_req:
         if ax in ['']:
-            
-            
-            stop
+            # For some requested dimensions there is no axis given. 
+            # E.g. 'typebare' has axis='' in CMIP6_coordinate.json.
+            # ccc files contain lat, lon, level, and time axes. There's nothing that corresponds to "no axis".
+            # So for the "no axis" case we can skip the comparison with axis_dims. 
+            # The next check, below, requires that any axis in the ccc file that isn't requested must have size=1.
+            # This should catch any unaccounted-for axes in the ccc file.
+            continue
         assert ax in axis_dims, 'Expected to find axis: ' + ax
-    # For each axis in the input file, check that its size is 1 if it's not a requested axis
+    # For each axis in the input ccc file, check that its size is 1 if it's not a requested axis
     for ax in axis_dims:
         if ax not in axis_dims_req:
             # If a dimension in dims isn't requested, it should have size 1.
