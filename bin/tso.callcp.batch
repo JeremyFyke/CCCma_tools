@@ -1,0 +1,21 @@
+#!/bin/bash -e
+#
+# The runid of the run being converted
+runid=$1
+runid=${runid%/}
+
+# make sure this runid has been defined in cmip6_experiments.txt
+. tso.runinfo $runid
+
+cd $dirwrk00
+batchjob=tso.callcp.batch_$runid
+sed "s/^runid=.*/runid=$runid/" < $NCCONV_DIR/bin/tso.callcp > $batchjob
+
+total_year=$((stop_year-start_year+1))
+ompthreads=44
+[[ $ompthreads -gt $total_year ]] && ompthreads=$total_year
+
+export OMP_NUM_THREADS=$ompthreads
+export PATH=$PATH:/fs/ssm/comm/eccc/all/base/20170330/all/bin
+ord_soumet $batchjob -args "$@" -shell /bin/bash -cpus 1x1x${ompthreads} -t 10800 -listing ${dirwrk00/$runid} -jn ${batchjob}
+
