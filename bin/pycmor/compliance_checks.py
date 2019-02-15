@@ -251,13 +251,13 @@ if __name__ == '__main__':
 
     #-- optional arguments
     parser.add_argument("--logfile", metavar="LOGFILE", default='compliance.log', 
-                        help="name of log file to store PrePARE and cfcheck output")
+                        help="name of log file to store PrePARE and cfcheck output. Defaults to 'compliance.log'")
     parser.add_argument("--table_path", metavar="PATH2_CMIPCMOR_TABLES", default='cmip6-cmor-tables/Tables',
-                        help="path to cmip cmor tables")
+                        help="path to cmip cmor tables. Defaults to 'cmip6-cmor-tables/Tables'")
     parser.add_argument("--list_wrns", action="store_true", default=False,
                         help="make compliance_checks.py output the list of files causing cfcheck warnings")
     parser.add_argument("--list_errs", action="store_true", default=False,
-                        help="make compliance_checks.py output the list of files causing errors (both from PrePARE and cfcheck")
+                        help="make compliance_checks.py output the list of files causing errors (both from PrePARE and cfcheck)")
 
     #===================
     # Parse CL arguments 

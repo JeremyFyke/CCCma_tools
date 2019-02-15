@@ -60,7 +60,10 @@ def get_vartab(vtabdir, cmor_table):
 
 def mkclean_dir(dirpth):
     """
-        Build clean directory
+        Build clean directory, removing old one if found
+
+        Inputs:
+            dirpath:    (str)   : directory to clean and create
     """
     # clean
     if os.path.isdir(dirpth):
