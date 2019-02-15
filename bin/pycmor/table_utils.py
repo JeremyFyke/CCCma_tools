@@ -72,7 +72,7 @@ def mkclean_dir(dirpth):
     os.makedirs(dirpth)
 
 def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
-                    use_cmorvar_logfile=False, test_compliance=True, outpath='output', version='version'):
+                    use_cmorvar_logfile=False, test_compliance=False, outpath='output', version='version'):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:

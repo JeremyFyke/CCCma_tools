@@ -1,9 +1,21 @@
+#!/usr/bin/env python
 """
     This module contains code that will be used to test for compliance with ESGF standards.
-    The functions here can be imported or it can be called from the command line.
+    The functions here can be imported or it can be called from the command line. In order to see
+    the command line arguments, run "python compliance_checks.py -h"
+
+    Classes:
+        CMORtableError
+
+    Fnctns:
+        verify_CMORtab
+        parse_PrePARE
+        parse_cfcheck
+        test_compliance
+
 """
+import argparse, os, subprocess, re
 import table_utils as tu
-import subprocess, re
 from subprocess import PIPE
 
 class CMORtableError(Exception):
@@ -26,6 +38,8 @@ def verify_CMORtab(tab_dat, CMOR_table, cmip6_cmortab_dir='cmip6-cmor-tables/Tab
             CMOR_table          (str)   : name of CMOR table to check (ex: Omon)
             cmip6_cmortab_dir   (str)   : directory containing the true CMOR tables
             full_check          (bool)  : set to true for comprehensive check of variable fields
+                                            Note: at the moment, setting this to True halts ALL conversions, due to
+                                                    mismatches in 'positive', 'ok_min_mean_abs', and 'comment'
     """
     
     # get true table values
@@ -217,4 +231,88 @@ def test_compliance(fls, log_f, cmip6_cmor_tables_pth='cmip6-cmor-tables/Tables'
     stats['cfcheck_errs']['nfiles'] = len(stats['cfcheck_errs']['files'])
     stats['cfcheck_wrns']['nfiles'] = len(stats['cfcheck_wrns']['files'])
     return stats
+
+#==============================
+# If ran from the command line
+# =============================
+if __name__ == '__main__':
+    
+    #===========================
+    # define command line parser
+    #===========================
+    parser = argparse.ArgumentParser(description="Check ESGF compliance of netcdf files.")
+    
+    #-- create mutually exclusive group, it either wants a list of files, or a directory
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("-f", "--files", metavar="FILES", nargs="+", 
+                        help="space delimited list of files to check for ESGF compliance")
+    group.add_argument("-d", "--directory", metavar="DIRECTORY", 
+                        help="directory containing files to check for ESGF compliance")
+
+    #-- optional arguments
+    parser.add_argument("--logfile", metavar="LOGFILE", default='compliance.log', 
+                        help="name of log file to store PrePARE and cfcheck output")
+    parser.add_argument("--table_path", metavar="PATH2_CMIPCMOR_TABLES", default='cmip6-cmor-tables/Tables',
+                        help="path to cmip cmor tables")
+    parser.add_argument("--list_wrns", action="store_true", default=False,
+                        help="make compliance_checks.py output the list of files causing cfcheck warnings")
+    parser.add_argument("--list_errs", action="store_true", default=False,
+                        help="make compliance_checks.py output the list of files causing errors (both from PrePARE and cfcheck")
+
+    #===================
+    # Parse CL arguments 
+    #===================
+    args = parser.parse_args()
+    logfile     = args.logfile
+    table_path  = args.table_path
+    if args.files:
+        # use list of files provided by user
+        files = args.files
+    elif args.directory:
+        # recursively find netcdf files within specified dir
+        directory = args.directory
+        files = []
+        # get filenames
+        for d,_,filenames in os.walk(directory):
+            for filename in filenames:
+                if filename.endswith('.nc'):
+                    # only consider netcdf files
+                    files.append(os.path.join(d,filename))
+    
+    #====================
+    # Test for compliance 
+    #====================
+    compliance_stats = test_compliance(files,logfile,table_path)
+
+    #==============
+    # Write summary
+    #==============
+    summary  = "\nFiles Inspected:                {}\n".format(len(files))
+    summary += "Files with PrePARE errors:      {}\n".format(compliance_stats['PrePARE_errs']['nfiles'])
+    summary += "Files with cfcheck errors:      {}\n".format(compliance_stats['cfcheck_errs']['nfiles'])
+    summary += "Files with cfcheck warnings:    {}\n".format(compliance_stats['cfcheck_wrns']['nfiles'])
+    if args.list_wrns:
+        # only try to output list if any files actually caused cfcheck warnings
+        if compliance_stats['cfcheck_wrns']['files']:
+            summary += "\nFiles causing cfcheck warnings:\n"
+            for f in compliance_stats['cfcheck_wrns']['files']:
+                summary += "\t{}\n".format(f)
+        else:
+            summary += "\nNo cfcheck warnings!\n"
+    if args.list_errs:
+        # only try to output list if any files actually caused errors
+        if compliance_stats['cfcheck_errs']['files'] or compliance_stats['PrePARE_errs']['files']:
+            summary += "\nFiles causing errors:\n"
+            if compliance_stats['cfcheck_errs']['files']:
+                summary += "\tcfcheck:\n"
+                for f in compliance_stats['cfcheck_errs']['files']:
+                    summary += "\t\t{}\n".format(f)
+            if compliance_stats['PrePARE_errs']['files']:
+                summary += "\tPrePARE:\n"
+                for f in compliance_stats['PrePARE_errs']['files']:
+                    summary += "\t\t{}\n".format(f)
+        else:
+            summary += "\nNo errors!\n"
+    summary += "\nSee {} for specifics on warnings/errors\n".format(logfile)
+    print(summary)
 
