@@ -38,7 +38,7 @@ dirwrk00=$RUNPATH/ncconv/wrk00
 dirwork=$dirwrk00/$mipera/$activity/CCCma/$modid/$expid/$ripid
 
 cd $dirwork
-[[ $ctablist ]] || ctablist=$(ls *mon *day)
+[[ $ctablist ]] || ctablist=$(ls )
 
 for ctab in $ctablist; do
   case $ctab in
@@ -56,8 +56,7 @@ for ctab in $ctablist; do
 
   for var in $varslist; do   #varloop
     cd $dirwork/$ctab/$var/gn
-    verdate=version
-    verdate=v20190211
+    verdate=$(ls )
     cd $dirwork/$ctab/$var/gn/$verdate
     fnamtype=${var}_${ctab}_${modid}_${expid}_${ripid}_gn_
     fnamlist=$(ls )

@@ -26,8 +26,8 @@ printf "%${char}s\n" |tr " " "~"
 #--------------------------------------------------------------------------------------------------------------
 #echo "NetCDF data on sitestore: /space/hall1/sitestore/eccc/crd/cetus3_data/CCCma_Output/$mipera/$activity/CCCma/$modid/$expid/$ripid "
 #---------------------------------------
+#version=v20190211    #this is my working version
 version=version
-version=v20190211    #this is my working version
 
 case $runid in
    # The hpcuser is who did the run (not necessarily the same as the user doing the netcdf conversion)
@@ -41,6 +41,7 @@ case $runid in
    rc3.1-his08) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp2 ;; 
    rc3.1-his09) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp2 ;; 
    rc3.1-his10) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp2 ;; 
+   rc3.1-hfr01) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp1 ;;
 
   rc3.1-pictrl) nccv_start_year=5201; nccv_stop_year=5400; hpcuser=cpd103; hpcmach=ppp2 ;; 
 
@@ -48,4 +49,4 @@ case $runid in
 esac
 
 # full list of CMOR tables
-cmorlist="fx 3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day E1hr E3hr E3hrPt Eday EdayZ Efx Emon EmonZ Eyr IfxAnt IfxGre ImonAnt ImonGre LImon Lmon Oclim Oday Ofx Omon Oyr SIday SImon "
+cmorlist="3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day E1hr E3hr E3hrPt Eday EdayZ Efx Emon EmonZ Eyr IfxAnt IfxGre ImonAnt ImonGre LImon Lmon Oclim Oday Ofx Omon Oyr SIday SImon "
