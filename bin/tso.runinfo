@@ -24,8 +24,8 @@ printf "%${char}s\n" |tr " " "~"
 printf "%${char}s\n" "$runinfo"
 printf "%${char}s\n" |tr " " "~"
 #--------------------------------------------------------------------------------------------------------------
-#echo "NetCDF data on sitestore: /space/hall1/sitestore/eccc/crd/cetus3_data/CCCma_Output/$mipera/$activity/CCCma/$modid/$expid/$ripid "
-#---------------------------------------
+echo "CMIP6 Dircetory tree of $runid is: $mipera/$activity/CCCma/$modid/$expid/$ripid "
+
 #version=v20190211    #this is my working version
 version=version
 

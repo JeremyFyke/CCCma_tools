@@ -7,11 +7,26 @@ runid=${runid%/}
 # make sure this runid has been defined in cmip6_experiments.txt
 . tso.runinfo $runid
 
+# interpret command line key words 
+ctablist=""
+varslist=""
+if [[ $# -ge 2 ]]; then 
+  shift; argslist=$@
+  for args in $argslist ;  do
+    if [[ $cmorlist =~ $args ]]; then
+      ctablist="$ctablist ${args}"
+    else
+      # any other input is considered to be the variable name, even a typo
+      varslist="$varslist ${args}"
+    fi
+  done
+fi
+
 cd $dirwrk00
 
-ctablist=$(ls $mipera/$activity/CCCma/$modid/$expid/$ripid -I *fx)
+[[ $ctablist ]] || ctablist=$(ls $mipera/$activity/CCCma/$modid/$expid/$ripid -I *fx)
 
 for ctab in $ctablist; do
-  echo ord_soumet $NCCONV_DIR/bin/tso.ncat -args "$runid $ctab" -shell /bin/bash -m 50G -cpus 1 -t 10800 -listing ${RUNPATH}/listings -jn tso.ncat_${runid}_$ctab
+  ord_soumet $NCCONV_DIR/bin/tso.ncat -args "$runid $ctab" -shell /bin/bash -m 5G -cpus 1 -t 10800 -listing ${RUNPATH}/listings -jn tso.ncat_${runid}_$ctab
 done
 

@@ -13,7 +13,7 @@ runid=$1
 runid=${runid%/}
 
 #get project modid expid and ensemble from cmip6_experiments.txt table
-. tso.runinfo $runid
+. $RUNPATH/ncconv/bin/tso.runinfo $runid
 
 # interpret command line key words 
 ctablist=""
