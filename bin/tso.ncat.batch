@@ -27,6 +27,6 @@ cd $dirwrk00
 [[ $ctablist ]] || ctablist=$(ls $mipera/$activity/CCCma/$modid/$expid/$ripid -I *fx)
 
 for ctab in $ctablist; do
-  ord_soumet $NCCONV_DIR/bin/tso.ncat -args "$runid $ctab" -shell /bin/bash -m 5G -cpus 1 -t 10800 -listing ${RUNPATH}/listings -jn tso.ncat_${runid}_$ctab
+  ord_soumet $NCCONV_DIR/bin/tso.ncat -args "$runid $ctab" -shell /bin/bash -m 5G -cpus 1 -t 14400 -listing ${RUNPATH}/listings -jn tso.ncat_${runid}_$ctab
 done
 

@@ -117,6 +117,7 @@ for ctab in $ctablist; do
       mdh3=$((1${mdh1}-mdh2))
     fi
 
+    #todo: how do i know if the first or the last year is missing
     date3=""
     for fnam in $(ls ${fnamtype}*.nc); do
       date1=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f1)

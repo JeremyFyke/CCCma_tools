@@ -16,5 +16,5 @@ ompthreads=44
 
 export OMP_NUM_THREADS=$ompthreads
 export PATH=$PATH:/fs/ssm/comm/eccc/all/base/20170330/all/bin
-ord_soumet $NCCONV_DIR/bin/tso.callcp -args "$@" -shell /bin/bash -m 50G -cpus 1x1x${ompthreads} -t 10800 -listing ${RUNPATH}/listings -jn tso.callcp_${runid}
+ord_soumet $NCCONV_DIR/bin/tso.callcp -args "$@" -shell /bin/bash -m 50G -cpus 1x1x${ompthreads} -t 14400 -listing ${RUNPATH}/listings -jn tso.callcp_${runid}
 
