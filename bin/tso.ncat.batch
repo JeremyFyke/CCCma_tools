@@ -1,32 +1,43 @@
-#!/bin/bash -e
+#!/bin/bash -ex
 #
-# The runid of the run being converted
-runid=$1
-runid=${runid%/}
-
-# make sure this runid has been defined in cmip6_experiments.txt
-. tso.runinfo $runid
-
-# interpret command line key words 
-ctablist=""
-varslist=""
-if [[ $# -ge 2 ]]; then 
-  shift; argslist=$@
-  for args in $argslist ;  do
-    if [[ $cmorlist =~ $args ]]; then
-      ctablist="$ctablist ${args}"
-    else
-      # any other input is considered to be the variable name, even a typo
-      varslist="$varslist ${args}"
-    fi
-  done
-fi
+#  Author: Yanjun Jiao
+#   Usage: tso.ncat.batch runid [optional yearlist, ctablist, varslist in any orders]
+#---------------------------------------------------------
+# make sure this runid is defined in cmip6_experiments.txt
+. tso.runinfo $@
 
 cd $dirwrk00
 
+echo '
+#!/bin/bash -e
+#
+. $RUNPATH/ncconv/bin/tso.runinfo $@
+
+if [[ "$BATCH_MPI_CPUS" ]]; then
+  cpus=$((OMP_NUM_THREADS-1))
+else
+  cpus=20
+fi
+
+cd $dirwrk00
 [[ $ctablist ]] || ctablist=$(ls $mipera/$activity/CCCma/$modid/$expid/$ripid -I *fx)
 
+num=0
 for ctab in $ctablist; do
-  ord_soumet $NCCONV_DIR/bin/tso.ncat -args "$runid $ctab" -shell /bin/bash -m 5G -cpus 1 -t 14400 -listing ${RUNPATH}/listings -jn tso.ncat_${runid}_$ctab
-done
+  cd $dirdata/$ctab
+  variable=$(ls )
+
+  for var in $variable; do
+    if [[ -z $varslist || $varslist =~ $var ]]; then
+      (tso.ncat $runid $ctab $var)&
+      num=$((num+1))
+      [[ $((num%cpus)) -eq 0 ]] && wait
+    fi
+  done
+done 
+wait ' > tso.ncat_${runid}
+
+ompthreads=44
+export OMP_NUM_THREADS=$ompthreads
+ord_soumet tso.ncat_${runid} -args "$@" -shell /bin/bash -m 50G -cpus 1x1x${ompthreads} -t 14400 -jn tso.ncat_${runid}
 

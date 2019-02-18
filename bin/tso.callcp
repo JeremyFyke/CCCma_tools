@@ -1,39 +1,10 @@
 #!/bin/bash -e
-# Usage: tso.callcp runid [year CMOR_tables and variables in any orders]
 #
-# The runid of the run being converted
-runid=$1
-runid=${runid%/}
-
-# make sure this runid has been defined in cmip6_experiments.txt
-. $RUNPATH/ncconv/bin/tso.runinfo $runid
-
-# interpret command line key words 
-yearlist=""
-ctablist=""
-varslist=""
-
-if [[ $# -ge 2 ]]; then 
-  shift; argslist=$@
-  for args in $argslist ;  do
-    if [[ $args == [0-9][0-9][0-9][0-9] ]]; then
-      yearlist="$yearlist ${args}"
-    elif [[ $args == [0-9][0-9][0-9][0-9]: ]]; then
-      nccv_start_year=${args%:*}
-    elif [[ $args == :[0-9][0-9][0-9][0-9] ]]; then
-      nccv_stop_year=${args#*:}
-    elif [[ $args == [0-9][0-9][0-9][0-9]:[0-9][0-9][0-9][0-9] ]]; then
-      nccv_start_year=${args%:*}
-      nccv_stop_year=${args#*:}
-    elif [[ $cmorlist =~ $args ]]; then
-      ctablist="$ctablist ${args}"
-    else
-      # any other input is considered to be the variable name, even a typo
-      varslist="$varslist ${args}"
-    fi
-  done
-fi
-ctablist=${ctablist:=$cmorlist}
+# Author: Yanjun Jiao
+#  Usage: tso.callcp runid [optional yearlist, ctablist, varslist in any orders]
+#
+# make sure this runid is defined in cmip6_experiments.txt
+. $RUNPATH/ncconv/bin/tso.runinfo $@
 
 if [[ "$BATCH_MPI_CPUS" ]]; then
   cpus=$((OMP_NUM_THREADS-1))
@@ -42,6 +13,7 @@ else
 fi
 
 #echo $nccv_start_year $nccv_stop_year $yearlist $varslist $ctablist
+[[ $ctablist ]] || ctablist=$cmorlist
 for ctab in $ctablist; do
   year=$nccv_start_year
   while [[ $year -le $nccv_stop_year ]]; do

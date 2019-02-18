@@ -1,37 +1,21 @@
 #!/bin/bash -e
 #
-# Count the number of NetCDF files in the directory
-#
-# The runid of the run being converted
-runid=$1
-runid=${runid%/}
-
-# make sure this runid has been defined in cmip6_experiments.txt
+#  Author: Yanjun Jiao
+#   Usage: tso.nccount runid [optional yearlist, ctablist, varslist in any orders]
+# Purpose: Count the number of NetCDF files in the directory
+#---------------------------------------------------------
+# make sure this runid is defined in cmip6_experiments.txt
 . tso.runinfo $runid
 
-# interpret command line key words 
-ctablist=""
-varslist=""
-if [[ $# -ge 2 ]]; then 
-  shift; argslist=$@
-  for args in $argslist ;  do
-    if [[ $cmorlist =~ $args ]]; then
-      ctablist="$ctablist ${args}"
-    else
-      # any other input is considered to be the variable name, even a typo
-      varslist="$varslist ${args}"
-    fi
-  done
-fi
+dirdata=$dirwrk00/$mipera/$activity/CCCma/$modid/$expid/$ripid
 
-dirwork=$dirwrk00/$mipera/$activity/CCCma/$modid/$expid/$ripid
-
-cd $dirwork
+cd $dirdata
 [[ $ctablist ]] || ctablist=$(ls )
+
 for ctab in $ctablist; do
   varslist=$(ls $ctab)
-  for vars in $varslist; do
-    printf "%10s%25s%5d\n" $ctab $vars $(ls $ctab/$vars/gn/version/*.nc|wc -l)
+  for var in $varslist; do
+    printf "%10s%25s%5d\n" $ctab $var $(ls $ctab/$var/gn/version/*.nc|wc -l)
   done
 done
 
