@@ -21,8 +21,8 @@ rm -f tmp*
 access nemo_mesh_mask nemo_mesh_mask_rc3.nc
 access inp ${pfx}_${inp}.nc
 
-# deptho = - e3t * tmask
-ncap2 -O -s "deptho=-e3t*tmask" nemo_mesh_mask tmp1
+# deptho = e3t * tmask
+ncap2 -O -s "deptho=e3t*tmask" nemo_mesh_mask tmp1
 
 # integral of -e3t*tmask along depth
 ncwa -N -a z -v deptho tmp1 tmp2
