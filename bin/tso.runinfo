@@ -18,15 +18,15 @@ expid=`   echo $expline|cut -d\| -f5|gawk '{print $1}'|sed 's/[! ]//g'`         
 ripid=`   echo $expline|cut -d\| -f6|gawk '{print $1}'|sed 's/[! ]//g'`             #only the first word is valid
 
 
+dirdata=$dirwrk00/$mipera/$activity/CCCma/$modid/$expid/$ripid
+printf "CMIP6 Dircetory: $mipera/$activity/CCCma/$modid/$expid/$ripid \n"
+
 runinfo=">>> RUNINFO: runid=$runid; mipera=$mipera; activity=$activity; modid=$modid; expid=$expid; ripid=$ripid;"
 char=`echo $runinfo|wc -m`
 printf "%${char}s\n" |tr " " "~"
 printf "%${char}s\n" "$runinfo"
 printf "%${char}s\n" |tr " " "~"
-#--------------------------------------------------------------------------------------------------------------
-#echo "CMIP6 Dircetory tree corresponging runid=$runid is: $mipera/$activity/CCCma/$modid/$expid/$ripid "
-dirdata=$dirwrk00/$mipera/$activity/CCCma/$modid/$expid/$ripid
-
+#-----------------------------------------------------------------------
 #version=v20190211    #this is my working version
 version=version
 
@@ -65,11 +65,11 @@ case $runid in
    rc3.1-s4509) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
    rc3.1-s4510) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
 
-   rc3.1-s7001) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-s7002) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-s7003) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
+   rc3.1-s7001) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
+   rc3.1-s7002) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
+   rc3.1-s7003) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
    rc3.1-s7004) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-s7005) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
+   rc3.1-s7005) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
    rc3.1-s7006) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
    rc3.1-s7007) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
    rc3.1-s7008) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
@@ -97,7 +97,7 @@ esac
 [[ $TRUE_HOST == *$hpcmach ]] || { echo " ERROR: Your host machine is not hpcmach=$hpcmach"; exit; }
 
 # full list of CMOR tables
-cmorlist="3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day E1hr E3hr E3hrPt Eday EdayZ Efx Emon EmonZ Eyr IfxAnt IfxGre ImonAnt ImonGre LImon Lmon Oclim Oday Ofx Omon Oyr SIday SImon "
+cmorlist="fx 3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day E1hr E3hr E3hrPt Eday EdayZ Efx Emon EmonZ Eyr IfxAnt IfxGre ImonAnt ImonGre LImon Lmon Oclim Oday Ofx Omon Oyr SIday SImon "
 
 # interpret command line list
 yearlist=""
@@ -116,7 +116,7 @@ if [[ $# -ge 2 ]]; then
     elif [[ $args == [0-9][0-9][0-9][0-9]:[0-9][0-9][0-9][0-9] ]]; then
       nccv_start_year=${args%:*}
       nccv_stop_year=${args#*:}
-    elif [[ $cmorlist =~ $args ]]; then
+    elif [[ $cmorlist =~ "$args " ]]; then
       ctablist="${args} $ctablist "
     else
       # any other input is considered to be the variable name, even a typo

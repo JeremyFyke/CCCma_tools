@@ -13,9 +13,11 @@ cd $dirdata
 [[ $ctablist ]] || ctablist=$(ls )
 
 for ctab in $ctablist; do
-  varslist=$(ls $ctab)
-  for var in $varslist; do
-    printf "%10s%25s%5d\n" $ctab $var $(ls $ctab/$var/gn/version/*.nc|wc -l)
+  variable=$(ls $ctab)
+  for var in $variable; do
+    if [[ -z $varslist || $varslist =~ "$var " ]]; then
+      printf "%10s%25s%5d\n" $ctab $var $(ls $ctab/$var/gn/version/*.nc|wc -l)
+    fi
   done
 done
 
