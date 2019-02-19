@@ -1,6 +1,6 @@
 {
 
-           "DISCLAIMER" : "PRELIMINARY DATA - THIS IS FOR INTERNAL USE FOR THE CCCMA", 
+           "DISCLAIMER" : "PRELIMINARY DATA - NOT FOR PUBLICATION. THESE DATA ARE FOR VERIFICATION!", 
 
            "_control_vocabulary_file": "CMIP6_CV.json",
            "_AXIS_ENTRY_FILE":         "CMIP6_coordinate.json",
