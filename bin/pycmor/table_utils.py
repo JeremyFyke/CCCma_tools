@@ -344,6 +344,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                              file4cmor,
                              str(tsvars[0]), # first index hard coded to deal with how optional deck operations name the variable
                              nemo_grid,
+                             row['dimensions'].split(),
                              positive='down',
                              user_f=user_f,
                              ccchistory=str(row['CCCma optional deck']),
