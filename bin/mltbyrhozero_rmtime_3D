@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+# multiply input file by rhozero (reference sea water density 1035 kg/m3 for LIM2)
+# and then remove time record from a 3D field on T grid -- DY, Feb/2019.
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+out=$3
+
+# Get CDO / TEMPORARY!
+export PATH=/fs/ssm/hpco/exp/mib002/anaconda/anaconda-4.4.0/anaconda_4.4.0_ubuntu-14.04-amd64-64/envs/cdo-1.9.0/bin:$PATH
+
+release inp
+access  inp ${pfx}_${inp}.nc
+
+# multiply rhozero
+cdo mulc,1035 inp tmp1
+
+# remove time_counter
+ncwa -O -a time_counter tmp1 tmp2
+
+# Select nav_lat, nav_lon, deptht & $inp
+ncks -O -a -v nav_lon,nav_lat,deptht,${inp} tmp2 ${pfx}_${out}
+
+release inp
+rm tmp1 tmp2
