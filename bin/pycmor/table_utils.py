@@ -218,7 +218,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             logtxt += "See below for details:\n"
             logtxt += "{}\n".format(traceback.format_exc())
             print(logtxt)
-            tbl_def_err_vars, tbl_def_err = log_err(logtxt,tbl_def_err,var,tbl_def_err_vars,pycmor_logfile)
+            cccma_tbl_def_err_vars, cccma_tbl_def_err = log_err(logtxt,cccma_tbl_def_err,var,cccma_tbl_def_err_vars,pycmor_logfile)
             continue
 
         # -- initiate CMOR log file 
