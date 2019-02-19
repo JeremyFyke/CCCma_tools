@@ -10,8 +10,8 @@
 # make sure this runid is defined in cmip6_experiments.txt
 . $RUNPATH/ncconv/bin/tso.runinfo $@
 
-# limit the maximum output file size to 3GB
-maxsize=$((3*1024*1024*1024))   
+# limit the maximum output file size to 4GB
+maxsize=$((4*1024*1024*1024))   
 
 cd $dirdata
 [[ $ctablist ]] || ctablist=$(ls )
@@ -31,7 +31,7 @@ for ctab in $ctablist; do
   variable=$(ls )
 
   for var in $variable; do
-    if [[ -z $varslist || $varslist =~ $var ]]; then
+    if [[ -z $varslist || $varslist =~ "$var " ]]; then
       cd $dirdata/$ctab/$var/gn
       verdate=$(ls )
       cd $dirdata/$ctab/$var/gn/$verdate

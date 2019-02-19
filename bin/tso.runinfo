@@ -18,15 +18,15 @@ expid=`   echo $expline|cut -d\| -f5|gawk '{print $1}'|sed 's/[! ]//g'`         
 ripid=`   echo $expline|cut -d\| -f6|gawk '{print $1}'|sed 's/[! ]//g'`             #only the first word is valid
 
 
+dirdata=$dirwrk00/$mipera/$activity/CCCma/$modid/$expid/$ripid
+printf "CMIP6 Dircetory: $mipera/$activity/CCCma/$modid/$expid/$ripid \n"
+
 runinfo=">>> RUNINFO: runid=$runid; mipera=$mipera; activity=$activity; modid=$modid; expid=$expid; ripid=$ripid;"
 char=`echo $runinfo|wc -m`
 printf "%${char}s\n" |tr " " "~"
 printf "%${char}s\n" "$runinfo"
 printf "%${char}s\n" |tr " " "~"
-#--------------------------------------------------------------------------------------------------------------
-#echo "CMIP6 Dircetory tree corresponging runid=$runid is: $mipera/$activity/CCCma/$modid/$expid/$ripid "
-dirdata=$dirwrk00/$mipera/$activity/CCCma/$modid/$expid/$ripid
-
+#-----------------------------------------------------------------------
 #version=v20190211    #this is my working version
 version=version
 

@@ -1,4 +1,4 @@
-#!/bin/bash -ex
+#!/bin/bash -e
 #
 #  Author: Yanjun Jiao
 #   Usage: tso.ncat.batch runid [optional yearlist, ctablist, varslist in any orders]
@@ -28,16 +28,16 @@ for ctab in $ctablist; do
   variable=$(ls )
 
   for var in $variable; do
-    if [[ -z $varslist || $varslist =~ $var ]]; then
+    if [[ -z $varslist || $varslist =~ "$var " ]]; then
       (tso.ncat $runid $ctab $var)&
       num=$((num+1))
       [[ $((num%cpus)) -eq 0 ]] && wait
     fi
   done
 done 
-wait ' > tso.ncat_${runid}
+wait ' > tso.ncat_parallel
 
 ompthreads=44
 export OMP_NUM_THREADS=$ompthreads
-ord_soumet tso.ncat_${runid} -args "$@" -shell /bin/bash -m 50G -cpus 1x1x${ompthreads} -t 14400 -jn tso.ncat_${runid}
+ord_soumet tso.ncat_parallel -args "$@" -shell /bin/bash -m 50G -cpus 1x1x${ompthreads} -t 14400 -jn tso.ncat_${runid}
 
