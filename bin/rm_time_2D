@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+# remove time record from a 2D field -- DY, Feb/2019.
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+out=$3
+
+# Get CDO / TEMPORARY!
+export PATH=/fs/ssm/hpco/exp/mib002/anaconda/anaconda-4.4.0/anaconda_4.4.0_ubuntu-14.04-amd64-64/envs/cdo-1.9.0/bin:$PATH
+
+release inp
+rm -f tmp1
+
+# access inp
+access inp ${pfx}_${inp}.nc
+
+# remove time_counter
+ncwa -O -a time_counter inp tmp1
+
+# Select nav_lat, nav_lon & $inp
+ncks -O -a -v nav_lon,nav_lat,${inp} tmp1 ${pfx}_${out}
+
+release inp
+rm -f tmp1
