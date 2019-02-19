@@ -16,10 +16,10 @@ import xarray as xr
 import numpy as np
 import warnings
 import traceback
+import json
 
-def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid,
-                 positive='down', user_f='cccma_user_input.json', ccchistory=None,
-                 ccccomment=None, strictfail_in = False, cmor_logfile=None):
+def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid, rowvar
+                 positive='down', user_f='cccma_user_input.json', cmor_logfile=None):
     """Read a CCCma timeseries, define grids, and pass to CMOR
 
        Inputs:
@@ -30,21 +30,22 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid,
           cccts      (str)          : filename (or fullpath) of the nemo netcdf timeseries
                                     : Note that this is only used to determine the grid stagger
           cccvar     (str)          : The CCCma variable name, as found in the cccts file.
+          rowvar     (dict)         : Contains all the columns from the spreadsheet about this variable
           nemo_grid  (xr.dataset)   : Specifies the grid ("mesh_mask") file to use
           positive   (str)          : 'up' or 'down' for fluxes
           user_f     (str)          : filename (or fullpath) of the user json file to be used by cmor
-          ccchistory (str)          : Operations on original vars to get the cccvar
-          ccccomment (str)          : Additional comments
-          strictfail (bool)         : Any warnings lead to an exception
 
       Outputs:
           CMOR output is written to stdout/stderr
           If successfull, the CMORized file will appear in the CMIP6 directory.
     """
-    nmor_types
-    global strictfail
-    strictfail = strictfail_in
-    misval = -1.e20 # Set the missing value to use for masked variable
+    misval = 1.e20 # Set the missing value to use for masked variable. This is defined by CMOR
+
+    # Create convenience variables from spreadsheet information
+    ccchistory = str(row['CCCma optional deck'])
+    ccccomment = str(row['CCCma NetCDF comment'])
+    varmeasures = str(row['cell_measures'])
+
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Load & setup CMOR tables
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -65,6 +66,8 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid,
 
     # Define user json file
     cmor.dataset_json(user_f)
+    with open(user_f,'r') as f:
+        user_tab = json.load(f)
 
     tables = []
     a = cmor.load_table("CMIP6_grids.json")
@@ -177,23 +180,48 @@ def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zva
 
     return data.isel(**retain_idx).copy()
 
-def raise_error(message, err_type = 'WARNING'):
+def check_time_bounds( tabname, cellmeas, time, time_bnds, units, calendar ):
     """
-    Raise an error or a warning with the option to allow all warnings to be exceptions
+    Check that the time_counter is within the time_counter_bnds. If it is not, then for every 'time' cell measure
+    OTHER than 'point' set the new time interval bound based on the frequency of the table (e.g. 'day', 'mon', 'yr')
     Inputs:
-        message    (str)  : A message string explaining the reason for failure
-        err_type   (str)  : Can be FATAL or WARNING
-        strictfail (bool) : If true, all warnings treated as fatal
+        tabname       (str)               : Name of the table (e.g. Omon)
+        time          (ntime array)       : Timestamps corresponding to the input file
+        time_bnds     (ntime x 2 array)   : Timebounds of the given timestamp
+        units         (str)               : The units of the reference calendar e.g. 'days since 1850-1-1 00:00:00'
+        calendar      (str)               : The type of calendar used (e.g. '365_day')
+    Output:
+        time_bnds (ntime x2 array)    : Either the original time_bnds or the new valid ones
     """
-    global strictfail
-    err_type = err_type.upper()
-    if strictfail or err_type == 'FATAL':
-        raise Exception(message)
-    elif err_type == 'WARNING':
-        warnings.warn(message)
-    else:
-        raise Exception("Unknown error type: %s in raise_error" % err_type)
-    return
+
+    # Loop through and see if all of the time bounds are correct
+    rework_time_bound = np.array(time.shape, dtype = bool)
+    rework_time_bound[:] = True
+    for t in range(len(time)):
+        # Check to see if the timestamp is within the time bound
+        if (time[t] >= time_bnds[t,0] and time[t] <= time_bnds[t,1]):
+            rework_time_bound[t] = False
+        else: # This will need to be reworked
+            rework_time_bound[t] = True
+
+    # If any of the timestamps are not within its time bound, then we need to figure out the
+    # correct interval
+    if any(rework_time_bound):
+        print("WARNING: Time bounds invalid. Resetting to middle of the time period")
+        valid_frequencies = ['day', 'mon', 'yr']
+        freq = [ f for f in valid_frequencies if f in tabname ]
+        assert freq is not None, "Time bounds can only be worked out correctly for day, mon, and yr"
+
+        #Now that we know what time period this variable should cover, we can set the time bounds in the following way:
+        # Day: Hour 00 of current day and Hour 00 of next day
+        # Month: Day 1 of current month and day 1 of next month (00 hour)
+        # Year: Day 1 of current year and day 1 of next year (00 hour)
+        for t in range(len(time)):
+            time_bnds[t,0] =
+
+
+
+
 
 if __name__ == '__main__':
     nemo_to_cmor('CMIP6_Omon.json', 'thetao', 'K', 'sc_rc2-hist_1980_2014_1m_grid_t_votemper.nc.001', 'votemper')

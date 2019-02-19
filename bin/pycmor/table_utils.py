@@ -325,6 +325,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                              nemo_grid,
                              positive='down',
                              user_f=user_f,
+                             varrow=row,
                              ccchistory=str(row['CCCma optional deck']),
                              ccccomment=str(row['CCCma NetCDF comment']),
                              cmor_logfile=cmor_logfile

@@ -4,6 +4,7 @@ Module defining various types used by the NEMO portion of pycmor.
 
 import xarray as xr
 import numpy as np
+import cftime
 
 class nmor_var( object ):
     """
@@ -175,11 +176,11 @@ class nmor_var( object ):
         """
         Figure out which mask to use and set masked places to misval
         Inputs:
-            self                (nmor_self)    : nmor selfiable that has already been loaded
+            self               (nmor_self)   : nmor selfiable that has already been loaded
             nemo_grid          (xarray data) : Contains nemo grid from mesh_mask file
             misval             (real)        : Missing value to use for masked fields
         Outputs:
-            self_masked         (real)        : Array with masked value set to misval
+            self_masked        (real)        : Array with masked value set to misval
         """
         if   self[field_type] == 'timeseries':
             return self
@@ -208,6 +209,8 @@ class nmor_var( object ):
         """
         Returns the lat,lon of the boundaries of the every point in lat/lon. See ncconv/docs for a more detailed
         description
+        Inputs:
+            grid (xarray data) : contains all the model metrics, usually a 'mesh_mask' file 
         """
 
         # Set the correct name for the lat/lon variable to use
@@ -290,6 +293,31 @@ class nmor_var( object ):
             vertices_longitude[i,j,3] = lons[i,   j] - 2*dlon
 
         return vertices_latitude, vertices_longitude
+
+    def shift_time_origin( self, new_units, new_calendar )
+    """
+        Sets a new time variable within this nmor_var type that that corresponds to a given time origin and calendar
+        Inputs:
+            new_units (str) : The units of the reference calendar e.g. 'days since 1850-1-1 00:00:00'
+            new_calendar  (str) : The type of calendar used (e.g. '365_day')
+            Note: Both of these arguments need to be parseable by cftime
+        Outputs:
+            self.shifted_time        (ntime array)     !< The actual timestamps in the units and calendar
+                                                       !! defined by the inputs
+            self.shifted_time_bounds (ntime x 2 array) !< The timebounds in the units and calendar defined
+                                                       !! by the inputs
+    """
+        original_units    = self.vardata['time_counter'].units
+        original_calendar = self.vardata['time_counter'].calendar
+
+        # First convert to a cftime datetime object, then convert back into an actual number
+        self.shifted_time = cftime.date2num(
+                cftime.num2date(self.vardata['time_counter'], original_units, original_calendar),
+                new_units, new_calendar)
+        # Do the same for the time bounds
+        self.shifted_time_bnds = cftime.date2num(
+                cftime.num2date(self.vardata['time_counter_bnds'], original_units, original_calendar),
+                new_units, new_calendar)
 
     def __init__(self, vardata, filename, cccvar):
         """
