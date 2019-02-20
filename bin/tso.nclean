@@ -1,47 +1,28 @@
 #!/bin/ksh -e
 #
-#   Usage: tso.nclean runid [CMOR_table ... vars ...]
-
-# Purpose: clean up NetCDF files on disk 
-#
-runid=$1
-runid=${runid%/}
-
-#get project modid expid and ensemble from cmip6_experiments.txt table
-. tso.runinfo $runid
-
-# interpret command line key words 
-ctablist=""
-varslist=""
-if [[ $# -ge 2 ]]; then 
-  shift; argslist=$@
-  for args in $argslist ;  do
-    if [[ $cmorlist =~ $args ]]; then
-      ctablist="$ctablist ${args}"
-    else
-      # any other input is considered to be the variable name, even a typo
-      varslist="$varslist ${args}"
-    fi
-  done
-fi
-
+#  Author: Yanjun Jiao
+#   Usage: tso.nclean runid [optional yearlist, ctablist, varslist in any orders]
+# Purpose: Clean up NetCDF files on disk 
+#---------------------------------------------------------
+# make sure this runid is defined in cmip6_experiments.txt
+. tso.runinfo $@
 #-------------------------------------------------------
 # usually, nothing needs to be changed beyond this point
-dirwork=$RUNPATH/ncconv/wrk00/$mipera/$activity/CCCma/$modid/$expid/$ripid
-
-cd $dirwork
+cd $dirdata
 fnamtype=${modid}_${expid}_${ripid}_gn
 
 fnamlist=""
 if [[ $ctablist ]]; then
   for ctab in $ctablist; do
-    fnam=$(find $ctab -type f -name "*_${ctab}_${fnamtype}_*.nc")
-    fnamlist="$fnamlist $fnam"
-  done
-elif [[ $varslist ]]; then
-  for var in $varslist; do
-    fnam=$(find ./*/$var -type f -name "${var}_*_${fnamtype}_*.nc") 
-    fnamlist="$fnamlist $fnam"
+    if [[ $varslist ]]; then
+      for var in $varslist; do
+        fnam=$(find ./$ctab/$var -type f ! -name "${var}_*_${fnamtype}_*.nc") 
+        fnamlist="$fnamlist $fnam"
+      done
+    else
+      fnam=$(find $ctab -type f ! -name "*_${ctab}_${fnamtype}_*.nc")
+      fnamlist="$fnamlist $fnam"
+    fi
   done
 else
   fnamlist=$(find . -type f ! -name "*_${fnamtype}_*[0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9]*.nc" -a ! -name "*_fx_${fnamtype}.nc" )

@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_12Feb2019_18h06m18sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_20Feb2019_17h51m03sUTC.xlsx", 
     "MIP table": "Oclim"
   }, 
   "difmxybo": {
@@ -1158,7 +1158,7 @@
   "zfullo": {
     "CMOR Name": "zfullo", 
     "CMOR Name, any freq": "zfullo", 
-    "CCCma check": null, 
+    "CCCma check": "Provide??? DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -1194,7 +1194,7 @@
   "zhalfo": {
     "CMOR Name": "zhalfo", 
     "CMOR Name, any freq": "zhalfo", 
-    "CCCma check": null, 
+    "CCCma check": "Provide??? DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 

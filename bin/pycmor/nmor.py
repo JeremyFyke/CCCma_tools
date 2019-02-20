@@ -77,6 +77,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid, c
     # grid information
     dr = nmor_var(vardata, cccts, cccvar, cmor_dims)
     dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var)
+    dr.apply_mask(nemo_grid, misval)
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Define grid & variable using CMOR table properties

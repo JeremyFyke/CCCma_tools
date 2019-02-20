@@ -1,4 +1,7 @@
 {
+
+           "DISCLAIMER" : "PRELIMINARY DATA - NOT FOR PUBLICATION. THESE DATA ARE FOR VERIFICATION!", 
+
            "_control_vocabulary_file": "CMIP6_CV.json",
            "_AXIS_ENTRY_FILE":         "CMIP6_coordinate.json",
            "_FORMULA_VAR_FILE":        "CMIP6_formula_terms.json",
