@@ -215,7 +215,7 @@ def test_compliance(fls, log_f, cmip6_cmor_tables_pth='cmip6-cmor-tables/Tables'
             stats['cfcheck_wrns']['files'].append(fl)
 
         # write output to log_f
-        with open(log_f,'w') as f:
+        with open(log_f,'a') as f:
             # write seperator 
             f.write(file_seperator)
             f.write(fl)
@@ -290,6 +290,10 @@ if __name__ == '__main__':
                 if filename.endswith('.nc'):
                     # only consider netcdf files
                     files.append(os.path.join(d,filename))
+    # clean old log file if one exists
+    if os.path.isfile(logfile):
+        print("Warning: cleaning old logfile {}".format(logfile))
+        os.remove(logfile)
     
     #====================
     # Test for compliance 
