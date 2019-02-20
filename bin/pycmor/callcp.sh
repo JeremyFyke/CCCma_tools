@@ -26,7 +26,7 @@ version='v20190213'
 export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
 
 cmor_table='Amon'
-pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -v $version -c 'tas pr'
+pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -v $version -c 'tas pr psl uas vas'
 
 cmor_table='Omon'
 pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -v $version -c 'tos ph zostoga'
