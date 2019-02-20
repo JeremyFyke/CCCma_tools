@@ -70,7 +70,8 @@ class nmor_var( object ):
         if self.has_t: # Store the number of time variables
             self.ntime = len(self.vardata.time_counter.values)
         else: # Remove the time_counter dimension
-            self.vardata = self.vardata.squeeze('time_counter')
+            if 'time_counter' in self.vardata.coords:
+                self.vardata = self.vardata.squeeze('time_counter')
 
         # Determine what type of variable this is (2d, 3d, x-section, y-section, timeseries, static)
         field_type = None
