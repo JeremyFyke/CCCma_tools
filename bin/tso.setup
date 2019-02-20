@@ -11,8 +11,10 @@ mkdir -p $dirwrk00
 cd $dirwrk00
 
 if [[ -d cmip6_experiments ]]; then
-  cd cmip6_experiments
-  git pull git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git > /dev/null 2>&1
+  :
+  # don't overwrite user's table
+  #cd cmip6_experiments
+  #git pull git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git > /dev/null 2>&1
 else
   # clone in experiment table (most up-to-date master branch)
   git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch

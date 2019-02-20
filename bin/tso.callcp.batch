@@ -1,21 +1,20 @@
 #!/bin/bash -e
 #
-# The runid of the run being converted
-runid=$1
-runid=${runid%/}
-
-# make sure this runid has been defined in cmip6_experiments.txt
-. tso.runinfo $runid
+# Author: Yanjun Jiao
+#  Usage: tso.callcp.batch runid [optional yearlist, ctablist, varslist in any orders]
+#
+# make sure this runid is defined in cmip6_experiments.txt
+. tso.runinfo $@
 
 cd $dirwrk00
-batchjob=tso.callcp.batch_$runid
-sed "s/^runid=.*/runid=$runid/" < $NCCONV_DIR/bin/tso.callcp > $batchjob
 
-total_year=$((stop_year-start_year+1))
+total_year=$((nccv_stop_year-nccv_start_year+1))
+# The maximum OMP threads can be used are 44 on each ppp node; The maximum memory per node is 256GB
 ompthreads=44
-[[ $ompthreads -gt $total_year ]] && ompthreads=$total_year
+[[ $total_year -lt $ompthreads ]] && ompthreads=$total_year
+memory=$((ompthreads*4))
 
 export OMP_NUM_THREADS=$ompthreads
-export PATH=$PATH:/fs/ssm/comm/eccc/all/base/20170330/all/bin
-ord_soumet $batchjob -args "$@" -shell /bin/bash -cpus 1x1x${ompthreads} -t 10800 -listing ${dirwrk00/$runid} -jn ${batchjob}
+#export PATH=$PATH:/fs/ssm/comm/eccc/all/base/20170330/all/bin
+ord_soumet $NCCONV_DIR/bin/tso.callcp -args "$@" -shell /bin/bash -m ${memory}G -cpus 1x1x${ompthreads} -t 14400 -jn tso.callcp_${runid}
 
