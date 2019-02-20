@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_04Feb2019_16h58m15sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_20Feb2019_17h51m03sUTC.xlsx", 
     "MIP table": "Oclim"
   }, 
   "difmxybo": {
@@ -402,16 +402,16 @@
   "diftrelo2d": {
     "CMOR Name": "diftrelo2d", 
     "CMOR Name, any freq": "diftrelo2d", 
-    "CCCma check": null, 
-    "CCCma hist file": null, 
+    "CCCma check": "DY", 
+    "CCCma hist file": "1m_grid_w", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
-    "CCCma diag file": null, 
-    "CCCma units": null, 
-    "CCCma optional deck": null, 
-    "CCCma comment": null, 
-    "CCCma NetCDF comment": null, 
+    "CCCma TS var name": "soleahtw", 
+    "CCCma diag file": "1m_grid_w", 
+    "CCCma units": "m2 s-1", 
+    "CCCma optional deck": "meanm2y", 
+    "CCCma comment": "1. Post-processing: 1m -> 1y ", 
+    "CCCma NetCDF comment": "Do not change in time.", 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
     "long_name": "Ocean Tracer Epineutral Laplacian Diffusivity", 
@@ -1158,7 +1158,7 @@
   "zfullo": {
     "CMOR Name": "zfullo", 
     "CMOR Name, any freq": "zfullo", 
-    "CCCma check": null, 
+    "CCCma check": "Provide??? DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -1194,7 +1194,7 @@
   "zhalfo": {
     "CMOR Name": "zhalfo", 
     "CMOR Name, any freq": "zhalfo", 
-    "CCCma check": null, 
+    "CCCma check": "Provide??? DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
