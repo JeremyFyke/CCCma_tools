@@ -46,19 +46,20 @@ else:
         acrnrja@lxlp14:/usr/local/cview2015/lib/x86_64$ rsync -tpu cccma_py.so rja001@sci-eccc-in.science.gc.ca:/space/hall2/sitestore/eccc/crd/ccrn/users/rja001/CMIP6_work/cview2015/lib/x86_64
     At some point will update ncconv repo to include the source code for cccma_py, which Bill Bird sent to me. (Jan 2019)
     '''
-assert lib_dir is not None, 'Need to specify location of cccma_py module for machine=' + machine
-if lib_dir not in sys.path: 
-    sys.path += [lib_dir]
-l = [s for s in sys.path if 'cview' in s]
-assert len(l) == 1, 'Is the correct path to cccma_py specified?'  # don't want multiple paths to cccma_py hanging around
-import cccma_py
-print 'Using cccma_py version: ' + cccma_py.__file__
+try:
+    assert os.path.exists(lib_dir), 'Need to specify location of cccma_py module for machine=' + machine
+    if lib_dir not in sys.path: 
+        sys.path += [lib_dir]
+    l = [s for s in sys.path if 'cview' in s]
+    assert len(l) == 1, 'Is the correct path to cccma_py specified?'  # don't want multiple paths to cccma_py hanging around
+    import cccma_py
+except:
+    pass
 ###############################################################################
 # Stuff for error logging
 
 # Default location and name for logfile (but the calling script could change it if desired)
 logfile_dir = './amor_logs'
-if not os.path.isdir(logfile_dir): os.makedirs(logfile_dir) 
 logfile = 'amor.log'    # default name for logfile
 logfile = os.path.join(logfile_dir, logfile) # full path to logfile
 
@@ -82,6 +83,8 @@ def msg(w, excep=False):
         # Append to logfile.
         # If we don't want to see the results of previous calls, the calling 
         # program can remove the logfile.
+        if not os.path.isdir(logfile_dir): os.makedirs(logfile_dir)
+        #logfile_path = os.path.join(logfile_dir, logfile)
         with open(logfile, 'a') as f:
             f.write(w + '\n')
     if excep:
@@ -371,14 +374,15 @@ def get_requested_levels(d_json):
     '''
     d_coord = d_json['axis_entry']
     d_levs_req = {}
-    l_lev_type = sorted( [gn for gn in d_coord if d_coord[gn]['axis'] in ['Z']] )
+    l_lev_type = sorted( [gn for gn in d_coord if d_coord[gn]['axis'] in ['Z']] ) 
+    # Entries of l_lev_type seem to correspond to the 'label' attribute of 'grids' items in the dreq
     for gn in l_lev_type:
         
-        levs_req         = d_coord[gn]['requested']
-        levs_req_bnds     = d_coord[gn]['requested_bounds']
+        levs_req        = d_coord[gn]['requested']
+        levs_req_bnds   = d_coord[gn]['requested_bounds']
         levs_val        = d_coord[gn]['value']
-        levs_units         = d_coord[gn]['units']
-        levs_type          = d_coord[gn]['long_name']
+        levs_units      = d_coord[gn]['units']
+        levs_type       = d_coord[gn]['long_name']
 
         if not True:
             print gn, len(levs_req), len(levs_req_bnds), len(levs_req) == len(levs_req_bnds)
@@ -388,12 +392,19 @@ def get_requested_levels(d_json):
 
         levs = None
         if levs_req not in ['']:
+            # json file provides a list of requested levels
             assert len(levs_req) > 0
             levs = [float(s) for s in levs_req]
         elif levs_val not in ['']:
+            # json file provides a single value for a requested level
+            # (why they couldn't just put this in the same list as the case of >1 requested level...)
             if gn in ['p840']: 
                 if levs_val == 'm': levs_val = '840' # presume this is an error in the json tables (26jan.19)
             levs = [float(levs_val)]
+        else:
+            # no specific levels are requested
+            # this occurs when the request applies to a type of level, e.g. AGCM model levels, for which specific values can't be given
+            levs = []
         if levs is not None:
             d_levs_req[str(gn)] = {'levels' : np.array(levs), 'units' : levs_units, 'type' : levs_type}
             
@@ -478,12 +489,20 @@ d_model = {
           h41="  885"; h42="  902"; h43="  916"; h44="  930"; h45="  944";
           h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
             ''')
-        ,    'p_min'            : 1.    # lowest pressure (units: hPa) that the model can provide
+        ,   'alevel units'  : '1'
+        ,   'p_min'         : 1. # lowest pressure (units: hPa) that the model can provide
             # Specific type of model levels (to map requested levels to actual levels):
         ,   'd_levs_req2out' : {
                 'alevel'        : 'alternate_hybrid_sigma'
             ,   'alevhalf'      : 'alternate_hybrid_sigma_half'
             }
+            
+            # soil depth
+        ,   'sdepth'        : np.array([ 0.5, 1.0, 1.5 ]) # made-up values, fix later (13feb.19)
+        ,   'sdepth units'  : 'm'
+        
+        
+
         }
         # Date at which the model starts running
     ,   'model_start'   : {'year' : 1, 'month' : 1, 'day' : 1}
@@ -641,10 +660,20 @@ def agcm_to_cmor(
     
     # Get info (levels, units) about requested level sets.
     # d_levs_req will contain requested levels for level sets that have specific requested levels. 
-    # (Model levels don't have specific requested levels.)
     # Will need this to check that the requested levels are all present and to subset the 
     # ccc file data to retain only the requested levels.  
+    # For level types that don't have specific requested levels (e.g. model levels), d_lev_req
+    # will still have an entry, but its 'levels' array will be empty.
     d_levs_req = get_requested_levels( d_table['CMIP6_coordinate'] )
+    
+    
+    if not True:
+        l = [gn for gn in d_levs_req if len(d_levs_req[gn]['levels']) == 0]
+        l.sort()
+        for s in l: 
+            d = d_levs_req[s]
+            print str('%-30s %-60s %-20s'  % (s, d['type'], d['units'])), d['levels']
+        stop
     
 
     '''
@@ -712,6 +741,8 @@ def agcm_to_cmor(
     #             store out of band information.
     sort_vars = True
     ###########################################################################
+    assert cccma_py, 'Need to import cccma_py module to load ccc format files'
+    msg('Using cccma_py version: ' + cccma_py.__file__)
 
     # Open ccc file ("ccc" = CCCma binary format)
     f = cccma_py.open(filepath, always_use_superlabels, sort_vars)
@@ -826,8 +857,33 @@ def agcm_to_cmor(
     we submitted after allowing for spinup, not the first year of the model run. If so, this can be accomplished by relabelling
     the date stamps obtained from the ccc files. relabel_model_years=True does this. But we decided (16 Jan 2019) to NOT do this
     for our CMIP6 output since there's no need for it and it could potentially cause confusion down the road. 
+
+    13 Feb 2019 update: we decide the ref date will be specific in the static table. Use option get_ref_date_from_static_table = True
+    for this. In future make this the only option. Note, here I convert the ref string to a dict, d_ref, and eventually back again.
+    This is because I implemented the model_time (mt) module before we decided cftime would be used for everything. At some future
+    point the code could be simplified by just using cftime directly here. For now I'll keep using the model_time module (which is 
+    just cftime under the hood as long as mt.use_cftime = True) because it's tested and works. 
     '''
-    d_ref = {'year' : 1850, 'month' : 1, 'day' : 1}    
+    get_ref_date_from_static_table = not True
+    if get_ref_date_from_static_table:
+        # get ref date from static table (the user_f file)
+        ref_date = str(d_user_f['#ref_date'])
+        # ref_date should be a string of the form 'days since 1850-01-01 0:0:0.0'.
+        # parse this string to make dict d_ref giving the date
+        s0 = 'days since '
+        assert ref_date.startswith(s0)
+        ymd, hms = ref_date.strip(s0).split()
+        ymd = ymd.split('-')
+        ymd = [int(s) for s in ymd]
+        hms = hms.split(':')
+        hms = [int(s) for s in hms[:2]] + [float(s) for s in hms[2:]]
+        l = ['year', 'month', 'day', 'hour', 'minute', 'second']
+        assert l == mt.date_order
+        ymdhms = ymd + hms
+        d_ref = {s : ymdhms[m] for m,s in enumerate(l)}
+        ref_date0 = ref_date
+    else:
+        d_ref = {'year' : 1850, 'month' : 1, 'day' : 1}
         
     # Make string indicating the reference date, e.g. 'days since 1850-01-01 12:0:0.0'.
     # It's formatted in the same way as the cdtime module uses when it prints a date, since CMOR seems to understand this format.
@@ -837,10 +893,13 @@ def agcm_to_cmor(
     mt.date_check(d_ref)
     ref_date = str('%i-%i-%i %i:%i:%.1f' % tuple([d_ref[s] for s in mt.date_order]))
     ref_date_str = time_output + ' since ' + ref_date
+    
+    if get_ref_date_from_static_table:
+        # ensure that ref date in static table was decoded correctly by making sure we get the same string back
+        assert ref_date_str == ref_date0, 'ref date string mismatch: ' + ref_date_str + ', ' + ref_date0
 
     #msg('Using reference date:  {' + mt.date_print(d_ref, return_str=True) + '}')
     msg( 'Using reference date: ' + ref_date )
-
     
     if relabel_model_years:
         # model_year_offset = the model year that will be treated as year zero.
@@ -1447,8 +1506,16 @@ def agcm_to_cmor(
         msg('\n'.join(lw))
     # For each requested axis, check that it's present in the ccc input file
     for ax in axis_dims_req:
+        if ax in ['']:
+            # For some requested dimensions there is no axis given. 
+            # E.g. 'typebare' has axis='' in CMIP6_coordinate.json.
+            # ccc files contain lat, lon, level, and time axes. There's nothing that corresponds to "no axis".
+            # So for the "no axis" case we can skip the comparison with axis_dims. 
+            # The next check, below, requires that any axis in the ccc file that isn't requested must have size=1.
+            # This should catch any unaccounted-for axes in the ccc file.
+            continue
         assert ax in axis_dims, 'Expected to find axis: ' + ax
-    # For each axis in the input file, check that its size is 1 if it's not a requested axis
+    # For each axis in the input ccc file, check that its size is 1 if it's not a requested axis
     for ax in axis_dims:
         if ax not in axis_dims_req:
             # If a dimension in dims isn't requested, it should have size 1.
@@ -1529,7 +1596,7 @@ def agcm_to_cmor(
             assert ad.shape[dim] == len(g)
             continue
 
-        if        dn in ['latitude']:        
+        if        dn in ['latitude']:
     
             b = get_bounds(g, -90, 90) # need to replace with proper bounds for Gaussian grid
             d = {
@@ -1538,7 +1605,6 @@ def agcm_to_cmor(
             ,   'coord_vals'        : g
             ,   'cell_bounds'       : b
             }
-            #axis_ids += [cmor.axis(**d)]
             d_cmor_axis[dn] = cmor.axis(**d)
             axis_ids += [ d_cmor_axis[dn] ]
             
@@ -1551,7 +1617,6 @@ def agcm_to_cmor(
             ,   'coord_vals'        : g
             ,   'cell_bounds'       : b
             }
-            #axis_ids += [cmor.axis(**d)]
             d_cmor_axis[dn] = cmor.axis(**d)
             axis_ids += [ d_cmor_axis[dn] ]
             
@@ -1573,7 +1638,12 @@ def agcm_to_cmor(
             if level_set in d_levs_req2out: 
                 level_set = d_levs_req2out[level_set]
 
+            # Get list of level sets for which specific levels are requested (e.g. pressure level sets)
+            requested_level_sets = [gn for gn in d_levs_req if len(d_levs_req[gn]['levels']) > 0]
+
             if dn_req in model_levels_req:
+                # Requested levels are AGCM model levels or model half levels.
+                #
                 # Since the data are requested on model levels, assume that the full set of levels 
                 # in the input file can be used in the output file.
                 #
@@ -1588,6 +1658,9 @@ def agcm_to_cmor(
                     msg('MODEL LEVELS: BOUNDS NOT YET CORRECT, FIX LATER (25 JAN 2019)')
                     if g[-1] >= 1: g[-1] = .999
                     b = get_bounds(g, 0, 1.) 
+                    
+                model_level_units = d_model[model]['resolution'][dn_req + ' units']
+                assert dv['level_units'] == model_level_units
                 
                 d = {
                     'table_entry'   : level_set
@@ -1595,8 +1668,6 @@ def agcm_to_cmor(
                 ,   'coord_vals'    : g
                 ,   'cell_bounds'   : b
                 }
-                #cmor_lev = cmor.axis(**d)
-                #axis_ids += [cmor_lev]
                 d_cmor_axis[dn] = cmor.axis(**d)
                 axis_ids += [ d_cmor_axis[dn] ]
                 
@@ -1649,20 +1720,17 @@ def agcm_to_cmor(
                 else:
                     assert False, 'Unknown type of model level: ' + level_set
 
-                
-                                
             
-            #elif len( d_levs_req[level_set]['levels'] ) > 1: --> WRONG, the level set could be a single level
-                # If more than a single level is requested in level_set, we end up here. 
-
-
-            else:
-                # If not using model levels, then it must be a specific set of requested levels (e.g. a pressure levels set). 
-                assert level_set in d_levs_req
-                
+            elif dn_req in requested_level_sets:
+                # Requested levels are a specific set, i.e. the values of the requested levels are given in the data request
+                # (e.g. pressure levels).
+                #
                 # Check that a requested set of levels is present (e.g. 'plev19', a set of 19 pressure levels).
                 # Extract the required levels.
                 # Quick ref for CMIP6 pressure level sets: https://www.earthsystemcog.org/site_media/projects/wip/CMIP6_pressure_levels.pdf
+                
+                assert level_set in d_levs_req
+                assert len(d_levs_req[level_set]['levels']) > 0
 
                 msg('Extracting level set: ' + level_set)
                 
@@ -1745,10 +1813,58 @@ def agcm_to_cmor(
                 ,   'units'         : gr_units
                 ,   'coord_vals'    : g
                 }
-                #axis_ids += [cmor.axis(**d)]
                 d_cmor_axis[dn] = cmor.axis(**d)
                 axis_ids += [ d_cmor_axis[dn] ]
 
+            else:
+                # Levels are not a specific set (like pressure levels) and are not AGCM model levels. 
+
+                assert level_set in d_levs_req
+                assert len(d_levs_req[level_set]['levels']) == 0
+                assert level_set == dn_req
+
+                if not True:
+                    print
+                    print requested_level_sets
+                    print 
+                    print sorted(d_levs_req.keys(), key=str.lower)
+                    print d_levs_req['height2m']
+                    
+                    print level_set
+                    print d_levs_req[level_set]
+                    
+                if dn_req in ['sdepth', 'snowdepth']:
+                    # 13feb.19: 'snowdepth' not tested yet since there are no requested variables in the current 
+                    # google spreadsheet that use this dimension.
+                    
+                    gm = d_model[model]['resolution'][dn_req]
+                    gm_units = d_model[model]['resolution'][dn_req + ' units']
+                    
+                    assert len(gm) == len(g)
+                    assert gm_units == dv['level_units'] # earlier we set dv['level_units'] = the requested units
+                    
+                    print gm_units
+                    print gm
+
+                    if True:
+                        # TEMPORARY - PUT IN CORRECT BOUNDS LATER (13feb.19)
+                        msg('LEVELS BOUNDS NOT YET CORRECT, FIX LATER (13 FEB 2019), LEVELS TYPE: ' + dn_req)
+                        b = get_bounds(gm, gm.min()*.9, gm.max()*1.1) 
+                    
+                    d = {
+                        'table_entry'   : level_set
+                    ,   'units'         : gm_units
+                    ,   'coord_vals'    : gm
+                    ,   'cell_bounds'   : b
+                    }
+                    d_cmor_axis[dn] = cmor.axis(**d)
+                    axis_ids += [ d_cmor_axis[dn] ]
+                
+                else:
+                    assert False, level_set
+                    
+                
+        
         
         elif    dn in ['time']:
     
@@ -1792,7 +1908,6 @@ def agcm_to_cmor(
             ,   'coord_vals'        : g
             ,   'cell_bounds'       : b
             }
-            #axis_ids += [cmor.axis(**d)]
             d_cmor_axis[dn] = cmor.axis(**d)
             axis_ids += [ d_cmor_axis[dn] ]
             
