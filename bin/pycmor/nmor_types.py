@@ -310,8 +310,8 @@ class nmor_var( object ):
 
         return vertices_latitude, vertices_longitude
 
-    def shift_time_origin( self, new_units, new_calendar )
-    """
+    def shift_time_origin( self, new_units, new_calendar ):
+        """
         Sets a new time variable within this nmor_var type that that corresponds to a given time origin and calendar
         Inputs:
             new_units (str) : The units of the reference calendar e.g. 'days since 1850-1-1 00:00:00'
@@ -322,7 +322,7 @@ class nmor_var( object ):
                                                        !! defined by the inputs
             self.shifted_time_bounds (ntime x 2 array) !< The timebounds in the units and calendar defined
                                                        !! by the inputs
-    """
+        """
         original_units    = self.vardata['time_counter'].units
         original_calendar = self.vardata['time_counter'].calendar
 

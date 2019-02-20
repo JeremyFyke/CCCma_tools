@@ -18,7 +18,7 @@ import warnings
 import traceback
 import json
 
-def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar
+def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
                  positive='down', user_f='cccma_user_input.json', cmor_logfile=None):
     """Read a CCCma timeseries, define grids, and pass to CMOR
 
@@ -119,7 +119,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar
     # Time axis
     if dr.has_t:
         itime = cmor.axis(table_entry='time',
-                          units=dr.vardata.time_counter.units)
+                          units=user_tab['#time_axis_origin'])
         axes.append(itime)
 
     if dr.has_z:
@@ -141,7 +141,6 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar
 
     if ccccomment == "None": ccccomment = None                      # needed incase a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
-    print(axes)
     varid = cmor.variable(cmorvar, units, axes, positive=positive,
                           original_name=cccvar, history=ccchistory,
                           comment=ccccomment, missing_value=misval)
@@ -150,10 +149,12 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Arguments are slightly different if we are writing a static 'fixed' field or a time-varying one
     if dr.has_t:
+        # Shift the time bounds to the correct time origin and calendar
+        dr.shift_time_origin( user_tab['#time_axis_origin'], user_tab['calendar'] )
         for i in range(dr.ntime):
             vardat = dr.vardata[cccvar][i,...].values
             blist=[(dr.shifted_time_bnds[i][0], dr.shifted_time_bnds[i][1])]
-            cmor.write(varid, vardat, 1, time_vals=dr.shifted_time.values[i], time_bnds=blist)
+            cmor.write(varid, vardat, 1, time_vals=dr.shifted_time[i], time_bnds=blist)
     else:
         cmor.write(varid, dr.vardata[cccvar].values)
 
@@ -192,52 +193,46 @@ def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zva
 
     return data.isel(**retain_idx).copy()
 
-<<<<<<< HEAD
-def check_time_bounds( tabname, cellmeas, time, time_bnds, units, calendar ):
-    """
-    Check that the time_counter is within the time_counter_bnds. If it is not, then for every 'time' cell measure
-    OTHER than 'point' set the new time interval bound based on the frequency of the table (e.g. 'day', 'mon', 'yr')
-    Inputs:
-        tabname       (str)               : Name of the table (e.g. Omon)
-        time          (ntime array)       : Timestamps corresponding to the input file
-        time_bnds     (ntime x 2 array)   : Timebounds of the given timestamp
-        units         (str)               : The units of the reference calendar e.g. 'days since 1850-1-1 00:00:00'
-        calendar      (str)               : The type of calendar used (e.g. '365_day')
-    Output:
-        time_bnds (ntime x2 array)    : Either the original time_bnds or the new valid ones
-    """
+# CURRENTLY A WORK IN PROGRESS
+#def check_time_bounds( tabname, cellmeas, time, time_bnds, units, calendar ):
+#    """
+#    Check that the time_counter is within the time_counter_bnds. If it is not, then for every 'time' cell measure
+#    OTHER than 'point' set the new time interval bound based on the frequency of the table (e.g. 'day', 'mon', 'yr')
+#    Inputs:
+#        tabname       (str)               : Name of the table (e.g. Omon)
+#        time          (ntime array)       : Timestamps corresponding to the input file
+#        time_bnds     (ntime x 2 array)   : Timebounds of the given timestamp
+#        units         (str)               : The units of the reference calendar e.g. 'days since 1850-1-1 00:00:00'
+#        calendar      (str)               : The type of calendar used (e.g. '365_day')
+#    Output:
+#        time_bnds (ntime x2 array)    : Either the original time_bnds or the new valid ones
+#    """
+#
+#    # Loop through and see if all of the time bounds are correct
+#    rework_time_bound = np.array(time.shape, dtype = bool)
+#    rework_time_bound[:] = True
+#    for t in range(len(time)):
+#        # Check to see if the timestamp is within the time bound
+#        if (time[t] >= time_bnds[t,0] and time[t] <= time_bnds[t,1]):
+#            rework_time_bound[t] = False
+#        else: # This will need to be reworked
+#            rework_time_bound[t] = True
+#
+#    # If any of the timestamps are not within its time bound, then we need to figure out the
+#    # correct interval
+#    if any(rework_time_bound):
+#        print("WARNING: Time bounds invalid. Resetting to middle of the time period")
+#        valid_frequencies = ['day', 'mon', 'yr']
+#        freq = [ f for f in valid_frequencies if f in tabname ]
+#        assert freq is not None, "Time bounds can only be worked out correctly for day, mon, and yr"
+#
+#        #Now that we know what time period this variable should cover, we can set the time bounds in the following way:
+#        # Day: Hour 00 of current day and Hour 00 of next day
+#        # Month: Day 1 of current month and day 1 of next month (00 hour)
+#        # Year: Day 1 of current year and day 1 of next year (00 hour)
+#        for t in range(len(time)):
+#            time_bnds[t,0] =
 
-    # Loop through and see if all of the time bounds are correct
-    rework_time_bound = np.array(time.shape, dtype = bool)
-    rework_time_bound[:] = True
-    for t in range(len(time)):
-        # Check to see if the timestamp is within the time bound
-        if (time[t] >= time_bnds[t,0] and time[t] <= time_bnds[t,1]):
-            rework_time_bound[t] = False
-        else: # This will need to be reworked
-            rework_time_bound[t] = True
-
-    # If any of the timestamps are not within its time bound, then we need to figure out the
-    # correct interval
-    if any(rework_time_bound):
-        print("WARNING: Time bounds invalid. Resetting to middle of the time period")
-        valid_frequencies = ['day', 'mon', 'yr']
-        freq = [ f for f in valid_frequencies if f in tabname ]
-        assert freq is not None, "Time bounds can only be worked out correctly for day, mon, and yr"
-
-        #Now that we know what time period this variable should cover, we can set the time bounds in the following way:
-        # Day: Hour 00 of current day and Hour 00 of next day
-        # Month: Day 1 of current month and day 1 of next month (00 hour)
-        # Year: Day 1 of current year and day 1 of next year (00 hour)
-        for t in range(len(time)):
-            time_bnds[t,0] =
-
-
-
-
-
-=======
->>>>>>> 718d8ad7aedcb88eff328946ea664eaf33ea9922
 if __name__ == '__main__':
     nemo_to_cmor('CMIP6_Omon.json', 'thetao', 'K', 'sc_rc2-hist_1980_2014_1m_grid_t_votemper.nc.001', 'votemper')
     #nemo_to_cmor('CMIP6_Oday.json', 'tos', 'degC', 'sc_rc2-hist_1980_2014_1d_grid_t_tos.nc.001', 'tos')
