@@ -13,6 +13,7 @@ class nmor_var( object ):
         has_x       (bool)   : True if the variable has a longitudinal extent
         has_y       (bool)   : True if the variable has a latitudinal extent
         has_z       (bool)   : True if the variable has a depth extent
+        has_t       (bool)   : True if the variable has a time extent
         cccvar      (str)    : Name of the variable as it comes out of a CCCma model
         depth_var   (str)    : Name of the depth variable
         field_type  (str)    : The general calss of variable (2d, 3d, basin, strait, timeseries, etc)
@@ -26,6 +27,7 @@ class nmor_var( object ):
     has_x = False
     has_y = False
     has_z = False
+    has_t = False
 
     depth_var   = ''
     field_type  = ''
@@ -34,14 +36,15 @@ class nmor_var( object ):
     ver_stagger = ''
 
     vardata = None
+    ntime = 0
 
-    def set_variable_coords( self ):
+    def set_variable_coords( self, cmor_dims ):
         """
         Determine various properties of a variable given and deduce the type of field that exists
         Input:
-            dataset (xarray variable): Contains the data and coordinate values of the given variable
+           cmor_dims (list) : Contains all the CMOR-specified dimensions 
         Output:
-            coord_info (dictionary) with fields:
+           modifies nmor_var types in-place
         """
         # Determine whether the variable has a vertical dimension by searching to see if a coordinate
         # with 'depth' in the name exists
@@ -62,7 +65,14 @@ class nmor_var( object ):
             if self.vardata.dims['y'] < 2:
                 self.has_y = False
 
-        # Determine what type of variable this is (2d, 3d, x-section, y-section, timeseries)
+        # Check CMOR-dims to see if this variable should have a time dimension
+        self.has_t = 'time' in cmor_dims
+        if self.has_t: # Store the number of time variables
+            self.ntime = len(self.vardata.time_counter.values)
+        else: # Remove the time_counter dimension
+            self.vardata = self.vardata.squeeze('time_counter')
+
+        # Determine what type of variable this is (2d, 3d, x-section, y-section, timeseries, static)
         field_type = None
         if   self.has_x and self.has_y and not self.has_z:
             self.field_type = '2d'
@@ -171,7 +181,7 @@ class nmor_var( object ):
         else:
             self.ver_stagger = 't'
 
-    def apply_mask(self, nemo_grid, misval = -1.e20):
+    def apply_mask(self, nemo_grid, misval = 1.e20):
         """
         Figure out which mask to use and set masked places to misval
         Inputs:
@@ -181,19 +191,19 @@ class nmor_var( object ):
         Outputs:
             self_masked         (real)        : Array with masked value set to misval
         """
-        if   self[field_type] == 'timeseries':
+        if   self.field_type == 'timeseries':
             return self
-        elif self[field_type] in ['x-section', 'y-section']:
+        elif self.field_type in ['x-section', 'y-section']:
             # We don't have a good way to deal with this other than assuming that 0. is a missing value
             return np.where( self == 0., misval, self )
-        elif self[field_type] == '2d':
+        elif self.field_type == '2d':
             if   self.hor_stagger == 't':
                 mask = nemo_grid['tmask'][0,0,...]
             elif self.hor_stagger == 'u':
                 mask = nemo_grid['umask'][0,0,...]
             elif self.hor_stagger == 'v':
                 mask = nemo_grid['vmask'][0,0,...]
-        elif self[field_type] == '3d':
+        elif self.field_type == '3d':
             if   self.hor_stagger == 't':
                 mask = nemo_grid['tmask'][0,...]
             elif self.hor_stagger == 'u':
@@ -291,15 +301,19 @@ class nmor_var( object ):
 
         return vertices_latitude, vertices_longitude
 
-    def __init__(self, vardata, filename, cccvar):
+    def __init__(self, vardata, filename, cccvar, cmor_dims):
         """
         As part of the initialization set the filename, load the data, and set all the coordinate info needed
-
+        Inputs:
+            vardata  (xr.dataset) : The dataset containing data from a previous call to xr.open_dataset
+            filename (str)        : The filename containing this variable
+            cccvar   (str)        : The 'CCCma' name for this variable
+            cmor_dims (list)      : A list containing all the CMOR-specified dimensions
         """
         self.filename = filename
         self.cccvar   = cccvar
-        self.vardata  = vardata.copy() 
-        self.set_variable_coords()
+        self.vardata  = vardata.copy()
+        self.set_variable_coords(cmor_dims)
     def __repr__(self):
         print("has_x: {} has_y: {} has_z: {}".format(self.has_x, self.has_y, self.has_z))
         print("depth_var: {} field_type: {} filename: {} hor_stagger: {} ver_stagger: {}".format(self.depth_var, self.field_type, self.filename, self.hor_stagger, self.ver_stagger))

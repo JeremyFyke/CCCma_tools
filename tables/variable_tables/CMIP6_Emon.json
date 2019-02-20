@@ -36,7 +36,7 @@
     "experiments": "  piControl (PMIP:1), historical (PMIP:1)"
   }, 
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_08Feb2019_21h26m24sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_12Feb2019_18h06m18sUTC.xlsx", 
     "MIP table": "Emon"
   }, 
   "c13Land": {
@@ -10554,12 +10554,12 @@
   "utendogw": {
     "CMOR Name": "utendogw", 
     "CMOR Name, any freq": "utendogw", 
-    "CCCma check": "MS TBD", 
+    "CCCma check": "Michael done, branch to be merged", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
-    "CCCma diag file": null, 
+    "CCCma TS var name": "tdox_pt", 
+    "CCCma diag file": "gp", 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
@@ -11094,7 +11094,7 @@
   "vtendnogw": {
     "CMOR Name": "vtendnogw", 
     "CMOR Name, any freq": "vtendnogw", 
-    "CCCma check": "N/A MS", 
+    "CCCma check": "N/A, Michael", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -11130,12 +11130,12 @@
   "vtendogw": {
     "CMOR Name": "vtendogw", 
     "CMOR Name, any freq": "vtendogw", 
-    "CCCma check": "TBD, MS", 
+    "CCCma check": "Michael done, branch to be merged", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
-    "CCCma diag file": null, 
+    "CCCma TS var name": "tdoy_pt", 
+    "CCCma diag file": "gp", 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
