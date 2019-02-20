@@ -28,7 +28,7 @@ ncap2 -O -s "deptho=e3t*tmask" nemo_mesh_mask tmp1
 ncwa -N -a z -v deptho tmp1 tmp2
 
 # Select nav_lat & nav_lon
-ncks -O -a -v nav_lat,nav_lon inp tmp3
+ncks -O -a -v nav_lat,nav_lon,areacello inp tmp3
 
 # Append nav_lat & nav_lon
 ncks -A tmp3 tmp2 
