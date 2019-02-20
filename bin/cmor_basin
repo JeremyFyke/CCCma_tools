@@ -25,7 +25,8 @@ access basin_fx basin_fx_cnrm-cm5-2_1pctco2_r0i0p0.nc
 ncks -O -C -a -v basin basin_fx tmp1
 
 # Rename i,j as x,y
-ncrename -d i,x -d j,y tmp1 ${pfx}_${out}
+ncrename -d i,x -d j,y -v basin,areacello tmp1 ${pfx}_${out}
+chmod uo+w ${pfx}_${out}
 
 # Select nav_lon & nav_lat from inp
 ncks -O -C -a -v nav_lon,nav_lat inp tmp2
