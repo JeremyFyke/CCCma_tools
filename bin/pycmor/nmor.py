@@ -17,9 +17,9 @@ import numpy as np
 import warnings
 import traceback
 
-def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid,
+def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid, cmor_dims,
                  positive='down', user_f='cccma_user_input.json', ccchistory=None,
-                 ccccomment=None, strictfail_in = False, cmor_logfile=None):
+                 ccccomment=None, cmor_logfile=None):
     """Read a CCCma timeseries, define grids, and pass to CMOR
 
        Inputs:
@@ -31,21 +31,17 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid,
                                     : Note that this is only used to determine the grid stagger
           cccvar     (str)          : The CCCma variable name, as found in the cccts file.
           nemo_grid  (xr.dataset)   : Specifies the grid ("mesh_mask") file to use
+          cmor_dims  (list)         : List all the CMOR specified dimensions 
           positive   (str)          : 'up' or 'down' for fluxes
           user_f     (str)          : filename (or fullpath) of the user json file to be used by cmor
           ccchistory (str)          : Operations on original vars to get the cccvar
           ccccomment (str)          : Additional comments
-          strictfail (bool)         : Any warnings lead to an exception
 
       Outputs:
           CMOR output is written to stdout/stderr
           If successfull, the CMORized file will appear in the CMIP6 directory.
     """
-    nmor_types
-    global strictfail
-    strictfail = strictfail_in
-    misval = 1.e20 # Set the missing value to use for masked variable, note that this will be 
-                   # rewritten by CMOR and so is only used internally
+    misval = 1.e20 # Set the missing value to use for masked variable
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Load & setup CMOR tables
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -79,7 +75,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid,
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Load the variable into the 'nmor_var' class which contains the xarray dataset and additional
     # grid information
-    dr = nmor_var(vardata, cccts,cccvar)
+    dr = nmor_var(vardata, cccts, cccvar, cmor_dims)
     dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var)
     dr.apply_mask(nemo_grid, misval)
 
@@ -89,6 +85,9 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid,
     # horizontal axes
     # For the NEMO tripolar grid we need to define the index axes first, and
     # then define the actual grid with 2D lon/lat using cmor.grid.
+
+    # Define the list containing all the cmor axes ids. This will be appended to before "CMOR writing"
+    axes = []
 
     if dr.has_x:
         lon_coords = np.mod(dr.vardata.nav_lon.values,360.)
@@ -106,10 +105,13 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid,
         lon_vertices = np.mod(lon_vertices,360)
         grid_id = cmor.grid([ilat, ilon], lat_coords, lon_coords, lat_vertices, lon_vertices)
 
-    # Time axis
     cmor.set_table(tables[1]) # the actual CMOR table being used, e.g. Omon
-    itime = cmor.axis(table_entry='time',
-                      units=dr.vardata.time_counter.units)
+
+    # Time axis
+    if dr.has_t:
+        itime = cmor.axis(table_entry='time',
+                          units=dr.vardata.time_counter.units)
+        axes.append(itime)
 
     if dr.has_z:
         # Note here that the bottom level of all files is identically 0.
@@ -124,25 +126,27 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid,
                          cell_bounds=cell_bounds)
 
     if   dr.field_type == '3d':
-        axes=[itime, idep, grid_id]
+        axes.extend((idep, grid_id))
     elif dr.field_type == '2d':
-        axes=[itime, grid_id]
-    elif dr.field_type == 'timeseries':
-        axes=[itime]
+        axes.append(grid_id)
 
     if ccccomment == "None": ccccomment = None                      # needed incase a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
-
+    print(axes)
     varid = cmor.variable(cmorvar, units, axes, positive=positive,
                           original_name=cccvar, history=ccchistory,
                           comment=ccccomment, missing_value=misval)
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Do the CMOR writing
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-    for i in range(len(dr.vardata.time_counter.values)):
-        vardat = dr.vardata[cccvar][i,...].values
-        blist=[(dr.vardata.time_counter_bnds.values[i][0], dr.vardata.time_counter_bnds.values[i][1])]
-        cmor.write(varid, vardat, 1, time_vals=dr.vardata.time_counter.values[i], time_bnds=blist)
+    # Arguments are slightly different if we are writing a static 'fixed' field or a time-varying one
+    if dr.has_t:
+        for i in range(dr.ntime):
+            vardat = dr.vardata[cccvar][i,...].values
+            blist=[(dr.vardata.time_counter_bnds.values[i][0], dr.vardata.time_counter_bnds.values[i][1])]
+            cmor.write(varid, vardat, 1, time_vals=dr.vardata.time_counter.values[i], time_bnds=blist)
+    else:
+        cmor.write(varid, dr.vardata[cccvar].values)
 
     # close CMOR and dataset
     cmor.close()
@@ -178,24 +182,6 @@ def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zva
         retain_idx[zvar] = [ z for z in range(0,len(data[zvar])) if z not in zidx ]
 
     return data.isel(**retain_idx).copy()
-
-def raise_error(message, err_type = 'WARNING'):
-    """
-    Raise an error or a warning with the option to allow all warnings to be exceptions
-    Inputs:
-        message    (str)  : A message string explaining the reason for failure
-        err_type   (str)  : Can be FATAL or WARNING
-        strictfail (bool) : If true, all warnings treated as fatal
-    """
-    global strictfail
-    err_type = err_type.upper()
-    if strictfail or err_type == 'FATAL':
-        raise Exception(message)
-    elif err_type == 'WARNING':
-        warnings.warn(message)
-    else:
-        raise Exception("Unknown error type: %s in raise_error" % err_type)
-    return
 
 if __name__ == '__main__':
     nemo_to_cmor('CMIP6_Omon.json', 'thetao', 'K', 'sc_rc2-hist_1980_2014_1m_grid_t_votemper.nc.001', 'votemper')
