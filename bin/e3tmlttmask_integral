@@ -28,10 +28,15 @@ ncap2 -O -s "deptho=e3t*tmask" nemo_mesh_mask tmp1
 ncwa -N -a z -v deptho tmp1 tmp2
 
 # Rename t to time_counter
-ncrename -d t,time_counter tmp2 ${pfx}_${out}
+ncrename -d t,time_counter -v deptho,areacello tmp2 ${pfx}_${out}
+
+chmod uo+w ${pfx}_${out}
+
+# Select nav_lon & nav_lat
+ncks -O -C -a -v nav_lon,nav_lat inp tmp3
 
 # Append nav_lat & nav_lon
-ncks -A inp ${pfx}_${out}
+ncks -A tmp3 ${pfx}_${out}
 
 release inp nemo_mesh_mask
 rm -f tmp*
