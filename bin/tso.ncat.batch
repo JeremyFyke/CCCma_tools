@@ -1,0 +1,43 @@
+#!/bin/bash -e
+#
+#  Author: Yanjun Jiao
+#   Usage: tso.ncat.batch runid [optional yearlist, ctablist, varslist in any orders]
+#---------------------------------------------------------
+# make sure this runid is defined in cmip6_experiments.txt
+. tso.runinfo $@
+
+cd $dirwrk00
+
+echo '
+#!/bin/bash -e
+#
+. $RUNPATH/ncconv/bin/tso.runinfo $@
+
+if [[ "$BATCH_MPI_CPUS" ]]; then
+  cpus=$((OMP_NUM_THREADS-1))
+else
+  cpus=20
+fi
+
+cd $dirwrk00
+[[ $ctablist ]] || ctablist=$(ls $mipera/$activity/CCCma/$modid/$expid/$ripid -I *fx)
+
+nth=0
+for ctab in $ctablist; do
+  cd $dirdata/$ctab
+  variable=$(ls )
+
+  for var in $variable; do
+    if [[ -z $varslist || $varslist =~ "$var " ]]; then
+      (tso.ncat $runid $ctab $var)&
+      nth=$((nth+1))
+      [[ $((nth%cpus)) -eq 0 ]] && wait
+    fi
+  done
+done 
+wait ' > tso.ncat.omp
+
+ompthreads=44
+export OMP_NUM_THREADS=$ompthreads
+ord_soumet tso.ncat.omp -args "$@" -shell /bin/bash -m 50G -cpus 1x1x${ompthreads} -t 14400 -jn tso.ncat_${runid}
+

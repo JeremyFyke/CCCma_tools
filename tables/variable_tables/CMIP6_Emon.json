@@ -36,7 +36,7 @@
     "experiments": "  piControl (PMIP:1), historical (PMIP:1)"
   }, 
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_12Feb2019_18h06m18sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_20Feb2019_17h51m03sUTC.xlsx", 
     "MIP table": "Emon"
   }, 
   "c13Land": {
@@ -4910,7 +4910,7 @@
     "CCCma diag file": "gp", 
     "CCCma units": "kg m-2", 
     "CCCma optional deck": "wglfsum", 
-    "CCCma comment": "Sum all 6? That is, 3 layers WGL and 3 layers WGF? Any weights?", 
+    "CCCma comment": "Sum all 6? That is, 3 layers WGL and 3 layers WGF? Any weights? [ Vivek's answer = No, wglfsum was designed to sum liquid and frozen soil moisture over all layers. Here, we do not sum over all layers. We add WGL and WGF over individual layers ]", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 

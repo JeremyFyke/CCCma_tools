@@ -1,92 +1,78 @@
 #!/bin/bash -e
-# Usage: tso.callcp runid [year CMOR_tables variable in any orders]
 #
-# The runid of the run being converted
-runid=$1
-runid=${runid%/}
+# Author: Yanjun Jiao
+#  Usage: tso.callcp runid [optional yearlist, ctablist, varslist in any orders]
+#
+# make sure this runid is defined in cmip6_experiments.txt
+. $RUNPATH/ncconv/bin/tso.runinfo $@
 
-# make sure this runid has been defined in cmip6_experiments.txt
-. $RUNPATH/ncconv/bin/tso.runinfo $runid
-
-# interpret command line key words 
-yearlist=""
-ctablist=""
-varslist=""
-
-if [[ $# -ge 2 ]]; then 
-  shift; argslist=$@
-  for args in $argslist ;  do
-    if [[ $args == [0-9][0-9][0-9][0-9] ]]; then
-      yearlist="$yearlist ${args}"
-    elif [[ $args == [0-9][0-9][0-9][0-9]: ]]; then
-      nccv_start_year=${args%:*}
-    elif [[ $args == :[0-9][0-9][0-9][0-9] ]]; then
-      nccv_stop_year=${args#*:}
-    elif [[ $args == [0-9][0-9][0-9][0-9]:[0-9][0-9][0-9][0-9] ]]; then
-      nccv_start_year=${args%:*}
-      nccv_stop_year=${args#*:}
-    elif [[ $cmorlist =~ $args ]]; then
-      ctablist="$ctablist ${args}"
-    else
-      # any other input is considered to be the variable name, even a typo
-      varslist="$varslist ${args}"
-    fi
-  done
+if [[ "$BATCH_MPI_CPUS" ]]; then
+  cpus=$((OMP_NUM_THREADS-1))
+else
+  cpus=20    #threads for interactive job on headnode
 fi
-ctablist=${ctablist:=$cmorlist}
+
 #echo $nccv_start_year $nccv_stop_year $yearlist $varslist $ctablist
-
-year=$nccv_start_year
-while [[ $year -le $nccv_stop_year ]]; do
-  if [[ -z "$yearlist" || $yearlist =~ $year ]]; then
-    chunk=${year}_${year}
-
-    WRK_DIR=$dirwrk00/${runid}/$chunk
-    rm -rf $WRK_DIR
-    mkdir -p $WRK_DIR
-    cd $WRK_DIR
-    
-    ln -sf $NCCONV_DIR/cmor_tools/cmip6-cmor-tables/ .
-    ln -sf $NCCONV_DIR/tables/cccma_user_input.json .
-    
-    # clone in experiment table (most up-to-date master branch)
-    #git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch
-    cp -pr $dirwrk00/cmip6_experiments .
-    
-    # Log hashes of both the current ncconv repo and any other external repos
-    NCCONV_HASH=$(git rev-parse HEAD)
-    EXPTAB_HASH=$(cd cmip6_experiments/ ; git rev-parse HEAD)
-    printf "ncconv            commit: $NCCONV_HASH\ncmip6_experiments commit: $EXPTAB_HASH "  > .config_pycmor.log
-
-    # create script to set up env and output directions
-    #cat > path_export.sh <<EOF
-    export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:$PATH
-    #source activate CMOR
-    source ~/ords/.conda/envs/CMOR/bin/activate CMOR
-    export CMOR_WRK_DIR=$WRK_DIR
-    export NCCONV_DIR=$NCCONV_DIR
-    #EOF
-    
-    # Name of directory containing the variable tables 
-    #   - NCCONV_DIR is set in config-pycmor. 
-    vtabdir=$NCCONV_DIR/tables/variable_tables
-    
-    # Set up the environement for this runid 
-    . /home/$hpcuser/PRODUCTION/$runid/env_setup_file
-    
-    # Define the (normally) local run DATABASE which contains the files
-    export DATAPATH_DB=/space/hall2/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db:/space/hall2/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp2.db
-    
-    echo " Start converting ... ${runid}_${chunk} " 
-    if [[ $varslist ]]; then
-      varslist=$(echo $varslist|sed 's/^ //')
-      (pycmor.py -L -r $runid -t "$ctablist" -d $vtabdir -k $chunk -o $dirwrk00 -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
-    else
-      (pycmor.py -L -r $runid -t "$ctablist" -d $vtabdir -k $chunk -o $dirwrk00                > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
-    fi  
-  fi
-
-  [[ $((year%20)) -eq 0 ]] && wait
-  year=$((year+1))
+[[ $ctablist ]] || ctablist=$cmorlist
+nth=0
+for ctab in $ctablist; do
+  year=$nccv_start_year
+  while [[ $year -le $nccv_stop_year ]]; do
+    if [[ -z "$yearlist" || $yearlist =~ $year ]]; then
+      chunk=${year}_${year}
+  
+      WRK_DIR=$dirwrk00/${runid}/$chunk
+      rm -rf $WRK_DIR
+      mkdir -p $WRK_DIR
+      cd $WRK_DIR
+      
+      ln -sf $NCCONV_DIR/cmor_tools/cmip6-cmor-tables/ .
+      ln -sf $NCCONV_DIR/tables/cccma_user_input.json .
+      
+      # clone in experiment table (most up-to-date master branch)
+      #git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch
+      cp -pr $dirwrk00/cmip6_experiments .
+      
+      # Log hashes of both the current ncconv repo and any other external repos
+      NCCONV_HASH=$(git rev-parse HEAD)
+      EXPTAB_HASH=$(cd cmip6_experiments/ ; git rev-parse HEAD)
+      printf "ncconv            commit: $NCCONV_HASH\ncmip6_experiments commit: $EXPTAB_HASH "  > .config_pycmor.log
+  
+      # create script to set up env and output directions
+      #cat > path_export.sh <<EOF
+      export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:$PATH
+      #source activate CMOR
+      #source ~/ords/.conda/envs/CMOR/bin/activate CMOR
+      export CMOR_WRK_DIR=$WRK_DIR
+      export NCCONV_DIR=$NCCONV_DIR
+      #EOF
+      
+      # Name of directory containing the variable tables 
+      #   - NCCONV_DIR is set in config-pycmor. 
+      vtabdir=$NCCONV_DIR/tables/variable_tables
+      
+      # Set up the environement for this runid 
+      . /home/$hpcuser/PRODUCTION/$runid/env_setup_file
+      
+      # Define the (normally) local run DATABASE which contains the files
+      if [[ $hpcmach == ppp1 ]]; then
+         export DATAPATH_DB=/space/hall1/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db:$DATAPATH_DB
+      else
+         export DATAPATH_DB=/space/hall2/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db:$DATAPATH_DB
+      fi                                                                                                                                                                      
+      echo " Start converting ... ${runid}_${chunk} " 
+      if [[ $varslist ]]; then
+        varslist=$(echo $varslist|sed 's/^ //')
+        (pycmor.py -L -r $runid -t "$ctab" -d $vtabdir -k $chunk -v $version -o $dirwrk00 -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+      else
+        (pycmor.py -L -r $runid -t "$ctab" -d $vtabdir -k $chunk -v $version -o $dirwrk00                > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+      fi  
+    fi
+  
+    nth=$((nth+1))
+    [[ $((nth%cpus)) -eq 0 ]] && wait
+    year=$((year+1))
+  done
+  wait
 done
 

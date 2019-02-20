@@ -19,14 +19,17 @@ user='cpd103'                               # The user who did the run (not nece
 vtabdir=$NCCONV_DIR/tables/variable_tables  # Name of directory containing the variable tables 
 chunk='5201_5201'                           # Time chunk to process
 outpath='.'                                 # output location of netcdf files produced by CMOR
-version='version'                           # specify output version (final component of variable-specific output path)
+version='v20190213'
 
 # Set up additional environment considerations
 . /home/$user/PRODUCTION/$runid/env_setup_file
 export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
 
 cmor_table='Amon'
-pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -v $version -c 'tas pr'
+pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -v $version -c 'tas pr psl uas vas'
 
 cmor_table='Omon'
-pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -v $version -c 'thetao uo vo obvfsq'
+pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -v $version -c 'tos ph zostoga'
+
+cmor_table='SImon'
+pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -v $version -c 'siconc'
