@@ -47,7 +47,7 @@ else:
     At some point will update ncconv repo to include the source code for cccma_py, which Bill Bird sent to me. (Jan 2019)
     '''
 try:
-    assert lib_dir is not None, 'Need to specify location of cccma_py module for machine=' + machine
+    assert os.path.exists(lib_dir), 'Need to specify location of cccma_py module for machine=' + machine
     if lib_dir not in sys.path: 
         sys.path += [lib_dir]
     l = [s for s in sys.path if 'cview' in s]
