@@ -14,7 +14,7 @@
         test_compliance
 
 """
-import argparse, os, subprocess, re
+import argparse, os, subprocess, re, sys
 import table_utils as tu
 from subprocess import PIPE
 
@@ -135,7 +135,6 @@ def parse_cfcheck(output):
         elif inf_msg_str in line:
             num_inf_msg = line.split()[-1]
 
-    # convert to integers and return generated dict
     num_errs    = int(num_errs)
     num_wrns    = int(num_wrns)
     num_inf_msg = int(num_inf_msg)
@@ -149,8 +148,14 @@ def test_compliance(fls, log_f, cmip6_cmor_tables_pth='cmip6-cmor-tables/Tables'
         Run the given list of files through the (at the moment, predicted) 'compliance pipeline',
         and confirm if it is publishable or not.
 
-        Note that at the moment we parse the output to figure out what happened, but its possible there 
-        is a better/cleaner way.. maybe via return codes?
+        Notes: 
+            - at the moment we parse the output to figure out what happened, but its possible there 
+                is a better/cleaner way.. maybe via return codes?
+            - sometimes an unknown error occurs internal to cfcheck which causes the output to be thrown
+              off, which makes the 'parse_cfcheck()' function fail. It seems that the error is related to 
+              an internet connection problem, which makes cfcheck fail to find the tables it needs for its
+              compliance guidelines. We don't currently know how to properly fix this, so we just recommend
+              re-running this function, which often fixes the problem.
 
         Inputs: 
             fls                     (str/list of str)   : list of files to check
@@ -194,7 +199,14 @@ def test_compliance(fls, log_f, cmip6_cmor_tables_pth='cmip6-cmor-tables/Tables'
 
         # check/store information on stats
         PrePARE_stats   = parse_PrePARE(PrePARE_stdout)
-        CFchck_stats    = parse_cfcheck(CFchck_stdout)
+        try:
+        # see notes in function doc string
+            CFchck_stats = parse_cfcheck(CFchck_stdout)
+        except Exception as e:
+            err_string = "cfchecks failed on {}\n".format(fl)
+            err_string += "Unexpected output experienced.. please rerun the compliance test\n"
+            raise Exception(err_string)            
+            
         if PrePARE_stats['files_w_errs'] > 0:
             stats['PrePARE_errs']['files'].append(fl)
         if CFchck_stats['Errors_detected'] > 0:
