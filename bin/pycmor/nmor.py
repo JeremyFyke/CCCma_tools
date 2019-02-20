@@ -18,7 +18,7 @@ import warnings
 import traceback
 import json
 
-def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid, rowvar
+def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar
                  positive='down', user_f='cccma_user_input.json', cmor_logfile=None):
     """Read a CCCma timeseries, define grids, and pass to CMOR
 
@@ -32,6 +32,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid, r
           cccvar     (str)          : The CCCma variable name, as found in the cccts file.
           rowvar     (dict)         : Contains all the columns from the spreadsheet about this variable
           nemo_grid  (xr.dataset)   : Specifies the grid ("mesh_mask") file to use
+          cmor_dims  (list)         : List all the CMOR specified dimensions 
           positive   (str)          : 'up' or 'down' for fluxes
           user_f     (str)          : filename (or fullpath) of the user json file to be used by cmor
 
@@ -42,9 +43,11 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid, r
     misval = 1.e20 # Set the missing value to use for masked variable. This is defined by CMOR
 
     # Create convenience variables from spreadsheet information
-    ccchistory = str(row['CCCma optional deck'])
-    ccccomment = str(row['CCCma NetCDF comment'])
-    varmeasures = str(row['cell_measures'])
+    ccchistory = str(rowvar['CCCma optional deck'])
+    ccccomment = str(rowvar['CCCma NetCDF comment'])
+    varmeasures = str(rowvar['cell_measures'])
+    cmor_dims = rowvar['dimensions'].split(' ')
+    units = str(rowvar['units'])
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Load & setup CMOR tables
@@ -81,7 +84,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid, r
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Load the variable into the 'nmor_var' class which contains the xarray dataset and additional
     # grid information
-    dr = nmor_var(vardata, cccts,cccvar)
+    dr = nmor_var(vardata, cccts, cccvar, cmor_dims)
     dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var)
     dr.apply_mask(nemo_grid, misval)
 
@@ -91,6 +94,9 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid, r
     # horizontal axes
     # For the NEMO tripolar grid we need to define the index axes first, and
     # then define the actual grid with 2D lon/lat using cmor.grid.
+
+    # Define the list containing all the cmor axes ids. This will be appended to before "CMOR writing"
+    axes = []
 
     if dr.has_x:
         lon_coords = np.mod(dr.vardata.nav_lon.values,360.)
@@ -108,10 +114,13 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid, r
         lon_vertices = np.mod(lon_vertices,360)
         grid_id = cmor.grid([ilat, ilon], lat_coords, lon_coords, lat_vertices, lon_vertices)
 
-    # Time axis
     cmor.set_table(tables[1]) # the actual CMOR table being used, e.g. Omon
-    itime = cmor.axis(table_entry='time',
-                      units=dr.vardata.time_counter.units)
+
+    # Time axis
+    if dr.has_t:
+        itime = cmor.axis(table_entry='time',
+                          units=dr.vardata.time_counter.units)
+        axes.append(itime)
 
     if dr.has_z:
         # Note here that the bottom level of all files is identically 0.
@@ -126,25 +135,27 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid, r
                          cell_bounds=cell_bounds)
 
     if   dr.field_type == '3d':
-        axes=[itime, idep, grid_id]
+        axes.extend((idep, grid_id))
     elif dr.field_type == '2d':
-        axes=[itime, grid_id]
-    elif dr.field_type == 'timeseries':
-        axes=[itime]
+        axes.append(grid_id)
 
     if ccccomment == "None": ccccomment = None                      # needed incase a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
-
+    print(axes)
     varid = cmor.variable(cmorvar, units, axes, positive=positive,
                           original_name=cccvar, history=ccchistory,
                           comment=ccccomment, missing_value=misval)
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Do the CMOR writing
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-    for i in range(len(dr.vardata.time_counter.values)):
-        vardat = dr.vardata[cccvar][i,...].values
-        blist=[(dr.vardata.time_counter_bnds.values[i][0], dr.vardata.time_counter_bnds.values[i][1])]
-        cmor.write(varid, vardat, 1, time_vals=dr.vardata.time_counter.values[i], time_bnds=blist)
+    # Arguments are slightly different if we are writing a static 'fixed' field or a time-varying one
+    if dr.has_t:
+        for i in range(dr.ntime):
+            vardat = dr.vardata[cccvar][i,...].values
+            blist=[(dr.shifted_time_bnds[i][0], dr.shifted_time_bnds[i][1])]
+            cmor.write(varid, vardat, 1, time_vals=dr.shifted_time.values[i], time_bnds=blist)
+    else:
+        cmor.write(varid, dr.vardata[cccvar].values)
 
     # close CMOR and dataset
     cmor.close()
@@ -181,6 +192,7 @@ def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zva
 
     return data.isel(**retain_idx).copy()
 
+<<<<<<< HEAD
 def check_time_bounds( tabname, cellmeas, time, time_bnds, units, calendar ):
     """
     Check that the time_counter is within the time_counter_bnds. If it is not, then for every 'time' cell measure
@@ -224,6 +236,8 @@ def check_time_bounds( tabname, cellmeas, time, time_bnds, units, calendar ):
 
 
 
+=======
+>>>>>>> 718d8ad7aedcb88eff328946ea664eaf33ea9922
 if __name__ == '__main__':
     nemo_to_cmor('CMIP6_Omon.json', 'thetao', 'K', 'sc_rc2-hist_1980_2014_1m_grid_t_votemper.nc.001', 'votemper')
     #nemo_to_cmor('CMIP6_Oday.json', 'tos', 'degC', 'sc_rc2-hist_1980_2014_1d_grid_t_tos.nc.001', 'tos')
