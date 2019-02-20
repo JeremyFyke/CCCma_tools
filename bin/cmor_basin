@@ -15,6 +15,7 @@ out=$3
 export PATH=/fs/ssm/hpco/exp/mib002/anaconda/anaconda-4.4.0/anaconda_4.4.0_ubuntu-14.04-amd64-64/envs/cdo-1.9.0/bin:$PATH
 
 release inp basin_fx
+rm -f tmp*
 
 # access inp & basin_fx
 access inp ${pfx}_${inp}.nc
@@ -26,7 +27,11 @@ ncks -O -C -a -v basin basin_fx tmp1
 # Rename i,j as x,y
 ncrename -d i,x -d j,y tmp1 ${pfx}_${out}
 
-# Append inp for time_counter, nav_lat & nav_lon
-ncks -A inp ${pfx}_${out}
+# Select nav_lon & nav_lat from inp
+ncks -O -C -a -v nav_lon,nav_lat inp tmp2
+
+# Append nav_lat & nav_lon
+ncks -A tmp2 ${pfx}_${out}
 
 release basin_fx inp
+rm -f tmp*
