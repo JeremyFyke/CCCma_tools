@@ -45,19 +45,20 @@ elif    machine in ['eccc1-ppp1', 'eccc1-ppp2']:
         acrnrja@lxlp14:/usr/local/cview2015/lib/x86_64$ rsync -tpu cccma_py.so rja001@sci-eccc-in.science.gc.ca:/space/hall2/sitestore/eccc/crd/ccrn/users/rja001/CMIP6_work/cview2015/lib/x86_64
     At some point will update ncconv repo to include the source code for cccma_py, which Bill Bird sent to me. (Jan 2019)
     '''
-assert lib_dir is not None, 'Need to specify location of cccma_py module for machine=' + machine
-if lib_dir not in sys.path: 
-    sys.path += [lib_dir]
-l = [s for s in sys.path if 'cview' in s]
-assert len(l) == 1, 'Is the correct path to cccma_py specified?'  # don't want multiple paths to cccma_py hanging around
-import cccma_py
-print 'Using cccma_py version: ' + cccma_py.__file__
+try:
+    assert lib_dir is not None, 'Need to specify location of cccma_py module for machine=' + machine
+    if lib_dir not in sys.path: 
+        sys.path += [lib_dir]
+    l = [s for s in sys.path if 'cview' in s]
+    assert len(l) == 1, 'Is the correct path to cccma_py specified?'  # don't want multiple paths to cccma_py hanging around
+    import cccma_py
+except:
+    pass
 ###############################################################################
 # Stuff for error logging
 
 # Default location and name for logfile (but the calling script could change it if desired)
 logfile_dir = './amor_logs'
-if not os.path.isdir(logfile_dir): os.makedirs(logfile_dir) 
 logfile = 'amor.log'    # default name for logfile
 logfile = os.path.join(logfile_dir, logfile) # full path to logfile
 
@@ -81,6 +82,8 @@ def msg(w, excep=False):
         # Append to logfile.
         # If we don't want to see the results of previous calls, the calling 
         # program can remove the logfile.
+        if not os.path.isdir(logfile_dir): os.makedirs(logfile_dir)
+        #logfile_path = os.path.join(logfile_dir, logfile)
         with open(logfile, 'a') as f:
             f.write(w + '\n')
     if excep:
@@ -737,6 +740,8 @@ def agcm_to_cmor(
     #             store out of band information.
     sort_vars = True
     ###########################################################################
+    assert cccma_py, 'Need to import cccma_py module to load ccc format files'
+    msg('Using cccma_py version: ' + cccma_py.__file__)
 
     # Open ccc file ("ccc" = CCCma binary format)
     f = cccma_py.open(filepath, always_use_superlabels, sort_vars)
@@ -861,7 +866,7 @@ def agcm_to_cmor(
     get_ref_date_from_static_table = not True
     if get_ref_date_from_static_table:
         # get ref date from static table (the user_f file)
-        ref_date = str(d_user_f['ref_date'])
+        ref_date = str(d_user_f['#ref_date'])
         # ref_date should be a string of the form 'days since 1850-01-01 0:0:0.0'.
         # parse this string to make dict d_ref giving the date
         s0 = 'days since '
