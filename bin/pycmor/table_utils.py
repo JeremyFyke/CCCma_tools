@@ -368,14 +368,12 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 nmor.nemo_to_cmor('CMIP6_' + cmor_table + '.json',
                              str(var),
                              vardata,
-                             str(row['units']),
                              file4cmor,
                              str(tsvars[0]), # first index hard coded to deal with how optional deck operations name the variable
                              nemo_grid,
+                             row,
                              positive='down',
                              user_f=user_f,
-                             ccchistory=str(row['CCCma optional deck']),
-                             ccccomment=str(row['CCCma NetCDF comment']),
                              cmor_logfile=cmor_logfile
                             )
 
@@ -936,7 +934,8 @@ def deduce_conversion_realm(var_dat):
                 'seaIce ocean']
 
     arealms = ['atmos', 'land', 'atmos land', 'landIce', 
-                'land landIce', 'landIce land', 'aerosol']
+                'land landIce', 'landIce land', 'aerosol',
+                'atmos atmosChem', 'atmosChem']
 
     #=====================
     # get target grid text

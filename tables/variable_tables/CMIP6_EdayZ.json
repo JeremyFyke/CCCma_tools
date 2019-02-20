@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_13Feb2019_19h07m23sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_20Feb2019_17h51m03sUTC.xlsx", 
     "MIP table": "EdayZ"
   }, 
   "epfy": {
@@ -294,7 +294,7 @@
   "utendogw": {
     "CMOR Name": "utendogw", 
     "CMOR Name, any freq": "utendogw", 
-    "CCCma check": "Michael TBD", 
+    "CCCma check": "Michael done, branch to be merged", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -330,11 +330,11 @@
   "utendvtem": {
     "CMOR Name": "utendvtem", 
     "CMOR Name, any freq": "utendvtem", 
-    "CCCma check": "Michael TBD", 
+    "CCCma check": "Michael done, branch to be merged", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": "tndcy_eastward_wind_due_to_tem_northward_wind_adv_and_c", 
+    "CCCma TS var name": "u_tndcy_due_to_v_tem_adv_and_coriolis_term", 
     "CCCma diag file": "dx", 
     "CCCma units": null, 
     "CCCma optional deck": null, 
@@ -370,7 +370,7 @@
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": "tndcy_eastward_wind_due_to_tem_upward_wind_adv", 
+    "CCCma TS var name": "u_tndcy_due_to_w_tem_adv", 
     "CCCma diag file": "dx", 
     "CCCma units": null, 
     "CCCma optional deck": null, 
