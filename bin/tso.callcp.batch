@@ -1,0 +1,20 @@
+#!/bin/bash -e
+#
+# Author: Yanjun Jiao
+#  Usage: tso.callcp.batch runid [optional yearlist, ctablist, varslist in any orders]
+#
+# make sure this runid is defined in cmip6_experiments.txt
+. tso.runinfo $@
+
+cd $dirwrk00
+
+total_year=$((nccv_stop_year-nccv_start_year+1))
+# The maximum OMP threads can be used are 44 on each ppp node; The maximum memory per node is 256GB
+ompthreads=44
+[[ $total_year -lt $ompthreads ]] && ompthreads=$total_year
+memory=$((ompthreads*4))
+
+export OMP_NUM_THREADS=$ompthreads
+#export PATH=$PATH:/fs/ssm/comm/eccc/all/base/20170330/all/bin
+ord_soumet $NCCONV_DIR/bin/tso.callcp -args "$@" -shell /bin/bash -m ${memory}G -cpus 1x1x${ompthreads} -t 14400 -jn tso.callcp_${runid}
+

@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_08Feb2019_21h26m24sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_20Feb2019_17h51m03sUTC.xlsx", 
     "MIP table": "Omon"
   }, 
   "agessc": {
@@ -2490,7 +2490,7 @@
   "fbddtdic": {
     "CMOR Name": "fbddtdic", 
     "CMOR Name, any freq": "fbddtdic", 
-    "CCCma check": null, 
+    "CCCma check": "Do not provide, JRC", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2670,7 +2670,7 @@
   "fddtalk": {
     "CMOR Name": "fddtalk", 
     "CMOR Name, any freq": "fddtalk", 
-    "CCCma check": null, 
+    "CCCma check": "Do not provide, JRC", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2706,7 +2706,7 @@
   "fddtdic": {
     "CMOR Name": "fddtdic", 
     "CMOR Name, any freq": "fddtdic", 
-    "CCCma check": null, 
+    "CCCma check": "Do not provide, JRC", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -2995,11 +2995,11 @@
     "CMOR Name": "fgcfc12", 
     "CMOR Name, any freq": "fgcfc12", 
     "CCCma check": null, 
-    "CCCma hist file": null, 
+    "CCCma hist file": "1m_diad_t", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
-    "CCCma diag file": null, 
+    "CCCma TS var name": "cfc12qtr", 
+    "CCCma diag file": "1m_diad_t", 
     "CCCma units": null, 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
@@ -3822,7 +3822,7 @@
   "hfcorr": {
     "CMOR Name": "hfcorr", 
     "CMOR Name, any freq": "hfcorr", 
-    "CCCma check": "DY", 
+    "CCCma check": "zeros except for the FAFMIP experiments, DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -3930,7 +3930,7 @@
   "hfgeou": {
     "CMOR Name": "hfgeou", 
     "CMOR Name, any freq": "hfgeou", 
-    "CCCma check": "DY", 
+    "CCCma check": "zeros, do not provide, DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -4074,7 +4074,7 @@
   "hfrainds": {
     "CMOR Name": "hfrainds", 
     "CMOR Name, any freq": "hfrainds", 
-    "CCCma check": null, 
+    "CCCma check": "Do not provide, DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -6853,7 +6853,7 @@
     "CCCma TS var name": "pHabio", 
     "CCCma diag file": "1m_diad_t", 
     "CCCma units": 1.0, 
-    "CCCma optional deck": "L1", 
+    "CCCma optional deck": "deptht_l1", 
     "CCCma comment": "calculated offline", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -6925,7 +6925,7 @@
     "CCCma TS var name": "pHnat", 
     "CCCma diag file": "1m_diad_t", 
     "CCCma units": 1.0, 
-    "CCCma optional deck": "L1", 
+    "CCCma optional deck": "deptht_l1", 
     "CCCma comment": "calculated offline", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -7819,14 +7819,14 @@
     "CMOR Name": "ponos", 
     "CMOR Name, any freq": "ponos", 
     "CCCma check": null, 
-    "CCCma hist file": null, 
+    "CCCma hist file": "1m_ptrc_t", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
-    "CCCma diag file": null, 
-    "CCCma units": null, 
-    "CCCma optional deck": null, 
-    "CCCma comment": null, 
+    "CCCma TS var name": "POC", 
+    "CCCma diag file": "1m_ptrc_t", 
+    "CCCma units": "mmolN m-3", 
+    "CCCma optional deck": "deptht_l1_mltby1em3", 
+    "CCCma comment": "L1*1e-3", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -8070,7 +8070,7 @@
   "pso": {
     "CMOR Name": "pso", 
     "CMOR Name, any freq": "pso", 
-    "CCCma check": "DY", 
+    "CCCma check": "zeros, do not provide, DY", 
     "CCCma hist file": "  ", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8286,7 +8286,7 @@
   "sfriver": {
     "CMOR Name": "sfriver", 
     "CMOR Name, any freq": "sfriver", 
-    "CCCma check": "DY", 
+    "CCCma check": "zeroz, do not provide, DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -8934,7 +8934,7 @@
   "tauucorr": {
     "CMOR Name": "tauucorr", 
     "CMOR Name, any freq": "tauucorr", 
-    "CCCma check": "DY", 
+    "CCCma check": "zeros except for the FAFMIP experiments, DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -9006,7 +9006,7 @@
   "tauvcorr": {
     "CMOR Name": "tauvcorr", 
     "CMOR Name, any freq": "tauvcorr", 
-    "CCCma check": "DY", 
+    "CCCma check": "zeros except for FAFMIP experiments, DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -9582,7 +9582,7 @@
   "vsfcorr": {
     "CMOR Name": "vsfcorr", 
     "CMOR Name, any freq": "vsfcorr", 
-    "CCCma check": "DY", 
+    "CCCma check": "zeros except for the FAFMIP experiments, DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -9762,7 +9762,7 @@
   "wfcorr": {
     "CMOR Name": "wfcorr", 
     "CMOR Name, any freq": "wfcorr", 
-    "CCCma check": "DY", 
+    "CCCma check": "zeros except for the FAFMIP experiments, DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -9942,7 +9942,7 @@
   "zfullo": {
     "CMOR Name": "zfullo", 
     "CMOR Name, any freq": "zfullo", 
-    "CCCma check": null, 
+    "CCCma check": "See Oclim, DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -9978,7 +9978,7 @@
   "zhalfo": {
     "CMOR Name": "zhalfo", 
     "CMOR Name, any freq": "zhalfo", 
-    "CCCma check": null, 
+    "CCCma check": "See Oclim, DY", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
