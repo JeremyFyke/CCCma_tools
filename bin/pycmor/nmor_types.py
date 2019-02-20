@@ -171,37 +171,39 @@ class nmor_var( object ):
         else:
             self.ver_stagger = 't'
 
-    def apply_mask(self, nemo_grid, misval = -1.e20):
+    def apply_mask(self, nemo_grid, misval):
         """
-        Figure out which mask to use and set masked places to misval
+        Figure out which mask to use and set masked data to misval
         Inputs:
-            self                (nmor_self)    : nmor selfiable that has already been loaded
             nemo_grid          (xarray data) : Contains nemo grid from mesh_mask file
             misval             (real)        : Missing value to use for masked fields
-        Outputs:
-            self_masked         (real)        : Array with masked value set to misval
         """
-        if   self[field_type] == 'timeseries':
+        if   self.field_type == 'timeseries':
             return self
-        elif self[field_type] in ['x-section', 'y-section']:
+        elif self.field_type in ['x-section', 'y-section']:
             # We don't have a good way to deal with this other than assuming that 0. is a missing value
             return np.where( self == 0., misval, self )
-        elif self[field_type] == '2d':
+        # This inherently assumes that 2d fields should have the same mask as the surface
+        elif self.field_type == '2d':
             if   self.hor_stagger == 't':
-                mask = nemo_grid['tmask'][0,0,...]
+                mask = nemo_grid['tmask'][:,0,...]
             elif self.hor_stagger == 'u':
-                mask = nemo_grid['umask'][0,0,...]
+                mask = nemo_grid['umask'][:,0,...]
             elif self.hor_stagger == 'v':
-                mask = nemo_grid['vmask'][0,0,...]
-        elif self[field_type] == '3d':
+                mask = nemo_grid['vmask'][:,0,...]
+        elif self.field_type == '3d':
+            nz = len(self.vardata[self.depth_var])
             if   self.hor_stagger == 't':
-                mask = nemo_grid['tmask'][0,...]
+                mask = nemo_grid['tmask'][:,:nz,...]
             elif self.hor_stagger == 'u':
-                mask = nemo_grid['umask'][0,...]
+                mask = nemo_grid['umask'][:,:nz,...]
             elif self.hor_stagger == 'v':
-                mask = nemo_grid['vmask'][0,...]
+                mask = nemo_grid['vmask'][:,:nz,...]
 
-        self.vardata[self.cccvar] = self.vardata[self.cccvar].where( mask )
+        mask = mask.values
+        if not self.has_z:
+            mask = mask.squeeze()
+        self.vardata[self.cccvar] = self.vardata[self.cccvar].where( mask, misval )
 
     # See the docs directory for how these vertices are calculated
     def calc_vertices(self, grid):
@@ -242,6 +244,10 @@ class nmor_var( object ):
         vertices_latitude[1:, :,  1] = lats[0:-1, :   ]
         vertices_latitude[1:, 1:, 2] = lats[0:-1, 0:-1]
         vertices_latitude[:,  1:, 3] = lats[:   , 0:-1]
+        vertices_longitude[:,  :,  0] = lons[:   , :   ]
+        vertices_longitude[1:, :,  1] = lons[0:-1, :   ]
+        vertices_longitude[1:, 1:, 2] = lons[0:-1, 0:-1]
+        vertices_longitude[:,  1:, 3] = lons[:   , 0:-1]
 
         # The left and bottom edges are done explicitly in a loop to make it clearer how this is actually calculated
         # Calculate the vertices of the bottom left corner by assuming distances are the same

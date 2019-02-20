@@ -44,7 +44,8 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid,
     nmor_types
     global strictfail
     strictfail = strictfail_in
-    misval = -1.e20 # Set the missing value to use for masked variable
+    misval = 1.e20 # Set the missing value to use for masked variable, note that this will be 
+                   # rewritten by CMOR and so is only used internally
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Load & setup CMOR tables
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -80,6 +81,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, units, cccts, cccvar, nemo_grid,
     # grid information
     dr = nmor_var(vardata, cccts,cccvar)
     dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var)
+    dr.apply_mask(nemo_grid, misval)
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Define grid & variable using CMOR table properties
