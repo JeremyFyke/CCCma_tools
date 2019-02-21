@@ -94,6 +94,7 @@ case $runid in
              *) echo " ERROR: runid=$runid is not defined in tso.runinfo "; exit ;; 
 esac
 
+TRUE_HOST=${TRUE_HOST:=$CMCFEDEST}
 [[ $TRUE_HOST == *$hpcmach ]] || { echo " ERROR: Your host machine is not hpcmach=$hpcmach"; exit; }
 
 # full list of CMOR tables
