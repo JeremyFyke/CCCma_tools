@@ -8,7 +8,7 @@
 
 #echo $nccv_start_year $nccv_stop_year $yearlist $varslist $ctablist
 
-[[ "$BATCH_MPI_CPUS" ]] && OMP_NUM_THREADS=20    #threads for interactive job on headnode
+[[ "$BATCH_MPI_CPUS" ]] || OMP_NUM_THREADS=20    #threads for interactive job on headnode
 datef=$(date +"%Y-%m-%d %T")
 
 [[ $ctablist ]] || ctablist=$cmorlist
