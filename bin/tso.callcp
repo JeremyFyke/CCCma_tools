@@ -50,7 +50,7 @@ for ctab in $ctablist; do
       vtabdir=$NCCONV_DIR/tables/variable_tables
       
       # Set up the environement for this runid 
-      . /home/$hpcuser/PRODUCTION/$runid/env_setup_file
+      #. /home/$hpcuser/PRODUCTION/$runid/env_setup_file
       
       # Define the (normally) local run DATABASE which contains the files
       if [[ $hpcmach == ppp1 ]]; then

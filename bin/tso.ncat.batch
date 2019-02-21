@@ -13,11 +13,7 @@ echo '
 #
 . $RUNPATH/ncconv/bin/tso.runinfo $@
 
-if [[ "$BATCH_MPI_CPUS" ]]; then
-  cpus=$((OMP_NUM_THREADS-1))
-else
-  cpus=20
-fi
+[[ "$BATCH_MPI_CPUS" ]] && OMP_NUM_THREADS=20   #threads for interactive jobs on headnode
 
 cd $dirwrk00
 [[ $ctablist ]] || ctablist=$(ls $mipera/$activity/CCCma/$modid/$expid/$ripid -I *fx)
@@ -31,7 +27,7 @@ for ctab in $ctablist; do
     if [[ -z $varslist || $varslist =~ "$var " ]]; then
       (tso.ncat $runid $ctab $var)&
       nth=$((nth+1))
-      [[ $((nth%cpus)) -eq 0 ]] && wait
+      [[ $((nth%OMP_NUM_THREADS)) -eq 0 ]] && wait
     fi
   done
 done 

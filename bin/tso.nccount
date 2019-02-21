@@ -7,8 +7,6 @@
 # make sure this runid is defined in cmip6_experiments.txt
 . tso.runinfo $runid
 
-dirdata=$dirwrk00/$mipera/$activity/CCCma/$modid/$expid/$ripid
-
 cd $dirdata
 [[ $ctablist ]] || ctablist=$(ls )
 
