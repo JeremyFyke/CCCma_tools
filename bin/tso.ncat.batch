@@ -13,7 +13,7 @@ echo '
 #
 . $RUNPATH/ncconv/bin/tso.runinfo $@
 
-[[ "$BATCH_MPI_CPUS" ]] && OMP_NUM_THREADS=20   #threads for interactive jobs on headnode
+[[ "$BATCH_MPI_CPUS" ]] || OMP_NUM_THREADS=20   #threads for interactive jobs on headnode
 
 cd $dirwrk00
 [[ $ctablist ]] || ctablist=$(ls $mipera/$activity/CCCma/$modid/$expid/$ripid -I *fx)

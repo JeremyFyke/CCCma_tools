@@ -12,8 +12,8 @@
 datef=$(date +"%Y-%m-%d %T")
 
 [[ $ctablist ]] || ctablist=$cmorlist
-nth=0
 for ctab in $ctablist; do
+  nth=0
   year=$nccv_start_year
   while [[ $year -le $nccv_stop_year ]]; do
     if [[ -z "$yearlist" || $yearlist =~ $year ]]; then
