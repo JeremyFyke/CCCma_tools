@@ -8,9 +8,9 @@
 
 #-------------------------------------------------------
 # usually, nothing needs to be changed beyond this point
-dest==final
-dest==verification
-dest==preliminary
+dest=final
+dest=verification
+dest=preliminary
 
 dirdest=/space/hall2/sitestore/eccc/crd/CMIP6/$dest
 dirdata=$dirwrk00/$mipera/$activity/CCCma/$modid/$expid/$ripid
@@ -18,31 +18,38 @@ dirdata=$dirwrk00/$mipera/$activity/CCCma/$modid/$expid/$ripid
 cd $dirdata
 fnamtype=${modid}_${expid}_${ripid}_gn
 
+#set -x
 fnamlist=""
-if [[ $ctablist ]]; then
+if [[ $varslist ]]; then
+  ctab=$(echo $ctablist|sed 's/ //g')
+  for var in $varslist; do
+    fnam=$(find $ctab -type f -name "${var}_${ctab}_${fnamtype}_*.nc") 
+    fnamlist="$fnamlist $fnam"
+  done
+elif [[ $ctablist ]]; then
   for ctab in $ctablist; do
-    if [[ $varslist ]]; then
-      for var in $varslist; do
-        fnam=$(find $ctab/$var -type f -name "${var}_*_${fnamtype}_*.nc") 
-        fnamlist="$fnamlist $fnam"
-      done
-    else
-      fnam=$(find $ctab -type f -name "*_${ctab}_${fnamtype}_*.nc")
-      fnamlist="$fnamlist $fnam"
-    fi
+    fnam=$(find $ctab -type f -name "*_${ctab}_${fnamtype}_*.nc")
+    fnamlist="$fnamlist $fnam"
   done
 else
   fnamlist=$(find * -type f -name "*_${fnamtype}_*.nc" -o -name "*_fx_${fnamtype}.nc" )
+  fnamlist=$mipera/$activity/CCCma/$modid/$expid/$ripid
 fi
 
 num=`echo $fnamlist|wc -w` 
 if [[ $num -gt 0 ]]; then
   for fnam in $fnamlist; do 
-    #echo $fnam
-    dirdest=$dirdest/${dirdata##*wrk00/}/${fnam%/*}
-    mkdir -p $dirdest
-    rsync -av $fnam $dirdest
-    #sscp $fnam $dirdest
+    if [[ $fnam != *.nc ]]; then
+      dirfnam=$dirdest/${fnam%/*}
+      fnam=$dirdata  #redefine full path
+    else
+      dirfnam=$dirdest/${dirdata##*wrk00/}/${fnam%/*}
+    fi
+    echo "Sync ... $fnam to ppp2:$dirfnam"
+
+    #ssh ppp2 "mkdir -p $dirfnam"
+    #sscp -r $fnam ppp2:$dirfnam
+    rsync -av $fnam ppp2:$dirfnam
   done
 fi
 

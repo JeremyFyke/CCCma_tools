@@ -126,3 +126,5 @@ if [[ $# -ge 2 ]]; then
   done
 fi
 
+[[ $varslist && $(echo $ctablist|wc -w) -ne 1 ]] && { echo " ERROR: When you specify a list of variables, you can specify only one CMOR table name on the command line"; exit; } || :
+
