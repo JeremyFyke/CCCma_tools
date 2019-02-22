@@ -32,7 +32,7 @@
            "forcing_index":          "1",
 
            "#contact ":              "Not required",
-           "contact ":               "",
+           "contact ":               "ec.cccma.info-info.ccmac.ec@canada.ca,
 
            "#history":               "not required, supplemented by CMOR",
            "history":                "Output from $runid",
