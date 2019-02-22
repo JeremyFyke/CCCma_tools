@@ -212,8 +212,6 @@ class nmor_var( object ):
             elif self.hor_stagger == 'v':
                 mask = nemo_grid['vmask'][:,:nz,...]
 
-        if not self.has_z:
-            mask = mask.squeeze(dim = 'z')
         if not self.has_t:
             mask = mask.squeeze(dim = 't')
         self.vardata[self.cccvar] = self.vardata[self.cccvar].where( mask.values, misval )
