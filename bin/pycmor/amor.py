@@ -864,10 +864,10 @@ def agcm_to_cmor(
     point the code could be simplified by just using cftime directly here. For now I'll keep using the model_time module (which is 
     just cftime under the hood as long as mt.use_cftime = True) because it's tested and works. 
     '''
-    get_ref_date_from_static_table = not True
+    get_ref_date_from_static_table = True
     if get_ref_date_from_static_table:
         # get ref date from static table (the user_f file)
-        ref_date = str(d_user_f['#ref_date'])
+        ref_date = str(d_user_f['#time_axis_origin'])
         # ref_date should be a string of the form 'days since 1850-01-01 0:0:0.0'.
         # parse this string to make dict d_ref giving the date
         s0 = 'days since '
@@ -891,7 +891,8 @@ def agcm_to_cmor(
     #time_output = 'seconds'
     time_output = 'days'
     mt.date_check(d_ref)
-    ref_date = str('%i-%i-%i %i:%i:%.1f' % tuple([d_ref[s] for s in mt.date_order]))
+    #ref_date = str('%i-%i-%i %i:%i:%.1f' % tuple([d_ref[s] for s in mt.date_order]))
+    ref_date = str('%.4i-%.2i-%.2i %i:%i:%.1f' % tuple([d_ref[s] for s in mt.date_order]))
     ref_date_str = time_output + ' since ' + ref_date
     
     if get_ref_date_from_static_table:
