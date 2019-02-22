@@ -54,7 +54,7 @@
            "parent_mip_era":         "CMIP6",
 
            "parent_source_id":       "CanESM5",
-           "parent_time_units":      "days since 1970-01-01",
+           "parent_time_units":      "days since 1850-01-01",
            "parent_variant_label":   "r1i1p1f1",
 
            "branch_method":          "Spin-up documentation",
