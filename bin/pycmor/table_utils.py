@@ -6,7 +6,6 @@
     TO DO:
     ------
     - add variable specific modifications to 'create_user_table'
-    - add branch time field consideration to 'set_exp_info'
     - generalize to AGCM vars and improve coding
     - GET CODE REVIEW OF THIS MODULE.. its getting a bit hairy
 
@@ -710,14 +709,7 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
             updated_user_tab    (dict)  : dictionary containing the updated user table
             err_log             (str)   : string that contains error logging
 
-        To Do:
-            - Add Branch Time info to table
     """
-
-    # define static parent time units and calendar
-    #   - used for branch time meta data
-    prnt_time_units = 'days since 1850-01-01'
-    calendar        = '365_day'
 
     # define trivial key pairs to be replaced in new user table
     #   keys    : user table keys to be replaced
