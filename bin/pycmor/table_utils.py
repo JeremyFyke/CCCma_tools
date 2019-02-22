@@ -7,6 +7,8 @@
     ------
     - add variable specific modifications to 'create_user_table'
     - generalize to AGCM vars and improve coding
+    - improve documentation on the use of 'parent_time_units' and 'calendar',
+      from the static user table, in 'set_exp_info()'
     - GET CODE REVIEW OF THIS MODULE.. its getting a bit hairy
 
     fnctns:
@@ -709,7 +711,13 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
             updated_user_tab    (dict)  : dictionary containing the updated user table
             err_log             (str)   : string that contains error logging
 
+        To Do:
+            - improve documentation on the use of 'parent_time_units' and 'calendar'
+              from the static user table
     """
+    # get static calendar and ref time from user table
+    ref_time = user_tab['#time_axis_origin']
+    calendar = user_tab['calendar']
 
     # define trivial key pairs to be replaced in new user table
     #   keys    : user table keys to be replaced
@@ -758,7 +766,7 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
         ind = expvariant.split(var_inf[1])[1][0]
         updated_user_tab[var_inf[0]] = ind
 
-    # parent experiment ID and variant lable
+    # parent experiment ID and variant label
     parent_runid = runid_dat['Parent Run ID']
     if not parent_runid == 'none':
         try:
@@ -775,17 +783,16 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
     exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
     exptbl_brncht_chld = runid_dat['Branch Time in Child']
 
-    #   -- convert to floats
+    #   -- convert to floats (consistent units/calendar in static user table)
     tmp = conv_str2date(exptbl_brncht_prnt)
-    flt_brncht_prnt = cftime.date2num(tmp,prnt_time_units,calendar)
+    flt_brncht_prnt = cftime.date2num(tmp,ref_time,calendar)
     tmp = conv_str2date(exptbl_brncht_chld)
-    flt_brncht_chld = cftime.date2num(tmp,prnt_time_units,calendar)
+    flt_brncht_chld = cftime.date2num(tmp,ref_time,calendar)
 
     #   -- set values in updated user table
-    updated_user_tab['parent_time_units']       = prnt_time_units
-    updated_user_tab['calendar']                = calendar
     updated_user_tab['branch_time_in_parent']   = flt_brncht_prnt
     updated_user_tab['branch_time_in_child']    = flt_brncht_chld
+    updated_user_tab['parent_time_units']       = ref_time
 
     #===========================
     # add CCCma specific fields
