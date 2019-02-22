@@ -5,10 +5,7 @@
 
     TO DO:
     ------
-    - add variable specific modifications to 'create_user_table'
     - generalize to AGCM vars and improve coding
-    - improve documentation on the use of 'parent_time_units' and 'calendar',
-      from the static user table, in 'set_exp_info()'
     - GET CODE REVIEW OF THIS MODULE.. its getting a bit hairy
 
     fnctns:
@@ -654,8 +651,6 @@ def create_user_table(runid, vardat, model_grid, user_f_template='cccma_user_inp
             user_f_output   (str)   : modified user json filename
             err_log         (str)   : log of errors that occur during the process
 
-        To Do:
-            - Add variable info to table
     """
 
     # initiate useful vars
@@ -728,9 +723,6 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
             updated_user_tab    (dict)  : dictionary containing the updated user table
             err_log             (str)   : string that contains error logging
 
-        To Do:
-            - improve documentation on the use of 'parent_time_units' and 'calendar'
-              from the static user table
     """
     # get static calendar and ref time from user table
     ref_time = user_tab['#time_axis_origin']
@@ -780,7 +772,9 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
     # realization, initialization, physics, forcing
     expvariant = runid_dat['Variant Label']
     for var_inf in variant_indices:
-        ind = expvariant.split(var_inf[1])[1][0]
+        # regex looks for variant index id and matches the index number after it
+        reg_pat = "(?<={})\d+".format(var_inf[1])
+        ind     = re.search(reg_pat,expvariant).group(0)
         updated_user_tab[var_inf[0]] = ind
 
     # parent experiment ID and variant label
