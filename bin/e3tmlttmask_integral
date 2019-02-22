@@ -21,20 +21,22 @@ rm -f tmp*
 access nemo_mesh_mask nemo_mesh_mask_rc3.nc
 access inp ${pfx}_${inp}.nc
 
-# deptho = - e3t * tmask
-ncap2 -O -s "deptho=-e3t*tmask" nemo_mesh_mask tmp1
+# deptho = e3t * tmask
+ncap2 -O -s "deptho=e3t*tmask" nemo_mesh_mask tmp1
 
 # integral of -e3t*tmask along depth
 ncwa -N -a z -v deptho tmp1 tmp2
 
-# remove t
-ncwa -O -a t tmp2 tmp3
+# Rename t to time_counter
+ncrename -d t,time_counter -v deptho,areacello tmp2 ${pfx}_${out}
 
-# Append inp to get nav_lat & nav_lon
-ncks -A inp tmp3
+chmod uo+w ${pfx}_${out}
 
-# Select nav_lat, nav_lon & deptho
-ncks -O -a -v nav_lat,nav_lon,deptho tmp3 ${pfx}_${out}
+# Select nav_lon & nav_lat
+ncks -O -C -a -v nav_lon,nav_lat inp tmp3
+
+# Append nav_lat & nav_lon
+ncks -A tmp3 ${pfx}_${out}
 
 release inp nemo_mesh_mask
-rm -f tmp1 tmp2 tmp3
+rm -f tmp*
