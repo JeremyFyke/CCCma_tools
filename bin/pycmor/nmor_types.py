@@ -4,6 +4,7 @@ Module defining various types used by the NEMO portion of pycmor.
 
 import xarray as xr
 import numpy as np
+import cftime
 
 class nmor_var( object ):
     """
@@ -13,6 +14,7 @@ class nmor_var( object ):
         has_x       (bool)   : True if the variable has a longitudinal extent
         has_y       (bool)   : True if the variable has a latitudinal extent
         has_z       (bool)   : True if the variable has a depth extent
+        has_t       (bool)   : True if the variable has a time extent
         cccvar      (str)    : Name of the variable as it comes out of a CCCma model
         depth_var   (str)    : Name of the depth variable
         field_type  (str)    : The general calss of variable (2d, 3d, basin, strait, timeseries, etc)
@@ -26,6 +28,7 @@ class nmor_var( object ):
     has_x = False
     has_y = False
     has_z = False
+    has_t = False
 
     depth_var   = ''
     field_type  = ''
@@ -34,14 +37,15 @@ class nmor_var( object ):
     ver_stagger = ''
 
     vardata = None
+    ntime = 0
 
-    def set_variable_coords( self ):
+    def set_variable_coords( self, cmor_dims ):
         """
         Determine various properties of a variable given and deduce the type of field that exists
         Input:
-            dataset (xarray variable): Contains the data and coordinate values of the given variable
+           cmor_dims (list) : Contains all the CMOR-specified dimensions 
         Output:
-            coord_info (dictionary) with fields:
+           modifies nmor_var types in-place
         """
         # Determine whether the variable has a vertical dimension by searching to see if a coordinate
         # with 'depth' in the name exists
@@ -62,7 +66,15 @@ class nmor_var( object ):
             if self.vardata.dims['y'] < 2:
                 self.has_y = False
 
-        # Determine what type of variable this is (2d, 3d, x-section, y-section, timeseries)
+        # Check CMOR-dims to see if this variable should have a time dimension
+        self.has_t = 'time' in cmor_dims
+        if self.has_t: # Store the number of time variables
+            self.ntime = len(self.vardata.time_counter.values)
+        else: # Remove the time_counter dimension
+            if 'time_counter' in self.vardata.coords:
+                self.vardata = self.vardata.squeeze('time_counter')
+
+        # Determine what type of variable this is (2d, 3d, x-section, y-section, timeseries, static)
         field_type = None
         if   self.has_x and self.has_y and not self.has_z:
             self.field_type = '2d'
@@ -171,43 +183,46 @@ class nmor_var( object ):
         else:
             self.ver_stagger = 't'
 
-    def apply_mask(self, nemo_grid, misval = -1.e20):
+    def apply_mask(self, nemo_grid, misval):
         """
-        Figure out which mask to use and set masked places to misval
+        Figure out which mask to use and set masked data to misval
         Inputs:
-            self                (nmor_self)    : nmor selfiable that has already been loaded
             nemo_grid          (xarray data) : Contains nemo grid from mesh_mask file
             misval             (real)        : Missing value to use for masked fields
-        Outputs:
-            self_masked         (real)        : Array with masked value set to misval
         """
-        if   self[field_type] == 'timeseries':
+        if   self.field_type == 'timeseries':
             return self
-        elif self[field_type] in ['x-section', 'y-section']:
+        elif self.field_type in ['x-section', 'y-section']:
             # We don't have a good way to deal with this other than assuming that 0. is a missing value
             return np.where( self == 0., misval, self )
-        elif self[field_type] == '2d':
+        # This inherently assumes that 2d fields should have the same mask as the surface
+        elif self.field_type == '2d':
             if   self.hor_stagger == 't':
-                mask = nemo_grid['tmask'][0,0,...]
+                mask = nemo_grid['tmask'][:,0,...]
             elif self.hor_stagger == 'u':
-                mask = nemo_grid['umask'][0,0,...]
+                mask = nemo_grid['umask'][:,0,...]
             elif self.hor_stagger == 'v':
-                mask = nemo_grid['vmask'][0,0,...]
-        elif self[field_type] == '3d':
+                mask = nemo_grid['vmask'][:,0,...]
+        elif self.field_type == '3d':
+            nz = len(self.vardata[self.depth_var])
             if   self.hor_stagger == 't':
-                mask = nemo_grid['tmask'][0,...]
+                mask = nemo_grid['tmask'][:,:nz,...]
             elif self.hor_stagger == 'u':
-                mask = nemo_grid['umask'][0,...]
+                mask = nemo_grid['umask'][:,:nz,...]
             elif self.hor_stagger == 'v':
-                mask = nemo_grid['vmask'][0,...]
+                mask = nemo_grid['vmask'][:,:nz,...]
 
-        self.vardata[self.cccvar] = self.vardata[self.cccvar].where( mask )
+        if not self.has_t:
+            mask = mask.squeeze(dim = 't')
+        self.vardata[self.cccvar] = self.vardata[self.cccvar].where( mask.values, misval )
 
     # See the docs directory for how these vertices are calculated
     def calc_vertices(self, grid):
         """
         Returns the lat,lon of the boundaries of the every point in lat/lon. See ncconv/docs for a more detailed
         description
+        Inputs:
+            grid (xarray data) : contains all the model metrics, usually a 'mesh_mask' file 
         """
 
         # Set the correct name for the lat/lon variable to use
@@ -242,6 +257,10 @@ class nmor_var( object ):
         vertices_latitude[1:, :,  1] = lats[0:-1, :   ]
         vertices_latitude[1:, 1:, 2] = lats[0:-1, 0:-1]
         vertices_latitude[:,  1:, 3] = lats[:   , 0:-1]
+        vertices_longitude[:,  :,  0] = lons[:   , :   ]
+        vertices_longitude[1:, :,  1] = lons[0:-1, :   ]
+        vertices_longitude[1:, 1:, 2] = lons[0:-1, 0:-1]
+        vertices_longitude[:,  1:, 3] = lons[:   , 0:-1]
 
         # The left and bottom edges are done explicitly in a loop to make it clearer how this is actually calculated
         # Calculate the vertices of the bottom left corner by assuming distances are the same
@@ -291,15 +310,44 @@ class nmor_var( object ):
 
         return vertices_latitude, vertices_longitude
 
-    def __init__(self, vardata, filename, cccvar):
+    def shift_time_origin( self, new_units, new_calendar ):
+        """
+        Sets a new time variable within this nmor_var type that that corresponds to a given time origin and calendar
+        Inputs:
+            new_units (str) : The units of the reference calendar e.g. 'days since 1850-1-1 00:00:00'
+            new_calendar  (str) : The type of calendar used (e.g. '365_day')
+            Note: Both of these arguments need to be parseable by cftime
+        Outputs:
+            self.shifted_time        (ntime array)     !< The actual timestamps in the units and calendar
+                                                       !! defined by the inputs
+            self.shifted_time_bounds (ntime x 2 array) !< The timebounds in the units and calendar defined
+                                                       !! by the inputs
+        """
+        original_units    = self.vardata['time_counter'].units
+        original_calendar = self.vardata['time_counter'].calendar
+
+        # First convert to a cftime datetime object, then convert back into an actual number
+        self.shifted_time = cftime.date2num(
+                cftime.num2date(self.vardata['time_counter'], original_units, original_calendar),
+                new_units, new_calendar)
+        # Do the same for the time bounds
+        self.shifted_time_bnds = cftime.date2num(
+                cftime.num2date(self.vardata['time_counter_bnds'], original_units, original_calendar),
+                new_units, new_calendar)
+
+    def __init__(self, vardata, filename, cccvar, cmor_dims):
         """
         As part of the initialization set the filename, load the data, and set all the coordinate info needed
-
+        Inputs:
+            vardata  (xr.dataset) : The dataset containing data from a previous call to xr.open_dataset
+            filename (str)        : The filename containing this variable
+            cccvar   (str)        : The 'CCCma' name for this variable
+            cmor_dims (list)      : A list containing all the CMOR-specified dimensions
         """
         self.filename = filename
         self.cccvar   = cccvar
-        self.vardata  = vardata.copy() 
-        self.set_variable_coords()
+        self.vardata  = vardata.copy()
+        self.set_variable_coords(cmor_dims)
     def __repr__(self):
         print("has_x: {} has_y: {} has_z: {}".format(self.has_x, self.has_y, self.has_z))
         print("depth_var: {} field_type: {} filename: {} hor_stagger: {} ver_stagger: {}".format(self.depth_var, self.field_type, self.filename, self.hor_stagger, self.ver_stagger))

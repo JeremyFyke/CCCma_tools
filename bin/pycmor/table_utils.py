@@ -5,14 +5,26 @@
 
     TO DO:
     ------
-
     - add variable specific modifications to 'create_user_table'
-    - add branch time field consideration to 'set_exp_info'
     - generalize to AGCM vars and improve coding
-    - implement execution of "optional deck", including processing of mulitple variables into one.
+    - improve documentation on the use of 'parent_time_units' and 'calendar',
+      from the static user table, in 'set_exp_info()'
+    - GET CODE REVIEW OF THIS MODULE.. its getting a bit hairy
+
+    fnctns:
+    -------
+        get_vartab()
+        convert_table()
+        log_err()
+        sumamrize_CMOR_output()
+        access_file()
+        create_user_table()
+        set_exp_info()
+        parse_exptable()
+        conv_str2date()
+        deduce_conversion_realm()
 """
 
-import openpyxl as xp
 import json
 import re
 import os
@@ -26,6 +38,8 @@ import datetime
 import cftime
 import xarray as xr
 import cmor
+import compliance_checks as cc
+
 def get_vartab(vtabdir, cmor_table):
     """
         load the desired variable json table
@@ -42,10 +56,27 @@ def get_vartab(vtabdir, cmor_table):
     table_pth   = os.path.join(vtabdir,table_fl)
     with open(table_pth) as jsf:
         table = json.load(jsf)
+        print 'Loaded json table: ' + table_pth
     return table
 
+def mkclean_dir(dirpth):
+    """
+        Build clean directory, removing old one if found
+
+        Inputs:
+            dirpath:    (str)   : directory to clean and create
+    """
+    # clean
+    if os.path.isdir(dirpth):
+        fls = os.listdir(dirpth)
+        for f in fls: os.remove(os.path.join(dirpth,f))
+        os.rmdir(dirpth)
+
+    # make new dir
+    os.makedirs(dirpth)
+
 def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
-                    use_cmorvar_logfile=False):
+                    use_cmorvar_logfile=False, test_compliance=False, outpath='output', version='version'):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:
@@ -55,60 +86,79 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         cmorvars            (list)  : optional list of cmor variable names to process
         nemo_mesh_mask_file (str)   : The name of a saved nemo mesh mask file to use.
         use_cmorvar_logfile (bool)  : if set to True, stores individual CMOR logs in 'cmor_logs' directory
+        test_compliance     (bool)  : if set to True, run output files through predicted compliance pipeline
+        outpath             (str)   : location where CMOR should write the output 
+        version             (str)   : last component of the pathname, indicating the version of the data
 
     Outputs:
         stderr/stdout from CMOR
-        A logfile detailing failures & stats with prefix 'pycmore-driver-log_'.
+        A logfile detailing failures & stats with prefix 'pycmor-driver-log_'.
     """
 
     #=================
     # General Preamble
     #=================
-    # All ocean/NEMO related realms
-    orealms=['ocean', 'seaIce', 'ocnBgchem', 'ocean seaIce',
-             'seaIce ocean']
-    # All AGCM related realms
-    arealms=['atmos', 'land', 'landIce', 'land landIce',
-             'landIce land']
-
     #-- define log dirs and files
     pycmor_logfile  = 'pycmor-driver-log_{}_{}.log'.format(runid,cmor_table)
     pycmor_logfile  = open(pycmor_logfile,"w")
     pycmorlog_dir   = 'pycmor_logs'                                 # directory containing pycmor logs
     cmorlog_dir     = 'cmor_logs'                                   # directory containing cmor logs
+    complog_dir     = 'compliance_logs'                             # directory containing compliance logs 
     pycmorlogtab_dir    = os.path.join(pycmorlog_dir,cmor_table)    # table specific pycmor logs
     cmorlogtab_dir      = os.path.join(cmorlog_dir,cmor_table)      # table specific cmor logs
+    complogtab_dir      = os.path.join(complog_dir,cmor_table)      # table specific compliacne logs
 
     #-- init stats and dictionaries/lists to log what happens
-    tbl_def_err     = 0             # includes unknown realms and no TS var defined
-    diagf_ndef      = 0             # no diagfile in the table
-    ndiag_ncheck    = 0             # no diagfile AND no 'CCCma Check' text
-    optdeck_pbl     = 0             # optional deck problems
-    notfound        = 0             # input file not found by 'access'
-    cmorfail        = 0             # CMOR exception raised
-    pycmorfail      = 0             # pycmor exception raised
-    attpt_conv      = 0             # attempted conversions
-    no_excpt        = 0             # conversions completed with no exceptions
+    cccma_tbl_def_err   = 0             # includes unknown realms and no TS var defined
+    cmor_tbl_mismatch   = 0             # cmip6/cccma cmor mismatch
+    diagf_ndef          = 0             # no diagfile in the table
+    ndiag_ncheck        = 0             # no diagfile AND no 'CCCma Check' text
+    optdeck_pbl         = 0             # optional deck problems
+    notfound            = 0             # input file not found by 'access'
+    cmorfail            = 0             # CMOR exception raised
+    pycmorfail          = 0             # pycmor exception raised
+    attpt_conv          = 0             # attempted conversions
+    no_excpt            = 0             # conversions completed with no exceptions
     notfound_vars       = []
     ndiag_ncheck_vars   = []
-    tbl_def_err_vars    = {'log_name' : 'table_def_errors', 'vars': {}}
-    optdeck_pbl_vars    = {'log_name' : 'optional_deck_errors', 'vars': {}}
-    cmorfail_vars       = {'log_name' : 'cmor_errors', 'vars' : {}}    
-    pycmorfail_vars     = {'log_name' : 'pycmor_errors', 'vars' : {}}
+    cccma_tbl_def_err_vars  = {'log_name' : 'ccma_table_def_errors', 'vars': {}}
+    cmor_tbl_mismatch_vars  = {'log_name' : 'cmor_table_mismatch', 'vars': {}}
+    optdeck_pbl_vars        = {'log_name' : 'optional_deck_errors', 'vars': {}}
+    cmorfail_vars           = {'log_name' : 'cmor_errors', 'vars' : {}}    
+    pycmorfail_vars         = {'log_name' : 'pycmor_errors', 'vars' : {}}
+    if test_compliance:
+        # track compliance errors/warnings
+        PrePARE_errs,cfcheck_errs,cfcheck_wrns = 0,0,0
+        PrePARE_errs_vars,cfcheck_errs_vars,cfcheck_wrns_vars = [],[],[]
 
     #-- create clean log dirs for this table
-    if os.path.isdir(pycmorlogtab_dir):
-        old_logs = os.listdir(pycmorlogtab_dir)
-        for f in old_logs: os.remove(os.path.join(pycmorlogtab_dir,f))
-        os.rmdir(pycmorlogtab_dir) 
-    os.makedirs(pycmorlogtab_dir)
-        
-    if use_cmorvar_logfile:
-        if os.path.isdir(cmorlogtab_dir): 
-            old_logs = os.listdir(cmorlogtab_dir)
-            for f in old_logs: os.remove(os.path.join(cmorlogtab_dir,f))
-            os.rmdir(cmorlogtab_dir) 
-        os.makedirs(cmorlogtab_dir)
+    mkclean_dir(pycmorlogtab_dir)
+    if use_cmorvar_logfile: mkclean_dir(cmorlogtab_dir)
+    if test_compliance: mkclean_dir(complogtab_dir)
+
+    amor.logfile = os.path.join(amor.logfile_dir, 'amor_{}.log'.format(cmor_table)) 
+    if os.path.exists(amor.logfile):  
+        remove_previous_logfile = True
+        rename_previous_logfile = not True
+        if remove_previous_logfile:
+            os.remove(amor.logfile)  # remove previous amor.py logfile if it exists
+        elif rename_previous_logfile:
+            filestat = os.stat(amor.logfile)
+            #ts = filestat.st_mtime # UTC
+            ts = filestat.st_ctime # local time
+            shutil.move(amor.logfile,"{}_{}".format(amor.logfile, datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S')))
+
+    # create dir where input files will be moved after processing
+    cmor_files_dir = os.path.join( os.path.split(outpath.rstrip('/'))[0], 'input' )
+    if not os.path.exists(cmor_files_dir): os.makedirs(cmor_files_dir)
+    # if outpath or cmor_files_dir aren't in current dir, for user's convenience create links in current dir to them
+    cwd = os.path.normpath(os.getcwd())
+    for path in [outpath, cmor_files_dir]:
+        path = os.path.normpath(path)
+        if not os.path.exists(path): continue
+        head, tail = os.path.split(path)
+        if head != cwd and not os.path.exists(tail):
+            os.symlink(path, tail)
 
     # -- if given, limit the table data to variables in cmorvars,
     #       else consider entire table
@@ -146,8 +196,31 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         print(' ')
         print("Working on CMOR variable: {}".format(var))
 
-        modeling_realm = row['modeling_realm']  # realm of the current variable
-        attpt_conv    +=1
+        attpt_conv +=1
+
+        # store cmor_table in data structure to be used by create_user_table()
+        #   - could maybe be moved to the get_ggle_ss.py script
+        row['CMOR table'] = cmor_table
+
+        #-- verify consistency with actual CMIP CMOR tables
+        try:
+            cc.verify_CMORtab({var : row}, cmor_table)
+        except cc.CMORtableError as e:
+            log_txt = "CMIP6/CCCma CMOR table mismatch encountered for {} (Priority {})\n".format(var,row['priority'])
+            cmor_tbl_mismatch_vars, cmor_tbl_mismatch = log_err(log_txt, cmor_tbl_mismatch, var, cmor_tbl_mismatch_vars,
+                                                                    pycmor_logfile, traceback.format_exc())
+            continue
+
+        #-- determine 'conversion_realm'
+        try: 
+            conv_realm = deduce_conversion_realm(row)
+        except Exception as exc:
+            logtxt  = "Unable to determine conversion realm for {} (Priority {:.0f})\n".format(var,row['priority'])
+            logtxt += "See below for details:\n"
+            logtxt += "{}\n".format(traceback.format_exc())
+            print(logtxt)
+            cccma_tbl_def_err_vars, cccma_tbl_def_err = log_err(logtxt,cccma_tbl_def_err,var,cccma_tbl_def_err_vars,pycmor_logfile)
+            continue
 
         # -- initiate CMOR log file 
         if use_cmorvar_logfile:
@@ -189,7 +262,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         else:
             # update stats and skip
             logtxt       = "TS var name not defined for {} (Priority {:.0f})\n".format(var,row['priority'])
-            tbl_def_err_vars, tbl_def_err = log_error(logtxt,tbl_def_err,var,tbl_def_err_vars,pycmor_logfile)
+            cccma_tbl_def_err_vars, cccma_tbl_def_err = log_error(logtxt,cccma_tbl_def_err,var,cccma_tbl_def_err_vars,pycmor_logfile)
             attpt_conv  -= 1
             continue
 
@@ -200,8 +273,9 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         diagfiles   = diagfile.split(" ") 
         optdeck     = row['CCCma optional deck'].strip() if row['CCCma optional deck'] else None # The CCCma deck
         out         ='derived'           # Output suffix
+
         if optdeck:
-            print "Applying optional deck: {deck}".format(deck=optdeck)
+            print("Applying optional deck: {deck}".format(deck=optdeck))
 
             # build argument list
             if len(diagfiles) > 1:
@@ -263,7 +337,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # -- set CMOR input file and access it
             pfx += "_{diagfile}".format(diagfile=diagfile)
             file4cmor = "{}_{}".format(pfx,tsvars_L[0])
-            if modeling_realm in orealms: file4cmor += ".nc"
+            if conv_realm == 'ocean': file4cmor += ".nc"
             result = access_file(file4cmor)
             if result == 1:
                 # The file was not accessed successfully.
@@ -278,7 +352,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         # Run conversion
         #===============
         #-- Ocean Realms
-        if modeling_realm in orealms:
+        if conv_realm == 'ocean':
             try:
                 # This try-except block will print any errors
                 # but prevent the code from stopping due to an
@@ -288,27 +362,38 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 vardata = xr.open_dataset(file4cmor, decode_times = False)
 
                 # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row)
+                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath, version=version) 
                 pycmor_logfile.write(setusertab_err)
 
                 # call nemo_to_cmor with args from the variable table
                 nmor.nemo_to_cmor('CMIP6_' + cmor_table + '.json',
                              str(var),
                              vardata,
-                             str(row['units']),
                              file4cmor,
-                             str(tsvars[0]),                            # first index hard coded to deal with how optional deck operations name the variable
+                             str(tsvars[0]), # first index hard coded to deal with how optional deck operations name the variable
                              nemo_grid,
+                             row,
                              positive='down',
                              user_f=user_f,
-                             ccchistory=str(row['CCCma optional deck']),
-                             ccccomment=str(row['CCCma NetCDF comment']),
                              cmor_logfile=cmor_logfile
                             )
 
                 no_excpt += 1
                 logtxt = "Converted {} without exceptions\n\n".format(var)
                 pycmor_logfile.write(logtxt)
+                cmor_out_fl = cmor.get_final_filename()
+
+                if test_compliance:
+                    # test compliance on outputted file
+                    cmor_out_fl = cmor.get_final_filename()
+                    complog     = os.path.join(complogtab_dir,"{}.log".format(var))
+                    compstats   = cc.test_compliance(cmor_out_fl,complog)
+                    if compstats['PrePARE_errs']['nfiles'] > 0: 
+                        PrePARE_errs += 1; PrePARE_errs_vars.append(var)
+                    if compstats['cfcheck_errs']['nfiles'] > 0:
+                        cfcheck_errs += 1; cfcheck_errs_vars.append(var)
+                    if compstats['cfcheck_wrns']['nfiles'] > 0:
+                        cfcheck_wrns += 1; cfcheck_wrns_vars.append(var)
 
             # Handle exceptions
             except Exception as exc:
@@ -327,14 +412,14 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 vardata.close()
 
         #-- AGCM realms
-        elif modeling_realm in arealms:
+        elif conv_realm == 'atmos':
             try:
             # This try-except block will print any errors
             # but prevent the code from stopping due to an
             # error in one variable
 
                 # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row)
+                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath, version=version) 
                 pycmor_logfile.write(setusertab_err)
 
                 # call agcm_to_cmor with args from the variable table
@@ -345,9 +430,11 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 ,   'cccunits'      : str(row['units'])
                 ,   'cccts'         : str(file4cmor)
                 ,   'cccvar'        : str(tsvars[0])
+                ,   'chunk'         : str(chunk)
 
                 ,   'positive'      : 'down'
                 ,   'dimensions'    : str(row['dimensions'])
+                ,   'frequency'     : str(row['frequency'])
 
                 ,   'user_f'        : str(user_f)
                 ,   'ccchistory'    : str(row['CCCma optional deck'])
@@ -368,6 +455,18 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 logtxt = "Converted {} without exceptions\n\n".format(var)
                 pycmor_logfile.write(logtxt)
 
+                if test_compliance:
+                    # test compliance on outputted file
+                    cmor_out_fl = cmor.get_final_filename()
+                    complog     = os.path.join(complogtab_dir,"{}.log".format(var))
+                    compstats   = cc.test_compliance(cmor_out_fl,complog)
+                    if compstats['PrePARE_errs']['nfiles'] > 0: 
+                        PrePARE_errs += 1; PrePARE_errs_vars.append(var)
+                    if compstats['cfcheck_errs']['nfiles'] > 0:
+                        cfcheck_errs += 1; cfcheck_errs_vars.append(var)
+                    if compstats['cfcheck_wrns']['nfiles'] > 0:
+                        cfcheck_wrns += 1; cfcheck_wrns_vars.append(var)
+
             except Exception as exc:
                 errtxt = "{}\n{}\n".format(exc,traceback.format_exc())
                 if type(exc) == cmor.CMORError:
@@ -379,34 +478,40 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 print(logtxt)
                 print(errtxt)
 
-        else:
-            # Don't recognize the realm
-            logtxt = "Defined realm for {} (Priority {:.0f}) is unknown by pycmor: {}\n".format(var,row['priority'],modeling_realm)
-            tbl_def_err_vars,tbl_def_err = log_err(logtxt,tbl_def_err,var,tbl_def_err_vars,pycmor_logfile)
-            print(logtxt)
+        # cleanup input files
+        if os.path.exists(file4cmor):
+            os.system('mv ' + file4cmor + ' ' + cmor_files_dir)
 
     #===================================
     # Output stats and create final logs
     #===================================
     stats   =  '\n-----------------------------------------\n'
     stats   += 'pycmor stats:\n'
-    stats   += '\tno. of variables inspected:           {num_vars_to_convert}\n'.format(num_vars_to_convert=num_vars_to_convert)
-    stats   += '\tno. vars with undefined diag files:   {diagf_ndef}\n\n'.format(diagf_ndef=diagf_ndef)
+    stats   += '\tno. of variables inspected:             \t{num_vars_to_convert}\n'.format(num_vars_to_convert=num_vars_to_convert)
+    stats   += '\tno. vars with undefined diag files:     \t{diagf_ndef}\n\n'.format(diagf_ndef=diagf_ndef)
 
     stats   += '\tno. vars with undefined diag files AND \n'
-    stats   += '\tw/o CCCma Check:                      {ndiag_ncheck}\n\n'.format(ndiag_ncheck=ndiag_ncheck)
+    stats   += '\tw/o CCCma Check:                        \t{ndiag_ncheck}\n\n'.format(ndiag_ncheck=ndiag_ncheck)
 
-    stats   += '\tAttempted conversions:                {attpt_conv}\n'.format(attpt_conv=attpt_conv)
-    stats   += '\ttable definition errors:              {tbl_def_err}\n'.format(tbl_def_err=tbl_def_err)
-    stats   += '\toptional deck pblms:                  {optdeck_pbl}\n'.format(optdeck_pbl=optdeck_pbl)
-    stats   += '\tnot found:                            {notfound}\n'.format(notfound=notfound) 
-    stats   += '\tCMOR exceptions:                      {cmorfail}\n'.format(cmorfail=cmorfail)
-    stats   += '\tpycmor exceptions:                    {pycmorfail}\n\n'.format(pycmorfail=pycmorfail)
-    stats   += '\tvars converted w/o exceptions:        {no_excpt}\n'.format(no_excpt=no_excpt)
+    stats   += '\tAttempted conversions:                  \t{attpt_conv}\n'.format(attpt_conv=attpt_conv)
+    stats   += '\tErrors:\n'
+    stats   += '\t\tCMIP6/CCCma CMOR table inconsistencies: {cmor_tbl_mismatch}\n'.format(cmor_tbl_mismatch=cmor_tbl_mismatch)
+    stats   += '\t\tCCCma table definition errors:          {cccma_tbl_def_err}\n'.format(cccma_tbl_def_err=cccma_tbl_def_err)
+    stats   += '\t\toptional deck pblms:                    {optdeck_pbl}\n'.format(optdeck_pbl=optdeck_pbl)
+    stats   += '\t\tnot found:                              {notfound}\n'.format(notfound=notfound) 
+    stats   += '\t\tCMOR exceptions:                        {cmorfail}\n'.format(cmorfail=cmorfail)
+    stats   += '\t\tpycmor exceptions:                      {pycmorfail}\n\n'.format(pycmorfail=pycmorfail)
+    stats   += '\tvars converted w/o exceptions:          \t{no_excpt}\n'.format(no_excpt=no_excpt)
+    if test_compliance:
+        stats += '\n-----------------------------------------\n'
+        stats += 'compliance stats on output files:\n'
+        stats += '\tno. output files with PrePARE errors:   {PrePARE_errs}\n'.format(PrePARE_errs=PrePARE_errs)
+        stats += '\tno. output files with cfcheck errors:   {cfcheck_errs}\n'.format(cfcheck_errs=cfcheck_errs)
+        stats += '\tno. output files with cfcheck warnings: {cfcheck_wrns}\n'.format(cfcheck_wrns=cfcheck_wrns)
 
-    # create useful pycmor log files
+    # create pycmor log files
     # -- dictionaries
-    for dct in [tbl_def_err_vars,optdeck_pbl_vars,cmorfail_vars,pycmorfail_vars]:
+    for dct in [cccma_tbl_def_err_vars,optdeck_pbl_vars,cmorfail_vars,pycmorfail_vars,cmor_tbl_mismatch_vars]:
         # only output log if errors occurred for this category
         if not len(dct['vars']) == 0: 
             pycmorlog_f     = "{}.log".format(dct['log_name'])
@@ -430,7 +535,14 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             pycmorlog_f = os.path.join(pycmorlogtab_dir,fl)
             with open(pycmorlog_f,'w') as f:
                 for v in lst: f.write("{}\n".format(v))
-
+    if test_compliance:
+        for lst,fl in ((PrePARE_errs_vars,"PrePARE_errs.log"),(cfcheck_errs_vars,"cfcheck_errs.log"),
+                        (cfcheck_wrns_vars,"cfcheck_wrns.log")):
+            if lst:
+                pycmorlog_f = os.path.join(pycmorlogtab_dir,fl)
+                with open(pycmorlog_f,'w') as f:
+                    for v in lst: f.write("{}\n".format(v))
+                
     print("\nSee {} for pycmor specific log files.".format(pycmorlogtab_dir))
     if use_cmorvar_logfile:
         print('\nSee {} for CMOR specific log files'.format(cmorlogtab_dir))
@@ -522,7 +634,7 @@ def access_file(fn, logfile=None):
     else:
         return 0
 
-def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
+def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', outpath='output', version='version'):
     """
         Using the variable table, experiment table, and default cccma_user_input.json table
         create custom user table for this variable.
@@ -541,11 +653,13 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
             - Add variable info to table
     """
 
-    err_log = ""
-
+    # initiate useful vars
+    cwd         = os.getcwd()                                               # current directory
+    pycmordir   = os.path.dirname(os.path.realpath(__file__))               # directory of running script
+    err_log = ""                                                            # error log
     usertab_dir     = "user_tables"                                         # user table directory
-    user_f_output   = "cccma_{runid}_{CMORname}_user_input.json".format(    # user table filename
-                        runid=runid, CMORname=vardat['CMOR Name'])
+    user_f_output   = "cccma_{runid}_{CMORtable}_{CMORname}_user_input.json".format(    # user table filename
+                        runid=runid, CMORtable=vardat['CMOR table'], CMORname=vardat['CMOR Name'])
     user_f_output   = os.path.join(usertab_dir,user_f_output)
 
     # create dir for user json files
@@ -561,6 +675,21 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json'):
 
     # replace with pertinent variable info
     #******** ADD ***********#
+
+    # log pycmor hash
+    os.chdir(pycmordir)
+    pycmor_hsh = subprocess.check_output(['git','rev-parse','HEAD']).strip()
+    os.chdir(cwd) 
+    user_tab['CCCma_pycmor_hash'] = pycmor_hsh
+
+    if isinstance(outpath, (str, unicode)):
+        # Specify output dir where CMOR-ized netcdf files will be placed
+        if len(outpath) > 0:
+            if not os.path.exists(outpath): os.makedirs(outpath)
+            user_tab['outpath'] = outpath
+    if isinstance(version, (str, unicode)):
+        # Specify the final component of the pathname
+        if len(version) > 0: user_tab['version'] = version
 
     # write new file
     with open(user_f_output, 'w') as f:
@@ -583,13 +712,12 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
             err_log             (str)   : string that contains error logging
 
         To Do:
-            - Add Branch Time info to table
+            - improve documentation on the use of 'parent_time_units' and 'calendar'
+              from the static user table
     """
-
-    # define static parent time units and calendar
-    #   - used for branch time meta data
-    prnt_time_units = 'days since 1850-01-01'
-    calendar        = '365_day'
+    # get static calendar and ref time from user table
+    ref_time = user_tab['#time_axis_origin']
+    calendar = user_tab['calendar']
 
     # define trivial key pairs to be replaced in new user table
     #   keys    : user table keys to be replaced
@@ -638,7 +766,7 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
         ind = expvariant.split(var_inf[1])[1][0]
         updated_user_tab[var_inf[0]] = ind
 
-    # parent experiment ID and variant lable
+    # parent experiment ID and variant label
     parent_runid = runid_dat['Parent Run ID']
     if not parent_runid == 'none':
         try:
@@ -655,17 +783,16 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
     exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
     exptbl_brncht_chld = runid_dat['Branch Time in Child']
 
-    #   -- convert to floats
+    #   -- convert to floats (consistent units/calendar in static user table)
     tmp = conv_str2date(exptbl_brncht_prnt)
-    flt_brncht_prnt = cftime.date2num(tmp,prnt_time_units,calendar)
+    flt_brncht_prnt = cftime.date2num(tmp,ref_time,calendar)
     tmp = conv_str2date(exptbl_brncht_chld)
-    flt_brncht_chld = cftime.date2num(tmp,prnt_time_units,calendar)
+    flt_brncht_chld = cftime.date2num(tmp,ref_time,calendar)
 
     #   -- set values in updated user table
-    updated_user_tab['parent_time_units']       = prnt_time_units
-    updated_user_tab['calendar']                = calendar
     updated_user_tab['branch_time_in_parent']   = flt_brncht_prnt
     updated_user_tab['branch_time_in_child']    = flt_brncht_chld
+    updated_user_tab['parent_time_units']       = ref_time
 
     #===========================
     # add CCCma specific fields
@@ -776,3 +903,74 @@ def conv_str2date(date):
     # FINALLY construct cftime datetime object
     otp_date = cftime.datetime(yr,mn,dy,hr)
     return otp_date
+
+def deduce_conversion_realm(var_dat):
+    """
+        take in dictionary of data associated with variables and deduce the 'conversion' realm. In most 
+        cases the conversion realm will match the modeling realm, but if text is present in the 
+        'CCCma target horizontal/vertical grid' fields, then these data take precedence.
+
+        Note that this function assumes that the information in the 'CCCma target horizontal/vertical grid' fields
+        follows the following format:
+            
+            ocean_*, or atmos_*
+
+        where the first field in a "_" seperated string represents the 'conversion realm', which can be
+        'ocean' or 'atmos'
+
+        Inputs: 
+            var_dat     (dict)  : dictionary of CMOR table data associated with the variable of interest
+
+        Ouputs:
+            conv_realm  (str)   : the resulting conversion realm (ocean/atmos)
+    """
+
+    # define conversion realms
+    conv_realms = ['ocean','atmos']
+
+    # group modeling realms
+    orealms = ['ocean', 'seaIce', 'ocnBgchem', 'ocean seaIce',
+                'seaIce ocean']
+
+    arealms = ['atmos', 'land', 'atmos land', 'landIce', 
+                'land landIce', 'landIce land', 'aerosol',
+                'atmos atmosChem', 'atmosChem']
+
+    #=====================
+    # get target grid text
+    #=====================
+    if var_dat['CCCma target horizontal grid']:
+        horz_conv_realm = var_dat['CCCma target horizontal grid'].strip()   # strip whitespace
+        horz_conv_realm = horz_conv_realm.split("_")[0]                     # pull out conversion grid
+    else:
+        horz_conv_realm = None
+
+    if var_dat['CCCma target vertical grid']:
+        vert_conv_realm = var_dat['CCCma target vertical grid'].strip()     # strip whitespace
+        vert_conv_realm = vert_conv_realm.split("_")[0]                     # pull out conversion grid
+    else:
+        vert_conv_realm = None
+
+    #=============
+    # deduce realm
+    #=============
+    modeling_realm = var_dat['modeling_realm']
+    if horz_conv_realm and vert_conv_realm: 
+        # assert conversion realms are consistent before assigning
+        if not horz_conv_realm == vert_conv_realm:
+            raise Exception("CCCma horz/vert target grids have inconsistent conversion realms!")
+        if any(rlm in horz_conv_realm for rlm in conv_realms):
+            conv_realm = horz_conv_realm
+    elif horz_conv_realm and any(rlm == horz_conv_realm for rlm in conv_realms):
+        conv_realm = horz_conv_realm
+    elif vert_conv_realm and any(rlm == vert_conv_realm for rlm in conv_realms):
+        conv_realm = vert_conv_realm
+    else:
+        if modeling_realm in arealms: 
+            conv_realm = 'atmos' 
+        elif modeling_realm in orealms:
+            conv_realm = 'ocean'
+        else:
+            raise Exception("{} : unknown realm".format(modeling_realm))
+    
+    return conv_realm

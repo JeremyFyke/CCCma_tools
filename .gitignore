@@ -3,3 +3,4 @@
 *.swp
 *.pyc
 wrk*/
+bin/pycmor/.dataset_version

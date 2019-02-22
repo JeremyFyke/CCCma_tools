@@ -16,7 +16,7 @@ setup_and_run:
         expire_in: 1 week
 
     script:
-        - bin/pycmor/config-pycmor-ci
+        - bin/pycmor/continuous_integration/config-pycmor-ci
         - cd wrk01
         - source path_export.sh
         - source activate CMOR
