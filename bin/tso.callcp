@@ -38,7 +38,7 @@ for ctab in $ctablist; do
   
       # create script to set up env and output directions
       #cat > path_export.sh <<EOF
-      export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:$PATH
+      #export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:$PATH
       #source activate CMOR
       #source ~/ords/.conda/envs/CMOR/bin/activate CMOR
       export CMOR_WRK_DIR=$WRK_DIR
@@ -54,9 +54,9 @@ for ctab in $ctablist; do
       
       # Define the (normally) local run DATABASE which contains the files
       if [[ $hpcmach == ppp1 ]]; then
-         export DATAPATH_DB=/space/hall1/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db:$DATAPATH_DB
+         export DATAPATH_DB=/space/hall1/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db:/space/hall1/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp1.db
       else
-         export DATAPATH_DB=/space/hall2/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db:$DATAPATH_DB
+         export DATAPATH_DB=/space/hall2/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db:/space/hall2/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp2.db
       fi                                                                                                                                                                      
       echo " Start converting ... ${runid}_${chunk} " 
       if [[ $varslist ]]; then

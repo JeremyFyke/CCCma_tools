@@ -166,14 +166,13 @@ for ctab in $ctablist; do
 
         #time stamps of split files 
         yr3=$((yr2+1))    #to ensure it has 4 digits. Don't touch!
-        if [[ -z $mdh1 || $mo1 -eq 01 && $mdh2 != *00 ]]; then
+        if [[ -z $mdh1 || $mo1 -eq 01 && $mdh2 == *[03]0 ]]; then
           date3=${yr2}${mdh2}
           date4=${yr3}${mdh1}
         else
           date3=${yr3}${mdh2}
           date4=${yr3}${mdh1}
         fi
-
 
         for fnam in $(ls ${fnamtype}*.nc); do
           date1=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f1)
@@ -214,7 +213,7 @@ for ctab in $ctablist; do
 
         #time stamps of the chunk
         yr3=$((yr2+1))   #to ensure it has 4 digits. Don't touch!
-        if [[ $mo1 -eq 01 && $mdh2 != *00 ]]; then
+        if [[ $mo1 -eq 01 && $mdh2 == *[03]0 ]]; then
           date3=${yr1}${mdh1} 
           date4=${yr2}${mdh2}
         else
