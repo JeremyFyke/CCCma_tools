@@ -14,3 +14,6 @@
 	path = nccrip
 	url = git@gitlab.science.gc.ca:CCCma_tools/nccrip.git
 	branch = cmip6-nc
+[submodule "cmor_tools/CMIP6_CVs"]
+	path = cmor_tools/CMIP6_CVs
+	url = https://github.com/WCRP-CMIP/CMIP6_CVs.git

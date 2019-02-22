@@ -362,7 +362,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 vardata = xr.open_dataset(file4cmor, decode_times = False)
 
                 # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath, version=version) 
+                user_f, setusertab_err = create_user_table(runid, row, conv_realm, outpath=outpath, version=version) 
                 pycmor_logfile.write(setusertab_err)
 
                 # call nemo_to_cmor with args from the variable table
@@ -419,7 +419,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # error in one variable
 
                 # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath, version=version) 
+                user_f, setusertab_err = create_user_table(runid, row, conv_realm, outpath=outpath, version=version) 
                 pycmor_logfile.write(setusertab_err)
 
                 # call agcm_to_cmor with args from the variable table
@@ -634,16 +634,21 @@ def access_file(fn, logfile=None):
     else:
         return 0
 
-def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', outpath='output', version='version'):
+def create_user_table(runid, vardat, model_grid, user_f_template='cccma_user_input.json', CMIP6_CV_loc='CMIP6_CVs',
+                        outpath='output', version='version'):
     """
-        Using the variable table, experiment table, and default cccma_user_input.json table
+        Using the variable table, experiment table, default cccma_user_input.json table, and the CMIP6 source id CV,
         create custom user table for this variable.
 
         Inputs:
             runid           (str)   : runid for the experiment that produced the data
             vardat          (dict)  : dictionary containing information for the specified variable (should come from variable table)
+            model_grid      (str)   : grid type to store in the user table
             user_f_template (str)   : default file used as template for the user table (information from exp and var tables will
                                         be used to modify some of these values)
+            CMIP6_CV_loc    (str)   : directory where the CMIP6 controlled vocabulary files are stored
+            outpath         (str)   : directory where the converted files will be stored
+            version         (str)   : version string associated with the conversion
 
         Outputs:
             user_f_output   (str)   : modified user json filename
@@ -654,9 +659,9 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', ou
     """
 
     # initiate useful vars
-    cwd         = os.getcwd()                                               # current directory
-    pycmordir   = os.path.dirname(os.path.realpath(__file__))               # directory of running script
-    err_log = ""                                                            # error log
+    cwd             = os.getcwd()                                           # current directory
+    pycmordir       = os.path.dirname(os.path.realpath(__file__))           # directory of running script
+    err_log         = ""                                                    # error log
     usertab_dir     = "user_tables"                                         # user table directory
     user_f_output   = "cccma_{runid}_{CMORtable}_{CMORname}_user_input.json".format(    # user table filename
                         runid=runid, CMORtable=vardat['CMOR table'], CMORname=vardat['CMOR Name'])
@@ -673,15 +678,27 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', ou
     user_tab, setexp_err = set_exp_info(user_tab, runid)
     err_log += setexp_err
 
-    # replace with pertinent variable info
-    #******** ADD ***********#
+    # replace with pertinent grid info (this could maybe be a function)
+    # -- get source info
+    source_id_f = "{}/CMIP6_source_id.json".format(CMIP6_CV_loc)
+    with open(source_id_f,'r') as f:
+        source_id_dct    = json.load(f)
+        CanESM_comp_info = source_id_dct['source_id']['CanESM5']['model_component'][model_grid]
+    
+    # -- extract grid info (this regex searches for text between parentheses)
+    grid = re.search('(?<=\().*(?=\))',CanESM_comp_info['description']).group(0)
 
+    # -- set grid and nominal resolution
+    user_tab['grid']                = grid
+    user_tab['nominal_resolution']  = CanESM_comp_info['native_nominal_resolution']
+    
     # log pycmor hash
     os.chdir(pycmordir)
     pycmor_hsh = subprocess.check_output(['git','rev-parse','HEAD']).strip()
     os.chdir(cwd) 
     user_tab['CCCma_pycmor_hash'] = pycmor_hsh
 
+    # store out-path and version info
     if isinstance(outpath, (str, unicode)):
         # Specify output dir where CMOR-ized netcdf files will be placed
         if len(outpath) > 0:
