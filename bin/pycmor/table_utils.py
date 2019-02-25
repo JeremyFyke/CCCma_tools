@@ -706,7 +706,7 @@ def create_user_table(runid, vardat, model_grid, user_f_template='cccma_user_inp
     # write new file
     with open(user_f_output, 'w') as f:
         json.dump(user_tab, f, indent=2, sort_keys=True) # indenting and sorting make the json file readable by humans
-        print 'Wrote file: ' + user_f_output
+        print('Wrote file: ' + user_f_output)
 
     return user_f_output, err_log
 
@@ -805,10 +805,6 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
     updated_user_tab['branch_time_in_child']    = flt_brncht_chld
     updated_user_tab['parent_time_units']       = ref_time
 
-    #   -- set additional fields for branch time in readable strings
-    updated_user_tab['YMDH_branch_time_in_parent'] = exptbl_brncht_prnt
-    updated_user_tab['YMDH_branch_time_in_child']  = exptbl_brncht_chld
-
     #===========================
     # add CCCma specific fields
     #===========================
@@ -816,7 +812,54 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
     updated_user_tab['CCCma_runid']         = runid
     updated_user_tab['CCCma_parent_runid']  = parent_runid
 
+    # latest CanESM hash for the associated runid 
+    CanESM_hash, err_strng = get_latest_model_hash(runid)
+    if CanESM_hash == 'Unknown': err_log += err_strng
+    updated_user_tab['CCCma_model_hash'] = CanESM_hash
+
+    # readable strings for the branch time
+    updated_user_tab['YMDH_branch_time_in_parent'] = exptbl_brncht_prnt
+    updated_user_tab['YMDH_branch_time_in_child']  = exptbl_brncht_chld
+
     return updated_user_tab, err_log
+
+def get_latest_model_hash(runid, runlog_dir='/home/scrd104/public_html/canesm-run-logs'):
+    """
+        Search for runid in the canesm run log directory, and retrieve its latest model hash
+
+        Inputs:
+            runid       (str)   : runid of interest
+            runlog_dir  (str)   : (optional) dictory containing the runlogs. 
+                                    Defaults to /home/scrd104/public_html/canesm-run-logs
+
+        Outputs:
+            CanESM5_hash    (str) : the model hash (from https://gitlab.science.gc.ca/CanESM/CanESM5)
+                                    associated with the latest CanESM version used for the desired runid.
+            err_log         (str) : error string if unable to find the model hash for desired runid.
+
+    """
+    # define necessary params
+    CanESM_sha_cell_ind = 3     # index of CanESM5 hash column
+    err_log = ""
+
+    # set model log file
+    runid_log = os.path.join(runlog_dir,runid,'table')
+
+    # make sure log file actually exists
+    if os.path.isfile(runid_log):
+        # extract rows from runlog table
+        with open(runid_log,'r') as f:
+            log_txt = f.read()
+        rows = re.findall('<TR>.*?</TR>',log_txt,re.DOTALL)
+
+        # extract CanESM5 hash
+        cells           = re.findall('(?<=<TD>).*(?=</TD>)',rows[-1])
+        CanESM5_hash    = cells[CanESM_sha_cell_ind]
+    else:
+        err_log     += "run log for {} cannot be found in {}\n".format(runid,runlog_dir)
+        err_log     += "CanESM5 hash set to 'Unknown'\n\n"
+        CanESM5_hash = 'Unknown'
+    return CanESM5_hash, err_log
 
 def parse_exptable(exptable):
     """
@@ -826,7 +869,7 @@ def parse_exptable(exptable):
         Inputs:
             exptable    (str)   : absolute location of the pipe delimieted experiment table
 
-        Ouputs:
+        Outputs:
             expdict     (dict)  : dictionary of the data contained in exptable
     """
     #--- get experiment table
