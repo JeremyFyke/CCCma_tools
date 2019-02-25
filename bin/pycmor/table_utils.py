@@ -800,10 +800,14 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
     tmp = conv_str2date(exptbl_brncht_chld)
     flt_brncht_chld = cftime.date2num(tmp,ref_time,calendar)
 
-    #   -- set values in updated user table
+    #   -- set required values in updated user table
     updated_user_tab['branch_time_in_parent']   = flt_brncht_prnt
     updated_user_tab['branch_time_in_child']    = flt_brncht_chld
     updated_user_tab['parent_time_units']       = ref_time
+
+    #   -- set additional fields for branch time in readable strings
+    updated_user_tab['YMDH_branch_time_in_parent'] = exptbl_brncht_prnt
+    updated_user_tab['YMDH_branch_time_in_child']  = exptbl_brncht_chld
 
     #===========================
     # add CCCma specific fields
