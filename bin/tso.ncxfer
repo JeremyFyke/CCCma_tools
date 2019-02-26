@@ -3,6 +3,8 @@
 #  Author: Yanjun Jiao
 #   Usage: tso.ncxfer runid [optional yearlist, ctablist, varslist in any orders]
 #---------------------------------------------------------
+dirhere=$(pwd)
+
 # make sure this runid is defined in cmip6_experiments.txt
 . tso.runinfo $@
 
@@ -13,7 +15,7 @@ dest=verification
 dest=preliminary
 
 dirdest=/space/hall2/sitestore/eccc/crd/CMIP6/$dest
-dirdata=$dirwrk00/$mipera/$activity/CCCma/$modid/$expid/$ripid
+dirdata=$dirhere/$dirdata
 
 cd $dirdata
 fnamtype=${modid}_${expid}_${ripid}_gn
@@ -47,8 +49,8 @@ if [[ $num -gt 0 ]]; then
     fi
     echo "Sync ... $fnam to ppp2:$dirfnam"
 
-    #ssh ppp2 "mkdir -p $dirfnam"
-    #sscp -r $fnam ppp2:$dirfnam
+    ssh ppp2 "mkdir -p $dirfnam"
+    #sscp -r  $fnam ppp2:$dirfnam
     rsync -av $fnam ppp2:$dirfnam
   done
 fi

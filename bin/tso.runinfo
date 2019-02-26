@@ -17,15 +17,15 @@ modid=`   echo $expline|cut -d\| -f4|gawk '{print $1}'|sed 's/[! ]//g'|sed 's/\.
 expid=`   echo $expline|cut -d\| -f5|gawk '{print $1}'|sed 's/[! ]//g'`             #only the first word is valid
 ripid=`   echo $expline|cut -d\| -f6|gawk '{print $1}'|sed 's/[! ]//g'`             #only the first word is valid
 
-
-dirdata=$dirwrk00/$mipera/$activity/CCCma/$modid/$expid/$ripid
-printf "CMIP6 Dircetory: $mipera/$activity/CCCma/$modid/$expid/$ripid \n"
-
 runinfo=">>> RUNINFO: runid=$runid; mipera=$mipera; activity=$activity; modid=$modid; expid=$expid; ripid=$ripid;"
 char=`echo $runinfo|wc -m`
 printf "%${char}s\n" |tr " " "~"
 printf "%${char}s\n" "$runinfo"
 printf "%${char}s\n" |tr " " "~"
+
+dirdata=$mipera/$activity/CCCma/$modid/$expid/$ripid
+printf "CMIP6 Dircetory: $dirdata \n"
+
 #-----------------------------------------------------------------------
 #version=v20190211    #this is my working version
 version=version
@@ -86,6 +86,39 @@ case $runid in
    rc3.1-s8508) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
    rc3.1-s8509) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
    rc3.1-s8510) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
+
+   rc3.1-nat01) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=ccc104; hpcmach=ppp2 ;; 
+   rc3.1-nat02) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
+   rc3.1-nat03) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
+   rc3.1-nat04) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
+   rc3.1-nat05) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
+   rc3.1-nat06) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
+   rc3.1-nat07) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
+   rc3.1-nat08) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
+   rc3.1-nat09) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
+   rc3.1-nat10) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
+
+   rc3.1-aer01) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=ccc104; hpcmach=ppp2 ;; 
+   rc3.1-aer02) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
+   rc3.1-aer03) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
+   rc3.1-aer04) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
+   rc3.1-aer05) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
+   rc3.1-aer06) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
+   rc3.1-aer07) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
+   rc3.1-aer08) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
+   rc3.1-aer09) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
+   rc3.1-aer10) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
+
+   rc3.1-GHG01) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=ccc104; hpcmach=ppp2 ;; 
+   rc3.1-GHG02) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
+   rc3.1-GHG03) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
+   rc3.1-GHG04) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
+   rc3.1-GHG05) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
+   rc3.1-GHG06) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
+   rc3.1-GHG07) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
+   rc3.1-GHG08) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
+   rc3.1-GHG09) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
+   rc3.1-GHG10) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
 
    rc3.1-hfr01) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp1 ;;
 

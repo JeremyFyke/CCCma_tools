@@ -13,6 +13,7 @@ total_year=$((nccv_stop_year-nccv_start_year+1))
 ompthreads=44
 [[ $total_year -lt $ompthreads ]] && ompthreads=$total_year
 memory=$((ompthreads*4))
+memory=50
 
 export OMP_NUM_THREADS=$ompthreads
 #export PATH=$PATH:/fs/ssm/comm/eccc/all/base/20170330/all/bin

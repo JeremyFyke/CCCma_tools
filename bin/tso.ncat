@@ -13,6 +13,8 @@
 # limit the maximum output file size to 4GB
 maxsize=$((4*1024*1024*1024))   
 
+dirdata=$(pwd)/$dirdata
+
 cd $dirdata
 [[ $ctablist ]] || ctablist=$(ls )
 
@@ -138,7 +140,7 @@ for ctab in $ctablist; do
 
       #concatenated chunks are ended with maxyear-fold or not (don't touch)
       if [[ $freq == mon && $var == @(zooc|so|rsdo|dissicabio|talk|dissic|dissicnat|dissi14cabio|o2|no3|phyn|phyc|chl|thetao|agessc|sf6|obvfsq|cfc12|uo|umo|cfc11|pon|detoc|vo|vmo|wo|wmo) || \
-            $freq == day && $var == @(zg|ta|hur|hus|ua|va|wap|sos|sossq|tos|tossq|siconc|sisnthick|sispeed|sitemptop|sithick|siu|siv) || \
+            $freq == day && $var == @(zg|ta|hur|hus|ua|va|wap|sos|sossq|tos|tossq|sisnthick|sispeed|sitemptop|siu|siv) || \
             $freq == yr && $var == @(pp|sf6) ]]; then
         maxyear=$maxyear3D
       else
@@ -170,7 +172,7 @@ for ctab in $ctablist; do
           date3=${yr2}${mdh2}
           date4=${yr3}${mdh1}
         else
-          date3=${yr3}${mdh2}
+          date3=${yr2}${mdh2}
           date4=${yr3}${mdh1}
         fi
 
@@ -218,7 +220,7 @@ for ctab in $ctablist; do
           date4=${yr2}${mdh2}
         else
           date3=${yr1}${mdh1} 
-          date4=${yr3}${mdh2}
+          date4=${yr2}${mdh2}
         fi
 
         #build file list for each chunk
