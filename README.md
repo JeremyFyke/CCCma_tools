@@ -1,3 +1,5 @@
+[![build status](https://gitlab.science.gc.ca/CanESM/ncconv/badges/pycmor/build.svg)](https://gitlab.science.gc.ca/CanESM/ncconv/commits/pycmor)
+
 # CCCma NetCDF cmorization
 
 ## Purpose
