@@ -94,7 +94,7 @@ case $runid in
    rc3.1-nat05) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
    rc3.1-nat06) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
    rc3.1-nat07) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-nat08) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
+   rc3.1-nat08) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
    rc3.1-nat09) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
    rc3.1-nat10) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
 
@@ -109,16 +109,16 @@ case $runid in
    rc3.1-aer09) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
    rc3.1-aer10) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
 
-   rc3.1-GHG01) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=ccc104; hpcmach=ppp2 ;; 
-   rc3.1-GHG02) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
-   rc3.1-GHG03) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
-   rc3.1-GHG04) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
-   rc3.1-GHG05) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
-   rc3.1-GHG06) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
-   rc3.1-GHG07) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-GHG08) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-GHG09) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-GHG10) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
+   rc3.1-ghg01) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=ccc104; hpcmach=ppp2 ;; 
+   rc3.1-ghg02) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
+   rc3.1-ghg03) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
+   rc3.1-ghg04) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
+   rc3.1-ghg05) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
+   rc3.1-ghg06) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
+   rc3.1-ghg07) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
+   rc3.1-ghg08) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
+   rc3.1-ghg09) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
+   rc3.1-ghg10) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
 
    rc3.1-hfr01) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp1 ;;
 
