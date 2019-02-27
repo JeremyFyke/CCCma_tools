@@ -13,9 +13,9 @@ total_year=$((nccv_stop_year-nccv_start_year+1))
 ompthreads=44
 [[ $total_year -lt $ompthreads ]] && ompthreads=$total_year
 memory=$((ompthreads*4))
-memory=50
+memory=200
 
 export OMP_NUM_THREADS=$ompthreads
 #export PATH=$PATH:/fs/ssm/comm/eccc/all/base/20170330/all/bin
-ord_soumet $NCCONV_DIR/bin/tso.callcp -args "$@" -shell /bin/bash -m ${memory}G -cpus 1x1x${ompthreads} -t 14400 -jn tso.callcp_${runid}
+ord_soumet $NCCONV_DIR/bin/tso.callcp -args "$@" -shell /bin/bash -m ${memory}G -cpus 1x1x${ompthreads} -t 14400 -jn tso.callcp_${runid} -tmpfs 50000
 

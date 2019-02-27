@@ -24,7 +24,7 @@ for ctab in $ctablist; do
   variable=$(ls )
 
   for var in $variable; do
-    if [[ -z $varslist || $varslist =~ "$var " ]]; then
+    if [[ -z $varslist || $varslist =~ " $var " ]]; then
       (tso.ncat $runid $ctab $var)&
       nth=$((nth+1))
       [[ $((nth%OMP_NUM_THREADS)) -eq 0 ]] && wait
@@ -34,6 +34,8 @@ done
 wait ' > tso.ncat.omp
 
 ompthreads=44
+[[ $varslist ]] && ompthreads=$(echo $varslist|wc -w)
+
 export OMP_NUM_THREADS=$ompthreads
 ord_soumet tso.ncat.omp -args "$@" -shell /bin/bash -m 50G -cpus 1x1x${ompthreads} -t 14400 -jn tso.ncat_${runid}
 

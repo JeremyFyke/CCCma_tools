@@ -154,7 +154,7 @@ if [[ $# -ge 2 ]]; then
       ctablist="${args} $ctablist "
     else
       # any other input is considered to be the variable name, even a typo
-      varslist="${args} $varslist "
+      varslist=" ${args} $varslist "
     fi
   done
 fi

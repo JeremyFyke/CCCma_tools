@@ -33,7 +33,7 @@ for ctab in $ctablist; do
   variable=$(ls )
 
   for var in $variable; do
-    if [[ -z $varslist || $varslist =~ "$var " ]]; then
+    if [[ -z $varslist || $varslist =~ " $var " ]]; then
       cd $dirdata/$ctab/$var/gn
       verdate=$(ls )
       cd $dirdata/$ctab/$var/gn/$verdate
