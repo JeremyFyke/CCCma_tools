@@ -88,23 +88,16 @@ for ctab in $ctablist; do
       ##  esac
       ##fi
 
-      if [[ -z $mdh1 ]]; then
-        mdh3=1
-      elif [[ $mdh1 -gt $mdh2 ]]; then
-        mdh3=$((mdh1-mdh2))
-      else
-        mdh3=$((1${mdh1}-mdh2))
-      fi
-
       #todo: how do i know if the first or the last year is missing
       date3=""
       for fnam in $(ls ${fnamtype}*.nc); do
         date1=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f1)
         date2=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f2)
-      
+
+        year1=$(echo $date1|cut -c1-4)
+        year2=$(echo $date2|cut -c1-4)
         #make sure all files have same time stamp pattern
-        if [[ ${date1}-${date2} != [0-9][0-9][0-9][0-9]${mdh1}-[0-9][0-9][0-9][0-9]${mdh2} ]]; then
-          echo ${date1}-${date2} != [0-9][0-9][0-9][0-9]${mdh1}-[0-9][0-9][0-9][0-9]${mdh2} 
+        if [[ ${date1}-${date2} != ${year1}${mdh1}-${year2}${mdh2} ]]; then
           echo ">>> ERROR: $fnam doesn't contain full year data"
           exit
         fi
@@ -112,25 +105,24 @@ for ctab in $ctablist; do
         #check the continuity and submit patch job if some year is missing
         if [[ -n $date3 ]]; then
           if [[ $date3 -gt $date1 ]]; then
-            echo ">>> ERROR: chunk ${date1}-$((date3-mdh3)) is overlapped at: "
+            echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
             echo "$dirdata/$ctab/$var/gn/$verdate \n"
             ls -l ${fnamtype}*.nc
             exit
           elif [[ $date3 -lt $date1 ]]; then
-            year1=$(echo $date1|cut -c1-4)
             year3=$(echo $date3|cut -c1-4)
             while [[ $year3 -lt $year1 ]]; do
               tso.callcp $runid $year3 $ctab $var > /dev/null 2>&1
               year3=$((year3+1))
             done
             sleep 3
-            #echo ">>> ERROR: chunk ${date3}-$((date1-mdh3)) is missing at: "
+            #echo ">>> ERROR: chunk ${date3}-${date1} is missing at: "
             #echo "$dirdata/$ctab/$var/gn/$verdate \n"
             #ls -l ${fnamtype}*.nc
             #exit
           fi
         fi
-        date3=$((date2+mdh3))
+        date3=$((year2+1))${mdh1}
       done
 
       #-----------------------------------------
@@ -238,8 +230,11 @@ for ctab in $ctablist; do
           for fnam in ${fnamlist}; do
             date1=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f1)
             date2=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f2)
+
+            year1=$(echo $date1|cut -c1-4)
+            year2=$(echo $date2|cut -c1-4)
       
-            if [[ ${date1}-${date2} != [0-9][0-9][0-9][0-9]${mdh1}-[0-9][0-9][0-9][0-9]${mdh2} ]]; then
+            if [[ ${date1}-${date2} != ${year1}${mdh1}-${year2}${mdh2} ]]; then
               echo ">>> ERROR: $fnam doesn't contain full year data"
               echo "$dirdata/$ctab/$var/gn/$verdate/$fname \n"
               exit
@@ -247,19 +242,19 @@ for ctab in $ctablist; do
 
             if [[ -n $date3 ]]; then
               if [[ $date3 -gt $date1 ]]; then
-                echo ">>> ERROR: chunk ${date1}-$((date3-mdh3)) is overlapped at: "
+                echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
                 echo "$dirdata/$ctab/$var/gn/$verdate \n"
                 ls -l ${fnamtype}*.nc
                 exit
               elif [[ $date3 -lt $date1 ]]; then
-                echo ">>> ERROR: chunk ${date3}-$((date1-mdh3)) is missing at: "
+                echo ">>> ERROR: chunk ${date3}-${date1} is missing at: "
                 echo "$dirdata/$ctab/$var/gn/$verdate \n"
                 ls -l ${fnamtype}*.nc
                 exit
               fi
             fi
 
-            date3=$((date2+mdh3))
+            date3=$((year2+1))${mdh1}
           done
  
           #construct output filename
