@@ -122,6 +122,7 @@ for ctab in $ctablist; do
             #exit
           fi
         fi
+        # date3 is next file should have
         date3=$((year2+1))${mdh1}
       done
 

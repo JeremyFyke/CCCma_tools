@@ -10,7 +10,7 @@ cd $dirwrk00
 
 total_year=$((nccv_stop_year-nccv_start_year+1))
 # The maximum OMP threads can be used are 44 on each ppp node; The maximum memory per node is 256GB
-ompthreads=44
+ompthreads=22
 [[ $total_year -lt $ompthreads ]] && ompthreads=$total_year
 memory=$((ompthreads*4))
 memory=200
