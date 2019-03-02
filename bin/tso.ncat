@@ -13,7 +13,7 @@
 # limit the maximum output file size to 4GB
 maxsize=$((4*1024*1024*1024))   
 
-dirdata=$(pwd)/$dirdata
+dirdata=$dirwrk00/$runid/$dirdata
 
 cd $dirdata
 [[ $ctablist ]] || ctablist=$(ls )

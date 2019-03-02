@@ -6,7 +6,6 @@
 # make sure this runid is defined in cmip6_experiments.txt
 . $RUNPATH/ncconv/bin/tso.runinfo $@
 
-#echo $nccv_start_year $nccv_stop_year $yearlist $varslist $ctablist
 
 [[ "$BATCH_MPI_CPUS" ]] || OMP_NUM_THREADS=20    #threads for interactive job on headnode
 datef=$(date +"%Y-%m-%d %T")
@@ -14,13 +13,13 @@ datef=$(date +"%Y-%m-%d %T")
 [[ $ctablist ]] || ctablist=$cmorlist
 for ctab in $ctablist; do
   nth=0
-  year=$nccv_start_year
-  while [[ $year -le $nccv_stop_year ]]; do
+  year=$nccv_start
+  while [[ $year -le $nccv_stop ]]; do
     if [[ -z "$yearlist" || $yearlist =~ $year ]]; then
       chunk=${year}_${year}
   
       WRK_DIR=$dirwrk00/${runid}/$chunk
-      rm -rf $WRK_DIR
+      #rm -rf $WRK_DIR
       mkdir -p $WRK_DIR
       cd $WRK_DIR
       
@@ -30,7 +29,9 @@ for ctab in $ctablist; do
       
       # clone in experiment table (most up-to-date master branch)
       #git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch
-      cp -pr $dirwrk00/cmip6_experiments .
+      echo $dirwrk00
+      echo $(pwd)
+      ln -sf $dirwrk00/cmip6_experiments .
       
       # Log hashes of both the current ncconv repo and any other external repos
       NCCONV_HASH=$(git rev-parse HEAD)
@@ -59,12 +60,15 @@ for ctab in $ctablist; do
       else
          export DATAPATH_DB=/space/hall2/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db:/space/hall2/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp2.db
       fi                                                                                                                                                                      
+      # Directory to put NetCDF files converted by CMOR
+      outpath=$dirwrk00/${runid}
+
       echo " Start converting ... ${runid}_${chunk} " 
       if [[ $varslist ]]; then
         varslist=$(echo $varslist|sed -e 's/^ //' -e 's/ $//')
-        (pycmor.py -L -r $runid -t "$ctab" -d $vtabdir -k $chunk -v $version -o $dirwrk00 -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+        (pycmor.py -L -r $runid -t "$ctab" -d $vtabdir -o $outpath -k $chunk -v $version -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
       else
-        (pycmor.py -L -r $runid -t "$ctab" -d $vtabdir -k $chunk -v $version -o $dirwrk00                > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+        (pycmor.py -L -r $runid -t "$ctab" -d $vtabdir -o $outpath -k $chunk -v $version                > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
       fi  
 
       [[ $ctab == *fx* ]] && break

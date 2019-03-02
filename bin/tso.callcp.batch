@@ -8,14 +8,12 @@
 
 cd $dirwrk00
 
-total_year=$((nccv_stop_year-nccv_start_year+1))
+nccv_year=$((nccv_stop-nccv_start+1))
 # The maximum OMP threads can be used are 44 on each ppp node; The maximum memory per node is 256GB
-ompthreads=22
-[[ $total_year -lt $ompthreads ]] && ompthreads=$total_year
-memory=$((ompthreads*4))
-memory=200
+ompthreads=40
+[[ $nccv_year -lt $ompthreads ]] && ompthreads=$nccv_year
+memory=$((ompthreads*5))G
 
 export OMP_NUM_THREADS=$ompthreads
-#export PATH=$PATH:/fs/ssm/comm/eccc/all/base/20170330/all/bin
-ord_soumet $NCCONV_DIR/bin/tso.callcp -args "$@" -shell /bin/bash -m ${memory}G -cpus 1x1x${ompthreads} -t 14400 -jn tso.callcp_${runid} -tmpfs 50000
+ord_soumet $NCCONV_DIR/bin/tso.callcp -args "$@" -shell /bin/bash -m ${memory} -cpus 1x1x${ompthreads} -t 14400 -jn tso.callcp_${runid} -tmpfs 50000
 

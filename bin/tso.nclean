@@ -8,7 +8,7 @@
 . tso.runinfo $@
 #-------------------------------------------------------
 # usually, nothing needs to be changed beyond this point
-cd $dirdata
+cd $dirwrk00/$runid/$dirdata
 fnamtype=${modid}_${expid}_${ripid}_gn
 
 fnamlist=""

@@ -3,137 +3,42 @@
 #  Author: Yanjun Jiao
 #   Usage: tso.runinfo runid [optional yearlist, ctablist, varslist in any orders]
 #---------------------------------------------------------------------------------
-runid=`echo $1|tr "[A-Z]" "[a-z]"`
+runid=`echo $1|tr "[A-Z]" "[a-z]"`  #runid must be in lowercase
 runid=${runid%/}
 
 [[ -z "$runid" ]] && { echo "runid=$runid is not accepted"; exit; }
 
 . $RUNPATH/ncconv/bin/tso.setup
-expline=`cat $dirwrk00/cmip6_experiments/cmip6_experiment.txt| gawk -v runid=$runid -F\| 'BEGIN {IGNORECASE=1} NF==13 && $2~runid'`
+expline=$(cat $dirwrk00/cmip6_experiments/cmip6_experiment.txt|sed 's/[! ]//g'|gawk -v runid=$runid -F\| 'BEGIN {IGNORECASE=1} NF==17 && $2==runid')
+[[ $expline ]] || { echo " ERROR: runid=$runid is not defined in cmip6_experiments.txt"; exit; }
 
+# for each following column, only the first word is valid
 mipera=CMIP6
-activity=`echo $expline|cut -d\| -f3|gawk '{print $1}'|sed 's/[! ]//g'|sed 's/\./-/'`
-modid=`   echo $expline|cut -d\| -f4|gawk '{print $1}'|sed 's/[! ]//g'|sed 's/\./-/'`
-expid=`   echo $expline|cut -d\| -f5|gawk '{print $1}'|sed 's/[! ]//g'`             #only the first word is valid
-ripid=`   echo $expline|cut -d\| -f6|gawk '{print $1}'|sed 's/[! ]//g'`             #only the first word is valid
-
-runinfo=">>> RUNINFO: runid=$runid; mipera=$mipera; activity=$activity; modid=$modid; expid=$expid; ripid=$ripid;"
-char=`echo $runinfo|wc -m`
-printf "%${char}s\n" |tr " " "~"
-printf "%${char}s\n" "$runinfo"
-printf "%${char}s\n" |tr " " "~"
+activity=$(  echo $expline|cut -d\| -f3 |awk '{print $1}'|sed 's/[! ]//g'|sed 's/\./-/')
+modid=$(     echo $expline|cut -d\| -f4 |awk '{print $1}'|sed 's/[! ]//g'|sed 's/\./-/')
+expid=$(     echo $expline|cut -d\| -f5 |awk '{print $1}'|sed 's/[! ]//g') 
+ripid=$(     echo $expline|cut -d\| -f6 |awk '{print $1}'|sed 's/[! ]//g')     
+nccv_start=$(echo $expline|cut -d\| -f11|awk '{print $1}'|sed 's/[! ]//g'|cut -c1-4)
+nccv_stop=$( echo $expline|cut -d\| -f12|awk '{print $1}'|sed 's/[! ]//g')
+hpcuser=$(   echo $expline|cut -d\| -f13|awk '{print $1}'|sed 's/[! ]//g')
+hpcmach=$(   echo $expline|cut -d\| -f14|awk '{print $1}'|sed 's/[! ]//g')
 
 dirdata=$mipera/$activity/CCCma/$modid/$expid/$ripid
-printf "CMIP6 Dircetory: $dirdata \n"
+runinfo="RUNINFO: runid=$runid; mipera=$mipera; activity=$activity; modid=$modid; expid=$expid; ripid=$ripid;"
+char=`echo $runinfo|wc -m`
+printf "%${char}s\n" "$runinfo"
+printf " RUNINFO: CMIP6 Dircetory: $dirdata \n"
+printf " RUNINFO: nccv_start=$nccv_start; nccv_stop=$nccv_stop; hpcuser=$hpcuser; hpcmach=$hpcmach; \n"
+printf "%${char}s\n" |tr " " "~"
 
-#-----------------------------------------------------------------------
+#---------------------------------------------------
 #version=v20190211    #this is my working version
 version=version
 
-case $runid in
-   # The hpcuser is who did the run (not necessarily the same as the user doing the netcdf conversion)
-   rc3.1-his01) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-his02) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-his03) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-his04) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-his05) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-his06) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-his07) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-his08) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-his09) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-his10) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp2 ;; 
-
-   rc3.1-s2601) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s2602) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s2603) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s2604) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s2605) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s2606) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-s2607) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-s2608) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-s2609) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-s2610) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
-
-   rc3.1-s4501) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s4502) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s4503) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s4504) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s4505) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s4506) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-s4507) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-s4508) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-s4509) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-s4510) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
-
-   rc3.1-s7001) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s7002) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s7003) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s7004) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-s7005) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s7006) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s7007) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s7008) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s7009) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s7010) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-
-   rc3.1-s8501) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s8502) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s8503) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s8504) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-s8505) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s8506) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s8507) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s8508) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s8509) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-s8510) nccv_start_year=2015; nccv_stop_year=2100; hpcuser=cpd103; hpcmach=ppp2 ;; 
-
-   rc3.1-nat01) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=ccc104; hpcmach=ppp2 ;; 
-   rc3.1-nat02) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
-   rc3.1-nat03) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
-   rc3.1-nat04) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
-   rc3.1-nat05) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
-   rc3.1-nat06) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
-   rc3.1-nat07) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-nat08) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-nat09) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-nat10) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
-
-   rc3.1-aer01) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=ccc104; hpcmach=ppp2 ;; 
-   rc3.1-aer02) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
-   rc3.1-aer03) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
-   rc3.1-aer04) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
-   rc3.1-aer05) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
-   rc3.1-aer06) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
-   rc3.1-aer07) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-aer08) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-aer09) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-aer10) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
-
-   rc3.1-ghg01) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=ccc104; hpcmach=ppp2 ;; 
-   rc3.1-ghg02) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
-   rc3.1-ghg03) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
-   rc3.1-ghg04) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
-   rc3.1-ghg05) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp2 ;; 
-   rc3.1-ghg06) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd108; hpcmach=ppp1 ;; 
-   rc3.1-ghg07) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
-   rc3.1-ghg08) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-ghg09) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp2 ;; 
-   rc3.1-ghg10) nccv_start_year=1850; nccv_stop_year=2020; hpcuser=cpd103; hpcmach=ppp1 ;; 
-
-   rc3.1-hfr01) nccv_start_year=1850; nccv_stop_year=2014; hpcuser=cpd103; hpcmach=ppp1 ;;
-
-  rc3.1-pictrl) nccv_start_year=5201; nccv_stop_year=5400; hpcuser=cpd103; hpcmach=ppp2 ;; 
-
-             *) echo " ERROR: runid=$runid is not defined in tso.runinfo "; exit ;; 
-esac
-
-TRUE_HOST=${TRUE_HOST:=$CMCFEDEST}
-[[ $TRUE_HOST == *$hpcmach ]] || { echo " ERROR: Your host machine is not hpcmach=$hpcmach"; exit; }
-
 # full list of CMOR tables
-cmorlist="fx Ofx Efx IfxAnt IfxGre 3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day E1hr E3hr E3hrPt Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday SImon "
+cmorlist=" fx Ofx Efx IfxAnt IfxGre 3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day E1hr E3hr E3hrPt Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday SImon "
 
-# interpret command line list
+# interpret command line list to allow user to overwrite default values
 yearlist=""
 ctablist=""
 varslist=""
@@ -144,13 +49,13 @@ if [[ $# -ge 2 ]]; then
     if [[ $args == [0-9][0-9][0-9][0-9] ]]; then
       yearlist="${args} $yearlist "
     elif [[ $args == [0-9][0-9][0-9][0-9]: ]]; then
-      nccv_start_year=${args%:*}
+      nccv_start=${args%:*}
     elif [[ $args == :[0-9][0-9][0-9][0-9] ]]; then
-      nccv_stop_year=${args#*:}
+      nccv_stop=${args#*:}
     elif [[ $args == [0-9][0-9][0-9][0-9]:[0-9][0-9][0-9][0-9] ]]; then
-      nccv_start_year=${args%:*}
-      nccv_stop_year=${args#*:}
-    elif [[ $cmorlist =~ "$args " ]]; then
+      nccv_start=${args%:*}
+      nccv_stop=${args#*:}
+    elif [[ $cmorlist =~ " $args " ]]; then
       ctablist="${args} $ctablist "
     else
       # any other input is considered to be the variable name, even a typo
@@ -159,5 +64,7 @@ if [[ $# -ge 2 ]]; then
   done
 fi
 
-[[ $varslist && $(echo $ctablist|wc -w) -ne 1 ]] && { echo " ERROR: When you specify a list of variables, you can specify only one CMOR table name on the command line"; exit; } || :
+TRUE_HOST=${TRUE_HOST:=$CMCFEDEST}
+[[ $TRUE_HOST == *$hpcmach ]] || { echo " ERROR: Your host machine is not hpcmach=$hpcmach"; exit; }
+[[ $varslist && $(echo $ctablist|wc -w) -ne 1 ]] && { echo " ERROR: You specified a list of variables, you must specify only one CMOR table"; exit; } || :
 

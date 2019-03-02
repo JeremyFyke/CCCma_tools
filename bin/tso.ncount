@@ -1,0 +1,22 @@
+#!/bin/bash -e
+#
+#  Author: Yanjun Jiao
+#   Usage: tso.ncount runid [optional yearlist, ctablist, varslist in any orders]
+# Purpose: Count the number of NetCDF files in the directory
+#---------------------------------------------------------
+# make sure this runid is defined in cmip6_experiments.txt
+. tso.runinfo $runid
+
+dirdata=$dirwrk00/$runid/$dirdata
+cd $dirdata
+[[ $ctablist ]] || ctablist=$(ls )
+
+for ctab in $ctablist; do
+  variable=$(ls $ctab)
+  for var in $variable; do
+    if [[ -z $varslist || $varslist =~ " $var " ]]; then
+      printf "%10s%25s%5d\n" $ctab $var $(ls $ctab/$var/gn/version/*.nc|wc -l)
+    fi
+  done
+done
+

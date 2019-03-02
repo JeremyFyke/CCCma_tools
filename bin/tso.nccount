@@ -5,10 +5,9 @@
 # Purpose: Count the number of NetCDF files in the directory
 #---------------------------------------------------------
 # make sure this runid is defined in cmip6_experiments.txt
-dirhere=$(pwd)
 . tso.runinfo $runid
 
-dirdata=$dirhere/$dirdata
+dirdata=$dirwrk00/$runid/$dirdata
 cd $dirdata
 [[ $ctablist ]] || ctablist=$(ls )
 

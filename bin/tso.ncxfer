@@ -3,8 +3,6 @@
 #  Author: Yanjun Jiao
 #   Usage: tso.ncxfer runid [optional yearlist, ctablist, varslist in any orders]
 #---------------------------------------------------------
-dirhere=$(pwd)
-
 # make sure this runid is defined in cmip6_experiments.txt
 . tso.runinfo $@
 
