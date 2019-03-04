@@ -78,8 +78,8 @@ def mkclean_dir(dirpth):
     os.makedirs(dirpth)
 
 def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
-                    use_cmorvar_logfile=False, test_compliance=False, outpath='output', version='version',
-                    exptable='cmip6_experiments/cmip6_experiment.txt'):
+                    use_cmorvar_logfile=False, test_compliance=False, production=False, outpath='output', 
+                    version='version', exptable='cmip6_experiments/cmip6_experiment.txt'):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:
@@ -90,6 +90,8 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         nemo_mesh_mask_file (str)   : The name of a saved nemo mesh mask file to use.
         use_cmorvar_logfile (bool)  : if set to True, stores individual CMOR logs in 'cmor_logs' directory
         test_compliance     (bool)  : if set to True, run output files through predicted compliance pipeline
+        production          (bool)  : if set to True, runs conversion in 'production' mode. As of 2019-03-04, this
+                                        only controls the presence of a Disclaimer message in the meta data.
         outpath             (str)   : location where CMOR should write the output 
         version             (str)   : last component of the pathname, indicating the version of the data
         exptable            (str)   : text file containing experiment information
@@ -262,7 +264,8 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
         # -- create user table
         user_f, setusertab_err = create_user_table(runid, row, conv_realm, 
-                                        expdict=expdict, outpath=outpath, version=version) 
+                                        expdict=expdict, outpath=outpath, version=version,
+                                        production=production) 
         pycmor_logfile.write(setusertab_err)
 
         # -- initiate CMOR log file 
@@ -671,7 +674,7 @@ def access_file(fn, logfile=None):
         return 0
 
 def create_user_table(runid, vardat, model_grid, user_f_template='cccma_user_input.json', CMIP6_CV_loc='CMIP6_CVs',
-                        expdict=None, outpath='output', version='version'):
+                        expdict=None, outpath='output', version='version', production=False):
     """
         Using the variable table, experiment table, default cccma_user_input.json table, and the CMIP6 source id CV,
         create custom user table for this variable.
@@ -686,6 +689,8 @@ def create_user_table(runid, vardat, model_grid, user_f_template='cccma_user_inp
             expdict         (dict)  : if given, uses the information in this dictionary to set experiment information in user table
             outpath         (str)   : directory where the converted files will be stored
             version         (str)   : version string associated with the conversion
+            production      (bool)  : if true, create "production" user table, which means that no Disclaimer about 
+                                        preliminary data is included in the resulting tables.
 
         Outputs:
             user_f_output   (str)   : modified user json filename
@@ -708,6 +713,11 @@ def create_user_table(runid, vardat, model_grid, user_f_template='cccma_user_inp
     # get template data
     with open(user_f_template, 'r') as f:
         user_tab = json.load(f)
+
+    # add Disclaimer if production is False
+    if not production:
+        Disclaimer = "PRELIMINARY DATA - NOT FOR PUBLICATION."
+        user_tab['DISCLAIMER'] = Disclaimer
 
     # replace with pertinent experiment info
     user_tab, setexp_err = set_exp_info(user_tab, runid, expdict=expdict)

@@ -45,6 +45,9 @@ parser.add_argument("-o", "--outpath", type=str,
                         help="Output dir for CMORized netcdf files (if given, overrides 'outpath' in cccma_user_input.json)", default='output')
 parser.add_argument("-v", "--version", type=str, 
                         help="Final component of output path, indicating the version of the data", default='version')
+parser.add_argument("--prod", action='store_true', default=False, 
+                        help=("make pycmor run conversion if 'production' mode. As of 2019-03-04, this only controls the presence "+
+                              " a disclaimer in the resulting meta data."))
 parser.add_argument('--test_compliance', action='store_true', default=False, 
                         help='make pycmor test each successfully converted file for ESGF compliance. Note: This significantly slows down the conversion process if used')
 args = parser.parse_args()
@@ -60,7 +63,8 @@ for tab in ctable_list:
         tab_dat = tu.get_vartab(args.vtabdir, tab)
         tu.convert_table(tab_dat, args.runid, tab, args.chunk,cvars_list, 
                             args.nemo_mesh_file, use_cmorvar_logfile=args.use_cmorvar_logs, 
-                            test_compliance=args.test_compliance, outpath=args.outpath, version=args.version)
+                            test_compliance=args.test_compliance, production=args.prod,
+                            outpath=args.outpath, version=args.version)
     except Exception as exc:
         print("Exception occured when extracting variable table for {} in {}\n Error output:".format(tab,args.vtabdir)) 
         print(traceback.format_exc())
