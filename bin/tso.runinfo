@@ -6,7 +6,7 @@
 runid=`echo $1|tr "[A-Z]" "[a-z]"`  #runid must be in lowercase
 runid=${runid%/}
 
-[[ -z "$runid" ]] && { echo "runid=$runid is not accepted"; exit; }
+[[ $runid ]] || { echo " ERROR: You must specify a runid on command line"; exit; }
 
 . $RUNPATH/ncconv/bin/tso.setup
 expline=$(cat $dirwrk00/cmip6_experiments/cmip6_experiment.txt|sed 's/[! ]//g'|gawk -v runid=$runid -F\| 'BEGIN {IGNORECASE=1} NF==17 && $2==runid')

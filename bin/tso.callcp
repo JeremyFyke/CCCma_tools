@@ -63,7 +63,7 @@ for ctab in $ctablist; do
       # Directory to put NetCDF files converted by CMOR
       outpath=$dirwrk00/${runid}
 
-      echo " Start converting ... ${runid}_${chunk} " 
+      echo " Converting ... ${runid}_${chunk} ... $ctab " 
       if [[ $varslist ]]; then
         varslist=$(echo $varslist|sed -e 's/^ //' -e 's/ $//')
         (pycmor.py -L -r $runid -t "$ctab" -d $vtabdir -o $outpath -k $chunk -v $version -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
@@ -76,6 +76,7 @@ for ctab in $ctablist; do
   
     nth=$((nth+1))
     [[ $((nth%OMP_NUM_THREADS)) -eq 0 ]] && wait
+
     year=$((year+1))
   done
   wait

@@ -106,7 +106,7 @@ for ctab in $ctablist; do
         if [[ -n $date3 ]]; then
           if [[ $date3 -gt $date1 ]]; then
             echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
-            echo "$dirdata/$ctab/$var/gn/$verdate \n"
+            echo "$dirdata/$ctab/$var/gn/$verdate "
             ls -l ${fnamtype}*.nc
             exit
           elif [[ $date3 -lt $date1 ]]; then
