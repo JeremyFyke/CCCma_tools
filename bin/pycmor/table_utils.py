@@ -160,6 +160,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
     # create dir where input files will be moved after processing
     cmor_files_dir = os.path.join( os.path.split(outpath.rstrip('/'))[0], 'input' )
+    cmor_files_dir = 'input'
     if not os.path.exists(cmor_files_dir): os.makedirs(cmor_files_dir)
     # if outpath or cmor_files_dir aren't in current dir, for user's convenience create links in current dir to them
     cwd = os.path.normpath(os.getcwd())
