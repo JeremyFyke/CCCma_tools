@@ -71,6 +71,9 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     cmor.dataset_json(user_f)
     with open(user_f,'r') as f:
         user_tab = json.load(f)
+    # Also load the coordinates table for some special dimensions
+    with open(d.inpath+'/CMIP6_coordinates.json','r') as f:
+        coord_tab = json.load(f)
 
     tables = []
     a = cmor.load_table("CMIP6_grids.json")
@@ -137,6 +140,12 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         axes.extend((idep, grid_id))
     elif dr.field_type == '2d':
         axes.append(grid_id)
+
+    # Deal with some special cases
+    if 'basin' in cmor_dims:
+        axes.append(cmor.axis(table_entry='basin'))
+    if 'oline' in cmor_dims:
+        axes.append(cmor.axis(table_entry='oline'), coord_vals = coord_tab['oline']['requested'])
 
     if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
