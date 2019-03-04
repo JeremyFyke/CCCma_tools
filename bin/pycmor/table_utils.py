@@ -22,6 +22,7 @@
         deduce_conversion_realm()
 """
 
+import copy
 import json
 import re
 import os
@@ -36,6 +37,9 @@ import cftime
 import xarray as xr
 import cmor
 import compliance_checks as cc
+
+# list of user requested vars that were found in requested CMOR tables
+user_req_vars_in_tables = []    
 
 def get_vartab(vtabdir, cmor_table):
     """
@@ -157,10 +161,20 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         if head != cwd and not os.path.exists(tail):
             os.symlink(path, tail)
 
-    # -- if given, limit the table data to variables in cmorvars,
+    # -- if given, limit the table data to variables in cmorvars (that exist in this table),
     #       else consider entire table
     if cmorvars:
-        tab_dat = { var : tab_dat[var] for var in cmorvars }
+        tmp = {}
+        for var in cmorvars:
+            if var in tab_dat.keys():
+                tmp[var] = tab_dat[var]
+                user_req_vars_in_tables.append(var)             
+        tab_dat = copy.deepcopy(tmp)
+        if len(tab_dat) > 0:
+            in_table_str = "\nFound user requested vars '{}' in {} table\n\n".format(" ".join(tab_dat.keys()),cmor_table)
+        else:
+            in_table_str = "\nNo user requested vars located in {} table\n\n".format(cmor_table)
+        pycmor_logfile.write(in_table_str)
 
     #-- remove _metadata_ row
     if '_metadata_' in tab_dat: tab_dat.pop('_metadata_')
