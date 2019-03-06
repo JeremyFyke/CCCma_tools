@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_20Feb2019_17h51m03sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_04Mar2019_21h46m43sUTC.xlsx", 
     "MIP table": "AERmonZ"
   }, 
   "bry": {
@@ -258,7 +258,7 @@
   "meanage": {
     "CMOR Name": "meanage", 
     "CMOR Name, any freq": "meanage", 
-    "CCCma check": null, 
+    "CCCma check": "N/A", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
