@@ -29,8 +29,6 @@ for ctab in $ctablist; do
       
       # clone in experiment table (most up-to-date master branch)
       #git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch
-      echo $dirwrk00
-      echo $(pwd)
       ln -sf $dirwrk00/cmip6_experiments .
       
       # Log hashes of both the current ncconv repo and any other external repos
