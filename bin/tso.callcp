@@ -64,9 +64,9 @@ for ctab in $ctablist; do
       echo " Converting ... ${runid}_${chunk} ... $ctab " 
       if [[ $varslist ]]; then
         varslist=$(echo $varslist|sed -e 's/^ //' -e 's/ $//')
-        (pycmor.py -L -r $runid -t "$ctab" -d $vtabdir -o $outpath -k $chunk -v $version -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+        (pycmor.py --prod -L -r $runid -t "$ctab" -d $vtabdir -o $outpath -k $chunk -v $version -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
       else
-        (pycmor.py -L -r $runid -t "$ctab" -d $vtabdir -o $outpath -k $chunk -v $version                > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+        (pycmor.py --prod -L -r $runid -t "$ctab" -d $vtabdir -o $outpath -k $chunk -v $version                > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
       fi  
 
       [[ $ctab == *fx* ]] && break
