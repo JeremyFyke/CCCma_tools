@@ -1984,4 +1984,4 @@ def agcm_to_cmor(
         msg('Time for conversion in amor.agcm_to_cmor(): ' + str('%.2f' % t) + ' s (' + str('%.2g' % float(t/60.)) + ' min)')
         
     msg(' * finished agcm_to_cmor * \n')
-
+    return True

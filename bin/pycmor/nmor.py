@@ -39,7 +39,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
 
       Outputs:
           CMOR output is written to stdout/stderr
-          If successfull, the CMORized file will appear in the CMIP6 directory.
+          If successful, returns True and the resulting CMORized file will appear in the CMIP6 directory.
     """
     misval = 1.e20 # Set the missing value to use for masked variable. This is defined by CMOR
 
@@ -166,6 +166,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
 
     # close CMOR and dataset
     cmor.close()
+    return True
 
 def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zvar = 'z', xidx = [0,361],
                           yidx = [291], zidx = [45] ):

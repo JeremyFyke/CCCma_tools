@@ -4,12 +4,10 @@
     NCS 12/2018
 
     TO DO:
-    ------
-    - generalize to AGCM vars and improve coding
-    - GET CODE REVIEW OF THIS MODULE.. its getting a bit hairy
+        - generalize to AGCM vars and improve coding
+        - GET CODE REVIEW OF THIS MODULE.. its getting a bit hairy
 
-    fnctns:
-    -------
+    Fnctns:
         get_vartab()
         convert_table()
         log_err()
@@ -38,6 +36,7 @@ import cftime
 import xarray as xr
 import cmor
 import compliance_checks as cc
+import answer_checks as ac
 
 # list of user requested vars that were found in requested CMOR tables
 user_req_vars_in_tables = []    
@@ -78,7 +77,7 @@ def mkclean_dir(dirpth):
     os.makedirs(dirpth)
 
 def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
-                    use_cmorvar_logfile=False, test_compliance=False, production=False, outpath='output', 
+                    use_cmorvar_logfile=False, check_deltas=False, test_compliance=False, production=False, outpath='output', 
                     version='version', exptable='cmip6_experiments/cmip6_experiment.txt'):
     """Loops over variables in a CCCma variable table and convert them
 
@@ -89,6 +88,8 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         cmorvars            (list)  : optional list of cmor variable names to process
         nemo_mesh_mask_file (str)   : The name of a saved nemo mesh mask file to use.
         use_cmorvar_logfile (bool)  : if set to True, stores individual CMOR logs in 'cmor_logs' directory
+        check_deltas        (bool)  : if set to True, compare the variable-array hashes to those stored in
+                                        bin/pycmor/continuous_integration.
         test_compliance     (bool)  : if set to True, run output files through predicted compliance pipeline
         production          (bool)  : if set to True, runs conversion in 'production' mode. As of 2019-03-04, this
                                         only controls the presence of a Disclaimer message in the meta data.
@@ -398,6 +399,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         #===============
         # Run conversion
         #===============
+        successful_conv = False
         #-- Ocean Realms
         if conv_realm == 'ocean':
             try:
@@ -408,36 +410,18 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 # Read the dataset
                 vardata = xr.open_dataset(file4cmor, decode_times = False)
 
-
                 # call nemo_to_cmor with args from the variable table
-                nmor.nemo_to_cmor('CMIP6_' + cmor_table + '.json',
-                             str(var),
-                             vardata,
-                             file4cmor,
-                             str(tsvars[0]), # first index hard coded to deal with how optional deck operations name the variable
-                             nemo_grid,
-                             row,
-                             positive='down',
-                             user_f=user_f,
-                             cmor_logfile=cmor_logfile
-                            )
-
-                no_excpt += 1
-                logtxt = "Converted {} without exceptions\n\n".format(var)
-                pycmor_logfile.write(logtxt)
-                cmor_out_fl = cmor.get_final_filename()
-
-                if test_compliance:
-                    # test compliance on outputted file
-                    cmor_out_fl = cmor.get_final_filename()
-                    complog     = os.path.join(complogtab_dir,"{}.log".format(var))
-                    compstats   = cc.test_compliance(cmor_out_fl,complog)
-                    if compstats['PrePARE_errs']['nfiles'] > 0: 
-                        PrePARE_errs += 1; PrePARE_errs_vars.append(var)
-                    if compstats['cfcheck_errs']['nfiles'] > 0:
-                        cfcheck_errs += 1; cfcheck_errs_vars.append(var)
-                    if compstats['cfcheck_wrns']['nfiles'] > 0:
-                        cfcheck_wrns += 1; cfcheck_wrns_vars.append(var)
+                successful_conv = nmor.nemo_to_cmor('CMIP6_' + cmor_table + '.json',
+                                                     str(var),
+                                                     vardata,
+                                                     file4cmor,
+                                                     str(tsvars[0]), # first index hard coded to deal with how optional deck operations name the variable
+                                                     nemo_grid,
+                                                     row,
+                                                     positive='down',
+                                                     user_f=user_f,
+                                                     cmor_logfile=cmor_logfile
+                                                    )
 
             # Handle exceptions
             except Exception as exc:
@@ -490,23 +474,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                     if optdeck:
                         if optdeck in ['degctok']: d['cccunits'] = 'K'
 
-                amor.agcm_to_cmor(**d)
-                no_excpt += 1
-                logtxt = "Converted {} without exceptions\n\n".format(var)
-                pycmor_logfile.write(logtxt)
-
-                if test_compliance:
-                    # test compliance on outputted file
-                    cmor_out_fl = cmor.get_final_filename()
-                    complog     = os.path.join(complogtab_dir,"{}.log".format(var))
-                    compstats   = cc.test_compliance(cmor_out_fl,complog)
-                    if compstats['PrePARE_errs']['nfiles'] > 0: 
-                        PrePARE_errs += 1; PrePARE_errs_vars.append(var)
-                    if compstats['cfcheck_errs']['nfiles'] > 0:
-                        cfcheck_errs += 1; cfcheck_errs_vars.append(var)
-                    if compstats['cfcheck_wrns']['nfiles'] > 0:
-                        cfcheck_wrns += 1; cfcheck_wrns_vars.append(var)
-
+                successful_conv = amor.agcm_to_cmor(**d)
             except Exception as exc:
                 errtxt = "{}\n{}\n".format(exc,traceback.format_exc())
                 if type(exc) == cmor.CMORError:
@@ -521,6 +489,24 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         # cleanup input files
         if os.path.exists(file4cmor):
             os.system('mv ' + file4cmor + ' ' + cmor_files_dir)
+
+        # log successful conversions
+        if successful_conv: 
+            no_excpt += 1
+            logtxt = "Converted {} without exceptions\n\n".format(var)
+            pycmor_logfile.write(logtxt)
+            cmor_out_fl = cmor.get_final_filename()
+
+            if test_compliance:
+                # test compliance on outputted file
+                complog     = os.path.join(complogtab_dir,"{}.log".format(var))
+                compstats   = cc.test_compliance(cmor_out_fl,complog)
+                if compstats['PrePARE_errs']['nfiles'] > 0: 
+                    PrePARE_errs += 1; PrePARE_errs_vars.append(var)
+                if compstats['cfcheck_errs']['nfiles'] > 0:
+                    cfcheck_errs += 1; cfcheck_errs_vars.append(var)
+                if compstats['cfcheck_wrns']['nfiles'] > 0:
+                    cfcheck_wrns += 1; cfcheck_wrns_vars.append(var)
 
     #===================================
     # Output stats and create final logs
