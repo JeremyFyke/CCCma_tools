@@ -5,8 +5,6 @@
 
     TO DO:
     ------
-    - add variable specific modifications to 'create_user_table'
-    - add branch time field consideration to 'set_exp_info'
     - generalize to AGCM vars and improve coding
     - GET CODE REVIEW OF THIS MODULE.. its getting a bit hairy
 
@@ -24,6 +22,8 @@
         deduce_conversion_realm()
 """
 
+import sys
+import copy
 import json
 import re
 import os
@@ -38,6 +38,9 @@ import cftime
 import xarray as xr
 import cmor
 import compliance_checks as cc
+
+# list of user requested vars that were found in requested CMOR tables
+user_req_vars_in_tables = []    
 
 def get_vartab(vtabdir, cmor_table):
     """
@@ -75,7 +78,8 @@ def mkclean_dir(dirpth):
     os.makedirs(dirpth)
 
 def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
-                    use_cmorvar_logfile=False, test_compliance=False, outpath='output', version='version'):
+                    use_cmorvar_logfile=False, test_compliance=False, production=False, outpath='output', 
+                    version='version', exptable='cmip6_experiments/cmip6_experiment.txt'):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:
@@ -86,8 +90,11 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         nemo_mesh_mask_file (str)   : The name of a saved nemo mesh mask file to use.
         use_cmorvar_logfile (bool)  : if set to True, stores individual CMOR logs in 'cmor_logs' directory
         test_compliance     (bool)  : if set to True, run output files through predicted compliance pipeline
+        production          (bool)  : if set to True, runs conversion in 'production' mode. As of 2019-03-04, this
+                                        only controls the presence of a Disclaimer message in the meta data.
         outpath             (str)   : location where CMOR should write the output 
         version             (str)   : last component of the pathname, indicating the version of the data
+        exptable            (str)   : text file containing experiment information
 
     Outputs:
         stderr/stdout from CMOR
@@ -106,6 +113,9 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     pycmorlogtab_dir    = os.path.join(pycmorlog_dir,cmor_table)    # table specific pycmor logs
     cmorlogtab_dir      = os.path.join(cmorlog_dir,cmor_table)      # table specific cmor logs
     complogtab_dir      = os.path.join(complog_dir,cmor_table)      # table specific compliacne logs
+
+    #-- parse experiment table
+    expdict = parse_exptable(exptable)
 
     #-- init stats and dictionaries/lists to log what happens
     cccma_tbl_def_err   = 0             # includes unknown realms and no TS var defined
@@ -145,10 +155,12 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             filestat = os.stat(amor.logfile)
             #ts = filestat.st_mtime # UTC
             ts = filestat.st_ctime # local time
-            shutil.move(amor.logfile,"{}_{}".format(amor.logfile, datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S')))
+            shutil.move(amor.logfile,"{}_{}".format(amor.logfile, 
+                            datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S')))
 
     # create dir where input files will be moved after processing
     cmor_files_dir = os.path.join( os.path.split(outpath.rstrip('/'))[0], 'input' )
+    cmor_files_dir = 'input'
     if not os.path.exists(cmor_files_dir): os.makedirs(cmor_files_dir)
     # if outpath or cmor_files_dir aren't in current dir, for user's convenience create links in current dir to them
     cwd = os.path.normpath(os.getcwd())
@@ -159,17 +171,45 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         if head != cwd and not os.path.exists(tail):
             os.symlink(path, tail)
 
-    # -- if given, limit the table data to variables in cmorvars,
+    # -- if given, limit the table data to variables in cmorvars (that exist in this table),
     #       else consider entire table
     if cmorvars:
-        tab_dat = { var : tab_dat[var] for var in cmorvars }
+        tmp = {}
+        for var in cmorvars:
+            if var in tab_dat.keys():
+                tmp[var] = tab_dat[var]
+                user_req_vars_in_tables.append(var)             
+        tab_dat = copy.deepcopy(tmp)
+        if len(tab_dat) > 0:
+            in_table_str = "\nFound user requested vars '{}' in {} table\n".format(
+                                " ".join(tab_dat.keys()),cmor_table)
+        else:
+            in_table_str = "\nNo user requested vars located in {} table\n".format(
+                                cmor_table)
+        print(in_table_str)
+        pycmor_logfile.write("{}\n".format(in_table_str))
 
-    #-- remove _metadata_ row
-    if '_metadata_' in tab_dat: tab_dat.pop('_metadata_')
-    num_vars_to_convert = len(tab_dat)
-    print("Attempting to convert {} variables from CMOR table {}".format(num_vars_to_convert, cmor_table))
+    # -- check for variable exclusion for this experiment
+    try: 
+        if expdict[runid]['Vars to exclude']:
+            exclude_vars = expdict[runid]['Vars to exclude'].split(',')
+            for evar in exclude_vars:
+                if evar in tab_dat.keys():
+                    exclusion_str = "Excluding '{}' from conversion, as laid out by experiment table ".format(evar)
+                    exclusion_str += "for runid {}\n".format(runid)
+                    print(exclusion_str)
+                    pycmor_logfile.write("{}\n".format(exclusion_str))
+                    del tab_dat[evar]
+    except KeyError as exc:
+        wrn_str = "\nWarning: {} not found in experiment table..\n".format(runid)
+        print(wrn_str)
+        pycmor_logfile.write(wrn_str)
 
-    #-- find and open the NEMO mesh mask file
+    # -- remove _metadata_ row
+    if '_metadata_' in tab_dat: 
+        tab_dat.pop('_metadata_')
+
+    # -- find and open the NEMO mesh mask file
     if not os.path.exists(nemo_mesh_mask_file):
         result = access_file(nemo_mesh_mask_file, pycmor_logfile)
         if result == 1:
@@ -183,7 +223,8 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     #===============
     # Variable loop
     #===============
-    #   - iterator is sorted to perserve alphabetical order
+    num_vars_to_convert = len(tab_dat)
+    print("Attempting to convert {} variables from CMOR table {}".format(num_vars_to_convert, cmor_table))
     for var, row in sorted( tab_dat.iteritems() ): 
 
         #==================
@@ -218,8 +259,15 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             logtxt += "See below for details:\n"
             logtxt += "{}\n".format(traceback.format_exc())
             print(logtxt)
-            cccma_tbl_def_err_vars, cccma_tbl_def_err = log_err(logtxt,cccma_tbl_def_err,var,cccma_tbl_def_err_vars,pycmor_logfile)
+            cccma_tbl_def_err_vars, cccma_tbl_def_err = log_err(logtxt,cccma_tbl_def_err,
+                                                            var,cccma_tbl_def_err_vars,pycmor_logfile)
             continue
+
+        # -- create user table
+        user_f, setusertab_err = create_user_table(runid, row, conv_realm, 
+                                        expdict=expdict, outpath=outpath, version=version,
+                                        production=production) 
+        pycmor_logfile.write(setusertab_err)
 
         # -- initiate CMOR log file 
         if use_cmorvar_logfile:
@@ -360,9 +408,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 # Read the dataset
                 vardata = xr.open_dataset(file4cmor, decode_times = False)
 
-                # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath, version=version) 
-                pycmor_logfile.write(setusertab_err)
 
                 # call nemo_to_cmor with args from the variable table
                 nmor.nemo_to_cmor('CMIP6_' + cmor_table + '.json',
@@ -416,10 +461,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # This try-except block will print any errors
             # but prevent the code from stopping due to an
             # error in one variable
-
-                # create user table and get name of generated json file
-                user_f, setusertab_err = create_user_table(runid, row, outpath=outpath, version=version) 
-                pycmor_logfile.write(setusertab_err)
 
                 # call agcm_to_cmor with args from the variable table
                 d = {
@@ -633,29 +674,35 @@ def access_file(fn, logfile=None):
     else:
         return 0
 
-def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', outpath='output', version='version'):
+def create_user_table(runid, vardat, model_grid, user_f_template='cccma_user_input.json', CMIP6_CV_loc='CMIP6_CVs',
+                        expdict=None, outpath='output', version='version', production=False):
     """
-        Using the variable table, experiment table, and default cccma_user_input.json table
+        Using the variable table, experiment table, default cccma_user_input.json table, and the CMIP6 source id CV,
         create custom user table for this variable.
 
         Inputs:
             runid           (str)   : runid for the experiment that produced the data
             vardat          (dict)  : dictionary containing information for the specified variable (should come from variable table)
+            model_grid      (str)   : grid type to store in the user table
             user_f_template (str)   : default file used as template for the user table (information from exp and var tables will
                                         be used to modify some of these values)
+            CMIP6_CV_loc    (str)   : directory where the CMIP6 controlled vocabulary files are stored
+            expdict         (dict)  : if given, uses the information in this dictionary to set experiment information in user table
+            outpath         (str)   : directory where the converted files will be stored
+            version         (str)   : version string associated with the conversion
+            production      (bool)  : if true, create "production" user table, which means that no Disclaimer about 
+                                        preliminary data is included in the resulting tables.
 
         Outputs:
             user_f_output   (str)   : modified user json filename
             err_log         (str)   : log of errors that occur during the process
 
-        To Do:
-            - Add variable info to table
     """
 
     # initiate useful vars
-    cwd         = os.getcwd()                                               # current directory
-    pycmordir   = os.path.dirname(os.path.realpath(__file__))               # directory of running script
-    err_log = ""                                                            # error log
+    cwd             = os.getcwd()                                           # current directory
+    pycmordir       = os.path.dirname(os.path.realpath(__file__))           # directory of running script
+    err_log         = ""                                                    # error log
     usertab_dir     = "user_tables"                                         # user table directory
     user_f_output   = "cccma_{runid}_{CMORtable}_{CMORname}_user_input.json".format(    # user table filename
                         runid=runid, CMORtable=vardat['CMOR table'], CMORname=vardat['CMOR Name'])
@@ -668,19 +715,36 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', ou
     with open(user_f_template, 'r') as f:
         user_tab = json.load(f)
 
+    # add Disclaimer if production is False
+    if not production:
+        Disclaimer = "PRELIMINARY DATA - NOT FOR PUBLICATION."
+        user_tab['DISCLAIMER'] = Disclaimer
+
     # replace with pertinent experiment info
-    user_tab, setexp_err = set_exp_info(user_tab, runid)
+    user_tab, setexp_err = set_exp_info(user_tab, runid, expdict=expdict)
     err_log += setexp_err
 
-    # replace with pertinent variable info
-    #******** ADD ***********#
+    # replace with pertinent grid info (this could maybe be a function)
+    # -- get source info
+    source_id_f = "{}/CMIP6_source_id.json".format(CMIP6_CV_loc)
+    with open(source_id_f,'r') as f:
+        source_id_dct    = json.load(f)
+        CanESM_comp_info = source_id_dct['source_id']['CanESM5']['model_component'][model_grid]
+    
+    # -- extract grid info (this regex searches for text between parentheses)
+    grid = re.search('(?<=\().*(?=\))',CanESM_comp_info['description']).group(0)
 
+    # -- set grid and nominal resolution
+    user_tab['grid']                = grid
+    user_tab['nominal_resolution']  = CanESM_comp_info['native_nominal_resolution']
+    
     # log pycmor hash
     os.chdir(pycmordir)
     pycmor_hsh = subprocess.check_output(['git','rev-parse','HEAD']).strip()
     os.chdir(cwd) 
     user_tab['CCCma_pycmor_hash'] = pycmor_hsh
 
+    # store out-path and version info
     if isinstance(outpath, (str, unicode)):
         # Specify output dir where CMOR-ized netcdf files will be placed
         if len(outpath) > 0:
@@ -693,31 +757,29 @@ def create_user_table(runid, vardat, user_f_template='cccma_user_input.json', ou
     # write new file
     with open(user_f_output, 'w') as f:
         json.dump(user_tab, f, indent=2, sort_keys=True) # indenting and sorting make the json file readable by humans
-        print 'Wrote file: ' + user_f_output
+        print('Wrote file: ' + user_f_output)
 
     return user_f_output, err_log
 
-def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.txt'):
+def set_exp_info(user_tab, runid, expdict=None, exptable='cmip6_experiments/cmip6_experiment.txt'):
     """
         Take in an existing user table and replace values with information defined in experiment table
 
         Inputs:
             user_tab            (dict)  : dictionary containing the user table info to be modified
             runid               (str)   : runid for the experiment that produced the data
-            exptable            (str)   : absolute file name of the table containing info for CCCma experiments
+            expdict             (dict)  : dictionary containing information on various experiments
+            exptable            (str)   : absolute file name of the table containing info for CCCma experiments.
+                                            Only used if expdict isn't given.
 
         Outputs:
             updated_user_tab    (dict)  : dictionary containing the updated user table
             err_log             (str)   : string that contains error logging
 
-        To Do:
-            - Add Branch Time info to table
     """
-
-    # define static parent time units and calendar
-    #   - used for branch time meta data
-    prnt_time_units = 'days since 1850-01-01'
-    calendar        = '365_day'
+    # get static calendar and ref time from user table
+    ref_time = user_tab['#time_axis_origin']
+    calendar = user_tab['calendar']
 
     # define trivial key pairs to be replaced in new user table
     #   keys    : user table keys to be replaced
@@ -743,11 +805,12 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
     #=========================
     # extract experiment info
     #=========================
-    expdict = parse_exptable(exptable)
+    if not expdict:
+        expdict = parse_exptable(exptable)
     try:
         runid_dat = expdict[runid]
     except KeyError as exc:
-        err_log += "Runid {} not found in {}\n".format(runid,exptable)
+        err_log += "Runid {} not found in experiment table!\n".format(runid)
         err_log += "\t Not setting experiment info\n\n"
         return updated_user_tab, err_log
 
@@ -763,10 +826,12 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
     # realization, initialization, physics, forcing
     expvariant = runid_dat['Variant Label']
     for var_inf in variant_indices:
-        ind = expvariant.split(var_inf[1])[1][0]
+        # regex looks for variant index id and matches the index number after it
+        reg_pat = "(?<={})\d+".format(var_inf[1])
+        ind     = re.search(reg_pat,expvariant).group(0)
         updated_user_tab[var_inf[0]] = ind
 
-    # parent experiment ID and variant lable
+    # parent experiment ID and variant label
     parent_runid = runid_dat['Parent Run ID']
     if not parent_runid == 'none':
         try:
@@ -783,17 +848,16 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
     exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
     exptbl_brncht_chld = runid_dat['Branch Time in Child']
 
-    #   -- convert to floats
+    #   -- convert to floats (consistent units/calendar in static user table)
     tmp = conv_str2date(exptbl_brncht_prnt)
-    flt_brncht_prnt = cftime.date2num(tmp,prnt_time_units,calendar)
+    flt_brncht_prnt = cftime.date2num(tmp,ref_time,calendar)
     tmp = conv_str2date(exptbl_brncht_chld)
-    flt_brncht_chld = cftime.date2num(tmp,prnt_time_units,calendar)
+    flt_brncht_chld = cftime.date2num(tmp,ref_time,calendar)
 
-    #   -- set values in updated user table
-    updated_user_tab['parent_time_units']       = prnt_time_units
-    updated_user_tab['calendar']                = calendar
+    #   -- set required values in updated user table
     updated_user_tab['branch_time_in_parent']   = flt_brncht_prnt
     updated_user_tab['branch_time_in_child']    = flt_brncht_chld
+    updated_user_tab['parent_time_units']       = ref_time
 
     #===========================
     # add CCCma specific fields
@@ -802,7 +866,54 @@ def set_exp_info(user_tab, runid, exptable='cmip6_experiments/cmip6_experiment.t
     updated_user_tab['CCCma_runid']         = runid
     updated_user_tab['CCCma_parent_runid']  = parent_runid
 
+    # latest CanESM hash for the associated runid 
+    CanESM_hash, err_strng = get_latest_model_hash(runid)
+    if CanESM_hash == 'Unknown': err_log += err_strng
+    updated_user_tab['CCCma_model_hash'] = CanESM_hash
+
+    # readable strings for the branch time
+    updated_user_tab['YMDH_branch_time_in_parent'] = exptbl_brncht_prnt
+    updated_user_tab['YMDH_branch_time_in_child']  = exptbl_brncht_chld
+
     return updated_user_tab, err_log
+
+def get_latest_model_hash(runid, runlog_dir='/home/scrd104/public_html/canesm-run-logs'):
+    """
+        Search for runid in the canesm run log directory, and retrieve its latest model hash
+
+        Inputs:
+            runid       (str)   : runid of interest
+            runlog_dir  (str)   : (optional) dictory containing the runlogs. 
+                                    Defaults to /home/scrd104/public_html/canesm-run-logs
+
+        Outputs:
+            CanESM5_hash    (str) : the model hash (from https://gitlab.science.gc.ca/CanESM/CanESM5)
+                                    associated with the latest CanESM version used for the desired runid.
+            err_log         (str) : error string if unable to find the model hash for desired runid.
+
+    """
+    # define necessary params
+    CanESM_sha_cell_ind = 3     # index of CanESM5 hash column
+    err_log = ""
+
+    # set model log file
+    runid_log = os.path.join(runlog_dir,runid,'table')
+
+    # make sure log file actually exists
+    if os.path.isfile(runid_log):
+        # extract rows from runlog table
+        with open(runid_log,'r') as f:
+            log_txt = f.read()
+        rows = re.findall('<TR>.*?</TR>',log_txt,re.DOTALL)
+
+        # extract CanESM5 hash
+        cells           = re.findall('(?<=<TD>).*(?=</TD>)',rows[-1])
+        CanESM5_hash    = cells[CanESM_sha_cell_ind]
+    else:
+        err_log     += "run log for {} cannot be found in {}\n".format(runid,runlog_dir)
+        err_log     += "CanESM5 hash set to 'Unknown'\n\n"
+        CanESM5_hash = 'Unknown'
+    return CanESM5_hash, err_log
 
 def parse_exptable(exptable):
     """
@@ -812,7 +923,7 @@ def parse_exptable(exptable):
         Inputs:
             exptable    (str)   : absolute location of the pipe delimieted experiment table
 
-        Ouputs:
+        Outputs:
             expdict     (dict)  : dictionary of the data contained in exptable
     """
     #--- get experiment table

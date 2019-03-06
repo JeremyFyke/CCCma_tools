@@ -67,7 +67,7 @@ class nmor_var( object ):
                 self.has_y = False
 
         # Check CMOR-dims to see if this variable should have a time dimension
-        self.has_t = 'time' in cmor_dims
+        self.has_t = any([True for dim in cmor_dims if 'time' in dim])
         if self.has_t: # Store the number of time variables
             self.ntime = len(self.vardata.time_counter.values)
         else: # Remove the time_counter dimension
@@ -212,8 +212,6 @@ class nmor_var( object ):
             elif self.hor_stagger == 'v':
                 mask = nemo_grid['vmask'][:,:nz,...]
 
-        if not self.has_z:
-            mask = mask.squeeze(dim = 'z')
         if not self.has_t:
             mask = mask.squeeze(dim = 't')
         self.vardata[self.cccvar] = self.vardata[self.cccvar].where( mask.values, misval )

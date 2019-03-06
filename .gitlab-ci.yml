@@ -7,11 +7,19 @@ stages:
 
 setup_and_run:
     stage: run_pycmor
+    artifacts:
+        name: "$CI_PROJECT_NAME-$CI_PIPELINE_ID-$GITLAB_USER_ID"
+        paths:
+            - wrk01/cmor_logs/
+            - wrk01/pycmor_logs/
+            - wrk01/*.log
+        expire_in: 1 week
+
     script:
         - bin/pycmor/continuous_integration/config-pycmor-ci
         - cd wrk01
         - source path_export.sh
         - source activate CMOR
         - ./callcp.sh
-        - mv -f pycmor-driver-log_rc3.1-pictrl_*.log ../bin/pycmor/continuous_integration/
+        - cp -f pycmor-driver-log_rc3.1-pictrl_*.log ../bin/pycmor/continuous_integration/
         - if [[ `git status --porcelain` ]]; then git diff; git status; exit -1; fi 
