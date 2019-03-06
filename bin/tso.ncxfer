@@ -8,14 +8,13 @@
 
 #-------------------------------------------------------
 # usually, nothing needs to be changed beyond this point
-dest=final
 dest=verification
 dest=preliminary
+dest=final
 
 dirdest=/space/hall2/sitestore/eccc/crd/CMIP6/$dest
-dirdata=$dirhere/$dirdata
 
-cd $dirdata
+cd $RUNPATH/ncconv/wrk00/$dirdata
 fnamtype=${modid}_${expid}_${ripid}_gn
 
 #set -x
@@ -33,6 +32,7 @@ elif [[ $ctablist ]]; then
   done
 else
   fnamlist=$(find * -type f -name "*_${fnamtype}_*.nc" -o -name "*_fx_${fnamtype}.nc" )
+  #transfer all tables of the run
   fnamlist=$mipera/$activity/CCCma/$modid/$expid/$ripid
 fi
 
@@ -40,16 +40,25 @@ num=`echo $fnamlist|wc -w`
 if [[ $num -gt 0 ]]; then
   for fnam in $fnamlist; do 
     if [[ $fnam != *.nc ]]; then
+      # transfer all tables
       dirfnam=$dirdest/${fnam%/*}
-      fnam=$dirdata  #redefine full path
+      fnam=$dirdata    #redefine full path
     else
       dirfnam=$dirdest/${dirdata##*wrk00/}/${fnam%/*}
     fi
-    echo "Sync ... $fnam to ppp2:$dirfnam"
+    echo "Synchronizing ... $fnam to ppp2:$dirfnam"
 
     ssh ppp2 "mkdir -p $dirfnam"
     #sscp -r  $fnam ppp2:$dirfnam
     rsync -av $fnam ppp2:$dirfnam
   done
 fi
+
+#----------------------------
+if [[ dest == final ]]; then
+  ssh ppp2 "cd $dirdest; find ${dirdata} -type d |xargs chmod 755; find ${dirdata} -type f |xargs chmod 444 "
+else
+  ssh ppp2 "cd $dirdest; find ${dirdata} -type d |xargs chmod 755; find ${dirdata} -type f |xargs chmod 644 "
+fi
+
 
