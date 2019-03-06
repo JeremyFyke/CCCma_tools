@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_04Mar2019_21h46m43sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_06Mar2019_19h23m52sUTC.xlsx", 
     "MIP table": "Omon"
   }, 
   "agessc": {
@@ -3649,7 +3649,7 @@
     "CCCma TS var name": "sohtatl sophtadv sophtldf", 
     "CCCma diag file": "1m_diaptr", 
     "CCCma units": " pw ", 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "compute_hfbasin.py", 
     "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). sohtatl (Atlantic-Arctic advective + bolus); sophtadv (World Ocean advective + bolus); sophtldf (World Ocean, diffusive). 2. Post-processing: (1) for Atlantic-Arctic basin: sohtatl; for Indian-Pacific basin: sophtadv - sohtatl and then set to zero south of 30S and north of 67N; for World Ocean: sophtadv + sophtldf; (2) unit conversion (*1e+15).", 
     "CCCma NetCDF comment": "World Ocean heat transport contains diffusion while other basins do not. ", 
     "CCCma target vertical grid": null, 

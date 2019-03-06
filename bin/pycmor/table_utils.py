@@ -315,7 +315,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                     os.system('rm ' + file4cmor)
 
                 # Run deck, piping stdout to /dev/null
-                print(args)
                 subprocess.check_output(args, stderr=subprocess.STDOUT)
                 if not os.path.exists(file4cmor):
                     logtxt = "Failed to produce output from optional deck {} for CMOR var {} (Priority {:.0f})\n".format(optdeck,var,row['priority'])
