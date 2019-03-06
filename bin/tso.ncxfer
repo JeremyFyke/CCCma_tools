@@ -13,38 +13,39 @@ dest=preliminary
 dest=final
 
 dirdest=/space/hall2/sitestore/eccc/crd/CMIP6/$dest
-
-cd $RUNPATH/ncconv/wrk00/$dirdata
-fnamtype=${modid}_${expid}_${ripid}_gn
+dirdata=${dirdata#$runid/}
 
 #set -x
+fnamtype=${modid}_${expid}_${ripid}_gn
 fnamlist=""
 if [[ $varslist ]]; then
+  cd $dirwrk00/$runid/$dirdata
   ctab=$(echo $ctablist|sed 's/ //g')
   for var in $varslist; do
     fnam=$(find $ctab -type f -name "${var}_${ctab}_${fnamtype}_*.nc") 
     fnamlist="$fnamlist $fnam"
   done
 elif [[ $ctablist ]]; then
+  cd $dirwrk00/$runid/$dirdata
   for ctab in $ctablist; do
     fnam=$(find $ctab -type f -name "*_${ctab}_${fnamtype}_*.nc")
     fnamlist="$fnamlist $fnam"
   done
 else
-  fnamlist=$(find * -type f -name "*_${fnamtype}_*.nc" -o -name "*_fx_${fnamtype}.nc" )
+  cd $dirwrk00/$runid
   #transfer all tables of the run
-  fnamlist=$mipera/$activity/CCCma/$modid/$expid/$ripid
+  fnamlist=${dirdata}
 fi
 
 num=`echo $fnamlist|wc -w` 
 if [[ $num -gt 0 ]]; then
   for fnam in $fnamlist; do 
     if [[ $fnam != *.nc ]]; then
-      # transfer all tables
+      # transfer all cmor tables in the directory
       dirfnam=$dirdest/${fnam%/*}
       fnam=$dirdata    #redefine full path
     else
-      dirfnam=$dirdest/${dirdata##*wrk00/}/${fnam%/*}
+      dirfnam=$dirdest/${dirdata}/${fnam%/*}
     fi
     echo "Synchronizing ... $fnam to ppp2:$dirfnam"
 
@@ -55,7 +56,7 @@ if [[ $num -gt 0 ]]; then
 fi
 
 #----------------------------
-if [[ dest == final ]]; then
+if [[ $dest == final ]]; then
   ssh ppp2 "cd $dirdest; find ${dirdata} -type d |xargs chmod 755; find ${dirdata} -type f |xargs chmod 444 "
 else
   ssh ppp2 "cd $dirdest; find ${dirdata} -type d |xargs chmod 755; find ${dirdata} -type f |xargs chmod 644 "
