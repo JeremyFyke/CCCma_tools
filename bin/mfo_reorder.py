@@ -44,7 +44,7 @@ if __name__ == "__main__":
         # straits in the proper order
         reorder = np.array([1,2,4,3,5,6,7,8,9,10,16,11,12,13,14,15])-1
         # Create the output array
-        out = np.zeros( (ntime,16) )
+        out = np.ones( (ntime,16) )*1.e20 # This is the missing valuee for CMIP6
         # Store the original data
         out[:,0:15] = data['mfo'][:,:]
         # Permute the rows
