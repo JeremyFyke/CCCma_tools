@@ -29,4 +29,4 @@ cmor_table='Amon'
 pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -v $version -c 'tas pr'
 
 cmor_table='Omon'
-pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -v $version -c 'thetao uo vo obvfsq'
+pycmor.py -L -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -v $version -c 'thetao uo vo obvfsq tos'

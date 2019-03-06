@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_20Feb2019_17h51m03sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_04Mar2019_21h46m43sUTC.xlsx", 
     "MIP table": "Amon"
   }, 
   "ccb": {
@@ -582,11 +582,11 @@
   "co2": {
     "CMOR Name": "co2", 
     "CMOR Name, any freq": "co2", 
-    "CCCma check": "See notes at end. Deck xstats5 seems to produce MMR on pressure levels, then must be scaled as in notes.", 
+    "CCCma check": "See notes at end. Deck xstats5 seems to produce MMR on pressure levels, then must be scaled as in notes. Also, we should NOT be committing to ppmv, rather to ppv (ie no multiplication by 1.E6).", 
     "CCCma hist file": "ss", 
     "CCCma hist var names": "CO2", 
     "CCCma hist var frequency": "spectral at ISTR", 
-    "CCCma TS var name": "co2", 
+    "CCCma TS var name": "CO2", 
     "CCCma diag file": "gp", 
     "CCCma units": null, 
     "CCCma optional deck": "co2toppmv", 

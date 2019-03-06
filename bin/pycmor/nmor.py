@@ -65,19 +65,21 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         else:
             print("cmor log filename must be a unicoded string...")
             print("\tsending cmor output to stdout")
+
     cmor.setup(**d)
 
     # Define user json file
     cmor.dataset_json(user_f)
     with open(user_f,'r') as f:
         user_tab = json.load(f)
+    # Also load the coordinates table for some special dimensions
+    with open(d['inpath']+'/CMIP6_coordinate.json','r') as f:
+        coord_tab = json.load(f)
 
-    tables = []
-    a = cmor.load_table("CMIP6_grids.json")
-    tables.append(a)
-    tables.append(cmor.load_table(cmortable))
-
-    cmor.set_table(tables[0])
+    tables = {}
+    # Load all needed tables and assign shorthand ids
+    tables['grids']      = cmor.load_table("CMIP6_grids.json")
+    tables['cmortable']  = cmor.load_table(cmortable)
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Open NEMO file and parse grid dimensions
@@ -98,7 +100,9 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     # Define the list containing all the cmor axes ids. This will be appended to before "CMOR writing"
     axes = []
 
+    cmor.set_table(tables['grids'])
     if dr.has_x:
+        # Ensure that longitude goes from 0-360
         lon_coords = np.mod(dr.vardata.nav_lon.values,360.)
         x = dr.vardata.x.values
         ilon = cmor.axis(table_entry= 'i_index',
@@ -114,11 +118,15 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         lon_vertices = np.mod(lon_vertices,360)
         grid_id = cmor.grid([ilat, ilon], lat_coords, lon_coords, lat_vertices, lon_vertices)
 
-    cmor.set_table(tables[1]) # the actual CMOR table being used, e.g. Omon
+    # Due to the mysteries of CMOR, this needs to be set before the time and z axes are defined
+    cmor.set_table(tables['cmortable'])
 
     # Time axis
     if dr.has_t:
-        itime = cmor.axis(table_entry='time', units=user_tab['#time_axis_origin'])
+        # Determine the name of the time dimension requested by CMOR, note that str is needed because
+        # xarray stores the dimensions as unicode and not as a python string
+        cmor_time_dim = str([dim for dim in cmor_dims if 'time' in dim][0])
+        itime = cmor.axis(table_entry = cmor_time_dim, units=user_tab['#time_axis_origin'])
         axes.append(itime)
 
     if dr.has_z:
@@ -137,6 +145,13 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         axes.extend((idep, grid_id))
     elif dr.field_type == '2d':
         axes.append(grid_id)
+
+    # Deal with some special cases
+    if 'basin' in cmor_dims:
+        axes.append(cmor.axis(table_entry='basin'))
+    if 'oline' in cmor_dims:
+        line_names = [ str(name) for name in coord_tab['axis_entry']['oline']['requested'] ]
+        axes.append(cmor.axis(table_entry='oline', coord_vals = line_names, units = ""))
 
     if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
     if ccchistory == "None": ccchistory = None

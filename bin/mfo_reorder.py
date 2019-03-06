@@ -27,7 +27,7 @@ def get_options():
 if __name__ == "__main__":
     args = get_options()
     access_cmd = 'access {inp} {pfx}_{inp}.nc'.format(inp = args.inp, pfx =args.pfx)
-    print(access_cmd)
+    print(args)
     subprocess.call(access_cmd,shell=True)
     data = xr.open_dataset(args.inp, decode_times = False)
     ntime, nlines = data['mfo'].shape
@@ -44,7 +44,7 @@ if __name__ == "__main__":
         # straits in the proper order
         reorder = np.array([1,2,4,3,5,6,7,8,9,10,16,11,12,13,14,15])-1
         # Create the output array
-        out = np.zeros( (ntime,16) )
+        out = np.ones( (ntime,16) )*1.e20 # This is the missing valuee for CMIP6
         # Store the original data
         out[:,0:15] = data['mfo'][:,:]
         # Permute the rows
@@ -54,5 +54,5 @@ if __name__ == "__main__":
         coords['line'] = np.arange(0,16) + 1
         data_vars['mfo'] = mfo_var
         outdata = xr.Dataset(data_vars, coords, data.attrs)
-        outdata.to_netcdf(args.out)
+        outdata.to_netcdf('{}_{}'.format(args.pfx,args.out))
 

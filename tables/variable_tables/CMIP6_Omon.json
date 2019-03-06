@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_20Feb2019_17h51m03sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_04Mar2019_21h46m43sUTC.xlsx", 
     "MIP table": "Omon"
   }, 
   "agessc": {
@@ -5773,7 +5773,7 @@
     "CCCma TS var name": " mfo", 
     "CCCma diag file": "1m_scalar", 
     "CCCma units": " kg s-1", 
-    "CCCma optional deck": " ", 
+    "CCCma optional deck": "mfo_reorder.py", 
     "CCCma comment": "1. Added by DY in offline computation routines (a mask file with 15 sections is provided by OS). 2. Post-processing: add definitions of oline.", 
     "CCCma NetCDF comment": "Strait of Gibraltar is set to 0.", 
     "CCCma target vertical grid": null, 
@@ -10410,16 +10410,16 @@
   "zostoga": {
     "CMOR Name": "zostoga", 
     "CMOR Name, any freq": "zostoga", 
-    "CCCma check": "DY; OS (will need to run a climate change experiment to check it again)", 
+    "CCCma check": "DY; OS", 
     "CCCma hist file": "1m_scalar_ar6", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": " zostoga ", 
     "CCCma diag file": "1m_scalar", 
     "CCCma units": " m ", 
-    "CCCma optional deck": " ", 
-    "CCCma comment": " 1. Consistency between the document and nemo code checked by DY. ", 
-    "CCCma NetCDF comment": null, 
+    "CCCma optional deck": "subcnst", 
+    "CCCma comment": " 1. Consistency between the document and nemo code checked by DY. 2. Post-processing: relative to rc3.1-pictrl multi-year mean value over 5201-6151.", 
+    "CCCma NetCDF comment": "The reference state is set to the mean value averaged over years 5201-6151 of the PI control with specified CO2.", 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
     "long_name": "Global Average Thermosteric Sea Level Change", 
