@@ -93,29 +93,30 @@ if  [ -z "$CANESM_SRCLNK" ]; then
     # TMP_ROOT is the /tmp location
     cp -r $TMP_ROOT/* . 
     rm -rf $TMP_ROOT
-    cd CanESM
-
-    # Repopulate index -> required for strict checking
-    git status > /dev/null || bail "Error in executing 'git status' in adv-setup !! Please try setup again."
-
-    # Get the checksums of each major subcomponent
-    CANESM_SHA1=`git rev-parse HEAD`
-    cd CanAM
-    CANAM_SHA1=`git rev-parse HEAD`
-    cd ../CanDIAG
-    CANDIAG_SHA1=`git rev-parse HEAD`
-    cd ../CanNEMO
-    CANNEMO_SHA1=`git rev-parse HEAD`
-    cd ../CanCPL
-    CANCPL_SHA1=`git rev-parse HEAD`
-    cd ../CCCma_tools
-    CANTOOLS_SHA1=`git rev-parse HEAD`
 
 else
     # In this case, we simply softlink CCRNSRC to another location.
     # Not really great for reproducibility, but sensible for ensembles.
     ln -s ${CANESM_SRCLNK}/CanESM .
 fi
+
+cd CanESM
+# Repopulate index -> required for strict checking
+git status > /dev/null || bail "Error in executing 'git status' in adv-setup !! Please try setup again."
+
+# Get the checksums of each major subcomponent
+CANESM_SHA1=`git rev-parse HEAD`
+cd CanAM
+CANAM_SHA1=`git rev-parse HEAD`
+cd ../CanDIAG
+CANDIAG_SHA1=`git rev-parse HEAD`
+cd ../CanNEMO
+CANNEMO_SHA1=`git rev-parse HEAD`
+cd ../CanCPL
+CANCPL_SHA1=`git rev-parse HEAD`
+cd ../CCCma_tools
+CANTOOLS_SHA1=`git rev-parse HEAD`
+
 
 cd $CCRNSRC
 
