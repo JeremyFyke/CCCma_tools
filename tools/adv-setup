@@ -81,94 +81,102 @@ mkdir -p -m 1755 ${CCRNSRC}
 # 2. Copy repositories from tmp /clone location
 
 cd $CCRNSRC
-# TMP_ROOT is the /tmp location
-cp -r $TMP_ROOT/* . 
-rm -rf $TMP_ROOT
-cd CanESM
 
-# Repopulate index -> required for strict checking
-git status > /dev/null || bail "Error in executing 'git status' in adv-setup !! Please try setup again."
+if ! [ -z "$CANESM_SRCLNK" ]; then
+    # CANESM_SRCLNK is not defind. Go ahead
+    # and copy the source code from where it was cloned to.
 
-# Get the checksums of each major subcomponent
-CANESM_SHA1=`git rev-parse HEAD`
-cd CanAM
-CANAM_SHA1=`git rev-parse HEAD`
-cd ../CanDIAG
-CANDIAG_SHA1=`git rev-parse HEAD`
-cd ../CanNEMO
-CANNEMO_SHA1=`git rev-parse HEAD`
-cd ../CanCPL
-CANCPL_SHA1=`git rev-parse HEAD`
-cd ../CCCma_tools
-CANTOOLS_SHA1=`git rev-parse HEAD`
+    # TMP_ROOT is the /tmp location
+    cp -r $TMP_ROOT/* . 
+    rm -rf $TMP_ROOT
+    cd CanESM
 
-cd $CCRNSRC
+    # Repopulate index -> required for strict checking
+    git status > /dev/null || bail "Error in executing 'git status' in adv-setup !! Please try setup again."
 
-########################################################################
-# 4. Backwards compatibility / old CCRNSRC  
-#
-# Below we will construct the old structure of "CCRNSRC", using softlinks 
-# back to the REPOs. This is pretty ugly, but it supports all the existing 
-# scripting etc and so is required, at least for now.
+    # Get the checksums of each major subcomponent
+    CANESM_SHA1=`git rev-parse HEAD`
+    cd CanAM
+    CANAM_SHA1=`git rev-parse HEAD`
+    cd ../CanDIAG
+    CANDIAG_SHA1=`git rev-parse HEAD`
+    cd ../CanNEMO
+    CANNEMO_SHA1=`git rev-parse HEAD`
+    cd ../CanCPL
+    CANCPL_SHA1=`git rev-parse HEAD`
+    cd ../CCCma_tools
+    CANTOOLS_SHA1=`git rev-parse HEAD`
 
-# Create the "old" structure.
-if [ -d "$CCRNSRC/." ] ; then
- cd $CCRNSRC
- HMTMP="$CCRNSRC/tmp" ; export HMTMP
- [ ! -d "$HMTMP/." ] && mkdir -m 1755 $HMTMP
- [ ! -d "$HMTMP/f_r8i8_linux/." ] && mkdir -m 1755 $HMTMP/f_r8i8_linux
- OUTPUTQ="$CCRNSRC/.queue" ; export OUTPUTQ
- [ ! -d "$OUTPUTQ/." ] && mkdir -m 1755 $OUTPUTQ
- [ ! -d "$OUTPUTQ/.data/." ] && mkdir -m 1755 $OUTPUTQ/.data
- [ ! -d "$OUTPUTQ/.crawork/." ] && mkdir -m 1755 $OUTPUTQ/.crawork
- RTEXTBLS="$CCRNSRC/executables" ; export RTEXTBLS
- [ ! -d "$RTEXTBLS/." ] && mkdir -m 1755 $RTEXTBLS
- SCRIPTS="$CCRNSRC/scripts" ; export SCRIPTS
+    cd $CCRNSRC
 
- # CCRNOPT="$CCRNSRC" ; export CCRNOPT
- CCRNOPT="/home/scrd102" ; export CCRNOPT
- CCRNOPTBIN="$CCRNOPT/package/bin" ; export CCRNOPTBIN
- RUNID_BIN="$CCRNSRC/bin" ; export RUNID_BIN
- [ ! -d "$RUNID_BIN/." ] && mkdir -m 1755 $RUNID_BIN
- RUNID_LIB="$CCRNSRC/lib" ; export RUNID_LIB
- [ ! -d "$RUNID_LIB/." ] && mkdir -m 1755 $RUNID_LIB
- SITE_ID='DrvlSC' ; export SITE_ID
+    ########################################################################
+    # 4. Backwards compatibility / old CCRNSRC  
+    #
+    # Below we will construct the old structure of "CCRNSRC", using softlinks 
+    # back to the REPOs. This is pretty ugly, but it supports all the existing 
+    # scripting etc and so is required, at least for now.
 
+    # Create the "old" structure.
+    if [ -d "$CCRNSRC/." ] ; then
+     cd $CCRNSRC
+     HMTMP="$CCRNSRC/tmp" ; export HMTMP
+     [ ! -d "$HMTMP/." ] && mkdir -m 1755 $HMTMP
+     [ ! -d "$HMTMP/f_r8i8_linux/." ] && mkdir -m 1755 $HMTMP/f_r8i8_linux
+     OUTPUTQ="$CCRNSRC/.queue" ; export OUTPUTQ
+     [ ! -d "$OUTPUTQ/." ] && mkdir -m 1755 $OUTPUTQ
+     [ ! -d "$OUTPUTQ/.data/." ] && mkdir -m 1755 $OUTPUTQ/.data
+     [ ! -d "$OUTPUTQ/.crawork/." ] && mkdir -m 1755 $OUTPUTQ/.crawork
+     RTEXTBLS="$CCRNSRC/executables" ; export RTEXTBLS
+     [ ! -d "$RTEXTBLS/." ] && mkdir -m 1755 $RTEXTBLS
+     SCRIPTS="$CCRNSRC/scripts" ; export SCRIPTS
+
+     # CCRNOPT="$CCRNSRC" ; export CCRNOPT
+     CCRNOPT="/home/scrd102" ; export CCRNOPT
+     CCRNOPTBIN="$CCRNOPT/package/bin" ; export CCRNOPTBIN
+     RUNID_BIN="$CCRNSRC/bin" ; export RUNID_BIN
+     [ ! -d "$RUNID_BIN/." ] && mkdir -m 1755 $RUNID_BIN
+     RUNID_LIB="$CCRNSRC/lib" ; export RUNID_LIB
+     [ ! -d "$RUNID_LIB/." ] && mkdir -m 1755 $RUNID_LIB
+     SITE_ID='DrvlSC' ; export SITE_ID
+
+    else
+     bail "Problem: Invalid $CCRNSRC subdirectory !"
+    fi
+
+    # Do the soft linking from the git repos into the old structure
+    cd $CCRNSRC
+    ln -s CanESM/CCCma_tools/bin_xc_linux64 bin_xc_linux64
+    ln -s CanESM/CCCma_tools/bin_ppp_linux64 bin_ppp_linux64
+    ln -s CanESM/CCCma_tools/ccc2nc_dir ccc2nc_dir
+    ln -s CanESM/CCCma_tools/cccjob_dir cccjob_dir
+    ln -s CanESM/CCCma_tools/cccmake cccmake
+
+    [ ! -d "$CCRNSRC/generic/." ] && mkdir -p $CCRNSRC/generic || bail "generic folder already exists in $WRK_DIR"
+
+    cd $CCRNSRC/generic
+    ln -s ../CanESM/CCCma_tools/generic/* .
+    cd $CCRNSRC
+    ln -s CanESM/CCCma_tools/scripts scripts
+    ln -s scripts scripts_linux
+    ln -s scripts scripts_linux64
+    ln -s CanESM/CCCma_tools/tools tools
+
+    mkdir -m 1755 $CCRNSRC/source
+    cd $CCRNSRC/source
+    ln -s ../CanESM/CanDIAG/diag4 diag4
+    ln -s ../CanESM/CanDIAG/lspgm lspgm
+    ln -s ../CanESM/CanDIAG/lssub lssub
+    ln -s ../CanESM/CanAM/lsmod lsmod
+    cd $CCRNSRC
+    ln -s source source_linux
+    ln -s source source_linux64
+    ln -s source source_xc_linux64
+    ln -s source source_ppp_linux64
 else
- bail "Problem: Invalid $CCRNSRC subdirectory !"
+    # In this case, we simply softlink CCRNSRC to another location.
+    # Not really great for reproducibility, but sensible for ensembles.
+    ln -s ${CANESM_SRCLNK}/* .
 fi
-
-# Do the soft linking from the git repos into the old structure
-cd $CCRNSRC
-ln -s CanESM/CCCma_tools/bin_xc_linux64 bin_xc_linux64
-ln -s CanESM/CCCma_tools/bin_ppp_linux64 bin_ppp_linux64
-ln -s CanESM/CCCma_tools/ccc2nc_dir ccc2nc_dir
-ln -s CanESM/CCCma_tools/cccjob_dir cccjob_dir
-ln -s CanESM/CCCma_tools/cccmake cccmake
-
-[ ! -d "$CCRNSRC/generic/." ] && mkdir -p $CCRNSRC/generic || bail "generic folder already exists in $WRK_DIR"
-
-cd $CCRNSRC/generic
-ln -s ../CanESM/CCCma_tools/generic/* .
-cd $CCRNSRC
-ln -s CanESM/CCCma_tools/scripts scripts
-ln -s scripts scripts_linux
-ln -s scripts scripts_linux64
-ln -s CanESM/CCCma_tools/tools tools
-
-mkdir -m 1755 $CCRNSRC/source
-cd $CCRNSRC/source
-ln -s ../CanESM/CanDIAG/diag4 diag4
-ln -s ../CanESM/CanDIAG/lspgm lspgm
-ln -s ../CanESM/CanDIAG/lssub lssub
-ln -s ../CanESM/CanAM/lsmod lsmod
-cd $CCRNSRC
-ln -s source source_linux
-ln -s source source_linux64
-ln -s source source_xc_linux64
-ln -s source source_ppp_linux64
-# (cd $CCRNSRC/CanESM/CanDIAG/lssub/model/agcm && ln -s $CCRNSRC/CanESM/CanAM/lssub/model/agcm/gcm18 gcm18  || : )
-#(cd $CCRNSRC/CanESM/CanDIAG/lssub/model/agcm && ln -s ../../../../CanAM/lssub/model/agcm/gcm18 gcm18  || : )
 
 # The section below creates the environment files to be sourced to get access to all the above.
 # Basically, this sets up the "CCCma environment", but using the specific code just
