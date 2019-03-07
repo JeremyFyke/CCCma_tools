@@ -22,9 +22,9 @@ for ctab in $ctablist; do
      *yr*) freq=yr  ; maxyear2D=200; maxyear3D=10 ;;
     *mon*) freq=mon ; maxyear2D=200; maxyear3D=10 ;;    # histoical runs covers 165 years
     *day*) freq=day ; maxyear2D=200; maxyear3D=10 ;;
-    *6hr*) freq=6hr ; maxyear2D=10 ; maxyear3D=10 ;;
-    *3hr*) freq=3hr ; maxyear2D=10 ; maxyear3D=10 ;;
-    *1hr*) freq=1hr ; maxyear2D=10 ; maxyear3D=10 ;;
+    *6hr*) freq=6hr ; maxyear2D=10 ; maxyear3D=1  ;;    # 6hrLev are 3D data on model levels to drive RCM, will be in 1-year chunk
+    *3hr*) freq=3hr ; maxyear2D=10 ; maxyear3D=1  ;;    # all 3hr are 2D
+    *1hr*) freq=1hr ; maxyear2D=10 ; maxyear3D=1  ;;
   esac
 
   cd $dirwrk00/$dirdata/$ctab
@@ -129,7 +129,7 @@ for ctab in $ctablist; do
 
       # following 3D Omon and daily variables are concatenated into 10 years chunks 
       if [[ $freq == mon && $var == @(zooc|so|rsdo|dissicabio|talk|dissic|dissicnat|dissi14cabio|o2|no3|phyn|phyc|chl|thetao|agessc|sf6|obvfsq|cfc12|uo|umo|cfc11|pon|detoc|vo|vmo|wo|wmo) || \
-            $freq == day && $var == @(zg|ta|hur|hus|ua|va|wap|sos|sossq|tos|tossq) ]]; then
+            $freq == day && $var == @(zg|ta|hur|hus|ua|va|wap|sos|sossq|tos|tossq) || $ctab == 6hrLev ]]; then
         maxyear=$maxyear3D
       else
         maxyear=$maxyear2D
