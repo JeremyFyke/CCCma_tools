@@ -97,7 +97,8 @@ else
   :
 fi
 HOSTHW=${HOSTHW:=`uname -m`}
-ntimes=10
+# ntimes=10
+ntimes=20
  
 #set -x
 #set -v
@@ -107,7 +108,8 @@ ntimes=10
 ##  LiSt=`eval " find ${tarpath}/. -user $usr -name '$target' \( -mtime +$ndays -o -mtime $ndays \) -print 2> /dev/null  "  | grep -v 'failed' | grep -v 'cannot chdir to' | grep -v 'Permission denied' | head -6 | tr '\\012' '\\040' `
 ## else
  # LiSt=`eval " find ${tarpath}/. -user $usr -name '$target' -mtime +$ndays -print 2> /dev/null  "  | grep -v 'failed' | grep -v 'cannot chdir to' | grep -v 'Permission denied' | head -6 | tr '\\012' '\\040' `
- LiSt=`eval " find ${tarpath}/. -user $usr -name '$target' -mtime +$ndays -print 2> /dev/null  "  | egrep -v 'failed|cannot chdir to|Permission denied|/JHOME_' | head -6 | tr '\\012' '\\040' `
+ # LiSt=`eval " find ${tarpath}/. -user $usr -name '$target' -mtime +$ndays -print 2> /dev/null  "  | egrep -v 'failed|cannot chdir to|Permission denied|/JHOME_' | head -6 | tr '\\012' '\\040' `
+ LiSt=`eval " find ${tarpath}/. -mindepth 1 -maxdepth 1 -user $usr -name '$target' -mtime +$ndays -print 2> /dev/null  "  | egrep -v 'failed|cannot chdir to|Permission denied|/JHOME_' | head -6 | tr '\\012' '\\040' `
 ## fi
 while [ "$ntimes" -gt 0 -a -n "$LiSt" ] 
  do
@@ -118,7 +120,8 @@ while [ "$ntimes" -gt 0 -a -n "$LiSt" ]
   eval "/bin/rm -r -f $LiSt"
  #eval "echo /bin/rm -r -f $LiSt"
   # LiSt=`eval " find ${tarpath}/. -user $usr -name '$target' -mtime +$ndays -print 2> /dev/null  "  | grep -v 'failed' | grep -v 'cannot chdir to' | grep -v 'Permission denied' | head -6 | tr '\\012' '\\040' `
-  LiSt=`eval " find ${tarpath}/. -user $usr -name '$target' -mtime +$ndays -print 2> /dev/null  "  | egrep -v 'failed|cannot chdir to|Permission denied|/JHOME_' | head -6 | tr '\\012' '\\040' `
+  # LiSt=`eval " find ${tarpath}/. -user $usr -name '$target' -mtime +$ndays -print 2> /dev/null  "  | egrep -v 'failed|cannot chdir to|Permission denied|/JHOME_' | head -6 | tr '\\012' '\\040' `
+  LiSt=`eval " find ${tarpath}/. -mindepth 1 -maxdepth 1 -user $usr -name '$target' -mtime +$ndays -print 2> /dev/null  "  | egrep -v 'failed|cannot chdir to|Permission denied|/JHOME_' | head -6 | tr '\\012' '\\040' `
   if [ -n "$LiSt" ] ; then
    ntimes=`expr $ntimes - 1 `
   else

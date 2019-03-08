@@ -34,6 +34,12 @@ if [ -s "$1" ] ; then
  Filn="$1"
  skipme='no'
  CCCma_format=''
+ case $Filn in
+  *_nmf) skipme='yes' ;;
+ esac
+ if [ -d "$Filn/." ] ; then
+  skipme='yes'
+ fi
  ## case $Filn in
  ## #*psib) skipme='no' ;;
  ##  *tar|*.nc|*.gz|*.bz2|*.z|*.zip) skipme='yes' ;;
@@ -41,7 +47,7 @@ if [ -s "$1" ] ; then
  ## esac
  ## skipme=${skipme='no'}
  ####*ro|*os|*gz) skipme='yes' ;;
- #if [ "$skipme" != 'yes' ] ; then
+ if [ "$skipme" != 'yes' ] ; then
   CCCma_format=`od -o -N 72 -w16 $Filn | sed -n -e '1p' -e '5p' | $AWK -F' ' 'BEGIN { linenum = 0 ; CCCMA = "no" } ; { linenum = ++linenum ; if ( linenum == 1 ) { head1=$2 ; head2=$3 ; } else if ( $4 == head1 && head1 == "000000" && $5 == head2 && ( head2 == "040000" || head2 == "000100")  ) { CCCMA = "yes" ; } ; } ; END { print CCCMA ; } '`
   CCCma_format=${CCCma_format='no'}
  #CCCmarec=`od -o $Filn | head -1 | sed -e 's/^0000000 000000 000100 .*$/yes/g'`
@@ -57,9 +63,13 @@ if [ -s "$1" ] ; then
   if [ "$CCCma_format" != 'yes' ] ; then
    skipme='yes'
   fi
- #fi
+ fi
  if [ "$skipme" = 'yes' ] ; then
-  echo " " ; echo "filszck: skipped checking -> $Filn <- file" ; echo " "
+  if [ -d "$Filn/." ] ; then
+   echo " " ; echo "filszck: skipped checking -> $Filn <- directory" ; echo " "
+  else
+   echo " " ; echo "filszck: skipped checking -> $Filn <- file" ; echo " "
+  fi
   exit 0
  else
   Msg=`invntry $Filn 2>> /dev/null | egrep 'EXPECTED FILE LENGTH|EMPTY OR INVALID FORMAT INPUT FILE' `

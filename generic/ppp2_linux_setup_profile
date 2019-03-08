@@ -76,6 +76,7 @@ else
 fi
   
   . ssmuse-sh -x main/opt/idl/idl-8.5
+  PATH=`echo $PATH | sed -e 's;:/fs/ssm/main/opt/idl/idl-8.5/all/bin;;'`
   . ssmuse-sh -x main/opt/cmcarc/cmcarc-4.3.1
 type hpcarchive >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
 if [ "$Exit_Stat" -eq 0 ] ; then
@@ -91,11 +92,17 @@ else
 fi
 CCC_PBS_JOBSUB=`type jobsub | awk '{print $3;}'`
 export CCC_PBS_JOBSUB
+type anaconda >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
+if [ "$Exit_Stat" -ne 0 ] ; then
+ . ssmuse-sh -x hpco/exp/mib002/anaconda2/anaconda2-5.0.1-hpcobeta2
+ PATH=`echo $PATH | sed -e 's;:/fs/ssm/hpco/exp/mib002/anaconda2/anaconda2-5.0.1-hpcobeta2/ubuntu-14.04-amd64-64/bin;;'`
+fi
 type ifort >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
 if [ "$Exit_Stat" -eq 0 ] ; then
  :
 else
-. ssmuse-sh -d main/opt/intelcomp/intelcomp-2016.1.156 -d main/opt/openmpi/openmpi-1.6.5/intelcomp-2016.1.156
+ . ssmuse-sh -d main/opt/intelcomp/intelcomp-2016.1.156 -d main/opt/openmpi/openmpi-1.6.5/intelcomp-2016.1.156
+ PATH=`echo $PATH | sed -e 's;:/fs/ssm/main/opt/intelcomp/intelcomp-2016.1.156/all/bin;;'`
 fi
 LD_LIBRARY_PATH=`$SCRIPTS/subproc/clnstrng "${LD_LIBRARY_PATH}" ':'` ; export LD_LIBRARY_PATH
 if [ -z "$F_UFMTENDIAN" ] ; then
@@ -205,11 +212,11 @@ if [ -n "$SSH_TTY" ] ; then
  alias cdfedd='cd $DATAPATH'
  alias cdfetmp='cd $CCRNTMP'
  alias emacs='wemacs -nw '
- alias hrq=' felxq hare '
- alias brq=' felxq brooks '
- alias brtq=' felxq brooks-test '
- alias p1q=' felxq eccc-ppp1 '
- alias p2q=' felxq eccc-ppp2 '
+ alias hrq=' felxq hare wide=yes '
+ alias brq=' felxq brooks wide=yes '
+ alias brtq=' felxq brooks-test wide=yes '
+ alias p1q=' felxq eccc-ppp1 wide=yes '
+ alias p2q=' felxq eccc-ppp2 wide=yes '
  alias lxq=' felxq '
  alias psuf=' /bin/ps -l -u $USER'
  alias dfhpnls=' ssh hpnls df -h /archive/eccc/crd/ccrn'
