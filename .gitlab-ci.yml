@@ -4,6 +4,8 @@ before_script:
 
 stages:
     - run_pycmor
+    - verify_conversion
+    - check_deltas
 
 setup_and_run:
     stage: run_pycmor
@@ -14,7 +16,6 @@ setup_and_run:
             - wrk01/pycmor_logs/
             - wrk01/*.log
         expire_in: 1 week
-
     script:
         - bin/pycmor/continuous_integration/config-pycmor-ci
         - cd wrk01
@@ -23,3 +24,729 @@ setup_and_run:
         - ./callcp.sh
         - cp -f pycmor-driver-log_rc3.1-pictrl_*.log ../bin/pycmor/continuous_integration/
         - if [[ `git status --porcelain` ]]; then git diff; git status; exit -1; fi 
+    except:
+        - triggers
+        - nightly-builds@CanESM/ncconv
+
+convert-2014-rc3.1-his01:
+    stage: run_pycmor
+    artifacts:
+        name: "$CI_PROJECT_NAME-$CI_PIPELINE_ID-$GITLAB_USER_ID"
+        paths:
+            - wrk01/cmor_logs/
+            - wrk01/pycmor_logs/
+            - wrk01/*.log
+            - wrk01/var_hashes.json
+        expire_in: 1 week
+    script:
+        - bin/pycmor/config-pycmor
+        - cp bin/pycmor/continuous_integration/nightly_builds/callcp.sh ./wrk01/
+        - cd wrk01
+        - source path_export.sh
+        - source activate CMOR
+        - ./callcp.sh
+    only:
+        - triggers
+
+3hr-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh 3hr
+    only:
+        - triggers
+    allow_failure: true
+
+3hr:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh 3hr
+    only:
+        - triggers
+
+6hrLev-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh 6hrLev
+    only:
+        - triggers
+    allow_failure: true
+
+6hrLev:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh 6hrLev
+    only:
+        - triggers
+
+6hrPlev-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh 6hrPlev
+    only:
+        - triggers
+    allow_failure: true
+
+6hrPlev:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh 6hrPlev
+    only:
+        - triggers
+
+6hrPlevPt-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh 6hrPlevPt
+    only:
+        - triggers
+    allow_failure: true
+
+6hrPlevPt:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh 6hrPlevPt
+    only:
+        - triggers
+
+AERday-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh AERday
+    only:
+        - triggers
+    allow_failure: true
+
+AERday:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh AERday
+    only:
+        - triggers
+
+AERhr-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh AERhr
+    only:
+        - triggers
+    allow_failure: true
+
+AERhr:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh AERhr
+    only:
+        - triggers
+
+AERmon-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh AERmon
+    only:
+        - triggers
+    allow_failure: true
+
+AERmon:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh AERmon
+    only:
+        - triggers
+
+AERmonZ-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh AERmonZ
+    only:
+        - triggers
+    allow_failure: true
+
+AERmonZ:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh AERmonZ
+    only:
+        - triggers
+
+Amon-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh Amon
+    only:
+        - triggers
+    allow_failure: true
+
+Amon:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh Amon
+    only:
+        - triggers
+
+CF3hr-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh CF3hr
+    only:
+        - triggers
+    allow_failure: true
+
+CF3hr:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh CF3hr
+    only:
+        - triggers
+
+CFday-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh CFday
+    only:
+        - triggers
+    allow_failure: true
+
+CFday:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh CFday
+    only:
+        - triggers
+
+CFmon-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh CFmon
+    only:
+        - triggers
+    allow_failure: true
+
+CFmon:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh CFmon
+    only:
+        - triggers
+
+CFsubhr-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh CFsubhr
+    only:
+        - triggers
+    allow_failure: true
+
+CFsubhr:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh CFsubhr
+    only:
+        - triggers
+
+E1hr-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh E1hr
+    only:
+        - triggers
+    allow_failure: true
+
+E1hr:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh E1hr
+    only:
+        - triggers
+
+E3hr-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh E3hr
+    only:
+        - triggers
+    allow_failure: true
+
+E3hr:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh E3hr
+    only:
+        - triggers
+
+E3hrPt-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh E3hrPt
+    only:
+        - triggers
+    allow_failure: true
+
+E3hrPt:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh E3hrPt
+    only:
+        - triggers
+
+Eday-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh Eday
+    only:
+        - triggers
+    allow_failure: true
+
+Eday:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh Eday
+    only:
+        - triggers
+
+EdayZ-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh EdayZ
+    only:
+        - triggers
+    allow_failure: true
+
+EdayZ:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh EdayZ
+    only:
+        - triggers
+
+Efx-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh Efx
+    only:
+        - triggers
+    allow_failure: true
+
+Efx:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh Efx
+    only:
+        - triggers
+
+Emon-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh Emon
+    only:
+        - triggers
+    allow_failure: true
+
+Emon:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh Emon
+    only:
+        - triggers
+
+EmonZ-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh EmonZ
+    only:
+        - triggers
+    allow_failure: true
+
+EmonZ:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh EmonZ
+    only:
+        - triggers
+
+Eyr-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh Eyr
+    only:
+        - triggers
+    allow_failure: true
+
+Eyr:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh Eyr
+    only:
+        - triggers
+
+IfxAnt-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh IfxAnt
+    only:
+        - triggers
+    allow_failure: true
+
+IfxAnt:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh IfxAnt
+    only:
+        - triggers
+
+IfxGre-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh IfxGre
+    only:
+        - triggers
+    allow_failure: true
+
+IfxGre:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh IfxGre
+    only:
+        - triggers
+
+ImonAnt-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh ImonAnt
+    only:
+        - triggers
+    allow_failure: true
+
+ImonAnt:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh ImonAnt
+    only:
+        - triggers
+
+ImonGre-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh ImonGre
+    only:
+        - triggers
+    allow_failure: true
+
+ImonGre:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh ImonGre
+    only:
+        - triggers
+
+LImon-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh LImon
+    only:
+        - triggers
+    allow_failure: true
+
+LImon:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh LImon
+    only:
+        - triggers
+
+Lmon-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh Lmon
+    only:
+        - triggers
+    allow_failure: true
+
+Lmon:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh Lmon
+    only:
+        - triggers
+
+Oclim-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh Oclim
+    only:
+        - triggers
+    allow_failure: true
+
+Oclim:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh Oclim
+    only:
+        - triggers
+
+Oday-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh Oday
+    only:
+        - triggers
+    allow_failure: true
+
+Oday:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh Oday
+    only:
+        - triggers
+
+Ofx-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh Ofx
+    only:
+        - triggers
+    allow_failure: true
+
+Ofx:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh Ofx
+    only:
+        - triggers
+
+Omon-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh Omon
+    only:
+        - triggers
+    allow_failure: true
+
+Omon:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh Omon
+    only:
+        - triggers
+
+Oyr-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh Oyr
+    only:
+        - triggers
+    allow_failure: true
+
+Oyr:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh Oyr
+    only:
+        - triggers
+
+SIday-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh SIday
+    only:
+        - triggers
+    allow_failure: true
+
+SIday:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh SIday
+    only:
+        - triggers
+
+SImon-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh SImon
+    only:
+        - triggers
+    allow_failure: true
+
+SImon:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh SImon
+    only:
+        - triggers
+
+day-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh day
+    only:
+        - triggers
+    allow_failure: true
+
+day:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh day
+    only:
+        - triggers
+
+fx-verify-conv:
+    stage: verify_conversion
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/verify_conv.sh .
+        - ./verify_conv.sh fx
+    only:
+        - triggers
+    allow_failure: true
+
+fx:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - cp ../bin/pycmor/continuous_integration/nightly_builds/check_deltas.sh .
+        - ./check_deltas.sh fx
+    only:
+        - triggers

@@ -38,8 +38,9 @@ import cmor
 import compliance_checks as cc
 import answer_checks as ac
 
-# list of user requested vars that were found in requested CMOR tables
-user_req_vars_in_tables = []    
+
+user_req_vars_in_tables = []    # list of user requested vars that were found in requested CMOR tables    
+var_hashes = {}                 # dictionary to store the new variable hashes, if produced
 
 def get_vartab(vtabdir, cmor_table):
     """
@@ -138,8 +139,14 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     pycmorfail_vars         = {'log_name' : 'pycmor_errors', 'vars' : {}}
     if test_compliance:
         # track compliance errors/warnings
-        PrePARE_errs,cfcheck_errs,cfcheck_wrns = 0,0,0
-        PrePARE_errs_vars,cfcheck_errs_vars,cfcheck_wrns_vars = [],[],[]
+        PrePARE_errs,cfcheck_errs,cfcheck_wrns                  = 0,0,0
+        PrePARE_errs_vars,cfcheck_errs_vars,cfcheck_wrns_vars   = [],[],[]
+    if check_deltas:
+        hash_deltas, frzn_hash_deltas               = 0,0
+        hash_deltas_vars, frzn_hash_deltas_vars     = [],[]
+
+    #-- init list for resulting files
+    conv_files = []
 
     #-- create clean log dirs for this table
     mkclean_dir(pycmorlogtab_dir)
@@ -158,6 +165,19 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             ts = filestat.st_ctime # local time
             shutil.move(amor.logfile,"{}_{}".format(amor.logfile, 
                             datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S')))
+
+    #-- if functionality turned on, load stored variable hashes for comparison
+    if check_deltas:
+        try: 
+            with open(ac.hash_file,'r') as f:
+                stored_var_hashes = json.load(f)
+        except IOError as exc:
+            stored_var_hashes = {}
+            err_str =  "check_deltas flag set to true, yet the stored hashfile ({}) doesn't exist.\n".format(ac.hash_file)
+            err_str += "Copy the resulting 'var_hashes.json' in the cwd of this conversion to {} ".format(os.path.dirname(ac.hash_file))
+            err_str += "after this conversion to use this functionality.\n"
+            print(err_str)
+            pycmor_logfile.write("{}\n".format(err_str))
 
     # create dir where input files will be moved after processing
     cmor_files_dir = os.path.join( os.path.split(outpath.rstrip('/'))[0], 'input' )
@@ -238,10 +258,48 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         print("Working on CMOR variable: {}".format(var))
 
         attpt_conv +=1
+        conv_files.append({'var' : var, 'file' : None})
 
         # store cmor_table in data structure to be used by create_user_table()
         #   - could maybe be moved to the get_ggle_ss.py script
         row['CMOR table'] = cmor_table
+
+        #--- Check for presence of diagfile 
+        #       - skip conversion attempt if not present
+        diagfile=row['CCCma diag file']
+        if diagfile:
+            diagfile = diagfile.strip().lower()
+        else:
+            # check if there is a value for 'CCCma check'
+            #   - check for None type, empty string, or '?'
+            if not row['CCCma check'] or not row['CCCma check'].strip() or row['CCCma check'].strip() == '?':
+                logtxt          =  "Diag file not defined for {} (Priority {:.0f}) and no confirmation text in 'CCCma Check'\n".format(var,row['priority'])
+                logtxt         += "\tAre we providing this variable?\n"
+                ndiag_ncheck   += 1
+                ndiag_ncheck_vars.append(var)
+            else:
+                logtxt = "Diag file not defined for {} (Priority {:.0f}). 'CCCma Check': {}\n".format(var,row['priority'],row['CCCma check'])
+
+            # update stats and skip
+            pycmor_logfile.write("{}\n".format(logtxt))
+            diagf_ndef  += 1
+            attpt_conv  -= 1
+            continue
+
+        #--- Check for CCCma time series name
+        #       - skip conversion if not present
+        if row['CCCma TS var name'] and row['CCCma TS var name'].strip():
+            # Get TS variable names from the variable table. There might be one
+            # or more, in which cas they should be processed by an optional deck.
+            tsvars      = row['CCCma TS var name'].split(' ')
+            tsvars      = list(filter(None, tsvars))         # remove empty strings.
+            tsvars_L    = [ v.lower() for v in tsvars ]      # lower case needed in order to access files.
+        else:
+            # update stats and skip
+            logtxt       = "TS var name not defined for {} (Priority {:.0f})\n".format(var,row['priority'])
+            cccma_tbl_def_err_vars, cccma_tbl_def_err = log_error(logtxt,cccma_tbl_def_err,var,cccma_tbl_def_err_vars,pycmor_logfile)
+            attpt_conv  -= 1
+            continue
 
         #-- verify consistency with actual CMIP CMOR tables
         try:
@@ -264,12 +322,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                                                             var,cccma_tbl_def_err_vars,pycmor_logfile)
             continue
 
-        # -- create user table
-        user_f, setusertab_err = create_user_table(runid, row, conv_realm, 
-                                        expdict=expdict, outpath=outpath, version=version,
-                                        production=production) 
-        pycmor_logfile.write(setusertab_err)
-
         # -- initiate CMOR log file 
         if use_cmorvar_logfile:
             # define variable specific log file
@@ -278,41 +330,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         else:
             # print CMOR warnings and errors to stdout
             cmor_logfile = None
-
-        #--- Check for presence of diagfile
-        diagfile=row['CCCma diag file']
-        if diagfile:
-            diagfile = diagfile.strip().lower()
-        else:
-            # check if there is a value for 'CCCma check'
-            #   - check for None type, empty string, or '?'
-            if not row['CCCma check'] or not row['CCCma check'].strip() or row['CCCma check'].strip() == '?':
-                logtxt          =  "Diag file not defined for {} (Priority {:.0f}) and no confirmation text in 'CCCma Check'\n".format(var,row['priority'])
-                logtxt         += "\tAre we providing this variable?\n"
-                ndiag_ncheck   += 1
-                ndiag_ncheck_vars.append(var)
-            else:
-                logtxt = "Diag file not defined for {} (Priority {:.0f}). 'CCCma Check': {}\n".format(var,row['priority'],row['CCCma check'])
-
-            # update stats and skip
-            pycmor_logfile.write("{}\n".format(logtxt))
-            diagf_ndef  += 1
-            attpt_conv  -= 1
-            continue
-
-        #--- Check for CCCma time series name
-        if row['CCCma TS var name'] and row['CCCma TS var name'].strip():
-            # Get TS variable names from the variable table. There might be one
-            # or more, in which cas they should be processed by an optional deck.
-            tsvars      = row['CCCma TS var name'].split(' ')
-            tsvars      = list(filter(None, tsvars))         # remove empty strings.
-            tsvars_L    = [ v.lower() for v in tsvars ]      # lower case needed in order to access files.
-        else:
-            # update stats and skip
-            logtxt       = "TS var name not defined for {} (Priority {:.0f})\n".format(var,row['priority'])
-            cccma_tbl_def_err_vars, cccma_tbl_def_err = log_error(logtxt,cccma_tbl_def_err,var,cccma_tbl_def_err_vars,pycmor_logfile)
-            attpt_conv  -= 1
-            continue
 
         #===========================================================
         # Configure/Run optional deck (if needed) and set input file
@@ -399,8 +416,14 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         #===============
         # Run conversion
         #===============
+        # -- create user table
         successful_conv = False
-        #-- Ocean Realms
+        user_f, setusertab_err = create_user_table(runid, row, conv_realm, 
+                                        expdict=expdict, outpath=outpath, version=version,
+                                        production=production) 
+        pycmor_logfile.write(setusertab_err)
+
+        # -- Convert ocean Realms
         if conv_realm == 'ocean':
             try:
                 # This try-except block will print any errors
@@ -496,6 +519,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             logtxt = "Converted {} without exceptions\n\n".format(var)
             pycmor_logfile.write(logtxt)
             cmor_out_fl = cmor.get_final_filename()
+            conv_files[-1]['file'] = cmor_out_fl
 
             if test_compliance:
                 # test compliance on outputted file
@@ -507,6 +531,26 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                     cfcheck_errs += 1; cfcheck_errs_vars.append(var)
                 if compstats['cfcheck_wrns']['nfiles'] > 0:
                     cfcheck_wrns += 1; cfcheck_wrns_vars.append(var)
+        
+    #=======================================
+    # Check for hash deltas in output arrays
+    #=======================================
+    if check_deltas:
+        for dct in conv_files:
+            var         = dct['var']
+            cmor_out_fl = dct['file']
+
+            # conv_key defines a unique conversion identifier
+            conv_key = "{}-{}-{}-{}".format(var,cmor_table,runid,chunk)
+            var_hash_info, var_hash_delta = ac.check_delta(cmor_out_fl, conv_key,
+                                                            stored_var_hashes=stored_var_hashes)
+            if var_hash_delta:
+                hash_deltas += 1 ; hash_deltas_vars.append(var)
+                if var_hash_info['frozen']: 
+                    frzn_hash_deltas += 1; frzn_hash_deltas_vars.append(var)
+
+            # store new hash_info
+            var_hashes[conv_key] = var_hash_info
 
     #===================================
     # Output stats and create final logs
@@ -534,6 +578,19 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         stats += '\tno. output files with PrePARE errors:   {PrePARE_errs}\n'.format(PrePARE_errs=PrePARE_errs)
         stats += '\tno. output files with cfcheck errors:   {cfcheck_errs}\n'.format(cfcheck_errs=cfcheck_errs)
         stats += '\tno. output files with cfcheck warnings: {cfcheck_wrns}\n'.format(cfcheck_wrns=cfcheck_wrns)
+    if check_deltas:
+        stats += '\n-----------------------------------------\n'
+        stats += 'variable array hash update stats:\n'
+        stats += '\tno. updated hashes:                 {hash_deltas}\n'.format(hash_deltas=hash_deltas)
+        stats += '\tno. FROZEN updated hashes (BAD):    {frzn_hash_deltas}\n'.format(frzn_hash_deltas=frzn_hash_deltas)
+        if not frzn_hash_deltas == 0:
+            stats += '\n\t#======================================================================================#'
+            stats += '\n\t# WARNING: AT LEAST ONE CALCULATED VARIABLE HASH HAS DIVERGED FROM THE STORED VERSION! '
+            stats += '\n\t#          IS THIS EXPECTED?! IF SO, UPDATE THE STORED HASHES!                         '
+            stats += '\n\t#                                                                                      '
+            stats += '\n\t# See {} for a list of the updated frozen variables.                                   '.format(
+                            os.path.join(pycmorlogtab_dir,'frozen_hash_deltas.log'))
+            stats += '\n\t#======================================================================================\n\n'
 
     # create pycmor log files
     # -- dictionaries
@@ -555,7 +612,10 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                     f.write("\n")
 
     # -- lists
-    for lst,fl in ((notfound_vars,"not_found.log"),(ndiag_ncheck_vars,"nodiag_nocheck.log")):
+    var_lists = [(notfound_vars,"not_found.log"),(ndiag_ncheck_vars,"nodiag_nocheck.log")]
+    if check_deltas:
+        var_lists.extend([(hash_deltas_vars,"hash_deltas.log"),(frzn_hash_deltas_vars,"frozen_hash_deltas.log")])
+    for lst,fl in var_lists:
         # only output log if errors occurred for this category
         if lst:
             pycmorlog_f = os.path.join(pycmorlogtab_dir,fl)
@@ -742,7 +802,7 @@ def create_user_table(runid, vardat, model_grid, user_f_template='cccma_user_inp
 
     # write new file
     with open(user_f_output, 'w') as f:
-        json.dump(user_tab, f, indent=2, sort_keys=True) # indenting and sorting make the json file readable by humans
+        json.dump(user_tab, f, indent=4, sort_keys=True) # indenting and sorting make the json file readable by humans
         print('Wrote file: ' + user_f_output)
 
     return user_f_output, err_log
