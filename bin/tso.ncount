@@ -2,7 +2,7 @@
 #
 #  Author: Yanjun Jiao
 #   Usage: tso.ncount runid [optional yearlist, ctablist, varslist in any orders]
-# Purpose: Count the number of NetCDF files in the directory
+# Purpose: Count the total number of NetCDF files and the size in the directory
 #---------------------------------------------------------
 # make sure this runid is defined in cmip6_experiments.txt
 . tso.runinfo $runid
@@ -14,7 +14,8 @@ for ctab in $ctablist; do
   variable=$(ls $ctab)
   for var in $variable; do
     if [[ -z $varslist || $varslist =~ " $var " ]]; then
-      printf "%10s%25s%5d\n" $ctab $var $(ls $ctab/$var/gn/$version/*.nc|wc -l)
+      size=$(ls -l $ctab/$var/gn/$version/*.nc |awk -F" " 'BEGIN { sum=0 } { sum+=$5 } END { printf "%d\n", sum/1024/1024 }')
+      printf "%10s%25s%5d%10.1f MB\n" $ctab $var $(ls $ctab/$var/gn/$version/*.nc|wc -l) ${size}
     fi
   done
 done

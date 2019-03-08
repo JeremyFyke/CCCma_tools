@@ -2,6 +2,7 @@
 #
 #  Author: Yanjun Jiao
 #   Usage: tso.ncxfer runid [optional yearlist, ctablist, varslist in any orders]
+# Purpose: Transfer NetCDF files to cmip6data repo on ppp2
 #---------------------------------------------------------
 # make sure this runid is defined in cmip6_experiments.txt
 . tso.runinfo $@
@@ -33,7 +34,7 @@ elif [[ $ctablist ]]; then
   done
 else
   cd $dirwrk00/$runid
-  #transfer all tables of the run
+  # transfer all tables of the run
   fnamlist=${dirdata}
 fi
 
@@ -47,8 +48,8 @@ if [[ $num -gt 0 ]]; then
     else
       dirfnam=$dirdest/${dirdata}/${fnam%/*}
     fi
-    echo "Synchronizing ... $fnam to ppp2:$dirfnam"
 
+    echo "Synchronizing ... $fnam to ppp2:$dirfnam"
     ssh ppp2 "mkdir -p $dirfnam"
     #sscp -r  $fnam ppp2:$dirfnam
     rsync -av $fnam ppp2:$dirfnam
