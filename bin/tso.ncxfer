@@ -51,7 +51,10 @@ if [[ $num -gt 0 ]]; then
 
     echo "Synchronizing ... $fnam to ppp2:$dirfnam"
     ssh ppp2 "mkdir -p $dirfnam"
+    #sscp is much fast but
     #sscp -r  $fnam ppp2:$dirfnam
+
+    # should we put option --ignore-existing to aviod overriding files?
     rsync -av $fnam ppp2:$dirfnam
   done
 fi
