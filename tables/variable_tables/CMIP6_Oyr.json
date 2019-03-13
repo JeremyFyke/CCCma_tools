@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_20Feb2019_17h51m03sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_14Mar2019_23h38m53sUTC.xlsx", 
     "MIP table": "Oyr"
   }, 
   "arag": {
@@ -1090,12 +1090,12 @@
     "CCCma hist file": "1m_grid_w ", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": "soleaeiw", 
+    "CCCma TS var name": "soleaeiw difvho", 
     "CCCma diag file": "1m_grid_w", 
     "CCCma units": "m2 s-1 ", 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "meanm2y_expd2Dto3D", 
     "CCCma comment": "1. key_traldf_eiv and key_traldf_c2d. 2. Post-processing: (1) 1m->1y; (2) 2D->3D.", 
-    "CCCma NetCDF comment": "Meta data: The field does not change vertically so is provided as 2D.", 
+    "CCCma NetCDF comment": "Meta data: The field does not change vertically.", 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
     "long_name": "Ocean Tracer Diffusivity due to Parameterized Mesoscale Advection", 

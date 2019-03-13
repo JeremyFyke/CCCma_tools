@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_20Feb2019_17h51m03sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_14Mar2019_23h38m53sUTC.xlsx", 
     "MIP table": "Oclim"
   }, 
   "difmxybo": {
@@ -409,8 +409,8 @@
     "CCCma TS var name": "soleahtw", 
     "CCCma diag file": "1m_grid_w", 
     "CCCma units": "m2 s-1", 
-    "CCCma optional deck": "meanm2y", 
-    "CCCma comment": "1. Post-processing: 1m -> 1y ", 
+    "CCCma optional deck": null, 
+    "CCCma comment": null, 
     "CCCma NetCDF comment": "Do not change in time.", 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 

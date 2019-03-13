@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_20Feb2019_17h51m03sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_14Mar2019_23h38m53sUTC.xlsx", 
     "MIP table": "day"
   }, 
   "clt": {
@@ -768,7 +768,7 @@
     "CCCma hist var frequency": "ISRAD", 
     "CCCma TS var name": "FSG", 
     "CCCma diag file": "dd", 
-    "CCCma units": "W m-3", 
+    "CCCma units": "W m-2", 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
@@ -1126,11 +1126,11 @@
     "CCCma hist file": "gs", 
     "CCCma hist var names": "GTT FARE", 
     "CCCma hist var frequency": "ISGG", 
-    "CCCma TS var name": null, 
-    "CCCma diag file": null, 
+    "CCCma TS var name": "GTT FARE", 
+    "CCCma diag file": "3h", 
     "CCCma units": "K", 
-    "CCCma optional deck": null, 
-    "CCCma comment": "(GTT(1)*FARE(1)+GTT(6)*FARE(6))/(FARE(1)+FARE(6)) ???, binning over 4 ISGG saves to one daily save.", 
+    "CCCma optional deck": "tslsi_bind8", 
+    "CCCma comment": "(GTT(1)*FARE(1)+GTT(6)*FARE(6))/(FARE(1)+FARE(6)) ???(YJ---averaged over tile 1,2 and 6; binning over 8 3hrly saves to one daily save)", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 

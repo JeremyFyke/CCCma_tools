@@ -1,0 +1,8 @@
+JOBNAME:
+    stage: STAGE
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse FLAG TABLE
+    only:
+        - triggers

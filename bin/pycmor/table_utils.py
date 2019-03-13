@@ -58,7 +58,7 @@ def get_vartab(vtabdir, cmor_table):
     table_pth   = os.path.join(vtabdir,table_fl)
     with open(table_pth) as jsf:
         table = json.load(jsf)
-        print 'Loaded json table: ' + table_pth
+        print('Loaded json table: {}'.format(table_pth))
     return table
 
 def mkclean_dir(dirpth):
