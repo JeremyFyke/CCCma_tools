@@ -16,7 +16,7 @@ echo '
 cd $dirwrk00/$dirdata
 
 #todo: for the moment, do not concatenate 3hr, the time-stamp of filename was wrong
-[[ $ctablist ]] || ctablist=$(ls -I *fx -I 3hr)
+[[ $ctablist ]] || ctablist=$(ls -I fx -I Ofx -I 3hr)
 
 nth=0
 for ctab in $ctablist; do

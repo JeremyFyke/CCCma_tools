@@ -14,8 +14,8 @@ for ctab in $ctablist; do
   variable=$(ls $ctab)
   for var in $variable; do
     if [[ -z $varslist || $varslist =~ " $var " ]]; then
-      size=$(ls -l $ctab/$var/gn/$version/*.nc |awk -F" " 'BEGIN { sum=0 } { sum+=$5 } END { printf "%d\n", sum/1024/1024 }')
-      printf "%10s%25s%5d%10.1f MB\n" $ctab $var $(ls $ctab/$var/gn/$version/*.nc|wc -l) ${size}
+      size=$(ls -l $ctab/$var/gn/$version/*.nc |awk -F" " 'BEGIN { sum=0 } { sum+=$5 } END { printf "%d\n", sum/1024/1024/1024 }')
+      printf "%10s%25s%5d%10.1f GB\n" $ctab $var $(ls $ctab/$var/gn/$version/*.nc|wc -l) ${size}
     fi
   done
 done
