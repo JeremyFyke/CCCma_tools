@@ -17,7 +17,15 @@ import json
 def summarize_driver_logs(work_dir=os.getcwd(),dlog_prefix='pycmor-driver-log'):
     """
         Opens all driver logs in work_dir and combines the output statistics,
-        printing the results stdout.
+        printing the results stdout. 
+        
+        When printing, this function first attempts to print the counts
+        associated with the keys in the 'preconv_stat_keys' list below, which
+        provide information on how pycmor interpretted the variable tables.
+        Then, it prints the counts in 'success_stat_keys', which provide a high level
+        summary of the success rate for attempted conversions. After these two
+        lists are printed, it is assumed that all remaining keys count
+        individual errors that occurred, which are printed last.
 
         Inputs:
             work_dir    (str) : (optional) the working directory containing the driver logs. 
@@ -25,6 +33,16 @@ def summarize_driver_logs(work_dir=os.getcwd(),dlog_prefix='pycmor-driver-log'):
             dlog_prefix (str) : (optional) the common prefix across all driver logs.
                                     Defaults to 'pycmor-driver-log'.
     """
+    preconv_stat_keys = [
+                        'no. of variables inspected',
+                        'no. vars with undefined diag files',
+                        'no. vars with undefined diag files AND w/o CCCma Check'
+                        ]
+    success_stat_keys = [
+                        'Attempted conversions',
+                        'vars converted w/o exceptions'
+                        ]
+
     conv_stats = {}
 
     # get list of tables and there associated driver logs
@@ -52,8 +70,24 @@ def summarize_driver_logs(work_dir=os.getcwd(),dlog_prefix='pycmor-driver-log'):
 
     # output to stdout
     print('\nConversion Statistics:\n')
+    
+    # preconversion stats
+    for key in preconv_stat_keys:
+        cnt = conv_stats.pop(key,None)
+        if cnt: 
+            print('\t{:<55} : {}'.format(key,cnt))
+    print("")
+
+    # success stats
+    for key in success_stat_keys: 
+        cnt = conv_stats.pop(key,None)
+        if cnt: 
+            print('\t{:<55} : {}'.format(key,cnt))
+            
+    # error stats
+    print("\n\tExceptions/Errors:")
     for key,cnt in conv_stats.iteritems():
-        print('\t{:<55} : {}'.format(key,cnt))
+        print('\t\t{:<47} : {}'.format(key,cnt))
     print('\n')
 
 def parse_tabstats(txt):
@@ -166,13 +200,14 @@ def summarize_pycmor_logs(table, work_dir=os.getcwd(), pycmor_log_dir='pycmor_lo
         err_txt = "Conversion interrupted for {}! pycmor failed to write conversion stats!".format(table)
         raise Exception(err_txt)
 
-    # Get detailed log files, using json logs if possible and skipping hash delta logs
+    # Get detailed log filenames, using json logs if possible and skipping hash delta logs
     jlogs = glob.glob(jlog_gpatt)
     llogs = [ log for log in glob.glob(llog_gpatt) if log.replace(".log",".json") not in jlogs ]
     for log in llogs:
         if "hash_deltas" in log: llogs.remove(log)
     logs  = jlogs + llogs
-# read detailed logs 
+
+    # parse logs 
     fail_vars = []
     for log in logs:
         # get log name without prefix, to be used to 
