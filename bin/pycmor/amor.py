@@ -160,6 +160,32 @@ def make_fake_grid(n, amin, amax):
     #print b
     return a,b
 
+def get_lats(model):
+    '''
+    Get latitudes and latitude bounds.
+    '''
+    
+    method = 'load pkl'
+    
+    if method in ['load pkl']:
+        # Get binary (pkl file) containing latitude bounds
+        # Currently (5 Mar 2019) this is a pickle (pkl) file produced by get_gaussian_latitudes.py.
+        if         machine in ['lxlp14.cccma.ec.gc.ca']:
+            lats_dir = '/HOME/rja/code/cmip6/cccma/agcm_lat_grid/pkl'
+        else:
+            lats_dir = '/home/ords/crd/ccrn/rja001/CMIP6_work/'
+        s_res = d_model[model]['resolution']['spectral res']
+        filename = 'AGCM_lats_' + s_res + '.pkl'
+        filepath = os.path.join(lats_dir, filename)
+        with open(filepath, 'rb') as pf:
+            d = pickle.load(pf)
+        lat = d['lat']
+        lat_bnds = d['lat_bnds']
+    else:
+        assert False, method
+    
+    return lat, lat_bnds
+
 def get_bounds(a, amin=None, amax=None):
     '''
     For some 1D array of grid values (e.g. latitude) find bounds. 
@@ -477,6 +503,7 @@ d_model = {
             'delt'          : 900.  # AGCM timestep, in seconds
         ,   'nlon'          : 128   # no. of longitudes
         ,   'nlat'          : 64    # no. of latitudes
+        ,   'spectral res'  : 'T63'
         ,   'alevel'        : parse_levels_string('''
           h01="-0108"; h02="-0144"; h03="-0190"; h04="-0250"; h05="-0327";
           h06="-0426"; h07="-0550"; h08="-0708"; h09="-0904"; h10="   11";
@@ -1432,6 +1459,7 @@ def agcm_to_cmor(
     cmor.dataset_json(user_f)
     
     if test1:
+        # example of something Clint will delete
         #print cmor.get_cur_dataset_attribute('version')
         cmor.set_cur_dataset_attribute('version', 'test1')
 
@@ -1586,10 +1614,9 @@ def agcm_to_cmor(
     ps = None
     ps_dims = None
     
-
     for dim,dn in enumerate(dims):
         g = dv[dn]
-        
+                    
         # If dimension has size=1 there's no need to define a CMOR dimension for it.
         # Size=1 dimensions are ok in the data array. CMOR will remove them when it writes the
         # output netcdf file, we don't have to remove them here and it's simpler not to.
@@ -1599,7 +1626,16 @@ def agcm_to_cmor(
 
         if        dn in ['latitude']:
     
-            b = get_bounds(g, -90, 90) # need to replace with proper bounds for Gaussian grid
+            #b = get_bounds(g, -90, 90) # need to replace with proper bounds for Gaussian grid
+            # 5mar.19 putting in correct Gaussian grid latitude bounds
+            lat, lat_bnds = get_lats(model)
+            # Check that the latitudes are as expected. 
+            # get_lats() returns mutually consistent latitudes (lat) and latitude bounds (lat_bnds).
+            # We already know the latitudes, these are stored in array g. 
+            # So to check that the latitude bounds are correct, check that 'lat' is the same as 'g'. 
+            assert np.allclose(g, lat, rtol=1e-8, atol=1e-10), 'Unexpected Gaussian grid latitudes'
+            b = lat_bnds
+            
             d = {
                 'table_entry'       : 'latitude'
             ,   'units'             : 'degrees_north'
