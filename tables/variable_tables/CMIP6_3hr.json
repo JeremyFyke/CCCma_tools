@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_04Mar2019_21h46m43sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_18Mar2019_17h04m35sUTC.xlsx", 
     "MIP table": "3hr"
   }, 
   "clt": {
@@ -122,7 +122,7 @@
     "CCCma diag file": "3h", 
     "CCCma units": "-", 
     "CCCma optional deck": null, 
-    "CCCma comment": "accumulated", 
+    "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -662,7 +662,7 @@
     "CCCma diag file": "3h", 
     "CCCma units": "K", 
     "CCCma optional deck": null, 
-    "CCCma comment": "accumulated", 
+    "CCCma comment": "sampled", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -730,7 +730,7 @@
     "CCCma hist file": "3hr", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": "fare gtt", 
+    "CCCma TS var name": "gtt fare", 
     "CCCma diag file": "3h", 
     "CCCma units": "K", 
     "CCCma optional deck": "tslsi_tile", 
@@ -770,7 +770,7 @@
     "CCCma diag file": "3h", 
     "CCCma units": "m s-1", 
     "CCCma optional deck": null, 
-    "CCCma comment": "accumulated", 
+    "CCCma comment": "sampled", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -806,7 +806,7 @@
     "CCCma diag file": "3h", 
     "CCCma units": "m s-1", 
     "CCCma optional deck": null, 
-    "CCCma comment": "accumulated", 
+    "CCCma comment": "sampled", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 

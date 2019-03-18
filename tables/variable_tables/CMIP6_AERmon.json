@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_04Mar2019_21h46m43sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_18Mar2019_17h04m35sUTC.xlsx", 
     "MIP table": "AERmon"
   }, 
   "abs550aer": {
@@ -3541,7 +3541,7 @@
     "CCCma TS var name": "PS", 
     "CCCma diag file": "gp", 
     "CCCma units": "mb", 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "mltby100", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -3793,7 +3793,7 @@
     "CCCma TS var name": "SO2", 
     "CCCma diag file": "gp", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "mtlby0.9", 
     "CCCma comment": "0.9*SO2", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 

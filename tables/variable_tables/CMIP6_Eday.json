@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_04Mar2019_21h46m43sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_18Mar2019_17h04m35sUTC.xlsx", 
     "MIP table": "Eday"
   }, 
   "ccldncl": {
@@ -222,7 +222,7 @@
   "hus": {
     "CMOR Name": "hus", 
     "CMOR Name, any freq": "hus", 
-    "CCCma check": "Michael done, branch to be merged", 
+    "CCCma check": "Michael, OK", 
     "CCCma hist file": "ss", 
     "CCCma hist var names": "ES", 
     "CCCma hist var frequency": "Spectral at ISSP", 
@@ -258,7 +258,7 @@
   "hus850": {
     "CMOR Name": "hus850", 
     "CMOR Name, any freq": "hus850", 
-    "CCCma check": "Michael done, branch to be merged", 
+    "CCCma check": "Michael, OK", 
     "CCCma hist file": "ss", 
     "CCCma hist var names": "ES", 
     "CCCma hist var frequency": "Spectral at ISSP", 
@@ -1158,7 +1158,7 @@
   "ta": {
     "CMOR Name": "ta", 
     "CMOR Name, any freq": "ta", 
-    "CCCma check": "Michael done, branch to be merged", 
+    "CCCma check": "Michael, OK", 
     "CCCma hist file": "ss", 
     "CCCma hist var names": "TEMP", 
     "CCCma hist var frequency": "Spectral at ISSP", 
@@ -1194,7 +1194,7 @@
   "ta500": {
     "CMOR Name": "ta500", 
     "CMOR Name, any freq": "ta500", 
-    "CCCma check": "Michael done, branch to be merged", 
+    "CCCma check": "Michael, OK", 
     "CCCma hist file": "ss", 
     "CCCma hist var names": "TEMP", 
     "CCCma hist var frequency": "Spectral at ISSP", 
@@ -1230,7 +1230,7 @@
   "ta850": {
     "CMOR Name": "ta850", 
     "CMOR Name, any freq": "ta850", 
-    "CCCma check": "Michael done, branch to be merged", 
+    "CCCma check": "Michael, OK", 
     "CCCma hist file": "ss", 
     "CCCma hist var names": "TEMP", 
     "CCCma hist var frequency": "Spectral at ISSP", 
@@ -1590,7 +1590,7 @@
   "ua": {
     "CMOR Name": "ua", 
     "CMOR Name, any freq": "ua", 
-    "CCCma check": "Michael done, branch to be merged", 
+    "CCCma check": "Michael, OK", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -1626,7 +1626,7 @@
   "va": {
     "CMOR Name": "va", 
     "CMOR Name, any freq": "va", 
-    "CCCma check": "Michael done, branch to be merged", 
+    "CCCma check": "Michael, OK", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -1662,7 +1662,7 @@
   "wap": {
     "CMOR Name": "wap", 
     "CMOR Name, any freq": "wap", 
-    "CCCma check": "Michael done, branch to be merged", 
+    "CCCma check": "Michael, OK", 
     "CCCma hist file": "gs", 
     "CCCma hist var names": "OMET", 
     "CCCma hist var frequency": "ISGG", 
@@ -1698,7 +1698,7 @@
   "zg": {
     "CMOR Name": "zg", 
     "CMOR Name, any freq": "zg", 
-    "CCCma check": "Michael done, branch to be merged", 
+    "CCCma check": "Michael, OK", 
     "CCCma hist file": "ss", 
     "CCCma hist var names": "PHIS", 
     "CCCma hist var frequency": "ISSP", 
