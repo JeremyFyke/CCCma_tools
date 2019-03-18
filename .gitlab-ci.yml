@@ -4,6 +4,9 @@ before_script:
 
 stages:
     - run_pycmor
+    - summarize_conversion
+    - summarize_tables
+    - check_deltas
 
 setup_and_run:
     stage: run_pycmor
@@ -14,7 +17,6 @@ setup_and_run:
             - wrk01/pycmor_logs/
             - wrk01/*.log
         expire_in: 1 week
-
     script:
         - bin/pycmor/continuous_integration/config-pycmor-ci
         - cd wrk01
@@ -23,3 +25,743 @@ setup_and_run:
         - ./callcp.sh
         - cp -f pycmor-driver-log_rc3.1-pictrl_*.log ../bin/pycmor/continuous_integration/
         - if [[ `git status --porcelain` ]]; then git diff; git status; exit -1; fi 
+    except:
+        - triggers
+        - nightly-builds@CanESM/ncconv
+
+convert-2014-rc3.1-his01:
+    stage: run_pycmor
+    artifacts:
+        name: "$CI_PROJECT_NAME-$CI_PIPELINE_ID-$GITLAB_USER_ID"
+        paths:
+            - wrk01/cmor_logs/
+            - wrk01/pycmor_logs/
+            - wrk01/*.log
+            - wrk01/var_hashes.json
+            - wrk01/path_export.sh
+        expire_in: 1 week
+    script:
+        - STR_DIR=${RUNPATH}/pycmor_nightly_build
+        - cd $STR_DIR ; [ -d "CMIP6" ] && rm -rf CMIP6 ; cd -
+        - BLD_DIR=${STR_DIR}/`date +%Y-%m-%d`
+        - bin/pycmor/config-pycmor
+        - cp bin/pycmor/continuous_integration/nightly_builds/*.sh ./wrk01/
+        - cd wrk01
+        - source path_export.sh
+        - ./update_store_tables.sh ${BLD_DIR}
+        - ./callcp.sh
+        - ./store_wrk_dir.sh ${BLD_DIR}
+    only:
+        - triggers
+
+summary:
+    stage: summarize_conversion
+    script: 
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -c
+    only:
+        - triggers
+
+3hr-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t 3hr
+    only:
+        - triggers
+    allow_failure: true
+
+3hr-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d 3hr
+    only:
+        - triggers
+
+6hrLev-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t 6hrLev
+    only:
+        - triggers
+    allow_failure: true
+
+6hrLev-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d 6hrLev
+    only:
+        - triggers
+
+6hrPlev-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t 6hrPlev
+    only:
+        - triggers
+    allow_failure: true
+
+6hrPlev-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d 6hrPlev
+    only:
+        - triggers
+
+6hrPlevPt-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t 6hrPlevPt
+    only:
+        - triggers
+    allow_failure: true
+
+6hrPlevPt-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d 6hrPlevPt
+    only:
+        - triggers
+
+AERday-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t AERday
+    only:
+        - triggers
+    allow_failure: true
+
+AERday-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d AERday
+    only:
+        - triggers
+
+AERhr-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t AERhr
+    only:
+        - triggers
+    allow_failure: true
+
+AERhr-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d AERhr
+    only:
+        - triggers
+
+AERmon-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t AERmon
+    only:
+        - triggers
+    allow_failure: true
+
+AERmon-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d AERmon
+    only:
+        - triggers
+
+AERmonZ-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t AERmonZ
+    only:
+        - triggers
+    allow_failure: true
+
+AERmonZ-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d AERmonZ
+    only:
+        - triggers
+
+Amon-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t Amon
+    only:
+        - triggers
+    allow_failure: true
+
+Amon-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d Amon
+    only:
+        - triggers
+
+CF3hr-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t CF3hr
+    only:
+        - triggers
+    allow_failure: true
+
+CF3hr-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d CF3hr
+    only:
+        - triggers
+
+CFday-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t CFday
+    only:
+        - triggers
+    allow_failure: true
+
+CFday-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d CFday
+    only:
+        - triggers
+
+CFmon-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t CFmon
+    only:
+        - triggers
+    allow_failure: true
+
+CFmon-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d CFmon
+    only:
+        - triggers
+
+CFsubhr-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t CFsubhr
+    only:
+        - triggers
+    allow_failure: true
+
+CFsubhr-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d CFsubhr
+    only:
+        - triggers
+
+E1hr-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t E1hr
+    only:
+        - triggers
+    allow_failure: true
+
+E1hr-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d E1hr
+    only:
+        - triggers
+
+E3hr-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t E3hr
+    only:
+        - triggers
+    allow_failure: true
+
+E3hr-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d E3hr
+    only:
+        - triggers
+
+E3hrPt-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t E3hrPt
+    only:
+        - triggers
+    allow_failure: true
+
+E3hrPt-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d E3hrPt
+    only:
+        - triggers
+
+Eday-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t Eday
+    only:
+        - triggers
+    allow_failure: true
+
+Eday-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d Eday
+    only:
+        - triggers
+
+EdayZ-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t EdayZ
+    only:
+        - triggers
+    allow_failure: true
+
+EdayZ-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d EdayZ
+    only:
+        - triggers
+
+Efx-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t Efx
+    only:
+        - triggers
+    allow_failure: true
+
+Efx-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d Efx
+    only:
+        - triggers
+
+Emon-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t Emon
+    only:
+        - triggers
+    allow_failure: true
+
+Emon-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d Emon
+    only:
+        - triggers
+
+EmonZ-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t EmonZ
+    only:
+        - triggers
+    allow_failure: true
+
+EmonZ-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d EmonZ
+    only:
+        - triggers
+
+Eyr-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t Eyr
+    only:
+        - triggers
+    allow_failure: true
+
+Eyr-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d Eyr
+    only:
+        - triggers
+
+IfxAnt-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t IfxAnt
+    only:
+        - triggers
+    allow_failure: true
+
+IfxAnt-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d IfxAnt
+    only:
+        - triggers
+
+IfxGre-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t IfxGre
+    only:
+        - triggers
+    allow_failure: true
+
+IfxGre-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d IfxGre
+    only:
+        - triggers
+
+ImonAnt-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t ImonAnt
+    only:
+        - triggers
+    allow_failure: true
+
+ImonAnt-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d ImonAnt
+    only:
+        - triggers
+
+ImonGre-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t ImonGre
+    only:
+        - triggers
+    allow_failure: true
+
+ImonGre-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d ImonGre
+    only:
+        - triggers
+
+LImon-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t LImon
+    only:
+        - triggers
+    allow_failure: true
+
+LImon-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d LImon
+    only:
+        - triggers
+
+Lmon-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t Lmon
+    only:
+        - triggers
+    allow_failure: true
+
+Lmon-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d Lmon
+    only:
+        - triggers
+
+Oclim-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t Oclim
+    only:
+        - triggers
+    allow_failure: true
+
+Oclim-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d Oclim
+    only:
+        - triggers
+
+Oday-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t Oday
+    only:
+        - triggers
+    allow_failure: true
+
+Oday-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d Oday
+    only:
+        - triggers
+
+Ofx-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t Ofx
+    only:
+        - triggers
+    allow_failure: true
+
+Ofx-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d Ofx
+    only:
+        - triggers
+
+Omon-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t Omon
+    only:
+        - triggers
+    allow_failure: true
+
+Omon-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d Omon
+    only:
+        - triggers
+
+Oyr-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t Oyr
+    only:
+        - triggers
+    allow_failure: true
+
+Oyr-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d Oyr
+    only:
+        - triggers
+
+SIday-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t SIday
+    only:
+        - triggers
+    allow_failure: true
+
+SIday-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d SIday
+    only:
+        - triggers
+
+SImon-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t SImon
+    only:
+        - triggers
+    allow_failure: true
+
+SImon-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d SImon
+    only:
+        - triggers
+
+day-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t day
+    only:
+        - triggers
+    allow_failure: true
+
+day-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d day
+    only:
+        - triggers
+
+fx-summary:
+    stage: summarize_tables
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -t fx
+    only:
+        - triggers
+    allow_failure: true
+
+fx-deltas:
+    stage: check_deltas
+    script:
+        - cd wrk01
+        - source path_export.sh
+        - log_parse -d fx
+    only:
+        - triggers
