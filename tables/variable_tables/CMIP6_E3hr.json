@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_04Mar2019_21h46m43sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_18Mar2019_17h04m35sUTC.xlsx", 
     "MIP table": "E3hr"
   }, 
   "gpp": {
@@ -258,7 +258,7 @@
   "rsutcs": {
     "CMOR Name": "rsutcs", 
     "CMOR Name, any freq": "rsutcs", 
-    "CCCma check": "FSLO-FSRC? Jason? Need to add both to 3hr saves?", 
+    "CCCma check": "I think is FSRC", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
