@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
-# add two files and compute sume of 3 soil layers
+# add two files and computer sum of 3 soil layers
 
 if [ $# -ne 4 ] ; then
   echo "Error in $0: invalid number of arguments $#"
