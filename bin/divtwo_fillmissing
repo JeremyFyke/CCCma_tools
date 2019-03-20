@@ -29,7 +29,7 @@ chmod u+w tmp0
 ncks -A inp2 tmp0
 
 # inp1 = inp1 / inp2 if inp2 > 0.0, otherwise, inp1 = 1e+20
-ncap2 -O -s "where(${inp2}>0.0 && ${inp1}>0.0) ${inp1}=${inp1}/${inp2}; elsewhere ${inp1}=1e+20" tmp0 tmp1
+ncap2 -O -s "where(${inp2}>0.0) ${inp1}=${inp1}/${inp2}; elsewhere ${inp1}=1e+20" tmp0 tmp1
 
 # remove inp2 from output file
 ncks -x -v ${inp2} tmp1 ${pfx}_${out}

@@ -10,11 +10,13 @@
 # make sure this runid is defined in cmip6_experiments.txt
 . $RUNPATH/ncconv/bin/tso.runinfo $@
 
-# limit the maximum output file size to 4GB
-maxsize=$((4*1024*1024*1024))   
+# limit the maximum output file size to 5GB
+maxsize=$((5*1024*1024*1024))   
+
+dirdata=$dirwrk00/$runid/$dirdata
 
 cd $dirdata
-[[ $ctablist ]] || ctablist=$(ls )
+[[ $ctablist ]] || ctablist=$(ls -I 3hr)    #todo: time stamp of 3hr are wrong
 
 for ctab in $ctablist; do
   case $ctab in
@@ -31,7 +33,7 @@ for ctab in $ctablist; do
   variable=$(ls )
 
   for var in $variable; do
-    if [[ -z $varslist || $varslist =~ "$var " ]]; then
+    if [[ -z $varslist || $varslist =~ " $var " ]]; then
       cd $dirdata/$ctab/$var/gn
       verdate=$(ls )
       cd $dirdata/$ctab/$var/gn/$verdate
@@ -86,23 +88,16 @@ for ctab in $ctablist; do
       ##  esac
       ##fi
 
-      if [[ -z $mdh1 ]]; then
-        mdh3=1
-      elif [[ $mdh1 -gt $mdh2 ]]; then
-        mdh3=$((mdh1-mdh2))
-      else
-        mdh3=$((1${mdh1}-mdh2))
-      fi
-
       #todo: how do i know if the first or the last year is missing
       date3=""
       for fnam in $(ls ${fnamtype}*.nc); do
         date1=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f1)
         date2=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f2)
-      
+
+        year1=$(echo $date1|cut -c1-4)
+        year2=$(echo $date2|cut -c1-4)
         #make sure all files have same time stamp pattern
-        if [[ ${date1}-${date2} != [0-9][0-9][0-9][0-9]${mdh1}-[0-9][0-9][0-9][0-9]${mdh2} ]]; then
-          echo ${date1}-${date2} != [0-9][0-9][0-9][0-9]${mdh1}-[0-9][0-9][0-9][0-9]${mdh2} 
+        if [[ ${date1}-${date2} != ${year1}${mdh1}-${year2}${mdh2} ]]; then
           echo ">>> ERROR: $fnam doesn't contain full year data"
           exit
         fi
@@ -110,25 +105,25 @@ for ctab in $ctablist; do
         #check the continuity and submit patch job if some year is missing
         if [[ -n $date3 ]]; then
           if [[ $date3 -gt $date1 ]]; then
-            echo ">>> ERROR: chunk ${date1}-$((date3-mdh3)) is overlapped at: "
-            echo "$dirdata/$ctab/$var/gn/$verdate \n"
+            echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
+            echo "$dirdata/$ctab/$var/gn/$verdate "
             ls -l ${fnamtype}*.nc
             exit
           elif [[ $date3 -lt $date1 ]]; then
-            year1=$(echo $date1|cut -c1-4)
             year3=$(echo $date3|cut -c1-4)
             while [[ $year3 -lt $year1 ]]; do
               tso.callcp $runid $year3 $ctab $var > /dev/null 2>&1
               year3=$((year3+1))
             done
             sleep 3
-            #echo ">>> ERROR: chunk ${date3}-$((date1-mdh3)) is missing at: "
+            #echo ">>> ERROR: chunk ${date3}-${date1} is missing at: "
             #echo "$dirdata/$ctab/$var/gn/$verdate \n"
             #ls -l ${fnamtype}*.nc
             #exit
           fi
         fi
-        date3=$((date2+mdh3))
+        # date3 is next file should have
+        date3=$((year2+1))${mdh1}
       done
 
       #-----------------------------------------
@@ -136,10 +131,9 @@ for ctab in $ctablist; do
       yrend=$(ls ${fnamtype}*.nc|tail -1|cut -d_ -f7|cut -d\- -f2|cut -c1-4)
       yrtot=$((yrend-yrbeg+1)) 
 
-      #concatenated chunks are ended with maxyear-fold or not (don't touch)
+      # following 3D Omon and daily variables are concatenated into 10 years chunks 
       if [[ $freq == mon && $var == @(zooc|so|rsdo|dissicabio|talk|dissic|dissicnat|dissi14cabio|o2|no3|phyn|phyc|chl|thetao|agessc|sf6|obvfsq|cfc12|uo|umo|cfc11|pon|detoc|vo|vmo|wo|wmo) || \
-            $freq == day && $var == @(zg|ta|hur|hus|ua|va|wap|sos|sossq|tos|tossq|siconc|sisnthick|sispeed|sitemptop|sithick|siu|siv) || \
-            $freq == yr && $var == @(pp|sf6) ]]; then
+            $freq == day && $var == @(zg|ta|hur|hus|ua|va|wap|sos|sossq|tos|tossq) ]]; then
         maxyear=$maxyear3D
       else
         maxyear=$maxyear2D
@@ -166,14 +160,13 @@ for ctab in $ctablist; do
 
         #time stamps of split files 
         yr3=$((yr2+1))    #to ensure it has 4 digits. Don't touch!
-        if [[ -z $mdh1 || $mo1 -eq 01 && $mdh2 != *00 ]]; then
+        if [[ -z $mdh1 || $mo1 -eq 01 && $mdh2 == *[03]0 ]]; then
           date3=${yr2}${mdh2}
           date4=${yr3}${mdh1}
         else
-          date3=${yr3}${mdh2}
+          date3=${yr2}${mdh2}
           date4=${yr3}${mdh1}
         fi
-
 
         for fnam in $(ls ${fnamtype}*.nc); do
           date1=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f1)
@@ -214,12 +207,12 @@ for ctab in $ctablist; do
 
         #time stamps of the chunk
         yr3=$((yr2+1))   #to ensure it has 4 digits. Don't touch!
-        if [[ $mo1 -eq 01 && $mdh2 != *00 ]]; then
+        if [[ $mo1 -eq 01 && $mdh2 == *[03]0 ]]; then
           date3=${yr1}${mdh1} 
           date4=${yr2}${mdh2}
         else
           date3=${yr1}${mdh1} 
-          date4=${yr3}${mdh2}
+          date4=${yr2}${mdh2}
         fi
 
         #build file list for each chunk
@@ -237,8 +230,11 @@ for ctab in $ctablist; do
           for fnam in ${fnamlist}; do
             date1=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f1)
             date2=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f2)
+
+            year1=$(echo $date1|cut -c1-4)
+            year2=$(echo $date2|cut -c1-4)
       
-            if [[ ${date1}-${date2} != [0-9][0-9][0-9][0-9]${mdh1}-[0-9][0-9][0-9][0-9]${mdh2} ]]; then
+            if [[ ${date1}-${date2} != ${year1}${mdh1}-${year2}${mdh2} ]]; then
               echo ">>> ERROR: $fnam doesn't contain full year data"
               echo "$dirdata/$ctab/$var/gn/$verdate/$fname \n"
               exit
@@ -246,19 +242,19 @@ for ctab in $ctablist; do
 
             if [[ -n $date3 ]]; then
               if [[ $date3 -gt $date1 ]]; then
-                echo ">>> ERROR: chunk ${date1}-$((date3-mdh3)) is overlapped at: "
+                echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
                 echo "$dirdata/$ctab/$var/gn/$verdate \n"
                 ls -l ${fnamtype}*.nc
                 exit
               elif [[ $date3 -lt $date1 ]]; then
-                echo ">>> ERROR: chunk ${date3}-$((date1-mdh3)) is missing at: "
+                echo ">>> ERROR: chunk ${date3}-${date1} is missing at: "
                 echo "$dirdata/$ctab/$var/gn/$verdate \n"
                 ls -l ${fnamtype}*.nc
                 exit
               fi
             fi
 
-            date3=$((date2+mdh3))
+            date3=$((year2+1))${mdh1}
           done
  
           #construct output filename

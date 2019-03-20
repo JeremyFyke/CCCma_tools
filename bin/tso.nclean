@@ -2,13 +2,13 @@
 #
 #  Author: Yanjun Jiao
 #   Usage: tso.nclean runid [optional yearlist, ctablist, varslist in any orders]
-# Purpose: Clean up NetCDF files on disk 
+# Purpose: Clean up Non-CMIP6 style files 
 #---------------------------------------------------------
 # make sure this runid is defined in cmip6_experiments.txt
 . tso.runinfo $@
 #-------------------------------------------------------
 # usually, nothing needs to be changed beyond this point
-cd $dirdata
+cd $dirwrk00/$runid/$dirdata
 fnamtype=${modid}_${expid}_${ripid}_gn
 
 fnamlist=""
