@@ -44,6 +44,31 @@ def get_conv_key(fl,chunk=None):
         Returns:
             conv_key    (str) : unique conversion key associated with the data inside fl
     """
+    def check_special_case(var,table):
+        """
+            As a result of the CMOR tables sometimes having different 'CMOR Names' and 'out_name',
+            this function was created to handle some special cases. This is required because during the 
+            conversion process, the conversion keys are created using the CMOR name, and thus, if there
+            is a mismatch in the 'CMOR Name' and 'out_name', the 'variable_id' cannot be used  to 
+            create a matching conversion key. 
+
+            Ex. hus7h (CMOR Name) in 6hrPlevPt, is written as 'hus'.
+        """
+        special_cases = {
+                            "hus-6hrPlev"   : "hus4",
+                            "wap-6hrPlev"   : "wap4",
+                            "hus-6hrPlevPt" : "hus7h",
+                            "va-6hrPlevPt"  : "va7h",
+                            "ua-6hrPlevPt"  : "ua7h",
+                            "ta-6hrPlevPt"  : "ta7h",
+                            "zg-6hrPlevPt"  : "zg7h"
+                        }
+        key = "{}-{}".format(var,table)
+        if key in special_cases.keys():
+            return special_cases[key]
+        else 
+            return var
+
     # define table list to override the chunk information
     #   - 3hr is required here because its data has been shifted by 3hrs, and its causing 
     #       the time extracting code to fail to get the right end year
@@ -60,6 +85,9 @@ def get_conv_key(fl,chunk=None):
     runid = vardata.attrs['CCCma_runid']
     table = vardata.attrs['table_id']
     var   = vardata.attrs['variable_id']
+
+    # check for special case of CMOR Name 'out_name' mismatch
+    var = check_special_case(var,table)
 
     # get chunk
     if not chunk:
@@ -173,6 +201,7 @@ def check_delta(fl,conv_key,stored_var_hashes=None,verbose=False):
     try:
         stored_hash_info = stored_var_hashes[conv_key]
     except KeyError:
+        print("No stored hash found for {}".format(conv_key))
         stored_hash_info = {
                                 'hash'          : None,
                             'hash_chng_cmmt'    : None,
