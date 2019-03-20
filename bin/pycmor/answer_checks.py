@@ -3,11 +3,14 @@
         A module built to be used to validate 'answers' coming out of the conversion process.
 
 """
+import argparse
 import xarray as xr
 import numpy as np
 import os
 import subprocess
 import json
+import cftime
+import sys
 
 mod_dir   = os.path.dirname(os.path.realpath(__file__)) 
 hash_file = os.path.join(mod_dir,'continuous_integration','nightly_builds','var_hashes.json')
@@ -27,6 +30,56 @@ def _set_gbl_pycmor_hash():
     
     # navigate back to working directory
     os.chdir(cwd)
+
+def get_conv_key(fl,chunk=None):
+    """
+        Take in a netcdf file return the conversion key associated with it. 
+
+        To-Do: add ability to send in opened dataset.
+
+        Inputs:
+            fl          (str) : name of netcdf file to inspect
+            chunk       (str) : (optional) if given, use this chunk string instead of querying the file for it
+
+        Returns:
+            conv_key    (str) : unique conversion key associated with the data inside fl
+    """
+    # define table list to override the chunk information
+    #   - 3hr is required here because its data has been shifted by 3hrs, and its causing 
+    #       the time extracting code to fail to get the right end year
+    override_chunk = ['fx','3hr']
+
+    try:
+        vardata = xr.open_dataset(fl, decode_times=False)
+    except IOError:
+        err_str  = "answer_checks.calc_hash(): unsupported filetype -> {}.\n ".format(fl)
+        err_str += "Expects a netcdf filename!"
+        raise IOError(err_str)
+
+    # get easy parameters
+    runid = vardata.attrs['CCCma_runid']
+    table = vardata.attrs['table_id']
+    var   = vardata.attrs['variable_id']
+
+    # get chunk
+    if not chunk:
+        if table in override_chunk:
+            print("You didn't provide a chunk string, and {} is in the override chunk list!")
+            print("Setting chunk string to 'unknown_unknown'")
+            chunk = "unknown_unknown"
+        else:
+            cal     = vardata['time'].attrs['calendar']
+            tunits  = vardata['time'].attrs['units']
+            chunk_beg = cftime.num2date(vardata['time'].values[0],tunits,calendar=cal)
+            chunk_end = cftime.num2date(vardata['time'].values[-1],tunits,calendar=cal)
+            chunk = "{}_{}".format(chunk_beg.year,chunk_end.year)
+
+    # build unique conversion key
+    conv_key = "{}-{}-{}-{}".format(var,table,runid,chunk)
+
+    # close and return
+    vardata.close()
+    return conv_key
 
 def write_answers(hash_info,local_file='var_hashes.json',update_hashes=False):
     """
@@ -303,3 +356,71 @@ def check_delta_test(fl,conv_key,verbose=False):
                 else:
                     print("{} test improperly flagged {} perturbation!".format(fnctn.__name__,var))
     orig_vardata.close()
+
+# if ran from the command line
+if __name__ == "__main__":
+
+    #======================================================================
+    # Define simple command line interface for interacting with this module
+    #======================================================================
+    description = "A simple command line interface for interacting with the answer_checks module."
+    description += "\n Currently limited to just calculating the variables hashes of files in a given directory."
+    parser = argparse.ArgumentParser(description=description)
+
+    parser.add_argument("--calc_hashes", metavar="DIRECTORY", action="store",
+                        help=("Calculate the variable hashes for all CMORized netcdf files in the given directory"+
+                              " and store in a local var_hashes.json file. If the code fails to extract a chunk"+
+                              " from a given netcdf file, it tries to use the chunk from a previously insepcted file."+
+                              " This assumes that files in the same directory are from the same chunk. We make this "+
+                              "assumption to handle 'fx' variables."))
+    parser.add_argument("--chunk", metavar="CHUNK", action="store", default=None,
+                        help=("(Optional) Can only be used with '--calc_hashes' and is used to specified a default 'chunk'"+
+                              " string that will be attached to the conversion key for the inspected files, if code fails" +
+                              " to extract one from then netcdf file. This is typically required for 'fx' variables without"+
+                              " any time information"))
+    args = parser.parse_args()
+    # make sure arguments make sense
+    if args.chunk and not args.calc_hashes:
+        print("--chunk can only be used with --calc_hashes!")
+        sys.exit(1)
+
+    # calculate integer hashes for all CMORized netcdf files in the given directory
+    if args.calc_hashes:
+        def_chunk   = args.chunk
+        directory   = args.calc_hashes
+        output_f    = "var_hashes.json"
+
+        # check if local var_hashes.json file exists and warn user of overwriting
+        if os.path.isfile(output_f):
+            print("Warning! A local copy of {} exists!".format(output_f))
+            print("It will be overwritten!")
+            while True:
+                cont = raw_input("Continue? [yes(y)/no(n)]: ")
+                if cont == "yes" or cont == "y":
+                    break
+                elif cont == "no" or cont == "n":
+                    print("..halting")
+                    sys.exit()
+                else:
+                    print("invalid input")
+
+        # initiate hash dicts
+        var_hashes  = {}
+        with open(hash_file,'r') as f:
+            stored_hashes = json.load(f)
+
+        # get hash information for each file
+        files = []
+        chunk = None
+        for r,_,fs in os.walk(directory):
+            for f in fs:
+                if f.endswith(".nc"): 
+                    fl = os.path.join(r,f)
+                    conv_key = get_conv_key(fl,def_chunk)
+                    hash_info,hash_delta = check_delta(fl,conv_key,stored_var_hashes=stored_hashes)
+                    if hash_delta: 
+                        print("Hash delta for {}".format(conv_key))
+                    var_hashes[conv_key] = hash_info
+
+        # write out updated hashes
+        write_answers(var_hashes, output_f)
