@@ -61,12 +61,14 @@ def get_conv_key(fl,chunk=None):
                             "va-6hrPlevPt"  : "va7h",
                             "ua-6hrPlevPt"  : "ua7h",
                             "ta-6hrPlevPt"  : "ta7h",
-                            "zg-6hrPlevPt"  : "zg7h"
+                            "zg-6hrPlevPt"  : "zg7h",
+                            "hfsnthermds-Omon"  : "hfsnthermds2d",
+                            "diftrelo-Oclim"    : "diftrelo2d"
                         }
         key = "{}-{}".format(var,table)
         if key in special_cases.keys():
             return special_cases[key]
-        else 
+        else:
             return var
 
     # define table list to override the chunk information
