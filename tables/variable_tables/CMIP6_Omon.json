@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_20Mar2019_21h53m54sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_20Mar2019_23h44m19sUTC.xlsx", 
     "MIP table": "Omon"
   }, 
   "agessc": {
@@ -4441,7 +4441,7 @@
     "CCCma TS var name": " sophtadv sophtove ", 
     "CCCma diag file": "1m_diaptr", 
     "CCCma units": " pw ", 
-    "CCCma optional deck": "expand_basin_convert.py", 
+    "CCCma optional deck": "expand_basin_convert_2var.py", 
     "CCCma comment": "1. Based on on-the-fly diagnostics which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaptr  = .true., ln_diaznl  = .false., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24. 2. Post-processing: (1) sophtadv - sophtove; (2) unit conversion (*1e+15). ", 
     "CCCma NetCDF comment": "Only available for World Ocean.", 
     "CCCma target vertical grid": null, 
@@ -6097,7 +6097,7 @@
     "CCCma TS var name": "zomsfeiv", 
     "CCCma diag file": "1m_diaptr", 
     "CCCma units": "Sv", 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "expand_basin_convert_msftmzmpa.py", 
     "CCCma comment": "1. Code is revised by DY to add an option to integrate from bottom to surface, and to eliminate zonal mean fields (set ln_diaptr = .true., ln_diaznl = .false., ln_subbas = .true., ln_ptrcomp = .true., nn_fwri = 24). 2. Post-processing: (1) unit conversion (1035 * 1e+6 for LIM; 1026 * 1e+6 for CICE). ", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
