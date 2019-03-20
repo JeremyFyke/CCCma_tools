@@ -27,13 +27,13 @@ def get_options():
 if __name__ == "__main__":
     args = get_options()
     access_cmd = 'access {inp} {pfx}_{inp}.nc'.format(inp = args.inp, pfx =args.pfx)
-    print(args)
+    print(access_cmd)
     subprocess.call(access_cmd,shell=True)
     data = xr.open_dataset(args.inp, decode_times = False)
     ntime, nlines = data['mfo'].shape
     # If all 16 lines are present, assume that all calculations were done correctly
     if nlines == 16:
-        data.to_netcdf(args.out)
+        data.to_netcdf('{}_{}'.format(args.pfx,args.out))
         # Otherwise, Gibraltar is missing and the indexing needs to be reworked
     else:
         # Get all the coordinates, variables, and metadata from the original file
@@ -55,4 +55,5 @@ if __name__ == "__main__":
         data_vars['mfo'] = mfo_var
         outdata = xr.Dataset(data_vars, coords, data.attrs)
         outdata.to_netcdf('{}_{}'.format(args.pfx,args.out))
+        subprocess.call('release {}'.format(args.inp),shell=True)
 

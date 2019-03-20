@@ -26,14 +26,14 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
        Inputs:
           cmortable  (str)          : The CMOR table being used (e.g. 'CMIP6_Omon.json')
           cmorvar    (str)          : The CMOR variable name (e.g. 'thetao')
-          vardata    (xr.dataset)   : Dataset containing all the data in cccts 
+          vardata    (xr.dataset)   : Dataset containing all the data in cccts
           units      (str)          : Units of the data provided in cccts/cccvar (e.g. 'K').
           cccts      (str)          : filename (or fullpath) of the nemo netcdf timeseries
                                     : Note that this is only used to determine the grid stagger
           cccvar     (str)          : The CCCma variable name, as found in the cccts file.
           rowvar     (dict)         : Contains all the columns from the spreadsheet about this variable
           nemo_grid  (xr.dataset)   : Specifies the grid ("mesh_mask") file to use
-          cmor_dims  (list)         : List all the CMOR specified dimensions 
+          cmor_dims  (list)         : List all the CMOR specified dimensions
           positive   (str)          : 'up' or 'down' for fluxes
           user_f     (str)          : filename (or fullpath) of the user json file to be used by cmor
 
@@ -89,7 +89,9 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     # grid information
     dr = nmor_var(vardata, cccts, cccvar, cmor_dims)
     dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var)
-    dr.apply_mask(nemo_grid, misval)
+    # Skip applying the mask if this is a 'basin' diagnostic
+    if dr.field_type != 'basin':
+        dr.apply_mask(nemo_grid, misval)
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Define grid & variable using CMOR table properties
@@ -100,24 +102,29 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
 
     # Define the list containing all the cmor axes ids. This will be appended to before "CMOR writing"
     axes = []
+    cmor.set_table(tables[1]) # the actual CMOR table being used, e.g. Omon
 
-    if dr.has_x:
-        lon_coords = np.mod(dr.vardata.nav_lon.values,360.)
-        x = dr.vardata.x.values
-        ilon = cmor.axis(table_entry= 'i_index',
-                         units= '1', coord_vals=x)
-    if dr.has_y:
+    if dr.has_x and dr.has_y:
+        cmor.set_table(tables[0])
         lat_coords = dr.vardata.nav_lat.values
         y = dr.vardata.y.values
         ilat = cmor.axis(table_entry= 'j_index',
                          units= '1', coord_vals=y)
-    if dr.has_x and dr.has_y:
+        lon_coords = np.mod(dr.vardata.nav_lon.values,360.)
+        x = dr.vardata.x.values
+        ilon = cmor.axis(table_entry= 'i_index',
+                         units= '1', coord_vals=x)
         # Data contains x & y dimensions and grid needs to be defined
         lat_vertices, lon_vertices = dr.calc_vertices(nemo_grid)
         lon_vertices = np.mod(lon_vertices,360)
         grid_id = cmor.grid([ilat, ilon], lat_coords, lon_coords, lat_vertices, lon_vertices)
-
-    cmor.set_table(tables[1]) # the actual CMOR table being used, e.g. Omon
+        cmor.set_table(tables[1])
+    elif dr.has_x:
+        lon_id = cmor.axis(table_entry='longitude',units='degrees_east', coord_vals=dr.vardata.nav_lon.values)
+    elif dr.has_y:
+        lat_bnds = dr.calc_lat_bnds()
+        lat_id = cmor.axis(table_entry='latitude',units='degrees_north', coord_vals=dr.vardata.nav_lat.values,
+                           cell_bounds = lat_bnds)
 
     # Time axis
     if dr.has_t:
@@ -143,7 +150,12 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
 
     # Deal with some special cases
     if 'basin' in cmor_dims:
-        axes.append(cmor.axis(table_entry='basin'))
+        basin_names = [ str(name) for name in coord_tab['axis_entry']['basin']['requested'] ]
+        basin_id = cmor.axis(table_entry='basin', coord_vals = basin_names, units ="")
+        axes.append(basin_id)
+        if dr.has_z:
+            axes.append(idep)
+        axes.append(lat_id)
     if 'oline' in cmor_dims:
         line_names = [ str(name) for name in coord_tab['axis_entry']['oline']['requested'] ]
         axes.append(cmor.axis(table_entry='oline', coord_vals = line_names, units = ""))

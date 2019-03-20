@@ -86,11 +86,13 @@ class nmor_var( object ):
             self.field_type = 'x-section'
         elif not self.has_x and not self.has_y and not self.has_z:
             self.field_type = 'timeseries'
+        elif 'basin' in cmor_dims:
+            self.field_type = 'basin'
         else:
             raise Exception("Ocean variable is not 2d, 3d, y-section, x-section, or timeseries")
 
         # Determine which grid this variable lives on
-        if self.field_type != 'timeseries':
+        if self.field_type not in ['timeseries', 'basin']:
             if self.has_z :
                 self.deduce_horizontal_stagger()
                 self.deduce_vertical_stagger()
@@ -190,7 +192,8 @@ class nmor_var( object ):
             nemo_grid          (xarray data) : Contains nemo grid from mesh_mask file
             misval             (real)        : Missing value to use for masked fields
         """
-        if   self.field_type == 'timeseries':
+        # First check to see if we should return immediately, then proceed to other types
+        if   self.field_type in ['timeseries', 'basin']:
             return self
         elif self.field_type in ['x-section', 'y-section']:
             # We don't have a good way to deal with this other than assuming that 0. is a missing value
@@ -309,6 +312,31 @@ class nmor_var( object ):
             vertices_longitude[i,j,3] = lons[i,   j] - 2*dlon
 
         return vertices_latitude, vertices_longitude
+    def calc_lat_bnds( self ):
+        """
+        Calculate the latitude bounds given a vector of latitudes. The south bound is calculated as halfway between
+        the current latitude and the south cell. The north bound is halfway between the current latitude and the north
+        cell.
+        """
+
+        lat = self.vardata.nav_lat
+        assert len(lat.shape) == 1, "nav_lat should only be one dimension if the field is not 2d"
+        nlat = len(lat)
+        cell_bnds = np.zeros((nlat,2))
+        # Do interior cells first
+        for i in range(1,nlat-1):
+            cell_bnds[i,0] = 0.5*(lat[i-1]+lat[i])
+            cell_bnds[i,1] = 0.5*(lat[i+1]+lat[i])
+        # Now do the southern boundary
+        dy = 0.5*(lat[0]+lat[1])-lat[0]
+        cell_bnds[0,0] = lat[0] - dy
+        cell_bnds[0,1] = 0.5*(lat[0]+lat[1])
+        # Now do the northern boundary
+        dy = lat[-1] - 0.5*(lat[-1]+lat[-2])
+        cell_bnds[-1,0] = lat[-1] + dy
+        cell_bnds[-1,1] = 0.5*(lat[-1]+lat[-2])
+
+        return cell_bnds
 
     def shift_time_origin( self, new_units, new_calendar ):
         """
@@ -349,7 +377,7 @@ class nmor_var( object ):
         self.vardata  = vardata.copy()
         self.set_variable_coords(cmor_dims)
     def __repr__(self):
-        print("has_x: {} has_y: {} has_z: {}".format(self.has_x, self.has_y, self.has_z))
+        print("has_x: {} has_y: {} has_z: {} has_t: {}".format(self.has_x, self.has_y, self.has_z, self.has_t))
         print("depth_var: {} field_type: {} filename: {} hor_stagger: {} ver_stagger: {}".format(self.depth_var, self.field_type, self.filename, self.hor_stagger, self.ver_stagger))
         print(self.vardata)
 
