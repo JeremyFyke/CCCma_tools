@@ -203,8 +203,7 @@ def summarize_pycmor_logs(table, work_dir=os.getcwd(), pycmor_log_dir='pycmor_lo
     # Get detailed log filenames, using json logs if possible and skipping hash delta logs
     jlogs = glob.glob(jlog_gpatt)
     llogs = [ log for log in glob.glob(llog_gpatt) if log.replace(".log",".json") not in jlogs ]
-    for log in llogs:
-        if "hash_deltas" in log: llogs.remove(log)
+    llogs = [ log for log in llogs if "hash_deltas" not in log ]
     logs  = jlogs + llogs
 
     # parse logs 
@@ -316,9 +315,9 @@ if __name__ == '__main__':
     group.add_argument('-t', "--table", metavar="TABLE", action="store",
                         help="provide summary of conversion for a single table")
     group.add_argument('-d', "--check_deltas", metavar="TABLE", action="store", 
-                        help=("check for hash deltas for a given table or ALL tables converted in the current working "+
+                        help=("check for hash deltas for a given table or all tables converted in the current working "+
                               "directory, returning a non-zero exit status if "+
-                              "deltas are noted for a frozen/published variable. Defaults to all tables."))
+                              "deltas are noted for a frozen/published variable. Use '-t all' to check all tables."))
     args=parser.parse_args()
 
     if args.conversion:
