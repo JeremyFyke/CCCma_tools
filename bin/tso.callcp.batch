@@ -6,8 +6,6 @@
 # make sure this runid is defined in cmip6_experiments.txt
 . tso.runinfo $@
 
-cd $dirwrk00
-
 nccv_year=$((nccv_stop-nccv_start+1))
 # The maximum OMP threads can be used are 44 on each ppp node; The maximum memory per node is 256GB
 ompthreads=40
