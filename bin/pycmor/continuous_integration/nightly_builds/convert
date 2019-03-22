@@ -38,7 +38,7 @@ bin/pycmor/config-pycmor
 cd wrk01
 source path_export.sh
 cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/callcp.sh .
-cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/set_published .
+cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/query_cmipdir .
 
 # update variable tables and store them
 cd $NCCONV_DIR/tables
