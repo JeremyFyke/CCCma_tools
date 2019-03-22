@@ -41,16 +41,8 @@ convert-2014-rc3.1-his01:
             - wrk01/path_export.sh
         expire_in: 1 week
     script:
-        - STR_DIR=/space/hall2/sitestore/eccc/crd/ccrn/users/rcs001/pycmor_nightly_build
-        - cd $STR_DIR ; [ -d "CMIP6" ] && rm -rf CMIP6 ; cd -
-        - BLD_DIR=${STR_DIR}/`date +%Y-%m-%d`
-        - bin/pycmor/config-pycmor
-        - cp bin/pycmor/continuous_integration/nightly_builds/*.sh ./wrk01/
-        - cd wrk01
-        - source path_export.sh
-        - ./update_store_tables.sh ${BLD_DIR}
-        - ./callcp.sh
-        - ./store_wrk_dir.sh ${BLD_DIR}
+        - git merge origin/pycmor
+        - bin/pycmor/continuous_integration/nightly_builds/convert
     only:
         - triggers
 
