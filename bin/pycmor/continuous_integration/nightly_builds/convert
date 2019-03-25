@@ -11,18 +11,14 @@ set -ex
 #   4. checks if any new variables have been moved to the FINAL directory, 
 #       and setting there status to 'frozen' in the stored 'var_hashes.json' 
 #       file.
+#
+#   Note: Environment variables are inherited when nb_config.sh is sourced
 #   
 #   Clint Seinen 2019-03-19
 
-#==========================================
-# Define vars and setup storage directories
-#==========================================
-#NB_STRG_DIR=${RUNPATH}/pycmor_nightly_build # Storage directory for ALL builds
-NB_STRG_DIR=/space/hall2/sitestore/eccc/crd/ccrn/users/rcs001/pycmor_nightly_build  # Storage directory for ALL builds
-BLD_DIR=${NB_STRG_DIR}/`date +%Y-%m-%d`                             # Build specific storage directory
-NB_SCRPT_DIR=bin/pycmor/continuous_integration/nightly_builds       # Location of nighlty build scripts, with in the ncconv repo
-CMIP6_FINAL_DIR=/space/hall2/sitestore/eccc/crd/CMIP6/final/CMIP6   # Location of finalized/published vars
-
+#===========================
+# Set up storage directories
+#===========================
 # Make sure storage directory exists
 [ -d "$NB_STRG_DIR" ] || mkdir $NB_STRG_DIR
 
@@ -69,7 +65,8 @@ done
 
 # commit/push any changes in "frozen" status
 if [ ! -z "$updated_vars" ]; then
+    git config --local user.name "Nightly Build Runner"
     git add $HASH_FILE
     git commit -m "Set frozen = True for $updated_vars"
-    git push origin nightly-build-updates
+    git push $NCCONV_REPO $NB_BRANCH
 fi
