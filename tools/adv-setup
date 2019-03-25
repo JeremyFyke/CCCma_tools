@@ -162,6 +162,8 @@ else
     # In this case, we simply softlink CCRNSRC to another location.
     # Not really great for reproducibility, but sensible for ensembles.
     ln -s ${CANESM_SRCLNK}/* .
+    rm generic
+    cp -rp ${CANESM_SRCLNK}/generic .
 fi
 
 cd $CCRNSRC/CanESM
@@ -214,9 +216,7 @@ HPFX_RUNLOG_DIR="/home/scrd104/public_html/canesm-run-logs"; export HPFX_RUNLOG_
     # set TOPDOG=off by default
     echo "export TOPDOG=off" >> $WRK_DIR/env_setup_file
 
-if  [ -z "$CANESM_SRCLNK" ]; then
     ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
-fi
 
 #else
 #    bail "Expected $CCRNSRC/generic/raw_env_setup_file file is missing!"
