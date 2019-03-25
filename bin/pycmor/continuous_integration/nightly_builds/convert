@@ -68,7 +68,7 @@ for f in $files; do
 done
 
 # commit/push any changes in "frozen" status
-if [ -z "$updated_vars" ]; then
+if [ ! -z "$updated_vars" ]; then
     git add $HASH_FILE
     git commit -m "Set frozen = True for $updated_vars"
     git push origin nightly-build-updates
