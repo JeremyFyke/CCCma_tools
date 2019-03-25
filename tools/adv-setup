@@ -257,11 +257,11 @@ esac
 
 # Do some substitutions like inserting RUNID and the path to source
 # in make_job
-sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$CCRNSRC/generic/env_setup_file:" ${WRK_DIR}/make_job_${CANESM_RUNID}
+sed -i "s:REPLACEMENT_PATH_TO_SOURCE:${WRK_DIR}/env_setup_file:" ${WRK_DIR}/make_job_${CANESM_RUNID}
 sed -i "s/JOBDESC=\".*_base:\(.*\)\"/JOBDESC=\"basefile_${CANESM_RUNID}:\1\"/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
 
 # in compile script
-sed -i "s:REPLACEMENT_PATH_TO_SOURCE:$CCRNSRC/generic/env_setup_file:" ${WRK_DIR}/compile_${CANESM_RUNID}
+sed -i "s:REPLACEMENT_PATH_TO_SOURCE:${WRK_DIR}/env_setup_file:" ${WRK_DIR}/compile_${CANESM_RUNID}
 
 # in canesm.cfg
 sed -i "s/^runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/canesm.cfg
