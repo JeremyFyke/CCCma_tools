@@ -84,7 +84,7 @@ mkdir -p -m 1755 ${CCRNSRC}
 # 2. Copy repositories from tmp /clone location
 
 #echo "about to clone"
-#cd $CCRNSRC
+cd $CCRNSRC
 
 if  [ -z "$CANESM_SRCLNK" ]; then
     # CANESM_SRCLNK is not defind. Go ahead
