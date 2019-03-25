@@ -214,7 +214,10 @@ HPFX_RUNLOG_DIR="/home/scrd104/public_html/canesm-run-logs"; export HPFX_RUNLOG_
     # set TOPDOG=off by default
     echo "export TOPDOG=off" >> $WRK_DIR/env_setup_file
 
-#    ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
+if  [ -z "$CANESM_SRCLNK" ]; then
+    ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
+fi
+
 #else
 #    bail "Expected $CCRNSRC/generic/raw_env_setup_file file is missing!"
 #fi
