@@ -237,8 +237,9 @@ esac
 
 [ -s ${CONFIG_PATH}/COMMON/make_merged_diag_deck ] && cp ${CONFIG_PATH}/COMMON/make_merged_diag_deck ${WRK_DIR}/make_merged_diag_deck          || bail "Could not extract make_merged_diag_deck"
 [ -s ${CONFIG_PATH}/COMMON/plotmix_job           ] && cp ${CONFIG_PATH}/COMMON/plotmix_job           ${WRK_DIR}/plotmix_job_${CANESM_RUNID}    || bail "Could not extract plotmix_job"
-[ -s ${CONFIG_PATH}/COMMON/PHYS_PARM             ] && cp ${CONFIG_PATH}/COMMON/PHYS_PARM             ${WRK_DIR}/PHYS_PARM_${CANESM_RUNID}      || bail "Could not extract PHYS_PARM"
-[ -s ${CONFIG_PATH}/COMMON/INLINE_DIAG_NL        ] && cp ${CONFIG_PATH}/COMMON/INLINE_DIAG_NL        ${WRK_DIR}/INLINE_DIAG_NL_${CANESM_RUNID} || bail "Could not extract INLINE_DIAG_NL"
+# SK: do no copy PHYS_PARM and INLINE_DIAG_NL to the run directory not to confuse users with multiple copies of these files (in the run directory and in $RUNPATH).
+#[ -s ${CONFIG_PATH}/COMMON/PHYS_PARM             ] && cp ${CONFIG_PATH}/COMMON/PHYS_PARM             ${WRK_DIR}/PHYS_PARM_${CANESM_RUNID}      || bail "Could not extract PHYS_PARM"
+#[ -s ${CONFIG_PATH}/COMMON/INLINE_DIAG_NL        ] && cp ${CONFIG_PATH}/COMMON/INLINE_DIAG_NL        ${WRK_DIR}/INLINE_DIAG_NL_${CANESM_RUNID} || bail "Could not extract INLINE_DIAG_NL"
 
 [ -s ${CONFIG_PATH}/COMMON/tapeload_rs           ] && cp ${CONFIG_PATH}/COMMON/tapeload_rs           ${WRK_DIR}/tapeload_rs_${CANESM_RUNID} || echo "Could not extract tapeload_rs"
 
