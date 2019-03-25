@@ -162,7 +162,7 @@ else
     # In this case, we simply softlink CCRNSRC to another location.
     # Not really great for reproducibility, but sensible for ensembles.
     ln -s ${CANESM_SRCLNK}/* .
-    rm generic
+    rm -rf generic
     cp -rp ${CANESM_SRCLNK}/generic .
 fi
 
