@@ -83,8 +83,8 @@ mkdir -p -m 1755 ${CCRNSRC}
 ########################################################################
 # 2. Copy repositories from tmp /clone location
 
-echo "about to clone"
-cd $CCRNSRC
+#echo "about to clone"
+#cd $CCRNSRC
 
 if  [ -z "$CANESM_SRCLNK" ]; then
     # CANESM_SRCLNK is not defind. Go ahead
@@ -162,8 +162,7 @@ else
     # In this case, we simply softlink CCRNSRC to another location.
     # Not really great for reproducibility, but sensible for ensembles.
     ln -s ${CANESM_SRCLNK}/* .
-    rm -rf generic
-    cp -rp ${CANESM_SRCLNK}/generic .
+    rm -f generic/env_setup_file
 fi
 
 cd $CCRNSRC/CanESM
