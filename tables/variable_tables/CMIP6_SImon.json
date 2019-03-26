@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_20Mar2019_23h44m19sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_26Mar2019_17h58m46sUTC.xlsx", 
     "MIP table": "SImon"
   }, 
   "sfdsi": {
@@ -229,7 +229,7 @@
     "CCCma TS var name": " soicecov ", 
     "CCCma diag file": "1m_icemod", 
     "CCCma units": "1", 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "mltby100_ocn", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
