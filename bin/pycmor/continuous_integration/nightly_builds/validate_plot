@@ -1,0 +1,56 @@
+#!/bin/bash
+set -e
+# This script gets ran as part of the 'create_validate_plots' stage of the 
+# nightly build ci pipeline.
+#
+# The environment variables are inherited from nb_config.sh
+
+NCCONV_DIR=`pwd`
+source activate val-env     # required to get jinja2 package
+
+#=======================
+# Setup validate scripts
+#=======================
+# clone/update the validate repo and 
+if [ ! -d "$VALIDATE_DIR" ]; then
+    git clone $VALIDATE_REPO --branch $VALIDATE_BRANCH --single-branch $VALIDATE_DIR
+else
+    cd $VALIDATE_DIR
+    git checkout $VALIDATE_BRANCH
+    git fetch 
+    git pull
+fi
+
+# set the mass plot config settings
+cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/validate_cfg.py ${VALIDATE_DIR}/cmip6/batch_plotting/config.py
+
+#=================================
+# Create working directory and run
+#=================================
+if [ ! -d "$VALIDATE_WRKDIR" ]; then
+    mkdir $VALIDATE_WRKDIR
+    cd $VALIDATE_WRKDIR
+else
+    cd $VALIDATE_WRKDIR
+    rm -rf *
+fi
+
+# launch jobs, storing jobids in a space delimited list
+jobids=`python ${VALIDATE_DIR}/cmip6/batch_plotting/launch_verification_batches.py -f $VALIDATE_VARLST -vp $NB_STRG_DIR --silent`
+jobids=`echo $jobids` # get rid of newline characters, else itll mess with the monitoring loops
+
+#=============
+# Monitor Jobs
+#=============
+echo "Monitoring plotting jobs.."
+until [ "$jobsrunning" == "0" ] ; do
+    sleep 30
+    jobsrunning=0
+
+    # check each jobid, if one is running, flip switch back to 1
+    for jobid in $jobids; do 
+        echo $jobid
+        jobst -u $(whoami) | grep -F "$jobid" >> /dev/null 2>&1 && jobsrunning=1 || :
+    done
+done
+echo "Plot jobs completed!"
