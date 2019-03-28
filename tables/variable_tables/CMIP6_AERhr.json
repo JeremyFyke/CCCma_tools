@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_04Mar2019_21h46m43sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_26Mar2019_17h58m46sUTC.xlsx", 
     "MIP table": "AERhr"
   }, 
   "ps": {
@@ -14,7 +14,7 @@
     "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
-    "CCCma comment": null, 
+    "CCCma comment": "ML to add PSHR  in Pa similar to our other HF fields.", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -158,7 +158,7 @@
     "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
-    "CCCma comment": null, 
+    "CCCma comment": "ML to add STHR in deg K similar to our other HF fields.", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 

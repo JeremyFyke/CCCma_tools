@@ -1,0 +1,72 @@
+#!/bin/bash
+set -ex
+#   This script should be ran before the conversion is launched in the convert stage of
+#   the nightly build pipeline. This script does the following.
+# 
+#   1. cleans and sets up a new output directory, in addition to setting 
+#       up a directory to contain the logs/variable tables for this build.
+#   2. configures a pycmor working directory, and sets up the environment.
+#   3. updates the variable tables to match the current version of the 
+#       CCCma-CMOR table spreadsheet, and store them in the build directory.
+#   4. checks if any new variables have been moved to the FINAL directory, 
+#       and setting there status to 'frozen' in the stored 'var_hashes.json' 
+#       file.
+#
+#   Note: Environment variables are inherited when nb_config.sh is sourced
+#   
+#   Clint Seinen 2019-03-19
+
+#===========================
+# Set up storage directories
+#===========================
+# Make sure storage directory exists
+[ -d "$NB_STRG_DIR" ] || mkdir $NB_STRG_DIR
+
+# Clean output directory and make build directory
+[ -d "${NB_STRG_DIR}/CMIP6" ] && rm -rf ${NB_STRG_DIR}/CMIP6
+[ -d "$BLD_DIR" ] && rm -rf $BLD_DIR
+mkdir $BLD_DIR
+
+#=====================================
+# set up working directory/environment
+#=====================================
+bin/pycmor/config-pycmor
+cd wrk01
+source path_export.sh
+cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/callcp.sh .
+cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/query_cmipdir .
+
+# update variable tables and store them
+cd $NCCONV_DIR/tables
+python get_ggle_ss.py
+cp -rf variable_tables ${BLD_DIR}/
+cd -
+
+# update published list to reflect that in the FINAL directory
+HASH_FILE=${NCCONV_DIR}/${NB_SCRPT_DIR}/var_hashes.json
+updated_vars=`query_cmipdir $CMIP6_FINAL_DIR -q -u -f $HASH_FILE`
+
+#===================
+# Execute conversion 
+#===================
+./callcp.sh
+
+#========================================================================
+# Store working directory and commit/push any updates to published status
+#========================================================================
+# store working directory
+STRD_WRK_DIR=${BLD_DIR}/work_dir
+LNKD_OUTPUT_DIR=`echo ${NB_STRG_DIR##*/}`
+mkdir $STRD_WRK_DIR
+files=`ls | grep -v "\<input\>" | grep -v "$LNKD_OUTPUT_DIR"`   # ignore input dir and linked output directory
+for f in $files; do
+    cp -rL $f ${STRD_WRK_DIR}/
+done
+
+# commit/push any changes in "frozen" status
+if [ ! -z "$updated_vars" ]; then
+    git config --local user.name "Nightly Build Runner"
+    git add $HASH_FILE
+    git commit -m "Set frozen = True for $updated_vars"
+    git push $NCCONV_REPO $NB_BRANCH
+fi

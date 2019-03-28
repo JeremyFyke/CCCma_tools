@@ -18,9 +18,12 @@
 
     -Check that the provided cmorvars are valid and exist in at least one of the tables.
 """
-import argparse, traceback
-import table_utils as tu
+import json
+import argparse
+import traceback
 import sys
+import table_utils as tu
+import answer_checks as ac
 
 # Add command line arguements
 parser = argparse.ArgumentParser()
@@ -36,21 +39,35 @@ parser.add_argument("-d", "--vtabdir",  type=str,
                         help="Fullpath to variable json tables")
 parser.add_argument("-k", "--chunk",    type=str, 
                         help="Time chunk, yyyy_yyyy")
-parser.add_argument("-m", "--nemo_mesh_file", type=str, 
-                        help="NEMO mesh mask file",default='nemo_mesh_mask_rc3.nc')
+parser.add_argument("-m", "--nemo_mesh_file", type=str, default='nemo_mesh_mask_rc3.nc',
+                        help="NEMO mesh mask file")
 parser.add_argument("-L", "--cmorvarlogs", 
                         help="Activates individual variable logs for CMOR output",
                         dest='use_cmorvar_logs', action='store_true', default=False)
-parser.add_argument("-o", "--outpath", type=str, 
-                        help="Output dir for CMORized netcdf files (if given, overrides 'outpath' in cccma_user_input.json)", default='output')
-parser.add_argument("-v", "--version", type=str, 
-                        help="Final component of output path, indicating the version of the data", default='version')
+parser.add_argument("-o", "--outpath", type=str, default='output',
+                        help="Output dir for CMORized netcdf files (if given, overrides 'outpath' in cccma_user_input.json)")
+parser.add_argument("-v", "--version", type=str, default='version',
+                        help="Final component of output path, indicating the version of the data")
 parser.add_argument("--prod", action='store_true', default=False, 
                         help=("make pycmor run conversion if 'production' mode. As of 2019-03-04, this only controls the presence "+
                               " a disclaimer in the resulting meta data."))
 parser.add_argument('--test_compliance', action='store_true', default=False, 
-                        help='make pycmor test each successfully converted file for ESGF compliance. Note: This significantly slows down the conversion process if used')
+                        help=('make pycmor test each successfully converted file for ESGF compliance. ' +
+                              'Note: This significantly slows down the conversion process if used'))
+parser.add_argument('--check_deltas', action='store_true', default=False,
+                        help=('calculate array checksums for the converted files and compare them to those stored in '+
+                              'bin/pycmor/continuous_integration/nightly_builds, throwing an error if a published vars hash has changed. '+
+                              'Regardless if hashes change or not, using this flag creates a var_hashes.json file in the '+
+                              'working directory. See --append_hashes if you wish to append to this file instead of creating '+
+                              'a new one.'))
+parser.add_argument('--update_hashes', action='store_true',default=False,
+                        help=('if --check_deltas is used in conjunction with this flag, when writing the var_hashes.json file '+
+                              'pycmor will update it, instead of creating a clean one.'))
 args = parser.parse_args()
+
+# check for sensible flags
+if args.update_hashes and not args.check_deltas:
+    print("Warning: '--update_hashes' must be used in conjunction with '--check_deltas'. Ignoring flag...")
 
 # Split the space-separated cmor table and variable input strings into lists
 ctable_list = args.ctables.split(' ')
@@ -61,8 +78,8 @@ for tab in ctable_list:
     print("Processing CMOR table: {}".format(tab))
     try: 
         tab_dat = tu.get_vartab(args.vtabdir, tab)
-        tu.convert_table(tab_dat, args.runid, tab, args.chunk,cvars_list, 
-                            args.nemo_mesh_file, use_cmorvar_logfile=args.use_cmorvar_logs, 
+        tu.convert_table(tab_dat, args.runid, tab, args.chunk,cvars_list, args.nemo_mesh_file, 
+                            use_cmorvar_logfile=args.use_cmorvar_logs, check_deltas=args.check_deltas,
                             test_compliance=args.test_compliance, production=args.prod,
                             outpath=args.outpath, version=args.version)
     except Exception as exc:
@@ -76,3 +93,7 @@ if cvars_list:
     for var in cvars_list:
         if var not in tu.user_req_vars_in_tables:
             print("\nWarning.. user requested var '{}' not found in any of the requested tables ({})".format(var," ".join(ctable_list)))
+
+# dump calculated variable hash to json file
+if args.check_deltas:
+    ac.write_answers(tu.var_hashes, update_hashes=args.update_hashes)
