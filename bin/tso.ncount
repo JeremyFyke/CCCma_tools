@@ -7,15 +7,20 @@
 # make sure this runid is defined in cmip6_experiments.txt
 . tso.runinfo $runid
 
-cd $dirwrk00/$dirdata
+cd $dirwrk00/$runid/$dircmip6
 [[ $ctablist ]] || ctablist=$(ls )
 
 for ctab in $ctablist; do
   variable=$(ls $ctab)
   for var in $variable; do
-    if [[ -z $varslist || $varslist =~ " $var " ]]; then
+    if [[ -z $varslist || " $varslist " =~ " $var " ]]; then
       size=$(ls -l $ctab/$var/gn/$version/*.nc |awk -F" " 'BEGIN { sum=0 } { sum+=$5 } END { printf "%d\n", sum/1024/1024/1024 }')
-      printf "%10s%25s%5d%10.1f GB\n" $ctab $var $(ls $ctab/$var/gn/$version/*.nc|wc -l) ${size}
+      fnum=$(ls $ctab/$var/gn/$version/*.nc|wc -l) 
+      if [[ $fnum = $((nccv_stop-nccv_start+1)) ]]; then
+        printf "%10s%25s%5d  %10.1f GB\n" $ctab $var $fnum ${size}
+      else
+        printf "%10s%25s%5d x%10.1f GB\n" $ctab $var $fnum ${size}
+      fi
     fi
   done
 done

@@ -13,18 +13,18 @@ echo '
 
 [[ "$BATCH_MPI_CPUS" ]] || OMP_NUM_THREADS=20   #threads for interactive jobs on headnode
 
-cd $dirwrk00/$dirdata
+cd $dirwrk00/$runid/$dircmip6
 
 #todo: for the moment, do not concatenate 3hr, the time-stamp of filename was wrong
 [[ $ctablist ]] || ctablist=$(ls -I fx -I Ofx -I 3hr)
 
 nth=0
 for ctab in $ctablist; do
-  cd $dirwrk00/$dirdata/$ctab
+  cd $dirwrk00/$runid/$dircmip6/$ctab
   variable=$(ls )
 
   for var in $variable; do
-    if [[ -z $varslist || $varslist =~ " $var " ]]; then
+    if [[ -z $varslist || " $varslist " =~ " $var " ]]; then
       (tso.ncat $runid $ctab $var)&
       nth=$((nth+1))
       [[ $((nth%OMP_NUM_THREADS)) -eq 0 ]] && wait
