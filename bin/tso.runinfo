@@ -65,7 +65,7 @@ if [[ $# -ge 2 ]]; then
   done
 fi
 
-[[ " $ctablist " =~ " Omon " && " $varslist " =~ " siconc " ]] && version=v20190326
+[[ " $ctablist " =~ " SImon " && " $varslist " =~ " siconc " ]] && version=v20190326
 
 TRUE_HOST=${TRUE_HOST:=$CMCFEDEST}
 [[ $TRUE_HOST == *$hpcmach ]] || { echo " ERROR: Your host machine is not hpcmach=$hpcmach"; exit; }
