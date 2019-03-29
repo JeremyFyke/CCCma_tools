@@ -95,8 +95,8 @@ else
    CCRNSRC=${RUNID_ROOT}/code_diag_$CANESM_DFFSFX ; export CCRNSRC
 
    # Create a new WRKDIR
-   [ ! -d "diag-$CANESM_DFFSFX" ]  && mkdir -p diag-$CANESM_DFFSFX || bail "diag-$CANESM_DFFSFX already exists!"
-   export WRK_DIR=${WRK_DIR}/diag-${CANESM_DFFSFX}
+   [ ! -d "${CANESM_RUNID}_${CANESM_DFFSFX}" ]  && mkdir -p ${CANESM_RUNID}_${CANESM_DFFSFX} || bail "diag-$CANESM_DFFSFX already exists!"
+   export WRK_DIR=${WRK_DIR}/${CANESM_RUNID}_${CANESM_DFFSFX}
 fi
 
 mkdir -p -m 1755 ${CCRNSRC}

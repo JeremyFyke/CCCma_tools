@@ -177,7 +177,6 @@ if [[ "$HOST" == *"mom"* ]] ; then
         [[ $? -eq 1 ]] && pushfail="yes"
 else
     git commit -m "$CMMT_MSG" || printf "Nothing to update... \n"
-    echo "git push origin $CFG_BRANCH"
     git push origin $CFG_BRANCH || pushfail="yes"
 
 fi
