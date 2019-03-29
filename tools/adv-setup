@@ -51,7 +51,7 @@ export HOME_ORDS=$ORDS_ROOT/$USER
 # RUNID_ROOT is the "runtime directory" where the source will be placed.
 RUNID_ROOT="$HOME_ORDS/${CANESM_RUNID}" ; export RUNID_ROOT
  
-if [ -z "$CANESM_DIAGSFX" ]; then
+if [ -z "$CANESM_DFFSFX" ]; then
 # Only if this is a run setup, not a diagnostic setup
 
     # Create RUNPATH dirs for this RUNID where data goes on disk on Backend and Frontend (FE)
@@ -92,11 +92,11 @@ else
 
    # Define a new CCRNSRC for the future diagnostics code
    [ ! -d "$RUNID_ROOT/." ]  && bail "Cannot find $RUNID_ROOT, which should be there to do diagnostics on an existing run"
-   CCRNSRC=${RUNID_ROOT}/code_diag_$CANESM_DIAGSFX ; export CCRNSRC
+   CCRNSRC=${RUNID_ROOT}/code_diag_$CANESM_DFFSFX ; export CCRNSRC
 
    # Create a new WRKDIR
-   [ ! -d "diag-$CANESM_DIAGSFX" ]  && mkdir -p diag-$CANESM_DIAGSFX || bail "diag-$CANESM_DIAGSFX already exists!"
-   export WRK_DIR=${WRK_DIR}/diag-${CANESM_DIAGSFX}
+   [ ! -d "diag-$CANESM_DFFSFX" ]  && mkdir -p diag-$CANESM_DFFSFX || bail "diag-$CANESM_DFFSFX already exists!"
+   export WRK_DIR=${WRK_DIR}/diag-${CANESM_DFFSFX}
 fi
 
 mkdir -p -m 1755 ${CCRNSRC}
@@ -229,6 +229,7 @@ HPFX_RUNLOG_DIR="/home/scrd104/public_html/canesm-run-logs"; export HPFX_RUNLOG_
     echo "HPFX_RUNLOG_DIR=${HPFX_RUNLOG_DIR} ; export HPFX_RUNLOG_DIR" >> $WRK_DIR/env_setup_file
     echo "DIAGJOB_SFX=`date "+%j%H%M%S"`$$ ; export DIAGJOB_SFX" >> $WRK_DIR/env_setup_file
     echo "CANESM_CMIP=$CANESM_CMIP ; export CANESM_CMIP" >> $WRK_DIR/env_setup_file
+    echo "CANESM_DFFSFX=${CANESM_DFFSFX}; export CANESM_DFFSFX" >> $WRK_DIR/env_setup_file
     cat $CCRNSRC/generic/raw_env_setup_file >> $WRK_DIR/env_setup_file
 #    mv $WRK_DIR/env_setup_file $WRK_DIR
 
@@ -334,6 +335,9 @@ echo 'CanDIAG:' $CANDIAG_SHA1 >> .setup-canesm.log
 echo 'CanCPL:' $CANCPL_SHA1 >> .setup-canesm.log
 echo 'CanNEMO:' $CANNEMO_SHA1 >> .setup-canesm.log
 echo 'CCCma_tools:' $CANTOOLS_SHA1 >> .setup-canesm.log
+if [ ! -z "$CANESM_DFFSFX" ]; then
+    echo "CanESM DFF suffix:" $CANESM_DFFSFX >> .setup-canesm.log
+fi
 
 ### WRITE TO RUNS DB
 datef=`date +"%Y-%m-%d %T"`
@@ -346,10 +350,19 @@ sqlite3 /home/scrd104/dbs/setup-canesm.db  << EOF
 EOF
 
 ### Initiate .${runid}-log.db
-log_db="$CCRNSRC/../${runid}-log.db"
-if [ ! -f $log_db ]; then
-    touch $log_db
-    sqlite3 $log_db "CREATE TABLE events (Date VARCHAR, Event VARCHAR, Config_SHA1 VARCHAR, CanESM_SHA1 VARCHAR, Production VARCHAR)"
+#LOG_DB="$CCRNSRC/../${runid}-log.db"
+if [ -z "CANESM_DFFSFX" ]; then
+    LOG_DB="$CCRNSRC/../${CANESM_RUNID}-log.db"
+    CFG_BRANCH="${CANESM_RUNID}"
+else
+    LOG_DB="$CCRNSRC/../${CANESM_RUNID}_${CANESM_DFFSFX}-log.db"
+    CFG_BRANCH="${CANESM_RUNID}_${CANESM_DFFSFX}"
+fi
+
+
+if [ ! -f $LOG_DB ]; then
+    touch $LOG_DB
+    sqlite3 $LOG_DB "CREATE TABLE events (Date VARCHAR, Event VARCHAR, Config_SHA1 VARCHAR, CanESM_SHA1 VARCHAR, Production VARCHAR)"
 fi
 
 ### Define config files and initiate repo, hard copying in the files from the WRK_DIR
@@ -363,8 +376,8 @@ git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git --branch master 
 
 # create branch and override existing remote branch 
 cd $config_repo
-git checkout -b $CANESM_RUNID || bail "Failed to create config repo branch for this runid"
-git push --force -u origin $CANESM_RUNID || bail "Failed to push config repo!"
+git checkout -b $CFG_BRANCH || bail "Failed to create config repo branch for this runid"
+git push --force -u origin $CFG_BRANCH || bail "Failed to push config repo!"
 cd $WRK_DIR
 
 # copy config files into config repo
@@ -380,8 +393,8 @@ printf "### List of Changes/Interventions\n\n" >> README.md
 rm -f ${config_repo}/README.md && cp README.md ${config_repo}/README.md
 
 ### Setup hpfx runlog directory and add entry into hpfx runlist
-hpfx_rnlg_dir="${HPFX_RUNLOG_DIR}/${CANESM_RUNID}"
-hpfx_rnlst_entry="<TR><TD>${CANESM_RUNID}</TD><TD>${datef}</TD></TR>"
+hpfx_rnlg_dir="${HPFX_RUNLOG_DIR}/${CFG_BRANCH}"
+hpfx_rnlst_entry="<TR><TD>${CFG_BRANCH}</TD><TD>${datef}</TD></TR>"
 if [ ! -d $hpfx_rnlg_dir ] ; then
     # make runid directory
     mkdir -p $hpfx_rnlg_dir || bail "Failed to create the runlog hpfx directory : $hpfx_rnlg_dir"
@@ -394,7 +407,7 @@ if [ ! -d $hpfx_rnlg_dir ] ; then
     echo "$hpfx_rnlst_entry" >> ${HPFX_RUNLOG_DIR}/runlist
 else
     # replace existing runlist entry with updated date
-    entry_id="<TR><TD>${CANESM_RUNID}</TD>"
+    entry_id="<TR><TD>${CFG_BRANCH}</TD>"
     grep -F "$entry_id" ${HPFX_RUNLOG_DIR}/runlist >> /dev/null || present="no"     # check if identifier is present in the runlist
     if [ "$present" = "no" ] ; then
         echo "adding new entry to hpfx runlist.."

@@ -44,7 +44,14 @@ EVENT=$1 ; shift
 CFG_FILES2UPDATE=$@
 
 #----------------- define important vars
-LOG_DB="$CCRNSRC/../${RUNID}-log.db"
+if [ -z "CANESM_DFFSFX" ]; then
+    LOG_DB="$CCRNSRC/../${RUNID}-log.db"
+    CFG_BRANCH="${RUNID}"
+else
+    LOG_DB="$CCRNSRC/../${RUNID}_${CANESM_DFFSFX}-log.db"
+    CFG_BRANCH="${RUNID}_${CANESM_DFFSFX}"
+fi
+
 SRC_DIR="$CCRNSRC/CanESM"
 LOG_F=".setup-canesm.log"
 FILES2UPDATE="README.md env_setup_file $LOG_F $CFG_FILES2UPDATE"
