@@ -30,6 +30,8 @@
 #                    The effect of "cmip=1" is to alter DATAPATH_DB setting to target "cmip6" subset instead of the default database
 #                    for runs on Hare/Brooks. 
 #   srclnk=path   ...for ensembles, softlink to CCRNSRC code, rather than cloning individual repositories. NOT RECOMMENDED.
+#   diagff_sfx=SFX  ...specify this to setup a diagnostics only directory, to do "diagnostics from the future" for an existing run. SFX
+#                    will be used to name the directory and some path locations, and a unique config directory/branch.
 #
 # Examples:
 #     Setup an AMIP development run off gitlab with RUNID=XXX:
@@ -100,7 +102,10 @@ CANESM_CMIP=0 ; export CANESM_CMIP
 
 # No linking by default. If specified, will link to code
 # instead of cloning repositories.
-CANESM_SRCLNK=''
+export CANESM_SRCLNK=''
+
+# diag_sfx defines if this is a future diagnostics only setup
+export CANESM_DFFSFX=''
 
 export ALL=0
 export COMPILE=0
@@ -137,6 +142,7 @@ for arg in "$@"; do
             config) CANESM_CONFIG="$val" ;;      # name of subdir in which config lives
             cmip) CANESM_CMIP="$val" ;;          # run type ( 1 for production, 0 for development)
             srclnk) CANESM_SRCLNK="$val" ;;      # location to link ccrnsrc from
+        diagff_sfx) CANESM_DFFSFX="$val" ;;      # name of "future diagnostics" directory suffix
                  *) bail "Invalid command line arg --> $arg <--" ;;
          esac
          ;;
@@ -148,6 +154,7 @@ done
 [ -z "$CANESM_VER" ] && bail "A commit SHA1, tag or branch of the 'CanESM(5) repository' is required in the 'ver' field on the command line." || export CANESM_VER
 [ -z "$CANESM_REPO" ] && bail "The source repository name is missing." || export CANESM_REPO
 [ -z "$CANESM_CONFIG" ] && bail "You must specify one of: ver=ESM or ver=AMIP" || export CANESM_CONFIG
+export CANESM_DFFSFX
 
 # Print a message to make people feel fuzzy
 printf "\n\n \t *** SETUP-CANESM *** \n\n \t Attempting to setup your run ${CANESM_RUNID}...\n"
