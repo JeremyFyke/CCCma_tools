@@ -172,14 +172,16 @@ if [[ "$HOST" == *"mom"* ]] ; then
     ssh $HDNODE "
         cd $CFG_REPO 
         git commit -m \"$CMMT_MSG\" || printf \"Nothing to update.. \n\"
-        git push origin $RUNID || exit 1
+        git push origin $CFG_BRANCH || exit 1
         "
         [[ $? -eq 1 ]] && pushfail="yes"
 else
     git commit -m "$CMMT_MSG" || printf "Nothing to update... \n"
-    git push origin $RUNID || pushfail="yes"
-fi
+    echo "git push origin $CFG_BRANCH"
+    git push origin $CFG_BRANCH || pushfail="yes"
 
+fi
+    
 # handle push errors
 if [[ -n "$pushfail" ]]; then 
     if [[ $PRODUCTION -eq 1 ]]; then
@@ -204,7 +206,7 @@ sqlite3 $LOG_DB "$run_log_db_update"
 
 #----------------- dump run log database to html text file
 if [ $HTML_DUMP -eq 1 ]; then
-    RUN_DISP_DIR=${HPFX_RUNLOG_DIR}/${RUNID}
+    RUN_DISP_DIR=${HPFX_RUNLOG_DIR}/${CFG_BRANCH}
     COLUMN_TITLES=`sqlite3 $LOG_DB "Pragma table_info(events)" | awk -F"|" '{print $2}'`
 
     # check if the hpfx runlog display directory has been created.. it shouldve been created in 'adv-setup'
