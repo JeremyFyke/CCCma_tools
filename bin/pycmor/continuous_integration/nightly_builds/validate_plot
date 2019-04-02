@@ -1,5 +1,5 @@
 #!/bin/bash
-set -ex
+set -e
 # This script gets ran as part of the 'create_validate_plots' stage of the 
 # nightly build ci pipeline, and as the stage suggests, produces validate plots.
 #
