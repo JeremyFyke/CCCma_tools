@@ -206,7 +206,7 @@ def check_delta(fl,conv_key,stored_var_hashes=None,verbose=False):
         print("No stored hash found for {}".format(conv_key))
         stored_hash_info = {
                                 'hash'          : None,
-                            'hash_chng_cmmt'    : None,
+                            'hash_prod_cmmt'    : None,
                                 'frozen'        : False,
                             }
 
@@ -228,20 +228,20 @@ def check_delta(fl,conv_key,stored_var_hashes=None,verbose=False):
 
     # compare hashes and return
     if hash_info['hash'] == stored_hash_info['hash']:
-        hash_info['hash_chng_cmmt'] = stored_hash_info['hash_chng_cmmt']
+        hash_info['hash_prod_cmmt'] = stored_hash_info['hash_prod_cmmt']
         hash_delta = False
     else:
         if fl is None:
             # the running pycmor failed to convert the var.
             #   Store its hash.
             try:
-                hash_info['hash_chng_cmmt'] = pycmor_hash
+                hash_info['hash_prod_cmmt'] = pycmor_hash
             except NameError:
                 _set_gbl_pycmor_hash()
-                hash_info['hash_chng_cmmt'] = pycmor_hash
+                hash_info['hash_prod_cmmt'] = pycmor_hash
         else:
             # store hash from file
-            hash_info['hash_chng_cmmt'] = vardata.attrs['CCCma_pycmor_hash']
+            hash_info['hash_prod_cmmt'] = vardata.attrs['CCCma_pycmor_hash']
         hash_delta = True
     
     # close dataset if needed
