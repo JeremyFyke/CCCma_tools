@@ -34,7 +34,7 @@
 #  Provided 1 to 86 field names are specified, prepare the formatted
 #  input lines to be used with "select" program.
 
-if [ $# -ge 0 -a $# -le 86 ] ; then
+if [ $# -ge 1 -a $# -le 86 ] ; then
  echo $* | tr 'a-z' 'A-Z' | sed -e 's/  */ /g' | $AWK -F ' ' '{
    printf ("%5s%5s%5s%5s\n", \
     $1,$2,$3,$4)
@@ -50,4 +50,7 @@ if [ $# -ge 0 -a $# -le 86 ] ; then
     $61,$62,$63,$64,$65,$66,$67,$68,$69,$70,$71,$72,$73,$74)
    printf ("          %5s%5s%5s%5s%5s%5s%5s%5s%5s%5s%5s%5s\n", \
     $75,$76,$77,$78,$79,$80,$81,$82,$83,$84,$85,$86)}' | sed -e '/^ *$/d'
-fi 
+else
+  echo "ERROR in fmtselname: too many arguments $#. Must be in the range 1...86."
+  exit 1
+fi
