@@ -19,5 +19,5 @@ tabgrp2='EdayZ Efx Emon EmonZ Eyr IfxAnt IfxGre ImonAnt ImonGre LImon Lmon Oclim
 . /home/$user/PRODUCTION/$runid/env_setup_file
 export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
 
-pycmor.py --check_deltas -L -r $runid -t "$tabgrp1" -d $vtabdir -k $chunk -o $outpath -v $version >> tabgrp1.log 2>&1
-pycmor.py --check_deltas --update_hashes -L -r $runid -t "$tabgrp2" -d $vtabdir -k $chunk -o $outpath -v $version >> tabgrp2.log 2>&1
+pycmor.py --check_deltas --no_exclusions -L -r $runid -t "$tabgrp1" -d $vtabdir -k $chunk -o $outpath -v $version >> tabgrp1.log 2>&1
+pycmor.py --check_deltas --update_hashes --no_exclusions -L -r $runid -t "$tabgrp2" -d $vtabdir -k $chunk -o $outpath -v $version >> tabgrp2.log 2>&1
