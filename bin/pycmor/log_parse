@@ -317,7 +317,7 @@ if __name__ == '__main__':
     group.add_argument('-d', "--check_deltas", metavar="TABLE", action="store", 
                         help=("check for hash deltas for a given table or all tables converted in the current working "+
                               "directory, returning a non-zero exit status if "+
-                              "deltas are noted for a frozen/published variable. Use '-t all' to check all tables."))
+                              "deltas are noted for a frozen/published variable. Use '-d all' to check all tables."))
     args=parser.parse_args()
 
     if args.conversion:
