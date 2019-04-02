@@ -4,6 +4,7 @@ before_script:
 
 stages:
     - run_pycmor
+    - create_validate_plots
     - summarize_conversion
     - summarize_tables
     - check_deltas
@@ -45,6 +46,14 @@ convert-2014-rc3.1-his01:
         - git checkout $NB_BRANCH
         - git merge origin/pycmor
         - ${NB_SCRPT_DIR}/convert
+    only:
+        - triggers
+
+plot:
+    stage: create_validate_plots
+    script: 
+        - . bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
+        - ${NB_SCRPT_DIR}/validate_plot
     only:
         - triggers
 

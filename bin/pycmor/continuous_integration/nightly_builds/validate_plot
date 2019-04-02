@@ -1,7 +1,7 @@
 #!/bin/bash
-set -e
+set -ex
 # This script gets ran as part of the 'create_validate_plots' stage of the 
-# nightly build ci pipeline.
+# nightly build ci pipeline, and as the stage suggests, produces validate plots.
 #
 # The environment variables are inherited from nb_config.sh
 
@@ -49,8 +49,25 @@ until [ "$jobsrunning" == "0" ] ; do
 
     # check each jobid, if one is running, flip switch back to 1
     for jobid in $jobids; do 
-        echo $jobid
         jobst -u $(whoami) | grep -F "$jobid" >> /dev/null 2>&1 && jobsrunning=1 || :
     done
 done
 echo "Plot jobs completed!"
+
+#=============================
+# Join plots and store on hpfx
+#=============================
+python ${VALIDATE_DIR}/cmip6/batch_plotting/sort_validate_plots.py --run_dir $VALIDATE_WRKDIR
+
+# copy the plots into the plot viewer directory
+cd $VALIDATE_PLTDIR
+realms="atmos ocean land"
+for realm in $realms; do
+    # clean old plots
+    [ -d "$realm" ] && rm -rf $realm
+    cp -r ${VALIDATE_WRKDIR}/*_${realm} $realm
+done
+
+
+
+

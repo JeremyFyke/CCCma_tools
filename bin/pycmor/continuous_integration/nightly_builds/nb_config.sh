@@ -23,5 +23,5 @@ export VALIDATE_BRANCH=pycmor-nightly-builds
 export VALIDATE_DIR=${NB_STRG_DIR}/validate
 export VALIDATE_VARLST=/home/rja001/netcdf_conversion/validation_lists/validation_variables_piControl_historical_priority123_dreq01.00.29_22Feb2019.pkl
 export VALIDATE_WRKDIR=${NB_STRG_DIR}/validate-wrk
-export VALIDATE_PLTDIR=/home/rcs001/public_html/nightly_build_plots
+export VALIDATE_PLTDIR=/home/scrd104/public_html/pycmor_nightly_builds
 export VALIDATE_DATADIR=${NB_STRG_DIR}/CMIP6/CMIP/CCCma/CanESM5/historical
