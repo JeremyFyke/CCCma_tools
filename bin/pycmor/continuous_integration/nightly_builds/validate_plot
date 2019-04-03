@@ -49,7 +49,7 @@ until [ "$jobsrunning" == "0" ] ; do
 
     # check each jobid, if one is running, flip switch back to 1
     for jobid in $jobids; do 
-        jobst -u $(whoami) | grep -F "$jobid" >> /dev/null 2>&1 && jobsrunning=1 || :
+        jobst -c ppp2 -u $(whoami) 2> /dev/null | grep -F "$jobid" >> /dev/null 2>&1 && jobsrunning=1 || :
     done
 done
 echo "Plot jobs completed!"
