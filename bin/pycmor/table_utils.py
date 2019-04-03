@@ -79,7 +79,7 @@ def mkclean_dir(dirpth):
 
 def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
                     use_cmorvar_logfile=False, check_deltas=False, test_compliance=False, production=False, outpath='output', 
-                    version='version', exptable='cmip6_experiments/cmip6_experiment.txt'):
+                    version='version', no_exclusions=False, exptable='cmip6_experiments/cmip6_experiment.txt'):
     """Loops over variables in a CCCma variable table and convert them
 
     Inputs:
@@ -96,6 +96,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                                         only controls the presence of a Disclaimer message in the meta data.
         outpath             (str)   : location where CMOR should write the output 
         version             (str)   : last component of the pathname, indicating the version of the data
+        no_exclusions       (bool)  : if set to True, attempt to convert all possible variables, regardless of experiment/runid
         exptable            (str)   : text file containing experiment information
 
     Outputs:
@@ -210,21 +211,26 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         print(in_table_str)
         pycmor_logfile.write("{}\n".format(in_table_str))
 
-    # -- check for variable exclusion for this experiment
-    try: 
-        if expdict[runid]['Vars to exclude']:
-            exclude_vars = expdict[runid]['Vars to exclude'].split(',')
-            for evar in exclude_vars:
-                if evar in tab_dat.keys():
-                    exclusion_str = "Excluding '{}' from conversion, as laid out by experiment table ".format(evar)
-                    exclusion_str += "for runid {}\n".format(runid)
-                    print(exclusion_str)
-                    pycmor_logfile.write("{}\n".format(exclusion_str))
-                    del tab_dat[evar]
-    except KeyError as exc:
-        wrn_str = "\nWarning: {} not found in experiment table..\n".format(runid)
-        print(wrn_str)
-        pycmor_logfile.write(wrn_str)
+    # -- check for variable exclusion for this runid
+    if not no_exclusions:
+        try: 
+            if expdict[runid]['Vars to exclude']:
+                exclude_vars = expdict[runid]['Vars to exclude'].split(',')
+                for evar in exclude_vars:
+                    if evar in tab_dat.keys():
+                        exclusion_str = "Excluding '{}' from conversion, as laid out by experiment table ".format(evar)
+                        exclusion_str += "for runid {}\n".format(runid)
+                        print(exclusion_str)
+                        pycmor_logfile.write("{}\n".format(exclusion_str))
+                        del tab_dat[evar]
+        except KeyError as exc:
+            wrn_str = "\nWarning: {} not found in experiment table..\n".format(runid)
+            print(wrn_str)
+            pycmor_logfile.write(wrn_str)
+    else:
+        tmp_str  = "no_exclusions set to True. Attempting to convert all possible data for {}".format(runid)
+        tmp_str += ", regardless of exclusions listed in experiment/variable tables.\n\n"
+        pycmor_logfile.write(tmp_str)
 
     # -- remove _metadata_ row
     if '_metadata_' in tab_dat: 

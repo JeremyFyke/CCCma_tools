@@ -60,14 +60,19 @@ parser.add_argument('--check_deltas', action='store_true', default=False,
                               'Regardless if hashes change or not, using this flag creates a var_hashes.json file in the '+
                               'working directory. See --append_hashes if you wish to append to this file instead of creating '+
                               'a new one.'))
-parser.add_argument('--update_hashes', action='store_true',default=False,
+parser.add_argument('--update_hashes', action='store_true', default=False,
                         help=('if --check_deltas is used in conjunction with this flag, when writing the var_hashes.json file '+
                               'pycmor will update it, instead of creating a clean one.'))
+parser.add_argument('--no_exclusions', action='store_true', default=False,
+                        help=('make pycmor ignore ALL exclusion flags for this conversion, attempting to convert all the data it can.'+
+                              ' This is useful when wanting to test full conversion capabilities.'))
 args = parser.parse_args()
 
-# check for sensible flags
+# check flags
 if args.update_hashes and not args.check_deltas:
     print("Warning: '--update_hashes' must be used in conjunction with '--check_deltas'. Ignoring flag...")
+if args.no_exclusions:
+    print("Ignoring all exclusion clauses in variable/experiment tables")
 
 # Split the space-separated cmor table and variable input strings into lists
 ctable_list = args.ctables.split(' ')
@@ -81,7 +86,7 @@ for tab in ctable_list:
         tu.convert_table(tab_dat, args.runid, tab, args.chunk,cvars_list, args.nemo_mesh_file, 
                             use_cmorvar_logfile=args.use_cmorvar_logs, check_deltas=args.check_deltas,
                             test_compliance=args.test_compliance, production=args.prod,
-                            outpath=args.outpath, version=args.version)
+                            outpath=args.outpath, version=args.version, no_exclusions=args.no_exclusions)
     except Exception as exc:
         print("Exception occured when extracting variable table for {} in {}\n Error output:".format(tab,args.vtabdir)) 
         print(traceback.format_exc())

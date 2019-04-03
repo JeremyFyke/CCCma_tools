@@ -36,7 +36,7 @@
     "experiments": "  piControl (PMIP:1), historical (PMIP:1)"
   }, 
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_20Mar2019_23h44m19sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_26Mar2019_17h58m46sUTC.xlsx", 
     "MIP table": "Emon"
   }, 
   "c13Land": {
@@ -907,12 +907,12 @@
     "CMOR Name": "cStem", 
     "CMOR Name, any freq": "cStem", 
     "CCCma check": null, 
-    "CCCma hist file": null, 
+    "CCCma hist file": "tm", 
     "CCCma hist var names": "CVGS", 
-    "CCCma hist var frequency": null, 
+    "CCCma hist var frequency": "daily", 
     "CCCma TS var name": "CVGS", 
     "CCCma diag file": "tp", 
-    "CCCma units": null, 
+    "CCCma units": "Kg C/m2", 
     "CCCma optional deck": null, 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
