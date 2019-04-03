@@ -104,20 +104,21 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     cmor.set_table(tables['cmortable']) # the actual CMOR table being used, e.g. Omon
 
     if dr.has_x and dr.has_y:
+        # Take the lon/lat grid from the nemo_grid file instead of the timeseries file
+        latvar = 'gphi'+dr.hor_stagger
+        lonvar = 'glam'+dr.hor_stagger
+
+
         cmor.set_table(tables['grids'])
         # Ensure that longitude goes from 0-360
-        lon_coords = np.mod(dr.vardata.nav_lon.values,360.)
+        lon_coords = np.mod(nemo_grid[lonvar].squeeze().values,360.)
         x = dr.vardata.x.values
         ilon = cmor.axis(table_entry= 'i_index',
                          units= '1', coord_vals=x)
-        lat_coords = dr.vardata.nav_lat.values
+        lat_coords = nemo_grid[latvar].squeeze().values
         y = dr.vardata.y.values
         ilat = cmor.axis(table_entry= 'j_index',
                          units= '1', coord_vals=y)
-        lon_coords = np.mod(dr.vardata.nav_lon.values,360.)
-        x = dr.vardata.x.values
-        ilon = cmor.axis(table_entry= 'i_index',
-                         units= '1', coord_vals=x)
         # Data contains x & y dimensions and grid needs to be defined
         lat_vertices, lon_vertices = dr.calc_vertices(nemo_grid)
         lon_vertices = np.mod(lon_vertices,360)
