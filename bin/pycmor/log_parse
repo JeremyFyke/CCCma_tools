@@ -59,6 +59,7 @@ def summarize_driver_logs(work_dir=os.getcwd(),dlog_prefix='pycmor-driver-log'):
             print("WARNING: It appears that pycmor stats weren't written into the {} driver log".format(table))
             print("\t Was the conversion interrupted??")
             print("{} stats won't be included in the summary".format(table))
+            continue
         tabstats = parse_tabstats(tabstats_txt)
 
         # add stats to conversion summary
