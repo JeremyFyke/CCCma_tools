@@ -1,0 +1,41 @@
+#!/bin/sh
+set -e
+
+if [ $# -ne 2 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+out=$2
+
+# Get CDO / TEMPORARY!
+export PATH=/fs/ssm/hpco/exp/mib002/anaconda/anaconda-4.4.0/anaconda_4.4.0_ubuntu-14.04-amd64-64/envs/cdo-1.9.0/bin:$PATH
+
+rm -f tmp*
+
+access  phyfe ${pfx}_phyfe.nc
+access  phy2fe ${pfx}_phy2fe.nc
+cdo add phyfe phy2fe phy
+release phyfe phy2fe
+
+access  zoo ${pfx}_zoo.nc
+access  zoo2 ${pfx}_zoo2.nc
+cdo add zoo zoo2 z
+release zoo zoo2
+
+access  poc ${pfx}_poc.nc
+access  goc ${pfx}_goc.nc
+cdo add poc goc d
+release poc goc
+
+# combine ZOO* and POC/GOC (pools with fixed Fe/C)
+cdo add z d tmp1
+# calculate Fe content (in the model code, rr_c2n=6.625 and rr_fe2n=33. so rr_fe2c=4.9811320)
+cdo mulc,4.9811320 tmp1 tmp2
+# add phytoplankton Fe
+cdo add tmp2 phy tmp3
+ncrename -v ZOO,bfe tmp3 ${pfx}_${out}
+
+rm -f tmp* d z phy
+
