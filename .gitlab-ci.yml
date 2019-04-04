@@ -8,6 +8,7 @@ stages:
     - summarize_conversion
     - summarize_tables
     - check_deltas
+    - update_nonfrozen_hashes
 
 setup_and_run:
     stage: run_pycmor
@@ -768,3 +769,12 @@ fx-deltas:
         - log_parse -d fx
     only:
         - triggers
+
+update-hashes:
+    stages: update_nonfrozen_hashes
+    script:
+        - . bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
+        - ${NB_SCRPT_DIR}/update_hashes
+    only:
+        - triggers
+        

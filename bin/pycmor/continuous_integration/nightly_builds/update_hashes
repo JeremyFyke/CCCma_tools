@@ -1,0 +1,46 @@
+#!/bin/bash
+set -ex
+# This script checks for any differences between the build's var_hashes.json 
+# file and the stored one. If a difference is noted, it overwrites the stored
+# file with the produced one, and commits/pushes to gitlab
+#
+# Note that since the pipelines will fail if frozen variables are altered, this 
+# script will only update non-frozen hashes.
+
+BLD_HASH_FILE=wrk01/var_hashes.json
+STRD_HASH_FILE=$NB_SCRPT_DIR/var_hashes.json
+
+# check for differences
+diff $BLD_HASH_FILE $STRD_HASH_FILE >> /dev/null 2>&1 && differences=0 || differences=1
+if [ "$differences" -eq "1" ]; then
+    echo "Hash changes noted"
+    echo "Updating stored versions..."
+
+    updates=""
+
+    # find out what var-table pairs were updated were updated
+    echo "Updates in:"
+    for f in `find . -name 'hash_deltas.log'`; do
+        # extract table name
+        tmp=`dirname $f` 
+        CMORtable=`basename $tmp`
+
+        # extract changed variables
+        vars=`cat $f`
+
+        for v in $vars; do
+            vartab=${v}-${CMORtable}
+            printf "\t${vartab}\n"
+            updates=${updates}" "${vartab}
+        done
+    done
+
+    # update file/commit/push
+    cp -f $BLD_HASH_FILE $STRD_HASH_FILE
+    git config --local user.name "Nightly Build Runner"
+    git add $HASH_FILE
+    git commit -m "Updated stored/unfrozen hashes for $updates"
+    git push $NCCONV_REPO $NB_BRANCH
+else
+    echo "No hash updates noted"
+fi
