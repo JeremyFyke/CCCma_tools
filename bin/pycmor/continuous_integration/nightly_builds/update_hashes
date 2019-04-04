@@ -36,6 +36,7 @@ if [ "$differences" -eq "1" ]; then
     done
 
     # update file/commit/push
+    git checkout $NB_BRANCH ; git pull
     cp -f $BLD_HASH_FILE $STRD_HASH_FILE
     git config --local user.name "Nightly Build Runner"
     git add $STRD_HASH_FILE
