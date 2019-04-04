@@ -38,7 +38,7 @@ if [ "$differences" -eq "1" ]; then
     # update file/commit/push
     cp -f $BLD_HASH_FILE $STRD_HASH_FILE
     git config --local user.name "Nightly Build Runner"
-    git add $HASH_FILE
+    git add $STRD_HASH_FILE
     git commit -m "Updated stored/unfrozen hashes for $updates"
     git push $NCCONV_REPO $NB_BRANCH
 else
