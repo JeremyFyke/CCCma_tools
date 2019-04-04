@@ -771,7 +771,7 @@ fx-deltas:
         - triggers
 
 update-hashes:
-    stages: update_nonfrozen_hashes
+    stage: update_nonfrozen_hashes
     script:
         - . bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
         - ${NB_SCRPT_DIR}/update_hashes
