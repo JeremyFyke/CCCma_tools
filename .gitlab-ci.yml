@@ -49,7 +49,7 @@ convert-2014-rc3.1-his01:
     only:
         - triggers
 
-summary:
+conv-summary:
     stage: document_conversion
     script: 
         - cd wrk01
@@ -58,7 +58,7 @@ summary:
     only:
         - triggers
 
-plot:
+produce-plots:
     stage: document_conversion
     script: 
         - . bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
