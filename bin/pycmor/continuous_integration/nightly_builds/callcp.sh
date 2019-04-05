@@ -8,7 +8,7 @@
 # define vars to be insert in the extracted callcp script
 runid='rc3.1-his01'
 user='cpd103'
-chunk='2014_2014'
+chunk='2005_2005'
 vtabdir=$NCCONV_DIR/tables/variable_tables
 outpath=$NB_STRG_DIR
 version='nightly-build'

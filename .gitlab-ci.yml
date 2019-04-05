@@ -30,7 +30,7 @@ setup_and_run:
         - triggers
         - nightly-builds@CanESM/ncconv
 
-convert-2014-rc3.1-his01:
+convert-2005-rc3.1-his01:
     stage: run_pycmor
     artifacts:
         name: "$CI_PROJECT_NAME-$CI_PIPELINE_ID-$GITLAB_USER_ID"
