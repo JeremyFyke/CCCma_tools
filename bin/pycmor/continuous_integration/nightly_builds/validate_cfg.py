@@ -19,7 +19,7 @@ env = 'val-env'
 run_params = {
 'run'                   : 'CanESM5',
 'experiment'            : 'historical',
-'version'               : 'nightly-builds',
+'version'               : 'nightly-build',
 'start_date'            : '2005-01',
 'end_date'              : '2005-12',
 'direct_data_root'      : '/space/hall2/sitestore/eccc/crd/ccrn/users/rcs001/pycmor_nightly_build/CMIP6/CMIP/CCCma/CanESM5/historical',
