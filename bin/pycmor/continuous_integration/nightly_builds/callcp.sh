@@ -2,8 +2,6 @@
 #   This callcp.sh script steps through a yearly chunk of all tables, as laid out by the 
 #   variables below. The output is automatically stored on the RUNPATH of the user account
 #   running the gitlab runner.
-#
-#   Clint Seinen - 2019-03-11
 
 # define vars to be insert in the extracted callcp script
 runid='rc3.1-his01'
