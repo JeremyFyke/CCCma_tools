@@ -58,6 +58,14 @@ conv-summary:
     only:
         - triggers
 
+produce-plots:
+    stage: document_conversion
+    script:
+        - . bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
+        - ${NB_SCRPT_DIR}/validate_plot
+    only:
+        - triggers
+
 3hr-summary:
     stage: summarize_table_conversions
     script:
