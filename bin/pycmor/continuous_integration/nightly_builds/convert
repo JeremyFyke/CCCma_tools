@@ -1,7 +1,7 @@
 #!/bin/bash
 set -ex
-#   This script should be ran before the conversion is launched in the convert stage of
-#   the nightly build pipeline. This script does the following.
+#   This script is the main conversion step of the nightly build ci pipeline
+#   It does the following:
 # 
 #   1. cleans and sets up a new output directory, in addition to setting 
 #       up a directory to contain the logs/variable tables for this build.
@@ -11,10 +11,13 @@ set -ex
 #   4. checks if any new variables have been moved to the FINAL directory, 
 #       and setting there status to 'frozen' in the stored 'var_hashes.json' 
 #       file.
+#   5. launches the conversion
+#   6. commits/pushes any changes to the frozen statuses in the stored 
+#       'var_hashes.json' file.
 #
 #   Note: Environment variables are inherited when nb_config.sh is sourced
 #   
-#   Clint Seinen 2019-03-19
+#   Clint Seinen 2019-03-25
 
 #===========================
 # Set up storage directories
