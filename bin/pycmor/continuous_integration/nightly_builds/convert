@@ -24,11 +24,6 @@ set -ex
 #=====================
 git config --local user.name "Nightly Build Runner"
 
-# checkout nightly build branch and make sure we are at its
-# most recent commit. REQUIRED IN ORDER TO MAKE CHANGES TO THE BRANCH
-#git checkout $NB_BRANCH
-#git pull --ff-only
-
 # merge in recent pycmor changes and push back to repo
 git merge origin/pycmor 
 git push $NCCONV_REPO HEAD:$NB_BRANCH
@@ -88,5 +83,5 @@ done
 if [ ! -z "$updated_vars" ]; then
     git add $HASH_FILE
     git commit -m "Set frozen = True for $updated_vars"
-    git push $NCCONV_REPO $NB_BRANCH
+    git push $NCCONV_REPO HEAD:$NB_BRANCH
 fi
