@@ -45,6 +45,8 @@ convert-2005-rc3.1-his01:
         - . bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
         - git checkout $NB_BRANCH; git pull
         - git merge origin/pycmor
+        - git log -n 1 --pretty=short
+        - git status
         - ${NB_SCRPT_DIR}/convert
     only:
         - triggers
