@@ -1,0 +1,20 @@
+#!/bin/bash
+set -e
+#
+# called by hcron to trigger the nightly build pipeline! Must be added to a location
+# on the PATH variable, of the runner account
+#
+
+# Update nightly build branch with most recent HEAD of pycmor
+cd tmp
+git clone -b nb-updates git@gitlab.science.gc.ca:CanESM/ncconv.git
+cd ncconv
+git fetch --all 
+git merge origin/pycmor --no-edit
+git push origin nb-updates
+cd 
+rm -rf tmp/ncconv
+
+# launch pipeline
+curl -X POST -F token=f701bd0f3eb501641b4f5d298b0437 -F ref=nb-updates https://gitlab.science.gc.ca/api/v3/projects/2557/trigger/builds 
+
