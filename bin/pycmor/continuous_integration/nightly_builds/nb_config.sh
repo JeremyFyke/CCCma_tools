@@ -11,7 +11,7 @@ export CMIP6_FINAL_DIR=/space/hall2/sitestore/eccc/crd/CMIP6/final/CMIP6    # Lo
 #=============
 # git settings
 #=============
-export NB_BRANCH=nb-updates                                     # Branch used to track published updates
+export NB_BRANCH=nightly-builds                                    # Branch used to track published updates
 export NCCONV_REPO=git@gitlab.science.gc.ca:CanESM/ncconv.git   # Remote origin to push to
 
 #==================
