@@ -24,6 +24,11 @@ set -ex
 #=====================
 git config --local user.name "Nightly Build Runner"
 
+# checkout nightly build branch and make sure we are at its
+# most recent commit. REQUIRED IN ORDER TO MAKE CHANGES TO THE BRANCH
+git checkout $NB_BRANCH
+git pull --ff-only
+
 # merge in recent pycmor changes and push back to repo
 git merge origin/pycmor 
 git push $NCCONV_REPO $NB_BRANCH
