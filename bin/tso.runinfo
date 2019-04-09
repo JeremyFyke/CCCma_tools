@@ -23,7 +23,7 @@ nccv_stop=$( echo $expline|cut -d\| -f12|awk '{print $1}'|sed 's/[! ]//g')
 hpcuser=$(   echo $expline|cut -d\| -f13|awk '{print $1}'|sed 's/[! ]//g')
 hpcmach=$(   echo $expline|cut -d\| -f14|awk '{print $1}'|sed 's/[! ]//g')
 
-dirdata=$mipera/$activity/CCCma/$modid/$expid/$ripid
+dirdata=$runid/$mipera/$activity/CCCma/$modid/$expid/$ripid
 runinfo="RUNINFO: runid=$runid; mipera=$mipera; activity=$activity; modid=$modid; expid=$expid; ripid=$ripid;"
 char=`echo $runinfo|wc -m`
 printf "%${char}s\n" "$runinfo"
@@ -34,6 +34,7 @@ printf "%${char}s\n" |tr " " "~"
 #---------------------------------------------------
 #version=v20190211    #this is my working version
 version=version
+version=v20190306    #date of tag v1.0
 
 # full list of CMOR tables
 cmorlist=" fx Ofx Efx IfxAnt IfxGre 3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day E1hr E3hr E3hrPt Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday SImon "

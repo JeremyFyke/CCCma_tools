@@ -33,7 +33,7 @@ if __name__ == "__main__":
     ntime, nlines = data['mfo'].shape
     # If all 16 lines are present, assume that all calculations were done correctly
     if nlines == 16:
-        data.to_netcdf(args.out)
+        data.to_netcdf('{}_{}'.format(args.pfx,args.out))
         # Otherwise, Gibraltar is missing and the indexing needs to be reworked
     else:
         # Get all the coordinates, variables, and metadata from the original file
@@ -44,7 +44,7 @@ if __name__ == "__main__":
         # straits in the proper order
         reorder = np.array([1,2,4,3,5,6,7,8,9,10,16,11,12,13,14,15])-1
         # Create the output array
-        out = np.zeros( (ntime,16) )
+        out = np.ones( (ntime,16) )*1.e20 # This is the missing valuee for CMIP6
         # Store the original data
         out[:,0:15] = data['mfo'][:,:]
         # Permute the rows
@@ -54,5 +54,6 @@ if __name__ == "__main__":
         coords['line'] = np.arange(0,16) + 1
         data_vars['mfo'] = mfo_var
         outdata = xr.Dataset(data_vars, coords, data.attrs)
-        outdata.to_netcdf(args.out)
+        outdata.to_netcdf('{}_{}'.format(args.pfx,args.out))
+        subprocess.call('release {}'.format(args.inp),shell=True)
 

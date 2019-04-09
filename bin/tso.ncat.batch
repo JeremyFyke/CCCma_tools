@@ -6,8 +6,6 @@
 # make sure this runid is defined in cmip6_experiments.txt
 . tso.runinfo $@
 
-cd $dirwrk00
-
 echo '
 #!/bin/bash -e
 #
@@ -15,13 +13,14 @@ echo '
 
 [[ "$BATCH_MPI_CPUS" ]] || OMP_NUM_THREADS=20   #threads for interactive jobs on headnode
 
-cd $dirwrk00/$runid
-# for the moment, don't concatenate 3hr, the time-stamp of filename was wrong
-[[ $ctablist ]] || ctablist=$(ls $mipera/$activity/CCCma/$modid/$expid/$ripid -I *fx -I 3hr)
+cd $dirwrk00/$dirdata
+
+#todo: for the moment, do not concatenate 3hr, the time-stamp of filename was wrong
+[[ $ctablist ]] || ctablist=$(ls -I fx -I Ofx -I 3hr)
 
 nth=0
 for ctab in $ctablist; do
-  cd $dirwrk00/$runid/$dirdata/$ctab
+  cd $dirwrk00/$dirdata/$ctab
   variable=$(ls )
 
   for var in $variable; do

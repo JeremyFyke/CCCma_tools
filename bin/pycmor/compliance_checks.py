@@ -14,14 +14,19 @@
         test_compliance
 
 """
-import argparse, os, subprocess, re, sys
+import argparse
+import os 
+import subprocess 
+import re 
+import sys
 import table_utils as tu
 from subprocess import PIPE
+
 
 class CMORtableError(Exception):
     """
         Error class that will be raised when inconsistencies are found between 
-        CCCma CMOR tables and the true CMOR tables
+        CCCma CMOR tables and the true CMOR tables.
     """
     pass
 

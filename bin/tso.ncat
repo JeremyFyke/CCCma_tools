@@ -10,13 +10,11 @@
 # make sure this runid is defined in cmip6_experiments.txt
 . $RUNPATH/ncconv/bin/tso.runinfo $@
 
-# limit the maximum output file size to 4GB
-maxsize=$((4*1024*1024*1024))   
+# limit the maximum output file size to 5GB
+maxsize=$((5*1024*1024*1024))   
 
-dirdata=$dirwrk00/$runid/$dirdata
-
-cd $dirdata
-[[ $ctablist ]] || ctablist=$(ls )
+cd $dirwrk00/$dirdata
+[[ $ctablist ]] || ctablist=$(ls -I 3hr)    #todo: time stamp of 3hr are wrong
 
 for ctab in $ctablist; do
   case $ctab in
@@ -24,19 +22,17 @@ for ctab in $ctablist; do
      *yr*) freq=yr  ; maxyear2D=200; maxyear3D=10 ;;
     *mon*) freq=mon ; maxyear2D=200; maxyear3D=10 ;;    # histoical runs covers 165 years
     *day*) freq=day ; maxyear2D=200; maxyear3D=10 ;;
-    *6hr*) freq=6hr ; maxyear2D=10 ; maxyear3D=10 ;;
-    *3hr*) freq=3hr ; maxyear2D=10 ; maxyear3D=10 ;;
-    *1hr*) freq=1hr ; maxyear2D=10 ; maxyear3D=10 ;;
+    *6hr*) freq=6hr ; maxyear2D=10 ; maxyear3D=1  ;;    # 6hrLev are 3D data on model levels to drive RCM, will be in 1-year chunk
+    *3hr*) freq=3hr ; maxyear2D=10 ; maxyear3D=1  ;;    # all 3hr are 2D
+    *1hr*) freq=1hr ; maxyear2D=10 ; maxyear3D=1  ;;
   esac
 
-  cd $dirdata/$ctab
+  cd $dirwrk00/$dirdata/$ctab
   variable=$(ls )
 
   for var in $variable; do
     if [[ -z $varslist || $varslist =~ " $var " ]]; then
-      cd $dirdata/$ctab/$var/gn
-      verdate=$(ls )
-      cd $dirdata/$ctab/$var/gn/$verdate
+      cd $dirwrk00/$dirdata/$ctab/$var/gn/$version
       fnamtype=${var}_${ctab}_${modid}_${expid}_${ripid}_gn_
       fnamlist=$(ls )
 
@@ -106,7 +102,7 @@ for ctab in $ctablist; do
         if [[ -n $date3 ]]; then
           if [[ $date3 -gt $date1 ]]; then
             echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
-            echo "$dirdata/$ctab/$var/gn/$verdate "
+            echo "$dirdata/$ctab/$var/gn/$version "
             ls -l ${fnamtype}*.nc
             exit
           elif [[ $date3 -lt $date1 ]]; then
@@ -117,7 +113,7 @@ for ctab in $ctablist; do
             done
             sleep 3
             #echo ">>> ERROR: chunk ${date3}-${date1} is missing at: "
-            #echo "$dirdata/$ctab/$var/gn/$verdate \n"
+            #echo "$dirdata/$ctab/$var/gn/$version \n"
             #ls -l ${fnamtype}*.nc
             #exit
           fi
@@ -131,10 +127,9 @@ for ctab in $ctablist; do
       yrend=$(ls ${fnamtype}*.nc|tail -1|cut -d_ -f7|cut -d\- -f2|cut -c1-4)
       yrtot=$((yrend-yrbeg+1)) 
 
-      #concatenated chunks are ended with maxyear-fold or not (don't touch)
+      # following 3D Omon and daily variables are concatenated into 10 years chunks 
       if [[ $freq == mon && $var == @(zooc|so|rsdo|dissicabio|talk|dissic|dissicnat|dissi14cabio|o2|no3|phyn|phyc|chl|thetao|agessc|sf6|obvfsq|cfc12|uo|umo|cfc11|pon|detoc|vo|vmo|wo|wmo) || \
-            $freq == day && $var == @(zg|ta|hur|hus|ua|va|wap|sos|sossq|tos|tossq|sisnthick|sispeed|sitemptop|siu|siv) || \
-            $freq == yr && $var == @(pp|sf6) ]]; then
+            $freq == day && $var == @(zg|ta|hur|hus|ua|va|wap|sos|sossq|tos|tossq) || $ctab == 6hrLev ]]; then
         maxyear=$maxyear3D
       else
         maxyear=$maxyear2D
@@ -179,7 +174,7 @@ for ctab in $ctablist; do
             idx=$((yr2-year1+1))
             idx=$((idx*nyr))
 
-            echo "Spliting ...  ... $dirdata/$ctab/$var/gn/$verdate/$fnam"
+            echo "Spliting ... $dirdata/$ctab/$var/gn/$version/$fnam"
             fnam1=$(echo $fnam | sed "s/-${date2}/-${date3}/")
             fnam2=$(echo $fnam | sed "s/_${date1}/_${date4}/")
 
@@ -237,19 +232,19 @@ for ctab in $ctablist; do
       
             if [[ ${date1}-${date2} != ${year1}${mdh1}-${year2}${mdh2} ]]; then
               echo ">>> ERROR: $fnam doesn't contain full year data"
-              echo "$dirdata/$ctab/$var/gn/$verdate/$fname \n"
+              echo "$dirdata/$ctab/$var/gn/$version/$fname \n"
               exit
             fi
 
             if [[ -n $date3 ]]; then
               if [[ $date3 -gt $date1 ]]; then
                 echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
-                echo "$dirdata/$ctab/$var/gn/$verdate \n"
+                echo "$dirdata/$ctab/$var/gn/$version \n"
                 ls -l ${fnamtype}*.nc
                 exit
               elif [[ $date3 -lt $date1 ]]; then
                 echo ">>> ERROR: chunk ${date3}-${date1} is missing at: "
-                echo "$dirdata/$ctab/$var/gn/$verdate \n"
+                echo "$dirdata/$ctab/$var/gn/$version \n"
                 ls -l ${fnamtype}*.nc
                 exit
               fi
@@ -266,7 +261,7 @@ for ctab in $ctablist; do
           outsize=$(ls -l ${fnamlist} |awk -F" " 'BEGIN { sum=0 } { sum+=$5 } END { printf "%d\n", sum }')
 
           if [[ $outsize -le $maxsize ]]; then #concatenate
-            echo "Concatenating ... $mipera/$activity/CCCma/$modid/$expid/$ripid/$ctab/$var/gn/$verdate/$outfnam"
+            echo "Concatenating ... $mipera/$activity/CCCma/$modid/$expid/$ripid/$ctab/$var/gn/$version/$outfnam"
             #echo  ${fnamlist} $outfnam 
             ncrcat -h ${fnamlist} $outfnam && rm -f $fnamlist
           else
