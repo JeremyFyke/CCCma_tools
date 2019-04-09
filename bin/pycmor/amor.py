@@ -1745,6 +1745,10 @@ def agcm_to_cmor(
                 # Since the data are requested on model levels, assume that
                 # the full set of levels in the input file can be used in the
                 # output file.
+                
+                
+                assert False, 'TEMPORARILY DISABLING CONVERSION OF DATA ON AGCM MODEL LEVELS (9 APR 2019)'
+                
                
                 g /= 1e3  # model levels values stored in ccc file are 1000*eta
                 assert np.all(np.diff(g) > 0)
