@@ -1,6 +1,6 @@
 #!/bin/ksh -e
 #
-# get annual mean from monthly mean gp or xp file
+# get annual mean from monthly mean gp, tp or xp file
 
 if [[ $# -lt 3 ]] ; then
   echo "Error in $0: invalid number of arguments $#"
@@ -14,10 +14,15 @@ out=$3
 release inp out
 access  inp ${pfx}_${inp}
 
+if [[ $inp == @(brfr|crpf|grsf|tree|vegf) ]]; then
+  echo "                100." | ccc xlin inp finp
+else
+  cp inp finp
+fi
 
 printf "C* BINSML    12    0    0   12                                        \n"  > ic.binsml
 printf "C            31   28   31   30   31   30   31   31   30   31   30   31\n" >> ic.binsml
-binsml inp ${pfx}_${out} input=ic.binsml
+binsml finp ${pfx}_${out} input=ic.binsml
 
-release inp
+release inp finp
 

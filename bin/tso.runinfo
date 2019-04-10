@@ -26,10 +26,11 @@ hpcmach=$(   echo $expline|cut -d\| -f14|awk '{print $1}'|sed 's/[! ]//g')
 dircmip6=$mipera/$activity/CCCma/$modid/$expid/$ripid
 runinfo="RUNINFO: runid=$runid; mipera=$mipera; activity=$activity; modid=$modid; expid=$expid; ripid=$ripid"
 char=`echo $runinfo|wc -m`
+
+printf "%${char}s\n" |tr " " ">"
 printf "%${char}s\n" "$runinfo"
 printf " RUNINFO: CMIP6 Dircetory: $runid/$dircmip6 \n\n"
 printf " RUNINFO: nccv_start=$nccv_start; nccv_stop=$nccv_stop; hpcuser=$hpcuser; hpcmach=$hpcmach \n"
-printf "%${char}s\n" |tr " " "~"
 
 #---------------------------------------------------
 #version=v20190211    #this is my working version

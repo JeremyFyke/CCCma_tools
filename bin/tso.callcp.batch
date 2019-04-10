@@ -13,5 +13,5 @@ ompthreads=44
 memory=$((ompthreads*4))G
 
 export OMP_NUM_THREADS=$ompthreads
-ord_soumet $NCCONV_DIR/bin/tso.callcp -args "$@" -shell /bin/bash -m ${memory} -cpus 1x1x${ompthreads} -t 7200 -jn tso.callcp_${runid} -tmpfs 50000
+ord_soumet $NCCONV_DIR/bin/tso.callcp -args "$@" -shell /bin/bash -m ${memory} -cpus 1x1x${ompthreads} -t 7200 -jn tso.callcp_${runid} -tmpfs 40000
 

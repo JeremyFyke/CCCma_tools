@@ -33,8 +33,8 @@ for ctab in $ctablist; do
 done 
 wait ' > tso.ncat.omp
 
-ompthreads=44
 [[ $varslist ]] && ompthreads=$(echo $varslist|wc -w)
+[[ $ompthreads -gt 44 ]] && ompthreads=44
 
 export OMP_NUM_THREADS=$ompthreads
 ord_soumet tso.ncat.omp -args "$@" -shell /bin/bash -m 50G -cpus 1x1x${ompthreads} -t 14400 -jn tso.ncat_${runid}
