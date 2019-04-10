@@ -1,5 +1,5 @@
 #!/bin/bash
-set -e
+set -x
 #
 # called by hcron to trigger the nightly build pipeline! Must be added to a location
 # on the PATH variable, of the runner account
