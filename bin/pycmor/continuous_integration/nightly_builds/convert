@@ -19,6 +19,15 @@ set -ex
 #   
 #   Clint Seinen 2019-03-25
 
+#=====================
+# configure repository
+#=====================
+git config --local user.name "Nightly Build Runner"
+
+# output commit information to be reviewed in the stdout
+git log -n 1 --pretty=short
+git status
+
 #===========================
 # Set up storage directories
 #===========================
@@ -68,8 +77,7 @@ done
 
 # commit/push any changes in "frozen" status
 if [ ! -z "$updated_vars" ]; then
-    git config --local user.name "Nightly Build Runner"
     git add $HASH_FILE
     git commit -m "Set frozen = True for $updated_vars"
-    git push $NCCONV_REPO $NB_BRANCH
+    git push $NCCONV_REPO HEAD:$NB_BRANCH
 fi
