@@ -1545,11 +1545,25 @@ def agcm_to_cmor(
     # ad : data array. This is the array containing the physical field that
     # is being written to the netcdf file.
     
-    # Set mising value
-    misval = 1.e20 
-    # But it seems that CMOR will set this automatically and override any value
-    # we specify here. Remove this?
+    # Set missing value. This is the number that signifies missing values in
+    # the input file. CMOR will automatically change it to the value it prefers
+    # to use for missing values, which seems to be 1.e20. I'm not sure if this
+    # preferred value is set in one of the input/config json files or is just
+    # hard-coded into CMOR. But that doesn't really matter, since we don't
+    # want to change this value. 
+    #
+    # In other words, if the ccc files have used 1.e38 to indicate missing
+    # values, the set misval=1.e38. CMOR will then change those values in the
+    # output nc file to its preferred value (1.e20).
+    misval = 1.e38
     
+    
+    if not True:
+        adf = ad.flatten()
+        ind = np.where(adf == 1.e38)[0]
+        print len(adf), len(ind)
+    
+        stop
  
     ###########################################################################
     # Define the dimensions in the ccc field, and the requested dimensions.
