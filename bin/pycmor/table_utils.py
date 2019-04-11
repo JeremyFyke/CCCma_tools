@@ -485,7 +485,6 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
                 ,   'cccvar'        : str(tsvars[0])
                 ,   'chunk'         : str(chunk)
 
-                ,   'positive'      : 'up'
                 ,   'dimensions'    : str(row['dimensions'])
                 ,   'frequency'     : str(row['frequency'])
 

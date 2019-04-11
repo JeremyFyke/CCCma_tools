@@ -649,7 +649,6 @@ def agcm_to_cmor(
     ,   cccvar          = None
     ,   chunk           = None
     
-    ,   positive        = 'up'
     ,   dimensions      = None
     ,   frequency       = None
 
@@ -674,7 +673,6 @@ def agcm_to_cmor(
     cccts : str
     chunk : str
         Indicates times in the input file, e.g. '5201_5201'
-    positive : str
     dimensions : str
     frequency : str
     user_f : str
@@ -685,7 +683,6 @@ def agcm_to_cmor(
     
     '''    
     
-    msg( ' '*120 + 'in agcm_to_cmor(), positive = ' + positive )
     
     d_table = {}
 
@@ -2004,6 +2001,27 @@ def agcm_to_cmor(
         # is one of:
         #   ['', 'up', 'down']
         # http://clipc-services.ceda.ac.uk/dreq/u/ATTRIBUTE::CMORvar.positive.html
+        #
+        # By setting the 'positive' parameter in the call to cmor.variable(),
+        # we tell CMOR what direction corresponds to positive in the data
+        # array. CMOR then looks at the requested direction, which is given by
+        #   d_table[cmortable]['variable_entry'][cmorvar]['positive']
+        # (i.e. it's given by the data request) and flips the sign if
+        # necessary.
+        # 
+        # Our practice is that the field passed to CMOR should already have
+        # the correct sign (i.e. if the field in the ccc time series files did
+        # not have the correct sign, then an optional deck should have been
+        # used to give it the correct sign). So here we set "positive" equal
+        # to the requested value. This will prevent CMOR from altering the
+        # sign of the field.
+        #
+        # Note, this is only an issue for variables that have 'up' or 'down'
+        # specified for the 'positive' parameter. For variables that don't have
+        # a prescribed value of 'positive' this is not an issue.
+        
+        positive = d_table[cmortable]['variable_entry'][cmorvar]['positive']
+        assert positive in ['up', 'down'], 'value not allowed: positive=' + positive
         d.update({'positive' : positive})
     
     # Create netcdf variable
