@@ -649,7 +649,7 @@ def agcm_to_cmor(
     ,   cccvar          = None
     ,   chunk           = None
     
-    ,   positive        = 'down'
+    ,   positive        = 'up'
     ,   dimensions      = None
     ,   frequency       = None
 
@@ -684,6 +684,8 @@ def agcm_to_cmor(
     cmor_logfile : str
     
     '''    
+    
+    msg( ' '*120 + 'in agcm_to_cmor(), positive = ' + positive )
     
     d_table = {}
 
@@ -1997,7 +1999,11 @@ def agcm_to_cmor(
     ,   'comment'           : ccccomment 
     ,   'missing_value'     : misval
     }
-    if d_table[cmortable]['variable_entry'][cmorvar]['positive'] not in ['']: 
+    if d_table[cmortable]['variable_entry'][cmorvar]['positive'] not in ['']:
+        # In the data request, the 'positive' attribute of CMORvar items
+        # is one of:
+        #   ['', 'up', 'down']
+        # http://clipc-services.ceda.ac.uk/dreq/u/ATTRIBUTE::CMORvar.positive.html
         d.update({'positive' : positive})
     
     # Create netcdf variable
