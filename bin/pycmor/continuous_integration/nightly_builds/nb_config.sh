@@ -18,7 +18,7 @@ export NCCONV_REPO=git@gitlab.science.gc.ca:CanESM/ncconv.git   # Remote origin 
 # validate settings
 #==================
 export VALIDATE_REPO=git@gitlab.science.gc.ca:ncs001/validate.git
-export VALIDATE_BRANCH=pycmor-nightly-builds
+export VALIDATE_BRANCH=cmip6_plotting
 export VALIDATE_DIR=${NB_STRG_DIR}/validate
 export VALIDATE_VARLST=/home/rja001/netcdf_conversion/validation_lists/validation_variables_piControl_historical_priority123_dreq01.00.29_22Feb2019.pkl
 export VALIDATE_WRKDIR=${NB_STRG_DIR}/validate-wrk
