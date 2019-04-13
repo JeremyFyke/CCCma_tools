@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019__BACKUP_26Mar2019_17h58m46sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_13Apr2019_00h50m16sUTC.xlsx", 
     "MIP table": "IfxAnt"
   }, 
   "areacellg": {
@@ -18,6 +18,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for experiments": null, 
+    "Exclude for experiments": null, 
     "long_name": "Grid-Cell Area for Ice Sheet Variables", 
     "units": "m2", 
     "description": "Cell areas any grid used to report ice sheet variables. These cell areas should be defined to enable exact calculation of area integrals (e.g., of vertical fluxes of energy at the surface and top of the atmosphere)", 
@@ -54,6 +56,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for experiments": null, 
+    "Exclude for experiments": null, 
     "long_name": "Geothermal Heat Flux Beneath Land Ice", 
     "units": "W m-2", 
     "description": "Upward geothermal heat flux per unit area beneath land ice", 
@@ -90,6 +94,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for experiments": null, 
+    "Exclude for experiments": null, 
     "long_name": "Ice Sheet Thickness", 
     "units": "m", 
     "description": "The thickness of the ice sheet", 
@@ -126,6 +132,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for experiments": null, 
+    "Exclude for experiments": null, 
     "long_name": "Bedrock Altitude", 
     "units": "m", 
     "description": "The bedrock topography beneath the land ice", 
