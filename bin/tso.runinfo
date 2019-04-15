@@ -17,12 +17,17 @@ mipera=CMIP6
 activity=$(  echo $expline|cut -d\| -f3 |awk '{print $1}'|sed 's/[! ]//g'|sed 's/\./-/')
 modid=$(     echo $expline|cut -d\| -f4 |awk '{print $1}'|sed 's/[! ]//g'|sed 's/\./-/')
 expid=$(     echo $expline|cut -d\| -f5 |awk '{print $1}'|sed 's/[! ]//g') 
+subid=$(     echo $expline|cut -d\| -f10|awk '{print $1}'|sed 's/[! ]//g')     
 ripid=$(     echo $expline|cut -d\| -f6 |awk '{print $1}'|sed 's/[! ]//g')     
+
+subid=$(     echo $expline|cut -d\| -f6 |awk '{print $1}'|sed 's/[! ]//g')     
+ripid=$(     echo $expline|cut -d\| -f7 |awk '{print $1}'|sed 's/[! ]//g')     
 nccv_start=$(echo $expline|cut -d\| -f12|awk '{print $1}'|sed 's/[! ]//g'|cut -c1-4)
 nccv_stop=$( echo $expline|cut -d\| -f12|awk '{print $1}'|sed 's/[! ]//g'|cut -c6-9)
 hpcuser=$(   echo $expline|cut -d\| -f13|awk '{print $1}'|sed 's/[! ]//g')
 hpcmach=$(   echo $expline|cut -d\| -f14|awk '{print $1}'|sed 's/[! ]//g')
 
+[[ $subid == none ]] || ripid=${subid}-${ripid}
 dircmip6=$mipera/$activity/CCCma/$modid/$expid/$ripid
 runinfo="RUNINFO: runid=$runid; mipera=$mipera; activity=$activity; modid=$modid; expid=$expid; ripid=$ripid"
 char=`echo $runinfo|wc -m`
