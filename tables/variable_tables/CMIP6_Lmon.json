@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_15Apr2019_19h41m01sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_15Apr2019_23h56m44sUTC.xlsx", 
     "MIP table": "Lmon"
   }, 
   "baresoilFrac": {
@@ -13,7 +13,7 @@
     "CCCma TS var name": "BRFR", 
     "CCCma diag file": "tp", 
     "CCCma units": "fraction per unit land area", 
-    "CCCma optional deck": "mtlby100", 
+    "CCCma optional deck": "mltby100", 
     "CCCma comment": "This is time variant in !CanESM runs if they include land use change. This is basically 1 minus sum of fractional coverage of all vegetation types from a land cover scenario file.", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
