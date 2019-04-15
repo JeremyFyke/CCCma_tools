@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_13Apr2019_00h50m16sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_15Apr2019_19h41m01sUTC.xlsx", 
     "MIP table": "Omon"
   }, 
   "agessc": {
@@ -6283,8 +6283,8 @@
     "CCCma TS var name": "msftbarot", 
     "CCCma diag file": "1m_grid_u", 
     "CCCma units": "kg s-1", 
-    "CCCma optional deck": "add2e11", 
-    "CCCma comment": "1. Added in offline computation by DY. 2. Post-processing: (1) add a constant of 200 1.e+9 kg/s (~ 200 Sv) uniformly to all ocean points. This will be equivalent to imposing of 200 Sv as the boundary condition for this field along the coast of Antarctica", 
+    "CCCma optional deck": null, 
+    "CCCma comment": "1. Added in offline computation by DY. 2. Post-processing: (1) add a constant of 200 1.e+9 kg/s (~ 200 Sv) uniformly to all ocean points. This will be equivalent to imposing of 200 Sv as the boundary condition for this field along the coast of Antarctica. CSS the add2e11 optional deck was removed as it is only necessary for diagnostic purposes; we want to publish it without the 200 Sv addition.", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
