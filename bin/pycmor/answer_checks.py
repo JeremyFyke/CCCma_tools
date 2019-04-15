@@ -26,7 +26,7 @@ def _set_gbl_pycmor_hash():
     
     # populate global var
     global pycmor_hash
-    pycmor_hash = subprocess.check_output(['git','rev-parse','HEAD'])
+    pycmor_hash = subprocess.check_output(['git','rev-parse','HEAD']).strip()
     
     # navigate back to working directory
     os.chdir(cwd)
