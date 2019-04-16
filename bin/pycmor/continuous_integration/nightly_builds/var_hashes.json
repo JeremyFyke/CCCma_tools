@@ -141,8 +141,8 @@
     }, 
     "baresoilFrac-Lmon-rc3.1-his01-2005_2005": {
         "frozen": false, 
-        "hash": null, 
-        "hash_prod_cmmt": "a4fa4bda1cf0a4b6b46b28951e4a2ec5bc4e38d4\n"
+        "hash": 3707442839247154699, 
+        "hash_prod_cmmt": "4861ee66d62775d4651e39e3282f96ed217b51fb"
     }, 
     "basin-Ofx-rc3.1-his01-2005_2005": {
         "frozen": false, 
