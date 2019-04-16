@@ -1123,7 +1123,8 @@ def deduce_conversion_realm(var_dat):
         # assert conversion realms are consistent before assigning
         if not horz_conv_realm == vert_conv_realm:
             raise Exception("CCCma horz/vert target grids have inconsistent conversion realms!")
-        if any(rlm in horz_conv_realm for rlm in conv_realms):
+        # make sure the set realm is a possible conversion realms
+        if any(rlm == horz_conv_realm for rlm in conv_realms):
             conv_realm = horz_conv_realm
     elif horz_conv_realm and any(rlm == horz_conv_realm for rlm in conv_realms):
         conv_realm = horz_conv_realm
