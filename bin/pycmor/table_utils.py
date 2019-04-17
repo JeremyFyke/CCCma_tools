@@ -1139,3 +1139,26 @@ def deduce_conversion_realm(var_dat):
             raise Exception("{} : unknown realm".format(modeling_realm))
     
     return conv_realm
+
+def check_repo():
+    """
+        Verify that the repository is clean, and throw exception if not.
+    """
+    # store current working dir and navigate into repo
+    cwd = os.getcwd()
+    os.chdir(os.environ['NCCONV_DIR'])
+
+    # run git status --porcelain and check for any output
+    cmd = [
+            'git',
+            'status',
+            '--porcelain'
+          ]
+    output = subprocess.check_output(cmd).strip()
+    os.chdir(cwd)
+    if output:
+        print(output)
+        raise Exception("There are uncommitted changes in the repository!")
+    else:
+        print("\tRepo clean")
+
