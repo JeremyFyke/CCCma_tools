@@ -252,7 +252,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
     # Load the retracted variable tables
     if production:
-        retracted_df = load_retracted_variables( basefile = None, fnames = None )
+        retracted_df = load_retracted_variables( basefile = retracted_basefile, fnames = None )
 
     #===============
     # Variable loop
@@ -431,10 +431,10 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         #===============
         # -- create user table
         successful_conv = False
-        var_version = version
+        var_version = default_version
         # In production mode, the default version might need to be overridden
         if production:
-            var_version = set_var_version( expdict, retracted_df )
+            var_version = set_var_version( var, cmor_table, expdict[runid], retracted_df, default_version, new_version )
         user_f, setusertab_err = create_user_table(runid, row, conv_realm,
                                         expdict=expdict, outpath=outpath, version=var_version,
                                         production=production)
@@ -1217,7 +1217,7 @@ def load_retracted_variables( basefile = None, fnames = None ):
                                             for varname in fname_df['name']],index=fname_df.index)
     if basefile is not None and fnames is not None:
         return pd.concat( [base_df, fname_df], ignore_index = True ).drop_duplicates()
-    if fnames is not None and basefile is None
+    if fnames is not None and basefile is None:
         return fname_df
     if basefile is not None and fnames is None:
         return base_df
@@ -1248,6 +1248,9 @@ def set_var_version( var, table, expinfo, retracted_df, default_version, new_ver
             )
 
     if len(retracted_df.loc[criteria])>0:
+        if (new_version == ''):
+            raise Exception('A retracted variable was found, but new_version has not been set')
+        print('WARNING: Retracted variable {}-{} found setting version to \'{}\''.format(var,table,new_version))
         return new_version
     else:
         return default_version
