@@ -33,6 +33,7 @@ for ctab in $ctablist; do
 done 
 wait ' > tso.ncat.omp
 
+ompthreads=44
 [[ $varslist ]] && ompthreads=$(echo $varslist|wc -w)
 [[ $ompthreads -gt 44 ]] && ompthreads=44
 
