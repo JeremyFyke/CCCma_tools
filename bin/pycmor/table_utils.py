@@ -1100,6 +1100,29 @@ def deduce_conversion_realm(var_dat):
     
     return conv_realm
 
+def check_repo():
+    """
+        Verify that the repository is clean, and throw exception if not.
+    """
+    # store current working dir and navigate into repo
+    cwd = os.getcwd()
+    os.chdir(os.environ['NCCONV_DIR'])
+
+    # run git status --porcelain and check for any output
+    cmd = [
+            'git',
+            'status',
+            '--porcelain'
+          ]
+    output = subprocess.check_output(cmd).strip()
+    os.chdir(cwd)
+    if output:
+        print(output)
+        raise Exception("There are uncommitted changes in the repository!")
+    else:
+        print("\tRepo clean")
+
+
 def run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, out_suff='derived', wrk_dir='optional_deck_wrk'):
     """
         Spawn a subprocess to run the optional deck on the given input variable/file
