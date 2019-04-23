@@ -3,6 +3,9 @@ Found user requested vars 'pr tas' in Amon table
 
 Converted pr without exceptions
 
+Successfully ran optional deck degctok
+Executed command:
+	degctok sc_rc3.1-pictrl_5201_5201_gp st derived
 Converted tas without exceptions
 
 
