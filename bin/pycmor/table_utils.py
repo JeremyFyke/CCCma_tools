@@ -346,56 +346,16 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         out         ='derived'           # Output suffix
 
         if optdeck:
-            print("Applying optional deck: {deck}".format(deck=optdeck))
-
-            # build argument list
-            if len(diagfiles) > 1:
-                # input files in multiple diag files, must send in multiple files to deck
-                #   - the assumed arg format for these decks is
-                #       file1 var1 file2 var2 .... fileN varN outputf
-                args = [optdeck]
-                for df,vr in zip(diagfiles,tsvars_L):
-                    f = "{pfx}_{diagfile}_{var}".format(pfx=pfx,diagfile=df,var=vr)
-                    args.extend([f,vr])
-                file4cmor = "{}_mixed_{}".format(pfx,out)
-                args.append(file4cmor)
+            # run optional deck and log any errors that occur
+            success,file4cmor,optdeck_logtxt = run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, out_suff=out)
+            if not success:
+                logtxt  = "Optional deck failed for CMOR var {} (Priority {:.0f})\n".format(var,row['priority'])
+                logtxt += optdeck_logtxt
+                print(logtxt)
+                optdeck_pbl_vars, optdeck_pbl = log_err(logtxt,optdeck_pbl,var,optdeck_pbl_vars, pycmor_logfile)
+                continue
             else:
-                # only one diag file needed use standard prefix
-                pfx += "_{diagfile}".format(diagfile=diagfile)
-                args = [optdeck, pfx]
-                for v in tsvars_L: args.append(v)   # add input variable - must be in list format
-                args.append(out)                    # add output suffix
-                file4cmor = "{}_{}".format(pfx,out) # filename of the output produced by the optional deck
-
-            # call optional deck and verify that the output file was created
-            try:
-                # if previous file used by cmor has the same name, remove it
-                # to ensure its not accidentally used.
-                if os.path.exists(file4cmor):
-                    os.system('rm ' + file4cmor)
-
-                # Run deck, piping stdout to /dev/null
-                subprocess.check_output(args, stderr=subprocess.STDOUT)
-                if not os.path.exists(file4cmor):
-                    logtxt = "Failed to produce output from optional deck {} for CMOR var {} (Priority {:.0f})\n".format(optdeck,var,row['priority'])
-                    optdeck_pbl_vars, optdeck_pbl = log_err(logtxt,optdeck_pbl,var,optdeck_pbl_vars,pycmor_logfile)
-                    continue 
-            except subprocess.CalledProcessError as e:
-                    logtxt  = "A non-zero exit status was returned from {} for CMOR var {} (Priority {:.0f})\n".format(optdeck,var,row['priority'])
-                    logtxt += "Attempted command:\n{}\n".format(" ".join(args))
-                    logtxt += "Optional Deck Output:\n{}\n".format(e.output)
-                    print(logtxt)
-                    optdeck_pbl_vars, optdeck_pbl = log_err(logtxt,optdeck_pbl,var,optdeck_pbl_vars, pycmor_logfile)
-                    continue
-            except OSError as e:
-                    logtxt  = "Failed to run the optional deck {} for CMOR var {} (Priority {:.0f})\n".format(optdeck,var,row['priority'])
-                    logtxt += "\tBe sure to confirm the deck is in the ncconv bin directory and is an executable\n"
-                    print(logtxt)
-                    print("Error output:")
-                    print(traceback.format_exc())
-                    optdeck_pbl_vars, optdeck_pbl = log_err(logtxt,optdeck_pbl,var,optdeck_pbl_vars, pycmor_logfile,
-                                                                traceback.format_exc())
-                    continue
+                pycmor_logfile.write(optdeck_logtxt)
         else: 
             # check if an optional deck SHOULD have been applied
             if not len(tsvars) == 1 or not len(diagfiles) == 1:
@@ -1162,3 +1122,88 @@ def check_repo():
     else:
         print("\tRepo clean")
 
+
+def run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, out_suff='derived', wrk_dir='optional_deck_wrk'):
+    """
+        Spawn a subprocess to run the optional deck on the given input variable/file
+        lists. 
+
+        Args:
+            optdeck (str): optional deck to run 
+                (MUST BE ON IN :code:`ncconv/bin`)
+            tsvars_L (list of str): variables being operated on
+            diagfiles (list of str): filetypes containing the variables in :code:`tsvars_L`.
+                If `len(diagfiles) > 1`, it **must** be the same length as `tsvars_L`. If
+                `len(diagfiles) == 1`, the function assumes all variables in `tsvars_L` 
+                are found in the same filetype.
+            pfx (str): prefix found in **all** input files, before the filetype (ex. `sc_{runid}_{chunk}`)
+            out_suff (str, optional): text that is used to define the output file in combination
+                with `pfx`. Defaults to `derived`.
+            optional_deck_wrk (str): path to the optional deck scratch space. **Gets cleaned if 
+                exists prior to execution, and is cleaned on completion or Exception.** Defaults
+                to `optional_deck_wrk`.
+
+        Returns:
+            success (bool): `True` if optional deck runs successfully, `False` otherwise.
+            outfile (str): Name of the produced file.
+            logtxt (str): Error text associated with running the optional deck.
+    """
+    print("Applying optional deck: {}".format(optdeck))
+    cwd = os.getcwd()
+
+    # set up tmp working directory
+    if os.path.exists(wrk_dir): shutil.rmtree(wrk_dir)
+    os.mkdir(wrk_dir)
+    os.chdir(wrk_dir)
+
+    # build argument list
+    if len(diagfiles) > 1:
+        # input files in multiple diag files, must send in multiple files to deck
+        #   - the assumed arg format for these decks is
+        #       file1 var1 file2 var2 .... fileN varN outputf
+        args = [optdeck]
+        for df,vr in zip(diagfiles,tsvars_L):
+            f = "{pfx}_{diagfile}_{var}".format(pfx=pfx,diagfile=df,var=vr)
+            args.extend([f,vr])
+        outfile = "{}_mixed_{}".format(pfx,out_suff)
+        args.append(outfile)
+    else:
+        # only one diag file needed, use standard prefix
+        pfx += "_{diagfile}".format(diagfile=diagfiles[0])
+        args = [optdeck, pfx]
+        for v in tsvars_L: args.append(v)       # add input variable - must be in list format
+        args.append(out_suff)                   # add output suffix
+        outfile = "{}_{}".format(pfx,out_suff)  # filename of the output produced by the optional deck
+
+    # call optional deck and verify that the output file was created
+    try: 
+        # Run deck, piping stdout to stderr for logging purposes
+        subprocess.check_output(args,stderr=subprocess.STDOUT)
+        if not os.path.exists(outfile):
+            logtxt  = "{} ran without producing a non-zero exit status, ".format(optdeck)
+            logtxt += "but failed to produce the desired output. Check optional deck for errors or bugs..\n"
+            logtxt += "Attempted command: \n\t{}\n".format(" ".join(args))
+            success = False
+            outfile = None
+        else:
+            logtxt   = "Successfully ran optional deck {}\n".format(optdeck)
+            logtxt  += "Executed command:\n\t{}\n".format(" ".join(args))
+            success  = True
+            shutil.move(outfile, os.path.join(cwd,outfile))
+    except subprocess.CalledProcessError as e:
+        logtxt  = "{} returned a non-zero exit status\n".format(optdeck)
+        logtxt += "Attempted command:\n\t{}\n".format(" ".join(args))
+        logtxt += "Optional Deck Output:\n{}\n".format(e.output)
+        success = False
+        outfile = None
+    except OSError as e:
+        logtxt  = "Failed to run {}\n".format(optdeck)
+        logtxt += "Be sure to confirm that the deck is executable, in the ncconv bin directory\n"
+        logtxt += "Error output:\n{}\n".format(traceback.format_exc())
+        success = False
+        outfile = None
+    finally: 
+        # regardless of success or not, navigate back and clean work space
+        os.chdir(cwd)
+        shutil.rmtree(wrk_dir)
+    return success, outfile, logtxt
