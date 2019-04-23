@@ -75,6 +75,9 @@ if args.update_hashes and not args.check_deltas:
     print("Warning: '--update_hashes' must be used in conjunction with '--check_deltas'. Ignoring flag...")
 if args.no_exclusions:
     print("Ignoring all exclusion clauses in variable/experiment tables")
+if args.prod:
+    print("Producion mode on! Checking for uncommitted changes in the working repo.")
+    tu.check_repo()
 
 # Split the space-separated cmor table and variable input strings into lists
 ctable_list = args.ctables.split(' ')
