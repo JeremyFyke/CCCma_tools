@@ -14,20 +14,19 @@ dest=preliminary
 dest=final
 
 dirdest=/space/hall2/sitestore/eccc/crd/CMIP6/$dest
-dirdata=${dirdata#$runid/}
 
 #set -x
 fnamtype=${modid}_${expid}_${ripid}_gn
 fnamlist=""
 if [[ $varslist ]]; then
-  cd $dirwrk00/$runid/$dirdata
+  cd $dirwrk00/$runid/$dircmip6
   ctab=$(echo $ctablist|sed 's/ //g')
   for var in $varslist; do
     fnam=$(find $ctab -type f -name "${var}_${ctab}_${fnamtype}_*.nc") 
     fnamlist="$fnamlist $fnam"
   done
 elif [[ $ctablist ]]; then
-  cd $dirwrk00/$runid/$dirdata
+  cd $dirwrk00/$runid/$cmip6
   for ctab in $ctablist; do
     fnam=$(find $ctab -type f -name "*_${ctab}_${fnamtype}_*.nc")
     fnamlist="$fnamlist $fnam"
@@ -35,7 +34,7 @@ elif [[ $ctablist ]]; then
 else
   cd $dirwrk00/$runid
   # transfer all tables of the run
-  fnamlist=${dirdata}
+  fnamlist=${dircmip6}
 fi
 
 num=`echo $fnamlist|wc -w` 
@@ -44,9 +43,9 @@ if [[ $num -gt 0 ]]; then
     if [[ $fnam != *.nc ]]; then
       # transfer all cmor tables in the directory
       dirfnam=$dirdest/${fnam%/*}
-      fnam=$dirdata    #redefine full path
+      fnam=$dircmip6    #redefine full path
     else
-      dirfnam=$dirdest/${dirdata}/${fnam%/*}
+      dirfnam=$dirdest/${dircmip6}/${fnam%/*}
     fi
 
     echo "Synchronizing ... $fnam to ppp2:$dirfnam"
@@ -61,9 +60,9 @@ fi
 
 #----------------------------
 if [[ $dest == final ]]; then
-  ssh ppp2 "cd $dirdest; find ${dirdata} -type d |xargs chmod 755; find ${dirdata} -type f |xargs chmod 444 "
+  ssh ppp2 "cd $dirdest; find ${dircmip6} -type d |xargs chmod 755; find ${dircmip6} -type f |xargs chmod 444 "
 else
-  ssh ppp2 "cd $dirdest; find ${dirdata} -type d |xargs chmod 755; find ${dirdata} -type f |xargs chmod 644 "
+  ssh ppp2 "cd $dirdest; find ${dircmip6} -type d |xargs chmod 755; find ${dircmip6} -type f |xargs chmod 644 "
 fi
 
 
