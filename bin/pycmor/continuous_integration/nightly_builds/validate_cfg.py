@@ -12,15 +12,13 @@ small_chunk_size = 1
 # batch job plot config template
 template_filename = 'conf_template_verification.yaml'
 
-# required python environment
-env = 'val-env'
-
 # data settings
 run_params = {
 'run'                   : 'CanESM5',
 'experiment'            : 'historical',
 'start_date'            : '2005-01',
 'end_date'              : '2005-12',
+'cmip6_verification'    : True,
 'direct_data_root'      : '/space/hall2/sitestore/eccc/crd/ccrn/users/scrd105/pycmor_nightly_build/CMIP6/CMIP/CCCma/CanESM5/historical',
 'observations_root'     : '/space/hall2/sitestore/eccc/crd/ccrn/users/scrd104/obs4comp',
 'cmip5_root'            : '/space/hall2/sitestore/eccc/crd/cetus3_data/CCCma_Output/CMIP5/output/CCCma/CanESM2/historical/',
