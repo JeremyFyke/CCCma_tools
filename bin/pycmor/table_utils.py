@@ -1,23 +1,13 @@
-""" Parse the CCCma CMIP6 variable tables (spreadsheet) for use in CMORization
-    Loop over rows in the table and call conversion functions.
+""" 
+    This module does most of the heavy lifting during the "CMORization" 
+    process, with the main function being ```convert_table()``. The 
+    rest of the functions are used for things like file system manipulation,
+    running optional decks, or parsing that data contained in the 
+    CCCma variable tables.
 
-    NCS 12/2018
+    .. note::
 
-    TO DO:
-        - generalize to AGCM vars and improve coding
-        - GET CODE REVIEW OF THIS MODULE.. its getting a bit hairy
-
-    Fnctns:
-        get_vartab()
-        convert_table()
-        log_err()
-        sumamrize_CMOR_output()
-        access_file()
-        create_user_table()
-        set_exp_info()
-        parse_exptable()
-        conv_str2date()
-        deduce_conversion_realm()
+        - a code review is required for this module.. its getting a bit hairy
 """
 
 import sys
@@ -44,15 +34,19 @@ user_req_vars_in_tables = []    # list of user requested vars that were found in
 var_hashes = {}                 # dictionary to store the new variable hashes, if produced
 
 def get_vartab(vtabdir, cmor_table):
-    """
-        load the desired variable json table
+    """Load the desired variable json table.
 
-        Inputs:
-            vtabdir     (str)   : absolute path of directory containing the variable json tables
-            cmor_table  (str)   : cmor table identifier
+        Parameters
+        ----------
+            vtabdir : str
+                absolute path of directory containing the variable json tables
+            cmor_table : str
+                cmor table identifier
 
-        Outputs:
-            table       (dict)  : dictionary containing the desired variable table data
+        Returns
+        -------
+            table : dict
+                dictionary containing the desired variable table data
     """
     # get table
     table_fl    = "CMIP6_{}.json".format(cmor_table)
@@ -63,11 +57,12 @@ def get_vartab(vtabdir, cmor_table):
     return table
 
 def mkclean_dir(dirpth):
-    """
-        Build clean directory, removing old one if found
+    """Build clean directory, removing old one if found.
 
-        Inputs:
-            dirpath:    (str)   : directory to clean and create
+        Parameters
+        ----------
+            dirpath : str
+                directory to clean and create
     """
     # clean
     if os.path.isdir(dirpth):
@@ -79,32 +74,73 @@ def mkclean_dir(dirpth):
     os.makedirs(dirpth)
 
 def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
-                    use_cmorvar_logfile=False, check_deltas=False, test_compliance=False, production=False, outpath='output',
-                    default_version='version', new_version='retracted_version',no_exclusions=False,
-                    exptable='cmip6_experiments/cmip6_experiment.txt',
-                    retracted_basefile='cmip6_experiments/retracted_vars.json',retracted_addfiles=None):
-    """Loops over variables in a CCCma variable table and convert them
+                    use_cmorvar_logfile=False, check_deltas=False, test_compliance=False, production=False, outpath='output', 
+                    no_exclusions=False, default_version='version', new_version='updated_version',
+                    retracted_basefile='cmip6_experiments/retracted_vars.json',retracted_addfiles=None,
+                    exptable='cmip6_experiments/cmip6_experiment.txt'):
+    """Loops over variables in a CCCma variable table and convert them into 
+       "CMORized" netcdf file.
 
-    Inputs:
-        tab_dat             (dict)  : nested dict containing dict for each variable row in the table
-        runid               (str)   : the runid being converted
-        cmor_table          (str)   : the cmor table to process
-        cmorvars            (list)  : optional list of cmor variable names to process
-        nemo_mesh_mask_file (str)   : The name of a saved nemo mesh mask file to use.
-        use_cmorvar_logfile (bool)  : if set to True, stores individual CMOR logs in 'cmor_logs' directory
-        check_deltas        (bool)  : if set to True, compare the variable-array hashes to those stored in
-                                        bin/pycmor/continuous_integration.
-        test_compliance     (bool)  : if set to True, run output files through predicted compliance pipeline
-        production          (bool)  : if set to True, runs conversion in 'production' mode. As of 2019-03-04, this
-                                        only controls the presence of a Disclaimer message in the meta data.
-        outpath             (str)   : location where CMOR should write the output
-        version             (str)   : last component of the pathname, indicating the version of the data
-        no_exclusions       (bool)  : if set to True, attempt to convert all possible variables, regardless of experiment/runid
-        exptable            (str)   : text file containing experiment information
+    Performs considerable consitency checks, and meta-data manipulation prior to 
+    converting through the `CMOR` software. During this process, ``convert_table``
+    logs all errors or problems it sees along the way, writing high-level logging
+    information to ``pycmor-driver-log_${runid}_${cmor_table}.log``, and low level,
+    more detailed information to individual log files (if needed) in 
+    ``./pycmor_logs/${cmor_table}/``. Output specific to ``CMOR`` is controlled by
+    the value of ``use_cmorvar_logfile`` - see the description below for more info.
 
-    Outputs:
-        stderr/stdout from CMOR
-        A logfile detailing failures & stats with prefix 'pycmor-driver-log_'.
+    Parameters
+    ----------
+        tab_dat : dict
+            nested dict containing dict for each variable row in the table
+        runid : str
+            the runid being converted
+        cmor_table : str
+            the cmor table to process
+        cmorvars : list **optional**
+            list of cmor variable names to process. Defaults to ``None``.
+        nemo_mesh_mask_file : str **optional**
+            The name of a saved nemo mesh mask file to use. Defaults to
+            ``nemo_mesh_mask_rc3.nc``.
+        use_cmorvar_logfile : bool **optional**
+            if set to ``True``, stores individual ``CMOR`` logs in
+            ``./cmor_logs/${cmor_table}/`` directory, else the ``CMOR`` output
+            is sent to ``stdout/stderr``. Defaults to ``False``
+        check_deltas : bool **optional**
+            if set to ``True``, compare the variable-array hashes to those stored
+            in ``bin/pycmor/continuous_integration``. Defaults to ``False``.
+        test_compliance : bool **optional**
+            if set to ``True``, run output files through predicted compliance pipeline.
+            Defaults to ``False``. **This significantly increases runtime**.
+        production : bool **optional**
+            if set to ``True``, runs conversion in 'production' mode. As of
+            2019-03-04, this only controls the presence of a Disclaimer message
+            in the meta data. Defaults to ``False``.
+        outpath : str **optional**
+            path to where CMOR will write the output. Defaults to ``output``.
+        no_exclusions : bool **optional**
+            if set to ``True``, attempt to convert all possible variables,
+            regardless of experiment/runid. Defaults to ``False``.
+        default_version : str **optional**
+            the default "version string" associated with the "CMORized" data, 
+            which will be assigned to all converted data, unless this data 
+            was found to be retracted. If this is the case, the value of ``new_version`` 
+            is used. Defaults to ``'version'``.
+        new_version : str **optional**
+            the "version string" that will be attached to any variables that have 
+            been found to be retracted, and a new version is being produced.
+            Defaults to ``'updated_version'``.
+        retracted_basefile : str **optional**
+            the main file that is queried to ascertain if said variable was 
+            retracted and needs an updated "version string".
+            Defaults to ``'cmip6_experiments/retracted_vars.json'``.
+        retracted_addfiles : list of str **optional**
+            a list of ESGF logfiles that can also be queried for additional
+            retraction information. **CURRENTLY UNUSED**.
+            Defaults to ``None``.
+        exptable : str **optional**
+            text file containing experiment information. Defaults to
+            ``'cmip6_experiments/cmip6_experiment.txt'``.
     """
 
     #=================
@@ -270,6 +306,23 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         print(' ')
         print("Working on CMOR variable: {}".format(var))
 
+        # check for variable specific inclusion/exclusion settings
+        if not no_exclusions:
+            if row['Include only for experiments'] and row['Include only for experiments'].strip():
+                include_experiments = row['Include only for experiments'].strip().split(',')
+                if not expdict[runid]['Experiment ID'] in include_experiments:
+                    logtxt  = "'Include only' clause found for {} in {} variable table,\n ".format(var,cmor_table)
+                    logtxt += "and the experiment ID for {} isn't included in the given list.. skipping conversion\n\n".format(runid)
+                    pycmor_logfile.write(logtxt)
+                    continue
+            if row['Exclude for experiments'] and row['Exclude for experiments'].strip():
+                exclude_experiments = row['Exclude for experiments'].strip().split(',')
+                if expdict[runid]['Experiment ID'] in exclude_experiments:
+                    logtxt  = "'Exclude for experiments' clause found for {} in {} variable table,\n".format(var,cmor_table)
+                    logtxt += "and experiment ID for {} found in given list.. skipping conversion \n\n".format(runid)
+                    pycmor_logfile.write(logtxt)
+                    continue
+
         attpt_conv +=1
         conv_files.append({'var' : var, 'file' : None})
 
@@ -310,7 +363,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         else:
             # update stats and skip
             logtxt       = "TS var name not defined for {} (Priority {:.0f})\n".format(var,row['priority'])
-            cccma_tbl_def_err_vars, cccma_tbl_def_err = log_error(logtxt,cccma_tbl_def_err,var,cccma_tbl_def_err_vars,pycmor_logfile)
+            cccma_tbl_def_err_vars, cccma_tbl_def_err = log_err(logtxt,cccma_tbl_def_err,var,cccma_tbl_def_err_vars,pycmor_logfile)
             attpt_conv  -= 1
             continue
 
@@ -615,26 +668,37 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     pycmor_logfile.close()
 
 def log_err(logtxt, cntr, var, dct, logf_obj, add_txt = None):
-    """
-        Store information about error that occurred by:
-            1. writing the defined text to a file object
-            2. increment a counter associated with this error type
-            3. store text in dictionary so it can be presented in a organized format
-                at a later time.
+    """ Log error information.
 
-        Inputs:
-            logtxt     (str)            : text to be stored in the dictionary
-            cntr        (int)           : original counter value
-            var         (str)           : variable name
-            dct         (dict)          : dictionary storying the information
-            logf_obj    (file object)   : object to write the text to
-            add_txt     (str)           : (optional) additional text that should be added to
-                                            logtxt after it is written to log file object,
-                                            but before it is stored in the dictionary.
+        Store information about error that occurred by writing the defined text
+        to a file object (``logf_obj``); incrementing a counter (``cntr``)
+        associated with this error type; and finally, store log text (``logtxt``)
+        in a dictionary (``dct``) so it can be presented in an organized format
+        at a later time.
 
-        Outputs:
-            dct         (dict)  : updated dictionary
-            error_cntr  (int)   : updated counter value
+        Parameters
+        ----------
+            logtxt : str
+                text to be stored in the dictionary
+            cntr : int
+                original counter value
+            var : str
+                variable name
+            dct : dict
+                dictionary storying the information
+            logf_obj : file object
+                object to write the text to
+            add_txt : str **optional**
+                additional text that should be added to logtxt after
+                it is written to log file object, but before it is stored in
+                the dictionary.
+
+        Returns
+        -------
+            dct : dict
+                updated dictionary
+            error_cntr : int
+                updated counter value
     """
     # write to logfile object
     logf_obj.write("{}\n".format(logtxt))
@@ -653,14 +717,21 @@ def summarize_CMOR_output(logdir):
         Given the log directory, this function parses the output files from CMOR and
         provides useful output to the user.
 
-        Note: this function assumes that the logfiles are named as ${varname}_*
+        .. note:: 
 
-        Inputs:
-            logdir  (str)   : directory containing the log files. Note, this function does
-                              not do a recursive search, so the files must live in this directory.
+            this function assumes that the logfiles are named as ${varname}_*
 
-        Outputs:
-            summary (str)   : summary text about the log files.
+        Parameters
+        ----------
+            logdir : str
+                directory containing the log files. Note, this function does
+                not do a recursive search, so the files must live in this
+                directory.
+
+        Returns
+        -------
+            summary : str
+                summary text about the log files.
     """
     logfiles = os.listdir(logdir)
 
@@ -685,7 +756,15 @@ def summarize_CMOR_output(logdir):
     return summary
 
 def access_file(fn, logfile=None):
-    """ Tries to access file fn, and writes errors to logfile
+    """ Tries to access file fn, and writes errors to logfile, returning 1 if 
+        the ``access`` call failed, and 0 on success.
+
+        Parameters
+        ----------
+            fn : str
+                file to access
+            logfile : str **optional**
+                log file to write error output to. Defaults to ``None``.
     """
     print "trying to access {}".format(fn)
     subprocess.call(['access', fn, fn])
@@ -700,26 +779,46 @@ def access_file(fn, logfile=None):
 def create_user_table(runid, vardat, model_grid, user_f_template='cccma_user_input.json', CMIP6_CV_loc='CMIP6_CVs',
                         expdict=None, outpath='output', version='version', production=False):
     """
-        Using the variable table, experiment table, default cccma_user_input.json table, and the CMIP6 source id CV,
-        create custom user table for this variable.
+        Using the variable table, experiment table, and the CMIP6 source id CV, create custom
+        user table for this variable, using the template provided.
 
-        Inputs:
-            runid           (str)   : runid for the experiment that produced the data
-            vardat          (dict)  : dictionary containing information for the specified variable (should come from variable table)
-            model_grid      (str)   : grid type to store in the user table
-            user_f_template (str)   : default file used as template for the user table (information from exp and var tables will
-                                        be used to modify some of these values)
-            CMIP6_CV_loc    (str)   : directory where the CMIP6 controlled vocabulary files are stored
-            expdict         (dict)  : if given, uses the information in this dictionary to set experiment information in user table
-            outpath         (str)   : directory where the converted files will be stored
-            version         (str)   : version string associated with the conversion
-            production      (bool)  : if true, create "production" user table, which means that no Disclaimer about
-                                        preliminary data is included in the resulting tables.
+        Parameters
+        ----------
+            runid : str
+                runid for the experiment that produced the data
+            vardat : dict
+                dictionary containing information for the specified variable
+                (should come from variable table)
+            model_grid : str
+                grid type to store in the user table
+            user_f_template : str **optional**
+                default file used as template for the user table (information
+                from exp and var tables will be used to modify some of these
+                values). Defaults to ``cccma_user_input.json``.
+            CMIP6_CV_loc : str **optional**
+                directory where the CMIP6 controlled vocabulary files are stored.
+                Defaults to ``CMIP6_CVs``.
+            expdict : dict **optional**
+                if given, uses the information in this dictionary to set
+                experiment information in user table. Defaults to 
+                ``None``.
+            outpath : str **optional**
+                directory where the converted files will be stored. Defaults to
+                ``output``.
+            version : str **optional**
+                version string associated with the conversion. Defaults to 
+                ``version``.
+            production : bool **optional**
+                if true, create "production" user table, which means that no
+                Disclaimer about preliminary data is included in the resulting
+                tables. Defaults to ``False``.
 
-        Outputs:
-            user_f_output   (str)   : modified user json filename
-            err_log         (str)   : log of errors that occur during the process
-
+        Returns
+        -------
+            user_f_output : str
+                modified user json filename
+            err_log : str
+                log of errors that occur during the process
     """
 
     # initiate useful vars
@@ -788,16 +887,24 @@ def set_exp_info(user_tab, runid, expdict=None, exptable='cmip6_experiments/cmip
     """
         Take in an existing user table and replace values with information defined in experiment table
 
-        Inputs:
-            user_tab            (dict)  : dictionary containing the user table info to be modified
-            runid               (str)   : runid for the experiment that produced the data
-            expdict             (dict)  : dictionary containing information on various experiments
-            exptable            (str)   : absolute file name of the table containing info for CCCma experiments.
-                                            Only used if expdict isn't given.
+        Parameters
+        ----------
+            user_tab : dict
+                dictionary containing the user table info to be modified
+            runid : str
+                runid for the experiment that produced the data
+            expdict : dict
+                dictionary containing information on various experiments
+            exptable : str
+                absolute file name of the table containing info for CCCma
+                experiments.  Only used if expdict isn't given.
 
-        Outputs:
-            updated_user_tab    (dict)  : dictionary containing the updated user table
-            err_log             (str)   : string that contains error logging
+        Returns
+        -------
+            updated_user_tab : dict
+                dictionary containing the updated user table
+            err_log : str
+                string that contains error logging
 
     """
     # get static calendar and ref time from user table
@@ -904,15 +1011,21 @@ def get_latest_model_hash(runid, runlog_dir='/home/scrd104/public_html/canesm-ru
     """
         Search for runid in the canesm run log directory, and retrieve its latest model hash
 
-        Inputs:
-            runid       (str)   : runid of interest
-            runlog_dir  (str)   : (optional) dictory containing the runlogs.
-                                    Defaults to /home/scrd104/public_html/canesm-run-logs
+        Parameters
+        ----------
+            runid : str
+                runid of interest 
+            runlog_dir : str **optiona**
+                dictory containing the runlogs.  Defaults to
+                ``/home/scrd104/public_html/canesm-run-logs``
 
-        Outputs:
-            CanESM5_hash    (str) : the model hash (from https://gitlab.science.gc.ca/CanESM/CanESM5)
-                                    associated with the latest CanESM version used for the desired runid.
-            err_log         (str) : error string if unable to find the model hash for desired runid.
+        Returns
+        -------
+            CanESM5_hash : str
+                the model hash (from https://gitlab.science.gc.ca/CanESM/CanESM5)
+                associated with the latest ``CanESM`` version used for the desired runid.
+            err_log : str
+                error string if unable to find the model hash for desired runid.
 
     """
     # define necessary params
@@ -940,14 +1053,18 @@ def get_latest_model_hash(runid, runlog_dir='/home/scrd104/public_html/canesm-ru
 
 def parse_exptable(exptable):
     """
-        parse the pipe delimited experiment table turning it into a nested dictionary
+        parse the pipe (``|``) delimited experiment table turning it into a nested dictionary
         where the first key represents the runid.
 
-        Inputs:
-            exptable    (str)   : absolute location of the pipe delimieted experiment table
+        Parameters
+        ----------
+            exptable : str
+                absolute location of the pipe delimieted experiment table
 
-        Outputs:
-            expdict     (dict)  : dictionary of the data contained in exptable
+        Returns
+        -------
+            expdict : dict
+                dictionary of the data contained in exptable
     """
     #--- get experiment table
     with open(exptable,'r') as f:
@@ -982,22 +1099,28 @@ def parse_exptable(exptable):
 
 def conv_str2date(date):
     """
-        take in a string and convert to cftime datetime object. Accepts dates seperated by "-" or
-        ":".
+        take in a string and convert to ``cftime.datetime`` object. Accepts dates seperated by ``-`` or
+        ``:``.
 
-        Note:   - this was written because we want to use cftime, which is the time package used
-                  by the maintainers of netCDF (Unidata), but, as of 2019-01-19, it doesn't have
-                  a function to do this.
+        .. note::
 
-                - the cftime.datetime object has a value for 'dayofwk' and 'dayofyr', and through
-                  our construction here, it populates them with default values of -1 and 1. It is
-                  not clear what they do. Nevertheless, they don't seem to affect our date calcs.
+            - this was written because we want to use cftime, which is the time package used
+              by the maintainers of netCDF (Unidata), but, as of 2019-01-19, it doesn't have
+              a function to do this.
 
-        Inputs:
-            date        (str)   : string to be converted
+            - the ``cftime.datetime`` object has a value for ``dayofwk`` and ``dayofyr``, and through
+              our construction here, it populates them with default values of -1 and 1. It is
+              not clear what they do. Nevertheless, they don't seem to affect our date calcs.
 
-        Outputs:
-            otp_date    (cftime datetime object)    : converted output date
+        Parameters
+        ----------
+            date : str
+                string to be converted
+
+        Returns
+        -------
+            otp_date : ``cftime.datetime``
+                converted output date
     """
 
     # set default error string
@@ -1040,24 +1163,33 @@ def conv_str2date(date):
     return otp_date
 
 def deduce_conversion_realm(var_dat):
-    """
-        take in dictionary of data associated with variables and deduce the 'conversion' realm. In most
-        cases the conversion realm will match the modeling realm, but if text is present in the
-        'CCCma target horizontal/vertical grid' fields, then these data take precedence.
+    """ Determine the "conversion realm" from the information contained in ``var_dat``.
 
-        Note that this function assumes that the information in the 'CCCma target horizontal/vertical grid' fields
-        follows the following format:
+        Take in dictionary of data associated with variables and deduce the
+        'conversion' realm. In most cases the conversion realm will match the
+        modeling realm, but if text is present in the ``CCCma target
+        horizontal/vertical grid`` fields, then these data take precedence.
 
-            ocean_*, or atmos_*
+        .. note:: 
 
-        where the first field in a "_" seperated string represents the 'conversion realm', which can be
-        'ocean' or 'atmos'
+            This function assumes that the information in the
+            ``CCCma target horizontal/vertical grid`` fields follows the
+            following format:
+                
+                ``ocean_*``, or ``atmos_*``
 
-        Inputs:
-            var_dat     (dict)  : dictionary of CMOR table data associated with the variable of interest
+            where the first field in a ``_`` seperated string represents the
+            "conversion realm", which can be ``ocean`` or ``atmos``
 
-        Ouputs:
-            conv_realm  (str)   : the resulting conversion realm (ocean/atmos)
+        Parameters
+        ----------
+            var_dat : dict
+                dictionary of CMOR table data associated with the variable of interest
+
+        Returns
+        -------
+            conv_realm : str
+                the resulting conversion realm (``ocean``/``atmos``)
     """
 
     # define conversion realms
@@ -1118,16 +1250,26 @@ def load_retracted_variables( basefile = None, fnames = None ):
     been retracted by CCCma at CMIP6. A pandas dataframe will be returned from this function which can then be queried
     later to figure out whether a new version number should be made.
 
-    Inputs:
-        basefile (str)      : Path to a file containing retracted variables already in a pandas digestible
-                              format. (This was created by using a similar version of this function from the
-                              raw logfiles).
-        fnames   (list str) : A list of filenames that could be multiple logfiles from the ESGF server
-                              This is expected to be a file delimited by '|' with the headers given
-                              by the second row (index 1), two footer rows.
-    Outputs:
-        df    (pandas df)   : The pandas dataframe containing all information about the retracted variables
+    Parameters
+    ----------
+        basefile : str **optional**
+            Path to a file containing retracted variables already in a pandas digestible
+            format. (This was created by using a similar version of this function from the
+            raw logfiles).
+        fnames : list str **optional**
+            A list of filenames that could be multiple logfiles from the ESGF server
+            This is expected to be a file delimited by '|' with the headers given
+            by the second row (index 1), two footer rows.
 
+    Returns
+    -------
+        df : ``pandas dataframe``
+            The pandas dataframe containing all information about the retracted variables
+
+    Raises
+    ------
+        Exception
+            If both parameters have been set to ``None``
     '''
 
     if basefile is None and fnames is None:
@@ -1187,15 +1329,32 @@ def set_var_version( var, table, expinfo, retracted_df, default_version, new_ver
 
     Most variables will have the same version number. However, if a variable has been retracted the version should be
     set to new_version
-    Inputs:
-        var             (str)          : The CMOR name of the variable being converted
-        table           (str)          : The CMOR table of the variable being converted
-        runinfo         (dict)         : Dictionary containing the parsed experiment info table for the given runid
-        retracted_df    (pd dataframe) : Dataframe with information about the retracted variables
-        default_version (str)          : The default version string to use for non-retracted variables
-        new_version     (str)          : The version to use for variables which have been previously retracted
-    Outputs:
-        version         (str)          : The string that the variable will be used
+
+    Parameters
+    ----------
+        var : str
+            The CMOR name of the variable being converted
+        table : str
+            The CMOR table of the variable being converted
+        runinfo : dict
+            Dictionary containing the parsed experiment info table for the given runid
+        retracted_df : ``pandas dataframe``
+            Dataframe with information about the retracted variables
+        default_version : str
+            The default version string to use for non-retracted variables
+        new_version : str
+            The version to use for variables which have been previously retracted
+
+    Returns
+    -------
+        version : str
+            The string that the variable will be used
+
+    Raises
+    ------
+        Exception 
+            If it is found that ``var`` has been retracted, yet ``new_version``
+            was set to an empty string.
     '''
 
     # Build the search criteria to find the variable in the table
@@ -1216,8 +1375,12 @@ def set_var_version( var, table, expinfo, retracted_df, default_version, new_ver
         return default_version
 
 def check_repo():
-    """
-        Verify that the repository is clean, and throw exception if not.
+    """ Verify that the repository is clean, and throw exception if not.
+
+    Raises
+    ------
+    Exception
+        If uncommitted changes are found in the working :code:`ncconv` repository.
     """
     # store current working dir and navigate into repo
     cwd = os.getcwd()
@@ -1239,29 +1402,39 @@ def check_repo():
 
 
 def run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, out_suff='derived', wrk_dir='optional_deck_wrk'):
-    """
-        Spawn a subprocess to run the optional deck on the given input variable/file
-        lists. 
+    """Spawn a subprocess to run the optional deck on the given input variable/file lists. 
 
-        Args:
-            optdeck (str): optional deck to run 
-                (MUST BE ON IN :code:`ncconv/bin`)
-            tsvars_L (list of str): variables being operated on
-            diagfiles (list of str): filetypes containing the variables in :code:`tsvars_L`.
-                If `len(diagfiles) > 1`, it **must** be the same length as `tsvars_L`. If
-                `len(diagfiles) == 1`, the function assumes all variables in `tsvars_L` 
-                are found in the same filetype.
-            pfx (str): prefix found in **all** input files, before the filetype (ex. `sc_{runid}_{chunk}`)
-            out_suff (str, optional): text that is used to define the output file in combination
-                with `pfx`. Defaults to `derived`.
-            optional_deck_wrk (str): path to the optional deck scratch space. **Gets cleaned if 
-                exists prior to execution, and is cleaned on completion or Exception.** Defaults
-                to `optional_deck_wrk`.
+        Parameters
+        ----------
+            optdeck : str
+                optional deck to run (**Note:** the executable binary must be in
+                :code:`ncconv/bin`).
+            tsvars_L : list of str
+                variables being operated on
+            diagfiles : list of str
+                filetypes containing the variables in :code:`tsvars_L`.  If
+                :code:`len(diagfiles) > 1`, it **must** be the same length as
+                :code:`tsvars_L`. If :code:`len(diagfiles) == 1`, the function
+                assumes all variables in :code:`tsvars_L` are found in the same
+                filetype.
+            pfx : str
+                prefix found in **all** input files, before the filetype (ex. :code:`sc_{runid}_{chunk}`)
+            out_suff : str, **optional**
+                text that is used to define the output file in combination with
+                :code:`pfx`. Defaults to :code:`derived`.
+            wrk_dir : str
+                path to the optional deck scratch space. **Gets cleaned if exists
+                prior to execution, and is cleaned on completion or Exception.**
+                Defaults to :code:`optional_deck_wrk`.
 
-        Returns:
-            success (bool): `True` if optional deck runs successfully, `False` otherwise.
-            outfile (str): Name of the produced file.
-            logtxt (str): Error text associated with running the optional deck.
+        Returns
+        -------
+            success : bool 
+                :code:`True` if optional deck runs successfully, `False` otherwise.
+            outfile : str
+                Name of the produced file.
+            logtxt : str
+                Error text associated with running the optional deck.
     """
     print("Applying optional deck: {}".format(optdeck))
     cwd = os.getcwd()
