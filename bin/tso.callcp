@@ -15,7 +15,7 @@ for ctab in $ctablist; do
   nth=0
   year=$nccv_start
   while [[ $year -le $nccv_stop ]]; do
-    if [[ -z "$yearlist" || $yearlist =~ $year ]]; then
+    if [[ -z "$yearlist" || " $yearlist " =~ " $year " ]]; then
       chunk=${year}_${year}
   
       WRK_DIR=$dirwrk00/${runid}/$chunk

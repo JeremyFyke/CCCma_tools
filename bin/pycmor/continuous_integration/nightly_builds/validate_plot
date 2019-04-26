@@ -13,11 +13,12 @@ source activate val-env     # required to get jinja2 package
 #=======================
 # clone/update the validate repo and 
 if [ ! -d "$VALIDATE_DIR" ]; then
-    git clone $VALIDATE_REPO --branch $VALIDATE_BRANCH --single-branch $VALIDATE_DIR
+    git clone $VALIDATE_REPO --branch $VALIDATE_BRANCH $VALIDATE_DIR
 else
     cd $VALIDATE_DIR
-    git checkout $VALIDATE_BRANCH
-    git fetch 
+    git reset --hard                # make sure we are in a clean repo
+    git checkout $VALIDATE_BRANCH   # checkout desired branch
+    git fetch                       # update
     git pull
 fi
 
