@@ -285,6 +285,23 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
         print(' ')
         print("Working on CMOR variable: {}".format(var))
 
+        # check for variable specific inclusion/exclusion settings
+        if not no_exclusions:
+            if row['Include only for experiments'] and row['Include only for experiments'].strip():
+                include_experiments = row['Include only for experiments'].strip().split(',')
+                if not expdict[runid]['Experiment ID'] in include_experiments:
+                    logtxt  = "'Include only' clause found for {} in {} variable table,\n ".format(var,cmor_table)
+                    logtxt += "and the experiment ID for {} isn't included in the given list.. skipping conversion\n\n".format(runid)
+                    pycmor_logfile.write(logtxt)
+                    continue
+            if row['Exclude for experiments'] and row['Exclude for experiments'].strip():
+                exclude_experiments = row['Exclude for experiments'].strip().split(',')
+                if expdict[runid]['Experiment ID'] in exclude_experiments:
+                    logtxt  = "'Exclude for experiments' clause found for {} in {} variable table,\n".format(var,cmor_table)
+                    logtxt += "and experiment ID for {} found in given list.. skipping conversion \n\n".format(runid)
+                    pycmor_logfile.write(logtxt)
+                    continue
+
         attpt_conv +=1
         conv_files.append({'var' : var, 'file' : None})
 
