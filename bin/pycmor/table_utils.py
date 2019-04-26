@@ -136,8 +136,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             Defaults to ``'cmip6_experiments/retracted_vars.json'``.
         retracted_addfiles : list of str **optional**
             a list of ESGF logfiles that can also be queried for additional
-            retraction information. **CURRENTLY UNUSED**.
-            Defaults to ``None``.
+            retraction information. Defaults to ``None``.
         exptable : str **optional**
             text file containing experiment information. Defaults to
             ``'cmip6_experiments/cmip6_experiment.txt'``.
@@ -288,7 +287,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
     # Load the retracted variable tables
     if production:
-        retracted_df = load_retracted_variables( basefile = retracted_basefile, fnames = None )
+        retracted_df = load_retracted_variables( basefile = retracted_basefile, fnames = retracted_addfiles )
 
     #===============
     # Variable loop
