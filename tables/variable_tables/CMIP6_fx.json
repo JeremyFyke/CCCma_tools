@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_15Apr2019_23h56m44sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_26Apr2019_22h27m06sUTC.xlsx", 
     "MIP table": "fx"
   }, 
   "areacella": {
@@ -165,7 +165,7 @@
     "CCCma TS var name": "DATA_DESCRIPTION", 
     "CCCma diag file": null, 
     "CCCma units": null, 
-    "CCCma optional deck": "maxroot", 
+    "CCCma optional deck": null, 
     "CCCma comment": "max(ROOT)", 
     "CCCma NetCDF comment": "Max. rooting depth is tricky to derive given CTEM's dynamic vegetation. So let's not output this variable. Vivek. 8 Mar, 2019.", 
     "CCCma target vertical grid": null, 

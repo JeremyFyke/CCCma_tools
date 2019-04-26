@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_15Apr2019_23h56m44sUTC.xlsx", 
+    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_26Apr2019_22h27m06sUTC.xlsx", 
     "MIP table": "SImon"
   }, 
   "sfdsi": {
@@ -272,18 +272,18 @@
   "siconca": {
     "CMOR Name": "siconca", 
     "CMOR Name, any freq": "siconca", 
-    "CCCma check": "Not in the SIMIP paper, DY", 
-    "CCCma hist file": null, 
+    "CCCma check": null, 
+    "CCCma hist file": "gs", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
-    "CCCma diag file": null, 
-    "CCCma units": null, 
-    "CCCma optional deck": null, 
-    "CCCma comment": null, 
+    "CCCma TS var name": "sicn", 
+    "CCCma diag file": "gp", 
+    "CCCma units": "1", 
+    "CCCma optional deck": "mltby100_sicn", 
+    "CCCma comment": "SICN*FOCN on agcm grid", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
-    "CCCma target horizontal grid": null, 
+    "CCCma target horizontal grid": "atmos_grid", 
     "Include only for experiments": null, 
     "Exclude for experiments": null, 
     "long_name": "Sea-ice Area Percentage (Atmospheric Grid)", 
