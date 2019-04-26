@@ -23,9 +23,9 @@ copyright = u'2019, Environment and Climate Change Canada'
 author = u'Clint Seinen'
 
 # The short X.Y version
-version = u'v1'
+version = u'v1.2'
 # The full version, including alpha/beta/rc tags
-release = u'v1.1.1'
+release = u'v1.2.0'
 
 
 # -- General configuration ---------------------------------------------------
