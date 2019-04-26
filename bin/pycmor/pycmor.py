@@ -46,8 +46,10 @@ parser.add_argument("-L", "--cmorvarlogs",
                         dest='use_cmorvar_logs', action='store_true', default=False)
 parser.add_argument("-o", "--outpath", type=str, default='output',
                         help="Output dir for CMORized netcdf files (if given, overrides 'outpath' in cccma_user_input.json)")
-parser.add_argument("-v", "--version", type=str, default='version',
+parser.add_argument("-v", "--default_version", type=str, default='default_version',
                         help="Final component of output path, indicating the version of the data")
+parser.add_argument("-n", "--new_version", type=str, default='',
+                        help="Alternate version string to use for retracted variables")
 parser.add_argument("--prod", action='store_true', default=False, 
                         help=("make pycmor run conversion if 'production' mode. As of 2019-03-04, this only controls the presence "+
                               " a disclaimer in the resulting meta data."))
@@ -89,7 +91,8 @@ for tab in ctable_list:
         tu.convert_table(tab_dat, args.runid, tab, args.chunk,cvars_list, args.nemo_mesh_file, 
                             use_cmorvar_logfile=args.use_cmorvar_logs, check_deltas=args.check_deltas,
                             test_compliance=args.test_compliance, production=args.prod,
-                            outpath=args.outpath, version=args.version, no_exclusions=args.no_exclusions)
+                            outpath=args.outpath, default_version=args.default_version, new_version=args.new_version,
+                            no_exclusions=args.no_exclusions)
     except Exception as exc:
         print("Exception occured when extracting variable table for {} in {}\n Error output:".format(tab,args.vtabdir)) 
         print(traceback.format_exc())
