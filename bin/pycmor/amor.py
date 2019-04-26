@@ -84,13 +84,13 @@ d_model = {
     'CanESM5'   : {
         # Model resolution
         'resolution'    : {
-            'delt'          : 900.  # AGCM timestep, in seconds
-        ,   'nlon'          : 128   # no. of longitudes
-        ,   'nlat'          : 64    # no. of latitudes
-        ,   'spectral res'  : 'T63'
+            'delt'          : 900.,  # AGCM timestep, in seconds
+            'nlon'          : 128,   # no. of longitudes
+            'nlat'          : 64,    # no. of latitudes
+            'spectral res'  : 'T63',
             # For AGCM model levels ('alevel'), provide the levels string
             # as given in the jobfile. 
-        ,   'alevel'        : '''
+            'alevel'        : '''
           h01="-0108"; h02="-0144"; h03="-0190"; h04="-0250"; h05="-0327";
           h06="-0426"; h07="-0550"; h08="-0708"; h09="-0904"; h10="   11";
           h11="   15"; h12="   18"; h13="   23"; h14="   28"; h15="   35";
@@ -101,23 +101,24 @@ d_model = {
           h36="  742"; h37="  780"; h38="  813"; h39="  841"; h40="  865";
           h41="  885"; h42="  902"; h43="  916"; h44="  930"; h45="  944";
           h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
-            '''
-        ,   'alevel units'  : '1'
+            ''',
+            'alevel units'  : '1',
             # p_min = lowest pressure (units: hPa) that the model can provide
-        ,   'p_min'         : 1. 
+            'p_min'         : 1., 
             # d_levs_req2out specifies what are the actual type of model
             # levels. This is used to map requested levels to actual levels.
-        ,   'd_levs_req2out' : {
+            'd_levs_req2out' : {
                 'alevel'        : 'alternate_hybrid_sigma'
             ,   'alevhalf'      : 'alternate_hybrid_sigma_half'
-            }
+            },
             # Soil depth
-        ,   'sdepth'        : np.array([ 0.5, 1.0, 1.5 ]) # made-up values, fix later (13feb.19)
-        ,   'sdepth units'  : 'm'
-        }
+            'sdepth_bnds'   : np.array([[0., 0.1],[0.1,.35],[.35,4.1]]), # top & bottom of each soil layer
+            'sdepth'        : np.array([ 0.1, 0.35, 4.1 ]), # layer bottoms
+            'sdepth units'  : 'm',
+        },
         # Date at which the model starts running
         # (NOT the time axis reference date! This is a model property.)
-    ,   'model_start'   : {'year' : 1, 'month' : 1, 'day' : 1}
+        'model_start'   : {'year' : 1, 'month' : 1, 'day' : 1},
     }
 }
 ###############################################################################
@@ -1557,13 +1558,6 @@ def agcm_to_cmor(
     # output nc file to its preferred value (1.e20).
     misval = 1.e38
     
-    
-    if not True:
-        adf = ad.flatten()
-        ind = np.where(adf == 1.e38)[0]
-        print len(adf), len(ind)
-    
-        stop
  
     ###########################################################################
     # Define the dimensions in the ccc field, and the requested dimensions.
@@ -1679,6 +1673,7 @@ def agcm_to_cmor(
     for dim,dn in enumerate(dims):
         g = dv[dn]
         # g = grid for this dimension from the ccc file
+        b = None
                     
         # If dimension has size=1 there's no need to define a CMOR dimension
         # for it. Size=1 dimensions are ok in the data array. CMOR will remove
@@ -1953,22 +1948,17 @@ def agcm_to_cmor(
                     # that use this dimension.
                     
                     gm = d_model[model]['resolution'][dn_req]
+                    gm_bnds = d_model[model]['resolution'][dn_req + '_bnds']
                     gm_units = d_model[model]['resolution'][dn_req + ' units']
                     
                     assert len(gm) == len(g)
                     assert gm_units == dv['level_units'] 
-
-                    if True:
-                        # TEMPORARY - PUT IN CORRECT BOUNDS LATER (13feb.19)
-                        msg('LEVELS BOUNDS NOT YET CORRECT, FIX LATER '\
-                            + '(13 FEB 2019), LEVELS TYPE: ' + dn_req)
-                        b = get_bounds(gm, gm.min()*.9, gm.max()*1.1) 
                     
                     d = {
                         'table_entry'   : level_set
                     ,   'units'         : gm_units
                     ,   'coord_vals'    : gm
-                    ,   'cell_bounds'   : b
+                    ,   'cell_bounds'   : gm_bnds
                     }
                     d_cmor_axis[dn] = cmor.axis(**d)
                     axis_ids += [ d_cmor_axis[dn] ]
