@@ -353,7 +353,7 @@ EOF
 
 ### Initiate .${runid}-log.db
 #LOG_DB="$CCRNSRC/../${runid}-log.db"
-if [ -z "CANESM_DFFSFX" ]; then
+if [ -z "$CANESM_DFFSFX" ]; then
     LOG_DB="$CCRNSRC/../${CANESM_RUNID}-log.db"
     CFG_BRANCH="${CANESM_RUNID}"
 else
