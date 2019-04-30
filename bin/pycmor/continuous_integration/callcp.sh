@@ -22,7 +22,6 @@ outpath='.'                                 # output location of netcdf files pr
 version='continuous-integration'
 
 # Set up additional environment considerations
-. /home/$user/PRODUCTION/$runid/env_setup_file
 export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
 
 cmor_table='Amon'
