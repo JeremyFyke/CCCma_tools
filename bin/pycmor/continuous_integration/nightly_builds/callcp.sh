@@ -14,7 +14,6 @@ tabgrp1='3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFd
 tabgrp2='EdayZ Efx Emon EmonZ Eyr IfxAnt IfxGre ImonAnt ImonGre LImon Lmon Oclim Oday Ofx Omon Oyr SIday SImon day fx'
 
 # Set up additional environment considerations
-. /home/$user/PRODUCTION/$runid/env_setup_file
 export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
 
 pycmor.py --check_deltas --no_exclusions -L -r $runid -t "$tabgrp1" -d $vtabdir -k $chunk -o $outpath -v $version >> tabgrp1.log 2>&1
