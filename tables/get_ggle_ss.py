@@ -5,7 +5,6 @@ Can run this at the bash prompt like so:
     python get_ggle_ss.py 
 Also output spreadsheet content to json files. 
 
-Last Updated: 2019-01-07 Clint Seinen
 '''
 
 import os
@@ -33,7 +32,7 @@ l_gs = []
 d = {
     'url_google_sheet'  : 'https://docs.google.com/spreadsheets/d/1JLsCcp9CCP-39ZE5OCN0xaerMwLe4EvmYj-a4-6KWjM',
     'url_google_drive'  : url_google_drive,
-    'filename'          : 'output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019.xlsx',
+    'filename'          : 'output_variables_dreq01.00.29.xlsx',
 }
 l_gs += [d]
 # -- CANOE override sheet

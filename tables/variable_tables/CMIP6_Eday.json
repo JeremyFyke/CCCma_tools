@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_26Apr2019_22h27m06sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_02May2019_16h50m09sUTC.xlsx", 
     "MIP table": "Eday"
   }, 
   "ccldncl": {
@@ -18,8 +18,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Cloud Droplet Number Concentration of Convective Cloud Tops", 
     "units": "m-3", 
     "description": "Droplets are liquid only.  Report concentration 'as seen from space' over convective liquid cloudy portion of grid cell.  This is the value from uppermost model layer with liquid cloud or, if available, it is better to sum over all liquid cloud tops, no matter where they occur, as long as they are seen from the top of the atmosphere. Weight by total liquid cloud top fraction of  (as seen from TOA) each time sample when computing monthly mean.", 
@@ -38,8 +38,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "cldnci": {
     "CMOR Name": "cldnci", 
@@ -56,8 +56,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ice Crystal Number Concentration of Cloud Tops", 
     "units": "m-3", 
     "description": "Concentration 'as seen from space' over ice-cloud portion of grid cell.  This is the value from uppermost model layer with ice cloud or, if available, it is the sum over all ice cloud tops, no matter where they occur, as long as they are seen from the top of the atmosphere. Weight by total ice cloud top fraction (as seen from TOA) of each time sample when computing monthly mean.", 
@@ -76,8 +76,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "cldnvi": {
     "CMOR Name": "cldnvi", 
@@ -94,8 +94,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Column Integrated Cloud Droplet Number", 
     "units": "m-2", 
     "description": "Droplets are liquid only.  Values are weighted by liquid cloud fraction in each layer when vertically integrating, and for monthly means the samples are weighted by total liquid cloud fraction (as seen from TOA).", 
@@ -114,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "clivic": {
     "CMOR Name": "clivic", 
@@ -132,8 +132,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Convective Ice Water Path", 
     "units": "kg m-2", 
     "description": "calculate mass of convective ice water in the column divided by the area of the column (not just the area of the cloudy portion of the column). This includes precipitating frozen hydrometeors ONLY if the precipitating hydrometeors affect the calculation of radiative transfer in model.", 
@@ -152,8 +152,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "clwvic": {
     "CMOR Name": "clwvic", 
@@ -170,8 +170,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Convective Condensed Water Path", 
     "units": "kg m-2", 
     "description": "calculate mass of convective condensed (liquid + ice) water in the column divided by the area of the column (not just the area of the cloudy portion of the column). This includes precipitating hydrometeors ONLY if the precipitating hydrometeors affect the calculation of radiative transfer in model.", 
@@ -190,8 +190,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "hursminCrop": {
     "CMOR Name": "hursminCrop", 
@@ -208,8 +208,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Daily Minimum Near-Surface Relative Humidity over Crop Tile", 
     "units": "%", 
     "description": "The relative humidity with respect to liquid water for T> 0 C, and with respect to ice for T<0 C.", 
@@ -246,8 +246,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Specific Humidity", 
     "units": "1", 
     "description": "These are standard variables from CMIP5.", 
@@ -266,8 +266,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1), VolMIP(1)", 
-    "experiments": "  piControl (DynVar:1,VolMIP:1), historical (DynVar:1)"
+    "MIPs (requesting)": "  DynVar(1,1,1,1), VolMIP(1)", 
+    "experiments": "  amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
   }, 
   "hus850": {
     "CMOR Name": "hus850", 
@@ -284,8 +284,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Specific Humidity", 
     "units": "1", 
     "description": "Specific Humidity", 
@@ -304,8 +304,84 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  PMIP(1,1)", 
-    "experiments": "  piControl (PMIP:1), historical (PMIP:1)"
+    "MIPs (requesting)": "  PMIP(1,1,1,1)", 
+    "experiments": "  amip (PMIP:1), 1pctCO2 (PMIP:1), historical (PMIP:1), piControl (PMIP:1)"
+  }, 
+  "jpdftaureicemodis": {
+    "CMOR Name": "jpdftaureicemodis", 
+    "CMOR Name, any freq": "jpdftaureicemodis", 
+    "CCCma check": null, 
+    "CCCma hist file": null, 
+    "CCCma hist var names": null, 
+    "CCCma hist var frequency": null, 
+    "CCCma TS var name": null, 
+    "CCCma diag file": null, 
+    "CCCma units": null, 
+    "CCCma optional deck": null, 
+    "CCCma comment": null, 
+    "CCCma NetCDF comment": null, 
+    "CCCma target vertical grid": null, 
+    "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
+    "long_name": "MODIS Joint Distribution of Optical Thickness and Particle Size, Ice", 
+    "units": "%", 
+    "description": "MODIS Optical Thickness-Particle Size joint  distribution, ice", 
+    "comment": "Joint probability distribution function, giving probability of cloud as a function of optical thickness and particle size, as measured by MODIS. For cloud ice particles.", 
+    "out_name": "jpdftaureicemodis", 
+    "standard_name": "cloud_area_fraction_in_atmosphere_layer", 
+    "cell_methods": "area: time: mean", 
+    "positive": null, 
+    "type": "real", 
+    "dimensions": "longitude latitude effectRadIc tau time", 
+    "modeling_realm": "atmos", 
+    "frequency": "day", 
+    "cell_measures": "area: areacella", 
+    "valid_min": null, 
+    "valid_max": null, 
+    "ok_min_mean_abs": null, 
+    "ok_max_mean_abs": null, 
+    "priority": 1.0, 
+    "MIPs (requesting)": "  CFMIP(1)", 
+    "experiments": "  amip (CFMIP:1)"
+  }, 
+  "jpdftaureliqmodis": {
+    "CMOR Name": "jpdftaureliqmodis", 
+    "CMOR Name, any freq": "jpdftaureliqmodis", 
+    "CCCma check": null, 
+    "CCCma hist file": null, 
+    "CCCma hist var names": null, 
+    "CCCma hist var frequency": null, 
+    "CCCma TS var name": null, 
+    "CCCma diag file": null, 
+    "CCCma units": null, 
+    "CCCma optional deck": null, 
+    "CCCma comment": null, 
+    "CCCma NetCDF comment": null, 
+    "CCCma target vertical grid": null, 
+    "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
+    "long_name": "MODIS Optical Thickness-Particle Size Joint Distribution, Liquid", 
+    "units": "%", 
+    "description": "MODIS Optical Thickness-Particle Size joint  distribution, liquid", 
+    "comment": "Joint probability distribution function, giving probability of cloud as a function of optical thickness and particle size, as measured by MODIS. For liquid cloud particles.", 
+    "out_name": "jpdftaureliqmodis", 
+    "standard_name": "cloud_area_fraction_in_atmosphere_layer", 
+    "cell_methods": "area: time: mean", 
+    "positive": null, 
+    "type": "real", 
+    "dimensions": "longitude latitude effectRadLi tau time", 
+    "modeling_realm": "atmos", 
+    "frequency": "day", 
+    "cell_measures": "area: areacella", 
+    "valid_min": null, 
+    "valid_max": null, 
+    "ok_min_mean_abs": null, 
+    "ok_max_mean_abs": null, 
+    "priority": 1.0, 
+    "MIPs (requesting)": "  CFMIP(1)", 
+    "experiments": "  amip (CFMIP:1)"
   }, 
   "lai": {
     "CMOR Name": "lai", 
@@ -322,8 +398,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Leaf Area Index", 
     "units": "1", 
     "description": "A ratio obtained by dividing the total upper leaf surface area of vegetation by the (horizontal) surface area of the land on which it grows.", 
@@ -342,8 +418,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  C4MIP(1,1)", 
-    "experiments": "  piControl (C4MIP:1), historical (C4MIP:1)"
+    "MIPs (requesting)": "  C4MIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (C4MIP:1), 1pctCO2 (C4MIP:1), historical (C4MIP:1), piControl (C4MIP:1)"
   }, 
   "loadbc": {
     "CMOR Name": "loadbc", 
@@ -360,8 +436,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Load of Black Carbon Aerosol", 
     "units": "kg m-2", 
     "description": "The total dry mass of black carbon aerosol particles per unit area.", 
@@ -380,8 +456,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "loaddust": {
     "CMOR Name": "loaddust", 
@@ -398,8 +474,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Load of Dust", 
     "units": "kg m-2", 
     "description": "The total dry mass of dust aerosol particles per unit area.", 
@@ -418,8 +494,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "loadnh4": {
     "CMOR Name": "loadnh4", 
@@ -436,8 +512,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Load of NH4", 
     "units": "kg m-2", 
     "description": "The total dry mass of ammonium aerosol particles per unit area.", 
@@ -456,8 +532,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "loadno3": {
     "CMOR Name": "loadno3", 
@@ -474,8 +550,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Load of NO3", 
     "units": "kg m-2", 
     "description": "The total dry mass of nitrate aerosol particles per unit area.", 
@@ -494,8 +570,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "loadoa": {
     "CMOR Name": "loadoa", 
@@ -512,8 +588,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Load of Dry Aerosol Organic Matter", 
     "units": "kg m-2", 
     "description": "atmosphere dry organic content: This is the vertically integrated sum of atmosphere_primary_organic_content and atmosphere_secondary_organic_content (see next two table entries).", 
@@ -532,8 +608,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "loadpoa": {
     "CMOR Name": "loadpoa", 
@@ -550,8 +626,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Load of Dry Aerosol Primary Organic Matter", 
     "units": "kg m-2", 
     "description": "The total dry mass of primary particulate organic aerosol particles per unit area.", 
@@ -570,8 +646,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "loadso4": {
     "CMOR Name": "loadso4", 
@@ -588,8 +664,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Load of SO4", 
     "units": "kg m-2", 
     "description": "The total dry mass of sulfate aerosol particles per unit area.", 
@@ -608,8 +684,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "loadsoa": {
     "CMOR Name": "loadsoa", 
@@ -626,8 +702,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Load of Dry Aerosol Secondary Organic Matter", 
     "units": "kg m-2", 
     "description": "The total dry mass of secondary particulate organic aerosol particles per unit area.", 
@@ -646,8 +722,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "loadss": {
     "CMOR Name": "loadss", 
@@ -664,8 +740,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Load of Sea-Salt Aerosol", 
     "units": "kg m-2", 
     "description": "The total dry mass of sea salt aerosol particles per unit area.", 
@@ -684,8 +760,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "mlotst": {
     "CMOR Name": "mlotst", 
@@ -702,8 +778,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Mixed Layer Thickness Defined by Sigma T", 
     "units": "m", 
     "description": "Sigma T is potential density referenced to ocean surface.", 
@@ -740,8 +816,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Frozen Water Content of Soil Layer", 
     "units": "kg m-2", 
     "description": "in each soil layer, the mass of water in ice phase.  Reported as \"missing\" for grid cells occupied entirely by \"sea\"", 
@@ -760,8 +836,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  C4MIP(1,1)", 
-    "experiments": "  piControl (C4MIP:1), historical (C4MIP:1)"
+    "MIPs (requesting)": "  C4MIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (C4MIP:1), 1pctCO2 (C4MIP:1), historical (C4MIP:1), piControl (C4MIP:1)"
   }, 
   "mrsll": {
     "CMOR Name": "mrsll", 
@@ -778,8 +854,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Liquid Water Content of Soil Layer", 
     "units": "kg m-2", 
     "description": "in each soil layer, the mass of water in liquid phase.  Reported as \"missing\" for grid cells occupied entirely by \"sea\"", 
@@ -798,8 +874,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  C4MIP(1,1)", 
-    "experiments": "  piControl (C4MIP:1), historical (C4MIP:1)"
+    "MIPs (requesting)": "  C4MIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (C4MIP:1), 1pctCO2 (C4MIP:1), historical (C4MIP:1), piControl (C4MIP:1)"
   }, 
   "mrsol": {
     "CMOR Name": "mrsol", 
@@ -816,8 +892,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Total Water Content of Soil Layer", 
     "units": "kg m-2", 
     "description": "in each soil layer, the mass of water in all phases, including ice.  Reported as \"missing\" for grid cells occupied entirely by \"sea\"", 
@@ -836,8 +912,46 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  C4MIP(1,1)", 
-    "experiments": "  piControl (C4MIP:1), historical (C4MIP:1)"
+    "MIPs (requesting)": "  C4MIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (C4MIP:1), 1pctCO2 (C4MIP:1), historical (C4MIP:1), piControl (C4MIP:1)"
+  }, 
+  "parasolRefl": {
+    "CMOR Name": "parasolRefl", 
+    "CMOR Name, any freq": "parasolRefl", 
+    "CCCma check": null, 
+    "CCCma hist file": null, 
+    "CCCma hist var names": null, 
+    "CCCma hist var frequency": null, 
+    "CCCma TS var name": null, 
+    "CCCma diag file": null, 
+    "CCCma units": null, 
+    "CCCma optional deck": null, 
+    "CCCma comment": null, 
+    "CCCma NetCDF comment": null, 
+    "CCCma target vertical grid": null, 
+    "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
+    "long_name": "PARASOL Reflectance", 
+    "units": "1", 
+    "description": "PARASOL Reflectance", 
+    "comment": "Simulated reflectance from PARASOL as seen at the top of the atmosphere for 5 solar zenith angles. Valid only over ocean and for one viewing direction (viewing zenith angle of 30 degrees and relative azimuth angle 320 degrees).", 
+    "out_name": "parasolRefl", 
+    "standard_name": "toa_bidirectional_reflectance", 
+    "cell_methods": "area: mean where sea time: mean", 
+    "positive": null, 
+    "type": "real", 
+    "dimensions": "longitude latitude sza5 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "day", 
+    "cell_measures": "area: areacella", 
+    "valid_min": null, 
+    "valid_max": null, 
+    "ok_min_mean_abs": null, 
+    "ok_max_mean_abs": null, 
+    "priority": 1.0, 
+    "MIPs (requesting)": "  CFMIP(1)", 
+    "experiments": "  amip (CFMIP:1)"
   }, 
   "prCrop": {
     "CMOR Name": "prCrop", 
@@ -854,8 +968,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Precipitation over Crop Tile", 
     "units": "kg m-2 s-1", 
     "description": "includes both liquid and solid phases", 
@@ -892,8 +1006,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Maximum Hourly Precipitation Rate", 
     "units": "kg m-2 s-1", 
     "description": "Daily Maximum Hourly Precipitation Rate", 
@@ -912,8 +1026,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DCPP(1), PAMIP(1), PMIP(1,1)", 
-    "experiments": "  piControl (PMIP:1), historical (DCPP:1,PAMIP:1,PMIP:1)"
+    "MIPs (requesting)": "  DCPP(1), PAMIP(1), PMIP(1,1,1,1)", 
+    "experiments": "  amip (PMIP:1), 1pctCO2 (PMIP:1), historical (DCPP:1,PAMIP:1,PMIP:1), piControl (PMIP:1)"
   }, 
   "prw": {
     "CMOR Name": "prw", 
@@ -930,8 +1044,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Water Vapor Path", 
     "units": "kg m-2", 
     "description": "vertically integrated through the atmospheric column", 
@@ -968,8 +1082,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Cloud-Top Effective Droplet Radius in Convective Cloud", 
     "units": "m", 
     "description": "Droplets are liquid only.  This is the effective radius \"as seen from space\" over convective liquid cloudy portion of grid cell.  This is the value from uppermost model layer with liquid cloud or, if available, or for some models it is the sum over all liquid cloud tops, no matter where they occur, as long as they are seen from the top of the atmosphere. Reported values are weighted by total liquid cloud top fraction of  (as seen from TOA) each time sample when computing monthly mean.daily data, separated to large-scale clouds, convective clouds. If any of the cloud is from more than one process (i.e. shallow convection), please provide them separately.", 
@@ -988,8 +1102,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "reffsclwtop": {
     "CMOR Name": "reffsclwtop", 
@@ -1006,8 +1120,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Cloud-Top Effective Droplet Radius in Stratiform Cloud", 
     "units": "m", 
     "description": "Droplets are liquid only.  This is the effective radius \"as seen from space\" over liquid stratiform cloudy portion of grid cell.  This is the value from uppermost model layer with liquid cloud or, if available, or for some models it is the sum over all liquid cloud tops, no matter where they occur, as long as they are seen from the top of the atmosphere. Reported values are weighted by total liquid cloud top fraction of  (as seen from TOA) each time sample when computing monthly mean.daily data, separated to large-scale clouds, convective clouds. If any of the cloud is from more than one process (i.e. shallow convection), please provide them separately.", 
@@ -1026,8 +1140,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "rsdscsdiff": {
     "CMOR Name": "rsdscsdiff", 
@@ -1044,8 +1158,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Diffuse Downwelling Clear Sky Shortwave Radiation", 
     "units": "W m-2", 
     "description": "Surface downwelling solar irradiance from diffuse radiation for UV calculations in clear sky conditions", 
@@ -1064,8 +1178,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "rsdsdiff": {
     "CMOR Name": "rsdsdiff", 
@@ -1082,8 +1196,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Diffuse Downwelling Shortwave Radiation", 
     "units": "W m-2", 
     "description": "Surface downwelling solar irradiance from diffuse radiation for UV calculations.", 
@@ -1102,8 +1216,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "scldncl": {
     "CMOR Name": "scldncl", 
@@ -1120,8 +1234,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Cloud Droplet Number Concentration of Stratiform Cloud Tops", 
     "units": "m-3", 
     "description": "Droplets are liquid only.  Report concentration \"as seen from space\" over stratiform liquid cloudy portion of grid cell.  This is the value from uppermost model layer with liquid cloud or, if available, it is better to sum over all liquid cloud tops, no matter where they occur, as long as they are seen from the top of the atmosphere. Weight by total liquid cloud top fraction of  (as seen from TOA) each time sample when computing monthly mean.", 
@@ -1140,8 +1254,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1), historical (CFMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   }, 
   "snd": {
     "CMOR Name": "snd", 
@@ -1158,8 +1272,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Snow Depth", 
     "units": "m", 
     "description": "where land over land, this is computed as the mean thickness of snow in the land portion of the grid cell (averaging over the entire land portion, including the snow-free fraction).  Reported as 0.0 where the land fraction is 0.", 
@@ -1196,8 +1310,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Depth of 20 degree Celsius Isotherm", 
     "units": "m", 
     "description": "This quantity, sometimes called the \"isotherm depth\", is the depth (if it exists) at which the sea water potential temperature equals some specified value. This value should be specified in a scalar coordinate variable. Depth is the vertical distance below the surface. Potential temperature is the temperature a parcel of air or sea water would have if moved adiabatically to sea level pressure.", 
@@ -1234,8 +1348,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Air Temperature", 
     "units": "K", 
     "description": "The difference is to request greater vertical", 
@@ -1254,8 +1368,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1), VolMIP(1)", 
-    "experiments": "  piControl (DynVar:1,VolMIP:1), historical (DynVar:1)"
+    "MIPs (requesting)": "  DynVar(1,1,1,1), VolMIP(1)", 
+    "experiments": "  amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
   }, 
   "ta500": {
     "CMOR Name": "ta500", 
@@ -1272,8 +1386,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Air Temperature", 
     "units": "K", 
     "description": "Temperature on the 500 hPa surface", 
@@ -1292,8 +1406,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  PMIP(1,1)", 
-    "experiments": "  piControl (PMIP:1), historical (PMIP:1)"
+    "MIPs (requesting)": "  PMIP(1,1,1,1)", 
+    "experiments": "  amip (PMIP:1), 1pctCO2 (PMIP:1), historical (PMIP:1), piControl (PMIP:1)"
   }, 
   "ta850": {
     "CMOR Name": "ta850", 
@@ -1310,8 +1424,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Air Temperature", 
     "units": "K", 
     "description": "Air temperature at 850hPa", 
@@ -1330,8 +1444,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DCPP(1), PAMIP(1), PMIP(1,1)", 
-    "experiments": "  piControl (PMIP:1), historical (DCPP:1,PAMIP:1,PMIP:1)"
+    "MIPs (requesting)": "  DCPP(1), PAMIP(1), PMIP(1,1,1,1)", 
+    "experiments": "  amip (PMIP:1), 1pctCO2 (PMIP:1), historical (DCPP:1,PAMIP:1,PMIP:1), piControl (PMIP:1)"
   }, 
   "tasmaxCrop": {
     "CMOR Name": "tasmaxCrop", 
@@ -1348,8 +1462,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Daily Maximum Near-Surface Air Temperature over Crop Tile", 
     "units": "K", 
     "description": "maximum near-surface (usually, 2 meter) air temperature (add cell_method attribute \"time: max\")", 
@@ -1368,8 +1482,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  VIACSAB(1,1)", 
-    "experiments": "  historical (VIACSAB:1,VIACSAB:1)"
+    "MIPs (requesting)": "  VIACSAB(1,1,1,1)", 
+    "experiments": "  1pctCO2 (VIACSAB:1), historical (VIACSAB:1,VIACSAB:1), amip (VIACSAB:1)"
   }, 
   "tasminCrop": {
     "CMOR Name": "tasminCrop", 
@@ -1386,8 +1500,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Daily Minimum Near-Surface Air Temperature over Crop Tile", 
     "units": "K", 
     "description": "minimum near-surface (usually, 2 meter) air temperature (add cell_method attribute \"time: min\")", 
@@ -1406,8 +1520,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  VIACSAB(1,1)", 
-    "experiments": "  historical (VIACSAB:1,VIACSAB:1)"
+    "MIPs (requesting)": "  VIACSAB(1,1,1,1)", 
+    "experiments": "  1pctCO2 (VIACSAB:1), historical (VIACSAB:1,VIACSAB:1), amip (VIACSAB:1)"
   }, 
   "tauu": {
     "CMOR Name": "tauu", 
@@ -1419,13 +1533,13 @@
     "CCCma TS var name": "UFS", 
     "CCCma diag file": "dd", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "minus", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Downward Eastward Wind Stress", 
     "units": "Pa", 
     "description": "Downward eastward wind stress at the surface", 
@@ -1444,8 +1558,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DCPP(3), DynVar(1,1), HighResMIP(1,1), PAMIP(3)", 
-    "experiments": "  piControl (DynVar:1,HighResMIP:1), historical (DynVar:1,HighResMIP:1,DCPP:3,PAMIP:3)"
+    "MIPs (requesting)": "  DCPP(3), DynVar(1,1,1,1), HighResMIP(1,1,1), PAMIP(3)", 
+    "experiments": "  amip (DynVar:1,HighResMIP:1), 1pctCO2 (DynVar:1), historical (DynVar:1,HighResMIP:1,DCPP:3,PAMIP:3), piControl (DynVar:1,HighResMIP:1)"
   }, 
   "tauupbl": {
     "CMOR Name": "tauupbl", 
@@ -1462,8 +1576,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Eastward Surface Stress from Planetary Boundary Layer Scheme", 
     "units": "Pa", 
     "description": "surface", 
@@ -1482,8 +1596,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1)", 
-    "experiments": "  piControl (DynVar:1), historical (DynVar:1)"
+    "MIPs (requesting)": "  DynVar(1,1,1,1)", 
+    "experiments": "  amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1)"
   }, 
   "tauv": {
     "CMOR Name": "tauv", 
@@ -1495,13 +1609,13 @@
     "CCCma TS var name": "VFS", 
     "CCCma diag file": "dd", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "minus", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Downward Northward Wind Stress", 
     "units": "Pa", 
     "description": "surface, now requesting daily output.", 
@@ -1520,8 +1634,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DCPP(3), DynVar(1,1), HighResMIP(1,1), PAMIP(3)", 
-    "experiments": "  piControl (DynVar:1,HighResMIP:1), historical (DynVar:1,HighResMIP:1,DCPP:3,PAMIP:3)"
+    "MIPs (requesting)": "  DCPP(3), DynVar(1,1,1,1), HighResMIP(1,1,1), PAMIP(3)", 
+    "experiments": "  amip (DynVar:1,HighResMIP:1), 1pctCO2 (DynVar:1), historical (DynVar:1,HighResMIP:1,DCPP:3,PAMIP:3), piControl (DynVar:1,HighResMIP:1)"
   }, 
   "tauvpbl": {
     "CMOR Name": "tauvpbl", 
@@ -1538,8 +1652,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Northward Surface Stress from Planetary Boundary Layer Scheme", 
     "units": "Pa", 
     "description": "surface", 
@@ -1558,8 +1672,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1)", 
-    "experiments": "  piControl (DynVar:1), historical (DynVar:1)"
+    "MIPs (requesting)": "  DynVar(1,1,1,1)", 
+    "experiments": "  amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1)"
   }, 
   "tdps": {
     "CMOR Name": "tdps", 
@@ -1576,8 +1690,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "2m Dewpoint Temperature", 
     "units": "K", 
     "description": "Dew point temperature is the temperature at which a parcel of air reaches saturation upon being cooled at constant pressure and specific humidity.", 
@@ -1614,8 +1728,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Temperature", 
     "units": "K", 
     "description": "Surface temperature (skin for open ocean)", 
@@ -1634,8 +1748,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (DAMIP:1,HighResMIP:1), historical (DAMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  DAMIP(1,1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (DAMIP:1,HighResMIP:1), historical (DAMIP:1,HighResMIP:1), amip (HighResMIP:1)"
   }, 
   "tsl": {
     "CMOR Name": "tsl", 
@@ -1652,8 +1766,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Temperature of Soil", 
     "units": "K", 
     "description": "Temperature of each soil layer.  Reported as \"missing\" for grid cells occupied entirely by \"sea\".", 
@@ -1672,8 +1786,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  C4MIP(2,2)", 
-    "experiments": "  piControl (C4MIP:2), historical (C4MIP:2)"
+    "MIPs (requesting)": "  C4MIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (C4MIP:2), 1pctCO2 (C4MIP:2), historical (C4MIP:2), piControl (C4MIP:2)"
   }, 
   "ua": {
     "CMOR Name": "ua", 
@@ -1690,8 +1804,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Eastward Wind", 
     "units": "m s-1", 
     "description": "Zonal wind (positive in a eastward direction).", 
@@ -1710,8 +1824,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1), HighResMIP(1,1), VolMIP(1)", 
-    "experiments": "  piControl (DynVar:1,HighResMIP:1,VolMIP:1), historical (DynVar:1,HighResMIP:1)"
+    "MIPs (requesting)": "  DynVar(1,1,1,1), HighResMIP(1,1,1), VolMIP(1)", 
+    "experiments": "  amip (DynVar:1,HighResMIP:1), 1pctCO2 (DynVar:1), historical (DynVar:1,HighResMIP:1), piControl (DynVar:1,HighResMIP:1,VolMIP:1)"
   }, 
   "va": {
     "CMOR Name": "va", 
@@ -1728,8 +1842,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Northward Wind", 
     "units": "m s-1", 
     "description": "Meridional wind (positive in a northward direction).", 
@@ -1748,8 +1862,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1), HighResMIP(1,1), VolMIP(1)", 
-    "experiments": "  piControl (DynVar:1,HighResMIP:1,VolMIP:1), historical (DynVar:1,HighResMIP:1)"
+    "MIPs (requesting)": "  DynVar(1,1,1,1), HighResMIP(1,1,1), VolMIP(1)", 
+    "experiments": "  amip (DynVar:1,HighResMIP:1), 1pctCO2 (DynVar:1), historical (DynVar:1,HighResMIP:1), piControl (DynVar:1,HighResMIP:1,VolMIP:1)"
   }, 
   "wap": {
     "CMOR Name": "wap", 
@@ -1766,8 +1880,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Omega (=dp/dt)", 
     "units": "Pa s-1", 
     "description": "wap is a lower priority request (level 2, not level 1)", 
@@ -1786,8 +1900,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1), VolMIP(1)", 
-    "experiments": "  piControl (DynVar:1,VolMIP:1), historical (DynVar:1)"
+    "MIPs (requesting)": "  DynVar(1,1,1,1), VolMIP(1)", 
+    "experiments": "  amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
   }, 
   "zg": {
     "CMOR Name": "zg", 
@@ -1804,8 +1918,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Geopotential Height", 
     "units": "m", 
     "description": "Geopotential is the sum of the specific gravitational potential energy relative to the geoid and the specific centripetal potential energy. Geopotential height is the geopotential divided by the standard acceleration due to gravity. It is numerically similar to the altitude (or geometric height) and not to the quantity with standard name height, which is relative to the surface.", 
@@ -1824,8 +1938,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1), DynVar(1,1), VolMIP(1)", 
-    "experiments": "  piControl (DAMIP:1,DynVar:1,VolMIP:1), historical (DAMIP:1,DynVar:1)"
+    "MIPs (requesting)": "  DAMIP(1,1), DynVar(1,1,1,1), VolMIP(1)", 
+    "experiments": "  amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DAMIP:1,DynVar:1), piControl (DAMIP:1,DynVar:1,VolMIP:1)"
   }, 
   "zmla": {
     "CMOR Name": "zmla", 
@@ -1842,8 +1956,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Height of Boundary Layer", 
     "units": "m", 
     "description": "Height of Boundary Layer", 
@@ -1862,7 +1976,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  PMIP(1,1)", 
-    "experiments": "  piControl (PMIP:1), historical (PMIP:1)"
+    "MIPs (requesting)": "  PMIP(1,1,1,1)", 
+    "experiments": "  amip (PMIP:1), 1pctCO2 (PMIP:1), historical (PMIP:1), piControl (PMIP:1)"
   }
 }

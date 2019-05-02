@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_26Apr2019_22h27m06sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_02May2019_16h50m09sUTC.xlsx", 
     "MIP table": "EmonZ"
   }, 
   "epfy": {
@@ -18,8 +18,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Northward Component of the Eliassen-Palm Flux", 
     "units": "m3 s-2", 
     "description": "Transformed Eulerian Mean Diagnostics Meridional component Fy of Eliassen-Palm (EP) flux (Fy, Fz) derived from 6hr or higher frequency fields (use daily fields or 12 hr fields if the 6 hr are not available). Please use the definitions given by equation 3.5.3a of Andrews, Holton and Leovy text book, but scaled by density to have units m3 s-2.", 
@@ -38,8 +38,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1), DCPP(3), DynVar(1,1), HighResMIP(2), PAMIP(1), VolMIP(1)", 
-    "experiments": "  piControl (DAMIP:1,DynVar:1,VolMIP:1,HighResMIP:2), historical (DAMIP:1,DynVar:1,PAMIP:1,DCPP:3)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1), DCPP(3), DynVar(1,1,1,1,1), HighResMIP(2,2), PAMIP(1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1,DynVar:1), amip (DAMIP:1,DynVar:1,HighResMIP:2), 1pctCO2 (DAMIP:1,DynVar:1), historical (DAMIP:1,DynVar:1,PAMIP:1,DCPP:3), piControl (DAMIP:1,DynVar:1,VolMIP:1,HighResMIP:2)"
   }, 
   "epfz": {
     "CMOR Name": "epfz", 
@@ -56,8 +56,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Upward Component of the Eliassen-Palm Flux", 
     "units": "m3 s-2", 
     "description": "zonal mean; hence YZT", 
@@ -76,8 +76,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1), DCPP(3), DynVar(1,1), HighResMIP(2), PAMIP(1), VolMIP(1)", 
-    "experiments": "  piControl (DAMIP:1,DynVar:1,VolMIP:1,HighResMIP:2), historical (DAMIP:1,DynVar:1,PAMIP:1,DCPP:3)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1), DCPP(3), DynVar(1,1,1,1,1), HighResMIP(2,2), PAMIP(1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1,DynVar:1), amip (DAMIP:1,DynVar:1,HighResMIP:2), 1pctCO2 (DAMIP:1,DynVar:1), historical (DAMIP:1,DynVar:1,PAMIP:1,DCPP:3), piControl (DAMIP:1,DynVar:1,VolMIP:1,HighResMIP:2)"
   }, 
   "jo2": {
     "CMOR Name": "jo2", 
@@ -94,8 +94,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Photolysis Rate of Diatomic Molecular Oxygen", 
     "units": "s-1", 
     "description": "zonal mean; hence YZT", 
@@ -114,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1)", 
-    "experiments": "  piControl (DAMIP:1), historical (DAMIP:1)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1), amip (DAMIP:1), 1pctCO2 (DAMIP:1), historical (DAMIP:1), piControl (DAMIP:1)"
   }, 
   "jo3": {
     "CMOR Name": "jo3", 
@@ -132,8 +132,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Photolysis Rate of Ozone (O3)", 
     "units": "s-1", 
     "description": "zonal mean; hence YZT", 
@@ -152,8 +152,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1)", 
-    "experiments": "  piControl (DAMIP:1), historical (DAMIP:1)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1), amip (DAMIP:1), 1pctCO2 (DAMIP:1), historical (DAMIP:1), piControl (DAMIP:1)"
   }, 
   "oxloss": {
     "CMOR Name": "oxloss", 
@@ -170,8 +170,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Total Odd Oxygen (Ox) Loss Rate", 
     "units": "mol m-3 s-1", 
     "description": "zonal mean; hence YZT", 
@@ -190,8 +190,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1)", 
-    "experiments": "  piControl (DAMIP:1), historical (DAMIP:1)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1), amip (DAMIP:1), 1pctCO2 (DAMIP:1), historical (DAMIP:1), piControl (DAMIP:1)"
   }, 
   "oxprod": {
     "CMOR Name": "oxprod", 
@@ -208,8 +208,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Total Odd Oxygen (Ox) Production Rate", 
     "units": "mol m-3 s-1", 
     "description": "zonal mean; hence YZT", 
@@ -228,8 +228,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1)", 
-    "experiments": "  piControl (DAMIP:1), historical (DAMIP:1)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1), amip (DAMIP:1), 1pctCO2 (DAMIP:1), historical (DAMIP:1), piControl (DAMIP:1)"
   }, 
   "sltbasin": {
     "CMOR Name": "sltbasin", 
@@ -246,8 +246,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Northward Ocean Salt Transport", 
     "units": "kg s-1", 
     "description": "function of latitude, basin", 
@@ -266,8 +266,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  PAMIP(2), PMIP(1,1)", 
-    "experiments": "  piControl (PMIP:1), historical (PMIP:1,PAMIP:2)"
+    "MIPs (requesting)": "  PAMIP(2), PMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (PMIP:1), 1pctCO2 (PMIP:1), historical (PMIP:1,PAMIP:2), piControl (PMIP:1)"
   }, 
   "tntc": {
     "CMOR Name": "tntc", 
@@ -284,8 +284,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Tendency of Air Temperature Due to Convection", 
     "units": "K s-1", 
     "description": "zonal mean; hence YZT", 
@@ -304,8 +304,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1), VolMIP(1)", 
-    "experiments": "  piControl (DynVar:1,VolMIP:1), historical (DynVar:1)"
+    "MIPs (requesting)": "  DynVar(1,1,1,1,1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (DynVar:1), amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
   }, 
   "tntmp": {
     "CMOR Name": "tntmp", 
@@ -322,8 +322,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Tendency of Air Temperature Due to Model Physics", 
     "units": "K s-1", 
     "description": "zonal mean; hence YZT", 
@@ -342,8 +342,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1), VolMIP(1)", 
-    "experiments": "  piControl (DynVar:1,VolMIP:1), historical (DynVar:1)"
+    "MIPs (requesting)": "  DynVar(1,1,1,1,1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (DynVar:1), amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
   }, 
   "tntnogw": {
     "CMOR Name": "tntnogw", 
@@ -360,8 +360,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Temperature Tendency due to Non-orographic Gravity Wave Dissipation", 
     "units": "K s-1", 
     "description": "zonal mean; hence YZT", 
@@ -380,8 +380,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  DynVar(2,2), VolMIP(2)", 
-    "experiments": "  piControl (DynVar:2,VolMIP:2), historical (DynVar:2)"
+    "MIPs (requesting)": "  DynVar(2,2,2,2,2), VolMIP(2)", 
+    "experiments": "  abrupt-4xCO2 (DynVar:2), amip (DynVar:2), 1pctCO2 (DynVar:2), historical (DynVar:2), piControl (DynVar:2,VolMIP:2)"
   }, 
   "tntogw": {
     "CMOR Name": "tntogw", 
@@ -398,8 +398,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Temperature Tendency Due to Orographic Gravity Wave Dissipation", 
     "units": "K s-1", 
     "description": "zonal mean; hence YZT", 
@@ -418,8 +418,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  DynVar(2,2), VolMIP(2)", 
-    "experiments": "  piControl (DynVar:2,VolMIP:2), historical (DynVar:2)"
+    "MIPs (requesting)": "  DynVar(2,2,2,2,2), VolMIP(2)", 
+    "experiments": "  abrupt-4xCO2 (DynVar:2), amip (DynVar:2), 1pctCO2 (DynVar:2), historical (DynVar:2), piControl (DynVar:2,VolMIP:2)"
   }, 
   "tntrl": {
     "CMOR Name": "tntrl", 
@@ -436,8 +436,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Tendency of Air Temperature Due to Longwave Radiative Heating", 
     "units": "K s-1", 
     "description": "zonal mean; hence YZT", 
@@ -456,8 +456,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  DynVar(3,3), VolMIP(3)", 
-    "experiments": "  piControl (DynVar:3,VolMIP:3), historical (DynVar:3)"
+    "MIPs (requesting)": "  DynVar(3,3,3,3,3), VolMIP(3)", 
+    "experiments": "  abrupt-4xCO2 (DynVar:3), amip (DynVar:3), 1pctCO2 (DynVar:3), historical (DynVar:3), piControl (DynVar:3,VolMIP:3)"
   }, 
   "tntrlcs": {
     "CMOR Name": "tntrlcs", 
@@ -474,8 +474,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Tendency of Air Temperature Due to Clear Sky Longwave Radiative Heating", 
     "units": "K s-1", 
     "description": "zonal mean; hence YZT", 
@@ -494,8 +494,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1), VolMIP(1)", 
-    "experiments": "  piControl (DynVar:1,VolMIP:1), historical (DynVar:1)"
+    "MIPs (requesting)": "  DynVar(1,1,1,1,1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (DynVar:1), amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
   }, 
   "tntrs": {
     "CMOR Name": "tntrs", 
@@ -512,8 +512,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Tendency of Air Temperature Due to Shortwave Radiative Heating", 
     "units": "K s-1", 
     "description": "zonal mean; hence YZT", 
@@ -532,8 +532,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  DynVar(3,3), VolMIP(3)", 
-    "experiments": "  piControl (DynVar:3,VolMIP:3), historical (DynVar:3)"
+    "MIPs (requesting)": "  DynVar(3,3,3,3,3), VolMIP(3)", 
+    "experiments": "  abrupt-4xCO2 (DynVar:3), amip (DynVar:3), 1pctCO2 (DynVar:3), historical (DynVar:3), piControl (DynVar:3,VolMIP:3)"
   }, 
   "tntrscs": {
     "CMOR Name": "tntrscs", 
@@ -550,8 +550,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Tendency of Air Temperature Due to Clear Sky Shortwave Radiative Heating", 
     "units": "K s-1", 
     "description": "zonal mean; hence YZT", 
@@ -570,8 +570,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1), VolMIP(1)", 
-    "experiments": "  piControl (DynVar:1,VolMIP:1), historical (DynVar:1)"
+    "MIPs (requesting)": "  DynVar(1,1,1,1,1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (DynVar:1), amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
   }, 
   "tntscp": {
     "CMOR Name": "tntscp", 
@@ -588,8 +588,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Tendency of Air Temperature Due to Stratiform Clouds and Precipitation", 
     "units": "K s-1", 
     "description": "zonal mean; hence YZT", 
@@ -608,8 +608,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1), VolMIP(1)", 
-    "experiments": "  piControl (DynVar:1,VolMIP:1), historical (DynVar:1)"
+    "MIPs (requesting)": "  DynVar(1,1,1,1,1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (DynVar:1), amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
   }, 
   "utendepfd": {
     "CMOR Name": "utendepfd", 
@@ -626,8 +626,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Tendency of Eastward Wind Due to Eliassen-Palm Flux Divergence", 
     "units": "m s-2", 
     "description": "Tendency of the zonal mean zonal wind due to the divergence of the Eliassen-Palm flux.", 
@@ -646,8 +646,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1), DCPP(3), DynVar(1,1), HighResMIP(2), PAMIP(1), VolMIP(1)", 
-    "experiments": "  piControl (DAMIP:1,DynVar:1,VolMIP:1,HighResMIP:2), historical (DAMIP:1,DynVar:1,PAMIP:1,DCPP:3)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1), DCPP(3), DynVar(1,1,1,1,1), HighResMIP(2,2), PAMIP(1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1,DynVar:1), amip (DAMIP:1,DynVar:1,HighResMIP:2), 1pctCO2 (DAMIP:1,DynVar:1), historical (DAMIP:1,DynVar:1,PAMIP:1,DCPP:3), piControl (DAMIP:1,DynVar:1,VolMIP:1,HighResMIP:2)"
   }, 
   "utendnogw": {
     "CMOR Name": "utendnogw", 
@@ -664,8 +664,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Eastward Acceleration Due to Non-Orographic Gravity Wave Drag", 
     "units": "m s-2", 
     "description": "Tendency of the eastward wind by parameterized nonorographic gravity waves.", 
@@ -684,8 +684,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  HighResMIP(2)", 
-    "experiments": "  piControl (HighResMIP:2)"
+    "MIPs (requesting)": "  HighResMIP(2,2)", 
+    "experiments": "  piControl (HighResMIP:2), amip (HighResMIP:2)"
   }, 
   "vmrox": {
     "CMOR Name": "vmrox", 
@@ -702,8 +702,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Fraction of Odd Oxygen (O, O3 and O1D)", 
     "units": "mol mol-1", 
     "description": "zonal mean; hence YZT", 
@@ -722,8 +722,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1)", 
-    "experiments": "  piControl (DAMIP:1), historical (DAMIP:1)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1), amip (DAMIP:1), 1pctCO2 (DAMIP:1), historical (DAMIP:1), piControl (DAMIP:1)"
   }, 
   "vtem": {
     "CMOR Name": "vtem", 
@@ -740,8 +740,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Transformed Eulerian Mean Northward Wind", 
     "units": "m s-1", 
     "description": "Transformed Eulerian Mean Diagnostics v*, meridional component of the residual meridional circulation (v*, w*) derived from 6 hr or higher frequency data fields (use instantaneous daily fields or 12 hr fields if the 6 hr data are not available).", 
@@ -760,8 +760,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1), DCPP(3), DynVar(1,1), HighResMIP(2), PAMIP(1), VolMIP(1)", 
-    "experiments": "  piControl (DAMIP:1,DynVar:1,VolMIP:1,HighResMIP:2), historical (DAMIP:1,DynVar:1,PAMIP:1,DCPP:3)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1), DCPP(3), DynVar(1,1,1,1,1), HighResMIP(2,2), PAMIP(1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1,DynVar:1), amip (DAMIP:1,DynVar:1,HighResMIP:2), 1pctCO2 (DAMIP:1,DynVar:1), historical (DAMIP:1,DynVar:1,PAMIP:1,DCPP:3), piControl (DAMIP:1,DynVar:1,VolMIP:1,HighResMIP:2)"
   }, 
   "vtendnogw": {
     "CMOR Name": "vtendnogw", 
@@ -778,8 +778,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Northward Acceleration Due to Non-Orographic Gravity Wave Drag", 
     "units": "m s-2", 
     "description": "Tendency of the northward wind by parameterized nonorographic gravity waves.  (Note that CF name tables only have a general northward tendency for all gravity waves, and we need it separated by type.)", 
@@ -798,8 +798,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  HighResMIP(2)", 
-    "experiments": "  piControl (HighResMIP:2)"
+    "MIPs (requesting)": "  HighResMIP(2,2)", 
+    "experiments": "  piControl (HighResMIP:2), amip (HighResMIP:2)"
   }, 
   "wtem": {
     "CMOR Name": "wtem", 
@@ -816,8 +816,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Transformed Eulerian Mean Upward Wind", 
     "units": "m s-1", 
     "description": "Transformed Eulerian Mean Diagnostics w*, meridional component of the residual meridional circulation (v*, w*) derived from 6 hr or higher frequency data fields (use instantaneous daily fields or 12 hr fields if the 6 hr data are not available). Scale height: 6950 m", 
@@ -836,8 +836,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1), DCPP(3), DynVar(1,1), HighResMIP(2), PAMIP(1), VolMIP(1)", 
-    "experiments": "  piControl (DAMIP:1,DynVar:1,VolMIP:1,HighResMIP:2), historical (DAMIP:1,DynVar:1,PAMIP:1,DCPP:3)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1), DCPP(3), DynVar(1,1,1,1,1), HighResMIP(2,2), PAMIP(1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1,DynVar:1), amip (DAMIP:1,DynVar:1,HighResMIP:2), 1pctCO2 (DAMIP:1,DynVar:1), historical (DAMIP:1,DynVar:1,PAMIP:1,DCPP:3), piControl (DAMIP:1,DynVar:1,VolMIP:1,HighResMIP:2)"
   }, 
   "xgwdparam": {
     "CMOR Name": "xgwdparam", 
@@ -854,8 +854,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Eastward Gravity Wave Drag", 
     "units": "Pa", 
     "description": "Parameterised x-component of gravity wave drag", 
@@ -874,8 +874,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  HighResMIP(2)", 
-    "experiments": "  piControl (HighResMIP:2)"
+    "MIPs (requesting)": "  HighResMIP(2,2)", 
+    "experiments": "  piControl (HighResMIP:2), amip (HighResMIP:2)"
   }, 
   "ygwdparam": {
     "CMOR Name": "ygwdparam", 
@@ -892,8 +892,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Northward Gravity Wave Drag", 
     "units": "Pa", 
     "description": "Parameterised y- component of gravity wave drag", 
@@ -912,8 +912,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  HighResMIP(2)", 
-    "experiments": "  piControl (HighResMIP:2)"
+    "MIPs (requesting)": "  HighResMIP(2,2)", 
+    "experiments": "  piControl (HighResMIP:2), amip (HighResMIP:2)"
   }, 
   "zmtnt": {
     "CMOR Name": "zmtnt", 
@@ -930,8 +930,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Zonal Mean Diabatic Heating Rates", 
     "units": "K s-1", 
     "description": "The diabatic heating rates due to all the processes that may change potential temperature", 
@@ -950,7 +950,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1)", 
-    "experiments": "  piControl (DAMIP:1), historical (DAMIP:1)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1), amip (DAMIP:1), 1pctCO2 (DAMIP:1), historical (DAMIP:1), piControl (DAMIP:1)"
   }
 }

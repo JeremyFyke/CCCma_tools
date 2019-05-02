@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_26Apr2019_22h27m06sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_02May2019_16h50m09sUTC.xlsx", 
     "MIP table": "CFday"
   }, 
   "albisccp": {
@@ -18,8 +18,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "ISCCP Mean Cloud Albedo", 
     "units": "1", 
     "description": "time-means are weighted by the ISCCP Total Cloud Fraction - see  http://cfmip.metoffice.com/COSP.html", 
@@ -38,8 +38,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "ccb": {
     "CMOR Name": "ccb", 
@@ -56,8 +56,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Air Pressure at Convective Cloud Base", 
     "units": "Pa", 
     "description": "Where convective cloud is present in the grid cell, the instantaneous cloud base altitude should be that of the bottom of the lowest level containing convective cloud. Missing data should be reported in the absence of convective cloud. The time mean should be calculated from these quantities averaging over occasions when convective cloud is present only, and should contain missing data for occasions when no convective cloud is present during the meaning period.", 
@@ -76,8 +76,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "cct": {
     "CMOR Name": "cct", 
@@ -94,8 +94,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Air Pressure at Convective Cloud Top", 
     "units": "Pa", 
     "description": "Where convective cloud is present in the grid cell, the instantaneous cloud top altitude should be that of the top of the highest level containing convective cloud. Missing data should be reported in the absence of convective cloud. The time mean should be calculated from these quantities averaging over occasions when convective cloud is present only, and should contain missing data for occasions when no convective cloud is present during the meaning period.", 
@@ -114,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "cl": {
     "CMOR Name": "cl", 
@@ -132,8 +132,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Percentage Cloud Cover", 
     "units": "%", 
     "description": "Percentage cloud cover, including both large-scale and convective cloud.", 
@@ -152,8 +152,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (CFMIP:1,HighResMIP:1)"
   }, 
   "clcalipso": {
     "CMOR Name": "clcalipso", 
@@ -170,8 +170,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "CALIPSO Percentage Cloud Cover", 
     "units": "%", 
     "description": "Percentage cloud cover at CALIPSO standard heights.", 
@@ -190,8 +190,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (CFMIP:1,HighResMIP:1)"
   }, 
   "clhcalipso": {
     "CMOR Name": "clhcalipso", 
@@ -208,8 +208,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "CALIPSO High Level Cloud Area Percentage", 
     "units": "%", 
     "description": "Percentage cloud cover in layer centred on 220hPa", 
@@ -228,8 +228,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "cli": {
     "CMOR Name": "cli", 
@@ -246,8 +246,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mass Fraction of Cloud Ice", 
     "units": "kg kg-1", 
     "description": "Calculated as the mass of cloud ice  in the grid cell divided by the mass of air (including the water in all phases) in the grid cell.  This includes precipitating hydrometeors ONLY if the precipitating hydrometeors affect the calculation of radiative transfer in model.", 
@@ -266,8 +266,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (CFMIP:1,HighResMIP:1)"
   }, 
   "clisccp": {
     "CMOR Name": "clisccp", 
@@ -284,8 +284,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "ISCCP Cloud Area Percentage", 
     "units": "%", 
     "description": "Percentage cloud cover in optical depth categories.", 
@@ -304,8 +304,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (CFMIP:1,HighResMIP:1)"
   }, 
   "clivi": {
     "CMOR Name": "clivi", 
@@ -322,8 +322,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ice Water Path", 
     "units": "kg m-2", 
     "description": "calculate mass of ice water in the column divided by the area of the column (not just the area of the cloudy portion of the column). This includes precipitating frozen hydrometeors ONLY if the precipitating hydrometeors affect the calculation of radiative transfer in model.", 
@@ -342,8 +342,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "cllcalipso": {
     "CMOR Name": "cllcalipso", 
@@ -360,8 +360,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "CALIPSO Low Level Cloud Cover Percentage", 
     "units": "%", 
     "description": "Percentage cloud cover in layer centred on 840hPa", 
@@ -380,8 +380,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "clmcalipso": {
     "CMOR Name": "clmcalipso", 
@@ -398,8 +398,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "CALIPSO Mid Level Cloud Cover Percentage", 
     "units": "%", 
     "description": "Percentage cloud cover in layer centred on 560hPa", 
@@ -418,8 +418,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "cltcalipso": {
     "CMOR Name": "cltcalipso", 
@@ -436,8 +436,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "CALIPSO Total Cloud Cover Percentage", 
     "units": "%", 
     "description": "\"X_area_fraction\" means the fraction of horizontal area occupied by X. \"X_area\" means the horizontal area occupied by X within the grid cell. Cloud area fraction is also called \"cloud amount\" and \"cloud cover\". The cloud area fraction is for the whole atmosphere column, as seen from the surface or the top of the atmosphere. The cloud area fraction in a layer of the atmosphere has the standard name cloud_area_fraction_in_atmosphere_layer.", 
@@ -456,8 +456,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "cltisccp": {
     "CMOR Name": "cltisccp", 
@@ -474,8 +474,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "ISCCP Total Cloud Cover Percentage", 
     "units": "%", 
     "description": "Percentage total cloud cover, simulating ISCCP observations.", 
@@ -494,8 +494,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "clw": {
     "CMOR Name": "clw", 
@@ -512,8 +512,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mass Fraction of Cloud Liquid Water", 
     "units": "kg kg-1", 
     "description": "Calculated as the mass of  cloud liquid water in the grid cell divided by the mass of air (including the water in all phases) in the grid cell.  This includes precipitating hydrometeors ONLY if the precipitating hydrometeors affect the calculation of radiative transfer in model.", 
@@ -532,8 +532,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (CFMIP:1,HighResMIP:1)"
   }, 
   "clwvi": {
     "CMOR Name": "clwvi", 
@@ -550,8 +550,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Condensed Water Path", 
     "units": "kg m-2", 
     "description": "calculate mass of condensed (liquid + ice) water in the column divided by the area of the column (not just the area of the cloudy portion of the column). This includes precipitating hydrometeors ONLY if the precipitating hydrometeors affect the calculation of radiative transfer in model.", 
@@ -570,8 +570,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "hur": {
     "CMOR Name": "hur", 
@@ -588,8 +588,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Relative Humidity", 
     "units": "%", 
     "description": "This is the relative humidity with respect to liquid water for T> 0 C, and with respect to ice for T<0 C.", 
@@ -608,8 +608,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (CFMIP:1,HighResMIP:1)"
   }, 
   "hus": {
     "CMOR Name": "hus", 
@@ -626,8 +626,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Specific Humidity", 
     "units": "1", 
     "description": "Specific humidity is the mass fraction of water vapor in (moist) air.", 
@@ -646,8 +646,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (CFMIP:1,HighResMIP:1)"
   }, 
   "mc": {
     "CMOR Name": "mc", 
@@ -664,8 +664,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Convective Mass Flux", 
     "units": "kg m-2 s-1", 
     "description": "The net mass flux should represent the difference between the updraft and downdraft components.  This is calculated as the convective mass flux divided by the area of the whole grid cell (not just the area of the cloud).", 
@@ -684,8 +684,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (CFMIP:1,HighResMIP:1)"
   }, 
   "pctisccp": {
     "CMOR Name": "pctisccp", 
@@ -702,8 +702,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "ISCCP Mean Cloud Top Pressure", 
     "units": "Pa", 
     "description": "time-means are weighted by the ISCCP Total Cloud Fraction - see  http://cfmip.metoffice.com/COSP.html", 
@@ -722,8 +722,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "pfull": {
     "CMOR Name": "pfull", 
@@ -740,8 +740,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Pressure at Model Full-Levels", 
     "units": "Pa", 
     "description": "Air pressure on model levels", 
@@ -760,8 +760,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (CFMIP:1,HighResMIP:1)"
   }, 
   "phalf": {
     "CMOR Name": "phalf", 
@@ -778,8 +778,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Pressure on Model Half-Levels", 
     "units": "Pa", 
     "description": "Air pressure on model half-levels", 
@@ -798,8 +798,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (CFMIP:1,HighResMIP:1)"
   }, 
   "ps": {
     "CMOR Name": "ps", 
@@ -816,8 +816,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Air Pressure", 
     "units": "Pa", 
     "description": "surface pressure (not mean sea-level pressure), 2-D field to calculate the 3-D pressure field from hybrid coordinates", 
@@ -836,8 +836,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1,1), HighResMIP(1,1), VolMIP(1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1,VolMIP:1), historical (AerChemMIP:1,CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CFMIP(1,1,1,1,1), HighResMIP(1,1,1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (AerChemMIP:1,CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (AerChemMIP:1,CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1,VolMIP:1)"
   }, 
   "rldscs": {
     "CMOR Name": "rldscs", 
@@ -854,8 +854,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Downwelling Clear-Sky Longwave Radiation", 
     "units": "W m-2", 
     "description": "Surface downwelling clear-sky longwave radiation", 
@@ -874,8 +874,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "rlutcs": {
     "CMOR Name": "rlutcs", 
@@ -892,8 +892,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "TOA Outgoing Clear-Sky Longwave Radiation", 
     "units": "W m-2", 
     "description": "Upwelling clear-sky longwave radiation at top of atmosphere", 
@@ -912,8 +912,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "rsdscs": {
     "CMOR Name": "rsdscs", 
@@ -930,8 +930,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Downwelling Clear-Sky Shortwave Radiation", 
     "units": "W m-2", 
     "description": "Surface solar irradiance clear sky for UV calculations", 
@@ -950,8 +950,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1), CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (AerChemMIP:1,CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (AerChemMIP:1,CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (AerChemMIP:1,CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "rsdt": {
     "CMOR Name": "rsdt", 
@@ -968,8 +968,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "TOA Incident Shortwave Radiation", 
     "units": "W m-2", 
     "description": "Shortwave radiation incident at the top of the atmosphere", 
@@ -988,8 +988,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), DCPP(3), HighResMIP(1,1), PAMIP(3)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1,DCPP:3,PAMIP:3)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), DCPP(3), HighResMIP(1,1,1), PAMIP(3)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1,DCPP:3,PAMIP:3), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "rsuscs": {
     "CMOR Name": "rsuscs", 
@@ -1006,8 +1006,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Upwelling Clear-Sky Shortwave Radiation", 
     "units": "W m-2", 
     "description": "Surface Upwelling Clear-sky Shortwave Radiation", 
@@ -1026,8 +1026,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "rsut": {
     "CMOR Name": "rsut", 
@@ -1044,8 +1044,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "TOA Outgoing Shortwave Radiation", 
     "units": "W m-2", 
     "description": "at the top of the atmosphere", 
@@ -1064,8 +1064,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), DCPP(3), HighResMIP(1,1), PAMIP(3)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1,DCPP:3,PAMIP:3)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), DCPP(3), HighResMIP(1,1,1), PAMIP(3)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1,DCPP:3,PAMIP:3), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "rsutcs": {
     "CMOR Name": "rsutcs", 
@@ -1082,8 +1082,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "TOA Outgoing Clear-Sky Shortwave Radiation", 
     "units": "W m-2", 
     "description": "Calculated in the absence of clouds.", 
@@ -1102,8 +1102,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "ta": {
     "CMOR Name": "ta", 
@@ -1120,8 +1120,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Air Temperature", 
     "units": "K", 
     "description": "Air Temperature", 
@@ -1140,8 +1140,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (CFMIP:1,HighResMIP:1)"
   }, 
   "ta700": {
     "CMOR Name": "ta700", 
@@ -1158,8 +1158,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Air Temperature", 
     "units": "K", 
     "description": "Air temperature at 700hPa", 
@@ -1178,8 +1178,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1), historical (CFMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1,HighResMIP:1), piControl (CFMIP:1,HighResMIP:1)"
   }, 
   "ua": {
     "CMOR Name": "ua", 
@@ -1196,8 +1196,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Eastward Wind", 
     "units": "m s-1", 
     "description": "Zonal wind (positive in a eastward direction).", 
@@ -1216,8 +1216,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (CFMIP:1,HighResMIP:1)"
   }, 
   "va": {
     "CMOR Name": "va", 
@@ -1234,8 +1234,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Northward Wind", 
     "units": "m s-1", 
     "description": "Meridional wind (positive in a northward direction).", 
@@ -1254,8 +1254,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (CFMIP:1,HighResMIP:1)"
   }, 
   "wap": {
     "CMOR Name": "wap", 
@@ -1272,8 +1272,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Omega (=dp/dt)", 
     "units": "Pa s-1", 
     "description": "commonly referred to as \"omega\", this represents the vertical component of velocity in pressure coordinates (positive down)", 
@@ -1292,8 +1292,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (CFMIP:1,HighResMIP:1)"
   }, 
   "wap500": {
     "CMOR Name": "wap500", 
@@ -1310,8 +1310,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Pressure Tendency", 
     "units": "Pa s-1", 
     "description": "at 500 hPa level; commonly referred to as \"omega\", this represents the vertical component of velocity in pressure coordinates (positive down)", 
@@ -1330,8 +1330,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), HighResMIP(1,1), PMIP(1,1)", 
-    "experiments": "  piControl (CFMIP:1,HighResMIP:1,PMIP:1), historical (CFMIP:1,HighResMIP:1,PMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), HighResMIP(1,1,1), PMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1,HighResMIP:1,PMIP:1), 1pctCO2 (CFMIP:1,PMIP:1), historical (CFMIP:1,HighResMIP:1,PMIP:1), piControl (CFMIP:1,HighResMIP:1,PMIP:1)"
   }, 
   "zg": {
     "CMOR Name": "zg", 
@@ -1348,8 +1348,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Geopotential Height", 
     "units": "m", 
     "description": "Geopotential is the sum of the specific gravitational potential energy relative to the geoid and the specific centripetal potential energy. Geopotential height is the geopotential divided by the standard acceleration due to gravity. It is numerically similar to the altitude (or geometric height) and not to the quantity with standard name height, which is relative to the surface.", 
@@ -1368,7 +1368,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (CFMIP:1,HighResMIP:1)"
   }
 }

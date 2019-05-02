@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_26Apr2019_22h27m06sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_02May2019_16h50m09sUTC.xlsx", 
     "MIP table": "Lmon"
   }, 
   "baresoilFrac": {
@@ -18,8 +18,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Bare Soil Percentage Area Coverage", 
     "units": "%", 
     "description": "Percentage of entire grid cell  that is covered by bare soil.", 
@@ -38,8 +38,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "burntFractionAll": {
     "CMOR Name": "burntFractionAll", 
@@ -56,8 +56,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Percentage of Entire Grid cell  that is Covered by Burnt Vegetation (All Classes)", 
     "units": "%", 
     "description": "Percentage of grid cell burned due to all fires including natural and anthropogenic fires and those associated with anthropogenic land use change", 
@@ -76,8 +76,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "c3PftFrac": {
     "CMOR Name": "c3PftFrac", 
@@ -94,8 +94,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Percentage Cover by C3 Plant Functional Type", 
     "units": "%", 
     "description": "Percentage of entire grid cell  that is covered by C3 PFTs (including grass, crops, and trees).", 
@@ -114,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(1,1,2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), PMIP(1,1), RFMIP(2,2), VIACSAB(1,1), VolMIP(2,2)", 
-    "experiments": "  piControl (CMIP:1,PMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (CMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(1,1,1,1,1,2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), PMIP(1,1,1,1,1), RFMIP(2,2,2,2,2), VIACSAB(1,1), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,PMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (CMIP:1,PMIP:1,AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (CMIP:1,PMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (CMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), piControl (CMIP:1,PMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "c4PftFrac": {
     "CMOR Name": "c4PftFrac", 
@@ -132,8 +132,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Percentage Cover by C4 Plant Functional Type", 
     "units": "%", 
     "description": "Percentage of entire grid cell  that is covered by C4 PFTs (including grass and crops).", 
@@ -152,8 +152,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(1,1,2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), PMIP(1,1), RFMIP(2,2), VIACSAB(1,1), VolMIP(2,2)", 
-    "experiments": "  piControl (CMIP:1,PMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (CMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(1,1,1,1,1,2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), PMIP(1,1,1,1,1), RFMIP(2,2,2,2,2), VIACSAB(1,1), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,PMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (CMIP:1,PMIP:1,AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (CMIP:1,PMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (CMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), piControl (CMIP:1,PMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "cCwd": {
     "CMOR Name": "cCwd", 
@@ -170,8 +170,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass in Coarse Woody Debris", 
     "units": "kg m-2", 
     "description": "Carbon mass per unit area in woody debris (dead organic matter composed of coarse wood.  It is distinct from litter)", 
@@ -190,8 +190,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), RFMIP(2,2,2,2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2), piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "cLeaf": {
     "CMOR Name": "cLeaf", 
@@ -208,8 +208,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass in Leaves", 
     "units": "kg m-2", 
     "description": "Carbon mass per unit area in leaves.", 
@@ -228,8 +228,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), C4MIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), LUMIP(2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), C4MIP(2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), LUMIP(2), RFMIP(2,2,2,2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (VIACSAB:1,AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2), piControl (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "cLitter": {
     "CMOR Name": "cLitter", 
@@ -246,8 +246,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass in Litter Pool", 
     "units": "kg m-2", 
     "description": "\"Litter\" is dead plant material in or above the soil. It is distinct from coarse wood debris. The precise distinction between \"fine\" and \"coarse\" is model dependent. \"Content\" indicates a quantity per unit area. The sum of the quantities with standard names surface_litter_mass_content_of_carbon and subsurface_litter_mass_content_of_carbon has the standard name litter_mass_content_of_carbon.", 
@@ -266,8 +266,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CDRMIP(2,2), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2,DCPP:2,PAMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), amip (AerChemMIP:1,C4MIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), 1pctCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2,DCPP:2,PAMIP:2), piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2)"
   }, 
   "cLitterAbove": {
     "CMOR Name": "cLitterAbove", 
@@ -284,8 +284,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass in Above-Ground Litter", 
     "units": "kg m-2", 
     "description": "\"Litter\" is dead plant material in or above the soil. It is distinct from coarse wood debris. The precise distinction between \"fine\" and \"coarse\" is model dependent. \"Surface litter\" means the part of the litter resting above the soil surface. \"Content\" indicates a quantity per unit area. The sum of the quantities with standard names surface_litter_mass_content_of_carbon and subsurface_litter_mass_content_of_carbon has the standard name litter_mass_content_of_carbon.", 
@@ -304,8 +304,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1), VolMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), RFMIP(2,2,2,2,2), VIACSAB(1), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "cLitterBelow": {
     "CMOR Name": "cLitterBelow", 
@@ -322,8 +322,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass in Below-Ground Litter", 
     "units": "kg m-2", 
     "description": "\"Litter\" is dead plant material in or above the soil. It is distinct from coarse wood debris. The precise distinction between \"fine\" and \"coarse\" is model dependent. \"subsurface litter\" means the part of the litter mixed within the soil below the surface. \"Content\" indicates a quantity per unit area. The sum of the quantities with standard names surface_litter_mass_content_of_carbon and subsurface_litter_mass_content_of_carbon has the standard name litter_mass_content_of_carbon.", 
@@ -342,8 +342,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1), VolMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), RFMIP(2,2,2,2,2), VIACSAB(1), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "cProduct": {
     "CMOR Name": "cProduct", 
@@ -360,8 +360,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass in Products of Land-Use Change", 
     "units": "kg m-2", 
     "description": "Carbon mass per unit area in that has been removed from the environment through  land use change.", 
@@ -380,8 +380,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CDRMIP(2,2), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2,DCPP:2,PAMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), amip (AerChemMIP:1,C4MIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), 1pctCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2,DCPP:2,PAMIP:2), piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2)"
   }, 
   "cRoot": {
     "CMOR Name": "cRoot", 
@@ -398,8 +398,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass in Roots", 
     "units": "kg m-2", 
     "description": "including fine and coarse roots.", 
@@ -418,8 +418,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), C4MIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), LUMIP(2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), C4MIP(2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), LUMIP(2), RFMIP(2,2,2,2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (VIACSAB:1,AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2), piControl (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "cSoilFast": {
     "CMOR Name": "cSoilFast", 
@@ -436,8 +436,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass in Fast Soil Pool", 
     "units": "kg m-2", 
     "description": "fast is meant as lifetime of less than 10 years for  reference climate conditions (20 C, no water limitations).", 
@@ -456,8 +456,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), RFMIP(2,2,2,2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2), piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "cSoilMedium": {
     "CMOR Name": "cSoilMedium", 
@@ -474,8 +474,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass in Medium Soil Pool", 
     "units": "kg m-2", 
     "description": "medium is meant as lifetime of more than than 10 years and less than 100 years for  reference climate conditions (20 C, no water limitations)", 
@@ -494,8 +494,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), RFMIP(2,2,2,2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2), piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "cSoilSlow": {
     "CMOR Name": "cSoilSlow", 
@@ -512,8 +512,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass in Slow Soil Pool", 
     "units": "kg m-2", 
     "description": "fast is meant as lifetime of more than 100 years for  reference climate conditions (20 C, no water limitations)", 
@@ -532,8 +532,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), RFMIP(2,2,2,2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2), piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "cVeg": {
     "CMOR Name": "cVeg", 
@@ -550,8 +550,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass in Vegetation", 
     "units": "kg m-2", 
     "description": "Carbon mass per unit area in vegetation.", 
@@ -570,8 +570,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CDRMIP(2,2), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2,DCPP:2,PAMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), amip (AerChemMIP:1,C4MIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), 1pctCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2,DCPP:2,PAMIP:2,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2)"
   }, 
   "cropFrac": {
     "CMOR Name": "cropFrac", 
@@ -588,8 +588,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Percentage Crop Cover", 
     "units": "%", 
     "description": "Percentage of entire grid cell  that is covered by crop.", 
@@ -608,8 +608,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "evspsblsoi": {
     "CMOR Name": "evspsblsoi", 
@@ -626,8 +626,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Water Evaporation from Soil", 
     "units": "kg m-2 s-1", 
     "description": "includes sublimation.", 
@@ -646,8 +646,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "evspsblveg": {
     "CMOR Name": "evspsblveg", 
@@ -664,8 +664,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Evaporation from Canopy", 
     "units": "kg m-2 s-1", 
     "description": "the canopy evaporation+sublimation (if present in model).", 
@@ -684,8 +684,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "fFire": {
     "CMOR Name": "fFire", 
@@ -702,8 +702,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass Flux into Atmosphere Due to CO2 Emission from Fire Excluding Land-Use Change", 
     "units": "kg m-2 s-1", 
     "description": "CO2 emissions (expressed as a carbon mass flux) from natural fires + human ignition fires as calculated by the fire module of the DGVM, but excluding any CO2 flux from fire included in fLuc, defined below (CO2 Flux to Atmosphere from Land Use Change).", 
@@ -722,8 +722,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "fGrazing": {
     "CMOR Name": "fGrazing", 
@@ -740,8 +740,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass Flux into Atmosphere Due to Grazing on Land", 
     "units": "kg m-2 s-1", 
     "description": "Carbon mass flux per unit area due to grazing on land", 
@@ -760,8 +760,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CMIP:1,HighResMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,CMIP:1,FAFMIP:1,RFMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "fHarvest": {
     "CMOR Name": "fHarvest", 
@@ -778,8 +778,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass Flux into Atmosphere Due to Crop Harvesting", 
     "units": "kg m-2 s-1", 
     "description": "Carbon mass flux per unit area due to crop harvesting", 
@@ -798,8 +798,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CMIP:1,HighResMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,CMIP:1,FAFMIP:1,RFMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "fLitterSoil": {
     "CMOR Name": "fLitterSoil", 
@@ -816,8 +816,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Total Carbon Mass Flux from Litter to Soil", 
     "units": "kg m-2 s-1", 
     "description": "Carbon mass flux per unit area into soil from litter (dead plant material in or above the soil).", 
@@ -836,8 +836,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "fVegLitter": {
     "CMOR Name": "fVegLitter", 
@@ -854,8 +854,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Total Carbon Mass Flux from Vegetation to Litter", 
     "units": "kg m-2 s-1", 
     "description": "In accordance with common usage in geophysical disciplines, \"flux\" implies per unit area, called \"flux density\" in physics. \"Vegetation\" means any living plants e.g. trees, shrubs, grass. \"Litter\" is dead plant material in or above the soil. It is distinct from coarse wood debris. The precise distinction between \"fine\" and \"coarse\" is model dependent. The sum of the quantities with standard names mass_flux_of_carbon_into_litter_from_vegetation_due_to_mortality and mass_flux_of_carbon_into_litter_from_vegetation_due_to_senescence is mass_flux_of_carbon_into_litter_from_vegetation.", 
@@ -874,8 +874,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "fVegSoil": {
     "CMOR Name": "fVegSoil", 
@@ -892,8 +892,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Total Carbon Mass Flux from Vegetation Directly to Soil", 
     "units": "kg m-2 s-1", 
     "description": "In some models part of carbon (e.g., root exudate) can go directly into the soil pool without entering litter.", 
@@ -912,8 +912,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "gpp": {
     "CMOR Name": "gpp", 
@@ -930,8 +930,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass Flux out of Atmosphere Due to Gross Primary Production on Land", 
     "units": "kg m-2 s-1", 
     "description": "The rate of synthesis of biomass from inorganic precursors by autotrophs (\"producers\") expressed as the mass of carbon which it contains. For example, photosynthesis in plants or phytoplankton. The producers also respire some of this biomass and the difference is referred to as the net primary production. ", 
@@ -950,8 +950,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CDRMIP(2,2), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2,DCPP:2,PAMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), amip (AerChemMIP:1,C4MIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), 1pctCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2,DCPP:2,PAMIP:2,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2)"
   }, 
   "grassFrac": {
     "CMOR Name": "grassFrac", 
@@ -968,8 +968,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Natural Grass Area Percentage", 
     "units": "%", 
     "description": "Percentage of entire grid cell that is covered by natural grass.", 
@@ -988,8 +988,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "lai": {
     "CMOR Name": "lai", 
@@ -1006,8 +1006,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Leaf Area Index", 
     "units": "1", 
     "description": "A ratio obtained by dividing the total upper leaf surface area of vegetation by the (horizontal) surface area of the land on which it grows.", 
@@ -1026,8 +1026,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2), piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "landCoverFrac": {
     "CMOR Name": "landCoverFrac", 
@@ -1044,8 +1044,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Percentage of Area by Vegetation or Land-Cover Category", 
     "units": "%", 
     "description": "The categories may differ from model to model, depending on their  PFT definitions.   This may include natural PFTs, anthropogenic PFTs, bare soil, lakes, urban areas, etc.   Sum of all should equal the fraction of the grid-cell that is land.", 
@@ -1064,8 +1064,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), PMIP(1,1), RFMIP(2,2), VIACSAB(1,1), VolMIP(2,2)", 
-    "experiments": "  piControl (PMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (PMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), PMIP(1,1,1,1,1), RFMIP(2,2,2,2,2), VIACSAB(1,1), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (PMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (PMIP:1,AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (PMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (PMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), piControl (PMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "mrfso": {
     "CMOR Name": "mrfso", 
@@ -1082,8 +1082,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Soil Frozen Water Content", 
     "units": "kg m-2", 
     "description": "the mass (summed over all all layers) of frozen water.", 
@@ -1102,8 +1102,8 @@
     "ok_min_mean_abs": -419.0, 
     "ok_max_mean_abs": 940.3, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), DCPP(1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "mrro": {
     "CMOR Name": "mrro", 
@@ -1120,8 +1120,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Total Runoff", 
     "units": "kg m-2 s-1", 
     "description": "the total runoff (including \"drainage\" through the base of the soil model) leaving the land portion of the grid cell.", 
@@ -1140,8 +1140,8 @@
     "ok_min_mean_abs": -6.668e-06, 
     "ok_max_mean_abs": 1.874e-05, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), DCPP(1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "mrros": {
     "CMOR Name": "mrros", 
@@ -1158,8 +1158,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Runoff", 
     "units": "kg m-2 s-1", 
     "description": "the total surface runoff leaving the land portion of the grid cell.", 
@@ -1178,8 +1178,8 @@
     "ok_min_mean_abs": -5.867e-06, 
     "ok_max_mean_abs": 1.302e-05, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CDRMIP(2,2), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,CDRMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CDRMIP(2,2,2,2,2), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:2), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,CDRMIP:2,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2)"
   }, 
   "mrso": {
     "CMOR Name": "mrso", 
@@ -1196,8 +1196,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Total Soil Moisture Content", 
     "units": "kg m-2", 
     "description": "the mass per unit area  (summed over all soil layers) of water in all phases.", 
@@ -1216,8 +1216,8 @@
     "ok_min_mean_abs": -1424.0, 
     "ok_max_mean_abs": 3038.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CDRMIP(2,2), CFMIP(1,1), CMIP(1,1), DCPP(1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,CDRMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CDRMIP(2,2,2,2,2), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:2), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,CDRMIP:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2)"
   }, 
   "mrsos": {
     "CMOR Name": "mrsos", 
@@ -1234,8 +1234,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Moisture in Upper Portion of Soil Column", 
     "units": "kg m-2", 
     "description": "the mass of water in all phases in a thin surface soil layer.", 
@@ -1254,8 +1254,8 @@
     "ok_min_mean_abs": -35.89, 
     "ok_max_mean_abs": 123.3, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "nbp": {
     "CMOR Name": "nbp", 
@@ -1272,8 +1272,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass Flux out of Atmosphere Due to Net Biospheric Production on Land", 
     "units": "kg m-2 s-1", 
     "description": "This is the net mass flux of carbon between land and atmosphere calculated as photosynthesis MINUS the sum of  plant and soil respiration, carbonfluxes  from fire, harvest, grazing  and land use change. Positive flux  is into the land.", 
@@ -1292,8 +1292,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2), piControl (AerChemMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "npp": {
     "CMOR Name": "npp", 
@@ -1310,8 +1310,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass Flux out of Atmosphere Due to Net Primary Production on Land", 
     "units": "kg m-2 s-1", 
     "description": "\"Production of carbon\" means the production of biomass expressed as the mass of carbon which it contains. Net primary production is the excess of gross primary production (rate of synthesis of biomass from inorganic precursors) by autotrophs (\"producers\"), for example, photosynthesis in plants or phytoplankton, over the rate at which the autotrophs themselves respire some of this biomass. \"Productivity\" means production per unit area. The phrase \"expressed_as\" is used in the construction A_expressed_as_B, where B is a chemical constituent of A. It means that the quantity indicated by the standard name is calculated solely with respect to the B contained in A, neglecting all other chemical constituents of A.", 
@@ -1330,8 +1330,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CDRMIP(2,2), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2,DCPP:2,PAMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), amip (AerChemMIP:1,C4MIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), 1pctCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2,DCPP:2,PAMIP:2,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2)"
   }, 
   "nppLeaf": {
     "CMOR Name": "nppLeaf", 
@@ -1348,8 +1348,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass Flux Due to NPP Allocation to Leaf", 
     "units": "kg m-2 s-1", 
     "description": "This is the rate of carbon uptake by leaves due to NPP", 
@@ -1368,8 +1368,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), C4MIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), LUMIP(2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), C4MIP(2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), LUMIP(2), RFMIP(2,2,2,2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (VIACSAB:1,AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2), piControl (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "nppRoot": {
     "CMOR Name": "nppRoot", 
@@ -1386,8 +1386,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass Flux Due to NPP Allocation to Roots", 
     "units": "kg m-2 s-1", 
     "description": "This is the rate of carbon uptake by roots due to NPP", 
@@ -1406,8 +1406,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), C4MIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), LUMIP(2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), C4MIP(2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), LUMIP(2), RFMIP(2,2,2,2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (VIACSAB:1,AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2), piControl (AerChemMIP:2,C4MIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "nppWood": {
     "CMOR Name": "nppWood", 
@@ -1424,8 +1424,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass Flux Due to NPP Allocation to Wood", 
     "units": "kg m-2 s-1", 
     "description": "This is the rate of carbon uptake by wood due to NPP", 
@@ -1444,8 +1444,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), RFMIP(2,2,2,2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2), piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "pastureFrac": {
     "CMOR Name": "pastureFrac", 
@@ -1462,8 +1462,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Percentage of Land Which Is Anthropogenic Pasture", 
     "units": "%", 
     "description": "fraction of entire grid cell  that is covered by anthropogenic pasture.", 
@@ -1482,8 +1482,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "prveg": {
     "CMOR Name": "prveg", 
@@ -1500,8 +1500,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Precipitation onto Canopy", 
     "units": "kg m-2 s-1", 
     "description": "the precipitation flux that is intercepted by the vegetation canopy (if present in model) before reaching the ground.", 
@@ -1520,8 +1520,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), C4MIP(2,2), CFMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), LUMIP(2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), C4MIP(2,2,2,2), CFMIP(2,2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), LUMIP(2), RFMIP(2,2,2,2,2), VIACSAB(1,1,1,2), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (VIACSAB:1,AerChemMIP:2,CFMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (VIACSAB:1,AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (VIACSAB:1,AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2), piControl (AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "rGrowth": {
     "CMOR Name": "rGrowth", 
@@ -1538,8 +1538,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass Flux into Atmosphere Due to Growth Autotrophic Respiration on Land", 
     "units": "kg m-2 s-1", 
     "description": "Growth respiration is defined as the additional carbon cost for the synthesis of new growth.", 
@@ -1558,8 +1558,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), RFMIP(2,2,2,2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2), piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "rMaint": {
     "CMOR Name": "rMaint", 
@@ -1576,8 +1576,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass Flux into Atmosphere Due to Maintenance Autotrophic Respiration on Land", 
     "units": "kg m-2 s-1", 
     "description": "Maintenance respiration is defined as the carbon cost to support the metabolic activity of existing live tissue.", 
@@ -1596,8 +1596,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), RFMIP(2,2,2,2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2), piControl (AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "ra": {
     "CMOR Name": "ra", 
@@ -1614,8 +1614,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass Flux into Atmosphere Due to Autotrophic (Plant) Respiration on Land", 
     "units": "kg m-2 s-1", 
     "description": "Carbon mass flux per unit area into atmosphere due to autotrophic respiration on land (respiration by producers) [see rh for heterotrophic production]", 
@@ -1634,8 +1634,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CDRMIP(2,2), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2,DCPP:2,PAMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), amip (AerChemMIP:1,C4MIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), 1pctCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2,DCPP:2,PAMIP:2,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2)"
   }, 
   "residualFrac": {
     "CMOR Name": "residualFrac", 
@@ -1652,8 +1652,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Percentage of Grid Cell That Is Land but neither Vegetation Covered nor Bare Soil", 
     "units": "%", 
     "description": "fraction of entire grid cell  that is land and is covered by \"non-vegetation\" and \"non-bare-soil\" (e.g., urban, ice, lakes, etc.)", 
@@ -1672,8 +1672,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "rh": {
     "CMOR Name": "rh", 
@@ -1690,8 +1690,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbon Mass Flux into Atmosphere Due to Heterotrophic Respiration on Land", 
     "units": "kg m-2 s-1", 
     "description": "Carbon mass flux per unit area into atmosphere due to heterotrophic respiration on land (respiration by consumers)", 
@@ -1710,8 +1710,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CDRMIP(2,2), CMIP(1,1), DCPP(2), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PAMIP(2), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2,DCPP:2,PAMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), amip (AerChemMIP:1,C4MIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), 1pctCO2 (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), historical (AerChemMIP:1,C4MIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2,DCPP:2,PAMIP:2,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2)"
   }, 
   "shrubFrac": {
     "CMOR Name": "shrubFrac", 
@@ -1728,8 +1728,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Percentage Cover by Shrub", 
     "units": "%", 
     "description": "fraction of entire grid cell  that is covered by shrub.", 
@@ -1748,8 +1748,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "tran": {
     "CMOR Name": "tran", 
@@ -1766,8 +1766,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Transpiration", 
     "units": "kg m-2 s-1", 
     "description": "Transpiration (may include dew formation as a negative flux).", 
@@ -1786,8 +1786,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "treeFrac": {
     "CMOR Name": "treeFrac", 
@@ -1804,8 +1804,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Tree Cover Percentage", 
     "units": "%", 
     "description": "fraction of entire grid cell  that is covered by trees.", 
@@ -1824,8 +1824,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), C4MIP(1,1), CFMIP(1,1), CMIP(1,1), FAFMIP(1), GeoMIP(1,1), HighResMIP(1,1), LUMIP(1), PMIP(1,1), RFMIP(1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), C4MIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,HighResMIP:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,C4MIP:1,CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
   }, 
   "treeFracPrimDec": {
     "CMOR Name": "treeFracPrimDec", 
@@ -1842,8 +1842,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Percentage Cover by Primary Deciduous Tree", 
     "units": "%", 
     "description": "This is the fraction of the entire grid cell  that is covered by \"total primary deciduous trees.\"", 
@@ -1862,8 +1862,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(1,1,2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,1), VolMIP(2,2)", 
-    "experiments": "  piControl (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (CMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(1,1,1,1,1,2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), RFMIP(2,2,2,2,2), VIACSAB(1,1), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (CMIP:1,AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (CMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), piControl (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "treeFracPrimEver": {
     "CMOR Name": "treeFracPrimEver", 
@@ -1880,8 +1880,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Percentage Cover by Primary Evergreen Trees", 
     "units": "%", 
     "description": "fraction of entire grid cell  that is covered by primary evergreen trees.", 
@@ -1900,8 +1900,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(1,1,2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,1), VolMIP(2,2)", 
-    "experiments": "  piControl (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (CMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(1,1,1,1,1,2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), RFMIP(2,2,2,2,2), VIACSAB(1,1), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (CMIP:1,AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (CMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), piControl (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "treeFracSecDec": {
     "CMOR Name": "treeFracSecDec", 
@@ -1918,8 +1918,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Percentage Cover by Secondary Deciduous Trees", 
     "units": "%", 
     "description": "fraction of entire grid cell  that is covered by secondary deciduous trees.", 
@@ -1938,8 +1938,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(1,1,2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
-    "experiments": "  piControl (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (CMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(1,1,1,1,1,2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), RFMIP(2,2,2,2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (CMIP:1,AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (CMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2), piControl (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "treeFracSecEver": {
     "CMOR Name": "treeFracSecEver", 
@@ -1956,8 +1956,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Percentage Cover by Secondary Evergreen Trees", 
     "units": "%", 
     "description": "fraction of entire grid cell  that is covered by secondary evergreen trees.", 
@@ -1976,8 +1976,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(1,1,2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), RFMIP(2,2), VIACSAB(1,2), VolMIP(2,2)", 
-    "experiments": "  piControl (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (CMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), CMIP(1,1,1,1,1,2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), RFMIP(2,2,2,2,2), VIACSAB(1,2), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (CMIP:1,AerChemMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (CMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2), piControl (CMIP:1,AerChemMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }, 
   "tsl": {
     "CMOR Name": "tsl", 
@@ -1994,8 +1994,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Temperature of Soil", 
     "units": "K", 
     "description": "Temperature of each soil layer.  Reported as \"missing\" for grid cells occupied entirely by \"sea\".", 
@@ -2014,7 +2014,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), C4MIP(2,2), CFMIP(2,2), CMIP(2,2), FAFMIP(2), GeoMIP(2,2), HighResMIP(2,2), LUMIP(2), PMIP(1,1), RFMIP(2,2), VIACSAB(1,1,2), VolMIP(2,2)", 
-    "experiments": "  piControl (PMIP:1,AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2), historical (PMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2,2,2,2), C4MIP(2,2,2,2,2), CFMIP(2,2,2,2,2), CMIP(2,2,2,2,2), FAFMIP(2,2,2), GeoMIP(2,2,2), HighResMIP(2,2,2), LUMIP(2), PMIP(1,1,1,1,1), RFMIP(2,2,2,2,2), VIACSAB(1,1,1,1,2), VolMIP(2,2)", 
+    "experiments": "  abrupt-4xCO2 (PMIP:1,AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,RFMIP:2), amip (PMIP:1,VIACSAB:1,AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,HighResMIP:2,RFMIP:2), 1pctCO2 (PMIP:1,VIACSAB:1,AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,FAFMIP:2,RFMIP:2), historical (PMIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,LUMIP:2,RFMIP:2,VIACSAB:2,VolMIP:2), piControl (PMIP:1,AerChemMIP:2,C4MIP:2,CFMIP:2,CMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,RFMIP:2,VolMIP:2)"
   }
 }

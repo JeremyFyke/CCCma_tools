@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_26Apr2019_22h27m06sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_02May2019_16h50m09sUTC.xlsx", 
     "MIP table": "SIday"
   }, 
   "siconc": {
@@ -18,8 +18,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Sea-ice Area Percentage (Ocean Grid)", 
     "units": "%", 
     "description": "Area fraction of grid cell covered by sea ice", 
@@ -38,8 +38,8 @@
     "ok_min_mean_abs": 1.0, 
     "ok_max_mean_abs": 40.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1,1,1), CORDEX(1), DAMIP(1,1), DCPP(3), HighResMIP(1,1), PAMIP(3), SIMIP(1,1), VolMIP(1)", 
-    "experiments": "  piControl (CFMIP:1,CMIP:1,CMIP:1,CORDEX:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,DCPP:3,PAMIP:3)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1,1), CORDEX(1), DAMIP(1,1), DCPP(3), HighResMIP(1,1,1), PAMIP(3), SIMIP(1,1,1,1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1,CMIP:1,SIMIP:1), amip (CFMIP:1,CMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1,CMIP:1,SIMIP:1), historical (CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,DCPP:3,PAMIP:3), piControl (CFMIP:1,CMIP:1,CMIP:1,CORDEX:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1)"
   }, 
   "siconca": {
     "CMOR Name": "siconca", 
@@ -56,8 +56,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": "atmos_grid", 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Sea-ice Area Percentage (Atmospheric Grid)", 
     "units": "%", 
     "description": "Area fraction of grid cell covered by sea ice", 
@@ -76,8 +76,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), SIMIP(1,1)", 
-    "experiments": "  piControl (CMIP:1,SIMIP:1), historical (CMIP:1,SIMIP:1)"
+    "MIPs (requesting)": "  CMIP(1,1,1,1,1), SIMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,SIMIP:1), amip (CMIP:1), 1pctCO2 (CMIP:1,SIMIP:1), historical (CMIP:1,SIMIP:1), piControl (CMIP:1,SIMIP:1)"
   }, 
   "sisnthick": {
     "CMOR Name": "sisnthick", 
@@ -94,8 +94,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Snow Thickness", 
     "units": "m", 
     "description": "Actual thickness of snow (snow volume divided by snow-covered area)", 
@@ -114,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  SIMIP(1,1)", 
-    "experiments": "  piControl (SIMIP:1), historical (SIMIP:1)"
+    "MIPs (requesting)": "  SIMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (SIMIP:1), 1pctCO2 (SIMIP:1), historical (SIMIP:1), piControl (SIMIP:1)"
   }, 
   "sispeed": {
     "CMOR Name": "sispeed", 
@@ -132,8 +132,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Sea-Ice Speed", 
     "units": "m s-1", 
     "description": "Speed of ice (i.e. mean absolute velocity) to account for back-and-forth movement of the ice", 
@@ -152,8 +152,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  SIMIP(1,1)", 
-    "experiments": "  piControl (SIMIP:1), historical (SIMIP:1)"
+    "MIPs (requesting)": "  SIMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (SIMIP:1), 1pctCO2 (SIMIP:1), historical (SIMIP:1), piControl (SIMIP:1)"
   }, 
   "sitemptop": {
     "CMOR Name": "sitemptop", 
@@ -170,8 +170,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Temperature of Sea Ice", 
     "units": "K", 
     "description": "Report surface temperature of snow where snow covers the sea ice.", 
@@ -190,8 +190,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DCPP(3), PAMIP(3), SIMIP(1,1)", 
-    "experiments": "  piControl (SIMIP:1), historical (SIMIP:1,DCPP:3,PAMIP:3)"
+    "MIPs (requesting)": "  DCPP(3), PAMIP(3), SIMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (SIMIP:1), 1pctCO2 (SIMIP:1), historical (SIMIP:1,DCPP:3,PAMIP:3), piControl (SIMIP:1)"
   }, 
   "sithick": {
     "CMOR Name": "sithick", 
@@ -208,8 +208,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Sea Ice Thickness", 
     "units": "m", 
     "description": "Actual (floe) thickness of sea ice (NOT volume divided by grid area as was done in CMIP5)", 
@@ -228,8 +228,8 @@
     "ok_min_mean_abs": 0.05, 
     "ok_max_mean_abs": 4.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), SIMIP(1,1), VolMIP(1)", 
-    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), CMIP(1,1,1), DAMIP(1,1), HighResMIP(1,1,1), SIMIP(1,1,1,1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1,SIMIP:1), amip (CFMIP:1,CMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1,SIMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1), piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1)"
   }, 
   "sitimefrac": {
     "CMOR Name": "sitimefrac", 
@@ -246,8 +246,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Fraction of Time Steps with Sea Ice", 
     "units": "1", 
     "description": "Fraction of time steps of the averaging period during which sea ice is present (siconc >0 ) in a grid cell", 
@@ -266,8 +266,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  SIMIP(1,1)", 
-    "experiments": "  piControl (SIMIP:1), historical (SIMIP:1)"
+    "MIPs (requesting)": "  SIMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (SIMIP:1), 1pctCO2 (SIMIP:1), historical (SIMIP:1), piControl (SIMIP:1)"
   }, 
   "siu": {
     "CMOR Name": "siu", 
@@ -284,8 +284,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "X-Component of Sea-Ice Velocity", 
     "units": "m s-1", 
     "description": "The x-velocity of ice on native model grid", 
@@ -304,8 +304,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), SIMIP(1,1), VolMIP(1)", 
-    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), CMIP(1,1,1), DAMIP(1,1), HighResMIP(1,1,1), SIMIP(1,1,1,1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1,SIMIP:1), amip (CFMIP:1,CMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1,SIMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1), piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1)"
   }, 
   "siv": {
     "CMOR Name": "siv", 
@@ -322,8 +322,8 @@
     "CCCma NetCDF comment": "Note that there exist unphysical values at j=291 that are filled with missing values. ", 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Y-Component of Sea-Ice Velocity", 
     "units": "m s-1", 
     "description": "The y-velocity of ice on native model grid", 
@@ -342,7 +342,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CFMIP(1,1), CMIP(1,1), DAMIP(1,1), HighResMIP(1,1), SIMIP(1,1), VolMIP(1)", 
-    "experiments": "  piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1)"
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), CMIP(1,1,1), DAMIP(1,1), HighResMIP(1,1,1), SIMIP(1,1,1,1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (CFMIP:1,SIMIP:1), amip (CFMIP:1,CMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1,SIMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1), piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1)"
   }
 }
