@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_26Apr2019_22h27m06sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_02May2019_16h50m09sUTC.xlsx", 
     "MIP table": "ImonGre"
   }, 
   "acabf": {
@@ -18,8 +18,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Mass Balance Flux", 
     "units": "kg m-2 s-1", 
     "description": "quantity averaged over ice sheet (grounded ice sheet and floating ice shelf) only. Needed to analyse the impact of downscaling methods, and as forcing for ISM", 
@@ -38,8 +38,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2,2)", 
-    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
+    "MIPs (requesting)": "  ISMIP6(2,2,2,2)", 
+    "experiments": "  amip (ISMIP6:2), 1pctCO2 (ISMIP6:2), historical (ISMIP6:2), piControl (ISMIP6:2)"
   }, 
   "hfls": {
     "CMOR Name": "hfls", 
@@ -56,8 +56,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Upward Latent Heat Flux", 
     "units": "W m-2", 
     "description": "The surface called \"surface\" means the lower boundary of the atmosphere. \"Upward\" indicates a vector component which is positive when directed upward (negative downward). The surface latent heat flux is the exchange of heat between the surface and the air on account of evaporation (including sublimation). In accordance with common usage in geophysical disciplines, \"flux\" implies per unit area, called \"flux density\" in physics.", 
@@ -76,8 +76,8 @@
     "ok_min_mean_abs": 30.0, 
     "ok_max_mean_abs": 110.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "hfss": {
     "CMOR Name": "hfss", 
@@ -94,8 +94,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Upward Sensible Heat Flux", 
     "units": "W m-2", 
     "description": "The surface sensible heat flux, also called turbulent heat flux, is the exchange of heat between the surface and the air by motion of air.", 
@@ -114,8 +114,8 @@
     "ok_min_mean_abs": 5.0, 
     "ok_max_mean_abs": 60.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "icem": {
     "CMOR Name": "icem", 
@@ -132,8 +132,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Ice Melt Flux", 
     "units": "kg m-2 s-1", 
     "description": "Loss of ice mass resulting from surface melting. Computed as the total surface melt water on the land ice portion of the grid cell divided by land ice area in the grid cell.", 
@@ -152,8 +152,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  ISMIP6(3,3)", 
-    "experiments": "  piControl (ISMIP6:3), historical (ISMIP6:3)"
+    "MIPs (requesting)": "  ISMIP6(3,3,3,3)", 
+    "experiments": "  amip (ISMIP6:3), 1pctCO2 (ISMIP6:3), historical (ISMIP6:3), piControl (ISMIP6:3)"
   }, 
   "libmassbffl": {
     "CMOR Name": "libmassbffl", 
@@ -170,8 +170,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Basal Specific Mass Balance Flux of Floating Ice Shelf", 
     "units": "kg m-2 s-1", 
     "description": "quantity averaged over floating ice shelf", 
@@ -190,8 +190,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2,2)", 
-    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
+    "MIPs (requesting)": "  ISMIP6(2,2,2,2)", 
+    "experiments": "  amip (ISMIP6:2), 1pctCO2 (ISMIP6:2), historical (ISMIP6:2), piControl (ISMIP6:2)"
   }, 
   "libmassbfgr": {
     "CMOR Name": "libmassbfgr", 
@@ -208,8 +208,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Basal Specific Mass Balance Flux of Grounded Ice Sheet", 
     "units": "kg m-2 s-1", 
     "description": "quantity averaged over grounded ice sheet", 
@@ -228,8 +228,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2,2)", 
-    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
+    "MIPs (requesting)": "  ISMIP6(2,2,2,2)", 
+    "experiments": "  amip (ISMIP6:2), 1pctCO2 (ISMIP6:2), historical (ISMIP6:2), piControl (ISMIP6:2)"
   }, 
   "licalvf": {
     "CMOR Name": "licalvf", 
@@ -246,8 +246,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Land Ice Calving Flux", 
     "units": "kg m-2 s-1", 
     "description": "Loss of ice mass resulting from iceberg calving. Computed as the rate of mass loss by the ice shelf (in kg s-1) divided by the horizontal area of the ice sheet (m2) in the grid box.", 
@@ -266,8 +266,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  ISMIP6(3,3)", 
-    "experiments": "  piControl (ISMIP6:3), historical (ISMIP6:3)"
+    "MIPs (requesting)": "  ISMIP6(3,3,3,3)", 
+    "experiments": "  amip (ISMIP6:3), 1pctCO2 (ISMIP6:3), historical (ISMIP6:3), piControl (ISMIP6:3)"
   }, 
   "lifmassbf": {
     "CMOR Name": "lifmassbf", 
@@ -284,8 +284,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Land Ice Vertical Front Mass Balance Flux", 
     "units": "kg m-2 s-1", 
     "description": "Total mass balance at the ice front (or vertical margin). It includes both iceberg calving and melt on vertical ice front", 
@@ -304,8 +304,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  ISMIP6(3,3)", 
-    "experiments": "  piControl (ISMIP6:3), historical (ISMIP6:3)"
+    "MIPs (requesting)": "  ISMIP6(3,3,3,3)", 
+    "experiments": "  amip (ISMIP6:3), 1pctCO2 (ISMIP6:3), historical (ISMIP6:3), piControl (ISMIP6:3)"
   }, 
   "litempbotfl": {
     "CMOR Name": "litempbotfl", 
@@ -322,8 +322,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Basal Temperature of Floating Ice Shelf", 
     "units": "K", 
     "description": "quantity averaged over floating ice shelf", 
@@ -342,8 +342,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2,2)", 
-    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
+    "MIPs (requesting)": "  ISMIP6(2,2,2,2)", 
+    "experiments": "  amip (ISMIP6:2), 1pctCO2 (ISMIP6:2), historical (ISMIP6:2), piControl (ISMIP6:2)"
   }, 
   "litempbotgr": {
     "CMOR Name": "litempbotgr", 
@@ -360,8 +360,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Basal Temperature of Grounded Ice Sheet", 
     "units": "K", 
     "description": "quantity averaged over grounded ice sheet", 
@@ -380,8 +380,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2,2)", 
-    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
+    "MIPs (requesting)": "  ISMIP6(2,2,2,2)", 
+    "experiments": "  amip (ISMIP6:2), 1pctCO2 (ISMIP6:2), historical (ISMIP6:2), piControl (ISMIP6:2)"
   }, 
   "litemptop": {
     "CMOR Name": "litemptop", 
@@ -398,8 +398,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Temperature at Top of Ice Sheet Model", 
     "units": "K", 
     "description": "quantity averaged over ice sheet (grounded ice sheet and floating ice shelf) only. Needed to analyse the impact of downscaling methods", 
@@ -418,8 +418,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2,2)", 
-    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
+    "MIPs (requesting)": "  ISMIP6(2,2,2,2)", 
+    "experiments": "  amip (ISMIP6:2), 1pctCO2 (ISMIP6:2), historical (ISMIP6:2), piControl (ISMIP6:2)"
   }, 
   "mrroLi": {
     "CMOR Name": "mrroLi", 
@@ -436,8 +436,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Land Ice Runoff Flux", 
     "units": "kg m-2 s-1", 
     "description": "Runoff flux over land ice is the difference between any available liquid water in the snowpack less any refreezing. Computed as the sum of rainfall and melt of snow or ice less any refreezing or water retained in the snowpack", 
@@ -456,8 +456,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "orog": {
     "CMOR Name": "orog", 
@@ -474,8 +474,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Altitude", 
     "units": "m", 
     "description": "The surface called \"surface\" means the lower boundary of the atmosphere. Altitude is the (geometric) height above the geoid, which is the reference geopotential surface. The geoid is similar to mean sea level.", 
@@ -494,8 +494,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "prra": {
     "CMOR Name": "prra", 
@@ -512,8 +512,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Rainfall Flux over Land Ice", 
     "units": "kg m-2 s-1", 
     "description": "over Land Ice//quantity averaged over ice sheet (grounded ice sheet and floating ice shelf) only. Needed to analyse the impact of downscaling methods", 
@@ -532,8 +532,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "prsn": {
     "CMOR Name": "prsn", 
@@ -550,8 +550,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Snowfall Flux", 
     "units": "kg m-2 s-1", 
     "description": "quantity averaged over ice sheet (grounded ice sheet and floating ice shelf) only. Needed to analyse the impact of downscaling methods", 
@@ -570,8 +570,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "rlds": {
     "CMOR Name": "rlds", 
@@ -588,8 +588,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Downwelling Longwave Radiation", 
     "units": "W m-2", 
     "description": "The surface called \"surface\" means the lower boundary of the atmosphere. \"longwave\" means longwave radiation. Downwelling radiation is radiation from above. It does not mean \"net downward\". When thought of as being incident on a surface, a radiative flux is sometimes called \"irradiance\". In addition, it is identical with the quantity measured by a cosine-collector light-meter and sometimes called \"vector irradiance\". In accordance with common usage in geophysical disciplines, \"flux\" implies per unit area, called \"flux density\" in physics.", 
@@ -608,8 +608,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "rlus": {
     "CMOR Name": "rlus", 
@@ -626,8 +626,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Upwelling Longwave Radiation", 
     "units": "W m-2", 
     "description": "The surface called \"surface\" means the lower boundary of the atmosphere. \"longwave\" means longwave radiation. Upwelling radiation is radiation from below. It does not mean \"net upward\". When thought of as being incident on a surface, a radiative flux is sometimes called \"irradiance\". In addition, it is identical with the quantity measured by a cosine-collector light-meter and sometimes called \"vector irradiance\". In accordance with common usage in geophysical disciplines, \"flux\" implies per unit area, called \"flux density\" in physics.", 
@@ -646,8 +646,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "rsds": {
     "CMOR Name": "rsds", 
@@ -664,8 +664,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Downwelling Shortwave Radiation", 
     "units": "W m-2", 
     "description": "Surface solar irradiance for UV calculations.", 
@@ -684,8 +684,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "rsus": {
     "CMOR Name": "rsus", 
@@ -702,8 +702,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Upwelling Shortwave Radiation", 
     "units": "W m-2", 
     "description": "The surface called \"surface\" means the lower boundary of the atmosphere. \"shortwave\" means shortwave radiation. Upwelling radiation is radiation from below. It does not mean \"net upward\". When thought of as being incident on a surface, a radiative flux is sometimes called \"irradiance\". In addition, it is identical with the quantity measured by a cosine-collector light-meter and sometimes called \"vector irradiance\". In accordance with common usage in geophysical disciplines, \"flux\" implies per unit area, called \"flux density\" in physics.", 
@@ -722,8 +722,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "sbl": {
     "CMOR Name": "sbl", 
@@ -740,8 +740,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Snow and Ice Sublimation Flux", 
     "units": "kg m-2 s-1", 
     "description": "The snow and ice sublimation flux is the loss of snow and ice mass per unit area from the surface resulting from their direct conversion to water vapor that enters the atmosphere.", 
@@ -760,8 +760,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "snc": {
     "CMOR Name": "snc", 
@@ -778,8 +778,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Snow Area Percentage", 
     "units": "%", 
     "description": "quantity averaged over ice sheet (grounded ice sheet and floating ice shelf) only, to avoid contamination from other surfaces (eg: permafrost)", 
@@ -798,8 +798,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "snicefreez": {
     "CMOR Name": "snicefreez", 
@@ -816,8 +816,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Snow and Ice Refreeze Flux", 
     "units": "kg m-2 s-1", 
     "description": "Mass flux of surface meltwater which refreezes within the snowpack. Computed as the total refreezing on the land ice portion of the grid cell divided by land ice area in the grid cell.", 
@@ -836,8 +836,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2,2)", 
-    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
+    "MIPs (requesting)": "  ISMIP6(2,2,2,2)", 
+    "experiments": "  amip (ISMIP6:2), 1pctCO2 (ISMIP6:2), historical (ISMIP6:2), piControl (ISMIP6:2)"
   }, 
   "snicem": {
     "CMOR Name": "snicem", 
@@ -854,8 +854,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Snow and Ice Melt Flux", 
     "units": "kg m-2 s-1", 
     "description": "Loss of snow and ice mass resulting from surface melting. Computed as the total surface melt on the land ice portion of the grid cell divided by land ice area in the grid cell.", 
@@ -874,8 +874,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2,2)", 
-    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
+    "MIPs (requesting)": "  ISMIP6(2,2,2,2)", 
+    "experiments": "  amip (ISMIP6:2), 1pctCO2 (ISMIP6:2), historical (ISMIP6:2), piControl (ISMIP6:2)"
   }, 
   "snm": {
     "CMOR Name": "snm", 
@@ -892,8 +892,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Snow Melt", 
     "units": "kg m-2 s-1", 
     "description": "The total surface snow melt rate on the land portion of the grid cell divided by the land area in the grid cell; report as zero for snow-free land regions and missing where there is no land.", 
@@ -912,8 +912,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "tas": {
     "CMOR Name": "tas", 
@@ -930,8 +930,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Near-Surface Air Temperature", 
     "units": "K", 
     "description": "quantity averaged over ice sheet (grounded ice sheet and floating ice shelf) only. Needed to analyse the impact of downscaling methods", 
@@ -950,8 +950,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "ts": {
     "CMOR Name": "ts", 
@@ -968,8 +968,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Temperature", 
     "units": "K", 
     "description": "quantity averaged over ice sheet (grounded ice sheet and floating ice shelf) only. Needed to analyse the impact of downscaling methods", 
@@ -988,8 +988,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "tsn": {
     "CMOR Name": "tsn", 
@@ -1006,8 +1006,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Snow Internal Temperature", 
     "units": "K", 
     "description": "quantity averaged over ice sheet (grounded ice sheet and floating ice shelf) only. Needed to analyse the impact of downscaling methods", 
@@ -1026,7 +1026,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }
 }
