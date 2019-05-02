@@ -157,6 +157,13 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
     #-- parse experiment table
     expdict = parse_exptable(exptable)
+    if production: 
+        # given runid must have an entry in the experiment table
+        if not runid in expdict:
+            err_text  = "{} not found in the given experiment table!".format(runid)
+            err_text += " Production conversions require runids with entries to properly set metadata."
+            err_text += " Halting conversion..."
+            raise Exception(err_text)
 
     #-- init stats and dictionaries/lists to log what happens
     cccma_tbl_def_err   = 0             # includes unknown realms and no TS var defined
