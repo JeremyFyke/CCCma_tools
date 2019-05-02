@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_26Apr2019_22h27m06sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_02May2019_16h50m09sUTC.xlsx", 
     "MIP table": "AERday"
   }, 
   "cod": {
@@ -18,8 +18,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Cloud Optical Depth", 
     "units": "1", 
     "description": "The optical thickness is the integral along the path of radiation of a volume scattering/absorption/attenuation coefficient. The radiative flux is reduced by a factor exp(-optical_thickness) on traversing the path. A coordinate variable of radiation_wavelength or radiation_frequency can be specified to indicate that the optical thickness applies at specific wavelengths or frequencies. The atmosphere optical thickness applies to radiation passing through the entire atmosphere. \"Cloud\" means the component of extinction owing to the presence of liquid or ice water particles. The specification of a physical process by the phrase due_to_process means that the quantity named is a  single term in a sum of terms which together compose the general quantity named by omitting the phrase.", 
@@ -38,8 +38,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)", 
-    "experiments": "  historical (AerChemMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  amip (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "maxpblz": {
     "CMOR Name": "maxpblz", 
@@ -56,8 +56,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Maximum PBL Height", 
     "units": "m", 
     "description": "maximum boundary layer height during the day (add cell_methods attribute: \"time: maximum\")", 
@@ -76,8 +76,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)", 
-    "experiments": "  historical (AerChemMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  amip (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "minpblz": {
     "CMOR Name": "minpblz", 
@@ -94,8 +94,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Minimum PBL Height", 
     "units": "m", 
     "description": "minimum boundary layer height during the day (add cell_methods attribute: \"time: minimum\")", 
@@ -114,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)", 
-    "experiments": "  historical (AerChemMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  amip (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "od550aer": {
     "CMOR Name": "od550aer", 
@@ -132,8 +132,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ambient Aerosol Optical Thickness at 550nm", 
     "units": "1", 
     "description": "AOD from the ambient aerosls (i.e., includes aerosol water).  Does not include AOD from stratospheric aerosols if these are prescribed but includes other possible background aerosol types. Needs a comment attribute \"wavelength: 550 nm\"", 
@@ -152,8 +152,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)", 
-    "experiments": "  historical (AerChemMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  amip (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "sfo3max": {
     "CMOR Name": "sfo3max", 
@@ -170,8 +170,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Daily Maximum O3 Volume Mixing Ratio in Lowest Model Layer", 
     "units": "mol mol-1", 
     "description": "maximum near-surface ozone  (add cell_methods attribute \"time: maximum\")", 
@@ -190,8 +190,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)", 
-    "experiments": "  historical (AerChemMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  amip (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "toz": {
     "CMOR Name": "toz", 
@@ -208,8 +208,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Total Column Ozone", 
     "units": "m", 
     "description": "Total ozone column", 
@@ -228,8 +228,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)", 
-    "experiments": "  historical (AerChemMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  amip (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "ua10": {
     "CMOR Name": "ua10", 
@@ -246,8 +246,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Eastward Wind at 10hPa", 
     "units": "m s-1", 
     "description": "Zonal wind on the 10 hPa surface", 
@@ -266,8 +266,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)", 
-    "experiments": "  historical (AerChemMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  amip (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "zg10": {
     "CMOR Name": "zg10", 
@@ -284,8 +284,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Geopotential Height at 10hPa", 
     "units": "m", 
     "description": "Geopotential height on the 10 hPa surface", 
@@ -304,8 +304,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)", 
-    "experiments": "  historical (AerChemMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  amip (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "zg100": {
     "CMOR Name": "zg100", 
@@ -322,8 +322,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Geopotential Height at 100hPa", 
     "units": "m", 
     "description": "Geopotential height on the 100 hPa surface", 
@@ -342,8 +342,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)", 
-    "experiments": "  historical (AerChemMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  amip (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "zg1000": {
     "CMOR Name": "zg1000", 
@@ -360,8 +360,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Geopotential Height at 1000hPa", 
     "units": "m", 
     "description": "Geopotential height on the 1000 hPa surface", 
@@ -380,8 +380,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)", 
-    "experiments": "  historical (AerChemMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  amip (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "zg500": {
     "CMOR Name": "zg500", 
@@ -398,8 +398,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Geopotential Height at 500hPa", 
     "units": "m", 
     "description": "geopotential height on the 500 hPa surface", 
@@ -418,7 +418,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1), DCPP(1), PAMIP(1), PMIP(1,1)", 
-    "experiments": "  piControl (PMIP:1), historical (AerChemMIP:1,DCPP:1,PAMIP:1,PMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), DCPP(1), PAMIP(1), PMIP(1,1,1,1)", 
+    "experiments": "  amip (AerChemMIP:1,PMIP:1), 1pctCO2 (PMIP:1), historical (AerChemMIP:1,DCPP:1,PAMIP:1,PMIP:1), piControl (PMIP:1)"
   }
 }

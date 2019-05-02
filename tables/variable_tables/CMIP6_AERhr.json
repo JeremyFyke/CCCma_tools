@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_26Apr2019_22h27m06sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_02May2019_16h50m09sUTC.xlsx", 
     "MIP table": "AERhr"
   }, 
   "ps": {
@@ -18,8 +18,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Air Pressure", 
     "units": "Pa", 
     "description": "surface pressure (not mean sea-level pressure), 2-D field to calculate the 3-D pressure field from hybrid coordinates", 
@@ -38,8 +38,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)", 
-    "experiments": "  historical (AerChemMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  amip (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "sfno2": {
     "CMOR Name": "sfno2", 
@@ -56,8 +56,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "NO2 Volume Mixing Ratio in Lowest Model Layer", 
     "units": "mol mol-1", 
     "description": "Mole fraction is used in the construction mole_fraction_of_X_in_Y, where X is a material constituent of Y.", 
@@ -76,8 +76,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)", 
-    "experiments": "  historical (AerChemMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  amip (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "sfo3": {
     "CMOR Name": "sfo3", 
@@ -94,8 +94,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "O3 Volume Mixing Ratio in Lowest Model Layer", 
     "units": "mol mol-1", 
     "description": "Mole fraction is used in the construction mole_fraction_of_X_in_Y, where X is a material constituent of Y.", 
@@ -114,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1), VIACSAB(1)", 
-    "experiments": "  historical (AerChemMIP:1,VIACSAB:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), VIACSAB(1,1)", 
+    "experiments": "  1pctCO2 (VIACSAB:1), historical (AerChemMIP:1,VIACSAB:1), amip (AerChemMIP:1)"
   }, 
   "sfpm25": {
     "CMOR Name": "sfpm25", 
@@ -132,8 +132,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "PM2.5 Mass Mixing Ratio in Lowest Model Layer", 
     "units": "kg kg-1", 
     "description": "Mass fraction of atmospheric particulate compounds with an aerodynamic diameter of less than or equal to 2.5 micrometers. To specify the relative humidity and temperature at which the particle size applies, provide scalar coordinate variables with the standard names of \"relative_humidity\" and \"air_temperature\".", 
@@ -152,8 +152,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)", 
-    "experiments": "  historical (AerChemMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  amip (AerChemMIP:1), historical (AerChemMIP:1)"
   }, 
   "tas": {
     "CMOR Name": "tas", 
@@ -170,8 +170,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Near-Surface Air Temperature", 
     "units": "K", 
     "description": "Temperature at surface", 
@@ -190,7 +190,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1)", 
-    "experiments": "  historical (AerChemMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1)", 
+    "experiments": "  amip (AerChemMIP:1), historical (AerChemMIP:1)"
   }
 }

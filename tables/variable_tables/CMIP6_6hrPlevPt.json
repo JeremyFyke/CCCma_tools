@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_26Apr2019_22h27m06sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_02May2019_16h50m09sUTC.xlsx", 
     "MIP table": "6hrPlevPt"
   }, 
   "cldicemxrat27": {
@@ -18,8 +18,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Cloud Ice Mixing Ratio", 
     "units": "1", 
     "description": "Cloud ice mixing ratio", 
@@ -38,8 +38,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "cldwatmxrat27": {
     "CMOR Name": "cldwatmxrat27", 
@@ -56,8 +56,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Cloud Water Mixing Ratio", 
     "units": "1", 
     "description": "Cloud water mixing ratio", 
@@ -76,8 +76,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "dtauc": {
     "CMOR Name": "dtauc", 
@@ -94,8 +94,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Convective Cloud Optical Depth", 
     "units": "1", 
     "description": "Convective cloud optical depth", 
@@ -114,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "dtaus": {
     "CMOR Name": "dtaus", 
@@ -132,8 +132,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Stratiform Cloud Optical Depth", 
     "units": "1", 
     "description": "Stratiform cloud optical depth", 
@@ -152,8 +152,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "grplmxrat27": {
     "CMOR Name": "grplmxrat27", 
@@ -170,8 +170,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Graupel Mixing Ratio", 
     "units": "1", 
     "description": "Graupel mixing ratio", 
@@ -190,8 +190,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "hus27": {
     "CMOR Name": "hus27", 
@@ -208,8 +208,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Specific Humidity", 
     "units": "1", 
     "description": "Specific humidity is the mass fraction of water vapor in (moist) air.", 
@@ -228,8 +228,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "hus7h": {
     "CMOR Name": "hus7h", 
@@ -246,8 +246,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Specific Humidity", 
     "units": "1", 
     "description": "Extra levels - 925, 700, 600, 300, 50", 
@@ -266,8 +266,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CORDEX(1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CORDEX:1,HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CORDEX(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (CORDEX:1,HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
   }, 
   "huss": {
     "CMOR Name": "huss", 
@@ -284,8 +284,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Near-Surface Specific Humidity", 
     "units": "1", 
     "description": "Near-surface (usually, 2 meter) specific humidity.", 
@@ -304,8 +304,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "mrsol": {
     "CMOR Name": "mrsol", 
@@ -322,8 +322,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Total Water Content of Soil Layer", 
     "units": "kg m-2", 
     "description": "in each soil layer, the mass of water in all phases, including ice.  Reported as \"missing\" for grid cells occupied entirely by \"sea\"", 
@@ -342,8 +342,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "mrsos": {
     "CMOR Name": "mrsos", 
@@ -360,8 +360,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Moisture in Upper Portion of Soil Column", 
     "units": "kg m-2", 
     "description": "The mass of water in all phases in the upper 10cm of the  soil layer.", 
@@ -380,8 +380,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "psl": {
     "CMOR Name": "psl", 
@@ -398,8 +398,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Sea Level Pressure", 
     "units": "Pa", 
     "description": "Sea Level Pressure", 
@@ -418,8 +418,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), CORDEX(1), DAMIP(2,2), HighResMIP(1,1,3,3), VolMIP(1)", 
-    "experiments": "  piControl (CMIP:1,CORDEX:1,HighResMIP:1,VolMIP:1,DAMIP:2,HighResMIP:3), historical (CMIP:1,HighResMIP:1,DAMIP:2,HighResMIP:3)"
+    "MIPs (requesting)": "  CMIP(1,1,1), CORDEX(1), DAMIP(2,2), HighResMIP(1,1,1,3,3,3), VolMIP(1)", 
+    "experiments": "  piControl (CMIP:1,CORDEX:1,HighResMIP:1,VolMIP:1,DAMIP:2,HighResMIP:3), historical (CMIP:1,HighResMIP:1,DAMIP:2,HighResMIP:3), amip (CMIP:1,HighResMIP:1,HighResMIP:3)"
   }, 
   "rainmxrat27": {
     "CMOR Name": "rainmxrat27", 
@@ -436,8 +436,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mass Fraction of Rain in Air", 
     "units": "1", 
     "description": "Rain mixing ratio", 
@@ -456,8 +456,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "rv850": {
     "CMOR Name": "rv850", 
@@ -474,8 +474,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Relative Vorticity at 850hPa", 
     "units": "s-1", 
     "description": "Relative vorticity is the upward component of the vorticity vector i.e. the component which arises from horizontal velocity.", 
@@ -494,8 +494,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), HighResMIP(1,1), VolMIP(1)", 
-    "experiments": "  piControl (CMIP:1,HighResMIP:1,VolMIP:1), historical (CMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1), CMIP(1,1,1), HighResMIP(1,1,1), VolMIP(1)", 
+    "experiments": "  piControl (CMIP:1,HighResMIP:1,VolMIP:1), historical (CMIP:1,HighResMIP:1), amip (AerChemMIP:1,CMIP:1,HighResMIP:1)"
   }, 
   "sfcWind": {
     "CMOR Name": "sfcWind", 
@@ -512,8 +512,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Near-Surface Wind Speed", 
     "units": "m s-1", 
     "description": "near-surface (usually, 10 meters) wind speed.", 
@@ -532,8 +532,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "snowmxrat27": {
     "CMOR Name": "snowmxrat27", 
@@ -550,8 +550,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mass Fraction of Snow in Air", 
     "units": "1", 
     "description": "Snow mixing ratio", 
@@ -570,8 +570,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "snw": {
     "CMOR Name": "snw", 
@@ -588,8 +588,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Snow Amount", 
     "units": "kg m-2", 
     "description": "The mass of surface snow on the land portion of the grid cell divided by the land area in the grid cell; reported as missing where the land fraction is 0; excludes snow on vegetation canopy or on sea ice.", 
@@ -608,8 +608,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "ta": {
     "CMOR Name": "ta", 
@@ -626,8 +626,8 @@
     "CCCma NetCDF comment": "same with ta7h", 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Air Temperature", 
     "units": "K", 
     "description": "Air Temperature", 
@@ -646,8 +646,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), DAMIP(2,2), HighResMIP(1,1), VolMIP(1)", 
-    "experiments": "  piControl (CMIP:1,HighResMIP:1,VolMIP:1,DAMIP:2), historical (CMIP:1,HighResMIP:1,DAMIP:2)"
+    "MIPs (requesting)": "  CMIP(1,1,1), DAMIP(2,2), HighResMIP(1,1,1), VolMIP(1)", 
+    "experiments": "  piControl (CMIP:1,HighResMIP:1,VolMIP:1,DAMIP:2), historical (CMIP:1,HighResMIP:1,DAMIP:2), amip (CMIP:1,HighResMIP:1)"
   }, 
   "ta27": {
     "CMOR Name": "ta27", 
@@ -664,8 +664,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Air Temperature", 
     "units": "K", 
     "description": "Air Temperature", 
@@ -684,8 +684,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "ta7h": {
     "CMOR Name": "ta7h", 
@@ -702,8 +702,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Air Temperature", 
     "units": "K", 
     "description": "Extra levels - 925, 700, 600, 300, 50", 
@@ -722,8 +722,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CORDEX(1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CORDEX:1,HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CORDEX(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (CORDEX:1,HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
   }, 
   "tas": {
     "CMOR Name": "tas", 
@@ -740,8 +740,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Near-Surface Air Temperature", 
     "units": "K", 
     "description": "near-surface (usually, 2 meter) air temperature", 
@@ -760,8 +760,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "ts": {
     "CMOR Name": "ts", 
@@ -778,8 +778,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Temperature", 
     "units": "K", 
     "description": "Temperature of the lower boundary of the atmosphere", 
@@ -798,8 +798,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3)", 
-    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3)", 
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "tsl": {
     "CMOR Name": "tsl", 
@@ -816,8 +816,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Temperature of Soil", 
     "units": "K", 
     "description": "Temperature of single near-surface soil layer.  Reported as \"missing\" for grid cells occupied entirely by \"sea\".", 
@@ -836,8 +836,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3), VIACSAB(1,1)", 
-    "experiments": "  piControl (HighResMIP:3), historical (VIACSAB:1,VIACSAB:1,HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3), VIACSAB(1,1)", 
+    "experiments": "  piControl (HighResMIP:3), historical (VIACSAB:1,VIACSAB:1,HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "ua": {
     "CMOR Name": "ua", 
@@ -854,8 +854,8 @@
     "CCCma NetCDF comment": "same with ua7h", 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Eastward Wind", 
     "units": "m s-1", 
     "description": "Zonal wind (positive in a eastward direction).", 
@@ -874,8 +874,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), DAMIP(2,2), HighResMIP(1,1), VolMIP(1)", 
-    "experiments": "  piControl (CMIP:1,HighResMIP:1,VolMIP:1,DAMIP:2), historical (CMIP:1,HighResMIP:1,DAMIP:2)"
+    "MIPs (requesting)": "  CMIP(1,1,1), DAMIP(2,2), HighResMIP(1,1,1), VolMIP(1)", 
+    "experiments": "  piControl (CMIP:1,HighResMIP:1,VolMIP:1,DAMIP:2), historical (CMIP:1,HighResMIP:1,DAMIP:2), amip (CMIP:1,HighResMIP:1)"
   }, 
   "ua7h": {
     "CMOR Name": "ua7h", 
@@ -892,8 +892,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Eastward Wind", 
     "units": "m s-1", 
     "description": "Zonal wind (positive in a eastward direction).", 
@@ -912,8 +912,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CORDEX(1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CORDEX:1,HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CORDEX(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (CORDEX:1,HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
   }, 
   "uas": {
     "CMOR Name": "uas", 
@@ -930,8 +930,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Eastward Near-Surface Wind", 
     "units": "m s-1", 
     "description": "Near surface eastward wind", 
@@ -950,8 +950,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
   }, 
   "va": {
     "CMOR Name": "va", 
@@ -968,8 +968,8 @@
     "CCCma NetCDF comment": "same with va7h", 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Northward Wind", 
     "units": "m s-1", 
     "description": "Meridional wind (positive in a northward direction).", 
@@ -988,8 +988,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), DAMIP(2,2), HighResMIP(1,1), VolMIP(1)", 
-    "experiments": "  piControl (CMIP:1,HighResMIP:1,VolMIP:1,DAMIP:2), historical (CMIP:1,HighResMIP:1,DAMIP:2)"
+    "MIPs (requesting)": "  CMIP(1,1,1), DAMIP(2,2), HighResMIP(1,1,1), VolMIP(1)", 
+    "experiments": "  piControl (CMIP:1,HighResMIP:1,VolMIP:1,DAMIP:2), historical (CMIP:1,HighResMIP:1,DAMIP:2), amip (CMIP:1,HighResMIP:1)"
   }, 
   "va7h": {
     "CMOR Name": "va7h", 
@@ -1006,8 +1006,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Northward Wind", 
     "units": "m s-1", 
     "description": "Meridional wind (positive in a northward direction).", 
@@ -1026,8 +1026,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CORDEX(1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CORDEX:1,HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CORDEX(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (CORDEX:1,HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
   }, 
   "vas": {
     "CMOR Name": "vas", 
@@ -1044,8 +1044,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Northward Near-Surface Wind", 
     "units": "m s-1", 
     "description": "Near surface northward wind", 
@@ -1064,8 +1064,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
   }, 
   "vortmean": {
     "CMOR Name": "vortmean", 
@@ -1082,8 +1082,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Relative Vorticity", 
     "units": "s-1", 
     "description": "Mean vorticity over 850-600 hPa layer", 
@@ -1102,8 +1102,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
   }, 
   "wbptemp7h": {
     "CMOR Name": "wbptemp7h", 
@@ -1120,8 +1120,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Wet Bulb Potential Temperature", 
     "units": "K", 
     "description": "plev_7", 
@@ -1140,8 +1140,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(1,1)", 
-    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  HighResMIP(1,1,1)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
   }, 
   "zg27": {
     "CMOR Name": "zg27", 
@@ -1158,8 +1158,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Geopotential Height", 
     "units": "m", 
     "description": "Geopotential is the sum of the specific gravitational potential energy relative to the geoid and the specific centripetal potential energy. Geopotential height is the geopotential divided by the standard acceleration due to gravity. It is numerically similar to the altitude (or geometric height) and not to the quantity with standard name height, which is relative to the surface.", 
@@ -1178,8 +1178,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  HighResMIP(3,3), VIACSAB(1)", 
-    "experiments": "  piControl (HighResMIP:3), historical (VIACSAB:1,HighResMIP:3)"
+    "MIPs (requesting)": "  HighResMIP(3,3,3), VIACSAB(1)", 
+    "experiments": "  piControl (HighResMIP:3), historical (VIACSAB:1,HighResMIP:3), amip (HighResMIP:3)"
   }, 
   "zg500": {
     "CMOR Name": "zg500", 
@@ -1196,8 +1196,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Geopotential Height at 500hPa", 
     "units": "m", 
     "description": "geopotential height on the 500 hPa surface", 
@@ -1216,8 +1216,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), HighResMIP(1,1), VolMIP(1)", 
-    "experiments": "  piControl (CMIP:1,HighResMIP:1,VolMIP:1), historical (CMIP:1,HighResMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1), CMIP(1,1,1), HighResMIP(1,1,1), VolMIP(1)", 
+    "experiments": "  piControl (CMIP:1,HighResMIP:1,VolMIP:1), historical (CMIP:1,HighResMIP:1), amip (AerChemMIP:1,CMIP:1,HighResMIP:1)"
   }, 
   "zg7h": {
     "CMOR Name": "zg7h", 
@@ -1234,8 +1234,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Geopotential Height", 
     "units": "m", 
     "description": "Geopotential is the sum of the specific gravitational potential energy relative to the geoid and the specific centripetal potential energy. Geopotential height is the geopotential divided by the standard acceleration due to gravity. It is numerically similar to the altitude (or geometric height) and not to the quantity with standard name height, which is relative to the surface.", 
@@ -1254,7 +1254,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CORDEX(1), HighResMIP(1,1)", 
-    "experiments": "  piControl (CORDEX:1,HighResMIP:1), historical (HighResMIP:1)"
+    "MIPs (requesting)": "  CORDEX(1), HighResMIP(1,1,1)", 
+    "experiments": "  piControl (CORDEX:1,HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
   }
 }

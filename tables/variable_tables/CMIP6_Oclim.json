@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_26Apr2019_22h27m06sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_02May2019_16h50m09sUTC.xlsx", 
     "MIP table": "Oclim"
   }, 
   "difmxybo": {
@@ -18,8 +18,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Momentum XY Biharmonic Diffusivity", 
     "units": "m4 s-1", 
     "description": "Lateral biharmonic viscosity applied to the momentum equations.", 
@@ -38,8 +38,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "difmxybo2d": {
     "CMOR Name": "difmxybo2d", 
@@ -56,8 +56,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Momentum XY Biharmonic Diffusivity", 
     "units": "m4 s-1", 
     "description": "Lateral biharmonic viscosity applied to the momentum equations.", 
@@ -76,8 +76,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "difmxylo": {
     "CMOR Name": "difmxylo", 
@@ -94,8 +94,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Momentum XY Laplacian Diffusivity", 
     "units": "m2 s-1", 
     "description": "Lateral Laplacian viscosity applied to the momentum equations.", 
@@ -114,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "difmxylo2d": {
     "CMOR Name": "difmxylo2d", 
@@ -132,8 +132,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Momentum XY Laplacian Diffusivity", 
     "units": "m2 s-1", 
     "description": "Lateral Laplacian viscosity applied to the momentum equations.", 
@@ -152,8 +152,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "diftrbbo": {
     "CMOR Name": "diftrbbo", 
@@ -170,8 +170,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Tracer Bolus Biharmonic Diffusivity", 
     "units": "m4 s-1", 
     "description": "Parameterized mesoscale eddy advection occurs on a spatial scale of many tens of kilometres and an evolutionary time of weeks(sometimes called bolus advection). Reference: James C. McWilliams 2016, Submesoscale currents in the ocean, Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences, volume 472, issue 2189. DOI: 10.1098/rspa.2016.0117. ", 
@@ -190,8 +190,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "diftrbbo2d": {
     "CMOR Name": "diftrbbo2d", 
@@ -208,8 +208,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Tracer Bolus Biharmonic Diffusivity", 
     "units": "m4 s-1", 
     "description": "Parameterized mesoscale eddy advection occurs on a spatial scale of many tens of kilometres and an evolutionary time of weeks(sometimes called bolus advection). Reference: James C. McWilliams 2016, Submesoscale currents in the ocean, Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences, volume 472, issue 2189. DOI: 10.1098/rspa.2016.0117. ", 
@@ -228,8 +228,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "diftrblo": {
     "CMOR Name": "diftrblo", 
@@ -246,8 +246,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Tracer Diffusivity due to Parameterized Mesoscale Advection", 
     "units": "m2 s-1", 
     "description": "Ocean tracer diffusivity associated with parameterized eddy-induced advective transport. Sometimes this diffusivity is called the 'thickness' diffusivity. For CMIP5, this diagnostic was called 'ocean tracer bolus laplacian diffusivity'.  The CMIP6 name is physically more relevant.", 
@@ -266,8 +266,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "diftrblo2d": {
     "CMOR Name": "diftrblo2d", 
@@ -284,8 +284,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Tracer Diffusivity due to Parameterized Mesoscale Advection", 
     "units": "m2 s-1", 
     "description": "Ocean tracer diffusivity associated with parameterized eddy-induced advective transport. Sometimes this diffusivity is called the 'thickness' diffusivity. For CMIP5, this diagnostic was called 'ocean tracer bolus laplacian diffusivity'.  The CMIP6 name is physically more relevant.", 
@@ -304,8 +304,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "diftrebo": {
     "CMOR Name": "diftrebo", 
@@ -322,8 +322,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Tracer Epineutral Biharmonic Diffusivity", 
     "units": "m4 s-1", 
     "description": "Epineutral diffusivity means a lateral diffusivity along a either a neutral or isopycnal density surface due to motion which is not resolved on the grid scale of an ocean model. The type of density surface is dependent on the model formulation. ", 
@@ -342,8 +342,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "diftrebo2d": {
     "CMOR Name": "diftrebo2d", 
@@ -360,8 +360,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Tracer Epineutral Biharmonic Diffusivity", 
     "units": "m4 s-1", 
     "description": "Epineutral diffusivity means a lateral diffusivity along a either a neutral or isopycnal density surface due to motion which is not resolved on the grid scale of an ocean model. The type of density surface is dependent on the model formulation. ", 
@@ -380,8 +380,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "diftrelo": {
     "CMOR Name": "diftrelo", 
@@ -398,8 +398,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Tracer Epineutral Laplacian Diffusivity", 
     "units": "m2 s-1", 
     "description": "Ocean tracer diffusivity associated with parameterized eddy-induced diffusive transport oriented along neutral or isopycnal directions. Sometimes this diffusivity is called the neutral diffusivity or isopycnal diffusivity or Redi diffusivity.", 
@@ -418,8 +418,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "diftrelo2d": {
     "CMOR Name": "diftrelo2d", 
@@ -436,8 +436,8 @@
     "CCCma NetCDF comment": "Do not change in time.", 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Tracer Epineutral Laplacian Diffusivity", 
     "units": "m2 s-1", 
     "description": "Ocean tracer diffusivity associated with parameterized eddy-induced diffusive transport oriented along neutral or isopycnal directions. Sometimes this diffusivity is called the neutral diffusivity or isopycnal diffusivity or Redi diffusivity.", 
@@ -456,8 +456,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "diftrxybo": {
     "CMOR Name": "diftrxybo", 
@@ -474,8 +474,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Tracer XY Biharmonic Diffusivity", 
     "units": "m4 s-1", 
     "description": "Diffusivity is also sometimes known as the coefficient of diffusion. Diffusion occurs as a result of a gradient in the spatial distribution of mass concentration, temperature or momentum.  The diffusivity may be very different in the vertical and horizontal directions. \"xy diffusivity\" means the lateral along_coordinate component of diffusivity due to motion which is not resolved on the grid scale of the model.  xy diffusivities are used in some ocean models to counteract the numerical instabilities inherent in certain implementations of rotated neutral diffusion. \"biharmonic diffusivity\" means diffusivity for use with a biharmonic diffusion operator.", 
@@ -494,8 +494,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "diftrxybo2d": {
     "CMOR Name": "diftrxybo2d", 
@@ -512,8 +512,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Tracer XY Biharmonic Diffusivity", 
     "units": "m4 s-1", 
     "description": "Diffusivity is also sometimes known as the coefficient of diffusion. Diffusion occurs as a result of a gradient in the spatial distribution of mass concentration, temperature or momentum.  The diffusivity may be very different in the vertical and horizontal directions. \"xy diffusivity\" means the lateral along_coordinate component of diffusivity due to motion which is not resolved on the grid scale of the model.  xy diffusivities are used in some ocean models to counteract the numerical instabilities inherent in certain implementations of rotated neutral diffusion. \"biharmonic diffusivity\" means diffusivity for use with a biharmonic diffusion operator.", 
@@ -532,8 +532,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "diftrxylo": {
     "CMOR Name": "diftrxylo", 
@@ -550,8 +550,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Tracer XY Laplacian Diffusivity", 
     "units": "m2 s-1", 
     "description": "Diffusivity is also sometimes known as the coefficient of diffusion. Diffusion occurs as a result of a gradient in the spatial distribution of mass concentration, temperature or momentum.  The diffusivity may be very different in the vertical and horizontal directions. \"xy diffusivity\" means the lateral along_coordinate component of diffusivity due to motion which is not resolved on the grid scale of the model.  xy diffusivities are used in some ocean models to counteract the numerical instabilities inherent in certain implementations of rotated neutral diffusion. \"laplacian diffusivity\" means diffusivity for use with a Laplacian diffusion operator.", 
@@ -570,8 +570,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "diftrxylo2d": {
     "CMOR Name": "diftrxylo2d", 
@@ -588,8 +588,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Tracer XY Laplacian Diffusivity", 
     "units": "m2 s-1", 
     "description": "Diffusivity is also sometimes known as the coefficient of diffusion. Diffusion occurs as a result of a gradient in the spatial distribution of mass concentration, temperature or momentum.  The diffusivity may be very different in the vertical and horizontal directions. \"xy diffusivity\" means the lateral along_coordinate component of diffusivity due to motion which is not resolved on the grid scale of the model.  xy diffusivities are used in some ocean models to counteract the numerical instabilities inherent in certain implementations of rotated neutral diffusion. \"laplacian diffusivity\" means diffusivity for use with a Laplacian diffusion operator.", 
@@ -608,8 +608,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "difvho": {
     "CMOR Name": "difvho", 
@@ -626,8 +626,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Vertical Heat Diffusivity", 
     "units": "m2 s-1", 
     "description": "Vertical/dianeutral diffusivity applied to prognostic temperature field.", 
@@ -646,8 +646,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), GeoMIP(3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,CMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), GeoMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,GeoMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,CMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "difvmbo": {
     "CMOR Name": "difvmbo", 
@@ -664,8 +664,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Vertical Momentum Diffusivity Due to Background", 
     "units": "m2 s-1", 
     "description": "Vertical/dianeutral diffusivity applied to momentum due to the background (i.e. caused by a time invariant imposed field which may be either constant over the globe or spatially varying, depending on the ocean model used).", 
@@ -684,8 +684,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3), VIACSAB(1)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "difvmfdo": {
     "CMOR Name": "difvmfdo", 
@@ -702,8 +702,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Vertical Momentum Diffusivity Due to Form Drag", 
     "units": "m2 s-1", 
     "description": "Vertical/dianeutral diffusivity applied to momentum due to form drag (i.e. resulting from a model scheme representing  mesoscale eddy-induced form drag).", 
@@ -722,8 +722,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3), VIACSAB(1)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "difvmo": {
     "CMOR Name": "difvmo", 
@@ -740,8 +740,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Vertical Momentum Diffusivity", 
     "units": "m2 s-1", 
     "description": "Vertical/dianeutral diffusivity applied to momentum.", 
@@ -760,8 +760,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), GeoMIP(3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3), VIACSAB(1)", 
-    "experiments": "  piControl (FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), GeoMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,GeoMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "difvmto": {
     "CMOR Name": "difvmto", 
@@ -778,8 +778,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Vertical Momentum Diffusivity Due to Tides", 
     "units": "m2 s-1", 
     "description": "Diffusivity is also sometimes known as the coefficient of diffusion. Diffusion occurs as a result of a gradient in the spatial distribution of mass concentration, temperature or momentum.  The diffusivity may be very different in the vertical and horizontal directions. The construction vertical_X_diffusivity means the vertical component of the diffusivity of X due to motion which is not resolved on the grid scale of the model. \"Due to tides\" means due to all astronomical gravity changes which manifest as tides. No distinction is made between different tidal components. The specification of a physical process by the phrase due_to_process means that the quantity named is a  single term in a sum of terms which together compose the general quantity  named by omitting the phrase.", 
@@ -798,8 +798,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3), VIACSAB(1)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "difvso": {
     "CMOR Name": "difvso", 
@@ -816,8 +816,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Vertical Salt Diffusivity", 
     "units": "m2 s-1", 
     "description": "Vertical/dianeutral diffusivity applied to prognostic salinity field.", 
@@ -836,8 +836,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), GeoMIP(3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,CMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), GeoMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,GeoMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,CMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "difvtrbo": {
     "CMOR Name": "difvtrbo", 
@@ -854,8 +854,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Vertical Tracer Diffusivity Due to Background", 
     "units": "m2 s-1", 
     "description": "Vertical/dianeutral diffusivity applied to tracers due to the background (i.e. caused by a time invariant imposed field which may be either constant over the globe or spatially varying, depending on the ocean model used).", 
@@ -874,8 +874,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "difvtrto": {
     "CMOR Name": "difvtrto", 
@@ -892,8 +892,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Vertical Tracer Diffusivity Due to Tides", 
     "units": "m2 s-1", 
     "description": "Vertical/dianeutral diffusivity applied to tracers due to tides (i.e. caused by astronomical gravity changes which manifest as tides).", 
@@ -912,8 +912,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "dispkevfo": {
     "CMOR Name": "dispkevfo", 
@@ -930,8 +930,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Kinetic Energy Dissipation per Unit Area Due to Vertical Friction", 
     "units": "W m-2", 
     "description": "Friction, leading to the dissipation of kinetic energy, arises in ocean models as a result of the viscosity of sea water.  Generally, the  lateral (xy) viscosity is given a large value to maintain the numerical stability of the model.  In contrast, the vertical viscosity is usually much smaller. The specification of a physical process by the phrase due_to_process means that the quantity named is a  single term in a sum of terms which together compose the general quantity  named by omitting the phrase.", 
@@ -950,8 +950,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3), VIACSAB(1)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "dispkexyfo": {
     "CMOR Name": "dispkexyfo", 
@@ -968,8 +968,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Kinetic Energy Dissipation per Unit Area Due to XY Friction", 
     "units": "W m-2", 
     "description": "Depth integrated impacts on kinetic energy arising from lateral frictional dissipation associated with Laplacian and/or biharmonic viscosity. For CMIP5, this diagnostic was 3d, whereas the CMIP6 depth integrated diagnostic is sufficient for many purposes and reduces archive requirements.", 
@@ -988,8 +988,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "dispkexyfo2d": {
     "CMOR Name": "dispkexyfo2d", 
@@ -1006,8 +1006,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ocean Kinetic Energy Dissipation per Unit Area Due to XY Friction", 
     "units": "W m-2", 
     "description": "Depth integrated impacts on kinetic energy arising from lateral frictional dissipation associated with Laplacian and/or biharmonic viscosity. For CMIP5, this diagnostic was 3d, whereas the CMIP6 depth integrated diagnostic is sufficient for many purposes and reduces archive requirements.", 
@@ -1026,8 +1026,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "tnkebto": {
     "CMOR Name": "tnkebto", 
@@ -1044,8 +1044,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Tendency of Ocean Eddy Kinetic Energy Content due to Parameterized Eddy Advection", 
     "units": "W m-2", 
     "description": "Depth integrated impacts on kinetic energy arising from parameterized eddy-induced advection. For CMIP5, this diagnostic was 3d, whereas the CMIP6 depth integrated diagnostic is sufficient for many purposes and reduces archive requirements.", 
@@ -1064,8 +1064,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "tnkebto2d": {
     "CMOR Name": "tnkebto2d", 
@@ -1082,8 +1082,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Tendency of Ocean Eddy Kinetic Energy Content due to Parameterized Eddy Advection", 
     "units": "W m-2", 
     "description": "Depth integrated impacts on kinetic energy arising from parameterized eddy-induced advection. For CMIP5, this diagnostic was 3d, whereas the CMIP6 depth integrated diagnostic is sufficient for many purposes and reduces archive requirements.", 
@@ -1102,8 +1102,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "tnpeo": {
     "CMOR Name": "tnpeo", 
@@ -1120,8 +1120,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Tendency of Ocean Potential Energy Content", 
     "units": "W m-2", 
     "description": "Rate that work is done against vertical stratification, as measured by the vertical heat and salt diffusivity. Report here as depth integrated two-dimensional field.", 
@@ -1140,8 +1140,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3), VIACSAB(1)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "tnpeot": {
     "CMOR Name": "tnpeot", 
@@ -1158,8 +1158,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Tendency of Ocean Potential Energy Content Due to Tides", 
     "units": "W m-2", 
     "description": "\"Content\" indicates a quantity per unit area.  Potential energy is the sum of the gravitational potential energy relative to the geoid and the centripetal potential energy. (The geopotential is the specific potential energy.)  \"Due to tides\" means due to all astronomical gravity changes which manifest as tides.  No distinction is made between different tidal components. The specification of a physical process by the phrase due_to_process means that the quantity named is a  single term in a sum of terms which together compose the general quantity  named by omitting the phrase.  \"tendency_of_X\" means derivative of X with respect to time.", 
@@ -1178,8 +1178,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3), VIACSAB(1)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "tnpeotb": {
     "CMOR Name": "tnpeotb", 
@@ -1196,8 +1196,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Tendency of Ocean Potential Energy Content Due to Background", 
     "units": "W m-2", 
     "description": "\"Content\" indicates a quantity per unit area.  Potential energy is the sum of the gravitational potential energy relative to the geoid and the centripetal potential energy. (The geopotential is the specific potential energy.)  \"Due to background\" means caused by a time invariant imposed field which may be either constant over the globe or spatially varying, depending on the ocean model used. The specification of a physical process by the phrase due_to_process means that the quantity named is a  single term in a sum of terms which together compose the general quantity  named by omitting the phrase.  \"tendency_of_X\" means derivative of X with respect to time.", 
@@ -1216,8 +1216,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3), VIACSAB(1)", 
-    "experiments": "  piControl (FAFMIP:3,HighResMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "zfullo": {
     "CMOR Name": "zfullo", 
@@ -1234,8 +1234,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Depth Below Geoid of Ocean Layer", 
     "units": "m", 
     "description": "Depth below geoid", 
@@ -1254,8 +1254,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1), FAFMIP(1), HighResMIP(1,1), LUMIP(1), RFMIP(1,1), VIACSAB(1)", 
-    "experiments": "  piControl (FAFMIP:1,HighResMIP:1,RFMIP:1), historical (CMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1,VIACSAB:1)"
+    "MIPs (requesting)": "  CMIP(1), FAFMIP(1,1,1), HighResMIP(1,1), LUMIP(1), RFMIP(1,1,1,1), VIACSAB(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:1,RFMIP:1), amip (VIACSAB:1), 1pctCO2 (FAFMIP:1,RFMIP:1,VIACSAB:1), historical (CMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1,VIACSAB:1), piControl (FAFMIP:1,HighResMIP:1,RFMIP:1)"
   }, 
   "zhalfo": {
     "CMOR Name": "zhalfo", 
@@ -1272,8 +1272,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Depth Below Geoid of Interfaces Between Ocean Layers", 
     "units": "m", 
     "description": "Depth below geoid", 
@@ -1292,7 +1292,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1), FAFMIP(1), HighResMIP(1,1), LUMIP(1), RFMIP(1,1)", 
-    "experiments": "  piControl (FAFMIP:1,HighResMIP:1,RFMIP:1), historical (CMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1)"
+    "MIPs (requesting)": "  CMIP(1), FAFMIP(1,1,1), HighResMIP(1,1), LUMIP(1), RFMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:1,RFMIP:1), 1pctCO2 (FAFMIP:1,RFMIP:1), historical (CMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1), piControl (FAFMIP:1,HighResMIP:1,RFMIP:1)"
   }
 }

@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_27Mar2019__BACKUP_26Apr2019_22h27m06sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_02May2019_16h50m09sUTC.xlsx", 
     "MIP table": "IfxGre"
   }, 
   "areacellg": {
@@ -18,8 +18,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Grid-Cell Area for Ice Sheet Variables", 
     "units": "m2", 
     "description": "Cell areas any grid used to report ice sheet variables. These cell areas should be defined to enable exact calculation of area integrals (e.g., of vertical fluxes of energy at the surface and top of the atmosphere)", 
@@ -38,8 +38,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  ISMIP6(1,1)", 
-    "experiments": "  piControl (ISMIP6:1), historical (ISMIP6:1)"
+    "MIPs (requesting)": "  ISMIP6(1,1,1,1)", 
+    "experiments": "  amip (ISMIP6:1), 1pctCO2 (ISMIP6:1), historical (ISMIP6:1), piControl (ISMIP6:1)"
   }, 
   "hfgeoubed": {
     "CMOR Name": "hfgeoubed", 
@@ -56,8 +56,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Geothermal Heat Flux Beneath Land Ice", 
     "units": "W m-2", 
     "description": "Upward geothermal heat flux per unit area beneath land ice", 
@@ -76,8 +76,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  ISMIP6(3,3)", 
-    "experiments": "  piControl (ISMIP6:3), historical (ISMIP6:3)"
+    "MIPs (requesting)": "  ISMIP6(3,3,3,3)", 
+    "experiments": "  amip (ISMIP6:3), 1pctCO2 (ISMIP6:3), historical (ISMIP6:3), piControl (ISMIP6:3)"
   }, 
   "lithk": {
     "CMOR Name": "lithk", 
@@ -94,8 +94,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Ice Sheet Thickness", 
     "units": "m", 
     "description": "The thickness of the ice sheet", 
@@ -114,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2,2)", 
-    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
+    "MIPs (requesting)": "  ISMIP6(2,2,2,2)", 
+    "experiments": "  amip (ISMIP6:2), 1pctCO2 (ISMIP6:2), historical (ISMIP6:2), piControl (ISMIP6:2)"
   }, 
   "topg": {
     "CMOR Name": "topg", 
@@ -132,8 +132,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for experiments": null, 
-    "Exclude for experiments": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Bedrock Altitude", 
     "units": "m", 
     "description": "The bedrock topography beneath the land ice", 
@@ -152,7 +152,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  ISMIP6(2,2)", 
-    "experiments": "  piControl (ISMIP6:2), historical (ISMIP6:2)"
+    "MIPs (requesting)": "  ISMIP6(2,2,2,2)", 
+    "experiments": "  amip (ISMIP6:2), 1pctCO2 (ISMIP6:2), historical (ISMIP6:2), piControl (ISMIP6:2)"
   }
 }
