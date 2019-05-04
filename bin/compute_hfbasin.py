@@ -37,7 +37,7 @@ if __name__ == "__main__":
     hfbasin = np.ones((ntime,nbasin,nlat))*1.e20
     # These are based on what is in the spreadsheet
     hfbasin[:,0,:] = data[invars[0]].values
-    hfbasin[:,1,:] = (data['sophtadv'] - data['sohtatl']).where(data['lat'] < -30.,0.).where(data['lat'] > 67., 0.).values
+    hfbasin[:,1,:] = (data['sophtadv'] - data['sohtatl']).where( (data['lat'] > -30.) & (data['lat'] < 67.), 0.).values
     hfbasin[:,2,:] = (data['sophtadv'] + data['sophtldf']).values
 
     # Now make the final xarray dataset
@@ -56,5 +56,5 @@ if __name__ == "__main__":
     outdata = outdata.isel(nav_lat=slice(0,-2))
     outdata = outdata.isel(y=slice(0,-2))
     outdata.to_netcdf('{}_{}'.format(args.pfx,args.out))
-    for var in invars:
-        subprocess.call('release {}'.format(var),shell=True)
+#    for var in invars:
+#        subprocess.call('release {}'.format(var),shell=True)
