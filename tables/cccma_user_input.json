@@ -33,7 +33,7 @@
            "contact ":               "ec.cccma.info-info.ccmac.ec@canada.ca",
 
            "#history":               "not required, supplemented by CMOR",
-           "history":                "Output from $runid",
+           "history":                "",
 
            "#comment":               "Not required",
            "comment":                "",
