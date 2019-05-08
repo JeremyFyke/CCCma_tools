@@ -422,7 +422,6 @@ fi
 
 ### Log Setup Event
 [ $CANESM_CMIP -eq 1 ] && flgs="-t" || flgs="-t -d"   # use 'development' mode if CANESM_CMIP flag = 0
-echo "strict check flags: $flgs"
 $CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check $flgs $CANESM_RUNID setup $config_files
 [ $? -ne 0 ] && bail "Failed to log setup event!"
 
