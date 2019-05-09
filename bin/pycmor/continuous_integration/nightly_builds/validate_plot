@@ -6,6 +6,7 @@ set -e
 # The environment variables are inherited from nb_config.sh
 
 NCCONV_DIR=`pwd`
+. anaconda_setup
 source activate val-env     # required to get jinja2 package
 
 #=======================
