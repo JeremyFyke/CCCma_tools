@@ -42,7 +42,6 @@ mkdir $BLD_DIR
 #=====================================
 # set up working directory/environment
 #=====================================
-. anaconda_setup
 bin/pycmor/config-pycmor
 cd wrk01
 source path_export.sh
