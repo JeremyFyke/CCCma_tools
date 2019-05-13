@@ -90,12 +90,14 @@ else
    # In this case the RUNPATHs etc above have been created already, and here we add a new CCRNSRC directory
    # which contains newer code for the diagnostics (relative to the original run code). 
    # Note that while CCRNSRC must be different, runid, RUNPATH etc are all the same.
+   
 
    # Define a new CCRNSRC for the future diagnostics code
    [ ! -d "$RUNID_ROOT/." ]  && bail "Cannot find $RUNID_ROOT, which should be there to do diagnostics on an existing run"
    CCRNSRC=${RUNID_ROOT}/code_diag_$CANESM_DFFSFX ; export CCRNSRC
 
    # Create a new WRKDIR
+   cd ${WRK_DIR}
    [ ! -d "${CANESM_RUNID}_${CANESM_DFFSFX}" ]  && mkdir -p ${CANESM_RUNID}_${CANESM_DFFSFX} || bail "diag-$CANESM_DFFSFX already exists!"
    export WRK_DIR=${WRK_DIR}/${CANESM_RUNID}_${CANESM_DFFSFX}
    echo "made dir"
