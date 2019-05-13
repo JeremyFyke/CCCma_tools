@@ -9,6 +9,7 @@
 ########################################################################
 # 1. Environment and paths
 #
+set -x
 
 # Verify that necessary variables have been inherited from setup-canesm
 [ -z "$CANESM_RUNID" ] && bail "adv-setup: CANESM_RUNID not inherited"
@@ -97,6 +98,8 @@ else
    # Create a new WRKDIR
    [ ! -d "${CANESM_RUNID}_${CANESM_DFFSFX}" ]  && mkdir -p ${CANESM_RUNID}_${CANESM_DFFSFX} || bail "diag-$CANESM_DFFSFX already exists!"
    export WRK_DIR=${WRK_DIR}/${CANESM_RUNID}_${CANESM_DFFSFX}
+   echo "made dir"
+   ls -lrt
 fi
 
 mkdir -p -m 1755 ${CCRNSRC}
