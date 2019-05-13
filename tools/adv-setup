@@ -100,8 +100,6 @@ else
    cd ${WRK_DIR}
    [ ! -d "${CANESM_RUNID}_${CANESM_DFFSFX}" ]  && mkdir -p ${CANESM_RUNID}_${CANESM_DFFSFX} || bail "diag-$CANESM_DFFSFX already exists!"
    export WRK_DIR=${WRK_DIR}/${CANESM_RUNID}_${CANESM_DFFSFX}
-   echo "made dir"
-   ls -lrt
 fi
 
 mkdir -p -m 1755 ${CCRNSRC}
