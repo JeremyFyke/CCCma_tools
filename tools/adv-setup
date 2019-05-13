@@ -9,7 +9,7 @@
 ########################################################################
 # 1. Environment and paths
 #
-set -x
+#set -x
 
 # Verify that necessary variables have been inherited from setup-canesm
 [ -z "$CANESM_RUNID" ] && bail "adv-setup: CANESM_RUNID not inherited"
