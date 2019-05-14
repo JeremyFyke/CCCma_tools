@@ -1,6 +1,7 @@
 before_script:
     - git submodule sync --recursive
     - git submodule update --init --recursive
+    - . anaconda_setup
 
 stages:
     - run_pycmor
@@ -19,7 +20,6 @@ setup_and_run:
             - wrk01/*.log
         expire_in: 1 week
     script:
-        - . anaconda_setup
         - bin/pycmor/continuous_integration/config-pycmor-ci
         - cd wrk01
         - source path_export.sh
