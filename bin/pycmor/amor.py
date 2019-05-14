@@ -1235,24 +1235,38 @@ def agcm_to_cmor(
             
             # Get ranges of valid years and timesteps to check against the
             # results of parsing the given times.
-            # y0 = start year, y1 = end year
-            chunk_format = 'YYYY_YYYY'          
+            # yr0 = start year, yr1 = end year
             assert isinstance(chunk, str)
-            assert len(chunk) == len(chunk_format)
-            if chunk_format in ['YYYY_YYYY']:
-                y0, y1 = tuple( [int(y) for y in chunk.split('_')] )
+
+            # Determine chunk format based on length of the chunk string
+            valid_chunk_formats = ['YYYY_YYYY', 'YYYYMM_YYYYMM']
+            l = [len(s) for s in valid_chunk_formats]
+            assert chksme(l) == l, 'valid chunk format strings must have unique lengths'
+            for chunk_format in valid_chunk_formats:
+                if len(chunk) == len(chunk_format):
+                    break
+
+            if   chunk_format in ['YYYY_YYYY']:
+                yr0, yr1 = tuple( [int(y) for y in chunk.split('_')] )
+                mon0 = 1
+                mon1 = 12
+            elif chunk_format in ['YYYYMM_YYYYMM']:
+                l = chunk.split('_')
+                m = 4
+                yr0, yr1 = tuple([int(s[:m]) for s in l])
+                mon0, mon1 = tuple([int(s[m:]) for s in l])
             else:
                 assert False, 'Unknown time chunk format: ' + chunk_format
             d_model_start = d_model[model]['model_start']
             # d_model_start = date at which the model starts running. This is
             # a property of the model!
             mt.date_check(d_model_start)
-            t0 = mt.date2time({'year' : y0, 'month' : 1,  'day' : 1 }, \
+            t0 = mt.date2time({'year' : yr0, 'month' : mon0,  'day' : 1 }, \
                 d_model_start, calendar, t_units=td_units)
-            t1 = mt.date2time({'year' : y1, 'month' : 12, 'day' : 31}, \
+            t1 = mt.date2time({'year' : yr1, 'month' : mon1, 'day' : 31}, \
                 d_model_start, calendar, t_units=td_units) + 1
             # t0, t1 = number of days since model started that fall within the
-            # range given by y0, y1
+            # range given by yr0, yr1
             # Use t0, t1 to work out what range of model timesteps covers the
             # time chunk
             tspd = spd/float(delt) # no. of model timesteps per day
@@ -1280,8 +1294,8 @@ def agcm_to_cmor(
                 if validate_time_ranges:
                     # Check that valid values were found.
                     if 'Y' in d_t: # years
-                        assert np.all( d_t['Y'] >= y0 )
-                        assert np.all( d_t['Y'] <= y1 )
+                        assert np.all( d_t['Y'] >= yr0 )
+                        assert np.all( d_t['Y'] <= yr1 )
                     if 'M' in d_t: # months
                         assert np.all( d_t['M'] <= mpy )
                     if 'D' in d_t: # days
