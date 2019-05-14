@@ -25,17 +25,21 @@ echo '*** User usage stats for /home & /home/ords:'
 echo '-------------------------------------------'
 cat /fs/home/fs1/eccc/quota.txt | egrep " Block Limits |^Name  |^${LOGNAME} "
 cat /home/ords/crd/quota.txt | egrep "^${LOGNAME} "
+echo '================================================='
+echo '*** User usage stats for SITESTORE1:'
+echo '-----------------------------------'
 if [ -s /fs/site1/dev/quota.txt ] ; then
- echo '================================================='
- echo '*** User usage stats for SITESTORE1:'
- echo '-----------------------------------'
- cat /fs/site1/dev/quota.txt  | egrep -v '  root  ' | egrep " Block Limits |^Name  |^${LOGNAME} "
+ cat /fs/site1/dev/quota.txt  | egrep -v '  root  |   ssc_hpcs  ' | egrep " Block Limits |^Name  |^${LOGNAME} "
+else
+ ssh -o LogLevel=error -n eccc-ppp1 'cat /fs/site1/dev/quota.txt' | egrep -v '  root  |   ssc_hpcs  ' | egrep " Block Limits |^Name  |^${LOGNAME} "
 fi
+echo '================================================='
+echo '*** User usage stats for SITESTORE2:'
+echo '-----------------------------------'
 if [ -s /fs/site2/dev/quota.txt ] ; then
- echo '================================================='
- echo '*** User usage stats for SITESTORE2:'
- echo '-----------------------------------'
- cat /fs/site2/dev/quota.txt  | egrep -v '  root  ' | egrep " Block Limits |^Name  |^${LOGNAME} "
+ cat /fs/site2/dev/quota.txt  | egrep -v '  root  |   ssc_hpcs  ' | egrep " Block Limits |^Name  |^${LOGNAME} "
+else
+ ssh -o LogLevel=error -n eccc-ppp2 'cat /fs/site2/dev/quota.txt' | egrep -v '  root  |   ssc_hpcs  ' | egrep " Block Limits |^Name  |^${LOGNAME} "
 fi
 echo '================================================='
 echo '*** User usage stats for lustre filesytem on HARE:'
@@ -43,7 +47,7 @@ echo '-------------------------------------------------'
 if [ -s /fs/xc1lustre1/quota.txt ] ; then
  cat /fs/xc1lustre1/quota.txt | egrep "^Username  |^${LOGNAME} "
 else
- ssh hare 'cat /fs/xc1lustre1/quota.txt' | egrep "^Username  |^${LOGNAME} "
+ ssh -o LogLevel=error -n hare 'cat /fs/xc1lustre1/quota.txt' | egrep "^Username  |^${LOGNAME} "
 fi
 echo '================================================='
 echo '*** User usage stats for lustre filesytem on BROOKS:'
@@ -51,6 +55,6 @@ echo '---------------------------------------------------'
 if [ -s /fs/xc2lustre1/quota.txt ] ; then
  cat /fs/xc2lustre1/quota.txt | egrep "^Username  |^${LOGNAME} "  
 else
- ssh brooks 'cat /fs/xc2lustre1/quota.txt' | egrep "^Username  |^${LOGNAME} "
+ ssh -o LogLevel=error -n brooks 'cat /fs/xc2lustre1/quota.txt' | egrep "^Username  |^${LOGNAME} "
 fi
 echo '================================================='
