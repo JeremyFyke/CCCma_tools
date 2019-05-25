@@ -4486,8 +4486,8 @@
     }, 
     "opottempmint-Emon-rc3.1-his01-2005_2005": {
         "frozen": false, 
-        "hash": null, 
-        "hash_prod_cmmt": null
+        "hash": -6260352655953020297, 
+        "hash_prod_cmmt": "699d8e072d1758962125e22e43a05322a57ba89f"
     }, 
     "opottempmint-Oyr-rc3.1-his01-2005_2005": {
         "frozen": false, 
@@ -7316,8 +7316,8 @@
     }, 
     "somint-Emon-rc3.1-his01-2005_2005": {
         "frozen": false, 
-        "hash": null, 
-        "hash_prod_cmmt": null
+        "hash": -252964723447472426, 
+        "hash_prod_cmmt": "699d8e072d1758962125e22e43a05322a57ba89f"
     }, 
     "somint-Oyr-rc3.1-his01-2005_2005": {
         "frozen": false, 
