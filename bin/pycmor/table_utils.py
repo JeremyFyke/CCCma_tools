@@ -28,7 +28,7 @@ import cmor
 import compliance_checks as cc
 import answer_checks as ac
 import pandas as pd
-
+import pycmor_to_deprecate
 
 user_req_vars_in_tables = []    # list of user requested vars that were found in requested CMOR tables
 var_hashes = {}                 # dictionary to store the new variable hashes, if produced
@@ -438,7 +438,10 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # -- set CMOR input file and access it
             pfx += "_{diagfile}".format(diagfile=diagfile)
             file4cmor = "{}_{}".format(pfx,tsvars_L[0])
-            if conv_realm == 'ocean': file4cmor += ".nc"
+            # After CMIP6 the following line should be deleted and replaced with # if conv_realm == 'ocean': file4cmor += ".nc"
+            if conv_realm == 'ocean': file4cmor = pycmor_to_deprecate.detect_nc_or_not(file4cmor)
+
+
             result = access_file(file4cmor)
             if result == 1:
                 # The file was not accessed successfully.

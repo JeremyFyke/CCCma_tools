@@ -15,20 +15,19 @@ dest=final
 
 dirdest=/space/hall2/sitestore/eccc/crd/CMIP6/$dest
 
-#set -x
 fnamtype=${modid}_${expid}_${ripid}_gn
 fnamlist=""
 if [[ $varslist ]]; then
   cd $dirwrk00/$runid/$dircmip6
   ctab=$(echo $ctablist|sed 's/ //g')
   for var in $varslist; do
-    fnam=$(find $ctab -type f -name "${var}_${ctab}_${fnamtype}_*.nc") 
+    fnam=$(find $ctab -type f -name "${var}_${ctab}_${fnamtype}*.nc") 
     fnamlist="$fnamlist $fnam"
   done
 elif [[ $ctablist ]]; then
-  cd $dirwrk00/$runid/$cmip6
+  cd $dirwrk00/$runid/$dircmip6
   for ctab in $ctablist; do
-    fnam=$(find $ctab -type f -name "*_${ctab}_${fnamtype}_*.nc")
+    fnam=$(find $ctab -type f -name "*_${ctab}_${fnamtype}*.nc")
     fnamlist="$fnamlist $fnam"
   done
 else
