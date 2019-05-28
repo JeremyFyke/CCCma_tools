@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_02May2019_16h50m09sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_28May2019_16h16m52sUTC.xlsx", 
     "MIP table": "Omon"
   }, 
   "agessc": {
@@ -1264,7 +1264,7 @@
     "CCCma hist file": "1m_diad_t", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": "CO3_sata", 
+    "CCCma TS var name": "CO3sata", 
     "CCCma diag file": "1m_diad_t", 
     "CCCma units": "mol m-3", 
     "CCCma optional deck": null, 
@@ -9627,7 +9627,7 @@
     "CCCma TS var name": " thetaoga ", 
     "CCCma diag file": "1m_scalar", 
     "CCCma units": " degC ", 
-    "CCCma optional deck": " ", 
+    "CCCma optional deck": null, 
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. ", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
