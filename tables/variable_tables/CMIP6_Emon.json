@@ -38,7 +38,7 @@
     "experiments": "  abrupt-4xCO2 (PMIP:1), amip (PMIP:1), 1pctCO2 (PMIP:1), historical (PMIP:1), piControl (PMIP:1)"
   }, 
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_28May2019_16h16m52sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_28May2019_19h50m25sUTC.xlsx", 
     "MIP table": "Emon"
   }, 
   "c13Land": {
@@ -7162,7 +7162,7 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for": "faf-all, faf-heat, faf-passiveheat, faf-stress, faf-water", 
+    "Include only for": "faf-all,faf-heat,faf-passiveheat,faf-stress,faf-water", 
     "Exclude for": null, 
     "long_name": "Integral with Respect to Depth of Product of Sea Water Density and Potential Temperature", 
     "units": "degC kg m-2", 
@@ -7808,7 +7808,7 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for": "faf-all, faf-heat, faf-passiveheat, faf-stress, faf-water", 
+    "Include only for": "faf-all,faf-heat,faf-passiveheat,faf-stress,faf-water", 
     "Exclude for": null, 
     "long_name": "Sea Water Additional Potential Temperature", 
     "units": "degC", 
@@ -8378,7 +8378,7 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for": "faf-all, faf-heat, faf-passiveheat, faf-stress, faf-water", 
+    "Include only for": "faf-all,faf-heat", 
     "Exclude for": null, 
     "long_name": "Sea Water Redistributed Potential Temperature", 
     "units": "degC", 
@@ -9936,7 +9936,7 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for": "faf-all, faf-heat, faf-passiveheat, faf-stress, faf-water", 
+    "Include only for": "faf-all,faf-heat,faf-passiveheat,faf-stress,faf-water", 
     "Exclude for": null, 
     "long_name": "Depth Integral of Product of Sea Water Density and Prognostic Salinity", 
     "units": "g m-2", 
