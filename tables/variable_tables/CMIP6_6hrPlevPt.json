@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_02May2019_16h50m09sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_28May2019_16h16m52sUTC.xlsx", 
     "MIP table": "6hrPlevPt"
   }, 
   "cldicemxrat27": {
@@ -464,7 +464,7 @@
     "CMOR Name, any freq": "rv850", 
     "CCCma check": "relative vs absolute vorticity?", 
     "CCCma hist file": null, 
-    "CCCma hist var names": "VORT", 
+    "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "VORT", 
     "CCCma diag file": "6h", 
