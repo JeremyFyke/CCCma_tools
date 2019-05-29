@@ -1,0 +1,112 @@
+#!/bin/bash
+#     keyword :: canesm_dump_hist
+# description :: Dump model history files.
+set -a
+. betapath2  # sets path for new package (required until old package is retired)
+
+#  * ........................... Parmsub Parameters ............................
+
+ runid="runid"; year="yyyy"; mon="mm"; run_start_year="yyy";run_start_month="mm";
+ uxxx="mc"; canesm_dump_hist_suffix_list="" ;
+
+ # set the default to not delete files (they will be deleted in a separate job)
+ delete_hist=off
+ if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
+   # if not defined, it is assume a one time job at the beginning of the run.
+   # assign previous month
+   mon=`echo $run_start_month | awk '{printf "%02d",$1-1}'`
+   if [ $mon -lt 1 ] ; then
+     mon=12
+     year=`echo $run_start_year | awk '{printf "%d",$1-1}'`
+   else
+     year=$run_start_year
+   fi
+   # delete archived files for a one time job at the beginning of the run.
+   delete_hist=on
+ fi
+
+ crawork="crawork";
+ username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
+ lopgm="lopgm"; stime="10800"; memory1="4096mb";
+
+#  * ............................ Condef Parameters ............................
+
+ noprint=on
+ nextjob=on
+ debug=off
+ shortermdir_hist=on
+ hpcarchive_checksum=off
+
+#  * ............................. Deck Definition .............................
+jobname=dump_${uxxx}; time=$stime ; memory=$memory1
+.   comjcl.cdk
+cat > Execute_Script <<'end_of_script'
+# Dumps files to HPNLS using hpcarchive
+# NCS, 04 2018
+
+# Files match those using the "model1" pattern from above, with suffix appended.
+now=`date -u +%Y%j%H%M`
+this_archive=${uxxx}_${runid}_${year}_m${mon}_$now
+
+# Go to CCRNTMP, and make up the archive
+#cd $CCRNTMP
+WRK_DIR=`pwd`
+
+[ -d $this_archive ] && { echo "Archive $this_archive appears to exist!" ; exit 1 ; }
+mkdir $this_archive
+
+# Change into the archive dir
+cd $this_archive
+
+# canesm_dump_hist_suffix_list defines a list of suffixes to be dumped.
+
+# These are used by "make_file_name_list" to make the list of files.
+[ -z "${canesm_dump_hist_suffix_list}" ] && { echo "canesm_dump_hist_suffix_list must not be empty when dump=on" ; exit 1 ; }
+export suffix_list="${canesm_dump_hist_suffix_list}"
+export prefix_list=$uxxx
+export runid
+
+touch tmp_dump_file_list
+make_file_name_list --start=$year:$mon --stop=$year:$mon tmp_dump_file_list
+[ -s tmp_dump_file_list ] || { echo "ERROR in dumping: could not make tmp_dump_file_list" ; exit 1 ; }
+
+# The list has been created. Now source it and parse the files
+. tmp_dump_file_list
+
+# Get hard copies of all these files into a directory which we can dump
+for i in `seq $join`; do
+    nam=file$i ;
+    access ${!nam} ${!nam} nocp=off
+    echo ${!nam} >> $WRK_DIR/tmp_dump_file_list_names_only
+done
+rm -f .*_Link
+rm -f tmp_dump_file_list
+
+cd $WRK_DIR
+
+# dump using hpcarchive
+if [ "$shortermdir_hist" = "on" ] ; then
+  hpcarchive_project=crd_short_term
+else
+  hpcarchive_project=crd_cccma
+fi
+
+if [ "$hpcarchive_checksum" = "on" ] ; then
+  hcparchive_checksum_arg="-k"
+else
+  hcparchive_checksum_arg=""
+fi
+
+hpcarchive $hcparchive_checksum_arg -v -g -p $hpcarchive_project -a $this_archive -c $this_archive
+
+rm -rf $this_archive
+
+# delete archived files
+if [ "$delete_hist" = "on" ] ; then
+  fdb mdelete -f tmp_dump_file_list_names_only
+fi
+
+end_of_script
+
+. endjcl.cdk
+#end_of_job
