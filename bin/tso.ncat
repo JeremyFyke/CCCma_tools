@@ -130,8 +130,8 @@ for ctab in $ctablist; do
       yrtot=$((yrend-yrbeg+1)) 
 
       # following 3D Omon and daily variables are concatenated into 10 years chunks 
-      if [[ $freq == mon && $var == @(co3|co3abio|co3nat|co3satarag|co3satcalc|o2sat|ph|phabio|phnat|prthetao|zooc|so|rsdo|dissicabio|talk|dissic|dissicnat|dissi14cabio|o2|no3|phyn|phyc|chl|thetao|agessc|sf6|obvfsq|cfc12|uo|umo|cfc11|pon|detoc|vo|vmo|wo|wmo) || \
-            $freq == day && $var == @(zg|ta|hur|hus|ua|va|wap|sos|sossq|tos|tossq) || $ctab == 6hrLev ]]; then
+      if [[ $ctab == *mon && $var == @(co3|co3abio|co3nat|co3satarag|co3satcalc|o2sat|ph|phabio|phnat|pathetao|prthetao|zooc|so|rsdo|dissicabio|talk|dissic|dissicnat|dissi14cabio|o2|no3|phyn|phyc|chl|thetao|agessc|sf6|obvfsq|cfc12|uo|umo|cfc11|pon|detoc|vo|vmo|wo|wmo) || \
+            $ctab == *day && $var == @(zg|ta|hur|hus|ua|va|wap|sos|sossq|tos|tossq) || $ctab == 6hrLev ]]; then
         maxyear=$maxyear3D
       else
         maxyear=$maxyear2D
