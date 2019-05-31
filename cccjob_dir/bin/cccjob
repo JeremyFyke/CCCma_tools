@@ -56,21 +56,5 @@ EXEC_PATH=$CCCJOB_ROOT/bin/cccjob_driver
 [ ! -s "$EXEC_PATH" ] && bail "driver $EXEC_PATH is missing"
 [ ! -x "$EXEC_PATH" ] && bail "${EXEC_PATH}: permission denied"
 
-# Add LIBPATH if required
-case $this_host in
-  c1*|c2*) # This is spica or hadar
-     # LIBPATH needs to be set on spica/hadar so that
-     # the DB_File module can locate libdb-3.3.a
-     # The libs in LIBDB_PATH were copied from the following dir on hadar
-     #    /opt/ssm/repack-libdb_3.3.11_aix51-ppc-64/lib
-     LIBDB_PATH="$CCCJOB_ROOT/lib/libdb_3.3.11_aix51-ppc-64"
-     if [ -z "$LIBPATH" ]; then
-       LIBPATH="$LIBDB_PATH"
-     else
-       LIBPATH="${LIBDB_PATH}:$LIBPATH"
-     fi
-     export LIBPATH ;;
-esac
-
 # run the program
 exec $EXEC_PATH "$@"

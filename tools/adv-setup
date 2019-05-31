@@ -156,7 +156,6 @@ if  [ -z "$CANESM_SRCLNK" ]; then
     cd $CCRNSRC
     ln -s CanESM/CCCma_tools/bin_xc_linux64 bin_xc_linux64
     ln -s CanESM/CCCma_tools/bin_ppp_linux64 bin_ppp_linux64
-    ln -s CanESM/CCCma_tools/ccc2nc_dir ccc2nc_dir
     ln -s CanESM/CCCma_tools/cccjob_dir cccjob_dir
     ln -s CanESM/CCCma_tools/cccmake cccmake
 
