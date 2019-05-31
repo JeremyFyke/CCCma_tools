@@ -17,6 +17,11 @@ for ctab in $ctablist; do
   while [[ $year -le $nccv_stop ]]; do
     if [[ -z "$yearlist" || " $yearlist " =~ " $year " ]]; then
       chunk=${year}_${year}
+      if [[ $expid == pdSST-* ]]; then
+        yrp1=$((year+1))
+        [[ $year == 2000 ]] && chunk=${year}04_${yrp1}03
+        [[ $year == 2001 ]] && chunk=${year}04_${year}05
+      fi
   
       WRK_DIR=$dirwrk00/${runid}/$chunk
       #rm -rf $WRK_DIR
