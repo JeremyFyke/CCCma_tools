@@ -1,0 +1,1213 @@
+#!/bin/bash
+#
+#   Usage: build-exe [letter options] [defs] model_job
+#          Quantities in square brackets are optional
+#          model_job is a CCCma job string
+#
+# Purpose: Extract source code from CanCPL, CanAM and CanDIAG repositories into a local directory
+#          and then compile one or more executables (e.g. coupler, AGCM, diagnostic program)
+#
+# Options:
+# All options begin with a dash (-) and must appear before any other command line arg
+# Single letter options may be combined, as in "build-exe -vv ..."
+#   -a     ...Compile the AGCM
+#   -c     ...Compile the coupler
+#   -d     ...Compile diagnostic programs
+#   -n     ...Compile NEMO
+#   -f     ...Never query the user before overwriting an existing build dir
+#   -j INT ...Use INT tasks when compiling (INT is 8 by default)
+#   -m     ...Populate the build directory and create the make file but do not compile
+#             This option implies -k
+#   -k     ...Keep the build dir after compilation (normally this is removed)
+#   -s     ...Save the model executables after compilation (not saved by default)
+#   -v     ...Increase verbosity (additive)
+#   -h     ...Show this usage message
+#   -x     ...Echo shell commands to stdout (used for debugging)
+#
+# Definitions:
+#   canesm_root=DIR          ...the root directory of an existing CanESM source tree
+#                               Currently this means that it must contain at least the following set of subdirs
+#                                   $canesm_root/CanAM
+#                                   $canesm_root/CanCPL
+#                                   $canesm_root/CanDIAG
+#                                   $canesm_root/CanNEMO
+#                               with each subdir containing source code for the corresponding model component
+#   canesm_ver=STRING        ...the source version associated with canesm_root
+#   super_repo=DIR           ...a user supplied git repo containing all source dirs as submodules
+#   super_ver=STRING         ...the source version associated with super_repo
+#   build_dir=DIR            ...the directory in which the build will take place
+#   progs=LIST               ...A white space separated list of files that contain "main" programs
+#                               This is in addition to those implied by the -a, -c, -d or -n options
+#   nemo_exec=STRING         ...the name of the NEMO executable (this name will be augmented with commit info)
+#   cancpl_exec=STRING       ...the name of the coupler executable (this name will be augmented with commit info)
+#   canam_exec=STRING        ...the name of the AGCM executable (this name will be augmented with commit info)
+#   nemo_config=STRING       ...the name of NEMO configuration
+#   nemo_add_cpp_keys=STRING ...cpp keys to add for this nemo configuration
+#   nemo_del_cpp_keys=STRING ...cpp keys to remove for this nemo configuration
+#
+# Depreciated definitions
+#   canam_repo=DIR     ...a user supplied git repo to use for CanAM source
+#   canam_ver=STRING   ...the version of the CanAM source to use for this build
+#   candiag_repo=DIR   ...a user supplied git repo to use for CanDIAG source
+#   candiag_ver=STRING ...the version of the CanDIAG source to use for this build
+#   cancpl_repo=DIR    ...a user supplied git repo to use for CanCPL source
+#   cancpl_ver=STRING  ...the version of the CanCPL source to use for this build
+#   nemo_repo=DIR      ...a user supplied git repo to use for NEMO source
+#   nemo_ver=STRING    ...the version of the NEMO source to use for this build
+#
+# Examples:
+#  To compile the coupler with version and repo location defined by the variables
+#  cancpl_repo and cancpl_ver that are found in the model string use
+#    build-exe -c my_model_job
+#
+#  To compile the AGCM with versions and repo locations defined by the variables
+#  canam_repo, canam_ver, candiag_repo and candiag_ver found in the model string use
+#    build-exe -a my_model_job
+#
+#  To compile the AGCM using the latest version of the CanAM branch "feature-this"
+#  and the latest version of the CanDIAG branch "feature-that" from the default
+#  repository locations on gitlab use
+#    build-exe -a canam_ver=feature-this candiag_ver=feature-that my_model_job
+#
+########################################################################
+#
+# Larry Solheim ...Mar 2017
+
+FULLPATH=$(type $0|awk '{print $3}') # pathname of this script
+Runame=`basename $FULLPATH`
+usage() {
+  err_exit=0
+  if [ "$1" = "-e" ]; then
+    err_exit=1
+    shift
+  fi
+
+  [ -n "$1" ] && echo >&2 "${Runame}:" "$@"
+  echo >&2 " "
+  sed >&2 -n '/^###/q; s/^#$/# /; s/^ *$/# /; 3,$s/^# //p;' "$FULLPATH"
+  if [ $err_exit -eq 0 ]; then
+    exit
+  else
+    exit 1
+  fi
+}
+
+# Create a time stamp to be used in file names etc
+stamp=$(date "+%j_%H%M%S"_$$)
+
+bail(){
+  echo "${Runame}: **EE** $1"
+  exit 1
+}
+
+warn(){
+  echo "${Runame}: **WW** $1"
+}
+
+setTargetPfx() {
+# Verify that runid, year and mon have values when target_pfx is not set
+# and then define a default value for target_pfx
+if [ -z "$target_pfx" ]; then
+  [ -z "$runid" ] && { runid=ineedaname; warn "setTargetPfx: runid is not defined. using runid=$runid"; }
+  [ -z "$year" ]  && { year=0000;        warn "setTargetPfx: year is not defined. using year=$year"; }
+  [ -z "$mon" ]   && { mon=01;           warn "setTargetPfx: mon is not defined. using mon=$mon"; }
+  # Do not use the first branch of this conditional until a discussion about these names has been had
+  if [ 1 -eq 2 -a -n "$exetag" ]; then
+    # information about the CanESM commit that was used to build is available in exetag
+    target_pfx=mc_${runid}+${exetag}_${year}_m${mon}_
+  else
+    target_pfx=mc_${runid}_${year}_m${mon}_
+  fi
+  warn "setTargetPfx: runid=$runid  year=$year mon=$mon  (re)set target_pfx=$target_pfx"
+fi
+}
+
+build_CanNEMO(){
+  [ -z "$BUILD_NEMO" ]  && bail "build_CanNEMO: BUILD_NEMO is not defined"
+  [ -z "$nemo_ver" ]    && bail "build_CanNEMO: nemo_ver is not defined"
+  [ -z "$NEMOSRC" ]     && bail "build_CanNEMO: NEMOSRC is not defined"
+  [ -z "$nemo_exec" ]   && bail "build_CanNEMO: nemo_exec is not defined"
+  # Remove any trailing underscore on nemo_exec
+  [ -z "$nemo_arch" ]   && bail "build_CanNEMO: nemo_arch is not defined"
+  nemo_exec=${nemo_exec%_}
+  [ -z "$nemo_config" ] && bail "build_CanNEMO: nemo_config is not defined"
+  [ -z "$cancpl_ver" ]  && bail "build_CanNEMO: cancpl_ver is not defined"
+  [ -z "$cancpl_repo" ] && bail "build_CanNEMO: cancpl_repo is not defined"
+  [ -z "$build_dir" ]   && bail "build_CanNEMO: build_dir is not defined"
+  mkdir -p $build_dir
+
+  export CCRNTMP=$build_dir
+  nemo_build_opts=""
+  [ -n $nemo_add_cpp_keys ] && nemo_build_opts+=" add_key=$nemo_add_cpp_keys"
+  [ -n $nemo_del_cpp_keys ] && nemo_build_opts+=" del_key=$nemo_del_cpp_keys"
+  echo "$nemo_config"
+
+  # Build NEMO based on srcpath - i.e. cp from path, dont extract from repo
+  $BUILD_NEMO -k -s srcpath=$NEMOSRC exec=$nemo_exec arch=$nemo_arch   \
+              refcfg=$nemo_config cfg=$nemo_config                  \
+              cancpl_ver=$cancpl_ver cancpl_repo=$cancpl_repo       \
+              $nemo_build_opts 
+
+}
+
+GIT=git
+this_mach=$(uname -n|awk -F. '{print $1}')
+case $this_mach in
+  xc1*) this_mach=hare;   GIT="ssh hare git" ;;
+  xc2*) this_mach=brooks; GIT="ssh brooks git" ;;
+esac
+
+# Set defaults
+
+model_job=''
+
+# If defined canesm_root must be the root dir of a CanESM source tree
+# Currently this means that it must contain at least the following set of subdirs
+#   $canesm_root/CanAM
+#   $canesm_root/CanCPL
+#   $canesm_root/CanDIAG
+#   $canesm_root/CanNEMO
+# with each subdir containing source code for the corresponding model component
+canesm_root=''
+canesm_ver=HEAD
+
+# The default location of the super repository containing all model source code
+super_repo=git@gitlab.science.gc.ca:CanESM/CanESM5.git
+super_ver=HEAD
+
+# The default location of the repository containing AGCM model source code
+canam_repo=git@gitlab.science.gc.ca:CanESM/CanAM.git
+canam_ver=HEAD
+
+# The default location of the repository containing AGCM diagnostic source code
+candiag_repo=git@gitlab.science.gc.ca:CanESM/CanDiag.git
+candiag_ver=HEAD
+
+# The default location of the repository containing coupler source code
+cancpl_repo=git@gitlab.science.gc.ca:CanESM/CanCPL.git
+cancpl_ver=HEAD
+
+# The default location of the repository containing NEMO source code
+# and definitions for other nemo related variables
+nemo_repo=git@gitlab.science.gc.ca:CanESM/CanNEMO.git
+nemo_ver=HEAD
+nemo_config=${nemo_config:=CCC_CANCPL_ORCA1_LIM_CMOC}
+nemo_arch=xlf_aix-cancpl
+[ -z "$nemo_exec" ] && nemo_exec=dev_ccc_cancpl_orca1_lim.exe
+
+# If query_model_job_for_ver = 1 then the user supplied model job string will be
+# used to extract repo location and version information. Normally the defaults set
+# above are used unless they are reset by the user on the command line 
+query_model_job_for_ver=0
+
+# The names of the "main" programs that are to be compiled
+declare -a MAINS
+
+# The names of the executables that are saved to disk
+declare -a TARGETS
+
+# The directory in which the executable will be created
+build_dir=''
+
+# The directory into which the executable will be copied after they are built
+install_dir=''
+
+# A boolean flag to determine whether or not the build dir will be removed after the build
+#   keep_build_dir = 0 ...remove the build dir
+#   keep_build_dir = 1 ...do not remove the build dir
+keep_build_dir=0
+
+# build_dir_mode = 0 means always query the user before overwriting an existing build dir
+# build_dir_mode = 1 means never query the user before overwriting an existing build dir
+# build_dir_mode = 2 means if build_dir exists then attempt a remake
+build_dir_mode=2
+
+# create_makefile_only = 1 means clone all source and create the makefile but do not build
+# This implies -k (aka keep_build_dir=1)
+create_makefile_only=0
+
+build_agcm=0
+build_agcm_32bit=0
+build_diagnostics=0
+build_coupler=0
+build_nemo=0
+
+# save_exec = 1 means save model executables after they are created
+# otherwise model executables are never saved
+save_exec=0
+
+# Options passed to make
+make_opts=''
+
+# The number of tasks used by make
+make_tasks=8
+
+# Verbosity flag
+verbose=0
+
+# The name of a file containing info (commits, executable names, ...) about the build
+build_info=''
+
+DEBUG=''
+
+# Temporary definition for debugging
+ADD2VPATH=''
+
+# The name of the compiler used on the xc40
+xc40_compiler=''
+
+# XC40 specific options passed to cccmf
+xc40_opts=''
+
+# Run or do not run up2patch from cccmf
+up2patch_opt=" --up2patch"
+
+# Additional keys to add/remove from NEMO at compile time
+nemo_add_cpp_keys=''
+nemo_del_cpp_keys='' 
+
+# process command line options
+while getopts abcdfhj:kmnsvx opt
+do
+  case $opt in
+    a) build_agcm=1 ;;
+    b) build_agcm_32bit=1 ;;
+    c) build_coupler=1 ;;
+    d) build_diagnostics=1
+       up2patch_opt=" --noup2patch"
+       ;;
+    f) build_dir_mode=1 ;;
+    n) build_nemo=1 ;;
+    m) create_makefile_only=1
+       keep_build_dir=1
+       ;;
+    v) verbose=$((verbose + 1)) ;;
+    k) keep_build_dir=1 ;;
+    j) make_tasks=$OPTARG ;;
+    s) save_exec=1 ;;
+    x) set -x ;;
+    h) usage ;;
+    -) shift; break ;; # end of options
+    ?) usage -e $USAGE ;;
+  esac
+done
+shift $((OPTIND - 1))
+
+# Process the remaining command line args
+for arg in "$@"; do
+  case $arg in
+    *=*) var=`echo $arg|awk -F\= '{printf "%s",$1}' -`
+         val=`echo "$arg"|awk '{i=index($0,"=")+1;printf "%s",substr($0,i)}' -`
+         # add this variable definition to the current environment
+         [ -n "$var" ] && eval ${var}=\"\$val\"  # preserve quoted assignments
+         val=`echo $val|sed 's/^ *//; s/ *$//'`  # remove leading and trailing space
+         [ -z "$val" ] && usage -e "Invalid command line arg --> $arg <-- Empty value."
+         # set a parameter that may be used below to determine if a particular variable
+         # was defined on the comand line by the user
+         eval sbu_${var}=1
+         case $var in
+           canesm_root)       ;;
+           canesm_ver)        ;;
+           super_ver)         ;;
+           super_repo)        ;;
+           canam_ver)         ;;
+           canam_repo)        ;;
+           canam_exec)        ;;
+           candiag_ver)       ;;
+           candiag_repo)      ;;
+           cancpl_ver)        ;;
+           cancpl_repo)       ;;
+           cancpl_exec)       ;;
+           nemo_ver)          ;;
+           nemo_repo)         ;;
+           nemo_exec)         ;;
+           nemo_add_cpp_keys) ;; 
+           nemo_del_cpp_keys) ;; 
+           build_dir)         ;;
+           target_pfx)        ;;
+           install_dir)       ;;
+           build_info)        ;;
+           runid)             ;;
+           cppdefs_file)      ;;
+           cppdefs_diag)      ;;
+           compiler)     xc40_compiler="$val" ;;
+           progs) for file in ${progs}; do
+                    MAINS[${#MAINS[*]}]=$(basename $file)
+                    TARGETS[${#TARGETS[*]}]=$(basename $file .f)
+                  done
+                  up2patch_opt=" --noup2patch"
+                  build_diagnostics=1
+                  ;;
+           FC|FFLAGS|LIBS|INCS|LDFLAGS|CPPFLAGS|ADD2VPATH)
+                         export $var ; eval sbu_${var}=1 ;; # Passed to cccmf
+           nemo_config)       ;;
+           *) usage -e "Invalid command line arg --> $arg <-- Unknown variable." ;;
+         esac
+         ;;
+    debug) DEBUG=debug ;;
+    *) if [ -z "$model_job" ]; then
+         model_job=$arg
+       else
+         usage -e "Invalid command line arg --> $arg <--"
+       fi
+       ;;
+  esac
+done
+
+[ -z "$model_job" ] &&
+    usage -e "A file containing the model job string must be supplied on the command line"
+
+if [ $build_diagnostics -eq 1 ]; then
+  # Building diags will break a parallel make
+  make_tasks=''
+fi
+
+# Define certain make command line arguments
+[ -n "$make_tasks" ] && make_opts+=" -j $make_tasks"
+
+# Ensure a full pathname for the model job so that it is visible from the build dir
+model_job_tmp=$(readlink -f $model_job 2>/dev/null)
+[ -z "$model_job_tmp" ] &&
+    bail "Cannot find model job file $model_job"
+model_job=$model_job_tmp
+
+# Keep track of the invocation directory
+invoke_dir=$PWD
+
+# Set a default for the install directory if not set on the command line
+if [ -z "$install_dir" ]; then
+  if [ $build_diagnostics -eq 1 ]; then
+    # Set the default for diags to a (hopefully) non-existent local dir since
+    # there can potentially be 2 or 3 hundred separate executables created
+    install_dir=progs_$stamp
+  else
+    install_dir=$PWD
+  fi
+fi
+
+# If install_dir is not a full path name then assume it is relative to the
+# current working dir and resolve any links so it may be used in the make file
+[[ "${install_dir:0:1}" == "/" ]] || install_dir=$(readlink -f $PWD)/$install_dir
+install_dir_tmp=$(readlink -f $install_dir 2>/dev/null)
+[ -n "$install_dir_tmp" ] && install_dir=$install_dir_tmp
+
+#===============================================================================
+#=== Create the build dir and change to it
+#===============================================================================
+
+eval set_by_user=\$sbu_build_dir
+if [ -z "$set_by_user" ]; then
+  # The user has not supplied a build dir name on the command line
+  case ${build_agcm}_${build_diagnostics}_${build_coupler}_${build_nemo} in
+    1_0_0_0) # build AGCM only
+             build_dir=agcm ;;
+    0_1_0_0) # build DIAGS only
+             build_dir=diag ;;
+    0_0_1_0) # build coupler only
+             build_dir=coupler ;;
+    0_0_0_1) # build NEMO only
+             build_dir=nemo ;;
+    *) build_dir=build_$stamp ;;
+  esac
+fi
+
+# If build_dir is not an absolute path name then make it relative to the current working directory
+# build_dir may or may not exist at this point
+[[ "${build_dir:0:1}" == "/" ]] || build_dir=$(readlink -f $PWD)/$build_dir
+
+echo "build-exe: build_dir = $build_dir"
+
+create_build_dir=0
+if [ -e $build_dir ]; then
+  warn "build-exe: The build directory already exists:  $build_dir"
+  warn "build-exe: You can run make using the existing makefile or remove the build directory and recreate it now."
+  if [[ $- != *i* && -z "$SSH_TTY" ]]; then
+    # This is not an interactive shell. Create the build dir below
+    warn "The build_dir already exists:  $build_dir"
+    warn "It will be removed and then recreated."
+    create_build_dir=1
+  fi
+  ans=''
+  if [ $build_dir_mode -eq 0 ]; then
+    # If build_dir exists then query the user before removing it
+    echo " "
+#    echo "build-exe: ### build_dir already exists:  $build_dir"
+    echo -n "build-exe: ### Do you want to delete it and continue (y/n) (default n) > "
+    read ans
+  elif [ $build_dir_mode -eq 2 ]; then
+    # If build_dir exists then attempt a remake
+    # First verify that it looks like a build dir that was previously created by this program
+    declare -i missing=0
+    if [ -d $build_dir/build ]; then
+      # The build dir exists
+      # Check for a makefile
+      [ -s $build_dir/build/makefile ] || missing += 1
+    else
+      # The build dir does not exist
+      warn "build dir = $build_dir/build does not exist"
+      missing+=1
+    fi
+    if [[ $missing != 0 ]]; then
+       warn "build dir = $build_dir/build does is not a directory or does not contain a makefile"
+       bail "Retry with a different path for build_dir"
+    fi
+    # The build dir exists and contains a makefile
+    echo -n "build-exe: ### Do you want to rerun make (y/n) (default y) > "
+    read ans
+    [ -z "$ans" ] && ans=y # default to yes here
+    patt='^ *[yY]'
+    if [[ $ans =~ $patt ]]; then
+      warn "Rerunning make in $build_dir/build"
+      (cd $build_dir/build && make) || bail "Unable to rerun make in $build_dir/build"
+      warn "Stopping now"
+      exit 0
+      ans=y
+    else
+      # Do not rerun make but do remove, then recreate the directory below after querying the user
+      echo -n "build-exe: ### Do you want to delete the build directory (y/n) (default n) > "
+      read ans
+    fi
+  else
+    ans=y
+  fi
+  # If we get to this point then the value of ans will determine the fate of build_dir
+  patt='^ *[yY]' # anything starting with y or Y means yes, otherwise the answer is no
+  if [[ $ans =~ $patt ]]; then
+    # Remove and recreate the build directory
+    rm -fr $build_dir
+    sleep 1
+    mkdir -m 755 -p $build_dir || bail "Unable to create $build_dir"
+  else
+    echo "build-exe: Retry with another choice for build_dir."
+    exit
+  fi
+else
+  # build_dir does not exist
+  create_build_dir=1
+fi
+if [ $create_build_dir -eq 1 ]; then
+  # If build_dir does not exist then attempt to create it
+  mkdir -m 755 -p $build_dir || bail "Unable to create $build_dir"
+fi
+
+# Change to the parent build directory which will contain related sudirectories and other files
+#  e.g. the "build" subdir and possibly (cloned) source directories as well as the "build-info" file
+cd $build_dir || bail "Unable to change to the build dir $build_dir"
+echo "build-exe: Building this project in $build_dir"
+
+# Define the build_info file name unless it has been supplied by the user
+[ -z "$build_info" ] && build_info=$build_dir/build-info-$stamp
+
+# Create a subdirectory named build for the "out of source" build and change to it
+[ -d build ] || mkdir -m 755 build
+cd build
+
+# The parameter build_dir names the parent of the "true" build directory
+true_build_dir=$PWD
+echo "build-exe: Build targets will be created in $true_build_dir"
+
+# Copy the model job string here
+cp $model_job .
+model_job=$(basename $model_job)
+[ -s $model_job ] || bail "Problem copying $model_job to the build_directory $build_dir"
+
+# Create (actually append to) the build info file
+echo "Created: $(date)" >> $build_info
+echo "   User: $(whoami)" >> $build_info
+
+# Create a file containing all variables that are defined in the user supplied model job
+# and define some of these variables in the current environment
+# The variables in this file will be defined 1 per line with each line of the form
+#    var = value
+# The value may be empty if the variable is defined but has a NULL value
+cccmf model_job=$model_job parmsub_file=parmsub_parameters
+[ -s parmsub_parameters ] || bail "Unable to create parmsub parameters file"
+# Define a list of variable names to be extracted from the model job string, if present therein
+vlist="runid year mon year_restart mon_restart model start modver"
+if [ $query_model_job_for_ver -eq 1 ]; then
+  # Add variables containing repo locations and version information
+  vlist+="cancpl_repo canesm_ver cancpl_ver canam_repo canam_ver candiag_repo candiag_ver
+          nemo_ver nemo_repo nemo_config nemo_exec nemo_arch"
+fi
+echo "build-exe: These variables enter the environment from the user supplied file $model_job"
+for var in $vlist; do
+  # Do not reset a variable that was set on the command line
+  eval set_by_user=\$sbu_$var
+  [ -n "$set_by_user" ] && continue
+  val=$(sed -n 's/^ *'$var' *= *//p' parmsub_parameters)
+  if [ -n "$val" ]; then
+    # Only define variables that have a value
+    eval ${var}=\"$val\"
+    echo "build-exe: Added ${var}=$val"
+    echo "found in ${model_job}: ${var}=$val" >> $build_info
+  fi
+done
+
+# Verify that repo and version information about all the required source is avaliable
+[ -z "$canam_repo" ]   && bail "A definition for canam_repo is required."
+[ -z "$canam_ver" ]    && bail "A definition for canam_ver is required."
+[ -z "$candiag_repo" ] && bail "A definition for candiag_repo is required."
+[ -z "$candiag_ver" ]  && bail "A definition for candiag_ver is required."
+[ -z "$cancpl_repo" ]  && bail "A definition for cancpl_repo is required."
+[ -z "$cancpl_ver" ]   && bail "A definition for cancpl_ver is required."
+
+if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
+  # Define fortran compiler and options used on the xc40
+  xc40_compiler=${xc40_compiler:=intel}
+  case $xc40_compiler in
+    intel)
+      # load required modules
+      # curr_prgenv will typically be one of cray, gnu or intel
+      curr_prgenv=$(module list 2>&1|grep PrgEnv|sed 's/^.*PrgEnv-//; s/\/.*//')
+      [[ -z "$curr_prgenv" ]] && { echo "Unable to identify the current programming environment."; exit 1; }
+      if [[ "$curr_prgenv" != "intel" ]]; then
+        module swap PrgEnv-$curr_prgenv PrgEnv-intel
+      fi
+      if [ $build_coupler -eq 1 ] ; then
+	module load cray-hdf5
+	module load cray-netcdf
+	module load cray-mpich
+	module load cray-shmem
+	module load atp
+	export ATP_ENABLED=1
+	export FOR_IGNORE_EXCEPTIONS=true
+      fi
+
+      # These are used for the NEMO build
+      # In time these deinitions will be set elsewhere but simply hard code them here for now
+      nemo_arch=intel_xc40-cancpl
+      [ -z "$nemo_exec" ] && nemo_exec=testing_intel_ccc_cancpl_orca1_lim.exe
+
+      # xc40_opts="$xc40_opts prgenv=intel"
+      WSZ='-r8 -i8 -align array64byte ' # 64-bit
+#     WSZ='-align array64byte ' # 32-bit
+      CPPDEFS='-fpp -D_IMPI_=4 -D_Cray_XC30'
+#     OPT='-openmp -list -traceback -O1 -init=arrays -init=zero -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads'
+#     OPT='-openmp -list -traceback -O3                         -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
+      if [ $build_agcm -eq 1 -a $build_agcm_32bit -eq 1 ]; then
+	OPT='-openmp -list -traceback -O2 -mp1                                      -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
+      else
+	OPT='-openmp -list -traceback -O3                                           -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
+      fi
+#     DBG='-g'
+      DBG='  '
+      [ -z "$sbu_FC" ]     && export FC=ftn
+      [ -z "$sbu_FFLAGS" ] && export FFLAGS="$CPPDEFS $DBG -Qoption,link,--noinhibit-exec $OPT $WSZ"
+      # CCCma default F77_openmp
+      # FFLAGS="-r8 -i8 -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -Bstatic -fpe0 -ftrapuv -openmp"
+      ;;
+
+    cce|cray)
+      # load required modules
+      # curr_prgenv will typically be one of cray, gnu or intel
+      curr_prgenv=$(module list 2>&1|grep PrgEnv|sed 's/^.*PrgEnv-//; s/\/.*//')
+      [[ -z "$curr_prgenv" ]] && { echo "Unable to identify the current programming environment."; exit 1; }
+      if [[ "$curr_prgenv" != "cray" ]]; then
+        module swap PrgEnv-$curr_prgenv PrgEnv-cray
+      fi
+      module load cray-hdf5
+      module load cray-netcdf
+      module load cray-mpich
+      module load cray-shmem
+      module load atp
+      export ATP_ENABLED=1
+
+      # These are used for the NEMO build
+      # In time these deinitions will be set elsewhere but simply hard code them here for now
+      nemo_arch=cray_xc40-cancpl
+      [ -z "$nemo_exec" ] && nemo_exec=testing_cray_ccc_cancpl_orca1_lim.exe
+
+      # xc40_opts="$xc40_opts prgenv=cray"
+      WSZ='-s real64 -s integer64 -s word_pointer'
+      CPPDEFS='-D_IMPI_=4 '
+      # OPT=' -O2 -Othread1,fp2,ipa1,vector2,cache2,scalar2 -h flex_mp=conservative -h byteswapio'
+      if [ $build_coupler -eq 1 ]; then
+        OPT=' -G0 -Othread0 -h flex_mp=conservative -h byteswapio'
+      else
+        OPT=' -G0 -h flex_mp=conservative -h byteswapio'
+      fi
+      [ -z "$sbu_FC" ]     && export FC=ftn
+      [ -z "$sbu_FFLAGS" ] && export FFLAGS="-eZ -ra $OPT $WSZ $CPPDEFS -O nointerchange"
+      ;;
+  esac
+fi
+
+#===============================================================================
+#=== Clone the source repositories and checkout required revisions
+#===============================================================================
+
+# Change back to the root build directory where all source dirs will live
+cd $build_dir
+
+if [ -n "$canesm_root" ]; then
+  # The source tree has already been created elsewhere and it exists below $canesm_root
+
+  echo "build-exe: Looking for source code in $canesm_root"
+
+  # Verify that the requested commit exists in the CanESM repo and convert it to a full sha1 checksum if it does exist
+  [ -z "$canesm_ver" ] && { canesm_ver=HEAD; echo "using canesm_ver = $canesm_ver"; }
+  check_ver=$(cd $canesm_root; git rev-parse $canesm_ver) || bail "$canesm_ver is not a commit in $canesm_root"
+  canesm_ver=$check_ver
+
+  # Define a string containing CanESM commit info to incorporate into executable names below
+  exetag=${canesm_ver:0:8}
+
+  # Define the full pathname of directories containing relevant source repos
+  AGCMSRC=$canesm_root/CanAM
+  DIAGSRC=$canesm_root/CanDIAG
+  CPLSRC=$canesm_root/CanCPL
+  NEMOSRC=$canesm_root/CanNEMO
+
+  [ -d $AGCMSRC ] || bail "$AGCMSRC is not a directory"
+  [ -d $DIAGSRC ] || bail "$DIAGSRC is not a directory"
+  [ -d $CPLSRC ]  || bail "$CPLSRC is not a directory"
+  [ -d $NEMOSRC ] || bail "$NEMOSRC is not a directory"
+
+elif [ -n "$super_repo" ]; then
+  # Clone a repo that contains all source dirs as submodules
+
+  [ -z "$super_ver" ] && bail "super_ver must be defined when using repo: $super_repo"
+
+  SUPERSRC=$build_dir/CanESM
+  git clone --quiet $super_repo $SUPERSRC || bail "Unable to clone $super_repo"
+
+  # Change to the cloned repo and checkout desired revision
+  cd $SUPERSRC
+  git checkout $super_ver ||
+      bail "Unable to check out revision $super_ver from $super_repo"
+  echo "build-exe: Checked out revision $super_ver from $super_repo"
+
+  # Update submodules
+  git submodule update --init --recursive || bail "Problem updating submodules"
+
+  # Return to the build directory
+  cd $build_dir
+
+  # Define the full pathname of directories containing relevant source repos
+  AGCMSRC=$SUPERSRC/CanAM
+  DIAGSRC=$SUPERSRC/CanDIAG
+  CPLSRC=$SUPERSRC/CanCPL
+  NEMOSRC=$SUPERSRC/CanNEMO
+
+  [ -d $AGCMSRC ] || bail "$AGCMSRC is not a directory"
+  [ -d $DIAGSRC ] || bail "$DIAGSRC is not a directory"
+  [ -d $CPLSRC ]  || bail "$CPLSRC is not a directory"
+  [ -d $NEMOSRC ] || bail "$NEMOSRC is not a directory"
+
+else
+  # Define the full pathname of directories into which source repos will be cloned
+  AGCMSRC=$build_dir/CanAM_src
+  DIAGSRC=$build_dir/CanDIAG_src
+  CPLSRC=$build_dir/CanCPL_src
+
+  #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+  #=#=#=#=# Clone the DIAG source repo #=#=#=#=#
+  #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+
+  # Clone the diagnostics repository and checkout the desired revision
+  # Create the DIAG source directory
+  # mkdir -p -m 755 $DIAGSRC || bail "Unable to create DIAG source directory $DIAGSRC"
+  git clone --quiet $candiag_repo $DIAGSRC || bail "Unable to clone $candiag_repo"
+
+  # Change to the cloned repo and check out the desired revision
+  cd $DIAGSRC
+  git checkout --quiet $candiag_ver ||
+      bail "Unable to check out revision $candiag_ver from $candiag_repo"
+  echo "build-exe: Checked out revision $candiag_ver from $candiag_repo"
+
+  # Define variables to contain info about the location and commit of the DIAG repo
+  DIAG_REPO=$candiag_repo
+  DIAG_COMMIT=$(git rev-parse $candiag_ver)
+  echo "build-exe: ==========================================================="
+  echo "build-exe: DIAG_REPO=$DIAG_REPO"
+  echo "build-exe: DIAG_COMMIT=$DIAG_COMMIT"
+  echo "build-exe: ==========================================================="
+
+  echo " " >> $build_info
+  echo "using CanDIAG version $candiag_ver from $candiag_repo" >> $build_info
+  echo "      version $candiag_ver is commit $DIAG_COMMIT"     >> $build_info
+
+  # Return to the build directory
+  cd $build_dir
+
+  #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+  #=#=#=#=# Clone the AGCM source repo #=#=#=#=#
+  #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+
+  # Clone the AGCM source repository and checkout the desired revision
+  # Create the AGCM source directory
+  # mkdir -p -m 755 $AGCMSRC || bail "Unable to create AGCM source directory $AGCMSRC"
+  git clone --quiet $canam_repo $AGCMSRC || bail "Unable to clone $canam_repo"
+  cd $AGCMSRC
+  git checkout --quiet $canam_ver ||
+      bail "Unable to check out revision $canam_ver from $canam_repo"
+  echo "build-exe: Checked out revision $canam_ver from $canam_repo"
+
+  # Get rid of any .* files in AGCMSRC, this is just annoying dead weight
+  # find $AGCMSRC -type f -name '.*' -exec rm -f {} \;
+
+  # Define variables to contain info about the location and commit of the AGCM repo
+  AGCM_REPO=$canam_repo
+  AGCM_COMMIT=$(git rev-parse $canam_ver)
+  echo "build-exe: ==========================================================="
+  echo "build-exe: AGCM_REPO=$AGCM_REPO"
+  echo "build-exe: AGCM_COMMIT=$AGCM_COMMIT"
+  echo "build-exe: ==========================================================="
+
+  echo " " >> $build_info
+  echo "using CanAM version $canam_ver from $canam_repo" >> $build_info
+  echo "      version $canam_ver is commit $AGCM_COMMIT" >> $build_info
+
+  # Return to the build directory
+  cd $build_dir
+
+  #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+  #=#=#=#=# Clone the coupler source repo #=#=#=#=#
+  #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+
+  # Clone the coupler source repository and checkout the desired revision
+  git clone --quiet $cancpl_repo $CPLSRC || bail "Unable to clone $cancpl_repo"
+  cd $CPLSRC
+  git checkout --quiet $cancpl_ver ||
+      bail "Unable to check out revision $cancpl_ver from $cancpl_repo"
+  echo "build-exe: Checked out revision $cancpl_ver from $cancpl_repo"
+  echo " "  >> $build_info
+
+  # Define variables to contain info about the location and commit of the coupler repo
+  COUPLER_REPO=$cancpl_repo
+  COUPLER_COMMIT=$(git rev-parse $cancpl_ver)
+  echo "build-exe: ==========================================================="
+  echo "build-exe: COUPLER_REPO=$COUPLER_REPO"
+  echo "build-exe: COUPLER_COMMIT=$COUPLER_COMMIT"
+  echo "build-exe: ==========================================================="
+
+  echo " " >> $build_info
+  echo "using CanCPL version $cancpl_ver from $cancpl_repo"  >> $build_info
+  echo "      version $cancpl_ver is commit $COUPLER_COMMIT" >> $build_info
+  echo " "  >> $build_info
+
+  # Return to the build directory
+  cd $build_dir
+fi
+
+# Reset the *_repo variables to point to the cloned dirs created above
+# Do not do this if a user supplied value was provided on the command line
+[ -z "$sbu_cancpl_repo" ]  && cancpl_repo=$CPLSRC
+[ -z "$sbu_canam_repo" ]   && canam_repo=$AGCMSRC
+[ -z "$sbu_candiag_repo" ] && candiag_repo=$DIAGSRC
+[ -z "$sbu_nemo_repo" ]    && nemo_repo=$NEMOSRC
+
+# These varialbes are used below with make
+COUPLER_REPO=$cancpl_repo
+COUPLER_COMMIT=$(cd ${cancpl_repo}; git rev-parse $cancpl_ver)
+
+echo "build-exe: ==========================================================="    | tee -a $build_info
+if [ -n "$canesm_root" ]; then
+  echo "build-exe: CANESM_REPO=$canesm_root"                                     | tee -a $build_info
+  echo "build-exe: CANESM_COMMIT=$(cd ${canesm_root}; git rev-parse $canesm_ver)"| tee -a $build_info
+fi
+echo "build-exe: COUPLER_REPO=$cancpl_repo"                                      | tee -a $build_info
+echo "build-exe: COUPLER_COMMIT=$(cd ${cancpl_repo}; git rev-parse $cancpl_ver)" | tee -a $build_info
+echo "build-exe: AGCM_REPO=$canam_repo"                                          | tee -a $build_info
+echo "build-exe: AGCM_COMMIT=$(cd ${canam_repo}; git rev-parse $canam_ver)"      | tee -a $build_info
+echo "build-exe: NEMO_REPO=$nemo_repo"                                           | tee -a $build_info
+echo "build-exe: NEMO_COMMIT=$(cd ${nemo_repo}; git rev-parse $nemo_ver)"        | tee -a $build_info
+
+# Define a prefix to be used as part of the name for the targets
+# but only if no value for target_pfx was provided by the user
+[ -z "$sbu_target_pf" ] && setTargetPfx
+echo "build-exe: Using target_pfx=$target_pfx"                                   | tee -a $build_info
+echo "build-exe: ==========================================================="    | tee -a $build_info
+### if [ -z "$sbu_target_pfx" ]; then
+###   target_pfx=''
+###   if [ -n "$runid" -a -n "$year" -a -n "$mon" ]; then
+###     target_pfx=mc_${runid}_${year}_m${mon}_
+###   elif [ -n "$start" ]; then
+###     target_pfx=$start
+###   elif [ -n "$model" ]; then
+###     target_pfx=$model
+###   fi
+### fi
+
+#===============================================================================
+#=== Build NEMO
+#===============================================================================
+
+if [ $build_nemo -eq 1 ]; then
+  # Allow a user supplied NEMO repo path to override the current value of nemo_repo
+  [ -z "$sbu_nemo_repo" ] || NEMOSRC=$nemo_repo
+
+  echo "build-exe: NEMOSRC=$NEMOSRC"
+  if [ -n "$NEMOSRC" -a -d $NEMOSRC ]; then
+    # Get build-nemo from the NEMO repo on disk
+    [ -f $NEMOSRC/bin/build-nemo ] && cp $NEMOSRC/bin/build-nemo .
+    echo "Found build-nemo at $NEMOSRC/bin/build-nemo"
+  else
+    # Extract the desired version of the NEMO build script from the NEMO repo
+    #gitrip $nemo_ver build-nemo repo=$NEMOSRC
+    bail "Unable to extract version $nemo_ver of the NEMO build script from $NEMOSRC"
+  fi
+  [ -s build-nemo ] || bail "Unable to extract version $nemo_ver of the NEMO build script from $NEMOSRC"
+
+  # Modify build-nemo to use "-j 1" with make
+  # The build fails in the xc40 cray prgenv with the error "ftn-3178 crayftn: LIMIT in command line"
+  # This is explained as "There is a problem with a temp file or a program library file being
+  # used in this compilation" by the "explain ftn-3178" command on the xc40.
+  # The problem goes away if only 1 task is used by make (ie make -j 1 ...)
+  
+  # **Unecessary since we are using the intel compiler. NCS 10/2017**
+  #sed 's/THREADS=.*/THREADS=/' build-nemo > tmp_build-nemo
+  #mv tmp_build-nemo build-nemo
+
+  # Modify build-nemo so that it will copy the NEMO executable to the install directory
+  # Ensure the install directory exists
+  #[ -d "$install_dir" ] ||
+  #   { echo "Install directory --> $install_dir <-- does not exist. It will be created.";
+  #     mkdir -p -m 755 $install_dir || bail "Unable to create install directory $install_dir"; }
+  #sed '/^ *save *\$nemo_exe/{x;s%^%  cp -f \$nemo_exe '${install_dir}' \&\& echo "Created '${install_dir}/'\$nemo_exe"%p;x;}' build-nemo > tmp_build-nemo
+  #mv tmp_build-nemo build-nemo
+
+  # Modify build-nemo so that it will load certain modules prior to runnning makename
+  #sed '/^ *makenemo /{x;s/^/  module load cray-mpich \&\& module load cray-netcdf \&\& module load cray-hdf5/p;x;}' build-nemo > tmp_build-nemo
+  #mv tmp_build-nemo build-nemo
+
+  # Modify permissions on build-nemo so that it is executable
+  chmod 755 build-nemo
+
+  # Define all variables required for the NEMO build
+  BUILD_NEMO=./build-nemo
+  nemo_config=${nemo_config:=CCC_CANCPL_ORCA1_LIM_CMOC}
+  nemo_arch=${nemo_arch:=intel_xc40-cancpl}
+  [ -z "$nemo_exec" ] && setTargetPfx
+  nemo_exec=${nemo_exec:=${target_pfx:-mc_${runid}_${year}_m${mon}_}nemo.exe}
+
+  # Run the build script
+  build_CanNEMO
+
+  if [ $build_coupler -ne 1 -a $build_agcm -ne 1 -a $build_diagnostics -ne 1 ]; then
+    # Do not build anything else
+    exit
+  fi
+fi
+
+#===============================================================================
+#=== Create the makefile required for this build
+#===============================================================================
+
+# Change to the dir in which the build will actually take place
+# cd build
+cd $true_build_dir
+
+# Create a link to the coupler preprocessor include file
+[ -s $CPLSRC/src/drivers/cpl_cppdefs ] && ln -s $CPLSRC/src/drivers/cpl_cppdefs
+
+# Define/append MAIN and TARGET lists
+
+if [ $build_diagnostics -eq 1 ]; then
+  if [ ${#MAINS[*]} -eq 0 ]; then
+    # If the user has not supplied an explicit list of file names to compile
+    # then compile all *.f files found in lspgm except those named in the following list
+    do_not_compile=(bar.f  barg.f  blt.f  budplot.f  budplt6.f  crvplot.f  ggplot.f  hdplot.f  hovplot.f  msdplot.f  shadtst.f  spplot.f  txtplot.f  xmplot.f  xplot.f  zlnplot.f  zxplot.f)
+    for file in $(find $DIAGSRC/lspgm/f_r8i8_linux -type f -name '*.f'); do
+      if [[ ${do_not_compile[*]} =~ $(basename $file) ]]; then
+        echo "   excluding $file"
+        continue
+      fi
+      MAINS[${#MAINS[*]}]=$(basename $file)
+      TARGETS[${#TARGETS[*]}]=$(basename $file .f)
+    done
+  fi
+fi
+
+if [ $build_coupler -eq 1 ]; then
+  # Push the name of the coupler driver onto MAINS
+  MAINS[${#MAINS[*]}]=cpl_main.F90
+  # Set a default value if cancpl_exec was not supplied on the command line
+  # Verify that runid, year and mon have values if the user has not supplied a value for cancpl_exec
+  [ -z "$cancpl_exec" ] && setTargetPfx
+  #cancpl_exec=${cancpl_exec:=${target_pfx:-mc_${runid}_${year}_m${mon}_}}cpl.exe
+  cancpl_exec=${cancpl_exec:-mc_${runid}_${year_restart}_m${mon_restart}_cpl.exe}
+###  if [ -z "$cancpl_exec" ]; then
+###    # There is no user supplied value ... define here
+###    if [ -n "$target_pfx" ]; then
+###      cancpl_exec="${target_pfx}cpl.exe"
+###    elif [ -n "$runid" -a -n "$year" -a -n "$mon" ]; then
+###      cancpl_exec=mc_${runid}_${year}_m${mon}_cpl.exe
+###    else
+###      cancpl_exec="cpl_main"
+###    fi
+###  fi
+  TARGETS[${#TARGETS[*]}]=$cancpl_exec
+fi
+
+if [ $build_agcm -eq 1 ]; then
+  MAINS[${#MAINS[*]}]=${modver:-gcm18}.dk
+  # Define the name of the AGCM executable that will be saved below after compilation
+  # Set a default value if canam_exec was not supplied on the command line
+  # Verify that runid, year and mon have values if the user has not supplied a value for canam_exec
+  [ -z "$canam_exec" ] && setTargetPfx
+  #canam_exec=${canam_exec:=${target_pfx:-mc_${runid}_${year_restart}_m${mon_restart}_}}ab
+  canam_exec=${canam_exec:-mc_${runid}_${year_restart}_m${mon_restart}_ab}
+###  if [ -z "$canam_exec" ]; then
+###    # There is no user supplied value ... define here
+###    if [ -n "$target_pfx" ]; then
+###      canam_exec=${target_pfx}ab
+###    elif [ -n "$runid" -a -n "$year" -a -n "$mon" ]; then
+###      canam_exec=mc_${runid}_${year}_m${mon}_ab
+###    else
+###      canam_exec=AB
+###    fi
+###  fi
+  #echo "canam_exec", $canam_exec
+  TARGETS[${#TARGETS[*]}]=$canam_exec
+fi
+[[ ${#MAINS[*]} == 0 ]] && bail "No main programs were specified"
+
+echo "build-exe: Programs to be compiled: ${MAINS[@]}"
+echo "build-exe:                 targets: ${TARGETS[@]}"
+echo " "  >> $build_info
+echo "Programs to be compiled: ${MAINS[@]}"   >> $build_info
+echo "                targets: ${TARGETS[@]}" >> $build_info
+
+# Create a file containing a list of source directories, one directory per line
+# This list is passed to cccmf and used to find dependencies for each build target
+path_list_file=curr_path_list
+rm -f $path_list_file
+touch $path_list_file
+
+if [ $build_agcm -eq 1 ]; then
+  # Include lsmod dirs when compiling the AGCM
+  echo "$AGCMSRC/lsmod/agcm/gcm18" >> $path_list_file
+  echo "$AGCMSRC/lsmod/agcm/gcm18/MODULES" >> $path_list_file
+  echo "$AGCMSRC/lsmod/agcm/gcm18/MODULES/pla" >> $path_list_file
+fi
+
+# Include selected lssub dirs
+# comm_dirs=find
+declare -a lssub_comm_path_list
+declare -a lssub_model_path_list
+declare -a lssub_diag_path_list
+lssub_comm_path_list=($DIAGSRC/lssub/comm/io
+                      $DIAGSRC/lssub/comm/gen
+                      $DIAGSRC/lssub/comm/init
+                      $DIAGSRC/lssub/comm/nrecipes
+                      $DIAGSRC/lssub/comm/imsl
+                      $DIAGSRC/lssub/comm/trans
+                      $DIAGSRC/lssub/comm/ocean)
+
+lssub_model_path_list=($AGCMSRC/lssub/model/agcm/gcm18/phys
+                 $AGCMSRC/lssub/model/agcm/gcm18/ocean
+                 $AGCMSRC/lssub/model/agcm/gcm18/io
+                 $AGCMSRC/lssub/model/agcm/gcm18/conv
+                 $AGCMSRC/lssub/model/agcm/gcm18/ctem
+                 $AGCMSRC/lssub/model/agcm/gcm18/mixed_layer_model
+                 $AGCMSRC/lssub/model/agcm/gcm18/modl
+                 $AGCMSRC/lssub/model/agcm/gcm18/isccp_simulator
+                 $AGCMSRC/lssub/model/agcm/gcm18/rad
+                 $AGCMSRC/lssub/model/agcm/gcm18/radforce
+                 $AGCMSRC/lssub/model/agcm/gcm18/relax
+                 $AGCMSRC/lssub/model/agcm/gcm18/river_routing
+                 $AGCMSRC/lssub/model/agcm/gcm18/species
+                 $AGCMSRC/lssub/model/agcm/gcm18/trans
+                 $AGCMSRC/lssub/model/agcm/gcm18/pam
+                 $AGCMSRC/lssub/model/agcm/gcm18/mam_rad
+                 $AGCMSRC/lssub/model/agcm/gcm18/mam_nonoro_gwd
+                 $AGCMSRC/lssub/model/agcm/gcm18/class_v36
+                 $AGCMSRC/lssub/model/agcm/gcm18/lakes)
+
+lssub_diag_path_list=($DIAGSRC/lssub/diag/gen
+                      $DIAGSRC/lssub/comm/gen/7u
+                      $DIAGSRC/lssub/diag/trans)
+
+if [ $build_agcm -eq 1 ]; then
+  for dir in ${lssub_comm_path_list[*]}; do
+    echo $dir >> $path_list_file
+  done
+  for dir in ${lssub_model_path_list[*]}; do
+    echo $dir >> $path_list_file
+  done
+  for dir in ${lssub_diag_path_list[*]}; do
+    echo $dir >> $path_list_file
+  done
+fi
+
+# Identify the path to the coupler source code
+if [ $build_coupler -eq 1 ]; then
+  # If the coupler executable is to be create then include the drivers subdir
+  echo "$(readlink -f $CPLSRC/src/comm 2>/dev/null)"    >> $path_list_file
+  echo "$(readlink -f $CPLSRC/src/drivers 2>/dev/null)" >> $path_list_file
+  if [ $build_agcm -eq 0 ]; then
+    # Add the lsmod dir only if it was not already added above
+    echo "$AGCMSRC/lsmod/agcm/gcm18" >> $path_list_file
+    # Add common lssub dirs only if they were not included above
+    for dir in ${lssub_comm_path_list[*]}; do
+      echo $dir >> $path_list_file
+    done
+    for dir in ${lssub_model_path_list[*]}; do
+      echo $dir >> $path_list_file
+    done
+  fi
+else
+  if [ $build_agcm -eq 1 ]; then
+    # Include only the common code subdir from the coupler
+    echo "$(readlink -f $CPLSRC/src/comm 2>/dev/null)" >> $path_list_file
+  fi
+fi
+
+if [ $build_diagnostics -eq 1 ]; then
+  echo "$DIAGSRC/lspgm/f_r8i8_linux" >> $path_list_file
+  if [ $build_agcm -eq 0 ]; then
+    # Add certain lssub dirs only if they were not included above
+    if [ $build_coupler -eq 0 ]; then
+      for dir in ${lssub_comm_path_list[*]}; do
+        echo $dir >> $path_list_file
+      done
+    fi
+    for dir in ${lssub_diag_path_list[*]}; do
+      echo $dir >> $path_list_file
+    done
+  fi
+  # Put these dirs last so that files therein will only get used if
+  # they do not exist elsewhere
+  echo "$DIAGSRC/lssub/plots/ccrn" >> $path_list_file
+  echo "$DIAGSRC/lssub/diag/imsl" >> $path_list_file
+  echo "$DIAGSRC/lssub/model/agcm/gcm6u/modl" >> $path_list_file
+fi
+
+if [[ $verbose > 0 ]]; then
+  echo "build-exe: Path list"
+  cat $path_list_file
+fi
+
+echo " "  >> $build_info
+echo "Path list:"   >> $build_info
+cat $path_list_file >> $build_info
+
+# Create a list of directories in which *.dk and *.cdk files are found
+declare -a dk_path_list
+dk_path_list=($AGCMSRC/lsmod/agcm/gcm18
+              $AGCMSRC/lsmod/agcm/gcm18/MODULES
+              $AGCMSRC/lsmod/agcm/gcm18/MODULES/pla)
+
+pathdk_list_file=curr_pathdk_list
+rm -f $pathdk_list_file
+touch $pathdk_list_file
+for dir in ${dk_path_list[*]}; do
+  echo $dir >> $pathdk_list_file
+done
+
+# Create the makefile
+echo "build-exe: Creating make file in $build_dir"
+### TODO ### For now gcmparm is compiled by the intel compiler and is dynamically linked
+### TODO ### so we need the intel programming environment to run cccmf, which uses gcmparm
+# time ( module swap PrgEnv-cray PrgEnv-intel; env CCRNSRC='' cccmf $up2patch_opt ${MAINS[@]} \
+time ( env CCRNSRC='' cccmf $up2patch_opt ${MAINS[@]} \
+                          target="${TARGETS[*]}" \
+                          model_job=$model_job \
+                          make_file=makefile \
+                          path_list=$path_list_file \
+                          pathdk_list=$pathdk_list_file \
+                          cppdefs=$cppdefs_file \
+                          cppdefs_diag=$cppdefs_diag \
+                          $xc40_opts ) || bail "Problem in cccmf"
+
+
+if [ $build_agcm -eq 1 -a $build_agcm_32bit -eq 1 ]; then
+  # Modify makefile to compile AGCM in 32-bit mode
+  sed -i 's/FFLAGS := \(.*\) -r8\(.*\)/FFLAGS := \1\2/g' makefile # remove -r8 flag
+  sed -i 's/FFLAGS := \(.*\) -i8\(.*\)/FFLAGS := \1\2/g' makefile # remove -i8 flag
+  sed -i '/^FFLAGS := /a FFLAGS_CPL := -r8 -i8' makefile # add FFLAFS_CPL line for -r8 -i8 flags
+  sed -i 's/$(FC) -c $(FREE) $(FFLAGS)\(.*\)-o com_cpl.o/$(FC) -c $(FREE) $(FFLAGS) $(FFLAGS_CPL)\1-o com_cpl.o/' makefile # add FFLAGS_CPL to com_cpl.o
+  sed -i 's/$(FC) -c $(FREE) $(FFLAGS)\(.*\)-o cpl_agcm.o/$(FC) -c $(FREE) $(FFLAGS) $(FFLAGS_CPL)\1-o cpl_agcm.o/' makefile # add FFLAGS_CPL to cpl_agcm.o
+  sed -i 's/$(FC) -c $(FIXED) $(FFLAGS)\(.*\)-o mpi_getcpl2.o/$(FC) -c $(FIXED) $(FFLAGS) $(FFLAGS_CPL)\1-o mpi_getcpl2.o/' makefile # add FFLAGS_CPL to mpi_getcpl2.o
+  sed -i 's/$(FC) -c $(FIXED) $(FFLAGS)\(.*\)-o mpi_putggb2.o/$(FC) -c $(FIXED) $(FFLAGS) $(FFLAGS_CPL)\1-o mpi_putggb2.o/' makefile # add FFLAGS_CPL to mpi_putggb2.o
+#   sed -i '/^FFLAGS_CPL := /a FFLAGS_PRC := -fp-model precise' makefile # add FFLAFS_PRC line for -fp-model precise flag
+#   sed -i 's/$(FC) -c $(FIXED) $(FFLAGS)\(.*\)cond11.f/$(FC) -c $(FIXED) $(FFLAGS) $(FFLAGS_PRC)\1cond11.f/' makefile # add FFLAGS_PRC to cond11.f
+#   sed -i 's/$(FC) -c $(FIXED) $(FFLAGS)\(.*\)vrtdf22.f/$(FC) -c $(FIXED) $(FFLAGS) $(FFLAGS_PRC)\1vrtdf22.f/' makefile # add FFLAGS_PRC to vrtdf22.f
+fi
+
+#===============================================================================
+#=== Run make to build the requested targets
+#===============================================================================
+
+if [ $create_makefile_only -ne 1 ]; then
+  # Actually build the target
+  echo "build-exe: Programs to be built in ${build_dir}:  ${MAINS[@]}"
+  make_opts+=" COUPLER_COMMIT_ID=$COUPLER_COMMIT"
+  make_opts+=" COUPLER_REPO_PATH=$COUPLER_REPO"
+  [[ $verbose > 0 ]] && echo "build-exe: make_opts: $make_opts"
+  echo " "  >> $build_info
+  echo "make command: make $make_opts "  >> $build_info
+  time env modver='' make $make_opts 2>make-err >make-out
+  if [ $? -ne 0 ]; then
+    # Always keep the build directory when make fails
+    keep_build_dir=1
+    # Display error
+    # echo "-------------------------- make stdout -------------------------------"
+    # cat make-out
+    echo "-------------------------- make stderr -------------------------------"
+    cat make-err
+    echo "----------------------------------------------------------------------"
+    echo "build-exe: **EE** make failed"
+  else
+    # make succeeds
+    echo "build-exe: Compile successful for ${MAINS[@]}"
+    # Ensure the install directory exists
+    [ -d "$install_dir" ] ||
+       { echo "Install directory --> $install_dir <-- does not exist. It will be created.";
+         mkdir -p -m 755 $install_dir || bail "Unable to create install directory $install_dir"; }
+    # Copy all build targets into the install directory (this is typically the invoking directory)
+    copied_list=''
+    for target in ${TARGETS[*]}; do
+      [ -z "$target" ] && continue
+      [ -s "$target" ] || continue
+      #cp $target $install_dir
+      #chmod 755 $install_dir/$target
+      copied_list+=" $target"
+      if [ $save_exec -eq 1 ]; then
+        # Also save targets on RUNPATH
+        # This will create a link in the build dir that points to the executable on RUNPATH
+        save $target $target
+      fi
+    done
+    #if [ $save_exec -eq 1 ]; then
+    #  echo "build-exe: Build targets saved and copied to ${install_dir}: $copied_list" | tee -a $build_info
+    #else
+    #  echo "build-exe: Build targets copied to ${install_dir}: $copied_list" | tee -a $build_info
+    #fi
+
+###    if [ $save_exec -eq 1 ]; then
+###      # Also save targets if they exist
+###save_exe() {
+###  # usage: save_exe file_pattern [file_pattern ...]
+###  [ -z "$1" ] && bail "save_exe: A component model ID (e.g. cpl, agcm, nemo) is expected on the command line"
+###  mID=$1
+###  shift
+###  [ -z "$1" ] && bail "save_exe: A file name pattern is expected on the command line"
+###  fnpatt="$*"
+###  echo "build-exe::save_exe: fnpatt=$fnpatt"
+###  found_file=`(ls -1 $fnpatt || : ) 2>/dev/null`
+###  echo "build-exe::save_exe: found_file=$found_file"
+###  if [ -n "$found_file" ]; then
+###    for exe in ${found_file}; do
+###      echo "build-exe::save_exe: $mID exe = $exe"
+###      # break # Only use the first word in the list
+###    done
+###  fi
+###}
+###      fnpatt=$true_build_dir'/*cpl.exe*'
+###      save_exe cpl $fnpatt
+###    fi
+    echo "build-exe: Build info file: $build_info"
+    echo "build-exe: Build directory remains in $build_dir"
+    exit
+  fi
+fi
+
+# Return to the original dir and clean up
+cd $invoke_dir
+if [ $keep_build_dir -eq 1 ]; then
+  echo "build-exe: Build directory remains in $build_dir"
+else
+  rm -fr $build_dir
+fi
