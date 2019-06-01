@@ -696,8 +696,10 @@ couplermod="00000";
 
  # Namelists for NEMO IO
  # nemo_iodef=cancpl_orca1_lim_iodef.xml
+ # output_level is NEMO priority level of output variables
  # nemo_xmlio_server_def=cancpl_orca1_lim_xmlio_server.def
  nemo_iodef=''
+ output_level=''
  nemo_xmlio_server_def=''
 
  nemo_jpni=''
