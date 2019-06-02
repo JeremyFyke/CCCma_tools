@@ -68,7 +68,7 @@ export runid
 
 touch tmp_dump_file_list
 make_file_name_list --start=$year:$mon --stop=$year:$mon tmp_dump_file_list
-[ -s tmp_dump_file_list ] || { echo "ERROR in dumping: could not make tmp_dump_file_list" ; exit 1 ; }
+[ -s tmp_dump_file_list ] || { echo "WARNING in dumping: could not make tmp_dump_file_list" ; exit 0 ; }
 
 # The list has been created. Now source it and parse the files
 . tmp_dump_file_list
