@@ -94,7 +94,7 @@ else
 
    # Define a new CCRNSRC for the future diagnostics code
    [ ! -d "$RUNID_ROOT/." ]  && bail "Cannot find $RUNID_ROOT, which should be there to do diagnostics on an existing run"
-   CCRNSRC=${RUNID_ROOT}/code_diag_$CANESM_DFFSFX ; export CCRNSRC
+   CCRNSRC=${RUNID_ROOT}/code_$CANESM_DFFSFX ; export CCRNSRC
 
    # Create a new WRKDIR
    cd ${WRK_DIR}
@@ -156,7 +156,6 @@ if  [ -z "$CANESM_SRCLNK" ]; then
     cd $CCRNSRC
     ln -s CanESM/CCCma_tools/bin_xc_linux64 bin_xc_linux64
     ln -s CanESM/CCCma_tools/bin_ppp_linux64 bin_ppp_linux64
-    ln -s CanESM/CCCma_tools/ccc2nc_dir ccc2nc_dir
     ln -s CanESM/CCCma_tools/cccjob_dir cccjob_dir
     ln -s CanESM/CCCma_tools/cccmake cccmake
 
@@ -186,7 +185,7 @@ else
     # In this case, we simply softlink CCRNSRC to another location.
     # Not really great for reproducibility, but sensible for ensembles.
     ln -s ${CANESM_SRCLNK}/* .
-    rm -rf generic
+    rm -rf generic post_jobs
     cp -rp ${CANESM_SRCLNK}/generic .
     rm -f generic/env_setup_file
 fi

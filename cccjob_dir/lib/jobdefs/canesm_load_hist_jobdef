@@ -45,6 +45,13 @@ export suffix_list="${canesm_load_hist_suffix_list}"
 export prefix_list=$uxxx
 export runid
 
+# create list of files to load
+touch tmp_load_file_list
+make_file_name_list --start=$year:$mon --stop=$year:$mon tmp_load_file_list || { echo "WARNING: could not make tmp_load_file_list" ; exit 0 ; }
+
+# The list has been created. Now source it and parse the files
+. tmp_load_file_list
+
 # load using hpcarchive
 if [ "$shortermdir_hist" = "on" ] ; then
   hpcproject=crd_short_term
@@ -64,14 +71,6 @@ hpcarcname=${hpcarchive##* }
 
 # load full archive
 hpcarchive -p $hpcproject -u ${hpcarcuser} -r -c ${hpcarcname}
-
-# create list of files to load
-touch tmp_load_file_list
-make_file_name_list --start=$year:$mon --stop=$year:$mon tmp_load_file_list
-[ -s tmp_load_file_list ] || { echo "ERROR in loading: could not make tmp_load_file_list" ; exit 1 ; }
-
-# The list has been created. Now source it and parse the files
-. tmp_load_file_list
 
 # save files
 cd ${hpcarcname}
