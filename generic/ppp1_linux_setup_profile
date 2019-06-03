@@ -92,11 +92,11 @@ else
 fi
 CCC_PBS_JOBSUB=`type jobsub | awk '{print $3;}'`
 export CCC_PBS_JOBSUB
-type anaconda >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
-if [ "$Exit_Stat" -ne 0 ] ; then
- . ssmuse-sh -x hpco/exp/mib002/anaconda2/anaconda2-5.0.1-hpcobeta2
- PATH=`echo $PATH | sed -e 's;:/fs/ssm/hpco/exp/mib002/anaconda2/anaconda2-5.0.1-hpcobeta2/ubuntu-14.04-amd64-64/bin;;'`
-fi
+# type anaconda >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
+# if [ "$Exit_Stat" -ne 0 ] ; then
+#  . ssmuse-sh -x hpco/exp/mib002/anaconda2/anaconda2-5.0.1-hpcobeta2
+#  PATH=`echo $PATH | sed -e 's;:/fs/ssm/hpco/exp/mib002/anaconda2/anaconda2-5.0.1-hpcobeta2/ubuntu-14.04-amd64-64/bin;;'`
+# fi
 type ifort >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
 if [ "$Exit_Stat" -eq 0 ] ; then
  :

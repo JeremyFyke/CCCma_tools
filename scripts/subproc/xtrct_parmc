@@ -11,7 +11,7 @@
 #hd            parmsub/critical sections from specified model 
 #hd            job input file.  
 #hd            Note: Script creates the files within local subdirectory.
-#hd                  Individual parmsub lines must not exceed 
+#hd                  Individual parmsub lines are truncated at
 #hd                  128 characters in length.
 
 #pr  PARAMETERS:
@@ -79,29 +79,16 @@ sed -n -e '1,/^#end_of_job/p' $job_filename | sed -n '
 #                                      generating "PARC" named binary record.
 #                                      Note: "parmsub" section lines used to
 #                                            build "PARM/PARC" named binary 
-#                                            record are expected to be within
+#                                            record are truncated at
 #                                            128 characters in length. 
 
 (\rm -f critical0 txt2binc.in txt2binm.in c128_parmsub.in || : )
 
 if [ -s "parmsub.in" ] ; then
 
- # Force an abort if any "parmsub" line exceeds 128 characters long.
+ # Truncate any "parmsub" line at 128 characters long.
  
  $AWK '{ print substr($0,1,128)}' parmsub.in > c128_parmsub.in
-
- diff parmsub.in c128_parmsub.in > /dev/null && C128_Test_Passed='true' || C128_Test_Passed='false'
-
- if [ "$C128_Test_Passed" != 'true' ] ; then
-   echo "" ; echo "xtrct_parmc: Sorry; detected parmsub lines exceeding 128 characters long:" ; echo "" 
-   touch haltit
-   (echo "" ; echo "xtrct_parmc: Sorry; detected parmsub lines exceeding 128 characters long:" ; echo "") >> haltit
-   diff parmsub.in c128_parmsub.in || :
-   diff parmsub.in c128_parmsub.in >> haltit || :
-#   exit 1
- fi
-
- unset C128_Test_Passed
 
  # Check for and extract a no-empty critical section into
  # "critical0" local file.
