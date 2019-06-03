@@ -1,6 +1,0 @@
-[submodule "cccjob_dir"]
-	path = cccjob_dir
-	url = git@gitlab.science.gc.ca:CCCma_tools/cccjob.git
-[submodule "cccmake"]
-	path = cccmake
-	url = git@gitlab.science.gc.ca:CCCma_tools/cccmake.git
