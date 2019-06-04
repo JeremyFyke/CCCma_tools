@@ -25,7 +25,11 @@ for ctab in $ctablist; do
 
   for var in $variable; do
     if [[ -z $varslist || " $varslist " =~ " $var " ]]; then
-      (tso.ncat $runid $ctab $var)&
+      if [[ $expid == pdSST-* ]]; then
+        (tso.ncat.nocheck $runid $ctab $var)&
+      else
+        (tso.ncat $runid $ctab $var)&
+      fi
       nth=$((nth+1))
       [[ $((nth%OMP_NUM_THREADS)) -eq 0 ]] && wait
     fi
