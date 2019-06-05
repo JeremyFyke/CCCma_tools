@@ -1848,6 +1848,11 @@ fi
 if [ "$JOBCLASS" = 'project' -a "$JOBTYPE" = 'parallel' -a \( "$qName" = 'hare' -o "$qName" = 'brooks' \) ] ; then
  Nodes_spoken_for=`qstat -f | egrep 'queue = |Resource_List.nodect =' | $AWK ' BEGIN { nodes=0 ; } { if ( $3 == "prj_crd_cmip6" ) { getline ; nodes=nodes+$3 ; } ; } END { print nodes ;} '`
  Nodes_spoken_for=${Nodes_spoken_for:=0} 
+ if [ -n "$PBS_JOBID" ] ; then 
+  Nodes_current_job=`qstat -f $PBS_JOBID | egrep 'queue = |Resource_List.nodect =' | $AWK ' BEGIN { nodes=0 ; } { if ( $3 == "prj_crd_cmip6" ) { getline ; nodes=nodes+$3 ; } ; } END { print nodes ;} '` 
+  Nodes_current_job=${Nodes_current_job:=0}
+  Nodes_spoken_for=`expr $Nodes_spoken_for - $Nodes_current_job`
+ fi
  Nodes_remaining=`expr 104 - $Nodes_spoken_for`
  if [ $Nodes -gt $Nodes_remaining ] ; then
   JOBCLASS='development'
