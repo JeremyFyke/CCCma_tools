@@ -2710,7 +2710,7 @@
         "hash_prod_cmmt": null
     }, 
     "hfbasin-Omon-rc3.1-his01-2005_2005": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": 6541470048449174532, 
         "hash_prod_cmmt": "15c5ccb515a97342e7b01e5803079d1b60e91408"
     }, 
@@ -3925,7 +3925,7 @@
         "hash_prod_cmmt": null
     }, 
     "msftmz-Omon-rc3.1-his01-2005_2005": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": -12458835657414843684, 
         "hash_prod_cmmt": "877d75fde79dd09108ac5c208600f2db9f01ce94"
     }, 
@@ -7770,7 +7770,7 @@
         "hash_prod_cmmt": null
     }, 
     "thkcello-Ofx-rc3.1-his01-2005_2005": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": -6066600221783349057, 
         "hash_prod_cmmt": "877d75fde79dd09108ac5c208600f2db9f01ce94"
     }, 
