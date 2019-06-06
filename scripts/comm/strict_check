@@ -44,7 +44,7 @@ EVENT=$1 ; shift
 CFG_FILES2UPDATE=$@
 
 #----------------- define important vars
-if [ -z "CANESM_DFFSFX" ]; then
+if [ -z "$CANESM_DFFSFX" ]; then
     LOG_DB="$CCRNSRC/../${RUNID}-log.db"
     CFG_BRANCH="${RUNID}"
 else

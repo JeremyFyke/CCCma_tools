@@ -9,6 +9,7 @@
 ########################################################################
 # 1. Environment and paths
 #
+#set -x
 
 # Verify that necessary variables have been inherited from setup-canesm
 [ -z "$CANESM_RUNID" ] && bail "adv-setup: CANESM_RUNID not inherited"
@@ -89,12 +90,14 @@ else
    # In this case the RUNPATHs etc above have been created already, and here we add a new CCRNSRC directory
    # which contains newer code for the diagnostics (relative to the original run code). 
    # Note that while CCRNSRC must be different, runid, RUNPATH etc are all the same.
+   
 
    # Define a new CCRNSRC for the future diagnostics code
    [ ! -d "$RUNID_ROOT/." ]  && bail "Cannot find $RUNID_ROOT, which should be there to do diagnostics on an existing run"
    CCRNSRC=${RUNID_ROOT}/code_diag_$CANESM_DFFSFX ; export CCRNSRC
 
    # Create a new WRKDIR
+   cd ${WRK_DIR}
    [ ! -d "${CANESM_RUNID}_${CANESM_DFFSFX}" ]  && mkdir -p ${CANESM_RUNID}_${CANESM_DFFSFX} || bail "diag-$CANESM_DFFSFX already exists!"
    export WRK_DIR=${WRK_DIR}/${CANESM_RUNID}_${CANESM_DFFSFX}
 fi
@@ -257,12 +260,14 @@ JOBDEF_PATH="${CCRNSRC}/CanESM/CCCma_tools/cccjob_dir/lib/jobdefs"
 case $CANESM_CONFIG in
     ESM)       CANESM_CONFIG_PATH="${CONFIG_PATH}/ESM/" ; CANESM_basefile=canesm_cgcm_jobdef ;;
     AMIP)      CANESM_CONFIG_PATH="${CONFIG_PATH}/AMIP/"; CANESM_basefile=canesm_agcm_jobdef ;;
+    OMIP)      CANESM_CONFIG_PATH="${CONFIG_PATH}/OMIP/"; CANESM_basefile=canesm_ogcm_jobdef ;;
                      *) bail "Invalid configuration --> $arg <-- ...config MUST be 'ESM' or 'AMIP'." ;;
 esac
 
 # Get the make_job, basefile and compile script in the PROD dir
 [ -s ${CONFIG_PATH}/COMMON/make_job           ] && cp ${CONFIG_PATH}/COMMON/make_job           ${WRK_DIR}/make_job_${CANESM_RUNID}      || bail "Could not extract make_job"
 [ -s ${CONFIG_PATH}/COMMON/make_diag_job      ] && cp ${CONFIG_PATH}/COMMON/make_diag_job      ${WRK_DIR}/make_diag_job_${CANESM_RUNID} || bail "Could not extract make_diag_job"
+[ -s ${CONFIG_PATH}/COMMON/make_dpar_job      ] && cp ${CONFIG_PATH}/COMMON/make_dpar_job      ${WRK_DIR}/make_dpar_job_${CANESM_RUNID} || bail "Could not extract make_dpar_job"
 [ -s ${CONFIG_PATH}/COMMON/make_pool_job      ] && cp ${CONFIG_PATH}/COMMON/make_pool_job      ${WRK_DIR}/make_pool_job_${CANESM_RUNID} || bail "Could not extract make_pool_job"
 [ -s ${CONFIG_PATH}/COMMON/make_dump_job      ] && cp ${CONFIG_PATH}/COMMON/make_dump_job      ${WRK_DIR}/make_dump_job_${CANESM_RUNID} || bail "Could not extract make_dump_job"
 
@@ -351,7 +356,7 @@ EOF
 
 ### Initiate .${runid}-log.db
 #LOG_DB="$CCRNSRC/../${runid}-log.db"
-if [ -z "CANESM_DFFSFX" ]; then
+if [ -z "$CANESM_DFFSFX" ]; then
     LOG_DB="$CCRNSRC/../${CANESM_RUNID}-log.db"
     CFG_BRANCH="${CANESM_RUNID}"
 else
@@ -419,7 +424,8 @@ else
 fi
 
 ### Log Setup Event
-$CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check -t $CANESM_RUNID setup $config_files
+[ $CANESM_CMIP -eq 1 ] && flgs="-t" || flgs="-t -d"   # use 'development' mode if CANESM_CMIP flag = 0
+$CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check $flgs $CANESM_RUNID setup $config_files
 [ $? -ne 0 ] && bail "Failed to log setup event!"
 
 ### Give them a message for that really fuzzy feeling that everything worked...
