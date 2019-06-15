@@ -50,7 +50,7 @@ else
 fi
 
 # find the latest archive
-hpcarchive_pfx=${tser_uxxx}_${runid}_${run_start_year}${run_start_month}_${run_stop_year}${run_stop_month}_
+hpcarchive_pfx=${tser_uxxx}_${runid}_${previous_year}${previous_month}_${current_year}${current_month}_
 hpcarchive=`hpcarchive -p $hpcarchive_project -U -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
 if [ "$hpcarchive" = "" ] ; then
   # try a more general regex used for older runs
