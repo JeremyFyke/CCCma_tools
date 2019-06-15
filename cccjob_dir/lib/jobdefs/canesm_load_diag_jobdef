@@ -1,0 +1,78 @@
+#!/bin/bash
+#     keyword :: canesm_load_diag
+# description :: Load AGCM diagnostic files.
+set -a
+. betapath2  # sets path for new package (required until old package is retired)
+
+#  * ........................... Parmsub Parameters ............................
+
+ runid="runid"; year="yyyy"; mon="mm"; run_start_year="yyy";run_start_month="mm";
+ diag_uxxx="dc";
+
+  # These variables are set when the job string is created
+  previous_year=NotSet
+  previous_month=NotSet
+
+  current_year=NotSet
+  current_month=NotSet
+
+  next_year=NotSet
+  next_month=NotSet
+
+  run_start_year=NotSet
+  run_start_month=NotSet
+  run_stop_year=NotSet
+  run_stop_month=NotSet
+
+ crawork="crawork";
+ username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
+ lopgm="lopgm"; stime="10800"; memory1="4096mb";
+
+#  * ............................ Condef Parameters ............................
+
+ noprint=on
+ nextjob=on
+ debug=off
+ shortermdir_diag=off
+
+#  * ............................. Deck Definition .............................
+jobname=load_${diag_uxxx}; time=$stime ; memory=$memory1
+.   comjcl.cdk
+cat > Execute_Script <<'end_of_script'
+# Loads diagnostic files from HPNLS using hpcarchive
+# RSK, 06 2019
+
+# load using hpcarchive
+if [ "$shortermdir_diag" = "on" ] ; then
+  hpcarchive_project=crd_short_term
+else
+  hpcarchive_project=crd_cccma
+fi
+
+# find the latest archive
+hpcarchive_pfx=${diag_uxxx}_${runid}_${run_start_year}${run_start_month}_${run_stop_year}${run_stop_month}_
+hpcarchive=`hpcarchive -p $hpcarchive_project -U -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
+if [ "$hpcarchive" = "" ] ; then
+  # try a more general regex used for older runs
+  hpcarchive_pfx=${diag_uxxx}_${runid}_${run_start_year}_
+  hpcarchive=`hpcarchive -p $hpcarchive_project -U -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
+  if [ "$hpcarchive" = "" ] ; then
+    echo "ERROR: no HPC archive is found with this prefix: $hpcarchive_pfx!"
+    exit 1
+  fi
+fi
+hpcarcuser=`echo $hpcarchive | cut -f1 -d' ' | cut -c2-`
+hpcarcname=${hpcarchive##* }
+
+# load full archive
+hpcarchive -p ${hpcarchive_project} -u ${hpcarcuser} -r -c ${hpcarcname}
+
+# save files
+cd ${hpcarcname}
+for f in ${hpcarchive_pfx}*; do
+  save $f $f
+done
+end_of_script
+
+. endjcl.cdk
+#end_of_job
