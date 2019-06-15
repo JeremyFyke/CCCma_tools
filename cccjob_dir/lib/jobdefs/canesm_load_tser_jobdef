@@ -54,7 +54,7 @@ hpcarchive_pfx=${tser_uxxx}_${runid}_${previous_year}${previous_month}_${current
 hpcarchive=`hpcarchive -p $hpcarchive_project -U -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
 if [ "$hpcarchive" = "" ] ; then
   # try a more general regex used for older runs
-  hpcarchive_pfx=${tser_uxxx}_${runid}_${run_start_year}_
+  hpcarchive_pfx=${tser_uxxx}_${runid}_${current_year}_
   hpcarchive=`hpcarchive -p $hpcarchive_project -U -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
   if [ "$hpcarchive" = "" ] ; then
     echo "ERROR: no HPC archive is found with this prefix: $hpcarchive_pfx!"
