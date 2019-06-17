@@ -927,11 +927,12 @@ def set_exp_info(user_tab, runid, expdict=None, exptable='cmip6_experiments/cmip
     #   keys    : user table keys to be replaced
     #   values  : experiment info to set in user table
     replace_dict = {
-        'activity_id'   : 'Activity ID',
-        'experiment_id' : 'Experiment ID',
-        'source_id'     : 'Source ID',
-        'run_variant'   : 'Variant Info',
-        'comment'       : 'Comment',
+        'activity_id'       : 'Activity ID',
+        'experiment_id'     : 'Experiment ID',
+        'sub_experiment_id' : 'sub Experiment ID',
+        'source_id'         : 'Source ID',
+        'run_variant'       : 'Variant Info',
+        'comment'           : 'Comment',
                     }
 
     # define variant info tuple
@@ -978,8 +979,10 @@ def set_exp_info(user_tab, runid, expdict=None, exptable='cmip6_experiments/cmip
     if not parent_runid == 'none':
         try:
             parent_expID    = expdict[parent_runid]['Experiment ID']
+            parent_actvID   = expdict[parent_runid]['Activity ID']
             parent_varlbl   = expdict[parent_runid]['Variant Label']
             updated_user_tab['parent_experiment_id'] = parent_expID
+            updated_user_tab['parent_activity_id']   = parent_actvID
             updated_user_tab['parent_variant_label'] = parent_varlbl
         except KeyError as exc:
             err_log += "Parent runid {} not found in {}\n".format(parent_runid,exptable)
