@@ -1,6 +1,10 @@
+# CCCma_tools
+
+CCCma_tools are collection of software used to run [CanESM](https://gitlab.com/cccma/canesm).
+
 ## License
 
-CanESM is distributed under the [Open Government License - Canada version 2.0](https://open.canada.ca/en/open-government-licence-canada)
+CCCma_tools & CanESM are distributed under the [Open Government License - Canada version 2.0](https://open.canada.ca/en/open-government-licence-canada).
 
 ## Support disclaimer
 
