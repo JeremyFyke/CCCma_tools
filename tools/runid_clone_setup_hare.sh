@@ -108,7 +108,6 @@ printf "\n\n *** \n  Successfully checked out CanESM5 ${CanESM_VER} into TMPSRC.
 
 cd $RUNID_ROOT
 ln -s canesm/CCCma_tools/bin_xc_linux64 bin_xc_linux64
-ln -s canesm/CCCma_tools/ccc2nc_dir ccc2nc_dir
 ln -s canesm/CCCma_tools/cccjob_dir cccjob_dir
 ln -s canesm/CCCma_tools/cccmake cccmake
 ln -s canesm/CCCma_tools/generic generic

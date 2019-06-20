@@ -1,6 +1,6 @@
 #!/bin/bash
 #     keyword :: canesm_dump_tser
-# description :: Dump model time series files.
+# description :: Dump time series files.
 set -a
 . betapath2  # sets path for new package (required until old package is retired)
 
@@ -87,9 +87,7 @@ else
   hcparchive_checksum_arg=""
 fi
 
-hpcarchive $hcparchive_checksum_arg -v -g -p $hpcarchive_project -a $this_archive -c $this_archive
-
-rm -rf $this_archive
+hpcarchive ${hcparchive_checksum_arg} -v -g -p ${hpcarchive_project} -a ${this_archive} -c ${this_archive}
 
 end_of_script
 
