@@ -69,7 +69,7 @@ hpcarchive -p ${hpcarchive_project} -u ${hpcarcuser} -r -c ${hpcarcname}
 
 # save files
 cd ${hpcarcname}
-for f in ${hpcarchive_pfx}*; do
+for f in ${tser_uxxx}_${runid}_*; do
   save $f $f
 done
 end_of_script
