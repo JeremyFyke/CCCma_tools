@@ -28,7 +28,7 @@ import cmor
 import compliance_checks as cc
 import answer_checks as ac
 import pandas as pd
-
+import pycmor_to_deprecate
 
 user_req_vars_in_tables = []    # list of user requested vars that were found in requested CMOR tables
 var_hashes = {}                 # dictionary to store the new variable hashes, if produced
@@ -438,7 +438,10 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # -- set CMOR input file and access it
             pfx += "_{diagfile}".format(diagfile=diagfile)
             file4cmor = "{}_{}".format(pfx,tsvars_L[0])
-            if conv_realm == 'ocean': file4cmor += ".nc"
+            # After CMIP6 the following line should be deleted and replaced with # if conv_realm == 'ocean': file4cmor += ".nc"
+            if conv_realm == 'ocean': file4cmor = pycmor_to_deprecate.detect_nc_or_not(file4cmor)
+
+
             result = access_file(file4cmor)
             if result == 1:
                 # The file was not accessed successfully.
@@ -924,11 +927,12 @@ def set_exp_info(user_tab, runid, expdict=None, exptable='cmip6_experiments/cmip
     #   keys    : user table keys to be replaced
     #   values  : experiment info to set in user table
     replace_dict = {
-        'activity_id'   : 'Activity ID',
-        'experiment_id' : 'Experiment ID',
-        'source_id'     : 'Source ID',
-        'run_variant'   : 'Variant Info',
-        'comment'       : 'Comment',
+        'activity_id'       : 'Activity ID',
+        'experiment_id'     : 'Experiment ID',
+        'sub_experiment_id' : 'sub Experiment ID',
+        'source_id'         : 'Source ID',
+        'run_variant'       : 'Variant Info',
+        'comment'           : 'Comment',
                     }
 
     # define variant info tuple
@@ -975,8 +979,10 @@ def set_exp_info(user_tab, runid, expdict=None, exptable='cmip6_experiments/cmip
     if not parent_runid == 'none':
         try:
             parent_expID    = expdict[parent_runid]['Experiment ID']
+            parent_actvID   = expdict[parent_runid]['Activity ID']
             parent_varlbl   = expdict[parent_runid]['Variant Label']
             updated_user_tab['parent_experiment_id'] = parent_expID
+            updated_user_tab['parent_activity_id']   = parent_actvID
             updated_user_tab['parent_variant_label'] = parent_varlbl
         except KeyError as exc:
             err_log += "Parent runid {} not found in {}\n".format(parent_runid,exptable)
