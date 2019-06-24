@@ -73,13 +73,13 @@ def mkclean_dir(dirpth):
     # make new dir
     os.makedirs(dirpth)
 
-def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
+def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
                     use_cmorvar_logfile=False, check_deltas=False, test_compliance=False, production=False, outpath='output', 
                     no_exclusions=False, default_version='version', new_version='updated_version',
                     retracted_basefile='cmip6_experiments/retracted_vars.json',retracted_addfiles=None,
                     exptable='cmip6_experiments/cmip6_experiment.txt'):
-    """Loops over variables in a CCCma variable table and convert them into 
-       "CMORized" netcdf file.
+    """Loads the desired CCCCma variable table and loops over the variables, 
+       converting them into "CMORized" netcdf files.
 
     Performs considerable consitency checks, and meta-data manipulation prior to 
     converting through the `CMOR` software. During this process, ``convert_table``
@@ -91,12 +91,14 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
     Parameters
     ----------
-        tab_dat : dict
-            nested dict containing dict for each variable row in the table
         runid : str
             the runid being converted
         cmor_table : str
             the cmor table to process
+        vtabdir : str
+            path to directory containing the variable tables
+        chunk : str
+            time chunk identifier - accepts ``yyyy_yyyy`` or ``yyyymm_yyyymm`` format 
         cmorvars : list **optional**
             list of cmor variable names to process. Defaults to ``None``.
         nemo_mesh_mask_file : str **optional**
@@ -154,6 +156,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     pycmorlogtab_dir    = os.path.join(pycmorlog_dir,cmor_table)    # table specific pycmor logs
     cmorlogtab_dir      = os.path.join(cmorlog_dir,cmor_table)      # table specific cmor logs
     complogtab_dir      = os.path.join(complog_dir,cmor_table)      # table specific compliacne logs
+    default_source_id   = 'CanESM5'                                 # default source id -> could maybe be a function arg
 
     #-- parse experiment table
     expdict = parse_exptable(exptable)
@@ -164,6 +167,15 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             err_text += " Production conversions require runids with entries to properly set metadata."
             err_text += " Halting conversion..."
             raise Exception(err_text)
+
+    #-- load variable table for desired source id
+    if runid in expdict:
+        source_id = expdict[runid]['Source ID']
+    else:
+        wrn_txt  = "WARNING: {} not found in given experiment table!\n".format(runid)
+        wrn_txt += "Conversion will progress assuming that the source id is {}!\n".format(default_source_id)
+        source_id = default_source_id
+    tab_dat = get_vartab(os.path.join(vtabdir,source_id),cmor_table)
 
     #-- init stats and dictionaries/lists to log what happens
     cccma_tbl_def_err   = 0             # includes unknown realms and no TS var defined

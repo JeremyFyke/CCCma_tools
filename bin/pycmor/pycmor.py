@@ -38,7 +38,7 @@ parser.add_argument("-c", "--cmorvars", type=str,
 parser.add_argument("-d", "--vtabdir",  type=str, 
                         help="Fullpath to variable json tables")
 parser.add_argument("-k", "--chunk",    type=str, 
-                        help="Time chunk, yyyy_yyyy")
+                        help="Time chunk, yyyy_yyyy or yyyymm_yyyymm format")
 parser.add_argument("-m", "--nemo_mesh_file", type=str, default='nemo_mesh_mask_rc3.nc',
                         help="NEMO mesh mask file")
 parser.add_argument("-L", "--cmorvarlogs", 
@@ -87,14 +87,13 @@ cvars_list = args.cmorvars.split(' ') if args.cmorvars else None
 for tab in ctable_list:
     print("Processing CMOR table: {}".format(tab))
     try: 
-        tab_dat = tu.get_vartab(args.vtabdir, tab)
-        tu.convert_table(tab_dat, args.runid, tab, args.chunk,cvars_list, args.nemo_mesh_file, 
+        tu.convert_table(args.runid, tab, args.vtabdir, args.chunk,cvars_list, args.nemo_mesh_file, 
                             use_cmorvar_logfile=args.use_cmorvar_logs, check_deltas=args.check_deltas,
                             test_compliance=args.test_compliance, production=args.prod,
                             outpath=args.outpath, default_version=args.default_version, new_version=args.new_version,
                             no_exclusions=args.no_exclusions)
     except Exception as exc:
-        print("Exception occured when extracting variable table for {} in {}\n Error output:".format(tab,args.vtabdir)) 
+        print("Exception occured when converting variable table {} \n Error output:".format(tab)) 
         print(traceback.format_exc())
         print("skipping {}".format(tab))
         continue
