@@ -174,6 +174,8 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
     else:
         wrn_txt  = "WARNING: {} not found in given experiment table!\n".format(runid)
         wrn_txt += "Conversion will progress assuming that the source id is {}!\n".format(default_source_id)
+        print(wrn_txt)
+        pycmor_logfile.write(wrn_txt) 
         source_id = default_source_id
     tab_dat = get_vartab(os.path.join(vtabdir,source_id),cmor_table)
 
