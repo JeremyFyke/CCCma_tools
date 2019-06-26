@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019_CANOE__BACKUP_24Jun2019_19h13m38sUTC.xlsx output_variables_dreq01.00.29__BACKUP_24Jun2019_19h13m37sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_26Jun2019_17h45m04sUTC.xlsx output_variables_dreq01.00.29__BACKUP_26Jun2019_17h45m03sUTC.xlsx", 
     "MIP table": "Oyr"
   }, 
   "arag": {
@@ -18,6 +18,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Aragonite Concentration", 
     "units": "mol m-3", 
     "description": "sum of particulate aragonite components (e.g. Phytoplankton, Detrital, etc.)", 
@@ -36,8 +38,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), PMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2,PMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2)"
   }, 
   "bacc": {
     "CMOR Name": "bacc", 
@@ -54,6 +56,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Bacterial Carbon Concentration", 
     "units": "mol m-3", 
     "description": "sum of bacterial carbon component concentrations", 
@@ -72,8 +76,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), PMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "bddtalk": {
     "CMOR Name": "bddtalk", 
@@ -90,6 +94,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Rate of Change of Alkalinity Due to Biological Activity", 
     "units": "mol m-3 s-1", 
     "description": "Net of biological terms in time rate of change of alkalinity", 
@@ -108,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "bddtdic": {
     "CMOR Name": "bddtdic", 
@@ -126,6 +132,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Rate of Change of Dissolved Inorganic Carbon Due to Biological Activity", 
     "units": "mol m-3 s-1", 
     "description": "Net of biological terms in time rate of change of dissolved inorganic carbon", 
@@ -144,8 +152,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "bddtdife": {
     "CMOR Name": "bddtdife", 
@@ -162,6 +170,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Rate of Change of Dissolved Inorganic Iron Due to Biological Activity", 
     "units": "mol m-3 s-1", 
     "description": "Net of biological terms in time rate of change of dissolved inorganic iron", 
@@ -180,8 +190,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "bddtdin": {
     "CMOR Name": "bddtdin", 
@@ -198,6 +208,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Rate of Change of Nitrogen Nutrient Due to Biological Activity", 
     "units": "mol m-3 s-1", 
     "description": "Net of biological terms in time rate of change of nitrogen nutrients (e.g. NO3+NH4)", 
@@ -216,8 +228,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "bddtdip": {
     "CMOR Name": "bddtdip", 
@@ -234,6 +246,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Rate of Change of Dissolved Phosphorus Due to Biological Activity", 
     "units": "mol m-3 s-1", 
     "description": "Net of biological terms in time rate of change of dissolved phosphorus", 
@@ -252,8 +266,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "bddtdisi": {
     "CMOR Name": "bddtdisi", 
@@ -270,6 +284,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Rate of Change of Dissolved Inorganic Silicon Due to Biological Activity", 
     "units": "mol m-3 s-1", 
     "description": "Net of biological terms in time rate of change of dissolved inorganic silicon", 
@@ -288,8 +304,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "bfe": {
     "CMOR Name": "bfe", 
@@ -306,6 +322,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Particulate Organic Matter expressed as Iron in sea water", 
     "units": "mol m-3", 
     "description": "sum of particulate organic iron component concentrations", 
@@ -324,8 +342,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "bsi": {
     "CMOR Name": "bsi", 
@@ -342,6 +360,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Particulate Organic Matter Expressed as Silicon in sea water", 
     "units": "mol m-3", 
     "description": "sum of particulate silica component concentrations", 
@@ -360,8 +380,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "calc": {
     "CMOR Name": "calc", 
@@ -378,6 +398,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Calcite Concentration", 
     "units": "mol m-3", 
     "description": "sum of particulate calcite component concentrations (e.g. Phytoplankton, Detrital, etc.)", 
@@ -396,8 +418,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), PMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2,PMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2)"
   }, 
   "cfc11": {
     "CMOR Name": "cfc11", 
@@ -490,6 +512,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mass Concentration of Total Phytoplankton expressed as Chlorophyll in Sea Water", 
     "units": "kg m-3", 
     "description": "sum of chlorophyll from all phytoplankton group concentrations.  In most models this is equal to chldiat+chlmisc, that is the sum of \"Diatom Chlorophyll Mass Concentration\" plus \"Other Phytoplankton Chlorophyll Mass Concentration\"", 
@@ -508,8 +532,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1), PMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), PMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,PMIP:1), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1)"
   }, 
   "chlcalc": {
     "CMOR Name": "chlcalc", 
@@ -526,6 +550,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mass Concentration of Calcareous Phytoplankton Expressed as Chlorophyll in Sea Water", 
     "units": "kg m-3", 
     "description": "chlorophyll concentration from the calcite-producing phytoplankton component alone", 
@@ -544,8 +570,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "chldiat": {
     "CMOR Name": "chldiat", 
@@ -562,6 +588,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mass Concentration of Diatoms expressed as Chlorophyll in Sea Water", 
     "units": "kg m-3", 
     "description": "chlorophyll from diatom phytoplankton component concentration alone", 
@@ -580,8 +608,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "chldiaz": {
     "CMOR Name": "chldiaz", 
@@ -598,6 +626,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mass Concentration of Diazotrophs Expressed as Chlorophyll in Sea Water", 
     "units": "kg m-3", 
     "description": "chlorophyll concentration from the diazotrophic phytoplankton component alone", 
@@ -616,8 +646,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "chlmisc": {
     "CMOR Name": "chlmisc", 
@@ -634,6 +664,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mass Concentration of Other Phytoplankton expressed as Chlorophyll in Sea Water", 
     "units": "kg m-3", 
     "description": "chlorophyll from additional phytoplankton component concentrations alone", 
@@ -652,8 +684,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "chlpico": {
     "CMOR Name": "chlpico", 
@@ -670,6 +702,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mass Concentration of Picophytoplankton Expressed as Chlorophyll in Sea Water", 
     "units": "kg m-3", 
     "description": "chlorophyll concentration from the picophytoplankton (<2 um) component alone", 
@@ -688,8 +722,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "co3": {
     "CMOR Name": "co3", 
@@ -706,6 +740,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Carbonate Ion Concentration", 
     "units": "mol m-3", 
     "description": "Mole concentration (number of moles per unit volume: molarity) of the carbonate anion (CO3).", 
@@ -724,8 +760,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "co3abio": {
     "CMOR Name": "co3abio", 
@@ -742,6 +778,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Abiotic Carbonate Ion Concentration", 
     "units": "mol m-3", 
     "description": "Mole concentration (number of moles per unit volume: molarity) of the abiotic-analogue carbonate anion (CO3). An abiotic analogue is used to simulate the effect on a modelled variable when biological effects on ocean carbon concentration and alkalinity are ignored. ", 
@@ -760,8 +798,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "co3nat": {
     "CMOR Name": "co3nat", 
@@ -778,6 +816,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Natural Carbonate Ion Concentration", 
     "units": "mol m-3", 
     "description": "Surface mole concentration (number of moles per unit volume: molarity) of the natural-analogue carbonate anion (CO3). A natural analogue is used to simulate the effect on a modelled variable of imposing preindustrial atmospheric carbon dioxide concentrations, even when the model as a whole may be subjected to varying forcings. ", 
@@ -796,8 +836,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "co3satarag": {
     "CMOR Name": "co3satarag", 
@@ -814,6 +854,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Carbonate Ion in Equilibrium with Pure Aragonite in Sea Water", 
     "units": "mol m-3", 
     "description": "Mole concentration (number of moles per unit volume: molarity) of the carbonate anion (CO3) for sea water in equilibrium with pure Aragonite. Aragonite  (CaCO3) is a mineral that is a polymorph of calcium carbonate.", 
@@ -832,8 +874,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "co3satcalc": {
     "CMOR Name": "co3satcalc", 
@@ -850,6 +892,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Carbonate Ion in Equilibrium with Pure Calcite in Sea Water", 
     "units": "mol m-3", 
     "description": "Mole concentration (number of moles per unit volume: molarity) of the carbonate anion (CO3) for sea water in equilibrium with pure calcite. Aragonite  (CaCO3) is a mineral that is a polymorph of calcium carbonate.", 
@@ -868,8 +912,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "darag": {
     "CMOR Name": "darag", 
@@ -886,6 +930,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Aragonite Dissolution", 
     "units": "mol m-3 s-1", 
     "description": "Rate of change of Aragonite carbon mole concentration  due to dissolution", 
@@ -904,8 +950,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "dcalc": {
     "CMOR Name": "dcalc", 
@@ -922,6 +968,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Calcite Dissolution", 
     "units": "mol m-3 s-1", 
     "description": "Rate of change of Calcite carbon mole concentration  due to dissolution", 
@@ -940,8 +988,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "detoc": {
     "CMOR Name": "detoc", 
@@ -958,6 +1006,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Detrital Organic Carbon Concentration", 
     "units": "mol m-3", 
     "description": "sum of detrital organic carbon component concentrations", 
@@ -976,8 +1026,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CDRMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), PMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), historical (VIACSAB:1,AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CDRMIP(2,2,2,2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (VIACSAB:1,CDRMIP:2,CMIP:2,OMIP:2,PMIP:2,VIACSAB:2), historical (VIACSAB:1,AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2)"
   }, 
   "dfe": {
     "CMOR Name": "dfe", 
@@ -994,6 +1044,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Dissolved Iron Concentration", 
     "units": "mol m-3", 
     "description": "dissolved iron in sea water is meant to include both Fe2+ and Fe3+ ions (but not, e.g., particulate detrital iron)", 
@@ -1012,8 +1064,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1), PMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), PMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,PMIP:1), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1)"
   }, 
   "difmxybo": {
     "CMOR Name": "difmxybo", 
@@ -1296,6 +1348,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Dissolved Inorganic Carbon-13 Concentration", 
     "units": "mol m-3", 
     "description": "Dissolved inorganic 14carbon (CO3+HCO3+H2CO3) concentration", 
@@ -1314,8 +1368,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1), 1pctCO2 (CMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1)"
   }, 
   "dissi14cabio": {
     "CMOR Name": "dissi14cabio", 
@@ -1332,6 +1386,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Abiotic Dissolved Inorganic Carbon-14 Concentration", 
     "units": "mol m-3", 
     "description": "Abiotic Dissolved inorganic 14carbon (CO3+HCO3+H2CO3) concentration", 
@@ -1350,8 +1406,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1), 1pctCO2 (CMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1)"
   }, 
   "dissic": {
     "CMOR Name": "dissic", 
@@ -1368,6 +1424,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Dissolved Inorganic Carbon Concentration", 
     "units": "mol m-3", 
     "description": "Dissolved inorganic carbon (CO3+HCO3+H2CO3) concentration", 
@@ -1386,8 +1444,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(2,2), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1), PMIP(1,1), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:2), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), PMIP(1,1,1,1), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:2)"
   }, 
   "dissicabio": {
     "CMOR Name": "dissicabio", 
@@ -1404,6 +1462,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Abiotic Dissolved Inorganic Carbon Concentration", 
     "units": "mol m-3", 
     "description": "Abiotic Dissolved inorganic carbon (CO3+HCO3+H2CO3) concentration", 
@@ -1422,8 +1482,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1), 1pctCO2 (CMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1)"
   }, 
   "dissicnat": {
     "CMOR Name": "dissicnat", 
@@ -1440,6 +1500,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Natural Dissolved Inorganic Carbon Concentration", 
     "units": "mol m-3", 
     "description": "Dissolved inorganic carbon (CO3+HCO3+H2CO3) concentration at preindustrial atmospheric xCO2", 
@@ -1458,8 +1520,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1), 1pctCO2 (CMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1)"
   }, 
   "dissoc": {
     "CMOR Name": "dissoc", 
@@ -1476,6 +1538,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Dissolved Organic Carbon Concentration", 
     "units": "mol m-3", 
     "description": "Sum of dissolved carbon component concentrations explicitly represented (i.e. not ~40 uM refractory unless explicit)", 
@@ -1494,8 +1558,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CDRMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), PMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), historical (VIACSAB:1,AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CDRMIP(2,2,2,2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (VIACSAB:1,CDRMIP:2,CMIP:2,OMIP:2,PMIP:2,VIACSAB:2), historical (VIACSAB:1,AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2)"
   }, 
   "dmso": {
     "CMOR Name": "dmso", 
@@ -1512,6 +1576,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Dimethyl Sulphide in Sea Water", 
     "units": "mol m-3", 
     "description": "Mole concentration of dimethyl sulphide in water", 
@@ -1530,8 +1596,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "exparag": {
     "CMOR Name": "exparag", 
@@ -1548,6 +1614,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Downward Flux of Aragonite", 
     "units": "mol m-2 s-1", 
     "description": "Downward flux of Aragonite", 
@@ -1566,8 +1634,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "expc": {
     "CMOR Name": "expc", 
@@ -1584,6 +1652,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Downward Flux of Particulate Organic Carbon", 
     "units": "mol m-2 s-1", 
     "description": "Downward flux of particulate organic carbon", 
@@ -1602,8 +1672,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), PMIP(1,1), VIACSAB(1,2)", 
-    "experiments": "  piControl (PMIP:1,AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (PMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(1,1,1,1), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (PMIP:1,CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (PMIP:1,VIACSAB:1,CMIP:2,OMIP:2,VIACSAB:2), historical (PMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (PMIP:1,AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "expcalc": {
     "CMOR Name": "expcalc", 
@@ -1620,6 +1690,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Downward Flux of Calcite", 
     "units": "mol m-2 s-1", 
     "description": "Downward flux of Calcite", 
@@ -1638,8 +1710,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), PMIP(1,1), VIACSAB(1,2)", 
-    "experiments": "  piControl (PMIP:1,AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (PMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(1,1,1,1), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (PMIP:1,CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (PMIP:1,VIACSAB:1,CMIP:2,OMIP:2), historical (PMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (PMIP:1,AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "expfe": {
     "CMOR Name": "expfe", 
@@ -1656,6 +1728,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Sinking Particulate Iron Flux", 
     "units": "mol m-2 s-1", 
     "description": "In accordance with common usage in geophysical disciplines, \"flux\" implies per unit area, called \"flux density\" in physics.   'Sinking' is the gravitational settling of particulate matter suspended in a liquid. A sinking flux is positive downwards and is calculated relative to the movement of the surrounding fluid.", 
@@ -1674,8 +1748,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "expn": {
     "CMOR Name": "expn", 
@@ -1692,6 +1766,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Sinking Particulate Organic Nitrogen Flux", 
     "units": "mol m-2 s-1", 
     "description": "In accordance with common usage in geophysical disciplines, \"flux\" implies per unit area, called \"flux density\" in physics.   'Sinking' is the gravitational settling of particulate matter suspended in a liquid. A sinking flux is positive downwards and is calculated relative to the movement of the surrounding fluid.", 
@@ -1710,8 +1786,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "expp": {
     "CMOR Name": "expp", 
@@ -1728,6 +1804,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Sinking Particulate Organic Phosphorus Flux", 
     "units": "mol m-2 s-1", 
     "description": "In accordance with common usage in geophysical disciplines, \"flux\" implies per unit area, called \"flux density\" in physics.   'Sinking' is the gravitational settling of particulate matter suspended in a liquid. A sinking flux is positive downwards and is calculated relative to the movement of the surrounding fluid.", 
@@ -1746,8 +1824,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "expsi": {
     "CMOR Name": "expsi", 
@@ -1764,6 +1842,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Sinking Particulate Silicon Flux", 
     "units": "mol m-2 s-1", 
     "description": "In accordance with common usage in geophysical disciplines, \"flux\" implies per unit area, called \"flux density\" in physics.   'Sinking' is the gravitational settling of particulate matter suspended in a liquid. A sinking flux is positive downwards and is calculated relative to the movement of the surrounding fluid.", 
@@ -1782,8 +1862,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), PMIP(1,1), VIACSAB(1,2)", 
-    "experiments": "  piControl (PMIP:1,AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (PMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(1,1,1,1), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (PMIP:1,CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (PMIP:1,VIACSAB:1,CMIP:2,OMIP:2), historical (PMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (PMIP:1,AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "fediss": {
     "CMOR Name": "fediss", 
@@ -1800,6 +1880,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Particulate Source of Dissolved Iron", 
     "units": "mol m-3 s-1", 
     "description": "Dissolution, remineralization and desorption of iron back to the dissolved phase", 
@@ -1818,8 +1900,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), historical (AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), 1pctCO2 (CMIP:3,OMIP:3), historical (AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "fescav": {
     "CMOR Name": "fescav", 
@@ -1836,6 +1918,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Non-Biogenic Iron Scavenging", 
     "units": "mol m-3 s-1", 
     "description": "Dissolved Fe removed through nonbiogenic scavenging onto particles", 
@@ -1854,8 +1938,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "fg13co2": {
     "CMOR Name": "fg13co2", 
@@ -1872,6 +1956,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Downward Flux of 13CO2", 
     "units": "kg m-2 s-1", 
     "description": "Gas exchange flux of abiotic 13CO2 (positive into ocean)", 
@@ -1890,8 +1976,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1), 1pctCO2 (CMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1)"
   }, 
   "fg14co2abio": {
     "CMOR Name": "fg14co2abio", 
@@ -1908,6 +1994,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Downward Flux of Abiotic 14CO2", 
     "units": "kg m-2 s-1", 
     "description": "Gas exchange flux of abiotic 14CO2 (positive into ocean)", 
@@ -1926,8 +2014,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1), 1pctCO2 (CMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1)"
   }, 
   "fgco2": {
     "CMOR Name": "fgco2", 
@@ -1944,6 +2032,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Downward Flux of Total CO2", 
     "units": "kg m-2 s-1", 
     "description": "Gas exchange flux of CO2 (positive into ocean)", 
@@ -1962,8 +2052,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1), 1pctCO2 (CMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1)"
   }, 
   "fgco2abio": {
     "CMOR Name": "fgco2abio", 
@@ -1980,6 +2070,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Downward Flux of Abiotic CO2", 
     "units": "kg m-2 s-1", 
     "description": "Gas exchange flux of abiotic CO2 (positive into ocean)", 
@@ -1998,8 +2090,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1), 1pctCO2 (CMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1)"
   }, 
   "fgco2nat": {
     "CMOR Name": "fgco2nat", 
@@ -2016,6 +2108,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Downward Flux of Natural CO2", 
     "units": "kg m-2 s-1", 
     "description": "Gas exchange flux of natural CO2 (positive into ocean)", 
@@ -2034,8 +2128,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1), 1pctCO2 (CMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1)"
   }, 
   "graz": {
     "CMOR Name": "graz", 
@@ -2052,6 +2146,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Total Grazing of Phytoplankton by Zooplankton", 
     "units": "mol m-3 s-1", 
     "description": "Total grazing of phytoplankton by zooplankton defined as tendency of moles of carbon per cubic metre.", 
@@ -2070,8 +2166,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "nh4": {
     "CMOR Name": "nh4", 
@@ -2088,6 +2184,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Dissolved Ammonium Concentration", 
     "units": "mol m-3", 
     "description": "Mole concentration means moles (amount of substance) per unit volume and is used in the construction mole_concentration_of_X_in_Y, where X is a material constituent of Y.", 
@@ -2106,8 +2204,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2,VIACSAB:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "no3": {
     "CMOR Name": "no3", 
@@ -2124,6 +2222,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Dissolved Nitrate Concentration", 
     "units": "mol m-3", 
     "description": "Mole concentration means moles (amount of substance) per unit volume and is used in the construction mole_concentration_of_X_in_Y, where X is a material constituent of Y.", 
@@ -2142,8 +2242,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(3,3), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1), PMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:3), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(3,3,3,3,3), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), PMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:3), amip (CDRMIP:3), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,CDRMIP:3), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,CDRMIP:3), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:3)"
   }, 
   "o2": {
     "CMOR Name": "o2", 
@@ -2160,6 +2260,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Dissolved Oxygen Concentration", 
     "units": "mol m-3", 
     "description": "'Mole concentration' means number of moles per unit volume, also called \"molarity\", and is used in the construction mole_concentration_of_X_in_Y, where X is a material constituent of Y.  A chemical or biological species denoted by X may be described by a single term such as 'nitrogen' or a phrase such as 'nox_expressed_as_nitrogen'.", 
@@ -2178,8 +2280,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(3,3), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1), PMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:3), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(3,3,3,3,3), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), PMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:3), amip (CDRMIP:3), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,CDRMIP:3), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,CDRMIP:3), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:3)"
   }, 
   "o2sat": {
     "CMOR Name": "o2sat", 
@@ -2196,6 +2298,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Dissolved Oxygen Concentration at Saturation", 
     "units": "mol m-3", 
     "description": "\"Mole concentration at saturation\" means the mole concentration in a saturated solution. Mole concentration means number of moles per unit volume, also called \"molarity\", and is used in the construction \"mole_concentration_of_X_in_Y\", where X is a material constituent of Y. A chemical or biological species denoted by X may be described by a single term such as \"nitrogen\" or a phrase such as \"nox_expressed_as_nitrogen\".", 
@@ -2214,8 +2318,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "ocontempdiff": {
     "CMOR Name": "ocontempdiff", 
@@ -2992,6 +3096,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Aragonite Production", 
     "units": "mol m-3 s-1", 
     "description": "Production rate of Aragonite, a mineral that is a polymorph of calcium carbonate. The chemical formula of aragonite is CaCO3.", 
@@ -3010,8 +3116,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "pbfe": {
     "CMOR Name": "pbfe", 
@@ -3028,6 +3134,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Biogenic Iron Production", 
     "units": "mol m-3 s-1", 
     "description": "'Mole concentration' means number of moles per unit volume, also called \"molarity\", and is used in the construction mole_concentration_of_X_in_Y, where X is a material constituent of Y.  A chemical or biological species denoted by X may be described by a single term such as 'nitrogen' or a phrase such as 'nox_expressed_as_nitrogen'. The specification of a physical process by the phrase due_to_process means that the quantity named is a  single term in a sum of terms which together compose the general quantity  named by omitting the phrase.  \"tendency_of_X\" means derivative of X with respect to time.", 
@@ -3046,8 +3154,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "pbsi": {
     "CMOR Name": "pbsi", 
@@ -3064,6 +3172,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Biogenic Silicon Production", 
     "units": "mol m-3 s-1", 
     "description": "'Mole concentration' means number of moles per unit volume, also called \"molarity\", and is used in the construction mole_concentration_of_X_in_Y, where X is a material constituent of Y.  A chemical or biological species denoted by X may be described by a single term such as 'nitrogen' or a phrase such as 'nox_expressed_as_nitrogen'. The specification of a physical process by the phrase due_to_process means that the quantity named is a  single term in a sum of terms which together compose the general quantity  named by omitting the phrase.  \"tendency_of_X\" means derivative of X with respect to time.", 
@@ -3082,8 +3192,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "pcalc": {
     "CMOR Name": "pcalc", 
@@ -3100,6 +3210,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Calcite Production", 
     "units": "mol m-3 s-1", 
     "description": "Production rate of Calcite, a mineral that is a polymorph of calcium carbonate. The chemical formula of calcite is CaCO3. ", 
@@ -3118,8 +3230,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "ph": {
     "CMOR Name": "ph", 
@@ -3136,6 +3248,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "pH", 
     "units": "1", 
     "description": "negative log10 of hydrogen ion concentration with the concentration expressed as mol H kg-1.", 
@@ -3154,8 +3268,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(2,2), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,CDRMIP:2), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,CDRMIP:2), amip (VIACSAB:1,CDRMIP:2), 1pctCO2 (CMIP:1,OMIP:1,VIACSAB:1,CDRMIP:2), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,CDRMIP:2)"
   }, 
   "phabio": {
     "CMOR Name": "phabio", 
@@ -3172,6 +3286,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Abiotic pH", 
     "units": "1", 
     "description": "negative log10 of hydrogen ion concentration with the concentration expressed as mol H kg-1 (abiotic component)..", 
@@ -3190,8 +3306,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1), 1pctCO2 (CMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1)"
   }, 
   "phnat": {
     "CMOR Name": "phnat", 
@@ -3208,6 +3324,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Natural pH", 
     "units": "1", 
     "description": "negative log10 of hydrogen ion concentration with the concentration expressed as mol H kg-1 (natural component).", 
@@ -3226,8 +3344,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1), 1pctCO2 (CMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1)"
   }, 
   "phyc": {
     "CMOR Name": "phyc", 
@@ -3244,6 +3362,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Phytoplankton Carbon Concentration", 
     "units": "mol m-3", 
     "description": "sum of phytoplankton carbon component concentrations.  In most (all?) cases this is the sum of phycdiat and phycmisc (i.e., \"Diatom Carbon Concentration\" and \"Non-Diatom Phytoplankton Carbon Concentration\"", 
@@ -3262,8 +3382,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CDRMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), PMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), historical (AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CDRMIP(2,2,2,2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (CDRMIP:2), 1pctCO2 (CDRMIP:2,CMIP:2,OMIP:2,PMIP:2), historical (AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2), piControl (AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2)"
   }, 
   "phycalc": {
     "CMOR Name": "phycalc", 
@@ -3280,6 +3400,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Calcareous Phytoplankton Expressed as Carbon in Sea Water", 
     "units": "mol m-3", 
     "description": "carbon concentration from calcareous (calcite-producing) phytoplankton component alone", 
@@ -3298,8 +3420,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), PMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "phydiat": {
     "CMOR Name": "phydiat", 
@@ -3316,6 +3438,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Diatoms Expressed as Carbon in Sea Water", 
     "units": "mol m-3", 
     "description": "carbon from the diatom phytoplankton component concentration alone", 
@@ -3334,8 +3458,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), PMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "phydiaz": {
     "CMOR Name": "phydiaz", 
@@ -3352,6 +3476,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Diazotrophs Expressed as Carbon in Sea Water", 
     "units": "mol m-3", 
     "description": "carbon concentration from the diazotrophic phytoplankton component alone", 
@@ -3370,8 +3496,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), PMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "phyfe": {
     "CMOR Name": "phyfe", 
@@ -3388,6 +3514,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Total Phytoplankton expressed as Iron in sea water", 
     "units": "mol m-3", 
     "description": "sum of phytoplankton iron component concentrations", 
@@ -3406,8 +3534,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "phymisc": {
     "CMOR Name": "phymisc", 
@@ -3424,6 +3552,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Miscellaneous Phytoplankton Expressed as Carbon in Sea Water", 
     "units": "mol m-3", 
     "description": "carbon concentration from additional phytoplankton component alone", 
@@ -3442,8 +3572,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), PMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "phyn": {
     "CMOR Name": "phyn", 
@@ -3460,6 +3590,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Total Phytoplankton expressed as Nitrogen in sea water", 
     "units": "mol m-3", 
     "description": "sum of phytoplankton nitrogen component concentrations", 
@@ -3478,8 +3610,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "phyp": {
     "CMOR Name": "phyp", 
@@ -3496,6 +3628,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Total Phytoplankton expressed as Phosphorus in sea water", 
     "units": "mol m-3", 
     "description": "sum of phytoplankton phosphorus components", 
@@ -3514,8 +3648,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "phypico": {
     "CMOR Name": "phypico", 
@@ -3532,6 +3666,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Picophytoplankton Expressed as Carbon in Sea Water", 
     "units": "mol m-3", 
     "description": "carbon concentration from the picophytoplankton (<2 um) component alone", 
@@ -3550,8 +3686,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), PMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "physi": {
     "CMOR Name": "physi", 
@@ -3568,6 +3704,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Total Phytoplankton expressed as Silicon in sea water", 
     "units": "mol m-3", 
     "description": "sum of phytoplankton silica component concentrations", 
@@ -3586,8 +3724,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "pnitrate": {
     "CMOR Name": "pnitrate", 
@@ -3604,6 +3742,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Primary Carbon Production by Phytoplankton Due to Nitrate Uptake Alone", 
     "units": "mol m-3 s-1", 
     "description": "Primary (organic carbon) production by phytoplankton due to nitrate uptake alone", 
@@ -3622,8 +3762,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "po4": {
     "CMOR Name": "po4", 
@@ -3640,6 +3780,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Total Dissolved Inorganic Phosphorus Concentration", 
     "units": "mol m-3", 
     "description": "Mole concentration means number of moles per unit volume, also called \"molarity\", and is used in the construction \"mole_concentration_of_X_in_Y\", where X is a material constituent of Y. A chemical or biological species denoted by X may be described by a single term such as \"nitrogen\" or a phrase such as \"nox_expressed_as_nitrogen\". \"Dissolved inorganic phosphorus\" means the sum of all inorganic phosphorus in solution (including phosphate, hydrogen phosphate, dihydrogen phosphate, and phosphoric acid).", 
@@ -3658,8 +3800,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(3,3), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1), PMIP(1,1), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:3), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,VIACSAB:1,VIACSAB:2,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(3,3,3,3,3), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), PMIP(1,1,1,1), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:3), amip (VIACSAB:1,VIACSAB:2,CDRMIP:3), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1,VIACSAB:2,CDRMIP:3), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,VIACSAB:1,VIACSAB:2,CDRMIP:3), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:3)"
   }, 
   "pon": {
     "CMOR Name": "pon", 
@@ -3676,6 +3818,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Particulate Organic Matter expressed as Nitrogen in sea water", 
     "units": "mol m-3", 
     "description": "sum of particulate organic nitrogen component concentrations", 
@@ -3694,8 +3838,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "pop": {
     "CMOR Name": "pop", 
@@ -3712,6 +3856,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Particulate Organic Matter expressed as Phosphorus in sea water", 
     "units": "mol m-3", 
     "description": "sum of particulate organic phosphorus component concentrations", 
@@ -3730,8 +3876,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "pp": {
     "CMOR Name": "pp", 
@@ -3748,6 +3894,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Primary Carbon Production by Phytoplankton", 
     "units": "mol m-3 s-1", 
     "description": "total primary (organic carbon) production by phytoplankton", 
@@ -3766,8 +3914,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), PMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:3), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2,VIACSAB:2,PMIP:3), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,PMIP:3), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:3)"
   }, 
   "ppcalc": {
     "CMOR Name": "ppcalc", 
@@ -3784,6 +3932,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Net Primary Mole Productivity of Carbon by Calcareous Phytoplankton", 
     "units": "mol m-3 s-1", 
     "description": "Primary (organic carbon) production by calcareous phytoplankton components alone", 
@@ -3802,8 +3952,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), historical (AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), 1pctCO2 (CMIP:3,OMIP:3), historical (AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "ppdiat": {
     "CMOR Name": "ppdiat", 
@@ -3820,6 +3970,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Net Primary Organic Carbon Production by Diatoms", 
     "units": "mol m-3 s-1", 
     "description": "Primary (organic carbon) production by diatom phytoplankton components alone", 
@@ -3838,8 +3990,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), VIACSAB(1)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), historical (VIACSAB:1,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "ppdiaz": {
     "CMOR Name": "ppdiaz", 
@@ -3856,6 +4008,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Net Primary Mole Productivity of Carbon by Diazotrophs", 
     "units": "mol m-3 s-1", 
     "description": "Primary (organic carbon) production by diazotroph components alone", 
@@ -3874,8 +4028,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), historical (AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), 1pctCO2 (CMIP:3,OMIP:3), historical (AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "ppmisc": {
     "CMOR Name": "ppmisc", 
@@ -3892,6 +4046,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Net Primary Organic Carbon Production by Other Phytoplankton", 
     "units": "mol m-3 s-1", 
     "description": "Primary (organic carbon) production by other phytoplankton components alone", 
@@ -3910,8 +4066,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), VIACSAB(1)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), historical (VIACSAB:1,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "pppico": {
     "CMOR Name": "pppico", 
@@ -3928,6 +4084,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Net Primary Mole Productivity of Carbon by Picophytoplankton", 
     "units": "mol m-3 s-1", 
     "description": "Primary (organic carbon) production by picophytoplankton components alone", 
@@ -3946,8 +4104,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3)", 
-    "experiments": "  piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), historical (AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), 1pctCO2 (CMIP:3,OMIP:3), historical (AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "remoc": {
     "CMOR Name": "remoc", 
@@ -3964,6 +4122,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Remineralization of Organic Carbon", 
     "units": "mol m-3 s-1", 
     "description": "Remineralization is the degradation of organic matter into inorganic forms of carbon, nitrogen, phosphorus and other micronutrients, which consumes oxygen and releases energy.", 
@@ -3982,8 +4142,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), C4MIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2)", 
-    "experiments": "  piControl (AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,OMIP:2), historical (AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), C4MIP(2,2,2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (C4MIP:2,CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (C4MIP:2,CMIP:2,OMIP:2), historical (AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,C4MIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "rsdoabsorb": {
     "CMOR Name": "rsdoabsorb", 
@@ -4076,6 +4236,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Total Dissolved Inorganic Silicon Concentration", 
     "units": "mol m-3", 
     "description": "Mole concentration means number of moles per unit volume, also called \"molarity\", and is used in the construction \"mole_concentration_of_X_in_Y\", where X is a material constituent of Y. A chemical or biological species denoted by X may be described by a single term such as \"nitrogen\" or a phrase such as \"nox_expressed_as_nitrogen\". \"Dissolved inorganic silicon\" means the sum of all inorganic silicon in solution (including silicic acid and its first dissociated anion SiO(OH)3-).", 
@@ -4094,8 +4256,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1), PMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), PMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,PMIP:1), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1)"
   }, 
   "somint": {
     "CMOR Name": "somint", 
@@ -4150,6 +4312,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Total Alkalinity", 
     "units": "mol m-3", 
     "description": "total alkalinity equivalent concentration (including carbonate, borate, phosphorus, silicon, and nitrogen components)", 
@@ -4168,8 +4332,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(2,2), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1), PMIP(1,1), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:2), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), PMIP(1,1,1,1), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:2)"
   }, 
   "talknat": {
     "CMOR Name": "talknat", 
@@ -4186,6 +4350,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Natural Total Alkalinity", 
     "units": "mol m-3", 
     "description": "total alkalinity equivalent concentration (including carbonate, borate, phosphorus, silicon, and nitrogen components) at preindustrial atmospheric xCO2", 
@@ -4204,8 +4370,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1), GeoMIP(1,1), LUMIP(1), OMIP(1,1)", 
-    "experiments": "  piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1), 1pctCO2 (CMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1)"
   }, 
   "tnkebto": {
     "CMOR Name": "tnkebto", 
@@ -4336,6 +4502,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Mesozooplankton Expressed as Carbon in Sea Water", 
     "units": "mol m-3", 
     "description": "carbon  concentration from mesozooplankton (20-200 um) component alone", 
@@ -4354,8 +4522,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), C4MIP(1,1), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), PMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (C4MIP:1,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), historical (C4MIP:1,VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), C4MIP(1,1,1,1), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (C4MIP:1,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (C4MIP:1,VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (C4MIP:1,VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (C4MIP:1,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "zmicro": {
     "CMOR Name": "zmicro", 
@@ -4372,6 +4540,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Microzooplankton Expressed as Carbon in Sea Water", 
     "units": "mol m-3", 
     "description": "carbon  concentration from the microzooplankton (<20 um) component alone", 
@@ -4390,8 +4560,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), C4MIP(1,1), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), PMIP(3,3), VIACSAB(1,2)", 
-    "experiments": "  piControl (C4MIP:1,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), historical (C4MIP:1,VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), C4MIP(1,1,1,1), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (C4MIP:1,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (C4MIP:1,VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (C4MIP:1,VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (C4MIP:1,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "zmisc": {
     "CMOR Name": "zmisc", 
@@ -4408,6 +4578,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Mole Concentration of Other Zooplankton Expressed as Carbon in Sea Water", 
     "units": "mol m-3", 
     "description": "carbon from additional zooplankton component concentrations alone (e.g. Micro, meso).  Since the models all have different numbers of components, this variable has been included to provide a check for intercomparison between models since some phytoplankton groups are supersets.", 
@@ -4426,8 +4598,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), C4MIP(1,1), CMIP(3,3), GeoMIP(3,3), LUMIP(3), OMIP(3,3), PMIP(3,3), VIACSAB(1)", 
-    "experiments": "  piControl (C4MIP:1,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), historical (C4MIP:1,VIACSAB:1,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), C4MIP(1,1,1,1), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (C4MIP:1,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1), 1pctCO2 (C4MIP:1,VIACSAB:1,CMIP:3,OMIP:3,PMIP:3), historical (C4MIP:1,VIACSAB:1,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (C4MIP:1,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "zooc": {
     "CMOR Name": "zooc", 
@@ -4444,6 +4616,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Zooplankton Carbon Concentration", 
     "units": "mol m-3", 
     "description": "sum of zooplankton carbon component concentrations", 
@@ -4462,7 +4636,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CDRMIP(2,2), CMIP(2,2), GeoMIP(2,2), LUMIP(2), OMIP(2,2), PMIP(2,2), VIACSAB(1,2)", 
-    "experiments": "  piControl (AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), historical (VIACSAB:1,AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CDRMIP(2,2,2,2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (VIACSAB:1,CDRMIP:2,CMIP:2,OMIP:2,PMIP:2,VIACSAB:2), historical (VIACSAB:1,AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2)"
   }
 }

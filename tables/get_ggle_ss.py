@@ -43,7 +43,7 @@ google_sheet_lst.append(d)
 d = {
     'url_google_sheet'  : 'https://docs.google.com/spreadsheets/d/1tsymjjjWPVU1Jf5wfsgp8jUE2Y-yJb5qVNPD0hRIAM4',
     'url_google_drive'  : url_google_drive,
-    'filename'          : 'output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019_CANOE.xlsx',
+    'filename'          : 'output_variables_dreq01.00.29_CANOE.xlsx',
     'source_id'         : 'CanESM5-CanOE',
     'override_id'       : 'CanESM5'
 }

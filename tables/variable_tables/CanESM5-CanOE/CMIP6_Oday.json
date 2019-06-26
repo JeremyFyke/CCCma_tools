@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019_CANOE__BACKUP_24Jun2019_19h13m38sUTC.xlsx output_variables_dreq01.00.29__BACKUP_24Jun2019_19h13m37sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_26Jun2019_17h45m04sUTC.xlsx output_variables_dreq01.00.29__BACKUP_26Jun2019_17h45m03sUTC.xlsx", 
     "MIP table": "Oday"
   }, 
   "chlos": {
@@ -18,6 +18,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Surface Mass Concentration of Total Phytoplankton expressed as Chlorophyll in Sea Water", 
     "units": "kg m-3", 
     "description": "sum of chlorophyll from all phytoplankton group concentrations at the sea surface.  In most models this is equal to chldiat+chlmisc, that is the sum of \"Diatom Chlorophyll Mass Concentration\" plus \"Other Phytoplankton Chlorophyll Mass Concentration\"", 
@@ -36,8 +38,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  OMIP(3,3)", 
-    "experiments": "  piControl (OMIP:3), historical (OMIP:3)"
+    "MIPs (requesting)": "  OMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (OMIP:3), 1pctCO2 (OMIP:3), historical (OMIP:3), piControl (OMIP:3)"
   }, 
   "omldamax": {
     "CMOR Name": "omldamax", 
@@ -92,6 +94,8 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
+    "Include only for": null, 
+    "Exclude for": null, 
     "long_name": "Sea Surface Phytoplankton Carbon Concentration", 
     "units": "mol m-3", 
     "description": "sum of phytoplankton organic carbon component concentrations at the sea surface", 
@@ -110,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  C4MIP(2,2), OMIP(3,3)", 
-    "experiments": "  piControl (C4MIP:2,OMIP:3), historical (C4MIP:2,OMIP:3)"
+    "MIPs (requesting)": "  C4MIP(2,2,2,2), OMIP(3,3,3,3)", 
+    "experiments": "  abrupt-4xCO2 (C4MIP:2,OMIP:3), 1pctCO2 (C4MIP:2,OMIP:3), historical (C4MIP:2,OMIP:3), piControl (C4MIP:2,OMIP:3)"
   }, 
   "sos": {
     "CMOR Name": "sos", 
