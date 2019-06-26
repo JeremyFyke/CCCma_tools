@@ -8,6 +8,7 @@ Also output spreadsheet content to json files.
 '''
 
 import os
+import sys
 import urllib
 import datetime
 import openpyxl as xp
@@ -24,24 +25,29 @@ variable_dir    = os.path.join(backup_dir, 'variable_tables')   # Directory in w
 url_google_drive = 'https://drive.google.com/drive/u/1/folders/1UPZoy0oSWz3ZQPiH5twI1T5mWAzvpWNs' # drive dir containing spreadsheets
 
 # list of spreadsheets to download 
-#   notes:  - a list is used incase we wish to download "override sheets". The first entry in the list, l_gs, should be the 
-#           primary spreadsheet, any after should be the override sheets.
-#           - if file name is provided, then we check that it matches the filename found in the google drive link
-# -- Main spreadsheet
-l_gs = []
+#   notes:  - 'override_id' is used when exporting json files to tell the script that its json files
+#             are produced by overriding the dictionary contents of the dictionary for said id. 
+#             i.e. if 'source_id' = CanESM5-CanOE; 'override_id' = 'CanESM5', then when producing
+#             the CanESM5-CanOE variable tables, the dictionaries will be created by overriding the 
+#             contents of that used for CanESM5.
+#           - if file name is provided, then we check that it matches the filename found in the 
+#             google drive link
+google_sheet_lst = [] 
 d = {
     'url_google_sheet'  : 'https://docs.google.com/spreadsheets/d/1JLsCcp9CCP-39ZE5OCN0xaerMwLe4EvmYj-a4-6KWjM',
     'url_google_drive'  : url_google_drive,
     'filename'          : 'output_variables_dreq01.00.29.xlsx',
+    'source_id'         : 'CanESM5',
 }
-l_gs += [d]
-# -- CANOE override sheet
-#d = {
-#    'url_google_sheet'  : 'https://docs.google.com/spreadsheets/d/1tsymjjjWPVU1Jf5wfsgp8jUE2Y-yJb5qVNPD0hRIAM4',
-#    'url_google_drive'  : url_google_drive,
-#    'filename'          : 'output_variables_piControl_historical_priority123_dreq01.00.29_31Jan2019_CANOE.xlsx',
-#}
-#l_gs += [d]
+google_sheet_lst.append(d)
+d = {
+    'url_google_sheet'  : 'https://docs.google.com/spreadsheets/d/1tsymjjjWPVU1Jf5wfsgp8jUE2Y-yJb5qVNPD0hRIAM4',
+    'url_google_drive'  : url_google_drive,
+    'filename'          : 'output_variables_dreq01.00.29_CANOE.xlsx',
+    'source_id'         : 'CanESM5-CanOE',
+    'override_id'       : 'CanESM5'
+}
+google_sheet_lst.append(d)
 
 #----------
 # Set Flags
@@ -64,10 +70,9 @@ if json_column_sort:
 
 ##################
 # Download sheets
-l_filepath = []
-for dg in l_gs:
-    url_google_sheet = dg['url_google_sheet']
-    url_google_drive = dg['url_google_drive']
+for workbook_info in google_sheet_lst:
+    url_google_sheet = workbook_info['url_google_sheet']
+    url_google_drive = workbook_info['url_google_drive']
 
     # Get name of file to back up. 
     urlname     = url_google_drive
@@ -83,19 +88,22 @@ for dg in l_gs:
     l_filename = l
 
     ext = 'xlsx'
-    if 'filename' in dg:
+    if 'filename' in workbook_info:
         # Check that we got the expected filename.  
         filename0 = '_'.join(l_filename) + '.' + ext
-        assert filename0 == dg['filename']
+        assert filename0 == workbook_info['filename'], "Downloaded filename doesn't match that specified"
 
     # Add date & time of backup to the filename.
-    time_fmt    = '%d%b%Y_%Hh%Mm%SsUTC'    # use h,m,s characters to indicate hours, min, seconds because using ':' can cause problems when manipulating the filename later
+    #   note: - h,m,s characters to indicate hours, min, seconds because using ':' 
+    #           can cause problems when manipulating the filename later
+    time_fmt    = '%d%b%Y_%Hh%Mm%SsUTC'
     s_date      = datetime.datetime.utcnow().strftime(time_fmt)
     l_filename += ['_BACKUP']
     l_filename += [s_date]
     filename    = '_'.join(l_filename) + '.' + ext
 
-    # Export the google spreadsheet as an xlsx file.
+    # Export the google spreadsheet as an xlsx file, 
+    #   and add a key in the dictionary that specifies the resulting file location
     urlname     = os.path.join(url_google_sheet, 'export?exportFormat=' + ext)
     filepath    = os.path.join(backup_dir, filename)
     if not os.path.isdir(backup_dir): 
@@ -106,126 +114,180 @@ for dg in l_gs:
 
     # Make the backup file read-only to prevent accidental modification. 
     os.chmod(filepath, 0444)
-    l_filepath.append(filepath)
+    workbook_info['long_filepath'] = filepath
 
 #############################
 # Export sheets to json files
 if export_sheet_as_json:
-    d_gs = {}
-    # d_gs is a dict keyed by MIP table names, to store the spreadsheet contents.
-    # Allowing multiple input files (in l_filepath) allows that more than one spreadsheet file might contain the contents.
-    # If a subsequent input file has the same variables in the same miptable as a previous one, this will overwrite the
-    # contents in d_gs from the previous file. 
-    # In organizing the variables this way, we assume that the tuple (MIP table, CMOR variable name) uniquely identifies variables.
-    # Check that this assumption holds in the current version of the data request:
-    tvl = ('mipTable', 'label')	# ver. 01.00.27: this uniquely identifies the items
-
+    # Create dictionary containing all MIP table information from the downloaded spreadsheets,
+    # with the 'source_id' for the specified spreadsheet being the topmost key in the dictionary, 
+    # and mip tables directly beneath.
+    var_tables = {}
     if use_dreqPy:
         '''
         This assumes the data request python software (dreqPy) is loaded as module dq. 
         '''
-        assert q.checkUnique('CMORvar', tvl, dq), 'attributes in tuple tvl do not uniquely identify CMORvar items (data request version: ' + dreqPy_version + ')'
+        tvl = ('mipTable', 'label')	# ver. 01.00.27: this uniquely identifies the items
+        err_str = 'attributes in tuple tvl do not uniquely identify CMORvar items (data request version: ' + dreqPy_version + ')' 
+        assert q.checkUnique('CMORvar', tvl, dq), err_str
         # Get list of all allowable CMOR variable names. These are the short names (e.g. "tas", "ua").
         l_CMORvar = sorted([itm.label for itm in dq.coll['CMORvar'].items])
         # If for some reason there are allowable CMOR var names that aren't in the data request software,
         # add them to l_CMORvar. The code below will skip rows that don't have a CMOR var name listed in l_CMORvar.
         
-    # load all spread sheets into dictionary d_gs, overwriting variables if an 
-    #   overwriting spreadsheet was used.
-    for filepath in l_filepath:
-        wb = xp.load_workbook(filepath, read_only=True, data_only=True)
-        print 'Loaded spreadsheet: ' + filepath
+    # load each spreadsheets into dictionary var_tables, copying and overriding data from dictionary for
+    # source id = 'override_id'.
+    for workbook_info in google_sheet_lst:
+        source_id = workbook_info['source_id']
+        print("Populating dictionary for {}".format(source_id))
 
-        l_miptable = wb.sheetnames	# each sheet in the spreadsheet represents a MIP table
-        for miptable in l_miptable:
-            if miptable not in d_gs:
-                d_gs[miptable] = {}
+        #===========================
+        # initiate nested dictionary
+        #===========================
+        if 'override_id' in workbook_info:
+            # copy dictionary for override_id
+            override_id     = workbook_info['override_id']
+            try:
+                var_tables[source_id] = var_tables[override_id]
+            except KeyError as exc:
+                print('Trying to build {} dictionary from {} dictionary, yet the latter hasnt been created!'.format(source_id,override_id))
+                print('Make sure the dictionary for {} gets created FIRST'.format(override_id))
+                print('exiting....')
+                sys.exit(1)
+        else:
+            # initiate empty dictionary
+            var_tables[source_id] = {}
 
-            ws = wb[miptable]
+        #============================
+        # load contents of work book
+        #============================
+        filepath = workbook_info['long_filepath']
+        workbook = xp.load_workbook(filepath, read_only=True, data_only=True)
+        print('Loaded spreadsheet: {}'.format(filepath))
+
+        #==================================================
+        # Loop over sheets and create nested dicts for each,
+        #   storing them in var_tables[source_id]
+        #==================================================
+        miptables = workbook.sheetnames
+        for miptable in miptables:
+            # initiate dictionary
+            if miptable not in var_tables[source_id]:
+                var_tables[source_id][miptable] = {}
+
             
             # Read contents of the sheet into a list of lists (like a 2D matrix).
-            row = []
-            for k,r in enumerate(ws.rows):
+            worksheet = workbook[miptable]
+            rows = []
+            for k,r in enumerate(worksheet.rows):
                 col = [c.value for c in r]
-                row += [col]
+                rows.append(col)
             
-            col0 = row[0]	# get column headers
+            # translate rows into dictionaries for each row
+            col_headers = rows[0]	# get column headers
             p_CMORvar = 'CMOR Name'
-            #m_CMORvar = col0.index(p_CMORvar)  # index of column that contains the CMOR variable name
-            ld = []
-            for col in row:
-                if col == col0: continue  # skip the column headers (they can occur more than once)
-                if len(col) < len(col0): continue # skip the row if it has too few columns
-                d = {s : col[k] for k,s in enumerate(col0)}
-                ld += [d]
+            var_dict_lst = []
+            for row in rows:
+                # skip column headers, which can appear more than once, and rows with too few columns
+                if row == col_headers: continue
+                if len(row) < len(col_headers): continue
+
+                # build dictionary for each row, keyed off column headers
+                var_dict = {s : row[k] for k,s in enumerate(col_headers)}
+                var_dict_lst.append(var_dict)
                         
-            # Populate the d_gs[miptable] dict.
-            for d in ld:
-            #for k,d in enumerate(ld):
-                v = d[p_CMORvar]
+            # store each variable dictionary in the nested dictionary, var_tables
+            for var_dict in var_dict_lst:
+                var = var_dict[p_CMORvar]
                 
                 # Handle the possible case of entries like 'DREQ: hurs, TWIKI: rhs'
                 s0 = 'DREQ:'
-                if v.startswith(s0):
-                    v = v.strip(s0).strip()
-                    v = v.split(',')[0]
+                if var.startswith(s0):
+                    var = var.strip(s0).strip()
+                    var = var.split(',')[0]
                 else:
-                    assert s0 not in v	# make sure not to miss a case of this
+                    assert s0 not in var, "{} should not be in the var name".format(s0) # make sure not to miss a case of this
                     
                 if use_dreqPy:
-                    if v not in l_CMORvar:
-                        #print ' '*20, miptable, v
+                    if var not in l_CMORvar:
+                        #print ' '*20, miptable, var
                         continue
-                if v in d_gs[miptable]: 
-                    print 'Warning: overwriting CMOR variable ' + v + ' in MIP table ' + miptable
-                d_gs[miptable][v] = d
+                if var in var_tables[source_id][miptable]: 
+                    print('Warning: overwriting CMOR variable {} in MIP table {}'.format(var,miptable))
+                var_tables[source_id][miptable][var] = var_dict
                 
                 if json_column_sort:
-                    d_gs[miptable][v] = make_odict(d, col0)
+                    var_tables[source_id][miptable][var] = make_odict(var_dict, col_headers)
 
-        # delete spreadsheets if desired						
+        #==============================
+        # delete spreadsheet if desired						
+        #==============================
         if delete_ss:
             print("Wrote {} into dictionary.. \n\t .. deleting xlsx file".format(filepath))
             os.remove(filepath)
     
-    # write dictionary to JSON files
-    if not os.path.isdir(variable_dir): 
-        os.makedirs(variable_dir)
-        os.chmod(variable_dir, 0755)
-    
-    l_miptable = sorted( d_gs.keys(), key=str.lower )
-    
-    for miptable in l_miptable:
-        jsonfile = 'CMIP6_' + miptable + '.json'
-        filepath = os.path.join(variable_dir, jsonfile)
+        #===============================
+        # write dictionary to JSON files
+        #===============================
+        # check that necessary directories exists
+        if not os.path.isdir(variable_dir): 
+            os.makedirs(variable_dir)
+            os.chmod(variable_dir, 0755)
+        source_id_dir = os.path.join(variable_dir,source_id)
+        if not os.path.isdir(source_id_dir):
+            os.makedirs(source_id_dir)
+            os.chmod(source_id_dir, 0755)
 
-        if add_json_metadata:
-            # Include info about where the json contents came from
-            s = '_metadata_'
-            assert s not in d_gs[miptable]
-            source_files = " ".join([ os.path.basename(f) for f in l_filepath ])
-            d = {
-                'Source file' 		: source_files
-            ,	'MIP table'			: miptable
-            }
-            d_gs[miptable][s] = d
+        # write each mip table to a different file
+        miptables = sorted( var_tables[source_id].keys(), key=str.lower )
+        for miptable in miptables:
+            jsonfile = 'CMIP6_{}.json'.format(miptable)
+            filepath = os.path.join(source_id_dir, jsonfile)
 
-        sort_keys = True
-        if json_column_sort:
-            d_gs[miptable] = make_odict( d_gs[miptable], sorted(d_gs[miptable].keys()) )
-            sort_keys = False
-            # If input is an ordered dict, need to turn off alphabetical sorting (the sort_keys=True option) to preserve the order that's already specified in the dict. 
-        
-        with open(filepath, 'w') as f:
-            #json.dump(d_gs[miptable], f, indent=2)
-            w = json.dumps(d_gs[miptable], indent=2, sort_keys=sort_keys)			
-            f.write(w)
-            os.chmod(filepath, 0744)
-            print 'Wrote output file: ' + filepath
+            if add_json_metadata:
+                # Include info about where the json contents came from
+                metadata_key = '_metadata_'
 
-        if not True:
-            # testing that I can reload the json file and get the same info back
-            with open(filepath, 'r') as f:
-                d = json.load(f)
-                print 'Loaded json file: ' + filepath
-                assert d == d_gs[miptable]
+                # ensure we aren't overwriting a metadata field from the CMIP6 tables
+                #   - this likely isn't needed.. we'd likely know if they added this field.
+                if not 'override_id' in workbook_info:
+                    assert metadata_key not in var_tables[source_id][miptable]
+
+                # get source file list
+                source_files = os.path.basename(workbook_info['long_filepath'])
+                if 'override_id' in workbook_info: 
+                    #=======================
+                    # NOTE: it is possible that this table wasn't in the override_id's dictionary
+                    #=======================
+                    try:
+                        add_src_files = var_tables[override_id][miptable][metadata_key]['Source file']
+                    except KeyError as exc:
+                        print(var_tables[override_id][miptable])
+                        sys.exit(1)
+                    source_files  += " {}".format(add_src_files)
+
+                # create meta data dictionary and store
+                d = {
+                    'Source file'   : source_files,
+                    'MIP table'     : miptable
+                }
+                var_tables[source_id][miptable][metadata_key] = d
+
+            sort_keys = True
+            if json_column_sort:
+                var_tables[source_id][miptable] = make_odict( var_tables[source_id][miptable], sorted(var_tables[source_id][miptable].keys()) )
+                sort_keys = False
+                # If input is an ordered dict, need to turn off alphabetical sorting (the sort_keys=True option) to preserve the order that's already specified in the dict. 
+            
+            with open(filepath, 'w') as f:
+                w = json.dumps(var_tables[source_id][miptable], indent=2, sort_keys=sort_keys)			
+                f.write(w)
+                os.chmod(filepath, 0744)
+                print 'Wrote output file: ' + filepath
+
+            if not True:
+                # testing that I can reload the json file and get the same info back
+                with open(filepath, 'r') as f:
+                    d = json.load(f)
+                    print 'Loaded json file: ' + filepath
+                    assert d == var_tables[miptable]
