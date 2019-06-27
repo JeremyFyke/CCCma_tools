@@ -144,9 +144,12 @@ if export_sheet_as_json:
         #===========================
         # initiate nested dictionary
         #===========================
+        # assume that we aren't overriding anything
+        is_override = False 
         if 'override_id' in workbook_info:
-            # copy dictionary for override_id
-            override_id     = workbook_info['override_id']
+            is_override = True
+            # copy dictionary from override_id
+            override_id = workbook_info['override_id']
             try:
                 var_tables[source_id] = var_tables[override_id]
             except KeyError as exc:
@@ -154,6 +157,11 @@ if export_sheet_as_json:
                 print('Make sure the dictionary for {} gets created FIRST'.format(override_id))
                 print('exiting....')
                 sys.exit(1)
+
+            # create override info dictionary 
+            override_info = { 'override source' : override_id,
+                              'override vars'   : [],
+                              'new vars'        : [] }
         else:
             # initiate empty dictionary
             var_tables[source_id] = {}
@@ -174,31 +182,30 @@ if export_sheet_as_json:
             # initiate dictionary
             if miptable not in var_tables[source_id]:
                 var_tables[source_id][miptable] = {}
-
             
             # Read contents of the sheet into a list of lists (like a 2D matrix).
             worksheet = workbook[miptable]
-            rows = []
+            wrksht_rows = []
             for k,r in enumerate(worksheet.rows):
                 col = [c.value for c in r]
-                rows.append(col)
+                wrksht_rows.append(col)
             
-            # translate rows into dictionaries for each row
-            col_headers = rows[0]	# get column headers
-            p_CMORvar = 'CMOR Name'
-            var_dict_lst = []
-            for row in rows:
+            # translate worksheet rows into dictionaries
+            col_headers  = wrksht_rows[0]
+            p_CMORvar    = 'CMOR Name'
+            wrksht_var_dicts = []
+            for row in wrksht_rows:
                 # skip column headers, which can appear more than once, and rows with too few columns
                 if row == col_headers: continue
                 if len(row) < len(col_headers): continue
 
                 # build dictionary for each row, keyed off column headers
-                var_dict = {s : row[k] for k,s in enumerate(col_headers)}
-                var_dict_lst.append(var_dict)
+                wrksht_var_dict = {s : row[k] for k,s in enumerate(col_headers)}
+                wrksht_var_dicts.append(wrksht_var_dict)
                         
             # store each variable dictionary in the nested dictionary, var_tables
-            for var_dict in var_dict_lst:
-                var = var_dict[p_CMORvar]
+            for wrksht_var_dict in wrksht_var_dicts:
+                var = wrksht_var_dict[p_CMORvar]
                 
                 # Handle the possible case of entries like 'DREQ: hurs, TWIKI: rhs'
                 s0 = 'DREQ:'
@@ -206,18 +213,26 @@ if export_sheet_as_json:
                     var = var.strip(s0).strip()
                     var = var.split(',')[0]
                 else:
-                    assert s0 not in var, "{} should not be in the var name".format(s0) # make sure not to miss a case of this
+                    # make sure not to miss a case of this
+                    assert s0 not in var, "{} should not be in the var name".format(s0)
                     
                 if use_dreqPy:
                     if var not in l_CMORvar:
                         #print ' '*20, miptable, var
                         continue
-                if var in var_tables[source_id][miptable]: 
-                    print('Warning: overwriting CMOR variable {} in MIP table {}'.format(var,miptable))
-                var_tables[source_id][miptable][var] = var_dict
+
+                if is_override: 
+                    if var in var_tables[source_id][miptable]: 
+                        print('Warning: overwriting CMOR variable {} in MIP table {}'.format(var,miptable))
+                        override_info['override vars'].append("{}-{}".format(var,miptable))
+                    else:
+                        # this is a variable unique to the override tables
+                        override_info['new vars'].append("{}-{}".format(var,miptable))
                 
                 if json_column_sort:
-                    var_tables[source_id][miptable][var] = make_odict(var_dict, col_headers)
+                    var_tables[source_id][miptable][var] = make_odict(wrksht_var_dict, col_headers)
+                else:
+                    var_tables[source_id][miptable][var] = wrksht_var_dict
 
         #==============================
         # delete spreadsheet if desired						
@@ -250,12 +265,13 @@ if export_sheet_as_json:
 
                 # ensure we aren't overwriting a metadata field from the CMIP6 tables
                 #   - this likely isn't needed.. we'd likely know if they added this field.
-                if not 'override_id' in workbook_info:
+                if not is_override:
+                    # this would always be true for override tables
                     assert metadata_key not in var_tables[source_id][miptable]
 
                 # get source file list
                 source_files = os.path.basename(workbook_info['long_filepath'])
-                if 'override_id' in workbook_info: 
+                if is_override: 
                     #=======================
                     # NOTE: it is possible that this table wasn't in the override_id's dictionary
                     #=======================
@@ -280,14 +296,22 @@ if export_sheet_as_json:
                 # If input is an ordered dict, need to turn off alphabetical sorting (the sort_keys=True option) to preserve the order that's already specified in the dict. 
             
             with open(filepath, 'w') as f:
-                w = json.dumps(var_tables[source_id][miptable], indent=2, sort_keys=sort_keys)			
+                w = json.dumps(var_tables[source_id][miptable], indent=2, sort_keys=sort_keys)
                 f.write(w)
                 os.chmod(filepath, 0744)
-                print 'Wrote output file: ' + filepath
+                print('Wrote output file: ' + filepath)
 
             if not True:
                 # testing that I can reload the json file and get the same info back
                 with open(filepath, 'r') as f:
                     d = json.load(f)
-                    print 'Loaded json file: ' + filepath
+                    print('Loaded json file: ' + filepath)
                     assert d == var_tables[miptable]
+
+        # write out override info file if necessary
+        if is_override: 
+            filepath = os.path.join(source_id_dir,'override_info.json')
+            with open(filepath, 'w') as f:
+                json_str = json.dumps(override_info, indent=2)
+                f.write(json_str)
+            
