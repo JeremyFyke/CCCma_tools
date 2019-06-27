@@ -108,15 +108,13 @@ fi
 
 build_CanNEMO(){
   [ -z "$BUILD_NEMO" ]  && bail "build_CanNEMO: BUILD_NEMO is not defined"
-  [ -z "$nemo_ver" ]    && bail "build_CanNEMO: nemo_ver is not defined"
   [ -z "$NEMOSRC" ]     && bail "build_CanNEMO: NEMOSRC is not defined"
   [ -z "$nemo_exec" ]   && bail "build_CanNEMO: nemo_exec is not defined"
   # Remove any trailing underscore on nemo_exec
   [ -z "$nemo_arch" ]   && bail "build_CanNEMO: nemo_arch is not defined"
   nemo_exec=${nemo_exec%_}
   [ -z "$nemo_config" ] && bail "build_CanNEMO: nemo_config is not defined"
-  [ -z "$cancpl_ver" ]  && bail "build_CanNEMO: cancpl_ver is not defined"
-  [ -z "$cancpl_repo" ] && bail "build_CanNEMO: cancpl_repo is not defined"
+  [ -z "$CPLRSRC" ]     && bail "build_CanNEMO: CPLRSRC is not defined"
   [ -z "$build_dir" ]   && bail "build_CanNEMO: build_dir is not defined"
   mkdir -p $build_dir
 
@@ -129,7 +127,7 @@ build_CanNEMO(){
   # Build NEMO based on srcpath - i.e. cp from path, dont extract from repo
   $BUILD_NEMO -k -s srcpath=$NEMOSRC exec=$nemo_exec arch=$nemo_arch   \
               refcfg=$nemo_config cfg=$nemo_config                  \
-              cancpl_ver=$cancpl_ver cancpl_repo=$cancpl_repo       \
+              cancpl_repo=$cancpl_repo       \
               $nemo_build_opts 
 
 }
@@ -607,7 +605,7 @@ TOOLSSRC=$canesm_root/CCCma_tools
 
 [ -d $AGCMSRC ]  || bail "$AGCMSRC is not a directory"
 [ -d $DIAGSRC ]  || bail "$DIAGSRC is not a directory"
-[ -d $CPLSRC ]   || bail "$CPLSRC is not a directory"
+[ -d $CPLRSRC ]   || bail "$CPLRSRC is not a directory"
 [ -d $NEMOSRC ]  || bail "$NEMOSRC is not a directory"
 [ -d $TOOLSSRC ] || bail "$TOOLSSRC is not a directory"
 
@@ -703,7 +701,7 @@ fi
 cd $true_build_dir
 
 # Create a link to the coupler preprocessor include file
-[ -s $CPLSRC/src/drivers/cpl_cppdefs ] && ln -s $CPLSRC/src/drivers/cpl_cppdefs
+[ -s $CPLRSRC/src/drivers/cpl_cppdefs ] && ln -s $CPLRSRC/src/drivers/cpl_cppdefs
 
 # Define/append MAIN and TARGET lists
 
@@ -820,8 +818,8 @@ fi
 # Identify the path to the coupler source code
 if [ $build_coupler -eq 1 ]; then
   # If the coupler executable is to be create then include the drivers subdir
-  echo "$(readlink -f $CPLSRC/src/comm 2>/dev/null)"    >> $path_list_file
-  echo "$(readlink -f $CPLSRC/src/drivers 2>/dev/null)" >> $path_list_file
+  echo "$(readlink -f $CPLRSRC/src/comm 2>/dev/null)"    >> $path_list_file
+  echo "$(readlink -f $CPLRSRC/src/drivers 2>/dev/null)" >> $path_list_file
   if [ $build_agcm -eq 0 ]; then
     # Add the lsmod dir only if it was not already added above
     echo "$AGCMSRC/lsmod/agcm/gcm18" >> $path_list_file
@@ -836,7 +834,7 @@ if [ $build_coupler -eq 1 ]; then
 else
   if [ $build_agcm -eq 1 ]; then
     # Include only the common code subdir from the coupler
-    echo "$(readlink -f $CPLSRC/src/comm 2>/dev/null)" >> $path_list_file
+    echo "$(readlink -f $CPLRSRC/src/comm 2>/dev/null)" >> $path_list_file
   fi
 fi
 
