@@ -927,16 +927,7 @@ if [ $build_coupler -eq 1 ]; then
   [ -z "$cancpl_exec" ] && setTargetPfx
   #cancpl_exec=${cancpl_exec:=${target_pfx:-mc_${runid}_${year}_m${mon}_}}cpl.exe
   cancpl_exec=${cancpl_exec:-mc_${runid}_${year_restart}_m${mon_restart}_cpl.exe}
-###  if [ -z "$cancpl_exec" ]; then
-###    # There is no user supplied value ... define here
-###    if [ -n "$target_pfx" ]; then
-###      cancpl_exec="${target_pfx}cpl.exe"
-###    elif [ -n "$runid" -a -n "$year" -a -n "$mon" ]; then
-###      cancpl_exec=mc_${runid}_${year}_m${mon}_cpl.exe
-###    else
-###      cancpl_exec="cpl_main"
-###    fi
-###  fi
+
   TARGETS[${#TARGETS[*]}]=$cancpl_exec
 fi
 
@@ -948,16 +939,7 @@ if [ $build_agcm -eq 1 ]; then
   [ -z "$canam_exec" ] && setTargetPfx
   #canam_exec=${canam_exec:=${target_pfx:-mc_${runid}_${year_restart}_m${mon_restart}_}}ab
   canam_exec=${canam_exec:-mc_${runid}_${year_restart}_m${mon_restart}_ab}
-###  if [ -z "$canam_exec" ]; then
-###    # There is no user supplied value ... define here
-###    if [ -n "$target_pfx" ]; then
-###      canam_exec=${target_pfx}ab
-###    elif [ -n "$runid" -a -n "$year" -a -n "$mon" ]; then
-###      canam_exec=mc_${runid}_${year}_m${mon}_ab
-###    else
-###      canam_exec=AB
-###    fi
-###  fi
+
   #echo "canam_exec", $canam_exec
   TARGETS[${#TARGETS[*]}]=$canam_exec
 fi
@@ -1170,34 +1152,7 @@ if [ $create_makefile_only -ne 1 ]; then
         save $target $target
       fi
     done
-    #if [ $save_exec -eq 1 ]; then
-    #  echo "build-exe: Build targets saved and copied to ${install_dir}: $copied_list" | tee -a $build_info
-    #else
-    #  echo "build-exe: Build targets copied to ${install_dir}: $copied_list" | tee -a $build_info
-    #fi
 
-###    if [ $save_exec -eq 1 ]; then
-###      # Also save targets if they exist
-###save_exe() {
-###  # usage: save_exe file_pattern [file_pattern ...]
-###  [ -z "$1" ] && bail "save_exe: A component model ID (e.g. cpl, agcm, nemo) is expected on the command line"
-###  mID=$1
-###  shift
-###  [ -z "$1" ] && bail "save_exe: A file name pattern is expected on the command line"
-###  fnpatt="$*"
-###  echo "build-exe::save_exe: fnpatt=$fnpatt"
-###  found_file=`(ls -1 $fnpatt || : ) 2>/dev/null`
-###  echo "build-exe::save_exe: found_file=$found_file"
-###  if [ -n "$found_file" ]; then
-###    for exe in ${found_file}; do
-###      echo "build-exe::save_exe: $mID exe = $exe"
-###      # break # Only use the first word in the list
-###    done
-###  fi
-###}
-###      fnpatt=$true_build_dir'/*cpl.exe*'
-###      save_exe cpl $fnpatt
-###    fi
     echo "build-exe: Build info file: $build_info"
     echo "build-exe: Build directory remains in $build_dir"
     exit
