@@ -127,7 +127,7 @@ build_CanNEMO(){
   # Build NEMO based on srcpath - i.e. cp from path, dont extract from repo
   $BUILD_NEMO -k -s srcpath=$NEMOSRC exec=$nemo_exec arch=$nemo_arch   \
               refcfg=$nemo_config cfg=$nemo_config                  \
-              cancpl_repo=$cancpl_repo       \
+              cancpl_repo=$CPLRSRC       \
               $nemo_build_opts 
 
 }
