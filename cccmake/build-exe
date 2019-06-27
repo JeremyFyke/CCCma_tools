@@ -31,10 +31,8 @@
 #                                   $canesm_root/CanCPL
 #                                   $canesm_root/CanDIAG
 #                                   $canesm_root/CanNEMO
+#                                   $canesm_root/CCCma_tools
 #                               with each subdir containing source code for the corresponding model component
-#   canesm_ver=STRING        ...the source version associated with canesm_root
-#   super_repo=DIR           ...a user supplied git repo containing all source dirs as submodules
-#   super_ver=STRING         ...the source version associated with super_repo
 #   build_dir=DIR            ...the directory in which the build will take place
 #   progs=LIST               ...A white space separated list of files that contain "main" programs
 #                               This is in addition to those implied by the -a, -c, -d or -n options
@@ -45,16 +43,6 @@
 #   nemo_add_cpp_keys=STRING ...cpp keys to add for this nemo configuration
 #   nemo_del_cpp_keys=STRING ...cpp keys to remove for this nemo configuration
 #
-# Depreciated definitions
-#   canam_repo=DIR     ...a user supplied git repo to use for CanAM source
-#   canam_ver=STRING   ...the version of the CanAM source to use for this build
-#   candiag_repo=DIR   ...a user supplied git repo to use for CanDIAG source
-#   candiag_ver=STRING ...the version of the CanDIAG source to use for this build
-#   cancpl_repo=DIR    ...a user supplied git repo to use for CanCPL source
-#   cancpl_ver=STRING  ...the version of the CanCPL source to use for this build
-#   nemo_repo=DIR      ...a user supplied git repo to use for NEMO source
-#   nemo_ver=STRING    ...the version of the NEMO source to use for this build
-#
 # Examples:
 #  To compile the coupler with version and repo location defined by the variables
 #  cancpl_repo and cancpl_ver that are found in the model string use
@@ -64,10 +52,6 @@
 #  canam_repo, canam_ver, candiag_repo and candiag_ver found in the model string use
 #    build-exe -a my_model_job
 #
-#  To compile the AGCM using the latest version of the CanAM branch "feature-this"
-#  and the latest version of the CanDIAG branch "feature-that" from the default
-#  repository locations on gitlab use
-#    build-exe -a canam_ver=feature-this candiag_ver=feature-that my_model_job
 #
 ########################################################################
 #
@@ -169,28 +153,8 @@ model_job=''
 #   $canesm_root/CanNEMO
 # with each subdir containing source code for the corresponding model component
 canesm_root=''
-canesm_ver=HEAD
 
-# The default location of the super repository containing all model source code
-super_repo=git@gitlab.science.gc.ca:CanESM/CanESM5.git
-super_ver=HEAD
-
-# The default location of the repository containing AGCM model source code
-canam_repo=git@gitlab.science.gc.ca:CanESM/CanAM.git
-canam_ver=HEAD
-
-# The default location of the repository containing AGCM diagnostic source code
-candiag_repo=git@gitlab.science.gc.ca:CanESM/CanDiag.git
-candiag_ver=HEAD
-
-# The default location of the repository containing coupler source code
-cancpl_repo=git@gitlab.science.gc.ca:CanESM/CanCPL.git
-cancpl_ver=HEAD
-
-# The default location of the repository containing NEMO source code
-# and definitions for other nemo related variables
-nemo_repo=git@gitlab.science.gc.ca:CanESM/CanNEMO.git
-nemo_ver=HEAD
+# default nemo settings
 nemo_config=${nemo_config:=CCC_CANCPL_ORCA1_LIM_CMOC}
 nemo_arch=xlf_aix-cancpl
 [ -z "$nemo_exec" ] && nemo_exec=dev_ccc_cancpl_orca1_lim.exe
@@ -307,19 +271,8 @@ for arg in "$@"; do
          eval sbu_${var}=1
          case $var in
            canesm_root)       ;;
-           canesm_ver)        ;;
-           super_ver)         ;;
-           super_repo)        ;;
-           canam_ver)         ;;
-           canam_repo)        ;;
            canam_exec)        ;;
-           candiag_ver)       ;;
-           candiag_repo)      ;;
-           cancpl_ver)        ;;
-           cancpl_repo)       ;;
            cancpl_exec)       ;;
-           nemo_ver)          ;;
-           nemo_repo)         ;;
            nemo_exec)         ;;
            nemo_add_cpp_keys) ;; 
            nemo_del_cpp_keys) ;; 
@@ -356,6 +309,12 @@ done
 
 [ -z "$model_job" ] &&
     usage -e "A file containing the model job string must be supplied on the command line"
+
+[ -z "$canesm_root" ] &&
+    usage -e  "build-exe: the CanESM source directory must be given at the command line! (i.e. 'canesm_root=SOURCE_DIR')"
+
+# get full path to code source directory
+canesm_root=$(readlink -f $canesm_root 2>/dev/null)
 
 if [ $build_diagnostics -eq 1 ]; then
   # Building diags will break a parallel make
@@ -543,14 +502,6 @@ for var in $vlist; do
   fi
 done
 
-# Verify that repo and version information about all the required source is avaliable
-[ -z "$canam_repo" ]   && bail "A definition for canam_repo is required."
-[ -z "$canam_ver" ]    && bail "A definition for canam_ver is required."
-[ -z "$candiag_repo" ] && bail "A definition for candiag_repo is required."
-[ -z "$candiag_ver" ]  && bail "A definition for candiag_ver is required."
-[ -z "$cancpl_repo" ]  && bail "A definition for cancpl_repo is required."
-[ -z "$cancpl_ver" ]   && bail "A definition for cancpl_ver is required."
-
 if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
   # Define fortran compiler and options used on the xc40
   xc40_compiler=${xc40_compiler:=intel}
@@ -633,201 +584,54 @@ if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
 fi
 
 #===============================================================================
-#=== Clone the source repositories and checkout required revisions
+#=== Check main source directory and store repos and commits for logging
 #===============================================================================
 
 # Change back to the root build directory where all source dirs will live
 cd $build_dir
 
-if [ -n "$canesm_root" ]; then
-  # The source tree has already been created elsewhere and it exists below $canesm_root
+echo "build-exe: Looking for source code in $canesm_root"
 
-  echo "build-exe: Looking for source code in $canesm_root"
+# Log the CanESM commit
+CANESM_COMMIT=$(cd $canesm_root; git rev-parse HEAD) || bail "$canesm_root is not a repository!" 
 
-  # Verify that the requested commit exists in the CanESM repo and convert it to a full sha1 checksum if it does exist
-  [ -z "$canesm_ver" ] && { canesm_ver=HEAD; echo "using canesm_ver = $canesm_ver"; }
-  check_ver=$(cd $canesm_root; git rev-parse $canesm_ver) || bail "$canesm_ver is not a commit in $canesm_root"
-  canesm_ver=$check_ver
+# Define a string containing CanESM commit info to incorporate into executable names below
+exetag=${CANESM_COMMIT:0:8}
 
-  # Define a string containing CanESM commit info to incorporate into executable names below
-  exetag=${canesm_ver:0:8}
+# Define the full pathname of directories containing relevant source repos
+AGCMSRC=$canesm_root/CanAM
+DIAGSRC=$canesm_root/CanDIAG
+CPLRSRC=$canesm_root/CanCPL
+NEMOSRC=$canesm_root/CanNEMO
+TOOLSSRC=$canesm_root/CCCma_tools
 
-  # Define the full pathname of directories containing relevant source repos
-  AGCMSRC=$canesm_root/CanAM
-  DIAGSRC=$canesm_root/CanDIAG
-  CPLSRC=$canesm_root/CanCPL
-  NEMOSRC=$canesm_root/CanNEMO
+[ -d $AGCMSRC ]  || bail "$AGCMSRC is not a directory"
+[ -d $DIAGSRC ]  || bail "$DIAGSRC is not a directory"
+[ -d $CPLSRC ]   || bail "$CPLSRC is not a directory"
+[ -d $NEMOSRC ]  || bail "$NEMOSRC is not a directory"
+[ -d $TOOLSSRC ] || bail "$TOOLSSRC is not a directory"
 
-  [ -d $AGCMSRC ] || bail "$AGCMSRC is not a directory"
-  [ -d $DIAGSRC ] || bail "$DIAGSRC is not a directory"
-  [ -d $CPLSRC ]  || bail "$CPLSRC is not a directory"
-  [ -d $NEMOSRC ] || bail "$NEMOSRC is not a directory"
+# get commits from sub repos
+AGCM_COMMIT=$(cd $AGCMSRC; git rev-parse HEAD) || bail "$AGCMSRC is not a repository!"
+DIAG_COMMIT=$(cd $DIAGSRC; git rev-parse HEAD) || bail "$DIAGSRC is not a repository!"
+CPLR_COMMIT=$(cd $CPLRSRC; git rev-parse HEAD) || bail "$CPLRSRC is not a repository!"
+NEMO_COMMIT=$(cd $NEMOSRC; git rev-parse HEAD) || bail "$NEMOSRC is not a repository!"
+TOOLS_COMMIT=$(cd $TOOLSSRC; git rev-parse HEAD) || bail "$TOOLSSRC is not a repository!"
 
-elif [ -n "$super_repo" ]; then
-  # Clone a repo that contains all source dirs as submodules
-
-  [ -z "$super_ver" ] && bail "super_ver must be defined when using repo: $super_repo"
-
-  SUPERSRC=$build_dir/CanESM
-  git clone --quiet $super_repo $SUPERSRC || bail "Unable to clone $super_repo"
-
-  # Change to the cloned repo and checkout desired revision
-  cd $SUPERSRC
-  git checkout $super_ver ||
-      bail "Unable to check out revision $super_ver from $super_repo"
-  echo "build-exe: Checked out revision $super_ver from $super_repo"
-
-  # Update submodules
-  git submodule update --init --recursive || bail "Problem updating submodules"
-
-  # Return to the build directory
-  cd $build_dir
-
-  # Define the full pathname of directories containing relevant source repos
-  AGCMSRC=$SUPERSRC/CanAM
-  DIAGSRC=$SUPERSRC/CanDIAG
-  CPLSRC=$SUPERSRC/CanCPL
-  NEMOSRC=$SUPERSRC/CanNEMO
-
-  [ -d $AGCMSRC ] || bail "$AGCMSRC is not a directory"
-  [ -d $DIAGSRC ] || bail "$DIAGSRC is not a directory"
-  [ -d $CPLSRC ]  || bail "$CPLSRC is not a directory"
-  [ -d $NEMOSRC ] || bail "$NEMOSRC is not a directory"
-
-else
-  # Define the full pathname of directories into which source repos will be cloned
-  AGCMSRC=$build_dir/CanAM_src
-  DIAGSRC=$build_dir/CanDIAG_src
-  CPLSRC=$build_dir/CanCPL_src
-
-  #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-  #=#=#=#=# Clone the DIAG source repo #=#=#=#=#
-  #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-
-  # Clone the diagnostics repository and checkout the desired revision
-  # Create the DIAG source directory
-  # mkdir -p -m 755 $DIAGSRC || bail "Unable to create DIAG source directory $DIAGSRC"
-  git clone --quiet $candiag_repo $DIAGSRC || bail "Unable to clone $candiag_repo"
-
-  # Change to the cloned repo and check out the desired revision
-  cd $DIAGSRC
-  git checkout --quiet $candiag_ver ||
-      bail "Unable to check out revision $candiag_ver from $candiag_repo"
-  echo "build-exe: Checked out revision $candiag_ver from $candiag_repo"
-
-  # Define variables to contain info about the location and commit of the DIAG repo
-  DIAG_REPO=$candiag_repo
-  DIAG_COMMIT=$(git rev-parse $candiag_ver)
-  echo "build-exe: ==========================================================="
-  echo "build-exe: DIAG_REPO=$DIAG_REPO"
-  echo "build-exe: DIAG_COMMIT=$DIAG_COMMIT"
-  echo "build-exe: ==========================================================="
-
-  echo " " >> $build_info
-  echo "using CanDIAG version $candiag_ver from $candiag_repo" >> $build_info
-  echo "      version $candiag_ver is commit $DIAG_COMMIT"     >> $build_info
-
-  # Return to the build directory
-  cd $build_dir
-
-  #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-  #=#=#=#=# Clone the AGCM source repo #=#=#=#=#
-  #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-
-  # Clone the AGCM source repository and checkout the desired revision
-  # Create the AGCM source directory
-  # mkdir -p -m 755 $AGCMSRC || bail "Unable to create AGCM source directory $AGCMSRC"
-  git clone --quiet $canam_repo $AGCMSRC || bail "Unable to clone $canam_repo"
-  cd $AGCMSRC
-  git checkout --quiet $canam_ver ||
-      bail "Unable to check out revision $canam_ver from $canam_repo"
-  echo "build-exe: Checked out revision $canam_ver from $canam_repo"
-
-  # Get rid of any .* files in AGCMSRC, this is just annoying dead weight
-  # find $AGCMSRC -type f -name '.*' -exec rm -f {} \;
-
-  # Define variables to contain info about the location and commit of the AGCM repo
-  AGCM_REPO=$canam_repo
-  AGCM_COMMIT=$(git rev-parse $canam_ver)
-  echo "build-exe: ==========================================================="
-  echo "build-exe: AGCM_REPO=$AGCM_REPO"
-  echo "build-exe: AGCM_COMMIT=$AGCM_COMMIT"
-  echo "build-exe: ==========================================================="
-
-  echo " " >> $build_info
-  echo "using CanAM version $canam_ver from $canam_repo" >> $build_info
-  echo "      version $canam_ver is commit $AGCM_COMMIT" >> $build_info
-
-  # Return to the build directory
-  cd $build_dir
-
-  #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-  #=#=#=#=# Clone the coupler source repo #=#=#=#=#
-  #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-
-  # Clone the coupler source repository and checkout the desired revision
-  git clone --quiet $cancpl_repo $CPLSRC || bail "Unable to clone $cancpl_repo"
-  cd $CPLSRC
-  git checkout --quiet $cancpl_ver ||
-      bail "Unable to check out revision $cancpl_ver from $cancpl_repo"
-  echo "build-exe: Checked out revision $cancpl_ver from $cancpl_repo"
-  echo " "  >> $build_info
-
-  # Define variables to contain info about the location and commit of the coupler repo
-  COUPLER_REPO=$cancpl_repo
-  COUPLER_COMMIT=$(git rev-parse $cancpl_ver)
-  echo "build-exe: ==========================================================="
-  echo "build-exe: COUPLER_REPO=$COUPLER_REPO"
-  echo "build-exe: COUPLER_COMMIT=$COUPLER_COMMIT"
-  echo "build-exe: ==========================================================="
-
-  echo " " >> $build_info
-  echo "using CanCPL version $cancpl_ver from $cancpl_repo"  >> $build_info
-  echo "      version $cancpl_ver is commit $COUPLER_COMMIT" >> $build_info
-  echo " "  >> $build_info
-
-  # Return to the build directory
-  cd $build_dir
-fi
-
-# Reset the *_repo variables to point to the cloned dirs created above
-# Do not do this if a user supplied value was provided on the command line
-[ -z "$sbu_cancpl_repo" ]  && cancpl_repo=$CPLSRC
-[ -z "$sbu_canam_repo" ]   && canam_repo=$AGCMSRC
-[ -z "$sbu_candiag_repo" ] && candiag_repo=$DIAGSRC
-[ -z "$sbu_nemo_repo" ]    && nemo_repo=$NEMOSRC
-
-# These varialbes are used below with make
-COUPLER_REPO=$cancpl_repo
-COUPLER_COMMIT=$(cd ${cancpl_repo}; git rev-parse $cancpl_ver)
-
-echo "build-exe: ==========================================================="    | tee -a $build_info
-if [ -n "$canesm_root" ]; then
-  echo "build-exe: CANESM_REPO=$canesm_root"                                     | tee -a $build_info
-  echo "build-exe: CANESM_COMMIT=$(cd ${canesm_root}; git rev-parse $canesm_ver)"| tee -a $build_info
-fi
-echo "build-exe: COUPLER_REPO=$cancpl_repo"                                      | tee -a $build_info
-echo "build-exe: COUPLER_COMMIT=$(cd ${cancpl_repo}; git rev-parse $cancpl_ver)" | tee -a $build_info
-echo "build-exe: AGCM_REPO=$canam_repo"                                          | tee -a $build_info
-echo "build-exe: AGCM_COMMIT=$(cd ${canam_repo}; git rev-parse $canam_ver)"      | tee -a $build_info
-echo "build-exe: NEMO_REPO=$nemo_repo"                                           | tee -a $build_info
-echo "build-exe: NEMO_COMMIT=$(cd ${nemo_repo}; git rev-parse $nemo_ver)"        | tee -a $build_info
+# Log Commit Information
+echo "build-exe: ==========================================================="   | tee -a $build_info
+echo "build-exe: CANESM_SRC=$canesm_root"                                       | tee -a $build_info
+echo "build-exe: CANESM_COMMIT=$CANESM_COMMIT"                                  | tee -a $build_info
+echo "build-exe: COUPLER_COMMIT=$CPLR_COMMIT"                                   | tee -a $build_info
+echo "build-exe: AGCM_COMMIT=$AGCM_COMMIT"                                      | tee -a $build_info
+echo "build-exe: NEMO_COMMIT=$NEMO_COMMIT"                                      | tee -a $build_info
+echo "build-exe: TOOLS_COMMIT=$TOOLS_COMMIT"                                    | tee -a $build_info
 
 # Define a prefix to be used as part of the name for the targets
 # but only if no value for target_pfx was provided by the user
 [ -z "$sbu_target_pf" ] && setTargetPfx
-echo "build-exe: Using target_pfx=$target_pfx"                                   | tee -a $build_info
-echo "build-exe: ==========================================================="    | tee -a $build_info
-### if [ -z "$sbu_target_pfx" ]; then
-###   target_pfx=''
-###   if [ -n "$runid" -a -n "$year" -a -n "$mon" ]; then
-###     target_pfx=mc_${runid}_${year}_m${mon}_
-###   elif [ -n "$start" ]; then
-###     target_pfx=$start
-###   elif [ -n "$model" ]; then
-###     target_pfx=$model
-###   fi
-### fi
+echo "build-exe: Using target_pfx=$target_pfx"                                  | tee -a $build_info
+echo "build-exe: ==========================================================="   | tee -a $build_info
 
 #===============================================================================
 #=== Build NEMO
@@ -1115,8 +919,8 @@ fi
 if [ $create_makefile_only -ne 1 ]; then
   # Actually build the target
   echo "build-exe: Programs to be built in ${build_dir}:  ${MAINS[@]}"
-  make_opts+=" COUPLER_COMMIT_ID=$COUPLER_COMMIT"
-  make_opts+=" COUPLER_REPO_PATH=$COUPLER_REPO"
+  make_opts+=" COUPLER_COMMIT_ID=$CPLR_COMMIT"
+  make_opts+=" COUPLER_REPO_PATH=$CPLRSRC"
   [[ $verbose > 0 ]] && echo "build-exe: make_opts: $make_opts"
   echo " "  >> $build_info
   echo "make command: make $make_opts "  >> $build_info
