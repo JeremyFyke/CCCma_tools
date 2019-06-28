@@ -228,6 +228,15 @@
 
  vtaufile_type=2
 
+ # The "vtau_offset_year" offset year for the file with the stratospheric aerosols.
+ #
+ # vtau_offset_year  =   0 (default) read the forcing data for the same year as the model year
+ #                   =  +N read the forcing data for the year ($year + N)
+ #                   =  -N read the forcing data for the year ($year - N)
+ vtau_offset_year=0
+ # year_vtau_offset = $year + $vtau_offset_year
+ year_vtau_offset=`echo $year $vtau_offset_year | awk '{printf "%04d",$1+$2}'`
+
  # Transient volcanic aerosol optical depths from Sato et al (4 lat bands, monthly)
  # vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly
  # Transient volcanic aerosol optical depths from Vernier (4 lat bands, monthly)
@@ -698,8 +707,10 @@ couplermod="00000";
 
  # Namelists for NEMO IO
  # nemo_iodef=cancpl_orca1_lim_iodef.xml
+ # output_level is NEMO priority level of output variables
  # nemo_xmlio_server_def=cancpl_orca1_lim_xmlio_server.def
  nemo_iodef=''
+ output_level=''
  nemo_xmlio_server_def=''
 
  nemo_jpni=''

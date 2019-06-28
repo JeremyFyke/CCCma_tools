@@ -1,6 +1,6 @@
 #!/bin/bash
 #     keyword :: canesm_dump_diag
-# description :: Dump model diagnostic files.
+# description :: Dump AGCM diagnostic files.
 set -a
 . betapath2  # sets path for new package (required until old package is retired)
 
