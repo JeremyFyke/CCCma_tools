@@ -16,6 +16,8 @@ template_filename = 'conf_template_verification.yaml'
 run_params = {
 'run'                   : 'CanESM5',
 'experiment'            : 'historical',
+'run_info'              : 'nightly-build',
+'pycmor_version'        : 'pycmor-HEAD',
 'start_date'            : '2005-01',
 'end_date'              : '2005-12',
 'cmip6_verification'    : True,
