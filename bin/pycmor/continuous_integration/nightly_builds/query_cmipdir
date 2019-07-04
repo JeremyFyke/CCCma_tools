@@ -7,17 +7,24 @@ import pandas as pd
 import time
 import numpy as np
 import argparse
+import time
+from multiprocessing import Pool, cpu_count
+from contextlib import closing
 
-def get_data_frame(path):
+def get_conv_keys(path):
     """
-        Take in the given path and create a panda's dataframe of the data within it.
+        Take in the given path and create list of unique conversion ids for the files within it. 
+        The "conversion ids" are used to determine what type of data has been published and 
+        follows the following format {var}_{table}.
 
         Inputs:
             path (str) : path to search through
 
         Returns:
-            data_df (pandas.DataFrame) : dataframe containing information on the internal files
+            data (list of str) : list containing information on the internal files
     """
+    start_time = time.time()
+
     # Recursively walk the directory and build a list of all filenames
     # Split the filenames to get attributes like "table".
     data=[]
@@ -25,13 +32,18 @@ def get_data_frame(path):
         for root, dirs, filenames in os.walk(RP, topdown=True):         
             if filenames:
                 for filename in filenames:
-                    columns=filename.split('_')
-                    columns=[s.replace('.nc', '') for s in columns]
-                    nl=[filename] + columns + [root]
-                    data.append(nl)
+                    fields  = filename.split('_')
+                    var     = fields[0]
+                    table   = fields[1]
+                    model   = fields[2]
+                    conv_key = "{}-{}".format(var,table)
+                    data.append(conv_key)
 
-    data_df = pd.DataFrame(data, columns=['filename', 'variable', 'table', 'model', 'experiment', 'realization', 'grid', 'dates', 'path'])
-    return data_df
+    # get unique entires only
+    data = list(set(data))
+    exec_time = time.time() - start_time
+    print("Finished scanning through {} in {:.2f} seconds".format(path,exec_time))
+    return data
 
 def set_frozen(var_tab_pairs,stored_hash_file):
     """
@@ -90,16 +102,30 @@ if __name__ == "__main__":
         parser.error("--updt-frzn-status requireds a hashfile!")
 
     # This is top of the directory structure holding CMIP6 data
-    path_to_scan = args.directory
-    data_df = get_data_frame(path_to_scan)
+    root_to_scan = args.directory
+    
+    # get list of subdirectories
+    subdirs_to_scan = [ os.path.join(root_to_scan,subdir) for subdir in os.listdir(root_to_scan) ]
+    
+    # scan through each subdirectory in parallel, building a list of conv keys for each subdir
+    num_cpus    = cpu_count()
+    num_workers = len(subdirs_to_scan) if len(subdirs_to_scan) <= num_cpus else num_cpus
+    print("Scanning through {} directories with {} workers".format(len(subdirs_to_scan),num_workers))
+    with closing(Pool(num_workers)) as p:
+         tmp_conv_keys = p.map(get_conv_keys, subdirs_to_scan)
+
+    # flatten list of lists and remove duplicates
+    conv_keys = []
+    for sublist in tmp_conv_keys:
+        for conv_key in sublist:
+            conv_keys.append(conv_key)
+    conv_keys = list(set(conv_keys))
     
     if args.ls_vartab_pairs:
-        print(data_df[['variable', 'table']].drop_duplicates().to_string(index=False))
+        for conv_key in conv_keys: print(conv_key)
 
     if args.update_frzn_status:
-        tmp = data_df[['variable','table']].drop_duplicates().values.tolist() 
-        var_tab_pairs = [ "{}-{}".format(var,tab) for var,tab in tmp ]
-        updated_pairs = set_frozen(var_tab_pairs, args.hashfile)
+        updated_pairs = set_frozen(conv_keys, args.hashfile)
         
         # check for updates
         if updated_pairs:
