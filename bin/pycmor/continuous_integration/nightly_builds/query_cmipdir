@@ -7,6 +7,7 @@ import pandas as pd
 import time
 import numpy as np
 import argparse
+import sys
 
 def get_data_frame(path):
     """
@@ -33,25 +34,25 @@ def get_data_frame(path):
     data_df = pd.DataFrame(data, columns=['filename', 'variable', 'table', 'model', 'experiment', 'realization', 'grid', 'dates', 'path'])
     return data_df
 
-def set_frozen(var_tab_pairs,stored_hash_file):
+def set_frozen(conv_ids,stored_hash_file):
     """
-        Take in a list of var-tab pairs and set the frozen status for all matching keys in the given
+        Take in a list of conversion ids and set the frozen status for all matching keys in the given
         hash file to true.
 
         Inputs:
-            var_tab_pairs       (list of strs)  : list of var-table pairs, where each entry is "varname-CMORtable"
+            conv_ids       (list of strs)       : list of conversion keys, where each entry is "varname-CMORtable-model"
             stored_hash_file    (str)           : path to the stored hash file
 
         Returns:
-            updated_var_tab_pairs   (list of strs)  : list of updated var-table pairs
+            updated_conv_ids   (list of strs)   : list of updated conversion keys
     """
-    updated_var_tab_pairs = []
+    updated_conv_ids = []
 
     # get stored data
     with open(stored_hash_file,'r') as f:
         stored_hash_data = json.load(f)
 
-    for vartab in var_tab_pairs:
+    for vartab in conv_ids:
         # for every key with the given vartab pair, update the status to frozen
         # if not already so
         updated = False
@@ -60,14 +61,14 @@ def set_frozen(var_tab_pairs,stored_hash_file):
                 stored_hash_data[key]['frozen'] = True
                 updated = True
         if updated:
-            updated_var_tab_pairs.append(vartab)
+            updated_conv_ids.append(vartab)
 
     # update file
     with open(stored_hash_file,'w') as f:
         json.dump(stored_hash_data,f,sort_keys=True,indent=4)
 
     # return updated list
-    return updated_var_tab_pairs
+    return updated_conv_ids
 
 if __name__ == "__main__":
     # define basic command line parser
@@ -94,12 +95,12 @@ if __name__ == "__main__":
     data_df = get_data_frame(path_to_scan)
     
     if args.ls_vartab_pairs:
-        print(data_df[['variable', 'table']].drop_duplicates().to_string(index=False))
+        print(data_df[['variable', 'table', 'model']].drop_duplicates().to_string(index=False))
 
     if args.update_frzn_status:
-        tmp = data_df[['variable','table']].drop_duplicates().values.tolist() 
-        var_tab_pairs = [ "{}-{}".format(var,tab) for var,tab in tmp ]
-        updated_pairs = set_frozen(var_tab_pairs, args.hashfile)
+        tmp = data_df[['variable','table', 'model']].drop_duplicates().values.tolist() 
+        conv_ids = [ "{}-{}-{}".format(var,tab,model) for var,tab,model in tmp ]
+        updated_pairs = set_frozen(conv_ids, args.hashfile)
         
         # check for updates
         if updated_pairs:
