@@ -42,7 +42,6 @@ def get_conv_keys(path):
     # get unique entires only
     data = list(set(data))
     exec_time = time.time() - start_time
-    print("Finished scanning through {} in {:.2f} seconds".format(path,exec_time))
     return data
 
 def set_frozen(var_tab_pairs,stored_hash_file):
@@ -110,7 +109,8 @@ if __name__ == "__main__":
     # scan through each subdirectory in parallel, building a list of conv keys for each subdir
     num_cpus    = cpu_count()
     num_workers = len(subdirs_to_scan) if len(subdirs_to_scan) <= num_cpus else num_cpus
-    print("Scanning through {} directories with {} workers".format(len(subdirs_to_scan),num_workers))
+    if not args.quiet:
+        print("Scanning through {} directories with {} workers".format(len(subdirs_to_scan),num_workers))
     with closing(Pool(num_workers)) as p:
          tmp_conv_keys = p.map(get_conv_keys, subdirs_to_scan)
 
