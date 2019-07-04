@@ -7285,7 +7285,7 @@
         "hash_prod_cmmt": "cce7b94ab206a9170be94e3bee320a953fa2c597"
     }, 
     "snw-day-rc3.1-his01-2005_2005": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": 1650079884309190731, 
         "hash_prod_cmmt": "877d75fde79dd09108ac5c208600f2db9f01ce94"
     }, 
