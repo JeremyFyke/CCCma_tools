@@ -1,0 +1,28 @@
+#!/usr/bin/env python
+import json
+
+filename = "var_hashes.json"
+model = 'CanESM5'
+
+# load stored data
+with open(filename,"r") as f:
+    var_hash_data = json.load(f)
+
+# create copy of the dictionary, adding the model to the keys
+updated_var_hash_data = {}
+for conv_key in var_hash_data:
+    var = conv_key.split("-")[0]
+    tab = conv_key.split("-")[1]
+    var_tab      = "{}-{}".format(var,tab)
+    var_tab_mod  = "{}-{}-{}".format(var,tab,model)
+    new_conv_key = conv_key.replace(var_tab,var_tab_mod)
+    updated_var_hash_data[new_conv_key] = var_hash_data[conv_key]
+
+# confirm nothing screwy happened
+for ckey in updated_var_hash_data:
+    oldkey = ckey.replace("{}-".format(model),"")
+    assert updated_var_hash_data[ckey] == var_hash_data[oldkey]
+
+# store updated file
+with open("new_var_hashes.json",'w') as f:
+    json.dump(updated_var_hash_data,f,sort_keys=True,indent=4)
