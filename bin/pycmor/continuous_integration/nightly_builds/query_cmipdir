@@ -16,7 +16,7 @@ def get_conv_keys(path,silent=True):
     """
         Take in the given path and create list of unique conversion ids for the files within it. 
         The "conversion ids" are used to determine what type of data has been published and 
-        follows the following format {var}_{table}.
+        follows the following format {var}_{table}_{model}.
 
         Inputs:
             path   (str)  : path to search through
@@ -49,15 +49,15 @@ def get_conv_keys(path,silent=True):
 
 def set_frozen(conv_keys,stored_hash_file):
     """
-        Take in a list of conversion ids and set the frozen status for all matching keys in the given
+        Take in a list of conversion keys and set the frozen status for all matching keys in the given
         hash file to true.
 
         Inputs:
-            conv_keys       (list of strs)      : list of conversion keys, where each entry is "varname-CMORtable-model"
-            stored_hash_file    (str)           : path to the stored hash file
+            conv_keys       (list of strs)  : list of conversion keys, where each entry is "varname-CMORtable-model"
+            stored_hash_file    (str)       : path to the stored hash file
 
         Returns:
-            updated_conv_keys   (list of strs)   : list of updated conversion keys
+            updated_conv_keys   (list of strs)  : list of updated conversion keys
     """
     updated_conv_keys = []
 
@@ -65,16 +65,16 @@ def set_frozen(conv_keys,stored_hash_file):
     with open(stored_hash_file,'r') as f:
         stored_hash_data = json.load(f)
 
-    for vartab in conv_keys:
-        # for every key with the given vartab pair, update the status to frozen
+    for conv_key in conv_keys:
+        # for every key with the given conv_key, update the status to frozen
         # if not already so
         updated = False
         for key in stored_hash_data.keys():
-            if re.match(r"{}-.*".format(vartab),key) and not stored_hash_data[key]['frozen']:
+            if re.match(r"{}-.*".format(conv_key),key) and not stored_hash_data[key]['frozen']:
                 stored_hash_data[key]['frozen'] = True
                 updated = True
         if updated:
-            updated_conv_keys.append(vartab)
+            updated_conv_keys.append(conv_key)
 
     # update file
     with open(stored_hash_file,'w') as f:
@@ -89,10 +89,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("directory", action="store", 
                             help="Directory to scan.")
-    parser.add_argument('-l', "--ls_vartab_pairs", action="store_true", default=False,
-                            help="List the var/CMOR table pairs found in the directory")
+    parser.add_argument('-l', "--ls_convkeys", action="store_true", default=False,
+                            help="List the conversion keys for files found in the directory")
     parser.add_argument('-u', "--update_frzn_status", action="store_true", default=False,
-                            help="Set frozen=true in the stored hash file, for the var/table pairs found in the given directory")
+                            help="Set frozen=true in the stored hash file, for the conversion keys found in the given directory")
     parser.add_argument('-f', "--hashfile", action="store", 
                             help="REQUIRED with --update-frozen-status. Points to the json file containing the stored hash information")
     parser.add_argument('-q', "--quiet", action="store_true",
@@ -124,7 +124,7 @@ if __name__ == "__main__":
             conv_keys.append(conv_key)
     conv_keys = list(set(conv_keys))
     
-    if args.ls_vartab_pairs:
+    if args.ls_convkeys:
         for conv_key in conv_keys: print(conv_key)
 
     if args.update_frzn_status:
@@ -133,8 +133,8 @@ if __name__ == "__main__":
         # check for updates
         if updated_keys:
             if not args.quiet: 
-                print("Updated {}! New frozen var-table pairs:".format(args.hashfile)) 
-                for pair in updated_keys: print(pair)
+                print("Updated {}! New frozen conversion keys:".format(args.hashfile)) 
+                for pair in updated_pairs: print(pair)
             else:
                 print(" ".join(updated_keys))
         else:
