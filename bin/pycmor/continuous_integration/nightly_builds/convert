@@ -23,7 +23,7 @@ set -ex
 #=========================================
 # Confirm that a conversion list was given
 #=========================================
-if [ -z "$CONVERT_LST" ] then
+if [ -z "$CONVERT_LST" ]; then
     echo "NO CONVERSION LIST GIVEN!"
     echo "A CONVERSION LIST IS REQUIRED!"
     exit 1
