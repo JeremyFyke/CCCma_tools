@@ -1,4 +1,5 @@
 #!/bin/bash
+set -x
 #   This callcp.sh script steps through a yearly chunk of all tables, as laid out by the 
 #   variables below. The output is automatically stored on the RUNPATH of the user account
 #   running the gitlab runner.
