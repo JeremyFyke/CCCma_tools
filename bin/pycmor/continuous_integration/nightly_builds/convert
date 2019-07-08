@@ -72,7 +72,7 @@ HASH_FILE=${NCCONV_DIR}/${NB_SCRPT_DIR}/var_hashes.json
 # Execute conversion 
 #===================
 # set some pertinent pycmor options - the rest are handled with in callcp.sh
-export TABGRP1_OPTS="--check_deltas --no_exlcusions -L"
+export TABGRP1_OPTS="--check_deltas --no_exclusions -L"
 export TABGRP2_OPTS="$TABGRP1_OPTS --update_hashes"
 
 for conversion in $CONVERT_LST; do
