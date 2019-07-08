@@ -7,7 +7,6 @@ import pandas as pd
 import time
 import numpy as np
 import argparse
-import sys
 import time
 from multiprocessing import Pool, cpu_count
 from contextlib import closing
@@ -128,15 +127,15 @@ if __name__ == "__main__":
         for conv_key in conv_keys: print(conv_key)
 
     if args.update_frzn_status:
-        updated_keys = set_frozen(conv_keys, args.hashfile)
+        updated_pairs = set_frozen(conv_keys, args.hashfile)
         
         # check for updates
-        if updated_keys:
+        if updated_pairs:
             if not args.quiet: 
                 print("Updated {}! New frozen conversion keys:".format(args.hashfile)) 
                 for pair in updated_pairs: print(pair)
             else:
-                print(" ".join(updated_keys))
+                print(" ".join(updated_pairs))
         else:
             if not args.quiet: print("No updates to {}".format(args.hashfile))
 
