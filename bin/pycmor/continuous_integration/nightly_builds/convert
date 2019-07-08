@@ -11,13 +11,23 @@ set -ex
 #   4. checks if any new variables have been moved to the FINAL directory, 
 #       and setting there status to 'frozen' in the stored 'var_hashes.json' 
 #       file.
-#   5. launches the conversion
+#   5. launches the conversion for the given CONVERT_LST, which is set at the 
+#       at the trigger step, in 'trigger-pycmor-nightly-build'.
 #   6. commits/pushes any changes to the frozen statuses in the stored 
 #       'var_hashes.json' file.
 #
 #   Note: Environment variables are inherited when nb_config.sh is sourced
 #   
-#   Clint Seinen 2019-03-25
+#   Clint Seinen 2019-07-08
+
+#=========================================
+# Confirm that a conversion list was given
+#=========================================
+if [ -z "$CONVERT_LST" ] then
+    echo "NO CONVERSION LIST GIVEN!"
+    echo "A CONVERSION LIST IS REQUIRED!"
+    exit 1
+fi
 
 #=====================
 # configure repository
@@ -61,8 +71,24 @@ updated_vars=`query_cmipdir $CMIP6_FINAL_DIR -q -u -f $HASH_FILE`
 #===================
 # Execute conversion 
 #===================
-./callcp.sh
+# set some pertinent pycmor options - the rest are handled with in callcp.sh
+export TABGRP1_OPTS="--check_deltas --no_exlcusions -L"
+export TABGRP2_OPTS="$TABGRP1_OPTS --update_hashes"
 
+for conversion in $CONVERT_LST; do
+    # parse conversion specs
+    vars=(`echo $conversion | tr ":" " "`)
+    runid=${vars[0]}
+    chunk=${vars[1]}  
+    user=${vars[2]} 
+    
+    echo "LAUNCHING CONVERSION ON ${user}'s $runid $chunk DATA!"
+    echo 
+    ./callcp.sh $runid $chunk $user 
+
+    # after the first conversion, update TABGRP1_OPTS to use 'update_hashes' option
+    export TABGRP1_OPTS=$TABGRP2_OPTS
+done
 #========================================================================
 # Store working directory and commit/push any updates to published status
 #========================================================================
