@@ -35,7 +35,7 @@ ln -s $NCCONV_DIR/tables/cccma_user_input.json .
 python $NCCONV_DIR/bin/pycmor/set_dataset_version.py
 
 # clone in experiment table (most up-to-date master branch) and store hash in variable
-git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch
+git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch add-canoecpl006 --single-branch
 EXPTAB_HASH=$(cd cmip6_experiments/ ; git rev-parse HEAD)
 
 # Log hashes of both the current ncconv repo and any other external repos
