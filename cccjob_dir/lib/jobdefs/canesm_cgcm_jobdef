@@ -751,6 +751,7 @@ couplermod="00000";
  ln_fafheat=.false.
 
  nemo_fafmip_qtot=''
+ nemo_fafmip_wfo=''
  # nemo_pisces_offline = off means use online model
  # nemo_pisces_offline = on  means use offline model with prescribed velocities
  nemo_pisces_offline=off
