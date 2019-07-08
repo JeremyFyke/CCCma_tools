@@ -83,7 +83,7 @@ for conversion in $CONVERT_LST; do
     user=${vars[2]} 
     
     echo "LAUNCHING CONVERSION ON ${user}'s $runid $chunk DATA!"
-    echo 
+    echo "IN `pwd`"
     ./callcp.sh $runid $chunk $user 
 
     # after the first conversion, update TABGRP1_OPTS to use 'update_hashes' option
