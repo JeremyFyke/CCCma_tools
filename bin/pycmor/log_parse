@@ -309,10 +309,9 @@ def get_tables(work_dir=os.getcwd(),dlog_prefix='pycmor-driver-log',runid=None):
     tables = [ dlog.split("_")[-1].replace(".log","") for dlog in dlogs ]
     return tables, dlogs
 
-def get_runid(work_dir=os.getcwd(),dlog_prefix='pycmor-driver-log'):
+def get_runids(work_dir=os.getcwd(),dlog_prefix='pycmor-driver-log'):
     """
-        Get the runid that was used in the conversion ran int he working directory, throwing an exception
-        if multiple runids are found.
+        Get the runids that were used in the conversion ran in the working directory
 
         Assumes that the driver log files use the following format: 
             
@@ -330,7 +329,7 @@ def get_runid(work_dir=os.getcwd(),dlog_prefix='pycmor-driver-log'):
 
         Raises
         ------
-            Exception : if multiple runids are found within ``work_dir``.
+            Exception : if no runids are found within ``work_dir``.
     """
     # get list of driver log files
     patt   = "{}*".format(os.path.join(work_dir,dlog_prefix))
@@ -343,13 +342,12 @@ def get_runid(work_dir=os.getcwd(),dlog_prefix='pycmor-driver-log'):
     runids = list(set(runids))
 
     # check number of runids
-    if len(runids) > 1:
-        err_strg  = "Found driver logs for multiple runids in {}!\n\tFound runids: {}\n\n".format(work_dir," ".join(runids))
-        err_strg += "Please specify one when calling log_parse! See 'log_parse -h' for additional details\n"
+    if len(runids) < 1:
+        err_strg  = "No conversion logs were found with the prefix {} in {}!\n".format(dlog_prefix,wor_dir)
+        err_strg += "Are you sure this is a conversion directory?\n"
         raise Exception(err_strg)
-    else:
-        runid = runids[0]
-    return runid
+
+    return runids
 
 if __name__ == '__main__':
     #===========================
@@ -361,8 +359,9 @@ if __name__ == '__main__':
 
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument('runid', nargs='?', default=None,
-                        help=("the runid used in the conversion of interest. Only required if conversions")+
-                             (" were ran on multiple runids, within the same directory."))
+                        help=("the runid used in the conversion of interest. If not given, log parse")+
+                             (" attempts to provide summary information for all runids used for conversions")+
+                             (" in the current working dirctory."))
 
     # define flag specifying how to parse the log files
     group  = parser.add_mutually_exclusive_group(required=True)
@@ -377,69 +376,71 @@ if __name__ == '__main__':
     args=parser.parse_args()
 
     if not args.runid:
-        # user didn't provide a runid
-        runid = get_runid()
+        # user didn't provide a runid. provide a summary for all conversions in working dir
+        runids = get_runids()
     else:
-        runid = args.runid
+        # only provide summary information for specified runid
+        runids = [args.runid]
 
-    if args.conversion:
-        # summarize driver logs from entire conversion
-        summarize_driver_logs(runid)
-    elif args.table:
-        # summarize pycmor_logs for specific table
-        summarize_pycmor_logs(args.table,runid)
-    elif args.check_deltas:    
-        # provide information on hash updates
-        delta_dict  = {
-                        'all':    {},
-                        'frozen': {}
-                      } 
-        if args.check_deltas == "all":
-            tables,_ = get_tables(runid=runid)
-        else:
-            tables = [args.check_deltas]
-
-        # loop over desired tables and check for hash deltas, storing information in delta_dict
-        for tbl in tables:
-            fdeltas,fdelta_vars,deltas,delta_vars = check_deltas(tbl,runid)
-            if deltas:
-                delta_dict['all'][tbl] = delta_vars
-            if fdeltas:
-                delta_dict['frozen'][tbl] = fdelta_vars
-        
-        # output delta summaries
-        #   -- general hash updates
-        updates = False
-        if delta_dict['all']:
-            updates = True
-            for tbl,var_list in delta_dict['all'].iteritems():
-                print("Hash updates in {}".format(tbl))
-
-                # if only one table considered, print out updated variables
-                if len(tables) == 1:
-                    print("Updated Vars:")
-                    for v in var_list:
-                        print("\t{}".format(v)) 
-
-        if delta_dict['frozen']:
-            updates = True
-            for tbl,var_list in delta_dict['frozen'].iteritems():
-                print("\n**************************************")
-                print("WARNING: Frozen hash updates in {}".format(tbl))
-                print("**************************************")
-
-                # if only one table considered, print out updated variables
-                if len(tables) == 1:
-                    print("Updated Frozen Vars:")
-                    for v in var_list:
-                        print("\t{}".format(v))
-                    
-            # exit with non-zero exit status
-            sys.exit(1)
-
-        if not updates:
+    for runid in runids:
+        if args.conversion:
+            # summarize driver logs from entire conversion
+            summarize_driver_logs(runid)
+        elif args.table:
+            # summarize pycmor_logs for specific table
+            summarize_pycmor_logs(args.table,runid)
+        elif args.check_deltas:    
+            # provide information on hash updates
+            delta_dict  = {
+                            'all':    {},
+                            'frozen': {}
+                          } 
             if args.check_deltas == "all":
-                output = "No hash updates from conversion"
+                tables,_ = get_tables(runid=runid)
             else:
-                output = "No hash updates for {}".format(args.check_deltas)
-            print(output)
+                tables = [args.check_deltas]
+
+            # loop over desired tables and check for hash deltas, storing information in delta_dict
+            for tbl in tables:
+                fdeltas,fdelta_vars,deltas,delta_vars = check_deltas(tbl,runid)
+                if deltas:
+                    delta_dict['all'][tbl] = delta_vars
+                if fdeltas:
+                    delta_dict['frozen'][tbl] = fdelta_vars
+            
+            # output delta summaries
+            #   -- general hash updates
+            updates = False
+            if delta_dict['all']:
+                updates = True
+                for tbl,var_list in delta_dict['all'].iteritems():
+                    print("Hash updates in {}".format(tbl))
+
+                    # if only one table considered, print out updated variables
+                    if len(tables) == 1:
+                        print("Updated Vars:")
+                        for v in var_list:
+                            print("\t{}".format(v)) 
+
+            if delta_dict['frozen']:
+                updates = True
+                for tbl,var_list in delta_dict['frozen'].iteritems():
+                    print("\n**************************************")
+                    print("WARNING: Frozen hash updates in {}".format(tbl))
+                    print("**************************************")
+
+                    # if only one table considered, print out updated variables
+                    if len(tables) == 1:
+                        print("Updated Frozen Vars:")
+                        for v in var_list:
+                            print("\t{}".format(v))
+                        
+                # exit with non-zero exit status
+                sys.exit(1)
+
+            if not updates:
+                if args.check_deltas == "all":
+                    output = "No hash updates from conversion"
+                else:
+                    output = "No hash updates for {}".format(args.check_deltas)
+                print(output)
