@@ -189,9 +189,9 @@ def summarize_pycmor_logs(table, runid, work_dir=os.getcwd(), pycmor_log_dir='py
                     'nodiag_nocheck'        : 'No CCCma diag file defined, with no CCCma sign off!',
                     'cccma_table_def_errors': 'No CCCma TS var name defined, or unknown modelling realm',
                     'cmor_table_mismatch'   : 'Variable name not found in CMIP6 CMOR tables (are var names consistent?)',
-                    'optional_deck_errors'  : 'Failed to run the optional deck. See {}/{}/optional_deck_errors.log for details'.format(pycmor_log_dir,table),
-                    'cmor_errors'           : 'CMOR threw an exception. See the associated variable log in {}/{}/ for details.'.format(cmor_log_dir,table),
-                    'pycmor_errors'         : 'Halted by pycmor error. See {}/{}/pycmor_errors.log for details'.format(pycmor_log_dir,table)
+                    'optional_deck_errors'  : 'Failed to run the optional deck. See {}/{}/{}/optional_deck_errors.log for details'.format(pycmor_log_dir,runid,table),
+                    'cmor_errors'           : 'CMOR threw an exception. See the associated variable log in {}/{}/{}/ for details.'.format(cmor_log_dir,runid,table),
+                    'pycmor_errors'         : 'Halted by pycmor error. See {}/{}/{}/pycmor_errors.log for details'.format(pycmor_log_dir,runid,table)
                     }
 
     # Confirm conversion completed 
