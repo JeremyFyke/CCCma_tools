@@ -343,7 +343,7 @@ def get_runids(work_dir=os.getcwd(),dlog_prefix='pycmor-driver-log'):
 
     # check number of runids
     if len(runids) < 1:
-        err_strg  = "No conversion logs were found with the prefix {} in {}!\n".format(dlog_prefix,wor_dir)
+        err_strg  = "No conversion logs were found with the prefix {} in {}!\n".format(dlog_prefix,work_dir)
         err_strg += "Are you sure this is a conversion directory?\n"
         raise Exception(err_strg)
 
