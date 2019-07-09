@@ -72,8 +72,8 @@ HASH_FILE=${NCCONV_DIR}/${NB_SCRPT_DIR}/var_hashes.json
 # Execute conversion 
 #===================
 # set some pertinent pycmor options - the rest are handled with in callcp.sh
-export TABGRP1_OPTS="--check_deltas --no_exclusions -L"
-export TABGRP2_OPTS="$TABGRP1_OPTS --update_hashes"
+export TABGRP_OPTS1="--check_deltas --no_exclusions -L"
+export TABGRP_OPTS2="$TABGRP1_OPTS --update_hashes"
 
 for conversion in $CONVERT_LST; do
     # parse conversion specs
@@ -86,8 +86,9 @@ for conversion in $CONVERT_LST; do
     echo "IN `pwd`"
     ./callcp.sh $runid $chunk $user 
 
-    # after the first conversion, update TABGRP1_OPTS to use 'update_hashes' option
-    export TABGRP1_OPTS=$TABGRP2_OPTS
+    # after the first conversion, update TABGRP_OPTS1 to use 'update_hashes' option
+    # so hash file is appended to for all remaning conversions
+    export TABGRP_OPTS1=$TABGRP_OPTS2
 done
 #========================================================================
 # Store working directory and commit/push any updates to published status
