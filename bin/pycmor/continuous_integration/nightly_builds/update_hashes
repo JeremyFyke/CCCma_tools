@@ -24,17 +24,19 @@ if [ "$differences" -eq "1" ]; then
     # find out what var-table pairs were updated were updated
     echo "Updates in:"
     for f in `find . -name 'hash_deltas.log'`; do
-        # extract table name
+        # extract table name and runid
         tmp=`dirname $f` 
+        tmp2=`dirname $tmp`
         CMORtable=`basename $tmp`
+        runid=`basename $tmp2`
 
         # extract changed variables
         vars=`cat $f`
 
         for v in $vars; do
-            vartab=${v}-${CMORtable}
-            printf "\t${vartab}\n"
-            updates=${updates}" "${vartab}
+            update_info=${v}-${CMORtable}-${runid}
+            printf "\t${update_info}\n"
+            updates=${updates}" "${update_info}
         done
     done
 
