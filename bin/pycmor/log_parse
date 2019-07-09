@@ -57,7 +57,7 @@ def summarize_driver_logs(runid,work_dir=os.getcwd(),dlog_prefix='pycmor-driver-
         try: 
             tabstats_txt = re.search('(?<=(pycmor stats:)).*?(?=(\n---))',log_txt,re.DOTALL).group(0)
         except AttributeError:
-            print("WARNING: It appears that pycmor stats weren't written into the {} driver log".format(table))
+            print("WARNING: It appears that pycmor stats weren't written into the {} driver log for {}".format(table,runid))
             print("\t Was the conversion interrupted??")
             print("{} stats won't be included in the summary".format(table))
             continue
@@ -199,7 +199,7 @@ def summarize_pycmor_logs(table, runid, work_dir=os.getcwd(), pycmor_log_dir='py
         dlog_txt = f.read()
     if not re.search(stats_rpatt,dlog_txt,re.DOTALL):
         # stats not found -> table_utils.convert_table() was interrupted and failed to write logs/stats
-        err_txt = "Conversion interrupted for {}! pycmor failed to write conversion stats!".format(table)
+        err_txt = "Conversion interrupted in {} for {}! pycmor failed to write conversion stats!".format(table,runid)
         raise Exception(err_txt)
 
     # Get detailed log filenames, using json logs if possible and skipping hash delta logs
@@ -231,12 +231,12 @@ def summarize_pycmor_logs(table, runid, work_dir=os.getcwd(), pycmor_log_dir='py
         for var in log_vars:
             fail_vars.append((var,desc))
     
-    print("Conversion Failures for {}.\n".format(table))
+    print("\nConversion Failures in {} for {}.\n".format(table,runid))
     for var, desc in fail_vars:
         print("\t{:^15} : {}".format(var,desc))
     print("\nNOTE: Any failed variables not found in the above list were skipped in the conversion process because")
     print("      they don't have a CCCma diag file defined AND text was found in the CCCma Check column, which we assume")
-    print("      means we aren't providing these vars. If we are providing it, please provide the necessary diag file.")
+    print("      means we aren't providing these vars. If we are providing it, please provide the necessary diag file.\n")
 
 def check_deltas(table, runid, work_dir=os.getcwd(), pycmor_log_dir='pycmor_logs', 
                     fdelta_log='frozen_hash_deltas.log',delta_log='hash_deltas.log'):
@@ -414,7 +414,7 @@ if __name__ == '__main__':
             if delta_dict['all']:
                 updates = True
                 for tbl,var_list in delta_dict['all'].iteritems():
-                    print("Hash updates in {}".format(tbl))
+                    print("\nHash updates in {} for {}".format(tbl,runid))
 
                     # if only one table considered, print out updated variables
                     if len(tables) == 1:
@@ -426,7 +426,7 @@ if __name__ == '__main__':
                 updates = True
                 for tbl,var_list in delta_dict['frozen'].iteritems():
                     print("\n**************************************")
-                    print("WARNING: Frozen hash updates in {}".format(tbl))
+                    print("WARNING: Frozen hash updates in {} for {}".format(tbl,runid))
                     print("**************************************")
 
                     # if only one table considered, print out updated variables
@@ -440,7 +440,7 @@ if __name__ == '__main__':
 
             if not updates:
                 if args.check_deltas == "all":
-                    output = "No hash updates from conversion"
+                    output = "No hash updates from conversion for {}".format(runid)
                 else:
-                    output = "No hash updates for {}".format(args.check_deltas)
+                    output = "No hash updates in {} for {}".format(args.check_deltas,runid)
                 print(output)
