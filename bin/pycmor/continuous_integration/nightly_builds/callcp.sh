@@ -11,8 +11,8 @@ vtabdir=$NCCONV_DIR/tables/variable_tables
 outpath=$NB_STRG_DIR
 version='nightly-build'
 tabgrp1='3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFday'
-tabgrp2='CFmon CFsubhr E1hr E3hr E3hrPt Eday EdayZ Efx Emon EmonZ Eyr IfxAnt IfxGre'
-tabgrp3='ImonAnt ImonGre LImon Lmon Oclim Oday Ofx Omon Oyr SIday SImon day fx'
+tabgrp2='CFmon CFsubhr E1hr E3hr E3hrPt Eday EdayZ Efx Emon EmonZ Eyr IfxAnt IfxGre ImonAnt ImonGre LImon Lmon'
+tabgrp3='Oclim Oday Ofx Omon Oyr SIday SImon day fx'
 
 # Set up additional environment considerations
 export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
