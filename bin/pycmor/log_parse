@@ -375,6 +375,9 @@ if __name__ == '__main__':
                               "deltas are noted for a frozen/published variable. Use '-d all' to check all tables."))
     args=parser.parse_args()
 
+    # assume there are no frozen updates to start program
+    frozen_updates = False
+
     if not args.runid:
         # user didn't provide a runid. provide a summary for all conversions in working dir
         runids = get_runids()
@@ -414,33 +417,36 @@ if __name__ == '__main__':
             if delta_dict['all']:
                 updates = True
                 for tbl,var_list in delta_dict['all'].iteritems():
-                    print("\nHash updates in {} for {}".format(tbl,runid))
+                    print("Hash updates in {} for {}\n".format(tbl,runid))
 
                     # if only one table considered, print out updated variables
                     if len(tables) == 1:
-                        print("Updated Vars:")
+                        print("\tUpdated Vars:")
                         for v in var_list:
-                            print("\t{}".format(v)) 
+                            print("\t\t{}".format(v)) 
+                        print("")
 
             if delta_dict['frozen']:
                 updates = True
+                frozen_updates = True
                 for tbl,var_list in delta_dict['frozen'].iteritems():
-                    print("\n**************************************")
-                    print("WARNING: Frozen hash updates in {} for {}".format(tbl,runid))
                     print("**************************************")
+                    print("WARNING: Frozen hash updates in {} for {}".format(tbl,runid))
+                    print("**************************************\n")
 
                     # if only one table considered, print out updated variables
                     if len(tables) == 1:
-                        print("Updated Frozen Vars:")
+                        print("\tUpdated Frozen Vars:")
                         for v in var_list:
-                            print("\t{}".format(v))
-                        
-                # exit with non-zero exit status
-                sys.exit(1)
+                            print("\t\t{}".format(v))
+                        print("")
 
             if not updates:
                 if args.check_deltas == "all":
-                    output = "No hash updates from conversion for {}".format(runid)
+                    output = "No hash updates from conversion for {}\n".format(runid)
                 else:
-                    output = "No hash updates in {} for {}".format(args.check_deltas,runid)
+                    output = "No hash updates in {} for {}\n".format(args.check_deltas,runid)
                 print(output)
+
+    # if frozen updates were encountered for any runid, exit with non-zero exit status 
+    if frozen_updates: sys.exit(1)
