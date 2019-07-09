@@ -1,5 +1,5 @@
 #!/bin/bash
-set -ex
+set -e
 # This script checks for any differences between the build's var_hashes.json 
 # file and the stored one. If a difference is noted, it overwrites the stored
 # file with the produced one, and commits/pushes to gitlab
