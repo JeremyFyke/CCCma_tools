@@ -12,11 +12,13 @@
 #
 #   It is expected that this script gets submitted with 
 #
-#   jobsub -c MACH callcp.sh -- -v "WRK_DIR=path2/dir,runid=myrun,user=user,chunk=YYYY_YYYY,TABGRP_OPTS1=$optlst1,TABGRP_OPTS2=$optlst2"\
-#                           -N jobname -o path/to/output/file
+#   jobsub -c MACH --cwd callcp.sh -- -v "WRK_DIR=path2/dir,runid=myrun,user=user,chunk=YYYY_YYYY,TABGRP_OPTS1=$optlst1,TABGRP_OPTS2=$optlst2"\
+#                           -N jobname -o outputfile
+#
+#   Note: it is not clear as to what the `cwd` flag does.. the jobctl documentation doesn't seem
+#         correct, as we still need to cd to the working dir. However, it seems required in order
+#         to properly inherit all the necessary variables.
 
-echo $PBS_O_WRKDIR
-echo `pwd`
 cd $WRK_DIR
 . path_export.sh
 . ${NCCONV_DIR}/bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
