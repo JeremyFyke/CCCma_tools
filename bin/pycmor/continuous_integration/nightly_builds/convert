@@ -85,8 +85,8 @@ for conversion in $CONVERT_LST; do
     
     # submit job
     echo "LAUNCHING CONVERSION ON ${user}'s $runid $chunk DATA!"
-    ARGLST="WRK_DIR=`pwd`,runid=$runid,user=$user,chunk=$chunk,TABGRP_OPTS1=$TABGRP_OPTS1,TABGRP_OPTS2=$TABGRP_OPTS2"
-    jobid=`jobsub -c ppp${HALLN} callcp.sh -- -N $jobname -o $otp_f -v "$ARGLST"`
+    ARGLST="runid=$runid,user=$user,chunk=$chunk,TABGRP_OPTS1=$TABGRP_OPTS1,TABGRP_OPTS2=$TABGRP_OPTS2"
+    jobid=`jobsub -c $HDNODE --cwd callcp.sh -- -v "$ARGLST" -N $jobname -o $otp_f`
     
     # since we are writing hashes to a single file.. these must be serial. Monitor the job
     until [ "$jobrunning" == "0" ]; do

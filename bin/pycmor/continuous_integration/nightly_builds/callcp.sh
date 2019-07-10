@@ -12,11 +12,9 @@
 #
 #   It is expected that this script gets submitted with 
 #
-#   jobsub callcp.sh -- -v "WRK_DIR=path/2/wrk/dir,runid=myrun,user=user,chunk=YYYY_YYYY,TABGRP_OPTS1=$optlst1,TABGRP_OPTS2=$optlst2"\
+#   jobsub -c MACH --cwd callcp.sh -- -v "runid=myrun,user=user,chunk=YYYY_YYYY,TABGRP_OPTS1=$optlst1,TABGRP_OPTS2=$optlst2"\
 #                           -N jobname -o path/to/output/file
 
-# navigate to work dir, setup env, and output useful information for logging purposes
-cd $WRK_DIR 
 . path_export.sh
 . ${NCCONV_DIR}/bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
 echo "Converting data for ${user}'s $runid, chunk: $chunk in $WRK_DIR"
