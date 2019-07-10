@@ -97,7 +97,9 @@ for conversion in $CONVERT_LST; do
         jobst -c $HDNODE -u $(whoami) 2> /dev/null | grep -F "$jobid" >> /dev/null 2>&1 && jobrunning=1 || :
     done
 
+    # flipg switch back to nonzero number for next conversion
     echo "Conversion job ended"
+    jobrunning=1
     
     # after the first conversion, update TABGRP_OPTS1 to use 'update_hashes' option
     # so hash file is appended to for all remaning conversions
