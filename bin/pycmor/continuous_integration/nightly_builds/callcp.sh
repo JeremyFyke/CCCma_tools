@@ -15,7 +15,8 @@
 #   jobsub -c MACH callcp.sh -- -v "WRK_DIR=path2/dir,runid=myrun,user=user,chunk=YYYY_YYYY,TABGRP_OPTS1=$optlst1,TABGRP_OPTS2=$optlst2"\
 #                           -N jobname -o path/to/output/file
 
-# navigate to working directory
+echo $PBS_O_WRKDIR
+echo `pwd`
 cd $WRK_DIR
 . path_export.sh
 . ${NCCONV_DIR}/bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
