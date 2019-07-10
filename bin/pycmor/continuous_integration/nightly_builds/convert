@@ -68,13 +68,12 @@ cd -
 HASH_FILE=${NCCONV_DIR}/${NB_SCRPT_DIR}/var_hashes.json
 #updated_vars=`query_cmipdir $CMIP6_FINAL_DIR -q -u -f $HASH_FILE`
 
-#===================
-# Execute conversion 
-#===================
-# set some pertinent pycmor options - the rest are handled with in callcp.sh
+#=======================
+# submit conversion jobs
+#=======================
+# set some pertinent pycmor options
 TABGRP_OPTS1="--check_deltas --no_exclusions -L"
 TABGRP_OPTS2="$TABGRP_OPTS1 --update_hashes"
-
 for conversion in $CONVERT_LST; do
     # parse conversion specs
     vars=(`echo $conversion | tr ":" " "`)
@@ -87,7 +86,7 @@ for conversion in $CONVERT_LST; do
     # submit job
     echo "LAUNCHING CONVERSION ON ${user}'s $runid $chunk DATA!"
     ARGLST="WRK_DIR=`pwd`,runid=$runid,user=$user,chunk=$chunk,TABGRP_OPTS1=$TABGRP_OPTS1,TABGRP_OPTS2=$TABGRP_OPTS2"
-    jobid=`jobsub callcp.sh -- -N $jobname -o $otp_f -v "$ARGLST"`
+    jobid=`jobsub -c ppp${HALLN} callcp.sh -- -N $jobname -o $otp_f -v "$ARGLST"`
     
     # since we are writing hashes to a single file.. these must be serial. Monitor the job
     until [ "$jobrunning" == "0" ]; do
