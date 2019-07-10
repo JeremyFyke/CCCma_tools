@@ -1,12 +1,27 @@
 #!/bin/bash
-#   This callcp.sh script steps through a yearly chunk of all tables, as laid out by the 
-#   variables below. The output is automatically stored on the RUNPATH of the user account
-#   running the gitlab runner.
+#PBS -S /bin/bash
+#PBS -q development
+#PBS -j oe
+#PBS -l walltime=01:30:00
+#PBS -l select=1:ncpus=1:mem=15gb:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest
+# 
+#   This callcp.sh is a modified version to be ran in batch mode.
+#   This script steps through a yearly chunk of all tables, as laid out by the
+#   variables below. The output is automatically stored on the RUNPATH of the
+#   user account running the gitlab runner.
+#
+#   It is expected that this script gets submitted with 
+#
+#   jobsub callcp.sh -- -v "WRK_DIR=path/2/wrk/dir,runid=myrun,user=user,chunk=YYYY_YYYY,TABGRP_OPTS1=$optlst1,TABGRP_OPTS2=$optlst2"\
+#                           -N jobname -o path/to/output/file
 
-# parse cmd line args and set other pertinent vars
-runid=$1
-chunk=$2
-user=$3
+# navigate to work dir, setup env, and output useful information for logging purposes
+cd $WRK_DIR 
+. path_export.sh
+. ${NCCONV_DIR}/bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
+echo "Converting data for ${user}'s $runid, chunk: $chunk in $WRK_DIR"
+
+# set other pertinent vars
 vtabdir=$NCCONV_DIR/tables/variable_tables
 outpath=$NB_STRG_DIR
 version='nightly-build'

@@ -72,8 +72,8 @@ HASH_FILE=${NCCONV_DIR}/${NB_SCRPT_DIR}/var_hashes.json
 # Execute conversion 
 #===================
 # set some pertinent pycmor options - the rest are handled with in callcp.sh
-export TABGRP_OPTS1="--check_deltas --no_exclusions -L"
-export TABGRP_OPTS2="$TABGRP_OPTS1 --update_hashes"
+TABGRP_OPTS1="--check_deltas --no_exclusions -L"
+TABGRP_OPTS2="$TABGRP_OPTS1 --update_hashes"
 
 for conversion in $CONVERT_LST; do
     # parse conversion specs
@@ -81,14 +81,28 @@ for conversion in $CONVERT_LST; do
     runid=${vars[0]}
     chunk=${vars[1]}  
     user=${vars[2]} 
+    otp_f=${runid}_${chunk}_${user}_stdout_stderr
+    jobname=${runid}_${chunk}_${user}_conversion
     
+    # submit job
     echo "LAUNCHING CONVERSION ON ${user}'s $runid $chunk DATA!"
-    echo "IN `pwd`"
-    ./callcp.sh $runid $chunk $user 
+    ARGLST="WRK_DIR=`pwd`,runid=$runid,user=$user,chunk=$chunk,TABGRP_OPTS1=$TABGRP_OPTS1,TABGRP_OPTS2=$TABGRP_OPTS2"
+    jobid=`jobsub callcp.sh -- -N $jobname -o $otp_f -v "$ARGLST"`
+    
+    # since we are writing hashes to a single file.. these must be serial. Monitor the job
+    until [ "$jobrunning" == "0" ]; do
+        sleep 60
+        jobrunning=0
+        
+        # if job is still running, flip switch to 1
+        jobst -c $HDNODE -u $(whoami) 2> /dev/null | grep -F "$jobid" >> /dev/null 2>&1 && jobrunning=1 || :
+    done
 
+    echo "Conversion job ended"
+    
     # after the first conversion, update TABGRP_OPTS1 to use 'update_hashes' option
     # so hash file is appended to for all remaning conversions
-    export TABGRP_OPTS1=$TABGRP_OPTS2
+    TABGRP_OPTS1=$TABGRP_OPTS2
 done
 #========================================================================
 # Store working directory and commit/push any updates to published status
