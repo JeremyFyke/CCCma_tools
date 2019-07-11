@@ -150,13 +150,13 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
     #-- define log dirs and files
     pycmor_logfile  = 'pycmor-driver-log_{}_{}.log'.format(runid,cmor_table)
     pycmor_logfile  = open(pycmor_logfile,"w")
-    pycmorlog_dir   = 'pycmor_logs'                                 # directory containing pycmor logs
-    cmorlog_dir     = 'cmor_logs'                                   # directory containing cmor logs
-    complog_dir     = 'compliance_logs'                             # directory containing compliance logs
-    pycmorlogtab_dir    = os.path.join(pycmorlog_dir,cmor_table)    # table specific pycmor logs
-    cmorlogtab_dir      = os.path.join(cmorlog_dir,cmor_table)      # table specific cmor logs
-    complogtab_dir      = os.path.join(complog_dir,cmor_table)      # table specific compliacne logs
-    default_source_id   = 'CanESM5'                                 # default source id -> could maybe be a function arg
+    pycmorlog_dir   = 'pycmor_logs'                                     # directory containing pycmor logs
+    cmorlog_dir     = 'cmor_logs'                                       # directory containing cmor logs
+    complog_dir     = 'compliance_logs'                                 # directory containing compliance logs
+    pycmorlogtab_dir    = os.path.join(pycmorlog_dir,runid,cmor_table)  # runid/table specific pycmor logs
+    cmorlogtab_dir      = os.path.join(cmorlog_dir,runid,cmor_table)    # runid/table specific cmor logs
+    complogtab_dir      = os.path.join(complog_dir,runid,cmor_table)    # runid/table specific compliacne logs
+    default_source_id   = 'CanESM5'                                     # default source id -> could maybe be a function arg
 
     #-- parse experiment table
     expdict = parse_exptable(exptable)
@@ -213,7 +213,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
     if use_cmorvar_logfile: mkclean_dir(cmorlogtab_dir)
     if test_compliance: mkclean_dir(complogtab_dir)
 
-    amor.logfile = os.path.join(amor.logfile_dir, 'amor_{}.log'.format(cmor_table))
+    amor.logfile = os.path.join(amor.logfile_dir, 'amor_{}_{}.log'.format(runid,cmor_table))
     if os.path.exists(amor.logfile):
         remove_previous_logfile = True
         rename_previous_logfile = not True

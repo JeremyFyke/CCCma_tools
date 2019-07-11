@@ -1,20 +1,40 @@
 #!/bin/bash
-#   This callcp.sh script steps through a yearly chunk of all tables, as laid out by the 
-#   variables below. The output is automatically stored on the RUNPATH of the user account
-#   running the gitlab runner.
+#PBS -S /bin/bash
+#PBS -q development
+#PBS -j oe
+#PBS -l walltime=01:30:00
+#PBS -l select=1:ncpus=1:mem=15gb:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest
+# 
+#   This callcp.sh is a modified version to be ran in batch mode.
+#   This script steps through a yearly chunk of all tables, as laid out by the
+#   variables below. The output is automatically stored on the RUNPATH of the
+#   user account running the gitlab runner.
+#
+#   It is expected that this script gets submitted with 
+#
+#   jobsub -c MACH --cwd callcp.sh -- -v "WRK_DIR=path2/dir,runid=myrun,user=user,chunk=YYYY_YYYY,TABGRP_OPTS1=$optlst1,TABGRP_OPTS2=$optlst2"\
+#                           -N jobname -o outputfile
+#
+#   Note: it is not clear as to what the `cwd` flag does.. the jobctl documentation doesn't seem
+#         correct, as we still need to cd to the working dir. However, it seems required in order
+#         to properly inherit all the necessary variables.
 
-# define vars to be insert in the extracted callcp script
-runid='rc3.1-his01'
-user='cpd103'
-chunk='2005_2005'
+cd $WRK_DIR
+. path_export.sh
+. ${NCCONV_DIR}/bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
+echo "Converting data for ${user}'s $runid, chunk: $chunk"
+
+# set other pertinent vars
 vtabdir=$NCCONV_DIR/tables/variable_tables
 outpath=$NB_STRG_DIR
 version='nightly-build'
-tabgrp1='3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr E1hr E3hr E3hrPt Eday'
-tabgrp2='EdayZ Efx Emon EmonZ Eyr IfxAnt IfxGre ImonAnt ImonGre LImon Lmon Oclim Oday Ofx Omon Oyr SIday SImon day fx'
+tabgrp1='3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFday'
+tabgrp2='CFmon CFsubhr E1hr E3hr E3hrPt Eday EdayZ Efx Emon EmonZ Eyr IfxAnt IfxGre ImonAnt ImonGre LImon Lmon'
+tabgrp3='Oclim Oday Ofx Omon Oyr SIday SImon day fx'
 
 # Set up additional environment considerations
 export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
 
-pycmor.py --check_deltas --no_exclusions -L -r $runid -t "$tabgrp1" -d $vtabdir -k $chunk -o $outpath -v $version >> tabgrp1.log 2>&1
-pycmor.py --check_deltas --update_hashes --no_exclusions -L -r $runid -t "$tabgrp2" -d $vtabdir -k $chunk -o $outpath -v $version >> tabgrp2.log 2>&1
+pycmor.py $TABGRP_OPTS1 -r $runid -t "$tabgrp1" -d $vtabdir -k $chunk -o $outpath -v $version >> ${runid}_${chunk}_tabgrp1.log 2>&1
+pycmor.py $TABGRP_OPTS2 -r $runid -t "$tabgrp2" -d $vtabdir -k $chunk -o $outpath -v $version >> ${runid}_${chunk}_tabgrp2.log 2>&1
+pycmor.py $TABGRP_OPTS2 -r $runid -t "$tabgrp3" -d $vtabdir -k $chunk -o $outpath -v $version >> ${runid}_${chunk}_tabgrp3.log 2>&1

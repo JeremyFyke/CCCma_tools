@@ -11,13 +11,23 @@ set -ex
 #   4. checks if any new variables have been moved to the FINAL directory, 
 #       and setting there status to 'frozen' in the stored 'var_hashes.json' 
 #       file.
-#   5. launches the conversion
+#   5. launches the conversion for the given CONVERT_LST, which is set at the 
+#       at the trigger step, in 'trigger-pycmor-nightly-build'.
 #   6. commits/pushes any changes to the frozen statuses in the stored 
 #       'var_hashes.json' file.
 #
 #   Note: Environment variables are inherited when nb_config.sh is sourced
 #   
-#   Clint Seinen 2019-03-25
+#   Clint Seinen 2019-07-08
+
+#=========================================
+# Confirm that a conversion list was given
+#=========================================
+if [ -z "$CONVERT_LST" ]; then
+    echo "NO CONVERSION LIST GIVEN!"
+    echo "A CONVERSION LIST IS REQUIRED!"
+    exit 1
+fi
 
 #=====================
 # configure repository
@@ -58,11 +68,43 @@ cd -
 HASH_FILE=${NCCONV_DIR}/${NB_SCRPT_DIR}/var_hashes.json
 updated_vars=`query_cmipdir $CMIP6_FINAL_DIR -q -u -f $HASH_FILE`
 
-#===================
-# Execute conversion 
-#===================
-./callcp.sh
+#=======================
+# submit conversion jobs
+#=======================
+# set some pertinent pycmor options
+TABGRP_OPTS1="--check_deltas --no_exclusions -L"
+TABGRP_OPTS2="$TABGRP_OPTS1 --update_hashes"
+for conversion in $CONVERT_LST; do
+    # parse conversion specs
+    vars=(`echo $conversion | tr ":" " "`)
+    runid=${vars[0]}
+    chunk=${vars[1]}  
+    user=${vars[2]} 
+    otp_f=${runid}_${chunk}_${user}_stdout_stderr
+    jobname=${runid}_${chunk}_${user}_conversion
+    
+    # submit job
+    echo "LAUNCHING CONVERSION ON ${user}'s $runid $chunk DATA!"
+    ARGLST="WRK_DIR=`pwd`,runid=$runid,user=$user,chunk=$chunk,TABGRP_OPTS1=$TABGRP_OPTS1,TABGRP_OPTS2=$TABGRP_OPTS2"
+    jobid=`jobsub -c $HDNODE --cwd callcp.sh -- -v "$ARGLST" -N $jobname -o $otp_f`
+    
+    # since we are writing hashes to a single file.. these must be serial. Monitor the job
+    until [ "$jobrunning" == "0" ]; do
+        sleep 60
+        jobrunning=0
+        
+        # if job is still running, flip switch to 1
+        jobst -c $HDNODE -u $(whoami) 2> /dev/null | grep -F "$jobid" >> /dev/null 2>&1 && jobrunning=1 || :
+    done
 
+    # flip switch back to nonzero number for next conversion
+    echo "Conversion job ended"
+    jobrunning=1
+    
+    # after the first conversion, update TABGRP_OPTS1 to use 'update_hashes' option
+    # so hash file is appended to for all remaning conversions
+    TABGRP_OPTS1=$TABGRP_OPTS2
+done
 #========================================================================
 # Store working directory and commit/push any updates to published status
 #========================================================================

@@ -31,7 +31,7 @@ setup_and_run:
         - triggers
         - nightly-builds@CanESM/ncconv
 
-convert-2005-rc3.1-his01:
+convert:
     stage: run_pycmor
     artifacts:
         name: "$CI_PROJECT_NAME-$CI_PIPELINE_ID-$GITLAB_USER_ID"
@@ -44,7 +44,7 @@ convert-2005-rc3.1-his01:
         expire_in: 1 week
     script:
         - . bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
-        - ${NB_SCRPT_DIR}/convert
+        - ${NB_SCRPT_DIR}/convert ${CONVERT_LIST}
     only:
         - triggers
 
