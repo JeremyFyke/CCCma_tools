@@ -4,8 +4,7 @@
 #          Quantities in square brackets are optional
 #          model_job is a CCCma job string
 #
-# Purpose: Extract source code from CanCPL, CanAM and CanDIAG repositories into a local directory
-#          and then compile one or more executables (e.g. coupler, AGCM, diagnostic program)
+# Purpose: compile the CanESM AGCM, coupler, NEMO, or diagnostic programs
 #
 # Options:
 # All options begin with a dash (-) and must appear before any other command line arg
@@ -132,11 +131,28 @@ build_CanNEMO(){
 
 }
 
+build_CanDIAG_files(){
+  # Generate archive libraries and program executables
+  # The files will be created in and below $RUNID_ROOT/executables (sometimes known as $RTEXTBLS)
+  # RUNID_ROOT = $RUNPATH_ROOT/PRODUCTION/$runid
+  echo "CCRNSRC is (compile_CanDIAG): " $CCRNSRC
+  [ -z "$CCRNSRC" ] && bail "build_CanDIAG_files: CODE_ROOT is not defined"
+  cd $CCRNSRC/tools || bail "build_CanDIAG_files: Cannot change to $CCRNSRC/tools"
+  # Assume that compile_CanDIAG_$this_mach was created during setup
+  [ -s compile_CanDIAG_$this_mach ] ||
+      bail "build_CanDIAG_files: compile_CanDIAG_$this_mach does not exist in $CCRNSRC/tools"
+  ./compile_CanDIAG_$this_mach
+  # This script will change directories several times so make sure we get back to where we started
+  cd $invoke_dir || bail "Unable to return to $invoke_dir"
+}
+
 GIT=git
 this_mach=$(uname -n|awk -F. '{print $1}')
 case $this_mach in
   xc1*) this_mach=hare;   GIT="ssh hare git" ;;
   xc2*) this_mach=brooks; GIT="ssh brooks git" ;;
+  *-ppp1) this_mach=ppp1 ;;
+  *-ppp2) this_mach=ppp2 ;;
 esac
 
 # Set defaults
@@ -315,8 +331,12 @@ done
 canesm_root=$(readlink -f $canesm_root 2>/dev/null)
 
 if [ $build_diagnostics -eq 1 ]; then
-  # Building diags will break a parallel make
-  make_tasks=''
+  build_CanDIAG_files
+
+  # if we aren't building anything else, exit
+  if [ $build_coupler -ne 1 -a $build_agcm -ne 1 -a $build_nemo -ne 1 ]; then
+    exit
+  fi
 fi
 
 # Define certain make command line arguments
@@ -333,13 +353,7 @@ invoke_dir=$PWD
 
 # Set a default for the install directory if not set on the command line
 if [ -z "$install_dir" ]; then
-  if [ $build_diagnostics -eq 1 ]; then
-    # Set the default for diags to a (hopefully) non-existent local dir since
-    # there can potentially be 2 or 3 hundred separate executables created
-    install_dir=progs_$stamp
-  else
-    install_dir=$PWD
-  fi
+  install_dir=$PWD
 fi
 
 # If install_dir is not a full path name then assume it is relative to the
@@ -355,14 +369,12 @@ install_dir_tmp=$(readlink -f $install_dir 2>/dev/null)
 eval set_by_user=\$sbu_build_dir
 if [ -z "$set_by_user" ]; then
   # The user has not supplied a build dir name on the command line
-  case ${build_agcm}_${build_diagnostics}_${build_coupler}_${build_nemo} in
-    1_0_0_0) # build AGCM only
+  case ${build_agcm}_${build_coupler}_${build_nemo} in
+    1_0_0) # build AGCM only
              build_dir=agcm ;;
-    0_1_0_0) # build DIAGS only
-             build_dir=diag ;;
-    0_0_1_0) # build coupler only
+    0_1_0) # build coupler only
              build_dir=coupler ;;
-    0_0_0_1) # build NEMO only
+    0_0_1) # build NEMO only
              build_dir=nemo ;;
     *) build_dir=build_$stamp ;;
   esac
@@ -686,7 +698,7 @@ if [ $build_nemo -eq 1 ]; then
   # Run the build script
   build_CanNEMO
 
-  if [ $build_coupler -ne 1 -a $build_agcm -ne 1 -a $build_diagnostics -ne 1 ]; then
+  if [ $build_coupler -ne 1 -a $build_agcm -ne 1 ]; then
     # Do not build anything else
     exit
   fi
@@ -704,22 +716,6 @@ cd $true_build_dir
 [ -s $CPLRSRC/src/drivers/cpl_cppdefs ] && ln -s $CPLRSRC/src/drivers/cpl_cppdefs
 
 # Define/append MAIN and TARGET lists
-
-if [ $build_diagnostics -eq 1 ]; then
-  if [ ${#MAINS[*]} -eq 0 ]; then
-    # If the user has not supplied an explicit list of file names to compile
-    # then compile all *.f files found in lspgm except those named in the following list
-    do_not_compile=(bar.f  barg.f  blt.f  budplot.f  budplt6.f  crvplot.f  ggplot.f  hdplot.f  hovplot.f  msdplot.f  shadtst.f  spplot.f  txtplot.f  xmplot.f  xplot.f  zlnplot.f  zxplot.f)
-    for file in $(find $DIAGSRC/lspgm/f_r8i8_linux -type f -name '*.f'); do
-      if [[ ${do_not_compile[*]} =~ $(basename $file) ]]; then
-        echo "   excluding $file"
-        continue
-      fi
-      MAINS[${#MAINS[*]}]=$(basename $file)
-      TARGETS[${#TARGETS[*]}]=$(basename $file .f)
-    done
-  fi
-fi
 
 if [ $build_coupler -eq 1 ]; then
   # Push the name of the coupler driver onto MAINS
@@ -836,26 +832,6 @@ else
     # Include only the common code subdir from the coupler
     echo "$(readlink -f $CPLRSRC/src/comm 2>/dev/null)" >> $path_list_file
   fi
-fi
-
-if [ $build_diagnostics -eq 1 ]; then
-  echo "$DIAGSRC/lspgm/f_r8i8_linux" >> $path_list_file
-  if [ $build_agcm -eq 0 ]; then
-    # Add certain lssub dirs only if they were not included above
-    if [ $build_coupler -eq 0 ]; then
-      for dir in ${lssub_comm_path_list[*]}; do
-        echo $dir >> $path_list_file
-      done
-    fi
-    for dir in ${lssub_diag_path_list[*]}; do
-      echo $dir >> $path_list_file
-    done
-  fi
-  # Put these dirs last so that files therein will only get used if
-  # they do not exist elsewhere
-  echo "$DIAGSRC/lssub/plots/ccrn" >> $path_list_file
-  echo "$DIAGSRC/lssub/diag/imsl" >> $path_list_file
-  echo "$DIAGSRC/lssub/model/agcm/gcm6u/modl" >> $path_list_file
 fi
 
 if [[ $verbose > 0 ]]; then

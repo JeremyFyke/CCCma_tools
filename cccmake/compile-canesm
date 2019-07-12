@@ -102,25 +102,6 @@ warn(){
 [ -z "$CCRNTMP" ] && bail "CCRNTMP is not a defined"
 [ -d "$CCRNTMP" ] || bail "CCRNTMP = $CCRNTMP is not a directory"
 
-
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-compile_CanDIAG_file() {
-  # Generate archive libraries and program executables
-  # The files will be created in and below $RUNID_ROOT/executables (sometimes known as $RTEXTBLS)
-  # RUNID_ROOT = $RUNPATH_ROOT/PRODUCTION/$runid
-  echo "CCRNSRC is (compile_CanDIAG): " $CCRNSRC
-  [ -z "$CCRNSRC" ] && bail "compile_CanDIAG_file: CODE_ROOT is not defined"
-  cd $CCRNSRC/tools || bail "compile_CanDIAG_file: Cannot change to $CCRNSRC/tools"
-  # Assume that compile_CanDIAG_$host_alias was created during setup
-  [ -s compile_CanDIAG_$host_alias ] ||
-      bail "compile_CanDIAG_file: compile_CanDIAG_$host_alias does not exist in $CCRNSRC/tools"
-  ./compile_CanDIAG_$host_alias
-  # This script will change directories several times so make sure we get back to where we started
-  cd $INVOKE_DIR || bail "Unable to return to $INVOKE_DIR"
-}
-# end compile_CanDIAG_file
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-
 # Verbosity flag (a larger value means greater verbosity)
 verbose=0
 
@@ -145,7 +126,7 @@ compile_agcm=0
 compile_agcm_32bit=0
 compile_cpl=0
 compile_nemo=0
-compile_prog=0
+compile_diags=0
 compile_all=0
 
 # save_exec = 1 means save model executables after they are created
@@ -175,7 +156,7 @@ do
     c) compile_cpl=1  ;;
     f) build_dir_mode=1 ;;
     n) compile_nemo=1 ;;
-    p) compile_prog=1 ;;
+    p) compile_diags=1 ;;
     s) save_exec=1 ;;
     v) verbose=`expr $verbose + 1` ;;
     j) THREADS="-j $OPTARG" ;;
@@ -185,9 +166,9 @@ do
     ?) usage -e $USAGE ;;
   esac
 done
-[ $compile_agcm -eq 0 -a $compile_cpl -eq 0 -a $compile_nemo -eq 0 -a $compile_prog -eq 0 ] &&
+[ $compile_agcm -eq 0 -a $compile_cpl -eq 0 -a $compile_nemo -eq 0 -a $compile_diags -eq 0 ] &&
     usage -e "One of -A -a -c -n or -p must be supplied on the command line --> $Runame $@ <--"
-declare -i ncomp=$(($compile_agcm + $compile_cpl + $compile_nemo + $compile_prog))
+declare -i ncomp=$(($compile_agcm + $compile_cpl + $compile_nemo + $compile_diags))
 if [[ $compile_all == 0 ]]; then
   [[ $ncomp == 1 ]] ||
     usage -e "Only one of -a -c or -n may be supplied on the command line --> $Runame $@ <--"
@@ -404,8 +385,8 @@ else
   [ $save_exec -eq 1 ] && buildexe_opts=-s
 fi
 
-if [[ $compile_prog == 1 ]]; then
-  compile_CanDIAG_file
+if [[ $compile_diags == 1 ]]; then
+  $BUILDEXE -d canesm_root=$CANESM_SRC $model_job
 fi
 
 if [[ $compile_cpl == 1 ]]; then
