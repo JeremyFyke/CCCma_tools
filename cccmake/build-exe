@@ -348,6 +348,24 @@ model_job_tmp=$(readlink -f $model_job 2>/dev/null)
     bail "Cannot find model job file $model_job"
 model_job=$model_job_tmp
 
+# if we are compiling the AGCM or Coupler, cccmf needs cppdefs_file and cppdefs_diag
+if [ $build_agcm -eq 1 -o $build_coupler -eq 1 ]; then
+  if [ -z "$cppdefs_file" ] ; then 
+    # cppdefs_file wasn't provided at CL.. extract from model job
+    eval `grep -m 1 "^ *cppdefs_file=" $model_job`
+    echo cppdefs_file=$cppdefs_file
+    [ -z "$cppdefs_file" ] && 
+        bail "build-exe: cppdefs_file must be defined in the model job or provided at the CL when compiling the coupler or AGCM"
+  fi
+  if [ -z "$cppdefs_diag" ] ; then
+    # cppdefs_diag wasn't provided at CL.. extract from model job
+    eval `grep -m 1 "^ *cppdefs_diag=" $model_job`
+    echo cppdefs_diag=$cppdefs_diag
+    [ -z "$cppdefs_diag" ] &&
+        bail "build-exe: cppdefs_diag must be defined in the model job or provided at the CL when compiling the coupler or AGCM"
+  fi
+fi
+
 # Keep track of the invocation directory
 invoke_dir=$PWD
 
@@ -856,8 +874,11 @@ for dir in ${dk_path_list[*]}; do
   echo $dir >> $pathdk_list_file
 done
 
+
+
 # Create the makefile
 echo "build-exe: Creating make file in $build_dir"
+
 ### TODO ### For now gcmparm is compiled by the intel compiler and is dynamically linked
 ### TODO ### so we need the intel programming environment to run cccmf, which uses gcmparm
 # time ( module swap PrgEnv-cray PrgEnv-intel; env CCRNSRC='' cccmf $up2patch_opt ${MAINS[@]} \
