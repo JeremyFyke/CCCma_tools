@@ -94,7 +94,7 @@ for conversion in $CONVERT_LST; do
         jobrunning=0
         
         # if job is still running, flip switch to 1
-        jobck -c $HDNODE $jobid && jobrunning=1 || :
+        jobchk -c $HDNODE $jobid && jobrunning=1 || :
     done
 
     # flip switch back to nonzero number for next conversion
