@@ -94,7 +94,7 @@ for conversion in $CONVERT_LST; do
         jobrunning=0
         
         # if job is still running, flip switch to 1
-        jobst -c $HDNODE -u $(whoami) 2> /dev/null | grep -F "$jobid" >> /dev/null 2>&1 && jobrunning=1 || :
+        jobck -c $HDNODE $jobid && jobrunning=1 || :
     done
 
     # flip switch back to nonzero number for next conversion
