@@ -4,7 +4,7 @@
 #          Quantities in square brackets are optional
 #          model_job is a CCCma job string
 #
-# Purpose: compile the CanESM AGCM, coupler, NEMO, or diagnostic programs
+# Purpose: compile the CanESM AGCM, coupler, or diagnostic programs
 #
 # Options:
 # All options begin with a dash (-) and must appear before any other command line arg
@@ -12,7 +12,6 @@
 #   -a     ...Compile the AGCM
 #   -c     ...Compile the coupler
 #   -d     ...Compile diagnostic programs
-#   -n     ...Compile NEMO
 #   -f     ...Never query the user before overwriting an existing build dir
 #   -j INT ...Use INT tasks when compiling (INT is 8 by default)
 #   -m     ...Populate the build directory and create the make file but do not compile
@@ -35,12 +34,8 @@
 #   build_dir=DIR            ...the directory in which the build will take place
 #   progs=LIST               ...A white space separated list of files that contain "main" programs
 #                               This is in addition to those implied by the -a, -c, -d or -n options
-#   nemo_exec=STRING         ...the name of the NEMO executable (this name will be augmented with commit info)
 #   cancpl_exec=STRING       ...the name of the coupler executable (this name will be augmented with commit info)
 #   canam_exec=STRING        ...the name of the AGCM executable (this name will be augmented with commit info)
-#   nemo_config=STRING       ...the name of NEMO configuration
-#   nemo_add_cpp_keys=STRING ...cpp keys to add for this nemo configuration
-#   nemo_del_cpp_keys=STRING ...cpp keys to remove for this nemo configuration
 #
 # Examples:
 #  To compile the coupler with version and repo location defined by the variables
@@ -105,32 +100,6 @@ if [ -z "$target_pfx" ]; then
 fi
 }
 
-build_CanNEMO(){
-  [ -z "$BUILD_NEMO" ]  && bail "build_CanNEMO: BUILD_NEMO is not defined"
-  [ -z "$NEMOSRC" ]     && bail "build_CanNEMO: NEMOSRC is not defined"
-  [ -z "$nemo_exec" ]   && bail "build_CanNEMO: nemo_exec is not defined"
-  # Remove any trailing underscore on nemo_exec
-  [ -z "$nemo_arch" ]   && bail "build_CanNEMO: nemo_arch is not defined"
-  nemo_exec=${nemo_exec%_}
-  [ -z "$nemo_config" ] && bail "build_CanNEMO: nemo_config is not defined"
-  [ -z "$CPLRSRC" ]     && bail "build_CanNEMO: CPLRSRC is not defined"
-  [ -z "$build_dir" ]   && bail "build_CanNEMO: build_dir is not defined"
-  mkdir -p $build_dir
-
-  export CCRNTMP=$build_dir
-  nemo_build_opts=""
-  [ -n $nemo_add_cpp_keys ] && nemo_build_opts+=" add_key=$nemo_add_cpp_keys"
-  [ -n $nemo_del_cpp_keys ] && nemo_build_opts+=" del_key=$nemo_del_cpp_keys"
-  echo "$nemo_config"
-
-  # Build NEMO based on srcpath - i.e. cp from path, dont extract from repo
-  $BUILD_NEMO -k -s srcpath=$NEMOSRC exec=$nemo_exec arch=$nemo_arch   \
-              refcfg=$nemo_config cfg=$nemo_config                  \
-              cancpl_repo=$CPLRSRC       \
-              $nemo_build_opts 
-
-}
-
 build_CanDIAG_files(){
   # Generate archive libraries and program executables
   # The files will be created in and below $RUNID_ROOT/executables (sometimes known as $RTEXTBLS)
@@ -168,11 +137,6 @@ model_job=''
 # with each subdir containing source code for the corresponding model component
 canesm_root=''
 
-# default nemo settings
-nemo_config=${nemo_config:=CCC_CANCPL_ORCA1_LIM_CMOC}
-nemo_arch=xlf_aix-cancpl
-[ -z "$nemo_exec" ] && nemo_exec=dev_ccc_cancpl_orca1_lim.exe
-
 # If query_model_job_for_ver = 1 then the user supplied model job string will be
 # used to extract repo location and version information. Normally the defaults set
 # above are used unless they are reset by the user on the command line 
@@ -208,7 +172,6 @@ build_agcm=0
 build_agcm_32bit=0
 build_diagnostics=0
 build_coupler=0
-build_nemo=0
 
 # save_exec = 1 means save model executables after they are created
 # otherwise model executables are never saved
@@ -240,12 +203,8 @@ xc40_opts=''
 # Run or do not run up2patch from cccmf
 up2patch_opt=" --up2patch"
 
-# Additional keys to add/remove from NEMO at compile time
-nemo_add_cpp_keys=''
-nemo_del_cpp_keys='' 
-
 # process command line options
-while getopts abcdfhj:kmnsvx opt
+while getopts abcdfhj:kmsvx opt
 do
   case $opt in
     a) build_agcm=1 ;;
@@ -255,7 +214,6 @@ do
        up2patch_opt=" --noup2patch"
        ;;
     f) build_dir_mode=1 ;;
-    n) build_nemo=1 ;;
     m) create_makefile_only=1
        keep_build_dir=1
        ;;
@@ -287,9 +245,6 @@ for arg in "$@"; do
            canesm_root)       ;;
            canam_exec)        ;;
            cancpl_exec)       ;;
-           nemo_exec)         ;;
-           nemo_add_cpp_keys) ;; 
-           nemo_del_cpp_keys) ;; 
            build_dir)         ;;
            target_pfx)        ;;
            install_dir)       ;;
@@ -307,7 +262,6 @@ for arg in "$@"; do
                   ;;
            FC|FFLAGS|LIBS|INCS|LDFLAGS|CPPFLAGS|ADD2VPATH)
                          export $var ; eval sbu_${var}=1 ;; # Passed to cccmf
-           nemo_config)       ;;
            *) usage -e "Invalid command line arg --> $arg <-- Unknown variable." ;;
          esac
          ;;
@@ -334,7 +288,7 @@ if [ $build_diagnostics -eq 1 ]; then
   build_CanDIAG_files
 
   # if we aren't building anything else, exit
-  if [ $build_coupler -ne 1 -a $build_agcm -ne 1 -a $build_nemo -ne 1 ]; then
+  if [ $build_coupler -ne 1 -a $build_agcm -ne 1 ]; then
     exit
   fi
 fi
@@ -387,13 +341,11 @@ install_dir_tmp=$(readlink -f $install_dir 2>/dev/null)
 eval set_by_user=\$sbu_build_dir
 if [ -z "$set_by_user" ]; then
   # The user has not supplied a build dir name on the command line
-  case ${build_agcm}_${build_coupler}_${build_nemo} in
-    1_0_0) # build AGCM only
+  case ${build_agcm}_${build_coupler} in
+    1_0) # build AGCM only
              build_dir=agcm ;;
-    0_1_0) # build coupler only
+    0_1) # build coupler only
              build_dir=coupler ;;
-    0_0_1) # build NEMO only
-             build_dir=nemo ;;
     *) build_dir=build_$stamp ;;
   esac
 fi
@@ -552,11 +504,6 @@ if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
 	export FOR_IGNORE_EXCEPTIONS=true
       fi
 
-      # These are used for the NEMO build
-      # In time these deinitions will be set elsewhere but simply hard code them here for now
-      nemo_arch=intel_xc40-cancpl
-      [ -z "$nemo_exec" ] && nemo_exec=testing_intel_ccc_cancpl_orca1_lim.exe
-
       # xc40_opts="$xc40_opts prgenv=intel"
       WSZ='-r8 -i8 -align array64byte ' # 64-bit
 #     WSZ='-align array64byte ' # 32-bit
@@ -590,11 +537,6 @@ if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
       module load cray-shmem
       module load atp
       export ATP_ENABLED=1
-
-      # These are used for the NEMO build
-      # In time these deinitions will be set elsewhere but simply hard code them here for now
-      nemo_arch=cray_xc40-cancpl
-      [ -z "$nemo_exec" ] && nemo_exec=testing_cray_ccc_cancpl_orca1_lim.exe
 
       # xc40_opts="$xc40_opts prgenv=cray"
       WSZ='-s real64 -s integer64 -s word_pointer'
@@ -635,7 +577,7 @@ TOOLSSRC=$canesm_root/CCCma_tools
 
 [ -d $AGCMSRC ]  || bail "$AGCMSRC is not a directory"
 [ -d $DIAGSRC ]  || bail "$DIAGSRC is not a directory"
-[ -d $CPLRSRC ]   || bail "$CPLRSRC is not a directory"
+[ -d $CPLRSRC ]  || bail "$CPLRSRC is not a directory"
 [ -d $NEMOSRC ]  || bail "$NEMOSRC is not a directory"
 [ -d $TOOLSSRC ] || bail "$TOOLSSRC is not a directory"
 
@@ -660,67 +602,6 @@ echo "build-exe: TOOLS_COMMIT=$TOOLS_COMMIT"                                    
 [ -z "$sbu_target_pf" ] && setTargetPfx
 echo "build-exe: Using target_pfx=$target_pfx"                                  | tee -a $build_info
 echo "build-exe: ==========================================================="   | tee -a $build_info
-
-#===============================================================================
-#=== Build NEMO
-#===============================================================================
-
-if [ $build_nemo -eq 1 ]; then
-  # Allow a user supplied NEMO repo path to override the current value of nemo_repo
-  [ -z "$sbu_nemo_repo" ] || NEMOSRC=$nemo_repo
-
-  echo "build-exe: NEMOSRC=$NEMOSRC"
-  if [ -n "$NEMOSRC" -a -d $NEMOSRC ]; then
-    # Get build-nemo from the NEMO repo on disk
-    [ -f $NEMOSRC/bin/build-nemo ] && cp $NEMOSRC/bin/build-nemo .
-    echo "Found build-nemo at $NEMOSRC/bin/build-nemo"
-  else
-    # Extract the desired version of the NEMO build script from the NEMO repo
-    #gitrip $nemo_ver build-nemo repo=$NEMOSRC
-    bail "Unable to extract version $nemo_ver of the NEMO build script from $NEMOSRC"
-  fi
-  [ -s build-nemo ] || bail "Unable to extract version $nemo_ver of the NEMO build script from $NEMOSRC"
-
-  # Modify build-nemo to use "-j 1" with make
-  # The build fails in the xc40 cray prgenv with the error "ftn-3178 crayftn: LIMIT in command line"
-  # This is explained as "There is a problem with a temp file or a program library file being
-  # used in this compilation" by the "explain ftn-3178" command on the xc40.
-  # The problem goes away if only 1 task is used by make (ie make -j 1 ...)
-  
-  # **Unecessary since we are using the intel compiler. NCS 10/2017**
-  #sed 's/THREADS=.*/THREADS=/' build-nemo > tmp_build-nemo
-  #mv tmp_build-nemo build-nemo
-
-  # Modify build-nemo so that it will copy the NEMO executable to the install directory
-  # Ensure the install directory exists
-  #[ -d "$install_dir" ] ||
-  #   { echo "Install directory --> $install_dir <-- does not exist. It will be created.";
-  #     mkdir -p -m 755 $install_dir || bail "Unable to create install directory $install_dir"; }
-  #sed '/^ *save *\$nemo_exe/{x;s%^%  cp -f \$nemo_exe '${install_dir}' \&\& echo "Created '${install_dir}/'\$nemo_exe"%p;x;}' build-nemo > tmp_build-nemo
-  #mv tmp_build-nemo build-nemo
-
-  # Modify build-nemo so that it will load certain modules prior to runnning makename
-  #sed '/^ *makenemo /{x;s/^/  module load cray-mpich \&\& module load cray-netcdf \&\& module load cray-hdf5/p;x;}' build-nemo > tmp_build-nemo
-  #mv tmp_build-nemo build-nemo
-
-  # Modify permissions on build-nemo so that it is executable
-  chmod 755 build-nemo
-
-  # Define all variables required for the NEMO build
-  BUILD_NEMO=./build-nemo
-  nemo_config=${nemo_config:=CCC_CANCPL_ORCA1_LIM_CMOC}
-  nemo_arch=${nemo_arch:=intel_xc40-cancpl}
-  [ -z "$nemo_exec" ] && setTargetPfx
-  nemo_exec=${nemo_exec:=${target_pfx:-mc_${runid}_${year}_m${mon}_}nemo.exe}
-
-  # Run the build script
-  build_CanNEMO
-
-  if [ $build_coupler -ne 1 -a $build_agcm -ne 1 ]; then
-    # Do not build anything else
-    exit
-  fi
-fi
 
 #===============================================================================
 #=== Create the makefile required for this build
