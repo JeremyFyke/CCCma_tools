@@ -11,7 +11,6 @@
 # Single letter options may be combined, as in "build-exe -vv ..."
 #   -a     ...Compile the AGCM
 #   -c     ...Compile the coupler
-#   -d     ...Compile diagnostic programs
 #   -j INT ...Use INT tasks when compiling (INT is 8 by default)
 #   -m     ...Populate the build directory and create the make file but do not compile
 #             This option implies -k
@@ -99,21 +98,6 @@ if [ -z "$target_pfx" ]; then
 fi
 }
 
-build_CanDIAG_files(){
-  # Generate archive libraries and program executables
-  # The files will be created in and below $RUNID_ROOT/executables (sometimes known as $RTEXTBLS)
-  # RUNID_ROOT = $RUNPATH_ROOT/PRODUCTION/$runid
-  echo "CCRNSRC is (compile_CanDIAG): " $CCRNSRC
-  [ -z "$CCRNSRC" ] && bail "build_CanDIAG_files: CODE_ROOT is not defined"
-  cd $CCRNSRC/tools || bail "build_CanDIAG_files: Cannot change to $CCRNSRC/tools"
-  # Assume that compile_CanDIAG_$this_mach was created during setup
-  [ -s compile_CanDIAG_$this_mach ] ||
-      bail "build_CanDIAG_files: compile_CanDIAG_$this_mach does not exist in $CCRNSRC/tools"
-  ./compile_CanDIAG_$this_mach
-  # This script will change directories several times so make sure we get back to where we started
-  cd $invoke_dir || bail "Unable to return to $invoke_dir"
-}
-
 GIT=git
 this_mach=$(uname -n|awk -F. '{print $1}')
 case $this_mach in
@@ -156,7 +140,6 @@ create_makefile_only=0
 
 build_agcm=0
 build_agcm_32bit=0
-build_diagnostics=0
 build_coupler=0
 
 # save_exec = 1 means save model executables after they are created
@@ -196,9 +179,6 @@ do
     a) build_agcm=1 ;;
     b) build_agcm_32bit=1 ;;
     c) build_coupler=1 ;;
-    d) build_diagnostics=1
-       up2patch_opt=" --noup2patch"
-       ;;
     m) create_makefile_only=1
        keep_build_dir=1
        ;;
@@ -242,7 +222,6 @@ for arg in "$@"; do
                     TARGETS[${#TARGETS[*]}]=$(basename $file .f)
                   done
                   up2patch_opt=" --noup2patch"
-                  build_diagnostics=1
                   ;;
            FC|FFLAGS|LIBS|INCS|LDFLAGS|CPPFLAGS|ADD2VPATH)
                          export $var ; eval sbu_${var}=1 ;; # Passed to cccmf
@@ -267,15 +246,6 @@ done
 
 # get full path to code source directory
 canesm_root=$(readlink -f $canesm_root 2>/dev/null)
-
-if [ $build_diagnostics -eq 1 ]; then
-  build_CanDIAG_files
-
-  # if we aren't building anything else, exit
-  if [ $build_coupler -ne 1 -a $build_agcm -ne 1 ]; then
-    exit
-  fi
-fi
 
 # Define certain make command line arguments
 [ -n "$make_tasks" ] && make_opts+=" -j $make_tasks"
