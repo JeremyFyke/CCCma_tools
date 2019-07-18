@@ -12,7 +12,6 @@
 #   -a     ...Compile the AGCM
 #   -c     ...Compile the coupler
 #   -d     ...Compile diagnostic programs
-#   -f     ...Never query the user before overwriting an existing build dir
 #   -j INT ...Use INT tasks when compiling (INT is 8 by default)
 #   -m     ...Populate the build directory and create the make file but do not compile
 #             This option implies -k
@@ -137,11 +136,6 @@ model_job=''
 # with each subdir containing source code for the corresponding model component
 canesm_root=''
 
-# If query_model_job_for_ver = 1 then the user supplied model job string will be
-# used to extract repo location and version information. Normally the defaults set
-# above are used unless they are reset by the user on the command line 
-query_model_job_for_ver=0
-
 # The names of the "main" programs that are to be compiled
 declare -a MAINS
 
@@ -151,18 +145,10 @@ declare -a TARGETS
 # The directory in which the executable will be created
 build_dir=''
 
-# The directory into which the executable will be copied after they are built
-install_dir=''
-
 # A boolean flag to determine whether or not the build dir will be removed after the build
 #   keep_build_dir = 0 ...remove the build dir
 #   keep_build_dir = 1 ...do not remove the build dir
 keep_build_dir=0
-
-# build_dir_mode = 0 means always query the user before overwriting an existing build dir
-# build_dir_mode = 1 means never query the user before overwriting an existing build dir
-# build_dir_mode = 2 means if build_dir exists then attempt a remake
-build_dir_mode=2
 
 # create_makefile_only = 1 means clone all source and create the makefile but do not build
 # This implies -k (aka keep_build_dir=1)
@@ -213,7 +199,6 @@ do
     d) build_diagnostics=1
        up2patch_opt=" --noup2patch"
        ;;
-    f) build_dir_mode=1 ;;
     m) create_makefile_only=1
        keep_build_dir=1
        ;;
@@ -247,7 +232,6 @@ for arg in "$@"; do
            cancpl_exec)       ;;
            build_dir)         ;;
            target_pfx)        ;;
-           install_dir)       ;;
            build_info)        ;;
            runid)             ;;
            cppdefs_file)      ;;
@@ -323,21 +307,9 @@ fi
 # Keep track of the invocation directory
 invoke_dir=$PWD
 
-# Set a default for the install directory if not set on the command line
-if [ -z "$install_dir" ]; then
-  install_dir=$PWD
-fi
-
-# If install_dir is not a full path name then assume it is relative to the
-# current working dir and resolve any links so it may be used in the make file
-[[ "${install_dir:0:1}" == "/" ]] || install_dir=$(readlink -f $PWD)/$install_dir
-install_dir_tmp=$(readlink -f $install_dir 2>/dev/null)
-[ -n "$install_dir_tmp" ] && install_dir=$install_dir_tmp
-
-#===============================================================================
-#=== Create the build dir and change to it
-#===============================================================================
-
+#=========================
+#=== Setup build directory
+#=========================
 eval set_by_user=\$sbu_build_dir
 if [ -z "$set_by_user" ]; then
   # The user has not supplied a build dir name on the command line
@@ -356,81 +328,16 @@ fi
 
 echo "build-exe: build_dir = $build_dir"
 
-create_build_dir=0
+# remove build directory if it already exists
 if [ -e $build_dir ]; then
   warn "build-exe: The build directory already exists:  $build_dir"
-  warn "build-exe: You can run make using the existing makefile or remove the build directory and recreate it now."
-  if [[ $- != *i* && -z "$SSH_TTY" ]]; then
-    # This is not an interactive shell. Create the build dir below
-    warn "The build_dir already exists:  $build_dir"
-    warn "It will be removed and then recreated."
-    create_build_dir=1
-  fi
-  ans=''
-  if [ $build_dir_mode -eq 0 ]; then
-    # If build_dir exists then query the user before removing it
-    echo " "
-#    echo "build-exe: ### build_dir already exists:  $build_dir"
-    echo -n "build-exe: ### Do you want to delete it and continue (y/n) (default n) > "
-    read ans
-  elif [ $build_dir_mode -eq 2 ]; then
-    # If build_dir exists then attempt a remake
-    # First verify that it looks like a build dir that was previously created by this program
-    declare -i missing=0
-    if [ -d $build_dir/build ]; then
-      # The build dir exists
-      # Check for a makefile
-      [ -s $build_dir/build/makefile ] || missing += 1
-    else
-      # The build dir does not exist
-      warn "build dir = $build_dir/build does not exist"
-      missing+=1
-    fi
-    if [[ $missing != 0 ]]; then
-       warn "build dir = $build_dir/build does is not a directory or does not contain a makefile"
-       bail "Retry with a different path for build_dir"
-    fi
-    # The build dir exists and contains a makefile
-    echo -n "build-exe: ### Do you want to rerun make (y/n) (default y) > "
-    read ans
-    [ -z "$ans" ] && ans=y # default to yes here
-    patt='^ *[yY]'
-    if [[ $ans =~ $patt ]]; then
-      warn "Rerunning make in $build_dir/build"
-      (cd $build_dir/build && make) || bail "Unable to rerun make in $build_dir/build"
-      warn "Stopping now"
-      exit 0
-      ans=y
-    else
-      # Do not rerun make but do remove, then recreate the directory below after querying the user
-      echo -n "build-exe: ### Do you want to delete the build directory (y/n) (default n) > "
-      read ans
-    fi
-  else
-    ans=y
-  fi
-  # If we get to this point then the value of ans will determine the fate of build_dir
-  patt='^ *[yY]' # anything starting with y or Y means yes, otherwise the answer is no
-  if [[ $ans =~ $patt ]]; then
-    # Remove and recreate the build directory
-    rm -fr $build_dir
-    sleep 1
-    mkdir -m 755 -p $build_dir || bail "Unable to create $build_dir"
-  else
-    echo "build-exe: Retry with another choice for build_dir."
-    exit
-  fi
-else
-  # build_dir does not exist
-  create_build_dir=1
-fi
-if [ $create_build_dir -eq 1 ]; then
-  # If build_dir does not exist then attempt to create it
-  mkdir -m 755 -p $build_dir || bail "Unable to create $build_dir"
+  warn "It will be removed and then recreated."
+  rm -rf $build_dir
+  sleep 1
 fi
 
-# Change to the parent build directory which will contain related sudirectories and other files
-#  e.g. the "build" subdir and possibly (cloned) source directories as well as the "build-info" file
+# create build directory and navigate into it
+mkdir -m 755 -p $build_dir || bail "Unable to create $build_dir"
 cd $build_dir || bail "Unable to change to the build dir $build_dir"
 echo "build-exe: Building this project in $build_dir"
 
@@ -459,15 +366,11 @@ echo "   User: $(whoami)" >> $build_info
 # The variables in this file will be defined 1 per line with each line of the form
 #    var = value
 # The value may be empty if the variable is defined but has a NULL value
+
 cccmf model_job=$model_job parmsub_file=parmsub_parameters
 [ -s parmsub_parameters ] || bail "Unable to create parmsub parameters file"
 # Define a list of variable names to be extracted from the model job string, if present therein
 vlist="runid year mon year_restart mon_restart model start modver"
-if [ $query_model_job_for_ver -eq 1 ]; then
-  # Add variables containing repo locations and version information
-  vlist+="cancpl_repo canesm_ver cancpl_ver canam_repo canam_ver candiag_repo candiag_ver
-          nemo_ver nemo_repo nemo_config nemo_exec nemo_arch"
-fi
 echo "build-exe: These variables enter the environment from the user supplied file $model_job"
 for var in $vlist; do
   # Do not reset a variable that was set on the command line
@@ -482,6 +385,9 @@ for var in $vlist; do
   fi
 done
 
+#==================================
+#=== Set up compilation environment
+#==================================
 if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
   # Define fortran compiler and options used on the xc40
   xc40_compiler=${xc40_compiler:=intel}
@@ -495,27 +401,27 @@ if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
         module swap PrgEnv-$curr_prgenv PrgEnv-intel
       fi
       if [ $build_coupler -eq 1 ] ; then
-	module load cray-hdf5
-	module load cray-netcdf
-	module load cray-mpich
-	module load cray-shmem
-	module load atp
-	export ATP_ENABLED=1
-	export FOR_IGNORE_EXCEPTIONS=true
+        module load cray-hdf5
+        module load cray-netcdf
+        module load cray-mpich
+        module load cray-shmem
+        module load atp
+        export ATP_ENABLED=1
+        export FOR_IGNORE_EXCEPTIONS=true
       fi
 
-      # xc40_opts="$xc40_opts prgenv=intel"
-      WSZ='-r8 -i8 -align array64byte ' # 64-bit
-#     WSZ='-align array64byte ' # 32-bit
-      CPPDEFS='-fpp -D_IMPI_=4 -D_Cray_XC30'
-#     OPT='-openmp -list -traceback -O1 -init=arrays -init=zero -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads'
-#     OPT='-openmp -list -traceback -O3                         -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
+        # xc40_opts="$xc40_opts prgenv=intel"
+        WSZ='-r8 -i8 -align array64byte ' # 64-bit
+        # WSZ='-align array64byte ' # 32-bit
+        CPPDEFS='-fpp -D_IMPI_=4 -D_Cray_XC30'
+        # OPT='-openmp -list -traceback -O1 -init=arrays -init=zero -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads'
+        # OPT='-openmp -list -traceback -O3                         -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
       if [ $build_agcm -eq 1 -a $build_agcm_32bit -eq 1 ]; then
-	OPT='-openmp -list -traceback -O2 -mp1                                      -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
+        OPT='-openmp -list -traceback -O2 -mp1                                      -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
       else
-	OPT='-openmp -list -traceback -O3                                           -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
+        OPT='-openmp -list -traceback -O3                                           -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
       fi
-#     DBG='-g'
+      #DBG='-g'
       DBG='  '
       [ -z "$sbu_FC" ]     && export FC=ftn
       [ -z "$sbu_FFLAGS" ] && export FFLAGS="$CPPDEFS $DBG -Qoption,link,--noinhibit-exec $OPT $WSZ"
@@ -557,7 +463,7 @@ fi
 #=== Check main source directory and store repos and commits for logging
 #===============================================================================
 
-# Change back to the root build directory where all source dirs will live
+# Change back to the root build directory and store repo hashes in build_info file
 cd $build_dir
 
 echo "build-exe: Looking for source code in $canesm_root"
@@ -603,19 +509,16 @@ echo "build-exe: TOOLS_COMMIT=$TOOLS_COMMIT"                                    
 echo "build-exe: Using target_pfx=$target_pfx"                                  | tee -a $build_info
 echo "build-exe: ==========================================================="   | tee -a $build_info
 
-#===============================================================================
-#=== Create the makefile required for this build
-#===============================================================================
-
+#=======================================================================
+#=== Build list of source files and targets for the makefile generation
+#=======================================================================
 # Change to the dir in which the build will actually take place
-# cd build
 cd $true_build_dir
 
 # Create a link to the coupler preprocessor include file
 [ -s $CPLRSRC/src/drivers/cpl_cppdefs ] && ln -s $CPLRSRC/src/drivers/cpl_cppdefs
 
 # Define/append MAIN and TARGET lists
-
 if [ $build_coupler -eq 1 ]; then
   # Push the name of the coupler driver onto MAINS
   MAINS[${#MAINS[*]}]=cpl_main.F90
@@ -755,9 +658,9 @@ for dir in ${dk_path_list[*]}; do
   echo $dir >> $pathdk_list_file
 done
 
-
-
-# Create the makefile
+#=======================
+#=== Create the makefile
+#=======================
 echo "build-exe: Creating make file in $build_dir"
 
 ### TODO ### For now gcmparm is compiled by the intel compiler and is dynamically linked
@@ -791,7 +694,6 @@ fi
 #===============================================================================
 #=== Run make to build the requested targets
 #===============================================================================
-
 if [ $create_makefile_only -ne 1 ]; then
   # Actually build the target
   echo "build-exe: Programs to be built in ${build_dir}:  ${MAINS[@]}"
@@ -804,28 +706,18 @@ if [ $create_makefile_only -ne 1 ]; then
   if [ $? -ne 0 ]; then
     # Always keep the build directory when make fails
     keep_build_dir=1
-    # Display error
-    # echo "-------------------------- make stdout -------------------------------"
-    # cat make-out
     echo "-------------------------- make stderr -------------------------------"
     cat make-err
     echo "----------------------------------------------------------------------"
     echo "build-exe: **EE** make failed"
   else
-    # make succeeds
+    # make succeeds, save the executables
     echo "build-exe: Compile successful for ${MAINS[@]}"
-    # Ensure the install directory exists
-    [ -d "$install_dir" ] ||
-       { echo "Install directory --> $install_dir <-- does not exist. It will be created.";
-         mkdir -p -m 755 $install_dir || bail "Unable to create install directory $install_dir"; }
-    # Copy all build targets into the install directory (this is typically the invoking directory)
-    copied_list=''
+    saved_list=''
     for target in ${TARGETS[*]}; do
       [ -z "$target" ] && continue
       [ -s "$target" ] || continue
-      #cp $target $install_dir
-      #chmod 755 $install_dir/$target
-      copied_list+=" $target"
+      saved_list+=" $target"
       if [ $save_exec -eq 1 ]; then
         # Also save targets on RUNPATH
         # This will create a link in the build dir that points to the executable on RUNPATH
