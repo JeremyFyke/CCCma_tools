@@ -102,25 +102,6 @@ warn(){
 [ -z "$CCRNTMP" ] && bail "CCRNTMP is not a defined"
 [ -d "$CCRNTMP" ] || bail "CCRNTMP = $CCRNTMP is not a directory"
 
-
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-compile_CanDIAG_file() {
-  # Generate archive libraries and program executables
-  # The files will be created in and below $RUNID_ROOT/executables (sometimes known as $RTEXTBLS)
-  # RUNID_ROOT = $RUNPATH_ROOT/PRODUCTION/$runid
-  echo "CCRNSRC is (compile_CanDIAG): " $CCRNSRC
-  [ -z "$CCRNSRC" ] && bail "compile_CanDIAG_file: CODE_ROOT is not defined"
-  cd $CCRNSRC/tools || bail "compile_CanDIAG_file: Cannot change to $CCRNSRC/tools"
-  # Assume that compile_CanDIAG_$host_alias was created during setup
-  [ -s compile_CanDIAG_$host_alias ] ||
-      bail "compile_CanDIAG_file: compile_CanDIAG_$host_alias does not exist in $CCRNSRC/tools"
-  ./compile_CanDIAG_$host_alias
-  # This script will change directories several times so make sure we get back to where we started
-  cd $INVOKE_DIR || bail "Unable to return to $INVOKE_DIR"
-}
-# end compile_CanDIAG_file
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-
 # Verbosity flag (a larger value means greater verbosity)
 verbose=0
 
@@ -145,7 +126,7 @@ compile_agcm=0
 compile_agcm_32bit=0
 compile_cpl=0
 compile_nemo=0
-compile_prog=0
+compile_diags=0
 compile_all=0
 
 # save_exec = 1 means save model executables after they are created
@@ -175,7 +156,7 @@ do
     c) compile_cpl=1  ;;
     f) build_dir_mode=1 ;;
     n) compile_nemo=1 ;;
-    p) compile_prog=1 ;;
+    p) compile_diags=1 ;;
     s) save_exec=1 ;;
     v) verbose=`expr $verbose + 1` ;;
     j) THREADS="-j $OPTARG" ;;
@@ -185,9 +166,9 @@ do
     ?) usage -e $USAGE ;;
   esac
 done
-[ $compile_agcm -eq 0 -a $compile_cpl -eq 0 -a $compile_nemo -eq 0 -a $compile_prog -eq 0 ] &&
+[ $compile_agcm -eq 0 -a $compile_cpl -eq 0 -a $compile_nemo -eq 0 -a $compile_diags -eq 0 ] &&
     usage -e "One of -A -a -c -n or -p must be supplied on the command line --> $Runame $@ <--"
-declare -i ncomp=$(($compile_agcm + $compile_cpl + $compile_nemo + $compile_prog))
+declare -i ncomp=$(($compile_agcm + $compile_cpl + $compile_nemo + $compile_diags))
 if [[ $compile_all == 0 ]]; then
   [[ $ncomp == 1 ]] ||
     usage -e "Only one of -a -c or -n may be supplied on the command line --> $Runame $@ <--"
@@ -214,12 +195,6 @@ for arg in "$@"; do
          val=`echo $val|sed 's/^ *//; s/ *$//'`  # remove leading and trailing space
          [ -z "$val" ] && bail "Invalid command line arg --> $arg <-- Empty value."
          case $var in
-           repo|canesm_repo) sbu_canesm_repo=1 # location on disk into which the CanESM repo was cloned
-                      canesm_repo="$val"
-                      ;;
-           ver|canesm_ver) sbu_canesm_ver=1    # The CanESM commit associated with this build
-                      canesm_ver="$val"
-                      ;;
            build_exe) # path to a user supplied version of build-exe
                       build_exe="$val"
                       ;;
@@ -271,50 +246,48 @@ canesm_root=${canesm_root%/}
 echo "RUNID_ROOT_DIR = $canesm_root"
 
 # Ensure the CanESM root directory exists and contains all the expected component model subdirectories
-CANESM_REPO=$canesm_root/canesm
-[ -d "$CANESM_REPO" ] || CANESM_REPO=$canesm_root/CanESM
-[ -d "$CANESM_REPO" ] || bail "CANESM_REPO=$CANESM_REPO is not a directory"
-CANESM_REPO=$(readlink -f $CANESM_REPO)  # Ensure a full pathname
-CANESM_COMMIT=$(cd $CANESM_REPO; git rev-parse HEAD) ||
-    bail "Unable to extract HEAD commit from $CANESM_REPO"
-echo "Found HEAD commit $CANESM_COMMIT in CanESM repo $CANESM_REPO"
+CANESM_SRC=$canesm_root/CanESM
+[ -d "$CANESM_SRC" ] || bail "CANESM_SRC=$CANESM_SRC is not a directory"
+CANESM_SRC=$(readlink -f $CANESM_SRC)  # Ensure a full pathname
+CANESM_COMMIT=$(cd $CANESM_SRC; git rev-parse HEAD) ||
+    bail "Unable to extract HEAD commit from $CANESM_SRC"
+echo "Found HEAD commit $CANESM_COMMIT in CanESM repo $CANESM_SRC"
 
-# Verify that sub directories for all component models exist in CANESM_REPO
+# Verify that sub directories for all component models exist in CANESM_SRC
 # Set the version of each component model to the HEAD commit in these directories
-
-CONFIG_DIR=$CANESM_REPO/CONFIG
+CONFIG_DIR=$CANESM_SRC/CONFIG
 [ -d $CONFIG_DIR ] || bail "CONFIG_DIR=$CONFIG_DIR is not a directory"
 CONFIG_DIR=$(readlink -f $CONFIG_DIR)  # Ensure a full pathname
 
-AGCM_REPO=$CANESM_REPO/CanAM
+AGCM_REPO=$CANESM_SRC/CanAM
 [ -d $AGCM_REPO ] || bail "AGCM_REPO=$AGCM_REPO is not a directory"
 AGCM_REPO=$(readlink -f $AGCM_REPO)  # Ensure a full pathname
 AGCM_COMMIT=$(cd $AGCM_REPO; git rev-parse HEAD) ||
     bail "Unable to extract HEAD commit from $AGCM_REPO"
 echo "Found HEAD commit $AGCM_COMMIT in   AGCM repo $AGCM_REPO"
 
-CPL_REPO=$CANESM_REPO/CanCPL
+CPL_REPO=$CANESM_SRC/CanCPL
 [ -d $CPL_REPO ] || bail "CPL_REPO=$CPL_REPO is not a directory"
 CPL_REPO=$(readlink -f $CPL_REPO)  # Ensure a full pathname
 CPL_COMMIT=$(cd $CPL_REPO; git rev-parse HEAD) ||
     bail "Unable to extract HEAD commit from $CPL_REPO"
 echo "Found HEAD commit $CPL_COMMIT in    CPL repo $CPL_REPO"
 
-NEMO_REPO=$CANESM_REPO/CanNEMO
+NEMO_REPO=$CANESM_SRC/CanNEMO
 [ -d $NEMO_REPO ] || bail "NEMO_REPO=$NEMO_REPO is not a directory"
 NEMO_REPO=$(readlink -f $NEMO_REPO)  # Ensure a full pathname
 NEMO_COMMIT=$(cd $NEMO_REPO; git rev-parse HEAD) ||
     bail "Unable to extract HEAD commit from $NEMO_REPO"
 echo "Found HEAD commit $NEMO_COMMIT in   NEMO repo $NEMO_REPO"
 
-DIAG_REPO=$CANESM_REPO/CanDIAG
+DIAG_REPO=$CANESM_SRC/CanDIAG
 [ -d $DIAG_REPO ] || bail "DIAG_REPO=$DIAG_REPO is not a directory"
 DIAG_REPO=$(readlink -f $DIAG_REPO)  # Ensure a full pathname
 DIAG_COMMIT=$(cd $DIAG_REPO; git rev-parse HEAD) ||
     bail "Unable to extract HEAD commit from $DIAG_REPO"
 echo "Found HEAD commit $DIAG_COMMIT in   DIAG repo $DIAG_REPO"
 
-TOOLS_REPO=$CANESM_REPO/CCCma_tools
+TOOLS_REPO=$CANESM_SRC/CCCma_tools
 [ -d $TOOLS_REPO ] || bail "TOOLS_REPO=$TOOLS_REPO is not a directory"
 TOOLS_REPO=$(readlink -f $TOOLS_REPO)  # Ensure a full pathname
 TOOLS_COMMIT=$(cd $TOOLS_REPO; git rev-parse HEAD) ||
@@ -351,28 +324,6 @@ if [ -z "$model_job" ]; then
 fi
 echo "Using model_job=$model_job"
 
-if [ -z "$canesm_ver" ]; then
-  # If the user has not supplied a CanESM commit on the command line then attempt to get it from the CanESM repo
-  canesm_ver=$(cd $CANESM_REPO; git rev-parse HEAD) || bail "Unable to determine CanESM commit from $CANESM_REPO"
-  if [[ $verbose > -1 ]]; then
-    echo "Using canesm_ver = $canesm_ver as found in $CANESM_REPO"
-  fi
-fi
-
-# Verify that the requested commit exists in the CanESM repo and convert it to a full sha1 checksum if it does exist
-check_ver=$(cd $CANESM_REPO; git rev-parse $canesm_ver) || bail "$canesm_ver is not a commit in $CANESM_REPO"
-canesm_ver=$check_ver
-if [[ $verbose > 0 ]]; then
-  echo "       The user supplied canesm_ver is $canesm_ver"
-  echo "The current HEAD of the CanESM repo is $CANESM_COMMIT"
-fi
-
-if [[ "$CANESM_COMMIT" != "$canesm_ver" ]]; then
-  warn "        The user supplied canesm_ver is $canesm_ver"
-  warn " The current HEAD of the CanESM repo is $CANESM_COMMIT"
-  warn " The user supplied canesm_ver is different from the HEAD of $CANESM_REPO"
-fi
-
 # Define a string containing CanESM commit info to incorporate into the executable names below
 exetag=${CANESM_COMMIT:0:8}
 
@@ -400,7 +351,7 @@ if [ -n "$build_exe" ]; then
   BUILDEXE=$(readlink -f $build_exe)
 else
   # Otherwise use the version found in the CCCma_tools/cccmake sub directory of the CanESM repo
-  BUILDEXE=$CANESM_REPO/CCCma_tools/cccmake/build-exe
+  BUILDEXE=$CANESM_SRC/CCCma_tools/cccmake/build-exe
 fi
 [ -s "$BUILDEXE" ] || bail "BUILDEXE = $BUILDEXE is missing or empty"
 [ -x "$BUILDEXE" ] || bail "BUILDEXE = $BUILDEXE is not executable"
@@ -434,14 +385,13 @@ else
   [ $save_exec -eq 1 ] && buildexe_opts=-s
 fi
 
-if [[ $compile_prog == 1 ]]; then
-  compile_CanDIAG_file
+if [[ $compile_diags == 1 ]]; then
+  $BUILDEXE -d canesm_root=$CANESM_SRC $model_job
 fi
 
 if [[ $compile_cpl == 1 ]]; then
   # Build the coupler executable
   coupler_build_dir=$build_dir/coupler
-  [ -z "$model_job" ] && bail "model_job must be defined on the command line when compiling the coupler"
 
   # extract cppdefs_file value from model job
   eval `grep -m 1 "^ *cppdefs_file=" $model_job`
@@ -457,15 +407,12 @@ if [[ $compile_cpl == 1 ]]; then
   cpl_opts="build_dir=$coupler_build_dir cppdefs_file=$cppdefs_file cppdefs_diag=$cppdefs_diag"
   [ -z "$runid" ]       && cpl_opts+=" runid=$runid"
   [ -n "$cancpl_exec" ] && cpl_opts+=" cancpl_exec=$cancpl_exec"
-  [ -n "$CPL_REPO" ]    && cpl_opts+=" cancpl_repo=$CPL_REPO"
-  [ -n "$CPL_COMMIT" ]  && cpl_opts+=" cancpl_ver=${CPL_COMMIT:0:8}"
-  $BUILDEXE -c $buildexe_opts canesm_root=$CANESM_REPO $model_job $cpl_opts
+  $BUILDEXE -c $buildexe_opts canesm_root=$CANESM_SRC $model_job $cpl_opts
 fi
 
 if [[ $compile_agcm == 1 ]]; then
   # Build the AGCM executable
   agcm_build_dir=$build_dir/agcm
-  [ -z "$model_job" ] && bail "model_job must be defined on the command line when compiling the AGCM"
 
   # extract cppdefs_file value from model job
   eval `grep -m 1 "^ *cppdefs_file=" $model_job`
@@ -482,23 +429,21 @@ if [[ $compile_agcm == 1 ]]; then
   [ -z "$runid" ]      && agcm_opts+=" runid=$runid"
   [ -n "$canam_exec" ] && agcm_opts+=" canam_exec=$canam_exec"
   [ $compile_agcm_32bit == 1 ] && buildexe_opts+=" -b"
-  $BUILDEXE -a $buildexe_opts canesm_root=$CANESM_REPO $model_job $agcm_opts
+  $BUILDEXE -a $buildexe_opts canesm_root=$CANESM_SRC $model_job $agcm_opts
 fi
 
 if [[ $compile_nemo == 1 ]]; then
   # Build the NEMO executable
   nemo_build_dir=$build_dir/nemo
-  [ -z "$model_job" ] && bail "model_job must be defined on the command line when compiling NEMO"
+
   echo "NEMO executable will be created in $nemo_build_dir"
   nemo_opts="build_dir=$nemo_build_dir"
   [ -z "$runid" ]      && nemo_opts+=" runid=$runid"
   [ -n "$nemo_ver" ]   && nemo_opts+=" nemo_ver=$nemo_ver"
-  [ -n "$CPL_REPO" ]   && nemo_opts+=" cancpl_repo=$CPL_REPO"
-  [ -n "$CPL_COMMIT" ] && nemo_opts+=" cancpl_ver=${CPL_COMMIT:0:8}"
   [ -n "$nemo_exec" ]  && nemo_opts+=" nemo_exec=$nemo_exec"
   [ -n "$nemo_add_cpp_keys" ] && nemo_opts+=" nemo_add_cpp_keys=$nemo_add_cpp_keys" 
   [ -n "$nemo_del_cpp_keys" ] && nemo_opts+=" nemo_del_cpp_keys=$nemo_del_cpp_keys" 
   [ -n "$nemo_config" ] && nemo_opts+=" nemo_config=$nemo_config" 
-  $BUILDEXE -n $buildexe_opts canesm_root=$CANESM_REPO \
+  $BUILDEXE -n $buildexe_opts canesm_root=$CANESM_SRC \
       $model_job $nemo_opts 
 fi
