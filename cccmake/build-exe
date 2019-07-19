@@ -428,11 +428,11 @@ if [ -e $build_dir ]; then
     if [ -d $build_dir/build ]; then
       # The build dir exists
       # Check for a makefile
-      [ -s $build_dir/build/makefile ] || missing += 1
+      [ -s $build_dir/build/makefile ] || missing=$((missing+1))
     else
       # The build dir does not exist
       warn "build dir = $build_dir/build does not exist"
-      missing+=1
+      missing=$((missing+1))
     fi
     if [[ $missing != 0 ]]; then
        warn "build dir = $build_dir/build does is not a directory or does not contain a makefile"
