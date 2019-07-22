@@ -1,12 +1,12 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_04Jul2019_21h18m44sUTC.xlsx output_variables_dreq01.00.29__BACKUP_04Jul2019_21h18m43sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_22Jul2019_19h28m44sUTC.xlsx output_variables_dreq01.00.29__BACKUP_22Jul2019_19h28m43sUTC.xlsx", 
     "MIP table": "Esubhr"
   }, 
   "bldep": {
     "CMOR Name": "bldep", 
     "CMOR Name, any freq": "bldep", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -44,7 +44,7 @@
   "hfls": {
     "CMOR Name": "hfls", 
     "CMOR Name, any freq": "hfls", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -82,7 +82,7 @@
   "hfss": {
     "CMOR Name": "hfss", 
     "CMOR Name, any freq": "hfss", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -120,7 +120,7 @@
   "hus": {
     "CMOR Name": "hus", 
     "CMOR Name, any freq": "hus", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -158,7 +158,7 @@
   "huss": {
     "CMOR Name": "huss", 
     "CMOR Name, any freq": "huss", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -196,7 +196,7 @@
   "mc": {
     "CMOR Name": "mc", 
     "CMOR Name, any freq": "mc", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -234,7 +234,7 @@
   "pr": {
     "CMOR Name": "pr", 
     "CMOR Name, any freq": "pr", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -272,7 +272,7 @@
   "prc": {
     "CMOR Name": "prc", 
     "CMOR Name, any freq": "prc", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -310,7 +310,7 @@
   "prw": {
     "CMOR Name": "prw", 
     "CMOR Name, any freq": "prw", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -348,7 +348,7 @@
   "reffclic": {
     "CMOR Name": "reffclic", 
     "CMOR Name, any freq": "reffclic", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -386,11 +386,11 @@
   "reffclis": {
     "CMOR Name": "reffclis", 
     "CMOR Name, any freq": "reffclis", 
-    "CCCma check": null, 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
+    "CCCma check": "Jason", 
+    "CCCma hist file": "site", 
+    "CCCma hist var names": "RICE CICE", 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
+    "CCCma TS var name": "RICE CICE", 
     "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
@@ -424,7 +424,7 @@
   "reffclwc": {
     "CMOR Name": "reffclwc", 
     "CMOR Name, any freq": "reffclwc", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -462,11 +462,11 @@
   "reffclws": {
     "CMOR Name": "reffclws", 
     "CMOR Name, any freq": "reffclws", 
-    "CCCma check": null, 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
+    "CCCma check": "Jason", 
+    "CCCma hist file": "site", 
+    "CCCma hist var names": "RLIQ CLIQ", 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
+    "CCCma TS var name": "RLIQ CLIQ", 
     "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
@@ -500,7 +500,7 @@
   "rlut": {
     "CMOR Name": "rlut", 
     "CMOR Name, any freq": "rlut", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -538,7 +538,7 @@
   "rsdt": {
     "CMOR Name": "rsdt", 
     "CMOR Name, any freq": "rsdt", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -576,7 +576,7 @@
   "rsut": {
     "CMOR Name": "rsut", 
     "CMOR Name, any freq": "rsut", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -614,7 +614,7 @@
   "ta": {
     "CMOR Name": "ta", 
     "CMOR Name, any freq": "ta", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -652,7 +652,7 @@
   "tas": {
     "CMOR Name": "tas", 
     "CMOR Name, any freq": "tas", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -690,7 +690,7 @@
   "tnhus": {
     "CMOR Name": "tnhus", 
     "CMOR Name, any freq": "tnhus", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -728,7 +728,7 @@
   "tnhuspbl": {
     "CMOR Name": "tnhuspbl", 
     "CMOR Name, any freq": "tnhuspbl", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -766,7 +766,7 @@
   "tnhusscp": {
     "CMOR Name": "tnhusscp", 
     "CMOR Name, any freq": "tnhusscp", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -804,7 +804,7 @@
   "tnt": {
     "CMOR Name": "tnt", 
     "CMOR Name, any freq": "tnt", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -842,7 +842,7 @@
   "tntd": {
     "CMOR Name": "tntd", 
     "CMOR Name, any freq": "tntd", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -880,7 +880,7 @@
   "tntpbl": {
     "CMOR Name": "tntpbl", 
     "CMOR Name, any freq": "tntpbl", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -918,11 +918,11 @@
   "tntrl": {
     "CMOR Name": "tntrl", 
     "CMOR Name, any freq": "tntrl", 
-    "CCCma check": null, 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
+    "CCCma check": "Jason", 
+    "CCCma hist file": "site", 
+    "CCCma hist var names": "TTPL", 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
+    "CCCma TS var name": "TTPL", 
     "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
@@ -956,11 +956,11 @@
   "tntrlcs": {
     "CMOR Name": "tntrlcs", 
     "CMOR Name, any freq": "tntrlcs", 
-    "CCCma check": null, 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
-    "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
+    "CCCma check": "Jason", 
+    "CCCma hist file": "site", 
+    "CCCma hist var names": "TTLC", 
+    "CCCma hist var frequency": "ISRAD", 
+    "CCCma TS var name": "TTLC", 
     "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
@@ -994,11 +994,11 @@
   "tntrs": {
     "CMOR Name": "tntrs", 
     "CMOR Name, any freq": "tntrs", 
-    "CCCma check": null, 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
+    "CCCma check": "Jason", 
+    "CCCma hist file": "site", 
+    "CCCma hist var names": "TTPS", 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
+    "CCCma TS var name": "TTPS", 
     "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
@@ -1032,11 +1032,11 @@
   "tntrscs": {
     "CMOR Name": "tntrscs", 
     "CMOR Name, any freq": "tntrscs", 
-    "CCCma check": null, 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
-    "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
+    "CCCma check": "Jason", 
+    "CCCma hist file": "site", 
+    "CCCma hist var names": "TTSC", 
+    "CCCma hist var frequency": "ISRAD", 
+    "CCCma TS var name": "TTSC", 
     "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
@@ -1070,7 +1070,7 @@
   "tntscp": {
     "CMOR Name": "tntscp", 
     "CMOR Name, any freq": "tntscp", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -1108,7 +1108,7 @@
   "ua": {
     "CMOR Name": "ua", 
     "CMOR Name, any freq": "ua", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -1146,7 +1146,7 @@
   "va": {
     "CMOR Name": "va", 
     "CMOR Name, any freq": "va", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
@@ -1184,7 +1184,7 @@
   "wap": {
     "CMOR Name": "wap", 
     "CMOR Name, any freq": "wap", 
-    "CCCma check": null, 
+    "CCCma check": "N/A (Jason)", 
     "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 

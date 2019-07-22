@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_04Jul2019_21h18m44sUTC.xlsx output_variables_dreq01.00.29__BACKUP_04Jul2019_21h18m43sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_22Jul2019_19h28m44sUTC.xlsx output_variables_dreq01.00.29__BACKUP_22Jul2019_19h28m43sUTC.xlsx", 
     "MIP table": "E3hr"
   }, 
   "clivi": {
@@ -82,11 +82,11 @@
   "gpp": {
     "CMOR Name": "gpp", 
     "CMOR Name, any freq": "gpp", 
-    "CCCma check": "Vivek?", 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
-    "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
+    "CCCma check": "Jason", 
+    "CCCma hist file": "3hr", 
+    "CCCma hist var names": "CFGP", 
+    "CCCma hist var frequency": "IS3HR", 
+    "CCCma TS var name": "CFGP", 
     "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
@@ -348,11 +348,11 @@
   "ra": {
     "CMOR Name": "ra", 
     "CMOR Name, any freq": "ra", 
-    "CCCma check": "Vivek?", 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
+    "CCCma check": "Jason", 
+    "CCCma hist file": "3hr", 
+    "CCCma hist var names": "CFRV", 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
+    "CCCma TS var name": "CFRV", 
     "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
@@ -386,11 +386,11 @@
   "rh": {
     "CMOR Name": "rh", 
     "CMOR Name, any freq": "rh", 
-    "CCCma check": "Vivek?", 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
+    "CCCma check": "Jason", 
+    "CCCma hist file": "3hr", 
+    "CCCma hist var names": "CFRH CFRD", 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
+    "CCCma TS var name": "CFRH CFRD", 
     "CCCma diag file": null, 
     "CCCma units": null, 
     "CCCma optional deck": null, 
