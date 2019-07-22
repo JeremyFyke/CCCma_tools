@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_04Jul2019_21h18m43sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_22Jul2019_19h28m43sUTC.xlsx", 
     "MIP table": "CFmon"
   }, 
   "albisccp": {
@@ -806,9 +806,9 @@
     "CMOR Name, any freq": "pctisccp", 
     "CCCma check": "Jason", 
     "CCCma hist file": "gs", 
-    "CCCma hist var names": "ICCP SUNL", 
+    "CCCma hist var names": "ICCP ICCF", 
     "CCCma hist var frequency": "ISRAD", 
-    "CCCma TS var name": "ICCP SUNL", 
+    "CCCma TS var name": "ICCP ICCF", 
     "CCCma diag file": "gp", 
     "CCCma units": null, 
     "CCCma optional deck": "cospmask", 
