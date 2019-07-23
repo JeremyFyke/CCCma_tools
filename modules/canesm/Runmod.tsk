@@ -298,3 +298,12 @@ echo "RUNMOD *** END ***">> $HOME/maestro-canesm.log
 
  ${SEQ_BIN}/maestro -n ${SEQ_CONTAINER}/Runmod -s ${action} ${args}
  #==================END maestro time fiddling=======================
+
+ # Launch child npass task                                                                                                                                                                     
+if [[ ${SEQ_XFER} != "stop" ]] ; then
+    if [[ -n "$SEQ_CONTAINER_LOOP_ARGS" ]]; then
+       $SEQ_BIN/maestro -n $SEQ_CONTAINER/StageOUT -s submit ${SEQ_CONTAINER_LOOP_ARGS},StageOUT=${Runmod} -f ${SEQ_XFER}
+    else
+      $SEQ_BIN/maestro -n $SEQ_CONTAINER/StageOUT -s submit -l StageOUT=${Runmod} -f ${SEQ_XFER}
+   fi
+fi

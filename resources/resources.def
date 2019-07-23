@@ -1,7 +1,7 @@
 # Where to run
-FRONTEND=eccc-ppp1
-BACKEND=hare
-SEQ_DEFAULT_MACHINE=eccc-ppp1
+FRONTEND=eccc-ppp2
+BACKEND=brooks-test
+SEQ_DEFAULT_MACHINE=eccc-ppp2
 
 # Prefix to job/file names
 SEQ_JOBNAME_PREFIX=st7-
