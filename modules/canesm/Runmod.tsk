@@ -180,7 +180,7 @@ fi
 
 #  ----------------------------------- Setup to run in parallel mode.
 
-. gcm_parallel_setup.cdk
+. gcm_parallel_setup_clean.cdk
 if [ -z "$cmd_runx" ] ; then
   echo $cmd_runx > prunsc
 fi
