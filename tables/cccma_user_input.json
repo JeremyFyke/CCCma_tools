@@ -39,7 +39,7 @@
            "comment":                "",
 
            "#references":            "Not required",
-           "references":             "Geophysical Model Development Special issue on CanESM5 (https://www.geosci-model-dev.net/special_issues.html)",
+           "references":             "Geophysical Model Development Special issue on CanESM5 (https://www.geosci-model-dev.net/special_issue989.html)",
 
            "grid":                   "ORCA1",
            "grid_label":             "gn",
