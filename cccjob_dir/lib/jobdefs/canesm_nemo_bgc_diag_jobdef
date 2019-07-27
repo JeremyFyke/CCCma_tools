@@ -14,7 +14,7 @@ set -a
 
  nemo_config="nemo_config"
 
- output_level=${output_level}
+ output_level="output_level"
 
 #  * ............................ Condef Parameters ............................
 
