@@ -1,10 +1,22 @@
 #!/bin/bash
 set -e
 
-rs=mc_rsk627_5400_m12_rs_nmf;ed=1
+if [ $# -ne 1 ] ; then
+  echo "Usage: rs_add_100PgC <input_restart_file>"
+  exit
+fi
+rsin=$1
+echo rsin=$rsin
+
+rs=`echo $rsin | sed -e 's/\.[0-9][0-9][0-9]$//'`
+ed=`echo $rsin | sed -e 's/.*[.]\([0-9][0-9][0-9]\)$/\1/'`
+if [ "$rs" = "$ed" ] ; then
+  ed=001
+fi
+echo rs=$rs ed=$ed
 
 # create a temp dir
-tmpdir=$RUNPATH/tmp.remove_XC_add_100PgC.$$
+tmpdir=$RUNPATH/tmp.rs_add_100PgC.$$
 mkdir -p $tmpdir
 cd $tmpdir
 
@@ -26,24 +38,7 @@ access  rs_nmf $rs ed=$ed
 pakrs_float1 rs_nmf rs
 
 ##########################################
-# PART1: remove XC## records
-nr1=`ggstat rs | grep XC01 | cut -c1-7 | awk '{printf "%05d",$1 - 1}'`
-nr2=`echo $nr1 | awk '{printf "%05d",$1 + 17}'`
-echo nr1=$nr1 nr2=$nr2
-
-# select records before and after XC records
-echo "                   1     $nr1" | ccc rcopy rs rs1
-echo "               $nr2 999999999" | ccc rcopy rs rs2
-
-# combine parts
-release rs
-cat rs1 rs2 > rs
-
-# save RS without XC records
-# save rs $rs
-
-##########################################
-# PART2: adjust X016 and XM16 records
+# adjust X016 and XM16 records
 # derive record numbers for X016 and XM16
 n01=`ggstat rs | grep X016 | head -1 | cut -c1-7 | awk '{printf "%05d",$1}'`
 n02=`ggstat rs | grep X016 | tail -1 | cut -c1-7 | awk '{printf "%05d",$1}'`
@@ -71,8 +66,14 @@ echo "C*COFAGG    128   64    0    1" | ccc cofagg xm16 xm16g
 
 # XM16 100PgC/2.12*1.5188126e-6      = 7.164e-05                  (fully time-filtered field)
 # X016 100PgC/2.12*1.5188126e-6*0.95 = 7.16421e-05*0.95=6.806e-05 (partially time-filtered field with time filter factor of 0.95)
-echo "C*XLIN           1.0 7.164e-05" | ccc xlin xm16g xm16gc
-echo "C*XLIN           1.0 6.806e-05" | ccc xlin x016g x016gc
+addC=100 # PgC
+addm=`echo "$addC" | awk '{printf "%10.4e",$1/2.12*1.5188126e-6}'`
+add0=`echo "$addC" | awk '{printf "%10.4e",$1/2.12*1.5188126e-6*0.95}'`
+echo addm=$addm
+echo add0=$add0
+
+echo "C*XLIN           1.0$addm" | ccc xlin xm16g xm16gc
+echo "C*XLIN           1.0$add0" | ccc xlin x016g x016gc
 
 # convert back to grids
 echo "C*  GGACOF   63   63    2    0    1" | ccc ggacof x016gc x016c
@@ -83,3 +84,10 @@ release rs
 cat rs1 x016c rs2 xm16c rs3 > rs
 
 save rs $rs
+
+echo "Do not forget to set these tracer_corr namelist parameters in the PHYS_PARM file:
+
+      reset_tracer_at_kount = NNNNNNNNN ! kount value in the restart file
+      reset_tracer_corr = 1       	! reset all tracer corrections computed in ENERSVB if set to 1
+      reset_xsfx_corr = 1       	! reset CO2 tracer corrections XC* in GCM18 if set to 1
+"
