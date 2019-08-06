@@ -15,7 +15,7 @@ def get_conv_keys(path,silent=True):
     """
         Take in the given path and create list of unique conversion ids for the files within it. 
         The "conversion ids" are used to determine what type of data has been published and 
-        follows the following format {var}_{table}_{model}.
+        follows the following format {model}_{var}_{table}.
 
         Inputs:
             path   (str)  : path to search through
@@ -37,7 +37,7 @@ def get_conv_keys(path,silent=True):
                     var     = fields[0]
                     table   = fields[1]
                     model   = fields[2]
-                    conv_key = "{}-{}-{}".format(var,table,model)
+                    conv_key = "{}-{}-{}".format(model,var,table)
                     data.append(conv_key)
 
     # get unique entires only
@@ -52,7 +52,7 @@ def set_frozen(conv_keys,stored_hash_file):
         hash file to true.
 
         Inputs:
-            conv_keys       (list of strs)  : list of conversion keys, where each entry is "varname-CMORtable-model"
+            conv_keys       (list of strs)  : list of conversion keys, where each entry is "model-varname-CMORtable"
             stored_hash_file    (str)       : path to the stored hash file
 
         Returns:

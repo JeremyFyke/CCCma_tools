@@ -597,7 +597,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             cmor_out_fl = dct['file']
 
             # conv_key defines a unique conversion identifier
-            conv_key = "{}-{}-{}-{}-{}".format(var,cmor_table,source_id,runid,chunk)
+            conv_key = "{}-{}-{}-{}-{}".format(source_id,var,cmor_table,runid,chunk)
             var_hash_info, var_hash_delta = ac.check_delta(cmor_out_fl, conv_key,
                                                             stored_var_hashes=stored_var_hashes)
             if var_hash_delta:

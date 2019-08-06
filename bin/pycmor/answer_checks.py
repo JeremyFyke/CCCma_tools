@@ -106,7 +106,7 @@ def get_conv_key(fl,chunk=None):
             chunk = "{}_{}".format(chunk_beg.year,chunk_end.year)
 
     # build unique conversion key
-    conv_key = "{}-{}-{}-{}-{}".format(var,table,model,runid,chunk)
+    conv_key = "{}-{}-{}-{}-{}".format(model,var,table,runid,chunk)
 
     # close and return
     vardata.close()
@@ -182,7 +182,7 @@ def check_delta(fl,conv_key,stored_var_hashes=None,verbose=False):
 
         Inputs:
             fl                  (str)  : file containing the cmorized data
-            conv_key            (str)  : unique conversion identifier (var-cmortable-model-runid-chunk)
+            conv_key            (str)  : unique conversion identifier (model-var-cmortable-runid-chunk)
             stored_var_hashes   (dict) : optional dictionary of stored hashes that will be used for the
                                             comparison if provided (instead of opening answer_checks.hash_file
                                             every time).
@@ -258,7 +258,7 @@ def check_delta_test(fl,conv_key,verbose=False):
 
         Inputs:
             fl          (str) : file containing dataset to test permutations on
-            conv_key    (str) : unique conversion key associated with data in file (var-cmortable-model-runid-chunk)
+            conv_key    (str) : unique conversion key associated with data in file (model-var-cmortable-runid-chunk)
             verbose     (bool): set to true to print out hash information
     """
     
