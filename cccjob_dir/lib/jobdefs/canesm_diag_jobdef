@@ -16,7 +16,7 @@ set -a
 
  username="username"; user="USER"; nqsprfx="${flabel}"; nqsext="";
  dtime="3600"; gptime="3600"; stime="3600";
- memory1="8192mb"; memory2="8192mb"; memory3="8192mb";
+ memory1="20480mb"; memory2="8192mb"; memory3="8192mb";
 
  plunit=vic; plpfn=$flabel;
  oldiag="diag4";
