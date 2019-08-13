@@ -12,31 +12,42 @@
 dirfinal=/space/hall2/sitestore/eccc/crd/CMIP6/final
 
 cd $dirwrk00/$runid/$dircmip6
-fnamlist=""
+xvarlist=""
 if [[ $varslist ]]; then
   # transfer selected variables 
   ctab=$(echo $ctablist|sed 's/ //g')
   for var in $varslist; do
-    fnamlist="$fnamlist $ctab/$var"
+    xvarlist="$xvarlist $ctab/$var"
   done
 else
   # transfer all variables from selected CMOR tables 
   [[ $ctablist ]] || ctablist=$(ls )
   for ctab in $ctablist; do
     for var in $(ls $ctab); do
-      fnamlist="$fnamlist $ctab/$var"
+      xvarlist="$xvarlist $ctab/$var"
     done
   done
 fi
 
-if [[ $fnamlist ]]; then
-  for fnam in $fnamlist; do 
-    dirfnam=$dirfinal/${dircmip6}/${fnam}
+if [[ $xvarlist ]]; then
+  for xvar in $xvarlist; do 
+    year1=$(find $xvar -type f |sort |head -1)
+    year1=${year1##*_}
+    year1=${year1:0:4}
+    year2=$(find $xvar -type f |sort |tail -1)
+    year2=${year2##*-}
+    year2=${year2:0:4}
 
-    printf "Synchronizing ... %-20s --> %-120s \n" $fnam/gn ppp2:$dirfnam
-    ssh ppp2 "mkdir -p $dirfnam" && (rsync -Pav $fnam/gn ppp2:$dirfnam)&
-    sleep 1
-    while [[ $(ps -ef |grep $USER|grep "ssh ppp2 rsync "|wc -l) -gt 5 ]]; do sleep 5 ; done
+    dirxvar=$dirfinal/${dircmip6}/${xvar}
+    if [[ $year1 -eq $nccv_start && $year2 -eq $nccv_stop ]]; then
+      printf "Synchronizing ... %-20s --> %-120s \n" $xvar/gn ppp2:$dirxvar
+      ssh ppp2 "mkdir -p $dirxvar" && (rsync -Pav $xvar/gn ppp2:$dirxvar)&
+      sleep 1
+      while [[ $(ps -ef |grep $USER|grep "ssh ppp2 rsync "|wc -l) -gt 5 ]]; do sleep 5 ; done
+    else
+      printf " ****** Files in the directory are incomplete \n"
+      find $xvar -type f 
+    fi
   done
 fi
 
