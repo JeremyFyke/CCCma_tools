@@ -13,19 +13,23 @@ echo '
 
 [[ "$BATCH_MPI_CPUS" ]] || OMP_NUM_THREADS=20   #threads for interactive jobs on headnode
 
-cd $dirwrk00/$dirdata
+cd $dirwrk00/$runid/$dircmip6
 
 #todo: for the moment, do not concatenate 3hr, the time-stamp of filename was wrong
 [[ $ctablist ]] || ctablist=$(ls -I fx -I Ofx -I 3hr)
 
 nth=0
 for ctab in $ctablist; do
-  cd $dirwrk00/$dirdata/$ctab
+  cd $dirwrk00/$runid/$dircmip6/$ctab
   variable=$(ls )
 
   for var in $variable; do
-    if [[ -z $varslist || $varslist =~ " $var " ]]; then
-      (tso.ncat $runid $ctab $var)&
+    if [[ -z $varslist || " $varslist " =~ " $var " ]]; then
+      if [[ $expid == pdSST-* ]]; then
+        (tso.ncat.nocheck $runid $ctab $var)&
+      else
+        (tso.ncat $runid $ctab $var)&
+      fi
       nth=$((nth+1))
       [[ $((nth%OMP_NUM_THREADS)) -eq 0 ]] && wait
     fi
@@ -35,6 +39,7 @@ wait ' > tso.ncat.omp
 
 ompthreads=44
 [[ $varslist ]] && ompthreads=$(echo $varslist|wc -w)
+[[ $ompthreads -gt 44 ]] && ompthreads=44
 
 export OMP_NUM_THREADS=$ompthreads
 ord_soumet tso.ncat.omp -args "$@" -shell /bin/bash -m 50G -cpus 1x1x${ompthreads} -t 14400 -jn tso.ncat_${runid}

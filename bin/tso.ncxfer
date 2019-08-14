@@ -9,61 +9,48 @@
 
 #-------------------------------------------------------
 # usually, nothing needs to be changed beyond this point
-dest=verification
-dest=preliminary
-dest=final
+dirfinal=/space/hall2/sitestore/eccc/crd/CMIP6/final
 
-dirdest=/space/hall2/sitestore/eccc/crd/CMIP6/$dest
-dirdata=${dirdata#$runid/}
-
-#set -x
-fnamtype=${modid}_${expid}_${ripid}_gn
-fnamlist=""
+cd $dirwrk00/$runid/$dircmip6
+xvarlist=""
 if [[ $varslist ]]; then
-  cd $dirwrk00/$runid/$dirdata
+  # transfer selected variables 
   ctab=$(echo $ctablist|sed 's/ //g')
   for var in $varslist; do
-    fnam=$(find $ctab -type f -name "${var}_${ctab}_${fnamtype}_*.nc") 
-    fnamlist="$fnamlist $fnam"
+    xvarlist="$xvarlist $ctab/$var"
   done
-elif [[ $ctablist ]]; then
-  cd $dirwrk00/$runid/$dirdata
+else
+  # transfer all variables from selected CMOR tables 
+  [[ $ctablist ]] || ctablist=$(ls )
   for ctab in $ctablist; do
-    fnam=$(find $ctab -type f -name "*_${ctab}_${fnamtype}_*.nc")
-    fnamlist="$fnamlist $fnam"
+    for var in $(ls $ctab); do
+      xvarlist="$xvarlist $ctab/$var"
+    done
   done
-else
-  cd $dirwrk00/$runid
-  # transfer all tables of the run
-  fnamlist=${dirdata}
 fi
 
-num=`echo $fnamlist|wc -w` 
-if [[ $num -gt 0 ]]; then
-  for fnam in $fnamlist; do 
-    if [[ $fnam != *.nc ]]; then
-      # transfer all cmor tables in the directory
-      dirfnam=$dirdest/${fnam%/*}
-      fnam=$dirdata    #redefine full path
+if [[ $xvarlist ]]; then
+  for xvar in $xvarlist; do 
+    year1=$(find $xvar -type f |sort |head -1)
+    year1=${year1##*_}
+    year1=${year1:0:4}
+    year2=$(find $xvar -type f |sort |tail -1)
+    year2=${year2##*-}
+    year2=${year2:0:4}
+
+    dirxvar=$dirfinal/${dircmip6}/${xvar}
+    if [[ $year1 -eq $nccv_start && $year2 -eq $nccv_stop ]]; then
+      printf "Synchronizing ... %-20s --> %-120s \n" $xvar/gn ppp2:$dirxvar
+      ssh ppp2 "mkdir -p $dirxvar" && (rsync -Pav $xvar/gn ppp2:$dirxvar)&
+      sleep 1
+      while [[ $(ps -ef |grep $USER|grep "ssh ppp2 rsync "|wc -l) -gt 5 ]]; do sleep 5 ; done
     else
-      dirfnam=$dirdest/${dirdata}/${fnam%/*}
+      printf " ****** Files in the directory are incomplete \n"
+      find $xvar -type f 
     fi
-
-    echo "Synchronizing ... $fnam to ppp2:$dirfnam"
-    ssh ppp2 "mkdir -p $dirfnam"
-    #sscp is much fast but
-    #sscp -r  $fnam ppp2:$dirfnam
-
-    # should we put option --ignore-existing to aviod overriding files?
-    rsync -av $fnam ppp2:$dirfnam
   done
 fi
 
-#----------------------------
-if [[ $dest == final ]]; then
-  ssh ppp2 "cd $dirdest; find ${dirdata} -type d |xargs chmod 755; find ${dirdata} -type f |xargs chmod 444 "
-else
-  ssh ppp2 "cd $dirdest; find ${dirdata} -type d |xargs chmod 755; find ${dirdata} -type f |xargs chmod 644 "
-fi
+ssh ppp2 "cd $dirfinal; find ${dircmip6} -type d |xargs chmod 755; find ${dircmip6} -type f |xargs chmod 444 "
 
 

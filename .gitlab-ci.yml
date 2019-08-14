@@ -1,12 +1,14 @@
 before_script:
     - git submodule sync --recursive
     - git submodule update --init --recursive
+    - . anaconda_setup
 
 stages:
     - run_pycmor
-    - summarize_conversion
-    - summarize_tables
+    - document_conversion
+    - summarize_table_conversions
     - check_deltas
+    - update_nonfrozen_hashes
 
 setup_and_run:
     stage: run_pycmor
@@ -23,13 +25,13 @@ setup_and_run:
         - source path_export.sh
         - source activate CMOR
         - ./callcp.sh
-        - cp -f pycmor-driver-log_rc3.1-pictrl_*.log ../bin/pycmor/continuous_integration/
+        - cp -f pycmor-driver-log_rc3.1-his01_*.log ../bin/pycmor/continuous_integration/
         - if [[ `git status --porcelain` ]]; then git diff; git status; exit -1; fi 
     except:
         - triggers
         - nightly-builds@CanESM/ncconv
 
-convert-2014-rc3.1-his01:
+convert:
     stage: run_pycmor
     artifacts:
         name: "$CI_PROJECT_NAME-$CI_PIPELINE_ID-$GITLAB_USER_ID"
@@ -42,14 +44,12 @@ convert-2014-rc3.1-his01:
         expire_in: 1 week
     script:
         - . bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
-        - git checkout $NB_BRANCH
-        - git merge origin/pycmor
-        - ${NB_SCRPT_DIR}/convert
+        - ${NB_SCRPT_DIR}/convert ${CONVERT_LIST}
     only:
         - triggers
 
-summary:
-    stage: summarize_conversion
+conv-summary:
+    stage: document_conversion
     script: 
         - cd wrk01
         - source path_export.sh
@@ -57,8 +57,16 @@ summary:
     only:
         - triggers
 
+produce-plots:
+    stage: document_conversion
+    script:
+        - . bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
+        - ${NB_SCRPT_DIR}/validate_plot
+    only:
+        - triggers
+
 3hr-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -77,7 +85,7 @@ summary:
         - triggers
 
 6hrLev-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -96,7 +104,7 @@ summary:
         - triggers
 
 6hrPlev-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -115,7 +123,7 @@ summary:
         - triggers
 
 6hrPlevPt-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -134,7 +142,7 @@ summary:
         - triggers
 
 AERday-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -153,7 +161,7 @@ AERday-deltas:
         - triggers
 
 AERhr-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -172,7 +180,7 @@ AERhr-deltas:
         - triggers
 
 AERmon-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -191,7 +199,7 @@ AERmon-deltas:
         - triggers
 
 AERmonZ-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -210,7 +218,7 @@ AERmonZ-deltas:
         - triggers
 
 Amon-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -229,7 +237,7 @@ Amon-deltas:
         - triggers
 
 CF3hr-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -248,7 +256,7 @@ CF3hr-deltas:
         - triggers
 
 CFday-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -267,7 +275,7 @@ CFday-deltas:
         - triggers
 
 CFmon-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -286,7 +294,7 @@ CFmon-deltas:
         - triggers
 
 CFsubhr-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -305,7 +313,7 @@ CFsubhr-deltas:
         - triggers
 
 E1hr-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -324,7 +332,7 @@ E1hr-deltas:
         - triggers
 
 E3hr-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -343,7 +351,7 @@ E3hr-deltas:
         - triggers
 
 E3hrPt-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -362,7 +370,7 @@ E3hrPt-deltas:
         - triggers
 
 Eday-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -381,7 +389,7 @@ Eday-deltas:
         - triggers
 
 EdayZ-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -400,7 +408,7 @@ EdayZ-deltas:
         - triggers
 
 Efx-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -419,7 +427,7 @@ Efx-deltas:
         - triggers
 
 Emon-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -438,7 +446,7 @@ Emon-deltas:
         - triggers
 
 EmonZ-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -457,7 +465,7 @@ EmonZ-deltas:
         - triggers
 
 Eyr-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -476,7 +484,7 @@ Eyr-deltas:
         - triggers
 
 IfxAnt-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -495,7 +503,7 @@ IfxAnt-deltas:
         - triggers
 
 IfxGre-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -514,7 +522,7 @@ IfxGre-deltas:
         - triggers
 
 ImonAnt-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -533,7 +541,7 @@ ImonAnt-deltas:
         - triggers
 
 ImonGre-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -552,7 +560,7 @@ ImonGre-deltas:
         - triggers
 
 LImon-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -571,7 +579,7 @@ LImon-deltas:
         - triggers
 
 Lmon-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -590,7 +598,7 @@ Lmon-deltas:
         - triggers
 
 Oclim-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -609,7 +617,7 @@ Oclim-deltas:
         - triggers
 
 Oday-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -628,7 +636,7 @@ Oday-deltas:
         - triggers
 
 Ofx-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -647,7 +655,7 @@ Ofx-deltas:
         - triggers
 
 Omon-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -666,7 +674,7 @@ Omon-deltas:
         - triggers
 
 Oyr-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -685,7 +693,7 @@ Oyr-deltas:
         - triggers
 
 SIday-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -704,7 +712,7 @@ SIday-deltas:
         - triggers
 
 SImon-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -723,7 +731,7 @@ SImon-deltas:
         - triggers
 
 day-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -742,7 +750,7 @@ day-deltas:
         - triggers
 
 fx-summary:
-    stage: summarize_tables
+    stage: summarize_table_conversions
     script:
         - cd wrk01
         - source path_export.sh
@@ -759,3 +767,12 @@ fx-deltas:
         - log_parse -d fx
     only:
         - triggers
+
+update-hashes:
+    stage: update_nonfrozen_hashes
+    script:
+        - . bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
+        - ${NB_SCRPT_DIR}/update_hashes
+    only:
+        - triggers
+        

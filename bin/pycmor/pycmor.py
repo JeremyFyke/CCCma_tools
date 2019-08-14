@@ -38,7 +38,7 @@ parser.add_argument("-c", "--cmorvars", type=str,
 parser.add_argument("-d", "--vtabdir",  type=str, 
                         help="Fullpath to variable json tables")
 parser.add_argument("-k", "--chunk",    type=str, 
-                        help="Time chunk, yyyy_yyyy")
+                        help="Time chunk, yyyy_yyyy or yyyymm_yyyymm format")
 parser.add_argument("-m", "--nemo_mesh_file", type=str, default='nemo_mesh_mask_rc3.nc',
                         help="NEMO mesh mask file")
 parser.add_argument("-L", "--cmorvarlogs", 
@@ -46,8 +46,10 @@ parser.add_argument("-L", "--cmorvarlogs",
                         dest='use_cmorvar_logs', action='store_true', default=False)
 parser.add_argument("-o", "--outpath", type=str, default='output',
                         help="Output dir for CMORized netcdf files (if given, overrides 'outpath' in cccma_user_input.json)")
-parser.add_argument("-v", "--version", type=str, default='version',
+parser.add_argument("-v", "--default_version", type=str, default='default_version',
                         help="Final component of output path, indicating the version of the data")
+parser.add_argument("-n", "--new_version", type=str, default='',
+                        help="Alternate version string to use for retracted variables")
 parser.add_argument("--prod", action='store_true', default=False, 
                         help=("make pycmor run conversion if 'production' mode. As of 2019-03-04, this only controls the presence "+
                               " a disclaimer in the resulting meta data."))
@@ -60,14 +62,22 @@ parser.add_argument('--check_deltas', action='store_true', default=False,
                               'Regardless if hashes change or not, using this flag creates a var_hashes.json file in the '+
                               'working directory. See --append_hashes if you wish to append to this file instead of creating '+
                               'a new one.'))
-parser.add_argument('--update_hashes', action='store_true',default=False,
+parser.add_argument('--update_hashes', action='store_true', default=False,
                         help=('if --check_deltas is used in conjunction with this flag, when writing the var_hashes.json file '+
                               'pycmor will update it, instead of creating a clean one.'))
+parser.add_argument('--no_exclusions', action='store_true', default=False,
+                        help=('make pycmor ignore ALL exclusion flags for this conversion, attempting to convert all the data it can.'+
+                              ' This is useful when wanting to test full conversion capabilities.'))
 args = parser.parse_args()
 
-# check for sensible flags
+# check flags
 if args.update_hashes and not args.check_deltas:
     print("Warning: '--update_hashes' must be used in conjunction with '--check_deltas'. Ignoring flag...")
+if args.no_exclusions:
+    print("Ignoring all exclusion clauses in variable/experiment tables")
+if args.prod:
+    print("Producion mode on! Checking for uncommitted changes in the working repo.")
+    tu.check_repo()
 
 # Split the space-separated cmor table and variable input strings into lists
 ctable_list = args.ctables.split(' ')
@@ -77,13 +87,13 @@ cvars_list = args.cmorvars.split(' ') if args.cmorvars else None
 for tab in ctable_list:
     print("Processing CMOR table: {}".format(tab))
     try: 
-        tab_dat = tu.get_vartab(args.vtabdir, tab)
-        tu.convert_table(tab_dat, args.runid, tab, args.chunk,cvars_list, args.nemo_mesh_file, 
+        tu.convert_table(args.runid, tab, args.vtabdir, args.chunk,cvars_list, args.nemo_mesh_file, 
                             use_cmorvar_logfile=args.use_cmorvar_logs, check_deltas=args.check_deltas,
                             test_compliance=args.test_compliance, production=args.prod,
-                            outpath=args.outpath, version=args.version)
+                            outpath=args.outpath, default_version=args.default_version, new_version=args.new_version,
+                            no_exclusions=args.no_exclusions)
     except Exception as exc:
-        print("Exception occured when extracting variable table for {} in {}\n Error output:".format(tab,args.vtabdir)) 
+        print("Exception occured when converting variable table {} \n Error output:".format(tab)) 
         print(traceback.format_exc())
         print("skipping {}".format(tab))
         continue

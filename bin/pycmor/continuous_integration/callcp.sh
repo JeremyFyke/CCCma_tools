@@ -14,15 +14,14 @@ exit 1
 which pycmor.py > /dev/null 2>&1 || bail 'pycmor.py not on your $PATH variable... source path_export.sh and try again'
 
 # define conversion vars
-runid='rc3.1-pictrl'                        # The runid of the run being converted
+runid='rc3.1-his01'                         # The runid of the run being converted
 user='cpd103'                               # The user who did the run (not necessarily the same as the user doing the netcdf conversion)
 vtabdir=$NCCONV_DIR/tables/variable_tables  # Name of directory containing the variable tables 
-chunk='5201_5201'                           # Time chunk to process
+chunk='2005_2005'                           # Time chunk to process
 outpath='.'                                 # output location of netcdf files produced by CMOR
 version='continuous-integration'
 
 # Set up additional environment considerations
-. /home/$user/PRODUCTION/$runid/env_setup_file
 export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
 
 cmor_table='Amon'

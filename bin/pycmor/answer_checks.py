@@ -26,7 +26,7 @@ def _set_gbl_pycmor_hash():
     
     # populate global var
     global pycmor_hash
-    pycmor_hash = subprocess.check_output(['git','rev-parse','HEAD'])
+    pycmor_hash = subprocess.check_output(['git','rev-parse','HEAD']).strip()
     
     # navigate back to working directory
     os.chdir(cwd)
@@ -87,6 +87,7 @@ def get_conv_key(fl,chunk=None):
     runid = vardata.attrs['CCCma_runid']
     table = vardata.attrs['table_id']
     var   = vardata.attrs['variable_id']
+    model = vardata.attrs['source_id']
 
     # check for special case of CMOR Name 'out_name' mismatch
     var = check_special_case(var,table)
@@ -94,7 +95,7 @@ def get_conv_key(fl,chunk=None):
     # get chunk
     if not chunk:
         if table in override_chunk:
-            print("You didn't provide a chunk string, and {} is in the override chunk list!")
+            print("You didn't provide a chunk string, and {} is in the override chunk list!".format(table))
             print("Setting chunk string to 'unknown_unknown'")
             chunk = "unknown_unknown"
         else:
@@ -105,7 +106,7 @@ def get_conv_key(fl,chunk=None):
             chunk = "{}_{}".format(chunk_beg.year,chunk_end.year)
 
     # build unique conversion key
-    conv_key = "{}-{}-{}-{}".format(var,table,runid,chunk)
+    conv_key = "{}-{}-{}-{}-{}".format(model,var,table,runid,chunk)
 
     # close and return
     vardata.close()
@@ -181,7 +182,7 @@ def check_delta(fl,conv_key,stored_var_hashes=None,verbose=False):
 
         Inputs:
             fl                  (str)  : file containing the cmorized data
-            conv_key            (str)  : uniquen conversion identifier (var-cmortable-runid-chunk)
+            conv_key            (str)  : unique conversion identifier (model-var-cmortable-runid-chunk)
             stored_var_hashes   (dict) : optional dictionary of stored hashes that will be used for the
                                             comparison if provided (instead of opening answer_checks.hash_file
                                             every time).
@@ -206,7 +207,7 @@ def check_delta(fl,conv_key,stored_var_hashes=None,verbose=False):
         print("No stored hash found for {}".format(conv_key))
         stored_hash_info = {
                                 'hash'          : None,
-                            'hash_chng_cmmt'    : None,
+                            'hash_prod_cmmt'    : None,
                                 'frozen'        : False,
                             }
 
@@ -228,20 +229,20 @@ def check_delta(fl,conv_key,stored_var_hashes=None,verbose=False):
 
     # compare hashes and return
     if hash_info['hash'] == stored_hash_info['hash']:
-        hash_info['hash_chng_cmmt'] = stored_hash_info['hash_chng_cmmt']
+        hash_info['hash_prod_cmmt'] = stored_hash_info['hash_prod_cmmt']
         hash_delta = False
     else:
         if fl is None:
             # the running pycmor failed to convert the var.
             #   Store its hash.
             try:
-                hash_info['hash_chng_cmmt'] = pycmor_hash
+                hash_info['hash_prod_cmmt'] = pycmor_hash
             except NameError:
                 _set_gbl_pycmor_hash()
-                hash_info['hash_chng_cmmt'] = pycmor_hash
+                hash_info['hash_prod_cmmt'] = pycmor_hash
         else:
             # store hash from file
-            hash_info['hash_chng_cmmt'] = vardata.attrs['CCCma_pycmor_hash']
+            hash_info['hash_prod_cmmt'] = vardata.attrs['CCCma_pycmor_hash']
         hash_delta = True
     
     # close dataset if needed
@@ -257,7 +258,7 @@ def check_delta_test(fl,conv_key,verbose=False):
 
         Inputs:
             fl          (str) : file containing dataset to test permutations on
-            conv_key    (str) : unique conversion key associated with data in file (var-cmortable-runid-chunk)
+            conv_key    (str) : unique conversion key associated with data in file (model-var-cmortable-runid-chunk)
             verbose     (bool): set to true to print out hash information
     """
     
