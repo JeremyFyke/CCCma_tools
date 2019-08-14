@@ -24,10 +24,10 @@ access inp2 ${pfx}_${inp2}.nc
 # Sum two variables
 cdo add inp1 inp2 tmp1
 
-# inp * 16./106. * 0.001 
-cdo mulc,0.016 inp tmp1 
-cdo divc,106. tmp1 ${pfx}_${out}
+# *16./106.*0.001 
+cdo mulc,0.016 tmp1 tmp2 
+cdo divc,106. tmp2 ${pfx}_${out}
 
 release inp1 inp2
-rm -f tmp1
+rm -f tmp*
 

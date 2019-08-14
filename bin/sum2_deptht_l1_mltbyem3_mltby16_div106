@@ -27,10 +27,13 @@ cdo add inp1 inp2 tmp1
 # Get the 1st level 
 ncks -F -d deptht,1,1 tmp1 tmp2
 
-# inp * 16./106. * 0.001 
-cdo mulc,0.016 inp tmp2 
-cdo divc,106. tmp2 ${pfx}_${out}
+# Remove deptht
+ncwa -O -a deptht tmp2 tmp3
+
+# *16./106.*0.001 
+cdo mulc,0.016 tmp3 tmp4 
+cdo divc,106. tmp4 ${pfx}_${out}
 
 release inp1 inp2
-rm -f tmp1 tmp2
+rm -f tmp*
 

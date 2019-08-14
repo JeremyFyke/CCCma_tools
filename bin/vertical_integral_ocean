@@ -21,21 +21,14 @@ access  inp ${pfx}_${inp}.nc
 
 # deptho = e3t * tmask
 ncap2 -O -s "deptho=e3t*tmask" nemo_mesh_mask tmp0
-cdo -select,name=deptho tmp0 tmp1
+cdo -select,name=deptho tmp0 y.nc
 
-# create file with 12 timesteps to multiply by data
-cdo cat tmp1 tmp1 tmp1 tmp1 tmp1 tmp1 tmp1 tmp1 tmp1 tmp1 tmp1 tmp1 12.nc
+cdo mul inp y.nc z.nc
 
-cdo mul 12.nc inp z.nc
+# integral along deptht
+cdo vertsum z.nc ${pfx}_${out}
 
-# integral of -e3t*tmask*data along depth
-# -N means 'numerator', i.e., don't divide sum of layers by number of layers
-ncwa -N -a z -v deptho z.nc tmp2
-
-# Rename t to time_counter
-ncrename -d time,time_counter -v deptho,${out} tmp2 ${pfx}_${out}.nc
-
-chmod uo+w ${pfx}_${out}.nc
+chmod uo+w ${pfx}_${out}
 
 # Select nav_lon & nav_lat
 ncks -O -C -a -v nav_lon,nav_lat inp tmp3
@@ -44,5 +37,5 @@ ncks -O -C -a -v nav_lon,nav_lat inp tmp3
 ncks -A tmp3 ${pfx}_${out}
 
 release inp nemo_mesh_mask
-rm -f tmp* 12.nc z.nc
+rm -f tmp* y.nc z.nc
 
