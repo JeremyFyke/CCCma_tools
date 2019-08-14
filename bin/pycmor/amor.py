@@ -1216,6 +1216,8 @@ def agcm_to_cmor(
             elif frequency in ['6hr', '6hrPt']:
                 time_input = 'YYYYMMDDHH'
             elif frequency in ['3hr', '3hrPt', '1hr', '1hrPt', '1hrCM']:
+                # fix timestamp issue for 3hr data (other frequencies too?)
+                stop
                 time_input = 'model timestep'
             else:
                 msg('Unknown frequency: ' + frequency, excep=True)
