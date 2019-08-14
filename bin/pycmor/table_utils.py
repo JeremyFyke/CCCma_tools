@@ -381,7 +381,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         if row['CCCma TS var name'] and row['CCCma TS var name'].strip():
             # Get TS variable names from the variable table. There might be one
             # or more, in which cas they should be processed by an optional deck.
-            tsvars      = row['CCCma TS var name'].split(' ')
+            tsvars      = row['CCCma TS var name'].strip().split(' ')
             tsvars      = list(filter(None, tsvars))         # remove empty strings.
             tsvars_L    = [ v.lower() for v in tsvars ]      # lower case needed in order to access files.
         else:
