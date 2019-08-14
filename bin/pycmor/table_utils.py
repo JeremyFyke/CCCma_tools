@@ -28,7 +28,7 @@ import cmor
 import compliance_checks as cc
 import answer_checks as ac
 import pandas as pd
-
+import pycmor_to_deprecate
 
 user_req_vars_in_tables = []    # list of user requested vars that were found in requested CMOR tables
 var_hashes = {}                 # dictionary to store the new variable hashes, if produced
@@ -73,13 +73,13 @@ def mkclean_dir(dirpth):
     # make new dir
     os.makedirs(dirpth)
 
-def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
+def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
                     use_cmorvar_logfile=False, check_deltas=False, test_compliance=False, production=False, outpath='output', 
                     no_exclusions=False, default_version='version', new_version='updated_version',
                     retracted_basefile='cmip6_experiments/retracted_vars.json',retracted_addfiles=None,
                     exptable='cmip6_experiments/cmip6_experiment.txt'):
-    """Loops over variables in a CCCma variable table and convert them into 
-       "CMORized" netcdf file.
+    """Loads the desired CCCCma variable table and loops over the variables, 
+       converting them into "CMORized" netcdf files.
 
     Performs considerable consitency checks, and meta-data manipulation prior to 
     converting through the `CMOR` software. During this process, ``convert_table``
@@ -91,12 +91,14 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
 
     Parameters
     ----------
-        tab_dat : dict
-            nested dict containing dict for each variable row in the table
         runid : str
             the runid being converted
         cmor_table : str
             the cmor table to process
+        vtabdir : str
+            path to directory containing the variable tables
+        chunk : str
+            time chunk identifier - accepts ``yyyy_yyyy`` or ``yyyymm_yyyymm`` format 
         cmorvars : list **optional**
             list of cmor variable names to process. Defaults to ``None``.
         nemo_mesh_mask_file : str **optional**
@@ -148,12 +150,13 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     #-- define log dirs and files
     pycmor_logfile  = 'pycmor-driver-log_{}_{}.log'.format(runid,cmor_table)
     pycmor_logfile  = open(pycmor_logfile,"w")
-    pycmorlog_dir   = 'pycmor_logs'                                 # directory containing pycmor logs
-    cmorlog_dir     = 'cmor_logs'                                   # directory containing cmor logs
-    complog_dir     = 'compliance_logs'                             # directory containing compliance logs
-    pycmorlogtab_dir    = os.path.join(pycmorlog_dir,cmor_table)    # table specific pycmor logs
-    cmorlogtab_dir      = os.path.join(cmorlog_dir,cmor_table)      # table specific cmor logs
-    complogtab_dir      = os.path.join(complog_dir,cmor_table)      # table specific compliacne logs
+    pycmorlog_dir   = 'pycmor_logs'                                     # directory containing pycmor logs
+    cmorlog_dir     = 'cmor_logs'                                       # directory containing cmor logs
+    complog_dir     = 'compliance_logs'                                 # directory containing compliance logs
+    pycmorlogtab_dir    = os.path.join(pycmorlog_dir,runid,cmor_table)  # runid/table specific pycmor logs
+    cmorlogtab_dir      = os.path.join(cmorlog_dir,runid,cmor_table)    # runid/table specific cmor logs
+    complogtab_dir      = os.path.join(complog_dir,runid,cmor_table)    # runid/table specific compliacne logs
+    default_source_id   = 'CanESM5'                                     # default source id -> could maybe be a function arg
 
     #-- parse experiment table
     expdict = parse_exptable(exptable)
@@ -164,6 +167,17 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             err_text += " Production conversions require runids with entries to properly set metadata."
             err_text += " Halting conversion..."
             raise Exception(err_text)
+
+    #-- load variable table for desired source id
+    if runid in expdict:
+        source_id = expdict[runid]['Source ID']
+    else:
+        wrn_txt  = "WARNING: {} not found in given experiment table!\n".format(runid)
+        wrn_txt += "Conversion will progress assuming that the source id is {}!\n".format(default_source_id)
+        print(wrn_txt)
+        pycmor_logfile.write(wrn_txt) 
+        source_id = default_source_id
+    tab_dat = get_vartab(os.path.join(vtabdir,source_id),cmor_table)
 
     #-- init stats and dictionaries/lists to log what happens
     cccma_tbl_def_err   = 0             # includes unknown realms and no TS var defined
@@ -199,7 +213,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
     if use_cmorvar_logfile: mkclean_dir(cmorlogtab_dir)
     if test_compliance: mkclean_dir(complogtab_dir)
 
-    amor.logfile = os.path.join(amor.logfile_dir, 'amor_{}.log'.format(cmor_table))
+    amor.logfile = os.path.join(amor.logfile_dir, 'amor_{}_{}.log'.format(runid,cmor_table))
     if os.path.exists(amor.logfile):
         remove_previous_logfile = True
         rename_previous_logfile = not True
@@ -438,7 +452,10 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             # -- set CMOR input file and access it
             pfx += "_{diagfile}".format(diagfile=diagfile)
             file4cmor = "{}_{}".format(pfx,tsvars_L[0])
-            if conv_realm == 'ocean': file4cmor += ".nc"
+            # After CMIP6 the following line should be deleted and replaced with # if conv_realm == 'ocean': file4cmor += ".nc"
+            if conv_realm == 'ocean': file4cmor = pycmor_to_deprecate.detect_nc_or_not(file4cmor)
+
+
             result = access_file(file4cmor)
             if result == 1:
                 # The file was not accessed successfully.
@@ -580,7 +597,7 @@ def convert_table(tab_dat, runid, cmor_table, chunk, cmorvars=None, nemo_mesh_ma
             cmor_out_fl = dct['file']
 
             # conv_key defines a unique conversion identifier
-            conv_key = "{}-{}-{}-{}".format(var,cmor_table,runid,chunk)
+            conv_key = "{}-{}-{}-{}-{}".format(source_id,var,cmor_table,runid,chunk)
             var_hash_info, var_hash_delta = ac.check_delta(cmor_out_fl, conv_key,
                                                             stored_var_hashes=stored_var_hashes)
             if var_hash_delta:
@@ -924,11 +941,12 @@ def set_exp_info(user_tab, runid, expdict=None, exptable='cmip6_experiments/cmip
     #   keys    : user table keys to be replaced
     #   values  : experiment info to set in user table
     replace_dict = {
-        'activity_id'   : 'Activity ID',
-        'experiment_id' : 'Experiment ID',
-        'source_id'     : 'Source ID',
-        'run_variant'   : 'Variant Info',
-        'comment'       : 'Comment',
+        'activity_id'       : 'Activity ID',
+        'experiment_id'     : 'Experiment ID',
+        'sub_experiment_id' : 'sub Experiment ID',
+        'source_id'         : 'Source ID',
+        'run_variant'       : 'Variant Info',
+        'comment'           : 'Comment',
                     }
 
     # define variant info tuple
@@ -975,8 +993,10 @@ def set_exp_info(user_tab, runid, expdict=None, exptable='cmip6_experiments/cmip
     if not parent_runid == 'none':
         try:
             parent_expID    = expdict[parent_runid]['Experiment ID']
+            parent_actvID   = expdict[parent_runid]['Activity ID']
             parent_varlbl   = expdict[parent_runid]['Variant Label']
             updated_user_tab['parent_experiment_id'] = parent_expID
+            updated_user_tab['parent_activity_id']   = parent_actvID
             updated_user_tab['parent_variant_label'] = parent_varlbl
         except KeyError as exc:
             err_log += "Parent runid {} not found in {}\n".format(parent_runid,exptable)
