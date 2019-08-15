@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_22Jul2019_19h28m43sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_15Aug2019_23h51m31sUTC.xlsx", 
     "MIP table": "EmonZ"
   }, 
   "epfy": {
@@ -279,8 +279,8 @@
     "CCCma TS var name": "TTPM TTPC", 
     "CCCma diag file": "zp", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
-    "CCCma comment": "cpp \u2192 tprhsc, rhs_cmip6.dk, add together", 
+    "CCCma optional deck": "addtwo", 
+    "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk, add together", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -318,7 +318,7 @@
     "CCCma diag file": "zp", 
     "CCCma units": null, 
     "CCCma optional deck": null, 
-    "CCCma comment": "cpp \u2192 tprhsc, rhs_cmip6.dk, add together", 
+    "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk, add together", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -470,7 +470,7 @@
     "CCCma diag file": "zp", 
     "CCCma units": null, 
     "CCCma optional deck": null, 
-    "CCCma comment": "cpp \u2192 tprhsc, rhs_cmip6.dk, add together", 
+    "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk, add together", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -546,7 +546,7 @@
     "CCCma diag file": "zp", 
     "CCCma units": null, 
     "CCCma optional deck": null, 
-    "CCCma comment": "cpp \u2192 tprhsc, rhs_cmip6.dk, add together", 
+    "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk, add together", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 

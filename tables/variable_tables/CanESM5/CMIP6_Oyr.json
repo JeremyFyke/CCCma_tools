@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_22Jul2019_19h28m43sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_15Aug2019_23h51m31sUTC.xlsx", 
     "MIP table": "Oyr"
   }, 
   "arag": {
@@ -436,7 +436,7 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for": null, 
+    "Include only for": "historical, esm-hist", 
     "Exclude for": null, 
     "long_name": "Mole Concentration of CFC11 in Sea Water", 
     "units": "mol m-3", 
@@ -474,7 +474,7 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for": null, 
+    "Include only for": "historical, esm-hist", 
     "Exclude for": null, 
     "long_name": "Mole Concentration of CFC12 in Sea water", 
     "units": "mol m-3", 
@@ -1386,7 +1386,7 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for": null, 
+    "Include only for": "piControl, historical, esm-hist", 
     "Exclude for": null, 
     "long_name": "Abiotic Dissolved Inorganic Carbon-14 Concentration", 
     "units": "mol m-3", 
@@ -1994,7 +1994,7 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for": null, 
+    "Include only for": "piControl, historical, esm-hist", 
     "Exclude for": null, 
     "long_name": "Surface Downward Flux of Abiotic 14CO2", 
     "units": "kg m-2 s-1", 
