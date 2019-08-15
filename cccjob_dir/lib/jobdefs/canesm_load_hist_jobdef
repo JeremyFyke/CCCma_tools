@@ -79,9 +79,9 @@ hpcarcname=${hpcarchive##* }
 for i in `seq $join`; do
   nam=file$i ;
   if [ $i -eq 1 ] ; then
-    filelist="$nam"
+    filelist="${!nam}"
   else
-    filelist="$filelist|$nam"
+    filelist="$filelist|${!nam}"
   fi
 done
 
