@@ -381,7 +381,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         if row['CCCma TS var name'] and row['CCCma TS var name'].strip():
             # Get TS variable names from the variable table. There might be one
             # or more, in which cas they should be processed by an optional deck.
-            tsvars      = row['CCCma TS var name'].split(' ')
+            tsvars      = row['CCCma TS var name'].strip().split(' ')
             tsvars      = list(filter(None, tsvars))         # remove empty strings.
             tsvars_L    = [ v.lower() for v in tsvars ]      # lower case needed in order to access files.
         else:
@@ -1334,8 +1334,13 @@ def load_retracted_variables( basefile = None, fnames = None ):
         }
     # Create the retracted variable pandas dataframe from various files
     if basefile is not None:
+        if not os.path.exists( basefile ):
+            raise Exception('File containing retracted variables not found: ' + basefile)
         base_df = pd.read_json( basefile )
     if fnames is not None:
+        for varfile in fnames:
+            if not os.path.exists( varfile ):
+                raise Exception('File containing retracted variables not found: ' + varfile)
         fname_df = pd.concat( [pd.read_csv(varfile, **varfile_d) for varfile in fnames], ignore_index=True )
         fname_df.drop_duplicates( inplace = True)
         fname_df.clean()
@@ -1352,6 +1357,37 @@ def load_retracted_variables( basefile = None, fnames = None ):
         return fname_df
     if basefile is not None and fnames is None:
         return base_df
+
+def check_version_format(version):
+    '''Return True if version string is in the correct format.
+
+    Examples of version strings in the correct format:
+      "v20190306" (for 6 Mar 2019)
+      "v20190429" (for 29 Apr 2019)
+
+    Unlike all other parameters that make up dataset names, the version string
+    is not part of the CMIP6 controlled vocabulary. Hence there's nothing in
+    the data conversion pipeline to stop a version string being "this_version"
+    or whatever. But CMIP6 guidance requests that version be a string of the
+    form "v" followed by the date given as YYYYMMDD. This is why a check on the
+    version string format is useful when running pycmor in production mode.
+    '''
+    if not isinstance(version, (str, unicode)):
+        raise Exception('version should be a string')
+    if not ( len(version) == 9 and version.startswith('v') and version.count('v') == 1 ):
+        raise Exception('version={} has incorrect format. Example of correct format: version="v20190429"'.format(version))
+    version_date = version.strip('v')
+    try:
+        version_date = int(version_date)
+    except:
+        raise Exception('date in the version string should be an integer, e.g. 20190429')
+    month = int(version.strip('v')[4:6])
+    day =   int(version.strip('v')[6:8])
+    if month < 1 or month > 12:
+        raise Exception('version={}: month out of range'.format(version))
+    if day < 1 or day > 31:
+        raise Exception('version={}: day out of range'.format(version))
+    return version_date
 
 def set_var_version( var, table, expinfo, retracted_df, default_version, new_version ):
     '''Return the version string to use for the given variable
@@ -1395,10 +1431,29 @@ def set_var_version( var, table, expinfo, retracted_df, default_version, new_ver
             (retracted_df['table']         == table                   )
             )
 
-    if len(retracted_df.loc[criteria])>0:
+    df = retracted_df.loc[criteria]
+    if len(df) > 0:
         if (new_version == ''):
             raise Exception('A retracted variable was found, but new_version has not been set')
-        print('WARNING: Retracted variable {}-{} found setting version to \'{}\''.format(var,table,new_version))
+
+        # Check that the proposed new version is valid for this variable.
+        #  retracted_versions_date: integers giving dates of retracted versions (e.g. 20190306)
+        #  retracted_versions: version strings corresponding to those integers (e.g. 'v20190306')
+        retracted_versions_date = [df.iloc[k].version for k in range(len(df.index))]
+        retracted_versions_date = list(set(retracted_versions_date)) # remove any duplicates
+        retracted_versions = ['v{}'.format(m) for m in retracted_versions_date]
+        l = [check_version_format(s) for s in retracted_versions] # ensure expected format of retracted versions
+        if l != retracted_versions_date:
+            dataset=df.name.iloc[0] # should be the same for all datasets in df
+            raise Exception('Unexpected version format for retracted dataset={}'.format(dataset))
+        new_version_date = check_version_format(new_version)
+        if new_version_date in retracted_versions_date:
+            raise Exception('new_version={} has already been used for a retracted version of this variable'.format(new_version))
+        latest_retracted_date = max(retracted_versions_date)
+        if new_version_date <= latest_retracted_date:
+            raise Exception('new_version={} has an earlier date than the latest retracted version of this variable, which is {}'.format(new_version, latest_retracted_date))
+
+        print('WARNING: Retracted variable {}_{} found (latest retracted version: {}). Setting version to \'{}\'.'.format(var,table,latest_retracted_date,new_version))
         return new_version
     else:
         return default_version
