@@ -22,7 +22,9 @@ rm -f tmp*
 
 access  phyfe ${pfx}_${inp1}.nc
 access  phy2fe ${pfx}_${inp2}.nc
-cdo add phyfe phy2fe phy
+# sum two phytoplankton fractions and convert to mol m^-3
+cdo add phyfe phy2fe phy0
+cdo mul,1e-9 phy0 phy
 release phyfe phy2fe
 
 access  zoo ${pfx}_${inp3}.nc
@@ -38,7 +40,7 @@ release poc goc
 # combine ZOO* and POC/GOC (pools with fixed Fe/C)
 cdo add z d tmp1
 # calculate Fe content (in the model code, rr_c2n=6.625 and rr_fe2n=33. so rr_fe2c=4.9811320)
-cdo mulc,4.981132e-09 tmp1 tmp2
+cdo mulc,4.981132e-9 tmp1 tmp2
 # add phytoplankton Fe
 cdo add phy tmp2 tmp3
 
@@ -48,7 +50,5 @@ ncks -F -d deptht,1,1 tmp3 tmp4
 # Remove deptht
 ncwa -O -a deptht tmp4 ${pfx}_${out}
 
-#ncrename -v ZOO,PHYFe tmp4 ${pfx}_${out}
-
-rm -f tmp* d z phy
+rm -f tmp* d z phy phy0
 
