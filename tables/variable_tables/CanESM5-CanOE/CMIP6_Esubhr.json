@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_22Jul2019_19h28m44sUTC.xlsx output_variables_dreq01.00.29__BACKUP_22Jul2019_19h28m43sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_15Aug2019_23h51m33sUTC.xlsx output_variables_dreq01.00.29__BACKUP_15Aug2019_23h51m31sUTC.xlsx", 
     "MIP table": "Esubhr"
   }, 
   "bldep": {
@@ -393,7 +393,7 @@
     "CCCma TS var name": "RICE CICE", 
     "CCCma diag file": null, 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "cospmask", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -469,7 +469,7 @@
     "CCCma TS var name": "RLIQ CLIQ", 
     "CCCma diag file": null, 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "cospmask", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 

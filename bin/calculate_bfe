@@ -38,7 +38,7 @@ release poc goc
 # combine ZOO* and POC/GOC (pools with fixed Fe/C)
 cdo add z d tmp1
 # calculate Fe content (in the model code, rr_c2n=6.625 and rr_fe2n=33. so rr_fe2c=4.9811320)
-cdo mulc,4.9811320 tmp1 tmp2
+cdo mulc,4.981132e-09 tmp1 tmp2
 # add phytoplankton Fe
 cdo add phy tmp2 ${pfx}_${out}
 

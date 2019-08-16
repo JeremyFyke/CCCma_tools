@@ -1422,6 +1422,10 @@ def set_var_version( var, table, expinfo, retracted_df, default_version, new_ver
             was set to an empty string.
     '''
 
+    # Get the date (an integer, e.g. 20190429) of the default version string.
+    # This also ensures that the default version string is formatted correctly.
+    default_version_date = check_version_format(default_version)
+
     # Build the search criteria to find the variable in the table
     criteria = (
             (retracted_df['experiment_id'] == expinfo['Experiment ID']) &
@@ -1433,29 +1437,53 @@ def set_var_version( var, table, expinfo, retracted_df, default_version, new_ver
 
     df = retracted_df.loc[criteria]
     if len(df) > 0:
-        if (new_version == ''):
-            raise Exception('A retracted variable was found, but new_version has not been set')
+        # This dataset has been retracted before.
+        # If the default version is later than the latest retracted version
+        # then use the default version.
+        # Otherwise a new version must be specified.
 
-        # Check that the proposed new version is valid for this variable.
+        # Get info on the retracted versions.
         #  retracted_versions_date: integers giving dates of retracted versions (e.g. 20190306)
         #  retracted_versions: version strings corresponding to those integers (e.g. 'v20190306')
         retracted_versions_date = [df.iloc[k].version for k in range(len(df.index))]
-        retracted_versions_date = list(set(retracted_versions_date)) # remove any duplicates
+        retracted_versions_date = list(set(retracted_versions_date)) # remove any duplicates (shouldn't be any, but just to be sure)
         retracted_versions = ['v{}'.format(m) for m in retracted_versions_date]
-        l = [check_version_format(s) for s in retracted_versions] # ensure expected format of retracted versions
+        # Ensure that retracted versions have the expected format
+        l = [check_version_format(s) for s in retracted_versions]
         if l != retracted_versions_date:
             dataset=df.name.iloc[0] # should be the same for all datasets in df
             raise Exception('Unexpected version format for retracted dataset={}'.format(dataset))
-        new_version_date = check_version_format(new_version)
-        if new_version_date in retracted_versions_date:
-            raise Exception('new_version={} has already been used for a retracted version of this variable'.format(new_version))
-        latest_retracted_date = max(retracted_versions_date)
-        if new_version_date <= latest_retracted_date:
-            raise Exception('new_version={} has an earlier date than the latest retracted version of this variable, which is {}'.format(new_version, latest_retracted_date))
 
-        print('WARNING: Retracted variable {}_{} found (latest retracted version: {}). Setting version to \'{}\'.'.format(var,table,latest_retracted_date,new_version))
-        return new_version
+        latest_retracted_date = max(retracted_versions_date)
+        print('WARNING: Retracted variable {}_{} found. Latest retracted version: {}'\
+            .format(var, table, latest_retracted_date))
+
+        # Decide whether we can use default_version or need to go to new_version
+        if default_version_date > latest_retracted_date:
+            # The default version is later than the latest retracted version, so it's ok to use.
+            print('Default version ({}) is later than the latest retracted version. Default version (-v option of pycmor.py) will be used.'\
+                .format(default_version))
+            return default_version
+        else:
+            # The new version should be used.
+            print('Default version ({}) is not later than the latest retracted version. New version (-n option of pycmor.py) will be used.'\
+                .format(default_version))
+            # Check that the proposed new version is valid for this variable.
+            if (new_version == ''):
+                raise Exception('New version needs to be set in callcp.sh (-n option for pycmor.py), which should be later than {}'\
+                    .format(latest_retracted_date))
+            new_version_date = check_version_format(new_version) # this also ensures new_version is formatted correctly
+            if new_version_date in retracted_versions_date:
+                raise Exception('new_version={} has already been used for a retracted version of this variable'.format(new_version))
+            if new_version_date <= latest_retracted_date:
+                raise Exception('new_version={} has an earlier date than the latest retracted version of this variable ({})'\
+                    .format(new_version, latest_retracted_date))
+            #print('WARNING: Retracted variable {}_{} found (latest retracted version, {}, is later than the default version, {}). Setting version to \'{}\'.'\
+            #    .format(var, table, latest_retracted_date, default_version_date, new_version))
+            return new_version
+
     else:
+        # This dataset has not been retracted before, so use the default version.
         return default_version
 
 def check_repo():
