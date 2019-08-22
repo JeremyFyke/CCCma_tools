@@ -30,6 +30,7 @@ set -a
 
 #  * ............................ Condef Parameters ............................
 
+ hpcarc_user=unknown
  noprint=on
  nextjob=on
  debug=off
@@ -50,12 +51,17 @@ else
 fi
 
 # find the latest archive
+if [ "$hpcarc_user" = "unknown" -o "$hpcarc_user" = "" ] ; then
+  hpcarc_user_arg="-U"
+else
+  hpcarc_user_arg="-u $hpcarc_user"
+fi
 hpcarchive_pfx=${diag_uxxx}_${runid}_${previous_year}${previous_month}_${current_year}${current_month}_
-hpcarchive=`hpcarchive -p $hpcarchive_project -U -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
+hpcarchive=`hpcarchive -p $hpcarchive_project $hpcarc_user_arg -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
 if [ "$hpcarchive" = "" ] ; then
   # try a more general regex used for older runs
   hpcarchive_pfx=${diag_uxxx}_${runid}_${current_year}_
-  hpcarchive=`hpcarchive -p $hpcarchive_project -U -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
+  hpcarchive=`hpcarchive -p $hpcarchive_project $hpcarc_user_arg -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
   if [ "$hpcarchive" = "" ] ; then
     echo "ERROR: no HPC archive is found with this prefix: $hpcarchive_pfx!"
     exit 1

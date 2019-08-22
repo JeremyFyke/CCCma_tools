@@ -4,16 +4,13 @@
 #          Quantities in square brackets are optional
 #          model_job is a CCCma job string
 #
-# Purpose: compile the CanESM AGCM, coupler, NEMO, or diagnostic programs
+# Purpose: compile the CanESM AGCM, coupler, or diagnostic programs
 #
 # Options:
 # All options begin with a dash (-) and must appear before any other command line arg
 # Single letter options may be combined, as in "build-exe -vv ..."
 #   -a     ...Compile the AGCM
 #   -c     ...Compile the coupler
-#   -d     ...Compile diagnostic programs
-#   -n     ...Compile NEMO
-#   -f     ...Never query the user before overwriting an existing build dir
 #   -j INT ...Use INT tasks when compiling (INT is 8 by default)
 #   -m     ...Populate the build directory and create the make file but do not compile
 #             This option implies -k
@@ -35,12 +32,8 @@
 #   build_dir=DIR            ...the directory in which the build will take place
 #   progs=LIST               ...A white space separated list of files that contain "main" programs
 #                               This is in addition to those implied by the -a, -c, -d or -n options
-#   nemo_exec=STRING         ...the name of the NEMO executable (this name will be augmented with commit info)
 #   cancpl_exec=STRING       ...the name of the coupler executable (this name will be augmented with commit info)
 #   canam_exec=STRING        ...the name of the AGCM executable (this name will be augmented with commit info)
-#   nemo_config=STRING       ...the name of NEMO configuration
-#   nemo_add_cpp_keys=STRING ...cpp keys to add for this nemo configuration
-#   nemo_del_cpp_keys=STRING ...cpp keys to remove for this nemo configuration
 #
 # Examples:
 #  To compile the coupler with version and repo location defined by the variables
@@ -105,47 +98,6 @@ if [ -z "$target_pfx" ]; then
 fi
 }
 
-build_CanNEMO(){
-  [ -z "$BUILD_NEMO" ]  && bail "build_CanNEMO: BUILD_NEMO is not defined"
-  [ -z "$NEMOSRC" ]     && bail "build_CanNEMO: NEMOSRC is not defined"
-  [ -z "$nemo_exec" ]   && bail "build_CanNEMO: nemo_exec is not defined"
-  # Remove any trailing underscore on nemo_exec
-  [ -z "$nemo_arch" ]   && bail "build_CanNEMO: nemo_arch is not defined"
-  nemo_exec=${nemo_exec%_}
-  [ -z "$nemo_config" ] && bail "build_CanNEMO: nemo_config is not defined"
-  [ -z "$CPLRSRC" ]     && bail "build_CanNEMO: CPLRSRC is not defined"
-  [ -z "$build_dir" ]   && bail "build_CanNEMO: build_dir is not defined"
-  mkdir -p $build_dir
-
-  export CCRNTMP=$build_dir
-  nemo_build_opts=""
-  [ -n $nemo_add_cpp_keys ] && nemo_build_opts+=" add_key=$nemo_add_cpp_keys"
-  [ -n $nemo_del_cpp_keys ] && nemo_build_opts+=" del_key=$nemo_del_cpp_keys"
-  echo "$nemo_config"
-
-  # Build NEMO based on srcpath - i.e. cp from path, dont extract from repo
-  $BUILD_NEMO -k -s srcpath=$NEMOSRC exec=$nemo_exec arch=$nemo_arch   \
-              refcfg=$nemo_config cfg=$nemo_config                  \
-              cancpl_repo=$CPLRSRC       \
-              $nemo_build_opts 
-
-}
-
-build_CanDIAG_files(){
-  # Generate archive libraries and program executables
-  # The files will be created in and below $RUNID_ROOT/executables (sometimes known as $RTEXTBLS)
-  # RUNID_ROOT = $RUNPATH_ROOT/PRODUCTION/$runid
-  echo "CCRNSRC is (compile_CanDIAG): " $CCRNSRC
-  [ -z "$CCRNSRC" ] && bail "build_CanDIAG_files: CODE_ROOT is not defined"
-  cd $CCRNSRC/tools || bail "build_CanDIAG_files: Cannot change to $CCRNSRC/tools"
-  # Assume that compile_CanDIAG_$this_mach was created during setup
-  [ -s compile_CanDIAG_$this_mach ] ||
-      bail "build_CanDIAG_files: compile_CanDIAG_$this_mach does not exist in $CCRNSRC/tools"
-  ./compile_CanDIAG_$this_mach
-  # This script will change directories several times so make sure we get back to where we started
-  cd $invoke_dir || bail "Unable to return to $invoke_dir"
-}
-
 GIT=git
 this_mach=$(uname -n|awk -F. '{print $1}')
 case $this_mach in
@@ -172,16 +124,6 @@ model_job=''
 # with each subdir containing source code for the corresponding model component
 canesm_root=''
 
-# default nemo settings
-nemo_config=${nemo_config:=CCC_CANCPL_ORCA1_LIM_CMOC}
-nemo_arch=xlf_aix-cancpl
-[ -z "$nemo_exec" ] && nemo_exec=dev_ccc_cancpl_orca1_lim.exe
-
-# If query_model_job_for_ver = 1 then the user supplied model job string will be
-# used to extract repo location and version information. Normally the defaults set
-# above are used unless they are reset by the user on the command line 
-query_model_job_for_ver=0
-
 # The names of the "main" programs that are to be compiled
 declare -a MAINS
 
@@ -191,18 +133,10 @@ declare -a TARGETS
 # The directory in which the executable will be created
 build_dir=''
 
-# The directory into which the executable will be copied after they are built
-install_dir=''
-
 # A boolean flag to determine whether or not the build dir will be removed after the build
 #   keep_build_dir = 0 ...remove the build dir
 #   keep_build_dir = 1 ...do not remove the build dir
 keep_build_dir=0
-
-# build_dir_mode = 0 means always query the user before overwriting an existing build dir
-# build_dir_mode = 1 means never query the user before overwriting an existing build dir
-# build_dir_mode = 2 means if build_dir exists then attempt a remake
-build_dir_mode=2
 
 # create_makefile_only = 1 means clone all source and create the makefile but do not build
 # This implies -k (aka keep_build_dir=1)
@@ -210,9 +144,7 @@ create_makefile_only=0
 
 build_agcm=0
 build_agcm_32bit=0
-build_diagnostics=0
 build_coupler=0
-build_nemo=0
 
 # save_exec = 1 means save model executables after they are created
 # otherwise model executables are never saved
@@ -244,22 +176,13 @@ xc40_opts=''
 # Run or do not run up2patch from cccmf
 up2patch_opt=" --up2patch"
 
-# Additional keys to add/remove from NEMO at compile time
-nemo_add_cpp_keys=''
-nemo_del_cpp_keys='' 
-
 # process command line options
-while getopts abcdfhj:kmnsvx opt
+while getopts abcdfhj:kmsvx opt
 do
   case $opt in
     a) build_agcm=1 ;;
     b) build_agcm_32bit=1 ;;
     c) build_coupler=1 ;;
-    d) build_diagnostics=1
-       up2patch_opt=" --noup2patch"
-       ;;
-    f) build_dir_mode=1 ;;
-    n) build_nemo=1 ;;
     m) create_makefile_only=1
        keep_build_dir=1
        ;;
@@ -291,12 +214,8 @@ for arg in "$@"; do
            canesm_root)       ;;
            canam_exec)        ;;
            cancpl_exec)       ;;
-           nemo_exec)         ;;
-           nemo_add_cpp_keys) ;; 
-           nemo_del_cpp_keys) ;; 
            build_dir)         ;;
            target_pfx)        ;;
-           install_dir)       ;;
            build_info)        ;;
            runid)             ;;
            cppdefs_file)      ;;
@@ -307,11 +226,9 @@ for arg in "$@"; do
                     TARGETS[${#TARGETS[*]}]=$(basename $file .f)
                   done
                   up2patch_opt=" --noup2patch"
-                  build_diagnostics=1
                   ;;
            FC|FFLAGS|LIBS|INCS|LDFLAGS|CPPFLAGS|ADD2VPATH)
                          export $var ; eval sbu_${var}=1 ;; # Passed to cccmf
-           nemo_config)       ;;
            *) usage -e "Invalid command line arg --> $arg <-- Unknown variable." ;;
          esac
          ;;
@@ -333,15 +250,6 @@ done
 
 # get full path to code source directory
 canesm_root=$(readlink -f $canesm_root 2>/dev/null)
-
-if [ $build_diagnostics -eq 1 ]; then
-  build_CanDIAG_files
-
-  # if we aren't building anything else, exit
-  if [ $build_coupler -ne 1 -a $build_agcm -ne 1 -a $build_nemo -ne 1 ]; then
-    exit
-  fi
-fi
 
 # Define certain make command line arguments
 [ -n "$make_tasks" ] && make_opts+=" -j $make_tasks"
@@ -373,31 +281,17 @@ fi
 # Keep track of the invocation directory
 invoke_dir=$PWD
 
-# Set a default for the install directory if not set on the command line
-if [ -z "$install_dir" ]; then
-  install_dir=$PWD
-fi
-
-# If install_dir is not a full path name then assume it is relative to the
-# current working dir and resolve any links so it may be used in the make file
-[[ "${install_dir:0:1}" == "/" ]] || install_dir=$(readlink -f $PWD)/$install_dir
-install_dir_tmp=$(readlink -f $install_dir 2>/dev/null)
-[ -n "$install_dir_tmp" ] && install_dir=$install_dir_tmp
-
-#===============================================================================
-#=== Create the build dir and change to it
-#===============================================================================
-
+#=========================
+#=== Setup build directory
+#=========================
 eval set_by_user=\$sbu_build_dir
 if [ -z "$set_by_user" ]; then
   # The user has not supplied a build dir name on the command line
-  case ${build_agcm}_${build_coupler}_${build_nemo} in
-    1_0_0) # build AGCM only
+  case ${build_agcm}_${build_coupler} in
+    1_0) # build AGCM only
              build_dir=agcm ;;
-    0_1_0) # build coupler only
+    0_1) # build coupler only
              build_dir=coupler ;;
-    0_0_1) # build NEMO only
-             build_dir=nemo ;;
     *) build_dir=build_$stamp ;;
   esac
 fi
@@ -408,81 +302,16 @@ fi
 
 echo "build-exe: build_dir = $build_dir"
 
-create_build_dir=0
+# remove build directory if it already exists
 if [ -e $build_dir ]; then
   warn "build-exe: The build directory already exists:  $build_dir"
-  warn "build-exe: You can run make using the existing makefile or remove the build directory and recreate it now."
-  if [[ $- != *i* && -z "$SSH_TTY" ]]; then
-    # This is not an interactive shell. Create the build dir below
-    warn "The build_dir already exists:  $build_dir"
-    warn "It will be removed and then recreated."
-    create_build_dir=1
-  fi
-  ans=''
-  if [ $build_dir_mode -eq 0 ]; then
-    # If build_dir exists then query the user before removing it
-    echo " "
-#    echo "build-exe: ### build_dir already exists:  $build_dir"
-    echo -n "build-exe: ### Do you want to delete it and continue (y/n) (default n) > "
-    read ans
-  elif [ $build_dir_mode -eq 2 ]; then
-    # If build_dir exists then attempt a remake
-    # First verify that it looks like a build dir that was previously created by this program
-    declare -i missing=0
-    if [ -d $build_dir/build ]; then
-      # The build dir exists
-      # Check for a makefile
-      [ -s $build_dir/build/makefile ] || missing=$((missing+1))
-    else
-      # The build dir does not exist
-      warn "build dir = $build_dir/build does not exist"
-      missing=$((missing+1))
-    fi
-    if [[ $missing != 0 ]]; then
-       warn "build dir = $build_dir/build does is not a directory or does not contain a makefile"
-       bail "Retry with a different path for build_dir"
-    fi
-    # The build dir exists and contains a makefile
-    echo -n "build-exe: ### Do you want to rerun make (y/n) (default y) > "
-    read ans
-    [ -z "$ans" ] && ans=y # default to yes here
-    patt='^ *[yY]'
-    if [[ $ans =~ $patt ]]; then
-      warn "Rerunning make in $build_dir/build"
-      (cd $build_dir/build && make) || bail "Unable to rerun make in $build_dir/build"
-      warn "Stopping now"
-      exit 0
-      ans=y
-    else
-      # Do not rerun make but do remove, then recreate the directory below after querying the user
-      echo -n "build-exe: ### Do you want to delete the build directory (y/n) (default n) > "
-      read ans
-    fi
-  else
-    ans=y
-  fi
-  # If we get to this point then the value of ans will determine the fate of build_dir
-  patt='^ *[yY]' # anything starting with y or Y means yes, otherwise the answer is no
-  if [[ $ans =~ $patt ]]; then
-    # Remove and recreate the build directory
-    rm -fr $build_dir
-    sleep 1
-    mkdir -m 755 -p $build_dir || bail "Unable to create $build_dir"
-  else
-    echo "build-exe: Retry with another choice for build_dir."
-    exit
-  fi
-else
-  # build_dir does not exist
-  create_build_dir=1
-fi
-if [ $create_build_dir -eq 1 ]; then
-  # If build_dir does not exist then attempt to create it
-  mkdir -m 755 -p $build_dir || bail "Unable to create $build_dir"
+  warn "It will be removed and then recreated."
+  rm -rf $build_dir
+  sleep 1
 fi
 
-# Change to the parent build directory which will contain related sudirectories and other files
-#  e.g. the "build" subdir and possibly (cloned) source directories as well as the "build-info" file
+# create build directory and navigate into it
+mkdir -m 755 -p $build_dir || bail "Unable to create $build_dir"
 cd $build_dir || bail "Unable to change to the build dir $build_dir"
 echo "build-exe: Building this project in $build_dir"
 
@@ -511,15 +340,11 @@ echo "   User: $(whoami)" >> $build_info
 # The variables in this file will be defined 1 per line with each line of the form
 #    var = value
 # The value may be empty if the variable is defined but has a NULL value
+
 cccmf model_job=$model_job parmsub_file=parmsub_parameters
 [ -s parmsub_parameters ] || bail "Unable to create parmsub parameters file"
 # Define a list of variable names to be extracted from the model job string, if present therein
 vlist="runid year mon year_restart mon_restart model start modver"
-if [ $query_model_job_for_ver -eq 1 ]; then
-  # Add variables containing repo locations and version information
-  vlist+="cancpl_repo canesm_ver cancpl_ver canam_repo canam_ver candiag_repo candiag_ver
-          nemo_ver nemo_repo nemo_config nemo_exec nemo_arch"
-fi
 echo "build-exe: These variables enter the environment from the user supplied file $model_job"
 for var in $vlist; do
   # Do not reset a variable that was set on the command line
@@ -534,6 +359,9 @@ for var in $vlist; do
   fi
 done
 
+#==================================
+#=== Set up compilation environment
+#==================================
 if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
   # Define fortran compiler and options used on the xc40
   xc40_compiler=${xc40_compiler:=intel}
@@ -547,32 +375,27 @@ if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
         module swap PrgEnv-$curr_prgenv PrgEnv-intel
       fi
       if [ $build_coupler -eq 1 ] ; then
-	module load cray-hdf5
-	module load cray-netcdf
-	module load cray-mpich
-	module load cray-shmem
-	module load atp
-	export ATP_ENABLED=1
-	export FOR_IGNORE_EXCEPTIONS=true
+        module load cray-hdf5
+        module load cray-netcdf
+        module load cray-mpich
+        module load cray-shmem
+        module load atp
+        export ATP_ENABLED=1
+        export FOR_IGNORE_EXCEPTIONS=true
       fi
 
-      # These are used for the NEMO build
-      # In time these deinitions will be set elsewhere but simply hard code them here for now
-      nemo_arch=intel_xc40-cancpl
-      [ -z "$nemo_exec" ] && nemo_exec=testing_intel_ccc_cancpl_orca1_lim.exe
-
-      # xc40_opts="$xc40_opts prgenv=intel"
-      WSZ='-r8 -i8 -align array64byte ' # 64-bit
-#     WSZ='-align array64byte ' # 32-bit
-      CPPDEFS='-fpp -D_IMPI_=4 -D_Cray_XC30'
-#     OPT='-openmp -list -traceback -O1 -init=arrays -init=zero -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads'
-#     OPT='-openmp -list -traceback -O3                         -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
+        # xc40_opts="$xc40_opts prgenv=intel"
+        WSZ='-r8 -i8 -align array64byte ' # 64-bit
+        # WSZ='-align array64byte ' # 32-bit
+        CPPDEFS='-fpp -D_IMPI_=4 -D_Cray_XC30'
+        # OPT='-openmp -list -traceback -O1 -init=arrays -init=zero -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads'
+        # OPT='-openmp -list -traceback -O3                         -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
       if [ $build_agcm -eq 1 -a $build_agcm_32bit -eq 1 ]; then
-	OPT='-openmp -list -traceback -O2 -mp1                                      -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
+        OPT='-openmp -list -traceback -O2 -mp1                                      -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
       else
-	OPT='-openmp -list -traceback -O3                                           -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
+        OPT='-openmp -list -traceback -O3                                           -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
       fi
-#     DBG='-g'
+      #DBG='-g'
       DBG='  '
       [ -z "$sbu_FC" ]     && export FC=ftn
       [ -z "$sbu_FFLAGS" ] && export FFLAGS="$CPPDEFS $DBG -Qoption,link,--noinhibit-exec $OPT $WSZ"
@@ -594,11 +417,6 @@ if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
       module load cray-shmem
       module load atp
       export ATP_ENABLED=1
-
-      # These are used for the NEMO build
-      # In time these deinitions will be set elsewhere but simply hard code them here for now
-      nemo_arch=cray_xc40-cancpl
-      [ -z "$nemo_exec" ] && nemo_exec=testing_cray_ccc_cancpl_orca1_lim.exe
 
       # xc40_opts="$xc40_opts prgenv=cray"
       WSZ='-s real64 -s integer64 -s word_pointer'
@@ -701,7 +519,7 @@ fi
 #=== Check main source directory and store repos and commits for logging
 #===============================================================================
 
-# Change back to the root build directory where all source dirs will live
+# Change back to the root build directory and store repo hashes in build_info file
 cd $build_dir
 
 echo "build-exe: Looking for source code in $canesm_root"
@@ -721,7 +539,7 @@ TOOLSSRC=$canesm_root/CCCma_tools
 
 [ -d $AGCMSRC ]  || bail "$AGCMSRC is not a directory"
 [ -d $DIAGSRC ]  || bail "$DIAGSRC is not a directory"
-[ -d $CPLRSRC ]   || bail "$CPLRSRC is not a directory"
+[ -d $CPLRSRC ]  || bail "$CPLRSRC is not a directory"
 [ -d $NEMOSRC ]  || bail "$NEMOSRC is not a directory"
 [ -d $TOOLSSRC ] || bail "$TOOLSSRC is not a directory"
 
@@ -747,80 +565,16 @@ echo "build-exe: TOOLS_COMMIT=$TOOLS_COMMIT"                                    
 echo "build-exe: Using target_pfx=$target_pfx"                                  | tee -a $build_info
 echo "build-exe: ==========================================================="   | tee -a $build_info
 
-#===============================================================================
-#=== Build NEMO
-#===============================================================================
-
-if [ $build_nemo -eq 1 ]; then
-  # Allow a user supplied NEMO repo path to override the current value of nemo_repo
-  [ -z "$sbu_nemo_repo" ] || NEMOSRC=$nemo_repo
-
-  echo "build-exe: NEMOSRC=$NEMOSRC"
-  if [ -n "$NEMOSRC" -a -d $NEMOSRC ]; then
-    # Get build-nemo from the NEMO repo on disk
-    [ -f $NEMOSRC/bin/build-nemo ] && cp $NEMOSRC/bin/build-nemo .
-    echo "Found build-nemo at $NEMOSRC/bin/build-nemo"
-  else
-    # Extract the desired version of the NEMO build script from the NEMO repo
-    #gitrip $nemo_ver build-nemo repo=$NEMOSRC
-    bail "Unable to extract version $nemo_ver of the NEMO build script from $NEMOSRC"
-  fi
-  [ -s build-nemo ] || bail "Unable to extract version $nemo_ver of the NEMO build script from $NEMOSRC"
-
-  # Modify build-nemo to use "-j 1" with make
-  # The build fails in the xc40 cray prgenv with the error "ftn-3178 crayftn: LIMIT in command line"
-  # This is explained as "There is a problem with a temp file or a program library file being
-  # used in this compilation" by the "explain ftn-3178" command on the xc40.
-  # The problem goes away if only 1 task is used by make (ie make -j 1 ...)
-  
-  # **Unecessary since we are using the intel compiler. NCS 10/2017**
-  #sed 's/THREADS=.*/THREADS=/' build-nemo > tmp_build-nemo
-  #mv tmp_build-nemo build-nemo
-
-  # Modify build-nemo so that it will copy the NEMO executable to the install directory
-  # Ensure the install directory exists
-  #[ -d "$install_dir" ] ||
-  #   { echo "Install directory --> $install_dir <-- does not exist. It will be created.";
-  #     mkdir -p -m 755 $install_dir || bail "Unable to create install directory $install_dir"; }
-  #sed '/^ *save *\$nemo_exe/{x;s%^%  cp -f \$nemo_exe '${install_dir}' \&\& echo "Created '${install_dir}/'\$nemo_exe"%p;x;}' build-nemo > tmp_build-nemo
-  #mv tmp_build-nemo build-nemo
-
-  # Modify build-nemo so that it will load certain modules prior to runnning makename
-  #sed '/^ *makenemo /{x;s/^/  module load cray-mpich \&\& module load cray-netcdf \&\& module load cray-hdf5/p;x;}' build-nemo > tmp_build-nemo
-  #mv tmp_build-nemo build-nemo
-
-  # Modify permissions on build-nemo so that it is executable
-  chmod 755 build-nemo
-
-  # Define all variables required for the NEMO build
-  BUILD_NEMO=./build-nemo
-  nemo_config=${nemo_config:=CCC_CANCPL_ORCA1_LIM_CMOC}
-  nemo_arch=${nemo_arch:=intel_xc40-cancpl}
-  [ -z "$nemo_exec" ] && setTargetPfx
-  nemo_exec=${nemo_exec:=${target_pfx:-mc_${runid}_${year}_m${mon}_}nemo.exe}
-
-  # Run the build script
-  build_CanNEMO
-
-  if [ $build_coupler -ne 1 -a $build_agcm -ne 1 ]; then
-    # Do not build anything else
-    exit
-  fi
-fi
-
-#===============================================================================
-#=== Create the makefile required for this build
-#===============================================================================
-
+#=======================================================================
+#=== Build list of source files and targets for the makefile generation
+#=======================================================================
 # Change to the dir in which the build will actually take place
-# cd build
 cd $true_build_dir
 
 # Create a link to the coupler preprocessor include file
 [ -s $CPLRSRC/src/drivers/cpl_cppdefs ] && ln -s $CPLRSRC/src/drivers/cpl_cppdefs
 
 # Define/append MAIN and TARGET lists
-
 if [ $build_coupler -eq 1 ]; then
   # Push the name of the coupler driver onto MAINS
   MAINS[${#MAINS[*]}]=cpl_main.F90
@@ -960,9 +714,9 @@ for dir in ${dk_path_list[*]}; do
   echo $dir >> $pathdk_list_file
 done
 
-
-
-# Create the makefile
+#=======================
+#=== Create the makefile
+#=======================
 echo "build-exe: Creating make file in $build_dir"
 
 ### TODO ### For now gcmparm is compiled by the intel compiler and is dynamically linked
@@ -996,7 +750,6 @@ fi
 #===============================================================================
 #=== Run make to build the requested targets
 #===============================================================================
-
 if [ $create_makefile_only -ne 1 ]; then
   # Actually build the target
   echo "build-exe: Programs to be built in ${build_dir}:  ${MAINS[@]}"
@@ -1009,28 +762,18 @@ if [ $create_makefile_only -ne 1 ]; then
   if [ $? -ne 0 ]; then
     # Always keep the build directory when make fails
     keep_build_dir=1
-    # Display error
-    # echo "-------------------------- make stdout -------------------------------"
-    # cat make-out
     echo "-------------------------- make stderr -------------------------------"
     cat make-err
     echo "----------------------------------------------------------------------"
     echo "build-exe: **EE** make failed"
   else
-    # make succeeds
+    # make succeeds, save the executables
     echo "build-exe: Compile successful for ${MAINS[@]}"
-    # Ensure the install directory exists
-    [ -d "$install_dir" ] ||
-       { echo "Install directory --> $install_dir <-- does not exist. It will be created.";
-         mkdir -p -m 755 $install_dir || bail "Unable to create install directory $install_dir"; }
-    # Copy all build targets into the install directory (this is typically the invoking directory)
-    copied_list=''
+    saved_list=''
     for target in ${TARGETS[*]}; do
       [ -z "$target" ] && continue
       [ -s "$target" ] || continue
-      #cp $target $install_dir
-      #chmod 755 $install_dir/$target
-      copied_list+=" $target"
+      saved_list+=" $target"
       if [ $save_exec -eq 1 ]; then
         # Also save targets on RUNPATH
         # This will create a link in the build dir that points to the executable on RUNPATH

@@ -30,10 +30,14 @@ if [ -n "$runid_env" -a -n "$runid" -a "$runid_env" != "$runid" ] ; then
   echo "compile_CanDIAG: Mismatched runid=$runid and runid_env=$runid_env !"
   exit 1
 fi
+if [ -z "$SRC_ROOT" ] ; then 
+  echo "compile_CanDIAG: SRC_ROOT not set in the environment!"
+  echo "source the env_setup_file and try again!"
+  exit 1
+fi
 
 # CCRNSRC=${CCRNSRC:-"${RUNID_ROOT}/code"}
 CCRNSRC=${CCRNSRC:-"${RUNID_ROOT}"}
-SRC_ROOT="/space/hall2/work/eccc/crd/brd_src"
 
 # If "model_float1_mode=yes"; it leads to creating libraries and
 # executables in support of running the model simulation in float1
@@ -65,7 +69,6 @@ if [ -s "${CCRNSRC}/generic/env_setup_file" ] ; then
   . ${CCRNSRC}/generic/env_setup_file
 else
   echo "Sorry; missing ${CCRNSRC}/generic/env_setup_file file!"
-  echo " compile_CanDIAG must be invoked from within tools subdirectory"
   exit 1
 fi
 OUTPUTQ=${ROUTPUTQ:-"$HOME/.queue"} ; export OUTPUTQ
@@ -514,7 +517,7 @@ if [ "$model_float1_mode" = 'yes' ] ; then
   (\rm -rf $HMTMP/code_lspgm/svpgm_float1 || : )
   (mkdir -m 1755 $HMTMP/code_lspgm/svpgm_float1 || : )
   cd $HMTMP/code_lspgm/svpgm_float1
-  List='ggstat joinpio joinup murge pakgcm8 pakgcm9 pakrs pakrs2 paktnd separmc unpakrs gcmrcpy select'
+  List='ggstat joinpio joinup murge pakgcm8 pakgcm9 pakrs pakrs2 paktnd separmc unpakrs gcmrcpy select rcopy sub'
   List_asis='rstime perturb perturb_winds'
 
   if [ "$comp_full" == "yes" ]; then
