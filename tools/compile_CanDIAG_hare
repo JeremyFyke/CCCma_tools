@@ -1,9 +1,9 @@
 #! /bin/sh
 # set -x
-# "compile_CanDIAG_brooks" to be used to generate archive libraries
+# "compile_CanDIAG_hare" to be used to generate archive libraries
 # and executable binaries under
 # RTEXTBLS (="$RUNPATH_ROOT/${runid}/code/executables").
-# "compile_CanDIAG_brooks" must be invoked from within "tools"
+# "compile_CanDIAG_hare" must be invoked from within "tools"
 # subdirectory on Brooks.
 # NOTE: Added generation of "openmp" archive libraries due to "lpcrev2"
 #       program issue.
@@ -191,12 +191,12 @@ else
   #         "cofaps/ggaps/subarea" programs
   # ----------------------------------------------------------
   cd $CCRNSRC/source/lssub/plots/ccrn
-  time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float2 float2 ${febg_wait_option} mdest=brooks
+  time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float2 float2 ${febg_wait_option} mdest=hare
   if [ "$model_float1_mode" = 'yes' ] ; then
-    time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
+    time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float1_openmp float1 openmp ${febg_wait_option} mdest=hare
   fi
   if [ "$openmp_mode" = 'yes' ] ; then
-    time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_openmp openmp ${febg_wait_option} mdest=brooks
+    time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_openmp openmp ${febg_wait_option} mdest=hare
   fi
 
   # -----------------------------------------------------------
@@ -221,48 +221,48 @@ else
 
   echo " " ; echo "==== Processing lssub/comm " ; echo " "
   cd $CCRNSRC/source/lssub/comm
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float2 float2 ${febg_wait_option} mdest=brooks
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float2 float2 ${febg_wait_option} mdest=hare
   if [ "$model_float1_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1_openmp float1 openmp ${febg_wait_option} mdest=hare
   fi
   if [ "$openmp_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_openmp openmp ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_openmp openmp ${febg_wait_option} mdest=hare
   fi
   if [ "$plot_pgms" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1 float1 ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1 float1 ${febg_wait_option} mdest=hare
   fi
   echo " " ; echo "==== Processing lssub/diag" ; echo " "
   cd $CCRNSRC/source/lssub/diag
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float2 float2 ${febg_wait_option} mdest=brooks
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float2 float2 ${febg_wait_option} mdest=hare
   if [ "$model_float1_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1_openmp float1 openmp ${febg_wait_option} mdest=hare
   fi
   if [ "$openmp_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_openmp openmp ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_openmp openmp ${febg_wait_option} mdest=hare
   fi
   if [ "$plot_pgms" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1 float1  ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1 float1  ${febg_wait_option} mdest=hare
   fi
 
   if [ "$plot_pgms" = 'yes' ] ; then
     echo " " ; echo "==== Processing lssub/plots" ; echo " "
     cd $CCRNSRC/source/lssub/plots
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_plots_float1 float1 ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_plots_float1 float1 ${febg_wait_option} mdest=hare
   fi
 
   # Needed to satisfy references for some program executables:
 
   echo " " ; echo "==== Processing lssub/model/.../gcm6u" ; echo " "
   cd $CCRNSRC/source/lssub/model/agcm/gcm6u
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float2 float2 ${febg_wait_option} mdest=brooks
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float2 float2 ${febg_wait_option} mdest=hare
   if [ "$model_float1_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1_openmp float1 openmp ${febg_wait_option} mdest=hare
   fi
   if [ "$openmp_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_openmp openmp ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_openmp openmp ${febg_wait_option} mdest=hare
   fi
   if [ "$plot_pgms" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1 float1 ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1 float1 ${febg_wait_option} mdest=hare
   fi
 fi
 echo " " ; echo "=== End of generating archive libraries, and start of executable binaries part at - `date`" ; echo " "

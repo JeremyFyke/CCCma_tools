@@ -654,7 +654,7 @@ else # hpcarc_mode
  
  # Set "database" subdirectoy path...
  
- ARCDIR=${ARCDIR:-"/home/scrd101/arc_dir"}
+ ARCDIR=${ARCDIR:-"/home/scrd101/arc_dir"} ; eval ARCDIR="$ARCDIR"
  
  # Disable backup option:
  unset option

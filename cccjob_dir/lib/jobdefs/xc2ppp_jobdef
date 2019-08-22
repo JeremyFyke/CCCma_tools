@@ -226,6 +226,8 @@ set -a
       case $this_mach in
         xc1*) this_mach=hare ;;
         xc2*) this_mach=brooks ;;
+        xc3*) this_mach=banting  ;;
+        xc4*) this_mach=daley  ;;
         *) warn "Unrecognized machine name $this_mach" ;;
       esac
       bemach=$this_mach
@@ -237,6 +239,8 @@ set -a
     case $bemach in
       xc1*) bemach=hare ;;
       xc2*) bemach=brooks ;;
+      xc3*) bemach=banting ;;
+      xc4*) bemach=daley ;;
     esac
     XXX=`ssh $bemach echo '$RUNPATH' 2>/dev/null` || bail "Unable to determine BERUNPATH"
     BERUNPATH=$XXX

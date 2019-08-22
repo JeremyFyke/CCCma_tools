@@ -4,10 +4,11 @@ else
  OSbin=${OSbin-`ostarget bin`}
  if [ "$SITE_ID" = 'DrvlSC' ] ; then 
   HOSTID=${HOSTID-`hostname | cut -d'.' -f1`}
-  HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
-  if [ "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'cs2' ] ; then
+  HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
+  HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3`
+  if [ "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'cs2' -o "$HOSTIDf" = 'cs3' -o "$HOSTIDf" = 'cs4' ] ; then
    XcLsTr='_ppp'
-  elif [ "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'xc2' -o "$HOSTIDf" = 'mom' ] ; then
+  elif [ "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'xc2' -o "$HOSTIDf" = 'xc3' -o "$HOSTIDf" = 'xc4' -o "$HOSTIDf" = 'mom' ] ; then
    # XcLsTr='_xc'
    XcLsTr=''
   else

@@ -119,6 +119,12 @@ if ($host =~ /^lx/) {
 } elsif ( $host =~ /^xc2/ ) {
   $mach_name = "brooks";
   $mach_type = "linux";
+} elsif ( $host =~ /^xc3/ ) {
+  $mach_name = "banting";
+  $mach_type = "linux";
+} elsif ( $host =~ /^xc4/ ) {
+  $mach_name = "daley";
+  $mach_type = "linux";
 } else {
   die "** EE ** Unrecognized host $host\n";
 }
@@ -4253,13 +4259,13 @@ sub write_targets {
       $up2cpp_opts .= " --coupled" if $with{coupled};
       my $sizes_dep = "";
       if ( $has_cppdefs{"$name$suffix"} and $cppdefs_file ) {
-        # The user has suppplied a cpp directives file
+        # The user has supplied a cpp directives file
         # Incorporate this file name into certain targets below
         $up2cpp_opts .= $up2cpp_opts ? " cppdefs=$cppdefs_file" : "cppdefs=$cppdefs_file";
         $DEPS .= $DEPS ? " $cppdefs_file" : $cppdefs_file unless $DEPS =~ /(^|\s)$cppdefs_file(\s|$)/;
       }
       if ( $has_ddelim{"$name$suffix"} and $sizes_file ) {
-        # The user has suppplied a file containing replacement values for "$" delimited
+        # The user has supplied a file containing replacement values for "$" delimited
         # text strings which may appear in some source code files
         # Incorporate this file name into certain targets below
         $up2cpp_opts .= $up2cpp_opts ? " sizes=$sizes_file" : "sizes=$sizes_file";

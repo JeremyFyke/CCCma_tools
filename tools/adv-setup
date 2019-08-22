@@ -41,6 +41,22 @@ case $(uname -n|awk -F'.' '{print $1}' -) in
         export FE_TRUE_HOST_ALT=eccc-ppp1
         export RUNPATH_ROOT_ALT=/space/hall1/work/eccc/crd/ccrn
         ;;
+  xc3*) # banting
+        export TRUE_HOST=banting
+        export FE_TRUE_HOST=eccc-ppp3
+        export RUNPATH_ROOT=/space/hall3/work/eccc/crd/ccrn
+        export TRUE_HOST_ALT=daley
+        export FE_TRUE_HOST_ALT=eccc-ppp4
+        export RUNPATH_ROOT_ALT=/space/hall4/work/eccc/crd/ccrn
+        ;;
+  xc4*) # daley
+        export TRUE_HOST=daley
+        export FE_TRUE_HOST=eccc-ppp4
+        export RUNPATH_ROOT=/space/hall4/work/eccc/crd/ccrn
+        export TRUE_HOST_ALT=banting
+        export FE_TRUE_HOST_ALT=eccc-ppp3
+        export RUNPATH_ROOT_ALT=/space/hall3/work/eccc/crd/ccrn
+        ;;
   *) echo "Invalid machine name $(uname -n|awk -F'.' '{print $1}' -), most be hare or brooks"
      exit 1 ;;
 esac

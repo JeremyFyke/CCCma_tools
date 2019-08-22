@@ -86,8 +86,12 @@
   case $this_mach in
     xc1*)        this_mach=hare   ;;
     xc2*)        this_mach=brooks ;;
+    xc3*)        this_mach=banting ;;
+    xc4*)        this_mach=daley   ;;
     eccc1-ppp1*) this_mach=pp1    ;;
     eccc1-ppp2*) this_mach=pp2    ;;
+    hpcr3*|cs3*|ppp3*|eccc*-ppp3*) this_mach=pp3 ;;
+    hpcr4*|cs4*|ppp4*|eccc*-ppp4*) this_mach=pp4 ;;
     ss1nfs*)     this_mach=xfer1  ;;
     ss2nfs*)     this_mach=xfer2  ;;
     usr-svc-sci-cnt*) # Landing pad
@@ -726,14 +730,18 @@
     gateway=${xcpxd_gateway:='ppp1'}
   elif [ X$this_mach = Xbrooks -o X$this_mach = Xppp2 ]; then
     gateway=${xcpxd_gateway:='ppp2'}
+  elif [ X$this_mach = Xbanting -o X$this_mach = Xppp3 ]; then
+    gateway=${xcpxd_gateway:='ppp3'}
+  elif [ X$this_mach = Xdaley -o X$this_mach = Xppp4 ]; then
+    gateway=${xcpxd_gateway:='ppp4'}
   else
-    bail "Running on $this_mach but expecting either hare, brooks, ppp1 or ppp2"
+    bail "Running on $this_mach but expecting either hare, brooks, banting, daley, ppp1, ppp2, ppp3 or ppp4"
   fi
 
   gateway_is_back_end=0
   case $gateway in
                    xc[0-9]*) gateway_is_back_end=1 ;;
-    hare|brooks|spica|hadar) gateway_is_back_end=1 ;;
+    banting|daley|hare|brooks|spica|hadar) gateway_is_back_end=1 ;;
                 za|sa|sp|ha) gateway_is_back_end=1 ;;
   esac
 

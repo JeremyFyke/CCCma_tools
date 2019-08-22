@@ -1,4 +1,4 @@
-#!/bin/ksh
+#!/bin/sh
 # set -x
 
 #   Dec 03/08 - F.Majaess (Revised for sa/saiph, ib/dorval-ib, af/alef)
@@ -35,7 +35,7 @@ if [ -s "$CUSTOM_ENV_FILE" ] ; then
  Qstrng=". $CUSTOM_ENV_FILE "
 else
  # if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
-   if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
+   if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d /home/scrd101/generic/. ] ; then [ -s /home/scrd101/generic/sc_cccma_setup_profile ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
    Qstrng='. /home/scrd101/generic/sc_cccma_setup_profile '
  :
 fi
@@ -62,9 +62,10 @@ if [ -n "$premtn" ] ; then
 fi
 
 HOSTID=${HOSTID:=`hostname| cut -d'.' -f1 `}
+HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
 # HOSTIDf=`echo $HOSTID | cut -c 1-3`
 # HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/pp/g' | cut -c 1-3`
-HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
+HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3`
 # if [ "$HOSTIDf" = 'ale' -a "$OS" = 'Linux' ] ; then
 #   touch $HOME/tmp/cccqsub_log
 #   echo "`date`; $HOSTID: Error; Sorry, cccqsub use of (${dirctv}) is disabled on $HOSTID" >> $HOME/tmp/cccqsub_log
@@ -94,8 +95,8 @@ if [ "$nonqs" != 'yes' ] ; then
    fi
    qNamexT="$qNamex"
    if [ "$qNamex" = 'brooks' ] ; then
-    HOSTIDf6=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-6`
-    HOSTIDfm=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | sed -e 's/xc2mom.*-p2/xc2mom-p2/'`
+    HOSTIDf6=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-6`
+    HOSTIDfm=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | sed -e 's/xc2mom.*-p2/xc2mom-p2/'`
     if [ "$HOSTIDf6" = 'xc2net' -o "$HOSTIDfm"  = 'xc2mom-p2' ] ; then
      qNamexT='brooks-test'
     fi
@@ -109,19 +110,20 @@ if [ "$nonqs" != 'yes' ] ; then
    #  exit -2
    #fi
     HOSTID=${HOSTID:=`hostname| cut -d'.' -f1 `}
+    HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
     HOSTHW=${HOSTHW:=`uname -m | tr '[a-z]' '[A-Z]'`}
     OS=${OS:=`uname -s`}
     # HOSTIDf=`echo $HOSTID | cut -c 1-3`
-    HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
+    HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3`
     unset Batch_mode
-    if [ "$qName" = 'hare' -o "$qName" = 'brooks' -o "$qName" = 'ppp1' -o "$qName" = 'ppp2' -o "$qName" = 'xfer' -o "$qName" = 'fexfer' -o "$qName" = 'bexfer'  ] ; then
+    if [ "$qName" = 'hare' -o "$qName" = 'brooks' -o "$qName" = 'banting' -o "$qName" = 'daley' -o "$qName" = 'ppp1' -o "$qName" = 'ppp2' -o "$qName" = 'ppp3' -o "$qName" = 'ppp4' -o "$qName" = 'xfer' -o "$qName" = 'fexfer' -o "$qName" = 'bexfer'  ] ; then
      # if [ "$OS" = 'Linux' -a \( \( "$qName" = 'hare' -a \( "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'mom' \) \) -o \( "$qName" = 'brooks' -a "$HOSTIDf" = 'xc2' \) \) ] ; then
-     if [ "$OS" = 'Linux' -a \( "$qName" = 'hare' -o "$qName" = 'brooks' -o "$qName" = 'bexfer' -o \( "$qName" = 'xfer' -a \( "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'xc2' \) \) \)  ] ; then
+     if [ "$OS" = 'Linux' -a \( "$qName" = 'hare' -o "$qName" = 'brooks' -o "$qName" = 'banting' -o "$qName" = 'daley' -o "$qName" = 'bexfer' -o \( "$qName" = 'xfer' -a \( "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'xc2' -o "$HOSTIDf" = 'xc3' -o "$HOSTIDf" = 'xc4' \) \) \)  ] ; then
       # Batch_mode='BEpbspro'
       Batch_mode='BEjobst'
      # elif [ "$OS" = 'Linux' -a \( \( "$qName" = 'ppp1' -a \( "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'pp1' \) \) -o \( "$qName" = 'ppp2' -a \( "$HOSTIDf" = 'cs2' -o "$HOSTIDf" = 'pp2' \) \) \) ] ; then
      # elif [ "$OS" = 'Linux' -a \( \( "$qName" = 'ppp1' -o "$qName" = 'ppp2' \) -a \( "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'cs2' -o "$HOSTIDf" = 'pp2' \) \) ] ; then
-     elif [ "$OS" = 'Linux' -a \( "$qName" = 'ppp1' -o "$qName" = 'ppp2' -o "$qName" = 'fexfer' -o \( "$qName" = 'xfer' -a \( "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'pp2' \) \) \)  ] ; then
+     elif [ "$OS" = 'Linux' -a \( "$qName" = 'ppp1' -o "$qName" = 'ppp2' -o "$qName" = 'ppp3' -o "$qName" = 'ppp4' -o "$qName" = 'fexfer' -o \( "$qName" = 'xfer' -a \( "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'pp2' -o "$HOSTIDf" = 'pp3' -o "$HOSTIDf" = 'pp4' \) \) \)  ] ; then
       Batch_mode='PPPjobst'
      else
       Cwd=`pwd`
@@ -248,7 +250,7 @@ if [ "$nonqs" != 'yes' ] ; then
    # if [ "$Batch_mode" != 'BEpbspro' -a "$Batch_mode" != 'PPPjobst' ] ; then 
    if [ "$Batch_mode" != 'BEpbspro' -a "$Batch_mode" != 'BEjobst' -a "$Batch_mode" != 'PPPjobst' ] ; then 
     # HOSTIDf=`echo $HOSTID | cut -c 1-3`
-    HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
+    HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3`
     if [ \( "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'xc2' \) -a "$OS" = 'Linux' ] ; then
      if [ "$qName" = 'ppp1' -o "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' ] ; then
       PlxFEPrfx='cs1fe'
@@ -454,7 +456,7 @@ if [ "$nonqs" != 'yes' ] ; then
      if [ -d /home/ords/*/*/${LOGNAME}/. ] ; then
       BEPBSPRO_spool_dir='/home/ords/crd/ccrn/scrd101/BEPBSPRO_spool_dir'
      else
-      BEPBSPRO_spool_dir='/home/scrd101/BEPBSPRO_spool_dir'
+      eval BEPBSPRO_spool_dir='/home/scrd101/BEPBSPRO_spool_dir'
      fi
      stamp="${HOSTID}_"`date +%Y%j%H%M%S`
      stampid="${stamp}_$$"
@@ -1350,7 +1352,7 @@ fi
       #echo "#PBS -l select=1:ncpus=1:mem=3000M" >> $TMPJOBCMDFILE
      fi
        echo 'export CCCMA_LL_RMFILES="'"$RMFILES"'"' >> $TMPJOBCMDFILE
-     echo "if [ -s $CUSTOM_ENV_FILE ] ; then . $CUSTOM_ENV_FILE || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
+     echo "if [ -s $CUSTOM_ENV_FILE ] ; then . $CUSTOM_ENV_FILE || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d /home/scrd101/generic/. ] ; then [ -s /home/scrd101/generic/sc_cccma_setup_profile ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
      if [ -s "$JOBSCRIPT" ] ; then
       if [ "$JOBTYPE" = 'parallel' ] ; then
         echo "$JOBSCRIPT" >> $TMPJOBCMDFILE
@@ -1389,8 +1391,8 @@ fi
        CCC_PBS_JOBSUB='jobsub -c hare'
       else
 #      set -x
-       HOSTIDf6=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-6`
-       HOSTIDfm=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | sed -e 's/xc2mom.*-p2/xc2mom-p2/'`
+       HOSTIDf6=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-6`
+       HOSTIDfm=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | sed -e 's/xc2mom.*-p2/xc2mom-p2/'`
        if [ "$HOSTIDf6" = 'xc2net' -o "$HOSTIDfm"  = 'xc2mom-p2' -o "$qNamexT" = 'brooks-test' ] ; then 
         CCC_PBS_JOBSUB='jobsub -c brooks-test'
        else 
@@ -1530,26 +1532,26 @@ fi
 #!!!!
     # Back-end PBS pro case translate and submit using jobsub...
 #????
-     if [ -z "$SSMUSE_PLATFORMS" ] ; then
-      . /fs/ssm/main/env/ssmuse-boot.sh
-     fi
-     if [ type jobst >> /dev/null 2>>/dev/null ] ; then
-       :
-     else
-      ### Load the jobctl package to submit and monitor jobs
-       . ssmuse-sh -p main/base/master/jobctl_0.2_all
-     fi 
+    ##  if [ type jobst >> /dev/null 2>>/dev/null ] ; then
+    ##    :
+    ##  else
+    ##   if [ -z "$SSMUSE_PLATFORMS" ] ; then
+    ##    . /fs/ssm/main/env/ssmuse-boot.sh
+    ##   fi
+    ##   ### Load the jobctl package to submit and monitor jobs
+    ##    . ssmuse-sh -p main/base/master/jobctl_0.2_all
+    ##  fi 
      LOGNAME=${LOGNAME:=`whoami`}
      # if [ -d '/home/ords/*/*/'"${LOGNAME}/." ] ; then
      if [ -d /home/ords/*/*/${LOGNAME}/. ] ; then
       BEJOBST_spool_dir='/home/ords/crd/ccrn/scrd101/BEJOBST_spool_dir'
      else
-      BEJOBST_spool_dir='/home/scrd101/BEJOBST_spool_dir'
+      eval BEJOBST_spool_dir='/home/scrd101/BEJOBST_spool_dir'
      fi
      stamp="${HOSTID}_"`date +%Y%j%H%M%S`
      stampid="${stamp}_$$"
      USR=${USR:=`whoami`}
-     TMPJOBCMDFILE="${BEJOBST_spool_dir}/bejobsttmpjbcmd_${USR}_${stamp}_$$.pbs"
+     eval TMPJOBCMDFILE="${BEJOBST_spool_dir}/bejobsttmpjbcmd_${USR}_${stamp}_$$.pbs"
      CKPTFILE="ckpt_file_${USR}_${stamp}_$$"
      RMFILES="$TMPJOBCMDFILE"
      # trap "(sleep 20 ; rm -f $TMPJOBCMDFILE) &" 0
@@ -1577,6 +1579,32 @@ fi
         #Preemption=1
          Preemption=0
      elif [ "$qName" = 'brooks' ] ; then
+      #if [ "$topdog" = 'yes' -a \( "$LOGNAME" = 'acrnmr5' -o "$LOGNAME" = 'acrnmr6' -o "$LOGNAME" = 'acrnpd6' -o "$LOGNAME" = 'acrnpd7' \) ] ; then
+      #  JOBCLASS='projects'
+      #elif [ "$premtn" = 'yes' ] ; then
+      #  JOBCLASS='preemptable'
+       if [ "$TOPDOG" = 'on' -o "$TOPDOG" = 'yes' ] ; then
+         JOBCLASS='project'
+       else
+         # JOBCLASS='workq'
+         JOBCLASS='development'
+       fi
+         Preemption=1
+        #Preemption=0
+     elif [ "$qName" = 'banting' ] ; then
+      #if [ "$topdog" = 'yes' -a \( "$LOGNAME" = 'acrnmr5' -o "$LOGNAME" = 'acrnmr6' -o "$LOGNAME" = 'acrnpd6' -o "$LOGNAME" = 'acrnpd7' \) ] ; then
+      #  JOBCLASS='projects'
+      #elif [ "$premtn" = 'yes' ] ; then
+      #  JOBCLASS='preemptable'
+       if [ "$TOPDOG" = 'on' -o "$TOPDOG" = 'yes' ] ; then
+         JOBCLASS='project'
+       else
+         # JOBCLASS='workq'
+         JOBCLASS='development'
+       fi
+         Preemption=1
+        #Preemption=0
+     elif [ "$qName" = 'daley' ] ; then
       #if [ "$topdog" = 'yes' -a \( "$LOGNAME" = 'acrnmr5' -o "$LOGNAME" = 'acrnmr6' -o "$LOGNAME" = 'acrnpd6' -o "$LOGNAME" = 'acrnpd7' \) ] ; then
       #  JOBCLASS='projects'
       #elif [ "$premtn" = 'yes' ] ; then
@@ -1686,10 +1714,18 @@ fi
       if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -lt 3000 ] ; then
        JOBMEMORY='3000M'
       fi
-      if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -gt 51000 ] ; then
-       HMaxMemoryPerNode='102'
+      if [ "$qName" = 'banting' -o "$qName" = 'daley' ] ; then
+       if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -gt 96000 ] ; then
+        HMaxMemoryPerNode='192'
+       else
+        HMaxMemoryPerNode='96'
+       fi
       else
-       HMaxMemoryPerNode='51'
+       if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -gt 51000 ] ; then
+        HMaxMemoryPerNode='102'
+       else
+        HMaxMemoryPerNode='51'
+       fi
       fi
      elif [ -n "$tUnIt" -a "$tUnIt" = 'G' ] ; then
       tJOBMEMORY=`echo ${HJOBMEMORY} | tr '[a-z]' '[A-Z]' | sed -n -e 's/G//' -e '1,$p'`
@@ -1724,6 +1760,12 @@ fi
       elif [ "$qName" = 'hare' ] ; then
          MaxMemoryPerNode=`expr $HMaxMemoryPerNode \* 1000`
          if [ "$premtn" = 'yes' ] ; then MaxMemoryPerNode=`expr 51 \* 1000` ; fi   
+      elif [ "$qName" = 'banting' ] ; then
+         MaxMemoryPerNode=`expr $HMaxMemoryPerNode \* 1000`
+         if [ "$premtn" = 'yes' ] ; then MaxMemoryPerNode=`expr 96 \* 1000` ; fi   
+      elif [ "$qName" = 'daley' ] ; then
+         MaxMemoryPerNode=`expr $HMaxMemoryPerNode \* 1000`
+         if [ "$premtn" = 'yes' ] ; then MaxMemoryPerNode=`expr 96 \* 1000` ; fi   
       else
         MaxMemoryPerNode='15000'
       fi
@@ -1733,8 +1775,13 @@ fi
      else
       JOBTYPE='serial'
       if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-       if [ "$JOBPES" -gt 64 ] ; then
-        JOBPES=64
+       if [ "$JOBPES" -gt 72 ] ; then
+        JOBPES=72
+       fi
+      fi
+      if [ "$qName" = 'banting' -o "$qName" = 'daley' ] ; then
+       if [ "$JOBPES" -gt 80 ] ; then
+        JOBPES=80
        fi
       fi
      fi
@@ -1760,7 +1807,7 @@ fi
      
      # If jobscript is not specified, then read from stdin.
      if [ -z "$JOBSCRIPT" ] ; then
-         JOBSCRIPT="$BEJOBST_spool_dir/${JOBNAME}_pbsjbscrpt_${USR}_${stamp}_$$"
+         eval JOBSCRIPT="$BEJOBST_spool_dir/${JOBNAME}_pbsjbscrpt_${USR}_${stamp}_$$"
          RMFILES="$RMFILES $JOBSCRIPT"
      #   trap "(sleep 20 ; rm -f $TMPJOBCMDFILE $JOBSCRIPT) &" 0
          cat > $JOBSCRIPT
@@ -1822,19 +1869,22 @@ fi
      # to  "xfer_dev" (2nd line active)
      # if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$bexfer" = 'on' ] ; then
      # if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$bexfer" != 'off' ] ; then
-     if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' -o "$JOBCLASS" = 'project' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$bexfer" != 'off' ] ; then
+     # if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' -o "$JOBCLASS" = 'project' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$bexfer" != 'off' ] ; then
+     # if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' -o "$qName" = 'banting' -o "$qName" = 'daley' -o "$JOBCLASS" = 'project' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$bexfer" != 'on' ] ; then
+     if [ \( "$qName" = 'hare' -o "$qName" = 'brooks' -o "$qName" = 'banting' -o "$qName" = 'daley' -o "$JOBCLASS" = 'project' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$bexfer" != 'off' ] ; then
      #JOBTIME=2700
       JOBTIME=${JOBTIME:-1800}
       if [ "$JOBTIME" -lt 1800 ] ; then JOBTIME=1800 ; fi
      #JOBCLASS='dev_xfer'
      #JOBCLASS='cfs_xfer'
-      JOBCLASS='xfer'
+      JOBCLASS='xfer' # Enable later on
+     #JOBCLASS='development' #123: Temporary workaround to use development until xfer is linked to xc4gpfs... instead of current xc4login...
      elif [ "$qName" = 'bexfer' -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 ] ; then
      #JOBTIME=2700
       JOBTIME=${JOBTIME:-1800}
       if [ "$JOBTIME" -lt 1800 ] ; then JOBTIME=1800 ; fi
       JOBCLASS='xfer'
-     elif [ \( "$qName" = 'hare' -o "$qName" = 'brooks' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$JOBTIME" -lt 1800 ] ; then
+     elif [ \( "$qName" = 'hare' -o "$qName" = 'brooks' -o "$qName" = 'banting' -o "$qName" = 'daley' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$JOBTIME" -lt 1800 ] ; then
       JOBTIME=1800
      fi
 
@@ -1845,7 +1895,7 @@ else
  QSUBBSHELL='/bin/ksh'
 fi
 
-if [ "$JOBCLASS" = 'project' -a "$JOBTYPE" = 'parallel' -a \( "$qName" = 'hare' -o "$qName" = 'brooks' \) ] ; then
+if [ "$JOBCLASS" = 'project' -a "$JOBTYPE" = 'parallel' -a \( "$qName" = 'hare' -o "$qName" = 'brooks' -o "$qName" = 'banting' -o "$qName" = 'daley' \) ] ; then
  Nodes_spoken_for=`qstat -f | egrep 'queue = |Resource_List.nodect =' | $AWK ' BEGIN { nodes=0 ; } { if ( $3 == "prj_crd_cmip6" ) { getline ; nodes=nodes+$3 ; } ; } END { print nodes ;} '`
  Nodes_spoken_for=${Nodes_spoken_for:=0} 
  if [ -n "$PBS_JOBID" ] ; then 
@@ -1860,10 +1910,13 @@ if [ "$JOBCLASS" = 'project' -a "$JOBTYPE" = 'parallel' -a \( "$qName" = 'hare' 
  fi
 fi
 
+##123
+# set -x
+touch $TMPJOBCMDFILE
 echo "#!${QSUBBSHELL} -l
 #PBS -S ${QSUBBSHELL} 
 #PBS -N $JOBNAME
-#PBS -q $JOBCLASS " > $TMPJOBCMDFILE
+#PBS -q $JOBCLASS " >> $TMPJOBCMDFILE
 
 if [ -n "$JOBLOG" -a -n "$JOBERRLOG" -a "$JOBLOG" = "$JOBERRLOG" ] ; then
  echo "#PBS -j oe" >> $TMPJOBCMDFILE
@@ -1892,7 +1945,11 @@ fi
 
      if [ "$JOBTYPE" = 'parallel' ] ; then
       #echo "#PBS -l select=$Nodes:vntype=cray_compute,place=scatter " >> $TMPJOBCMDFILE
-       echo "#PBS -l select=$Nodes:ncpus=36:vntype=cray_compute,place=scatter " >> $TMPJOBCMDFILE
+       if [ "$qName" = 'banting' -o "$qName" = 'daley' ] ; then
+        echo "#PBS -l select=$Nodes:ncpus=40:vntype=cray_compute,place=scatter " >> $TMPJOBCMDFILE
+       else
+        echo "#PBS -l select=$Nodes:ncpus=36:vntype=cray_compute,place=scatter " >> $TMPJOBCMDFILE
+       fi
      else
       if [ "$JOBCLASS" = 'xfer' ] ; then
        HMaxMemoryPerNode=''
@@ -1928,12 +1985,16 @@ fi
       else
        #echo "#PBS -l select=1:vntype=cray_compute:ncpus=1:mem=3000M" >> $TMPJOBCMDFILE
        #echo "#PBS -l select=1:vntype=cray_compute:ncpus=1" >> $TMPJOBCMDFILE
+       if [ "$qName" = 'banting' -o "$qName" = 'daley' ] ; then
+        echo "#PBS -l select=1:vntype=cray_compute:ncpus=40" >> $TMPJOBCMDFILE
+       else
         echo "#PBS -l select=1:vntype=cray_compute:ncpus=36" >> $TMPJOBCMDFILE
+       fi
        #echo "#PBS -l select=1:ncpus=1:mem=3000M" >> $TMPJOBCMDFILE
       fi
      fi
        echo 'export CCCMA_LL_RMFILES="'"$RMFILES"'"' >> $TMPJOBCMDFILE
-     echo "if [ -s $CUSTOM_ENV_FILE ] ; then . $CUSTOM_ENV_FILE || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
+     echo "if [ -s $CUSTOM_ENV_FILE ] ; then . $CUSTOM_ENV_FILE || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d /home/scrd101/generic/. ] ; then [ -s /home/scrd101/generic/sc_cccma_setup_profile ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
      if [ -s "$JOBSCRIPT" ] ; then
       if [ "$JOBTYPE" = 'parallel' ] ; then
         echo "$JOBSCRIPT" >> $TMPJOBCMDFILE
@@ -1967,14 +2028,31 @@ fi
      # submit the job
      # if [ "$OS" = 'AIX' ] ; then
      # if [ "$qName" = 'hare' -o "$qName" = 'brooks' ] ; then
-     HOSTIDf6=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-6`
-     HOSTIDfm=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | sed -e 's/xc2mom.*-p2/xc2mom-p2/'`
-#    set -x
-     if [ "$qName" = 'hare' -o "$qName" = 'brooks' -o "$qName" = 'xfer' -o "$qName" = 'bexfer' ] ; then
+     HOSTIDf6=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-6`
+     HOSTIDfm=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | sed -e 's/xc2mom.*-p2/xc2mom-p2/'`
+     # set -x #123
+     if [ "$qName" = 'hare' -o "$qName" = 'brooks' -o "$qName" = 'banting' -o "$qName" = 'daley' -o "$qName" = 'xfer' -o "$qName" = 'bexfer' ] ; then
       # CCC_PBS_JOBSUB=${CCC_PBS_JOBSUB:-'qsub'}
       # if [ "$qName" = 'hare' ] ; then
       if [ "$qNamex" = 'hare' -o "$qName" = 'hare' -o \( \( "$qName" = 'xfer' -o "$qName" = 'bexfer' \) -a \( "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'cs1' \) \)  ] ; then
        CCC_PBS_JOBSUB='jobsub -c hare'
+      elif [ "$qNamex" = 'banting' -o "$qName" = 'banting' -o \( \( "$qName" = 'xfer' -o "$qName" = 'bexfer' \) -a \( "$HOSTIDf" = 'pp3' -o "$HOSTIDf" = 'xc3' -o "$HOSTIDf" = 'cs3' \) \)  ] ; then
+       CCC_PBS_JOBSUB='jobsub -c banting'
+      elif [ "$qNamex" = 'daley' -o "$qName" = 'daley' -o \( \( "$qName" = 'xfer' -o "$qName" = 'bexfer' \) -a \( "$HOSTIDf" = 'pp4' -o "$HOSTIDf" = 'xc4' -o "$HOSTIDf" = 'cs4' \) \)  ] ; then
+       # CCC_PBS_JOBSUB='jobsub -c daley'
+         CCC_PBS_JOBSUB='jobsub -c daley.science.gc.ca'
+       # CCC_PBS_JOBSUB='jobsub -c daley-broadwell.science.gc.ca'
+         if [ -z "$ORDENV_SITE_PROFILE" ] ; then
+          export SSMUSE_VERBOSE=1
+          export ORDENV_SITE_PROFILE=20190617-test
+          #  export ORDENV_COMM_PROFILE=eccc/20190617-test
+          . /fs/ssm/main/env/ordenv-boot-20190617-test.sh  >> /dev/null 2>> /dev/null
+         fi
+       #  if [ -z "$SSMUSE_PLATFORMS" ] ; then
+       #   . /fs/ssm/main/env/ssmuse-boot.sh
+       #  fi
+          ### Load the jobctl package to submit and monitor jobs
+       #   . ssmuse-sh -p main/base/master/jobctl_0.2_all
       # elif [ "$qNamex" = 'brooks' -o "$qName" = 'brooks' -o \( \( "$qName" = 'xfer' -o "$qName" = 'bexfer' \) -a \( "$HOSTIDf6" = 'xc2net' \) \)  ] ; then
       elif [ "$qNamexT" = 'brooks-test' -o \( \( "$qNamex" = 'brooks' -o "$qName" = 'brooks' -o "$qName" = 'xfer' -o "$qName" = 'bexfer' \) -a \( "$HOSTIDf6" = 'xc2net' -o "$HOSTIDfm"  = 'xc2mom-p2' \) \) ] ; then
        CCC_PBS_JOBSUB='jobsub -c brooks-test'
@@ -1987,9 +2065,8 @@ fi
       [ -s "./.jbstqsub_jid_${stampid}" ] && (\rm -f ./.jbstqsub_jid_${stampid} >> /dev/null 2>> /dev/null || : ) && sleep 1 || :
       touch ./.jbstqsub_jid_${stampid} ; sleep 1
       echo "QSUB - $CCC_PBS_JOBSUB $TMPJOBCMDFILE" ; echo '------------'
+      Cwd=`pwd`
       $CCC_PBS_JOBSUB $TMPJOBCMDFILE >> ./.jbstqsub_jid_${stampid} && Exit=0 || Exit="$?"
-      # Cwd=`pwd`
-      # ssh $HDNODE "cd $Cwd; $CCC_PBS_JOBSUB $TMPJOBCMDFILE  >> ./.jbstqsub_jid_${stampid}" && Exit=0 || Exit="$?"
       if [ $Exit -ne 0 ] ; then
        touch $HOME/tmp/cccqsub_log
        echo "`date`; `whoami`;$HOSTID: Error; Exit=$Exit; 1st failed attempt $CCC_PBS_JOBSUB $TMPJOBCMDFILE " >> $HOME/tmp/cccqsub_log
@@ -2039,15 +2116,23 @@ fi
     elif [ "$Batch_mode" = 'PPPjobst' ] ; then 
 # set -x
 #!!!!
-     if [ -z "$SSMUSE_PLATFORMS" ] ; then
-      . /fs/ssm/main/env/ssmuse-boot.sh
-     fi
      if [ type jobst >> /dev/null 2>>/dev/null ] ; then
       :
      else
+      ## if [ -z "$SSMUSE_PLATFORMS" ] ; then
+      ##  . /fs/ssm/main/env/ssmuse-boot.sh
+      ## fi
  ### Load the jobctl package to submit and monitor jobs
-       . ssmuse-sh -p main/base/master/jobctl_0.2_all
-     # . ssmuse-sh -p main/opt/jobctl/jobctl-0.6.1
+      ##  . ssmuse-sh -p main/base/master/jobctl_0.2_all
+      ## # . ssmuse-sh -p main/opt/jobctl/jobctl-0.6.1
+      if [ -z "$ORDENV_SITE_PROFILE" ] ; then
+       # export SSMUSE_VERBOSE=1
+         export ORDENV_SITE_PROFILE=20190617-test
+       # export ORDENV_COMM_PROFILE=eccc/20190617-test
+       # export ORDENV_GROUP_PROFILE=eccc/cmc/1.7-beta.2
+       # . /fs/ssm/main/env/ordenv-boot-20190617-test.sh
+       . /fs/ssm/main/env/ordenv-boot-20190617-test.sh >> /dev/null 2>> /dev/null
+      fi
      fi
     # PPP jobst case translate and submit...
 #????
@@ -2056,7 +2141,7 @@ fi
      if [ -d /home/ords/*/*/${LOGNAME}/. ] ; then
       PPPjobst_spool_dir='/home/ords/crd/ccrn/scrd101/PPPjobst_spool_dir'
      else
-      PPPjobst_spool_dir='/home/scrd101/PPPjobst_spool_dir'
+      eval PPPjobst_spool_dir='/home/scrd101/PPPjobst_spool_dir'
      fi
      # stamp="${HOSTID}_"`date +%Y%j%H%M%S`
      # stamp="${qName}_"`date +%Y%j%H%M%S`
@@ -2078,6 +2163,28 @@ fi
      JOBMEMORY=''
      HJOBMEMORY=''
      if [ "$qName" = 'ppp1' ] ; then
+       if [ "$topdog" = 'yes' -a \( "$LOGNAME" = 'acrnmr5' -o "$LOGNAME" = 'acrnmr6' -o "$LOGNAME" = 'acrnpd6' -o "$LOGNAME" = 'acrnpd7' \) ] ; then
+         JOBCLASS='projects'
+       elif [ "$premtn" = 'yes' ] ; then
+         JOBCLASS='preemptable'
+       else
+         # JOBCLASS='workq'
+         JOBCLASS='development'
+       fi
+        #Preemption=1
+         Preemption=0
+     elif [ "$qName" = 'ppp3' ] ; then
+       if [ "$topdog" = 'yes' -a \( "$LOGNAME" = 'acrnmr5' -o "$LOGNAME" = 'acrnmr6' -o "$LOGNAME" = 'acrnpd6' -o "$LOGNAME" = 'acrnpd7' \) ] ; then
+         JOBCLASS='projects'
+       elif [ "$premtn" = 'yes' ] ; then
+         JOBCLASS='preemptable'
+       else
+         # JOBCLASS='workq'
+         JOBCLASS='development'
+       fi
+        #Preemption=1
+         Preemption=0
+     elif [ "$qName" = 'ppp4' ] ; then
        if [ "$topdog" = 'yes' -a \( "$LOGNAME" = 'acrnmr5' -o "$LOGNAME" = 'acrnmr6' -o "$LOGNAME" = 'acrnpd6' -o "$LOGNAME" = 'acrnpd7' \) ] ; then
          JOBCLASS='projects'
        elif [ "$premtn" = 'yes' ] ; then
@@ -2190,17 +2297,33 @@ fi
       if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -lt 3000 ] ; then
        JOBMEMORY='3000M'
       fi
-      if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -gt 81000 ] ; then
-       HMaxMemoryPerNode='202'
+      if [ "$qName" = 'ppp3' -o "$qName" = 'ppp4' ] ; then
+       if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -gt 96000 ] ; then
+        HMaxMemoryPerNode='192'
+       else
+        HMaxMemoryPerNode='96'
+       fi
       else
-       HMaxMemoryPerNode='81'
+       if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -gt 81000 ] ; then
+        HMaxMemoryPerNode='202'
+       else
+        HMaxMemoryPerNode='81'
+       fi
       fi
      elif [ -n "$tUnIt" -a "$tUnIt" = 'G' ] ; then
       tJOBMEMORY=`echo ${HJOBMEMORY} | tr '[a-z]' '[A-Z]' | sed -n -e 's/G//' -e '1,$p'`
-      if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -gt 81 ] ; then
-       HMaxMemoryPerNode='202'
+      if [ "$qName" = 'ppp3' -o "$qName" = 'ppp4' ] ; then
+       if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -gt 96 ] ; then
+        HMaxMemoryPerNode='192'
+       else
+        HMaxMemoryPerNode='96'
+       fi
       else
-       HMaxMemoryPerNode='81'
+       if [ -n "$tJOBMEMORY" -a "$tJOBMEMORY" -gt 81 ] ; then
+        HMaxMemoryPerNode='202'
+       else
+        HMaxMemoryPerNode='81'
+       fi
       fi
      fi
      HMaxMemoryPerNode=${HMaxMemoryPerNode:='81'}
@@ -2221,7 +2344,13 @@ fi
       # MPI job
       JOBTYPE='parallel'
       Ntasks=${Qnnode:='1'}
-      if [ "$qName" = 'ppp2' ] ; then
+      if [ "$qName" = 'ppp4' ] ; then
+         MaxMemoryPerNode=`expr $HMaxMemoryPerNode \* 1000`
+         if [ "$premtn" = 'yes' ] ; then MaxMemoryPerNode=`expr 96 \* 1000` ; fi   
+      elif [ "$qName" = 'ppp4' ] ; then
+         MaxMemoryPerNode=`expr $HMaxMemoryPerNode \* 1000`
+         if [ "$premtn" = 'yes' ] ; then MaxMemoryPerNode=`expr 96 \* 1000` ; fi   
+      elif [ "$qName" = 'ppp2' ] ; then
          MaxMemoryPerNode=`expr $HMaxMemoryPerNode \* 1000`
          if [ "$premtn" = 'yes' ] ; then MaxMemoryPerNode=`expr 81 \* 1000` ; fi   
       elif [ "$qName" = 'ppp1' ] ; then
@@ -2239,6 +2368,10 @@ fi
        if [ "$qName" = 'ppp1' -o "$qName" = 'ppp2' ] ; then
         if [ "$JOBPES" -gt 44 ] ; then
          JOBPES=44
+        fi
+       elif [ "$qName" = 'ppp3' -o "$qName" = 'ppp4' ] ; then
+        if [ "$JOBPES" -gt 40 ] ; then
+         JOBPES=40
         fi
       #else
       # if [ "$JOBPES" -gt 8 ] ; then
@@ -2332,8 +2465,8 @@ fi
      fi
      # Toggle these 2 lines to switch the default for serial jobs from "development" (1st line active)
      # to  "xxfer" (2nd line active)
-     if [ \( "$qName" = 'ppp1' -o "$qName" = 'ppp2' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$fexfer" = 'on' ] ; then
-     # if [ \( "$qName" = 'ppp1' -o "$qName" = 'ppp2' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$fexfer" != 'off' ] ; then
+     if [ \( "$qName" = 'ppp1' -o "$qName" = 'ppp2' -o "$qName" = 'ppp3' -o "$qName" = 'ppp4' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$fexfer" = 'on' ] ; then
+     # if [ \( "$qName" = 'ppp1' -o "$qName" = 'ppp2' -o "$qName" = 'ppp3' -o "$qName" = 'ppp4' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$fexfer" != 'off' ] ; then
      #JOBTIME=2700
       JOBTIME=${JOBTIME:-3600}
       if [ "$JOBTIME" -lt 3600 ] ; then JOBTIME=3600 ; fi
@@ -2369,7 +2502,7 @@ fi
         JOBMEMORY='2048M'
         JOBTYPE='serial'
         JOBPES=1
-     elif [ \( "$qName" = 'ppp1' -o "$qName" = 'ppp2' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$JOBTIME" -lt 1800 ] ; then
+     elif [ \( "$qName" = 'ppp1' -o "$qName" = 'ppp2' -o "$qName" = 'ppp3' -o "$qName" = 'ppp4' \) -a "$JOBTYPE" = 'serial' -a  "$JOBPES" -eq 1 -a "$JOBTIME" -lt 1800 ] ; then
       JOBTIME=1800
      fi
 
@@ -2404,6 +2537,10 @@ if [ "$qName" = 'ppp1' ] ; then
   Rtmchn='cs1fe01'
 elif [ "$qName" = 'ppp2' ] ; then
   Rtmchn='cs2fe01'
+elif [ "$qName" = 'ppp3' ] ; then
+  Rtmchn='eccc-ppp3'
+elif [ "$qName" = 'ppp4' ] ; then
+  Rtmchn='eccc-ppp4'
 else
   Rtmchn='eccc-ppp1'
 fi
@@ -2441,17 +2578,28 @@ fi
      if [ "$JOBTYPE" = 'parallel' ] ; then
        # TMPFS=${TMPFS:-'50000'}
        TMPFS=${TMPFS:-'10000'}
-       JOBPES=${JOBPES:-'44'}
-       # echo "#PBS -l select=$Nodes:ncpus=2:mem=3G:res_tmpfs=${TMPFS}:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
-       # echo "#PBS -l select=$Nodes:mem=112G:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
-       # echo "#PBS -l select=$Nodes:mem=112G:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
-       echo "#PBS -l select=$Nodes:mem=5G:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
-       echo "#PBS -l place=free" >> $TMPJOBCMDFILE
-     ### The following 2 lines added for MPI based on migration documentation
-       echo 'export OMPI_MCA_orte_tmpdir_base=/run/shm' >> $TMPJOBCMDFILE
-       echo 'export OMPI_MCA_btl_openib_if_include=mlx5_0' >> $TMPJOBCMDFILE
+       if [ "$qName" = 'ppp3' -o "$qName" = 'ppp4' ] ; then
+        JOBPES=${JOBPES:-'40'}
+        # echo "#PBS -l select=$Nodes:mem=112G:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
+        # echo "#PBS -l select=$Nodes:mem=5G:res_image=ppp_eccc_all_default_ubuntu-18.04-amd64_latest" >> $TMPJOBCMDFILE
+        echo "#PBS -l select=$Nodes:mem=5G:res_image=eccc/eccc_all_ppp_ubuntu-18.04-amd64_latest" >> $TMPJOBCMDFILE
+        echo "#PBS -l place=free" >> $TMPJOBCMDFILE
+        ### The following 2 lines added for MPI based on migration documentation
+        echo 'export OMPI_MCA_orte_tmpdir_base=/run/shm' >> $TMPJOBCMDFILE
+        echo 'export OMPI_MCA_btl_openib_if_include=mlx5_0' >> $TMPJOBCMDFILE
+       else
+        JOBPES=${JOBPES:-'44'}
+        # echo "#PBS -l select=$Nodes:ncpus=2:mem=3G:res_tmpfs=${TMPFS}:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
+        # echo "#PBS -l select=$Nodes:mem=112G:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
+        # echo "#PBS -l select=$Nodes:mem=112G:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
+        echo "#PBS -l select=$Nodes:mem=5G:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
+        echo "#PBS -l place=free" >> $TMPJOBCMDFILE
+        ### The following 2 lines added for MPI based on migration documentation
+        echo 'export OMPI_MCA_orte_tmpdir_base=/run/shm' >> $TMPJOBCMDFILE
+        echo 'export OMPI_MCA_btl_openib_if_include=mlx5_0' >> $TMPJOBCMDFILE
+       fi
      else
-       if [ "$qName" = 'ppp1' -o "$qName" = 'ppp2' ] ; then
+       if [ "$qName" = 'ppp1' -o "$qName" = 'ppp2' -o "$qName" = 'ppp3' -o "$qName" = 'ppp4' ] ; then
          JOBMEMORY=${JOBMEMORY:-'3000M'}
          if [ "$JOBTYPE" = 'serial' ] ; then
           tUnIt=`echo $JOBMEMORY | tr '[a-z]' '[A-Z]' | sed -n -e 's/^.*M/M/p'`
@@ -2487,18 +2635,28 @@ fi
        # TMPFS=${TMPFS:-'10000'} # In MB
        # TMPFS=${TMPFS:-'7000'} # In MB
        JOBPES=${JOBPES:-'1'}
-       # echo "#PBS -l select=1:ncpus=1:mem=${JOBMEMORY}:res_tmpfs=${TMPFS}:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
-       # echo "#PBS -l select=1:ncpus=${JOBPES}:mem=${JOBMEMORY}:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
-       if [ -n "$TMPFS" ] ; then
-        echo "#PBS -l select=1:ncpus=${JOBPES}:mem=${JOBMEMORY}:res_tmpfs=${TMPFS}:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
+       if [ "$qName" = 'ppp3' -o "$qName" = 'ppp4' ] ; then
+        # echo "#PBS -l select=1:ncpus=1:mem=${JOBMEMORY}:res_tmpfs=${TMPFS}:res_image=eccc/eccc_all_ppp_ubuntu-18.04-amd64_latest" >> $TMPJOBCMDFILE
+        # echo "#PBS -l select=1:ncpus=${JOBPES}:mem=${JOBMEMORY}:res_image=eccc/eccc_all_ppp_ubuntu-18.04-amd64_latest" >> $TMPJOBCMDFILE
+        if [ -n "$TMPFS" ] ; then
+         echo "#PBS -l select=1:ncpus=${JOBPES}:mem=${JOBMEMORY}:res_tmpfs=${TMPFS}:res_image=eccc/eccc_all_ppp_ubuntu-18.04-amd64_latest" >> $TMPJOBCMDFILE
+        else
+         echo "#PBS -l select=1:ncpus=${JOBPES}:mem=${JOBMEMORY}:res_image=eccc/eccc_all_ppp_ubuntu-18.04-amd64_latest" >> $TMPJOBCMDFILE
+        fi
        else
-        echo "#PBS -l select=1:ncpus=${JOBPES}:mem=${JOBMEMORY}:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
+        # echo "#PBS -l select=1:ncpus=1:mem=${JOBMEMORY}:res_tmpfs=${TMPFS}:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
+        # echo "#PBS -l select=1:ncpus=${JOBPES}:mem=${JOBMEMORY}:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
+        if [ -n "$TMPFS" ] ; then
+         echo "#PBS -l select=1:ncpus=${JOBPES}:mem=${JOBMEMORY}:res_tmpfs=${TMPFS}:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
+        else
+         echo "#PBS -l select=1:ncpus=${JOBPES}:mem=${JOBMEMORY}:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest" >> $TMPJOBCMDFILE
+        fi
        fi
        echo "#PBS -l place=free" >> $TMPJOBCMDFILE
      fi
        echo 'export CCCMA_LL_RMFILES="'"$RMFILES"'"' >> $TMPJOBCMDFILE
       
-     echo "if [ -s $CUSTOM_ENV_FILE ] ; then . $CUSTOM_ENV_FILE || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
+     echo "if [ -s $CUSTOM_ENV_FILE ] ; then . $CUSTOM_ENV_FILE || : ; "'else if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d /home/scrd101/generic/. ] ; then [ -s /home/scrd101/generic/sc_cccma_setup_profile ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi ; fi ' >> $TMPJOBCMDFILE
      if [ -s "$JOBSCRIPT" ] ; then
       if [ "$JOBTYPE" = 'parallel' ] ; then
         echo "$JOBSCRIPT" >> $TMPJOBCMDFILE
@@ -2533,9 +2691,14 @@ fi
      # submit the job
      # if [ "$OS" = 'AIX' ] ; then
      # if [ "$qName" = 'ppp1' -o "$qName" = 'ppp2' ] ; then
-     if [ "$qName" = 'ppp1' -o "$qName" = 'ppp2' -o "$qName" = 'xfer' -o "$qName" = 'fexfer' ] ; then
+     if [ "$qName" = 'ppp1' -o "$qName" = 'ppp2' -o "$qName" = 'ppp3' -o "$qName" = 'ppp4' -o "$qName" = 'xfer' -o "$qName" = 'fexfer' ] ; then
       # CCC_PBS_JOBSUB=${CCC_PBS_JOBSUB:-'qsub'}
-      if [ "$qNamex" = 'eccc-ppp1' -o "$qName" = 'ppp1' -o \( \( "$qName" = 'xfer' -o "$qName" = 'fexfer' \) -a \( "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'cs1' \) \)  ] ; then
+      if [ "$qNamex" = 'eccc-ppp3' -o "$qName" = 'ppp3' -o \( \( "$qName" = 'xfer' -o "$qName" = 'fexfer' \) -a \( "$HOSTIDf" = 'pp3' -o "$HOSTIDf" = 'xc3' -o "$HOSTIDf" = 'cs3' \) \)  ] ; then
+       CCC_PBS_JOBSUB='jobsub -c ppp3'
+      elif [ "$qNamex" = 'eccc-ppp4' -o "$qName" = 'ppp4' -o \( \( "$qName" = 'xfer' -o "$qName" = 'fexfer' \) -a \( "$HOSTIDf" = 'pp4' -o "$HOSTIDf" = 'xc4' -o "$HOSTIDf" = 'cs4' \) \)  ] ; then
+       # CCC_PBS_JOBSUB='jobsub -c ppp4'
+       CCC_PBS_JOBSUB='jobsub -c eccc-ppp4'
+      elif [ "$qNamex" = 'eccc-ppp1' -o "$qName" = 'ppp1' -o \( \( "$qName" = 'xfer' -o "$qName" = 'fexfer' \) -a \( "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'cs1' \) \)  ] ; then
        CCC_PBS_JOBSUB='jobsub -c ppp1'
       elif [ "$qNamex" = 'eccc-ppp2' -o "$qName" = 'ppp2' -o \( \( "$qName" = 'xfer' -o "$qName" = 'fexfer' \) -a \( "$HOSTIDf" = 'pp2' -o "$HOSTIDf" = 'xc2' -o "$HOSTIDf" = 'cs2' \) \)  ] ; then
        CCC_PBS_JOBSUB='jobsub -c ppp2'

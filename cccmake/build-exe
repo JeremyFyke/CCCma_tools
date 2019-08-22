@@ -151,8 +151,12 @@ this_mach=$(uname -n|awk -F. '{print $1}')
 case $this_mach in
   xc1*) this_mach=hare;   GIT="ssh hare git" ;;
   xc2*) this_mach=brooks; GIT="ssh brooks git" ;;
+  xc3*) this_mach=banting; GIT="ssh banting git" ;;
+  xc4*) this_mach=daley; GIT="ssh daley git" ;;
   *-ppp1) this_mach=ppp1 ;;
   *-ppp2) this_mach=ppp2 ;;
+  hpcr3*|cs3*|*-ppp3) this_mach=ppp3 ;;
+  hpcr4*|cs4*|*-ppp4) this_mach=ppp4 ;;
 esac
 
 # Set defaults
@@ -611,6 +615,88 @@ if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
   esac
 fi
 
+if [ x$this_mach = "xbanting" -o x$this_mach = "xdaley" ]; then
+  # Define fortran compiler and options used on the xc40
+  xc40_compiler=${xc40_compiler:=intel}
+  case $xc40_compiler in
+    intel)
+      # load required modules
+      # curr_prgenv will typically be one of cray, gnu or intel
+      curr_prgenv=$(module list 2>&1|grep PrgEnv|sed 's/^.*PrgEnv-//; s/\/.*//')
+      [[ -z "$curr_prgenv" ]] && { echo "Unable to identify the current programming environment."; exit 1; }
+      if [[ "$curr_prgenv" != "intel" ]]; then
+        module swap PrgEnv-$curr_prgenv PrgEnv-intel
+      fi
+      if [ $build_coupler -eq 1 ] ; then
+        module load craype-x86-skylake
+	module load cray-hdf5
+	module load cray-netcdf
+	module load cray-mpich
+	module load cray-shmem
+	module load atp
+	export ATP_ENABLED=1
+	export FOR_IGNORE_EXCEPTIONS=true
+      fi
+
+      # These are used for the NEMO build
+      # In time these deinitions will be set elsewhere but simply hard code them here for now
+      nemo_arch=intel_xc40-cancpl
+      [ -z "$nemo_exec" ] && nemo_exec=testing_intel_ccc_cancpl_orca1_lim.exe
+
+      # xc40_opts="$xc40_opts prgenv=intel"
+      WSZ='-r8 -i8 -align array64byte ' # 64-bit
+#     WSZ='-align array64byte ' # 32-bit
+      CPPDEFS='-fpp -D_IMPI_=4 -D_Cray_XC30'
+#     OPT='-openmp -list -traceback -O1 -init=arrays -init=zero -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads'
+#     OPT='-openmp -list -traceback -O3                         -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
+      if [ $build_agcm -eq 1 -a $build_agcm_32bit -eq 1 ]; then
+	OPT='-openmp -list -traceback -O2 -mp1  -static-intel -assume buffered_stdout,protect_parens -convert big_endian -threads -xSKYLAKE-AVX512'
+      else
+	OPT='-openmp -list -traceback -O3       -static-intel -assume buffered_stdout,protect_parens -convert big_endian -threads -xSKYLAKE-AVX512'
+      fi
+#     DBG='-g'
+      DBG='  '
+      [ -z "$sbu_FC" ]     && export FC=ftn
+      [ -z "$sbu_FFLAGS" ] && export FFLAGS="$CPPDEFS $DBG -Qoption,link,--noinhibit-exec $OPT $WSZ"
+      # CCCma default F77_openmp
+      # FFLAGS="-r8 -i8 -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -Bstatic -fpe0 -ftrapuv -openmp"
+      ;;
+
+    cce|cray)
+      # load required modules
+      # curr_prgenv will typically be one of cray, gnu or intel
+      curr_prgenv=$(module list 2>&1|grep PrgEnv|sed 's/^.*PrgEnv-//; s/\/.*//')
+      [[ -z "$curr_prgenv" ]] && { echo "Unable to identify the current programming environment."; exit 1; }
+      if [[ "$curr_prgenv" != "cray" ]]; then
+        module swap PrgEnv-$curr_prgenv PrgEnv-cray
+      fi
+      module load craype-x86-skylake
+      module load cray-hdf5
+      module load cray-netcdf
+      module load cray-mpich
+      module load cray-shmem
+      module load atp
+      export ATP_ENABLED=1
+
+      # These are used for the NEMO build
+      # In time these deinitions will be set elsewhere but simply hard code them here for now
+      nemo_arch=cray_xc40-cancpl
+      [ -z "$nemo_exec" ] && nemo_exec=testing_cray_ccc_cancpl_orca1_lim.exe
+
+      # xc40_opts="$xc40_opts prgenv=cray"
+      WSZ='-s real64 -s integer64 -s word_pointer'
+      CPPDEFS='-D_IMPI_=4 '
+      # OPT=' -O2 -Othread1,fp2,ipa1,vector2,cache2,scalar2 -h flex_mp=conservative -h byteswapio'
+      if [ $build_coupler -eq 1 ]; then
+        OPT=' -G0 -Othread0 -h flex_mp=conservative -h byteswapio'
+      else
+        OPT=' -G0 -h flex_mp=conservative -h byteswapio'
+      fi
+      [ -z "$sbu_FC" ]     && export FC=ftn
+      [ -z "$sbu_FFLAGS" ] && export FFLAGS="-eZ -ra $OPT $WSZ $CPPDEFS -O nointerchange"
+      ;;
+  esac
+fi
 #===============================================================================
 #=== Check main source directory and store repos and commits for logging
 #===============================================================================

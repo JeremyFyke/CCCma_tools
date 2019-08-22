@@ -43,13 +43,14 @@ do
           acctrgt=${acctrgt:=$arg}
   esac
 done
+# set -x
 # OS=${OS-`uname -s`}
 AWK=${AWK:=awk}
 LOGNAME=${LOGNAME:=`logname`}
 LOGNAME=${LOGNAME:=`whoami`}
 acctrgt=${acctrgt:=$LOGNAME}
-if [ -d "/home/scrd101/generic/." ] ; then
- CRDmpfil="/home/scrd101/generic/EC_SCIENCE_accounts.csv"
+if [ -d /home/scrd101/generic/. ] ; then
+ eval CRDmpfil="/home/scrd101/generic/EC_SCIENCE_accounts.csv"
 elif [ -d "/users/tor/acrn/src/generic/." ] ; then
  CRDmpfil="/users/tor/acrn/src/generic/EC_SCIENCE_accounts.csv"
 fi

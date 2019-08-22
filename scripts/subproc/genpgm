@@ -308,7 +308,7 @@ if [ -n "$lvcode_dir" ] ; then
  fi
 fi
 # HOSTIDf=`echo $HOSTID | cut -c 1-3`
-HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
+HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3`
 if [ "$SITE_ID" = 'Dorval' -a "$mdest" = 'erg' ] ; then
  if [ "$HOSTIDf" = 'erg' ] ; then
   mdest="$HOSTID"
@@ -407,7 +407,7 @@ if [ "$OS" = 'AIX' -o "$OS" = 'Linux' -o "$mdest" = 'pollux' -o "$mdest" = 'mez'
    machine=2
   fi
   #HOSTIDf=`echo $HOSTID | cut -c 1-3`
-  HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
+  HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3`
  #if [ "$SITE_ID" = 'Dorval' -a \( "$mdest" = 'saiph' -o "$mdest" = 'maia' -o "$mdest" = 'zeta' -o "$mdest" = 'algol' \) -a \( "$HOSTID" = 'pollux' -o "$OS" = 'AIX' \)  ] ; then
   if [ "$SITE_ID" = 'Dorval' -a \( "$mdest" = 'hadar' -o "$mdest" = 'spica' \) -a "$OS" = 'AIX' ] ; then
    fdir=${fdir:="$CCRNSRC/source_aix/lspgm/.f_aix"}
