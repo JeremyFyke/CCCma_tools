@@ -23,6 +23,7 @@ DATAPATH_DB="/space/hall3/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp3
 SITE_ID='DrvlSC' ; export SITE_ID
 BE_CCRNSRC="$CCRNSRC" ; export BE_CCRNSRC
 FE_CCRNSRC="$CCRNSRC" ; export FE_CCRNSRC
+SRC_ROOT="/space/hall3/sitestore/eccc/crd/ppp_src"; export SRC_ROOT
 ROUTPUTQ="$CCRNSRC/.queue" ; export ROUTPUTQ
 OUTPUTQ="$HOME/.queue" ; export OUTPUTQ
 PRNTQ="$CCRNSRC/prnt" ; export PRNTQ

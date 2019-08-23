@@ -26,6 +26,7 @@ fi
 SITE_ID='DrvlSC' ; export SITE_ID
 BE_CCRNSRC="$CCRNSRC" ; export BE_CCRNSRC
 FE_CCRNSRC="$CCRNSRC" ; export FE_CCRNSRC
+SRC_ROOT="/space/hall4/work/eccc/crd/dyd_src" ; export SRC_ROOT
 ROUTPUTQ="$CCRNSRC/.queue" ; export ROUTPUTQ
 OUTPUTQ="$HOME/.queue" ; export OUTPUTQ
 PRNTQ="$CCRNSRC/prnt" ; export PRNTQ
