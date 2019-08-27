@@ -5626,20 +5626,20 @@ sub find_fortran_function {my ($OPTS) = @_;
   $fsrc = rm_quoted_strings($fsrc, {VERBOSE=>0});
 
 # Keep these lines until the replacement line below has be thoroughly tested
-#KEEP  # regex for char or kind selector
-#KEEP  my $sre = '(?:\*\s*[0-9]+|[(][^(]*[)])?';
-#KEEP  # regex for type specification
-#KEEP  my $type_spec_rea = '(?:integer|real|logical|character|complex)\s*' . $sre;
-#KEEP  my $type_spec_reb = '(?:byte|double\s*complex|double\s*precision)';
-#KEEP  my @func_lines = $fsrc =~ /^\s*function(.*)$/mig;
-#KEEP  push @func_lines, $fsrc =~ /^\s*$type_spec_rea\s*function(.*)$/mig;
-#KEEP  push @func_lines, $fsrc =~ /^\s*$type_spec_reb\s*function(.*)$/mig;
-#KEEP  push @func_lines, $fsrc =~ /^\s*type\s*[(][^(]*[)]\s*function(.*)$/mig;
-#KEEP  push @func_lines, $fsrc =~ /^\s*recursive\s*function(.*)$/mig;
-#KEEP  push @func_lines, $fsrc =~ /^\s*pure\s*function(.*)$/mig;
-#KEEP  push @func_lines, $fsrc =~ /^\s*elemental\s*function(.*)$/mig;
+  # regex for char or kind selector
+  my $sre = '(?:\*\s*[0-9]+|[(][^(]*[)])?';
+  # regex for type specification
+  my $type_spec_rea = '(?:integer|real|logical|character|complex)\s*' . $sre;
+  my $type_spec_reb = '(?:byte|double\s*complex|double\s*precision)';
+  my @func_lines = $fsrc =~ /^\s*function(.*)$/mig;
+  push @func_lines, $fsrc =~ /^\s*$type_spec_rea\s*function(.*)$/mig;
+  push @func_lines, $fsrc =~ /^\s*$type_spec_reb\s*function(.*)$/mig;
+  push @func_lines, $fsrc =~ /^\s*type\s*[(][^(]*[)]\s*function(.*)$/mig;
+  push @func_lines, $fsrc =~ /^\s*recursive\s*function(.*)$/mig;
+  push @func_lines, $fsrc =~ /^\s*pure\s*function(.*)$/mig;
+  push @func_lines, $fsrc =~ /^\s*elemental\s*function(.*)$/mig;
 
-  my @func_lines = $fsrc =~ /^.*function(.*)$/mig;
+#  my @func_lines = $fsrc =~ /^.*function(.*)$/mig;
 
   my @funcs = ();
   foreach my $line (@func_lines) {

@@ -1,4 +1,5 @@
 #!/bin/bash
+set -x
 #
 #   Usage: build-exe [letter options] [defs] model_job
 #          Quantities in square brackets are optional
