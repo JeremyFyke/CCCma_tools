@@ -74,7 +74,8 @@ cat > Execute_Script <<'end_of_script'
   pycmor.py -L -r $runid -t "$pycmor_tabs2conv" -d $NCCONV_DIR/tables/variable_tables -k ${year}01_${year}12 >> conv.log 2>&1
 
 # handle filenames
-  exit 1
+  tar -czf ${runid}_${year}_netcdf.tar.gz output/
+  save ${runid}_${year}_netcdf.tar.gz ${runid}_${year}_netcdf.tar.gz 
 
 end_of_script
 
