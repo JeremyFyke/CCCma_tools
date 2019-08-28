@@ -18,9 +18,9 @@ datef=$(date +"%Y-%m-%d %T")        # date
 case $(hostname) in 
     *ppp1* | cs1be* ) HALLN=1 ;;
     *ppp2* | cs2be* ) HALLN=2 ;;
-    *       ) 
-            echo "pycmor must be ran on ppp1 or ppp2"
-            exit 1 ;;
+    * ) 
+        echo "pycmor must be ran on ppp1 or ppp2"
+        exit 1 ;;
 esac
 
 # create working directory
