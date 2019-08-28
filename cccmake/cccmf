@@ -5905,8 +5905,8 @@ sub pipe_from_cpp {
   if ( $mach_type =~ "aix" ) {
     open(PIPE, "sed \'$sed_prog\' $abspath|cat $abscpp -|cpp -P - -|") or die "$! Stopped";
   } else {
-#    open(PIPE, "sed \'$sed_prog\' $abspath|cat $abscpp -|cpp -P -E -fdirectives-only - -|") or die "$! Stopped";
-    open(PIPE, "sed \'$sed_prog\' $abspath|cat $abscpp -|cpp -P -E - -|") or die "$! Stopped";
+    my $sed_cpp = ':a; s%(.*)/\*.*\*/%\1%; ta; /\/\*/ !b; N; ba'; # remove C-comments
+    open(PIPE, "sed \'$sed_prog\' $abspath|cat $abscpp -|cpp -P -E -fdirectives-only - - | sed -r \'$sed_cpp\' |") or die "$! Stopped";
   }
   while (<PIPE>) { $fsrc .= expand($_) };
   close(PIPE);
