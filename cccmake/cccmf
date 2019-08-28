@@ -5905,7 +5905,8 @@ sub pipe_from_cpp {
   if ( $mach_type =~ "aix" ) {
     open(PIPE, "sed \'$sed_prog\' $abspath|cat $abscpp -|cpp -P - -|") or die "$! Stopped";
   } else {
-    open(PIPE, "sed \'$sed_prog\' $abspath|cat $abscpp -|cpp -P -E -fdirectives-only - -|") or die "$! Stopped";
+#    open(PIPE, "sed \'$sed_prog\' $abspath|cat $abscpp -|cpp -P -E -fdirectives-only - -|") or die "$! Stopped";
+    open(PIPE, "sed \'$sed_prog\' $abspath|cat $abscpp -|cpp -P -E - -|") or die "$! Stopped";
   }
   while (<PIPE>) { $fsrc .= expand($_) };
   close(PIPE);
