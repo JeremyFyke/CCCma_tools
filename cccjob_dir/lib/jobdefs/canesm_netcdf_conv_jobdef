@@ -71,7 +71,6 @@ cat > Execute_Script <<'end_of_script'
   echo $exptab_entry >> $pycmor_exptab
 
 # run pycmor
-  # run
   pycmor.py -L -r $runid -t "$pycmor_tabs2conv" -d $NCCONV_DIR/tables/variable_tables -k ${year}01_${year}12 >> conv.log 2>&1
 
 # handle filenames
@@ -93,37 +92,7 @@ cat >local_defs << 'end_local_defs'
              xc2*) this_mach=brooks; ROUTE_SSH='ssh brooks'  ;;
       eccc1-ppp1*) this_mach=ppp1;   ROUTE_SSH='ssh ppp1'  ;;
       eccc1-ppp2*) this_mach=ppp2;   ROUTE_SSH='ssh ppp2'  ;;
-     ib3*) this_mach=pollux; ROUTE_SSH='ssh pollux' ;;
-   joule*) this_mach=joule;  ROUTE_SSH='ssh joule'  ;;
   esac
-
- rtd_staging() {
-    # Copy a single rtd file to a local staging directory
-    # Usage: rtd_staging local_rtd_file remote_rtd_file
-    [ -z "$1" ] && bail "rtd_staging requires a file name as the first arg."
-    [ -z "$2" ] && bail "rtd_staging requires a file name as the second arg."
-    [ -e $1 ] || bail "rtd_staging: File --> $1 <-- is missing."
-
-    # Do not abort if the copy fails
-
-    # Identify the staging directory
-
-    HOSTID=`hostname | cut -d'.' -f1 `
-    case ${HOSTID} in
-      cs1*|ppp1*|eccc*-ppp1*) # ppp1
-            rtd_staging_dir=/space/hall1/sitestore/eccc/crd/rtdfiles_nemo
-            ;;
-      cs2*|ppp2*|eccc*-ppp2*) # ppp2
-            rtd_staging_dir=/space/hall2/sitestore/eccc/crd/rtdfiles_nemo
-            ;;
-        *) rtd_staging_dir=/space/hall1/sitestore/eccc/crd/rtdfiles_nemo
-            ;;
-    esac
-
-    echo "staging" $rtd_staging_dir
-    [ -z $rtd_staging_dir ] && bail "rtd_staging_dir not defined"
-    cp $1 $rtd_staging_dir/$2
-  }
 
   # bail is a simple error exit routine
   error_out="${JHOME:-$HOME}/.queue/error_nemo_processing_${runid}_${this_host}_$stamp"
@@ -134,18 +103,6 @@ cat >local_defs << 'end_local_defs'
     echo `date`" $this_host $runid --- ${bail_prefix}: $*" >>$error_out
     [ -n "$model" ] && echo `date`" $this_host $runid --- ${bail_prefix}: $*" >>haltit
     exit 1
-  }
-
-  # function to extract files types from plot yaml files
-  get_plot_filetypes() {
-    plt_fts=`cat $1 | grep 'ifile' | awk '{print $2}'`
-    fts=""
-    for ft in $plt_fts; do
-      if [[ ${fts} != *${ft}* ]]; then
-        fts=${fts}" "${ft}
-      fi
-    done
-    echo $fts
   }
 
 end_local_defs
