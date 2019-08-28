@@ -384,9 +384,6 @@ if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
         export ATP_ENABLED=1
         export FOR_IGNORE_EXCEPTIONS=true
       fi
-      if [ $build_agcm -eq 1 ] ; then
-        module load cray-netcdf
-      fi
 
         # xc40_opts="$xc40_opts prgenv=intel"
         WSZ='-r8 -i8 -align array64byte ' # 64-bit
@@ -458,6 +455,9 @@ if [ x$this_mach = "xbanting" -o x$this_mach = "xdaley" ]; then
 	module load atp
 	export ATP_ENABLED=1
 	export FOR_IGNORE_EXCEPTIONS=true
+      fi
+      if [ $build_agcm -eq 1 ] ; then
+        module load cray-netcdf
       fi
 
       # These are used for the NEMO build
