@@ -257,7 +257,7 @@ model_job_tmp=$(readlink -f $model_job 2>/dev/null)
 model_job=$model_job_tmp
 
 # if we are compiling the AGCM or Coupler, cccmf needs cppdefs_file and cppdefs_diag
-if [ $build_agcm -eq 1 -o $build_coupler -eq 1 ]; then
+if [ $build_coupler -eq 1 ]; then
   if [ -z "$cppdefs_file" ] ; then 
     # cppdefs_file wasn't provided at CL.. extract from model job
     eval `grep -m 1 "^ *cppdefs_file=" $model_job`
@@ -283,10 +283,10 @@ invoke_dir=$PWD
 eval set_by_user=\$sbu_build_dir
 if [ -z "$set_by_user" ]; then
   # The user has not supplied a build dir name on the command line
-  case ${build_agcm}_${build_coupler} in
-    1_0) # build AGCM only
+  case ${build_coupler} in
+    0) # build AGCM only
              build_dir=agcm ;;
-    0_1) # build coupler only
+    1) # build coupler only
              build_dir=coupler ;;
     *) build_dir=build_$stamp ;;
   esac
@@ -384,8 +384,6 @@ if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
         WSZ='-r8 -i8 -align array64byte ' # 64-bit
         # WSZ='-align array64byte ' # 32-bit
         CPPDEFS='-fpp -D_IMPI_=4 -D_Cray_XC30'
-        # OPT='-openmp -list -traceback -O1 -init=arrays -init=zero -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads'
-        # OPT='-openmp -list -traceback -O3                         -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
       if [ $build_agcm -eq 1 -a $build_agcm_32bit -eq 1 ]; then
         OPT='-openmp -list -traceback -O2 -mp1                                      -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
       else
@@ -393,10 +391,8 @@ if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
       fi
       #DBG='-g'
       DBG='  '
-      [ -z "$sbu_FC" ]     && export FC=ftn
-      [ -z "$sbu_FFLAGS" ] && export FFLAGS="$CPPDEFS $DBG -Qoption,link,--noinhibit-exec $OPT $WSZ"
-      # CCCma default F77_openmp
-      # FFLAGS="-r8 -i8 -nbs -WB -g -O2 -traceback -m64 -axCORE-AVX-I -fixed -mp1 -fp-model strict -Bstatic -fpe0 -ftrapuv -openmp"
+      export FC=ftn
+      export FFLAGS="$CPPDEFS $DBG -Qoption,link,--noinhibit-exec $OPT $WSZ"
       ;;
 
     cce|cray)
@@ -423,8 +419,8 @@ if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
       else
         OPT=' -G0 -h flex_mp=conservative -h byteswapio'
       fi
-      [ -z "$sbu_FC" ]     && export FC=ftn
-      [ -z "$sbu_FFLAGS" ] && export FFLAGS="-eZ -ra $OPT $WSZ $CPPDEFS -O nointerchange"
+      export FC=ftn
+      export FFLAGS="-eZ -ra $OPT $WSZ $CPPDEFS -O nointerchange"
       ;;
   esac
 fi
@@ -502,16 +498,13 @@ if [ $build_coupler -eq 1 ]; then
 fi
 
 if [ $build_agcm -eq 1 ]; then
-  MAINS[${#MAINS[*]}]=${modver:-gcm18}.dk
-  # Define the name of the AGCM executable that will be saved below after compilation
-  # Set a default value if canam_exec was not supplied on the command line
-  # Verify that runid, year and mon have values if the user has not supplied a value for canam_exec
-  [ -z "$canam_exec" ] && setTargetPfx
-  #canam_exec=${canam_exec:=${target_pfx:-mc_${runid}_${year_restart}_m${mon_restart}_}}ab
   canam_exec=${canam_exec:-mc_${runid}_${year_restart}_m${mon_restart}_ab}
-
-  #echo "canam_exec", $canam_exec
-  TARGETS[${#TARGETS[*]}]=$canam_exec
+  pushd $AGCMSRC/build; 
+  ln -s $cppdefs cppdef_config.h
+  ln -s $CPLRSRC/src/drivers/cpl_cppdefs cpl_cppdefs
+  make AGCM_EXE=$canam_exec
+  save $canam_exec $canam_exec
+  popd
 fi
 [[ ${#MAINS[*]} == 0 ]] && bail "No main programs were specified"
 
@@ -520,19 +513,11 @@ echo "build-exe:                 targets: ${TARGETS[@]}"
 echo " "  >> $build_info
 echo "Programs to be compiled: ${MAINS[@]}"   >> $build_info
 echo "                targets: ${TARGETS[@]}" >> $build_info
-
 # Create a file containing a list of source directories, one directory per line
 # This list is passed to cccmf and used to find dependencies for each build target
 path_list_file=curr_path_list
 rm -f $path_list_file
 touch $path_list_file
-
-if [ $build_agcm -eq 1 ]; then
-  # Include lsmod dirs when compiling the AGCM
-  echo "$AGCMSRC/lsmod/agcm/gcm18" >> $path_list_file
-  echo "$AGCMSRC/lsmod/agcm/gcm18/MODULES" >> $path_list_file
-  echo "$AGCMSRC/lsmod/agcm/gcm18/MODULES/pla" >> $path_list_file
-fi
 
 # Include selected lssub dirs
 # comm_dirs=find
@@ -571,18 +556,6 @@ lssub_diag_path_list=($DIAGSRC/lssub/diag/gen
                       $DIAGSRC/lssub/comm/gen/7u
                       $DIAGSRC/lssub/diag/trans)
 
-if [ $build_agcm -eq 1 ]; then
-  for dir in ${lssub_comm_path_list[*]}; do
-    echo $dir >> $path_list_file
-  done
-  for dir in ${lssub_model_path_list[*]}; do
-    echo $dir >> $path_list_file
-  done
-  for dir in ${lssub_diag_path_list[*]}; do
-    echo $dir >> $path_list_file
-  done
-fi
-
 # Identify the path to the coupler source code
 if [ $build_coupler -eq 1 ]; then
   # If the coupler executable is to be create then include the drivers subdir
@@ -598,11 +571,6 @@ if [ $build_coupler -eq 1 ]; then
     for dir in ${lssub_model_path_list[*]}; do
       echo $dir >> $path_list_file
     done
-  fi
-else
-  if [ $build_agcm -eq 1 ]; then
-    # Include only the common code subdir from the coupler
-    echo "$(readlink -f $CPLRSRC/src/comm 2>/dev/null)" >> $path_list_file
   fi
 fi
 
@@ -645,21 +613,6 @@ time ( env CCRNSRC='' cccmf $up2patch_opt ${MAINS[@]} \
                           cppdefs=$cppdefs_file \
                           cppdefs_diag=$cppdefs_diag \
                           $xc40_opts ) || bail "Problem in cccmf"
-
-
-if [ $build_agcm -eq 1 -a $build_agcm_32bit -eq 1 ]; then
-  # Modify makefile to compile AGCM in 32-bit mode
-  sed -i 's/FFLAGS := \(.*\) -r8\(.*\)/FFLAGS := \1\2/g' makefile # remove -r8 flag
-  sed -i 's/FFLAGS := \(.*\) -i8\(.*\)/FFLAGS := \1\2/g' makefile # remove -i8 flag
-  sed -i '/^FFLAGS := /a FFLAGS_CPL := -r8 -i8' makefile # add FFLAFS_CPL line for -r8 -i8 flags
-  sed -i 's/$(FC) -c $(FREE) $(FFLAGS)\(.*\)-o com_cpl.o/$(FC) -c $(FREE) $(FFLAGS) $(FFLAGS_CPL)\1-o com_cpl.o/' makefile # add FFLAGS_CPL to com_cpl.o
-  sed -i 's/$(FC) -c $(FREE) $(FFLAGS)\(.*\)-o cpl_agcm.o/$(FC) -c $(FREE) $(FFLAGS) $(FFLAGS_CPL)\1-o cpl_agcm.o/' makefile # add FFLAGS_CPL to cpl_agcm.o
-  sed -i 's/$(FC) -c $(FIXED) $(FFLAGS)\(.*\)-o mpi_getcpl2.o/$(FC) -c $(FIXED) $(FFLAGS) $(FFLAGS_CPL)\1-o mpi_getcpl2.o/' makefile # add FFLAGS_CPL to mpi_getcpl2.o
-  sed -i 's/$(FC) -c $(FIXED) $(FFLAGS)\(.*\)-o mpi_putggb2.o/$(FC) -c $(FIXED) $(FFLAGS) $(FFLAGS_CPL)\1-o mpi_putggb2.o/' makefile # add FFLAGS_CPL to mpi_putggb2.o
-#   sed -i '/^FFLAGS_CPL := /a FFLAGS_PRC := -fp-model precise' makefile # add FFLAFS_PRC line for -fp-model precise flag
-#   sed -i 's/$(FC) -c $(FIXED) $(FFLAGS)\(.*\)cond11.f/$(FC) -c $(FIXED) $(FFLAGS) $(FFLAGS_PRC)\1cond11.f/' makefile # add FFLAGS_PRC to cond11.f
-#   sed -i 's/$(FC) -c $(FIXED) $(FFLAGS)\(.*\)vrtdf22.f/$(FC) -c $(FIXED) $(FFLAGS) $(FFLAGS_PRC)\1vrtdf22.f/' makefile # add FFLAGS_PRC to vrtdf22.f
-fi
 
 #===============================================================================
 #=== Run make to build the requested targets
