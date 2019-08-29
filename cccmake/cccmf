@@ -5906,7 +5906,7 @@ sub pipe_from_cpp {
     open(PIPE, "sed \'$sed_prog\' $abspath|cat $abscpp -|cpp -P - -|") or die "$! Stopped";
   } else {
     my $sed_cpp = ':a; s%(.*)/\*.*\*/%\1%; ta; /\/\*/ !b; N; ba'; # remove C-comments
-    open(PIPE, "sed \'$sed_prog\' $abspath|cat $abscpp -|cpp -P -E -fdirectives-only - - | sed -r \'$sed_cpp\' |") or die "$! Stopped";
+    open(PIPE, "sed \'$sed_prog\' $abspath|cat $abscpp -|cpp -nostdinc -P -E -fdirectives-only - - | sed -r \'$sed_cpp\' |") or die "$! Stopped";
   }
   while (<PIPE>) { $fsrc .= expand($_) };
   close(PIPE);
