@@ -108,6 +108,7 @@ else
       PATH=`echo $PATH | sed -e 's;:/fs/ssm/hpco/exp/intelpsxe-cluster-19.0.3.199/all/bin:;:;g'`
       PATH=`echo $PATH | sed -e 's;:/fs/ssm/hpco/exp/openmpi-setup/openmpi-setup-0.1/all/bin:;:;g'`
 fi
+[ -z "$NETCDF_BASE_DIR" ] &&  . ssmuse-sh -x /fs/ssm/hpco/exp/hdf5-netcdf4/parallel/openmpi-3.1.2/static/intel-19.0.3.199/01 || :
 LD_LIBRARY_PATH=`$SCRIPTS/subproc/clnstrng "${LD_LIBRARY_PATH}" ':'` ; export LD_LIBRARY_PATH
 if [ -z "$F_UFMTENDIAN" ] ; then
   F_UFMTENDIAN='big' ; export F_UFMTENDIAN
