@@ -38,8 +38,8 @@ cat > Execute_Script <<'end_of_script'
 
  if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
    # if not defined, it is assume a one time job at the beginning of the run.
-   mon=`echo $run_start_month $months_gcm | awk '\{printf "%02d",$1-$2+12\}'`
-   year=`echo $run_start_year | awk '\{printf "%d",$1-1\}'`
+   mon=$(printf "%02d" `expr $run_start_month + $months_gcm - 1`)
+   year=`expr $run_start_year - 1`
  fi
 
 # Add job specific functions, definitions etc

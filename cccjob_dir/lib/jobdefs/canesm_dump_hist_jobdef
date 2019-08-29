@@ -11,19 +11,6 @@ set -a
 
  # set the default to not delete files (they will be deleted in a separate job)
  delete_hist=off
- if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
-   # if not defined, it is assume a one time job at the beginning of the run.
-   # assign previous month
-   mon=`echo $run_start_month | awk '\{printf "%02d",$1-1\}'`
-   if [ $mon -lt 1 ] ; then
-     mon=12
-     year=`echo $run_start_year | awk '\{printf "%d",$1-1\}'`
-   else
-     year=$run_start_year
-   fi
-   # delete archived files for a one time job at the beginning of the run.
-   delete_hist=on
- fi
 
  crawork="crawork";
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
@@ -43,6 +30,20 @@ jobname=dump_${uxxx}; time=$stime ; memory=$memory1
 cat > Execute_Script <<'end_of_script'
 # Dumps files to HPNLS using hpcarchive
 # NCS, 04 2018
+
+if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
+  # if not defined, it is assume a one time job at the beginning of the run.
+  # assign previous month
+  mon=$(printf "%02d" `expr $run_start_month - 1`)
+  if [ $mon -lt 1 ] ; then
+    mon=12
+    year=`expr $run_start_year - 1`
+  else
+    year=$run_start_year
+  fi
+  # delete archived files for a one time job at the beginning of the run.
+  delete_hist=on
+fi
 
 # Files match those using the "model1" pattern from above, with suffix appended.
 now=`date -u +%Y%j%H%M`
