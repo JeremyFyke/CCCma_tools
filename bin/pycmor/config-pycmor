@@ -1,29 +1,44 @@
 #!/bin/bash
 # helper utility to help setup cmorization using python
 
-# Set name of working dir
-dirver=01
+#=========
+# Preamble
+#=========
+# Define working directory
+WRKDIR_NAME="netcdfconv"
+if [ -z "$1" ]; then
+    WRK_DIR="$WRKDIR_NAME"
+else
+    WRK_DIR="$1/$WRKDIR_NAME"
+fi
 
-# If working dir name is already used, increment its number until an unused dir name is found
-while [ -d wrk${dirver} ]; do  
-    dirver=`echo $dirver | awk '{printf "%02d",$1+1}'`  
+# Add a "version" number if this directory already exists
+DIRVER=01
+while [ -d ${WRK_DIR} ]; do  
+    WRK_DIR=${WRK_DIR}${DIRVER}
+    DIRVER=`echo $DIRVER | awk '{printf "%02d",$1+1}'`  
 done
 
-# set useful environment variables
-CWD=`pwd`           
-NCCONV_DIR=$CWD                     # ncconv repo dir
-WRK_DIR=wrk${dirver}                # working directory
-NCCONV_HASH=$(git rev-parse HEAD)   # hash of ncconv
+# set other useful environment variables
+CWD=$(pwd)
+SCRIPT_DIR=$(dirname $0)            # relative path to this script
+SCRIPT_DIR=$(cd $SCRIPT_DIR && pwd) # absolute path to this script
 datef=$(date +"%Y-%m-%d %T")        # date
-case $(hostname) in 
+case $(hostname) in                 # determine hall number
     *ppp1* | cs1be* ) HALLN=1 ;;
     *ppp2* | cs2be* ) HALLN=2 ;;
     * ) 
         echo "pycmor must be ran on ppp1 or ppp2"
         exit 1 ;;
 esac
+cd $SCRIPT_DIR
+NCCONV_HASH=$(git rev-parse HEAD)           # hash of ncconv
+NCCONV_DIR=$(git rev-parse --show-toplevel) # absolute path of ncconv repo
+cd $CWD
 
-# create working directory
+#=========================
+# Setup Working Directory
+#=========================
 mkdir $WRK_DIR
 cd $WRK_DIR
 
@@ -40,6 +55,9 @@ python $NCCONV_DIR/bin/pycmor/set_dataset_version.py
 git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch
 EXPTAB_HASH=$(cd cmip6_experiments/ ; git rev-parse HEAD)
 
+#===================
+# Logging and Output
+#===================
 # Log hashes of both the current ncconv repo and any other external repos
 cat > .config_pycmor.log <<EOF
 config-pycmor
