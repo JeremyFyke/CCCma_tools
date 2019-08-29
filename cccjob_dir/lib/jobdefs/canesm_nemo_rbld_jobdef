@@ -38,7 +38,7 @@ cat > Execute_Script <<'end_of_script'
 
  if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
    # if not defined, it is assume a one time job at the beginning of the run.
-   mon=$(printf "%02d" `expr $run_start_month + $months_gcm - 1`)
+   mon=$(printf "%02d" `expr $run_start_month - $months_gcm + 12`)
    year=`expr $run_start_year - 1`
  fi
 
