@@ -257,7 +257,7 @@ model_job_tmp=$(readlink -f $model_job 2>/dev/null)
 model_job=$model_job_tmp
 
 # if we are compiling the AGCM or Coupler, cccmf needs cppdefs_file and cppdefs_diag
-if [ $build_coupler -eq 1 ]; then
+if [ $build_coupler -eq 1 -o $build_agcm -eq 1 ]; then
   if [ -z "$cppdefs_file" ] ; then 
     # cppdefs_file wasn't provided at CL.. extract from model job
     eval `grep -m 1 "^ *cppdefs_file=" $model_job`
@@ -499,14 +499,14 @@ fi
 
 if [ $build_agcm -eq 1 ]; then
   canam_exec=${canam_exec:-mc_${runid}_${year_restart}_m${mon_restart}_ab}
-  pushd $AGCMSRC/build; 
-  ln -s $cppdefs cppdef_config.h
-  ln -s $CPLRSRC/src/drivers/cpl_cppdefs cpl_cppdefs
+  pushd $AGCMSRC/build;
+  sed 's/cpp1/!/' $cppdefs_file > cppdef_config.h
+  ln -s $canesm_root/CONFIG/ESM/cppdefs/cppdef_sizes.h .
+  ln -s $CPLRSRC/src/drivers/cpl_cppdefs .
   make AGCM_EXE=$canam_exec
   save $canam_exec $canam_exec
   popd
 fi
-[[ ${#MAINS[*]} == 0 ]] && bail "No main programs were specified"
 
 echo "build-exe: Programs to be compiled: ${MAINS[@]}"
 echo "build-exe:                 targets: ${TARGETS[@]}"
@@ -625,6 +625,7 @@ if [ $create_makefile_only -ne 1 ]; then
   [[ $verbose > 0 ]] && echo "build-exe: make_opts: $make_opts"
   echo " "  >> $build_info
   echo "make command: make $make_opts "  >> $build_info
+  ln -s $cppdefs_file cppdef_config.h
   time env modver='' make $make_opts 2>make-err >make-out
   if [ $? -ne 0 ]; then
     # Always keep the build directory when make fails
