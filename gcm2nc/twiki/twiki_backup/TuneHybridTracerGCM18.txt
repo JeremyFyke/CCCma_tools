@@ -1,7 +1,0 @@
-%META:TOPICINFO{author="LarrySolheim" date="1421440131" format="1.1" reprev="1.2" version="1.2"}%
-%META:TOPICPARENT{name="LarrySolheim"}%
----++ gcm17 tuning history
-
-   * [[%ATTACHURL%/xrefs_i075_gcm18.pdf][XREF's as a function of iteration for bulk formulation.]]
-
-%META:FILEATTACHMENT{name="xrefs_i075_gcm18.pdf" attachment="xrefs_i075_gcm18.pdf" attr="" comment="xrefs at iteration 75 for gcm18 tuning (bulk formulation)" date="1421440046" path="xrefs_i075_gcm18.pdf" size="10257" user="LarrySolheim" version="1"}%

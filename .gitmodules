@@ -4,12 +4,6 @@
 [submodule "cmor_tools/cmip6-cmor-tables"]
 	path = cmor_tools/cmip6-cmor-tables
 	url = https://github.com/PCMDI/cmip6-cmor-tables.git
-[submodule "external_dependencies/udunits"]
-	path = external_dependencies/udunits
-	url = https://github.com/Unidata/UDUNITS-2.git
-[submodule "external_dependencies/libexpat"]
-	path = external_dependencies/libexpat
-	url = https://github.com/libexpat/libexpat.git
 [submodule "nccrip"]
 	path = nccrip
 	url = git@gitlab.science.gc.ca:CCCma_tools/nccrip.git

@@ -1,7 +1,0 @@
-%META:TOPICINFO{author="LarrySolheim" date="1324602813" format="1.1" reprev="1.1" version="1.1"}%
-%META:TOPICPARENT{name="MigrationToP7LS"}%
--- Main.LarrySolheim - 2011-12-22
-
-%META:FILEATTACHMENT{name="migc13d_job" attachment="migc13d_job" attr="" comment="Submission job for test run migc13d" date="1324601019" path="migc13d_job" size="733867" stream="migc13d_job" tmpFilename="/tmp/EPTnBz1Fu2" user="LarrySolheim" version="1"}%
-%META:FILEATTACHMENT{name="mc_migc13d_3667_m01_.ha.128456640" attachment="mc_migc13d_3667_m01_.ha.128456640" attr="" comment="STDOUT from run migc13d run on hadar" date="1324601087" path="mc_migc13d_3667_m01_.ha.128456640" size="2634824" stream="mc_migc13d_3667_m01_.ha.128456640" tmpFilename="/tmp/gIqqzNMhP_" user="LarrySolheim" version="1"}%
-%META:FILEATTACHMENT{name="mc_migc13d_3667_m01_.sp.128456640" attachment="mc_migc13d_3667_m01_.sp.128456640" attr="" comment="STDOUT from run migc13d run on spica" date="1324602680" path="mc_migc13d_3667_m01_.sp.128456640" size="2634826" stream="mc_migc13d_3667_m01_.sp.128456640" tmpFilename="/tmp/pvpwpD176H" user="LarrySolheim" version="1"}%

@@ -1,9 +1,0 @@
-%META:TOPICINFO{author="OlegSaenko" date="1373578729" format="1.1" version="1.1"}%
-%META:TOPICPARENT{name="OGCMClimateGroup"}%
-Ocean Modelling and Analysis Meeting, July 09, 2013 @13:15<br /><br />On the agenda:<br /><br />1. NEMO-AGCM interpolation.<br /><br />____________________________________________<br /><br />Summary:
-
- Interpolation of land-masked SSTs may cause problems, unless the land-masking is accounted for inside of the SCRIP. Duo will revisit this issue (as a back up, we have developed and tested a simple interpolation scheme which does not use unphysical values of SST on land). <br /><br />Warren is close to putting together a serial coupling algorithm which would, for testing purposes, use our current ocean model. If successful, the latter will be replaced with NEMO. (More on the purpose of the serial coupling can be found here http://wiki.cccma.ec.gc.ca/cgi-bin/twiki/view/Main/OGCMClimateMeeting20130625 with the key steps described here http://wiki.cccma.ec.gc.ca/twiki/pub/Main/OGCMClimateMeeting20130625/NEMO-AGCM_serial_coupling.pdf).
-
- We have also discussed sea ice thermodynamics and, in particular, why it seems useful to do time-stepping of temperature at air-ice interface inside of the AGCM in a NEMO-AGCM coupled model. 
-
--- Main.OlegSaenko - 2013-07-11
