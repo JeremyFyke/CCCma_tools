@@ -104,6 +104,7 @@ if [ "$Exit_Stat" -eq 0 ] ; then
 else
  . ssmuse-sh -x /fs/ssm/hpco/exp/intelpsxe-cluster-19.0.3.199 -x /fs/ssm/hpco/exp/openmpi/openmpi-3.1.2--hpcx-2.4.0-mofed-4.6--intel-19.0.3.199
  . ssmuse-sh -x /fs/ssm/hpco/exp/openmpi-setup/openmpi-setup-0.1
+ . ssmuse-sh -x /fs/ssm/hpco/exp/hdf5-netcdf4/parallel/openmpi-3.1.2/static/intel-19.0.3.199/01
  [ -s $SCRIPTS/subproc/clnstrng ] && PATH=`$SCRIPTS/subproc/clnstrng "${PATH}" ':'` && export PATH || :
       PATH=`echo $PATH | sed -e 's;:/fs/ssm/hpco/exp/intelpsxe-cluster-19.0.3.199/all/bin:;:;g'`
       PATH=`echo $PATH | sed -e 's;:/fs/ssm/hpco/exp/openmpi-setup/openmpi-setup-0.1/all/bin:;:;g'`

@@ -125,6 +125,7 @@ else
  if [ "$INTEL_VERSION" != "${Intel_VER}" ] ; then
   module swap intel/${INTEL_VERSION} intel/${Intel_VER} >> /dev/null 2>> /dev/null || :
  fi
+ module load cray-netcdf-hdf5parallel
 fi
 if [ "$INTEL_VERSION" != "${Intel_VER}" ] ; then
  # echo "Problem - INTEL_VERSION=$INTEL_VERSION not the expected ${Intel_VER} !"
