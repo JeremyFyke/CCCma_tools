@@ -580,11 +580,18 @@ def get_requested_levels(d_json):
             # specific values can't be given.
             levs = []
         if levs is not None:
-            d_levs_req[str(gn)] = {
+            gn = str(gn)
+            d_levs_req[gn] = {
                 'levels' : np.array(levs), 
                 'units' : levs_units, 
                 'type' : levs_type
             }
+            if levs_req_bnds not in ['']:
+                n = len(levs)
+                levs_req_bnds = np.array([float(s) for s in levs_req_bnds])
+                levs_req_bnds.shape = (n,2)
+                d_levs_req[gn]['bnds'] = levs_req_bnds
+
     return d_levs_req  
 ###############################################################################
 # Unethical functions
@@ -654,6 +661,7 @@ def agcm_to_cmor(
     
     ,   dimensions      = None
     ,   frequency       = None
+    ,   optdeck         = None
 
     ,   user_f          = 'cccma_user_input.json'
     ,   ccchistory      = None
@@ -678,6 +686,7 @@ def agcm_to_cmor(
         Indicates times in the input file, e.g. '5201_5201'
     dimensions : str
     frequency : str
+    optdeck : str
     user_f : str
     ccchistory : str
     ccccomment : str
@@ -838,6 +847,27 @@ def agcm_to_cmor(
     ###########################################################################
     assert cccma_py, 'Need to import cccma_py module to load ccc format files'
     msg('Using cccma_py version: ' + cccma_py.__file__)
+
+    # For some variables we don't want sort_vars=True.
+    #
+    # * Note for future development * (19 Aug 2019)
+    # Possibly we could set sort_vars=False for all variables. This might be
+    # simpler. The initial reason to use sort_vars=True was that for ccc files
+    # with multiple variables it produced simpler output. However pycmor
+    # currently only handles cases of a single variable per ccc file (we
+    # always have one_field_per_input_file=True), so this doesn't matter.
+    # It would also mean we don't have to rearrange any mis-sorted levels (see
+    # comments below), simplifying the code. With sort_vars=False all the time,
+    # there'd be no need for logic here to identify variables for which
+    # sort_vars=True, so that all this logic could be at one place, below,
+    # where dimensions & grids are altered if needed (expand_dim & set_grid).
+    lb = []
+    lb.append(      dimensions  == 'longitude latitude plev7c tau time' \
+                and optdeck     == 'cospmask_prestau_v2' )
+    if any(lb):
+        sort_vars=False
+        msg('Setting sort_vars=False for variable {}_{} with dimensions=\'{}\''\
+            .format(cmorvar, cmortable, dimensions))
 
     # Open ccc file ("ccc" = CCCma binary format)
     f = cccma_py.open(filepath, always_use_superlabels, sort_vars)
@@ -1082,7 +1112,7 @@ def agcm_to_cmor(
                 assert False, 'More than one vertical dimension was found: ' \
                     + ', '.join(l)
             dv.update({'level_units' : level_units, 'level_type' : level_type})
-            
+
         if decode_levels:
             # Assume that any negative values in the 'level' array are CCCma
             # level encoding for pressure levels above 10 hPa. 
@@ -1588,6 +1618,10 @@ def agcm_to_cmor(
     # dimensions of 'ad' are also redefined. 
     dims = ['latitude', 'longitude', 'level', 'time']
 
+    # Check that dimensions are as expected.
+    assert dims == chksme(dims), 'dims should have no repeated dimensions'
+    assert len(dims) == len(ad.shape), 'dims does not match data array shape'
+
     # d_axis_dims maps the dimension name given in 'dims' (i.e. for the ccc
     # input file) to the 'axis' attribute from the CMOR tables.
     d_axis_dims = {
@@ -1597,9 +1631,147 @@ def agcm_to_cmor(
     ,   'level'         : 'Z'
     ,   'time'          : 'T'
     }
-    # Check that dimensions are as expected.
-    assert dims == chksme(dims), 'dims should have no repeated dimensions'
-    assert len(dims) == len(ad.shape), 'dims does not match data array shape'
+
+    ###########################################################################
+    # Rearrange dimensions of data array 'ad' if required.
+    # ccc-format files are limited to four dimensions (3 space & time).
+    # Some output fields have more dimensions than this and the field has
+    # been shoehorned into ccc format by concatenating dimensions into a
+    # single dimension (as is done when flattening a numpy array). Here
+    # is where the dimensions can be rearranged into the desired form.
+    # The result is as if the ccc file had been able to originally contain
+    # the desired number of dimensions. Hence this conversion acts only on
+    # 'ad' and 'dims', and is done prior to the stuff below that maps the ccc
+    # file contents to the requested dimensions.
+    expand_dim = None # None ==> don't alter the dimensions
+
+    # Specify grid values based on the data request (i.e. CMIP6_*.json files)
+    # rather than what's in the ccc file. For each grid listed in set_grid,
+    # entries of dict dv are created or updated to contain the requested grid
+    # values. This means that we are assuming the ccc file is on the correct
+    # grids! It's up to the model and/or optional deck to take care of that!
+    # Hence this option should be used with caution. 
+    set_grid = None # None ==> don't set any grids
+
+    if  (   dimensions  == 'longitude latitude plev7c tau time' \
+        and optdeck     == 'cospmask_prestau_v2' ):
+        expand_dim = {
+            'level'     : ['tau', 'level'] # order here corresponds to the order given in the ccc file
+        }
+        new_dim_size = {'tau' : 7, 'level' : 7}
+        d_axis_dims.update({'tau' : ''})
+        set_grid = {'tau' : 'tau', 'level' : 'plev7c'}
+
+    if expand_dim is not None:
+        for dn in expand_dim:
+            new_dims = expand_dim[dn]
+            dim = dims.index(dn)
+            shp_new_dims = [new_dim_size[ndn] for ndn in new_dims]
+            assert ad.shape[dim] == np.prod(shp_new_dims)
+
+            show_shapes = True
+            if show_shapes:
+                print dims
+                print ad.shape
+
+            # Move the dimension being expanded to be the last dimension of the data array (ad)
+            n = len(ad.shape)
+            perm = range(n)
+            perm[dim] = n-1
+            perm[n-1] = dim
+            ad = np.transpose(ad, perm)
+            # Keep 'dims' order consistent with 'ad' shape
+            dims[dim] = dims[n-1]
+            dims[n-1] = dn
+
+            if show_shapes:
+                print dims
+                print ad.shape
+
+            # Create shape tuple for the new desired data array shape
+            shp = list(ad.shape)[:n-1]
+            shp += shp_new_dims
+            
+            # Give the data array the new shape
+            ad.shape = tuple(shp)
+            # Make 'dims' consistent with the new shape
+            dims = dims[:n-1] + expand_dim[dn]
+
+            if show_shapes:
+                print dims
+                print ad.shape
+
+            # add comments explain how it works
+
+        # Some code below assumes that the levels dimension is array index=2.
+        # Ensure that this remains the case.
+        dn = 'level'
+        dim = dims.index(dn)
+        dim_lev = 2
+        if dim != dim_lev:
+            n = len(ad.shape)
+            perm = range(n)
+            perm[dim] = dim_lev
+            perm[dim_lev] = dim
+            ad = np.transpose(ad, perm)
+            # Keep 'dims' order consistent with 'ad' shape
+            dims[dim] = dims[dim_lev]
+            dims[dim_lev] = dn
+
+        # Check again, after doing any array shape manipulations, that data
+        # array dimensions remain consistent with 'dims'
+        assert dims == chksme(dims), 'dims should have no repeated dimensions'
+        assert len(dims) == len(ad.shape), 'dims does not match data array shape'
+
+    if set_grid is not None:
+        for gn in set_grid:
+            # gn = name the grid has (or will have) in dict dv
+            # gn_req = name of the requested grid in the CMIP6 CV (aka data
+            # request, aka CMIP6_*.json files)
+
+            print
+            print gn
+            if gn in dv:
+                for s in ['', '_units', '_type']:
+                    print dv[gn + s]
+
+            gn_req = set_grid[gn]
+            if gn_req in d_levs_req:
+                dg = d_levs_req[gn_req]
+                dv.update({
+                    'level'         : dg['levels'],
+                    'level_units'   : dg['units'],
+                    'level_type'    : dg['type'],
+                })
+                if 'bnds' in dg:
+                    dv['level_bnds'] = dg['bnds']
+            else:
+                d_coord = d_table['CMIP6_coordinate']['axis_entry']
+                assert gn_req in d_coord, 'Unknown coordinate grid: ' + gn_req
+                assert gn not in dv, 'Grid {0} already exists in the ccc file - should it be replaced?'.format(gn)
+                dg = d_coord[gn_req]
+                if 'requested' in dg:
+                    gr =      np.array([float(s) for s in dg['requested']])
+                    gr_bnds = np.array([float(s) for s in dg['requested_bounds']])
+                    gr_bnds.shape = (len(gr), 2)
+                else:
+                    # Sometimes requested values aren't in dg['requested']. 
+                    # Add other cases here if necessary.
+                    # See get_requested_levels() for guidance if needed (it
+                    # handles some cases like this for vertical levels). 
+                    assert False, 'Specify how to get the requested grid values'
+                dv.update({
+                    gn              : gr,
+                    gn + '_bnds'    : gr_bnds,
+                    gn + '_units'   : dg['units'],
+                    gn + '_type'    : dg['long_name'],
+                })
+
+        print dv.keys()
+        print dv['level']
+        print dv['tau']
+
+    ###########################################################################
     
     s = d_table[cmortable]['variable_entry'][cmorvar]['dimensions']
     if dimensions != s:
@@ -1671,7 +1843,7 @@ def agcm_to_cmor(
         if ax in axis_dims_req:
             m = axis_dims_req.index(ax)
             dn_req = dims_req[m]
-            d_dn[dn] = str(dn_req)             
+            d_dn[dn] = str(dn_req)
     ###########################################################################
 
     if subset_times is not None:
@@ -1686,9 +1858,23 @@ def agcm_to_cmor(
     ps = None
     ps_dims = None
 
+    if True:
+        print
+        print dims
+        print ad.shape
+        print dims_req
+        print axis_dims
+        print axis_dims_req
+        print d_dn
+        print sorted(dv.keys())
+        print dv['level']
+
     # Loop over the dimensions of the ccc file data.
     # Define CMOR dimensions where necessary.
     for dim,dn in enumerate(dims):
+
+        print ' '*50, dim, dn
+
         g = dv[dn]
         # g = grid for this dimension from the ccc file
         b = None
@@ -1879,6 +2065,8 @@ def agcm_to_cmor(
                     # requested levels are pressure levels
                     g_conv = 1e2
                     assert gr_type in ['pressure']
+                elif gr_units in ['Pa'] and dv['level_units'] in ['Pa']:
+                    pass
                 else:
                     assert False, gr_units + ', ' + dv['level_units']
                 gr /= g_conv  
@@ -1930,11 +2118,19 @@ def agcm_to_cmor(
                 # Create a new array of correct shape to hold the requested
                 # level set
                 shp = list(ad.shape)
+                assert dims.index('level') == 2 # code below assumes this is the levels dimension
                 shp[2] = nr
                 b = np.ones(tuple(shp))
                 b.fill(np.nan)
                 for k,m in enumerate(ind):
-                    b[:,:,k,:] = ad[:,:,m,:]
+                    #b[:,:,k,:] = ad[:,:,m,:]
+                    b[:,:,k] = ad[:,:,m]
+                    # 16aug.19: specifying the last array dimension shouldn't be necessary.
+                    # Leaving it unspecified allows this code to work if the array has more
+                    # than 4 dimensions. If for some reason it becomes necessary to revert
+                    # to the original version (which is commented out, above) then also do:
+                    #   assert len(shp) == 4
+
                 # Ensure all nan values were overwritten with data
                 assert not any(np.isnan( b.flatten() ))
                 ad = b
@@ -1949,6 +2145,12 @@ def agcm_to_cmor(
                 ,   'units'         : gr_units
                 ,   'coord_vals'    : g
                 }
+                if 'level_bnds' in dv:
+                    b = dv['level_bnds']
+                    d.update({
+                        'cell_bounds'   : b
+                    })
+
                 d_cmor_axis[dn] = cmor.axis(**d)
                 axis_ids += [ d_cmor_axis[dn] ]
 
@@ -2007,7 +2209,26 @@ def agcm_to_cmor(
             }
             d_cmor_axis[dn] = cmor.axis(**d)
             axis_ids += [ d_cmor_axis[dn] ]
+        
+        #else:
+            # Dimension is either a mistake or code needs to be added to handle it.
+        #    assert False, 'Unknown dimension: ' + dn
+         
+        else:
+            # Assume the dimension has been provided in dv. 
+            assert dn in dv, 'Dimension {} is not available in ccc file and was not created in amor.py'.format(dn)
+            d = {
+                'table_entry'       : dn
+            ,   'units'             : dv[dn + '_units']
+            ,   'coord_vals'        : dv[dn]
+            ,   'cell_bounds'       : dv[dn + '_bnds']
+            }
             
+            print dn
+            print d
+            #stop
+            d_cmor_axis[dn] = cmor.axis(**d)
+            axis_ids += [ d_cmor_axis[dn] ]
 
     # needed in case a null comment was cast to a string:
     if ccccomment == "None": ccccomment = None

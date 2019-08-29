@@ -538,6 +538,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
 
                 ,   'dimensions'    : str(row['dimensions'])
                 ,   'frequency'     : str(row['frequency'])
+                ,   'optdeck'       : optdeck
 
                 ,   'user_f'        : str(user_f)
                 ,   'ccchistory'    : str(row['CCCma optional deck'])
