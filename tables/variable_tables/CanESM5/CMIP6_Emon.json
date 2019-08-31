@@ -4877,7 +4877,7 @@
     "CCCma TS var name": "MDTI SUNL", 
     "CCCma diag file": "gp", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "cospmask_refftau", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 

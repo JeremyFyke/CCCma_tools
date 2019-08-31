@@ -842,6 +842,8 @@ def agcm_to_cmor(
     lb = []
     lb.append(      dimensions  == 'longitude latitude plev7c tau time' \
                 and optdeck     == 'cospmask_prestau_v2' )
+    lb.append(      dimensions  == 'longitude latitude effectRadIc tau time' \
+                and optdeck     == 'cospmask_refftau' )
     if any(lb):
         sort_vars=False
         msg('Setting sort_vars=False for variable {}_{} with dimensions=\'{}\''\
@@ -915,7 +917,7 @@ def agcm_to_cmor(
         lw += ['total no. of variables available: ' + str(nv_tot)]
         lw += ['='*50]
         msg('\n'.join(lw))
-        
+
     ###########################################################################
     # Create a dict holding all the variables in the file.
     l_varname = [v.varname for v in lv]
@@ -1632,6 +1634,17 @@ def agcm_to_cmor(
         dn = 'tau'
         d_axis_dims.update({dn : d_coord[dn]['axis']})
         set_grid = {'tau' : 'tau', 'level' : 'plev7c'}
+
+    elif (  dimensions  == 'longitude latitude effectRadIc tau time' \
+        and optdeck     == 'cospmask_refftau' ):
+        expand_dim = {
+            'level'     : ['effectRadIc', 'tau'] # order here corresponds to the order given in the ccc file
+        }
+        new_dim_size = {'effectRadIc' : 6, 'tau' : 7}
+        d_coord['tau']['axis'] = 'tau' # prevent more than one axis named '' (axis names cannot be repeated)
+        for dn in ['effectRadIc', 'tau']:
+            d_axis_dims.update({dn : d_coord[dn]['axis']})
+        set_grid = {'effectRadIc' : 'effectRadIc', 'tau' : 'tau', 'level' : None}
         
     elif (  dimensions  == 'longitude latitude sza5 time' \
         and optdeck     == 'cospmask_parasolrefl' ):
@@ -1646,7 +1659,7 @@ def agcm_to_cmor(
             shp_new_dims = [new_dim_size[ndn] for ndn in new_dims]
             assert ad.shape[dim] == np.prod(shp_new_dims)
 
-            show_shapes = True
+            show_shapes = not True
             if show_shapes:
                 print dims
                 print ad.shape
@@ -1680,8 +1693,8 @@ def agcm_to_cmor(
 
             # add comments explain how it works
 
-    ###########################################################################
-    def set_req_grid(dv, gn, gn_req, remove_grid=''):
+    ###########################################################################    
+    def set_req_grid(dv, gn, gn_req):
         '''In dict 'dv', set grid 'gn' to have the array,units,etc of 
         requested grid 'gn_req'.
         
@@ -1692,17 +1705,10 @@ def agcm_to_cmor(
         output) as well as any optional deck that's applied to the time series
         file.
         '''
-        if remove_grid in dv:
-            l = ['', '_bnds', '_units', '_type']
-            for s in l:
-                p = remove_grid + s
-                if p in dv: 
-                    dv.pop(p)
-                    
         d_coord = d_table['CMIP6_coordinate']['axis_entry']
         # (This function is defined here, within agcm_to_cmor(), because
-        # it requires d_table in its scope. Also it's only used at this point
-        # in the code, so it's convenient to have the code right here.)
+        # it requires d_table in its scope. Also it's only used at this point,
+        # so it's convenient to have the code for it right here.)
         assert gn_req in d_coord, 'Unknown coordinate grid: ' + gn_req
         assert gn not in dv, 'Grid {0} already exists in the ccc file - should it be replaced?'.format(gn)
         dg = d_coord[gn_req]
@@ -1729,6 +1735,14 @@ def agcm_to_cmor(
             dv.update({
                 gn + '_bnds'    : gr_bnds,
             })
+    def remove_dv_grid(dv, gn):
+        '''Remove grid info for grid 'gn' from dict 'dv'.'''
+        if gn in dv:
+            l = ['', '_bnds', '_units', '_type']
+            for s in l:
+                p = gn + s
+                if p in dv: 
+                    dv.pop(p)
     ###########################################################################
     
     if replace_dim is not None:
@@ -1737,13 +1751,13 @@ def agcm_to_cmor(
             dim = dims.index(dn)
             dims[dim] = dn_req
 
-            set_req_grid(dv, dn_req, dn_req, remove_grid=dn)
+            remove_dv_grid(dv, dn)
+            set_req_grid(dv, dn_req, dn_req)
             
-            print
-            print dv.keys()
-            print dims
-            
-            show_field_info(dv) # testing
+            #print
+            #print dv.keys()
+            #print dims
+            #show_field_info(dv) # testing
 
 
     if set_grid is not None:
@@ -1752,14 +1766,19 @@ def agcm_to_cmor(
             # gn_req = name of the requested grid in the CMIP6 CV (aka data
             # request, aka CMIP6_*.json files)
 
-            print
-            print gn
-            if gn in dv:
-                for s in ['', '_units', '_type']:
-                    print dv[gn + s]
+            if not True:
+                print
+                print gn
+                if gn in dv:
+                    for s in ['', '_units', '_type']:
+                        print dv[gn + s]
 
             gn_req = set_grid[gn]
-            if gn_req in d_levs_req:
+            if gn_req is None:
+                # Setting gn_req=None indicates that info for this grid
+                # should be removed.
+                remove_dv_grid(dv, gn)
+            elif gn_req in d_levs_req:
                 dg = d_levs_req[gn_req]
                 dv.update({
                     'level'         : dg['levels'],
@@ -1770,10 +1789,6 @@ def agcm_to_cmor(
                     dv['level_bnds'] = dg['bnds']
             else:
                 set_req_grid(dv, gn, gn_req)
-
-        print dv.keys()
-        print dv['level']
-        print dv['tau']
 
     # Some code below assumes that the levels dimension is array index=2.
     # Ensure that this remains the case. (The reason to check is that it's
@@ -1792,6 +1807,15 @@ def agcm_to_cmor(
             # Keep 'dims' order consistent with 'ad' shape
             dims[dim] = dims[dim_lev]
             dims[dim_lev] = dn
+     
+
+    if not True:
+        print dv.keys()
+        if 'level' in dv: print dv['level']
+        #stop
+        if 'tau' in dv:  dv['tau']
+        show_field_info(dv)
+        stop
 
     # Check again, after doing any array shape manipulations, that data
     # array dimensions remain consistent with 'dims'.
@@ -1825,6 +1849,13 @@ def agcm_to_cmor(
         if dn in model_levels_req: ax = 'Z'
         else: ax = str(d_coord[dn]['axis'])
         axis_dims_req += [ax]
+ 
+    if not True:       
+        print dims
+        print dims_req
+        print axis_dims
+        print axis_dims_req
+        
     assert axis_dims == chksme(axis_dims), \
         'axis_dims should have no repeated dimensions'
     assert axis_dims_req == chksme(axis_dims_req), \
@@ -1885,7 +1916,7 @@ def agcm_to_cmor(
     ps = None
     ps_dims = None
 
-    if True:
+    if not True:
         print
         print dims
         print ad.shape
@@ -1901,7 +1932,7 @@ def agcm_to_cmor(
     # Define CMOR dimensions where necessary.
     for dim,dn in enumerate(dims):
 
-        print ' '*50, dim, dn
+        #print ' '*50, dim, dn
 
         g = dv[dn]
         # g = grid for this dimension from the ccc file
