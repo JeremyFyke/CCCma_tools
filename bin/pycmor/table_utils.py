@@ -332,7 +332,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             incl_excl_by = ['Experiment ID', 'Activity ID']
 
             if row['Include only for'] and row['Include only for'].strip():
-                include_for = row['Include only for'].strip().split(',')
+                include_for = [ entry.strip() for entry in row['Include only for'].split(',') ]
                 if all([ not expdict[runid][idntfr] in include_for for idntfr in incl_excl_by]):
                     logtxt  = "'Include only' clause found for {} in {} variable table,\n ".format(var,cmor_table)
                     logtxt += "and the experiment/activity ID for {} isn't included in the given list.. skipping conversion\n\n".format(runid)
@@ -340,7 +340,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                     continue
 
             if row['Exclude for'] and row['Exclude for'].strip():
-                exclude_for = row['Exclude for'].strip().split(',')
+                exclude_for = [ entry.strip() for entry in row['Exclude for'].split(',') ]
                 if any([expdict[runid][idntfr] in exclude_for for idntfr in incl_excl_by]):
                     logtxt  = "'Exclude for experiments' clause found for {} in {} variable table,\n".format(var,cmor_table)
                     logtxt += "and experiment/activity ID for {} found in given list.. skipping conversion \n\n".format(runid)

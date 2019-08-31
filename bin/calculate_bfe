@@ -24,7 +24,7 @@ access  phyfe ${pfx}_${inp1}.nc
 access  phy2fe ${pfx}_${inp2}.nc
 # sum two phytoplankton fractions and convert to mol m^-3
 cdo add phyfe phy2fe phy0
-cdo mul,1e-9 phy0 phy
+cdo mulc,1e-9 phy0 phy
 release phyfe phy2fe
 
 access  zoo ${pfx}_${inp3}.nc
