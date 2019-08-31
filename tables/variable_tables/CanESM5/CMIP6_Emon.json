@@ -38,7 +38,7 @@
     "experiments": "  abrupt-4xCO2 (PMIP:1), amip (PMIP:1), 1pctCO2 (PMIP:1), historical (PMIP:1), piControl (PMIP:1)"
   }, 
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_15Aug2019_23h51m31sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_31Aug2019_05h44m00sUTC.xlsx", 
     "MIP table": "Emon"
   }, 
   "c13Land": {
@@ -1571,7 +1571,7 @@
     "CCCma TS var name": "MST1 MST2 SUNL", 
     "CCCma diag file": "gp", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "cospmask_misr_alt_tau", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -4915,7 +4915,7 @@
     "CCCma TS var name": "MDTL SUNL", 
     "CCCma diag file": "gp", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "cospmask_refftau", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
