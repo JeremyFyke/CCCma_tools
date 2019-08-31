@@ -369,6 +369,7 @@ if [ x$this_mach = "xhare" -o x$this_mach = "xbrooks" ]; then
       [[ -z "$curr_prgenv" ]] && { echo "Unable to identify the current programming environment."; exit 1; }
       if [[ "$curr_prgenv" != "intel" ]]; then
         module swap PrgEnv-$curr_prgenv PrgEnv-intel
+        module load cray-mpich
       fi
       if [ $build_coupler -eq 1 ] ; then
         module load cray-hdf5
@@ -501,6 +502,7 @@ if [ $build_agcm -eq 1 ]; then
   canam_exec=${canam_exec:-mc_${runid}_${year_restart}_m${mon_restart}_ab}
   pushd $AGCMSRC/build;
   sed 's/cpp1/!/' $cppdefs_file > cppdef_config.h
+  sed 's/cpp1/!/' $canesm_root/CONFIG/ESM/cppdefs/cppdefs_diag_default >> cppdef_config.h
   ln -s $canesm_root/CONFIG/ESM/cppdefs/cppdef_sizes.h .
   ln -s $CPLRSRC/src/drivers/cpl_cppdefs .
   make AGCM_EXE=$canam_exec
@@ -625,7 +627,8 @@ if [ $create_makefile_only -ne 1 ]; then
   [[ $verbose > 0 ]] && echo "build-exe: make_opts: $make_opts"
   echo " "  >> $build_info
   echo "make command: make $make_opts "  >> $build_info
-  ln -s $cppdefs_file cppdef_config.h
+  rm -f cppdef_config.h
+  sed 's/cpp1/!/' $cppdefs_file > cppdef_config.h
   time env modver='' make $make_opts 2>make-err >make-out
   if [ $? -ne 0 ]; then
     # Always keep the build directory when make fails
