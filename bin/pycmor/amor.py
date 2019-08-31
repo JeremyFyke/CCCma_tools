@@ -844,6 +844,8 @@ def agcm_to_cmor(
                 and optdeck     == 'cospmask_prestau_v2' )
     lb.append(      dimensions  == 'longitude latitude effectRadIc tau time' \
                 and optdeck     == 'cospmask_refftau' )
+    lb.append(      dimensions  == 'longitude latitude effectRadLi tau time' \
+                and optdeck     == 'cospmask_refftau' )
     if any(lb):
         sort_vars=False
         msg('Setting sort_vars=False for variable {}_{} with dimensions=\'{}\''\
@@ -1645,6 +1647,17 @@ def agcm_to_cmor(
         for dn in ['effectRadIc', 'tau']:
             d_axis_dims.update({dn : d_coord[dn]['axis']})
         set_grid = {'effectRadIc' : 'effectRadIc', 'tau' : 'tau', 'level' : None}
+
+    elif (  dimensions  == 'longitude latitude effectRadLi tau time' \
+        and optdeck     == 'cospmask_refftau' ):
+        expand_dim = {
+            'level'     : ['effectRadLi', 'tau'] # order here corresponds to the order given in the ccc file
+        }
+        new_dim_size = {'effectRadLi' : 6, 'tau' : 7}
+        d_coord['tau']['axis'] = 'tau' # prevent more than one axis named '' (axis names cannot be repeated)
+        for dn in ['effectRadLi', 'tau']:
+            d_axis_dims.update({dn : d_coord[dn]['axis']})
+        set_grid = {'effectRadLi' : 'effectRadLi', 'tau' : 'tau', 'level' : None}
         
     elif (  dimensions  == 'longitude latitude sza5 time' \
         and optdeck     == 'cospmask_parasolrefl' ):
