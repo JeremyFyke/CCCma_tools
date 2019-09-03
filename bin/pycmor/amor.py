@@ -1002,12 +1002,12 @@ def agcm_to_cmor(
         # ibuf['KIND']: a rare example of metadata in ccc files
         if ibuf['KIND'] in ['GRID']: 
             # 2D horizontal field
-            assert len(a.shape) == 2
+            assert len(a.shape) == 2, 'Unexpected array shape for horizontal field'
             nlat = a.shape[0]
             nlon = a.shape[1]
         elif ibuf['KIND'] in ['ZONL']: 
             # zonal-mean field (i.e. average over longitude)
-            assert len(a.shape) == 1
+            assert len(a.shape) == 1, 'Unexpected array shape for zonal-mean field'
             nlat = a.shape[0]
             nlon = 1
         else:
@@ -1027,7 +1027,7 @@ def agcm_to_cmor(
             for k in range(ntim):
                 b = v.load_field(k,m) 
                 if len(b.shape) == 1: b.shape = (b.shape[0], 1)
-                assert b.shape == (nlat, nlon)
+                assert b.shape == (nlat, nlon), 'Wrong shape for lat,lon array'
                 a[:,:,m,k] = b
                 
         # Ensure all the nan values were overwritten with data from the file
@@ -2139,6 +2139,8 @@ def agcm_to_cmor(
                     assert gr_type in ['pressure']
                 elif gr_units in ['Pa'] and dv['level_units'] in ['Pa']:
                     pass
+                elif gr_units in ['m'] and dv['level_units'] in ['m']:
+                    pass
                 else:
                     raise Exception('Unknown units for vertical levels.'\
                         + ' Requested: {}, units in ccc file: {}'\
@@ -2213,6 +2215,15 @@ def agcm_to_cmor(
                 # Replace levels grid from ccc file with the requested levels
                 g = gr
                 del b, gr
+                
+                # Do these levels require bounds?
+                if 'bnds' in d_levs_req[level_set]:
+                    b = d_levs_req[level_set]['bnds']
+                    if 'level_bnds' in dv:
+                        # If level bounds are already present in dv, check that
+                        # these are consistent with the requested bounds.
+                        assert np.all(b == dv['level_bnds']), 'Inconsistent levels bounds'
+                    dv['level_bnds'] = b
 
                 d = {
                     'table_entry'   : level_set
