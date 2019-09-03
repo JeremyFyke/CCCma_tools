@@ -38,7 +38,7 @@
     "experiments": "  abrupt-4xCO2 (PMIP:1), amip (PMIP:1), 1pctCO2 (PMIP:1), historical (PMIP:1), piControl (PMIP:1)"
   }, 
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_31Aug2019_05h44m01sUTC.xlsx output_variables_dreq01.00.29__BACKUP_31Aug2019_05h44m00sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_03Sep2019_20h04m43sUTC.xlsx output_variables_dreq01.00.29__BACKUP_03Sep2019_20h04m42sUTC.xlsx", 
     "MIP table": "Emon"
   }, 
   "c13Land": {
@@ -1265,7 +1265,7 @@
     "CCCma hist var names": "CIPP CIPM", 
     "CCCma hist var frequency": "ISRAD", 
     "CCCma TS var name": "CIPP CIPM", 
-    "CCCma diag file": null, 
+    "CCCma diag file": "gp", 
     "CCCma units": null, 
     "CCCma optional deck": "cospmask", 
     "CCCma comment": null, 
@@ -1303,7 +1303,7 @@
     "CCCma hist var names": "CLPP CLPM", 
     "CCCma hist var frequency": "ISRAD", 
     "CCCma TS var name": "CLPP CLPM", 
-    "CCCma diag file": null, 
+    "CCCma diag file": "gp", 
     "CCCma units": null, 
     "CCCma optional deck": "cospmask", 
     "CCCma comment": null, 
