@@ -9,9 +9,9 @@ set -a
  runid="runid"; year="yyyy"; year_rtdiag_start="yyyy"; month_rtdiag_start="mm"; crawork="crawork";
 
  # pycmor settings
- pycmor_cmmt="pycmor"; pycmor_repo="git@gitlab.science.gc.ca:CanESM/ncconv.git";
- pycmor_env="/home/scrd104/.conda/envs/CMOR"; pycmor_exptab="cmip6_experiments/cmip6_experiment.txt";
- pycmor_tabs2conv="Amon Omon"
+ ncconv_cmmt=""; pycmor_env="/home/scrd104/.conda/envs/CMOR"; 
+ ncconv_exptab_repo="git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git";
+ ncconv_exptab="${CCRNSRC}/cmip6_experiments/cmip6_experiment.txt"; ncconv_tabs2conv="Amon Omon"
  conda_path="/home/ords/crd/ccrn/scrd104/miniconda3/bin"
 
  # experiment info
@@ -38,44 +38,84 @@ cat > Execute_Script <<'end_of_script'
 # Add job specific functions, definitions etc
   : ; . local_defs
 
-# get pycmor repo and checkout desired commit - we could potentially do the cloning in adv-setup
-  ssh $TRUEHOST "cd `pwd` ; git clone --recursive $pycmor_repo"
-  cd ncconv
-  git checkout $pycmor_cmmt
-
+#==============================================
 # set up conda and activate desired environment
+#==============================================
   # get conda binaries
   export PATH=${conda_path}:$PATH
 
   # activate pycmor environment
   source activate ${pycmor_env}
 
-# setup working directory, nav. into it, and setup conversion env
+  # get NCCONV directory
+  NCCONV_DIR=${CCRNSRC}/ncconv
+
+#==================================================
+# setup working directory, and setup conversion env
+#==================================================
+
+  # If specified by the user, checkout a specific branch/commit of pycmor,
+  # else leave it as the set commit
+  echo $(pwd)
+  [ -z "$ncconv_cmmt" ] || $(cd $NCCONV_DIR && git checkout $ncconv_cmmt)
+  echo $(pwd)
+
   # setup directory
-  bin/pycmor/config-pycmor
+  ${NCCONV_DIR}/pycmor/config-pycmor
 
   # navigate into working directory and setup additional path considerations
-  cd wrk01
+  cd netcdfconv
   . path_export.sh
 
-# set entry in experiments table
-  # build entry
-  # NOTE: May need to add consideration for this entry being committed/pushed.
-  #       An option could be to only commit/push official CMIP runs, according to 
-  #       CANESM_CMIP.
-  exptab_entry="| $runid | $activity_id | $source_id | $experiment_id | $subexperiment_id "
-  exptab_entry=${exptab_entry}"| $rip_number | | $parent_runid | $branch_time_in_parent "
-  exptab_entry=${exptab_entry}"| $branch_time_in_child | ${start_time%:*}:${stop_time%:*} | $USER | hall${HALLN} | | |"
-  
-  # enter into experiment table
-  echo $exptab_entry >> $pycmor_exptab
+#=========================================
+# set entry in experiments table if needed
+#=========================================
+  BRANCH_EXISTS=0
+  EXPTAB_DIR=$(dirname $ncconv_exptab)
+  EXPTAB_FILENAME=$(basename $ncconv_exptab)
 
-# run pycmor
-  pycmor.py -L -r $runid -t "$pycmor_tabs2conv" -d $NCCONV_DIR/tables/variable_tables -k ${year}01_${year}12 >> conv.log 2>&1
+  # clone experiment table repo, if necessary
+  [ -d "$EXPTAB_DIR" ] || git clone --branch master --single-branch $ncconv_exptab_repo $EXPTAB_DIR 
+  cd $EXPTAB_DIR
 
-# handle filenames
-  tar -czf ${runid}_${year}_netcdf.tar.gz output/
-  save ${runid}_${year}_netcdf.tar.gz ${runid}_${year}_netcdf.tar.gz 
+  # check if a branch has already been made for this runid
+  git show-ref --verify --quiet refs/heads/${runid} && BRANCH_EXISTS=1
+
+  # if not, add branch with a new entry in the table
+  if [ "$BRANCH_EXISTS" -eq "0" ]; then
+    # create new branch
+    git branch -b $runid
+
+    # build entry
+    exptab_entry="| $runid | $activity_id | $source_id | $experiment_id | $subexperiment_id "
+    exptab_entry=${exptab_entry}"| $rip_number | | $parent_runid | $branch_time_in_parent "
+    exptab_entry=${exptab_entry}"| $branch_time_in_child | ${start_time%:*}:${stop_time%:*} | $USER | hall${HALLN} | | |"
+      
+    # enter into experiment table
+    echo $exptab_entry >> $EXPTAB_FILENAME
+
+    # add/commit
+    git add $EXPTAB_FILENAME
+    git commit -m "added experiment entry for $runid in $EXPTAB_FILENAME"
+  fi
+
+  cd -
+
+#=================
+#   run pycmor
+#=================
+  pycmor.py -L --exptable "$ncconv_exptab" -r $runid -t "$pycmor_tabs2conv" -d $NCCONV_DIR/tables/variable_tables -k ${year}01_${year}12 >> conv.log 2>&1
+
+#====================
+#   handle output
+#====================
+
+  # sync output directory, on $RUNPATH
+  rsync -avz output/ ${RUNPATH}/nc_output
+
+  # tar up individual year, and save it 
+  tar -czf ${runid}_${year}_nc_output.tar.gz output/
+  save ${runid}_${year}_nc_output.tar.gz ${runid}_${year}_nc_output.tar.gz 
 
 end_of_script
 
