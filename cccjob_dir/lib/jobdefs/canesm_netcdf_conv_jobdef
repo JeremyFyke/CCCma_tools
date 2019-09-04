@@ -12,12 +12,15 @@ set -a
  ncconv_cmmt=""; pycmor_env="/home/scrd104/.conda/envs/CMOR"; 
  ncconv_exptab_repo="git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git";
  ncconv_exptab="${CCRNSRC}/cmip6_experiments/cmip6_experiment.txt"; ncconv_tabs2conv="Amon Omon"
- conda_path="/home/ords/crd/ccrn/scrd104/miniconda3/bin"
+ conda_path="/home/ords/crd/ccrn/scrd104/miniconda3/bin";
 
  # experiment info
  source_id="CanESM5"; activity_id="CMIP"; experiment_id="piControl"; subexperiment_id="none";
  rip_number="r1i1p2f1"; branch_time_in_parent="5001:01:01:00"; branch_time_in_child="5001:01:01:00"; 
  parent_runid="parent_runid"; start_time="yyyy"; stop_time="yyyy";
+
+ # dump/del settings
+ with_dump_nc=1; with_del_nc=1;
 
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}";
  lopgm="lopgm"; stime="3600"; memory1="8000mb";
@@ -113,9 +116,7 @@ cat > Execute_Script <<'end_of_script'
   # sync output directory, on $RUNPATH
   rsync -avz output/ ${RUNPATH}/nc_output
 
-  # tar up individual year, and save it 
-  tar -czf ${runid}_${year}_nc_output.tar.gz output/
-  save ${runid}_${year}_nc_output.tar.gz ${runid}_${year}_nc_output.tar.gz 
+  # ARCHIVE/DELETE
 
 end_of_script
 
