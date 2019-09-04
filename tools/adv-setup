@@ -209,6 +209,12 @@ CANTOOLS_SHA1=`git rev-parse HEAD`
 
 cd $CCRNSRC
 
+# TEMPORARY : clone down pycmor for nc conversion -> SHOULD BE ADDED AS SUBMODULE SOMEWHERE
+git clone --recursive git@gitlab.science.gc.ca:CanESM/ncconv.git
+cd ncconv
+NCCONV_SHA1=`git rev-parse HEAD`
+cd $CCRNSRC
+
 # The section below creates the environment files to be sourced to get access to all the above.
 # Basically, this sets up the "CCCma environment", but using the specific code just
 # extracted from git, not something random on disk.
@@ -339,6 +345,7 @@ echo 'CanDIAG:' $CANDIAG_SHA1 >> .setup-canesm.log
 echo 'CanCPL:' $CANCPL_SHA1 >> .setup-canesm.log
 echo 'CanNEMO:' $CANNEMO_SHA1 >> .setup-canesm.log
 echo 'CCCma_tools:' $CANTOOLS_SHA1 >> .setup-canesm.log
+echo 'NCCONV:' $NCCONV_SHA1 >> .setup-canesm.log
 if [ ! -z "$CANESM_DFFSFX" ]; then
     echo "CanESM DFF suffix:" $CANESM_DFFSFX >> .setup-canesm.log
 fi
