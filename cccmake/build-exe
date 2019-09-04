@@ -341,7 +341,10 @@ echo "   User: $(whoami)" >> $build_info
 # The variables in this file will be defined 1 per line with each line of the form
 #    var = value
 # The value may be empty if the variable is defined but has a NULL value
-
+export build_agcm
+export build_coupler
+echo build_agcm=$build_agcm
+echo build_coupler=$build_coupler
 cccmf model_job=$model_job parmsub_file=parmsub_parameters
 [ -s parmsub_parameters ] || bail "Unable to create parmsub parameters file"
 # Define a list of variable names to be extracted from the model job string, if present therein
@@ -457,7 +460,8 @@ if [ x$this_mach = "xbanting" -o x$this_mach = "xdaley" ]; then
 	export FOR_IGNORE_EXCEPTIONS=true
       fi
       if [ $build_agcm -eq 1 ] ; then
-        module load cray-netcdf
+        # module load cray-netcdf
+	module unload cray-libsci # unload libsci which is in conflict with -mkl
       fi
 
       # These are used for the NEMO build
@@ -472,9 +476,9 @@ if [ x$this_mach = "xbanting" -o x$this_mach = "xdaley" ]; then
 #     OPT='-openmp -list -traceback -O1 -init=arrays -init=zero -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads'
 #     OPT='-openmp -list -traceback -O3                         -fp-model precise -assume buffered_stdout,protect_parens -convert big_endian -threads -xCORE-AVX2'
       if [ $build_agcm -eq 1 -a $build_agcm_32bit -eq 1 ]; then
-	OPT='-openmp -list -traceback -O2 -mp1  -static-intel -assume buffered_stdout,protect_parens -convert big_endian -threads -xSKYLAKE-AVX512'
+	OPT='-openmp -list -traceback -O2 -mp1  -static-intel -assume buffered_stdout,protect_parens -convert big_endian -threads -mkl -axSKYLAKE-AVX512'
       else
-	OPT='-openmp -list -traceback -O3       -static-intel -assume buffered_stdout,protect_parens -convert big_endian -threads -xSKYLAKE-AVX512'
+	OPT='-openmp -list -traceback -O3       -static-intel -assume buffered_stdout,protect_parens -convert big_endian -threads      -axSKYLAKE-AVX512'
       fi
 #     DBG='-g'
       DBG='  '

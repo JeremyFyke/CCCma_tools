@@ -49,6 +49,14 @@ use Sys::Hostname;
 my $host = hostname();
 $host =~ s/^(.*?)\..*$/$1/;
 
+# Build component switches
+my $build_agcm = "0";
+my $build_coupler = "0";
+$build_agcm = $ENV{build_agcm};
+$build_coupler = $ENV{build_coupler};
+print "build_agcm = $build_agcm\n";
+print "build_coupler = $build_coupler\n";
+
 # Define a local variable to indicate the root dir of the CCRN source tree
 my $CCRNSRC = "";
 if ( $ENV{CCRNSRC} ) {
@@ -3214,6 +3222,10 @@ sub write_makefile {
   print MAKEFILE "# Makefile to compile:\n#    ",join("\n#    ",@flist),"\n";
   print MAKEFILE "\n# *** Requires GNU make ***\n\n";
 
+  # Build components
+  print MAKEFILE "build_agcm := ",$build_agcm,"\n";
+  print MAKEFILE "build_coupler := ",$build_coupler,"\n";
+
   print MAKEFILE << 'EOF_MAKFILE';
 
 # Define a string to append to file names etc
@@ -3822,6 +3834,17 @@ EOF_MAKFILE
   print MAKEFILE "LIBS := $LIBS\n";
   print MAKEFILE "INCS := $INCS\n\n";
 
+  if ( $build_coupler == 1)  {
+  print MAKEFILE << 'EOF_MAKFILE';
+ifdef ESMF_INCS
+  override INCS := $(INCS) $(ESMF_INCS)
+endif
+ifdef ESMF_LIBS
+  override LIBS := $(LIBS) $(ESMF_LIBS)
+endif
+EOF_MAKFILE
+  }
+  
   print MAKEFILE << 'EOF_MAKFILE';
 
 ifdef NETCDF_INCS
@@ -3829,13 +3852,6 @@ ifdef NETCDF_INCS
 endif
 ifdef NETCDF_LIBS
   override LIBS := $(LIBS) $(NETCDF_LIBS)
-endif
-
-ifdef ESMF_INCS
-  override INCS := $(INCS) $(ESMF_INCS)
-endif
-ifdef ESMF_LIBS
-  override LIBS := $(LIBS) $(ESMF_LIBS)
 endif
 
 ifndef FIXED
