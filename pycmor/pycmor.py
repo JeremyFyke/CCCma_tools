@@ -50,6 +50,8 @@ parser.add_argument("-v", "--default_version", type=str, default='default_versio
                         help="Final component of output path, indicating the version of the data")
 parser.add_argument("-n", "--new_version", type=str, default='',
                         help="Alternate version string to use for retracted variables")
+parser.add_argument("--exptable", type=str, default='cmip6_experiments/cmip6_experiment.txt',
+                        help="path to experiment table (Defaults to cmip6_experiments/cmip6_experiment.txt)")
 parser.add_argument("--prod", action='store_true', default=False, 
                         help=("make pycmor run conversion if 'production' mode. As of 2019-03-04, this only controls the presence "+
                               " a disclaimer in the resulting meta data."))
@@ -91,7 +93,7 @@ for tab in ctable_list:
                             use_cmorvar_logfile=args.use_cmorvar_logs, check_deltas=args.check_deltas,
                             test_compliance=args.test_compliance, production=args.prod,
                             outpath=args.outpath, default_version=args.default_version, new_version=args.new_version,
-                            no_exclusions=args.no_exclusions)
+                            no_exclusions=args.no_exclusions,exptable=args.exptable)
     except Exception as exc:
         print("Exception occured when converting variable table {} \n Error output:".format(tab)) 
         print(traceback.format_exc())
