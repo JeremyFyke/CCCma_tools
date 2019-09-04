@@ -846,6 +846,12 @@ def agcm_to_cmor(
                 and optdeck     == 'cospmask_refftau' )
     lb.append(      dimensions  == 'longitude latitude effectRadLi tau time' \
                 and optdeck     == 'cospmask_refftau' )
+    lb.append(      dimensions  == 'longitude latitude alt16 tau time' \
+                and optdeck     == 'cospmask_misr_alt_tau' )
+    # template for a new case
+    #lb.append(      dimensions  == '' \
+    #            and optdeck     == '' )
+
     if any(lb):
         sort_vars=False
         msg('Setting sort_vars=False for variable {}_{} with dimensions=\'{}\''\
@@ -897,7 +903,8 @@ def agcm_to_cmor(
 
             # n_max = max number of horizontal fields for which to show info
             #n_max = 40 
-            n_max = len(v.levels)
+            #n_max = len(v.levels)
+            n_max = 11
 
             for k, t in enumerate(v.timesteps):
                 for m, lev in enumerate(v.levels):
@@ -1630,7 +1637,7 @@ def agcm_to_cmor(
     if   (  dimensions  == 'longitude latitude plev7c tau time' \
             and optdeck == 'cospmask_prestau_v2' ):
         expand_dim = {
-            'level'     : ['tau', 'level'] # order here corresponds to the order given in the ccc file
+            'level'     : ['tau', 'level'] # order here corresponds to the order given in the ccc file (use ggstat to find out)
         }
         new_dim_size = {'tau' : 7, 'level' : 7}
         dn = 'tau'
@@ -1640,7 +1647,7 @@ def agcm_to_cmor(
     elif (  dimensions  == 'longitude latitude effectRadIc tau time' \
         and optdeck     == 'cospmask_refftau' ):
         expand_dim = {
-            'level'     : ['effectRadIc', 'tau'] # order here corresponds to the order given in the ccc file
+            'level'     : ['effectRadIc', 'tau'] # order here corresponds to the order given in the ccc file (use ggstat to find out)
         }
         new_dim_size = {'effectRadIc' : 6, 'tau' : 7}
         d_coord['tau']['axis'] = 'tau' # prevent more than one axis named '' (axis names cannot be repeated)
@@ -1651,7 +1658,7 @@ def agcm_to_cmor(
     elif (  dimensions  == 'longitude latitude effectRadLi tau time' \
         and optdeck     == 'cospmask_refftau' ):
         expand_dim = {
-            'level'     : ['effectRadLi', 'tau'] # order here corresponds to the order given in the ccc file
+            'level'     : ['effectRadLi', 'tau'] # order here corresponds to the order given in the ccc file (use ggstat to find out)
         }
         new_dim_size = {'effectRadLi' : 6, 'tau' : 7}
         d_coord['tau']['axis'] = 'tau' # prevent more than one axis named '' (axis names cannot be repeated)
@@ -1664,6 +1671,17 @@ def agcm_to_cmor(
         dn = 'sza5'
         replace_dim = {'level' : dn}
         d_axis_dims.update({dn : d_coord[dn]['axis']})
+
+    elif (  dimensions  == 'longitude latitude alt16 tau time' \
+        and optdeck     == 'cospmask_misr_alt_tau' ):
+        expand_dim = {
+            'level'     : ['level', 'tau'] # order here corresponds to the order given in the ccc file (use ggstat to find out)
+        }
+        new_dim_size = {'level' : 16, 'tau' : 7}
+        dn = 'tau'
+        d_axis_dims.update({dn : d_coord[dn]['axis']})
+        set_grid = {'tau' : 'tau', 'level' : 'alt16'}
+
 
     if expand_dim is not None:
         for dn in expand_dim:
