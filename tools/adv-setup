@@ -307,13 +307,6 @@ sed -i "s/^production=.*/production=${CANESM_CMIP}/g" ${WRK_DIR}/canesm.cfg
 # in plotmix_job
 sed -i -e "s/runid=runid;/runid=${CANESM_RUNID};/" -e "s/username=username;/username=$NAME;/" -e "s/user=USER;/user=$USER;/" ${WRK_DIR}/plotmix_job_${CANESM_RUNID}
 
-# in save_restart_files
-if [ "$rs_script" -eq "1" ]; then
-  sed -i "s/runid_out=.*/runid_out=${CANESM_RUNID}/g" ${WRK_DIR}/save_restart_files_${CANESM_RUNID}
-fi
-
-sed -i "s/runid_out=.*/runid_out=${CANESM_RUNID}/g" ${WRK_DIR}/tapeload_rs_${CANESM_RUNID}
-
 # Create post_jobs directory in $CCRNSRC and link it to $WRK_DIR
 mkdir -p $CCRNSRC/post_jobs
 rm -f $WRK_DIR/post_jobs
