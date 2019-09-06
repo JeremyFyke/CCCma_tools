@@ -9,10 +9,9 @@ set -a
  runid="runid"; year="yyyy"; year_rtdiag_start="yyyy"; month_rtdiag_start="mm"; crawork="crawork";
 
  # pycmor settings
- ncconv_cmmt=""; pycmor_env="/home/scrd104/.conda/envs/CMOR"; 
+ ncconv_cmmt=""; pycmor_env="CMOR"; 
  ncconv_exptab_repo="git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git";
  ncconv_exptab="${CCRNSRC}/cmip6_experiments/cmip6_experiment.txt"; ncconv_tabs2conv="Amon Omon"
- conda_path="/home/ords/crd/ccrn/scrd104/miniconda3/bin";
 
  # experiment info
  source_id="CanESM5"; activity_id="CMIP"; experiment_id="piControl"; subexperiment_id="none";
@@ -41,12 +40,9 @@ cat > Execute_Script <<'end_of_script'
 # Add job specific functions, definitions etc
   : ; . local_defs
 
-#==============================================
-# set up conda and activate desired environment
-#==============================================
-  # get conda binaries
-  export PATH=${conda_path}:$PATH
-
+#====================
+# set up environment
+#====================
   # activate pycmor environment
   source activate ${pycmor_env}
 
@@ -64,7 +60,7 @@ cat > Execute_Script <<'end_of_script'
   echo $(pwd)
 
   # setup directory
-  ${NCCONV_DIR}/pycmor/config-pycmor
+  ${NCCONV_DIR}/pycmor/config-pycmor 
 
   # navigate into working directory and setup additional path considerations
   cd netcdfconv
@@ -87,7 +83,7 @@ cat > Execute_Script <<'end_of_script'
   # if not, add branch with a new entry in the table
   if [ "$BRANCH_EXISTS" -eq "0" ]; then
     # create new branch
-    git branch -b $runid
+    git branch -b $runid    # BUG
 
     # build entry
     exptab_entry="| $runid | $activity_id | $source_id | $experiment_id | $subexperiment_id "
@@ -113,10 +109,11 @@ cat > Execute_Script <<'end_of_script'
 #   handle output
 #====================
 
+  # ARCHIVE
+
+  # STORE
   # sync output directory, on $RUNPATH
   rsync -avz output/ ${RUNPATH}/nc_output
-
-  # ARCHIVE/DELETE
 
 end_of_script
 
