@@ -848,6 +848,14 @@ def agcm_to_cmor(
                 and optdeck     == 'cospmask_refftau' )
     lb.append(      dimensions  == 'longitude latitude alt16 tau time' \
                 and optdeck     == 'cospmask_misr_alt_tau' )
+
+    # placeholders (3sep.19) - no model output for these vars yet
+    lb.append(      dimensions  == 'longitude latitude alt40 dbze time' \
+                and optdeck     == 'PLACEHOLDER' )  # will be for cfadDbze94_Emon
+    lb.append(      dimensions  == 'longitude latitude alt40 scatratio time' \
+                and optdeck     == 'PLACEHOLDER' ) # will be cfadLidarsr532_Emon
+
+
     # template for a new case
     #lb.append(      dimensions  == '' \
     #            and optdeck     == '' )
@@ -1006,15 +1014,37 @@ def agcm_to_cmor(
     for v in lv:
         ibuf = v.load_ibuf(0,0)
         a = v.load_field(0,0)
+        
+        if one_field_per_input_file:
+            # For data at sites, the ccc files have no way to indicate this.
+            # It would be useful if ibuf['KIND'] indicated this, but instead
+            # it says 'GRID', indicating a lat-lon grid.
+            # To pretend like ibuf indicated the nature of the array dimension,
+            # set ibuf here based on the dimensions string.
+            dims_ip = dimensions.split()
+            if 'site' in dims_ip:
+                ibuf['KIND'] = 'SITE'
+            else:
+                # ensure the same string is not used for some other case
+                assert ibuf['KIND'] != 'SITE', 'Invalid use of ibuf[KIND]=SITE'
+        
         # ibuf['KIND']: a rare example of metadata in ccc files
         if ibuf['KIND'] in ['GRID']: 
             # 2D horizontal field
-            assert len(a.shape) == 2, 'Unexpected array shape for horizontal field'
+            assert len(a.shape) == 2, \
+                'Unexpected array shape for horizontal field: {}'.format(a.shape)
             nlat = a.shape[0]
             nlon = a.shape[1]
         elif ibuf['KIND'] in ['ZONL']: 
             # zonal-mean field (i.e. average over longitude)
-            assert len(a.shape) == 1, 'Unexpected array shape for zonal-mean field'
+            assert len(a.shape) == 1, \
+                'Unexpected array shape for zonal-mean field: {}'.format(a.shape)
+            nlat = a.shape[0]
+            nlon = 1
+        elif ibuf['KIND'] in ['SITE']:
+            # a single array dimension, representing different sites
+            assert len(a.shape) == 1, \
+                'Unexpected array shape for sites array: {}'.format(a.shape)
             nlat = a.shape[0]
             nlon = 1
         else:
@@ -1046,19 +1076,33 @@ def agcm_to_cmor(
         ,   'level'         : np.array(v.levels)
         ,   'time'          : np.array(v.timesteps)
         }
-        assert isinstance(dv['latitude'], np.ndarray)
+        if   ibuf['KIND'] in ['GRID', 'ZONL']:
+            # Ensure latitude grid is an array.
+            # cccma_py.get_lats() will only return an array of latitudes if
+            # a valid nlat is passed to it.
+            assert isinstance(dv['latitude'], np.ndarray), \
+                'Latitude grid must be an array'
+            
+            if nlon > 1:
+                # Set longitude grid.
+                # Assume longitudes run from 0 to 360 deg on an evenly spaced grid
+                # with nlon points. 
+                dv['longitude'] = np.linspace(0, 360., nlon)
+                # Remove the redundant longitude that is stored in ccc files
+                dv['field'] = dv['field'][:,:-1,:,:]
+                dv['longitude'] = dv['longitude'][:-1]
+                nlon = len(dv['longitude'])
+            else:
+                dv['longitude'] = np.array([0.])
 
-        if nlon > 1:
-            # Set longitude grid.
-            # Assume longitudes run from 0 to 360 deg on an evenly spaced grid
-            # with nlon points. 
-            dv['longitude'] = np.linspace(0, 360., nlon)
-            # Remove the redundant longitude that is stored in ccc files
-            dv['field'] = dv['field'][:,:-1,:,:]
-            dv['longitude'] = dv['longitude'][:-1]
-            nlon = len(dv['longitude'])
+        elif ibuf['KIND'] in ['SITE']:
+            # No lat or lon grids in this case.
+            pass
+
         else:
-            dv['longitude'] = np.array([0.])
+            raise Exception(\
+                'Unknown case for horizontal dimensions: IBUF[\'KIND\'] = ' \
+                + ibuf['KIND'])
 
         #######################################################################
         # Vertical levels
@@ -1169,14 +1213,15 @@ def agcm_to_cmor(
         #######################################################################        
         # Check that spatial dimensions are as expected    
         d_expected = d_model[model]['resolution']
-        nlat0 = d_expected['nlat']
-        nlon0 = d_expected['nlon']
-        if ibuf['KIND'] in ['ZONL']: nlon0 = 1 # zonal-mean data
-        # Check horizontal grids
-        assert nlat == nlat0, 'Unexpected size of latitude dimension: ' \
-            + str(nlat) + ' (' + str(nlat0) + ' expected)'
-        assert nlon == nlon0, 'Unexpected size of longitude dimension: ' \
-            + str(nlon) + ' (' + str(nlon0) + ' expected)'
+        if   ibuf['KIND'] in ['GRID', 'ZONL']:
+            nlat0 = d_expected['nlat']
+            nlon0 = d_expected['nlon']
+            if ibuf['KIND'] in ['ZONL']: nlon0 = 1 # zonal-mean data
+            # Check horizontal grids
+            assert nlat == nlat0, 'Unexpected size of latitude dimension: ' \
+                + str(nlat) + ' (' + str(nlat0) + ' expected)'
+            assert nlon == nlon0, 'Unexpected size of longitude dimension: ' \
+                + str(nlon) + ' (' + str(nlon0) + ' expected)'
         # Check number of model levels
         # (Are model levels data always the full set of model levels or might
         # they be truncated?)
@@ -1236,9 +1281,9 @@ def agcm_to_cmor(
                 time_input = 'YYYYMMDD'
             elif frequency in ['6hr', '6hrPt']:
                 time_input = 'YYYYMMDDHH'
-            elif frequency in ['3hr', '3hrPt', '1hr', '1hrPt', '1hrCM']:
+            elif frequency in ['3hr', '3hrPt', '1hr', '1hrPt', '1hrCM', 'subhrPt']:
                 # fix timestamp issue for 3hr data (other frequencies too?)
-                raise Exception('frequency {} is disabled pending fix to time strings'.format(frequency))
+                raise Exception('frequency={} is disabled pending fix to time strings'.format(frequency))
                 time_input = 'model timestep'
             else:
                 msg('Unknown frequency: ' + frequency, excep=True)
@@ -1681,6 +1726,32 @@ def agcm_to_cmor(
         dn = 'tau'
         d_axis_dims.update({dn : d_coord[dn]['axis']})
         set_grid = {'tau' : 'tau', 'level' : 'alt16'}
+
+    elif (  dimensions  == 'longitude latitude alt40 dbze time' \
+        and optdeck     == 'PLACEHOLDER' ):  # will be for cfadDbze94_Emon
+        stop
+        # 3sep.19: this is guess at what will work, but need to check the order of grids
+        dn = 'dbze'
+        expand_dim = {
+            'level'     : ['level', dn] # order here corresponds to the order given in the ccc file (use ggstat to find out)
+        }
+        new_dim_size = {'level' : 40, dn : 15} # there are 15 requested values for dbze
+        d_axis_dims.update({dn : d_coord[dn]['axis']})
+        set_grid = {dn : dn, 'level' : 'alt40'}
+        
+    elif (  dimensions  == 'longitude latitude alt40 scatratio time' \
+        and optdeck     == 'PLACEHOLDER' ): # will be cfadLidarsr532_Emon
+        stop
+        # 3sep.19: this is guess at what will work, but need to check the order of grids
+        dn = 'scatratio'
+        expand_dim = {
+            'level'     : ['level', dn] # order here corresponds to the order given in the ccc file (use ggstat to find out)
+        }
+        new_dim_size = {'level' : 40, dn : 15} # there are 15 requested values for scatratio
+        d_axis_dims.update({dn : d_coord[dn]['axis']})
+        set_grid = {dn : dn, 'level' : 'alt40'}
+
+
 
 
     if expand_dim is not None:
