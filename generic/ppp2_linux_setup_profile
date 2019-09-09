@@ -67,7 +67,8 @@ if [ -z "$DFLTPATH" ] ; then
    DFLTPATH='/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games' ; export DFLTPATH
 fi
 if [ -z "$SSMUSE_PLATFORMS" ] ; then
-  . /fs/ssm/main/env/ssmuse-boot.sh
+ . /fs/ssm/main/opt/ssmuse/ssmuse-1.9/ssmuse_1.9_all/bin/ssmuse-boot.sh
+# . /fs/ssm/main/env/ssmuse-boot.sh
 fi
 type sshj >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
 if [ "$Exit_Stat" -eq 0 ] ; then
