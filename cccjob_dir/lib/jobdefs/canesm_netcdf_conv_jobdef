@@ -11,15 +11,16 @@ set -a
  # pycmor settings
  ncconv_cmmt=""; pycmor_env="CMOR"; 
  ncconv_exptab_repo="git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git";
- ncconv_exptab="${CCRNSRC}/cmip6_experiments/cmip6_experiment.txt"; ncconv_tabs2conv="Amon Omon"
+ ncconv_exptab="${CCRNSRC}/cmip6_experiments/cmip6_experiment.txt"; ncconv_tabs2conv=""
 
  # experiment info
- source_id="CanESM5"; activity_id="CMIP"; experiment_id="piControl"; subexperiment_id="none";
- rip_number="r1i1p2f1"; branch_time_in_parent="5001:01:01:00"; branch_time_in_child="5001:01:01:00"; 
- parent_runid="parent_runid"; start_time="yyyy"; stop_time="yyyy";
+ source_id=""; activity_id=""; experiment_id=""; subexperiment_id="";
+ override_activity_id=""; override_experiment_id=""; override_subexperiment_id="";
+ variant_label=""; parent_branch_time=""; parent_runid=""; 
+ start_time="yyyy:mm"; stop_time="yyyy:mm";
 
  # dump/del settings
- with_dump_nc=1; with_del_nc=1;
+ with_dump_nc=1; keep_nc_on_disk=1; keep_vartab_pairs="";
 
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}";
  lopgm="lopgm"; stime="3600"; memory1="8000mb";
@@ -55,9 +56,7 @@ cat > Execute_Script <<'end_of_script'
 
   # If specified by the user, checkout a specific branch/commit of pycmor,
   # else leave it as the set commit
-  echo $(pwd)
   [ -z "$ncconv_cmmt" ] || $(cd $NCCONV_DIR && git checkout $ncconv_cmmt)
-  echo $(pwd)
 
   # setup directory
   ${NCCONV_DIR}/pycmor/config-pycmor 
@@ -82,13 +81,62 @@ cat > Execute_Script <<'end_of_script'
 
   # if not, add branch with a new entry in the table
   if [ "$BRANCH_EXISTS" -eq "0" ]; then
-    # create new branch
-    git branch -b $runid    # BUG
+    
+    #---------------------------
+    # check for proper meta data
+    #---------------------------
+    # set overrides
+    [ -n "$override_activity_id" ]      && activity_id=$override_activity_id
+    [ -n "$override_experiment_id" ]    && experiment_id=$experiment_id
+    [ -n "$override_subexperiment_id" ] && subexperiment_id=$subexperiment_id
+
+    #   check that all necessary fields are set
+    [ -z "$variant_label" ]         && bail "MODEL VARIANT LABEL (rip number) MUST BE SET!"
+    [ -z "$source_id" ]             && bail "SOURCE ID MUST BE SET!"
+    [ -z "$activity_id" ]           && bail "ACTIVITY ID MUST BE SET!"
+    [ -z "$experiment_id" ]         && bail "EXPERIMENT ID MUST BE SET!"
+    [ -z "$subexperiment_id" ]      && bail "SUBEXPERIMENT ID MUST BE SET! ('none' is valid)"
+    [ -z "$parent_runid" ]          && bail "PARENT RUNID MUST BE SET!"
+    [ -z "$parent_branch_time" ]    
+
+    #----------------------------------
+    # determine branch time information
+    #----------------------------------
+    # BTIP => branch time in parent
+    # BTIC => branch time in child
+
+    # branch_time_in_parent
+    BTIP_yr=${parent_branch_time%_*}
+    BTIP_mnth=${parent_branch_time#*_m}
+    BTIP_mnth=${BTIP_mnth##+(0)} # remove leading zeros to allow for easy integer addition         
+    BTIP_yr=${BTIP_yr##+(0)}
+    if [ "BTIP_mnth" -eq  "12" ] ; then
+        # roll over to first day of next year
+        tmp_yr=$((BTIP_yr+1))
+        tmp_yr=$(printf '%04d' "$tmp_yr")       # pad to four digits
+        branch_time_in_parent=${tmp_yr}:01:01:00
+    else
+        # roll over to next month
+        tmp_mnth=$((BTIP_mnth+1))
+        tmp_mnth=$(printf '%04d' "$tmp_mnth")   # pad to four digits
+        tmp_yr=$(printf '%04d' "$BTIP_yr") 
+        branch_time_in_parent=${tmp_yr}:${tmp_mnth}:01:00
+    fi
+
+    # branch_time_in_child
+    BTIC_yr=${start_time%:*}
+    BTIC_yr=$(printf '%04d' "$BTIC_yr")         # pad to four digits
+    BTIC_mnth=${start_time#*:}
+    BTIC_mnth=$(printf '%04d' "$BTIC_mnth")     # pad to two digits
+    branch_time_in_child=${BTIC_yr}:${BTIC_mnth}:01:00
 
     # build entry
     exptab_entry="| $runid | $activity_id | $source_id | $experiment_id | $subexperiment_id "
-    exptab_entry=${exptab_entry}"| $rip_number | | $parent_runid | $branch_time_in_parent "
-    exptab_entry=${exptab_entry}"| $branch_time_in_child | ${start_time%:*}:${stop_time%:*} | $USER | hall${HALLN} | | |"
+    exptab_entry=${exptab_entry}"| $variant_label | | $parent_runid | $branch_time_in_parent "
+    exptab_entry=${exptab_entry}"| $branch_time_in_child | ${start_time/:/m}:${stop_time/:/m} | $USER | hall${HALLN} | | |"
+
+    # create new branch
+    git checkout -b $runid
       
     # enter into experiment table
     echo $exptab_entry >> $EXPTAB_FILENAME
@@ -134,13 +182,9 @@ cat >local_defs << 'end_local_defs'
   esac
 
   # bail is a simple error exit routine
-  error_out="${JHOME:-$HOME}/.queue/error_nemo_processing_${runid}_${this_host}_$stamp"
-  [ -z "$error_out" ] || rm -f $error_out
-  bail_prefix="NEMO RTD"
+  bail_prefix="NETCDF CONV"
   bail(){
     echo `date`" $this_host $runid --- ${bail_prefix}: $*"
-    echo `date`" $this_host $runid --- ${bail_prefix}: $*" >>$error_out
-    [ -n "$model" ] && echo `date`" $this_host $runid --- ${bail_prefix}: $*" >>haltit
     exit 1
   }
 
