@@ -78,8 +78,7 @@ if [ -z "$DFLTPATH" ] ; then
 #PATH=`$SCRIPTS/subproc/clnstrng "$RUNID_ROOT/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS:$RTEXTBLS/svpgm:$CCRNOPTBIN:$RTEXTBLS/lopgm_r8i8:$CCRNSRC/source${OSbin}/$DEFDIAG:$DFLTPATH" ':'` ; export PATH
 fi
 if [ -z "$SSMUSE_PLATFORMS" ] ; then
- . /fs/ssm/main/opt/ssmuse/ssmuse-1.9/ssmuse_1.9_all/bin/ssmuse-boot.sh
-# . /fs/ssm/main/env/ssmuse-boot.sh
+ . /fs/ssm/main/env/ssmuse-boot.sh
 fi
 type hpcarchive >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
 if [ "$Exit_Stat" -eq 0 ] ; then
