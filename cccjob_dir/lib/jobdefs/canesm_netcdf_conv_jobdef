@@ -86,8 +86,8 @@ cat > Execute_Script <<'end_of_script'
     #---------------------------
     # set overrides
     [[ -n $override_activity_id ]]      && activity_id=$override_activity_id
-    [[ -n $override_experiment_id ]]    && experiment_id=$experiment_id
-    [[ -n $override_subexperiment_id ]] && subexperiment_id=$subexperiment_id
+    [[ -n $override_experiment_id ]]    && experiment_id=$override_experiment_id
+    [[ -n $override_subexperiment_id ]] && subexperiment_id=$override_subexperiment_id
 
     #   check that all necessary fields are set
     [[ -z $variant_label ]]         && bail "MODEL VARIANT LABEL (rip number) MUST BE SET!"
@@ -242,6 +242,8 @@ cat >local_defs << 'end_local_defs'
   bail_prefix="NETCDF CONV"
   bail(){
     echo `date`" $this_host $runid --- ${bail_prefix}: $*"
+    echo ""
+    echo "CHECK JOBSTRING -> MAKE SURE NO CODE WAS CLOBBERED BY CCCJOB (KNOWN ISSUE)"
     exit 1
   }
 
