@@ -79,7 +79,7 @@ cat > Execute_Script <<'end_of_script'
   git show-ref --verify --quiet refs/heads/${runid} && BRANCH_EXISTS=1
 
   # if not, add branch with a new entry in the table
-  if [[ $BRANCH_EXISTS -eq 0 ]] ; then
+  if (( BRANCH_EXISTS == 0 )) ; then
     
     #---------------------------
     # check for proper meta data
@@ -109,7 +109,7 @@ cat > Execute_Script <<'end_of_script'
     BTIP_mnth=${parent_branch_time#*_m}
     BTIP_mnth=${BTIP_mnth##+(0)} # remove leading zeros to allow for easy integer addition         
     BTIP_yr=${BTIP_yr##+(0)}
-    if [[ BTIP_mnth" -eq  12 ]] ; then
+    if (( BTIP_mnth == 12 )) ; then
         # roll over to first day of next year
         tmp_yr=$((BTIP_yr+1))
         tmp_yr=$(printf '%04d' "$tmp_yr")       # pad to four digits
@@ -178,7 +178,7 @@ cat > Execute_Script <<'end_of_script'
   #---------------------------------
   # dump output to tape, if desired
   #---------------------------------
-  if [[ $with_dump_nc -eq 1 ]] ; then
+  if (( with_dump_nc == 1 )) ; then
     # bundle driver logs 
     mkdir pycmor_driver_logs
     mv pycmor-driver-log_* pycmor_driver_logs/
@@ -201,7 +201,7 @@ cat > Execute_Script <<'end_of_script'
   #------------------------------------------------------
   # store output (or subset) to users RUNPATH, if desired
   #------------------------------------------------------
-  if [[ $keep_nc_on_disk -eq 1 ]] ; then
+  if (( keep_nc_on_disk == 1 )) ; then
     if [[ -n $keep_vartab_pairs ]] ; then 
       # only store user defined subset of data, so delete those that aren't desired
       
