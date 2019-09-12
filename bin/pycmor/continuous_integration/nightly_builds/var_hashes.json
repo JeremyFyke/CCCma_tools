@@ -15915,7 +15915,7 @@
         "hash_prod_cmmt": "ad8cc326dd7d162f0bb12c0a9cf6e9d4cce49784"
     }, 
     "CanESM5-siconca-SImon-rc3.1-his01-2005_2005": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": 7182210859174443470, 
         "hash_prod_cmmt": "ad8cc326dd7d162f0bb12c0a9cf6e9d4cce49784"
     }, 
