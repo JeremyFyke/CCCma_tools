@@ -38,7 +38,7 @@
     "experiments": "  abrupt-4xCO2 (PMIP:1), amip (PMIP:1), 1pctCO2 (PMIP:1), historical (PMIP:1), piControl (PMIP:1)"
   }, 
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_15Aug2019_23h51m31sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_13Sep2019_20h59m18sUTC.xlsx", 
     "MIP table": "Emon"
   }, 
   "c13Land": {
@@ -1265,7 +1265,7 @@
     "CCCma hist var names": "CIPP CIPM", 
     "CCCma hist var frequency": "ISRAD", 
     "CCCma TS var name": "CIPP CIPM", 
-    "CCCma diag file": null, 
+    "CCCma diag file": "gp", 
     "CCCma units": null, 
     "CCCma optional deck": "cospmask", 
     "CCCma comment": null, 
@@ -1303,7 +1303,7 @@
     "CCCma hist var names": "CLPP CLPM", 
     "CCCma hist var frequency": "ISRAD", 
     "CCCma TS var name": "CLPP CLPM", 
-    "CCCma diag file": null, 
+    "CCCma diag file": "gp", 
     "CCCma units": null, 
     "CCCma optional deck": "cospmask", 
     "CCCma comment": null, 
@@ -1571,7 +1571,7 @@
     "CCCma TS var name": "MST1 MST2 SUNL", 
     "CCCma diag file": "gp", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "cospmask_misr_alt_tau", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -4877,7 +4877,7 @@
     "CCCma TS var name": "MDTI SUNL", 
     "CCCma diag file": "gp", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "cospmask_refftau", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -4915,7 +4915,7 @@
     "CCCma TS var name": "MDTL SUNL", 
     "CCCma diag file": "gp", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "cospmask_refftau", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
