@@ -38,38 +38,10 @@ cat > Execute_Script <<'end_of_script'
 
 # CSS, Aug 2019
 
-# Add job specific functions, definitions etc
-  : ; . local_defs
-
 # source script
 . ${CCRNSRC}/CanESM/CanDIAG/diag4/ncconv.dk
 
 end_of_script
-
-cat >local_defs << 'end_local_defs'
-  stamp=`date "+%j%H%M%S"$$`
-
-  # this_host will simply be the output from uname
-  this_host=`uname -n|awk -F\. '{print \$1}' -`
-
-  # this_mach will be a known alias (or possibly the actual machine name)
-  this_mach=$this_host
-  ROUTE_SSH=''
-  case $this_mach in
-             xc1*) this_mach=hare;   ROUTE_SSH='ssh hare'  ;;
-             xc2*) this_mach=brooks; ROUTE_SSH='ssh brooks'  ;;
-      eccc1-ppp1*) this_mach=ppp1;   ROUTE_SSH='ssh ppp1'  ;;
-      eccc1-ppp2*) this_mach=ppp2;   ROUTE_SSH='ssh ppp2'  ;;
-  esac
-
-  # bail is a simple error exit routine
-  bail_prefix="NETCDF CONV"
-  bail(){
-    echo `date`" $this_host $runid --- ${bail_prefix}: $*"
-    exit 1
-  }
-
-end_local_defs
 
 . endjcl.cdk
 #end_of_job
