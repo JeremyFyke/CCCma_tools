@@ -355,7 +355,7 @@
     "CCCma TS var name": "ps", 
     "CCCma diag file": "3h", 
     "CCCma units": "mb", 
-    "CCCma optional deck": "mltby100", 
+    "CCCma optional deck": "cutpaste_3hps", 
     "CCCma comment": "Sampled", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 

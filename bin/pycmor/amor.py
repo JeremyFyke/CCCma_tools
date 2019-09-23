@@ -1248,7 +1248,6 @@ def agcm_to_cmor(
         
         convert_time_units = True
         
-        #if cmortable in ['CMIP6_fx']:
         if frequency in ['fx']:
             convert_time_units = False
 
@@ -1282,8 +1281,6 @@ def agcm_to_cmor(
             elif frequency in ['6hr', '6hrPt']:
                 time_input = 'YYYYMMDDHH'
             elif frequency in ['3hr', '3hrPt', '1hr', '1hrPt', '1hrCM', 'subhrPt']:
-                # fix timestamp issue for 3hr data (other frequencies too?)
-                raise Exception('frequency={} is disabled pending fix to time strings'.format(frequency))
                 time_input = 'model timestep'
             else:
                 msg('Unknown frequency: ' + frequency, excep=True)
@@ -1328,20 +1325,21 @@ def agcm_to_cmor(
             else:
                 raise Exception('Unknown time chunk format: ' + chunk_format)
             d_model_start = d_model[model]['model_start']
+
             # d_model_start = date at which the model starts running. This is
             # a property of the model!
             mt.date_check(d_model_start)
-            t0 = mt.date2time({'year' : yr0, 'month' : mon0,  'day' : 1 }, \
+            tdms0 = mt.date2time({'year' : yr0, 'month' : mon0,  'day' : 1 }, \
                 d_model_start, calendar, t_units=td_units)
-            t1 = mt.date2time({'year' : yr1, 'month' : mon1, 'day' : 31}, \
+            tdms1 = mt.date2time({'year' : yr1, 'month' : mon1, 'day' : 31}, \
                 d_model_start, calendar, t_units=td_units) + 1
-            # t0, t1 = number of days since model started that fall within the
-            # range given by yr0, yr1
-            # Use t0, t1 to work out what range of model timesteps covers the
-            # time chunk
+            # tdms0, tdms1 = number of days since model started that fall
+            # within the range given by yr0, yr1.
+            # Use tdms0, tdms1 to work out what range of model timesteps
+            # covers the time chunk.
             tspd = spd/float(delt) # no. of model timesteps per day
-            ts0 = t0*tspd
-            ts1 = t1*tspd
+            ts0 = tdms0*tspd
+            ts1 = tdms1*tspd
             
             if time_input in date_formats:
             
@@ -1432,8 +1430,18 @@ def agcm_to_cmor(
                         td_gap = np.ones(ntim)/(hpd/6.)
                     elif frequency in ['3hr', '3hrPt']: 
                         td_gap = np.ones(ntim)/(hpd/3.)
+                        # I think we never end up here because model output
+                        # at frequency higher than 6 hrs has model timestep
+                        # as the time grid in the ccc file.
+                        raise Exception('does frequency={} ever go here?'\
+                            .format(frequency))
                     elif frequency in ['1hr', '1hrPt', '1hrCM']: 
                         td_gap = np.ones(ntim)/hpd
+                        # I think we never end up here because model output
+                        # at frequency higher than 6 hrs has model timestep
+                        # as the time grid in the ccc file.
+                        raise Exception('does frequency={} ever go here?'\
+                            .format(frequency))
                     else:
                         raise Exception('Unknown frequency: {}'.format(frequency))
                 
@@ -1479,6 +1487,9 @@ def agcm_to_cmor(
                         td_gap = dt*np.ones(ntim)
                     else:
                         raise Exception('Unknown time part: {}'.format(sp))
+                        
+                else:
+                    raise Exception('Unknown time_bnds_method: {}'.format(time_bnds_method))
 
                 td_last = td_first + td_gap
                 td_bnds = np.array( zip(td_first, td_last) )
@@ -1486,7 +1497,7 @@ def agcm_to_cmor(
             elif time_input in ['model timestep']:
                 # tv = no. of timesteps since start of model run
 
-                if validate_time_ranges:                
+                if validate_time_ranges:
                     # Check that timestep is within the valid ranges based on
                     # chunk.
                     assert np.all( tv >= ts0 )
@@ -1503,14 +1514,114 @@ def agcm_to_cmor(
                 assert np.all( np.diff(td) > 0 ), \
                     'Times should be monotonically increasing'
 
+                # Is the field accumulated? 
+                how_determine_accumulated = 'time of day'
+                how_determine_accumulated = 'data request'
+                if how_determine_accumulated == 'time of day':
+                    ###########################################################
+                    # 20 Sep 2019 update: this method CANNOT be used. It used
+                    # to indicate whether a field was sampled or accumulated,
+                    # but Jason and Mike modified things so that this is no
+                    # longer true. It can't be relied on.
+                    raise Exception('Invalid method for determining sampled vs. accumulated')
+                    ###########################################################
+                    
+                    # Assume that a sampled field will be available at hours
+                    # starting with 00Z (midnight). If the first time is not
+                    # 00Z but instead is the sampling period, e.g. 03Z (3 AM)
+                    # then assume the field is accumulated. This is because
+                    # accumulated fields are output with the timestep
+                    # indicating the end of the accumulation period.
+                    # For example: if the sampling period is 3 hours, then
+                    # sampled output should be available at these times of day:
+                    #   00, 03, 06, 09, 12, 15, 18, 21
+                    # whereas accumulated output should be available at these
+                    # times of day:
+                    #   03, 06, 09, 12, 15, 18, 21, 24
+                    # As long as the file contains at least one full day, and
+                    # starts at the beginning of that day (this is normally
+                    # the case) then we can look at the first timestep in the
+                    # file and see whether it's at 0Z or not.
+                    assert tdms1 - tdms0 >= 1, 'Input ccc file must contain at least one whole day'
+                    assert np.mod(spd, delt) == 0, 'Model timestep ({} s) must divide evenly into a day ({} s)'\
+                        .format(delt, spd)
+                    # tv[0] = first timestep in the ccc input file
+                    # tspd = number of timesteps per model day
+                    accumulated = np.mod(tv[0], tspd) != 0
+                
+                    if validate_cmorvar_info:
+                        # The above determines if the variable in the ccc input
+                        # file is accumulated.
+                        # Next question: should it be accumulated? Check what is
+                        # requested by looking at the info from the json table.
+                        cell_methods = d_table[cmortable]['variable_entry'][cmorvar]['cell_methods']
+
+                        #print accumulated, frequency, cell_methods
+                        #stop
+
+                        if 'time: point' in cell_methods:
+                            # Variable should be sampled
+                            assert not accumulated, 'Variable {} (table: {}) should be sampled, not accumulated'\
+                                .format(cmorvar, cmortable)
+                        elif 'time: mean' in cell_methods:
+                            # Variable should be accumulated
+                            assert accumulated, 'Variable {} (table: {}) should be accumulated, not sampled'\
+                                .format(cmorvar, cmortable)
+                        else:
+                            # Ambiguous. Need to decide what to do.
+                            raise Exception('Unknown case: cell_methods={}'.format(cell_methods))
+           
+                elif how_determine_accumulated == 'data request':
+                    # Just assume that the variable in the ccc file is correct.
+                    cell_methods = d_table[cmortable]['variable_entry'][cmorvar]['cell_methods']
+                    if 'time: point' in cell_methods:
+                        # Variable is sampled
+                        accumulated = False
+                    elif 'time: mean' in cell_methods:
+                        # Variable is accumulated
+                        accumulated = True
+                    else:
+                        # Ambiguous. Need to decide what to do.
+                        raise Exception('Unknown case: cell_methods={}'.format(cell_methods))
+                    
+                else:
+                    raise Exception('How to determine whether or not file contains accumulated or sampled data?')
+
                 # Create time bounds array
                 #nt = len(td)
                 assert len(td) == ntim
                 td_first = np.array(td)
                 if frequency in ['3hr', '3hrPt']:
                     td_gap = np.ones(ntim)/(hpd/3.)
+                elif frequency in ['subhrPt']:
+                    # Find spacing in timesteps, convert it to spacing in days
+                    d0 = np.diff(tv)
+                    dt = d0[0]
+                    assert np.all(dt == d0), 'Timestep spacing in ccc file is not constant'
+                    del d0
+                    td_gap = float(dt*delt)/spd
                 else:
                     raise Exception('How to handle frequency {}?'.format(frequency))
+
+                #print('accumulated = {}'.format(accumulated))
+                #print('cell_methods = {}, frequency = {}'.format(cell_methods, frequency))
+
+                if accumulated:
+                    # The last timestep in the file should 
+                    # indicates the end of the accumulation period.
+                    # Since td_first is set above to indicate the time
+                    # found in file, subtract the gap from it so that
+                    # it indicates the start of the accumulation period.
+                    td_first -= td_gap
+                else:
+                    # td_first indicates the sampled time. We want this value
+                    # to be in the middle of the time bounds so that the time
+                    # grid and time string correctly indicates the sampling
+                    # time. So subtract half the sampling interval, so that
+                    # CMOR will correctly set the time grid and filename time
+                    # string.
+                    td_first -= td_gap/2.
+                    
                 td_last = td_first + td_gap
                 td_bnds = np.array( zip(td_first, td_last) )
                 
@@ -2374,7 +2485,7 @@ def agcm_to_cmor(
             if 'time1' in dimensions:
                 # quick fix, 30jan.19  
                 table_entry = 'time1'
-            
+                
             d = {
                 'table_entry'       : table_entry
             ,   'units'             : ref_date_str
