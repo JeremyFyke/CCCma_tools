@@ -25,6 +25,8 @@ set -a
     echo_e() { echo -e ${1+"$@"}; }
   fi
 
+  stamp=`date "+%j%H%M%S"$$`
+
   # bail is a simple error exit routine
   # Note: we write the error directly to a file in ~/.queue so that this
   #       info is not lost if/when stdout is not returned
@@ -185,8 +187,6 @@ set -a
   # and files copied from brooks will go into
   #   /space/hall2/sitestore/eccc/crd/ccrn/users/$(whoami)
   DESTSSPATH=''
-
-  stamp=`date "+%j%H%M%S"$$`
 
   # Determine the name of the invoking user
   nlines=0
