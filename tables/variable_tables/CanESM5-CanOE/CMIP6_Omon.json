@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_13Sep2019_20h59m20sUTC.xlsx output_variables_dreq01.00.29__BACKUP_13Sep2019_20h59m18sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_23Sep2019_21h20m21sUTC.xlsx output_variables_dreq01.00.29__BACKUP_23Sep2019_21h20m19sUTC.xlsx", 
     "MIP table": "Omon"
   }, 
   "agessc": {
@@ -2103,7 +2103,7 @@
     "CCCma TS var name": "Dpco2 ", 
     "CCCma diag file": "1m_diad_t", 
     "CCCma units": "uatm ", 
-    "CCCma optional deck": "mltby0.101325", 
+    "CCCma optional deck": "mltbym0.101325", 
     "CCCma comment": " *0.101325", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
