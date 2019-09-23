@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_15Aug2019_23h51m31sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_23Sep2019_22h05m45sUTC.xlsx", 
     "MIP table": "Omon"
   }, 
   "agessc": {
@@ -2103,7 +2103,7 @@
     "CCCma TS var name": "Dpco2 ", 
     "CCCma diag file": "1m_diad_t", 
     "CCCma units": "uatm ", 
-    "CCCma optional deck": "mltby0.101325", 
+    "CCCma optional deck": "mltbym0.101325", 
     "CCCma comment": " *0.101325", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -4801,7 +4801,7 @@
     "CCCma TS var name": "DIC", 
     "CCCma diag file": "1m_ptrc_t", 
     "CCCma units": "mmol m-3", 
-    "CCCma optional deck": "  ", 
+    "CCCma optional deck": "vertical_integral_times12em6", 
     "CCCma comment": "vertical integral ", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -5143,7 +5143,7 @@
     "CCCma TS var name": "POC", 
     "CCCma diag file": "1m_ptrc_t", 
     "CCCma units": "mmol m-3", 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "vertical_integral_times12em6", 
     "CCCma comment": "vertical integral", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -5181,7 +5181,7 @@
     "CCCma TS var name": "PPPHY", 
     "CCCma diag file": "1m_diad_t", 
     "CCCma units": "mol m-3 s-1", 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "vertical_integral_ocean", 
     "CCCma comment": "integrate layers 1-10", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 

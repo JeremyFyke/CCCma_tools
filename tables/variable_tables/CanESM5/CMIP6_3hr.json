@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_15Aug2019_23h51m31sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_23Sep2019_22h05m45sUTC.xlsx", 
     "MIP table": "3hr"
   }, 
   "clt": {
@@ -355,7 +355,7 @@
     "CCCma TS var name": "ps", 
     "CCCma diag file": "3h", 
     "CCCma units": "mb", 
-    "CCCma optional deck": "mltby100", 
+    "CCCma optional deck": "cutpaste_3hps", 
     "CCCma comment": "Sampled", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
