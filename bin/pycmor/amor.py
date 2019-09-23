@@ -1097,7 +1097,8 @@ def agcm_to_cmor(
 
         elif ibuf['KIND'] in ['SITE']:
             # No lat or lon grids in this case.
-            pass
+            dv['longitude'] = None
+            # Note, dv['latitude'] was already set to None above.
 
         else:
             raise Exception(\
@@ -1862,8 +1863,11 @@ def agcm_to_cmor(
         d_axis_dims.update({dn : d_coord[dn]['axis']})
         set_grid = {dn : dn, 'level' : 'alt40'}
 
-
-
+    elif (  dimensions == 'site time1' \
+        and optdeck    == 'maskcdcb' ):
+        dn = 'site'
+        replace_dim = {'latitude' : dn}
+        d_axis_dims.update({dn : d_coord[dn]['axis']})
 
     if expand_dim is not None:
         for dn in expand_dim:
@@ -1971,7 +1975,6 @@ def agcm_to_cmor(
             #print dv.keys()
             #print dims
             #show_field_info(dv) # testing
-
 
     if set_grid is not None:
         for gn in set_grid:
@@ -2155,8 +2158,19 @@ def agcm_to_cmor(
         # for it. Size=1 dimensions are ok in the data array. CMOR will remove
         # them when it writes the output netcdf file. It's not necessary to
         # remove them here and is simpler not to.
-        if len(g) <= 1: 
-            assert ad.shape[dim] == len(g)
+        #if len(g) <= 1:
+        if g is None:
+            # This dimension should be ignored.
+            assert ad.shape[dim] == 1, 'Ignored array dimension must have size=1'
+            continue
+        else:
+            assert isinstance(g, np.ndarray), \
+                'Grid expected to be array, instead found type = {}'.format(type(g))
+        if len(g) <= 1 and dn not in ['site']:
+            # This dimension should be ignored, but confirm that the grid provided
+            # matches the dimension size.
+            assert ad.shape[dim] == len(g), 'ad.shape={}, len(g)={}, dim={}, dn={}'\
+                .format(ad.shape, len(g), dim, dn)
             continue
 
         if        dn in ['latitude']:
@@ -2485,6 +2499,23 @@ def agcm_to_cmor(
             if 'time1' in dimensions:
                 # quick fix, 30jan.19  
                 table_entry = 'time1'
+            
+            if frequency in ['subhrPt']:
+                # With output every 2 model timesteps, CMOR has problems with
+                # truncating the float values given for the time grids.
+                # It checks for overlap or gaps between the time bounds values
+                # and finds them even there shouldn't be any.
+                # The solution is to truncate the time grid and time bounds.
+                # Arbitrarily I chose to keep 6 decimal places (m=1e6, below).
+                # It seems to fix the problem, and I can't see why we'd need
+                # more decimal places than this.
+                # (Probably this could be done for any frequency of data, it
+                # doesn't have to be just sub-hourly. But this problem never
+                # arose for any other frequency, so for simplicity it's better
+                # to just do this for sub-hourly.)
+                m = 1e6
+                g = np.round(m*g)/m
+                b = np.round(m*b)/m
                 
             d = {
                 'table_entry'       : table_entry
@@ -2510,7 +2541,15 @@ def agcm_to_cmor(
                 d.update({
                     'cell_bounds'       : dv[dn + '_bnds']
                 })
-            
+                
+            if dn == 'site':
+                # Not sure what this grid should be. The CMIP6_coordinate.json
+                # file under 'site' says
+                #   "long_name": "site index"
+                # and there are no units. However it does require integers.
+                # If floats are passed, they get truncated.
+                d['coord_vals'] = np.arange(ad.shape[dim])
+
             d_cmor_axis[dn] = cmor.axis(**d)
             axis_ids += [ d_cmor_axis[dn] ]
 
