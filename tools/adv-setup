@@ -223,7 +223,7 @@ CANTOOLS_SHA1=`git rev-parse HEAD`
 cd $CCRNSRC
 
 # TEMPORARY : clone down pycmor for nc conversion -> SHOULD BE ADDED AS SUBMODULE SOMEWHERE
-ssh $FE_TRUE_HOST "cd $CCRNSRC && git clone --recursive --branch canesm-jobdef-updates git@gitlab.science.gc.ca:CanESM/ncconv.git"
+ssh $FE_TRUE_HOST "cd $CCRNSRC && git clone --recursive --branch canesm-inline-conv git@gitlab.science.gc.ca:CanESM/ncconv.git"
 cd ncconv
 NCCONV_SHA1=`git rev-parse HEAD`
 cd $CCRNSRC
