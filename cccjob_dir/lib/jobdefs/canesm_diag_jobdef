@@ -18,7 +18,8 @@ set -a
  dtime="3600"; gptime="3600"; stime="3600";
  memory_agcm_diag="8192mb";
  memory1="${memory_agcm_diag}"; memory2="8192mb"; memory3="8192mb";
-
+ CCRNTMP="${CCRNTMP_diag}"; TMPFS="${TMPFS_diag}";
+ 
  plunit=vic; plpfn=$flabel;
  oldiag="diag4";
 
