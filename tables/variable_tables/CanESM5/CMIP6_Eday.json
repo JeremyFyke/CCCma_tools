@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_15Aug2019_23h51m31sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.29__BACKUP_23Sep2019_22h05m45sUTC.xlsx", 
     "MIP table": "Eday"
   }, 
   "ccldncl": {
@@ -310,14 +310,14 @@
   "jpdftaureicemodis": {
     "CMOR Name": "jpdftaureicemodis", 
     "CMOR Name, any freq": "jpdftaureicemodis", 
-    "CCCma check": null, 
+    "CCCma check": "Jason", 
     "CCCma hist file": null, 
-    "CCCma hist var names": null, 
+    "CCCma hist var names": "MDTI SUNL", 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
-    "CCCma diag file": null, 
+    "CCCma TS var name": "MDTI SUNL", 
+    "CCCma diag file": "dd", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "cospmask_refftau", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -348,14 +348,14 @@
   "jpdftaureliqmodis": {
     "CMOR Name": "jpdftaureliqmodis", 
     "CMOR Name, any freq": "jpdftaureliqmodis", 
-    "CCCma check": null, 
+    "CCCma check": "Jason", 
     "CCCma hist file": null, 
-    "CCCma hist var names": null, 
+    "CCCma hist var names": "MDTL SUNL", 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
-    "CCCma diag file": null, 
+    "CCCma TS var name": "MDTL SUNL", 
+    "CCCma diag file": "dd", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "cospmask_refftau", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
