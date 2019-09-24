@@ -39,7 +39,7 @@ cat > Execute_Script <<'end_of_script'
 # CSS, Aug 2019
 
 # source script
-. ${CCRNSRC}/CanESM/CanDIAG/diag4/ncconv.dk
+. ${CCRNSRC}/CanESM/CanDIAG/diag4/ncconv.sh
 
 end_of_script
 
