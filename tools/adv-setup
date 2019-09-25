@@ -322,6 +322,7 @@ sed -i "s:nemo_repo=.*:nemo_repo=${CCRNSRC}/CanESM/CanNEMO/:g" ${WRK_DIR}/canesm
 sed -i "s:cancpl_repo=.*:cancpl_repo=${CCRNSRC}/CanESM/CanCPL/:g" ${WRK_DIR}/canesm.cfg
 ## Enable the next line to propagate $CANESM_CMIP into "production" setting in ${WRK_DIR}/canesm.cfg
 sed -i "s/^production=.*/production=${CANESM_CMIP}/g" ${WRK_DIR}/canesm.cfg
+(( CANESM_CMIP == 0 )) && sed -i "s/^override_activity_id=.*/override_activity_id=\"CCCma\"" ${WRK_DIR}/canesm.cfg
 
 # in plotmix_job
 sed -i -e "s/runid=runid;/runid=${CANESM_RUNID};/" -e "s/username=username;/username=$NAME;/" -e "s/user=USER;/user=$USER;/" ${WRK_DIR}/plotmix_job_${CANESM_RUNID}
