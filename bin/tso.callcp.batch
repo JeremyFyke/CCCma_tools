@@ -17,5 +17,5 @@ tmpfs=40000
 [[ $ompthreads -lt 20 ]] && tmpfs=4000
 
 export OMP_NUM_THREADS=$ompthreads
-ord_soumet $NCCONV_DIR/bin/tso.callcp -args "$@" -shell /bin/bash -m ${memory} -cpus 1x1x${ompthreads} -t 7200 -jn tso.callcp_${runid} -tmpfs $tmpfs
+ord_soumet $NCCONV_DIR/bin/tso.callcp -args "$@" -shell /bin/bash -m ${memory} -cpus 1x1x${ompthreads} -t 10800 -jn tso.callcp_${runid} -tmpfs $tmpfs
 
