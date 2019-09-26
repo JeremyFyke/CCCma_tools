@@ -78,7 +78,7 @@ hpcarcname=`echo "$hpcarchive" | sed "s/.* \(${hpcarchive_pfx}[0-9]\+\)/\1/"`
 # build the list of files to load
 if [ $join -eq 1 ] ; then
   # load a single file from the archive (SK: is it possible to specify more than 1 file?)
-  hpcarchive -p ${hpcarchive_project} -u ${hpcarcuser} -r -f ${hpcarcname}/${!nam}
+  hpcarchive -p ${hpcarchive_project} -u ${hpcarcuser} -r -f ${hpcarcname}/${file1}
 else
   # load the whole archive
   hpcarchive -p ${hpcarchive_project} -u ${hpcarcuser} -r -c ${hpcarcname}
