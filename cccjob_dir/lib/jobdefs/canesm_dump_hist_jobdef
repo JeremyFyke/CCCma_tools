@@ -41,8 +41,6 @@ if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
   else
     year=$run_start_year
   fi
-  # delete archived files for a one time job at the beginning of the run.
-  delete_hist=on
 fi
 
 # Files match those using the "model1" pattern from above, with suffix appended.
