@@ -68,7 +68,7 @@ if [ "$hpcarchive" = "" ] ; then
   fi
 fi
 hpcarcuser=`echo $hpcarchive | cut -f1 -d' ' | cut -c2-`
-hpcarcname=${hpcarchive##* }
+hpcarcname=`echo "$hpcarchive" | sed "s/.* \(${hpcarchive_pfx}[0-9]\+\)/\1/"`
 
 # load full archive
 hpcarchive -p ${hpcarchive_project} -u ${hpcarcuser} -r -c ${hpcarcname}
