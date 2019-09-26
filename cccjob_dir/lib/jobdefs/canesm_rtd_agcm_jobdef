@@ -9,7 +9,11 @@ set -a
  runid="runid"; year="yyyy"; year_rtdiag_start="yyyy"; month_rtdiag_start="mm"; uxxx="mc"; crawork="crawork";
 
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}";
- lopgm="lopgm"; stime="3600"; memory1="8192mb"; 
+ lopgm="lopgm"; stime="3600";
+ memory_agcm_rtd="8192mb";
+ memory1="${memory_agcm_rtd}";
+ CCRNTMP_agcm_rtd="$CCRNTMP"; TMPFS_agcm_rtd="";
+ CCRNTMP="${CCRNTMP_agcm_rtd}"; TMPFS="${TMPFS_agcm_rtd}";
 
 #  * ............................ Condef Parameters ............................
 
