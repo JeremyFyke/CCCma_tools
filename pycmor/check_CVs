@@ -1,4 +1,8 @@
 #!/usr/bin/env python
+"""
+    This script has been built to query the CMOR CVs to check for the presence of a given
+    field type : field pair - i.e. is "CanESM5" and valid "source_id"?
+"""
 import argparse
 import json
 import sys
@@ -19,14 +23,14 @@ def check_CV(field="", field_type="", quiet=False, cv_file="cmip6-cmor-tables/Ta
             cv_file : str
                 (optional) the CV file to query - defaults to "cmip6-cmor-tables/Tables/CMIP6_CV.json"
     """
-    # load the json file
     if not quiet:
         print("Checking for {} : {} in {}".format(field_type,field,cv_file))
-    try:
-        with open(cv_file,'r') as f:
-            CV = json.load(f)['CV']
-    except IOError:
+
+    # open/load the CV
+    if not os.path.isfile(cv_file):
         raise Exception("check_CVs: unable to find controlled vocabulary file : {}".format(cv_file))
+    with open(cv_file,'r') as f:
+        CV = json.load(f)['CV']
         
     # check for entry
     if field in CV[field_type]:

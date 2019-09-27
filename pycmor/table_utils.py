@@ -166,10 +166,12 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             err_text  = "{} not found in the given experiment table!".format(runid)
             err_text += " Production conversions require runids with entries to properly set metadata."
             err_text += " Halting conversion..."
+            pycmor_logfile.write(err_text)
             raise Exception(err_text)
 
-    #-- load variable table for desired source id
+    #-- determine source id and try to load correct variable tables
     if runid in expdict:
+        # get source id from experiment table
         source_id = expdict[runid]['Source ID']
     else:
         wrn_txt  = "WARNING: {} not found in given experiment table!\n".format(runid)
@@ -177,7 +179,39 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         print(wrn_txt)
         pycmor_logfile.write(wrn_txt) 
         source_id = default_source_id
-    tab_dat = get_vartab(os.path.join(vtabdir,source_id),cmor_table)
+
+    if os.path.isdir(os.path.join(vtabdir,source_id)):
+        # there is a directory pertaining to the desired source id
+        source_vtabdir = os.path.join(vtabdir,source_id)
+    else:
+        # there is not a directory pertaining to the desired source id
+        if production:
+            err_text  = "{}'s source id ({}) does not have its own variable tables!\n".format(runid,source_id)
+            err_text += " Production conversions must be done with officially supported source ids.\n"
+            err_text += " Halting conversion..."
+            pycmor_logfile.write(err_text)
+            raise Exception(err_text)
+
+        # check if the runid is attached to the source id and use the source id minus the runid if so
+        #   i.e. if source id = CanESM5-runid, look for variable tables for CanESM5
+        if source_id.endswith(runid):
+            tmp_source_id = source_id.replace("-{}".format(runid),"")
+            if os.path.isdir(os.path.join(vtabdir,tmp_source_id)):
+                source_vtabdir = os.path.join(vtabdir,tmp_source_id)
+            else:
+                wrn_txt  = "WARNING: can not find variable tables for {}!\n".format(source_id)
+                wrn_txt += "Conversion will progress using variable tables for {}\n".format(default_source_id)
+                print(wrn_txt)
+                pycmor_logfile.write(wrn_txt)
+                source_vtabdir = os.path.join(vtabdir,default_source_id)
+        else:
+            # use tables associated with default source id
+            wrn_txt  = "WARNING: can not find variable tables for {}!\n".format(source_id)
+            wrn_txt += "Conversion will progress using variable tables for {}\n".format(default_source_id)
+            print(wrn_txt)
+            pycmor_logfile.write(wrn_txt)
+            source_vtabdir = os.path.join(vtabdir,default_source_id)
+    tab_dat = get_vartab(source_vtabdir,cmor_table)
 
     #-- init stats and dictionaries/lists to log what happens
     cccma_tbl_def_err   = 0             # includes unknown realms and no TS var defined

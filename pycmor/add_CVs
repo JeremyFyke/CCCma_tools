@@ -1,0 +1,160 @@
+#!/usr/bin/env python
+"""
+    This script has been built to add a given entry into the cmor CVs, 
+    using a user provided json file.
+"""
+import argparse
+import json
+import sys
+import os
+
+def add_entry(field='', field_type='', entry_method='', source='', cv_file="cmip6-cmor-tables/Tables/CMIP6_CV.json"):
+    """Takes in the provided json file and attempts to add the contained entry into
+       the cmor CVs
+
+        Parameters
+        ----------
+            field : string
+                (required) the entry to be searched for
+            field_type : string
+                (required) the type of entry ``field`` is - one of "source_id", "activity_id", "experiment_id" or "sub_experiment_id"
+            entry_method : string
+                (required) defines where the entry is coming from - one of "copy" or "jsonfile"
+                    - "copy"        : copy the entry given in ``source``
+                    - "jsonfile"    : use the user defined json file defined in ``source``
+            source : string
+                (required) see ``entry_method``
+
+            cv_file : str
+                (optional) the CV file to modify - defaults to "cmip6-cmor-tables/Tables/CMIP6_CV.json"
+    """
+    # check that the entry method is valid
+    allowed_entry_methods = ["copy","jsonfile"]
+    if not entry_method in allowed_entry_methods:
+        raise Exception("add_CVs: {} is an unsupported entry method!".format(entry_method))
+
+    # open/load the CV
+    if not os.path.isfile(cv_file):
+        raise Exception("add_CVs: unable to find controlled vocabulary file : {}".format(cv_file))
+    with open(cv_file,'r') as f:
+        CV_dict = json.load(f)
+
+    # get entry information
+    if entry_method == "jsonfile":
+        # check that the file exists
+        if not os.path.isfile(source):
+            raise Exception("add_CVs: unable to find the specified json file : {}".format(source))
+        
+        # open file and load data into dictionary
+        with open(source,'r') as f:
+            user_entry = json.load(f)
+
+        # confirm that the desired entry is actually contained in the json file
+        if not field in user_entry:
+            raise Exception("add_CVs: {} is not contained in {}!".format(field,source))
+
+        # if there is more than one entry in the dictionary, use the one the user specified
+        if len(user_entry) > 1:
+            user_entry = user_entry[field]
+    elif entry_method == "copy":
+        # try to copy the entry
+        try:
+            user_entry = CV_dict['CV'][field_type][source]
+        except KeyError:
+            raise Exception("add_CVs: the specified entry to copy ({} => {}) does not exist!".format(field_type,source))
+        
+        # update the nested entry for 'field_type' if its present
+        if field_type in user_entry:
+            user_entry[field_type] = field
+
+    # add entry to CV and write new file
+    CV_dict['CV'][field_type][field] = user_entry
+    with open(cv_file,'w') as f:
+        json.dump(CV_dict,f,sort_keys=True,indent=4,separators=(',',':'))
+
+def process_args(args):
+    """Translate given arguments into dictionary and check consistency
+       
+        Parameters 
+        ----------
+            args : argparse.Namespace object
+
+        Returns
+        -------
+            arg_dict : dictionary 
+                dictionary containing the processed argument list 
+    """
+    # initiate dict
+    arg_dict = {} 
+
+    # determine the field type
+    if args.source_id:
+        arg_dict['field_type']  = "source_id"
+        arg_dict['field']       = args.source_id
+    elif args.activity_id:
+        arg_dict['field_type']  = "activity_id"
+        arg_dict['field']       = args.activity_id
+    elif args.experiment_id:
+        arg_dict['field_type']  = "experiment_id"
+        arg_dict['field']       = args.experiment_id
+    elif args.subexperiment_id:
+        arg_dict['field_type']  = "sub_experiment_id"
+        arg_dict['field']       = args.subexperiment_id
+
+    # get entry method
+    if args.jsonfile:
+        arg_dict['entry_method'] = "jsonfile"
+        arg_dict['source']       = args.jsonfile
+    elif args.entry2copy:
+        arg_dict['entry_method'] = "copy"
+        arg_dict['source']       = args.entry2copy
+
+    # set cv file if given
+    if args.cv_file:
+        arg_dict['cv_file'] = args.cv_file
+    return arg_dict
+
+if __name__ == "__main__": 
+    
+    #---------------
+    # define parser 
+    #---------------
+    prog_desc = "Add a given entry to the CMOR controlled vocabularies (CVs)"
+    parser = argparse.ArgumentParser(prog = "add_CVs", description = prog_desc)
+
+    
+    # make mutually exclusive arg group for fields to check
+    field_type_group = parser.add_mutually_exclusive_group(required=True)
+    field_type_group.add_argument("--src", metavar="SOURCE ID", type=str, dest="source_id",
+                                help="Model Source ID (i.e. CanESM5, CanESM5-CanOE)")
+    field_type_group.add_argument("--act", metavar="ACTIVITY ID", type=str, dest="activity_id",
+                                help="Activity ID (i.e. CMIP, AMIP)")
+    field_type_group.add_argument("--exp", metavar="EXPERIMENT ID", type=str, dest="experiment_id",
+                                help="Experiment ID (i.e. historical, piControl)")
+    field_type_group.add_argument("--subexp", metavar="SUBEXPERIMENT ID", type=str, dest="subexperiment_id",
+                                help="Subexperiment ID")
+
+
+    # define group which defines how the CV should be populated
+    entry_method_group = parser.add_mutually_exclusive_group(required=True) 
+    entry_method_group.add_argument("-j", "--jsonfile", metavar="JSONFILE", type=str, dest="jsonfile", 
+                                help="use the following JSON file for specifying the entry")
+    entry_method_group.add_argument("-c", "--copy", metavar="CV_ENTRY", type=str, dest="entry2copy",
+                                help="copy the given CV entry, but change the key name when adding to the CV")
+
+    # define additional optional args
+    parser.add_argument("--CV", metavar="CV FILE", type=str, dest="cv_file",
+                                help=("File containing the controlled vocabulary. If not given ")+
+                                     ("assumes cmip6-cmor-tables/Tables/CMIP6_CV.json"))
+    
+    #-----------------
+    # ingest arguments
+    #-----------------
+    args = parser.parse_args()
+    processed_args = process_args(args)
+
+    #-----------
+    # add entry
+    #-----------
+    add_entry(**processed_args)
+
