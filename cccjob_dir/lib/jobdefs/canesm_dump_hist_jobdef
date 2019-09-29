@@ -87,10 +87,9 @@ sizemin=500 # minimum archive size in MB
 size=`du -sm $this_archive | cut -f1 -d$'\t' | cut -f1 -d$' '`
 echo size=${size}MB
 if [ $size -lt $sizemin ] ; then
-  sizeadd=`echo $size $minsize | awk '{printf "%d",($2-$1+1)}'`
+  # add a dummy file to meet the min size
+  sizeadd=`echo $size $sizemin | awk '{printf "%d",($2-$1+1)}'`
   dd if=/dev/zero of=$this_archive/dummy count=$sizeadd bs=1048576
-  size=`du -sm $this_archive | cut -f1 -d$'\t' | cut -f1 -d$' '`
-  echo new size=${size}MB
 fi
 
 # dump using hpcarchive
