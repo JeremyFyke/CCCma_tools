@@ -1401,7 +1401,10 @@ def agcm_to_cmor(
                 if 'time: point' in cell_methods:
                     # Variable is sampled
                     accumulated = False
-                elif 'time: mean' in cell_methods:
+                elif   'time: mean'     in cell_methods \
+                    or 'time: minimum'  in cell_methods \
+                    or 'time: maximum'  in cell_methods \
+                    or 'time: sum'      in cell_methods:
                     # Variable is accumulated
                     accumulated = True
                 else:
