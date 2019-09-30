@@ -22,23 +22,21 @@ you have access to :code:`anaconda`, all you have to do is run
 
     ncconv/bin/pycmor/env-setup.sh
 
-and once this is completed, you will have access to the :code:`anaconda` :code:`CMOR` 
+and once this is completed, you will have access to the :code:`anaconda` :code:`py2_cmor_v1` 
 environment, which can be activated via
 
 .. code-block:: bash
 
-    source activate CMOR
+    source activate py2_cmor_v1
 
-Occasionally, you may be required to update this environment, as the 
-development of this software is ongoning. If this is required, assuming that the 
-local repository has been updated, you can update the environment by running
+If something strange occurred during the install and the environment needs to be recreated, 
+you can run
 
 .. code-block:: bash
 
     ncconv/bin/pycmor/env-setup.sh  -f
 
-which will first remove the existing :code:`CMOR` environment, and then create an
-updated one.
+which will first remove the existing environment, and then create a new one.
 
 Running
 -------
@@ -52,7 +50,7 @@ Running
 
 Running :code:`pycmor` is as simple as following these steps
 
-1. After cloning the repo and activating the :code:`CMOR` environment, navigate into the 
+1. After cloning the repo and activating the :code:`py2_cmor_v1` environment, navigate into the 
    top level of the repo, and configure/setup a working directory by executing
 
     .. code-block:: bash
