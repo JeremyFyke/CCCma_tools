@@ -1,4 +1,4 @@
-name: CMOR
+name: py2_cmor_v1
 channels:
 - conda-forge
 - defaults
