@@ -52,10 +52,10 @@ def add_entry(field='', field_type='', entry_method='', source='', cv_file="cmip
         # confirm that the desired entry is actually contained in the json file
         if not field in user_entry:
             raise Exception("add_CVs: {} is not contained in {}!".format(field,source))
-
-        # if there is more than one entry in the dictionary, use the one the user specified
-        if len(user_entry) > 1:
+        else:
+            # extract it
             user_entry = user_entry[field]
+
     elif entry_method == "copy":
         # try to copy the entry
         try:
