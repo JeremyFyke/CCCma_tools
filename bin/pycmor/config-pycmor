@@ -50,7 +50,7 @@ EOF
 # create script to set up env and output directions
 cat > path_export.sh <<EOF
 export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/bin/pycmor:\$PATH
-source activate CMOR
+source activate py2_cmor_v1
 export CMOR_WRK_DIR=$WRK_DIR
 export NCCONV_DIR=$NCCONV_DIR
 export HALLN=$HALLN

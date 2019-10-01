@@ -1,7 +1,7 @@
 before_script:
     - git submodule sync --recursive
     - git submodule update --init --recursive
-    - . anaconda_setup
+    - export PATH=/home/ords/crd/ccrn/scrd102/miniconda2/bin:$PATH
 
 stages:
     - run_pycmor
@@ -23,7 +23,6 @@ setup_and_run:
         - bin/pycmor/continuous_integration/config-pycmor-ci
         - cd wrk01
         - source path_export.sh
-        - source activate CMOR
         - ./callcp.sh
         - cp -f pycmor-driver-log_rc3.1-his01_*.log ../bin/pycmor/continuous_integration/
         - if [[ `git status --porcelain` ]]; then git diff; git status; exit -1; fi 
