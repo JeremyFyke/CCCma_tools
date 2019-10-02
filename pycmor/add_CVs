@@ -7,6 +7,7 @@ import argparse
 import json
 import sys
 import os
+from collections import OrderedDict
 
 def add_entry(field='', field_type='', entry_method='', source='', cv_file="cmip6-cmor-tables/Tables/CMIP6_CV.json"):
     """Takes in the provided json file and attempts to add the contained entry into
@@ -37,7 +38,7 @@ def add_entry(field='', field_type='', entry_method='', source='', cv_file="cmip
     if not os.path.isfile(cv_file):
         raise Exception("add_CVs: unable to find controlled vocabulary file : {}".format(cv_file))
     with open(cv_file,'r') as f:
-        CV_dict = json.load(f)
+        CV_dict = json.load(f,object_pairs_hook=OrderedDict)
 
     # get entry information
     if entry_method == "jsonfile":
@@ -70,7 +71,7 @@ def add_entry(field='', field_type='', entry_method='', source='', cv_file="cmip
     # add entry to CV and write new file
     CV_dict['CV'][field_type][field] = user_entry
     with open(cv_file,'w') as f:
-        json.dump(CV_dict,f,sort_keys=True,indent=4,separators=(',',':'))
+        json.dump(CV_dict,f,indent=4,separators=(',',':'))
 
 def process_args(args):
     """Translate given arguments into dictionary and check consistency
