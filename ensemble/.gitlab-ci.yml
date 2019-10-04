@@ -1,0 +1,87 @@
+# image: continuumio/miniconda3:latest - not usable on shell runner
+
+stages:
+  - test
+  - docs
+  - deploy
+
+before_script:
+  - export PATH="/home/rlr001/miniconda/bin:$PATH"
+  - conda env create -f canesm-ensemble-env.yaml --force
+  - source activate canesm-ensemble-env
+  - pip install .
+
+after_script:
+  - export PATH="/home/rlr001/miniconda/bin:$PATH"
+  - conda remove --name canesm-ensemble-env --all -y
+
+test:
+  stage: test
+  script:
+    - python -m pytest -s --cov
+    - rm -rf /home/ords/crd/ccrn/scrd108/ens_tst-00*
+    - rm -rf /home/scrd108/canesm_ensemble
+  except:
+    - tags
+
+pep8:
+  stage: test
+  before_script:
+    - export PATH="/home/rlr001/miniconda/bin:$PATH"
+    - conda create --name pep8checker python=3.6 --force
+    - source activate pep8checker
+    - pip install pycodestyle
+  script:
+    - pycodestyle canesm
+    - pycodestyle tests
+    - conda deactivate
+  except:
+    - tags
+  after_script:
+    - export PATH="/home/rlr001/miniconda/bin:$PATH"
+    - conda remove --name pep8checker --all -y
+
+docs:
+  stage: docs
+  script:
+    - conda install sphinx
+    - pip install sphinx_rtd_theme
+    - pip install sphinxcontrib-napoleon
+    - pip install sphinx_autodoc_typehints
+    - sphinx-build -b html -c docs/source docs/source docs/build
+    - python docs/push_to_host.py
+  only:
+    - master
+    - tags
+
+docs_dev:
+  stage: docs
+  script:
+    - conda install sphinx
+    - pip install sphinx_rtd_theme
+    - pip install sphinxcontrib-napoleon
+    - pip install sphinx_autodoc_typehints
+    - sphinx-build -b html -c docs/source docs/source docs/build
+    - python docs/push_to_host.py dev
+  only:
+    - development
+
+# create conda environments for general use (the latest and a tagged version)
+# this has the potential to break ensembles in the process of being setup...
+deploy:
+  stage: deploy
+  script:
+    - if [ -d /home/scrd108/.conda/envs/canesm-ensemble ]; then conda remove --name canesm-ensemble --all -y; fi
+    - conda create --name canesm-ensemble --clone canesm-ensemble-env
+    - if [ -d /home/scrd108/.conda/envs/canesm-ensemble-$CI_BUILD_TAG ]; then conda remove --name canesm-ensemble-$CI_BUILD_TAG --all -y; fi
+    - conda create --name canesm-ensemble-$CI_BUILD_TAG --clone canesm-ensemble-env
+  only:
+    - tags
+
+deploy_dev:
+  stage: deploy
+  script:
+    - if [ -d /home/scrd108/.conda/envs/canesm-ensemble-dev ]; then conda remove --name canesm-ensemble-dev --all -y; fi
+    - conda create --name canesm-ensemble-dev --clone canesm-ensemble-env
+  only:
+    - development
