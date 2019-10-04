@@ -112,10 +112,9 @@ class CanESMensemble:
 
         # loading from a base job
         self.share_member_code = True
-        self.share_executables = False
+        self.share_executables = True
 
         self.submit_ensemble = False
-        self.restart_info_in_canesm_cfg = False
 
         self._db_is_setup = False
         self.db = None
@@ -292,18 +291,8 @@ class CanESMensemble:
         job.restart_files = {key: self.restart_options[key][job_num] for key in self.restart_options}
         job.cpp_defs = self.cpp_defs
 
-        if self.restart_info_in_canesm_cfg:
-            job.canesm_cfg['parent_runid'] = self.restart_files[job_num]
-            job.canesm_cfg['parent_branch_time'] = convert_date(self.restart_dates[job_num])
-        else:
-            if self.tapeload[job_num]:
-                job.restart_files['runid_in'] = self.restart_files[job_num]
-                job.restart_files['date_in'] = convert_date(self.restart_dates[job_num])
-            else:
-                job.restart_files['runid_in_a'] = self.restart_files[job_num]
-                job.restart_files['date_in_a'] = convert_date(self.restart_dates[job_num])
-                job.restart_files['runid_in_c'] = self.restart_files[job_num]
-                job.restart_files['date_in_c'] = convert_date(self.restart_dates[job_num])
+        job.canesm_cfg['parent_runid'] = self.restart_files[job_num]
+        job.canesm_cfg['parent_branch_time'] = convert_date(self.restart_dates[job_num])
 
         if self.pp_rdm_num_pert[job_num] is not None:
             job.phys_parm['pp_rdm_num_pert'] = self.pp_rdm_num_pert[job_num]

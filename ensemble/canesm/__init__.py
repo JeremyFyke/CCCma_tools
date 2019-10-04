@@ -4,5 +4,5 @@ from canesm.job_submitter import CanESMsubmitter
 from canesm.canesm_database import CanESMensembleDB
 
 from ._version import get_versions
-__version__ = get_versions()['version']
+__version__ = get_versions()['full-revisionid']
 del get_versions
