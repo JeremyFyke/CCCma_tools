@@ -4,6 +4,7 @@
     non-standard conversions
 """
 import argparse
+import getpass
 import json
 import sys
 import os
@@ -25,6 +26,37 @@ def add_vartab_entry(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Tables"
             source_id : string
                 (optional) specifies what set of cccma variable tables to modify. Defaults to "CanESM5"
     """
+    # define required/optional fields in the user enty
+    #-- fields that the user has to define
+    required_cccma_user_fields = [  "CCCma TS var name",
+                                    "CCCma diag file"]
+
+    required_cmor_user_fields = [   "frequency",
+                                    "modeling_realm",
+                                    "standard_name",
+                                    "units",
+                                    "cell_methods",
+                                    "cell_measures",
+                                    "comment",
+                                    "dimensions",
+                                    "out_name",
+                                    "type",
+                                    "positive",
+                                    "valid_min",
+                                    "valid_max",
+                                    "ok_min_mean_abs",
+                                    "ok_max_mean_abs"]
+
+    #-- fields that the user can supply, but if not, defaults will be set
+    optional_cccma_user_fields = [  ("CCCma check", getpass.getuser()),
+                                    ("CCCma optional deck", None),
+                                    ("CCCma comment", None),
+                                    ("CCCma NetCDF comment", None),
+                                    ("CCCma target vertical grid", None),
+                                    ("CCCma target horizontal grid", None),
+                                    ("Include only for", None),
+                                    ("Exclude for", None)]
+
     # load user file if it exists
     if not os.path.isfile(varfile):
         raise Exception("alter_cmor_tabs-vartab : unable to locate {}".format(varfile))
@@ -47,12 +79,39 @@ def add_vartab_entry(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Tables"
 
     # loop over all variable entries in the user file, and add them to the necessary variable files
     for var in user_vardict:
+
         # extract the desired cmor table, and delete the key
         if not "CMOR table" in user_vardict[var]:
             excep_str = "CMOR table not found in {} entry in {}".format(var,varfile)
             raise Exception(excep_str)
         CMOR_table = user_vardict[var]["CMOR table"]
         del user_vardict[var]["CMOR table"]
+
+        # confirm that the required fields are present
+        for field in required_cccma_user_fields: 
+            if not field in user_vardict[var]:
+                raise Exception("unable to find the required cccma field '{}' in the user variable entry for '{}'".format(field,var))
+        for field in required_cmor_user_fields:
+            if not field in user_vardict[var]:
+                raise Exception("unable to find the required cmor field '{}' in the user variable entry for '{}'".format(field,var))
+
+        # create a separate dictionary for both the cccma and cmor tables
+        cccma_var_entry = user_vardict[var].copy()
+        cmor_var_entry  = user_vardict[var].copy()
+
+        # if necessary, add cccma specific fields to the cccma_vardict, and delete from cmor_vardict
+        for field in required_cccma_user_fields:
+            del cmor_var_entry[field]
+        for field,default in optional_cccma_user_fields:
+            if field in user_vardict[var]:
+                # field is present -> delete from cmor dictionary
+                del cmor_var_entry[field]
+            else:
+                # field isn't present -> add to cccma dictionary
+                cccma_var_entry[field] = default
+
+        # add 'CMOR Name' to cccma entry to be consistent with how our var tables are written
+        cccma_var_entry['CMOR Name'] = var
 
         # open the cccma/cmor variable tables
         cccma_vartab_file = os.path.join(source_vartab_dir,"CMIP6_{}.json".format(CMOR_table))
@@ -66,10 +125,16 @@ def add_vartab_entry(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Tables"
         with open(cmor_vartab_file,'r') as f:
             cmor_vartab = json.load(f,object_pairs_hook=OrderedDict)
 
-        # I NEED TO DETERMINE WHAT CCCMA SPECIFIC FIELDS ARE REQUIRED BY PYCMOR
-        # AND WHAT ARENT. ADDITIONALLY, I NEED TO DETERMINE A SUBSET OF THE KEYS 
-        # THAT THE USER MUST PROVIDED, VS WHAT WE CAN JUST SET A DEFAULT FOR
-
+        # add entries to the relevant table 
+        cccma_vartab[var] = cccma_var_entry
+        cmor_vartab['variable_entry'][var] = cmor_var_entry
+        
+        # write the new variable table files
+        #   - Note the different indent levels are required to match how the files were originally written
+        with open(cccma_vartab_file,'w') as f:
+            json.dump(cccma_vartab,f,indent=2,separators=(', ',': '))
+        with open(cmor_vartab_file,'w') as f:
+            json.dump(cmor_vartab,f,indent=4,separators=(', ',': '))
 
 def add_CV_entry(field='', field_type='', entry_method='', source='', cv_file="cmip6-cmor-tables/Tables/CMIP6_CV.json"):
     """Takes in the provided json file and attempts to add the contained entry into
