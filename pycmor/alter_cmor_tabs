@@ -55,7 +55,8 @@ def add_vartab_entry(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Tables"
                                     ("CCCma target vertical grid", None),
                                     ("CCCma target horizontal grid", None),
                                     ("Include only for", None),
-                                    ("Exclude for", None)]
+                                    ("Exclude for", None),
+                                    ("priority", 0)]
 
     # load user file if it exists
     if not os.path.isfile(varfile):
