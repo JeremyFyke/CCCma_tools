@@ -5208,7 +5208,8 @@
             },
             "faf-antwater-stress":{
                 "activity_id":[
-                    "FAFMIP"
+                    "FAFMIP",
+                    "CCCma-Dev"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5257,7 +5258,8 @@
             },
             "faf-heat-NA0pct":{
                 "activity_id":[
-                    "FAFMIP"
+                    "FAFMIP",
+                    "CCCma-Dev"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5281,7 +5283,8 @@
             },
             "faf-heat-NA50pct":{
                 "activity_id":[
-                    "FAFMIP"
+                    "FAFMIP",
+                    "CCCma-Dev"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -6110,7 +6113,8 @@
             },
             "histSST-noLu":{
                 "activity_id":[
-                    "AerChemMIP"
+                    "AerChemMIP",
+                    "CCCma-Dev"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9551,7 +9555,8 @@
             },
             "ssp370pdSST":{
                 "activity_id":[
-                    "AerChemMIP"
+                    "AerChemMIP",
+                    "CCCma-Dev"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
