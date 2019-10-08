@@ -9,7 +9,7 @@ set -a
  runid="runid"; year="yyyy"; year_rtdiag_start="yyyy"; month_rtdiag_start="mm"; crawork="crawork";
 
  # pycmor settings
- ncconv_cmmt=""; pycmor_env="CMOR"; 
+ ncconv_cmmt=""; pycmor_env="py2_cmor_v1"; 
  ncconv_exptab_repo="git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git";
  ncconv_exptab="${CCRNSRC}/cmip6_experiments/cmip6_experiment.txt"; ncconv_tabs2conv=""
 
@@ -39,7 +39,7 @@ cat > Execute_Script <<'end_of_script'
 # CSS, Aug 2019
 
 # source script
-. ${CCRNSRC}/CanESM/CanDIAG/diag4/ncconv.dk
+. ${CCRNSRC}/CanESM/CanDIAG/diag4/ncconv.sh
 
 end_of_script
 
