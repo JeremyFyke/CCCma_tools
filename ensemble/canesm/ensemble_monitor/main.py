@@ -167,8 +167,7 @@ def get_job_info(ens, jobnum, qstat=None, conn=None, error_files=None):
 
     filename = os.path.join(job.ccrnsrc, '..', job.runid + '-log.db')
     if conn is None:
-        with RemoteDBConn(filename, machine=ens.machine, user=ens.user) as db:
-            data = pd.read_sql_query('SELECT * FROM events', db)
+        data = job.events
     else:
         tmp_filename = os.path.join(log_directory(), os.path.basename(filename) + '.tmp')
 

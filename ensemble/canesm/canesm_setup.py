@@ -5,10 +5,11 @@ import os
 from typing import Dict, Union
 from canesm.exceptions import wrap_canesm_remotefail, RemoteError
 import canesm
-from canesm.util import (RemoteFile, ProcessBash, ProcessCPPDef, ProcessString,
+from canesm.util import (RemoteFile, RemoteDBConn, ProcessBash, ProcessCPPDef, ProcessString,
                          year_from_time, month_from_time, previous_month, add_time)
 from typing import Type
 import logging
+import pandas as pd
 
 
 class CanESMsetup:
@@ -132,6 +133,18 @@ class CanESMsetup:
             result = self.run_command('echo $WRK_DIR')
             self._wrk_dir = result.stdout.strip()
         return self._wrk_dir
+
+    @property
+    def events(self) -> pd.DataFrame:
+        """
+        return the history of events
+        """
+
+        filename = os.path.join(self.ccrnsrc, '..', self.runid + '-log.db')
+        with RemoteDBConn(filename, machine=self.machine, user=self.user) as db:
+            data = pd.read_sql_query('SELECT * FROM events', db)
+
+        return data
 
     @wrap_canesm_remotefail
     def _process_file(self, file: str, settings: Dict[str, Union[str, int, float]],
