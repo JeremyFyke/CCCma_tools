@@ -323,6 +323,11 @@ sed -i "s:cancpl_repo=.*:cancpl_repo=${CCRNSRC}/CanESM/CanCPL/:g" ${WRK_DIR}/can
 ## Enable the next line to propagate $CANESM_CMIP into "production" setting in ${WRK_DIR}/canesm.cfg
 sed -i "s/^production=.*/production=${CANESM_CMIP}/g" ${WRK_DIR}/canesm.cfg
 
+##
+# TEMPORARY -> turn off inline netcdf conv for non cmip runs
+##
+sed -i "s/^with_netcdf_conv=[0-9]/with_netcdf_conv=${CANESM_CMIP}/" ${WRK_DIR}/canesm.cfg
+
 # in plotmix_job
 sed -i -e "s/runid=runid;/runid=${CANESM_RUNID};/" -e "s/username=username;/username=$NAME;/" -e "s/user=USER;/user=$USER;/" ${WRK_DIR}/plotmix_job_${CANESM_RUNID}
 
