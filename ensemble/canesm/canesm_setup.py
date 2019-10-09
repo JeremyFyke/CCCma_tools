@@ -516,7 +516,11 @@ class CanESMsetup:
             self.logger.debug(self.runid + ': ' + str(e))
 
         try:
-            self.run_command('rm -rf ' + self.wrk_dir)
+            wrk_dir = self.wrk_dir
+            if self.runid not in wrk_dir:  # make sure we know what we are deleting
+                raise ValueError(self.runid + ' was not found in ' + wrk_dir + ', not deleting this path')
+
+            self.run_command('rm -rf ' + wrk_dir, setup_env=False)
         except RemoteError as e:
             self.logger.debug(self.runid + ': ' + str(e))
 
