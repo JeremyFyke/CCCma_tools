@@ -407,6 +407,8 @@ class CanESMensemble:
 
         # determine what jobs need to be setup
         issetup = self.db.get(column='setup', keys=self.runids)
+        if type(issetup) is int:
+            issetup = [issetup]
 
         self.logger.info('setting up the ensemble')
         for idx in [i for i in range(0, self.ensemble_size) if issetup[i]]:
