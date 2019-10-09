@@ -803,7 +803,7 @@ def access_file(fn, logfile=None):
     else:
         return 0
 
-def create_user_table(runid, vardat, model_grid, user_f_template='cccma_user_input.json', CMIP6_CV_loc='CMIP6_CVs',
+def create_user_table(runid, vardat, realm, user_f_template='cccma_user_input.json', CMIP6_CV_loc='CMIP6_CVs',
                         expdict=None, outpath='output', version='version', production=False):
     """
         Using the variable table, experiment table, and the CMIP6 source id CV, create custom
@@ -816,8 +816,8 @@ def create_user_table(runid, vardat, model_grid, user_f_template='cccma_user_inp
             vardat : dict
                 dictionary containing information for the specified variable
                 (should come from variable table)
-            model_grid : str
-                grid type to store in the user table
+            realm : str
+                realm for which to extract grid info to store in the user table
             user_f_template : str **optional**
                 default file used as template for the user table (information
                 from exp and var tables will be used to modify some of these
@@ -870,22 +870,9 @@ def create_user_table(runid, vardat, model_grid, user_f_template='cccma_user_inp
         user_tab['DISCLAIMER'] = Disclaimer
 
     # replace with pertinent experiment info
-    user_tab, setexp_err = set_exp_info(user_tab, runid, expdict=expdict)
+    source_id_f = os.path.join(CMIP6_CV_loc,"CMIP6_source_id.json")
+    user_tab, setexp_err = set_exp_info(user_tab, runid, realm, expdict=expdict, source_id_f=source_id_f, production=production)
     err_log += setexp_err
-
-    # replace with pertinent grid info (this could maybe be a function)
-    # -- get source info
-    source_id_f = "{}/CMIP6_source_id.json".format(CMIP6_CV_loc)
-    with open(source_id_f,'r') as f:
-        source_id_dct    = json.load(f)
-        CanESM_comp_info = source_id_dct['source_id']['CanESM5']['model_component'][model_grid]
-
-    # -- extract grid info (this regex searches for text between parentheses)
-    grid = re.search('(?<=\().*(?=\))',CanESM_comp_info['description']).group(0)
-
-    # -- set grid and nominal resolution
-    user_tab['grid']                = grid
-    user_tab['nominal_resolution']  = CanESM_comp_info['native_nominal_resolution']
 
     # log pycmor hash
     os.chdir(pycmordir)
@@ -910,7 +897,8 @@ def create_user_table(runid, vardat, model_grid, user_f_template='cccma_user_inp
 
     return user_f_output, err_log
 
-def set_exp_info(user_tab, runid, expdict=None, exptable='cmip6_experiments/cmip6_experiment.txt'):
+def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experiments/cmip6_experiment.txt',
+                    source_id_f="CMIP6_CVs/CMIP6_source_id.json", production=False):
     """
         Take in an existing user table and replace values with information defined in experiment table
 
@@ -920,11 +908,19 @@ def set_exp_info(user_tab, runid, expdict=None, exptable='cmip6_experiments/cmip
                 dictionary containing the user table info to be modified
             runid : str
                 runid for the experiment that produced the data
+            realm : str
+                the realm for which to extract grid information for (eg: ``ocean``, ``atmos``) 
             expdict : dict
                 dictionary containing information on various experiments
             exptable : str
-                absolute file name of the table containing info for CCCma
+                path to the table file containing info for CCCma
                 experiments.  Only used if expdict isn't given.
+            source_id_f : str
+                path the to file containing cmor CV file, which should contain grid information for
+                the source id in question
+            production : bool
+                tells function to raise exception or not, if it can't find the desired source id in
+                source_id_f
 
         Returns
         -------
@@ -1018,6 +1014,33 @@ def set_exp_info(user_tab, runid, expdict=None, exptable='cmip6_experiments/cmip
     updated_user_tab['branch_time_in_parent']   = flt_brncht_prnt
     updated_user_tab['branch_time_in_child']    = flt_brncht_chld
     updated_user_tab['parent_time_units']       = ref_time
+
+    # model grid information
+    #   -- get source id info from pertinent CV file
+    source_id = runid_dat['Source ID']
+    with open(source_id_f,'r') as f:
+        source_id_dct    = json.load(f)
+
+    #   -- confirm that the given source id is logged in the CV
+    if not source_id in source_id_dct['source_id']:
+        if production:
+            err_text = "The given Source ID {} is not present in {}!".format(source_id,source_id_f)
+            err_text += "\nHalting conversion...\n"
+            raise Exception(err_text)
+        else:
+            err_log += "WARNING: Failed to find {} in {}! ".format(source_id,source_id_f)
+            err_log += " Defaulting to using 'CanESM5'...\n"
+            source_id = "CanESM5"
+
+    #   -- extract component information
+    source_comp_info = source_id_dct['source_id'][source_id]['model_component'][realm]
+
+    # -- extract grid info (this regex searches for text between parentheses)
+    grid = re.search('(?<=\().*(?=\))',source_comp_info['description']).group(0)
+
+    # -- set grid and nominal resolution
+    updated_user_tab['grid']                = grid
+    updated_user_tab['nominal_resolution']  = source_comp_info['native_nominal_resolution']
 
     #===========================
     # add CCCma specific fields
