@@ -20,6 +20,7 @@ class TestLocalConfig:
         assert ens.max_threads == 1
 
     def test_setup_table(self, caplog):
+
         ens = CanESMensemble.from_config_file(os.path.join(setup_folder, 'test_config_table.yaml'))
         assert ens.share_member_code
         assert ens.phys_parm['pp_solar_const'] == [1360.747, 1361.747, 1362.747, 1363.747, 1364.747]
@@ -32,6 +33,19 @@ class TestLocalConfig:
         assert 'WARNING' in caplog.text
         assert 'runid' in caplog.text
         assert 'canesm_cfg' in caplog.text
+
+    def test_setup_single_job(self):
+
+        # make sure broadcasting works properly when only one member is present
+        ens = CanESMensemble.from_config_file(os.path.join(setup_folder, 'single_job.yaml'))
+        jobs = ens.jobs
+        job = jobs[0]
+        assert ens.ensemble_size == 1
+        assert ens.share_member_code
+        assert ens.start_time == [1990]
+        assert ens.stop_time == [2014]
+        # assert ens.pp_rdm_num_pert == [None]
+        assert ens.max_threads == 1
 
     def test_broadcasting(self):
 
