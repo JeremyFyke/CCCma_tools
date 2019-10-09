@@ -137,29 +137,19 @@ def add_vartab_entry(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Tables"
         with open(cmor_vartab_file,'w') as f:
             json.dump(cmor_vartab,f,indent=4,separators=(', ',': '))
 
-def add_CV_entry(field='', field_type='', entry_method='', source='', cv_file="cmip6-cmor-tables/Tables/CMIP6_CV.json"):
-    """Takes in the provided json file and attempts to add the contained entry into
+def add_to_CV(field='', field_type='', source_file='', cv_file="cmip6-cmor-tables/Tables/CMIP6_CV.json"):
+    """Takes in the provided json file and attempts to add the contained entries into
        the cmor CVs
 
         Parameters
         ----------
-            field : string
-                (required) the entry to be searched for
             field_type : string
                 (required) the type of entry ``field`` is - one of "source_id", "activity_id", "experiment_id" or "sub_experiment_id"
-            entry_method : string
-                (required) defines where the entry is coming from - one of "copy" or "jsonfile"
-                    - "copy"        : copy the entry given in ``source``
-                    - "jsonfile"    : use the user defined json file defined in ``source``
-            source : string
-                (required) see ``entry_method``
+            source_file : string
+                (required) the file containing the entries to add
             cv_file : str
                 (optional) the CV file to modify - defaults to "cmip6-cmor-tables/Tables/CMIP6_CV.json"
     """
-    # check that the entry method is valid
-    allowed_entry_methods = ["copy","jsonfile"]
-    if not entry_method in allowed_entry_methods:
-        raise Exception("{} is an unsupported entry method!".format(entry_method))
 
     # open/load the CV
     if not os.path.isfile(cv_file):
@@ -167,36 +157,20 @@ def add_CV_entry(field='', field_type='', entry_method='', source='', cv_file="c
     with open(cv_file,'r') as f:
         CV_dict = json.load(f,object_pairs_hook=OrderedDict)
 
-    # get entry information
-    if entry_method == "jsonfile":
-        # check that the file exists
-        if not os.path.isfile(source):
-            raise Exception("unable to find the specified json file : {}".format(source))
-        
-        # open file and load data into dictionary
-        with open(source,'r') as f:
-            user_entry = json.load(f)
+    # check that the file exists
+    if not os.path.isfile(source_file):
+        raise Exception("unable to find the specified json file : {}".format(source))
+    
+    # open file and load data into dictionary
+    with open(source_file,'r') as f:
+        user_entries = json.load(f)
 
-        # confirm that the desired entry is actually contained in the json file
-        if not field in user_entry:
-            raise Exception("{} is not contained in {}!".format(field,source))
-        else:
-            # extract it
-            user_entry = user_entry[field]
+    # loop over all the entries and add them to the CV
+    for entry in user_entries:
+        # add entry to CV and write new file
+        CV_dict['CV'][field_type][entry] = user_entries[entry]
 
-    elif entry_method == "copy":
-        # try to copy the entry
-        try:
-            user_entry = CV_dict['CV'][field_type][source]
-        except KeyError:
-            raise Exception("the specified entry to copy ({} => {}) does not exist!".format(field_type,source))
-        
-        # update the nested entry for 'field_type' if its present
-        if field_type in user_entry:
-            user_entry[field_type] = field
-
-    # add entry to CV and write new file
-    CV_dict['CV'][field_type][field] = user_entry
+    # write updated CV
     with open(cv_file,'w') as f:
         json.dump(CV_dict,f,indent=4,separators=(',',':'))
 
@@ -230,13 +204,8 @@ def process_args(args):
             arg_dict['field_type']  = "sub_experiment_id"
             arg_dict['field']       = args.subexperiment_id
 
-        # get entry method
-        if args.jsonfile:
-            arg_dict['entry_method'] = "jsonfile"
-            arg_dict['source']       = args.jsonfile
-        elif args.entry2copy:
-            arg_dict['entry_method'] = "copy"
-            arg_dict['source']       = args.entry2copy
+        # set source file
+        arg_dict['source_file'] = args.jsonfile
 
         # set cv file if given
         if args.cv_file:
@@ -262,27 +231,23 @@ if __name__ == "__main__":
     #----------
     # CV Parser 
     add_cv_p = subparsers.add_parser('CV', 
-                                help="Add entry to the controlled vocabulary (CV)")
+                                help="Add entries to the controlled vocabulary (CV)")
     add_cv_p.set_defaults(target="CV")
 
+    # *required* the json file containing the desired entries
+    add_cv_p.add_argument("jsonfile", metavar="JSONFILE", type=str, 
+                                help="The json file containing the desired entries")
+
     # make mutually exclusive arg group for fields to check
-    field_type_group = add_cv_p.add_mutually_exclusive_group(required=True)
-    field_type_group.add_argument("--src", metavar="SOURCE ID", type=str, dest="source_id",
-                                help="Model Source ID (i.e. CanESM5, CanESM5-CanOE)")
-    field_type_group.add_argument("--act", metavar="ACTIVITY ID", type=str, dest="activity_id",
-                                help="Activity ID (i.e. CMIP, AMIP)")
-    field_type_group.add_argument("--exp", metavar="EXPERIMENT ID", type=str, dest="experiment_id",
-                                help="Experiment ID (i.e. historical, piControl)")
-    field_type_group.add_argument("--subexp", metavar="SUBEXPERIMENT ID", type=str, dest="subexperiment_id",
-                                help="Subexperiment ID")
-
-
-    # define group which defines how the CV should be populated
-    entry_method_group = add_cv_p.add_mutually_exclusive_group(required=True) 
-    entry_method_group.add_argument("-j", "--jsonfile", metavar="JSONFILE", type=str, dest="jsonfile", 
-                                help="use the following JSON file for specifying the entry")
-    entry_method_group.add_argument("-c", "--copy", metavar="CV ENTRY", type=str, dest="entry2copy",
-                                help="copy the given CV entry, but change the key name when adding to the CV")
+    group = add_cv_p.add_mutually_exclusive_group(required=True)
+    group.add_argument("--src", dest="source_id", action="store_true",
+                                help="Add Source IDs (i.e. CanESM5, CanESM5-CanOE) from the given file")
+    group.add_argument("--act", dest="activity_id", action="store_true",
+                                help="Add Activity IDs (i.e. CMIP, AMIP) from the given file")
+    group.add_argument("--exp", dest="experiment_id", action="store_true",
+                                help="Add Experiment IDs (i.e. historical, piControl) from the given file")
+    group.add_argument("--subexp", dest="subexperiment_id", action="store_true",
+                                help="Add Subexperiment IDs from the given file")
 
     # define additional optional args
     add_cv_p.add_argument("--CV", metavar="CV FILE", type=str, dest="cv_file", 
@@ -319,7 +284,7 @@ if __name__ == "__main__":
     # alter tables
     #=============
     if args.target == "CV":
-        add_CV_entry(**processed_args)
+        add_to_CV(**processed_args)
     elif args.target == "vartab":
         add_vartab_entry(**processed_args)
 
