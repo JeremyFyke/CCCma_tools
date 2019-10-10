@@ -94,11 +94,7 @@ echo "#!/bin/sh
 startdate=\`date +%s\`
 pwd=\`pwd\`" > ${output_script}
 
-# merge all Execute_Script sections
-echo "
-Merging all Execute_Script sections...
-"
-
+# merge all scripts (create temp dir for each script)
 for script in ${input_scripts} ; do
   echo Processing $script ...
   # scan all directories where scripts can be found
@@ -111,7 +107,7 @@ for script in ${input_scripts} ; do
       echo Found $dir/$script
       echo "
 #========= $script start ===================================
-rm -rf \$pwd/tmp.$script ; mkdir -p \$pwd/tmp.$script ; cd \$pwd/tmp.$script ; cp \$pwd/Input_Cards ." >> ${output_script}
+rm -rf \$pwd/tmp.$script ; mkdir -p \$pwd/tmp.$script ; cd \$pwd/tmp.$script" >> ${output_script}
       cat $dir/$script >> ${output_script}
       echo "
 cd \$pwd; rm -rf \$pwd/tmp.$script
