@@ -10,7 +10,7 @@ import sys
 import os
 from collections import OrderedDict
 
-def add_vartab_entry(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Tables", source_id="CanESM5"):
+def add_vartab_entries(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Tables", source_id="CanESM5"):
     """Take in the variable information from the specified vartab, and add it to the relevant cccma variable 
        tables, along with the cmor variable table
        
@@ -137,14 +137,15 @@ def add_vartab_entry(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Tables"
         with open(cmor_vartab_file,'w') as f:
             json.dump(cmor_vartab,f,indent=4,separators=(', ',': '))
 
-def add_to_CV(field='', field_type='', source_file='', cv_file="cmip6-cmor-tables/Tables/CMIP6_CV.json"):
+def add_CV_entries(field_type, source_file, cv_file="cmip6-cmor-tables/Tables/CMIP6_CV.json"):
     """Takes in the provided json file and attempts to add the contained entries into
        the cmor CVs
 
         Parameters
         ----------
             field_type : string
-                (required) the type of entry ``field`` is - one of "source_id", "activity_id", "experiment_id" or "sub_experiment_id"
+                (required) what type of entires are contained in the source file.
+                    One of "source_id", "activity_id", "experiment_id" or "sub_experiment_id"
             source_file : string
                 (required) the file containing the entries to add
             cv_file : str
@@ -174,8 +175,49 @@ def add_to_CV(field='', field_type='', source_file='', cv_file="cmip6-cmor-table
     with open(cv_file,'w') as f:
         json.dump(CV_dict,f,indent=4,separators=(',',':'))
 
+def copy_CV_entry(new_entry, entry2copy, field_type, cv_file="cmip6-cmor-tables/Tables/CMIP6_CV.json"):
+    """Copy an existing entry in the cmor CVs with a new key
+
+        Parameters
+        ----------
+            new_entry : string
+                name to use for the new key in the CV
+            entry2copy : string 
+                name of the entry to copy 
+            field_type :
+                type of field to copy in the CV. One of "source_id", "activity_id", 
+                    "experiment_id" or "sub_experiment_id"
+            cv_file : str
+                (optional) the CV file to modify - defaults to "cmip6-cmor-tables/Tables/CMIP6_CV.json"
+    """
+    # open/load the CV
+    if not os.path.isfile(cv_file):
+        raise Exception("unable to find controlled vocabulary file : {}".format(cv_file))
+    with open(cv_file,'r') as f:
+        CV_dict = json.load(f,object_pairs_hook=OrderedDict)
+
+    # initialize the user entry by copying the original
+    try:
+        # assumes its a dictionary, so we must explicity copy
+        user_entry = CV_dict['CV'][field_type][entry2copy].copy()
+    except AttributeError:
+        # the entry isn't a dictionary, no need to copy
+        user_entry = CV_dict['CV'][field_type][entry2copy]
+    except KeyError:
+        raise Exception("the specified entry to copy ({} => {}) does not exist!".format(field_type,entry2copy))
+
+    # update the nested entry for 'field_type' if its present
+    if field_type in user_entry:
+        user_entry[field_type] = new_entry
+
+    # add entry to CV and write to file
+    CV_dict['CV'][field_type][new_entry] = user_entry
+    with open(cv_file,'w') as f:
+        json.dump(CV_dict,f,indent=4,separators=(',',':'))
+
 def process_args(args):
     """Translate given arguments into dictionary and check consistency
+
        
         Parameters 
         ----------
@@ -189,20 +231,16 @@ def process_args(args):
     # initiate dict
     arg_dict = {} 
 
-    if args.target == "CV":
+    if args.target == "add2cv":
         # determine the field type
         if args.source_id:
             arg_dict['field_type']  = "source_id"
-            arg_dict['field']       = args.source_id
         elif args.activity_id:
             arg_dict['field_type']  = "activity_id"
-            arg_dict['field']       = args.activity_id
         elif args.experiment_id:
             arg_dict['field_type']  = "experiment_id"
-            arg_dict['field']       = args.experiment_id
         elif args.subexperiment_id:
             arg_dict['field_type']  = "sub_experiment_id"
-            arg_dict['field']       = args.subexperiment_id
 
         # set source file
         arg_dict['source_file'] = args.jsonfile
@@ -211,11 +249,29 @@ def process_args(args):
         if args.cv_file:
             arg_dict['cv_file'] = args.cv_file
 
-    elif args.target == "vartab":
+    elif args.target == "add2vartabs":
         arg_dict['varfile']     = args.varfile
         arg_dict['source_id']   = args.source_id
         arg_dict['cmortabdir']  = args.cmortabdir
         arg_dict['cccmatabdir'] = args.cccmatabdir
+
+    elif args.target == "cpCVent":
+        arg_dict['new_entry']  = args.new_entry
+        arg_dict['entry2copy'] = args.entry2copy
+
+        # determine field type
+        if args.source_id:
+            arg_dict['field_type'] = "source_id"
+        elif args.activity_id:
+            arg_dict['field_type'] = "activity_id"
+        elif args.experiment_id:
+            arg_dict['field_type'] = "experiment_id"
+        elif args.subexperiment_id:
+            arg_dict['field_type'] = "sub_experiment_id"
+
+        # set cv file if given
+        if args.cv_file:
+            arg_dict['cv_file'] = args.cv_file
 
     return arg_dict
 
@@ -228,50 +284,74 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(prog = "alter_cmor_tabs", description = prog_desc)
     subparsers = parser.add_subparsers()
     
-    #----------
-    # CV Parser 
-    add_cv_p = subparsers.add_parser('CV', 
-                                help="Add entries to the controlled vocabulary (CV)")
-    add_cv_p.set_defaults(target="CV")
+    #---------------------
+    # Add to CV subcommand
+    add2cv_parser = subparsers.add_parser('add2cv',help="Add entries to the controlled vocabulary (CV)")
+    add2cv_parser.set_defaults(target="add2cv")
 
-    # *required* the json file containing the desired entries
-    add_cv_p.add_argument("jsonfile", metavar="JSONFILE", type=str, 
+    # the json file containing the desired entries
+    add2cv_parser.add_argument("jsonfile", metavar="JSONFILE", type=str, 
                                 help="The json file containing the desired entries")
-
-    # make mutually exclusive arg group for fields to check
-    group = add_cv_p.add_mutually_exclusive_group(required=True)
-    group.add_argument("--src", dest="source_id", action="store_true",
+    # flag to define what type of entries will be added
+    add2cv_group = add2cv_parser.add_mutually_exclusive_group(required=True)
+    add2cv_group.add_argument("--src", dest="source_id", action="store_true",
                                 help="Add Source IDs (i.e. CanESM5, CanESM5-CanOE) from the given file")
-    group.add_argument("--act", dest="activity_id", action="store_true",
+    add2cv_group.add_argument("--act", dest="activity_id", action="store_true",
                                 help="Add Activity IDs (i.e. CMIP, AMIP) from the given file")
-    group.add_argument("--exp", dest="experiment_id", action="store_true",
+    add2cv_group.add_argument("--exp", dest="experiment_id", action="store_true",
                                 help="Add Experiment IDs (i.e. historical, piControl) from the given file")
-    group.add_argument("--subexp", dest="subexperiment_id", action="store_true",
+    add2cv_group.add_argument("--subexp", dest="subexperiment_id", action="store_true",
                                 help="Add Subexperiment IDs from the given file")
-
-    # define additional optional args
-    add_cv_p.add_argument("--CV", metavar="CV FILE", type=str, dest="cv_file", 
+    # (optional) path to CV
+    add2cv_parser.add_argument("--CV", metavar="CV FILE", type=str, dest="cv_file", 
                                 default="cmip6-cmor-tables/Tables/CMIP6_CV.json",
                                 help=("File containing the controlled vocabulary. ")+
                                      ("defaults to cmip6-cmor-tables/Tables/CMIP6_CV.json"))
 
-    #----------------------
-    # Variable Table Parser 
-    add_vartab_p = subparsers.add_parser('VAR', 
+    #--------------------------
+    # Copy CV entry subcommand
+    cpCVent_parser = subparsers.add_parser('cpCVent',help="Copy existing CV entry with new key")
+    cpCVent_parser.set_defaults(target="cpCVent")
+    
+    # the name of the new, desired entry
+    cpCVent_parser.add_argument("new_entry",metavar="NEW_ENTRY",type=str,
+                                help="The name of the new entry")
+    # the name of the entry to be copied
+    cpCVent_parser.add_argument("entry2copy",metavar="ENTRY_TO_COPY",type=str,
+                                help="The name of the existing entry, to be copied")
+    # flag to define what type of entry it is
+    cpCVent_group = cpCVent_parser.add_mutually_exclusive_group(required=True)
+    cpCVent_group.add_argument("-s","--src", dest="source_id", action="store_true",
+                                help="Copy a Source ID (i.e. CanESM5, CanESM5-CanOE)")
+    cpCVent_group.add_argument("-a","--act", dest="activity_id", action="store_true",
+                                help="Copy an Activity ID (i.e. CMIP, AMIP)")
+    cpCVent_group.add_argument("-e","--exp", dest="experiment_id", action="store_true",
+                                help="Copy Experiment ID (i.e. historical, piControl)")
+    cpCVent_group.add_argument("-u","--subexp", dest="subexperiment_id", action="store_true",
+                                help="Copy Subexperiment ID")
+    # (optional) path to CV
+    cpCVent_parser.add_argument("--CV", metavar="CV FILE", type=str, dest="cv_file", 
+                                default="cmip6-cmor-tables/Tables/CMIP6_CV.json",
+                                help=("File containing the controlled vocabulary. ")+
+                                     ("defaults to cmip6-cmor-tables/Tables/CMIP6_CV.json"))
+
+    #----------------------------------
+    # Add to variable tables subcommand
+    add2vartabs_parser = subparsers.add_parser('add2vartabs',
                                 help="Add variable information to the cmor variable tables, and equivalent CCCma tables")
-    add_vartab_p.set_defaults(target="vartab")
+    add2vartabs_parser.set_defaults(target="add2vartabs")
 
     # required args
-    add_vartab_p.add_argument("varfile", type=str, 
+    add2vartabs_parser.add_argument("varfile", type=str, 
                                 help="json file containing the additional variable info")
-    add_vartab_p.add_argument("source_id", type=str,
+    add2vartabs_parser.add_argument("source_id", type=str,
                                 help="relevant source ID, which is used to determine the relevant CCCma variable tables")
 
     # optional args that define where the CMOR/CCCma tables are contained
-    add_vartab_p.add_argument("-C", "--cmortabdir", metavar="CMOR TAB DIR", type=str, dest="cmortabdir",
+    add2vartabs_parser.add_argument("-C", "--cmortabdir", metavar="CMOR TAB DIR", type=str, dest="cmortabdir",
                                 default="cmip6-cmor-tables/Tables", 
                                 help="path to the cmor table directory. Defaults to 'cmip6-cmor-tables/Tables'")
-    add_vartab_p.add_argument("-c", "--cccmatabdir", metavar="CCCMA TAB DIR", type=str, dest="cccmatabdir", required=True,
+    add2vartabs_parser.add_argument("-c", "--cccmatabdir", metavar="CCCMA TAB DIR", type=str, dest="cccmatabdir", required=True,
                                 help="path to the cccma table directory")
 
     #=================
@@ -283,8 +363,10 @@ if __name__ == "__main__":
     #=============
     # alter tables
     #=============
-    if args.target == "CV":
-        add_to_CV(**processed_args)
-    elif args.target == "vartab":
-        add_vartab_entry(**processed_args)
+    if args.target == "add2cv":
+        add_CV_entries(**processed_args)
+    elif args.target == "cpCVent":
+        copy_CV_entry(**processed_args)  
+    elif args.target == "add2vartabs":
+        add_vartab_entries(**processed_args)
 
