@@ -116,7 +116,6 @@ set -a
 # number of saves per day (4 => 6hr data)
  nsavesgw_per_day="   4" ### NB FOR RUNS DONE PRIOR TO ~FEB 18, 2019 this parameter should be set to 1
 
-
 #  * ............................ Condef Parameters ............................
 
 join=1
@@ -131,13 +130,9 @@ wxstats=on
 xtracld=off
 xtradif=on
 
-tmpsave=off
-
+debug=off
 
 splitfiles=on       # switch on the splitting mode.
-#splitfiles_gg=on   # the above switch is equivalent to the following three switches.
-#splitfiles_sp=on
-#splitfiles_td=on
 
 vorstat=on     # =on to save vorticity (to output rv850 in CMIP6 6hrPlevPt table)
 gssave=off     # =on to save subdaily main prognostic gridded variables on eta levels (in gpintstats2.dk)
@@ -148,37 +143,6 @@ nocleanup=off  # =on to deactivate cleanall.dk and leave all subdaily files save
 tdfiles=off    # =on means AGCM creates tendency files, =off does not create them
 
 #  * ............................. Deck Definition .............................
-
-# --------------------------------- Compute beta/del and process DATA
-#                                   DESCRIPTION records.
-# . delmodinfo.dk
-# # --------------------------------- Interpolate model data on pressure
-# #                                   levels + PMSL.
-# . gpintstat2.dk
-# # --------------------------------- Model physics statistics (from gs files).
-# . gsstats7.dk
-# # --------------------------------- Tracer statistics.
-# . xstats5.dk
-# # --------------------------------- "xtrachem" diagnostics.
-# . xtrachem.dk
-# # --------------------------------- "xtraconv" diagnostics.
-# . xtraconv2.dk
-# # --------------------------------- Snow property diagnostic deck (for ISNOALB).
-# . effrdsrbc1.dk
-# # --------------------------------- Duo's extra diagnostics.
-# . xtradust_bulk.dk
-# . aodpth_volc1.dk
-# #. aerorf.dk
-# # --------------------------------- COSP diagnostics.
-# #. cosp4_daily.dk
-# #. cosp4_monthly.dk
-# # --------------------------------- Creation of cp file (from cm files)
-# #. cmstats2.dk
-# # --------------------------------- Creation of tp file (from tm files)
-# # . tmstats.dk
-# # . velpot_trop.dk
-# # --------------------------------- cleanup
-# . cleanall.dk
 
 . merged_diag_deck.dk
 
