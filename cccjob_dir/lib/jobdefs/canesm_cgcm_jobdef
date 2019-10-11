@@ -755,6 +755,10 @@ couplermod="00000";
  # ln_c14int=.false. means use a constant value (0.)
  ln_c14int=.false.
 
+ # ln_co2int=.true.  means interpolate the CO2 value from data read from a file.
+ # ln_co2int=.false. means use a constant value (0.)
+ ln_co2int=.false.
+
  # Check for FAFMIP related quantities
  ln_faftau=.false.
  ln_fafemp=.false.
