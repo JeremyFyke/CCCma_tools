@@ -8,9 +8,25 @@ set -a
 
  runid="runid"; year="yyyy"; mon="mm"; run_start_year="yyy";run_start_month="mm";
  uxxx="mc"; canesm_dump_hist_suffix_list="" ;
+ canesm_dump_hist_short_term="on";
 
  # set the default to not delete files (they will be deleted in a separate job)
  delete_hist=off
+
+  # These variables are set when the job string is created
+  previous_year=NotSet
+  previous_month=NotSet
+
+  current_year=NotSet
+  current_month=NotSet
+
+  next_year=NotSet
+  next_month=NotSet
+
+  run_start_year=NotSet
+  run_start_month=NotSet
+  run_stop_year=NotSet
+  run_stop_month=NotSet
 
  crawork="crawork";
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
@@ -21,7 +37,7 @@ set -a
  noprint=on
  nextjob=on
  debug=off
- shortermdir_hist=on
+ shortermdir=$canesm_dump_hist_short_term
  hpcarchive_checksum=off
 
 #  * ............................. Deck Definition .............................
@@ -30,6 +46,8 @@ jobname=dump_${uxxx}; time=$stime ; memory=$memory1
 cat > Execute_Script <<'end_of_script'
 # Dumps files to HPNLS using hpcarchive
 # NCS, 04 2018
+
+WRK_DIR=`pwd`
 
 if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
   # if not defined, it is assume a one time job at the beginning of the run.
@@ -43,14 +61,11 @@ if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
   fi
 fi
 
-# Files match those using the "model1" pattern from above, with suffix appended.
+# Archive directory name
 now=`date -u +%Y%j%H%M`
-this_archive=${uxxx}_${runid}_${year}_m${mon}_$now
+this_archive=${uxxx}_${runid}_${year}_m${mon}_${now}
 
-# Go to CCRNTMP, and make up the archive
-#cd $CCRNTMP
-WRK_DIR=`pwd`
-
+# check if archive already exists
 [ -d $this_archive ] && { echo "Archive $this_archive appears to exist!" ; exit 1 ; }
 mkdir $this_archive
 
@@ -93,7 +108,7 @@ if [ $size -lt $sizemin ] ; then
 fi
 
 # dump using hpcarchive
-if [ "$shortermdir_hist" = "on" ] ; then
+if [ "$shortermdir" = "on" ] ; then
   hpcarchive_project=crd_short_term
 else
   hpcarchive_project=crd_cccma
@@ -106,8 +121,6 @@ else
 fi
 
 hpcarchive $hcparchive_checksum_arg -v -g -p $hpcarchive_project -a $this_archive -c $this_archive
-
-rm -rf $this_archive
 
 # delete archived files
 if [ "$delete_hist" = "on" ] ; then
