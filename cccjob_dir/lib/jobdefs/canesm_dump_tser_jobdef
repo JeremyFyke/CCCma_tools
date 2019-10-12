@@ -54,12 +54,12 @@ this_archive=${tser_uxxx}_${runid}_${run_start_year}${run_start_month}_${run_sto
 [ -d $this_archive ] && { echo "Archive $this_archive appears to exist!" ; exit 1 ; }
 mkdir $this_archive
 
-# Change into the archive dir
-cd $this_archive
-
 # create file lists to be dumped
 data_file_lists $runid $RUNPATH --start=$run_start_year:$run_start_month --stop=$run_stop_year:$run_stop_month
 [ -s ${tser_uxxx}_time_series_files ] || { echo "ERROR in dumping: could not make ${tser_uxx}_time_series_files" ; exit 1 ; }
+
+# Change into the archive dir
+cd $this_archive
 
 # Get hard copies of all time series files into a directory which we can dump
 while read file; do

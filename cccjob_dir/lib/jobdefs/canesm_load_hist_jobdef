@@ -8,6 +8,7 @@ set -a
 
  runid="runid"; year="yyyy"; mon="mm"; run_start_year="yyy";run_start_month="mm";
  uxxx="mc"; canesm_load_hist_suffix_list="" ;
+ canesm_dump_hist_short_term="on";
 
  if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
    # if not defined, it is assume a one time job at the beginning of the run.
@@ -31,7 +32,7 @@ set -a
  noprint=on
  nextjob=on
  debug=off
- shortermdir_hist=on
+ shortermdir=$canesm_dump_hist_short_term
 
 #  * ............................. Deck Definition .............................
 jobname=load_${uxxx}; time=$stime ; memory=$memory1
@@ -54,7 +55,7 @@ make_file_name_list --start=$year:$mon --stop=$year:$mon tmp_load_file_list || {
 . tmp_load_file_list
 
 # load using hpcarchive
-if [ "$shortermdir_hist" = "on" ] ; then
+if [ "$shortermdir" = "on" ] ; then
   hpcarchive_project=crd_short_term
 else
   hpcarchive_project=crd_cccma
