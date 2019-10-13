@@ -30,7 +30,7 @@ set -a
 
  crawork="crawork";
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
- lopgm="lopgm"; stime="10800"; memory1="4096mb";
+ lopgm="lopgm"; stime="10800"; memory1="4gb";
 
 #  * ............................ Condef Parameters ............................
 

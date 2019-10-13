@@ -14,7 +14,7 @@ set -a
  run_start_year="yyy"
  run_start_month="mm"
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
- lopgm="lopgm"; stime="7200"; memory1="4096mb";
+ lopgm="lopgm"; stime="7200"; memory1="4gb";
 
 #  * ............................ Condef Parameters ............................
 

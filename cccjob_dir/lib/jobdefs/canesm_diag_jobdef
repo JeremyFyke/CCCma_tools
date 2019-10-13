@@ -16,8 +16,8 @@ set -a
 
  username="username"; user="USER"; nqsprfx="${flabel}"; nqsext="";
  dtime="3600"; gptime="3600"; stime="3600";
- memory_agcm_diag="8192mb";
- memory1="${memory_agcm_diag}"; memory2="8192mb"; memory3="8192mb";
+ memory_agcm_diag="8gb";
+ memory1="${memory_agcm_diag}"; memory2="8gb"; memory3="8gb";
  CCRNTMP_agcm_diag="$CCRNTMP"; TMPFS_agcm_diag="";
  CCRNTMP="${CCRNTMP_agcm_diag}"; TMPFS="${TMPFS_agcm_diag}";
  

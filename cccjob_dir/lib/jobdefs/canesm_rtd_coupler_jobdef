@@ -13,7 +13,7 @@ set -a
  coupler_rtd_exe=cpl_rtd_v01299fc_ppp.exe
 
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}";
- lopgm="lopgm"; stime="3600"; memory1="4096mb";
+ lopgm="lopgm"; stime="3600"; memory1="4gb";
 
 #  * ............................ Condef Parameters ............................
 

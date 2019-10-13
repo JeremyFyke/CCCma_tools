@@ -10,7 +10,7 @@ set -a
 
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}";
  lopgm="lopgm"; stime="3600";
- memory_agcm_rtd="8192mb";
+ memory_agcm_rtd="8gb";
  memory1="${memory_agcm_rtd}";
  CCRNTMP_agcm_rtd="$CCRNTMP"; TMPFS_agcm_rtd="";
  CCRNTMP="${CCRNTMP_agcm_rtd}"; TMPFS="${TMPFS_agcm_rtd}";
