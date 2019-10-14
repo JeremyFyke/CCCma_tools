@@ -14,7 +14,7 @@ set -a
   username=${username:-$invoking_user_name}; user=${user:-$invoking_user};
   uxxx=${uxxx:-${user:0:3}}; xc2ppp_uxxx=${uxxx:-mc}
   lopgm="LOPGM";
-  xc2ppp_stime=''; stime=${xc2ppp_stime:-7200}; memory1="1000mb";
+  xc2ppp_stime=''; stime=${xc2ppp_stime:-7200}; memory1="1gb";
   crawork=xc2ppp_$runid; nqsext="_${runid}_${year}";
   noprint=on
 

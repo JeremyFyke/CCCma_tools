@@ -58,7 +58,7 @@
   fi
 
   jobname=spltdiag
-  stime="3600"; memory1="32000mb"; lopgm="lopgm";
+  stime="3600"; memory1="32gb"; lopgm="lopgm";
   username="acrnxxx"; user="XXX";
 
   nextjob=on

@@ -80,7 +80,7 @@
   fi
 
   jobname=mdelete
-  lopgm="lopgm"; stime="1800"; memory1="1500mb";
+  lopgm="lopgm"; stime="1800"; memory1="1gb";
 
   mdelete_bexfer=''
   bexfer="${mdelete_bexfer:off}"
