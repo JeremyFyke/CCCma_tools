@@ -9,7 +9,7 @@ set -a
  runid="runid"; year="yyyy"; year_rtdiag_start="yyyy"; month_rtdiag_start="mm"; crawork="crawork";
 
  # pycmor settings
- ncconv_cmmt=""; pycmor_env="CMOR"; 
+ ncconv_cmmt=""; pycmor_env="py2_cmor_v1"; 
  ncconv_exptab_repo="git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git";
  ncconv_exptab="${CCRNSRC}/cmip6_experiments/cmip6_experiment.txt"; ncconv_tabs2conv="";
  add_cccma_vars=1
