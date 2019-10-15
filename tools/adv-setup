@@ -325,7 +325,7 @@ sed -i "s/^production=.*/production=${CANESM_CMIP}/g" ${WRK_DIR}/canesm.cfg
 if (( CANESM_CMIP == 0 )) ; then
     # handle defaults for non-cmip runs
     sed -i "s/^override_activity_id=.*/override_activity_id=\"CCCma-Dev\"/" ${WRK_DIR}/canesm.cfg
-    source_id=$(grep -oP "(?<=^source_id=\").*(?=\")" ${WRK_DIR/canesm.cfg)
+    source_id=$(grep -oP "(?<=^source_id=\").*(?=\")" ${WRK_DIR}/canesm.cfg)
     sed -i "s/^source_id=.*/source_id=\"${source_id}-${runid}\"/" ${WRK_DIR}/canesm.cfg
 fi
 
