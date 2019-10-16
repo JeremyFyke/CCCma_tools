@@ -107,10 +107,10 @@ for script in ${input_scripts} ; do
       echo Found $dir/$script
       echo "
 #========= $script start ===================================
-rm -rf \$pwd/tmp.$script ; mkdir -p \$pwd/tmp.$script ; cd \$pwd/tmp.$script" >> ${output_script}
+echo $script start ; rm -rf \$pwd/tmp.$script ; mkdir -p \$pwd/tmp.$script ; cd \$pwd/tmp.$script" >> ${output_script}
       cat $dir/$script >> ${output_script}
       echo "
-cd \$pwd; rm -rf \$pwd/tmp.$script
+echo $script end ; cd \$pwd; rm -rf \$pwd/tmp.$script
 #========= $script end =====================================" >> ${output_script}
 
       # break if the script is processed
