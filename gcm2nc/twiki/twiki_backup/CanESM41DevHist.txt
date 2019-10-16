@@ -1,8 +1,0 @@
-%META:TOPICINFO{author="KnutVonSalzen" date="1392933509" format="1.1" reprev="1.1" version="1.1"}%
-%META:TOPICPARENT{name="ESMDevelopment"}%
-*Instructions*: To add an item to this list, click on "Edit" at the bottom of the table and then click on "Add row". Fill out the fields as shown. Include links to additional pages if necessary. Do not delete any items. Highlighted run names mark Items that are selected for final code installation (i.e. use stars before and after the run name when editing the raw table). Footnotes can be added after each run name, if necessary.
-
-%EDITTABLE{ header="|*N°*|*Run name*|*Description*|*Control*|*<NOBR>Code and plots</NOBR>*|*Author*|*Creation date*|" format="| row, -1 |text,12,run name|textarea,3x50,brief summary<br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/README][Details]]|text,12,run name|textarea,3x85, [[http://wiki.cccma.ec.gc.ca/pubplots/rundir/runid_base][Model Job]]<br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/runid_diag][<NOBR>Diagnostic job</NOBR>]]<br />[[http://wiki.cccma.ec.gc.ca/pubplots/rundir/PDF][Plots]]<br />[[http://wiki.cccma.ec.gc.ca/pubplots/CanESM_run_plots/runid.ncgm][rtd]]|text,10,author|label,0,%SERVERTIME{"$day/$mon/$year"}% | " changerows="add" keywordmove="FINISHED|CANCELLED" moverows="topicend" keywordlock="LOCKED"}%
-| *N°* | *Run name* | *Description* | *Control* | *<NOBR>Code and plots</NOBR>* | *Author* | *Creation date* |
-
--- Main.KnutVonSalzen - 2014-02-20

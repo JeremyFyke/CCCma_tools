@@ -1,4 +1,3 @@
-#!/usr/bin/python/
 '''
 Back up google spreadsheet. Requires that the sheet is viewable to the world.
 Can run this at the bash prompt like so:

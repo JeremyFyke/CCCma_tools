@@ -1,8 +1,0 @@
-%META:TOPICINFO{author="LarrySolheim" date="1324338626" format="1.1" reprev="1.2" version="1.2"}%
-%META:TOPICPARENT{name="MigrationToP7LS"}%
-[[%ATTACHURL%/migc08_job][migc08 job string]]
-
-[[%ATTACHURL%/mc_migc08_3667_m01_.ha.128456640][Ouput from run migc08]]
-
-%META:FILEATTACHMENT{name="migc08_job" attachment="migc08_job" attr="" comment="Submission job for test run migc08" date="1324328254" path="migc08_job" size="733844" stream="migc08_job" tmpFilename="/tmp/HhIV5M0rg9" user="LarrySolheim" version="1"}%
-%META:FILEATTACHMENT{name="mc_migc08_3667_m01_.ha.128456640" attachment="mc_migc08_3667_m01_.ha.128456640" attr="" comment="STDOUT from run migc08" date="1324338566" path="mc_migc08_3667_m01_.ha.128456640" size="2489687" stream="mc_migc08_3667_m01_.ha.128456640" tmpFilename="/tmp/SWNwIsU4Cx" user="LarrySolheim" version="1"}%
