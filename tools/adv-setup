@@ -381,7 +381,7 @@ fi
 
 ### Define config files and initiate repo, hard copying in the files from the WRK_DIR
 config_repo=".config-repo"
-config_files="canesm.cfg make_*_${CANESM_RUNID} make_merged_diag_deck compile_${CANESM_RUNID} save_restart_files_${CANESM_RUNID} tapeload_rs_${CANESM_RUNID}"
+config_files="canesm.cfg make_*_${CANESM_RUNID} make_merged_diag_script compile_${CANESM_RUNID} save_restart_files_${CANESM_RUNID} tapeload_rs_${CANESM_RUNID}"
 
 # clean old one if necessary and create new config repo
 [ -d $config_repo ] && rm -rf $config_repo
