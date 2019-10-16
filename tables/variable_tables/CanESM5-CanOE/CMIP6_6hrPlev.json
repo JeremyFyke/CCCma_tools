@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_07Oct2019_17h48m21sUTC.xlsx output_variables_dreq01.00.29__BACKUP_07Oct2019_17h48m20sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31_CANOE__BACKUP_16Oct2019_22h08m04sUTC.xlsx output_variables_dreq01.00.31__BACKUP_16Oct2019_22h08m00sUTC.xlsx", 
     "MIP table": "6hrPlev"
   }, 
   "bldep": {
@@ -227,9 +227,9 @@
     "valid_max": 113000.0, 
     "ok_min_mean_abs": "Item <X.1 Core Attributes>: [ok_min_mean_abs] Minimum expected value of the global mean absolute value at each point in time", 
     "ok_max_mean_abs": "Item <X.1 Core Attributes>: [ok_max_mean_abs] Maximum expected value of the global mean absolute value at each point in time", 
-    "priority": 2.0, 
-    "MIPs (requesting)": "  DCPP(2), PAMIP(2), VIACSAB(2)", 
-    "experiments": "  historical (DCPP:2,PAMIP:2,VIACSAB:2)"
+    "priority": 1.0, 
+    "MIPs (requesting)": "  DCPP(2), PAMIP(2), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  piControl (VIACSAB:1,VIACSAB:2), historical (VIACSAB:1,DCPP:2,PAMIP:2,VIACSAB:2,VIACSAB:2), amip (VIACSAB:1,VIACSAB:2)"
   }, 
   "rv850": {
     "CMOR Name": "rv850", 
@@ -341,9 +341,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "priority": 2.0, 
-    "MIPs (requesting)": "  DCPP(2), PAMIP(2)", 
-    "experiments": "  historical (DCPP:2,PAMIP:2)"
+    "priority": 1.0, 
+    "MIPs (requesting)": "  DCPP(2), PAMIP(2), VIACSAB(1,1,1)", 
+    "experiments": "  piControl (VIACSAB:1), historical (VIACSAB:1,DCPP:2,PAMIP:2), amip (VIACSAB:1)"
   }, 
   "ua100m": {
     "CMOR Name": "ua100m", 
@@ -417,9 +417,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "priority": 2.0, 
-    "MIPs (requesting)": "  DCPP(2), PAMIP(2)", 
-    "experiments": "  historical (DCPP:2,PAMIP:2)"
+    "priority": 1.0, 
+    "MIPs (requesting)": "  DCPP(2), PAMIP(2), VIACSAB(1,1,1)", 
+    "experiments": "  piControl (VIACSAB:1), historical (VIACSAB:1,DCPP:2,PAMIP:2), amip (VIACSAB:1)"
   }, 
   "va100m": {
     "CMOR Name": "va100m", 
@@ -493,9 +493,9 @@
     "valid_max": null, 
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
-    "priority": 2.0, 
-    "MIPs (requesting)": "  DCPP(2), PAMIP(2)", 
-    "experiments": "  historical (DCPP:2,PAMIP:2)"
+    "priority": 1.0, 
+    "MIPs (requesting)": "  DCPP(2), PAMIP(2), VIACSAB(1,1,1)", 
+    "experiments": "  piControl (VIACSAB:1), historical (VIACSAB:1,DCPP:2,PAMIP:2), amip (VIACSAB:1)"
   }, 
   "wap4": {
     "CMOR Name": "wap4", 

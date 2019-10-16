@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_07Oct2019_17h48m20sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31__BACKUP_16Oct2019_22h08m00sUTC.xlsx", 
     "MIP table": "Ofx"
   }, 
   "areacello": {
@@ -38,8 +38,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1,1,1,1,1), DCPP(1), OMIP(1,1,1,1), PAMIP(1), PMIP(1,1,1,1,1), VIACSAB(1,1,1)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:1,CMIP:1,OMIP:1,PMIP:1), amip (CMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1), historical (CMIP:1,DCPP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1), piControl (CMIP:1,OMIP:1,PMIP:1)"
+    "MIPs (requesting)": "  CMIP(1,1,1,1,1,1), DCPP(1), OMIP(1,1,1,1), PAMIP(1), PMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,CMIP:1,OMIP:1,PMIP:1), amip (CMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1), historical (CMIP:1,DCPP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1), piControl (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1)"
   }, 
   "basin": {
     "CMOR Name": "basin", 
@@ -114,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1,1,1,1,1), DCPP(1), OMIP(1,1,1,1), PAMIP(1), PMIP(1,1,1,1,1), VIACSAB(1,1,1)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:1,CMIP:1,OMIP:1,PMIP:1), amip (CMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1), historical (CMIP:1,DCPP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1), piControl (CMIP:1,OMIP:1,PMIP:1)"
+    "MIPs (requesting)": "  CMIP(1,1,1,1,1,1), DCPP(1), OMIP(1,1,1,1), PAMIP(1), PMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,CMIP:1,OMIP:1,PMIP:1), amip (CMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1), historical (CMIP:1,DCPP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1), piControl (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1)"
   }, 
   "hfgeou": {
     "CMOR Name": "hfgeou", 
@@ -178,7 +178,7 @@
     "comment": "Tracer grid-cell mass per unit area used for computing tracer budgets. For Boussinesq models with static ocean grid cell thickness, masscello = rhozero*thickcello, where thickcello is static cell thickness and rhozero is constant Boussinesq reference density. More generally, masscello is time dependent and reported as part of Omon.", 
     "out_name": "masscello", 
     "standard_name": "sea_water_mass_per_unit_area", 
-    "cell_methods": "area: mean", 
+    "cell_methods": "area: sum", 
     "positive": null, 
     "type": "real", 
     "dimensions": "longitude latitude olevel", 
@@ -213,13 +213,13 @@
     "long_name": "Sea Area Percentage", 
     "units": "%", 
     "description": "This is the area fraction at the ocean surface.", 
-    "comment": "This is the area fraction at the ocean surface.", 
+    "comment": "Percentage of horizontal area occupied by ocean.", 
     "out_name": "sftof", 
     "standard_name": "sea_area_fraction", 
     "cell_methods": "area: mean", 
     "positive": null, 
     "type": "real", 
-    "dimensions": "longitude latitude typesea", 
+    "dimensions": "longitude latitude", 
     "modeling_realm": "ocean", 
     "frequency": "fx", 
     "cell_measures": "area: areacello", 
@@ -228,8 +228,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1,1,1,1,1), DCPP(1), OMIP(1,1,1,1), PAMIP(1), PMIP(1,1,1,1,1), VIACSAB(1,1,1)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:1,CMIP:1,OMIP:1,PMIP:1), amip (CMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1), historical (CMIP:1,DCPP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1), piControl (CMIP:1,OMIP:1,PMIP:1)"
+    "MIPs (requesting)": "  CMIP(1,1,1,1,1,1), DCPP(1), OMIP(1,1,1,1), PAMIP(1), PMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,CMIP:1,OMIP:1,PMIP:1), amip (CMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1), historical (CMIP:1,DCPP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1), piControl (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1)"
   }, 
   "thkcello": {
     "CMOR Name": "thkcello", 
@@ -269,11 +269,11 @@
     "MIPs (requesting)": "  CMIP(1,1,1,1,1,2,2,2,2,2), DCPP(2), PAMIP(2), PMIP(2,2,2,2,2), VIACSAB(1,1,1)", 
     "experiments": "  abrupt-4xCO2 (CMIP:1,CMIP:2,PMIP:2), amip (CMIP:1,VIACSAB:1,CMIP:2,PMIP:2), 1pctCO2 (CMIP:1,VIACSAB:1,CMIP:2,PMIP:2), historical (CMIP:1,VIACSAB:1,CMIP:2,DCPP:2,PAMIP:2,PMIP:2), piControl (CMIP:1,CMIP:2,PMIP:2)"
   }, 
-  "ugrid": {
-    "CMOR Name": "ugrid", 
-    "CMOR Name, any freq": "ugrid", 
-    "CCCma check": "N/A, DY", 
-    "CCCma hist file": "N/A", 
+  "ugrido": {
+    "CMOR Name": "ugrido", 
+    "CMOR Name, any freq": "ugrido", 
+    "CCCma check": null, 
+    "CCCma hist file": null, 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": null, 
@@ -330,7 +330,7 @@
     "comment": "grid-cell volume ca. 2000.", 
     "out_name": "volcello", 
     "standard_name": "ocean_volume", 
-    "cell_methods": "area: mean", 
+    "cell_methods": "area: sum", 
     "positive": null, 
     "type": "real", 
     "dimensions": "longitude latitude olevel", 
@@ -342,7 +342,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1), CMIP(1,1,1,1,1,1), DCPP(1), GeoMIP(1,1,1), OMIP(1,1,1,1), PAMIP(1), PMIP(1,1,1,1,1), VIACSAB(1,1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1), amip (CMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CMIP:1,OMIP:1,PMIP:1,VIACSAB:1), historical (AerChemMIP:1,CMIP:1,DCPP:1,GeoMIP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1), CMIP(1,1,1,1,1,1), DCPP(1), GeoMIP(1,1,1), OMIP(1,1,1,1), PAMIP(1), PMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1), amip (CMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CMIP:1,OMIP:1,PMIP:1,VIACSAB:1), historical (AerChemMIP:1,CMIP:1,DCPP:1,GeoMIP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1)"
   }
 }

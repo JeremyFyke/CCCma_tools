@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_07Oct2019_17h48m20sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31__BACKUP_16Oct2019_22h08m00sUTC.xlsx", 
     "MIP table": "Eday"
   }, 
   "ccldncl": {
@@ -266,8 +266,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1,1,1), VolMIP(1)", 
-    "experiments": "  amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
+    "MIPs (requesting)": "  VolMIP(1)", 
+    "experiments": "  piControl (VolMIP:1)"
   }, 
   "hus850": {
     "CMOR Name": "hus850", 
@@ -1368,8 +1368,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1,1,1), VolMIP(1)", 
-    "experiments": "  amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
+    "MIPs (requesting)": "  VolMIP(1)", 
+    "experiments": "  piControl (VolMIP:1)"
   }, 
   "ta500": {
     "CMOR Name": "ta500", 
@@ -1558,8 +1558,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DCPP(3), DynVar(1,1,1,1), HighResMIP(1,1,1), PAMIP(3)", 
-    "experiments": "  amip (DynVar:1,HighResMIP:1), 1pctCO2 (DynVar:1), historical (DynVar:1,HighResMIP:1,DCPP:3,PAMIP:3), piControl (DynVar:1,HighResMIP:1)"
+    "MIPs (requesting)": "  DCPP(3), HighResMIP(1,1,1), PAMIP(3)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1,DCPP:3,PAMIP:3), amip (HighResMIP:1)"
   }, 
   "tauupbl": {
     "CMOR Name": "tauupbl", 
@@ -1596,8 +1596,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1,1,1)", 
-    "experiments": "  amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1)"
+    "MIPs (requesting)": "  DynVarMIP(1.0,1.0,1.0,1.0)", 
+    "experiments": "  piControl (DynVarMIP:1.0), amip (DynVarMIP:1.0), historical (DynVarMIP:1.0), 1pctCO2 (DynVarMIP:1.0)"
   }, 
   "tauv": {
     "CMOR Name": "tauv", 
@@ -1634,8 +1634,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DCPP(3), DynVar(1,1,1,1), HighResMIP(1,1,1), PAMIP(3)", 
-    "experiments": "  amip (DynVar:1,HighResMIP:1), 1pctCO2 (DynVar:1), historical (DynVar:1,HighResMIP:1,DCPP:3,PAMIP:3), piControl (DynVar:1,HighResMIP:1)"
+    "MIPs (requesting)": "  DCPP(3), HighResMIP(1,1,1), PAMIP(3)", 
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1,DCPP:3,PAMIP:3), amip (HighResMIP:1)"
   }, 
   "tauvpbl": {
     "CMOR Name": "tauvpbl", 
@@ -1672,8 +1672,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1,1,1)", 
-    "experiments": "  amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1)"
+    "MIPs (requesting)": "  DynVarMIP(1.0,1.0,1.0,1.0)", 
+    "experiments": "  piControl (DynVarMIP:1.0), amip (DynVarMIP:1.0), historical (DynVarMIP:1.0), 1pctCO2 (DynVarMIP:1.0)"
   }, 
   "tdps": {
     "CMOR Name": "tdps", 
@@ -1824,8 +1824,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1,1,1), HighResMIP(1,1,1), VolMIP(1)", 
-    "experiments": "  amip (DynVar:1,HighResMIP:1), 1pctCO2 (DynVar:1), historical (DynVar:1,HighResMIP:1), piControl (DynVar:1,HighResMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  HighResMIP(1,1,1), VolMIP(1)", 
+    "experiments": "  piControl (HighResMIP:1,VolMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
   }, 
   "va": {
     "CMOR Name": "va", 
@@ -1862,8 +1862,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1,1,1), HighResMIP(1,1,1), VolMIP(1)", 
-    "experiments": "  amip (DynVar:1,HighResMIP:1), 1pctCO2 (DynVar:1), historical (DynVar:1,HighResMIP:1), piControl (DynVar:1,HighResMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  HighResMIP(1,1,1), VolMIP(1)", 
+    "experiments": "  piControl (HighResMIP:1,VolMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
   }, 
   "wap": {
     "CMOR Name": "wap", 
@@ -1900,8 +1900,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1,1,1), VolMIP(1)", 
-    "experiments": "  amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
+    "MIPs (requesting)": "  VolMIP(1)", 
+    "experiments": "  piControl (VolMIP:1)"
   }, 
   "zg": {
     "CMOR Name": "zg", 
@@ -1938,8 +1938,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1), DynVar(1,1,1,1), VolMIP(1)", 
-    "experiments": "  amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DAMIP:1,DynVar:1), piControl (DAMIP:1,DynVar:1,VolMIP:1)"
+    "MIPs (requesting)": "  DAMIP(1,1), VolMIP(1)", 
+    "experiments": "  piControl (DAMIP:1,VolMIP:1), historical (DAMIP:1)"
   }, 
   "zmla": {
     "CMOR Name": "zmla", 

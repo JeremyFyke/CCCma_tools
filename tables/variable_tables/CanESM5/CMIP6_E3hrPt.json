@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_07Oct2019_17h48m20sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31__BACKUP_16Oct2019_22h08m00sUTC.xlsx", 
     "MIP table": "E3hrPt"
   }, 
   "aerasymbnd": {
@@ -327,7 +327,7 @@
     "long_name": "CALIPSO Percentage Cloud Cover", 
     "units": "%", 
     "description": "CALIPSO Cloud Area Fraction", 
-    "comment": "Percentage cloud cover at CALIPSO standard heights.", 
+    "comment": "Percentage cloud cover in CALIPSO standard atmospheric layers.", 
     "out_name": "clcalipso", 
     "standard_name": "cloud_area_fraction_in_atmosphere_layer", 
     "cell_methods": "area: mean time: point", 
@@ -593,7 +593,7 @@
     "long_name": "CALIPSO Total Cloud Cover Percentage", 
     "units": "%", 
     "description": "CALIPSO Total Cloud Fraction", 
-    "comment": "\"X_area_fraction\" means the fraction of horizontal area occupied by X. \"X_area\" means the horizontal area occupied by X within the grid cell. Cloud area fraction is also called \"cloud amount\" and \"cloud cover\". The cloud area fraction is for the whole atmosphere column, as seen from the surface or the top of the atmosphere. The cloud area fraction in a layer of the atmosphere has the standard name cloud_area_fraction_in_atmosphere_layer.", 
+    "comment": "Total cloud area fraction (reported as a percentage) for the whole atmospheric column, as seen by the  Cloud-Aerosol Lidar and Infrared Pathfinder Satellite Observation (CALIPSO) instrument. Includes both large-scale and convective cloud.", 
     "out_name": "cltcalipso", 
     "standard_name": "cloud_area_fraction", 
     "cell_methods": "area: mean time: point", 
@@ -1578,7 +1578,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "TOA Solar Irradiance for each band", 
+    "long_name": "TOA Solar Irradiance for Each Band", 
     "units": "W m-2", 
     "description": "Solar irradiance at a horizontal surface at top of atmosphere.", 
     "comment": "Solar irradiance at a horizontal surface at top of atmosphere.", 

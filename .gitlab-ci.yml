@@ -20,11 +20,11 @@ setup_and_run:
             - wrk01/*.log
         expire_in: 1 week
     script:
-        - bin/pycmor/continuous_integration/config-pycmor-ci
+        - CI/config-pycmor-ci
         - cd wrk01
         - source path_export.sh
         - ./callcp.sh
-        - cp -f pycmor-driver-log_rc3.1-his01_*.log ../bin/pycmor/continuous_integration/
+        - cp -f pycmor-driver-log_rc3.1-his01_*.log ../CI/
         - if [[ `git status --porcelain` ]]; then git diff; git status; exit -1; fi 
     except:
         - triggers
@@ -42,7 +42,7 @@ convert:
             - wrk01/path_export.sh
         expire_in: 1 week
     script:
-        - . bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
+        - . CI/nightly_builds/nb_config.sh
         - ${NB_SCRPT_DIR}/convert ${CONVERT_LIST}
     only:
         - triggers
@@ -59,7 +59,7 @@ conv-summary:
 produce-plots:
     stage: document_conversion
     script:
-        - . bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
+        - . CI/nightly_builds/nb_config.sh
         - ${NB_SCRPT_DIR}/validate_plot
     only:
         - triggers
@@ -770,7 +770,7 @@ fx-deltas:
 update-hashes:
     stage: update_nonfrozen_hashes
     script:
-        - . bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
+        - . CI/nightly_builds/nb_config.sh
         - ${NB_SCRPT_DIR}/update_hashes
     only:
         - triggers

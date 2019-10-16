@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_07Oct2019_17h48m20sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31__BACKUP_16Oct2019_22h08m00sUTC.xlsx", 
     "MIP table": "Oclim"
   }, 
   "difmxybo": {
@@ -248,7 +248,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Ocean Tracer Diffusivity due to Parameterized Mesoscale Advection", 
+    "long_name": "Ocean Tracer Diffusivity Due to Parameterized Mesoscale Advection", 
     "units": "m2 s-1", 
     "description": "Ocean tracer diffusivity associated with parameterized eddy-induced advective transport. Sometimes this diffusivity is called the 'thickness' diffusivity. For CMIP5, this diagnostic was called 'ocean tracer bolus laplacian diffusivity'.  The CMIP6 name is physically more relevant.", 
     "comment": "Ocean tracer diffusivity associated with parameterized eddy-induced advective transport. Sometimes this diffusivity is called the 'thickness' diffusivity. For CMIP5, this diagnostic was called 'ocean tracer bolus laplacian diffusivity'.  The CMIP6 name is physically more relevant.", 
@@ -286,7 +286,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Ocean Tracer Diffusivity due to Parameterized Mesoscale Advection", 
+    "long_name": "Ocean Tracer Diffusivity Due to Parameterized Mesoscale Advection", 
     "units": "m2 s-1", 
     "description": "Ocean tracer diffusivity associated with parameterized eddy-induced advective transport. Sometimes this diffusivity is called the 'thickness' diffusivity. For CMIP5, this diagnostic was called 'ocean tracer bolus laplacian diffusivity'.  The CMIP6 name is physically more relevant.", 
     "comment": "Ocean tracer diffusivity associated with parameterized eddy-induced advective transport. Sometimes this diffusivity is called the 'thickness' diffusivity. For CMIP5, this diagnostic was called 'ocean tracer bolus laplacian diffusivity'.  The CMIP6 name is physically more relevant.", 
@@ -646,8 +646,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), GeoMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (FAFMIP:3,GeoMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,CMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), GeoMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,GeoMIP:3,RFMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,CMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (VIACSAB:2,FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "difvmbo": {
     "CMOR Name": "difvmbo", 
@@ -836,8 +836,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), GeoMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (FAFMIP:3,GeoMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,CMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), GeoMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,GeoMIP:3,RFMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,CMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (VIACSAB:2,FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "difvtrbo": {
     "CMOR Name": "difvtrbo", 
@@ -874,8 +874,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (VIACSAB:2,FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "difvtrto": {
     "CMOR Name": "difvtrto", 
@@ -912,8 +912,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (VIACSAB:2,FAFMIP:3,HighResMIP:3,RFMIP:3)"
   }, 
   "dispkevfo": {
     "CMOR Name": "dispkevfo", 
@@ -1046,7 +1046,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Tendency of Ocean Eddy Kinetic Energy Content due to Parameterized Eddy Advection", 
+    "long_name": "Tendency of Ocean Eddy Kinetic Energy Content Due to Parameterized Eddy Advection", 
     "units": "W m-2", 
     "description": "Depth integrated impacts on kinetic energy arising from parameterized eddy-induced advection. For CMIP5, this diagnostic was 3d, whereas the CMIP6 depth integrated diagnostic is sufficient for many purposes and reduces archive requirements.", 
     "comment": "Depth integrated impacts on kinetic energy arising from parameterized eddy-induced advection. For CMIP5, this diagnostic was 3d, whereas the CMIP6 depth integrated diagnostic is sufficient for many purposes and reduces archive requirements.", 
@@ -1084,7 +1084,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Tendency of Ocean Eddy Kinetic Energy Content due to Parameterized Eddy Advection", 
+    "long_name": "Tendency of Ocean Eddy Kinetic Energy Content Due to Parameterized Eddy Advection", 
     "units": "W m-2", 
     "description": "Depth integrated impacts on kinetic energy arising from parameterized eddy-induced advection. For CMIP5, this diagnostic was 3d, whereas the CMIP6 depth integrated diagnostic is sufficient for many purposes and reduces archive requirements.", 
     "comment": "Depth integrated impacts on kinetic energy arising from parameterized eddy-induced advection. For CMIP5, this diagnostic was 3d, whereas the CMIP6 depth integrated diagnostic is sufficient for many purposes and reduces archive requirements.", 

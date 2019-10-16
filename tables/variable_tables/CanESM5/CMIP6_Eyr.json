@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_07Oct2019_17h48m20sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31__BACKUP_16Oct2019_22h08m00sUTC.xlsx", 
     "MIP table": "Eyr"
   }, 
   "baresoilFrac": {
@@ -517,7 +517,7 @@
     "long_name": "Natural Grass Area Percentage", 
     "units": "%", 
     "description": "Percentage of entire grid cell that is covered by natural grass.", 
-    "comment": "Fraction of entire grid cell that is covered by natural grass.", 
+    "comment": "Percentage of entire grid cell that is covered by natural grass.", 
     "out_name": "grassFrac", 
     "standard_name": "area_fraction", 
     "cell_methods": "area: mean where land over all_area_types time: mean", 
@@ -668,15 +668,15 @@
     "Exclude for": null, 
     "long_name": "Total Vegetated Percentage Cover", 
     "units": "%", 
-    "description": "Percentage of grid cell that is covered by vegetation.This SHOULD be the sum of tree, grass, crop and shrub fractions.", 
-    "comment": "Percentage of grid cell that is covered by vegetation.This SHOULD be the sum of tree, grass, crop and shrub fractions.", 
+    "description": "Percentage of grid cell that is covered by vegetation.This SHOULD be the sum of tree, grass (natural and pasture), crop and shrub fractions.", 
+    "comment": "Percentage of grid cell that is covered by vegetation.This SHOULD be the sum of tree, grass (natural and pasture), crop and shrub fractions.", 
     "out_name": "vegFrac", 
     "standard_name": "area_fraction", 
     "cell_methods": "area: mean where land over all_area_types time: mean", 
     "positive": null, 
     "type": "real", 
     "dimensions": "longitude latitude time typeveg", 
-    "modeling_realm": null, 
+    "modeling_realm": "land", 
     "frequency": "yr", 
     "cell_measures": "area: areacella", 
     "valid_min": null, 

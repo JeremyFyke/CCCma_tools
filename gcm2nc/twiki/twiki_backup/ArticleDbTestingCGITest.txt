@@ -1,9 +1,0 @@
-%META:TOPICINFO{author="JamesPardey" date="1391727541" format="1.1" reprev="1.3" version="1.3"}%
-%META:TOPICPARENT{name="ArticleDbTesting"}%
-<form id='addEditForm' action="/cgi-bin/twiki/ccc/Vivek/science_summary_database/inputTester.py"  method=post>
-<input name="i1" charset=iso-8859-1 /><br />
-<input name="i2" /><br />
-<label>Checkbox i3<input name="i3" value='onn' type=checkbox /></label> <br />
-Checkbox 14<input name="i4" value='onn' type=checkbox /> <br />
-<input type="submit" />
-</form>

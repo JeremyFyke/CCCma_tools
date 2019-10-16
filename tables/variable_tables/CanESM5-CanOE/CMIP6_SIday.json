@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_07Oct2019_17h48m21sUTC.xlsx output_variables_dreq01.00.29__BACKUP_07Oct2019_17h48m20sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31_CANOE__BACKUP_16Oct2019_22h08m04sUTC.xlsx output_variables_dreq01.00.31__BACKUP_16Oct2019_22h08m00sUTC.xlsx", 
     "MIP table": "SIday"
   }, 
   "siconc": {
@@ -20,10 +20,10 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Sea-ice Area Percentage (Ocean Grid)", 
+    "long_name": "Sea-Ice Area Percentage (Ocean Grid)", 
     "units": "%", 
-    "description": "Area fraction of grid cell covered by sea ice", 
-    "comment": "Area fraction of grid cell covered by sea ice", 
+    "description": "Percentage of grid cell covered by sea ice", 
+    "comment": "Percentage of grid cell covered by sea ice", 
     "out_name": "siconc", 
     "standard_name": "sea_ice_area_fraction", 
     "cell_methods": "area: mean where sea time: mean", 
@@ -58,10 +58,10 @@
     "CCCma target horizontal grid": "atmos_grid", 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Sea-ice Area Percentage (Atmospheric Grid)", 
+    "long_name": "Sea-Ice Area Percentage (Atmospheric Grid)", 
     "units": "%", 
-    "description": "Area fraction of grid cell covered by sea ice", 
-    "comment": "Area fraction of grid cell covered by sea ice", 
+    "description": "Percentage of grid cell covered by sea ice", 
+    "comment": "Percentage of grid cell covered by sea ice", 
     "out_name": "siconca", 
     "standard_name": "sea_ice_area_fraction", 
     "cell_methods": "area: time: mean", 
