@@ -1,9 +1,0 @@
-%META:TOPICINFO{author="YanjunJiao" date="1479756325" format="1.1" version="1.1"}%
-%META:TOPICPARENT{name="HAPPI"}%
----++ HAPPI Variables
-
-| [[HAPPI Experiments][HAPPI Experiments]] | [[HAPPI_fx][fx]] | [[HAPPI_Amon][Amon]] | [[HAPPI_day][day]] |
-
-   * [[HAPPI_fx][fx: Time-Invariant Fields]]
-   * [[HAPPI_Amon][Amon: Monthly Mean Atmospheric Fields and Some Surface Fields]] 
-   * [[HAPPI_day][day: Daily Mean Atmosphere, Ocean and Surface Fields]] 

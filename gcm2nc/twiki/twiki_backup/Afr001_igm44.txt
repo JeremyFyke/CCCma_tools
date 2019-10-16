@@ -1,9 +1,0 @@
-%META:TOPICINFO{author="YanjunJiao" date="1305156560" format="1.1" version="1.2"}%
-%META:TOPICPARENT{name="CordexExpGcm15i"}%
-%EDITTABLE{}%<br />
-| 195201 | Run name changed from nam4igm01 into nam001igm44 (In the restart file, dpm files still use old name)|
-|195202|Halo exch southward+241 (step 81637). Bypassed by running month-by-month|
-| 195504 | nest_ckwnd.ftn, max wind=75m/s applied only 7,8,9 point in the piloting zone |
-|195703| Halo exch southward+241 (step 215629)|
-
--- Main.YanjunJiao - 2011-05-11

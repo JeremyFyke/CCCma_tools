@@ -1,6 +1,0 @@
-%META:TOPICINFO{author="LarrySolheim" date="1324423536" format="1.1" reprev="1.2" version="1.2"}%
-%META:TOPICPARENT{name="MigrationToP7LS"}%
--- Main.LarrySolheim - 2011-12-20
-
-%META:FILEATTACHMENT{name="migc15_job" attachment="migc15_job" attr="" comment="Submission job for test run migc15" date="1324423516" path="migc15_job" size="733840" stream="migc15_job" tmpFilename="/tmp/79YIhQPjLJ" user="LarrySolheim" version="1"}%
-%META:FILEATTACHMENT{name="mc_migc15_3667_m01_.sp.128456640" attachment="mc_migc15_3667_m01_.sp.128456640" attr="" comment="STDOUT from run migc15" date="1324423536" path="mc_migc15_3667_m01_.sp.128456640" size="8568" stream="mc_migc15_3667_m01_.sp.128456640" tmpFilename="/tmp/GtIlXNgWiX" user="LarrySolheim" version="1"}%

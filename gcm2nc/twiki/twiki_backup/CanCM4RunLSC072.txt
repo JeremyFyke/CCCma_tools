@@ -1,8 +1,0 @@
-%META:TOPICINFO{author="VivekArora" date="1265056553" format="1.1" reprev="1.1" version="1.1"}%
-<!--
-   * Set RUNNAME = LSC072
-   * Set runname = lsc072
--->
-
-
-%INCLUDE{ "CarbonRunRTDBaseTemplate52PhyOnly" section="rtd_template_base" }%

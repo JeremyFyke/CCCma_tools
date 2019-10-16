@@ -1,9 +1,0 @@
-%META:TOPICINFO{author="KnutVonSalzen" date="1488575119" format="1.1" reprev="1.1" version="1.1"}%
-%META:TOPICPARENT{name="Main"}%
----+ Bare Soil Albedo
-
-Jason's summary http://wiki.cccma.ec.gc.ca/twiki/pub/Main/CanAM4P3grnd/CanAM_soil_albedo_parameterizations.pdf
-
--- %USERSIG{KnutVonSalzen - 2017-03-03}%
-
-%META:FILEATTACHMENT{name="CanAM_soil_albedo_parameterizations.pdf" attachment="CanAM_soil_albedo_parameterizations.pdf" attr="" comment="Summary" date="1488575119" path="CanAM_soil_albedo_parameterizations.pdf" size="478402" user="KnutVonSalzen" version="1"}%
