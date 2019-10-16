@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_07Oct2019_17h48m20sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31__BACKUP_16Oct2019_21h56m27sUTC.xlsx", 
     "MIP table": "CF3hr"
   }, 
   "ci": {
@@ -212,8 +212,8 @@
     "Exclude for": null, 
     "long_name": "Percentage Cover of Stratiform Cloud", 
     "units": "%", 
-    "description": "\"Layer\" means any layer with upper and lower boundaries that have constant values in some vertical coordinate. There must be a vertical coordinate variable indicating the extent of the layer(s). If the layers are model layers, the vertical coordinate can be model_level_number, but it is recommended to specify a physical coordinate (in a scalar or auxiliary coordinate variable) as well. \"X_area_fraction\" means the fraction of horizontal area occupied by X. \"X_area\" means the horizontal area occupied by X within the grid cell. Cloud area fraction is also called \"cloud amount\" and \"cloud cover\". In an atmosphere model, stratiform cloud is that produced by large-scale convergence (not the convection schemes).", 
-    "comment": "\"Layer\" means any layer with upper and lower boundaries that have constant values in some vertical coordinate. There must be a vertical coordinate variable indicating the extent of the layer(s). If the layers are model layers, the vertical coordinate can be model_level_number, but it is recommended to specify a physical coordinate (in a scalar or auxiliary coordinate variable) as well. \"X_area_fraction\" means the fraction of horizontal area occupied by X. \"X_area\" means the horizontal area occupied by X within the grid cell. Cloud area fraction is also called \"cloud amount\" and \"cloud cover\". In an atmosphere model, stratiform cloud is that produced by large-scale convergence (not the convection schemes).", 
+    "description": "Cloud area fraction (reported as a percentage) for the whole atmospheric column due to stratiform clouds, as seen from the surface or the top of the atmosphere. Includes both large-scale and convective cloud.", 
+    "comment": "Cloud area fraction (reported as a percentage) for the whole atmospheric column due to stratiform clouds, as seen from the surface or the top of the atmosphere. Includes both large-scale and convective cloud.", 
     "out_name": "cls", 
     "standard_name": "stratiform_cloud_area_fraction_in_atmosphere_layer", 
     "cell_methods": "area: mean time: point", 
@@ -251,7 +251,7 @@
     "long_name": "Total Cloud Cover Percentage", 
     "units": "%", 
     "description": "for the whole atmospheric column, as seen from the surface or the top of the atmosphere. Include both large-scale and convective cloud.", 
-    "comment": "Total cloud area fraction for the whole atmospheric column, as seen from the surface or the top of the atmosphere. Includes both large-scale and convective cloud.", 
+    "comment": "Total cloud area fraction (reported as a percentage) for the whole atmospheric column, as seen from the surface or the top of the atmosphere. Includes both large-scale and convective cloud.", 
     "out_name": "clt", 
     "standard_name": "cloud_area_fraction", 
     "cell_methods": "area: mean time: point", 
@@ -289,7 +289,7 @@
     "long_name": "Convective Cloud Cover Percentage", 
     "units": "%", 
     "description": "For the whole atmospheric column, as seen from the surface or the top of the atmosphere. Includes only convective cloud.", 
-    "comment": "Convective cloud area fraction for the whole atmospheric column, as seen from the surface or the top of the atmosphere. Includes only convective cloud.", 
+    "comment": "Convective cloud area fraction (reported as a percentage) for the whole atmospheric column, as seen from the surface or the top of the atmosphere. Includes only convective cloud.", 
     "out_name": "cltc", 
     "standard_name": "convective_cloud_area_fraction", 
     "cell_methods": "area: mean time: point", 

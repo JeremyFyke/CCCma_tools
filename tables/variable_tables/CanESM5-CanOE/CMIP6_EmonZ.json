@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_07Oct2019_17h48m21sUTC.xlsx output_variables_dreq01.00.29__BACKUP_07Oct2019_17h48m20sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31_CANOE__BACKUP_16Oct2019_21h56m38sUTC.xlsx output_variables_dreq01.00.31__BACKUP_16Oct2019_21h56m27sUTC.xlsx", 
     "MIP table": "EmonZ"
   }, 
   "epfy": {
@@ -38,8 +38,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1,1,1,1), DCPP(3), DynVar(1,1,1,1,1), HighResMIP(2,2), PAMIP(1), VolMIP(1)", 
-    "experiments": "  abrupt-4xCO2 (DAMIP:1,DynVar:1), amip (DAMIP:1,DynVar:1,HighResMIP:2), 1pctCO2 (DAMIP:1,DynVar:1), historical (DAMIP:1,DynVar:1,PAMIP:1,DCPP:3), piControl (DAMIP:1,DynVar:1,VolMIP:1,HighResMIP:2)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1), DCPP(3), HighResMIP(2,2), PAMIP(1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1), amip (DAMIP:1,HighResMIP:2), 1pctCO2 (DAMIP:1), historical (DAMIP:1,PAMIP:1,DCPP:3), piControl (DAMIP:1,VolMIP:1,HighResMIP:2)"
   }, 
   "epfz": {
     "CMOR Name": "epfz", 
@@ -76,8 +76,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1,1,1,1), DCPP(3), DynVar(1,1,1,1,1), HighResMIP(2,2), PAMIP(1), VolMIP(1)", 
-    "experiments": "  abrupt-4xCO2 (DAMIP:1,DynVar:1), amip (DAMIP:1,DynVar:1,HighResMIP:2), 1pctCO2 (DAMIP:1,DynVar:1), historical (DAMIP:1,DynVar:1,PAMIP:1,DCPP:3), piControl (DAMIP:1,DynVar:1,VolMIP:1,HighResMIP:2)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1), DCPP(3), HighResMIP(2,2), PAMIP(1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1), amip (DAMIP:1,HighResMIP:2), 1pctCO2 (DAMIP:1), historical (DAMIP:1,PAMIP:1,DCPP:3), piControl (DAMIP:1,VolMIP:1,HighResMIP:2)"
   }, 
   "jo2": {
     "CMOR Name": "jo2", 
@@ -304,8 +304,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1,1,1,1), VolMIP(1)", 
-    "experiments": "  abrupt-4xCO2 (DynVar:1), amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
+    "MIPs (requesting)": "  VolMIP(1)", 
+    "experiments": "  piControl (VolMIP:1)"
   }, 
   "tntmp": {
     "CMOR Name": "tntmp", 
@@ -342,8 +342,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1,1,1,1), VolMIP(1)", 
-    "experiments": "  abrupt-4xCO2 (DynVar:1), amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
+    "MIPs (requesting)": "  VolMIP(1)", 
+    "experiments": "  piControl (VolMIP:1)"
   }, 
   "tntnogw": {
     "CMOR Name": "tntnogw", 
@@ -362,7 +362,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Temperature Tendency due to Non-orographic Gravity Wave Dissipation", 
+    "long_name": "Temperature Tendency Due to Non-Orographic Gravity Wave Dissipation", 
     "units": "K s-1", 
     "description": "zonal mean; hence YZT", 
     "comment": "Temperature tendency due to dissipation of parameterized nonorographic gravity waves.", 
@@ -380,8 +380,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  DynVar(2,2,2,2,2), VolMIP(2)", 
-    "experiments": "  abrupt-4xCO2 (DynVar:2), amip (DynVar:2), 1pctCO2 (DynVar:2), historical (DynVar:2), piControl (DynVar:2,VolMIP:2)"
+    "MIPs (requesting)": "  VolMIP(2)", 
+    "experiments": "  piControl (VolMIP:2)"
   }, 
   "tntogw": {
     "CMOR Name": "tntogw", 
@@ -418,8 +418,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  DynVar(2,2,2,2,2), VolMIP(2)", 
-    "experiments": "  abrupt-4xCO2 (DynVar:2), amip (DynVar:2), 1pctCO2 (DynVar:2), historical (DynVar:2), piControl (DynVar:2,VolMIP:2)"
+    "MIPs (requesting)": "  VolMIP(2)", 
+    "experiments": "  piControl (VolMIP:2)"
   }, 
   "tntrl": {
     "CMOR Name": "tntrl", 
@@ -456,8 +456,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  DynVar(3,3,3,3,3), VolMIP(3)", 
-    "experiments": "  abrupt-4xCO2 (DynVar:3), amip (DynVar:3), 1pctCO2 (DynVar:3), historical (DynVar:3), piControl (DynVar:3,VolMIP:3)"
+    "MIPs (requesting)": "  VolMIP(3)", 
+    "experiments": "  piControl (VolMIP:3)"
   }, 
   "tntrlcs": {
     "CMOR Name": "tntrlcs", 
@@ -494,8 +494,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1,1,1,1), VolMIP(1)", 
-    "experiments": "  abrupt-4xCO2 (DynVar:1), amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
+    "MIPs (requesting)": "  VolMIP(1)", 
+    "experiments": "  piControl (VolMIP:1)"
   }, 
   "tntrs": {
     "CMOR Name": "tntrs", 
@@ -532,8 +532,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 3.0, 
-    "MIPs (requesting)": "  DynVar(3,3,3,3,3), VolMIP(3)", 
-    "experiments": "  abrupt-4xCO2 (DynVar:3), amip (DynVar:3), 1pctCO2 (DynVar:3), historical (DynVar:3), piControl (DynVar:3,VolMIP:3)"
+    "MIPs (requesting)": "  VolMIP(3)", 
+    "experiments": "  piControl (VolMIP:3)"
   }, 
   "tntrscs": {
     "CMOR Name": "tntrscs", 
@@ -570,8 +570,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1,1,1,1), VolMIP(1)", 
-    "experiments": "  abrupt-4xCO2 (DynVar:1), amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
+    "MIPs (requesting)": "  VolMIP(1)", 
+    "experiments": "  piControl (VolMIP:1)"
   }, 
   "tntscp": {
     "CMOR Name": "tntscp", 
@@ -608,8 +608,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DynVar(1,1,1,1,1), VolMIP(1)", 
-    "experiments": "  abrupt-4xCO2 (DynVar:1), amip (DynVar:1), 1pctCO2 (DynVar:1), historical (DynVar:1), piControl (DynVar:1,VolMIP:1)"
+    "MIPs (requesting)": "  VolMIP(1)", 
+    "experiments": "  piControl (VolMIP:1)"
   }, 
   "utendepfd": {
     "CMOR Name": "utendepfd", 
@@ -646,8 +646,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1,1,1,1), DCPP(3), DynVar(1,1,1,1,1), HighResMIP(2,2), PAMIP(1), VolMIP(1)", 
-    "experiments": "  abrupt-4xCO2 (DAMIP:1,DynVar:1), amip (DAMIP:1,DynVar:1,HighResMIP:2), 1pctCO2 (DAMIP:1,DynVar:1), historical (DAMIP:1,DynVar:1,PAMIP:1,DCPP:3), piControl (DAMIP:1,DynVar:1,VolMIP:1,HighResMIP:2)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1), DCPP(3), HighResMIP(2,2), PAMIP(1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1), amip (DAMIP:1,HighResMIP:2), 1pctCO2 (DAMIP:1), historical (DAMIP:1,PAMIP:1,DCPP:3), piControl (DAMIP:1,VolMIP:1,HighResMIP:2)"
   }, 
   "utendnogw": {
     "CMOR Name": "utendnogw", 
@@ -760,8 +760,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1,1,1,1), DCPP(3), DynVar(1,1,1,1,1), HighResMIP(2,2), PAMIP(1), VolMIP(1)", 
-    "experiments": "  abrupt-4xCO2 (DAMIP:1,DynVar:1), amip (DAMIP:1,DynVar:1,HighResMIP:2), 1pctCO2 (DAMIP:1,DynVar:1), historical (DAMIP:1,DynVar:1,PAMIP:1,DCPP:3), piControl (DAMIP:1,DynVar:1,VolMIP:1,HighResMIP:2)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1), DCPP(3), HighResMIP(2,2), PAMIP(1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1), amip (DAMIP:1,HighResMIP:2), 1pctCO2 (DAMIP:1), historical (DAMIP:1,PAMIP:1,DCPP:3), piControl (DAMIP:1,VolMIP:1,HighResMIP:2)"
   }, 
   "vtendnogw": {
     "CMOR Name": "vtendnogw", 
@@ -820,8 +820,8 @@
     "Exclude for": null, 
     "long_name": "Transformed Eulerian Mean Upward Wind", 
     "units": "m s-1", 
-    "description": "Transformed Eulerian Mean Diagnostics w*, meridional component of the residual meridional circulation (v*, w*) derived from 6 hr or higher frequency data fields (use instantaneous daily fields or 12 hr fields if the 6 hr data are not available). Scale height: 6950 m", 
-    "comment": "Transformed Eulerian Mean Diagnostics w*, meridional component of the residual meridional circulation (v*, w*) derived from 6 hr or higher frequency data fields (use instantaneous daily fields or 12 hr fields if the 6 hr data are not available). Scale height: 6950 m", 
+    "description": "Transformed Eulerian Mean Diagnostics w*, upward component of the residual meridional circulation (v*, w*) derived from 6 hr or higher frequency data fields (use instantaneous daily fields or 12 hr fields if the 6 hr data are not available). Scale height: 6950 m", 
+    "comment": "Transformed Eulerian Mean Diagnostics w*, upward component of the residual meridional circulation (v*, w*) derived from 6 hr or higher frequency data fields (use instantaneous daily fields or 12 hr fields if the 6 hr data are not available). Scale height: 6950 m", 
     "out_name": "wtem", 
     "standard_name": "upward_transformed_eulerian_mean_air_velocity", 
     "cell_methods": "longitude: mean time: mean", 
@@ -836,8 +836,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  DAMIP(1,1,1,1,1), DCPP(3), DynVar(1,1,1,1,1), HighResMIP(2,2), PAMIP(1), VolMIP(1)", 
-    "experiments": "  abrupt-4xCO2 (DAMIP:1,DynVar:1), amip (DAMIP:1,DynVar:1,HighResMIP:2), 1pctCO2 (DAMIP:1,DynVar:1), historical (DAMIP:1,DynVar:1,PAMIP:1,DCPP:3), piControl (DAMIP:1,DynVar:1,VolMIP:1,HighResMIP:2)"
+    "MIPs (requesting)": "  DAMIP(1,1,1,1,1), DCPP(3), HighResMIP(2,2), PAMIP(1), VolMIP(1)", 
+    "experiments": "  abrupt-4xCO2 (DAMIP:1), amip (DAMIP:1,HighResMIP:2), 1pctCO2 (DAMIP:1), historical (DAMIP:1,PAMIP:1,DCPP:3), piControl (DAMIP:1,VolMIP:1,HighResMIP:2)"
   }, 
   "xgwdparam": {
     "CMOR Name": "xgwdparam", 

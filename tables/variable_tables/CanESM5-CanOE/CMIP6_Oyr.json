@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_07Oct2019_17h48m21sUTC.xlsx output_variables_dreq01.00.29__BACKUP_07Oct2019_17h48m20sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31_CANOE__BACKUP_16Oct2019_21h56m38sUTC.xlsx output_variables_dreq01.00.31__BACKUP_16Oct2019_21h56m27sUTC.xlsx", 
     "MIP table": "Oyr"
   }, 
   "arag": {
@@ -38,8 +38,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2,PMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2,PMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2,VIACSAB:2)"
   }, 
   "bacc": {
     "CMOR Name": "bacc", 
@@ -76,8 +76,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "bddtalk": {
     "CMOR Name": "bddtalk", 
@@ -114,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "bddtdic": {
     "CMOR Name": "bddtdic", 
@@ -152,8 +152,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "bddtdife": {
     "CMOR Name": "bddtdife", 
@@ -190,8 +190,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "bddtdin": {
     "CMOR Name": "bddtdin", 
@@ -228,8 +228,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "bddtdip": {
     "CMOR Name": "bddtdip", 
@@ -266,8 +266,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "bddtdisi": {
     "CMOR Name": "bddtdisi", 
@@ -304,8 +304,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "bfe": {
     "CMOR Name": "bfe", 
@@ -324,7 +324,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Mole Concentration of Particulate Organic Matter expressed as Iron in sea water", 
+    "long_name": "Mole Concentration of Particulate Organic Matter Expressed as Iron in Sea Water", 
     "units": "mol m-3", 
     "description": "sum of particulate organic iron component concentrations", 
     "comment": "Sum of particulate organic iron component concentrations", 
@@ -362,7 +362,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Mole Concentration of Particulate Organic Matter Expressed as Silicon in sea water", 
+    "long_name": "Mole Concentration of Particulate Organic Matter Expressed as Silicon in Sea Water", 
     "units": "mol m-3", 
     "description": "sum of particulate silica component concentrations", 
     "comment": "Sum of particulate silica component concentrations", 
@@ -418,8 +418,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2,PMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2,PMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2,VIACSAB:2)"
   }, 
   "cfc11": {
     "CMOR Name": "cfc11", 
@@ -476,7 +476,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": "historical, esm-hist", 
     "Exclude for": null, 
-    "long_name": "Mole Concentration of CFC12 in Sea water", 
+    "long_name": "Mole Concentration of CFC12 in Sea Water", 
     "units": "mol m-3", 
     "description": "Mole concentration means number of moles per unit volume, also called \"molarity\", and is used in the construction \"mole_concentration_of_X_in_Y\", where X is a material constituent of Y. A chemical or biological species denoted by X may be described by a single term such as \"nitrogen\" or a phrase such as \"nox_expressed_as_nitrogen\". The chemical formula for CFC12 is CF2Cl2. The IUPAC name for CFC12 is dichloro-difluoro-methane.", 
     "comment": "Mole concentration means number of moles per unit volume, also called \"molarity\", and is used in the construction \"mole_concentration_of_X_in_Y\", where X is a material constituent of Y. A chemical or biological species denoted by X may be described by a single term such as \"nitrogen\" or a phrase such as \"nox_expressed_as_nitrogen\". The chemical formula for CFC12 is CF2Cl2. The IUPAC name for CFC12 is dichloro-difluoro-methane.", 
@@ -514,7 +514,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Mass Concentration of Total Phytoplankton expressed as Chlorophyll in Sea Water", 
+    "long_name": "Mass Concentration of Total Phytoplankton Expressed as Chlorophyll in Sea Water", 
     "units": "kg m-3", 
     "description": "sum of chlorophyll from all phytoplankton group concentrations.  In most models this is equal to chldiat+chlmisc, that is the sum of \"Diatom Chlorophyll Mass Concentration\" plus \"Other Phytoplankton Chlorophyll Mass Concentration\"", 
     "comment": "Sum of chlorophyll from all phytoplankton group concentrations.  In most models this is equal to chldiat+chlmisc, that is the sum of Diatom Chlorophyll Mass Concentration and Other Phytoplankton Chlorophyll Mass Concentration", 
@@ -590,7 +590,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Mass Concentration of Diatoms expressed as Chlorophyll in Sea Water", 
+    "long_name": "Mass Concentration of Diatoms Expressed as Chlorophyll in Sea Water", 
     "units": "kg m-3", 
     "description": "chlorophyll from diatom phytoplankton component concentration alone", 
     "comment": "Chlorophyll from diatom phytoplankton component concentration alone", 
@@ -666,7 +666,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Mass Concentration of Other Phytoplankton expressed as Chlorophyll in Sea Water", 
+    "long_name": "Mass Concentration of Other Phytoplankton Expressed as Chlorophyll in Sea Water", 
     "units": "kg m-3", 
     "description": "chlorophyll from additional phytoplankton component concentrations alone", 
     "comment": "Chlorophyll from additional phytoplankton component concentrations alone", 
@@ -950,8 +950,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2)"
   }, 
   "dcalc": {
     "CMOR Name": "dcalc", 
@@ -988,8 +988,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2)"
   }, 
   "detoc": {
     "CMOR Name": "detoc", 
@@ -1026,8 +1026,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CDRMIP(2,2,2,2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (VIACSAB:1,CDRMIP:2,CMIP:2,OMIP:2,PMIP:2,VIACSAB:2), historical (VIACSAB:1,AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CDRMIP(2,2,2,2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (VIACSAB:1,CDRMIP:2,CMIP:2,OMIP:2,PMIP:2,VIACSAB:2), historical (VIACSAB:1,AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2,VIACSAB:2,VIACSAB:2)"
   }, 
   "dfe": {
     "CMOR Name": "dfe", 
@@ -1160,7 +1160,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Ocean Tracer Diffusivity due to Parameterized Mesoscale Advection", 
+    "long_name": "Ocean Tracer Diffusivity Due to Parameterized Mesoscale Advection", 
     "units": "m2 s-1", 
     "description": "Ocean tracer diffusivity associated with parameterized eddy-induced advective transport. Sometimes this diffusivity is called the \"thickness\" diffusivity. For CMIP5, this diagnostic was called \"ocean tracer bolus laplacian diffusivity\".  The CMIP6 name is physically more relevant.", 
     "comment": "Ocean tracer diffusivity associated with parameterized eddy-induced advective transport. Sometimes this diffusivity is called the 'thickness' diffusivity. For CMIP5, this diagnostic was called 'ocean tracer bolus laplacian diffusivity'.  The CMIP6 name is physically more relevant.", 
@@ -1444,8 +1444,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), PMIP(1,1,1,1), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), PMIP(1,1,1,1), VIACSAB(1,1,1,2,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:2,VIACSAB:2,VIACSAB:2)"
   }, 
   "dissicabio": {
     "CMOR Name": "dissicabio", 
@@ -1558,8 +1558,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CDRMIP(2,2,2,2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (VIACSAB:1,CDRMIP:2,CMIP:2,OMIP:2,PMIP:2,VIACSAB:2), historical (VIACSAB:1,AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CDRMIP(2,2,2,2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (VIACSAB:1,CDRMIP:2,CMIP:2,OMIP:2,PMIP:2,VIACSAB:2), historical (VIACSAB:1,AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2,VIACSAB:2,VIACSAB:2)"
   }, 
   "dmso": {
     "CMOR Name": "dmso", 
@@ -1596,8 +1596,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2)"
   }, 
   "exparag": {
     "CMOR Name": "exparag", 
@@ -1634,8 +1634,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2)"
   }, 
   "expc": {
     "CMOR Name": "expc", 
@@ -1672,8 +1672,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(1,1,1,1), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (PMIP:1,CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (PMIP:1,VIACSAB:1,CMIP:2,OMIP:2,VIACSAB:2), historical (PMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (PMIP:1,AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(1,1,1,1), VIACSAB(1,1,1,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (PMIP:1,CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (PMIP:1,VIACSAB:1,CMIP:2,OMIP:2,VIACSAB:2), historical (PMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2), piControl (PMIP:1,AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2)"
   }, 
   "expcalc": {
     "CMOR Name": "expcalc", 
@@ -1710,8 +1710,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(1,1,1,1), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (PMIP:1,CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (PMIP:1,VIACSAB:1,CMIP:2,OMIP:2), historical (PMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (PMIP:1,AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(1,1,1,1), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (PMIP:1,CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (PMIP:1,VIACSAB:1,CMIP:2,OMIP:2), historical (PMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2), piControl (PMIP:1,AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2)"
   }, 
   "expfe": {
     "CMOR Name": "expfe", 
@@ -1748,8 +1748,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   }, 
   "expn": {
     "CMOR Name": "expn", 
@@ -1786,8 +1786,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2)"
   }, 
   "expp": {
     "CMOR Name": "expp", 
@@ -1824,8 +1824,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2)"
   }, 
   "expsi": {
     "CMOR Name": "expsi", 
@@ -1862,8 +1862,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(1,1,1,1), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (PMIP:1,CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (PMIP:1,VIACSAB:1,CMIP:2,OMIP:2), historical (PMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (PMIP:1,AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(1,1,1,1), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (PMIP:1,CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (PMIP:1,VIACSAB:1,CMIP:2,OMIP:2), historical (PMIP:1,VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2), piControl (PMIP:1,AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2)"
   }, 
   "fediss": {
     "CMOR Name": "fediss", 
@@ -1958,7 +1958,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Surface Downward Flux of 13CO2", 
+    "long_name": "Surface Downward Mass Flux of Carbon-13 as 13CO2 [kgC m-2 s-1]", 
     "units": "kg m-2 s-1", 
     "description": "Gas exchange flux of abiotic 13CO2 (positive into ocean)", 
     "comment": "Gas exchange flux of carbon-13 as CO2 (positive into ocean)", 
@@ -1996,7 +1996,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Surface Downward Flux of Abiotic 14CO2", 
+    "long_name": "Surface Downward Mass Flux of Carbon-14 as Abiotic 14CO2 [kgC m-2 s-1]", 
     "units": "kg m-2 s-1", 
     "description": "Gas exchange flux of abiotic 14CO2 (positive into ocean)", 
     "comment": "Gas exchange flux of abiotic 14CO2 (positive into ocean)", 
@@ -2034,7 +2034,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Surface Downward Flux of Total CO2", 
+    "long_name": "Surface Downward Mass Flux of Carbon as CO2 [kgC m-2 s-1]", 
     "units": "kg m-2 s-1", 
     "description": "Gas exchange flux of CO2 (positive into ocean)", 
     "comment": "Gas exchange flux of CO2 (positive into ocean)", 
@@ -2072,7 +2072,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Surface Downward Flux of Abiotic CO2", 
+    "long_name": "Surface Downward Mass Flux of Carbon as Abiotic CO2 [kgC m-2 s-1]", 
     "units": "kg m-2 s-1", 
     "description": "Gas exchange flux of abiotic CO2 (positive into ocean)", 
     "comment": "Gas exchange flux of abiotic CO2 (positive into ocean)", 
@@ -2110,7 +2110,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Surface Downward Flux of Natural CO2", 
+    "long_name": "Surface Downward Mass Flux of Carbon as Natural CO2 [kgC m-2 s-1]", 
     "units": "kg m-2 s-1", 
     "description": "Gas exchange flux of natural CO2 (positive into ocean)", 
     "comment": "Gas exchange flux of natural CO2 (positive into ocean)", 
@@ -2166,8 +2166,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "nh4": {
     "CMOR Name": "nh4", 
@@ -2204,8 +2204,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2,VIACSAB:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2,VIACSAB:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2)"
   }, 
   "no3": {
     "CMOR Name": "no3", 
@@ -2338,7 +2338,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Tendency of Sea Water Conservative Temperature Expressed as Heat Content due to Parameterized Dianeutral Mixing", 
+    "long_name": "Tendency of Sea Water Conservative Temperature Expressed as Heat Content Due to Parameterized Dianeutral Mixing", 
     "units": "W m-2", 
     "description": "Tendency of heat content for a grid cell from parameterized dianeutral mixing. Reported only for models that use conservative temperature as prognostic field.", 
     "comment": "Tendency of heat content for a grid cell from parameterized dianeutral mixing. Reported only for models that use conservative temperature as prognostic field.", 
@@ -2756,7 +2756,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Tendency of Sea water Potential Temperature Expressed as Heat Content Due to Parameterized Submesoscale Advection", 
+    "long_name": "Tendency of Sea Water Potential Temperature Expressed as Heat Content Due to Parameterized Submesoscale Advection", 
     "units": "W m-2", 
     "description": "Tendency of heat content for a grid cell from parameterized submesoscale eddy advection. Reported only for models that use potential temperature as prognostic field.", 
     "comment": "Tendency of heat content for a grid cell from parameterized submesoscale eddy advection. Reported only for models that use potential temperature as prognostic field.", 
@@ -2832,7 +2832,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Tendency of Sea water Potential Temperature Expressed as Heat Content", 
+    "long_name": "Tendency of Sea Water Potential Temperature Expressed as Heat Content", 
     "units": "W m-2", 
     "description": "Tendency of heat content for a grid cell from all processes. Reported only for models that use potential temperature as prognostic field.", 
     "comment": "Tendency of heat content for a grid cell from all processes. Reported only for models that use potential temperature as prognostic field.", 
@@ -2870,7 +2870,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Tendency of Sea water Salinity Expressed as Salt Content Due to Parameterized Dianeutral Mixing", 
+    "long_name": "Tendency of Sea Water Salinity Expressed as Salt Content Due to Parameterized Dianeutral Mixing", 
     "units": "kg m-2 s-1", 
     "description": "Tendency of salt content for a grid cell from parameterized dianeutral mixing.", 
     "comment": "Tendency of salt content for a grid cell from parameterized dianeutral mixing.", 
@@ -2908,7 +2908,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Tendency of Sea water Salinity Expressed as Salt Content Due to Parameterized Eddy Advection", 
+    "long_name": "Tendency of Sea Water Salinity Expressed as Salt Content Due to Parameterized Eddy Advection", 
     "units": "kg m-2 s-1", 
     "description": "Tendency of salt content for a grid cell from parameterized eddy advection (any form of eddy advection).", 
     "comment": "Tendency of salt content for a grid cell from parameterized eddy advection (any form of eddy advection).", 
@@ -2946,7 +2946,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Tendency of Sea water Salinity Expressed as Salt Content Due to Parameterized Mesoscale Diffusion", 
+    "long_name": "Tendency of Sea Water Salinity Expressed as Salt Content Due to Parameterized Mesoscale Diffusion", 
     "units": "kg m-2 s-1", 
     "description": "Tendency of salt content for a grid cell from parameterized mesoscale eddy diffusion.", 
     "comment": "Tendency of salt content for a grid cell from parameterized mesoscale eddy diffusion.", 
@@ -3060,7 +3060,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Tendency of Sea water Salinity Expressed as Salt Content", 
+    "long_name": "Tendency of Sea Water Salinity Expressed as Salt Content", 
     "units": "kg m-2 s-1", 
     "description": "Tendency of salt content for a grid cell from all processes.", 
     "comment": "Tendency of salt content for a grid cell from all processes.", 
@@ -3116,8 +3116,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2)"
   }, 
   "pbfe": {
     "CMOR Name": "pbfe", 
@@ -3154,8 +3154,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2)"
   }, 
   "pbsi": {
     "CMOR Name": "pbsi", 
@@ -3192,8 +3192,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2)"
   }, 
   "pcalc": {
     "CMOR Name": "pcalc", 
@@ -3230,8 +3230,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2)"
   }, 
   "ph": {
     "CMOR Name": "ph", 
@@ -3268,8 +3268,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,CDRMIP:2), amip (VIACSAB:1,CDRMIP:2), 1pctCO2 (CMIP:1,OMIP:1,VIACSAB:1,CDRMIP:2), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,CDRMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), VIACSAB(1,1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,CDRMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (CMIP:1,OMIP:1,VIACSAB:1,CDRMIP:2), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2)"
   }, 
   "phabio": {
     "CMOR Name": "phabio", 
@@ -3420,8 +3420,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "phydiat": {
     "CMOR Name": "phydiat", 
@@ -3458,8 +3458,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "phydiaz": {
     "CMOR Name": "phydiaz", 
@@ -3496,8 +3496,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "phyfe": {
     "CMOR Name": "phyfe", 
@@ -3516,7 +3516,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Mole Concentration of Total Phytoplankton expressed as Iron in sea water", 
+    "long_name": "Mole Concentration of Total Phytoplankton Expressed as Iron in Sea Water", 
     "units": "mol m-3", 
     "description": "sum of phytoplankton iron component concentrations", 
     "comment": "sum of phytoplankton iron component concentrations", 
@@ -3572,8 +3572,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "phyn": {
     "CMOR Name": "phyn", 
@@ -3592,7 +3592,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Mole Concentration of Total Phytoplankton expressed as Nitrogen in sea water", 
+    "long_name": "Mole Concentration of Total Phytoplankton Expressed as Nitrogen in Sea Water", 
     "units": "mol m-3", 
     "description": "sum of phytoplankton nitrogen component concentrations", 
     "comment": "sum of phytoplankton nitrogen component concentrations", 
@@ -3630,7 +3630,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Mole Concentration of Total Phytoplankton expressed as Phosphorus in sea water", 
+    "long_name": "Mole Concentration of Total Phytoplankton Expressed as Phosphorus in Sea Water", 
     "units": "mol m-3", 
     "description": "sum of phytoplankton phosphorus components", 
     "comment": "sum of phytoplankton phosphorus components", 
@@ -3686,8 +3686,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "physi": {
     "CMOR Name": "physi", 
@@ -3706,7 +3706,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Mole Concentration of Total Phytoplankton expressed as Silicon in sea water", 
+    "long_name": "Mole Concentration of Total Phytoplankton Expressed as Silicon in Sea Water", 
     "units": "mol m-3", 
     "description": "sum of phytoplankton silica component concentrations", 
     "comment": "sum of phytoplankton silica component concentrations", 
@@ -3762,8 +3762,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2)"
   }, 
   "po4": {
     "CMOR Name": "po4", 
@@ -3800,8 +3800,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(3,3,3,3,3), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), PMIP(1,1,1,1), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:3), amip (VIACSAB:1,VIACSAB:2,CDRMIP:3), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1,VIACSAB:2,CDRMIP:3), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,VIACSAB:1,VIACSAB:2,CDRMIP:3), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(3,3,3,3,3), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), PMIP(1,1,1,1), VIACSAB(1,1,1,2,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:3), amip (VIACSAB:1,VIACSAB:2,CDRMIP:3), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1,VIACSAB:2,CDRMIP:3), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,VIACSAB:1,VIACSAB:2,VIACSAB:2,CDRMIP:3), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,VIACSAB:2,VIACSAB:2,CDRMIP:3)"
   }, 
   "pon": {
     "CMOR Name": "pon", 
@@ -3820,7 +3820,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Mole Concentration of Particulate Organic Matter expressed as Nitrogen in sea water", 
+    "long_name": "Mole Concentration of Particulate Organic Matter Expressed as Nitrogen in Sea Water", 
     "units": "mol m-3", 
     "description": "sum of particulate organic nitrogen component concentrations", 
     "comment": "sum of particulate organic nitrogen component concentrations", 
@@ -3858,7 +3858,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Mole Concentration of Particulate Organic Matter expressed as Phosphorus in sea water", 
+    "long_name": "Mole Concentration of Particulate Organic Matter Expressed as Phosphorus in Sea Water", 
     "units": "mol m-3", 
     "description": "sum of particulate organic phosphorus component concentrations", 
     "comment": "sum of particulate organic phosphorus component concentrations", 
@@ -3914,8 +3914,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2,VIACSAB:2,PMIP:3), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,PMIP:3), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(3,3,3,3), VIACSAB(1,1,1,1,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2,VIACSAB:2,PMIP:3), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,VIACSAB:2,VIACSAB:2,PMIP:3), piControl (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,VIACSAB:2,PMIP:3)"
   }, 
   "ppcalc": {
     "CMOR Name": "ppcalc", 
@@ -3990,8 +3990,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:1,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (VIACSAB:1,VIACSAB:1,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "ppdiaz": {
     "CMOR Name": "ppdiaz", 
@@ -4066,8 +4066,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), VIACSAB(1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:1,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (VIACSAB:1,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   }, 
   "pppico": {
     "CMOR Name": "pppico", 
@@ -4200,7 +4200,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Mole Concentration of SF6 in sea water", 
+    "long_name": "Mole Concentration of SF6 in Sea Water", 
     "units": "mol m-3", 
     "description": "Mole concentration means number of moles per unit volume, also called \"molarity\", and is used in the construction \"mole_concentration_of_X_in_Y\", where X is a material constituent of Y. A chemical or biological species denoted by X may be described by a single term such as \"nitrogen\" or a phrase such as \"nox_expressed_as_nitrogen\". The chemical formula of sulfur hexafluoride is SF6.", 
     "comment": "Mole concentration means number of moles per unit volume, also called \"molarity\", and is used in the construction \"mole_concentration_of_X_in_Y\", where X is a material constituent of Y. A chemical or biological species denoted by X may be described by a single term such as \"nitrogen\" or a phrase such as \"nox_expressed_as_nitrogen\". The chemical formula of sulfur hexafluoride is SF6.", 
@@ -4332,8 +4332,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), PMIP(1,1,1,1), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1), CDRMIP(2,2,2,2,2), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1), PMIP(1,1,1,1), VIACSAB(1,1,1,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1,PMIP:1,VIACSAB:1,CDRMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1,PMIP:1,CDRMIP:2,VIACSAB:2)"
   }, 
   "talknat": {
     "CMOR Name": "talknat", 
@@ -4390,7 +4390,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Tendency of Ocean Eddy Kinetic Energy Content due to Parameterized Eddy Advection", 
+    "long_name": "Tendency of Ocean Eddy Kinetic Energy Content Due to Parameterized Eddy Advection", 
     "units": "W m-2", 
     "description": "Depth integrated impacts on kinetic energy arising from parameterized eddy-induced advection. For CMIP5, this diagnostic was 3d, whereas the CMIP6 depth integrated diagnostic is sufficient for many purposes and reduces archive requirements.", 
     "comment": "Depth integrated impacts on kinetic energy arising from parameterized eddy-induced advection. For CMIP5, this diagnostic was 3d, whereas the CMIP6 depth integrated diagnostic is sufficient for many purposes and reduces archive requirements.", 
@@ -4472,7 +4472,7 @@
     "comment": "grid-cell volume ca. 2000.", 
     "out_name": "volcello", 
     "standard_name": "ocean_volume", 
-    "cell_methods": "area: mean where sea time: mean", 
+    "cell_methods": "area: sum where sea time: mean", 
     "positive": null, 
     "type": "real", 
     "dimensions": "longitude latitude olevel time", 
@@ -4522,8 +4522,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), C4MIP(1,1,1,1), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (C4MIP:1,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (C4MIP:1,VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (C4MIP:1,VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (C4MIP:1,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), C4MIP(1,1,1,1), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (C4MIP:1,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (C4MIP:1,VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (C4MIP:1,VIACSAB:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (C4MIP:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "zmicro": {
     "CMOR Name": "zmicro", 
@@ -4560,8 +4560,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), C4MIP(1,1,1,1), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (C4MIP:1,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (C4MIP:1,VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (C4MIP:1,VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (C4MIP:1,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), C4MIP(1,1,1,1), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (C4MIP:1,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (C4MIP:1,VIACSAB:1,VIACSAB:2,CMIP:3,OMIP:3,PMIP:3), historical (C4MIP:1,VIACSAB:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (C4MIP:1,VIACSAB:2,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "zmisc": {
     "CMOR Name": "zmisc", 
@@ -4598,8 +4598,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3), C4MIP(1,1,1,1), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1)", 
-    "experiments": "  abrupt-4xCO2 (C4MIP:1,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1), 1pctCO2 (C4MIP:1,VIACSAB:1,CMIP:3,OMIP:3,PMIP:3), historical (C4MIP:1,VIACSAB:1,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (C4MIP:1,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3), C4MIP(1,1,1,1), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3), PMIP(3,3,3,3), VIACSAB(1,1,1,1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (C4MIP:1,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3), amip (VIACSAB:1), 1pctCO2 (C4MIP:1,VIACSAB:1,CMIP:3,OMIP:3,PMIP:3), historical (C4MIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3,PMIP:3), piControl (C4MIP:1,VIACSAB:1,VIACSAB:1,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3,PMIP:3)"
   }, 
   "zooc": {
     "CMOR Name": "zooc", 
@@ -4636,7 +4636,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(2,2), CDRMIP(2,2,2,2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2), VIACSAB(1,1,1,2,2,2)", 
-    "experiments": "  abrupt-4xCO2 (CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (VIACSAB:1,CDRMIP:2,CMIP:2,OMIP:2,PMIP:2,VIACSAB:2), historical (VIACSAB:1,AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2), piControl (AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(2,2), CDRMIP(2,2,2,2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2), PMIP(2,2,2,2), VIACSAB(1,1,1,1,2,2,2,2,2)", 
+    "experiments": "  abrupt-4xCO2 (CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1,CDRMIP:2,VIACSAB:2), 1pctCO2 (VIACSAB:1,CDRMIP:2,CMIP:2,OMIP:2,PMIP:2,VIACSAB:2), historical (VIACSAB:1,AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2,VIACSAB:2), piControl (VIACSAB:1,AerChemMIP:2,CDRMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2,VIACSAB:2)"
   }
 }

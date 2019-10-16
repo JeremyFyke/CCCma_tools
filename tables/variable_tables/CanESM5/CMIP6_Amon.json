@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_07Oct2019_17h48m20sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31__BACKUP_16Oct2019_21h56m27sUTC.xlsx", 
     "MIP table": "Amon"
   }, 
   "ccb": {
@@ -114,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3,3,3,3), CFMIP(3,3,3,3,3), CMIP(3,3,3,3,3), DAMIP(3,3,3,3,3), FAFMIP(3,3,3), GeoMIP(3,3,3), GMMIP(3), HighResMIP(3,3,3), LUMIP(3), RFMIP(3,3,3,3,3), VIACSAB(2), VolMIP(3,3)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,RFMIP:3), amip (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GMMIP:3,HighResMIP:3,RFMIP:3), 1pctCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,RFMIP:3), historical (VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3,VolMIP:3), piControl (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3,VolMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3,3,3,3), CFMIP(3,3,3,3,3), CMIP(3,3,3,3,3), DAMIP(3,3,3,3,3), FAFMIP(3,3,3), GeoMIP(3,3,3), GMMIP(3), HighResMIP(3,3,3), LUMIP(3), RFMIP(3,3,3,3,3), VIACSAB(2,2,2,2), VolMIP(3,3)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,RFMIP:3), amip (VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GMMIP:3,HighResMIP:3,RFMIP:3), 1pctCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,RFMIP:3), historical (VIACSAB:2,VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3,VolMIP:3), piControl (VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3,VolMIP:3)"
   }, 
   "cfc11global": {
     "CMOR Name": "cfc11global", 
@@ -152,8 +152,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3,3,3,3), CFMIP(3,3,3,3,3), CMIP(3,3,3,3,3), DAMIP(3,3,3,3,3), FAFMIP(3,3,3), GeoMIP(3,3,3), GMMIP(3), HighResMIP(3,3,3), LUMIP(3), RFMIP(3,3,3,3,3), VIACSAB(2), VolMIP(3,3)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,RFMIP:3), amip (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GMMIP:3,HighResMIP:3,RFMIP:3), 1pctCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,RFMIP:3), historical (VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3,VolMIP:3), piControl (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3,VolMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3,3,3,3), CFMIP(3,3,3,3,3), CMIP(3,3,3,3,3), DAMIP(3,3,3,3,3), FAFMIP(3,3,3), GeoMIP(3,3,3), GMMIP(3), HighResMIP(3,3,3), LUMIP(3), RFMIP(3,3,3,3,3), VIACSAB(2,2,2,2), VolMIP(3,3)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,RFMIP:3), amip (VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GMMIP:3,HighResMIP:3,RFMIP:3), 1pctCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,RFMIP:3), historical (VIACSAB:2,VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3,VolMIP:3), piControl (VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3,VolMIP:3)"
   }, 
   "cfc12global": {
     "CMOR Name": "cfc12global", 
@@ -190,8 +190,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3,3,3,3), CFMIP(3,3,3,3,3), CMIP(3,3,3,3,3), DAMIP(3,3,3,3,3), FAFMIP(3,3,3), GeoMIP(3,3,3), GMMIP(3), HighResMIP(3,3,3), LUMIP(3), RFMIP(3,3,3,3,3), VIACSAB(2), VolMIP(3,3)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,RFMIP:3), amip (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GMMIP:3,HighResMIP:3,RFMIP:3), 1pctCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,RFMIP:3), historical (VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3,VolMIP:3), piControl (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3,VolMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3,3,3,3), CFMIP(3,3,3,3,3), CMIP(3,3,3,3,3), DAMIP(3,3,3,3,3), FAFMIP(3,3,3), GeoMIP(3,3,3), GMMIP(3), HighResMIP(3,3,3), LUMIP(3), RFMIP(3,3,3,3,3), VIACSAB(2,2,2,2), VolMIP(3,3)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,RFMIP:3), amip (VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GMMIP:3,HighResMIP:3,RFMIP:3), 1pctCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,RFMIP:3), historical (VIACSAB:2,VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3,VolMIP:3), piControl (VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3,VolMIP:3)"
   }, 
   "ch4": {
     "CMOR Name": "ch4", 
@@ -380,8 +380,8 @@
     "ok_min_mean_abs": 0.02, 
     "ok_max_mean_abs": 0.9, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "cl": {
     "CMOR Name": "cl", 
@@ -415,11 +415,11 @@
     "cell_measures": "area: areacella", 
     "valid_min": 0.0, 
     "valid_max": 105.0, 
-    "ok_min_mean_abs": -0.04479, 
+    "ok_min_mean_abs": "Item <X.1 Core Attributes>: [ok_min_mean_abs] Minimum expected value of the global mean absolute value at each point in time", 
     "ok_max_mean_abs": 26.07, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1,2,2), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,HighResMIP:2,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,HighResMIP:2,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1,2,2), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,HighResMIP:2,VIACSAB:2,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2,VIACSAB:2,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,HighResMIP:2,VIACSAB:2,CDRMIP:3)"
   }, 
   "cli": {
     "CMOR Name": "cli", 
@@ -456,8 +456,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), RFMIP(1,1,1,1,1), VIACSAB(2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), RFMIP(1,1,1,1,1), VIACSAB(2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "clivi": {
     "CMOR Name": "clivi", 
@@ -491,7 +491,7 @@
     "cell_measures": "area: areacella", 
     "valid_min": -1.872e-06, 
     "valid_max": 1.535, 
-    "ok_min_mean_abs": -0.0348, 
+    "ok_min_mean_abs": "Item <X.1 Core Attributes>: [ok_min_mean_abs] Minimum expected value of the global mean absolute value at each point in time", 
     "ok_max_mean_abs": 0.1187, 
     "priority": 1.0, 
     "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VolMIP(1,1)", 
@@ -517,7 +517,7 @@
     "long_name": "Total Cloud Cover Percentage", 
     "units": "%", 
     "description": "for the whole atmospheric column, as seen from the surface or the top of the atmosphere. Include both large-scale and convective cloud.", 
-    "comment": "Total cloud area fraction for the whole atmospheric column, as seen from the surface or the top of the atmosphere. Includes both large-scale and convective cloud.", 
+    "comment": "Total cloud area fraction (reported as a percentage) for the whole atmospheric column, as seen from the surface or the top of the atmosphere. Includes both large-scale and convective cloud.", 
     "out_name": "clt", 
     "standard_name": "cloud_area_fraction", 
     "cell_methods": "area: time: mean", 
@@ -532,8 +532,8 @@
     "ok_min_mean_abs": 10.0, 
     "ok_max_mean_abs": 90.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "clw": {
     "CMOR Name": "clw", 
@@ -570,8 +570,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "clwvi": {
     "CMOR Name": "clwvi", 
@@ -605,7 +605,7 @@
     "cell_measures": "area: areacella", 
     "valid_min": -3.827e-06, 
     "valid_max": 3.364, 
-    "ok_min_mean_abs": -0.03549, 
+    "ok_min_mean_abs": "Item <X.1 Core Attributes>: [ok_min_mean_abs] Minimum expected value of the global mean absolute value at each point in time", 
     "ok_max_mean_abs": 0.2846, 
     "priority": 1.0, 
     "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VolMIP(1,1)", 
@@ -798,8 +798,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(2,2,2,2,2), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(2,2,2,2,2), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,CDRMIP:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2)"
   }, 
   "fco2antt": {
     "CMOR Name": "fco2antt", 
@@ -818,7 +818,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Carbon Mass Flux into Atmosphere Due to All Anthropogenic Emissions of CO2", 
+    "long_name": "Carbon Mass Flux into Atmosphere Due to All Anthropogenic Emissions of CO2 [kgC m-2 s-1]", 
     "units": "kg m-2 s-1", 
     "description": "This is requested only for the emission-driven coupled carbon climate model runs.  Does not include natural fire sources but, includes all anthropogenic sources, including fossil fuel use, cement production, agricultural burning, and sources associated with anthropogenic land use change excluding forest regrowth.", 
     "comment": "This is requested only for the emission-driven coupled carbon climate model runs.  Does not include natural fire sources but, includes all anthropogenic sources, including fossil fuel use, cement production, agricultural burning, and sources associated with anthropogenic land use change excluding forest regrowth.", 
@@ -836,8 +836,8 @@
     "ok_min_mean_abs": -1e-11, 
     "ok_max_mean_abs": 1e-09, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), RFMIP(1,1,1,1,1), VIACSAB(1), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,RFMIP:1), historical (AerChemMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,RFMIP:1), historical (AerChemMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "fco2fos": {
     "CMOR Name": "fco2fos", 
@@ -856,7 +856,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Carbon Mass Flux into Atmosphere Due to Fossil Fuel Emissions of CO2", 
+    "long_name": "Carbon Mass Flux into Atmosphere Due to Fossil Fuel Emissions of CO2 [kgC m-2 s-1]", 
     "units": "kg m-2 s-1", 
     "description": "This is the prescribed anthropogenic CO2 flux from fossil fuel use, including cement production, and flaring (but not from land-use changes, agricultural burning, forest regrowth, etc.)", 
     "comment": "This is the prescribed anthropogenic CO2 flux from fossil fuel use, including cement production, and flaring (but not from land-use changes, agricultural burning, forest regrowth, etc.)", 
@@ -874,8 +874,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), RFMIP(1,1,1,1,1), VIACSAB(1), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,RFMIP:1), historical (AerChemMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,RFMIP:1), historical (AerChemMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "fco2nat": {
     "CMOR Name": "fco2nat", 
@@ -894,7 +894,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Surface Carbon Mass Flux into the Atmosphere Due to Natural Sources", 
+    "long_name": "Surface Carbon Mass Flux into the Atmosphere Due to Natural Sources [kgC m-2 s-1]", 
     "units": "kg m-2 s-1", 
     "description": "This is what the atmosphere sees (on its own grid).  This field should be equivalent to the combined natural fluxes of carbon (requested in the L_mon and O_mon tables) that account for natural exchanges between the atmosphere and land or ocean reservoirs (i.e., \"net ecosystem biospheric productivity\", for land, and \"air to sea CO2 flux\", for ocean.)", 
     "comment": "This is what the atmosphere sees (on its own grid).  This field should be equivalent to the combined natural fluxes of carbon  that account for natural exchanges between the atmosphere and land (nep) or ocean (fgco2) reservoirs.", 
@@ -912,8 +912,8 @@
     "ok_min_mean_abs": 5e-10, 
     "ok_max_mean_abs": 1e-07, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), RFMIP(1,1,1,1,1), VIACSAB(1), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,RFMIP:1), historical (AerChemMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,RFMIP:1), historical (AerChemMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "hcfc22global": {
     "CMOR Name": "hcfc22global", 
@@ -950,8 +950,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 2.0, 
-    "MIPs (requesting)": "  AerChemMIP(3,3,3,3,3), CFMIP(3,3,3,3,3), CMIP(3,3,3,3,3), DAMIP(3,3,3,3,3), FAFMIP(3,3,3), GeoMIP(3,3,3), GMMIP(3), HighResMIP(3,3,3), LUMIP(3), RFMIP(3,3,3,3,3), VIACSAB(2), VolMIP(3,3)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,RFMIP:3), amip (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GMMIP:3,HighResMIP:3,RFMIP:3), 1pctCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,RFMIP:3), historical (VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3,VolMIP:3), piControl (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3,VolMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(3,3,3,3,3), CFMIP(3,3,3,3,3), CMIP(3,3,3,3,3), DAMIP(3,3,3,3,3), FAFMIP(3,3,3), GeoMIP(3,3,3), GMMIP(3), HighResMIP(3,3,3), LUMIP(3), RFMIP(3,3,3,3,3), VIACSAB(2,2,2,2), VolMIP(3,3)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,RFMIP:3), amip (VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GMMIP:3,HighResMIP:3,RFMIP:3), 1pctCO2 (AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,RFMIP:3), historical (VIACSAB:2,VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3,VolMIP:3), piControl (VIACSAB:2,AerChemMIP:3,CFMIP:3,CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3,VolMIP:3)"
   }, 
   "hfls": {
     "CMOR Name": "hfls", 
@@ -988,8 +988,8 @@
     "ok_min_mean_abs": 30.0, 
     "ok_max_mean_abs": 110.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:3)"
   }, 
   "hfss": {
     "CMOR Name": "hfss", 
@@ -1026,8 +1026,8 @@
     "ok_min_mean_abs": 5.0, 
     "ok_max_mean_abs": 60.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:3)"
   }, 
   "hur": {
     "CMOR Name": "hur", 
@@ -1064,8 +1064,8 @@
     "ok_min_mean_abs": 10.0, 
     "ok_max_mean_abs": 90.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:3)"
   }, 
   "hurs": {
     "CMOR Name": "hurs", 
@@ -1102,8 +1102,8 @@
     "ok_min_mean_abs": 50.0, 
     "ok_max_mean_abs": 99.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "hus": {
     "CMOR Name": "hus", 
@@ -1137,11 +1137,11 @@
     "cell_measures": "area: areacella", 
     "valid_min": -0.000299, 
     "valid_max": 0.02841, 
-    "ok_min_mean_abs": -0.0003539, 
+    "ok_min_mean_abs": "Item <X.1 Core Attributes>: [ok_min_mean_abs] Minimum expected value of the global mean absolute value at each point in time", 
     "ok_max_mean_abs": 0.01041, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(2), DynVar(1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:3)"
   }, 
   "huss": {
     "CMOR Name": "huss", 
@@ -1178,8 +1178,8 @@
     "ok_min_mean_abs": 0.005, 
     "ok_max_mean_abs": 0.012, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "mc": {
     "CMOR Name": "mc", 
@@ -1482,8 +1482,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), RFMIP(1,1,1,1,1), VIACSAB(1), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "phalf": {
     "CMOR Name": "phalf", 
@@ -1520,8 +1520,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), RFMIP(1,1,1,1,1), VIACSAB(2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), RFMIP(1,1,1,1,1), VIACSAB(2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,RFMIP:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "pr": {
     "CMOR Name": "pr", 
@@ -1558,8 +1558,8 @@
     "ok_min_mean_abs": 1.5e-05, 
     "ok_max_mean_abs": 4e-05, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(2,2,2,2,2), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), DynVar(1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,DynVar:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:2)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(2,2,2,2,2), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:2), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,CDRMIP:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:2)"
   }, 
   "prc": {
     "CMOR Name": "prc", 
@@ -1596,8 +1596,8 @@
     "ok_min_mean_abs": 3e-06, 
     "ok_max_mean_abs": 4e-05, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "prsn": {
     "CMOR Name": "prsn", 
@@ -1634,8 +1634,8 @@
     "ok_min_mean_abs": 1e-06, 
     "ok_max_mean_abs": 8e-06, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(3), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(3), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2,DCPP:3,PAMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(3), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(3), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2,VIACSAB:2,DCPP:3,PAMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "prw": {
     "CMOR Name": "prw", 
@@ -1672,8 +1672,8 @@
     "ok_min_mean_abs": 12.0, 
     "ok_max_mean_abs": 26.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "ps": {
     "CMOR Name": "ps", 
@@ -1710,8 +1710,8 @@
     "ok_min_mean_abs": 93000.0, 
     "ok_max_mean_abs": 100000.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "psl": {
     "CMOR Name": "psl", 
@@ -1748,8 +1748,8 @@
     "ok_min_mean_abs": 96000.0, 
     "ok_max_mean_abs": 106000.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), DynVar(1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,DynVar:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:3)"
   }, 
   "rlds": {
     "CMOR Name": "rlds", 
@@ -1786,8 +1786,8 @@
     "ok_min_mean_abs": 260.0, 
     "ok_max_mean_abs": 330.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(3), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(3), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2,DCPP:3,PAMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(3), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(3), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2,VIACSAB:2,DCPP:3,PAMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "rldscs": {
     "CMOR Name": "rldscs", 
@@ -1824,8 +1824,8 @@
     "ok_min_mean_abs": 220.0, 
     "ok_max_mean_abs": 310.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "rlus": {
     "CMOR Name": "rlus", 
@@ -1862,8 +1862,8 @@
     "ok_min_mean_abs": 320.0, 
     "ok_max_mean_abs": 380.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "rlut": {
     "CMOR Name": "rlut", 
@@ -1900,8 +1900,8 @@
     "ok_min_mean_abs": 205.0, 
     "ok_max_mean_abs": 305.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:3)"
   }, 
   "rlutcs": {
     "CMOR Name": "rlutcs", 
@@ -1938,8 +1938,8 @@
     "ok_min_mean_abs": 220.0, 
     "ok_max_mean_abs": 270.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:2,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2,VIACSAB:2,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2,CDRMIP:3)"
   }, 
   "rsds": {
     "CMOR Name": "rsds", 
@@ -1976,8 +1976,8 @@
     "ok_min_mean_abs": 120.0, 
     "ok_max_mean_abs": 200.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "rsdscs": {
     "CMOR Name": "rsdscs", 
@@ -2014,8 +2014,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "rsdt": {
     "CMOR Name": "rsdt", 
@@ -2052,8 +2052,8 @@
     "ok_min_mean_abs": 282.6, 
     "ok_max_mean_abs": 315.8, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:3)"
   }, 
   "rsus": {
     "CMOR Name": "rsus", 
@@ -2090,8 +2090,8 @@
     "ok_min_mean_abs": 10.0, 
     "ok_max_mean_abs": 90.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "rsuscs": {
     "CMOR Name": "rsuscs", 
@@ -2128,8 +2128,8 @@
     "ok_min_mean_abs": 10.0, 
     "ok_max_mean_abs": 90.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "rsut": {
     "CMOR Name": "rsut", 
@@ -2166,8 +2166,8 @@
     "ok_min_mean_abs": 60.0, 
     "ok_max_mean_abs": 160.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:3)"
   }, 
   "rsutcs": {
     "CMOR Name": "rsutcs", 
@@ -2204,8 +2204,8 @@
     "ok_min_mean_abs": 30.0, 
     "ok_max_mean_abs": 120.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:2,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PMIP:1,RFMIP:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2,VIACSAB:2,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2,CDRMIP:3)"
   }, 
   "rtmt": {
     "CMOR Name": "rtmt", 
@@ -2318,8 +2318,8 @@
     "ok_min_mean_abs": 0.02, 
     "ok_max_mean_abs": 0.9, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), RFMIP(1,1,1,1,1), VIACSAB(2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), RFMIP(1,1,1,1,1), VIACSAB(2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,RFMIP:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "sfcWind": {
     "CMOR Name": "sfcWind", 
@@ -2356,8 +2356,8 @@
     "ok_min_mean_abs": 1.0, 
     "ok_max_mean_abs": 15.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "ta": {
     "CMOR Name": "ta", 
@@ -2394,8 +2394,8 @@
     "ok_min_mean_abs": 194.3, 
     "ok_max_mean_abs": 299.8, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), DynVar(1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,DynVar:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "tas": {
     "CMOR Name": "tas", 
@@ -2432,8 +2432,8 @@
     "ok_min_mean_abs": 255.0, 
     "ok_max_mean_abs": 295.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), DynVar(1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CDRMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CDRMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CDRMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CDRMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,DynVar:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CDRMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CDRMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CDRMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CDRMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CDRMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CDRMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "tasmax": {
     "CMOR Name": "tasmax", 
@@ -2470,8 +2470,8 @@
     "ok_min_mean_abs": 260.0, 
     "ok_max_mean_abs": 300.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "tasmin": {
     "CMOR Name": "tasmin", 
@@ -2508,8 +2508,8 @@
     "ok_min_mean_abs": 250.0, 
     "ok_max_mean_abs": 290.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "tauu": {
     "CMOR Name": "tauu", 
@@ -2546,8 +2546,8 @@
     "ok_min_mean_abs": 0.01, 
     "ok_max_mean_abs": 0.2, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "tauv": {
     "CMOR Name": "tauv", 
@@ -2584,8 +2584,8 @@
     "ok_min_mean_abs": 0.01, 
     "ok_max_mean_abs": 0.2, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "ts": {
     "CMOR Name": "ts", 
@@ -2622,8 +2622,8 @@
     "ok_min_mean_abs": 255.0, 
     "ok_max_mean_abs": 295.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "ua": {
     "CMOR Name": "ua", 
@@ -2660,8 +2660,8 @@
     "ok_min_mean_abs": 1.101, 
     "ok_max_mean_abs": 22.42, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), DynVar(1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,DynVar:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "uas": {
     "CMOR Name": "uas", 
@@ -2698,8 +2698,8 @@
     "ok_min_mean_abs": 1.0, 
     "ok_max_mean_abs": 10.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), DynVar(1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2), VolMIP(1,1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,DynVar:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1,2,2,2), VolMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VolMIP:1)"
   }, 
   "va": {
     "CMOR Name": "va", 
@@ -2736,8 +2736,8 @@
     "ok_min_mean_abs": 0.9886, 
     "ok_max_mean_abs": 4.679, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), DynVar(1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,DynVar:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "vas": {
     "CMOR Name": "vas", 
@@ -2774,8 +2774,8 @@
     "ok_min_mean_abs": 1.0, 
     "ok_max_mean_abs": 10.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), DynVar(1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,2,2,2), VolMIP(1,1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,DynVar:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VIACSAB:2,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VolMIP:1,VolMIP:1,CDRMIP:3)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CDRMIP(3,3,3,3,3), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), ISMIP6(1,1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1,2,2,2), VolMIP(1,1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1,CDRMIP:3), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:2,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,VIACSAB:2,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,ISMIP6:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1,VolMIP:1,CDRMIP:3)"
   }, 
   "wap": {
     "CMOR Name": "wap", 
@@ -2809,11 +2809,11 @@
     "cell_measures": "area: areacella", 
     "valid_min": -1.126, 
     "valid_max": 2.319, 
-    "ok_min_mean_abs": -0.005083, 
+    "ok_min_mean_abs": "Item <X.1 Core Attributes>: [ok_min_mean_abs] Minimum expected value of the global mean absolute value at each point in time", 
     "ok_max_mean_abs": 0.04256, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(2), DynVar(1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(2), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(2), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(2), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(2,2,2,2), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PMIP:1,RFMIP:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1,VIACSAB:2)"
   }, 
   "zg": {
     "CMOR Name": "zg", 
@@ -2847,10 +2847,10 @@
     "cell_measures": "area: areacella", 
     "valid_min": -719.7, 
     "valid_max": 34370.0, 
-    "ok_min_mean_abs": -113.4, 
+    "ok_min_mean_abs": "Item <X.1 Core Attributes>: [ok_min_mean_abs] Minimum expected value of the global mean absolute value at each point in time", 
     "ok_max_mean_abs": 32990.0, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), DynVar(1,1,1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1), VolMIP(1,1)", 
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,DynVar:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DynVar:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1,1,1,1), DCPP(1), FAFMIP(1,1,1), GeoMIP(1,1,1), GMMIP(1), HighResMIP(1,1,1), LUMIP(1), PAMIP(1), PMIP(1,1,1,1,1), RFMIP(1,1,1,1,1), VIACSAB(1,1,1,1), VolMIP(1,1)", 
+    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,RFMIP:1), amip (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GMMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,PMIP:1,RFMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,DCPP:1,GeoMIP:1,HighResMIP:1,LUMIP:1,PAMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,RFMIP:1,VIACSAB:1,VolMIP:1)"
   }
 }
