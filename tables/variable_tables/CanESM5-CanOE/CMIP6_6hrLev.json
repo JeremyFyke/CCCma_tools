@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_07Oct2019_17h48m21sUTC.xlsx output_variables_dreq01.00.29__BACKUP_07Oct2019_17h48m20sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31_CANOE__BACKUP_16Oct2019_21h56m38sUTC.xlsx output_variables_dreq01.00.31__BACKUP_16Oct2019_21h56m27sUTC.xlsx", 
     "MIP table": "6hrLev"
   }, 
   "bs550aer": {
@@ -26,12 +26,12 @@
     "comment": "Aerosol  Backscatter at 550nm and 180 degrees, computed from extinction and lidar ratio", 
     "out_name": "bs550aer", 
     "standard_name": "volume_scattering_function_of_radiative_flux_in_air_due_to_ambient_aerosol_particles", 
-    "cell_methods": "area: time: mean", 
+    "cell_methods": "area: mean time: point", 
     "positive": null, 
     "type": "real", 
-    "dimensions": "longitude latitude time lambda550nm scatter180", 
+    "dimensions": "longitude latitude time1 lambda550nm scatter180", 
     "modeling_realm": "aerosol", 
-    "frequency": "6hr", 
+    "frequency": "6hrPt", 
     "cell_measures": "area: areacella", 
     "valid_min": null, 
     "valid_max": null, 
@@ -114,8 +114,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), CORDEX(1,1), PMIP(1,1,1,1), VIACSAB(3,3), VolMIP(1)", 
-    "experiments": "  amip (CMIP:1,PMIP:1,VIACSAB:3), 1pctCO2 (PMIP:1), historical (CMIP:1,CORDEX:1,PMIP:1,VIACSAB:3), piControl (CORDEX:1,PMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  CMIP(1,1), CORDEX(1,1), PMIP(1,1,1,1), VIACSAB(1,1,1,3,3,3), VolMIP(1)", 
+    "experiments": "  amip (CMIP:1,PMIP:1,VIACSAB:1,VIACSAB:3), 1pctCO2 (PMIP:1), historical (CMIP:1,CORDEX:1,PMIP:1,VIACSAB:1,VIACSAB:3,VIACSAB:3), piControl (CORDEX:1,PMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "pfull": {
     "CMOR Name": "pfull", 
@@ -190,8 +190,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), CORDEX(1,1), PMIP(1,1,1,1), VIACSAB(3,3), VolMIP(1)", 
-    "experiments": "  amip (CMIP:1,PMIP:1,VIACSAB:3), 1pctCO2 (PMIP:1), historical (CMIP:1,CORDEX:1,PMIP:1,VIACSAB:3), piControl (CORDEX:1,PMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  CMIP(1,1), CORDEX(1,1), PMIP(1,1,1,1), VIACSAB(1,1,1,3,3,3), VolMIP(1)", 
+    "experiments": "  amip (CMIP:1,PMIP:1,VIACSAB:1,VIACSAB:3), 1pctCO2 (PMIP:1), historical (CMIP:1,CORDEX:1,PMIP:1,VIACSAB:1,VIACSAB:3,VIACSAB:3), piControl (CORDEX:1,PMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "ta": {
     "CMOR Name": "ta", 
@@ -228,8 +228,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), CORDEX(1,1), PMIP(1,1,1,1), VIACSAB(1,1,3,3), VolMIP(1)", 
-    "experiments": "  amip (CMIP:1,PMIP:1,VIACSAB:3), 1pctCO2 (PMIP:1), historical (CMIP:1,CORDEX:1,PMIP:1,VIACSAB:1,VIACSAB:1,VIACSAB:3), piControl (CORDEX:1,PMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  CMIP(1,1), CORDEX(1,1), PMIP(1,1,1,1), VIACSAB(1,1,1,1,1,3,3,3), VolMIP(1)", 
+    "experiments": "  amip (CMIP:1,PMIP:1,VIACSAB:1,VIACSAB:3), 1pctCO2 (PMIP:1), historical (CMIP:1,CORDEX:1,PMIP:1,VIACSAB:1,VIACSAB:1,VIACSAB:1,VIACSAB:3,VIACSAB:3), piControl (CORDEX:1,PMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "ua": {
     "CMOR Name": "ua", 
@@ -266,8 +266,8 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), CORDEX(1,1), PMIP(1,1,1,1), VIACSAB(1,3,3), VolMIP(1)", 
-    "experiments": "  amip (CMIP:1,PMIP:1,VIACSAB:3), 1pctCO2 (PMIP:1), historical (CMIP:1,CORDEX:1,PMIP:1,VIACSAB:1,VIACSAB:3), piControl (CORDEX:1,PMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  CMIP(1,1), CORDEX(1,1), PMIP(1,1,1,1), VIACSAB(1,1,1,1,3,3,3), VolMIP(1)", 
+    "experiments": "  amip (CMIP:1,PMIP:1,VIACSAB:1,VIACSAB:3), 1pctCO2 (PMIP:1), historical (CMIP:1,CORDEX:1,PMIP:1,VIACSAB:1,VIACSAB:1,VIACSAB:3,VIACSAB:3), piControl (CORDEX:1,PMIP:1,VIACSAB:1,VolMIP:1)"
   }, 
   "va": {
     "CMOR Name": "va", 
@@ -304,7 +304,7 @@
     "ok_min_mean_abs": null, 
     "ok_max_mean_abs": null, 
     "priority": 1.0, 
-    "MIPs (requesting)": "  CMIP(1,1), CORDEX(1,1), PMIP(1,1,1,1), VIACSAB(1,3,3), VolMIP(1)", 
-    "experiments": "  amip (CMIP:1,PMIP:1,VIACSAB:3), 1pctCO2 (PMIP:1), historical (CMIP:1,CORDEX:1,PMIP:1,VIACSAB:1,VIACSAB:3), piControl (CORDEX:1,PMIP:1,VolMIP:1)"
+    "MIPs (requesting)": "  CMIP(1,1), CORDEX(1,1), PMIP(1,1,1,1), VIACSAB(1,1,1,1,3,3,3), VolMIP(1)", 
+    "experiments": "  amip (CMIP:1,PMIP:1,VIACSAB:1,VIACSAB:3), 1pctCO2 (PMIP:1), historical (CMIP:1,CORDEX:1,PMIP:1,VIACSAB:1,VIACSAB:1,VIACSAB:3,VIACSAB:3), piControl (CORDEX:1,PMIP:1,VIACSAB:1,VolMIP:1)"
   }
 }

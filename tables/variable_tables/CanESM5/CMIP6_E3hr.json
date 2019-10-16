@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29__BACKUP_07Oct2019_17h48m20sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31__BACKUP_16Oct2019_21h56m27sUTC.xlsx", 
     "MIP table": "E3hr"
   }, 
   "clivi": {
@@ -96,7 +96,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Carbon Mass Flux out of Atmosphere Due to Gross Primary Production on Land", 
+    "long_name": "Carbon Mass Flux out of Atmosphere Due to Gross Primary Production on Land [kgC m-2 s-1]", 
     "units": "kg m-2 s-1", 
     "description": "only requested for DECK HIST, 1980-present", 
     "comment": "The rate of synthesis of biomass from inorganic precursors by autotrophs (\"producers\") expressed as the mass of carbon which it contains. For example, photosynthesis in plants or phytoplankton. The producers also respire some of this biomass and the difference is referred to as the net primary production. ", 
@@ -362,7 +362,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Carbon Mass Flux into Atmosphere Due to Autotrophic (Plant) Respiration on Land", 
+    "long_name": "Carbon Mass Flux into Atmosphere Due to Autotrophic (Plant) Respiration on Land [kgC m-2 s-1]", 
     "units": "kg m-2 s-1", 
     "description": "only requested for DECK HIST, 1980-present", 
     "comment": "Carbon mass flux per unit area into atmosphere due to autotrophic respiration on land (respiration by producers) [see rh for heterotrophic production]", 
@@ -400,7 +400,7 @@
     "CCCma target horizontal grid": null, 
     "Include only for": null, 
     "Exclude for": null, 
-    "long_name": "Carbon Mass Flux into Atmosphere Due to Heterotrophic Respiration on Land", 
+    "long_name": "Total Heterotrophic Respiration on Land as Carbon Mass Flux [kgC m-2 s-1]", 
     "units": "kg m-2 s-1", 
     "description": "only requested for DECK HIST, 1980-present", 
     "comment": "Carbon mass flux per unit area into atmosphere due to heterotrophic respiration on land (respiration by consumers)", 
