@@ -19,6 +19,9 @@
 #         correct, as we still need to cd to the working dir. However, it seems required in order
 #         to properly inherit all the necessary variables.
 
+# get cccma conda
+export PATH=/home/ords/crd/ccrn/scrd102/miniconda2/bin:$PATH
+
 cd $WRK_DIR
 . path_export.sh
 . ${NCCONV_DIR}/bin/pycmor/continuous_integration/nightly_builds/nb_config.sh

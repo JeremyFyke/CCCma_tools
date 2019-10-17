@@ -52,7 +52,7 @@ mkdir $BLD_DIR
 #=====================================
 # set up working directory/environment
 #=====================================
-bin/pycmor/config-pycmor
+pycmor/config-pycmor
 cd wrk01
 source path_export.sh
 cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/callcp.sh .
