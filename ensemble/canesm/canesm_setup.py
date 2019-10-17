@@ -7,7 +7,7 @@ from canesm.exceptions import wrap_canesm_remotefail, RemoteError
 import canesm
 from canesm.util import (RemoteFile, RemoteDBConn, ProcessBash, ProcessCPPDef, ProcessString,
                          year_from_time, month_from_time, previous_month, add_time)
-from typing import Type
+from typing import Type, List
 import logging
 import pandas as pd
 
@@ -145,6 +145,41 @@ class CanESMsetup:
             data = pd.read_sql_query('SELECT * FROM events', db)
 
         return data
+
+    @property
+    def queue_files(self) -> List[str]:
+        """
+        return a list of files from the .queue directory associated with this run
+        """
+        files = self.run_command('ls ~/.queue', setup_env=False, run_directory='~').stdout.strip().split('\n')
+
+        qfiles = []
+        for file in files:
+            if self.runid in file:
+                qfiles.append(file)
+        return qfiles
+
+    def load_file(self, file, directory: str = ''):
+        """
+        return the contents of a file from the remote machine
+
+        Parameters
+        ----------
+        file :
+            Name of the file in the queue directory
+        directory :
+            Name of the directory where file is located, defaults to ~/.queue
+
+        """
+
+        file = os.path.join(directory, file)
+        try:
+            with RemoteFile(file, machine=self.machine, user=self.user) as f:
+                contents = f.read()
+        except FileNotFoundError:
+            contents = None
+
+        return contents
 
     @wrap_canesm_remotefail
     def _process_file(self, file: str, settings: Dict[str, Union[str, int, float]],
