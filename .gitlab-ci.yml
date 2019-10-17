@@ -16,13 +16,13 @@ setup_and_run:
     artifacts:
         name: "$CI_PROJECT_NAME-$CI_PIPELINE_ID-$GITLAB_USER_ID"
         paths:
-            - wrk01/cmor_logs/
-            - wrk01/pycmor_logs/
-            - wrk01/*.log
+            - netcdfconv/cmor_logs/
+            - netcdfconv/pycmor_logs/
+            - netcdfconv/*.log
         expire_in: 1 week
     script:
         - CI/config-pycmor-ci
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - ./callcp.sh
         - cp -f pycmor-driver-log_rc3.1-his01_*.log ../CI/
@@ -36,11 +36,11 @@ convert:
     artifacts:
         name: "$CI_PROJECT_NAME-$CI_PIPELINE_ID-$GITLAB_USER_ID"
         paths:
-            - wrk01/cmor_logs/
-            - wrk01/pycmor_logs/
-            - wrk01/*.log
-            - wrk01/var_hashes.json
-            - wrk01/path_export.sh
+            - netcdfconv/cmor_logs/
+            - netcdfconv/pycmor_logs/
+            - netcdfconv/*.log
+            - netcdfconv/var_hashes.json
+            - netcdfconv/path_export.sh
         expire_in: 1 week
     script:
         - . CI/nightly_builds/nb_config.sh
@@ -51,7 +51,7 @@ convert:
 conv-summary:
     stage: document_conversion
     script: 
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -c
     only:
@@ -68,7 +68,7 @@ produce-plots:
 3hr-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t 3hr
     only:
@@ -78,7 +78,7 @@ produce-plots:
 3hr-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d 3hr
     only:
@@ -87,7 +87,7 @@ produce-plots:
 6hrLev-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t 6hrLev
     only:
@@ -97,7 +97,7 @@ produce-plots:
 6hrLev-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d 6hrLev
     only:
@@ -106,7 +106,7 @@ produce-plots:
 6hrPlev-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t 6hrPlev
     only:
@@ -116,7 +116,7 @@ produce-plots:
 6hrPlev-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d 6hrPlev
     only:
@@ -125,7 +125,7 @@ produce-plots:
 6hrPlevPt-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t 6hrPlevPt
     only:
@@ -135,7 +135,7 @@ produce-plots:
 6hrPlevPt-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d 6hrPlevPt
     only:
@@ -144,7 +144,7 @@ produce-plots:
 AERday-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t AERday
     only:
@@ -154,7 +154,7 @@ AERday-summary:
 AERday-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d AERday
     only:
@@ -163,7 +163,7 @@ AERday-deltas:
 AERhr-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t AERhr
     only:
@@ -173,7 +173,7 @@ AERhr-summary:
 AERhr-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d AERhr
     only:
@@ -182,7 +182,7 @@ AERhr-deltas:
 AERmon-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t AERmon
     only:
@@ -192,7 +192,7 @@ AERmon-summary:
 AERmon-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d AERmon
     only:
@@ -201,7 +201,7 @@ AERmon-deltas:
 AERmonZ-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t AERmonZ
     only:
@@ -211,7 +211,7 @@ AERmonZ-summary:
 AERmonZ-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d AERmonZ
     only:
@@ -220,7 +220,7 @@ AERmonZ-deltas:
 Amon-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t Amon
     only:
@@ -230,7 +230,7 @@ Amon-summary:
 Amon-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d Amon
     only:
@@ -239,7 +239,7 @@ Amon-deltas:
 CF3hr-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t CF3hr
     only:
@@ -249,7 +249,7 @@ CF3hr-summary:
 CF3hr-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d CF3hr
     only:
@@ -258,7 +258,7 @@ CF3hr-deltas:
 CFday-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t CFday
     only:
@@ -268,7 +268,7 @@ CFday-summary:
 CFday-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d CFday
     only:
@@ -277,7 +277,7 @@ CFday-deltas:
 CFmon-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t CFmon
     only:
@@ -287,7 +287,7 @@ CFmon-summary:
 CFmon-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d CFmon
     only:
@@ -296,7 +296,7 @@ CFmon-deltas:
 CFsubhr-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t CFsubhr
     only:
@@ -306,7 +306,7 @@ CFsubhr-summary:
 CFsubhr-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d CFsubhr
     only:
@@ -315,7 +315,7 @@ CFsubhr-deltas:
 E1hr-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t E1hr
     only:
@@ -325,7 +325,7 @@ E1hr-summary:
 E1hr-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d E1hr
     only:
@@ -334,7 +334,7 @@ E1hr-deltas:
 E3hr-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t E3hr
     only:
@@ -344,7 +344,7 @@ E3hr-summary:
 E3hr-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d E3hr
     only:
@@ -353,7 +353,7 @@ E3hr-deltas:
 E3hrPt-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t E3hrPt
     only:
@@ -363,7 +363,7 @@ E3hrPt-summary:
 E3hrPt-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d E3hrPt
     only:
@@ -372,7 +372,7 @@ E3hrPt-deltas:
 Eday-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t Eday
     only:
@@ -382,7 +382,7 @@ Eday-summary:
 Eday-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d Eday
     only:
@@ -391,7 +391,7 @@ Eday-deltas:
 EdayZ-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t EdayZ
     only:
@@ -401,7 +401,7 @@ EdayZ-summary:
 EdayZ-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d EdayZ
     only:
@@ -410,7 +410,7 @@ EdayZ-deltas:
 Efx-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t Efx
     only:
@@ -420,7 +420,7 @@ Efx-summary:
 Efx-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d Efx
     only:
@@ -429,7 +429,7 @@ Efx-deltas:
 Emon-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t Emon
     only:
@@ -439,7 +439,7 @@ Emon-summary:
 Emon-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d Emon
     only:
@@ -448,7 +448,7 @@ Emon-deltas:
 EmonZ-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t EmonZ
     only:
@@ -458,7 +458,7 @@ EmonZ-summary:
 EmonZ-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d EmonZ
     only:
@@ -467,7 +467,7 @@ EmonZ-deltas:
 Eyr-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t Eyr
     only:
@@ -477,7 +477,7 @@ Eyr-summary:
 Eyr-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d Eyr
     only:
@@ -486,7 +486,7 @@ Eyr-deltas:
 IfxAnt-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t IfxAnt
     only:
@@ -496,7 +496,7 @@ IfxAnt-summary:
 IfxAnt-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d IfxAnt
     only:
@@ -505,7 +505,7 @@ IfxAnt-deltas:
 IfxGre-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t IfxGre
     only:
@@ -515,7 +515,7 @@ IfxGre-summary:
 IfxGre-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d IfxGre
     only:
@@ -524,7 +524,7 @@ IfxGre-deltas:
 ImonAnt-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t ImonAnt
     only:
@@ -534,7 +534,7 @@ ImonAnt-summary:
 ImonAnt-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d ImonAnt
     only:
@@ -543,7 +543,7 @@ ImonAnt-deltas:
 ImonGre-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t ImonGre
     only:
@@ -553,7 +553,7 @@ ImonGre-summary:
 ImonGre-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d ImonGre
     only:
@@ -562,7 +562,7 @@ ImonGre-deltas:
 LImon-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t LImon
     only:
@@ -572,7 +572,7 @@ LImon-summary:
 LImon-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d LImon
     only:
@@ -581,7 +581,7 @@ LImon-deltas:
 Lmon-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t Lmon
     only:
@@ -591,7 +591,7 @@ Lmon-summary:
 Lmon-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d Lmon
     only:
@@ -600,7 +600,7 @@ Lmon-deltas:
 Oclim-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t Oclim
     only:
@@ -610,7 +610,7 @@ Oclim-summary:
 Oclim-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d Oclim
     only:
@@ -619,7 +619,7 @@ Oclim-deltas:
 Oday-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t Oday
     only:
@@ -629,7 +629,7 @@ Oday-summary:
 Oday-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d Oday
     only:
@@ -638,7 +638,7 @@ Oday-deltas:
 Ofx-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t Ofx
     only:
@@ -648,7 +648,7 @@ Ofx-summary:
 Ofx-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d Ofx
     only:
@@ -657,7 +657,7 @@ Ofx-deltas:
 Omon-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t Omon
     only:
@@ -667,7 +667,7 @@ Omon-summary:
 Omon-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d Omon
     only:
@@ -676,7 +676,7 @@ Omon-deltas:
 Oyr-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t Oyr
     only:
@@ -686,7 +686,7 @@ Oyr-summary:
 Oyr-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d Oyr
     only:
@@ -695,7 +695,7 @@ Oyr-deltas:
 SIday-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t SIday
     only:
@@ -705,7 +705,7 @@ SIday-summary:
 SIday-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d SIday
     only:
@@ -714,7 +714,7 @@ SIday-deltas:
 SImon-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t SImon
     only:
@@ -724,7 +724,7 @@ SImon-summary:
 SImon-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d SImon
     only:
@@ -733,7 +733,7 @@ SImon-deltas:
 day-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t day
     only:
@@ -743,7 +743,7 @@ day-summary:
 day-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d day
     only:
@@ -752,7 +752,7 @@ day-deltas:
 fx-summary:
     stage: summarize_table_conversions
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -t fx
     only:
@@ -762,7 +762,7 @@ fx-summary:
 fx-deltas:
     stage: check_deltas
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse -d fx
     only:
