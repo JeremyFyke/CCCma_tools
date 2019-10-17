@@ -53,7 +53,7 @@ mkdir $BLD_DIR
 # set up working directory/environment
 #=====================================
 pycmor/config-pycmor
-cd wrk01
+cd netcdfconv
 source path_export.sh
 cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/callcp.sh .
 cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/query_cmipdir .
