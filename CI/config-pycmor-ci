@@ -4,15 +4,26 @@
 # Set name of working dir
 dirver=01
 
-# If working dir name is already used, increment its number until an unused dir name is found
-while [ -d wrk${dirver} ]; do  
-    dirver=`echo $dirver | awk '{printf "%02d",$1+1}'`  
+# Define working directory
+WRKDIR_NAME="netcdfconv"
+if [ -z "$1" ]; then
+    # no arg given, create in CWD
+    WRK_DIR="$WRKDIR_NAME"
+else
+    # create in directory given at CLI
+    WRK_DIR="$1/$WRKDIR_NAME"
+fi
+
+# Add a "version" number if this directory already exists
+DIRVER=01
+while [ -d ${WRK_DIR} ]; do  
+    WRK_DIR=${WRK_DIR}${DIRVER}
+    DIRVER=`echo $DIRVER | awk '{printf "%02d",$1+1}'`  
 done
 
 # set useful environment variables
-CWD=`pwd`           
+CWD=$(pwd)           
 NCCONV_DIR=$CWD                     # ncconv repo dir
-WRK_DIR=wrk${dirver}                # working directory
 NCCONV_HASH=$(git rev-parse HEAD)   # hash of ncconv
 datef=$(date +"%Y-%m-%d %T")        # date
 case $(hostname) in 

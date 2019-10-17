@@ -1,7 +1,7 @@
 JOBNAME:
     stage: STAGE
     script:
-        - cd wrk01
+        - cd netcdfconv
         - source path_export.sh
         - log_parse FLAG TABLE
     only:
