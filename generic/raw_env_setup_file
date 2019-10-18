@@ -1,6 +1,7 @@
 # "raw_env_setup_file" 
 
 CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code ; export CANDIAG_REF_PATH
+PATH=/home/ords/crd/ccrn/scrd102/miniconda2/bin:${PATH} ; export PATH
 
 HOSTID=`hostname | cut -d'.' -f1 `
 export HOSTID

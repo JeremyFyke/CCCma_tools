@@ -172,6 +172,10 @@
  # offset_cfc_year = an offset between the atmospheric history file and the model year
  offset_cfc_year=''
 
+ # ln_co2int=.true.  means interpolate the CO2 value from data read from a file.
+ # ln_co2int=.false. means use a constant value (0.)
+ ln_co2int=.false.
+
  # ln_c14int=.true.  means interpolate the c14 fractionation over the historical period
  # ln_c14int=.false. means use a constant value (0.)
  ln_c14int=.false.
