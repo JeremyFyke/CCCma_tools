@@ -7,7 +7,7 @@ set -e
 # Note that since the pipelines will fail if frozen variables are altered, this 
 # script will only update non-frozen hashes.
 
-BLD_HASH_FILE=wrk01/var_hashes.json
+BLD_HASH_FILE=netcdfconv/var_hashes.json
 STRD_HASH_FILE=$NB_SCRPT_DIR/var_hashes.json
 
 # get most recent commit incase previous stages/jobs pushed updates
