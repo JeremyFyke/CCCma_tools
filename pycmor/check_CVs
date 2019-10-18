@@ -6,10 +6,7 @@
 import argparse
 import json
 import sys
-<<<<<<< HEAD
 import os
-=======
->>>>>>> origin/pycmor
 
 def check_CV(field="", field_type="", quiet=False, cv_file="cmip6-cmor-tables/Tables/CMIP6_CV.json"):
     """Check if the entry defined by ``field`` and ``field_type`` is contained
