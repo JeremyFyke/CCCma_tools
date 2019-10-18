@@ -32,7 +32,7 @@ case $(hostname) in                 # determine hall number
     *ppp3* | cs3be* ) HALLN=3 ;;
     *ppp4* | cs4be* ) HALLN=4 ;;
     * ) 
-        echo "pycmor must be ran on ppp1 or ppp2"
+        echo "pycmor must be ran on a ppp machine"
         exit 1 ;;
 esac
 cd $SCRIPT_DIR
