@@ -1,15 +1,17 @@
+import pytest
+from fabric import Connection
+from invoke.exceptions import UnexpectedExit
+import sys
+import os
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
+config_file = 'db_test.yaml'
+setup_folder = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'setup_files')
 from canesm import CanESMensemble
 from canesm import CanESMsubmitter
 from canesm import CanESMensembleDB
 from canesm.util import RemoteDBConn
-import pytest
-import os
-from fabric import Connection
-from invoke.exceptions import UnexpectedExit
-
-
-config_file = 'db_test.yaml'
-setup_folder = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'setup_files')
 
 
 class DB(object):

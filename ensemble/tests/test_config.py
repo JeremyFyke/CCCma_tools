@@ -1,7 +1,10 @@
-from canesm.canesm_ensemble import CanESMensemble
 import pytest
+import sys
 import os
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from canesm.util import convert_date, year_from_time, month_from_time, previous_month, add_time
+from canesm.canesm_ensemble import CanESMensemble
 
 
 setup_folder = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'setup_files')
@@ -75,9 +78,9 @@ class TestLocalConfig:
         ens = CanESMensemble.from_config_file(os.path.join(setup_folder, 'develop_canesm.yaml'))
         job = ens.jobs[0]
         assert ens.restart_options == {'archive_class': ['crd_cccma', 'crd_cccma']}
-        assert job.restart_files == {'archive_class': 'crd_cccma',
-                                     'runid_in': 'rc3.1-his01',
-                                     'date_in': '1989_m12'}
+        assert job.restart_files == {'archive_class': 'crd_cccma'}
+        assert job.canesm_cfg['parent_branch_time'] == '1989_m12'
+        assert job.canesm_cfg['parent_runid'] == 'rc3.1-his01'
 
     def test_date_conversion(self):
 
@@ -162,4 +165,4 @@ class TestLocalConfig:
 
 
 if __name__ == '__main__':
-    TestLocalConfig().test_setup_class()
+    TestLocalConfig().test_restart_options()

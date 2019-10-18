@@ -1,7 +1,9 @@
-from canesm.scripts.cli_functions import setup_ensemble
 import pytest
+import sys
 import os
-from click.testing import CliRunner
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from canesm import CanESMensemble
 
 
 setup_folder = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'setup_files')
@@ -11,8 +13,8 @@ setup_folder = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'setup_
 class TestExtend:
 
     def test_extend(self):
-        runner = CliRunner()
-        result = runner.invoke(setup_ensemble, [os.path.join(setup_folder, 'test_config_table_dates.yaml'), '10'])
+        ens = CanESMensemble.from_config_file(os.path.join(setup_folder, 'test_config_table_dates.yaml'))
+        ens.extend_ensemble(10)
 
 
 if __name__ == '__main__':

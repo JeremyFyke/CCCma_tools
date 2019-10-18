@@ -1,7 +1,10 @@
-from canesm import CanESMensemble
-import os
 from fabric import Connection
+import sys
+import os
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from canesm.util import RemoteDBConn
+from canesm import CanESMensemble
 
 
 setup_folder = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'setup_files')
