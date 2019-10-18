@@ -25,7 +25,7 @@ source activate py2_cmor_v1
 
 cd $WRK_DIR
 . path_export.sh
-. ${NCCONV_DIR}/bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
+. ${NCCONV_DIR}/CI/nightly_builds/nb_config.sh
 echo "Converting data for ${user}'s $runid, chunk: $chunk"
 
 # set other pertinent vars
