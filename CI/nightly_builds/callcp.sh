@@ -19,9 +19,13 @@
 #         correct, as we still need to cd to the working dir. However, it seems required in order
 #         to properly inherit all the necessary variables.
 
+# get cccma conda and activate pycmor environment
+export PATH=/home/ords/crd/ccrn/scrd102/miniconda2/bin:$PATH
+source activate py2_cmor_v1
+
 cd $WRK_DIR
 . path_export.sh
-. ${NCCONV_DIR}/bin/pycmor/continuous_integration/nightly_builds/nb_config.sh
+. ${NCCONV_DIR}/CI/nightly_builds/nb_config.sh
 echo "Converting data for ${user}'s $runid, chunk: $chunk"
 
 # set other pertinent vars

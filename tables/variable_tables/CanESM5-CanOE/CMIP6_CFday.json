@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_25Sep2019_18h30m14sUTC.xlsx output_variables_dreq01.00.29__BACKUP_25Sep2019_18h30m13sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31_CANOE__BACKUP_18Oct2019_18h31m49sUTC.xlsx output_variables_dreq01.00.31__BACKUP_18Oct2019_18h31m48sUTC.xlsx", 
     "MIP table": "CFday"
   }, 
   "albisccp": {
@@ -174,8 +174,8 @@
     "Exclude for": null, 
     "long_name": "CALIPSO Percentage Cloud Cover", 
     "units": "%", 
-    "description": "Percentage cloud cover at CALIPSO standard heights.", 
-    "comment": "Percentage cloud cover at CALIPSO standard heights.", 
+    "description": "Percentage cloud cover in CALIPSO standard atmospheric layers.", 
+    "comment": "Percentage cloud cover in CALIPSO standard atmospheric layers.", 
     "out_name": "clcalipso", 
     "standard_name": "cloud_area_fraction_in_atmosphere_layer", 
     "cell_methods": "time: mean", 
@@ -440,8 +440,8 @@
     "Exclude for": null, 
     "long_name": "CALIPSO Total Cloud Cover Percentage", 
     "units": "%", 
-    "description": "\"X_area_fraction\" means the fraction of horizontal area occupied by X. \"X_area\" means the horizontal area occupied by X within the grid cell. Cloud area fraction is also called \"cloud amount\" and \"cloud cover\". The cloud area fraction is for the whole atmosphere column, as seen from the surface or the top of the atmosphere. The cloud area fraction in a layer of the atmosphere has the standard name cloud_area_fraction_in_atmosphere_layer.", 
-    "comment": "\"X_area_fraction\" means the fraction of horizontal area occupied by X. \"X_area\" means the horizontal area occupied by X within the grid cell. Cloud area fraction is also called \"cloud amount\" and \"cloud cover\". The cloud area fraction is for the whole atmosphere column, as seen from the surface or the top of the atmosphere. The cloud area fraction in a layer of the atmosphere has the standard name cloud_area_fraction_in_atmosphere_layer.", 
+    "description": "Total cloud area fraction (reported as a percentage) for the whole atmospheric column, as seen by the  Cloud-Aerosol Lidar and Infrared Pathfinder Satellite Observation (CALIPSO) instrument. Includes both large-scale and convective cloud.", 
+    "comment": "Total cloud area fraction (reported as a percentage) for the whole atmospheric column, as seen by the  Cloud-Aerosol Lidar and Infrared Pathfinder Satellite Observation (CALIPSO) instrument. Includes both large-scale and convective cloud.", 
     "out_name": "cltcalipso", 
     "standard_name": "cloud_area_fraction", 
     "cell_methods": "area: time: mean", 
@@ -478,8 +478,8 @@
     "Exclude for": null, 
     "long_name": "ISCCP Total Cloud Cover Percentage", 
     "units": "%", 
-    "description": "Percentage total cloud cover, simulating ISCCP observations.", 
-    "comment": "Percentage total cloud cover, simulating ISCCP observations.", 
+    "description": "Total cloud area fraction (reported as a percentage) for the whole atmospheric column, as seen by the International Satellite Cloud Climatology Project (ISCCP) analysis. Includes both large-scale and convective cloud.  (MODIS). Includes both large-scale and convective cloud.", 
+    "comment": "Total cloud area fraction (reported as a percentage) for the whole atmospheric column, as seen by the International Satellite Cloud Climatology Project (ISCCP) analysis. Includes both large-scale and convective cloud.  (MODIS). Includes both large-scale and convective cloud.", 
     "out_name": "cltisccp", 
     "standard_name": "cloud_area_fraction", 
     "cell_methods": "area: time: mean", 

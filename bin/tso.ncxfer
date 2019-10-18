@@ -14,10 +14,10 @@ dirfinal=/space/hall2/sitestore/eccc/crd/CMIP6/final
 cd $dirwrk00/$runid/$dircmip6
 xvarlist=""
 if [[ $varslist ]]; then
-  # transfer selected variables 
+  # transfer selected variables only if exist 
   ctab=$(echo $ctablist|sed 's/ //g')
   for var in $varslist; do
-    xvarlist="$xvarlist $ctab/$var"
+    [[ -d $ctab/$var ]] && xvarlist="$xvarlist $ctab/$var"
   done
 else
   # transfer all variables from selected CMOR tables 
@@ -41,11 +41,13 @@ if [[ $xvarlist ]]; then
     year2=${year2:0:4}
 
     dirxvar=$dirfinal/${dircmip6}/${xvar}
-    if [[ $year1 -eq $nccv_start && $year2 -eq $nccv_stop || $ctab == *fx ]]; then
-      printf "Synchronizing ... %-20s --> %-120s \n" $xvar/gn ppp2:$dirxvar
-      ssh ppp2 "mkdir -p $dirxvar" && (rsync -Pav $xvar/gn ppp2:$dirxvar)&
+    if [[ $ctab == *fx || $year1 -eq $nccv_start && $year2 -eq $nccv_stop ]]; then
+      printf "Synchronizing ... %-20s --> %-120s \n" $xvar/gn $dirxvar
+      
+      #The creation time of following mkdir will be used to transfer data to different partions on ESGF
+      ssh ss1protox "mkdir -p $dirxvar" && (rsync -Pav $xvar/gn ss1protox:$dirxvar)&
       sleep 1
-      while [[ $(ps -ef |grep $USER|grep "ssh ppp2 rsync "|wc -l) -gt 5 ]]; do sleep 5 ; done
+      while [[ $(ps -ef |grep $USER|grep "ssh ss1protox rsync "|wc -l) -gt 8 ]]; do sleep 5 ; done
     else
       printf " ****** Files in the directory are incomplete \n"
       find $xvar -type f 

@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.29_CANOE__BACKUP_25Sep2019_18h30m14sUTC.xlsx output_variables_dreq01.00.29__BACKUP_25Sep2019_18h30m13sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31_CANOE__BACKUP_18Oct2019_18h31m49sUTC.xlsx output_variables_dreq01.00.31__BACKUP_18Oct2019_18h31m48sUTC.xlsx", 
     "MIP table": "6hrPlevPt"
   }, 
   "cldicemxrat27": {
@@ -330,12 +330,12 @@
     "comment": "in each soil layer, the mass of water in all phases, including ice.  Reported as \"missing\" for grid cells occupied entirely by \"sea\"", 
     "out_name": "mrsol", 
     "standard_name": "mass_content_of_water_in_soil_layer", 
-    "cell_methods": "area: mean where land time: point", 
+    "cell_methods": "area: mean time: point", 
     "positive": null, 
     "type": "real", 
-    "dimensions": "longitude latitude time1 sdepth1", 
+    "dimensions": "longitude latitude sdepth time1", 
     "modeling_realm": "land", 
-    "frequency": "6hr", 
+    "frequency": "6hrPt", 
     "cell_measures": "area: areacella", 
     "valid_min": null, 
     "valid_max": null, 
@@ -373,7 +373,7 @@
     "type": "real", 
     "dimensions": "longitude latitude time1 sdepth1", 
     "modeling_realm": "land", 
-    "frequency": "6hr", 
+    "frequency": "6hrPt", 
     "cell_measures": "area: areacella", 
     "valid_min": null, 
     "valid_max": null, 
@@ -829,7 +829,7 @@
     "type": "real", 
     "dimensions": "longitude latitude time1 sdepth1", 
     "modeling_realm": "land", 
-    "frequency": "6hr", 
+    "frequency": "6hrPt", 
     "cell_measures": "area: areacella", 
     "valid_min": null, 
     "valid_max": null, 

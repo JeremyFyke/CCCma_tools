@@ -1,4 +1,4 @@
-#!/bin/bash -e
+#!/bin/bash 
 #
 #  Author: Yanjun Jiao
 #   Usage: tso.runinfo runid [optional yearlist, ctablist, varslist in any orders]
@@ -9,23 +9,20 @@ runid=${runid%/}
 [[ $runid ]] || { echo " ERROR: You must specify a runid on command line"; exit; }
 
 . $RUNPATH/ncconv/bin/tso.setup
-expline=$(cat $dirwrk00/cmip6_experiments/cmip6_experiment.txt|sed 's/[! ]//g'|gawk -v runid=$runid -F\| 'BEGIN {IGNORECASE=1} NF==17 && $2==runid')
-[[ $expline ]] || { echo " ERROR: runid=$runid is not defined in cmip6_experiments.txt"; exit; }
+expline=$(grep $runid $dirwrk00/cmip6_experiments/cmip6_experiment.txt|sed 's/ //g'|grep "^|$runid|")
+[[ $(echo "$expline"|awk -F\| '{print NF}') == 17 ]] || { echo " ERROR: runid=$runid is not defined properly in cmip6_experiments.txt"; echo expline=$expline; exit; }
 
 # for each following column, only the first word is valid
-mipera=CMIP6
-activity=$(  echo $expline|cut -d\| -f3 |awk '{print $1}'|sed 's/[! ]//g'|sed 's/\./-/')
-modid=$(     echo $expline|cut -d\| -f4 |awk '{print $1}'|sed 's/[! ]//g'|sed 's/\./-/')
-expid=$(     echo $expline|cut -d\| -f5 |awk '{print $1}'|sed 's/[! ]//g') 
-subid=$(     echo $expline|cut -d\| -f10|awk '{print $1}'|sed 's/[! ]//g')     
-ripid=$(     echo $expline|cut -d\| -f6 |awk '{print $1}'|sed 's/[! ]//g')     
-
-subid=$(     echo $expline|cut -d\| -f6 |awk '{print $1}'|sed 's/[! ]//g')     
-ripid=$(     echo $expline|cut -d\| -f7 |awk '{print $1}'|sed 's/[! ]//g')     
-nccv_start=$(echo $expline|cut -d\| -f12|awk '{print $1}'|sed 's/[! ]//g'|cut -c1-4)
-nccv_stop=$( echo $expline|cut -d\| -f12|awk '{print $1}'|sed 's/[! ]//g'|cut -c6-9)
-hpcuser=$(   echo $expline|cut -d\| -f13|awk '{print $1}'|sed 's/[! ]//g')
-hpcmach=$(   echo $expline|cut -d\| -f14|awk '{print $1}'|sed 's/[! ]//g')
+    mipera=CMIP6
+  activity=$(echo $expline|cut -d\| -f3 |awk '{print $1}')
+     modid=$(echo $expline|cut -d\| -f4 |awk '{print $1}')
+     expid=$(echo $expline|cut -d\| -f5 |awk '{print $1}') 
+     subid=$(echo $expline|cut -d\| -f6 |awk '{print $1}')     
+     ripid=$(echo $expline|cut -d\| -f7 |awk '{print $1}')     
+nccv_start=$(echo $expline|cut -d\| -f12|awk '{print $1}'|cut -c1-4)
+ nccv_stop=$(echo $expline|cut -d\| -f12|awk '{print $1}'|cut -c6-9)
+   hpcuser=$(echo $expline|cut -d\| -f13|awk '{print $1}')
+   hpcmach=$(echo $expline|cut -d\| -f14|awk '{print $1}')
 
 [[ $subid == none ]] || ripid=${subid}-${ripid}
 dircmip6=$mipera/$activity/CCCma/$modid/$expid/$ripid
