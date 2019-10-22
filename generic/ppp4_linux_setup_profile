@@ -23,6 +23,7 @@ DATAPATH_DB="/space/hall4/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp4
 SITE_ID='DrvlSC' ; export SITE_ID
 BE_CCRNSRC="$CCRNSRC" ; export BE_CCRNSRC
 FE_CCRNSRC="$CCRNSRC" ; export FE_CCRNSRC
+PYCMOR_DEPS="/home/ords/crd/ccrn/scrd101/softpkg_deps/pycmor_deps"; export PYCMOR_DEPS
 SRC_ROOT="/space/hall4/sitestore/eccc/crd/ppp_src"; export SRC_ROOT
 ROUTPUTQ="$CCRNSRC/.queue" ; export ROUTPUTQ
 OUTPUTQ="$HOME/.queue" ; export OUTPUTQ
