@@ -270,7 +270,7 @@
 ##    COREv2 interannual forcing (1949-2009)                                                                                                                                                  
       nemo_forcing=bulk_iaf
 ##      The below setting correspond to a "start" (above) of 1. Adjust iaf_year_offset accordingly for a different start.                                                                     
-      iaf_year_offset=1948
+      iaf_year_offset=1947
       iaf_loop_year=2009
 
 
@@ -285,7 +285,7 @@
  run_start_month=NotSet
    run_stop_year=NotSet
   run_stop_month=NotSet
-
+  run_start_time=NotSet
 
 ### condef ###
 
