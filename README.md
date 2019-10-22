@@ -1,3 +1,5 @@
+[![build status](https://gitlab.science.gc.ca/rlr001/CCCma_tools/badges/ensemble-integration/build.svg)](https://gitlab.science.gc.ca/rlr001/CCCma_tools/commits/ensemble-integration)
+
 # CCCma_tools
 
 CCCma_tools are collection of software used to run [CanESM](https://gitlab.com/cccma/canesm).
