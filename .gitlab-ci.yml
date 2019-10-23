@@ -27,3 +27,6 @@ job_submission:
   stage: ensemble
   script:
     - pytest ensemble/tests/test_job_submit.py -s -v
+  only:
+    - ensemble-integration
+    - triggers
