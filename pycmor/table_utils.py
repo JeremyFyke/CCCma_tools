@@ -78,8 +78,9 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                     no_exclusions=False, default_version='version', new_version='updated_version',
                     retracted_basefile='cmip6_experiments/retracted_vars.json',retracted_addfiles=None,
                     exptable='cmip6_experiments/cmip6_experiment.txt'):
-    """Loads the desired CCCCma variable table and loops over the variables, 
-       converting them into "CMORized" netcdf files.
+    """
+    Loads the desired CCCCma variable table and loops over the variables, converting 
+    them into "CMORized" netcdf files.
 
     Performs considerable consitency checks, and meta-data manipulation prior to 
     converting through the `CMOR` software. During this process, ``convert_table``

@@ -20,7 +20,7 @@ you have access to :code:`anaconda`, all you have to do is run
 
 .. code-block:: bash
 
-    ncconv/bin/pycmor/env-setup.sh
+    ncconv/pycmor/env-setup.sh
 
 and once this is completed, you will have access to the :code:`anaconda` :code:`py2_cmor_v1` 
 environment, which can be activated via
@@ -34,7 +34,7 @@ you can run
 
 .. code-block:: bash
 
-    ncconv/bin/pycmor/env-setup.sh  -f
+    ncconv/pycmor/env-setup.sh  -f
 
 which will first remove the existing environment, and then create a new one.
 
@@ -55,7 +55,7 @@ Running :code:`pycmor` is as simple as following these steps
 
     .. code-block:: bash
         
-        bin/pycmor/config-pycmor
+        pycmor/config-pycmor
    
    and navigate into the resulting directory.
 
