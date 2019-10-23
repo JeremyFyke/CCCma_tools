@@ -1,4 +1,4 @@
-[![build status](https://gitlab.science.gc.ca/rlr001/CCCma_tools/badges/ensemble-integration/build.svg)](https://gitlab.science.gc.ca/rlr001/CCCma_tools/commits/ensemble-integration)
+[![build status](https://gitlab.science.gc.ca/CanESM/CCCma_tools/badges/develop_canesm/build.svg)](https://gitlab.science.gc.ca/CanESM/CCCma_tools/commits/develop_canesm)
 
 # CCCma_tools
 
