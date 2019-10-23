@@ -10,14 +10,18 @@ if [ -z "$1" ]; then
     # no arg given, create in CWD
     WRK_DIR="$WRKDIR_NAME"
 else
+    if [ ! -d $1 ]; then
+        mkdir -p $1
+    fi
     # create in directory given at CLI
     WRK_DIR="$1/$WRKDIR_NAME"
 fi
 
 # Add a "version" number if this directory already exists
 DIRVER=01
+WRK_DIR0=$WRK_DIR
 while [ -d ${WRK_DIR} ]; do  
-    WRK_DIR=${WRK_DIR}${DIRVER}
+    WRK_DIR=${WRK_DIR0}${DIRVER}
     DIRVER=`echo $DIRVER | awk '{printf "%02d",$1+1}'`  
 done
 
@@ -83,5 +87,7 @@ EOF
 echo "You should now:"
 echo "  cd $WRK_DIR"
 echo "  source path_export.sh"
+echo "  source activate py2_cmor_v1"
 echo "and then edit callcp.sh as needed and execute."
-
+echo "For for further info, see the full documentation:"
+echo "  http://hpfx.science.gc.ca/~scrd104/documentation/pycmor"
