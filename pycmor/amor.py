@@ -41,22 +41,19 @@ except :
 lib_dir = None
 machine = os.uname()[1]
 if         machine in ['lxlp14.cccma.ec.gc.ca']:
-    # James's laptop
+    # James's laptop, for testing
     lib_dir = '/usr/local/cview2015/lib/x86_64'
 else:
-    # ppp1, ppp2
-    lib_dir = '/home/ords/crd/ccrn/rja001/CMIP6_work/cview2015/lib/x86_64'
-try:
-    assert os.path.exists(lib_dir), \
-        'Need to specify location of cccma_py module for machine=' + machine
-    if lib_dir not in sys.path: 
-        sys.path += [lib_dir]
-    l = [s for s in sys.path if 'cview' in s]
-    # Check to make sure there aren't multiple paths to cview
-    assert len(l) == 1, 'Is the correct path to cccma_py specified?'
-    import cccma_py
-except:
-    pass
+    lib_dir = os.environ['PYCMOR_DEPS']
+assert isinstance(lib_dir, (str, unicode))
+assert os.path.isdir(lib_dir), \
+    'Need to specify location of cccma_py module for machine=' + machine
+if lib_dir not in sys.path:
+    sys.path.append(lib_dir)
+import cccma_py
+# Ensure it was imported from the expected dir (sys.path is a long list)
+assert os.path.split(cccma_py.__file__)[0] == lib_dir, \
+    'cccma_py module should be imported from {}'.format(lib_dir)
 ###############################################################################
 # Define module-level variables
 
@@ -241,9 +238,10 @@ def get_lats(model):
         # Currently (5 Mar 2019) this is a pickle (pkl) file produced by 
         # get_gaussian_latitudes.py.
         if         machine in ['lxlp14.cccma.ec.gc.ca']:
+            # James's laptop, for testing
             lats_dir = '/HOME/rja/code/cmip6/cccma/agcm_lat_grid/pkl'
         else:
-            lats_dir = '/home/ords/crd/ccrn/rja001/CMIP6_work/'
+            lats_dir = os.environ['PYCMOR_DEPS']
         s_res = d_model[model]['resolution']['spectral res']
         filename = 'AGCM_lats_' + s_res + '.pkl'
         filepath = os.path.join(lats_dir, filename)
