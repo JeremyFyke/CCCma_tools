@@ -1,0 +1,32 @@
+# image: continuumio/miniconda3:latest - not usable on shell runner
+
+stages:
+  - ensemble
+
+before_script:
+  - export PATH="/home/rlr001/miniconda/bin:$PATH"
+  - source activate /home/scrd108/.conda/envs/ensemble-cli
+
+after_script:
+  - source deactivate
+
+#####################################################################
+#                           Ensemble Tools
+#####################################################################
+configuration:
+  stage: ensemble
+  script:
+    - pytest ensemble/tests/test_config.py -s -v
+
+file_processors:
+  stage: ensemble
+  script:
+    - pytest ensemble/tests/test_file_processors.py -s -v
+
+job_submission:
+  stage: ensemble
+  script:
+    - pytest ensemble/tests/test_job_submit.py -s -v
+  only:
+    - ensemble-integration
+    - triggers
