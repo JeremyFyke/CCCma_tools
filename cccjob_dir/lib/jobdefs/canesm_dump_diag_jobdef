@@ -95,7 +95,19 @@ else
   hcparchive_checksum_arg=""
 fi
 
-hpcarchive $hcparchive_checksum_arg -v -g -p $hpcarchive_project -a $this_archive -c $this_archive
+# try archiving several times
+ntrymax=10
+ntry=1
+while [ $ntry -le $ntrymax ] ; do
+  status=""
+  hpcarchive $hcparchive_checksum_arg -v -g -p $hpcarchive_project -a $this_archive -c $this_archive || status=$?
+  # unsuccessful archival - sleep a bit and try again.
+  sleep 60
+  ntry=`expr $ntry + 1`
+done
+if [ "$status" != "" ] ; then
+  exit 1
+fi
 
 end_of_script
 
