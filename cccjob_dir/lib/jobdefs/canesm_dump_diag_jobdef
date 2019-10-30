@@ -101,6 +101,10 @@ ntry=1
 while [ $ntry -le $ntrymax ] ; do
   status=""
   hpcarchive $hcparchive_checksum_arg -v -g -p $hpcarchive_project -a $this_archive -c $this_archive || status=$?
+  echo status=$status
+  if [ "$status" = "" ] ; then
+    break
+  fi
   # unsuccessful archival - sleep a bit and try again.
   sleep 60
   ntry=`expr $ntry + 1`
