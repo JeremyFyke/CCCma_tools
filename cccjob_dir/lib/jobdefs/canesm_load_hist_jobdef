@@ -7,7 +7,9 @@ set -a
 #  * ........................... Parmsub Parameters ............................
 
  runid="runid"; year="yyyy"; mon="mm"; run_start_year="yyy";run_start_month="mm";
- uxxx="mc"; canesm_load_hist_suffix_list="" ;
+ uxxx="mc";
+ canesm_load_hist_prefix="mc";
+ canesm_load_hist_suffix_list="";
  canesm_dump_hist_short_term="on";
 
  if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
@@ -67,7 +69,7 @@ if [ "$hpcarc_user" = "unknown" -o "$hpcarc_user" = "" ] ; then
 else
   hpcarc_user_arg="-u $hpcarc_user"
 fi
-hpcarchive_pfx=${uxxx}_${runid}_${year}_m${mon}_
+hpcarchive_pfx=${canesm_dump_hist_prefix}_${runid}_${year}_m${mon}_
 hpcarchive=`hpcarchive -p $hpcarchive_project $hpcarc_user_arg -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
 if [ "$hpcarchive" = "" ] ; then
   echo "ERROR: no HPC archive is found with this prefix: $hpcarchive_pfx!"

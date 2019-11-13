@@ -7,7 +7,9 @@ set -a
 #  * ........................... Parmsub Parameters ............................
 
  runid="runid"; year="yyyy"; mon="mm"; run_start_year="yyy";run_start_month="mm";
- uxxx="mc"; canesm_dump_hist_suffix_list="" ;
+ uxxx="mc";
+ canesm_dump_hist_prefix="mc";
+ canesm_dump_hist_suffix_list="";
  canesm_dump_hist_short_term="on";
 
  # set the default to not delete files (they will be deleted in a separate job)
@@ -63,7 +65,7 @@ fi
 
 # Archive directory name
 now=`date -u +%Y%j%H%M`
-this_archive=${uxxx}_${runid}_${year}_m${mon}_${now}
+this_archive=${canesm_dump_hist_prefix}_${runid}_${year}_m${mon}_${now}
 
 # check if archive already exists
 [ -d $this_archive ] && { echo "Archive $this_archive appears to exist!" ; exit 1 ; }
