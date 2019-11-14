@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.31__BACKUP_18Oct2019_19h58m58sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31__BACKUP_13Nov2019_20h04m48sUTC.xlsx", 
     "MIP table": "SImon"
   }, 
   "sfdsi": {
@@ -500,19 +500,19 @@
   "sidmassgrowthbot": {
     "CMOR Name": "sidmassgrowthbot", 
     "CMOR Name, any freq": "sidmassgrowthbot", 
-    "CCCma check": null, 
-    "CCCma hist file": " ", 
+    "CCCma check": "DY", 
+    "CCCma hist file": "1m_icemod", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": " ", 
-    "CCCma diag file": null, 
-    "CCCma units": " ", 
+    "CCCma TS var name": "bgrowth", 
+    "CCCma diag file": "1m_icemod", 
+    "CCCma units": "kg m-2 s-1", 
     "CCCma optional deck": " ", 
     "CCCma comment": " ", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for": null, 
+    "Include only for": "historical,ssp585", 
     "Exclude for": null, 
     "long_name": "Sea-Ice Mass Change Through Basal Growth", 
     "units": "kg m-2 s-1", 
