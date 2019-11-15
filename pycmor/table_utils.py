@@ -1033,7 +1033,7 @@ def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experimen
         except KeyError as exc:
             if production:
                 exp_text  = "Could not find the parent runid ---> {} <--- ".format(parent_runid)
-                exp_text += "in experiment table ---> {} <---".format(exptable)
+                exp_text += "in {} ".format(exptable)
                 raise Exception(exp_text)
 
             err_log += "\n*********** WARNING *************\n"
