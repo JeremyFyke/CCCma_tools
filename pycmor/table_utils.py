@@ -1024,9 +1024,11 @@ def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experimen
     parent_runid = runid_dat['Parent Run ID']
     if not parent_runid == 'none':
         try:
+            parent_srcID    = expdict[parent_runid]['Source ID']
             parent_expID    = expdict[parent_runid]['Experiment ID']
             parent_actvID   = expdict[parent_runid]['Activity ID']
             parent_varlbl   = expdict[parent_runid]['Variant Label']
+            updated_user_tab['parent_source_id']     = parent_srcID
             updated_user_tab['parent_experiment_id'] = parent_expID
             updated_user_tab['parent_activity_id']   = parent_actvID
             updated_user_tab['parent_variant_label'] = parent_varlbl
