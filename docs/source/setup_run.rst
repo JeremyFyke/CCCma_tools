@@ -7,13 +7,6 @@ Prior to doing anything, you must clone the repository! To do so run
 
     git clone --recursive -b pycmor git@gitlab.science.gc.ca:CanESM/ncconv.git
 
-.. warning:: 
-    
-    when using the :code:`pycmor` code to execute a conversion, it uses working directories
-    **with in** the repository. These working directories are known to take up considerable 
-    amounts of disc space, so it is therefore recommended that you clone the repo
-    into a place like :code:`$RUNPATH`, or your :code:`/home/ords` directory.
-
 Now, in order to actually run the desired code, you need to create an :code:`anaconda`
 environment; luckily a script has been developed to do this in one step. Assuming 
 you have access to :code:`anaconda`, all you have to do is run
@@ -40,6 +33,7 @@ which will first remove the existing environment, and then create a new one.
 
 Running
 -------
+
 .. warning::
 
     before running a conversion, it is worth noting that the :code:`HEAD` of the :code:`pycmor` 
@@ -58,6 +52,18 @@ Running :code:`pycmor` is as simple as following these steps
         pycmor/config-pycmor
    
    and navigate into the resulting directory.
+
+.. warning:: 
+    
+    when using the :code:`pycmor` code to execute a conversion, the working directories
+    are known to take up considerable amounts of disc space, so it is therefore recommended 
+    that you set up a working directory in a location with significant storage,
+    like :code:`$RUNPATH` or better yet, :code:`$CCRNTMP`.
+
+    The above :code:`config-pycmor` script can be ran from any where, and will set up 
+    the working directory in what ever directory it is called from. Another option
+    is to explicity tell it where you want to set up the directory, by providing it
+    as an argument, i.e: :code:`/path/to/config-pycmor /path/to/my/dir`
 
 2. run :code:`source path_export.sh`, which adds necessary locations to your :code:`$PATH` variable
 3. open :code:`callcp.sh`, and edit the following to satisfy your needs:
