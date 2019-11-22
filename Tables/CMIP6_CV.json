@@ -67,7 +67,7 @@
             "ScenarioMIP":"Scenario Model Intercomparison Project",
             "VIACSAB":"Vulnerability, Impacts, Adaptation and Climate Services Advisory Board",
             "VolMIP":"Volcanic Forcings Model Intercomparison Project",
-            "CCCma-Dev":"Internal CCCma development/experiments"
+            "CCCma":"Internal CCCma development/experiments"
         },
         "institution_id":{
             "AER":"Research and Climate Group, Atmospheric and Environmental Research, 131 Hartwell Avenue, Lexington, MA 02421, USA",
@@ -2456,7 +2456,7 @@
             "1pctCO2":{
                 "activity_id":[
                     "CMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2481,7 +2481,7 @@
             "1pctCO2-4xext":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2506,7 +2506,7 @@
             "1pctCO2-bgc":{
                 "activity_id":[
                     "C4MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2531,7 +2531,7 @@
             "1pctCO2-cdr":{
                 "activity_id":[
                     "CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2556,7 +2556,7 @@
             "1pctCO2-rad":{
                 "activity_id":[
                     "C4MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2581,7 +2581,7 @@
             "1pctCO2Ndep":{
                 "activity_id":[
                     "C4MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2606,7 +2606,7 @@
             "1pctCO2Ndep-bgc":{
                 "activity_id":[
                     "C4MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2631,7 +2631,7 @@
             "1pctCO2to4x-withism":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2657,7 +2657,7 @@
             "G1":{
                 "activity_id":[
                     "GeoMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2682,7 +2682,7 @@
             "G6SST1":{
                 "activity_id":[
                     "GeoMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2706,7 +2706,7 @@
             "G6SST2-solar":{
                 "activity_id":[
                     "GeoMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2730,7 +2730,7 @@
             "G6SST2-sulfur":{
                 "activity_id":[
                     "GeoMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2754,7 +2754,7 @@
             "G6solar":{
                 "activity_id":[
                     "GeoMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2779,7 +2779,7 @@
             "G6sulfur":{
                 "activity_id":[
                     "GeoMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2804,7 +2804,7 @@
             "G7SST1-cirrus":{
                 "activity_id":[
                     "GeoMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2828,7 +2828,7 @@
             "G7SST2-cirrus":{
                 "activity_id":[
                     "GeoMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2852,7 +2852,7 @@
             "G7cirrus":{
                 "activity_id":[
                     "GeoMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2877,7 +2877,7 @@
             "a4SST":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2901,7 +2901,7 @@
             "a4SSTice":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2925,7 +2925,7 @@
             "a4SSTice-4xCO2":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2949,7 +2949,7 @@
             "abrupt-0p5xCO2":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2974,7 +2974,7 @@
             "abrupt-2xCO2":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -2999,7 +2999,7 @@
             "abrupt-4xCO2":{
                 "activity_id":[
                     "CMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3024,7 +3024,7 @@
             "abrupt-solm4p":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3049,7 +3049,7 @@
             "abrupt-solp4p":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3074,7 +3074,7 @@
             "amip":{
                 "activity_id":[
                     "CMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3099,7 +3099,7 @@
             "amip-4xCO2":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3123,7 +3123,7 @@
             "amip-TIP":{
                 "activity_id":[
                     "GMMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3148,7 +3148,7 @@
             "amip-TIP-nosh":{
                 "activity_id":[
                     "GMMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3173,7 +3173,7 @@
             "amip-a4SST-4xCO2":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3197,7 +3197,7 @@
             "amip-climSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3222,7 +3222,7 @@
             "amip-climSST":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3247,7 +3247,7 @@
             "amip-future4K":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3271,7 +3271,7 @@
             "amip-hist":{
                 "activity_id":[
                     "GMMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3296,7 +3296,7 @@
             "amip-hld":{
                 "activity_id":[
                     "GMMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3321,7 +3321,7 @@
             "amip-lfmip-pObs":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3346,7 +3346,7 @@
             "amip-lfmip-pdLC":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3371,7 +3371,7 @@
             "amip-lfmip-rmLC":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3396,7 +3396,7 @@
             "amip-lwoff":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3420,7 +3420,7 @@
             "amip-m4K":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3444,7 +3444,7 @@
             "amip-p4K":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3468,7 +3468,7 @@
             "amip-p4K-lwoff":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3492,7 +3492,7 @@
             "amip-piForcing":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3516,7 +3516,7 @@
             "aqua-4xCO2":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3540,7 +3540,7 @@
             "aqua-control":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3564,7 +3564,7 @@
             "aqua-control-lwoff":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3588,7 +3588,7 @@
             "aqua-p4K":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3612,7 +3612,7 @@
             "aqua-p4K-lwoff":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3636,7 +3636,7 @@
             "control-1950":{
                 "activity_id":[
                     "HighResMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER"
@@ -3659,7 +3659,7 @@
             "control-slab":{
                 "activity_id":[
                     "VolMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3685,7 +3685,7 @@
             "dcppA-assim":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3710,7 +3710,7 @@
             "dcppA-hindcast":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3796,7 +3796,7 @@
             "dcppA-hindcast-niff":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3882,7 +3882,7 @@
             "dcppA-historical-niff":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -3966,7 +3966,7 @@
             "dcppB-forecast":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4005,7 +4005,7 @@
             "dcppC-amv-ExTrop-neg":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4030,7 +4030,7 @@
             "dcppC-amv-ExTrop-pos":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4055,7 +4055,7 @@
             "dcppC-amv-Trop-neg":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4080,7 +4080,7 @@
             "dcppC-amv-Trop-pos":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4105,7 +4105,7 @@
             "dcppC-amv-neg":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4130,7 +4130,7 @@
             "dcppC-amv-pos":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4155,7 +4155,7 @@
             "dcppC-atl-control":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4180,7 +4180,7 @@
             "dcppC-atl-pacemaker":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4207,7 +4207,7 @@
             "dcppC-atl-spg":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4239,7 +4239,7 @@
             "dcppC-forecast-addAgung":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4266,7 +4266,7 @@
             "dcppC-forecast-addElChichon":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4293,7 +4293,7 @@
             "dcppC-forecast-addPinatubo":{
                 "activity_id":[
                     "DCPP VolMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4320,7 +4320,7 @@
             "dcppC-hindcast-noAgung":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4347,7 +4347,7 @@
             "dcppC-hindcast-noElChichon":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4374,7 +4374,7 @@
             "dcppC-hindcast-noPinatubo":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4401,7 +4401,7 @@
             "dcppC-ipv-NexTrop-neg":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4426,7 +4426,7 @@
             "dcppC-ipv-NexTrop-pos":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4451,7 +4451,7 @@
             "dcppC-ipv-neg":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4476,7 +4476,7 @@
             "dcppC-ipv-pos":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4501,7 +4501,7 @@
             "dcppC-pac-control":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4526,7 +4526,7 @@
             "dcppC-pac-pacemaker":{
                 "activity_id":[
                     "DCPP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4553,7 +4553,7 @@
             "deforest-globe":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4578,7 +4578,7 @@
             "esm-1pct-brch-1000PgC":{
                 "activity_id":[
                     "C4MIP CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4605,7 +4605,7 @@
             "esm-1pct-brch-2000PgC":{
                 "activity_id":[
                     "C4MIP CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4632,7 +4632,7 @@
             "esm-1pct-brch-750PgC":{
                 "activity_id":[
                     "C4MIP CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4659,7 +4659,7 @@
             "esm-1pctCO2":{
                 "activity_id":[
                     "C4MIP CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4684,7 +4684,7 @@
             "esm-bell-1000PgC":{
                 "activity_id":[
                     "C4MIP CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4709,7 +4709,7 @@
             "esm-bell-2000PgC":{
                 "activity_id":[
                     "C4MIP CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4734,7 +4734,7 @@
             "esm-bell-750PgC":{
                 "activity_id":[
                     "C4MIP CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4759,7 +4759,7 @@
             "esm-hist":{
                 "activity_id":[
                     "CMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4784,7 +4784,7 @@
             "esm-hist-ext":{
                 "activity_id":[
                     "CMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4809,7 +4809,7 @@
             "esm-pi-CO2pulse":{
                 "activity_id":[
                     "CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4834,7 +4834,7 @@
             "esm-pi-cdr-pulse":{
                 "activity_id":[
                     "CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4859,7 +4859,7 @@
             "esm-piControl":{
                 "activity_id":[
                     "CMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4884,7 +4884,7 @@
             "esm-piControl-spinup":{
                 "activity_id":[
                     "CMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4909,7 +4909,7 @@
             "esm-ssp534-over":{
                 "activity_id":[
                     "CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4934,7 +4934,7 @@
             "esm-ssp585":{
                 "activity_id":[
                     "C4MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4959,7 +4959,7 @@
             "esm-ssp585-ocn-alk":{
                 "activity_id":[
                     "CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -4984,7 +4984,7 @@
             "esm-ssp585-ocn-alk-stop":{
                 "activity_id":[
                     "CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5009,7 +5009,7 @@
             "esm-ssp585-ssp126Lu":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5034,7 +5034,7 @@
             "esm-ssp585-ssp126Lu-ext":{
                 "activity_id":[
                     "CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5059,7 +5059,7 @@
             "esm-ssp585ext":{
                 "activity_id":[
                     "CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5084,7 +5084,7 @@
             "esm-yr2010CO2-CO2pulse":{
                 "activity_id":[
                     "CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5109,7 +5109,7 @@
             "esm-yr2010CO2-cdr-pulse":{
                 "activity_id":[
                     "CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5134,7 +5134,7 @@
             "esm-yr2010CO2-control":{
                 "activity_id":[
                     "CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5159,7 +5159,7 @@
             "esm-yr2010CO2-noemit":{
                 "activity_id":[
                     "CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5184,7 +5184,7 @@
             "faf-all":{
                 "activity_id":[
                     "FAFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5209,7 +5209,7 @@
             "faf-antwater-stress":{
                 "activity_id":[
                     "FAFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5234,7 +5234,7 @@
             "faf-heat":{
                 "activity_id":[
                     "FAFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5259,7 +5259,7 @@
             "faf-heat-NA0pct":{
                 "activity_id":[
                     "FAFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5284,7 +5284,7 @@
             "faf-heat-NA50pct":{
                 "activity_id":[
                     "FAFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5309,7 +5309,7 @@
             "faf-passiveheat":{
                 "activity_id":[
                     "FAFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5334,7 +5334,7 @@
             "faf-stress":{
                 "activity_id":[
                     "FAFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5359,7 +5359,7 @@
             "faf-water":{
                 "activity_id":[
                     "FAFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5384,7 +5384,7 @@
             "futSST-pdSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5409,7 +5409,7 @@
             "futureSST-4xCO2-solar":{
                 "activity_id":[
                     "GeoMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5433,7 +5433,7 @@
             "highres-future":{
                 "activity_id":[
                     "HighResMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER"
@@ -5456,7 +5456,7 @@
             "highresSST-4xCO2":{
                 "activity_id":[
                     "HighResMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER"
@@ -5479,7 +5479,7 @@
             "highresSST-LAI":{
                 "activity_id":[
                     "HighResMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER"
@@ -5502,7 +5502,7 @@
             "highresSST-future":{
                 "activity_id":[
                     "HighResMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER"
@@ -5525,7 +5525,7 @@
             "highresSST-p4K":{
                 "activity_id":[
                     "HighResMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER"
@@ -5548,7 +5548,7 @@
             "highresSST-present":{
                 "activity_id":[
                     "HighResMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER"
@@ -5571,7 +5571,7 @@
             "highresSST-smoothed":{
                 "activity_id":[
                     "HighResMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER"
@@ -5594,7 +5594,7 @@
             "hist-1950":{
                 "activity_id":[
                     "HighResMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER"
@@ -5617,7 +5617,7 @@
             "hist-1950HC":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -5642,7 +5642,7 @@
             "hist-CO2":{
                 "activity_id":[
                     "DAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5667,7 +5667,7 @@
             "hist-GHG":{
                 "activity_id":[
                     "DAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5692,7 +5692,7 @@
             "hist-aer":{
                 "activity_id":[
                     "DAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5717,7 +5717,7 @@
             "hist-all-aer2":{
                 "activity_id":[
                     "DAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5742,7 +5742,7 @@
             "hist-all-nat2":{
                 "activity_id":[
                     "DAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5767,7 +5767,7 @@
             "hist-bgc":{
                 "activity_id":[
                     "C4MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5792,7 +5792,7 @@
             "hist-nat":{
                 "activity_id":[
                     "DAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5817,7 +5817,7 @@
             "hist-noLu":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5842,7 +5842,7 @@
             "hist-piAer":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -5867,7 +5867,7 @@
             "hist-piNTCF":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -5892,7 +5892,7 @@
             "hist-resAMO":{
                 "activity_id":[
                     "GMMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5917,7 +5917,7 @@
             "hist-resIPO":{
                 "activity_id":[
                     "GMMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5942,7 +5942,7 @@
             "hist-sol":{
                 "activity_id":[
                     "DAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -5967,7 +5967,7 @@
             "hist-spAer-aer":{
                 "activity_id":[
                     "RFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -5991,7 +5991,7 @@
             "hist-spAer-all":{
                 "activity_id":[
                     "RFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -6015,7 +6015,7 @@
             "hist-stratO3":{
                 "activity_id":[
                     "DAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -6039,7 +6039,7 @@
             "hist-volc":{
                 "activity_id":[
                     "DAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -6064,7 +6064,7 @@
             "histSST":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -6089,7 +6089,7 @@
             "histSST-1950HC":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -6114,7 +6114,7 @@
             "histSST-noLu":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -6139,7 +6139,7 @@
             "histSST-piAer":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -6164,7 +6164,7 @@
             "histSST-piCH4":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -6189,7 +6189,7 @@
             "histSST-piN2O":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -6214,7 +6214,7 @@
             "histSST-piNTCF":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -6239,7 +6239,7 @@
             "histSST-piO3":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -6264,7 +6264,7 @@
             "historical":{
                 "activity_id":[
                     "CMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -6289,7 +6289,7 @@
             "historical-ext":{
                 "activity_id":[
                     "CMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -6314,7 +6314,7 @@
             "historical-withism":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -6340,7 +6340,7 @@
             "ism-1pctCO2to4x-self":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6363,7 +6363,7 @@
             "ism-1pctCO2to4x-std":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6386,7 +6386,7 @@
             "ism-amip-std":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6409,7 +6409,7 @@
             "ism-asmb-std":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6432,7 +6432,7 @@
             "ism-bsmb-std":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6455,7 +6455,7 @@
             "ism-ctrl-std":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6478,7 +6478,7 @@
             "ism-historical-self":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6501,7 +6501,7 @@
             "ism-historical-std":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6524,7 +6524,7 @@
             "ism-lig127k-std":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6547,7 +6547,7 @@
             "ism-pdControl-std":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6570,7 +6570,7 @@
             "ism-piControl-self":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6593,7 +6593,7 @@
             "ism-ssp585-self":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6616,7 +6616,7 @@
             "ism-ssp585-std":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6639,7 +6639,7 @@
             "land-cCO2":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6663,7 +6663,7 @@
             "land-cClim":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6687,7 +6687,7 @@
             "land-crop-grass":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6711,7 +6711,7 @@
             "land-crop-noFert":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6735,7 +6735,7 @@
             "land-crop-noIrrig":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6759,7 +6759,7 @@
             "land-crop-noIrrigFert":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6783,7 +6783,7 @@
             "land-hist":{
                 "activity_id":[
                     "LS3MIP LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -6806,7 +6806,7 @@
             "land-hist-altLu1":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6830,7 +6830,7 @@
             "land-hist-altLu2":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6854,7 +6854,7 @@
             "land-hist-altStartYear":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6878,7 +6878,7 @@
             "land-hist-cruNcep":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -6901,7 +6901,7 @@
             "land-hist-princeton":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -6924,7 +6924,7 @@
             "land-hist-wfdei":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -6947,7 +6947,7 @@
             "land-noFire":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -6971,7 +6971,7 @@
             "land-noLu":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -6994,7 +6994,7 @@
             "land-noPasture":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -7018,7 +7018,7 @@
             "land-noShiftCultivate":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -7042,7 +7042,7 @@
             "land-noWoodHarv":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -7066,7 +7066,7 @@
             "land-ssp126":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -7089,7 +7089,7 @@
             "land-ssp434":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -7112,7 +7112,7 @@
             "land-ssp585":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -7135,7 +7135,7 @@
             "lfmip-initLC":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7160,7 +7160,7 @@
             "lfmip-pdLC":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7185,7 +7185,7 @@
             "lfmip-pdLC-cruNcep":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7210,7 +7210,7 @@
             "lfmip-pdLC-princeton":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7235,7 +7235,7 @@
             "lfmip-pdLC-wfdei":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7260,7 +7260,7 @@
             "lfmip-rmLC":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7285,7 +7285,7 @@
             "lfmip-rmLC-cruNcep":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7310,7 +7310,7 @@
             "lfmip-rmLC-princeton":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7335,7 +7335,7 @@
             "lfmip-rmLC-wfdei":{
                 "activity_id":[
                     "LS3MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7360,7 +7360,7 @@
             "lgm":{
                 "activity_id":[
                     "PMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7385,7 +7385,7 @@
             "lig127k":{
                 "activity_id":[
                     "PMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7410,7 +7410,7 @@
             "midHolocene":{
                 "activity_id":[
                     "PMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7435,7 +7435,7 @@
             "midPliocene-eoi400":{
                 "activity_id":[
                     "PMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7460,7 +7460,7 @@
             "modelSST-futArcSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7485,7 +7485,7 @@
             "modelSST-pdSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7510,7 +7510,7 @@
             "omip1":{
                 "activity_id":[
                     "OMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -7533,7 +7533,7 @@
             "omip1-spunup":{
                 "activity_id":[
                     "OMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[],
                 "experiment":"OMIP experiment forced by Large and Yeager (CORE-2, NCEP) atmospheric data set and initialized from at least a 2000-year spin up of the coupled physical-biogeochemical model",
@@ -7555,7 +7555,7 @@
             "omip2":{
                 "activity_id":[
                     "OMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -7578,7 +7578,7 @@
             "omip2-spunup":{
                 "activity_id":[
                     "OMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[],
                 "experiment":"OMIP experiment forced by JRA55-do atmospheric data set and initialized from at least a 2000-year spin up of the coupled physical-biogeochemical model",
@@ -7600,7 +7600,7 @@
             "pa-futAntSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7625,7 +7625,7 @@
             "pa-futAntSIC-ext":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7650,7 +7650,7 @@
             "pa-futArcSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7675,7 +7675,7 @@
             "pa-futArcSIC-ext":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7700,7 +7700,7 @@
             "pa-pdSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7725,7 +7725,7 @@
             "pa-pdSIC-ext":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7750,7 +7750,7 @@
             "pa-piAntSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7775,7 +7775,7 @@
             "pa-piArcSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7800,7 +7800,7 @@
             "past1000":{
                 "activity_id":[
                     "PMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7825,7 +7825,7 @@
             "pdSST-futAntSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7850,7 +7850,7 @@
             "pdSST-futArcSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7875,7 +7875,7 @@
             "pdSST-futArcSICSIT":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7900,7 +7900,7 @@
             "pdSST-futBKSeasSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7925,7 +7925,7 @@
             "pdSST-futOkhotskSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7950,7 +7950,7 @@
             "pdSST-pdSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -7975,7 +7975,7 @@
             "pdSST-pdSICSIT":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8000,7 +8000,7 @@
             "pdSST-piAntSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8025,7 +8025,7 @@
             "pdSST-piArcSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8050,7 +8050,7 @@
             "piClim-2xDMS":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -8075,7 +8075,7 @@
             "piClim-2xNOx":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -8100,7 +8100,7 @@
             "piClim-2xVOC":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -8125,7 +8125,7 @@
             "piClim-2xdust":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -8150,7 +8150,7 @@
             "piClim-2xfire":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -8175,7 +8175,7 @@
             "piClim-2xss":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -8200,7 +8200,7 @@
             "piClim-4xCO2":{
                 "activity_id":[
                     "RFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8224,7 +8224,7 @@
             "piClim-BC":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -8249,7 +8249,7 @@
             "piClim-CH4":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -8274,7 +8274,7 @@
             "piClim-HC":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -8299,7 +8299,7 @@
             "piClim-N2O":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -8324,7 +8324,7 @@
             "piClim-NH3":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -8349,7 +8349,7 @@
             "piClim-NOx":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -8374,7 +8374,7 @@
             "piClim-NTCF":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -8399,7 +8399,7 @@
             "piClim-O3":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -8424,7 +8424,7 @@
             "piClim-OC":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -8449,7 +8449,7 @@
             "piClim-SO2":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -8474,7 +8474,7 @@
             "piClim-VOC":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -8499,7 +8499,7 @@
             "piClim-aer":{
                 "activity_id":[
                     "RFMIP AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8524,7 +8524,7 @@
             "piClim-anthro":{
                 "activity_id":[
                     "RFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8548,7 +8548,7 @@
             "piClim-control":{
                 "activity_id":[
                     "RFMIP AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8573,7 +8573,7 @@
             "piClim-ghg":{
                 "activity_id":[
                     "RFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8598,7 +8598,7 @@
             "piClim-histaer":{
                 "activity_id":[
                     "RFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8623,7 +8623,7 @@
             "piClim-histall":{
                 "activity_id":[
                     "RFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8648,7 +8648,7 @@
             "piClim-histghg":{
                 "activity_id":[
                     "RFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8673,7 +8673,7 @@
             "piClim-histnat":{
                 "activity_id":[
                     "RFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8698,7 +8698,7 @@
             "piClim-lu":{
                 "activity_id":[
                     "RFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8723,7 +8723,7 @@
             "piClim-spAer-aer":{
                 "activity_id":[
                     "RFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -8746,7 +8746,7 @@
             "piClim-spAer-anthro":{
                 "activity_id":[
                     "RFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -8769,7 +8769,7 @@
             "piClim-spAer-histaer":{
                 "activity_id":[
                     "RFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -8792,7 +8792,7 @@
             "piClim-spAer-histall":{
                 "activity_id":[
                     "RFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -8815,7 +8815,7 @@
             "piControl":{
                 "activity_id":[
                     "CMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8840,7 +8840,7 @@
             "piControl-spinup":{
                 "activity_id":[
                     "CMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8865,7 +8865,7 @@
             "piControl-withism":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8891,7 +8891,7 @@
             "piSST":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8915,7 +8915,7 @@
             "piSST-4xCO2":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8939,7 +8939,7 @@
             "piSST-4xCO2-rad":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8963,7 +8963,7 @@
             "piSST-4xCO2-solar":{
                 "activity_id":[
                     "GeoMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -8987,7 +8987,7 @@
             "piSST-pdSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9012,7 +9012,7 @@
             "piSST-piSIC":{
                 "activity_id":[
                     "PAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9037,7 +9037,7 @@
             "piSST-pxK":{
                 "activity_id":[
                     "CFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9061,7 +9061,7 @@
             "rad-irf":{
                 "activity_id":[
                     "RFMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     ""
@@ -9084,7 +9084,7 @@
             "spinup-1950":{
                 "activity_id":[
                     "HighResMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER"
@@ -9107,7 +9107,7 @@
             "ssp119":{
                 "activity_id":[
                     "ScenarioMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9132,7 +9132,7 @@
             "ssp126":{
                 "activity_id":[
                     "ScenarioMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9157,7 +9157,7 @@
             "ssp126-ssp370Lu":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9182,7 +9182,7 @@
             "ssp245":{
                 "activity_id":[
                     "ScenarioMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9207,7 +9207,7 @@
             "ssp245-GHG":{
                 "activity_id":[
                     "DAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9232,7 +9232,7 @@
             "ssp245-aer":{
                 "activity_id":[
                     "DAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9257,7 +9257,7 @@
             "ssp245-nat":{
                 "activity_id":[
                     "DAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9282,7 +9282,7 @@
             "ssp245-stratO3":{
                 "activity_id":[
                     "DAMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9306,7 +9306,7 @@
             "ssp370":{
                 "activity_id":[
                     "ScenarioMIP AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9331,7 +9331,7 @@
             "ssp370-lowNTCF":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -9356,7 +9356,7 @@
             "ssp370-ssp126Lu":{
                 "activity_id":[
                     "LUMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9381,7 +9381,7 @@
             "ssp370SST":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -9406,7 +9406,7 @@
             "ssp370SST-lowAer":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -9431,7 +9431,7 @@
             "ssp370SST-lowBC":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -9456,7 +9456,7 @@
             "ssp370SST-lowCH4":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -9481,7 +9481,7 @@
             "ssp370SST-lowNTCF":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -9506,7 +9506,7 @@
             "ssp370SST-lowO3":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "BGC"
@@ -9531,7 +9531,7 @@
             "ssp370SST-ssp126Lu":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -9556,7 +9556,7 @@
             "ssp370pdSST":{
                 "activity_id":[
                     "AerChemMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "CHEM",
@@ -9581,7 +9581,7 @@
             "ssp434":{
                 "activity_id":[
                     "ScenarioMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9606,7 +9606,7 @@
             "ssp460":{
                 "activity_id":[
                     "ScenarioMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9631,7 +9631,7 @@
             "ssp534-over":{
                 "activity_id":[
                     "ScenarioMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9656,7 +9656,7 @@
             "ssp534-over-bgc":{
                 "activity_id":[
                     "C4MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9681,7 +9681,7 @@
             "ssp585":{
                 "activity_id":[
                     "ScenarioMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9706,7 +9706,7 @@
             "ssp585-bgc":{
                 "activity_id":[
                     "C4MIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9731,7 +9731,7 @@
             "ssp585-withism":{
                 "activity_id":[
                     "ISMIP6",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9757,7 +9757,7 @@
             "volc-cluster-21C":{
                 "activity_id":[
                     "VolMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9782,7 +9782,7 @@
             "volc-cluster-ctrl":{
                 "activity_id":[
                     "VolMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9807,7 +9807,7 @@
             "volc-cluster-mill":{
                 "activity_id":[
                     "VolMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9832,7 +9832,7 @@
             "volc-long-eq":{
                 "activity_id":[
                     "VolMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9857,7 +9857,7 @@
             "volc-long-hlN":{
                 "activity_id":[
                     "VolMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9882,7 +9882,7 @@
             "volc-long-hlS":{
                 "activity_id":[
                     "VolMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9907,7 +9907,7 @@
             "volc-pinatubo-full":{
                 "activity_id":[
                     "VolMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9932,7 +9932,7 @@
             "volc-pinatubo-slab":{
                 "activity_id":[
                     "VolMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9958,7 +9958,7 @@
             "volc-pinatubo-strat":{
                 "activity_id":[
                     "VolMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -9983,7 +9983,7 @@
             "volc-pinatubo-surf":{
                 "activity_id":[
                     "VolMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
@@ -10008,7 +10008,7 @@
             "yr2010CO2":{
                 "activity_id":[
                     "CDRMIP",
-                    "CCCma-Dev"
+                    "CCCma"
                 ],
                 "additional_allowed_model_components":[
                     "AER",
