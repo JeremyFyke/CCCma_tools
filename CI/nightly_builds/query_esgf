@@ -68,7 +68,7 @@ def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", 
         conv_key    = "{}-{}-{}".format(source_id,variable,table_id)
         conv_keys.append(conv_key)
     if not silent:
-        print("Found {} CCCma datasets!".format(len(conv_keys))
+        print("Found {} CCCma datasets!".format(len(conv_keys)))
         
     # get unique list of conversion keys
     conv_keys = list(set(conv_keys))
