@@ -10,6 +10,8 @@ import sys
 import os
 from collections import OrderedDict
 
+json_syntax_error = 333
+
 def add_vartab_entries(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Tables", source_id="CanESM5"):
     """Take in the variable information from the specified vartab, and add it to the relevant cccma variable 
        tables, along with the cmor variable table
@@ -17,7 +19,7 @@ def add_vartab_entries(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Table
        Parameters
        ----------
             varfile : string
-                (required) the json file containing the relevant variable information
+                (required) the json file containing the user's variable information
             cccmatabdir : string
                 (required) the path to the CCCma variable table directory, with subdirectories
                             for each supported source ID
@@ -62,8 +64,12 @@ def add_vartab_entries(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Table
     if not os.path.isfile(varfile):
         raise Exception("alter_cmor_tabs-vartab : unable to locate {}".format(varfile))
     else:
-        with open(varfile,'r') as f:
-            user_vardict = json.load(f,object_pairs_hook=OrderedDict)
+        try:
+            with open(varfile,'r') as f:
+                user_vardict = json.load(f,object_pairs_hook=OrderedDict)
+        except Exception:
+            print("Failed to parse {}! Does it have correct json syntax?".format(varfile))
+            sys.exit(json_syntax_error)
 
     # confirm that the given cmor/cccma table directories exist
     if not os.path.isdir(cccmatabdir):
@@ -163,8 +169,12 @@ def add_CV_entries(field_type, source_file, cv_file="cmip6-cmor-tables/Tables/CM
         raise Exception("unable to find the specified json file : {}".format(source))
     
     # open file and load data into dictionary
-    with open(source_file,'r') as f:
-        user_entries = json.load(f)
+    try:
+        with open(source_file,'r') as f:
+            user_entries = json.load(f)
+    except Exception:
+        print("Failed to parse {}! Does it have correct json syntax?".format(source_file))
+        sys.exit(json_syntax_error)
 
     # loop over all the entries and add them to the CV
     for entry in user_entries:
