@@ -56,7 +56,7 @@ pycmor/config-pycmor
 cd netcdfconv
 source path_export.sh
 cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/callcp.sh .
-cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/query_cmipdir .
+cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/query_esgf .
 
 # update variable tables and store them
 cd $NCCONV_DIR/tables
