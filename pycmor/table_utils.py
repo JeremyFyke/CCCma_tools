@@ -269,10 +269,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         except IOError as exc:
             stored_var_hashes = {}
             err_str =  "check_deltas flag set to true, yet the stored hashfile ({}) doesn't exist.\n".format(ac.hash_file)
-            err_str += "Copy the resulting 'var_hashes.json' in the cwd of this conversion to {} ".format(os.path.dirname(ac.hash_file))
-            err_str += "after this conversion to use this functionality.\n"
-            print(err_str)
-            pycmor_logfile.write("{}\n".format(err_str))
+            raise Exception(err_str)
 
     # create dir where input files will be moved after processing
     cmor_files_dir = os.path.join( os.path.split(outpath.rstrip('/'))[0], 'input' )
