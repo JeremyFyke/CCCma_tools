@@ -29,7 +29,8 @@ def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", 
     tmp_json_file   = "search_results.json"
 
     # clone down search_esgf tool
-    cmd = [ 'git','clone',srch_esgf_rpo ]
+    #cmd = [ 'git','clone', srch_esgf_rpo ]
+    cmd = [ 'git','clone', '--branch', 'CLI-update', srch_esgf_rpo ]
     try:
         subprocess.check_call(cmd)
     except subprocess.CalledProcessError as excep:
@@ -66,6 +67,8 @@ def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", 
         variable    = dat[dataset]['variable']
         conv_key    = "{}-{}-{}".format(source_id,variable,table_id)
         conv_keys.append(conv_key)
+    if not silent:
+        print("Found {} CCCma datasets!".format(len(conv_keys))
         
     # get unique list of conversion keys
     conv_keys = list(set(conv_keys))
@@ -73,7 +76,6 @@ def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", 
     # navigate back to original working directory and clean search_esgf repo
     os.chdir(cwd)
     shutil.rmtree('search_esgf')
-
     return conv_keys
 
 def set_frozen(conv_keys,stored_hash_file):
