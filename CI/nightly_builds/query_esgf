@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 import os 
 import subprocess
+import shutil
 import re
 import json
 import fnmatch
@@ -68,6 +69,11 @@ def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", 
         
     # get unique list of conversion keys
     conv_keys = list(set(conv_keys))
+
+    # navigate back to original working directory and clean search_esgf repo
+    os.chdir(cwd)
+    shutil.rmtree('search_esgf')
+
     return conv_keys
 
 def set_frozen(conv_keys,stored_hash_file):
