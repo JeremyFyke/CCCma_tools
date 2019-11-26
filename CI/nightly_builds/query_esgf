@@ -24,6 +24,7 @@ def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", 
         Returns:
             conv_keys   (list of str)   : list of conversion keys
     """
+    FNULL           = open(os.devnull,'w')  # used to send output from shell commands to /dev/null
     cwd             = os.getcwd()
     srch_dir        = "conv-key-srch"
     tmp_json_file   = "search_results.json"
@@ -32,7 +33,7 @@ def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", 
     #cmd = [ 'git','clone', srch_esgf_rpo ]
     cmd = [ 'git','clone', '--branch', 'CLI-update', srch_esgf_rpo ]
     try:
-        subprocess.check_call(cmd)
+        subprocess.check_call(cmd,stderr=FNULL,stdout=FNULL)
     except subprocess.CalledProcessError as excep:
         raise Exception("Failed to clone 'search_esgf' repo")
 
@@ -40,7 +41,7 @@ def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", 
     os.chdir("search_esgf")
     cmd = [ './setup.py', srch_dir ]
     try:
-        subprocess.check_call(cmd)
+        subprocess.check_call(cmd,stderr=FNULL,stdout=FNULL)
     except subprocess.CalledProcessError as excep:
         raise Exception("Failed to setup esgf search directory")
 
@@ -51,7 +52,7 @@ def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", 
     cmd += " --filters institution_id:CCCma --store_params source_id table_id variable"
     cmd = cmd.split()
     try: 
-        subprocess.check_call(cmd)
+        subprocess.check_call(cmd,stderr=FNULL,stdout=FNULL)
     except subprocess.CalledProcessError as excep:
         raise Exception("Failed to run esgf search!")
 
