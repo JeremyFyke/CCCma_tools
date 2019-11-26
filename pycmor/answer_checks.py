@@ -13,7 +13,7 @@ import cftime
 import sys
 
 mod_dir   = os.path.dirname(os.path.realpath(__file__)) 
-hash_file = os.path.join(mod_dir,'CI','nightly_builds','var_hashes.json')
+hash_file = os.path.join(mod_dir,'..','CI','nightly_builds','var_hashes.json')
 
 def _set_gbl_pycmor_hash():
     """ 
