@@ -10,8 +10,6 @@ import sys
 import os
 from collections import OrderedDict
 
-json_syntax_error = 333
-
 def add_vartab_entries(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Tables", source_id="CanESM5"):
     """Take in the variable information from the specified vartab, and add it to the relevant cccma variable 
        tables, along with the cmor variable table
@@ -68,8 +66,7 @@ def add_vartab_entries(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Table
             with open(varfile,'r') as f:
                 user_vardict = json.load(f,object_pairs_hook=OrderedDict)
         except Exception:
-            print("Failed to parse {}! Does it have correct json syntax?".format(varfile))
-            sys.exit(json_syntax_error)
+            raise Exception("Failed to parse {}! Does it have correct json syntax?".format(varfile))
 
     # confirm that the given cmor/cccma table directories exist
     if not os.path.isdir(cccmatabdir):
@@ -173,8 +170,7 @@ def add_CV_entries(field_type, source_file, cv_file="cmip6-cmor-tables/Tables/CM
         with open(source_file,'r') as f:
             user_entries = json.load(f)
     except Exception:
-        print("Failed to parse {}! Does it have correct json syntax?".format(source_file))
-        sys.exit(json_syntax_error)
+        raise Exception("Failed to parse {}! Does it have correct json syntax?".format(source_file))
 
     # loop over all the entries and add them to the CV
     for entry in user_entries:
