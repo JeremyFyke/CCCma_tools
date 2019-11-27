@@ -56,7 +56,7 @@ pycmor/config-pycmor
 cd netcdfconv
 source path_export.sh
 cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/callcp.sh .
-cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/query_cmipdir .
+cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/query_esgf .
 
 # update variable tables and store them
 cd $NCCONV_DIR/tables
@@ -66,7 +66,7 @@ cd -
 
 # update published list to reflect that in the FINAL directory
 HASH_FILE=${NCCONV_DIR}/${NB_SCRPT_DIR}/var_hashes.json
-updated_vars=`query_cmipdir $CMIP6_FINAL_DIR -q -u -f $HASH_FILE`
+updated_vars=$(query_esgf -q -u -f $HASH_FILE)
 
 #=======================
 # submit conversion jobs
