@@ -3,10 +3,9 @@
 #============================
 # Storage directory locations
 #============================
-export NB_STRG_DIR=${RUNPATH}/pycmor_nightly_build                          # Storage directory for ALL builds
-export BLD_DIR=${NB_STRG_DIR}/`date +%Y-%m-%d`                              # Build specific storage directory
-export NB_SCRPT_DIR=CI/nightly_builds        # Location of nighlty build scripts, with in the ncconv repo
-export CMIP6_FINAL_DIR=/space/hall2/sitestore/eccc/crd/CMIP6/final/CMIP6    # Location of finalized/published vars
+export NB_STRG_DIR=${RUNPATH}/pycmor_nightly_build  # Storage directory for ALL builds
+export BLD_DIR=${NB_STRG_DIR}/$(date +%Y-%m-%d)     # Build specific storage directory
+export NB_SCRPT_DIR=CI/nightly_builds               # Location of nighlty build scripts, with in the ncconv repo
 
 #=============
 # git settings
