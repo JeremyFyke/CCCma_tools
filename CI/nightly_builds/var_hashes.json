@@ -5381,8 +5381,8 @@
     }, 
     "CanESM5-CanOE-ps-3hr-canoe-his01-2005_2005": {
         "frozen": false, 
-        "hash": -830827034432379195, 
-        "hash_prod_cmmt": "35d2df2f5f0242be4d54caafb68bb0c09a9d403e"
+        "hash": 7152603540364705433, 
+        "hash_prod_cmmt": "3ecdc18eb7c1f7fbce0346850f41adf815d9fb66"
     }, 
     "CanESM5-CanOE-ps-6hrLev-canoe-his01-2005_2005": {
         "frozen": false, 
@@ -14596,8 +14596,8 @@
     }, 
     "CanESM5-ps-3hr-rc3.1-his01-2005_2005": {
         "frozen": false, 
-        "hash": null, 
-        "hash_prod_cmmt": "2a119a02e156c316bf1085fce97062f0e8830f6d"
+        "hash": 960421028918862800, 
+        "hash_prod_cmmt": "3ecdc18eb7c1f7fbce0346850f41adf815d9fb66"
     }, 
     "CanESM5-ps-6hrLev-rc3.1-his01-2005_2005": {
         "frozen": false, 
