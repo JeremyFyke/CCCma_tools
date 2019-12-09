@@ -10,6 +10,7 @@ import time
 import numpy as np
 import argparse
 import time
+import sys
 
 def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", silent=True):
     """
@@ -30,20 +31,23 @@ def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", 
     tmp_json_file   = "search_results.json"
 
     # clone down search_esgf tool
-    #cmd = [ 'git','clone', srch_esgf_rpo ]
-    cmd = [ 'git','clone', '--branch', 'CLI-update', srch_esgf_rpo ]
-    try:
-        subprocess.check_call(cmd,stderr=FNULL,stdout=FNULL)
-    except subprocess.CalledProcessError as excep:
-        raise Exception("Failed to clone 'search_esgf' repo")
+    cmd  = [ 'git','clone', '--branch', 'CLI-update', srch_esgf_rpo ]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    (stdout,stderr) = proc.communicate()
+    return_code = proc.returncode
+    if not return_code == 0:
+        print("Failed to clone 'search_esgf'!")
+        raise Exception(stderr)
 
     # setup a search 
     os.chdir("search_esgf")
     cmd = [ './setup.py', srch_dir ]
-    try:
-        subprocess.check_call(cmd,stderr=FNULL,stdout=FNULL)
-    except subprocess.CalledProcessError as excep:
-        raise Exception("Failed to setup esgf search directory")
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    (stdout,stderr) = proc.communicate()
+    return_code = proc.returncode
+    if not return_code == 0:
+        print("Failed to setup esgf search directory")
+        raise Exception(stderr)
 
     # execute search (hopefully this CLI can be cleaned up at a later date)
     os.chdir(os.path.join("searches",srch_dir))
@@ -51,10 +55,12 @@ def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", 
     cmd += " --check_if_already_downloaded false --retrieve_wget_scripts false --prepare_download false --examples false"
     cmd += " --filters institution_id:CCCma --store_params source_id table_id variable"
     cmd = cmd.split()
-    try: 
-        subprocess.check_call(cmd,stderr=FNULL,stdout=FNULL)
-    except subprocess.CalledProcessError as excep:
-        raise Exception("Failed to run esgf search!")
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    (stdout,stderr) = proc.communicate()
+    return_code = proc.returncode
+    if not return_code == 0:
+        print("Failed to run esgf search!")
+        raise Exception(stderr)
 
     # open stored output json file
     with open(tmp_json_file,'r') as f:
