@@ -16,7 +16,7 @@ set -a
 
  # experiment info
  source_id=""; activity_id=""; experiment_id=""; subexperiment_id="";
- override_activity_id=""; override_experiment_id=""; override_subexperiment_id="";
+ override_activity_id=""; override_experiment_id=""; override_subexperiment_id=""; override_source_id="";
  variant_label=""; parent_branch_time=""; parent_runid=""; 
  run_start_time="yyyy:mm"; run_stop_time="yyyy:mm";
 
