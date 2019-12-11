@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.31__BACKUP_13Nov2019_20h04m48sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31__BACKUP_11Dec2019_21h16m54sUTC.xlsx", 
     "MIP table": "AERmon"
   }, 
   "abs550aer": {
@@ -3844,7 +3844,7 @@
   "rlutaf": {
     "CMOR Name": "rlutaf", 
     "CMOR Name, any freq": "rlutaf", 
-    "CCCma check": "Do we want this?", 
+    "CCCma check": "Jason", 
     "CCCma hist file": "gs", 
     "CCCma hist var names": "LAU1", 
     "CCCma hist var frequency": "ISRAD", 
@@ -3882,7 +3882,7 @@
   "rlutcsaf": {
     "CMOR Name": "rlutcsaf", 
     "CMOR Name, any freq": "rlutcsaf", 
-    "CCCma check": "Do we want this?", 
+    "CCCma check": "Jason", 
     "CCCma hist file": "gs", 
     "CCCma hist var names": "LCU1", 
     "CCCma hist var frequency": "ISRAD", 
@@ -3920,7 +3920,7 @@
   "rsutaf": {
     "CMOR Name": "rsutaf", 
     "CMOR Name, any freq": "rsutaf", 
-    "CCCma check": "Do we want this?", 
+    "CCCma check": "Jason", 
     "CCCma hist file": "gs", 
     "CCCma hist var names": "SAU1", 
     "CCCma hist var frequency": "ISRAD", 
@@ -3958,7 +3958,7 @@
   "rsutcsaf": {
     "CMOR Name": "rsutcsaf", 
     "CMOR Name, any freq": "rsutcsaf", 
-    "CCCma check": "Do we want this?", 
+    "CCCma check": "Jason", 
     "CCCma hist file": "gs", 
     "CCCma hist var names": "SCU1", 
     "CCCma hist var frequency": "ISRAD", 
