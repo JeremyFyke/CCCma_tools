@@ -11,11 +11,12 @@ set -a
  # pycmor settings
  ncconv_cmmt=""; pycmor_env="py2_cmor_v1"; 
  ncconv_exptab_repo="git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git";
- ncconv_exptab="${CCRNSRC}/cmip6_experiments/cmip6_experiment.txt"; ncconv_tabs2conv=""
+ ncconv_exptab="${CCRNSRC}/cmip6_experiments/cmip6_experiment.txt"; ncconv_tabs2conv="";
+ add_cccma_vars=1
 
  # experiment info
  source_id=""; activity_id=""; experiment_id=""; subexperiment_id="";
- override_activity_id=""; override_experiment_id=""; override_subexperiment_id="";
+ override_activity_id=""; override_experiment_id=""; override_subexperiment_id=""; override_source_id="";
  variant_label=""; parent_branch_time=""; parent_runid=""; 
  run_start_time="yyyy:mm"; run_stop_time="yyyy:mm";
 
