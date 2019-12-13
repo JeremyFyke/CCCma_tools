@@ -1,5 +1,5 @@
 #!/bin/bash
-#     keyword :: canesm_dumpdel_ncdf
+#     keyword :: canesm_dumpdel_netcdf
 # description :: Dump time series files.
 set -a
 . betapath2  # sets path for new package (required until old package is retired)
