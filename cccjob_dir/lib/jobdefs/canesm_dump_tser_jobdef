@@ -6,7 +6,7 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid="runid"; year="yyyy"; mon="mm"; run_start_year="yyy";run_start_month="mm";
+ runid="runid"; year="yyyy"; mon="mm";
  tser_uxxx="sc";
  canesm_dump_tser_short_term="off";
 
@@ -48,14 +48,14 @@ WRK_DIR=`pwd`
 
 # Archive directory name
 now=`date -u +%Y%j%H%M`
-this_archive=${tser_uxxx}_${runid}_${run_start_year}${run_start_month}_${run_stop_year}${run_stop_month}_${now}
+this_archive=${tser_uxxx}_${runid}_${previous_year}${previous_month}_${current_year}${current_month}_${now}
 
 # check if archive already exists
 [ -d $this_archive ] && { echo "Archive $this_archive appears to exist!" ; exit 1 ; }
 mkdir $this_archive
 
 # create file lists to be dumped
-data_file_lists $runid $RUNPATH --start=$run_start_year:$run_start_month --stop=$run_stop_year:$run_stop_month
+data_file_lists $runid $RUNPATH --start=$previous_year:$previous_month --stop=$current_year:$current_month
 [ -s ${tser_uxxx}_time_series_files ] || { echo "ERROR in dumping: could not make ${tser_uxx}_time_series_files" ; exit 1 ; }
 
 # Change into the archive dir
@@ -93,7 +93,7 @@ ntrymax=10
 ntry=1
 while [ $ntry -le $ntrymax ] ; do
   status=""
-  hpcarchive $hcparchive_checksum_arg -v -g -p $hpcarchive_project -a $this_archive -c $this_archive || status=$?
+  hpcarchive ${hcparchive_checksum_arg} -v -g -p ${hpcarchive_project} -a ${this_archive} -c ${this_archive} || status=$?
   echo status=$status
   if [ "$status" = "" ] ; then
     break
