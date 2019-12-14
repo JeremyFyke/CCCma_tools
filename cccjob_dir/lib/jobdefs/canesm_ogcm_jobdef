@@ -40,6 +40,11 @@
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
 
+# post-processing switch
+# with_post_processing = 1 means to post-process model output on frontend
+# with_post_processing = 0 means to run model only
+ with_post_processing=1
+
  # 6-node configuration (CanAM: 3 nodes, CanCPL - 1 node shared with AGCM, CanNEMO: 3 nodes)
  phys_node=6
  nproc_a=2
@@ -128,10 +133,12 @@
 
  # Namelists for NEMO IO
  # nemo_iodef=cancpl_orca1_lim_iodef.xml
+ # output_level is NEMO priority level of output variables
  # nemo_xmlio_server_def=cancpl_orca1_lim_xmlio_server.def
  nemo_iodef=''
- nemo_xmlio_server_def=''
  output_level=''
+ nemo_xmlio_server_def=''
+
  nemo_jpni=''
  nemo_jpnj=''
  nemo_jpnij=''
@@ -285,7 +292,9 @@
  run_start_month=NotSet
    run_stop_year=NotSet
   run_stop_month=NotSet
+
   run_start_time=NotSet
+  run_stop_time=NotSet
 
 ### condef ###
 
