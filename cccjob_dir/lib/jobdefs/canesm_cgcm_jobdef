@@ -865,7 +865,7 @@ couplermod="00000";
   run_stop_month=NotSet
 
   run_start_time=NotSet
-  run_stop_time=NotSet
+   run_stop_time=NotSet
 
 ### condef ###
 
