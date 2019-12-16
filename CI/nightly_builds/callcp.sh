@@ -20,7 +20,7 @@
 #         to properly inherit all the necessary variables.
 
 # get cccma conda and activate pycmor environment
-export PATH=/home/ords/crd/ccrn/scrd102/miniconda2/bin:$PATH
+export PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:$PATH
 source activate py2_cmor_v1
 
 cd $WRK_DIR
