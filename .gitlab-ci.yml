@@ -1,7 +1,7 @@
 before_script:
     - git submodule sync --recursive
     - git submodule update --init --recursive
-    - export PATH=/home/ords/crd/ccrn/scrd102/miniconda2/bin:$PATH
+    - export PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:$PATH
     - source activate py2_cmor_v1
 
 stages:
