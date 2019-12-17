@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.31__BACKUP_11Dec2019_21h16m54sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31__BACKUP_17Dec2019_17h42m53sUTC.xlsx", 
     "MIP table": "Omon"
   }, 
   "agessc": {
@@ -1264,7 +1264,7 @@
     "CCCma hist file": "1m_diad_t", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": "CO3sata", 
+    "CCCma TS var name": "CO3_sata", 
     "CCCma diag file": "1m_diad_t", 
     "CCCma units": "mol m-3", 
     "CCCma optional deck": null, 
