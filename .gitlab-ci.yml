@@ -25,7 +25,7 @@ setup_and_run:
         - cd netcdfconv
         - source path_export.sh
         - ./callcp.sh
-        - cp -f pycmor-driver-log_rc3.1-his01_*.log ../CI/
+        - cp -f pycmor-driver-log_p2-his01_*.log ../CI/
         - if [[ `git status --porcelain` ]]; then git diff; git status; exit -1; fi 
     except:
         - triggers
