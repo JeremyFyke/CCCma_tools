@@ -7,29 +7,22 @@ Prior to doing anything, you must clone the repository! To do so run
 
     git clone --recursive -b pycmor git@gitlab.science.gc.ca:CanESM/ncconv.git
 
-Now, in order to actually run the desired code, you need to create an :code:`anaconda`
-environment; luckily a script has been developed to do this in one step. Assuming 
-you have access to :code:`anaconda`, all you have to do is run
+After this, in order to actually run the desired code, you need to use a specific :code:`anaconda`
+environment. Luckily a script we have recently implemented a CCCma wide ``conda`` install. 
+To gain access to this install, following the directions `here <https://gitlab.science.gc.ca/CanESM/Python_Envs>`
+to add ``conda`` to your ``$PATH`` variable; once you do, you shoud be able to run
 
 .. code-block:: bash
 
-    ncconv/pycmor/env-setup.sh
+    conda info -e
 
-and once this is completed, you will have access to the :code:`anaconda` :code:`py2_cmor_v1` 
-environment, which can be activated via
+and see the desired ``anaconda`` environment, ``py2_cmor_v1``. To activate this environment, run
 
 .. code-block:: bash
 
     source activate py2_cmor_v1
 
-If something strange occurred during the install and the environment needs to be recreated, 
-you can run
-
-.. code-block:: bash
-
-    ncconv/pycmor/env-setup.sh  -f
-
-which will first remove the existing environment, and then create a new one.
+and you should be good to go!
 
 Running
 -------
@@ -141,3 +134,19 @@ description of what is contained in each:
         These files are only produced if the used ``pycmor.py`` sets ``use_cmorvar_logfile = True`` in 
         its call to ``table_utils.convert_table()``. If this is not the case, the ``stderr``/``stdout`` 
         for ``CMOR`` will be written to the users ``stderr``/``stdout``.
+
+How to Update the Variable Tables
+---------------------------------
+As part of the "version controlled" code of the ``ncconv`` suite, we track a version of the 
+`CCCma variable tables <https://docs.google.com/spreadsheets/d/1JLsCcp9CCP-39ZE5OCN0xaerMwLe4EvmYj-a4-6KWjM/edit>` 
+in ``.json`` format, in the ``tables/variable_tables`` directory. These tables are what the ``ncconv`` uses during
+the conversion, but it must be noted that they are separate from those contained on google docs, 
+and **are not updated automatically when you change the spreadsheets**. To have your change in the online 
+spreadsheet reflected in the *used* ``.json`` files, assuming the user is currently running within the 
+``py2_cmor_v1`` environment mentioned above, they must navigate into the ``tables`` directory, and then run
+
+.. code-block:: bash
+
+    python get_ggle_ss.py
+
+after this, the ``json`` files should be updated!
