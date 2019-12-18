@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.31__BACKUP_17Dec2019_17h42m53sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31__BACKUP_18Dec2019_19h47m06sUTC.xlsx", 
     "MIP table": "Omon"
   }, 
   "agessc": {
@@ -1646,9 +1646,9 @@
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "DI14C", 
     "CCCma diag file": "1m_ptrc_t", 
-    "CCCma units": "mol m-2 s-1", 
-    "CCCma optional deck": "mltby0.012", 
-    "CCCma comment": "*0.012", 
+    "CCCma units": "mmol m-3", 
+    "CCCma optional deck": "mltby1em3", 
+    "CCCma comment": "*0.001", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
