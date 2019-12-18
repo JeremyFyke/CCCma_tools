@@ -8,6 +8,7 @@ set -a
 
  runid="runid"; year="yyyy"; mon="mm"; run_start_year="yyy";run_start_month="mm";
  tser_uxxx="sc";
+ tser_load_vars="sc";
  canesm_dump_tser_short_term="off";
 
   # These variables are set when the job string is created
@@ -92,9 +93,19 @@ fi
 
 # save files
 cd ${hpcarcname}
-for f in ${tser_uxxx}_${runid}_*; do
-  save $f $f
-done
+if [ "$tser_load_vars" = "" ] ; then
+  # save all variables if tser_load_vars is empty
+  for f in ${tser_uxxx}_${runid}_* ; do
+    save $f $f
+  done
+else
+  # otherwise save only requested variables
+  for var in $tser_load_vars ; do
+    f=${tser_uxxx}_${runid}_*_${var}
+    save $f $f
+  done
+fi
+
 end_of_script
 
 . endjcl.cdk
