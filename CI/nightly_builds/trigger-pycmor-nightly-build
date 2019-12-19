@@ -16,4 +16,4 @@ cd
 rm -rf tmp/ncconv
 
 # launch pipeline
-curl -X POST -F token=f701bd0f3eb501641b4f5d298b0437 -F ref=nightly-builds -F "variables[CONVERT_LST]=p2-his01:2005_2005:cpd103 c2-his01:2005_2005:cpd103"  https://gitlab.science.gc.ca/api/v3/projects/2557/trigger/builds
+curl -X POST -F token=f701bd0f3eb501641b4f5d298b0437 -F ref=nightly-builds -F "variables[CONVERT_LST]=p2-his01:2005_2005:cpd103 c2-his01:200501_200512:cpd103"  https://gitlab.science.gc.ca/api/v3/projects/2557/trigger/builds
