@@ -209,7 +209,14 @@ if  [ -z "$CANESM_SRCLNK" ]; then
     ln -s source source_linux64
     ln -s source source_xc_linux64
     ln -s source source_ppp_linux64
-
+    
+    # clone down pycmor for nc conversion : 
+    # POTENTIAL: this could be turned into a submodule
+    ssh $FE_TRUE_HOST "cd $CCRNSRC && git clone --recursive git@gitlab.science.gc.ca:CanESM/ncconv.git"
+    cd ncconv
+    git checkout v1.3.1.6 && git submodule update
+    NCCONV_SHA1=`git rev-parse HEAD`
+    cd $CCRNSRC
 else
     # In this case, we simply softlink CCRNSRC to another location.
     # Not really great for reproducibility, but sensible for ensembles.
