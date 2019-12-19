@@ -37,6 +37,7 @@ def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", 
     return_code = proc.returncode
     if not return_code == 0:
         print("Failed to clone 'search_esgf'!")
+        print("Stdout: {}".format(stdout))
         raise Exception(stderr)
 
     # setup a search 
@@ -47,6 +48,7 @@ def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", 
     return_code = proc.returncode
     if not return_code == 0:
         print("Failed to setup esgf search directory")
+        print("Stdout: {}".format(stdout))
         raise Exception(stderr)
 
     # execute search (hopefully this CLI can be cleaned up at a later date)
@@ -60,6 +62,7 @@ def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", 
     return_code = proc.returncode
     if not return_code == 0:
         print("Failed to run esgf search!")
+        print("Stdout: {}".format(stdout))
         raise Exception(stderr)
 
     # open stored output json file
