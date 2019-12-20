@@ -68,12 +68,12 @@ cd -
 HASH_FILE=${NCCONV_DIR}/${NB_SCRPT_DIR}/var_hashes.json
 #updated_vars=$(query_esgf -q -u -f $HASH_FILE)
 
-###
+###########
 # TEMPORARY UNTIL THE PPP3 CPU TIME IS INCREASED
-###
 TMPDIR=$(pwd)
 SETUP_CMD='. .profile; export PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:$PATH; source activate py2_cmor_v1'
 updated_vars=$(ssh ppp4 "$SETUP_CMD; cd $TMPDIR; ./query_esgf -q -u -f $HASH_FILE" 2>/dev/null)
+###########
 
 #=======================
 # submit conversion jobs
