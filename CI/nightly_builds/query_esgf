@@ -55,16 +55,6 @@ def check_esgf(srch_esgf_rpo="git@gitlab.science.gc.ca:rja001/search_esgf.git", 
     cmd += " --check_if_already_downloaded false --retrieve_wget_scripts false --prepare_download false --examples false"
     cmd += " --filters institution_id:CCCma --store_params source_id table_id variable"
     cmd = cmd.split()
-    #####
-    # TEMPORARY UNTIL THE CPU LIMIT IS INCREASED ON PPP3
-    #####
-    tmp_cmd = "ssh ppp4 export PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:$PATH; source activate py2_cmor_v1;"
-    tmp_cmd += " cd {};".format(os.getcwd())
-    tmp_cmd = tmp_cmd.split()
-    cmd = tmp_cmd + cmd
-    print(cmd)
-    ####
-    ####
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     stdout,stderr = proc.communicate()
     return_code = proc.returncode
