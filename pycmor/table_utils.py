@@ -78,8 +78,9 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                     no_exclusions=False, default_version='version', new_version='updated_version',
                     retracted_basefile='cmip6_experiments/retracted_vars.json',retracted_addfiles=None,
                     exptable='cmip6_experiments/cmip6_experiment.txt'):
-    """Loads the desired CCCCma variable table and loops over the variables, 
-       converting them into "CMORized" netcdf files.
+    """
+    Loads the desired CCCCma variable table and loops over the variables, converting 
+    them into "CMORized" netcdf files.
 
     Performs considerable consitency checks, and meta-data manipulation prior to 
     converting through the `CMOR` software. During this process, ``convert_table``
@@ -268,10 +269,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         except IOError as exc:
             stored_var_hashes = {}
             err_str =  "check_deltas flag set to true, yet the stored hashfile ({}) doesn't exist.\n".format(ac.hash_file)
-            err_str += "Copy the resulting 'var_hashes.json' in the cwd of this conversion to {} ".format(os.path.dirname(ac.hash_file))
-            err_str += "after this conversion to use this functionality.\n"
-            print(err_str)
-            pycmor_logfile.write("{}\n".format(err_str))
+            raise Exception(err_str)
 
     # create dir where input files will be moved after processing
     cmor_files_dir = os.path.join( os.path.split(outpath.rstrip('/'))[0], 'input' )
@@ -1024,15 +1022,24 @@ def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experimen
     parent_runid = runid_dat['Parent Run ID']
     if not parent_runid == 'none':
         try:
+            parent_srcID    = expdict[parent_runid]['Source ID']
             parent_expID    = expdict[parent_runid]['Experiment ID']
             parent_actvID   = expdict[parent_runid]['Activity ID']
             parent_varlbl   = expdict[parent_runid]['Variant Label']
+            updated_user_tab['parent_source_id']     = parent_srcID
             updated_user_tab['parent_experiment_id'] = parent_expID
             updated_user_tab['parent_activity_id']   = parent_actvID
             updated_user_tab['parent_variant_label'] = parent_varlbl
         except KeyError as exc:
+            if production:
+                exp_text  = "Could not find the parent runid ---> {} <--- ".format(parent_runid)
+                exp_text += "in {} ".format(exptable)
+                raise Exception(exp_text)
+
+            err_log += "\n*********** WARNING *************\n"
             err_log += "Parent runid {} not found in {}\n".format(parent_runid,exptable)
-            err_log += "Failed to set 'parent_experiment_id' and 'parent_variant_label' in user table\n\n"
+            err_log += "Failed to set 'parent_experiment_id' and 'parent_variant_label' in user table\n"
+            err_log += "*********************************\n\n"
 
     # set branch time information
     #   -- get experiment table info

@@ -14,7 +14,7 @@ exit 1
 which pycmor.py > /dev/null 2>&1 || bail 'pycmor.py not on your $PATH variable... source path_export.sh and try again'
 
 # define conversion vars
-runid='rc3.1-his01'                         # The runid of the run being converted
+runid='p2-his01'                         # The runid of the run being converted
 user='cpd103'                               # The user who did the run (not necessarily the same as the user doing the netcdf conversion)
 vtabdir=$NCCONV_DIR/tables/variable_tables  # Name of directory containing the variable tables 
 chunk='2005_2005'                           # Time chunk to process

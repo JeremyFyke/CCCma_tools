@@ -1,7 +1,7 @@
 before_script:
     - git submodule sync --recursive
     - git submodule update --init --recursive
-    - export PATH=/home/ords/crd/ccrn/scrd102/miniconda2/bin:$PATH
+    - export PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:$PATH
     - source activate py2_cmor_v1
 
 stages:
@@ -25,7 +25,7 @@ setup_and_run:
         - cd netcdfconv
         - source path_export.sh
         - ./callcp.sh
-        - cp -f pycmor-driver-log_rc3.1-his01_*.log ../CI/
+        - cp -f pycmor-driver-log_p2-his01_*.log ../CI/
         - if [[ `git status --porcelain` ]]; then git diff; git status; exit -1; fi 
     except:
         - triggers
@@ -54,14 +54,6 @@ conv-summary:
         - cd netcdfconv
         - source path_export.sh
         - log_parse -c
-    only:
-        - triggers
-
-produce-plots:
-    stage: document_conversion
-    script:
-        - . CI/nightly_builds/nb_config.sh
-        - ${NB_SCRPT_DIR}/validate_plot
     only:
         - triggers
 

@@ -3,7 +3,7 @@
 #PBS -q development
 #PBS -j oe
 #PBS -l walltime=01:30:00
-#PBS -l select=1:ncpus=1:mem=15gb:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest
+#PBS -l select=1:ncpus=1:mem=15gb:res_image=eccc/eccc_all_ppp_ubuntu-18.04-amd64_latest
 # 
 #   This callcp.sh is a modified version to be ran in batch mode.
 #   This script steps through a yearly chunk of all tables, as laid out by the
@@ -20,7 +20,7 @@
 #         to properly inherit all the necessary variables.
 
 # get cccma conda and activate pycmor environment
-export PATH=/home/ords/crd/ccrn/scrd102/miniconda2/bin:$PATH
+export PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:$PATH
 source activate py2_cmor_v1
 
 cd $WRK_DIR

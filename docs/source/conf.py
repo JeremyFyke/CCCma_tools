@@ -13,7 +13,7 @@
 #
 import os
 import sys
-sys.path.insert(0, os.path.abspath('../../bin/pycmor'))
+sys.path.insert(0, os.path.abspath('../../pycmor'))
 
 
 # -- Project information -----------------------------------------------------
@@ -23,9 +23,9 @@ copyright = u'2019, Environment and Climate Change Canada'
 author = u'Clint Seinen'
 
 # The short X.Y version
-version = u'v1.2'
+version = u'v1.3'
 # The full version, including alpha/beta/rc tags
-release = u'v1.2.0'
+release = u'v1.3.0'
 
 
 # -- General configuration ---------------------------------------------------
