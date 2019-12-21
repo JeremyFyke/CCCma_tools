@@ -70,7 +70,7 @@ else
   hpcarc_user_arg="-u $hpcarc_user"
 fi
 hpcarchive_pfx=${canesm_dump_hist_prefix}_${runid}_${year}_m${mon}_
-hpcarchive=`hpcarchive -p $hpcarchive_project $hpcarc_user_arg -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
+hpcarchive=`hpcarchive -p $hpcarchive_project $hpcarc_user_arg -L -x -s -c "^$hpcarchive_pfx" | grep $hpcarchive_pfx | head -1`
 if [ "$hpcarchive" = "" ] ; then
   echo "ERROR: no HPC archive is found with this prefix: $hpcarchive_pfx!"
   exit 1

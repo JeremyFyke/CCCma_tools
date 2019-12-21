@@ -57,11 +57,11 @@ else
   hpcarc_user_arg="-u $hpcarc_user"
 fi
 hpcarchive_pfx=${ncdf_uxxx}_${runid}_${previous_year}${previous_month}_${current_year}${current_month}_
-hpcarchive=`hpcarchive -p $hpcarchive_project $hpcarc_user_arg -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
+hpcarchive=`hpcarchive -p $hpcarchive_project $hpcarc_user_arg -L -x -s -c "^$hpcarchive_pfx" | grep $hpcarchive_pfx | head -1`
 if [ "$hpcarchive" = "" ] ; then
   # try a more general regex used for older runs
   hpcarchive_pfx=${ncdf_uxxx}_${runid}_${current_year}_
-  hpcarchive=`hpcarchive -p $hpcarchive_project $hpcarc_user_arg -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
+  hpcarchive=`hpcarchive -p $hpcarchive_project $hpcarc_user_arg -L -x -s -c "^$hpcarchive_pfx" | grep $hpcarchive_pfx | head -1`
   if [ "$hpcarchive" = "" ] ; then
     echo "ERROR: no HPC archive is found with this prefix: $hpcarchive_pfx!"
     exit 1
