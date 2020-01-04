@@ -91,6 +91,7 @@ fi
 outname=`basename ${output_script} .sh`
 
 echo "#!/bin/sh
+set -e
 startdate=\`date +%s\`
 pwd=\`pwd\`" > ${output_script}
 
