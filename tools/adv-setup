@@ -70,7 +70,7 @@ case $(uname -n|awk -F'.' '{print $1}' -) in
         export FE_TRUE_HOST_ALT=eccc-ppp3
         export RUNPATH_ROOT_ALT=/space/hall3/work/eccc/crd/ccrn
         ;;
-  *) echo "Invalid machine name $(uname -n|awk -F'.' '{print $1}' -), most be hare or brooks"
+  *) echo "Invalid machine name $(uname -n|awk -F'.' '{print $1}' -). It must be banting or daley."
      exit 1 ;;
 esac
 
