@@ -577,6 +577,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                 ,   'ccccomment'    : str(row['CCCma comment'])
 
                 ,   'cmor_logfile'  : cmor_logfile
+                ,   'production'    : production
                 }
 
                 if True:

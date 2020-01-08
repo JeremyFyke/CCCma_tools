@@ -645,6 +645,7 @@ def agcm_to_cmor(
 
     ,   strictfail_in   = False
     ,   cmor_logfile    = None
+    ,   production      = False
     ):
     '''Load ccc file (a data file in CCCma binary format) and save its data 
     as a CMOR-ized netcdf file.
@@ -668,6 +669,7 @@ def agcm_to_cmor(
     ccccomment : str
     strictfail_in : bool
     cmor_logfile : str
+    production : bool
     
     '''    
     
@@ -781,6 +783,16 @@ def agcm_to_cmor(
     # Identify the model. This is used to define model characteristics such as
     # spatial resolution and timestep.
     model = d_user_f['source_id']
+    if not production:
+        # A non-official run can have a source_id like CanESM5-${runid}.
+        # Assume that the model characteristics are those of CanESM5
+        # (or CanESM5-CanOE, although this doesn't matter since for the
+        # AGCM CanESM5-CanOE is the same as CanESM5).
+        if model.startswith('CanESM5-CanOE-'):
+            model = 'CanESM5-CanOE'
+        else:
+            model = 'CanESM5'
+        msg( 'For non-official run, assuming model = ' + model )
     assert model in d_model, 'Unknown model: ' + model
 
     d_levs_req2out = d_model[model]['resolution']['d_levs_req2out']
