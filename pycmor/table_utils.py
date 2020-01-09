@@ -361,7 +361,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         # check for variable specific inclusion/exclusion settings
         if not no_exclusions:
             # define identifiers that we include/exclude by
-            incl_excl_by = ['Experiment ID', 'Activity ID']
+            incl_excl_by = ['Experiment ID', 'Activity ID','Run ID']
 
             if row['Include only for'] and row['Include only for'].strip():
                 include_for = [ entry.strip() for entry in row['Include only for'].split(',') ]
@@ -577,6 +577,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                 ,   'ccccomment'    : str(row['CCCma comment'])
 
                 ,   'cmor_logfile'  : cmor_logfile
+                ,   'production'    : production
                 }
 
                 if True:

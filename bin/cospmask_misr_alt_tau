@@ -35,13 +35,13 @@ while [ $alt -le 16 ] ; do
   while [ $tau -le 7 ] ; do
    tau=`echo $tau | awk '{printf "%05d", $1}'`
    alt=`echo $alt | awk '{printf "%05d", $1}'`
-   n=`echo $tau $alt | awk '{printf "%02d", 16*($1-1) + $2}'`
+   n=`echo $alt $tau | awk '{printf "%02d", 7*($1-1) + $2}'`
    echo ${tau} ${alt} ${n}
    nf=`expr $nf + 1`
 
    # select the specific pressure level
     
-   echo "C*SELLEV     1    ${n}"|ccc sellev inp it 
+   echo "C*SELLEV     1   ${n}"|ccc sellev inp it 
 
 # division and masking
    div it sunl temp
@@ -74,6 +74,6 @@ rmerge subset2 $files2
 
 rmerge ${pfx}_${out} subset1 subset2
 
-release inp inp1 inp2  sunl subset1 subset2
+#release inp inp1 inp2  sunl subset1 subset2
 rm .ccc_cards ${files1} ${files2}
 

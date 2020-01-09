@@ -25,7 +25,7 @@ while [ $reff -le 6 ] ; do
   while [ $tau -le 7 ] ; do
    tau=`echo $tau | awk '{printf "%05d", $1}'`
    reff=`echo $reff | awk '{printf "%05d", $1}'`
-   n=`echo $tau $reff | awk '{printf "%02d", 6*($1-1) + $2}'`
+   n=`echo $reff $tau | awk '{printf "%02d", 7*($1-1) + $2}'`
    echo ${tau} ${reff} ${n}
 
    # select the specific pressure level
