@@ -27,10 +27,10 @@ NCCONV_DIR=$CWD                     # ncconv repo dir
 NCCONV_HASH=$(git rev-parse HEAD)   # hash of ncconv
 datef=$(date +"%Y-%m-%d %T")        # date
 case $(hostname) in                 # determine hall number
-    *ppp1* | cs1be* ) HALLN=1 ;;
-    *ppp2* | cs2be* ) HALLN=2 ;;
-    *ppp3* | cs3be* ) HALLN=3 ;;
-    *ppp4* | cs4be* ) HALLN=4 ;;
+    hpcr1-* | *ppp1* | cs1be* ) HALLN=1 ;;
+    hpcr2-* | *ppp2* | cs2be* ) HALLN=2 ;;
+    hpcr3-* | *ppp3* | cs3be* ) HALLN=3 ;;
+    hpcr4-* | *ppp4* | cs4be* ) HALLN=4 ;;
     * ) 
         echo "pycmor must be ran on an eccc ppp machine"
         exit 1 ;;
