@@ -7,7 +7,7 @@ ncout=/space/hall2/sitestore/eccc/crd/ccrn/users/cpd102/$runid/data/nc_output
 # For offline run, it should be the working directory of ncconv
 ncout=$RUNPATH/ncconv/netcdfconv/$runid
 
-threads=44
+threads=40
 #export OMP_NUM_THREADS=$threads
 
 # create job script and submit to batch queue

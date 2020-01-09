@@ -24,6 +24,9 @@ nccv_start=$(echo $expline|cut -d\| -f12|awk '{print $1}'|cut -c1-4)
    hpcuser=$(echo $expline|cut -d\| -f13|awk '{print $1}')
    hpcmach=$(echo $expline|cut -d\| -f14|awk '{print $1}')
 
+[[ $hpcmach == @(ppp1|hall1|ppp3|hall3) ]] && hpcmach=ppp3
+[[ $hpcmach == @(ppp2|hall2|ppp4|hall4) ]] && hpcmach=ppp4
+
 [[ $subid == none ]] || ripid=${subid}-${ripid}
 dircmip6=$mipera/$activity/CCCma/$modid/$expid/$ripid
 runinfo="RUNINFO: runid=$runid; mipera=$mipera; activity=$activity; modid=$modid; expid=$expid; ripid=$ripid"

@@ -7,8 +7,8 @@
 . tso.runinfo $@
 
 nccv_year=$((nccv_stop-nccv_start+1))
-# The maximum OMP threads can be used are 44 on each ppp node; The maximum memory per node is 256GB
-ompthreads=44
+# The maximum OMP threads can be used are 40 on each ppp node; The maximum memory per node is 256GB
+ompthreads=40
 
 [[ $nccv_year -lt $ompthreads ]] && ompthreads=$nccv_year
 memory=$((ompthreads*4))G
