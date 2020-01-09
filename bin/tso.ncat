@@ -11,10 +11,10 @@
 . $RUNPATH/ncconv/bin/tso.runinfo $@
 
 # limit the maximum output file size to 5GB
-maxsize=$((5*1024*1024*1024))   
+maxsize=$((8*1024*1024*1024))   
 
 cd $dirwrk00/$runid/$dircmip6
-[[ $ctablist ]] || ctablist=$(ls -I fx -I Ofx -I 3hr)    #todo: time stamp of 3hr are wrong
+[[ $ctablist ]] || ctablist=$(ls -I fx -I Ofx ) 
 
 for ctab in $ctablist; do
   case $ctab in
@@ -59,17 +59,31 @@ for ctab in $ctablist; do
          yr) nyr=1   ; mdh1=""              ; mdh2=""               ;;
         mon) nyr=12  ; mdh1="${mo1}"        ; mdh2="${mo2}"         ;;
         day) nyr=365 ; mdh1="${mo1}${dd1}"  ; mdh2="${mo2}${dd2}"   ;;
-        6hr) if [[ $var == @(ins|insv) ]]; then
-               nyr=1460; mdh1="${mo1}${dd1}0600"; mdh2="${mo1}${dd1}0000" 
-             else
+        6hr) if [[ $var == @(acculist) ]]; then
                nyr=1460; mdh1="${mo1}${dd1}0300"; mdh2="${mo2}${dd2}2100"
-             fi ;;
-        3hr) if [[ $var == @(ps|tos) ]]; then
-               nyr=2920; mdh1="${mo1}${dd1}0130"; mdh2="${mo2}${dd2}2230" 
+             elif [[ $var == ps ]]; then
+               nyr=1460; mdh1="${mo1}${dd1}0000"; mdh2="${mo2}${dd2}1800" 
              else
-               nyr=2920; mdh1="${mo1}${dd1}0430"; mdh2="${mo1}${dd1}0130"
+               nyr=1460; mdh1="${mo1}${dd1}0600"; mdh2="${mo1}${dd1}0000" 
+             fi ;;
+        3hr) if [[ $var == @(clt|hfls|hfss|mrro|prc|pr|prsn|rldscs|rlds|rlus|rsdscs|rsdsdiff|rsds|rsuscs|rsus|tos) ]]; then
+               nyr=2920; mdh1="${mo1}${dd1}0130"; mdh2="${mo2}${dd2}2230" 
+             elif [[ $var == ps ]]; then
+               nyr=2920; mdh1="${mo1}${dd1}0000"; mdh2="${mo2}${dd2}2100"
+             else
+               nyr=2920; mdh1="${mo1}${dd1}0300"; mdh2="${mo1}${dd1}0000"
              fi ;;
       esac
+
+      if [[ $ctab == CF3hr ]]; then
+        nyr=2920; mdh1="${mo1}${dd1}0300"; mdh2="${mo1}${dd1}0000"
+      elif [[ $ctab == E3hr ]]; then
+        nyr=2920; mdh1="${mo1}${dd1}0130"; mdh2="${mo2}${dd2}2230" 
+      elif [[ $ctab == 6hrPlevPt ]]; then
+        nyr=1460; mdh1="${mo1}${dd1}0000"; mdh2="${mo2}${dd2}1800" 
+      elif [[ $ctab == CFsubhr ]]; then
+        nyr=1460; mdh1="${mo1}${dd1}0000"; mdh2="${mo2}${dd2}1800" 
+      fi
 
       ##if [[ $hrvaris == inst ]]; then
       ##  case $freq in
@@ -121,7 +135,12 @@ for ctab in $ctablist; do
           fi
         fi
         # date3 is next file should have
-        date3=$((year2+1))${mdh1}
+        if [[ ${mdh2} == *01010000 ]]; then
+          date3=$((year2+0))${mdh1} 
+          #todo: this shifts stop_time to next year
+        else 
+          date3=$((year2+1))${mdh1}
+        fi
       done
 
       #-----------------------------------------
@@ -136,7 +155,8 @@ for ctab in $ctablist; do
       fi
 
       # following 3D Omon and daily variables are concatenated into 10 years chunks 
-      if [[ $ctab == *mon && $var == @(co3|co3abio|co3nat|co3satarag|co3satcalc|o2sat|ph|phabio|phnat|pathetao|prthetao|zooc|so|rsdo|dissicabio|talk|dissic|dissicnat|dissi14cabio|o2|no3|phyn|phyc|chl|thetao|agessc|sf6|obvfsq|cfc12|uo|umo|cfc11|pon|detoc|vo|vmo|wo|wmo) || \
+      if [[ $ctab == *mon && $var == @(co3|co3abio|co3nat|co3satarag|co3satcalc|o2sat|ph|phabio|phnat|pathetao|prthetao|zooc|so|rsdo|dissicabio|talk|dissic|dissicnat|dissi14cabio|o2|no3|phyn|phyc|chl|thetao|agessc|sf6|obvfsq|cfc12|uo|umo|cfc11|pon|detoc|vo|vmo|wo|wmo|zmicro|zmeso|graz|phydiat|chlmisc|bfe|phyfe|phymisc|calc|chldiat|nh4|dfe) || \
+
             $ctab == *day && $var == @(zg|ta|hur|hus|ua|va|wap|sos|sossq|tos|tossq) || $ctab == 6hrLev ]]; then
         maxyear=$maxyear3D
       else
@@ -148,54 +168,54 @@ for ctab in $ctablist; do
         maxfold="non"
       fi
 
-      #split files (if necessary)
-      typeset -Z4 yr1 yr2 yr3
-      yr1=$yrbeg
-      while [[ $yr1 -le $yrend ]]; do
-        fnamlist=""
-        if [[ $maxfold == "yes" ]]; then
-          remyear=$((yr1%maxyear))
-          yr2=$((yr1+maxyear-remyear))
-        else
-          yr2=$((yr1+maxyear-1))
-        fi
-
-        if [[ ${yr2} -ge $yrend ]]; then yr2=$yrend; fi
-
-        #time stamps of split files 
-        yr3=$((yr2+1))    #to ensure it has 4 digits. Don't touch!
-        if [[ -z $mdh1 || $mo1 -eq 01 && $mdh2 == *[03]0 ]]; then
-          date3=${yr2}${mdh2}
-          date4=${yr3}${mdh1}
-        else
-          date3=${yr2}${mdh2}
-          date4=${yr3}${mdh1}
-        fi
-
-        for fnam in $(ls ${fnamtype}*.nc); do
-          date1=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f1)
-          date2=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f2)
-          
-          if [[ $date3 -ge $date1 && $date3 -lt $date2 ]]; then
-            year1=$(echo $date1|cut -c1-4)
-
-            idx=$((yr2-year1+1))
-            idx=$((idx*nyr))
-
-            echo "Spliting ... $runid/$dircmip6/$ctab/$var/gn/$vers/$fnam"
-            fnam1=$(echo $fnam | sed "s/-${date2}/-${date3}/")
-            fnam2=$(echo $fnam | sed "s/_${date1}/_${date4}/")
-
-            # ncks is the command should be used to split nc files, but it will modify the meta data 
-            # ncea is the alternative to split nc file without modifying meta data.
-            # in the newer nco, ncea has been renamed as nces.
-            ncea -h -O -F -d time,1,$idx      $fnam $fnam1
-            ncea -h -O -F -d time,$((idx+1)), $fnam $fnam2
-            rm -f $fnam
-          fi
-        done
-        yr1=$yr3
-      done
+      ###      #split files (if necessary)
+      ###      typeset -Z4 yr1 yr2 yr3
+      ###      yr1=$yrbeg
+      ###      while [[ $yr1 -le $yrend ]]; do
+      ###        fnamlist=""
+      ###        if [[ $maxfold == "yes" ]]; then
+      ###          remyear=$((yr1%maxyear))
+      ###          yr2=$((yr1+maxyear-remyear))
+      ###        else
+      ###          yr2=$((yr1+maxyear-1))
+      ###        fi
+      ###
+      ###        if [[ ${yr2} -ge $yrend ]]; then yr2=$yrend; fi
+      ###
+      ###        #time stamps of split files 
+      ###        yr3=$((yr2+1))    #to ensure it has 4 digits. Don't touch!
+      ###        if [[ ${mdh2} == *01010000 ]]; then
+      ###          date3=${yr3}${mdh2}
+      ###          date4=${yr3}${mdh1}
+      ###        else
+      ###          date3=${yr2}${mdh2}
+      ###          date4=${yr3}${mdh1}
+      ###        fi
+      ###
+      ###        for fnam in $(ls ${fnamtype}*.nc); do
+      ###          date1=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f1)
+      ###          date2=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f2)
+      ###          
+      ###          if [[ $date3 -ge $date1 && $date3 -lt $date2 ]]; then
+      ###            year1=$(echo $date1|cut -c1-4)
+      ###
+      ###            idx=$((yr2-year1+1))
+      ###            idx=$((idx*nyr))
+      ###
+      ###            echo "Spliting ... $dircmip6/$ctab/$var/gn/$vers/$fnam"
+      ###            fnam1=$(echo $fnam | sed "s/-${date2}/-${date3}/")
+      ###            fnam2=$(echo $fnam | sed "s/_${date1}/_${date4}/")
+      ###
+      ###            # ncks is the command should be used to split nc files, but it will modify the meta data 
+      ###            # ncea is the alternative to split nc file without modifying meta data.
+      ###            # in the newer nco, ncea has been renamed as nces.
+      ###            ncea -h -O -F -d time,1,$idx      $fnam $fnam1
+      ###            ncea -h -O -F -d time,$((idx+1)), $fnam $fnam2
+      ###            rm -f $fnam
+      ###          fi
+      ###        done
+      ###        yr1=$yr3
+      ###      done
 
       #concatenate files
       yr1=$yrbeg
@@ -211,9 +231,9 @@ for ctab in $ctablist; do
 
         #time stamps of the chunk
         yr3=$((yr2+1))   #to ensure it has 4 digits. Don't touch!
-        if [[ $mo1 -eq 01 && $mdh2 == *[03]0 ]]; then
+        if [[ ${mdh2} == *01010000 ]]; then
           date3=${yr1}${mdh1} 
-          date4=${yr2}${mdh2}
+          date4=${yr3}${mdh2}
         else
           date3=${yr1}${mdh1} 
           date4=${yr2}${mdh2}
@@ -258,7 +278,11 @@ for ctab in $ctablist; do
               fi
             fi
 
+            if [[ ${mdh2} == *01010000 ]]; then
+              date3=$((year2+0))${mdh1} 
+            else 
             date3=$((year2+1))${mdh1}
+            fi
           done
  
           #construct output filename
