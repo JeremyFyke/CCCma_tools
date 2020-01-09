@@ -26,8 +26,8 @@ cd $dircmip6
 
 # Do not concatenate fixed tables
 # Sub-daily tables need to be tested for different time stamps
-for ctab in fx Ofx CFsubhr 6hrLev 3hr; do
-  ctablist=${ctablist// ${tab} / }
+for ctab in Ofx fx CFsubhr 6hrLev ; do
+  ctablist=$(echo ${ctablist} | sed "s/${ctab} / /")
 done
 
 # loop over all cmor tables
@@ -38,7 +38,7 @@ for ctab in $ctablist; do
 
   # loop over all variables and do the concatenation
   for var in $varslist ; do
-    (ncat.var $runid $ctab $var $ncout)&
+    (${CCRNSRC}/ncconv/bin/ncat.var $runid $ctab $var $ncout)&
   done
   varslist=""
 done
