@@ -100,7 +100,7 @@ rm -f tmp_dump_file_list
 cd $WRK_DIR
 
 # check size
-sizemin=500 # minimum archive size in MB
+sizemin=501 # minimum archive size in MB
 size=`du -sm $this_archive | cut -f1 -d$'\t' | cut -f1 -d$' '`
 echo size=${size}MB
 if [ $size -lt $sizemin ] ; then
