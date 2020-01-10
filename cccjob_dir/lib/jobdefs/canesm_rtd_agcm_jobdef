@@ -17,12 +17,13 @@ set -a
 
 #  * ............................ Condef Parameters ............................
 
- nextjob=on
  noprint=on
+ nextjob=on
+ debug=off
  keep_old_rtdiag=off
  rtd_xtrachem=on
  rtd_ssvars=off
-
+ 
 #  * ............................. Deck Definition .............................
 
 . rtdiag74.dk
