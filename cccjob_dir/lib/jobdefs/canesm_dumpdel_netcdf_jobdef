@@ -8,21 +8,15 @@ set -a
 
  runid="runid"; year="yyyy"; mon="mm";
  ncdf_uxxx="nc";
+ canesm_dump_ncdf_short_term="off";
 
   # These variables are set when the job string is created
+  #     Note: these seem to be altered/set by cccjob - ultimately, it would be better 
+  #           if these variables were something about chunk beggining/end
   previous_year=NotSet
   previous_month=NotSet
-
   current_year=NotSet
   current_month=NotSet
-
-  next_year=NotSet
-  next_month=NotSet
-
-  run_start_year=NotSet
-  run_start_month=NotSet
-  run_stop_year=NotSet
-  run_stop_month=NotSet
 
   # dump/del settings
   with_dump_nc=1; with_del_nc=1; keep_vartab_pairs=""
@@ -36,7 +30,6 @@ set -a
  noprint=on
  nextjob=on
  debug=off
- shortermdir_netcdf=off
  hpcarchive_checksum=off
 
 #  * ............................. Deck Definition .............................
@@ -44,7 +37,7 @@ jobname=dumpdel_${ncdf_uxxx}; time=$stime ; memory=$memory1
 .   comjcl.cdk
 cat > Execute_Script <<'end_of_script'
 # Archive and/or delete netcdf data in yearly chunks
-# Clint Seinen, November 2019
+# Clint Seinen, January 2020
 
 . ${CCRNSRC}/CanESM/CanDIAG/diag4/ncdumpdel.sh
 
