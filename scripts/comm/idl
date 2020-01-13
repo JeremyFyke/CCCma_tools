@@ -1,4 +1,4 @@
-#! /bin/ksh
+#! /bin/sh
  
 #    Oct 05/09 - F.Majaess (Revised for "idl" platform)
 #    Jun 08/04 - F.Majaess
@@ -21,6 +21,7 @@
 #ex  invoking "idl" on "idl","joule" or "pollux" local node.
 #ex  
 HOSTID=${HOSTID-`hostname | cut -d'.' -f1`}
+HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
 HOSTIDf=`echo $HOSTID | cut -c 1-3`
 if [ "$SITE_ID" = 'DrvlSC' ] ; then
  if [ -z "$ORDENV_SITE_PROFILE" ] ; then

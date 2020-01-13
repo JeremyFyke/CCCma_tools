@@ -36,6 +36,7 @@ prmtrl=${prmtrl=}
 eval "ntimes=${ntimes='10000'}" 
 eval "ri=${ri='600'}"
 HOSTID=${HOSTID:=`hostname`}
+HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
 LOGNAME=${LOGNAME:=`whoami`}
  
 #   ****   Task of the script...   ****
@@ -44,12 +45,14 @@ LOGNAME=${LOGNAME:=`whoami`}
  
 while [ $ntimes -gt 0 ] 
 do
-  eval "echo '\\n' ";
+  echo ""
 # eval "echo `date` \(`hostname`:`whoami`\) TERMINAL IN ROLLOUT MODE\; RI=$ri SEC. '\\n' " ;
-  eval "echo `date` \(${HOSTID}:${LOGNAME}\) TERMINAL IN ROLLOUT MODE\; RI=${ri} SEC. '\\n' " ;
+  # echo "`date` (${HOSTID}:${LOGNAME}) TERMINAL IN ROLLOUT MODE; RI=${ri} SEC." ; echo ''
+  echo "`date` - (${LOGNAME}@${HOSTID}) - TERMINAL IN ROLLOUT MODE; RI=${ri} SEC." ; echo ''
   if [ $ntimes -gt 1 ] ; then
     sleep $ri;
   fi
   ntimes=`expr $ntimes - 1`;
-  eval "echo '\\n' $ntimes '\\n' ";
+  # eval "echo '\\n' $ntimes '\\n' ";
+  echo " Decremented counter at $ntimes "
 done

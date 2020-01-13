@@ -90,6 +90,10 @@ if [ -n "$mscan" ] ; then
   mscan='eccc_ppp1'
  elif [ "$mscan" = 'p2' ] ; then
   mscan='eccc_ppp2'
+ elif [ "$mscan" = 'p3' ] ; then
+  mscan='eccc_ppp3'
+ elif [ "$mscan" = 'p4' ] ; then
+  mscan='eccc_ppp4'
  elif [ "$mscan" = 'mz' ] ; then
   mscan='mez'
  fi
@@ -214,7 +218,7 @@ if test "$repfile" = 'on' -o "$rep" = 'rep' ; then
  abort='abort' 
   exit 1
 fi
-HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
+HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3`
 if test \( "$besc" = 'on' -o "$mscan" = 'besc' \) ; then
  echo "" ; echo "" ; echo " taprsrv: Sorry, besc=on mode is not supported, please modify and resubmit " ; echo "" 
  abort='abort' 
@@ -254,10 +258,12 @@ if [ "$mscan" = 'cidsc03' ] ; then
 fi
 if [ "$besc" = 'on' -o "$mscan" = 'besc' ] ; then
  
-   HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
+   HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3`
    case $HOSTIDf in
     xc1) bemchn='hare' ;;
     xc2) bemchn='brooks' ;;
+    xc3) bemchn='banting' ;;
+    xc4) bemchn='daley' ;;
       *) echo " taprsrv: unsupported platform `hostname` !" && echo "" && abort='abort' && ( exit 2) ;;
    esac
    mscan='besc'
@@ -295,6 +301,10 @@ else
     bemchn='hare'
   elif [ "$HDNODE" = 'eccc-ppp2' ] ; then
     bemchn='brooks'
+  elif [ "$HDNODE" = 'eccc-ppp3' ] ; then
+    bemchn='banting'
+  elif [ "$HDNODE" = 'eccc-ppp4' ] ; then
+    bemchn='daley'
   else
    bemchn=${bemchn:-'cidsc03'}
   fi
@@ -312,12 +322,18 @@ else
   elif [ "$mscan" = 'brooks' ] ; then
    ssh brooks hostname >> /dev/null || echo 'Brooks seems unaccessible'
    bemchn="$mscan"
+  elif [ "$mscan" = 'banting' ] ; then
+   ssh banting hostname >> /dev/null || echo 'XC3 seems unaccessible'
+   bemchn="$mscan"
+  elif [ "$mscan" = 'daley' ] ; then
+   ssh daley hostname >> /dev/null || echo 'Daley seems unaccessible'
+   bemchn="$mscan"
   fi
   case $mscan in
     #hare|brooks|eccc-ppp1|eccc-ppp2|both|svvic|vic) : ;;
     #hare|brooks|eccc-ppp1|eccc-ppp2|both) : ;;
     #hare|brooks|eccc-ppp1|eccc-ppp2|both) : ;;
-     hare|brooks|eccc-ppp1|eccc-ppp2|both) : ;;
+     hare|brooks|daley|banting|eccc-ppp1|eccc-ppp2|eccc-ppp3|eccc-ppp4|both) : ;;
      *        ) echo "" && echo "" && echo " taprsrv: illegal destination $mscan setting!" && echo "" && abort='abort' && ( exit 2) ;;
   esac
 fi
@@ -389,7 +405,7 @@ if test  "$mode" = "write" -o "$mode" = "copy" -o "$mode" = 'convert'  ; then
 #fi &&
  # Forced safer settings: 
  mscan="$HDNODE" &&
- if test "$mscan" = 'eccc-ppp1' -o "$mscan" = 'eccc-ppp2' ; then
+ if test "$mscan" = 'eccc-ppp1' -o "$mscan" = 'eccc-ppp2' -o "$mscan" = 'eccc-ppp3' -o "$mscan" = 'eccc-ppp4' ; then
   :
  else
   echo " taprsrv: Error, invalid mscan=$mscan setting!" &&
@@ -457,11 +473,13 @@ if test  "$mode" = "write" -o "$mode" = "copy" -o "$mode" = 'convert'  ; then
 ## 
  Cache_sync_file="./.taprsrv_cache_sync_""`date -u '+%Y%j%H%M%S%s'`""_$$" &&
  export Cache_sync_file &&
- if [ "$HDNODE" = 'hare' -o "$HDNODE" = 'brooks' ] ; then 
-    HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3` &&
+ if [ "$HDNODE" = 'hare' -o "$HDNODE" = 'brooks' -o "$HDNODE" = 'banting' -o "$HDNODE" = 'daley' ] ; then 
+    HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3` &&
     case $HOSTIDf in
      xc1) bemchn2='hare' ;;
      xc2) bemchn2='brooks' ;;
+     xc3) bemchn2='banting' ;;
+     xc4) bemchn2='daley' ;;
        *) echo " taprsrv: unsupported platform `hostname` !" && echo "" && abort='abort' && ( exit 2) ;;
     esac
  fi &&
@@ -475,8 +493,8 @@ if test  "$mode" = "write" -o "$mode" = "copy" -o "$mode" = 'convert'  ; then
    set -x &&
   #if test "$4" = "saiph" -o "$4" = "maia" -o "$4" = "ftp1" ; then
   # if test "$4" = "saiph" -o "$4" = "maia" ; then
-   if test "$4" = "hare" -o "$4" = "brooks" -o "$4" = "ftp1" ; then
-    if test "$4" = "hare" -o "$4" = "brooks" ; then
+   if test "$4" = "hare" -o "$4" = "brooks" -o "$4" = "daley" -o "$4" = "banting" -o "$4" = "ftp1" ; then
+    if test "$4" = "hare" -o "$4" = "brooks" -o "$4" = "daley" -o "$4" = "banting" ; then
      Xpctsz=`fgrep "$2" .tbeflist | $AWK 'BEGIN { } { print \$5 ; } END {} '` &&
      Cwd=`pwd` &&
      scp -p -o NoneSwitch=yes $4:$3/$2 $Ufln &&
@@ -501,7 +519,7 @@ if test  "$mode" = "write" -o "$mode" = "copy" -o "$mode" = 'convert'  ; then
       fi
      fi
     else
-     if [ "$HDNODE" = 'hare' -o "$HDNODE" = 'brooks' ] ; then
+     if [ "$HDNODE" = 'hare' -o "$HDNODE" = 'brooks' -o "$HDNODE" = 'banting' -o "$HDNODE" = 'daley' ] ; then
       CmdLine="ssh ftp1.cccma.ec.gc.ca '""cd $3; ls -ldL $2""'" &&
       Xpctsz=`ssh $bemchn2 "$CmdLine" | tail -1 | $AWK 'BEGIN { } { print \$5 ; } END {} '` &&
       CwdLnx=`pwd` &&
@@ -582,7 +600,7 @@ if test  "$mode" = "write" -o "$mode" = "copy" -o "$mode" = 'convert'  ; then
 #
  getvicflist () {
   (\rm -f $3/.tvicflist $3/.vicflist || : ) &&
-  if [ "$HDNODE" = 'hare' -o "$HDNODE" = 'brooks' ] ; then
+  if [ "$HDNODE" = 'hare' -o "$HDNODE" = 'brooks' -o "$HDNODE" = 'banting' -o "$HDNODE" = 'daley' ] ; then
    CmdLine="ssh ftp1.cccma.ec.gc.ca '""cd $2 ; \ls -ldL $1"'.[0-9][0-9][0-9]'"'" &&
    ssh $bemchn2 "$CmdLine" > $3/.tvicflist 
   else
@@ -609,10 +627,20 @@ if test  "$mode" = "write" -o "$mode" = "copy" -o "$mode" = 'convert'  ; then
    echo "" && echo "  putfile: processing $Updn" &&
    Taperr_msg=" ===> Problem in accessing/transferring $lpdn data from disk!" &&
    set -x &&
-   HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3` &&
-   if [ "$OS" = 'Linux' ] ; then if [ "$HOSTIDf" = 'cs1' ] ; then FeTrgt='eccc-ppp1' ; else FeTrgt='eccc-ppp2' ; fi ; fi &&
+   HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3` &&
+   if [ "$OS" = 'Linux' ] ; then 
+    # if [ "$HOSTIDf" = 'cs1' ] ; then FeTrgt='eccc-ppp1' ; else FeTrgt='eccc-ppp2' ; fi ; 
+    case $HOSTIDf in
+     cs1) FeTrgt='eccc-ppp1' ;;
+     cs2) FeTrgt='eccc-ppp2' ;;
+     cs3) FeTrgt='eccc-ppp3' ;;
+     cs4) FeTrgt='eccc-ppp4' ;;
+       *) : ;;
+    esac 
+   fi &&
+
    case $mscan in
-    eccc-ppp1|eccc-ppp2|besc ) access $Updn $lpdn nocp || ( exit 1) ;;
+    eccc-ppp1|eccc-ppp2|eccc-ppp3|eccc-ppp4|besc ) access $Updn $lpdn nocp || ( exit 1) ;;
     both    ) getbeflist $pdn $BETmppath $Tmppath/$Tmpdir $bemchn && 
               getfeflist $pdn $DATAPATH $Tmppath/$Tmpdir && 
               xtrctx $pdn .feflist fepdn &&
@@ -640,7 +668,7 @@ if test  "$mode" = "write" -o "$mode" = "copy" -o "$mode" = 'convert'  ; then
  echo "" && echo "" && echo " taprsrv: $Tmppath/$Tmpdir temporay subdirectory created" && echo "" &&
 #
 # SX3.
- if test ! -f $Tmppath/$Tmpdir/.beflist -a "$mscan" != "besc" -a "$mscan" != "eccc-ppp1" -a "$mscan" != 'eccc-ppp2' -a "$mscan" != "vic" -a "$mscan" != "svvic" ; then
+ if test ! -f $Tmppath/$Tmpdir/.beflist -a "$mscan" != "besc" -a "$mscan" != "eccc-ppp1" -a "$mscan" != 'eccc-ppp2' -a "$mscan" != 'eccc-ppp3' -a "$mscan" != 'eccc-ppp4' -a "$mscan" != "vic" -a "$mscan" != "svvic" ; then
   ssh $bemchn "cd $BETmppath ; ls -1" | sed -n -e '/^.*\.[0-9][0-9][0-9] *$/p' > $Tmppath/$Tmpdir/.beflist
  fi &&
 # Victoria.

@@ -40,6 +40,14 @@
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
 
+ runmode=SPBC-AGCM
+ model_variant=p2
+
+# post-processing switch
+# with_post_processing = 1 means to post-process model output on frontend
+# with_post_processing = 0 means to run model only
+ with_post_processing=1
+
  # 3-node configuration (CanAM: 3 nodes, CanCPL - 1 node shared with AGCM)
  phys_node=3
  nproc_a=2
@@ -842,6 +850,8 @@ couplermod="00000";
    run_stop_year=NotSet
   run_stop_month=NotSet
 
+  run_start_time=NotSet
+   run_stop_time=NotSet
 
 ### condef ###
 

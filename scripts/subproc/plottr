@@ -408,6 +408,7 @@ fi
 ## if [ "$SITE_ID" = 'Dorval' -a \( "$HOSTHW" = 'SX-6' -o "$OS" = 'AIX' \) ] ; then
 if [ "$SITE_ID" = 'Dorval' -a "$OS" = 'Linux' ] ; then
  HOSTID=${HOSTID-`hostname | cut -d'.' -f1`}
+ HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
  case $HOSTID in
  # ale*) mdest='alef'      ;;
  ib3*) mdest='pollux' ;;

@@ -80,7 +80,7 @@
   fi
 
   jobname=mdelete
-  lopgm="lopgm"; stime="1800"; memory1="1500mb";
+  lopgm="lopgm"; stime="1800"; memory1="1gb";
 
   mdelete_bexfer=''
   bexfer="${mdelete_bexfer:off}"
@@ -204,7 +204,8 @@
   fi
 
   # Create a temporary file containing the file list
-  tmp_file_list="${JHOME:-$HOME}/.queue/mdelete_file_list_${runid}_${stamp}"
+# tmp_file_list="${JHOME:-$HOME}/.queue/mdelete_file_list_${runid}_${stamp}"
+  tmp_file_list="mdelete_file_list_${runid}_${stamp}"
   make_file_name_list $fopts --nomulti_list $tmp_file_list >>$error_out 2>&1 ||\
     bail "Problem in make_file_name_list"
   rm -f $error_out

@@ -129,10 +129,12 @@ mode=${mode='read'}
 cfs=${cfs='no'}
 if [ "$besc" = 'on' -o "$mscan" = 'besc' ] ; then
  
-   HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
+   HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3`
    case $HOSTIDf in
     xc1) bemchn='hare' ;;
     xc2) bemchn='brooks' ;;
+    xc3) bemchn='banting' ;;
+    xc4) bemchn='daley' ;;
       *) echo " taprlse: unsupported platform `hostname` !" && echo "" && abort='abort' && ( exit 2) ;;
    esac
    mscan='besc'
@@ -146,6 +148,10 @@ else
    bemchn='hare'
   elif [ "$Hall" = 'hall2' ] ; then
    bemchn='brooks'
+  elif [ "$Hall" = 'hall3' ] ; then
+   bemchn='banting'
+  elif [ "$Hall" = 'hall4' ] ; then
+   bemchn='daley'
   else
    bemchn=${bemchn:-'cidsc03'}
   fi
@@ -154,6 +160,10 @@ else
    ssh hare hostname >> /dev/null && : || echo 'Hare seems unaccessible'
   elif [ "$bemchn" = 'brooks' ] ; then
    ssh brooks hostname >> /dev/null && : || echo 'Brooks seems unaccessible'
+  elif [ "$bemchn" = 'banting' ] ; then
+   ssh banting hostname >> /dev/null && : || echo 'Brooks seems unaccessible'
+  elif [ "$bemchn" = 'daley' ] ; then
+   ssh daley hostname >> /dev/null && : || echo 'Brooks seems unaccessible'
   fi
   mscan=${mscan=${bemchn}}
   mscan=`echo $mscan | tr '[A-Z]' '[a-z]'` ;
@@ -161,16 +171,22 @@ else
    mscan='eccc-ppp1'
   elif [ "$mscan" = 'pp2' ] ; then
    mscan='eccc-ppp2'
+  elif [ "$mscan" = 'pp3' ] ; then
+   mscan='eccc-ppp3'
+  elif [ "$mscan" = 'pp4' ] ; then
+   mscan='eccc-ppp4'
   fi
   case $mscan in
-     hare|brooks|eccc-ppp1|eccc-ppp2) : ;;
+     hare|brooks|banting|daley|eccc-ppp1|eccc-ppp2|eccc-ppp3|eccc-ppp4) : ;;
      *        ) echo "" && echo "" && echo " taprlse: illegal destination $mscan setting!" && echo "" && abort='abort' && ( exit 2) ;;
   esac
 fi
 case $bemchn in
   hare) Mdest='hr';;
   brooks) Mdest='br';;
-   * ) Mdest='x3';;
+  daley) Mdest='dy';;
+  banting) Mdest='ba';;
+   * ) Mdest='ba';;
 esac
 #
 vmode=${vmode='644'}
@@ -383,14 +399,14 @@ woof
     \rm -rf $Tmppath/$Tmpdir  && echo "" && echo "" && echo " taprlse: $Tmppath/$Tmpdir removed " && echo " " 
   else
    case $mscan in
-    hare|brooks|both) TrnPrfx=lnx2be &&
+    hare|brooks|banting|daley|both) TrnPrfx=lnx2be &&
                          echo "" && echo "" && echo " taprlse: $TrnPrfx $Mdest noqsub=yes nooffsv=no rmv=yes $Tfil_grpname tarpath=$Tmppath target=$Tmpdir " && echo "" \
                 && $TrnPrfx $Mdest noqsub=yes nooffsv=no rmv=yes $Tfil_grpname tarpath=$Tmppath target=$Tmpdir \
                 && : ;;
     svvic|vic) TrnPrfx=lnx2vic &&
     echo "" && echo "" && echo " taprlse: $TrnPrfx nooffsv=no rmv=yes $rmtdespath tarpath=$Tmppath time=$time target=$Tmpdir " && echo "" \
                 && $TrnPrfx nooffsv=no rmv=yes $rmtdespath tarpath=$Tmppath time=$time target=$Tmpdir ;;
-    eccc-ppp1|eccc-ppp2)  \rm -rf $Tmppath/$Tmpdir  && echo "" && echo "" && echo " taprlse: $Tmppath/$Tmpdir removed " && echo " " ;;
+    eccc-ppp1|eccc-ppp2|eccc-ppp3|eccc-ppp4)  \rm -rf $Tmppath/$Tmpdir  && echo "" && echo "" && echo " taprlse: $Tmppath/$Tmpdir removed " && echo " " ;;
     *        ) echo "" && echo "" && echo " taprlse: illegal destination $mscan " && echo "" && abort='abort' && ( exit 2) ;;
    esac
   fi

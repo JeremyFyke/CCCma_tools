@@ -184,6 +184,7 @@ export LC_TIME
 #  * Set the defaults.
 
 HOSTID=${HOSTID:=`hostname| cut -d'.' -f1 `}
+HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
 user=${user:=$USER}
 if [ -n "$user" ] ; then
  Lgname=`echo $user | tr '[A-Z]' '[a-z]'`
