@@ -369,7 +369,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                 # If none of this run's "incl_excl_by" values are contained in this column, skip it.
                 if all([ not expdict[runid][idntfr] in include_for for idntfr in incl_excl_by]):
                     logtxt  = "'Include only' clause found for {} in {} variable table,\n ".format(var,cmor_table)
-                    logtxt += "and the experiment/activity ID for {} isn't included in the given list.. skipping conversion\n\n".format(runid)
+                    logtxt += "and the experiment/activity/Run ID for {} isn't included in the given list.. skipping conversion\n\n".format(runid)
                     pycmor_logfile.write(logtxt)
                     continue
 
@@ -379,7 +379,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                 # If any of this run's "incl_excl_by" values are contained in this column, skip it.
                 if any([expdict[runid][idntfr] in exclude_for for idntfr in incl_excl_by]):
                     logtxt  = "'Exclude for experiments' clause found for {} in {} variable table,\n".format(var,cmor_table)
-                    logtxt += "and experiment/activity ID for {} found in given list.. skipping conversion \n\n".format(runid)
+                    logtxt += "and experiment/activity/Run ID for {} found in given list.. skipping conversion \n\n".format(runid)
                     pycmor_logfile.write(logtxt)
                     continue
 
