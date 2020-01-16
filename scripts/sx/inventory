@@ -40,26 +40,24 @@
 #pr  
 #pr    PRIMARY
 #pr   
-#pr      Note: One of 'ha/sp/po/ca/mz/hr/br/p1/p2'  in Dorval.
+#pr      Note: One of 'hr/br/dy/ba/p1/p2/p3/p4'  in Dorval.
 #pr            In Victoria, default destination: "$HOSTID"  for Linux.
-#pr
-#pr          ha = to target job to IBM (hadar).
-#pr
-#pr          sp = to target job to IBM (spica).
-#pr
-#pr          po = to target job to Linux (pollux).
-#pr
-#pr          ca = to target job to Linux (castor).
-#pr
-#pr          mz = to target job to Linux (mez).
 #pr
 #pr          hr = to target job to Linux (hare).
 #pr
 #pr          br = to target job to Linux (brooks).
 #pr
+#pr          dy = to target job to Linux (daley).
+#pr
+#pr          ba = to target job to Linux (banting).
+#pr
 #pr          p1 = to target job to Linux (ppp1).
 #pr
 #pr          p2 = to target job to Linux (ppp2).
+#pr
+#pr          p3 = to target job to Linux (ppp3).
+#pr
+#pr          p4 = to target job to Linux (ppp4).
 #pr
 #pr  
 #pr      time   = time limit for job on the back end in seconds (=60)
@@ -72,16 +70,16 @@
  
 #ex  EXAMPLE: 
 #ex  
-#ex  inventory filex ha ed=3
+#ex  inventory filex br ed=3
 #ex  
 #ex  The above example generates a ggstat of the file "filex.003" on 
-#ex  the official data directory on MAIA.
+#ex  the official data directory on Brooks.
 #ex  
-#ex  inventory filey po path='\$RTEXTBLS/lopgmhr'
+#ex  inventory filey p1 path='\$RTEXTBLS/lopgmhr'
 #ex  
 #ex  The above example generates a ggstat of the highest edition of file 
 #ex  "filey" on the official data directory using the ggstat executable
-#ex   in $RTEXTBLS/lopgmhr on pollux.
+#ex   in $RTEXTBLS/lopgmhr on ppp1.
 
 #  * Obtain any specified option. 
 
@@ -93,13 +91,12 @@ do
     ed=*) ed=`expr $arg : 'ed=\([0-9]*\)'`   ;;
       hr) mdest=${mdest:='hare'}       ;;
       br) mdest=${mdest:='brooks'}       ;;
+      dy) mdest=${mdest:='daley'}       ;;
+      ba) mdest=${mdest:='banting'}       ;;
       p1) mdest=${mdest:='ppp1'}       ;;
       p2) mdest=${mdest:='ppp2'}       ;;
-      ha) mdest=${mdest:='hadar'}       ;;
-      sp) mdest=${mdest:='spica'}       ;;
-      po) mdest=${mdest:='pollux'}           ;;
-      ca) mdest=${mdest:='castor'}                       ;;
-      mz) mdest=${mdest:='mez'}                          ;;
+      p3) mdest=${mdest:='ppp3'}       ;;
+      p4) mdest=${mdest:='ppp4'}       ;;
     mamccc) mdest=${mdest:='mamccc'}         ;;
     odin) mdest=${mdest:='odin'}             ;;
     climate) mdest=${mdest:='climate'}       ;;
@@ -147,13 +144,17 @@ do
        *) echo "illegal destination ! " ;;
   esac
  elif [ "$SITE_ID" = 'Drvlsc' ] ; then
-  echo "please enter a destination; hr/br/p1/p2: > \\c"
+  echo "please enter a destination; hr/br/dy/ba/p1/p2/p3/p4: > \\c"
   read tmdest
   case $tmdest in
       hr) mdest='hare'                 ;;
       br) mdest='brooks'                 ;;
+      dy) mdest='daley'                 ;;
+      ba) mdest='banting'                 ;;
       p1) mdest='ppp1'                ;;
       p2) mdest='ppp2'                ;;
+      p3) mdest='ppp3'                ;;
+      p4) mdest='ppp4'                ;;
        *) echo "illegal destination ! " ;;
   esac
  elif [ "$SITE_ID" = 'Downsview' ] ; then
@@ -185,20 +186,18 @@ if [ "$mdest" = 'hare' ] ; then
   outdest=$OUTPUTQ/inv_${file}.hr.$$
 elif [ "$mdest" = 'brooks' ] ; then
   outdest=$OUTPUTQ/inv_${file}.br.$$
+elif [ "$mdest" = 'banting' ] ; then
+  outdest=$OUTPUTQ/inv_${file}.ba.$$
+elif [ "$mdest" = 'daley' ] ; then
+  outdest=$OUTPUTQ/inv_${file}.dy.$$
 elif [ "$mdest" = 'ppp1' ] ; then
   outdest=$OUTPUTQ/inv_${file}.p1.$$
 elif [ "$mdest" = 'ppp2' ] ; then
   outdest=$OUTPUTQ/inv_${file}.p2.$$
-elif [ "$mdest" = 'hadar' ] ; then
-  outdest=$OUTPUTQ/inv_${file}.ha.$$
-elif [ "$mdest" = 'spica' ] ; then
-  outdest=$OUTPUTQ/inv_${file}.sp.$$
-elif [ "$mdest" = 'pollux' ] ; then
-  outdest=$OUTPUTQ/inv_${file}.po.$$
-elif [ "$mdest" = 'castor' ] ; then
-  outdest=$OUTPUTQ/inv_${file}.ca.$$
-elif [ "$mdest" = 'mez' ] ; then
-  outdest=$OUTPUTQ/inv_${file}.mz.$$
+elif [ "$mdest" = 'ppp3' ] ; then
+  outdest=$OUTPUTQ/inv_${file}.p3.$$
+elif [ "$mdest" = 'ppp4' ] ; then
+  outdest=$OUTPUTQ/inv_${file}.p4.$$
 else
   outdest=$OUTPUTQ/inv_${file}.$$
 fi

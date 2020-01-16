@@ -13,10 +13,10 @@ set -a
  phys_nodex=1
  nnodex=1
  nprocx=$months_gcm
- memory_nproc=`expr $nprocx \* 6000`
+ memory_nproc=`expr $nprocx \* 6`
 
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
- lopgm="lopgm"; stime="7200"; memory1="${memory_nproc}mb";
+ lopgm="lopgm"; stime="7200"; memory1="${memory_nproc}gb";
 
 #  * ............................ Condef Parameters ............................
 

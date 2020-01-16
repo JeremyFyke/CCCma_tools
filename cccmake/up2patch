@@ -70,6 +70,10 @@ if ($host =~ /^lx/) {
   $mach_name = "hare";
 } elsif ( $host =~ /^(xc2)/ ) {
   $mach_name = "brooks";
+} elsif ( $host =~ /^(xc3)/ ) {
+  $mach_name = "banting";
+} elsif ( $host =~ /^(xc4)/ ) {
+  $mach_name = "daley";
 } else {
   die "** EE ** Unrecognized host $host\n";
 }

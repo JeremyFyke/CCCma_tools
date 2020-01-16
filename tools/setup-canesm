@@ -28,7 +28,7 @@
 #   cmip=run_type ...run_type is type of the run (1 for production, 0 for development). Defaults to 0.
 #                    "cmip" setting is propagated into "production" variable in canesm.cfg file.
 #                    The effect of "cmip=1" is to alter DATAPATH_DB setting to target "cmip6" subset instead of the default database
-#                    for runs on Hare/Brooks. 
+#                    for runs on Hare/Brooks/Banting/Daley. 
 #   srclnk=path   ...for ensembles, softlink to CCRNSRC code, rather than cloning individual repositories. NOT RECOMMENDED.
 #   diagff_sfx=SFX  ...specify this to setup a diagnostics only directory, to do "diagnostics from the future" for an existing run. SFX
 #                    will be used to name the directory and some path locations, and a unique config directory/branch.

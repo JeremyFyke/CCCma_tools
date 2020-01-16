@@ -23,6 +23,19 @@ if [ -z "$CANESM_SRCLNK" ]; then
     [ -z "$TMP_ROOT" ] && bail "adv-setup: TMP_ROOT not inherited" 
 fi
 
+# # check that this is actually an official CMIP run
+# if (( CANESM_CMIP == 1 )); then
+#     echo "CANESM_CMIP set to 1!"
+#     echo "THIS OPTION SHOULD ONLY BE USED FOR OFFICIAL CMIP RUNS!"
+#     read -p "Is this actually an official run? y/[n] " -n 1 -r
+#     echo
+#     if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
+#         echo "Run setup-canesm without cmip=1! It should not be used for development."
+#         rm -rf $TMP_ROOT
+#         exit 1
+#     fi
+# fi
+
 # Machine dependent path structure
 case $(uname -n|awk -F'.' '{print $1}' -) in
   xc1*) # hare
@@ -41,7 +54,23 @@ case $(uname -n|awk -F'.' '{print $1}' -) in
         export FE_TRUE_HOST_ALT=eccc-ppp1
         export RUNPATH_ROOT_ALT=/space/hall1/work/eccc/crd/ccrn
         ;;
-  *) echo "Invalid machine name $(uname -n|awk -F'.' '{print $1}' -), most be hare or brooks"
+  xc3*) # banting
+        export TRUE_HOST=banting
+        export FE_TRUE_HOST=eccc-ppp3
+        export RUNPATH_ROOT=/space/hall3/work/eccc/crd/ccrn
+        export TRUE_HOST_ALT=daley
+        export FE_TRUE_HOST_ALT=eccc-ppp4
+        export RUNPATH_ROOT_ALT=/space/hall4/work/eccc/crd/ccrn
+        ;;
+  xc4*) # daley
+        export TRUE_HOST=daley
+        export FE_TRUE_HOST=eccc-ppp4
+        export RUNPATH_ROOT=/space/hall4/work/eccc/crd/ccrn
+        export TRUE_HOST_ALT=banting
+        export FE_TRUE_HOST_ALT=eccc-ppp3
+        export RUNPATH_ROOT_ALT=/space/hall3/work/eccc/crd/ccrn
+        ;;
+  *) echo "Invalid machine name $(uname -n|awk -F'.' '{print $1}' -). It must be banting or daley."
      exit 1 ;;
 esac
 
@@ -285,7 +314,7 @@ esac
 [ -s ${CANESM_CONFIG_PATH}/cppdefs     ] && rm -f ${WRK_DIR}/cppdir_${CANESM_RUNID}   && ln -sf ${CANESM_CONFIG_PATH}/cppdefs     ${WRK_DIR}/cppdir_${CANESM_RUNID}  || bail "Could not extract ccpdefs"
 [ -s ${JOBDEF_PATH}/${CANESM_basefile} ] && rm -f ${WRK_DIR}/basefile_${CANESM_RUNID} && ln -sf ${JOBDEF_PATH}/${CANESM_basefile} ${WRK_DIR}/basefile_${CANESM_RUNID} || bail "Could not extract basefile"
 
-[ -s ${CONFIG_PATH}/COMMON/make_merged_diag_deck ] && cp ${CONFIG_PATH}/COMMON/make_merged_diag_deck ${WRK_DIR}/make_merged_diag_deck          || bail "Could not extract make_merged_diag_deck"
+[ -s ${CONFIG_PATH}/COMMON/make_merged_diag_script ] && cp ${CONFIG_PATH}/COMMON/make_merged_diag_script ${WRK_DIR}/make_merged_diag_script    || bail "Could not extract make_merged_diag_script"
 [ -s ${CONFIG_PATH}/COMMON/plotmix_job           ] && cp ${CONFIG_PATH}/COMMON/plotmix_job           ${WRK_DIR}/plotmix_job_${CANESM_RUNID}    || bail "Could not extract plotmix_job"
 [ -s ${CONFIG_PATH}/COMMON/PHYS_PARM             ] && cp ${CONFIG_PATH}/COMMON/PHYS_PARM             ${WRK_DIR}/PHYS_PARM_${CANESM_RUNID}      || bail "Could not extract PHYS_PARM"
 [ -s ${CONFIG_PATH}/COMMON/INLINE_DIAG_NL        ] && cp ${CONFIG_PATH}/COMMON/INLINE_DIAG_NL        ${WRK_DIR}/INLINE_DIAG_NL_${CANESM_RUNID} || bail "Could not extract INLINE_DIAG_NL"
@@ -310,11 +339,6 @@ sed -i "s:nemo_repo=.*:nemo_repo=${CCRNSRC}/CanESM/CanNEMO/:g" ${WRK_DIR}/canesm
 sed -i "s:cancpl_repo=.*:cancpl_repo=${CCRNSRC}/CanESM/CanCPL/:g" ${WRK_DIR}/canesm.cfg
 ## Enable the next line to propagate $CANESM_CMIP into "production" setting in ${WRK_DIR}/canesm.cfg
 sed -i "s/^production=.*/production=${CANESM_CMIP}/g" ${WRK_DIR}/canesm.cfg
-if (( CANESM_CMIP == 0 )) ; then
-    # handle defaults for non-cmip runs
-    sed -i "s/^override_activity_id=.*\#/override_activity_id=\"CCCma\" \#/" ${WRK_DIR}/canesm.cfg
-    sed -i "s/^override_source_id=.*\#/override_source_id=\"CanESM5-${runid}\" \#/" ${WRK_DIR}/canesm.cfg
-fi
 
 # in plotmix_job
 sed -i -e "s/runid=runid;/runid=${CANESM_RUNID};/" -e "s/username=username;/username=$NAME;/" -e "s/user=USER;/user=$USER;/" ${WRK_DIR}/plotmix_job_${CANESM_RUNID}
@@ -326,8 +350,9 @@ ln -s $CCRNSRC/post_jobs $WRK_DIR/post_jobs
 
 # Link in environment files
 #ln -sf $CCRNSRC/generic/env_setup_file ${WRK_DIR}/BE_env_setup_file
-rm -f ${WRK_DIR}/CanESM_source_link
+rm -f ${WRK_DIR}/CanESM_source_link ${WRK_DIR}/bin_link
 ln -s $CCRNSRC/CanESM ${WRK_DIR}/CanESM_source_link
+ln -s $CCRNSRC/bin    ${WRK_DIR}/bin_link
 
 ########################################################################
 # 8. Wrap-up 
@@ -377,7 +402,7 @@ fi
 
 ### Define config files and initiate repo, hard copying in the files from the WRK_DIR
 config_repo=".config-repo"
-config_files="canesm.cfg make_*_${CANESM_RUNID} make_merged_diag_deck compile_${CANESM_RUNID} save_restart_files_${CANESM_RUNID} tapeload_rs_${CANESM_RUNID}"
+config_files="canesm.cfg make_*_${CANESM_RUNID} make_merged_diag_script compile_${CANESM_RUNID} save_restart_files_${CANESM_RUNID} tapeload_rs_${CANESM_RUNID}"
 
 # clean old one if necessary and create new config repo
 [ -d $config_repo ] && rm -rf $config_repo

@@ -20,7 +20,7 @@ set -a
  nemoval_pltyml=""
  
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}";
- lopgm="lopgm"; stime="3600"; memory1="8000mb";
+ lopgm="lopgm"; stime="3600"; memory1="8gb";
 
 #  * ............................ Condef Parameters ............................
 
@@ -412,8 +412,12 @@ cat >local_defs << 'end_local_defs'
   case $this_mach in
              xc1*) this_mach=hare;   ROUTE_SSH='ssh hare'  ;;
              xc2*) this_mach=brooks; ROUTE_SSH='ssh brooks'  ;;
+             xc3*) this_mach=banting; ROUTE_SSH='ssh banting'  ;;
+             xc4*) this_mach=daley; ROUTE_SSH='ssh daley'  ;;
       eccc1-ppp1*) this_mach=ppp1;   ROUTE_SSH='ssh ppp1'  ;;
       eccc1-ppp2*) this_mach=ppp2;   ROUTE_SSH='ssh ppp2'  ;;
+      hpcr3*|cs3*|ppp3*|eccc*-ppp3*) this_mach=ppp3;   ROUTE_SSH='ssh ppp3'  ;;
+      hpcr4*|cs4*|ppp4*|eccc*-ppp4*) this_mach=ppp4;   ROUTE_SSH='ssh ppp4'  ;;
      ib3*) this_mach=pollux; ROUTE_SSH='ssh pollux' ;;
    joule*) this_mach=joule;  ROUTE_SSH='ssh joule'  ;;
   esac
@@ -436,6 +440,12 @@ cat >local_defs << 'end_local_defs'
             ;;
       cs2*|ppp2*|eccc*-ppp2*) # ppp2
             rtd_staging_dir=/space/hall2/sitestore/eccc/crd/rtdfiles_nemo
+            ;;
+      hpcr3*|cs3*|ppp3*|eccc*-ppp3*) # ppp3
+            rtd_staging_dir=/space/hall3/sitestore/eccc/crd/rtdfiles_nemo
+            ;;
+      hpcr4*|cs4*|ppp4*|eccc*-ppp4*) # ppp4
+            rtd_staging_dir=/space/hall4/sitestore/eccc/crd/rtdfiles_nemo
             ;;
         *) rtd_staging_dir=/space/hall1/sitestore/eccc/crd/rtdfiles_nemo
             ;;

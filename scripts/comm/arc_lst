@@ -267,8 +267,8 @@ fi
 offcl="$masterdir"
 full=${full:='no'}
 own=${own:='no'}
-if [ "$SITE_ID" = 'DrvlSC' -a "$OS" = 'Linux' -a -s '/home/scrd101/bin/gnufind' ] ; then
- FiNd='/home/scrd101/bin/gnufind'
+if [ "$SITE_ID" = 'DrvlSC' -a "$OS" = 'Linux' -a -s /home/scrd101/bin/gnufind ] ; then
+ eval FiNd='/home/scrd101/bin/gnufind'
 elif [ "$SITE_ID" = 'Dorval' -a "$OS" = 'Linux' -a -s '/users/tor/acrn/src/bin_linux/gnufind' ] ; then
  FiNd='/users/tor/acrn/src/bin_linux/gnufind'
 else
@@ -288,6 +288,7 @@ fi
 # * Set default target path:
 if [ "$SITE_ID" = 'DrvlSC' ] ; then
  ARCDIR=${ARCDIR:-"/home/scrd101/arc_dir"}
+ eval ARCDIR="$ARCDIR"
 elif [ "$SITE_ID" = 'Dorval' ] ; then
  ARCDIR=${ARCDIR:-"/users/tor/acrn/src/arc_dir"}
 else

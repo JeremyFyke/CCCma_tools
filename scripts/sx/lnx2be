@@ -43,11 +43,15 @@
 #pr    PRIMARY
 #pr
 #pr
-#pr      Note: One of 'hr' or 'br' is to be specified.
+#pr      Note: One of 'hr/br/dy/ba' is to be specified.
 #pr
 #pr    hare/hr  = to target job to hare.
 #pr
 #pr   brooks/br = to target job to brooks.
+#pr
+#pr   banting/ba = to target job to banting.
+#pr
+#pr   daley/dy = to target job to daley.
 #pr
 #pr      tarpath= subdirectory in which "target" data is residing 
 #pr               on front-end machine (=$RUNPATH).
@@ -94,7 +98,8 @@
 # set -x 
 OS=${OS:-`uname -s`}
 HOSTID=${HOSTID-`hostname | cut -d'.' -f1`}
-HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
+HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
+HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3`
 
 unset mdest Tdefq
  
@@ -129,6 +134,8 @@ if [ $# -gt 0 ] ; then
  
       hr) mdest=${mdest:='hare'}      ;;
       br) mdest=${mdest:='brooks'}      ;;
+      dy) mdest=${mdest:='daley'}      ;;
+      ba) mdest=${mdest:='banting'}      ;;
  
 #   * anything else case skip...
  
@@ -235,7 +242,7 @@ done
 
 while [ -z "$mdest" ]
 do
-  echo "please enter a destination; hr/br: > \\c"
+  echo "please enter a destination; hr/br/dy/ba: > \\c"
   read tmdest
   case $tmdest in
 ##     sx) mdest='sx'                   ;;
@@ -243,6 +250,8 @@ do
 #          mdest='hiru'                 ;;
       hr) mdest='hare'                 ;;
       br) mdest='brooks'                 ;;
+      dy) mdest='daley'                 ;;
+      ba) mdest='banting'                 ;;
        *) echo "illegal destination ! " ;;
   esac
 done
@@ -251,6 +260,10 @@ if [ "$mdest" = 'hare' ] ; then
   mext='hr'
 elif [ "$mdest" = 'brooks' ] ; then
   mext='br'
+elif [ "$mdest" = 'daley' ] ; then
+  mext='dy'
+elif [ "$mdest" = 'banting' ] ; then
+  mext='ba'
 else
   mext='sss'
 fi
@@ -275,6 +288,10 @@ if [ -z "$despath" -a "$mdest" = 'brooks' ] ; then
  BERUNPATH=`echo $RUNPATH | sed -e 's/\/hall1\//\/hall2\//' | sed -e 's/\/sitestore\//\/work\//'`
 elif [ -z "$despath" -a "$mdest" = 'hadar' ] ; then
  BERUNPATH=`echo $RUNPATH | sed -e 's/\/hall2\//\/hall1\//' | sed -e 's/\/sitestore\//\/work\//'`
+elif [ -z "$despath" -a "$mdest" = 'daley' ] ; then
+ BERUNPATH=`echo $RUNPATH | sed -e 's/\/hall.\//\/hall4\//' | sed -e 's/\/sitestore\//\/work\//'`
+elif [ -z "$despath" -a "$mdest" = 'banting] ; then
+ BERUNPATH=`echo $RUNPATH | sed -e 's/\/hall.\//\/hall3\//' | sed -e 's/\/sitestore\//\/work\//'`
 fi
 eval "rmv=${rmv='no'}"
 eval "addhed=${addhed='no'}"
@@ -325,15 +342,23 @@ SStrgt=`echo $tarpath | sed -n -e 's/^\/space\/.*\/sitestore\/.*$/yes/p'`
 SStrgt=${SStrgt:-'no'}
  
 Mainfrm=${HOSTID:=`hostname`}
-HOSTIDf=`echo $Mainfrm | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
+HOSTIDf=`echo $Mainfrm | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3`
 if [ "$HOSTIDf" = 'cs1' ] ; then
  Mainfrm='eccc-ppp1'
 elif [ "$HOSTIDf" = 'cs2' ] ; then
  Mainfrm='eccc-ppp2'
+elif [ "$HOSTIDf" = 'cs3' ] ; then
+ Mainfrm='eccc-ppp3'
+elif [ "$HOSTIDf" = 'cs4' ] ; then
+ Mainfrm='eccc-ppp4'
 elif [ "$HOSTIDf" = 'xc1' ] ; then
  Mainfrm='hare'
 elif [ "$HOSTIDf" = 'xc2' ] ; then
  Mainfrm='brooks'
+elif [ "$HOSTIDf" = 'xc3' ] ; then
+ Mainfrm='banting'
+elif [ "$HOSTIDf" = 'xc4' ] ; then
+ Mainfrm='daley'
 fi
 Outq=$OUTPUTQ
 
@@ -409,7 +434,7 @@ fi
  
 # set -x
 # set -v
-if [ "$HDNODE" = 'hare' -o "$HDNODE" = 'brooks' ] ; then
+if [ "$HDNODE" = 'hare' -o "$HDNODE" = 'brooks' -o "$HDNODE" = 'daley' -o "$HDNODE" = 'banting' ] ; then
  fexfer='' ; export fexfer
  bexber='on' ; export bexber 
 else

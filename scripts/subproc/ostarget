@@ -218,10 +218,12 @@ fi
 if [ -n "$OsTrgt_OS" ] ; then
  if [ "$SITE_ID" = 'DrvlSC' ] ; then
   HOSTID=${HOSTID:-`hostname | cut -d'.' -f1 `}
+  HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
   ClstrTyp=''
   case ${HOSTID} in
-         xc1*|xc2*) ClstrTyp='xc_'     ;;
+         xc1*|xc2*|xc3*|xc4*) ClstrTyp='xc_'     ;;
         #pp1*|pp2*) ClstrTyp='ppp_'    ;;
+        ppp*|eccc*-ppp*|cs*|hpcr*) ClstrTyp='ppp_'    ;;
          usr-svc-sci-cnt*|gpsc-*) ClstrTyp='gpsc_'  ;;
             *) : ;;
   esac

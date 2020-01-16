@@ -6,8 +6,9 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid="runid"; year="yyyy"; mon="mm"; run_start_year="yyy";run_start_month="mm";
+ runid="runid"; year="yyyy"; mon="mm";
  diag_uxxx="dc"; canesm_dump_diag_suffix_list="" ;
+ canesm_dump_diag_short_term="off";
 
   # These variables are set when the job string is created
   previous_year=NotSet
@@ -26,31 +27,30 @@ set -a
 
  crawork="crawork";
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
- lopgm="lopgm"; stime="10800"; memory1="4096mb";
+ lopgm="lopgm"; stime="10800"; memory1="4gb";
 
 #  * ............................ Condef Parameters ............................
 
  noprint=on
  nextjob=on
  debug=off
- shortermdir_diag=off
+ shortermdir=$canesm_dump_diag_short_term
  hpcarchive_checksum=off
 
 #  * ............................. Deck Definition .............................
 jobname=dump_${diag_uxxx}; time=$stime ; memory=$memory1
 .   comjcl.cdk
 cat > Execute_Script <<'end_of_script'
-# Dumps files to HPNLS using hpcarchive
+# Dumps AGCM diagnostic files to HPNLS using hpcarchive
 # NCS, 04 2018
 
-# Files match those using the "model1" pattern from above, with suffix appended.
-now=`date -u +%Y%j%H%M`
-this_archive=${diag_uxxx}_${runid}_${run_start_year}${run_start_month}_${run_stop_year}${run_stop_month}_${now}
-
-# Go to CCRNTMP, and make up the archive
-#cd $CCRNTMP
 WRK_DIR=`pwd`
 
+# Archive directory name
+now=`date -u +%Y%j%H%M`
+this_archive=${diag_uxxx}_${runid}_${previous_year}${previous_month}_${current_year}${current_month}_${now}
+
+# check if archive already exists
 [ -d $this_archive ] && { echo "Archive $this_archive appears to exist!" ; exit 1 ; }
 mkdir $this_archive
 
@@ -66,7 +66,7 @@ export prefix_list=$diag_uxxx
 export runid
 
 touch tmp_dump_file_list
-make_file_name_list --start=$run_start_year:$run_start_month --stop=$run_stop_year:$run_stop_month tmp_dump_file_list
+make_file_name_list --start=$previous_year:$previous_month --stop=$current_year:$current_month tmp_dump_file_list
 [ -s tmp_dump_file_list ] || { echo "ERROR in dumping: could not make tmp_dump_file_list" ; exit 1 ; }
 
 # The list has been created. Now source it and parse the files
@@ -74,8 +74,8 @@ make_file_name_list --start=$run_start_year:$run_start_month --stop=$run_stop_ye
 
 # Get hard copies of all these files into a directory which we can dump
 for i in `seq $join`; do
-    nam=file$i ;
-    access ${!nam} ${!nam} nocp=off
+  nam=file$i ;
+  access ${!nam} ${!nam} nocp=off
 done
 rm -f .*_Link
 rm -f tmp_dump_file_list
@@ -83,7 +83,7 @@ rm -f tmp_dump_file_list
 cd $WRK_DIR
 
 # dump using hpcarchive
-if [ "$shortermdir_diag" = "on" ] ; then
+if [ "$shortermdir" = "on" ] ; then
   hpcarchive_project=crd_short_term
 else
   hpcarchive_project=crd_cccma
@@ -95,9 +95,23 @@ else
   hcparchive_checksum_arg=""
 fi
 
-hpcarchive $hcparchive_checksum_arg -v -g -p $hpcarchive_project -a $this_archive -c $this_archive
-
-rm -rf $this_archive
+# try archiving several times
+ntrymax=10
+ntry=1
+while [ $ntry -le $ntrymax ] ; do
+  status=""
+  hpcarchive ${hcparchive_checksum_arg} -v -g -p ${hpcarchive_project} -a ${this_archive} -c ${this_archive} || status=$?
+  echo status=$status
+  if [ "$status" = "" ] ; then
+    break
+  fi
+  # unsuccessful archival - sleep a bit and try again.
+  sleep 60
+  ntry=`expr $ntry + 1`
+done
+if [ "$status" != "" ] ; then
+  exit 1
+fi
 
 end_of_script
 

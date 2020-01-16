@@ -38,7 +38,7 @@ set -x
 
 #  * ........................... Parmsub Parameters ....................
 
-  lopgm="lopgm"; stime="1800"; memory1="1500mb";
+  lopgm="lopgm"; stime="1800"; memory1="1gb";
 
   # Allow the user to reset CCRNTMP and/or RUNPATH
   del_list_RUNPATH=''

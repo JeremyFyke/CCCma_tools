@@ -60,16 +60,24 @@
 #pr  
 #pr    PRIMARY
 #pr
-#pr      Note: One of 'ha/sp/po/ca/mz/hr/br/p1/p2'  in Dorval.
+#pr      Note: One of 'hr/br/dy/ba/p1/p2/p3/p4'  in Dorval.
 #pr            In Victoria, default destination: "$HOSTID"  for Linux.
 #pr
 #pr          hr = to target job to hare.
 #pr
 #pr          br = to target job to brooks.
 #pr
+#pr          dy = job to target daley.
+#pr
+#pr          ba = job to target banting.
+#pr
 #pr          p1 = to target job to ppp1.
 #pr
 #pr          p2 = to target job to ppp2.
+#pr
+#pr          p3 = to target job to ppp3.
+#pr
+#pr          p4 = to target job to ppp4.
 #pr
 #pr          ha = to target job to IBM (hadar).
 #pr
@@ -120,13 +128,12 @@ do
        adt) adt=yes                             ;;
         hr) mdest=${mdest:='hare'}             ;;
         br) mdest=${mdest:='brooks'}             ;;
+        dy) mdest=${mdest:='daley'}             ;;
+        ba) mdest=${mdest:='banting'}             ;;
         p1) mdest=${mdest:='ppp1'}             ;;
         p2) mdest=${mdest:='ppp2'}             ;;
-        ha) mdest=${mdest:='hadar'}             ;;
-        sp) mdest=${mdest:='spica'}             ;;
-        po) mdest=${mdest:='pollux'}            ;;
-        ca) mdest=${mdest:='castor'}         ;;
-        mz) mdest=${mdest:='mez'}              ;;
+        p3) mdest=${mdest:='ppp3'}             ;;
+        p4) mdest=${mdest:='ppp4'}             ;;
     mamccc) mdest=${mdest:='mamccc'}            ;;
     odin) mdest=${mdest:='odin'}            ;;
     climate) mdest=${mdest:='climate'}            ;;
@@ -155,15 +162,17 @@ do
  elif [ "$SITE_ID" = 'Utor1' -o "$SITE_ID" = 'UOFT' ] ; then
    mdest="$HOSTID"
  elif [ "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ] ; then
-  echo "please enter a destination; ha/sp/po/ca/mz/hr/br/p1/p2: > \\c"
+  echo "please enter a destination; hr/br/dy/ba/p1/p2/p4/p4: > \\c"
   read tmdest
   case $tmdest in
       hr) mdest='hare'                  ;;
       br) mdest='brooks'                ;;
+      dy) mdest='daley'                 ;;
+      ba) mdest='banting'                 ;;
       p1) mdest='ppp1'                  ;;
       p2) mdest='ppp2'                  ;;
-      ha) mdest='hadar'                 ;;
-      sp) mdest='spica'                 ;;
+      p3) mdest='ppp3'                  ;;
+      p4) mdest='ppp4'                  ;;
       po) mdest='pollux'                ;;
       ca) mdest='castor'                ;;
       mz) mdest='mez'                   ;;
@@ -181,20 +190,18 @@ if [ "$mdest" = 'hare' ] ; then
   ext=.hr
 elif [ "$mdest" = 'brooks' ] ; then
   ext=.br
+elif [ "$mdest" = 'daley' ] ; then
+  ext=.dy
+elif [ "$mdest" = 'banting' ] ; then
+  ext=.ba
 elif [ "$mdest" = 'ppp1' ] ; then
   ext=.p1
 elif [ "$mdest" = 'ppp2' ] ; then
   ext=.p2
-elif [ "$mdest" = 'hadar' ] ; then
-  ext=.ha
-elif [ "$mdest" = 'spica' ] ; then
-  ext=.sp
-elif [ "$mdest" = 'pollux' ] ; then
-  ext=.po
-elif [ "$mdest" = 'castor' ] ; then
-  ext=.ca
-elif [ "$mdest" = 'mez' ] ; then
-  ext=.mz
+elif [ "$mdest" = 'ppp3' ] ; then
+  ext=.p3
+elif [ "$mdest" = 'ppp4' ] ; then
+  ext=.p4
 fi
 
 #  * Prompt for a "model" if none was specified.
