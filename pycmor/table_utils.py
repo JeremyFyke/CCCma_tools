@@ -365,17 +365,21 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
 
             if row['Include only for'] and row['Include only for'].strip():
                 include_for = [ entry.strip() for entry in row['Include only for'].split(',') ]
+
+                # If none of this run's "incl_excl_by" values are contained in this column, skip it.
                 if all([ not expdict[runid][idntfr] in include_for for idntfr in incl_excl_by]):
                     logtxt  = "'Include only' clause found for {} in {} variable table,\n ".format(var,cmor_table)
-                    logtxt += "and the experiment/activity ID for {} isn't included in the given list.. skipping conversion\n\n".format(runid)
+                    logtxt += "and the experiment/activity/Run ID for {} isn't included in the given list.. skipping conversion\n\n".format(runid)
                     pycmor_logfile.write(logtxt)
                     continue
 
             if row['Exclude for'] and row['Exclude for'].strip():
                 exclude_for = [ entry.strip() for entry in row['Exclude for'].split(',') ]
+
+                # If any of this run's "incl_excl_by" values are contained in this column, skip it.
                 if any([expdict[runid][idntfr] in exclude_for for idntfr in incl_excl_by]):
                     logtxt  = "'Exclude for experiments' clause found for {} in {} variable table,\n".format(var,cmor_table)
-                    logtxt += "and experiment/activity ID for {} found in given list.. skipping conversion \n\n".format(runid)
+                    logtxt += "and experiment/activity/Run ID for {} found in given list.. skipping conversion \n\n".format(runid)
                     pycmor_logfile.write(logtxt)
                     continue
 
@@ -1182,10 +1186,9 @@ def parse_exptable(exptable):
 
         # loop over row entries and create dictionary for desired runid
         for key,entry in zip(cnames,row_entries):
-            # skip runid
+            # set runid as dictionary key
             if key == 'Run ID':
                 runid = entry
-                continue
             runid_dict[key] = entry
 
         # insert into expdict
