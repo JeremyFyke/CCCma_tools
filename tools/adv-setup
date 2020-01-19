@@ -350,9 +350,9 @@ ln -s $CCRNSRC/post_jobs $WRK_DIR/post_jobs
 
 # Link in environment files
 #ln -sf $CCRNSRC/generic/env_setup_file ${WRK_DIR}/BE_env_setup_file
-rm -f ${WRK_DIR}/CanESM_source_link ${WRK_DIR}/bin_link
+rm -f ${WRK_DIR}/CanESM_source_link ${WRK_DIR}/code_link
 ln -s $CCRNSRC/CanESM ${WRK_DIR}/CanESM_source_link
-ln -s $CCRNSRC/bin    ${WRK_DIR}/bin_link
+ln -s $CCRNSRC        ${WRK_DIR}/code_link
 
 ########################################################################
 # 8. Wrap-up 
