@@ -23,19 +23,6 @@ if [ -z "$CANESM_SRCLNK" ]; then
     [ -z "$TMP_ROOT" ] && bail "adv-setup: TMP_ROOT not inherited" 
 fi
 
-# # check that this is actually an official CMIP run
-# if (( CANESM_CMIP == 1 )); then
-#     echo "CANESM_CMIP set to 1!"
-#     echo "THIS OPTION SHOULD ONLY BE USED FOR OFFICIAL CMIP RUNS!"
-#     read -p "Is this actually an official run? y/[n] " -n 1 -r
-#     echo
-#     if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
-#         echo "Run setup-canesm without cmip=1! It should not be used for development."
-#         rm -rf $TMP_ROOT
-#         exit 1
-#     fi
-# fi
-
 # Machine dependent path structure
 case $(uname -n|awk -F'.' '{print $1}' -) in
   xc1*) # hare
@@ -339,6 +326,11 @@ sed -i "s:nemo_repo=.*:nemo_repo=${CCRNSRC}/CanESM/CanNEMO/:g" ${WRK_DIR}/canesm
 sed -i "s:cancpl_repo=.*:cancpl_repo=${CCRNSRC}/CanESM/CanCPL/:g" ${WRK_DIR}/canesm.cfg
 ## Enable the next line to propagate $CANESM_CMIP into "production" setting in ${WRK_DIR}/canesm.cfg
 sed -i "s/^production=.*/production=${CANESM_CMIP}/g" ${WRK_DIR}/canesm.cfg
+# handle defaults for non-cmip runs
+if (( CANESM_CMIP == 0 )) ; then
+    sed -i "s/^override_activity_id=.*\#/override_activity_id=\"CCCma\" \#/" ${WRK_DIR}/canesm.cfg
+    sed -i "s/^override_source_id=.*\#/override_source_id=\"CanESM5-${runid}\" \#/" ${WRK_DIR}/canesm.cfg
+fi
 
 # in plotmix_job
 sed -i -e "s/runid=runid;/runid=${CANESM_RUNID};/" -e "s/username=username;/username=$NAME;/" -e "s/user=USER;/user=$USER;/" ${WRK_DIR}/plotmix_job_${CANESM_RUNID}
