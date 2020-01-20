@@ -24,7 +24,7 @@ set -a
  with_dump_nc=1; keep_nc_on_disk=1; keep_vartab_pairs=""; shortermdir_tser="off";
 
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}";
- lopgm="lopgm"; stime="10800"; memory1="16000mb";
+ lopgm="lopgm"; stime="10800"; memory1="16gb";
 
 #  * ............................ Condef Parameters ............................
 

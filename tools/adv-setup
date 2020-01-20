@@ -214,7 +214,7 @@ if  [ -z "$CANESM_SRCLNK" ]; then
     # POTENTIAL: this could be turned into a submodule
     ssh $FE_TRUE_HOST "cd $CCRNSRC && git clone --recursive git@gitlab.science.gc.ca:CanESM/ncconv.git"
     cd ncconv
-    git checkout v1.3.1.7 && git submodule update
+    git checkout v1.3.1.8 && git submodule update
     NCCONV_SHA1=`git rev-parse HEAD`
     cd $CCRNSRC
 else
@@ -350,9 +350,9 @@ ln -s $CCRNSRC/post_jobs $WRK_DIR/post_jobs
 
 # Link in environment files
 #ln -sf $CCRNSRC/generic/env_setup_file ${WRK_DIR}/BE_env_setup_file
-rm -f ${WRK_DIR}/CanESM_source_link ${WRK_DIR}/bin_link
+rm -f ${WRK_DIR}/CanESM_source_link ${WRK_DIR}/code_link
 ln -s $CCRNSRC/CanESM ${WRK_DIR}/CanESM_source_link
-ln -s $CCRNSRC/bin    ${WRK_DIR}/bin_link
+ln -s $CCRNSRC        ${WRK_DIR}/code_link
 
 ########################################################################
 # 8. Wrap-up 
