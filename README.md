@@ -1,3 +1,5 @@
+[![build status](https://gitlab.science.gc.ca/CanESM/CCCma_tools/badges/develop_canesm/build.svg)](https://gitlab.science.gc.ca/CanESM/CCCma_tools/commits/develop_canesm)
+
 # CCCma_tools
 
 CCCma_tools are collection of software used to run [CanESM](https://gitlab.com/cccma/canesm).

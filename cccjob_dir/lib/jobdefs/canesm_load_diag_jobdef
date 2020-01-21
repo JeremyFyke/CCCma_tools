@@ -68,10 +68,26 @@ if [ "$hpcarchive" = "" ] ; then
   fi
 fi
 hpcarcuser=`echo $hpcarchive | cut -f1 -d' ' | cut -c2-`
-hpcarcname=${hpcarchive##* }
+hpcarcname=`echo "$hpcarchive" | sed "s/.* \(${hpcarchive_pfx}[0-9]\+\)/\1/"`
 
-# load full archive
-hpcarchive -p ${hpcarchive_project} -u ${hpcarcuser} -r -c ${hpcarcname}
+# load full archive - try several times
+ntrymax=10
+ntry=1
+while [ $ntry -le $ntrymax ] ; do
+  status=""
+  hpcarchive -p ${hpcarchive_project} -u ${hpcarcuser} -r -c ${hpcarcname} || status=$?
+  echo status=$status
+  if [ "$status" = "" ] ; then
+    break
+  fi
+  # unsuccessful retrieval - sleep a bit and try again.
+  rm -rf ${hpcarcname}
+  sleep 60
+  ntry=`expr $ntry + 1`
+done
+if [ "$status" != "" ] ; then
+  exit 1
+fi
 
 # save files
 cd ${hpcarcname}
