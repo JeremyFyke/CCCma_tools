@@ -9,7 +9,7 @@ set -a
  runid="runid"; year="yyyy"; mon="mm"; chunk_size="12"; crawork="crawork";
 
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}";
- lopgm="lopgm"; stime="3600"; memory1="1024mb";
+ lopgm="lopgm"; stime="3600"; memory1="1gb";
 
 #  * ............................ Condef Parameters ............................
 

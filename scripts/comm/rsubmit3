@@ -127,7 +127,7 @@
 #ex     deferred start execution by 30 minutes.
  
 if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
-if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
+if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d /home/scrd101/generic/. ] ; then [ -s /home/scrd101/generic/sc_cccma_setup_profile ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
 #  * Obtain the submission file name and any specified option.
 
 for arg in $@

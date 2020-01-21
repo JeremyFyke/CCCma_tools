@@ -7,7 +7,10 @@ set -a
 #  * ........................... Parmsub Parameters ............................
 
  runid="runid"; year="yyyy"; mon="mm"; run_start_year="yyy";run_start_month="mm";
- uxxx="mc"; canesm_load_hist_suffix_list="" ;
+ uxxx="mc";
+ canesm_load_hist_prefix="mc";
+ canesm_load_hist_suffix_list="";
+ canesm_dump_hist_short_term="on";
 
  if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
    # if not defined, it is assume a one time job at the beginning of the run.
@@ -23,7 +26,7 @@ set -a
 
  crawork="crawork";
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
- lopgm="lopgm"; stime="10800"; memory1="4096mb";
+ lopgm="lopgm"; stime="10800"; memory1="4gb";
 
 #  * ............................ Condef Parameters ............................
 
@@ -31,7 +34,7 @@ set -a
  noprint=on
  nextjob=on
  debug=off
- shortermdir_hist=on
+ shortermdir=$canesm_dump_hist_short_term
 
 #  * ............................. Deck Definition .............................
 jobname=load_${uxxx}; time=$stime ; memory=$memory1
@@ -54,7 +57,7 @@ make_file_name_list --start=$year:$mon --stop=$year:$mon tmp_load_file_list || {
 . tmp_load_file_list
 
 # load using hpcarchive
-if [ "$shortermdir_hist" = "on" ] ; then
+if [ "$shortermdir" = "on" ] ; then
   hpcarchive_project=crd_short_term
 else
   hpcarchive_project=crd_cccma
@@ -66,8 +69,8 @@ if [ "$hpcarc_user" = "unknown" -o "$hpcarc_user" = "" ] ; then
 else
   hpcarc_user_arg="-u $hpcarc_user"
 fi
-hpcarchive_pfx=${uxxx}_${runid}_${year}_m${mon}_
-hpcarchive=`hpcarchive -p $hpcarchive_project $hpcarc_user_arg -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
+hpcarchive_pfx=${canesm_dump_hist_prefix}_${runid}_${year}_m${mon}_
+hpcarchive=`hpcarchive -p $hpcarchive_project $hpcarc_user_arg -L -x -s -c "^$hpcarchive_pfx" | grep $hpcarchive_pfx | head -1`
 if [ "$hpcarchive" = "" ] ; then
   echo "ERROR: no HPC archive is found with this prefix: $hpcarchive_pfx!"
   exit 1

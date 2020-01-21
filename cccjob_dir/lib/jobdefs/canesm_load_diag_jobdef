@@ -8,6 +8,7 @@ set -a
 
  runid="runid"; year="yyyy"; mon="mm"; run_start_year="yyy";run_start_month="mm";
  diag_uxxx="dc";
+ canesm_dump_diag_short_term="off";
 
   # These variables are set when the job string is created
   previous_year=NotSet
@@ -26,7 +27,7 @@ set -a
 
  crawork="crawork";
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
- lopgm="lopgm"; stime="10800"; memory1="4096mb";
+ lopgm="lopgm"; stime="10800"; memory1="4gb";
 
 #  * ............................ Condef Parameters ............................
 
@@ -34,7 +35,7 @@ set -a
  noprint=on
  nextjob=on
  debug=off
- shortermdir_diag=off
+ shortermdir=$canesm_dump_diag_short_term
 
 #  * ............................. Deck Definition .............................
 jobname=load_${diag_uxxx}; time=$stime ; memory=$memory1
@@ -44,7 +45,7 @@ cat > Execute_Script <<'end_of_script'
 # RSK, 06 2019
 
 # load using hpcarchive
-if [ "$shortermdir_diag" = "on" ] ; then
+if [ "$shortermdir" = "on" ] ; then
   hpcarchive_project=crd_short_term
 else
   hpcarchive_project=crd_cccma
@@ -57,11 +58,11 @@ else
   hpcarc_user_arg="-u $hpcarc_user"
 fi
 hpcarchive_pfx=${diag_uxxx}_${runid}_${previous_year}${previous_month}_${current_year}${current_month}_
-hpcarchive=`hpcarchive -p $hpcarchive_project $hpcarc_user_arg -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
+hpcarchive=`hpcarchive -p $hpcarchive_project $hpcarc_user_arg -L -x -s -c "^$hpcarchive_pfx" | grep $hpcarchive_pfx | head -1`
 if [ "$hpcarchive" = "" ] ; then
   # try a more general regex used for older runs
   hpcarchive_pfx=${diag_uxxx}_${runid}_${current_year}_
-  hpcarchive=`hpcarchive -p $hpcarchive_project $hpcarc_user_arg -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
+  hpcarchive=`hpcarchive -p $hpcarchive_project $hpcarc_user_arg -L -x -s -c "^$hpcarchive_pfx" | grep $hpcarchive_pfx | head -1`
   if [ "$hpcarchive" = "" ] ; then
     echo "ERROR: no HPC archive is found with this prefix: $hpcarchive_pfx!"
     exit 1

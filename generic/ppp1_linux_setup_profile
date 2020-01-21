@@ -202,8 +202,8 @@ RMTSV="$CCRN" ; export RMTSV
 
 if [ -n "$SSH_TTY" ] ; then
  :
- unalias ll h cls cwl cdferd cdfedd cdfetmp emacs hrq brq brtq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
- unset -f ll h cls cwl cdferd cdfedd cdfetmp emacs hrq brq brtq p1q p2q lxq psuf dfhpnls qdelf 2>> /dev/null || :
+ unalias ll h cls cwl cdferd cdfedd cdfetmp emacs hrq brq brtq baq dyq p1q p2q p3q p4q lxq psuf dfhpnls qdelf 2>> /dev/null || :
+ unset -f ll h cls cwl cdferd cdfedd cdfetmp emacs hrq brq brtq baq dyq p1q p2q p3q p4q lxq psuf dfhpnls qdelf 2>> /dev/null || :
 #ls () { /bin/ls -xF "$@" ; }
  alias ll='/bin/ls -al'
  alias h='history'
@@ -217,8 +217,12 @@ if [ -n "$SSH_TTY" ] ; then
  alias hrq=' felxq hare wide=yes '
  alias brq=' felxq brooks wide=yes '
  alias brtq=' felxq brooks-test wide=yes '
+ alias baq=' felxq banting wide=yes '
+ alias dyq=' felxq daley wide=yes '
  alias p1q=' felxq eccc-ppp1 wide=yes '
  alias p2q=' felxq eccc-ppp2 wide=yes '
+ alias p3q=' felxq eccc-ppp3 wide=yes '
+ alias p4q=' felxq eccc-ppp4 wide=yes '
  alias lxq=' felxq '
  alias psuf=' /bin/ps -l -u $USER'
  alias dfhpnls=' ssh hpnls df -h /archive/eccc/crd/ccrn'

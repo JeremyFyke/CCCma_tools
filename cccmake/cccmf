@@ -49,6 +49,14 @@ use Sys::Hostname;
 my $host = hostname();
 $host =~ s/^(.*?)\..*$/$1/;
 
+# Build component switches
+my $build_agcm = "0";
+my $build_coupler = "0";
+$build_agcm = $ENV{build_agcm};
+$build_coupler = $ENV{build_coupler};
+print "build_agcm = $build_agcm\n";
+print "build_coupler = $build_coupler\n";
+
 # Define a local variable to indicate the root dir of the CCRN source tree
 my $CCRNSRC = "";
 if ( $ENV{CCRNSRC} ) {
@@ -118,6 +126,12 @@ if ($host =~ /^lx/) {
   $mach_type = "linux";
 } elsif ( $host =~ /^xc2/ ) {
   $mach_name = "brooks";
+  $mach_type = "linux";
+} elsif ( $host =~ /^xc3/ ) {
+  $mach_name = "banting";
+  $mach_type = "linux";
+} elsif ( $host =~ /^xc4/ ) {
+  $mach_name = "daley";
   $mach_type = "linux";
 } else {
   die "** EE ** Unrecognized host $host\n";
@@ -3208,6 +3222,10 @@ sub write_makefile {
   print MAKEFILE "# Makefile to compile:\n#    ",join("\n#    ",@flist),"\n";
   print MAKEFILE "\n# *** Requires GNU make ***\n\n";
 
+  # Build components
+  print MAKEFILE "build_agcm := ",$build_agcm,"\n";
+  print MAKEFILE "build_coupler := ",$build_coupler,"\n";
+
   print MAKEFILE << 'EOF_MAKFILE';
 
 # Define a string to append to file names etc
@@ -3816,6 +3834,17 @@ EOF_MAKFILE
   print MAKEFILE "LIBS := $LIBS\n";
   print MAKEFILE "INCS := $INCS\n\n";
 
+  if ( $build_coupler == 1)  {
+  print MAKEFILE << 'EOF_MAKFILE';
+ifdef ESMF_INCS
+  override INCS := $(INCS) $(ESMF_INCS)
+endif
+ifdef ESMF_LIBS
+  override LIBS := $(LIBS) $(ESMF_LIBS)
+endif
+EOF_MAKFILE
+  }
+  
   print MAKEFILE << 'EOF_MAKFILE';
 
 ifdef NETCDF_INCS
@@ -3823,13 +3852,6 @@ ifdef NETCDF_INCS
 endif
 ifdef NETCDF_LIBS
   override LIBS := $(LIBS) $(NETCDF_LIBS)
-endif
-
-ifdef ESMF_INCS
-  override INCS := $(INCS) $(ESMF_INCS)
-endif
-ifdef ESMF_LIBS
-  override LIBS := $(LIBS) $(ESMF_LIBS)
 endif
 
 ifndef FIXED
@@ -4253,13 +4275,13 @@ sub write_targets {
       $up2cpp_opts .= " --coupled" if $with{coupled};
       my $sizes_dep = "";
       if ( $has_cppdefs{"$name$suffix"} and $cppdefs_file ) {
-        # The user has suppplied a cpp directives file
+        # The user has supplied a cpp directives file
         # Incorporate this file name into certain targets below
         $up2cpp_opts .= $up2cpp_opts ? " cppdefs=$cppdefs_file" : "cppdefs=$cppdefs_file";
         $DEPS .= $DEPS ? " $cppdefs_file" : $cppdefs_file unless $DEPS =~ /(^|\s)$cppdefs_file(\s|$)/;
       }
       if ( $has_ddelim{"$name$suffix"} and $sizes_file ) {
-        # The user has suppplied a file containing replacement values for "$" delimited
+        # The user has supplied a file containing replacement values for "$" delimited
         # text strings which may appear in some source code files
         # Incorporate this file name into certain targets below
         $up2cpp_opts .= $up2cpp_opts ? " sizes=$sizes_file" : "sizes=$sizes_file";
@@ -5620,20 +5642,20 @@ sub find_fortran_function {my ($OPTS) = @_;
   $fsrc = rm_quoted_strings($fsrc, {VERBOSE=>0});
 
 # Keep these lines until the replacement line below has be thoroughly tested
-#KEEP  # regex for char or kind selector
-#KEEP  my $sre = '(?:\*\s*[0-9]+|[(][^(]*[)])?';
-#KEEP  # regex for type specification
-#KEEP  my $type_spec_rea = '(?:integer|real|logical|character|complex)\s*' . $sre;
-#KEEP  my $type_spec_reb = '(?:byte|double\s*complex|double\s*precision)';
-#KEEP  my @func_lines = $fsrc =~ /^\s*function(.*)$/mig;
-#KEEP  push @func_lines, $fsrc =~ /^\s*$type_spec_rea\s*function(.*)$/mig;
-#KEEP  push @func_lines, $fsrc =~ /^\s*$type_spec_reb\s*function(.*)$/mig;
-#KEEP  push @func_lines, $fsrc =~ /^\s*type\s*[(][^(]*[)]\s*function(.*)$/mig;
-#KEEP  push @func_lines, $fsrc =~ /^\s*recursive\s*function(.*)$/mig;
-#KEEP  push @func_lines, $fsrc =~ /^\s*pure\s*function(.*)$/mig;
-#KEEP  push @func_lines, $fsrc =~ /^\s*elemental\s*function(.*)$/mig;
+  # regex for char or kind selector
+  my $sre = '(?:\*\s*[0-9]+|[(][^(]*[)])?';
+  # regex for type specification
+  my $type_spec_rea = '(?:integer|real|logical|character|complex)\s*' . $sre;
+  my $type_spec_reb = '(?:byte|double\s*complex|double\s*precision)';
+  my @func_lines = $fsrc =~ /^\s*function(.*)$/mig;
+  push @func_lines, $fsrc =~ /^\s*$type_spec_rea\s*function(.*)$/mig;
+  push @func_lines, $fsrc =~ /^\s*$type_spec_reb\s*function(.*)$/mig;
+  push @func_lines, $fsrc =~ /^\s*type\s*[(][^(]*[)]\s*function(.*)$/mig;
+  push @func_lines, $fsrc =~ /^\s*recursive\s*function(.*)$/mig;
+  push @func_lines, $fsrc =~ /^\s*pure\s*function(.*)$/mig;
+  push @func_lines, $fsrc =~ /^\s*elemental\s*function(.*)$/mig;
 
-  my @func_lines = $fsrc =~ /^.*function(.*)$/mig;
+#  my @func_lines = $fsrc =~ /^.*function(.*)$/mig;
 
   my @funcs = ();
   foreach my $line (@func_lines) {
@@ -5899,7 +5921,8 @@ sub pipe_from_cpp {
   if ( $mach_type =~ "aix" ) {
     open(PIPE, "sed \'$sed_prog\' $abspath|cat $abscpp -|cpp -P - -|") or die "$! Stopped";
   } else {
-    open(PIPE, "sed \'$sed_prog\' $abspath|cat $abscpp -|cpp -P -E -fdirectives-only - -|") or die "$! Stopped";
+    my $sed_cpp = ':a; s%(.*)/\*.*\*/%\1%; ta; /\/\*/ !b; N; ba'; # remove C-comments
+    open(PIPE, "sed \'$sed_prog\' $abspath|cat $abscpp -|cpp -nostdinc -P -E -fdirectives-only - - | sed -r \'$sed_cpp\' |") or die "$! Stopped";
   }
   while (<PIPE>) { $fsrc .= expand($_) };
   close(PIPE);

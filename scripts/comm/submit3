@@ -117,9 +117,17 @@
 #pr
 #pr   br or brooks = job to target brooks.
 #pr
+#pr   dy or daley  = job to target daley.
+#pr
+#pr   ba or banting = job to target banting.
+#pr
 #pr   p1 or ppp1   = job to target ppp1.
 #pr
 #pr   p2 or ppp2   = job to target ppp2.
+#pr
+#pr   p3 or ppp3   = job to target ppp3.
+#pr
+#pr   p3 or ppp3   = job to target ppp3.
 #pr
 #pr   hadar or ha = job to target hadar (IBM).
 #pr
@@ -128,12 +136,6 @@
 #pr   spica or sp = job to target spica (IBM).
 #pr
 #pr   psp         = job to target "preemptable" class on spica (IBM).
-#pr
-#pr  pollux or po = job to target Linux (pollux).
-#pr
-#pr  castor or ca = job to target Linux (castor).
-#pr
-#pr  mez    or mz = job to target Linux (mez).
 #pr
 #pr        script = switch to generate a copy of the pre-processed job
 #pr                 script without sending the job to NQS
@@ -172,11 +174,11 @@
 
 #ex EXAMPLE:
 #ex   
-#ex     submit3 jobfil ha
+#ex     submit3 jobfil br
 #ex     
 #ex     The above example pre-processes the submission file "jobfil"  
 #ex     which is in the standard CCRD/N unix structure and submits it 
-#ex     to Hadar.
+#ex     to Brooks.
 #ex
 #ex     submit3 myjob psp
 #ex     submit3 myjob premtn sp
@@ -225,10 +227,11 @@ if [ -s "$CUSTOM_ENV_FILE" ] ; then
  . $CUSTOM_ENV_FILE || : 
 else
 #  if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
- if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
+ if [ -z "$SYSTEM_SETUP" -a -z "$CCRNSRC" -a -d /home/scrd101/generic/. ] ; then [ -s /home/scrd101/generic/sc_cccma_setup_profile ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
 fi
 
 HOSTID=${HOSTID-`hostname | cut -d'.' -f1`}
+HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
 #  * Set variable to the version of "awk" to be used. The original version
 #  * of 'awk' does not have the capabilities required for this script
 #  * and 'nawk' must be used instead. Fortunately, it seems that on most
@@ -250,15 +253,16 @@ do
          log) log=yes                        ;;
     hare|hr) mdest='hare'                  ;;
     brooks|br) mdest='brooks'                  ;;
+    daley|dy) mdest='daley'                  ;;
+    banting|ba) mdest='banting'                  ;;
     ppp1|p1) mdest='ppp1'                  ;;
     ppp2|p2) mdest='ppp2'                  ;;
+    ppp3|p3) mdest='ppp3'                  ;;
+    ppp4|p4) mdest='ppp4'                  ;;
     hadar|ha) mdest='hadar'                  ;;
     pha) mdest='hadar' ; premtn='yes'        ;;
     spica|sp) mdest='spica'                  ;;
     psp) mdest='spica' ; premtn='yes'        ;;
-   pollux|po) mdest=pollux                   ;;
-   castor|ca) mdest=castor                   ;;
-      mez|mz) mdest=mez                      ;;
        lxsrv) mdest=lxsrv                    ;;
       lxsrv2) mdest=lxsrv2                   ;;
     lxsrvnew) mdest=lxsrvnew                 ;;
@@ -295,65 +299,11 @@ else
  HOMETMP="$HOME/tmp"
 fi
 
-if [ "$SITE_ID" = Victoria ] ; then
-  if [ `echo $HOSTID | cut -c 1-4` = 'ltop' -a `echo $HOSTID | cut -c 1-4` != 'lxlp' ] ; then
-#   s/^\/tmp_mnt\/home\/$USR\/$USR/\/home\/$USR/
-  CCwd=`echo $CCwd | sed "
-    s/^\/HOME\/$USR\/$USR/\/home\/$USR/
-    s/^\/tmp_mnt\/home.*\/$USR/\/home\/$USR/
-    s/^\/tmp_mnt\/home\/$USER/\/home/
-    s/^\/nfs\/cs..//
-    s/^\/nfs\/sp..s//
-    /^\/tmp_mnt\/net\/cs..-fddinet/{
-     s/\/$USR\/$USR/\/$USR/g
-     s/\/$USR\/$USR/\/$USR/g
-     s/^\/tmp_mnt\/net\/cs..-fddinet//
-                                   }
-    /^\/tmp_mnt\/net\/sp..s/{
-     s/\/$USR\/$USR/\/$USR/g
-     s/\/$USR\/$USR/\/$USR/g
-     s/^\/tmp_mnt\/net\/sp..s//
-                                   }
-    s/^\/tmp_mnt\/net\/ss..\/home\/gjb/\/home\/rgb\/sunhome/
-    s/^\/net\/ss..\/home\/gjb/\/home\/rgb\/sunhome/" `
-  fi
-  host=${HOSTID-`hostname | cut -d'.' -f1`}
-  mkdir $HOMETMP/tmp_submit3_$$_$Stamp
-  cd $HOMETMP/tmp_submit3_$$_$Stamp
+host=${HOSTID-`hostname`}
+mkdir $HOMETMP/tmp_submit3_$$_$Stamp
+cd $HOMETMP/tmp_submit3_$$_$Stamp
 
-elif [ "$SITE_ID" = York ] ; then
-
-  host=${HOSTID-`hostname | cut -d'.' -f1`}
-  mkdir $HOMETMP/tmp_submit3_$$_$Stamp
-  cd $HOMETMP/tmp_submit3_$$_$Stamp
-
-elif [ "$SITE_ID" = Downsview ] ; then
-
-  host=${HOSTID-`hostname | cut -d'.' -f1`}
-  mkdir $HOMETMP/tmp_submit3_$$_$Stamp
-  cd $HOMETMP/tmp_submit3_$$_$Stamp
-  
-elif [ "$SITE_ID" = Utor1 -o "$SITE_ID" = 'UOFT' ] ; then
-
-  host=${HOSTID-`hostname | cut -d'.' -f1`}
-  mkdir $HOMETMP/tmp_submit3_$$_$Stamp
-  cd $HOMETMP/tmp_submit3_$$_$Stamp
-  
-else
-
-  host=${HOSTID-`hostname`}
-  if [ "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ] ; then
-    mkdir $HOMETMP/tmp_submit3_$$_$Stamp
-    cd $HOMETMP/tmp_submit3_$$_$Stamp
-  else
-    mkdir tmp_submit3_$$_$Stamp
-    cd tmp_submit3_$$_$Stamp
-  fi
-
-fi
-if [ "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ] ; then 
- HOSTHW=${HOSTHW-`uname -m`}
-fi
+HOSTHW=${HOSTHW-`uname -m`}
 
 ## if [ -n "$mdest" -a "$mdest" = 'orion' ] ; then
 ##  echo "" ; echo "Submit3: Error; $mdest destination is no longer supported!"
@@ -377,10 +327,8 @@ fi
 #  * Set the defaults.
 
 OSbin=${OSbin-`ostarget bin`}
-OSbin2="$OSbin"
-if [ "$SITE_ID" = 'DrvlSC' ] ; then
- OSbin2=''
-fi
+# OSbin2="$OSbin"
+OSbin2=''
 # LJDIAG_DIR=${ljdiag:="$CCRNSRC/source${OSbin}/newdiag2"}
 # ln -s $LJDIAG_DIR ljdiag_dir
 
@@ -430,20 +378,6 @@ path_dir=`expr $file : '\(.*\)/'`
 job=`expr //$file : '.*/\(.*\)'`
 
 path_dir=${path_dir:=$CCwd}
-
-## if [ "$mdest" = sx ] ; then
-##  home_dir=${BEHOMEX:-$HOME}
-## elif [ "$mdest" = yata ] ; then
-##  home_dir=${BEHOMEX:-$HOME}
-## elif [ "$mdest" = yonaka ] ; then
-##  home_dir=${BEHOMEX:-$HOME}
-## elif [ "$mdest" = kaze ] ; then
-##  home_dir=${BEHOMEX:-$HOME}
-## elif [ "$mdest" = hiru ] ; then
-##  home_dir=${BEHOMEX:-$HOME}
-## else
-##  home_dir=$HOME
-## fi
 
 home_dir=$HOME
 
@@ -537,7 +471,7 @@ if [ "$continue" = 'yes' ] ; then
         [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold && sleep 2 || : ; touch $string_dir/.${job}_hold ; sleep 1
         cp -p jobfile $string_dir/.${job}_hold && ExtSts=$? || ExtSts=$?
         if [ $ExtSts -eq 0 ] ; then
-         [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 1 || :
+         [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 1 || : 
          mv $string_dir/.${job}_hold $string_dir/$job
         else
          echo "Submit3 - problem detected in --> cp -p jobfile $string_dir/.${job}_hold <--"
@@ -565,6 +499,7 @@ if [ "$continue" = 'yes' ] ; then
 
       #  * Edit job string control file to strip out the job that has
       #  * just completed. 
+      
       End_of_TapejobP=`head -100 $string_dir/$job | sed -n -e '/end_of_tapejob/p' | tail -1 | sed -e 's/^.*end_of_tapejob.*$/YES/'`
 
       if [ "$End_of_TapejobP" = 'YES' ] ; then
@@ -635,11 +570,11 @@ if [ "$continue" = 'yes' ] ; then
 
         (chmod g+r job_string || : )
         # mv job_string $string_dir/.${job}_hold
-        [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold && sleep 2 || :  ; touch $string_dir/.${job}_hold ;
+        [ -f $string_dir/.${job}_hold ] && \rm -f $string_dir/.${job}_hold && sleep 2 || :  ; touch $string_dir/.${job}_hold ; 
         cp -p job_string $string_dir/.${job}_hold && ExtSts=$? || ExtSts=$?
         if [ $ExtSts -eq 0 ] ; then
          \rm job_string
-         [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 2 || :
+         [ -f $string_dir/$job ] && \rm -f $string_dir/$job && sleep 2 || : 
          mv $string_dir/.${job}_hold $string_dir/$job
          #  * Delete the updating signal file.
          (\rm -f $string_dir/.${job}_updtng || : )
@@ -875,7 +810,7 @@ end_of_awk_script
 
   #. ./job.info0
   #Toldiag=`((cat job.info0 ; echo 'echo "\\\$oldiag" ' ) | /bin/sh - | tail -1 | sed -e 's/^ *$//' )` ; [ -n "$Toldiag" ] && oldiag="$Toldiag"
-   (\rm -f ./job.info0_sh ./job.info0_ext && sleep 1  || : )
+   (\rm -f ./job.info0_sh ./job.info0_ext  && sleep 1 || : )
    touch job.info0_ext
    echo '[ -n "$oldiag" ] && echo "oldiag=$oldiag" >> ./job.info0_sh
          [ -n "$JHOME" ] && echo "JHOME=$JHOME" >> ./job.info0_sh
@@ -1165,7 +1100,7 @@ end_of_awk_script
    # . ./job.info
   #echo "---- mdest=$mdest" ; export mdest
   #Tjobname=`((cat job.info ; echo 'echo "\\\$jobname" ' ) | /bin/sh - 2>>/dev/null | tail -1 | sed -e 's/^ *$//' )` ; [ -n "$Tjobname" ] && jobname="$Tjobname"
-   (\rm -f ./job.info_sh ./job.info_ext && sleep 1 || : )
+   (\rm -f ./job.info_sh ./job.info_ext && sleep 1  || : )
    touch job.info_ext
    #     [ -n "$auto" ] && echo "auto=$auto" >> ./job.info_sh
    #     [ -n "$flabel" ] && echo "flabel=$flabel" >> ./job.info_sh
@@ -1219,7 +1154,7 @@ end_of_awk_script
 
    # echo 'job.info0:' ; cat job.info0 ; echo '---- end of job.info0 ---'
   #Tflabel=`((cat job.info0 ; echo 'echo "\\\$flabel" ' ) | /bin/sh - | tail -1 | sed -e 's/^ *$//' )` ; [ -n "$Tflabel" ] && flabel="$Tflabel"
-   (\rm -f ./job.info0_sh ./job.info0_ext && sleep 1 || : )
+   (\rm -f ./job.info0_sh ./job.info0_ext && sleep 1  || : )
    ## Be careful in using: [ -n "$nextjob" ] && echo "nextjob=$nextjob" >> ./job.info0_sh
    ## since it's intentionally turned "off" for "gcmjcl" job(s).
    # SKIP: [ -n "$morigin" ] && echo "morigin=$morigin" >> ./job.info0_sh
@@ -1274,12 +1209,13 @@ end_of_awk_script
   #fi
   if [ -z "${runid_env}" ] ; then
    echo "" ; echo "submit3: Undefined runid_env environment variable !" ; echo ""
-   exit 7 
+   exit 7
   fi
   if [ -n "${runid}" -a "${runid}" != "${runid_env}" ] ; then
    echo "" ; echo "submit3: Mismatched runid=$runid and runid_env=$runid_env !" ; echo ""
    exit 8
   fi
+
   if [ -z "${nqsext}" -a -z "${nqsprfx}" -a -n "${runid}" ] ; then nqsprfx="${runid}_" ; fi
  
 #
@@ -1288,8 +1224,12 @@ end_of_awk_script
    case $queue in
     xc1*|mom* ) queue='hare' ;;
     xc2* ) queue='brooks' ;;
+    xc3* ) queue='banting' ;;
+    xc4* ) queue='daley' ;;
     pp1|cs1* ) queue='ppp1' ;;
     pp2|cs2* ) queue='ppp2' ;;
+    pp3|cs3*|hpcr3* ) queue='ppp3' ;;
+    pp4|cs4*|hpcr4* ) queue='ppp4' ;;
       * ) :           ;;
    esac
   elif [ "$SITE_ID" = 'Dorval' -a -n "$queue" ] ; then
@@ -1303,52 +1243,6 @@ end_of_awk_script
       * ) :           ;;
    esac
    #c3f* ) queue=rigel ;;
-  fi
-
-  if [ "$SITE_ID" = 'Dorval' -a "$OS" = 'AIX' ] ; then
-    HOSTIDf=`echo $HOSTID | cut -c 1-3`
-   #if [ -n "$mdest" -a "$mdest" = 'saiph' -a "$HOSTIDf" != 'c6f' ] ; then
-   #  # set -x
-   #  TsTatus='abort'
-   #  echo "" ; echo "Submit3: Error; saiph destined job CAN NOT be submitted from maia/zeta side!"
-   #  tty -s && InTrCtv='true' || InTrCtv='false'
-   #  if [ "$InTrCtv" = 'false' ] ; then
-   #   touch $CCwd/haltit
-   #   (echo "" ; echo "Submit3: Error; saiph destined job CAN NOT be submitted from maia/zeta side!") >> $CCwd/haltit
-   #  fi
-   #  cd ..
-   #  \rm tmp_submit3_$$_$Stamp/*
-   #  \rm -r tmp_submit3_$$_$Stamp
-   #  exit 1
-   #fi
-   #if [ -n "$mdest" -a \( "$mdest" = 'maia' -o "$mdest" = 'zeta' \) -a \( "$HOSTIDf" != 'c4f' -a "$HOSTIDf" != 'c7f' -a "$HOSTIDf" != 'c8f' -a "$HOSTIDf" != 'c1f' -a "$HOSTIDf" != 'c1h' -a "$HOSTIDf" != 'c1r' -a "$HOSTIDf" != 'c1s' -a "$HOSTIDf" != 'c2f' -a "$HOSTIDf" != 'c2h' -a "$HOSTIDf" != 'c2r' -a "$HOSTIDf" != 'c2s' \) ] ; then
-   #  # set -x
-   #  TsTatus='abort'
-   #  echo "" ; echo "Submit3: Error; maia/zeta destined job CAN NOT be submitted from saiph side!"
-   #  tty -s && InTrCtv='true' || InTrCtv='false'
-   #  if [ "$InTrCtv" = 'false' ] ; then
-   #   touch $CCwd/haltit
-   #   (echo "" ; echo "Submit3: Error; maia/zeta destined job CAN NOT be submitted from saiph side!") >> $CCwd/haltit
-   #  fi
-   #  cd ..
-   #  \rm tmp_submit3_$$_$Stamp/*
-   #  \rm -r tmp_submit3_$$_$Stamp
-   #  exit 1
-   #fi
-    if [ -n "$mdest" -a \( "$mdest" = 'hadar' -o "$mdest" = 'spica' \) -a \( "$HOSTIDf" != 'c1f' -a "$HOSTIDf" != 'c1h' -a "$HOSTIDf" != 'c1r' -a "$HOSTIDf" != 'c1s' -a "$HOSTIDf" != 'c2f' -a "$HOSTIDf" != 'c2h' -a "$HOSTIDf" != 'c2r' -a "$HOSTIDf" != 'c2s' \) ] ; then
-      # set -x
-      TsTatus='abort'
-      echo "" ; echo "Submit3: Error; hadar/spica destined job CAN NOT be submitted from $HOSTID side!"
-      tty -s && InTrCtv='true' || InTrCtv='false'
-      if [ "$InTrCtv" = 'false' ] ; then
-       touch $CCwd/haltit
-       (echo "" ; echo "Submit3: Error; hadar/spica destined job CAN NOT be submitted from $HOSTID side!") >> $CCwd/haltit
-      fi
-      cd ..
-      \rm tmp_submit3_$$_$Stamp/*
-      \rm -r tmp_submit3_$$_$Stamp
-      exit 1
-    fi
   fi
 
   # Ensure valid "nextjob/crawork" and/or "auto/flabel" settings.
@@ -1453,39 +1347,19 @@ end_of_awk_script
 #  * Also, set the output directory and name of the output files.
 #  * A PID is added to the name of the output files to make them unique.
 
-if [ -z "$morigin" -a "$SITE_ID" = 'Dorval' ] ; then 
- HOSTIDf=`echo $HOSTID | cut -c 1-3`
- if [ "$OS" = 'AIX' ] ; then
-  case $HOSTIDf in
-   c1f*|c1h*|c1r*|c1s* ) morigin='spica' ;;
-   c2f*|c2h*|c2r*|c2s* ) morigin='hadar' ;;
-     * ) morigin='azur'  ;;
-  esac
-  #c5f* ) morigin='naos'  ;;
-  #c3f* ) morigin='rigel' ;;
- elif [ "$OS" = 'Linux' ] ; then
- #if [ "$HOSTIDf" = 'ib3' -o \( "$HOSTIDf" = 'erg' -a "$mdest" = 'pollux' \) ] ; then
- #if [ "$HOSTIDf" = 'ale' -o \( "$HOSTIDf" = 'erg' -a "$mdest" = 'castor' \) ] ; then
- # morigin='castor'
- #elif [ "$HOSTIDf" = 'ib-' -o \( "$HOSTIDf" = 'erg' -a "$mdest" = 'dorval-ib' \) ] ; then
-  if [ "$HOSTIDf" = 'ib4' -o \( "$HOSTIDf" = 'jou' -a "$mdest" = 'castor' \) ] ; then
-   morigin='castor'
-  elif [ "$HOSTIDf" = 'ib8' -o \( "$HOSTIDf" = 'jou' -a "$mdest" = 'mez' \) ] ; then
-   morigin='mez'
-# elif [ "$HOSTIDf" = 'ale' -o \( "$HOSTIDf" = 'erg' -a "$mdest" != 'dorval-ib' \) ] ; then
-  else
-   morigin='pollux'
-  fi
- fi
-elif [ -z "$morigin" -a "$SITE_ID" = 'DrvlSC' ] ; then 
+if [ -z "$morigin" -a "$SITE_ID" = 'DrvlSC' ] ; then 
  # HOSTIDf=`echo $HOSTID | cut -c 1-3`
- HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
+ HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3`
  if [ "$OS" = 'Linux' ] ; then
   case $HOSTIDf in
    xc1*|mom*) morigin='hare' ;;
    xc2*) morigin='brooks' ;;
+   xc3*) morigin='banting' ;;
+   xc4*) morigin='daley' ;;
    pp1|cs1*) morigin='ppp1' ;;
    pp2|cs2*) morigin='ppp2' ;;
+   pp3|cs3*|hpcr3*) morigin='ppp3' ;;
+   pp4|cs4*|hpcr4*) morigin='ppp4' ;;
      * ) morigin='azur'  ;;
   esac
  fi
@@ -1493,9 +1367,6 @@ fi
 morigin=${morigin:=$host}
 queue=${queue:=$mdest}
 export morigin
-# if [ "$mdest" = 'lxsrv' -o "$mdest" = 'lxsrv2' -o "$mdest" = 'lxsrvnew' ] ; then
-#  output_dir=${output_dir:="$HOME_TEST/.queue"}
-# else
  if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/." -a \( "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' \) -a "$reset_jhome" != 'on' -a "$reset_jhome" != 'yes' ] ; then ( mkdir -m 755 ${JHOME}/.queue ${JHOME}/.queue/.crawork ${JHOME}/tmp 2>>/dev/null || : ) ; (chmod go+rx-w ${JHOME}/.queue ${JHOME}/.queue/.crawork ${JHOME}/tmp 2>>/dev/null || : ) ; fi
  if [ -n "$JHOME" -a "${JHOME}" != "${HOME}" -a -d "${JHOME}/.queue/." -a \( "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' \) -a "$reset_jhome" != 'on' -a "$reset_jhome" != 'yes' ] ; then
   output_dir=${output_dir:="${JHOME}/.queue"}
@@ -1530,16 +1401,6 @@ else
    ##             *) logfile=/dev/null            ;;
    ## esac
       logfile=/dev/null
-  elif [ "$SITE_ID" = 'Dorval' -a "$nonqs" != 'yes' -a "$mdest" = "$queue" ] ; then
-   case $mdest in
-          pollux) logfile='pollux:/dev/null'   ;;
-          castor) logfile='castor:/dev/null'   ;;
-             mez) logfile='mez:/dev/null'      ;;
-           hadar) logfile='hadar:/dev/null'    ;;
-           spica) logfile='spica:/dev/null'    ;;
-           dataq) logfile='dataq:/dev/null'    ;;
-               *) logfile=/dev/null            ;;
-   esac
   else
    logfile=/dev/null
   fi
@@ -1584,7 +1445,7 @@ if [ -s "\$CUSTOM_ENV_FILE" ] ; then
  . \$CUSTOM_ENV_FILE || : 
 else
 #  if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
-  if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
+  if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d /home/scrd101/generic/. ] ; then [ -s /home/scrd101/generic/sc_cccma_setup_profile ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
 fi
 # if [ "\$SHELL" = '/bin/bash' -a -z "\$BASH_ENV" -a -f "$HOME/.bashrc_batch" ] ; then
 #  BASH_ENV="$HOME/.bashrc_batch" ; export BASH_ENV ; . $HOME/.bashrc_batch
@@ -1603,18 +1464,6 @@ fi
 #  * necessary beginning and end sections to the script to ensure 
 #  * that it is sent instead to the MIPS.
 
-# if [ "$mdest" != 'pollux' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'pollux' \) ] ; then
-# if [ "$OS" != 'IRIX64' -a "$mdest" != 'dorval-ib' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'pollux' \) ] ; then
-# if [ "$OS" != 'IRIX64' -a "$mdest" != 'pollux' -a "$OS" != 'Linux' -a "$mdest" != 'dorval-ib' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'pollux' -o "$queue" = 'dorval-ib' \) ] ; then
-##### Previous...
-# if [ \( "$mdest" != 'pollux' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'pollux' \) \) -o \( "$mdest" != 'dorval-ib' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'dorval-ib' \) \) ] ; then
-##### Enable next line if "tapejob" is to be forced back to "morigin" even if "mdest=[pollux,dorval-ib]"...
-# if [ \( "$mdest" != 'pollux' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'pollux' \) \) -o \( "$mdest" != 'dorval-ib' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'dorval-ib' \) \) ] ; then
-##### Enable next line if "tapejob" is to target running on the same platform (ignoring "morigin") if "mdest=[pollux,dorval-ib]"...
-# if [ \( "$OS" != 'IRIX64' -a "$mdest" != 'pollux' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'pollux' \) \) -o \( "$OS" != 'Linux' -a "$mdest" != 'dorval-ib' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'dorval-ib' \) \) ] ; then
-# if [ \( "$OS" != 'IRIX64' -a "$mdest" != 'pollux' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'pollux' \) \) -o \( "$OS" != 'Linux' -a "$mdest" != 'dorval-ib' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'dorval-ib' \) \) -o \( "$OS" != 'Linux' -a "$mdest" != 'alef' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'alef' \) \) ] ; then
-# if [ \( "$morigin" != 'dorval-ib' -a "$morigin" != 'alef' -a "$mdest" != 'pollux' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'pollux' \) \) -o \( "$morigin" = 'dorval-ib' -a "$mdest" != 'dorval-ib' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'dorval-ib' \) \) -o \( "$morigin" = 'alef' -a "$mdest" != 'alef' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'alef' \) \) ] ; then
-# if [ "$queue" = 'dataq' -o \( "$morigin" != 'dorval-ib' -a "$morigin" != 'alef' -a "$mdest" != 'pollux' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'pollux' \) \) -o \( "$morigin" = 'dorval-ib' -a "$mdest" != 'dorval-ib' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'dorval-ib' \) \) -o \( "$morigin" = 'alef' -a "$mdest" != 'alef' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'alef' \) \) ] ; then
 if [ "$queue" = 'dataq' -o \( "$morigin" != 'mez' -a "$morigin" != 'castor' -a "$mdest" != 'pollux' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'pollux' \) \) -o \( "$morigin" = 'mez' -a "$mdest" != 'mez' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'mez' \) \) -o \( "$morigin" = 'castor' -a "$mdest" != 'castor' -a \( "$queue" = 'tape08' -o "$queue" = 'cfsxfer' -o "$queue" = 'ccrnftp' -o "$queue" = 'castor' \) \) ] ; then
 
 Tqueue=$queue
@@ -1642,7 +1491,7 @@ if [ -s "\$CUSTOM_ENV_FILE" ] ; then
  . \$CUSTOM_ENV_FILE || : 
 else
 #  if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/users/tor/acrn/src/generic/."  ] ; then [ -s "/users/tor/acrn/src/generic/cccma_setup_profile" ] && . /users/tor/acrn/src/generic/cccma_setup_profile || : ; fi
-  if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d "/home/scrd101/generic/." ] ; then [ -s "/home/scrd101/generic/sc_cccma_setup_profile" ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
+  if [ -z "\$SYSTEM_SETUP" -a -z "\$CCRNSRC" -a -d /home/scrd101/generic/. ] ; then [ -s /home/scrd101/generic/sc_cccma_setup_profile ] && . /home/scrd101/generic/sc_cccma_setup_profile || : ; fi
 fi
 # if [ "\$SHELL" = '/bin/bash' -a -z "\$BASH_ENV" -a -f "$HOME/.bashrc_batch" ] ; then
 #  BASH_ENV="$HOME/.bashrc_batch" ; export BASH_ENV ; . $HOME/.bashrc_batch
@@ -1707,16 +1556,10 @@ if [ "$nextjob" = 'on' -a "$continue" != 'yes' -a "$resume" != 'yes' ] ; then
     sub=yes
   else  
 # later on
-    # if [ "$queue" = "$mdest" -o \( "$SITE_ID" = Dorval -a "$mdest" = 'sx' -a "$host" = hiru \) \
-    #                          -o \( "$SITE_ID" = Dorval -a "$mdest" = 'yata' -a "$HOSTHW" = 'SX-6' \) \
-    # if [ "$queue" = "$mdest"  \
-    #                          -o \( "$SITE_ID" = Dorval -a \( "$mdest" = 'saiph' -o "$mdest" = 'maia' -o "$mdest" = 'zeta' \) -a "$OS" = 'AIX' \) \
-    #                          -o \( "$SITE_ID" = Dorval -a \( "$mdest" = 'dorval-ib' -o "$mdest" = 'alef' \) -a "$OS" = 'Linux' \) \
-    #                          -o \( "$SITE_ID" = Dorval -a "$mdest" = 'orion'  -a "$host" = pollux \) ] ; then
+    #                        -o \( "$SITE_ID" = Dorval -a \( "$mdest" = 'mez' -o "$mdest" = 'castor' -o "$mdest" = 'pollux' \) -a "$OS" = 'Linux' \)  \
     if [ "$queue" = "$mdest"  \
-                             -o \( "$SITE_ID" = Dorval -a \( "$mdest" = 'hadar' -o "$mdest" = 'spica' \) -a "$OS" = 'AIX' \) \
-                             -o \( "$SITE_ID" = Dorval -a \( "$mdest" = 'mez' -o "$mdest" = 'castor' -o "$mdest" = 'pollux' \) -a "$OS" = 'Linux' \)  \
-                             -o \( "$SITE_ID" = DrvlSC -a \( "$mdest" = 'hare' -o "$mdest" = 'brooks' -o "$mdest" = 'ppp1' -o "$mdest" = 'ppp2' \) -a "$OS" = 'Linux' \) ] ; then
+                             -o \( "$SITE_ID" = DrvlSC -a \( "$mdest" = 'hare' -o "$mdest" = 'brooks' -o "$mdest" = 'banting' -o "$mdest" = 'daley' \
+                                                          -o "$mdest" = 'ppp1' -o "$mdest" = 'ppp2' -o "$mdest" = 'ppp3' -o "$mdest" = 'ppp4' \) -a "$OS" = 'Linux' \) ] ; then
       line="chmod g+r $string_dir/${crawork}_string ; chmod u+x $string_dir/${crawork}_string ; $string_dir/${crawork}_string"
     else
       if [ "$sub" = 'yes' ] ; then
@@ -1739,20 +1582,9 @@ if [ "$nextjob" = 'on' -a "$continue" != 'yes' -a "$resume" != 'yes' ] ; then
        else
         # nqs_jobname=`echo ${nqsprfx}${jobname}${nqsext} | cut -c1-14`
         nqs_jobname=`echo ${nqsprfx}${jobname}${nqsext}`
-        # if [ \( "$SITE_ID" = 'Dorval' -a \( \( "$mdest" = 'yonaka' -a "$HOSTID" = 'yonaka' \) \
-        #                               -o \( "$mdest" = 'yata' -a \( "$HOSTID" = 'yata' -o "$HOSTHW" = 'SX-6' \) \) \
-        #                               -o \( "$mdest" = 'kaze' -a "$HOSTID" = 'kaze' \) \
-        #                               -o \( "$mdest" = 'sx' -a "$HOSTID" = 'hiru' \) \) \) \
-        # if [ \( "$SITE_ID" = 'Dorval' \
-        #                               -a \( \( "$mdest" = 'saiph' -o "$mdest" = 'maia' -o "$mdest" = 'zeta' -o "$mdest" = 'algol' -o "$mdest" = 'hadar' -o "$mdest" = 'spica' \)  \
-        #                                  -a \( "$HOSTID" = 'pollux' -o "$OS" = 'AIX' \) \) \) \
 
         if [ "$SITE_ID" = 'DrvlSC' -o \( "$SITE_ID" = 'Dorval' \
                                       -a \( "$mdest" = 'hadar' -o "$mdest" = 'spica' \)  \) ] ; then
-          #                           -a \( \( "$mdest" = 'saiph' -o "$mdest" = 'maia' -o "$mdest" = 'zeta' -o "$mdest" = 'algol' -o "$mdest" = 'hadar' -o "$mdest" = 'spica' \)  \
-          #                           -a "$OS" = 'AIX' \) \) \
-          #                                                         ] ; then
-          #  -o \( "$SITE_ID" = 'Victoria' -a "$OSexec" = 'aix5' \) ] ; then
           NQSTlmt='-lR' 
           nprocx=${nprocx:='1'}
           NQSnproc="-c $nprocx -lu $nprocx"
@@ -1776,16 +1608,6 @@ if [ "$nextjob" = 'on' -a "$continue" != 'yes' -a "$resume" != 'yes' ] ; then
           NQSTlmt='-lT' 
           unset NQSnproc
         fi
-        ## if [ "$SITE_ID" = 'Dorval' -a \( "$mdest" = 'kaze' -o "$mdest" = 'yonaka' -o "$mdest" = 'yata' \) ] ; then 
-        ##  X5tmem=`echo $memory | tr '[A-Z]' '[a-z]' | sed -n -e '/^.*mb$/p'`
-        ##  if [ -n "$X5tmem" ] ; then
-        ##    X5tmem=`echo $X5tmem | sed -n -e 's/mb//p'`
-        ##    if [ "$X5tmem" -lt "$X5minmem_mb" ] ; then
-        ##      memory="$X5minmem_mb""mb"
-        ##    fi
-        ##  fi 
-        ## fi
-        # if [ "$SITE_ID" = 'Dorval' -a "$HOSTID" != 'pollux' -a \( "$queue" = 'pollux' -o "$queue" = 'orion' \) ] ; then AnnoYance="$E_NOBODY" ; else unset AnnoYance || : ; fi
         unset AnnoYance || :
         line="$CCCQSUB -q $queue $string_dir/${crawork}_string\
                    ${AnnoYance} $NQSTlmt $time -lM $memory -r $nqs_jobname $NQSnproc -eo -o $logfile && ( rmllfls || : ) || exit \$?"
@@ -1803,7 +1625,7 @@ if [ "$nextjob" = 'on' -a "$continue" != 'yes' -a "$resume" != 'yes' ] ; then
 #  or within the submitted job upon executing (=no).
 if [ "$SITE_ID" = 'DrvlSC' -a "$string_dir" = "${HOME}/.queue/.crawork" -a "$script" != 'yes' -a "$nonqs" != 'yes' ] ; then
  create_string_now='yes'
-else
+else 
  create_string_now='no'
 fi
 
@@ -1835,6 +1657,7 @@ cat <<endcat >> end2
 end_of_string
 $line 
 endcat
+
 fi # create_string_now
 
 fi
@@ -1864,7 +1687,6 @@ fi
 #  * Put all the different sections together into the final job.
 #  * Ensure Bourne shell is invoked if running in Victoria.
 
-# if [ "$SITE_ID" = Victoria ] ; then
 touch $jobname
 if [ "$create_string_now" = 'yes' ] ; then
  [ -f $string_dir/${crawork}_string ] && \rm -f $string_dir/${crawork}_string && sleep 2 || : ; touch $string_dir/${crawork}_string ; sleep 1
@@ -1896,28 +1718,12 @@ else
  fi
 fi
 
-# if [ "$mdest" = 'pollux' -a "$SITE_ID" = 'Dorval' -a "$host" != 'pollux' ] ; then
-# if [ \( "$mdest" = 'pollux' -o "$mdest" = 'orion' \) -a "$SITE_ID" = 'Dorval' -a "$host" != 'pollux' ] ; then
-# 
-#  jobname_sh_bsh="${jobname}_sh_bsh"
-#  (cat $jobname | sed 's/\/bin\/sh/\/bin\/bsh/g' ) > $jobname_sh_bsh 2>/dev/null
-#  \mv $jobname_sh_bsh $jobname
-# 
-# else
-
-#if [ "$SITE_ID" = 'Dorval' -a "$mdest" != 'pollux' -a "$mdest" != 'orion' ] ; then
  if [ "$SITE_ID" = 'Dorval' -o "$SITE_ID" = 'DrvlSC' ] ; then
 
  jobname_bsh_sh="${jobname}_bsh_sh"
  touch $jobname_bsh_sh
  (cat $jobname | sed 's/\/bin\/bsh/\/bin\/sh/g' ) >> $jobname_bsh_sh 2>/dev/null
  \mv $jobname_bsh_sh $jobname
-
-###  elif [ "$mdest" = 'lxsrv' -o "$mdest" = 'lxsrv2' -o "$mdest" = 'lxsrvnew' ] ; then
-### 
-###  jobname_sh_bsh="${jobname}_sh_bsh"
-###  (cat $jobname | sed 's/\/bin\/sh/\/bin\/ash/g' ) > $jobname_sh_bsh 2>/dev/null
-###  \mv $jobname_sh_bsh $jobname
 
  else
 
@@ -2026,38 +1832,9 @@ else
      else
       # nqs_jobname=`echo ${nqsprfx}${jobname}${nqsext}.$$ | cut -c1-14`
       nqs_jobname=`echo ${nqsprfx}${jobname}${nqsext}.$$`
-      ## if [ \( "$SITE_ID" = 'Dorval' -a \( \( "$mdest" = 'yonaka' -a "$HOSTID" = 'yonaka' \) \
-      ##                               -o \( "$mdest" = 'yata' -a \( "$HOSTID" = 'yata' -o "$HOSTHW" = 'SX-6' \) \) \
-      ##                               -o \( "$mdest" = 'kaze' -a "$HOSTID" = 'kaze' \) \
-      ##                               -o \( "$mdest" = 'sx' -a "$HOSTID" = 'hiru' \) \) \) \
-
-      if [ \( "$SITE_ID" = 'Dorval' \
-                                      -a \( "$mdest" = 'hadar' -o "$mdest" = 'spica' \)  \) ] ; then
-        #                           -a \( \( "$mdest" = 'saiph' -o "$mdest" = 'maia' -o "$mdest" = 'zeta' -o "$mdest" = 'algol' -o "$mdest" = 'hadar' -o "$mdest" = 'spica' \)  \
-        #                              -a "$OS" = 'AIX' \) \) \
-        #                                                        ] ; then
-        # -o \( "$SITE_ID" = 'Victoria' -a "$OSexec" = 'aix5' \) ] ; then
-        NQSTlmt='-lR' 
-        nprocx=${nprocx:='1'}
-        NQSnproc="-c $nprocx -lu $nprocx"
-        if [ -n "$nnodex" ] ; then
-         Qnnode="$nnodex"
-         export Qnnode
-        fi
-        if [ -n "$geometryx" ] ; then
-         Qgeometry="$geometryx"
-         export Qgeometry
-        fi
-        if [ -n "$phys_nodex" ] ; then
-         Qphys_node="$phys_nodex"
-         export Qphys_node
-        fi
-        if [ -n "$delaymin" ] ; then
-         Qdelaymin="$delaymin"
-         export Qdelaymin
-        fi
-      elif [ "$SITE_ID" = 'DrvlSC' \
-                 -a \( "$mdest" = 'hare' -o "$mdest" = 'brooks' -o "$mdest" = 'ppp1' -o "$mdest" = 'ppp2' \) ] ; then
+      if [ "$SITE_ID" = 'DrvlSC' \
+                 -a \( "$mdest" = 'hare' -o "$mdest" = 'brooks' -o "$mdest" = 'banting' -o "$mdest" = 'daley' \
+                    -o "$mdest" = 'ppp1' -o "$mdest" = 'ppp2' -o "$mdest" = 'ppp3' -o "$mdest" = 'ppp4' \) ] ; then
         #        -a \( "$mdest" = 'hare' -o "$mdest" = 'brooks' \) ] ; then
         NQSTlmt='-lR' 
         nprocx=${nprocx:='1'}
@@ -2082,15 +1859,6 @@ else
         NQSTlmt='-lT' 
         unset NQSnproc
       fi
-      ## if [ "$SITE_ID" = 'Dorval' -a \( "$mdest" = 'kaze' -o "$mdest" = 'yonaka' -o "$mdest" = 'yata' -o "$mdest" = 'rigel' \) ] ; then 
-      ##  X5tmem=`echo $memory | tr '[A-Z]' '[a-z]' | sed -n -e '/^.*mb$/p'`
-      ##  if [ -n "$X5tmem" ] ; then
-      ##    X5tmem=`echo $X5tmem | sed -n -e 's/mb//p'`
-      ##    if [ "$X5tmem" -lt "$X5minmem_mb" ] ; then
-      ##      memory="$X5minmem_mb""mb"
-      ##    fi
-      ##  fi 
-      ## fi
       # if [ "$SITE_ID" = 'Dorval' -a "$HOSTID" != 'pollux' -a \( "$queue" = 'pollux' -o "$queue" = 'orion' \) ] ; then AnnoYance="$E_NOBODY" ; else unset AnnoYance || : ; fi
       unset AnnoYance || :
       $CCCQSUB -q $queue $jobname.$$_$Stamp ${AnnoYance} -r $nqs_jobname $NQSTlmt $time -lM $memory $NQSnproc -eo -o $logfile || exit $?
