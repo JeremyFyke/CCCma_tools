@@ -417,7 +417,7 @@ class CanESMsetup:
             f.write(readme)
 
     @wrap_canesm_remotefail
-    def run_command(self, command: str, setup_env: bool = True, run_directory: str = None):
+    def run_command(self, command: str, setup_env: bool = True, run_directory: str = None, hide: bool = False):
         """
         runs a command on the remote maching from the :py:attr:`run_directory`
 
@@ -429,6 +429,8 @@ class CanESMsetup:
             if True commands are run inside the job environment
         run_directory :
             location to run the command from. By default commands are ran from the `run_directory`
+        hide : 
+            if True output from remote command is supressed
         """
         if run_directory is None:
             run_directory = self.run_directory
