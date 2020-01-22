@@ -438,9 +438,9 @@ class CanESMsetup:
         with Connection(self.machine, user=self.user, gateway=Connection(self.gateway_conn, user=self.user)) as c:
             with c.cd(run_directory):
                 if setup_env:
-                    result = c.run('. env_setup_file && ' + command, watchers=self.responders)
-                else:
-                    result = c.run(command, watchers=self.responders)
+                    command = '. env_setup_file && ' + command
+
+                result = c.run(command, watchers=self.responders, hide=hide)
         return result
 
     def get_setup_canesm_exec(self):
