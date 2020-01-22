@@ -355,9 +355,6 @@ class CanESMsetup:
         """
         self.logger.info(self.runid + ': copying executables instead of compiling...')
 
-        # we need to compile the diagnostic job in all cases
-        self.run_command(f'./compile_{self.runid} -d {self.job_str}')
-
         if executable_directory is None:
             base_runpath = self.run_command(f'cd {base_directory} && . env_setup_file && echo $RUNPATH',
                                             setup_env=False, run_directory='~').stdout.strip()
