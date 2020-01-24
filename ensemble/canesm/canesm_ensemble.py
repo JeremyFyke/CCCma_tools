@@ -202,6 +202,9 @@ class CanESMensemble:
 
     @property
     def jobs(self) -> List[CanESMsetup]:
+        """
+        get job information for all ensemble members without submitting the jobs
+        """
         if self._jobs is None:
             self._jobs = [self._setup_job(jobidx, setup_on_remote=False) for jobidx in range(self.ensemble_size)]
         return self._jobs
