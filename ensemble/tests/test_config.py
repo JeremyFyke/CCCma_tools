@@ -1,9 +1,10 @@
 import pytest
 import sys
 import os
+import yaml
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from canesm.util import convert_date, year_from_time, month_from_time, previous_month, add_time
+from canesm.util import convert_date, year_from_time, month_from_time, previous_month, add_time, is_null
 from canesm.canesm_ensemble import CanESMensemble
 
 
@@ -49,6 +50,12 @@ class TestLocalConfig:
         assert ens.stop_time == [2014]
         # assert ens.pp_rdm_num_pert == [None]
         assert ens.max_threads == 1
+
+    def test_no_tapeload_or_restart(self):
+
+        # make sure None is passed properly through the yaml setup
+        ens = CanESMensemble.from_config_file(os.path.join(setup_folder, 'no_tapeload_or_restart.yaml'))
+        assert ens.tapeload == ['None', 'None']
 
     def test_broadcasting(self):
 
@@ -162,6 +169,15 @@ class TestLocalConfig:
 
         ens = CanESMensemble.from_config_file(os.path.join(setup_folder, 'test_config_table_dates.yaml'))
         assert ens.run_directory == ['abc', 'abcd', 'abcd', 'abcde', 'abcde']
+
+    def test_is_null(self):
+
+        assert is_null(yaml.load("tapeload: None")['tapeload'])
+        assert is_null(yaml.load("tapeload: none")['tapeload'])
+        assert is_null(yaml.load("tapeload: Null")['tapeload'])
+        assert is_null(yaml.load("tapeload: null")['tapeload'])
+        assert is_null(yaml.load("tapeload: Nil")['tapeload'])
+        assert is_null(yaml.load("tapeload: nil")['tapeload'])
 
 
 if __name__ == '__main__':
