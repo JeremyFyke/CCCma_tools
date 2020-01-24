@@ -11,6 +11,7 @@ from canesm.util import divide_list, log_directory
 from canesm.util import convert_date, add_time
 from canesm.util import read_table, table_path
 from canesm.util import RemoteFile
+from canesm.exceptions import RemoteError
 from fabric import Connection
 from typing import List, Union
 from threading import Thread
@@ -207,7 +208,12 @@ class CanESMensemble:
 
     @property
     def executable_folder(self):
-        return os.path.abspath(os.path.join(self.jobs[0].runpath, '..', self.runids[0] + '_executable_folder'))
+        try:
+            folder = os.path.abspath(os.path.join(self.jobs[0].runpath, '..', self.runids[0] + '_executable_folder'))
+        except RemoteError:
+            folder = os.path.join('$RUNPATH', '..', self.runids[0] + '_executable_folder')
+
+        return folder
 
     def job_runid(self, job_num: int) -> str:
         """
