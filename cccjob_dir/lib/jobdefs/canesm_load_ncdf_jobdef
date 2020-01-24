@@ -34,7 +34,7 @@ set -a
  noprint=on
  nextjob=on
  debug=off
- shortermdir=$canesm_dump_ncdf_short_term
+ shortermdir=$canesm_dump_nc_short_term
 
 #  * ............................. Deck Definition .............................
 jobname=load_${ncdf_uxxx}; time=$stime ; memory=$memory1

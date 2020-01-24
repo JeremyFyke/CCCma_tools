@@ -8,7 +8,7 @@ set -a
 
  runid="runid"; year="yyyy"; mon="mm";
  ncdf_uxxx="nc";
- canesm_dump_ncdf_short_term="off";
+ canesm_dump_nc_short_term="off";
 
   # These variables are set when the job string is created
   #     Note: these seem to be altered/set by cccjob - ultimately, it would be better 

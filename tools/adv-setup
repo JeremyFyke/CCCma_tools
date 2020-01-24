@@ -23,19 +23,6 @@ if [ -z "$CANESM_SRCLNK" ]; then
     [ -z "$TMP_ROOT" ] && bail "adv-setup: TMP_ROOT not inherited" 
 fi
 
-# # check that this is actually an official CMIP run
-# if (( CANESM_CMIP == 1 )); then
-#     echo "CANESM_CMIP set to 1!"
-#     echo "THIS OPTION SHOULD ONLY BE USED FOR OFFICIAL CMIP RUNS!"
-#     read -p "Is this actually an official run? y/[n] " -n 1 -r
-#     echo
-#     if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
-#         echo "Run setup-canesm without cmip=1! It should not be used for development."
-#         rm -rf $TMP_ROOT
-#         exit 1
-#     fi
-# fi
-
 # Machine dependent path structure
 case $(uname -n|awk -F'.' '{print $1}' -) in
   xc1*) # hare
@@ -85,16 +72,20 @@ if [ -z "$CANESM_DFFSFX" ]; then
 # Only if this is a run setup, not a diagnostic setup
 
     # Create RUNPATH dirs for this RUNID where data goes on disk on Backend and Frontend (FE)
-    export RUNPATH=$RUNPATH_ROOT/users/$USER/${CANESM_RUNID}/data
-    export FE_RUNPATH=`echo $RUNPATH | sed 's/work/sitestore/'`
+    RUNPATH_RUNID=$RUNPATH_ROOT/users/$USER/${CANESM_RUNID}
+    FE_RUNPATH_RUNID=`echo $RUNPATH_RUNID | sed 's/work/sitestore/'`
+    export RUNPATH=${RUNPATH_RUNID}/data
+    export FE_RUNPATH=${FE_RUNPATH_RUNID}/data
     [ ! -d "$RUNPATH/." ]  && mkdir -p -m 1755 $RUNPATH
     [ ! -d "$FE_RUNPATH/." ]  && mkdir -p -m 1755 $FE_RUNPATH
 
-    # Create RUNPATH dirs on other machines
-    export RUNPATH_ALT=$RUNPATH_ROOT_ALT/users/$USER/${CANESM_RUNID}/data
-    export FE_RUNPATH_ALT=`echo $RUNPATH_ALT | sed 's/work/sitestore/'`
+    # Create RUNPATH dirs on other halls (create a symlink on sitestore)
+    RUNPATH_ALT_RUNID=$RUNPATH_ROOT_ALT/users/$USER/${CANESM_RUNID}
+    FE_RUNPATH_ALT_RUNID=`echo $RUNPATH_ALT_RUNID | sed 's/work/sitestore/'`
+    export RUNPATH_ALT=${RUNPATH_ALT_RUNID}/data
+    export FE_RUNPATH_ALT=${FE_RUNPATH_ALT_RUNID}/data
     ssh $TRUE_HOST_ALT "[ ! -d $RUNPATH_ALT ]" && ssh $TRUE_HOST_ALT mkdir -p -m 1755 $RUNPATH_ALT
-    ssh $FE_TRUE_HOST_ALT "[ ! -d $FE_RUNPATH_ALT ]" && ssh $FE_TRUE_HOST_ALT mkdir -p -m 1755 $FE_RUNPATH_ALT
+    ssh $FE_TRUE_HOST_ALT "[ ! -d $FE_RUNPATH_ALT ]" && ssh $FE_TRUE_HOST_ALT "ln -s $FE_RUNPATH_RUNID $FE_RUNPATH_ALT_RUNID"
 
     # Check if RUNID_ROOT already existing and give option to copy
     if [ -d $RUNID_ROOT ]; then
@@ -214,7 +205,7 @@ if  [ -z "$CANESM_SRCLNK" ]; then
     # POTENTIAL: this could be turned into a submodule
     ssh $FE_TRUE_HOST "cd $CCRNSRC && git clone --recursive git@gitlab.science.gc.ca:CanESM/ncconv.git"
     cd ncconv
-    git checkout v1.3.1.7 && git submodule update
+    git checkout v1.3.1.8 && git submodule update
     NCCONV_SHA1=`git rev-parse HEAD`
     cd $CCRNSRC
 else
@@ -339,6 +330,11 @@ sed -i "s:nemo_repo=.*:nemo_repo=${CCRNSRC}/CanESM/CanNEMO/:g" ${WRK_DIR}/canesm
 sed -i "s:cancpl_repo=.*:cancpl_repo=${CCRNSRC}/CanESM/CanCPL/:g" ${WRK_DIR}/canesm.cfg
 ## Enable the next line to propagate $CANESM_CMIP into "production" setting in ${WRK_DIR}/canesm.cfg
 sed -i "s/^production=.*/production=${CANESM_CMIP}/g" ${WRK_DIR}/canesm.cfg
+# handle defaults for non-cmip runs
+if (( CANESM_CMIP == 0 )) ; then
+    sed -i "s/^override_activity_id=.*\#/override_activity_id=\"CCCma\" \#/" ${WRK_DIR}/canesm.cfg
+    sed -i "s/^override_source_id=.*\#/override_source_id=\"CanESM5-${runid}\" \#/" ${WRK_DIR}/canesm.cfg
+fi
 
 # in plotmix_job
 sed -i -e "s/runid=runid;/runid=${CANESM_RUNID};/" -e "s/username=username;/username=$NAME;/" -e "s/user=USER;/user=$USER;/" ${WRK_DIR}/plotmix_job_${CANESM_RUNID}
@@ -350,9 +346,9 @@ ln -s $CCRNSRC/post_jobs $WRK_DIR/post_jobs
 
 # Link in environment files
 #ln -sf $CCRNSRC/generic/env_setup_file ${WRK_DIR}/BE_env_setup_file
-rm -f ${WRK_DIR}/CanESM_source_link ${WRK_DIR}/bin_link
+rm -f ${WRK_DIR}/CanESM_source_link ${WRK_DIR}/code_link
 ln -s $CCRNSRC/CanESM ${WRK_DIR}/CanESM_source_link
-ln -s $CCRNSRC/bin    ${WRK_DIR}/bin_link
+ln -s $CCRNSRC        ${WRK_DIR}/code_link
 
 ########################################################################
 # 8. Wrap-up 
