@@ -84,16 +84,16 @@ if [ -z "$CANESM_DFFSFX" ]; then
     ssh $FE_TRUE_HOST_ALT "[ ! -d $FE_RUNPATH_ALT ]" && ssh $FE_TRUE_HOST_ALT mkdir -p -m 1755 $FE_RUNPATH_ALT
 
     # Check if RUNID_ROOT already existing and give option to copy
-    if [ -d $RUNID_ROOT ]; then
-      echo "WARNING: directory $RUNID_ROOT already exists!"
+    if [ -d $RUNID_ROOT/code ]; then
+      echo "WARNING: directory $RUNID_ROOT/code already exists!"
       read -p "Do you want to rename it and continue? y/[n] " -n 1 -r
       echo
       if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
 	bail "ERROR: Cleanup or choose a new runid"
       else
 	stamp=`date "+%j%H%M%S"$$`
-	echo "Rename $RUNID_ROOT to $RUNID_ROOT.$stamp and continue."
-	mv $RUNID_ROOT $RUNID_ROOT.$stamp
+	echo "Rename $RUNID_ROOT/code to $RUNID_ROOT/code.$stamp and continue."
+	mv $RUNID_ROOT/code $RUNID_ROOT/code.$stamp
       fi
     fi
 

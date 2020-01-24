@@ -123,11 +123,6 @@ class CanESMensemble:
 
         self.config_file = None
 
-        try:
-            self.executable_folder = os.path.join(self.run_directory, f'{self.job_runid(0)}_executables')
-        except TypeError:
-            self.executable_folder = os.path.join(self.run_directory[0], f'{self.job_runid(0)}_executables')
-
         self.max_threads = 1
         self.log_file = os.path.join(log_directory(), self.job_runid(0) + '.log')
 
@@ -209,6 +204,10 @@ class CanESMensemble:
     @property
     def runids(self) -> List[str]:
         return [self.job_runid(idx) for idx in range(self.ensemble_size)]
+
+    @property
+    def executable_folder(self):
+        return os.path.abspath(os.path.join(self.jobs[0].runpath, '..', self.runids[0] + '_executable_folder'))
 
     def job_runid(self, job_num: int) -> str:
         """
