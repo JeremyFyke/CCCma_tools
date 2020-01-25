@@ -490,7 +490,7 @@ class CanESMensemble:
                                                str(os.path.basename(self.config_file).split('.')[0]) + '-copy.yaml')
                     c.put(os.path.realpath(self.config_file), remote_yaml)
                     with RemoteFile(remote_yaml, self.machine, self.user, self.gateway_conn, mode='a+') as f:
-                        f.write('\n# setup by canesm-ensemble ' + canesm.__version__)
+                        f.write(f'\n# setup by canesm-ensemble {canesm.__version__}')
                     c.run('chmod u=rw,g=r,o=r ' + remote_yaml)
                     if 'config_table' in opt.keys():
                         table = table_path(opt['config_table'], self.config_file)
