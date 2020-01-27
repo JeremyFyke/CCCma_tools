@@ -27,8 +27,14 @@ class CanESMsubmitter:
         if self.max is not None and self.n >= self.max:
             raise StopIteration
 
-        self.current_job = self.db.query('SELECT runid, rundirectory, jobstring '
-                                         'FROM status WHERE submitted=0 AND setup=1 LIMIT 1')
+        try:
+            self.current_job = self.db.query('SELECT runid, rundirectory, jobstring '
+                                             'FROM status WHERE submitted=0 AND setup=1 LIMIT 1')
+        except FileNotFoundError:
+            message = 'Could not find the ensemble database. Have you called "setup-ensemble" ' \
+                      'before calling "submit-ensemble"?'
+            raise FileNotFoundError(message)
+
         if len(self.current_job) == 0:
             unsubmitted = self.db.query('SELECT runid FROM status WHERE submitted=0 AND setup=0 LIMIT 1')
             if len(unsubmitted) == 0:
