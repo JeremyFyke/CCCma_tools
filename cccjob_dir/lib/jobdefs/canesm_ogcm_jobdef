@@ -40,6 +40,9 @@
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
 
+ runmode=OMIP
+ model_variant=p2
+
 # post-processing switch
 # with_post_processing = 1 means to post-process model output on frontend
 # with_post_processing = 0 means to run model only
