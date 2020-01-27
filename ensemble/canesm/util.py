@@ -398,3 +398,15 @@ def write_table(data: dict, filename: str):
             table_dict[key] = data[key]
 
     pd.DataFrame(data=table_dict).to_csv(filename, sep='\t', index=False)
+
+
+def is_null(value):
+
+    if (value is None):
+        return True
+
+    if type(value) is str:
+        if value.lower() in ['none', 'null', 'nil']:
+            return True
+
+    return False
