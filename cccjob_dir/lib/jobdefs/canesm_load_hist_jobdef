@@ -24,17 +24,32 @@ set -a
    fi
  fi
 
+ # These variables are set when the job string is created
+ previous_year=NotSet
+ previous_month=NotSet
+
+ current_year=NotSet
+ current_month=NotSet
+
+ next_year=NotSet
+ next_month=NotSet
+
+ run_start_year=NotSet
+ run_start_month=NotSet
+ run_stop_year=NotSet
+ run_stop_month=NotSet
+
  crawork="crawork";
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
  lopgm="lopgm"; stime="10800"; memory1="4gb";
 
 #  * ............................ Condef Parameters ............................
 
- hpcarc_user=unknown
  noprint=on
  nextjob=on
  debug=off
  shortermdir=$canesm_dump_hist_short_term
+ hpcarc_user=unknown
 
 #  * ............................. Deck Definition .............................
 jobname=load_${uxxx}; time=$stime ; memory=$memory1
