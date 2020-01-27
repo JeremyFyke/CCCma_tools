@@ -6,7 +6,7 @@ from typing import Dict, Union
 from canesm.exceptions import wrap_canesm_remotefail, RemoteError
 import canesm
 from canesm.util import (RemoteFile, RemoteDBConn, ProcessBash, ProcessCPPDef, ProcessString,
-                         year_from_time, month_from_time, previous_month, add_time)
+                         year_from_time, month_from_time, previous_month, add_time, is_null)
 from typing import Type, List
 import logging
 import pandas as pd
@@ -279,6 +279,9 @@ class CanESMsetup:
 
     def _setup_restart_files(self):
 
+        if is_null(self.tapeload):
+            return
+
         if self.tapeload:
             # set the output filename to the month preceeding the start of the run
             self.restart_files['date_out'] = previous_month(year=self.start_year, month=self.start_month)
@@ -290,6 +293,9 @@ class CanESMsetup:
         """
         Move restart files from disc or tape to $RUNPATH
         """
+        if is_null(self.tapeload):
+            return
+
         self.logger.info(self.runid + ': saving restarts...')
         option_str = ''
         if self.inline_from_local:
@@ -354,9 +360,6 @@ class CanESMsetup:
         Reuse the base directory executables instead of recompiling for each run
         """
         self.logger.info(self.runid + ': copying executables instead of compiling...')
-
-        # we need to compile the diagnostic job in all cases
-        self.run_command(f'./compile_{self.runid} -d {self.job_str}')
 
         if executable_directory is None:
             base_runpath = self.run_command(f'cd {base_directory} && . env_setup_file && echo $RUNPATH',
