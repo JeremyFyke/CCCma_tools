@@ -11,6 +11,7 @@ from canesm.util import divide_list, log_directory
 from canesm.util import convert_date, add_time
 from canesm.util import read_table, table_path
 from canesm.util import RemoteFile
+from canesm.exceptions import RemoteError
 from fabric import Connection
 from typing import List, Union
 from threading import Thread
@@ -123,11 +124,6 @@ class CanESMensemble:
 
         self.config_file = None
 
-        try:
-            self.executable_folder = os.path.join(self.run_directory, f'{self.job_runid(0)}_executables')
-        except TypeError:
-            self.executable_folder = os.path.join(self.run_directory[0], f'{self.job_runid(0)}_executables')
-
         self.max_threads = 1
         self.log_file = os.path.join(log_directory(), self.job_runid(0) + '.log')
 
@@ -212,6 +208,15 @@ class CanESMensemble:
     @property
     def runids(self) -> List[str]:
         return [self.job_runid(idx) for idx in range(self.ensemble_size)]
+
+    @property
+    def executable_folder(self):
+        try:
+            folder = os.path.abspath(os.path.join(self.jobs[0].runpath, '..', self.runids[0] + '_executable_folder'))
+        except RemoteError:
+            folder = os.path.join('$RUNPATH', '..', self.runids[0] + '_executable_folder')
+
+        return folder
 
     def job_runid(self, job_num: int) -> str:
         """
@@ -488,7 +493,7 @@ class CanESMensemble:
                                                str(os.path.basename(self.config_file).split('.')[0]) + '-copy.yaml')
                     c.put(os.path.realpath(self.config_file), remote_yaml)
                     with RemoteFile(remote_yaml, self.machine, self.user, self.gateway_conn, mode='a+') as f:
-                        f.write('\n# setup by canesm-ensemble ' + canesm.__version__)
+                        f.write(f'\n# setup by canesm-ensemble {canesm.__version__}')
                     c.run('chmod u=rw,g=r,o=r ' + remote_yaml)
                     if 'config_table' in opt.keys():
                         table = table_path(opt['config_table'], self.config_file)
