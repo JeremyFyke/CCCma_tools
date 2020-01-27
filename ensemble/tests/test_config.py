@@ -172,12 +172,12 @@ class TestLocalConfig:
 
     def test_is_null(self):
 
-        assert is_null(yaml.load("tapeload: None")['tapeload'])
-        assert is_null(yaml.load("tapeload: none")['tapeload'])
-        assert is_null(yaml.load("tapeload: Null")['tapeload'])
-        assert is_null(yaml.load("tapeload: null")['tapeload'])
-        assert is_null(yaml.load("tapeload: Nil")['tapeload'])
-        assert is_null(yaml.load("tapeload: nil")['tapeload'])
+        assert is_null(yaml.load("tapeload: None", Loader=yaml.SafeLoader)['tapeload'])
+        assert is_null(yaml.load("tapeload: none", Loader=yaml.SafeLoader)['tapeload'])
+        assert is_null(yaml.load("tapeload: Null", Loader=yaml.SafeLoader)['tapeload'])
+        assert is_null(yaml.load("tapeload: null", Loader=yaml.SafeLoader)['tapeload'])
+        assert is_null(yaml.load("tapeload: Nil", Loader=yaml.SafeLoader)['tapeload'])
+        assert is_null(yaml.load("tapeload: nil", Loader=yaml.SafeLoader)['tapeload'])
 
 
 if __name__ == '__main__':
