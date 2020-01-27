@@ -495,7 +495,7 @@ class CanESMsetup:
 
         # setup config files
         self._setup_basefile()
-        self._setup_canesm_cfg()
+        self._setup_canesm_cfg(update_rtdiag=False)
         self._setup_phys_parm()
         self._setup_inline_diag()
         self._setup_restart_files()
