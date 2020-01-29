@@ -306,7 +306,6 @@ if (( add_cccma_vars == 1 )) ; then
             NCCONV_BRANCH=$(get_branch_name $NCCONV_DIR)
             [[ "$NCCONV_BRANCH" == "$TMP_PROD_BRANCH" ]] || git checkout -b $TMP_PROD_BRANCH
             set_git_email
-            git checkout -b prod-${runid}
             git add tables/variable_tables/*
             git add cmor_tools/cmip6-cmor-tables
             git commit -m "added CCCma variables to variable tables"
