@@ -530,7 +530,7 @@
         "hash_prod_cmmt": "c7fe6440b6a9d0491437df884596ce46c53fe9db"
     }, 
     "CanESM5-CanOE-ccb-Amon-c2-his01-200501_200512": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": -10862185769064660950, 
         "hash_prod_cmmt": "c7fe6440b6a9d0491437df884596ce46c53fe9db"
     }, 
@@ -555,7 +555,7 @@
         "hash_prod_cmmt": null
     }, 
     "CanESM5-CanOE-cct-Amon-c2-his01-200501_200512": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": -2919255261495665286, 
         "hash_prod_cmmt": "c7fe6440b6a9d0491437df884596ce46c53fe9db"
     }, 
@@ -1910,7 +1910,7 @@
         "hash_prod_cmmt": "c7fe6440b6a9d0491437df884596ce46c53fe9db"
     }, 
     "CanESM5-CanOE-emiso4-AERmon-c2-his01-200501_200512": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": -1887032560733780472, 
         "hash_prod_cmmt": "c7fe6440b6a9d0491437df884596ce46c53fe9db"
     }, 
@@ -16280,7 +16280,7 @@
         "hash_prod_cmmt": "1c930b8899a6583c7ef0da1cddbfafbeb951e46d"
     }, 
     "CanESM5-sithick-SImon-p2-his01-2005_2005": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": -1908920530771552862, 
         "hash_prod_cmmt": "1c930b8899a6583c7ef0da1cddbfafbeb951e46d"
     }, 
