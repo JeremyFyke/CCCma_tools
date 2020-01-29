@@ -15,14 +15,29 @@ set -a
  if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
    # if not defined, it is assume a one time job at the beginning of the run.
    # assign previous month
-   mon=`echo $run_start_month | awk '{printf "%02d",$1-1}'`
+   mon=$(printf "%02d" `expr $run_start_month - 1`)
    if [ $mon -lt 1 ] ; then
      mon=12
-     year=`echo $run_start_year | awk '{printf "%d",$1-1}'`
+     year=`expr $run_start_year - 1`
    else
      year=$run_start_year
    fi
  fi
+
+ # These variables are set when the job string is created
+ previous_year=NotSet
+ previous_month=NotSet
+
+ current_year=NotSet
+ current_month=NotSet
+
+ next_year=NotSet
+ next_month=NotSet
+
+ run_start_year=NotSet
+ run_start_month=NotSet
+ run_stop_year=NotSet
+ run_stop_month=NotSet
 
  crawork="crawork";
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
@@ -30,11 +45,11 @@ set -a
 
 #  * ............................ Condef Parameters ............................
 
- hpcarc_user=unknown
  noprint=on
  nextjob=on
  debug=off
  shortermdir=$canesm_dump_hist_short_term
+ hpcarc_user=unknown
 
 #  * ............................. Deck Definition .............................
 jobname=load_${uxxx}; time=$stime ; memory=$memory1
