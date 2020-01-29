@@ -1,5 +1,5 @@
 #!/bin/bash
-set -ex
+set -e
 # Take in the metadata contained in the given config file and populate the following
 # tables to be used in the netcdf converison of model output:
 #   - the experiments table
@@ -11,7 +11,7 @@ set -ex
 #=========================
 
 # Function to bail intelligently
-bail_prefix="$0 ERROR:"
+bail_prefix="$(basename $0) ERROR:"
 function bail(){
 	echo "${bail_prefix}: $*"
 	exit 1
@@ -164,11 +164,20 @@ NEW_ENTRY="| $runid | $activity_id | $source_id | $experiment_id | $subexperimen
 NEW_ENTRY=${NEW_ENTRY}"| $variant_label | | $parent_runid | $branch_time_in_parent "
 NEW_ENTRY=${NEW_ENTRY}"| $branch_time_in_child | ${run_start_time/:/m}:${run_stop_time/:/m} | $USER | hall${HALLN} | | |"
 
+#-------------------------------------------------------------------------
+# If this is a CMIP run confirm that the parent_runid is ALSO in the table
+#-------------------------------------------------------------------------
+
+runids=$(awk '{print $2}' $EXPTAB_FILENAME)
+if (( CANESM_CMIP == 1 )); then
+    PARENT_RUNID_PAT='\b'$parent_runid'\b'
+    [[ $runids =~ $PARENT_RUNID_PAT ]] || bail "CANESM_CMIP==1: the parent runid MUST have an entry in the experiment table!"
+fi
+
 #----------------------------------------------------------------------------------------------
 # check if there is already an entry for this runid, and ask user if they want to update, if so
 #----------------------------------------------------------------------------------------------
 
-runids=$(awk '{print $2}' $EXPTAB_FILENAME)
 RUNID_PAT='\b'$runid'\b'
 if [[ $runids =~ $RUNID_PAT ]]; then
 
@@ -226,6 +235,7 @@ if [[ $runids =~ $RUNID_PAT ]]; then
                     # keep OLD_ENTRY
                     echo "Maintaining old entry - update the metadata $CONFIG_FILE !"
                     echo "Halting..."
+                    exit 1
                     break
                     ;;
                 *)
@@ -278,20 +288,29 @@ if (( add_cccma_vars == 1 )) ; then
 
     # if this is an "official" run, commit changes in the variable table so pycmor can be ran with the '--prod' flag
     if (( CANESM_CMIP == 1 )) ; then
-        # update cmor table submodule
-        cd $CMOR_TABS_DIR
-        set_git_email
-        git checkout -b prod-${runid}
-        git add Tables/*
-        git commit -m "added CCCma variables to variable tables"
+        TMP_PROD_BRANCH="prod-${runid}"
 
-        # update main repo
+        # update/commit cmor table submodule if necessary
+        cd $CMOR_TABS_DIR
+        if [[ -n "$(git status --porcelain)" ]]; then
+            CV_BRANCH=$(get_branch_name $CMOR_TABS_DIR)
+            [[ "$CV_BRANCH" == "$TMP_PROD_BRANCH" ]] || git checkout -b $TMP_PROD_BRANCH
+            set_git_email
+            git add Tables/*
+            git commit -m "added CCCma variables to variable tables"
+        fi
+
+        # update/commit main repo if necessary
         cd $NCCONV_DIR
-        set_git_email
-        git checkout -b prod-${runid}
-        git add tables/variable_tables/*
-        git add cmor_tools/cmip6-cmor-tables
-        git commit -m "added CCCma variables to variable tables"
+        if [[ -n "$(git status --porcelain)" ]]; then
+            NCCONV_BRANCH=$(get_branch_name $NCCONV_DIR)
+            [[ "$NCCONV_BRANCH" == "$TMP_PROD_BRANCH" ]] || git checkout -b $TMP_PROD_BRANCH
+            set_git_email
+            git checkout -b prod-${runid}
+            git add tables/variable_tables/*
+            git add cmor_tools/cmip6-cmor-tables
+            git commit -m "added CCCma variables to variable tables"
+        fi
     fi
 fi
 
@@ -302,7 +321,6 @@ fi
 #       this script
 
 if [[ -n $ADDED_OR_UPDATED ]] || [[ $ENTRY_EQUIVALENT == 'yes' ]]; then 
-    echo "boom"
     # check for source id and experiment id
     check_CVs -q --src $source_id --CV $CMOR_CV_FILE || source_not_present=1 
     check_CVs -q --exp $experiment_id --CV $CMOR_CV_FILE || experiment_not_present=1
