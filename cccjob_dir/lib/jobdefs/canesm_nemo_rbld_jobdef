@@ -13,6 +13,13 @@ set -a
  nemo_jpnij="nnn";
  run_start_year="yyy"
  run_start_month="mm"
+
+ if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
+   # if not defined, it is assume a one time job at the beginning of the run.
+   mon=$(printf "%02d" `expr $run_start_month - $months_gcm + 12`)
+   year=`expr $run_start_year - 1`
+ fi
+
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
  lopgm="lopgm"; stime="7200"; memory1="4gb";
 
@@ -35,12 +42,6 @@ jobname=rbld-nemo; time=$stime ; memory=$memory1
 .   comjcl.cdk
 cat > Execute_Script <<'end_of_script'
 # Rebuild NEMO tiles on PPP. NCS, April 2018.
-
- if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
-   # if not defined, it is assume a one time job at the beginning of the run.
-   mon=$(printf "%02d" `expr $run_start_month - $months_gcm + 12`)
-   year=`expr $run_start_year - 1`
- fi
 
 # Add job specific functions, definitions etc
   : ; . local_defs

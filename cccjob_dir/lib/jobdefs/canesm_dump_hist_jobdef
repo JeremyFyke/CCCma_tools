@@ -15,20 +15,32 @@ set -a
  # set the default to not delete files (they will be deleted in a separate job)
  delete_hist=off
 
-  # These variables are set when the job string is created
-  previous_year=NotSet
-  previous_month=NotSet
+ if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
+   # if not defined, it is assume a one time job at the beginning of the run.
+   # assign previous month
+   mon=$(printf "%02d" `expr $run_start_month - 1`)
+   if [ $mon -lt 1 ] ; then
+     mon=12
+     year=`expr $run_start_year - 1`
+   else
+     year=$run_start_year
+   fi
+ fi
 
-  current_year=NotSet
-  current_month=NotSet
+ # These variables are set when the job string is created
+ previous_year=NotSet
+ previous_month=NotSet
 
-  next_year=NotSet
-  next_month=NotSet
+ current_year=NotSet
+ current_month=NotSet
 
-  run_start_year=NotSet
-  run_start_month=NotSet
-  run_stop_year=NotSet
-  run_stop_month=NotSet
+ next_year=NotSet
+ next_month=NotSet
+
+ run_start_year=NotSet
+ run_start_month=NotSet
+ run_stop_year=NotSet
+ run_stop_month=NotSet
 
  crawork="crawork";
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
@@ -50,18 +62,6 @@ cat > Execute_Script <<'end_of_script'
 # NCS, 04 2018
 
 WRK_DIR=`pwd`
-
-if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
-  # if not defined, it is assume a one time job at the beginning of the run.
-  # assign previous month
-  mon=$(printf "%02d" `expr $run_start_month - 1`)
-  if [ $mon -lt 1 ] ; then
-    mon=12
-    year=`expr $run_start_year - 1`
-  else
-    year=$run_start_year
-  fi
-fi
 
 # Archive directory name
 now=`date -u +%Y%j%H%M`
