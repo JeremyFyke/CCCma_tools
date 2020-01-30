@@ -43,16 +43,16 @@ function get_branch_name(){
 #==============
 for arg in "$@"; do
 	case $arg in
-		*=*) var=$(echo $arg | awk -F\= '{printf "%s",$1}') 	# split out variable
-			 val=$(echo $arg | awk -F\= '{printf "%s",$2}') 	# split out variable value
-			case $var in
-				config) CONFIG_FILE="$val" ;; # file containin configuration params
-				srcdir) CCRNSRC="$val" 	   ;; # location of source code
-					 *) bail "Invalid command line arg --> $arg <--" ;;
-			esac
-			;;
-		*) bail "Invalid command line arg --> $arg <--" ;;
-	esac
+        *=*)var=$(echo $arg | awk -F\= '{printf "%s",$1}') 	# split out variable
+            val=$(echo $arg | awk -F\= '{printf "%s",$2}') 	# split out variable value
+            case $var in
+                config) CONFIG_FILE="$val" ;; # file containin configuration params
+                srcdir) CCRNSRC="$val" 	   ;; # location of source code
+                     *) bail "Invalid command line arg --> $arg <--" ;;
+            esac
+            ;;
+            *) bail "Invalid command line arg --> $arg <--" ;;
+    esac
 done
 [[ -z $CONFIG_FILE ]] && bail "You must provide a config file! ex: config=/path/to/canesm.cfg"
 [[ -z $CCRNSRC ]] && bail "CCRNSRC not present in the environment! Source the environment file or set it with 'srcdir' arg"
