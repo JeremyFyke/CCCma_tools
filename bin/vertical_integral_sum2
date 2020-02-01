@@ -31,18 +31,18 @@ cdo add z1.nc z2.nc z.nc
 rm z1.nc z2.nc y.nc
 
 # integral of -e3t*tmask*data along depth
-cdo vertsum z.nc tmp2
+cdo vertsum z.nc ${pfx}_${out}
 
 # Rename t to time_counter
-ncrename -d time,time_counter tmp2 ${pfx}_${out}
+#ncrename -d time,time_counter tmp2 ${pfx}_${out}
 
 chmod uo+w ${pfx}_${out}
 
 # Select nav_lon & nav_lat
-ncks -O -C -a -v nav_lon,nav_lat inp1 tmp3
+#ncks -O -C -a -v nav_lon,nav_lat inp1 tmp3
 
 # Append nav_lat & nav_lon
-ncks -A tmp3 ${pfx}_${out}
+#ncks -A tmp3 ${pfx}_${out}
 
 release inp1 inp2 nemo_mesh_mask
 rm -f tmp* z.nc
