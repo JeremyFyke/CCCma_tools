@@ -64,6 +64,9 @@ for n in `seq 1 1 $ntrymax` ; do
   fi
   if [ $n -eq $ntrymax ] ; then
     abort='abort'
+    echo "ERROR: there is a lock file in the crawork directory:"
+    echo "ERROR:  $HOME/.queue/.crawork/.${runid}_${dumpjob_sfx}_string_updtng"
+    echo "ERROR: Remove it before resubmitting the job."
     exit 1
   fi
 done
