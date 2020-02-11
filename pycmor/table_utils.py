@@ -73,7 +73,7 @@ def mkclean_dir(dirpth):
     # make new dir
     os.makedirs(dirpth)
 
-def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
+def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_mask_file=None,
                     use_cmorvar_logfile=False, check_deltas=False, test_compliance=False, production=False, outpath='output', 
                     no_exclusions=False, default_version='version', new_version='updated_version',
                     retracted_basefile='cmip6_experiments/retracted_vars.json',retracted_addfiles=None,
@@ -104,7 +104,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             list of cmor variable names to process. Defaults to ``None``.
         nemo_mesh_mask_file : str **optional**
             The name of a saved nemo mesh mask file to use. Defaults to
-            ``nemo_mesh_mask_rc3.nc``.
+            ``sc_{runid}_{chunk}_mesh_mask.nc``.
         use_cmorvar_logfile : bool **optional**
             if set to ``True``, stores individual ``CMOR`` logs in
             ``./cmor_logs/${cmor_table}/`` directory, else the ``CMOR`` output
@@ -327,17 +327,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
     if '_metadata_' in tab_dat:
         tab_dat.pop('_metadata_')
 
-    # -- find and open the NEMO mesh mask file
-    if not os.path.exists(nemo_mesh_mask_file):
-        result = access_file(nemo_mesh_mask_file, pycmor_logfile)
-        if result == 1:
-            # The file was not accessed successfully.
-            print('failed to access {}'.format(nemo_mesh_mask_file))
-    nemo_grid = xr.open_dataset(nemo_mesh_mask_file)
-    # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound
-    # for the depth cordinate
-    nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False)
-
     # Load the retracted variable tables
     if production:
         retracted_df = load_retracted_variables( basefile = retracted_basefile, fnames = retracted_addfiles )
@@ -518,6 +507,22 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
 
         # -- Convert ocean Realms
         if conv_realm == 'ocean':
+            
+            # if opened/accessed already, find and open nemo mesh mask
+            if not nemo_mesh_mask_file:
+                nemo_mesh_mask_file = "{}_mesh_mask.nc".format(pfx)
+            print("Using {} as the nemo mask file!".format(nemo_mesh_mask_file))
+            if not os.path.exists(nemo_mesh_mask):
+                result = access_file(nemo_mesh_mask_file, pycmor_logfile)
+                if result == 1:
+                    # The file was not accessed successfully.
+                    print('failed to access {}'.format(nemo_mesh_mask_file))
+
+            nemo_grid = xr.open_dataset(nemo_mesh_mask_file)
+            # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound
+            # for the depth cordinate
+            nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False)
+
             try:
                 # This try-except block will print any errors
                 # but prevent the code from stopping due to an
@@ -551,9 +556,10 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                 print(logtxt)
                 print(errtxt)
 
-            # close dataset, regardless if an exception occured or not
+            # close datasets, regardless if an exception occured or not
             finally:
                 vardata.close()
+                nemo_grid.close()
 
         #-- AGCM realms
         elif conv_realm == 'atmos':
