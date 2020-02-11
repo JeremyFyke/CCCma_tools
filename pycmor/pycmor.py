@@ -39,8 +39,8 @@ parser.add_argument("-d", "--vtabdir",  type=str,
                         help="Fullpath to variable json tables")
 parser.add_argument("-k", "--chunk",    type=str, 
                         help="Time chunk, yyyy_yyyy or yyyymm_yyyymm format")
-parser.add_argument("-m", "--nemo_mesh_file", type=str, default='nemo_mesh_mask_rc3.nc',
-                        help="NEMO mesh mask file")
+parser.add_argument("-m", "--nemo_mesh_file", type=str, 
+                        help="NEMO mesh mask file - defaults to sc_{runid}_{chunk}_mesh_mask.nc")
 parser.add_argument("-L", "--cmorvarlogs", 
                         help="Activates individual variable logs for CMOR output",
                         dest='use_cmorvar_logs', action='store_true', default=False)
