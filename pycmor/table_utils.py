@@ -516,7 +516,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                 result = access_file(nemo_mesh_mask_file, pycmor_logfile)
                 if result == 1:
                     # The file was not accessed successfully.
-                    print('failed to access {}'.format(nemo_mesh_mask_file))
+                    raise Exception('failed to access {}'.format(nemo_mesh_mask_file))
 
             nemo_grid = xr.open_dataset(nemo_mesh_mask_file)
             # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound
