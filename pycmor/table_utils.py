@@ -511,7 +511,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             # if opened/accessed already, find and open nemo mesh mask
             if not nemo_mesh_mask_file:
                 mask_pfx = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
-                nemo_mesh_mask_file = "sc_{}_mesh_mask.nc".format(mask_pfx)
+                nemo_mesh_mask_file = "{}_mesh_mask.nc".format(mask_pfx)
             print("Using {} as the nemo mask file!".format(nemo_mesh_mask_file))
             if not os.path.exists(nemo_mesh_mask_file):
                 result = access_file(nemo_mesh_mask_file, pycmor_logfile)
