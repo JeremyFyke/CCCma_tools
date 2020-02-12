@@ -59,15 +59,23 @@
 #pr   PRIMARY
 #pr
 #pr
-#pr      Note: One of 'ha/sp/po/ca/mz/hr/br/p1/p2' is to be specified.
+#pr      Note: One of 'ha/sp/po/ca/mz/hr/br/ba/dy/p1/p2/p3/p4' is to be specified.
 #pr
 #pr        hare/hr  = to target job to hare.
 #pr
 #pr      brooks/br  = to target job to brooks.
 #pr
+#pr       daley/dy  = to target job to daley.
+#pr
+#pr     banting/ba  = to target job to banting.
+#pr
 #pr        ppp1/p1  = to target job to ppp1.
 #pr
 #pr        ppp2/p2  = to target job to ppp2.
+#pr
+#pr        ppp3/p3  = to target job to ppp3.
+#pr
+#pr        ppp4/p4  = to target job to ppp4.
 #pr
 #pr        hadar/ha = to target job to IBM (hadar).
 #pr
@@ -235,8 +243,12 @@ do
         ex) ex='yes'                          ;;
    hare|hr) mdest=${mdest:='hare'}     ;;
    brooks|br) mdest=${mdest:='brooks'}     ;;
+   daley|dy) mdest=${mdest:='daley'}     ;;
+   banting|ba) mdest=${mdest:='banting'}     ;;
    ppp1|p1) mdest=${mdest:='ppp1'}     ;;
    ppp2|p2) mdest=${mdest:='ppp2'}     ;;
+   ppp3|p3) mdest=${mdest:='ppp3'}     ;;
+   ppp4|p4) mdest=${mdest:='ppp4'}     ;;
    hadar|ha) mdest=${mdest:='hadar'}          ;;
    spica|sp) mdest=${mdest:='spica'}          ;;
    pollux|po) mdest=${mdest:='pollux'}        ;;
@@ -325,13 +337,17 @@ fi
 
 while [ -z "$mdest" ]
 do
-  echo "please enter a destination; ha/sp/po/ca/mz/hr/br/p1/p2: > \\c"
+  echo "please enter a destination; ha/sp/po/ca/mz/hr/br/ba/dy/p1/p2/p3/p4: > \\c"
   read tmdest
   case $tmdest in
     hare|hr) mdest='hare'                  ;;
   brooks|br) mdest='brooks'                  ;;
+    daley|dy) mdest='daley'                  ;;
+  banting|ba) mdest='banting'                  ;;
     ppp1|p1) mdest='ppp1'                  ;;
     ppp2|p2) mdest='ppp2'                  ;;
+    ppp3|p3) mdest='ppp3'                  ;;
+    ppp4|p4) mdest='ppp4'                  ;;
    hadar|ha) mdest='hadar'                   ;;
    spica|sp) mdest='spica'                   ;;
   pollux|po) mdest='pollux'                  ;;
@@ -351,7 +367,7 @@ if [ "$SITE_ID" = 'Dorval' -a "$mdest" != 'mez' -a "$mdest" != 'castor' -a "$mde
   echo "Invalid argument for machine destination $mdest"
   exit 4
 fi
-if [ "$SITE_ID" = 'DrvlSC' -a "$mdest" != 'hare' -a "$mdest" != 'brooks' -a "$mdest" != 'ppp1' -a "$mdest" != 'ppp2' -a "$mdest" != 'gpsc' ] ; then
+if [ "$SITE_ID" = 'DrvlSC' -a "$mdest" != 'hare' -a "$mdest" != 'brooks'  -a "$mdest" != 'daley' -a "$mdest" != 'banting' -a "$mdest" != 'ppp1' -a "$mdest" != 'ppp2' -a "$mdest" != 'ppp3' -a "$mdest" != 'ppp4' -a "$mdest" != 'gpsc' ] ; then
   echo "Invalid argument for machine destination $mdest"
   exit 4
 fi
@@ -363,8 +379,8 @@ if [ "$float" = 'float2' ] ; then
    echo "" ; echo "  genpgm: Sorry, float2 switch can only be used on hadar,spica,castor,mez and pollux !"
    exit 7
  fi
- if [ "$SITE_ID" = 'DrvlSC' -a "$mdest" != 'hare' -a "$mdest" != 'brooks' -a "$mdest" != 'ppp1' -a "$mdest" != 'ppp2' -a "$mdest" != 'gpsc' ] ; then
-   echo "" ; echo "  genpgm: Sorry, float2 switch can only be used on hare,brooks,ppp1,ppp2 and gpsc !"
+ if [ "$SITE_ID" = 'DrvlSC' -a "$mdest" != 'hare' -a "$mdest" != 'brooks' -a "$mdest" != 'daley' -a "$mdest" != 'banting' -a "$mdest" != 'ppp1' -a "$mdest" != 'ppp2' -a "$mdest" != 'ppp3' -a "$mdest" != 'ppp4' -a "$mdest" != 'gpsc' ] ; then
+   echo "" ; echo "  genpgm: Sorry, float2 switch can only be used on hare,brooks,daley,banting,ppp1,ppp2,ppp3,ppp4 and gpsc !"
    exit 7
  fi
  if [ \( "$SITE_ID" = 'Downsview' -o "$SITE_ID" = 'Victoria' \) -a "$OS" != 'AIX' -a "$OS" != 'Linux'  ] ; then
@@ -375,7 +391,7 @@ fi
 
 if [ \( "$float" = 'openmp' -o "$float" = 'float1 openmp' \) -a \(                                \
      \( "$SITE_ID" = 'Dorval' -a "$mdest" != 'mez' -a "$mdest" != 'castor' -a "$mdest" != 'hadar' -a "$mdest" != 'spica' -a "$mdest" != 'pollux' -a "$HOSTIDf" != 'jou' \) -o \
-     \( "$SITE_ID" = 'DrvlSC' -a "$mdest" != 'hare' -a "$mdest" != 'brooks' -a "$mdest" != 'ppp1' -a "$mdest" != 'ppp2' -a "$mdest" != 'gpsc' \) -o \
+     \( "$SITE_ID" = 'DrvlSC' -a "$mdest" != 'hare' -a "$mdest" != 'brooks' -a "$mdest" != 'daley' -a "$mdest" != 'banting' -a "$mdest" != 'ppp1' -a "$mdest" != 'ppp2' -a "$mdest" != 'ppp3' -a "$mdest" != 'ppp4' -a "$mdest" != 'gpsc' \) -o \
      \( "$SITE_ID" = 'Downsview' -a "$OS" != 'Linux' \) -o    \
      \( "$SITE_ID" = 'Victoria' -a "$OS" != 'AIX' -a "$OS" != 'Linux' \)           \) ] ; then
 
@@ -431,7 +447,7 @@ if [ "$mdest" = 'hadar' -o "$mdest" = 'spica' ] ; then
  if [ "$mem" -lt "$Azminmem_mb" ] ; then
    mem="$Azminmem_mb"
  fi
-elif [ "$mdest" = 'hare' -o "$mdest" = 'brooks' -o "$mdest" = 'ppp1' -o "$mdest" = 'ppp2' -o "$mdest" = 'gpsc' ] ; then
+elif [ "$mdest" = 'hare' -o "$mdest" = 'brooks' -o "$mdest" = 'daley' -o "$mdest" = 'banting' -o "$mdest" = 'ppp1' -o "$mdest" = 'ppp2' -o "$mdest" = 'ppp3' -o "$mdest" = 'ppp4' -o "$mdest" = 'gpsc' ] ; then
  Azminmem_mb=2000
  mem=${mem:="$Azminmem_mb"}
  if [ "$mem" -lt "$Azminmem_mb" ] ; then
@@ -766,8 +782,12 @@ if [ "$ex" = 'yes' -a "$noftp" != 'yes' ] ; then
     case ${HOSTID} in
      xc1*) Aixtrgt='hare'     ;;
      xc2*) Aixtrgt='brooks'     ;;
+     xc3*) Aixtrgt='banting'     ;;
+     xc4*) Aixtrgt='daley'     ;;
      sc1*) Aixtrgt='ppp1'     ;;
      sc2*) Aixtrgt='ppp2'     ;;
+     pp3|cs3*|hpcr3* ) Aixtrgt='ppp3'     ;;
+     pp4|cs4*|hpcr4* ) Aixtrgt='ppp4'     ;;
      usr-svc-sci-cnt*|gpsc-*) Aixtrgt='gpsc'     ;;
      *) Aixtrgt='azur'      ;;
     esac

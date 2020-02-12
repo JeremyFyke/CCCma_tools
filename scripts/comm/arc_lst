@@ -417,7 +417,7 @@ else
      ### if [ "$Lgname" = 'acrpxxx' -o "$Lgname" = 'acrmxxx' ] ; then
      # if [ "$Lgname" = 'acrp001' -o "$Lgname" = 'acrplbw' -o "$Lgname" = 'acrpssu' -o "$Lgname" = 'acrmrmc' -o "$Lgname" = 'acrmrac' ] ; then
      # if [ "$Lgname" = 'acrplbw' -o "$Lgname" = 'acrpssu' -o "$Lgname" = 'acrmrmc' -o "$Lgname" = 'acrmrac' ] ; then
-     if [ "$LgnameEC" = 'acrplbw' -o "$LgnameEC" = 'acrpssu' -o "$LgnameEC" = 'acrmrmc' -o "$LgnameEC" = 'acrmrac' ] ; then
+     if [ "$LgnameEC" = 'acrplbw' -o "$LgnameEC" = 'acrprfb' -o "$LgnameEC" = 'acrprgm' -o "$LgnameEC" = 'acrpssu' -o "$LgnameEC" = 'acrmrmc' -o "$LgnameEC" = 'acrmrac' ] ; then
        usrdirs=${Lgname_dir:="$arcdirpth/active/cnet/$grp/$usr"}
       if [ "$own" != 'yes' ] ; then
        usrdirs=`dirname $usrdirs`
@@ -430,8 +430,8 @@ else
         001|005|006|002|007|003|nbp|mcr|mky|all|cbn|ocn|opt|sip|cc1|cc2|cc3|cc4|esm|gcm|ice|rdr|rdy|rfm|rgb) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
         mr1|mr2|mr3|mr4|mr5|mr6|mr7|mr8|mr9|pd1|pd2|pd3|pd4|pd5|pd6|pd7|pd8|pd9) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
         01[0-9]|020) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
-        rjk|ryj|rmq|wsl|rjl|rjs|smp|rby|ros|rdp|rcw|rcs|rrh|rsk|rks|rrm|rmn|rtm|008|rjc|rls|rms|rns|rrr|raa|rrs|rsa|ror|rjm|rpg|red) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
-        rkz|rwm|rmm|ram|rng|rkd|rkm|rgf|rjf|rmg|rcc|rva|rbb|rbt|rkl|ncs|ras|jcl|rlr|rbw|jos|rja|sah|004|rmb|rml|rnm|rsl|rwl) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
+        rjk|ryj|rmq|wsl|rjl|rjs|smp|rby|ros|rdp|rcw|rcs|rrh|rsk|rks|rrm|rmn|rtm|008|rjc|rls|rms|rns|rrr|raa|rfc|rrs|rsa|ror|rjm|rpg|red) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
+        rkz|rwm|rmm|ram|rng|rkd|rkm|rgf|ref|rjf|rmg|rcc|rva|rbb|rbt|rkl|ncs|ras|jcl|rlr|rbw|jos|rja|sah|004|rmb|rml|rnm|rsl|rwl) usrdirs="$arcdirpth/active/ccrd_user_archive/$usr"  ;;
         rrd|rhb|rec|rdv|jpb|vrm ) usrdirs="$arcdirpth/active/cnet/$usr"  ;;
         009|c02|y01|y03|y04|y06|y07|y09|yww|ydc|ysb|yvf|ycm ) usrdirs="$arcdirpth/active/cnet/$usr"  ;;
         #q0[1-7]|qrj|qaf|qdc|qdp|qhc|qjf|qmg|qsb ) usrdirs="$arcdirpth/active/cnet/$usr"  ;;
@@ -457,7 +457,7 @@ else
      ### if [ "$Lgname" = 'acrpmdm' -o "$Lgname" = 'acrmril' ] ; then
      ### if [ "$Lgname" = 'acrpxxx' -o "$Lgname" = 'acrmxxx' ] ; then
      # if [ "$Lgname" = 'acrp001' -o "$Lgname" = 'acrplbw' -o "$Lgname" = 'acrpssu' -o "$Lgname" = 'acrmrmc' -o "$Lgname" = 'acrmrac' ] ; then
-     if [ "$LgnameEC" = 'acrp001' -o "$LgnameEC" = 'acrplbw' -o "$LgnameEC" = 'acrpssu' -o "$LgnameEC" = 'acrmrmc' -o "$LgnameEC" = 'acrmrac' ] ; then
+     if [ "$LgnameEC" = 'acrp001' -o "$LgnameEC" = 'acrplbw' -o "$LgnameEC" = 'acrprfb' -o "$LgnameEC" = 'acrprgm' -o "$LgnameEC" = 'acrpssu' -o "$LgnameEC" = 'acrmrmc' -o "$LgnameEC" = 'acrmrac' ] ; then
       shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$grp/$usr"
       if [ "$own" != 'yes' ] ; then
        shrtmdir=`dirname $shrtmdir`
@@ -470,8 +470,8 @@ else
         001|005|006|002|007|003|mcr|mky|all|cbn|ocn|opt|sip|cc1|cc2|cc3|cc4|esm|gcm|ice|rdr|rdy|rfm|rgb) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         mr1|mr2|mr3|mr4|mr5|mr6|mr7|mr8|mr9|pd1|pd2|pd3|pd4|pd5|pd6|pd7|pd8|pd9) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         01[0-9]|020) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
-        rjk|ryj|rmq|wsl|rjl|rjs|smp|rby|ros|rdp|rcw|rcs|rrh|rsk|rks|rrm|rmn|rtm|008|rjc|rls|rms|rns|rrr|raa|rrs|rsa|ror|rjm|rpg|red) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
-        rkz|rwm|rmm|ram|rng|rkd|rkm|rgf|rjf|rmg|rcc|rva|rbb|rbt|rkl|ncs|ras|jcl|rlr|rbw|jos|rja|sah|004|rmb|rml|rnm|rsl|rwl) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
+        rjk|ryj|rmq|wsl|rjl|rjs|smp|rby|ros|rdp|rcw|rcs|rrh|rsk|rks|rrm|rmn|rtm|008|rjc|rls|rms|rns|rrr|raa|rfc|rrs|rsa|ror|rjm|rpg|red) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
+        rkz|rwm|rmm|ram|rng|rkd|rkm|rgf|ref|rjf|rmg|rcc|rva|rbb|rbt|rkl|ncs|ras|jcl|rlr|rbw|jos|rja|sah|004|rmb|rml|rnm|rsl|rwl) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         rrd|rhb|rec|rdv|jpb|vrm ) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         # 001|009|cop|y0[1-9]|yww|yjd|ycm|ydc|ysb|yvf ) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;
         009|ycm ) shrtmdir="$arcdirpth/active/ccrd_short_term_archive/$usr"  ;;

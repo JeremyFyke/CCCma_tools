@@ -1,10 +1,10 @@
 #! /bin/sh
 # set -x
-# "compile_CanDIAG_brooks" to be used to generate archive libraries
+# "compile_CanDIAG_banting" to be used to generate archive libraries
 # and executable binaries under
 # RTEXTBLS (="$RUNPATH_ROOT/${runid}/code/executables").
-# "compile_CanDIAG_brooks" must be invoked from within "tools"
-# subdirectory on Brooks.
+# "compile_CanDIAG_banting" must be invoked from within "tools"
+# subdirectory on Banting.
 # NOTE: Added generation of "openmp" archive libraries due to "lpcrev2"
 #       program issue.
 
@@ -17,7 +17,7 @@ echo "==== Start of generating archive libraries and executable binaries at - `d
 # check if a ref dir has been provided in env_setup_file
 #  - if not, execute full compilation
 #  - if yes, compare source code
-if [ -z "$CANDIAG_REF_PATH" ]; then
+if [ -z "$CANDIAG_REF_PATH" ] ; then
   comp_full="yes"
 else
   comp_full="no"
@@ -49,7 +49,7 @@ export model_float1_mode
 # Plotting programs to be
 plot_pgms=yes # generated
 plot_pgms=${plot_pgms:-'no'} # skipped (default)
-plot_pgms=no # Disable for now due to failures in building
+plot_pgms=no # Disable for now due to failures in building on xc50.
 export plot_pgms
 
 # If "openmp_mode=yes"; it leads to creating "openmp" libraries.
@@ -93,7 +93,7 @@ echo " " ; echo "=== Executables subdirectory: $RTEXTBLS" ; echo " "
 
 #-----------
 EVF90=${EVF90:-'ftn'} ; export EVF90
-F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77_float2
+F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64  -static-intel -mavx -fixed -mp1 -static -Bstatic  -fpe0 -ftrapuv" ; export F77_float2
 LOCOMM_float2="$RTEXTBLS/libLOSUB_comm_float2.a" ; export LOCOMM_float2
 LODIAG_float2="$RTEXTBLS/libLOSUB_diag_float2.a" ; export LODIAG_float2
 LOMODEL_float2="$RTEXTBLS/libLOSUB_model_float2.a" ; export LOMODEL_float2
@@ -102,12 +102,13 @@ LINKNCAR_float2=" " ; export LINKNCAR_float2
 LINKEXT_float2=" $LINKIMSL_float2 $LINKNAG_float2 " ; export LINKEXT_float2
 
 if [ "$plot_pgms" = 'yes' ] ; then
-  F77_float1="${EVF90}         -nbs -WB -mavx -static " ; export F77_float1
+  F77_float1="${EVF90}         -nbs -WB  -static-intel -mavx " ; export F77_float1
   LOCOMM_float1="$RTEXTBLS/libLOSUB_comm_float1.a" ; export LOCOMM_float1
   LODIAG_float1="$RTEXTBLS/libLOSUB_diag_float1.a" ; export LODIAG_float1
   LOMODEL_float1="" ; export LOMODEL_float1
   LOPLOT_float1="$RTEXTBLS/libLOSUB_plots_float1.a" ; export LOPLOT_float1
-  NCARG_ROOT="${SRC_ROOT}/ncar_lnx64_32ix/ncarg_4.4.2" ; export NCARG_ROOT
+  # NCARG_ROOT="${SRC_ROOT}/ncar_lnx64_32i/ncarg_4.4.2" ; export NCARG_ROOT
+  NCARG_ROOT="${SRC_ROOT}/ncar_lnx64_32_ifort_193/ncarg_4.4.2" ; export NCARG_ROOT
   NCAR_LIB_PATH="$NCARG_ROOT/lib" ; export NCAR_LIB_PATH
   LINKNCAR_float1="-L${NCAR_LIB_PATH} -lncarg -lncarg_gks -lncarg_c -L/usr/lib -lX11 -lXext -lxcb -ldl -lXau -lXdmcp -lm" ; export LINKNCAR_float1
   LINKEXT_float1='' ; export LINKEXT_float1
@@ -116,7 +117,7 @@ else
 fi
 
 if [ "$model_float1_mode" = 'yes' ] ; then
-  F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_float1_openmp
+  F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64  -static-intel -mavx -fixed -mp1 -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_float1_openmp
   LOCOMM_float1_openmp="$RTEXTBLS/libLOSUB_comm_float1_openmp.a" ; export LOCOMM_float1_openmp
   LODIAG_float1_openmp="$RTEXTBLS/libLOSUB_diag_float1_openmp.a" ; export LODIAG_float1_openmp
   LOMODEL_float1_openmp="$RTEXTBLS/libLOSUB_model_float1_openmp.a" ; export LOMODEL_float1_openmp
@@ -128,7 +129,7 @@ else
 fi
 
 if [ "$openmp_mode" = 'yes' ] ; then
-  F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_openmp
+  F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64  -static-intel -mavx -fixed -mp1 -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_openmp
   LOCOMM_openmp="$RTEXTBLS/libLOSUB_comm_openmp.a" ; export LOCOMM_openmp
   LODIAG_openmp="$RTEXTBLS/libLOSUB_diag_openmp.a" ; export LODIAG_openmp
   LOMODEL_openmp="$RTEXTBLS/libLOSUB_model_openmp.a" ; export LOMODEL_openmp
@@ -180,7 +181,7 @@ else
   echo " " ; echo "==== Full compilation required.. rebuilding"
   echo " " ; echo "==== Start of generating archive libraries at - `date`"
   # -----------------------------------------------------------
-  # Locally on HADAR: Make sure to process "*.c" first for "plots/ncar".
+  # Locally on Banting: Make sure to process "*.c" first for "plots/ncar".
   # -----------------------------------------------------------
   cd $CCRNSRC/source/lssub/plots/ncar
   if [ "$plot_pgms" = 'yes' ] ; then
@@ -194,16 +195,16 @@ else
   #         "cofaps/ggaps/subarea" programs
   # ----------------------------------------------------------
   cd $CCRNSRC/source/lssub/plots/ccrn
-  time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float2 float2 ${febg_wait_option} mdest=brooks
+  time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float2 float2 ${febg_wait_option} mdest=banting
   if [ "$model_float1_mode" = 'yes' ] ; then
-    time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
+    time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float1_openmp float1 openmp ${febg_wait_option} mdest=banting
   fi
   if [ "$openmp_mode" = 'yes' ] ; then
-    time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_openmp openmp ${febg_wait_option} mdest=brooks
+    time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_openmp openmp ${febg_wait_option} mdest=banting
   fi
 
   # -----------------------------------------------------------
-  # Setup some links in HADAR:$RTEXTBLS
+  # Setup some links in $RTEXTBLS
   #
   cd $RTEXTBLS
   ln -sf  libLOSUB_model_gcm6u_float2.a libLOSUB_model_float2.a
@@ -224,48 +225,48 @@ else
 
   echo " " ; echo "==== Processing lssub/comm " ; echo " "
   cd $CCRNSRC/source/lssub/comm
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float2 float2 ${febg_wait_option} mdest=brooks
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float2 float2 ${febg_wait_option} mdest=banting
   if [ "$model_float1_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1_openmp float1 openmp ${febg_wait_option} mdest=banting
   fi
   if [ "$openmp_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_openmp openmp ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_openmp openmp ${febg_wait_option} mdest=banting
   fi
   if [ "$plot_pgms" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1 float1 ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1 float1 ${febg_wait_option} mdest=banting
   fi
   echo " " ; echo "==== Processing lssub/diag" ; echo " "
   cd $CCRNSRC/source/lssub/diag
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float2 float2 ${febg_wait_option} mdest=brooks
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float2 float2 ${febg_wait_option} mdest=banting
   if [ "$model_float1_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1_openmp float1 openmp ${febg_wait_option} mdest=banting
   fi
   if [ "$openmp_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_openmp openmp ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_openmp openmp ${febg_wait_option} mdest=banting
   fi
   if [ "$plot_pgms" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1 float1  ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1 float1  ${febg_wait_option} mdest=banting
   fi
 
   if [ "$plot_pgms" = 'yes' ] ; then
     echo " " ; echo "==== Processing lssub/plots" ; echo " "
     cd $CCRNSRC/source/lssub/plots
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_plots_float1 float1 ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_plots_float1 float1 ${febg_wait_option} mdest=banting
   fi
 
   # Needed to satisfy references for some program executables:
 
   echo " " ; echo "==== Processing lssub/model/.../gcm6u" ; echo " "
   cd $CCRNSRC/source/lssub/model/agcm/gcm6u
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float2 float2 ${febg_wait_option} mdest=brooks
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float2 float2 ${febg_wait_option} mdest=banting
   if [ "$model_float1_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1_openmp float1 openmp ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1_openmp float1 openmp ${febg_wait_option} mdest=banting
   fi
   if [ "$openmp_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_openmp openmp ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_openmp openmp ${febg_wait_option} mdest=banting
   fi
   if [ "$plot_pgms" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1 float1 ${febg_wait_option} mdest=brooks
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1 float1 ${febg_wait_option} mdest=banting
   fi
 fi
 echo " " ; echo "=== End of generating archive libraries, and start of executable binaries part at - `date`" ; echo " "
@@ -453,12 +454,12 @@ if [ "$comp_full" == "yes" ] || [ -e compile_list ]; then
   (\rm -f *.f || : )
   hash -r
 
-  time genpgm *.vd nolist float2 fdir=`pwd` br << woof
+  time genpgm *.vd nolist float2 fdir=`pwd` ba << woof
  y
 woof
 
   ## Due to encountered issue in buliding "lpcrev2" in
-  ## "float2" mode, retrying with "opemp" mode seems to
+  ## "float2" mode, retrying with "openmp" mode seems to
   ## be better. Hence, the special handling for "lpcrev2"
   ## program:
   ## Only needed if the program needs to be recompiled, and thus
@@ -497,7 +498,7 @@ if [ "$plot_pgms" = 'yes' ] ; then
   /usr/bin/find -L $CCRNSRC/source/lspgm/plots -name '*.vd' -exec \cp {} . \;
   chmod u+w *.vd
   chmod g+r *.vd
-  time genpgm *.vd nolist float1 fdir=`pwd` br << woof
+  time genpgm *.vd nolist float1 fdir=`pwd` ba << woof
 y
 woof
   # If desired to disable "ld" output, enable the next line.
@@ -517,7 +518,7 @@ if [ "$model_float1_mode" = 'yes' ] ; then
   (\rm -rf $HMTMP/code_lspgm/svpgm_float1 || : )
   (mkdir -m 1755 $HMTMP/code_lspgm/svpgm_float1 || : )
   cd $HMTMP/code_lspgm/svpgm_float1
-  List='ggstat joinpio joinup murge pakgcm8 pakgcm9 pakrs pakrs2 paktnd separmc unpakrs gcmrcpy select rcopy sub'
+  List='ggstat joinpio joinup murge pakgcm8 pakgcm9 pakrs pakrs2 paktnd separmc unpakrs gcmrcpy rcopy newnam select sub'
   List_asis='rstime perturb perturb_winds'
 
   if [ "$comp_full" == "yes" ]; then
@@ -588,7 +589,7 @@ if [ "$model_float1_mode" = 'yes' ] ; then
     chmod u+w *.vd
     chmod a+r *.vd
 
-    time genpgm *.vd nolist float1 openmp fdir=`pwd` br \
+    time genpgm *.vd nolist float1 openmp fdir=`pwd` ba \
       bln=640 blt=481 lat=481 lmt=128 lon=640 lrt=128 ilev=100 plv=100 << woof
 y
 woof
@@ -613,21 +614,23 @@ woof
 fi
 # cd
 ( \rm -rf $HMTMP/code_lspgm || : )
-[ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split ] && ln -sf /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "linked to /home/ords/crd/ccrn/scrd101/ref_env/code/executables/svpgm/f90split " || :
+[ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s /home/ords/crd/ccrn/scrd101/ref_env/code_20200206/executables/svpgm/f90split ] && ln -sf /home/ords/crd/ccrn/scrd101/ref_env/code_20200206/executables/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "linked to /home/ords/crd/ccrn/scrd101/ref_env/code_20200206/executables/svpgm/f90split " || :
 # [ ! -s "$RTEXTBLS/svpgm/f90split" ] && echo "Missing $RTEXTBLS/svpgm/f90split binary!" && [ -s ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/f90split ] && cp -p ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/f90split $RTEXTBLS/svpgm/f90split && echo "Copied from ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/f90split " || :
 # [ ! -s "$RTEXTBLS/svpgm/dirplist" ] && echo "Missing $RTEXTBLS/svpgm/dirplist binary!" && [ -s ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/dirplist ] && cp -p ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/dirplist $RTEXTBLS/svpgm/dirplist && echo "Copied from ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/dirplist " || :
 
-# A workaround the problem in creating plotting programs on Brooks
-# is to copy PPP generated versions from standard executables location.
-#
-# UPDATE: December 19, 2017. Changed the cp to a softlink to save space on disk.
-PLOTexecs_list='bar barg blt budplot budplt6 crvplot ggplot hdplot hovplot msdplot shadtst spplot txtplot xmplot xplot zlnplot zxplot'
-for prgexec in $PLOTexecs_list ; do
-  if [ ! -s "$RTEXTBLS/lopgm_r8i8/$prgexec" -a -s "/home/ords/crd/ccrn/scrd101/ref_env/code/executables/lopgm_r8i8/$prgexec" ] ; then
-    #cp -p ${SRC_ROOT}/Linux_executables64_3.2i_161/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
-    ln -sf /home/ords/crd/ccrn/scrd101/ref_env/code/executables/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
-  fi
-done
+if [ "$plot_pgms" != 'yes' ] ; then
+ # A workaround the problem in creating plotting programs on Banting
+ # is to copy PPP generated versions from standard executables location.
+ #
+ # UPDATE: December 19, 2017. Changed the cp to a softlink to save space on disk.
+ PLOTexecs_list='bar barg blt budplot budplt6 crvplot ggplot hdplot hovplot msdplot shadtst spplot txtplot xmplot xplot zlnplot zxplot'
+ for prgexec in $PLOTexecs_list ; do
+   if [ ! -s "$RTEXTBLS/lopgm_r8i8/$prgexec" -a -s "/home/ords/crd/ccrn/scrd101/ref_env/code_20200206/executables/lopgm_r8i8/$prgexec" ] ; then
+     #cp -p ${SRC_ROOT}/Linux_executables64_3.2i_161/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
+     ln -sf /home/ords/crd/ccrn/scrd101/ref_env/code_20200206/executables/lopgm_r8i8/$prgexec $RTEXTBLS/lopgm_r8i8/$prgexec
+   fi
+ done
+fi
 [ -d "$OUTPUTQ/." ] && (cd $OUTPUTQ ; \rm -f libLOSUB* || : ) || :
 echo " " ; echo "==== End of generating archive libraries and executable binaries at - `date`"
 # exit

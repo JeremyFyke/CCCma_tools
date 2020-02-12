@@ -1,9 +1,11 @@
 # "raw_env_setup_file" 
 
-CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code ; export CANDIAG_REF_PATH
+CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code_20200206 ; export CANDIAG_REF_PATH
 PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:${PATH} ; export PATH
 
 HOSTID=`hostname | cut -d'.' -f1 `
+HOSTID=${HOSTID:-`/usr/bin/hostname | cut -d'.' -f1 `}
+HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
 export HOSTID
 if [ -n "${HOSTID}" ] ; then
   case ${HOSTID} in

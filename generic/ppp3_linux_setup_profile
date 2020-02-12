@@ -71,16 +71,18 @@ if [ -z "$DFLTPATH" ] ; then
 fi
 if [ -z "$ORDENV_SITE_PROFILE" ] ; then
  # export SSMUSE_VERBOSE=1
- export ORDENV_SITE_PROFILE=20190617-test
+ export ORDENV_SITE_PROFILE=20191220
 
  ## Michel Beland's recipe to get around undesirable
  ## "ordenv" setup output...
 
  TTYREPONSE=`tty`
  if [ "$TTYREPONSE" = "not a tty" ] ; then
-  . /fs/ssm/main/env/ordenv-boot-20190617-test.sh >> /dev/null 2>> /dev/null
+  # . /fs/ssm/main/env/ordenv-boot-20190814.sh >> /dev/null 2>> /dev/null
+  . /fs/ssm/main/env/ordenv-boot-20200204.sh >> /dev/null 2>> /dev/null
  else
-  . /fs/ssm/main/env/ordenv-boot-20190617-test.sh
+  # . /fs/ssm/main/env/ordenv-boot-20190814.sh
+  . /fs/ssm/main/env/ordenv-boot-20200204.sh
  fi
   
  . ssmuse-sh -x main/opt/idl/idl-8.5
@@ -122,11 +124,11 @@ PATH=`$SCRIPTS/subproc/clnstrng "$CCRNSRC/bin_ppp_linux64:$RUNID_BIN:$SCRIPTS/co
 
 
  
-F77="${EVF90} -r8     -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77
-F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77_float2 
-F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_openmp
-F77_float1="${EVF90}         -nbs -WB -static-intel -mavx -static " ; export F77_float1
-F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_float1_openmp
+F77="${EVF90} -r8     -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -static -Bstatic  -fpe0 -ftrapuv" ; export F77
+F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -static -Bstatic  -fpe0 -ftrapuv" ; export F77_float2 
+F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64 -static-intel -mavx -fixed -mp1 -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_openmp
+F77_float1="${EVF90}         -nbs -WB -static-intel -mavx " ; export F77_float1
+F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_float1_openmp
 
 NO_STOP_MESSAGE='' ; export NO_STOP_MESSAGE
 

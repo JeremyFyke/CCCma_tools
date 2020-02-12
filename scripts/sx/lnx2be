@@ -290,7 +290,7 @@ elif [ -z "$despath" -a "$mdest" = 'hadar' ] ; then
  BERUNPATH=`echo $RUNPATH | sed -e 's/\/hall2\//\/hall1\//' | sed -e 's/\/sitestore\//\/work\//'`
 elif [ -z "$despath" -a "$mdest" = 'daley' ] ; then
  BERUNPATH=`echo $RUNPATH | sed -e 's/\/hall.\//\/hall4\//' | sed -e 's/\/sitestore\//\/work\//'`
-elif [ -z "$despath" -a "$mdest" = 'banting] ; then
+elif [ -z "$despath" -a "$mdest" = 'banting' ] ; then
  BERUNPATH=`echo $RUNPATH | sed -e 's/\/hall.\//\/hall3\//' | sed -e 's/\/sitestore\//\/work\//'`
 fi
 eval "rmv=${rmv='no'}"
