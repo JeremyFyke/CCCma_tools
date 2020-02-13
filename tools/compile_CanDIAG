@@ -564,6 +564,8 @@ if [ "$model_float1_mode" = 'yes' ] ; then
 	# test if the binary exists
 	if [ -s $CANDIAG_REF_PATH/executables/svpgm_float1/$(basename $fl .vd) ] ; then
 	  ln -sf $CANDIAG_REF_PATH/executables/svpgm_float1/$(basename $fl .vd) /$RTEXTBLS/svpgm_float1/$(basename $fl .vd)
+	elif [ -s $CANDIAG_REF_PATH/executables/svpgm_float1/$(basename $fl .f) ] ; then
+	  ln -sf $CANDIAG_REF_PATH/executables/svpgm_float1/$(basename $fl .f) /$RTEXTBLS/svpgm_float1/$(basename $fl .f)
 	else
 	  # the binary does not exists. Add it to the compile_list
 	  echo $fl >> compile_list
