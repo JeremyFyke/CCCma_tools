@@ -8,9 +8,10 @@ Prior to doing anything, you must clone the repository! To do so run
     git clone --recursive -b pycmor git@gitlab.science.gc.ca:CanESM/ncconv.git
 
 After this, in order to actually run the desired code, you need to use a specific :code:`anaconda`
-environment. Luckily a script we have recently implemented a CCCma wide ``conda`` install. 
-To gain access to this install, following the directions `here <https://gitlab.science.gc.ca/CanESM/Python_Envs>`
-to add ``conda`` to your ``$PATH`` variable; once you do, you shoud be able to run
+environment. Luckily we have recently implemented a CCCma wide ``conda`` install. 
+To gain access to this install, following the directions `here <https://gitlab.science.gc.ca/CanESM/Python_Envs>`_
+to add ``conda`` to your ``$PATH`` variable (you have to be signed into the gitlab.science to view the page); 
+once you do, you shoud be able to run
 
 .. code-block:: bash
 
