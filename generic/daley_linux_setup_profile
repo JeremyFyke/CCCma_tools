@@ -198,7 +198,8 @@ NCARG_ROOT="/space/hall4/work/eccc/crd/dyd_src/ncar_lnx64_32_ifort_193/ncarg_4.4
 
 NCAR_LIB_PATH="$NCARG_ROOT/lib" ; export NCAR_LIB_PATH
 LINKNCAR=" " ; export LINKNCAR
-LINKNCAR_float1="-L${NCAR_LIB_PATH} -lncarg -lncarg_gks -lncarg_c -L/usr/lib -lX11 -lXext -lxcb -ldl -lXau -lXdmcp -lm" ; export LINKNCAR_float1
+# LINKNCAR_float1="-L${NCAR_LIB_PATH} -lncarg -lncarg_gks -lncarg_c -L/usr/lib -lX11 -lXext -lxcb -ldl -lXau -lXdmcp -lm" ; export LINKNCAR_float1
+LINKNCAR_float1="-L${NCAR_LIB_PATH} -lncarg -lncarg_gks -lncarg_c " ; export LINKNCAR_float1
 LINKNCAR_float1_openmp=" " ; export LINKNCAR_float1_openmp
 LINKNCAR_float2=" " ; export LINKNCAR_float2
 LINKNCAR_openmp=" " ; export LINKNCAR_openmp

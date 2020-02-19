@@ -663,7 +663,7 @@ delpat(){
       { echo "delpat: A filename required as the first argument" ; exit 1; }
 
     # replace '*' with '%' and escape '_' (as it is an sql wildcard) for sql query to match wildcard
-    SQL_FILE_NAME=$(echo "$PATTERN" | sed 's/*/%/g;s/_/\\_/g')
+    SQL_FILE_NAME=$(echo "$FILE_NAME" | sed 's/*/%/g;s/_/\\_/g')
    
     tnow=$(date +%Y-%m-%d%H%M%S)
     export tfile=/tmp/clean_sqlcmds_${USER}_${tnow}_$$.tmp
@@ -671,7 +671,7 @@ delpat(){
     export tfile_stat=/tmp/clean_stat_${USER}_${tnow}_$$.tmp
     
     sqlite3 $DATAPATH_DB "PRAGMA busy_timeout=${SQL_TIMEOUT}; 
-                              SELECT fullpath FROM datapath WHERE filename LIKE '${SQL_FILE_NAME}' AND USER like '${USER}';" > $tfile_stat ||
+                              SELECT fullpath FROM datapath WHERE filename LIKE '${SQL_FILE_NAME}' ESCAPE '\' AND USER like '${USER}';" > $tfile_stat ||
                                     { echo "delpat: failed " ; exit 1 ; }
 
 python - <<END
@@ -1033,7 +1033,7 @@ lsdoc='
     [ -z "$PATTERN" ] &&
        { echo "lsdb: The pattern is required as first argument" ; exit 1; }
     # replace '*' with '%' for sql query to match wildcard
-    SQL_FILE_NAME=$(echo "$PATTERN" | sed 's/*/%/g')
+    SQL_FILE_NAME=$(echo "$PATTERN" | sed 's/*/%/g;s/_/\\_/g')
 
     [ -z "$USER_NAME" ] &&{ USER_NAME='%' ; }
 
