@@ -90,7 +90,7 @@ echo " " ; echo "=== Executables subdirectory: $RTEXTBLS" ; echo " "
 
 #-----------
 EVF90=${EVF90:-'ftn'} ; export EVF90
-F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77_float2
+F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77_float2
 LOCOMM_float2="$RTEXTBLS/libLOSUB_comm_float2.a" ; export LOCOMM_float2
 LODIAG_float2="$RTEXTBLS/libLOSUB_diag_float2.a" ; export LODIAG_float2
 LOMODEL_float2="$RTEXTBLS/libLOSUB_model_float2.a" ; export LOMODEL_float2
@@ -99,7 +99,7 @@ LINKNCAR_float2=" " ; export LINKNCAR_float2
 LINKEXT_float2=" $LINKIMSL_float2 $LINKNAG_float2 " ; export LINKEXT_float2
 
 if [ "$plot_pgms" = 'yes' ] ; then
-  F77_float1="${EVF90}         -nbs -WB -static-intel -mavx " ; export F77_float1
+  F77_float1="${EVF90}         -nbs -WB -mavx " ; export F77_float1
   LOCOMM_float1="$RTEXTBLS/libLOSUB_comm_float1.a" ; export LOCOMM_float1
   LODIAG_float1="$RTEXTBLS/libLOSUB_diag_float1.a" ; export LODIAG_float1
   LOMODEL_float1="" ; export LOMODEL_float1
@@ -114,7 +114,7 @@ else
 fi
 
 if [ "$model_float1_mode" = 'yes' ] ; then
-  F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_float1_openmp
+  F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_float1_openmp
   LOCOMM_float1_openmp="$RTEXTBLS/libLOSUB_comm_float1_openmp.a" ; export LOCOMM_float1_openmp
   LODIAG_float1_openmp="$RTEXTBLS/libLOSUB_diag_float1_openmp.a" ; export LODIAG_float1_openmp
   LOMODEL_float1_openmp="$RTEXTBLS/libLOSUB_model_float1_openmp.a" ; export LOMODEL_float1_openmp
@@ -126,7 +126,7 @@ else
 fi
 
 if [ "$openmp_mode" = 'yes' ] ; then
-  F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_openmp
+  F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_openmp
   LOCOMM_openmp="$RTEXTBLS/libLOSUB_comm_openmp.a" ; export LOCOMM_openmp
   LODIAG_openmp="$RTEXTBLS/libLOSUB_diag_openmp.a" ; export LODIAG_openmp
   LOMODEL_openmp="$RTEXTBLS/libLOSUB_model_openmp.a" ; export LOMODEL_openmp

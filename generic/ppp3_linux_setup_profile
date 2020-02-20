@@ -124,11 +124,11 @@ PATH=`$SCRIPTS/subproc/clnstrng "$CCRNSRC/bin_ppp_linux64:$RUNID_BIN:$SCRIPTS/co
 
 
  
-F77="${EVF90} -r8     -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77
-F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77_float2 
-F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_openmp
-F77_float1="${EVF90}         -nbs -WB -static-intel -mavx " ; export F77_float1
-F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_float1_openmp
+F77="${EVF90} -r8     -nbs -WB -g -O2 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77
+F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77_float2 
+F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_openmp
+F77_float1="${EVF90}         -nbs -WB -mavx " ; export F77_float1
+F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_float1_openmp
 
 NO_STOP_MESSAGE='' ; export NO_STOP_MESSAGE
 
