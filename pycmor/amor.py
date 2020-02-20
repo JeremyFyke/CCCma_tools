@@ -702,7 +702,8 @@ def agcm_to_cmor(
     # To subset times, set subset_times = array of indices to retain from 
     # time grid
     subset_times = None    # retain all times in the input file
-    #subset_times = np.arange(2,17)  
+    subset_times = np.arange(0,3)  
+    #subset_times = np.arange(1,4)  
 
     ###########################################################################
     if True: 
@@ -899,18 +900,18 @@ def agcm_to_cmor(
             lw += ['-'*50]
             for att in ['varname', 'var_index', 'timesteps', 'levels']:
                 if not hasattr(v, att): continue
-                a = getattr(v, att)
+                ad = getattr(v, att)
                 if att in ['timesteps', 'levels']:
-                    n = len(a)
+                    n = len(ad)
                     m_max = 10
                     s = ''
-                    if len(a) > m_max:
-                        a = a[:m_max]
+                    if len(ad) > m_max:
+                        ad = ad[:m_max]
                         s = ', ...'
-                    lw += [att + ': ' + ', '.join([str(c) for c in a]) + s]
+                    lw += [att + ': ' + ', '.join([str(c) for c in ad]) + s]
                     lw += ['no. of ' + att + ': ' + str(n)]
                 else:
-                    lw += [att + ': ' + str(a)]
+                    lw += [att + ': ' + str(ad)]
             ibuf = v.load_ibuf(0,0)    
             # v.load_ibuf() seems only to work for input args 0,0, but that's
             # fine I guess. I don't see why we'd need info from other IBUFs.
@@ -926,13 +927,13 @@ def agcm_to_cmor(
 
             for k, t in enumerate(v.timesteps):
                 for m, lev in enumerate(v.levels):
-                    a = v.load_field(k,m) 
+                    ad = v.load_field(k,m) 
                     # If the field doesn't exist for this k,m then
                     # v.load_field() returns None.
-                    # If it does exist then 'a' should be a numpy array
+                    # If it does exist then 'ad' should be a numpy array
                     # containing the field at this timestep and level.
                     # The dimensions of the array are lat x lon.
-                    ta = ( t, lev, str(a.shape), a.min(), a.max() )
+                    ta = ( t, lev, str(ad.shape), ad.min(), ad.max() )
                     lw += [' '*4 + '  '.join(str('%-8s' % s) for s in ta)]
                     n += 1
                     if n >= n_max: break
@@ -1017,13 +1018,19 @@ def agcm_to_cmor(
         # year zero, set model_year_offset = 4000.
         model_year_offset = 5200
 
+    test0 = True
+
     ###########################################################################    
     # Loop over variables in the file. 
     # The variables are stored in dict d_var. 
     d_var = {}
     for v in lv:
         ibuf = v.load_ibuf(0,0)
-        a = v.load_field(0,0)
+        ad = v.load_field(0,0)
+        
+        if test0:
+           print(' '*100 + 'loaded first field')
+           timer0 = time.time()
         
         if one_field_per_input_file:
             # For data at sites, the ccc files have no way to indicate this.
@@ -1041,50 +1048,75 @@ def agcm_to_cmor(
         # ibuf['KIND']: a rare example of metadata in ccc files
         if ibuf['KIND'] in ['GRID']: 
             # 2D horizontal field
-            assert len(a.shape) == 2, \
-                'Unexpected array shape for horizontal field: {}'.format(a.shape)
-            nlat = a.shape[0]
-            nlon = a.shape[1]
+            assert len(ad.shape) == 2, \
+                'Unexpected array shape for horizontal field: {}'.format(ad.shape)
+            nlat = ad.shape[0]
+            nlon = ad.shape[1]
         elif ibuf['KIND'] in ['ZONL']: 
             # zonal-mean field (i.e. average over longitude)
-            assert len(a.shape) == 1, \
-                'Unexpected array shape for zonal-mean field: {}'.format(a.shape)
-            nlat = a.shape[0]
+            assert len(ad.shape) == 1, \
+                'Unexpected array shape for zonal-mean field: {}'.format(ad.shape)
+            nlat = ad.shape[0]
             nlon = 1
         elif ibuf['KIND'] in ['SITE']:
             # a single array dimension, representing different sites
-            assert len(a.shape) == 1, \
-                'Unexpected array shape for sites array: {}'.format(a.shape)
-            nlat = a.shape[0]
+            assert len(ad.shape) == 1, \
+                'Unexpected array shape for sites array: {}'.format(ad.shape)
+            nlat = ad.shape[0]
             nlon = 1
         else:
             raise Exception(\
                 'Unknown case for horizontal dimensions: IBUF[\'KIND\'] = ' \
                 + ibuf['KIND'])
         nlev = len(v.levels)
-        ntim = len(v.timesteps)
+        ccc_times = np.array(v.timesteps) # array of the times as given in the ccc input file
+        ntim = len(ccc_times)
+        load_times = np.arange(ntim)
+
+        if subset_times is not None:
+            assert type(subset_times) == np.ndarray
+            load_times = subset_times
+            ccc_times = ccc_times[load_times]
+            ntim = len(ccc_times)
+        
         # Store data as array with dimensions in the order:
         #   latitude, longitude, altitude, time
         shp = (nlat, nlon, nlev, ntim) 
+        
+        if test0:
+            print shp
+            print subset_times
+            print(' '*100 + 'time elapsed = {} s'.format('%.1f' % float(time.time() - timer0)))
+        
+        
         # Initialize data array as an array of NaN (Not a Number) values
-        a = np.zeros(shp)
-        a.fill(np.nan)
+        ad = np.zeros(shp)
+        ad.fill(np.nan)
+        
         # Loop over times & levels to fill the array
         for m in range(nlev):
-            for k in range(ntim):
-                b = v.load_field(k,m) 
+            for k,t in enumerate(load_times):
+                #b = v.load_field(k,m) 
+                b = v.load_field(t,m) 
                 if len(b.shape) == 1: b.shape = (b.shape[0], 1)
                 assert b.shape == (nlat, nlon), 'Wrong shape for lat,lon array'
-                a[:,:,m,k] = b
+                ad[:,:,m,k] = b
                 
+                #print k, t, ad[:3,:2,m,k]
+                
+        if test0:
+            print ad.shape
+            print load_times, ntim
+            print(' '*100 + 'time elapsed = {} s'.format('%.1f' % float(time.time() - timer0)))
+
         # Ensure all the nan values were overwritten with data from the file
-        assert not any(np.isnan( a.flatten() ))
+        assert not any(np.isnan( ad.flatten() ))
         dv = {
-            'field'         : a
+            'field'         : ad
         ,   'ibuf'          : ibuf
         ,   'latitude'      : cccma_py.get_lats(nlat)
         ,   'level'         : np.array(v.levels)
-        ,   'time'          : np.array(v.timesteps)
+        ,   'time'          : np.array(ccc_times)
         }
         if   ibuf['KIND'] in ['GRID', 'ZONL']:
             # Ensure latitude grid is an array.
@@ -1198,16 +1230,16 @@ def agcm_to_cmor(
                 # data array, so 'ind' now indexes levels in the data array.
                 assert ind == chksme(ind), 'indices cannot be repeated'
                 assert len(ind) == nlev, 'levels are missing from index list'
-                a = dv['field'] # a = data array for the current variable
-                b = np.zeros(a.shape)
+                ad = dv['field'] # ad = data array for the current variable
+                b = np.zeros(ad.shape)
                 b.fill(np.nan)
                 g = np.zeros(nlev)
                 g.fill(np.nan)
                 # Loop over ind to put the levels in the correct order
                 for k,m in enumerate(ind):
-                    b[:,:,k,:] = a[:,:,m,:]
+                    b[:,:,k,:] = ad[:,:,m,:]
                     g[k] = lt[k][0]
-                del a
+                del ad
                 # Ensure all the nan values were overwritten with data
                 assert not any( np.isnan( b.flatten() ) )    
                 assert not any( np.isnan( g ) )
@@ -1488,12 +1520,9 @@ def agcm_to_cmor(
                         for t in lt ]
                 # Compute total time (i.e. time elapsed since the reference
                 # date) for the dates in ld
-                td = np.array([
-                        mt.date2time(d, d_ref, calendar, t_units=td_units) 
-                        for d in ld ])
+                td = np.array( [mt.date2time(d, d_ref, calendar, t_units=td_units) for d in ld ] )
                     
-                assert np.all( np.diff(td) > 0 ), \
-                    'Times should be monotonically increasing'
+                assert np.all( np.diff(td) > 0 ), 'Times should be monotonically increasing'
                     
                 # Create time bounds array
                 #nt = len(td)
@@ -1607,6 +1636,12 @@ def agcm_to_cmor(
 
                 td_last = td_first + td_gap
                 td_bnds = np.array( zip(td_first, td_last) )
+                
+                if test0:
+                    print td_first
+                    print td_last
+                    print td_bnds
+                
                 
             elif time_input in ['model timestep']:
                 # tv = no. of timesteps since start of model run
@@ -1789,6 +1824,12 @@ def agcm_to_cmor(
     # Check that dimensions are as expected.
     assert dims == chksme(dims), 'dims should have no repeated dimensions'
     assert len(dims) == len(ad.shape), 'dims does not match data array shape'
+
+#    if subset_times is not None:
+#        # Reduce the number of times in the data. This is just for testing.
+#        print('Subsetting times (for testing): retaining {} times from the input file'.format(len(subset_times)))
+#        dim_time = dims.index('time')
+#        ad = np.take(ad, subset_times, dim_time)
 
     # d_axis_dims maps the dimension name given in 'dims' (i.e. for the ccc
     # input file) to the 'axis' attribute from the CMOR tables.
@@ -2159,11 +2200,6 @@ def agcm_to_cmor(
             dn_req = dims_req[m]
             d_dn[dn] = str(dn_req)
     ###########################################################################
-
-    if subset_times is not None:
-        # Reduce the number of times in the data. This is just for testing.
-        dim_time = dims.index('time')
-        ad = np.take(ad, subset_times, dim_time)
 
     axis_ids = []
     d_cmor_axis = {} # dict to store defined CMOR axes
