@@ -1,0 +1,209 @@
+#!/usr/bin/env python
+import argparse
+import re
+
+def set_sizes(input_file, output_file):
+    """
+
+    """
+    # open file, get first jobstring, removing comment and empty lines
+    with open(input_file, 'r') as f:
+        input_string = f.read()
+    input_string = get_first_jobstring(input_string)
+    input_string = strip_comment_and_empty_lines(input_string)
+
+    # get desired variable definitions from string
+    input_vars = extract_vars(input_string)
+
+    # prep for output file by performing checks and processing vars 
+    out_vars = process_vars(input_vars)
+
+
+def extract_vars(input_string):
+    """
+        Extract the desired variables from the input string, setting defaults 
+        if they're not present. The types of extractions fall under two categories:
+
+        1. Simple Vars
+            these follow a simple var='val' model and include:
+                ntld -> num. of land tiles in CLASS
+                ntlk -> num. of lake tiles in CLASS
+                ntwt -> num. of water tiles in CLASS
+                iflm -> integer switch to turn on fractional land mask 
+                initpool  -> pool initialization value (0: init from 0, year: init from that year from file on disk, negative val: init from cplr restart file)
+                lndcvrmod -> cntrl how land cover is updtd (if 12345: update it continuously from year 2 year (1850->2100), if a year: keep july cover of that year)
+                lndcvr_offset -> offset between model yr and calendar yr  
+                ilev -> num. of vert model levels
+                levs -> num. of vert moisture levels
+                lmt -> spectral truncation wave number 
+                lonsld -> num. of longitudes on the dynamics grid
+                nlatd -> num. of gaussian latitudes on the dynamics grid
+                lond -> number of grid points per slice for physics
+                lonsl -> number of longitudes on physics grid
+                nlat -> number of gaussian latitudes on physics grid
+                lon -> number of grid points per slice for physics
+                ntrac -> total nubmer of tracers in the model
+                itraca -> number of advected tracers in the model
+                ioztyp -> switch for input ozone distribution
+                nnode_a -> num of smp nodes used to run atmosphere (SMP?)
+        
+        2. "Complicated" Vars
+            For whatever reason, these variables don't follow the simple var='val' model described 
+            above, and require their own function to extract. 
+
+            These variables include:
+                NRFP -> number of secondary radiation calls
+
+    """
+    # init empty dictionary
+    var_dict = {}
+
+    # define list of variables that follow a simple var='val' model
+    simple_vars = [ 'ntld','ntlk','ntwt','iflm','initpool','lndcvrmod','lndcvr_offset','ilev','levs',
+                    'lmt','lonsld','nlatd','lond','lonsl','nlat','lon','ntrac','itraca','ioztyp','nnode_a']
+
+    # define dictionary for variables that require their own function to extract, where value is set to the specific function name
+    complex_vars = {'NRFP' : extract_NRFP}
+
+    # extract "simple" variables
+    for var in simple_vars:
+        var_dict[var] = extract_simple_var(var,input_string)
+
+    # extract "complex" variables
+    for var in complex_vars:
+        try:
+            var_dict[var] = complex_vars[var](input_string)
+        except NameError:
+            exc_string = "Tried to run {func_name} in set_sizes but it hasn't been defined!".format(func_name=extract_function)
+            exc_string+= " A specific extraction routine must be defined for {var_name}".format(var_name=var)
+            exc_string+= " if it doesn't follow a simple var=val form!"
+            raise Exception(exc_string)
+    return var_dict
+
+def extract_simple_var(varname, input_string):
+    """
+        Extract simple variable definition from the given input string, raising
+        an exception if the string isn't found.
+    """
+    # use regex to match the shortest possible pattern of "var=*"; OR "var=*\n"
+    #   - the presence of '?' behind '.*' is what makes it match the shortest pattern
+    #   - the (?:;|\n) is what specifies the match patts ending in ';' OR '\n'
+    regex_patt = r'{varname}=.*?(?:;|\n)'.format(varname=varname)
+    matches = re.findall(regex_patt,input_string)
+    if matches:
+        if len(matches) > 1:
+            print("WARNING: multiple definitions found for {varname} in the jobstring!".format(varname=varname))
+            print("         Using the first definition when setting sizes!")
+        # extract variable definition value from first instance
+        match = matches[0].replace(';','').replace('\n','').replace('"','').replace('\'','')    # remove ;,\n,",' chars
+        value = match.split('=')[1].strip()
+    else:
+        raise Exception("No declaration for {varname} found in the jobstring!".format(varname=varname))
+    return value
+
+def extract_NRFP(input_string):
+    """
+        Specialized extraction function for the number of secondary radiation calls.
+        This is necessary because there is currently scripting in the basefile that 
+        determines the value of NRFP from the value of 'RF_SCENARIO'
+    """
+    # get the value of RF_SCENARIO
+    RF_SCENARIO = extract_simple_var("RF_SCENARIO",input_string)
+
+    # define regex pattern for the case statement and extract from string
+    regex_patt = r'^\s* case \$RF_SCENARIO in.*?esac'
+    matches    = re.findall(regex_patt,input_string,
+                                re.MULTILINE | re.DOTALL) # these are re compilation flags, see re module documentation
+    if len(matches) > 1:
+        print("WARNING: multiple case statements found for RF_SCENARIO in the jobstring!")
+        print("         Using the first occurence to determine NRFP!")
+    
+    # pull out cases
+    cases = matches[0].split('\n')[1:-1]                # remove first and last line ("case * in" and "esac")
+    cases = " ".join(cases).split(";;")                 # split into individual cases
+    cases = [ case for case in cases if case.strip() ]  # remove empty entries resulting from the split
+    
+    # populate case value dictionary
+    case_dict = {}
+    for case in cases:
+        # extract case and value pairs
+        rf_scenario_case = case.split(")")[0].strip()
+        nrfp_assignment  = re.search(r"NRFP=\d+",case).group(0)
+        nrfp_value       = nrfp_assignment.split("=")[1].strip()
+
+        # if a pipe is present, multiple cases are grouped, so set the nrfp value for all of them
+        if "|" in rf_scenario_case:
+            for extra_case in rf_scenario_case.split("|"):
+                case_dict[extra_case] = nrfp_value
+        # else set the cases value
+        else:
+            case_dict[rf_scenario_case] = nrfp_value
+
+    # try to pull the specific value of nrfp for the given RF_SCENARIO
+    try:
+        NRFP = case_dict[RF_SCENARIO]
+    # else take the wildcard case
+    except KeyError:
+        NRFP = case_dict['*']
+    return NRFP
+
+def process_vars(input_vars):
+    """
+        Take in the input variables, perform consistency checks, derive additional vars
+        and process variables -> this function essentially replaces gcmparm from old infrastructure
+    """
+    # define list of variables that have no processing/checks/derivations required
+    simple_vars = []
+
+    # initiate dictionary
+    out_vars = {}
+
+
+
+def get_first_jobstring(input_string,end_token="#end_of_job"):
+    """
+        Split the input string on the 'end_token' and return
+        the first entry.
+    """
+    first_jobstring = re.split(end_token,input_string)[0]
+    return first_jobstring
+
+def strip_comment_and_empty_lines(input_string,comment_char="#"):
+    """
+        Remove empty lines and those beginning with 'comment_char' from the string
+    """
+    # define pattern that will allow for only whitespace characters in front
+    # of the comment char
+    regex_patt = r'^\s*{comment_char}.*'.format(comment_char=comment_char)
+
+    # split on newline chars, remove comment and empty lines and rejoin string
+    lines = input_string.split('\n')
+    no_comment_lines = [ line for line in lines if not re.match(regex_patt,line) ]
+    no_empty_lines   = filter(None,no_comment_lines)
+    processed_string = "\n".join(no_empty_lines)
+    return processed_string
+
+def create_outfile(output_file, processed_vars):
+    """
+        Given the processed variable list, create the desired output file
+    """
+
+if __name__ == '__main__':
+    #===========================
+    # Define Command Line Parser
+    #===========================
+    description = ("Extract necessary variables from the given file and create" +
+                   " the desired cpp sizes file to be used in compilation")
+    parser = argparse.ArgumentParser(description=description)
+
+    # Define REQUIRED arguments
+    parser.add_argument("input_file", 
+        help="File containing the necessary parameters used to prep the sizes variable definitions (model job file)")
+    parser.add_argument("output_file",
+        help="The desired file to store the processed variable definitions (cpp sizes file)")
+
+    #===============================================
+    # Parse arguments and launch processing function
+    #===============================================
+    args = parser.parse_args()
+    set_sizes(input_file=input_file, output_file=output_file)
