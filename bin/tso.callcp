@@ -63,7 +63,7 @@ for ctab in $ctablist; do
       #. /home/$hpcuser/PRODUCTION/$runid/env_setup_file
       
       # Define the (normally) local run DATABASE which contains the files
-      export DATAPATH_DB=/space/hall${hpcmach#ppp}/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db:/space/hall1/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp1.db
+      export DATAPATH_DB=/space/hall${hpcmach#ppp}/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db:/space/hall${hpcmach#ppp}/sitestore/eccc/crd/ppp_data/database_dir/datapath_${hpcmach}.db
 
       # Directory to put NetCDF files converted by CMOR
       outpath=$dirwrk00/${runid}
