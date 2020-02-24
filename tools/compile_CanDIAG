@@ -1,10 +1,10 @@
 #! /bin/sh
 # set -x
-# "compile_CanDIAG_banting" to be used to generate archive libraries
+# "compile_CanDIAG" to be used to generate archive libraries
 # and executable binaries under
 # RTEXTBLS (="$RUNPATH_ROOT/${runid}/code/executables").
-# "compile_CanDIAG_banting" must be invoked from within "tools"
-# subdirectory on Banting.
+# "compile_CanDIAG" must be invoked from within "tools"
+# subdirectory.
 # NOTE: Added generation of "openmp" archive libraries due to "lpcrev2"
 #       program issue.
 
@@ -39,6 +39,22 @@ fi
 # CCRNSRC=${CCRNSRC:-"${RUNID_ROOT}/code"}
 CCRNSRC=${CCRNSRC:-"${RUNID_ROOT}"}
 
+# Setup needed environment
+
+if [ -s "${CCRNSRC}/generic/env_setup_file" ] ; then
+  . ${CCRNSRC}/generic/env_setup_file
+else
+  echo "Sorry; missing ${CCRNSRC}/generic/env_setup_file file!"
+  exit 1
+fi
+MACHINE=$TRUEHOST
+if [ "$HDNODE" = 'banting' -o "$HDNODE" = 'daley' -o "$HDNODE" = 'eccc-ppp3' -o "$HDNODE" = 'eccc-ppp4' ] ; then
+ :
+else
+ echo "Sorry; compile_CanDIAG must be invoked on banting/daley/ppp3 or ppp4!"
+ exit 1
+fi
+
 # If "model_float1_mode=yes"; it leads to creating libraries and
 # executables in support of running the model simulation in float1
 # mode:
@@ -49,8 +65,11 @@ export model_float1_mode
 # Plotting programs to be
 plot_pgms=yes # generated
 plot_pgms=${plot_pgms:-'no'} # skipped (default)
-plot_pgms=no # Disable for now due to failures in building on xc50.
+[ "$MACHINE" = 'banting' -o "$MACHINE" = 'daley' ] && plot_pgms=no || : # Disable due to failures in building on xc50.
 export plot_pgms
+if [ "$plot_pgms" != 'yes' ] ; then
+ echo "Plotting programs will not be generated"
+fi
 
 # If "openmp_mode=yes"; it leads to creating "openmp" libraries.
 # Presently, that only needed to produce "lpcrev2" program executable.
@@ -62,15 +81,6 @@ export openmp_mode
 # and in the foreground:
 febg_wait_option='febg=yes wait=yes'
 export febg_wait_option
-
-# Setup needed environment
-
-if [ -s "${CCRNSRC}/generic/env_setup_file" ] ; then
-  . ${CCRNSRC}/generic/env_setup_file
-else
-  echo "Sorry; missing ${CCRNSRC}/generic/env_setup_file file!"
-  exit 1
-fi
 OUTPUTQ=${ROUTPUTQ:-"$HOME/.queue"} ; export OUTPUTQ
 #set -x
 # Make sure "RTEXTBLS" is pointing to the valid subdirectory.
@@ -102,7 +112,7 @@ LINKNCAR_float2=" " ; export LINKNCAR_float2
 LINKEXT_float2=" $LINKIMSL_float2 $LINKNAG_float2 " ; export LINKEXT_float2
 
 if [ "$plot_pgms" = 'yes' ] ; then
-  F77_float1="${EVF90}         -nbs -WB  -mavx " ; export F77_float1
+  F77_float1="${EVF90}         -nbs -WB -static-intel -mavx " ; export F77_float1
   LOCOMM_float1="$RTEXTBLS/libLOSUB_comm_float1.a" ; export LOCOMM_float1
   LODIAG_float1="$RTEXTBLS/libLOSUB_diag_float1.a" ; export LODIAG_float1
   LOMODEL_float1="" ; export LOMODEL_float1
@@ -181,7 +191,7 @@ else
   echo " " ; echo "==== Full compilation required.. rebuilding"
   echo " " ; echo "==== Start of generating archive libraries at - `date`"
   # -----------------------------------------------------------
-  # Locally on Banting: Make sure to process "*.c" first for "plots/ncar".
+  # Make sure to process "*.c" first for "plots/ncar".
   # -----------------------------------------------------------
   cd $CCRNSRC/source/lssub/plots/ncar
   if [ "$plot_pgms" = 'yes' ] ; then
@@ -195,12 +205,12 @@ else
   #         "cofaps/ggaps/subarea" programs
   # ----------------------------------------------------------
   cd $CCRNSRC/source/lssub/plots/ccrn
-  time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float2 float2 ${febg_wait_option} mdest=banting
+  time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float2 float2 ${febg_wait_option} mdest=$MACHINE
   if [ "$model_float1_mode" = 'yes' ] ; then
-    time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float1_openmp float1 openmp ${febg_wait_option} mdest=banting
+    time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_float1_openmp float1 openmp ${febg_wait_option} mdest=$MACHINE
   fi
   if [ "$openmp_mode" = 'yes' ] ; then
-    time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_openmp openmp ${febg_wait_option} mdest=banting
+    time archsub readpltinfo.f writepltinfo.f xdir="$RTEXTBLS" afname=LOSUB_plots_openmp openmp ${febg_wait_option} mdest=$MACHINE
   fi
 
   # -----------------------------------------------------------
@@ -225,48 +235,48 @@ else
 
   echo " " ; echo "==== Processing lssub/comm " ; echo " "
   cd $CCRNSRC/source/lssub/comm
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float2 float2 ${febg_wait_option} mdest=banting
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float2 float2 ${febg_wait_option} mdest=$MACHINE
   if [ "$model_float1_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1_openmp float1 openmp ${febg_wait_option} mdest=banting
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1_openmp float1 openmp ${febg_wait_option} mdest=$MACHINE
   fi
   if [ "$openmp_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_openmp openmp ${febg_wait_option} mdest=banting
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_openmp openmp ${febg_wait_option} mdest=$MACHINE
   fi
   if [ "$plot_pgms" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1 float1 ${febg_wait_option} mdest=banting
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_comm_float1 float1 ${febg_wait_option} mdest=$MACHINE
   fi
   echo " " ; echo "==== Processing lssub/diag" ; echo " "
   cd $CCRNSRC/source/lssub/diag
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float2 float2 ${febg_wait_option} mdest=banting
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float2 float2 ${febg_wait_option} mdest=$MACHINE
   if [ "$model_float1_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1_openmp float1 openmp ${febg_wait_option} mdest=banting
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1_openmp float1 openmp ${febg_wait_option} mdest=$MACHINE
   fi
   if [ "$openmp_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_openmp openmp ${febg_wait_option} mdest=banting
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_openmp openmp ${febg_wait_option} mdest=$MACHINE
   fi
   if [ "$plot_pgms" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1 float1  ${febg_wait_option} mdest=banting
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_diag_float1 float1  ${febg_wait_option} mdest=$MACHINE
   fi
 
   if [ "$plot_pgms" = 'yes' ] ; then
     echo " " ; echo "==== Processing lssub/plots" ; echo " "
     cd $CCRNSRC/source/lssub/plots
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_plots_float1 float1 ${febg_wait_option} mdest=banting
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_plots_float1 float1 ${febg_wait_option} mdest=$MACHINE
   fi
 
   # Needed to satisfy references for some program executables:
 
   echo " " ; echo "==== Processing lssub/model/.../gcm6u" ; echo " "
   cd $CCRNSRC/source/lssub/model/agcm/gcm6u
-  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float2 float2 ${febg_wait_option} mdest=banting
+  time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float2 float2 ${febg_wait_option} mdest=$MACHINE
   if [ "$model_float1_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1_openmp float1 openmp ${febg_wait_option} mdest=banting
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1_openmp float1 openmp ${febg_wait_option} mdest=$MACHINE
   fi
   if [ "$openmp_mode" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_openmp openmp ${febg_wait_option} mdest=banting
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_openmp openmp ${febg_wait_option} mdest=$MACHINE
   fi
   if [ "$plot_pgms" = 'yes' ] ; then
-    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1 float1 ${febg_wait_option} mdest=banting
+    time archsub all xdir="$RTEXTBLS" afname=LOSUB_model_gcm6u_float1 float1 ${febg_wait_option} mdest=$MACHINE
   fi
 fi
 echo " " ; echo "=== End of generating archive libraries, and start of executable binaries part at - `date`" ; echo " "
@@ -454,7 +464,7 @@ if [ "$comp_full" == "yes" ] || [ -e compile_list ]; then
   (\rm -f *.f || : )
   hash -r
 
-  time genpgm *.vd nolist float2 fdir=`pwd` ba << woof
+  time genpgm *.vd nolist float2 fdir=`pwd` $MACHINE << woof
  y
 woof
 
@@ -498,7 +508,7 @@ if [ "$plot_pgms" = 'yes' ] ; then
   /usr/bin/find -L $CCRNSRC/source/lspgm/plots -name '*.vd' -exec \cp {} . \;
   chmod u+w *.vd
   chmod g+r *.vd
-  time genpgm *.vd nolist float1 fdir=`pwd` ba << woof
+  time genpgm *.vd nolist float1 fdir=`pwd` $MACHINE << woof
 y
 woof
   # If desired to disable "ld" output, enable the next line.
@@ -591,7 +601,7 @@ if [ "$model_float1_mode" = 'yes' ] ; then
     chmod u+w *.vd
     chmod a+r *.vd
 
-    time genpgm *.vd nolist float1 openmp fdir=`pwd` ba \
+    time genpgm *.vd nolist float1 openmp fdir=`pwd` $MACHINE \
       bln=640 blt=481 lat=481 lmt=128 lon=640 lrt=128 ilev=100 plv=100 << woof
 y
 woof
@@ -621,8 +631,8 @@ fi
 # [ ! -s "$RTEXTBLS/svpgm/dirplist" ] && echo "Missing $RTEXTBLS/svpgm/dirplist binary!" && [ -s ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/dirplist ] && cp -p ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/dirplist $RTEXTBLS/svpgm/dirplist && echo "Copied from ${SRC_ROOT}/Linux_executables64_3.2i_161/svpgm/dirplist " || :
 
 if [ "$plot_pgms" != 'yes' ] ; then
- # A workaround the problem in creating plotting programs on Banting
- # is to copy PPP generated versions from standard executables location.
+ # A workaround the problem in creating plotting programs on Banting/Daley
+ # is to copy/link PPP generated versions from standard executables location.
  #
  # UPDATE: December 19, 2017. Changed the cp to a softlink to save space on disk.
  PLOTexecs_list='bar barg blt budplot budplt6 crvplot ggplot hdplot hovplot msdplot shadtst spplot txtplot xmplot xplot zlnplot zxplot'
