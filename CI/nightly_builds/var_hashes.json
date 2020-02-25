@@ -10065,12 +10065,12 @@
         "hash_prod_cmmt": null
     }, 
     "CanESM5-clcalipsoice-Emon-p2-his01-2005_2005": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": null, 
         "hash_prod_cmmt": null
     }, 
     "CanESM5-clcalipsoliq-Emon-p2-his01-2005_2005": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": null, 
         "hash_prod_cmmt": null
     }, 
@@ -10255,7 +10255,7 @@
         "hash_prod_cmmt": null
     }, 
     "CanESM5-clmisr-Emon-p2-his01-2005_2005": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": null, 
         "hash_prod_cmmt": null
     }, 
