@@ -29,6 +29,7 @@ cd $WRK_DIR
 echo "Converting data for ${user}'s $runid, chunk: $chunk"
 
 # set other pertinent vars
+nemo_mask="nemo_mesh_mask_rc3.nc"
 vtabdir=$NCCONV_DIR/tables/variable_tables
 outpath=$NB_STRG_DIR
 version='nightly-build'
@@ -39,6 +40,6 @@ tabgrp3='Oclim Oday Ofx Omon Oyr SIday SImon day fx'
 # Set up additional environment considerations
 export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
 
-pycmor.py $TABGRP_OPTS1 -r $runid -t "$tabgrp1" -d $vtabdir -k $chunk -o $outpath -v $version >> ${runid}_${chunk}_tabgrp1.log 2>&1
-pycmor.py $TABGRP_OPTS2 -r $runid -t "$tabgrp2" -d $vtabdir -k $chunk -o $outpath -v $version >> ${runid}_${chunk}_tabgrp2.log 2>&1
-pycmor.py $TABGRP_OPTS2 -r $runid -t "$tabgrp3" -d $vtabdir -k $chunk -o $outpath -v $version >> ${runid}_${chunk}_tabgrp3.log 2>&1
+pycmor.py $TABGRP_OPTS1 -m $nemo_mask -r $runid -t "$tabgrp1" -d $vtabdir -k $chunk -o $outpath -v $version >> ${runid}_${chunk}_tabgrp1.log 2>&1
+pycmor.py $TABGRP_OPTS2 -m $nemo_mask -r $runid -t "$tabgrp2" -d $vtabdir -k $chunk -o $outpath -v $version >> ${runid}_${chunk}_tabgrp2.log 2>&1
+pycmor.py $TABGRP_OPTS2 -m $nemo_mask -r $runid -t "$tabgrp3" -d $vtabdir -k $chunk -o $outpath -v $version >> ${runid}_${chunk}_tabgrp3.log 2>&1

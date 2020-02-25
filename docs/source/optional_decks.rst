@@ -81,5 +81,10 @@ Additional Considerations
     specified optional deck expects them. As some operations require a specific order
     of operations, i.e. division, or subtraction.
 
-- please release any linked files at the end of each deck if feasible (this
-  helps keep the clutter to a minimum)
+- if the optional deck is to be applied to ocean fields and it requires a mesh mask file,
+  **do not access a mask file with-in the optional deck**. To make sure that the same 
+  mask file is used between the ``nmor.nemo_to_cmor`` code and the optional decks, the
+  ``table_utils.run_optional_deck`` function links the file accessed with-in the
+  ``table_utils.convert_table`` function into the optional deck work-space, with the 
+  name ``nemo_mesh_mask``. **Therefore the desired mesh mask file will already be present,
+  and you only need to use the correct name**.

@@ -16,11 +16,10 @@ out=$3
 # Get CDO / TEMPORARY!
 export PATH=/fs/ssm/hpco/exp/mib002/anaconda/anaconda-4.4.0/anaconda_4.4.0_ubuntu-14.04-amd64-64/envs/cdo-1.9.0/bin:$PATH
 
-release inp nemo_mesh_mask
+release inp
 
-# access inp nemo_mesh_mask.nc
+# access inp
 access  inp ${pfx}_${inp}.nc
-access nemo_mesh_mask nemo_mesh_mask_rc3.nc
 
 # get e3t
 ncks -v e3t nemo_mesh_mask e3t.nc
