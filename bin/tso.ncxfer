@@ -2,14 +2,14 @@
 #
 #  Author: Yanjun Jiao
 #   Usage: tso.ncxfer runid [optional yearlist, ctablist, varslist in any orders]
-# Purpose: Transfer NetCDF files to cmip6data repo on ppp2
+# Purpose: Transfer NetCDF files to cmip6data repo on ppp4
 #---------------------------------------------------------
 # make sure this runid is defined in cmip6_experiments.txt
 . tso.runinfo $@
 
 #-------------------------------------------------------
 # usually, nothing needs to be changed beyond this point
-dirfinal=/space/hall2/sitestore/eccc/crd/CMIP6/final
+dirfinal=/space/hall4/sitestore/eccc/crd/CMIP6/final
 
 cd $dirwrk00/$runid/$dircmip6
 xvarlist=""
@@ -55,6 +55,6 @@ if [[ $xvarlist ]]; then
   done
 fi
 
-ssh ppp2 "cd $dirfinal; find ${dircmip6} -type d |xargs chmod 755; find ${dircmip6} -type f |xargs chmod 444 "
+ssh ppp4 "cd $dirfinal; find ${dircmip6} -type d |xargs chmod 755; find ${dircmip6} -type f |xargs chmod 444 "
 
 
