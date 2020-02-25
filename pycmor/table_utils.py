@@ -1629,7 +1629,7 @@ def run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, conv_realm,
         Returns
         -------
             success : bool 
-                :code:`True` if optional deck runs successfully, `False` otherwise.
+                :code:`True` if optional deck runs successfully, ``False`` otherwise.
             outfile : str
                 Name of the produced file.
             logtxt : str
