@@ -73,7 +73,7 @@ def mkclean_dir(dirpth):
     # make new dir
     os.makedirs(dirpth)
 
-def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_mask_file='nemo_mesh_mask_rc3.nc',
+def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_mask_file=None,
                     use_cmorvar_logfile=False, check_deltas=False, test_compliance=False, production=False, outpath='output', 
                     no_exclusions=False, default_version='version', new_version='updated_version',
                     retracted_basefile='cmip6_experiments/retracted_vars.json',retracted_addfiles=None,
@@ -104,7 +104,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             list of cmor variable names to process. Defaults to ``None``.
         nemo_mesh_mask_file : str **optional**
             The name of a saved nemo mesh mask file to use. Defaults to
-            ``nemo_mesh_mask_rc3.nc``.
+            ``sc_{runid}_{chunk}_mesh_mask.nc``.
         use_cmorvar_logfile : bool **optional**
             if set to ``True``, stores individual ``CMOR`` logs in
             ``./cmor_logs/${cmor_table}/`` directory, else the ``CMOR`` output
@@ -158,6 +158,9 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
     cmorlogtab_dir      = os.path.join(cmorlog_dir,runid,cmor_table)    # runid/table specific cmor logs
     complogtab_dir      = os.path.join(complog_dir,runid,cmor_table)    # runid/table specific compliacne logs
     default_source_id   = 'CanESM5'                                     # default source id -> could maybe be a function arg
+    if not nemo_mesh_mask_file:                                         # if the user didn't provide a nemo mesh mask file
+        mask_pfx = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
+        nemo_mesh_mask_file = "{}_mesh_mask.nc".format(mask_pfx)
 
     #-- parse experiment table
     expdict = parse_exptable(exptable)
@@ -327,17 +330,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
     if '_metadata_' in tab_dat:
         tab_dat.pop('_metadata_')
 
-    # -- find and open the NEMO mesh mask file
-    if not os.path.exists(nemo_mesh_mask_file):
-        result = access_file(nemo_mesh_mask_file, pycmor_logfile)
-        if result == 1:
-            # The file was not accessed successfully.
-            print('failed to access {}'.format(nemo_mesh_mask_file))
-    nemo_grid = xr.open_dataset(nemo_mesh_mask_file)
-    # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound
-    # for the depth cordinate
-    nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False)
-
     # Load the retracted variable tables
     if production:
         retracted_df = load_retracted_variables( basefile = retracted_basefile, fnames = retracted_addfiles )
@@ -448,6 +440,16 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                                                             var,cccma_tbl_def_err_vars,pycmor_logfile)
             continue
 
+        #-- access nemo mesh mask if its an ocean realm
+        if conv_realm == 'ocean': 
+            print("Using {} as the nemo mask file!".format(nemo_mesh_mask_file))
+            if not os.path.exists(nemo_mesh_mask_file):
+                result = access_file(nemo_mesh_mask_file, pycmor_logfile)
+                if result == 1:
+                    exc_str = "Failed to access {}! Are you sure this file was saved?".format(nemo_mesh_mask_file)
+                    exc_str += " If not, specify a known mask via the -m flag in the pycmor call!"
+                    raise Exception(exc_str)
+
         # -- initiate CMOR log file
         if use_cmorvar_logfile:
             # define variable specific log file
@@ -467,7 +469,8 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
 
         if optdeck:
             # run optional deck and log any errors that occur
-            success,file4cmor,optdeck_logtxt = run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, out_suff=out)
+            success,file4cmor,optdeck_logtxt = run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, conv_realm, 
+                                                                    out_suff=out, nemo_mask=nemo_mesh_mask_file)
             if not success:
                 logtxt  = "Optional deck failed for CMOR var {} (Priority {:.0f})\n".format(var,row['priority'])
                 logtxt += optdeck_logtxt
@@ -518,6 +521,14 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
 
         # -- Convert ocean Realms
         if conv_realm == 'ocean':
+            
+
+            # open the nemo_mesh_mask file (accessed about and potentially used by optional decks)
+            nemo_grid = xr.open_dataset(nemo_mesh_mask_file)
+            # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound
+            # for the depth cordinate
+            nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False)
+
             try:
                 # This try-except block will print any errors
                 # but prevent the code from stopping due to an
@@ -551,9 +562,10 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                 print(logtxt)
                 print(errtxt)
 
-            # close dataset, regardless if an exception occured or not
+            # close datasets, regardless if an exception occured or not
             finally:
                 vardata.close()
+                nemo_grid.close()
 
         #-- AGCM realms
         elif conv_realm == 'atmos':
@@ -1582,7 +1594,8 @@ def check_repo():
         print("\tRepo clean")
 
 
-def run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, out_suff='derived', wrk_dir='optional_deck_wrk'):
+def run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, conv_realm, 
+                        out_suff='derived', wrk_dir='optional_deck_wrk', nemo_mask=None):
     """Spawn a subprocess to run the optional deck on the given input variable/file lists. 
 
         Parameters
@@ -1600,18 +1613,23 @@ def run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, out_suff='derived', wrk
                 filetype.
             pfx : str
                 prefix found in **all** input files, before the filetype (ex. :code:`sc_{runid}_{chunk}`)
+            conv_realm : str
+                identifies what realm the input variables belong to ('ocean' or 'atmos')
             out_suff : str, **optional**
                 text that is used to define the output file in combination with
                 :code:`pfx`. Defaults to :code:`derived`.
-            wrk_dir : str
+            wrk_dir : str **optional**
                 path to the optional deck scratch space. **Gets cleaned if exists
                 prior to execution, and is cleaned on completion or Exception.**
                 Defaults to :code:`optional_deck_wrk`.
+            nemo_mask : str **optional**
+                if ``conv_realm == 'ocean'``, this must be given in order to link in the mask file
+                to the work directory 
 
         Returns
         -------
             success : bool 
-                :code:`True` if optional deck runs successfully, `False` otherwise.
+                :code:`True` if optional deck runs successfully, ``False`` otherwise.
             outfile : str
                 Name of the produced file.
             logtxt : str
@@ -1624,6 +1642,8 @@ def run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, out_suff='derived', wrk
     if os.path.exists(wrk_dir): shutil.rmtree(wrk_dir)
     os.mkdir(wrk_dir)
     os.chdir(wrk_dir)
+    if conv_realm == 'ocean':
+        os.symlink(os.path.join(cwd,nemo_mask),"nemo_mesh_mask")
 
     # build argument list
     if len(diagfiles) > 1:
