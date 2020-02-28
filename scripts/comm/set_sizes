@@ -19,7 +19,7 @@ def set_sizes(input_file, output_file):
 
     # prep for output file by performing checks and calculating inferred vars
     out_vars = process_vars(input_vars)
-    create_output_file(output_vars,output_file)
+    create_output_file(out_vars,output_file)
 
 def extract_vars(input_string):
     """
@@ -168,7 +168,7 @@ def process_vars(input_vars):
     # populate simple vars
     #======================
     for var in simple_vars:
-        out_vars[var] = input_vars[var]
+        out_vars[var] = int(input_vars[var])
 
     #=============================================
     # perform consistency checks and calculations
@@ -185,23 +185,23 @@ def process_vars(input_vars):
         excep_str = "ntraca : the num. of advected AGCM tracers must be >= 0 and <= "
         excep_str += " the total number of AGCM tracers (ntrac)!"
         raise Exception(excep_str)
-    out_vars['ntrac']  = input_vars['ntrac']
-    out_vars['ntraca'] = input_vars['ntraca']
-    out_vars['ntracn'] = out_vars['ntraca'] - out_vars['ntraca'] 
+    out_vars['ntrac']  = int(input_vars['ntrac'])
+    out_vars['ntraca'] = int(input_vars['ntraca'])
+    out_vars['ntracn'] = out_vars['ntraca'] - out_vars['ntraca']
 
     # ozone levels
-    out_vars['ioztyp'] == input_vars['ioztype']
-    if input_vars['ioztyp'] == 1: 
+    out_vars['ioztyp'] = int(input_vars['ioztyp'])
+    if out_vars['ioztyp'] == 1: 
         out_vars['levoz'] = 37
-    elif input_vars['ioztyp'] == 2:
+    elif out_vars['ioztyp'] == 2:
         out_vars['levoz'] = 59
-    elif input_vars['ioztyp'] == 3:
+    elif out_vars['ioztyp'] == 3:
         out_vars['levoz'] = 28
-    elif input_vars['ioztyp'] == 4:
+    elif out_vars['ioztyp'] == 4:
         out_vars['levoz'] = 24
-    elif input_vars['ioztyp'] == 5:
+    elif out_vars['ioztyp'] == 5:
         out_vars['levoz'] = 45
-    elif input_vars['ioztyp'] == 6:
+    elif out_vars['ioztyp'] == 6:
         out_vars['levoz'] = 49
     else:
         raise Exception("Unsupported ioztype value : {}".format(input_vars['ioztyp']))
@@ -220,13 +220,13 @@ def process_vars(input_vars):
     ilg_tp = ilgsl*nlatj + 1
     ilg_td = ilgsld*nlatjd + 1
 
-    if lon >= lonsl:
+    if out_vars['lon'] >= out_vars['lonsl']:
         # we are only using full latitude circles
         out_vars['ilg'] = ilg_tp
     else:
         # we are subdividing latitudes, just used lon+1 (+1 for cache performance)
         out_vars['ilg'] = out_vars['lon'] + 1
-    if lond >= lonsld:
+    if out_vars['lond'] >= out_vars['lonsld']:
         # we are only using full latitude circles
         out_vars['ilgd'] = ilg_td
     else:
@@ -234,7 +234,7 @@ def process_vars(input_vars):
         out_vars['ilgd'] = out_vars['lond'] + 1
 
     # spectral truncation wave number
-    out_vars['lmtotal'] = input_vars['lmt'] + 1
+    out_vars['lmtotal'] = int(input_vars['lmt']) + 1
     return out_vars
 
 def get_first_jobstring(input_string,end_token="#end_of_job"):
@@ -266,7 +266,8 @@ def create_output_file(output_vars, output_file, macro_prefix="_PAR_"):
     """
     with open(output_file,'w') as f:
         for var in output_vars:
-            line = "#define {prefix}{varname:<20}{value}\n".format(prefix=macro_prefix, varname=var, value=output_vars[var])
+            line = "#define {prefix}{varname:<20}{value}\n".format(
+                        prefix=macro_prefix, varname=var.upper(), value=output_vars[var])
             f.write(line)
 
 if __name__ == '__main__':
