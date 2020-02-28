@@ -28,28 +28,28 @@ def extract_vars(input_string):
 
         1. Simple Vars
             these follow a simple var='val' model and include:
-                ntld -> num. of land tiles in CLASS
-                ntlk -> num. of lake tiles in CLASS
-                ntwt -> num. of water tiles in CLASS
-                iflm -> integer switch to turn on fractional land mask 
-                initpool  -> pool initialization value (0: init from 0, year: init from that year from file on disk, 
+                ntld        -> num. of land tiles in CLASS
+                ntlk        -> num. of lake tiles in CLASS
+                ntwt        -> num. of water tiles in CLASS
+                iflm        -> integer switch to turn on fractional land mask 
+                initpool    -> pool initialization value (0: init from 0, year: init from that year from file on disk, 
                                 negative val: init from cplr restart file)
-                lndcvrmod -> cntrl how land cover is updtd (if 12345: update it continuously from year 2 year (1850->2100), 
+                lndcvrmod   -> cntrl how land cover is updtd (if 12345: update it continuously from year 2 year (1850->2100), 
                                 if a year: keep july cover of that year)
                 lndcvr_offset -> offset between model yr and calendar yr  
-                ilev -> num. of vert model levels
-                levs -> num. of vert moisture levels
-                lmt -> spectral truncation wave number 
-                lonsld -> num. of longitudes on the dynamics grid in a single latitude slice
-                nlatd -> num. of gaussian latitudes on the dynamics grid
-                lond -> number of grid points in each sub-domain for dynamics (slices can be chained together)
-                lonsl -> number of longitudes on physics grid in a single latitude slice
-                nlat -> number of gaussian latitudes on physics grid
-                lon -> number of grid points in each sub-domain for physics (slices can be chained together)
-                ntrac -> total nubmer of tracers in the model
-                ntraca -> number of advected tracers in the model
-                ioztyp -> switch for input ozone distribution
-                nnode_a -> num of smp nodes used to run atmosphere (SMP?)
+                ilev        -> num. of vert model levels
+                levs        -> num. of vert moisture levels
+                lmt         -> spectral truncation wave number 
+                lonsld      -> num. of longitudes on the dynamics grid in a single latitude slice
+                nlatd       -> num. of gaussian latitudes on the dynamics grid
+                lond        -> number of grid points in each sub-domain for dynamics (slices can be chained together)
+                lonsl       -> number of longitudes on physics grid in a single latitude slice
+                nlat        -> number of gaussian latitudes on physics grid
+                lon         -> number of grid points in each sub-domain for physics (slices can be chained together)
+                ntrac       -> total nubmer of tracers in the model
+                ntraca      -> number of advected tracers in the model
+                ioztyp      -> switch for input ozone distribution
+                nnode_a     -> num of nodes used to run atmosphere
         
         2. "Complicated" Vars
             For whatever reason, these variables don't follow the simple var='val' model described 
@@ -90,7 +90,7 @@ def extract_simple_var(varname, input_string):
         Extract simple variable definition from the given input string, raising
         an exception if the string isn't found.
     """
-    # use regex to match the shortest possible pattern of "var=*"; OR "var=*\n"
+    # use regex to match the shortest possible pattern of "var=*;" OR "var=*\n"
     #   - the presence of '?' behind '.*' is what makes it match the shortest pattern
     #   - the (?:;|\n) is what specifies the match patts ending in ';' OR '\n'
     regex_patt = r'{varname}=.*?(?:;|\n)'.format(varname=varname)
@@ -99,6 +99,7 @@ def extract_simple_var(varname, input_string):
         if len(matches) > 1:
             print("WARNING: multiple definitions found for {varname} in the jobstring!".format(varname=varname))
             print("         Using the first definition when setting sizes!")
+
         # extract variable definition value from first instance
         match = matches[0].replace(';','').replace('\n','').replace('"','').replace('\'','')    # remove ;,\n,",' chars
         value = match.split('=')[1].strip()
@@ -109,8 +110,8 @@ def extract_simple_var(varname, input_string):
 def extract_NRFP(input_string):
     """
         Specialized extraction function for the number of secondary radiation calls.
-        This is necessary because there is currently scripting in the basefile that 
-        determines the value of NRFP from the value of 'RF_SCENARIO'
+        This is necessary because there is currently scripting in the basefile (a case statement) 
+        that determines the value of NRFP from the value of 'RF_SCENARIO'
     """
     # get the value of RF_SCENARIO
     RF_SCENARIO = extract_simple_var("RF_SCENARIO",input_string)
@@ -206,7 +207,7 @@ def process_vars(input_vars):
     else:
         raise Exception("Unsupported ioztype value : {}".format(input_vars['ioztyp']))
 
-    # determine how larg the longitude dimension needs to be for each sub-domain
+    # determine how large the longitude dimension needs to be for each sub-domain
     # ---- determine how many latitude bands are in each sub-domain
     nlatj  = max(out_vars['lon']/out_vars['lonsl'],1)
     nlatjd = max(out_vars['lond']/out_vars['lonsld'],1)
@@ -220,18 +221,9 @@ def process_vars(input_vars):
     ilg_tp = ilgsl*nlatj + 1
     ilg_td = ilgsld*nlatjd + 1
 
-    if out_vars['lon'] >= out_vars['lonsl']:
-        # we are only using full latitude circles
-        out_vars['ilg'] = ilg_tp
-    else:
-        # we are subdividing latitudes, just used lon+1 (+1 for cache performance)
-        out_vars['ilg'] = out_vars['lon'] + 1
-    if out_vars['lond'] >= out_vars['lonsld']:
-        # we are only using full latitude circles
-        out_vars['ilgd'] = ilg_td
-    else:
-        # we are subdividing latitudes, just used lond+1 (+1 for cache performance)
-        out_vars['ilgd'] = out_vars['lond'] + 1
+    # ---- assign longitude dimension
+    out_vars['ilg'] = ilg_tp
+    out_vars['ilgd'] = ilg_td
 
     # spectral truncation wave number
     out_vars['lmtotal'] = int(input_vars['lmt']) + 1
@@ -262,7 +254,9 @@ def strip_comment_and_empty_lines(input_string,comment_char="#"):
 
 def create_output_file(output_vars, output_file, macro_prefix="_PAR_"):
     """
-        Given the processed variable list, create the desired output file
+        Given the processed variable list, create the desired output file.
+
+        Note: to match with current model convetion, output vars are capitalized
     """
     with open(output_file,'w') as f:
         for var in output_vars:
