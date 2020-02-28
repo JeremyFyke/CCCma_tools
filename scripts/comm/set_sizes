@@ -160,7 +160,7 @@ def process_vars(input_vars):
     """
     # define list of variables that have no processing/checks/derivations required
     simple_vars = ['NRFP','ntld','ntlk','iflm','initpool','lndcvrmod','lndcvr_offset',
-                    'lonsl','lonsld','nlat','nlatd','lon','lond','ilev','levs']
+                    'lonsl','lonsld','nlat','nlatd','lon','lond','ilev','levs','ntwt']
 
     # initiate dictionary
     out_vars = {}
