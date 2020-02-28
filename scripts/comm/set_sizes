@@ -188,7 +188,7 @@ def process_vars(input_vars):
         raise Exception(excep_str)
     out_vars['ntrac']  = int(input_vars['ntrac'])
     out_vars['ntraca'] = int(input_vars['ntraca'])
-    out_vars['ntracn'] = out_vars['ntraca'] - out_vars['ntraca']
+    out_vars['ntracn'] = out_vars['ntrac'] - out_vars['ntraca']
 
     # ozone levels
     out_vars['ioztyp'] = int(input_vars['ioztyp'])
