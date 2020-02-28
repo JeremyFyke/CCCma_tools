@@ -4,7 +4,9 @@ import re
 
 def set_sizes(input_file, output_file):
     """
-
+        Extract the desired parameters from the necessary jobstring, and then
+        make the necessary inferences, performing consistency checks, then 
+        create a sizes cpp file that will be used in the model compilation
     """
     # open file, get first jobstring, removing comment and empty lines
     with open(input_file, 'r') as f:
@@ -15,9 +17,9 @@ def set_sizes(input_file, output_file):
     # get desired variable definitions from string
     input_vars = extract_vars(input_string)
 
-    # prep for output file by performing checks and processing vars 
+    # prep for output file by performing checks and calculating inferred vars
     out_vars = process_vars(input_vars)
-
+    create_output_file(output_vars,output_file)
 
 def extract_vars(input_string):
     """
@@ -30,20 +32,22 @@ def extract_vars(input_string):
                 ntlk -> num. of lake tiles in CLASS
                 ntwt -> num. of water tiles in CLASS
                 iflm -> integer switch to turn on fractional land mask 
-                initpool  -> pool initialization value (0: init from 0, year: init from that year from file on disk, negative val: init from cplr restart file)
-                lndcvrmod -> cntrl how land cover is updtd (if 12345: update it continuously from year 2 year (1850->2100), if a year: keep july cover of that year)
+                initpool  -> pool initialization value (0: init from 0, year: init from that year from file on disk, 
+                                negative val: init from cplr restart file)
+                lndcvrmod -> cntrl how land cover is updtd (if 12345: update it continuously from year 2 year (1850->2100), 
+                                if a year: keep july cover of that year)
                 lndcvr_offset -> offset between model yr and calendar yr  
                 ilev -> num. of vert model levels
                 levs -> num. of vert moisture levels
                 lmt -> spectral truncation wave number 
-                lonsld -> num. of longitudes on the dynamics grid
+                lonsld -> num. of longitudes on the dynamics grid in a single latitude slice
                 nlatd -> num. of gaussian latitudes on the dynamics grid
-                lond -> number of grid points per slice for physics
-                lonsl -> number of longitudes on physics grid
+                lond -> number of grid points in each sub-domain for dynamics (slices can be chained together)
+                lonsl -> number of longitudes on physics grid in a single latitude slice
                 nlat -> number of gaussian latitudes on physics grid
-                lon -> number of grid points per slice for physics
+                lon -> number of grid points in each sub-domain for physics (slices can be chained together)
                 ntrac -> total nubmer of tracers in the model
-                itraca -> number of advected tracers in the model
+                ntraca -> number of advected tracers in the model
                 ioztyp -> switch for input ozone distribution
                 nnode_a -> num of smp nodes used to run atmosphere (SMP?)
         
@@ -60,9 +64,10 @@ def extract_vars(input_string):
 
     # define list of variables that follow a simple var='val' model
     simple_vars = [ 'ntld','ntlk','ntwt','iflm','initpool','lndcvrmod','lndcvr_offset','ilev','levs',
-                    'lmt','lonsld','nlatd','lond','lonsl','nlat','lon','ntrac','itraca','ioztyp','nnode_a']
+                    'lmt','lonsld','nlatd','lond','lonsl','nlat','lon','ntrac','ntraca','ioztyp','nnode_a']
 
-    # define dictionary for variables that require their own function to extract, where value is set to the specific function name
+    # define dictionary for variables that require their own function to extract, 
+    #   where value is set to the specific function name used to pull the var from the basefile
     complex_vars = {'NRFP' : extract_NRFP}
 
     # extract "simple" variables
@@ -153,12 +158,84 @@ def process_vars(input_vars):
         and process variables -> this function essentially replaces gcmparm from old infrastructure
     """
     # define list of variables that have no processing/checks/derivations required
-    simple_vars = []
+    simple_vars = ['NRFP','ntld','ntlk','iflm','initpool','lndcvrmod','lndcvr_offset',
+                    'lonsl','lonsld','nlat','nlatd','lon','lond','ilev','levs']
 
     # initiate dictionary
     out_vars = {}
 
+    #======================
+    # populate simple vars
+    #======================
+    for var in simple_vars:
+        out_vars[var] = input_vars[var]
 
+    #=============================================
+    # perform consistency checks and calculations
+    #=============================================
+    # agcm node count
+    if not input_vars['nnode_a'] > 0:
+        raise Exception("The AGCM node count (nnode_a) must be greater than 0")
+    out_vars['nnode_a'] = input_vars['nnode_a']
+
+    # tracer counts
+    if not input_vars['ntrac'] >= 0:
+        raise Exception("ntrac : the total num. of AGCM tracers must be >= 0!")
+    if not input_vars['ntraca'] >= 0 or input_vars['ntraca'] >= input_vars['ntrac']:
+        excep_str = "ntraca : the num. of advected AGCM tracers must be >= 0 and <= "
+        excep_str += " the total number of AGCM tracers (ntrac)!"
+        raise Exception(excep_str)
+    out_vars['ntrac']  = input_vars['ntrac']
+    out_vars['ntraca'] = input_vars['ntraca']
+    out_vars['ntracn'] = out_vars['ntraca'] - out_vars['ntraca'] 
+
+    # ozone levels
+    out_vars['ioztyp'] == input_vars['ioztype']
+    if input_vars['ioztyp'] == 1: 
+        out_vars['levoz'] = 37
+    elif input_vars['ioztyp'] == 2:
+        out_vars['levoz'] = 59
+    elif input_vars['ioztyp'] == 3:
+        out_vars['levoz'] = 28
+    elif input_vars['ioztyp'] == 4:
+        out_vars['levoz'] = 24
+    elif input_vars['ioztyp'] == 5:
+        out_vars['levoz'] = 45
+    elif input_vars['ioztyp'] == 6:
+        out_vars['levoz'] = 49
+    else:
+        raise Exception("Unsupported ioztype value : {}".format(input_vars['ioztyp']))
+
+    # determine how larg the longitude dimension needs to be for each sub-domain
+    # ---- determine how many latitude bands are in each sub-domain
+    nlatj  = max(out_vars['lon']/out_vars['lonsl'],1)
+    nlatjd = max(out_vars['lond']/out_vars['lonsld'],1)
+
+    # ---- pad the number of longitudes, in each lat. slice, by 2 for the spectral transforms
+    ilgsl  = out_vars['lonsl'] + 2
+    ilgsld = out_vars['lonsld'] + 2
+
+    # ---- determine the total number of longitude points (accounting for chaining) and 
+    #      add 1 to increase performance by limiting cache conflicts (perf. should be tested)
+    ilg_tp = ilgsl*nlatj + 1
+    ilg_td = ilgsld*nlatjd + 1
+
+    if lon >= lonsl:
+        # we are only using full latitude circles
+        out_vars['ilg'] = ilg_tp
+    else:
+        # we are subdividing latitudes, just used lon+1 (+1 for cache performance)
+        out_vars['ilg'] = out_vars['lon'] + 1
+    if lond >= lonsld:
+        # we are only using full latitude circles
+        out_vars['ilgd'] = ilg_td
+    else:
+        # we are subdividing latitudes, just used lond+1 (+1 for cache performance)
+        out_vars['ilgd'] = out_vars['lond'] + 1
+
+    # spectral truncation wave number
+    out_vars['lmtotal'] = input_vars['lmt'] + 1
+    return out_vars
 
 def get_first_jobstring(input_string,end_token="#end_of_job"):
     """
@@ -183,10 +260,14 @@ def strip_comment_and_empty_lines(input_string,comment_char="#"):
     processed_string = "\n".join(no_empty_lines)
     return processed_string
 
-def create_outfile(output_file, processed_vars):
+def create_output_file(output_vars, output_file, macro_prefix="_PAR_"):
     """
         Given the processed variable list, create the desired output file
     """
+    with open(output_file,'w') as f:
+        for var in output_vars:
+            line = "#define {prefix}{varname:<20}{value}\n".format(prefix=macro_prefix, varname=var, value=output_vars[var])
+            f.write(line)
 
 if __name__ == '__main__':
     #===========================
@@ -206,4 +287,4 @@ if __name__ == '__main__':
     # Parse arguments and launch processing function
     #===============================================
     args = parser.parse_args()
-    set_sizes(input_file=input_file, output_file=output_file)
+    set_sizes(input_file=args.input_file, output_file=args.output_file)
