@@ -334,7 +334,7 @@
 #ex   * lmt    = spectral truncation wave number                   (e.g.  47)
 #ex     ioztyp = switch for input ozone distribution               (e.g.   2)
 #ex   * ntrac  = total number of tracers in the model              (e.g.  17)
-#ex   * itraca = number of advected tracers in the model           (e.g.  12)
+#ex   * ntraca = number of advected tracers in the model           (e.g.  12)
 #ex     nnode_a= number of smp nodes used to run atm (mpi for nnode_a>1)
 #ex     ntld   = number of land  tiles in CLASS
 #ex     ntlk   = number of lake  tiles in CLASS
@@ -493,7 +493,7 @@ couplermod="00000";
    delt="    900.0" ;    lay="    2"     ;
 
    ilev="   49"     ;   levs="   49"     ;
-  ntrac="   16"     ; itraca="   12"     ;
+  ntrac="   16"     ; ntraca="   12"     ;
   coord=" ET15"     ;   plid="      50.0";
   moist=" QHYB"     ; itrvar="QHYB"      ;
 
