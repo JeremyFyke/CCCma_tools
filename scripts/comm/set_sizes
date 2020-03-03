@@ -31,7 +31,6 @@ def extract_vars(input_string):
                 ntld        -> num. of land tiles in CLASS
                 ntlk        -> num. of lake tiles in CLASS
                 ntwt        -> num. of water tiles in CLASS
-                iflm        -> integer switch to turn on fractional land mask 
                 initpool    -> pool initialization value (0: init from 0, year: init from that year from file on disk, 
                                 negative val: init from cplr restart file)
                 lndcvrmod   -> cntrl how land cover is updtd (if 12345: update it continuously from year 2 year (1850->2100), 
@@ -63,7 +62,7 @@ def extract_vars(input_string):
     var_dict = {}
 
     # define list of variables that follow a simple var='val' model
-    simple_vars = [ 'ntld','ntlk','ntwt','iflm','initpool','lndcvrmod','lndcvr_offset','ilev','levs',
+    simple_vars = [ 'ntld','ntlk','ntwt','initpool','lndcvrmod','lndcvr_offset','ilev','levs',
                     'lmt','lonsld','nlatd','lond','lonsl','nlat','lon','ntrac','ntraca','ioztyp','nnode_a']
 
     # define dictionary for variables that require their own function to extract, 
@@ -159,7 +158,7 @@ def process_vars(input_vars):
         and process variables -> this function essentially replaces gcmparm from old infrastructure
     """
     # define list of variables that have no processing/checks/derivations required
-    simple_vars = ['NRFP','ntld','ntlk','iflm','initpool','lndcvrmod','lndcvr_offset',
+    simple_vars = ['NRFP','ntld','ntlk','initpool','lndcvrmod','lndcvr_offset',
                     'lonsl','lonsld','nlat','nlatd','lon','lond','ilev','levs','ntwt']
 
     # initiate dictionary
