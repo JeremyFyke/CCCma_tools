@@ -88,15 +88,17 @@ fi
 #  . /fs/ssm/main/env/ssmuse-boot.sh
 # fi
 if [ -z "$ORDENV_SITE_PROFILE" ] ; then
- export ORDENV_SITE_PROFILE=20190617-test
+ export ORDENV_SITE_PROFILE=20191220
  ## Michel Beland's recipe to get around undesirable
  ## "ordenv" setup output...
 
  TTYREPONSE=`tty`
  if [ "$TTYREPONSE" = "not a tty" ] ; then
-  . /fs/ssm/main/env/ordenv-boot-20190617-test.sh >> /dev/null 2>> /dev/null
+  # . /fs/ssm/main/env/ordenv-boot-20190814.sh >> /dev/null 2>> /dev/null
+  . /fs/ssm/main/env/ordenv-boot-20200204.sh >> /dev/null 2>> /dev/null
  else
-  . /fs/ssm/main/env/ordenv-boot-20190617-test.sh
+  # . /fs/ssm/main/env/ordenv-boot-20190814.sh
+  . /fs/ssm/main/env/ordenv-boot-20200204.sh
  fi
 fi
 type hpcarchive >> /dev/null 2>>/dev/null && Exit_Stat="$?" || Exit_Stat="$?"
@@ -148,11 +150,11 @@ PATH=`$SCRIPTS/subproc/clnstrng "$CCRNSRC/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/com
 # export NONQS
 #!!!!!
 
-F77="${EVF90} -r8     -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77
-F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77_float2 
-F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_openmp
-F77_float1="${EVF90}         -nbs -WB -static-intel -mavx -static " ; export F77_float1
-F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_float1_openmp
+F77="${EVF90} -r8     -nbs -WB -g -O2 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77
+F77_float2="${EVF90} -r8 -i8 -nbs -WB -g -O2 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv" ; export F77_float2 
+F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_openmp
+F77_float1="${EVF90}         -nbs -WB -mavx " ; export F77_float1
+F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_float1_openmp
  
 NO_STOP_MESSAGE='' ; export NO_STOP_MESSAGE
  
@@ -196,7 +198,8 @@ NCARG_ROOT="/space/hall3/work/eccc/crd/btd_src/ncar_lnx64_32_ifort_193/ncarg_4.4
 
 NCAR_LIB_PATH="$NCARG_ROOT/lib" ; export NCAR_LIB_PATH
 LINKNCAR=" " ; export LINKNCAR
-LINKNCAR_float1="-L${NCAR_LIB_PATH} -lncarg -lncarg_gks -lncarg_c -L/usr/lib -lX11 -lXext -lxcb -ldl -lXau -lXdmcp -lm" ; export LINKNCAR_float1
+# LINKNCAR_float1="-L${NCAR_LIB_PATH} -lncarg -lncarg_gks -lncarg_c -L/usr/lib -lX11 -lXext -lxcb -ldl -lXau -lXdmcp -lm" ; export LINKNCAR_float1
+LINKNCAR_float1="-L${NCAR_LIB_PATH} -lncarg -lncarg_gks -lncarg_c " ; export LINKNCAR_float1
 LINKNCAR_float1_openmp=" " ; export LINKNCAR_float1_openmp
 LINKNCAR_float2=" " ; export LINKNCAR_float2
 LINKNCAR_openmp=" " ; export LINKNCAR_openmp

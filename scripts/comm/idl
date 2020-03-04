@@ -25,8 +25,12 @@ HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
 HOSTIDf=`echo $HOSTID | cut -c 1-3`
 if [ "$SITE_ID" = 'DrvlSC' ] ; then
  if [ -z "$ORDENV_SITE_PROFILE" ] ; then
-  export ORDENV_SITE_PROFILE=20170321
-  . /fs/ssm/main/env/ordenv-boot-20170103.sh > /dev/null 2>&1
+ #export ORDENV_SITE_PROFILE=20170321
+ #. /fs/ssm/main/env/ordenv-boot-20170103.sh > /dev/null 2>&1
+ #export ORDENV_SITE_PROFILE=20190814
+ #. /fs/ssm/main/env/ordenv-boot-20190814.sh > /dev/null 2>&1
+  export ORDENV_SITE_PROFILE=20191220
+  . /fs/ssm/main/env/ordenv-boot-20200204.sh > /dev/null 2>&1
  fi
  . ssmuse-sh -x main/opt/idl/idl-8.5
  exec idl "$@"

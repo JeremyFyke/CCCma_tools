@@ -65,7 +65,9 @@ HOSTID=${HOSTID:=`hostname| cut -d'.' -f1 `}
 HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
 # HOSTIDf=`echo $HOSTID | cut -c 1-3`
 # HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/pp/g' | cut -c 1-3`
+# HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
 HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3`
+HOSTIDf=${HOSTIDf:-`echo $HOSTID | sed -e 's/^ppp/cs/g' | cut -c 1-3`}
 # if [ "$HOSTIDf" = 'ale' -a "$OS" = 'Linux' ] ; then
 #   touch $HOME/tmp/cccqsub_log
 #   echo "`date`; $HOSTID: Error; Sorry, cccqsub use of (${dirctv}) is disabled on $HOSTID" >> $HOME/tmp/cccqsub_log
@@ -114,7 +116,9 @@ if [ "$nonqs" != 'yes' ] ; then
     HOSTHW=${HOSTHW:=`uname -m | tr '[a-z]' '[A-Z]'`}
     OS=${OS:=`uname -s`}
     # HOSTIDf=`echo $HOSTID | cut -c 1-3`
+    # HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
     HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3`
+    HOSTIDf=${HOSTIDf:-`echo $HOSTID | sed -e 's/^ppp/cs/g' | cut -c 1-3`}
     unset Batch_mode
     if [ "$qName" = 'hare' -o "$qName" = 'brooks' -o "$qName" = 'banting' -o "$qName" = 'daley' -o "$qName" = 'ppp1' -o "$qName" = 'ppp2' -o "$qName" = 'ppp3' -o "$qName" = 'ppp4' -o "$qName" = 'xfer' -o "$qName" = 'fexfer' -o "$qName" = 'bexfer'  ] ; then
      # if [ "$OS" = 'Linux' -a \( \( "$qName" = 'hare' -a \( "$HOSTIDf" = 'xc1' -o "$HOSTIDf" = 'mom' \) \) -o \( "$qName" = 'brooks' -a "$HOSTIDf" = 'xc2' \) \) ] ; then
@@ -250,7 +254,9 @@ if [ "$nonqs" != 'yes' ] ; then
    # if [ "$Batch_mode" != 'BEpbspro' -a "$Batch_mode" != 'PPPjobst' ] ; then 
    if [ "$Batch_mode" != 'BEpbspro' -a "$Batch_mode" != 'BEjobst' -a "$Batch_mode" != 'PPPjobst' ] ; then 
     # HOSTIDf=`echo $HOSTID | cut -c 1-3`
+    # HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' | cut -c 1-3`
     HOSTIDf=`echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3`
+    HOSTIDf=${HOSTIDf:-`echo $HOSTID | sed -e 's/^ppp/cs/g' | cut -c 1-3`}
     if [ \( "$HOSTIDf" = 'cs1' -o "$HOSTIDf" = 'pp1' -o "$HOSTIDf" = 'xc2' \) -a "$OS" = 'Linux' ] ; then
      if [ "$qName" = 'ppp1' -o "$qName" = 'tape08' -o "$qName" = 'cfsxfer' -o "$qName" = 'ccrnftp' ] ; then
       PlxFEPrfx='cs1fe'
@@ -2044,9 +2050,9 @@ fi
        # CCC_PBS_JOBSUB='jobsub -c daley-broadwell.science.gc.ca'
          if [ -z "$ORDENV_SITE_PROFILE" ] ; then
           export SSMUSE_VERBOSE=1
-          export ORDENV_SITE_PROFILE=20190617-test
+          export ORDENV_SITE_PROFILE=20191220
           #  export ORDENV_COMM_PROFILE=eccc/20190617-test
-          . /fs/ssm/main/env/ordenv-boot-20190617-test.sh  >> /dev/null 2>> /dev/null
+          . /fs/ssm/main/env/ordenv-boot-20200204.sh  >> /dev/null 2>> /dev/null
          fi
        #  if [ -z "$SSMUSE_PLATFORMS" ] ; then
        #   . /fs/ssm/main/env/ssmuse-boot.sh
@@ -2127,11 +2133,11 @@ fi
       ## # . ssmuse-sh -p main/opt/jobctl/jobctl-0.6.1
       if [ -z "$ORDENV_SITE_PROFILE" ] ; then
        # export SSMUSE_VERBOSE=1
-         export ORDENV_SITE_PROFILE=20190617-test
+         export ORDENV_SITE_PROFILE=20191220
        # export ORDENV_COMM_PROFILE=eccc/20190617-test
        # export ORDENV_GROUP_PROFILE=eccc/cmc/1.7-beta.2
        # . /fs/ssm/main/env/ordenv-boot-20190617-test.sh
-       . /fs/ssm/main/env/ordenv-boot-20190617-test.sh >> /dev/null 2>> /dev/null
+       . /fs/ssm/main/env/ordenv-boot-20200204.sh >> /dev/null 2>> /dev/null
       fi
      fi
     # PPP jobst case translate and submit...
@@ -2347,7 +2353,7 @@ fi
       if [ "$qName" = 'ppp4' ] ; then
          MaxMemoryPerNode=`expr $HMaxMemoryPerNode \* 1000`
          if [ "$premtn" = 'yes' ] ; then MaxMemoryPerNode=`expr 96 \* 1000` ; fi   
-      elif [ "$qName" = 'ppp4' ] ; then
+      elif [ "$qName" = 'ppp3' ] ; then
          MaxMemoryPerNode=`expr $HMaxMemoryPerNode \* 1000`
          if [ "$premtn" = 'yes' ] ; then MaxMemoryPerNode=`expr 96 \* 1000` ; fi   
       elif [ "$qName" = 'ppp2' ] ; then
@@ -2480,7 +2486,8 @@ fi
       if [ "$TDUMP" = 'yes' ] ; then
        JOBCLASS='archive'
       else
-       JOBCLASS='xxfer'
+       # JOBCLASS='xxfer'
+       JOBCLASS='dev_xxfer'
       fi
       # JOBMEMORY='3000M'
       JOBMEMORY='2048M'
@@ -2493,7 +2500,8 @@ fi
         if [ "$TDUMP" = 'yes' ] ; then
          JOBCLASS='archive'
         else
-         JOBCLASS='xxfer'
+         # JOBCLASS='xxfer'
+         JOBCLASS='dev_xxfer'
         fi
        #JOBTIME=1800
         JOBTIME=${JOBTIME:-3600}
@@ -2635,7 +2643,8 @@ fi
        # TMPFS=${TMPFS:-'10000'} # In MB
        # TMPFS=${TMPFS:-'7000'} # In MB
        JOBPES=${JOBPES:-'1'}
-       if [ "$qName" = 'ppp3' -o "$qName" = 'ppp4' ] ; then
+       # if [ "$qName" = 'ppp3' -o "$qName" = 'ppp4' ] ; then
+       if [ "$qName" = 'ppp3' -o "$qName" = 'ppp4' -o "$JOBCLASS" = 'dev_xxfer' ] ; then
         # echo "#PBS -l select=1:ncpus=1:mem=${JOBMEMORY}:res_tmpfs=${TMPFS}:res_image=eccc/eccc_all_ppp_ubuntu-18.04-amd64_latest" >> $TMPJOBCMDFILE
         # echo "#PBS -l select=1:ncpus=${JOBPES}:mem=${JOBMEMORY}:res_image=eccc/eccc_all_ppp_ubuntu-18.04-amd64_latest" >> $TMPJOBCMDFILE
         if [ -n "$TMPFS" ] ; then

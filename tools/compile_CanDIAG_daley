@@ -99,12 +99,13 @@ LINKNCAR_float2=" " ; export LINKNCAR_float2
 LINKEXT_float2=" $LINKIMSL_float2 $LINKNAG_float2 " ; export LINKEXT_float2
 
 if [ "$plot_pgms" = 'yes' ] ; then
-  F77_float1="${EVF90}         -nbs -WB -static-intel -mavx -static " ; export F77_float1
+  F77_float1="${EVF90}         -nbs -WB -static-intel -mavx " ; export F77_float1
   LOCOMM_float1="$RTEXTBLS/libLOSUB_comm_float1.a" ; export LOCOMM_float1
   LODIAG_float1="$RTEXTBLS/libLOSUB_diag_float1.a" ; export LODIAG_float1
   LOMODEL_float1="" ; export LOMODEL_float1
   LOPLOT_float1="$RTEXTBLS/libLOSUB_plots_float1.a" ; export LOPLOT_float1
-  NCARG_ROOT="${SRC_ROOT}/ncar_lnx64_32ix/ncarg_4.4.2" ; export NCARG_ROOT
+  # NCARG_ROOT="${SRC_ROOT}/ncar_lnx64_32ix/ncarg_4.4.2" ; export NCARG_ROOT
+  NCARG_ROOT="${SRC_ROOT}/ncar_lnx64_32_ifort_193/ncarg_4.4.2" ; export NCARG_ROOT
   NCAR_LIB_PATH="$NCARG_ROOT/lib" ; export NCAR_LIB_PATH
   LINKNCAR_float1="-L${NCAR_LIB_PATH} -lncarg -lncarg_gks -lncarg_c -L/usr/lib -lX11 -lXext -lxcb -ldl -lXau -lXdmcp -lm" ; export LINKNCAR_float1
   LINKEXT_float1='' ; export LINKEXT_float1
@@ -113,7 +114,7 @@ else
 fi
 
 if [ "$model_float1_mode" = 'yes' ] ; then
-  F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_float1_openmp
+  F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_float1_openmp
   LOCOMM_float1_openmp="$RTEXTBLS/libLOSUB_comm_float1_openmp.a" ; export LOCOMM_float1_openmp
   LODIAG_float1_openmp="$RTEXTBLS/libLOSUB_diag_float1_openmp.a" ; export LODIAG_float1_openmp
   LOMODEL_float1_openmp="$RTEXTBLS/libLOSUB_model_float1_openmp.a" ; export LOMODEL_float1_openmp
@@ -125,7 +126,7 @@ else
 fi
 
 if [ "$openmp_mode" = 'yes' ] ; then
-  F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -openmp" ; export F77_openmp
+  F77_openmp="${EVF90} -r8 -i8 -nbs -WB -g -O0 -traceback -m64 -static-intel -mavx -fixed -mp1 -fp-model strict -static -Bstatic  -fpe0 -ftrapuv -qopenmp" ; export F77_openmp
   LOCOMM_openmp="$RTEXTBLS/libLOSUB_comm_openmp.a" ; export LOCOMM_openmp
   LODIAG_openmp="$RTEXTBLS/libLOSUB_diag_openmp.a" ; export LODIAG_openmp
   LOMODEL_openmp="$RTEXTBLS/libLOSUB_model_openmp.a" ; export LOMODEL_openmp
@@ -455,7 +456,7 @@ if [ "$comp_full" == "yes" ] || [ -e compile_list ]; then
 woof
 
   ## Due to encountered issue in buliding "lpcrev2" in
-  ## "float2" mode, retrying with "opemp" mode seems to
+  ## "float2" mode, retrying with "openmp" mode seems to
   ## be better. Hence, the special handling for "lpcrev2"
   ## program:
   ## Only needed if the program needs to be recompiled, and thus
@@ -514,7 +515,7 @@ if [ "$model_float1_mode" = 'yes' ] ; then
   (\rm -rf $HMTMP/code_lspgm/svpgm_float1 || : )
   (mkdir -m 1755 $HMTMP/code_lspgm/svpgm_float1 || : )
   cd $HMTMP/code_lspgm/svpgm_float1
-  List='ggstat joinpio joinup murge pakgcm8 pakgcm9 pakrs pakrs2 paktnd separmc unpakrs gcmrcpy select'
+  List='ggstat joinpio joinup murge pakgcm8 pakgcm9 pakrs pakrs2 paktnd separmc unpakrs gcmrcpy rcopy newnam select sub'
   List_asis='rstime perturb perturb_winds'
 
   if [ "$comp_full" == "yes" ]; then

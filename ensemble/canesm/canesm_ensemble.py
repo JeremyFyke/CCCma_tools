@@ -11,6 +11,7 @@ from canesm.util import divide_list, log_directory
 from canesm.util import convert_date, add_time
 from canesm.util import read_table, table_path
 from canesm.util import RemoteFile
+from canesm.exceptions import RemoteError
 from fabric import Connection
 from typing import List, Union
 from threading import Thread
@@ -197,6 +198,9 @@ class CanESMensemble:
 
     @property
     def jobs(self) -> List[CanESMsetup]:
+        """
+        get job information for all ensemble members without submitting the jobs
+        """
         if self._jobs is None:
             self._jobs = [self._setup_job(jobidx, setup_on_remote=False) for jobidx in range(self.ensemble_size)]
         return self._jobs
@@ -207,7 +211,12 @@ class CanESMensemble:
 
     @property
     def executable_folder(self):
-        return os.path.abspath(os.path.join(self.jobs[0].runpath, '..', self.runids[0] + '_executable_folder'))
+        try:
+            folder = os.path.abspath(os.path.join(self.jobs[0].runpath, '..', self.runids[0] + '_executable_folder'))
+        except RemoteError:
+            folder = os.path.join('$RUNPATH', '..', self.runids[0] + '_executable_folder')
+
+        return folder
 
     def job_runid(self, job_num: int) -> str:
         """
@@ -484,7 +493,7 @@ class CanESMensemble:
                                                str(os.path.basename(self.config_file).split('.')[0]) + '-copy.yaml')
                     c.put(os.path.realpath(self.config_file), remote_yaml)
                     with RemoteFile(remote_yaml, self.machine, self.user, self.gateway_conn, mode='a+') as f:
-                        f.write('\n# setup by canesm-ensemble ' + canesm.__version__)
+                        f.write(f'\n# setup by canesm-ensemble {canesm.__version__}')
                     c.run('chmod u=rw,g=r,o=r ' + remote_yaml)
                     if 'config_table' in opt.keys():
                         table = table_path(opt['config_table'], self.config_file)

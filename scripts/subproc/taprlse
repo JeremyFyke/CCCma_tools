@@ -298,7 +298,7 @@ else
   echo "" && echo "" && echo " taprlse: $Tmppath/$Tmpdir subdirectory content: " && echo "" &&
   ls -al $Tmppath/$Tmpdir | sed -n -e 's/^/ /p'  &&
   cd $Tmppath/$Tmpdir &&
-  if test \( "$OS" = 'Linux' -a \( \( "$mscan" = 'eccc-ppp1' -o "$mscan" = 'eccc-ppp2' \) -o "$mscan" = "svvic" -o "$mscan" = "both" -o "$mscan" = "svcrd" \) \) -o \( "$OS" = 'Linux' -a "$data_transfer" = 'yes' \)  ; then
+  if test \( "$OS" = 'Linux' -a \( \( "$mscan" = 'eccc-ppp1' -o "$mscan" = 'eccc-ppp2' -o "$mscan" = 'eccc-ppp3' -o "$mscan" = 'eccc-ppp4' \) -o "$mscan" = "svvic" -o "$mscan" = "both" -o "$mscan" = "svcrd" \) \) -o \( "$OS" = 'Linux' -a "$data_transfer" = 'yes' \)  ; then
     echo "" && echo "" && echo " taprlse: attempting official save of $Tmppath/$Tmpdir subdirectory files  " && echo "" &&
     cd $Tmppath/$Tmpdir &&
     Tnlst=`echo *` &&
@@ -310,7 +310,7 @@ else
      do
       lprmtr=`echo $prmtr | tr '[A-Z]' '[a-z]' ` &&
       save $prmtr $lprmtr &&
-      if test "$mscan" = 'eccc-ppp1' -o "$mscan" = 'eccc-ppp2' -o \( "$OS" = 'Linux' -a "$data_transfer" = 'yes' \) ; then
+      if test "$mscan" = 'eccc-ppp1' -o "$mscan" = 'eccc-ppp2' -o "$mscan" = 'eccc-ppp3' -o "$mscan" = 'eccc-ppp4' -o \( "$OS" = 'Linux' -a "$data_transfer" = 'yes' \) ; then
        release $prmtr
       fi &&
       echo "" && echo " taprlse: officially saved $lprmtr " && echo ""

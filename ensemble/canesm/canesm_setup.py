@@ -420,7 +420,7 @@ class CanESMsetup:
             f.write(readme)
 
     @wrap_canesm_remotefail
-    def run_command(self, command: str, setup_env: bool = True, run_directory: str = None):
+    def run_command(self, command: str, setup_env: bool = True, run_directory: str = None, hide: bool = False):
         """
         runs a command on the remote maching from the :py:attr:`run_directory`
 
@@ -432,6 +432,8 @@ class CanESMsetup:
             if True commands are run inside the job environment
         run_directory :
             location to run the command from. By default commands are ran from the `run_directory`
+        hide : 
+            if True output from remote command is supressed
         """
         if run_directory is None:
             run_directory = self.run_directory
@@ -439,9 +441,9 @@ class CanESMsetup:
         with Connection(self.machine, user=self.user, gateway=Connection(self.gateway_conn, user=self.user)) as c:
             with c.cd(run_directory):
                 if setup_env:
-                    result = c.run('. env_setup_file && ' + command, watchers=self.responders)
-                else:
-                    result = c.run(command, watchers=self.responders)
+                    command = '. env_setup_file && ' + command
+
+                result = c.run(command, watchers=self.responders, hide=hide)
         return result
 
     def get_setup_canesm_exec(self):
@@ -498,7 +500,7 @@ class CanESMsetup:
 
         # setup config files
         self._setup_basefile()
-        self._setup_canesm_cfg()
+        self._setup_canesm_cfg(update_rtdiag=False)
         self._setup_phys_parm()
         self._setup_inline_diag()
         self._setup_restart_files()
