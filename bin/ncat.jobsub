@@ -1,5 +1,4 @@
 #!/bin/bash -e
-#
 
     runid=$runid_env
     echo $runid
@@ -8,7 +7,6 @@
 
     # For inline run, ncout should be the $RUNPATH of each run
     ncout=${RUNPATH}/nc_output
-#    CCRNSRC=/home/cpd103
 
     # create job script and submit to batch queue
     jobsub -N ncat.${runid} --cwd ${CCRNSRC}/ncconv/bin/ncat.loop.jobscript -- -v "runid=${runid},ncout=${ncout},WRK_DIR=${WRK_DIR},CCRNSRC=${CCRNSRC}"
