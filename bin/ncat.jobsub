@@ -1,25 +1,15 @@
 #!/bin/bash -e
 #
 
-#for runid in c2-s2602 c2-s7002 ; do
-#for runid in c2-his01 c2-his02 c2-his03; do
-#for runid in c2-s8501 c2-s8502 c2-s8503; do
-#for runid in c2-s2601 c2-s2602 c2-s2603 c2-s7001 c2-s7003; do
-for runid in c2-s2602 ; do
-
+    runid=$runid_env
     echo $runid
 
-    if [[ $runid == c2-his* ]]; then
-      . ~/PRODUCTION/${runid}/env_setup_file
-    else
-      . ~/PRODUCTION/c2-sm/${runid}/env_setup_file
-    fi
     . ${WRK_DIR}/canesm.cfg
 
     # For inline run, ncout should be the $RUNPATH of each run
     ncout=${RUNPATH}/nc_output
-    CCRNSRC=/home/cpd103
+#    CCRNSRC=/home/cpd103
 
     # create job script and submit to batch queue
     jobsub -N ncat.${runid} --cwd ${CCRNSRC}/ncconv/bin/ncat.loop.jobscript -- -v "runid=${runid},ncout=${ncout},WRK_DIR=${WRK_DIR},CCRNSRC=${CCRNSRC}"
-done
+
