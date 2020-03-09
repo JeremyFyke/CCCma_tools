@@ -3,7 +3,7 @@
 #PBS -q development
 #PBS -j oe
 #PBS -l walltime=04:00:00
-#PBS -l select=1:ncpus=40:mem=50gb:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest
+#PBS -l select=1:ncpus=40:mem=50gb:res_image=eccc/eccc_all_ppp_ubuntu-18.04-amd64_latest
 
 #----------------------------------------------------------------
 # get start_time and stop_time from config file
