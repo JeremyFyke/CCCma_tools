@@ -6,7 +6,7 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid="runid"; 
+ runid="runid"; ncconv_exptab="cmip6_experiment.txt"
 
  crawork="crawork";
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
@@ -17,7 +17,6 @@ set -a
  noprint=on
  nextjob=on
  debug=off
- hpcarchive_checksum=off
 
 #  * ............................. Deck Definition .............................
 jobname=netcdf-concat; time=$stime ; memory=$memory1
