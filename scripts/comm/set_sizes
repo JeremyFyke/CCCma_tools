@@ -49,6 +49,7 @@ def extract_vars(input_string):
                 ntraca      -> number of advected tracers in the model
                 ioztyp      -> switch for input ozone distribution
                 nnode_a     -> num of nodes used to run atmosphere
+                nemo_config -> configuration of the nemo model (used to determine what grid it is running on)
         
         2. "Complicated" Vars
             For whatever reason, these variables don't follow the simple var='val' model described 
@@ -63,7 +64,8 @@ def extract_vars(input_string):
 
     # define list of variables that follow a simple var='val' model
     simple_vars = [ 'ntld','ntlk','ntwt','initpool','lndcvrmod','lndcvr_offset','ilev','levs',
-                    'lmt','lonsld','nlatd','lond','lonsl','nlat','lon','ntrac','ntraca','ioztyp','nnode_a']
+                    'lmt','lonsld','nlatd','lond','lonsl','nlat','lon','ntrac','ntraca','ioztyp','nnode_a',
+                    'nemo_config']
 
     # define dictionary for variables that require their own function to extract, 
     #   where value is set to the specific function name used to pull the var from the basefile
@@ -170,9 +172,9 @@ def process_vars(input_vars):
     for var in simple_vars:
         out_vars[var] = int(input_vars[var])
 
-    #=============================================
-    # perform consistency checks and calculations
-    #=============================================
+    #=========================================================
+    # perform consistency checks, calculations, and inferences
+    #=========================================================
     # agcm node count
     if not input_vars['nnode_a'] > 0:
         raise Exception("The AGCM node count (nnode_a) must be greater than 0")
@@ -226,6 +228,19 @@ def process_vars(input_vars):
 
     # spectral truncation wave number
     out_vars['lmtotal'] = int(input_vars['lmt']) + 1
+
+    # coupler dimension values
+    # ---- ocean grid lon/lats
+    #      - At the moment, the defaults for these are set in `com_cpl`, when really
+    #        they should be set here - but due to the nemo compilation method, they have to be
+    if input_vars['nemo_config'].strip(): 
+        if "ORCA1" in input_vars['nemo_config']: 
+            out_vars['nlon_o'] = 360
+            out_vars['nlat_o'] = 292
+        elif "ORCA025" in input_vars['nemo_config']:
+            out_vars['nlon_o'] = 1440
+            out_vars['nlat_o'] = 1021
+        
     return out_vars
 
 def get_first_jobstring(input_string,end_token="#end_of_job"):
