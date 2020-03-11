@@ -738,7 +738,7 @@ def agcm_to_cmor(
     # Get variable info from json tables
     #get_table_info(cmortable, path_cmortables)
     d_table[cmortable] = get_table_info(cmortable, path_cmortables)
-  
+ 
     #show_cmorvar_json_info(cmortable, cmorvar)
 
     if validate_cmorvar_info:
@@ -2319,13 +2319,16 @@ def agcm_to_cmor(
                 # Since the data are requested on model levels, assume that
                 # the full set of levels in the input file can be used in the
                 # output file.
+
+                print g
                 
                 
-                raise Exception('TEMPORARILY DISABLING CONVERSION OF DATA ON AGCM MODEL LEVELS (9 APR 2019)')
+                #raise Exception('TEMPORARILY DISABLING CONVERSION OF DATA ON AGCM MODEL LEVELS (9 APR 2019)')
                 
                
                 g /= 1e3  # model levels values stored in ccc file are 1000*eta
                 assert np.all(np.diff(g) > 0)
+                
                 
                 if True:
                     # TEMPORARY - PUT IN CORRECT BOUNDS LATER (26jan.19)
@@ -2369,6 +2372,32 @@ def agcm_to_cmor(
                         # surface pressure (ps) has all dims except vertical
                         ps_dims = [dn1 for dn1 in dims if dn1 != dn] 
                         write_ps = True
+                        
+                        
+                        if not True:
+                            # testing loading ps from a cmorized nc file
+                            import netCDF4
+                            filepath = '/home/ords/crd/ccrn/rja001/pycmor/output/CMIP6/CMIP/CCCma/CanESM5/historical/r1i1p2f1/6hrLev/ps/gn/v20190215/ps_6hrLev_CanESM5_historical_r1i1p2f1_gn_198201010000-198201011200.nc'
+                            f = netCDF4.Dataset(filepath, 'r')
+
+                            print
+                            print
+                            print('loaded file: ' + filepath)
+                            print f.variables.keys()
+                            
+                            print
+                            print ad.shape, dims
+                            print f.variables['ps'].shape, f.variables['ps'].dimensions
+                            
+                            print
+                            print f.variables['lat'][:], f.variables['lat'].shape
+                            print dv['latitude'], dv['latitude'].shape
+                            
+                            stop
+                            
+                        
+                        
+                        
                     
                     d = {
                         'zaxis_id'          : d_cmor_axis[dn]
@@ -2389,7 +2418,6 @@ def agcm_to_cmor(
                     }
                     cmor.zfactor(**d)
 
-                    
                 else:
                     raise Exception('Unknown type of model level: ' + level_set)
 
@@ -2599,6 +2627,13 @@ def agcm_to_cmor(
             ,   'coord_vals'        : g
             ,   'cell_bounds'       : b
             }
+         
+            if not True:
+                print
+                print 'defining time axis:'
+                print d
+                print
+            
             d_cmor_axis[dn] = cmor.axis(**d)
             axis_ids += [ d_cmor_axis[dn] ]
          
@@ -2680,20 +2715,40 @@ def agcm_to_cmor(
     if write_ps:
         # Add surface pressure to output file (for model levels output)
         d = {
-            'zaxis_id'          : d_cmor_axis['level']
-        ,   'axis_ids'          : [ d_cmor_axis[dn] for dn in ps_dims ]
-        ,   'zfactor_name'      : 'ps'
-        ,   'units'             : ps_units
+            'zaxis_id'          : d_cmor_axis['level'],
+            'axis_ids'          : [ d_cmor_axis[dn] for dn in ps_dims ],
+            #'zfactor_name'      : 'ps',
+            # Using 'ps' as the name causes this CMOR error:
+            #   Error: You defined variable 'ps' (table 6hrLev) with axis id 'time1' which is not
+            #   part of this variable according to your table, it says: ( time latitude longitude )
+            # The solution,
+            #   https://github.com/PCMDI/cmip6-cmor-tables/issues/230
+            # is to name it 'ps1' instead. (21 Feb 2020)
+            # Note that 'ps' is the surface pressure variable listed in CMIP6_6hrLev.json.
+            # 'ps1' instead is listed in CMIP6_formula_terms.json.
+            'zfactor_name'      : 'ps1',
+            'units'             : ps_units,
         }
+   
+        if not True:
+            print 
+            print 'defining zfactor for surface pressure'
+            print ps_dims     
+            print d
+            print
+        
         d_cmor_zfactor['ps'] = cmor.zfactor(**d)
 
     cmor.write(varid, ad)
+
 
     if write_ps:
         cmor.write(d_cmor_zfactor['ps'], ps, store_with=varid)
 
     outfile=cmor.close(varid, file_name=True)
     cmor.close()
+
+    print 100*' ' + cmor.get_final_filename()
     
     msg('\nOutput file: ' + outfile + '\n')
 
