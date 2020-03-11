@@ -1,5 +1,4 @@
 #!/bin/bash
-set -x
 # Advanced canesm-setup
 # This script is called by setup-canesm, and is used to do the work of
 # setting up a run. setup-canesm just does the basic clone to /tmp, and then
