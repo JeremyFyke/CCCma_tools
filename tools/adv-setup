@@ -77,8 +77,8 @@ if [ -z "$CANESM_DFFSFX" ]; then
     FE_RUNPATH_RUNID=`echo $RUNPATH_RUNID | sed 's/work/sitestore/'`
     export RUNPATH=${RUNPATH_RUNID}/data
     export FE_RUNPATH=${FE_RUNPATH_RUNID}/data
-    [ ! -d "$RUNPATH/." ]  && mkdir -p -m 1755 $RUNPATH
-    [ ! -d "$FE_RUNPATH/." ]  && mkdir -p -m 1755 $FE_RUNPATH
+    [ ! -d "$RUNPATH/." ] && mkdir -p -m 1755 $RUNPATH
+    ssh $FE_TRUE_HOST "[ ! -d $FE_RUNPATH/. ]" && ssh $FE_TRUE_HOST "mkdir -p -m 1755 $FE_RUNPATH"
 
     # Create RUNPATH dirs on other halls (create a symlink on sitestore)
     RUNPATH_ALT_RUNID=$RUNPATH_ROOT_ALT/users/$USER/${CANESM_RUNID}
