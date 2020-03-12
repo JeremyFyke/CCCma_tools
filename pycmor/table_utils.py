@@ -408,7 +408,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         #       - skip conversion if not present
         if row['CCCma TS var name'] and row['CCCma TS var name'].strip():
             # Get TS variable names from the variable table. There might be one
-            # or more, in which cas they should be processed by an optional deck.
+            # or more, in which case they should be processed by an optional deck.
             tsvars      = row['CCCma TS var name'].strip().split(' ')
             tsvars      = list(filter(None, tsvars))         # remove empty strings.
             tsvars_L    = [ v.lower() for v in tsvars ]      # lower case needed in order to access files.
@@ -467,7 +467,19 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         optdeck     = row['CCCma optional deck'].strip() if row['CCCma optional deck'] else None # The CCCma deck
         out         ='derived'           # Output suffix
 
+        if not True:
+            print optdeck
+            print tsvars_L
+            print diagfiles
+            print pfx
+            print conv_realm
+            print out
+            print cmor_table
+            print var
+            stop
+
         if optdeck:
+        
             # run optional deck and log any errors that occur
             success,file4cmor,optdeck_logtxt = run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, conv_realm, 
                                                                     out_suff=out, nemo_mask=nemo_mesh_mask_file)
@@ -482,7 +494,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         else:
             # check if an optional deck SHOULD have been applied
             if not len(tsvars) == 1 or not len(diagfiles) == 1:
-                # There should not be mulitple input variables or diag files without an optional deck
+                # There should not be multiple input variables or diag files without an optional deck
                 logtxt  = "Multiple input variables or diag files defined for {} (Priority {:.0f}), but no optional deck.\n".format(var,row['priority'])
                 logtxt += "\t input vars: {} \n\t diagfiles: {} .... skipping\n".format(" ".join(tsvars), diagfile)
                 optdeck_pbl_vars, optdeck_pbl = log_err(logtxt,optdeck_pbl,var,optdeck_pbl_vars,pycmor_logfile)

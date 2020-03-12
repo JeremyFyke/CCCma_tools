@@ -38,42 +38,42 @@ except :
     pass
 ###############################################################################
 # Load module that reads CCCma binary format.
-lib_dir = None
-machine = os.uname()[1]
-if         machine in ['lxlp14.cccma.ec.gc.ca']:
+LIB_DIR = None
+MACHINE = os.uname()[1]
+if MACHINE in ['lxlp14.cccma.ec.gc.ca']:
     # James's laptop, for testing
-    lib_dir = '/usr/local/cview2015/lib/x86_64'
+    LIB_DIR = '/usr/local/cview2015/lib/x86_64'
 else:
-    lib_dir = os.environ['PYCMOR_DEPS']
-assert isinstance(lib_dir, (str, unicode))
-assert os.path.isdir(lib_dir), \
-    'Need to specify location of cccma_py module for machine=' + machine
-if lib_dir not in sys.path:
-    sys.path.append(lib_dir)
+    LIB_DIR = os.environ['PYCMOR_DEPS']
+assert isinstance(LIB_DIR, (str, unicode))
+assert os.path.isdir(LIB_DIR), \
+    'Need to specify location of cccma_py module for machine=' + MACHINE
+if LIB_DIR not in sys.path:
+    sys.path.append(LIB_DIR)
 import cccma_py
 # Ensure it was imported from the expected dir (sys.path is a long list)
-assert os.path.split(cccma_py.__file__)[0] == lib_dir, \
-    'cccma_py module should be imported from {}'.format(lib_dir)
+assert os.path.split(cccma_py.__file__)[0] == LIB_DIR, \
+    'cccma_py module should be imported from {}'.format(LIB_DIR)
 ###############################################################################
 # Define module-level variables
 
 # Location of the CMIP6 json tables (not the CCCma json tables)
-path_cmortables = 'cmip6-cmor-tables/Tables'
+PATH_CMORTABLES = 'cmip6-cmor-tables/Tables'
 
-# 9 Mar 2019: is the validate_cmorvar_info option still useful?
-validate_cmorvar_info = True
-# validate_cmorvar_info = True  ==>  check info against what's given in the
+# 9 Mar 2019: is the VALIDATE_CMORVAR_INFO option still useful?
+VALIDATE_CMORVAR_INFO = True
+# VALIDATE_CMORVAR_INFO = True  ==>  check info against what's given in the
 # CMIP6 json tables.
 # E.g. dimensions of a variable are passed as input. They originally come 
 # from the google spreadsheet, and got in there from the data request. 
-# With validate_cmorvar_info = True, we check this info against the CMIP6 json 
+# With VALIDATE_CMORVAR_INFO = True, we check this info against the CMIP6 json 
 # tables, and if it's wrong then replace it with what's found in the CMIP6 
 # json tables.
 
 # Identify the names of requested model level grids in the data request.
 # These are how the data requests asks for data on AGCM model levels without
 # specifying the exact type of vertical coordinate used in a model.
-model_levels_req = ['alevel', 'alevhalf']
+MODEL_LEVELS_REQ = ['alevel', 'alevhalf']
 
 # Info on model characteristics needed by agcm_to_cmor().
 # At some point would be good to import this info from some other location, 
@@ -81,7 +81,7 @@ model_levels_req = ['alevel', 'alevhalf']
 # For now store it here. (4feb.19)
 # Note, in the CMIP6 json tables, the file CMIP6_CV.json contains info about
 # the model.
-d_model = {
+D_MODEL = {
     'CanESM5'   : {
         # Model resolution
         'resolution'    : {
@@ -123,7 +123,7 @@ d_model = {
     }
 }
 # CanOE variant uses identical agcm params
-d_model['CanESM5-CanOE'] = d_model['CanESM5']
+D_MODEL['CanESM5-CanOE'] = D_MODEL['CanESM5']
 ###############################################################################
 # Stuff for error logging
 
@@ -241,12 +241,12 @@ def get_lats(model):
         # Get binary (pkl file) containing latitude bounds
         # Currently (5 Mar 2019) this is a pickle (pkl) file produced by 
         # get_gaussian_latitudes.py.
-        if         machine in ['lxlp14.cccma.ec.gc.ca']:
+        if MACHINE in ['lxlp14.cccma.ec.gc.ca']:
             # James's laptop, for testing
             lats_dir = '/HOME/rja/code/cmip6/cccma/agcm_lat_grid/pkl'
         else:
             lats_dir = os.environ['PYCMOR_DEPS']
-        s_res = d_model[model]['resolution']['spectral res']
+        s_res = D_MODEL[model]['resolution']['spectral res']
         filename = 'AGCM_lats_' + s_res + '.pkl'
         filepath = os.path.join(lats_dir, filename)
         with open(filepath, 'rb') as pf:
@@ -424,7 +424,7 @@ def decode_cccma_level(y, scheme=''):
 ###############################################################################
 # Functions dealing with json tables or other data request info
 
-def get_table_info(cmortable, path_cmortables):
+def get_table_info(cmortable, tables_path=PATH_CMORTABLES):
     ''' Get info from a CMIP6 json table.
     
     Parameters
@@ -435,7 +435,7 @@ def get_table_info(cmortable, path_cmortables):
         "CMIP6_Amon", or similarly for other tables that don't contain info
         for specific CMOR tables, e.g. "CMIP6_coordinate". 
         The filename can include the .json extension, or not.
-    path_cmortables : str
+    tables_path : str
         Directory containing the .json files. 
         
     Returns
@@ -448,7 +448,7 @@ def get_table_info(cmortable, path_cmortables):
     if cmortable.endswith(ext): cmortable = os.path.splitext(cmortable)[0]
     
     # Get json file contents as a python dict
-    tablepath = os.path.join(path_cmortables, cmortable + ext)
+    tablepath = os.path.join(tables_path, cmortable + ext)
     assert os.path.exists(tablepath), 'json table path not found: '+tablepath
     with open(tablepath, 'r') as f:
         d = json.load(f)
@@ -479,7 +479,7 @@ def show_cmorvar_json_info(cmortable, cmorvar):
         # Assume it's a CMIP6 json table
         cmortable_name = cmortable
         cmortable = 'CMIP6_' + cmortable
-    d_cmortable = get_table_info(cmortable, path_cmortables)
+    d_cmortable = get_table_info(cmortable)
  
     d = d_cmortable['variable_entry'][cmorvar]
     dreq_version = d_cmortable['Header']['data_specs_version']
@@ -510,7 +510,7 @@ def get_requested_z_grids(d_json):
     ----------
     d_json : dict
         Contents of CMIP6_coordinate.json file, obtained by:
-         d_json = get_table_info('CMIP6_coordinate', path_cmortables)
+         d_json = get_table_info('CMIP6_coordinate')
 
     Returns
     -------
@@ -541,7 +541,7 @@ def get_requested_levels(d_json):
     ----------
     d_json : dict
         Contents of CMIP6_coordinate.json file, obtained by:
-         d_json = get_table_info('CMIP6_coordinate', path_cmortables)
+         d_json = get_table_info('CMIP6_coordinate')
     
     Returns
     -------
@@ -706,12 +706,11 @@ def load_ccc(
         d_user_f = json.load(f)
     
     # Get variable info from json tables
-    #get_table_info(cmortable, path_cmortables)
-    d_table[cmortable] = get_table_info(cmortable, path_cmortables)
+    d_table[cmortable] = get_table_info(cmortable)
  
     #show_cmorvar_json_info(cmortable, cmorvar)
 
-    if validate_cmorvar_info:
+    if VALIDATE_CMORVAR_INFO:
         # Validate the dimensions passed as input against the requested
         # dimensions indicated in the json table
         s = d_table[cmortable]['variable_entry'][cmorvar]['dimensions']
@@ -733,10 +732,9 @@ def load_ccc(
                 + ') with requested (' + s + ').')
             frequency = s 
 
-    # Get coordinates info from json tables    
-    #get_table_info('CMIP6_coordinate', path_cmortables)
+    # Get coordinates info from json tables
     d_table['CMIP6_coordinate'] = \
-        get_table_info('CMIP6_coordinate', path_cmortables)
+        get_table_info('CMIP6_coordinate')
         
     # Get list of all possible requested altitude grids.
     z_grids = get_requested_z_grids( d_table['CMIP6_coordinate'] )
@@ -764,9 +762,9 @@ def load_ccc(
         else:
             model = 'CanESM5'
         msg( 'For non-official run, assuming model = ' + model )
-    assert model in d_model, 'Unknown model: ' + model
+    assert model in D_MODEL, 'Unknown model: ' + model
 
-    d_levs_req2out = d_model[model]['resolution']['d_levs_req2out']
+    d_levs_req2out = D_MODEL[model]['resolution']['d_levs_req2out']
     # d_levs_req2out maps from requested levels to levels used in the output.
     # For pressure levels (plev19, etc) the requested and output level set are
     # the same thing.
@@ -776,7 +774,7 @@ def load_ccc(
     # This levels type must be one of the types allowed in the CMIP6 json file
     # (CMIP6_coordinate.json).
     
-    for dn in model_levels_req: 
+    for dn in MODEL_LEVELS_REQ: 
         assert dn in d_levs_req2out
     model_levels_used = [d_levs_req2out[dn] for dn in d_levs_req2out]
     d_levs_out2req = { d_levs_req2out[s] : s for s in d_levs_req2out}
@@ -1225,7 +1223,7 @@ def load_ccc(
 
         #######################################################################        
         # Check that spatial dimensions are as expected    
-        d_expected = d_model[model]['resolution']
+        d_expected = D_MODEL[model]['resolution']
         if   ibuf['KIND'] in ['GRID', 'ZONL']:
             nlat0 = d_expected['nlat']
             nlon0 = d_expected['nlon']
@@ -1311,7 +1309,7 @@ def load_ccc(
             spd = mt.conversion_factors['seconds per day']
             hpd = mt.conversion_factors['hours per day']
             
-            delt = d_model[model]['resolution']['delt']
+            delt = D_MODEL[model]['resolution']['delt']
             
             # Get ranges of valid years and timesteps to check against the
             # results of parsing the given times.
@@ -1337,7 +1335,7 @@ def load_ccc(
                 mon0, mon1 = tuple([int(s[m:]) for s in l])
             else:
                 raise Exception('Unknown time chunk format: ' + chunk_format)
-            d_model_start = d_model[model]['model_start']
+            d_model_start = D_MODEL[model]['model_start']
 
             # d_model_start = date at which the model starts running. This is
             # a property of the model!
@@ -1391,7 +1389,7 @@ def load_ccc(
                 # tspd = number of timesteps per model day
                 accumulated = np.mod(tv[0], tspd) != 0
             
-                if validate_cmorvar_info:
+                if VALIDATE_CMORVAR_INFO:
                     # The above determines if the variable in the ccc input
                     # file is accumulated.
                     # Next question: should it be accumulated? Check what is
@@ -1787,6 +1785,7 @@ def agcm_to_cmor(
     # e.g. "CMIP_Amon.json" --> "CMIP_Amon"
     if cmortable.endswith('.json'): cmortable = os.path.splitext(cmortable)[0]
 
+    # Load ccc-format time series file
     one_field_per_input_file = True
     d = {
         'cmortable'     : cmortable,
@@ -1835,7 +1834,7 @@ def agcm_to_cmor(
     # 'netcdf_file_action' sets the output netcdf file type. Valid options:
     #   cmor.CMOR_REPLACE_4     netCDF-4 classic model
     d = {
-        'inpath'                : path_cmortables
+        'inpath'                : PATH_CMORTABLES
     ,   'netcdf_file_action'    : cmor.CMOR_REPLACE_4
     }
     if cmor_logfile and isinstance(cmor_logfile, (str, unicode)): 
@@ -2174,7 +2173,7 @@ def agcm_to_cmor(
     s = d_table[cmortable]['variable_entry'][cmorvar]['dimensions']
     if dimensions != s:
         msg('Dimensions mismatch. Input dimensions: ' + dimensions \
-            + ', requested dimensions: ' + s, excep=validate_cmorvar_info)
+            + ', requested dimensions: ' + s, excep=VALIDATE_CMORVAR_INFO)
     
     # dims_req defines the requested dimensions for the variable.
     # These are the dimensions specified in the CMIP6 data request.
@@ -2193,7 +2192,7 @@ def agcm_to_cmor(
     axis_dims = [d_axis_dims[dn] for dn in dims]
     axis_dims_req = []
     for dn in dims_req:
-        if dn in model_levels_req: ax = 'Z'
+        if dn in MODEL_LEVELS_REQ: ax = 'Z'
         else: ax = str(d_coord[dn]['axis'])
         axis_dims_req += [ax]
  
@@ -2358,7 +2357,7 @@ def agcm_to_cmor(
             #   d_levs_req2out: maps from requested levels to levels used in the output
             z_grids = get_requested_z_grids( d_table['CMIP6_coordinate'] )
             d_levs_req = get_requested_levels( d_table['CMIP6_coordinate'] )
-            d_levs_req2out = d_model[model]['resolution']['d_levs_req2out']
+            d_levs_req2out = D_MODEL[model]['resolution']['d_levs_req2out']
 
             dn_req = d_dn[dn]
             assert dn_req in z_grids
@@ -2371,7 +2370,7 @@ def agcm_to_cmor(
             requested_level_sets = [gn for gn in d_levs_req 
                                     if len(d_levs_req[gn]['levels']) > 0]
 
-            if dn_req in model_levels_req:
+            if dn_req in MODEL_LEVELS_REQ:
                 # Requested levels are AGCM model levels or model half levels.
                 #
                 # Since the data are requested on model levels, assume that
@@ -2395,7 +2394,7 @@ def agcm_to_cmor(
                     b = get_bounds(g, 0, 1.) 
                     
                 model_level_units = \
-                    d_model[model]['resolution'][dn_req + ' units']
+                    D_MODEL[model]['resolution'][dn_req + ' units']
                 assert dv['level_units'] == model_level_units
                 
                 d = {
@@ -2453,7 +2452,7 @@ def agcm_to_cmor(
                             
                             stop
                             
-                        if True:
+                        if not True:
                             # load surface pressure data from ccc file 
                             print cccts
                             print cccts.rpartition('_')
@@ -2562,7 +2561,7 @@ def agcm_to_cmor(
                     #missing_levels_method = 'remove missing levels'
                     missing_levels_method = 'fill with missing values'
                     
-                    p_min = d_model[model]['resolution']['p_min'] 
+                    p_min = D_MODEL[model]['resolution']['p_min'] 
                     # p_min = highest altitude (lowest pressure) that the model
                     # can provide for pressure levels
                     if missing_levels_method in ['remove missing levels']:
@@ -2660,9 +2659,9 @@ def agcm_to_cmor(
                     # no requested variables in the current google spreadsheet
                     # that use this dimension.
                     
-                    gm = d_model[model]['resolution'][dn_req]
-                    gm_bnds = d_model[model]['resolution'][dn_req + '_bnds']
-                    gm_units = d_model[model]['resolution'][dn_req + ' units']
+                    gm = D_MODEL[model]['resolution'][dn_req]
+                    gm_bnds = D_MODEL[model]['resolution'][dn_req + '_bnds']
+                    gm_units = D_MODEL[model]['resolution'][dn_req + ' units']
                     
                     assert len(gm) == len(g)
                     assert gm_units == dv['level_units'] 
