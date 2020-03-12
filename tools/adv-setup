@@ -58,7 +58,7 @@ if [[ "$CANESM_RUNID" = *['_\[]~!@#$%^&*()+{}":;'"'"]* ]]; then
 fi
 if [[ "$CANESM_RUNID" = *[A-Z]* ]]; then
     echo "Your runid ---> $CANESM_RUNID <--- contains uppercase characters!"
-    echo "Please choose a new one with out any upper case characters!"
+    echo "Please choose a new one with out any uppercase characters!"
     exit 1
 fi
 
