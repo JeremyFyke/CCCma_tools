@@ -2452,28 +2452,26 @@ def agcm_to_cmor(
                             
                             stop
                             
-                        if not True:
+                        if True:
                             # load surface pressure data from ccc file 
                             print cccts
                             print cccts.rpartition('_')
                             
-                            ps_cccvar = 'PS' 
-                            # ps_cccvar is the variable name for surface pressure in the
+                            cccvar_ps = 'PS' 
+                            # cccvar_ps is the variable name for surface pressure in the
                             # 'CCCma TS var name' column of the output_variables spreadsheet.
                             
-                            ps_cccts = '_'.join([cccts.rpartition('_')[0], ps_cccvar.lower()])
-                            print ps_cccts
-                            stop
-                            
-                            # needs the file location & to apply the optdeck
-                            # can function to run optdeck be passed in as an arg from table_utils?
+                            suffix = cccvar_ps.lower() + '_for_AGCM_ML' # note, the filename is set in table_utils.py
+                            cccts_ps = '_'.join([cccts.rpartition('_')[0], suffix])
+                            if not os.path.exists(cccts_ps):
+                                raise Exception('Could not find surface pressure data. Input file {} was expected.'.format(cccts_ps))
                             
                             d = {
                                 'cmortable'     : cmortable,
                                 'cmorvar'       : 'ps',
                                 'cccunits'      : ps_units,
-                                'cccts'         : ps_cccts,
-                                'cccvar'        : cccvar,
+                                'cccts'         : cccts_ps,
+                                'cccvar'        : cccvar_ps,
                                 'chunk'         : chunk,
                                 'dimensions'    : dimensions,
                                 'frequency'     : frequency,
@@ -2482,10 +2480,10 @@ def agcm_to_cmor(
                                 'production'    : production,
                                 'one_field_per_input_file' : one_field_per_input_file,
                                 }
-                            d_var, d_table = load_ccc(**d)                            
+                            d_var, d_table = load_ccc(**d)
                             
-                        
-                        
+                            
+                            stop
                         
                     
                     d = {
