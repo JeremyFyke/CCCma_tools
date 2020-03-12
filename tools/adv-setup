@@ -49,6 +49,19 @@ esac
 export ORDS_ROOT=/home/ords/crd/ccrn
 export HOME_ORDS=$ORDS_ROOT/$USER
 
+# Confirm that the given runid conforms to known restrictions
+if [[ "$CANESM_REPO" = *['_\[]~!@#$%^&*()+{}":;'"'"]* ]]; then
+    echo "Your runid ---> $CANESM_RUNID <--- contains unsupported characters!"
+    echo "Please choose a new one without any of the following characters: "
+    echo " _ \ [] ~ ! @ # $ % ^ & * () + {} \" : ; ' "
+    exit 1
+fi
+if [[ "$CANESM_REPO" = *[A-Z]* ]]; then
+    echo "Your runid ---> $CANESM_RUNID <--- contains uppercase characters!"
+    echo "Please choose a new one with out any upper case characters!"
+    exit 1
+fi
+
 # RUNID_ROOT is the "runtime directory" where the source will be placed.
 RUNID_ROOT="$HOME_ORDS/${CANESM_RUNID}" ; export RUNID_ROOT
  
