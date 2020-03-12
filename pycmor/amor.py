@@ -70,6 +70,10 @@ validate_cmorvar_info = True
 # tables, and if it's wrong then replace it with what's found in the CMIP6 
 # json tables.
 
+# Identify the names of requested model level grids in the data request.
+# These are how the data requests asks for data on AGCM model levels without
+# specifying the exact type of vertical coordinate used in a model.
+model_levels_req = ['alevel', 'alevhalf']
 
 # Info on model characteristics needed by agcm_to_cmor().
 # At some point would be good to import this info from some other location, 
@@ -625,54 +629,35 @@ def show_all_field_info(d_var):
     lw += ['-'*50]
     msg('\n'.join(lw))
 ###############################################################################
-# Main function for converting AGCM data to CMORized netcdf       
-def agcm_to_cmor(
-        cmortable       = None
-    ,   cmorvar         = None
-
-    ,   cccunits        = None
-    ,   cccts           = None
-    ,   cccvar          = None
-    ,   chunk           = None
-    
-    ,   dimensions      = None
-    ,   frequency       = None
-    ,   optdeck         = None
-
-    ,   user_f          = 'cccma_user_input.json'
-    ,   ccchistory      = None
-    ,   ccccomment      = None
-
-    ,   strictfail_in   = False
-    ,   cmor_logfile    = None
-    ,   production      = False
+# Function to load ccc files (but does not CMOR-ize them).
+def load_ccc(
+        cmortable       = None,
+        cmorvar         = None,
+        cccunits        = None,
+        cccts           = None,
+        chunk           = None,
+        dimensions      = None,
+        frequency       = None,
+        optdeck         = None,
+        user_f          = 'cccma_user_input.json',
+        production      = False,
+        one_field_per_input_file = True,
     ):
-    '''Load ccc file (a data file in CCCma binary format) and save its data 
-    as a CMOR-ized netcdf file.
+    '''
+    Load ccc file (a data file in CCCma binary format).
+    Make some decisions about the meaning of its contents. Since ccc files have
+    almost no metadata, this requires bringing in some external info.
     
     Parameters
     ----------
-    cmortable : str
-        Name of json file containing info on the CMOR table
-        e.g. "CMIP_Amon.json"
-    cmorvar : str
-        CMOR variable name, e.g. "tas"
-    cccunits : str
-    cccts : str
-    chunk : str
-        Indicates times in the input file, e.g. '5201_5201'
-    dimensions : str
-    frequency : str
-    optdeck : str
-    user_f : str
-    ccchistory : str
-    ccccomment : str
-    strictfail_in : bool
-    cmor_logfile : str
-    production : bool
     
-    '''    
     
+    Returns
+    -------
+    
+    
+    '''
+    msg( '\n * starting load_ccc * ' )
     
     d_table = {}
 
@@ -682,7 +667,6 @@ def agcm_to_cmor(
     # This is useful because it can then be assumed that the one variable in
     # the file is the one being converted, whatever its name is, and thus it's
     # not necessary to know its name in order to find it in the ccc file.
-    one_field_per_input_file = True
 
     # Option to relabel model years. E.g. if we decided that we want year
     # 5000 of picontrol to appear as year 1 in the converted netcdf file.
@@ -691,10 +675,8 @@ def agcm_to_cmor(
     relabel_model_years = not True
 
     # Options for displaying info about the data and its conversion.
-    show_elapsed_time = True
     show_ccc_file_info = True
     show_d_var_info = True    
-    show_dimensions_info = True
 
     # Option to write only a subset of times to the netcdf output file.
     # This is only intended for testing purposes.
@@ -716,18 +698,6 @@ def agcm_to_cmor(
             print("    %s = %s (%s)" % \
                 (i, values[i], values[i].__class__.__name__))
     ###########################################################################
-    msg( '\n * starting agcm_to_cmor * ' )
-    
-    if show_elapsed_time:
-        # time how long it takes to convert this variable
-        time_start = time.time()
-
-    # Remove .json extension from cmortable 
-    # e.g. "CMIP_Amon.json" --> "CMIP_Amon"
-    if cmortable.endswith('.json'): cmortable = os.path.splitext(cmortable)[0] 
-
-    msg( datetime.datetime.now().strftime('%d %b %Y, %H:%M:%S') \
-        + ', processing ' + cmorvar + '_' + cmortable )
  
     # Get info from the "dataset" json file.
     # This includes CCCma-specific information including model information such
@@ -805,7 +775,7 @@ def agcm_to_cmor(
     # we need to convert this to the specific levels type used in our model.
     # This levels type must be one of the types allowed in the CMIP6 json file
     # (CMIP6_coordinate.json).
-    model_levels_req = ['alevel', 'alevhalf']
+    
     for dn in model_levels_req: 
         assert dn in d_levs_req2out
     model_levels_used = [d_levs_req2out[dn] for dn in d_levs_req2out]
@@ -1730,7 +1700,11 @@ def agcm_to_cmor(
         varname = v.varname
         varname = varname.strip() # remove leading/trailing blank spaces
         
-        dv['units'] = cccunits
+        dv.update({
+            'units'         : cccunits,
+            'model'         : model,
+            'ref_date_str'  : ref_date_str,
+        })
         
         assert varname not in d_var
         d_var[varname] = dv
@@ -1749,9 +1723,89 @@ def agcm_to_cmor(
 
     if show_d_var_info:
         show_all_field_info(d_var)
+    
+    return d_var, d_table
+
+###############################################################################
+# Main function for converting AGCM data to CMORized netcdf       
+def agcm_to_cmor(
+        cmortable       = None,
+        cmorvar         = None,
+        cccunits        = None,
+        cccts           = None,
+        cccvar          = None,
+        chunk           = None,
+        dimensions      = None,
+        frequency       = None,
+        optdeck         = None,
+        user_f          = 'cccma_user_input.json',
+        production      = False,
+
+        ccchistory      = None,
+        ccccomment      = None,
+        strictfail_in   = False,
+        cmor_logfile    = None,
+
+    ):
+    '''Load ccc file (a data file in CCCma binary format) and save its data 
+    as a CMOR-ized netcdf file.
+    
+    Parameters
+    ----------
+    cmortable : str
+        Name of json file containing info on the CMOR table
+        e.g. "CMIP_Amon.json"
+    cmorvar : str
+        CMOR variable name, e.g. "tas"
+    cccunits : str
+    cccts : str
+    chunk : str
+        Indicates times in the input file, e.g. '5201_5201'
+    dimensions : str
+    frequency : str
+    optdeck : str
+    user_f : str
+    ccchistory : str
+    ccccomment : str
+    strictfail_in : bool
+    cmor_logfile : str
+    production : bool
+    
+    '''
+    msg( '\n * starting agcm_to_cmor * ' )
+
+    show_dimensions_info = True
+    show_elapsed_time = True
+
+    if show_elapsed_time:
+        # time how long it takes to convert this variable
+        time_start = time.time()
+    msg( datetime.datetime.now().strftime('%d %b %Y, %H:%M:%S') \
+        + ', processing ' + cmorvar + '_' + cmortable )
+    
+    # Remove .json extension from cmortable 
+    # e.g. "CMIP_Amon.json" --> "CMIP_Amon"
+    if cmortable.endswith('.json'): cmortable = os.path.splitext(cmortable)[0]
+
+    one_field_per_input_file = True
+    d = {
+        'cmortable'     : cmortable,
+        'cmorvar'       : cmorvar,
+        'cccunits'      : cccunits,
+        'cccts'         : cccts,
+        'chunk'         : chunk,
+        'dimensions'    : dimensions,
+        'frequency'     : frequency,
+        'optdeck'       : optdeck,
+        'user_f'        : user_f,
+        'production'    : production,
+        'one_field_per_input_file' : one_field_per_input_file,
+        }
+    d_var, d_table = load_ccc(**d)
                 
     ###########################################################################
     # Convert variable to CMOR-ized netcdf using the CMOR python API.
+    msg( '\n * starting CMORization * ' )
     
     cccvar = cccvar.upper() 
     # table_utils.py converts cccvar to lowercase, but for cccma_py output we
@@ -1774,6 +1828,8 @@ def agcm_to_cmor(
     
     dv = d_var[cccvar]
     # dv = dict containing the desired variable from the ccc file
+    model           = dv['model']
+    ref_date_str    = dv['ref_date_str']
     
     # CMOR tables location and setup
     # 'netcdf_file_action' sets the output netcdf file type. Valid options:
@@ -1824,12 +1880,6 @@ def agcm_to_cmor(
     # Check that dimensions are as expected.
     assert dims == chksme(dims), 'dims should have no repeated dimensions'
     assert len(dims) == len(ad.shape), 'dims does not match data array shape'
-
-#    if subset_times is not None:
-#        # Reduce the number of times in the data. This is just for testing.
-#        print('Subsetting times (for testing): retaining {} times from the input file'.format(len(subset_times)))
-#        dim_time = dims.index('time')
-#        ad = np.take(ad, subset_times, dim_time)
 
     # d_axis_dims maps the dimension name given in 'dims' (i.e. for the ccc
     # input file) to the 'axis' attribute from the CMOR tables.
@@ -2301,7 +2351,15 @@ def agcm_to_cmor(
             # For pressure level sets, dn_req & level_set are the same.
             # For model levels, dn_req is 'alevel' or 'alevhalf' and level_set
             # indicates the specific type of vertical level used in our model.
-            
+
+            # First get some required info.
+            #   z_grids: lists of all possible requested altitude grids
+            #   d_levs_req: contains requested levels (if they exist)
+            #   d_levs_req2out: maps from requested levels to levels used in the output
+            z_grids = get_requested_z_grids( d_table['CMIP6_coordinate'] )
+            d_levs_req = get_requested_levels( d_table['CMIP6_coordinate'] )
+            d_levs_req2out = d_model[model]['resolution']['d_levs_req2out']
+
             dn_req = d_dn[dn]
             assert dn_req in z_grids
             level_set = dn_req
@@ -2394,6 +2452,38 @@ def agcm_to_cmor(
                             print dv['latitude'], dv['latitude'].shape
                             
                             stop
+                            
+                        if True:
+                            # load surface pressure data from ccc file 
+                            print cccts
+                            print cccts.rpartition('_')
+                            
+                            ps_cccvar = 'PS' 
+                            # ps_cccvar is the variable name for surface pressure in the
+                            # 'CCCma TS var name' column of the output_variables spreadsheet.
+                            
+                            ps_cccts = '_'.join([cccts.rpartition('_')[0], ps_cccvar.lower()])
+                            print ps_cccts
+                            stop
+                            
+                            # needs the file location & to apply the optdeck
+                            # can function to run optdeck be passed in as an arg from table_utils?
+                            
+                            d = {
+                                'cmortable'     : cmortable,
+                                'cmorvar'       : 'ps',
+                                'cccunits'      : ps_units,
+                                'cccts'         : ps_cccts,
+                                'cccvar'        : cccvar,
+                                'chunk'         : chunk,
+                                'dimensions'    : dimensions,
+                                'frequency'     : frequency,
+                                'optdeck'       : optdeck,
+                                'user_f'        : user_f,
+                                'production'    : production,
+                                'one_field_per_input_file' : one_field_per_input_file,
+                                }
+                            d_var, d_table = load_ccc(**d)                            
                             
                         
                         
@@ -2594,10 +2684,6 @@ def agcm_to_cmor(
     
             g = np.array(g, float)
             b = np.array( dv['time_bnds'], float )
-            
-            if subset_times is not None:
-                g = np.take( g, subset_times, 0 )
-                b = np.take( b, subset_times, 0 )
                 
             table_entry = 'time'
             if 'time1' in dimensions:
@@ -2747,8 +2833,6 @@ def agcm_to_cmor(
 
     outfile=cmor.close(varid, file_name=True)
     cmor.close()
-
-    print 100*' ' + cmor.get_final_filename()
     
     msg('\nOutput file: ' + outfile + '\n')
 
