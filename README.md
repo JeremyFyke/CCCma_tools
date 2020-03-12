@@ -10,4 +10,4 @@ including conversion to timeseries, unit conversion, and CMOR-ization.
 As of December 2018, we are moving forward with a `python` implementation for
 our interface with the `CMOR` software. For information on how to use/work with
 this software, users are encouraged to visit the
-[docs](http://hpfx.science.gc.ca/~scrd104/documentation/pycmor/index.html)
+[docs](https://goc-dx.science.gc.ca/~scrd104/documentation/pycmor/)

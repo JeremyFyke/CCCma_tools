@@ -19,7 +19,7 @@ export PATH=/fs/ssm/hpco/exp/mib002/anaconda/anaconda-4.4.0/anaconda_4.4.0_ubunt
 release inp1 inp2
 rm -f tmp0 tmp1
 
-# access inp1, inp2, inp3 and nemo_mesh_mask.nc
+# access inp1 and inp2
 access  inp1 ${pfx}_${inp1}.nc
 access  inp2 ${pfx}_${inp2}.nc
 
