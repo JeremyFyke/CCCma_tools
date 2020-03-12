@@ -1050,6 +1050,11 @@ def load_ccc(
         # Store data as array with dimensions in the order:
         #   latitude, longitude, altitude, time
         shp = (nlat, nlon, nlev, ntim) 
+        # Make list indicating what these dimensions are. They are always the same
+        # in ccc files. This list isn't used within this function but is handy to
+        # pass out to the calling function so that the user can know what are the
+        # dimensions of the data.
+        ccc_dims = ['latitude', 'longitude', 'level', 'time']
         
         if test0:
             print shp
@@ -1702,6 +1707,7 @@ def load_ccc(
             'units'         : cccunits,
             'model'         : model,
             'ref_date_str'  : ref_date_str,
+            'dimensions'    : ccc_dims,
         })
         
         assert varname not in d_var
@@ -2255,7 +2261,7 @@ def agcm_to_cmor(
     d_cmor_zfactor = {} # dict to store defined CMOR zfactors
     write_ps = not True # for model levels data
     ps = None
-    ps_dims = None
+    dims_ps = None
 
     if not True:
         print
@@ -2423,74 +2429,86 @@ def agcm_to_cmor(
                         dim = dims.index(dn)
                         shp = list(ad.shape)
                         shp[dim] = 1
-                        # testing: stand-in values for surface pressure
-                        ps = 1e5*np.ones(tuple(shp)) 
-                        ps_units = 'Pa'
+                        shp = tuple(shp)
+                        
+                        units_ps = 'Pa'
                         # surface pressure (ps) has all dims except vertical
-                        ps_dims = [dn1 for dn1 in dims if dn1 != dn] 
+                        dims_ps = [dn1 for dn1 in dims if dn1 != dn] 
                         write_ps = True
-                        
-                        
-                        if not True:
-                            # testing loading ps from a cmorized nc file
-                            import netCDF4
-                            filepath = '/home/ords/crd/ccrn/rja001/pycmor/output/CMIP6/CMIP/CCCma/CanESM5/historical/r1i1p2f1/6hrLev/ps/gn/v20190215/ps_6hrLev_CanESM5_historical_r1i1p2f1_gn_198201010000-198201011200.nc'
-                            f = netCDF4.Dataset(filepath, 'r')
 
-                            print
-                            print
-                            print('loaded file: ' + filepath)
-                            print f.variables.keys()
-                            
-                            print
-                            print ad.shape, dims
-                            print f.variables['ps'].shape, f.variables['ps'].dimensions
-                            
-                            print
-                            print f.variables['lat'][:], f.variables['lat'].shape
-                            print dv['latitude'], dv['latitude'].shape
-                            
-                            stop
-                            
-                        if True:
+                        load_ccc_ps = True
+                        ps = None
+                        if load_ccc_ps:
                             # load surface pressure data from ccc file 
-                            print cccts
-                            print cccts.rpartition('_')
-                            
                             cccvar_ps = 'PS' 
                             # cccvar_ps is the variable name for surface pressure in the
                             # 'CCCma TS var name' column of the output_variables spreadsheet.
-                            
-                            suffix = cccvar_ps.lower() + '_for_AGCM_ML' # note, the filename is set in table_utils.py
+                            suffix = cccvar_ps.lower() + '_for_AGCM_ML' # the filename suffix is set in table_utils.py
                             cccts_ps = '_'.join([cccts.rpartition('_')[0], suffix])
                             if not os.path.exists(cccts_ps):
                                 raise Exception('Could not find surface pressure data. Input file {} was expected.'.format(cccts_ps))
                             
+                            cmorvar_ps = 'ps'
+                            dimensions_ps = d_table[cmortable]['variable_entry'][cmorvar_ps]['dimensions']
+
+                            if not True:
+                                print dims
+                                print dims_ps
+                                print dimensions
+                                print dimensions_ps
+                            
                             d = {
                                 'cmortable'     : cmortable,
-                                'cmorvar'       : 'ps',
-                                'cccunits'      : ps_units,
+                                'cmorvar'       : cmorvar_ps,
+                                'cccunits'      : units_ps,
                                 'cccts'         : cccts_ps,
-                                'cccvar'        : cccvar_ps,
                                 'chunk'         : chunk,
-                                'dimensions'    : dimensions,
+                                'dimensions'    : dimensions_ps,
                                 'frequency'     : frequency,
-                                'optdeck'       : optdeck,
+                                #'optdeck'       : optdeck,
                                 'user_f'        : user_f,
                                 'production'    : production,
                                 'one_field_per_input_file' : one_field_per_input_file,
                                 }
-                            d_var, d_table = load_ccc(**d)
+                            d_var_ps, d_table_ps = load_ccc(**d)
+
+                            dv_ps = d_var_ps[cccvar_ps]
+                            del d_var_ps, d_table_ps
+                            # Check that loaded surface pressure is consistent with
+                            # grids etc of the field being converted.
+                            assert dv_ps['model'] == model
+                            assert dv_ps['ref_date_str'] == ref_date_str
+                            for gn in ['latitude', 'longitude', 'time', 'time_bnds']:
+                                assert np.allclose(dv[gn], dv_ps[gn]), '{} mismatch for surface pressure'.format(gn)
+                            ps = dv_ps['field']
+                            assert ps.shape == shp, 'Wrong surface pressure array shape: got {}, expected {}'.format(ps.shape, shp)
                             
-                            
-                            stop
+                        else:
+                            # testing: stand-in values for surface pressure
+                            ps = 1e5*np.ones(shp)
+                            print('\n\n * * * WARNING: USING DUMMY VALUES FOR SURFACE PRESSURE * * * \n\n')
                         
+                        if ps is None:
+                            raise Exception('Unable to find surface pressure data')
+                            
+                        check_ps_range = True
+                        if check_ps_range:
+                            # Check that values are in the expected range.
+                            # Make it a wide range. This is just checking for the correct order of magnitude.
+                            if units_ps == 'Pa':
+                                ps_min, ps_max = 2e4, 2e5
+                            else:
+                                raise Exception('Unknown units for surface pressure: ' + units_ps)
+                            ok = np.all(ps > ps_min) and np.all(ps < ps_max)
+                            if not ok:
+                                raise Exception('Surface pressure is outside allowed range of {} to {} {}'.format(ps_min, ps_max, units_ps))
+
                     
                     d = {
                         'zaxis_id'          : d_cmor_axis[dn]
                     ,   'axis_ids'          : [d_cmor_axis[dn],]
                     ,   'zfactor_name'      : 'ap'
-                    ,   'units'             : ps_units
+                    ,   'units'             : units_ps
                     ,   'zfactor_values'    : ap
                     ,   'zfactor_bounds'    : ap_bnds
                     }
@@ -2799,7 +2817,7 @@ def agcm_to_cmor(
         # Add surface pressure to output file (for model levels output)
         d = {
             'zaxis_id'          : d_cmor_axis['level'],
-            'axis_ids'          : [ d_cmor_axis[dn] for dn in ps_dims ],
+            'axis_ids'          : [ d_cmor_axis[dn] for dn in dims_ps ],
             #'zfactor_name'      : 'ps',
             # Using 'ps' as the name causes this CMOR error:
             #   Error: You defined variable 'ps' (table 6hrLev) with axis id 'time1' which is not
@@ -2810,13 +2828,13 @@ def agcm_to_cmor(
             # Note that 'ps' is the surface pressure variable listed in CMIP6_6hrLev.json.
             # 'ps1' instead is listed in CMIP6_formula_terms.json.
             'zfactor_name'      : 'ps1',
-            'units'             : ps_units,
+            'units'             : units_ps,
         }
    
         if not True:
             print 
             print 'defining zfactor for surface pressure'
-            print ps_dims     
+            print dims_ps     
             print d
             print
         
