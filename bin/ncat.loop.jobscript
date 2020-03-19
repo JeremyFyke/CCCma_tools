@@ -4,6 +4,7 @@
 #PBS -j oe
 #PBS -l walltime=04:00:00
 #PBS -l select=1:ncpus=40:mem=50gb:res_image=eccc/eccc_all_ppp_ubuntu-18.04-amd64_latest
+set -e
 
 #================================
 # Source config file for this run
