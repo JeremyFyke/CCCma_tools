@@ -25,22 +25,6 @@ fi
 
 # Machine dependent path structure
 case $(uname -n|awk -F'.' '{print $1}' -) in
-  xc1*) # hare
-        export TRUE_HOST=hare
-        export FE_TRUE_HOST=eccc-ppp1
-        export RUNPATH_ROOT=/space/hall1/work/eccc/crd/ccrn
-        export TRUE_HOST_ALT=brooks
-        export FE_TRUE_HOST_ALT=eccc-ppp2
-        export RUNPATH_ROOT_ALT=/space/hall2/work/eccc/crd/ccrn
-        ;;
-  xc2*) # brooks
-        export TRUE_HOST=brooks
-        export FE_TRUE_HOST=eccc-ppp2
-        export RUNPATH_ROOT=/space/hall2/work/eccc/crd/ccrn
-        export TRUE_HOST_ALT=hare
-        export FE_TRUE_HOST_ALT=eccc-ppp1
-        export RUNPATH_ROOT_ALT=/space/hall1/work/eccc/crd/ccrn
-        ;;
   xc3*) # banting
         export TRUE_HOST=banting
         export FE_TRUE_HOST=eccc-ppp3
@@ -65,6 +49,13 @@ esac
 export ORDS_ROOT=/home/ords/crd/ccrn
 export HOME_ORDS=$ORDS_ROOT/$USER
 
+# Confirm that the given runid conforms to known restrictions
+if [[ ! "$CANESM_RUNID" =~ ^[a-z0-9.-]+$ ]]; then
+    echo "Your runid ---> $CANESM_RUNID <--- contains unsupported characters!"
+    echo 'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", hyphens "-", or periods "."'
+    exit 1
+fi
+
 # RUNID_ROOT is the "runtime directory" where the source will be placed.
 RUNID_ROOT="$HOME_ORDS/${CANESM_RUNID}" ; export RUNID_ROOT
  
@@ -76,8 +67,8 @@ if [ -z "$CANESM_DFFSFX" ]; then
     FE_RUNPATH_RUNID=`echo $RUNPATH_RUNID | sed 's/work/sitestore/'`
     export RUNPATH=${RUNPATH_RUNID}/data
     export FE_RUNPATH=${FE_RUNPATH_RUNID}/data
-    [ ! -d "$RUNPATH/." ]  && mkdir -p -m 1755 $RUNPATH
-    [ ! -d "$FE_RUNPATH/." ]  && mkdir -p -m 1755 $FE_RUNPATH
+    [ ! -d "$RUNPATH/." ] && mkdir -p -m 1755 $RUNPATH
+    ssh $FE_TRUE_HOST "[ ! -d $FE_RUNPATH/. ]" && ssh $FE_TRUE_HOST "mkdir -p -m 1755 $FE_RUNPATH"
 
     # Create RUNPATH dirs on other halls (create a symlink on sitestore)
     RUNPATH_ALT_RUNID=$RUNPATH_ROOT_ALT/users/$USER/${CANESM_RUNID}
@@ -110,7 +101,6 @@ else
    # In this case the RUNPATHs etc above have been created already, and here we add a new CCRNSRC directory
    # which contains newer code for the diagnostics (relative to the original run code). 
    # Note that while CCRNSRC must be different, runid, RUNPATH etc are all the same.
-   
 
    # Define a new CCRNSRC for the future diagnostics code
    [ ! -d "$RUNID_ROOT/." ]  && bail "Cannot find $RUNID_ROOT, which should be there to do diagnostics on an existing run"
@@ -236,43 +226,29 @@ CANTOOLS_SHA1=`git rev-parse HEAD`
 
 cd $CCRNSRC
 
-# The section below creates the environment files to be sourced to get access to all the above.
-# Basically, this sets up the "CCCma environment", but using the specific code just
-# extracted from git, not something random on disk.
-
-# File to use under "$RUNPATH/PRODUCTION/${runid}/generic"
-# in setting up "env_setup_file" file under the same subdirectory
-# where the latter will be executed to setup the run environment.
-hst=${TRUE_HOST}
-
 # define hpfx run-logging dir
 HPFX_RUNLOG_DIR="/home/scrd104/public_html/canesm-run-logs"; export HPFX_RUNLOG_DIR
 
-#[ -s "$CCRNSRC/generic/env_setup_file" ] && bail "$CCRNSRC/generic/env_setup_file already exists!"
+########################################################################
+# Create environment file to be sourced by the user
 
-#if [ -s "$CCRNSRC/generic/raw_env_setup_file" ] ; then
-    echo "runid_env=${CANESM_RUNID} ; export runid_env" > $WRK_DIR/env_setup_file
-    echo "CUSTOM_ENV_FILE=$WRK_DIR/env_setup_file ; export CUSTOM_ENV_FILE" >> $WRK_DIR/env_setup_file
-    echo "CCRNSRC=$CCRNSRC ; export CCRNSRC" >> $WRK_DIR/env_setup_file
-    echo "WRK_DIR=$WRK_DIR ; export WRK_DIR" >> $WRK_DIR/env_setup_file
-    echo "HPFX_RUNLOG_DIR=${HPFX_RUNLOG_DIR} ; export HPFX_RUNLOG_DIR" >> $WRK_DIR/env_setup_file
-    echo "DIAGJOB_SFX=`date "+%j%H%M%S"`$$ ; export DIAGJOB_SFX" >> $WRK_DIR/env_setup_file
-    echo "CANESM_CMIP=$CANESM_CMIP ; export CANESM_CMIP" >> $WRK_DIR/env_setup_file
-    echo "CANESM_DFFSFX=${CANESM_DFFSFX}; export CANESM_DFFSFX" >> $WRK_DIR/env_setup_file
-    cat $CCRNSRC/generic/raw_env_setup_file >> $WRK_DIR/env_setup_file
-#    mv $WRK_DIR/env_setup_file $WRK_DIR
+echo "runid_env=${CANESM_RUNID} ; export runid_env" > $WRK_DIR/env_setup_file
+echo "CUSTOM_ENV_FILE=$WRK_DIR/env_setup_file ; export CUSTOM_ENV_FILE" >> $WRK_DIR/env_setup_file
+echo "CCRNSRC=$CCRNSRC ; export CCRNSRC" >> $WRK_DIR/env_setup_file
+echo "WRK_DIR=$WRK_DIR ; export WRK_DIR" >> $WRK_DIR/env_setup_file
+echo "HPFX_RUNLOG_DIR=${HPFX_RUNLOG_DIR} ; export HPFX_RUNLOG_DIR" >> $WRK_DIR/env_setup_file
+echo "DIAGJOB_SFX=`date "+%j%H%M%S"`$$ ; export DIAGJOB_SFX" >> $WRK_DIR/env_setup_file
+echo "CANESM_CMIP=$CANESM_CMIP ; export CANESM_CMIP" >> $WRK_DIR/env_setup_file
+echo "CANESM_DFFSFX=${CANESM_DFFSFX}; export CANESM_DFFSFX" >> $WRK_DIR/env_setup_file
+cat $CCRNSRC/generic/raw_env_setup_file >> $WRK_DIR/env_setup_file
 
-    # prepend local database to the master database
-    echo "export DATAPATH_DB=\"\$RUNID_ROOT/datapath_local.db:\$DATAPATH_DB\"" >> $WRK_DIR/env_setup_file
+# prepend local database to the master database
+echo "export DATAPATH_DB=\"\$RUNID_ROOT/datapath_local.db:\$DATAPATH_DB\"" >> $WRK_DIR/env_setup_file
 
-    # set TOPDOG=off by default
-    echo "export TOPDOG=off" >> $WRK_DIR/env_setup_file
+# set TOPDOG=off by default
+echo "export TOPDOG=off" >> $WRK_DIR/env_setup_file
 
-    ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
-
-#else
-#    bail "Expected $CCRNSRC/generic/raw_env_setup_file file is missing!"
-#fi
+ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
 
 ########################################################################
 # 7. Extract helpful scripts into the PRODUCTION dir
