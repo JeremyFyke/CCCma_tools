@@ -9,8 +9,8 @@ set -a
  runid="runid"; ncconv_exptab="cmip6_experiment.txt"
 
  crawork="crawork";
- username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
- lopgm="lopgm"; stime="10800"; memory1="50gb" 
+ username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}";
+ lopgm="lopgm"; stime="18000"; memory1="50gb"; nprocx="40";
 
 #  * ............................ Condef Parameters ............................
 
