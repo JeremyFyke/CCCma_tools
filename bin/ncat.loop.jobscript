@@ -2,9 +2,10 @@
 #PBS -S /bin/bash
 #PBS -q development
 #PBS -j oe
-#PBS -l walltime=04:00:00
+#PBS -l walltime=05:00:00
 #PBS -l select=1:ncpus=40:mem=50gb:res_image=eccc/eccc_all_ppp_ubuntu-18.04-amd64_latest
 set -e
+ncpus=40
 
 #================================
 # Source config file for this run
@@ -65,6 +66,9 @@ done
 #===================================================================================================
 # Loop over all (desired) cmor tables, putting the concatenation for each variable in the background
 #===================================================================================================
+# limit the number of queued/running background processes to 2*ncpus
+proc_limit=$((2 * ncpus))
+n_procs=0
 for ctab in $ctablist; do
     cd $dircmip6/$ctab
     # get variable list in the directory
@@ -73,9 +77,16 @@ for ctab in $ctablist; do
     # loop over all variables and do the concatenation
     for var in $varslist ; do
         (${CCRNSRC}/ncconv/bin/ncat.var $runid $ctab $var $ncout)&
+
+        # increment process count, waiting if we've reached the limit
+        n_procs=$((n_procs + 1))
+        if (( n_procs == proc_limit )); then
+            wait
+            n_procs=0
+        fi
     done
 done
 
+# Wait for all background processes to finish
 wait 
 echo "Concatenation done!"
-
