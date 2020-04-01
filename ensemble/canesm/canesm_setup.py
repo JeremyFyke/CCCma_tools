@@ -22,14 +22,16 @@ class CanESMsetup:
         git hash or git branch that will used to pull the code
     config :
         `AMIP` or `ESM`
-    runid:
+    runid :
         name of the run
+    repo :
+        repository address to clone from 
     user :
         User name on the machine where the job will be ran
     run_directory :
         Directory name where the code will be stored
     machine :
-        Name of the machine where the job is run, either `hare` or `brooks`
+        Name of the machine where the job is run
 
     Examples
     --------
@@ -46,11 +48,11 @@ class CanESMsetup:
     >>> esm.submit_job()
     """
 
-    def __init__(self, ver: str = '', config: str = '', runid: str = '',
+    def __init__(self, ver: str = '', config: str = '', runid: str = '', repo: str = '',
                  user: str = '', run_directory: str = '', machine: str = ''):
 
         # machine and user specifications
-        self.machine = machine  # 'hare', 'brooks'
+        self.machine = machine
         self.run_directory = run_directory  # directory where the code is installed
         self.user = user  # user name used for ssh connections
         self.gateway_conn = 'sci-eccc-in.science.gc.ca'
@@ -58,6 +60,7 @@ class CanESMsetup:
         # canesm run setup
         self.config = config
         self.ver = ver
+        self.repo = repo
         self.runid = runid
         self.start_time = 2003
         self.stop_time = 2008
@@ -218,7 +221,8 @@ class CanESMsetup:
             raise ValueError('version, config and runid must be specified before running')
 
         setup_str = self.get_setup_canesm_exec()
-        clone_str = setup_str + ' ver=' + self.ver + ' config=' + self.config + ' runid=' + self.runid
+        #clone_str = setup_str + ' ver=' + self.ver + ' config=' + self.config + ' runid=' + self.runid
+        clone_str = f"{setup_str} ver={self.ver} config={self.config} runid={self.runid} repo={self.repo}"
         clone_str = self._add_flags(clone_str)
         if srclnk is not None:
             clone_str += ' srclnk=' + srclnk
