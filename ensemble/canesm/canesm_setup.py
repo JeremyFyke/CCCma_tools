@@ -221,7 +221,6 @@ class CanESMsetup:
             raise ValueError('version, config and runid must be specified before running')
 
         setup_str = self.get_setup_canesm_exec()
-        #clone_str = setup_str + ' ver=' + self.ver + ' config=' + self.config + ' runid=' + self.runid
         clone_str = f"{setup_str} ver={self.ver} config={self.config} runid={self.runid} repo={self.repo}"
         clone_str = self._add_flags(clone_str)
         if srclnk is not None:
