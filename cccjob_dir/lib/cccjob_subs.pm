@@ -768,6 +768,8 @@ sub format_vlist {
     $vval = sprintf "%5d",    $vval if $vname eq "jlatpr";
     $vval = sprintf "%5d",    $vval if $vname eq "icsw";
     $vval = sprintf "%5d",    $vval if $vname eq "iclw";
+    $vval = sprintf "%5d",    $vval if $vname eq "ishf";
+    $vval = sprintf "%5d",    $vval if $vname eq "isst";
     $vval = sprintf "%5d",    $vval if $vname eq "iepr";
     $vval = sprintf "%5d",    $vval if $vname eq "istr";
     $vval = sprintf "%5d",    $vval if $vname eq "isoc";
