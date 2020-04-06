@@ -29,6 +29,8 @@ class CanESMensemble:
         `AMIP` or `ESM`
     runid
         name of the run
+    repo
+        the repository address to clone from
     user
         User name on the machine where the job will be ran
     run_directory
@@ -71,7 +73,7 @@ class CanESMensemble:
     >>> esm.setup_ensemble()
     """
 
-    def __init__(self, ver: str, config: str, runid: str,
+    def __init__(self, ver: str, config: str, runid: str, repo: str,
                  user: str, run_directory: Union[str, List[str]], machine: str,
                  gateway_conn: str = 'sci-eccc-in.science.gc.ca'):
 
@@ -85,6 +87,7 @@ class CanESMensemble:
         self.config = config
         self.ver = ver
         self.runid = runid
+        self.repo = repo
         self.start_time = None
         self.stop_time = None
         self.tapeload = False
@@ -157,6 +160,10 @@ class CanESMensemble:
         """
         opt = yaml.load(open(config_file, 'r'), Loader=yaml.SafeLoader)
 
+        # add default repo value, if not provided
+        if not 'repo' in opt.keys():
+            opt['repo'] = 'git@gitlab.science.gc.ca:CanESM/CanESM5.git'
+
         # setup options from table if available
         if 'config_table' in opt.keys():
             runs = read_table(table_path(opt['config_table'], config_file))
@@ -173,7 +180,7 @@ class CanESMensemble:
                 else:
                     opt[key] = runs[key]
 
-        ens = cls(ver=opt['ver'], config=opt['config'], runid=opt['runid'],
+        ens = cls(ver=opt['ver'], config=opt['config'], runid=opt['runid'], repo=opt['repo'],
                   user=opt['user'], run_directory=opt['run_directory'], machine=opt['machine'])
 
         for var in opt.keys():
@@ -281,7 +288,7 @@ class CanESMensemble:
         runid = self.job_runid(job_num)
         job_folder = os.path.join(self.run_directory[job_num], runid)
 
-        job = CanESMsetup(ver=self.ver, config=self.config, runid=runid,
+        job = CanESMsetup(ver=self.ver, config=self.config, runid=runid, repo=self.repo,
                           user=self.user, run_directory=job_folder, machine=self.machine)
 
         job.gateway_conn = self.gateway_conn
