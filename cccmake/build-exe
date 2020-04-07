@@ -460,7 +460,7 @@ if [ x$this_mach = "xbanting" -o x$this_mach = "xdaley" ]; then
 	export FOR_IGNORE_EXCEPTIONS=true
       fi
       if [ $build_agcm -eq 1 ] ; then
-        # module load cray-netcdf
+        module load craype-x86-skylake # load craype-x86-skylake when compiling CanAM
 	module unload cray-libsci # unload libsci which is in conflict with -mkl
       fi
 
