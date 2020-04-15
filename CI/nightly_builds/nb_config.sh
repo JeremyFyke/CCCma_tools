@@ -3,6 +3,7 @@
 #============================
 # Storage directory locations
 #============================
+export RUNPATH=/space/hall3/sitestore/eccc/crd/ccrn/users/$(whoami)
 export NB_STRG_DIR=${RUNPATH}/pycmor_nightly_build  # Storage directory for ALL builds
 export BLD_DIR=${NB_STRG_DIR}/$(date +%Y-%m-%d)     # Build specific storage directory
 export NB_SCRPT_DIR=CI/nightly_builds               # Location of nighlty build scripts, with in the ncconv repo
