@@ -12,7 +12,7 @@ export NB_SCRPT_DIR=CI/nightly_builds               # Location of nighlty build 
 #=============
 # git settings
 #=============
-export NB_BRANCH=ci-env-fix
+export NB_BRANCH=nightly-builds  
 export NCCONV_REPO=git@gitlab.science.gc.ca:CanESM/ncconv.git               # Remote origin to push to
 
 #==================
