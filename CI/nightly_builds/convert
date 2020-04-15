@@ -55,6 +55,7 @@ mkdir $BLD_DIR
 pycmor/config-pycmor
 cd netcdfconv
 source path_export.sh
+source /home/scrd101/generic/sc_cccma_setup_profile # needed to set up jobctl commands
 cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/callcp.sh .
 cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/query_esgf .
 
@@ -76,7 +77,7 @@ TABGRP_OPTS1="--check_deltas --no_exclusions -L"
 TABGRP_OPTS2="$TABGRP_OPTS1 --update_hashes"
 for conversion in $CONVERT_LST; do
     # parse conversion specs
-    vars=(`echo $conversion | tr ":" " "`)
+    vars=( $(echo $conversion | tr ":" " ") )
     runid=${vars[0]}
     chunk=${vars[1]}  
     user=${vars[2]} 
@@ -85,8 +86,8 @@ for conversion in $CONVERT_LST; do
     
     # submit job
     echo "LAUNCHING CONVERSION ON ${user}'s $runid $chunk DATA!"
-    ARGLST="WRK_DIR=`pwd`,runid=$runid,user=$user,chunk=$chunk,TABGRP_OPTS1=$TABGRP_OPTS1,TABGRP_OPTS2=$TABGRP_OPTS2"
-    jobid=`jobsub -c $HDNODE --cwd callcp.sh -- -v "$ARGLST" -N $jobname -o $otp_f`
+    ARGLST="WRK_DIR=$(pwd),runid=$runid,user=$user,chunk=$chunk,TABGRP_OPTS1=$TABGRP_OPTS1,TABGRP_OPTS2=$TABGRP_OPTS2"
+    jobid=$(jobsub -c $HDNODE --cwd callcp.sh -- -v "$ARGLST" -N $jobname -o $otp_f)
     
     # since we are writing hashes to a single file.. these must be serial. Monitor the job
     until [ "$jobrunning" == "0" ]; do
@@ -113,10 +114,11 @@ done
 STRD_WRK_DIR=${BLD_DIR}/work_dir
 LNKD_OUTPUT_DIR=`echo ${NB_STRG_DIR##*/}`
 mkdir $STRD_WRK_DIR
-files=`ls | grep -v "\<input\>" | grep -v "$LNKD_OUTPUT_DIR"`   # ignore input dir and linked output directory
+files=$(ls | grep -v "\<input\>" | grep -v "$LNKD_OUTPUT_DIR")   # ignore input dir and linked output directory
 for f in $files; do
     cp -rL $f ${STRD_WRK_DIR}/
 done
+exit 1
 
 # commit/push any changes in "frozen" status
 if [ ! -z "$updated_vars" ]; then
