@@ -3,6 +3,7 @@
 #============================
 # Storage directory locations
 #============================
+export HDNODE=ppp3
 export RUNPATH=/space/hall3/sitestore/eccc/crd/ccrn/users/$(whoami)
 export NB_STRG_DIR=${RUNPATH}/pycmor_nightly_build  # Storage directory for ALL builds
 export BLD_DIR=${NB_STRG_DIR}/$(date +%Y-%m-%d)     # Build specific storage directory
