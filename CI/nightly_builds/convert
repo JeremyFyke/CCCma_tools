@@ -120,7 +120,6 @@ files=$(ls | grep -v "\<input\>" | grep -v "$LNKD_OUTPUT_DIR")   # ignore input 
 for f in $files; do
     cp -rL $f ${STRD_WRK_DIR}/
 done
-exit 1
 
 # commit/push any changes in "frozen" status
 if [ ! -z "$updated_vars" ]; then
