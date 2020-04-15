@@ -65,6 +65,9 @@ cp -rf variable_tables ${BLD_DIR}/
 cd -
 
 # update published list to reflect what variables are on the ESGF server
+echo $(pwd)
+echo $(ls)
+echo $(type query_esgf)
 HASH_FILE=${NCCONV_DIR}/${NB_SCRPT_DIR}/var_hashes.json
 updated_vars=$(query_esgf -q -u -f $HASH_FILE)
 
