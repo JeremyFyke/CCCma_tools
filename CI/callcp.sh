@@ -23,7 +23,8 @@ outpath='.'                                 # output location of netcdf files pr
 version='continuous-integration'
 
 # Set up additional environment considerations
-export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
+source /home/scrd101/generic/sc_cccma_setup_profile     # necessary for many optional decks
+export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db    # update DATAPATH_DB to point to the database for the desired run
 
 cmor_table='Amon'
 pycmor.py -L -m $nemo_mask -r $runid -t $cmor_table -d $vtabdir -k $chunk -o $outpath -v $version -c 'tas pr'
