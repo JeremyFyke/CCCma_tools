@@ -24,8 +24,9 @@ export PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:$PATH
 source activate py2_cmor_v1
 
 cd $WRK_DIR
-. path_export.sh
-. ${NCCONV_DIR}/CI/nightly_builds/nb_config.sh
+source path_export.sh                                       # get required pycmor variables
+source /home/scrd101/generic/sc_cccma_setup_profile         # bring in cccma environment (required for optional decks and access)
+source ${NCCONV_DIR}/CI/nightly_builds/nb_config.sh         # get nightly build configs specifically
 echo "Converting data for ${user}'s $runid, chunk: $chunk"
 
 # set other pertinent vars
