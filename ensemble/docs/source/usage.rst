@@ -10,15 +10,16 @@ Using canesm-ensemble on the Science network
 ********************************************
 
 canesm-ensemble is available on the science network by activating the
-``canesm-ensemble`` conda environment. From one of the ``gpsc-vis``, or ``ppp`` machines
+``py3_ensemble-cli_v2`` conda environment, which is part of the CCCma wide
+``conda`` install, described `here <https://gitlab.science.gc.ca/CanESM/Python_Envs>`_.
+Specifically, to activate this environment run
 
 .. code-block:: bash
 
-   $ export PATH="/home/rlr001/miniconda/bin:$PATH"
-   $ source activate /home/scrd108/.conda/envs/canesm-ensemble
+   $ export PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:$PATH" # if this conda isn't on your PATH
+   $ source activate py3_ensemble-cli_v2
 
-You are now ready to go. Older tagged version of the software are also available
-by activating environments with the name ``canesm-ensemble-$GIT_TAG``
+You are now ready to go. 
 
 Using canesm-ensemble from your laptop
 **************************************
