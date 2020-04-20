@@ -16,7 +16,7 @@ Specifically, to activate this environment run
 
 .. code-block:: bash
 
-   $ export PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:$PATH" # if this conda isn't on your PATH
+   $ export PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:$PATH # if this conda isn't on your PATH
    $ source activate py3_ensemble-cli_v2
 
 You are now ready to go. 
