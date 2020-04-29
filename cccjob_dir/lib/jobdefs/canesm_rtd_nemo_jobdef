@@ -93,16 +93,15 @@ cat > Execute_Script <<'end_of_script'
   fi
 
 # Get the RTD executables
-  # Access the physical rtd executable
 
   [ -z "$nemo_physical_rtd_exe" ] && bail "nemo_physical_rtd_exe is not defined."
-  [ -s "$nemo_physical_rtd_exe" ] || cp ${CCRNSRC}/executables/${nemo_physical_rtd_exe} .
+  cp ${CCRNSRC}/executables/${nemo_physical_rtd_exe} .
 
   [ -z "$nemo_ice_rtd_exe" ] && bail "ice_rtd_exe is not defined."
-  [ -s "$nemo_ice_rtd_exe" ] || cp ${CCRNSRC}/executables/${nemo_ice_rtd_exe} .
+  cp ${CCRNSRC}/executables/${nemo_ice_rtd_exe} .
 
   [ -z "$nemo_carbon_rtd_exe" ] && bail "nemo_carbon_rtd_exe is not defined."
-  [ -s "$nemo_carbon_rtd_exe" ] || access ${CCRNSRC}/executables/${nemo_carbon_rtd_exe} .
+  cp ${CCRNSRC}/executables/${nemo_carbon_rtd_exe} .
 
   ######## Compute the rt diagnostics #######
 
