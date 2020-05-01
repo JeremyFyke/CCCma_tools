@@ -180,6 +180,10 @@ for ctab in $ctablist; do
       done
 
       #-----------------------------------------
+      #ensure start_time and stop_time are 4 digits
+      start_time=${start_time%m*}
+      stop_time=${stop_time%m*}
+
       yrbeg=$(ls ${fnamtype}*.nc|head -1|cut -d_ -f7|cut -d\- -f1|cut -c1-4)
       if [[ $yrbeg -le $start_time ]]; then
         ### in case of a run extended, a new range of start_time:stpo_time has been specified in the cmip6_experiment.txt, and user only asded to concatenate the new chunk of data only
