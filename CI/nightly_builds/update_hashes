@@ -11,7 +11,7 @@ BLD_HASH_FILE=netcdfconv/var_hashes.json
 STRD_HASH_FILE=$NB_SCRPT_DIR/var_hashes.json
 
 # get most recent commit incase previous stages/jobs pushed updates
-git checkout $NB_BRANCH ; git pull --ff-only        
+#git checkout $NB_BRANCH ; git pull --ff-only        
 
 # check for differences
 diff $BLD_HASH_FILE $STRD_HASH_FILE >> /dev/null 2>&1 && differences=0 || differences=1
@@ -41,10 +41,10 @@ if [ "$differences" -eq "1" ]; then
     done
 
     # update file/commit/push
-    cp -f $BLD_HASH_FILE $STRD_HASH_FILE
-    git add $STRD_HASH_FILE
-    git commit -m "Updated stored/unfrozen hashes for $updates"
-    git push $NCCONV_REPO HEAD:$NB_BRANCH
+#    cp -f $BLD_HASH_FILE $STRD_HASH_FILE
+#    git add $STRD_HASH_FILE
+#    git commit -m "Updated stored/unfrozen hashes for $updates"
+#    git push $NCCONV_REPO HEAD:$NB_BRANCH
 else
     echo "No hash updates noted"
 fi
