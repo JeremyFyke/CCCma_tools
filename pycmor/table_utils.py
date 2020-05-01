@@ -23,6 +23,7 @@ import traceback
 import subprocess
 import datetime
 import cftime
+import itertools
 import xarray as xr
 import cmor
 import compliance_checks as cc
@@ -259,7 +260,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             os.remove(amor.logfile)  # remove previous amor.py logfile if it exists
         elif rename_previous_logfile:
             filestat = os.stat(amor.logfile)
-            #ts = filestat.st_mtime # UTC
             ts = filestat.st_ctime # local time
             shutil.move(amor.logfile,"{}_{}".format(amor.logfile,
                             datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S')))
@@ -291,59 +291,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
     if '_metadata_' in tab_dat:
         tab_dat.pop('_metadata_')
 
-    # Find out if any variables in the CMOR table are requested on AGCM model levels.
-    vars_on_AGCM_model_levels = []
-    for var, row in sorted( tab_dat.iteritems() ):
-        if any([levtype in row['dimensions'] for levtype in amor.MODEL_LEVELS_REQ]):
-            # If one of the variable dimensions is a level type that is listed in
-            # amor.MODEL_LEVELS_REQ, this means that the variable is requested on
-            # AGCM model levels. Make a list of these variables.
-            vars_on_AGCM_model_levels.append(var)
-    # vars_on_AGCM_model_levels is now a list containing the CMOR variable names of
-    # all variables in the CMOR table that are requested on AGCM model levels.
-    row_ps = {}
-    var_ps = 'ps'
-    if len(vars_on_AGCM_model_levels) > 0:            
-        # Variables on AGCM model levels require corresponding surface pressure values to go in
-        # the CMOR-ized output netcdf file in addition to the actual variable being converted.
-        # If there is one or more of these variables then we need to get the info on surface
-        # pressure from the table so that the ccc file containing surface pressure can be
-        # made available for loading by amor.py when processing these variables.
-        rows = [row for var,row in tab_dat.iteritems() if row['CMOR Name'] == var_ps]
-        if len(rows) == 0:
-            err_str = 'Surface pressure not found for AGCM model levels output in table={}'.format(cmor_table)
-            raise Exception(err_str)
-        elif len(rows) > 1:
-            err_str = 'More than one surface pressure was found for AGCM model levels output in table={}'.format(cmor_table)
-            raise Exception(err_str)
-        row_ps = copy.deepcopy(rows[0])
-        del rows
-        # row_ps is now a dict containing the surface pressure row of the CMOR table.
-        
-        # Now we add some info to row_ps to control behaviour of this variable in the
-        # loop over variables below.
-        # Change suffix of optdeck output file so that resulting filename is the same
-        # as if no optdeck was used. This allows the machinery to work the same whether
-        # or not an optdeck is used.
-        assert 'optdeck output suffix' not in row_ps
-        row_ps['optdeck output suffix'] = var_ps 
-        # Rename file4cmor by adding a suffix to it. The purpose of this is to
-        # unambiguously identify the surface pressure file used in model levels files.
-        # It ensures that it won't have the same name as the file used when converting
-        # surface pressure to netcdf. Although there is probably no issue there (if
-        # it's surface pressure from the same CMOR table then it should be the same)
-        # I'd rather avoid the possibility of one overwriting the other. And this
-        # ensures the surface pressure file won't get moved by the cleanup that follows
-        # conversion.
-        assert 'file4cmor suffix' not in row_ps
-        row_ps['file4cmor suffix'] = '_for_AGCM_ML'
-        # Tell the loop over variables to not create a CMOR-ized netcdf file for this
-        # surface pressure variable. We skip CMORizing because all we need is the
-        # optdeck output file (or link to the file, if there's no optdeck) so that
-        # agcm_to_cmor() can find the surface pressure data.
-        assert 'skip CMORize' not in row_ps
-        row_ps['skip CMORize'] = True # don't make a CMOR-ized netcdf file
-
     # -- if given, limit the table data to variables in cmorvars (that exist in this table),
     #       else consider entire table
     if cmorvars:
@@ -362,11 +309,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                                 cmor_table)
         print(in_table_str)
         pycmor_logfile.write("{}\n".format(in_table_str))
-        
-        # After truncating the list of variables, check to see if we are still trying
-        # to convert any variables on AGCM model levels.
-        if not any([var in vars_on_AGCM_model_levels for var in tab_dat]):
-            row_ps = {}
 
     # -- check for variable exclusion for this runid
     if not no_exclusions:
@@ -389,25 +331,49 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         tmp_str += ", regardless of exclusions listed in experiment/variable tables.\n\n"
         pycmor_logfile.write(tmp_str)
 
-    # Load the retracted variable tables
+    # -- Load the retracted variable tables
     if production:
         retracted_df = load_retracted_variables( basefile = retracted_basefile, fnames = retracted_addfiles )
+
+    # -- Find out if any variables requested are requested on AGCM model levels,
+    #    and keep track of them in a list
+    vars_on_AGCM_model_levels = []
+    for var, row in sorted( tab_dat.iteritems() ):
+        if any([levtype in row['dimensions'] for levtype in amor.MODEL_LEVELS_REQ]):
+            vars_on_AGCM_model_levels.append(var)
+
+    # -- If any vars are requested on AGCM model levels, we must create a preprocessed surface air pressure file first,
+    #    store info for this preprocessing
+    if vars_on_AGCM_model_levels:
+        surf_pres_varname = 'ps'
+        try:
+            surf_pres_row = tab_dat[surf_pres_varname]
+        except KeyError:
+            err_str  = "There are some variables in {} that have been requested on AGCM model levels, ".format(cmor_table)
+            err_str += "yet there is no surface air pressure in this table! "
+            raise Exception(err_str)
+
+        # set a specific filename such that the preprocessed optional deck output can be used in other conversions
+        surf_pres_row['optdeck output suffix'] = surf_pres_varname
+        surf_pres_row['file4cmor suffix'] = '_for_AGCM_ML'
+
+        # the preprocessed file doesn't need to be cmorized
+        surf_pres_row['skip CMORize'] = True
 
     #===============
     # Variable loop
     #===============
     num_vars_to_convert = len(tab_dat)
+    convert_rows = sorted(tab_dat.iteritems())
     print("Attempting to convert {} variables from CMOR table {}".format(num_vars_to_convert, cmor_table))
 
-    #for var, row in sorted( tab_dat.iteritems() ):    
-    convert_rows = [(var,row) for var, row in sorted( tab_dat.iteritems() )]
-    if len(row_ps) > 0:
-        # Add surface pressure to list of variables for conversion.
-        # It needs to be first in the loop so that it's available for subsequent
-        # use by other variables in the table.
-        convert_rows = [(var_ps, row_ps)] + convert_rows
-    for var, row in convert_rows:
+    # -- before looping, add any additional vars that need to be converted/preprocessed before 
+    #    converting the remaining
+    if vars_on_AGCM_model_levels:
+        # surface air pressure must be converted first to be used in other conversions
+        convert_rows = [(surf_pres_varname, surf_pres_row)] + convert_rows
 
+    for var, row in convert_rows:
         #==================
         # Variable Preamble
         #==================
@@ -532,11 +498,10 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         pfx         = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
         diagfiles   = diagfile.split(" ")
         optdeck     = row['CCCma optional deck'].strip() if row['CCCma optional deck'] else None # The CCCma deck
-        out         ='derived'           # Output suffix
-
+        out         ='derived'           # Standard output suffix
 
         if optdeck:
-            
+            # overwrite the output suffix if desired (typically ONLY done for surface air pressure)
             if 'optdeck output suffix' in row:
                 out = row['optdeck output suffix']
         
@@ -566,7 +531,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             # After CMIP6 the following line should be deleted and replaced with # if conv_realm == 'ocean': file4cmor += ".nc"
             if conv_realm == 'ocean': file4cmor = pycmor_to_deprecate.detect_nc_or_not(file4cmor)
 
-
             result = access_file(file4cmor)
             if result == 1:
                 # The file was not accessed successfully.
@@ -578,14 +542,14 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                 continue
         
         if 'file4cmor suffix' in row:
-            # rename the output file
+            # rename the output file (typically used to create intermediate files to be used in future conversions)
             assert os.path.exists(file4cmor)
             file4cmor_old = file4cmor
             file4cmor_new = file4cmor + row['file4cmor suffix']
             os.system('mv {} {}'.format(file4cmor_old, file4cmor_new))
             file4cmor = file4cmor_new
         if 'skip CMORize' in row:
-            # Skip ahead to next variable
+            # file is being used for future conversions
             attpt_conv  -= 1
             continue
 
