@@ -307,7 +307,8 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         # Variables on AGCM model levels require corresponding surface pressure values to go in
         # the CMOR-ized output netcdf file in addition to the actual variable being converted.
         # If there is one or more of these variables then we need to get the info on surface
-        # pressure from the table so that the ccc file
+        # pressure from the table so that the ccc file containing surface pressure can be
+        # made available for loading by amor.py when processing these variables.
         rows = [row for var,row in tab_dat.iteritems() if row['CMOR Name'] == var_ps]
         if len(rows) == 0:
             err_str = 'Surface pressure not found for AGCM model levels output in table={}'.format(cmor_table)
@@ -315,7 +316,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         elif len(rows) > 1:
             err_str = 'More than one surface pressure was found for AGCM model levels output in table={}'.format(cmor_table)
             raise Exception(err_str)
-        row_ps = rows[0]
+        row_ps = copy.deepcopy(rows[0])
         del rows
         # row_ps is now a dict containing the surface pressure row of the CMOR table.
         
@@ -585,6 +586,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             file4cmor = file4cmor_new
         if 'skip CMORize' in row:
             # Skip ahead to next variable
+            attpt_conv  -= 1
             continue
 
         #===============
