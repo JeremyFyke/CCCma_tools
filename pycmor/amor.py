@@ -833,8 +833,9 @@ def load_ccc(
     ):
     '''
     Load ccc file (a data file in CCCma binary format).
-    Make some decisions about the meaning of its contents. Since ccc files have
-    almost no metadata, this requires bringing in some external info.
+    Makes some decisions about the meaning of the ccc file contents. 
+    Since ccc files have almost no metadata, this requires bringing 
+    in some external info.
     
     Parameters
     ----------
@@ -872,7 +873,7 @@ def load_ccc(
     # To subset times, set subset_times = array of indices to retain from 
     # time grid
     subset_times = None    # retain all times in the input file
-    subset_times = np.arange(0,3)
+    #subset_times = np.arange(0,3)
     #subset_times = np.arange(1,4)  
 
 
