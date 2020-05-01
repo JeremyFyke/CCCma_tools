@@ -41,8 +41,8 @@ IFS='|' read -ra RUNID_ENTRY_ARRAY <<< "$RUNID_ENTRY"
 START_STOP_ENTRY=${RUNID_ENTRY_ARRAY[$START_STOP_IND]}
 start_time=${START_STOP_ENTRY%%:*}
 stop_time=${START_STOP_ENTRY##*:}
-export start_time=$( echo $start_time | awk '{$1=$1;print}' )
-export stop_time=$( echo $stop_time | awk '{$1=$1;print}' )
+export start_time=$( echo $start_time|cut -c1-4 | awk '{$1=$1;print}' )
+export stop_time=$( echo $stop_time |cut -c1-4| awk '{$1=$1;print}' )
 
 #========================================
 # Determine list of tables to concatenate
