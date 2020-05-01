@@ -5,9 +5,9 @@ then use the CMOR python API to convert these to CF-compliant netcdf files.
 The AGCM time series files are assumed to be in CCCma binary format, referred
 to here as "ccc format".
 
-To read ccc format (CCCma binary format) the module relies on the cccma_py 
-module created by Bill Bird as part of cview. To make the cccma_py module 
-available on ppp, I simply copied the binary on my laptop to ppp. At some point 
+To read ccc format the module relies on the cccma_py module created by Bill
+Bird as part of cview. This module was made available on ppp (science network)
+by simply copying the binary from my (James's) laptop to ppp. At some point 
 the ncconv repo should be updated to include the source code for cccma_py, 
 which Bill Bird sent to me in Jan 2019. 
 
@@ -78,14 +78,14 @@ MODEL_LEVELS_REQ = ['alevel', 'alevhalf']
 # Info on model characteristics needed by agcm_to_cmor().
 # At some point would be good to import this info from some other location, 
 # e.g. some central place in the CanESM5 repo that gives model characteristics.
-# For now store it here. (4feb.19)
+# For now store it here. (4 Feb 2019)
 # Note, in the CMIP6 json tables, the file CMIP6_CV.json contains info about
 # the model.
 D_MODEL = {
     'CanESM5'   : {
         # Model resolution
         'resolution'    : {
-            'delt'          : 900.,  # AGCM timestep, in seconds
+            'delt'          : 900.,  # AGCM timestep, units: seconds
             'nlon'          : 128,   # no. of longitudes
             'nlat'          : 64,    # no. of latitudes
             'spectral res'  : 'T63',
@@ -104,8 +104,12 @@ D_MODEL = {
           h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
             ''',
             'alevel units'  : '1',
-            # p_min = lowest pressure (units: hPa) that the model can provide
-            'p_min'         : 1., 
+            # The parameters 'coord', 'lay', 'plid' are specified in the AGCM
+            # jobfile.
+            'coord'         : 'ET15',
+            'lay'           : 2,
+            'plid'          : 50., # units: Pa
+            'pref'          : 1.0132000e5, # units: Pa
             # d_levs_req2out specifies what are the actual type of model
             # levels. This is used to map requested levels to actual levels.
             'd_levs_req2out' : {
@@ -208,6 +212,11 @@ def file_size_str(filepath):
     a *= tu[0]
     sa = str('%.3g' % a)
     return sa + ' ' + su
+
+def is1D(a):
+    '''Return True if input is a 1D array.'''
+    return np.prod(a.shape) == np.max(a.shape)
+
 ###############################################################################
 # Functions dealing with grids
 def make_fake_grid(n, amin, amax):
@@ -593,6 +602,185 @@ def get_requested_levels(d_json):
                 d_levs_req[gn]['bnds'] = levs_req_bnds
 
     return d_levs_req  
+
+def coordab(lev, coord, plid, pref):
+    '''
+    Calculate A,B level coefficients as done in CanAM (AGCM component of CanESM).
+    Follows subroutine COORDAB:
+        https://gitlab.science.gc.ca/CanESM/CanDIAG/blob/develop_canesm/lssub/comm/gen/coordab.f
+    These are the coefficients used to determine the pressure on model levels
+    according to:
+        p = ap + b*ps
+    where
+        p = pressure on model level
+        ps = instantaneous surface pressure
+    Here A = ap, B = b; the ap,b notation is used in the CMIP6 json files
+    and appears in the metadata of the output CMOR-ized netcdf files.
+
+    The AGCM uses a hybrid vertical coordinate following Laprise & Girard 1990
+    (von Salzen et al. 2013; Scinocca et al. 2008; Beagley et al. 1997), for
+    which pressure on model levels is:
+        p = p0*eta + (ps - p0)*[ (eta - eta_T) / (1 - eta_T) ]**1.5
+    where
+        ps = instantaneous surface pressure
+        p0 = reference pressure
+        eta = vertical coordinate value
+        eta_T = p_T / p0, where p_T is a minimum pressure value
+    (This follows the notation of Beagley etal 1997, Section 2, first paragraph.)
+    From this equation, by inspection the level coefficients are:
+        B = ( (eta - eta_T) / (1. - eta_T) )**power
+        A = p0*(eta - B)
+        
+    Parameters
+    ----------
+    lev : numpy array
+        Array (of floats) giving eta values of the model levels.
+        Can be in order of ascending or descending altitude.
+        Example: 
+            lev = array([ 0.995, 0.986, ... ])
+        In COORDAB this is the ETA input array.
+    coord: str
+        Specifies the type of vertical coordinate, e.g. 'ET15'.
+        This parameter appears in the AGCM basefile:
+                coord=" ET15"     ;
+        In COORDAB this is the ICOORD input parameter.
+    plid : float or int
+        Minimum pressure, a constant.
+        Must be in same units as pref.
+        This parameter appears in the AGCM basefile:
+                plid="      50.0";
+        In the notation of Beagley et al. 1997, this is the p_T parameter.
+        In COORDAB this is the PTOIT parameter.
+    pref : float or int
+        Reference pressure, a constant.
+        Must be in same units as plid.
+        In the notation of Beagley et al. 1997, this is the p0 parameter.
+        In COORDAB this is the P0 parameter, and it's hard coded:
+            PARAMETER(P0=101320.E0)
+        Here in this python function it's an input parameter because that's
+        conceptually clearer (the input includes all parameters that
+        affect the result) and because it needs to have the same
+        units as plid (which is an input parameter).
+     
+    Returns
+    -------
+    ap, b : numpy arrays
+        Each is an array (of floats), same shape as input array 'lev'.
+        These allow calculation of pressure on model levels according to:
+            p = ap + b*ps
+        where
+            p = pressure on model level
+            ps = instantaneous surface pressure
+    '''
+    coord = coord.strip() 
+    if coord == 'ET15':
+        # This is the case ICOORD.EQ.NC4TO8("ET15") in COORDAB
+        power = 1.5
+    else:
+        raise Exception('Unknown AGCM vertical coordinate type: {}'.format(coord))
+        
+    plid = float(plid)
+    pref = float(pref)
+    assert plid < pref, 'AGCM reference lid pressure should be less than reference surface pressure'
+
+    eta, p_T, p0 = lev, plid, pref # use notation of Beagley et al. 1997
+    
+    eta_T = p_T/p0 # in COORDAB this is the ETOIT parameter
+    b = ( (eta - eta_T) / (1. - eta_T) )**power
+    ap = p0*(eta - b)
+    return ap, b
+
+def get_lev_bnds(lev, lay, plid, pref, levb=None):
+    '''
+    Determine vertical level bounds, following the method used in subroutine BASCALX,
+        https://gitlab.science.gc.ca/CanESM/CanAM/blob/develop_canesm/lssub/model/agcm/gcm18/modl/bascalx.f
+    to determine the location of layer bases.
+
+    Parameters
+    ----------
+    lev : numpy array
+        Array (of floats) giving eta values of the model levels.
+        Can be in order of ascending or descending altitude.
+        Example: 
+            lev = array([ 0.995, 0.986, ... ])
+        In BASCALX this is the SG (or SH) input variable.
+    lay : str
+        Specifies the layering scheme.
+        This parameter appears in the AGCM basefile:
+                lay="    2"     ;
+        In BASCALX this is the LAY input parameter and its meaning is
+        described (en francais) in the comments there.
+    plid : float or int
+        Minimum pressure, a constant.
+        Must be in same units as pref.
+        See docstring in coordab() function for info on this parameter.
+    pref : float or int
+        Reference pressure, a constant.
+        Must be in same units as plid.
+        See docstring in coordab() function for info on this parameter.
+    levb : numpy array
+        Array (of floats) giving eta values.
+        Required for layering schemes requiring both level bases
+        and middles.
+        In BASCALX this is the SGB (or SHB) input variable.
+
+    Note, plid & pref are not used in BASCALX but are needed here to set
+    the full lev_bnds array correctly.
+
+    Returns
+    -------
+    lev_bnds : numpy array
+        Array (of floats) giving eta values of the model level bounds.
+        Array shape is (n,2) where n = len(lev).
+        Example:
+            lev_bnds = array([[ 1.        , 0.99048978 ],
+                              [ 0.99048978, 0.97897497 ],
+                              [ 0.97897497, 0.96497461]
+                              ... ]])
+        Note the repeated values: lev_bnds[m,1] == lev_bnds[m+1,0].
+        This is the required format of bounds arrays for CMOR-ized
+        netcdf files.
+    '''
+    assert is1D(lev), 'Input must be a 1D array'
+    n = len(lev) # NOMBRE DE COUCHES
+
+    plid = float(plid)
+    pref = float(pref)
+    p_T, p0 = plid, pref # use notation of Beagley et al. 1997
+    eta_T = p_T/p0
+    
+    b = np.ones(n+1)
+    b.fill(np.nan)
+    if   np.all( np.diff(lev) < 0 ):
+        # Levels are ordered from lowest altitude to highest altitude.
+        # E.g. 0.995, 0.986, 0.972, ...
+        b[0]  = 1.
+        b[-1] = eta_T
+    elif np.all( np.diff(lev) > 0 ):
+        # Levels are ordered from highest altitude to lowest altitude.
+        # E.g. 0.00102, 0.00265, 0.00612, ...
+        b[0]  = eta_T
+        b[-1] = 1.
+    else:
+        raise Exception('Inconsistent direction of model levels array')
+    # Set level bounds following the logic in BASCALX based on the AGCM's
+    # LAY parameter.
+    if lay == 2:
+        # Use geometric mean, as used in BASCALX to determine location of
+        # layer bases.
+        b[1:-1] = np.sqrt( lev[:-1]*lev[1:] )
+    else:
+        # Add other LAY values as needed.
+        # If adding other cases, be aware that input array 'lev' can be
+        # ordered in either direction (ascending or descending altitude).
+        raise Exception('Unknown value of LAY parameter for AGCM: {}'.format(lay))
+    lev_bnds = np.ones((n,2))
+    lev_bnds.fill(np.nan)
+    lev_bnds[:,0] = b[:-1]
+    lev_bnds[:,1] = b[1:]
+    assert not np.any(np.isnan(lev_bnds)), 'Unset values in lev_bnds' # ensure all values were explicity set
+    return lev_bnds
+
 ###############################################################################
 # Functions for displaying info
 def show_field_info(dv, show_msg=True):
@@ -684,8 +872,9 @@ def load_ccc(
     # To subset times, set subset_times = array of indices to retain from 
     # time grid
     subset_times = None    # retain all times in the input file
-    subset_times = np.arange(0,3)  
+    subset_times = np.arange(0,3)
     #subset_times = np.arange(1,4)  
+
 
     ###########################################################################
     if True: 
@@ -750,8 +939,9 @@ def load_ccc(
     # but its 'levels' array will be empty.
     
     # Identify the model. This is used to define model characteristics such as
-    # spatial resolution and timestep.
-    model = d_user_f['source_id']
+    # spatial resolution and timestep. This is the source_id parameter in the
+    # CMIP6 json files.
+    model = d_user_f['source_id'] # e.g. 'CanESM5'
     if not production:
         # A non-official run can have a source_id like CanESM5-${runid}.
         # Assume that the model characteristics are those of CanESM5
@@ -785,7 +975,7 @@ def load_ccc(
     filename = cccts
     filepath = os.path.join(dirpath, filename)
     ###########################################################################
-    # copied from /usr/local/cview2015/cccma/filereader.py:
+    # Copied from /usr/local/cview2015/cccma/filereader.py:
 
     #09/20/2010 - This variable controls whether superlabels should always override the regular field name.
     #          It is passed on to the binary file reader when the file is opened.
@@ -986,7 +1176,7 @@ def load_ccc(
         # year zero, set model_year_offset = 4000.
         model_year_offset = 5200
 
-    test0 = True
+    test0 = not True
 
     ###########################################################################    
     # Loop over variables in the file. 
@@ -1042,6 +1232,7 @@ def load_ccc(
         load_times = np.arange(ntim)
 
         if subset_times is not None:
+            print('\n\n * * * WARNING: using subset_times to truncate the times. This is for TESTING ONLY. * * * \n\n')
             assert type(subset_times) == np.ndarray
             load_times = subset_times
             ccc_times = ccc_times[load_times]
@@ -2259,7 +2450,7 @@ def agcm_to_cmor(
     axis_ids = []
     d_cmor_axis = {} # dict to store defined CMOR axes
     d_cmor_zfactor = {} # dict to store defined CMOR zfactors
-    write_ps = not True # for model levels data
+    write_ps = not True # flag used for model levels data
     ps = None
     dims_ps = None
 
@@ -2382,144 +2573,126 @@ def agcm_to_cmor(
                 # Since the data are requested on model levels, assume that
                 # the full set of levels in the input file can be used in the
                 # output file.
+                #
+                # ccc files store model level values as 1000*eta, where eta is
+                # the vertical coordinate value, a number between 0 and 1.
+                # The surface is 1.
+                #
+                # For more info on how the AGCM levels work, see docstrings
+                # in the coordab() and get_lev_bnds() functions.
 
-                print g
-                
-                
-                #raise Exception('TEMPORARILY DISABLING CONVERSION OF DATA ON AGCM MODEL LEVELS (9 APR 2019)')
-                
-               
-                g /= 1e3  # model levels values stored in ccc file are 1000*eta
-                assert np.all(np.diff(g) > 0)
-                
-                
-                if True:
-                    # TEMPORARY - PUT IN CORRECT BOUNDS LATER (26jan.19)
-                    msg('MODEL LEVELS BOUNDS ARE WRONG, FIX LATER')
-                    if g[-1] >= 1: g[-1] = .999
-                    b = get_bounds(g, 0, 1.) 
+                lev = g/1e3 # get eta values from ccc file levels
+                del g
+                d = D_MODEL[model]['resolution']
+                lev_bnds = get_lev_bnds(lev, d['lay'], d['plid'], d['pref'])
                     
-                model_level_units = \
-                    D_MODEL[model]['resolution'][dn_req + ' units']
-                assert dv['level_units'] == model_level_units
+                model_level_units = D_MODEL[model]['resolution'][dn_req + ' units']
+                assert dv['level_units'] == model_level_units, \
+                    'Error in model levels units. Got: {}, expected: {}'.format(dv['level_units'], model_level_units)
                 
                 d = {
-                    'table_entry'   : level_set
-                ,   'units'         : dv['level_units']
-                ,   'coord_vals'    : g
-                ,   'cell_bounds'   : b
+                    'table_entry'   : level_set,
+                    'units'         : dv['level_units'],
+                    'coord_vals'    : lev,
+                    'cell_bounds'   : lev_bnds,
                 }
                 d_cmor_axis[dn] = cmor.axis(**d)
                 axis_ids += [ d_cmor_axis[dn] ]
                 
-                
                 if level_set in ['alternate_hybrid_sigma', \
                                  'alternate_hybrid_sigma_half']:
-                    # "formula": "p = ap + b*ps"
-                
-                    if True:
-                        # testing, 1 Feb 2019
-                        msg('MODEL LEVELS: USING PLACEHOLDER VALUES FOR LEVEL'\
-                            + ' COEFFICIENTS AND SURFACE PRESSURE, FIX LATER')
-                        nlev = len(g)
-                        ap = np.ones(nlev)/float(nlev)
-                        b  = np.ones(nlev)/float(nlev)
-                        ap_bnds = np.ones(nlev+1)/float(nlev+1)
-                        b_bnds  = np.ones(nlev+1)/float(nlev+1)
-                        dim = dims.index(dn)
-                        shp = list(ad.shape)
-                        shp[dim] = 1
-                        shp = tuple(shp)
+                    # Get surface pressure
+                    dim = dims.index(dn)
+                    shp = list(ad.shape)
+                    shp[dim] = 1
+                    shp = tuple(shp)
+                    units_ps = 'Pa'
+                    dims_ps = [dn1 for dn1 in dims if dn1 != dn] # surface pressure (ps) has all dims except vertical
+                    write_ps = True
+                    load_ccc_ps = True
+                    ps = None
+                    if load_ccc_ps:
+                        # Load surface pressure data from ccc file 
+                        cccvar_ps = 'PS' 
+                        # cccvar_ps is the variable name for surface pressure in the
+                        # 'CCCma TS var name' column of the output_variables spreadsheet.
+                        suffix = cccvar_ps.lower() + '_for_AGCM_ML' # the filename suffix is set in table_utils.py
+                        cccts_ps = '_'.join([cccts.rpartition('_')[0], suffix])
+                        if not os.path.exists(cccts_ps):
+                            raise Exception('Could not find surface pressure data. Input file {} was expected.'.format(cccts_ps))
+                        cmorvar_ps = 'ps'
+                        dimensions_ps = d_table[cmortable]['variable_entry'][cmorvar_ps]['dimensions']
+
+                        if not True:
+                            print dims
+                            print dims_ps
+                            print dimensions
+                            print dimensions_ps
                         
-                        units_ps = 'Pa'
-                        # surface pressure (ps) has all dims except vertical
-                        dims_ps = [dn1 for dn1 in dims if dn1 != dn] 
-                        write_ps = True
-
-                        load_ccc_ps = True
-                        ps = None
-                        if load_ccc_ps:
-                            # load surface pressure data from ccc file 
-                            cccvar_ps = 'PS' 
-                            # cccvar_ps is the variable name for surface pressure in the
-                            # 'CCCma TS var name' column of the output_variables spreadsheet.
-                            suffix = cccvar_ps.lower() + '_for_AGCM_ML' # the filename suffix is set in table_utils.py
-                            cccts_ps = '_'.join([cccts.rpartition('_')[0], suffix])
-                            if not os.path.exists(cccts_ps):
-                                raise Exception('Could not find surface pressure data. Input file {} was expected.'.format(cccts_ps))
-                            
-                            cmorvar_ps = 'ps'
-                            dimensions_ps = d_table[cmortable]['variable_entry'][cmorvar_ps]['dimensions']
-
-                            if not True:
-                                print dims
-                                print dims_ps
-                                print dimensions
-                                print dimensions_ps
-                            
-                            d = {
-                                'cmortable'     : cmortable,
-                                'cmorvar'       : cmorvar_ps,
-                                'cccunits'      : units_ps,
-                                'cccts'         : cccts_ps,
-                                'chunk'         : chunk,
-                                'dimensions'    : dimensions_ps,
-                                'frequency'     : frequency,
-                                #'optdeck'       : optdeck,
-                                'user_f'        : user_f,
-                                'production'    : production,
-                                'one_field_per_input_file' : one_field_per_input_file,
-                                }
-                            d_var_ps, d_table_ps = load_ccc(**d)
-
-                            dv_ps = d_var_ps[cccvar_ps]
-                            del d_var_ps, d_table_ps
-                            # Check that loaded surface pressure is consistent with
-                            # grids etc of the field being converted.
-                            assert dv_ps['model'] == model
-                            assert dv_ps['ref_date_str'] == ref_date_str
-                            for gn in ['latitude', 'longitude', 'time', 'time_bnds']:
-                                assert np.allclose(dv[gn], dv_ps[gn]), '{} mismatch for surface pressure'.format(gn)
-                            ps = dv_ps['field']
-                            assert ps.shape == shp, 'Wrong surface pressure array shape: got {}, expected {}'.format(ps.shape, shp)
-                            
+                        d = {
+                            'cmortable'     : cmortable,
+                            'cmorvar'       : cmorvar_ps,
+                            'cccunits'      : units_ps,
+                            'cccts'         : cccts_ps,
+                            'chunk'         : chunk,
+                            'dimensions'    : dimensions_ps,
+                            'frequency'     : frequency,
+                            'user_f'        : user_f,
+                            'production'    : production,
+                            'one_field_per_input_file' : one_field_per_input_file,
+                            }
+                        d_var_ps, d_table_ps = load_ccc(**d)
+                        dv_ps = d_var_ps[cccvar_ps]
+                        del d_var_ps, d_table_ps
+                        # Check that loaded surface pressure is consistent with
+                        # grids etc of the field being converted.
+                        assert dv_ps['model'] == model
+                        assert dv_ps['ref_date_str'] == ref_date_str
+                        for gn in ['latitude', 'longitude', 'time', 'time_bnds']:
+                            assert np.allclose(dv[gn], dv_ps[gn]), '{} mismatch for surface pressure'.format(gn)
+                        ps = dv_ps['field']
+                        assert ps.shape == shp, 'Wrong surface pressure array shape: got {}, expected {}'.format(ps.shape, shp)
+                    else:
+                        #ps = 1e5*np.ones(shp)
+                        #print('\n\n * * * WARNING: USING DUMMY VALUES FOR SURFACE PRESSURE * * * \n\n')
+                        raise Exception('Where to get surface pressure for model levels output file?')
+                    if ps is None:
+                        raise Exception('Unable to find surface pressure data')
+                    check_ps_range = True
+                    if check_ps_range:
+                        # Check that surface pressure values lie in the expected range.
+                        # Use a wide range. This is just checking for the correct order of magnitude.
+                        if units_ps == 'Pa':
+                            ps_min, ps_max = 2e4, 2e5
                         else:
-                            # testing: stand-in values for surface pressure
-                            ps = 1e5*np.ones(shp)
-                            print('\n\n * * * WARNING: USING DUMMY VALUES FOR SURFACE PRESSURE * * * \n\n')
-                        
-                        if ps is None:
-                            raise Exception('Unable to find surface pressure data')
-                            
-                        check_ps_range = True
-                        if check_ps_range:
-                            # Check that values are in the expected range.
-                            # Make it a wide range. This is just checking for the correct order of magnitude.
-                            if units_ps == 'Pa':
-                                ps_min, ps_max = 2e4, 2e5
-                            else:
-                                raise Exception('Unknown units for surface pressure: ' + units_ps)
-                            ok = np.all(ps > ps_min) and np.all(ps < ps_max)
-                            if not ok:
-                                raise Exception('Surface pressure is outside allowed range of {} to {} {}'.format(ps_min, ps_max, units_ps))
+                            raise Exception('Unknown units for surface pressure: ' + units_ps)
+                        ok = np.all(ps > ps_min) and np.all(ps < ps_max)
+                        if not ok:
+                            raise Exception('Surface pressure is outside allowed range of {} to {} {}'.format(ps_min, ps_max, units_ps))
+                    # Surface pressure also needs to be written to the netcdf file,
+                    # but this is done further below (the write_ps flag controls this).
 
-                    
+                    # Get A,B level coefficients for the model levels ('lev') as
+                    # well as their bounds ('lev_bnds').
+                    d = D_MODEL[model]['resolution']
+                    ap, b           = coordab(lev,      d['coord'], d['plid'], d['pref'])
+                    ap_bnds, b_bnds = coordab(lev_bnds, d['coord'], d['plid'], d['pref'])
+                    # Create CMOR zfactors corresponding to the A,B coefficients.
                     d = {
-                        'zaxis_id'          : d_cmor_axis[dn]
-                    ,   'axis_ids'          : [d_cmor_axis[dn],]
-                    ,   'zfactor_name'      : 'ap'
-                    ,   'units'             : units_ps
-                    ,   'zfactor_values'    : ap
-                    ,   'zfactor_bounds'    : ap_bnds
+                        'zaxis_id'          : d_cmor_axis[dn],
+                        'axis_ids'          : [d_cmor_axis[dn],],
+                        'zfactor_name'      : 'ap',
+                        'units'             : units_ps,
+                        'zfactor_values'    : ap,
+                        'zfactor_bounds'    : ap_bnds,
                     }
                     cmor.zfactor(**d)
-                    
                     d = {
-                        'zaxis_id'          : d_cmor_axis[dn]
-                    ,   'axis_ids'          : [d_cmor_axis[dn],]
-                    ,   'zfactor_name'      : 'b'
-                    ,   'zfactor_values'    : b
-                    ,   'zfactor_bounds'    : b_bnds
+                        'zaxis_id'          : d_cmor_axis[dn],
+                        'axis_ids'          : [d_cmor_axis[dn],],
+                        'zfactor_name'      : 'b',
+                        'zfactor_values'    : b,
+                        'zfactor_bounds'    : b_bnds,
                     }
                     cmor.zfactor(**d)
 
@@ -2556,8 +2729,9 @@ def agcm_to_cmor(
                     assert gr_units2 == gr_units
                 
                 g_conv = 1.
+                # If gr_units is a pressure unit (e.g. 'Pa') then requested
+                # levels are pressure levels
                 if gr_units in ['Pa'] and dv['level_units'] in ['hPa']:
-                    # requested levels are pressure levels
                     g_conv = 1e2
                     assert gr_type in ['pressure']
                 elif gr_units in ['Pa'] and dv['level_units'] in ['Pa']:
@@ -2577,7 +2751,8 @@ def agcm_to_cmor(
                     #missing_levels_method = 'remove missing levels'
                     missing_levels_method = 'fill with missing values'
                     
-                    p_min = D_MODEL[model]['resolution']['p_min'] 
+                    #p_min = D_MODEL[model]['resolution']['p_min'] 
+                    p_min = D_MODEL[model]['resolution']['plid']/1e2 # plid is in Pa, p_min in hPa
                     # p_min = highest altitude (lowest pressure) that the model
                     # can provide for pressure levels
                     if missing_levels_method in ['remove missing levels']:
