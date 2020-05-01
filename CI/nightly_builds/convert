@@ -55,6 +55,9 @@ mkdir $BLD_DIR
 pycmor/config-pycmor
 cd netcdfconv
 source path_export.sh
+source /fs/ssm/main/env/ordenv-boot-20200204.sh >> /dev/null 2>> /dev/null  # get ssmuse
+source ssmuse-sh -x /fs/ssm/main/opt/jobctl/jobctl-1.13                     # get jobsub
+
 cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/callcp.sh .
 cp -f ${NCCONV_DIR}/${NB_SCRPT_DIR}/query_esgf .
 
@@ -66,7 +69,7 @@ cd -
 
 # update published list to reflect what variables are on the ESGF server
 HASH_FILE=${NCCONV_DIR}/${NB_SCRPT_DIR}/var_hashes.json
-updated_vars=$(query_esgf -q -u -f $HASH_FILE)
+updated_vars=$(python query_esgf -q -u -f $HASH_FILE)
 
 #=======================
 # submit conversion jobs
@@ -76,7 +79,7 @@ TABGRP_OPTS1="--check_deltas --no_exclusions -L"
 TABGRP_OPTS2="$TABGRP_OPTS1 --update_hashes"
 for conversion in $CONVERT_LST; do
     # parse conversion specs
-    vars=(`echo $conversion | tr ":" " "`)
+    vars=( $(echo $conversion | tr ":" " ") )
     runid=${vars[0]}
     chunk=${vars[1]}  
     user=${vars[2]} 
@@ -85,8 +88,8 @@ for conversion in $CONVERT_LST; do
     
     # submit job
     echo "LAUNCHING CONVERSION ON ${user}'s $runid $chunk DATA!"
-    ARGLST="WRK_DIR=`pwd`,runid=$runid,user=$user,chunk=$chunk,TABGRP_OPTS1=$TABGRP_OPTS1,TABGRP_OPTS2=$TABGRP_OPTS2"
-    jobid=`jobsub -c $HDNODE --cwd callcp.sh -- -v "$ARGLST" -N $jobname -o $otp_f`
+    ARGLST="WRK_DIR=$(pwd),runid=$runid,user=$user,chunk=$chunk,TABGRP_OPTS1=$TABGRP_OPTS1,TABGRP_OPTS2=$TABGRP_OPTS2"
+    jobid=$(jobsub -c $HDNODE --cwd callcp.sh -- -v "$ARGLST" -N $jobname -o $otp_f)
     
     # since we are writing hashes to a single file.. these must be serial. Monitor the job
     until [ "$jobrunning" == "0" ]; do
@@ -113,7 +116,7 @@ done
 STRD_WRK_DIR=${BLD_DIR}/work_dir
 LNKD_OUTPUT_DIR=`echo ${NB_STRG_DIR##*/}`
 mkdir $STRD_WRK_DIR
-files=`ls | grep -v "\<input\>" | grep -v "$LNKD_OUTPUT_DIR"`   # ignore input dir and linked output directory
+files=$(ls | grep -v "\<input\>" | grep -v "$LNKD_OUTPUT_DIR")   # ignore input dir and linked output directory
 for f in $files; do
     cp -rL $f ${STRD_WRK_DIR}/
 done
