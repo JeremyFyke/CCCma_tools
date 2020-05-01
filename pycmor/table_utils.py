@@ -343,22 +343,26 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             vars_on_AGCM_model_levels.append(var)
 
     # -- If any vars are requested on AGCM model levels, we must create a preprocessed surface air pressure file first,
-    #    store info for this preprocessing
+    #    so we try to store info for this preprocessing
     if vars_on_AGCM_model_levels:
+        surf_pres_present = False
         surf_pres_varname = 'ps'
         try:
             surf_pres_row = tab_dat[surf_pres_varname]
+
+            # surface air pressure found! (TODO: we need to put in the ability to pull this from other tables if needed)
+            surf_pres_present = True
+
+            # set a specific filename such that the preprocessed optional deck output can be used in other conversions
+            surf_pres_row['optdeck output suffix'] = surf_pres_varname
+            surf_pres_row['file4cmor suffix'] = '_for_AGCM_ML'
+
+            # the preprocessed file doesn't need to be cmorized
+            surf_pres_row['skip CMORize'] = True
         except KeyError:
-            err_str  = "There are some variables in {} that have been requested on AGCM model levels, ".format(cmor_table)
-            err_str += "yet there is no surface air pressure in this table! "
-            raise Exception(err_str)
-
-        # set a specific filename such that the preprocessed optional deck output can be used in other conversions
-        surf_pres_row['optdeck output suffix'] = surf_pres_varname
-        surf_pres_row['file4cmor suffix'] = '_for_AGCM_ML'
-
-        # the preprocessed file doesn't need to be cmorized
-        surf_pres_row['skip CMORize'] = True
+            wrn_str  = "There are some variables in {} that have been requested on AGCM model levels, ".format(cmor_table)
+            wrn_str += "yet there is no surface air pressure in this table! These variables WILL fail!"
+            pycmor_logfile.write(wrn_str)
 
     #===============
     # Variable loop
@@ -369,7 +373,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
 
     # -- before looping, add any additional vars that need to be converted/preprocessed before 
     #    converting the remaining
-    if vars_on_AGCM_model_levels:
+    if vars_on_AGCM_model_levels and surf_pres_present:
         # surface air pressure must be converted first to be used in other conversions
         convert_rows = [(surf_pres_varname, surf_pres_row)] + convert_rows
 
