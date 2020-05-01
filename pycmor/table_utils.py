@@ -348,7 +348,8 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         surf_pres_present = False
         surf_pres_varname = 'ps'
         try:
-            surf_pres_row = tab_dat[surf_pres_varname]
+            # get an ACTUAL copy of this row so we can avoid messing up the other ps var
+            surf_pres_row = copy.deepcopy(tab_dat[surf_pres_varname])
 
             # surface air pressure found! (TODO: we need to put in the ability to pull this from other tables if needed)
             surf_pres_present = True
