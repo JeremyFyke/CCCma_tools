@@ -181,13 +181,17 @@ for ctab in $ctablist; do
 
       #-----------------------------------------
       yrbeg=$(ls ${fnamtype}*.nc|head -1|cut -d_ -f7|cut -d\- -f1|cut -c1-4)
-      yrend=$(ls ${fnamtype}*.nc|tail -1|cut -d_ -f7|cut -d\- -f2|cut -c1-4)
-      yrtot=$((yrend-yrbeg+1)) 
-      if [[ ${mdh2} == *01010000 ]]; then
-        yrtot=$((yrend-yrbeg)) 
+      if [[ $yrbeg -le $start_time ]]; then
+        ### in case of a run extended, a new range of start_time:stpo_time has been specified in the cmip6_experiment.txt, and user only asded to concatenate the new chunk of data only
+        yrbeg=$start_time
       fi
+      yrend=$(ls ${fnamtype}*.nc|tail -1|cut -d_ -f7|cut -d\- -f2|cut -c1-4)
+      if [[ ${mdh2} == *01010000 ]]; then
+        yrend=$((yrend-1)) 
+      fi
+      yrtot=$((yrend-yrbeg+1)) 
 
-      if [[ $yrbeg -ne $start_time || $yrtot -ne $((stop_time-start_time+1)) ]]; then
+      if [[ $yrbeg -gt $start_time || $yrend -ne $stop_time ]]; then
         echo " ******** Some file is missing from $start_time to $stop_time:"
         ls -1 ${fnamtype}*.nc
         exit

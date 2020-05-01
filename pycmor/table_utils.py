@@ -300,7 +300,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                 tmp[var] = tab_dat[var]
                 user_req_vars_in_tables.append(var)
         tab_dat = copy.deepcopy(tmp)
-        
         if len(tab_dat) > 0:
             in_table_str = "\nFound user requested vars '{}' in {} table\n".format(
                                 " ".join(tab_dat.keys()),cmor_table)
@@ -445,7 +444,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         #       - skip conversion if not present
         if row['CCCma TS var name'] and row['CCCma TS var name'].strip():
             # Get TS variable names from the variable table. There might be one
-            # or more, in which case they should be processed by an optional deck.
+            # or more, in which cas they should be processed by an optional deck.
             tsvars      = row['CCCma TS var name'].strip().split(' ')
             tsvars      = list(filter(None, tsvars))         # remove empty strings.
             tsvars_L    = [ v.lower() for v in tsvars ]      # lower case needed in order to access files.
@@ -523,7 +522,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         else:
             # check if an optional deck SHOULD have been applied
             if not len(tsvars) == 1 or not len(diagfiles) == 1:
-                # There should not be multiple input variables or diag files without an optional deck
+                # There should not be mulitple input variables or diag files without an optional deck
                 logtxt  = "Multiple input variables or diag files defined for {} (Priority {:.0f}), but no optional deck.\n".format(var,row['priority'])
                 logtxt += "\t input vars: {} \n\t diagfiles: {} .... skipping\n".format(" ".join(tsvars), diagfile)
                 optdeck_pbl_vars, optdeck_pbl = log_err(logtxt,optdeck_pbl,var,optdeck_pbl_vars,pycmor_logfile)
