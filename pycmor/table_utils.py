@@ -310,11 +310,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         print(in_table_str)
         pycmor_logfile.write("{}\n".format(in_table_str))
         
-        # After truncating the list of variables, check to see if we are still trying
-        # to convert any variables on AGCM model levels.
-        if not any([var in vars_on_AGCM_model_levels for var in tab_dat]):
-            row_ps = {}
-
     # -- check for variable exclusion for this runid
     if not no_exclusions:
         try:
