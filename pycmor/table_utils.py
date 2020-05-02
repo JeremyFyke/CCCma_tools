@@ -549,10 +549,9 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         
         if 'file4cmor suffix' in row:
             # rename the output file (typically used to create intermediate files to be used in future conversions)
-            assert os.path.exists(file4cmor)
             file4cmor_old = file4cmor
             file4cmor_new = file4cmor + row['file4cmor suffix']
-            os.system('mv {} {}'.format(file4cmor_old, file4cmor_new))
+            shutil.move(file4cmor_old, file4cmor_new)
             file4cmor = file4cmor_new
         if 'skip CMORize' in row:
             # file is being used for future conversions
