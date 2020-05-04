@@ -4,8 +4,8 @@ stages:
   - ensemble
 
 before_script:
-  - export PATH="/home/rlr001/miniconda/bin:$PATH"
-  - source activate /home/scrd108/.conda/envs/py3_ensemble-cli_v1
+  - export PATH="/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:$PATH"
+  - source activate py3_ensemble-cli_v2
 
 after_script:
   - source deactivate

@@ -12,6 +12,7 @@ passed to ``setup-ensemble``. Below are some of the more common options that can
 #. :ref:`Sharing code between ensemble members<share_code>`
 #. :ref:`Sharing executables between ensemble members<share_exec>`
 #. :ref:`Job Numbering<first_job_num>`
+#. :ref:`Setting up an ensemble from a forked repo of CanESM<setting_up_from_a_fork>`
 
 **Model Settings**
 
@@ -131,6 +132,22 @@ if you are running up against the 12 character runid limit.
 
 This will create runs with ids ``test-run5``, ``test-run6``, etc.
 
+.. _setting_up_from_a_fork:
+
+Setting Up an Ensemble from a Forked Repository of CanESM
+*********************************************************
+By default, the ensemble tool will set up runs from the main repo of CanESM, i.e. 
+``git@gitlab.science.gc.ca:CanESM/CanESM5.git``. However, it may be useful for a user
+to setup/launch the ensemble from their development fork. Thus the functionality for this has been added
+to the ensemble tool, much like the ``repo`` flag for ``setup-canesm``. Specifically, all that a user needs to do is add
+
+.. code-block:: yaml
+
+    repo: git@git.fake.url:namespace/RepoName
+
+to their ``yaml`` file, where ``git@git.fake.url:namespace/RepoName`` is replaced by the url address to 
+the desired fork (i.e. ``git@gitlab.science.gc.ca:user123/CanESM5.git``, if ``user123`` created a fork
+of ``CanESM5.git`` on ``gitlab.science.gc.ca``.)
 
 .. _model_settings:
 

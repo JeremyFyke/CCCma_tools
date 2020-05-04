@@ -22,9 +22,3 @@ CanESMsetup
 
 .. autoclass:: canesm.canesm_setup.CanESMsetup
 
-
-Setup Script
-------------
-
-.. autofunction:: canesm.scripts.setup_ensemble.setup_ensemble
-
