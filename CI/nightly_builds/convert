@@ -94,7 +94,7 @@ for conversion in $CONVERT_LST; do
     # since we are writing hashes to a single file.. these must be serial. Monitor the job
     until [ "$jobrunning" == "0" ]; do
         sleep 60
-        echo "`date`"
+        echo "$(date)"
         jobrunning=0
         
         # if job is still running, flip switch to 1
@@ -114,7 +114,7 @@ done
 #========================================================================
 # store working directory
 STRD_WRK_DIR=${BLD_DIR}/work_dir
-LNKD_OUTPUT_DIR=`echo ${NB_STRG_DIR##*/}`
+LNKD_OUTPUT_DIR=$(echo ${NB_STRG_DIR##*/})
 mkdir $STRD_WRK_DIR
 files=$(ls | grep -v "\<input\>" | grep -v "$LNKD_OUTPUT_DIR")   # ignore input dir and linked output directory
 for f in $files; do
