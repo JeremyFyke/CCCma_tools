@@ -412,9 +412,10 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                     logtxt += "and experiment/activity/Run ID for {} found in given list.. skipping conversion \n\n".format(runid)
                     pycmor_logfile.write(logtxt)
                     continue
-
+        
+        # start tracking conversion statistics
         attpt_conv +=1
-        conv_files.append({'var' : var, 'file' : None})
+        if not row['skip CMORize']: conv_files.append({'var' : var, 'file' : None})
 
         # store cmor_table in data structure to be used by create_user_table()
         #   - could maybe be moved to the get_ggle_ss.py script
@@ -583,10 +584,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False)
 
             try:
-                # This try-except block will print any errors
-                # but prevent the code from stopping due to an
-                # error in one variable
-
                 # Read the dataset
                 vardata = xr.open_dataset(file4cmor, decode_times = False)
 
@@ -623,10 +620,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         #-- AGCM realms
         elif conv_realm == 'atmos':
             try:
-            # This try-except block will print any errors
-            # but prevent the code from stopping due to an
-            # error in one variable
-
                 # call agcm_to_cmor with args from the variable table
                 d = {
                     'cmortable'     : 'CMIP6_' + str(cmor_table) + '.json'
