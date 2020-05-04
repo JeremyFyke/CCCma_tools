@@ -415,7 +415,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         
         # start tracking conversion statistics
         attpt_conv +=1
-        if not row['skip CMORize']: conv_files.append({'var' : var, 'file' : None})
+        if not 'skip CMORize' in row: conv_files.append({'var' : var, 'file' : None})
 
         # store cmor_table in data structure to be used by create_user_table()
         #   - could maybe be moved to the get_ggle_ss.py script
