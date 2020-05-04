@@ -28,6 +28,8 @@ import time
 import model_time as mt
 import datetime
 import pickle
+import table_utils as tu
+import re
 try: 
     import cmor  
     # This is the python interface to the CMOR software, described at
@@ -1926,6 +1928,7 @@ def load_ccc(
 # Main function for converting AGCM data to CMORized netcdf       
 def agcm_to_cmor(
         cmortable       = None,
+        source_ctabdir  = None,
         cmorvar         = None,
         cccunits        = None,
         cccts           = None,
@@ -1951,6 +1954,8 @@ def agcm_to_cmor(
     cmortable : str
         Name of json file containing info on the CMOR table
         e.g. "CMIP_Amon.json"
+    source_ctabdir :
+        directory containing "cmortable"
     cmorvar : str
         CMOR variable name, e.g. "tas"
     cccunits : str
@@ -2617,10 +2622,16 @@ def agcm_to_cmor(
                         cccvar_ps = 'PS' 
                         # cccvar_ps is the variable name for surface pressure in the
                         # 'CCCma TS var name' column of the output_variables spreadsheet.
-                        suffix = cccvar_ps.lower() + '_for_AGCM_ML' # the filename suffix is set in table_utils.py
-                        cccts_ps = '_'.join([cccts.rpartition('_')[0], suffix])
+                        tab_name = re.sub("CMIP6_","",cmortable)
+                        tab_name = re.sub("\.json","",tab_name)
+                        suffix   = "{}_for_AGCM_ML_{}".format(cccvar_ps.lower(),tab_name)
+                        ccc_pfx  = cccts.rpartition('_ds')[0]
+                        cccts_ps = "{}_{}".format(ccc_pfx,suffix)
                         if not os.path.exists(cccts_ps):
-                            raise Exception('Could not find surface pressure data. Input file {} was expected.'.format(cccts_ps))
+                            print("generating surface pressure file for model level conversion for {} in {}".format(cmorvar,tab_name))
+                            generate_surface_pressure_for_model_levs(ccc_pfx, suffix, tab_name, source_ctabdir, cccvar_ps.lower())
+                        else:
+                            print("using already generated {} for model level conversion for {} in {}".format(cccts_ps, cmorvar, tab_name))
                         cmorvar_ps = 'ps'
                         dimensions_ps = d_table[cmortable]['variable_entry'][cmorvar_ps]['dimensions']
 
@@ -3035,3 +3046,50 @@ def agcm_to_cmor(
         
     msg(' * finished agcm_to_cmor * \n')
     return True
+
+def generate_surface_pressure_for_model_levs(ccc_pfx, out_suff, cmortable, source_ctabdir, surf_pres_varname='ps'):
+    """
+        Generate the surface pressure file necessary for conversions on AGCM model levels
+    """
+    #------------------------
+    # get pressure level data
+    #------------------------
+    try:
+        surf_pres_row = tu.get_vartab(source_ctabdir, cmortable)[surf_pres_varname]
+    except KeyError:
+        err_string =  "Trying generate intermediate surface pressure file for model level conversions "
+        err_string += "in {} but {} can not be found in {}!".format(
+                        cmortable, surface_pres_varname,os.path.join(source_ctabdir,cmortable))
+        raise Exception(err_string)
+
+    #---------------------------------------
+    # setup for pressure level optional deck
+    #---------------------------------------
+    optdeck_args = {}
+    optdeck_args['pfx']         = ccc_pfx
+    optdeck_args['out_suff']    = out_suff
+    optdeck_args['conv_realm']  = 'atmos'
+    optdeck_args['optdeck']     = surf_pres_row['CCCma optional deck'].strip() 
+
+    # input diag files
+    diagfiles = surf_pres_row['CCCma diag file'].strip().lower().split() 
+    optdeck_args['diagfiles'] = list(filter(None, diagfiles))
+
+    # input ts var names
+    tsvars = surf_pres_row['CCCma TS var name'].strip().split()
+    tsvars = list(filter(None, tsvars))
+    optdeck_args['tsvars_L'] = [ v.lower() for v in tsvars ] 
+
+    #------------------
+    # run optional deck
+    #------------------
+    success, outfile, logtxt = tu.run_optional_deck(**optdeck_args)
+
+    if not success:
+        err_string  = "Failed to generate the intermediate surface pressure file! "
+        err_string += "Optional Deck output:\n{}".format(logtxt)
+        raise Exception(err_string)
+    
+    # rename outfile to match that expected in agcm_to_cmor
+    #   - This is likely not needed
+    os.rename(outfile, "{}_{}".format(ccc_pfx,out_suff))

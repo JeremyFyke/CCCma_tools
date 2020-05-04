@@ -335,48 +335,12 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
     if production:
         retracted_df = load_retracted_variables( basefile = retracted_basefile, fnames = retracted_addfiles )
 
-    # -- Find out if any variables requested are requested on AGCM model levels,
-    #    and keep track of them in a list
-    vars_on_AGCM_model_levels = []
-    for var, row in sorted( tab_dat.iteritems() ):
-        if any([levtype in row['dimensions'] for levtype in amor.MODEL_LEVELS_REQ]):
-            vars_on_AGCM_model_levels.append(var)
-
-    # -- If any vars are requested on AGCM model levels, we must create a preprocessed surface air pressure file first,
-    #    so we try to store info for this preprocessing
-    if vars_on_AGCM_model_levels:
-        surf_pres_present = False
-        surf_pres_varname = 'ps'
-        try:
-            # get an ACTUAL copy of this row so we can avoid messing up the other ps var
-            surf_pres_row = copy.deepcopy(tab_dat[surf_pres_varname])
-
-            # surface air pressure found! (TODO: we need to put in the ability to pull this from other tables if needed)
-            surf_pres_present = True
-
-            # set a specific filename such that the preprocessed optional deck output can be used in other conversions
-            surf_pres_row['optdeck output suffix'] = surf_pres_varname
-            surf_pres_row['file4cmor suffix'] = '_for_AGCM_ML'
-
-            # the preprocessed file doesn't need to be cmorized
-            surf_pres_row['skip CMORize'] = True
-        except KeyError:
-            wrn_str  = "There are some variables in {} that have been requested on AGCM model levels, ".format(cmor_table)
-            wrn_str += "yet there is no surface air pressure in this table! These variables WILL fail!"
-            pycmor_logfile.write(wrn_str)
-
     #===============
     # Variable loop
     #===============
     num_vars_to_convert = len(tab_dat)
     convert_rows = sorted(tab_dat.iteritems())
     print("Attempting to convert {} variables from CMOR table {}".format(num_vars_to_convert, cmor_table))
-
-    # -- before looping, add any additional vars that need to be converted/preprocessed before 
-    #    converting the remaining
-    if vars_on_AGCM_model_levels and surf_pres_present:
-        # surface air pressure must be converted first to be used in other conversions
-        convert_rows = [(surf_pres_varname, surf_pres_row)] + convert_rows
 
     for var, row in convert_rows:
         #==================
@@ -415,7 +379,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         
         # start tracking conversion statistics
         attpt_conv +=1
-        if not 'skip CMORize' in row: conv_files.append({'var' : var, 'file' : None})
+        conv_files.append({'var' : var, 'file' : None})
 
         # store cmor_table in data structure to be used by create_user_table()
         #   - could maybe be moved to the get_ggle_ss.py script
@@ -547,17 +511,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                 notfound += 1
                 notfound_vars.append(var)
                 continue
-        
-        if 'file4cmor suffix' in row:
-            # rename the output file (typically used to create intermediate files to be used in future conversions)
-            file4cmor_old = file4cmor
-            file4cmor_new = file4cmor + row['file4cmor suffix']
-            os.rename(file4cmor_old, file4cmor_new)
-            file4cmor = file4cmor_new
-        if 'skip CMORize' in row:
-            # file is being used for future conversions
-            attpt_conv  -= 1
-            continue
 
         #===============
         # Run conversion
@@ -575,7 +528,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
 
         # -- Convert ocean Realms
         if conv_realm == 'ocean':
-            
 
             # open the nemo_mesh_mask file (accessed about and potentially used by optional decks)
             nemo_grid = xr.open_dataset(nemo_mesh_mask_file)
@@ -622,24 +574,21 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             try:
                 # call agcm_to_cmor with args from the variable table
                 d = {
-                    'cmortable'     : 'CMIP6_' + str(cmor_table) + '.json'
-                ,   'cmorvar'       : str(var)
-
-                ,   'cccunits'      : str(row['units'])
-                ,   'cccts'         : str(file4cmor)
-                ,   'cccvar'        : str(tsvars[0])
-                ,   'chunk'         : str(chunk)
-
-                ,   'dimensions'    : str(row['dimensions'])
-                ,   'frequency'     : str(row['frequency'])
-                ,   'optdeck'       : optdeck
-
-                ,   'user_f'        : str(user_f)
-                ,   'ccchistory'    : str(row['CCCma optional deck'])
-                ,   'ccccomment'    : str(row['CCCma comment'])
-
-                ,   'cmor_logfile'  : cmor_logfile
-                ,   'production'    : production
+                   'cmortable'     : 'CMIP6_' + str(cmor_table) + '.json',
+                   'cmorvar'       : str(var),
+                   'source_ctabdir': source_vtabdir,
+                   'cccunits'      : str(row['units']),
+                   'cccts'         : str(file4cmor),
+                   'cccvar'        : str(tsvars[0]),
+                   'chunk'         : str(chunk),
+                   'dimensions'    : str(row['dimensions']),
+                   'frequency'     : str(row['frequency']),
+                   'optdeck'       : optdeck,
+                   'user_f'        : str(user_f),
+                   'ccchistory'    : str(row['CCCma optional deck']),
+                   'ccccomment'    : str(row['CCCma comment']),
+                   'cmor_logfile'  : cmor_logfile,
+                   'production'    : production
                 }
 
                 if True:
