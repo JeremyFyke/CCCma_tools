@@ -3,7 +3,7 @@
 #PBS -q development
 #PBS -j oe
 #PBS -l walltime=01:30:00
-#PBS -l select=1:ncpus=1:mem=15gb:res_image=eccc/eccc_all_ppp_ubuntu-18.04-amd64_latest
+#PBS -l select=1:ncpus=1:mem=30gb:res_image=eccc/eccc_all_ppp_ubuntu-18.04-amd64_latest
 # 
 #   This callcp.sh is a modified version to be ran in batch mode.
 #   This script steps through a yearly chunk of all tables, as laid out by the
