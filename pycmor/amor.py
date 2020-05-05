@@ -112,6 +112,10 @@ D_MODEL = {
             'lay'           : 2,
             'plid'          : 50., # units: Pa
             'pref'          : 1.0132000e5, # units: Pa
+            # 'p_min' is the highest pressure level we expect to get from the
+            # diagnostic time series files (ccc files). In future perhaps this
+            # should be a config parameter read in from a diagnostics jobfile.
+            'p_min'         : 100., # units: Pa
             # d_levs_req2out specifies what are the actual type of model
             # levels. This is used to map requested levels to actual levels.
             'd_levs_req2out' : {
@@ -2763,15 +2767,17 @@ def agcm_to_cmor(
                     #missing_levels_method = 'remove missing levels'
                     missing_levels_method = 'fill with missing values'
                     
-                    #p_min = D_MODEL[model]['resolution']['p_min'] 
-                    p_min = D_MODEL[model]['resolution']['plid']/1e2 # plid is in Pa, p_min in hPa
+                    p_min = D_MODEL[model]['resolution']['p_min']/1e2 # convert Pa to hPa
                     # p_min = highest altitude (lowest pressure) that the model
-                    # can provide for pressure levels
+                    # is providing for pressure levels.
+                    plid = D_MODEL[model]['resolution']['plid']/1e2 # convert Pa to hPa
+                    assert p_min > plid, 'p_min = {} hPa, but it should be a lower altitude than plid = {} hPa'.format(p_min, plid)
                     if missing_levels_method in ['remove missing levels']:
                         # Remove requested levels that lie outside of what the
                         # model can provide.
                         # --> oops, this doesn't work - CMOR objects if any
                         # requested level isn't provided. Don't use this method.
+                        raise Exception('invalid method for handling missing pressure levels')
                         ind = np.where( gr >= p_min )[0]
                         gr = np.take(gr, ind)
                     elif missing_levels_method in ['fill with missing values']:
