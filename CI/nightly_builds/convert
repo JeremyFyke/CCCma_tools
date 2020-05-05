@@ -54,6 +54,8 @@ mkdir $BLD_DIR
 #=====================================
 pycmor/config-pycmor
 cd netcdfconv
+echo "Running Nblds Conversion in $(pwd)"
+echo "Files: $(ls)"
 source path_export.sh
 source /fs/ssm/main/env/ordenv-boot-20200204.sh >> /dev/null 2>> /dev/null  # get ssmuse
 source ssmuse-sh -x /fs/ssm/main/opt/jobctl/jobctl-1.13                     # get jobsub
