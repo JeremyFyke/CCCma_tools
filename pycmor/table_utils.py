@@ -653,6 +653,13 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             # store new hash_info
             var_hashes[conv_key] = var_hash_info
 
+    #===============================
+    # Clean up any timeseries files
+    #===============================
+    for ts_file in glob.glob("sc_*"):
+        print("Cleaning {}".format(ts_file))
+        os.remove(ts_file)
+
     #===================================
     # Output stats and create final logs
     #===================================
