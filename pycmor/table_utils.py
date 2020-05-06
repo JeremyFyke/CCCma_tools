@@ -11,6 +11,7 @@
 """
 
 import sys
+import resource
 import copy
 import json
 import re
@@ -632,6 +633,12 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                     cfcheck_errs += 1; cfcheck_errs_vars.append(var)
                 if compstats['cfcheck_wrns']['nfiles'] > 0:
                     cfcheck_wrns += 1; cfcheck_wrns_vars.append(var)
+
+        # check memory usage
+        pycmor_mem_usage = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        subprc_mem_usage = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+        print("Current pycmor RAM usage, after {} var {} = {} kb".format(conv_realm, var, pycmor_mem_usage))
+        print("Current subproc RAM usage, after {} var {} = {} kb".format(conv_realm, var,subprc_mem_usage))
 
     #=======================================
     # Check for hash deltas in output arrays
