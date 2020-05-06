@@ -22,6 +22,7 @@ import json
 import argparse
 import traceback
 import sys
+import resource
 import table_utils as tu
 import answer_checks as ac
 
@@ -86,6 +87,7 @@ ctable_list = args.ctables.split(' ')
 cvars_list = args.cmorvars.split(' ') if args.cmorvars else None
 
 # For each cmor table, parse the associated CCCma variable table and call the conversion scripts.
+print("Beginning conversions on {}".format(" ".join(ctable_list)))
 for tab in ctable_list:
     print("Processing CMOR table: {}".format(tab))
     try: 
@@ -94,11 +96,18 @@ for tab in ctable_list:
                             test_compliance=args.test_compliance, production=args.prod,
                             outpath=args.outpath, default_version=args.default_version, new_version=args.new_version,
                             no_exclusions=args.no_exclusions,exptable=args.exptable)
+        print("Completed CMOR table: {}".format(tab))
     except Exception as exc:
         print("Exception occured when converting variable table {} \n Error output:".format(tab)) 
         print(traceback.format_exc())
         print("skipping {}".format(tab))
         continue
+    
+    # output memory information
+    pycmor_mem_usage = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    subprc_mem_usage = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+    print("\nCurrent pycmor RAM usage, after table {} = {} kb".format(tab,pycmor_mem_usage))
+    print("Current subproc RAM usage, after table {} = {} kb\n".format(tab,subprc_mem_usage))
 
 # if user gave a list of variables, check that they were all found in at least one of the requested CMOR tables
 if cvars_list:
