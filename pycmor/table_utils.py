@@ -11,6 +11,7 @@
 """
 
 import sys
+import resource
 import copy
 import json
 import re
@@ -23,6 +24,7 @@ import traceback
 import subprocess
 import datetime
 import cftime
+import itertools
 import xarray as xr
 import cmor
 import compliance_checks as cc
@@ -259,7 +261,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             os.remove(amor.logfile)  # remove previous amor.py logfile if it exists
         elif rename_previous_logfile:
             filestat = os.stat(amor.logfile)
-            #ts = filestat.st_mtime # UTC
             ts = filestat.st_ctime # local time
             shutil.move(amor.logfile,"{}_{}".format(amor.logfile,
                             datetime.datetime.utcfromtimestamp(ts).strftime('%Y-%m-%d_%H:%M:%S')))
@@ -287,6 +288,10 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         if head != cwd and not os.path.exists(tail):
             os.symlink(path, tail)
 
+    # -- remove _metadata_ row
+    if '_metadata_' in tab_dat:
+        tab_dat.pop('_metadata_')
+
     # -- if given, limit the table data to variables in cmorvars (that exist in this table),
     #       else consider entire table
     if cmorvars:
@@ -296,6 +301,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                 tmp[var] = tab_dat[var]
                 user_req_vars_in_tables.append(var)
         tab_dat = copy.deepcopy(tmp)
+        
         if len(tab_dat) > 0:
             in_table_str = "\nFound user requested vars '{}' in {} table\n".format(
                                 " ".join(tab_dat.keys()),cmor_table)
@@ -304,7 +310,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                                 cmor_table)
         print(in_table_str)
         pycmor_logfile.write("{}\n".format(in_table_str))
-
+        
     # -- check for variable exclusion for this runid
     if not no_exclusions:
         try:
@@ -326,11 +332,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         tmp_str += ", regardless of exclusions listed in experiment/variable tables.\n\n"
         pycmor_logfile.write(tmp_str)
 
-    # -- remove _metadata_ row
-    if '_metadata_' in tab_dat:
-        tab_dat.pop('_metadata_')
-
-    # Load the retracted variable tables
+    # -- Load the retracted variable tables
     if production:
         retracted_df = load_retracted_variables( basefile = retracted_basefile, fnames = retracted_addfiles )
 
@@ -338,9 +340,10 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
     # Variable loop
     #===============
     num_vars_to_convert = len(tab_dat)
+    convert_rows = sorted(tab_dat.iteritems())
     print("Attempting to convert {} variables from CMOR table {}".format(num_vars_to_convert, cmor_table))
-    for var, row in sorted( tab_dat.iteritems() ):
 
+    for var, row in convert_rows:
         #==================
         # Variable Preamble
         #==================
@@ -374,7 +377,8 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                     logtxt += "and experiment/activity/Run ID for {} found in given list.. skipping conversion \n\n".format(runid)
                     pycmor_logfile.write(logtxt)
                     continue
-
+        
+        # start tracking conversion statistics
         attpt_conv +=1
         conv_files.append({'var' : var, 'file' : None})
 
@@ -408,7 +412,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         #       - skip conversion if not present
         if row['CCCma TS var name'] and row['CCCma TS var name'].strip():
             # Get TS variable names from the variable table. There might be one
-            # or more, in which cas they should be processed by an optional deck.
+            # or more, in which case they should be processed by an optional deck.
             tsvars      = row['CCCma TS var name'].strip().split(' ')
             tsvars      = list(filter(None, tsvars))         # remove empty strings.
             tsvars_L    = [ v.lower() for v in tsvars ]      # lower case needed in order to access files.
@@ -465,9 +469,14 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         pfx         = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
         diagfiles   = diagfile.split(" ")
         optdeck     = row['CCCma optional deck'].strip() if row['CCCma optional deck'] else None # The CCCma deck
-        out         ='derived'           # Output suffix
+        out         ='derived'           # Standard output suffix
+
 
         if optdeck:
+            # overwrite the output suffix if desired (typically ONLY done for surface air pressure)
+            if 'optdeck output suffix' in row:
+                out = row['optdeck output suffix']
+        
             # run optional deck and log any errors that occur
             success,file4cmor,optdeck_logtxt = run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, conv_realm, 
                                                                     out_suff=out, nemo_mask=nemo_mesh_mask_file)
@@ -482,7 +491,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         else:
             # check if an optional deck SHOULD have been applied
             if not len(tsvars) == 1 or not len(diagfiles) == 1:
-                # There should not be mulitple input variables or diag files without an optional deck
+                # There should not be multiple input variables or diag files without an optional deck
                 logtxt  = "Multiple input variables or diag files defined for {} (Priority {:.0f}), but no optional deck.\n".format(var,row['priority'])
                 logtxt += "\t input vars: {} \n\t diagfiles: {} .... skipping\n".format(" ".join(tsvars), diagfile)
                 optdeck_pbl_vars, optdeck_pbl = log_err(logtxt,optdeck_pbl,var,optdeck_pbl_vars,pycmor_logfile)
@@ -493,7 +502,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             file4cmor = "{}_{}".format(pfx,tsvars_L[0])
             # After CMIP6 the following line should be deleted and replaced with # if conv_realm == 'ocean': file4cmor += ".nc"
             if conv_realm == 'ocean': file4cmor = pycmor_to_deprecate.detect_nc_or_not(file4cmor)
-
 
             result = access_file(file4cmor)
             if result == 1:
@@ -521,7 +529,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
 
         # -- Convert ocean Realms
         if conv_realm == 'ocean':
-            
 
             # open the nemo_mesh_mask file (accessed about and potentially used by optional decks)
             nemo_grid = xr.open_dataset(nemo_mesh_mask_file)
@@ -530,10 +537,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False)
 
             try:
-                # This try-except block will print any errors
-                # but prevent the code from stopping due to an
-                # error in one variable
-
                 # Read the dataset
                 vardata = xr.open_dataset(file4cmor, decode_times = False)
 
@@ -570,30 +573,23 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         #-- AGCM realms
         elif conv_realm == 'atmos':
             try:
-            # This try-except block will print any errors
-            # but prevent the code from stopping due to an
-            # error in one variable
-
                 # call agcm_to_cmor with args from the variable table
                 d = {
-                    'cmortable'     : 'CMIP6_' + str(cmor_table) + '.json'
-                ,   'cmorvar'       : str(var)
-
-                ,   'cccunits'      : str(row['units'])
-                ,   'cccts'         : str(file4cmor)
-                ,   'cccvar'        : str(tsvars[0])
-                ,   'chunk'         : str(chunk)
-
-                ,   'dimensions'    : str(row['dimensions'])
-                ,   'frequency'     : str(row['frequency'])
-                ,   'optdeck'       : optdeck
-
-                ,   'user_f'        : str(user_f)
-                ,   'ccchistory'    : str(row['CCCma optional deck'])
-                ,   'ccccomment'    : str(row['CCCma comment'])
-
-                ,   'cmor_logfile'  : cmor_logfile
-                ,   'production'    : production
+                   'cmortable'     : 'CMIP6_' + str(cmor_table) + '.json',
+                   'cmorvar'       : str(var),
+                   'source_ctabdir': source_vtabdir,
+                   'cccunits'      : str(row['units']),
+                   'cccts'         : str(file4cmor),
+                   'cccvar'        : str(tsvars[0]),
+                   'chunk'         : str(chunk),
+                   'dimensions'    : str(row['dimensions']),
+                   'frequency'     : str(row['frequency']),
+                   'optdeck'       : optdeck,
+                   'user_f'        : str(user_f),
+                   'ccchistory'    : str(row['CCCma optional deck']),
+                   'ccccomment'    : str(row['CCCma comment']),
+                   'cmor_logfile'  : cmor_logfile,
+                   'production'    : production
                 }
 
                 if True:
@@ -638,6 +634,12 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                 if compstats['cfcheck_wrns']['nfiles'] > 0:
                     cfcheck_wrns += 1; cfcheck_wrns_vars.append(var)
 
+        # check memory usage
+        pycmor_mem_usage = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        subprc_mem_usage = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+        print("Current pycmor RAM usage, after {} var {} = {} kb".format(conv_realm, var, pycmor_mem_usage))
+        print("Current subproc RAM usage, after {} var {} = {} kb".format(conv_realm, var,subprc_mem_usage))
+
     #=======================================
     # Check for hash deltas in output arrays
     #=======================================
@@ -657,6 +659,13 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
 
             # store new hash_info
             var_hashes[conv_key] = var_hash_info
+
+    #===============================
+    # Clean up any timeseries files
+    #===============================
+    for ts_file in glob.glob("sc_*"):
+        print("Cleaning {}".format(ts_file))
+        os.remove(ts_file)
 
     #===================================
     # Output stats and create final logs
