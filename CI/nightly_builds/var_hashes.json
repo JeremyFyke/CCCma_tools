@@ -8665,7 +8665,7 @@
         "hash_prod_cmmt": "c7fe6440b6a9d0491437df884596ce46c53fe9db"
     }, 
     "CanESM5-CanOE-volcello-Ofx-c2-his01-200501_200512": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": -6401376884553557690, 
         "hash_prod_cmmt": "c7fe6440b6a9d0491437df884596ce46c53fe9db"
     }, 
