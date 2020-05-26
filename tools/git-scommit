@@ -1,10 +1,15 @@
 #!/bin/bash
 # Commit to all submodules and super-repo
 
+# build command to use in lower repos
+#   - necessary to avoid issues caused $@ being expanded inappropriately in sfed
+cmd="git commit -a $@"
+
 # First recurse every submodule from the bottom up.
-# This makes sure that when modifying a "lower" submodule
+# to make sure that when modifying a "lower" submodule
 # the "higher" one knows about it, including the super-repo.
-git sfed "git commit -a $@ || :"
+git sfed "$cmd || :"
+
 # Repeat the same thing in the super-repo
 git commit -a "$@"
 
