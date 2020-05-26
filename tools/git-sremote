@@ -1,13 +1,25 @@
 #!/bin/bash
 # 
-# Add a remote based on a username
+# Add a remote to CanESM repo (and the associated submodules)
+#   - First arg:                namespace that the CanESM remote belongs to
+#   - (optional) Second Arg:    name to attach to the new remote - if not given, defaults to the first argument
 
 GITLAB_ROOT=git@gitlab.science.gc.ca
+
+# handle arguments
 [ -z "$1" ] && { echo "ERROR: You provide the username as the first argument" ; exit 1 ; }
+name_space=$1
+if [[ -n "$2" ]] ; then
+    # if second argument given, set the remote name to it
+    remote_name=$2
+else
+    # default to using the 1st argument
+    remote_name=$1
+fi
 
 # Verify that we are in the super-repo
 [ -d CanAM ] ||  { echo "ERROR: You MUST be in the CanESM super-repo" ; exit 1 ; }
 
 # Add the remote based on the name of the submodule 
-git submodule foreach --recursive "git remote add $1 $GITLAB_ROOT:$1/\$name.git"
-git remote add $1 $GITLAB_ROOT:$1/CanESM5.git
+git submodule foreach --recursive "git remote add ${remote_name} ${GITLAB_ROOT}:${name_space}/\$name.git"
+git remote add ${remote_name} ${GITLAB_ROOT}:${name_space}/CanESM5.git
