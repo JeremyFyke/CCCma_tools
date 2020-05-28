@@ -1,0 +1,2 @@
+This directory contains some pertinent data conversion code, particularly those between
+cccma data format and netcdf format.
