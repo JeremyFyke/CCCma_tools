@@ -2,35 +2,95 @@
 import argparse
 import re
 
-def set_sizes(input_file, output_file):
+def set_sizes(input_file, output_file, dyncore="spectral"):
     """
-        Extract the desired parameters from the necessary jobstring, and then
+        Extract the desired parameters from the input file, and then
         make the necessary inferences, performing consistency checks, then 
         create a sizes cpp file that will be used in the model compilation
     """
-    # open file, get first jobstring, removing comment and empty lines
-    with open(input_file, 'r') as f:
-        input_string = f.read()
-    input_string = get_first_jobstring(input_string)
-    input_string = strip_comment_and_empty_lines(input_string)
+    # open file and get text in raw string
+    input_string = open_file(input_file)
+    if dyncore == "spectral":
+        # clean string if its coming from a jobstring/basefile
+        input_string = get_first_jobstring(input_string)
+        input_string = strip_comment_and_empty_lines(input_string)
 
-    # get desired variable definitions from string
-    input_vars = extract_vars(input_string)
+    # get desired variable definitions
+    if dyncore == "spectral":
+        input_vars = extract_vars_spectral(input_string)
+    elif dyncore == "gem":
+        input_vars = extract_vars_gem(input_string)
 
-    # prep for output file by performing checks and calculating inferred vars
-    out_vars = process_vars(input_vars)
+    # produce the processed variables
+    if dyncore == "spectral":
+        out_vars = process_vars_spectral(input_vars)
+    elif dyncore == "gem":
+        out_vars = process_vars_gem(input_vars)
+
+    # create cpp file
     create_output_file(out_vars,output_file)
 
-def extract_vars(input_string):
+def open_file(input_file):
+    """ open file and return raw string """
+    with open(input_file, 'r') as f:
+        input_string = f.read()
+    return input_string
+
+def extract_vars_gem(input_string):
     """
-        Extract the desired variables from the input string, setting defaults 
+        Extract the desired variables from the input string, to be used for the gem model.
+        This model has the variables extracted from namelists, it doesn't require the same
+        split at the spectral version of this function.
+
+        The variables extracted are:
+            &cccma_psizes:
+                IOZTYP  -> switch for ozone distribution
+                LEVOZ   -> number of ozone levels
+                NRFP    -> number of secondary radiation calls
+
+            &grid:
+                Grid_ni -> GEM version of 'ilg', which is the number of longitudes
+
+            &gem_cfgs:
+                hyb     -> list of GEM vertical levels 
+
+            &physics_cfgs:
+                adv_Tr3d_name_S     -> list of advected 3d tracers in GEM 
+                nadv_Tr3d_name_S    -> list of nonadvected 3d tracers in GEM
+                tile_ilt_S          -> list of land tile types in GEM
+                tile_ikt_S          -> list of lake tile types in GEM
+                tile_iwt_S          -> list of ocean tile types in GEM
+    """
+    var_dict = {}
+
+    # define list of tuples for the variables to extract, and what namelist they belong too
+    vars_to_extract = [ ("IOZTYP",  "cccma_psizes"),
+                        ("LEVOZ",   "cccma_psizes"),
+                        ("NRFP",    "cccma_psizes"),
+                        ("Grd_ni",  "grid"),
+                        ("hyb",     "gem_cfgs"),
+                        ("adv_Tr3d_name_S", "physics_cfgs"),
+                        ("nadv_Tr3d_name_S", "physics_cfgs"), 
+                        ("tile_ilt_S", "physics_cfgs"),
+                        ("tile_ikt_S", "physics_cfgs"),
+                        ("tile_iwt_S", "physics_cfgs")]
+
+    # extract variable definitions
+    for var, namelist_name in vars_to_extract:
+        namelist = extract_namelist(namelist_name, input_string)
+        var_dict[var] = extract_var_namelist(var, namelist)
+    return var_dict
+
+def extract_vars_spectral(input_string):
+    """
+        Extract the desired variables from the input string, to be used for the spectral model, setting defaults 
         if they're not present. The types of extractions fall under two categories:
 
         1. Simple Vars
             these follow a simple var='val' model and include:
-                ntld        -> num. of land tiles in CLASS
-                ntlk        -> num. of lake tiles in CLASS
-                ntwt        -> num. of water tiles in CLASS
+                ntld        -> num. of land tile types in CLASS
+                ntlk        -> num. of lake tile types in CLASS
+                ntwt        -> num. of ocean tile types in CLASS
                 initpool    -> pool initialization value (0: init from 0, year: init from that year from file on disk, 
                                 negative val: init from cplr restart file)
                 lndcvrmod   -> cntrl how land cover is updtd (if 12345: update it continuously from year 2 year (1850->2100), 
@@ -69,11 +129,11 @@ def extract_vars(input_string):
 
     # define dictionary for variables that require their own function to extract, 
     #   where value is set to the specific function name used to pull the var from the basefile
-    complex_vars = {'NRFP' : extract_NRFP}
+    complex_vars = {'NRFP' : extract_NRFP_jobstring}
 
     # extract "simple" variables
     for var in simple_vars:
-        var_dict[var] = extract_simple_var(var,input_string)
+        var_dict[var] = extract_simple_var_jobstring(var,input_string)
 
     # extract "complex" variables
     for var in complex_vars:
@@ -86,9 +146,47 @@ def extract_vars(input_string):
             raise Exception(exc_string)
     return var_dict
 
-def extract_simple_var(varname, input_string):
+def extract_var_namelist(varname, input_string):
     """
-        Extract simple variable definition from the given input string, raising
+        extract the desired variable from the input string, which is assumed to be a singular namelist
+
+        Note..
+            At the moment, this function may fail in extracting variables if any of the definitions include
+            equal signs, or commas in them that aren't meant separate items in the main list. 
+            i.e. "Tr3d_list_S" in gem_cfgs -> if we want to extract more reliably, we should consider creating
+            a infrastructure environment for python and install the f90nml package
+    """
+    # use regex to extract shortest possible pattern for "var =* other_var=" or "var =* end_of_string" 
+    #   - \Z represents a token for the end of the string
+    #   - re.MULTILINE and re.DOTALL are used to match multiline patterns
+    regex_patt = r'\b{varname}\s*=.*?(?:[A-Za-z0-9_ ]+=|\Z)'.format(varname=varname)
+    matches = re.findall(regex_patt, input_string, re.MULTILINE | re.DOTALL) 
+    if len(matches) > 1:
+        raise Exception("More than one namelist entry found for {varname}!".format(varname=varname))
+    if len(matches) == 0:
+        raise Exception("No namelist entry found for {varname}!".format(varname=varname))
+
+    # if pattern matched "var =* other_var=", remove "other_var=" string
+    match = matches[0]
+    if match.endswith("="):
+        match = re.sub("[A-Za-z0-9_]+\s*=\Z", "", match)
+
+    # remove definition section from remaining match (i.e. "varname =")
+    match = re.sub("^{varname}\s*=".format(varname=varname), "", match)
+
+    # clean up string by removing unneccessy formatting, then split into lists
+    match = match.strip().replace('\n',' ').replace("'","").split(",")
+    
+    # remove empty entries and strip trailing/leading whitespate from entries
+    match = [ entry.strip() for entry in match if entry ]
+
+    # if this isn't a list, extract only entry
+    if len(match) == 1: match = match[0]
+    return match
+
+def extract_simple_var_jobstring(varname, input_string):
+    """
+        Extract simple variable definition from the given jobstring (basefile), raising
         an exception if the string isn't found.
     """
     # use regex to match the shortest possible pattern of "var=*;" OR "var=*\n"
@@ -108,14 +206,14 @@ def extract_simple_var(varname, input_string):
         raise Exception("No declaration for {varname} found in the jobstring!".format(varname=varname))
     return value
 
-def extract_NRFP(input_string):
+def extract_NRFP_jobstring(input_string):
     """
         Specialized extraction function for the number of secondary radiation calls.
         This is necessary because there is currently scripting in the basefile (a case statement) 
         that determines the value of NRFP from the value of 'RF_SCENARIO'
     """
     # get the value of RF_SCENARIO
-    RF_SCENARIO = extract_simple_var("RF_SCENARIO",input_string)
+    RF_SCENARIO = extract_simple_var_jobstring("RF_SCENARIO",input_string)
 
     # define regex pattern for the case statement and extract from string
     regex_patt = r'^\s* case \$RF_SCENARIO in.*?esac'
@@ -154,7 +252,66 @@ def extract_NRFP(input_string):
         NRFP = case_dict['*']
     return NRFP
 
-def process_vars(input_vars):
+def extract_namelist(namelist, input_string):
+    """
+        Given the input string, extract the specified namelist from it.
+    """
+    # use a look behind and look ahead to extract the shortest possible amount text between "&namelist" and "/"
+    regex_patt = r'(?<=&{namelist}).*?(?=/)'.format(namelist=namelist)
+    matches    = re.findall(regex_patt,input_string,
+                                re.MULTILINE | re.DOTALL)
+
+    # check number of matches
+    if len(matches) > 1:
+        raise Exception("More than one namelist found for {namelist}! Check the input file.".format(namelist=namelist))
+    if len(matches) == 0:
+        raise Exception("The namelist {namelist} was found! Check the input file.".format(namelist=namelist))
+    
+    namelist = matches[0]
+    return namelist
+
+def process_vars_gem(input_vars):
+    """
+        Take in the input variables and derive variables needed for the gem-CanAM code 
+    """
+    out_vars = {}
+
+    # number of longitudes
+    out_vars['ilg'] = int(input_vars['Grd_ni'])
+
+    # number of levels
+    out_vars['ilev'] = len(input_vars['hyb'])
+
+    # number of advected tracers taking care not to include tracers not included in cccma physics
+    gem_adv_tracers_to_exclude = ['HU']
+    out_vars['ntraca'] = len(input_vars['adv_Tr3d_name_S'])
+    for var in gem_adv_tracers_to_exclude:
+        if var in input_vars['adv_Tr3d_name_S']: 
+            print("Ignoring gem specific tracer {var}".format(var=var))
+            out_vars['ntraca'] -= 1
+
+    # number of non-advected tracers
+    gem_nadv_tracers_to_exclude = []
+    out_vars['ntracna'] = len(input_vars['nadv_Tr3d_name_S'])
+    for var in gem_adv_tracers_to_exclude:
+        if var in input_vars['nadv_Tr3d_name_S']: 
+            print("Ignoring gem specific tracer {var}".format(var=var))
+            out_vars['ntracna'] -= 1
+
+    # total number of tracers
+    out_vars['ntrac'] = out_vars['ntraca'] + out_vars['ntracna']
+
+    # number of land tile types
+    out_vars['ntld'] = len(input_vars['tile_ilt_S'])
+
+    # number of lake tile types
+    out_vars['ntlk'] = len(input_vars['tile_ikt_S'])
+
+    # number of ocean tile types
+    out_vars['ntwt'] = len(input_vars['tile_iwt_S'])
+    return out_vars
+
+def process_vars_spectral(input_vars):
     """
         Take in the input variables, perform consistency checks, derive additional vars
         and process variables -> this function essentially replaces gcmparm from old infrastructure
@@ -218,7 +375,7 @@ def process_vars(input_vars):
     ilgsld = out_vars['lonsld'] + 2
 
     # ---- determine the total number of longitude points (accounting for chaining) and 
-    #      add 1 to increase performance by limiting cache conflicts (perf. should be tested)
+    #      add 1 to increase performance by limiting cache conflicts (performance should be tested, as this may not be needed anymore)
     ilg_tp = ilgsl*nlatj + 1
     ilg_td = ilgsld*nlatjd + 1
 
@@ -292,8 +449,12 @@ if __name__ == '__main__':
     parser.add_argument("output_file",
         help="The desired file to store the processed variable definitions (cpp sizes file)")
 
+    # Define OPTIONAL arguments
+    parser.add_argument("-d", "--dyncore", metavar="DYN-CORE", dest='dyncore', choices=['spectral','gem'], default='spectral',
+        help="The dynamical core used in this model.")
+
     #===============================================
     # Parse arguments and launch processing function
     #===============================================
     args = parser.parse_args()
-    set_sizes(input_file=args.input_file, output_file=args.output_file)
+    set_sizes(input_file=args.input_file, output_file=args.output_file, dyncore=args.dyncore)
