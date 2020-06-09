@@ -2315,6 +2315,7 @@ def agcm_to_cmor(
             #show_field_info(dv) # testing
 
     if set_grid is not None:
+        d_levs_req = get_requested_levels( d_table['CMIP6_coordinate'] )
         for gn in set_grid:
             # gn = name the grid has (or will have) in dict dv
             # gn_req = name of the requested grid in the CMIP6 CV (aka data
