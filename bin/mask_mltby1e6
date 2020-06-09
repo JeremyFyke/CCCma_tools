@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+# Computes the mean for fields that need to be divided to by occurence counter and masked locations where the counter is zero
+# Also multiples by 1E6
+
+if [ $# -ne 4 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+pfx=$1
+inp1=$2 # Numerator
+inp2=$3 # Denominator
+out=$4
+
+access inp1 ${pfx}_${inp1}
+access inp2 ${pfx}_${inp2}
+
+# First multiply the numerator by 1E6
+
+echo "                 1E6" | ccc xlin inp1 inp1m
+
+# Then divide and mask the resulting field
+div inp1m inp2 temp
+echo "C* FMSKPLT        -1 NEXT   GT      0.00    1     1.E38    1" | ccc fmskplt temp ${pfx}_${out} inp2
+
+release inp1 inp2
+rm temp
