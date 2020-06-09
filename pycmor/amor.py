@@ -1937,6 +1937,7 @@ def agcm_to_cmor(
         cccunits        = None,
         cccts           = None,
         cccvar          = None,
+        cccdiagfile     = None,
         chunk           = None,
         dimensions      = None,
         frequency       = None,
@@ -2463,6 +2464,7 @@ def agcm_to_cmor(
     write_ps = not True # flag used for model levels data
     ps = None
     dims_ps = None
+    time_ps = None
 
     if not True:
         print
@@ -2629,7 +2631,7 @@ def agcm_to_cmor(
                         tab_name = re.sub("CMIP6_","",cmortable)
                         tab_name = re.sub("\.json","",tab_name)
                         suffix   = "{}_for_AGCM_ML_{}".format(cccvar_ps.lower(),tab_name)
-                        ccc_pfx  = cccts.rpartition('_ds')[0]
+                        ccc_pfx  = cccts.rpartition( '_' + cccdiagfile )[0] # e.g. cccdiagfile = 'gs', 'ds', etc
                         cccts_ps = "{}_{}".format(ccc_pfx,suffix)
                         if not os.path.exists(cccts_ps):
                             print("generating surface pressure file for model level conversion for {} in {}".format(cmorvar,tab_name))
@@ -2638,6 +2640,10 @@ def agcm_to_cmor(
                             print("using already generated {} for model level conversion for {} in {}".format(cccts_ps, cmorvar, tab_name))
                         cmorvar_ps = 'ps'
                         dimensions_ps = d_table[cmortable]['variable_entry'][cmorvar_ps]['dimensions']
+
+                        l = [s for s in dimensions_ps.split() if 'time' in s] # find the name of the time dimension (e.g. 'time', 'time1')
+                        assert len(l) == 1, 'surface pressure should have only one time dimension'
+                        time_ps = l[0]
 
                         if not True:
                             print dims
@@ -3008,6 +3014,11 @@ def agcm_to_cmor(
 
     if write_ps:
         # Add surface pressure to output file (for model levels output)
+
+        # zfactor_name seems to depend on what kind of time dimension is present.
+        d_zfactor_time = {'time' : 'ps', 'time1' : 'ps1', 'time2' : 'ps2'}
+        # 8jun.20: haven't tested ps2, just assuming it follows same rule as ps & ps1
+
         d = {
             'zaxis_id'          : d_cmor_axis['level'],
             'axis_ids'          : [ d_cmor_axis[dn] for dn in dims_ps ],
@@ -3020,14 +3031,16 @@ def agcm_to_cmor(
             # is to name it 'ps1' instead. (21 Feb 2020)
             # Note that 'ps' is the surface pressure variable listed in CMIP6_6hrLev.json.
             # 'ps1' instead is listed in CMIP6_formula_terms.json.
-            'zfactor_name'      : 'ps1',
+            #'zfactor_name'      : 'ps1',
+            # Update: it seems to depend on the name of the time dimension ('time', 'time1',...)
+            'zfactor_name'      : d_zfactor_time[time_ps],
             'units'             : units_ps,
         }
    
         if not True:
             print 
             print 'defining zfactor for surface pressure'
-            print dims_ps     
+            print dims_ps, time_ps
             print d
             print
         
