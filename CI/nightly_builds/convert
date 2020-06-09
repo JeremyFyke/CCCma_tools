@@ -95,10 +95,13 @@ for conversion in $CONVERT_LST; do
     jobid=$(jobsub -c $HDNODE --cwd callcp.sh -- -v "$ARGLST" -N $jobname -o $otp_f)
     
     # since we are writing hashes to a single file.. these must be serial. Monitor the job
-    until (( jobrunning == 0 )) ; do
+    until [ "$jobrunning" == "0" ] ; do
         sleep 60
         echo "$(date)"
         jobrunning=0
+
+        # output job status for viewer 
+        jobst -c $HDNODE -u $(whoami)
         
         # if job is still running, flip switch to 1
         jobchk -c $HDNODE $jobid && jobrunning=1 || :
