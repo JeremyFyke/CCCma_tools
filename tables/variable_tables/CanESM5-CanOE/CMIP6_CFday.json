@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.31_CANOE__BACKUP_07May2020_18h46m24sUTC.xlsx output_variables_dreq01.00.31__BACKUP_07May2020_18h46m23sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31_CANOE__BACKUP_11Jun2020_19h40m45sUTC.xlsx output_variables_dreq01.00.31__BACKUP_11Jun2020_19h40m42sUTC.xlsx", 
     "MIP table": "CFday"
   }, 
   "albisccp": {
@@ -811,7 +811,7 @@
     "CCCma TS var name": "PS", 
     "CCCma diag file": "dsd", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "mltby100", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -1300,9 +1300,9 @@
     "CMOR Name, any freq": "wap500", 
     "CCCma check": "Jason", 
     "CCCma hist file": "gs", 
-    "CCCma hist var names": "OMET", 
+    "CCCma hist var names": "OMEG", 
     "CCCma hist var frequency": "ISGG", 
-    "CCCma TS var name": "OMET", 
+    "CCCma TS var name": "OMEG", 
     "CCCma diag file": "dp", 
     "CCCma units": null, 
     "CCCma optional deck": null, 

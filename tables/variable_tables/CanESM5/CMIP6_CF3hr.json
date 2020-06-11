@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.31__BACKUP_07May2020_18h46m23sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31__BACKUP_11Jun2020_19h40m42sUTC.xlsx", 
     "MIP table": "CF3hr"
   }, 
   "ci": {
@@ -773,7 +773,7 @@
     "CCCma TS var name": "SRHI", 
     "CCCma diag file": "3h", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "mltby100", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
