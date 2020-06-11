@@ -20,7 +20,7 @@ vtabdir=$NCCONV_DIR/tables/variable_tables  # Name of directory containing the v
 chunk='2005_2005'                           # Time chunk to process
 outpath='.'                                 # output location of netcdf files produced by CMOR
 nemo_mesh_mask='nemo_mesh_mask_rc3.nc'      # define the mask file used (only necessary for runs without a 'time-series-like' mask file saved)
-version='v20190213'
+version='myversion'
 
 # Set up additional environment considerations
 export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
