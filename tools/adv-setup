@@ -195,7 +195,7 @@ if  [ -z "$CANESM_SRCLNK" ]; then
     # POTENTIAL: this could be turned into a submodule
     ssh $FE_TRUE_HOST "cd $CCRNSRC && git clone --recursive git@gitlab.science.gc.ca:CanESM/ncconv.git"
     cd ncconv
-    git checkout v1.3.3 && git submodule update
+    git checkout v1.3.4 && git submodule update
     NCCONV_SHA1=`git rev-parse HEAD`
     cd $CCRNSRC
 else
