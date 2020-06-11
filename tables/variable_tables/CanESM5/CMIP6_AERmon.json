@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.31__BACKUP_07May2020_18h46m23sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31__BACKUP_11Jun2020_19h40m42sUTC.xlsx", 
     "MIP table": "AERmon"
   }, 
   "abs550aer": {
@@ -3811,9 +3811,9 @@
     "CCCma hist var names": "RELL CLDL", 
     "CCCma hist var frequency": "ISRAD", 
     "CCCma TS var name": "RELL CLDL", 
-    "CCCma diag file": null, 
+    "CCCma diag file": "gp", 
     "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma optional deck": "mask_mltby1em6", 
     "CCCma comment": "define xtrals, cldmic2", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
