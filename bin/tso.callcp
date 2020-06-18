@@ -82,7 +82,10 @@ export HALLN=$HALLN
       ################################################      
       ### setup as in $RUNPATH/ncconv/pycmor/callcp.sh
       # Set up additional environment considerations
-      #export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
+
+      global_db=/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
+      local_db=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db
+      [[ -s $local_db ]] && export DATAPATH_DB=$global_db:$local_db
 
       # Name of directory containing the variable tables 
       #   - NCCONV_DIR is set in config-pycmor. 
@@ -97,9 +100,10 @@ export HALLN=$HALLN
       outpath=$dirwrk00/${runid}
 
       ### make sure chunk is in right format. Some old runs used format of year_year
-      chunk=$(fdb ls -l sc_${runid}_${year}*|head -1|cut -d_ -f3-4)
-      echo " Converting ... ${runid}_${chunk} ... $ctab " 
+      [[ ${#chunk_in_file} == 0 ]] && chunk_in_file=$(fdb ls -l "sc_${runid}_${year}*"|head -1|cut -d_ -f3-4)
+      [[ ${#chunk_in_file} == 9 ]] && chunk=${year}_${year}
 
+      echo " Converting ... ${runid}_${chunk} ... $ctab " 
       if [[ $varslist ]]; then
         varslist=$(echo $varslist|sed -e 's/^ //' -e 's/ $//')
         (pycmor.py  --prod -L -r $runid -m $nemo_mesh_mask -t "$ctab" -d $vtabdir -o $outpath -k $chunk -v $version -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
