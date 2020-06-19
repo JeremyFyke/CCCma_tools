@@ -1,5 +1,7 @@
 #!/bin/bash
 
+export LD_LIBRARY_PATH=/usr/local/lib
+
 # nominal MPI run of the model
 ./clean
-mpiexec -n 1 AGCM : -n 1 CPL : -n 1 nemo.exe
+mpiexec -n 1 ./AGCM : -n 1 ./CPL : -n 1 ./nemo.exe
