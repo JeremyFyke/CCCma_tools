@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# Cleanup some runfiles
+
+rm -f pic* mesh* OZ timing.* tracer.stat*

@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# nominal MPI run of the model
+./clean
+mpiexec -n 1 AGCM : -n 1 CPL : -n 1 nemo.exe
