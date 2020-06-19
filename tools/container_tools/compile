@@ -14,7 +14,7 @@ cp Makefile.gcc Makefile && make clean && make > ${CWD}/compile_cancpl.log 2>&1 
 
 # Compile NEMO coupled config for gcc
 cd /home/canesm/canesm/CanNEMO/nemo/CONFIG
-./makenemo clean && ./makename -j 8 -n CCC_CANCPL_ORCA1_LIM_CMOC -m gfortran_linux > ${CWD}/compile_cannemo.log 2>&1 &
+./makenemo clean && ./makenemo -j 8 -n CCC_CANCPL_ORCA1_LIM_CMOC -m gfortran_linux > ${CWD}/compile_cannemo.log 2>&1 &
 
 wait
 cd $CWD
