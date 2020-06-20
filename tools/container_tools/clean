@@ -2,4 +2,4 @@
 
 # Cleanup some runfiles
 
-rm -f pic* mesh* OZ timing.* tracer.stat*
+rm -f core mpp* timing* ocean.output* layout* mesh* tracer* solver* pic-config* Switches NEW* time.* OUT* cpl_restart_out.nc final.state out cpl_atm_grid.nc cpl_ocn_grid.nc cpl_fland cpl_fland_info.nc cpl_history.nc PET0* mono.output*
