@@ -21,7 +21,7 @@ set -a
  run_start_time="yyyy:mm"; run_stop_time="yyyy:mm";
 
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}";
- lopgm="lopgm"; stime="10800"; memory1="32gb";
+ lopgm="lopgm"; stime="10800"; memory1="75gb";
 
 #  * ............................ Condef Parameters ............................
 
