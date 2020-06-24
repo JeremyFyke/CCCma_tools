@@ -6,11 +6,11 @@ CWD=`pwd`
 
 # Compile CanAM
 cd /home/canesm/canesm/CanAM/build
-cp Makefile.gcc Makefile && make clean && make > ${CWD}/compile_canam.log 2>&1 &
+make -f Makefile.gcc clean && make -f Makefile.gcc > ${CWD}/compile_canam.log 2>&1 &
 
 # compile CanCPL
 cd /home/canesm/canesm/CanCPL/build
-cp Makefile.gcc Makefile && make clean && make > ${CWD}/compile_cancpl.log 2>&1 &
+cp Makefile.gcc Makefile && make clean && make -f Makefile.gcc > ${CWD}/compile_cancpl.log 2>&1 &
 
 # Compile NEMO coupled config for gcc
 cd /home/canesm/canesm/CanNEMO/nemo/CONFIG
