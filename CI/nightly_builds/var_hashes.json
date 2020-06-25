@@ -1210,7 +1210,7 @@
         "hash_prod_cmmt": "4ccc8d937b308d4a88fa0c3949d768007c2b3a0f"
     }, 
     "CanESM5-CanOE-co2-Amon-c2-his01-200501_200512": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": -11030321199159385336, 
         "hash_prod_cmmt": "b9ad2584d2849d39df99cea7226718ce549f0296"
     }, 
