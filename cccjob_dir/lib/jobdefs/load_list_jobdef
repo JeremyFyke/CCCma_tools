@@ -80,10 +80,10 @@
    fi
  fi
 
- load_list_start_year=`echo $load_list_start_year|awk '{printf "%3.3d",$1}' -`
- load_list_start_mon=`echo $load_list_start_mon|awk '{printf "%2.2d",$1}' -`
- load_list_end_year=`echo $load_list_end_year|awk '{printf "%3.3d",$1}' -`
- load_list_end_mon=`echo $load_list_end_mon|awk '{printf "%2.2d",$1}' -`
+ load_list_start_year=`echo $load_list_start_year|awk '{printf "%04d",$1}' -`
+ load_list_start_mon=`echo $load_list_start_mon|awk '{printf "%02d",$1}' -`
+ load_list_end_year=`echo $load_list_end_year|awk '{printf "%04d",$1}' -`
+ load_list_end_mon=`echo $load_list_end_mon|awk '{printf "%02d",$1}' -`
 
  [ -z "$load_list_start_year" ] && bail "load_list_start_year is null"
  [ -z "$load_list_end_year" ]   && bail "load_list_end_year is null"

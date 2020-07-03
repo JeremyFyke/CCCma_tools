@@ -752,15 +752,15 @@ sub format_vlist {
     # certain variables require a particular format
     $vval = sprintf "%10d",   $vval if $vname eq "kfinal";
     $vval = sprintf "%5d",    $vval if $vname eq "ksteps";
-    $vval = sprintf "%3.3d",  $vval if $vname eq "year";
-    $vval = sprintf "%3.3d",  $vval if $vname eq "year_restart";
-    $vval = sprintf "%2.2d",  $vval if $vname eq "mon";
-    $vval = sprintf "%2.2d",  $vval if $vname eq "mon_restart";
-    $vval = sprintf "%3.3d",  $vval if $vname eq "year_rdiag_start";
-    $vval = sprintf "%3.3d",  $vval if $vname eq "run_start_year";
-    $vval = sprintf "%3.3d",  $vval if $vname eq "run_stop_year";
-    $vval = sprintf "%2.2d",  $vval if $vname eq "run_start_month";
-    $vval = sprintf "%2.2d",  $vval if $vname eq "run_stop_month";
+    $vval = sprintf "%04d",  $vval if $vname eq "year";
+    $vval = sprintf "%04d",  $vval if $vname eq "year_restart";
+    $vval = sprintf "%02d",  $vval if $vname eq "mon";
+    $vval = sprintf "%02d",  $vval if $vname eq "mon_restart";
+    $vval = sprintf "%04d",  $vval if $vname eq "year_rdiag_start";
+    $vval = sprintf "%04d",  $vval if $vname eq "run_start_year";
+    $vval = sprintf "%04d",  $vval if $vname eq "run_stop_year";
+    $vval = sprintf "%02d",  $vval if $vname eq "run_start_month";
+    $vval = sprintf "%02d",  $vval if $vname eq "run_stop_month";
     $vval = sprintf "%5d",    $vval if $vname eq "issp";
     $vval = sprintf "%5d",    $vval if $vname eq "isgg";
     $vval = sprintf "%5d",    $vval if $vname eq "israd";
@@ -2018,7 +2018,7 @@ sub expand_template { my (%TEMPLATE) = @_;
   my $first_loop_iter=1;
   YEARLOOP: for ($year=$run_start_year; $year<=$run_end_year; $year++) {
 
-    $year = sprintf("%3.3d",$year);
+    $year = sprintf("%04d",$year);
 
     if ($year == $run_start_year) {
       $start_mon = $run_start_month;
@@ -2035,27 +2035,27 @@ sub expand_template { my (%TEMPLATE) = @_;
       # previous year and month will be the start of the job string
       $previous_year = $year;
       $previous_month = $start_mon;
-      $annual{previous_year}     = sprintf("%3.3d",$previous_year);
-      $annual{previous_month}    = sprintf("%2.2d",$previous_month);
-      $monthly{previous_year}    = sprintf("%3.3d",$previous_year);
-      $monthly{previous_month}   = sprintf("%2.2d",$previous_month);
-      $yearly{previous_year}     = sprintf("%3.3d",$previous_year);
-      $yearly{previous_month}    = sprintf("%2.2d",$previous_month);
-      $special{previous_year}    = sprintf("%3.3d",$previous_year);
-      $special{previous_month}   = sprintf("%2.2d",$previous_month);
+      $annual{previous_year}     = sprintf("%04d",$previous_year);
+      $annual{previous_month}    = sprintf("%02d",$previous_month);
+      $monthly{previous_year}    = sprintf("%04d",$previous_year);
+      $monthly{previous_month}   = sprintf("%02d",$previous_month);
+      $yearly{previous_year}     = sprintf("%04d",$previous_year);
+      $yearly{previous_month}    = sprintf("%02d",$previous_month);
+      $special{previous_year}    = sprintf("%04d",$previous_year);
+      $special{previous_month}   = sprintf("%02d",$previous_month);
       foreach (@Nyearskey) {
-        $prevyear{$_}  = sprintf("%3.3d",$previous_year);
-        $prevmonth{$_} = sprintf("%2.2d",$previous_month);
+        $prevyear{$_}  = sprintf("%04d",$previous_year);
+        $prevmonth{$_} = sprintf("%02d",$previous_month);
       };
       foreach (@Nmonthskey) {
-        $prevyear{$_}  = sprintf("%3.3d",$previous_year);
-        $prevmonth{$_} = sprintf("%2.2d",$previous_month);
+        $prevyear{$_}  = sprintf("%04d",$previous_year);
+        $prevmonth{$_} = sprintf("%02d",$previous_month);
       };
     };
 
     # loop over months appending sections to $job
     MONTHLOOP: for ($mon=$start_mon; $mon<=$end_mon; $mon+=$months) {
-      $mon = sprintf("%2.2d",$mon);
+      $mon = sprintf("%02d",$mon);
 
       if ($mon+$months_run-1<=12) {
 	  $kfinal = $offset_kount + ($year-$offset_year) * $steps_per_year + $eom_kount[$mon+$months_run-1];
@@ -2101,12 +2101,12 @@ sub expand_template { my (%TEMPLATE) = @_;
       }
 
       if ($mon == 1) {
-        $mon_restart = sprintf("%2.2d",12);
-        $year_restart = sprintf("%3.3d",$year-1);
+        $mon_restart = sprintf("%02d",12);
+        $year_restart = sprintf("%04d",$year-1);
       }
       else {
-        $mon_restart = sprintf("%2.2d",$mon-1);
-        $year_restart = sprintf("%3.3d",$year);
+        $mon_restart = sprintf("%02d",$mon-1);
+        $year_restart = sprintf("%04d",$year);
       }
 
       # first_job_in_run is set true when the current year/month are equal to
@@ -2140,9 +2140,9 @@ sub expand_template { my (%TEMPLATE) = @_;
         # initsp=on implies changes to 4 other variables:
         # samerun, year_restart, mon and mon_restart
         $samerun="off";
-        $year_restart=sprintf("%3.3d",$year);
+        $year_restart=sprintf("%04d",$year);
         $mon = "01";
-        $mon_restart=sprintf("%2.2d",$mon);
+        $mon_restart=sprintf("%02d",$mon);
       } else {
         unless ($first_job_in_run) {
           # On the first job in the run use the values defined above
@@ -2177,8 +2177,8 @@ sub expand_template { my (%TEMPLATE) = @_;
       $next_month = $mon + $months -  1;
       $next_year  = $year + int(($next_month-1)/12);
       if ($next_month > 12) {$next_month = 1 + ($next_month-1)%12};
-      $next_year  = sprintf("%3.3d",$next_year);
-      $next_month = sprintf("%2.2d",$next_month);
+      $next_year  = sprintf("%04d",$next_year);
+      $next_month = sprintf("%02d",$next_month);
       $next_kount = sprintf("%10d",$kount_last_iter);
 
       # skip the remainder of the loop when $kount_start_iter is negative
@@ -2228,8 +2228,8 @@ sub expand_template { my (%TEMPLATE) = @_;
       my $rcm_next_month = $mon + $months;
       my $rcm_next_year  = $year + int(($rcm_next_month-1)/12);
       if ($rcm_next_month > 12) {$rcm_next_month = 1 + ($rcm_next_month-1)%12};
-      $rcm_next_year  = sprintf("%3.3d",$rcm_next_year);
-      $rcm_next_month = sprintf("%2.2d",$rcm_next_month);
+      $rcm_next_year  = sprintf("%04d",$rcm_next_year);
+      $rcm_next_month = sprintf("%02d",$rcm_next_month);
       my $rcm_M1         = "${year}_m${mon}_";
       my $rcm_M2         = "${rcm_next_year}_m${rcm_next_month}_";
       my $rcm_RUNP       =
@@ -2481,13 +2481,13 @@ sub expand_template { my (%TEMPLATE) = @_;
               # define current values for parameters to be substituted
 
               ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                               sprintf("%3.3d",$curr_year));
+                               sprintf("%04d",$curr_year));
               ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                               sprintf("%2.2d",$curr_mon));
+                               sprintf("%02d",$curr_mon));
               ($thisjob) = shell_var_subs::var_replace($thisjob,"next_year",
-                               sprintf("%3.3d",$yearpN));
+                               sprintf("%04d",$yearpN));
               ($thisjob) = shell_var_subs::var_replace($thisjob,"next_month",
-                               sprintf("%2.2d",$monpN));
+                               sprintf("%02d",$monpN));
 
               if ($split_thisjob) {
                 # Insert multiple jobs with differences in only certain parameters
@@ -2510,13 +2510,13 @@ sub expand_template { my (%TEMPLATE) = @_;
                     print "year_a=$year_a mon_a=$mon_a ... year_b=$year_b mon_b=$mon_b\n";
                   }
                   ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                               sprintf("%3.3d",$year_a));
+                               sprintf("%04d",$year_a));
                   ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                               sprintf("%2.2d",$mon_a));
+                               sprintf("%02d",$mon_a));
                   ($thisjob) = shell_var_subs::var_replace($thisjob,"next_year",
-                               sprintf("%3.3d",$year_b));
+                               sprintf("%04d",$year_b));
                   ($thisjob) = shell_var_subs::var_replace($thisjob,"next_month",
-                               sprintf("%2.2d",$mon_b));
+                               sprintf("%02d",$mon_b));
                   $str .= $thisjob;
                   # delt_mon=0 means mon_b,year_b is equal to monpN,yearpN
                   last if $delt_mon == 0;
@@ -2536,10 +2536,10 @@ sub expand_template { my (%TEMPLATE) = @_;
 
             # set previous_(year/month) to the month after the the last time
             # the section was inserted
-            $prevmonth{$Nkey} = sprintf("%2.2d",$mon + 1);
+            $prevmonth{$Nkey} = sprintf("%02d",$mon + 1);
             if ($prevmonth{$Nkey} > 12) {
-              $prevmonth{$Nkey} = sprintf("%2.2d",1);
-              $prevyear{$Nkey} = sprintf("%3.3d",$year + 1);
+              $prevmonth{$Nkey} = sprintf("%02d",1);
+              $prevyear{$Nkey} = sprintf("%04d",$year + 1);
             } else {
               $prevyear{$Nkey} = $year;
             }
@@ -2789,13 +2789,13 @@ sub expand_template { my (%TEMPLATE) = @_;
             }
 
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                              sprintf("%3.3d",$curr_year));
+                              sprintf("%04d",$curr_year));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                              sprintf("%2.2d",$curr_mon));
+                              sprintf("%02d",$curr_mon));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"next_year",
-                              sprintf("%3.3d",$yearpN));
+                              sprintf("%04d",$yearpN));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"next_month",
-                              sprintf("%2.2d",$monpN));
+                              sprintf("%02d",$monpN));
 
             if ($split_thisjob) {
               # Insert multiple jobs with differences in only certain parameters
@@ -2818,13 +2818,13 @@ sub expand_template { my (%TEMPLATE) = @_;
                   print "year_a=$year_a mon_a=$mon_a ... year_b=$year_b mon_b=$mon_b\n";
                 }
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                             sprintf("%3.3d",$year_a));
+                             sprintf("%04d",$year_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                             sprintf("%2.2d",$mon_a));
+                             sprintf("%02d",$mon_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"next_year",
-                             sprintf("%3.3d",$year_b));
+                             sprintf("%04d",$year_b));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"next_month",
-                             sprintf("%2.2d",$mon_b));
+                             sprintf("%02d",$mon_b));
                 $str .= $thisjob;
                 # delt_mon=0 means mon_b,year_b is equal to monpN,yearpN
                 last if $delt_mon == 0;
@@ -2842,10 +2842,10 @@ sub expand_template { my (%TEMPLATE) = @_;
             }
           };
           # set previous_(year/month) to the last time the section was inserted
-          $prevmonth{$Nkey} = sprintf("%2.2d",$mon + 1);
+          $prevmonth{$Nkey} = sprintf("%02d",$mon + 1);
           if ($prevmonth{$Nkey} > 12) {
-            $prevmonth{$Nkey} = sprintf("%2.2d",1);
-            $prevyear{$Nkey} = sprintf("%3.3d",$year + 1);
+            $prevmonth{$Nkey} = sprintf("%02d",1);
+            $prevyear{$Nkey} = sprintf("%04d",$year + 1);
           } else {
             $prevyear{$Nkey} = $year;
           };
@@ -2970,13 +2970,13 @@ sub expand_template { my (%TEMPLATE) = @_;
             ($thisjob) = shell_var_subs::var_replace($thisjob,"mon",$mon);
 
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                            sprintf("%3.3d",$curr_year));
+                            sprintf("%04d",$curr_year));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                            sprintf("%2.2d",$curr_mon));
+                            sprintf("%02d",$curr_mon));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"next_year",
-                            sprintf("%3.3d",$nxt_year));
+                            sprintf("%04d",$nxt_year));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"next_month",
-                            sprintf("%2.2d",$nxt_mon));
+                            sprintf("%02d",$nxt_mon));
 
             if ($split_thisjob) {
               # Insert multiple jobs with differences in only certain parameters
@@ -2999,13 +2999,13 @@ sub expand_template { my (%TEMPLATE) = @_;
                   print "year_a=$year_a mon_a=$mon_a ... year_b=$year_b mon_b=$mon_b\n";
                 }
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                             sprintf("%3.3d",$year_a));
+                             sprintf("%04d",$year_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                             sprintf("%2.2d",$mon_a));
+                             sprintf("%02d",$mon_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"next_year",
-                             sprintf("%3.3d",$year_b));
+                             sprintf("%04d",$year_b));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"next_month",
-                             sprintf("%2.2d",$mon_b));
+                             sprintf("%02d",$mon_b));
                 $str .= $thisjob;
                 # delt_mon=0 means mon_b,year_b is equal to nxt_mon,nxt_year
                 last if $delt_mon == 0;
@@ -3025,10 +3025,10 @@ sub expand_template { my (%TEMPLATE) = @_;
 
           # set previous_(year/month) to the month after the the last time
           # the section was inserted
-          $annual{previous_month} = sprintf("%2.2d",$mon + 1);
+          $annual{previous_month} = sprintf("%02d",$mon + 1);
           if ($annual{previous_month} > 12) {
-            $annual{previous_month} = sprintf("%2.2d",1);
-            $annual{previous_year} = sprintf("%3.3d",$year + 1);
+            $annual{previous_month} = sprintf("%02d",1);
+            $annual{previous_year} = sprintf("%04d",$year + 1);
           } else {
             $annual{previous_year} = $year;
           };
@@ -3055,9 +3055,9 @@ sub expand_template { my (%TEMPLATE) = @_;
           my @splitjob = split_job_string($str);
 
           # define current values for parameters to be substituted
-          my $mon1 = sprintf("%2.2d",$mon);
-          my $mon2 = sprintf("%2.2d",$mon+1);
-          my $mon3 = sprintf("%2.2d",$mon+2);
+          my $mon1 = sprintf("%02d",$mon);
+          my $mon2 = sprintf("%02d",$mon+1);
+          my $mon3 = sprintf("%02d",$mon+2);
           my $qend_month = $mon + 2;
           my $qend_year = $year;
           if ($qend_month > 12) {
@@ -3173,13 +3173,13 @@ sub expand_template { my (%TEMPLATE) = @_;
             ($thisjob,$rv5) = shell_var_subs::var_replace($thisjob,"mon3",$mon3);
 
             ($thisjob,$rv6) = shell_var_subs::var_replace($thisjob,"current_year",
-                                  sprintf("%3.3d",$curr_year));
+                                  sprintf("%04d",$curr_year));
             ($thisjob,$rv6) = shell_var_subs::var_replace($thisjob,"current_month",
-                                  sprintf("%2.2d",$curr_mon));
+                                  sprintf("%02d",$curr_mon));
             ($thisjob,$rv6) = shell_var_subs::var_replace($thisjob,"next_year",
-                                  sprintf("%3.3d",$nxt_year));
+                                  sprintf("%04d",$nxt_year));
             ($thisjob,$rv6) = shell_var_subs::var_replace($thisjob,"next_month",
-                                  sprintf("%2.2d",$nxt_mon));
+                                  sprintf("%02d",$nxt_mon));
 
             if ($split_thisjob) {
               # Insert multiple jobs with differences in only certain parameters
@@ -3202,13 +3202,13 @@ sub expand_template { my (%TEMPLATE) = @_;
                   print "year_a=$year_a mon_a=$mon_a ... year_b=$year_b mon_b=$mon_b\n";
                 }
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                             sprintf("%3.3d",$year_a));
+                             sprintf("%04d",$year_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                             sprintf("%2.2d",$mon_a));
+                             sprintf("%02d",$mon_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"next_year",
-                             sprintf("%3.3d",$year_b));
+                             sprintf("%04d",$year_b));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"next_month",
-                             sprintf("%2.2d",$mon_b));
+                             sprintf("%02d",$mon_b));
                 $str .= $thisjob;
                 # delt_mon=0 means mon_b,year_b is equal to nxt_mon,nxt_year
                 last if $delt_mon == 0;
@@ -3459,13 +3459,13 @@ sub expand_template { my (%TEMPLATE) = @_;
             }
 
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                             sprintf("%3.3d",$curr_year));
+                             sprintf("%04d",$curr_year));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                             sprintf("%2.2d",$curr_mon));
+                             sprintf("%02d",$curr_mon));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_year",
-                             sprintf("%3.3d",$prev_year));
+                             sprintf("%04d",$prev_year));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_month",
-                             sprintf("%2.2d",$prev_mon));
+                             sprintf("%02d",$prev_mon));
 
             # RCM parameters
             if ($main::MK_RCM_DATA) {
@@ -3507,13 +3507,13 @@ sub expand_template { my (%TEMPLATE) = @_;
                   print "year_a=$year_a mon_a=$mon_a ... year_b=$year_b mon_b=$mon_b\n";
                 }
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_year",
-                             sprintf("%3.3d",$year_a));
+                             sprintf("%04d",$year_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_month",
-                             sprintf("%2.2d",$mon_a));
+                             sprintf("%02d",$mon_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                             sprintf("%3.3d",$year_b));
+                             sprintf("%04d",$year_b));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                             sprintf("%2.2d",$mon_b));
+                             sprintf("%02d",$mon_b));
                 $str .= $thisjob;
                 # delt_mon=0 means mon_b,year_b is equal to curr_mon,curr_year
                 last if $delt_mon == 0;
@@ -3533,8 +3533,8 @@ sub expand_template { my (%TEMPLATE) = @_;
 
           # set $monthly{previous_(year/month)} to the month the last time
           # the section was inserted
-          $monthly{previous_month} = sprintf("%2.2d",$mon);
-          $monthly{previous_year}  = sprintf("%3.3d",$year);
+          $monthly{previous_month} = sprintf("%02d",$mon);
+          $monthly{previous_year}  = sprintf("%04d",$year);
 
           # Append to the job string
           $job .= $str;
@@ -3692,16 +3692,16 @@ sub expand_template { my (%TEMPLATE) = @_;
             ($thisjob,$rv1) = shell_var_subs::var_replace($thisjob,"year",$year);
             ($thisjob,$rv2) = shell_var_subs::var_replace($thisjob,"mon", $mon);
             ($thisjob,$rv3) = shell_var_subs::var_replace($thisjob,
-                                  "yearm1",sprintf("%3.3d",$year-1));
+                                  "yearm1",sprintf("%04d",$year-1));
 
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                             sprintf("%3.3d",$curr_year));
+                             sprintf("%04d",$curr_year));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                             sprintf("%2.2d",$curr_mon));
+                             sprintf("%02d",$curr_mon));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_year",
-                             sprintf("%3.3d",$prev_year));
+                             sprintf("%04d",$prev_year));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_month",
-                             sprintf("%2.2d",$prev_mon));
+                             sprintf("%02d",$prev_mon));
 
             if ($split_thisjob) {
               # Insert multiple jobs with differences in only certain parameters
@@ -3724,13 +3724,13 @@ sub expand_template { my (%TEMPLATE) = @_;
                   print "year_a=$year_a mon_a=$mon_a ... year_b=$year_b mon_b=$mon_b\n";
                 }
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_year",
-                             sprintf("%3.3d",$year_a));
+                             sprintf("%04d",$year_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_month",
-                             sprintf("%2.2d",$mon_a));
+                             sprintf("%02d",$mon_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                             sprintf("%3.3d",$year_b));
+                             sprintf("%04d",$year_b));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                             sprintf("%2.2d",$mon_b));
+                             sprintf("%02d",$mon_b));
                 $str .= $thisjob;
                 # delt_mon=0 means mon_b,year_b is equal to curr_mon,curr_year
                 last if $delt_mon == 0;
@@ -3896,13 +3896,13 @@ sub expand_template { my (%TEMPLATE) = @_;
             ($thisjob,$rv2) = shell_var_subs::var_replace($thisjob,"mon", $mon);
 
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                             sprintf("%3.3d",$curr_year));
+                             sprintf("%04d",$curr_year));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                             sprintf("%2.2d",$curr_mon));
+                             sprintf("%02d",$curr_mon));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_year",
-                             sprintf("%3.3d",$prev_year));
+                             sprintf("%04d",$prev_year));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_month",
-                             sprintf("%2.2d",$prev_mon));
+                             sprintf("%02d",$prev_mon));
 
             if ($split_thisjob) {
               # Insert multiple jobs with differences in only certain parameters
@@ -3925,13 +3925,13 @@ sub expand_template { my (%TEMPLATE) = @_;
                   print "year_a=$year_a mon_a=$mon_a ... year_b=$year_b mon_b=$mon_b\n";
                 }
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_year",
-                             sprintf("%3.3d",$year_a));
+                             sprintf("%04d",$year_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_month",
-                             sprintf("%2.2d",$mon_a));
+                             sprintf("%02d",$mon_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                             sprintf("%3.3d",$year_b));
+                             sprintf("%04d",$year_b));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                             sprintf("%2.2d",$mon_b));
+                             sprintf("%02d",$mon_b));
                 $str .= $thisjob;
                 # delt_mon=0 means mon_b,year_b is equal to curr_mon,curr_year
                 last if $delt_mon == 0;
@@ -4096,13 +4096,13 @@ sub expand_template { my (%TEMPLATE) = @_;
             ($thisjob,$rv2) = shell_var_subs::var_replace($thisjob,"mon", $mon);
 
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                             sprintf("%3.3d",$curr_year));
+                             sprintf("%04d",$curr_year));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                             sprintf("%2.2d",$curr_mon));
+                             sprintf("%02d",$curr_mon));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_year",
-                             sprintf("%3.3d",$prev_year));
+                             sprintf("%04d",$prev_year));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_month",
-                             sprintf("%2.2d",$prev_mon));
+                             sprintf("%02d",$prev_mon));
 
             if ($split_thisjob) {
               # Insert multiple jobs with differences in only certain parameters
@@ -4125,13 +4125,13 @@ sub expand_template { my (%TEMPLATE) = @_;
                   print "year_a=$year_a mon_a=$mon_a ... year_b=$year_b mon_b=$mon_b\n";
                 }
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_year",
-                             sprintf("%3.3d",$year_a));
+                             sprintf("%04d",$year_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_month",
-                             sprintf("%2.2d",$mon_a));
+                             sprintf("%02d",$mon_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                             sprintf("%3.3d",$year_b));
+                             sprintf("%04d",$year_b));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                             sprintf("%2.2d",$mon_b));
+                             sprintf("%02d",$mon_b));
                 $str .= $thisjob;
                 # delt_mon=0 means mon_b,year_b is equal to curr_mon,curr_year
                 last if $delt_mon == 0;
@@ -4308,13 +4308,13 @@ sub expand_template { my (%TEMPLATE) = @_;
             ($thisjob,$rv2) = shell_var_subs::var_replace($thisjob,"mon", $mon);
 
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                             sprintf("%3.3d",$curr_year));
+                             sprintf("%04d",$curr_year));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                             sprintf("%2.2d",$curr_mon));
+                             sprintf("%02d",$curr_mon));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_year",
-                             sprintf("%3.3d",$prev_year));
+                             sprintf("%04d",$prev_year));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_month",
-                             sprintf("%2.2d",$prev_mon));
+                             sprintf("%02d",$prev_mon));
 
             if ($split_thisjob) {
               # Insert multiple jobs with differences in only certain parameters
@@ -4337,13 +4337,13 @@ sub expand_template { my (%TEMPLATE) = @_;
                   print "year_a=$year_a mon_a=$mon_a ... year_b=$year_b mon_b=$mon_b\n";
                 }
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_year",
-                             sprintf("%3.3d",$year_a));
+                             sprintf("%04d",$year_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_month",
-                             sprintf("%2.2d",$mon_a));
+                             sprintf("%02d",$mon_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                             sprintf("%3.3d",$year_b));
+                             sprintf("%04d",$year_b));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                             sprintf("%2.2d",$mon_b));
+                             sprintf("%02d",$mon_b));
                 $str .= $thisjob;
                 # delt_mon=0 means mon_b,year_b is equal to curr_mon,curr_year
                 last if $delt_mon == 0;
@@ -4789,13 +4789,13 @@ sub expand_template { my (%TEMPLATE) = @_;
 	    }
 
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                              sprintf("%3.3d",$curr_year));
+                              sprintf("%04d",$curr_year));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                              sprintf("%2.2d",$curr_mon));
+                              sprintf("%02d",$curr_mon));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_year",
-                               sprintf("%3.3d",$prev_year));
+                               sprintf("%04d",$prev_year));
             ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_month",
-                               sprintf("%2.2d",$prev_mon));
+                               sprintf("%02d",$prev_mon));
 
             if ($split_thisjob) {
               # Insert multiple jobs with differences in only certain parameters
@@ -4818,13 +4818,13 @@ sub expand_template { my (%TEMPLATE) = @_;
                   print "year_a=$year_a mon_a=$mon_a ... year_b=$year_b mon_b=$mon_b\n";
                 }
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_year",
-                             sprintf("%3.3d",$year_a));
+                             sprintf("%04d",$year_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_month",
-                             sprintf("%2.2d",$mon_a));
+                             sprintf("%02d",$mon_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                             sprintf("%3.3d",$year_b));
+                             sprintf("%04d",$year_b));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                             sprintf("%2.2d",$mon_b));
+                             sprintf("%02d",$mon_b));
                 $str .= $thisjob;
                 # delt_mon=0 means mon_b,year_b is equal to curr_mon,curr_year
                 last if $delt_mon == 0;
@@ -4843,10 +4843,10 @@ sub expand_template { my (%TEMPLATE) = @_;
           }
 
           # set previous_(year/month) to the last time the section was inserted
-          $prevmonth{$Nkey} = sprintf("%2.2d",$next_month + 1);
+          $prevmonth{$Nkey} = sprintf("%02d",$next_month + 1);
           if ($prevmonth{$Nkey} > 12) {
-            $prevmonth{$Nkey} = sprintf("%2.2d",1);
-            $prevyear{$Nkey} = sprintf("%3.3d",$next_year + 1);
+            $prevmonth{$Nkey} = sprintf("%02d",1);
+            $prevyear{$Nkey} = sprintf("%04d",$next_year + 1);
           } else {
             $prevyear{$Nkey} = $next_year;
           }
@@ -5001,13 +5001,13 @@ sub expand_template { my (%TEMPLATE) = @_;
                                                 "mon",$next_month);
 
             ($thisjob,$rv2) = shell_var_subs::var_replace($thisjob,"current_year",
-                                  sprintf("%3.3d",$curr_year));
+                                  sprintf("%04d",$curr_year));
             ($thisjob,$rv3) = shell_var_subs::var_replace($thisjob,"current_month",
-                                  sprintf("%2.2d",$curr_mon));
+                                  sprintf("%02d",$curr_mon));
             ($thisjob,$rv3) = shell_var_subs::var_replace($thisjob,"previous_year",
-                                  sprintf("%3.3d",$prev_year));
+                                  sprintf("%04d",$prev_year));
             ($thisjob,$rv3) = shell_var_subs::var_replace($thisjob,"previous_month",
-                                  sprintf("%2.2d",$prev_mon));
+                                  sprintf("%02d",$prev_mon));
 
 #            if ($curr_job_count == 1 and $jobname eq "xnemo") {
             if ( $curr_job_count == 1 ) {
@@ -5092,13 +5092,13 @@ sub expand_template { my (%TEMPLATE) = @_;
                   print "year_a=$year_a mon_a=$mon_a ... year_b=$year_b mon_b=$mon_b\n";
                 }
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_year",
-                             sprintf("%3.3d",$year_a));
+                             sprintf("%04d",$year_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_month",
-                             sprintf("%2.2d",$mon_a));
+                             sprintf("%02d",$mon_a));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                             sprintf("%3.3d",$year_b));
+                             sprintf("%04d",$year_b));
                 ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                             sprintf("%2.2d",$mon_b));
+                             sprintf("%02d",$mon_b));
                 $str .= $thisjob;
                 # delt_mon=0 means mon_b,year_b is equal to curr_mon,curr_year
                 last if $delt_mon == 0;
@@ -5118,10 +5118,10 @@ sub expand_template { my (%TEMPLATE) = @_;
 
           # set previous_(year/month) to the month after the the last time
           # the section was inserted
-          $yearly{previous_month} = sprintf("%2.2d",$next_month + 1);
+          $yearly{previous_month} = sprintf("%02d",$next_month + 1);
           if ($yearly{previous_month} > 12) {
-            $yearly{previous_month} = sprintf("%2.2d",1);
-            $yearly{previous_year} = sprintf("%3.3d",$next_year + 1);
+            $yearly{previous_month} = sprintf("%02d",1);
+            $yearly{previous_year} = sprintf("%04d",$next_year + 1);
           } else {
             $yearly{previous_year} = $next_year;
           }
@@ -5312,13 +5312,13 @@ sub expand_template { my (%TEMPLATE) = @_;
               ($thisjob,$rv1) = shell_var_subs::var_replace($thisjob,"mon",$next_month);
 
               ($thisjob,$rv2) = shell_var_subs::var_replace($thisjob,"current_year",
-                                    sprintf("%3.3d",$curr_year));
+                                    sprintf("%04d",$curr_year));
               ($thisjob,$rv3) = shell_var_subs::var_replace($thisjob,"current_month",
-                                    sprintf("%2.2d",$curr_mon));
+                                    sprintf("%02d",$curr_mon));
               ($thisjob,$rv3) = shell_var_subs::var_replace($thisjob,"previous_year",
-                                    sprintf("%3.3d",$prev_year));
+                                    sprintf("%04d",$prev_year));
               ($thisjob,$rv3) = shell_var_subs::var_replace($thisjob,"previous_month",
-                                    sprintf("%2.2d",$prev_mon));
+                                    sprintf("%02d",$prev_mon));
 
 #              if ($curr_job_count == 1 and $jobname eq "xnemo") {
               if ( $curr_job_count == 1 ) {
@@ -5403,13 +5403,13 @@ sub expand_template { my (%TEMPLATE) = @_;
                     print "year_a=$year_a mon_a=$mon_a ... year_b=$year_b mon_b=$mon_b\n";
                   }
                   ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_year",
-                               sprintf("%3.3d",$year_a));
+                               sprintf("%04d",$year_a));
                   ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_month",
-                               sprintf("%2.2d",$mon_a));
+                               sprintf("%02d",$mon_a));
                   ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                               sprintf("%3.3d",$year_b));
+                               sprintf("%04d",$year_b));
                   ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                               sprintf("%2.2d",$mon_b));
+                               sprintf("%02d",$mon_b));
                   $str .= $thisjob;
                   # delt_mon=0 means mon_b,year_b is equal to curr_mon,curr_year
                   last if $delt_mon == 0;
@@ -5429,10 +5429,10 @@ sub expand_template { my (%TEMPLATE) = @_;
 
             # set previous_(year/month) to the month after the the last time
             # the section was inserted
-            $prevmonth{$Nkey} = sprintf("%2.2d",$next_month + 1);
+            $prevmonth{$Nkey} = sprintf("%02d",$next_month + 1);
             if ($prevmonth{$Nkey} > 12) {
-              $prevmonth{$Nkey} = sprintf("%2.2d",1);
-              $prevyear{$Nkey} = sprintf("%3.3d",$next_year + 1);
+              $prevmonth{$Nkey} = sprintf("%02d",1);
+              $prevyear{$Nkey} = sprintf("%04d",$next_year + 1);
             } else {
               $prevyear{$Nkey} = $next_year;
             }
@@ -5456,7 +5456,7 @@ sub expand_template { my (%TEMPLATE) = @_;
 
     # reset $mon to the value it had on the last "mon" loop iteration
     # This value is used at the top of the "year" loop to set start_mon
-    $mon = sprintf("%2.2d",$mon-$months);
+    $mon = sprintf("%02d",$mon-$months);
 
   }; # end of YEARLOOP
 
@@ -5485,8 +5485,8 @@ sub expand_template { my (%TEMPLATE) = @_;
     $template_last_year = $run_end_year;
     $template_last_mon = $run_end_month;
   }
-  $template_last_year = sprintf("%3.3d",$template_last_year);
-  $template_last_mon  = sprintf("%2.2d",$template_last_mon);
+  $template_last_year = sprintf("%04d",$template_last_year);
+  $template_last_mon  = sprintf("%02d",$template_last_mon);
 
   if ($main::Verbose > 3) {
     print "template_last_year = $template_last_year";
@@ -5585,18 +5585,18 @@ sub expand_template { my (%TEMPLATE) = @_;
 
       # replace variable values in $thisjob
       ($thisjob,$rv1) = shell_var_subs::var_replace($thisjob,"year",
-                            sprintf("%3.3d",$template_last_year));
+                            sprintf("%04d",$template_last_year));
       ($thisjob,$rv3) = shell_var_subs::var_replace($thisjob,"mon",
-                            sprintf("%2.2d",$template_last_mon));
+                            sprintf("%02d",$template_last_mon));
 
       ($thisjob,$rv2) = shell_var_subs::var_replace($thisjob,"current_year",
-                            sprintf("%3.3d",$curr_year));
+                            sprintf("%04d",$curr_year));
       ($thisjob,$rv3) = shell_var_subs::var_replace($thisjob,"current_month",
-                            sprintf("%2.2d",$curr_mon));
+                            sprintf("%02d",$curr_mon));
       ($thisjob,$rv3) = shell_var_subs::var_replace($thisjob,"previous_year",
-                            sprintf("%3.3d",$prev_year));
+                            sprintf("%04d",$prev_year));
       ($thisjob,$rv3) = shell_var_subs::var_replace($thisjob,"previous_month",
-                            sprintf("%2.2d",$prev_mon));
+                            sprintf("%02d",$prev_mon));
 
       if ($split_thisjob) {
         # Insert multiple jobs with differences in only certain parameters
@@ -5619,13 +5619,13 @@ sub expand_template { my (%TEMPLATE) = @_;
             print "year_a=$year_a mon_a=$mon_a ... year_b=$year_b mon_b=$mon_b\n";
           }
           ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_year",
-                       sprintf("%3.3d",$year_a));
+                       sprintf("%04d",$year_a));
           ($thisjob) = shell_var_subs::var_replace($thisjob,"previous_month",
-                       sprintf("%2.2d",$mon_a));
+                       sprintf("%02d",$mon_a));
           ($thisjob) = shell_var_subs::var_replace($thisjob,"current_year",
-                       sprintf("%3.3d",$year_b));
+                       sprintf("%04d",$year_b));
           ($thisjob) = shell_var_subs::var_replace($thisjob,"current_month",
-                       sprintf("%2.2d",$mon_b));
+                       sprintf("%02d",$mon_b));
           $str .= $thisjob;
           # delt_mon=0 means mon_b,year_b is equal to curr_mon,curr_year
           last if $delt_mon == 0;

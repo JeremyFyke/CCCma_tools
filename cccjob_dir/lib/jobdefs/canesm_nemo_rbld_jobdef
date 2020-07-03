@@ -80,8 +80,8 @@ cat > Execute_Script <<'end_of_script'
   esac
 
   # First and last calendar date YYYYMMDD determined from user input start/stop
-  start_date=`echo $year $mon $start_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
-  stop_date=`echo $yearlast $monlast $stop_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
+  start_date=`echo $year $mon $start_day|awk '{printf "%04d%02d%02d",$1,$2,$3}' -`
+  stop_date=`echo $yearlast $monlast $stop_day|awk '{printf "%04d%02d%02d",$1,$2,$3}' -`
 
   # History file suffix and frequency lists. Must be the same lengths. I.E. repeat filenames for multiple freq.
   nemo_rbld_hist_file_suffix_list=${nemo_rbld_hist_file_suffix_list}

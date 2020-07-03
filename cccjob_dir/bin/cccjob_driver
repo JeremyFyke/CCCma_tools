@@ -2355,10 +2355,10 @@ if (@Joblist) {
         }
 
         # Add pool_(start/stop)_(year/mon) to vlist
-        $pool_start_year = sprintf("%3.3d",$pool_start_year);
-        $pool_start_mon  = sprintf("%2.2d",$pool_start_mon);
-        $pool_stop_year  = sprintf("%3.3d",$pool_stop_year);
-        $pool_stop_mon   = sprintf("%2.2d",$pool_stop_mon);
+        $pool_start_year = sprintf("%04d",$pool_start_year);
+        $pool_start_mon  = sprintf("%02d",$pool_start_mon);
+        $pool_stop_year  = sprintf("%04d",$pool_stop_year);
+        $pool_stop_mon   = sprintf("%02d",$pool_stop_mon);
         push @vlist, "pool_start_year=$pool_start_year"
             unless &$In_vlist("pool_start_year");
         push @vlist, "pool_start_month=$pool_start_mon"
@@ -2405,7 +2405,7 @@ if (@Joblist) {
           if ( $pool_ignore_first_year ) {
             my $run_start_year = $user_set_run_start_year;
             $run_start_year = $parin{run_start_year} if exists $parin{run_start_year};
-            my $resetval = sprintf("%3.3d:%3.3d", $run_start_year, $run_start_year + 1 );
+            my $resetval = sprintf("%04d:%04d", $run_start_year, $run_start_year + 1 );
             $main::job_specific_vars{pool_mul_djf}{pool_mul_djf_reset_start_year} = $resetval;
             $main::job_specific_vars{pool_mul_mam}{pool_mul_mam_reset_start_year} = $resetval;
             $main::job_specific_vars{pool_mul_jja}{pool_mul_jja_reset_start_year} = $resetval;
@@ -2446,7 +2446,7 @@ if (@Joblist) {
           if ( $pool_ignore_first_year ) {
             my $run_start_year = $user_set_run_start_year;
             $run_start_year = $parin{run_start_year} if exists $parin{run_start_year};
-            my $resetval = sprintf("%3.3d:%3.3d", $run_start_year, $run_start_year + 1 );
+            my $resetval = sprintf("%04d:%04d", $run_start_year, $run_start_year + 1 );
             $main::job_specific_vars{pool_mul_ann}{pool_mul_ann_reset_start_year} = $resetval;
           }
           push @jl, ("pool_mul_ann:$pannfrq$pool_ann_iopts");
@@ -2485,7 +2485,7 @@ if (@Joblist) {
           if ( $pool_ignore_first_year ) {
             my $run_start_year = $user_set_run_start_year;
             $run_start_year = $parin{run_start_year} if exists $parin{run_start_year};
-            my $resetval = sprintf("%3.3d:%3.3d", $run_start_year, $run_start_year + 1 );
+            my $resetval = sprintf("%04d:%04d", $run_start_year, $run_start_year + 1 );
             $main::job_specific_vars{pool_mul_m01}{pool_mul_m01_reset_start_year} = $resetval;
             $main::job_specific_vars{pool_mul_m02}{pool_mul_m02_reset_start_year} = $resetval;
             $main::job_specific_vars{pool_mul_m03}{pool_mul_m03_reset_start_year} = $resetval;
@@ -2638,7 +2638,7 @@ if (@Joblist) {
         if ( $pool_ignore_first_year ) {
           my $run_start_year = $user_set_run_start_year;
           $run_start_year = $parin{run_start_year} if exists $parin{run_start_year};
-          my $resetval = sprintf("%3.3d:%3.3d", $run_start_year, $run_start_year + 1 );
+          my $resetval = sprintf("%04d:%04d", $run_start_year, $run_start_year + 1 );
           &$set_vlist("sdump_reset_start_year=$resetval")
             unless exists $parin{sdump_reset_start_year};
         }
@@ -2701,7 +2701,7 @@ if (@Joblist) {
         if ( $pool_ignore_first_year ) {
           my $run_start_year = $user_set_run_start_year;
           $run_start_year = $parin{run_start_year} if exists $parin{run_start_year};
-          my $resetval = sprintf("%3.3d:%3.3d", $run_start_year, $run_start_year + 1 );
+          my $resetval = sprintf("%04d:%04d", $run_start_year, $run_start_year + 1 );
           &$set_vlist("psdump_reset_start_year=$resetval")
             unless exists $parin{psdump_reset_start_year};
         }
@@ -2735,9 +2735,9 @@ if (@Joblist) {
           # for the case where the first year of pooled files is missing
           $snippet = q@
   if [ $start_year -eq $run_start_year ]; then
-    this_pool_start_year=`echo $start_year|awk '{printf "%3.3d",$1+1}' -`
+    this_pool_start_year=`echo $start_year|awk '{printf "%04d",$1+1}' -`
   else
-    this_pool_start_year=`echo $start_year|awk '{printf "%3.3d",$1}' -`
+    this_pool_start_year=`echo $start_year|awk '{printf "%04d",$1}' -`
   fi
   pool_range="${this_pool_start_year}m${start_mon}_${stop_year}m${stop_mon}"
 @;
@@ -2844,7 +2844,7 @@ if (@Joblist) {
         if ( $pool_ignore_first_year ) {
           my $run_start_year = $user_set_run_start_year;
           $run_start_year = $parin{run_start_year} if exists $parin{run_start_year};
-          my $resetval = sprintf("%3.3d:%3.3d", $run_start_year, $run_start_year + 1 );
+          my $resetval = sprintf("%04d:%04d", $run_start_year, $run_start_year + 1 );
           &$set_vlist("psdelete_reset_start_year=$resetval")
             unless exists $parin{psdelete_reset_start_year};
         }
@@ -5020,8 +5020,8 @@ end_of_script
       $run_start_month = $parin{run_start_month} if exists $parin{run_start_month};
       die "block: run_start_month=$run_start_month is out of range.\n"
           if ($run_start_month < 1 or $run_start_month > 12);
-      $run_start_year  = sprintf("%3.3d", $run_start_year);
-      $run_start_month = sprintf("%2.2d", $run_start_month);
+      $run_start_year  = sprintf("%04d", $run_start_year);
+      $run_start_month = sprintf("%02d", $run_start_month);
 
       # Determine the stop year/month as specified via --stop on the command line
       my ($run_stop_year, $run_stop_month) = split /\s*:\s*/,$Stop_time_cmdl;
@@ -5031,8 +5031,8 @@ end_of_script
       $run_stop_month = $parin{run_stop_month} if exists $parin{run_stop_month};
       die "block: run_stop_month=$run_stop_month is out of range.\n"
           if ($run_stop_month < 1 or $run_stop_month > 12);
-      $run_stop_year  = sprintf("%3.3d", $run_stop_year);
-      $run_stop_month = sprintf("%2.2d", $run_stop_month);
+      $run_stop_year  = sprintf("%04d", $run_stop_year);
+      $run_stop_month = sprintf("%02d", $run_stop_month);
 
       # assume an auxillary file name is the first element of curr_fnames
       my $auxfile = $curr_fnames[0];
@@ -5324,8 +5324,8 @@ end_of_script
       $run_start_month = $parin{run_start_month} if exists $parin{run_start_month};
       die "next_block: run_start_month=$run_start_month is out of range.\n"
           if ($run_start_month < 1 or $run_start_month > 12);
-      $run_start_year  = sprintf("%3.3d", $run_start_year);
-      $run_start_month = sprintf("%2.2d", $run_start_month);
+      $run_start_year  = sprintf("%04d", $run_start_year);
+      $run_start_month = sprintf("%02d", $run_start_month);
 
       # Determine the stop year/month as specified via --stop on the command line
       my ($run_stop_year, $run_stop_month) = split /\s*:\s*/,$Stop_time_cmdl;
@@ -5335,8 +5335,8 @@ end_of_script
       $run_stop_month = $parin{run_stop_month} if exists $parin{run_stop_month};
       die "next_block: run_stop_month=$run_stop_month is out of range.\n"
           if ($run_stop_month < 1 or $run_stop_month > 12);
-      $run_stop_year  = sprintf("%3.3d", $run_stop_year);
-      $run_stop_month = sprintf("%2.2d", $run_stop_month);
+      $run_stop_year  = sprintf("%04d", $run_stop_year);
+      $run_stop_month = sprintf("%02d", $run_stop_month);
 
       # assume an auxillary file name is the first element of curr_fnames
       # This auxillary file is not mandatory. It is required when the user wants to override
@@ -5511,15 +5511,15 @@ end_of_script
       $DUMP_list_fname = "dump_list_$stamp";
       push @TMPflist, $DUMP_list_fname;
       if (open(DUMP_LIST, ">$DUMP_list_fname")) {
-        print DUMP_LIST q@ yyy=`echo $previous_year|awk '{y=$1-1;printf "%3.3d",y}' -`@."\n";
+        print DUMP_LIST q@ yyy=`echo $previous_year|awk '{y=$1-1;printf "%04d",y}' -`@."\n";
         print DUMP_LIST q@ join=0@."\n";
         print DUMP_LIST q@ while [ $yyy -lt $current_year ]; do@."\n";
-        print DUMP_LIST q@   yyy=`echo $yyy|awk '{y=1+$1;printf "%3.3d",y}' -`@."\n";
+        print DUMP_LIST q@   yyy=`echo $yyy|awk '{y=1+$1;printf "%04d",y}' -`@."\n";
         print DUMP_LIST q@   if [ $yyy -le 0 ]; then@."\n";
         print DUMP_LIST q@     continue@."\n";
         print DUMP_LIST q@   fi@."\n";
         print DUMP_LIST q@   if [ $yyy -eq $previous_year ]; then@."\n";
-        print DUMP_LIST q@     mm=`echo $previous_month|awk '{m=$1-1;printf "%2.2d",m}' -`@."\n";
+        print DUMP_LIST q@     mm=`echo $previous_month|awk '{m=$1-1;printf "%02d",m}' -`@."\n";
         print DUMP_LIST q@   else@."\n";
         print DUMP_LIST q@     mm=0@."\n";
         print DUMP_LIST q@   fi@."\n";
@@ -5529,7 +5529,7 @@ end_of_script
         print DUMP_LIST q@     mm_end=12@."\n";
         print DUMP_LIST q@   fi@."\n";
         print DUMP_LIST q@   while [ $mm -lt $mm_end ]; do@."\n";
-        print DUMP_LIST q@     mm=`echo $mm|awk '{m=1+$1;printf "%2.2d",m}' -`@."\n";
+        print DUMP_LIST q@     mm=`echo $mm|awk '{m=1+$1;printf "%02d",m}' -`@."\n";
         print DUMP_LIST q@     join=`echo $join|awk '{j=1+$1;printf "%d",j}' -`@."\n";
         print DUMP_LIST q@     join=`echo $join|sed -e 's/^ *//' -e 's/^0*//'`@."\n";
         print DUMP_LIST q@     eval file${join}=${prefix}${yyy}_m${mm}_inmrc@."\n";
@@ -5560,15 +5560,15 @@ end_of_script
       $DEL_list_fname = "del_list_$stamp";
       push @TMPflist, $DEL_list_fname;
       if (open(DEL_LIST, ">$DEL_list_fname")) {
-        print DEL_LIST q@ yyy=`echo $previous_year|awk '{y=$1-1;printf "%3.3d",y}' -`@."\n";
+        print DEL_LIST q@ yyy=`echo $previous_year|awk '{y=$1-1;printf "%04d",y}' -`@."\n";
         print DEL_LIST q@ join=0@."\n";
         print DEL_LIST q@ while [ $yyy -lt $current_year ]; do@."\n";
-        print DEL_LIST q@   yyy=`echo $yyy|awk '{y=1+$1;printf "%3.3d",y}' -`@."\n";
+        print DEL_LIST q@   yyy=`echo $yyy|awk '{y=1+$1;printf "%04d",y}' -`@."\n";
         print DEL_LIST q@   if [ $yyy -le 0 ]; then@."\n";
         print DEL_LIST q@     continue@."\n";
         print DEL_LIST q@   fi@."\n";
         print DEL_LIST q@   if [ $yyy -eq $previous_year ]; then@."\n";
-        print DEL_LIST q@     mm=`echo $previous_month|awk '{m=$1-1;printf "%2.2d",m}' -`@."\n";
+        print DEL_LIST q@     mm=`echo $previous_month|awk '{m=$1-1;printf "%02d",m}' -`@."\n";
         print DEL_LIST q@   else@."\n";
         print DEL_LIST q@     mm=0@."\n";
         print DEL_LIST q@   fi@."\n";
@@ -5578,7 +5578,7 @@ end_of_script
         print DEL_LIST q@     mm_end=12@."\n";
         print DEL_LIST q@   fi@."\n";
         print DEL_LIST q@   while [ $mm -lt $mm_end ]; do@."\n";
-        print DEL_LIST q@     mm=`echo $mm|awk '{m=1+$1;printf "%2.2d",m}' -`@."\n";
+        print DEL_LIST q@     mm=`echo $mm|awk '{m=1+$1;printf "%02d",m}' -`@."\n";
         print DEL_LIST q@     join=`echo $join|awk '{j=1+$1;printf "%d",j}' -`@."\n";
         print DEL_LIST q@     join=`echo $join|sed -e 's/^ *//' -e 's/^0*//'`@."\n";
         print DEL_LIST q@     eval file${join}=${prefix}${yyy}_m${mm}_inmrc@."\n";
@@ -5692,8 +5692,8 @@ end_of_script
           push @warnings, "Start month is not set, it will default to 1";
           $mm=1;
         };
-        $yyy = sprintf("%3.3d",$yyy);
-        $mm  = sprintf("%2.2d",$mm);
+        $yyy = sprintf("%04d",$yyy);
+        $mm  = sprintf("%02d",$mm);
         print LOAD_LIST " yyy=$yyy; mm=$mm"."\n";
         print LOAD_LIST q@ file1=${prefix}${yyy}_m${mm}_inmrc@."\n";
         print LOAD_LIST q@ file2=${prefix}${yyy}_m${mm}_an@."\n";
@@ -6097,13 +6097,13 @@ if ($stop_time{second}{value} < 1 or $stop_time{second}{value} > 60) {
 }
 
 # Add run_[start|stop]_[year|month] values to vlist
-push @vlist, "run_start_year=".sprintf("%3.3d",$start_time{year}{value})
+push @vlist, "run_start_year=".sprintf("%04d",$start_time{year}{value})
    unless &$In_vlist("run_start_year");
-push @vlist, "run_start_month=".sprintf("%2.2d",$start_time{month}{value})
+push @vlist, "run_start_month=".sprintf("%02d",$start_time{month}{value})
    unless &$In_vlist("run_start_month");
-push @vlist, "run_stop_year=".sprintf("%3.3d",$stop_time{year}{value})
+push @vlist, "run_stop_year=".sprintf("%04d",$stop_time{year}{value})
    unless &$In_vlist("run_stop_year");
-push @vlist, "run_stop_month=".sprintf("%2.2d",$stop_time{month}{value})
+push @vlist, "run_stop_month=".sprintf("%02d",$stop_time{month}{value})
    unless &$In_vlist("run_stop_month");
 
 # Process Updates_list read from the command line
@@ -6602,7 +6602,7 @@ if ($Verbose > 1) {
 # are consistent with the value determined in the parse_job routine unless
 # run_start_month has been set on the command line
 unless (defined $usrset{run_start_month}) {
-  $VARS{run_start_month}{value} = sprintf("%2.2d",$start_time{month}{value});
+  $VARS{run_start_month}{value} = sprintf("%02d",$start_time{month}{value});
   &$set_vlist("run_start_month=$VARS{run_start_month}{value}");
 };
 
