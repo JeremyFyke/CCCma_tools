@@ -2140,9 +2140,9 @@ sub expand_template { my (%TEMPLATE) = @_;
         # initsp=on implies changes to 4 other variables:
         # samerun, year_restart, mon and mon_restart
         $samerun="off";
-        $year_restart=sprintf("%04d",$year);
-        $mon = "01";
-        $mon_restart=sprintf("%02d",$mon);
+        # $year_restart=sprintf("%04d",$year);
+        # $mon = "01";
+        # $mon_restart=sprintf("%02d",$mon);
       } else {
         unless ($first_job_in_run) {
           # On the first job in the run use the values defined above
