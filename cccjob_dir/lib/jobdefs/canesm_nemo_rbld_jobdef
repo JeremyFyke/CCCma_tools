@@ -17,7 +17,7 @@ set -a
  if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
    # if not defined, it is assume a one time job at the beginning of the run.
    mon=$(printf "%02d" `expr $run_start_month - $months_gcm + 12`)
-   year=`echo $run_start_year | awk '{printf "%04d",$1-1}'`
+   year=$(printf "%04d" `expr $run_start_year - 1`)
  fi
 
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
