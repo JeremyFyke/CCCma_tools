@@ -87,9 +87,6 @@
  # A restart from a CanESM4 coupled run
  # canesm4_cpl_restart=mc_cpl_gcm18_init_2320_m12_cs
 
-# Time-invariant file used for AGCM initialization
- anfile=mc_ozone_oxidants_lakes_noant_2002_m12_an
-
  # Residual climatology
  resid=pa_gcm17_mix18_64bit_2004m01_2008m12_res;
 
