@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.31_CANOE__BACKUP_18Jun2020_16h33m08sUTC.xlsx output_variables_dreq01.00.31__BACKUP_18Jun2020_16h33m05sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31_CANOE__BACKUP_09Jul2020_19h27m26sUTC.xlsx output_variables_dreq01.00.31__BACKUP_09Jul2020_19h27m24sUTC.xlsx", 
     "MIP table": "Emon"
   }, 
   "c13Land": {
@@ -8480,14 +8480,14 @@
   "ps": {
     "CMOR Name": "ps", 
     "CMOR Name, any freq": "ps", 
-    "CCCma check": "N/A in AMON already", 
-    "CCCma hist file": null, 
-    "CCCma hist var names": null, 
-    "CCCma hist var frequency": null, 
-    "CCCma TS var name": null, 
-    "CCCma diag file": null, 
-    "CCCma units": null, 
-    "CCCma optional deck": null, 
+    "CCCma check": "In Amon table but added here since needed for conversion of 3D fields on model levels.", 
+    "CCCma hist file": "ss", 
+    "CCCma hist var names": "LNSP", 
+    "CCCma hist var frequency": "Spectral at ISSP", 
+    "CCCma TS var name": "PS", 
+    "CCCma diag file": "gp", 
+    "CCCma units": "mb", 
+    "CCCma optional deck": "mltby100", 
     "CCCma comment": null, 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
