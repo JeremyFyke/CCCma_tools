@@ -1042,13 +1042,11 @@ def load_ccc(
             .format(cmorvar, cmortable, dimensions))
 
     # Open ccc file ("ccc" = CCCma binary format)
-    f = cccma_py.open(filepath, always_use_superlabels, sort_vars)
-    if f is None: 
-        msg('Failed to open ccc time series file: ' + filepath, excep=True)
-    msg('Opened file: ' + filepath + '  (' + file_size_str(filepath) + ')')
-
-    lv = f.getvarlist()
-    del f
+    with cccma_py.open(filepath, always_use_superlabels, sort_vars) as f:
+        if f is None: 
+            msg('Failed to open ccc time series file: ' + filepath, excep=True)
+        msg('Opened file: ' + filepath + '  (' + file_size_str(filepath) + ')')
+        lv = f.getvarlist()
     
     ###########################################################################
     if show_ccc_file_info:
