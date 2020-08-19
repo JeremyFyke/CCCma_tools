@@ -121,7 +121,6 @@
 # oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64
 
  ssti=ssti_amip2_360_180
- oxi=iphoxlp_cmam-961v_128_64
  mtnfile=opt_phis_t63
  spfilt=hoskfilt_r_12_n61_t63_tst
  maskfile=t63_to_orca1_fland_caspian
@@ -348,6 +347,16 @@
     lon="  128";
    lond="  192";
  ioztyp="    6";
+
+# new setting for oxidants. For now, relevant settings are {0,1}.
+# ioxtyp=0 => CMIP6 setup. Input field is on model thermodynamic levels.
+# ioxtyp=1 => input field is on pressure levels (19 levels).
+ ioxtyp="    0";
+ if [ "$ioxtyp" = "    0" ] ; then
+   oxi=iphoxlp_cmam-961v_128_64
+ else
+   oxi=iphoxlp_cmam-961v_128x64_19plev
+ fi   
 
 # --------------- Coupled Model Parameters -----------------
 #
