@@ -800,7 +800,7 @@
         "hash_prod_cmmt": null
     }, 
     "CanESM5-CanOE-cl-Amon-c2-his01-200501_200512": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": -12461486843610282949, 
         "hash_prod_cmmt": "dc8992e5cad70bb06a848147b5f2384209b66dda"
     }, 
@@ -920,7 +920,7 @@
         "hash_prod_cmmt": null
     }, 
     "CanESM5-CanOE-cli-Amon-c2-his01-200501_200512": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": -11985194245251664789, 
         "hash_prod_cmmt": "dc8992e5cad70bb06a848147b5f2384209b66dda"
     }, 
@@ -1120,7 +1120,7 @@
         "hash_prod_cmmt": null
     }, 
     "CanESM5-CanOE-clw-Amon-c2-his01-200501_200512": {
-        "frozen": false, 
+        "frozen": true, 
         "hash": -6998053279751882935, 
         "hash_prod_cmmt": "dc8992e5cad70bb06a848147b5f2384209b66dda"
     }, 
