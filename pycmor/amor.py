@@ -1950,6 +1950,7 @@ def agcm_to_cmor(
         strictfail_in   = False,
         cmor_logfile    = None,
 
+        d_return        = {'success' : False},
     ):
     '''Load ccc file (a data file in CCCma binary format) and save its data 
     as a CMOR-ized netcdf file.
@@ -3065,6 +3066,11 @@ def agcm_to_cmor(
             + str('%.2f' % t) + ' s (' + str('%.2g' % float(t/60.)) + ' min)')
         
     msg(' * finished agcm_to_cmor * \n')
+    d_return.update({
+        # return info to calling program if agcm_to_cmor() has been called via multiprocessing
+        'success' : True,
+        'cmor_final_filename' : cmor.get_final_filename(),
+    })
     return True
 
 def generate_surface_pressure_for_model_levs(ccc_pfx, out_suff, cmortable, source_ctabdir, surf_pres_varname='ps'):

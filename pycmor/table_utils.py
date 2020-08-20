@@ -31,6 +31,7 @@ import compliance_checks as cc
 import answer_checks as ac
 import pandas as pd
 import pycmor_to_deprecate
+import multiprocessing
 
 user_req_vars_in_tables = []    # list of user requested vars that were found in requested CMOR tables
 var_hashes = {}                 # dictionary to store the new variable hashes, if produced
@@ -600,7 +601,16 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                     if optdeck:
                         if optdeck in ['degctok']: d['cccunits'] = 'K'
 
-                successful_conv = amor.agcm_to_cmor(**d)
+                amor_queue = multiprocessing.Manager()
+                d['d_return'] = amor_queue.dict()
+                amor_conversion_process = multiprocessing.Process(
+                        target=amor.agcm_to_cmor,
+                        kwargs=d)
+                amor_conversion_process.start()
+                amor_conversion_process.join()
+                successful_conv     = d['d_return']['success']
+                cmor_final_filename = d['d_return']['cmor_final_filename']
+
             except Exception as exc:
                 errtxt = "{}\n{}\n".format(exc,traceback.format_exc())
                 if type(exc) == cmor.CMORError:
@@ -621,7 +631,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             no_excpt += 1
             logtxt = "Converted {} without exceptions\n\n".format(var)
             pycmor_logfile.write(logtxt)
-            cmor_out_fl = cmor.get_final_filename()
+            cmor_out_fl = cmor_final_filename
             conv_files[-1]['file'] = cmor_out_fl
 
             if test_compliance:
