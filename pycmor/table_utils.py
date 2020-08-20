@@ -519,6 +519,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         #===============
         # -- create user table
         successful_conv = False
+        cmor_final_filename = ''
         var_version = default_version
         # In production mode, the default version might need to be overridden
         if production:
@@ -553,6 +554,8 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                                                      user_f=user_f,
                                                      cmor_logfile=cmor_logfile
                                                     )
+
+                cmor_final_filename = cmor.get_final_filename()
 
             # Handle exceptions
             except Exception as exc:
