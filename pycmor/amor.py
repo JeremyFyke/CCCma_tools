@@ -30,6 +30,9 @@ import datetime
 import pickle
 import table_utils as tu
 import re
+import inspect
+import traceback
+import functools
 try: 
     import cmor  
     # This is the python interface to the CMOR software, described at
@@ -886,7 +889,6 @@ def load_ccc(
     ###########################################################################
     if True: 
         # show input args & their values
-        import inspect
         frame = inspect.currentframe()
         args, _, _, values = inspect.getargvalues(frame)
         print('function name "%s"' % inspect.getframeinfo(frame)[2])
@@ -1928,7 +1930,18 @@ def load_ccc(
     return d_var, d_table
 
 ###############################################################################
+# Decorator to catch exceptions within agcm_to_cmor()
+def catch_exc(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        try:
+            return func(*args, **kwargs)
+        except Exception as exc:
+            tu.get_exc_info(exc, kwargs['d_return'])
+    return wrapper
+
 # Main function for converting AGCM data to CMORized netcdf       
+@catch_exc
 def agcm_to_cmor(
         cmortable       = None,
         source_ctabdir  = None,
@@ -1949,7 +1962,7 @@ def agcm_to_cmor(
         strictfail_in   = False,
         cmor_logfile    = None,
 
-        d_return        = {'success' : False},
+        d_return        = None,
     ):
     '''Load ccc file (a data file in CCCma binary format) and save its data 
     as a CMOR-ized netcdf file.
@@ -1978,6 +1991,15 @@ def agcm_to_cmor(
     production : bool
     
     '''
+    if d_return is None: d_return = {}
+    d_return.update({
+        # d_return is a dict to return info to calling program if agcm_to_cmor() has been called via multiprocessing.
+        # Set defaults for it here.
+        'success' : False,
+        'cmor_final_filename' : '',
+    })
+    assert 'exc_type' not in d_return, 'exc_type is only set in d_return if an exception occurs'
+
     msg( '\n * starting agcm_to_cmor * ' )
 
     show_dimensions_info = True

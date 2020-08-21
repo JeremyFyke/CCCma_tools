@@ -576,47 +576,51 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
 
         #-- AGCM realms
         elif conv_realm == 'atmos':
+            # call agcm_to_cmor with args from the variable table
+            d = {
+               'cmortable'     : 'CMIP6_' + str(cmor_table) + '.json',
+               'cmorvar'       : str(var),
+               'source_ctabdir': source_vtabdir,
+               'cccunits'      : str(row['units']),
+               'cccts'         : str(file4cmor),
+               'cccvar'        : str(tsvars[0]),
+               'cccdiagfile'   : diagfile,
+               'chunk'         : str(chunk),
+               'dimensions'    : str(row['dimensions']),
+               'frequency'     : str(row['frequency']),
+               'optdeck'       : optdeck,
+               'user_f'        : str(user_f),
+               'ccchistory'    : str(row['CCCma optional deck']),
+               'ccccomment'    : str(row['CCCma comment']),
+               'cmor_logfile'  : cmor_logfile,
+               'production'    : production
+            }
+
+            if True:
+                # should remove this later?
+                # correct info should in the spreadsheet
+                # or, the opt deck determines the units?
+                if optdeck:
+                    if optdeck in ['degctok']: d['cccunits'] = 'K'
+
+            amor_queue = multiprocessing.Manager()
+            d_return = amor_queue.dict()
+            d['d_return'] = d_return
             try:
-                # call agcm_to_cmor with args from the variable table
-                d = {
-                   'cmortable'     : 'CMIP6_' + str(cmor_table) + '.json',
-                   'cmorvar'       : str(var),
-                   'source_ctabdir': source_vtabdir,
-                   'cccunits'      : str(row['units']),
-                   'cccts'         : str(file4cmor),
-                   'cccvar'        : str(tsvars[0]),
-                   'cccdiagfile'   : diagfile,
-                   'chunk'         : str(chunk),
-                   'dimensions'    : str(row['dimensions']),
-                   'frequency'     : str(row['frequency']),
-                   'optdeck'       : optdeck,
-                   'user_f'        : str(user_f),
-                   'ccchistory'    : str(row['CCCma optional deck']),
-                   'ccccomment'    : str(row['CCCma comment']),
-                   'cmor_logfile'  : cmor_logfile,
-                   'production'    : production
-                }
-
-                if True:
-                    # should remove this later?
-                    # correct info should in the spreadsheet
-                    # or, the opt deck determines the units?
-                    if optdeck:
-                        if optdeck in ['degctok']: d['cccunits'] = 'K'
-
-                amor_queue = multiprocessing.Manager()
-                d['d_return'] = amor_queue.dict()
                 amor_conversion_process = multiprocessing.Process(
                         target=amor.agcm_to_cmor,
                         kwargs=d)
                 amor_conversion_process.start()
                 amor_conversion_process.join()
-                successful_conv     = d['d_return']['success']
-                cmor_final_filename = d['d_return']['cmor_final_filename']
-
+                successful_conv     = d_return['success']
+                cmor_final_filename = d_return['cmor_final_filename']
             except Exception as exc:
-                errtxt = "{}\n{}\n".format(exc,traceback.format_exc())
-                if type(exc) == cmor.CMORError:
+                get_exc_info(exc, d_return)
+
+            if 'exc_type' in d_return: # indicates an exception occurred
+                #if type(exc) == cmor.CMORError:
+                errtxt = d_return['errtxt']
+                if d_return['exc_type'] == 'CMORError':
                     logtxt = "CMOR exception on {} (Priority {:.0f})\n".format(var,row['priority'])
                     cmorfail_vars,cmorfail = log_err(logtxt,cmorfail,var,cmorfail_vars,pycmor_logfile,errtxt)
                 else:
@@ -765,6 +769,31 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
 
     pycmor_logfile.write(stats)
     pycmor_logfile.close()
+
+def get_exc_info(exc, d):
+    """
+    Get info on an exception that occured and store it in dict 'd'.
+    This is called within amor.py to allow it to return info to table_utils
+    giving info on the exception. Otherwise table_utils wouldn't have access
+    to this info.
+
+    Parameters
+    ----------
+        exc : Exception
+            Object indicating the exception that occurred
+        d : dict
+            Used to return info about the exception
+    Returns
+    -------
+        Nothing (input dict 'd' is used to hold the returned info).
+    """
+    errtxt = "{}\n{}\n".format(exc,traceback.format_exc())
+    d.update({'exc_type' : exc.__class__.__name__, 'errtxt' : errtxt})
+    # The exc class name is passed back because we cannot pass the exc object back
+    # (e.g. kwargs['d_return']['exc'] = exc) due to this error:
+    #   PicklingError: Can't pickle <class '_cmor.CMORError'>: import of module _cmor failed
+    # I believe (not sure) this is because under the hood the multiprocessing module passes
+    # stuff back to thread_utils by pickling it.
 
 def log_err(logtxt, cntr, var, dct, logf_obj, add_txt = None):
     """ Log error information.
