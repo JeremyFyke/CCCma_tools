@@ -7,15 +7,13 @@
 . tso.runinfo $@
 
 nccv_year=$((nccv_stop-nccv_start+1))
-# The maximum OMP threads can be used are 40 on each ppp node; The maximum memory per node is 256GB
+# The maximum OMP threads can be used are 40 on each ppp node; The maximum memory per node is 160 GB
 ompthreads=40
 
 [[ $nccv_year -lt $ompthreads ]] && ompthreads=$nccv_year
 memory=$((ompthreads*4))G
-
-tmpfs=40000
-[[ $ompthreads -lt 20 ]] && tmpfs=4000
+tmpfs=$((ompthreads*200))
 
 export OMP_NUM_THREADS=$ompthreads
-ord_soumet $NCCONV_DIR/bin/tso.callcp -args "$@" -shell /bin/bash -m ${memory} -cpus 1x1x${ompthreads} -t 10800 -jn tso.callcp_${runid} -tmpfs $tmpfs
+ord_soumet $NCCONV_DIR/bin/tso.callcp -args "$@" -shell /bin/bash -m ${memory} -cpus 1x1x${ompthreads} -t 18000 -jn tso.callcp_${runid} -tmpfs $tmpfs
 

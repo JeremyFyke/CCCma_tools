@@ -581,6 +581,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                    'cccunits'      : str(row['units']),
                    'cccts'         : str(file4cmor),
                    'cccvar'        : str(tsvars[0]),
+                   'cccdiagfile'   : diagfile,
                    'chunk'         : str(chunk),
                    'dimensions'    : str(row['dimensions']),
                    'frequency'     : str(row['frequency']),

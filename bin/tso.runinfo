@@ -19,8 +19,8 @@ expline=$(grep $runid $dirwrk00/cmip6_experiments/cmip6_experiment.txt|sed 's/ /
      expid=$(echo $expline|cut -d\| -f5 |awk '{print $1}') 
      subid=$(echo $expline|cut -d\| -f6 |awk '{print $1}')     
      ripid=$(echo $expline|cut -d\| -f7 |awk '{print $1}')     
-nccv_start=$(echo $expline|cut -d\| -f12|awk '{print $1}'|cut -c1-4)
- nccv_stop=$(echo $expline|cut -d\| -f12|awk '{print $1}'|cut -c6-9)
+nccv_start=$(echo $expline|cut -d\| -f12|awk '{print $1}'|cut -d: -f1|cut -c1-4)
+ nccv_stop=$(echo $expline|cut -d\| -f12|awk '{print $1}'|cut -d: -f2|cut -c1-4)
    hpcuser=$(echo $expline|cut -d\| -f13|awk '{print $1}')
    hpcmach=$(echo $expline|cut -d\| -f14|awk '{print $1}')
 
