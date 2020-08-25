@@ -1937,7 +1937,7 @@ def catch_exc(func):
         try:
             return func(*args, **kwargs)
         except Exception as exc:
-            tu.get_exc_info(exc, kwargs['d_return'])
+            tu.amor_exception_handler(exc, kwargs['d_return'])
     return wrapper
 
 # Main function for converting AGCM data to CMORized netcdf       

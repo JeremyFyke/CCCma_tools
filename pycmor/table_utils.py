@@ -615,7 +615,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
                 successful_conv     = d_return['success']
                 cmor_final_filename = d_return['cmor_final_filename']
             except Exception as exc:
-                get_exc_info(exc, d_return)
+                amor_exception_handler(exc, d_return)
 
             if 'exc_type' in d_return: # indicates an exception occurred
                 #if type(exc) == cmor.CMORError:
@@ -770,7 +770,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
     pycmor_logfile.write(stats)
     pycmor_logfile.close()
 
-def get_exc_info(exc, d):
+def amor_exception_handler(exc, d):
     """
     Get info on an exception that occured and store it in dict 'd'.
     This is called within amor.py to allow it to return info to table_utils
