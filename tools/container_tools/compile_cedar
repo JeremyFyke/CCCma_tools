@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# Basic compile script for CanESM in the docker container under gcc compiler
+
+CWD=`pwd`
+
+# Compile CanAM
+cd ${CWD}/canesm/CanAM/build
+make -f Makefile.gcc clean && make -f Makefile.gcc > ${CWD}/compile_canam.log 2>&1 &
+
+
+# compile CanCPL
+cd ${CWD}/canesm/CanCPL/build
+make -f Makefile.gcc clean && make -f Makefile.gcc > ${CWD}/compile_cancpl.log 2>&1 &
+
+# Compile NEMO coupled config for gcc
+cd ${CWD}/canesm/CanNEMO/nemo/CONFIG
+./makenemo clean -n CCC_CANCPL_ORCA1_LIM_CMOC -m gfortran_linux \
+    && ./makenemo -j 8 -n CCC_CANCPL_ORCA1_LIM_CMOC -m gfortran_linux > ${CWD}/compile_cannemo.log 2>&1 &
+
+wait
+cd $CWD
+rm -f AGCM CPL nemo.exe
+for target in 'canesm/CanAM/build/AGCM' 'canesm/CanCPL/build/CPL' \
+	      'canesm/CanNEMO/nemo/CONFIG/CCC_CANCPL_ORCA1_LIM_CMOC/BLD/bin/nemo.exe' ; do
+    [ -f "$target" ] && ln -s $target . || echo "failed to link ${target}"  
+	      
+done
