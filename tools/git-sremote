@@ -28,23 +28,28 @@ fi
 #======================================
 # get list of current remote root addresses from 'git remote -v' output (removing ":namespace/project.git")
 current_root_addresses=$(git remote -v | awk '{print $2}' | sed "s#:.*\.git##g")
+if [[ -n $current_root_addresses ]]; then
 
-# get UNIQUE root addresses
-unique_root_addresses=$(echo $current_root_addresses | tr ' ' '\n' | sort -u)
+    # get UNIQUE root addresses
+    unique_root_addresses=$(echo $current_root_addresses | tr ' ' '\n' | sort -u)
 
-# select root address to use
-num_root_addresses=$(echo $unique_root_addresses | wc -w)
-if (( num_root_addresses == 1 ));  then
-    # only one root address present. Use that
-    ROOT_ADDRESS=$unique_root_addresses
+    # select root address to use
+    num_root_addresses=$(echo $unique_root_addresses | wc -w)
+    if (( num_root_addresses == 1 ));  then
+        # only one root address present. Use that
+        ROOT_ADDRESS=$unique_root_addresses
+    else
+        # more than one address present, ask user to select
+        echo "Your repo currently uses more than one url address for your remotes!"
+        echo "select one to apply to this remote..."
+        select address in $unique_root_addresses; do
+            ROOT_ADDRESS=$address
+            break
+        done
+    fi
 else
-    # more than one address present, ask user to select
-    echo "Your repo currently uses more than one url address for your remotes!"
-    echo "select one to apply to this remote..."
-    select address in $unique_root_addresses; do
-        ROOT_ADDRESS=$address
-        break
-    done
+    # there are NO remote addresses, default to gitlab.science.gc.ca
+    ROOT_ADDRESS="git@gitlab.science.gc.ca"
 fi
 
 #=================

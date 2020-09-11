@@ -10,9 +10,9 @@ set -a
  nemo_rtd_mons="01"
 
  # rtd executables
- nemo_physical_rtd_exe=uncs_nemo_physical_rtd_ppp_flxtst2.exe
- nemo_ice_rtd_exe=uncs_nemo_ice_rtd_ppp_flxtst2.exe
- nemo_carbon_rtd_exe=nemo_carbon-cmoc_rtd_v03c_ppp.exe
+ nemo_physical_rtd_exe=uncs_nemo_physical_rtd.exe
+ nemo_ice_rtd_exe=uncs_nemo_ice_rtd.exe
+ nemo_carbon_rtd_exe=nemo_carbon-cmoc.exe
 
  # nemoval settings
  with_nemoval_diag=1; nemoval_repeat_period=100; nemoval_avg_period=10
@@ -93,16 +93,15 @@ cat > Execute_Script <<'end_of_script'
   fi
 
 # Get the RTD executables
-  # Access the physical rtd executable
 
   [ -z "$nemo_physical_rtd_exe" ] && bail "nemo_physical_rtd_exe is not defined."
-  [ -s "$nemo_physical_rtd_exe" ] || access $nemo_physical_rtd_exe $nemo_physical_rtd_exe
+  cp ${CCRNSRC}/executables/${nemo_physical_rtd_exe} .
 
   [ -z "$nemo_ice_rtd_exe" ] && bail "ice_rtd_exe is not defined."
-  [ -s "$nemo_ice_rtd_exe" ] || access $nemo_ice_rtd_exe $nemo_ice_rtd_exe
+  cp ${CCRNSRC}/executables/${nemo_ice_rtd_exe} .
 
   [ -z "$nemo_carbon_rtd_exe" ] && bail "nemo_carbon_rtd_exe is not defined."
-  [ -s "$nemo_carbon_rtd_exe" ] || access $nemo_carbon_rtd_exe $nemo_carbon_rtd_exe
+  cp ${CCRNSRC}/executables/${nemo_carbon_rtd_exe} .
 
   ######## Compute the rt diagnostics #######
 
