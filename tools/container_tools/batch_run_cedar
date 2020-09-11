@@ -4,34 +4,28 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=48
 #SBATCH --mem-per-cpu=1000
-#SBATCH --job-name=canesm_run
-
-# CONFIGURATION VARIABLES
-RUNID=test01                                # user defined name for the run
-CANESM_SRC_ROOT=~/project/$USER/canesm      # the CanESM super repository path
-EXPERIMENT=piControl                        # A valid experiment_id
-BIN_DIR=~/project/$USER/$RUNID/bin          # The location of the model executables
-OUTPUT_ROOT=~/scratch/$RUNID                # The location for output to be directed to 
-INPUT_ROOT=~/project/$USER/canesm_inputs/$EXPERIMENT # The location where the input files exist for the define EXPERIMENT
-CONTAINER_IMAGE=~/project/$USER/singularity_images/canesm-docker_latest.sif # The path to the singularity container image to be used to run the model
-
-START_DATE=
-STOP_DATE=
+#SBATCH --job-name=run_canesm
 
 set -x
+
+# GET CONFIGURATION VARIABLES
+[ ! -f "canesm.cfg" ] && ( echo "canesm.cfg must exist!" ; exit 1 )
+
+. canesm.cfg
+
+# Check required variables are defined
+[ ! -f "${CONTAINER_IMAGE}" ] && ( echo "CONTAINER_IMAGE must be defined and exist" ; exit 1 )
+[ ! -d "${CANESM_SRC_ROOT}/canesm" ] && ( echo "Required code CANESM_SRC_ROOT/canesm does not exist" ; exit 1 )
+[ ! -d "BIN_DIR" ] && ( echo "BIN_DIR must be defined and must exist" ; exit 1 )
+[ ! -d "INPUT_DIR" ] && ( echo "INPUT_DIR must be defined and must exist" ; exit 1 )
+[ -z "OUTPUT_DIR" ] && ( echo "OUTPUT_DIR must be defined" ; exit 1 )
 
 # Move to tmpdir
 cd $SLURM_TMPDIR
 
-
-# Get required inputs
-RUN_CONFIG_DIR=~/project/$USER/$RUNID
-
-[ ! -d "$RUN_CONFIG_DIR" ] && echo "RUN_CONFIG_DIR is a required variable. PATH $RUN_CONFIG_DIR does not exist." ; exit 1
-
-cp -p ${RUN_CONFIG_DIR}/input/* .
-cp -p ${RUN_CONFIG_DIR}/images/canesm-docker_latest.sif .
-cp -p ${RUN_CONFIG_DIR}/bin/* .
+# GET required files and data
+cp -p ${INPUT_DIR}/* .
+cp -p ${BIN_DIR}/* .
 
 # Set the execution environment
 # -- "big endian format conversion"
@@ -51,7 +45,7 @@ set -x
 # Run the model. Note the "-n" MPI allocations below
 # must match the AGCM compilation and NEMO namelist
 
-echo -e "0-15 singularity exec canesm-docker_latest.sif ./AGCM \n 16 singularity exec canesm-docker_latest.sif ./CPL \n 17-41 singularity exec canesm-docker_latest.sif ./nemo.exe" > run.conf
+echo -e "0-15 singularity exec ${CONTAINER_IMAGE} ./AGCM \n 16 singularity exec ${CONTAINER_IMAGE} ./CPL \n 17-41 singularity exec ${CONTAINER_IMAGE} ./nemo.exe" > run.conf
 
 ls > run_start_files
 
@@ -64,6 +58,6 @@ ls > run_start_files
 export OMP_NUM_THREADS=1
 time srun -n 42 -l --multi-prog run.conf > output.${RUNID}.${SLURM_JOBID} 2>&1
 
-mkdir -p ${RUN_CONFIG_DIR}/output/${RUNID}
-cp -p * ${RUN_CONFIG_DIR}/output/${RUNID}
+mkdir -p ${OUTPUT_DIR}
+cp -p * ${OUTPUT_DIR}
 
