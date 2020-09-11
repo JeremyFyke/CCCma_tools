@@ -4,17 +4,34 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=48
 #SBATCH --mem-per-cpu=1000
-#SBATCH --account=def-nswart
+#SBATCH --job-name=canesm_run
+
+# CONFIGURATION VARIABLES
+RUNID=test01                                # user defined name for the run
+CANESM_SRC_ROOT=~/project/$USER/canesm      # the CanESM super repository path
+EXPERIMENT=piControl                        # A valid experiment_id
+BIN_DIR=~/project/$USER/$RUNID/bin          # The location of the model executables
+OUTPUT_ROOT=~/scratch/$RUNID                # The location for output to be directed to 
+INPUT_ROOT=~/project/$USER/canesm_inputs/$EXPERIMENT # The location where the input files exist for the define EXPERIMENT
+CONTAINER_IMAGE=~/project/$USER/singularity_images/canesm-docker_latest.sif # The path to the singularity container image to be used to run the model
+
+START_DATE=
+STOP_DATE=
 
 set -x
 
 # Move to tmpdir
 cd $SLURM_TMPDIR
 
+
 # Get required inputs
-cp -p ~/project/canesm/input_data/canesm5_piControl_config/* .
-cp -p ~/project/canesm/singularity_images/canesm-docker_latest.sif .
-cp -p ~/project/nswart/exes/* .
+RUN_CONFIG_DIR=~/project/$USER/$RUNID
+
+[ ! -d "$RUN_CONFIG_DIR" ] && echo "RUN_CONFIG_DIR is a required variable. PATH $RUN_CONFIG_DIR does not exist." ; exit 1
+
+cp -p ${RUN_CONFIG_DIR}/input/* .
+cp -p ${RUN_CONFIG_DIR}/images/canesm-docker_latest.sif .
+cp -p ${RUN_CONFIG_DIR}/bin/* .
 
 # Set the execution environment
 # -- "big endian format conversion"
@@ -45,8 +62,8 @@ ls > run_start_files
 # CPL: comes from the coupler namelist years
 
 export OMP_NUM_THREADS=1
-time srun -n 42 -l --multi-prog run.conf > output.${SLURM_JOBID} 2>&1
+time srun -n 42 -l --multi-prog run.conf > output.${RUNID}.${SLURM_JOBID} 2>&1
 
-mkdir ~/scratch/output_${SLURM_JOBID}
-cp -p * ~/scratch/output_${SLURM_JOBID}
+mkdir -p ${RUN_CONFIG_DIR}/output/${RUNID}
+cp -p * ${RUN_CONFIG_DIR}/output/${RUNID}
 
