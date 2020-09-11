@@ -40,9 +40,9 @@ for ctab in $ctablist; do
   esac
 
   cd $dircmip6/$ctab
-  [[ $varslist ]] || varslist=$(ls )
+  variable=$(ls )
 
-  for var in $varslist; do
+  for var in $variable; do
     if [[ -z $varslist || " $varslist " =~ " $var " ]]; then
       vers=$(ls -1 $dircmip6/$ctab/$var/gn|tail -1)
       cd $dircmip6/$ctab/$var/gn/$vers
