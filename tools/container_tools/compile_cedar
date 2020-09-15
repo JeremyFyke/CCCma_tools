@@ -21,7 +21,7 @@ make -f Makefile.gcc clean && make -f Makefile.gcc > ${CWD}/compile_cancpl.log 2
 # Compile NEMO coupled config for gcc
 cd ${CWD}/canesm/CanNEMO/nemo/CONFIG
 ./makenemo clean -n CCC_CANCPL_ORCA1_LIM_CMOC -m gfortran_linux \
-    && ./makenemo -j 8 -n CCC_CANCPL_ORCA1_LIM_CMOC -m gfortran_linux > ${CWD}/compile_cannemo.log 2>&1 &
+    && ./makenemo -j 8 -n CCC_CANCPL_ORCA1_LIM_CMOC -m gfortran_linux add_key "key_nosignedzero" del_key "key_diaar5" > ${CWD}/compile_cannemo.log 2>&1 &
 
 wait
 
