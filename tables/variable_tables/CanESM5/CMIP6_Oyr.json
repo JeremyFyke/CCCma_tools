@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.31__BACKUP_09Jul2020_19h27m24sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31__BACKUP_15Sep2020_20h36m57sUTC.xlsx", 
     "MIP table": "Oyr"
   }, 
   "arag": {
@@ -436,7 +436,7 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for": "historical, esm-hist", 
+    "Include only for": "historical, esm-hist, omip1", 
     "Exclude for": null, 
     "long_name": "Mole Concentration of CFC11 in Sea Water", 
     "units": "mol m-3", 
@@ -474,7 +474,7 @@
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
-    "Include only for": "historical, esm-hist", 
+    "Include only for": "historical, esm-hist, omip1", 
     "Exclude for": null, 
     "long_name": "Mole Concentration of CFC12 in Sea Water", 
     "units": "mol m-3", 
