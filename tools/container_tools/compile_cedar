@@ -30,5 +30,5 @@ cd $CWD
 # Link the compiled applications to the root work location
 for target in 'canesm/CanAM/build/AGCM' 'canesm/CanCPL/build/CPL' \
 	      'canesm/CanNEMO/nemo/CONFIG/CCC_CANCPL_ORCA1_LIM_CMOC/BLD/bin/nemo.exe' ; do
-    [ -f "$target" ] && ln -s $target . || echo "failed to link ${target}"  
+    [ -f "$target" ] && cp $target . || echo "failed to link ${target}"  
 done
