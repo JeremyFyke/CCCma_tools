@@ -379,7 +379,7 @@ class CanESMsetup:
                                 { 'base_file_loc'   : f'{base_runpath}', 
                                   'base_file_pat'   : f'mc_*_{date}_ab*',
                                   'new_file_loc'    : 'save',
-                                  'new_file_name'   : 'mc_{self.runid}_{date}_ab'},
+                                  'new_file_name'   : f'mc_{self.runid}_{date}_ab'},
                             'coupler':
                                 { 'base_file_loc'   : f'{base_runpath}', 
                                   'base_file_pat'   : f'mc_*_{date}_cpl.exe*',
@@ -397,7 +397,7 @@ class CanESMsetup:
                                 { 'base_file_loc'   : f'{base_runpath}', 
                                   'base_file_pat'   : f'mc_*_{date}_ab*',
                                   'new_file_loc'    : 'save',
-                                  'new_file_name'   : 'mc_{self.runid}_{date}_ab'},
+                                  'new_file_name'   : f'mc_{self.runid}_{date}_ab'},
                             'coupler':
                                 { 'base_file_loc'   : f'{base_runpath}', 
                                   'base_file_pat'   : f'mc_*_{date}_cpl.exe*',
