@@ -18,7 +18,7 @@ cd ${CWD}/canesm/CanAM/build
 # Change the size of NNODE_A from 32 to 16. This must match however many MPI tasks CanAM is to be run with.
 cp include/.defaults/*.h .
 sed -i 's/#define _PAR_NNODE_A             32/#define _PAR_NNODE_A             16/' cppdef_sizes.h
-make $MAKE_ARGS clean && make $MAKE_ARGS CPP_SIZES_FILE=cppdef_sizes.h > ${CWD}/compile_canam.log 2>&1 &
+make $MAKE_ARGS clean && make $MAKE_ARGS CPP_SIZES_FILE=$PWD/cppdef_sizes.h CPP_CONFIG_FILE=$PWD/cppdef_config.h > ${CWD}/compile_canam.log 2>&1 &
 
 
 # compile CanCPL
