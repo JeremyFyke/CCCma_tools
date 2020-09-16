@@ -364,28 +364,30 @@ class CanESMsetup:
         """
         self.logger.info(self.runid + ': copying executables instead of compiling...')
 
-        # get base run's directories
-        base_runpath_exec_fldr = self.run_command(f'cd {base_directory} && . env_setup_file && ls -d $RUNPATH/../*executable_folder',
-                                        setup_env=False, run_directory='~').stdout.strip()
-
+        # get base run's exec storage dir
         base_ccrnsrc = self.run_command(f'cd {base_directory} && . env_setup_file && echo $CCRNSRC',
                                         setup_env=False, run_directory='~').stdout.strip()
+        base_exec_storage_dir = os.path.join(base_ccrnsrc,"executables")
+
+        # define storage dir for this (non-base) run
+        #   - note: due to linking of ccrnsrc between runs, this points to the same location as base_exec_storage_dir
+        run_exec_storage_dir = os.path.join(self.ccrnsrc,"executables")
 
         # define details about the execs
         date = previous_month(year=self.start_year, month=self.start_month)
-        atmos = {'base_file_loc'   : f'{base_runpath_exec_fldr}', 
+        atmos = {'base_file_loc'   : f'{base_exec_storage_dir}', 
                  'base_file_pat'   : f'mc_*_{date}_ab*',
-                 'new_file_loc'    : 'save',
+                 'new_file_loc'    : f'{run_exec_storage_dir}',
                  'new_file_name'   : f'mc_{self.runid}_{date}_ab'}
 
-        coupler = {'base_file_loc'   : f'{base_runpath_exec_fldr}', 
+        coupler = {'base_file_loc'   : f'{base_exec_storage_dir}', 
                    'base_file_pat'   : f'mc_*_{date}_cpl.exe*',
-                   'new_file_loc'    : 'save',
+                   'new_file_loc'    : f'{run_exec_storage_dir}',
                    'new_file_name'   : f'mc_{self.runid}_{date}_cpl.exe'}
 
-        ocean = { 'base_file_loc' : f'{os.path.join(base_ccrnsrc,"executables")}', 
+        ocean = { 'base_file_loc' : f'{base_exec_storage_dir}', 
                   'base_file_pat' : f'mc_*_nemo.exe',
-                  'new_file_loc'  : f'{os.path.join(self.ccrnsrc,"executables")}',
+                  'new_file_loc'  : f'{run_exec_storage_dir}',
                   'new_file_name' : f'mc_{self.runid}_nemo.exe'}
 
         # determine what executables need to be duplicated
@@ -407,18 +409,15 @@ class CanESMsetup:
                 raise Exception(f'More than one {exe_type} base executable found! Picking the most up to date version not yet supported.')
             else:
                 base_exe = base_exes[0].strip()
-                self._copy_executable(src_file = base_exe, dest_file = exe_info['new_file_name'], 
-                                                            dest_loc = exe_info['new_file_loc'])
+                self._copy_file(src_file = base_exe, 
+                                dest_file = os.path.join(exe_info['new_file_name'],exe_info['new_file_loc']),
+                                link = True) # save space via linking
 
-    def _copy_executable(self, src_file : str, dest_file: str, dest_loc : str):
-        if dest_loc == 'save':
-            # save the executable in the run's environment
-            self.run_command(f'cp {src_file} {os.path.join(self.runpath, dest_file)}', run_directory='~', setup_env=False)
-            self.run_command(f'cd $RUNPATH && save {dest_file} {dest_file}')
-            self.run_command(f'cd $RUNPATH && rm {dest_file}')
+    def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
+        if link:
+            self.run_command(f'ln -s {src_file} {dest_file}')
         else:
-            # just copy/link the file to the given location
-            self.run_command(f'ln -s {src_file} {os.path.join(dest_loc, dest_file)}')
+            self.run_command(f'cp {src_file} {dest_file}')
 
     def _setup_readme(self):
         """
