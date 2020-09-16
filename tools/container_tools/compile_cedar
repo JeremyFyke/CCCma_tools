@@ -14,8 +14,11 @@ MAKE_ARGS="MKMF_TEMPLATE=mkmf.gcc"
 
 # Compile CanAM
 cd ${CWD}/canesm/CanAM/build
-cp example_cpp/* . # Should be replaced by proper setting of cppdef files!
-make $MAKE_ARGS clean && make $MAKE_ARGS > ${CWD}/compile_canam.log 2>&1 &
+
+# Change the size of NNODE_A from 32 to 16. This must match however many MPI tasks CanAM is to be run with.
+cp include/.defaults/*.h .
+sed -i 's/#define _PAR_NNODE_A             32/#define _PAR_NNODE_A             16/' cppdef_sizes.h
+make $MAKE_ARGS clean && make $MAKE_ARGS CPP_SIZES_FILE=cppdef_sizes.h > ${CWD}/compile_canam.log 2>&1 &
 
 
 # compile CanCPL
