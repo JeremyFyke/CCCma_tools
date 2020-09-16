@@ -12,6 +12,7 @@ CWD=$PWD
 
 # Compile CanAM
 cd ${CWD}/canesm/CanAM/build
+cp example_cpp/* . # Should be replaced by proper setting of cppdef files!
 make -f Makefile.gcc clean && make -f Makefile.gcc > ${CWD}/compile_canam.log 2>&1 &
 
 # compile CanCPL
