@@ -10,13 +10,15 @@
 # Set the root work location
 CWD=$PWD
 
+MAKE_ARGS="MKMF_TEMPLATE=mkmf.gcc"
+
 # Compile CanAM
 cd ${CWD}/canesm/CanAM/build
-make -f Makefile.gcc clean && make -f Makefile.gcc > ${CWD}/compile_canam.log 2>&1 &
+make $MAKE_ARGS clean && make $MAKE_ARGS > ${CWD}/compile_canam.log 2>&1 &
 
 # compile CanCPL
 cd ${CWD}/canesm/CanCPL/build
-make -f Makefile.gcc clean && make -f Makefile.gcc > ${CWD}/compile_cancpl.log 2>&1 &
+make $MAKE_ARGS clean && make $MAKE_ARGS > ${CWD}/compile_cancpl.log 2>&1 &
 
 # Compile NEMO coupled config for gcc
 cd ${CWD}/canesm/CanNEMO/nemo/CONFIG
