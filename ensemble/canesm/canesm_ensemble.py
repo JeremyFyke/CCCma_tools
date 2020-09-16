@@ -319,8 +319,7 @@ class CanESMensemble:
                 base_directory = os.path.join(self.run_directory[0], self.job_runid(0))
                 if self.share_executables:
                     share_exec = True
-            job.setup_job(base_directory=base_directory, share_executables=share_exec,
-                          executable_directory=self.executable_folder)
+            job.setup_job(base_directory=base_directory, share_executables=share_exec)
             if job_num == 0 and self.share_executables:
                 self._save_executables(job)
 
