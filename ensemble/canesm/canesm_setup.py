@@ -365,53 +365,36 @@ class CanESMsetup:
         self.logger.info(self.runid + ': copying executables instead of compiling...')
 
         # get base run's directories
-        base_runpath = self.run_command(f'cd {base_directory} && . env_setup_file && echo $RUNPATH',
+        base_runpath_exec_fldr = self.run_command(f'cd {base_directory} && . env_setup_file && ls -d $RUNPATH/../*executable_folder',
                                         setup_env=False, run_directory='~').stdout.strip()
 
         base_ccrnsrc = self.run_command(f'cd {base_directory} && . env_setup_file && echo $CCRNSRC',
                                         setup_env=False, run_directory='~').stdout.strip()
 
-        # determine what executables need to be duplicated
+        # define details about the execs
         date = previous_month(year=self.start_year, month=self.start_month)
+        atmos = {'base_file_loc'   : f'{base_runpath_exec_fldr}', 
+                 'base_file_pat'   : f'mc_*_{date}_ab*',
+                 'new_file_loc'    : 'save',
+                 'new_file_name'   : f'mc_{self.runid}_{date}_ab'}
+
+        coupler = {'base_file_loc'   : f'{base_runpath_exec_fldr}', 
+                   'base_file_pat'   : f'mc_*_{date}_cpl.exe*',
+                   'new_file_loc'    : 'save',
+                   'new_file_name'   : f'mc_{self.runid}_{date}_cpl.exe'}
+
+        ocean = { 'base_file_loc' : f'{os.path.join(base_ccrnsrc,"executables")}', 
+                  'base_file_pat' : f'mc_*_nemo.exe',
+                  'new_file_loc'  : f'{os.path.join(self.ccrnsrc,"executables")}',
+                  'new_file_name' : f'mc_{self.runid}_nemo.exe'}
+
+        # determine what executables need to be duplicated
         if self.config == 'ESM':
-            exes_to_copy = {
-                            'atmos':
-                                { 'base_file_loc'   : f'{base_runpath}', 
-                                  'base_file_pat'   : f'mc_*_{date}_ab*',
-                                  'new_file_loc'    : 'save',
-                                  'new_file_name'   : f'mc_{self.runid}_{date}_ab'},
-                            'coupler':
-                                { 'base_file_loc'   : f'{base_runpath}', 
-                                  'base_file_pat'   : f'mc_*_{date}_cpl.exe*',
-                                  'new_file_loc'    : 'save',
-                                  'new_file_name'   : f'mc_{self.runid}_{date}_cpl.exe'},
-                            'ocean':
-                                { 'base_file_loc' : f'{os.path.join(base_ccrnsrc,"executables")}', 
-                                  'base_file_pat' : f'mc_*_nemo.exe',
-                                  'new_file_loc'  : f'{os.path.join(self.ccrnsrc,"executables")}',
-                                  'new_file_name' : f'mc_{self.runid}_nemo.exe'}
-                            }
+            exes_to_copy = { 'atmos' : atmos, 'coupler' : coupler, 'ocean' : ocean }
         elif self.config == 'AMIP':
-            exes_to_copy = {
-                            'atmos':
-                                { 'base_file_loc'   : f'{base_runpath}', 
-                                  'base_file_pat'   : f'mc_*_{date}_ab*',
-                                  'new_file_loc'    : 'save',
-                                  'new_file_name'   : f'mc_{self.runid}_{date}_ab'},
-                            'coupler':
-                                { 'base_file_loc'   : f'{base_runpath}', 
-                                  'base_file_pat'   : f'mc_*_{date}_cpl.exe*',
-                                  'new_file_loc'    : 'save',
-                                  'new_file_name'   : f'mc_{self.runid}_{date}_cpl.exe'}
-                            }
+            exes_to_copy = { 'atmos' : atmos, 'coupler' : coupler }
         elif self.config == 'OMIP':
-            exes_to_copy = {
-                            'ocean':
-                                { 'base_file_loc' : f'{os.path.join(base_ccrnsrc,"executables")}', 
-                                  'base_file_pat' : f'mc_*_nemo.exe',
-                                  'new_file_loc'  : f'{os.path.join(self.ccrnsrc,"executables")}',
-                                  'new_file_name' : f'mc_{self.runid}_nemo.exe'}
-                            }
+            exes_to_copy = { 'ocean' : ocean }
 
         for exe_type,exe_info in exes_to_copy.items():
             find_cmd = f'find {exe_info["base_file_loc"]} -maxdepth 1 -not -xtype l -name "{exe_info["base_file_pat"]}"'
