@@ -10,14 +10,17 @@
 # Set the root work location
 CWD=$PWD
 
+MAKE_ARGS="MKMF_TEMPLATE=mkmf.gcc"
+
 # Compile CanAM
 cd ${CWD}/canesm/CanAM/build
 cp example_cpp/* . # Should be replaced by proper setting of cppdef files!
-make -f Makefile.gcc clean && make -f Makefile.gcc > ${CWD}/compile_canam.log 2>&1 &
+make $MAKE_ARGS clean && make $MAKE_ARGS > ${CWD}/compile_canam.log 2>&1 &
+
 
 # compile CanCPL
 cd ${CWD}/canesm/CanCPL/build
-make -f Makefile.gcc clean && make -f Makefile.gcc > ${CWD}/compile_cancpl.log 2>&1 &
+make $MAKE_ARGS clean && make $MAKE_ARGS > ${CWD}/compile_cancpl.log 2>&1 &
 
 # Compile NEMO coupled config for gcc
 cd ${CWD}/canesm/CanNEMO/nemo/CONFIG
@@ -31,5 +34,5 @@ cd $CWD
 # Link the compiled applications to the root work location
 for target in 'canesm/CanAM/build/AGCM' 'canesm/CanCPL/build/CPL' \
 	      'canesm/CanNEMO/nemo/CONFIG/CCC_CANCPL_ORCA1_LIM_CMOC/BLD/bin/nemo.exe' ; do
-    [ -f "$target" ] && ln -s $target . || echo "failed to link ${target}"  
+    [ -f "$target" ] && cp $target . || echo "failed to link ${target}"  
 done
