@@ -410,7 +410,7 @@ class CanESMsetup:
             else:
                 base_exe = base_exes[0].strip()
                 self._copy_file(src_file = base_exe, 
-                                dest_file = os.path.join(exe_info['new_file_name'],exe_info['new_file_loc']),
+                                dest_file = os.path.join(exe_info['new_file_loc'],exe_info['new_file_name']),
                                 link = True) # save space via linking
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
