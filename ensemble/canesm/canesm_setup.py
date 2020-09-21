@@ -376,7 +376,7 @@ class CanESMsetup:
         # define details about the execs
         date = previous_month(year=self.start_year, month=self.start_month)
         atmos = {'base_file_loc'   : f'{base_exec_storage_dir}', 
-                 'base_file_pat'   : f'mc_*_{date}_ab*',
+                 'base_file_pat'   : f'mc_*_{date}_ab',
                  'new_file_loc'    : f'{run_exec_storage_dir}',
                  'new_file_name'   : f'mc_{self.runid}_{date}_ab'}
 
