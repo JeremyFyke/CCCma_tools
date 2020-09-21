@@ -373,8 +373,7 @@ class CanESMsetup:
         #   - note: due to linking of ccrnsrc between runs, this points to the same location as base_exec_storage_dir
         run_exec_storage_dir = os.path.join(self.ccrnsrc,"executables")
 
-        # define details about the execs
-        date = previous_month(year=self.start_year, month=self.start_month)
+        # define details about the execs and the saved exec bundle
         atmos = {'base_file_loc'   : f'{base_exec_storage_dir}', 
                  'base_file_pat'   : f'mc_*_ab',
                  'new_file_loc'    : f'{run_exec_storage_dir}',
@@ -389,6 +388,9 @@ class CanESMsetup:
                   'base_file_pat' : f'mc_*_nemo.exe',
                   'new_file_loc'  : f'{run_exec_storage_dir}',
                   'new_file_name' : f'mc_{self.runid}_nemo.exe'}
+        date = previous_month(year=self.start_year, month=self.start_month)
+        exec_bundle_file = f'mc_{self.runid}_{date}_exetar.tar.gz'
+        bundled_exec_prefix = "exetar"
 
         # determine what executables need to be duplicated
         if self.config == 'ESM':
@@ -398,6 +400,7 @@ class CanESMsetup:
         elif self.config == 'OMIP':
             exes_to_copy = { 'ocean' : ocean }
 
+        # copy/link executables
         for exe_type,exe_info in exes_to_copy.items():
             find_cmd = f'find {exe_info["base_file_loc"]} -maxdepth 1 -not -xtype l -name "{exe_info["base_file_pat"]}"'
             base_exes = self.run_command(find_cmd).stdout.strip().split('\n')
@@ -409,10 +412,22 @@ class CanESMsetup:
                 # up to date version.
                 raise Exception(f'More than one {exe_type} base executable found! Picking the most up to date version not yet supported.')
             else:
+
+                # create link to new executable, to be used in the run
                 base_exe = base_exes[0].strip()
                 self._copy_file(src_file = base_exe, 
                                 dest_file = os.path.join(exe_info['new_file_loc'],exe_info['new_file_name']),
                                 link = True) # save space via linking
+
+                # copy the executable to 'exetar_*' to be stored in executable bundle
+                bundled_exec = exe_info['new_file_name'].replace(f'mc_{self.runid}',bundled_exec_prefix)
+                self._copy_file(src_file = base_exe, 
+                                dest_file = os.path.join(run_exec_storage_dir, bundled_exec),
+                                link = False)
+
+        # add temporary, bundled execs to tar file and save
+        self.run_command(f'cd {run_exec_storage_dir} && tar -czvf {exec_bundle_file} {bundled_exec_prefix}* && rm -f {bundled_exec_prefix}*')
+        self.run_command(f'cd {run_exec_storage_dir} && save {bundled_exec_prefix} {bundled_exec_prefix} && rm -f {bundled_exec_prefix}')
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
         if link:
