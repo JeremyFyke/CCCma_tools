@@ -378,12 +378,12 @@ class CanESMsetup:
         atmos = {'base_file_loc'   : f'{base_exec_storage_dir}', 
                  'base_file_pat'   : f'mc_*_ab',
                  'new_file_loc'    : f'{run_exec_storage_dir}',
-                 'new_file_name'   : f'mc_{self.runid}_{date}_ab'}
+                 'new_file_name'   : f'mc_{self.runid}_ab'}
 
         coupler = {'base_file_loc'   : f'{base_exec_storage_dir}', 
                    'base_file_pat'   : f'mc_*_cpl.exe',
                    'new_file_loc'    : f'{run_exec_storage_dir}',
-                   'new_file_name'   : f'mc_{self.runid}_{date}_cpl.exe'}
+                   'new_file_name'   : f'mc_{self.runid}_cpl.exe'}
 
         ocean = { 'base_file_loc' : f'{base_exec_storage_dir}', 
                   'base_file_pat' : f'mc_*_nemo.exe',
@@ -401,6 +401,7 @@ class CanESMsetup:
         for exe_type,exe_info in exes_to_copy.items():
             find_cmd = f'find {exe_info["base_file_loc"]} -maxdepth 1 -not -xtype l -name "{exe_info["base_file_pat"]}"'
             base_exes = self.run_command(find_cmd).stdout.strip().split('\n')
+            print(f'Found {" ".join(base_exes)}')
             if len(base_exes) == 0:
                 raise Exception(f'No {exe_type} base executable found! Did the base compile succeed?') 
             elif len(base_exes) > 1:
