@@ -427,7 +427,7 @@ class CanESMsetup:
 
         # add temporary, bundled execs to tar file and save
         self.run_command(f'cd {run_exec_storage_dir} && tar -czvf {exec_bundle_file} {bundled_exec_prefix}* && rm -f {bundled_exec_prefix}*')
-        self.run_command(f'cd {run_exec_storage_dir} && save {bundled_exec_prefix} {bundled_exec_prefix} && rm -f {bundled_exec_prefix}')
+        self.run_command(f'cd {run_exec_storage_dir} && save {exec_bundle_file} {exec_bundle_file} && rm -f {exec_bundle_file}')
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
         if link:
