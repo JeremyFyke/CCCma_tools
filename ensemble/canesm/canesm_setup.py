@@ -364,8 +364,12 @@ class CanESMsetup:
         """
         self.logger.info(self.runid + ': copying executables instead of compiling...')
 
-        # get base run's exec storage dir
+        # get information on base run
         base_ccrnsrc = self.run_command(f'cd {base_directory} && . env_setup_file && echo $CCRNSRC',
+                                        setup_env=False, run_directory='~').stdout.strip()
+        base_runpath = self.run_command(f'cd {base_directory} && . env_setup_file && echo $RUNPATH',
+                                        setup_env=False, run_directory='~').stdout.strip()
+        base_runid = self.run_command(f'cd {base_directory} && . env_setup_file && echo $runid_env',
                                         setup_env=False, run_directory='~').stdout.strip()
         base_exec_storage_dir = os.path.join(base_ccrnsrc,"executables")
 
@@ -373,7 +377,7 @@ class CanESMsetup:
         #   - note: due to linking of ccrnsrc between runs, this points to the same location as base_exec_storage_dir
         run_exec_storage_dir = os.path.join(self.ccrnsrc,"executables")
 
-        # define details about the execs and the saved exec bundle
+        # define details about the execs
         atmos = {'base_file_loc'   : f'{base_exec_storage_dir}', 
                  'base_file_pat'   : f'mc_*_ab',
                  'new_file_loc'    : f'{run_exec_storage_dir}',
@@ -388,9 +392,11 @@ class CanESMsetup:
                   'base_file_pat' : f'mc_*_nemo.exe',
                   'new_file_loc'  : f'{run_exec_storage_dir}',
                   'new_file_name' : f'mc_{self.runid}_nemo.exe'}
+
+        # define details about the exec bundle files
         date = previous_month(year=self.start_year, month=self.start_month)
-        exec_bundle_file = f'mc_{self.runid}_{date}_exetar.tar.gz'
-        bundled_exec_prefix = "exetar"
+        new_exec_bundle_file = f'mc_{self.runid}_{date}_exetar.tar.gz'
+        base_exec_bundle = f'mc_{base_runid}_{date}_exetar.tar.gz'
 
         # determine what executables need to be duplicated
         if self.config == 'ESM':
@@ -419,15 +425,9 @@ class CanESMsetup:
                                 dest_file = os.path.join(exe_info['new_file_loc'],exe_info['new_file_name']),
                                 link = True) # save space via linking
 
-                # copy the executable to 'exetar_*' to be stored in executable bundle
-                bundled_exec = exe_info['new_file_name'].replace(f'mc_{self.runid}',bundled_exec_prefix)
-                self._copy_file(src_file = base_exe, 
-                                dest_file = os.path.join(run_exec_storage_dir, bundled_exec),
-                                link = False)
-
-        # add temporary, bundled execs to tar file and save
-        self.run_command(f'cd {run_exec_storage_dir} && tar -czvf {exec_bundle_file} {bundled_exec_prefix}* && rm -f {bundled_exec_prefix}*')
-        self.run_command(f'cd {run_exec_storage_dir} && save {exec_bundle_file} {exec_bundle_file} && rm -f {exec_bundle_file}')
+        # copy saved executable bundle file
+        target_file = os.path.join(base_runpath, f'{base_exec_bundle}*')
+        self.run_command(f'cp {target_file} tmp.tar.gz && save tmp.tar.gz {new_exec_bundle_file} && rm -f tmp.tar.gz')
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
         if link:
