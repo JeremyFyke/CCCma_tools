@@ -44,7 +44,7 @@ class CanESMensemble:
         member instead of cloning from the git repository.
     share_executables : bool
         If True each new member of the ensemble will use the executable from the
-        first ensemble member. Not currently supported!
+        first ensemble member.
     start_time : int, List[int]
         Year at which the simulation is began. If a list is provided it should have
         a length of :py:attr:`ensemble_size`
@@ -216,15 +216,6 @@ class CanESMensemble:
     def runids(self) -> List[str]:
         return [self.job_runid(idx) for idx in range(self.ensemble_size)]
 
-    @property
-    def executable_folder(self):
-        try:
-            folder = os.path.abspath(os.path.join(self.jobs[0].runpath, '..', self.runids[0] + '_executable_folder'))
-        except RemoteError:
-            folder = os.path.join('$RUNPATH', '..', self.runids[0] + '_executable_folder')
-
-        return folder
-
     def job_runid(self, job_num: int) -> str:
         """
         Get the runid of the job based on the job index.
@@ -319,34 +310,8 @@ class CanESMensemble:
                 base_directory = os.path.join(self.run_directory[0], self.job_runid(0))
                 if self.share_executables:
                     share_exec = True
-            job.setup_job(base_directory=base_directory, share_executables=share_exec,
-                          executable_directory=self.executable_folder)
-            if job_num == 0 and self.share_executables:
-                self._save_executables(job)
-
+            job.setup_job(base_directory=base_directory, share_executables=share_exec)
         return job
-
-    def _save_executables(self, job: CanESMsetup):
-        """
-        store the executables so that they can be reused for later runs
-
-        Parameters
-        ----------
-        job:
-            ensemble member where the executables will be copied from
-        """
-
-        base_runpath = job.run_command(f'cd {job.run_directory} && . env_setup_file && echo $RUNPATH',
-                                       setup_env=False, run_directory='~').stdout.strip()
-        base_files = job.run_command(f'ls {base_runpath}',
-                                     setup_env=False, run_directory='~').stdout.strip().split('\n')
-
-        job.run_command('mkdir -p ' + self.executable_folder, run_directory='~', setup_env=False)
-        for file in base_files:
-            if any(ex in file for ex in ['_ab.', '_cpl.exe', '_nemo.exe']):
-                src = os.path.join(base_runpath, file)
-                dest = os.path.join(self.executable_folder, file)
-                job.run_command(f'cp {src} {dest}', run_directory='~', setup_env=False)
 
     def verify_setup(self):
         """
