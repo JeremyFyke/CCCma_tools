@@ -358,34 +358,82 @@ class CanESMsetup:
         self.logger.info(self.runid + ': compiling...')
         self.run_command('./compile_' + self.runid + ' ' + self.job_str)
 
-    def _compile_shared(self, base_directory: str, executable_directory: str = None):
+    def _compile_shared(self, base_directory: str):
         """
         Reuse the base directory executables instead of recompiling for each run
         """
         self.logger.info(self.runid + ': copying executables instead of compiling...')
 
-        if executable_directory is None:
-            base_runpath = self.run_command(f'cd {base_directory} && . env_setup_file && echo $RUNPATH',
-                                            setup_env=False, run_directory='~').stdout.strip()
-        else:
-            base_runpath = executable_directory
-        base_files = self.run_command(f'ls {base_runpath}',
-                                      setup_env=False, run_directory='~').stdout.strip().split('\n')
+        # get information on base run
+        base_ccrnsrc = self.run_command(f'cd {base_directory} && . env_setup_file && echo $CCRNSRC',
+                                        setup_env=False, run_directory='~').stdout.strip()
+        base_runpath = self.run_command(f'cd {base_directory} && . env_setup_file && echo $RUNPATH',
+                                        setup_env=False, run_directory='~').stdout.strip()
+        base_runid = self.run_command(f'cd {base_directory} && . env_setup_file && echo $runid_env',
+                                        setup_env=False, run_directory='~').stdout.strip()
+        base_exec_storage_dir = os.path.join(base_ccrnsrc,"executables")
 
+        # define storage dir for this (non-base) run
+        #   - note: due to linking of ccrnsrc between runs, this points to the same location as base_exec_storage_dir
+        run_exec_storage_dir = os.path.join(self.ccrnsrc,"executables")
+
+        # define details about the execs
+        atmos = {'base_file_loc'   : f'{base_exec_storage_dir}', 
+                 'base_file_pat'   : f'mc_*_ab',
+                 'new_file_loc'    : f'{run_exec_storage_dir}',
+                 'new_file_name'   : f'mc_{self.runid}_ab'}
+
+        coupler = {'base_file_loc'   : f'{base_exec_storage_dir}', 
+                   'base_file_pat'   : f'mc_*_cpl.exe',
+                   'new_file_loc'    : f'{run_exec_storage_dir}',
+                   'new_file_name'   : f'mc_{self.runid}_cpl.exe'}
+
+        ocean = { 'base_file_loc' : f'{base_exec_storage_dir}', 
+                  'base_file_pat' : f'mc_*_nemo.exe',
+                  'new_file_loc'  : f'{run_exec_storage_dir}',
+                  'new_file_name' : f'mc_{self.runid}_nemo.exe'}
+
+        # define details about the exec bundle files
         date = previous_month(year=self.start_year, month=self.start_month)
-        for file in base_files:
-            if '_ab.' in file:
-                self._copy_executable(os.path.join(base_runpath, file), f'mc_{self.runid}_{date}_ab')
-            if '_cpl.exe' in file:
-                self._copy_executable(os.path.join(base_runpath, file), f'mc_{self.runid}_{date}_cpl.exe')
-            if '_nemo.exe' in file:
-                self._copy_executable(os.path.join(base_runpath, file), f'mc_{self.runid}_nemo.exe')
+        new_exec_bundle_file = f'mc_{self.runid}_{date}_exetar.tar.gz'
+        base_exec_bundle = f'mc_{base_runid}_{date}_exetar.tar.gz'
 
-    def _copy_executable(self, src: str, dest_file: str):
+        # determine what executables need to be duplicated
+        if self.config == 'ESM':
+            exes_to_copy = { 'atmos' : atmos, 'coupler' : coupler, 'ocean' : ocean }
+        elif self.config == 'AMIP':
+            exes_to_copy = { 'atmos' : atmos, 'coupler' : coupler }
+        elif self.config == 'OMIP':
+            exes_to_copy = { 'ocean' : ocean }
 
-        self.run_command(f'cp {src} {os.path.join(self.runpath, dest_file)}', run_directory='~', setup_env=False)
-        self.run_command(f'cd $RUNPATH && save {dest_file} {dest_file}')
-        self.run_command(f'cd $RUNPATH && rm {dest_file}')
+        # copy/link executables
+        for exe_type,exe_info in exes_to_copy.items():
+            find_cmd = f'find {exe_info["base_file_loc"]} -maxdepth 1 -not -xtype l -name "{exe_info["base_file_pat"]}"'
+            base_exes = self.run_command(find_cmd).stdout.strip().split('\n')
+            print(f'Found {" ".join(base_exes)}')
+            if len(base_exes) == 0:
+                raise Exception(f'No {exe_type} base executable found! Did the base compile succeed?') 
+            elif len(base_exes) > 1:
+                # This may not be required. If this comes up, we need to add functionality to pull the most 
+                # up to date version.
+                raise Exception(f'More than one {exe_type} base executable found! Picking the most up to date version not yet supported.')
+            else:
+
+                # create link to new executable, to be used in the run
+                base_exe = base_exes[0].strip()
+                self._copy_file(src_file = base_exe, 
+                                dest_file = os.path.join(exe_info['new_file_loc'],exe_info['new_file_name']),
+                                link = True) # save space via linking
+
+        # copy saved executable bundle file
+        target_file = os.path.join(base_runpath, f'{base_exec_bundle}*')
+        self.run_command(f'cp {target_file} tmp.tar.gz && save tmp.tar.gz {new_exec_bundle_file} && rm -f tmp.tar.gz')
+
+    def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
+        if link:
+            self.run_command(f'ln -s {src_file} {dest_file}')
+        else:
+            self.run_command(f'cp {src_file} {dest_file}')
 
     def _setup_readme(self):
         """
@@ -468,7 +516,7 @@ class CanESMsetup:
                 result = c.run('mkdir -p ' + self.run_directory)
             self.logger.info(result.stdout)
 
-    def setup_job(self, base_directory: str = None, share_executables: bool = False, executable_directory: str = None):
+    def setup_job(self, base_directory: str = None, share_executables: bool = False):
         """
         This method performs five main tasks
            - clone the code into the run directory (or copy from a basejob)
@@ -482,12 +530,10 @@ class CanESMsetup:
         Parameters
         ----------
         base_directory : optional
-            Optional directory of the base job that the code will be shared from. If not provided the code will
-            be cloned from gitlab.
+            Optional run directory of the base job that the code will be shared from. 
+            If not provided the code will be cloned from gitlab.
         share_executables : optional
             If set, executables will be copied from the base_directory run.
-        executable_directory: optional
-            If set the executables will be pulled from this directory instead of base_directory run
         """
 
         # clone the code
@@ -518,7 +564,7 @@ class CanESMsetup:
                 self.logger.warning('base_directory is needed to share executables, compiling instead')
                 self._compile()
             else:
-                self._compile_shared(base_directory, executable_directory=executable_directory)
+                self._compile_shared(base_directory)
         else:
             self._compile()
 
