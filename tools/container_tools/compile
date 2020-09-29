@@ -7,10 +7,14 @@ CWD=`pwd`
 MAKE_ARGS="MKMF_TEMPLATE=mkmf.gcc"
 # Compile CanAM
 cd /home/canesm/canesm/CanAM/build
+cp include/.defaults/*.h .
+sed -i 's/#define _PAR_NNODE_A             32/#define _PAR_NNODE_A             16/' cppdef_sizes.h
+
 make $MAKE_ARGS clean && make $MAKE_ARGS > ${CWD}/compile_canam.log 2>&1 &
 
 # compile CanCPL
 cd /home/canesm/canesm/CanCPL/build
+ln -s ../../CanAM/build/cppdef* .
 make $MAKE_ARGS clean && make $MAKE_ARGS  > ${CWD}/compile_cancpl.log 2>&1 &
 
 # Compile NEMO coupled config for gcc

@@ -23,6 +23,7 @@ make $MAKE_ARGS clean && make $MAKE_ARGS CPP_SIZES_FILE=$PWD/cppdef_sizes.h CPP_
 
 # compile CanCPL
 cd ${CWD}/canesm/CanCPL/build
+ln -s ../../CanAM/build/cppdef* .
 make $MAKE_ARGS clean && make $MAKE_ARGS > ${CWD}/compile_cancpl.log 2>&1 &
 
 # Compile NEMO coupled config for gcc
@@ -35,7 +36,7 @@ wait
 cd $CWD
 
 # Link the compiled applications to the root work location
-for target in 'canesm/CanAM/build/AGCM' 'canesm/CanCPL/build/CPL' \
+for target in 'canesm/CanAM/build/bin/AGCM' 'canesm/CanCPL/build/CPL' \
 	      'canesm/CanNEMO/nemo/CONFIG/CCC_CANCPL_ORCA1_LIM_CMOC/BLD/bin/nemo.exe' ; do
     [ -f "$target" ] && cp $target . || echo "failed to link ${target}"  
 done
