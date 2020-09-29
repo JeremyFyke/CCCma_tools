@@ -33,7 +33,7 @@ singularity exec -e ${CONTAINER_IMAGE} canesm/CCCma_tools/tools/container_tools/
 cd $CWD
 
 # Move the executables to the default location
-for target in 'canesm/CanAM/build/AGCM' 'canesm/CanCPL/build/CPL' \
+for target in 'canesm/CanAM/build/bin/AGCM' 'canesm/CanCPL/build/CPL' \
 	      'canesm/CanNEMO/nemo/CONFIG/CCC_CANCPL_ORCA1_LIM_CMOC/BLD/bin/nemo.exe' ; do
     [ -f "$target" ] && mv $target ${BIN_DIR} || echo "failed to link ${target}"      
 done
