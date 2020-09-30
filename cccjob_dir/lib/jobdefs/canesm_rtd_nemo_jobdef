@@ -54,10 +54,10 @@ cat > Execute_Script <<'end_of_script'
   monl=`expr $mon1 + 11`
   if [ $monl -gt 12 ] ; then
     mon2=`echo $monl | awk '{printf "%02d",$1-12}'`
-    yr1=`echo $year | awk '{printf "%03s", $1-1}'`;
+    yr1=`echo $year | awk '{printf "%04d", $1-1}'`;
   else
     mon2=`echo $monl | awk '{printf "%02d",$1}'`
-    yr1=$year
+    yr1=`echo $year | awk '{printf "%04d", $1}'`;
   fi
   nmon=`expr $monl - $mon1 + 1`
 
@@ -65,8 +65,8 @@ cat > Execute_Script <<'end_of_script'
   keep_old_rtdiag_number=${keep_old_rtdiag_number:=3}
   echo keep_old_rtdiag_number=$keep_old_rtdiag_number
 
-  yearm1=`echo $year | awk '{printf "%03s", $1 - 1}'`
-  yearmo=`echo $year $keep_old_rtdiag_number | awk '{printf "%03s", $1 - $2}'`
+  yearm1=`echo $year | awk '{printf "%04d", $1 - 1}'`
+  yearmo=`echo $year $keep_old_rtdiag_number | awk '{printf "%04d", $1 - $2}'`
 
   # current year rtd file names
   physical_rtdfile="sc_${runid}_${year_rtdiag_start}${mon1}_${year}${mon2}_nemo_physical_rtd.nc"
@@ -113,12 +113,12 @@ cat > Execute_Script <<'end_of_script'
   for mon in $nemo_rtd_mons ; do
       echo $mon
       if [ $mon1 -eq 1 ] ; then
-        yearm=$year
+        yearm=`echo $year | awk '{printf "%04d",$1}'`
       else
         if [ $mon -ge $mon1 ] ; then
-          yearm=`expr $year - 1`
+          yearm=`echo $year | awk '{printf "%04d",$1-1}'`
         else
-          yearm=$year
+          yearm=`echo $year | awk '{printf "%04d",$1}'`
         fi
       fi
                    # Physical run time diagnostics

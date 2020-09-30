@@ -306,7 +306,7 @@
       warn "rs_months_list = @rs_months_list\n";
       die "Month --> $_ <-- in rs_months_list is out of range";
     }
-    $_ = sprintf("%2.2d", $_);
+    $_ = sprintf("%02d", $_);
   }
   @rs_months_list = sort( @rs_months_list );
 
@@ -361,7 +361,7 @@
   my @pool_list;
 
   for (my $year=$y1; $year<=$y2; $year++) {
-    $year = sprintf("%3.3d",$year);
+    $year = sprintf("%04d",$year);
     # rtd files names are of the form .._runid_YYYY_YYYY_rtd\d*(\.\d+)
     push @rtd_list, grep /^.._${runid}_\d+_${year}.*(\.\d+)$/, @rtd_list_all;
 
@@ -388,7 +388,7 @@
     my $mon2 = 12;
     $mon2 = $m2 if $year == $y2;
     for (my $mon=$mon1; $mon<=$mon2; $mon++) {
-      $mon = sprintf("%2.2d",$mon);
+      $mon = sprintf("%02d",$mon);
       # The remaining files are of the form .*_runid_YYYY_mMM_.*
       push @restart_list,
           grep /^.._${runid}_${year}_m${mon}_.*(\.\d+)$/, @restart_list_all;
@@ -421,13 +421,13 @@
     $rsy2 = $y2;
   }
   for (my $year=$rsy1; $year<=$rsy2; $year++) {
-    $year = sprintf("%3.3d",$year);
+    $year = sprintf("%04d",$year);
     my $mon1 = 1;
     $mon1 = $rsm1 if $year == $rsy1;
     my $mon2 = 12;
     $mon2 = $rsm2 if $year == $rsy2;
     for (my $mon=$mon1; $mon<=$mon2; $mon++) {
-      $mon = sprintf("%2.2d",$mon);
+      $mon = sprintf("%02d",$mon);
       # These files are of the form .*_runid_YYYY_mMM_.*
       push @restart_list_shifted,
           grep /^.._${runid}_${year}_m${mon}_.*(\.\d+)$/, @restart_list_all;
