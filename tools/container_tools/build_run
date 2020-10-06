@@ -1,0 +1,26 @@
+#!/bin/bash
+
+# This is a quick and dirty script to build a run setup for external canesm runs.
+# It is akin to setup-canesm, but has a different name for distinction, and functions differently.
+
+# This should probably be replace by a python package with extended functionality.
+
+# Assume that there is a ~/.canesm.rc file, which contains some default settings.
+
+[ ! -f "~/.canesm.rc" ] && ( echo "~/.canesm.rc is required but does not exist" ; exit 1 )
+
+# Source it to get the expected variables.
+. ~/.canesm.rc
+
+# Test for expected variables
+
+[ -z "$RUNID" ] && ( echo "RUNID must exist" ; exit 1 )
+
+mkdir $RUNID
+cd $RUNID
+
+[ -z "$OUTPUT_ROOT" ] && mkdir ${OUTPUT_ROOT}/${RUNID} && ln -s ${OUTPUT_ROOT}/${RUNID} output
+
+mkdir src
+[ -z "$DEFAULT_CANESM_REPO" ] && cp -rp $DEFAULT_CANESM_REPO src/canesm
+
