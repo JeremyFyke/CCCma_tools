@@ -1,0 +1,49 @@
+#!/bin/bash
+set -e
+#=============
+# Set defaults
+#=============
+candiag_build_dir=${CCRNSRC}/CanESM/CanDIAG/build
+precision="64bit"
+output_name=""
+
+#=======
+# Usage
+#=======
+usage(){
+    echo "Compile fortran program using CanDIAG library"
+    echo "MUST BE EXECUTED ON XC50s"
+    echo ""
+    echo "Usage: $0 [-s|-d] [-o OUTEXE] [-l CANDIAGBUILDDIR] SRC_FILE"
+    echo " [-s|-d]                  : (s) or (d)ouble precision (32bit vs 64bit)"
+    echo "                            Defaults to double precision"
+    echo " [-o OUTEXE ]             : name/path of the desired executable"
+    echo "                            Defaults to using the name of the source file without the extension"
+    echo " [-l CANDIAGBUILDDIR ]    : CanDIAG build directory that should contain the libraries."
+    echo '                            Defaults to $CCRNSRC/CanESM/CanDIAG/build'
+    echo " SRC_FILE                 : Fortran source file"
+}
+
+#==========================
+# Process Command Line Args
+#==========================
+# flags
+while getopts "l:dso:h" opt; do
+    case $opt in
+        l) candiag_build_dir="$OPTARG"  ;; # where the libraries and compiler settings are found
+        d) precision="64bit"            ;; # double precision
+        s) precision="32bit"            ;; # single precision
+        o) output_name="$OPTARG"        ;; # name/path of the desired output executable
+        h) usage ; exit                 ;; 
+        ?) usage ; exit 1               ;; 
+    esac
+done
+shift $(( OPTIND - 1 ))
+
+# argument (only accepts one)
+num_args=$#
+if ! (( num_args == 1 )); then
+    echo "$0 expects ONE source file"
+    usage
+    exit 1
+fi
