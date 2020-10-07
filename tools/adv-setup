@@ -285,6 +285,7 @@ esac
 [ -s ${CONFIG_PATH}/COMMON/plotmix_job           ] && cp ${CONFIG_PATH}/COMMON/plotmix_job           ${WRK_DIR}/plotmix_job_${CANESM_RUNID}    || bail "Could not extract plotmix_job"
 [ -s ${CONFIG_PATH}/COMMON/PHYS_PARM             ] && cp ${CONFIG_PATH}/COMMON/PHYS_PARM             ${WRK_DIR}/PHYS_PARM_${CANESM_RUNID}      || bail "Could not extract PHYS_PARM"
 [ -s ${CONFIG_PATH}/COMMON/INLINE_DIAG_NL        ] && cp ${CONFIG_PATH}/COMMON/INLINE_DIAG_NL        ${WRK_DIR}/INLINE_DIAG_NL_${CANESM_RUNID} || bail "Could not extract INLINE_DIAG_NL"
+[ -s ${CANESM_CONFIG_PATH}/modl.dat              ] && cp ${CANESM_CONFIG_PATH}/modl.dat              ${WRK_DIR}/modl.dat_${CANESM_RUNID} || bail "Could not extract modl.dat"
 
 [ -s ${CONFIG_PATH}/COMMON/tapeload_rs           ] && cp ${CONFIG_PATH}/COMMON/tapeload_rs           ${WRK_DIR}/tapeload_rs_${CANESM_RUNID} || echo "Could not extract tapeload_rs"
 
