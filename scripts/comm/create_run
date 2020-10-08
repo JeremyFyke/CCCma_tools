@@ -416,23 +416,23 @@ print "\n Based on delt=\"$delt\", the number of timesteps per day=$stepspd.\n";
 
 # Generate the job string ...
 
-$ayear_rs=sprintf "%03d", $ayear-1;
+$ayear_rs=sprintf "%04d", $ayear-1;
 $year1=$year;
 $years=($years)? $year1+$years-1: $year1+9;
 # $months=($months)? $months: 1;
 # $monthw=1;
 $monthw=($monthw)? $monthw: 1;
 $yearw=$year1;
-$year1=sprintf "%03d", $year1;
-$years=sprintf "%03d", $years;
+$year1=sprintf "%04d", $year1;
+$years=sprintf "%04d", $years;
 $monthw=sprintf "%02d", $monthw;
-$yearw=sprintf "%03d", $yearw;
+$yearw=sprintf "%04d", $yearw;
 open(SCRIPT,">${runid}_${year1}_${years}")||die "cannot open output file ${runid}_${year1}_${years}";
 
     # $kfinal=($year1-1)*365*$stepspd;
     $kfinal=($year1 - $ayear )*365*$stepspd;
 for ($year=$year1; $year<=$years; $year++) {
-    $year=sprintf "%03d", $year;       # pad leading spaces.
+    $year=sprintf "%04d", $year;       # pad leading spaces.
     $month=0;
     for $days (@days) {
 
@@ -445,7 +445,7 @@ for ($year=$year1; $year<=$years; $year++) {
         $kfinal=sprintf "%10d",$kfinal;
         $mon_rs=sprintf "%02d", $mon_rs;
         $month=sprintf "%02d", $month;
-        $year_rs=sprintf "%03d", $year_rs;
+        $year_rs=sprintf "%04d", $year_rs;
 
 
 # Substitute proper values and output the script for the month of the year 
@@ -523,7 +523,7 @@ for ($year=$year1; $year<=$years; $year++) {
          $monthw= $monthw-12 ;
          $yearw= $yearw+1 ;
         };
-        $yearw=sprintf "%03d", $yearw;
+        $yearw=sprintf "%04d", $yearw;
         $monthw=sprintf "%02d", $monthw;
      };
 

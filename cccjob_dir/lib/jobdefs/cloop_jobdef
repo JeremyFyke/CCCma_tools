@@ -67,10 +67,10 @@ cat > Execute_Script <<'end_of_script'
     cloop_end_mon=$current_month
   fi
 
-  cloop_start_year=`echo $cloop_start_year|awk '{printf "%3.3d",$1}' -`
-  cloop_start_mon=`echo $cloop_start_mon|awk '{printf "%2.2d",$1}' -`
-  cloop_end_year=`echo $cloop_end_year|awk '{printf "%3.3d",$1}' -`
-  cloop_end_mon=`echo $cloop_end_mon|awk '{printf "%2.2d",$1}' -`
+  cloop_start_year=`echo $cloop_start_year|awk '{printf "%04d",$1}' -`
+  cloop_start_mon=`echo $cloop_start_mon|awk '{printf "%02d",$1}' -`
+  cloop_end_year=`echo $cloop_end_year|awk '{printf "%04d",$1}' -`
+  cloop_end_mon=`echo $cloop_end_mon|awk '{printf "%02d",$1}' -`
 
   [ -z "$cloop_start_year" ] && bail "cloop_start_year is null"
   [ -z "$cloop_end_year" ]   && bail "cloop_end_year is null"
@@ -87,11 +87,11 @@ cat > Execute_Script <<'end_of_script'
 
   # Define a year/month loop
   join=0
-  yyy=`echo $cloop_start_year|awk '{y=$1-1;printf "%3.3d", y}' -`
+  yyy=`echo $cloop_start_year|awk '{y=$1-1;printf "%04d", y}' -`
   while [ $yyy -lt $cloop_end_year ]; do
-    yyy=`echo $yyy|awk '{y=1+$1;printf "%3.3d", y}' -`
+    yyy=`echo $yyy|awk '{y=1+$1;printf "%04d", y}' -`
     if [ $yyy -eq $cloop_start_year ]; then
-      mm=`echo $cloop_start_mon|awk '{m=$1-1;printf "%2.2d", m}' -`
+      mm=`echo $cloop_start_mon|awk '{m=$1-1;printf "%02d", m}' -`
     else
       mm=0
     fi
@@ -101,7 +101,7 @@ cat > Execute_Script <<'end_of_script'
       mm_end=12
     fi
     while [ $mm -lt $mm_end ]; do
-      mm=`echo $mm|awk '{m=1+$1;printf "%2.2d", m}' -`
+      mm=`echo $mm|awk '{m=1+$1;printf "%02d", m}' -`
       join=`echo $join|awk '{j=1+$1;printf "%d",j}' -`
 
 # <<INSERT_CLOOP_COMMANDS_HERE>>
