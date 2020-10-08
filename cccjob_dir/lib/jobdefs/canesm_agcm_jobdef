@@ -671,9 +671,6 @@ couplermod="00000";
  save_cplhist=''
  save_cplhist_tavg=''
 
- # When cpl_zero_runoff = on then runoff will zeroed in the coupler before being sent to the ocean
- cpl_zero_runoff=''
-
  # A value to add to the year (coupler time) when reading AGCM specified boundary conditions
  # (GT, SIC, SICN) from a file to get a different year from the file
  # specified_bc_year_offset is added to the current year, as determined by the coupler,
