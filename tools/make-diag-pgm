@@ -1,17 +1,21 @@
 #!/bin/bash
-# QUESTIONS: do we want to have diag_sizes.F90 included in the compilation?
 
 set -e
 #=============
 # Set defaults
 #=============
 candiag_build_dir=${CCRNSRC}/CanESM/CanDIAG/build
+candiag_lib_name=libcandiag.a
+candiag_size_module_name=diag_sizes.o
+compiler_settings_filename=compile.intel.xc50
 precision="64bit"
 output_name=""
+log_file="$(pwd)/.make_diag.log"
 
-#=======
-# Usage
-#=======
+#==========
+# Functions
+#==========
+# usage
 usage(){
     echo "Compile fortran program using CanDIAG library"
     echo "MUST BE EXECUTED ON XC50s"
@@ -26,15 +30,41 @@ usage(){
     echo " SRC_FILE                 : Fortran source file"
 }
 
-#=====
-# Bail
-#=====
+# bail
 bail(){
     echo "*******************************************"
     echo "ERROR:"
     echo "  $1"
     echo "*******************************************"
     exit 1
+}
+
+# extract variable from gnu-make file
+extract_make_var(){
+    var_to_extract=$1
+    file_to_extract_from=$2
+    var=$( sed -n "s/${var_to_extract}\s*=//p" ${file_to_extract_from} )
+
+    # check for additional variables in the extracted string
+    #   - we use a while loop as this may need to happen a few times due to nested variables
+    while true; do
+        # break from this loop if there aren't any other variables
+        #  - *\$\([^\s]*\)* attempts to find vars matching $(VAR)
+        if ! [[ "$var" == *\$\([^\s]*\)* ]]; then
+            break
+        fi
+        
+        # extract the nested variables
+        extra_vars=$( echo $var | grep -oP '(?<=\$\().*?(?=\))' )
+
+        # loop through the extra vars and extract them replace in
+        # 'var' string
+        for extra_var in $extra_vars; do
+            extra_var_value=$( sed -n "s/${extra_var}\s*=//p" ${file_to_extract_from} )
+            var=$( echo $var | sed "s/\$(${extra_var})/${extra_var_value}/" )
+        done
+    done
+    echo $var
 }
 
 #==========================
@@ -79,16 +109,52 @@ if ! [[ -e $source_file ]]; then
     bail "$source_file doesn't exist!"
 fi
 
+#--- define output_name if none given
+if [[ -z $output_name ]]; then
+    output_name=${source_file%.*}
+fi
+
 #==============
 # Main Program
 #==============
-#--- determine the library we need
+#--- source the compilation environment
+source ${candiag_build_dir}/comp_env
+
+#--- determine the library we need and what flags we should be using
 if [[ "$precision" == "64bit" ]]; then
     lib_dir=lib64
+    fflags_to_extract=FFLAGS_64BIT
 elif [[ "$precision" == "32bit" ]]; then
     lib_dir=lib32
+    fflags_to_extract=FFLAGS_32BIT
 fi
-candiag_lib=${candiag_build_dir}/${lib_dir}/libcandiag.a
 
-#--- check if the library exists, else we need to build it first
+#--- get compiler and compilation flag information
+compiler_settings_file=${candiag_build_dir}/${compiler_settings_filename}
+if ! [[ -e $compiler_settings_file ]]; then
+    bail "The compiler settings file, $compile_settings_file, does not exist!"
+fi
+FC=$( extract_make_var FC $compiler_settings_file )
+FFLAGS=$( extract_make_var $fflags_to_extract $compiler_settings_file )
+MOD_FLAG=$( extract_make_var MOD_FLAG $compiler_settings_file )
+
+#--- check if the library and size module exists, else lets make them
+candiag_lib=${candiag_build_dir}/${lib_dir}/${candiag_lib_name}
+candiag_sizes_mod=${candiag_build_dir}/${lib_dir}/${candiag_size_module_name}
+cd $candiag_build_dir
+make folders > $log_file 2>&1
+if ! [[ -e $candiag_lib ]]; then
+    echo "$candiag_lib does not exist! Building it first."
+    make -j 4 ${lib_dir}/${candiag_lib_name} >> $log_file 2>&1
+fi
+if ! [[ -e $candiag_sizes_mod ]]; then
+    echo "$candiag_sizes_mod does not exist! Building it first."
+    make ${lib_dir}/${candiag_size_module_name} >> $log_file 2>&1
+fi
+cd - >> /dev/null
+
+
+#--- compile!
+echo "${FC} ${FFLAGS} -o ${output_name} ${source_file} ${candiag_lib} ${candiag_sizes_mod} ${MOD_FLAG} ${candiag_build_dir}/${lib_dir}"
+${FC} ${FFLAGS} -o ${output_name} ${source_file} ${candiag_lib} ${candiag_sizes_mod} ${MOD_FLAG} ${candiag_build_dir}/${lib_dir}
 
