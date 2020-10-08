@@ -1,4 +1,6 @@
 #!/bin/bash
+# QUESTIONS: do we want to have diag_sizes.F90 included in the compilation?
+
 set -e
 #=============
 # Set defaults
@@ -24,13 +26,25 @@ usage(){
     echo " SRC_FILE                 : Fortran source file"
 }
 
+#=====
+# Bail
+#=====
+bail(){
+    echo "*******************************************"
+    echo "ERROR:"
+    echo "  $1"
+    echo "*******************************************"
+    exit 1
+}
+
 #==========================
 # Process Command Line Args
 #==========================
 # flags
 while getopts "l:dso:h" opt; do
     case $opt in
-        l) candiag_build_dir="$OPTARG"  ;; # where the libraries and compiler settings are found
+        l) candiag_build_dir="$OPTARG"     # where the libraries and compiler settings are found
+           user_defined_build_dir=1     ;;
         d) precision="64bit"            ;; # double precision
         s) precision="32bit"            ;; # single precision
         o) output_name="$OPTARG"        ;; # name/path of the desired output executable
@@ -43,7 +57,38 @@ shift $(( OPTIND - 1 ))
 # argument (only accepts one)
 num_args=$#
 if ! (( num_args == 1 )); then
-    echo "$0 expects ONE source file"
-    usage
-    exit 1
+    bail "$0 expects ONE source file. See $0 -h"
+else
+    source_file=$1
 fi
+
+# consistency/error checks
+#--- candiag build directory
+if ! (( user_defined_build_dir == 1 )); then
+    # trying to use directory under $CCRNSRC, check that the variable is defined
+    if [[ -z $CCRNSRC ]]; then
+        bail 'No CanDIAG build directory was given, but $CCRNSRC is not defined! Source a runs environment or point to the build directory with -l'
+    fi
+fi
+if ! [[ -d $candiag_build_dir ]]; then
+    bail "The definied CanDIAG build directory, $CCRNSRC, doesn't exist!"
+fi
+
+#--- check that the given source file exists
+if ! [[ -e $source_file ]]; then
+    bail "$source_file doesn't exist!"
+fi
+
+#==============
+# Main Program
+#==============
+#--- determine the library we need
+if [[ "$precision" == "64bit" ]]; then
+    lib_dir=lib64
+elif [[ "$precision" == "32bit" ]]; then
+    lib_dir=lib32
+fi
+candiag_lib=${candiag_build_dir}/${lib_dir}/libcandiag.a
+
+#--- check if the library exists, else we need to build it first
+
