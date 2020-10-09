@@ -256,13 +256,13 @@ if ($Nmismtch>0) {
 
 $year1=$year;
 $year2=($years)? $year1+$years-1: $year1;
-$year1=sprintf "%03d",$year1;
-$year2=sprintf "%03d",$year2;
+$year1=sprintf "%04d",$year1;
+$year2=sprintf "%04d",$year2;
 
 open(SCRIPT,">${runid}_diag${year1}_${year2}") || die "cannot open output file ${runid}_diag${year1}_${year2}";
 
 for ($year=$year1; $year<=$year2; $year++) {
-   $year=sprintf "%03d",$year;         # pad leading spaces.
+   $year=sprintf "%04d",$year;         # pad leading spaces.
    $month=0;
 
    for $days (@days) {
@@ -321,7 +321,7 @@ for ($year=$year1; $year<=$year2; $year++) {
        if ( $djfflag>0 && $month == 2 && $year > 1 ) {
 
          $yearm1=$year-1;
-         $yearm1=sprintf "%03d",$yearm1;
+         $yearm1=sprintf "%04d",$yearm1;
 
          $djfbase=~s/\n(.*)\byearm1=[^;]*;(.*)/\n${1}yearm1="${yearm1}";${2}/g;
          $djfbase=~s/\n(.*)\byear=[^;]*;(.*)/\n${1}year="${year}";${2}/g;

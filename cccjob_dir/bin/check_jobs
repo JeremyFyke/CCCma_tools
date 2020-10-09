@@ -627,7 +627,7 @@ foreach $runid (@runids) {
     foreach my $ykey (sort keys %MISSING) {
       my ($year) = $ykey =~ /^Y(.*)/;
       foreach my $mname (@{$MISSING{$ykey}}) {
-        my $str = sprintf("%s_%3.3d_m%2.2d",$runid,$year,$mlist{$mname});
+        my $str = sprintf("%s_%04d_m%02d",$runid,$year,$mlist{$mname});
         my @hits = grep {/$str/} @files_be;
         if (scalar @hits) {
           print "${PFX}    Some or all of the missing files for $mname, $year may be found on the back end.\n";
@@ -902,7 +902,7 @@ foreach $runid (@runids) {
       foreach my $ykey (sort keys %MISSING) {
         my ($year) = $ykey =~ /^Y(.*)/;
         foreach my $mname (@{$MISSING{$ykey}}) {
-          my $str = sprintf("%s_%3.3d_m%2.2d",$runid,$year,$mlist{$mname});
+          my $str = sprintf("%s_%04d_m%02d",$runid,$year,$mlist{$mname});
           my @hits = grep {/$str/} @files_be;
           if (scalar @hits) {
             print "${PFX}    Some or all of the missing files for $mname, $year may be found on the back end.\n";

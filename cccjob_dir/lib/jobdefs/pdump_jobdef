@@ -231,10 +231,10 @@
     pdump_end_mon=$current_month
   fi
 
-  pdump_start_year=`echo $pdump_start_year|awk '{printf "%3.3d",$1}' -`
-  pdump_start_mon=`echo $pdump_start_mon|awk '{printf "%2.2d",$1}' -`
-  pdump_end_year=`echo $pdump_end_year|awk '{printf "%3.3d",$1}' -`
-  pdump_end_mon=`echo $pdump_end_mon|awk '{printf "%2.2d",$1}' -`
+  pdump_start_year=`echo $pdump_start_year|awk '{printf "%04d",$1}' -`
+  pdump_start_mon=`echo $pdump_start_mon|awk '{printf "%02d",$1}' -`
+  pdump_end_year=`echo $pdump_end_year|awk '{printf "%04d",$1}' -`
+  pdump_end_mon=`echo $pdump_end_mon|awk '{printf "%02d",$1}' -`
 
 #  # This invocation of make_file_name_list will process the *_year and *_months
 #  # variables defined above and output a file containing definitions for
@@ -728,22 +728,22 @@ EOF
   # Leave the last month on disk by shifting the pdump dates back 1 month
   pxdel_vtmp=`echo $pdump_start_year $pdump_start_mon|\
                  awk '{m=$2-1;if(m==0){m=12;y=$1-1}else{y=$1};
-                       printf "%2.2d %3.3d",m,y}' -`
-  pxdel_start_mon=`echo $pxdel_vtmp|awk '{printf "%2.2d",$1}' -`
-  pxdel_start_year=`echo $pxdel_vtmp|awk '{printf "%3.3d",$2}' -`
+                       printf "%02d %04d",m,y}' -`
+  pxdel_start_mon=`echo $pxdel_vtmp|awk '{printf "%02d",$1}' -`
+  pxdel_start_year=`echo $pxdel_vtmp|awk '{printf "%04d",$2}' -`
 
   pxdel_vtmp=`echo $pdump_end_year $pdump_end_mon|\
                  awk '{m=$2-1;if(m==0){m=12;y=$1-1}else{y=$1};
-                       printf "%2.2d %3.3d",m,y}' -`
-  pxdel_end_mon=`echo $pxdel_vtmp|awk '{printf "%2.2d",$1}' -`
-  pxdel_end_year=`echo $pxdel_vtmp|awk '{printf "%3.3d",$2}' -`
+                       printf "%02d %04d",m,y}' -`
+  pxdel_end_mon=`echo $pxdel_vtmp|awk '{printf "%02d",$1}' -`
+  pxdel_end_year=`echo $pxdel_vtmp|awk '{printf "%04d",$2}' -`
 
-  pxdel_curr_year=`echo $pxdel_start_year|awk '{y=$1-1;printf "%3.3d", y}' -`
+  pxdel_curr_year=`echo $pxdel_start_year|awk '{y=$1-1;printf "%04d", y}' -`
   nfdel=0
   while [ $pxdel_curr_year -lt $pxdel_end_year ]; do
-    pxdel_curr_year=`echo $pxdel_curr_year|awk '{printf "%3.3d",$1+1}' -`
+    pxdel_curr_year=`echo $pxdel_curr_year|awk '{printf "%04d",$1+1}' -`
     if [ $pxdel_curr_year -eq $pxdel_start_year ]; then
-      mm=`echo $pxdel_start_mon|awk '{printf "%2.2d",$1-1}' -`
+      mm=`echo $pxdel_start_mon|awk '{printf "%02d",$1-1}' -`
     else
       mm=0
     fi
@@ -753,7 +753,7 @@ EOF
       mm_end=12
     fi
     while [ $mm -lt $mm_end ]; do
-      mm=`echo $mm|awk '{printf "%2.2d",$1+1}' -`
+      mm=`echo $mm|awk '{printf "%02d",$1+1}' -`
       bname=${pdump_prefix}_${pxdel_curr_year}_m${mm}_
       for suffix in $pdel_suffix_list; do
         mlist=`echo $suffix|awk -F'+' '{print $2}' -`
@@ -840,24 +840,24 @@ EOF
       # Leave the last month on disk by shifting the dates back 1 month.
       pxdel_vtmp=`echo $pdump_start_year 1|\
                      awk '{m=$2-1;if(m==0){m=12;y=$1-1}else{y=$1};
-                           printf "%2.2d %3.3d",m,y}' -`
-      pxdel_start_mon=`echo $pxdel_vtmp|awk '{printf "%2.2d",$1}' -`
-      pxdel_start_year=`echo $pxdel_vtmp|awk '{printf "%3.3d",$2}' -`
+                           printf "%02d %04d",m,y}' -`
+      pxdel_start_mon=`echo $pxdel_vtmp|awk '{printf "%02d",$1}' -`
+      pxdel_start_year=`echo $pxdel_vtmp|awk '{printf "%04d",$2}' -`
 
       pxdel_vtmp=`echo $pdump_end_year 12|\
                      awk '{m=$2-1;if(m==0){m=12;y=$1-1}else{y=$1};
-                           printf "%2.2d %3.3d",m,y}' -`
-      pxdel_end_mon=`echo $pxdel_vtmp|awk '{printf "%2.2d",$1}' -`
-      pxdel_end_year=`echo $pxdel_vtmp|awk '{printf "%3.3d",$2}' -`
+                           printf "%02d %04d",m,y}' -`
+      pxdel_end_mon=`echo $pxdel_vtmp|awk '{printf "%02d",$1}' -`
+      pxdel_end_year=`echo $pxdel_vtmp|awk '{printf "%04d",$2}' -`
 
-      pxdel_curr_year=`echo $pxdel_start_year|awk '{y=$1-1;printf "%3.3d", y}' -`
+      pxdel_curr_year=`echo $pxdel_start_year|awk '{y=$1-1;printf "%04d", y}' -`
       nfdel=0
       rm -f fdel_list
       touch fdel_list
       while [ $pxdel_curr_year -lt $pxdel_end_year ]; do
-        pxdel_curr_year=`echo $pxdel_curr_year|awk '{printf "%3.3d",$1+1}' -`
+        pxdel_curr_year=`echo $pxdel_curr_year|awk '{printf "%04d",$1+1}' -`
         if [ $pxdel_curr_year -eq $pxdel_start_year ]; then
-          mm=`echo $pxdel_start_mon|awk '{printf "%2.2d",$1-1}' -`
+          mm=`echo $pxdel_start_mon|awk '{printf "%02d",$1-1}' -`
         else
           mm=0
         fi
@@ -867,7 +867,7 @@ EOF
           mm_end=12
         fi
         while [ $mm -lt $mm_end ]; do
-          mm=`echo $mm|awk '{printf "%2.2d",$1+1}' -`
+          mm=`echo $mm|awk '{printf "%02d",$1+1}' -`
           bname=${pdump_prefix}_${pxdel_curr_year}_m${mm}_
           for suffix in $pdel_suffix_list; do
             mlist=`echo $suffix|awk -F'+' '{print $2}' -`

@@ -131,16 +131,16 @@ set -x
     if [ -z "$reset_start_year" ]; then
       del_list_vtmp=`echo $del_list_start_year $del_list_start_mon|\
                      awk '{m=$2-1;if(m==0){m=12;y=$1-1}else{y=$1};
-                           printf "%2.2d %3.3d",m,y}' -`
-      del_list_start_mon=`echo $del_list_vtmp|awk '{printf "%2.2d",$1}' -`
-      del_list_start_year=`echo $del_list_vtmp|awk '{printf "%3.3d",$2}' -`
+                           printf "%02d %04d",m,y}' -`
+      del_list_start_mon=`echo $del_list_vtmp|awk '{printf "%02d",$1}' -`
+      del_list_start_year=`echo $del_list_vtmp|awk '{printf "%04d",$2}' -`
     fi
     if [ -z "$reset_end_year" ]; then
       del_list_vtmp=`echo $del_list_end_year $del_list_end_mon|\
                      awk '{m=$2-1;if(m==0){m=12;y=$1-1}else{y=$1};
-                           printf "%2.2d %3.3d",m,y}' -`
-      del_list_end_mon=`echo $del_list_vtmp|awk '{printf "%2.2d",$1}' -`
-      del_list_end_year=`echo $del_list_vtmp|awk '{printf "%3.3d",$2}' -`
+                           printf "%02d %04d",m,y}' -`
+      del_list_end_mon=`echo $del_list_vtmp|awk '{printf "%02d",$1}' -`
+      del_list_end_year=`echo $del_list_vtmp|awk '{printf "%04d",$2}' -`
     fi
   fi
 

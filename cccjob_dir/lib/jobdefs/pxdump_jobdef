@@ -213,10 +213,10 @@
     pxdump_end_mon=$current_month
   fi
 
-  pxdump_start_year=`echo $pxdump_start_year|awk '{printf "%3.3d",$1}' -`
-  pxdump_start_mon=`echo $pxdump_start_mon|awk '{printf "%2.2d",$1}' -`
-  pxdump_end_year=`echo $pxdump_end_year|awk '{printf "%3.3d",$1}' -`
-  pxdump_end_mon=`echo $pxdump_end_mon|awk '{printf "%2.2d",$1}' -`
+  pxdump_start_year=`echo $pxdump_start_year|awk '{printf "%04d",$1}' -`
+  pxdump_start_mon=`echo $pxdump_start_mon|awk '{printf "%02d",$1}' -`
+  pxdump_end_year=`echo $pxdump_end_year|awk '{printf "%04d",$1}' -`
+  pxdump_end_mon=`echo $pxdump_end_mon|awk '{printf "%02d",$1}' -`
 
   [ -z "$pxdump_start_year" ] && bail "pxdump_start_year is null"
   [ -z "$pxdump_end_year" ]   && bail "pxdump_end_year is null"
@@ -230,12 +230,12 @@
     bail "pxdump_start_year=$pxdump_start_year is out of range"
 
   # Generate a sequence of file names to dump
-  pxdump_curr_year=`echo $pxdump_start_year|awk '{y=$1-1;printf "%3.3d", y}' -`
+  pxdump_curr_year=`echo $pxdump_start_year|awk '{y=$1-1;printf "%04d", y}' -`
   nfile=0
   while [ $pxdump_curr_year -lt $pxdump_end_year ]; do
-    pxdump_curr_year=`echo $pxdump_curr_year|awk '{y=1+$1;printf "%3.3d", y}' -`
+    pxdump_curr_year=`echo $pxdump_curr_year|awk '{y=1+$1;printf "%04d", y}' -`
     if [ $pxdump_curr_year -eq $pxdump_start_year ]; then
-      mm=`echo $pxdump_start_mon|awk '{m=$1-1;printf "%2.2d", m}' -`
+      mm=`echo $pxdump_start_mon|awk '{m=$1-1;printf "%02d", m}' -`
     else
       mm=0
     fi
@@ -245,7 +245,7 @@
       mm_end=12
     fi
     while [ $mm -lt $mm_end ]; do
-      mm=`echo $mm|awk '{m=1+$1;printf "%2.2d", m}' -`
+      mm=`echo $mm|awk '{m=1+$1;printf "%02d", m}' -`
       if [ "$pxdump_suffix_" = '1' ]; then
         bname=${pxdump_prefix_}${pxdump_curr_year}_m${mm}_
       else
@@ -723,10 +723,10 @@ EOF
     # These variable may be set when the pxdump job string is created
     # If a variable is set then it will be used in the diag job
 
-    dump_diag_start_year=`echo ${dump_diag_start_year:=0}|awk '{printf "%3.3d",$1}' -`
-    dump_diag_start_mon=`echo ${dump_diag_start_mon:=0}|awk '{printf "%2.2d",$1}' -`
-    dump_diag_end_year=`echo ${dump_diag_end_year:=0}|awk '{printf "%3.3d",$1}' -`
-    dump_diag_end_mon=`echo ${dump_diag_end_mon:=0}|awk '{printf "%2.2d",$1}' -`
+    dump_diag_start_year=`echo ${dump_diag_start_year:=0}|awk '{printf "%04d",$1}' -`
+    dump_diag_start_mon=`echo ${dump_diag_start_mon:=0}|awk '{printf "%02d",$1}' -`
+    dump_diag_end_year=`echo ${dump_diag_end_year:=0}|awk '{printf "%04d",$1}' -`
+    dump_diag_end_mon=`echo ${dump_diag_end_mon:=0}|awk '{printf "%02d",$1}' -`
     diag_ym_range="${dump_diag_start_year}m${dump_diag_start_mon}_${dump_diag_end_year}m${dump_diag_end_mon}"
 
     dump_diag_uxxx=${dump_diag_uxxx:="dc"}
@@ -821,12 +821,12 @@ EOF
       touch $dump_diag_list
 
       # Generate a list of diagnostic files to dump to cfs
-      yyy=`echo $dump_diag_start_year|awk '{y=$1-1;printf "%3.3d", y}' -`
+      yyy=`echo $dump_diag_start_year|awk '{y=$1-1;printf "%04d", y}' -`
       join=0
       while [ $yyy -lt $dump_diag_end_year ]; do
-        yyy=`echo $yyy|awk '{y=1+$1;printf "%3.3d", y}' -`
+        yyy=`echo $yyy|awk '{y=1+$1;printf "%04d", y}' -`
         if [ $yyy -eq $dump_diag_start_year ]; then
-          mm=`echo $dump_diag_start_mon|awk '{printf "%2.2d",$1-1}' -`
+          mm=`echo $dump_diag_start_mon|awk '{printf "%02d",$1-1}' -`
         else
           mm=0
         fi
@@ -836,7 +836,7 @@ EOF
           mm_end=12
         fi
         while [ $mm -lt $mm_end ]; do
-          mm=`echo $mm|awk '{printf "%2.2d",$1+1}' -`
+          mm=`echo $mm|awk '{printf "%02d",$1+1}' -`
           bname=${dump_diag_prefix}_${yyy}_m${mm}_
           if [ -n "$dump_diag_suffix_list" ]; then
             # Iterate over the suffixes in dump_diag_suffix_list
