@@ -21,7 +21,7 @@ usage(){
     echo "MUST BE EXECUTED ON XC50s"
     echo ""
     echo "Usage: $0 [-s|-d] [-o OUTEXE] [-l CANDIAGBUILDDIR] SRC_FILE"
-    echo " [-s|-d]                  : (s) or (d)ouble precision (32bit vs 64bit)"
+    echo " [-s|-d]                  : (s)ingle or (d)ouble precision (32bit vs 64bit)"
     echo "                            Defaults to double precision"
     echo " [-o OUTEXE ]             : name/path of the desired executable"
     echo "                            Defaults to using the name of the source file without the extension"
