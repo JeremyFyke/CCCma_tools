@@ -276,14 +276,14 @@
         if [ $pool_start_month -ne 1 ]; then
           # If this is annual pooling and pool_start_month is not JAN then increment
           # psdelete_start_year because the first year will not have been pooled
-          curr_start_year=`echo $psdelete_start_year|awk '{printf "%3.3d",$1+1}' -`
+          curr_start_year=`echo $psdelete_start_year|awk '{printf "%04d",$1+1}' -`
         fi
       fi
       if [ $psdelete_stop_year -eq $pool_ann_stop_year ]; then
         if [ $pool_stop_month -ne 12 ]; then
           # If this is annual pooling and pool_stop_month is not DEC then decrement
           # psdelete_stop_year because the last year will not have been pooled
-          curr_stop_year=`echo $psdelete_stop_year|awk '{printf "%3.3d",$1-1}' -`
+          curr_stop_year=`echo $psdelete_stop_year|awk '{printf "%04d",$1-1}' -`
         fi
       fi
       # Set bname using curr_start_year and curr_stop_year as defined above
@@ -314,7 +314,7 @@
       if [ "$season" = "mon" ]; then
         mm=0
         while [ $mm -lt 12 ]; do
-          mm=`echo $mm|awk '{printf "%2.2d",$1+1}' -`
+          mm=`echo $mm|awk '{printf "%02d",$1+1}' -`
           join=`echo $join|awk '{j=1+$1;printf "%d",j}' -`
           join=`echo $join|sed -e 's/^ *//' -e 's/^0*//'`
           if [ "$psdelete_suffix_" = '1' ]; then

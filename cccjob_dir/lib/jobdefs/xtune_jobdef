@@ -64,13 +64,13 @@ cat > Execute_Script <<'end_of_script'
   years_per_run=6
 
   xtune_start_year=1
-  # ensure that xtune_start_year is formatted 3.3d
+  # ensure that xtune_start_year is formatted 04d
   # hide this assignment from the global substitution
   # done in cccjob by escaping the equal sign
-  an_unused_vname=`echo $xtune_start_year|awk '{printf "%3.3d",$1}' -`
+  an_unused_vname=`echo $xtune_start_year|awk '{printf "%04d",$1}' -`
   eval xtune_start_year\=\$an_unused_vname
 
-  xtune_end_year=`echo $xtune_start_year $years_per_run|awk '{printf "%3.3d",$1+$2-1}' -`
+  xtune_end_year=`echo $xtune_start_year $years_per_run|awk '{printf "%04d",$1+$2-1}' -`
 
   # previous_start_year and previous_end_year are the start and end years
   # for the history file that will be analysed to determine the current
@@ -92,10 +92,10 @@ cat > Execute_Script <<'end_of_script'
   xtune_mjob=$modver
 
   xtune_iter="000"
-  # ensure that xtune_iter is formatted 3.3d
+  # ensure that xtune_iter is formatted 04d
   # hide this assignment from the global substitution
   # done in cccjob by escaping the equal sign
-  an_unused_vname=`echo $xtune_iter|awk '{printf "%3.3d",$1}' -`
+  an_unused_vname=`echo $xtune_iter|awk '{printf "%04d",$1}' -`
   eval xtune_iter\=\$an_unused_vname
   prefix=${uxxx}_${runid}_i${xtune_iter}
   echo "prefix = $prefix"
@@ -193,7 +193,7 @@ cat > Execute_Script <<'end_of_script'
                        perday=86400.0/d; peryear=365.0*perday;
                        y=int(k/peryear); d=int((k-y*peryear)/perday);
                        if (d==0) {y=y+1;d=1}; printf "%d;%d",y,d}' -`
-        st_year=`echo $st_year_day|awk -F\; '{printf "%3.3d",$1}' -`
+        st_year=`echo $st_year_day|awk -F\; '{printf "%04d",$1}' -`
         st_days=`echo $st_year_day|awk -F\; '{printf "%d",$2}' -`
         [ -z "$st_year" ] && bail "st_year is missing"
         [ -z "$st_days" ] && bail "st_days is missing"
@@ -208,7 +208,7 @@ cat > Execute_Script <<'end_of_script'
           echo " "
           eval xtune_start_year\=$st_year
           nd_year=`echo $xtune_start_year $years_per_run|\
-                     awk '{printf "%3.3d",$1+$2-1}' -`
+                     awk '{printf "%04d",$1+$2-1}' -`
           eval xtune_end_year\=$nd_year
         fi
       else
@@ -226,7 +226,7 @@ cat > Execute_Script <<'end_of_script'
   # define a set of initial xref values to start things off
   nn=0
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     # any init_xref?? not explicitly defined will have a value of 0.0
     eval init_xref${nn}=0.0
   done
@@ -309,7 +309,7 @@ cat > Execute_Script <<'end_of_script'
     any_set=1
   fi
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     # look for at least 1 tune_xref?? value to be set
     eval xx=\$tune_xref${nn}
     # any null values will be converted to 0 values
@@ -322,7 +322,7 @@ cat > Execute_Script <<'end_of_script'
     tune_sref=1
     nn=0
     while [ $nn -lt $ntrac ]; do
-      nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+      nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
       eval tune_xref${nn}=1
     done
     echo "Tuning will be done on all tracers"
@@ -332,7 +332,7 @@ cat > Execute_Script <<'end_of_script'
     eval echo \"tune_sref = \$tune_sref\"
     nn=0
     while [ $nn -lt $ntrac ]; do
-      nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+      nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
       eval echo \"tune_xref${nn} = \$tune_xref${nn}\"
     done
   fi
@@ -398,7 +398,7 @@ EOF
   # Increment the iteration number and append to ftmp
   # hide this assignment from the global substitution
   # done in cccjob by escaping the equal sign
-  an_unused_vname=`echo $xtune_iter|awk '{i=1+$1;printf "%3.3d",i}' -`
+  an_unused_vname=`echo $xtune_iter|awk '{i=1+$1;printf "%04d",i}' -`
   eval echo \"xtune_iter\=\$an_unused_vname\" >> $ftmp
 
   # define prefix using this value of xtune_iter and append to ftmp
@@ -426,7 +426,7 @@ EOF
   eval echo \"tune_sref\=\$tune_sref\" >> $ftmp
   nn=0
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval echo \"xref${nn}\=\$xref$nn\" >> $ftmp
     eval echo \"init_xref${nn}\=\$init_xref$nn\" >> $ftmp
     eval echo \"tune_xref${nn}\=\$tune_xref$nn\" >> $ftmp
@@ -449,7 +449,7 @@ EOF
   if [ x"$from_initial_conditions" = x"on" ]; then
     initial_conditions_opt="--initial_conditions"
     xtune_start_year='001'
-    xtune_end_year=`echo $xtune_start_year $years_per_run|awk '{printf "%3.3d",$1+$2-1}' -`
+    xtune_end_year=`echo $xtune_start_year $years_per_run|awk '{printf "%04d",$1+$2-1}' -`
     rs_opt=''
   else
     initial_conditions_opt=''
@@ -519,10 +519,10 @@ EOF
 xtune_delete() {
   del_curr_year=`echo $previous_start_year|awk '{printf "%d",$1-1}' -`
   while [ $del_curr_year -lt $previous_end_year ]; do
-    del_curr_year=`echo $del_curr_year|awk '{m=1+$1;printf "%3.3d", m}' -`
+    del_curr_year=`echo $del_curr_year|awk '{m=1+$1;printf "%04d", m}' -`
     del_curr_mon=0
     while [ $del_curr_mon -lt 12 ]; do
-      del_curr_mon=`echo $del_curr_mon|awk '{m=1+$1;printf "%2.2d", m}' -`
+      del_curr_mon=`echo $del_curr_mon|awk '{m=1+$1;printf "%02d", m}' -`
       # access and delete files for this month and year
       # Note missing files will not result in an error signal
       rm -f lfile
@@ -572,7 +572,7 @@ xtune_delete() {
     done
   done
   # Also delete the set of restarts used to start the previous chunk
-  prev_rs_year=`echo $previous_start_year|awk '{printf "%3.3d",$1-1}' -`
+  prev_rs_year=`echo $previous_start_year|awk '{printf "%04d",$1-1}' -`
   release lfile
   access lfile ${prefix}_${prev_rs_year}_m12_rs nocp na
   [ -f lfile ] && delete lfile na
@@ -678,7 +678,7 @@ write_db() {
   nn=0
   line="${seqno}     name"
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval an_unused_vname=\$it$nn
     line="$line $an_unused_vname"
   done
@@ -700,7 +700,7 @@ write_db() {
   nn=0
   line="${seqno}   xref_1"
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval an_unused_vname=\$a_xref$nn
     an_unused_vname=`echo $an_unused_vname|awk '{printf "%11.4E",$1}' -`
     line="$line $an_unused_vname"
@@ -712,7 +712,7 @@ write_db() {
   nn=0
   line="${seqno}   xref_2"
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval an_unused_vname=\$p_xref$nn
     an_unused_vname=`echo $an_unused_vname|awk '{printf "%11.4E",$1}' -`
     line="$line $an_unused_vname"
@@ -724,7 +724,7 @@ write_db() {
   nn=0
   line="${seqno}   xref_3"
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval an_unused_vname=\$xref$nn
     an_unused_vname=`echo $an_unused_vname|awk '{printf "%11.4E",$1}' -`
     line="$line $an_unused_vname"
@@ -737,11 +737,11 @@ write_db() {
   # the second ??=01..12
   curr_mon=0
   while [ $curr_mon -lt 12 ]; do
-    curr_mon=`echo $curr_mon|awk '{m=1+$1;printf "%2.2d", m}' -`
+    curr_mon=`echo $curr_mon|awk '{m=1+$1;printf "%02d", m}' -`
     nn=0
     line="${seqno} vhavg_m${curr_mon}"
     while [ $nn -lt $ntrac ]; do
-      nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+      nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
       eval an_unused_vname=\$vhavg${nn}_m${curr_mon}
       an_unused_vname=`echo $an_unused_vname|awk '{printf "%11.4E",$1}' -`
       line="$line $an_unused_vname"
@@ -756,7 +756,7 @@ write_db() {
   nn=0
   line="$seqno   vhavg_1"
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval an_unused_vname=\$vhavg${nn}_1
     an_unused_vname=`echo $an_unused_vname|awk '{printf "%11.4E",$1}' -`
     line="$line $an_unused_vname"
@@ -770,7 +770,7 @@ write_db() {
   nn=0
   line="$seqno   vhavg_2"
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval an_unused_vname=\$vhavg${nn}_2
     an_unused_vname=`echo $an_unused_vname|awk '{printf "%11.4E",$1}' -`
     line="$line $an_unused_vname"
@@ -784,7 +784,7 @@ write_db() {
   nn=0
   line="$seqno     vfavg"
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval an_unused_vname=\$vfavg${nn}
     an_unused_vname=`echo $an_unused_vname|awk '{printf "%11.4E",$1}' -`
     line="$line $an_unused_vname"
@@ -798,7 +798,7 @@ write_db() {
   nn=0
   line="$seqno     vmavg"
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval an_unused_vname=\$vmavg${nn}
     an_unused_vname=`echo $an_unused_vname|awk '{printf "%11.4E",$1}' -`
     line="$line $an_unused_vname"
@@ -840,7 +840,7 @@ write_db() {
       eval sref\=\$init_sref
       nn=0
       while [ $nn -lt $ntrac ]; do
-        nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+        nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
         eval xref${nn}=\$init_xref$nn
       done
     else
@@ -883,7 +883,7 @@ write_db() {
       echo "found in XREFHIST=${xrefhist}: xref_3 = $vals"
       nn=0
       for x in $vals; do
-        nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+        nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
         eval xref${nn}=$x
       done
     fi
@@ -911,7 +911,7 @@ write_db() {
   VFlist=''
   nn=0
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     # Each of the VH?? history file variables contains a grid of the vertically
     # and monthly averaged mass loss or gain per unit time of tracer ??
     VHlist="$VHlist VH$nn"
@@ -966,7 +966,7 @@ write_db() {
 #  # append any remaining input cards depending on the value of ntrac
 #  nn=1
 #  while [ $nn -lt $ncards ]; do
-#    nn=`echo $nn|awk '{n=$1+1;printf "%2.2d",n}' -`
+#    nn=`echo $nn|awk '{n=$1+1;printf "%02d",n}' -`
 #    card=`echo $nn $VHlist QHM|\
 #          awk '{printf "\n%s","  SELECT.  ";
 #                n=6+($1-2)*14;for(i=n;i<n+14;i++)printf "%s ",$i}' -`
@@ -987,22 +987,22 @@ write_db() {
   qmavg=0.0
   curr_mon=0
   while [ $curr_mon -lt 12 ]; do
-    curr_mon=`echo $curr_mon|awk '{m=1+$1;printf "%2.2d", m}' -`
+    curr_mon=`echo $curr_mon|awk '{m=1+$1;printf "%02d", m}' -`
     eval qhavg_m${curr_mon}=0.0
     eval qfavg_m${curr_mon}=0.0
     eval qmavg_m${curr_mon}=0.0
     nn=0
     while [ $nn -lt $ntrac ]; do
-      nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+      nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
       eval vhavg${nn}_m${curr_mon}=0.0
       eval vfavg${nn}_m${curr_mon}=0.0
       eval vmavg${nn}_m${curr_mon}=0.0
     done
   done
 
-  r_curr_year=`echo $previous_start_year|awk '{y=$1-1;printf "%3.3d",y}' -`
+  r_curr_year=`echo $previous_start_year|awk '{y=$1-1;printf "%04d",y}' -`
   while [ $r_curr_year -lt $previous_end_year ]; do
-    r_curr_year=`echo $r_curr_year|awk '{y=1+$1;printf "%3.3d", y}' -`
+    r_curr_year=`echo $r_curr_year|awk '{y=1+$1;printf "%04d", y}' -`
 
     # loop over 12 months of history files extracting fields to be averaged.
     # Each field is globally averaged and these averages are stored in
@@ -1010,7 +1010,7 @@ write_db() {
     # global/monthly averages are saved in the vhavg?? and vmavg?? variables
     curr_mon=0
     while [ $curr_mon -lt 12 ]; do
-      curr_mon=`echo $curr_mon|awk '{m=1+$1;printf "%2.2d", m}' -`
+      curr_mon=`echo $curr_mon|awk '{m=1+$1;printf "%02d", m}' -`
 
       # access the gs file for this month
       gsname=${prefix}_${r_curr_year}_m${curr_mon}_gs;
@@ -1024,7 +1024,7 @@ write_db() {
         # initialize all tracer names with Xnn for nn=1..ntrac
         nn=0
         while [ $nn -lt $ntrac ]; do
-          nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+          nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
           eval it${nn}=X$nn
           # eval echo \"it${nn}=\$it$nn\"
         done
@@ -1068,14 +1068,14 @@ write_db() {
         # echo all tracer names to stdout
         nn=0
         while [ $nn -lt $ntrac ]; do
-          nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+          nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
           eval echo \"it${nn}=\$it$nn\"
         done
       fi
 
       nn=0
       while [ $nn -lt $ntrac ]; do
-        nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+        nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
         # extract vertically averaged tracer conservation from the gs file
         vhname="VH$nn"
         # extract vertically averaged tracer hole filling from the gs file
@@ -1153,7 +1153,7 @@ EOF
 #        nn=`echo $VHfile|sed 's/^VH\(..\)$/\1/'`
       nn=0
       while [ $nn -lt $ntrac ]; do
-        nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+        nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
         VHfile="VH$nn"
         [ ! -s $VHfile ] && bail "xtune: $VHfile is missing from $gsname"
 
@@ -1211,7 +1211,7 @@ EOF
   # divide each sum in v[hm]avg??_m?? by years_per_run to get the monthly averages
   mm=0
   while [ $mm -lt 12 ]; do
-    mm=`echo $mm|awk '{m=1+$1;printf "%2.2d", m}' -`
+    mm=`echo $mm|awk '{m=1+$1;printf "%02d", m}' -`
 
     # water mass anomaly
     eval xx=\$qhavg_m${mm}
@@ -1230,7 +1230,7 @@ EOF
 
     nn=0
     while [ $nn -lt $ntrac ]; do
-      nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+      nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
       eval xx=\$vhavg${nn}_m${mm}
       xx=`echo $xx $years_per_run|awk '{x=(1.0*$1)/(1.0*$2); printf "%g",x}' -`
       eval vhavg${nn}_m${mm}=\$xx
@@ -1263,7 +1263,7 @@ EOF
 
   nn=0
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval xx=\$vhavg$nn
     xx=`echo $xx $years_per_run|awk '{a=(1.0*$1)/(12.0*$2); printf "%g",a}' -`
     eval vhavg${nn}=\$xx
@@ -1311,7 +1311,7 @@ EOF
     eval sref\=$init_sref
     nn=0
     while [ $nn -lt $ntrac ]; do
-      nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+      nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
       eval a_xref${nn}=\$init_xref$nn
       eval p_xref${nn}=\$init_xref$nn
       eval xref${nn}=\$init_xref$nn
@@ -1323,7 +1323,7 @@ EOF
     qhavg_2=$qhavg
     nn=0
     while [ $nn -lt $ntrac ]; do
-      nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+      nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
       eval an_unused_vname=\$vhavg${nn}
       an_unused_vname=`echo $an_unused_vname|awk '{printf "%g",$1}' -`
       eval vhavg${nn}_1=\"$an_unused_vname\"
@@ -1341,7 +1341,7 @@ EOF
     # Determine new xref values based on initial values
     nn=0
     while [ $nn -lt $ntrac ]; do
-      nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+      nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
       eval tune=\$tune_xref$nn
       eval vhavg=\$vhavg$nn
       eval oldxref=\$init_xref$nn
@@ -1545,7 +1545,7 @@ EOF
   # set all xref??_1 null
   nn=0
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval xref${nn}_1=''
   done
   # read most recent xref??_1 values from the database file
@@ -1559,14 +1559,14 @@ EOF
   echo "found in XREFHIST=${xrefhist}: xref_1 = $vals"
   nn=0
   for x in $vals; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval xref${nn}_1=$x
   done
 
   # set all xref??_2 null
   nn=0
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval xref${nn}_2=''
   done
   # read most recent xref??_2 values from the database file
@@ -1580,14 +1580,14 @@ EOF
   echo "found in XREFHIST=${xrefhist}: xref_2 = $vals"
   nn=0
   for x in $vals; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval xref${nn}_2=$x
   done
 
   # set all xref??_3 null
   nn=0
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval xref${nn}_3=''
   done
   # read most recent xref??_3 values from the database file
@@ -1601,14 +1601,14 @@ EOF
   echo "found in XREFHIST=${xrefhist}: xref_3 = $vals"
   nn=0
   for x in $vals; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval xref${nn}_3=$x
   done
 
   # set all vhavg??_1 null
   nn=0
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval vhavg${nn}_1=''
   done
   # read most recent vhavg??_1 values from the database file
@@ -1622,14 +1622,14 @@ EOF
   echo "found in XREFHIST=${xrefhist}: vhavg_1 = $vals"
   nn=0
   for x in $vals; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval vhavg${nn}_1=$x
   done
 
   # set all vhavg??_2 null
   nn=0
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval vhavg${nn}_2=''
   done
   # read most recent vhavg??_2 values from the database file
@@ -1644,7 +1644,7 @@ EOF
   vhavg_3=''
   nn=0
   for x in $vals; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval vhavg${nn}_2=$x
     eval an_unused_vname=\$vhavg$nn
     vhavg_3="$vhavg_3 $an_unused_vname"
@@ -1703,7 +1703,7 @@ EOF
 
   nn=0
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval tune=\$tune_xref$nn
     eval x1=\$xref${nn}_1
     eval x2=\$xref${nn}_2
@@ -1754,7 +1754,7 @@ EOF
   nn=0
   number_bad=0
   while [ $nn -lt $ntrac ]; do
-    nn=`echo $nn|awk '{n=1+$1;printf "%2.2d", n}' -`
+    nn=`echo $nn|awk '{n=1+$1;printf "%02d", n}' -`
     eval tune=\$tune_xref$nn
     [ $tune -eq 0 ] && continue  # do nothing unless tuning is requested
 

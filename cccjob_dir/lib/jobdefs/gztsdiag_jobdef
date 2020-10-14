@@ -189,9 +189,9 @@ cat > Execute_Script <<'end_of_script'
 
   # Add time_(start|stop)_(year|mon) to be used by gztsdiag_deck
   time_start_year=`echo $gztsdiag_start_year|awk '{printf "%3.2d",$1}' -`
-  time_start_mon=`echo $gztsdiag_start_mon|awk '{printf "%2.2d",$1}' -`
+  time_start_mon=`echo $gztsdiag_start_mon|awk '{printf "%02d",$1}' -`
   time_stop_year=`echo $gztsdiag_stop_year|awk '{printf "%3.2d",$1}' -`
-  time_stop_mon=`echo $gztsdiag_stop_mon|awk '{printf "%2.2d",$1}' -`
+  time_stop_mon=`echo $gztsdiag_stop_mon|awk '{printf "%02d",$1}' -`
 
   # Define a prefix for time series files to be read by gztsdiag_deck
   if [ $time_start_mon -ne 1 -o $time_stop_mon -ne 12 ] ; then

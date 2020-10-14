@@ -48,6 +48,7 @@ def extract_vars(input_string):
                 ntrac       -> total nubmer of tracers in the model
                 ntraca      -> number of advected tracers in the model
                 ioztyp      -> switch for input ozone distribution
+                ioxtyp      -> switch for input oxidants distribution
                 nnode_a     -> num of nodes used to run atmosphere
                 nemo_config -> configuration of the nemo model (used to determine what grid it is running on)
         
@@ -64,7 +65,7 @@ def extract_vars(input_string):
 
     # define list of variables that follow a simple var='val' model
     simple_vars = [ 'ntld','ntlk','ntwt','initpool','lndcvrmod','lndcvr_offset','ilev','levs',
-                    'lmt','lonsld','nlatd','lond','lonsl','nlat','lon','ntrac','ntraca','ioztyp','nnode_a',
+                    'lmt','lonsld','nlatd','lond','lonsl','nlat','lon','ntrac','ntraca','ioztyp','ioxtyp','nnode_a',
                     'nemo_config']
 
     # define dictionary for variables that require their own function to extract, 
@@ -207,6 +208,15 @@ def process_vars(input_vars):
         out_vars['levoz'] = 49
     else:
         raise Exception("Unsupported ioztype value : {}".format(input_vars['ioztyp']))
+    
+    # oxidants levels
+    out_vars['ioxtyp'] = int(input_vars['ioxtyp'])
+    if out_vars['ioxtyp'] == 0: 
+        out_vars['levox'] = int(input_vars['ilev'])
+    elif out_vars['ioxtyp'] == 1:
+        out_vars['levox'] = 19
+    else:
+        raise Exception("Unsupported ioxtype value : {}".format(input_vars['ioxtyp']))
 
     # determine how large the longitude dimension needs to be for each sub-domain
     # ---- determine how many latitude bands are in each sub-domain
