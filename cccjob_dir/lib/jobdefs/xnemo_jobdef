@@ -142,11 +142,11 @@ cat > Execute_Script <<'end_of_script'
   # Determine run start and stop dates
   run_start_day=1
   run_start_date=`echo $run_start_year $run_start_month $run_start_day|\
-                   awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
+                   awk '{printf "%04d%02d%02d",$1,$2,$3}' -`
   days_in_month $run_stop_month
   run_stop_day=$days_this_month
   run_stop_date=`echo $run_stop_year $run_stop_month $run_stop_day|\
-                   awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
+                   awk '{printf "%04d%02d%02d",$1,$2,$3}' -`
 
   # refdate is a reference date used to calculate first time step
   # given the start_year and start_mon for the current job
@@ -180,8 +180,8 @@ cat > Execute_Script <<'end_of_script'
   esac
 
   # First and last calendar date YYYYMMDD determined from user input start/stop
-  start_date=`echo $start_year $start_mon $start_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
-  stop_date=`echo $stop_year $stop_mon $stop_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
+  start_date=`echo $start_year $start_mon $start_day|awk '{printf "%04d%02d%02d",$1,$2,$3}' -`
+  stop_date=`echo $stop_year $stop_mon $stop_day|awk '{printf "%04d%02d%02d",$1,$2,$3}' -`
 
   # Determine the year and month of the previous restart, if any
   if [ $start_mon -eq 1 ]; then
@@ -214,7 +214,7 @@ cat > Execute_Script <<'end_of_script'
   esac
 
   # Calendar date (YYYYMMDD) for the previous restart
-  rs_date=`echo $rs_year $rs_mon $rs_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
+  rs_date=`echo $rs_year $rs_mon $rs_day|awk '{printf "%04d%02d%02d",$1,$2,$3}' -`
 
   # Restart file name
   # This name will be used in all jobs except, possibly, the first job in the string
@@ -431,7 +431,7 @@ cat > Execute_Script <<'end_of_script'
   nn_itend=`echo $nn_it000 $steps_in_job|awk '{printf "%d",$1+$2-1}' -`
 
   # initial calendar date yymmdd
-  nn_date0=`echo $start_year $start_mon $start_day|awk '{printf "%2.2d%2.2d%2.2d",$1,$2,$3}' -`
+  nn_date0=`echo $start_year $start_mon $start_day|awk '{printf "%02d%02d%02d",$1,$2,$3}' -`
 
   # Leap year calendar (1) or not (0)
   nn_leapy=0

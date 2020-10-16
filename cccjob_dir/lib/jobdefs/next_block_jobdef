@@ -663,11 +663,11 @@ cat > Execute_Script <<'end_of_script'
   # time series chunk. Assume that the month prior to start_(year/mon) is
   # the restart month used at the beginning of the current time series chunk.
   if [ $start_mon -eq 1 ]; then
-    chunk_rs_year=`echo $start_year|awk '{printf "%3.3d",$1-1}' -`
+    chunk_rs_year=`echo $start_year|awk '{printf "%04d",$1-1}' -`
     chunk_rs_mon=12
   else
     chunk_rs_year=$start_year
-    chunk_rs_mon=`echo $start_mon|awk '{printf "%2.2d",$1-1}' -`
+    chunk_rs_mon=`echo $start_mon|awk '{printf "%02d",$1-1}' -`
   fi
 
   delete_prev_rtd_rs_files=on
@@ -1138,9 +1138,8 @@ die "year = $year is out of range.\n"               if $year < 0;
 die "month = $mon is out of range.\n"               if ($mon < 1 or $mon > 12);
 
 # Format year and mon for use in file names below
-$year3 = sprintf("%3.3d",$year);
-$year4 = sprintf("%4.4d",$year);
-$mon   = sprintf("%2.2d",$mon);
+$year4 = sprintf("%04d",$year);
+$mon   = sprintf("%02d",$mon);
 
 # Read the file names to use for the output files lists from the environment
 my $hist_list_name = $ENV{hist_list_name};
@@ -1152,7 +1151,7 @@ $rtd_list_name  = "rtd_list_one"  unless $rtd_list_name;
 my @sfx_list = ( "rs", "cs", "os", "ab", "ob", "an" );
    @sfx_list = @ARGV if scalar(@ARGV);
 
-print "$data_dir $runid $year3 $year4 $mon\n";
+print "$data_dir $runid $year4 $mon\n";
 print "sfx_list: @sfx_list\n";
 print "hist_list_name = $hist_list_name   rtd_list_name = $rtd_list_name\n";
 
@@ -1167,7 +1166,7 @@ closedir(DIR);
 # The default suffix list will produce only restart files but any history
 # files may be found by supplying an appropriate suffix list
 my $sfx = join("|",@sfx_list);
-my @hist_list = grep(/^m._${runid}_${year3}_m12_($sfx)(\.\d+)$/, @flist);
+my @hist_list = grep(/^m._${runid}_${year4}_m12_($sfx)(\.\d+)$/, @flist);
 
 my %hist;
 foreach my $fname ( sort @hist_list ) {

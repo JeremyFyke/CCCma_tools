@@ -287,13 +287,13 @@
  pool_range_first_sea=${sdump_start_year}_${sdump_stop_year}
 
  # Generate a list of history files
- sdump_curr_year=`echo $sdump_start_year|awk '{y=$1-1;printf "%3.3d", y}' -`
+ sdump_curr_year=`echo $sdump_start_year|awk '{y=$1-1;printf "%04d", y}' -`
  join=0
  while [ $sdump_curr_year -lt $sdump_stop_year ]; do
-   sdump_curr_year=`echo $sdump_curr_year|awk '{y=1+$1;printf "%3.3d", y}' -`
+   sdump_curr_year=`echo $sdump_curr_year|awk '{y=1+$1;printf "%04d", y}' -`
 
    if [ $sdump_curr_year -eq $sdump_start_year ]; then
-     mm=`echo $sdump_start_mon|awk '{m=$1-1;printf "%2.2d", m}' -`
+     mm=`echo $sdump_start_mon|awk '{m=$1-1;printf "%02d", m}' -`
    else
      mm=0
    fi
@@ -316,7 +316,7 @@
    fi
 
    while [ $mm -lt $mm_end ]; do
-     mm=`echo $mm|awk '{m=1+$1;printf "%2.2d", m}' -`
+     mm=`echo $mm|awk '{m=1+$1;printf "%02d", m}' -`
      # Reinitialize pool_range on each loop iteration
      pool_range=$pool_range_first_sea
      case $mm in
@@ -439,12 +439,12 @@
 
  # Add monthly files to the list if requested
  if [ "$sdump_mon" = '1' ]; then
-   sdump_curr_year=`echo $sdump_start_year|awk '{y=$1-1;printf "%3.3d", y}' -`
+   sdump_curr_year=`echo $sdump_start_year|awk '{y=$1-1;printf "%04d", y}' -`
    while [ $sdump_curr_year -lt $sdump_stop_year ]; do
-     sdump_curr_year=`echo $sdump_curr_year|awk '{y=1+$1;printf "%3.3d", y}' -`
+     sdump_curr_year=`echo $sdump_curr_year|awk '{y=1+$1;printf "%04d", y}' -`
 
      if [ $sdump_curr_year -eq $sdump_start_year ]; then
-       mm=`echo $sdump_start_mon|awk '{m=$1-1;printf "%2.2d", m}' -`
+       mm=`echo $sdump_start_mon|awk '{m=$1-1;printf "%02d", m}' -`
      else
        mm=0
      fi
@@ -466,7 +466,7 @@
      fi
 
      while [ $mm -lt $mm_end ]; do
-       mm=`echo $mm|awk '{m=1+$1;printf "%2.2d", m}' -`
+       mm=`echo $mm|awk '{m=1+$1;printf "%02d", m}' -`
        if [ "$sdump_suffix_" = '1' ]; then
          if [ "$sdump_pooled" = '1' ]; then
            # use a different form for file names when dumping pooled files

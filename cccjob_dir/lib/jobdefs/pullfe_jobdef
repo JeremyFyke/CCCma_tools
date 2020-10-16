@@ -145,10 +145,10 @@ cat > Execute_Script <<'end_of_script'
     pullfe_end_mon=$current_month
   fi
 
-  pullfe_start_year=`echo $pullfe_start_year|awk '{printf "%3.3d",$1}' -`
-  pullfe_start_mon=`echo $pullfe_start_mon|awk '{printf "%2.2d",$1}' -`
-  pullfe_end_year=`echo $pullfe_end_year|awk '{printf "%3.3d",$1}' -`
-  pullfe_end_mon=`echo $pullfe_end_mon|awk '{printf "%2.2d",$1}' -`
+  pullfe_start_year=`echo $pullfe_start_year|awk '{printf "%04d",$1}' -`
+  pullfe_start_mon=`echo $pullfe_start_mon|awk '{printf "%02d",$1}' -`
+  pullfe_end_year=`echo $pullfe_end_year|awk '{printf "%04d",$1}' -`
+  pullfe_end_mon=`echo $pullfe_end_mon|awk '{printf "%02d",$1}' -`
 
   [ -z "$pullfe_start_year" ] && bail "pullfe: pullfe_start_year is null"
   [ -z "$pullfe_end_year" ]   && bail "pullfe: pullfe_end_year is null"
@@ -254,10 +254,10 @@ cat > Execute_Script <<'end_of_script'
   elif [ -n "$pullfe_name_yearly" ]; then
 
     # Generate a list of history files for all years
-    pullfe_curr_year=`echo $pullfe_start_year|awk '{y=$1-1;printf "%3.3d", y}' -`
+    pullfe_curr_year=`echo $pullfe_start_year|awk '{y=$1-1;printf "%04d", y}' -`
     join=0
     while [ $pullfe_curr_year -lt $pullfe_end_year ]; do
-      pullfe_curr_year=`echo $pullfe_curr_year|awk '{y=1+$1;printf "%3.3d", y}' -`
+      pullfe_curr_year=`echo $pullfe_curr_year|awk '{y=1+$1;printf "%04d", y}' -`
       # Protect the year assignment from cccjob substitution
       eval year\=$pullfe_curr_year
       # These definitions must appear inside this loop
@@ -290,14 +290,14 @@ cat > Execute_Script <<'end_of_script'
   else
 
     # Generate a list of history files for all months
-    pullfe_curr_year=`echo $pullfe_start_year|awk '{y=$1-1;printf "%3.3d", y}' -`
+    pullfe_curr_year=`echo $pullfe_start_year|awk '{y=$1-1;printf "%04d", y}' -`
     join=0
     while [ $pullfe_curr_year -lt $pullfe_end_year ]; do
-      pullfe_curr_year=`echo $pullfe_curr_year|awk '{y=1+$1;printf "%3.3d", y}' -`
+      pullfe_curr_year=`echo $pullfe_curr_year|awk '{y=1+$1;printf "%04d", y}' -`
       # Protect the year assignment from cccjob substitution
       eval year\=$pullfe_curr_year
       if [ $pullfe_curr_year -eq $pullfe_start_year ]; then
-        mm=`echo $pullfe_start_mon|awk '{m=$1-1;printf "%2.2d", m}' -`
+        mm=`echo $pullfe_start_mon|awk '{m=$1-1;printf "%02d", m}' -`
       else
         mm=0
       fi
@@ -307,7 +307,7 @@ cat > Execute_Script <<'end_of_script'
         mm_end=12
       fi
       while [ $mm -lt $mm_end ]; do
-        mm=`echo $mm|awk '{m=1+$1;printf "%2.2d", m}' -`
+        mm=`echo $mm|awk '{m=1+$1;printf "%02d", m}' -`
         # Protect the mon assignment from cccjob substitution
         eval mon\=$mm
 

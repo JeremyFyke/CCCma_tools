@@ -17,7 +17,7 @@ set -a
  if [ "$year" = "yyyy" -a "$mon" = "mm" ] ; then
    # if not defined, it is assume a one time job at the beginning of the run.
    mon=$(printf "%02d" `expr $run_start_month - $months_gcm + 12`)
-   year=`expr $run_start_year - 1`
+   year=$(printf "%04d" `expr $run_start_year - 1`)
  fi
 
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
@@ -80,8 +80,8 @@ cat > Execute_Script <<'end_of_script'
   esac
 
   # First and last calendar date YYYYMMDD determined from user input start/stop
-  start_date=`echo $year $mon $start_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
-  stop_date=`echo $yearlast $monlast $stop_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
+  start_date=`echo $year $mon $start_day|awk '{printf "%04d%02d%02d",$1,$2,$3}' -`
+  stop_date=`echo $yearlast $monlast $stop_day|awk '{printf "%04d%02d%02d",$1,$2,$3}' -`
 
   # History file suffix and frequency lists. Must be the same lengths. I.E. repeat filenames for multiple freq.
   nemo_rbld_hist_file_suffix_list=${nemo_rbld_hist_file_suffix_list}
@@ -99,8 +99,9 @@ cat > Execute_Script <<'end_of_script'
   fi
 
   # The rebuild executable must be accessable at run time and namelist files present in cwd
-  [ -s rebuild_nemo.exe ] || access rebuild_nemo.exe rebuild_nemo.exe nocp=no na
-  [ -s rebuild_nemo.exe ] || bail "Unable to access rebuild_nemo.exe"
+  if [[ ! -f rebuild_nemo.exe ]]; then
+    cp ${CCRNSRC}/executables/rebuild_nemo.exe . || bail "Unable to get rebuild_nemo.exe"
+  fi
 
   # Can use Open MP. But probably only running on one processor.
   export OMP_NUM_THREADS=2
