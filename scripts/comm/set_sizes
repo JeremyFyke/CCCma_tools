@@ -11,7 +11,7 @@ def set_sizes(input_file : str, output_file : str):
     """
     # get ALL namelists from input file
     with open(input_file, 'r') as f:
-        input_namelists = f90nml.read(r)
+        input_namelists = f90nml.read(f)
 
     # prepare output variables
     output_vars = prepare_output_vars(input_namelists)
@@ -27,26 +27,26 @@ def prepare_output_vars(input_namelists : dict) -> dict:
     """
     # define list of input variables and what namelists they live in
     #   - ex: (var_name, namelist_name)
-    vars_to_extract = [ ('ntld','crit_param_canam_scalar'),             # num. of land tiles in CLASS
-                        ('ntlk','crit_param_canam_scalar'),             # num. of lake tiles in CLASS
-                        ('ntwt','crit_param_canam_scalar'),             # num. of water tiles in CLASS
-                        ('initpool','crit_param_canam_scalar'),         # pool initialization value (0: init from 0, year: init from that year from file on disk, negative val: init from cplr restart file)
-                        ('lndcvrmod','crit_param_canam_scalar'),        # cntrl how land cover is updated (12345: updated it continuously from year 2 year (1850 -> 2100), year: keep july cover for that year)
-                        ('lndcvr_offset','crit_param_canam_scalar'),    # offset between model year and calendar year
-                        ('ilev','crit_param_canam_scalar'),             # num. of vert model levels
-                        ('levs','crit_param_canam_scalar'),             # num. of vert moisture levels
-                        ('lmt','crit_param_canam_scalar'),              # spectral truncation wave number 
-                        ('lonsld','crit_param_canam_scalar'),           # num. of longs on dynamics grid in single latitude slice
-                        ('nlatd','crit_param_canam_scalar'),            # num. of gaussian latitudes on the dynamics grid
-                        ('lond','crit_param_canam_scalar'),             # num. of grid points in each sub-domain for dynamics (slices can be chained together)
-                        ('lonsl','crit_param_canam_scalar'),            # num. of longs on physics grid in single latitude slice
-                        ('nlat','crit_param_canam_scalar'),             # num. of gaussian lats on physics grid
-                        ('lon','crit_param_canam_scalar'),              # num. of grid points in each sub-domain for physics (slices can be chained together)
-                        ('ntrac','crit_param_canam_scalar'),            # total number of tracers in the AGCM
-                        ('ntraca','crit_param_canam_scalar'),           # number of advected tracers in the AGCM
-                        ('ioztyp','crit_param_canam_scalar'),           # switch for input ozone distribution
-                        ('nnode_a','crit_param_canam_scalar'),          # nnode_a number of nodes used to run the AGCM
-                        ('NRFP','crit_param_canam_scalar') ]            # number of secondary radiation calls
+    vars_to_extract = [ ('ntld','crit_param_canam_scalar'),     # num. of land tiles in CLASS
+                        ('ntlk','crit_param_canam_scalar'),     # num. of lake tiles in CLASS
+                        ('ntwt','crit_param_canam_scalar'),     # num. of water tiles in CLASS
+                        ('initpool','ctem_params'),             # pool initialization value (0: init from 0, year: init from that year from file on disk, negative val: init from cplr restart file)
+                        ('lndcvrmod','ctem_params'),            # cntrl how land cover is updated (12345: updated it continuously from year 2 year (1850 -> 2100), year: keep july cover for that year)
+                        ('lndcvr_offset','ctem_params'),        # offset between model year and calendar year
+                        ('ilev','crit_param_canam_scalar'),     # num. of vert model levels
+                        ('levs','crit_param_canam_scalar'),     # num. of vert moisture levels
+                        ('lmt','crit_param_canam_scalar'),      # spectral truncation wave number 
+                        ('lonsld','crit_param_canam_scalar'),   # num. of longs on dynamics grid in single latitude slice
+                        ('nlatd','crit_param_canam_scalar'),    # num. of gaussian latitudes on the dynamics grid
+                        ('lond','crit_param_canam_scalar'),     # num. of grid points in each sub-domain for dynamics (slices can be chained together)
+                        ('lonsl','crit_param_canam_scalar'),    # num. of longs on physics grid in single latitude slice
+                        ('nlat','crit_param_canam_scalar'),     # num. of gaussian lats on physics grid
+                        ('lon','crit_param_canam_scalar'),      # num. of grid points in each sub-domain for physics (slices can be chained together)
+                        ('ntrac','crit_param_canam_scalar'),    # total number of tracers in the AGCM
+                        ('ntraca','crit_param_canam_scalar'),   # number of advected tracers in the AGCM
+                        ('ioztyp','crit_param_canam_scalar'),   # switch for input ozone distribution
+                        ('nnode_a','crit_param_canam_scalar'),  # nnode_a number of nodes used to run the AGCM
+                        ('NRFP','crit_param_canam_scalar') ]    # number of secondary radiation calls
 
     # define list of variables that have no processing/checks/derivations required
     #   - i.e. they get output as they are
@@ -137,7 +137,7 @@ def prepare_output_vars(input_namelists : dict) -> dict:
     output_vars['lmtotal'] = int(input_vars['lmt']) + 2
     return output_vars
 
-def create_output_file(output_vars : dict, output_file : str, macro_prefix="_PAR_" : str):
+def create_output_file(output_vars : dict, output_file : str, macro_prefix : str="_PAR_"):
     """
         Given the processed variable list, create the desired output file.
 
@@ -145,7 +145,7 @@ def create_output_file(output_vars : dict, output_file : str, macro_prefix="_PAR
     """
     with open(output_file,'w') as f:
         for varname, varvalue in output_vars.items():
-            line = f'#define {macro_prefix}{varname:<20}{varvalue}\n'
+            line = f'#define {macro_prefix}{varname.upper():<20}{varvalue}\n'
             f.write(line)
 
 if __name__ == '__main__':
