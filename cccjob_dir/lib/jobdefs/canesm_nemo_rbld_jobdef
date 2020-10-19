@@ -99,8 +99,9 @@ cat > Execute_Script <<'end_of_script'
   fi
 
   # The rebuild executable must be accessable at run time and namelist files present in cwd
-  [ -s rebuild_nemo.exe ] || access rebuild_nemo.exe rebuild_nemo.exe nocp=no na
-  [ -s rebuild_nemo.exe ] || bail "Unable to access rebuild_nemo.exe"
+  if [[ ! -f rebuild_nemo.exe ]]; then
+    cp ${CCRNSRC}/executables/rebuild_nemo.exe . || bail "Unable to get rebuild_nemo.exe"
+  fi
 
   # Can use Open MP. But probably only running on one processor.
   export OMP_NUM_THREADS=2
