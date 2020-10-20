@@ -107,10 +107,10 @@ cat > Execute_Script <<'end_of_script'
   [ $pxrtd_start_year -gt $pxrtd_end_year ] &&\
     bail "pxrtd_start_year=$pxrtd_start_year is out of range"
 
-  pxrtd_start_year=`echo $pxrtd_start_year|awk '{printf "%3.3d",$1}' -`
-  pxrtd_start_mon=`echo $pxrtd_start_mon|awk '{printf "%2.2d",$1}' -`
-  pxrtd_end_year=`echo $pxrtd_end_year|awk '{printf "%3.3d",$1}' -`
-  pxrtd_end_mon=`echo $pxrtd_end_mon|awk '{printf "%2.2d",$1}' -`
+  pxrtd_start_year=`echo $pxrtd_start_year|awk '{printf "%04d",$1}' -`
+  pxrtd_start_mon=`echo $pxrtd_start_mon|awk '{printf "%02d",$1}' -`
+  pxrtd_end_year=`echo $pxrtd_end_year|awk '{printf "%04d",$1}' -`
+  pxrtd_end_mon=`echo $pxrtd_end_mon|awk '{printf "%02d",$1}' -`
 
   # Identify the name of the back end machine
   back_end_mach=''
