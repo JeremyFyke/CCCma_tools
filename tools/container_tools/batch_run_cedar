@@ -11,6 +11,8 @@ set -x
 # GET CONFIGURATION VARIABLES
 [ ! -f "canesm.cfg" ] && ( echo "canesm.cfg must exist!" ; exit 1 )
 
+CWD=$PWD
+
 . canesm.cfg
 
 # Check required variables are defined
@@ -20,12 +22,76 @@ set -x
 [ ! -d "INPUT_DIR" ] && ( echo "INPUT_DIR must be defined and must exist" ; exit 1 )
 [ -z "OUTPUT_DIR" ] && ( echo "OUTPUT_DIR must be defined" ; exit 1 )
 
+
 # Move to tmpdir
 cd $SLURM_TMPDIR
+
+# setup namelists
+#./update_namelist.sh $current_year
+
+# bring in the forcing for this year
+#./fin.sh  $current_year $iaf_year_offset $iaf_loop_year
 
 # GET required files and data
 cp -p ${INPUT_DIR}/* .
 cp -p ${BIN_DIR}/* .
+
+# Compute some needed step information
+nemo_end_step=$(( current_year * 365 * 24 ))
+nemo_start_step=$(( (current_year-1) * 365 * 24 + 1 ))
+nemo_prestart_step=$(( (current_year-1) * 365 * 24 ))
+nemo_prestart_step=`echo $prestart_step | awk -F':' '{printf "%4.8d",$1}'`
+agcm_kfinal=$(( current_year * 365 * 24 *4 ))
+
+# Attempt to set namelist counters
+sed -i "s/@kfinal/${agcm_kfinal}/g" modl.dat
+sed -i "s/@startstep/${nemo_start_step}/g" namelist
+sed -i "s/@endstep/${nemo_end_step}/g" namelist
+sed -i "s/@runid/\"${RUNID}\"/g" namelist
+sed -i "s/@year/${current_year}/g" namelist
+
+sed -i "s/env_run_start_year=.*/env_run_start_year=${current_year}/g" nl_coupler_par
+sed -i "s/env_run_stop_year=.*/env_run_stop_year=${current_year}/g" nl_coupler_par
+
+# Get new restarts if we are not in the first year
+if [ "$current_year" -gt "$start_year" ]; then
+   last_year=$(( current_year -1 )) 
+   cp ${OUTPUT_DIR}/${last_year}/cpl_restart_out.nc cpl_restart.nc
+   cp ${OUTPUT_DIR}/${last_year}/NEWRS OLDRS
+   cp ${OUTPUT_DIR}/${last_year}/NEWTS OLDTS
+   
+   # Ocean restart files
+   cn_ocerst_in='restart'
+   cn_ocerst_out='restart'
+   rm -f ${cn_ocerst_in}*
+   found_rs=`(ls -1 ${OUTPUT_DIR}/${last_year}/*_${cn_ocerst_out}_[0-9][0-9][0-9][0-9].nc || : ) 2>/dev/null`
+   for rsfile in $found_rs; do
+       sfx=`echo $rsfile|sed 's/^.*\(_[0-9][0-9][0-9][0-9].nc\).*$/\1/'`
+       #[ "x$sfx" = "x$rsfile" ] && sfx=`echo $rsfile|sed 's/^.*\(\.nc\).*$/\1/'`
+       cp $rsfile ${cn_ocerst_in}$sfx
+   done
+
+   # Ice restart files
+   cn_icerst_out='restart_ice'
+   cn_icerst_in='restart_ice_in'
+   rm -f ${cn_icerst_in}*
+   found_rs=`(ls -1 ${OUTPUT_DIR}/${last_year}/*_${cn_icerst_out}_[0-9][0-9][0-9][0-9].nc || : ) 2>/dev/null`
+   for rsfile in $found_rs; do
+       sfx=`echo $rsfile|sed 's/^.*\(_[0-9][0-9][0-9][0-9].nc\).*$/\1/'`
+       cp $rsfile ${cn_icerst_in}$sfx
+   done
+
+   # trc restart files
+   cn_trcrst_out='restart_trc'
+   cn_trcrst_in='restart_trc_in'
+   rm -f ${cn_trcrst_in}*
+   found_rs=`(ls -1 ${OUTPUT_DIR}/${last_year}/*_${cn_trcrst_out}_[0-9][0-9][0-9][0-9].nc || : ) 2>/dev/null`
+   for rsfile in $found_rs; do
+       sfx=`echo $rsfile|sed 's/^.*\(_[0-9][0-9][0-9][0-9].nc\).*$/\1/'`
+       cp $rsfile ${cn_trcrst_in}$sfx
+   done
+fi
+
 
 # Set the execution environment
 # -- "big endian format conversion"
@@ -45,7 +111,7 @@ set -x
 # Run the model. Note the "-n" MPI allocations below
 # must match the AGCM compilation and NEMO namelist
 
-echo -e "0-15 singularity exec ${CONTAINER_IMAGE} ./AGCM \n 16 singularity exec ${CONTAINER_IMAGE} ./CPL \n 17-41 singularity exec ${CONTAINER_IMAGE} ./nemo.exe" > run.conf
+echo -e "0-15 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./AGCM \n 16 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./CPL \n 17-41 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./nemo.exe" > run.conf
 
 ls > run_start_files
 
@@ -58,6 +124,26 @@ ls > run_start_files
 export OMP_NUM_THREADS=1
 time srun -n 42 -l --multi-prog run.conf > output.${RUNID}.${SLURM_JOBID} 2>&1
 
-mkdir -p ${OUTPUT_DIR}
-cp -p * ${OUTPUT_DIR}
+mkdir -p ${OUTPUT_DIR}/${current_year}
+cp -p * ${OUTPUT_DIR}/${current_year}
+
+######
+
+# delete old files
+#old_year=$(( $current_year - 5 ))
+#if [ "$old_year" -gt "0" ]; then
+#  $rundir/delout.sh $old_year
+#fi
+
+# Increment current_year. If <= $end_year, resubmit
+cd $CWD
+
+next_year=$(( $current_year + 1 ))
+
+if [ "$next_year" -le "$end_year" ]; then
+    sed -i "s/current_year=.*/current_year=${next_year}/" canesm.cfg
+    sbatch $CANESM_SRC_ROOT/CCCma_tools/tools/container_tools/batch_run_cedar
+fi
+
+
 

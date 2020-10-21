@@ -10,6 +10,8 @@
 # Set the root work location
 CWD=$PWD
 
+echo "compile_cedar PWD: " $CWD
+
 MAKE_ARGS="MKMF_TEMPLATE=mkmf.gcc"
 
 # Compile CanAM
@@ -19,7 +21,6 @@ cd ${CWD}/canesm/CanAM/build
 cp include/.defaults/*.h .
 sed -i 's/#define _PAR_NNODE_A             32/#define _PAR_NNODE_A             16/' cppdef_sizes.h
 make $MAKE_ARGS clean && make $MAKE_ARGS CPP_SIZES_FILE=$PWD/cppdef_sizes.h CPP_CONFIG_FILE=$PWD/cppdef_config.h > ${CWD}/compile_canam.log 2>&1 &
-
 
 # compile CanCPL
 cd ${CWD}/canesm/CanCPL/build
