@@ -144,7 +144,7 @@ def prepare_output_vars(input_namelists : dict) -> dict:
     output_vars['ilgd'] = ilg_td
 
     # spectral truncation wave number
-    output_vars['lmtotal'] = int(input_vars['lmt']) + 2
+    output_vars['lmtotal'] = int(input_vars['lmt']) + 1
     return output_vars
 
 def create_output_file(output_vars : dict, output_file : str, macro_prefix : str="_PAR_"):
