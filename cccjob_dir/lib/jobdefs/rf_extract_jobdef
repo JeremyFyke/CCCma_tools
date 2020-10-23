@@ -87,10 +87,10 @@ cat > Execute_Script <<'end_of_script'
  fi
 
  # format year/month strings
- rf_extract_start_year=`echo $rf_extract_start_year|awk '{printf "%3.3d",$1}' -`
- rf_extract_start_mon=`echo $rf_extract_start_mon|awk '{printf "%2.2d",$1}' -`
- rf_extract_end_year=`echo $rf_extract_end_year|awk '{printf "%3.3d",$1}' -`
- rf_extract_end_mon=`echo $rf_extract_end_mon|awk '{printf "%2.2d",$1}' -`
+ rf_extract_start_year=`echo $rf_extract_start_year|awk '{printf "%04d",$1}' -`
+ rf_extract_start_mon=`echo $rf_extract_start_mon|awk '{printf "%02d",$1}' -`
+ rf_extract_end_year=`echo $rf_extract_end_year|awk '{printf "%04d",$1}' -`
+ rf_extract_end_mon=`echo $rf_extract_end_mon|awk '{printf "%02d",$1}' -`
 
  # cursory checks on year/month values
  if [ -z "$rf_extract_start_year" ]; then
@@ -125,13 +125,13 @@ cat > Execute_Script <<'end_of_script'
  # Extract radiative forcing data from history files, generate monthly
  # averages and then save it to DATAPATH/RUNPATH
  rf_extract_curr_year=`echo $rf_extract_start_year|\
-                         awk '{y=$1-1;printf "%3.3d", y}' -`
+                         awk '{y=$1-1;printf "%04d", y}' -`
  join=0
  while [ $rf_extract_curr_year -lt $rf_extract_end_year ]; do
    rf_extract_curr_year=`echo $rf_extract_curr_year|\
-                           awk '{y=1+$1;printf "%3.3d", y}' -`
+                           awk '{y=1+$1;printf "%04d", y}' -`
    if [ $rf_extract_curr_year -eq $rf_extract_start_year ]; then
-     mm=`echo $rf_extract_start_mon|awk '{m=$1-1;printf "%2.2d", m}' -`
+     mm=`echo $rf_extract_start_mon|awk '{m=$1-1;printf "%02d", m}' -`
    else
      mm=0
    fi
@@ -141,7 +141,7 @@ cat > Execute_Script <<'end_of_script'
      mm_end=12
    fi
    while [ $mm -lt $mm_end ]; do
-     mm=`echo $mm|awk '{m=1+$1;printf "%2.2d", m}' -`
+     mm=`echo $mm|awk '{m=1+$1;printf "%02d", m}' -`
      GS=${rf_extract_prefix_}${rf_extract_curr_year}_m${mm}_gs
      rf_extract -nocopy $GS
    done

@@ -199,10 +199,10 @@
     ptrans_end_mon=$current_month
   fi
 
-  ptrans_start_year=`echo $ptrans_start_year|awk '{printf "%3.3d",$1}' -`
-  ptrans_start_mon=`echo $ptrans_start_mon|awk '{printf "%2.2d",$1}' -`
-  ptrans_end_year=`echo $ptrans_end_year|awk '{printf "%3.3d",$1}' -`
-  ptrans_end_mon=`echo $ptrans_end_mon|awk '{printf "%2.2d",$1}' -`
+  ptrans_start_year=`echo $ptrans_start_year|awk '{printf "%04d",$1}' -`
+  ptrans_start_mon=`echo $ptrans_start_mon|awk '{printf "%02d",$1}' -`
+  ptrans_end_year=`echo $ptrans_end_year|awk '{printf "%04d",$1}' -`
+  ptrans_end_mon=`echo $ptrans_end_mon|awk '{printf "%02d",$1}' -`
 
   [ -z "$ptrans_start_year" ] && bail "ptrans_start_year is null"
   [ -z "$ptrans_end_year" ]   && bail "ptrans_end_year is null"
@@ -216,12 +216,12 @@
     bail "ptrans_start_year=$ptrans_start_year is out of range"
 
   # Generate a sequence of file names to transfer
-  ptrans_curr_year=`echo $ptrans_start_year|awk '{y=$1-1;printf "%3.3d", y}' -`
+  ptrans_curr_year=`echo $ptrans_start_year|awk '{y=$1-1;printf "%04d", y}' -`
   nfile=0
   while [ $ptrans_curr_year -lt $ptrans_end_year ]; do
-    ptrans_curr_year=`echo $ptrans_curr_year|awk '{y=1+$1;printf "%3.3d", y}' -`
+    ptrans_curr_year=`echo $ptrans_curr_year|awk '{y=1+$1;printf "%04d", y}' -`
     if [ $ptrans_curr_year -eq $ptrans_start_year ]; then
-      mm=`echo $ptrans_start_mon|awk '{m=$1-1;printf "%2.2d", m}' -`
+      mm=`echo $ptrans_start_mon|awk '{m=$1-1;printf "%02d", m}' -`
     else
       mm=0
     fi
@@ -231,7 +231,7 @@
       mm_end=12
     fi
     while [ $mm -lt $mm_end ]; do
-      mm=`echo $mm|awk '{m=1+$1;printf "%2.2d", m}' -`
+      mm=`echo $mm|awk '{m=1+$1;printf "%02d", m}' -`
       if [ "$ptrans_suffix_" = '1' ]; then
         bname=${ptrans_prefix_}${ptrans_curr_year}_m${mm}_
       else

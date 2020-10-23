@@ -81,7 +81,7 @@ set -a
  memory99=1; use_month_names=0
 
  if [ x"$mm01" = x"m12" -o x"$mn01" = x"dec" ]; then
-   year1=`echo $year|awk '{printf "%3.3d",$1-1}' -`
+   year1=`echo $year|awk '{printf "%04d",$1-1}' -`
  else
    year1=$year
  fi

@@ -1643,12 +1643,12 @@ EOF
       {y1 = $2 - int($1/12); m1 = $3 - $1%12 + 1;
        if (m1>12) {m1 = m1 - 12; y1 += 1}
        if (m1<1)  {m1 = m1 + 12; y1 -= 1}
-       printf "%3.3d",y1}' -`
+       printf "%04d",y1}' -`
     chunk_start_mon=`echo $chunk_size $stop_year $stop_mon|awk '
       {y1 = $2 - int($1/12); m1 = $3 - $1%12 + 1;
        if (m1>12) {m1 = m1 - 12; y1 += 1}
        if (m1<1)  {m1 = m1 + 12; y1 -= 1}
-       printf "%2.2d",m1}' -`
+       printf "%02d",m1}' -`
     chunk_stop_year=$stop_year
     chunk_stop_mon=$stop_mon
 
@@ -2142,9 +2142,9 @@ EOF
         touch $rs_flist_del
 
         # Populate rs_flist_cfs with lists of files to be dumped
-        dumprs_curr_year=`echo $chunk_start_year|awk '{printf "%3.3d",$1-1}' -`
+        dumprs_curr_year=`echo $chunk_start_year|awk '{printf "%04d",$1-1}' -`
         while [ $dumprs_curr_year -lt $chunk_stop_year ]; do
-          dumprs_curr_year=`echo $dumprs_curr_year|awk '{printf "%3.3d",$1+1}' -`
+          dumprs_curr_year=`echo $dumprs_curr_year|awk '{printf "%04d",$1+1}' -`
           for sfx in $dumprs_suffix_list; do
             # Using chunk_stop_mon assumes that when chunk_start_year and chunk_stop_year
             # are different, chunk_stop_mon is always 12
@@ -2159,7 +2159,7 @@ EOF
         done
 
         # Populate rs_flist_del with lists of files to be delted
-        delrs_curr_year=`echo $chunk_start_year|awk '{printf "%3.3d",$1-1}' -`
+        delrs_curr_year=`echo $chunk_start_year|awk '{printf "%04d",$1-1}' -`
 
         # Add the coupler executable to the delete list but not to the dump list
         # since the coupler executable is always saved in the coupler restart archive
@@ -2175,7 +2175,7 @@ EOF
 
         # Add restarts for every month in the current chunk except the last month
         while [ $delrs_curr_year -lt $chunk_stop_year ]; do
-          delrs_curr_year=`echo $delrs_curr_year|awk '{printf "%3.3d",$1+1}' -`
+          delrs_curr_year=`echo $delrs_curr_year|awk '{printf "%04d",$1+1}' -`
           for delrs_curr_mon in "01" "02" "03" "04" "05" "06" "07" "08" "09" "10" "11" "12"; do
             # Never delete the last year/month of the time series chunk
             [ $delrs_curr_year -eq $chunk_stop_year -a $delrs_curr_mon -eq $chunk_stop_mon ] && break
@@ -2776,11 +2776,11 @@ EOF
         # The first year/month is one month before chunk_start_year/chunk_start_mon
         # and the second year/month is chunk_stop_year/chunk_stop_mon
         if [ $chunk_start_mon -eq 1 ]; then
-          clean_diag_start_year=`echo $chunk_start_year | awk '{printf "%3.3d",$1-1}' -`
+          clean_diag_start_year=`echo $chunk_start_year | awk '{printf "%04d",$1-1}' -`
           clean_diag_start_mon=12
         else
           clean_diag_start_year=$chunk_start_year
-          clean_diag_start_mon=`echo $chunk_start_mon | awk '{printf "%2.2d",$1-1}' -`
+          clean_diag_start_mon=`echo $chunk_start_mon | awk '{printf "%02d",$1-1}' -`
         fi
         clean_diag_stop_year=$chunk_stop_year
         clean_diag_stop_mon=$chunk_stop_mon
