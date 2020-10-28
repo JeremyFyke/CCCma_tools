@@ -379,17 +379,17 @@ class CanESMsetup:
 
         # define details about the execs
         atmos = {'base_file_loc'   : f'{base_exec_storage_dir}', 
-                 'base_file_pat'   : f'mc_*_ab',
+                 'base_file_pat'   : f'mc_{base_runid}_ab',
                  'new_file_loc'    : f'{run_exec_storage_dir}',
                  'new_file_name'   : f'mc_{self.runid}_ab'}
 
         coupler = {'base_file_loc'   : f'{base_exec_storage_dir}', 
-                   'base_file_pat'   : f'mc_*_cpl.exe',
+                   'base_file_pat'   : f'mc_{base_runid}_cpl.exe',
                    'new_file_loc'    : f'{run_exec_storage_dir}',
                    'new_file_name'   : f'mc_{self.runid}_cpl.exe'}
 
         ocean = { 'base_file_loc' : f'{base_exec_storage_dir}', 
-                  'base_file_pat' : f'mc_*_nemo.exe',
+                  'base_file_pat' : f'mc_{base_runid}_nemo.exe',
                   'new_file_loc'  : f'{run_exec_storage_dir}',
                   'new_file_name' : f'mc_{self.runid}_nemo.exe'}
 
