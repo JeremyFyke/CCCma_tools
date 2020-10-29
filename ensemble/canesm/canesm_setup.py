@@ -410,13 +410,17 @@ class CanESMsetup:
         for exe_type,exe_info in exes_to_copy.items():
             find_cmd = f'find {exe_info["base_file_loc"]} -maxdepth 1 -not -xtype l -name "{exe_info["base_file_name"]}"'
             base_exes = self.run_command(find_cmd).stdout.strip().split('\n')
-            print(f'Found {" ".join(base_exes)}')
+
+            # filter out empty elements in base_exes
+            base_exes = list(filter(None, base_exes))
             
             # assert that we found ONE executable
-            if not len(base_exes) == 1:
+            if len(base_exes) != 1:
                 err_string =  f'_compile_shared didnt successfully find {exe_info["base_file_name"]}!'
                 err_string += f'\nDid the compilation succeed?\n'
                 raise Exception(err_string)
+
+            print(f'Found {" ".join(base_exes)}')
 
             # create link to new executable, to be used in the run
             base_exe = base_exes[0].strip()
