@@ -413,9 +413,10 @@ class CanESMsetup:
             print(f'Found {" ".join(base_exes)}')
             
             # assert that we found ONE executable
-            err_string =  f'_compile_shared didnt successfully find {exe_info["base_file_name"]}!'
-            err_string += f'\nDid the compilation succeed?\n'
-            assert len(base_exes) == 1, err_string
+            if not len(base_exes) == 1:
+                err_string =  f'_compile_shared didnt successfully find {exe_info["base_file_name"]}!'
+                err_string += f'\nDid the compilation succeed?\n'
+                raise Exception(err_string)
 
             # create link to new executable, to be used in the run
             base_exe = base_exes[0].strip()
