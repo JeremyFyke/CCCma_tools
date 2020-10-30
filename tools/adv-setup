@@ -307,8 +307,8 @@ for f in $files_to_extract; do
     # clean old file
     rm -f $new_file_name
 
-    # if the file exists, and is non-zero length extract it
-    if [[ -f "$file_to_extract" ]] && [[ -s "$file_to_extract" ]]; then
+    # check that the file/directory exists by making sure its not zero size
+    if [[ -s "$file_to_extract" ]]; then
         if [[ "${extract_method}" == "copy" ]]; then
             cp $file_to_extract $new_file_name
         elif [[ "${extract_method}" == "link" ]]; then
