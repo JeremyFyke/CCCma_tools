@@ -11,6 +11,21 @@
 # usually, nothing needs to be changed beyond this point
 dirfinal=/space/hall4/sitestore/eccc/crd/CMIP6/final
 
+#split start_time and stop_time 
+if [[ ${#start_time} -eq 4 ]]; then
+  start_year=$start_time
+  start_month=01
+
+  stop_year=$stop_time
+  stop_month=12
+else
+  start_year=${start_time%m*}
+  start_month=${start_time#*m}
+
+  stop_year=${stop_time%m*}
+  stop_month=${stop_time#*m}
+fi
+
 cd $dirwrk00/$runid/$dircmip6
 xvarlist=""
 if [[ $varslist ]]; then
@@ -41,7 +56,7 @@ if [[ $xvarlist ]]; then
     year2=${year2:0:4}
 
     dirxvar=$dirfinal/${dircmip6}/${xvar}
-    if [[ $ctab == *fx || $year1 -eq $nccv_start && $year2 -eq $nccv_stop ]]; then
+    if [[ $ctab == *fx || $year1 -eq $start_year && $year2 -eq $stop_year ]]; then
       printf "Synchronizing ... %-20s --> %-120s \n" $xvar/gn $dirxvar
       
       #The creation time of following mkdir will be used to transfer data to different partions on ESGF
