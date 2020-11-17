@@ -49,14 +49,14 @@ varslist=""
 if [[ $# -ge 2 ]]; then 
   shift; argslist=$@
   for args in $argslist ;  do
-    if [[ $args == [0-9][0-9][0-9][0-9]: ]]; then
+    if [[ $args == [0-9][0-9][0-9][0-9]*: ]]; then
       start_time=${args%:*}
-    elif [[ $args == :[0-9][0-9][0-9][0-9] ]]; then
+    elif [[ $args == :[0-9][0-9][0-9][0-9]* ]]; then
       stop_time=${args#*:}
-    elif [[ $args == [0-9][0-9][0-9][0-9]:[0-9][0-9][0-9][0-9] ]]; then
+    elif [[ $args == [0-9][0-9][0-9][0-9]*:[0-9][0-9][0-9][0-9]* ]]; then
       start_time=${args%:*}
       stop_time=${args#*:}
-    elif [[ $args == [0-9][0-9][0-9][0-9] ]]; then
+    elif [[ $args == [0-9][0-9][0-9][0-9]* ]]; then
       yearlist=" ${args} $yearlist "
     elif [[ " $cmorlist " =~ " $args " ]]; then
       ctablist=" ${args} $ctablist "
@@ -66,6 +66,8 @@ if [[ $# -ge 2 ]]; then
     fi
   done
 fi
+[[ ${#start_time} -eq 4 ]] && start_time=${start_time}m01
+[[ ${#stop_time} -eq 4 ]] && stop_time=${stop_time}m12
 
 #[[ " $ctablist " =~ " SImon " && " $varslist " =~ " siconc " ]] && version=v20190326
 
