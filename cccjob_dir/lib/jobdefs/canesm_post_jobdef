@@ -30,8 +30,8 @@ diagjob_sfx=diagjob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_${DIAGJOB_SFX}
 
 # modify some parameters in make_diag_job_${runid}
 cat $finp | sed \
- -e "s/^start\=[0-9]\+/start\=$year/" \
- -e "s/^stop\=[0-9]\+/stop\=$year/" \
+ -e "s/^start\=[0-9:]\+/start\=$year/" \
+ -e "s/^stop\=[0-9:]\+/stop\=$year/" \
  -e "s/crawork\=.\+/crawork\=${runid}_${diagjob_sfx}/" \
 > $fout
 
