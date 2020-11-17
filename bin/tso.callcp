@@ -6,17 +6,32 @@
 # make sure this runid is defined in cmip6_experiments.txt
 . $RUNPATH/ncconv/bin/tso.runinfo $@
 
+#split start_time and stop_time 
+if [[ ${#start_time} -eq 4 ]]; then
+  start_year=$start_time
+  start_month=01
+
+  stop_year=$stop_time
+  stop_month=12
+else
+  start_year=${start_time%m*}
+  start_month=${start_time#*m}
+
+  stop_year=${stop_time%m*}
+  stop_month=${stop_time#*m}
+fi
 
 [[ "$BATCH_MPI_CPUS" ]] || OMP_NUM_THREADS=20    #threads for interactive job on headnode
 datef=$(date +"%Y-%m-%d %T")
 
+[[ $start_month -gt 01 ]] && stop_year=$((stop_year-1))
 [[ $ctablist ]] || ctablist=$cmorlist
 for ctab in $ctablist; do
   nth=0
-  year=$nccv_start
-  while [[ $year -le $nccv_stop ]]; do
+  year=$start_year
+  while [[ $year -le $stop_year ]]; do
     if [[ -z "$yearlist" || " $yearlist " =~ " $year " ]]; then
-      chunk=${year}01_${year}12
+      chunk=${year}${start_month}_${year}${stop_month}
 
       WRK_DIR=$dirwrk00/${runid}/$chunk
       #rm -rf $WRK_DIR
