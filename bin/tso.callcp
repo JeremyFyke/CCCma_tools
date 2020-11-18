@@ -1,4 +1,4 @@
-#!/bin/bash -e
+#!/bin/ksh -e
 #
 # Author: Yanjun Jiao
 #  Usage: tso.callcp runid [optional yearlist, ctablist, varslist in any orders]
@@ -7,6 +7,7 @@
 . $RUNPATH/ncconv/bin/tso.runinfo $@
 
 #split start_time and stop_time 
+typeset -Z2 start_month stop_month
 if [[ ${#start_time} -eq 4 ]]; then
   start_year=$start_time
   start_month=01
@@ -24,14 +25,15 @@ fi
 [[ "$BATCH_MPI_CPUS" ]] || OMP_NUM_THREADS=20    #threads for interactive job on headnode
 datef=$(date +"%Y-%m-%d %T")
 
-[[ $start_month -gt 01 ]] && stop_year=$((stop_year-1))
+[[ $start_month -eq 01 ]] && sameyear=0 || sameyear=1
+
 [[ $ctablist ]] || ctablist=$cmorlist
 for ctab in $ctablist; do
   nth=0
   year=$start_year
-  while [[ $year -le $stop_year ]]; do
+  while [[ $year -le $((stop_year-sameyear)) ]]; do
     if [[ -z "$yearlist" || " $yearlist " =~ " $year " ]]; then
-      chunk=${year}${start_month}_${year}${stop_month}
+      chunk=${year}${start_month}_$((year+sameyear))${stop_month}
 
       WRK_DIR=$dirwrk00/${runid}/$chunk
       #rm -rf $WRK_DIR
