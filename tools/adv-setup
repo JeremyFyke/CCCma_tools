@@ -193,10 +193,9 @@ if  [ -z "$CANESM_SRCLNK" ]; then
     
     # clone down pycmor for nc conversion : 
     # POTENTIAL: this could be turned into a submodule
-    ssh $FE_TRUE_HOST "cd $CCRNSRC && git clone --recursive git@gitlab.science.gc.ca:CanESM/ncconv.git"
+    ssh $FE_TRUE_HOST "cd $CCRNSRC && git clone -b v1.3.5.1 --recursive git@gitlab.science.gc.ca:CanESM/ncconv.git"
     cd ncconv
-    git checkout v1.3.5 && git submodule update
-    NCCONV_SHA1=`git rev-parse HEAD`
+    NCCONV_SHA1=$(git rev-parse HEAD)
     cd $CCRNSRC
 else
     # In this case, we simply softlink CCRNSRC to another location.
