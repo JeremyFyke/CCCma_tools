@@ -14,7 +14,7 @@ echo '
 [[ "$BATCH_MPI_CPUS" ]] || OMP_NUM_THREADS=20   #threads for interactive jobs on headnode
 
 cd $dirwrk00/$runid/$dircmip6
-rm -f .converting_${runid}_*
+rm -f .concatenating_${runid}_*
 
 [[ $ctablist ]] || ctablist=$(ls )
 
@@ -35,8 +35,8 @@ for ctab in $ctablist; do
         (tso.ncat $runid $ctab $var ${start_time}:${stop_time})&
       fi
 
-      #take a nap if more than OMP_NUM_THREADS variables are converting
-      while [[ $(find .. -type f -name ".converting_${runid}*"|wc -l) -ge $OMP_NUM_THREADS ]]; do sleep 10 ; done
+      #take a nap if more than OMP_NUM_THREADS variables are concatenating
+      while [[ $(find .. -type f -name ".concatenating_${runid}*"|wc -l) -ge $OMP_NUM_THREADS ]]; do sleep 10 ; done
     fi
   done
 done 
