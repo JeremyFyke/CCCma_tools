@@ -88,10 +88,10 @@ cat > Execute_Script <<'end_of_script'
  fi
 
  # format year/month strings
- rf_avg_start_year=`echo $rf_avg_start_year|awk '{printf "%3.3d",$1}' -`
- rf_avg_start_mon=`echo $rf_avg_start_mon|awk '{printf "%2.2d",$1}' -`
- rf_avg_end_year=`echo $rf_avg_end_year|awk '{printf "%3.3d",$1}' -`
- rf_avg_end_mon=`echo $rf_avg_end_mon|awk '{printf "%2.2d",$1}' -`
+ rf_avg_start_year=`echo $rf_avg_start_year|awk '{printf "%04d",$1}' -`
+ rf_avg_start_mon=`echo $rf_avg_start_mon|awk '{printf "%02d",$1}' -`
+ rf_avg_end_year=`echo $rf_avg_end_year|awk '{printf "%04d",$1}' -`
+ rf_avg_end_mon=`echo $rf_avg_end_mon|awk '{printf "%02d",$1}' -`
 
  # cursory checks on year/month values
  if [ -z "$rf_avg_start_year" ]; then

@@ -754,10 +754,10 @@ if ($fname_in or scalar(@pattern)) {
   # Create formatted version of start/stop year/month and add these
   # to the env hash so they get expanded as nessecary and so that
   # they are available to the subroutine write_dates
-  $start_year  = sprintf("%3.3d",$start[0]);
-  $start_mon = sprintf("%2.2d",$start[1]);
-  $stop_year   = sprintf("%3.3d",$stop[0]);
-  $stop_mon  = sprintf("%2.2d",$stop[1]);
+  $start_year  = sprintf("%04d",$start[0]);
+  $start_mon = sprintf("%02d",$start[1]);
+  $stop_year   = sprintf("%04d",$stop[0]);
+  $stop_mon  = sprintf("%02d",$stop[1]);
   $env{start_year} = $start_year;
   $env{start_mon}  = $start_mon;
   $env{stop_year}  = $stop_year;
@@ -828,7 +828,7 @@ if ($fname_in or scalar(@pattern)) {
 
   $months_total = 0;
   for ($year = $start_year; $year <= $stop_year; $year += 1) {
-    my $yfmt= sprintf("%3.3d",$year);
+    my $yfmt= sprintf("%04d",$year);
     if ($year == $start_year) {
       $m1 = $start_mon;
     } else {
@@ -840,7 +840,7 @@ if ($fname_in or scalar(@pattern)) {
       $m2 = 12;
     }
     for ($mon = $m1; $mon <= $m2; $mon += 1) {
-      my $mfmt= sprintf("%2.2d",$mon);
+      my $mfmt= sprintf("%02d",$mon);
       # Count the total number of months
       $months_total += 1;
       if ($list_months_max > 0) {
@@ -973,7 +973,7 @@ if ($multi_list_output) {
   $join=0;
   $nlist = 1;
   $sublist = {};
-  $sublist->{file_name} = sprintf("%s%3.3d",$fname_out,$nlist);
+  $sublist->{file_name} = sprintf("%s%04d",$fname_out,$nlist);
   $sublist->{file_list} = ();
   $sublist->{list_size} = 0.0;
   if ($add_fin and $fname_in) {
@@ -1065,7 +1065,7 @@ if ($multi_list_output) {
       $nlist++;
       undef $sublist;
       $sublist = {};
-      $sublist->{file_name} = sprintf("%s%3.3d",$fname_out,$nlist);
+      $sublist->{file_name} = sprintf("%s%04d",$fname_out,$nlist);
       $sublist->{file_list} = ();
       $sublist->{list_size} = 0.0;
       if ($last_line) {
@@ -1387,26 +1387,26 @@ sub write_dates {
   $line='';
   if (defined $env{start_year} and defined $env{start_mon}) {
     # Add start_year and start_mon to the list
-    $line = sprintf("start_year=%3.3d",$env{start_year});
+    $line = sprintf("start_year=%04d",$env{start_year});
     print $outfh "$line\n"
         or die "$errID WRITE ERROR start_year=$env{start_year}\n";
-    $line = sprintf("start_mon=%2.2d",$env{start_mon});
+    $line = sprintf("start_mon=%02d",$env{start_mon});
     print $outfh "$line\n"
         or die "$errID WRITE ERROR start_mon=$env{start_mon}\n";
   }
   if (defined $env{stop_year} and defined $env{stop_mon}) {
     # Add stop_year and stop_mon to the list
-    $line = sprintf("stop_year=%3.3d",$env{stop_year});
+    $line = sprintf("stop_year=%04d",$env{stop_year});
     print $outfh "$line\n"
         or die "$errID WRITE ERROR stop_year=$env{stop_year}\n";
-    $line = sprintf("stop_mon=%2.2d",$env{stop_mon});
+    $line = sprintf("stop_mon=%02d",$env{stop_mon});
     print $outfh "$line\n"
         or die "$errID WRITE ERROR stop_mon=$env{stop_mon}\n";
     # Also add end_year and end_mon for backward compatability
-    $line = sprintf("end_year=%3.3d",$env{stop_year});
+    $line = sprintf("end_year=%04d",$env{stop_year});
     print $outfh "$line\n"
         or die "$errID WRITE ERROR end_year=$env{stop_year}\n";
-    $line = sprintf("end_mon=%2.2d",$env{stop_mon});
+    $line = sprintf("end_mon=%02d",$env{stop_mon});
     print $outfh "$line\n"
         or die "$errID WRITE ERROR end_mon=$env{stop_mon}\n";
   }

@@ -393,10 +393,10 @@ diag2nc_prefix=${diag2nc_uxxx}_${runid}; prefix=$diag2nc_prefix
    diag2nc_end_mon=$current_month
  fi
 
- diag2nc_start_year=`echo $diag2nc_start_year|awk '{printf "%3.3d",$1}' -`
- diag2nc_start_mon=`echo $diag2nc_start_mon|awk '{printf "%2.2d",$1}' -`
- diag2nc_end_year=`echo $diag2nc_end_year|awk '{printf "%3.3d",$1}' -`
- diag2nc_end_mon=`echo $diag2nc_end_mon|awk '{printf "%2.2d",$1}' -`
+ diag2nc_start_year=`echo $diag2nc_start_year|awk '{printf "%04d",$1}' -`
+ diag2nc_start_mon=`echo $diag2nc_start_mon|awk '{printf "%02d",$1}' -`
+ diag2nc_end_year=`echo $diag2nc_end_year|awk '{printf "%04d",$1}' -`
+ diag2nc_end_mon=`echo $diag2nc_end_mon|awk '{printf "%02d",$1}' -`
 
  if [ -z "$diag2nc_start_year" ]; then
    echo "diag2nc: diag2nc_start_year is null"
@@ -428,9 +428,9 @@ diag2nc_prefix=${diag2nc_uxxx}_${runid}; prefix=$diag2nc_prefix
  fi
 
 flist=''
-curr_year=`echo $diag2nc_start_year|awk '{y=$1-1;printf "%3.3d", y}' -`
+curr_year=`echo $diag2nc_start_year|awk '{y=$1-1;printf "%04d", y}' -`
 while [ $curr_year -lt $diag2nc_end_year ]; do
-  curr_year=`echo $curr_year|awk '{y=1+$1;printf "%3.3d", y}' -`
+  curr_year=`echo $curr_year|awk '{y=1+$1;printf "%04d", y}' -`
   if [ $curr_year -ne $diag2nc_start_year ]; then
     flist="$flist ${prefix}_${curr_year}_djf_gp ${prefix}_${curr_year}_djf_xp"
   fi
@@ -873,10 +873,10 @@ cat > Execute_Script <<'end_of_script'
    mkdhist_end_mon=$current_month
  fi
 
- mkdhist_start_year=`echo $mkdhist_start_year|awk '{printf "%3.3d",$1}' -`
- mkdhist_start_mon=`echo $mkdhist_start_mon|awk '{printf "%2.2d",$1}' -`
- mkdhist_end_year=`echo $mkdhist_end_year|awk '{printf "%3.3d",$1}' -`
- mkdhist_end_mon=`echo $mkdhist_end_mon|awk '{printf "%2.2d",$1}' -`
+ mkdhist_start_year=`echo $mkdhist_start_year|awk '{printf "%04d",$1}' -`
+ mkdhist_start_mon=`echo $mkdhist_start_mon|awk '{printf "%02d",$1}' -`
+ mkdhist_end_year=`echo $mkdhist_end_year|awk '{printf "%04d",$1}' -`
+ mkdhist_end_mon=`echo $mkdhist_end_mon|awk '{printf "%02d",$1}' -`
 
  [ -z "$mkdhist_start_year" ] && bail "mkdhist: mkdhist_start_year is null"
  [ -z "$mkdhist_end_year" ]   && bail "mkdhist: mkdhist_end_year is null"
@@ -912,14 +912,14 @@ cat > Execute_Script <<'end_of_script'
 ##CPP_I_END
 
    # Generate a list of history files for all months
-   mkdhist_curr_year=`echo $mkdhist_start_year|awk '{y=$1-1;printf "%3.3d", y}' -`
+   mkdhist_curr_year=`echo $mkdhist_start_year|awk '{y=$1-1;printf "%04d", y}' -`
    join=0
    while [ $mkdhist_curr_year -lt $mkdhist_end_year ]; do
-     mkdhist_curr_year=`echo $mkdhist_curr_year|awk '{y=1+$1;printf "%3.3d", y}' -`
+     mkdhist_curr_year=`echo $mkdhist_curr_year|awk '{y=1+$1;printf "%04d", y}' -`
      # Protect the year assignment from cccjob substitution
      eval year\=$mkdhist_curr_year
      if [ $mkdhist_curr_year -eq $mkdhist_start_year ]; then
-       mm=`echo $mkdhist_start_mon|awk '{m=$1-1;printf "%2.2d", m}' -`
+       mm=`echo $mkdhist_start_mon|awk '{m=$1-1;printf "%02d", m}' -`
      else
        mm=0
      fi
@@ -929,7 +929,7 @@ cat > Execute_Script <<'end_of_script'
        mm_end=12
      fi
      while [ $mm -lt $mm_end ]; do
-       mm=`echo $mm|awk '{m=1+$1;printf "%2.2d", m}' -`
+       mm=`echo $mm|awk '{m=1+$1;printf "%02d", m}' -`
        # Protect the mon assignment from cccjob substitution
        eval mon\=$mm
 
