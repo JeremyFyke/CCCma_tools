@@ -1199,6 +1199,11 @@ def load_ccc(
            timer0 = time.time()
         
         if one_field_per_input_file:
+            # Here make adjustments to ibuf['KIND'], if necessary, to identify
+            # the type of data in the ccc file. ibuf['KIND'] is a label from
+            # the ccc file indicating the type of data stored in the file, but
+            # unfortunately there are cases for which the given label is misleading.
+            
             # For data at sites, the ccc files have no way to indicate this.
             # It would be useful if ibuf['KIND'] indicated this, but instead
             # it says 'GRID', indicating a lat-lon grid.
@@ -1210,7 +1215,18 @@ def load_ccc(
             else:
                 # ensure the same string is not used for some other case
                 assert ibuf['KIND'] != 'SITE', 'Invalid use of ibuf[KIND]=SITE'
-        
+                
+            # Data that are a single time series (i.e. not an array) can have
+            # ibuf['KIND'] == 'GRID' even though it's not a 2D horizontal field.
+            # (This was discovered by trying to convert co2mass_Amon.)
+            # Here check the ILG and ILAT parameters in ibuf to identify this
+            # case and set ibuf['KIND'] to identify it.
+            if ibuf['ILG'] == 1 and ibuf['ILAT'] == 1:
+                ibuf['KIND'] = 'POINT'
+            else:
+                # ensure the same string is not used for some other case
+                assert ibuf['KIND'] != 'POINT', 'Invalid use of ibuf[KIND]=POINT'
+                
         # ibuf['KIND']: a rare example of metadata in ccc files
         if ibuf['KIND'] in ['GRID']: 
             # 2D horizontal field
@@ -1229,6 +1245,12 @@ def load_ccc(
             assert len(ad.shape) == 1, \
                 'Unexpected array shape for sites array: {}'.format(ad.shape)
             nlat = ad.shape[0]
+            nlon = 1
+        elif ibuf['KIND'] in ['POINT']:
+            # a single number, not an array (e.g. global mean)
+            assert ad.shape == (1,), \
+                'Unexpected array shape for point array: {}'.format(ad.shape)
+            nlat = 1
             nlon = 1
         else:
             raise Exception(\
@@ -1309,11 +1331,11 @@ def load_ccc(
             else:
                 dv['longitude'] = np.array([0.])
 
-        elif ibuf['KIND'] in ['SITE']:
+        elif ibuf['KIND'] in ['SITE', 'POINT']:
             # No lat or lon grids in this case.
             dv['longitude'] = None
             # Note, dv['latitude'] was already set to None above.
-
+            
         else:
             raise Exception(\
                 'Unknown case for horizontal dimensions: IBUF[\'KIND\'] = ' \
