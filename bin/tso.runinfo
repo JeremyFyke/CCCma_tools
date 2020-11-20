@@ -19,8 +19,8 @@ expline=$(grep $runid $dirwrk00/cmip6_experiments/cmip6_experiment.txt|sed 's/ /
      expid=$(echo $expline|cut -d\| -f5 |awk '{print $1}') 
      subid=$(echo $expline|cut -d\| -f6 |awk '{print $1}')     
      ripid=$(echo $expline|cut -d\| -f7 |awk '{print $1}')     
-nccv_start=$(echo $expline|cut -d\| -f12|awk '{print $1}'|cut -d: -f1|cut -c1-4)
- nccv_stop=$(echo $expline|cut -d\| -f12|awk '{print $1}'|cut -d: -f2|cut -c1-4)
+start_time=$(echo $expline|cut -d\| -f12|awk '{print $1}'|cut -d: -f1)
+ stop_time=$(echo $expline|cut -d\| -f12|awk '{print $1}'|cut -d: -f2)
    hpcuser=$(echo $expline|cut -d\| -f13|awk '{print $1}')
    hpcmach=$(echo $expline|cut -d\| -f14|awk '{print $1}')
 
@@ -35,7 +35,7 @@ char=`echo $runinfo|wc -m`
 printf "%${char}s\n" |tr " " ">"
 printf "%${char}s\n" "$runinfo"
 printf " RUNINFO: CMIP6 Dircetory: $runid/$dircmip6 \n\n"
-printf " RUNINFO: nccv_start=$nccv_start; nccv_stop=$nccv_stop; hpcuser=$hpcuser; hpcmach=$hpcmach \n"
+printf " RUNINFO: start_time=$start_time; stop_time=$stop_time; hpcuser=$hpcuser; hpcmach=$hpcmach \n"
 
 #---------------------------------------------------
 # get pycmor version and table settings
@@ -49,14 +49,14 @@ varslist=""
 if [[ $# -ge 2 ]]; then 
   shift; argslist=$@
   for args in $argslist ;  do
-    if [[ $args == [0-9][0-9][0-9][0-9]: ]]; then
-      nccv_start=${args%:*}
-    elif [[ $args == :[0-9][0-9][0-9][0-9] ]]; then
-      nccv_stop=${args#*:}
-    elif [[ $args == [0-9][0-9][0-9][0-9]:[0-9][0-9][0-9][0-9] ]]; then
-      nccv_start=${args%:*}
-      nccv_stop=${args#*:}
-    elif [[ $args == [0-9][0-9][0-9][0-9] ]]; then
+    if [[ $args == [0-9][0-9][0-9][0-9]*: ]]; then
+      start_time=${args%:*}
+    elif [[ $args == :[0-9][0-9][0-9][0-9]* ]]; then
+      stop_time=${args#*:}
+    elif [[ $args == [0-9][0-9][0-9][0-9]*:[0-9][0-9][0-9][0-9]* ]]; then
+      start_time=${args%:*}
+      stop_time=${args#*:}
+    elif [[ $args == [0-9][0-9][0-9][0-9]* ]]; then
       yearlist=" ${args} $yearlist "
     elif [[ " $cmorlist " =~ " $args " ]]; then
       ctablist=" ${args} $ctablist "
@@ -66,6 +66,8 @@ if [[ $# -ge 2 ]]; then
     fi
   done
 fi
+[[ ${#start_time} -eq 4 ]] && start_time=${start_time}m01
+[[ ${#stop_time} -eq 4 ]] && stop_time=${stop_time}m12
 
 #[[ " $ctablist " =~ " SImon " && " $varslist " =~ " siconc " ]] && version=v20190326
 

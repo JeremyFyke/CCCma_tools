@@ -1,6 +1,6 @@
 {
   "_metadata_": {
-    "Source file": "output_variables_dreq01.00.31_CANOE__BACKUP_09Jul2020_19h27m26sUTC.xlsx output_variables_dreq01.00.31__BACKUP_09Jul2020_19h27m24sUTC.xlsx", 
+    "Source file": "output_variables_dreq01.00.31_CANOE__BACKUP_19Nov2020_17h53m03sUTC.xlsx output_variables_dreq01.00.31__BACKUP_19Nov2020_17h52m59sUTC.xlsx", 
     "MIP table": "Emon"
   }, 
   "c13Land": {
@@ -8981,7 +8981,7 @@
     "CCCma TS var name": "RICE CICE", 
     "CCCma diag file": "gp", 
     "CCCma units": null, 
-    "CCCma optional deck": "cospmask", 
+    "CCCma optional deck": "cospmask_mltby1em6", 
     "CCCma comment": "cpp -> xtrals, cldmic2.dk for diagnostics", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
@@ -9057,7 +9057,7 @@
     "CCCma TS var name": "RLIQ CLIQ", 
     "CCCma diag file": "gp", 
     "CCCma units": null, 
-    "CCCma optional deck": "cospmask", 
+    "CCCma optional deck": "cospmask_mltby1em6", 
     "CCCma comment": "cpp -> xtrals, cldmic2.dk for diagnostics", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 

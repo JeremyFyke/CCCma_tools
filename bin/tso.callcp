@@ -1,4 +1,4 @@
-#!/bin/bash -e
+#!/bin/ksh -e
 #
 # Author: Yanjun Jiao
 #  Usage: tso.callcp runid [optional yearlist, ctablist, varslist in any orders]
@@ -6,17 +6,34 @@
 # make sure this runid is defined in cmip6_experiments.txt
 . $RUNPATH/ncconv/bin/tso.runinfo $@
 
+#split start_time and stop_time 
+typeset -Z2 start_month stop_month
+if [[ ${#start_time} -eq 4 ]]; then
+  start_year=$start_time
+  start_month=01
+
+  stop_year=$stop_time
+  stop_month=12
+else
+  start_year=${start_time%m*}
+  start_month=${start_time#*m}
+
+  stop_year=${stop_time%m*}
+  stop_month=${stop_time#*m}
+fi
 
 [[ "$BATCH_MPI_CPUS" ]] || OMP_NUM_THREADS=20    #threads for interactive job on headnode
 datef=$(date +"%Y-%m-%d %T")
 
+[[ $start_month -eq 01 ]] && sameyear=0 || sameyear=1
+
 [[ $ctablist ]] || ctablist=$cmorlist
 for ctab in $ctablist; do
   nth=0
-  year=$nccv_start
-  while [[ $year -le $nccv_stop ]]; do
+  year=$start_year
+  while [[ $year -le $((stop_year-sameyear)) ]]; do
     if [[ -z "$yearlist" || " $yearlist " =~ " $year " ]]; then
-      chunk=${year}01_${year}12
+      chunk=${year}${start_month}_$((year+sameyear))${stop_month}
 
       WRK_DIR=$dirwrk00/${runid}/$chunk
       #rm -rf $WRK_DIR
@@ -82,7 +99,10 @@ export HALLN=$HALLN
       ################################################      
       ### setup as in $RUNPATH/ncconv/pycmor/callcp.sh
       # Set up additional environment considerations
-      #export DATAPATH_DB=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db:/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
+
+      global_db=/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
+      local_db=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db
+      [[ -s $local_db ]] && export DATAPATH_DB=$global_db:$local_db
 
       # Name of directory containing the variable tables 
       #   - NCCONV_DIR is set in config-pycmor. 
@@ -97,9 +117,10 @@ export HALLN=$HALLN
       outpath=$dirwrk00/${runid}
 
       ### make sure chunk is in right format. Some old runs used format of year_year
-      chunk=$(fdb ls -l sc_${runid}_${year}*|head -1|cut -d_ -f3-4)
-      echo " Converting ... ${runid}_${chunk} ... $ctab " 
+      [[ ${#chunk_in_file} == 0 ]] && chunk_in_file=$(fdb ls -l "sc_${runid}_${year}*"|head -1|cut -d_ -f3-4)
+      [[ ${#chunk_in_file} == 9 ]] && chunk=${year}_${year}
 
+      echo " Converting ... ${runid}_${chunk} ... $ctab " 
       if [[ $varslist ]]; then
         varslist=$(echo $varslist|sed -e 's/^ //' -e 's/ $//')
         (pycmor.py  --prod -L -r $runid -m $nemo_mesh_mask -t "$ctab" -d $vtabdir -o $outpath -k $chunk -v $version -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&

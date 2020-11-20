@@ -14,11 +14,15 @@ echo '
 [[ "$BATCH_MPI_CPUS" ]] || OMP_NUM_THREADS=20   #threads for interactive jobs on headnode
 
 cd $dirwrk00/$runid/$dircmip6
+rm -f .concatenating_${runid}_*
 
-#todo: for the moment, do not concatenate 3hr, the time-stamp of filename was wrong
-[[ $ctablist ]] || ctablist=$(ls -I fx -I Ofx -I 3hr)
+[[ $ctablist ]] || ctablist=$(ls )
 
-nth=0
+#todo: do not concatenate Ofx fx CFsubhr 6hrLev
+for ctab in Ofx fx CFsubhr 6hrLev ; do
+  ctablist=$(echo ${ctablist} | sed "s/${ctab} / /")
+done
+
 for ctab in $ctablist; do
   cd $dirwrk00/$runid/$dircmip6/$ctab
   variable=$(ls )
@@ -28,10 +32,11 @@ for ctab in $ctablist; do
       if [[ $expid == *SST-*SIC ]]; then
         (tso.ncat.nocheck $runid $ctab $var)&
       else
-        (tso.ncat $runid $ctab $var ${nccv_start}:${nccv_stop})&
+        (tso.ncat $runid $ctab $var ${start_time}:${stop_time})&
       fi
-      nth=$((nth+1))
-      [[ $((nth%OMP_NUM_THREADS)) -eq 0 ]] && wait
+
+      #take a nap if more than OMP_NUM_THREADS variables are concatenating
+      while [[ $(find .. -type f -name ".concatenating_${runid}*"|wc -l) -ge $OMP_NUM_THREADS ]]; do sleep 10 ; done
     fi
   done
 done 
@@ -42,5 +47,5 @@ ompthreads=40
 [[ $ompthreads -gt 40 ]] && ompthreads=40
 
 export OMP_NUM_THREADS=$ompthreads
-ord_soumet tso.ncat.omp -args "$@" -shell /bin/bash -m 50G -cpus 1x1x${ompthreads} -t 14400 -jn tso.ncat_${runid}
+ord_soumet tso.ncat.omp -args "$@" -shell /bin/bash -m $((4*ompthreads))G -cpus 1x1x${ompthreads} -t 21600 -jn tso.ncat_${runid}
 
