@@ -22,6 +22,7 @@ import amor
 import shutil
 import traceback
 import subprocess
+import getpass
 import datetime
 import cftime
 import itertools
@@ -35,6 +36,7 @@ import multiprocessing
 
 user_req_vars_in_tables = []    # list of user requested vars that were found in requested CMOR tables
 var_hashes = {}                 # dictionary to store the new variable hashes, if produced
+CanESM_hash = None              # This will be used to record the CanESM model hash for the run being converted
 
 def get_vartab(vtabdir, cmor_table):
     """Load the desired variable json table.
@@ -1159,10 +1161,14 @@ def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experimen
     updated_user_tab['CCCma_runid']         = runid
     updated_user_tab['CCCma_parent_runid']  = parent_runid
 
-    # latest CanESM hash for the associated runid
-    CanESM_hash, err_strng = get_latest_model_hash(runid)
-    if CanESM_hash == 'Unknown': err_log += err_strng
-    updated_user_tab['CCCma_model_hash'] = CanESM_hash
+    # get CanESM hash for the associated runid
+    if CanESM_hash is None: 
+        # hash hasn't been populated
+        CanESM_hash, err_strng = get_model_hash(runid)
+        if CanESM_hash == 'Unknown': err_log += err_strng
+    else:
+        # hash has been populated, so use it instead of retrieving it
+        updated_user_tab['CCCma_model_hash'] = CanESM_hash
 
     # readable strings for the branch time
     updated_user_tab['YMDH_branch_time_in_parent'] = exptbl_brncht_prnt
@@ -1170,49 +1176,120 @@ def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experimen
 
     return updated_user_tab, err_log
 
-def get_latest_model_hash(runid, runlog_dir='/home/scrd104/public_html/canesm-run-logs'):
+def get_model_hash(runid, source_location=None, run_user=None, runlog_dir='/home/scrd104/public_html/canesm-run-logs'):
     """
-        Search for runid in the canesm run log directory, and retrieve its latest model hash
+        Attempt to populate the model hash for the run being converted, going through a series of
+        methods:
+        1. get_hash_from_source()
+        2. get_hash_from_events_db()
+        3. get_hash_from_runlogs()
+
+        TODO:
+            - test
+            - make sure proper logging is happening
 
         Parameters
         ----------
             runid : str
                 runid of interest 
-            runlog_dir : str **optiona**
+            source_location : str **optional**
+                directory containing the source code for the CanESM run. If None, attempts to construct
+                it by accessing the ``CCRNSRC`` environment variable.
+            run_user : str **optional**
+                user account that is running the model. If None, assumes the user running the conversion
+                is the user account who ran the model.
+            runlog_dir : str **optional**
                 dictory containing the runlogs.  Defaults to
                 ``/home/scrd104/public_html/canesm-run-logs``
 
         Returns
         -------
             CanESM5_hash : str
-                the model hash (from https://gitlab.science.gc.ca/CanESM/CanESM5)
-                associated with the latest ``CanESM`` version used for the desired runid.
+                the model hash associated with the latest ``CanESM`` version used for the desired runid.
             err_log : str
                 error string if unable to find the model hash for desired runid.
 
     """
-    # define necessary params
-    CanESM_sha_cell_ind = 3     # index of CanESM5 hash column
+    #========================
+    # Define internal methods
+    #========================
+    def get_hash_from_source():
+        """
+            Navigate to the source location and get current hash
+        """
+        method_model_hash = None
+        cwd = os.getcwd()
+        method_err_log = ""
+        try: 
+            os.chdir(source_location)
+            method_model_hash = subprocess.check_output(['git','rev-parse','HEAD']).strip()
+            print("Set model hash from version in {}".format(source_location))
+        except Exception as exc:
+            method_err_log = "Failed to get model hash from {}".format(source_location)
+            method_err_log += "\nError output: {}\n".format(traceback.format_exc())
+        os.chdir(cwd)
+        return method_hash, method_err_log
+
+    def get_hash_from_events_db():
+        method_model_hash = None
+        method_err_log = ""
+        
+        return method_hash, method_err_log
+
+    def get_hash_from_runlogs():
+        method_model_hash = None
+        method_err_log = ""
+        runid_log = os.path.join(runlog_dir,runid,'table')  # path to runlog table
+        runlog_sha_cell_ind = 3                             # column of runlog table containing hash string
+
+        # make sure log file actually exists
+        if os.path.isfile(runid_log):
+            # extract rows from runlog table
+            with open(runid_log,'r') as f:
+                log_txt = f.read()
+            rows = re.findall('<TR>.*?</TR>',log_txt,re.DOTALL)
+
+            # extract CanESM5 hash
+            cells = re.findall('(?<=<TD>).*(?=</TD>)',rows[-1])
+            try:
+                method_hash = cells[runlog_sha_cell_ind]
+            except Exception as exc:
+                method_err_log = "Failed to pull model hash from {}!\n".format(runid_log)
+        else:
+            method_err_log = "The runlog file for {} {} does not exist!\n".format(runid, runid_runlog)
+        return method_hash, method_err_log
+
+    #====================
+    # Initiate parameters
+    #====================
     err_log = ""
+    methods = [ get_hash_from_source, 
+                get_hash_from_events_db, 
+                get_hash_from_runlogs ]
 
-    # set model log file
-    runid_log = os.path.join(runlog_dir,runid,'table')
+    if source_location is None:
+        source_location = os.path.join(os.getenv('CCRNSRC'),'CanESM') 
+    if run_user is None:
+        run_user = getpass.getuser() 
 
-    # make sure log file actually exists
-    if os.path.isfile(runid_log):
-        # extract rows from runlog table
-        with open(runid_log,'r') as f:
-            log_txt = f.read()
-        rows = re.findall('<TR>.*?</TR>',log_txt,re.DOTALL)
+    #==============
+    # Get the Hash!
+    #==============
+    for func in methods:
+        runid_hash, method_errs = func() 
+        err_log += method_errs
 
-        # extract CanESM5 hash
-        cells           = re.findall('(?<=<TD>).*(?=</TD>)',rows[-1])
-        CanESM5_hash    = cells[CanESM_sha_cell_ind]
-    else:
-        err_log     += "run log for {} cannot be found in {}\n".format(runid,runlog_dir)
-        err_log     += "CanESM5 hash set to 'Unknown'\n\n"
-        CanESM5_hash = 'Unknown'
-    return CanESM5_hash, err_log
+        # break from loop if a method was successful
+        if runid_hash is None:
+            continue
+        else:
+            break
+
+    if runid_hash is None:
+        err_log += "Unable to determine the model hash from {}\n".format(runid)
+        err_log += "CanESM hash set to 'Unknown'\n\n" 
+        runid_hash = "Unknown"
+    return runid_hash, err_log
 
 def parse_exptable(exptable):
     """
