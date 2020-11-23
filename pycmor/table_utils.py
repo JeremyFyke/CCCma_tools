@@ -1165,7 +1165,12 @@ def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experimen
     if CanESM_hash is None: 
         # hash hasn't been populated
         CanESM_hash, err_strng = get_model_hash(runid)
-        if CanESM_hash == 'Unknown': err_log += err_strng
+        if CanESM_hash == 'Unknown':
+            err_log += err_strng
+            if production:
+                err_text  = "Failed to extract the model hash for {runid}!\n Halting conversion....\n".format(runid)
+                err_text += "get_model_hash output: {errors}".format(errors=err_strng)
+                raise Exception(err_text)
     else:
         # hash has been populated, so use it instead of retrieving it
         updated_user_tab['CCCma_model_hash'] = CanESM_hash
@@ -1231,12 +1236,39 @@ def get_model_hash(runid, source_location=None, run_user=None, runlog_dir='/home
         return method_hash, method_err_log
 
     def get_hash_from_events_db():
+        """
+            Query the events database file for this run, in the assumed location
+        """
         method_model_hash = None
         method_err_log = ""
-        
+        events_database = "/home/ords/crd/ccrn/{user}/{runid}/{runid}-log.db".format(user=run_user, runid=runid)
+        if os.path.isfile(events_database): 
+            conn = sqlite3.connect(events_database)    
+            cursor = conn.cursor()
+            # query database to select most recent hash
+            db_query = "SELECT CanESM_SHA1 FROM events ORDER BY Date DESC LIMIT 1;"
+            cursor.execute(db_query)
+            sha_entries = cursor.fetchall() 
+            if len(sha_entries) == 1:
+                # should return a single element list with a single element tuple
+                method_hash = sha_entries[0][0]
+                print("Set model hash from most recent event for {runid} in {database}!".format(runid=runid,database=events_database))
+            else:
+                method_error_log  = "Failed to pull most recent event for {runid} from events database".format(runid=runid) 
+                method_error_log += " {database}".format(database=events_database)
+            conn.close()
+        else:
+            method_err_log  = "Failed to find the events database for {runid}".format(runid=runid)
+            method_err_log += " at {assumed_location}! Unable to get model hash.".format(assumed_location=events_database)
         return method_hash, method_err_log
 
     def get_hash_from_runlogs():
+        """
+            Get most recent model hash from the run log files, which are produced from the events database.
+            This method should be a LAST RESORT, especially for conversion running in parallel with the model. 
+            This method and the model running can interfere with each other and result in the conversion failing for
+            the associated table.
+        """
         method_model_hash = None
         method_err_log = ""
         runid_log = os.path.join(runlog_dir,runid,'table')  # path to runlog table
@@ -1253,6 +1285,7 @@ def get_model_hash(runid, source_location=None, run_user=None, runlog_dir='/home
             cells = re.findall('(?<=<TD>).*(?=</TD>)',rows[-1])
             try:
                 method_hash = cells[runlog_sha_cell_ind]
+                print("Set model hash for {runid} from run log file {run_log_file}!".format(runid=runid,run_log_file=runid_log))
             except Exception as exc:
                 method_err_log = "Failed to pull model hash from {}!\n".format(runid_log)
         else:
@@ -1280,12 +1313,12 @@ def get_model_hash(runid, source_location=None, run_user=None, runlog_dir='/home
         err_log += method_errs
 
         # break from loop if a method was successful
-        if runid_hash is None:
+        if runid_hash is None or not runid_hash.strip():
             continue
         else:
             break
 
-    if runid_hash is None:
+    if runid_hash is None or not runid_hash.strip():
         err_log += "Unable to determine the model hash from {}\n".format(runid)
         err_log += "CanESM hash set to 'Unknown'\n\n" 
         runid_hash = "Unknown"
