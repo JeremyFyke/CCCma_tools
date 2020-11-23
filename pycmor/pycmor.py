@@ -98,8 +98,6 @@ if tu.CanESM_hash == "Unknown":
     else:
         hash_retrieval_output += "\nSetting hash to 'Unknown'."
         print(hash_retrieval_output)
-else: 
-    print("Setting model hash to : {}".format(tu.CanESM_hash))
 
 # For each cmor table, parse the associated CCCma variable table and call the conversion scripts.
 print("Beginning conversions on {}".format(" ".join(ctable_list)))
