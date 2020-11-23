@@ -407,7 +407,7 @@ if [ ! -d $hpfx_rnlg_dir ] ; then
     
     # copy in html templates and set permissions so they can be updated
     cp -r ${HPFX_RUNLOG_DIR}/templates/* ${hpfx_rnlg_dir}/ || bail "Failed to copy html templates into $hpfx_rnlg_dir"
-    chmod g+w ${hpfx_rnlg_dir}/*.html
+    chmod -R g+w ${hpfx_rnlg_dir}
 
     # add run entry to hpfx run-list
     echo "$hpfx_rnlst_entry" >> ${HPFX_RUNLOG_DIR}/runlist
