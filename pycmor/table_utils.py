@@ -1162,6 +1162,7 @@ def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experimen
     updated_user_tab['CCCma_parent_runid']  = parent_runid
 
     # get CanESM hash for the associated runid
+    global CanESM_hash
     if CanESM_hash is None: 
         # hash hasn't been populated
         CanESM_hash, err_strng = get_model_hash(runid)
