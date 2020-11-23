@@ -89,7 +89,7 @@ cvars_list = args.cmorvars.split(' ') if args.cmorvars else None
 # Set model hash for this conversion
 print("Setting model hash")
 tu.CanESM_hash, hash_retrieval_errs = tu.get_model_hash(args.runid)
-if tu.CanESH_hash == "Unknown":
+if tu.CanESM_hash == "Unknown":
     hash_retrieval_output = "Unable to retrieve model has information for {}".format(args.runid)
     if args.prod:
         hash_retrieval_output += "\nHash information required for production conversions!"
@@ -98,6 +98,8 @@ if tu.CanESH_hash == "Unknown":
     else:
         hash_retrieval_output += "\nSetting hash to 'Unknown'."
         print(hash_retrieval_output)
+else: 
+    print("Setting model hash to : {}".format(tu.CanESM_hash))
 
 # For each cmor table, parse the associated CCCma variable table and call the conversion scripts.
 print("Beginning conversions on {}".format(" ".join(ctable_list)))
