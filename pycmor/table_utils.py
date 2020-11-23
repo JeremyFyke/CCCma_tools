@@ -1163,19 +1163,8 @@ def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experimen
 
     # get CanESM hash for the associated runid
     global CanESM_hash
-    if CanESM_hash is None: 
-        # hash hasn't been populated
-        CanESM_hash, err_strng = get_model_hash(runid)
-        if CanESM_hash == 'Unknown':
-            err_log += err_strng
-            if production:
-                err_text  = "Failed to extract the model hash for {runid}!\n Halting conversion....\n".format(runid)
-                err_text += "get_model_hash output: {errors}".format(errors=err_strng)
-                raise Exception(err_text)
-    else:
-        # hash has been populated, so use it instead of retrieving it
-        print("Setting model hash to : {}".format(CanESM_hash))
-        updated_user_tab['CCCma_model_hash'] = CanESM_hash
+    print("Setting model hash to : {}".format(CanESM_hash))
+    updated_user_tab['CCCma_model_hash'] = CanESM_hash
 
     # readable strings for the branch time
     updated_user_tab['YMDH_branch_time_in_parent'] = exptbl_brncht_prnt
