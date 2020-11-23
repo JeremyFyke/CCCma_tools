@@ -9,8 +9,8 @@
 
         - a code review is required for this module.. its getting a bit hairy
 """
-
 import sys
+import sqlite3  
 import resource
 import copy
 import json

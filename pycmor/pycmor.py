@@ -30,6 +30,9 @@ import answer_checks as ac
 parser = argparse.ArgumentParser()
 parser.add_argument("-r", "--runid",    type=str,      
                         help="The runid to CMORize")
+parser.add_argument("-u", "--user",     type=str,
+                        help=("What user ID was used to run the simulation. Used to determine model hash." +
+                              " Defaults to the pycmor user."), default=None)
 parser.add_argument("-t", "--ctables",  type=str,    
                         help="A whitespace separated list of the CMOR table(s) to process (e.g. Omon)")
 parser.add_argument("-c", "--cmorvars", type=str, 
@@ -88,7 +91,7 @@ cvars_list = args.cmorvars.split(' ') if args.cmorvars else None
 
 # Set model hash for this conversion
 print("Setting model hash")
-tu.CanESM_hash, hash_retrieval_errs = tu.get_model_hash(args.runid)
+tu.CanESM_hash, hash_retrieval_errs = tu.get_model_hash(args.runid, run_user=args.user)
 if tu.CanESM_hash == "Unknown":
     hash_retrieval_output = "Unable to retrieve model has information for {}".format(args.runid)
     if args.prod:
