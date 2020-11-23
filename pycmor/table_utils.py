@@ -1163,7 +1163,7 @@ def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experimen
 
     # get CanESM hash for the associated runid
     global CanESM_hash
-    print("Setting model hash to : {}".format(CanESM_hash))
+    print("Using meta-data CCCma_model_hash to {}".format(CanESM_hash))
     updated_user_tab['CCCma_model_hash'] = CanESM_hash
 
     # readable strings for the branch time
