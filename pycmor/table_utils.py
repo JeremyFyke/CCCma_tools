@@ -1174,6 +1174,7 @@ def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experimen
                 raise Exception(err_text)
     else:
         # hash has been populated, so use it instead of retrieving it
+        print("Setting model hash to : {}".format(CanESM_hash))
         updated_user_tab['CCCma_model_hash'] = CanESM_hash
 
     # readable strings for the branch time
@@ -1231,7 +1232,7 @@ def get_model_hash(runid, source_location=None, run_user=None, runlog_dir='/home
             method_model_hash = subprocess.check_output(['git','rev-parse','HEAD']).strip()
             print("Set model hash from version in {}".format(source_location))
         except Exception as exc:
-            method_err_log = "Failed to get model hash from {}".format(source_location)
+            method_err_log = "Failed to get model hash from source code at {}".format(source_location)
             method_err_log += "\nError output: {}\n".format(traceback.format_exc())
         os.chdir(cwd)
         return method_model_hash, method_err_log
@@ -1252,7 +1253,7 @@ def get_model_hash(runid, source_location=None, run_user=None, runlog_dir='/home
             sha_entries = cursor.fetchall() 
             if len(sha_entries) == 1:
                 # should return a single element list with a single element tuple
-                method_hash = sha_entries[0][0]
+                method_model_hash = sha_entries[0][0]
                 print("Set model hash from most recent event for {runid} in {database}!".format(runid=runid,database=events_database))
             else:
                 method_error_log  = "Failed to pull most recent event for {runid} from events database".format(runid=runid) 
@@ -1285,7 +1286,7 @@ def get_model_hash(runid, source_location=None, run_user=None, runlog_dir='/home
             # extract CanESM5 hash
             cells = re.findall('(?<=<TD>).*(?=</TD>)',rows[-1])
             try:
-                method_hash = cells[runlog_sha_cell_ind]
+                method_model_hash = cells[runlog_sha_cell_ind]
                 print("Set model hash for {runid} from run log file {run_log_file}!".format(runid=runid,run_log_file=runid_log))
             except Exception as exc:
                 method_err_log = "Failed to pull model hash from {}!\n".format(runid_log)
@@ -1317,6 +1318,7 @@ def get_model_hash(runid, source_location=None, run_user=None, runlog_dir='/home
         if runid_hash is None or not runid_hash.strip():
             continue
         else:
+            print("Setting model hash to {}".format(runid_hash))
             break
 
     if runid_hash is None or not runid_hash.strip():
