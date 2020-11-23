@@ -1232,7 +1232,7 @@ def get_model_hash(runid, source_location=None, run_user=None, runlog_dir='/home
             method_err_log += "\nError output: {}\n".format(traceback.format_exc())
         os.chdir(cwd)
         if method_model_hash is None:
-            print("Failed to set model has from its source code")
+            print("Failed to set model hash from its source code")
         return method_model_hash, method_err_log
 
     def get_hash_from_events_db():
@@ -1261,7 +1261,7 @@ def get_model_hash(runid, source_location=None, run_user=None, runlog_dir='/home
             method_err_log  = "Failed to find the events database for {runid}".format(runid=runid)
             method_err_log += " at {assumed_location}! Unable to get model hash.".format(assumed_location=events_database)
         if method_model_hash is None:
-            print("Failed to set model has from the events database")
+            print("Failed to set model hash from the events database")
         return method_model_hash, method_err_log
 
     def get_hash_from_runlogs():
