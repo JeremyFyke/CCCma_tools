@@ -43,6 +43,9 @@ for ctab in $ctablist; do
   [[ $varslist ]] || varslist=$(ls -1)
 
   for var in $varslist; do
+      #touch the flag
+      touch $dircmip6/.concatenating_${runid}_${ctab}_${var}
+
     ##if [[ -z $varslist || " $varslist " =~ " $var " ]]; then
       vers=$(ls -1 $dircmip6/$ctab/$var/gn|tail -1)
       cd $dircmip6/$ctab/$var/gn/$vers
@@ -137,7 +140,8 @@ for ctab in $ctablist; do
         #make sure all files have same time stamp pattern
         if [[ ${date1}-${date2} != ${year1}${mdh1}-${year2}${mdh2} ]]; then
           echo ">>> ERROR: $fnam doesn't contain full year data of ${year1}${mdh1}-${year2}${mdh2}"
-          exit
+          rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+          break
         fi
 
         #check the continuity and submit patch job if some year is missing
@@ -146,7 +150,8 @@ for ctab in $ctablist; do
             echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
             echo "$dircmip6/$ctab/$var/gn/$vers "
             ls -l ${fnamtype}*.nc
-            exit
+            rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+            break
           elif [[ $date3 -lt $date1 ]]; then
             year3=$(echo $date3|cut -c1-4)
             #while [[ $year3 -lt $year1 ]]; do
@@ -159,7 +164,7 @@ for ctab in $ctablist; do
             #echo ">>> ERROR: chunk ${date3}-${date1} is missing at: "
             #echo "$dircmip6/$ctab/$var/gn/$vers \n"
             #ls -l ${fnamtype}*.nc
-            #exit
+            #break
           fi
         fi
         # date3 is next file should have
@@ -173,13 +178,13 @@ for ctab in $ctablist; do
 
       #-----------------------------------------
 
-      yrbeg=$(ls ${fnamtype}*.nc|head -1|cut -d_ -f7|cut -d\- -f1|cut -c1-4)
+      yrbeg=$(ls -1 ${fnamtype}*.nc|head -1|cut -d_ -f7|cut -d\- -f1|cut -c1-4)
       if [[ $yrbeg -le $start_year ]]; then
         ### in case of a run extended, a new range of start_time:stpo_time has been specified in the cmip6_experiment.txt
         ### user asked to concatenate the new chunk of data only
         yrbeg=$start_year
       fi
-      yrend=$(ls ${fnamtype}*.nc|tail -1|cut -d_ -f7|cut -d\- -f2|cut -c1-4)
+      yrend=$(ls -1 ${fnamtype}*.nc|tail -1|cut -d_ -f7|cut -d\- -f2|cut -c1-4)
       if [[ ${mdh2} == *01010000 ]]; then
         yrend=$((yrend-1)) 
       fi
@@ -187,8 +192,9 @@ for ctab in $ctablist; do
 
       if [[ $yrbeg -gt $start_year || $yrend -ne $stop_year ]]; then
         echo " ******** Some file is missing from $start_year to $stop_year:"
-        ls -1 ${fnamtype}*.nc
-        exit
+        ls -l ${fnamtype}*.nc
+        rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+        break
       fi
 
       # following 3D Omon and daily variables are concatenated into 10 years chunks 
@@ -298,7 +304,8 @@ for ctab in $ctablist; do
             if [[ ${date1}-${date2} != ${year1}${mdh1}-${year2}${mdh2} ]]; then
               echo ">>> ERROR: $fnam doesn't contain full year data"
               echo "$dircmip6/$ctab/$var/gn/$vers/$fname \n"
-              exit
+              rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+              break
             fi
 
             if [[ -n $date3 ]]; then
@@ -306,12 +313,14 @@ for ctab in $ctablist; do
                 echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
                 echo "$dircmip6/$ctab/$var/gn/$vers \n"
                 ls -l ${fnamtype}*.nc
-                exit
+                rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+                break
               elif [[ $date3 -lt $date1 ]]; then
                 echo ">>> ERROR: chunk ${date3}-${date1} is missing at: "
                 echo "$dircmip6/$ctab/$var/gn/$vers \n"
                 ls -l ${fnamtype}*.nc
-                exit
+								rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+                break
               fi
             fi
 
@@ -332,15 +341,13 @@ for ctab in $ctablist; do
           if [[ $outsize -le $maxsize ]]; then #concatenate
             echo "Concatenating ... $dircmip6/$ctab/$var/gn/$vers/$outfnam"
 
-            #touch the flag
-            touch $dircmip6/.concatenating_${runid}_${ctab}_${var}
-
             #echo  ${fnamlist} $outfnam 
             ncrcat -h ${fnamlist} $outfnam && rm -f $fnamlist
           else
             echo ">>> ERROR: the total size of output file $outsize is larger than $maxsize "
             echo ">>> Check files in ... $dircmip6/$ctab/$var"
-            exit
+						rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+            break
           fi
         fi
 
