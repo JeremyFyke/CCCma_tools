@@ -91,25 +91,16 @@ cvars_list = args.cmorvars.split(' ') if args.cmorvars else None
 
 # Set model hash for this conversion
 print("Setting model hash")
-tu.CanESM_hash, hash_retrieval_errs = tu.get_model_hash(args.runid, run_user=args.user)
-if tu.CanESM_hash == "Unknown":
-    hash_retrieval_output = "Unable to retrieve model has information for {}".format(args.runid)
-    if args.prod:
-        hash_retrieval_output += "\nHash information required for production conversions!"
-        hash_retrieval_output += "\nError output: {}".format(hash_retrieval_errs)
-        raise Exception(hash_retrieval_output)
-    else:
-        hash_retrieval_output += "\nSetting hash to 'Unknown'."
-        print(hash_retrieval_output)
+model_hash = tu.get_model_hash(args.runid, run_user=args.user, production=args.prod)
 
 # For each cmor table, parse the associated CCCma variable table and call the conversion scripts.
 print("Beginning conversions on {}".format(" ".join(ctable_list)))
 for tab in ctable_list:
     print("Processing CMOR table: {}".format(tab))
     try: 
-        tu.convert_table(args.runid, tab, args.vtabdir, args.chunk,cvars_list, args.nemo_mesh_file, 
-                            use_cmorvar_logfile=args.use_cmorvar_logs, check_deltas=args.check_deltas,
-                            test_compliance=args.test_compliance, production=args.prod,
+        tu.convert_table(args.runid, tab, args.vtabdir, args.chunk,cvars_list, model_hash=model_hash, 
+                            nemo_mesh_mask_file= args.nemo_mesh_file, use_cmorvar_logfile=args.use_cmorvar_logs, 
+                            check_deltas=args.check_deltas, test_compliance=args.test_compliance, production=args.prod,
                             outpath=args.outpath, default_version=args.default_version, new_version=args.new_version,
                             no_exclusions=args.no_exclusions,exptable=args.exptable)
         print("Completed CMOR table: {}".format(tab))
