@@ -1297,7 +1297,7 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
             except IndexError as exc:
                 print("Failed to pull model hash from its run log table!")
         else:
-            print("The runlog file {} does not exist!".format(runid_runlog))
+            print("The runlog file {} does not exist!".format(runid_log))
         if _model_hash is None:
             print("Failed to set model hash from its run log table")
         else:
