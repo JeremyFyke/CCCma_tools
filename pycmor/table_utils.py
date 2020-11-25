@@ -1228,18 +1228,18 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
             Query the source repo
         """
         _model_hash = None
-        print("Attempting to set model hash by querying {}".format(source_location))
+        print("\tAttempting to set model hash by querying {}".format(source_location))
         if os.path.exists(source_location):
             try: 
                 _model_hash = subprocess.check_output(['git','--git-dir','{}/.git'.format(source_location),'rev-parse','HEAD']).strip()
-                print("Set model hash to {}".format(_model_hash))
+                print("\tSet model hash to {}".format(_model_hash))
             except subprocess.CalledProcessError:
-                print('Failed to query {} for the model hash! Command output'.format(source_location))
-                print('{}'.format(traceback.format_exc()))
+                print('\tFailed to query {} for the model hash! Command output'.format(source_location))
+                print('\t{}'.format(traceback.format_exc()))
         else:
-            print("The given source location, {}, does not exist.".format(source_location))
+            print("\tThe given source location, {}, does not exist.".format(source_location))
         if _model_hash is None:
-            print("Failed to set model hash from its source code")
+            print("\tFailed to set model hash from its source code")
         else:
             _model_hash = _model_hash.strip()
         return _model_hash
@@ -1249,7 +1249,7 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
             Query the events database file for this run, in the assumed location
         """
         _model_hash = None
-        print("Attempting to set model hash by querying its events database {}".format(events_database))
+        print("\tAttempting to set model hash by querying its events database {}".format(events_database))
         if os.path.isfile(events_database): 
             conn = sqlite3.connect(events_database)    
             cursor = conn.cursor()
@@ -1260,15 +1260,15 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
             if len(sha_entries) == 1:
                 # should return a single element list with a single element tuple
                 _model_hash = sha_entries[0][0]
-                print("Set model hash to {}".format(_model_hash))
+                print("\tSet model hash to {}".format(_model_hash))
             else:
-                print("Failed to pull most recent event for {runid} from events database".format(runid=runid))
-                print("{database}".format(database=events_database))
+                print("\tFailed to pull most recent event for {runid} from events database".format(runid=runid))
+                print("\t{database}".format(database=events_database))
             conn.close()
         else:
-            print("The given events database, {}, does not exist.".format(events_database))
+            print("\tThe given events database, {}, does not exist.".format(events_database))
         if _model_hash is None:
-            print("Failed to set model hash from its events database")
+            print("\tFailed to set model hash from its events database")
         else:
             _model_hash = _model_hash.strip()
         return _model_hash
@@ -1281,7 +1281,7 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
         _model_hash = None
         runid_log = os.path.join(runlog_dir,runid,'table')  # path to runlog table
         runlog_sha_cell_ind = 3                             # column of runlog table containing hash string
-        print("Attempting to set model hash by querying run log table {}".format(runid_log))
+        print("\tAttempting to set model hash by querying run log table {}".format(runid_log))
         # make sure log file actually exists
         if os.path.isfile(runid_log):
             # extract rows from runlog table
@@ -1293,13 +1293,13 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
             cells = re.findall('(?<=<TD>).*(?=</TD>)',rows[-1])
             try:
                 _model_hash = cells[runlog_sha_cell_ind]
-                print("Set model hash to {}".format(_model_hash))
+                print("\tSet model hash to {}".format(_model_hash))
             except IndexError as exc:
-                print("Failed to pull model hash from its run log table!")
+                print("\tFailed to pull model hash from its run log table!")
         else:
-            print("The runlog file {} does not exist!".format(runid_log))
+            print("\tThe runlog file {} does not exist!".format(runid_log))
         if _model_hash is None:
-            print("Failed to set model hash from its run log table")
+            print("\tFailed to set model hash from its run log table")
         else:
             _model_hash = _model_hash.strip()
         return _model_hash
@@ -1334,9 +1334,9 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
         try:
             model_hash = func() 
         except Exception:
-            print("An unexpected exception occurred when trying to get the model hash")
-            print("using internal method {}! ".format(func.__name__))
-            print("Error output:\n{} \n Trying other methods...".format(traceback.format_exc()))
+            print("\tAn unexpected exception occurred when trying to get the model hash")
+            print("\tusing internal method {}! ".format(func.__name__))
+            print("\tError output:\n\t{} \n\t Trying other methods...".format(traceback.format_exc()))
 
         # break from loop if a method was successful
         if (model_hash is None) or (not model_hash):
@@ -1345,13 +1345,13 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
             break
 
     if (model_hash is None) or (not model_hash):
-        print("Unable to determine the model hash for {}".format(runid))
+        print("\tUnable to determine the model hash for {}".format(runid))
         if production:
             # production conversions need this meta data!
             except_str = "Model hash information required for production conversions!"
             raise Exception(except_str)
         else:
-            print("CanESM hash set to 'Unknown'")
+            print("\tCanESM hash set to 'Unknown'")
             model_hash = "Unknown"
     return model_hash
 
