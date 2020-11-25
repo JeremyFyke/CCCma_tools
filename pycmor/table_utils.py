@@ -1240,7 +1240,9 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
             print("The given source location, {}, does not exist.".format(source_location))
         if _model_hash is None:
             print("Failed to set model hash from its source code")
-        return _model_hash.strip()
+        else:
+            _model_hash = _model_hash.strip()
+        return _model_hash
 
     def _get_hash_from_events_db():
         """
@@ -1267,7 +1269,9 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
             print("The given events database, {}, does not exist.".format(events_database))
         if _model_hash is None:
             print("Failed to set model hash from its events database")
-        return _model_hash.strip()
+        else:
+            _model_hash = _model_hash.strip()
+        return _model_hash
 
     def _get_hash_from_runlogs():
         """
@@ -1296,7 +1300,9 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
             print("The runlog file {} does not exist!".format(runid_runlog))
         if _model_hash is None:
             print("Failed to set model hash from its run log table")
-        return _model_hash.strip()
+        else:
+            _model_hash = _model_hash.strip()
+        return _model_hash
 
     #====================
     # Initiate parameters
