@@ -1074,7 +1074,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     # Store the model hash for the run being converted, if known
     #===========================================================
     # Note: this is a CCCma specific field
-    print("Using meta-data CCCma_model_hash to {}".format(model_hash))
+    print("Setting meta-data CCCma_model_hash to {}".format(model_hash))
     updated_user_tab['CCCma_model_hash'] = model_hash
 
     #=========================
