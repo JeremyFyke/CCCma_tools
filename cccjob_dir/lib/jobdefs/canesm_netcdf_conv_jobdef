@@ -6,7 +6,7 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid="runid"; year="yyyy"; year_rtdiag_start="yyyy"; month_rtdiag_start="mm"; crawork="crawork";
+ runid="runid"; year="yyyy"; start="yyyy:mm"; stop="yyyy:mm"; crawork="crawork";
 
  # pycmor settings
  ncconv_cmmt=""; pycmor_env="py2_cmor_v1"; 
@@ -35,6 +35,14 @@ jobname=netcdf-conv; time=$stime ; memory=$memory1
 cat > Execute_Script <<'end_of_script'
 
 # CSS, Aug 2019
+
+# derive chunk dates from $start and $stop
+start_year=`echo $start | cut -f1 -d':'`
+start_month=`echo $start | cut -f2 -d':'`
+stop_year=`echo $stop | cut -f1 -d':'`
+stop_month=`echo $stop | cut -f2 -d':'`
+
+chunk=${start_year}${start_month}_${stop_year}${stop_month}
 
 # source script
 . ${CCRNSRC}/CanESM/CanDIAG/diag4/ncconv.sh
