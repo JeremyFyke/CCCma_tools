@@ -1325,7 +1325,7 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
         if ("CCRNSRC" in os.environ) and (not os.environ['CCRNSRC'] == "/home/scrd101"):
             events_database = os.path.join(os.getenv('CCRNSRC'),'..','{runid}-log.db'.format(runid=runid)) 
         else:
-            events_database = _source_location_template.format(runid=runid, user=run_user)
+            events_database = _run_event_database_template.format(runid=runid, user=run_user)
 
     #==============
     # Get the Hash!
