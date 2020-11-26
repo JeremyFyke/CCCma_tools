@@ -30,6 +30,9 @@ import answer_checks as ac
 parser = argparse.ArgumentParser()
 parser.add_argument("-r", "--runid",    type=str,      
                         help="The runid to CMORize")
+parser.add_argument("-u", "--user",     type=str,
+                        help=("What user ID was used to run the simulation. Used to determine model hash." +
+                              " Defaults to the pycmor user."), default=None)
 parser.add_argument("-t", "--ctables",  type=str,    
                         help="A whitespace separated list of the CMOR table(s) to process (e.g. Omon)")
 parser.add_argument("-c", "--cmorvars", type=str, 
@@ -86,14 +89,18 @@ if args.prod:
 ctable_list = args.ctables.split(' ')
 cvars_list = args.cmorvars.split(' ') if args.cmorvars else None
 
+# Set model hash for this conversion
+print("Setting model hash")
+model_hash = tu.get_model_hash(args.runid, run_user=args.user, production=args.prod)
+
 # For each cmor table, parse the associated CCCma variable table and call the conversion scripts.
 print("Beginning conversions on {}".format(" ".join(ctable_list)))
 for tab in ctable_list:
     print("Processing CMOR table: {}".format(tab))
     try: 
-        tu.convert_table(args.runid, tab, args.vtabdir, args.chunk,cvars_list, args.nemo_mesh_file, 
-                            use_cmorvar_logfile=args.use_cmorvar_logs, check_deltas=args.check_deltas,
-                            test_compliance=args.test_compliance, production=args.prod,
+        tu.convert_table(runid=args.runid, cmor_table=tab, vtabdir=args.vtabdir, chunk=args.chunk, cmorvars=cvars_list, model_hash=model_hash, 
+                            nemo_mesh_mask_file= args.nemo_mesh_file, use_cmorvar_logfile=args.use_cmorvar_logs, 
+                            check_deltas=args.check_deltas, test_compliance=args.test_compliance, production=args.prod,
                             outpath=args.outpath, default_version=args.default_version, new_version=args.new_version,
                             no_exclusions=args.no_exclusions,exptable=args.exptable)
         print("Completed CMOR table: {}".format(tab))

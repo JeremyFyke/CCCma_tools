@@ -9,8 +9,8 @@
 
         - a code review is required for this module.. its getting a bit hairy
 """
-
 import sys
+import sqlite3  
 import resource
 import copy
 import json
@@ -22,6 +22,7 @@ import amor
 import shutil
 import traceback
 import subprocess
+import getpass
 import datetime
 import cftime
 import itertools
@@ -32,6 +33,11 @@ import answer_checks as ac
 import pandas as pd
 import pycmor_to_deprecate
 import multiprocessing
+
+# specific deployment specific locations
+_source_location_template = "/home/ords/crd/ccrn/{user}/{runid}/code/CanESM"        # gets overwritten if CCRNSRC is populated
+_run_event_database_template = "/home/ords/crd/ccrn/{user}/{runid}/{runid}-log.db"  # gets overwritten if CCRNSRC is populated
+_default_runlog_dir = '/home/scrd104/public_html/canesm-run-logs' 
 
 user_req_vars_in_tables = []    # list of user requested vars that were found in requested CMOR tables
 var_hashes = {}                 # dictionary to store the new variable hashes, if produced
@@ -76,7 +82,7 @@ def mkclean_dir(dirpth):
     # make new dir
     os.makedirs(dirpth)
 
-def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_mask_file=None,
+def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorvars=None, nemo_mesh_mask_file=None,
                     use_cmorvar_logfile=False, check_deltas=False, test_compliance=False, production=False, outpath='output', 
                     no_exclusions=False, default_version='version', new_version='updated_version',
                     retracted_basefile='cmip6_experiments/retracted_vars.json',retracted_addfiles=None,
@@ -103,6 +109,8 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
             path to directory containing the variable tables
         chunk : str
             time chunk identifier - accepts ``yyyy_yyyy`` or ``yyyymm_yyyymm`` format 
+        model_hash : str **optional**
+            source code hash for the runid in question. Defaults to "Unknown"
         cmorvars : list **optional**
             list of cmor variable names to process. Defaults to ``None``.
         nemo_mesh_mask_file : str **optional**
@@ -524,7 +532,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, cmorvars=None, nemo_mesh_ma
         # In production mode, the default version might need to be overridden
         if production:
             var_version = set_var_version( var, cmor_table, expdict[runid], retracted_df, default_version, new_version )
-        user_f, setusertab_err = create_user_table(runid, row, conv_realm,
+        user_f, setusertab_err = create_user_table(runid, row, conv_realm, model_hash=model_hash,
                                         expdict=expdict, outpath=outpath, version=var_version,
                                         production=production)
         pycmor_logfile.write(setusertab_err)
@@ -904,7 +912,7 @@ def access_file(fn, logfile=None):
     else:
         return 0
 
-def create_user_table(runid, vardat, realm, user_f_template='cccma_user_input.json', CMIP6_CV_loc='CMIP6_CVs',
+def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_template='cccma_user_input.json', CMIP6_CV_loc='CMIP6_CVs',
                         expdict=None, outpath='output', version='version', production=False):
     """
         Using the variable table, experiment table, and the CMIP6 source id CV, create custom
@@ -919,6 +927,8 @@ def create_user_table(runid, vardat, realm, user_f_template='cccma_user_input.js
                 (should come from variable table)
             realm : str
                 realm for which to extract grid info to store in the user table
+            model_hash : str **optional**
+                source code hash for the runid in question. Defaults to "Unknown"
             user_f_template : str **optional**
                 default file used as template for the user table (information
                 from exp and var tables will be used to modify some of these
@@ -972,7 +982,8 @@ def create_user_table(runid, vardat, realm, user_f_template='cccma_user_input.js
 
     # replace with pertinent experiment info
     source_id_f = os.path.join(CMIP6_CV_loc,"CMIP6_source_id.json")
-    user_tab, setexp_err = set_exp_info(user_tab, runid, realm, expdict=expdict, source_id_f=source_id_f, production=production)
+    user_tab, setexp_err = set_exp_info(user_tab, runid, realm, model_hash=model_hash, 
+                                        expdict=expdict, source_id_f=source_id_f, production=production)
     err_log += setexp_err
 
     # log pycmor hash
@@ -998,7 +1009,7 @@ def create_user_table(runid, vardat, realm, user_f_template='cccma_user_input.js
 
     return user_f_output, err_log
 
-def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experiments/cmip6_experiment.txt',
+def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exptable='cmip6_experiments/cmip6_experiment.txt',
                     source_id_f="CMIP6_CVs/CMIP6_source_id.json", production=False):
     """
         Take in an existing user table and replace values with information defined in experiment table
@@ -1011,6 +1022,8 @@ def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experimen
                 runid for the experiment that produced the data
             realm : str
                 the realm for which to extract grid information for (eg: ``ocean``, ``atmos``) 
+            model_hash : str **optional**
+                the source code hash for the runid in question
             expdict : dict
                 dictionary containing information on various experiments
             exptable : str
@@ -1056,6 +1069,13 @@ def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experimen
     # init error log and updated user table
     err_log = ""
     updated_user_tab = user_tab.copy()
+
+    #===========================================================
+    # Store the model hash for the run being converted, if known
+    #===========================================================
+    # Note: this is a CCCma specific field
+    print("Setting meta-data CCCma_model_hash to {}".format(model_hash))
+    updated_user_tab['CCCma_model_hash'] = model_hash
 
     #=========================
     # extract experiment info
@@ -1152,17 +1172,12 @@ def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experimen
     updated_user_tab['grid']                = grid
     updated_user_tab['nominal_resolution']  = source_comp_info['native_nominal_resolution']
 
-    #===========================
-    # add CCCma specific fields
-    #===========================
+    #====================================================================
+    # add some additional CCCma specific fields from the experiment table
+    #====================================================================
     # runid and parent runid
     updated_user_tab['CCCma_runid']         = runid
     updated_user_tab['CCCma_parent_runid']  = parent_runid
-
-    # latest CanESM hash for the associated runid
-    CanESM_hash, err_strng = get_latest_model_hash(runid)
-    if CanESM_hash == 'Unknown': err_log += err_strng
-    updated_user_tab['CCCma_model_hash'] = CanESM_hash
 
     # readable strings for the branch time
     updated_user_tab['YMDH_branch_time_in_parent'] = exptbl_brncht_prnt
@@ -1170,49 +1185,175 @@ def set_exp_info(user_tab, runid, realm, expdict=None, exptable='cmip6_experimen
 
     return updated_user_tab, err_log
 
-def get_latest_model_hash(runid, runlog_dir='/home/scrd104/public_html/canesm-run-logs'):
+def get_model_hash(runid, source_location=None, run_user=None, events_database=None, 
+                    runlog_dir=_default_runlog_dir, production=False):
     """
-        Search for runid in the canesm run log directory, and retrieve its latest model hash
+        Attempt to populate the model hash for the run being converted, going through a series of
+        internal methods:
+        1. _get_hash_from_source()
+        2. _get_hash_from_events_db()
+        3. _get_hash_from_runlogs()
 
         Parameters
         ----------
             runid : str
                 runid of interest 
-            runlog_dir : str **optiona**
-                dictory containing the runlogs.  Defaults to
+            source_location : str **optional**
+                directory containing the source code for the CanESM run. If None, ``get_model_hash``
+                constructs it from ``CCRNSRC`` or the _source_location_template module variable
+            run_user : str **optional**
+                user account that is running the model. If None, assumes the user running the conversion
+                is the user account who ran the model.
+            events_database : str **optional**
+                sqlite file that contains a log of the "events" that a run went through, throughout the running
+                process. If None, ``get_model_hash`` constructs it from ``CCRNSRC`` or the _run_event_database_template
+                module variable.
+            runlog_dir : str **optional**
+                dictory containing the runlogs. Defaults to
                 ``/home/scrd104/public_html/canesm-run-logs``
+            production : bool **optional**
+                if True, means this is a production conversion and will cause ``get_model_hash`` to 
+                throw an exception if it can't find the given runid's hash information
 
         Returns
         -------
-            CanESM5_hash : str
-                the model hash (from https://gitlab.science.gc.ca/CanESM/CanESM5)
-                associated with the latest ``CanESM`` version used for the desired runid.
-            err_log : str
-                error string if unable to find the model hash for desired runid.
-
+            model_hash : str
+                the model hash associated with the latest version used for the desired runid.
     """
-    # define necessary params
-    CanESM_sha_cell_ind = 3     # index of CanESM5 hash column
-    err_log = ""
+    #========================
+    # Define internal methods
+    #========================
+    def _get_hash_from_source():
+        """
+            Query the source repo
+        """
+        _model_hash = None
+        print("\tAttempting to set model hash by querying {}".format(source_location))
+        if os.path.exists(source_location):
+            try: 
+                _model_hash = subprocess.check_output(['git','--git-dir','{}/.git'.format(source_location),'rev-parse','HEAD']).strip()
+                print("\tSet model hash to {}".format(_model_hash))
+            except subprocess.CalledProcessError:
+                print('\tFailed to query {} for the model hash! Command output'.format(source_location))
+                print('\t{}'.format(traceback.format_exc()))
+        else:
+            print("\tThe given source location, {}, does not exist.".format(source_location))
+        if _model_hash is None:
+            print("\tFailed to set model hash from its source code")
+        else:
+            _model_hash = _model_hash.strip()
+        return _model_hash
 
-    # set model log file
-    runid_log = os.path.join(runlog_dir,runid,'table')
+    def _get_hash_from_events_db():
+        """
+            Query the events database file for this run, in the assumed location
+        """
+        _model_hash = None
+        print("\tAttempting to set model hash by querying its events database {}".format(events_database))
+        if os.path.isfile(events_database): 
+            conn = sqlite3.connect(events_database)    
+            cursor = conn.cursor()
+            # query database to select most recent hash
+            db_query = "SELECT CanESM_SHA1 FROM events ORDER BY Date DESC LIMIT 1;"
+            cursor.execute(db_query)
+            sha_entries = cursor.fetchall() 
+            if len(sha_entries) == 1:
+                # should return a single element list with a single element tuple
+                _model_hash = sha_entries[0][0]
+                print("\tSet model hash to {}".format(_model_hash))
+            else:
+                print("\tFailed to pull most recent event for {runid} from events database".format(runid=runid))
+                print("\t{database}".format(database=events_database))
+            conn.close()
+        else:
+            print("\tThe given events database, {}, does not exist.".format(events_database))
+        if _model_hash is None:
+            print("\tFailed to set model hash from its events database")
+        else:
+            _model_hash = _model_hash.strip()
+        return _model_hash
 
-    # make sure log file actually exists
-    if os.path.isfile(runid_log):
-        # extract rows from runlog table
-        with open(runid_log,'r') as f:
-            log_txt = f.read()
-        rows = re.findall('<TR>.*?</TR>',log_txt,re.DOTALL)
+    def _get_hash_from_runlogs():
+        """
+            Query the runlog files. This is used as a last resort, as it can result in conversion
+            failures if any other process is working on these text files.
+        """
+        _model_hash = None
+        runid_log = os.path.join(runlog_dir,runid,'table')  # path to runlog table
+        runlog_sha_cell_ind = 3                             # column of runlog table containing hash string
+        print("\tAttempting to set model hash by querying run log table {}".format(runid_log))
+        # make sure log file actually exists
+        if os.path.isfile(runid_log):
+            # extract rows from runlog table
+            with open(runid_log,'r') as f:
+                log_txt = f.read()
+            rows = re.findall('<TR>.*?</TR>',log_txt,re.DOTALL)
 
-        # extract CanESM5 hash
-        cells           = re.findall('(?<=<TD>).*(?=</TD>)',rows[-1])
-        CanESM5_hash    = cells[CanESM_sha_cell_ind]
-    else:
-        err_log     += "run log for {} cannot be found in {}\n".format(runid,runlog_dir)
-        err_log     += "CanESM5 hash set to 'Unknown'\n\n"
-        CanESM5_hash = 'Unknown'
-    return CanESM5_hash, err_log
+            # extract CanESM5 hash
+            cells = re.findall('(?<=<TD>).*(?=</TD>)',rows[-1])
+            try:
+                _model_hash = cells[runlog_sha_cell_ind]
+                print("\tSet model hash to {}".format(_model_hash))
+            except IndexError as exc:
+                print("\tFailed to pull model hash from its run log table!")
+        else:
+            print("\tThe runlog file {} does not exist!".format(runid_log))
+        if _model_hash is None:
+            print("\tFailed to set model hash from its run log table")
+        else:
+            _model_hash = _model_hash.strip()
+        return _model_hash
+
+    #====================
+    # Initiate parameters
+    #====================
+    model_hash = None
+    methods = [ _get_hash_from_source, 
+                _get_hash_from_events_db, 
+                _get_hash_from_runlogs ]
+
+    if run_user is None:
+        run_user = getpass.getuser() 
+    if source_location is None:
+        # need to avoid the deprecated "standard" environment
+        if ("CCRNSRC" in os.environ) and (not os.environ['CCRNSRC'] == "/home/scrd101"):
+            source_location = os.path.join(os.getenv('CCRNSRC'),'CanESM') 
+        else:
+            source_location = _source_location_template.format(runid=runid, user=run_user)
+    if events_database is None:
+        # need to avoid the deprecated "standard" environment
+        if ("CCRNSRC" in os.environ) and (not os.environ['CCRNSRC'] == "/home/scrd101"):
+            events_database = os.path.join(os.getenv('CCRNSRC'),'..','{runid}-log.db'.format(runid=runid)) 
+        else:
+            events_database = _run_event_database_template.format(runid=runid, user=run_user)
+
+    #==============
+    # Get the Hash!
+    #==============
+    for func in methods:
+        try:
+            model_hash = func() 
+        except Exception:
+            print("\tAn unexpected exception occurred when trying to get the model hash")
+            print("\tusing internal method {}! ".format(func.__name__))
+            print("\tError output:\n\t{} \n\t Trying other methods...".format(traceback.format_exc()))
+
+        # break from loop if a method was successful
+        if (model_hash is None) or (not model_hash):
+            continue
+        else:
+            break
+
+    if (model_hash is None) or (not model_hash):
+        print("\tUnable to determine the model hash for {}".format(runid))
+        if production:
+            # production conversions need this meta data!
+            except_str = "Model hash information required for production conversions!"
+            raise Exception(except_str)
+        else:
+            print("\tCanESM hash set to 'Unknown'")
+            model_hash = "Unknown"
+    return model_hash
 
 def parse_exptable(exptable):
     """
