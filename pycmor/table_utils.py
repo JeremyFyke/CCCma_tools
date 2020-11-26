@@ -35,8 +35,8 @@ import pycmor_to_deprecate
 import multiprocessing
 
 # specific deployment specific locations
-_source_location_template = "/home/ords/crd/ccrn/{user}/{runid}/code/CanESM"        # gets overrided if CCRNSRC is populated
-_run_event_database_template = "/home/ords/crd/ccrn/{user}/{runid}/{runid}-log.db"  # gets overrided if CCRNSRC is populated
+_source_location_template = "/home/ords/crd/ccrn/{user}/{runid}/code/CanESM"        # gets overwritten if CCRNSRC is populated
+_run_event_database_template = "/home/ords/crd/ccrn/{user}/{runid}/{runid}-log.db"  # gets overwritten if CCRNSRC is populated
 _default_runlog_dir = '/home/scrd104/public_html/canesm-run-logs' 
 
 user_req_vars_in_tables = []    # list of user requested vars that were found in requested CMOR tables
