@@ -319,7 +319,7 @@ for ctab in $ctablist; do
                 echo ">>> ERROR: chunk ${date3}-${date1} is missing at: "
                 echo "$dircmip6/$ctab/$var/gn/$vers \n"
                 ls -l ${fnamtype}*.nc
-								rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+                rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
                 break
               fi
             fi
@@ -346,7 +346,7 @@ for ctab in $ctablist; do
           else
             echo ">>> ERROR: the total size of output file $outsize is larger than $maxsize "
             echo ">>> Check files in ... $dircmip6/$ctab/$var"
-						rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+            rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
             break
           fi
         fi
