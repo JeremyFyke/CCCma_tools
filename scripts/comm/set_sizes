@@ -193,11 +193,11 @@ def prepare_output_vars_gem(input_namelists : dict) -> dict:
     output_vars['ilg'] = int(input_vars['Grd_ni'])
 
     # number of levels
-    output_vars['ilev'] = len(input_vars['hyb'])
+    output_vars['ilev'] = num_elements(input_vars['hyb'])
 
     # number of advected tracers taking care not to include tracers not included in cccma physics
     gem_adv_tracers_to_exclude = ['HU']
-    output_vars['ntraca'] = len(input_vars['adv_Tr3d_name_S'])
+    output_vars['ntraca'] = num_elements(input_vars['adv_Tr3d_name_S'])
     for var in gem_adv_tracers_to_exclude:
         if var in input_vars['adv_Tr3d_name_S']:
             print("Ignoring gem specific tracer {var}".format(var=var))
@@ -205,7 +205,7 @@ def prepare_output_vars_gem(input_namelists : dict) -> dict:
 
     # number of non-advected tracers
     gem_nadv_tracers_to_exclude = []
-    output_vars['ntracna'] = len(input_vars['nadv_Tr3d_name_S'])
+    output_vars['ntracna'] = num_elements(input_vars['nadv_Tr3d_name_S'])
     for var in gem_adv_tracers_to_exclude:
         if var in input_vars['nadv_Tr3d_name_S']:
             print("Ignoring gem specific tracer {var}".format(var=var))
@@ -215,15 +215,33 @@ def prepare_output_vars_gem(input_namelists : dict) -> dict:
     output_vars['ntrac'] = output_vars['ntraca'] + output_vars['ntracna']
 
     # number of land tile types
-    output_vars['ntld'] = len(input_vars['tile_ilt_S'])
+    output_vars['ntld'] = num_elements(input_vars['tile_ilt_S'])
 
     # number of lake tile types
-    output_vars['ntlk'] = len(input_vars['tile_ikt_S'])
+    output_vars['ntlk'] = num_elements(input_vars['tile_ikt_S'])
 
     # number of ocean tile types
-    output_vars['ntwt'] = len(input_vars['tile_iwt_S'])
+    output_vars['ntwt'] = num_elements(input_vars['tile_iwt_S'])
     return output_vars
 
+def num_elements(field):
+    """
+        Take in a field and determine number of elements, accounting 
+        for the fact that unless the namelist variable, read in
+        via f90nml, has more than one element, it WONT be read in as a list,
+        making ``len()`` unusable.
+    """
+    if isinstance(field, list):
+        _num_elements = len(field)
+    elif isinstance(field, str):
+        if not field.strip():
+            # empty string
+            _num_elements = 0
+        else:
+            _num_elements = 1
+    else:
+        _num_elements = 1
+    return _num_elements
 
 def create_output_file(output_vars : dict, output_file : str, macro_prefix : str="_PAR_"):
     """
