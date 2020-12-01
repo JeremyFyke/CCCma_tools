@@ -11,5 +11,5 @@
 
 git checkout $@
 git submodule update --recursive --checkout # At least start in a consistent place with the super repo
-git submodule foreach --recursive "git checkout $@ || :" 
+git submodule foreach --recursive "git checkout $* || :" 
 

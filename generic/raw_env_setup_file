@@ -1,6 +1,6 @@
 # "raw_env_setup_file" 
 
-CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code_20201005; export CANDIAG_REF_PATH
+CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/CanESM-REFLIBS_20201021/CanDIAG; export CANDIAG_REF_PATH
 PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:${PATH} ; export PATH
 
 HOSTID=`hostname | cut -d'.' -f1 `
@@ -9,21 +9,13 @@ HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
 export HOSTID
 if [ -n "${HOSTID}" ] ; then
   case ${HOSTID} in
-         mom*) if [ -s "/fs/xc1lustre1/eccc/crd/." ] ; then
-                . $CCRNSRC/generic/hare_linux_setup_profile
-               elif [ -s "/fs/xc2lustre1/eccc/crd/." ] ; then
-                . $CCRNSRC/generic/brooks_linux_setup_profile
-               elif [ -s "/fs/xc3lustre1/eccc/crd/." ] ; then
+         mom*) if [ -s "/fs/xc3lustre1/eccc/crd/." ] ; then
                 . $CCRNSRC/generic/banting_linux_setup_profile
                elif [ -s "/fs/xc4lustre1/eccc/crd/." ] ; then
                 . $CCRNSRC/generic/daley_linux_setup_profile
                fi                                                                                          ;;
-         xc1*) . $CCRNSRC/generic/hare_linux_setup_profile  ;;
-         xc2*) . $CCRNSRC/generic/brooks_linux_setup_profile ;;
          xc3*) . $CCRNSRC/generic/banting_linux_setup_profile ;;
          xc4*) . $CCRNSRC/generic/daley_linux_setup_profile ;;
-        cs1*|ppp1*|eccc*-ppp1*) . $CCRNSRC/generic/ppp1_linux_setup_profile ;;
-        cs2*|ppp2*|eccc*-ppp2*) . $CCRNSRC/generic/ppp2_linux_setup_profile ;;
         hpcr3*|cs3*|ppp3*|eccc*-ppp3*) . $CCRNSRC/generic/ppp3_linux_setup_profile ;;
         hpcr4*|cs4*|ppp4*|eccc*-ppp4*) . $CCRNSRC/generic/ppp4_linux_setup_profile ;;
             *) echo "env_setup_file: Sorry, no standard setup support yet for hostname --> $HOSTID  <-- !" ;;
