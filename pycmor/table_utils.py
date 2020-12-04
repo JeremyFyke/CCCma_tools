@@ -11,6 +11,7 @@
 """
 import sys
 import sqlite3  
+import calendar
 import resource
 import copy
 import json
@@ -172,6 +173,16 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
     if not nemo_mesh_mask_file:                                         # if the user didn't provide a nemo mesh mask file
         mask_pfx = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
         nemo_mesh_mask_file = "{}_mesh_mask.nc".format(mask_pfx)
+
+    #-- define which tables should _only_ be converted if the given chunk contains N full calendar years (Jan-Dec)
+    tables_requiring_full_calendar_years = [ "Oyr" ]
+    if cmor_table in tables_requiring_full_calendar_years:
+        if chunk_is_staggered(chunk):
+            err_text  = "{} requires the chunk date range to begin in January and end in December!".format(cmor_table)
+            err_text += " Incorrect values will be produced for the given chunk: {}.".format(chunk)
+            err_text += " Halting table conversion.."
+            pycmor_logfile.write("{}\n".format(err_text))
+            raise Exception(err_text)
 
     #-- parse experiment table
     expdict = parse_exptable(exptable)
@@ -777,6 +788,43 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
 
     pycmor_logfile.write(stats)
     pycmor_logfile.close()
+
+def chunk_is_staggered(chunk_string):
+    """
+    Take in a chunk string of the form YYYY_YYYY or YYYYmm_YYYYmm and check if it
+    contains clean, full calendar years (i.e. starts in January and end in December),
+    returning True if so, and False if not.
+
+    Note: if months aren't included we start date is in January and the final date is in December
+    """
+    year_only_regex  = "^\d\d\d\d$"       # YYYY
+    year_month_regex = "^\d\d\d\d\d\d$"   # YYYYmm
+    int_to_month_map = dict( (i,month) for i,month in enumerate(calendar.month_abbr) if month )
+    start_date, end_date = chunk_string.split("_")
+
+    # determine start month
+    if re.match(year_only_regex, start_date):
+        start_month = "Jan"
+    elif re.match(year_month_regex, start_date):
+        month_int = int(start_date[-2:])
+        start_month = int_to_month_map[month_int]    
+    else:
+        raise ValueError("Unsupported chunk string: {}.\n Expecting YYYY_YYYY, or YYYYmm_YYYYmm".format(chunk_string))
+
+    # determine end month
+    if re.match(year_only_regex, end_date):
+        end_month = "Dec"
+    elif re.match(year_month_regex, end_date):
+        month_int = int(end_date[-2:])
+        end_month = int_to_month_map[month_int]
+    else:
+        raise ValueError("Unsupported chunk string: {}.\n Expecting YYYY_YYYY, or YYYYmm_YYYYmm".format(chunk_string))
+
+    if (start_month == "Jan") and (end_month == "Dec"):
+        _chunk_is_staggered = False
+    else:
+        _chunk_is_staggered = True
+    return _chunk_is_staggered
 
 def amor_exception_handler(exc, d):
     """
