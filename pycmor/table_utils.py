@@ -809,29 +809,19 @@ def chunk_is_staggered(chunk_string):
     start_date, end_date = chunk_string.split("_")
 
     # determine start month
-    if len(start_date) == 4:
-        # YYYY - assume jan
-        start_month = 1
-    elif len(start_date) == 6:
-        # YYYYmm
-        start_month = int(start_date[-2:])
-    else:
-        raise ValueError("Unsupported chunk string: {}.\n Expecting YYYY_YYYY, or YYYYmm_YYYYmm".format(chunk_string))
-
-    # determine end month
-    if len(end_date) == 4:
-        # YYYY - assume dec
-        end_month = 12
-    elif len(end_date) == 6:
-        # YYYYmm
-        end_month = int(end_date[-2:])
-    else:
-        raise ValueError("Unsupported chunk string: {}.\n Expecting YYYY_YYYY, or YYYYmm_YYYYmm".format(chunk_string))
-
-    if (start_month == 1) and (end_month == 12):
+    if len(start_date) == 4 and len(end_date) == 4:
+        # only given years, assume jan start/dec end
         _chunk_is_staggered = False
+    elif len(start_date) == 6 and len(end_date) == 6:
+        # given YYYYMM strings - check months
+        start_month = int(start_date[-2:])
+        end_month   = int(end_date[-2:])
+        if ( start_month == 1 ) and ( end_month == 12 ):
+            _chunk_is_staggered = False
+        else:
+            _chunk_is_staggered = True
     else:
-        _chunk_is_staggered = True
+        raise ValueError("Unsupported chunk string: {}.\n Expecting YYYY_YYYY, or YYYYmm_YYYYmm".format(chunk_string))
     return _chunk_is_staggered
 
 def amor_exception_handler(exc, d):
