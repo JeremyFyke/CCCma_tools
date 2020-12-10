@@ -173,6 +173,16 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
         mask_pfx = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
         nemo_mesh_mask_file = "{}_mesh_mask.nc".format(mask_pfx)
 
+    #-- define which tables should _only_ be converted if the given chunk contains N full calendar years (Jan-Dec)
+    tables_requiring_full_calendar_years = [ "Oyr" ]
+    if cmor_table in tables_requiring_full_calendar_years:
+        if chunk_is_staggered(chunk):
+            err_text  = "{} requires the chunk date range to begin in January and end in December!".format(cmor_table)
+            err_text += " Incorrect values will be produced for the given chunk: {}.".format(chunk)
+            err_text += " Halting table conversion.."
+            pycmor_logfile.write("{}\n".format(err_text))
+            raise Exception(err_text)
+
     #-- parse experiment table
     expdict = parse_exptable(exptable)
     if production: 
@@ -777,6 +787,42 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
 
     pycmor_logfile.write(stats)
     pycmor_logfile.close()
+
+def chunk_is_staggered(chunk_string):
+    """
+        Take in a chunk string of the form YYYY_YYYY or YYYYmm_YYYYmm and check if it
+        contains clean, full calendar years (i.e. starts in January and end in December),
+        returning True if so, and False if not.
+
+        Note: if months aren't included we start date is in January and the final date is in December
+
+        Parameters
+        ----------
+            chunk_string : str
+                Date string in the form of YYYY_YYYY or YYYYmm_YYYYmm
+
+        Returns
+        -------
+            _chunk_is_staggered : bool
+                True if date string contains a clean multiple of calendar years, False if not.
+    """
+    start_date, end_date = chunk_string.split("_")
+
+    # determine start month
+    if len(start_date) == 4 and len(end_date) == 4:
+        # only given years, assume jan start/dec end
+        _chunk_is_staggered = False
+    elif len(start_date) == 6 and len(end_date) == 6:
+        # given YYYYMM strings - check months
+        start_month = int(start_date[-2:])
+        end_month   = int(end_date[-2:])
+        if ( start_month == 1 ) and ( end_month == 12 ):
+            _chunk_is_staggered = False
+        else:
+            _chunk_is_staggered = True
+    else:
+        raise ValueError("Unsupported chunk string: {}.\n Expecting YYYY_YYYY, or YYYYmm_YYYYmm".format(chunk_string))
+    return _chunk_is_staggered
 
 def amor_exception_handler(exc, d):
     """
