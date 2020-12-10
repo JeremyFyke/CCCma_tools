@@ -452,6 +452,7 @@ couplermod="00000";
  target_ss_pfx='' # target ss files. If not defined, use reanalysis.
 
  # reanalyses settings
+  reanal_use_era5=off       # =on to use ERA5 data instead of ERA40/ERA-I
 #  reanal_use_era_t63l60=on # =on to use ERA-I T63L60 instead of T120L37
 #  RUNPATH_SPCFILE=$RUNID_ROOT/../td_era_int_t63l60_${modver}_t63 # save location
  reanal_use_era_t63l60=off # =on to use ERA-I T63L60 instead of T120L37
