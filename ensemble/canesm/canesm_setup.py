@@ -430,7 +430,7 @@ class CanESMsetup:
 
         # copy saved executable bundle file
         target_file = os.path.join(base_runpath, f'{base_exec_bundle_dir}*')
-        self.run_command(f'cp -r {target_file} tmp_dir && save tmp_dir {new_exec_bundle_dir} && rm -rf tmp_dir')
+        self.run_command(f'cp -r {target_file} tmp_dir && chmod u+w tmp_dir && save tmp_dir {new_exec_bundle_dir} && rm -rf tmp_dir')
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
         if link:
