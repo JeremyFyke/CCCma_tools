@@ -5,19 +5,26 @@ CWD=$(pwd)
 REPO_PATH=/home/canesm/canesm
 
 MAKE_ARGS="MKMF_TEMPLATE=mkmf.gcc"
+#---------------
 # Compile CanAM
+#---------------
 cd ${REPO_PATH}/CanAM/build
+#-- get cppdef files
 cp include/.defaults/*.h .
 sed -i 's/#define _PAR_NNODE_A             32/#define _PAR_NNODE_A             16/' cppdef_sizes.h
+AGCM_CPP_ARGS="CPP_CONFIG_FILE=cppdef_config.h CPP_SIZES_FILE=cppdef_sizes.h" # AGCM makefile requires these as args to avoid using the default
+make $MAKE_ARGS clean && make $MAKE_ARGS $AGCM_CPP_ARGS > ${CWD}/compile_canam.log 2>&1 &
 
-make $MAKE_ARGS clean && make $MAKE_ARGS > ${CWD}/compile_canam.log 2>&1 &
-
+#---------------
 # compile CanCPL
+#---------------
 cd ${REPO_PATH}/CanCPL/build
 ln -s ../../CanAM/build/cppdef* .
 make $MAKE_ARGS clean && make $MAKE_ARGS  > ${CWD}/compile_cancpl.log 2>&1 &
 
-# Compile NEMO coupled config for gcc
+#--------------
+# Compile NEMO
+#--------------
 #-- First setup some input files from other components
 cd ${REPO_PATH}/CanNEMO/nemo/NEMO/external
 rm -f cppdef_*
