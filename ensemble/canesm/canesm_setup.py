@@ -429,7 +429,8 @@ class CanESMsetup:
                             link = True) # save space via linking
 
         # copy saved executable bundle file
-        target_file = os.path.join(base_runpath, f'{base_exec_bundle_dir}*')
+        target_file_last = self.run_command(f'ls -1 {base_exec_bundle_dir}* | tail -1')
+        target_file = os.path.join(base_runpath, target_file_last)
         self.run_command(f'cp -r {target_file} tmp_dir && chmod u+w tmp_dir && save tmp_dir {new_exec_bundle_dir} && rm -rf tmp_dir')
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
