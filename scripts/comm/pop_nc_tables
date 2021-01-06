@@ -347,15 +347,18 @@ if [[ -n $ADDED_OR_UPDATED ]] || [[ $ENTRY_EQUIVALENT == 'yes' ]]; then
         fi
 
         # add CCCma source and experiment ids to CV
-        src_id_file=${suppl_json_pth}/cccma_source_ids.json
-        exp_id_file=${suppl_json_pth}/cccma_experiments.json
         act_id_file=${suppl_json_pth}/cccma_activity_ids.json
+        src_id_file=${suppl_json_pth}/cccma_source_ids.json
+        exp_id_file=${suppl_json_pth}/cccma_experiment_ids.json
+        subexp_id_file=${suppl_json_pth}/cccma_sub_experiment_ids.json
+        alter_cmor_tabs add2cv --act $act_id_file --CV $CMOR_CV_FILE || 
+            bail "Failed to add CCCma activity information in $act_id_file to cmor CVs! Is the json syntax correct?"
         alter_cmor_tabs add2cv --src $src_id_file --CV $CMOR_CV_FILE || 
             bail "Failed to add CCCma source information in $src_id_file to cmor CVs! Is the json syntax correct?"
         alter_cmor_tabs add2cv --exp $exp_id_file --CV $CMOR_CV_FILE || 
             bail "Failed to add CCCma experiment information in $exp_id_file to cmor CVs! Is the json syntax correct?"
-        alter_cmor_tabs add2cv --act $act_id_file --CV $CMOR_CV_FILE || 
-            bail "Failed to add CCCma activity information in $act_id_file to cmor CVs! Is the json syntax correct?"
+        alter_cmor_tabs add2cv --subexp $subexp_id_file --CV $CMOR_CV_FILE || 
+            bail "Failed to add CCCma sub_experiment information in $subexp_id_file to cmor CVs! Is the json syntax correct?"
 
         # confirm that users source id and experiment id are NOW both contained in the CVs
         if (( source_not_present == 1 )) ; then
