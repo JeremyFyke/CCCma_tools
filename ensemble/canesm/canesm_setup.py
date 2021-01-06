@@ -371,7 +371,7 @@ class CanESMsetup:
                                         setup_env=False, run_directory='~').stdout.strip()
         base_runid = self.run_command(f'cd {base_directory} && . env_setup_file && echo $runid_env',
                                         setup_env=False, run_directory='~').stdout.strip()
-        base_date = self.run_command(f'cd {base_directory} && grep ^run_start_time= canesm.cfg | cut -f1 -d" " | cut -f2 -d"=" | sed -e "s/:/ /" -e "s/_m/ /" | awk \'{printf "%04d_m%02d",$1,$2}\'',
+        base_date = self.run_command(f'cd {base_directory} && grep ^run_start_time= canesm.cfg | cut -f1 -d" " | cut -f2 -d"=" | sed -e "s/:/ /" -e "s/_m/ /" | awk \'\{printf "%04d_m%02d",$1,$2\}\'',
                                         setup_env=False, run_directory='~').stdout.strip()
         base_exec_storage_dir = os.path.join(base_ccrnsrc,"executables")
 
