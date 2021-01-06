@@ -371,6 +371,8 @@ class CanESMsetup:
                                         setup_env=False, run_directory='~').stdout.strip()
         base_runid = self.run_command(f'cd {base_directory} && . env_setup_file && echo $runid_env',
                                         setup_env=False, run_directory='~').stdout.strip()
+        base_date = self.run_command(f'cd {base_directory} && grep ^run_start_time= canesm.cfg | cut -f1 -d" " | cut -f2 -d"=" | sed -e "s/:/ /" -e "s/_m/ /" | awk \'{printf "%04d_m%02d",$1,$2}\'',
+                                        setup_env=False, run_directory='~').stdout.strip()
         base_exec_storage_dir = os.path.join(base_ccrnsrc,"executables")
 
         # define storage dir for this (non-base) run
@@ -396,7 +398,7 @@ class CanESMsetup:
         # define details about the exec bundle files
         date = previous_month(year=self.start_year, month=self.start_month)
         new_exec_bundle_dir = f'mc_{self.runid}_{date}_exes'
-        base_exec_bundle_dir = f'mc_{base_runid}_{date}_exes'
+        base_exec_bundle_dir = f'mc_{base_runid}_{base_date}_exes'
 
         # determine what executables need to be duplicated
         if self.config == 'ESM':
