@@ -37,7 +37,7 @@ sed -i 's/cppdef_config.h/cppdef_config.h90/' com_cpl.F90
 #-- compile!
 cd ${REPO_PATH}/CanNEMO/nemo/CONFIG
 ./makenemo clean -n CCC_CANCPL_ORCA1_LIM_CMOC -m gfortran_linux \
-    && ./makenemo -j 8 -n CCC_CANCPL_ORCA1_LIM_CMOC -m gfortran_linux > ${CWD}/compile_cannemo.log 2>&1 &
+    && ./makenemo -j 8 -n CCC_CANCPL_ORCA1_LIM_CMOC -m gfortran_linux add_key "key_nosignedzero" > ${CWD}/compile_cannemo.log 2>&1 &
 
 wait
 cd $CWD
