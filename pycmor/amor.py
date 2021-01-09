@@ -2053,6 +2053,85 @@ def agcm_to_cmor(
         'one_field_per_input_file' : one_field_per_input_file,
         }
     d_var, d_table = load_ccc(**d)
+
+    
+    test_netcdf = not True
+    if test_netcdf:
+        # try simple replacement of d_var with data loaded from basic netcdf file output from CanDIAG
+        import netCDF4 # or better to use xarray?
+        
+        # sample file from Neil, 8jan.21
+        field = 'ST'
+        filepath = './{}_5550.nc'.format(field)
+
+        f = netCDF4.Dataset(filepath, 'r')
+        print('loaded file: ' + filepath)
+
+        fv = f.variables[field]
+        d_var2 = {field : {
+            # For reference I'm listing here all the keys in d_var for the field, even though currently
+            # most can't be set from the netcdf file (8jan.21).
+
+            #'model' : ,
+            
+            'field' : np.array(fv[:]),
+            #'units' : ,
+            'dimensions' : list(fv.dimensions), 
+            #'ibuf', 
+
+            'time' : f.variables['time'][:], 
+            #'time_bnds', 
+            'ref_date_str' : f.variables['time'].units, 
+
+            #'level', 
+            #'level_type', 
+            #'level_units', 
+
+            'longitude' : f.variables['longitude'][:],
+
+            'latitude' : f.variables['latitude'][:], 
+        }}
+        
+        dv = d_var2[field]
+        set_dims = ['latitude', 'longitude', 'level', 'time']
+        nc_dims = list(dv['dimensions'])
+        if nc_dims != set_dims:
+            # append size=1 dimensions for any that are missing
+            ad = dv['field']
+            shp = tuple(ad.shape)
+            for dn in set_dims:
+                if dn not in nc_dims:
+                    shp += (1,)
+                    nc_dims.append(dn)
+            assert len(shp) == len(set_dims)
+            assert set(nc_dims) == set(set_dims)
+            ad.shape = shp
+            perm = [nc_dims.index(dn) for dn in set_dims]
+            dv['field'] = ad.transpose(perm)
+            dv['dimensions'] = list(set_dims)
+            del ad
+        # Remove the redundant longitude that is stored in ccc files
+        assert dv['dimensions'][1] == 'longitude'
+        dv['field'] = dv['field'][:,:-1,:,:]
+        assert np.mod(dv['longitude'][0], 360.) == np.mod(dv['longitude'][-1], 360.)
+        dv['longitude'] = dv['longitude'][:-1]
+
+
+        # Compare to d_var loaded from ccc file
+        dv, dv2 = d_var[field], d_var2[field]
+        for k in dv:
+            if k not in dv2: continue
+            print k
+            if k == 'field':
+                print dv[k].shape, dv2[k].shape
+            else:
+                print dv[k]
+                print dv2[k]
+            print
+  
+        d_var[field].update(d_var2[field])
+        del d_var2
+        
                 
     ###########################################################################
     # Convert variable to CMOR-ized netcdf using the CMOR python API.
