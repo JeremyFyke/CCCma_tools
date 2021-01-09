@@ -125,33 +125,37 @@ cd $EXPTAB_DIR
 # BTIP => branch time in parent
 # BTIC => branch time in child
 
-shopt -s extglob # turn on extended globbing needed for expressions below
+shopt -s extglob # turn on extended globbing needed for some expressions below
 
 # branch_time_in_parent
 BTIP_yr=${parent_branch_time%_*}
 BTIP_mnth=${parent_branch_time#*_m}
 BTIP_mnth=${BTIP_mnth##+(0)} # remove leading zeros to allow for easy integer addition         
-BTIP_yr=${BTIP_yr##+(0)}
+BTIP_yr=${BTIP_yr##+(0)}     # remove leading zeros
 if (( BTIP_mnth == 12 )) ; then
     # roll over to first day of next year
     tmp_yr=$((BTIP_yr+1))
-    tmp_yr=$(printf '%04d' "${tmp_yr##+(0)}")       # pad to four digits
+    tmp_yr=${tmp_yr##+(0)}                  # remove leading zeros
+    tmp_yr=$(printf '%04d' "$tmp_yr")       # pad to four digits
     branch_time_in_parent=${tmp_yr}:01:01:00
 else
     # roll over to next month
-    tmp_yr=$(printf '%04d' "${BTIP_yr##+(0)}")      # pad to four digits
+    tmp_yr=$(printf '%04d' "$BTIP_yr")      # pad to four digits
     tmp_mnth=$((BTIP_mnth+1))
-    tmp_mnth=$(printf '%02d' "${tmp_mnth##+(0)}")   # pad to two digits
+    tmp_mnth=${tmp_mnth##+(0)}              # remove leading zeros
+    tmp_mnth=$(printf '%02d' "$tmp_mnth")   # pad to two digits
     branch_time_in_parent=${tmp_yr}:${tmp_mnth}:01:00
 fi
 
 # branch_time_in_child
 BTIC_yr=${run_start_time%:*}
-BTIC_yr=$(printf '%04d' "${BTIC_yr##+(0)}")         # pad to four digits
+BTIC_yr=${BTIC_yr##+(0)}                    # remove leading zeros
+BTIC_yr=$(printf '%04d' "$BTIC_yr")         # pad to four digits
 # check if the user gave a month
 if [[ $run_start_time == *:* ]]; then
     BTIC_mnth=${run_start_time#*:}
-    BTIC_mnth=$(printf '%02d' "${BTIC_mnth##+(0)}") # pad to two digits
+    BTIC_mnth=${BTIC_mnth##+(0)}            # remove leading zeros
+    BTIC_mnth=$(printf '%02d' "$BTIC_mnth") # pad to two digits
 else
     # run mustve started from january
     BTIC_mnth=01
