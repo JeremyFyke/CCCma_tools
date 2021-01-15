@@ -273,10 +273,10 @@ COMMON_CONFIG_PATH=${CONFIG_PATH}/COMMON
 JOBDEF_PATH="${CCRNSRC}/CanESM/CCCma_tools/cccjob_dir/lib/jobdefs"
 case $CANESM_CONFIG in
     ESM)    RUN_CONFIG_PATH="${CONFIG_PATH}/ESM" ; RUN_BASEFILE=canesm_cgcm_jobdef 
-            CONFIG_SPECIFIC_FILES="${RUN_CONFIG_PATH}/modl.dat:${WRK_DIR}/modl.dat_${CANESM_RUNID}:copy"
+            CONFIG_SPECIFIC_FILES=""
             ;;
     AMIP)   RUN_CONFIG_PATH="${CONFIG_PATH}/AMIP"; RUN_BASEFILE=canesm_agcm_jobdef
-            CONFIG_SPECIFIC_FILES="${RUN_CONFIG_PATH}/modl.dat:${WRK_DIR}/modl.dat_${CANESM_RUNID}:copy"
+            CONFIG_SPECIFIC_FILES=""
             ;;
     OMIP)   RUN_CONFIG_PATH="${CONFIG_PATH}/OMIP"; RUN_BASEFILE=canesm_ogcm_jobdef
             CONFIG_SPECIFIC_FILES=""
