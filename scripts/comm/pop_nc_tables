@@ -135,14 +135,12 @@ BTIP_yr=${BTIP_yr##+(0)}     # remove leading zeros
 if (( BTIP_mnth == 12 )) ; then
     # roll over to first day of next year
     tmp_yr=$((BTIP_yr+1))
-    tmp_yr=${tmp_yr##+(0)}                  # remove leading zeros
     tmp_yr=$(printf '%04d' "$tmp_yr")       # pad to four digits
     branch_time_in_parent=${tmp_yr}:01:01:00
 else
     # roll over to next month
     tmp_yr=$(printf '%04d' "$BTIP_yr")      # pad to four digits
     tmp_mnth=$((BTIP_mnth+1))
-    tmp_mnth=${tmp_mnth##+(0)}              # remove leading zeros
     tmp_mnth=$(printf '%02d' "$tmp_mnth")   # pad to two digits
     branch_time_in_parent=${tmp_yr}:${tmp_mnth}:01:00
 fi
