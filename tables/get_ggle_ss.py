@@ -54,8 +54,9 @@ google_sheet_lst.append(d)
 delete_ss               = True
 export_sheet_as_json    = True
 add_json_metadata       = True
-use_dreqPy              = not True	# 18dec.18, JA: don't turn this on, but I'm leaving the option here in case we want to incorporate this later
+use_dreqPy              = not True	# 18 Dec 2018, JA: don't turn this on, but I'm leaving the option here in case we want to incorporate this later
 json_column_sort        = True
+assume_filename         = True
 
 if json_column_sort:
     # Show the parameters (columns) in the json file ordered in the same way as columns in the spreadsheet. 
@@ -73,24 +74,29 @@ for workbook_info in google_sheet_lst:
     url_google_sheet = workbook_info['url_google_sheet']
     url_google_drive = workbook_info['url_google_drive']
 
-    # Get name of file to back up. 
-    urlname     = url_google_drive
-    url         = urllib.urlopen(urlname)
-    w           = url.read()  
-    sheet_hash  = url_google_sheet.split('/')[-1]
-    l           = w.split(sheet_hash)
-    assert len(l) == 2
-    l = l[1].split('google-apps.spreadsheet')
-    l = l[0].split('\\x22')
-    l = [s for s in l if s.startswith('output_variables') and 'dreq' in s]
-    assert len(l) == 1
-    l_filename = l
+    if assume_filename:
+        filename, ext = os.path.splitext(workbook_info['filename'])
+        l_filename = [ filename ]
+        ext = ext.strip(os.path.extsep)
+    else:
+        # Get name of file to back up.
+        urlname     = url_google_drive
+        url         = urllib.urlopen(urlname)
+        w           = url.read()
+        sheet_hash  = url_google_sheet.split('/')[-1]
+        l           = w.split(sheet_hash)
+        assert len(l) == 2
+        l = l[1].split('google-apps.spreadsheet')
+        l = l[0].split('\\x22')
+        l = [s for s in l if s.startswith('output_variables') and 'dreq' in s]
+        assert len(l) == 1
+        l_filename = l
 
-    ext = 'xlsx'
-    if 'filename' in workbook_info:
-        # Check that we got the expected filename.  
-        filename0 = '_'.join(l_filename) + '.' + ext
-        assert filename0 == workbook_info['filename'], "Downloaded filename doesn't match that specified"
+        ext = 'xlsx'
+        if 'filename' in workbook_info:
+            # Check that we got the expected filename.
+            filename0 = '_'.join(l_filename) + '.' + ext
+            assert filename0 == workbook_info['filename'], "Downloaded filename doesn't match that specified"
 
     # Add date & time of backup to the filename.
     #   note: - h,m,s characters to indicate hours, min, seconds because using ':' 
@@ -99,7 +105,7 @@ for workbook_info in google_sheet_lst:
     s_date      = datetime.datetime.utcnow().strftime(time_fmt)
     l_filename += ['_BACKUP']
     l_filename += [s_date]
-    filename    = '_'.join(l_filename) + '.' + ext
+    filename    = '_'.join(l_filename) + os.path.extsep + ext
 
     # Export the google spreadsheet as an xlsx file, 
     #   and add a key in the dictionary that specifies the resulting file location
@@ -126,7 +132,7 @@ if export_sheet_as_json:
         '''
         This assumes the data request python software (dreqPy) is loaded as module dq. 
         '''
-        tvl = ('mipTable', 'label')	# ver. 01.00.27: this uniquely identifies the items
+        tvl = ('mipTable', 'label') # ver. 01.00.27: this uniquely identifies the items
         err_str = 'attributes in tuple tvl do not uniquely identify CMORvar items (data request version: ' + dreqPy_version + ')' 
         assert q.checkUnique('CMORvar', tvl, dq), err_str
         # Get list of all allowable CMOR variable names. These are the short names (e.g. "tas", "ua").
