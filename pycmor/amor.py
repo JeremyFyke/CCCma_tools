@@ -43,16 +43,9 @@ except :
     pass
 ###############################################################################
 # Load module that reads CCCma binary format.
-LIB_DIR = None
-MACHINE = os.uname()[1]
-if MACHINE in ['lxlp14.cccma.ec.gc.ca']:
-    # James's laptop, for testing
-    LIB_DIR = '/usr/local/cview2015/lib/x86_64'
-else:
-    LIB_DIR = os.environ['PYCMOR_DEPS']
+LIB_DIR = os.environ['PYCMOR_DEPS']
 assert isinstance(LIB_DIR, (str, unicode))
-assert os.path.isdir(LIB_DIR), \
-    'Need to specify location of cccma_py module for machine=' + MACHINE
+assert os.path.isdir(LIB_DIR), 'Need to specify location of cccma_py module'
 if LIB_DIR not in sys.path:
     sys.path.append(LIB_DIR)
 import cccma_py
@@ -259,11 +252,7 @@ def get_lats(model):
         # Get binary (pkl file) containing latitude bounds
         # Currently (5 Mar 2019) this is a pickle (pkl) file produced by 
         # get_gaussian_latitudes.py.
-        if MACHINE in ['lxlp14.cccma.ec.gc.ca']:
-            # James's laptop, for testing
-            lats_dir = '/HOME/rja/code/cmip6/cccma/agcm_lat_grid/pkl'
-        else:
-            lats_dir = os.environ['PYCMOR_DEPS']
+        lats_dir = os.environ['PYCMOR_DEPS']
         s_res = D_MODEL[model]['resolution']['spectral res']
         filename = 'AGCM_lats_' + s_res + '.pkl'
         filepath = os.path.join(lats_dir, filename)
@@ -1184,8 +1173,6 @@ def load_ccc(
         # year zero, set model_year_offset = 4000.
         model_year_offset = 5200
 
-    test0 = not True
-
     ###########################################################################    
     # Loop over variables in the file. 
     # The variables are stored in dict d_var. 
@@ -1193,10 +1180,6 @@ def load_ccc(
     for v in lv:
         ibuf = v.load_ibuf(0,0)
         ad = v.load_field(0,0)
-        
-        if test0:
-           print(' '*100 + 'loaded first field')
-           timer0 = time.time()
         
         if one_field_per_input_file:
             # Here make adjustments to ibuf['KIND'], if necessary, to identify
@@ -1277,12 +1260,6 @@ def load_ccc(
         # dimensions of the data.
         ccc_dims = ['latitude', 'longitude', 'level', 'time']
         
-        if test0:
-            print shp
-            print subset_times
-            print(' '*100 + 'time elapsed = {} s'.format('%.1f' % float(time.time() - timer0)))
-        
-        
         # Initialize data array as an array of NaN (Not a Number) values
         ad = np.zeros(shp)
         ad.fill(np.nan)
@@ -1295,13 +1272,6 @@ def load_ccc(
                 if len(b.shape) == 1: b.shape = (b.shape[0], 1)
                 assert b.shape == (nlat, nlon), 'Wrong shape for lat,lon array'
                 ad[:,:,m,k] = b
-                
-                #print k, t, ad[:3,:2,m,k]
-                
-        if test0:
-            print ad.shape
-            print load_times, ntim
-            print(' '*100 + 'time elapsed = {} s'.format('%.1f' % float(time.time() - timer0)))
 
         # Ensure all the nan values were overwritten with data from the file
         assert not any(np.isnan( ad.flatten() ))
@@ -1831,12 +1801,6 @@ def load_ccc(
                 td_last = td_first + td_gap
                 td_bnds = np.array( zip(td_first, td_last) )
                 
-                if test0:
-                    print td_first
-                    print td_last
-                    print td_bnds
-                
-                
             elif time_input in ['model timestep']:
                 # tv = no. of timesteps since start of model run
 
@@ -1872,9 +1836,6 @@ def load_ccc(
                     td_gap = float(dt*delt)/spd
                 else:
                     raise Exception('How to handle frequency {}?'.format(frequency))
-
-                #print('accumulated = {}'.format(accumulated))
-                #print('cell_methods = {}, frequency = {}'.format(cell_methods, frequency))
 
                 if accumulated:
                     # The last timestep in the file should
@@ -2054,10 +2015,16 @@ def agcm_to_cmor(
         }
     d_var, d_table = load_ccc(**d)
 
-    
-    test_netcdf = not True
+
+
+    ###########################################################################
+    ###########################################################################
+    test_netcdf = False
     if test_netcdf:
-        # try simple replacement of d_var with data loaded from basic netcdf file output from CanDIAG
+        # Jan 2021 test, JA: try simple replacement of d_var with data loaded from basic netcdf file output from CanDIAG.
+        # https://gitlab.science.gc.ca/CanESM/ncconv/issues/55
+        # Parking this test code here for possible future use.
+        
         import netCDF4 # or better to use xarray?
         
         # sample file from Neil, 8jan.21
@@ -2121,18 +2088,20 @@ def agcm_to_cmor(
         dv, dv2 = d_var[field], d_var2[field]
         for k in dv:
             if k not in dv2: continue
-            print k
+            print(k)
             if k == 'field':
-                print dv[k].shape, dv2[k].shape
+                print(dv[k].shape, dv2[k].shape)
             else:
-                print dv[k]
-                print dv2[k]
-            print
+                print(dv[k])
+                print(dv2[k])
+            print()
   
         d_var[field].update(d_var2[field])
         del d_var2
-        
-                
+    ###########################################################################
+    ###########################################################################
+    
+    
     ###########################################################################
     # Convert variable to CMOR-ized netcdf using the CMOR python API.
     msg( '\n * starting CMORization * ' )
@@ -2339,8 +2308,8 @@ def agcm_to_cmor(
 
             show_shapes = not True
             if show_shapes:
-                print dims
-                print ad.shape
+                print(dims)
+                print(ad.shape)
 
             # Move the dimension being expanded to be the last dimension of the data array (ad)
             n = len(ad.shape)
@@ -2353,8 +2322,8 @@ def agcm_to_cmor(
             dims[n-1] = dn
 
             if show_shapes:
-                print dims
-                print ad.shape
+                print(dims)
+                print(ad.shape)
 
             # Create shape tuple for the new desired data array shape
             shp = list(ad.shape)[:n-1]
@@ -2366,8 +2335,8 @@ def agcm_to_cmor(
             dims = dims[:n-1] + expand_dim[dn]
 
             if show_shapes:
-                print dims
-                print ad.shape
+                print(dims)
+                print(ad.shape)
 
             # add comments explain how it works
 
@@ -2390,9 +2359,6 @@ def agcm_to_cmor(
         assert gn_req in d_coord, 'Unknown coordinate grid: ' + gn_req
         assert gn not in dv, 'Grid {0} already exists in the ccc file - should it be replaced?'.format(gn)
         dg = d_coord[gn_req]
-        
-        #for k in sorted(dg.keys()): print k, ' * ', dg[k], ' * ', len(dg[k]), dg[k] == ''
-        #stop
         
         if 'requested' in dg:
             gr =      np.array([float(s) for s in dg['requested']])
@@ -2431,11 +2397,6 @@ def agcm_to_cmor(
 
             remove_dv_grid(dv, dn)
             set_req_grid(dv, dn_req, dn_req)
-            
-            #print
-            #print dv.keys()
-            #print dims
-            #show_field_info(dv) # testing
 
     if set_grid is not None:
         d_levs_req = get_requested_levels( d_table['CMIP6_coordinate'] )
@@ -2443,13 +2404,6 @@ def agcm_to_cmor(
             # gn = name the grid has (or will have) in dict dv
             # gn_req = name of the requested grid in the CMIP6 CV (aka data
             # request, aka CMIP6_*.json files)
-
-            if not True:
-                print
-                print gn
-                if gn in dv:
-                    for s in ['', '_units', '_type']:
-                        print dv[gn + s]
 
             gn_req = set_grid[gn]
             if gn_req is None:
@@ -2485,15 +2439,6 @@ def agcm_to_cmor(
             # Keep 'dims' order consistent with 'ad' shape
             dims[dim] = dims[dim_lev]
             dims[dim_lev] = dn
-     
-
-    if not True:
-        print dv.keys()
-        if 'level' in dv: print dv['level']
-        #stop
-        if 'tau' in dv:  dv['tau']
-        show_field_info(dv)
-        stop
 
     # Check again, after doing any array shape manipulations, that data
     # array dimensions remain consistent with 'dims'.
@@ -2528,11 +2473,11 @@ def agcm_to_cmor(
         else: ax = str(d_coord[dn]['axis'])
         axis_dims_req += [ax]
  
-    if not True:       
-        print dims
-        print dims_req
-        print axis_dims
-        print axis_dims_req
+    if False:
+        print(dims)
+        print(dims_req)
+        print(axis_dims)
+        print(axis_dims_req)
         
     assert axis_dims == chksme(axis_dims), \
         'axis_dims should have no repeated dimensions'
@@ -2590,23 +2535,9 @@ def agcm_to_cmor(
     dims_ps = None
     time_ps = None
 
-    if not True:
-        print
-        print dims
-        print ad.shape
-        print dims_req
-        print axis_dims
-        print axis_dims_req
-        print d_dn
-        print sorted(dv.keys())
-        if 'level' in dv:
-            print dv['level']
-
     # Loop over the dimensions of the ccc file data.
     # Define CMOR dimensions where necessary.
     for dim,dn in enumerate(dims):
-
-        #print ' '*50, dim, dn
 
         g = dv[dn]
         # g = grid for this dimension from the ccc file
@@ -2769,11 +2700,11 @@ def agcm_to_cmor(
                         assert len(l) == 1, 'surface pressure should have only one time dimension'
                         time_ps = l[0]
 
-                        if not True:
-                            print dims
-                            print dims_ps
-                            print dimensions
-                            print dimensions_ps
+                        if False:
+                            print(dims)
+                            print(dims_ps)
+                            print(dimensions)
+                            print(dimensions_ps)
                         
                         d = {
                             'cmortable'     : cmortable,
@@ -2929,7 +2860,6 @@ def agcm_to_cmor(
                 nr = len(gr)
                 for m in range(nr):
                     d1 = np.where( g == gr[m] )[0]
-                    #print m, gr[m], d1
                     if         len(d1) == 1:    # level is found
                         ind += [ d1[0] ]
                     elif    len(d1) == 0:    # level is not found
@@ -3051,12 +2981,6 @@ def agcm_to_cmor(
             ,   'coord_vals'        : g
             ,   'cell_bounds'       : b
             }
-         
-            if not True:
-                print
-                print 'defining time axis:'
-                print d
-                print
             
             d_cmor_axis[dn] = cmor.axis(**d)
             axis_ids += [ d_cmor_axis[dn] ]
@@ -3160,13 +3084,6 @@ def agcm_to_cmor(
             'zfactor_name'      : d_zfactor_time[time_ps],
             'units'             : units_ps,
         }
-   
-        if not True:
-            print 
-            print 'defining zfactor for surface pressure'
-            print dims_ps, time_ps
-            print d
-            print
         
         d_cmor_zfactor['ps'] = cmor.zfactor(**d)
 
