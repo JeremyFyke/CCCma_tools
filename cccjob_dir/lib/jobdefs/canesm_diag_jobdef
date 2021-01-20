@@ -73,6 +73,23 @@ set -a
 
 # tracer power values (default=1 for all tracers)
 
+  xpow01=1.         #   LWC
+  xpow02=1.         #   IWC
+  xpow03=1.         #   BCO
+  xpow04=1.         #   BCY
+  xpow05=1.         #   OCO
+  xpow06=1.         #   OCY
+  xpow07=1.         #   SSA
+  xpow08=1.         #   SSC
+  xpow09=1.         #   DUA
+  xpow10=1.         #   DUC
+  xpow11=1.         #   DMS
+  xpow12=1.         #   SO2
+  xpow13=1.         #   SO4
+  xpow14=1.         #   HPO
+  xpow15=1.         #   H2O
+  xpow16=1.         #   CO2
+
 # tracer advection: 1/0 flag for tracer advection (on/off)
   adv01=0;   adv02=0;  adv03=1;   adv04=1;    adv05=1;
   adv06=1;   adv07=1;  adv08=1;   adv09=1;    adv10=1;
