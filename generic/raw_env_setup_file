@@ -2,7 +2,6 @@
 
 CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/CanESM-REFLIBS_20201021/CanDIAG; export CANDIAG_REF_PATH
 PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:${PATH} ; export PATH
-conda activate py3_canesm-inf_beta
 
 HOSTID=`hostname | cut -d'.' -f1 `
 HOSTID=${HOSTID:-`/usr/bin/hostname | cut -d'.' -f1 `}
@@ -25,3 +24,6 @@ else
   echo "env_setup_file: Sorry, not able to continue !"
   exit 2
 fi
+
+# activate python infra environment
+source activate py3_canesm-inf_beta
