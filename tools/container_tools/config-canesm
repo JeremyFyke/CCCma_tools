@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# get config settings
+cfg_file="canesm.cfg"
+source $cfg_file
+
+mkdir config
+# get necessary agcm namelist
+cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/modl.dat_${RUNID} 
+
+# get env files 
+cp ${CANESM_SRC_ROOT}/CONFIG/COMMON/platform_cfg/${PLATFORM}/* config/
