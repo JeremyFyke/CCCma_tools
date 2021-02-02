@@ -6,7 +6,7 @@ source $cfg_file
 
 mkdir config
 # get necessary agcm namelist
-cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/modl.dat_${RUNID} 
+cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/modl.dat_${runid} 
 
 # get env files 
 cp ${CANESM_SRC_ROOT}/CONFIG/COMMON/platform_cfg/${PLATFORM}/* config/

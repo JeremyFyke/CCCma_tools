@@ -14,12 +14,12 @@
 
 # Test for expected variables
 
-[ -z "$RUNID" ] && ( echo "RUNID must exist" ; exit 1 )
+[ -z "$runid" ] && ( echo "runid must exist" ; exit 1 )
 
-mkdir $RUNID
-cd $RUNID
+mkdir $runid
+cd $runid
 
-[ -z "$OUTPUT_ROOT" ] && mkdir ${OUTPUT_ROOT}/${RUNID} && ln -s ${OUTPUT_ROOT}/${RUNID} output
+[ -z "$OUTPUT_ROOT" ] && mkdir ${OUTPUT_ROOT}/${runid} && ln -s ${OUTPUT_ROOT}/${runid} output
 
 mkdir src
 [ -z "$DEFAULT_CANESM_REPO" ] && cp -rp $DEFAULT_CANESM_REPO src/canesm
