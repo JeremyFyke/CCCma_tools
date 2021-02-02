@@ -4,9 +4,13 @@
 cfg_file="canesm.cfg"
 source $cfg_file
 
-mkdir config
+# get compilation script for this config, cleaning if necessary
+[[ -f "compile" || -h "compile" ]] && rm compile
+ln -s ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/compile-canesm.sh compile
+
+mkdir -p config
 # get necessary agcm namelist
-cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/modl.dat_${runid} 
+cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/modl.dat modl.dat_${runid}
 
 # get env files 
 cp ${CANESM_SRC_ROOT}/CONFIG/COMMON/platform_cfg/${PLATFORM}/* config/
