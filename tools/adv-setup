@@ -295,8 +295,7 @@ files_to_extract="  ${COMMON_CONFIG_PATH}/make_job:${WRK_DIR}/make_job_${CANESM_
                     ${RUN_CONFIG_PATH}/compile-canesm.sh:${WRK_DIR}/compile_${CANESM_RUNID}:link \
                     ${RUN_CONFIG_PATH}/save_restart_files:${WRK_DIR}/save_restart_files_${CANESM_RUNID}:link \
                     ${RUN_CONFIG_PATH}/canesm.cfg:${WRK_DIR}/canesm.cfg:copy \
-                    ${RUN_CONFIG_PATH}/cppdefs:${WRK_DIR}/cppdir_${CANESM_RUNID}:link \
-                    ${RUN_CONFIG_PATH}/modl.dat:${WRK_DIR}/modl.dat_${CANESM_RUNID}:copy"
+                    ${RUN_CONFIG_PATH}/cppdefs:${WRK_DIR}/cppdir_${CANESM_RUNID}:link"
 
 for f in $files_to_extract; do
     file_to_extract=${f%%:*}
