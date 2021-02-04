@@ -19,9 +19,9 @@ RUNPATH="$RUNID_ROOT/data" ; export RUNPATH
 CCRNTMP=${CCRNTMP:-"$RUNPATH_ROOT/../ccrn_tmp"} ; export CCRNTMP
 BERUNPATH="$RUNPATH" ; export BERUNPATH
 if [ "$CANESM_CMIP" == "1" ] ; then
- DATAPATH_DB="/space/hall4/work/eccc/crd/dyd_data/database_dir/datapath_daley_cmip6.db" ; export DATAPATH_DB
+ DATAPATH_DB="/space/hall4/work/eccc/crd/ccrn/canesm_forcing/databases/datapath_daley_cmip6.db" ; export DATAPATH_DB
 else
- DATAPATH_DB="/space/hall4/work/eccc/crd/dyd_data/database_dir/datapath_daley.db" ; export DATAPATH_DB
+ DATAPATH_DB="/space/hall4/work/eccc/crd/ccrn/canesm_forcing/databases/datapath_daley.db" ; export DATAPATH_DB
 fi
 SITE_ID='DrvlSC' ; export SITE_ID
 BE_CCRNSRC="$CCRNSRC" ; export BE_CCRNSRC

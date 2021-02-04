@@ -15,12 +15,13 @@ echo "Merging branch $1 into branch $2"
 [ -d CanAM ] ||  { echo "ERROR: You MUST be in the CanESM super-repo" ; exit 1 ; }
 
 # Checkout the target branch
-git checkout $2 ||  git checkout -b $2 || { echo "ERROR: could not checkout branch $2 in the super-repo" ; exit 1 ; }
+git checkout $2 || { echo "ERROR: could not checkout branch $2 in the super-repo" ; exit 1 ; }
 git submodule update --recursive --checkout # At least start in a consistent place with the super repo
                                             # This protects from inheriting from a stray branch
                                             # which might have been checked out, but was not intended
                                             # to be the origin point for the merge.
-git submodule foreach --recursive "git checkout $2 || git checkout -b $2" 
+git submodule foreach --recursive "git checkout $2" ||
+    { echo "ERROR: could not checkout branch $2 in the submodules!" ; exit 1 ; }
 
 # Merge in the source branch
 git merge $1 || { echo "WARNING: Problem in merging the super-repo" ; }
