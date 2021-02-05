@@ -25,5 +25,5 @@ else
   exit 2
 fi
 
-# activate python infra environment
-source activate py3_canesm-inf_beta
+# activate python infrastructure environment
+source activate py3_canesm-inf_v1
