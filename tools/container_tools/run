@@ -1,4 +1,6 @@
 #!/bin/bash
+# TODO: come up with consistent method for handling namelist and eventually get
+#       ALL from the config directory.
 
 # get configuration settings
 source canesm.cfg || { echo "canesm.cfg must exist!"; exit 1;}
@@ -14,8 +16,9 @@ cp -r -u $INPUT_DIR/* .
 # Get rid of old run files in the PWD
 ${WRK_DIR}/clean
 
-# get the agcm namelist file for this run
-cp -f ${WRK_DIR}/modl.dat_${runid} modl.dat
+# get necessary namelists for this run
+cp -f ${WRK_DIR}/config/modl.dat_${runid} modl.dat
+cp -f ${WRK_DIR}/config/nl_coupler_par_${runid} nl_coupler_par
 
 # link in AGCM, CPL, and nemo executables if they aren't present
 [[ -e ${agcm_exec} ]]       || ln -s ${EXEC_STORAGE_DIR}/${agcm_exec} 

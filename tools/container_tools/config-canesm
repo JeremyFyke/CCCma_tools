@@ -1,4 +1,5 @@
 #!/bin/bash
+# TODO: make use of ALL namelists consistent give them clear names
 
 # get config settings
 cfg_file="canesm.cfg"
@@ -9,8 +10,10 @@ source $cfg_file
 ln -s ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/compile-canesm.sh compile
 
 mkdir -p config
-# get necessary agcm namelist
-cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/modl.dat modl.dat_${runid}
+
+# get necessary namelists
+cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/modl.dat config/modl.dat_${runid}
+cp ${CANESM_SRC_ROOT}/CanCPL/lib/nl_coupler_par config/nl_coupler_par_${runid}
 
 # get env files 
 cp ${CANESM_SRC_ROOT}/CONFIG/COMMON/platform_cfg/${PLATFORM}/* config/
