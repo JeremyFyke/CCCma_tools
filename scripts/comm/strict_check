@@ -168,32 +168,29 @@ done
 # Commit/Push Changes
 #   - must be committed on the head node
 CMMT_MSG="$EVENT : Updated $FILES_UPDATED"
-if [[ "$HOST" == *"mom"* ]] ; then
-    ssh $HDNODE "
-        cd $CFG_REPO 
-        git commit -m \"$CMMT_MSG\" || printf \"Nothing to update.. \n\"
-        git push origin $CFG_BRANCH || exit 1
-        "
-        [[ $? -eq 1 ]] && pushfail="yes"
+git commit -m "$CMMT_MSG" || updates="no"
+if [[ "$updates" == "no" ]]; then 
+    printf "Nothing to update... \n"
 else
-    git commit -m "$CMMT_MSG" || printf "Nothing to update... \n"
-    git push origin $CFG_BRANCH || pushfail="yes"
+    # only push config settings when production flag is activated
+    if (( PRODUCTION == 1 )); then
+        # Push! (jumping to headnode if necessary)
+        if [[ "$HOST" == *"mom"* ]] ; then
+            ssh $HDNODE "
+                cd $CFG_REPO 
+                git push origin $CFG_BRANCH || exit 1
+                "
+                [[ $? -eq 1 ]] && pushfail="yes"
+        else
+            git push origin $CFG_BRANCH || pushfail="yes"
+        fi
 
-fi
-    
-# handle push errors
-if [[ -n "$pushfail" ]]; then 
-    if [[ $PRODUCTION -eq 1 ]]; then
-        # hard fail
-        bail "Failed to push config repo modifications! Make sure account $(whoami) is added to the CanESM gitlab group!"
-    else
-        # send warning
-        printf "\n*** STRICT CHECKING WARNING ***\n"
-        printf "\tA non-zero exit status was returned when trying to push the config repo in ${CFG_REPO}\n"
-        printf "\tMake sure account $(whoami) is part of the CanESM gitlab group!\n"
+        # handle push errors
+        if [[ "$pushfail" == "yes" ]]; then 
+            bail "Failed to push config repo modifications! Make sure account $(whoami) is added to the CanESM gitlab group!"
+        fi
     fi
 fi
-
 CFG_SHA1=$(git rev-parse HEAD)
 
 #----------------- update run log database
