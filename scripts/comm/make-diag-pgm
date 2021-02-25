@@ -99,7 +99,7 @@ shift $(( OPTIND - 1 ))
 # argument (only accepts one)
 num_args=$#
 if ! (( num_args == 1 )); then
-    bail "$0 expects ONE source file. See $0 -h"
+    bail "$(basename $0) expects ONE source file. See $(basename $0) -h"
 else
     source_file=$1
 fi
