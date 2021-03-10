@@ -115,7 +115,7 @@ else
         for MODULE in "${SUBMODS[@]}"; do
             REPO_DIR="$SRC_DIR/$MODULE"
             cd $REPO_DIR
-            SRC_MODHASHES[$counter]=`git rev-parse HEAD`
+            SRC_MODHASHES[$counter]=$(git rev-parse HEAD)
             counter=$((counter+1))
             cd $SRC_DIR
         done
