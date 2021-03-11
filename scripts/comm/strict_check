@@ -87,9 +87,9 @@ fi
 printf "Comparing source code hashes to .setup-canesm.log\n"
 
 #-- compare CanESM hash
-SRC_CANESM_SHA1=`git rev-parse HEAD`
+SRC_CANESM_SHA1=$(git rev-parse HEAD)
 # extract most recent hash for super-repo and trip whitespace with awk
-LOG_CANESM_SHA1=`sed -n -e "/^$SPR_REPO_ID:/ s/$SPR_REPO_ID://p" $WRK_DIR/$LOG_F | tail -1 | awk '{print $1}'`
+LOG_CANESM_SHA1=$(sed -n -e "/^$SPR_REPO_ID:/ s/$SPR_REPO_ID://p" $WRK_DIR/$LOG_F | tail -1 | awk '{print $1}')
 if [[ -z "$LOG_CANESM_SHA1" ]]; then 
     if [[ $PRODUCTION -eq 1 ]]; then 
         # hard fail
@@ -168,37 +168,34 @@ done
 # Commit/Push Changes
 #   - must be committed on the head node
 CMMT_MSG="$EVENT : Updated $FILES_UPDATED"
-if [[ "$HOST" == *"mom"* ]] ; then
-    ssh $HDNODE "
-        cd $CFG_REPO 
-        git commit -m \"$CMMT_MSG\" || printf \"Nothing to update.. \n\"
-        git push origin $CFG_BRANCH || exit 1
-        "
-        [[ $? -eq 1 ]] && pushfail="yes"
+git commit -m "$CMMT_MSG" || updates="no"
+if [[ "$updates" == "no" ]]; then 
+    printf "Nothing to update... \n"
 else
-    git commit -m "$CMMT_MSG" || printf "Nothing to update... \n"
-    git push origin $CFG_BRANCH || pushfail="yes"
+    # only push config settings when production flag is activated
+    if (( PRODUCTION == 1 )); then
+        # Push! (jumping to headnode if necessary)
+        if [[ "$HOST" == *"mom"* ]] ; then
+            ssh $HDNODE "
+                cd $CFG_REPO 
+                git push origin $CFG_BRANCH || exit 1
+                "
+                [[ $? -eq 1 ]] && pushfail="yes"
+        else
+            git push origin $CFG_BRANCH || pushfail="yes"
+        fi
 
-fi
-    
-# handle push errors
-if [[ -n "$pushfail" ]]; then 
-    if [[ $PRODUCTION -eq 1 ]]; then
-        # hard fail
-        bail "Failed to push config repo modifications! Make sure account $(whoami) is added to the CanESM gitlab group!"
-    else
-        # send warning
-        printf "\n*** STRICT CHECKING WARNING ***\n"
-        printf "\tA non-zero exit status was returned when trying to push the config repo in ${CFG_REPO}\n"
-        printf "\tMake sure account $(whoami) is part of the CanESM gitlab group!\n"
+        # handle push errors
+        if [[ "$pushfail" == "yes" ]]; then 
+            bail "Failed to push config repo modifications! Make sure account $(whoami) is added to the CanESM gitlab group!"
+        fi
     fi
 fi
-
-CFG_SHA1=`git rev-parse HEAD`
+CFG_SHA1=$(git rev-parse HEAD)
 
 #----------------- update run log database
 printf "Updating run log database $LOG_DB ... \n"
-datef=`date +"%Y-%m-%d %T"`
+datef=$(date +"%Y-%m-%d %T")
 run_log_db_update="INSERT INTO events (Date, Event, Config_SHA1, CanESM_SHA1, Production)\
                     values('$datef','$EVENT','$CFG_SHA1','$SRC_CANESM_SHA1','$PRODUCTION')"
 sqlite3 $LOG_DB "$run_log_db_update"
@@ -206,7 +203,7 @@ sqlite3 $LOG_DB "$run_log_db_update"
 #----------------- dump run log database to html text file
 if [ $HTML_DUMP -eq 1 ]; then
     RUN_DISP_DIR=${HPFX_RUNLOG_DIR}/${CFG_BRANCH}
-    COLUMN_TITLES=`sqlite3 $LOG_DB "Pragma table_info(events)" | awk -F"|" '{print $2}'`
+    COLUMN_TITLES=$(sqlite3 $LOG_DB "Pragma table_info(events)" | awk -F"|" '{print $2}')
 
     # check if the hpfx runlog display directory has been created.. it shouldve been created in 'adv-setup'
     if [[ ! -d $RUN_DISP_DIR ]]; then
