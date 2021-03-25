@@ -1631,25 +1631,35 @@ def load_ccc(
                 # It can be 1 digit, 4 digits, 10 digits or whatever.
                 # The subsequent components do need to have the specified number of places.
                 # So e.g. for time_input = 'YYYYMMDD', the month and day both have to take up two places.
-                l_date_part = chksme(time_input)
-                d_t = {}
+
+                l_date_part = chksme(time_input) # list with one character for each part of the date, e.g. ['Y', 'M']
+                d_date_part = {} # dict that will contain an array of years, months, etc
                 d_fmt_date = {}
-                a = np.array(tv)
+                timestamps = np.array(tv)
                 for s in l_date_part[::-1]:
                     m0 = time_input.index(s)
                     m1 = time_input.rindex(s) + 1
-                    nm = m1-m0
-                    assert time_input[m0:m1] == s*nm
-                    assert time_input.count(s) == nm
+                    nm = m1-m0 # number of places the date part occupies. E.g. for 'YYYYMM', s = 'M' gives nm = 2.
+                    assert time_input[m0:m1] == s*nm, 'error processing {} part of {} timestamp'.format(s,time_input)
+                    assert time_input.count(s) == nm, 'error processing {} part of {} timestamp'.format(s,time_input)
                     d_fmt_date[s] = '%.' + str(nm) + 'i'
-                    if s == l_date_part[0]:
-                        d_t[s] = a
-                    else:
+                    if s in l_date_part[1:]:
+                        # Extract the part of the integer giving the desired part of the date.
+                        # Do this by getting the remainder after division by factor 'b' and then
+                        # dividing by 'b' to prepare for the next loop iteration.
                         b = 10**nm
-                        d_t[s] = np.mod(a, b)
-                        a -= d_t[s]
-                        a /= b
+                        d_date_part[s] = np.mod(timestamps, b)
+                        timestamps -= d_date_part[s]
+                        timestamps /= b
+                    else:
+                        # If this is the last remaining part of the date, all the other parts have
+                        # already been extracted and nothing else needs to be done.
+                        d_date_part[s] = timestamps
                 fmt_date = ''.join([d_fmt_date[s] for s in l_date_part])
+                # d_date_part now contains an array for each part of the date. E.g. for year & month:
+                #   d_date_part['Y'] = np.array([ 1980, 1980, 1980, ... ])
+                #   d_date_part['M'] = np.array([    1,    2,    3, ... ])
+                del timestamps, d_fmt_date
 
                 if check_date_parsing:
                     fmt = '%.{}i'.format(len(time_input))
@@ -1657,33 +1667,33 @@ def load_ccc(
                     
                 if validate_time_ranges:
                     # Check that valid values were found.
-                    if 'Y' in d_t: # years
-                        assert np.all( d_t['Y'] >= yr0 )
-                        assert np.all( d_t['Y'] <= yr1 )
-                    if 'M' in d_t: # months
-                        assert np.all( d_t['M'] <= mpy )
-                    if 'D' in d_t: # days
-                        assert np.all( d_t['D'] >= 1 )
-                        assert np.all( d_t['D'] <= max(dpm) )
-                    if 'H' in d_t: # hours
-                        assert np.all( d_t['H'] >= 0 )
-                        assert np.all( d_t['H'] <= hpd-1 )
+                    if 'Y' in d_date_part: # years
+                        assert np.all( d_date_part['Y'] >= yr0 )
+                        assert np.all( d_date_part['Y'] <= yr1 )
+                    if 'M' in d_date_part: # months
+                        assert np.all( d_date_part['M'] <= mpy )
+                    if 'D' in d_date_part: # days
+                        assert np.all( d_date_part['D'] >= 1 )
+                        assert np.all( d_date_part['D'] <= max(dpm) )
+                    if 'H' in d_date_part: # hours
+                        assert np.all( d_date_part['H'] >= 0 )
+                        assert np.all( d_date_part['H'] <= hpd-1 )
                     
                 if relabel_model_years: 
-                    d_t['Y'] -= model_year_offset
+                    d_date_part['Y'] -= model_year_offset
                 
                 # Get list of tuples giving the dates in the time grid. 
                 # Each tuple entry is a part of the date, i.e. year, month,
                 # day, or hour.
                 # E.g. for YYYYMM format, the tuples are (year, month). 
-                lt = zip( *[ d_t[sp] for sp in l_date_part ] )
+                lt = zip( *[ d_date_part[sp] for sp in l_date_part ] )
 
                 if check_date_parsing:
                     # Recreate the list of times to ensure that the values have
                     # been correctly parsed
                     d_t2 = {}
                     for sp in l_date_part:
-                        g = np.array(d_t[sp])
+                        g = np.array(d_date_part[sp])
                         if sp in ['Y'] and relabel_model_years: 
                             # for the check, undo the year relabelling
                             g += model_year_offset
