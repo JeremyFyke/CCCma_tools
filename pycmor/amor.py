@@ -1463,6 +1463,8 @@ def load_ccc(
             
             tv = dv['time']  
             # tv = array giving time grid as provided in the ccc file
+            assert isinstance(tv, np.ndarray), 'ccc file time grid should be an array'
+            assert isinstance(tv[0], int), 'ccc file time grid should be array of integers'
             
             time_bnds_method = 'requested frequency'
 
@@ -1492,10 +1494,7 @@ def load_ccc(
             else:
                 msg('Unknown frequency: ' + frequency, excep=True)
         
-            t = str(tv[0])
             date_formats = ['YYYY', 'YYYYMM', 'YYYYMMDD', 'YYYYMMDDHH']
-            if time_input in date_formats:
-                assert len(t) == len(time_input)
 
             validate_time_ranges = True
             check_date_parsing = True
@@ -1623,22 +1622,38 @@ def load_ccc(
 
             
             if time_input in date_formats:
-            
+
+                # Parse the time values in array 'tv' to get component of the date.
+                # E.g. for time_input = 'YYYYMMDD' and tv[0] = 19840512, tv[0] is parsed to get
+                # the year (1984), month (05) and day (12).
+                # The first component can have any number of places.
+                # E.g. for time_input = 'YYYYMMDD', the year doesn't have to be 4 digits.
+                # It can be 1 digit, 4 digits, 10 digits or whatever.
+                # The subsequent components do need to have the specified number of places.
+                # So e.g. for time_input = 'YYYYMMDD', the month and day both have to take up two places.
                 l_date_part = chksme(time_input)
-                d_ind = {}
-                fmt_date = ''
-                for s in l_date_part:
+                d_t = {}
+                d_fmt_date = {}
+                a = np.array(tv)
+                for s in l_date_part[::-1]:
                     m0 = time_input.index(s)
                     m1 = time_input.rindex(s) + 1
                     nm = m1-m0
                     assert time_input[m0:m1] == s*nm
-                    d_ind[s] = (m0, m1)
-                    fmt_date += '%.' + str(nm) + 'i'
-                d_t = {}
-                l = [str(m) for m in tv]
-                for sp in l_date_part:
-                    m0, m1 = tuple([ d_ind[sp][0], d_ind[sp][1] ])
-                    d_t[sp] = np.array( [int(s[m0:m1]) for s in l ] )
+                    assert time_input.count(s) == nm
+                    d_fmt_date[s] = '%.' + str(nm) + 'i'
+                    if s == l_date_part[0]:
+                        d_t[s] = a
+                    else:
+                        b = 10**nm
+                        d_t[s] = np.mod(a, b)
+                        a -= d_t[s]
+                        a /= b
+                fmt_date = ''.join([d_fmt_date[s] for s in l_date_part])
+
+                if check_date_parsing:
+                    fmt = '%.{}i'.format(len(time_input))
+                    l_formatted_times = [str(fmt % m) for m in tv]
                     
                 if validate_time_ranges:
                     # Check that valid values were found.
@@ -1675,7 +1690,7 @@ def load_ccc(
                         d_t2[sp] = g
                     lt2 = zip( *[ d_t2[sp] for sp in l_date_part ] )
                     l2 = [str(fmt_date % t) for t in lt2]
-                    assert l == l2, 'Time values incorrectly parsed'
+                    assert l_formatted_times == l2, 'Time values incorrectly parsed'
                     
                 d_dp = {'Y' : 'year', 'M' : 'month', 'D' : 'day', 'H' : 'hour'}
                 
