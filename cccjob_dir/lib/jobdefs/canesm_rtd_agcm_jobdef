@@ -23,6 +23,7 @@ set -a
  keep_old_rtdiag=off
  rtd_xtrachem=on
  rtd_ssvars=off
+ rtd_sstrac=off
  
 #  * ............................. Deck Definition .............................
 
