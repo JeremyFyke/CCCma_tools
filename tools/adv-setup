@@ -413,9 +413,6 @@ git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git --branch master 
 # create branch and override existing remote branch 
 cd $config_repo
 git checkout -b $CFG_BRANCH || bail "Failed to create config repo branch for this runid"
-if (( CANESM_CMIP == 1 )); then
-    git push --force -u origin $CFG_BRANCH || bail "Failed to push config repo!"
-fi
 cd $WRK_DIR
 
 # copy config files into config repo
