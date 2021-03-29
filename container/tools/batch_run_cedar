@@ -142,7 +142,7 @@ next_year=$(( $current_year + 1 ))
 
 if [ "$next_year" -le "$end_year" ]; then
     sed -i "s/current_year=.*/current_year=${next_year}/" canesm.cfg
-    sbatch $CANESM_SRC_ROOT/CCCma_tools/tools/container_tools/batch_run_cedar
+    sbatch $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_run_cedar
 fi
 
 
