@@ -11,11 +11,10 @@ import os
 import sys
 import argparse
 import re
-#import yaml
+import yaml
 import shutil
 from lib.linter import *
 from lib.fixer import *
-from pyyaml.lib3 import yaml
 
 def parse_arguments():
     parser = argparse.ArgumentParser(description='FAST: Fortran Adaptive Standardization Tool. This tool serves multiple purposes; \
