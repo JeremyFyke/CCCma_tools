@@ -11,4 +11,4 @@ git scheckout gcc-compile
 cd
 mkdir run
 cd run
-ln -s /home/canesm/canesm/CCCma_tools/tools/container_tools/* .
+ln -s /home/canesm/canesm/CCCma_tools/container/tools/* .
