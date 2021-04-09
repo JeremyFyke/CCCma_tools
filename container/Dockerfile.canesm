@@ -1,0 +1,36 @@
+FROM cccma/esmf:latest
+
+# Third party libraries and utilities
+RUN apt-get -y update && apt-get -y install \
+    liburi-perl  \
+    python3.8 \
+    python3-pip \
+    tmux \
+    vim-tiny \
+ && rm -rf /var/lib/apt/lists/*    
+
+# Make python use python3
+RUN ln -s /usr/bin/python3 /usr/bin/python
+
+# Create the canesm user, and clone the code
+RUN groupadd -r canesm \
+ && useradd -m -s /bin/bash -d /home/canesm -b /home/canesm -g canesm canesm 
+
+USER canesm
+WORKDIR /home/canesm
+
+COPY --chown=canesm setup-canesm-container \
+                    README_canesm_container.md /home/canesm/
+
+# setup infrastructure python environment
+COPY python-requirements.txt .
+RUN pip3 install -r python-requirements.txt
+
+# set the PATH variable
+ENV PATH=$PATH:/home/canesm/canesm/CCCma_tools/tools:/home/canesm/canesm/CCCma_tools/scripts/comm
+
+RUN chmod u+x /home/canesm/setup-canesm-container
+
+# Enter using bash
+#CMD ["/bin/bash"]
+ENTRYPOINT /home/canesm/setup-canesm-container && /bin/bash

@@ -1,0 +1,21 @@
+# Linter specification file template. Place this in the root of the repository to lint
+
+# Directories and files to ignore
+ignore:
+  directories:
+    - ./physics/atmosphere/clouds/isccp_simulator
+    - ./physics/ocean
+    - ./external
+    - ./build
+  files:
+    - ./spectral_canesm/lsmod/cosp5.F
+
+# Rules for various checks
+rules:
+  implicit_none: error      # implicit none in all program components
+  intent: error             # intent on all variables
+  goto: warning             # go to statements and arithmetic if's
+  single_var: error         # single variable declaration per statement
+  decl_separation: error     # all variable declarations require ::
+  fixed_form: error         # no fixed form Fortran
+  hollerith_var: warning    # scan for hollerith variables

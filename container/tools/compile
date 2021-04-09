@@ -1,0 +1,49 @@
+#!/bin/bash
+
+# Basic compile script for CanESM in the docker container under gcc compiler
+CWD=$(pwd)
+REPO_PATH=/home/canesm/canesm
+
+MAKE_ARGS="MKMF_TEMPLATE=mkmf.gcc"
+#---------------
+# Compile CanAM
+#---------------
+cd ${REPO_PATH}/CanAM/build
+#-- get cppdef files
+cp include/.defaults/*.h .
+sed -i 's/#define _PAR_NNODE_A             32/#define _PAR_NNODE_A             4/' cppdef_sizes.h # default to 4 mpi tasks for the AGCM
+AGCM_CPP_ARGS="CPP_CONFIG_FILE=$(pwd)/cppdef_config.h CPP_SIZES_FILE=$(pwd)/cppdef_sizes.h" # AGCM makefile requires these as args to avoid using the default
+make $MAKE_ARGS clean && make $MAKE_ARGS $AGCM_CPP_ARGS > ${CWD}/compile_canam.log 2>&1 &
+
+#---------------
+# compile CanCPL
+#---------------
+cd ${REPO_PATH}/CanCPL/build
+ln -s ../../CanAM/build/cppdef* .
+make $MAKE_ARGS clean && make $MAKE_ARGS  > ${CWD}/compile_cancpl.log 2>&1 &
+
+#--------------
+# Compile NEMO
+#--------------
+#-- First setup some input files from other components
+cd ${REPO_PATH}/CanNEMO/nemo/NEMO/external
+rm -f cppdef_*
+ln -s ${REPO_PATH}/CanAM/build/cppdef_sizes.h cppdef_sizes.h90
+ln -s ${REPO_PATH}/CanAM/build/cppdef_config.h cppdef_config.h90
+cp ${REPO_PATH}/CanCPL/src/comm/com_cpl.F90 .
+sed -i 's/cppdef_sizes.h/cppdef_sizes.h90/' com_cpl.F90
+sed -i 's/cppdef_config.h/cppdef_config.h90/' com_cpl.F90
+
+#-- compile!
+cd ${REPO_PATH}/CanNEMO/nemo/CONFIG
+./makenemo clean -n CCC_CANCPL_ORCA1_LIM_CMOC -m gfortran_linux \
+    && ./makenemo -j 8 -n CCC_CANCPL_ORCA1_LIM_CMOC -m gfortran_linux add_key "key_nosignedzero" > ${CWD}/compile_cannemo.log 2>&1 &
+
+wait
+cd $CWD
+rm -f AGCM CPL nemo.exe
+for target in "${REPO_PATH}/CanAM/build/bin/AGCM" "${REPO_PATH}/CanCPL/build/CPL" \
+	      "${REPO_PATH}/CanNEMO/nemo/CONFIG/CCC_CANCPL_ORCA1_LIM_CMOC/BLD/bin/nemo.exe" ; do
+    [ -f "$target" ] && ln -s $target . || echo "failed to link ${target}"  
+	      
+done

@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# Sets up CanESM5 to run in the Docker container
+git clone --recursive https://gitlab.com/cccma/canesm.git
+
+# Get desired version of canesm - SET LATER
+cd canesm
+git scheckout gcc-compile
+
+# Create directories to work in
+cd
+mkdir run
+cd run
+ln -s /home/canesm/canesm/CCCma_tools/container/tools/* .

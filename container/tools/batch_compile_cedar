@@ -35,7 +35,7 @@ cp -rp ${CANESM_SRC_ROOT} ./canesm
 
 echo "batch_compile_cedar PWD: " $PWD
 
-singularity exec --pwd ${CWD} -e --cleanenv -B /home -B /project -B /scratch -B /localscratch ${CONTAINER_IMAGE} ./canesm/CCCma_tools/tools/container_tools/compile_cedar
+singularity exec --pwd ${CWD} -e --cleanenv -B /home -B /project -B /scratch -B /localscratch ${CONTAINER_IMAGE} ./canesm/CCCma_tools/container/tools/compile_cedar
 
 #cd $CWD
 
