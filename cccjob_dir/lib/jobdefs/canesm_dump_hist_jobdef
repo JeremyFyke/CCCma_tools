@@ -21,9 +21,9 @@ set -a
    mon=$(printf "%02d" `expr $run_start_month - 1`)
    if [ $mon -lt 1 ] ; then
      mon=12
-     year=`expr $run_start_year - 1`
+     year=$(printf "%04d" `expr $run_start_year - 1`)
    else
-     year=$run_start_year
+     year=$(printf "%04d" $run_start_year)
    fi
  fi
 

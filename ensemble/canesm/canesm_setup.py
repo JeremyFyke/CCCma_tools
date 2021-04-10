@@ -379,24 +379,24 @@ class CanESMsetup:
 
         # define details about the execs
         atmos = {'base_file_loc'   : f'{base_exec_storage_dir}', 
-                 'base_file_pat'   : f'mc_*_ab',
+                 'base_file_name'  : f'mc_{base_runid}_ab',
                  'new_file_loc'    : f'{run_exec_storage_dir}',
                  'new_file_name'   : f'mc_{self.runid}_ab'}
 
         coupler = {'base_file_loc'   : f'{base_exec_storage_dir}', 
-                   'base_file_pat'   : f'mc_*_cpl.exe',
+                   'base_file_name'  : f'mc_{base_runid}_cpl.exe',
                    'new_file_loc'    : f'{run_exec_storage_dir}',
                    'new_file_name'   : f'mc_{self.runid}_cpl.exe'}
 
         ocean = { 'base_file_loc' : f'{base_exec_storage_dir}', 
-                  'base_file_pat' : f'mc_*_nemo.exe',
+                  'base_file_name': f'mc_{base_runid}_nemo.exe',
                   'new_file_loc'  : f'{run_exec_storage_dir}',
                   'new_file_name' : f'mc_{self.runid}_nemo.exe'}
 
         # define details about the exec bundle files
         date = previous_month(year=self.start_year, month=self.start_month)
-        new_exec_bundle_file = f'mc_{self.runid}_{date}_exetar.tar.gz'
-        base_exec_bundle = f'mc_{base_runid}_{date}_exetar.tar.gz'
+        new_exec_bundle_dir = f'mc_{self.runid}_{date}_exes'
+        base_exec_bundle_dir = f'mc_{base_runid}_{date}_exes'
 
         # determine what executables need to be duplicated
         if self.config == 'ESM':
@@ -408,26 +408,29 @@ class CanESMsetup:
 
         # copy/link executables
         for exe_type,exe_info in exes_to_copy.items():
-            find_cmd = f'find {exe_info["base_file_loc"]} -maxdepth 1 -not -xtype l -name "{exe_info["base_file_pat"]}"'
+            find_cmd = f'find {exe_info["base_file_loc"]} -maxdepth 1 -not -xtype l -name "{exe_info["base_file_name"]}"'
             base_exes = self.run_command(find_cmd).stdout.strip().split('\n')
-            print(f'Found {" ".join(base_exes)}')
-            if len(base_exes) == 0:
-                raise Exception(f'No {exe_type} base executable found! Did the base compile succeed?') 
-            elif len(base_exes) > 1:
-                # This may not be required. If this comes up, we need to add functionality to pull the most 
-                # up to date version.
-                raise Exception(f'More than one {exe_type} base executable found! Picking the most up to date version not yet supported.')
-            else:
 
-                # create link to new executable, to be used in the run
-                base_exe = base_exes[0].strip()
-                self._copy_file(src_file = base_exe, 
-                                dest_file = os.path.join(exe_info['new_file_loc'],exe_info['new_file_name']),
-                                link = True) # save space via linking
+            # filter out empty elements in base_exes
+            base_exes = list(filter(None, base_exes))
+            
+            # assert that we found ONE executable
+            if len(base_exes) != 1:
+                err_string =  f'_compile_shared didnt successfully find {exe_info["base_file_name"]}!'
+                err_string += f'\nDid the compilation succeed?\n'
+                raise Exception(err_string)
+
+            print(f'Found {" ".join(base_exes)}')
+
+            # create link to new executable, to be used in the run
+            base_exe = base_exes[0].strip()
+            self._copy_file(src_file = base_exe, 
+                            dest_file = os.path.join(exe_info['new_file_loc'],exe_info['new_file_name']),
+                            link = True) # save space via linking
 
         # copy saved executable bundle file
-        target_file = os.path.join(base_runpath, f'{base_exec_bundle}*')
-        self.run_command(f'cp {target_file} tmp.tar.gz && save tmp.tar.gz {new_exec_bundle_file} && rm -f tmp.tar.gz')
+        target_file = os.path.join(base_runpath, f'{base_exec_bundle_dir}*')
+        self.run_command(f'cp -r {target_file} tmp_dir && save tmp_dir {new_exec_bundle_dir} && rm -rf tmp_dir')
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
         if link:

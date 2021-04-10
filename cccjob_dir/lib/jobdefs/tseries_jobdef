@@ -96,10 +96,10 @@ cat > Execute_Script <<'end_of_script'
     TS_end_mon=$current_month
   fi
 
-  TS_start_year=`echo $TS_start_year|awk '{printf "%3.3d",$1}' -`
-  TS_start_mon=`echo $TS_start_mon|awk '{printf "%2.2d",$1}' -`
-  TS_end_year=`echo $TS_end_year|awk '{printf "%3.3d",$1}' -`
-  TS_end_mon=`echo $TS_end_mon|awk '{printf "%2.2d",$1}' -`
+  TS_start_year=`echo $TS_start_year|awk '{printf "%04d",$1}' -`
+  TS_start_mon=`echo $TS_start_mon|awk '{printf "%02d",$1}' -`
+  TS_end_year=`echo $TS_end_year|awk '{printf "%04d",$1}' -`
+  TS_end_mon=`echo $TS_end_mon|awk '{printf "%02d",$1}' -`
 
   [ -z "$TS_start_year" ] && bail "TS_start_year is null"
   [ -z "$TS_end_year" ]   && bail "TS_end_year is null"
@@ -454,10 +454,10 @@ cat > Execute_Script <<'end_of_script'
     tseries_end_year=$current_year
     tseries_end_mon=$current_month
   fi
-  tseries_start_year=`echo $tseries_start_year|awk '{printf "%3.3d",$1}' -`
-  tseries_start_mon=`echo $tseries_start_mon|awk '{printf "%2.2d",$1}' -`
-  tseries_end_year=`echo $tseries_end_year|awk '{printf "%3.3d",$1}' -`
-  tseries_end_mon=`echo $tseries_end_mon|awk '{printf "%2.2d",$1}' -`
+  tseries_start_year=`echo $tseries_start_year|awk '{printf "%04d",$1}' -`
+  tseries_start_mon=`echo $tseries_start_mon|awk '{printf "%02d",$1}' -`
+  tseries_end_year=`echo $tseries_end_year|awk '{printf "%04d",$1}' -`
+  tseries_end_mon=`echo $tseries_end_mon|awk '{printf "%02d",$1}' -`
 
   # Perform checks on variables that are set dynamically
   [ -z "$tseries_start_year" ] && bail "tseries_start_year is null"
@@ -586,13 +586,13 @@ EOF
   #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
   # Loop over year/month of the requested range and run tseries_x for each month
-  tseries_curr_year=`echo $tseries_start_year|awk '{y=$1-1;printf "%3.3d", y}' -`
+  tseries_curr_year=`echo $tseries_start_year|awk '{y=$1-1;printf "%04d", y}' -`
   nnts=0
   while [ $tseries_curr_year -lt $tseries_end_year ]; do
-    tseries_curr_year=`echo $tseries_curr_year|awk '{y=1+$1;printf "%3.3d", y}' -`
+    tseries_curr_year=`echo $tseries_curr_year|awk '{y=1+$1;printf "%04d", y}' -`
     eval year\=$tseries_curr_year
     if [ $tseries_curr_year -eq $tseries_start_year ]; then
-      mm=`echo $tseries_start_mon|awk '{m=$1-1;printf "%2.2d", m}' -`
+      mm=`echo $tseries_start_mon|awk '{m=$1-1;printf "%02d", m}' -`
     else
       mm=0
     fi
@@ -602,7 +602,7 @@ EOF
       mm_end=12
     fi
     while [ $mm -lt $mm_end ]; do
-      mm=`echo $mm|awk '{m=1+$1;printf "%2.2d", m}' -`
+      mm=`echo $mm|awk '{m=1+$1;printf "%02d", m}' -`
       eval mon\=$mm
       # model will determine default file names
       model=${tseries_prefix_}${tseries_curr_year}_m${mm}_

@@ -109,10 +109,10 @@
    tsplot_end_year=$current_year
    tsplot_end_mon=$current_month
  fi
- tsplot_start_year=`echo $tsplot_start_year|awk '{printf "%3.3d",$1}' -`
- tsplot_start_mon=`echo $tsplot_start_mon|awk '{printf "%2.2d",$1}' -`
- tsplot_end_year=`echo $tsplot_end_year|awk '{printf "%3.3d",$1}' -`
- tsplot_end_mon=`echo $tsplot_end_mon|awk '{printf "%2.2d",$1}' -`
+ tsplot_start_year=`echo $tsplot_start_year|awk '{printf "%04d",$1}' -`
+ tsplot_start_mon=`echo $tsplot_start_mon|awk '{printf "%02d",$1}' -`
+ tsplot_end_year=`echo $tsplot_end_year|awk '{printf "%04d",$1}' -`
+ tsplot_end_mon=`echo $tsplot_end_mon|awk '{printf "%02d",$1}' -`
 
  # Perform checks on variables that are set dynamically
  [ -z "$tsplot_start_year" ] && bail "tsplot_start_year is null"
@@ -181,12 +181,12 @@
 
    # Generate a list of time series file names and assign these names
    # to variables tsplot01, tsplot02, ...
-   tsplot_curr_year=`echo $tsplot_start_year|awk '{y=$1-1;printf "%3.3d", y}' -`
+   tsplot_curr_year=`echo $tsplot_start_year|awk '{y=$1-1;printf "%04d", y}' -`
    nnts=0
    while [ $tsplot_curr_year -lt $tsplot_end_year ]; do
-     tsplot_curr_year=`echo $tsplot_curr_year|awk '{y=1+$1;printf "%3.3d", y}' -`
+     tsplot_curr_year=`echo $tsplot_curr_year|awk '{y=1+$1;printf "%04d", y}' -`
      if [ $tsplot_curr_year -eq $tsplot_start_year ]; then
-       mm=`echo $tsplot_start_mon|awk '{m=$1-1;printf "%2.2d", m}' -`
+       mm=`echo $tsplot_start_mon|awk '{m=$1-1;printf "%02d", m}' -`
      else
        mm=0
      fi
@@ -196,7 +196,7 @@
        mm_end=12
      fi
      while [ $mm -lt $mm_end ]; do
-       mm=`echo $mm|awk '{m=1+$1;printf "%2.2d", m}' -`
+       mm=`echo $mm|awk '{m=1+$1;printf "%02d", m}' -`
        bname=${tsplot_prefix_}${tsplot_curr_year}_m${mm}_
        for suffix in $tsplot_suffix_list; do
          mlist=`echo $suffix|awk -F'+' '{print $2}' -`
@@ -208,18 +208,18 @@
            for xx in $mlist; do
              if [ $xx -eq $mm ]; then
                if [ $nnts -lt 99 ]; then
-                 nnts=`echo $nnts|awk '{printf "%2.2d",$1+1}' -`
+                 nnts=`echo $nnts|awk '{printf "%02d",$1+1}' -`
                else
-                 nnts=`echo $nnts|awk '{printf "%3.3d",$1+1}' -`
+                 nnts=`echo $nnts|awk '{printf "%04d",$1+1}' -`
                fi
                eval tsplot${nnts}=$bname$suffix
              fi
            done
          else
            if [ $nnts -lt 99 ]; then
-             nnts=`echo $nnts|awk '{printf "%2.2d",$1+1}' -`
+             nnts=`echo $nnts|awk '{printf "%02d",$1+1}' -`
            else
-             nnts=`echo $nnts|awk '{printf "%3.3d",$1+1}' -`
+             nnts=`echo $nnts|awk '{printf "%04d",$1+1}' -`
            fi
            eval tsplot${nnts}=$bname$suffix
          fi

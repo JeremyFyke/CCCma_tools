@@ -208,9 +208,9 @@ EOF
         *) bail "Invalid variable $VAR" ;;
       esac
       # loop over years yearb to yeare
-      yyy=`echo $yearb|awk '{printf "%3.3d",$1-1}' -`
+      yyy=`echo $yearb|awk '{printf "%04d",$1-1}' -`
       while [ $yyy -lt $yeare ]; do
-        yyy=`echo $yyy|awk '{printf "%3.3d",$1+1}' -`
+        yyy=`echo $yyy|awk '{printf "%04d",$1+1}' -`
 
         # Add month and reformat for select
         y01=`echo $yyy|awk '{printf "%8d01",$1}' -`

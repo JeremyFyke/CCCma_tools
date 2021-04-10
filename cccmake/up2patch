@@ -1557,12 +1557,12 @@ sub set_patch_time_stamp {
 
   # Get YMD HMS values for this modification time
   my ($sec,$min,$hour,$day,$mon,$year) = localtime($mtime_hr);
-  $sec  = sprintf("%2.2d",$sec);
-  $min  = sprintf("%2.2d",$min);
-  $hour = sprintf("%2.2d",$hour);
-  $day  = sprintf("%2.2d",$day);
-  $mon  = sprintf("%2.2d",$mon+1);
-  $year = sprintf("%4.4d",$year+1900);
+  $sec  = sprintf("%02d",$sec);
+  $min  = sprintf("%02d",$min);
+  $hour = sprintf("%02d",$hour);
+  $day  = sprintf("%02d",$day);
+  $mon  = sprintf("%02d",$mon+1);
+  $year = sprintf("%04d",$year+1900);
 
   # Determine numeric time zone
   my $now = time;
@@ -1570,7 +1570,7 @@ sub set_patch_time_stamp {
   my $gtz = timelocal( gmtime($now) );
   # Number of hours between here and Greenwich
   my $tz = 100*(($ltz - $gtz)/3600);
-  $tz = sprintf("%4.4d",$tz);
+  $tz = sprintf("%04d",$tz);
 
   # Finally format the string as required for unified diffs
   my $time_stamp = "${year}-${mon}-${day} ${hour}:${min}:${sec}.$subsec $tz";

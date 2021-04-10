@@ -119,7 +119,7 @@ fi
 FORT_BUFFERED=TRUE ; export FORT_BUFFERED
 FORT_BUFFERCOUNT=100 ; export FORT_BUFFERCOUNT
 FORT_BLOCKSIZE=1048576 ; export FORT_BLOCKSIZE
-PATH=`$SCRIPTS/subproc/clnstrng "$CCRNSRC/bin_ppp_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS:$RTEXTBLS/svpgm:$CCRNOPTBIN:$RTEXTBLS/lopgm_r8i8:$CCRNSRC/source${OSbin}/$DEFDIAG:.:$PATH" ':'` ; export PATH
+PATH=`$SCRIPTS/subproc/clnstrng "$CCRNSRC/bin_ppp_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS/bin_diag:$CCRNOPTBIN:$CCRNSRC/source${OSbin}/$DEFDIAG:.:$PATH" ':'` ; export PATH
 
 
 
@@ -132,42 +132,6 @@ F77_float1_openmp="${EVF90}         -nbs -WB -g -O2 -traceback -m64 -mavx -fixed
 
 NO_STOP_MESSAGE='' ; export NO_STOP_MESSAGE
 
-LOCOMM="$RTEXTBLS/libLOSUB_comm.a" ; export LOCOMM
-LOCOMM_float1="$RTEXTBLS/libLOSUB_comm_float1.a" ; export LOCOMM_float1
-LOCOMM_float1_openmp="$RTEXTBLS/libLOSUB_comm_float1_openmp.a" ; export LOCOMM_float1_openmp
-LOCOMM_float2="$RTEXTBLS/libLOSUB_comm_float2.a" ; export LOCOMM_float2
-LOCOMM_openmp="$RTEXTBLS/libLOSUB_comm_openmp.a" ; export LOCOMM_openmp
-
-LODIAG="$RTEXTBLS/libLOSUB_diag.a" ; export LODIAG
-LODIAG_float1="$RTEXTBLS/libLOSUB_diag_float1.a" ; export LODIAG_float1
-LODIAG_float1_openmp="$RTEXTBLS/libLOSUB_diag_float1_openmp.a" ; export LODIAG_float1_openmp
-LODIAG_float2="$RTEXTBLS/libLOSUB_diag_float2.a" ; export LODIAG_float2
-LODIAG_openmp="$RTEXTBLS/libLOSUB_diag_openmp.a" ; export LODIAG_openmp
-
-LOMODEL="$RTEXTBLS/libLOSUB_model.a" ; export LOMODEL
-LOMODEL_float1="" ; export LOMODEL_float1
-LOMODEL_float1_openmp="$RTEXTBLS/libLOSUB_model_float1_openmp.a" ; export LOMODEL_float1_openmp
-LOMODEL_float2="$RTEXTBLS/libLOSUB_model_float2.a" ; export LOMODEL_float2
-LOMODEL_openmp="$RTEXTBLS/libLOSUB_model_openmp.a" ; export LOMODEL_openmp
-
-LOPLOT="$RTEXTBLS/libLOSUB_plots.a" ; export LOPLOT
-LOPLOT_float1="$RTEXTBLS/libLOSUB_plots_float1.a" ; export LOPLOT_float1
-LOPLOT_float1_openmp="$RTEXTBLS/libLOSUB_plots_float1_openmp.a" ; export LOPLOT_float1_openmp
-LOPLOT_float2="$RTEXTBLS/libLOSUB_plots_float2.a" ; export LOPLOT_float2
-LOPLOT_openmp="$RTEXTBLS/libLOSUB_plots_openmp.a" ; export LOPLOT_openmp
-
-LINK="-L$RTEXTBLS -lLOSUB_model -lLOSUB_diag -lLOSUB_comm" ; export LINK
-LINK_float1="-L$RTEXTBLS                      -lLOSUB_diag_float1 -lLOSUB_comm_float1" ; export LINK_float1
-LINK_float1_openmp="-L$RTEXTBLS -lLOSUB_model_float1_openmp -lLOSUB_diag_float1_openmp -lLOSUB_comm_float1_openmp " ; export LINK_float1_openmp
-LINK_float2="-L$RTEXTBLS -lLOSUB_model_float2 -lLOSUB_diag_float2 -lLOSUB_comm_float2 " ; export LINK_float2
-LINK_openmp="-L$RTEXTBLS -lLOSUB_model_openmp -lLOSUB_diag_openmp -lLOSUB_comm_openmp " ; export LINK_openmp
-
-LINKPLT="-L${RTEXTBLS} -lLOSUB_plots -lLOSUB_diag -lLOSUB_comm" ; export LINKPLT
-LINKPLT_float1="-L${RTEXTBLS} -lLOSUB_plots_float1 -lLOSUB_diag_float1 -lLOSUB_comm_float1" ; export LINKPLT_float1
-LINKPLT_float1_openmp="-L$RTEXTBLS -lLOSUB_plots_float1_openmp -lLOSUB_diag_float1_openmp -lLOSUB_comm_float1_openmp " ; export LINKPLT_float1_openmp
-LINKPLT_float2="-L$RTEXTBLS -lLOSUB_plots_float2 -lLOSUB_diag_float2 -lLOSUB_comm_float2 " ; export LINKPLT_float2
-LINKPLT_openmp="-L$RTEXTBLS -lLOSUB_plots_openmp -lLOSUB_diag_openmp -lLOSUB_comm_openmp " ; export LINKPLT_openmp
-
 NCARG_ROOT="/space/hall4/sitestore/eccc/crd/ppp_src/ncar_lnx64_32_ifort_193/ncarg_4.4.2" ; export NCARG_ROOT
 
 NCAR_LIB_PATH="$NCARG_ROOT/lib" ; export NCAR_LIB_PATH
@@ -177,24 +141,6 @@ LINKNCAR_float1_openmp=" " ; export LINKNCAR_float1_openmp
 LINKNCAR_float2=" " ; export LINKNCAR_float2
 LINKNCAR_openmp=" " ; export LINKNCAR_openmp
 
-LINKIMSL=" " ; export LINKIMSL
-LINKIMSL_float1=" " ; export LINKIMSL_float1
-LINKIMSL_float1_openmp=" " ; export LINKIMSL_float1_openmp
-LINKIMSL_float2=" " ; export LINKIMSL_float2
-LINKIMSL_openmp=" " ; export LINKIMSL_openmp
-
-LINKNAG=" " ; export LINKNAG
-LINKNAG_float1=" " ; export LINKNAG_float1
-LINKNAG_float1_openmp=" " ; export LINKNAG_float1_openmp
-LINKNAG_float2=" " ; export LINKNAG_float2
-LINKNAG_openmp=" " ; export LINKNAG_openmp
-
-LINKEXT=" $LINKIMSL $LINKNAG " ; export LINKEXT
-LINKEXT_float1=" $LINKIMSL_float1 $LINKNAG_float1 " ; export LINKEXT_float1
-LINKEXT_float1_openmp=" $LINKIMSL_float1_openmp $LINKNAG_float1_openmp " ; export LINKEXT_float1_openmp
-LINKEXT_float2=" $LINKIMSL_float2 $LINKNAG_float2 " ; export LINKEXT_float2
-LINKEXT_openmp=" $LINKIMSL_openmp $LINKNAG_openmp " ; export LINKEXT_openmp
- 
 if [ -n "$MANPATH" ] ; then
  set HLDPATH=`$SCRIPTS/subproc/clnstrng "${MANPATH}" ':'`
  MANPATH="$HLDPATH" ; export MANPATH

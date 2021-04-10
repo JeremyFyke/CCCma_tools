@@ -71,7 +71,7 @@
        # special treatment for djf
        if [ x"$lc_days" = "xdjf" ]; then
          # set if current and previous years are more than 1 year apart
-         ym1=`echo $current_year|awk '{y=$1-1;printf "%3.3d",y}' -`
+         ym1=`echo $current_year|awk '{y=$1-1;printf "%04d",y}' -`
          if [ $previous_year -ne $ym1 ]; then
            yrange=${previous_year}_$current_year   # memory99=1
          fi
@@ -85,7 +85,7 @@
        # special treatment for djf
        if [ x"$lc_days" = "xdjf" ]; then
          # set if current and next years are more than 1 year apart
-         ym1=`echo $next_year|awk '{y=$1-1;printf "%3.3d",y}' -`
+         ym1=`echo $next_year|awk '{y=$1-1;printf "%04d",y}' -`
          if [ $current_year -ne $ym1 ]; then
            yrange=${current_year}_$next_year       # memory99=1
          fi

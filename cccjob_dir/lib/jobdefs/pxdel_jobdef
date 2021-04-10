@@ -115,7 +115,7 @@ cat > Execute_Script <<'end_of_script'
     [ -z "$persistd" ] && bail "persistd is not set"
 
     # last_year is used in the following checks for lock files
-    last_year=`echo $current_year|awk '{printf "%3.3d",$1-1}' -`
+    last_year=`echo $current_year|awk '{printf "%04d",$1-1}' -`
 
     # pxdel_check_last_mon may be set to limit the range of lock files
     # that will cause an abort.

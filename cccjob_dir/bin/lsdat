@@ -433,7 +433,7 @@ unless ( $short_list ) {
     }
     my $mtime = $curr_stat[9];   # last modify time since epoch
     my ($sec,$min,$hour,$mday,$mon,$year) = localtime( $mtime );
-    my $curr_date = sprintf("%4.4d-%2.2d-%2.2d %2.2d:%2.2d",
+    my $curr_date = sprintf("%04d-%02d-%02d %02d:%02d",
                             $year+1900, $mon+1, $mday, $hour, $min);
 
     # Create a string containing the current list output line

@@ -42,8 +42,8 @@ dparjob_sfx=dparjob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_${DIAGJOB_SFX}
 # modify some parameters in make_diag_job_${runid}
 rm -f $fout
 cat $finp | sed \
- -e "s/^start\=[0-9]\+/start\=$year_start:$mon_start/" \
- -e "s/^stop\=[0-9]\+/stop\=$year:$mon/" \
+ -e "s/^start\=[0-9:]\+/start\=$year_start:$mon_start/" \
+ -e "s/^stop\=[0-9:]\+/stop\=$year:$mon/" \
  -e "s/crawork\=.\+/crawork\=${runid}_${dparjob_sfx}/" \
 > $fout
 

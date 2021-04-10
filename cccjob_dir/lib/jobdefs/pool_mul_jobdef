@@ -215,14 +215,14 @@
       if [ $pool_start_month -ne 1 ]; then
         # If this is annual pooling and pool_start_month is not JAN then increment
         # pool_mul_start_year because the first year will not have been pooled
-        pool_mul_start_year=`echo $pool_mul_start_year|awk '{printf "%3.3d",$1+1}' -`
+        pool_mul_start_year=`echo $pool_mul_start_year|awk '{printf "%04d",$1+1}' -`
       fi
     fi
     if [ $pool_mul_stop_year -eq $pool_stop_year ]; then
       if [ $pool_stop_month -ne 12 ]; then
         # If this is annual pooling and pool_stop_month is not DEC then decrement
         # pool_mul_stop_year because the last year will not have been pooled
-        pool_mul_stop_year=`echo $pool_mul_stop_year|awk '{printf "%3.3d",$1-1}' -`
+        pool_mul_stop_year=`echo $pool_mul_stop_year|awk '{printf "%04d",$1-1}' -`
       fi
     fi
     # Unconditioanlly set start_mon=1 and stop_mon=12
@@ -256,10 +256,10 @@
 
   last_year_in_range=1
   first_year_in_range=1
-  pool_mul_curr_year=`echo $pool_mul_start_year|awk '{y=$1-1;printf "%3.3d", y}' -`
+  pool_mul_curr_year=`echo $pool_mul_start_year|awk '{y=$1-1;printf "%04d", y}' -`
   join=0
   while [ $pool_mul_curr_year -lt $pool_mul_stop_year ]; do
-    pool_mul_curr_year=`echo $pool_mul_curr_year|awk '{y=1+$1;printf "%3.3d", y}' -`
+    pool_mul_curr_year=`echo $pool_mul_curr_year|awk '{y=1+$1;printf "%04d", y}' -`
     pool_mul_curr_mon="12"
 
     if [ $pool_mul_curr_year -eq $pool_start_year ]; then
@@ -373,17 +373,17 @@
 
   # define flabel
   if [ $last_year_in_range -eq 0 -a $first_year_in_range -eq 0 ]; then
-    y1=`echo ${pool_mul_start_year}|awk '{printf "%3.3d",$1+1}' -`  # memory99=1
-    y2=`echo ${pool_mul_stop_year}|awk '{printf "%3.3d",$1-1}' -`   # memory99=1
+    y1=`echo ${pool_mul_start_year}|awk '{printf "%04d",$1+1}' -`  # memory99=1
+    y2=`echo ${pool_mul_stop_year}|awk '{printf "%04d",$1-1}' -`   # memory99=1
   elif [ $first_year_in_range -eq 0 ]; then
-    y1=`echo ${pool_mul_start_year}|awk '{printf "%3.3d",$1+1}' -`  # memory99=1
-    y2=`echo ${pool_mul_stop_year}|awk '{printf "%3.3d",$1}' -`     # memory99=1
+    y1=`echo ${pool_mul_start_year}|awk '{printf "%04d",$1+1}' -`  # memory99=1
+    y2=`echo ${pool_mul_stop_year}|awk '{printf "%04d",$1}' -`     # memory99=1
   elif [ $last_year_in_range -eq 0 ]; then
-    y1=`echo ${pool_mul_start_year}|awk '{printf "%3.3d",$1}' -`    # memory99=1
-    y2=`echo ${pool_mul_stop_year}|awk '{printf "%3.3d",$1-1}' -`   # memory99=1
+    y1=`echo ${pool_mul_start_year}|awk '{printf "%04d",$1}' -`    # memory99=1
+    y2=`echo ${pool_mul_stop_year}|awk '{printf "%04d",$1-1}' -`   # memory99=1
   else
-    y1=`echo ${pool_mul_start_year}|awk '{printf "%3.3d",$1}' -`    # memory99=1
-    y2=`echo ${pool_mul_stop_year}|awk '{printf "%3.3d",$1}' -`     # memory99=1
+    y1=`echo ${pool_mul_start_year}|awk '{printf "%04d",$1}' -`    # memory99=1
+    y2=`echo ${pool_mul_stop_year}|awk '{printf "%04d",$1}' -`     # memory99=1
   fi
 
   range=${pool_mul_start_year}m${pool_mul_start_mon}          # memory99=1

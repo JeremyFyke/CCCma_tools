@@ -183,23 +183,23 @@ cat > Execute_Script <<'end_of_script'
     while [ $curr_mon -le $mon2 ]; do
       for sfx in $par_mdump_suffix_list; do
         # Files to be dumped
-        yy=`echo $curr_year | awk '{printf "%3.3d",$1}' -`
-        mm=`echo $curr_mon | awk '{printf "%2.2d",$1}' -`
+        yy=`echo $curr_year | awk '{printf "%04d",$1}' -`
+        mm=`echo $curr_mon | awk '{printf "%02d",$1}' -`
         fname=${uxxx}_${runid}_${yy}_m${mm}_$sfx
         echo "$fname" >> $par_mdump_list
 
         # Files to be deleted after they are dumped
         if [ $par_mdump_leave_last_mon -eq 1 ]; then
-          prev_mon=`echo $curr_mon | awk '{printf "%2.2d",$1-1}' -`
+          prev_mon=`echo $curr_mon | awk '{printf "%02d",$1-1}' -`
           if [ $prev_mon -lt 1 ]; then
             # This is Dec of the previous year
             prev_mon=12
-            prev_year=`echo $curr_year | awk '{printf "%3.3d",$1-1}' -`
+            prev_year=`echo $curr_year | awk '{printf "%04d",$1-1}' -`
           else
             prev_year=$curr_year
           fi
-          yy=`echo $prev_year | awk '{printf "%3.3d",$1}' -`
-          mm=`echo $prev_mon  | awk '{printf "%2.2d",$1}' -`
+          yy=`echo $prev_year | awk '{printf "%04d",$1}' -`
+          mm=`echo $prev_mon  | awk '{printf "%02d",$1}' -`
           fname=${uxxx}_${runid}_${yy}_m${mm}_$sfx
           echo "$fname" >> $par_mdump_del_list
         else
