@@ -19,7 +19,7 @@ cd ${CWD}/canesm/CanAM/build
 
 # Change the size of NNODE_A from 32 to 16. This must match however many MPI tasks CanAM is to be run with.
 cp include/.defaults/*.h .
-sed -i 's/#define _PAR_NNODE_A             32/#define _PAR_NNODE_A             16/' cppdef_sizes.h
+#sed -i 's/#define _PAR_NNODE_A             32/#define _PAR_NNODE_A             16/' cppdef_sizes.h
 make $MAKE_ARGS clean && make $MAKE_ARGS CPP_SIZES_FILE=$PWD/cppdef_sizes.h CPP_CONFIG_FILE=$PWD/cppdef_config.h > ${CWD}/compile_canam.log 2>&1 &
 
 # compile CanCPL
@@ -43,12 +43,19 @@ cd ${CWD}/canesm/CanNEMO/nemo/CONFIG
 ./makenemo clean -n CCC_CANCPL_ORCA1_LIM_CMOC -m gfortran_linux \
     && ./makenemo -j 8 -n CCC_CANCPL_ORCA1_LIM_CMOC -m gfortran_linux add_key "key_nosignedzero" del_key "key_diaar5" > ${CWD}/compile_cannemo.log 2>&1 &
 
+
+# Compile diagnostics
+cd ${CWD}/canesm/CanDIAG/build
+make COMPILER_TEMPLATE=compile.gnu.cedar &
+
+
 wait
 
 cd $CWD
 
 # Link the compiled applications to the root work location
 for target in 'canesm/CanAM/build/bin/AGCM' 'canesm/CanCPL/build/CPL' \
-	      'canesm/CanNEMO/nemo/CONFIG/CCC_CANCPL_ORCA1_LIM_CMOC/BLD/bin/nemo.exe' ; do
+	      'canesm/CanNEMO/nemo/CONFIG/CCC_CANCPL_ORCA1_LIM_CMOC/BLD/bin/nemo.exe' \
+	      'canesm/CanDIAG/build/bin/candiag_mwe.exe' ; do
     [ -f "$target" ] && cp $target . || echo "failed to link ${target}"  
 done

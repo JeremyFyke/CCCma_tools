@@ -9,7 +9,6 @@
 # file rebuilding and diagnostics. It is meant only to produce a
 # minimal level of information that will partly enable model validation.
 
-
 set -x
 
 # GET CONFIGURATION VARIABLES
@@ -26,7 +25,6 @@ CWD=$PWD
 [ ! -d "INPUT_DIR" ] && ( echo "INPUT_DIR must be defined and must exist" ; exit 1 )
 [ -z "OUTPUT_DIR" ] && ( echo "OUTPUT_DIR must be defined" ; exit 1 )
 
-
 # Move to tmpdir
 cd $SLURM_TMPDIR
 
@@ -35,6 +33,7 @@ set +x
 module --force purge
 module load StdEnv/2016.4 nixpkgs/16.09 gcc/7.3.0 mpich/3.2.1 netcdf-fortran/4.4.4
 module unload intel openmpi
+module load singularity
 set -x
 
 # GET required files and data
@@ -47,7 +46,7 @@ cp -p ${BIN_DIR}/ccc2nc_linux .
 cp -p ${BIN_DIR}/temp_recipe .
 cp -p ${BIN_DIR}/winds_recipe .
 
-. $CANESM_SRC_ROOT/CCCma_tools/tools/container_tools/basic_diag
+. $CANESM_SRC_ROOT/CCCma_tools/container/tools/basic_diag
    
    # Cycle job
    cd $CWD
@@ -58,7 +57,7 @@ cp -p ${BIN_DIR}/winds_recipe .
 
 if [ "$next_year" -le "$end_year" ] && [ "$next_year" -lt "$current_year" ]; then
     sed -i "s/diag_year=.*/diag_year=${next_year}/" canesm.cfg
-    sbatch $CANESM_SRC_ROOT/CCCma_tools/tools/container_tools/batch_diag_cedar
+    sbatch $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_diag_cedar
 fi
 
 

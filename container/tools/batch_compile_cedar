@@ -42,7 +42,7 @@ singularity exec --pwd ${CWD} -e --cleanenv -B /home -B /project -B /scratch -B 
 ls 
 
 # Move the executables to the default location
-for target in 'AGCM' 'CPL' 'nemo.exe' ; do
+for target in 'AGCM' 'CPL' 'nemo.exe' 'candiag_mwe.exe'; do
     [ -f "$target" ] && mv $target ${BIN_DIR} || echo "failed to mv ${target} to ${BIN_DIR}"      
 done
 
