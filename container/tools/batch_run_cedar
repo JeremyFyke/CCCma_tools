@@ -140,10 +140,10 @@ module load singularity
 # CPL: comes from the coupler namelist years
 
 export OMP_NUM_THREADS=1
-time mpirun -n 32 singularity exec -B /localscratch canesm-docker_latest.sif ./AGCM : -n 1 singularity exec -B /localscratch canesm-docker_latest.sif ./CPL : -n 56 singularity exec -B /localscratch canesm-docker_latest.sif ./nemo.exe #2>&1
+time mpirun -n 32 singularity exec -B /localscratch canesm-docker_latest.sif ./AGCM : -n 1 singularity exec -B /localscratch canesm-docker_latest.sif ./CPL : -n 56 singularity exec -B /localscratch canesm-docker_latest.sif ./nemo.exe  > output.${RUNID}.${SLURM_JOBID} 2>&1  
 
 mkdir -p ${OUTPUT_DIR}/${current_year}
-srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rfp * ${OUTPUT_DIR}/${current_year}
+srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rfp * ${OUTPUT_DIR}/${current_year} 
 
 # Do diagnostics
 export diag_year=$current_year
