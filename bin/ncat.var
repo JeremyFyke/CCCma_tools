@@ -167,14 +167,14 @@ for ctab in $ctablist; do
           break
         fi
 
-        #check the continuity and submit patch job if some year is missing
+        #check the continuity 
         if [[ -n $date3 ]]; then
           if [[ $date3 -gt $date1 ]]; then
             echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
             echo "$dircmip6/$ctab/$var/gn/$vers "
             ls -l ${fnamtype}*.nc
             rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
-            break
+            exit
           elif [[ $date3 -lt $date1 ]]; then
             year3=$(echo $date3|cut -c1-4)
             #while [[ $year3 -lt $year1 ]]; do
@@ -187,7 +187,7 @@ for ctab in $ctablist; do
             #echo ">>> ERROR: chunk ${date3}-${date1} is missing at: "
             #echo "$dircmip6/$ctab/$var/gn/$vers \n"
             #ls -l ${fnamtype}*.nc
-            #break
+            #exit
           fi
         fi
         # date3 is next file should have
@@ -328,7 +328,7 @@ for ctab in $ctablist; do
               echo ">>> ERROR: $fnam doesn't contain full year data"
               echo "$dircmip6/$ctab/$var/gn/$vers/$fname \n"
               rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
-              break
+              exit
             fi
 
             if [[ -n $date3 ]]; then
@@ -337,13 +337,13 @@ for ctab in $ctablist; do
                 echo "$dircmip6/$ctab/$var/gn/$vers \n"
                 ls -l ${fnamtype}*.nc
                 rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
-                break
+                exit
               elif [[ $date3 -lt $date1 ]]; then
-                echo ">>> ERROR: chunk ${date3}-${date1} is missing at: "
+                echo ">>> ERROR: chunk ${date3} is missing at: "
                 echo "$dircmip6/$ctab/$var/gn/$vers \n"
                 ls -l ${fnamtype}*.nc
                 rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
-                break
+                exit
               fi
             fi
 
