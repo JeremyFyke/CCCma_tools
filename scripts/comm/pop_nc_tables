@@ -186,7 +186,7 @@ RUNID_PAT='\b'$runid'\b'
 if [[ $runids =~ $RUNID_PAT ]]; then
 
     # extract old entry, being careful not to match on the parent_runid column
-    OLD_ENTRY=$(sed -n "/^| *${RUNID_PAT}/p" $EXPTAB_FILENAME)
+    OLD_ENTRY=$(sed -n "/^| *${RUNID_PAT} *|/p" $EXPTAB_FILENAME)
 
     # Parse table headings and entries into arrays, where the '|' is the delimiter
     #   Note: the first entry will be empty because the table starts with a '|'
