@@ -235,7 +235,7 @@ $entry"
 
 	printf "\nDifferences are:            Old entries                       |                             New entries\n"
 	diff -y --suppress-common-lines  <(echo "$old_entries" ) <(echo "$new_entries") || true
-	
+
         # don't proceed until valid input is provided
         while true; do
             read -r -p "??? [Y/N] " RESPONSE
