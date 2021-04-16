@@ -186,7 +186,7 @@ RUNID_PAT='\b'$runid'\b'
 if [[ $runids =~ $RUNID_PAT ]]; then
 
     # extract old entry, being careful not to match on the parent_runid column
-    OLD_ENTRY=$(sed -n "/^| *${RUNID_PAT}/p" $EXPTAB_FILENAME)
+    OLD_ENTRY=$(sed -n "/^| *${RUNID_PAT} *|/p" $EXPTAB_FILENAME)
 
     # Parse table headings and entries into arrays, where the '|' is the delimiter
     #   Note: the first entry will be empty because the table starts with a '|'
@@ -211,19 +211,30 @@ if [[ $runids =~ $RUNID_PAT ]]; then
         # print out old entry
         echo "An existing and different entry for $runid was found in $EXPTAB_FILENAME!"
         echo "Old entry:"
+	old_entries=""
         for ((i=1;i<${#HEADINGS[@]};++i)); do
             # Trim leading/trailing whitespace from HEADING
             HEADING=$(echo ${HEADINGS[i]} | sed 's/ *$//;s/^ *//')
-            printf "%30s : %s\n" "$HEADING" "${OLD_VALUES[i]}" 
+            entry=`printf "%30s : %s\n" "$HEADING" "${OLD_VALUES[i]}"`
+            old_entries="$old_entries
+$entry"
         done
+	echo "$old_entries"
 
         # print out new entry and ask user if they wish to replace it
         printf "\nDo you want to replace it with\n"
+	new_entries=""
         for ((i=1;i<${#HEADINGS[@]};++i)); do
             # Trim leading/trailing whitespace from HEADING
             HEADING=$(echo ${HEADINGS[i]} | sed 's/ *$//;s/^ *//')
-            printf "%30s : %s\n" "$HEADING" "${NEW_VALUES[i]}" 
+            entry=`printf "%30s : %s\n" "$HEADING" "${NEW_VALUES[i]}"`
+            new_entries="$new_entries
+$entry"
         done
+	echo "$new_entries"
+
+	printf "\nDifferences are:            Old entries                       |                             New entries\n"
+	diff -y --suppress-common-lines  <(echo "$old_entries" ) <(echo "$new_entries") || true
 
         # don't proceed until valid input is provided
         while true; do
