@@ -105,8 +105,8 @@
 
         # Compute from spectral fields with old diag
 	ln -s ss npaksp
-	#singularity exec -B /localscratch -B /home -B /project -B /scratch ${CONTAINER_IMAGE} /bin/bash ./temp_recipe
-	#singularity exec -B /localscratch -B /home -B /project -B /scratch ${CONTAINER_IMAGE} /bin/bash ./winds_recipe
+	singularity exec -B /localscratch -B /home -B /project -B /scratch ${CONTAINER_IMAGE} /bin/bash ./temp_recipe
+	singularity exec -B /localscratch -B /home -B /project -B /scratch ${CONTAINER_IMAGE} /bin/bash ./winds_recipe
         cdo monmean gpt.nc ta_${diag_year}${diag_month}_mean.nc
         cdo monmean gpv.nc va_${diag_year}${diag_month}_mean.nc
         cdo monmean gpu.nc ua_${diag_year}${diag_month}_mean.nc
@@ -132,7 +132,7 @@
    mkdir -p ${OUTPUT_DIR}/processed
    cp ${RUNID}*.nc ${OUTPUT_DIR}/processed
    cp *_${diag_year}.nc ${OUTPUT_DIR}/processed
-   
+   cp *mon*.nc ${OUTPUT_DIR}/processed    
 
 
 

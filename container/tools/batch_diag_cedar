@@ -57,7 +57,7 @@ cp -p ${BIN_DIR}/winds_recipe .
 
 if [ "$next_year" -le "$end_year" ] && [ "$next_year" -lt "$current_year" ]; then
     sed -i "s/diag_year=.*/diag_year=${next_year}/" canesm.cfg
-    sbatch $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_diag_cedar
+    sbatch --account=$CC_ACCOUNT $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_diag_cedar
 fi
 
 
