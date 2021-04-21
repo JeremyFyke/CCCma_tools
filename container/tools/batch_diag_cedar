@@ -41,10 +41,13 @@ cp -p ${OUTPUT_DIR}/${diag_year}/${RUNID}*.nc .
 cp -p ${OUTPUT_DIR}/${diag_year}/OUTGCM* .
 cp -p ${OUTPUT_DIR}/${diag_year}/time.step .
 cp -p ${BIN_DIR}/rebuild_nemo.exe .
-cp -p ${BIN_DIR}/candiag_mwe.exe .
+cp -p ${BIN_DIR}/candiag_bin/candiag_mwe.exe .
 cp -p ${BIN_DIR}/ccc2nc_linux .
-cp -p ${BIN_DIR}/temp_recipe .
-cp -p ${BIN_DIR}/winds_recipe .
+cp -p ${CANESM_SRC_ROOT}/CanDIAG/mwe/diagnostic_recipes/temp_recipe .
+cp -p ${CANESM_SRC_ROOT}/CanDIAG/mwe/diagnostic_recipes/winds_recipe .
+
+export PATH=$PATH:${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:${BIN_DIR}/candiag_bin
+export AWK=awk
 
 . $CANESM_SRC_ROOT/CCCma_tools/container/tools/basic_diag
    

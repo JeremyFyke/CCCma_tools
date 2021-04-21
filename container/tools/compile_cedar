@@ -48,14 +48,14 @@ cd ${CWD}/canesm/CanNEMO/nemo/CONFIG
 cd ${CWD}/canesm/CanDIAG/build
 make COMPILER_TEMPLATE=compile.gnu.cedar &
 
-
 wait
 
 cd $CWD
 
 # Link the compiled applications to the root work location
 for target in 'canesm/CanAM/build/bin/AGCM' 'canesm/CanCPL/build/CPL' \
-	      'canesm/CanNEMO/nemo/CONFIG/CCC_CANCPL_ORCA1_LIM_CMOC/BLD/bin/nemo.exe' \
-	      'canesm/CanDIAG/build/bin/candiag_mwe.exe' ; do
-    [ -f "$target" ] && cp $target . || echo "failed to link ${target}"  
+	      'canesm/CanNEMO/nemo/CONFIG/CCC_CANCPL_ORCA1_LIM_CMOC/BLD/bin/nemo.exe'; do
+    [ -f "$target" ] && cp -p $target . || echo "failed to link ${target}"  
 done
+
+cp -r canesm/CanDIAG/build/bin candiag_bin || echo "failed to copy candiag_bin"
