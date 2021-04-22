@@ -38,11 +38,18 @@ agcm_kfinal=$(( current_year * 365 * 24 *4 ))
 # Attempt to set namelist counters
 cd ${BIN_DIR}
 cp ${INPUT_DIR}/modl.dat .
+cp ${INPUT_DIR}/namelist .
+
+# NEMO namelist
 sed -i "s/@kfinal/${agcm_kfinal}/g" modl.dat
 sed -i "s/nn_it000.*=.*/nn_it000 = ${nemo_start_step}/g" namelist
 sed -i "s/nn_itend.*=.*/nn_itend = ${nemo_end_step}/g" namelist
 sed -i "s/cn_exp.*=.*/cn_exp =\"${RUNID}\"/g" namelist
 sed -i "s/nn_date0.*=.*/nn_date0 = ${current_year}0101/g" namelist
+sed -i "s/nn_stock.*=.*/nn_stock = 8760/g" namelist
+sed -i "s/nn_write.*=.*/nn_write = 8760/g" namelist
+sed -i "s/jpni.*=.*/jpni=8/g" namelist
+sed -i "s/jpnj.*=.*/jpnj=7/g" namelist
 
 sed -i "s/env_run_start_year=.*/env_run_start_year=${current_year}/g" nl_coupler_par
 sed -i "s/env_run_stop_year=.*/env_run_stop_year=${current_year}/g" nl_coupler_par
