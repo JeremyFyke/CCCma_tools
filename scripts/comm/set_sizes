@@ -1,177 +1,84 @@
 #!/usr/bin/env python
 import argparse
 import re
+import f90nml
 
-def set_sizes(input_file, output_file):
+def set_sizes(input_file : str, output_file : str):
     """
-        Extract the desired parameters from the necessary jobstring, and then
+        Extract the desired parameters from the necessary, and then
         make the necessary inferences, performing consistency checks, then 
         create a sizes cpp file that will be used in the model compilation
     """
-    # open file, get first jobstring, removing comment and empty lines
+    # get ALL namelists from input file
     with open(input_file, 'r') as f:
-        input_string = f.read()
-    input_string = get_first_jobstring(input_string)
-    input_string = strip_comment_and_empty_lines(input_string)
+        input_namelists = f90nml.read(f)
 
-    # get desired variable definitions from string
-    input_vars = extract_vars(input_string)
+    # prepare output variables
+    output_vars = prepare_output_vars(input_namelists)
 
-    # prep for output file by performing checks and calculating inferred vars
-    out_vars = process_vars(input_vars)
-    create_output_file(out_vars,output_file)
+    # write output file
+    create_output_file(output_vars,output_file)
 
-def extract_vars(input_string):
+def prepare_output_vars(input_namelists : dict) -> dict:
     """
-        Extract the desired variables from the input string, setting defaults 
-        if they're not present. The types of extractions fall under two categories:
-
-        1. Simple Vars
-            these follow a simple var='val' model and include:
-                ntld        -> num. of land tiles in CLASS
-                ntlk        -> num. of lake tiles in CLASS
-                ntwt        -> num. of water tiles in CLASS
-                initpool    -> pool initialization value (0: init from 0, year: init from that year from file on disk, 
-                                negative val: init from cplr restart file)
-                lndcvrmod   -> cntrl how land cover is updtd (if 12345: update it continuously from year 2 year (1850->2100), 
-                                if a year: keep july cover of that year)
-                lndcvr_offset -> offset between model yr and calendar yr  
-                ilev        -> num. of vert model levels
-                levs        -> num. of vert moisture levels
-                lmt         -> spectral truncation wave number 
-                lonsld      -> num. of longitudes on the dynamics grid in a single latitude slice
-                nlatd       -> num. of gaussian latitudes on the dynamics grid
-                lond        -> number of grid points in each sub-domain for dynamics (slices can be chained together)
-                lonsl       -> number of longitudes on physics grid in a single latitude slice
-                nlat        -> number of gaussian latitudes on physics grid
-                lon         -> number of grid points in each sub-domain for physics (slices can be chained together)
-                ntrac       -> total nubmer of tracers in the model
-                ntraca      -> number of advected tracers in the model
-                ioztyp      -> switch for input ozone distribution
-                ioxtyp      -> switch for input oxidants distribution
-                nnode_a     -> num of nodes used to run atmosphere
-                nemo_config -> configuration of the nemo model (used to determine what grid it is running on)
-        
-        2. "Complicated" Vars
-            For whatever reason, these variables don't follow the simple var='val' model described 
-            above, and require their own function to extract. 
-
-            These variables include:
-                NRFP -> number of secondary radiation calls
-
+        Take in various namelists and extract the necessary variables,
+        inferring downstream vars, and performing consistency checks as needed. 
+        Finally, return a dictionary of variables that will be output.
     """
-    # init empty dictionary
-    var_dict = {}
+    # define list of input variables and what namelists they live in
+    #   - ex: (var_name, namelist_name)
+    vars_to_extract = [ ('ntld','crit_param_canam_scalar'),     # num. of land tiles in CLASS
+                        ('ntlk','crit_param_canam_scalar'),     # num. of lake tiles in CLASS
+                        ('ntwt','crit_param_canam_scalar'),     # num. of water tiles in CLASS
+                        ('initpool','ctem_params'),             # pool initialization value (0: init from 0, year: init from that year from file on disk, negative val: init from cplr restart file)
+                        ('lndcvrmod','ctem_params'),            # cntrl how land cover is updated (12345: updated it continuously from year 2 year (1850 -> 2100), year: keep july cover for that year)
+                        ('lndcvr_offset','ctem_params'),        # offset between model year and calendar year
+                        ('ilev','crit_param_canam_scalar'),     # num. of vert model levels
+                        ('levs','crit_param_canam_scalar'),     # num. of vert moisture levels
+                        ('lmt','crit_param_canam_scalar'),      # spectral truncation wave number 
+                        ('lonsld','crit_param_canam_scalar'),   # num. of longs on dynamics grid in single latitude slice
+                        ('nlatd','crit_param_canam_scalar'),    # num. of gaussian latitudes on the dynamics grid
+                        ('lond','crit_param_canam_scalar'),     # num. of grid points in each sub-domain for dynamics (slices can be chained together)
+                        ('lonsl','crit_param_canam_scalar'),    # num. of longs on physics grid in single latitude slice
+                        ('nlat','crit_param_canam_scalar'),     # num. of gaussian lats on physics grid
+                        ('lon','crit_param_canam_scalar'),      # num. of grid points in each sub-domain for physics (slices can be chained together)
+                        ('ntrac','crit_param_canam_scalar'),    # total number of tracers in the AGCM
+                        ('ntraca','crit_param_canam_scalar'),   # number of advected tracers in the AGCM
+                        ('ioztyp','crit_param_canam_scalar'),   # switch for input ozone distribution
+                        ('ioxtyp','crit_param_canam_scalar'),   # switch for input oxidants distribution
+                        ('nnode_a','crit_param_canam_scalar'),  # nnode_a number of nodes used to run the AGCM
+                        ('NRFP','crit_param_canam_scalar') ]    # number of secondary radiation calls
 
-    # define list of variables that follow a simple var='val' model
-    simple_vars = [ 'ntld','ntlk','ntwt','initpool','lndcvrmod','lndcvr_offset','ilev','levs',
-                    'lmt','lonsld','nlatd','lond','lonsl','nlat','lon','ntrac','ntraca','ioztyp','ioxtyp','nnode_a',
-                    'nemo_config']
-
-    # define dictionary for variables that require their own function to extract, 
-    #   where value is set to the specific function name used to pull the var from the basefile
-    complex_vars = {'NRFP' : extract_NRFP}
-
-    # extract "simple" variables
-    for var in simple_vars:
-        var_dict[var] = extract_simple_var(var,input_string)
-
-    # extract "complex" variables
-    for var in complex_vars:
-        try:
-            var_dict[var] = complex_vars[var](input_string)
-        except NameError:
-            exc_string = "Tried to run {func_name} in set_sizes but it hasn't been defined!".format(func_name=extract_function)
-            exc_string+= " A specific extraction routine must be defined for {var_name}".format(var_name=var)
-            exc_string+= " if it doesn't follow a simple var=val form!"
-            raise Exception(exc_string)
-    return var_dict
-
-def extract_simple_var(varname, input_string):
-    """
-        Extract simple variable definition from the given input string, raising
-        an exception if the string isn't found.
-    """
-    # use regex to match the shortest possible pattern of "var=*;" OR "var=*\n"
-    #   - the presence of '?' behind '.*' is what makes it match the shortest pattern
-    #   - the (?:;|\n) is what specifies the match patts ending in ';' OR '\n'
-    regex_patt = r'{varname}=.*?(?:;|\n)'.format(varname=varname)
-    matches = re.findall(regex_patt,input_string)
-    if matches:
-        if len(matches) > 1:
-            print("WARNING: multiple definitions found for {varname} in the jobstring!".format(varname=varname))
-            print("         Using the first definition when setting sizes!")
-
-        # extract variable definition value from first instance
-        match = matches[0].replace(';','').replace('\n','').replace('"','').replace('\'','')    # remove ;,\n,",' chars
-        value = match.split('=')[1].strip()
-    else:
-        raise Exception("No declaration for {varname} found in the jobstring!".format(varname=varname))
-    return value
-
-def extract_NRFP(input_string):
-    """
-        Specialized extraction function for the number of secondary radiation calls.
-        This is necessary because there is currently scripting in the basefile (a case statement) 
-        that determines the value of NRFP from the value of 'RF_SCENARIO'
-    """
-    # get the value of RF_SCENARIO
-    RF_SCENARIO = extract_simple_var("RF_SCENARIO",input_string)
-
-    # define regex pattern for the case statement and extract from string
-    regex_patt = r'^\s* case \$RF_SCENARIO in.*?esac'
-    matches    = re.findall(regex_patt,input_string,
-                                re.MULTILINE | re.DOTALL) # these are re compilation flags, see re module documentation
-    if len(matches) > 1:
-        print("WARNING: multiple case statements found for RF_SCENARIO in the jobstring!")
-        print("         Using the first occurence to determine NRFP!")
-    
-    # pull out cases
-    cases = matches[0].split('\n')[1:-1]                # remove first and last line ("case * in" and "esac")
-    cases = " ".join(cases).split(";;")                 # split into individual cases
-    cases = [ case for case in cases if case.strip() ]  # remove empty entries resulting from the split
-    
-    # populate case value dictionary
-    case_dict = {}
-    for case in cases:
-        # extract case and value pairs
-        rf_scenario_case = case.split(")")[0].strip()
-        nrfp_assignment  = re.search(r"NRFP=\d+",case).group(0)
-        nrfp_value       = nrfp_assignment.split("=")[1].strip()
-
-        # if a pipe is present, multiple cases are grouped, so set the nrfp value for all of them
-        if "|" in rf_scenario_case:
-            for extra_case in rf_scenario_case.split("|"):
-                case_dict[extra_case] = nrfp_value
-        # else set the cases value
-        else:
-            case_dict[rf_scenario_case] = nrfp_value
-
-    # try to pull the specific value of nrfp for the given RF_SCENARIO
-    try:
-        NRFP = case_dict[RF_SCENARIO]
-    # else take the wildcard case
-    except KeyError:
-        NRFP = case_dict['*']
-    return NRFP
-
-def process_vars(input_vars):
-    """
-        Take in the input variables, perform consistency checks, derive additional vars
-        and process variables -> this function essentially replaces gcmparm from old infrastructure
-    """
     # define list of variables that have no processing/checks/derivations required
-    simple_vars = ['NRFP','ntld','ntlk','initpool','lndcvrmod','lndcvr_offset',
-                    'lonsl','lonsld','nlat','nlatd','lon','lond','ilev','levs','ntwt']
+    #   - i.e. they get output as they are
+    simple_output_vars = ['NRFP','ntld','ntlk','initpool','lndcvrmod','lndcvr_offset',
+                          'lonsl','lonsld','nlat','nlatd','lon','lond','ilev','levs','ntwt']
 
-    # initiate dictionary
-    out_vars = {}
+    # initiate dictionaries
+    input_vars  = {}
+    output_vars = {}
 
+    #========================================
+    # pull input variables from the namelists
+    #========================================
+    for var, namelist in vars_to_extract:
+        try: 
+            input_vars[var] = input_namelists[namelist][var]
+        except KeyError:
+            excep_str =  f'{var} is not found in {namelist}! It must be added or, if not, removed'
+            excep_str += f' from "vars_to_extract" in set_sizes!'
+            raise Exception(excep_str)
+             
     #======================
     # populate simple vars
     #======================
-    for var in simple_vars:
-        out_vars[var] = int(input_vars[var])
+    for var in simple_output_vars:
+        try:
+            output_vars[var] = int(input_vars[var])
+        except KeyError:
+            excep_str =  f'{var} is has not be extracted from the given namelists! It must be added'
+            excep_str += f' to "vars_to_extract" in set_sizes!'
+            raise Exception(excep_str)
 
     #=========================================================
     # perform consistency checks, calculations, and inferences
@@ -179,7 +86,7 @@ def process_vars(input_vars):
     # agcm node count
     if not input_vars['nnode_a'] > 0:
         raise Exception("The AGCM node count (nnode_a) must be greater than 0")
-    out_vars['nnode_a'] = input_vars['nnode_a']
+    output_vars['nnode_a'] = input_vars['nnode_a']
 
     # tracer counts
     if not input_vars['ntrac'] >= 0:
@@ -188,44 +95,44 @@ def process_vars(input_vars):
         excep_str = "ntraca : the num. of advected AGCM tracers must be >= 0 and <= "
         excep_str += " the total number of AGCM tracers (ntrac)!"
         raise Exception(excep_str)
-    out_vars['ntrac']  = int(input_vars['ntrac'])
-    out_vars['ntraca'] = int(input_vars['ntraca'])
-    out_vars['ntracn'] = out_vars['ntrac'] - out_vars['ntraca']
+    output_vars['ntrac']  = int(input_vars['ntrac'])
+    output_vars['ntraca'] = int(input_vars['ntraca'])
+    output_vars['ntracn'] = output_vars['ntrac'] - output_vars['ntraca']
 
     # ozone levels
-    out_vars['ioztyp'] = int(input_vars['ioztyp'])
-    if out_vars['ioztyp'] == 1: 
-        out_vars['levoz'] = 37
-    elif out_vars['ioztyp'] == 2:
-        out_vars['levoz'] = 59
-    elif out_vars['ioztyp'] == 3:
-        out_vars['levoz'] = 28
-    elif out_vars['ioztyp'] == 4:
-        out_vars['levoz'] = 24
-    elif out_vars['ioztyp'] == 5:
-        out_vars['levoz'] = 45
-    elif out_vars['ioztyp'] == 6:
-        out_vars['levoz'] = 49
+    output_vars['ioztyp'] = int(input_vars['ioztyp'])
+    if output_vars['ioztyp'] == 1: 
+        output_vars['levoz'] = 37
+    elif output_vars['ioztyp'] == 2:
+        output_vars['levoz'] = 59
+    elif output_vars['ioztyp'] == 3:
+        output_vars['levoz'] = 28
+    elif output_vars['ioztyp'] == 4:
+        output_vars['levoz'] = 24
+    elif output_vars['ioztyp'] == 5:
+        output_vars['levoz'] = 45
+    elif output_vars['ioztyp'] == 6:
+        output_vars['levoz'] = 49
     else:
         raise Exception("Unsupported ioztype value : {}".format(input_vars['ioztyp']))
     
     # oxidants levels
-    out_vars['ioxtyp'] = int(input_vars['ioxtyp'])
-    if out_vars['ioxtyp'] == 0: 
-        out_vars['levox'] = int(input_vars['ilev'])
-    elif out_vars['ioxtyp'] == 1:
-        out_vars['levox'] = 19
+    output_vars['ioxtyp'] = int(input_vars['ioxtyp'])
+    if output_vars['ioxtyp'] == 0: 
+        output_vars['levox'] = int(input_vars['ilev'])
+    elif output_vars['ioxtyp'] == 1:
+        output_vars['levox'] = 19
     else:
         raise Exception("Unsupported ioxtype value : {}".format(input_vars['ioxtyp']))
 
     # determine how large the longitude dimension needs to be for each sub-domain
     # ---- determine how many latitude bands are in each sub-domain
-    nlatj  = max(out_vars['lon']/out_vars['lonsl'],1)
-    nlatjd = max(out_vars['lond']/out_vars['lonsld'],1)
+    nlatj  = max(output_vars['lon']/output_vars['lonsl'],1)
+    nlatjd = max(output_vars['lond']/output_vars['lonsld'],1)
 
     # ---- pad the number of longitudes, in each lat. slice, by 2 for the spectral transforms
-    ilgsl  = out_vars['lonsl'] + 2
-    ilgsld = out_vars['lonsld'] + 2
+    ilgsl  = output_vars['lonsl'] + 2
+    ilgsld = output_vars['lonsld'] + 2
 
     # ---- determine the total number of longitude points (accounting for chaining) and 
     #      add 1 to increase performance by limiting cache conflicts (perf. should be tested)
@@ -233,59 +140,22 @@ def process_vars(input_vars):
     ilg_td = ilgsld*nlatjd + 1
 
     # ---- assign longitude dimension
-    out_vars['ilg'] = ilg_tp
-    out_vars['ilgd'] = ilg_td
+    output_vars['ilg'] = ilg_tp
+    output_vars['ilgd'] = ilg_td
 
     # spectral truncation wave number
-    out_vars['lmtotal'] = int(input_vars['lmt']) + 1
+    output_vars['lmtotal'] = int(input_vars['lmt']) + 1
+    return output_vars
 
-    # coupler dimension values
-    # ---- ocean grid lon/lats
-    #      - At the moment, the defaults for these are set in `com_cpl`, when really
-    #        they should be set here - but due to the nemo compilation method, they have to be
-    if input_vars['nemo_config'].strip(): 
-        if "ORCA1" in input_vars['nemo_config']: 
-            out_vars['nlon_o'] = 360
-            out_vars['nlat_o'] = 292
-        elif "ORCA025" in input_vars['nemo_config']:
-            out_vars['nlon_o'] = 1440
-            out_vars['nlat_o'] = 1021
-        
-    return out_vars
-
-def get_first_jobstring(input_string,end_token="#end_of_job"):
-    """
-        Split the input string on the 'end_token' and return
-        the first entry.
-    """
-    first_jobstring = re.split(end_token,input_string)[0]
-    return first_jobstring
-
-def strip_comment_and_empty_lines(input_string,comment_char="#"):
-    """
-        Remove empty lines and those beginning with 'comment_char' from the string
-    """
-    # define pattern that will allow for only whitespace characters in front
-    # of the comment char
-    regex_patt = r'^\s*{comment_char}.*'.format(comment_char=comment_char)
-
-    # split on newline chars, remove comment and empty lines and rejoin string
-    lines = input_string.split('\n')
-    no_comment_lines = [ line for line in lines if not re.match(regex_patt,line) ]
-    no_empty_lines   = filter(None,no_comment_lines)
-    processed_string = "\n".join(no_empty_lines)
-    return processed_string
-
-def create_output_file(output_vars, output_file, macro_prefix="_PAR_"):
+def create_output_file(output_vars : dict, output_file : str, macro_prefix : str="_PAR_"):
     """
         Given the processed variable list, create the desired output file.
 
         Note: to match with current model convetion, output vars are capitalized
     """
     with open(output_file,'w') as f:
-        for var in output_vars:
-            line = "#define {prefix}{varname:<20}{value}\n".format(
-                        prefix=macro_prefix, varname=var.upper(), value=output_vars[var])
+        for varname, varvalue in output_vars.items():
+            line = f'#define {macro_prefix}{varname.upper():<20}{varvalue}\n'
             f.write(line)
 
 if __name__ == '__main__':
@@ -298,7 +168,7 @@ if __name__ == '__main__':
 
     # Define REQUIRED arguments
     parser.add_argument("input_file", 
-        help="File containing the necessary parameters used to prep the sizes variable definitions (model job file)")
+        help="File containing the necessary parameters used to prep the sizes variable definitions (model namelist file)")
     parser.add_argument("output_file",
         help="The desired file to store the processed variable definitions (cpp sizes file)")
 

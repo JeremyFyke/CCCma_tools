@@ -396,7 +396,6 @@ class CanESMsetup:
         # define details about the exec bundle files
         date = previous_month(year=self.start_year, month=self.start_month)
         new_exec_bundle_dir = f'mc_{self.runid}_{date}_exes'
-        base_exec_bundle_dir = f'mc_{base_runid}_{date}_exes'
 
         # determine what executables need to be duplicated
         if self.config == 'ESM':
@@ -428,9 +427,10 @@ class CanESMsetup:
                             dest_file = os.path.join(exe_info['new_file_loc'],exe_info['new_file_name']),
                             link = True) # save space via linking
 
-        # copy saved executable bundle file
-        target_file = os.path.join(base_runpath, f'{base_exec_bundle_dir}*')
-        self.run_command(f'cp -r {target_file} tmp_dir && save tmp_dir {new_exec_bundle_dir} && rm -rf tmp_dir')
+        # copy saved executable bundle file - use the latest copy from the base run
+        target_file_base = self.run_command(f'ls -1d mc_{base_runid}_*_exes.* | tail -1',setup_env=False, run_directory=base_runpath).stdout.strip()
+        target_file = os.path.join(base_runpath, target_file_base)
+        self.run_command(f'cp -r {target_file} tmp_dir && chmod u+w tmp_dir && save tmp_dir {new_exec_bundle_dir} && rm -rf tmp_dir')
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
         if link:
