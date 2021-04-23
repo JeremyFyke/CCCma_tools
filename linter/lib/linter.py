@@ -73,15 +73,32 @@ def lint(filelist, rules):
 
 
 def check_implicit_none(lines):
+    """Check source code to ensure that explicit typing is used
+
+    :param lines: All the lines in the source code
+    :type lines: list of strings
+    :return: All Fortran programming constructs that use explicit typing
+    :rtype: list of strings
+    """
+
     violations = []
-    structure_header = re.compile(r'^\s*(subroutine|function)\s+(\w+)', re.IGNORECASE)
+    structure_header = re.compile(r'^\s*(module|subroutine|function)\s+(\w+)', re.IGNORECASE)
     implicit_none = re.compile(r'^\s*implicit\s+none')
+    module_identifier = re.compile(r'^\s*module\s+(\w+)', re.IGNORECASE)
+
+    in_module = False
+
     for i, line in enumerate(lines):
         new_structure = re.match(structure_header, line)
-        if new_structure:
+        is_module = re.match(module_identifier, line)
+        in_module = in_module or is_module
+        if new_structure and is_module:
+            violations.append((i+1, new_structure[2], 'implicit none not present in module'))
+        elif new_structure and not in_module:
             violations.append((i+1, new_structure[2], 'implicit none not present in program component'))
+
         if re.match(implicit_none, line):
-            violations = violations[:-1]
+            violations.pop()
     return violations
 
 def check_intent(lines):
@@ -97,7 +114,7 @@ def check_intent(lines):
             if len(sub_line[5]) > 0:
                 continuation = True
             continue
-        
+
         if continuation:
             sub_line = re.match(r'\s*([^!&\)]*)(\)?)(&?)', line, re.IGNORECASE)
             newVars = [x.strip() for x in sub_line[1].split(',') if len(x.strip()) > 0]
@@ -106,7 +123,7 @@ def check_intent(lines):
             if len(sub_line[2]) > 0:
                 continuation = False
             continue
-        
+
         var_line = re.match(r'^\s*(real|integer|logical|character|complex)[^:!&]*::\s*\b(\w+)\b', line, re.IGNORECASE)
         if var_line:
             if var_line[2] in variables:
@@ -121,7 +138,7 @@ def check_goto(lines):
     for i, line in enumerate(lines):
         if re.match(r'^[^!&]*\bgo\s*to\b', line, re.IGNORECASE):
             violations.append((i+1, line, 'goto statement detected'))
-        
+
         if re.match(r'^\s*if\b[^!&\n]*\s*\d+\s*,\s*\d+\s*,\s*\d+[^&]*[\n!]', line, re.IGNORECASE):
             violations.append((i+1, line, 'arithmetic if detected'))
     return violations
@@ -135,7 +152,7 @@ def check_declarations(lines):
             declaration_lines = []
             if lines[i] is None or len(lines[i]) == 1:
                 i += 1
-                continue 
+                continue
             if is_declaration(lines[i]) and not has_continuation(lines[i-1]):
                 if not re.search(r'::', lines[i]):
                     sep_violations.append((i+1, lines[i], 'variable declarations must contain ::'))
