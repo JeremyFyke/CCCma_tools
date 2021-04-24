@@ -125,11 +125,13 @@ cd $EXPTAB_DIR
 # BTIP => branch time in parent
 # BTIC => branch time in child
 
+shopt -s extglob # turn on extended globbing needed for some expressions below
+
 # branch_time_in_parent
 BTIP_yr=${parent_branch_time%_*}
 BTIP_mnth=${parent_branch_time#*_m}
 BTIP_mnth=${BTIP_mnth##+(0)} # remove leading zeros to allow for easy integer addition         
-BTIP_yr=${BTIP_yr##+(0)}
+BTIP_yr=${BTIP_yr##+(0)}     # remove leading zeros
 if (( BTIP_mnth == 12 )) ; then
     # roll over to first day of next year
     tmp_yr=$((BTIP_yr+1))
@@ -145,10 +147,12 @@ fi
 
 # branch_time_in_child
 BTIC_yr=${run_start_time%:*}
+BTIC_yr=${BTIC_yr##+(0)}                    # remove leading zeros
 BTIC_yr=$(printf '%04d' "$BTIC_yr")         # pad to four digits
 # check if the user gave a month
 if [[ $run_start_time == *:* ]]; then
     BTIC_mnth=${run_start_time#*:}
+    BTIC_mnth=${BTIC_mnth##+(0)}            # remove leading zeros
     BTIC_mnth=$(printf '%02d' "$BTIC_mnth") # pad to two digits
 else
     # run mustve started from january
@@ -182,7 +186,7 @@ RUNID_PAT='\b'$runid'\b'
 if [[ $runids =~ $RUNID_PAT ]]; then
 
     # extract old entry, being careful not to match on the parent_runid column
-    OLD_ENTRY=$(sed -n "/^| *${RUNID_PAT}/p" $EXPTAB_FILENAME)
+    OLD_ENTRY=$(sed -n "/^| *${RUNID_PAT} *|/p" $EXPTAB_FILENAME)
 
     # Parse table headings and entries into arrays, where the '|' is the delimiter
     #   Note: the first entry will be empty because the table starts with a '|'
@@ -207,19 +211,30 @@ if [[ $runids =~ $RUNID_PAT ]]; then
         # print out old entry
         echo "An existing and different entry for $runid was found in $EXPTAB_FILENAME!"
         echo "Old entry:"
+	old_entries=""
         for ((i=1;i<${#HEADINGS[@]};++i)); do
             # Trim leading/trailing whitespace from HEADING
             HEADING=$(echo ${HEADINGS[i]} | sed 's/ *$//;s/^ *//')
-            printf "%30s : %s\n" "$HEADING" "${OLD_VALUES[i]}" 
+            entry=`printf "%30s : %s\n" "$HEADING" "${OLD_VALUES[i]}"`
+            old_entries="$old_entries
+$entry"
         done
+	echo "$old_entries"
 
         # print out new entry and ask user if they wish to replace it
         printf "\nDo you want to replace it with\n"
+	new_entries=""
         for ((i=1;i<${#HEADINGS[@]};++i)); do
             # Trim leading/trailing whitespace from HEADING
             HEADING=$(echo ${HEADINGS[i]} | sed 's/ *$//;s/^ *//')
-            printf "%30s : %s\n" "$HEADING" "${NEW_VALUES[i]}" 
+            entry=`printf "%30s : %s\n" "$HEADING" "${NEW_VALUES[i]}"`
+            new_entries="$new_entries
+$entry"
         done
+	echo "$new_entries"
+
+	printf "\nDifferences are:            Old entries                       |                             New entries\n"
+	diff -y --suppress-common-lines  <(echo "$old_entries" ) <(echo "$new_entries") || true
 
         # don't proceed until valid input is provided
         while true; do
@@ -347,12 +362,18 @@ if [[ -n $ADDED_OR_UPDATED ]] || [[ $ENTRY_EQUIVALENT == 'yes' ]]; then
         fi
 
         # add CCCma source and experiment ids to CV
+        act_id_file=${suppl_json_pth}/cccma_activity_ids.json
         src_id_file=${suppl_json_pth}/cccma_source_ids.json
-        exp_id_file=${suppl_json_pth}/cccma_experiments.json
+        exp_id_file=${suppl_json_pth}/cccma_experiment_ids.json
+        subexp_id_file=${suppl_json_pth}/cccma_sub_experiment_ids.json
+        alter_cmor_tabs add2cv --act $act_id_file --CV $CMOR_CV_FILE || 
+            bail "Failed to add CCCma activity information in $act_id_file to cmor CVs! Is the json syntax correct?"
         alter_cmor_tabs add2cv --src $src_id_file --CV $CMOR_CV_FILE || 
             bail "Failed to add CCCma source information in $src_id_file to cmor CVs! Is the json syntax correct?"
         alter_cmor_tabs add2cv --exp $exp_id_file --CV $CMOR_CV_FILE || 
             bail "Failed to add CCCma experiment information in $exp_id_file to cmor CVs! Is the json syntax correct?"
+        alter_cmor_tabs add2cv --subexp $subexp_id_file --CV $CMOR_CV_FILE || 
+            bail "Failed to add CCCma sub_experiment information in $subexp_id_file to cmor CVs! Is the json syntax correct?"
 
         # confirm that users source id and experiment id are NOW both contained in the CVs
         if (( source_not_present == 1 )) ; then
