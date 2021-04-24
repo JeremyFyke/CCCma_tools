@@ -21,9 +21,9 @@ CWD=$PWD
 # Check required variables are defined
 [ ! -f "${CONTAINER_IMAGE}" ] && ( echo "CONTAINER_IMAGE must be defined and exist" ; exit 1 )
 [ ! -d "${CANESM_SRC_ROOT}/canesm" ] && ( echo "Required code CANESM_SRC_ROOT/canesm does not exist" ; exit 1 )
-[ ! -d "BIN_DIR" ] && ( echo "BIN_DIR must be defined and must exist" ; exit 1 )
-[ ! -d "INPUT_DIR" ] && ( echo "INPUT_DIR must be defined and must exist" ; exit 1 )
-[ -z "OUTPUT_DIR" ] && ( echo "OUTPUT_DIR must be defined" ; exit 1 )
+[ ! -d "${BIN_DIR}" ] && ( echo "BIN_DIR must be defined and must exist" ; exit 1 )
+[ ! -d "${INPUT_DIR}" ] && ( echo "INPUT_DIR must be defined and must exist" ; exit 1 )
+[ -z "${OUTPUT_DIR}" ] && ( echo "OUTPUT_DIR must be defined" ; exit 1 )
 
 # Move to tmpdir
 cd $SLURM_TMPDIR
@@ -46,17 +46,14 @@ cp -p ${BIN_DIR}/ccc2nc_linux .
 cp -p ${CANESM_SRC_ROOT}/CanDIAG/mwe/diagnostic_recipes/temp_recipe .
 cp -p ${CANESM_SRC_ROOT}/CanDIAG/mwe/diagnostic_recipes/winds_recipe .
 
-export PATH=$PATH:${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:${BIN_DIR}/candiag_bin
-export AWK=awk
-
 . $CANESM_SRC_ROOT/CCCma_tools/container/tools/basic_diag
    
-   # Cycle job
-   cd $CWD
-   next_year=$(( $diag_year + 1 ))
+# Cycle job
+cd $CWD
+next_year=$(( $diag_year + 1 ))
 
-   echo $next_year
-   echo $end_year $current_year
+echo $next_year
+echo $end_year $current_year
 
 if [ "$next_year" -le "$end_year" ] && [ "$next_year" -lt "$current_year" ]; then
     sed -i "s/diag_year=.*/diag_year=${next_year}/" canesm.cfg
