@@ -19,6 +19,12 @@ def lint(filelist, rules):
         elif rules['implicit_none'] == 'warning':
             warnings.extend(check_implicit_none(lines))
 
+        # Check all components do not have implict typing
+        if rules['implicit_typing'] == 'error':
+            errors.extend(check_implicit_typing(lines))
+        elif rules['implicit_typing'] == 'warning':
+            warnings.extend(check_implicit_typing(lines))
+
         # Check all relevant variables have intent declarations
         if rules['intent'] == 'error':
             errors.extend(check_intent(lines))
@@ -71,6 +77,27 @@ def lint(filelist, rules):
     if len(total_errors) > 0:
         sys.exit(1)
 
+def check_implicit_typing(lines):
+    """Check to make sure that no variables are manually implicitly types
+
+    :param lines: All the lines in the source code
+    :type lines: list of strings
+    :return: All Fortran programming constructs that use explicit typing
+    :rtype: list of strings
+    """
+
+    structure_header = re.compile(r'^\s*(module|subroutine|function)\s+(\w+)', re.IGNORECASE)
+    implicit_typing = re.compile(r'^\s*implicit*(real|integer|complex|character|logical)', re.IGNORECASE)
+
+    violations = []
+    for i, line in enumerate(lines):
+        new_structure = re.match(structure_header, line)
+        if new_structure:
+            violations.append((i+1, new_structure[2], 'implicit typing in program component'))
+        if re.match(implicit_typing, line):
+            violations.pop()
+
+    return violations
 
 def check_implicit_none(lines):
     """Check source code to ensure that explicit typing is used
@@ -80,6 +107,7 @@ def check_implicit_none(lines):
     :return: All Fortran programming constructs that use explicit typing
     :rtype: list of strings
     """
+
 
     violations = []
     structure_header = re.compile(r'^\s*(module|subroutine|function)\s+(\w+)', re.IGNORECASE)
@@ -186,7 +214,7 @@ def check_hollerith_var(lines):
     violations = []
     for i, line in enumerate(lines):
         hol = re.search(r'\b(\d+H\w+)\b', line)
-        if hol:
+        if hol and not is_comment(line):
             violations.append((i+1, line, f'hollerith variable {hol[1]} found'))
     return violations
 

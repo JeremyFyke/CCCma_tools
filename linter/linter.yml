@@ -13,6 +13,7 @@ ignore:
 # Rules for various checks
 rules:
   implicit_none: error      # implicit none in all program components
+  implcit_typing: error     # no implicit declaration of variables
   intent: error             # intent on all variables
   goto: warning             # go to statements and arithmetic if's
   single_var: error         # single variable declaration per statement
