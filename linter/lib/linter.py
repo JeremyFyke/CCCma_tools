@@ -87,16 +87,15 @@ def check_implicit_typing(lines):
     """
 
     structure_header = re.compile(r'^\s*(module|subroutine|function)\s+(\w+)', re.IGNORECASE)
-    implicit_typing = re.compile(r'^\s*implicit*(real|integer|complex|character|logical)', re.IGNORECASE)
+    implicit_typing = re.compile(r'^\s*implicit\s*(real|integer|complex|character|logical)', re.IGNORECASE)
 
     violations = []
     for i, line in enumerate(lines):
-        new_structure = re.match(structure_header, line)
-        if new_structure:
-            violations.append((i+1, new_structure[2], 'implicit typing in program component'))
+        new_structure_detected = re.match(structure_header, line)
+        if new_structure_detected:
+            current_structure = new_structure_detected[2]
         if re.match(implicit_typing, line):
-            violations.pop()
-
+            violations.append((i+1, current_structure, 'implicit typing in subprogram'))
     return violations
 
 def check_implicit_none(lines):

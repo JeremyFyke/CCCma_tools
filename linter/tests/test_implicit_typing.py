@@ -33,4 +33,4 @@ def test_function_implicit_none():
   source.append('function foo()')
   source.append('implicit none')
   source.append('end function foo')
-  assert check_implicit_typing(source)
+  assert not check_implicit_typing(source)

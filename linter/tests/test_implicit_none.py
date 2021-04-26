@@ -83,7 +83,7 @@ def test_function_in_module_implicit_none():
   """
   source = []
   source.append('module foo')
-  source.append('implicit none')
+  source.append('implicit none; private')
   source.append('contains')
   source.append('function foo()')
   source.append('end function foo')
