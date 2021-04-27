@@ -360,14 +360,14 @@
   my @diag_list;
   my @pool_list;
 
-  for (my $year=$y1; $year<=$y2; $year++) {
+  for (my $year=$y1; $year<=$y1; $year++) {
     $year = sprintf("%04d",$year);
     # rtd files names are of the form .._runid_YYYY_YYYY_rtd\d*(\.\d+)
     push @rtd_list, grep /^.._${runid}_\d+_${year}.*(\.\d+)$/, @rtd_list_all;
 
     # Time series files are of the form .._runid_YYYY_YYYY_.*
     push @time_series_list,
-        grep /^.._${runid}_\d+_${year}.*(\.\d+)$/, @time_series_list_all;
+        grep /^.._${runid}_${year}${m1}_\d+_.*(\.\d+)$/, @time_series_list_all;
 
     if ( $multi_year_pooled_only ) {
       # List only mlti year pooled files ( this is the default)

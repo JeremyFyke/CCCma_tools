@@ -20,6 +20,8 @@ set -x
 [ -z "${BIN_DIR}" ] && ( echo "BIN_DIR must be defined" ; exit 1 )
 
 mkdir -p ${BIN_DIR} || ( echo "could not create $BIN_DIR" ; exit 1 )
+cp -rp ${CONTAINER_IMAGE} ${BIN_DIR}
+CONTAINER_NAME=`basename ${CONTAINER_IMAGE}`
 
 # Go to SLURM_TMPDIR, where things run faster (faster disk).
 cd $SLURM_TMPDIR
@@ -32,21 +34,16 @@ echo ${BIN_DIR}
 
 # Copy the source code from the expected location
 cp -rp ${CANESM_SRC_ROOT} ./canesm
+cp -rp ${BIN_DIR}/${CONTAINER_NAME} .
 
 echo "batch_compile_cedar PWD: " $PWD
 
-singularity exec --pwd ${CWD} -e --cleanenv -B /home -B /project -B /scratch -B /localscratch ${CONTAINER_IMAGE} ./canesm/CCCma_tools/container/tools/compile_cedar
-
-#cd $CWD
-
-ls 
+singularity exec --pwd ${CWD} -e --cleanenv -B /home -B /project -B /scratch -B /localscratch ${CONTAINER_NAME} ./canesm/CCCma_tools/container/tools/compile_cedar
 
 # Move the executables to the default location
-for target in 'AGCM' 'CPL' 'nemo.exe' 'candiag_mwe.exe'; do
+for target in 'AGCM' 'CPL' 'nemo.exe' 'rebuild_nemo.exe'; do
     [ -f "$target" ] && mv $target ${BIN_DIR} || echo "failed to mv ${target} to ${BIN_DIR}"      
 done
 
+mv candiag_bin ${BIN_DIR}
 cp compile_*.log ${BIN_DIR}
-
-# Sleeps until wallclock limit is reached to allow debugging only.
-#sleep infinity 

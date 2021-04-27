@@ -84,7 +84,7 @@ def check_implicit_typing(lines):
     :rtype: list of strings
     """
 
-    structure_header = re.compile(r'^\s*(module|subroutine|function)\s+(\w+)', re.IGNORECASE)
+    structure_header = re.compile(r'^\s*(program|module|subroutine|function)\s+(\w+)', re.IGNORECASE)
     implicit_typing = re.compile(r'^\s*implicit\s*(real|integer|complex|character|logical)', re.IGNORECASE)
 
     violations = []
@@ -122,7 +122,7 @@ def check_implicit_none(lines):
         elif new_structure and not in_module:
             violations.append((i+1, new_structure[2], 'implicit none not present in program component'))
 
-        if re.match(implicit_none, line):
+        if re.match(implicit_none, line) and len(violations)>0:
             violations.pop()
     return violations
 
