@@ -13,16 +13,14 @@ def lint(filelist, rules):
         errors = []
         warnings = []
 
-        # Check all components have implicit none
-        if rules['implicit_none'] == 'error':
+        # Check that explicit typing is used:
+        #   1) Enforce implicit none
+        #   2) No 'custom' implicit declarations
+        if rules['explicit_typing'] == 'error':
             errors.extend(check_implicit_none(lines))
-        elif rules['implicit_none'] == 'warning':
-            warnings.extend(check_implicit_none(lines))
-
-        # Check all components do not have implict typing
-        if rules['implicit_typing'] == 'error':
             errors.extend(check_implicit_typing(lines))
-        elif rules['implicit_typing'] == 'warning':
+        elif rules['explicit_typing'] == 'warning':
+            warnings.extend(check_implicit_none(lines))
             warnings.extend(check_implicit_typing(lines))
 
         # Check all relevant variables have intent declarations
