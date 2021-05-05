@@ -131,11 +131,10 @@
  snow_rt_lut=snow_rt_lut2
 
 # files for PLA.
- actdat0=urks_actdat0
- actdat1=urks_actdat1
- coagdat=urks_coagdat
- amdat=urks_amdat4
- ssdat=urks_ssdat
+ sdparam=sdbpar
+ actdat1=actdat1
+ coagdat=coagdat
+ ssdat=ssdat
 
 # llchem is the name of the non-transient aerosol emissions forcing data.
 # llchem=ipemi_cl_128_64;
