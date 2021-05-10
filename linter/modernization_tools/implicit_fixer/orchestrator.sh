@@ -1,5 +1,4 @@
-#!/usr/bin/bash
-
+#!/bin/bash
 
 for file in "$@"; do
     impl=$(cat $file | grep "implicit none")
@@ -7,7 +6,7 @@ for file in "$@"; do
     filename=${file##*/}
     echo "Adding vars to $filename..."
     python3 make_implicit_none.py $file || exit 1
-    singularity exec ../../../image_canesm.simg gfortran temp.f90 > errors.txt 2>&1 # compiler specified here
+    gfortran temp.f90 > errors.txt 2>&1 # compiler specified here
     python3 get_explicit_vars.py errors.txt > vars.txt
     python3 add_explicit_vars.py $file
     rm -f vars.txt

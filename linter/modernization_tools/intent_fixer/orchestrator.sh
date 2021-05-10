@@ -1,4 +1,4 @@
-#!/usr/bin/bash
+#!/bin/bash
 
 mkdir -p backups_intent
 for file in "$@"; do
@@ -10,7 +10,7 @@ for file in "$@"; do
     echo "Adding vars to $filename..."
     cp $file .
     python3 intent_in.py $filename || exit 1
-    singularity exec ../../../image_canesm.simg gfortran $filename > errors.txt 2>&1 # compiler specified here
+    gfortran $filename > errors.txt 2>&1 # compiler specified here
     python3 get_inout_vars.py errors.txt > vars.txt || exit 1
     python3 intent_inout.py $filename || exit 1
     cp $file backups_intent/$filename
