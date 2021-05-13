@@ -1,0 +1,204 @@
+#!/bin/sh
+#     keyword :: canesm_diag_pla
+# description :: AGCM diagnostics basefile with PAM
+set -a
+
+#  *               Sample diagnostic submission job for COUPLED RUN.
+
+. betapath2  # sets path for the beta-test version of the new diagnostics package
+
+#  * ........................... Parmsub Parameters ............................
+
+ year="yyyy"; mon="mm"; days=JAN; obsday=JAN; year_offset="${year_offset}"; runid="runid"; crawork="crawork";
+ uxxx=mc; diag_uxxx=dc;
+ model1="${uxxx}_${runid}_${year}_m${mon}_";
+ flabel="${diag_uxxx}_${runid}_${year}_m${mon}_";
+
+ username="username"; user="USER"; nqsprfx="${flabel}"; nqsext="";
+ dtime="3600"; gptime="3600"; stime="3600";
+ memory_agcm_diag="8gb";
+ memory1="${memory_agcm_diag}"; memory2="8gb"; memory3="8gb";
+ CCRNTMP_agcm_diag="$CCRNTMP"; TMPFS_agcm_diag="";
+ CCRNTMP="${CCRNTMP_agcm_diag}"; TMPFS="${TMPFS_agcm_diag}";
+ #memory1="16000mb"; memory2="16000mb"; memory3="16000mb";
+
+ plunit=vic; plpfn=$flabel;
+ oldiag="diag4";
+
+ resol="128_64";
+ obsfile="obs_sfc_${resol}";
+ obsfile2="pd_nmc_${resol}_1979_1988_m${mon}_";
+#
+  mask=land_mask_${resol};
+#
+
+ t1="        1"; t2="999999999"; t3="   1"; s3="   1";
+ r1="        1"; r2="999999999"; r3="   1";
+ g1="        1"; g2="999999999"; g3="   1";
+ a1="        1"; a2="999999999"; a3="   1";
+ lml="  995";  d="B";
+ lay="    2";   coord=" ET15"; topsig="-1.00"; moist=" QHYB"; plid="      50.0";
+ sref="   7.18E-3"; spow="        1.";
+ m01="  012";
+
+ issp="   24"; isgg="   24"; israd="   12"; isbeg="   12";
+
+ itrvar="QHYB";   ntrac="   33";
+ trac=" DMS  SO2  A01  A02  A03  A04  A05  A06  A07  A08  A09  A10  A11  A12  A13  A14  A15  A16  A17  A18  A19  A20  A21  A22  A23  A24  GS6  GSP  CO2"
+
+# tracer names                                                                                                                                            
+
+  it01=LWC;  it02=IWC;  it03=DMS;  it04=SO2;  it05=HPO;  it06=H2O;
+  it07=A01;  it08=A02;  it09=A03;  it10=A04;  it11=A05;
+  it12=A06;  it13=A07;  it14=A08;  it15=A09;  it16=A10;
+  it17=A11;  it18=A12;  it19=A13;  it20=A14;  it21=A15;
+  it22=A16;  it23=A17;  it24=A18;  it25=A19;  it26=A20;
+  it27=A21;  it28=A22;  it29=A23;  it30=A24;  it31=GS6;  it32=GSP;
+  it33=CO2;
+
+# tracer reference values (default=0 for all tracers) 
+
+  xref01=0.0
+  xref02=0.0
+  xref03=4.9733e-10
+  xref04=4.6639e-09
+  xref05=0.0
+  xref06=0.0
+  xref07=2.00E-09
+  xref08=2.80E-08
+  xref09=5.50E-07
+  xref10=1.60E-06
+  xref11=1.40E-10
+  xref12=1.60E-10
+  xref13=2.80E-10
+  xref14=4.00E-11
+  xref15=2.40E-10
+  xref16=8.00E-09
+  xref17=8.00E-10
+  xref18=4.10E-09
+  xref19=2.40E-10
+  xref20=5.20E-11
+  xref21=2.80E-09
+  xref22=1.30E+08
+  xref23=8.60E+06
+  xref24=8.00E+08
+  xref25=4.80E+07
+  xref26=4.00E+08
+  xref27=5.00E+08
+  xref28=1.80E+09
+  xref29=3.60E+09
+  xref30=1.50E+07
+  xref31=2.00E-11
+  xref32=2.20E-10
+  xref33=0.0
+
+# tracer power values (default=1 for all tracers)
+
+# tracer advection: 1/0 flag for tracer advection (on/off)
+  adv01=0;   adv02=0;   adv03=1;   adv04=1;   adv05=0;   adv06=0;
+  adv07=1;   adv08=1;   adv09=1;   adv10=1;   adv11=1;
+  adv12=1;   adv13=1;   adv14=1;   adv15=1;   adv16=1;
+  adv17=1;   adv18=1;   adv19=1;   adv20=1;   adv21=1;
+  adv22=1;   adv23=1;   adv24=1;   adv25=1;   adv26=1;
+  adv27=1;   adv28=1;   adv29=1;   adv30=1;   adv31=1;   adv32=1;
+  adv33=1;
+
+ plv="   44"; p01="-0100"; p02="-0150"; p03="-0200"; p04="-0300"; p05="-0500";
+              p06="-0700"; p07="   10"; p08="   15"; p09="   20"; p10="   30";
+              p11="   50"; p12="   70"; p13="   80"; p14="   90"; p15="  100";
+              p16="  115"; p17="  125"; p18="  130"; p19="  150"; p20="  170";
+              p21="  175"; p22="  200"; p23="  225"; p24="  250"; p25="  300";
+              p26="  350"; p27="  400"; p28="  450"; p29="  500"; p30="  550";
+              p31="  600"; p32="  650"; p33="  700"; p34="  750"; p35="  775";
+              p36="  800"; p37="  825"; p38="  850"; p39="  875"; p40="  900";
+              p41="  925"; p42="  950"; p43="  975"; p44=" 1000"; p45="     ";
+              p46="     "; p47="     "; p48="     "; p49="     "; p50="     ";
+ kax="    1"; kin="    1"; lxp="    0"; map="    0"; b="  +";
+
+ lrt="   63"; lmt="   63"; typ="    2";
+ lon="  128"; lat="   64"; npg="    2";
+ ncx="    2"; ncy="    2";
+ delt="    900.0";
+ ilev="   49"     ;   levs="   49"     ;
+
+ # daily data tiers (default tier is "1")
+ # 0: exit, i.e., not output daily files
+ # 1: all 2-D variables requested for CMIP6, saved in _dd file
+  # 2: all 3-D/zonal mean variables on pressure levels, saved in _dp and _dx files
+ daily_cmip6_tiers="1 2"
+
+# Options for epflux_cmip6.dk    
+ nbands="0";  # to process all zonal wavenumbers (k) 
+
+# nbands="1";            # to process a single wavenumber band, in addition to all k
+# mfirst_band1="   1";   # starting k of first band  
+# mlast_band1="   3";    # ending k of first band  
+# plotlab_band1="M=1-3"  # label for plots 
+# maxf="  64";           # maxf=lon/2  (needed for llafrb & used only if nbands > 0)
+
+# Options for gwdiag_cmip6.dk   
+# number of saves per day (4 => 6hr data)
+ nsavesgw_per_day="   4" ### NB FOR RUNS DONE PRIOR TO ~FEB 18, 2019 this parameter should be set to 1
+
+#  * ............................ Condef Parameters ............................
+
+join=1
+# auto=on
+stat2nd=off
+nextjob=on
+noprint=on
+datatype=specsig
+gcmtsav=on
+gcm2plus=on
+wxstats=on
+xtracld=off
+xtradif=on
+
+debug=off
+
+splitfiles=on       # switch on the splitting mode.
+
+vorstat=on     # =on to save vorticity (to output rv850 in CMIP6 6hrPlevPt table)
+gssave=off     # =on to save subdaily main prognostic gridded variables on eta levels (in gpintstats2.dk)
+spsave=off     # =on to save subdaily main prognostic spectral variables on pressure levels (in gpintstats2.dk)
+gpxsave=off    # =on to save subdaily traces on pressure levels (in xstats5.dk)
+dxsave=on      # =on to save daily zonal (mean) data (in epflux_cmip6.dk and gwdiag_cmip6.dk)
+nocleanup=off  # =on to deactivate cleanall.dk and leave all subdaily files saved as ${flabel}_* on disk 
+tdfiles=off    # =on means AGCM creates tendency files, =off does not create them
+
+#  * ............................. Deck Definition .............................
+
+# --------------------------------- Compute beta/del and process DATA
+#                                   DESCRIPTION records.
+# . delmodinfo.dk
+# # --------------------------------- Interpolate model data on pressure
+# #                                   levels + PMSL.
+# . gpintstat2.dk
+# # --------------------------------- Model physics statistics (from gs files).
+# . gsstats7.dk
+# # --------------------------------- Tracer statistics.
+# . xstats5.dk
+# # --------------------------------- "xtrachem" diagnostics.
+# . xtrachem.dk
+# # --------------------------------- "xtraconv" diagnostics.
+# . xtraconv2.dk
+# # --------------------------------- Snow property diagnostic deck (for ISNOALB).
+# . effrdsrbc1.dk
+# # --------------------------------- Duo's extra diagnostics.
+# . xtradust_bulk.dk
+# . aodpth_volc1.dk
+# #. aerorf.dk
+# # --------------------------------- COSP diagnostics.
+# #. cosp4_daily.dk
+# #. cosp4_monthly.dk
+# # --------------------------------- Creation of cp file (from cm files)
+# #. cmstats2.dk
+# # --------------------------------- Creation of tp file (from tm files)
+# # . tmstats.dk
+# # . velpot_trop.dk
+# # --------------------------------- cleanup
+# . cleanall.dk
+
+. merged_diag_deck.dk
+
+#end_of_job
