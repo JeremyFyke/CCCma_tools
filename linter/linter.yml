@@ -12,7 +12,7 @@ ignore:
 
 # Rules for various checks
 rules:
-  explicit_typing: # implicit typing definitions (e.g. implicit real (a-z))
+  explicit_typing: # no implicit typing definitions (e.g. implicit real (a-z))
     level: error
   intent:          # intent on all variables
     level: error
@@ -24,5 +24,5 @@ rules:
     level: error
   fixed_form:      # no fixed form Fortran
     level: error
-  hollerith_var:   # scan for hollerith variables
+  hollerith_var:   # no hollerith (e.g. string = 5HHELLO) variables
     level: error
