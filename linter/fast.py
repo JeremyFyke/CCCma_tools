@@ -101,8 +101,17 @@ def run_linter(yaml_file=None):
             if bf in file:
                 return False
         return True
+    # Private function to fill out rule list from yaml file
+    def fill_rules(yaml_rules):
+        full_rules = {}
+        for rule, specs in yaml_rules.items():
+            if "exceptions" not in specs:
+                specs["exceptions"] = [""]
+            full_rules[rule] = specs
+        return full_rules
     filelist = [file for file in filelist if should_lint(file, blacklist)]
-    lint(filelist, yaml_specs['rules'])
+    rules = fill_rules(yaml_specs['rules'])
+    lint(filelist, rules)
 
 if __name__ == '__main__':
     main()
