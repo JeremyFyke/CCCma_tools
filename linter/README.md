@@ -1,6 +1,6 @@
 # Fortran Adaptive Standardization Tool (FAST)
 
-This tool is made for linting Fortran source code files, and modifying them to fit the [style guide outlined by CCCma](https://cccma.gitlab.io/classic_pages/info/conventions/).
+This tool is made for linting Fortran source code files, and modifying them to fit the [style guide outlined by CCCma](https://canesm.readthedocs.io/en/latest/fortran-update.html).
 
 ## Getting Started
 
