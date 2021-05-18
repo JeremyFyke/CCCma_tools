@@ -272,34 +272,26 @@ CONFIG_PATH="${CCRNSRC}/CanESM/CONFIG"
 COMMON_CONFIG_PATH=${CONFIG_PATH}/COMMON
 JOBDEF_PATH="${CCRNSRC}/CanESM/CCCma_tools/cccjob_dir/lib/jobdefs"
 case $CANESM_CONFIG in
-    ESM)    RUN_CONFIG_PATH="${CONFIG_PATH}/ESM" ; RUN_BASEFILE=canesm_cgcm_jobdef 
-            CONFIG_SPECIFIC_FILES=""
-            ;;
-    AMIP)   RUN_CONFIG_PATH="${CONFIG_PATH}/AMIP"; RUN_BASEFILE=canesm_agcm_jobdef
-            CONFIG_SPECIFIC_FILES=""
-            ;;
-    OMIP)   RUN_CONFIG_PATH="${CONFIG_PATH}/OMIP"; RUN_BASEFILE=canesm_ogcm_jobdef
-            CONFIG_SPECIFIC_FILES=""
-            ;;
+    ESM)    RUN_CONFIG_PATH="${CONFIG_PATH}/ESM" ; RUN_BASEFILE=canesm_cgcm_jobdef ;;
+    AMIP)   RUN_CONFIG_PATH="${CONFIG_PATH}/AMIP"; RUN_BASEFILE=canesm_agcm_jobdef ;;
+    OMIP)   RUN_CONFIG_PATH="${CONFIG_PATH}/OMIP"; RUN_BASEFILE=canesm_ogcm_jobdef ;;
        *) bail "Invalid configuration --> $arg <-- ...config MUST be 'ESM' or 'AMIP'." ;;
 esac
-default_files_to_extract="  ${COMMON_CONFIG_PATH}/make_job:${WRK_DIR}/make_job_${CANESM_RUNID}:copy \
-                            ${COMMON_CONFIG_PATH}/make_diag_job:${WRK_DIR}/make_diag_job_${CANESM_RUNID}:copy \
-                            ${COMMON_CONFIG_PATH}/make_dpar_job:${WRK_DIR}/make_dpar_job_${CANESM_RUNID}:copy \
-                            ${COMMON_CONFIG_PATH}/make_pool_job:${WRK_DIR}/make_pool_job_${CANESM_RUNID}:copy \
-                            ${COMMON_CONFIG_PATH}/make_dump_job:${WRK_DIR}/make_dump_job_${CANESM_RUNID}:copy \
-                            ${COMMON_CONFIG_PATH}/make_merged_diag_script:${WRK_DIR}/make_merged_diag_script:copy \
-                            ${COMMON_CONFIG_PATH}/plotmix_job:${WRK_DIR}/plotmix_job_${CANESM_RUNID}:copy \
-                            ${COMMON_CONFIG_PATH}/PHYS_PARM:${WRK_DIR}/PHYS_PARM_${CANESM_RUNID}:copy \
-                            ${COMMON_CONFIG_PATH}/INLINE_DIAG_NL:${WRK_DIR}/INLINE_DIAG_NL_${CANESM_RUNID}:copy \
-                            ${COMMON_CONFIG_PATH}/tapeload_rs:${WRK_DIR}/tapeload_rs_${CANESM_RUNID}:copy \
-                            ${JOBDEF_PATH}/${RUN_BASEFILE}:${WRK_DIR}/basefile_${CANESM_RUNID}:link \
-                            ${RUN_CONFIG_PATH}/compile-canesm.sh:${WRK_DIR}/compile_${CANESM_RUNID}:link \
-                            ${RUN_CONFIG_PATH}/save_restart_files:${WRK_DIR}/save_restart_files_${CANESM_RUNID}:link \
-                            ${RUN_CONFIG_PATH}/canesm.cfg:${WRK_DIR}/canesm.cfg:copy \
-                            ${RUN_CONFIG_PATH}/cppdefs:${WRK_DIR}/cppdir_${CANESM_RUNID}:link"
-
-files_to_extract="$default_files_to_extract $CONFIG_SPECIFIC_FILES"
+files_to_extract="  ${COMMON_CONFIG_PATH}/make_job:${WRK_DIR}/make_job_${CANESM_RUNID}:copy \
+                    ${COMMON_CONFIG_PATH}/make_diag_job:${WRK_DIR}/make_diag_job_${CANESM_RUNID}:copy \
+                    ${COMMON_CONFIG_PATH}/make_dpar_job:${WRK_DIR}/make_dpar_job_${CANESM_RUNID}:copy \
+                    ${COMMON_CONFIG_PATH}/make_pool_job:${WRK_DIR}/make_pool_job_${CANESM_RUNID}:copy \
+                    ${COMMON_CONFIG_PATH}/make_dump_job:${WRK_DIR}/make_dump_job_${CANESM_RUNID}:copy \
+                    ${COMMON_CONFIG_PATH}/make_merged_diag_script:${WRK_DIR}/make_merged_diag_script:copy \
+                    ${COMMON_CONFIG_PATH}/plotmix_job:${WRK_DIR}/plotmix_job_${CANESM_RUNID}:copy \
+                    ${COMMON_CONFIG_PATH}/PHYS_PARM:${WRK_DIR}/PHYS_PARM_${CANESM_RUNID}:copy \
+                    ${COMMON_CONFIG_PATH}/INLINE_DIAG_NL:${WRK_DIR}/INLINE_DIAG_NL_${CANESM_RUNID}:copy \
+                    ${COMMON_CONFIG_PATH}/tapeload_rs:${WRK_DIR}/tapeload_rs_${CANESM_RUNID}:copy \
+                    ${JOBDEF_PATH}/${RUN_BASEFILE}:${WRK_DIR}/basefile_${CANESM_RUNID}:link \
+                    ${RUN_CONFIG_PATH}/compile-canesm.sh:${WRK_DIR}/compile_${CANESM_RUNID}:link \
+                    ${RUN_CONFIG_PATH}/save_restart_files:${WRK_DIR}/save_restart_files_${CANESM_RUNID}:link \
+                    ${RUN_CONFIG_PATH}/canesm.cfg:${WRK_DIR}/canesm.cfg:copy \
+                    ${RUN_CONFIG_PATH}/cppdefs:${WRK_DIR}/cppdir_${CANESM_RUNID}:link"
 
 # Extract!
 for f in $files_to_extract; do
