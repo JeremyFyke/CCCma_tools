@@ -124,7 +124,7 @@
  mtnfile=opt_phis_t63
  spfilt=hoskfilt_r_12_n61_t63_tst
  maskfile=t63_to_orca1_fland_caspian
- flaku=ulake_definition4_06_thresh_quadrt_0.5_noant
+ flaku=t63_lake_param_nn_pp_adj_antarctic_128x64_0.5
  flakr=flakr_zero
  subfle=etopo5_gau_020_opt_200_129_64
  albtable=nasa_albedo_lookup_table_v3
@@ -584,6 +584,23 @@ couplermod="00000";
   xref16=0.0        #   CO2
 
 # tracer power values (default=1 for all tracers)
+
+  xpow01=1.         #   LWC
+  xpow02=1.         #   IWC
+  xpow03=1.         #   BCO
+  xpow04=1.         #   BCY
+  xpow05=1.         #   OCO
+  xpow06=1.         #   OCY
+  xpow07=1.         #   SSA
+  xpow08=1.         #   SSC
+  xpow09=1.         #   DUA
+  xpow10=1.         #   DUC
+  xpow11=1.         #   DMS
+  xpow12=1.         #   SO2
+  xpow13=1.         #   SO4
+  xpow14=1.         #   HPO
+  xpow15=1.         #   H2O
+  xpow16=1.         #   CO2
 
 # tracer advection: 1/0 flag for tracer advection (on/off)
   adv01=0;   adv02=0;  adv03=1;   adv04=1;    adv05=1;

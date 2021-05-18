@@ -7,8 +7,10 @@ set -e
 candiag_build_dir=${CCRNSRC}/CanESM/CanDIAG/build
 candiag_lib_name=libcandiag.a
 candiag_size_module_name=diag_sizes.o
-compiler_settings_filename=compile.intel.xc50
+compiler="intel"
+machine="xc50"
 precision="64bit"
+link_in_ncar_graphics="no"
 output_name=""
 log_file="$(pwd)/.make_diag.log"
 
@@ -18,15 +20,22 @@ log_file="$(pwd)/.make_diag.log"
 # usage
 usage(){
     echo "Compile fortran program using CanDIAG library"
-    echo "MUST BE EXECUTED ON XC50s"
+    echo "For internal ECCC use only"
     echo ""
-    echo "Usage: $0 [-s|-d] [-o OUTEXE] [-l CANDIAGBUILDDIR] SRC_FILE"
+    echo "Usage: $(basename $0) [-s|-d] [-N] [-o OUTEXE] [-l CANDIAGBUILDDIR] [-c COMPILER ] [ -m MACHINE ] SRC_FILE"
     echo " [-s|-d]                  : (s)ingle or (d)ouble precision (32bit vs 64bit)"
     echo "                            Defaults to double precision"
+    echo " [-N]                     : activates compilation with linking to NCAR graphics - only functional"
+    echo "                            on machines with NCAR graphics library installed"
     echo " [-o OUTEXE ]             : name/path of the desired executable"
     echo "                            Defaults to using the name of the source file without the extension"
     echo " [-l CANDIAGBUILDDIR ]    : CanDIAG build directory that should contain the libraries."
     echo '                            Defaults to $CCRNSRC/CanESM/CanDIAG/build'
+    echo ' [ -c COMPILER ]          : what compiler to use. Currently supports : intel' 
+    echo "                            Defaults to intel"
+    echo " [ -m MACHINE ]           : defines what machine compiler template to use. Currently supports :"
+    echo "                              xc50, ppp"
+    echo "                            Defaults to xc50"
     echo " SRC_FILE                 : Fortran source file"
 }
 
@@ -71,13 +80,16 @@ extract_make_var(){
 # Process Command Line Args
 #==========================
 # flags
-while getopts "l:dso:h" opt; do
+while getopts "l:c:dso:m:hN" opt; do
     case $opt in
         l) candiag_build_dir="$OPTARG"     # where the libraries and compiler settings are found
            user_defined_build_dir=1     ;;
         d) precision="64bit"            ;; # double precision
         s) precision="32bit"            ;; # single precision
+        c) compiler="$OPTARG"           ;; # compiler to use
         o) output_name="$OPTARG"        ;; # name/path of the desired output executable
+        m) machine="$OPTARG"            ;; # machine where the compilation is happening
+        N) link_in_ncar_graphics="yes"  ;; 
         h) usage ; exit                 ;; 
         ?) usage ; exit 1               ;; 
     esac
@@ -87,7 +99,7 @@ shift $(( OPTIND - 1 ))
 # argument (only accepts one)
 num_args=$#
 if ! (( num_args == 1 )); then
-    bail "$0 expects ONE source file. See $0 -h"
+    bail "$(basename $0) expects ONE source file. See $(basename $0) -h"
 else
     source_file=$1
 fi
@@ -114,11 +126,18 @@ if [[ -z $output_name ]]; then
     output_name=${source_file%.*}
 fi
 
+#--- check that the compiler template for the compiler/machine combo exists
+compiler_settings_file=${candiag_build_dir}/compile.${compiler}.${machine}
+if ! [[ -e $compiler_settings_file ]]; then
+    bail "A compiler settings file for ${compiler}.${machine} does not exist in ${candiag_build_dir}!"
+fi
+
 #==============
 # Main Program
 #==============
 #--- source the compilation environment
-source ${candiag_build_dir}/comp_env
+source ${candiag_build_dir}/comp_env >> /dev/null 2>&1 || 
+    echo "WARNING: failed to source the default compilation environment. Compilation may still work."
 
 #--- determine the library we need and what flags we should be using
 if [[ "$precision" == "64bit" ]]; then
@@ -130,13 +149,15 @@ elif [[ "$precision" == "32bit" ]]; then
 fi
 
 #--- get compiler and compilation flag information
-compiler_settings_file=${candiag_build_dir}/${compiler_settings_filename}
-if ! [[ -e $compiler_settings_file ]]; then
-    bail "The compiler settings file, $compile_settings_file, does not exist!"
-fi
 FC=$( extract_make_var FC $compiler_settings_file )
 FFLAGS=$( extract_make_var $fflags_to_extract $compiler_settings_file )
 MOD_FLAG=$( extract_make_var MOD_FLAG $compiler_settings_file )
+if [[ "$link_in_ncar_graphics" == "yes" ]]; then
+    NCAR_GRAPHICS_LINK_FLAGS=$( extract_make_var PLT_LDFLAGS $compiler_settings_file )
+    if [[ -z ${NCAR_GRAPHICS_LINK_FLAGS} ]]; then
+        bail "Failed to extract linking flags for NCAR Graphics for ${compiler}.${machine}. Is it supported?"
+    fi
+fi
 
 #--- check if the library and size module exists, else lets make them
 candiag_lib=${candiag_build_dir}/${lib_dir}/${candiag_lib_name}
@@ -145,16 +166,17 @@ cd $candiag_build_dir
 make folders > $log_file 2>&1
 if ! [[ -e $candiag_lib ]]; then
     echo "$candiag_lib does not exist! Building it first."
-    make -j 4 ${lib_dir}/${candiag_lib_name} >> $log_file 2>&1
+    make -j 4 ${lib_dir}/${candiag_lib_name} COMPILER_TEMPLATE=$(basename $compiler_settings_file) >> $log_file 2>&1
 fi
 if ! [[ -e $candiag_sizes_mod ]]; then
     echo "$candiag_sizes_mod does not exist! Building it first."
-    make ${lib_dir}/${candiag_size_module_name} >> $log_file 2>&1
+    make ${lib_dir}/${candiag_size_module_name} COMPILER_TEMPLATE=$(basename $compiler_settings_file) >> $log_file 2>&1
 fi
 cd - >> /dev/null
 
 
 #--- compile!
-echo "${FC} ${FFLAGS} -o ${output_name} ${source_file} ${candiag_lib} ${candiag_sizes_mod} ${MOD_FLAG} ${candiag_build_dir}/${lib_dir}"
-${FC} ${FFLAGS} -o ${output_name} ${source_file} ${candiag_lib} ${candiag_sizes_mod} ${MOD_FLAG} ${candiag_build_dir}/${lib_dir}
-
+compile_command="${FC} ${FFLAGS} -o ${output_name} ${source_file} ${candiag_lib} ${candiag_sizes_mod} ${MOD_FLAG} ${candiag_build_dir}/${lib_dir}"
+[[ ${link_in_ncar_graphics} == "yes" ]] && compile_command="${compile_command} ${NCAR_GRAPHICS_LINK_FLAGS}"
+echo "$compile_command"
+$compile_command
