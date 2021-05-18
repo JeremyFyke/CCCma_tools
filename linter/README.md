@@ -4,7 +4,11 @@ This tool is made for linting Fortran source code files, and modifying them to f
 
 ## Getting Started
 
-The prerequisites for running this tool are access to python version 3.6 and the [pyyaml library](https://pypi.org/project/PyYAML/). There are three ways to invoke the linter:
+The prerequisites for running this tool are access to python version 3.6 and the [pyyaml library](https://pypi.org/project/PyYAML/) -
+an example [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html) environment file has been provided
+at the same location as this README.
+
+Once the prerequisites are met, there are three ways to invoke the linter:
 
 * Standard linting
 * Fixing files to conform to the aforementioned standard
