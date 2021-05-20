@@ -16,8 +16,8 @@ Specifically, to activate this environment run
 
 .. code-block:: bash
 
-   $ export PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:$PATH # if this conda isn't on your PATH
-   $ source activate py3_ensemble-cli_v2
+   export PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:$PATH # if this conda isn't on your PATH
+   source activate py3_ensemble-cli_v2
 
 You are now ready to go. 
 
@@ -28,7 +28,7 @@ From a python 3 environment on your laptop you can install the package from gitl
 
 .. code-block:: bash
 
-   $ pip install git+ssh://git@gitlab.science.gc.ca/CanESM/canesm-ensemble.git
+   pip install git+ssh://git@gitlab.science.gc.ca/CanESM/canesm-ensemble.git
 
 If you're new to conda and python 3 see :ref:`setting_up_p3`.
 
@@ -51,14 +51,14 @@ Once you have the configuration file (eg. ``config.yaml``) the ensemble members 
 
 .. code-block:: bash
 
-   $ setup-ensemble config.yaml
+   setup-ensemble config.yaml
 
 More information on the command line interfaces is available :ref:`here<cli>`.
 By default the jobs are not submitted after configuration, but can be with the option
 
 .. code-block:: bash
 
-   $ setup-ensemble config.yaml --submit
+   setup-ensemble config.yaml --submit
 
 .. _monitoring_ensembles:
 
@@ -70,7 +70,7 @@ the job can be submitted in batches using the script
 
 .. code-block:: bash
 
-   $ submit-ensemble config.yaml -n 5
+   submit-ensemble config.yaml -n 5
 
 This will submit the next ``n`` jobs to the remote machine. More information on submitting
 jobs is available :ref:`here<submit_the_jobs>`
@@ -83,7 +83,7 @@ After ensembles have been launched the overall status can be monitored using
 
 .. code-block:: bash
 
-   $ monitor-ensemble config.yaml
+   monitor-ensemble config.yaml
 
 This will display some basic information in a web page indicating what jobs are running,
 queued, and if they have failed. More information on its use can be found :ref:`here<monitor_ensemble>`.
