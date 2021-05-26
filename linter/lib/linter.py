@@ -114,6 +114,7 @@ def check_implicit_none(lines):
 
 
     violations = []
+    current_structure = ""
     structure_header = re.compile(r'^\s*(module|subroutine|function)\s+(\w+)', re.IGNORECASE)
     implicit_none = re.compile(r'^\s*implicit\s+none')
     module_identifier = re.compile(r'^\s*module\s+(\w+)', re.IGNORECASE)
@@ -121,13 +122,17 @@ def check_implicit_none(lines):
     in_module = False
 
     for i, line in enumerate(lines):
-        new_structure = re.match(structure_header, line)
+        new_structure_detected = re.match(structure_header, line)
         is_module = re.match(module_identifier, line)
         in_module = in_module or is_module
-        if new_structure and is_module:
-            violations.append((i+1, new_structure[2], 'implicit none not present in module'))
-        elif new_structure and not in_module:
-            violations.append((i+1, new_structure[2], 'implicit none not present in program component'))
+        if new_structure_detected:
+            # avoid flagging routines with different, cpp key specific, signatures
+            if not current_structure == new_structure_detected[2]:
+                current_structure = new_structure_detected[2]
+                if is_module:
+                    violations.append((i+1, current_structure, 'implicit none not present in module'))
+                elif not in_module:
+                    violations.append((i+1, current_structure, 'implicit none not present in program component'))
 
         if re.match(implicit_none, line) and len(violations)>0:
             violations.pop()
