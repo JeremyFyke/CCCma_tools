@@ -204,7 +204,7 @@ if  [[ -z "$CANESM_SRCLNK" ]]; then
     
     # clone down pycmor for nc conversion : 
     # POTENTIAL: this could be turned into a submodule
-    ssh $FE_TRUE_HOST "cd $CCRNSRC && git clone -b v1.3.7.1 --recursive git@gitlab.science.gc.ca:CanESM/ncconv.git"
+    ssh $FE_TRUE_HOST "cd $CCRNSRC && git clone -b v1.3.8 --recursive git@gitlab.science.gc.ca:CanESM/ncconv.git"
     cd ncconv
     NCCONV_SHA1=$(git rev-parse HEAD)
     cd $CCRNSRC
@@ -412,9 +412,6 @@ git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git --branch master 
 # create branch and override existing remote branch 
 cd $config_repo
 git checkout -b $CFG_BRANCH || bail "Failed to create config repo branch for this runid"
-if (( CANESM_CMIP == 1 )); then
-    git push --force -u origin $CFG_BRANCH || bail "Failed to push config repo!"
-fi
 cd $WRK_DIR
 
 # copy config files into config repo
