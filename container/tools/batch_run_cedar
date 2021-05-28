@@ -1,0 +1,163 @@
+#!/bin/bash
+#SBATCH --time=12:00:0
+#SBATCH --constraint=cascade
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=48
+#SBATCH --mem-per-cpu=1000
+#SBATCH --job-name=run_canesm
+
+set -x
+
+# GET CONFIGURATION VARIABLES
+[ ! -f "canesm.cfg" ] && ( echo "canesm.cfg must exist!" ; exit 1 )
+
+CWD=$PWD
+
+. canesm.cfg
+
+# Check required variables are defined
+[ ! -f "${CONTAINER_IMAGE}" ] && ( echo "CONTAINER_IMAGE must be defined and exist" ; exit 1 )
+[ ! -d "${CANESM_SRC_ROOT}" ] && ( echo "Required code CANESM_SRC_ROOT does not exist" ; exit 1 )
+[ ! -d "${BIN_DIR}" ] && ( echo "BIN_DIR must be defined and must exist" ; exit 1 )
+[ ! -d "${INPUT_DIR}" ] && ( echo "INPUT_DIR must be defined and must exist" ; exit 1 )
+[ -z "${OUTPUT_DIR}" ] && ( echo "OUTPUT_DIR must be defined" ; exit 1 )
+
+# Move to tmpdir
+cd $SLURM_TMPDIR
+
+# GET required files and data
+srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rp ${INPUT_DIR}/* $SLURM_TMPDIR
+
+# Compute some needed step information
+nemo_end_step=$(( current_year * 365 * 24 ))
+nemo_start_step=$(( (current_year-1) * 365 * 24 + 1 ))
+nemo_prestart_step=$(( (current_year-1) * 365 * 24 ))
+nemo_prestart_step=`echo $prestart_step | awk -F':' '{printf "%4.8d",$1}'`
+agcm_kfinal=$(( current_year * 365 * 24 *4 ))
+
+# Attempt to set namelist counters
+cd ${BIN_DIR}
+cp ${INPUT_DIR}/modl.dat .
+cp ${INPUT_DIR}/namelist .
+
+# NEMO namelist
+sed -i "s/@kfinal/${agcm_kfinal}/g" modl.dat
+sed -i "s/nn_it000.*=.*/nn_it000 = ${nemo_start_step}/g" namelist
+sed -i "s/nn_itend.*=.*/nn_itend = ${nemo_end_step}/g" namelist
+sed -i "s/cn_exp.*=.*/cn_exp =\"${RUNID}\"/g" namelist
+sed -i "s/nn_date0.*=.*/nn_date0 = ${current_year}0101/g" namelist
+sed -i "s/nn_stock.*=.*/nn_stock = 8760/g" namelist
+sed -i "s/nn_write.*=.*/nn_write = 8760/g" namelist
+sed -i "s/jpni.*=.*/jpni=8/g" namelist
+sed -i "s/jpnj.*=.*/jpnj=7/g" namelist
+
+sed -i "s/env_run_start_year=.*/env_run_start_year=${current_year}/g" nl_coupler_par
+sed -i "s/env_run_stop_year=.*/env_run_stop_year=${current_year}/g" nl_coupler_par
+
+#node_cp "${BIN_DIR}/*" $SLURM_TMPDIR
+srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rfp ${BIN_DIR}/* $SLURM_TMPDIR
+
+cd $SLURM_TMPDIR
+
+# Get new restarts if we are not in the first year
+if [ "$current_year" -gt "$start_year" ]; then
+    last_year=$(( current_year -1 )) 
+    # Collect all required restarts in a directory for a single copy out to nodes
+    rs_dir=${OUTPUT_DIR}/${last_year}/restarts_${current_year}
+    mkdir -p ${rs_dir}
+    rm -f $rs_dir/*
+
+    # cleanup old restarts
+    srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 rm -f ${SLURM_TMPDIR}/restart*.nc
+    
+
+   cp -rp ${OUTPUT_DIR}/${last_year}/cpl_restart_out.nc ${rs_dir}/cpl_restart.nc
+   cp -rp ${OUTPUT_DIR}/${last_year}/NEWRS ${rs_dir}/OLDRS
+   cp -rp ${OUTPUT_DIR}/${last_year}/NEWTS ${rs_dir}/OLDTS
+   
+   # Ocean restart files
+   cn_ocerst_in='restart'
+   cn_ocerst_out='restart'
+   rm -f ${cn_ocerst_in}*
+   found_rs=`(ls -1 ${OUTPUT_DIR}/${last_year}/*_${cn_ocerst_out}_[0-9][0-9][0-9][0-9].nc || : ) 2>/dev/null`
+   for rsfile in $found_rs; do
+       sfx=`echo $rsfile|sed 's/^.*\(_[0-9][0-9][0-9][0-9].nc\).*$/\1/'`
+       #[ "x$sfx" = "x$rsfile" ] && sfx=`echo $rsfile|sed 's/^.*\(\.nc\).*$/\1/'`
+       cp -rp $rsfile ${rs_dir}/${cn_ocerst_in}$sfx
+   done
+
+   # Ice restart files
+   cn_icerst_out='restart_ice'
+   cn_icerst_in='restart_ice_in'
+   rm -f ${cn_icerst_in}*
+   found_rs=`(ls -1 ${OUTPUT_DIR}/${last_year}/*_${cn_icerst_out}_[0-9][0-9][0-9][0-9].nc || : ) 2>/dev/null`
+   for rsfile in $found_rs; do
+       sfx=`echo $rsfile|sed 's/^.*\(_[0-9][0-9][0-9][0-9].nc\).*$/\1/'`
+       cp -rp $rsfile ${rs_dir}/${cn_icerst_in}$sfx
+   done
+
+   # trc restart files
+   cn_trcrst_out='restart_trc'
+   cn_trcrst_in='restart_trc_in'
+   rm -f ${cn_trcrst_in}*
+   found_rs=`(ls -1 ${OUTPUT_DIR}/${last_year}/*_${cn_trcrst_out}_[0-9][0-9][0-9][0-9].nc || : ) 2>/dev/null`
+   for rsfile in $found_rs; do
+       sfx=`echo $rsfile|sed 's/^.*\(_[0-9][0-9][0-9][0-9].nc\).*$/\1/'`
+       cp -rp $rsfile ${rs_dir}/${cn_trcrst_in}$sfx
+   done
+   srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rfp ${rs_dir}/* ${SLURM_TMPDIR}
+fi
+
+cd $SLURM_TMPDIR
+# Set the execution environment
+# -- "big endian format conversion"
+export F_UFMTENDIAN='big'
+# -- likely for stack size per thread
+export OMP_STACKSIZE=1G
+# -- Increase stack size limit
+ulimit -s unlimited
+
+export PMI_NO_FORK=1
+export PMI_NO_PREINITIALIZE=1
+
+#Get mpich, unload mpi
+#set +x
+module --force purge
+module load StdEnv/2016.4 nixpkgs/16.09 gcc/7.3.0 mpich/3.2.1 netcdf-fortran/4.4.4
+module unload intel openmpi
+module load singularity
+
+#set -x
+# Run the model. Note the "-n" MPI allocations below
+# must match the AGCM compilation and NEMO namelist
+
+#ls > run_start_files
+
+# Timers:
+# AGCM: 194436960 is kstart in the default AGCM restart. This is the year (5549) mulitplied by the number of timesteps in a year (4 x 24 x 365). Kstart comes from the rs. Kfinal is in
+#       modl.dat
+# NEMO: Specified as nn_it000 and nn_itend in nameslist. Timestep is 1 hr.
+# CPL: comes from the coupler namelist years
+
+export OMP_NUM_THREADS=1
+time mpirun -n 32 singularity exec -B /localscratch canesm-docker_latest.sif ./AGCM : -n 1 singularity exec -B /localscratch canesm-docker_latest.sif ./CPL : -n 56 singularity exec -B /localscratch canesm-docker_latest.sif ./nemo.exe  > output.${RUNID}.${SLURM_JOBID} 2>&1  
+
+
+export OUTPUT_DIR=${OUTPUT_DIR}/${current_year}
+mkdir -p ${OUTPUT_DIR}
+srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 $CANESM_SRC_ROOT/CCCma_tools/container/tools/nodecp.sh
+
+# Do diagnostics
+cd $CWD
+sbatch --account=$CC_ACCOUNT $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_diag_cedar
+
+# Increment current_year. If <= $end_year, resubmit
+next_year=$(( $current_year + 1 ))
+
+if [ "$next_year" -le "$end_year" ]; then
+    sed -i "s/current_year=.*/current_year=${next_year}/" canesm.cfg
+    sbatch --account=$CC_ACCOUNT $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_run_cedar
+fi
+
+
+
