@@ -10,7 +10,7 @@
 #   2. Checks that the commits in the source code match those in .setup-canesm.log, 
 #       and updates them if not
 #   3. Checks if the config files, provided as arguments, have been changed
-#       and adds/commits/pushes them to a config repo if they have.
+#       and adds/commits them to a config repo if they have.
 #   4. Lastly, it updates a run log database by giving it an entry each time
 #       this script is called. This database keeps track of the CanESM sha1
 #       and Config repo sha1, in addition to the 'event' that called the script.
@@ -75,7 +75,7 @@ if [ -n "$mods" ] ; then
     [[ "$PRODUCTION" -eq "1" ]] && bail "ALL PRODUCTION RUNS MUST HAVE THEIR CODE COMMITTED!" 
 fi
 #-- check for untracked content in top level of super-repo
-untracked_files=`git ls-files --other --exclude-standard`
+untracked_files=$(git ls-files --other --exclude-standard)
 if [ -n "$untracked_files" ] ; then
     mods="yes"
     printf "\t UNTRACKED CONTENT FOUND IN\n\t\t $SRC_DIR\n"
@@ -115,7 +115,7 @@ else
         for MODULE in "${SUBMODS[@]}"; do
             REPO_DIR="$SRC_DIR/$MODULE"
             cd $REPO_DIR
-            SRC_MODHASHES[$counter]=`git rev-parse HEAD`
+            SRC_MODHASHES[$counter]=$(git rev-parse HEAD)
             counter=$((counter+1))
             cd $SRC_DIR
         done
@@ -135,62 +135,39 @@ fi
 printf "Updating config repo... \n"
 cd $CFG_REPO
 FILES_UPDATED=""
-for cfg_f in $FILES2UPDATE; do
+for cfg_file in $FILES2UPDATE; do
     # list files in case the input has a wild card in it
-    for wd_f in `ls ${WRK_DIR}/${cfg_f}`; do 
-        f=$(basename $wd_f)
+    for wrk_dir_file in $(ls ${WRK_DIR}/${cfg_file}); do 
+        fname=$(basename $wrk_dir_file)
 
         # update file via hard copy
-        cp -f $wd_f $f
+        cp -f $wrk_dir_file $fname
 
         # only add files if they are untracked or have changed
-        git ls-files --error-unmatch $f >> /dev/null 2>&1 || untracked="yes"
+        git ls-files --error-unmatch $fname >> /dev/null 2>&1 || untracked="yes"
         if [ "$untracked" = "yes" ] ; then  
             # add
-            printf "$f: untracked .. adding\n"
+            printf "$fname: untracked .. adding\n"
         else
             # check for differences
-            DIFF=`git diff $f`
-            [ -z "$DIFF" ] && { printf "$f: no diff\n" ; continue ; } # skip file if no diff is present
-            printf "$f: diff detected\n"  
+            DIFF=$(git diff $fname)
+            [ -z "$DIFF" ] && { printf "$fname: no diff\n" ; continue ; } # skip file if no diff is present
+            printf "$fname: diff detected\n"  
         fi
 
         # files cant be staged from mom nodes, so jump to headnode if necessary
         if [[ "$HOST" == *"mom"* ]]; then
-            ssh $HDNODE "cd $CFG_REPO && git add -f $f"
+            ssh $HDNODE "cd $CFG_REPO && git add -f $fname"
         else
-            git add -f $f
+            git add -f $fname
         fi
-        FILES_UPDATED="$FILES_UPDATED $f"
+        FILES_UPDATED="$FILES_UPDATED $fname"
     done
 done
 
-# Commit/Push Changes
-#   - must be committed on the head node
+# Commit changes and store sha
 CMMT_MSG="$EVENT : Updated $FILES_UPDATED"
-git commit -m "$CMMT_MSG" || updates="no"
-if [[ "$updates" == "no" ]]; then 
-    printf "Nothing to update... \n"
-else
-    # only push config settings when production flag is activated
-    if (( PRODUCTION == 1 )); then
-        # Push! (jumping to headnode if necessary)
-        if [[ "$HOST" == *"mom"* ]] ; then
-            ssh $HDNODE "
-                cd $CFG_REPO 
-                git push origin $CFG_BRANCH || exit 1
-                "
-                [[ $? -eq 1 ]] && pushfail="yes"
-        else
-            git push origin $CFG_BRANCH || pushfail="yes"
-        fi
-
-        # handle push errors
-        if [[ "$pushfail" == "yes" ]]; then 
-            bail "Failed to push config repo modifications! Make sure account $(whoami) is added to the CanESM gitlab group!"
-        fi
-    fi
-fi
+git commit -m "$CMMT_MSG"
 CFG_SHA1=$(git rev-parse HEAD)
 
 #----------------- update run log database
