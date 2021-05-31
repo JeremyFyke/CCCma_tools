@@ -97,8 +97,8 @@ class CanESMsetup:
 
     @property
     def job_str(self) -> str:
-        return f"{self.runid}_{self.start_year}m{self.start_month:02d}_" \
-               f"{self.stop_year}m{self.stop_month:02d}_{self.machine}_job"
+        return f"{self.runid}_{self.start_year:04d}m{self.start_month:02d}_" \
+               f"{self.stop_year:04d}m{self.stop_month:02d}_{self.machine}_job"
 
     @property
     def start_year(self) -> int:
