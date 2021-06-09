@@ -26,7 +26,7 @@ cp -f ${WRK_DIR}/config/nl_coupler_par_${runid} nl_coupler_par
 [[ -e ${nemo_exec} ]]       || ln -s ${EXEC_STORAGE_DIR}/${nemo_exec} 
 
 # Set the execution environment
-source ${WRK_DIR}/config/gcmparallel_env
+source ${WRK_DIR}/config/runtime_environment
 
 # Run the model. Note the "-n" MPI allocations below
 # must match the AGCM compilation and NEMO namelist
