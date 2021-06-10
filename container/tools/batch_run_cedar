@@ -44,7 +44,7 @@ cp ${INPUT_DIR}/namelist .
 cp ${INPUT_DIR}/nl_coupler_par .
 
 # NEMO namelist
-sed -i "s/@kfinal/${agcm_kfinal}/g" modl.dat
+sed -i "s/kfinal.*=.*/kfinal=${agcm_kfinal},/g" modl.dat
 sed -i "s/nn_it000.*=.*/nn_it000 = ${nemo_start_step}/g" namelist
 sed -i "s/nn_itend.*=.*/nn_itend = ${nemo_end_step}/g" namelist
 sed -i "s/cn_exp.*=.*/cn_exp =\"${RUNID}\"/g" namelist
