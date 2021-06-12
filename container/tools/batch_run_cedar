@@ -7,13 +7,14 @@
 #SBATCH --job-name=run_canesm
 
 set -x
+CWD=$PWD
+echo "Working in $(pwd)"
+config_file=$(pwd)/canesm.cfg
 
 # GET CONFIGURATION VARIABLES
-[ ! -f "canesm.cfg" ] && ( echo "canesm.cfg must exist!" ; exit 1 )
+[ ! -f "$config_file" ] && ( echo "$config_file must exist!" ; exit 1 )
 
-CWD=$PWD
-
-. canesm.cfg
+. $config_file
 
 # Check required variables are defined
 [ ! -f "${CONTAINER_IMAGE}" ] && ( echo "CONTAINER_IMAGE must be defined and exist" ; exit 1 )

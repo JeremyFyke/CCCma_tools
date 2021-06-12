@@ -7,11 +7,13 @@
 #SBATCH --job-name=compile_canesm
 
 set -x
+echo "Working in $(pwd)"
+config_file=$(pwd)/canesm.cfg
 
 # GET CONFIGURATION VARIABLES
-[ ! -f "canesm.cfg" ] && ( echo "canesm.cfg must exist!" ; exit 1 )
+[ ! -f "$config_file" ] && ( echo "$config_file must exist!" ; exit 1 )
 
-. canesm.cfg
+. $config_file
 
 # Check required variables are defined
 
