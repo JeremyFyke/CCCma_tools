@@ -51,12 +51,12 @@ cp -p ${CANESM_SRC_ROOT}/CanDIAG/mwe/diagnostic_recipes/winds_recipe .
    
 # Cycle job
 cd $CWD
-next_year=$(( $diag_year + 1 ))
+next_year=$(( $DIAG_YEAR + 1 ))
 
 echo $next_year
-echo $end_year $current_year
+echo $STOP_YEAR $CURRENT_YEAR
 
-if [ "$next_year" -le "$end_year" ] && [ "$next_year" -lt "$current_year" ]; then
+if [ "$next_year" -le "$STOP_YEAR" ] && [ "$next_year" -lt "$CURRENT_YEAR" ]; then
     sed -i "s/diag_year=.*/diag_year=${next_year}/" canesm.cfg
     sbatch --account=$CC_ACCOUNT $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_diag_cedar
 fi

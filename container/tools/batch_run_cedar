@@ -31,11 +31,11 @@ cd $SLURM_TMPDIR
 srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rp ${INPUT_DIR}/* $SLURM_TMPDIR
 
 # Compute some needed step information
-nemo_end_step=$(( current_year * 365 * 24 ))
-nemo_start_step=$(( (current_year-1) * 365 * 24 + 1 ))
-nemo_prestart_step=$(( (current_year-1) * 365 * 24 ))
-nemo_prestart_step=`echo $prestart_step | awk -F':' '{printf "%4.8d",$1}'`
-agcm_kfinal=$(( current_year * 365 * 24 *4 ))
+nemo_end_step=$(( CURRENT_YEAR * 365 * 24 ))
+nemo_start_step=$(( (CURRENT_YEAR-1) * 365 * 24 + 1 ))
+nemo_prestart_step=$(( (CURRENT_YEAR-1) * 365 * 24 ))
+nemo_prestart_step=$(echo $nemo_prestart_step | awk -F':' '{printf "%4.8d",$1}')
+agcm_kfinal=$(( CURRENT_YEAR * 365 * 24 *4 ))
 
 # Attempt to set namelist counters
 cd ${BIN_DIR}
@@ -48,14 +48,14 @@ sed -i "s/kfinal.*=.*/kfinal=${agcm_kfinal},/g" modl.dat
 sed -i "s/nn_it000.*=.*/nn_it000 = ${nemo_start_step}/g" namelist
 sed -i "s/nn_itend.*=.*/nn_itend = ${nemo_end_step}/g" namelist
 sed -i "s/cn_exp.*=.*/cn_exp =\"${RUNID}\"/g" namelist
-sed -i "s/nn_date0.*=.*/nn_date0 = ${current_year}0101/g" namelist
+sed -i "s/nn_date0.*=.*/nn_date0 = ${CURRENT_YEAR}0101/g" namelist
 sed -i "s/nn_stock.*=.*/nn_stock = 8760/g" namelist
 sed -i "s/nn_write.*=.*/nn_write = 8760/g" namelist
 sed -i "s/jpni.*=.*/jpni=8/g" namelist
 sed -i "s/jpnj.*=.*/jpnj=7/g" namelist
 
-sed -i "s/env_run_start_year=.*/env_run_start_year=${current_year}/g" nl_coupler_par
-sed -i "s/env_run_stop_year=.*/env_run_stop_year=${current_year}/g" nl_coupler_par
+sed -i "s/env_run_start_year=.*/env_run_start_year=${CURRENT_YEAR}/g" nl_coupler_par
+sed -i "s/env_run_stop_year=.*/env_run_stop_year=${CURRENT_YEAR}/g" nl_coupler_par
 
 #node_cp "${BIN_DIR}/*" $SLURM_TMPDIR
 srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rfp ${BIN_DIR}/* $SLURM_TMPDIR
@@ -63,10 +63,10 @@ srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rfp ${BIN_DIR}/* $SLURM_TMPD
 cd $SLURM_TMPDIR
 
 # Get new restarts if we are not in the first year
-if [ "$current_year" -gt "$start_year" ]; then
-    last_year=$(( current_year -1 )) 
+if [ "$CURRENT_YEAR" -gt "$START_YEAR" ]; then
+    last_year=$(( CURRENT_YEAR -1 )) 
     # Collect all required restarts in a directory for a single copy out to nodes
-    rs_dir=${OUTPUT_DIR}/${last_year}/restarts_${current_year}
+    rs_dir=${OUTPUT_DIR}/${last_year}/restarts_${CURRENT_YEAR}
     mkdir -p ${rs_dir}
     rm -f $rs_dir/*
 
@@ -146,7 +146,7 @@ export OMP_NUM_THREADS=1
 time mpirun -n 32 singularity exec -B /localscratch canesm-docker_latest.sif ./AGCM : -n 1 singularity exec -B /localscratch canesm-docker_latest.sif ./CPL : -n 56 singularity exec -B /localscratch canesm-docker_latest.sif ./nemo.exe  > output.${RUNID}.${SLURM_JOBID} 2>&1  
 
 
-export OUTPUT_DIR=${OUTPUT_DIR}/${current_year}
+export OUTPUT_DIR=${OUTPUT_DIR}/${CURRENT_YEAR}
 mkdir -p ${OUTPUT_DIR}
 srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 $CANESM_SRC_ROOT/CCCma_tools/container/tools/nodecp.sh
 
@@ -158,11 +158,11 @@ if [ "$nemo_end_step" -eq "$time_step" ] ; then
     cd $CWD
     sbatch --account=$CC_ACCOUNT $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_diag_cedar
     
-    # Increment current_year. If <= $end_year, resubmit
-    next_year=$(( $current_year + 1 ))
+    # Increment CURRENT_YEAR. If <= $STOP_YEAR, resubmit
+    next_year=$(( $CURRENT_YEAR + 1 ))
     
-    if [ "$next_year" -le "$end_year" ]; then
-        sed -i "s/current_year=.*/current_year=${next_year}/" canesm.cfg
+    if [ "$next_year" -le "$STOP_YEAR" ]; then
+        sed -i "s/CURRENT_YEAR=.*/CURRENT_YEAR=${next_year}/" canesm.cfg
         sbatch --account=$CC_ACCOUNT $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_run_cedar
     fi
 fi
