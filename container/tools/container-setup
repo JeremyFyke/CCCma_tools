@@ -5,10 +5,10 @@
 #~~~~~~~~~~~~~~~
 # Functions/Trap
 #~~~~~~~~~~~~~~~
-trap 'cleanup' ERR
+trap 'cleanup $?' ERR
 function cleanup(){
     local EXIT_STATUS
-    EXIT_STATUS=$?
+    EXIT_STATUS=$1
     echo "Error occurred in the setup! Exit status=$EXIT_STATUS"
     cd $CURRENT_WORKING_DIRECTORY
     rm -rf $WRK_DIR
