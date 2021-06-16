@@ -33,9 +33,9 @@ function bail(){
 run_config_dir="${WRK_DIR}/config"
 run_bin_dir="${WRK_DIR}/bin"
 run_output_dir="${WRK_DIR}/output"
-mkdir $RUN_CONFIG_DIR    # where namelists/compilation templates/cpp files should be placed
-mkdir $RUN_BIN_DIR       # where the executables will stored (once compiled)
-mkdir $RUN_OUTPUT_DIR
+mkdir $run_config_dir    # where namelists/compilation templates/cpp files should be placed
+mkdir $run_bin_dir       # where the executables will stored (once compiled)
+mkdir $run_output_dir
 
 # get main config file and perform simple replacements
 run_config_template="${WRK_DIR}/canesm/CCCma_tools/container/tools/config/canesm.cfg"
