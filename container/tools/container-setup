@@ -40,6 +40,7 @@ mkdir $run_output_dir
 # get main config file and perform simple replacements
 run_config_template="${WRK_DIR}/canesm/CCCma_tools/container/tools/config/canesm.cfg"
 cp $run_config_template .
-sed -i "s#RUNID=.*\b#RUNID=$RUNID#g" canesm.cfg
-sed -i "s#WRK_DIR=.*\b#WRK_DIR=$WRK_DIR#g" canesm.cfg
+misc_var_regex='\S*\s\?' # match any number of non-whitespace chars and then 0/1 white space character
+sed -i "s#RUNID=${misc_var_regex}#RUNID=$RUNID#g" canesm.cfg
+sed -i "s#WRK_DIR=${misc_var_regex}#WRK_DIR=$WRK_DIR#g" canesm.cfg
 echo "Update ${RUNID}/canesm.cfg, and then run config-canesm to setup the necessary config files"
