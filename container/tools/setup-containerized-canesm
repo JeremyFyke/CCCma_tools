@@ -10,11 +10,13 @@ function usage(){
     echo "Setup containerized canesm run"
     echo ""
     echo "Creates a run directory for the given runid, using the defined repository/version, in the present working directory"
-    echo "Usage: $(basename $0) runid=RUNID repo=SOURCE_REPOSITORY version=VERSION"
+    echo ""
+    echo "Usage: $(basename $0) [-h] runid=RUNID repo=SOURCE_REPOSITORY version=VERSION"
     echo ""
     echo "RUNID                     : the alphanumeric string identifier for the given run."
     echo "SOURCE_REPOSITORY         : the repository address/path that be cloned and used for the run."
     echo "VERSION                   : the commit hash or branch-name to checkout for this run."
+    echo ""
 }
 
 function bail(){
@@ -30,6 +32,13 @@ function bail(){
 #~~~~~~
 CURRENT_WORKING_DIRECTORY=$(pwd) && export CURRENT_WORKING_DIRECTORY
 # parse command line args
+while getopts h opt; do
+    case $opt in
+        h) usage ; exit 0 ;;
+        ?) usage ; bail "Invalid flag given! See above usage!" ;;
+    esac
+done
+shift $(( OPTIND - 1 ))
 for arg in "$@"; do
   case $arg in
     *=*)
@@ -39,15 +48,16 @@ for arg in "$@"; do
             runid) RUNID="$val"             ;; # file containin configuration params
              repo) SOURCE_REPOSITORY="$val" ;; # location of source code
           version) VERSION="$val"           ;; # commit/branch to checkout
-                *) bail "Invalid command line arg --> $arg <--" ;;
+                *) usage ; bail "Invalid command line arg --> $arg <--" ;;
         esac ;;
-    *) bail "Invalid command line arg --> $arg <--" ;;
+    *) usage ; bail "Invalid command line arg --> $arg <--" ;;
   esac
 done
 [[ -z "$RUNID" ]]               && bail "runid=RUNID must be provided!"
 [[ -z "$SOURCE_REPOSITORY" ]]   && bail "repo=SOURCE_REPOSITORY must be provided!"
 [[ -z "$VERSION" ]]             && bail "version=VERSION must be provided!"
 WRK_DIR=${CURRENT_WORKING_DIRECTORY}/$RUNID
+echo "Setting up run directory in $WRK_DIR"
 
 # make directory
 mkdir $WRK_DIR || bail "Failed to create a directory for $RUNID! Does it already exist?"
