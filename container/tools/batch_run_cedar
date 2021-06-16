@@ -18,11 +18,13 @@ config_file=$(pwd)/canesm.cfg
 . $config_file
 
 # Check required variables are defined
-[ ! -f "${CONTAINER_IMAGE}" ] && ( echo "CONTAINER_IMAGE must be defined and exist" ; exit 1 )
-[ ! -d "${CANESM_SRC_ROOT}" ] && ( echo "Required code CANESM_SRC_ROOT does not exist" ; exit 1 )
-[ ! -d "${BIN_DIR}" ] && ( echo "BIN_DIR must be defined and must exist" ; exit 1 )
-[ ! -d "${INPUT_DIR}" ] && ( echo "INPUT_DIR must be defined and must exist" ; exit 1 )
-[ -z "${OUTPUT_DIR}" ] && ( echo "OUTPUT_DIR must be defined" ; exit 1 )
+[[ ! -f "${CONTAINER_IMAGE}" ]]     && ( echo "CONTAINER_IMAGE must be defined and exist" ; exit 1 )
+[[ ! -d "${CANESM_SRC_ROOT}" ]]     && ( echo "Required code CANESM_SRC_ROOT does not exist" ; exit 1 )
+[[ ! -d "${EXEC_STORAGE_DIR}" ]]    && ( echo "EXEC_STORAGE_DIR must be defined and must exist" ; exit 1 )
+[[ ! -d "${INPUT_DIR}" ]]           && ( echo "INPUT_DIR must be defined and must exist" ; exit 1 )
+[[ -z "${OUTPUT_DIR}" ]]            && ( echo "OUTPUT_DIR must be defined" ; exit 1 )
+[[ -z "${WRK_DIR}" ]]               && ( echo "WRK_DIR must be defined"; exit 1 )
+CONFIG_DIR="${WRK_DIR}/config"
 
 # Move to tmpdir
 cd $SLURM_TMPDIR
@@ -30,35 +32,8 @@ cd $SLURM_TMPDIR
 # GET required files and data
 srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rp ${INPUT_DIR}/* $SLURM_TMPDIR
 
-# Compute some needed step information
-nemo_end_step=$(( CURRENT_YEAR * 365 * 24 ))
-nemo_start_step=$(( (CURRENT_YEAR-1) * 365 * 24 + 1 ))
-nemo_prestart_step=$(( (CURRENT_YEAR-1) * 365 * 24 ))
-nemo_prestart_step=$(echo $nemo_prestart_step | awk -F':' '{printf "%4.8d",$1}')
-agcm_kfinal=$(( CURRENT_YEAR * 365 * 24 *4 ))
-
-# Attempt to set namelist counters
-cd ${BIN_DIR}
-cp ${INPUT_DIR}/modl.dat .
-cp ${INPUT_DIR}/namelist .
-cp ${INPUT_DIR}/nl_coupler_par .
-
-# NEMO namelist
-sed -i "s/kfinal.*=.*/kfinal=${agcm_kfinal},/g" modl.dat
-sed -i "s/nn_it000.*=.*/nn_it000 = ${nemo_start_step}/g" namelist
-sed -i "s/nn_itend.*=.*/nn_itend = ${nemo_end_step}/g" namelist
-sed -i "s/cn_exp.*=.*/cn_exp =\"${RUNID}\"/g" namelist
-sed -i "s/nn_date0.*=.*/nn_date0 = ${CURRENT_YEAR}0101/g" namelist
-sed -i "s/nn_stock.*=.*/nn_stock = 8760/g" namelist
-sed -i "s/nn_write.*=.*/nn_write = 8760/g" namelist
-sed -i "s/jpni.*=.*/jpni=8/g" namelist
-sed -i "s/jpnj.*=.*/jpnj=7/g" namelist
-
-sed -i "s/env_run_start_year=.*/env_run_start_year=${CURRENT_YEAR}/g" nl_coupler_par
-sed -i "s/env_run_stop_year=.*/env_run_stop_year=${CURRENT_YEAR}/g" nl_coupler_par
-
-#node_cp "${BIN_DIR}/*" $SLURM_TMPDIR
-srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rfp ${BIN_DIR}/* $SLURM_TMPDIR
+#node_cp "${EXEC_STORAGE_DIR}/*" $SLURM_TMPDIR
+srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rfp ${EXEC_STORAGE_DIR}/* $SLURM_TMPDIR
 
 cd $SLURM_TMPDIR
 
@@ -72,7 +47,6 @@ if [ "$CURRENT_YEAR" -gt "$START_YEAR" ]; then
 
     # cleanup old restarts
     srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 rm -f ${SLURM_TMPDIR}/restart*.nc
-    
 
    cp -rp ${OUTPUT_DIR}/${last_year}/cpl_restart_out.nc ${rs_dir}/cpl_restart.nc
    cp -rp ${OUTPUT_DIR}/${last_year}/NEWRS ${rs_dir}/OLDRS
@@ -113,17 +87,9 @@ fi
 
 cd $SLURM_TMPDIR
 # Set the execution environment
-# -- "big endian format conversion"
-export F_UFMTENDIAN='big'
-# -- likely for stack size per thread
-export OMP_STACKSIZE=1G
-# -- Increase stack size limit
-ulimit -s unlimited
+source ${CONFIG_DIR}/runtime_environment
 
-export PMI_NO_FORK=1
-export PMI_NO_PREINITIALIZE=1
-
-#Get mpich, unload mpi
+#Get mpich, unload mpi - TODO: Add these too a machine specific platform consideration file for compute canada
 #set +x
 module --force purge
 module load StdEnv/2016.4 nixpkgs/16.09 gcc/7.3.0 mpich/3.2.1 netcdf-fortran/4.4.4
@@ -142,9 +108,7 @@ module load singularity
 # NEMO: Specified as nn_it000 and nn_itend in nameslist. Timestep is 1 hr.
 # CPL: comes from the coupler namelist years
 
-export OMP_NUM_THREADS=1
 time mpirun -n 32 singularity exec -B /localscratch canesm-docker_latest.sif ./AGCM : -n 1 singularity exec -B /localscratch canesm-docker_latest.sif ./CPL : -n 56 singularity exec -B /localscratch canesm-docker_latest.sif ./nemo.exe  > output.${RUNID}.${SLURM_JOBID} 2>&1  
-
 
 export OUTPUT_DIR=${OUTPUT_DIR}/${CURRENT_YEAR}
 mkdir -p ${OUTPUT_DIR}
@@ -162,7 +126,22 @@ if [ "$nemo_end_step" -eq "$time_step" ] ; then
     next_year=$(( $CURRENT_YEAR + 1 ))
     
     if [ "$next_year" -le "$STOP_YEAR" ]; then
+        # update counters
+        # TODO: update this so the same code to update counters is used in config-canesm 
+        nemo_end_step=$(( next_year * 365 * 24 ))
+        nemo_start_step=$(( (next_year - 1) * 365 * 24 + 1 ))
+        nemo_prestart_step=$(( (next_year - 1) * 365 * 24 ))
+        nemo_prestart_step=$(echo $nemo_prestart_step | awk -F':' '{printf "%4.8d",$1}')
+        agcm_kfinal=$(( next_year * 365 * 24 *4 ))
+        sed -i "s/kfinal.*=.*/kfinal=${agcm_kfinal},/g" ${CONFIG_DIR}/modl.dat
+        sed -i "s/nn_it000.*=.*/nn_it000 = ${nemo_start_step}/g" ${CONFIG_DIR}/namelist
+        sed -i "s/nn_itend.*=.*/nn_itend = ${nemo_end_step}/g" ${CONFIG_DIR}/namelist
+        sed -i "s/nn_date0.*=.*/nn_date0 = ${next_year}0101/g" ${CONFIG_DIR}/namelist
+        sed -i "s/env_run_start_year=.*/env_run_start_year=${next_year}/g" ${CONFIG_DIR}/nl_coupler_par
+        sed -i "s/env_run_stop_year=.*/env_run_stop_year=${next_year}/g" ${CONFIG_DIR}/nl_coupler_par
         sed -i "s/CURRENT_YEAR=.*/CURRENT_YEAR=${next_year}/" canesm.cfg
+
+        # launch next year
         sbatch --account=$CC_ACCOUNT $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_run_cedar
     fi
 fi

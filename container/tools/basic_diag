@@ -106,8 +106,8 @@
 
         # Compute from spectral fields with old diag
 	ln -s ss npaksp
-	singularity exec -B /localscratch -B /home -B /scratch --env BIN_DIR=$BIN_DIR --env CANESM_SRC_ROOT=$CANESM_SRC_ROOT ${CONTAINER_IMAGE} /bin/bash ./temp_recipe
-	singularity exec -B /localscratch -B /home -B /scratch --env BIN_DIR=$BIN_DIR --env CANESM_SRC_ROOT=$CANESM_SRC_ROOT ${CONTAINER_IMAGE} /bin/bash ./winds_recipe
+	singularity exec -B /localscratch -B /home -B /scratch --env BIN_DIR=$EXEC_STORAGE_DIR --env CANESM_SRC_ROOT=$CANESM_SRC_ROOT ${CONTAINER_IMAGE} /bin/bash ./temp_recipe
+	singularity exec -B /localscratch -B /home -B /scratch --env BIN_DIR=$EXEC_STORAGE_DIR --env CANESM_SRC_ROOT=$CANESM_SRC_ROOT ${CONTAINER_IMAGE} /bin/bash ./winds_recipe
         cdo monmean gpt.nc ta_mon_${diag_year}${diag_month}.nc
         cdo monmean gpv.nc va_mon_${diag_year}${diag_month}.nc
         cdo monmean gpu.nc ua_mon_${diag_year}${diag_month}.nc

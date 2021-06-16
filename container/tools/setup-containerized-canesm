@@ -1,0 +1,71 @@
+#!/bin/bash
+set -e
+# Create a run directory, clone down canesm, and run a version controlled file to setup
+# a run consistent with the desired version.
+
+#~~~~~~~~~~
+# Functions
+#~~~~~~~~~~
+function usage(){
+    echo "Setup containerized canesm run"
+    echo ""
+    echo "Creates a run directory for the given runid, using the defined repository/version, in the present working directory"
+    echo "Usage: $(basename $0) runid=RUNID repo=SOURCE_REPOSITORY version=VERSION"
+    echo ""
+    echo "RUNID                     : the alphanumeric string identifier for the given run."
+    echo "SOURCE_REPOSITORY         : the repository address/path that be cloned and used for the run."
+    echo "VERSION                   : the commit hash or branch-name to checkout for this run."
+}
+
+function bail(){
+    echo "*******************************"
+    echo "ERROR:"
+    echo "  $1"
+    echo "*******************************"
+    exit 1
+}
+
+#~~~~~~
+# Main
+#~~~~~~
+CURRENT_WORKING_DIRECTORY=$(pwd) && export CURRENT_WORKING_DIRECTORY
+# parse command line args
+for arg in "$@"; do
+  case $arg in
+    *=*)
+        var=$(echo $arg | awk -F\= '{printf "%s",$1}') 	# split out variable
+        val=$(echo $arg | awk -F\= '{printf "%s",$2}') 	# split out variable value
+        case $var in
+            runid) RUNID="$val"             ;; # file containin configuration params
+             repo) SOURCE_REPOSITORY="$val" ;; # location of source code
+          version) VERSION="$val"           ;; # commit/branch to checkout
+                *) bail "Invalid command line arg --> $arg <--" ;;
+        esac ;;
+    *) bail "Invalid command line arg --> $arg <--" ;;
+  esac
+done
+[[ -z "$RUNID" ]]               && bail "runid=RUNID must be provided!"
+[[ -z "$SOURCE_REPOSITORY" ]]   && bail "repo=SOURCE_REPOSITORY must be provided!"
+[[ -z "$VERSION" ]]             && bail "version=VERSION must be provided!"
+WRK_DIR=${CURRENT_WORKING_DIRECTORY}/$RUNID
+
+# make directory
+mkdir $WRK_DIR || bail "Failed to create a directory for $RUNID! Does it already exist?"
+cd $WRK_DIR
+
+# clone/checkout desired repo/version
+git clone --recursive $SOURCE_REPOSITORY canesm || bail "Failed to clone $SOURCE_REPOSITORY!"
+cd canesm 
+git checkout $VERSION || bail "Failed to checkout $VERSION!"
+git submodule update
+cd - >> /dev/null 
+
+# source version controlled setup script
+export RUNID
+export WRK_DIR
+version_controlled_setup_file="${WRK_DIR}/canesm/CCCma_tools/container/tools/container-setup"
+if [[ ! -e $version_controlled_setup_file ]]; then
+    bail "The expected setup script, $version_controlled_setup_file, doesn't exit! Does it exist for this version?"
+fi
+source $version_controlled_setup_file
+cd $CURRENT_WORKING_DIRECTORY

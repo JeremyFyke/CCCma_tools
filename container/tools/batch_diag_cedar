@@ -22,7 +22,7 @@ CWD=$PWD
 # Check required variables are defined
 [ ! -f "${CONTAINER_IMAGE}" ] && ( echo "CONTAINER_IMAGE must be defined and exist" ; exit 1 )
 [ ! -d "${CANESM_SRC_ROOT}/canesm" ] && ( echo "Required code CANESM_SRC_ROOT/canesm does not exist" ; exit 1 )
-[ ! -d "${BIN_DIR}" ] && ( echo "BIN_DIR must be defined and must exist" ; exit 1 )
+[ ! -d "${EXEC_STORAGE_DIR}" ] && ( echo "EXEC_STORAGE_DIR must be defined and must exist" ; exit 1 )
 [ ! -d "${INPUT_DIR}" ] && ( echo "INPUT_DIR must be defined and must exist" ; exit 1 )
 [ -z "${OUTPUT_DIR}" ] && ( echo "OUTPUT_DIR must be defined" ; exit 1 )
 
@@ -41,9 +41,9 @@ set -x
 cp -p ${OUTPUT_DIR}/${diag_year}/${RUNID}*.nc .
 cp -p ${OUTPUT_DIR}/${diag_year}/OUTGCM* .
 cp -p ${OUTPUT_DIR}/${diag_year}/time.step .
-cp -p ${BIN_DIR}/rebuild_nemo.exe .
-cp -p ${BIN_DIR}/candiag_bin/candiag_mwe.exe .
-cp -p ${BIN_DIR}/ccc2nc_linux .
+cp -p ${EXEC_STORAGE_DIR}/rebuild_nemo.exe .
+cp -p ${EXEC_STORAGE_DIR}/candiag_bin/candiag_mwe.exe .
+cp -p ${EXEC_STORAGE_DIR}/ccc2nc_linux .
 cp -p ${CANESM_SRC_ROOT}/CanDIAG/mwe/diagnostic_recipes/temp_recipe .
 cp -p ${CANESM_SRC_ROOT}/CanDIAG/mwe/diagnostic_recipes/winds_recipe .
 
