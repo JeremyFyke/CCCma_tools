@@ -37,6 +37,9 @@ mkdir $run_config_dir    # where namelists/compilation templates/cpp files shoul
 mkdir $run_bin_dir       # where the executables will stored (once compiled)
 mkdir $run_output_dir
 
+# link necessary tools to bin directory
+ln -s ${WRK_DIR}/canesm/CCCma_tools/container/tools/config-canesm ${run_bin_dir}/config-canesm
+
 # get main config file and perform simple replacements
 run_config_template="${WRK_DIR}/canesm/CCCma_tools/container/tools/config/canesm.cfg"
 cp $run_config_template .
