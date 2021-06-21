@@ -108,7 +108,8 @@ module load singularity
 # NEMO: Specified as nn_it000 and nn_itend in nameslist. Timestep is 1 hr.
 # CPL: comes from the coupler namelist years
 
-time mpirun -n 32 singularity exec -B /localscratch canesm-docker_latest.sif ./AGCM : -n 1 singularity exec -B /localscratch canesm-docker_latest.sif ./CPL : -n 56 singularity exec -B /localscratch canesm-docker_latest.sif ./nemo.exe  > output.${RUNID}.${SLURM_JOBID} 2>&1  
+container_name=$(basename ${CONTAINER_IMAGE})
+time mpirun -n 32 singularity exec -B /localscratch config/${container_name} ./${agcm_exec} : -n 1 singularity exec -B /localscratch config/${container_name} ./${coupler_exec} : -n 56 singularity exec -B /localscratch config/${container_name} ./${nemo_exex} > output.${RUNID}.${SLURM_JOBID} 2>&1
 
 export OUTPUT_DIR=${OUTPUT_DIR}/${CURRENT_YEAR}
 mkdir -p ${OUTPUT_DIR}

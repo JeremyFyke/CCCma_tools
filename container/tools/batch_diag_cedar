@@ -25,6 +25,7 @@ CWD=$PWD
 [ ! -d "${EXEC_STORAGE_DIR}" ] && ( echo "EXEC_STORAGE_DIR must be defined and must exist" ; exit 1 )
 [ ! -d "${INPUT_DIR}" ] && ( echo "INPUT_DIR must be defined and must exist" ; exit 1 )
 [ -z "${OUTPUT_DIR}" ] && ( echo "OUTPUT_DIR must be defined" ; exit 1 )
+container_name=$(basename ${CONTAINER_IMAGE})
 
 # Move to tmpdir
 cd $SLURM_TMPDIR

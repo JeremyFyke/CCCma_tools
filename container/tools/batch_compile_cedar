@@ -6,12 +6,12 @@
 #SBATCH --mem-per-cpu=2000
 #SBATCH --job-name=compile_canesm
 
-set -x
+set -ex
 echo "Working in $(pwd)"
 config_file=$(pwd)/canesm.cfg
 
 # GET CONFIGURATION VARIABLES
-if [[ ! -f "$config_file" ]] 
+if [[ ! -f "$config_file" ]]; then
     echo "$config_file must exist!"
     exit 1
 fi
@@ -28,10 +28,11 @@ CWD=$(pwd)
 
 # Get necessary files into local scratch space
 container_name=$(basename ${CONTAINER_IMAGE})
-cp -p ${WRK_DIR}/config/${CONTAINER_NAME} .
+cp -rp ${WRK_DIR}/config .
 cp ${WRK_DIR}/canesm.cfg .
 
 echo "Compiling ${CONFIG} executables from ${CANESM_SRC_ROOT}"
 echo "batch_compile_cedar PWD: " $CWD
-singularity exec --pwd ${CWD} -e --cleanenv -B /home -B /project -B /scratch -B /localscratch ${container_name} ${WRK_DIR}/canesm/CONFIG/COMMON/compile-canesm.sh -l
-cp compile_*.log ${WRK_DIR}
+tools_path="${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm/"
+singularity_options="--pwd ${CWD} -e -B /home -B /project -B /scratch -B /localscratch --env APPEND_PATH=/${tools_path}"
+singularity exec $singularity_options config/${container_name} ${WRK_DIR}/canesm/CONFIG/COMMON/compile-canesm.sh -l agcm_nl=config/modl.dat
