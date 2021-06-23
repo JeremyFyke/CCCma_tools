@@ -114,7 +114,8 @@ srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 $CANESM_SRC_ROOT/CCCma_tools/con
 
 # check things completed as expected
 time_step=$(cat time.step)
-if [ "$nemo_end_step" -eq "$time_step" ] ; then
+nemo_end_step=$(grep -P '(?<!\!)nn_itend[[:space:]]*=.*' namelist | sed 's/nn_itend\s*=\s*//')
+if (( nemo_end_step == time_step )) ; then
 
     # Do diagnostics
     cd $CWD
@@ -123,7 +124,7 @@ if [ "$nemo_end_step" -eq "$time_step" ] ; then
     # Increment CURRENT_YEAR. If <= $STOP_YEAR, resubmit
     next_year=$(( $CURRENT_YEAR + 1 ))
     
-    if [ "$next_year" -le "$STOP_YEAR" ]; then
+    if (( next_year <= STOP_YEAR )) ; then
         # update counters
         # TODO: update this so the same code to update counters is used in config-canesm 
         nemo_end_step=$(( next_year * 365 * 24 ))
@@ -142,6 +143,8 @@ if [ "$nemo_end_step" -eq "$time_step" ] ; then
         # launch next year
         sbatch --account=$CC_ACCOUNT $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_run_cedar
     fi
+else
+    echo "IT LOOKS LIKE THE MODEL CRASHED AND DIDN'T PROPERLY COMPLETE! Check the output files in $OUTPUT_DIR"
 fi
 
 
