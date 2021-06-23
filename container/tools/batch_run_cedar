@@ -30,12 +30,9 @@ config_dir="${WRK_DIR}/config"
 cd $SLURM_TMPDIR
 
 # GET required files and data
-# QUESTION: is the srun copy only necessary for large transfers?
 srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rp ${INPUT_DIR}/* $SLURM_TMPDIR
 srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rfp ${EXEC_STORAGE_DIR}/* $SLURM_TMPDIR
-cp ${config_dir}/modl.dat .
-cp ${config_dir}/nl_coupler_par .
-cp ${config_dir}/namelist .
+srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rfp ${config_dir}/* $SLURM_TMPDIR
 
 # Get new restarts if we are not in the first year
 if [ "$CURRENT_YEAR" -gt "$START_YEAR" ]; then
@@ -87,7 +84,7 @@ fi
 
 cd $SLURM_TMPDIR
 # Set the execution environment
-source ${config_dir}/runtime_environment
+source runtime_environment
 
 #Get mpich, unload mpi - TODO: Add these too a machine specific platform consideration file for compute canada
 #set +x
@@ -109,7 +106,7 @@ module load singularity
 # CPL: comes from the coupler namelist years
 
 container_name=$(basename ${CONTAINER_IMAGE})
-time mpirun -n 32 singularity exec -B /localscratch ${config_dir}/${container_name} ./${agcm_exec} : -n 1 singularity exec -B /localscratch ${config_dir}/${container_name} ./${coupler_exec} : -n 56 singularity exec -B /localscratch ${config_dir}/${container_name} ./${nemo_exec} > output.${RUNID}.${SLURM_JOBID} 2>&1
+time mpirun -n 32 singularity exec -B /localscratch ${container_name} ./${agcm_exec} : -n 1 singularity exec -B /localscratch ${container_name} ./${coupler_exec} : -n 56 singularity exec -B /localscratch ${container_name} ./${nemo_exec} > output.${RUNID}.${SLURM_JOBID} 2>&1
 
 export OUTPUT_DIR=${OUTPUT_DIR}/${CURRENT_YEAR}
 mkdir -p ${OUTPUT_DIR}
