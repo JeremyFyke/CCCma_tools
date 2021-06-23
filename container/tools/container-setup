@@ -47,4 +47,4 @@ misc_var_regex='\S*\s\?' # match any number of non-whitespace chars and then 0/1
 sed -i "s#RUNID=${misc_var_regex}#RUNID=$RUNID#g" canesm.cfg
 sed -i "s#WRK_DIR=${misc_var_regex}#WRK_DIR=$WRK_DIR#g" canesm.cfg
 echo "Run Directory setup!"
-echo "Navigate into ${RUNID}, edit canesm.cfg, and then run ${RUNID}/bin/config-canesm to setup the necessary config files"
+echo "Navigate into ${RUNID}, edit canesm.cfg, and then run bin/config-canesm to setup the necessary config files"
