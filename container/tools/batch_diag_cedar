@@ -40,6 +40,7 @@ set -x
 
 # GET required files and data
 cp -p ${OUTPUT_DIR}/${DIAG_YEAR}/${RUNID}*.nc .
+cp -p ${OUTPUT_DIR}/${DIAG_YEAR}/mesh_mask*.nc .
 cp -p ${OUTPUT_DIR}/${DIAG_YEAR}/OUTGCM* .
 cp -p ${OUTPUT_DIR}/${DIAG_YEAR}/time.step .
 cp -p ${EXEC_STORAGE_DIR}/rebuild_nemo.exe .
