@@ -20,11 +20,11 @@ CWD=$PWD
 . $config_file
 
 # Check required variables are defined
-[ ! -f "${CONTAINER_IMAGE}" ] && ( echo "CONTAINER_IMAGE must be defined and exist" ; exit 1 )
-[ ! -d "${CANESM_SRC_ROOT}/canesm" ] && ( echo "Required code CANESM_SRC_ROOT/canesm does not exist" ; exit 1 )
-[ ! -d "${EXEC_STORAGE_DIR}" ] && ( echo "EXEC_STORAGE_DIR must be defined and must exist" ; exit 1 )
-[ ! -d "${INPUT_DIR}" ] && ( echo "INPUT_DIR must be defined and must exist" ; exit 1 )
-[ -z "${OUTPUT_DIR}" ] && ( echo "OUTPUT_DIR must be defined" ; exit 1 )
+[[ ! -f ${CONTAINER_IMAGE} ]]   && ( echo "CONTAINER_IMAGE must be defined and exist" ; exit 1 )
+[[ ! -d ${CANESM_SRC_ROOT} ]]   && ( echo "Required code CANESM_SRC_ROOT/canesm does not exist" ; exit 1 )
+[[ ! -d ${EXEC_STORAGE_DIR} ]]  && ( echo "EXEC_STORAGE_DIR must be defined and must exist" ; exit 1 )
+[[ ! -d ${INPUT_DIR} ]]         && ( echo "INPUT_DIR must be defined and must exist" ; exit 1 )
+[[ -z ${OUTPUT_DIR} ]]          && ( echo "OUTPUT_DIR must be defined" ; exit 1 )
 container_name=$(basename ${CONTAINER_IMAGE})
 
 # Move to tmpdir
@@ -39,14 +39,15 @@ module load singularity
 set -x
 
 # GET required files and data
-cp -p ${OUTPUT_DIR}/${diag_year}/${RUNID}*.nc .
-cp -p ${OUTPUT_DIR}/${diag_year}/OUTGCM* .
-cp -p ${OUTPUT_DIR}/${diag_year}/time.step .
+cp -p ${OUTPUT_DIR}/${DIAG_YEAR}/${RUNID}*.nc .
+cp -p ${OUTPUT_DIR}/${DIAG_YEAR}/OUTGCM* .
+cp -p ${OUTPUT_DIR}/${DIAG_YEAR}/time.step .
 cp -p ${EXEC_STORAGE_DIR}/rebuild_nemo.exe .
-cp -p ${EXEC_STORAGE_DIR}/candiag_bin/candiag_mwe.exe .
+cp -p ${EXEC_STORAGE_DIR}/bin_diag/candiag_mwe.exe .
 cp -p ${EXEC_STORAGE_DIR}/ccc2nc_linux .
 cp -p ${CANESM_SRC_ROOT}/CanDIAG/mwe/diagnostic_recipes/temp_recipe .
 cp -p ${CANESM_SRC_ROOT}/CanDIAG/mwe/diagnostic_recipes/winds_recipe .
+cp -p ${WRK_DIR}/config/* .
 
 . $CANESM_SRC_ROOT/CCCma_tools/container/tools/basic_diag
    
@@ -58,7 +59,7 @@ echo $next_year
 echo $STOP_YEAR $CURRENT_YEAR
 
 if [ "$next_year" -le "$STOP_YEAR" ] && [ "$next_year" -lt "$CURRENT_YEAR" ]; then
-    sed -i "s/diag_year=.*/diag_year=${next_year}/" canesm.cfg
+    sed -i "s/DIAG_YEAR=.*/DIAG_YEAR=${next_year}/" canesm.cfg
     sbatch --account=$CC_ACCOUNT $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_diag_cedar
 fi
 
