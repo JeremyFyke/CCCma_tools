@@ -33,27 +33,31 @@ cp -r ${CANESM_SRC_ROOT}/CONFIG/PLATFORM/${PLATFORM}/* .
 # TODO: 
 #   - pull these from the source code and add other namelists to be consistent
 #   - make it so the same fields that are modified in the production system are modified here
-cp ${INPUT_DIR}/modl.dat .
-cp ${INPUT_DIR}/namelist .
-cp ${INPUT_DIR}/nl_coupler_par .
 
-# set counters and some other settings in namelists
-nemo_end_step=$(( CURRENT_YEAR * 365 * 24 ))
-nemo_start_step=$(( (CURRENT_YEAR-1) * 365 * 24 + 1 ))
-nemo_prestart_step=$(( (CURRENT_YEAR-1) * 365 * 24 ))
-nemo_prestart_step=$(echo $nemo_prestart_step | awk -F':' '{printf "%4.8d",$1}')
+# get agcm/coupler namelists and set counters
+cp ${INPUT_DIR}/modl.dat .
+cp ${INPUT_DIR}/nl_coupler_par .
 agcm_kfinal=$(( CURRENT_YEAR * 365 * 24 *4 ))
 sed -i "s/kfinal.*=.*/kfinal=${agcm_kfinal},/g" modl.dat
-sed -i "s/nn_it000.*=.*/nn_it000 = ${nemo_start_step}/g" namelist
-sed -i "s/nn_itend.*=.*/nn_itend = ${nemo_end_step}/g" namelist
-sed -i "s/cn_exp.*=.*/cn_exp =\"${RUNID}\"/g" namelist
-sed -i "s/nn_date0.*=.*/nn_date0 = ${CURRENT_YEAR}0101/g" namelist
-sed -i "s/nn_stock.*=.*/nn_stock = 8760/g" namelist
-sed -i "s/nn_write.*=.*/nn_write = 8760/g" namelist
-sed -i "s/jpni.*=.*/jpni=8/g" namelist
-sed -i "s/jpnj.*=.*/jpnj=7/g" namelist
 sed -i "s/env_run_start_year=.*/env_run_start_year=${CURRENT_YEAR}/g" nl_coupler_par
 sed -i "s/env_run_stop_year=.*/env_run_stop_year=${CURRENT_YEAR}/g" nl_coupler_par
+
+if [[ $CONFIG == "ESM" ]]; then
+    # get nemo namelist and set counters and processor layout
+    cp ${INPUT_DIR}/namelist .
+    nemo_end_step=$(( CURRENT_YEAR * 365 * 24 ))
+    nemo_start_step=$(( (CURRENT_YEAR-1) * 365 * 24 + 1 ))
+    nemo_prestart_step=$(( (CURRENT_YEAR-1) * 365 * 24 ))
+    nemo_prestart_step=$(echo $nemo_prestart_step | awk -F':' '{printf "%4.8d",$1}')
+    sed -i "s/nn_it000.*=.*/nn_it000 = ${nemo_start_step}/g" namelist
+    sed -i "s/nn_itend.*=.*/nn_itend = ${nemo_end_step}/g" namelist
+    sed -i "s/cn_exp.*=.*/cn_exp =\"${RUNID}\"/g" namelist
+    sed -i "s/nn_date0.*=.*/nn_date0 = ${CURRENT_YEAR}0101/g" namelist
+    sed -i "s/nn_stock.*=.*/nn_stock = 8760/g" namelist
+    sed -i "s/nn_write.*=.*/nn_write = 8760/g" namelist
+    sed -i "s/jpni.*=.*/jpni=8/g" namelist
+    sed -i "s/jpnj.*=.*/jpnj=7/g" namelist
+fi
 
 #~~ singularity image
 cp $CONTAINER_IMAGE .
