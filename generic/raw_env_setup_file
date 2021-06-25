@@ -1,6 +1,6 @@
 # "raw_env_setup_file" 
 
-CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd105/ref_envs/CanESM-REFLIB_d736e3d/CanDIAG ; export CANDIAG_REF_PATH
+CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd105/ref_envs/CanESM-REFLIB_c6568c45/CanDIAG ; export CANDIAG_REF_PATH
 PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:${PATH} ; export PATH
 
 HOSTID=`hostname | cut -d'.' -f1 `
