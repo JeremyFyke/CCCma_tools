@@ -355,8 +355,8 @@ class CanESMsetup:
         """
         Compile the code
         """
-        self.logger.info(self.runid + ': compiling...')
-        self.run_command('./compile_' + self.runid + ' ' + self.job_str)
+        self.logger.info(f'{self.runid} : compiling...')
+        self.run_command(f'./compile_{self.runid}')
 
     def _compile_shared(self, base_directory: str):
         """
