@@ -94,19 +94,27 @@ module unload intel openmpi
 module load singularity
 
 #set -x
-# Run the model. Note the "-n" MPI allocations below
-# must match the AGCM compilation and NEMO namelist
 
 #ls > run_start_files
 
-# Timers:
-# AGCM: 194436960 is kstart in the default AGCM restart. This is the year (5549) mulitplied by the number of timesteps in a year (4 x 24 x 365). Kstart comes from the rs. Kfinal is in
-#       modl.dat
-# NEMO: Specified as nn_it000 and nn_itend in nameslist. Timestep is 1 hr.
-# CPL: comes from the coupler namelist years
+# Note:
+#   - Timers:
+#      - The agcm timer is set according to 'kstart' in the AGCM restart, and 'kfinal' in modl.dat, where they represent the number of 15 min time-steps. For the default
+#        picontrol restart (year 5549), 'kstart' is set to 5549 x 4 x 24 x 365 = 194436960.
+#      - The nemo timer also use number of time-steps, but is controlled 'nn_it000' and 'nn_itend' in the nemo 'namelist' file
+#      - The coupler timer is set via the 'env_run*_year' variables in 'nl_coupler_par'
+#   - When setting the run command, the '-n' MPI allocations must match those used in the AGCM compilation and NEMO namelist
 
 container_name=$(basename ${CONTAINER_IMAGE})
-time mpirun -n 32 singularity exec -B /localscratch ${container_name} ./${agcm_exec} : -n 1 singularity exec -B /localscratch ${container_name} ./${coupler_exec} : -n 56 singularity exec -B /localscratch ${container_name} ./${nemo_exec} > output.${RUNID}.${SLURM_JOBID} 2>&1
+if [[ $CONFIG == "ESM" ]]; then
+    run_command="mpirun -n 32 singularity exec -B /localscratch ${container_name} ./${agcm_exec} : -n 1 singularity exec -B /localscratch ${container_name} ./${coupler_exec} : -n 56 singularity exec -B /localscratch ${container_name} ./${nemo_exec}"
+elif [[ $CONFIG == "AMIP" ]]; then
+    run_command="mpirun -n 32 singularity exec -B /localscratch ${container_name} ./${agcm_exec} : -n 1 singularity exec -B /localscratch ${container_name} ./${coupler_exec}"
+else
+    echo "Unsupported run config"
+    exit 1
+fi
+time ${run_command} > output.${RUNID}.${SLURM_JOBID} 2>&1
 
 export OUTPUT_DIR=${OUTPUT_DIR}/${CURRENT_YEAR}
 mkdir -p ${OUTPUT_DIR}
