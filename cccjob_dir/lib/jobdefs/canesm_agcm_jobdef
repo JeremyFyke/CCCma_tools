@@ -130,12 +130,6 @@
  albtable=nasa_albedo_lookup_table_v3
  snow_rt_lut=snow_rt_lut2
 
-# files for PLA.
- sdparam=sdbpar
- actdat1=actdat1
- coagdat=coagdat
- ssdat=ssdat
-
 # llchem is the name of the non-transient aerosol emissions forcing data.
 # llchem=ipemi_cl_128_64;
 # llchem=ipemi_cl_128_64_duemi_orilai;
