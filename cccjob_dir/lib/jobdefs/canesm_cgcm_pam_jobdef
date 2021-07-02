@@ -1,5 +1,5 @@
 #!/bin/sh
-#     keyword :: canesm_cgcm_pla
+#     keyword :: canesm_cgcm_pam
 # description :: CGCM model basefile with PLA/PAM
 ###############################################################################
 # Apr 01/2015 - ML.          --- v01 ---

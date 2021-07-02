@@ -1,5 +1,5 @@
 #!/bin/sh
-#     keyword :: canesm_diag_parallel_pla
+#     keyword :: canesm_diag_parallel_pam
 # description :: AGCM diagnostics basefile parallel for all months with PAM
 set -a
 

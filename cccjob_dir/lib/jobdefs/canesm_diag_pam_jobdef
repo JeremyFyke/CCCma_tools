@@ -1,5 +1,5 @@
 #!/bin/sh
-#     keyword :: canesm_diag_pla
+#     keyword :: canesm_diag_pam
 # description :: AGCM diagnostics basefile with PAM
 set -a
 

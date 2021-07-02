@@ -1,5 +1,5 @@
 #!/bin/sh
-#     keyword :: canesm_agcm_pla
+#     keyword :: canesm_agcm_pam
 # description :: AGCM model basefile with PLA/PAM
 ###############################################################################
 # Apr 01/2015 - ML.          --- v01 ---
