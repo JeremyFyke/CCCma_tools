@@ -78,8 +78,9 @@ mkdir -p $RUNPATH/$base
 
 for yr in `seq $year1 1 $year2` ; do
   echo $yr
-  yrm=`expr $yr - 1`
-  yrp=`expr $yr + 2`
+  yrm=`expr $yr - 1 | awk '{printf "%04d",$1}'`
+  yrp=`expr $yr + 2 | awk '{printf "%04d",$1}'`
+  
   if [ "$datefmt" = "YYYYMM" ] ; then
     echo "C*SELECT.  STEP   -${yrm}12    ${yrp}01    1     -9001 1000 NAME  ALL" | ccc select base ${base}_${yr}
   elif [ "$datefmt" = "YYYYMMDD" ] ; then

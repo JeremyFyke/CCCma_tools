@@ -16,47 +16,54 @@ def lint(filelist, rules):
         # Check that explicit typing is used:
         #   1) Enforce implicit none
         #   2) No 'custom' implicit declarations
-        if rules['explicit_typing'] == 'error':
-            errors.extend(check_implicit_none(lines))
-            errors.extend(check_implicit_typing(lines))
-        elif rules['explicit_typing'] == 'warning':
-            warnings.extend(check_implicit_none(lines))
-            warnings.extend(check_implicit_typing(lines))
+        if file not in rules['explicit_typing']['exceptions']:
+            if rules['explicit_typing']['level'] == 'error':
+                errors.extend(check_implicit_none(lines))
+                errors.extend(check_implicit_typing(lines))
+            elif rules['explicit_typing']['level'] == 'warning':
+                warnings.extend(check_implicit_none(lines))
+                warnings.extend(check_implicit_typing(lines))
 
         # Check all relevant variables have intent declarations
-        if rules['intent'] == 'error':
-            errors.extend(check_intent(lines))
-        elif rules['intent'] == 'warning':
-            warnings.extend(check_intent(lines))
+        if file not in rules['intent']['exceptions']:
+            if rules['intent']['level'] == 'error':
+                errors.extend(check_intent(lines))
+            elif rules['intent']['level'] == 'warning':
+                warnings.extend(check_intent(lines))
 
         # Locate all goto statements
-        if rules['goto'] == 'error':
-            errors.extend(check_goto(lines))
-        elif rules['goto'] == 'warning':
-            warnings.extend(check_goto(lines))
+        if file not in rules['goto']['exceptions']:
+            if rules['goto']['level'] == 'error':
+                errors.extend(check_goto(lines))
+            elif rules['goto']['level'] == 'warning':
+                warnings.extend(check_goto(lines))
 
         # Check all variables are declared in their own statements
         single_violations, sep_violations = check_declarations(lines)
-        if rules['single_var'] == 'error':
-            errors.extend(single_violations)
-        elif rules['single_var'] == 'warning':
-            warnings.extend(single_violations)
-        if rules['decl_separation'] == 'error':
-            errors.extend(sep_violations)
-        elif rules['decl_separation'] == 'warning':
-            warnings.extend(sep_violations)
+        if file not in rules['single_var']['exceptions']:
+            if rules['single_var']['level'] == 'error':
+                errors.extend(single_violations)
+            elif rules['single_var']['level'] == 'warning':
+                warnings.extend(single_violations)
+        if file not in rules['decl_separation']['exceptions']:
+            if rules['decl_separation']['level'] == 'error':
+                errors.extend(sep_violations)
+            elif rules['decl_separation']['level'] == 'warning':
+                warnings.extend(sep_violations)
 
         # Check all files are free-form
-        if rules['fixed_form'] == 'error':
-            errors.extend(check_fixed_form(lines))
-        elif rules['fixed_form'] == 'warning':
-            warnings.extend(check_fixed_form(lines))
+        if file not in rules['fixed_form']['exceptions']:
+            if rules['fixed_form']['level'] == 'error':
+                errors.extend(check_fixed_form(lines))
+            elif rules['fixed_form']['level'] == 'warning':
+                warnings.extend(check_fixed_form(lines))
 
         # Locate all hollerith variables
-        if rules['hollerith_var'] == 'error':
-            errors.extend(check_hollerith_var(lines))
-        elif rules['hollerith_var'] == 'warning':
-            warnings.extend(check_hollerith_var(lines))
+        if file not in rules['hollerith_var']['exceptions']:
+            if rules['hollerith_var']['level'] == 'error':
+                errors.extend(check_hollerith_var(lines))
+            elif rules['hollerith_var']['level'] == 'warning':
+                warnings.extend(check_hollerith_var(lines))
 
         errors.sort(key=lambda x: x[0])
         warnings.sort(key=lambda x: x[0])

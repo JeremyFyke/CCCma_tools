@@ -275,7 +275,7 @@ def convert_date(date, default_month=12) -> str:
     """
     if type(date) is str:
         try:
-            date = f'{int(date)}_m{default_month:02}'
+            date = f'{int(date):04d}_m{default_month:02}'
         except ValueError:
             for mdelim in ['_m', 'm', ':', '-']:
                 if mdelim in date:
@@ -284,13 +284,13 @@ def convert_date(date, default_month=12) -> str:
                 raise ValueError('date format not recognized')
             year = int(date.split(mdelim)[0])  # check that year and month are integers
             month = int(date.split(mdelim)[1])
-            date = f'{year}_m{month:02d}'
+            date = f'{year:04d}_m{month:02d}'
     elif type(date) is int:
-        date = f'{int(date)}_m{default_month:02d}'
+        date = f'{int(date):04d}_m{default_month:02d}'
     elif type(date) is float:
         if abs(int(date) - date) > 0.001:
             raise ValueError('could not interpret float as date format, try YYYY_mMM')
-        date = f'{int(date)}_m{default_month:02d}'
+        date = f'{int(date):04d}_m{default_month:02d}'
     else:
         raise ValueError('could not interpret date format, try YYYY_mMM')
 

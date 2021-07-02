@@ -93,16 +93,31 @@ def run_linter(yaml_file=None):
             filelist.append(os.path.join(root,name))
 
     blacklist = yaml_specs['ignore']['directories'] + yaml_specs['ignore']['files']
-    # Private function to determine which files to lint
-    def should_lint(file, blacklist):
-        if file[-2:] not in ['.f','.F','.h'] and file[-4:] not in ['.f90','.F90']:
+    filelist = [file for file in filelist if _should_lint(file, blacklist)]
+    rules = _fill_rules(yaml_specs['rules'])
+    lint(filelist, rules)
+
+def _should_lint(file, blacklist):
+    """
+        Local function to determine if a file should be linted or not  
+    """
+    if file[-2:] not in ['.f','.F','.h'] and file[-4:] not in ['.f90','.F90']:
+        return False
+    for bf in blacklist:
+        if bf in file:
             return False
-        for bf in blacklist:
-            if bf in file:
-                return False
-        return True
-    filelist = [file for file in filelist if should_lint(file, blacklist)]
-    lint(filelist, yaml_specs['rules'])
+    return True
+
+def _fill_rules(yaml_rules):
+    """
+        Local function to fill out the yaml rules
+    """
+    full_rules = {}
+    for rule, specs in yaml_rules.items():
+        if "exceptions" not in specs:
+            specs["exceptions"] = [ None ]
+        full_rules[rule] = specs
+    return full_rules
 
 if __name__ == '__main__':
     main()
