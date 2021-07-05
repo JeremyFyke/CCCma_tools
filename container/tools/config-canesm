@@ -8,7 +8,7 @@
 #~~~~~~~~~~~
 # Functions
 #~~~~~~~~~~~
-set -x
+set -e
 function bail(){
     echo "**************************"
     echo " ERROR:"
@@ -18,7 +18,11 @@ function bail(){
 function get_file_no_clobber(){
     local source_file=$1
     local target_file=$2
-    cp -n $source_file $target_file || echo "Using existing $target_file. Delete if you want new one."
+    if [[ -f $target_file ]]; then
+        echo "Using existing $target_file. Delete from config/ if you want new one extracted"
+    else
+        cp -n $source_file $target_file
+    fi
 }
 
 #~~~~~~
@@ -33,7 +37,9 @@ source $config_file
 cd ${WRK_DIR}/config
 
 #~~ platform files
-cp -r ${CANESM_SRC_ROOT}/CONFIG/PLATFORM/${PLATFORM}/* .
+for f in $(ls ${CANESM_SRC_ROOT}/CONFIG/PLATFORM/${PLATFORM}/*); do
+    get_file_no_clobber $f $(basename $f)
+done
 
 #~~ namelists
 # TODO: 
