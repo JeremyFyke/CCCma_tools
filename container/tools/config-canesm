@@ -8,11 +8,17 @@
 #~~~~~~~~~~~
 # Functions
 #~~~~~~~~~~~
+set -x
 function bail(){
     echo "**************************"
     echo " ERROR:"
     echo "  $1"
     echo "**************************"
+}
+function get_file_no_clobber(){
+    local source_file=$1
+    local target_file=$2
+    cp -n $source_file $target_file || echo "Using existing $target_file. Delete if you want new one."
 }
 
 #~~~~~~
@@ -37,7 +43,7 @@ cp -r ${CANESM_SRC_ROOT}/CONFIG/PLATFORM/${PLATFORM}/* .
 
 # get agcm namelists and set pertinent variables
 # TODO: add more comprehensive configuration system
-cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/modl.dat .
+get_file_no_clobber ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/modl.dat modl.dat
 agcm_kfinal=$(( CURRENT_YEAR * 365 * 24 *4 ))
 sed -i "s/kfinal.*=.*/kfinal=${agcm_kfinal},/g" modl.dat
 if [[ -n $lndcvrmod ]]; then 
@@ -46,7 +52,7 @@ fi
 
 # get coupler namelist and set pertinent variables
 # TODO: pull from source and configure as necessary
-cp ${INPUT_DIR}/nl_coupler_par .
+get_file_no_clobber ${INPUT_DIR}/nl_coupler_par nl_coupler_par
 sed -i "s/env_run_start_year=.*/env_run_start_year=${CURRENT_YEAR}/g" nl_coupler_par
 sed -i "s/env_run_stop_year=.*/env_run_stop_year=${CURRENT_YEAR}/g" nl_coupler_par
 
@@ -54,7 +60,7 @@ sed -i "s/env_run_stop_year=.*/env_run_stop_year=${CURRENT_YEAR}/g" nl_coupler_p
 # TODO: pull from source and configure as necessary
 if [[ $CONFIG == "ESM" ]]; then
     # get nemo namelist and set counters and processor layout
-    cp ${INPUT_DIR}/namelist .
+    get_file_no_clobber ${INPUT_DIR}/namelist namelist
     nemo_end_step=$(( CURRENT_YEAR * 365 * 24 ))
     nemo_start_step=$(( (CURRENT_YEAR-1) * 365 * 24 + 1 ))
     nemo_prestart_step=$(( (CURRENT_YEAR-1) * 365 * 24 ))
