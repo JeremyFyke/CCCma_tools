@@ -125,8 +125,9 @@ time_step=$(cat time.step)
 nemo_end_step=$(grep -P '(?<!\!)nn_itend[[:space:]]*=.*' namelist | sed 's/nn_itend\s*=\s*//')
 if (( nemo_end_step == time_step )) ; then
 
-    # Do diagnostics
+    # Do diagnostics for current year
     cd $CWD
+    sed -i "s/DIAG_YEAR=.*/DIAG_YEAR=${CURRENT_YEAR}/" canesm.cfg
     sbatch --account=$CC_ACCOUNT $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_diag_cedar
     
     # Increment CURRENT_YEAR. If <= $STOP_YEAR, resubmit
