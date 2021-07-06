@@ -18,7 +18,7 @@
         echo "/"                     >> $rbnl_file
 
         # Do the rbld
-        [ -s rebuild_nemo.exe ] && singularity exec -B /localscratch ${container_name} ./rebuild_nemo.exe || echo "rebuild_nemo.exe not available"
+        [ -s rebuild_nemo.exe ] && singularity exec -B /localscratch ${local_container_image} ./rebuild_nemo.exe || echo "rebuild_nemo.exe not available"
         [ -s ${pfx}.nc ] || echo "Failed to rebuild file ${pfx}.nc"
     
         # preserve time stamp from tiles
@@ -100,14 +100,14 @@
         ln -s ${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/ccc .
 
         echo "rebuild canam" $DIAG_YEAR $diag_month
-        singularity exec -B /localscratch ${CONTAINER_IMAGE} ./candiag_mwe.exe
+        singularity exec -B /localscratch ${local_container_image} ./candiag_mwe.exe
         rm ${pfx}*
         rm candiag_mwe.exe
 
         # Compute from spectral fields with old diag
         ln -s ss npaksp
-        singularity exec -B /localscratch -B /home -B /scratch --env BIN_DIR=$EXEC_STORAGE_DIR --env CANESM_SRC_ROOT=$CANESM_SRC_ROOT ${container_name} /bin/bash ./temp_recipe
-        singularity exec -B /localscratch -B /home -B /scratch --env BIN_DIR=$EXEC_STORAGE_DIR --env CANESM_SRC_ROOT=$CANESM_SRC_ROOT ${container_name} /bin/bash ./winds_recipe
+        singularity exec -B /localscratch -B /home -B /scratch --env BIN_DIR=$EXEC_STORAGE_DIR --env CANESM_SRC_ROOT=$CANESM_SRC_ROOT ${local_container_image} /bin/bash ./temp_recipe
+        singularity exec -B /localscratch -B /home -B /scratch --env BIN_DIR=$EXEC_STORAGE_DIR --env CANESM_SRC_ROOT=$CANESM_SRC_ROOT ${local_container_image} /bin/bash ./winds_recipe
         cdo monmean gpt.nc ta_mon_${DIAG_YEAR}${diag_month}.nc
         cdo monmean gpv.nc va_mon_${DIAG_YEAR}${diag_month}.nc
         cdo monmean gpu.nc ua_mon_${DIAG_YEAR}${diag_month}.nc

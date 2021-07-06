@@ -25,7 +25,6 @@ CWD=$PWD
 [[ ! -d ${EXEC_STORAGE_DIR} ]]  && ( echo "EXEC_STORAGE_DIR must be defined and must exist" ; exit 1 )
 [[ ! -d ${INPUT_DIR} ]]         && ( echo "INPUT_DIR must be defined and must exist" ; exit 1 )
 [[ -z ${OUTPUT_DIR} ]]          && ( echo "OUTPUT_DIR must be defined" ; exit 1 )
-container_name=$(basename ${CONTAINER_IMAGE})
 
 # Move to tmpdir
 cd $SLURM_TMPDIR
@@ -49,6 +48,9 @@ cp -p ${EXEC_STORAGE_DIR}/ccc2nc_linux .
 cp -p ${CANESM_SRC_ROOT}/CanDIAG/mwe/diagnostic_recipes/temp_recipe .
 cp -p ${CANESM_SRC_ROOT}/CanDIAG/mwe/diagnostic_recipes/winds_recipe .
 cp -p ${WRK_DIR}/config/* .
+
+# Set local container image path for diagnostics
+local_container_image=$(pwd)/$(basename ${CONTAINER_IMAGE})
 
 . $CANESM_SRC_ROOT/CCCma_tools/container/tools/basic_diag
    
