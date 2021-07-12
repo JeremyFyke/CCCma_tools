@@ -57,7 +57,7 @@ conv-summary:
     only:
         - triggers
 
-individual-table-summary:
+table-summaries:
     stage: summarize_table_conversions
     script:
         - cd netcdfconv
@@ -76,6 +76,7 @@ individual-table-summary:
         - log_parse -t CFmon
         - log_parse -t CFsubhr
         - log_parse -t E1hr
+        - log_parse -t E1hrClimMon
         - log_parse -t E3hr
         - log_parse -t E3hrPt
         - log_parse -t Eday
@@ -83,6 +84,7 @@ individual-table-summary:
         - log_parse -t Efx
         - log_parse -t Emon
         - log_parse -t EmonZ
+        - log_parse -t Esubhr
         - log_parse -t Eyr
         - log_parse -t IfxAnt
         - log_parse -t IfxGre
@@ -121,6 +123,7 @@ table-deltas:
         - log_parse -d CFmon
         - log_parse -d CFsubhr
         - log_parse -d E1hr
+        - log_parse -d E1hrClimMon
         - log_parse -d E3hr
         - log_parse -d E3hrPt
         - log_parse -d Eday
@@ -128,6 +131,7 @@ table-deltas:
         - log_parse -d Efx
         - log_parse -d Emon
         - log_parse -d EmonZ
+        - log_parse -d Esubhr
         - log_parse -d Eyr
         - log_parse -d IfxAnt
         - log_parse -d IfxGre
