@@ -1,0 +1,458 @@
+#!/bin/bash
+set -e
+#
+# Executable script that takes in the canesm.cfg file for a given run
+# and produces a config/ directory that contains many input files to 
+# be used by other processes throughout the CanESM pipeline, eg:
+#   - namelists
+#   - cppkey files
+#   - shell parameters files
+#   - compilation templates
+#   - runtime/compilation environment files
+#
+THIS_SCRIPT_PATH=$(type $0|awk '{print $3}') # pathname of this script
+THIS_SCRIPT_NAME=$(basename $THIS_SCRIPT_PATH)
+#~~~~~~~~~~
+# Functions
+#~~~~~~~~~~
+# Note: many of these can likely be added to a common CanESM_shell_functions bash "module"
+function bail(){
+    echo "${THIS_SCRIPT_NAME}: *** ERROR ***"
+    echo "  $1"
+    exit 1
+}
+function is_defined(){
+    local var
+    local exit_status
+    var=$1
+    if [[ -z "$var" ]]; then
+        exit_status=1
+    else 
+        exit_status=0
+    fi
+    return $exit_status
+}
+function is_file(){
+    local obj
+    local exit_status
+    obj=$1
+    if [[ -f "$obj" ]]; then
+        exit_status=0
+    else
+        exit_status=1
+    fi
+    return $exit_status
+}
+function is_directory(){
+    local obj
+    local exit_status
+    obj=$1
+    if [[ -d "$obj" ]]; then
+        exit_status=0
+    else
+        exit_status=1
+    fi
+    return $exit_status
+}
+mod_nl(){
+  # Modify a text file containing namelists
+  # Each variable definition in this input namelist file must be on a line by itself
+  # and be the of the form var =.* which will be replaced with var = value
+  #
+  # Usage: mod_nl namelist_file_in var1 [var2 ...]
+  #   namelist_file_in  ...is an existing text file containing the namelists
+  #   var1 var2 ...     ...names of variables to be changed
+  #
+  local namelist_file
+  local sprog
+  local var
+  local val
+  local ischar
+  local vsub
+  local tstrng
+  is_defined $1 || bail "mod_nl requires a namelist file as the first arg"
+  is_defined $2 || bail "mod_nl requires at least 1 variable name on the command line"
+  namelist_file=$1
+  is_file $namelist_file || bail "mod_nl input namelist file --> $namelist_file <-- is missing"
+  shift
+
+  # Create a backup copy of the input namelist file, overwriting any existing backup
+  cp -f $namelist_file ${namelist_file}.bak
+
+  # Write a sed program to make the requested substitutions
+  sprog=mod_nl_cmd
+  rm -f $sprog
+  touch $sprog
+  for var in $*; do
+    ischar=0
+    # Any variable name beginning with _char_ is assumed to contain a string value
+    # The leading _char_ prefix is removed from this name before further processing
+    if [ x$(echo $var|sed -n '/^ *_char_/p') != x ]; then
+      ischar=1
+      var=$(echo $var|sed 's/^_char_//')
+    fi
+    eval val=\$$var
+    if [ -z "$val" ]; then
+      # If this variable is not defined then issue a warning and continue
+      echo "mod_nl: $var is not defined"
+      continue
+    fi
+    if [ $ischar -eq 1 ]; then
+      # This is a character variable that needs to be quoted
+      vsub='s/^ *'$var' *=.*/'"  ${var} = \"$val\""'/'
+    else
+      vsub='s/^ *'$var' *=.*/'"  ${var} = $val"'/'
+    fi
+    # Add this command to the file
+    # Note, the quotes are required to preserve white space
+    echo "$vsub" >> $sprog
+
+    tstrng=$(grep '^ *'$var' *=' $namelist_file | sed 's/ *//g')
+    if [ "x$tstrng" = "x" ]; then
+      # This variable does not appear in the namelist file
+      # Insert a line with a definition for var that will get modified below
+      sed '1 a\
+  '$var' = 0' $namelist_file > add_nl_var_$$
+      mv add_nl_var_$$ $namelist_file
+      echo "${namelist_file}: ADDED $var = $val"
+    else
+      # Echo the changes to stdout (useful for debugging runs)
+      echo "${namelist_file}: RESET $var = $val"
+    fi
+  done
+
+  # Make the substitutions in situ, overwriting the input file
+  sed -f $sprog $namelist_file > mod_nl_tmp_$$
+  mv mod_nl_tmp_$$ $namelist_file
+  rm $sprog
+}
+function get_platform_config(){
+    # get appropriate platform config files
+    local platform_cfg
+    local src_root
+    local platform_name
+    local compiler
+    src_root=$1
+    platform_name=$2
+    compiler=$3
+    platform_config_dir=${src_root}/CONFIG/PLATFORM/${platform_name}
+    if ! is_directory ${platform_config_dir}; then
+        echo "$platform_config_dir doesn't exist!"
+        bail "Does a platform config directory exist for $platform_name in $src_root?"
+    fi
+    cp ${platform_config_dir}/*_environment .
+    cp ${platform_config_dir}/*.${COMPILER}* .
+}
+function determine_modl_dat_to_extract(){
+    local modl_dat_to_extract
+    case $runmode in
+                    *MAM*) modl_dat_to_extract="modl.dat_MAM" ;;
+         CanESM-chem-init) modl_dat_to_extract="modl.dat_canesm_chem_init" ;;
+                        *) modl_dat_to_extract="modl.dat" ;;
+    esac
+    echo $modl_dat_to_extract
+}
+
+function config_agcm_modl_dat(){
+    local NRFP
+    
+    # determine the number of radiative forcing calls for the 
+    # radiative forcing scenario
+    case $RF_SCENARIO in
+        SRESA1B|SRESA2|SRESB1) NRFP=1 ;;
+                        2XCO2) NRFP=1 ;;
+                      2X4XCO2) NRFP=2 ;;
+                   4XCO2_GHAN) NRFP=2 ;;
+                       CFMIPA) NRFP=3 ;;
+                       AERORF) NRFP=6 ;;
+                        PAMRF) NRFP=6 ;;
+                            *) NRFP=1 ;;
+    esac
+
+    # make the modifications - everything beyond the above set vars should 
+    #   come in through the config file (canesm.cfg)
+    mod_nl modl.dat ntld            \
+                    ntlk            \
+                    ntwt            \
+                    initpool        \
+                    lndcvrmod       \
+                    lndcvr_offset   \
+                    ilev            \
+                    levs            \
+                    lmt             \
+                    lonsld          \
+                    nlatd           \
+                    lond            \
+                    lonsl           \
+                    nlat            \
+                    lon             \
+                    ntrac           \
+                    ntraca          \
+                    ioztyp          \
+                    ioxtyp          \
+                    iyear           \
+                    nnode_a         \
+                    NRFP            \
+                    delt            \
+                    ksteps          \
+                    isbeg           \
+                    israd           \
+                    issp            \
+                    isgg            \
+                    istr            \
+                    icsw            \
+                    iclw            \
+                    ishf            \
+                    isst        
+}
+
+function config_agcm_RF_RTP(){
+    local rf_scenario
+    mod_nl RF_RTP   rf_scenario \
+                    trop_idx \
+                    start_year_r
+}
+
+function get_and_config_agcm_namelists(){
+    local namelists_to_extract
+    local modl_dat_to_extract
+    local nl_file
+    local nl_file_path
+    local storage_dir
+    local _namelist_root_dir    # leading underscore to differentiate from variable in main program
+    _namelist_root_dir=${1}
+    storage_dir=${_namelist_root_dir}/AGCM
+
+    # get namelists
+    namelists_to_extract="modl.dat INLINE_DIAG_NL PHYS_PARM RF_RTP"
+    for nl_file in $namelists_to_extract; do
+        # skip if file is already present, to avoid overwritting user settings
+        if is_file $nl_file; then
+            echo "$nl_file present in $(pwd) - delete if you want new one extracted"
+            continue            
+        fi
+
+        if [[ $nl_file == "modl.dat" ]]; then
+            # need special treatment for modl.dat for now
+            #   This is less than ideal...
+            modl_dat_to_extract=$(determine_modl_dat_to_extract)
+            nl_file_path=${storage_dir}/${modl_dat_to_extract}
+        else
+            nl_file_path=${storage_dir}/${nl_file}
+        fi
+
+        if ! is_file $nl_file_path; then
+            bail "Failed to extract $nl_file_path for the AGCM! File doesn't exist"
+        else
+            cp $nl_file_path $nl_file
+        fi
+    done
+
+    # configure namelists
+    #   - Add more configuration functions if necessary
+    config_agcm_modl_dat
+    config_agcm_RF_RTP
+    rm *.bak
+}
+function get_and_config_nemo_namelists(){
+    local namelists_to_extract
+    local nl_file
+    local nl_file_path
+    local storage_dir
+    local _namelist_root_dir    # leading underscore to differentiate from variable in main program
+    _namelist_root_dir=${1}
+    storage_dir=${_namelist_root_dir}/OCEAN/${nemo_config}/EXP00
+
+    # determine namelists to grab
+    #   - Note: it is possible we could just take all namelists in the given nemo_config directory
+    namelists_to_extract="namelist namelist_ice"
+    if [[ $nemo_trc == "on" ]] || [[ $nemo_carbon == "on" ]] || [[ $nemo_cfc == "on" ]]; then 
+        namelists_to_extract="${namelists_to_extract} namelist_top"
+    fi
+    if [[ $nemo_carbon == "on" ]]; then
+        namelists_to_extract="${namelists_to_extract} namelist_pisces"
+        [[ $nemo_config == *_CMOC* ]] &&  namelists_to_extract="${namelists_to_extract} namelist_cmoc"
+    fi
+    if [[ $nemo_cfc == "on" ]]; then
+        # add general cfc namelist
+        namelists_to_extract="${namelists_to_extract} namelist_cfc"
+        # note we will override which namelist_top* is extracted below
+    fi
+
+    # get namelists
+    for nl_file in $namelists_to_extract; do 
+        # skip if file is already present, to avoid overwritting user settings
+        if is_file $nl_file; then
+            echo "$nl_file present in $(pwd) - delete if you want new one extracted"
+            continue            
+        fi
+
+        if [[ $nl_file == "namelist_top" ]] && [[ $nemo_cfc == "on" ]]; then
+            # we actually want to extract namelist_top_cfc and store it as namelist_top
+            nl_file_path="${storage_dir}/namelist_top_cfc"
+        fi
+
+        if ! is_file $nl_file_path; then
+            bail "Failed to extract $nl_file_path for the OCEAN! File doesn't exist"
+        else
+            cp $nl_file_path $nl_file
+        fi
+    done
+
+    # configure namelists
+    #   - Add more configuration functions if necessary
+
+    rm *.bak
+}
+
+function config_coupler_nl_coupler_par(){
+    local env_runid
+    local nlon_o
+    local nlat_o
+
+    # match variable in coupler namelist
+    env_runid=$RUNID
+
+    # determine the ocean dimensions
+    case $nemo_config in
+          *_ORCA1_*) nlon_o=360  ; nlat_o=292  ;;
+        *_ORCA025_*) nlon_o=1440 ; nlat_o=1021 ;;
+    esac
+
+    # make the modifications
+    mod_nl nl_coupler_par  windstress_remap              \
+                           landfrac_bug                  \
+                           cpl_rs_abort_if_missing_field \
+                           bulk_in_cpl                   \
+                           _char_env_runid               \
+                           couple_serial                 \
+                           nlon_o                        \
+                           nlat_o
+}
+
+function get_and_config_coupler_namelists(){
+    local namelists_to_extract
+    local nl_file
+    local nl_file_path
+    local storage_dir
+    local _namelist_root_dir    # leading underscore to differentiate from variable in main program
+    _namelist_root_dir=${1}
+    storage_dir=${_namelist_root_dir}/COUPLER
+    namelists_to_extract="nl_coupler_par"
+
+    # get namelists
+    for nl_file in $namelists_to_extract; do
+        # skip if file is already present, to avoid overwritting user settings
+        if is_file $nl_file; then
+            echo "$nl_file present in $(pwd) - delete if you want new one extracted"
+            continue            
+        fi
+        nl_file_path=${storage_dir}/${nl_file}
+
+        if ! is_file $nl_file_path; then
+            bail "Failed to extract $nl_file_path for the COUPLER! File doesn't exist"
+        else
+            cp $nl_file_path $nl_file
+        fi
+    done
+
+    # config namelists
+    #   - Add more configuration functions if necessary
+    config_coupler_nl_coupler_par
+    rm *.bak
+}
+
+function generate_cpp_files(){
+    local generated_cpp_sizes_file
+    local generated_cpp_config_file
+    local model_cpp_def_file
+    local diags_cpp_def_file
+    local agcm_namelist
+    model_cpp_def_file=${1}
+    diags_cpp_def_file=${2}
+    agcm_namelist=${3}
+    generated_cpp_sizes_file="cppdef_sizes.h"
+    generated_cpp_config_file="cppdef_config.h"
+    
+    # generate cpp files if they don't exist
+    if is_file $generated_cpp_sizes_file ; then
+        echo "$generated_cpp_sizes_file already exists in 'config/'! Delete if you'd like "
+        echo "a new one generated from your settings"
+    else
+        set_sizes ${agcm_namelist} ${generated_cpp_sizes_file}
+        echo "Generated ${generated_cpp_sizes_file} in 'config/' from ${agcm_namelist}"
+    fi
+
+    if is_file $generated_cpp_config_file ; then
+        echo "$generated_cpp_config_file already exists in 'config/'! Delete if you'd like "
+        echo "a new one generated from your settings"
+    else
+        cat $model_cpp_def_file > $generated_cpp_config_file
+        cat $diags_cpp_def_file >> $generated_cpp_config_file
+        echo "Generated ${generated_cpp_config_file} in 'config/' from"
+        echo "$model_cpp_def_file and $diags_cpp_def_file"
+    fi
+}
+
+#~~~~~~~~~~~~~~~~~
+# Parse Arguments
+#~~~~~~~~~~~~~~~~~
+config_file=""
+call_dir=$(pwd)
+for arg in "$@"; do
+    case $arg in
+        *=*)
+            var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+            val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+            case $var in
+                config_file) config_file="$val" ;; # file containing high level config settings
+                          *) bail "Invalid command line arg --> $arg <--" ;;
+            esac ;;
+          *)
+            bail "Invalid command line arg --> $arg <--" ;;
+    esac
+done
+is_defined $config_file || bail "config_file must be provided to $THIS_SCRIPT_NAME!"
+
+#~~~~~~~~~~~~~~~~~~~~~
+# Get config settings 
+#~~~~~~~~~~~~~~~~~~~~~
+source ${config_file}
+
+#~~~~~~~~~~~~~~~~~~~~~~~
+# Setup config directory
+#~~~~~~~~~~~~~~~~~~~~~~~
+run_config_dir=${WRK_DIR}/config
+mkdir -p ${run_config_dir}
+pushd ${run_config_dir} >> /dev/null
+
+# get environment/compilation files
+get_platform_config $CANESM_SRC_ROOT $PLATFORM $COMPILER
+
+# get and configure namelists
+# Note: it would be great if these functions didn't need to rely on the 
+#   environment, but unfortunately, many of the variables come from sourcing
+#   canesm.cfg. Once we refactor the configuration system we can improve this
+namelist_root_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
+case $config in
+    "ESM") 
+        get_and_config_agcm_namelists $namelist_root_dir
+        get_and_config_nemo_namelists $namelist_root_dir
+        get_and_config_coupler_namelists $namelist_root_dir
+        ;;
+    "AMIP")
+        get_and_config_agcm_namelists $namelist_root_dir
+        get_and_config_coupler_namelists $namelist_root_dir
+        ;;
+    "OMIP")
+        get_and_config_nemo_namelists $namelist_root_dir
+        ;;
+esac
+
+# generate cpp files (ESM/AMIP only)
+if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
+    generate_cpp_files $cppdefs_file $cppdefs_diag modl.dat
+fi
+
+popd >> /dev/null
+
