@@ -1,5 +1,5 @@
-Welcome to imsi's documentation!
-======================================
+IMSI documentation
+==================
 
 .. toctree::
    :maxdepth: 2
@@ -9,8 +9,7 @@ Welcome to imsi's documentation!
    installation
    usage
    modules
-   contributing
-   history
+
 
 Indices and tables
 ==================

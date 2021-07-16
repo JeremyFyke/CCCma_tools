@@ -7,8 +7,8 @@ from setuptools import setup, find_packages
 with open('README.rst') as readme_file:
     readme = readme_file.read()
 
-with open('HISTORY.rst') as history_file:
-    history = history_file.read()
+#with open('HISTORY.rst') as history_file:
+history = ''
 
 requirements = [ ]
 
@@ -16,7 +16,7 @@ test_requirements = [ ]
 
 setup(
     author="CCCma Technical Development Team",
-    author_email='audreyr@example.com',
+    author_email='',
     python_requires='>=3.6',
     classifiers=[
         'Development Status :: 2 - Pre-Alpha',
@@ -35,7 +35,7 @@ setup(
         ],
     },
     install_requires=requirements,
-    license="MIT license",
+    license="OPen Government License Canada 2.0",
     long_description=readme + '\n\n' + history,
     include_package_data=True,
     keywords='imsi',
@@ -43,7 +43,7 @@ setup(
     packages=find_packages(include=['imsi', 'imsi.*']),
     test_suite='tests',
     tests_require=test_requirements,
-    url='https://github.com/audreyr/imsi',
+    url='',
     version='0.1.0',
     zip_safe=False,
 )
