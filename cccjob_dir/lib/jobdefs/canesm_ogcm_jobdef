@@ -176,22 +176,22 @@
  # nemo_cfc = on means CFCs are enabled
  nemo_cfc=off
 
- # offset_cfc_year = an offset between the atmospheric history file and the model year
- offset_cfc_year=''
+ # nemo_offset_cfc_year = an offset between the atmospheric history file and the model year
+ nemo_offset_cfc_year=''
 
- # ln_co2int=.true.  means interpolate the CO2 value from data read from a file.
- # ln_co2int=.false. means use a constant value (0.)
- ln_co2int=.false.
+ # nemo_ln_co2int=.true.  means interpolate the CO2 value from data read from a file.
+ # nemo_ln_co2int=.false. means use a constant value (0.)
+ nemo_ln_co2int=.false.
 
- # ln_c14int=.true.  means interpolate the c14 fractionation over the historical period
- # ln_c14int=.false. means use a constant value (0.)
- ln_c14int=.false.
+ # nemo_ln_c14int=.true.  means interpolate the c14 fractionation over the historical period
+ # nemo_ln_c14int=.false. means use a constant value (0.)
+ nemo_ln_c14int=.false.
 
  # Check for FAFMIP related quantities
- ln_faftau=.false.
- ln_fafemp=.false.
- ln_fafhflx=.false.
- ln_fafheat=.false.
+ nemo_ln_faftau=.false.
+ nemo_ln_fafemp=.false.
+ nemo_ln_fafhflx=.false.
+ nemo_ln_fafheat=.false.
 
  # nemo_pisces_offline = off means use online model
  # nemo_pisces_offline = on  means use offline model with prescribed velocities

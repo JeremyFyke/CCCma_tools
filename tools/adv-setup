@@ -284,8 +284,6 @@ files_to_extract="  ${COMMON_CONFIG_PATH}/make_job:${WRK_DIR}/make_job_${CANESM_
                     ${COMMON_CONFIG_PATH}/make_dump_job:${WRK_DIR}/make_dump_job_${CANESM_RUNID}:copy \
                     ${COMMON_CONFIG_PATH}/make_merged_diag_script:${WRK_DIR}/make_merged_diag_script:copy \
                     ${COMMON_CONFIG_PATH}/plotmix_job:${WRK_DIR}/plotmix_job_${CANESM_RUNID}:copy \
-                    ${COMMON_CONFIG_PATH}/PHYS_PARM:${WRK_DIR}/PHYS_PARM_${CANESM_RUNID}:copy \
-                    ${COMMON_CONFIG_PATH}/INLINE_DIAG_NL:${WRK_DIR}/INLINE_DIAG_NL_${CANESM_RUNID}:copy \
                     ${COMMON_CONFIG_PATH}/tapeload_rs:${WRK_DIR}/tapeload_rs_${CANESM_RUNID}:copy \
                     ${JOBDEF_PATH}/${RUN_BASEFILE}:${WRK_DIR}/basefile_${CANESM_RUNID}:link \
                     ${COMMON_CONFIG_PATH}/compile-canesm.sh:${WRK_DIR}/compile_${CANESM_RUNID}:link \

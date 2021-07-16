@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-#
+set -u
 # Executable script that takes in the canesm.cfg file for a given run
 # and produces a config/ directory that contains many input files to 
 # be used by other processes throughout the CanESM pipeline, eg:
@@ -10,122 +10,15 @@ set -e
 #   - compilation templates
 #   - runtime/compilation environment files
 #
+# Functions are defined at the top. See code below MAIN PROGRAM for how they are called
+# TODO: check what mod_nl does with an empty, but defined variable
+
 THIS_SCRIPT_PATH=$(type $0|awk '{print $3}') # pathname of this script
 THIS_SCRIPT_NAME=$(basename $THIS_SCRIPT_PATH)
 #~~~~~~~~~~
 # Functions
 #~~~~~~~~~~
 # Note: many of these can likely be added to a common CanESM_shell_functions bash "module"
-function bail(){
-    echo "${THIS_SCRIPT_NAME}: *** ERROR ***"
-    echo "  $1"
-    exit 1
-}
-function is_defined(){
-    local var
-    local exit_status
-    var=$1
-    if [[ -z "$var" ]]; then
-        exit_status=1
-    else 
-        exit_status=0
-    fi
-    return $exit_status
-}
-function is_file(){
-    local obj
-    local exit_status
-    obj=$1
-    if [[ -f "$obj" ]]; then
-        exit_status=0
-    else
-        exit_status=1
-    fi
-    return $exit_status
-}
-function is_directory(){
-    local obj
-    local exit_status
-    obj=$1
-    if [[ -d "$obj" ]]; then
-        exit_status=0
-    else
-        exit_status=1
-    fi
-    return $exit_status
-}
-mod_nl(){
-  # Modify a text file containing namelists
-  # Each variable definition in this input namelist file must be on a line by itself
-  # and be the of the form var =.* which will be replaced with var = value
-  #
-  # Usage: mod_nl namelist_file_in var1 [var2 ...]
-  #   namelist_file_in  ...is an existing text file containing the namelists
-  #   var1 var2 ...     ...names of variables to be changed
-  #
-  local namelist_file
-  local sprog
-  local var
-  local val
-  local ischar
-  local vsub
-  local tstrng
-  is_defined $1 || bail "mod_nl requires a namelist file as the first arg"
-  is_defined $2 || bail "mod_nl requires at least 1 variable name on the command line"
-  namelist_file=$1
-  is_file $namelist_file || bail "mod_nl input namelist file --> $namelist_file <-- is missing"
-  shift
-
-  # Create a backup copy of the input namelist file, overwriting any existing backup
-  cp -f $namelist_file ${namelist_file}.bak
-
-  # Write a sed program to make the requested substitutions
-  sprog=mod_nl_cmd
-  rm -f $sprog
-  touch $sprog
-  for var in $*; do
-    ischar=0
-    # Any variable name beginning with _char_ is assumed to contain a string value
-    # The leading _char_ prefix is removed from this name before further processing
-    if [ x$(echo $var|sed -n '/^ *_char_/p') != x ]; then
-      ischar=1
-      var=$(echo $var|sed 's/^_char_//')
-    fi
-    eval val=\$$var
-    if [ -z "$val" ]; then
-      # If this variable is not defined then issue a warning and continue
-      echo "mod_nl: $var is not defined"
-      continue
-    fi
-    if [ $ischar -eq 1 ]; then
-      # This is a character variable that needs to be quoted
-      vsub='s/^ *'$var' *=.*/'"  ${var} = \"$val\""'/'
-    else
-      vsub='s/^ *'$var' *=.*/'"  ${var} = $val"'/'
-    fi
-    # Add this command to the file
-    # Note, the quotes are required to preserve white space
-    echo "$vsub" >> $sprog
-
-    tstrng=$(grep '^ *'$var' *=' $namelist_file | sed 's/ *//g')
-    if [ "x$tstrng" = "x" ]; then
-      # This variable does not appear in the namelist file
-      # Insert a line with a definition for var that will get modified below
-      sed '1 a\
-  '$var' = 0' $namelist_file > add_nl_var_$$
-      mv add_nl_var_$$ $namelist_file
-      echo "${namelist_file}: ADDED $var = $val"
-    else
-      # Echo the changes to stdout (useful for debugging runs)
-      echo "${namelist_file}: RESET $var = $val"
-    fi
-  done
-
-  # Make the substitutions in situ, overwriting the input file
-  sed -f $sprog $namelist_file > mod_nl_tmp_$$
-  mv mod_nl_tmp_$$ $namelist_file
-  rm $sprog
-}
 function get_platform_config(){
     # get appropriate platform config files
     local platform_cfg
@@ -150,6 +43,8 @@ function determine_modl_dat_to_extract(){
          CanESM-chem-init) modl_dat_to_extract="modl.dat_canesm_chem_init" ;;
                         *) modl_dat_to_extract="modl.dat" ;;
     esac
+
+    # send value back to calling script
     echo $modl_dat_to_extract
 }
 
@@ -207,7 +102,9 @@ function config_agcm_modl_dat(){
 }
 
 function config_agcm_RF_RTP(){
+    # check where `trop_idx` and `start_year_r` get defined
     local rf_scenario
+    rf_scenario=$RF_SCENARIO
     mod_nl RF_RTP   rf_scenario \
                     trop_idx \
                     start_year_r
@@ -252,8 +149,150 @@ function get_and_config_agcm_namelists(){
     #   - Add more configuration functions if necessary
     config_agcm_modl_dat
     config_agcm_RF_RTP
-    rm *.bak
 }
+
+function config_nemo_namelist_pisces(){
+    local ln_c14int
+    local ln_co2int
+    ln_c14int=${nemo_ln_c14int:=.false.}
+    ln_co2int=${nemo_ln_co2int:=.false.}
+    mod_nl namelist_pisces ln_c14int ln_co2int
+}
+
+function config_nemo_namelist_cfc(){
+    local offset_cfc_year
+    offset_cfc_year=${nemo_offset_cfc_year:=0}
+    mod_nl namelist_cfc offset_cfc_year
+}
+
+function config_nemo_namelist_top(){
+    # Question - I need to confirm when this configuration is called. In 'nemo_prelude' it is ONLY done when
+    #   nemo_trc or nemo_carbon is activated, but I think it _should_ also be covered for nemo_cfc
+    local ln_rsttr
+    local cn_trcrst_in
+    local cn_trcrst_out
+    cn_trcrst_in=${nemo_cn_trcrst_in:="restart_trc_in"}
+    cn_trcrst_out=${nemo_cn_trcrst_out:="restart_trc"}
+    if [[ "$nemo_from_rest" == "on" ]]; then
+        # starting from rest, NOT a restart
+        ln_rsttr=.false.
+    else 
+        # starting from restart
+        ln_rsttr=.true.
+    fi
+    mod_nl namelist_top ln_rsttr cn_trcrst_in cn_trcrst_out
+}
+
+function config_nemo_namelist_ice(){
+    local cn_icerst_in 
+    local cn_icerst_out
+    cn_icerst_in=${nemo_cn_icerst_in:="restart_ice_in"}
+    cn_icerst_out=${nemo_cn_icerst_out:="restart_ice"}
+    mod_nl namelist_ice cn_icerst_in cn_icerst_out
+}
+
+function config_nemo_namelist(){
+
+    # NOTE: THERE ARE A BUNCH OF 'nemo_*' variables that can probably be removed from the 
+    # basefile and nemo_prelude if all they are use for is setting values for `nemo_prelude`
+    #
+    # Question: if I take a lot of these variables out of nemo_prelude, where should I add documentation?
+    #
+    # CHECK WHAT IS SET IN canesm.cfg OR basefile and check sequencing in general
+    #
+    # Note that there might be some variables you want to add (eg ln_clobber)
+    local jpni          # number of domain decomps in 'i' direction
+    local jpnj          # number of domain decomps in 'j' direction
+    local jpnij         # total number of nemo tiles (jpni*jpnj)
+    local rn_rdt        # dynamics time step
+    local cn_exp        # experiment identifier
+    local ln_rstart     # logical that tells Nemo if we are starting from rest or a restart
+    local nn_rstctl     # used to define what is read from the restart vs namelist
+    local cn_ocerst_in  # used to define the beginning portion of the input ocean restart name
+    local cn_ocerst_out # used to define a portion of the string used to name the output restart name
+    local ln_ctl        # controls printing with nn_print
+    local nn_print      # controls printing with ln_ctl
+    local nn_ice        # defines what ice model ise used by nemo
+    local ln_rnf        # logical for runoff config (seems linked with ln_rnf_emp) 
+    local ln_rnf_emp   
+    local ln_tsd_init   # logical to initialize ocean T & S with input data or not
+    local nn_fsbc       # number of nemo time steps between calls to sbc
+    local nn_closea
+    local nn_msh        # 0/1 (off/on) determines if nemo will create mesh file or not
+    local ln_diaptr
+    local ln_diaznl
+    local nn_fwri
+
+    # Default parameters (ones that are always configured)
+    jpni=${nemo_jpni}
+    jpnj=${nemo_jpnj}
+    jpnij=${nemo_jpnij}
+    rn_rdt=${nemo_rn_rdt}
+    cn_exp=${RUNID}
+    if [[ "$nemo_from_rest" == "on" ]]; then
+        # starting from rest, NOT a restart
+        ln_rstart=.false.
+    else 
+        # starting from restart
+        ln_rstart=.true.
+    fi
+    nn_rstctl=${nemo_nn_rstctl:=0}
+    cn_ocerst_in=${nemo_cn_ocerst_in:="restart"}
+    cn_ocerst_out=${nemo_cn_ocerst_out:="restart"}
+    ln_ctl=${nemo_ln_ctl:=.false.}
+    nn_print=${nemo_nn_print:=0}
+    nn_ice=${nemo_nn_ice:=2}
+    ln_rnf=${nemo_ln_rnf:=.true.}
+    ln_rnf_emp=${nemo_ln_rnf_emp:=.true.}
+    ln_tsd_init=${nemo_ln_tsd_init:=.true.}
+    nn_fsbc=${nemo_nn_fsbc:=3}
+    nn_closea=${nemo_nn_close:=0}
+    nn_msh=${nemo_nn_msh:=0}
+    ln_diaptr=${nemo_ln_diaptr:=.false.}
+    ln_diaznl=${nemo_ln_diaznl:=.true.}
+    nn_fwri=${nemo_nn_fwri:=15}
+    mod_nl namelist jpni jpnj jpnij rn_rdt cn_exp ln_rstart nn_rstctl cn_ocerst_in \
+            cn_ocerst_out ln_ctl nn_print nn_ice ln_rnf ln_rnf_emp ln_tsd_init nn_fsbc \
+            nn_closea nn_msh ln_diaptr ln_diaznl nn_fwri
+
+    # FAFMIP namelist values
+    if [[ $nemo_config == *_FAFMIP* ]]; then
+        local ln_faftau
+        local ln_fafemp
+        local ln_fafhflx
+        local ln_fafheat
+        ln_faftau=${nemo_ln_faftau:=.false.}
+        ln_fafemp=${nemo_ln_fafemp:=.false.}
+        ln_fafhflx=${nemo_ln_fafhflx:=.true.}
+        ln_fafheat=${nemo_ln_fafheat:=.false.}
+        mod_nl namelist ln_faftau ln_fafemp ln_fafhflx ln_fafheat    
+    fi
+
+    # Interannual forcing consideration 
+    if [[ $nemo_forcing == "bulk_iaf" ]]; then
+        # TO DO: look at how nemo_forcing gets set in sequencing
+    	local sn_wndi=" 'uwnd10m'     ,         6         , 'U_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Uwnd' "
+	    local sn_wndj=" 'vwnd10m'     ,         6         , 'V_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Vwnd' "
+	    local sn_qsr="  'qsw'         ,        24         , 'SWDN_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
+	    local sn_qlw="  'qlw'         ,        24         , 'LWDN_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
+	    local sn_tair=" 'tair10m'     ,         6         , 'T_10_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
+	    local sn_humi=" 'humi10m'     ,         6         , 'Q_10_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
+	    local sn_prec=" 'precip'      ,        -1         , 'PRC_MOD' ,   .true.    , .false. , 'yearly'  , '' , '' "
+	    local sn_snow=" 'snow'        ,        -1         , 'SNOW'    ,   .true.    , .false. , 'yearly'  , '' , '' "
+	    local sn_tdif=" 'taudif_core' ,        24         , 'taudif'  ,   .false.    , .false. , 'yearly'  , '' , '' "
+	    local sn_rnf=" 'runoff',        -1         , 'runoff'    ,   .true.     , .false. , 'yearly'  , '', '' "
+	    local sn_cnf=" 'runoff',        -1         , 'socoeff'   ,   .true.     , .false. , 'yearly'  , '', '' "
+        mod_nl namelist sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_tdif sn_rnf sn_cnf
+    fi
+
+    if [[ $nemo_carbon == "on" ]] && [[ $nemo_trans_co2 == "on" ]]; then
+        # TO DO: look into how nemo_trans_co2 gets set in sequencing
+        local sn_rcv_co2=" 'none' , 'no' , '' , '' , '' "
+        local sn_snd_co2=" 'none' , 'no' , '' , '' , '' "
+        mod_nl namelist sn_rcv_co2 sn_snd_co2
+    fi
+}
+
 function get_and_config_nemo_namelists(){
     local namelists_to_extract
     local nl_file
@@ -301,8 +340,11 @@ function get_and_config_nemo_namelists(){
 
     # configure namelists
     #   - Add more configuration functions if necessary
-
-    rm *.bak
+    config_nemo_namelist
+    config_nemo_namelist_ice
+    [[ $namelists_to_extract == *namelist_top* ]]       && config_nemo_namelist_top
+    [[ $namelists_to_extract == *namelist_cfc* ]]       && config_nemo_namelist_cfc
+    [[ $namelists_to_extract == *namelist_pisces* ]]    && config_nemo_namelist_pisces
 }
 
 function config_coupler_nl_coupler_par(){
@@ -359,7 +401,6 @@ function get_and_config_coupler_namelists(){
     # config namelists
     #   - Add more configuration functions if necessary
     config_coupler_nl_coupler_par
-    rm *.bak
 }
 
 function generate_cpp_files(){
@@ -394,6 +435,112 @@ function generate_cpp_files(){
     fi
 }
 
+function get_chunk_start_date(){
+    # take in the start_time for the model and format it to
+    #   YYYY-MM-DD
+    local start_date
+    local start_year start_month start_day start_date_array
+    start_date=$1
+    ! is_defined $start_date && bail "get_chunk_start_date: needs date provided as a positional argument!"
+
+    # determine input year/months
+    if [[ $start_date == *:* ]]; then
+        # start_time is using ':' as delimiters - split
+        start_date_array=( ${start_date//:/ } )
+        if (( ${#start_date_array[@]} > 2 )); then
+            # note: while _this_ function could easily support YYYY:MM:DD, many other sequencing tools 
+            #   assume full month at the moment. We can relax this once those are changed
+            bail "get_chunk_start_date: invalid start date! canesm.cfg 'start_time' must be in YYYY:MM format"
+        fi
+        start_year=${start_date_array[0]}
+        start_month=${start_date_array[0]}
+        start_day=1
+    else
+        # the user gave start time in just years. By convention this means starting at the beginning of the year
+        start_year=${input_start_date}
+        start_month=1
+        start_day=1
+    fi
+
+    # bail for invalid dates
+    if (( start_month > 12 )) || (( start_month < 1 )) ; then
+        bail "get_chunk_start_date: the start month must between 1-12"
+    fi
+    # -- this check will be useless until we allow being able to start at an arbitrary day, but its included
+    #    for easy extension
+    if (( start_day < 1 || start_day > $( days_in_month $start_month ) )) ||
+       (( stop_day  < 1 || stop_day  > $( days_in_month $stop_month  ) )); then
+        bail "get_chunk_start_date: invalid month/day combos!"
+    fi
+
+    # return
+    printf "%04d-%02d-%02d" $start_year $start_month $start_day
+}
+
+function get_chunk_stop_date(){
+    # take in a given start date (YYYY-MM-DD) and add the given chunk time and 
+    #   create a stop day string of the same format.
+    #
+    #   TEMPORARY ASSUMPTIONS:
+    #       - start at the beginning of month
+    #       - end at the end of month
+    # 
+    #   In the future, it would be great if we can remove the above assumptions
+    local start_date
+    local chunk_time
+    local start_year start_month start_day start_date_array
+    local end_year end_month end_day
+    local full_years extra_months
+    start_date=$1
+    chunk_time=$2
+    
+    # consistency checks
+    if ! is_defined $start_date || ! is_defined $chunk_time; then
+        bail "get_chunk_stop_date: needs both a start date and chunk time"
+    fi
+    if ! [[ $start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        bail "get_chunk_stop_date: the given start_date must be given YYYY-MM-DD format"    
+    fi
+
+    # currently we assume that chunk_time is in months, make sure its a integer
+    if ! [[ $chunk_time =~ ^[0-9]+$ ]]; then
+        bail "get_chunk_stop_date: the given chunk time must be an integer representing the number of months!"
+    fi
+
+    # split date
+    start_date_array=( ${start_date//-/ } )
+    start_year=${start_date_array[0]}
+    start_month=${start_date_array[1]}
+    start_day=${start_date_array[2]}
+
+    # make sure date is fine
+    if (( start_month > 12 )) || (( start_month < 1 )) ||
+       (( start_day < 1 || start_day > $( days_in_month $start_month ) )); then
+        bail "get_chunk_stop_date: invalid start date: $start_date"
+    fi
+
+    # currently our infrastructure only allows first of the month start dates, so put in 
+    #   temporary bail condition for that until we adjust
+    if (( start_day != 1 )); then
+        bail "get_chunk_stop_date: arbitrary start dates are currently unsupported and run must start at beginning of month!"
+    fi
+
+    # determine chunk stop time 
+    #   - minus 1 is used to account for one month just incrementing from beginning of month to end of month
+    full_years=$((   ( chunk_time - 1 ) / 12 )) 
+    extra_months=$(( ( chunk_time - 1 ) % 12 ))
+    stop_year=$(( start_year + full_years ))
+    stop_month=$(( start_month + extra_months ))
+    stop_day=$( days_in_month $stop_month )
+
+    # return
+    printf "%04d-%02d-%02d" $stop_year $stop_month $stop_day
+}
+
+#*********************************************#
+#           MAIN PROGRAM
+#*********************************************#
+
 #~~~~~~~~~~~~~~~~~
 # Parse Arguments
 #~~~~~~~~~~~~~~~~~
@@ -412,12 +559,14 @@ for arg in "$@"; do
             bail "Invalid command line arg --> $arg <--" ;;
     esac
 done
-is_defined $config_file || bail "config_file must be provided to $THIS_SCRIPT_NAME!"
+# check that config file was provided (helper functions like bail/is_defined isn't brought in yet)
+[[ -z $config_file ]] && { echo "config_file must be provided to $THIS_SCRIPT_NAME!"; exit 1;}
 
-#~~~~~~~~~~~~~~~~~~~~~
-# Get config settings 
-#~~~~~~~~~~~~~~~~~~~~~
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Get config settings and other helper functions
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 source ${config_file}
+source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
 #~~~~~~~~~~~~~~~~~~~~~~~
 # Setup config directory
@@ -454,5 +603,15 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
     generate_cpp_files $cppdefs_file $cppdefs_diag modl.dat
 fi
 
-popd >> /dev/null
+# determine start/stop date for the first executed chunk and update counters
+chunk_start_date=$(get_chunk_start_date $start_time)
+chunk_stop_date=$(get_chunk_stop_date $start_time $months_run)
 
+# update counters for necessary components (functions come from CanESM_shell_functions.sh)
+if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
+    update_agcm_counters start_date=$chunk_start_date stop_date=$chunk_stop_date agcm_timestep=$delt namelist_file=modl.dat
+    update_coupler_counters start_date=$chunk_start_date stop_date=$chunk_stop_date namelist_file=nl_coupler_par
+fi
+if [[ "$config" == "ESM" || "$config" == "OMIP" ]]; then
+    update_nemo_counters start_date=$chunk_start_date stop_date=$chunk_stop_date nemo_timestep=$nemo_rn_rdt
+fi
