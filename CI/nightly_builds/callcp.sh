@@ -37,7 +37,7 @@ outpath=$NB_STRG_DIR
 version='nightly-build'
 tabgrp1='3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFday'
 tabgrp2='CFmon CFsubhr E1hr E3hr E3hrPt Eday EdayZ Efx Emon EmonZ Eyr IfxAnt IfxGre ImonAnt ImonGre LImon Lmon'
-tabgrp3='Oclim Oday Ofx Omon Oyr SIday SImon day fx'
+tabgrp3='Oclim Oday Ofx Omon Oyr SIday SImon day fx E1hrClimMon Esubhr'
 
 # Set up additional environment considerations
 export DATAPATH_DB=/space/${hall}/sitestore/eccc/crd/ccrn/users/$user/$runid/datapath_local.db:/space/${hall}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
