@@ -1,6 +1,5 @@
 #!/bin/bash
 set -e
-set -u
 # Executable script that takes in the canesm.cfg file for a given run
 # and produces a config/ directory that contains many input files to 
 # be used by other processes throughout the CanESM pipeline, eg:
@@ -329,6 +328,8 @@ function get_and_config_nemo_namelists(){
         if [[ $nl_file == "namelist_top" ]] && [[ $nemo_cfc == "on" ]]; then
             # we actually want to extract namelist_top_cfc and store it as namelist_top
             nl_file_path="${storage_dir}/namelist_top_cfc"
+        else
+            nl_file_path="${storage_dir}/${nl_file}"
         fi
 
         if ! is_file $nl_file_path; then
@@ -453,11 +454,11 @@ function get_chunk_start_date(){
             bail "get_chunk_start_date: invalid start date! canesm.cfg 'start_time' must be in YYYY:MM format"
         fi
         start_year=${start_date_array[0]}
-        start_month=${start_date_array[0]}
+        start_month=${start_date_array[1]}
         start_day=1
     else
         # the user gave start time in just years. By convention this means starting at the beginning of the year
-        start_year=${input_start_date}
+        start_year=${start_date}
         start_month=1
         start_day=1
     fi
@@ -468,8 +469,7 @@ function get_chunk_start_date(){
     fi
     # -- this check will be useless until we allow being able to start at an arbitrary day, but its included
     #    for easy extension
-    if (( start_day < 1 || start_day > $( days_in_month $start_month ) )) ||
-       (( stop_day  < 1 || stop_day  > $( days_in_month $stop_month  ) )); then
+    if (( start_day < 1 || start_day > $( days_in_month $start_month ) )); then
         bail "get_chunk_start_date: invalid month/day combos!"
     fi
 
@@ -529,12 +529,12 @@ function get_chunk_stop_date(){
     #   - minus 1 is used to account for one month just incrementing from beginning of month to end of month
     full_years=$((   ( chunk_time - 1 ) / 12 )) 
     extra_months=$(( ( chunk_time - 1 ) % 12 ))
-    stop_year=$(( start_year + full_years ))
-    stop_month=$(( start_month + extra_months ))
-    stop_day=$( days_in_month $stop_month )
+    end_year=$(( start_year + full_years ))
+    end_month=$(( start_month + extra_months ))
+    end_day=$( days_in_month $end_month )
 
     # return
-    printf "%04d-%02d-%02d" $stop_year $stop_month $stop_day
+    printf "%04d-%02d-%02d" $end_year $end_month $end_day
 }
 
 #*********************************************#
@@ -605,7 +605,7 @@ fi
 
 # determine start/stop date for the first executed chunk and update counters
 chunk_start_date=$(get_chunk_start_date $start_time)
-chunk_stop_date=$(get_chunk_stop_date $start_time $months_run)
+chunk_stop_date=$(get_chunk_stop_date $chunk_start_date $months_run)
 
 # update counters for necessary components (functions come from CanESM_shell_functions.sh)
 if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
@@ -613,5 +613,5 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
     update_coupler_counters start_date=$chunk_start_date stop_date=$chunk_stop_date namelist_file=nl_coupler_par
 fi
 if [[ "$config" == "ESM" || "$config" == "OMIP" ]]; then
-    update_nemo_counters start_date=$chunk_start_date stop_date=$chunk_stop_date nemo_timestep=$nemo_rn_rdt
+    update_nemo_counters start_date=$chunk_start_date stop_date=$chunk_stop_date nemo_timestep=$nemo_rn_rdt namelist_file=namelist
 fi

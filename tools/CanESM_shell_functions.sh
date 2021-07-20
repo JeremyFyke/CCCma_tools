@@ -1,8 +1,7 @@
 # library of useful shell functions to be used in the CanESM sequencing
-
 function bail(){
-    echo " *** ERROR *** "
-    echo "  $1"
+    >&2 echo " *** ERROR *** " 
+    >&2 echo "  $1"
     exit 1
 }
 function is_defined(){
@@ -116,6 +115,7 @@ function mod_nl(){
 }
 
 function days_in_month() {
+   set -e
    # Determine the number of days in a given month (assuming 365 day year)
    local days_this_month
    is_defined "$1" || bail "--> days_in_month <-- requires an integer as the first arg"
@@ -138,6 +138,7 @@ function days_in_month() {
 }
 
 function update_nemo_counters(){
+    set -e
     # Update nemo counters for the given start/stop dates, where the start/dates are 
     #   input in YYYY-MM-DD
     #
@@ -188,10 +189,10 @@ function update_nemo_counters(){
         esac
     done
     # check required vars
-    is_defined $start_date      || bail "update_nemo_counters: start_date is empty" 
-    is_defined $stop_date       || bail "update_nemo_counters: stop_date is empty" 
-    is_defined $nemo_timestep   || bail "update_nemo_counters: nemo_timestep is empty!"
-    is_defined $namelist_file   || bail "update_nemo_counters: namelist_file is empty!"
+    is_defined $start_date      || bail "update_nemo_counters: start_date variable is empty" 
+    is_defined $stop_date       || bail "update_nemo_counters: stop_date variable is empty" 
+    is_defined $nemo_timestep   || bail "update_nemo_counters: nemo_timestep variable is empty!"
+    is_defined $namelist_file   || bail "update_nemo_counters: namelist_file variable is empty!"
 
     # set optional vars
     ! is_defined $ref_date      && ref_date=$start_date                     # counters will be set from the very beginning of the calendar
@@ -238,6 +239,7 @@ function update_nemo_counters(){
 }
 
 function update_coupler_counters(){
+    set -e
     # values that get updated in namelist
     local env_run_start_year
     local env_run_start_month
@@ -279,6 +281,7 @@ function update_coupler_counters(){
 }
 
 function update_agcm_counters(){
+    set -e
     # Update agcm counters for the given start/stop dates, where the start/dates are 
     #   input in YYYY-MM-DD format.
     #
@@ -351,10 +354,11 @@ function update_agcm_counters(){
     kfinal=$(( timesteps_between_ref_start + timesteps_between_start_stop)) # final iterate - initial iterate currently
                                                                             #   in restart
     # make namelist mods
-    mod_nl ${agcm_namelist} kfinal
+    mod_nl ${namelist_file} kfinal
 }
 
 function calc_steps_between(){
+    set -e
     # given 
     #   $1 -> start_date
     #   $2 -> end_date
@@ -394,6 +398,7 @@ function calc_steps_between(){
 }
 
 function convert_to_julian_day(){
+    set -e
     # take in a month/day and return the julian day for the year
     #   i.e. Feb 1st would be the 32nd day of the year.
     local month
@@ -421,6 +426,7 @@ function convert_to_julian_day(){
 }
 
 function days_between(){
+    set -e
     # take in two dates with YYYY-MM-DD format and calculate number of days between them
     #   assuming:
     #       - start dates refer to the BEGINNING of the day
