@@ -1,7 +1,10 @@
 # library of useful shell functions to be used in the CanESM sequencing
 function bail(){
     >&2 echo " *** ERROR *** " 
-    >&2 echo "  $1"
+    >&2 echo "  Calling script: $(basename ${BASH_SOURCE[-1]})"
+    >&2 echo "  Function call stack: ${FUNCNAME[@]}"
+    >&2 echo "  Error occurred in: ${FUNCNAME[1]}"
+    >&2 echo "  Error: $1"
     exit 1
 }
 function is_defined(){
@@ -169,6 +172,7 @@ function update_nemo_counters(){
     local timesteps_between_ref_start
     local start_year start_month
     local remainder
+    local ref_stop_date
     for arg in "$@"; do
         case $arg in
             *=*)
@@ -189,10 +193,10 @@ function update_nemo_counters(){
         esac
     done
     # check required vars
-    is_defined $start_date      || bail "update_nemo_counters: start_date variable is empty" 
-    is_defined $stop_date       || bail "update_nemo_counters: stop_date variable is empty" 
-    is_defined $nemo_timestep   || bail "update_nemo_counters: nemo_timestep variable is empty!"
-    is_defined $namelist_file   || bail "update_nemo_counters: namelist_file variable is empty!"
+    is_defined $start_date      || bail "start_date variable is empty" 
+    is_defined $stop_date       || bail "stop_date variable is empty" 
+    is_defined $nemo_timestep   || bail "nemo_timestep variable is empty!"
+    is_defined $namelist_file   || bail "namelist_file variable is empty!"
 
     # set optional vars
     ! is_defined $ref_date      && ref_date=$start_date                     # counters will be set from the very beginning of the calendar
@@ -203,7 +207,7 @@ function update_nemo_counters(){
     # make sure timestep divides cleanly into 1 day
     remainder=$(( (3600*24) % nemo_timestep ))
     if (( remainder != 0 )); then
-        bail "update_nemo_counters: the given timestep must divide into 24 hours cleanly!"
+        bail "the given timestep must divide into 24 hours cleanly!"
     fi
 
     # determine days between dates
@@ -214,7 +218,10 @@ function update_nemo_counters(){
         # start counter from 1
         timesteps_between_ref_start=1
     else
-        timesteps_between_ref_start=$( calc_steps_between $ref_date $start_date $nemo_timestep )
+        # increment start_date by negative one to get a stop date that can be used to determing the 
+        #   reference counter (this is necessary as stop dates are assumed to include the final day)
+        ref_stop_date=$( increment_day $start_date -1 )
+        timesteps_between_ref_start=$( calc_steps_between $ref_date $ref_stop_date $nemo_timestep )
     fi
 
     # set nemo specific vars
@@ -267,16 +274,16 @@ function update_coupler_counters(){
               *) bail "Invalid command line arg --> $arg <--" ;;
         esac
     done
-    is_defined $start_date      || bail "update_coupler_counters: start_date is empty" 
-    is_defined $stop_date       || bail "update_coupler_counters: stop_date is empty" 
-    is_defined $namelist_file   || bail "update_coupler_counters: namelist_file is empty!"
+    is_defined $start_date      || bail "start_date is empty" 
+    is_defined $stop_date       || bail "stop_date is empty" 
+    is_defined $namelist_file   || bail "namelist_file is empty!"
 
     start_date_array=( ${start_date//-/ } )
     stop_date_array=( ${stop_date//-/ } )
     env_run_start_year=${start_date_array[0]}
     env_run_start_month=${start_date_array[1]}
     env_run_stop_year=${stop_date_array[0]}
-    env_run_stop_month=${start_date_array[1]}
+    env_run_stop_month=${stop_date_array[1]}
     mod_nl $namelist_file env_run_start_year env_run_start_month env_run_stop_year env_run_stop_month
 }
 
@@ -306,6 +313,7 @@ function update_agcm_counters(){
     local timesteps_between_start_stop
     local timesteps_between_ref_start
     local remainder
+    local ref_stop_date
     for arg in "$@"; do
         case $arg in
             *=*)
@@ -323,10 +331,10 @@ function update_agcm_counters(){
         esac
     done
     # check required vars
-    is_defined $start_date      || bail "update_agcm_counters: start_date is empty" 
-    is_defined $stop_date       || bail "update_agcm_counters: stop_date is empty" 
-    is_defined $agcm_timestep   || bail "update_agcm_counters: agcm_timestep is empty!"
-    is_defined $namelist_file   || bail "update_agcm_counters: namelist_file is empty!"
+    is_defined $start_date      || bail "start_date is empty" 
+    is_defined $stop_date       || bail "stop_date is empty" 
+    is_defined $agcm_timestep   || bail "agcm_timestep is empty!"
+    is_defined $namelist_file   || bail "namelist_file is empty!"
 
     # set optional vars
     if ! is_defined $ref_date; then
@@ -336,7 +344,7 @@ function update_agcm_counters(){
     # make sure timestep divides cleanly into 1 day
     remainder=$(( (3600*24) % agcm_timestep ))
     if (( remainder != 0 )); then
-        bail "update_agcm_counters: the given timestep must divide into 24 hours cleanly!"
+        bail "the given timestep must divide into 24 hours cleanly!"
     fi
 
     # determine days between dates
@@ -345,9 +353,12 @@ function update_agcm_counters(){
     # determine the reference step number (initial step counter)
     if [[ $ref_date == $start_date ]]; then
         # start counter from 1
-        time_steps_between_ref_start=1
+        timesteps_between_ref_start=1
     else
-        timesteps_between_ref_start=$( calc_steps_between $ref_date $start_date $agcm_timestep )
+        # increment start_date by negative one to get a stop date that can be used to determing the 
+        #   reference counter (this is necessary as stop dates are assumed to include the final day)
+        ref_stop_date=$( increment_day $start_date -1 )
+        timesteps_between_ref_start=$( calc_steps_between $ref_date $ref_stop_date $agcm_timestep )
     fi
 
     # set agcm specific vars
@@ -355,6 +366,66 @@ function update_agcm_counters(){
                                                                             #   in restart
     # make namelist mods
     mod_nl ${namelist_file} kfinal
+}
+
+function increment_day(){
+    set -e
+    # take in a given date string in YYYY-MM-DD format and increment by the given amount of days
+    local date_string
+    local day_increment
+    local date_array 
+    local initial_year initial_month initial_day initial_day_of_year
+    local new_day_of_year new_month_day new_year
+    local year_increment
+    date_string=$1
+    day_increment=$2
+
+    # make sure arguments were provided
+    if ! is_defined $date_string || ! is_defined $day_increment; then
+        bail "requires an input date string and day increment argument!"
+    fi
+
+    # make sure the right format of args were provided (YYYY-MM-DD for date_string and a negative/positive integer for 
+    #   day_increment (where the first number can't be a 0)
+    if ! [[ $date_string =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || ! [[ $day_increment =~ ^[-+]?[1-9]+[0-9]?$ ]]; then
+        bail "the given date must be given in the following format YYYY-MM-DD and the day increment must be an integer without leading zeros!"    
+    fi
+
+    # split date string on '-'
+    date_array=( ${date_string//-/ } )
+    initial_year=${date_array[0]}
+    initial_month=${date_array[1]}
+    initial_day=${date_array[2]}
+    
+    # convert initial month/day to day of year
+    initial_day_of_year=$( conv_month_day_to_day_of_year $initial_month $initial_day )
+
+    # increment day
+    new_day_of_year=$(( initial_day_of_year + day_increment ))
+
+    # check to see if we need to increment the year
+    if (( new_day_of_year < 1 )) || (( new_day_of_year > 365 )); then
+
+        if (( new_day_of_year < 1 )); then
+            # went back a year - determine how many
+            year_increment=$(( new_day_of_year/365 - 1 )) 
+        elif (( new_day_of_year > 365 )); then
+            # went forward a year - determine how many
+            year_increment=$(( new_day_of_year/365 )) 
+        fi
+
+        # increment and update day
+        new_year=$(( initial_year + year_increment ))
+        new_day_of_year=$(( new_day_of_year - year_increment*365 ))
+    else
+        new_year=$initial_year
+    fi
+
+    # convert back to MM-DD string
+    new_month_day=$( conv_day_of_year_to_month_day $new_day_of_year )
+
+    # return new date string, noting that new_month_day is already in MM-DD format
+    printf "%04d-%s" $new_year $new_month_day
 }
 
 function calc_steps_between(){
@@ -377,13 +448,13 @@ function calc_steps_between(){
 
     # make sure arguments were provided
     if ! is_defined $start_date || ! is_defined $end_date || ! is_defined $timestep; then
-        bail "calc_steps_between: requires three arguments START_DATE END_DATE TIMESTEP"
+        bail "requires three arguments START_DATE END_DATE TIMESTEP"
     fi
 
     # make sure timestep divides cleanly into 1 day
     remainder=$(( (3600*24) % timestep ))
     if (( remainder != 0 )); then
-        bail "calc_steps_between: the given timestep must divide into 24 hours cleanly!"
+        bail "the given timestep must divide into 24 hours cleanly!"
     fi
 
     # determine timesteps per day
@@ -397,9 +468,9 @@ function calc_steps_between(){
     echo $steps_between_dates 
 }
 
-function convert_to_julian_day(){
+function conv_month_day_to_day_of_year(){
     set -e
-    # take in a month/day and return the julian day for the year
+    # take in a month/day and return the day of year
     #   i.e. Feb 1st would be the 32nd day of the year.
     local month
     local day
@@ -408,13 +479,13 @@ function convert_to_julian_day(){
     month=$1
     day=$2
     if ! is_defined $month || ! is_defined $day; then
-        bail "convert_to_julian_day: requires both month and day!"
+        bail "requires both month and day!"
     fi
     if (( month > 12 || month < 1 )) || (( day > $( days_in_month $month ) || day < 1 )); then
-        bail "convert_to_julian_day: invalid month/day combo! -> $month : $day"
+        bail "invalid month/day combo! -> $month : $day"
     fi
 
-    # determine julian day by counter for each month
+    # determine day of year by counting for each month
     dayofyear=$day 
     if ! (( month == 1 )); then
         # need to loop through all months prior to the given one to get contribution
@@ -423,6 +494,81 @@ function convert_to_julian_day(){
         done
     fi
     echo $dayofyear
+}
+
+function conv_day_of_year_to_month_day(){
+    set -e
+    # take in a day of year and convert to a MM-DD string
+    #   i.e. the day 32 would be Feb 1st
+    local input_day_of_year
+    local month day
+    local month_boundary_day_of_year
+    input_day_of_year=$1
+
+    # check args
+    if ! is_defined $input_day_of_year ; then
+        bail "needs day of year given as an argument!"
+    fi
+    if ! [[ $input_day_of_year =~ ^[0-9]+$ ]]; then
+        bail "day of year must be given as an integer!"
+    fi
+
+    # determine what month we are in and what the day of year is up to the first of that month
+    if   (( input_day_of_year >= 1   && input_day_of_year <= 31  )); then
+        # january
+        month_boundary_day_of_year=1
+        month=1
+    elif (( input_day_of_year >= 32  && input_day_of_year <= 59  )); then
+        # feb
+        month_boundary_day_of_year=32
+        month=2
+    elif (( input_day_of_year >= 60  && input_day_of_year <= 90  )); then
+        # march
+        month_boundary_day_of_year=60
+        month=3
+    elif (( input_day_of_year >= 91  && input_day_of_year <= 120 )); then
+        # april
+        month_boundary_day_of_year=91
+        month=4
+    elif (( input_day_of_year >= 121 && input_day_of_year <= 151 )); then
+        # may
+        month_boundary_day_of_year=121
+        month=5
+    elif (( input_day_of_year >= 152 && input_day_of_year <= 181 )); then
+        # june
+        month_boundary_day_of_year=152
+        month=6
+    elif (( input_day_of_year >= 182 && input_day_of_year <= 212 )); then
+        # july
+        month_boundary_day_of_year=182
+        month=7
+    elif (( input_day_of_year >= 213 && input_day_of_year <= 243 )); then
+        # august
+        month_boundary_day_of_year=213
+        month=8
+    elif (( input_day_of_year >= 244 && input_day_of_year <= 273 )); then
+        # september
+        month_boundary_day_of_year=244
+        month=9
+    elif (( input_day_of_year >= 274 && input_day_of_year <= 304 )); then
+        # october
+        month_boundary_day_of_year=274
+        month=10
+    elif (( input_day_of_year >= 305 && input_day_of_year <= 334 )); then
+        # november
+        month_boundary_day_of_year=305
+        month=11
+    elif (( input_day_of_year >= 335 && input_day_of_year <= 365 )); then
+        # december
+        month_boundary_day_of_year=335
+        month=12
+    else
+        bail "invalid julian day! Must be 1-365"
+    fi
+
+    # determine the day (1 added to account for the first day of the month always being the 1st)
+    day=$(( input_day_of_year - month_boundary_day_of_year + 1 ))
+    printf "%02d-%02d" $month $day
 }
 
 function days_between(){
@@ -434,18 +580,18 @@ function days_between(){
     local start_date stop_date
     local start_date_array stop_date_array
     local start_year start_month start_day stop_year stop_month stop_day
-    local start_julian_day stop_julian_day
+    local start_day_of_year stop_day_of_year
     local total_days
     start_date=$1
     stop_date=$2
 
     # make sure we got arguments
     if ! is_defined $start_date || ! is_defined $stop_date; then
-        bail "days_between: requires both a start_date (first positional arg) and stop_date (second positional arg)!"
+        bail "requires both a start_date (first positional arg) and stop_date (second positional arg)!"
     fi
     # make sure we have the right format -> YYYY-MM-DD
     if ! [[ $start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || ! [[ $stop_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-        bail "days_between: the given dates must be given in the following format YYYY-MM-DD"    
+        bail "the given dates must be given in the following format YYYY-MM-DD"    
     fi
 
     # parse dates by splitting on '-' and pulling necessary fields
@@ -462,7 +608,7 @@ function days_between(){
     if (( start_year > stop_year )) || 
        (( start_year == stop_year && start_month > stop_month )) || 
        (( start_year == stop_year && start_month == stop_month && start_day > stop_day )) ; then
-        bail "days_between: the given start_date, $start_date, is after the given stop_date, $stop_date!"
+        bail "the given start_date, $start_date, is after the given stop_date, $stop_date!"
     fi
 
     # bail if any non-valid days given
@@ -471,14 +617,14 @@ function days_between(){
        (( start_day   < 1  || stop_day   < 1  )) ||         # days   < 1
        (( start_day > $( days_in_month $start_month ) )) || # days outside valid days for given month
        (( stop_day  > $( days_in_month $stop_month  ) )); then
-        bail "days_between: invalid date!"
+        bail "invalid date!"
     fi
 
     # convert the given month/day combos into day of year (i.e. December 30 = day 364 ) 
-    start_julian_day=$( convert_to_julian_day $start_month $start_day )
-    stop_julian_day=$( convert_to_julian_day $stop_month $stop_day )
+    start_day_of_year=$( conv_month_day_to_day_of_year $start_month $start_day )
+    stop_day_of_year=$( conv_month_day_to_day_of_year $stop_month $stop_day )
 
     # calculate total days and output (1 is added because we include the stop day)
-    total_days=$(( ( stop_year - start_year )*365 + ( stop_julian_day - start_julian_day ) + 1 ))
+    total_days=$(( ( stop_year - start_year )*365 + ( stop_day_of_year - start_day_of_year ) + 1 ))
     echo $total_days
 }
