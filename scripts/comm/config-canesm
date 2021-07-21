@@ -115,9 +115,9 @@ function get_and_config_agcm_namelists(){
     local nl_file
     local nl_file_path
     local storage_dir
-    local _namelist_root_dir    # leading underscore to differentiate from variable in main program
-    _namelist_root_dir=${1}
-    storage_dir=${_namelist_root_dir}/AGCM
+    local _namelist_storage_dir    # leading underscore to differentiate from variable in main program
+    _namelist_storage_dir=${1}
+    storage_dir=${_namelist_storage_dir}/AGCM
 
     # get namelists
     namelists_to_extract="modl.dat INLINE_DIAG_NL PHYS_PARM RF_RTP"
@@ -297,9 +297,9 @@ function get_and_config_nemo_namelists(){
     local nl_file
     local nl_file_path
     local storage_dir
-    local _namelist_root_dir    # leading underscore to differentiate from variable in main program
-    _namelist_root_dir=${1}
-    storage_dir=${_namelist_root_dir}/OCEAN/${nemo_config}/EXP00
+    local _namelist_storage_dir    # leading underscore to differentiate from variable in main program
+    _namelist_storage_dir=${1}
+    storage_dir=${_namelist_storage_dir}/OCEAN/${nemo_config}/EXP00
 
     # determine namelists to grab
     #   - Note: it is possible we could just take all namelists in the given nemo_config directory
@@ -378,9 +378,9 @@ function get_and_config_coupler_namelists(){
     local nl_file
     local nl_file_path
     local storage_dir
-    local _namelist_root_dir    # leading underscore to differentiate from variable in main program
-    _namelist_root_dir=${1}
-    storage_dir=${_namelist_root_dir}/COUPLER
+    local _namelist_storage_dir    # leading underscore to differentiate from variable in main program
+    _namelist_storage_dir=${1}
+    storage_dir=${_namelist_storage_dir}/COUPLER
     namelists_to_extract="nl_coupler_par"
 
     # get namelists
@@ -582,25 +582,28 @@ get_platform_config $CANESM_SRC_ROOT $PLATFORM $COMPILER
 # Note: it would be great if these functions didn't need to rely on the 
 #   environment, but unfortunately, many of the variables come from sourcing
 #   canesm.cfg. Once we refactor the configuration system we can improve this
-namelist_root_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
+namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
+mkdir namelists
+pushd namelists >> /dev/null
 case $config in
     "ESM") 
-        get_and_config_agcm_namelists $namelist_root_dir
-        get_and_config_nemo_namelists $namelist_root_dir
-        get_and_config_coupler_namelists $namelist_root_dir
+        get_and_config_agcm_namelists $namelist_storage_dir
+        get_and_config_nemo_namelists $namelist_storage_dir
+        get_and_config_coupler_namelists $namelist_storage_dir
         ;;
     "AMIP")
-        get_and_config_agcm_namelists $namelist_root_dir
-        get_and_config_coupler_namelists $namelist_root_dir
+        get_and_config_agcm_namelists $namelist_storage_dir
+        get_and_config_coupler_namelists $namelist_storage_dir
         ;;
     "OMIP")
-        get_and_config_nemo_namelists $namelist_root_dir
+        get_and_config_nemo_namelists $namelist_storage_dir
         ;;
 esac
+popd
 
 # generate cpp files (ESM/AMIP only)
 if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
-    generate_cpp_files $cppdefs_file $cppdefs_diag modl.dat
+    generate_cpp_files $cppdefs_file $cppdefs_diag namelists/modl.dat
 fi
 
 # determine start/stop date for the first executed chunk and update counters
@@ -609,9 +612,10 @@ chunk_stop_date=$(get_chunk_stop_date $chunk_start_date $months_run)
 
 # update counters for necessary components (functions come from CanESM_shell_functions.sh)
 if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
-    update_agcm_counters start_date=$chunk_start_date stop_date=$chunk_stop_date agcm_timestep=$delt namelist_file=modl.dat
-    update_coupler_counters start_date=$chunk_start_date stop_date=$chunk_stop_date namelist_file=nl_coupler_par
+    update_agcm_counters start_date=$chunk_start_date stop_date=$chunk_stop_date agcm_timestep=$delt namelist_file=namelists/modl.dat
+    update_coupler_counters start_date=$chunk_start_date stop_date=$chunk_stop_date namelist_file=namelists/nl_coupler_par
 fi
 if [[ "$config" == "ESM" || "$config" == "OMIP" ]]; then
-    update_nemo_counters start_date=$chunk_start_date stop_date=$chunk_stop_date nemo_timestep=$nemo_rn_rdt namelist_file=namelist
+    update_nemo_counters start_date=$chunk_start_date stop_date=$chunk_stop_date nemo_timestep=$nemo_rn_rdt namelist_file=namelists/namelist
 fi
+popd
