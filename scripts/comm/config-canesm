@@ -245,13 +245,13 @@ function config_nemo_namelist(){
     ln_rnf_emp=${nemo_ln_rnf_emp:=.true.}
     ln_tsd_init=${nemo_ln_tsd_init:=.true.}
     nn_fsbc=${nemo_nn_fsbc:=3}
-    nn_closea=${nemo_nn_close:=0}
+    nn_closea=${nemo_nn_closea:=0}
     nn_msh=${nemo_nn_msh:=0}
     ln_diaptr=${nemo_ln_diaptr:=.false.}
     ln_diaznl=${nemo_ln_diaznl:=.true.}
     nn_fwri=${nemo_nn_fwri:=15}
-    mod_nl namelist jpni jpnj jpnij rn_rdt cn_exp ln_rstart nn_rstctl cn_ocerst_in \
-            cn_ocerst_out ln_ctl nn_print nn_ice ln_rnf ln_rnf_emp ln_tsd_init nn_fsbc \
+    mod_nl namelist jpni jpnj jpnij rn_rdt _char_cn_exp ln_rstart nn_rstctl _char_cn_ocerst_in \
+            _char_cn_ocerst_out ln_ctl nn_print nn_ice ln_rnf ln_rnf_emp ln_tsd_init nn_fsbc \
             nn_closea nn_msh ln_diaptr ln_diaznl nn_fwri
 
     # FAFMIP namelist values
@@ -270,6 +270,7 @@ function config_nemo_namelist(){
     # Interannual forcing consideration 
     if [[ $nemo_forcing == "bulk_iaf" ]]; then
         # TO DO: look at how nemo_forcing gets set in sequencing
+        # DO THESE VARS NEED TO BE SET WITH _CHAR_?
     	local sn_wndi=" 'uwnd10m'     ,         6         , 'U_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Uwnd' "
 	    local sn_wndj=" 'vwnd10m'     ,         6         , 'V_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Vwnd' "
 	    local sn_qsr="  'qsw'         ,        24         , 'SWDN_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
@@ -526,7 +527,7 @@ get_platform_config $CANESM_SRC_ROOT $PLATFORM $COMPILER
 #   environment, but unfortunately, many of the variables come from sourcing
 #   canesm.cfg. Once we refactor the configuration system we can improve this
 namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
-mkdir namelists
+mkdir -p namelists
 pushd namelists >> /dev/null
 case $config in
     "ESM") 

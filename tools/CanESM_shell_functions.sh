@@ -173,6 +173,7 @@ function update_nemo_counters(){
     local start_year start_month
     local remainder
     local ref_stop_date
+    local start_iterate
     for arg in "$@"; do
         case $arg in
             *=*)
@@ -215,19 +216,19 @@ function update_nemo_counters(){
 
     # determine the reference step number (initial step counter)
     if [[ $ref_date == $start_date ]]; then
-        # start counter from 1
-        timesteps_between_ref_start=1
+        timesteps_between_ref_start=0
     else
         # increment start_date by negative one to get a stop date that can be used to determing the 
         #   reference counter (this is necessary as stop dates are assumed to include the final day)
         ref_stop_date=$( increment_day $start_date -1 )
         timesteps_between_ref_start=$( calc_steps_between $ref_date $ref_stop_date $nemo_timestep )
     fi
+    start_iterate=$(( 1 + timesteps_between_ref_start ))
 
     # set nemo specific vars
     nn_no=$job_no
-    nn_it000=$timesteps_between_ref_start # initial iterate
-    nn_itend=$(( timesteps_between_ref_start + timesteps_between_start_stop ))
+    nn_it000=$start_iterate
+    nn_itend=$(( start_iterate + timesteps_between_start_stop - 1 )) # minus 1 to account for inclusion of first step
     if [[ $restart_freq == "set_to_total_step_count" ]]; then
         nn_stock=$timesteps_between_start_stop
     else
@@ -337,6 +338,7 @@ function update_agcm_counters(){
     local timesteps_between_ref_start
     local remainder
     local ref_stop_date
+    local start_iterate
     for arg in "$@"; do
         case $arg in
             *=*)
@@ -375,18 +377,18 @@ function update_agcm_counters(){
 
     # determine the reference step number (initial step counter)
     if [[ $ref_date == $start_date ]]; then
-        # start counter from 1
-        timesteps_between_ref_start=1
+        timesteps_between_ref_start=0
     else
         # increment start_date by negative one to get a stop date that can be used to determing the 
         #   reference counter (this is necessary as stop dates are assumed to include the final day)
         ref_stop_date=$( increment_day $start_date -1 )
         timesteps_between_ref_start=$( calc_steps_between $ref_date $ref_stop_date $agcm_timestep )
     fi
+    start_iterate=$(( 1 + timesteps_between_ref_start )) # this is currently pulled from the restart as 'kstart'
 
     # set agcm specific vars
-    kfinal=$(( timesteps_between_ref_start + timesteps_between_start_stop)) # final iterate - initial iterate currently
-                                                                            #   in restart
+    kfinal=$(( start_iterate + timesteps_between_start_stop - 1)) # final iterate - minus 1 to account for inclusion of first step
+
     # make namelist mods
     mod_nl ${namelist_file} kfinal
 }
