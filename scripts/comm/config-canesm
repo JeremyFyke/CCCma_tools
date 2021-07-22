@@ -179,7 +179,7 @@ function config_nemo_namelist_top(){
         # starting from restart
         ln_rsttr=.true.
     fi
-    mod_nl namelist_top ln_rsttr cn_trcrst_in cn_trcrst_out
+    mod_nl namelist_top ln_rsttr _char_cn_trcrst_in _char_cn_trcrst_out
 }
 
 function config_nemo_namelist_ice(){
@@ -187,7 +187,7 @@ function config_nemo_namelist_ice(){
     local cn_icerst_out
     cn_icerst_in=${nemo_cn_icerst_in:="restart_ice_in"}
     cn_icerst_out=${nemo_cn_icerst_out:="restart_ice"}
-    mod_nl namelist_ice cn_icerst_in cn_icerst_out
+    mod_nl namelist_ice _char_cn_icerst_in _char_cn_icerst_out
 }
 
 function config_nemo_namelist(){
