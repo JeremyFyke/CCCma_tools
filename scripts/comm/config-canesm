@@ -556,7 +556,7 @@ chunk_stop_date=$(calc_chunk_stop_date $chunk_start_date $months_run)
 # update counters for necessary components 
 if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
     update_agcm_counters start_date=$chunk_start_date stop_date=$chunk_stop_date agcm_timestep=$delt namelist_file=namelists/modl.dat
-    update_coupler_counters start_date=$chunk_start_date stop_date=$chunk_stop_date namelist_file=namelists/nl_coupler_par
+    update_coupler_counters start_date=$chunk_start_date stop_date=$chunk_stop_date namelist_file=namelists/nl_coupler_par runid=${RUNID}
 fi
 if [[ "$config" == "ESM" || "$config" == "OMIP" ]]; then
     update_nemo_counters start_date=$chunk_start_date stop_date=$chunk_stop_date nemo_timestep=$nemo_rn_rdt namelist_file=namelists/namelist
