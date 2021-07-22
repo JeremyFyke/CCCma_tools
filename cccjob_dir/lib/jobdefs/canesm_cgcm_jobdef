@@ -728,6 +728,9 @@ couplermod="00000";
  # Check to ensure that landfrac computed in coupler and restart are the same (retain behavior for p1)
  landfrac_bug=''
 
+ # Define useful/obvious location of CanESM source code
+ CANESM_SRC_ROOT=${CCRNSRC}/CanESM
+
  # --- NEMO related parameters ---
  # If use_nemo = on then the NEMO ocean will be coupled with the AGCM
  use_nemo=$use_nemo

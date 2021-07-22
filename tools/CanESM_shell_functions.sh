@@ -253,22 +253,31 @@ function update_coupler_counters(){
     local env_run_stop_year
     local env_run_stop_month
 
+    # these _also_ get updated in the namelist, but we should 
+    #   evaluate the need for them - they are redundant combinations of 
+    #   env_runid, env_start_* and env_stop_*
+    local env_model 
+    local env_start
+
     # input params
     local start_date
     local stop_date
     local namelist_file
+    local runid
 
     # worker vars
     local start_date_array stop_date_array
+    local incremented_start_date
     for arg in "$@"; do
         case $arg in
             *=*)
                 var=$(echo $arg | awk -F\= '{printf "%s",$1}')
                 val=$(echo $arg | awk -F\= '{printf "%s",$2}')
                 case $var in
-                         start_date) start_date="$val";;        # YYYY-MM-DD
-                          stop_date) stop_date="$val";;         # YYYY-MM-DD
-                      namelist_file) namelist_file="$val" ;;    # absolute path to namelist file
+                         start_date) start_date="$val"      ;; # YYYY-MM-DD
+                          stop_date) stop_date="$val"       ;; # YYYY-MM-DD
+                      namelist_file) namelist_file="$val"   ;; # absolute path to namelist file
+                              runid) runid="$val"           ;; # runid string
                                   *) bail "Invalid command line arg --> $arg <--" ;;
                 esac ;;
               *) bail "Invalid command line arg --> $arg <--" ;;
@@ -277,14 +286,28 @@ function update_coupler_counters(){
     is_defined $start_date      || bail "start_date is empty" 
     is_defined $stop_date       || bail "stop_date is empty" 
     is_defined $namelist_file   || bail "namelist_file is empty!"
+    is_defined $runid           || bail "runid is empty!"
 
+    # set start/stop date values
     start_date_array=( ${start_date//-/ } )
     stop_date_array=( ${stop_date//-/ } )
     env_run_start_year=${start_date_array[0]}
     env_run_start_month=${start_date_array[1]}
     env_run_stop_year=${stop_date_array[0]}
     env_run_stop_month=${stop_date_array[1]}
-    mod_nl $namelist_file env_run_start_year env_run_start_month env_run_stop_year env_run_stop_month
+
+    # set additional legacy variables
+    #   - need to increment start_date by a day to get 'env_start' which follows the
+    #     restart naming convention where, for example, 5549_m12 means starting from 5550-01-01
+    incremented_start_date=$( increment_day $start_date -1 )
+    incremented_start_date_array=( ${incremented_start_date//-/ } )
+    incremented_start_year=${incremented_start_date_array[0]}
+    incremented_start_month=${incremented_start_date_array[1]}
+    env_model="mc_${runid}_${env_run_start_year}_m${env_run_start_month}_"
+    env_start="mc_${runid}_${incremented_start_year}_m${incremented_start_month}_"
+
+    # make changes
+    mod_nl $namelist_file env_run_start_year env_run_start_month env_run_stop_year env_run_stop_month env_model env_start
 }
 
 function update_agcm_counters(){
@@ -628,3 +651,65 @@ function days_between(){
     total_days=$(( ( stop_year - start_year )*365 + ( stop_day_of_year - start_day_of_year ) + 1 ))
     echo $total_days
 }
+
+function calc_chunk_stop_date(){
+    set -e
+    # take in a given start date (YYYY-MM-DD) and add the given chunk time and 
+    #   create a stop day string of the same format.
+    #
+    #   TEMPORARY ASSUMPTIONS:
+    #       - start at the beginning of month
+    #       - end at the end of month
+    # 
+    #   In the future, it would be great if we can remove the above assumptions
+    local start_date
+    local chunk_time
+    local start_year start_month start_day start_date_array
+    local end_year end_month end_day
+    local full_years extra_months
+    start_date=$1
+    chunk_time=$2
+    
+    # consistency checks
+    if ! is_defined $start_date || ! is_defined $chunk_time; then
+        bail "needs both a start date and chunk time"
+    fi
+    if ! [[ $start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        bail "the given start_date must be given YYYY-MM-DD format"    
+    fi
+
+    # currently we assume that chunk_time is in months, make sure its a integer
+    if ! [[ $chunk_time =~ ^[0-9]+$ ]]; then
+        bail "the given chunk time must be an integer representing the number of months!"
+    fi
+
+    # split date
+    start_date_array=( ${start_date//-/ } )
+    start_year=${start_date_array[0]}
+    start_month=${start_date_array[1]}
+    start_day=${start_date_array[2]}
+
+    # make sure date is fine
+    if (( start_month > 12 )) || (( start_month < 1 )) ||
+       (( start_day < 1 || start_day > $( days_in_month $start_month ) )); then
+        bail "invalid start date: $start_date"
+    fi
+
+    # currently our infrastructure only allows first of the month start dates, so put in 
+    #   temporary bail condition for that until we adjust
+    if (( start_day != 1 )); then
+        bail "arbitrary start dates are currently unsupported and run must start at beginning of month!"
+    fi
+
+    # determine chunk stop time 
+    #   - minus 1 is used to account for one month just incrementing from beginning of month to end of month
+    full_years=$((   ( chunk_time - 1 ) / 12 )) 
+    extra_months=$(( ( chunk_time - 1 ) % 12 ))
+    end_year=$(( start_year + full_years ))
+    end_month=$(( start_month + extra_months ))
+    end_day=$( days_in_month $end_month )
+
+    # return
+    printf "%04d-%02d-%02d" $end_year $end_month $end_day
+}
+
