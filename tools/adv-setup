@@ -287,7 +287,7 @@ files_to_extract="  ${COMMON_CONFIG_PATH}/make_job:${WRK_DIR}/make_job_${CANESM_
                     ${COMMON_CONFIG_PATH}/tapeload_rs:${WRK_DIR}/tapeload_rs_${CANESM_RUNID}:copy \
                     ${JOBDEF_PATH}/${RUN_BASEFILE}:${WRK_DIR}/basefile_${CANESM_RUNID}:link \
                     ${COMMON_CONFIG_PATH}/compile-canesm.sh:${WRK_DIR}/compile_${CANESM_RUNID}:link \
-                    ${RUN_CONFIG_PATH}/save_restart_files:${WRK_DIR}/save_restart_files_${CANESM_RUNID}:link \
+                    ${COMMON_CONFIG_PATH}/save_restart_files:${WRK_DIR}/save_restart_files_${CANESM_RUNID}:link \
                     ${RUN_CONFIG_PATH}/canesm.cfg:${WRK_DIR}/canesm.cfg:copy \
                     ${RUN_CONFIG_PATH}/cppdefs:${WRK_DIR}/cppdir_${CANESM_RUNID}:link"
 
