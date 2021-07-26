@@ -59,40 +59,6 @@ elif [ "$HOSTIDf" = 'xc3' ] ; then
   DESTSSPATH=`echo $RUNPATH | sed -e 's/\/hall3\/work\//\/hall3\/sitestore\//'`
  fi
  trgetfe='eccc-ppp3'
-elif [ "$HOSTIDf" = 'xc2' ] ; then
- if [ -n "$DESTSSPATH" ] ; then
-  HALL=`echo $DESTSSPATH | sed -e 's/^.*\/hall/hall/' | sed -e 's/\/.*$//'`
-  SiTeStOr=`echo $DESTSSPATH | sed -e 's/^.*\/sitestore\/.*$/sitestore/'`
-  SiTeStOr=${SiTeStOr:-'fake'}
-  if [ "$SiTeStOr" != 'sitestore' -o "$HALL" != 'hall2' ] ; then
-   echo " tfrstup - Invalid setting of DESTSSPATH=$DESTSSPATH !"  
-   touch haltit
-   echo " tfrstup - Invalid setting of DESTSSPATH=$DESTSSPATH !" >> haltit
-   abort='abort'
-   exit 1
-  fi
- else
-  # DESTSSPATH=`echo $RUNPATH_USER | sed -e 's/\/hall2\/work\//\/hall2\/sitestore\//'`
-  DESTSSPATH=`echo $RUNPATH | sed -e 's/\/hall2\/work\//\/hall2\/sitestore\//'`
- fi
- trgetfe='eccc-ppp2'
-elif [ "$HOSTIDf" = 'xc1' ] ; then
- if [ -n "$DESTSSPATH" ] ; then
-  HALL=`echo $DESTSSPATH | sed -e 's/^.*\/hall/hall/' | sed -e 's/\/.*$//'`
-  SiTeStOr=`echo $DESTSSPATH | sed -e 's/^.*\/sitestore\/.*$/sitestore/'`
-  SiTeStOr=${SiTeStOr:-'fake'}
-  if [ "$SiTeStOr" != 'sitestore' -o "$HALL" != 'hall1' ] ; then
-   echo " tfrstup - Invalid setting of DESTSSPATH=$DESTSSPATH !"  
-   touch haltit
-   echo " tfrstup - Invalid setting of DESTSSPATH=$DESTSSPATH !" >> haltit
-   abort='abort'
-   exit 1
-  fi
- else
-  # DESTSSPATH=`echo $RUNPATH_USER | sed -e 's/\/hall1\/work\//\/hall1\/sitestore\//'`
-  DESTSSPATH=`echo $RUNPATH | sed -e 's/\/hall1\/work\//\/hall1\/sitestore\//'`
- fi
- trgetfe='eccc-ppp1'
 else
  echo " tfrstup - Sorry local $HOSTID host is not supported for this task"
  touch haltit
