@@ -41,6 +41,24 @@ function is_directory(){
     return $exit_status
 }
 
+function pad_integer(){
+    # function to pad leading zeros
+    local integer_to_pad
+    local padded_length
+    integer_to_pad=$1
+    padded_length=$2
+    echo $(printf "%0${padded_length}d" $integer_to_pad)
+}
+
+function trim_whitespace(){
+    # function to trim off leading/trailing whitespace
+    local var
+    local trimmed_var
+    var=$1
+    trimmed_var=$( echo $var | xargs )
+    echo $trimmed_var
+}
+
 # mod_nl is used to change namelist values
 function mod_nl(){
   # Modify a text file containing namelists
