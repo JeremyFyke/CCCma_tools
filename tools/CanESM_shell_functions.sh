@@ -223,6 +223,10 @@ function update_nemo_counters(){
     ! is_defined $restart_freq  && restart_freq="set_to_total_step_count"   # make restart be output at final step count
     ! is_defined $output_freq   && output_freq="set_to_total_step_count"    # output at final step count
 
+    if ! [[ $nemo_timestep =~ ^[1-9]+[0-9]*$ ]]; then
+        bail "nemo_timestep must be an integer with no leading zeros (in seconds)!"
+    fi
+
     # make sure timestep divides cleanly into 1 day
     remainder=$(( (3600*24) % nemo_timestep ))
     if (( remainder != 0 )); then
@@ -382,6 +386,11 @@ function update_agcm_counters(){
     # set optional vars
     if ! is_defined $ref_date; then
         ref_date="0001-01-01" # counters will be set from the very beginning of the calendar
+    fi
+
+    # make sure the timestep is an integer
+    if ! [[ $agcm_timestep =~ ^[1-9]+[0-9]*$ ]]; then
+        bail "agcm_timestep must be an integer with no leading zeros (in seconds)!"
     fi
 
     # make sure timestep divides cleanly into 1 day
