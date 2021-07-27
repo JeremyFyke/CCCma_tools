@@ -72,80 +72,133 @@ function trim_whitespace(){
     echo $trimmed_var
 }
 
-# mod_nl is used to change namelist values
+function is_in_namelist(){
+    # boolean check to see if variable definition is present in
+    # namelist file or not
+    set -e
+    local var
+    local namelist_file
+    local exit_status
+    var=$1
+    namelist_file=$2
+
+    # begin by assuming variable is present (0 exit status)
+    exit_status=0
+
+    # perform silent grep to check for variable, flipping to non-zero exit status if not present
+    #   - regex explanation:
+    #       ^   => beginning of line
+    #       \s* => 0+ whitespace characters (used on both sides of the given variable)
+    grep -Eq "^\s*${var}\s*=" $namelist_file || exit_status=1
+    return $exit_status
+}
+
+function get_namelist_var(){
+    # extract namelist variable from the given namelist file
+    set -e
+    local var
+    local var_value
+    local definition_statement
+    local namelist_file
+    var=$1
+    namelist_file=$2
+
+    # first check if variable is in the file
+    if ! is_in_namelist $var $namelist_file; then
+        bail "$var is not present in $namelist_file!"
+    fi
+
+    # variable present - get definition statement
+    #   - regex explanation
+    #       ^   => beginning of line
+    #       \s* => 0+ whitespace characters (used to bound variable and equal sign)
+    #       \S+ => 1+ NON-whitespace characters (should be the value)
+    definition_statement=$( grep -oE "^\s*${var}\s*=\s*\S+" $namelist_file )
+
+    # trim off "var ="
+    var_value=${definition_statement##*=}
+
+    # trim off any remaining leading/trailing whitespace
+    var_value=$( trim_whitespace $var_value )
+
+    # remove trailing comma if present and send output
+    var_value=$( echo $var_value | sed 's/,$//g' )
+    echo $var_value 
+}
+
 function mod_nl(){
-  # Modify a text file containing namelists
-  # Each variable definition in this input namelist file must be on a line by itself
-  # and be the of the form var =.* which will be replaced with var = value
-  #
-  # Usage: mod_nl namelist_file_in var1 [var2 ...]
-  #   namelist_file_in  ...is an existing text file containing the namelists
-  #   var1 var2 ...     ...names of variables to be changed
-  #
-  set -e
-  local namelist_file
-  local sed_script
-  local var
-  local val
-  local ischar
-  local variable_substitution_command
-  local tmp_string
-  is_defined $1 || bail "mod_nl requires a namelist file as the first arg"
-  is_defined $1 || bail "mod_nl requires at least 1 variable name on the command line"
-  namelist_file=$1
-  is_file $namelist_file || bail "mod_nl input namelist file --> $namelist_file <-- is missing"
-  shift
+    # Modify a text file containing namelists
+    # Each variable definition in this input namelist file must be on a line by itself
+    # and be the of the form var =.* which will be replaced with var = value
+    #
+    # Usage: mod_nl namelist_file_in var1 [var2 ...]
+    #   namelist_file_in  ...is an existing text file containing the namelists
+    #   var1 var2 ...     ...names of variables to be changed
+    #
+    set -e
+    local namelist_file
+    local sed_script
+    local var
+    local val
+    local ischar
+    local variable_substitution_command
+    local tmp_string
+    is_defined $1 || bail "mod_nl requires a namelist file as the first arg"
+    is_defined $1 || bail "mod_nl requires at least 1 variable name on the command line"
+    namelist_file=$1
+    is_file $namelist_file || bail "mod_nl input namelist file --> $namelist_file <-- is missing"
+    shift
 
-  # Create a backup copy of the input namelist file, overwriting any existing backup
-  cp -f $namelist_file ${namelist_file}.bak
+    # Create a backup copy of the input namelist file, overwriting any existing backup
+    cp -f $namelist_file ${namelist_file}.bak
 
-  # Write a sed script to make the requested substitutions
-  sed_script=mod_nl_cmd
-  rm -f $sed_script
-  touch $sed_script
-  for var in $*; do
-    ischar=0
-    # Any variable name beginning with _char_ is assumed to contain a string value
-    # The leading _char_ prefix is removed from this name before further processing
-    if [ x$(echo $var|sed -n '/^ *_char_/p') != x ]; then
-      ischar=1
-      var=$(echo $var|sed 's/^_char_//')
-    fi
-    eval val=\$$var
-    if [ -z "$val" ]; then
-      # If this variable is not defined then issue a warning and continue
-      echo "mod_nl: $var is not defined"
-      continue
-    fi
-    if [ $ischar -eq 1 ]; then
-      # This is a character variable that needs to be quoted
-      variable_substitution_command='s/^ *'$var' *=.*/'"  ${var} = \"$val\""'/'
-    else
-      variable_substitution_command='s/^ *'$var' *=.*/'"  ${var} = $val"'/'
-    fi
-    # Add this command to the file
-    # Note, the quotes are required to preserve white space
-    echo "$variable_substitution_command" >> $sed_script
+    # Write a sed script to make the requested substitutions
+    sed_script=mod_nl_cmd
+    rm -f $sed_script
+    touch $sed_script
+    for var in $*; do
+      ischar=0
+      # Any variable name beginning with _char_ is assumed to contain a string value
+      # The leading _char_ prefix is removed from this name before further processing
+      if [ x$(echo $var|sed -n '/^ *_char_/p') != x ]; then
+        ischar=1
+        var=$(echo $var|sed 's/^_char_//')
+      fi
+      eval val=\$$var
+      if [ -z "$val" ]; then
+        # If this variable is not defined then issue a warning and continue
+        echo "mod_nl: $var is not defined"
+        continue
+      fi
+      if [ $ischar -eq 1 ]; then
+        # This is a character variable that needs to be quoted
+        variable_substitution_command='s/^ *'$var' *=.*/'"  ${var} = \"$val\""'/'
+      else
+        variable_substitution_command='s/^ *'$var' *=.*/'"  ${var} = $val"'/'
+      fi
+      # Add this command to the file
+      # Note, the quotes are required to preserve white space
+      echo "$variable_substitution_command" >> $sed_script
 
-    tmp_string=$(grep '^ *'$var' *=' $namelist_file | sed 's/ *//g')
-    if [ "x$tmp_string" = "x" ]; then
-      # This variable does not appear in the namelist file
-      # Insert a line with a definition for var that will get modified below
-      sed '1 a\
-  '$var' = 0' $namelist_file > add_nl_var_$$
-      mv add_nl_var_$$ $namelist_file
-      echo "${namelist_file}: ADDED $var = $val"
-    else
-      # Echo the changes to stdout (useful for debugging runs)
-      echo "${namelist_file}: RESET $var = $val"
-    fi
-  done
+      tmp_string=$(grep '^ *'$var' *=' $namelist_file | sed 's/ *//g')
+      if [ "x$tmp_string" = "x" ]; then
+        # This variable does not appear in the namelist file
+        # Insert a line with a definition for var that will get modified below
+        sed '1 a\
+    '$var' = 0' $namelist_file > add_nl_var_$$
+        mv add_nl_var_$$ $namelist_file
+        echo "${namelist_file}: ADDED $var = $val"
+      else
+        # Echo the changes to stdout (useful for debugging runs)
+        echo "${namelist_file}: RESET $var = $val"
+      fi
+    done
 
-  # Make the substitutions in situ, overwriting the input file
-  sed -f $sed_script $namelist_file > mod_nl_tmp_$$
-  mv mod_nl_tmp_$$ $namelist_file
-  rm $sed_script
-  rm ${namelist_file}.bak
+    # Make the substitutions in situ, overwriting the input file
+    sed -f $sed_script $namelist_file > mod_nl_tmp_$$
+    mv mod_nl_tmp_$$ $namelist_file
+    rm $sed_script
+    rm ${namelist_file}.bak
 }
 
 function days_in_month() {
