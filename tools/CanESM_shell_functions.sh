@@ -29,6 +29,19 @@ function is_file(){
     fi
     return $exit_status
 }
+function is_zero_size(){
+    local obj
+    local exit_status
+    obj=$1
+    if [[ -s "$obj" ]]; then
+        # file ISN'T zero size - use non-zero exit status
+        exit_status=1
+    else
+        # file IS zero size - use zero exit status
+        exit_status=0
+    fi
+    return $exit_status
+}
 function is_directory(){
     local obj
     local exit_status
