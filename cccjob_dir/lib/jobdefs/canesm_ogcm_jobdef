@@ -283,6 +283,7 @@
       iaf_year_offset=1947
       iaf_loop_year=2009
 
+ nemo_namelists=""
 
  # These variables are set when the job string is created
    previous_year=NotSet

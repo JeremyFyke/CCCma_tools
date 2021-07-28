@@ -116,11 +116,16 @@ function get_and_config_agcm_namelists(){
     local nl_file_path
     local storage_dir
     local _namelist_storage_dir    # leading underscore to differentiate from variable in main program
+
+    # unpack first arg as the storage directory, then shift arguments and capture the remaining as the namelists we want
     _namelist_storage_dir=${1}
+    shift
+    namelists_to_extract="$@"
+    ! is_defined ${_namelist_storage_dir} || bail "storage_dir=/path/to/dir is required!"
+    ! is_defined ${namelists_to_extract}  || bail "namelists='nl1 nl2 nl3' is required!"
     storage_dir=${_namelist_storage_dir}/AGCM
 
     # get namelists
-    namelists_to_extract="modl.dat INLINE_DIAG_NL PHYS_PARM RF_RTP"
     for nl_file in $namelists_to_extract; do
         # skip if file is already present, to avoid overwritting user settings
         if is_file $nl_file; then
@@ -138,14 +143,15 @@ function get_and_config_agcm_namelists(){
         fi
 
         if ! is_file $nl_file_path; then
-            bail "Failed to extract $nl_file_path for the AGCM! File doesn't exist"
+            bail "Failed to extract $nl_file_path for the AGCM! File doesn't exist?"
         else
             cp $nl_file_path $nl_file
         fi
     done
 
     # configure namelists
-    #   - Add more configuration functions if necessary
+    #   - Add more configuration functions if necessary, or we can programatically determine what config 
+    #     functions need to be called
     config_agcm_modl_dat
     config_agcm_RF_RTP
 }
@@ -300,23 +306,11 @@ function get_and_config_nemo_namelists(){
     local storage_dir
     local _namelist_storage_dir    # leading underscore to differentiate from variable in main program
     _namelist_storage_dir=${1}
+    shift
+    namelists_to_extract="$@"
+    ! is_defined ${_namelist_storage_dir} || bail "storage_dir=/path/to/dir is required!"
+    ! is_defined ${namelists_to_extract}  || bail "namelists='nl1 nl2 nl3' is required!"
     storage_dir=${_namelist_storage_dir}/OCEAN/${nemo_config}/EXP00
-
-    # determine namelists to grab
-    #   - Note: it is possible we could just take all namelists in the given nemo_config directory
-    namelists_to_extract="namelist namelist_ice"
-    if [[ $nemo_trc == "on" ]] || [[ $nemo_carbon == "on" ]] || [[ $nemo_cfc == "on" ]]; then 
-        namelists_to_extract="${namelists_to_extract} namelist_top"
-    fi
-    if [[ $nemo_carbon == "on" ]]; then
-        namelists_to_extract="${namelists_to_extract} namelist_pisces"
-        [[ $nemo_config == *_CMOC* ]] &&  namelists_to_extract="${namelists_to_extract} namelist_cmoc"
-    fi
-    if [[ $nemo_cfc == "on" ]]; then
-        # add general cfc namelist
-        namelists_to_extract="${namelists_to_extract} namelist_cfc"
-        # note we will override which namelist_top* is extracted below
-    fi
 
     # get namelists
     for nl_file in $namelists_to_extract; do 
@@ -341,7 +335,8 @@ function get_and_config_nemo_namelists(){
     done
 
     # configure namelists
-    #   - Add more configuration functions if necessary
+    #   - Add more configuration functions if necessary, or we can programatically call
+    #     config* functions
     config_nemo_namelist
     config_nemo_namelist_ice
     [[ $namelists_to_extract == *namelist_top* ]]       && config_nemo_namelist_top
@@ -381,8 +376,11 @@ function get_and_config_coupler_namelists(){
     local storage_dir
     local _namelist_storage_dir    # leading underscore to differentiate from variable in main program
     _namelist_storage_dir=${1}
+    shift
+    namelists_to_extract="$@"
+    ! is_defined ${_namelist_storage_dir} || bail "storage_dir=/path/to/dir is required!"
+    ! is_defined ${namelists_to_extract}  || bail "namelists='nl1 nl2 nl3' is required!"
     storage_dir=${_namelist_storage_dir}/COUPLER
-    namelists_to_extract="nl_coupler_par"
 
     # get namelists
     for nl_file in $namelists_to_extract; do
@@ -531,16 +529,16 @@ mkdir -p namelists
 pushd namelists >> /dev/null
 case $config in
     "ESM") 
-        get_and_config_agcm_namelists $namelist_storage_dir
-        get_and_config_nemo_namelists $namelist_storage_dir
-        get_and_config_coupler_namelists $namelist_storage_dir
+        get_and_config_agcm_namelists $namelist_storage_dir $agcm_namelists
+        get_and_config_nemo_namelists $namelist_storage_dir $nemo_namelists
+        get_and_config_coupler_namelists $namelist_storage_dir $coupler_namelists
         ;;
     "AMIP")
-        get_and_config_agcm_namelists $namelist_storage_dir
-        get_and_config_coupler_namelists $namelist_storage_dir
+        get_and_config_agcm_namelists $namelist_storage_dir $agcm_namelists
+        get_and_config_coupler_namelists $namelist_storage_dir $coupler_namelists
         ;;
     "OMIP")
-        get_and_config_nemo_namelists $namelist_storage_dir
+        get_and_config_nemo_namelists $namelist_storage_dir $nemo_namelists
         ;;
 esac
 popd
