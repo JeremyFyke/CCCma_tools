@@ -828,6 +828,10 @@ couplermod="00000";
  #   nemo_nn_ice = 2 mean LIM2
  nemo_nn_ice=2
 
+ # namelist lists
+ agcm_namelists=""
+ coupler_namelists=""
+
  # These variables are set when the job string is created
    previous_year=NotSet
   previous_month=NotSet
