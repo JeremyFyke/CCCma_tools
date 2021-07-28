@@ -727,6 +727,10 @@ couplermod="00000";
  # Define useful/obvious location of CanESM source code
  CANESM_SRC_ROOT=${CCRNSRC}/CanESM
 
+ # files to bundle in the restart file
+ agcm_restart_identifier="agcmrs"
+ agcm_restart_files="OLDRS OLDTS GCM modl.dat INLINE_DIAG_NL PHYS_PARM RF_RTP"
+
  # --- NEMO related parameters ---
  # If use_nemo = on then the NEMO ocean will be coupled with the AGCM
  use_nemo=$use_nemo
