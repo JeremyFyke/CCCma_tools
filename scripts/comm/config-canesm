@@ -121,8 +121,8 @@ function get_and_config_agcm_namelists(){
     _namelist_storage_dir=${1}
     shift
     namelists_to_extract="$@"
-    ! is_defined ${_namelist_storage_dir} || bail "storage_dir=/path/to/dir is required!"
-    ! is_defined ${namelists_to_extract}  || bail "namelists='nl1 nl2 nl3' is required!"
+    ! is_defined ${_namelist_storage_dir} && bail "The first argument must define the namelist storage directory!"
+    ! is_defined ${namelists_to_extract}  && bail "After the first argument, you must provide a space delimited list of namelists!"
     storage_dir=${_namelist_storage_dir}/AGCM
 
     # get namelists
@@ -308,8 +308,8 @@ function get_and_config_nemo_namelists(){
     _namelist_storage_dir=${1}
     shift
     namelists_to_extract="$@"
-    ! is_defined ${_namelist_storage_dir} || bail "storage_dir=/path/to/dir is required!"
-    ! is_defined ${namelists_to_extract}  || bail "namelists='nl1 nl2 nl3' is required!"
+    ! is_defined ${_namelist_storage_dir} && bail "The first argument must define the namelist storage directory!"
+    ! is_defined ${namelists_to_extract}  && bail "After the first argument, you must provide a space delimited list of namelists!"
     storage_dir=${_namelist_storage_dir}/OCEAN/${nemo_config}/EXP00
 
     # get namelists
@@ -378,8 +378,8 @@ function get_and_config_coupler_namelists(){
     _namelist_storage_dir=${1}
     shift
     namelists_to_extract="$@"
-    ! is_defined ${_namelist_storage_dir} || bail "storage_dir=/path/to/dir is required!"
-    ! is_defined ${namelists_to_extract}  || bail "namelists='nl1 nl2 nl3' is required!"
+    ! is_defined ${_namelist_storage_dir} && bail "The first argument must define the namelist storage directory!"
+    ! is_defined ${namelists_to_extract}  && bail "After the first argument, you must provide a space delimited list of namelists!"
     storage_dir=${_namelist_storage_dir}/COUPLER
 
     # get namelists
