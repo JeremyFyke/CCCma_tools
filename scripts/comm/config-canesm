@@ -548,7 +548,10 @@ case $config in
         get_and_config_nemo_namelists $namelist_storage_dir $nemo_namelists
         ;;
 esac
-popd
+popd >> /dev/null
+echo ""
+echo "Configured run namelists and stored in config/namelists! See $(basename $mod_nl_log_file) for configuration modifications."
+echo ""
 
 # generate cpp files (ESM/AMIP only)
 if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
@@ -560,6 +563,9 @@ chunk_start_date=$(conv_start_time $start_time)
 chunk_stop_date=$(calc_chunk_stop_date $chunk_start_date $months_run)
 
 # update counters for necessary components 
+echo ""
+echo "Updating model counters for first chunk of the run!"
+echo ""
 if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
     update_agcm_counters start_date=$chunk_start_date stop_date=$chunk_stop_date agcm_timestep=$delt namelist_file=namelists/modl.dat
     update_coupler_counters start_date=$chunk_start_date stop_date=$chunk_stop_date namelist_file=namelists/nl_coupler_par runid=${RUNID}
@@ -567,4 +573,4 @@ fi
 if [[ "$config" == "ESM" || "$config" == "OMIP" ]]; then
     update_nemo_counters start_date=$chunk_start_date stop_date=$chunk_stop_date nemo_timestep=$nemo_rn_rdt namelist_file=namelists/namelist
 fi
-popd
+popd >> /dev/null
