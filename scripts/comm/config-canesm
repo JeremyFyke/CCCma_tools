@@ -10,7 +10,6 @@ set -e
 #   - runtime/compilation environment files
 #
 # Functions are defined at the top. See code below MAIN PROGRAM for how they are called
-# TODO: check what mod_nl does with an empty, but defined variable
 
 THIS_SCRIPT_PATH=$(type $0|awk '{print $3}') # pathname of this script
 THIS_SCRIPT_NAME=$(basename $THIS_SCRIPT_PATH)
@@ -96,7 +95,7 @@ function config_agcm_modl_dat(){
                     icsw            \
                     iclw            \
                     ishf            \
-                    isst        
+                    isst >> ${mod_nl_log_file} 2>&1
 }
 
 function config_agcm_RF_RTP(){
@@ -105,7 +104,7 @@ function config_agcm_RF_RTP(){
     rf_scenario=$RF_SCENARIO
     mod_nl RF_RTP   rf_scenario \
                     trop_idx \
-                    start_year_r
+                    start_year_r >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_agcm_namelists(){
@@ -160,13 +159,13 @@ function config_nemo_namelist_pisces(){
     local ln_co2int
     ln_c14int=${nemo_ln_c14int:=.false.}
     ln_co2int=${nemo_ln_co2int:=.false.}
-    mod_nl namelist_pisces ln_c14int ln_co2int
+    mod_nl namelist_pisces ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
 }
 
 function config_nemo_namelist_cfc(){
     local offset_cfc_year
     offset_cfc_year=${nemo_offset_cfc_year:=0}
-    mod_nl namelist_cfc offset_cfc_year
+    mod_nl namelist_cfc offset_cfc_year >> ${mod_nl_log_file} 2>&1
 }
 
 function config_nemo_namelist_top(){
@@ -184,7 +183,7 @@ function config_nemo_namelist_top(){
         # starting from restart
         ln_rsttr=.true.
     fi
-    mod_nl namelist_top ln_rsttr _char_cn_trcrst_in _char_cn_trcrst_out
+    mod_nl namelist_top ln_rsttr _char_cn_trcrst_in _char_cn_trcrst_out >> ${mod_nl_log_file} 2>&1
 }
 
 function config_nemo_namelist_ice(){
@@ -192,7 +191,7 @@ function config_nemo_namelist_ice(){
     local cn_icerst_out
     cn_icerst_in=${nemo_cn_icerst_in:="restart_ice_in"}
     cn_icerst_out=${nemo_cn_icerst_out:="restart_ice"}
-    mod_nl namelist_ice _char_cn_icerst_in _char_cn_icerst_out
+    mod_nl namelist_ice _char_cn_icerst_in _char_cn_icerst_out >> ${mod_nl_log_file} 2>&1
 }
 
 function config_nemo_namelist(){
@@ -265,7 +264,7 @@ function config_nemo_namelist(){
     ln_clobber=${nemo_ln_clobber:=.false.}
     mod_nl namelist jpni jpnj jpnij rn_rdt _char_cn_exp ln_rstart nn_rstctl _char_cn_ocerst_in \
             _char_cn_ocerst_out ln_ctl nn_print nn_ice ln_rnf ln_rnf_emp ln_tsd_init nn_fsbc \
-            nn_closea nn_msh ln_diaptr ln_diaznl nn_fwri nn_istate ln_dimgnnn ln_mskland ln_clobber
+            nn_closea nn_msh ln_diaptr ln_diaznl nn_fwri nn_istate ln_dimgnnn ln_mskland ln_clobber >> ${mod_nl_log_file} 2>&1
 
     # FAFMIP namelist values
     if [[ $nemo_config == *_FAFMIP* ]]; then
@@ -277,7 +276,7 @@ function config_nemo_namelist(){
         ln_fafemp=${nemo_ln_fafemp:=.false.}
         ln_fafhflx=${nemo_ln_fafhflx:=.true.}
         ln_fafheat=${nemo_ln_fafheat:=.false.}
-        mod_nl namelist ln_faftau ln_fafemp ln_fafhflx ln_fafheat    
+        mod_nl namelist ln_faftau ln_fafemp ln_fafhflx ln_fafheat  >> ${mod_nl_log_file} 2>&1
     fi
 
     # Interannual forcing consideration 
@@ -295,13 +294,13 @@ function config_nemo_namelist(){
 	    local sn_tdif=" 'taudif_core' ,        24         , 'taudif'  ,   .false.    , .false. , 'yearly'  , '' , '' "
 	    local sn_rnf=" 'runoff',        -1         , 'runoff'    ,   .true.     , .false. , 'yearly'  , '', '' "
 	    local sn_cnf=" 'runoff',        -1         , 'socoeff'   ,   .true.     , .false. , 'yearly'  , '', '' "
-        mod_nl namelist sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_tdif sn_rnf sn_cnf
+        mod_nl namelist sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_tdif sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1 
     fi
 
     if [[ $nemo_carbon == "on" ]] && [[ $nemo_trans_co2 == "on" ]]; then
         local sn_rcv_co2=" 'none' , 'no' , '' , '' , '' "
         local sn_snd_co2=" 'none' , 'no' , '' , '' , '' "
-        mod_nl namelist sn_rcv_co2 sn_snd_co2
+        mod_nl namelist sn_rcv_co2 sn_snd_co2 >> ${mod_nl_log_file} 2>&1 
     fi
 }
 
@@ -373,7 +372,7 @@ function config_coupler_nl_coupler_par(){
                            _char_env_runid               \
                            couple_serial                 \
                            nlon_o                        \
-                           nlat_o
+                           nlat_o >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_coupler_namelists(){
@@ -493,6 +492,7 @@ function conv_start_time(){
 #~~~~~~~~~~~~~~~~~
 config_file=""
 call_dir=$(pwd)
+mod_nl_log_file="${call_dir}/.mod_nl_$$_change.log"
 for arg in "$@"; do
     case $arg in
         *=*)
