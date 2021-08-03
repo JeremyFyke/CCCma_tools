@@ -21,6 +21,8 @@
  gcmparm=gcmparm ; stime=3600 ; memory1=1000mb
  lopgm=lopgm; oldiag=diag4;
 
+ agcm_exec="canam.exe"
+
  # NOTE: use_NEMO must be defined in the cppdefs_file
  use_nemo=on
  use_cancpl=on
@@ -695,7 +697,7 @@ couplermod="00000";
  use_cancpl=$use_cancpl
  cancpl_ver=''
  cancpl_repo=''
- build_cpl_opts="-k xlfimp=on "
+ coupler_exec="cancpl.exe"
 
  # cpl_rs_abort_if_missing_field = .false. means that the coupler will not abort
  # when it encounters a missing field in the coupler restat file.
@@ -744,14 +746,9 @@ couplermod="00000";
  # and this executable will be accessed and use when nemo_compile = off
  # If nemo_exec is not defined then a nemo executable will be compiled using information
  # from the variables nemo_ver, nemo_repo and nemo_build_opts when nemo_compile = on
- nemo_exec=''
+ nemo_exec='nemo.exe'
  nemo_ver=''
  nemo_repo=''
- # Add or remove cpp keys when compiling nemo
- nemo_add_cpp_keys=''
- nemo_del_cpp_keys=''
- nemo_build_opts="arch=xlf_aix-cancpl refcfg=CCC_CANCPL_ORCA1_LIM cfg=CCC_CANCPL_ORCA1_LIM"
- nemo_compile=off
 
  # nemo_config identifies a particular configuration (e.g. CCC_CANCPL_ORCA1_LIM)
  nemo_config=''
