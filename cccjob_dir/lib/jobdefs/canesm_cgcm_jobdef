@@ -21,8 +21,6 @@
  gcmparm=gcmparm ; stime=3600 ; memory1=1000mb
  lopgm=lopgm; oldiag=diag4;
 
- agcm_exec="canam.exe"
-
  # NOTE: use_NEMO must be defined in the cppdefs_file
  use_nemo=on
  use_cancpl=on
@@ -45,10 +43,15 @@
  runmode=NEMO-AGCM-pi
  model_variant=p2
 
-# post-processing switch
-# with_post_processing = 1 means to post-process model output on frontend
-# with_post_processing = 0 means to run model only
+ # post-processing switch
+ # with_post_processing = 1 means to post-process model output on frontend
+ # with_post_processing = 0 means to run model only
  with_post_processing=1
+
+ # exexecutable names
+ nemo_exec='nemo.exe'
+ agcm_exec="canam.exe"
+ coupler_exec="cancpl.exe"
 
  # 6-node configuration (CanAM: 3 nodes, CanCPL - 1 node shared with AGCM, CanNEMO: 3 nodes)
  phys_node=6
@@ -59,7 +62,7 @@
  nproc_c=1
  nnode_c=1
  cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
- cmd_runp2=': -n 144 -N 36 -d 1 -cc none ./nemo.exe '
+ cmd_runp2=': -n 144 -N 36 -d 1 -cc none ./${nemo_exec}'
  cmd_runp3=' '
 
  # Number of MPI tasks
@@ -697,7 +700,6 @@ couplermod="00000";
  use_cancpl=$use_cancpl
  cancpl_ver=''
  cancpl_repo=''
- coupler_exec="cancpl.exe"
 
  # cpl_rs_abort_if_missing_field = .false. means that the coupler will not abort
  # when it encounters a missing field in the coupler restat file.
@@ -741,12 +743,6 @@ couplermod="00000";
  # execution and then read by the coupler to extract the relevant fields.
  nemo_rebuild_rsin=''
 
- # nemo_exec, nemo_ver, nemo_repo, nemo_build_opts are only used when nemo_compile = on
- # If nemo_exec is defined then a nemo executable by that name must be saved on DATAPATH
- # and this executable will be accessed and use when nemo_compile = off
- # If nemo_exec is not defined then a nemo executable will be compiled using information
- # from the variables nemo_ver, nemo_repo and nemo_build_opts when nemo_compile = on
- nemo_exec='nemo.exe'
  nemo_ver=''
  nemo_repo=''
 
