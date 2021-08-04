@@ -411,6 +411,7 @@ function update_agcm_counters(){
 
     # values that get updated
     local kfinal
+    local kstart
 
     # input params
     local start_date
@@ -426,7 +427,6 @@ function update_agcm_counters(){
     local timesteps_between_ref_start
     local remainder
     local ref_stop_date
-    local start_iterate
     for arg in "$@"; do
         case $arg in
             *=*)
@@ -477,13 +477,13 @@ function update_agcm_counters(){
         ref_stop_date=$( increment_day $start_date -1 )
         timesteps_between_ref_start=$( calc_steps_between $ref_date $ref_stop_date $agcm_timestep )
     fi
-    start_iterate=$(( 1 + timesteps_between_ref_start )) # this is currently pulled from the restart as 'kstart'
 
     # set agcm specific vars
-    kfinal=$(( start_iterate + timesteps_between_start_stop - 1)) # final iterate - minus 1 to account for inclusion of first step
+    kstart=$(( 1 + timesteps_between_ref_start ))           # start iterate
+    kfinal=$(( kstart + timesteps_between_start_stop - 1))  # final iterate - minus 1 to account for inclusion of first step
 
     # make namelist mods
-    mod_nl ${namelist_file} kfinal
+    mod_nl ${namelist_file} kfinal kstart
 }
 
 function increment_day(){
