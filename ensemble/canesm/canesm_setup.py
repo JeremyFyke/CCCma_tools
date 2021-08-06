@@ -43,7 +43,6 @@ class CanESMsetup:
     >>> esm.restart_files['runid_in'] = 'vsa_v4_01'
     >>> esm.restart_files['date_in'] = '1989_m12'
     >>> esm.tapeload = True
-    >>> esm.phys_parm['pp_rdm_num_pert'] = 10
     >>> esm.setup_job()
     >>> esm.submit_job()
     """
@@ -54,6 +53,7 @@ class CanESMsetup:
         # machine and user specifications
         self.machine = machine
         self.run_directory = run_directory  # directory where the code is installed
+        self.namelist_directory = os.path.join(run_directory, "config", "namelists")
         self.user = user  # user name used for ssh connections
         self.gateway_conn = 'sci-eccc-in.science.gc.ca'
 
@@ -67,18 +67,18 @@ class CanESMsetup:
         self.tapeload = False
         self.setup_flags = None
 
+        # lists of namelists to pull from restarts at setup
+        self.agcm_restart_namelists = []
+        self.coupler_restart_namelists = []
+        self.ocean_restart_namelists = []
+
         # dictionaries containing file-specific setup changes
         self.canesm_cfg = {}
         self.make_job = {}
-        self.phys_parm = {}
+        self.namelist_mods = {}
         self.restart_files = {}
         self.basefile = {}
-        self.inline_diag_nl = {}
-
         self.cpp_defs = {}
-
-        self.phys_parm_from_local = False
-        self.inline_from_local = False
 
         self.is_setup = False
         self.responders = [Responder(pattern=r'\*\*\* Use .* option to use .* in the local run directory. \*\*\*',
@@ -247,13 +247,19 @@ class CanESMsetup:
             self.canesm_cfg['start_rtdiag'] = f'{self.start_year}:{self.start_month}'
         self._process_file('canesm.cfg', self.canesm_cfg)
 
-    def _setup_phys_parm(self):
+    def _setup_namelist(self, filename, settings):
+        filepath = os.path.join(self.namelist_directory, filename)
+        self._process_file(filepath, settings)
 
-        self._process_file('PHYS_PARM_' + self.runid, self.phys_parm)
+    def _setup_namelists(self):
+        """
+            Execute desired namelist modifications
+        """
+        if not self.namelist_mods:
+            return
 
-    def _setup_inline_diag(self):
-
-        self._process_file('INLINE_DIAG_NL_' + self.runid, self.inline_diag_nl)
+        for namelist, modifications in self.namelist_mods.items():
+            self._setup_namelist(namelist, modifications)
 
     def _sync_runpath_file(self, filename, settings):
 
@@ -300,16 +306,26 @@ class CanESMsetup:
             return
 
         self.logger.info(self.runid + ': saving restarts...')
+
+        # if desired, add options to pull namelists from restarts
         option_str = ''
-        if self.inline_from_local:
-            option_str += ' -d'
-        if self.phys_parm_from_local:
-            option_str += ' -p'
+        if self.agcm_restart_namelists:
+            for namelist in self.agcm_restart_namelists:
+                option_str += f' -a {namelist}'
+        if self.coupler_restart_namelists:
+            for namelist in self.coupler_restart_namelists:
+                options_str += f' -c {namelist}'
+        if self.ocean_restart_namelists:
+            for namelist in self.ocean_restart_namelists:
+                options_str += f' -n {namelist}'
 
         if self.tapeload:
-            self.run_command('./tapeload_rs_' + self.runid + ' ' + self.job_str + option_str)
+            call_script = 'tapeload_rs'
         else:
-            self.run_command('./save_restart_files_' + self.runid + ' ' + self.job_str + option_str)
+            call_script = 'save_restart_files'
+
+        command = f'./{call_script}_{self.runid} {option_str} {self.jobstr}'
+        self.run_command(command)
 
     def _make_job_string(self):
         """
@@ -454,14 +470,13 @@ class CanESMsetup:
             f'code version: {canesm.__version__}\n\n'
             f'### Restart information\n'
             + "".join([f'{key}:{val}\n' for key, val in self.restart_files.items()])
-            + f'\n### PHYS_PARM changes \n'
-            + "".join([f'{key}:{val}\n' for key, val in self.phys_parm.items()])
+            + f'\n### namelist changes \n'
+            + "".join([f'{namelist}\t{key}:{val}\n' for namelist, mods in self.namelist_mods.items() 
+                        for key, val in mods.items()])
             + f'\n### canesm.cfg changes \n'
             + "".join([f'{key}:{val}\n' for key, val in self.canesm_cfg.items()])
             + f'\n### basefile changes \n'
             + "".join([f'{key}:{val}\n' for key, val in self.basefile.items()])
-            + f'\n### inline_diag_nl changes \n'
-            + "".join([f'{key}:{val}\n' for key, val in self.inline_diag_nl.items()])
             + f'\n### cpp definition changes \n'
             + "".join([f'{nkey}\t{key}:{val}\n' for nkey in self.cpp_defs
                        for key, val in self.cpp_defs[nkey].items()])
@@ -523,7 +538,7 @@ class CanESMsetup:
         """
         This method performs five main tasks
            - clone the code into the run directory (or copy from a basejob)
-           - setup the configuration files (basefile, canesm.cfg, make_job, PHYS_PARM and restart files)
+           - setup the configuration files (basefile, canesm.cfg, make_job, namelists and restart files)
            - make the job string
            - compile the code
            - save restart files
@@ -551,10 +566,9 @@ class CanESMsetup:
         self._setup_readme()
 
         # setup config files
+        #   - namelists are done after restarts because we might pull namelists from restart files
         self._setup_basefile()
         self._setup_canesm_cfg(update_rtdiag=False)
-        self._setup_phys_parm()
-        self._setup_inline_diag()
         self._setup_restart_files()
         self._setup_cpp_defs()
 
@@ -574,11 +588,8 @@ class CanESMsetup:
         # save restart files to backend
         self._save_restart_files()
 
-        # ensure PHYS_PARM options have been added to the RUNPATH version of the file.
-        if not self.phys_parm_from_local:
-            self._sync_runpath_file('PHYS_PARM', self.phys_parm)
-        if not self.inline_from_local:
-            self._sync_runpath_file('INLINE_DIAG_NL', self.inline_diag_nl)
+        # perform explicit namelist updates
+        self._setup_namelists()
 
         self.is_setup = True
         self.logger.info(self.runid + ': setup succesful for ' + self.runid)
