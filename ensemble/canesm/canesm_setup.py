@@ -53,7 +53,7 @@ class CanESMsetup:
         # machine and user specifications
         self.machine = machine
         self.run_directory = run_directory  # directory where the code is installed
-        self.namelist_directory = os.path.join(run_directory, "config", "namelists")
+        self.namelist_directory = os.path.join(run_directory, "config/namelists")
         self.user = user  # user name used for ssh connections
         self.gateway_conn = 'sci-eccc-in.science.gc.ca'
 
@@ -67,10 +67,8 @@ class CanESMsetup:
         self.tapeload = False
         self.setup_flags = None
 
-        # lists of namelists to pull from restarts at setup
-        self.agcm_restart_namelists = []
-        self.coupler_restart_namelists = []
-        self.ocean_restart_namelists = []
+        # namelists to pull from restarts at setup
+        self.namelists_to_pull_from_restarts = {}
 
         # dictionaries containing file-specific setup changes
         self.canesm_cfg = {}
@@ -309,15 +307,16 @@ class CanESMsetup:
 
         # if desired, add options to pull namelists from restarts
         option_str = ''
-        if self.agcm_restart_namelists:
-            for namelist in self.agcm_restart_namelists:
-                option_str += f' -a {namelist}'
-        if self.coupler_restart_namelists:
-            for namelist in self.coupler_restart_namelists:
-                options_str += f' -c {namelist}'
-        if self.ocean_restart_namelists:
-            for namelist in self.ocean_restart_namelists:
-                options_str += f' -n {namelist}'
+        opt_flag_dict = { "agcm" : "-a", "coupler" : "-c", "ocean" : "-n" }
+        if self.namelists_to_pull_from_restarts:
+            for component, component_namelists in self.namelists_to_pull_from_restarts.items()
+                try:
+                    opt_flag = opt_flag_dict[component]
+                    for namelist in component_namelist:
+                        opt_str += f' {opt_flag} {namelist}'
+                except KeyError:
+                    err_string = "namelist_to_pull_from_restarts expects the top level keys to be agcm/coupler/ocean!"
+                    raise KeyError("err_string")
 
         if self.tapeload:
             call_script = 'tapeload_rs'

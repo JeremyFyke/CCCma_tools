@@ -16,7 +16,6 @@ from fabric import Connection
 from typing import List, Union
 from threading import Thread
 
-
 class CanESMensemble:
     """
     A class that generates :py:class:`canesm.CanESMsetup` instances for each the ensemble members.
@@ -95,19 +94,18 @@ class CanESMensemble:
         self.setup_flags = None
 
         # machine and user specifications
-        self.machine = machine  # 'hare', 'brooks'
+        self.machine = machine              # where the ensemble will be running
         self.run_directory = run_directory  # directory where the code is cloned
-        self.user = user  # user name used for ssh connections
+        self.user = user                    # user name used for ssh connections
         self.gateway_conn = gateway_conn
 
-        self.phys_parm_from_local = False
-        self.inline_from_local = False
+        # namelists to pull from restarts at setup
+        self.namelists_to_pull_from_restarts = {}
 
         # dictionaries containing file-specific setup changes
         self.canesm_cfg = {}
-        self.phys_parm = {}
+        self.namelist_mods = {}
         self.basefile = {}
-        self.inline_diag_nl = {}
         self.cpp_defs = {}
         self.restart_options = {}
 
@@ -245,21 +243,45 @@ class CanESMensemble:
 
         # broadcast the class attributes
         for var in ['run_directory', 'tapeload', 'setup_flags', 'start_time', 'stop_time',
-                    'restart_files', 'restart_dates', 'inline_from_local', 'phys_parm_from_local', 'pp_rdm_num_pert']:
+                    'restart_files', 'restart_dates', 'namelist_to_pull_from_restart', 'pp_rdm_num_pert']:
             if type(self.__getattribute__(var)) is list:
                 if len(self.__getattribute__(var)) != self.ensemble_size:
                     raise ValueError(f'{var} is not the same length as ensemble size')
             else:
                 self.__setattr__(var, [self.__getattribute__(var)] * self.ensemble_size)
 
-        # broadcast the dictionary entries
-        for var in [self.canesm_cfg, self.basefile, self.phys_parm, self.inline_diag_nl, self.restart_options]:
+        # broadcast the dictionary entries for various file modifications (namelist handled specially)
+        for var in [self.canesm_cfg, self.basefile, self.namelist_mods, self.restart_options]:
             for key in var.keys():
                 if type(var[key]) is list:
                     if len(var[key]) != self.ensemble_size:
-                        raise ValueError(key + ' is not the same length as ensemble size')
+                        raise ValueError(f'{key} is not the same length as ensemble size')
                 else:
                     var[key] = [var[key]] * self.ensemble_size
+
+        # broadcast namelist modifications by creating a list of dictionaries of modications for each ensemble member
+        ensemble_namelist_mods = []
+        for ensemble_member in range(self.ensemble_size):
+            member_namelist_mods = {}
+            for namelist, modifications in self.namelist_mods.items():
+                tmp_namelist_mods = {}
+                for var, values in modifications.items():
+                    if type(values) is list:
+                        # member specific values provided, check that the number matches the number of members
+                        if len(values) != self.ensemble_size:
+                            err_string = f'Youve requested variations of {var} in {namelist} within the ensemble, but '
+                            err_string += 'the list is not as large as the ensemble size!'
+                            raise ValueError(err_string)
+
+                        # extract member specific variable
+                        tmp_namelist_mods[var] = values[ensemble_member]
+                    else:
+                        # single variable provided - duplicate variable across members
+                        tmp_namelist_mods[var] = values
+                member_namelist_mods[namelist] = tmp_namelist_mods
+            ensemble_namelist_mods.append(member_namelist_mods)
+        #-- set new list of dictionaries to ensemble namelist_mods                    
+        self.namelist_mods = ensemble_namelist_mods
 
     def _setup_job(self, job_num: int, setup_on_remote: bool = True) -> CanESMsetup:
         """
@@ -285,23 +307,24 @@ class CanESMensemble:
         job.gateway_conn = self.gateway_conn
         job.tapeload = self.tapeload[job_num]
         job.setup_flags = self.setup_flags[job_num]
-        job.phys_parm_from_local = self.phys_parm_from_local[job_num]
-        job.inline_from_local = self.inline_from_local[job_num]
         job.start_time = self.start_time[job_num]
         job.stop_time = self.stop_time[job_num]
+        job.namelists_to_pull_from_restarts = self.namelists_to_pull_from_restart[job_num]
 
-        job.phys_parm = {key: self.phys_parm[key][job_num] for key in self.phys_parm.keys()}
         job.basefile = {key: self.basefile[key][job_num] for key in self.basefile.keys()}
         job.canesm_cfg = {key: self.canesm_cfg[key][job_num] for key in self.canesm_cfg.keys()}
-        job.inline_diag_nl = {key: self.inline_diag_nl[key][job_num] for key in self.inline_diag_nl.keys()}
         job.restart_files = {key: self.restart_options[key][job_num] for key in self.restart_options}
+        job.namelist_mods = self.namelist_mods[job_num]
         job.cpp_defs = self.cpp_defs
 
         job.canesm_cfg['parent_runid'] = self.restart_files[job_num]
         job.canesm_cfg['parent_branch_time'] = convert_date(self.restart_dates[job_num])
 
         if self.pp_rdm_num_pert[job_num] is not None:
-            job.phys_parm['pp_rdm_num_pert'] = self.pp_rdm_num_pert[job_num]
+            if 'PHYS_PARM' in job.namelist_mods.keys():
+                job.namelist_mods['PHYS_PARM']['pp_rdm_num_pert'] = self.pp_rdm_num_pert[job_num]
+            else:
+                job.namelist_mods['PHYS_PARM'] = { 'pp_rdm_num_pert' : self.pp_rdm_num_pert[job_num] }
 
         if setup_on_remote:
             base_directory = None
@@ -316,6 +339,11 @@ class CanESMensemble:
     def verify_setup(self):
         """
         Check that the ensemble has a valid setup
+        
+        TODO: 
+           - check that namelists_to_pull_from_restart has acceptable keys
+           - check that this is actually operating as expected -> it is suspected that it
+             isn't due to it being called after the broadcast step
 
         Returns
         -------
@@ -329,7 +357,7 @@ class CanESMensemble:
         if self.share_executables and not self.share_member_code:
             self.logger.warning('If executables are going to be shared the `share_member_code` option should be `True`')
 
-        if 'pp_rdm_num_pert' in self.phys_parm.keys():
+        if 'PHYS_PARM' in self.namelist_mods.keys() and 'pp_rdm_num_pert' in self.namelist_mods['PHYS_PARM'].keys():
             raise ValueError('pp_rdm_num_pert is a bit special and should not be set as part of phys_parm. '
                              'Use pp_rdm_num_per: value instead.')
 
@@ -344,14 +372,20 @@ class CanESMensemble:
         if self.ensemble_size == 1:
             return True
 
+        # for ensembles, make sure there is SOME variation between them
         for var in [self.pp_rdm_num_pert, self.restart_dates, self.restart_files, self.start_time, self.stop_time]:
             if type(var) is list:
                 if len(set(var)) > 1:
                     return True
 
-        for var in [self.canesm_cfg, self.basefile, self.phys_parm, self.inline_diag_nl]:
+        for var in [self.canesm_cfg, self.basefile]:
             for key in var.keys():
                 if len(set(var[key])) > 1:
+                    return True
+
+        for namelist, modifications in self.namelist_mods.items():
+            for var, values in modifications.items():
+                if len(set(values)) > 1:
                     return True
 
         raise ValueError('All ensemble members appear to be identical')
