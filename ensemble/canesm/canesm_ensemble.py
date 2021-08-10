@@ -295,7 +295,7 @@ class CanESMensemble:
         job.setup_flags = self.setup_flags[job_num]
         job.start_time = self.start_time[job_num]
         job.stop_time = self.stop_time[job_num]
-        job.namelists_to_pull_from_restarts = self.namelists_to_pull_from_restart[job_num]
+        job.namelists_to_pull_from_restarts = self.namelists_to_pull_from_restarts[job_num]
 
         job.basefile = {key: self.basefile[key][job_num] for key in self.basefile.keys()}
         job.canesm_cfg = {key: self.canesm_cfg[key][job_num] for key in self.canesm_cfg.keys()}
