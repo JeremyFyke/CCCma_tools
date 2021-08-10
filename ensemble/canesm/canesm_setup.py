@@ -303,7 +303,7 @@ class CanESMsetup:
         if is_null(self.tapeload):
             return
 
-        self.logger.info(self.runid + ': saving restarts...')
+        self.logger.info(f'{self.runid} : saving restarts...')
 
         # if desired, add options to pull namelists from restarts
         option_str = ''
@@ -323,7 +323,8 @@ class CanESMsetup:
         else:
             call_script = 'save_restart_files'
 
-        command = f'./{call_script}_{self.runid} {option_str} {self.jobstr}'
+        command = f'./{call_script}_{self.runid} {option_str} {self.job_str}'
+        print(command)
         self.run_command(command)
 
     def _make_job_string(self):
