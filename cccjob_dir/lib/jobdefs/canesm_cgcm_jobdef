@@ -899,6 +899,8 @@ couplermod="00000";
  # nemo_nn_msh  determines if NEMO will create (=1) a mesh file or not (=0)
  nemo_nn_msh=1
 
+ rn_avt0=0.5e-5
+
  # These variables are set when the job string is created
    previous_year=NotSet
   previous_month=NotSet
