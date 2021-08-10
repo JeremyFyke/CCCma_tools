@@ -250,7 +250,7 @@ class CanESMensemble:
             else:
                 self.__setattr__(var, [self.__getattribute__(var)] * self.ensemble_size)
 
-        # broadcast the dictionary entries for various file modifications (namelist handled specially)
+        # broadcast the dictionary entries for various file modifications that use single level dictionaries
         for var in [self.canesm_cfg, self.basefile, self.restart_options]:
             for key in var.keys():
                 if type(var[key]) is list:
@@ -259,30 +259,15 @@ class CanESMensemble:
                 else:
                     var[key] = [var[key]] * self.ensemble_size
 
-        # broadcast namelist modifications by creating a list of dictionaries of modications for each ensemble member
-        ensemble_namelist_mods = []
-        for ensemble_member in range(self.ensemble_size):
-            member_namelist_mods = {}
-            for namelist, modifications in self.namelist_mods.items():
-                tmp_namelist_mods = {}
-                for var, values in modifications.items():
+        # broadcast variables that exist in two level dictionaries
+        for var in [ self.namelist_mods ]:
+            for nested_dict in var.keys():
+                for key, values in var[nested_dict].items():
                     if type(values) is list:
-                        # member specific values provided, check that the number matches the number of members
                         if len(values) != self.ensemble_size:
-                            err_string = f'Youve requested variations of {var} in {namelist} within the ensemble, but '
-                            err_string += 'the list is not as large as the ensemble size!'
-                            raise ValueError(err_string)
-
-                        # extract member specific variable
-                        tmp_namelist_mods[var] = values[ensemble_member]
+                            raise ValueError(f'The given list of {key} in {nested_dict} is not the same lenght as the ensemble size')
                     else:
-                        # single variable provided - duplicate variable across members
-                        tmp_namelist_mods[var] = values
-                member_namelist_mods[namelist] = tmp_namelist_mods
-            ensemble_namelist_mods.append(member_namelist_mods)
-        #-- set new list of dictionaries to ensemble namelist_mods                    
-        self.namelist_mods = ensemble_namelist_mods
-        print(self.namelist_mods)
+                        var[nested_dict][key] = [ values ] * self.ensemble_size
 
     def _setup_job(self, job_num: int, setup_on_remote: bool = True) -> CanESMsetup:
         """
@@ -315,7 +300,8 @@ class CanESMensemble:
         job.basefile = {key: self.basefile[key][job_num] for key in self.basefile.keys()}
         job.canesm_cfg = {key: self.canesm_cfg[key][job_num] for key in self.canesm_cfg.keys()}
         job.restart_files = {key: self.restart_options[key][job_num] for key in self.restart_options}
-        job.namelist_mods = self.namelist_mods[job_num]
+        job.namelist_mods = {namelist: { var : values[job_num] for var, values in namelist_mods.items() }
+                                for namelist, namelist_mods in self.namelist_mods.items() }
         job.cpp_defs = self.cpp_defs
 
         job.canesm_cfg['parent_runid'] = self.restart_files[job_num]
