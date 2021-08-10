@@ -239,6 +239,10 @@ class CanESMensemble:
     def broadcast_variables(self):
         """
         Broadcast any variables to be the same length as the ensemble size
+
+        Note: namelists_to_pull_from_restarts is assumed to be the same for
+              all members and doesn't quite follow the convention that lists
+              in the yaml file refer to member-by-member variation
         """
 
         # broadcast the class attributes
@@ -328,9 +332,12 @@ class CanESMensemble:
         Check that the ensemble has a valid setup
         
         TODO: 
-           - check that namelists_to_pull_from_restart has acceptable keys
            - check that this is actually operating as expected -> it is suspected that it
              isn't due to it being called after the broadcast step
+
+        Note: namelists_to_pull_from_restarts is assumed to be the same for
+              all members and doesn't quite follow the convention that lists
+              in the yaml file refer to member-by-member variation
 
         Returns
         -------
@@ -340,6 +347,21 @@ class CanESMensemble:
         for var in [self.restart_dates, self.restart_files, self.start_time, self.stop_time]:
             if var is None:
                 raise ValueError('restarts_dates, restart_files, start_time and stop_time must be set')
+
+        if self.namelists_to_pull_from_restarts:
+            acceptable_component_keys = [ 'agcm', 'coupler', 'ocean' ]
+            for component, component_namelists in self.namelists_to_pull_from_restarts.items():
+                if component not in acceptable_component_keys:
+                    err_string = f'namelists_to_pull_from_restarts only accepts namelists for one of the following components'
+                    err_string += f' {" ".join(acceptable_component_keys)}'
+                    raise ValueError(err_string)
+                if not component_namelists:
+                    err_string = 'namelists_to_pull_from_restarts requires a non-empty list for each given component key!'
+                    raise ValueError(err_string)
+                if not type(component_namelists) is list:
+                    err_string = 'namelists_to_pull_from_restarts expects a list of namelists to pull from the given components'
+                    err_string += ' restart!'
+                    raise ValueError(err_string)
 
         if self.share_executables and not self.share_member_code:
             self.logger.warning('If executables are going to be shared the `share_member_code` option should be `True`')
