@@ -251,7 +251,7 @@ class CanESMensemble:
                 self.__setattr__(var, [self.__getattribute__(var)] * self.ensemble_size)
 
         # broadcast the dictionary entries for various file modifications (namelist handled specially)
-        for var in [self.canesm_cfg, self.basefile, self.namelist_mods, self.restart_options]:
+        for var in [self.canesm_cfg, self.basefile, self.restart_options]:
             for key in var.keys():
                 if type(var[key]) is list:
                     if len(var[key]) != self.ensemble_size:
@@ -282,6 +282,7 @@ class CanESMensemble:
             ensemble_namelist_mods.append(member_namelist_mods)
         #-- set new list of dictionaries to ensemble namelist_mods                    
         self.namelist_mods = ensemble_namelist_mods
+        print(self.namelist_mods)
 
     def _setup_job(self, job_num: int, setup_on_remote: bool = True) -> CanESMsetup:
         """
