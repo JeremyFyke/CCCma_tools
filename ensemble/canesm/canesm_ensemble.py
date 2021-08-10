@@ -243,7 +243,7 @@ class CanESMensemble:
 
         # broadcast the class attributes
         for var in ['run_directory', 'tapeload', 'setup_flags', 'start_time', 'stop_time',
-                    'restart_files', 'restart_dates', 'namelist_to_pull_from_restart', 'pp_rdm_num_pert']:
+                    'restart_files', 'restart_dates', 'namelists_to_pull_from_restart', 'pp_rdm_num_pert']:
             if type(self.__getattribute__(var)) is list:
                 if len(self.__getattribute__(var)) != self.ensemble_size:
                     raise ValueError(f'{var} is not the same length as ensemble size')
@@ -309,7 +309,7 @@ class CanESMensemble:
         job.setup_flags = self.setup_flags[job_num]
         job.start_time = self.start_time[job_num]
         job.stop_time = self.stop_time[job_num]
-        job.namelists_to_pull_from_restarts = self.namelists_to_pull_from_restart[job_num]
+        job.namelists_to_pull_from_restarts = self.namelists_to_pull_from_restarts[job_num]
 
         job.basefile = {key: self.basefile[key][job_num] for key in self.basefile.keys()}
         job.canesm_cfg = {key: self.canesm_cfg[key][job_num] for key in self.canesm_cfg.keys()}
