@@ -131,7 +131,6 @@
  snow_rt_lut=snow_rt_lut2
 
 # files for PLA.
- sdbpar=sdbpar
  actdat1=actdat1
  coagdat=coagdat
  ssdat=ssdat
@@ -984,6 +983,7 @@ couplermod="00000";
  noxlfqinitauto=on
  f90mod=on
  plaforce=off
+ pla_access=off # access external data files for pla/pam
  relax=off
 
 ###
