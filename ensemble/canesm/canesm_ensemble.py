@@ -330,27 +330,29 @@ class CanESMensemble:
     def verify_setup(self):
         """
         Check that the ensemble has a valid setup
-        
-        TODO: 
-           - check that this is actually operating as expected -> it is suspected that it
-             isn't due to it being called after the broadcast step
 
         Note: namelists_to_pull_from_restarts is assumed to be the same for
               all members and doesn't quite follow the convention that lists
               in the yaml file refer to member-by-member variation
+
+        Assumptions
+        -----------
+            - that this function is called after the variables have been broadcast across the ensemble
 
         Returns
         -------
             True if something differs between the ensemble members, False otherwise
         """
 
-        for var in [self.restart_dates, self.restart_files, self.start_time, self.stop_time]:
+        # we assume that if the first member is set, the other should be as well
+        for var in [self.restart_dates[0], self.restart_files[0], self.start_time[0], self.stop_time[0]]:
             if var is None:
                 raise ValueError('restarts_dates, restart_files, start_time and stop_time must be set')
 
+        # this is assumed to be the same across members
         if self.namelists_to_pull_from_restarts:
             acceptable_component_keys = [ 'agcm', 'coupler', 'ocean' ]
-            for component, component_namelists in self.namelists_to_pull_from_restarts.items():
+            for component, component_namelists in self.namelists_to_pull_from_restarts[0].items():
                 if component not in acceptable_component_keys:
                     err_string = f'namelists_to_pull_from_restarts only accepts namelists for one of the following components'
                     err_string += f' {" ".join(acceptable_component_keys)}'
