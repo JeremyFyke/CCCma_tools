@@ -309,7 +309,7 @@ class CanESMsetup:
         option_str = ''
         opt_flag_dict = { "agcm" : "-a", "coupler" : "-c", "ocean" : "-n" }
         if self.namelists_to_pull_from_restarts:
-            for component, component_namelists in self.namelists_to_pull_from_restarts.items()
+            for component, component_namelists in self.namelists_to_pull_from_restarts.items():
                 try:
                     opt_flag = opt_flag_dict[component]
                     for namelist in component_namelist:
