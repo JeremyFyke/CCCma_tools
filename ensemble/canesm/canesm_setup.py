@@ -246,9 +246,8 @@ class CanESMsetup:
         self._process_file('canesm.cfg', self.canesm_cfg)
 
     def _setup_namelist(self, filename, settings):
-        filepath = os.path.join(self.namelist_directory, filename)
         try:
-            self._process_file(filepath, settings)
+            self._process_file(filename, settings, src_dir = self.namelist_directory)
         except IOError:
             raise IOError(f'Namelist modification failed! {filepath} doesnt exist!')
 
