@@ -376,80 +376,6 @@ class CanESMsetup:
         self.logger.info(f'{self.runid} : compiling...')
         self.run_command(f'./compile_{self.runid}')
 
-    def _compile_shared(self, base_directory: str):
-        """
-        Reuse the base directory executables instead of recompiling for each run
-        """
-        self.logger.info(self.runid + ': copying executables instead of compiling...')
-
-        # get information on base run
-        base_ccrnsrc = self.run_command(f'cd {base_directory} && . env_setup_file && echo $CCRNSRC',
-                                        setup_env=False, run_directory='~').stdout.strip()
-        base_runpath = self.run_command(f'cd {base_directory} && . env_setup_file && echo $RUNPATH',
-                                        setup_env=False, run_directory='~').stdout.strip()
-        base_runid = self.run_command(f'cd {base_directory} && . env_setup_file && echo $runid_env',
-                                        setup_env=False, run_directory='~').stdout.strip()
-        base_exec_storage_dir = os.path.join(base_ccrnsrc,"executables")
-
-        # define storage dir for this (non-base) run
-        #   - note: due to linking of ccrnsrc between runs, this points to the same location as base_exec_storage_dir
-        run_exec_storage_dir = os.path.join(self.ccrnsrc,"executables")
-
-        # define details about the execs
-        atmos = {'base_file_loc'   : f'{base_exec_storage_dir}', 
-                 'base_file_name'  : f'mc_{base_runid}_ab',
-                 'new_file_loc'    : f'{run_exec_storage_dir}',
-                 'new_file_name'   : f'mc_{self.runid}_ab'}
-
-        coupler = {'base_file_loc'   : f'{base_exec_storage_dir}', 
-                   'base_file_name'  : f'mc_{base_runid}_cpl.exe',
-                   'new_file_loc'    : f'{run_exec_storage_dir}',
-                   'new_file_name'   : f'mc_{self.runid}_cpl.exe'}
-
-        ocean = { 'base_file_loc' : f'{base_exec_storage_dir}', 
-                  'base_file_name': f'mc_{base_runid}_nemo.exe',
-                  'new_file_loc'  : f'{run_exec_storage_dir}',
-                  'new_file_name' : f'mc_{self.runid}_nemo.exe'}
-
-        # define details about the exec bundle files
-        date = previous_month(year=self.start_year, month=self.start_month)
-        new_exec_bundle_dir = f'mc_{self.runid}_{date}_exes'
-
-        # determine what executables need to be duplicated
-        if self.config == 'ESM':
-            exes_to_copy = { 'atmos' : atmos, 'coupler' : coupler, 'ocean' : ocean }
-        elif self.config == 'AMIP':
-            exes_to_copy = { 'atmos' : atmos, 'coupler' : coupler }
-        elif self.config == 'OMIP':
-            exes_to_copy = { 'ocean' : ocean }
-
-        # copy/link executables
-        for exe_type,exe_info in exes_to_copy.items():
-            find_cmd = f'find {exe_info["base_file_loc"]} -maxdepth 1 -not -xtype l -name "{exe_info["base_file_name"]}"'
-            base_exes = self.run_command(find_cmd).stdout.strip().split('\n')
-
-            # filter out empty elements in base_exes
-            base_exes = list(filter(None, base_exes))
-            
-            # assert that we found ONE executable
-            if len(base_exes) != 1:
-                err_string =  f'_compile_shared didnt successfully find {exe_info["base_file_name"]}!'
-                err_string += f'\nDid the compilation succeed?\n'
-                raise Exception(err_string)
-
-            print(f'Found {" ".join(base_exes)}')
-
-            # create link to new executable, to be used in the run
-            base_exe = base_exes[0].strip()
-            self._copy_file(src_file = base_exe, 
-                            dest_file = os.path.join(exe_info['new_file_loc'],exe_info['new_file_name']),
-                            link = True) # save space via linking
-
-        # copy saved executable bundle file - use the latest copy from the base run
-        target_file_base = self.run_command(f'ls -1d mc_{base_runid}_*_exes.* | tail -1',setup_env=False, run_directory=base_runpath).stdout.strip()
-        target_file = os.path.join(base_runpath, target_file_base)
-        self.run_command(f'cp -r {target_file} tmp_dir && chmod u+w tmp_dir && save tmp_dir {new_exec_bundle_dir} && rm -rf tmp_dir')
-
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
         if link:
             self.run_command(f'ln -s {src_file} {dest_file}')
@@ -553,7 +479,7 @@ class CanESMsetup:
             Optional run directory of the base job that the code will be shared from. 
             If not provided the code will be cloned from gitlab.
         share_executables : optional
-            If set, executables will be copied from the base_directory run.
+            If set, executables will be used from the base_directory run.
         """
 
         # clone the code
@@ -577,15 +503,24 @@ class CanESMsetup:
         # make the job
         self._make_job_string()
 
-        # compile the code
-        if share_executables:
-            if base_directory is None:
+        # determine if we need to compile the code
+        if base_directory is None:
+            need_compilation = True
+            if share_executables:
                 self.logger.warning('base_directory is needed to share executables, compiling instead')
-                self._compile()
-            else:
-                self._compile_shared(base_directory)
         else:
+            if share_executables:
+                # executables from base directory will automatically be used
+                need_compilation = False
+            else:
+                # we need to clean the link to the executables directory from the base directory
+                need_compilation = True
+                self.run_command(f'rm -f {os.path.join(self.ccrnsrc,"executables")}')
+
+        if need_compilation:
             self._compile()
+        else:
+            self.logger.info(f'{self.runid} : using executables from {base_directory} instead of compiling...')
 
         # save restart files to backend
         self._save_restart_files()
