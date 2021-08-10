@@ -354,7 +354,7 @@ class CanESMensemble:
             acceptable_component_keys = [ 'agcm', 'coupler', 'ocean' ]
             for component, component_namelists in self.namelists_to_pull_from_restarts[0].items():
                 if component not in acceptable_component_keys:
-                    err_string = f'namelists_to_pull_from_restarts only accepts namelists for one of the following components'
+                    err_string = f'namelists_to_pull_from_restarts only accepts namelists for one of the following components: '
                     err_string += f' {" ".join(acceptable_component_keys)}'
                     raise ValueError(err_string)
                 if not component_namelists:
