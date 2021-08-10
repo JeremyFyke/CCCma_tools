@@ -314,7 +314,7 @@ class CanESMsetup:
             for component, component_namelists in self.namelists_to_pull_from_restarts.items():
                 try:
                     opt_flag = opt_flag_dict[component]
-                    for namelist in component_namelist:
+                    for namelist in component_namelists:
                         opt_str += f' {opt_flag} {namelist}'
                 except KeyError:
                     err_string = "namelist_to_pull_from_restarts expects the top level keys to be agcm/coupler/ocean!"
