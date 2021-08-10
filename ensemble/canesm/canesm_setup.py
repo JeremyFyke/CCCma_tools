@@ -247,7 +247,10 @@ class CanESMsetup:
 
     def _setup_namelist(self, filename, settings):
         filepath = os.path.join(self.namelist_directory, filename)
-        self._process_file(filepath, settings)
+        try:
+            self._process_file(filepath, settings)
+        except IOError:
+            raise IOError(f'Namelist modification failed! {filepath} doesnt exist!')
 
     def _setup_namelists(self):
         """
