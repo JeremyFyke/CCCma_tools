@@ -90,7 +90,6 @@ class CanESMsetup:
         self._runpath = None
         self._ccrnsrc = None
         self._wrk_dir = None
-
         self.logger = logging.getLogger('canesm-ensemble')
 
     @property
@@ -369,12 +368,12 @@ class CanESMsetup:
 
         self._clone_code(srclnk=srclnk)
 
-    def _compile(self):
+    def _compile(self, compile_opts: str = ''):
         """
         Compile the code
         """
         self.logger.info(f'{self.runid} : compiling...')
-        self.run_command(f'./compile_{self.runid}')
+        self.run_command(f'./compile_{self.runid} {compile_opts}')
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
         if link:
@@ -503,7 +502,8 @@ class CanESMsetup:
         # make the job
         self._make_job_string()
 
-        # determine if we need to compile the code
+        # determine if we need to compile the code and if any options are necessary
+        compile_opts = ""
         if base_directory is None:
             need_compilation = True
             if share_executables:
@@ -514,11 +514,13 @@ class CanESMsetup:
                 need_compilation = False
             else:
                 # we need to clean the link to the executables directory from the base directory
+                #   and force a local, clean compilation to have different execs
                 need_compilation = True
+                compile_opts += " -lf"
                 self.run_command(f'rm -f {os.path.join(self.ccrnsrc,"executables")}')
 
         if need_compilation:
-            self._compile()
+            self._compile(compile_opts = compile_opts)
         else:
             self.logger.info(f'{self.runid} : using executables from {base_directory} instead of compiling...')
 
