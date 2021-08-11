@@ -319,12 +319,16 @@ class CanESMensemble:
 
         if setup_on_remote:
             base_directory = None
-            share_exec = False
-            if self.share_member_code and (job_num > 0):
-                base_directory = os.path.join(self.run_directory[0], self.job_runid(0))
-                if self.share_executables:
-                    share_exec = True
-            job.setup_job(base_directory=base_directory, share_executables=share_exec)
+            base_member = False
+            if self.share_member_code:
+                if (job_num > 0):
+                    base_directory = os.path.join(self.run_directory[0], self.job_runid(0))
+                    base_member = False
+                else:
+                    base_member = True
+
+            job.setup_job(share_executables=self.share_executables, share_source_code=self.share_member_code,
+                            base_directory=base_directory, base_member=base_member)
         return job
 
     def verify_setup(self):

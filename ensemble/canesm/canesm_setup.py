@@ -461,7 +461,8 @@ class CanESMsetup:
                 result = c.run('mkdir -p ' + self.run_directory)
             self.logger.info(result.stdout)
 
-    def setup_job(self, base_directory: str = None, share_executables: bool = False):
+    def setup_job(self, share_source_code: bool = False, share_executables: bool = False,
+                    base_member: bool = False, base_directory: str = None):
         """
         This method performs five main tasks
            - clone the code into the run directory (or copy from a basejob)
@@ -474,20 +475,36 @@ class CanESMsetup:
 
         Parameters
         ----------
+        share_source_code : optional
+            If true, indicates that a single source directory will be used by multiple runs
+        share_executables : optional
+            If true, executables will be used from the base_directory run.
+        base_member : optional
+            If true, indicates that this is this base setup for an ensemble
         base_directory : optional
             Optional run directory of the base job that the code will be shared from. 
-            If not provided the code will be cloned from gitlab.
-        share_executables : optional
-            If set, executables will be used from the base_directory run.
+            Must be provided if share_source_code is true and this setup isn't the base
+            member
         """
 
-        # clone the code
-        self.logger.info(self.runid + ': setting up ' + self.runid + '...')
-        self.setup_dir_structure()
-        if base_directory is None:
-            self._clone_code()
+        self.logger.info(f'{self.runid}: setting up {self.runid} ...')
+        if share_source_code and not base_member:
+            if base_directory is None:
+                raise ValueError('Source code sharing requested but no base_directory given!')
+
+        # determine how the run will be setup
+        if share_source_code:
+            if base_member:
+                clean_setup = True
+            else:
+                clean_setup = False
         else:
-            self._setup_from_base(base_directory)
+            clean_setup = True
+
+        # clone the code
+        self.setup_dir_structure()
+        if clean_setup: self._clone_code()
+        else: self._setup_from_base(base_directory)
 
         # save the readme file
         self._setup_readme()
@@ -504,25 +521,26 @@ class CanESMsetup:
 
         # determine if we need to compile the code and if any options are necessary
         compile_opts = ""
-        if base_directory is None:
-            need_compilation = True
+        if share_source_code:
             if share_executables:
-                self.logger.warning('base_directory is needed to share executables, compiling instead')
-        else:
-            if share_executables:
-                # executables from base directory will automatically be used
-                need_compilation = False
+                if base_member:
+                    need_compilation = True
+                else:
+                    self.logger.info(f'{self.runid} : using executables from {base_directory} instead of compiling...')
+                    need_compilation = False
             else:
-                # we need to clean the link to the executables directory from the base directory
-                #   and force a local, clean compilation to have different execs
                 need_compilation = True
-                compile_opts += " -lf"
-                self.run_command(f'rm -f {os.path.join(self.ccrnsrc,"executables")}')
+                # compile in "local" temporary directory to keep isolated build directories
+                compile_opts += " -l"
+                if not base_member:
+                    # we need to clean the link to the executables directory from the base directory
+                    self.run_command(f'rm -f {os.path.join(self.ccrnsrc,"executables")}')
+        else:
+            need_compilation = False
 
+        # build if needed
         if need_compilation:
             self._compile(compile_opts = compile_opts)
-        else:
-            self.logger.info(f'{self.runid} : using executables from {base_directory} instead of compiling...')
 
         # save restart files to backend
         self._save_restart_files()
@@ -531,7 +549,7 @@ class CanESMsetup:
         self._setup_namelists()
 
         self.is_setup = True
-        self.logger.info(self.runid + ': setup succesful for ' + self.runid)
+        self.logger.info(f'{self.runid} : setup succesful for {self.runid}')
 
     def delete_job(self):
         """
