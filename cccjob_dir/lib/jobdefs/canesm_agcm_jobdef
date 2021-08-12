@@ -557,36 +557,6 @@ couplermod="00000";
  sref="   7.18E-3";   spow="        1.";
  ilaun=0;
 
-# tracer names and attributes
-#          ! ADV:  Integer flag to indicate if tracer is to be advected or not
-#          ! PHS:  Integer flag to indicate if physics is applied to the tracer (I/0)
-#          ! SRF:  Integer flag to indicate availability of surface fluxes;
-#          !       chem (generic?) tracers have special flags -1 and -2
-#          ! WET:  Integer flag to indicate if tracer undergoes wet deposition
-#          ! DRY:  Integer flag to indicate if tracer undergoes dry deposition
-#          ! CCH:  Integer flag to indicate if tracer undergoes convective transport
-#          ! XREF: Reference value for hybrid tracer
-#          ! XPOW: Reference power value for hybrid tracer
-#          ! MW:   Molecular weight (-1 means no chemistry and not used)
-#          ! BNDC: Real-valued tracer boundary condition concentration (for generic/passive tracers)
-#          !       (formerly contrac) in ppm
-  declare -A it01=([NAM]="LWC" [ADV]=0 [PHS]=0 [SRF]=0 [WET]=0 [DRY]=0 [CCH]=0 [IC]=0 [XREF]=0.0 [XPOW]=1.0 [MW]=18.015 [BNDC]=0.0)
-  declare -A it02=([NAM]="IWC" [ADV]=0 [PHS]=0  [SRF]=0 [WET]=0  [DRY]=0 [CCH]=0 [IC]=0 [XREF]=0.0      [XPOW]=1.0 [MW]=18.015 [BNDC]=0.0)
-  declare -A it03=([NAM]="BCO" [ADV]=1 [PHS]=1  [SRF]=0 [WET]=-1 [DRY]=1 [CCH]=-1 [IC]=0 [XREF]=5.03e-10 [XPOW]=1.0 [MW]=-1.000 [BNDC]=0.0)
-  declare -A it04=([NAM]="BCY" [ADV]=1 [PHS]=1  [SRF]=0 [WET]=1  [DRY]=1 [CCH]=1 [IC]=0 [XREF]=3.93e-10 [XPOW]=1.0 [MW]=-1.000 [BNDC]=0.0)
-  declare -A it05=([NAM]="OCO" [ADV]=1 [PHS]=1  [SRF]=0 [WET]=-1 [DRY]=1 [CCH]=-1 [IC]=0 [XREF]=2.27e-09 [XPOW]=1.0 [MW]=-1.000 [BNDC]=0.0)
-  declare -A it06=([NAM]="OCY" [ADV]=1 [PHS]=1  [SRF]=0 [WET]=1  [DRY]=1 [CCH]=1 [IC]=0 [XREF]=3.35e-09 [XPOW]=1.0 [MW]=-1.000 [BNDC]=0.0)
-  declare -A it07=([NAM]="SSA" [ADV]=1 [PHS]=1  [SRF]=0 [WET]=1  [DRY]=1 [CCH]=1 [IC]=0 [XREF]=1.35e-08 [XPOW]=1.0 [MW]=58.443 [BNDC]=0.0)
-  declare -A it08=([NAM]="SSC" [ADV]=1 [PHS]=1  [SRF]=0 [WET]=1  [DRY]=1 [CCH]=1 [IC]=0 [XREF]=1.07e-07 [XPOW]=1.0 [MW]=58.443 [BNDC]=0.0)
-  declare -A it09=([NAM]="DUA" [ADV]=1 [PHS]=1  [SRF]=0 [WET]=1  [DRY]=1 [CCH]=1 [IC]=0 [XREF]=3.57e-06 [XPOW]=1.0 [MW]=-1.000 [BNDC]=0.0)
-  declare -A it10=([NAM]="DUC" [ADV]=1 [PHS]=1  [SRF]=0 [WET]=1  [DRY]=1 [CCH]=1 [IC]=0 [XREF]=2.79e-05 [XPOW]=1.0 [MW]=-1.000 [BNDC]=0.0)
-  declare -A it11=([NAM]="DMS" [ADV]=1 [PHS]=1  [SRF]=0 [WET]=0  [DRY]=0 [CCH]=0 [IC]=0 [XREF]=2.91e-10 [XPOW]=1.0 [MW]=62.140 [BNDC]=0.0)
-  declare -A it12=([NAM]="SO2" [ADV]=1 [PHS]=1  [SRF]=0 [WET]=1  [DRY]=1 [CCH]=1 [IC]=0 [XREF]=5.72e-09 [XPOW]=1.0 [MW]=64.000 [BNDC]=0.0)
-  declare -A it13=([NAM]="SO4" [ADV]=1 [PHS]=1  [SRF]=0 [WET]=1  [DRY]=1 [CCH]=1 [IC]=0 [XREF]=1.41e-09 [XPOW]=1.0 [MW]=96.000 [BNDC]=0.0)
-  declare -A it14=([NAM]="HPO" [ADV]=0 [PHS]=1  [SRF]=0 [WET]=0  [DRY]=0 [CCH]=1 [IC]=0 [XREF]=0.0      [XPOW]=1.0 [MW]=-1.000 [BNDC]=0.0)
-  declare -A it15=([NAM]="H2O" [ADV]=0 [PHS]=-1 [SRF]=0 [WET]=0  [DRY]=0 [CCH]=0 [IC]=0 [XREF]=0.0      [XPOW]=1.0 [MW]=18.015 [BNDC]=0.0)
-  declare -A it16=([NAM]="CO2" [ADV]=1 [PHS]=1  [SRF]=2 [WET]=0  [DRY]=0 [CCH]=0 [IC]=0 [XREF]=0.0      [XPOW]=1.0 [MW]=44.011 [BNDC]=0.0)
-
 # initial data for tracer?
   sdn="    0"
 
