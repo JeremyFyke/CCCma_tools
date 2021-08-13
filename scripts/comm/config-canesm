@@ -33,6 +33,44 @@ function get_platform_config(){
     cp ${platform_config_dir}/*_environment .
     cp ${platform_config_dir}/*.${COMPILER}* .
 }
+
+function get_canesm_config_params(){
+    # function to pull all evaluated variables from a canesm.cfg type file
+    # and store them in a new shell parameter file with zero logic
+    local conf_file
+    local output_file
+    local vars_to_ignore
+    conf_file=$1
+    output_file=$2
+    if ! is_file $conf_file; then
+        bail "$conf_file doesn't exist!"
+    fi
+
+    # create pattern of vars to ignore
+    vars_to_ignore="LINES COLUMNS"  # window size variables
+    ignore_pattern=""
+    for var in $vars_to_ignore; do
+        # add word boundaries to variables
+        ignore_pattern="${ignore_pattern} \<${var}\>"
+    done
+    # add OR condition between variables
+    ignore_pattern=$(echo $ignore_pattern | sed "s# #\\\|#")
+
+    # get variables before configuration file is sourced
+    ( set -o posix ; set ) > .tmp.variables.before.config.file
+
+    # source config file, then get variables after
+    source $conf_file
+    ( set -o posix ; set ) > .tmp.variables.after.config.file
+
+    # get differences
+    diff .tmp.variables.before.config.file .tmp.variables.after.config.file |
+        grep "^>\s*\S\+=" |
+        sed "s/^>//" > $output_file
+
+    rm .tmp.variables.*.config.file
+}
+
 function determine_modl_dat_to_extract(){
     local modl_dat_to_extract
     case $runmode in
@@ -509,12 +547,14 @@ done
 # check that config file was provided (helper functions like bail/is_defined isn't brought in yet)
 [[ -z $config_file ]] && { echo "config_file must be provided to $THIS_SCRIPT_NAME!"; exit 1;}
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Get config settings and other helper functions
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-source ${config_file}
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Get config settings and create evalulated shell params file
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+shell_params_file="canesm-shell-params.sh"
+get_canesm_config_params $config_file $shell_params_file
+source ${shell_params_file}
 
-# many of the shell functions come from this file
+# get many useful shell functions
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
 #~~~~~~~~~~~~~~~~~~~~~~~
@@ -526,6 +566,16 @@ pushd ${run_config_dir} >> /dev/null
 
 # get environment/compilation files
 get_platform_config $CANESM_SRC_ROOT $PLATFORM $COMPILER
+
+# make link to the basefiles
+ln -sf ${CANESM_SRC_ROOT}/CCCma_tools/cccjob_dir/lib/jobdefs/${model_basefile}_jobdef basefile
+ln -sf ${CANESM_SRC_ROOT}/CCCma_tools/cccjob_dir/lib/jobdefs/${diag_basefile}_jobdef diag_basefile
+
+# make link to associated cppdef directory
+ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${config}/cppdefs cppdefs
+
+# bring shell params file in
+mv ${call_dir}/${shell_params_file} .
 
 # get and configure namelists
 # Note: it would be great if these functions didn't need to rely on the 

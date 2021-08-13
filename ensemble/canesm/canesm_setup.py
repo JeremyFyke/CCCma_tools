@@ -234,7 +234,7 @@ class CanESMsetup:
 
     def _setup_basefile(self):
 
-        self._process_file('basefile_' + self.runid, self.basefile)
+        self._process_file('basefile', self.basefile, src_dir = os.path.join(self.run_directory,'config'))
 
     def _setup_canesm_cfg(self, update_rtdiag: bool = True):
 
