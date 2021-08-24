@@ -42,8 +42,12 @@ function get_canesm_config_params(){
     local vars_to_ignore
     conf_file=$1
     output_file=$2
-    if ! is_file $conf_file; then
-        bail "$conf_file doesn't exist!"
+
+    # check that the config file exists - note that this function can't use functions 
+    #   from the shell functions module as the source directory isn't known yet.
+    if [[ ! -f "$conf_file" ]]; then
+        echo "config-canesm - get_canesm_config_params: $conf_file doesn't exist!"
+        exit 1
     fi
 
     # create pattern of vars to ignore
