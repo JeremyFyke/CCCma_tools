@@ -479,48 +479,6 @@ function generate_cpp_files(){
     fi
 }
 
-function conv_start_time(){
-    set -e
-    # take in the start_time for the model and format it to
-    #   YYYY-MM-DD
-    local start_date
-    local start_year start_month start_day start_date_array
-    start_date=$1
-    ! is_defined $start_date && bail "needs date provided as a positional argument!"
-
-    # determine input year/months
-    if [[ $start_date == *:* ]]; then
-        # start_time is using ':' as delimiters - split
-        start_date_array=( ${start_date//:/ } )
-        if (( ${#start_date_array[@]} > 2 )); then
-            # note: while _this_ function could easily support YYYY:MM:DD, many other sequencing tools 
-            #   assume full month at the moment. We can relax this once those are changed
-            bail "invalid start date! canesm.cfg 'start_time' must be in YYYY:MM format"
-        fi
-        start_year=${start_date_array[0]}
-        start_month=${start_date_array[1]}
-        start_day=1
-    else
-        # the user gave start time in just years. By convention this means starting at the beginning of the year
-        start_year=${start_date}
-        start_month=1
-        start_day=1
-    fi
-
-    # bail for invalid dates
-    if (( start_month > 12 )) || (( start_month < 1 )) ; then
-        bail "the start month must between 1-12"
-    fi
-    # -- this check will be useless until we allow being able to start at an arbitrary day, but its included
-    #    for easy extension
-    if (( start_day < 1 || start_day > $( days_in_month $start_month ) )); then
-        bail "invalid month/day combos!"
-    fi
-
-    # return
-    printf "%04d-%02d-%02d" $start_year $start_month $start_day
-}
-
 #*********************************************#
 #           MAIN PROGRAM
 #*********************************************#
@@ -606,21 +564,5 @@ echo ""
 # generate cpp files (ESM/AMIP only)
 if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
     generate_cpp_files $cppdefs_file $cppdefs_diag namelists/modl.dat
-fi
-
-# determine start/stop date for the first executed chunk and update counters
-chunk_start_date=$(conv_start_time $start_time)
-chunk_stop_date=$(calc_chunk_stop_date $chunk_start_date $months_run)
-
-# update counters for necessary components 
-echo ""
-echo "Updating model counters for first chunk of the run!"
-echo ""
-if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
-    update_agcm_counters start_date=$chunk_start_date stop_date=$chunk_stop_date agcm_timestep=$delt namelist_file=namelists/modl.dat
-    update_coupler_counters start_date=$chunk_start_date stop_date=$chunk_stop_date namelist_file=namelists/nl_coupler_par runid=${RUNID}
-fi
-if [[ "$config" == "ESM" || "$config" == "OMIP" ]]; then
-    update_nemo_counters start_date=$chunk_start_date stop_date=$chunk_stop_date nemo_timestep=$nemo_rn_rdt namelist_file=namelists/namelist
 fi
 popd >> /dev/null
