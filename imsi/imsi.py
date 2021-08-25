@@ -18,7 +18,9 @@ import json
    - A given experiment (from activity) can be run by many different source_id's
    - Different activity_id's might have the experiments with the same names but different definitions.
    - Projects categorize by experiments then source
-   - Modelling centres categorize by source then experiments??????
+   - Modelling centres categorize by source then experiments?
+   - At least for configuration out of a given repo, the relevant question is, what experiments can THIS model run?
+   - That said, a given repository can support multiple source_ids / variants, so this does need to be accounted for explicitly.
 """
 
 def load_config(config_file):
