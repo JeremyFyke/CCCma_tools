@@ -19,6 +19,11 @@ build and run the suite of models in the CCCma Integrated Modelling System.
 * Documentation: https://imsi.readthedocs.io.
 
 
+Basic usage
+-----------
+
+python3 imsi/cli.py  setup --runid='def'
+
 Features
 --------
 
