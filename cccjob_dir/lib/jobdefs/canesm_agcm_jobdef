@@ -130,6 +130,22 @@
  albtable=nasa_albedo_lookup_table_v3
  snow_rt_lut=snow_rt_lut2
 
+# Files for gas phase chemistry. When running with switch_gas_chem=TRUE, set
+# the correct names for these files under the chem runmode on canesm.cfg.
+#
+# ----- 1. file for initialization of gas-phase chemistry tracers
+ initspe=''
+# ----- 2. transient stratospheric aerosol surface area density
+ ssadtran=''
+# ----- 3. climatological tropospheric sulphate surface area
+ initso4=''
+# ----- 4. clear-sky photolysis rate look-up tables
+ jtab1=''
+ jtab2=''
+# ----- 5. files of emissions on model grid
+ emisfile=''
+ acftemfl=''
+
 # files for PLA.
  actdat0=urks_actdat0
  actdat1=urks_actdat1
