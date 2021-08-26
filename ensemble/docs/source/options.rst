@@ -21,10 +21,12 @@ passed to ``setup-ensemble``. Below are some of the more common options that can
 #. :ref:`Additional restart options<restart_options>`
 #. :ref:`Random number seed<rdm_num_pert>`
 #. :ref:`Settings in canesm.cfg<canesm_options>`
-#. :ref:`Settings in basefile, phys_parm, and inline_diag_nl<additional_options>`
+#. :ref:`Settings in the basefile<basefile_options>`
+#. :ref:`Namelist Settings<namelist_mods>`
 #. :ref:`Passing flags to setup-canesm<setup_flags>`
 #. :ref:`Setting compiler (cpp) definitions<cpp_defs>`
 #. :ref:`Using variable assignment<var_assign>`
+#. :ref:`Using namelists from restarts<restart_namelists>`
 
 .. _ensemble_settings:
 
@@ -223,7 +225,6 @@ Restarts can also be initialized at fixed time intervals using
    restart_every_x_years: 10  # sample every 10 years starting in 2000
 
 This will use restart files from 2000_m12, 2010_m12, 2020_m12, etc.
-For more information on the subtleties of restart files see :ref:`understanding_restarts`
 
 .. _restart_options:
 
@@ -252,8 +253,7 @@ then each member will use the value
 
 where ``job_number`` goes from ``first_job_number`` to ``ensemble_size`` + ``first_job_number``.
 Note that setting ``pp_rdm_num_pert`` will **always** cause it to be set for the
-run. No matter the value of other settings. See :ref:`understanding_restarts` for more
-detailed information.
+run. No matter the value of other settings.
 
 .. _setup_flags:
 
@@ -289,26 +289,64 @@ should be the same length as the ensemble size.
    canesm_cfg:
      runmode: [AMIP, AMIP-nudged]
 
-.. _additional_options:
+.. _basefile_options:
 
-Additional Options
-******************
+Options in the basefile
+************************
 
-Options in ``phys_parm``, ``inline_diag_nl`` and ``basefile`` are accessed in
-a similar way to ``canesm.cfg`` options.
+Options in the ``basefile`` are accessed in a very similar way to ``canesm.cfg`` options.
 
 .. code-block:: yaml
-
-   ensemble_size: 3
-
-   phys_parm:
-     pp_solar_const: [1360.747, 1362.747, 1364.747]
 
    basefile:
      production: 0
 
-   inline_diag_nl:
-     Llidar_sim: .false.  # fortran format for .true./.false.
+.. _namelist_mods:
+
+Namelist Modications
+********************
+
+The ensemble tool supports general modifications to any namelist that is extracted
+for the desired ``runmode``/``config``, and is controlled through the nested dicitonary,
+``namelist_mods``. Underneath this dictionary, the ensemble tool 
+**expects keys matching the filename for the namelists to be modified** (case sensitive). 
+For example, if a user wanted to set the solar constant used in the AGCM *across the entire
+ensemble* (which gets defined in the ``PHYS_PARM`` file), this could be
+achieved through the following settings:
+
+.. code-block:: yaml
+
+    namelist_mods:
+        PHYS_PARM:                      # this key MUST match the actual filename (case sensitive)
+            pp_solar_const : 1360.747
+
+If instead the user wanted to define a different value for each member of the ensemble, 
+it could be done like:
+
+.. code-block:: yaml
+
+    ensemble_size: 3
+
+    ...
+
+    namelist_mods:
+        PHYS_PARM:
+            pp_solar_const: [1360.747, 1362.747, 1364.747]
+
+Likewise, if a user wants to make this modification *and* also include modifications for other
+namelists, it can by adding additional dictionaries under ``namelist_mods``
+
+.. code-block:: yaml
+
+    ensemble_size: 3
+
+    ...
+
+    namelist_mods:
+        PHYS_PARM:
+            pp_solar_const: [1360.747, 1362.747, 1364.747]  # will set three different values across the ensemble
+        INLINE_DIAG_NL:
+            Llidar_sim: .false.  # will be set consistently across the ensemble
 
 .. _cpp_defs:
 
@@ -393,73 +431,39 @@ these values on a per run basis using the table format of:
    run_abc-001  1.1
    ...
 
-.. _understanding_restarts:
+.. _restart_namelists:
 
-Understanding Restarts
-^^^^^^^^^^^^^^^^^^^^^^
+Using Namelists from Restarts
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The restart files dictate the initial conditions of the model. Mostly,
-these are physical paramters like temperature, winds, etc., but they include
-a few model settings as well. These are things like ``pp_rdm_num_pert`` and ``Llidar_sim``.
-Model settings can be taken from ``restart_files``, or from
-the git repository version of ``phys_parm`` and ``inline_diag_nl`` files.
+The restart files dictate the initial conditions of the model and are produced
+from a "parent run". Mostly, these are physical paramters like temperature,
+winds, etc., but they also include the namelist files that were used to run the
+simulation that produced the restart. 
 
-.. sidebar:: Restart Warnings
+By *default*, the namelists from the restarts will be ignored and instead the
+infrastructure extracts versions from the source code and configures them according
+to the desired ``runmode``/``config``, however there are instances when users
+would prefer to use the namelists from the parent run.  As such, this
+functionality has been built into the ensemble tool, specifically via the
+nested dictionary ``namelists_to_pull_from_restarts``.
 
-   CanESM will warn you if your ``phys_parm`` or ``inline_diag_nl`` diag files are not the same
-   in both ``$RUNPATH`` and ``$WRK_DIR``, so you may see a message like this during setup:
-
-   .. code-block::
-
-      *** WARNING: local PHYS_PARM_test_multi-010 differs from the PHYS_PARM file in $RUNPATH ! ***
-      *** Please review and edit PHYS_PARM file in $RUNPATH, if needed. ***
-      *** Use -p option to use PHYS_PARM_test_multi-010 in the local run directory. ***
-
-   If the settings are taken from the ``restart_files`` then this warning is normal.
-
-By default, the settings are taken from the ``restart_files``.
-If you would like to use the model settings in the git repository (the "local" files
-that will be in ``WRK_DIR`` after running ``setup-canesm`` or ``setup-ensemble``), then
-you can set the options:
+For example, if a user wishes to use the ``PHYS_PARM`` and ``modl.dat`` namelists
+from the restart, this can be achieved via:
 
 .. code-block:: yaml
 
-   phys_parm_from_local: True
-   inline_from_local: True
+    namelists_to_pull_from_restarts:
+        agcm: [ 'PHYS_PARM', 'modl.dat' ]
 
-Otherwise, the settings loaded from the ``restart_files`` will be used. The exception to this
-is if you set options using the ``config.yaml`` or ``config_table.txt``. These options will always be used no matter
-the value of ``phys_parm_from_local`` and ``inline_from_local``. For example, if your
-``config.yaml`` file looks like this:
+Additionally, if you would like to pull namelists from restarts for the *other* components
+(i.e. ``coupler``, ``ocean``), additional dictionary entries can be added:
 
 .. code-block:: yaml
 
-   pp_rdm_num_pert: 7
-   phys_parm_from_local: False
-   inline_from_local: False
+    namelists_to_pull_from_restarts:
+        agcm: [ 'PHYS_PARM', 'modl.dat' ]
+        coupler: [ 'nl_coupler_par' ]
 
-All of the restart values and settings from ``restart_files`` will be used except for ``pp_rdm_num_pert``.
-This will be set to ``7``. ``phys_parm`` and ``inline_diag_nl`` options work the same way. So, if
-you have:
-
-.. code-block:: yaml
-
-   phys_parm_from_local: False
-   inline_from_local: False
-
-   phys_parm:
-     pp_solar_const: 1360.747
-
-   inline_diag_nl:
-     Llidar_sim: .false.
-
-Then all of the values from ``restart_files`` will be used except for ``pp_solar_const``
-and ``Llidar_sim``. These will be set to ``1360.747`` and ``.false.`` respectively.
-
-.. warning::
-
-   This is true only for model versions after
-   `11b6a2a8 <https://gitlab.science.gc.ca/CanESM/CanESM5/commit/11b6a2a85385e43d1344516655366799f3091010>`_.
-   Versions before this do not support the ``from_local`` options, and where the ``phys_parm`` and
-   ``inline_diag_nl`` files are taken from is determined by the ``tapeload`` or ``save_restart`` scripts.
-   However, any options set in the ``config.yaml`` file will still be applied regardless.
+It should also be noted that when this option is used, users are still free to change
+parameters in the extracted files via ``namelist_mods``, which is described :ref:`above <namelist_mods>`
