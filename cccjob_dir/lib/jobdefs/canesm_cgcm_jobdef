@@ -128,13 +128,6 @@
  albtable=nasa_albedo_lookup_table_v3
  snow_rt_lut=snow_rt_lut2
 
-# files for PLA.
- actdat0=urks_actdat0
- actdat1=urks_actdat1
- coagdat=urks_coagdat
- amdat=urks_amdat4
- ssdat=urks_ssdat
-
 # llchem is the name of the non-transient aerosol emissions forcing data.
 # llchem=ipemi_cl_128_64;
 # llchem=ipemi_cl_128_64_duemi_orilai;
@@ -939,6 +932,7 @@ couplermod="00000";
  noxlfqinitauto=on
  f90mod=on
  plaforce=off
+ pla_access=off # access external data files for pla/pam
  relax=off
 
 ###
