@@ -48,7 +48,7 @@
  # with_post_processing = 0 means to run model only
  with_post_processing=1
 
- # exexecutable names
+ # executable names
  nemo_exec='nemo.exe'
  agcm_exec="canam.exe"
  coupler_exec="cancpl.exe"

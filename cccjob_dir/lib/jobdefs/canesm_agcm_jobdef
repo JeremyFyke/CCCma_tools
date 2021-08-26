@@ -21,8 +21,6 @@
  gcmparm=gcmparm ; stime=3600 ; memory1=1000mb
  lopgm=lopgm; oldiag=diag4;
 
- agcm_exec="canam.exe"
-
  # NOTE: use_NEMO must not be defined in the cppdefs_file
  use_nemo=off
  use_cancpl=on
@@ -696,7 +694,6 @@ couplermod="00000";
  use_cancpl=$use_cancpl
  cancpl_ver=''
  cancpl_repo=''
- cancpl_repo="cancpl.exe"
 
  # cpl_rs_abort_if_missing_field = .false. means that the coupler will not abort
  # when it encounters a missing field in the coupler restat file.
