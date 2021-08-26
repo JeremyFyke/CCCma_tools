@@ -68,7 +68,6 @@ class CanESMensemble:
     >>> esm.start_time = 2000
     >>> esm.stop_time = 2100
     >>> esm.tapeload = True
-    >>> esm.pp_rdm_num_pert = [2, 4, 6]
     >>> esm.setup_ensemble()
     """
 
