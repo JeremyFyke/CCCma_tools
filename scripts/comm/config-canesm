@@ -141,7 +141,6 @@ function config_agcm_modl_dat(){
 }
 
 function config_agcm_RF_RTP(){
-    # check where `trop_idx` and `start_year_r` get defined
     local rf_scenario
     rf_scenario=$RF_SCENARIO
     mod_nl RF_RTP   rf_scenario \
@@ -237,15 +236,6 @@ function config_nemo_namelist_ice(){
 }
 
 function config_nemo_namelist(){
-
-    # NOTE: THERE ARE A BUNCH OF 'nemo_*' variables that can probably be removed from the 
-    # basefile and nemo_prelude if all they are use for is setting values for `nemo_prelude`
-    #
-    # Question: if I take a lot of these variables out of nemo_prelude, where should I add documentation?
-    #
-    # CHECK WHAT IS SET IN canesm.cfg OR basefile and check sequencing in general
-    #
-    # Note that there might be some variables you want to add (eg ln_clobber)
     local jpni          # number of domain decomps in 'i' direction
     local jpnj          # number of domain decomps in 'j' direction
     local jpnij         # total number of nemo tiles (jpni*jpnj)
@@ -323,8 +313,6 @@ function config_nemo_namelist(){
 
     # Interannual forcing consideration 
     if [[ $nemo_forcing == "bulk_iaf" ]]; then
-        # TO DO: look at how nemo_forcing gets set in sequencing
-        # DO THESE VARS NEED TO BE SET WITH _CHAR_?
     	local sn_wndi=" 'uwnd10m'     ,         6         , 'U_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Uwnd' "
 	    local sn_wndj=" 'vwnd10m'     ,         6         , 'V_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Vwnd' "
 	    local sn_qsr="  'qsw'         ,        24         , 'SWDN_MOD',   .true.    , .false. , 'yearly'  , '' , '' "

@@ -342,7 +342,7 @@ function update_coupler_counters(){
     local env_run_stop_year
     local env_run_stop_month
 
-    # these _also_ get updated in the namelist, but we should 
+    # Note: these _also_ get updated in the namelist, but we should
     #   evaluate the need for them - they are redundant combinations of 
     #   env_runid, env_start_* and env_stop_*
     local env_model 
