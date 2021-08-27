@@ -536,7 +536,7 @@ class CanESMsetup:
                     # we need to clean the link to the executables directory from the base directory
                     self.run_command(f'rm -f {os.path.join(self.ccrnsrc,"executables")}')
         else:
-            need_compilation = False
+            need_compilation = True
 
         # build if needed
         if need_compilation:
