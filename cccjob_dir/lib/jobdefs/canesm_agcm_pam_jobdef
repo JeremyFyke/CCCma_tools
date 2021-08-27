@@ -743,11 +743,6 @@ couplermod="00000";
   cch32=1;
   cch33=0;
 
-# boundary condition concentrations (ppm)
-
-# initial data for tracer?
-  sdn="    0"
-
 # tile names
 
   ilt01=GEN;
