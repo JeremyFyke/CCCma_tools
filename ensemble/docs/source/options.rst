@@ -55,9 +55,12 @@ All table columns are optional, so you can include only the options you need cha
 If an option is included in both ``config.yaml`` and ``config_table.txt``, the values in
 ``config_table.txt`` will take precedence.
 
-To set options in ``canesm_cfg``, ``phys_parm``, ``basefile``, or ``inline_diag_nl``,
-prefix the variable name in table column by the file variable. For example if ``runmode`` is changed for each run
-the column name would be ``canesm_cfg:runmode``. You can see an example :ref:`here<canesm_cfg_table>`.
+To set options in ``canesm_cfg`` or ``basefile`` prefix the variable name in
+table column by the file variable. For example if ``runmode`` is changed for
+each run the column name would be ``canesm_cfg:runmode``. Additionally, if you'd
+like to make namelist modifications, add a column with a name like
+``namelist_mods:namelist_file:variable_name`` - you can see an examples modifying
+``canesm.cfg``/namelist files :ref:`here<canesm_cfg_table>`.
 
 The location of ``config_table.txt`` is first assumed to be a path relative to the directory where the program is run.
 If it is not found here, then it is assumed to be a path relative to ``config.yaml``.
