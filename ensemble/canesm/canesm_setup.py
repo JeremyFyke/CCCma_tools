@@ -43,7 +43,6 @@ class CanESMsetup:
     >>> esm.restart_files['runid_in'] = 'vsa_v4_01'
     >>> esm.restart_files['date_in'] = '1989_m12'
     >>> esm.tapeload = True
-    >>> esm.phys_parm['pp_rdm_num_pert'] = 10
     >>> esm.setup_job()
     >>> esm.submit_job()
     """
@@ -54,6 +53,7 @@ class CanESMsetup:
         # machine and user specifications
         self.machine = machine
         self.run_directory = run_directory  # directory where the code is installed
+        self.namelist_directory = os.path.join(run_directory, "config/namelists")
         self.user = user  # user name used for ssh connections
         self.gateway_conn = 'sci-eccc-in.science.gc.ca'
 
@@ -67,18 +67,16 @@ class CanESMsetup:
         self.tapeload = False
         self.setup_flags = None
 
+        # namelists to pull from restarts at setup
+        self.namelists_to_pull_from_restarts = {}
+
         # dictionaries containing file-specific setup changes
         self.canesm_cfg = {}
         self.make_job = {}
-        self.phys_parm = {}
+        self.namelist_mods = {}
         self.restart_files = {}
         self.basefile = {}
-        self.inline_diag_nl = {}
-
         self.cpp_defs = {}
-
-        self.phys_parm_from_local = False
-        self.inline_from_local = False
 
         self.is_setup = False
         self.responders = [Responder(pattern=r'\*\*\* Use .* option to use .* in the local run directory. \*\*\*',
@@ -92,7 +90,6 @@ class CanESMsetup:
         self._runpath = None
         self._ccrnsrc = None
         self._wrk_dir = None
-
         self.logger = logging.getLogger('canesm-ensemble')
 
     @property
@@ -237,7 +234,7 @@ class CanESMsetup:
 
     def _setup_basefile(self):
 
-        self._process_file('basefile_' + self.runid, self.basefile)
+        self._process_file('basefile', self.basefile, src_dir = os.path.join(self.run_directory,'config'))
 
     def _setup_canesm_cfg(self, update_rtdiag: bool = True):
 
@@ -247,13 +244,21 @@ class CanESMsetup:
             self.canesm_cfg['start_rtdiag'] = f'{self.start_year}:{self.start_month}'
         self._process_file('canesm.cfg', self.canesm_cfg)
 
-    def _setup_phys_parm(self):
+    def _setup_namelist(self, filename, settings):
+        try:
+            self._process_file(filename, settings, src_dir = self.namelist_directory)
+        except IOError:
+            raise IOError(f'Namelist modification failed! {filepath} doesnt exist!')
 
-        self._process_file('PHYS_PARM_' + self.runid, self.phys_parm)
+    def _setup_namelists(self):
+        """
+            Execute desired namelist modifications
+        """
+        if not self.namelist_mods:
+            return
 
-    def _setup_inline_diag(self):
-
-        self._process_file('INLINE_DIAG_NL_' + self.runid, self.inline_diag_nl)
+        for namelist, modifications in self.namelist_mods.items():
+            self._setup_namelist(namelist, modifications)
 
     def _sync_runpath_file(self, filename, settings):
 
@@ -299,17 +304,29 @@ class CanESMsetup:
         if is_null(self.tapeload):
             return
 
-        self.logger.info(self.runid + ': saving restarts...')
+        self.logger.info(f'{self.runid} : saving restarts...')
+
+        # if desired, add options to pull namelists from restarts
         option_str = ''
-        if self.inline_from_local:
-            option_str += ' -d'
-        if self.phys_parm_from_local:
-            option_str += ' -p'
+        opt_flag_dict = { "agcm" : "-a", "coupler" : "-c", "ocean" : "-n" }
+        if self.namelists_to_pull_from_restarts:
+            for component, component_namelists in self.namelists_to_pull_from_restarts.items():
+                try:
+                    opt_flag = opt_flag_dict[component]
+                    for namelist in component_namelists:
+                        option_str += f' {opt_flag} {namelist}'
+                except KeyError:
+                    err_string = "namelist_to_pull_from_restarts expects the top level keys to be agcm/coupler/ocean!"
+                    raise KeyError("err_string")
 
         if self.tapeload:
-            self.run_command('./tapeload_rs_' + self.runid + ' ' + self.job_str + option_str)
+            call_script = 'tapeload_rs'
         else:
-            self.run_command('./save_restart_files_' + self.runid + ' ' + self.job_str + option_str)
+            call_script = 'save_restart_files'
+
+        command = f'./{call_script}_{self.runid} {option_str} {self.job_str}'
+        print(command)
+        self.run_command(command)
 
     def _make_job_string(self):
         """
@@ -351,86 +368,12 @@ class CanESMsetup:
 
         self._clone_code(srclnk=srclnk)
 
-    def _compile(self):
+    def _compile(self, compile_opts: str = ''):
         """
         Compile the code
         """
         self.logger.info(f'{self.runid} : compiling...')
-        self.run_command(f'./compile_{self.runid}')
-
-    def _compile_shared(self, base_directory: str):
-        """
-        Reuse the base directory executables instead of recompiling for each run
-        """
-        self.logger.info(self.runid + ': copying executables instead of compiling...')
-
-        # get information on base run
-        base_ccrnsrc = self.run_command(f'cd {base_directory} && . env_setup_file && echo $CCRNSRC',
-                                        setup_env=False, run_directory='~').stdout.strip()
-        base_runpath = self.run_command(f'cd {base_directory} && . env_setup_file && echo $RUNPATH',
-                                        setup_env=False, run_directory='~').stdout.strip()
-        base_runid = self.run_command(f'cd {base_directory} && . env_setup_file && echo $runid_env',
-                                        setup_env=False, run_directory='~').stdout.strip()
-        base_exec_storage_dir = os.path.join(base_ccrnsrc,"executables")
-
-        # define storage dir for this (non-base) run
-        #   - note: due to linking of ccrnsrc between runs, this points to the same location as base_exec_storage_dir
-        run_exec_storage_dir = os.path.join(self.ccrnsrc,"executables")
-
-        # define details about the execs
-        atmos = {'base_file_loc'   : f'{base_exec_storage_dir}', 
-                 'base_file_name'  : f'mc_{base_runid}_ab',
-                 'new_file_loc'    : f'{run_exec_storage_dir}',
-                 'new_file_name'   : f'mc_{self.runid}_ab'}
-
-        coupler = {'base_file_loc'   : f'{base_exec_storage_dir}', 
-                   'base_file_name'  : f'mc_{base_runid}_cpl.exe',
-                   'new_file_loc'    : f'{run_exec_storage_dir}',
-                   'new_file_name'   : f'mc_{self.runid}_cpl.exe'}
-
-        ocean = { 'base_file_loc' : f'{base_exec_storage_dir}', 
-                  'base_file_name': f'mc_{base_runid}_nemo.exe',
-                  'new_file_loc'  : f'{run_exec_storage_dir}',
-                  'new_file_name' : f'mc_{self.runid}_nemo.exe'}
-
-        # define details about the exec bundle files
-        date = previous_month(year=self.start_year, month=self.start_month)
-        new_exec_bundle_dir = f'mc_{self.runid}_{date}_exes'
-
-        # determine what executables need to be duplicated
-        if self.config == 'ESM':
-            exes_to_copy = { 'atmos' : atmos, 'coupler' : coupler, 'ocean' : ocean }
-        elif self.config == 'AMIP':
-            exes_to_copy = { 'atmos' : atmos, 'coupler' : coupler }
-        elif self.config == 'OMIP':
-            exes_to_copy = { 'ocean' : ocean }
-
-        # copy/link executables
-        for exe_type,exe_info in exes_to_copy.items():
-            find_cmd = f'find {exe_info["base_file_loc"]} -maxdepth 1 -not -xtype l -name "{exe_info["base_file_name"]}"'
-            base_exes = self.run_command(find_cmd).stdout.strip().split('\n')
-
-            # filter out empty elements in base_exes
-            base_exes = list(filter(None, base_exes))
-            
-            # assert that we found ONE executable
-            if len(base_exes) != 1:
-                err_string =  f'_compile_shared didnt successfully find {exe_info["base_file_name"]}!'
-                err_string += f'\nDid the compilation succeed?\n'
-                raise Exception(err_string)
-
-            print(f'Found {" ".join(base_exes)}')
-
-            # create link to new executable, to be used in the run
-            base_exe = base_exes[0].strip()
-            self._copy_file(src_file = base_exe, 
-                            dest_file = os.path.join(exe_info['new_file_loc'],exe_info['new_file_name']),
-                            link = True) # save space via linking
-
-        # copy saved executable bundle file - use the latest copy from the base run
-        target_file_base = self.run_command(f'ls -1d mc_{base_runid}_*_exes.* | tail -1',setup_env=False, run_directory=base_runpath).stdout.strip()
-        target_file = os.path.join(base_runpath, target_file_base)
-        self.run_command(f'cp -r {target_file} tmp_dir && chmod u+w tmp_dir && save tmp_dir {new_exec_bundle_dir} && rm -rf tmp_dir')
+        self.run_command(f'./compile_{self.runid} {compile_opts}')
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
         if link:
@@ -454,14 +397,13 @@ class CanESMsetup:
             f'code version: {canesm.__version__}\n\n'
             f'### Restart information\n'
             + "".join([f'{key}:{val}\n' for key, val in self.restart_files.items()])
-            + f'\n### PHYS_PARM changes \n'
-            + "".join([f'{key}:{val}\n' for key, val in self.phys_parm.items()])
+            + f'\n### namelist changes \n'
+            + "".join([f'{namelist}\t{key}:{val}\n' for namelist, mods in self.namelist_mods.items() 
+                        for key, val in mods.items()])
             + f'\n### canesm.cfg changes \n'
             + "".join([f'{key}:{val}\n' for key, val in self.canesm_cfg.items()])
             + f'\n### basefile changes \n'
             + "".join([f'{key}:{val}\n' for key, val in self.basefile.items()])
-            + f'\n### inline_diag_nl changes \n'
-            + "".join([f'{key}:{val}\n' for key, val in self.inline_diag_nl.items()])
             + f'\n### cpp definition changes \n'
             + "".join([f'{nkey}\t{key}:{val}\n' for nkey in self.cpp_defs
                        for key, val in self.cpp_defs[nkey].items()])
@@ -519,11 +461,12 @@ class CanESMsetup:
                 result = c.run('mkdir -p ' + self.run_directory)
             self.logger.info(result.stdout)
 
-    def setup_job(self, base_directory: str = None, share_executables: bool = False):
+    def setup_job(self, share_source_code: bool = False, share_executables: bool = False,
+                    base_member: bool = False, base_directory: str = None):
         """
         This method performs five main tasks
            - clone the code into the run directory (or copy from a basejob)
-           - setup the configuration files (basefile, canesm.cfg, make_job, PHYS_PARM and restart files)
+           - setup the configuration files (basefile, canesm.cfg, make_job, namelists and restart files)
            - make the job string
            - compile the code
            - save restart files
@@ -532,56 +475,81 @@ class CanESMsetup:
 
         Parameters
         ----------
+        share_source_code : optional
+            If true, indicates that a single source directory will be used by multiple runs
+        share_executables : optional
+            If true, executables will be used from the base_directory run.
+        base_member : optional
+            If true, indicates that this is this base setup for an ensemble
         base_directory : optional
             Optional run directory of the base job that the code will be shared from. 
-            If not provided the code will be cloned from gitlab.
-        share_executables : optional
-            If set, executables will be copied from the base_directory run.
+            Must be provided if share_source_code is true and this setup isn't the base
+            member
         """
 
-        # clone the code
-        self.logger.info(self.runid + ': setting up ' + self.runid + '...')
-        self.setup_dir_structure()
-        if base_directory is None:
-            self._clone_code()
+        self.logger.info(f'{self.runid}: setting up {self.runid} ...')
+        if share_source_code and not base_member:
+            if base_directory is None:
+                raise ValueError('Source code sharing requested but no base_directory given!')
+
+        # determine how the run will be setup
+        if share_source_code:
+            if base_member:
+                clean_setup = True
+            else:
+                clean_setup = False
         else:
-            self._setup_from_base(base_directory)
+            clean_setup = True
+
+        # clone the code
+        self.setup_dir_structure()
+        if clean_setup: self._clone_code()
+        else: self._setup_from_base(base_directory)
 
         # save the readme file
         self._setup_readme()
 
         # setup config files
+        #   - namelists are done after restarts because we might pull namelists from restart files
         self._setup_basefile()
         self._setup_canesm_cfg(update_rtdiag=False)
-        self._setup_phys_parm()
-        self._setup_inline_diag()
         self._setup_restart_files()
         self._setup_cpp_defs()
 
         # make the job
         self._make_job_string()
 
-        # compile the code
-        if share_executables:
-            if base_directory is None:
-                self.logger.warning('base_directory is needed to share executables, compiling instead')
-                self._compile()
+        # determine if we need to compile the code and if any options are necessary
+        compile_opts = ""
+        if share_source_code:
+            if share_executables:
+                if base_member:
+                    need_compilation = True
+                else:
+                    self.logger.info(f'{self.runid} : using executables from {base_directory} instead of compiling...')
+                    need_compilation = False
             else:
-                self._compile_shared(base_directory)
+                need_compilation = True
+                # compile in "local" temporary directory to keep isolated build directories
+                compile_opts += " -l"
+                if not base_member:
+                    # we need to clean the link to the executables directory from the base directory
+                    self.run_command(f'rm -f {os.path.join(self.ccrnsrc,"executables")}')
         else:
-            self._compile()
+            need_compilation = True
+
+        # build if needed
+        if need_compilation:
+            self._compile(compile_opts = compile_opts)
 
         # save restart files to backend
         self._save_restart_files()
 
-        # ensure PHYS_PARM options have been added to the RUNPATH version of the file.
-        if not self.phys_parm_from_local:
-            self._sync_runpath_file('PHYS_PARM', self.phys_parm)
-        if not self.inline_from_local:
-            self._sync_runpath_file('INLINE_DIAG_NL', self.inline_diag_nl)
+        # perform explicit namelist updates
+        self._setup_namelists()
 
         self.is_setup = True
-        self.logger.info(self.runid + ': setup succesful for ' + self.runid)
+        self.logger.info(f'{self.runid} : setup succesful for {self.runid}')
 
     def delete_job(self):
         """

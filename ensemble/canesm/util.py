@@ -372,11 +372,23 @@ def read_table(filename: str):
     data_dict = {}
     for key in data.keys():
         if ':' in key:
-            try:
-                data_dict[key.split(':')[0]][key.split(':')[1]] = [x for x in data[key].values]
-            except KeyError:
-                data_dict[key.split(':')[0]] = {}
-                data_dict[key.split(':')[0]][key.split(':')[1]] = [x for x in data[key].values]
+            # this column is for a nested dictionary
+            #   note: this approach could be generalized for arbitrary nesting if desired
+            nested_keys = key.split(':')
+
+            # add up to two levels of nested dictionaries
+            if nested_keys[0] not in data_dict:
+                data_dict[nested_keys[0]] = {}
+            if len(nested_keys) > 2 and nested_keys[1] not in data_dict[nested_keys[0]]:
+                data_dict[nested_keys[0]][nested_keys[1]] = {}
+            if len(nested_keys) > 3:
+                raise Exception("Unsupported run table key {}".format(key))
+
+            # populated nested dictionaries
+            if len(nested_keys) == 2:
+                data_dict[nested_keys[0]][nested_keys[1]] = [x for x in data[key].values]
+            elif len(nested_keys) == 3:
+                data_dict[nested_keys[0]][nested_keys[1]][nested_keys[2]] = [x for x in data[key].values]
         else:
             data_dict[key] = [x for x in data[key].values]  # convert to list from array
 
