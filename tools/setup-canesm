@@ -174,7 +174,7 @@ if [ -z "$CANESM_SRCLNK" ]; then
     git clone $CANESM_REPO CanESM|| bail "Failed to clone $CANESM_REPO ...is this a valid & accessible repository?"
     cd CanESM
 
-    git checkout $CANESM_VER || bail "Failed to checkout ${CANESM_VER}...is this a valid reference in CanESM5 (SHA1, branch or tag)?"
+    git checkout --recurse-submodules $CANESM_VER || bail "Failed to checkout ${CANESM_VER}...is this a valid reference in CanESM5 (SHA1, branch or tag)?"
     git submodule update --recursive --init --checkout || bail "Problem checking out submodules from CanESM super repo. Check that ${CANESM_VER} is a working version of the model"
 
     if [ -s CCCma_tools/tools/adv-setup ]; then 
