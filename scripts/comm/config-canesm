@@ -126,6 +126,7 @@ function config_agcm_modl_dat(){
                     ioztyp          \
                     ioxtyp          \
                     iyear           \
+                    ilaun           \
                     nnode_a         \
                     NRFP            \
                     delt            \
