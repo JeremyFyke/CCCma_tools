@@ -1,6 +1,7 @@
 """Main module."""
 import json
 import collections.abc
+import os
 
 """
 # Configuration
@@ -43,7 +44,19 @@ def load_json(config_file):
     return config
 
 def update(d,u):
-   """    https://stackoverflow.com/questions/3232943/update-value-of-a-nested-dictionary-of-varying-depth
+   """    
+   Recursively update a dictionary, d, with an update, u.
+
+   If an item appears in only one dictionary, it is included in the result.
+
+   Inputs:
+     d : dict to update
+     u : dict of updates
+   Returns
+     d : updated dict  
+
+   Based on:
+   https://stackoverflow.com/questions/3232943/update-value-of-a-nested-dictionary-of-varying-depth
    """
    for k, v in u.items():
       if isinstance(v, collections.abc.Mapping):
@@ -52,21 +65,39 @@ def update(d,u):
          d[k] = v
    return d
 
-def load_config(config_file="/home/ncs001/canesm/CONFIG/models/canesm50_p1.json", config_hierachy = []):
-   model_config = load_json(config_file)
-   config_hierachy.append(model_config)       
-   if model_config['info']['inherits_from']:
-      print("I inherit from", model_config['info']['inherits_from'])
-      model_config=load_config(config_file="/home/ncs001/canesm/CONFIG/models/" + model_config['info']['inherits_from'] +'.json', 
-                  config_hierachy=config_hierachy)
+def load_config(config_file, config_hierachy=None):
+   """
+   Load a configuration json, recursively inheriting attributes from all "parents"
+
+   """
+   # Curiously, assigning config_hierachy to an empty default
+   # leads to persistent values leaking across function calls.
+   if config_hierachy is None:
+      config_hierachy = []
+
+   config = load_json(config_file)
+   config_hierachy.append(config)       
+   if config['info']['inherits_from']:
+      config_dir = os.path.dirname(config_file)
+      config_file_parent = os.path.join(config_dir, config['info']['inherits_from'] + '.json')
+      if os.path.exists(config_file_parent):
+          config = load_config(config_file=config_file_parent, config_hierachy=config_hierachy)
+      else:
+         raise SystemExit(f'File {config_file_parent} not found. Check inheritance in {config_file}')
    else:
       if len(config_hierachy)>1:
+         config = {}
          config_hierachy.reverse()
-         model_config = {}
-         for i,config in enumerate(config_hierachy):
-            model_config = update(model_config, config)
-   return model_config
+         for child in config_hierachy:
+            config = update(config, child)
+   return config
 
-model_config = load_config()
+def new_func():
+    config_hierachy = []
+
+model_config = load_config(config_file="/home/ncs001/canesm/CONFIG/models/canesm50_p1.json")
 print(model_config)
+
+experiment_config = load_config(config_file="/home/ncs001/canesm/CONFIG/experiments/cmip6/cmip6-historical_canesm50-p2.json")
+print(experiment_config)
 
