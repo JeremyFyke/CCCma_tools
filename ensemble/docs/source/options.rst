@@ -351,6 +351,40 @@ namelists, it can by adding additional dictionaries under ``namelist_mods``
         INLINE_DIAG_NL:
             Llidar_sim: .false.  # will be set consistently across the ensemble
 
+
+**Modifying AGCM tracer properites**
+
+Recent work to the ``CanAM`` has made it much easier modify the tracer
+attributes within the AGCM, through the use of the ``&tracer_config`` namelist
+in ``modl.dat``. Most notable of the configurable variables is
+``tracers_inp_list``, which can be a list of lists that are used to modify
+things like a tracer's ``XREF`` or ``MW`` - for specifics on this, developers
+are directed to the 
+`trinfo <https://gitlab.com/cccma/canam/-/blob/30eed07cd24e20147b0c97f0e00206ad61aba857/spectral_canesm/lsmod/trinfo.F90>`_ 
+``module``. 
+
+Modifying this namelist variable *is supported by the ensmeble tool*, but care
+must be taken to make sure the changes are made correctly. Specifically, users
+need to surround the each list of lists in single quotations (``'``), with
+double quotations ``"`` used to group each sublist. For example, say a user
+wants to turn off the advection of tracer ``TRAC1``, and ``TRAC2`` for one of
+two members, and leave it on for the other, it would need to be specified as:
+
+.. code-block:: yaml
+
+    namelist_mods:
+        modl.dat:
+            tracers_inp_list : [ '"TRAC1,ADV=0","TRAC2,ADV=0"', '"TRAC1,ADV=1","TRAC2,ADV=1"' ] 
+
+Likewise, if the user simply wants to turn off the advection for ``TRAC1`` and
+``TRAC2`` across the ensemble, it can be done via:
+
+.. code-block:: yaml
+
+    namelist_mods:
+        modl.dat:
+            tracers_inp_list : '"TRAC1,ADV=0","TRAC2,ADV=0"'
+    
 .. _cpp_defs:
 
 CPP Definitions
