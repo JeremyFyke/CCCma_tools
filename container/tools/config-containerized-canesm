@@ -6,6 +6,7 @@ set -e
 # perform main model configuration
 config_file="$(pwd)/canesm.cfg"
 [[ ! -f "$config_file" ]] && bail "canesm.cfg must exist!"
+source $config_file
 ${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm/config-canesm config_file=$config_file
 
 #~~~~~~~ pull in addition container specifc files into the config directory
@@ -13,5 +14,8 @@ cd ${WRK_DIR}/config
 
 #~~ singularity image
 cp $CONTAINER_IMAGE .
+
+#~~ remove cccjob files
+rm -f *basefile
 
 cd - >> /dev/null
