@@ -45,7 +45,7 @@ for arg in "$@"; do
         var=$(echo $arg | awk -F\= '{printf "%s",$1}') 	# split out variable
         val=$(echo $arg | awk -F\= '{printf "%s",$2}') 	# split out variable value
         case $var in
-            runid) RUNID="$val"             ;; # file containin configuration params
+            runid) RUNID="$val"             ;; # file containing configuration params
              repo) SOURCE_REPOSITORY="$val" ;; # location of source code
           version) VERSION="$val"           ;; # commit/branch to checkout
                 *) usage ; bail "Invalid command line arg --> $arg <--" ;;
@@ -66,7 +66,7 @@ cd $WRK_DIR
 # clone/checkout desired repo/version
 git clone --recursive $SOURCE_REPOSITORY canesm || bail "Failed to clone $SOURCE_REPOSITORY!"
 cd canesm 
-git checkout $VERSION || bail "Failed to checkout $VERSION!"
+git checkout --recurse-submodules $VERSION || bail "Failed to checkout $VERSION!"
 git submodule update
 cd - >> /dev/null 
 

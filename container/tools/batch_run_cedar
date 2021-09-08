@@ -32,7 +32,8 @@ cd $SLURM_TMPDIR
 # GET required files and data
 srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rp ${INPUT_DIR}/* $SLURM_TMPDIR
 srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rfp ${EXEC_STORAGE_DIR}/* $SLURM_TMPDIR
-srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -rfp ${config_dir}/* $SLURM_TMPDIR
+srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -fp ${config_dir}/* $SLURM_TMPDIR
+srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 cp -fp ${config_dir}/namelists/* $SLURM_TMPDIR
 
 # Get new restarts if we are not in the first year
 if [ "$CURRENT_YEAR" -gt "$START_YEAR" ]; then
@@ -97,14 +98,15 @@ module load singularity
 
 #ls > run_start_files
 
-# Note:
-#   - Timers:
-#      - The agcm timer is set according to 'kstart' in the AGCM restart, and 'kfinal' in modl.dat, where they represent the number of 15 min time-steps. For the default
-#        picontrol restart (year 5549), 'kstart' is set to 5549 x 4 x 24 x 365 = 194436960.
-#      - The nemo timer also use number of time-steps, but is controlled 'nn_it000' and 'nn_itend' in the nemo 'namelist' file
-#      - The coupler timer is set via the 'env_run*_year' variables in 'nl_coupler_par'
-#   - When setting the run command, the '-n' MPI allocations must match those used in the AGCM compilation and NEMO namelist
+# update counters
+update_agcm_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 agcm_timestep=900 namelist_file=modl.dat
+update_coupler_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 runid=$RUNID namelist_file=nl_coupler_par
+if [[ $CONFIG == "ESM" ]]; then
+    update_nemo_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 nemo_timestep=3600 namelist_file=namelist
+fi
 
+# Define run command
+#   - When setting the run command, the '-n' MPI allocations must match those used in the AGCM compilation and NEMO namelist
 container_name=$(basename ${CONTAINER_IMAGE})
 if [[ $CONFIG == "ESM" ]]; then
     run_command="mpirun -n 32 singularity exec -B /localscratch ${container_name} ./${agcm_exec} : -n 1 singularity exec -B /localscratch ${container_name} ./${coupler_exec} : -n 56 singularity exec -B /localscratch ${container_name} ./${nemo_exec}"
@@ -134,19 +136,7 @@ if (( nemo_end_step == time_step )) ; then
     next_year=$(( $CURRENT_YEAR + 1 ))
     
     if (( next_year <= STOP_YEAR )) ; then
-        # update counters
-        # TODO: update this so the same code to update counters is used in config-canesm 
-        nemo_end_step=$(( next_year * 365 * 24 ))
-        nemo_start_step=$(( (next_year - 1) * 365 * 24 + 1 ))
-        nemo_prestart_step=$(( (next_year - 1) * 365 * 24 ))
-        nemo_prestart_step=$(echo $nemo_prestart_step | awk -F':' '{printf "%4.8d",$1}')
-        agcm_kfinal=$(( next_year * 365 * 24 *4 ))
-        sed -i "s/kfinal.*=.*/kfinal=${agcm_kfinal},/g" ${config_dir}/modl.dat
-        sed -i "s/nn_it000.*=.*/nn_it000 = ${nemo_start_step}/g" ${config_dir}/namelist
-        sed -i "s/nn_itend.*=.*/nn_itend = ${nemo_end_step}/g" ${config_dir}/namelist
-        sed -i "s/nn_date0.*=.*/nn_date0 = ${next_year}0101/g" ${config_dir}/namelist
-        sed -i "s/env_run_start_year=.*/env_run_start_year=${next_year}/g" ${config_dir}/nl_coupler_par
-        sed -i "s/env_run_stop_year=.*/env_run_stop_year=${next_year}/g" ${config_dir}/nl_coupler_par
+        # update current year
         sed -i "s/CURRENT_YEAR=.*/CURRENT_YEAR=${next_year}/" canesm.cfg
 
         # launch next year
