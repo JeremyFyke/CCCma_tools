@@ -7,7 +7,8 @@ set -e
 config_file="$(pwd)/canesm.cfg"
 [[ ! -f "$config_file" ]] && bail "canesm.cfg must exist!"
 source $config_file
-${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm/config-canesm config_file=$config_file
+export PATH=$PATH:${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm
+config-canesm config_file=$config_file
 
 #~~~~~~~ pull in addition container specifc files into the config directory
 cd ${WRK_DIR}/config

@@ -193,8 +193,12 @@ function get_and_config_agcm_namelists(){
     # configure namelists
     #   - Add more configuration functions if necessary, or we can programatically determine what config 
     #     functions need to be called
-    config_agcm_modl_dat
-    config_agcm_RF_RTP
+    if [[ "$namelists_to_extract" == *modl.dat* ]]; then
+        config_agcm_modl_dat
+    fi
+    if [[ "$namelists_to_extract" == *RF_RTP* ]]; then
+        config_agcm_RF_RTP
+    fi
 }
 
 function config_nemo_namelist_pisces(){
@@ -374,11 +378,22 @@ function get_and_config_nemo_namelists(){
     # configure namelists
     #   - Add more configuration functions if necessary, or we can programatically call
     #     config* functions
-    config_nemo_namelist
-    config_nemo_namelist_ice
-    [[ $namelists_to_extract == *namelist_top* ]]       && config_nemo_namelist_top
-    [[ $namelists_to_extract == *namelist_cfc* ]]       && config_nemo_namelist_cfc
-    [[ $namelists_to_extract == *namelist_pisces* ]]    && config_nemo_namelist_pisces
+    if [[ " $namelists_to_extract " == *" namelist "* ]]; then
+        # note that special care to avoid flagging namelist_*
+        config_nemo_namelist
+    fi
+    if [[ "$namelists_to_extract" == *namelist_ice* ]]; then
+       config_nemo_namelist_ice
+    fi
+    if [[ "$namelists_to_extract" == *namelist_top* ]]; then
+        config_nemo_namelist_top
+    fi
+    if [[ "$namelists_to_extract" == *namelist_cfc* ]]; then
+        config_nemo_namelist_cfc
+    fi
+    if [[ "$namelists_to_extract" == *namelist_pisces* ]]; then
+        config_nemo_namelist_pisces
+    fi
 }
 
 function config_coupler_nl_coupler_par(){
@@ -438,7 +453,9 @@ function get_and_config_coupler_namelists(){
 
     # config namelists
     #   - Add more configuration functions if necessary
-    config_coupler_nl_coupler_par
+    if [[ "$namelists_to_extract" == *nl_coupler_par* ]]; then
+        config_coupler_nl_coupler_par
+    fi
 }
 
 function generate_cpp_files(){
