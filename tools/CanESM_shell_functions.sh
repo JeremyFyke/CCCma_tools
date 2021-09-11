@@ -412,6 +412,7 @@ function update_agcm_counters(){
     # values that get updated
     local kfinal
     local kstart
+    local iyear
 
     # input params
     local start_date
@@ -483,9 +484,10 @@ function update_agcm_counters(){
     # set agcm specific vars
     kstart=$timesteps_between_ref_start                                         # represents final timestep from the previous chunk/run
     kfinal=$(( initial_timestep_counter + timesteps_between_start_stop - 1))    # final timestep - minus 1 to account for inclusion of first step
+    iyear=${start_date%%-*}
 
     # make namelist mods
-    mod_nl ${namelist_file} kfinal kstart
+    mod_nl ${namelist_file} kfinal kstart iyear
 }
 
 function increment_day(){
