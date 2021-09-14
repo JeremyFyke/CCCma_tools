@@ -144,14 +144,6 @@
  emisfile=''
  acftemfl=''
 
-
-# files for PLA.
- actdat0=urks_actdat0
- actdat1=urks_actdat1
- coagdat=urks_coagdat
- amdat=urks_amdat4
- ssdat=urks_ssdat
-
 # llchem is the name of the non-transient aerosol emissions forcing data.
 # llchem=ipemi_cl_128_64;
 # llchem=ipemi_cl_128_64_duemi_orilai;
@@ -572,129 +564,6 @@ couplermod="00000";
  sref="   7.18E-3";   spow="        1.";
  ilaun=0;
 
-# tracer names
-
-  it01=LWC;  it02=IWC;  it03=BCO;  it04=BCY;  it05=OCO;
-  it06=OCY;  it07=SSA;  it08=SSC;  it09=DUA;  it10=DUC;
-  it11=DMS;  it12=SO2;  it13=SO4;  it14=HPO;  it15=H2O;
-  it16=CO2;
-
-# tracer reference values (default=0 for all tracers)
-
-  xref01=0.         #   LWC
-  xref02=0.         #   IWC
-  xref03=5.03e-10   #   BCO
-  xref04=3.93e-10   #   BCY
-  xref05=2.27e-09   #   OCO
-  xref06=3.35e-09   #   OCY
-  xref07=1.35e-08   #   SSA
-  xref08=1.07e-07   #   SSC
-  xref09=3.57e-06   #   DUA
-  xref10=2.79e-05   #   DUC
-  xref11=2.91e-10   #   DMS
-  xref12=5.72e-09   #   SO2
-  xref13=1.41e-09   #   SO4
-  xref14=0.0        #   HPO
-  xref15=0.0        #   H2O
-  xref16=0.0        #   CO2
-
-# tracer power values (default=1 for all tracers)
-
-  xpow01=1.         #   LWC
-  xpow02=1.         #   IWC
-  xpow03=1.         #   BCO
-  xpow04=1.         #   BCY
-  xpow05=1.         #   OCO
-  xpow06=1.         #   OCY
-  xpow07=1.         #   SSA
-  xpow08=1.         #   SSC
-  xpow09=1.         #   DUA
-  xpow10=1.         #   DUC
-  xpow11=1.         #   DMS
-  xpow12=1.         #   SO2
-  xpow13=1.         #   SO4
-  xpow14=1.         #   HPO
-  xpow15=1.         #   H2O
-  xpow16=1.         #   CO2
-
-# tracer advection: 1/0 flag for tracer advection (on/off)
-  adv01=0;   adv02=0;  adv03=1;   adv04=1;    adv05=1;
-  adv06=1;   adv07=1;  adv08=1;   adv09=1;    adv10=1;
-  adv11=1;   adv12=1;  adv13=1;   adv14=0;    adv15=0;
-  adv16=1;
-
-# tracer physics: 1/0 flag for physics on tracer turned on/off
-#                 phxx=1 by default for all tracers
-  phs01=0;  phs02=0;  phs15=-1;
-
-# molecular weights in g/mole (-1 means no chemistry and not used)
-  mw01=18.015;  mw02=18.015;  mw03=-1.;     mw04=-1.;  mw05=-1.;
-  mw06=-1.;     mw07=58.443;  mw08=58.443;  mw09=-1.;  mw10=-1.;
-  mw11=32.064;  mw12=32.064;  mw13=32.064;  mw14=-1.;  mw15=18.015;
-  mw16=44.011;
-
-# tracer surface flux:
-  srf01=0;   srf02=0;  srf03=0;   srf04=0;    srf05=0;
-  srf06=0;   srf07=0;  srf08=0;   srf09=0;    srf10=0;
-  srf11=0;   srf12=0;  srf13=0;   srf14=0;    srf15=0;
-  srf16=2;
-
-# wet deposition (default=0 for all tracers)
-  wet01=0;
-  wet02=0;
-  wet03=-1;
-  wet04=1;
-  wet05=-1;
-  wet06=1;
-  wet07=1;
-  wet08=1;
-  wet09=1;
-  wet10=1;
-  wet11=0;
-  wet12=1;
-  wet13=1;
-  wet14=0;
-  wet15=0;
-  wet16=0;
-
-# dry deposition (default=0 for all tracers)
-  dry01=0;
-  dry02=0;
-  dry03=1;
-  dry04=1;
-  dry05=1;
-  dry06=1;
-  dry07=1;
-  dry08=1;
-  dry09=1;
-  dry10=1;
-  dry11=0;
-  dry12=1;
-  dry13=1;
-  dry14=0;
-  dry15=0;
-  dry16=0;
-
-# convective chemistry (default=0 for all tracers)
-  cch01=0;
-  cch02=0;
-  cch03=-1;
-  cch04=1;
-  cch05=-1;
-  cch06=1;
-  cch07=1;
-  cch08=1;
-  cch09=1;
-  cch10=1;
-  cch11=0;
-  cch12=1;
-  cch13=1;
-  cch14=1;
-  cch15=0;
-  cch16=0;
-
-# boundary condition concentrations (ppm)
-
 # initial data for tracer?
   sdn="    0"
 
@@ -956,6 +825,7 @@ couplermod="00000";
  noxlfqinitauto=on
  f90mod=on
  plaforce=off
+ pla_access=off # access external data files for pla/pam
  relax=off
 
 ###

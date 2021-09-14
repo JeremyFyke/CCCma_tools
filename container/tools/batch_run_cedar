@@ -11,6 +11,8 @@ set -x
 # GET CONFIGURATION VARIABLES
 [ ! -f "canesm.cfg" ] && ( echo "canesm.cfg must exist!" ; exit 1 )
 
+echo $HOSTNAME
+
 CWD=$PWD
 
 . canesm.cfg
@@ -39,6 +41,7 @@ agcm_kfinal=$(( current_year * 365 * 24 *4 ))
 cd ${BIN_DIR}
 cp ${INPUT_DIR}/modl.dat .
 cp ${INPUT_DIR}/namelist .
+cp ${INPUT_DIR}/nl_coupler_par .
 
 # NEMO namelist
 sed -i "s/@kfinal/${agcm_kfinal}/g" modl.dat
@@ -147,17 +150,21 @@ export OUTPUT_DIR=${OUTPUT_DIR}/${current_year}
 mkdir -p ${OUTPUT_DIR}
 srun --ntasks=$SLURM_NNODES --ntasks-per-node=1 $CANESM_SRC_ROOT/CCCma_tools/container/tools/nodecp.sh
 
-# Do diagnostics
-cd $CWD
-sbatch --account=$CC_ACCOUNT $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_diag_cedar
+# check things completed as expected
+time_step=`cat time.step`
+if [ "$nemo_end_step" -eq "$time_step" ] ; then
 
-# Increment current_year. If <= $end_year, resubmit
-next_year=$(( $current_year + 1 ))
-
-if [ "$next_year" -le "$end_year" ]; then
-    sed -i "s/current_year=.*/current_year=${next_year}/" canesm.cfg
-    sbatch --account=$CC_ACCOUNT $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_run_cedar
+    # Do diagnostics
+    cd $CWD
+    sbatch --account=$CC_ACCOUNT $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_diag_cedar
+    
+    # Increment current_year. If <= $end_year, resubmit
+    next_year=$(( $current_year + 1 ))
+    
+    if [ "$next_year" -le "$end_year" ]; then
+        sed -i "s/current_year=.*/current_year=${next_year}/" canesm.cfg
+        sbatch --account=$CC_ACCOUNT $CANESM_SRC_ROOT/CCCma_tools/container/tools/batch_run_cedar
+    fi
 fi
-
 
 
