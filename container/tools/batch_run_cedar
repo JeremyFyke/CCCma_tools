@@ -13,9 +13,8 @@ echo "on $HOSTNAME"
 config_file=$(pwd)/canesm.cfg
 
 # GET CONFIGURATION VARIABLES
-[ ! -f "$config_file" ] && ( echo "$config_file must exist!" ; exit 1 )
-
-. $config_file
+[[ ! -f "$config_file" ]] && ( echo "$config_file must exist!" ; exit 1 )
+source $config_file
 
 # Check required variables are defined
 [[ ! -f "${CONTAINER_IMAGE}" ]]     && ( echo "CONTAINER_IMAGE must be defined and exist" ; exit 1 )
@@ -25,6 +24,9 @@ config_file=$(pwd)/canesm.cfg
 [[ -z "${OUTPUT_DIR}" ]]            && ( echo "OUTPUT_DIR must be defined" ; exit 1 )
 [[ -z "${WRK_DIR}" ]]               && ( echo "WRK_DIR must be defined"; exit 1 )
 config_dir="${WRK_DIR}/config"
+
+# Get useful CanESM shell functions
+source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
 
 # Move to tmpdir
 cd $SLURM_TMPDIR
@@ -94,29 +96,27 @@ module load StdEnv/2016.4 nixpkgs/16.09 gcc/7.3.0 mpich/3.2.1 netcdf-fortran/4.4
 module unload intel openmpi
 module load singularity
 
-#set -x
-
 #ls > run_start_files
 
 # update counters
 update_agcm_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 agcm_timestep=900 namelist_file=modl.dat
 update_coupler_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 runid=$RUNID namelist_file=nl_coupler_par
-if [[ $config == "ESM" ]]; then
+if [[ $CONFIG == "ESM" ]]; then
     update_nemo_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 nemo_timestep=3600 namelist_file=namelist
 fi
 
 # Define run command
 #   - When setting the run command, the '-n' MPI allocations must match those used in the AGCM compilation and NEMO namelist
 container_name=$(basename ${CONTAINER_IMAGE})
-if [[ $config == "ESM" ]]; then
+if [[ $CONFIG == "ESM" ]]; then
     run_command="mpirun -n 32 singularity exec -B /localscratch ${container_name} ./${agcm_exec} : -n 1 singularity exec -B /localscratch ${container_name} ./${coupler_exec} : -n 56 singularity exec -B /localscratch ${container_name} ./${nemo_exec}"
-elif [[ $config == "AMIP" ]]; then
+elif [[ $CONFIG == "AMIP" ]]; then
     run_command="mpirun -n 32 singularity exec -B /localscratch ${container_name} ./${agcm_exec} : -n 1 singularity exec -B /localscratch ${container_name} ./${coupler_exec}"
 else
     echo "Unsupported run config"
     exit 1
 fi
-time ${run_command} > output.${RUNID}.${SLURM_JOBID} 2>&1
+time ${run_command}
 
 export OUTPUT_DIR=${OUTPUT_DIR}/${CURRENT_YEAR}
 mkdir -p ${OUTPUT_DIR}

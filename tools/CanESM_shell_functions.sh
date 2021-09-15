@@ -396,7 +396,7 @@ function update_coupler_counters(){
     env_start="mc_${runid}_${incremented_start_year}_m${incremented_start_month}_"
 
     # make changes
-    mod_nl $namelist_file env_run_start_year env_run_start_month env_run_stop_year env_run_stop_month env_model env_start
+    mod_nl $namelist_file env_run_start_year env_run_start_month env_run_stop_year env_run_stop_month _char_env_model _char_env_start
 }
 
 function update_agcm_counters(){

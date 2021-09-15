@@ -553,7 +553,7 @@ mv ${call_dir}/${shell_params_file} .
 namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
 mkdir -p namelists
 pushd namelists >> /dev/null
-case $config in
+case $CONFIG in
     "ESM") 
         get_and_config_agcm_namelists $namelist_storage_dir $agcm_namelists
         get_and_config_nemo_namelists $namelist_storage_dir $nemo_namelists
@@ -573,7 +573,7 @@ echo "Configured run namelists and stored in config/namelists! See $(basename $m
 echo ""
 
 # generate cpp files (ESM/AMIP only)
-if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
+if [[ "$CONFIG" == "ESM" || "$CONFIG" == "AMIP" ]]; then
     generate_cpp_files $cppdefs_file $cppdefs_diag namelists/modl.dat
 fi
 popd >> /dev/null
