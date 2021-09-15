@@ -541,7 +541,7 @@ ln -sf ${CANESM_SRC_ROOT}/CCCma_tools/cccjob_dir/lib/jobdefs/${model_basefile}_j
 ln -sf ${CANESM_SRC_ROOT}/CCCma_tools/cccjob_dir/lib/jobdefs/${diag_basefile}_jobdef diag_basefile
 
 # make link to associated cppdef directory
-ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${config}/cppdefs cppdefs
+ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/cppdefs cppdefs
 
 # bring shell params file in
 mv ${call_dir}/${shell_params_file} .
