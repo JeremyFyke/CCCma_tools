@@ -34,4 +34,4 @@ echo "Compiling ${CONFIG} executables from ${CANESM_SRC_ROOT}"
 echo "batch_compile_cedar PWD: " $CWD
 tools_path="${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm/"
 singularity_options="--pwd ${CWD} -e -B /home -B /project -B /scratch -B /localscratch --env APPEND_PATH=/${tools_path}"
-singularity exec $singularity_options ${WRK_DIR}/config/${container_name} ${WRK_DIR}/canesm/CONFIG/COMMON/compile-canesm.sh -l agcm_nl=${WRK_DIR}/config/modl.dat
+singularity exec $singularity_options ${WRK_DIR}/config/${container_name} ${WRK_DIR}/canesm/CONFIG/COMMON/compile-canesm.sh -l
