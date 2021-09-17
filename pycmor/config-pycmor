@@ -1,10 +1,41 @@
 #!/bin/bash
 # helper utility to help setup cmorization using python
+#=============
+# Define usage
+#=============
+Usage='Usage:
+
+    config-pycmor [-c] [-h] [WORKING_DIRECTORY]
+    
+        Setup up directory for cmorization, bringing in the necessary files 
+        from the assocaited ncconv repository.
+
+        Positional arguments:
+
+            WORKING_DIRECTORY : (optional) tells config-pycmor to create the conversion directory
+                                            in the given WORKING_DIRECTORY. If NOT given, config-pycmor
+                                            creates the converstion directory in the present 
+                                            directory
+        
+        Flags:
+           -c   : instead of linking in the variable tables and other cmor input files, copy them in instead
+           -h   : display this usage message!
+'
 
 #=========
 # Preamble
 #=========
-# Define working directory
+# Process flags
+while getopts ch opt; do
+    case $opt in 
+        c) copy_files="yes"         ;;
+        h) echo "$Usage"; exit      ;;
+        ?) echo "$Usage"; exit 1    ;;
+    esac
+done
+shift $(( OPTIND - 1 ))
+
+# Define working directory, using the first positional argument if given
 WRKDIR_NAME="netcdfconv"
 if [ -z "$1" ]; then
     # no arg given, create in CWD
@@ -22,7 +53,7 @@ DIRVER=01
 WRK_DIR0=$WRK_DIR
 while [ -d ${WRK_DIR} ]; do  
     WRK_DIR=${WRK_DIR0}${DIRVER}
-    DIRVER=`echo $DIRVER | awk '{printf "%02d",$1+1}'`  
+    DIRVER=$(echo $DIRVER | awk '{printf "%02d",$1+1}')
 done
 
 # set other useful environment variables
@@ -31,8 +62,6 @@ SCRIPT_DIR=$(dirname $0)            # relative path to this script
 SCRIPT_DIR=$(cd $SCRIPT_DIR && pwd) # absolute path to this script
 datef=$(date +"%Y-%m-%d %T")        # date
 case $(hostname) in                 # determine hall number
-    hpcr1-* | *ppp1* | cs1be* ) HALLN=1 ;;
-    hpcr2-* | *ppp2* | cs2be* ) HALLN=2 ;;
     hpcr3-* | *ppp3* | cs3be* ) HALLN=3 ;;
     hpcr4-* | *ppp4* | cs4be* ) HALLN=4 ;;
     * ) 
@@ -50,12 +79,24 @@ cd $CWD
 mkdir $WRK_DIR
 cd $WRK_DIR
 
+if [[ ! -d $NCCONV_DIR ]]; then
+    echo "Failed to locate the NCCONV directory! Does $NCCONV_DIR exist?"
+    exit 1
+fi
+
 # bring in pertinent files
-cp $NCCONV_DIR/pycmor/callcp.sh .
-if [ $? -eq 1  ]; then echo 'Could not locate NCCONV_DIR. Exiting.'; exit; fi # if copying callcp.sh fails, abort
-ln -s $NCCONV_DIR/cmor_tools/CMIP6_CVs/ .
-ln -s $NCCONV_DIR/cmor_tools/cmip6-cmor-tables/ .
-ln -s $NCCONV_DIR/tables/cccma_user_input.json .
+#   - note that the callcp script requires user modification so its always copied in
+cp $NCCONV_DIR/pycmor/callcp.sh . 
+if [[ $copy_files == "yes" ]]; then
+    cp -r $NCCONV_DIR/cmor_tools/CMIP6_CVs .
+    cp -r $NCCONV_DIR/cmor_tools/cmip6-cmor-tables .
+    cp $NCCONV_DIR/tables/cccma_user_input.json .
+else
+    ln -s $NCCONV_DIR/cmor_tools/CMIP6_CVs/ .
+    ln -s $NCCONV_DIR/cmor_tools/cmip6-cmor-tables/ .
+    ln -s $NCCONV_DIR/tables/cccma_user_input.json .
+fi
+
 # set version component of output file path
 python $NCCONV_DIR/pycmor/set_dataset_version.py
 
