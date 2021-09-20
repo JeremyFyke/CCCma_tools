@@ -1,5 +1,0 @@
-Bootstrap: docker
-from: cccma/canesm-docker
-
-%post 
-    pip3 install f90nml
