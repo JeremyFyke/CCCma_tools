@@ -216,8 +216,6 @@ function config_nemo_namelist_cfc(){
 }
 
 function config_nemo_namelist_top(){
-    # Question - I need to confirm when this configuration is called. In 'nemo_prelude' it is ONLY done when
-    #   nemo_trc or nemo_carbon is activated, but I think it _should_ also be covered for nemo_cfc
     local ln_rsttr
     local cn_trcrst_in
     local cn_trcrst_out
