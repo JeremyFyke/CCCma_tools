@@ -58,7 +58,9 @@ function pad_integer(){
     # function to pad leading zeros
     local integer_to_pad
     local padded_length
-    integer_to_pad=$1
+
+    # first we remove any existing leading zeros so we don't confuse printf
+    integer_to_pad=$(echo $1 | sed 's/^0*//')
     padded_length=$2
     echo $(printf "%0${padded_length}d" $integer_to_pad)
 }
@@ -515,9 +517,9 @@ function increment_day(){
 
     # split date string on '-'
     date_array=( ${date_string//-/ } )
-    initial_year=${date_array[0]}
-    initial_month=${date_array[1]}
-    initial_day=${date_array[2]}
+    initial_year=$( echo ${date_array[0]} | sed 's/^0*//' )
+    initial_month=$( echo ${date_array[1]} | sed 's/^0*//' )
+    initial_day=$( echo ${date_array[2]} | sed 's/^0*//' )
     
     # convert initial month/day to day of year
     initial_day_of_year=$( conv_month_day_to_day_of_year $initial_month $initial_day )
@@ -717,14 +719,15 @@ function days_between(){
     fi
 
     # parse dates by splitting on '-' and pulling necessary fields
+    #   removing leading zeros
     start_date_array=( ${start_date//-/ } )
     stop_date_array=( ${stop_date//-/ } )
-    start_year=${start_date_array[0]}
-    start_month=${start_date_array[1]}
-    start_day=${start_date_array[2]}
-    stop_year=${stop_date_array[0]}
-    stop_month=${stop_date_array[1]}
-    stop_day=${stop_date_array[2]}
+    start_year=$( echo ${start_date_array[0]} | sed 's/^0*//')
+    start_month=$( echo ${start_date_array[1]} | sed 's/^0*//')
+    start_day=$( echo ${start_date_array[2]} | sed 's/^0*//')
+    stop_year=$( echo ${stop_date_array[0]} | sed 's/^0*//')
+    stop_month=$( echo ${stop_date_array[1]} | sed 's/^0*//')
+    stop_day=$( echo ${stop_date_array[2]} | sed 's/^0*//')
 
     # make sure stop_date > start_date
     if (( start_year > stop_year )) || 
@@ -782,11 +785,11 @@ function calc_chunk_stop_date(){
         bail "the given chunk time must be an integer representing the number of months!"
     fi
 
-    # split date
+    # split date and remove leading zeros
     start_date_array=( ${start_date//-/ } )
-    start_year=${start_date_array[0]}
-    start_month=${start_date_array[1]}
-    start_day=${start_date_array[2]}
+    start_year=$( echo ${start_date_array[0]} | sed 's/^0*//')
+    start_month=$( echo ${start_date_array[1]} | sed 's/^0*//')
+    start_day=$( echo ${start_date_array[2]} | sed 's/^0*//')
 
     # make sure date is fine
     if (( start_month > 12 )) || (( start_month < 1 )) ||
