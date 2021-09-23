@@ -816,6 +816,10 @@ function calc_chunk_stop_date(){
     extra_months=$(( ( chunk_time - 1 ) % 12 ))
     end_year=$(( start_year + full_years ))
     end_month=$(( start_month + extra_months ))
+    if (( end_month > 12 )); then
+        # need to roll over to next year
+        end_month=$(( end_month % 12 ))
+    fi
     end_day=$( days_in_month $end_month )
 
     # return
