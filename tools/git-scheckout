@@ -9,7 +9,7 @@
 
 [ -z "$1" ] && { echo "ERROR: You MUST specify a ref to checkout as the first arguement" ; exit 1 ; }
 
-git checkout $@
+git checkout --recurse-submodules $@
 git submodule update --recursive --checkout # At least start in a consistent place with the super repo
-git submodule foreach --recursive "git checkout $* || :" 
+git submodule foreach --recursive "git checkout --recurse-submodules $* || :"
 

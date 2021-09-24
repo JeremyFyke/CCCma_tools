@@ -55,5 +55,5 @@ fi
 #=================
 # Add the remotes!
 #=================
-git submodule foreach --recursive "git remote add ${remote_name} ${ROOT_ADDRESS}:${name_space}/\$name.git"
+git submodule foreach --recursive "git remote add ${remote_name} ${ROOT_ADDRESS}:${name_space}/\$(basename \$name).git"
 git remote add ${remote_name} ${ROOT_ADDRESS}:${name_space}/CanESM5.git
