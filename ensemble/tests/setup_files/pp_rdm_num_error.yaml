@@ -6,7 +6,7 @@ ver: develop_canesm  # git hash or branch name
 # Top level directory where the ensemble runs will be stored
 user: scrd108  # used for ssh connection
 run_directory: canesm_ensemble/testing/ens_ci  # base directory that will contain the ensemble members
-machine: hare  # brooks
+machine: banting  # brooks
 
 # Ensemble settings
 ensemble_size: 2
@@ -23,8 +23,9 @@ cpp_defs:
   cppdefs_diag_default:
     radforce: True
 
-phys_parm:
-  pp_rdm_num_pert: 0
+namelist_mods:
+    PHYS_PARM:
+      pp_rdm_num_pert: 0
 
 canesm_cfg:
   runmode: NEMO-AGCM-hist
