@@ -2,6 +2,10 @@
 import json
 import collections.abc
 import os
+import pprint
+import glob
+import fnmatch
+import shutil
 
 """
 # Configuration
@@ -92,12 +96,58 @@ def load_config(config_file, config_hierachy=None):
             config = update(config, child)
    return config
 
-def new_func():
-    config_hierachy = []
+def find_config_files(rootpath, filename, expected_number=1):
+   files = []
+   for root, dir, filenames in os.walk(rootpath):
+       for f in fnmatch.filter(filenames, filename):
+           files.append(os.path.join(root, f))
+  
+   nfiles = len(files)
+   if nfiles == expected_number:
+      return files
+   elif nfiles == 0:
+      raise NameError(f'No file named {filename} found at {rootpath}')
+   elif nfiles > expected_number:
+      raise ValueError(f'{nfiles} found matching {filename}, when only {expected_number} expected')   
 
-model_config = load_config(config_file="/home/ncs001/canesm/CONFIG/models/canesm50_p1.json")
-print(model_config)
+def setup_run_config_dir(runid='imsi-test-run'):
+   rundir = 'imsi-' + runid
+   if os.path.exists(rundir):
+      raise NameError(f'{rundir} already exists. Aborting. Using a unique runid.')
+   else:   
+      os.mkdir()
+      os.chdir()
 
-experiment_config = load_config(config_file="/home/ncs001/canesm/CONFIG/experiments/cmip6/cmip6-historical_canesm50-p2.json")
-print(experiment_config)
+   os.mkdir('config')
+   os.chdir('config')
+   
+def config_component(component, config):
+   """"""
 
+def config_run(srcpath, model, experiment):
+    experiment_files = find_config_files(srcpath, experiment + '*.json')
+    experiment_config = load_config(config_file=experiment_files[0])
+    print(json.dumps(experiment_config, sort_keys=True, indent=4))
+    cwd = os.getcwd()
+    for component, config in experiment_config['components'].items():
+       print(f'Configuring {component}')
+       os.mkdir(component)
+       os.chdir(component)
+       if config:
+          component_config_path = os.path.join(srcpath, config['config_dir'])
+          for k,v in config['cpp_defs'].items():
+             shutil.copyfile(os.path.join(component_config_path, k), os.path.basename(k))
+          for k,v in config['namelists'].items():
+             shutil.copyfile(os.path.join(component_config_path, k), os.path.basename(k))
+       os.chdir(cwd)
+
+   
+
+#config_run('/home/ncs001/canesm/', '', 'cmip6-piControl')
+
+#experiment_config = load_config(config_file="/home/ncs001/canesm/CONFIG/experiments/cmip6/cmip6-piControl_canesm50-p2.json")
+#model_config = load_config(config_file='/home/ncs001/canesm/CONFIG/models/' + experiment_config['info']['model'] + '.json')
+
+#print(json.dumps(experiment_config, sort_keys=True, indent=4))
+#config = update(model_config, experiment_config)
+#print(json.dumps(config, sort_keys=True, indent=4))
