@@ -796,7 +796,7 @@ sub format_vlist {
     $vval = sprintf "%5s",    $vval if $vname eq "moist";
     $vval = sprintf "%4s",    $vval if $vname eq "itrvar";
     $vval = sprintf "%10.4G", $vval if $vname eq "plid";
-    $vval = sprintf "%9.1f",  $vval if $vname eq "delt";
+    $vval = sprintf "%9.0f",  $vval if $vname eq "delt";
     $vval = sprintf "%5d",    $vval if $vname eq "lay";
     $vval = sprintf "%5d",    $vval if $vname =~ /^g\d\d$/;
     $vval = sprintf "%5d",    $vval if $vname =~ /^h\d\d$/;

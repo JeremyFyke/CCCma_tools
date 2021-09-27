@@ -43,10 +43,15 @@
  runmode=NEMO-AGCM-pi
  model_variant=p2
 
-# post-processing switch
-# with_post_processing = 1 means to post-process model output on frontend
-# with_post_processing = 0 means to run model only
+ # post-processing switch
+ # with_post_processing = 1 means to post-process model output on frontend
+ # with_post_processing = 0 means to run model only
  with_post_processing=1
+
+ # executable names
+ nemo_exec='nemo.exe'
+ agcm_exec="canam.exe"
+ coupler_exec="cancpl.exe"
 
  # 6-node configuration (CanAM: 3 nodes, CanCPL - 1 node shared with AGCM, CanNEMO: 3 nodes)
  phys_node=6
@@ -57,7 +62,7 @@
  nproc_c=1
  nnode_c=1
  cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
- cmd_runp2=': -n 144 -N 36 -d 1 -cc none ./nemo.exe '
+ cmd_runp2=': -n 144 -N 36 -d 1 -cc none ./${nemo_exec}'
  cmd_runp3=' '
 
  # Number of MPI tasks
@@ -127,13 +132,6 @@
  subfle=etopo5_gau_020_opt_200_129_64
  albtable=nasa_albedo_lookup_table_v3
  snow_rt_lut=snow_rt_lut2
-
-# files for PLA.
- actdat0=urks_actdat0
- actdat1=urks_actdat1
- coagdat=urks_coagdat
- amdat=urks_amdat4
- ssdat=urks_ssdat
 
 # llchem is the name of the non-transient aerosol emissions forcing data.
 # llchem=ipemi_cl_128_64;
@@ -555,132 +553,6 @@ couplermod="00000";
  sref="  7.27e-03";   spow="        1.";
  ilaun=0;
 
-# tracer names
-
-  it01=LWC;  it02=IWC;  it03=BCO;  it04=BCY;  it05=OCO;
-  it06=OCY;  it07=SSA;  it08=SSC;  it09=DUA;  it10=DUC;
-  it11=DMS;  it12=SO2;  it13=SO4;  it14=HPO;  it15=H2O;
-  it16=CO2;
-
-# tracer reference values (default=0 for all tracers)
-
-  xref01=0.         #   LWC
-  xref02=0.         #   IWC
-  xref03=4.40e-10   #   BCO
-  xref04=3.97e-10   #   BCY
-  xref05=1.38e-09   #   OCO
-  xref06=2.38e-09   #   OCY
-  xref07=1.19e-08   #   SSA
-  xref08=1.01e-07   #   SSC
-  xref09=4.30e-07   #   DUA
-  xref10=3.08e-06   #   DUC
-  xref11=1.25e-10   #   DMS
-  xref12=6.80e-09   #   SO2
-  xref13=1.39e-09   #   SO4
-  xref14=0.0        #   HPO
-  xref15=0.0        #   H2O
-  xref16=0.0        #   CO2
-
-# tracer power values (default=1 for all tracers)
-
-  xpow01=1.         #   LWC
-  xpow02=1.         #   IWC
-  xpow03=1.         #   BCO
-  xpow04=1.         #   BCY
-  xpow05=1.         #   OCO
-  xpow06=1.         #   OCY
-  xpow07=1.         #   SSA
-  xpow08=1.         #   SSC
-  xpow09=1.         #   DUA
-  xpow10=1.         #   DUC
-  xpow11=1.         #   DMS
-  xpow12=1.         #   SO2
-  xpow13=1.         #   SO4
-  xpow14=1.         #   HPO
-  xpow15=1.         #   H2O
-  xpow16=1.         #   CO2
-
-# tracer advection: 1/0 flag for tracer advection (on/off)
-  adv01=0;   adv02=0;  adv03=1;   adv04=1;    adv05=1;
-  adv06=1;   adv07=1;  adv08=1;   adv09=1;    adv10=1;
-  adv11=1;   adv12=1;  adv13=1;   adv14=0;    adv15=0;
-  adv16=1;
-
-# tracer physics: 1/0 flag for physics on tracer turned on/off
-#                 phxx=1 by default for all tracers
-  phs01=0;  phs02=0;  phs15=-1;
-
-# molecular weights in g/mole (-1 means no chemistry and not used)
-  mw01=18.015;  mw02=18.015;  mw03=-1.;     mw04=-1.;  mw05=-1.;
-  mw06=-1.;     mw07=58.443;  mw08=58.443;  mw09=-1.;  mw10=-1.;
-  mw11=32.064;  mw12=32.064;  mw13=32.064;  mw14=-1.;  mw15=18.015;
-  mw16=44.011;
-
-# tracer surface flux:
-  srf01=0;   srf02=0;  srf03=0;   srf04=0;    srf05=0;
-  srf06=0;   srf07=0;  srf08=0;   srf09=0;    srf10=0;
-  srf11=0;   srf12=0;  srf13=0;   srf14=0;    srf15=0;
-  srf16=2;
-
-# wet deposition (default=0 for all tracers)
-  wet01=0;
-  wet02=0;
-  wet03=-1;
-  wet04=1;
-  wet05=-1;
-  wet06=1;
-  wet07=1;
-  wet08=1;
-  wet09=1;
-  wet10=1;
-  wet11=0;
-  wet12=1;
-  wet13=1;
-  wet14=0;
-  wet15=0;
-  wet16=0;
-
-# dry deposition (default=0 for all tracers)
-  dry01=0;
-  dry02=0;
-  dry03=1;
-  dry04=1;
-  dry05=1;
-  dry06=1;
-  dry07=1;
-  dry08=1;
-  dry09=1;
-  dry10=1;
-  dry11=0;
-  dry12=1;
-  dry13=1;
-  dry14=0;
-  dry15=0;
-  dry16=0;
-
-# convective chemistry (default=0 for all tracers)
-  cch01=0;
-  cch02=0;
-  cch03=-1;
-  cch04=1;
-  cch05=-1;
-  cch06=1;
-  cch07=1;
-  cch08=1;
-  cch09=1;
-  cch10=1;
-  cch11=0;
-  cch12=1;
-  cch13=1;
-  cch14=1;
-  cch15=0;
-  cch16=0;
-
-# boundary condition concentrations (ppm)
-
-# initial data for tracer?
-  sdn="    0"
-
 # tile names
 
   ilt01=GEN;
@@ -695,7 +567,6 @@ couplermod="00000";
  use_cancpl=$use_cancpl
  cancpl_ver=''
  cancpl_repo=''
- build_cpl_opts="-k xlfimp=on "
 
  # cpl_rs_abort_if_missing_field = .false. means that the coupler will not abort
  # when it encounters a missing field in the coupler restat file.
@@ -716,17 +587,18 @@ couplermod="00000";
  save_cplhist=''
  save_cplhist_tavg=''
 
- # A value to add to the year (coupler time) when reading AGCM specified boundary conditions
- # (GT, SIC, SICN) from a file to get a different year from the file
- # specified_bc_year_offset is added to the current year, as determined by the coupler,
- # so a negative value will be subtracted
- specified_bc_year_offset=''
-
  #Specify the type of remapping used to remap windstress
  windstress_remap=''
 
  # Check to ensure that landfrac computed in coupler and restart are the same (retain behavior for p1)
  landfrac_bug=''
+
+ # Define useful/obvious location of CanESM source code
+ CANESM_SRC_ROOT=${CCRNSRC}/CanESM
+
+ # files to bundle in the restart file
+ agcm_restart_identifier="agcmrs"
+ agcm_restart_files="OLDRS OLDTS ${agcm_exec} modl.dat INLINE_DIAG_NL PHYS_PARM RF_RTP"
 
  # --- NEMO related parameters ---
  # If use_nemo = on then the NEMO ocean will be coupled with the AGCM
@@ -738,19 +610,8 @@ couplermod="00000";
  # execution and then read by the coupler to extract the relevant fields.
  nemo_rebuild_rsin=''
 
- # nemo_exec, nemo_ver, nemo_repo, nemo_build_opts are only used when nemo_compile = on
- # If nemo_exec is defined then a nemo executable by that name must be saved on DATAPATH
- # and this executable will be accessed and use when nemo_compile = off
- # If nemo_exec is not defined then a nemo executable will be compiled using information
- # from the variables nemo_ver, nemo_repo and nemo_build_opts when nemo_compile = on
- nemo_exec=''
  nemo_ver=''
  nemo_repo=''
- # Add or remove cpp keys when compiling nemo
- nemo_add_cpp_keys=''
- nemo_del_cpp_keys=''
- nemo_build_opts="arch=xlf_aix-cancpl refcfg=CCC_CANCPL_ORCA1_LIM cfg=CCC_CANCPL_ORCA1_LIM"
- nemo_compile=off
 
  # nemo_config identifies a particular configuration (e.g. CCC_CANCPL_ORCA1_LIM)
  nemo_config=''
@@ -763,19 +624,8 @@ couplermod="00000";
  output_level=''
  nemo_xmlio_server_def=''
 
- nemo_jpni=''
- nemo_jpnj=''
- nemo_jpnij=''
-
- # output the initial state (nemo_nn_istate = 1) or not (nemo_nn_istate = 0)
- nemo_nn_istate=''
-
- # time steps between creation of NEMO restart files (modulo referenced to 1)
- nemo_nn_stock=''
-
  # nemo_from_rest is used to flag starting nemo from rest rather than a restart
  # If nemo_from_rest = on then nemo_restart must be undefined
- # If nemo_from_rest = on then nemo_namelist and nemo_namelist_ice must be defined
  nemo_from_rest=''
 
  # The name of a tar file containing the NEMO restart files
@@ -800,22 +650,13 @@ couplermod="00000";
  # nemo_cfc = on means CFCs are enabled
  nemo_cfc=off
 
- # offset_cfc_year = an offset between the atmospheric history file and the model year
- offset_cfc_year=''
+ # nemo_ln_c14int=.true.  means interpolate the c14 fractionation over the historical period
+ # nemo_ln_c14int=.false. means use a constant value (0.)
+ nemo_ln_c14int=.false.
 
- # ln_c14int=.true.  means interpolate the c14 fractionation over the historical period
- # ln_c14int=.false. means use a constant value (0.)
- ln_c14int=.false.
-
- # ln_co2int=.true.  means interpolate the CO2 value from data read from a file.
- # ln_co2int=.false. means use a constant value (0.)
- ln_co2int=.false.
-
- # Check for FAFMIP related quantities
- ln_faftau=.false.
- ln_fafemp=.false.
- ln_fafhflx=.false.
- ln_fafheat=.false.
+ # nemo_ln_co2int=.true.  means interpolate the CO2 value from data read from a file.
+ # nemo_ln_co2int=.false. means use a constant value (0.)
+ nemo_ln_co2int=.false.
 
  nemo_fafmip_qtot=''
  nemo_fafmip_wfo=''
@@ -823,24 +664,6 @@ couplermod="00000";
  # nemo_pisces_offline = on  means use offline model with prescribed velocities
  nemo_pisces_offline=off
 
- # Identify files containing namelist input for NEMO (namelist) and LIM or CICE (namelist_ice)
- # These namelist files are only used when starting from rest or when nemo_force_namelist = on
- # These files must be saved on DATAPATH
- # nemo_namelist=cancpl_orca1_lim_namelist
- # nemo_namelist_ice=cancpl_orca1_lim_namelist_ice
- nemo_namelist=''
- nemo_namelist_ice=''
-
- # If nemo_force_namelist = on then
- #   if nemo_namelist or nemo_namelist_ice are defined then use these files found on disk
- #   else look for namelist files in the current nemo repos config directory
- # else
- #   use naemlist files found in the restart
- # endif
- nemo_force_namelist=on
-
- nemo_ln_rnf=.true.
- nemo_ln_rnf_emp=.true.
  nemo_runoff_core_monthly=''
 
  nemo_hist_file_suffix_list=""
@@ -849,11 +672,8 @@ couplermod="00000";
  nemo_hist_file_freq_list_save=""
 
  # Settings for NEMO AR6 diagnostics
- nemo_ln_diaptr=.true.
- nemo_ln_diaznl=.false.
  nemo_ln_subbas=.true.
  nemo_ln_ptrcomp=.true.
- nemo_nn_fwri=24
 
  # nemo_steps_in_job is the number of NEMO time steps to run
  # This number is determined internally and so is not normally set here
@@ -875,29 +695,15 @@ couplermod="00000";
  # NEMO time step in seconds
  nemo_rn_rdt=3600
 
- # remove (nemo_nn_closea = 0) or keep (nemo_nn_closea = 1) closed seas and lakes (ORCA)
- nemo_nn_closea=0
-
- # The index of the first NEMO time step
- nemo_nn_it000='1'
-
  # nemo_nn_ice identifies the ice model used in NEMO
  #   nemo_nn_ice = 0 mean no sea ice
  #   nemo_nn_ice = 2 mean LIM2
- #   nemo_nn_ice = 4 mean CICE
  nemo_nn_ice=2
 
- # nemo_ln_ctl toggles printing of diagnostic messages from NEMO
- # nemo_ln_ctl must be either .false. or .true. (ie a fortran logical constant)
- # since it is read from a fortran namelist
- nemo_ln_ctl=.true.
-
- # nn_fsbc is the number of NEMO time steps between each call to the surface
- # boundary condition routines (including the sea ice model)
- nemo_nn_fsbc=3
-
- # nemo_nn_msh  determines if NEMO will create (=1) a mesh file or not (=0)
- nemo_nn_msh=1
+ # namelist lists
+ agcm_namelists=""
+ coupler_namelists=""
+ nemo_namelists=""
 
  # These variables are set when the job string is created
    previous_year=NotSet
@@ -939,6 +745,7 @@ couplermod="00000";
  noxlfqinitauto=on
  f90mod=on
  plaforce=off
+ pla_access=off # access external data files for pla/pam
  relax=off
 
 ###

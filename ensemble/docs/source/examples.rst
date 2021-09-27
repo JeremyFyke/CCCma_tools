@@ -48,7 +48,7 @@ A Step-by-Step Guide
 
    .. code-block:: yaml
 
-      machine: hare
+      machine: bigmachine
       user: abc123
       run_directory: test_run
 
@@ -98,11 +98,6 @@ A Step-by-Step Guide
    .. code-block:: yaml
 
       tapeload: True
-
-   .. note::
-
-      There are some subtleties associated with restart files that are good to know and are
-      discussed in more detail :ref:`here<understanding_restarts>`
 
 7. **Additional Options**
 
@@ -185,16 +180,43 @@ And the table itself
 
 .. literalinclude:: ../../canesm/setup_examples/example_table.txt
 
-``canesm_cfg``, ``phys_parm`` or ``inline_diag_nl`` options can be adjusted in the table
+``canesm_cfg`` options can be adjusted in the table
 with the column name of ``file:option``. For example
 
 .. _canesm_cfg_table:
 
 .. code-block::
 
-   runid       restart_files   restart_dates   pp_rdm_num_pert canesm_cfg:runmode  phys_parm:pp_solar_const
-   run-001     mc_abc          4500_m12	       0               AMIP-nudged         1360.747
-   run-002     mc_abc          4550_m12	       2               AMIP-nudged         1361.747
-   run-003     mc_abc          4600_m12	       4               AMIP-nudged         1362.747
-   run-004     mc_abc          4650_m12	       6               AMIP-nudged         1363.747
-   run-005     mc_abc          4700_m12	       8               AMIP-nudged         1364.747
+   runid       restart_files   restart_dates   pp_rdm_num_pert canesm_cfg:runmode
+   run-001     mc_abc          4500_m12	       0               AMIP-nudged
+   run-002     mc_abc          4550_m12	       2               AMIP-nudged
+   run-003     mc_abc          4600_m12	       4               AMIP-nudged
+   run-004     mc_abc          4650_m12	       6               AMIP-nudged
+   run-005     mc_abc          4700_m12	       8               AMIP-nudged
+
+additionally, if you'd like make namelist modifications across the ensemble,
+simple add a column with the name
+``namelist_mods:NAMELIST_FILE:VARIABLE_TO_CHANGE``, where ``NAMELIST_FILE`` and
+``VARIABLE_TO_CHANGE`` should be replaced by the appropriate filename and
+variable, respectively. For example, extending the above example:
+
+.. code-block::
+
+   runid       restart_files   restart_dates canesm_cfg:runmode namelist_mods:PHYS_PARM:pp_solar_const
+   run-001     mc_abc          4500_m12	         AMIP-nudged              1360.747
+   run-002     mc_abc          4550_m12	         AMIP-nudged              1361.747
+   run-003     mc_abc          4600_m12	         AMIP-nudged              1362.747
+   run-004     mc_abc          4650_m12	         AMIP-nudged              1363.747
+   run-005     mc_abc          4700_m12	         AMIP-nudged              1364.747
+
+.. warning::
+
+   A known bug exists such that if a user specifies a ``namelist_mods:namelist:var`` column
+   in the run table file, it will make the ensemble tool ignore *all* other modifications to that
+   namelist. For example, if a user specifies a ``namelist_mods:PHYS_PARM:var`` and ``pp_rdm_num_pert``
+   in the run table, file, the ``pp_rdm_num_pert`` changes will be ignored. Additionally, if a user
+   specifies additional ``PHYS_PARM`` modifications in the main yaml/json file, they will also be
+   ignored.
+
+   If ``namelist_mods:namelist:var`` specifies a namelist file that isn't modified by other settings,
+   the tool should behave as expected.
