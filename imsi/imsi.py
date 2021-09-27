@@ -124,16 +124,37 @@ def setup_run_config_dir(runid='imsi-test-run'):
 def config_component(component, config):
    """"""
 
-def config_run(srcpath, model, experiment):
+def config_run(srcpath, selected_model, experiment, model=''):
     experiment_files = find_config_files(srcpath, experiment + '*.json')
     experiment_config = load_config(config_file=experiment_files[0])
-    print(json.dumps(experiment_config, sort_keys=True, indent=4))
+    if selected_model:
+       if selected_model in experiment_config['info']['models']:
+          experiment_config['info']['selected_model'] = model
+       else:
+          raise NameError(f'Model {model} not in the supported list of models for {experiment_files[0]}')   
+    elif len(experiment_config['info']['models']) > 0:
+          # If no model was specified, default to the first model in the supported list
+          experiment_config['info']['selected_model'] = experiment_config['info']['models'][0] 
+          selected_model = experiment_config['info']['selected_model']
+    else:
+       raise ValueError('No model specified')      
+
+    model_files =  find_config_files(srcpath, selected_model + '*.json')
+    model_config = load_config(config_file=experiment_files[0])
+
+    # 
+    config = update(model_config, experiment_config)
+
+    with open(f'imsi-config-{selected_model}_{experiment}.json', 'w') as outfile:
+       json.dump(config, outfile, sort_keys=False, indent=2)
+    print(json.dumps(config, sort_keys=False, indent=2))
     cwd = os.getcwd()
-    for component, config in experiment_config['components'].items():
+
+    for component, component_config in experiment_config['components'].items():
        print(f'Configuring {component}')
        os.mkdir(component)
        os.chdir(component)
-       if config:
+       if component_config:
           component_config_path = os.path.join(srcpath, config['config_dir'])
           for k,v in config['cpp_defs'].items():
              shutil.copyfile(os.path.join(component_config_path, k), os.path.basename(k))
@@ -142,12 +163,3 @@ def config_run(srcpath, model, experiment):
        os.chdir(cwd)
 
    
-
-#config_run('/home/ncs001/canesm/', '', 'cmip6-piControl')
-
-#experiment_config = load_config(config_file="/home/ncs001/canesm/CONFIG/experiments/cmip6/cmip6-piControl_canesm50-p2.json")
-#model_config = load_config(config_file='/home/ncs001/canesm/CONFIG/models/' + experiment_config['info']['model'] + '.json')
-
-#print(json.dumps(experiment_config, sort_keys=True, indent=4))
-#config = update(model_config, experiment_config)
-#print(json.dumps(config, sort_keys=True, indent=4))

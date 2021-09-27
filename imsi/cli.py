@@ -6,7 +6,7 @@ import os.path
 import subprocess
 import imsi
 
-def setup_run(runid, repo, ver, exp):
+def setup_run(runid, repo, ver, exp, model):
     '''Create a run directory, clone in the source code, and checkout version ver
     
     Inputs:
@@ -36,7 +36,7 @@ def setup_run(runid, repo, ver, exp):
     os.chdir(cwd)
     os.mkdir('config')
     os.chdir('config')
-    imsi.config_run(canesm_src_dir, '', exp)
+    imsi.config_run(canesm_src_dir, '', exp , model)
 
 def main():
     """Console script for imsi."""
@@ -48,6 +48,8 @@ def main():
     setup.add_argument('--repo', default='git@gitlab.com:cccma/canesm.git', help='url or path or repository to clone')
     setup.add_argument('--ver', default='develop_canesm', help='Version of the code to clone (commit, branch, tag...')
     setup.add_argument('--exp', default='cmip6-piControl', help='The experiment to run, contained under experiments directory in CanESM/CONFIG')
+    setup.add_argument('--model', default='', help='Optional. The model run, contained under model in CanESM/CONFIG. Can be changed later.')
+
 
     config = subparsers.add_parser('config', help='Configure a simulation')
 
@@ -55,7 +57,7 @@ def main():
 
     if args.command == 'setup':
         print(f'Cloning {args.ver} from {args.repo} for {args.runid}')
-        setup_run(args.runid, args.repo, args.ver, args.exp)
+        setup_run(args.runid, args.repo, args.ver, args.exp, args.model)
     
     if args.command == 'config':
         print("Configuring the model ala makejob")
