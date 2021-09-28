@@ -202,21 +202,10 @@ variable, respectively. For example, extending the above example:
 
 .. code-block::
 
-   runid       restart_files   restart_dates canesm_cfg:runmode namelist_mods:PHYS_PARM:pp_solar_const
-   run-001     mc_abc          4500_m12	         AMIP-nudged              1360.747
-   run-002     mc_abc          4550_m12	         AMIP-nudged              1361.747
-   run-003     mc_abc          4600_m12	         AMIP-nudged              1362.747
-   run-004     mc_abc          4650_m12	         AMIP-nudged              1363.747
-   run-005     mc_abc          4700_m12	         AMIP-nudged              1364.747
+   runid       restart_files   restart_dates  pp_rdm_num_pert canesm_cfg:runmode namelist_mods:PHYS_PARM:pp_solar_const
+   run-001     mc_abc          4500_m12	      0                 AMIP-nudged               1360.747
+   run-002     mc_abc          4550_m12	      2                 AMIP-nudged               1361.747
+   run-003     mc_abc          4600_m12	      4                 AMIP-nudged               1362.747
+   run-004     mc_abc          4650_m12	      6                 AMIP-nudged               1363.747
+   run-005     mc_abc          4700_m12	      8                 AMIP-nudged               1364.747
 
-.. warning::
-
-   A known bug exists such that if a user specifies a ``namelist_mods:namelist:var`` column
-   in the run table file, it will make the ensemble tool ignore *all* other modifications to that
-   namelist. For example, if a user specifies a ``namelist_mods:PHYS_PARM:var`` and ``pp_rdm_num_pert``
-   in the run table, file, the ``pp_rdm_num_pert`` changes will be ignored. Additionally, if a user
-   specifies additional ``PHYS_PARM`` modifications in the main yaml/json file, they will also be
-   ignored.
-
-   If ``namelist_mods:namelist:var`` specifies a namelist file that isn't modified by other settings,
-   the tool should behave as expected.
