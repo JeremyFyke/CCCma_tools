@@ -557,13 +557,6 @@ couplermod="00000";
 # namelists
 
  sref="   7.18E-3";   spow="        1.";
- ilaun=0;
-
-# tile names
-
-  ilt01=GEN;
-  ikt01=ULK; ikt02=RWT; ikt03=RIC;
-  iwt01=WAT; iwt02=SIC;
 
 #  * ...................... End Critical Parameters ...........................
 
