@@ -6,6 +6,7 @@ import pprint
 import glob
 import fnmatch
 import shutil
+import re
 
 """
 # Configuration
@@ -124,12 +125,38 @@ def setup_run_config_dir(runid='imsi-test-run'):
 def config_component(component, config):
    """"""
 
-def config_run(srcpath, selected_model, experiment, model=''):
+def set_machine(srcpath):
+   """Determine the machine from the hostname"""
+   machine_files = find_config_files(srcpath, 'machines.json', 1)
+   print(machine_files)
+   machine_config = load_json(config_file=machine_files[0])
+
+   host = os.environ['HOSTNAME']
+   if not host:
+      raise ValueError('Could not determine the hostname')
+
+   selected_machine_config = {}
+   for k,v in machine_config['machines'].items():
+       result = re.search(v['nodename_regex'], host)
+       if result:
+          selected_machine_config =  machine_config['machines'][k]
+          break
+   if not selected_machine_config:
+      raise NameError(f'Could not find any imsi-supportd machine matching hostname {host}')
+   return selected_machine_config
+   
+
+
+def config_run(srcpath, selected_model, experiment):
+    
+    # Find and load the files for the experiment
     experiment_files = find_config_files(srcpath, experiment + '*.json')
     experiment_config = load_config(config_file=experiment_files[0])
+
+    # Figure out what model to use - could possibly be manually updated by the user later (??)
     if selected_model:
        if selected_model in experiment_config['info']['models']:
-          experiment_config['info']['selected_model'] = model
+          experiment_config['info']['selected_model'] = selected_model
        else:
           raise NameError(f'Model {model} not in the supported list of models for {experiment_files[0]}')   
     elif len(experiment_config['info']['models']) > 0:
@@ -139,26 +166,31 @@ def config_run(srcpath, selected_model, experiment, model=''):
     else:
        raise ValueError('No model specified')      
 
-    model_files =  find_config_files(srcpath, selected_model + '*.json')
-    model_config = load_config(config_file=experiment_files[0])
+    # Now that we know the model, remove list of all models.
 
-    # 
+    # Find and load model config
+    model_files =  find_config_files(srcpath, selected_model + '*.json')
+    model_config = load_config(config_file=model_files[0])
+
+    # Blend the model and experment configurations, with the experiment taking precedence
     config = update(model_config, experiment_config)
 
+   # Write out the config for posterity
     with open(f'imsi-config-{selected_model}_{experiment}.json', 'w') as outfile:
        json.dump(config, outfile, sort_keys=False, indent=2)
     print(json.dumps(config, sort_keys=False, indent=2))
     cwd = os.getcwd()
 
+    # Extract and update required files on a component by component basis
     for component, component_config in experiment_config['components'].items():
        print(f'Configuring {component}')
        os.mkdir(component)
        os.chdir(component)
        if component_config:
-          component_config_path = os.path.join(srcpath, config['config_dir'])
-          for k,v in config['cpp_defs'].items():
+          component_config_path = os.path.join(srcpath, component_config['config_dir'])
+          for k,v in component_config['cpp_defs'].items():
              shutil.copyfile(os.path.join(component_config_path, k), os.path.basename(k))
-          for k,v in config['namelists'].items():
+          for k,v in component_config['namelists'].items():
              shutil.copyfile(os.path.join(component_config_path, k), os.path.basename(k))
        os.chdir(cwd)
 

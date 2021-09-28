@@ -36,7 +36,7 @@ def setup_run(runid, repo, ver, exp, model):
     os.chdir(cwd)
     os.mkdir('config')
     os.chdir('config')
-    imsi.config_run(canesm_src_dir, '', exp , model)
+    imsi.config_run(canesm_src_dir, model, exp)
 
 def main():
     """Console script for imsi."""
