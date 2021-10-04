@@ -170,6 +170,8 @@ class CanESMensemble:
                     if type(opt[key]) is dict:
                         if set(opt[key]) & set(runs[key]):
                             logging.warning(key + ' values in yaml file will be overwritten by table values')
+                        # THIS CAUSES OVERWRITING OF NESTED DICTIONARIES IF THE SECOND LEVEL IS USED IN 
+                        # BOTH THE TABLE FILE AND THE YAML/JSON CONFIG FILE
                         opt[key] = {**opt[key], **runs[key]}
                     else:
                         logging.warning(key + ' values in yaml file will be overwritten by table values')
@@ -372,7 +374,7 @@ class CanESMensemble:
             self.logger.warning('If executables are going to be shared the `share_member_code` option should be `True`')
 
         if 'PHYS_PARM' in self.namelist_mods.keys() and 'pp_rdm_num_pert' in self.namelist_mods['PHYS_PARM'].keys():
-            raise ValueError('pp_rdm_num_pert is a bit special and should not be set as part of phys_parm. '
+            raise ValueError('pp_rdm_num_pert is a bit special and should not be set as part of namelist_mods. '
                              'Use pp_rdm_num_per: value instead.')
 
         if len(set(self.restart_options.keys()) & {'runid_in_a', 'runid_in_c', 'runid_in'}) > 0:

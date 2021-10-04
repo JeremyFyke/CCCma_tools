@@ -29,6 +29,17 @@ function is_file(){
     fi
     return $exit_status
 }
+function exists(){
+    local obj
+    local exit_status
+    obj=$1
+    if [[ -e "$obj" ]]; then
+        exit_status=0
+    else
+        exit_status=1
+    fi
+    return $exit_status
+}
 function is_zero_size(){
     local obj
     local exit_status
