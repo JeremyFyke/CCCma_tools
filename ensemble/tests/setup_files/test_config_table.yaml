@@ -18,7 +18,9 @@ config_table: test_table.txt
 
 namelist_mods:
     PHYS_PARM:
-      scale_ghg: 1
+        scale_ghg: 1
+    namelist:
+        ln_clobber: [ '.true.', '.false.', '.true.', '.false.', '.true.' ]
 
 canesm_cfg:
   runmode: AMIP
