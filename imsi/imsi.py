@@ -41,6 +41,10 @@ import re
 
 """
 class Configuration:
+   """
+   This is the top level class that creates an imsi database of all config info
+   and gets the machine setup.
+   """
    def __init__(self, imsi_config_path):
       self.imsi_config_path = imsi_config_path
       self.database = combine_configs(imsi_config_path) 
@@ -66,6 +70,10 @@ class Configuration:
       return {k : selected_machine_config}
 
 class Simulation(Configuration):
+   """
+   This class inherits from a given Configuration, and adds to it details about a given experiment
+   and model to define a unique simulation.
+   """
    def __init__(self, imsi_config_path, selected_experiment, selected_model=''):
       super().__init__(imsi_config_path)
       self.set_compset(selected_experiment, selected_model='')
@@ -120,10 +128,14 @@ class Simulation(Configuration):
                 shutil.copyfile(os.path.join(component_config_path, k), os.path.basename(k))
           os.chdir(cwd)
 
-
 class Ensemble(Configuration):
+   """
+   This is a placeholder class to collect up multiple simulations into an ensemble.
+   """
    pass
           
+# These are helper functions that could possibly be moved into a utils module
+# or they could be class based methods.
    
 def load_json(config_file):
     """Reads a json config file"""
@@ -210,22 +222,4 @@ def combine_configs(rootpath):
            temp_dict = load_json(os.path.join(root, f))
            config = update(config, temp_dict)
            print(f)
-   return config
-  
-
-def setup_run_config_dir(runid='imsi-test-run'):
-   rundir = 'imsi-' + runid
-   if os.path.exists(rundir):
-      raise NameError(f'{rundir} already exists. Aborting. Using a unique runid.')
-   else:   
-      os.mkdir()
-      os.chdir()
-
-   os.mkdir('config')
-   os.chdir('config')
-   
-   
-
-
-
-   
+   return config   
