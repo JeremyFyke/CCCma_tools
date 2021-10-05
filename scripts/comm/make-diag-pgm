@@ -40,6 +40,30 @@ usage(){
     echo "                            Ex: -m ppp, will cause $(basename $0) to look for CANDIAG/BUILDDIR/PLATFORM/make.template.COMPILER.ppp"
     echo "                            else it will use CANDIAGBUILDDIR/PLATFORM/make.template.COMPILER"
     echo " SRC_FILE                 : Fortran source file"
+    echo ""
+    echo ""
+    echo "Examples:"
+    echo ""
+    echo ' compile a single precision executable, test, from test.F using the intel compiler'
+    echo '  and linking against the CanDIAG library contained at $CCRNSRC/CanESM/CanDIAG/build/lib32'
+    echo '  AND the NCAR graphics library installed on ppp. Where the flags are pulled from'
+    echo '  $CCRNSRC/CanESM/CanDIAG/build/PLATFORM/eccc-xc50/make.template.intel.ppp'
+    echo ""
+    echo "      make-diag-pgm -s -N -c intel -p eccc-xc50 -m ppp test.F"
+    echo ""
+    echo ' compile a double precision executable, test, from test.F, using the default platform (eccc-xc50) and compiler (intel)'
+    echo '  combination, linking against the CanDIAG library under /path/to/user/CanESM5/CanDIAG/build/lib64 where'
+    echo '  the flags are pulled from /path/to/user/CanESM5/CanDIAG/build/PLATFORM/eccc-xc50/make.template.intel'
+    echo ""
+    echo "      make-diag-pgm -d -l /path/to/user/CanESM5/CanDIAG/build test.F"
+    echo ""
+    echo ' compile a double precision executable, myexe, from test.F, using the default platform (eccc-xc50) and compiler (intel)'
+    echo '  combination, linking against the CanDIAG library under $CCRNSRC/CanESM/CanDIAG/build/lib64 where'
+    echo '  the flags are pulled from $CCRNSRC/CanESM/CanDIAG/build/PLATFORM/eccc-xc50/make.template.intel'
+    echo ""
+    echo "      make-diag-pgm -o myexe test.F"
+    echo ""
+    echo ""
 }
 
 # bail
@@ -89,7 +113,7 @@ extract_make_var(){
 # Process Command Line Args
 #==========================
 # flags
-while getopts "l:c:dso:m:hN" opt; do
+while getopts "l:c:dso:m:p:hN" opt; do
     case $opt in
         l) candiag_build_dir="$OPTARG"     # where the libraries and compiler settings are found
            user_defined_build_dir=1     ;;
@@ -123,7 +147,7 @@ if ! (( user_defined_build_dir == 1 )); then
     fi
 fi
 if ! [[ -d $candiag_build_dir ]]; then
-    bail "The definied CanDIAG build directory, $CCRNSRC, doesn't exist!"
+    bail "The defined CanDIAG build directory, ${CCRNSRC}/CanESM/CanDIAG/build, doesn't exist!"
 fi
 
 #--- check that the given source file exists
