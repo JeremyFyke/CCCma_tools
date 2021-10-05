@@ -52,8 +52,11 @@ and setting the following option in configuration file (eg. ``config.yaml``)
 The ``ensemble_size``, ``runid``, ``restart_dates``, ``restart_files`` and ``pp_rdm_num_pert``
 options are then set from the table, and don't need to be included in ``config.yaml``.
 All table columns are optional, so you can include only the options you need changed for each run.
-If an option is included in both ``config.yaml`` and ``config_table.txt``, the values in
-``config_table.txt`` will take precedence.
+
+.. note::
+
+   If an option is included in both the main configuration ``yaml`` or ``json`` file *and*
+   the ``config_table`` file, **the value in the table file will take precedence**.
 
 To set options in ``canesm_cfg`` or ``basefile`` prefix the variable name in
 table column by the file variable. For example if ``runmode`` is changed for
