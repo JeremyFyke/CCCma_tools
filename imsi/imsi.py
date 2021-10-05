@@ -40,7 +40,91 @@ import re
 
 
 """
+class Configuration:
+   def __init__(self, imsi_config_path):
+      self.imsi_config_path = imsi_config_path
+      self.database = combine_configs(imsi_config_path) 
+      self.machine = self.set_machine()
 
+   def set_machine(self):
+      """Determine the machine from the hostname
+
+      """ 
+      host = os.environ['HOSTNAME']
+      if not host:
+         raise ValueError('Could not determine the hostname')
+
+      machine_configs = self.database['machines']
+      selected_machine_config = {}
+      for k,v in machine_configs.items():
+          result = re.search(v['nodename_regex'], host)
+          if result:
+             selected_machine_config = parse_config_inheritance(machine_configs, k)
+             break
+      if not selected_machine_config:
+         raise NameError(f'Could not find any imsi-supportd machine matching hostname {host}')
+      return {k : selected_machine_config}
+
+class Simulation(Configuration):
+   def __init__(self, imsi_config_path, selected_experiment, selected_model=''):
+      super().__init__(imsi_config_path)
+      self.set_compset(selected_experiment, selected_model='')
+
+   def set_compset(self, selected_experiment, selected_model=''):
+      print('SET_COMPSET:', selected_experiment)
+
+      # First parse inheritance on the selected experiment.
+      experiment = parse_config_inheritance(self.database['experiments'], selected_experiment)
+
+      # Figure out what model to use, or if the specified model is supported.
+      if selected_model:
+         if selected_model in experiment['supported_models']:
+            experiment['selected_model'] = selected_model
+         else:
+            raise NameError(f'Model {selected_model} not in the supported list of models for {selected_experiment}')   
+      elif len(experiment['supported_models']) > 0:
+            # If no model was specified, default to the first model in the supported list
+            experiment['selected_model'] = experiment['supported_models'][0] 
+            selected_model = experiment['selected_model']
+      else:
+         raise ValueError('No model specified')      
+
+      # Now load the selected model config
+      model = parse_config_inheritance(self.database['models'], selected_model)
+
+      # Blend the model and experment configurations, with the experiment taking precedence
+      # Note the blending is only done on the common "components" dictionary.
+      components = update(model['components'], experiment['components'])
+      experiment['components'] = components
+      del model['components']
+      self.experiment = experiment
+      self.model = model
+
+   def show(self):
+         print(json.dumps(self.machine, sort_keys=False, indent=2))
+         print(json.dumps(self.model, sort_keys=False, indent=2))
+         print(json.dumps(self.experiment, sort_keys=False, indent=2))
+
+   def setup(self):
+      cwd = os.getcwd()
+      # Extract and update required files on a component by component basis
+      for component, component_config in self.experiment['components'].items():
+          print(f'Configuring {component}')
+          os.mkdir(component)
+          os.chdir(component)
+          if component_config:
+             component_config_path = os.path.join(self.imsi_config_path, 'models', component_config['config_dir'])
+             for k,v in component_config['cpp_defs'].items():
+                shutil.copyfile(os.path.join(component_config_path, k), os.path.basename(k))
+             for k,v in component_config['namelists'].items():
+                shutil.copyfile(os.path.join(component_config_path, k), os.path.basename(k))
+          os.chdir(cwd)
+
+
+class Ensemble(Configuration):
+   pass
+          
+   
 def load_json(config_file):
     """Reads a json config file"""
     print('Loading', config_file)
@@ -70,25 +154,33 @@ def update(d,u):
          d[k] = v
    return d
 
-def load_config(config_file, config_hierachy=None):
+def parse_config_inheritance(configs, selected_config, config_hierachy=None):
    """
-   Load a configuration json, recursively inheriting attributes from all "parents"
+   Parse a configuration recursively inheriting attributes from all "parents".
 
+   Inputs:
+      configs: dict
+         dictionary of all possible configurations, typically from an imsi_database.
+      selected_config: str
+         The configuration to choose
+      config_hierachy: dict
+         Typically not user specified, but used in the recursive function call to
+         layer configurations in the correct order of inheritance.
    """
    # Curiously, assigning config_hierachy to an empty default
    # leads to persistent values leaking across function calls.
    if config_hierachy is None:
       config_hierachy = []
 
-   config = load_json(config_file)
+   config = configs[selected_config]
    config_hierachy.append(config)       
-   if config['info']['inherits_from']:
-      config_dir = os.path.dirname(config_file)
-      config_file_parent = os.path.join(config_dir, config['info']['inherits_from'] + '.json')
-      if os.path.exists(config_file_parent):
-          config = load_config(config_file=config_file_parent, config_hierachy=config_hierachy)
+   if config['inherits_from']:
+      parent_config = config['inherits_from']
+      print(selected_config, parent_config)
+      if parent_config in configs.keys():
+          config = parse_config_inheritance(configs=configs, selected_config=parent_config, config_hierachy=config_hierachy)
       else:
-         raise SystemExit(f'File {config_file_parent} not found. Check inheritance in {config_file}')
+         raise NameError(f'{parent_config} not found. Check inheritance in {selected_config}')
    else:
       if len(config_hierachy)>1:
          config = {}
@@ -97,19 +189,29 @@ def load_config(config_file, config_hierachy=None):
             config = update(config, child)
    return config
 
-def find_config_files(rootpath, filename, expected_number=1):
+
+def combine_configs(rootpath):
+   """combine all json files found recursively under rootpath into one dictionary.
+      This effectively provides a dictionary-database to use.
+
+      Inputs:
+         rootpath : str
+            The path to recursively search for input files ending in .json.
+            Normally this is the path to the imsi-config directory.
+      Outputs:
+         config: dict
+            A dictionary of the contents of the json or combined json files found under rootpath.
+   """
    files = []
+   config = {}
    for root, dir, filenames in os.walk(rootpath):
-       for f in fnmatch.filter(filenames, filename):
+       for f in fnmatch.filter(filenames, '*.json'):
            files.append(os.path.join(root, f))
+           temp_dict = load_json(os.path.join(root, f))
+           config = update(config, temp_dict)
+           print(f)
+   return config
   
-   nfiles = len(files)
-   if nfiles == expected_number:
-      return files
-   elif nfiles == 0:
-      raise NameError(f'No file named {filename} found at {rootpath}')
-   elif nfiles > expected_number:
-      raise ValueError(f'{nfiles} found matching {filename}, when only {expected_number} expected')   
 
 def setup_run_config_dir(runid='imsi-test-run'):
    rundir = 'imsi-' + runid
@@ -122,76 +224,8 @@ def setup_run_config_dir(runid='imsi-test-run'):
    os.mkdir('config')
    os.chdir('config')
    
-def config_component(component, config):
-   """"""
-
-def set_machine(srcpath):
-   """Determine the machine from the hostname"""
-   machine_files = find_config_files(srcpath, 'machines.json', 1)
-   print(machine_files)
-   machine_config = load_json(config_file=machine_files[0])
-
-   host = os.environ['HOSTNAME']
-   if not host:
-      raise ValueError('Could not determine the hostname')
-
-   selected_machine_config = {}
-   for k,v in machine_config['machines'].items():
-       result = re.search(v['nodename_regex'], host)
-       if result:
-          selected_machine_config =  machine_config['machines'][k]
-          break
-   if not selected_machine_config:
-      raise NameError(f'Could not find any imsi-supportd machine matching hostname {host}')
-   return selected_machine_config
    
 
 
-def config_run(srcpath, selected_model, experiment):
-    
-    # Find and load the files for the experiment
-    experiment_files = find_config_files(srcpath, experiment + '*.json')
-    experiment_config = load_config(config_file=experiment_files[0])
-
-    # Figure out what model to use - could possibly be manually updated by the user later (??)
-    if selected_model:
-       if selected_model in experiment_config['info']['models']:
-          experiment_config['info']['selected_model'] = selected_model
-       else:
-          raise NameError(f'Model {model} not in the supported list of models for {experiment_files[0]}')   
-    elif len(experiment_config['info']['models']) > 0:
-          # If no model was specified, default to the first model in the supported list
-          experiment_config['info']['selected_model'] = experiment_config['info']['models'][0] 
-          selected_model = experiment_config['info']['selected_model']
-    else:
-       raise ValueError('No model specified')      
-
-    # Now that we know the model, remove list of all models.
-
-    # Find and load model config
-    model_files =  find_config_files(srcpath, selected_model + '*.json')
-    model_config = load_config(config_file=model_files[0])
-
-    # Blend the model and experment configurations, with the experiment taking precedence
-    config = update(model_config, experiment_config)
-
-   # Write out the config for posterity
-    with open(f'imsi-config-{selected_model}_{experiment}.json', 'w') as outfile:
-       json.dump(config, outfile, sort_keys=False, indent=2)
-    print(json.dumps(config, sort_keys=False, indent=2))
-    cwd = os.getcwd()
-
-    # Extract and update required files on a component by component basis
-    for component, component_config in experiment_config['components'].items():
-       print(f'Configuring {component}')
-       os.mkdir(component)
-       os.chdir(component)
-       if component_config:
-          component_config_path = os.path.join(srcpath, component_config['config_dir'])
-          for k,v in component_config['cpp_defs'].items():
-             shutil.copyfile(os.path.join(component_config_path, k), os.path.basename(k))
-          for k,v in component_config['namelists'].items():
-             shutil.copyfile(os.path.join(component_config_path, k), os.path.basename(k))
-       os.chdir(cwd)
 
    
