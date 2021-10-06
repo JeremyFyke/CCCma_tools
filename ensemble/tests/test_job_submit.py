@@ -67,15 +67,15 @@ class TestSubmitJob:
             c.execute('''SELECT * FROM status''')
             test = c.fetchall()
 
-        assert test == [('run-001a', 1, 0, 'run-001a_1990m01_2014m12_hare_job',
+        assert test == [('run-001a', 1, 0, 'run-001a_1990m01_2014m12_banting_job',
                          'canesm_ensemble/testing/db_test/run-001a', 0, 1),
-                        ('run-002a', 0, 1, 'run-002a_1990m01_2014m12_hare_job',
+                        ('run-002a', 0, 1, 'run-002a_1990m01_2014m12_banting_job',
                          'canesm_ensemble/testing/db_test/run-002a', 1, 1),
-                        ('run-003a', 1, 2, 'run-003a_1990m01_2014m12_hare_job',
+                        ('run-003a', 1, 2, 'run-003a_1990m01_2014m12_banting_job',
                          'canesm_ensemble/testing/db_test/run-003a', 2, 1),
-                        ('run-004a', 0, 3, 'run-004a_1990m01_2014m12_hare_job',
+                        ('run-004a', 0, 3, 'run-004a_1990m01_2014m12_banting_job',
                          'canesm_ensemble/testing/db_test/run-004a', 3, 1),
-                        ('run-005a', 0, 4, 'run-005a_1990m01_2014m12_hare_job',
+                        ('run-005a', 0, 4, 'run-005a_1990m01_2014m12_banting_job',
                          'canesm_ensemble/testing/db_test/run-005a', 4, 1)]
 
     def test_full_cycle(self):
@@ -90,15 +90,15 @@ class TestSubmitJob:
             c.execute('''SELECT * FROM status''')
             test = c.fetchall()
 
-        assert test == [('run-001a', 1, 0, 'run-001a_1990m01_2014m12_hare_job',
+        assert test == [('run-001a', 1, 0, 'run-001a_1990m01_2014m12_banting_job',
                          'canesm_ensemble/testing/db_test/run-001a', 0, 1),
-                        ('run-002a', 1, 1, 'run-002a_1990m01_2014m12_hare_job',
+                        ('run-002a', 1, 1, 'run-002a_1990m01_2014m12_banting_job',
                          'canesm_ensemble/testing/db_test/run-002a', 1, 1),
-                        ('run-003a', 1, 2, 'run-003a_1990m01_2014m12_hare_job',
+                        ('run-003a', 1, 2, 'run-003a_1990m01_2014m12_banting_job',
                          'canesm_ensemble/testing/db_test/run-003a', 2, 1),
-                        ('run-004a', 1, 3, 'run-004a_1990m01_2014m12_hare_job',
+                        ('run-004a', 1, 3, 'run-004a_1990m01_2014m12_banting_job',
                          'canesm_ensemble/testing/db_test/run-004a', 3, 1),
-                        ('run-005a', 1, 4, 'run-005a_1990m01_2014m12_hare_job',
+                        ('run-005a', 1, 4, 'run-005a_1990m01_2014m12_banting_job',
                          'canesm_ensemble/testing/db_test/run-005a', 4, 1)]
 
     def test_njobs(self):
@@ -113,13 +113,13 @@ class TestSubmitJob:
             c.execute('''SELECT * FROM status''')
             test = c.fetchall()
 
-        assert test == [('run-001a', 1, 0, 'run-001a_1990m01_2014m12_hare_job',
+        assert test == [('run-001a', 1, 0, 'run-001a_1990m01_2014m12_banting_job',
                          'canesm_ensemble/testing/db_test/run-001a', 0, 1),
-                        ('run-002a', 1, 1, 'run-002a_1990m01_2014m12_hare_job',
+                        ('run-002a', 1, 1, 'run-002a_1990m01_2014m12_banting_job',
                          'canesm_ensemble/testing/db_test/run-002a', 1, 1),
-                        ('run-003a', 1, 2, 'run-003a_1990m01_2014m12_hare_job',
+                        ('run-003a', 1, 2, 'run-003a_1990m01_2014m12_banting_job',
                          'canesm_ensemble/testing/db_test/run-003a', 2, 1),
-                        ('run-004a', 0, 3, 'run-004a_1990m01_2014m12_hare_job',
+                        ('run-004a', 0, 3, 'run-004a_1990m01_2014m12_banting_job',
                          'canesm_ensemble/testing/db_test/run-004a', 3, 1),
-                        ('run-005a', 0, 4, 'run-005a_1990m01_2014m12_hare_job',
+                        ('run-005a', 0, 4, 'run-005a_1990m01_2014m12_banting_job',
                          'canesm_ensemble/testing/db_test/run-005a', 4, 1)]

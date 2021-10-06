@@ -2,6 +2,12 @@
 
 What's New?
 ===========
+
+2021-08
+-------
+- Update the ``save_restarts`` functionality so that it uses "local" versions of the ``PHYS_PARM`` and 
+  ``INLINE_DIAG_NL`` namelists, by default, instead of pulling them from the restart files.
+
 v0.5.4
 ------
 - Fix bug where executables are not save with correct date string when start month is not January
@@ -9,7 +15,6 @@ v0.5.4
 v0.5.3
 ------
 - Fix bug where ``pp_rdm_num_pert`` was being set to ``None`` in ``phys_parm`` when left unset.
-
 
 v0.5.2
 ------
