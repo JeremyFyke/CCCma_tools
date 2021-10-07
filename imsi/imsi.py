@@ -7,7 +7,7 @@ import glob
 import fnmatch
 import shutil
 import re
-
+import datetime
 """
 # Configuration
 
@@ -48,9 +48,12 @@ class Configuration:
    def __init__(self, imsi_config_path):
       self.imsi_config_path = imsi_config_path
       self.database = combine_configs(imsi_config_path) 
-      self.machine = self.set_machine()
+      self.set_machine_config()
+      self.compiler_name = self.machine_config[self.machine_name]['compilers'][0] # default to the first one for now. Figure out how to optionally set later.
+      self.set_compiler_config()
+      self.set_user_config()
 
-   def set_machine(self):
+   def set_machine_config(self):
       """Determine the machine from the hostname
 
       """ 
@@ -67,7 +70,111 @@ class Configuration:
              break
       if not selected_machine_config:
          raise NameError(f'Could not find any imsi-supportd machine matching hostname {host}')
-      return {k : selected_machine_config}
+      self.machine_name = k
+      self.machine_config = {k: selected_machine_config}
+      #return {k : selected_machine_config}
+
+   def set_compiler_config(self):
+      compiler_configs = self.database['compilers']
+      compiler_config = compiler_configs[self.compiler_name]
+      machine_specifics = compiler_config['machine_specific']
+      if self.machine_name in machine_specifics.keys():
+         machine_specific_overrides = parse_config_inheritance(machine_specifics, self.machine_name)
+         # Note this overrides lists, not appends them!
+         compiler_config = update(compiler_config, machine_specific_overrides)
+      del compiler_config['machine_specific']
+
+      for language, lang_config in compiler_config.items():
+         print(language)
+         if isinstance(lang_config, collections.MutableMapping):
+            for options, values in lang_config.items():
+               if isinstance(values, collections.MutableMapping):
+                  option_keys = values.keys()
+                  if "APPEND" in option_keys:
+                     print('APPENDING KEYS')
+                     for k,v in values['APPEND'].items():
+                        print(k)
+                        if k in option_keys:
+                           values[k] += v
+                        elif "DEFAULT" in option_keys:
+                           values['DEFAULT'] += v
+                        else:
+                           print(f"set_compiler_config: Nowhere found to append {k}")
+                     del values['APPEND']
+                     #compiler_config[language] = lang_config
+
+      self.compiler_config = compiler_config
+
+
+   def write_computational_environment(self):
+      """Writes out a file that can be sourced in a shell
+         to set the computational environment for compiling and running the model.
+      """
+      with open(f'computational_environment_{self.machine_name}', 'w') as f:
+         f.write("# Imsi created model environment file for compiling and running\n")
+         f.write(f"# Created for {self.machine_name} on date") 
+         f.write("\n\n# Module definitions\n")
+
+         # The below code combines the module actions under "all" with those under the specific 
+         # compiler being used and writes these out to the file.
+         if self.compiler_name in self.machine_config[self.machine_name]['modules']:
+            module_config_compiler = self.machine_config[self.machine_name]['modules'][self.compiler_name]
+         else:
+            module_config_compiler = {}
+
+         module_config =  self.machine_config[self.machine_name]['modules']['all']
+
+         module_cmd_keys = set(list(module_config_compiler.keys()) + list(module_config.keys()))
+
+         for modcmd in module_cmd_keys: 
+            argstr = ""
+            if modcmd in module_config_compiler.keys():
+               argstr += " ".join(module_config_compiler[modcmd])
+            if modcmd in module_config.keys():
+               argstr += " " +" ".join(module_config[modcmd])
+
+            f.write(f'module {modcmd} {argstr} \n')
+
+         
+         f.write("\n\n # Environment variables\n")
+         env_variable_config =  self.machine_config[self.machine_name]['environment_variables']['all']
+         for k,v in env_variable_config.items():
+            f.write(f'export {k}={v}\n')
+
+   def write_compilation_template(self):
+      """Writes out the compilation_template file
+      """
+      compiler_config =  self.compiler_config
+      with open(f'compilation_template_{self.machine_name}_{self.compiler_name}', 'w') as f:
+         f.write("# Imsi created model environment file for compilation\n")
+         f.write(f"# Created for the compiler: {self.compiler_name} on machine: {self.machine_name} on date") 
+         f.write("\n\n#Compiler flag options\n")
+         for language, lang_config in compiler_config.items():
+            f.write(f'\n\n#{language} options\n')
+            if isinstance(lang_config, collections.MutableMapping):
+               flat_lang_config = flatten(lang_config)
+               for k,v in flat_lang_config.items():
+                  knoappend = k.replace('APPEND_','') 
+                  if isinstance(v, list):
+                     argstr=' '.join(v)
+                  else:
+                     argstr=v   
+                  f.write(f'{knoappend}={argstr}\n')
+
+
+
+
+   def set_user_config(self):
+      """
+      Look in $HOME for a .imsi directory, and
+      read settings out of a imsi-user-config.json
+      """
+      imsi_user_config_path = os.path.join(os.environ['HOME'], '.imsi/imsi-user-config.json')
+
+      if os.path.exists(imsi_user_config_path):
+         print('Found ~/.imsi')
+         user_config = load_json(imsi_user_config_path)
+         self.user_config = user_config
 
 class Simulation(Configuration):
    """
@@ -115,6 +222,12 @@ class Simulation(Configuration):
 
    def setup(self):
       cwd = os.getcwd()
+      # Output the computational_environment file
+      self.write_computational_environment()
+
+      # Output the compilation template file
+      self.write_compilation_template()
+
       # Extract and update required files on a component by component basis
       for component, component_config in self.experiment['components'].items():
           print(f'Configuring {component}')
@@ -131,6 +244,7 @@ class Simulation(Configuration):
 class Ensemble(Configuration):
    """
    This is a placeholder class to collect up multiple simulations into an ensemble.
+   The order of class inheritance might need to be refactored at this time.
    """
    pass
           
@@ -223,3 +337,15 @@ def combine_configs(rootpath):
            config = update(config, temp_dict)
            print(f)
    return config   
+
+
+
+def flatten(d, parent_key='', sep='_'):
+    items = []
+    for k, v in d.items():
+        new_key = parent_key + sep + k if parent_key else k
+        if isinstance(v, collections.MutableMapping):
+            items.extend(flatten(v, new_key, sep=sep).items())
+        else:
+            items.append((new_key, v))
+    return dict(items)
