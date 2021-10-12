@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 # Executable script that takes in the canesm.cfg file for a given run
-# and produces a config/ directory that contains many input files to 
+# and produces a config/ directory that contains many input files to
 # be used by other processes throughout the CanESM pipeline, eg:
 #   - namelists
 #   - cppkey files
@@ -43,7 +43,7 @@ function get_canesm_config_params(){
     conf_file=$1
     output_file=$2
 
-    # check that the config file exists - note that this function can't use functions 
+    # check that the config file exists - note that this function can't use functions
     #   from the shell functions module as the source directory isn't known yet.
     if [[ ! -f "$conf_file" ]]; then
         echo "config-canesm - get_canesm_config_params: $conf_file doesn't exist!"
@@ -90,8 +90,8 @@ function determine_modl_dat_to_extract(){
 
 function config_agcm_modl_dat(){
     local NRFP
-    
-    # determine the number of radiative forcing calls for the 
+
+    # determine the number of radiative forcing calls for the
     # radiative forcing scenario
     case $RF_SCENARIO in
         SRESA1B|SRESA2|SRESB1) NRFP=1 ;;
@@ -104,7 +104,7 @@ function config_agcm_modl_dat(){
                             *) NRFP=1 ;;
     esac
 
-    # make the modifications - everything beyond the above set vars should 
+    # make the modifications - everything beyond the above set vars should
     #   come in through the config file (canesm.cfg)
     mod_nl modl.dat ntld            \
                     ntlk            \
@@ -140,6 +140,27 @@ function config_agcm_modl_dat(){
                     iclw            \
                     ishf            \
                     isst >> ${mod_nl_log_file} 2>&1
+
+    mod_nl modl.dat em_aerosol_scn_mode \
+                    em_co2_scn_mode     \
+                    conc_ozone_scn_mode \
+                    vtau_scn_mode       \
+                    vtaufile_type       \
+                    vtau_offset_year    \
+                    ghg_co2_scn_mode    \
+                    ghg_ch4_scn_mode    \
+                    ghg_n2o_scn_mode    \
+                    ghg_f11_scn_mode    \
+                    ghg_f12_scn_mode    \
+                    ghg_f113_scn_mode   \
+                    ghg_f114_scn_mode   \
+                    ghg_co2_scn_offset  \
+                    ghg_ch4_scn_offset  \
+                    ghg_n2o_scn_offset  \
+                    ghg_f11_scn_offset  \
+                    ghg_f12_scn_offset  \
+                    ghg_f113_scn_offset \
+                    ghg_f114_scn_offset >> ${mod_nl_log_file} 2>&1
 }
 
 function config_agcm_RF_RTP(){
@@ -171,7 +192,7 @@ function get_and_config_agcm_namelists(){
         # skip if file is already present, to avoid overwritting user settings
         if is_file $nl_file; then
             echo "$nl_file present in $(pwd) - delete if you want new one extracted"
-            continue            
+            continue
         fi
 
         if [[ $nl_file == "modl.dat" ]]; then
@@ -191,7 +212,7 @@ function get_and_config_agcm_namelists(){
     done
 
     # configure namelists
-    #   - Add more configuration functions if necessary, or we can programatically determine what config 
+    #   - Add more configuration functions if necessary, or we can programatically determine what config
     #     functions need to be called
     if [[ "$namelists_to_extract" == *modl.dat* ]]; then
         config_agcm_modl_dat
@@ -224,7 +245,7 @@ function config_nemo_namelist_top(){
     if [[ "$nemo_from_rest" == "on" ]]; then
         # starting from rest, NOT a restart
         ln_rsttr=.false.
-    else 
+    else
         # starting from restart
         ln_rsttr=.true.
     fi
@@ -232,7 +253,7 @@ function config_nemo_namelist_top(){
 }
 
 function config_nemo_namelist_ice(){
-    local cn_icerst_in 
+    local cn_icerst_in
     local cn_icerst_out
     cn_icerst_in=${nemo_cn_icerst_in:="restart_ice_in"}
     cn_icerst_out=${nemo_cn_icerst_out:="restart_ice"}
@@ -258,8 +279,8 @@ function config_nemo_namelist(){
     local nn_fwri
     local ln_diaptr
     local ln_diaznl
-    local ln_rnf        # logical for runoff config (seems linked with ln_rnf_emp) 
-    local ln_rnf_emp   
+    local ln_rnf        # logical for runoff config (seems linked with ln_rnf_emp)
+    local ln_rnf_emp
     local ln_tsd_init   # logical to initialize ocean T & S with input data or not
     local ln_ctl        # turns on/off additional diagnostic printing
     local ln_dimgnn
@@ -275,7 +296,7 @@ function config_nemo_namelist(){
     if [[ "$nemo_from_rest" == "on" ]]; then
         # starting from rest, NOT a restart
         ln_rstart=.false.
-    else 
+    else
         # starting from restart
         ln_rstart=.true.
     fi
@@ -315,7 +336,7 @@ function config_nemo_namelist(){
         mod_nl namelist ln_faftau ln_fafemp ln_fafhflx ln_fafheat  >> ${mod_nl_log_file} 2>&1
     fi
 
-    # Interannual forcing consideration 
+    # Interannual forcing consideration
     if [[ $nemo_forcing == "bulk_iaf" ]]; then
         local sn_wndi=" 'uwnd10m'     ,         6         , 'U_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Uwnd' "
         local sn_wndj=" 'vwnd10m'     ,         6         , 'V_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Vwnd' "
@@ -328,13 +349,13 @@ function config_nemo_namelist(){
         local sn_tdif=" 'taudif_core' ,        24         , 'taudif'  ,   .false.    , .false. , 'yearly'  , '' , '' "
         local sn_rnf=" 'runoff',        -1         , 'runoff'    ,   .true.     , .false. , 'yearly'  , '', '' "
         local sn_cnf=" 'runoff',        -1         , 'socoeff'   ,   .true.     , .false. , 'yearly'  , '', '' "
-        mod_nl namelist sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_tdif sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1 
+        mod_nl namelist sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_tdif sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1
     fi
 
     if [[ $nemo_carbon == "on" ]] && [[ $nemo_trans_co2 == "on" ]]; then
         local sn_rcv_co2=" 'none' , 'no' , '' , '' , '' "
         local sn_snd_co2=" 'none' , 'no' , '' , '' , '' "
-        mod_nl namelist sn_rcv_co2 sn_snd_co2 >> ${mod_nl_log_file} 2>&1 
+        mod_nl namelist sn_rcv_co2 sn_snd_co2 >> ${mod_nl_log_file} 2>&1
     fi
 }
 
@@ -352,11 +373,11 @@ function get_and_config_nemo_namelists(){
     storage_dir=${_namelist_storage_dir}/OCEAN/${nemo_config}/EXP00
 
     # get namelists
-    for nl_file in $namelists_to_extract; do 
+    for nl_file in $namelists_to_extract; do
         # skip if file is already present, to avoid overwritting user settings
         if is_file $nl_file; then
             echo "$nl_file present in $(pwd) - delete if you want new one extracted"
-            continue            
+            continue
         fi
 
         if [[ $nl_file == "namelist_top" ]] && [[ $nemo_cfc == "on" ]]; then
@@ -444,7 +465,7 @@ function get_and_config_coupler_namelists(){
         # skip if file is already present, to avoid overwritting user settings
         if is_file $nl_file; then
             echo "$nl_file present in $(pwd) - delete if you want new one extracted"
-            continue            
+            continue
         fi
         nl_file_path=${storage_dir}/${nl_file}
 
@@ -473,7 +494,7 @@ function generate_cpp_files(){
     agcm_namelist=${3}
     generated_cpp_sizes_file="cppdef_sizes.h"
     generated_cpp_config_file="cppdef_config.h"
-    
+
     # generate cpp files if they don't exist
     if is_file $generated_cpp_sizes_file ; then
         echo "$generated_cpp_sizes_file already exists in 'config/'! Delete if you'd like "
@@ -551,14 +572,14 @@ ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/cppdefs cppdefs
 mv ${call_dir}/${shell_params_file} .
 
 # get and configure namelists
-# Note: it would be great if these functions didn't need to rely on the 
+# Note: it would be great if these functions didn't need to rely on the
 #   environment, but unfortunately, many of the variables come from sourcing
 #   canesm.cfg. Once we refactor the configuration system we can improve this
 namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
 mkdir -p namelists
 pushd namelists >> /dev/null
 case $CONFIG in
-    "ESM") 
+    "ESM")
         get_and_config_agcm_namelists $namelist_storage_dir $agcm_namelists
         get_and_config_nemo_namelists $namelist_storage_dir $nemo_namelists
         get_and_config_coupler_namelists $namelist_storage_dir $coupler_namelists
