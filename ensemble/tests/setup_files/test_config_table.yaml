@@ -6,7 +6,7 @@ runid: dummy
 # Top level directory where the ensemble runs will be stored
 user: scrd108  # used for ssh connection
 run_directory: canesm_runs/testing/rlr_test  # base directory that will contain the ensemble members
-machine: hare  # brooks
+machine: banting  # brooks
 
 # Ensemble settings (these are the same for all members)
 start_time: 1990
@@ -16,8 +16,11 @@ stop_time: 2014
 tapeload: True  # vsa_v4_01 files are stored on tape
 config_table: test_table.txt
 
-phys_parm:
-  scale_ghg: 1
+namelist_mods:
+    PHYS_PARM:
+        scale_ghg: 1
+    namelist:
+        ln_clobber: [ '.true.', '.false.', '.true.', '.false.', '.true.' ]
 
 canesm_cfg:
   runmode: AMIP

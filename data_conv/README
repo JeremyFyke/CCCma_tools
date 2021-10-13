@@ -8,3 +8,4 @@ nc2ccc:
 
 nccrip: 
     - was taken from the CCCma_tools/nccrip repo: git@gitlab.science.gc.ca:CCCma_tools/nccrip.git
+        - this code was removed and pulled into `CanDIAG` 

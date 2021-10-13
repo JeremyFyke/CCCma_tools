@@ -48,9 +48,9 @@ class TestRemoteConfig:
                 c.execute('''SELECT * FROM status''')
                 test = c.fetchall()
 
-            assert test == [('ens_tst-000', 0, 0, 'ens_tst-000_1990m01_2014m12_hare_job',
+            assert test == [('ens_tst-000', 0, 0, 'ens_tst-000_1990m01_2014m12_banting_job',
                              'canesm_ensemble/testing/ens_ci1/ens_tst-000', 0, 1),
-                            ('ens_tst-001', 0, 1, 'ens_tst-001_1990m01_2014m12_hare_job',
+                            ('ens_tst-001', 0, 1, 'ens_tst-001_1990m01_2014m12_banting_job',
                              'canesm_ensemble/testing/ens_ci2/ens_tst-001', 1, 1),
-                            ('ens_tst-002', 0, 2, 'ens_tst-002_1990m01_2014m12_hare_job',
+                            ('ens_tst-002', 0, 2, 'ens_tst-002_1990m01_2014m12_banting_job',
                              'canesm_ensemble/testing/ens_ci3/ens_tst-002', 2, 1)]
