@@ -10,6 +10,7 @@ import re
 import datetime
 from collections import OrderedDict
 import shutil
+import subprocess
 
 # Below are local modules
 import git_tools
@@ -326,10 +327,10 @@ class Simulation(Configuration):
       A largely placeholder compilation function
       """
       for component, component_config in self.experiment['components'].items():
-         print(f'FAKE Building {component}')
+         print(f'Building {component}')
       os.chdir(self.run_config['work_dir'])
       os.symlink(os.path.join(self.imsi_config_path,"imsi-tmp-compile.sh"), "imsi-tmp-compile.sh")
-      #subprocess.run(["imsi-tmp-compile.sh"])
+      build_result = subprocess.run(["imsi-tmp-compile.sh"])
 
 
 class Ensemble(Configuration):
