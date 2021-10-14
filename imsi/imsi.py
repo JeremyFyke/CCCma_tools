@@ -8,6 +8,13 @@ import fnmatch
 import shutil
 import re
 import datetime
+from collections import OrderedDict
+import shutil
+
+# Below are local modules
+import git_tools
+
+
 """
 # Configuration
 
@@ -71,10 +78,15 @@ class Configuration:
       if not selected_machine_config:
          raise NameError(f'Could not find any imsi-supportd machine matching hostname {host}')
       self.machine_name = k
-      self.machine_config = {k: selected_machine_config}
+      self.machine_config = OrderedDict({k: selected_machine_config})
       #return {k : selected_machine_config}
 
    def set_compiler_config(self):
+      """
+      Set compiler options, allowing machine specific additions or overwrites.
+      """
+      # This first step finds the right compiler config, and applies top-level
+      # machine specific overwrites.
       compiler_configs = self.database['compilers']
       compiler_config = compiler_configs[self.compiler_name]
       machine_specifics = compiler_config['machine_specific']
@@ -84,6 +96,13 @@ class Configuration:
          compiler_config = update(compiler_config, machine_specific_overrides)
       del compiler_config['machine_specific']
 
+      # This whole level is searching for the "APPEND" key at the flags level for a given
+      # compiler option. Where append is found, the flags under the key are attempted to be
+      # added to the default compiler flags with this same key, failing which we attempt to
+      # add them to the default flags.
+
+      # It is likely that this could be cleaned up, and some of the logic moved into a function
+      # for repeated use, esp. the isinstance parts.
       for language, lang_config in compiler_config.items():
          print(language)
          if isinstance(lang_config, collections.MutableMapping):
@@ -101,7 +120,6 @@ class Configuration:
                         else:
                            print(f"set_compiler_config: Nowhere found to append {k}")
                      del values['APPEND']
-                     #compiler_config[language] = lang_config
 
       self.compiler_config = compiler_config
 
@@ -110,13 +128,20 @@ class Configuration:
       """Writes out a file that can be sourced in a shell
          to set the computational environment for compiling and running the model.
       """
-      with open(f'computational_environment_{self.machine_name}', 'w') as f:
+      # There is an issue with the below, in that the unordered dict can put
+      # e.g. module purge after the module load sections.
+
+      with open(f'computational_environment', 'w') as f: #_{self.machine_name}
          f.write("# Imsi created model environment file for compiling and running\n")
          f.write(f"# Created for {self.machine_name} on date") 
          f.write("\n\n# Module definitions\n")
 
          # The below code combines the module actions under "all" with those under the specific 
          # compiler being used and writes these out to the file.
+
+         # It is important NOT to change the order of the keys below, as module command
+         # order is important. There currently is an issue with this order changing.
+
          if self.compiler_name in self.machine_config[self.machine_name]['modules']:
             module_config_compiler = self.machine_config[self.machine_name]['modules'][self.compiler_name]
          else:
@@ -124,8 +149,20 @@ class Configuration:
 
          module_config =  self.machine_config[self.machine_name]['modules']['all']
 
-         module_cmd_keys = set(list(module_config_compiler.keys()) + list(module_config.keys()))
+         # Combine the lists of keys, strictly preserving the order of the
+         # all keys list. Normally I would use a set() if order was not important.
+         compiler_keys = list(module_config_compiler.keys())
+         all_keys = list(module_config.keys())
+         for k in all_keys:
+            if k in compiler_keys:
+               compiler_keys.remove(k)
 
+         module_cmd_keys = all_keys + compiler_keys
+
+         # Here we append the strings together.
+         # Note that this is purely additive. We might consider changing the machine
+         # config to have an "append" feature, for appending or overwriting, as is done
+         # for the compiler_config using OrderedDicts.
          for modcmd in module_cmd_keys: 
             argstr = ""
             if modcmd in module_config_compiler.keys():
@@ -145,12 +182,17 @@ class Configuration:
       """Writes out the compilation_template file
       """
       compiler_config =  self.compiler_config
-      with open(f'compilation_template_{self.machine_name}_{self.compiler_name}', 'w') as f:
+      with open(f'compilation_template', 'w') as f: #_{self.machine_name}_{self.compiler_name}
          f.write("# Imsi created model environment file for compilation\n")
          f.write(f"# Created for the compiler: {self.compiler_name} on machine: {self.machine_name} on date") 
          f.write("\n\n#Compiler flag options\n")
          for language, lang_config in compiler_config.items():
             f.write(f'\n\n#{language} options\n')
+            # Basically what is happening here is we are collapsing the structure
+            # below a given language (e.g. fortran). Then if a key (e.g. FFLAGS)
+            # appears at the top-level, it overwrites the values for that key under "all", however
+            # if it appears below an "APPEND" key, it is appended to the values under "all".
+            # There might be a slicker way, but this produces the desired behaviour.
             if isinstance(lang_config, collections.MutableMapping):
                flat_lang_config = flatten(lang_config)
                for k,v in flat_lang_config.items():
@@ -161,13 +203,12 @@ class Configuration:
                      argstr=v   
                   f.write(f'{knoappend}={argstr}\n')
 
-
-
-
    def set_user_config(self):
       """
       Look in $HOME for a .imsi directory, and
       read settings out of a imsi-user-config.json
+
+      Largely placeholder functionality but could well be useful
       """
       imsi_user_config_path = os.path.join(os.environ['HOME'], '.imsi/imsi-user-config.json')
 
@@ -181,11 +222,12 @@ class Simulation(Configuration):
    This class inherits from a given Configuration, and adds to it details about a given experiment
    and model to define a unique simulation.
    """
-   def __init__(self, imsi_config_path, selected_experiment, selected_model=''):
+   def __init__(self, imsi_config_path, run_config, selected_experiment, selected_model=None):
       super().__init__(imsi_config_path)
-      self.set_compset(selected_experiment, selected_model='')
+      self.run_config = run_config
+      self.set_compset(selected_experiment, selected_model=selected_model)
 
-   def set_compset(self, selected_experiment, selected_model=''):
+   def set_compset(self, selected_experiment, selected_model=None):
       print('SET_COMPSET:', selected_experiment)
 
       # First parse inheritance on the selected experiment.
@@ -221,12 +263,21 @@ class Simulation(Configuration):
          print(json.dumps(self.experiment, sort_keys=False, indent=2))
 
    def setup(self):
+      """
+      Does the setup of a simulations config directory
+
+      Should be merged with the setup_run function in the cli
+      """
       cwd = os.getcwd()
+
       # Output the computational_environment file
       self.write_computational_environment()
 
       # Output the compilation template file
       self.write_compilation_template()
+
+      # Output shell parameters (should be deprecated ASAP)
+      self.write_shell_parameters()
 
       # Extract and update required files on a component by component basis
       for component, component_config in self.experiment['components'].items():
@@ -235,11 +286,51 @@ class Simulation(Configuration):
           os.chdir(component)
           if component_config:
              component_config_path = os.path.join(self.imsi_config_path, 'models', component_config['config_dir'])
+             os.mkdir('compilation')
              for k,v in component_config['cpp_defs'].items():
-                shutil.copyfile(os.path.join(component_config_path, k), os.path.basename(k))
+                shutil.copyfile(os.path.join(component_config_path, k), os.path.join('compilation', os.path.basename(k)))
+             os.mkdir('namelists')   
              for k,v in component_config['namelists'].items():
-                shutil.copyfile(os.path.join(component_config_path, k), os.path.basename(k))
+                shutil.copyfile(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)))
           os.chdir(cwd)
+
+      self.build()
+   
+   def write_shell_parameters(self):
+      """
+      This creates a shell_parameters file for the simulation, that contains
+      variable definitions required by downstream shell scripting. 
+
+      This should be as limited as possible, since hopefully there is minimal
+      downstream shell scripting. However, it is required during development
+      with mixed shell-python scripting.      
+      """
+      # Contrived to make compile_canesm.sh work. Should be deprecated.
+      self.shell_config=OrderedDict({
+         "RUNID" :  self.run_config['runid'],
+         "WRK_DIR" : self.run_config['work_dir'],
+         "EXEC_STORAGE_DIR" : os.path.join(self.run_config['work_dir'], "bin"), # Need to think how to generically handle scratch and permanent storage
+         "CANESM_SRC_ROOT" : self.run_config['source_path']
+      })
+
+      shell_config =  self.shell_config
+      with open(f'shell_parameters', 'w') as f: #_{self.machine_name}_{self.compiler_name}
+         f.write("# Imsi created shell environment file\n")
+         f.write(f"# Created for the compiler: {self.compiler_name} on machine: {self.machine_name} on date\n") 
+
+         for k,v in shell_config.items():
+            f.write(f'{k}={v}\n')
+
+   def build(self):
+      """
+      A largely placeholder compilation function
+      """
+      for component, component_config in self.experiment['components'].items():
+         print(f'FAKE Building {component}')
+      os.chdir(self.run_config['work_dir'])
+      os.symlink(os.path.join(self.imsi_config_path,"imsi-tmp-compile.sh"), "imsi-tmp-compile.sh")
+      #subprocess.run(["imsi-tmp-compile.sh"])
+
 
 class Ensemble(Configuration):
    """
@@ -255,7 +346,8 @@ def load_json(config_file):
     """Reads a json config file"""
     print('Loading', config_file)
     with open(config_file) as f:
-        config = json.load(f)
+        # Note order can be important so use ordered dicts
+        config = json.load(f, object_pairs_hook=OrderedDict)
     return config
 
 def update(d,u):
@@ -275,7 +367,7 @@ def update(d,u):
    """
    for k, v in u.items():
       if isinstance(v, collections.abc.Mapping):
-         d[k] = update(d.get(k, {}), v)
+         d[k] = update(d.get(k, OrderedDict()), v)
       else:
          d[k] = v
    return d
@@ -339,7 +431,6 @@ def combine_configs(rootpath):
    return config   
 
 
-
 def flatten(d, parent_key='', sep='_'):
     items = []
     for k, v in d.items():
@@ -349,3 +440,75 @@ def flatten(d, parent_key='', sep='_'):
         else:
             items.append((new_key, v))
     return dict(items)
+
+def setup_run(runid, repo, ver, exp, model, fetch_method):
+    '''
+    
+    Create a run directory, clone in the source code, and checkout version ver
+    
+    Inputs:
+    -------
+    runid : str
+        The name of the simulation, also used to create the directory.
+    repo : str
+        The path or url to the git repository to be cloned.
+    ver : str
+        The git treeish to checkout, typically a commit, tag or branch name 
+    srclink: boolean
+         If False, clone the repository from address repo, or if True  
+         create a softlink to address repo 
+
+    Outputs:
+    --------
+    Returns nothing, but creates the directory named for runid and recursively
+    clones the code from repo and afterwards checks out ver.
+    '''
+    #    ** This function should possibly be in the simulation class, possibly an option
+    #       of the setup function  **
+
+    # There is a baked in assumption that everything starts with cloning the source
+    # code. It should be considered to add an option to use an existing repository.
+    # This will likely require significant thought, as the fresh cloning / independent
+    # source assumption is baked into several places (notably in source compilation). 
+    # Changing this relates to the comment below. 
+
+    # Here we create a directory for the run and use this for everything.
+    # Moving forward, there will need to be more configurable set of paths
+    # or options for where to put things. These might be in the user config
+    # or machine config, or elsewhere.
+    # In terms of dealing with cloning or not, having different paths might help to 
+    # separate the source from the working directory.
+
+    if os.path.exists(runid):  
+        raise NameError(f'The directory {runid} already exists')
+    os.mkdir(runid)
+    os.chdir(runid)
+    cwd = os.getcwd()
+
+    # Clone, soft link or copy the source code
+    if fetch_method == 'clone':
+       git_tools.recursive_clone(repo, "canesm", ver)
+    elif fetch_method == 'link':
+       os.symlink(repo, "canesm")
+    elif fetch_method == 'copy':
+       shutil.copytree(repo, "./canesm", symlinks=True, ignore_dangling_symlinks=True)
+
+    os.chdir("canesm")
+    src_dir = os.getcwd()
+    
+    os.chdir(cwd)
+
+    os.mkdir('config')
+    os.chdir('config')
+    imsi_config_path = os.path.join(cwd, "canesm", 'CONFIG/imsi-config')
+
+    run_config = {
+       "runid" : runid,
+       "work_dir" : cwd,
+       "source_path" : src_dir,
+       "source_repo" :  repo,
+       "source_version" : ver,
+   }
+
+    sim = Simulation(imsi_config_path, run_config, exp, model)
+    sim.setup()
