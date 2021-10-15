@@ -838,3 +838,26 @@ function calc_chunk_stop_date(){
     printf "%04d-%02d-%02d" $end_year $end_month $end_day
 }
 
+function ToF(){
+    # purpose: potentially reset the value of the given variable to 0 (false) or 1 (true)
+    #           where the original value could be 'on'/'off', or 'yes'/'no'
+    #   NOTE: we should just be consistent with our booleans ....
+    local var
+    local var_value
+    var=$1
+    is_defined $var || bail "ToF: requires a variable name as an input!"
+
+    # get the variable value and trim whitespace
+    eval var_value=\$$1
+    var_value=$(trim_whitespace $var_value)
+
+    # potentially reassign the value to 0/1
+    case $var_value in
+        yes|on) var_value=1 ;;
+        no|off) var_value=0 ;;
+             *) : ;;            # leave the value the way it is
+    esac
+
+    # set the updated value
+    eval $var=$var_value
+}
