@@ -11,9 +11,11 @@ import datetime
 from collections import OrderedDict
 import shutil
 import subprocess
+import f90nml
 
 # Below are local modules
 import git_tools
+import sqlite3
 
 
 """
@@ -292,7 +294,20 @@ class Simulation(Configuration):
                 shutil.copyfile(os.path.join(component_config_path, k), os.path.join('compilation', os.path.basename(k)))
              os.mkdir('namelists')   
              for k,v in component_config['namelists'].items():
-                shutil.copyfile(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)))
+               shutil.copyfile(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)))
+             #   # Use f90nml to make namelist patches. If there are not patches to apply, it applies an empty
+             #   # patch, which is effectively a copy.
+             #   f90nml.patch(os.path.join(component_config_path, k), v,
+             #                os.path.join('namelists', os.path.basename(k))
+
+             os.mkdir('inputs')
+             if 'input_files' in component_config.keys():
+               for k,v in component_config['input_files'].items():
+                  if not v:
+                     raise ValueError(f"\n\n ** No input file is specified for the required input {k} by component {component}. \n\n")
+                  fullpath = get_input_paths(v, databases=[self.machine_config[self.machine_name]["input_file_database"]])
+                  print(k)
+                  os.symlink(fullpath, os.path.join("inputs", k))
           os.chdir(cwd)
 
       self.build()
@@ -307,12 +322,21 @@ class Simulation(Configuration):
       with mixed shell-python scripting.      
       """
       # Contrived to make compile_canesm.sh work. Should be deprecated.
+      if not self.run_config:
+         run_config ={}
       self.shell_config=OrderedDict({
          "RUNID" :  self.run_config['runid'],
          "WRK_DIR" : self.run_config['work_dir'],
          "EXEC_STORAGE_DIR" : os.path.join(self.run_config['work_dir'], "bin"), # Need to think how to generically handle scratch and permanent storage
          "CANESM_SRC_ROOT" : self.run_config['source_path']
       })
+
+      for component, component_config in self.experiment['components'].items():
+         print(component, component_config)
+         if "exec" in component_config.keys():
+            self.shell_config[f'{component}_EXEC'] = component_config["exec"]
+         if "config" in component_config.keys():
+            self.shell_config[f'{component}_CONFIG'] = component_config["config"]
 
       shell_config =  self.shell_config
       with open(f'shell_parameters', 'w') as f: #_{self.machine_name}_{self.compiler_name}
@@ -322,6 +346,7 @@ class Simulation(Configuration):
          for k,v in shell_config.items():
             f.write(f'{k}={v}\n')
 
+
    def build(self):
       """
       A largely placeholder compilation function
@@ -330,7 +355,7 @@ class Simulation(Configuration):
          print(f'Building {component}')
       os.chdir(self.run_config['work_dir'])
       os.symlink(os.path.join(self.imsi_config_path,"imsi-tmp-compile.sh"), "imsi-tmp-compile.sh")
-      build_result = subprocess.run(["imsi-tmp-compile.sh"])
+      #build_result = subprocess.run(["imsi-tmp-compile.sh"])
 
 
 class Ensemble(Configuration):
@@ -499,6 +524,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method):
     
     os.chdir(cwd)
 
+    os.mkdir('run')
     os.mkdir('config')
     os.chdir('config')
     imsi_config_path = os.path.join(cwd, "canesm", 'CONFIG/imsi-config')
@@ -513,3 +539,146 @@ def setup_run(runid, repo, ver, exp, model, fetch_method):
 
     sim = Simulation(imsi_config_path, run_config, exp, model)
     sim.setup()
+
+def get_input_paths(filename, databases, file_version=None):
+   """
+   This is a function to resolve a required input name to a full path to the file.
+
+   Inputs:
+      input_filename : str
+         The filename to search for
+      databases : list
+         A list of databases to search, in order of appearence.
+   Returns:
+      input_file_path : str
+         The full path to the relvant file
+
+   In this particular case, we are going to interact with an sqlite database, building on what
+   existed in CCCma. However, this could be done in other ways, with a search, with a csv or
+   json database, etc. The existing datapath / access model needs to be reviewed.
+
+   Note that where multiple files exist with the same name, but different versions, only the one
+   with the highest version number is returned. The concept of file versions separate from filenames
+   is an odd one, but is a legacy at CCCma.
+   """
+
+   # Search for filename in databases
+   for database in databases:
+      con = sqlite3.connect(database)
+      cur = con.cursor()
+      if file_version:
+         con.execute("SELECT fullpath FROM datapath WHERE filename = :file AND ver = :ver", {"file": filename, "ver": file_version})
+      else:
+         file_version=".*"
+         cur.execute("SELECT fullpath FROM datapath WHERE filename = :file ORDER BY ver DESC LIMIT 1", {"file": filename})
+
+      result = cur.fetchall()
+      con.close()
+
+      # We found the result so stop searching
+      if result:
+         break
+
+   # We have searched all provided databases and not found a result
+   if not result:
+      raise ValueError(f"No file found in {databases} matching filename: {filename} and version {file_version}")
+
+   return result[0][0]
+
+def nml_update(nml_input_file, nml_output_file, nml_changes): 
+   """
+   An interface function to update namelist parameters.
+
+   Inputs:
+      nml_input_file : str
+         path to the namelist file to load in
+      nml_output_file : str
+         path to the updated namelist file to write
+      nml_changes : dict
+         A nested dict containing. At the top level the keys are the names of the namelists in nml_input_file, 
+         the values are dicts containing key = value pairs to change in the namelist. 
+
+   This is a basic python implementation of the `mod_nl` routine. Ideally the work would be done by a standard
+   fortran namelist parser, such as f90nml. However, no existing parsers work correctly on NEMO namelists.
+   """
+   with open(nml_input_file, 'r') as infile:
+      filedata = infile.read()
+
+   with open(nml_output_file, 'w') as outfile:
+      for line in filedata.split('\n'):
+         lineout = line
+         for nam, namdict in nml_changes.items():
+            for k, v in namdict.items():
+               lineout = re.sub(rf'.*{k}.*=.*', f'{k} = {v}', line)
+         outfile.write(f'{lineout}\n')
+       
+
+
+def nml_write(nml_output_file, nml): 
+   """
+   An interface function to write namelists from a dict.
+
+   Inputs:
+      nml_output_file : str
+         path to the namelist file to write
+      nml : dict
+         A nested dict containing. At the top level the keys are the names of the namelists, 
+         the values are dicts containing key = value pairs of the namelist. 
+
+   Ideally the work would be done by a standard fortran namelist parser, such as f90nml. 
+   However, no existing parsers work correctly on NEMO namelists.
+   """
+   with open(nml_output_file, 'w') as outfile:
+      for nam, namdict in nml.items():
+         outfile.write(f'&{nam}')
+         for k, v in namdict.items():
+            outfile.write(f'{k} = {v}')
+         outfile.write(f'/')
+
+def nml_read(nml_input_file): 
+   """
+   An interface function to read namelists into a dict.
+
+   Inputs:
+      nml_input_file : str
+         path to the namelist file to read
+
+   Ideally the work would be done by a standard fortran namelist parser, such as f90nml. 
+   However, no existing parsers work correctly on NEMO namelists.
+   """
+   with open(nml_input_file, 'r') as infile:
+      filedata = infile.read()
+
+   nml = OrderedDict()
+   for line in filedata.split('\n'):
+      if line.startswith('&'):
+          key = re.sub(r'!.*', '', line).replace('&','').strip()
+          nml[key] = {}
+          continue
+          print(key)
+      if line.startswith('/'):
+         key = 'ERROR'
+         continue      
+      if line.strip().startswith('!'):
+         continue
+      if line:
+         key_value_comment = line.split('!',1)
+         key_value = key_value_comment[0]
+         if len(key_value_comment)>1:
+            comment = key_value_comment[1]
+         else:
+            comment = ''
+         k = re.sub(r'=.*', '', key_value).strip()
+         v = re.sub(r'.*=', '', key_value).strip()
+         nml[key][k] = v.strip()
+         print(f'{k} = {v} !{comment}')
+   return nml
+
+
+
+
+
+
+
+
+
