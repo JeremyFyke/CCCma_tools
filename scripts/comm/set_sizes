@@ -6,7 +6,7 @@ import f90nml
 def set_sizes(input_file : str, output_file : str, dyncore : str="spectral"):
     """
         Extract the desired parameters from the necessary, and then
-        make the necessary inferences, performing consistency checks, then 
+        make the necessary inferences, performing consistency checks, then
         create a sizes cpp file that will be used in the model compilation
     """
     # get ALL namelists from input file
@@ -39,7 +39,7 @@ def prepare_output_vars_spectral(input_namelists : dict) -> dict:
                         ('lndcvr_offset','ctem_params'),        # offset between model year and calendar year
                         ('ilev','crit_param_canam_scalar'),     # num. of vert model levels
                         ('levs','crit_param_canam_scalar'),     # num. of vert moisture levels
-                        ('lmt','crit_param_canam_scalar'),      # spectral truncation wave number 
+                        ('lmt','crit_param_canam_scalar'),      # spectral truncation wave number
                         ('lonsld','crit_param_canam_scalar'),   # num. of longs on dynamics grid in single latitude slice
                         ('nlatd','crit_param_canam_scalar'),    # num. of gaussian latitudes on the dynamics grid
                         ('lond','crit_param_canam_scalar'),     # num. of grid points in each sub-domain for dynamics (slices can be chained together)
@@ -66,13 +66,13 @@ def prepare_output_vars_spectral(input_namelists : dict) -> dict:
     # pull input variables from the namelists
     #========================================
     for var, namelist in vars_to_extract:
-        try: 
+        try:
             input_vars[var] = input_namelists[namelist][var]
         except KeyError:
             excep_str =  f'{var} is not found in {namelist}! It must be added or, if not, removed'
             excep_str += f' from "vars_to_extract" in set_sizes!'
             raise Exception(excep_str)
-             
+
     #======================
     # populate simple vars
     #======================
@@ -105,7 +105,7 @@ def prepare_output_vars_spectral(input_namelists : dict) -> dict:
 
     # ozone levels
     output_vars['ioztyp'] = int(input_vars['ioztyp'])
-    if output_vars['ioztyp'] == 1: 
+    if output_vars['ioztyp'] == 1:
         output_vars['levoz'] = 37
     elif output_vars['ioztyp'] == 2:
         output_vars['levoz'] = 59
@@ -119,10 +119,10 @@ def prepare_output_vars_spectral(input_namelists : dict) -> dict:
         output_vars['levoz'] = 49
     else:
         raise Exception("Unsupported ioztype value : {}".format(input_vars['ioztyp']))
-    
+
     # oxidants levels
     output_vars['ioxtyp'] = int(input_vars['ioxtyp'])
-    if output_vars['ioxtyp'] == 0: 
+    if output_vars['ioxtyp'] == 0:
         output_vars['levox'] = int(input_vars['ilev'])
     elif output_vars['ioxtyp'] == 1:
         output_vars['levox'] = 19
@@ -138,7 +138,7 @@ def prepare_output_vars_spectral(input_namelists : dict) -> dict:
     ilgsl  = output_vars['lonsl'] + 2
     ilgsld = output_vars['lonsld'] + 2
 
-    # ---- determine the total number of longitude points (accounting for chaining) and 
+    # ---- determine the total number of longitude points (accounting for chaining) and
     #      add 1 to increase performance by limiting cache conflicts (perf. should be tested)
     ilg_tp = ilgsl*nlatj + 1
     ilg_td = ilgsld*nlatjd + 1
@@ -163,13 +163,7 @@ def prepare_output_vars_gem(input_namelists : dict) -> dict:
     vars_to_extract = [ ("IOZTYP", "cccma_psizes"),             # switch for ozone distribution
                         ("LEVOZ", "cccma_psizes"),              # number of ozone levels
                         ("NRFP", "cccma_psizes"),               # number of secondary radiation calls
-                        ("Grd_ni", "grid"),                     # GEM version of 'ilg', which is the number of longitudes
-                        ("hyb", "gem_cfgs"),                    # list of GEM vertical levels
-                        ("adv_Tr3d_name_S", "physics_cfgs"),    # list of advected 3d tracers in GEM
-                        ("nadv_Tr3d_name_S", "physics_cfgs"),   # list of nonadvected 3d tracers in GEM
-                        ("tile_ilt_S", "physics_cfgs"),         # list of land tile types in GEM
-                        ("tile_ikt_S", "physics_cfgs"),         # list of lake tile types in GEM
-                        ("tile_iwt_S", "physics_cfgs")]         # list of ocean tile types in GEM
+                        ("hyb", "vert_layers"),                 # list of GEM vertical levels
 
     # initiate dictionaries
     input_vars  = {}
@@ -179,7 +173,7 @@ def prepare_output_vars_gem(input_namelists : dict) -> dict:
     # pull input variables from the namelists
     #========================================
     for var, namelist in vars_to_extract:
-        try: 
+        try:
             input_vars[var] = input_namelists[namelist][var]
         except KeyError:
             excep_str =  f'{var} is not found in {namelist}! It must be added or, if not, removed'
@@ -189,44 +183,14 @@ def prepare_output_vars_gem(input_namelists : dict) -> dict:
     #=========================================================
     # perform consistency checks, calculations, and inferences
     #=========================================================
-    # number of longitudes
-    output_vars['ilg'] = int(input_vars['Grd_ni'])
-
     # number of levels
     output_vars['ilev'] = num_elements(input_vars['hyb'])
 
-    # number of advected tracers taking care not to include tracers not included in cccma physics
-    gem_adv_tracers_to_exclude = ['HU']
-    output_vars['ntraca'] = num_elements(input_vars['adv_Tr3d_name_S'])
-    for var in gem_adv_tracers_to_exclude:
-        if var in input_vars['adv_Tr3d_name_S']:
-            print("Ignoring gem specific tracer {var}".format(var=var))
-            output_vars['ntraca'] -= 1
-
-    # number of non-advected tracers
-    gem_nadv_tracers_to_exclude = []
-    output_vars['ntracna'] = num_elements(input_vars['nadv_Tr3d_name_S'])
-    for var in gem_adv_tracers_to_exclude:
-        if var in input_vars['nadv_Tr3d_name_S']:
-            print("Ignoring gem specific tracer {var}".format(var=var))
-            output_vars['ntracna'] -= 1
-
-    # total number of tracers
-    output_vars['ntrac'] = output_vars['ntraca'] + output_vars['ntracna']
-
-    # number of land tile types
-    output_vars['ntld'] = num_elements(input_vars['tile_ilt_S'])
-
-    # number of lake tile types
-    output_vars['ntlk'] = num_elements(input_vars['tile_ikt_S'])
-
-    # number of ocean tile types
-    output_vars['ntwt'] = num_elements(input_vars['tile_iwt_S'])
     return output_vars
 
 def num_elements(field):
     """
-        Take in a field and determine number of elements, accounting 
+        Take in a field and determine number of elements, accounting
         for the fact that unless the namelist variable, read in
         via f90nml, has more than one element, it WONT be read in as a list,
         making ``len()`` unusable.
@@ -263,7 +227,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=description)
 
     # Define REQUIRED arguments
-    parser.add_argument("input_file", 
+    parser.add_argument("input_file",
         help="File containing the necessary parameters used to prep the sizes variable definitions (model namelist file)")
     parser.add_argument("output_file",
         help="The desired file to store the processed variable definitions (cpp sizes file)")
