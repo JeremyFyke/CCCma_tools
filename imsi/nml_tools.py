@@ -7,6 +7,8 @@ robust, community packages.
 
 NCS, 10/2021
 """
+import re
+from collections import OrderedDict
 
 def nml_update(nml_input_file, nml_output_file, nml_changes): 
    """
@@ -36,7 +38,6 @@ def nml_update(nml_input_file, nml_output_file, nml_changes):
          outfile.write(f'{lineout}\n')
        
 
-
 def nml_write(nml_output_file, nml): 
    """
    An interface function to write namelists from a dict.
@@ -53,10 +54,10 @@ def nml_write(nml_output_file, nml):
    """
    with open(nml_output_file, 'w') as outfile:
       for nam, namdict in nml.items():
-         outfile.write(f'&{nam}')
+         outfile.write(f'&{nam}\n')
          for k, v in namdict.items():
-            outfile.write(f'{k} = {v}')
-         outfile.write(f'/')
+            outfile.write(f'{k} = {v}\n')
+         outfile.write(f'/\n')
 
 def nml_read(nml_input_file): 
    """
