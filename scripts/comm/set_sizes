@@ -163,7 +163,7 @@ def prepare_output_vars_gem(input_namelists : dict) -> dict:
     vars_to_extract = [ ("IOZTYP", "cccma_psizes"),             # switch for ozone distribution
                         ("LEVOZ", "cccma_psizes"),              # number of ozone levels
                         ("NRFP", "cccma_psizes"),               # number of secondary radiation calls
-                        ("hyb", "vert_layers"),                 # list of GEM vertical levels
+                        ("hyb", "vert_layers")]                 # list of GEM vertical levels
 
     # initiate dictionaries
     input_vars  = {}
