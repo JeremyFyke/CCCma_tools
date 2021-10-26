@@ -245,10 +245,10 @@ cat $CCRNSRC/generic/raw_env_setup_file >> $WRK_DIR/env_setup_file
 sed -i "s#^runid_env=.*;#runid=${CANESM_RUNID};#" $WRK_DIR/env_setup_file
 sed -i "s#^WRK_DIR=.*;#WRK_DIR=${WRK_DIR};#" $WRK_DIR/env_setup_file
 sed -i "s#^CCRNSRC=.*;#CCRNSRC=${CCRNSRC};#" $WRK_DIR/env_setup_file
-sed -i "s#^HPFX_RUNLOG_DIR=.*#HPFX_RUNLOG_DIR=${HPFX_RUNLOG_DIR};#" $WRK_DIR/env_setup_file
-sed -i "s#^DIAGJOB_SFX=.*#DIAGJOB_SFX=$(date "+%j%H%M%S")$$;#" $WRK_DIR/env_setup_file
-sed -i "s#^CANESM_CMIP=.*#CANESM_CMIP=${CANESM_CMIP};#" $WRK_DIR/env_setup_file
-sed -i "s#^CANESM_DFFSFX=.*#CANESM_DFFSFX=${CANESM_DFFSFX};#" $WRK_DIR/env_setup_file
+sed -i "s#^HPFX_RUNLOG_DIR=.*;#HPFX_RUNLOG_DIR=${HPFX_RUNLOG_DIR};#" $WRK_DIR/env_setup_file
+sed -i "s#^DIAGJOB_SFX=.*;#DIAGJOB_SFX=$(date "+%j%H%M%S")$$;#" $WRK_DIR/env_setup_file
+sed -i "s#^CANESM_CMIP=.*;#CANESM_CMIP=${CANESM_CMIP};#" $WRK_DIR/env_setup_file
+sed -i "s#^CANESM_DFFSFX=.*;#CANESM_DFFSFX=${CANESM_DFFSFX};#" $WRK_DIR/env_setup_file
 
 ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
 
