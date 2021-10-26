@@ -242,7 +242,7 @@ HPFX_RUNLOG_DIR="/home/scrd104/public_html/canesm-run-logs"; export HPFX_RUNLOG_
 ########################################################################
 # Create environment file to be sourced by the user
 cat $CCRNSRC/generic/raw_env_setup_file >> $WRK_DIR/env_setup_file
-sed -i "s#^runid_env=.*;#runid=${CANESM_RUNID};#" $WRK_DIR/env_setup_file
+sed -i "s#^runid_env=.*;#runid_env=${CANESM_RUNID};#" $WRK_DIR/env_setup_file
 sed -i "s#^WRK_DIR=.*;#WRK_DIR=${WRK_DIR};#" $WRK_DIR/env_setup_file
 sed -i "s#^CCRNSRC=.*;#CCRNSRC=${CCRNSRC};#" $WRK_DIR/env_setup_file
 sed -i "s#^HPFX_RUNLOG_DIR=.*;#HPFX_RUNLOG_DIR=${HPFX_RUNLOG_DIR};#" $WRK_DIR/env_setup_file
