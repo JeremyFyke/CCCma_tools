@@ -10,14 +10,14 @@ export HOSTID
 if [ -n "${HOSTID}" ] ; then
   case ${HOSTID} in
          mom*) if [ -s "/fs/xc3lustre1/eccc/crd/." ] ; then
-                . $CCRNSRC/generic/banting_linux_setup_profile
+                . $CCRNSRC/CanESM/CCCma_tools/generic/banting_linux_setup_profile
                elif [ -s "/fs/xc4lustre1/eccc/crd/." ] ; then
-                . $CCRNSRC/generic/daley_linux_setup_profile
+                . $CCRNSRC/CanESM/CCCma_tools/generic/daley_linux_setup_profile
                fi                                                                                          ;;
-         xc3*) . $CCRNSRC/generic/banting_linux_setup_profile ;;
-         xc4*) . $CCRNSRC/generic/daley_linux_setup_profile ;;
-        hpcr3*|cs3*|ppp3*|eccc*-ppp3*) . $CCRNSRC/generic/ppp3_linux_setup_profile ;;
-        hpcr4*|cs4*|ppp4*|eccc*-ppp4*) . $CCRNSRC/generic/ppp4_linux_setup_profile ;;
+         xc3*) . $CCRNSRC/CanESM/CCCma_tools/generic/banting_linux_setup_profile ;;
+         xc4*) . $CCRNSRC/CanESM/CCCma_tools/generic/daley_linux_setup_profile ;;
+        hpcr3*|cs3*|ppp3*|eccc*-ppp3*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp3_linux_setup_profile ;;
+        hpcr4*|cs4*|ppp4*|eccc*-ppp4*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp4_linux_setup_profile ;;
             *) echo "env_setup_file: Sorry, no standard setup support yet for hostname --> $HOSTID  <-- !" ;;
   esac
 else
