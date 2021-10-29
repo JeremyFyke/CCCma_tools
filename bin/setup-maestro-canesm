@@ -3,7 +3,7 @@ maestro_repo="git@gitlab.science.gc.ca:rcs001/canesm_maestro_suite.git"
 canesm_repo="git@gitlab.science.gc.ca:rcs001/CanESM5.git"
 canesm_ver="cccjob-free-run"
 maestro_ver="dev-maestro-suite"
-runid="maestro-test"
+runid=$1
 canesm_src_dir="/home/ords/crd/ccrn/$(whoami)/${runid}/CanESM"
 config="ESM"
 
@@ -24,7 +24,7 @@ makelinks -f
 #-----------------------
 git clone --recursive $canesm_repo $canesm_src_dir
 ( cd $canesm_src_dir ; git scheckout $canesm_ver )
-ln $canesm_src_dir CanESM_source_link
+ln -s $canesm_src_dir CanESM_source_link
 
 #-----------------------
 # get files for this run
