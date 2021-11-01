@@ -241,22 +241,14 @@ HPFX_RUNLOG_DIR="/home/scrd104/public_html/canesm-run-logs"; export HPFX_RUNLOG_
 
 ########################################################################
 # Create environment file to be sourced by the user
-
-echo "runid_env=${CANESM_RUNID} ; export runid_env" > $WRK_DIR/env_setup_file
-echo "CUSTOM_ENV_FILE=$WRK_DIR/env_setup_file ; export CUSTOM_ENV_FILE" >> $WRK_DIR/env_setup_file
-echo "CCRNSRC=$CCRNSRC ; export CCRNSRC" >> $WRK_DIR/env_setup_file
-echo "WRK_DIR=$WRK_DIR ; export WRK_DIR" >> $WRK_DIR/env_setup_file
-echo "HPFX_RUNLOG_DIR=${HPFX_RUNLOG_DIR} ; export HPFX_RUNLOG_DIR" >> $WRK_DIR/env_setup_file
-echo "DIAGJOB_SFX=`date "+%j%H%M%S"`$$ ; export DIAGJOB_SFX" >> $WRK_DIR/env_setup_file
-echo "CANESM_CMIP=$CANESM_CMIP ; export CANESM_CMIP" >> $WRK_DIR/env_setup_file
-echo "CANESM_DFFSFX=${CANESM_DFFSFX}; export CANESM_DFFSFX" >> $WRK_DIR/env_setup_file
 cat $CCRNSRC/generic/raw_env_setup_file >> $WRK_DIR/env_setup_file
-
-# prepend local database to the master database
-echo "export DATAPATH_DB=\"\$RUNID_ROOT/datapath_local.db:\$DATAPATH_DB\"" >> $WRK_DIR/env_setup_file
-
-# set TOPDOG=off by default
-echo "export TOPDOG=off" >> $WRK_DIR/env_setup_file
+sed -i "s#^runid_env=.*;#runid_env=${CANESM_RUNID};#" $WRK_DIR/env_setup_file
+sed -i "s#^WRK_DIR=.*;#WRK_DIR=${WRK_DIR};#" $WRK_DIR/env_setup_file
+sed -i "s#^CCRNSRC=.*;#CCRNSRC=${CCRNSRC};#" $WRK_DIR/env_setup_file
+sed -i "s#^HPFX_RUNLOG_DIR=.*;#HPFX_RUNLOG_DIR=${HPFX_RUNLOG_DIR};#" $WRK_DIR/env_setup_file
+sed -i "s#^DIAGJOB_SFX=.*;#DIAGJOB_SFX=$(date "+%j%H%M%S")$$;#" $WRK_DIR/env_setup_file
+sed -i "s#^CANESM_CMIP=.*;#CANESM_CMIP=${CANESM_CMIP};#" $WRK_DIR/env_setup_file
+sed -i "s#^CANESM_DFFSFX=.*;#CANESM_DFFSFX=${CANESM_DFFSFX};#" $WRK_DIR/env_setup_file
 
 ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
 

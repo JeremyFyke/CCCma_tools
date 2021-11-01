@@ -1,7 +1,32 @@
+# ====================
 # "raw_env_setup_file" 
+# ====================
+# if runid_env isn't empty, then assume that we are already in some runtime environment
+if [[ -n "${runid_env}" ]]; then
+    # clean PATH of entries associated with the previous env before adding more
+    reset_path_var=""
+    for path_entry in $(echo $PATH | sed "s#:# #g"); do
+        if [[ "$path_entry" != *"${runid_env}"* ]]; then
+            reset_path_var="${reset_path_var} ${path_entry}"
+        fi
+    done
+    # clean trailing whitespaces
+    reset_path_var=$(echo $reset_path_var | xargs)
+    # reset PATH
+    PATH=$( echo $reset_path_var | sed "s# #:#g" )
+    export PATH
+fi
 
+runid_env=myrun ; export runid_env
+WRK_DIR=/path/to/run ; export WRK_DIR
+CCRNSRC=/path/to/source/dirs ; export CCRNSRC
+HPFX_RUNLOG_DIR=/path/to/runlogs ; export HPFX_RUNLOG_DIR
+DIAGJOB_SFX=mydiag_suffix ; export DIAGJOB_SFX
+CANESM_CMIP=bool; export CANESM_CMIP
+CANESM_DFFSFX=mydiagff_suffix; export CANESM_DFFSFX
+CUSTOM_ENV_FILE=${WRK_DIR}/env_setup_file ; export CUSTOM_ENV_FILE
 CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd105/ref_envs/CanESM-REFLIB_baa870db/CanDIAG ; export CANDIAG_REF_PATH
-PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:${PATH} ; export PATH
+CCCMA_CONDA_PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin ; export CCCMA_CONDA_PATH
 
 HOSTID=`hostname | cut -d'.' -f1 `
 HOSTID=${HOSTID:-`/usr/bin/hostname | cut -d'.' -f1 `}
@@ -26,4 +51,14 @@ else
 fi
 
 # activate python infrastructure environment
+if ! [[ ":$PATH:" == *":$CCCMA_CONDA_PATH:"* ]]; then
+    # add cccma conda path
+    export PATH="${CCCMA_CONDA_PATH}:${PATH}"
+fi
 source activate py3_canesm-inf_v1
+
+# prepend local database to the master database
+export DATAPATH_DB="$RUNID_ROOT/datapath_local.db:$DATAPATH_DB"
+
+# set TOPDOG=off by default
+export TOPDOG=off
