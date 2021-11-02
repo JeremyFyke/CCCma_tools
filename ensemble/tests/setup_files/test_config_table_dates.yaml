@@ -6,7 +6,7 @@ runid: dummy
 # Top level directory where the ensemble runs will be stored
 user: rlr001  # used for ssh connection
 run_directory: canesm_runs/testing/rlr_test  # base directory that will contain the ensemble members
-machine: hare  # brooks
+machine: banting
 
 # Ensemble settings (these are the same for all members)
 start_time: 1990

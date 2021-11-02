@@ -71,9 +71,10 @@ Most options can be set as either a list or scalar, but there a few exceptions.
 Currently, the options that *cannot* be set on a per-member basis are
 
  - remote connection settings: ``machine``, ``user``
- - source code settings: ``ver``, ``config``
+ - source code settings: ``repo``, ``ver``, ``config``
  - code linking settings: ``share_member_code``, ``share_executables``
  - job string settings: ``first_job_number``, ``job_str_zeropad``, ``job_delimiter``
+ - settings that are used when users want to use restart namelists - specifically, the component specific lists that can be given to the optional dictionary ``namelists_to_pull_from_restarts``. More information on this is provided :ref:`here<restart_namelists>` for more details.
 
 If you have a large ensemble, or want to change several parameters for each run creating a table
 can be a more convenient option, as is also supported, as described :ref:`here<from_table>`.

@@ -6,7 +6,7 @@ ver: develop_canesm  # git hash or branch name
 # Top level directory where the ensemble runs will be stored
 user: scrd108  # used for ssh connection
 run_directory: canesm_ensemble/testing/ens_ci  # base directory that will contain the ensemble members
-machine: hare  # brooks
+machine: banting
 
 # Ensemble settings
 ensemble_size: 2
@@ -36,8 +36,9 @@ canesm_cfg:
 restart_options:
   archive_class: crd_cccma
 
-phys_parm:
-  pp_solar_const: 1360.000
+namelist_mods:
+    PHYS_PARM:
+      pp_solar_const: 1360.000
 
 inline_diag_nl:
   Llidar_sim: .false.

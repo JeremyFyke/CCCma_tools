@@ -204,7 +204,7 @@ if  [[ -z "$CANESM_SRCLNK" ]]; then
     
     # clone down pycmor for nc conversion : 
     # POTENTIAL: this could be turned into a submodule
-    ssh $FE_TRUE_HOST "cd $CCRNSRC && git clone -b v1.3.8 --recursive git@gitlab.science.gc.ca:CanESM/ncconv.git"
+    ssh $FE_TRUE_HOST "cd $CCRNSRC && git clone -b v1.3.9 --recursive git@gitlab.science.gc.ca:CanESM/ncconv.git"
     cd ncconv
     NCCONV_SHA1=$(git rev-parse HEAD)
     cd $CCRNSRC
@@ -241,22 +241,14 @@ HPFX_RUNLOG_DIR="/home/scrd104/public_html/canesm-run-logs"; export HPFX_RUNLOG_
 
 ########################################################################
 # Create environment file to be sourced by the user
-
-echo "runid_env=${CANESM_RUNID} ; export runid_env" > $WRK_DIR/env_setup_file
-echo "CUSTOM_ENV_FILE=$WRK_DIR/env_setup_file ; export CUSTOM_ENV_FILE" >> $WRK_DIR/env_setup_file
-echo "CCRNSRC=$CCRNSRC ; export CCRNSRC" >> $WRK_DIR/env_setup_file
-echo "WRK_DIR=$WRK_DIR ; export WRK_DIR" >> $WRK_DIR/env_setup_file
-echo "HPFX_RUNLOG_DIR=${HPFX_RUNLOG_DIR} ; export HPFX_RUNLOG_DIR" >> $WRK_DIR/env_setup_file
-echo "DIAGJOB_SFX=`date "+%j%H%M%S"`$$ ; export DIAGJOB_SFX" >> $WRK_DIR/env_setup_file
-echo "CANESM_CMIP=$CANESM_CMIP ; export CANESM_CMIP" >> $WRK_DIR/env_setup_file
-echo "CANESM_DFFSFX=${CANESM_DFFSFX}; export CANESM_DFFSFX" >> $WRK_DIR/env_setup_file
 cat $CCRNSRC/generic/raw_env_setup_file >> $WRK_DIR/env_setup_file
-
-# prepend local database to the master database
-echo "export DATAPATH_DB=\"\$RUNID_ROOT/datapath_local.db:\$DATAPATH_DB\"" >> $WRK_DIR/env_setup_file
-
-# set TOPDOG=off by default
-echo "export TOPDOG=off" >> $WRK_DIR/env_setup_file
+sed -i "s#^runid_env=.*;#runid_env=${CANESM_RUNID};#" $WRK_DIR/env_setup_file
+sed -i "s#^WRK_DIR=.*;#WRK_DIR=${WRK_DIR};#" $WRK_DIR/env_setup_file
+sed -i "s#^CCRNSRC=.*;#CCRNSRC=${CCRNSRC};#" $WRK_DIR/env_setup_file
+sed -i "s#^HPFX_RUNLOG_DIR=.*;#HPFX_RUNLOG_DIR=${HPFX_RUNLOG_DIR};#" $WRK_DIR/env_setup_file
+sed -i "s#^DIAGJOB_SFX=.*;#DIAGJOB_SFX=$(date "+%j%H%M%S")$$;#" $WRK_DIR/env_setup_file
+sed -i "s#^CANESM_CMIP=.*;#CANESM_CMIP=${CANESM_CMIP};#" $WRK_DIR/env_setup_file
+sed -i "s#^CANESM_DFFSFX=.*;#CANESM_DFFSFX=${CANESM_DFFSFX};#" $WRK_DIR/env_setup_file
 
 ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
 
@@ -270,11 +262,10 @@ ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
 #   if necessaary
 CONFIG_PATH="${CCRNSRC}/CanESM/CONFIG"
 COMMON_CONFIG_PATH=${CONFIG_PATH}/COMMON
-JOBDEF_PATH="${CCRNSRC}/CanESM/CCCma_tools/cccjob_dir/lib/jobdefs"
 case $CANESM_CONFIG in
-    ESM)    RUN_CONFIG_PATH="${CONFIG_PATH}/ESM" ; RUN_BASEFILE=canesm_cgcm_jobdef ;;
-    AMIP)   RUN_CONFIG_PATH="${CONFIG_PATH}/AMIP"; RUN_BASEFILE=canesm_agcm_jobdef ;;
-    OMIP)   RUN_CONFIG_PATH="${CONFIG_PATH}/OMIP"; RUN_BASEFILE=canesm_ogcm_jobdef ;;
+    ESM)    RUN_CONFIG_PATH="${CONFIG_PATH}/ESM"  ;;
+    AMIP)   RUN_CONFIG_PATH="${CONFIG_PATH}/AMIP" ;;
+    OMIP)   RUN_CONFIG_PATH="${CONFIG_PATH}/OMIP" ;;
        *) bail "Invalid configuration --> $arg <-- ...config MUST be 'ESM' or 'AMIP'." ;;
 esac
 files_to_extract="  ${COMMON_CONFIG_PATH}/make_job:${WRK_DIR}/make_job_${CANESM_RUNID}:copy \
@@ -284,14 +275,10 @@ files_to_extract="  ${COMMON_CONFIG_PATH}/make_job:${WRK_DIR}/make_job_${CANESM_
                     ${COMMON_CONFIG_PATH}/make_dump_job:${WRK_DIR}/make_dump_job_${CANESM_RUNID}:copy \
                     ${COMMON_CONFIG_PATH}/make_merged_diag_script:${WRK_DIR}/make_merged_diag_script:copy \
                     ${COMMON_CONFIG_PATH}/plotmix_job:${WRK_DIR}/plotmix_job_${CANESM_RUNID}:copy \
-                    ${COMMON_CONFIG_PATH}/PHYS_PARM:${WRK_DIR}/PHYS_PARM_${CANESM_RUNID}:copy \
-                    ${COMMON_CONFIG_PATH}/INLINE_DIAG_NL:${WRK_DIR}/INLINE_DIAG_NL_${CANESM_RUNID}:copy \
-                    ${COMMON_CONFIG_PATH}/tapeload_rs:${WRK_DIR}/tapeload_rs_${CANESM_RUNID}:copy \
-                    ${JOBDEF_PATH}/${RUN_BASEFILE}:${WRK_DIR}/basefile_${CANESM_RUNID}:link \
-                    ${RUN_CONFIG_PATH}/compile-canesm.sh:${WRK_DIR}/compile_${CANESM_RUNID}:link \
-                    ${RUN_CONFIG_PATH}/save_restart_files:${WRK_DIR}/save_restart_files_${CANESM_RUNID}:link \
-                    ${RUN_CONFIG_PATH}/canesm.cfg:${WRK_DIR}/canesm.cfg:copy \
-                    ${RUN_CONFIG_PATH}/cppdefs:${WRK_DIR}/cppdir_${CANESM_RUNID}:link"
+                    ${COMMON_CONFIG_PATH}/tapeload_rs:${WRK_DIR}/tapeload_rs_${CANESM_RUNID}:link \
+                    ${COMMON_CONFIG_PATH}/compile-canesm.sh:${WRK_DIR}/compile_${CANESM_RUNID}:link \
+                    ${COMMON_CONFIG_PATH}/save_restart_files:${WRK_DIR}/save_restart_files_${CANESM_RUNID}:link \
+                    ${RUN_CONFIG_PATH}/canesm.cfg:${WRK_DIR}/canesm.cfg:copy"
 
 # Extract!
 for f in $files_to_extract; do
@@ -326,7 +313,6 @@ sed -i "s/^runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/canesm.cfg
 CANESM_SHORT_SHA1=$(echo ${CANESM_SHA1} | cut -c 1-8)
 CANNEMO_SHORT_SHA1=$(echo ${CANNEMO_SHA1} | cut -c 1-8)
 CANCPL_SHORT_SHA1=$(echo ${CANCPL_SHA1} | cut -c 1-8)
-sed -i "s/nemo_exec=.*/nemo_exec=mc_${CANESM_RUNID}_nemo.exe/g" ${WRK_DIR}/canesm.cfg
 sed -i "s:nemo_repo=.*:nemo_repo=${CCRNSRC}/CanESM/CanNEMO/:g" ${WRK_DIR}/canesm.cfg
 sed -i "s:cancpl_repo=.*:cancpl_repo=${CCRNSRC}/CanESM/CanCPL/:g" ${WRK_DIR}/canesm.cfg
 ## Enable the next line to propagate $CANESM_CMIP into "production" setting in ${WRK_DIR}/canesm.cfg
