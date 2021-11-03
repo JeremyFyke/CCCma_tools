@@ -65,7 +65,6 @@ OSbin=`$SCRIPTS/subproc/ostarget bin`
 OSexec=`$SCRIPTS/subproc/ostarget executables`
 CCCQSUB='cccqsub' ; export CCCQSUB
 EVF90='ifort_193' ; export EVF90
-PATH=`echo $PATH | sed -e 's/^\/home\/ords\/.*\/diag.*:\.://'`
 if [ -z "$DFLTPATH" ] ; then
    DFLTPATH='/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games' ; export DFLTPATH
 fi

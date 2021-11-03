@@ -188,7 +188,7 @@ if [[ "$precision" == "64bit" ]]; then
     fflags_to_use=$( extract_make_var FFLAGS_64BIT ${candiag_build_dir}/Makefile dont_expand )
 elif [[ "$precision" == "32bit" ]]; then
     lib_dir=lib32
-    fflags_to_use=$( extract_make_var FFLAGS_64BIT ${candiag_build_dir}/Makefile dont_expand )
+    fflags_to_use=$( extract_make_var FFLAGS_32BIT ${candiag_build_dir}/Makefile dont_expand )
 fi
 fflags_to_use=$(echo $fflags_to_use | sed 's/\$(//g;s/)//g') # remove '$(' and ')' from list of flags to extract
 
