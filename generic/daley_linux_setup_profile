@@ -76,7 +76,6 @@ export CCC_PBS_QSUB
 CCCQSUB='cccqsub' ; export CCCQSUB
 
 EVF90='ftn' ; export EVF90
-PATH=`echo $PATH | sed -e 's/^\/home\/ords\/.*\/diag.*:\.://'`
 ### # load env domain
 # DFLTPATH=`$SCRIPTS/subproc/clnstrng "$HOME/bin:$HOME/bin_xc_linux64:$PATH:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" ':'`
 # PATH="$DFLTPATH" ; export PATH
