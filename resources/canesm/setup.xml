@@ -1,4 +1,0 @@
-<NODE_RESOURCES>
-    <BATCH queue="${FRONTEND_DEFAULT_Q}" machine="${FRONTEND}" cpu="1x1x1" memory="128M" wallclock="5" soumet_args="-waste 99"/>
-</NODE_RESOURCES>
-

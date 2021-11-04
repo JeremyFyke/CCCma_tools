@@ -43,7 +43,7 @@ echo "WRK_DIR=$WRK_DIR ; export WRK_DIR" >> $WRK_DIR/env_setup_file
 echo "SEQ_EXP_HOME=$WRK_DIR ; export SEQ_EXP_HOME" >> $WRK_DIR/env_setup_file
 cat ${canesm_src_dir}/CCCma_tools/generic/raw_env_setup_file >> ${WRK_DIR}/env_setup_file
 
-# binary files
+# executables
 cd bin
 ln -s ${canesm_src_dir}/CONFIG/COMMON/compile-canesm.sh .
 ln -s ${canesm_src_dir}/CONFIG/COMMON/save_restart_files .

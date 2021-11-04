@@ -1,4 +1,0 @@
-<NODE_RESOURCES>
-    <BATCH queue="${BACKEND_XFER_Q}" machine="${BACKEND}" cpu="1" mpi="0" memory="500M" wallclock="10" soumet_args="-waste 99 -shell /bin/bash"/>
-</NODE_RESOURCES>
-

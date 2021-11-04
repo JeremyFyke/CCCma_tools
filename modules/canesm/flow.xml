@@ -1,12 +1,5 @@
 <MODULE name="canesm">
-    <SUBMITS sub_name="setup"/>
-    <TASK name="setup">
-        <SUBMITS sub_name="Runmod" type="user"/>
-    </TASK>
-    <NPASS_TASK name="Runmod">
-        <SUBMITS sub_name="StageOUT" type="user"/>
-    </NPASS_TASK>
-    <NPASS_TASK name="StageOUT">
-    </NPASS_TASK>
+    <SUBMITS sub_name="model"/>
+    <MODULE name="model"/>
 </MODULE>
 

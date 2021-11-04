@@ -1,4 +1,0 @@
-<NODE_RESOURCES>
-    <BATCH queue="${BACKEND_DEFAULT_Q}" machine="${BACKEND}" cpu="288" mpi="1" memory="2000M" wallclock="120" soumet_args="-waste 99 -shell /bin/bash"/>
-</NODE_RESOURCES>
-
