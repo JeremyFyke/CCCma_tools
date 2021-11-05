@@ -65,6 +65,64 @@ function is_directory(){
     return $exit_status
 }
 
+function date_precedes{
+    # check if the first input date (date1) precedes the second input date (date2)
+    #   where the return status is:
+    #        0 if date1  < date2 (meaning date1 DOES precede date2)
+    #       -1 if date1  > date2 (meaning date1 is after date2)
+    #       -2 if date1 == date2 
+    #
+    #   Additional error status:
+    #       -3 -> incorrect inputs
+    #       -4 -> function could not determine the answer (THIS SHOULDN'T HAPPEN)
+
+    local date1 date1_array date1_year date1_month date1_day date1_dayofyear
+    local date2 date2_array date2_year date2_month date2_day date2_dayofyear
+    date1=$1
+    date2=$2
+    if [[ $# -ne 2 ]]; then
+        >&2 echo "date_precedes: illegal number of input parameters"
+        return -3
+    fi
+    if ! [[ $date1 =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || ! [[ $date2 =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        >&2 echo "date_precedes: input dates must be in YYYY-MM-DD format"
+        return -3
+    fi
+
+    # split dates
+    date1_array=( ${date1//-/ } )
+    date2_array=( ${date2//-/ } )
+    date1_year=$( strip_leading_zeros ${date1_array[0]} )
+    date1_month=$( strip_leading_zeros ${date1_array[1]} )
+    date1_day=$( strip_leading_zeros ${date1_array[2]} )
+    date2_year=$( strip_leading_zeros ${date2_array[0]} )
+    date2_month=$( strip_leading_zeros ${date2_array[1]} )
+    date2_day=$( strip_leading_zeros ${date2_array[2]} )
+
+    if (( date1_year < date2_year )); then
+        # date1 does precede date2
+        return 0
+    elif (( date1_year > date2_year )); then
+        # date1 does NOT precede date2 
+        return -1
+    elif (( date1_year == date2_year )); then
+        # need to check day of year
+        date1_dayofyear=$(conv_month_day_to_day_of_year $date1_month $date1_day) 
+        date2_dayofyear=$(conv_month_day_to_day_of_year $date2_month $date2_day)
+        if (( date1_dayofyear < date2_dayofyear )); then
+            # date1 does precede date2
+            return 0
+        elif (( date1_dayofyear > date2_dayofyear )); then
+            # date1 does NOT precede date2 
+            return -1
+        elif (( date1_dayofyear == date2_dayofyear )); then
+            # dates are equal
+            return -3
+        fi
+    fi
+    return -4
+}
+
 function strip_leading_zeros(){
     # function to strip leading zeros
     local number_to_strip
@@ -113,6 +171,27 @@ function is_in_namelist(){
     return $exit_status
 }
 
+function is_in_shellvar_file(){
+    # boolean check to see if a variable definition is present in a 
+    # shell variable file or not
+    set -e
+    local var
+    local shellvar_file
+    local exit_status
+    var=$1
+    shellvar_file=$2
+
+    # begin by assuming variable is present (0 exit status)
+    exit_status=0
+
+    # perform silent grep to check for variable, flipping to non-zero exit status if not present
+    #   - regex explanation:
+    #       ^   => beginning of line
+    #       \s* => 0+ whitespace characters (used on both sides of the given variable)
+    grep -Eq "^\s*${var}=" $shellvar_file || exit_status=1
+    return $exit_status
+}
+
 function get_namelist_var(){
     # extract namelist variable from the given namelist file
     set -e
@@ -133,7 +212,7 @@ function get_namelist_var(){
     #       ^   => beginning of line
     #       \s* => 0+ whitespace characters (used to bound variable and equal sign)
     #       \S+ => 1+ NON-whitespace characters (should be the value)
-    definition_statement=$( grep -oE "^\s*${var}\s*=\s*\S+" $namelist_file )
+    definition_statement=$( grep -oE --color=never "^\s*${var}\s*=\s*\S+" $namelist_file )
 
     # trim off "var ="
     var_value=${definition_statement##*=}
@@ -144,6 +223,44 @@ function get_namelist_var(){
     # remove trailing comma if present and send output
     var_value=$( echo $var_value | sed 's/,$//g' )
     echo $var_value 
+}
+
+function get_shellvar_file_var(){
+    # extract shell variable from given shell variable file
+    set -e
+    local var
+    local var_value
+    local shellvar_file
+    var=$1
+    shellvar_file=$2
+
+    # first check if variable is in file
+    if ! is_in_shellvar_file $var $shellvar_file; then
+        bail "$var is not present in $shellvar_file!"
+    fi
+    
+    # extract value
+    var_value=$(grep -oP --color=never "(?<${var}=)\S+" $shellvar_file)
+    echo $var_value
+}
+
+function set_shellvar_file_var(){
+    # set value of shell variable in given shell variable file
+    set -e 
+    local var
+    local var_value
+    local shellvar_file
+    var=$1
+    var_value=$2
+    shellvar_file=$3
+
+    # first check if variable is in file
+    if ! is_in_shellvar_file $var $shellvar_file; then
+        bail "$var is not present in $shellvar_file!"
+    fi
+
+    # replace!
+    sed -i "s#${var}=[^[:space:]]*#${var}=${var_value}#g" $shellvar_file
 }
 
 function mod_nl(){
@@ -860,4 +977,78 @@ function ToF(){
 
     # set the updated value
     eval $var=$var_value
+}
+
+function set_sequencing_time_vars(){
+    # set's the current values used in the sequencing system:
+    #   year                -> job start year
+    #   mon                 -> job start month
+    #   year_restart        -> restart year
+    #   mon_restart         -> restart month
+    #   previous_year       -> job start year
+    #   previous_month      -> job start month
+    #   current_year        -> job stop year
+    #   current_month       -> job stop month
+    #
+    # TODO: rationalize/refactor the use of these variables. I think we _should_ be 
+    #       able to just use job_start_* and job_stop_*
+
+    # input values
+    local start_date
+    local stop_date
+    local time_var_file
+
+    # worker vars
+    local var
+    local val
+    local start_date_array
+    local stop_date_array
+    local restart_date restart_date_array
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                         start_date) start_date="$val"      ;; # YYYY-MM-DD
+                          stop_date) stop_date="$val"       ;; # YYYY-MM-DD
+                      time_var_file) time_var_file="$val"   ;; # file that contains the global time variables as key value pairs
+                                  *) bail "Invalid command line arg --> $arg <--" ;;
+                esac ;;
+              *) bail "Invalid command line arg --> $arg <--" ;;
+        esac
+    done
+
+    # Check args
+    ! is_defined $start_date    && bail "start_date must be defined!"
+    ! is_defined $stop_date     && bail "stop_date must be defined!"
+    ! is_defined $time_var_file && bail "time_var_file must be defined!"
+    ! is_file $time_var_file    && bail "$time_var_file doesn't exist!"
+    # make sure we have the right format -> YYYY-MM-DD
+    if ! [[ $start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || ! [[ $stop_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        bail "the given dates must be given in the following format YYYY-MM-DD"    
+    fi
+
+    # determine date for restart
+    restart_date=$( increment_day $start_date -1 )
+    
+    # split dates
+    start_date_array=( ${start_date//-/ } )
+    stop_date_array=( ${stop_date//-/ } )
+    restart_date_array=( ${restart_date//-/ } )
+    
+    # set values
+    set_shellvar_file_var year ${start_date_array[0]} $time_var_file
+    set_shellvar_file_var mon ${start_date_array[1]} $time_var_file
+    set_shellvar_file_var year_restart ${restart_date_array[0]} $time_var_file
+    set_shellvar_file_var mon_restart ${restart_date_array[1]} $time_var_file
+    set_shellvar_file_var previous_year ${start_date_array[0]} $time_var_file   # VERY MISLEADING variable name.. this gets set job start year
+    set_shellvar_file_var previous_month ${start_date_array[1]} $time_var_file  # ALSO MISLEADING
+    set_shellvar_file_var current_year ${stop_date_array[0]} $time_var_file     # ALSO MISLEADING - gets set to end year
+    set_shellvar_file_var current_month ${stop_date_array[1]} $time_var_file    # ALSO MISLEADING
+}
+
+function determine_job_dates(){
+    # NOTE THIS FUNCTION MAY BE USEFUL IN GCMRUN
+    # INPUTS: run_start_time job_chunk_size job_count
 }
