@@ -1,14 +1,13 @@
 # Where to run
-FRONTEND=eccc-ppp2
-BACKEND=brooks-test
-SEQ_DEFAULT_MACHINE=eccc-ppp2
+FRONTEND=ppp3
+BACKEND=banting
+SEQ_DEFAULT_MACHINE=ppp3
 
 # Prefix to job/file names
 SEQ_JOBNAME_PREFIX=canesm-maestro-test-
 
 # Maestro submission method
-SEQ_CONTAINER_METHOD=immediate
-#SEQ_CONTAINER_METHOD=submit
+SEQ_CONTAINER_METHOD=submit
 
 # Queues 
 BACKEND_XFER_Q=xfer

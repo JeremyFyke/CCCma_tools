@@ -1,4 +1,6 @@
 #!/bin/bash
+# TODO:
+#   - create a version controled 'adv-setup' "like" script
 maestro_repo="git@gitlab.science.gc.ca:rcs001/canesm_maestro_suite.git"
 canesm_repo="git@gitlab.science.gc.ca:rcs001/CanESM5.git"
 canesm_ver="cccjob-free-run"
@@ -31,9 +33,6 @@ ln -s $canesm_src_dir CanESM_source_link
 #-----------------------
 # get high level config file
 cp ${canesm_src_dir}/CONFIG/${config}/canesm.cfg .
-sed -i "s/^runid=.*/runid=${runid}/g" ${WRK_DIR}/canesm.cfg
-sed -i "s:nemo_repo=.*:nemo_repo=${canesm_src_dir}/CanNEMO/:g" ${WRK_DIR}/canesm.cfg
-sed -i "s:cancpl_repo=.*:cancpl_repo=${canesm_src_dir}/CanCPL/:g" ${WRK_DIR}/canesm.cfg
 
 # environment file
 echo "runid_env=${runid} ; export runid_env" > $WRK_DIR/env_setup_file
@@ -51,5 +50,13 @@ ln -s ${canesm_src_dir}/CONFIG/COMMON/tapeload_rs .
 ln -s ${canesm_src_dir}/CCCma_tools/scripts/comm/config-canesm .
 cd - >> /dev/null 2>&1
 
+#-----------------------
+# alter necessary files
+#-----------------------
+# high level config file
+sed -i "s/^runid=.*/runid=${runid}/g" ${WRK_DIR}/canesm.cfg
+sed -i "s:nemo_repo=.*:nemo_repo=${canesm_src_dir}/CanNEMO/:g" ${WRK_DIR}/canesm.cfg
+sed -i "s:cancpl_repo=.*:cancpl_repo=${canesm_src_dir}/CanCPL/:g" ${WRK_DIR}/canesm.cfg
 
-
+# resources file
+sed -i "s/^SEQ_JOBNAME_PREFIX=.*/SEQ_JOBNAME_PREFIX=${runid}-/" resources/resources.def
