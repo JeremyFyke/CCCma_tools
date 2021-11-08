@@ -65,7 +65,7 @@ function is_directory(){
     return $exit_status
 }
 
-function date_precedes{
+function date_precedes(){
     # check if the first input date (date1) precedes the second input date (date2)
     #   where the return status is:
     #        0 if date1  < date2 (meaning date1 DOES precede date2)

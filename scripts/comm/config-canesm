@@ -534,9 +534,9 @@ function set_run_time_variables(){
                 var=$(echo $arg | awk -F\= '{printf "%s",$1}')
                 val=$(echo $arg | awk -F\= '{printf "%s",$2}')
                 case $var in
-                         run_start_date) start_date="$val"      ;; # YYYY[:m] where the month value is optional
-                          run_stop_date) stop_date="$val"       ;; # YYYY[:m] where the month value is optional
-                          config_var_file) config_var_file="$val"   ;; # file that contains the global time variables as key value pairs
+                         run_start_date) run_start_date="$val"      ;; # YYYY[:m] where the month value is optional
+                          run_stop_date) run_stop_date="$val"       ;; # YYYY[:m] where the month value is optional
+                        config_var_file) config_var_file="$val"     ;; # file that contains the global time variables as key value pairs
                                       *) bail "Invalid command line arg --> $arg <--" ;;
                 esac ;;
               *) bail "Invalid command line arg --> $arg <--" ;;
@@ -557,6 +557,10 @@ function set_run_time_variables(){
     if ! [[ $run_stop_date =~ ^[0-9]{4}(:[1-9]{1,2})?$ ]]; then
         bail "Invalid run_stop_date format! ---> $run_stop_date <---"
     fi
+
+    # add default months if month isn't given
+    [[ $run_start_date =~ ^[0-9]{4}$ ]] && run_start_date="${run_start_date}:1"
+    [[ $run_stop_date  =~ ^[0-9]{4}$ ]] && run_stop_date="${run_stop_date}:12"
     
     # split dates
     run_start_year=${run_start_date%:*}
@@ -598,10 +602,10 @@ for arg in "$@"; do
             val=$(echo $arg | awk -F\= '{printf "%s",$2}')
             case $var in
                 config_file) config_file="$val" ;; # file containing high level config settings
-                          *) bail "Invalid command line arg --> $arg <--" ;;
+                          *) echo "Invalid command line arg --> $arg <--"; exit 1 ;;
             esac ;;
           *)
-            bail "Invalid command line arg --> $arg <--" ;;
+            echo "Invalid command line arg --> $arg <--"; exit 1 ;;
     esac
 done
 # check that config file was provided (helper functions like bail/is_defined isn't brought in yet)
@@ -624,6 +628,9 @@ run_config_dir=${WRK_DIR}/config
 mkdir -p ${run_config_dir}
 pushd ${run_config_dir} >> /dev/null
 
+# bring shell params file in
+mv ${call_dir}/${shell_params_file} .
+
 # get environment/compilation files
 get_platform_config $CANESM_SRC_ROOT $PLATFORM $COMPILER
 
@@ -631,7 +638,7 @@ get_platform_config $CANESM_SRC_ROOT $PLATFORM $COMPILER
 #   and update run start/stop vars
 cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/base_file_defaults.cfg .
 cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/dynamic_time_vars.cfg .
-set_run_time_variables run_start_date=$run_start_date run_stop_date=$run_stop_date config_var_file=${shell_params_file}
+set_run_time_variables run_start_date=$run_start_time run_stop_date=$run_stop_time config_var_file=${shell_params_file}
 
 # make link to the basefiles
 ln -sf ${CANESM_SRC_ROOT}/CCCma_tools/cccjob_dir/lib/jobdefs/${model_basefile}_jobdef basefile
@@ -639,9 +646,6 @@ ln -sf ${CANESM_SRC_ROOT}/CCCma_tools/cccjob_dir/lib/jobdefs/${diag_basefile}_jo
 
 # make link to associated cppdef directory
 ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/cppdefs cppdefs
-
-# bring shell params file in
-mv ${call_dir}/${shell_params_file} .
 
 # get and configure namelists
 # Note: it would be great if these functions didn't need to rely on the
