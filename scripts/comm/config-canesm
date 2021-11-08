@@ -510,7 +510,7 @@ function generate_cpp_files(){
 }
 
 function set_run_time_variables(){
-    # set the run dates in the time variable config file
+    # set the run dates in the given config file
     #   DESIGN NOTE: I think we should work to rationalize our time variables such that 
     #                we don't need multiple functions to set the run time variables, 
     #                AND the individual job time variables - i.e. if we use suffixes
@@ -522,11 +522,11 @@ function set_run_time_variables(){
     # inputs
     local run_start_date
     local run_stop_date
-    local time_var_file
+    local config_var_file
 
     # worker vars
-    local run_start_year run_start_month run_start_day
-    local run_stop_year run_stop_month run_stop_day
+    local run_start_year run_start_month run_start_day run_start_date
+    local run_stop_year run_stop_month run_stop_day run_stop_date
 
     for arg in "$@"; do
         case $arg in
@@ -536,7 +536,7 @@ function set_run_time_variables(){
                 case $var in
                          run_start_date) start_date="$val"      ;; # YYYY[:m] where the month value is optional
                           run_stop_date) stop_date="$val"       ;; # YYYY[:m] where the month value is optional
-                          time_var_file) time_var_file="$val"   ;; # file that contains the global time variables as key value pairs
+                          config_var_file) config_var_file="$val"   ;; # file that contains the global time variables as key value pairs
                                       *) bail "Invalid command line arg --> $arg <--" ;;
                 esac ;;
               *) bail "Invalid command line arg --> $arg <--" ;;
@@ -544,10 +544,10 @@ function set_run_time_variables(){
     done
 
     # make sure we got valid args
-    ! is_defined $run_start_date && bail "run_start_date must be defined!"
-    ! is_defined $run_stop_date  && bail "run_stop_date must be defined!"
-    ! is_defined $time_var_file  && bail "time_var_file must be defined!"
-    ! is_file $time_var_file     && bail "$time_var_file doesn't exist!"
+    ! is_defined $run_start_date    && bail "run_start_date must be defined!"
+    ! is_defined $run_stop_date     && bail "run_stop_date must be defined!"
+    ! is_defined $config_var_file   && bail "config_var_file must be defined!"
+    ! is_file $config_var_file      && bail "$config_var_file doesn't exist!"
 
     # check format of dates
     #   CURRENTLY SUPPORTS: YYYY[:month] where :month is optional
@@ -571,12 +571,14 @@ function set_run_time_variables(){
     run_stop_day=$( days_in_month $run_stop_month )
 
     # set values in desired file!
-    set_shellvar_file_var run_start_year $run_start_year $time_var_file
-    set_shellvar_file_var run_start_month $run_start_month $time_var_file
-    set_shellvar_file_var run_start_day $run_start_day $time_var_file
-    set_shellvar_file_var run_stop_year $run_stop_year $time_var_file
-    set_shellvar_file_var run_stop_month $run_stop_month $time_var_file
-    set_shellvar_file_var run_stop_day $run_stop_day $time_var_file
+    set_shellvar_file_var run_start_date $run_start_date $config_var_file
+    set_shellvar_file_var run_start_year $run_start_year $config_var_file
+    set_shellvar_file_var run_start_month $run_start_month $config_var_file
+    set_shellvar_file_var run_start_day $run_start_day $config_var_file
+    set_shellvar_file_var run_stop_date $run_stop_date $config_var_file
+    set_shellvar_file_var run_stop_year $run_stop_year $config_var_file
+    set_shellvar_file_var run_stop_month $run_stop_month $config_var_file
+    set_shellvar_file_var run_stop_day $run_stop_day $config_var_file
 }
 
 #*********************************************#
@@ -629,7 +631,7 @@ get_platform_config $CANESM_SRC_ROOT $PLATFORM $COMPILER
 #   and update run start/stop vars
 cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/base_file_defaults.cfg .
 cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/dynamic_time_vars.cfg .
-set_run_time_variables run_start_date=$run_start_date run_stop_date=$run_stop_date time_var_file=dynamic_time_vars.cfg
+set_run_time_variables run_start_date=$run_start_date run_stop_date=$run_stop_date config_var_file=${shell_params_file}
 
 # make link to the basefiles
 ln -sf ${CANESM_SRC_ROOT}/CCCma_tools/cccjob_dir/lib/jobdefs/${model_basefile}_jobdef basefile

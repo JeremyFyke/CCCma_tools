@@ -254,13 +254,13 @@ function set_shellvar_file_var(){
     var_value=$2
     shellvar_file=$3
 
-    # first check if variable is in file
-    if ! is_in_shellvar_file $var $shellvar_file; then
-        bail "$var is not present in $shellvar_file!"
+    if is_in_shellvar_file $var $shellvar_file; then
+        # if variable is present in file, we replace it
+        sed -i "s#${var}=[^[:space:]]*#${var}=${var_value}#g" $shellvar_file
+    else
+        # we add it to the end
+        echo "${var}=${var_value}" >> $shellvar_file
     fi
-
-    # replace!
-    sed -i "s#${var}=[^[:space:]]*#${var}=${var_value}#g" $shellvar_file
 }
 
 function mod_nl(){
@@ -999,6 +999,7 @@ function set_sequencing_time_vars(){
     local time_var_file
 
     # worker vars
+    local arg
     local var
     local val
     local start_date_array
@@ -1049,6 +1050,71 @@ function set_sequencing_time_vars(){
 }
 
 function determine_job_dates(){
-    # NOTE THIS FUNCTION MAY BE USEFUL IN GCMRUN
-    # INPUTS: run_start_time job_chunk_size job_count
+    # Given the simulation start date, the duration of each simulation job, and the number of 
+    #   chunks already ran, determine the job simulation dates
+    #
+    #   Assumes:
+    #       - job_chunk_duration is given in months
+
+    # input values
+    local run_start_date
+    local job_chunk_duration
+    local num_chunks_ran
+
+    # output
+    local job_start_date
+    local job_stop_date
+
+    # worker vars
+    local arg
+    local var
+    local val
+    local this_jobs_chunk_num
+    local previous_jobs_stop_date
+    local months_ran_after_this_job
+    local months_ran_before_this_job
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                        run_start_date) run_start_date="$val"       ;;
+                    job_chunk_duration) job_chunk_duration="$val"   ;;
+                        num_chunks_ran) num_chunks_ran="$val"       ;;
+                                     *) bail "Invalid command line arg --> $arg <--" ;;
+                esac ;;
+              *) bail "Invalid command line arg --> $arg <--" ;;
+        esac
+    done
+
+    # make sure we got proper variables
+    ! is_defined $run_start_date        && bail "run_start_date must be defined!"
+    ! is_defined $job_chunk_duration    && bail "job_chunk_duration must be defined!"
+    ! is_defined $num_chunks_ran        && bail "num_chunks_ran must be defined!"
+    if ! [[ $run_start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        bail "run_start_date must be given in YYYY-MM-DD"
+    fi
+    if ! [[ $job_chunk_duration =~ ^[0-9]*$ ]]; then
+        bail "job_chunk_duration must be given as an integer representing the number of months!"
+    fi
+    if ! [[ $num_chunks_ran =~ ^[0-9]*$ ]]; then
+        bail "num_chunks_ran must be given as an integer!"
+    fi
+
+    # determine dates!
+    months_ran_before_this_job=$(( num_chunks_ran * job_chunk_duration ))
+    this_jobs_chunk_num=$(( num_chunks_ran + 1 ))
+    months_ran_after_this_job=$(( this_jobs_chunk_num * job_chunk_duration ))
+    if (( num_chunks_ran == 0 )); then
+        job_start_date=${run_start_date}
+    else
+        # first we determine the end of the previous job, and then increment day by one
+        previous_jobs_stop_date=$( calc_chunk_stop_date $run_start_date $months_ran_before_this_job )
+        job_start_date=$( increment_day $previous_jobs_stop_date 1 )
+    fi
+    job_stop_date=$( calc_chunk_stop_date $run_start_date $months_ran_after_this_job )
+
+    # return!
+    echo $job_start_date $job_stop_date
 }
