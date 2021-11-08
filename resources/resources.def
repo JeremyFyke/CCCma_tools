@@ -4,10 +4,7 @@ BACKEND=banting
 SEQ_DEFAULT_MACHINE=ppp3
 
 # Prefix to job/file names
-SEQ_JOBNAME_PREFIX=canesm-maestro-test-
-
-# Maestro submission method
-SEQ_CONTAINER_METHOD=submit
+SEQ_JOBNAME_PREFIX=canmaestro02-
 
 # Queues 
 BACKEND_XFER_Q=xfer
