@@ -10,7 +10,7 @@
         mpi="1"
         wallclock="120"
         cpu="240"
-        soumet_args="-jobcfg '-l vntype=cray_compute,place=scatter'"
+        soumet_args="-shell bash"
         />
 
   <!-- abort actions definition
