@@ -8,8 +8,8 @@ run_count=${model_run}
 source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
 
 # figure out the simulation dates and update them in the time vars file and source it for downstream scripts
-job_dates=$( determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$run_count )
-set_sequencing_time_vars job_start_date=${job_dates[0]} job_stop_date=${job_dates[1]} file=${WRK_DIR}/config/dynamic_time_vars.cfg
+job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$run_count) )
+set_sequencing_time_vars start_date=${job_dates[0]} stop_date=${job_dates[1]} file=${WRK_DIR}/config/dynamic_time_vars.cfg
 source ${WRK_DIR}/config/dynamic_time_vars.cfg
 
 # determine what run script needs to be ran
