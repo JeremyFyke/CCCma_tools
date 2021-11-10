@@ -1,6 +1,0 @@
-Needed cloning, setup and executables generation on Hare
-are handled in "runid_clone_setup_hare.sh" which needs
-to be setup and executed from the same "runid"
-subdirectory where the "base" and "make" files
-reside.
-===========================

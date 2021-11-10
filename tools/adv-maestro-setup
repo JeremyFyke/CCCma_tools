@@ -1,0 +1,118 @@
+#!/bin/bash
+set -e
+#   CanESM/maestro setup script
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Define assumed setup params
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+canesm_clone_location_template="/home/ords/crd/ccrn/$(whoami)/RUNID/CanESM"
+maestro_clone_location_template="/home/ords/crd/ccrn/$(whoami)/RUNID/maestro-suite"
+
+#~~~~~~~~~~~~~~~~~~
+# Define functions
+#~~~~~~~~~~~~~~~~~~
+function check_setup_params(){
+    [[ -z $canesm_config               ]]   && { echo "canesm-maestro-setup: canesm_config is required from parent script!"; return 1;}
+    [[ -z $canesm_runid                ]]   && { echo "canesm-maestro-setup: canesm_runid is required from parent script!"; return 1;}
+    [[ -z $temp_canesm_clone_location  ]]   && { echo "canesm-maestro-setup: temp_canesm_clone_location from parent script!"; return 1;}
+    [[ -z $temp_maestro_clone_location ]]   && { echo "canesm-maestro-setup: temp_maestro_clone_location is required from parent script!"; return 1;}
+    return 0
+}
+
+function store_source_directories(){
+    canesm_source_dir=$(echo $canesm_clone_location_template | sed "s#RUNID#$canesm_runid#g")
+    maestro_source_dir=$(echo $maestro_clone_location_template | sed "s#RUNID#$canesm_runid#g")
+
+    # check if the parent directory exists
+    canesm_parent_dir=$(dirname $canesm_source_dir)
+    maestro_parent_dir=$(dirname $maestro_source_dir)
+    [[ -d $canesm_parent_dir ]]  || mkdir -p $canesm_parent_dir
+    [[ -d $maestro_parent_dir ]] || mkdir -p $maestro_parent_dir
+
+    # move temporary clones and update git index
+    mv $temp_canesm_clone_location $canesm_source_dir
+    mv $temp_maestro_clone_location $maestro_source_dir
+    (cd $canesm_source_dir; git status > /dev/null 2>&1)   # repopulate the git index after moving the repo
+    (cd $maestro_source_dir; git status > /dev/null 2>&1)  # repopulate the git index after moving the repo
+}
+
+function setup_canesm_cfg(){
+    canesm_cfg=$1
+    cp ${canesm_source_dir}/CONFIG/${canesm_config}/canesm.cfg $canesm_cfg
+    sed -i "s/^runid=.*/runid=${canesm_runid}/g" $canesm_cfg
+    sed -i "s:nemo_repo=.*:nemo_repo=${canesm_source_dir}/CanNEMO/:g" $canesm_cfg
+    sed -i "s:cancpl_repo=.*:cancpl_repo=${canesm_source_dir}/CanCPL/:g" $canesm_cfg
+}
+
+function setup_experiment_bin(){
+    experiment_bin=$1
+    mkdir -p $experiment_bin
+    ln -s ${canesm_source_dir}/CONFIG/COMMON/compile-canesm.sh ${experiment_bin}/compile-canesm.sh
+    ln -s ${canesm_source_dir}/CONFIG/COMMON/save_restart_files ${experiment_bin}/save_restart_files
+    ln -s ${canesm_source_dir}/CONFIG/COMMON/tapeload_rs ${experiment_bin}/tapeload_rs
+    ln -s ${canesm_source_dir}/CCCma_tools/scripts/comm/config-canesm ${experiment_bin}/config-canesm
+}
+
+function setup_environment_file(){
+    environment_file=$1
+    echo "runid_env=${canesm_runid} ; export runid_env" > $environment_file
+    echo "CUSTOM_ENV_FILE=$WRK_DIR/env_setup_file ; export CUSTOM_ENV_FILE" >> $environment_file
+    echo "CCRNSRC=$(dirname $canesm_source_dir) ; export CCRNSRC" >> $environment_file
+    echo "WRK_DIR=$WRK_DIR ; export WRK_DIR" >> $environment_file
+    echo "SEQ_EXP_HOME=$SEQ_EXP_HOME ; export SEQ_EXP_HOME" >> $environment_file
+    cat ${canesm_source_dir}/CCCma_tools/generic/raw_env_setup_file >> $environment_file
+}
+
+function init_experiment_directory(){
+    experiment_directory=$(pwd)/${canesm_runid}
+    if [[ -d $experiment_directory ]]; then
+        echo "$experiment_directory already exists! Clean it or choose a different runid."
+        experiment_directory_already_exists=1
+        return 1
+    fi
+
+    mkdir -p $experiment_directory
+    cd $experiment_directory 
+    export WRK_DIR=$(pwd)
+
+    # get maestro files
+    export SEQ_EXP_HOME=$(pwd)
+    mkdir hub logs sequencing stats listings
+    ln -s ${maestro_source_dir}/modules .
+    ln -s ${maestro_source_dir}/modules/canesm EntryModule
+    ln -s ${maestro_source_dir}/resources .
+    cp ${maestro_source_dir}/experiment.cfg .
+    makelinks -f
+    sed -i "s/^SEQ_JOBNAME_PREFIX=.*/SEQ_JOBNAME_PREFIX=${canesm_runid}-/" resources/resources.def # THINK ON A WAY TO HANDLE THIS FILE (as it is version controled)
+
+    # canesm files
+    ln -s $canesm_source_dir CanESM_source_link
+    setup_canesm_cfg ${experiment_directory}/canesm.cfg
+    setup_experiment_bin ${experiment_directory}/bin
+    setup_environment_file ${experiment_directory}/env_setup_file
+    cd - >> /dev/null 2>&1
+}
+
+function on_exit(){
+    # clean up function on error exit
+    if (( $1 != 0 )); then
+        [[ -d $temp_canesm_clone_location ]]  && rm -rf $temp_canesm_clone_location
+        [[ -d $temp_maestro_clone_location ]] && rm -rf $temp_maestro_clone_location
+
+        # if this was fresh experiment, clean the directory and stored source repos if 
+        #   they exist
+        if ! (( experiment_directory_already_exists == 1 )); then
+            [[ -d ${experiment_directory} ]] && rm -rf $experiment_directory
+            [[ -d ${canesm_source_dir} ]]    && rm -rf $canesm_source_dir
+            [[ -d ${maestro_source_dir} ]]   && rm -rf $maestro_source_dir 
+        fi
+    fi
+}
+trap 'on_exit $?' EXIT
+
+#~~~~~~~~~~~~~~
+# Main Program
+#~~~~~~~~~~~~~~
+check_setup_params
+store_source_directories
+init_experiment_directory
