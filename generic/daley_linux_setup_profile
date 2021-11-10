@@ -144,7 +144,7 @@ FORT_BUFFERCOUNT=100 ; export FORT_BUFFERCOUNT
 if [ -z "$MODULEPATH" -o \( -n "$MODULEPATH" -a "$MODULEPATH" != '/opt/cray/pe/perftools/7.0.6/modulefiles:/opt/cray/modulefiles:/opt/cray/ari/modulefiles:/opt/cray/pe/craype/2.5.18/modulefiles:/opt/cray/pe/modulefiles:/opt/modulefiles:/opt/cray/craype/default/modulefiles' \)  ] ; then
  module load craype-x86-skylake  >> /dev/null 2>> /dev/null || :
 fi
-PATH=`$SCRIPTS/subproc/clnstrng "$CCRNSRC/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS/bin_diag:$CCRNOPTBIN:$CCRNSRC/source${OSbin}/$DEFDIAG:.:$PATH" ':'` ; export PATH
+PATH=`$SCRIPTS/subproc/clnstrng "$CCRNSRC/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS/bin_diag:$CCRNOPTBIN:$CCRNSRC/CanESM/CanDIAG/$DEFDIAG:.:$PATH" ':'` ; export PATH
 #!!!!!
 # NONQS='yes'
 # export NONQS
