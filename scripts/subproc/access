@@ -77,10 +77,23 @@
 #ex     A link '.data_Link' pointing to 'datfile.003' is established.
 #ex
 
+#  * Define function to expand "year" variables, if present
+function expand_date_vars(){
+    # function to expand filenames with assumed date variable in it
+    #   i.e. 'input_file_name_$year' -> 'input_file_name_5550'
+    local input_var
+    local date_string date_var
+    input_var=$1
+    date_string='$year'
+    date_var=$year
+    
+    [[ -z $date_var ]] && { echo "$date_string is not defined and thus can't be expanded!"; exit 1;}
+    echo $input_var | sed "s/$date_string/$date_var/g" 
+}
+
 #  * Reset field separators (otherwise those defined in the parent process
 #  * will be used and these may cause problems if they include special
 #  * characters used in this script).
-
 IFS=' '
 export IFS
 
@@ -102,6 +115,7 @@ do
           fn=${fn:=$arg}
   esac
 done
+[[ $pfn =~ .*'$year'.* ]] && pfn=$(expand_date_var $pfn)
 echo fn=$fn pfn=$pfn
 
 #  * Set the error level based on the 'na' option. Also set the file
