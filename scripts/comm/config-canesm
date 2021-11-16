@@ -16,6 +16,17 @@ THIS_SCRIPT_NAME=$(basename $THIS_SCRIPT_PATH)
 #~~~~~~~~~~
 # Functions
 #~~~~~~~~~~
+function usage(){
+    echo "$(basename $0): config_file=canesm.cfg"
+    echo ""
+    echo "  Configure canesm experiment, producing a 'config' directory in the simulation directory"
+    echo "      populated with configuration files (i.e. namelists, compilation templates, environment files,"
+    echo "      etc."
+    echo ""
+    echo "  config_file     : path to the file that contains the high level configuration parameters"
+    echo ""
+}
+
 function get_platform_config(){
     # get appropriate platform config files
     local platform_cfg
@@ -589,31 +600,47 @@ function set_simulation_time_vars(){
     set_shellvar_file_var run_stop_day $run_stop_day $config_var_file
 }
 
+function parse_arguments(){
+    local var val arg opt
+
+    # Flags
+    while getopts h opt; do
+        case $opt in
+            h) usage; exit 0;;
+            ?) echo "Invalid flag! --> $opt <--"; usage; exit 1;;
+        esac
+    done
+    shift $(( OPTIND - 1 ))
+
+    # Arguments
+    config_file=""
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                    config_file) config_file="$val" ;; # file containing high level config settings
+                              *) echo "Invalid command line arg --> $arg <--"; usage; exit 1 ;;
+                esac ;;
+              *)
+                echo "Invalid command line arg --> $arg <--"; usage; exit 1 ;;
+        esac
+    done
+    # check that config file was provided (helper functions like bail/is_defined isn't brought in yet)
+    [[ -z $config_file ]] && { echo "config_file must be provided to $THIS_SCRIPT_NAME!"; exit 1;}
+}
+
 #*********************************************#
 #           MAIN PROGRAM
 #*********************************************#
+call_dir=$(pwd)
+mod_nl_log_file="${call_dir}/.mod_nl_$$_change.log"
 
 #~~~~~~~~~~~~~~~~~
 # Parse Arguments
 #~~~~~~~~~~~~~~~~~
-config_file=""
-call_dir=$(pwd)
-mod_nl_log_file="${call_dir}/.mod_nl_$$_change.log"
-for arg in "$@"; do
-    case $arg in
-        *=*)
-            var=$(echo $arg | awk -F\= '{printf "%s",$1}')
-            val=$(echo $arg | awk -F\= '{printf "%s",$2}')
-            case $var in
-                config_file) config_file="$val" ;; # file containing high level config settings
-                          *) echo "Invalid command line arg --> $arg <--"; exit 1 ;;
-            esac ;;
-          *)
-            echo "Invalid command line arg --> $arg <--"; exit 1 ;;
-    esac
-done
-# check that config file was provided (helper functions like bail/is_defined isn't brought in yet)
-[[ -z $config_file ]] && { echo "config_file must be provided to $THIS_SCRIPT_NAME!"; exit 1;}
+parse_arguments $@
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Get config settings and create evalulated shell params file
