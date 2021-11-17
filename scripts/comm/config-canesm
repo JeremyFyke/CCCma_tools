@@ -629,6 +629,7 @@ function parse_arguments(){
     done
     # check that config file was provided (helper functions like bail/is_defined isn't brought in yet)
     [[ -z $config_file ]] && { echo "config_file must be provided to $THIS_SCRIPT_NAME!"; exit 1;}
+    return 0
 }
 
 #*********************************************#
