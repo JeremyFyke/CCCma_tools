@@ -51,6 +51,9 @@ function get_canesm_config_params(){
     local conf_file
     local output_file
     local vars_to_ignore
+    local var defn
+    local single_quoted_nospace_vars
+    local non_quoted_defn
     conf_file=$1
     output_file=$2
 
@@ -82,8 +85,15 @@ function get_canesm_config_params(){
     diff .tmp.variables.before.config.file .tmp.variables.after.config.file |
         grep "^>\s*\S\+=" |
         sed "s/^>//" > $output_file
-
     rm .tmp.variables.*.config.file
+
+    # if a variable was defined like var=file_\$year, it will be placed into the output file as var='file_$year'
+    #   but we want the nested variable to expand. Find these non-list/zero-space containing vars and remove quotations
+    single_quoted_nospace_vars=$(grep --color=never "^\s*\S\+='\S\+'" $output_file)
+    for defn in $single_quoted_nospace_vars; do
+        non_quoted_defn=$( echo $defn | tr -d \' )
+        sed -i "s#${defn}#${non_quoted_defn}#" $output_file
+    done
 }
 
 function determine_modl_dat_to_extract(){
