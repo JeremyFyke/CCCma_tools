@@ -669,7 +669,7 @@ get_platform_config $CANESM_SRC_ROOT $PLATFORM $COMPILER
 # get base file defaults and file that will contain dynamic shell vars (i.e. time vars)
 #   and update run start/stop vars
 cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/base_file_defaults.cfg .
-cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/dynamic_time_vars.cfg .
+cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/dynamic_time_vars_template.cfg .
 set_simulation_time_vars run_start_time=$run_start_time run_stop_time=$run_stop_time config_var_file=${shell_params_file}
 
 # make link to the basefiles
