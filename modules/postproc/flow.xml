@@ -1,0 +1,34 @@
+<MODULE name="postproc">
+    <SUBMITS sub_name="postproc_launch" type="user"/>
+    <SUBMITS sub_name="diagnostics"/>
+    <SUBMITS sub_name="netcdf_concat"/>
+    <NPASS_TASK name="postproc_launch">
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/model/model_run" index="model_run=$((CHUNK_COUNT))" local_index="postproc_launch=$((CHUNK_COUNT))"/>
+        <SUBMITS sub_name="transfer_data" type="user"/>
+        <SUBMITS sub_name="netcdf_conv" type="user"/>
+    </NPASS_TASK>
+    <NPASS_TASK name="transfer_data">
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/model/model_run" index="model_run=$((CHUNK_COUNT))" local_index="transfer_data=$((CHUNK_COUNT))"/>
+    </NPASS_TASK>
+    <NPASS_TASK name="netcdf_conv">
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/agcm_diag" index="agcm_diag=$((CHUNK_COUNTER))" local_index="netcdf_conv=$((CHUNK_COUNTER))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/ocean_diag" index="ocean_diag=$((CHUNK_COUNTER))" local_index="netcdf_conv=$((CHUNK_COUNTER))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/run_time_diag" index="run_time_diag=$((CHUNK_COUNTER))" local_index="netcdf_conv=$((CHUNK_COUNTER))"/>
+        <SUBMITS sub_name="archive_data" type="user"/>
+    </NPASS_TASK>
+    <NPASS_TASK name="archive_data">
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/netcdf_conv" index="netcdf_conv=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/agcm_diag" index="agcm_diag=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/ocean_diag" index="ocean_diag=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/run_time_diag" index="run_time_diag=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
+        <SUBMITS sub_name="clean_data" type="user"/>
+    </NPASS_TASK>
+    <NPASS_TASK name="clean_data">
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/archive_data" index="archive_data=$((CHUNK_COUNTER))" local_index="clean_data=$((CHUNK_COUNTER))"/>
+    </NPASS_TASK>
+    <MODULE name="diagnostics"/>
+    <TASK name="netcdf_concat">
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/model"/>
+    </TASK>
+</MODULE>
+

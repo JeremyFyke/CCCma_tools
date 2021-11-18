@@ -1,0 +1,33 @@
+#!/bin/bash
+#  postproc_launch.tsk 
+#
+#  This task serves as the entry point for the post processing tasks within the CanESM infrastructure that need to be
+#   executed for each model chunk
+chunk_count=${postproc_launch}
+
+# Get useful CanESM functions
+source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
+
+# get the dynamic time vars template and then figure out the chunk dates
+time_var_file=dynamic_time_vars_${SEQ_NAME}.cfg
+cp ${WRK_DIR}/config/dynamic_time_vars_template.cfg $time_var_file
+job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
+set_sequencing_time_vars start_date=${job_dates[0]} stop_date=${job_dates[1]} time_var_file=${time_var_file}
+
+# bring the time vars into the environment and re-source the shell params file to 
+#   account for vars that rely on them
+source ${time_var_file}
+source ${WRK_DIR}/config/canesm-shell-params.sh
+
+# submit child NPASS_TASKS
+${SEQ_BIN}/maestro -n /canesm/postproc/transfer_data -s submit -l transfer_data=${chunk_count} -f continue
+#${SEQ_BIN}/maestro -n /canesm/postproc/netcdf_conv -s submit -l netcdf_conv=${chunk_count} -f continue
+#${SEQ_BIN}/maestro -n /canesm/diagnostics/run_time_diag -s submit -l run_time_diag=${chunk_count} -f continue
+#${SEQ_BIN}/maestro -n /canesm/diagnostics/agcm_diag -s submit -l agcm_diag=${chunk_count} -f continue
+#${SEQ_BIN}/maestro -n /canesm/diagnostics/ocean_diag -s submit -l ocean_diag=${chunk_count} -f continue
+
+# send end signal if this is the last postproc chunk
+job_stop_date=${job_dates[1]}
+if ! date_precedes $job_stop_date $run_stop_date; then
+    ${SEQ_BIN}/maestro -n ${SEQ_NODE} -s end -l post_proc=${chunk_count}^last
+fi

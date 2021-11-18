@@ -1,10 +1,10 @@
 # Where to run
-FRONTEND=ppp3
+FRONTEND=eccc-ppp3
 BACKEND=banting
-SEQ_DEFAULT_MACHINE=ppp3
+SEQ_DEFAULT_MACHINE=eccc-ppp3
 
 # Prefix to job/file names
-SEQ_JOBNAME_PREFIX=canmaestro02-
+SEQ_JOBNAME_PREFIX=canesm-add-post-proc-
 
 SEQ_CONTAINER_METHOD=immediate
 
