@@ -26,15 +26,7 @@ case $CONFIG in
 esac
 
 # source the run script
-#source ${CANESM_SRC_ROOT}/CanDIAG/diag4/$run_script
-########## TEMPORARY ##############
-job_stop_date=${job_dates[1]}
-sleep 15
-echo $SEQ_WORKBASE
-echo $TRUE_HOST
-echo $FRONTEND
-echo $BACKEND
-###################################
+source ${CANESM_SRC_ROOT}/CanDIAG/diag4/$run_script
 
 # submit child tasks if desired
 if [[ ${SEQ_XFER} != "stop" ]]; then

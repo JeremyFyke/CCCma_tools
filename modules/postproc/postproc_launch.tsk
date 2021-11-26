@@ -20,7 +20,13 @@ source ${time_var_file}
 source ${WRK_DIR}/config/canesm-shell-params.sh
 
 # submit child NPASS_TASKS
-${SEQ_BIN}/maestro -n /canesm/postproc/transfer_data -s submit -l transfer_data=${chunk_count} -f continue
+if (( chunk_count == 0 )); then
+    # first do the transfer of the data tied to the restart dates
+    ${SEQ_BIN}/maestro -i -n /canesm/postproc/transfer_data -s submit -l transfer_data=-1 -f continue
+else
+    ${SEQ_BIN}/maestro -n /canesm/postproc/transfer_data -s submit -l transfer_data=${chunk_count} -f continue
+fi
+
 #${SEQ_BIN}/maestro -n /canesm/postproc/netcdf_conv -s submit -l netcdf_conv=${chunk_count} -f continue
 #${SEQ_BIN}/maestro -n /canesm/diagnostics/run_time_diag -s submit -l run_time_diag=${chunk_count} -f continue
 #${SEQ_BIN}/maestro -n /canesm/diagnostics/agcm_diag -s submit -l agcm_diag=${chunk_count} -f continue

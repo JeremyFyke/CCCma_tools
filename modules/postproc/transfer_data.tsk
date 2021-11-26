@@ -2,5 +2,107 @@
 #   transfer_data.tsk
 #
 #   This tasks transfer data between the backend and frontend machines
+#
+# TODO
+#   - think on a way to better organize the scripting used in this task.. also think on a better way to 
+#       organize the configuration variables
+#   - potentially remove the processing of the month variables from here. I originally thought that the 
+#       start month could change from chunk to chunk, but looking at the way make_diag_job is used in
+#       gcmrun.sh, it looks like start is set such that it always uses the run start month and thus
+#       we could probably doing the processing onces (i.e. in config_canesm)
 
-echo "WOOO"
+chunk_count=${transfer_data}
+
+# Get useful CanESM functions
+source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Determine which inputs are needed
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+if (( chunk_count == -1 )); then
+    # need to transfer data associated with the initial restart dates
+    #   so we manually assign the date values such that current_* values
+    #   are the same as the next_* values
+    restart_date=$(increment_day $run_start_date -1)
+    restart_date_array=( ${restart_date//-/ } )
+    previous_year=${restart_date_array[0]}
+    previous_month=${restart_date_array[1]}
+    current_year=${restart_date_array[0]}
+    current_month=${restart_date_array[1]}
+    
+    suffix_list=${xc2ppp0_suffix_list}
+    prefix_list=${xc2ppp0_prefix_list:-${uxxx}}
+    fopts=${xc2ppp0_file_list_opts}
+    keep_file_list=${xc2ppp0_keep_file_list}
+    delete_files=${xc2ppp0_delete_files}
+
+    # I DON'T BELIEVE THIS IS USED
+    fopts=${xc2ppp0_file_list_opts}
+    if is_defined $xc2ppp0_mon_offset; then
+        fopts="${fopts} --mon_offset=${xc2ppp0_mon_offset}"
+    fi
+else
+    # we are transfering data for an actual run chunk, so we can use the normal method of setting the 
+    #   date values
+    time_var_file=dynamic_time_vars_${SEQ_NAME}.cfg
+    cp ${WRK_DIR}/config/dynamic_time_vars_template.cfg $time_var_file
+    job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
+    set_sequencing_time_vars start_date=${job_dates[0]} stop_date=${job_dates[1]} time_var_file=${time_var_file}
+    source ${time_var_file}
+
+    suffix_list=${xc2ppp_suffix_list}
+    prefix_list=${xc2ppp_prefix_list:-${uxxx}}
+    keep_file_list=${xc2ppp_keep_file_list}
+    delete_files=${xc2ppp_delete_files}
+    
+    # I DON'T BELIEVE THIS IS USED
+    fopts=${xc2ppp_file_list_opts}
+    if is_defined $xc2ppp_mon_offset; then
+        fopts="${fopts} --mon_offset=${xc2ppp_mon_offset}"
+    fi
+fi
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Determine what month strings needed to be considered and make the replacements in 'suffix_list'
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#   - this function is in CanESM_shell_functions.sh and populates months_gs/months_ab/months_rs in the environment
+process_month_vars months=$months months_run=$months_run start_month=$run_start_month
+suffix_list=$(echo $suffix_list | sed "s#months_gs#${months_gs}#g;s#months_rs#${months_rs}#g;s#months_ab#${months_ab}#g")
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# create file list to be used by the transfer deck and add list to the environment
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# need to export the necesary vars for make_file_name_list
+export current_year current_month previous_year previous_month suffix_list prefix_list runid
+tmp_file_list="transfer_file_list_${runid}_$$"
+make_file_name_list $fopts --nomulti_list $tmp_file_list 2>&1 || bail "Unable to make file list!"
+if ! is_file $tmp_file_list; then
+    bail "Failed to create the filename list for the transfer job!"
+fi
+
+# the temporary file name list looks like
+#   file1=..
+#   file2=..
+# source it so all the file* variables are added to the environment
+echo "Transfering the following files"
+cat $tmp_file_list
+source $tmp_file_list
+year_month_range="${start_year}m${start_mon}_${stop_year}m${stop_mon}"
+if [[ $keep_file_list == "on" ]]; then
+    mv $tmp_file_list $HOME/.queue/${tmp_file_list}_${year_month_range}
+else
+    rm -f $tmp_file_list
+fi
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# start the transfer machinery
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+source ${CANESM_SRC_ROOT}/CanDIAG/diag4/betdata.sh
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Submit next transfer job if necessary
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+if (( chunk_count == -1 )); then
+    # submit iteration 0 which is for the FIRST real model chunk
+    ${SEQ_BIN}/maestro -n /canesm/postproc/transfer_data -s submit -l transfer_data=0 -f continue
+fi
