@@ -43,6 +43,7 @@ function get_platform_config(){
     fi
     cp ${platform_config_dir}/*_environment .
     cp ${platform_config_dir}/*.${COMPILER}* .
+    cp ${platform_conig_dir}/*.compute_system.cfg .
 }
 
 function get_canesm_config_params(){
@@ -610,6 +611,60 @@ function set_simulation_time_vars(){
     set_shellvar_file_var run_stop_day $run_stop_day $config_var_file
 }
 
+function create_data_dirs(){
+    # using the compute system config file, hop to each needed machine and create the data
+    #   directories on the necessary machines
+    # Question/Notes:
+    #   - is -m 1755 needed in the creation of $RUNPATH?
+    #   - I'm avoiding creating the link from the "alternate" front end
+    local remote_command
+    local remote_env_setup_command
+    local remote_make_dir_command
+    local remote_check_dir_command
+    local fe_dir_exists be_dir_exists
+
+    echo "Setting up data dirs on $FRONTEND and $BACKEND"
+    remote_env_setup_command="cd $WRK_DIR; source env_setup_file"
+    remote_make_dir_command='mkdir -p -m 1755 $RUNPATH'
+    remote_check_dir_command='[[ -d $RUNPATH ]]'
+
+    # first check if the data dirs already exist
+    fe_dir_exists=0
+    be_dir_exists=0
+    remote_command="$remote_env_setup_command; $remote_check_dir_command"
+    ssh $FRONTEND "$remote_command" && fe_dir_exists=1
+    ssh $BACKEND "$remote_command" && be_dir_exists=1
+
+    # make the directories if they don't exist
+    remote_command="$remote_env_setup_command; $remote_make_dir_command"
+    if (( fe_dir_exists == 0 )); then
+        ssh $FRONTEND "$remote_command"
+    else
+        echo "$FRONTEND data dirs already exist!"
+    fi
+    if (( be_dir_exists == 0 )); then
+        ssh $BACKEND "$remote_command"
+    else
+        echo "$BACKEND data dirs already exist!"
+    fi
+}
+
+function set_maestro_resources(){
+    # using the configuration settings for desired compute system (computer group)
+    #   set the default maestro resources for this run
+    # NOTE: we will probably want to make the maestro_resource_file lives outside
+    #   of VCS
+    local maestro_resource_file
+    maestro_resource_file="${WRK_DIR}/resources/resources.def"
+
+    # Set the machines (comes from ${compute_system}.compute_system.cfg)
+    sed -i "s/FRONTEND=.*/FRONTEND=${FRONTEND}/g" $maestro_resource_file
+    sed -i "s/BACKEND=.*/BACKEND=${BACKEND}/g"    $maestro_resource_file
+
+    # Set the job name prefix
+    sed -i "s/SEQ_JOBNAME_PREFIX=.*/SEQ_JOBNAME_PREFIX=${runid}-/g" $maestro_resource_file
+}
+
 function parse_arguments(){
     local var val arg opt
 
@@ -720,4 +775,12 @@ echo ""
 if [[ "$CONFIG" == "ESM" || "$CONFIG" == "AMIP" ]]; then
     generate_cpp_files $cppdefs_file $cppdefs_diag namelists/modl.dat
 fi
+
 popd >> /dev/null
+
+# create data storage directories
+source ${WRK_DIR}/config/${compute_system}.compute_system.cfg
+create_data_dirs
+
+# set maestro resources
+set_maestro_resources
