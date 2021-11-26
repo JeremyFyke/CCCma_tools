@@ -74,7 +74,7 @@ if [ ! -d "${DESTSSPATH}/." ] ; then
  exit 1
 fi
 
-destsspath="${DESTSSPATH}/tmp.t.${invoker_deck}_${host}_${nqsprfx}${jobname}${nqsext}_`date +%Y%j%H%M%S`"
+destsspath="${DESTSSPATH}/tmp.t.${invoker_deck}_${HOSTID}_${runid}_${year}_$(date +%Y%j%H%M%S)"
 (rm -f .fe_save.sh .be2fe_cp.sh .be_delete.sh || : )
 if [ -n "$CUSTOM_ENV_FILE" ] ; then
  GenEnvFil=". $CUSTOM_ENV_FILE"

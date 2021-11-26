@@ -1118,3 +1118,53 @@ function determine_job_dates(){
     # return!
     echo $job_start_date $job_stop_date
 }
+
+function process_month_vars(){
+    # within the canesm infrastructure, there are many uses of the following 'month strings',
+    #   months_ab, months_gs, and months_rs.
+    #
+    # Historically, they have generally be used to generate sequences of integers that represent
+    #  the months that correspond to output gs (model), rs (restart), or ab (executables) files.
+    #
+    # This function deteremines these sequences from the following variables:
+    #   months      = # of months in a single job submission
+    #   months_run  = # of months in a single execution
+    #   start_month = the integer month that the chunk started from
+    # and sets them in the environment
+
+    # inputs
+    local months
+    local months_run
+    local start_month
+
+    # worker vars
+    local last_month_in_year
+    local end_month_of_execution_chunk
+    local end_month_of_job_chunk
+    local arg var
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                         months) months="$val"       ;;
+                     months_run) months_run="$val"   ;;
+                    start_month) start_month="$val"  ;;
+                              *) bail "Invalid command line arg --> $arg <--" ;;
+                esac ;;
+              *) bail "Invalid command line arg --> $arg <--" ;;
+        esac
+    done
+    last_month_in_year=$(( start_month + 11 ))
+    end_month_of_execution_chunk=$(( start_month + months_run - 1 ))
+    end_month_of_job_chunk=$(( start_month + months - 1 ))
+
+    # determine sequences of integers
+    months_gs="$(seq $start_month $months_run $last_month_in_year                   | awk '{print ($1-1)%12+1}'|tr '\n' ',')"
+    months_rs="$(seq $end_month_of_execution_chunk $months_run $last_month_in_year  | awk '{print ($1-1)%12+1}'|tr '\n' ',')"
+    months_ab="$(seq $end_month_of_job_chunk $months $last_month_in_year            | awk '{print ($1-1)%12+1}'|tr '\n' ',')"
+    echo "months_gs : $months_gs"
+    echo "months_rs : $months_rs"
+    echo "months_ab : $months_ab"
+}
