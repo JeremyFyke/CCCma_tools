@@ -43,7 +43,7 @@ function get_platform_config(){
     fi
     cp ${platform_config_dir}/*_environment .
     cp ${platform_config_dir}/*.${COMPILER}* .
-    cp ${platform_conig_dir}/*.compute_system.cfg .
+    cp ${platform_config_dir}/*.compute_system.cfg .
 }
 
 function get_canesm_config_params(){
