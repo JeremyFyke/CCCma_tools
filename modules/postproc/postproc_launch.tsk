@@ -33,7 +33,7 @@ else
     ${SEQ_BIN}/maestro -n /canesm/postproc/transfer_data -s submit -l transfer_data=${chunk_count} -f continue
     ${SEQ_BIN}/maestro -n /canesm/postproc/rebuild_ocean_tiles -s submit -l rebuild_ocean_tiles=${chunk_count} -f continue
 fi
-
+${SEQ_BIN}/maestro -n /canesm/postproc/rebuild_agcm_tiles -s submit -l rebuild_agcm_tiles=${chunk_count} -f continue
 #${SEQ_BIN}/maestro -n /canesm/postproc/netcdf_conv -s submit -l netcdf_conv=${chunk_count} -f continue
 #${SEQ_BIN}/maestro -n /canesm/diagnostics/run_time_diag -s submit -l run_time_diag=${chunk_count} -f continue
 #${SEQ_BIN}/maestro -n /canesm/diagnostics/agcm_diag -s submit -l agcm_diag=${chunk_count} -f continue

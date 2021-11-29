@@ -13,8 +13,4 @@
         soumet_args="-shell bash"
         />
 
-  <!-- abort actions definition
-  <ABORT_ACTION name="rerun"/>
-  -->
-
 </NODE_RESOURCES>
