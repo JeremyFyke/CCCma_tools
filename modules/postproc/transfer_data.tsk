@@ -10,7 +10,9 @@
 #       start month could change from chunk to chunk, but looking at the way make_diag_job is used in
 #       gcmrun.sh, it looks like start is set such that it always uses the run start month and thus
 #       we could probably doing the processing onces (i.e. in config_canesm)
-
+#~~~~~~~~~~
+# Preamble
+#~~~~~~~~~~
 chunk_count=${transfer_data}
 
 # Get useful CanESM functions

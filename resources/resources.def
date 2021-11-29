@@ -4,7 +4,7 @@ BACKEND=banting
 SEQ_DEFAULT_MACHINE=eccc-ppp3
 
 # Prefix to job/file names
-SEQ_JOBNAME_PREFIX=canesm-add-post-proc-
+SEQ_JOBNAME_PREFIX=canesm-add-post-proc02-
 
 SEQ_CONTAINER_METHOD=immediate
 

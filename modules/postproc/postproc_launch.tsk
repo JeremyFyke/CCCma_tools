@@ -3,6 +3,9 @@
 #
 #  This task serves as the entry point for the post processing tasks within the CanESM infrastructure that need to be
 #   executed for each model chunk
+#~~~~~~~~~~
+# Preamble
+#~~~~~~~~~~
 chunk_count=${postproc_launch}
 
 # Get useful CanESM functions
@@ -19,12 +22,16 @@ set_sequencing_time_vars start_date=${job_dates[0]} stop_date=${job_dates[1]} ti
 source ${time_var_file}
 source ${WRK_DIR}/config/canesm-shell-params.sh
 
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # submit child NPASS_TASKS
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~
 if (( chunk_count == 0 )); then
-    # first do the transfer of the data tied to the restart dates
+    # first do the transfer of the data tied to the restart dates and perform additional processing
     ${SEQ_BIN}/maestro -i -n /canesm/postproc/transfer_data -s submit -l transfer_data=-1 -f continue
+    ${SEQ_BIN}/maestro -n /canesm/postproc/rebuild_ocean_tiles -s submit -l rebuild_ocean_tiles=-1 -f continue
 else
     ${SEQ_BIN}/maestro -n /canesm/postproc/transfer_data -s submit -l transfer_data=${chunk_count} -f continue
+    ${SEQ_BIN}/maestro -n /canesm/postproc/rebuild_ocean_tiles -s submit -l rebuild_ocean_tiles=${chunk_count} -f continue
 fi
 
 #${SEQ_BIN}/maestro -n /canesm/postproc/netcdf_conv -s submit -l netcdf_conv=${chunk_count} -f continue
