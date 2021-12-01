@@ -11,7 +11,6 @@ import datetime
 from collections import OrderedDict
 import shutil
 import subprocess
-import f90nml
 import sqlite3
 
 # Below are local modules
@@ -19,35 +18,33 @@ import git_tools
 import nml_tools
 
 """
-# Configuration
+TODO:
 
-- A unique "compset" is defined by
-   - A "source_id"
-   - A "variant_id" on that "source_id" (fXpY)
-   - An "experiment_id" definition from a particular "activity_id" (i.e. project) 
-   - The required parameters and inputs to run ACTIVITY-ID_EXPERIMENT-ID with SOURCE-ID_VARIANT-ID
-   - Hence the unique compset is defined as:
+- make machine config act more like compiler config
+   + In general try to make sure there is a universal method and approach of inheritance / updating
+- Generalize the submission scripting and specification of resources
+- Make the shell parameters file less arbitrary
+- Updating of cpp keys including NEMO fcm files 
+- Be able to adjust counters (?) for namelist inputs
+- Handle input files with changing dates
+- Make imsi "stateful" - i.e. be able to dump the imsi state and reinitialize to that state. This is
+  important not only to document what occurred in a run, but to be able to have isolated calls to
+  imsi, e.g. imsi.setup / imsi.build / imsi.run.
+  - This requires organizing / joining all the settings into something like the global database
+  - The imsi "restart" should ideally be a valid imsi input database.
+  - Getter and setter functions should be used in the classes, with some kind of value checking
+  -  Decorcators can be used to translate dictionary-stored content into class properties, which would make 
+     move back and forth easier. It would also make it easy to serialize and write/read the imsi state
+     as a single json. See eg. https://realpython.com/pointers-in-python/
+- Handling local specifications of files, e.g. restarts and also locally defined forcing files
 
-       source-id_variant-id_activity-id_experiment-id
+- check compiler flags for bit identity
+-allow compiler flags to be set by component
 
-- Assert:
-   - source_id's can run many experiments. 
-   - A given experiment (from activity) can be run by many different source_id's
-   - Different activity_id's might have the experiments with the same names but different definitions.
-   - Projects categorize by experiments then source
-   - Modelling centres categorize by source then experiments?
-   - At least for configuration out of a given repo, the relevant question is, what experiments can THIS model run?
-   - That said, a given repository can support multiple source_ids / variants, so this does need to be accounted for explicitly.
+- test abrupt-4xCO2 experiment
+- Configure historical and amip experiments
 
-- Practical thought experiments for implementation
-   - How does this work for CanESM5 vs CanESM5-CanOE vs CanESM2 or CanESM6 or CMAM
-   - How is CMIP5 vs CMIP6 vs a CCCma bespoke MIP supported?
-
-- The fundamental question is how to organize the structure of the compset / experiments configuration.
-- Where source the source_id/variant specification be? What should it include? When is something a new source_id / should we be specifying source_id?
-- Should the project (CMIP6) be above or below the source_id
-- How do NEMO CONFIGs play into this? What is the equivalent for CanAM? (e.g. CMAM?). How about p2 or canesm5-canoe? 
-
+- setting of things like number of nodes ; and other sequencing options.
 
 """
 class Configuration:
@@ -107,15 +104,12 @@ class Configuration:
       # It is likely that this could be cleaned up, and some of the logic moved into a function
       # for repeated use, esp. the isinstance parts.
       for language, lang_config in compiler_config.items():
-         print(language)
          if isinstance(lang_config, collections.MutableMapping):
             for options, values in lang_config.items():
                if isinstance(values, collections.MutableMapping):
                   option_keys = values.keys()
                   if "APPEND" in option_keys:
-                     print('APPENDING KEYS')
                      for k,v in values['APPEND'].items():
-                        print(k)
                         if k in option_keys:
                            values[k] += v
                         elif "DEFAULT" in option_keys:
@@ -180,6 +174,11 @@ class Configuration:
          env_variable_config =  self.machine_config[self.machine_name]['environment_variables']['all']
          for k,v in env_variable_config.items():
             f.write(f'export {k}={v}\n')
+
+         f.write("\n\n # Environment commands\n")
+         env_command_config =  self.machine_config[self.machine_name]['environment_commands']['all']
+         for k,v in env_command_config.items():
+            f.write(f'{k} {v}\n')
 
    def write_compilation_template(self):
       """Writes out the compilation_template file
@@ -271,8 +270,9 @@ class Simulation(Configuration):
 
       Should be merged with the setup_run function in the cli
       """
-      cwd = os.getcwd()
-
+      run_config_dir = os.path.join(self.run_config['work_dir'], "config")
+      os.chdir(run_config_dir)
+      
       # Output the computational_environment file
       self.write_computational_environment()
 
@@ -291,26 +291,40 @@ class Simulation(Configuration):
              component_config_path = os.path.join(self.imsi_config_path, 'models', component_config['config_dir'])
              os.mkdir('compilation')
              for k,v in component_config['cpp_defs'].items():
-                shutil.copyfile(os.path.join(component_config_path, k), os.path.join('compilation', os.path.basename(k)))
+                if v:
+                  # Using update preserves comments in lines not altered.
+                  print("cpp update", component,k,v)
+                  cpp_update(os.path.join(component_config_path, k), os.path.join('compilation', os.path.basename(k)), v)
+                else:
+                  # Just straight copy them
+                  shutil.copyfile(os.path.join(component_config_path, k), os.path.join('compilation', os.path.basename(k)))
+
              os.mkdir('namelists')   
              for k,v in component_config['namelists'].items():
-               shutil.copyfile(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)))
-             #   # Use f90nml to make namelist patches. If there are not patches to apply, it applies an empty
-             #   # patch, which is effectively a copy.
-             #   f90nml.patch(os.path.join(component_config_path, k), v,
-             #                os.path.join('namelists', os.path.basename(k))
+                if v:
+                  print(f"Updating namelist: {k}")
+                  # Reads, update and write out namelist 
+                  #nml = nml_tools.nml_read(os.path.join(component_config_path, k))
+                  #nml = update(nml, v)
+                  #nml_tools.nml_write(os.path.join('namelists', os.path.basename(k)), nml)
+                  # Using update preserves comments in lines not altered.
+                  nml_tools.nml_update(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)), v)
+                else:
+                  # Just straight copy them
+                  shutil.copyfile(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)))
 
              os.mkdir('inputs')
              if 'input_files' in component_config.keys():
                for k,v in component_config['input_files'].items():
                   if not v:
                      raise ValueError(f"\n\n ** No input file is specified for the required input {k} by component {component}. \n\n")
-                  fullpath = get_input_paths(v, databases=[self.machine_config[self.machine_name]["input_file_database"]])
-                  print(k)
-                  os.symlink(fullpath, os.path.join("inputs", k))
-          os.chdir(cwd)
+                  #fullpath = get_input_paths(v, databases=[self.machine_config[self.machine_name]["input_file_database"]])
+                  #print(k)
+                  #os.symlink(fullpath, os.path.join("inputs", k))
+          os.chdir(run_config_dir)
 
-      self.build()
+      #self.build()
+      #self.run()
    
    def write_shell_parameters(self):
       """
@@ -344,19 +358,65 @@ class Simulation(Configuration):
          f.write(f"# Created for the compiler: {self.compiler_name} on machine: {self.machine_name} on date\n") 
 
          for k,v in shell_config.items():
-            f.write(f'{k}={v}\n')
+            f.write(f'export {k}={v}\n')
 
+   def write_submission_file(self):
+      """Only for testing
+      
+      Should be replaced by scripting in a sequencer most likely.
+      """
+      
+      with open(f'imsi-submission-{self.run_config["runid"]}.pbs', 'w') as f: 
+         f.write("#!/bin/bash\n")
+         for directive in self.machine_config[self.machine_name]["batch_commands"]["directives"]:
+            f.write(f"#PBS {directive}\n")
+
+         f.write("# Imsi created shell environment file\n")
+         f.write(f"# Created for the compiler: {self.compiler_name} on machine: {self.machine_name} on date\n\n") 
+
+         # Go to the pre-determined run directory
+         f.write(f"cd {self.run_config['run_dir']}\n")
+         f.write(f"source shell_parameters\n")
+         f.write(f"source computational_environment\n")
+
+         for command in self.machine_config[self.machine_name]["run_commands"]:
+            f.write(f"{command}\n")
 
    def build(self):
       """
       A largely placeholder compilation function
       """
-      for component, component_config in self.experiment['components'].items():
-         print(f'Building {component}')
       os.chdir(self.run_config['work_dir'])
+      print(os.getcwd())
       os.symlink(os.path.join(self.imsi_config_path,"imsi-tmp-compile.sh"), "imsi-tmp-compile.sh")
-      #build_result = subprocess.run(["imsi-tmp-compile.sh"])
+      subprocess.run(["imsi-tmp-compile.sh"])
 
+      for component, component_config in self.experiment['components'].items():
+         print(f'Building {component} inputs')
+         # Instead of having this be prescribed here, should there just be an input
+         # list of sources to copy from? That would be more flexible, and would allow
+         # a kind of smart overwriting.
+         if component_config:
+            component_input_path = os.path.join(self.run_config['work_dir'], "config", component, "inputs")
+            shutil.copytree(component_input_path, self.run_config['run_dir'], dirs_exist_ok=True)
+            component_namelist_path = os.path.join(self.run_config['work_dir'], "config", component, "namelists")
+            shutil.copytree(component_namelist_path, self.run_config['run_dir'], dirs_exist_ok=True)
+            component_exe_path = os.path.join(self.run_config['work_dir'], "bin", component_config["exec"])
+            shutil.copy(component_exe_path, self.run_config['run_dir'])
+            shutil.copy(os.path.join(self.run_config['work_dir'], "config", "computational_environment"), 
+                        self.run_config['run_dir'])
+            shutil.copy(os.path.join(self.run_config['work_dir'], "config", "shell_parameters"), 
+                        self.run_config['run_dir'])
+   def run(self):
+      """
+      A largely placeholder function likely to be replaced by a proper sequencer.
+
+      Used here for configurations only.
+
+      """
+      os.chdir(self.run_config['work_dir'])
+      self.write_submission_file()
+      subprocess.run(["qsub", f"imsi-submission-{self.run_config['runid']}.pbs"])   
 
 class Ensemble(Configuration):
    """
@@ -532,6 +592,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method):
     run_config = {
        "runid" : runid,
        "work_dir" : cwd,
+       "run_dir"  : os.path.join(cwd, "run"), # should be set "better" i.e. from a config
        "source_path" : src_dir,
        "source_repo" :  repo,
        "source_version" : ver,
@@ -585,12 +646,39 @@ def get_input_paths(filename, databases, file_version=None):
 
    return result[0][0]
 
+def cpp_update(cpp_input_file, cpp_output_file, cpp_changes): 
+   """
+   An interface function to update cpp keys.
 
+   Inputs:
+      cpp_input_file : str
+         path to the cpp file to load in
+      cpp_output_file : str
+         path to the updated cpp file to write
+      cpp_changes : dict
+         key = value pairs to change in the file, where
+         key appears in the default cpp file, and value is the value to replace it with 
 
+   This is a basic python implementation of the `mod_nl` routine. Ideally the work would be done by a standard
+   fortran namelist parser, such as f90nml. However, no existing parsers work correctly on NEMO namelists.
+   """
+   # Note not yet tested on NEMO .fcm files
+   with open(cpp_input_file, 'r') as infile:
+      filedata = infile.read()
 
-
-
-
+   with open(cpp_output_file, 'w') as outfile:
+      for line in filedata.split('\n'):
+         lineout = line
+         if (cpp_changes['replace']):
+            for k, v in cpp_changes['replace'].items():
+               # likely too general for fcm files, since
+               # multiple keys appear on one line.
+               lineout = re.sub(rf'.*{k}.*', f'{v}', line)
+      
+         outfile.write(f'{lineout}\n')
+      for k, v in cpp_changes['add'].items():
+         lineout = k
+         outfile.write(f'{lineout}\n')
 
 
 

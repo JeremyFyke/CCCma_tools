@@ -29,12 +29,14 @@ def nml_update(nml_input_file, nml_output_file, nml_changes):
    with open(nml_input_file, 'r') as infile:
       filedata = infile.read()
 
+   # todo - it could be possible to preserve comments after the replacement by using a more
+   # sophisticated re, or by doing a split on `!` like in the read function below.
    with open(nml_output_file, 'w') as outfile:
       for line in filedata.split('\n'):
          lineout = line
          for nam, namdict in nml_changes.items():
             for k, v in namdict.items():
-               lineout = re.sub(rf'.*{k}.*=.*', f'{k} = {v}', line)
+               lineout = re.sub(rf' *{k} *=.*', f'{k} = {v}', lineout)
          outfile.write(f'{lineout}\n')
        
 
@@ -75,12 +77,12 @@ def nml_read(nml_input_file):
 
    nml = OrderedDict()
    for line in filedata.split('\n'):
-      if line.startswith('&'):
+      if line.strip().startswith('&'):
           key = re.sub(r'!.*', '', line).replace('&','').strip()
           nml[key] = {}
           continue
           print(key)
-      if line.startswith('/'):
+      if line.strip().startswith('/'):
          key = 'ERROR'
          continue      
       if line.strip().startswith('!'):
@@ -95,5 +97,5 @@ def nml_read(nml_input_file):
          k = re.sub(r'=.*', '', key_value).strip()
          v = re.sub(r'.*=', '', key_value).strip()
          nml[key][k] = v.strip()
-         print(f'{k} = {v} !{comment}')
+         #print(f'{k} = {v} !{comment}')
    return nml

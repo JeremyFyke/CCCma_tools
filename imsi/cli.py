@@ -12,11 +12,11 @@ def main():
     subparsers = parser.add_subparsers(dest='command')
     
     setup = subparsers.add_parser('setup', help='Setup rundirectory and clone source code')
-    setup.add_argument('--runid', help='The name of the run to use')
+    setup.add_argument('--runid', required=True, help='The name of the run to use')
     setup.add_argument('--repo', default='git@gitlab.com:cccma/canesm.git', help='url or path or repository to clone')
     setup.add_argument('--ver', default='develop_canesm', help='Version of the code to clone (commit, branch, tag...')
     setup.add_argument('--exp', default='cmip6-piControl', help='The experiment to run, contained under experiments directory in CanESM/CONFIG')
-    setup.add_argument('--model', default='', help='Optional. The model run, contained under model in CanESM/CONFIG. Can be changed later.')
+    setup.add_argument('--model', required=True, default='', help='Optional. The model run, contained under model in CanESM/CONFIG. Can be changed later.')
     setup.add_argument('--fetch_method', default='clone', help='Optionally specify "link" or "copy" to softlink or copy the code from disk instead of cloning')
 
     config = subparsers.add_parser('config', help='Configure a simulation')
