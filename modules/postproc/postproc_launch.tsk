@@ -34,10 +34,11 @@ else
     ${SEQ_BIN}/maestro -n /canesm/postproc/rebuild_ocean_tiles -s submit -l rebuild_ocean_tiles=${chunk_count} -f continue
 fi
 ${SEQ_BIN}/maestro -n /canesm/postproc/rebuild_agcm_tiles -s submit -l rebuild_agcm_tiles=${chunk_count} -f continue
-#${SEQ_BIN}/maestro -n /canesm/postproc/netcdf_conv -s submit -l netcdf_conv=${chunk_count} -f continue
-#${SEQ_BIN}/maestro -n /canesm/diagnostics/run_time_diag -s submit -l run_time_diag=${chunk_count} -f continue
-#${SEQ_BIN}/maestro -n /canesm/diagnostics/agcm_diag -s submit -l agcm_diag=${chunk_count} -f continue
-#${SEQ_BIN}/maestro -n /canesm/diagnostics/ocean_diag -s submit -l ocean_diag=${chunk_count} -f continue
+${SEQ_BIN}/maestro -n /canesm/postproc/diagnostics/agcm_runtime_diag -s submit -l agcm_runtime_diag=${chunk_count} -f continue
+${SEQ_BIN}/maestro -n /canesm/postproc/diagnostics/ocean_runtime_diag -s submit -l ocean_runtime_diag=${chunk_count} -f continue
+${SEQ_BIN}/maestro -n /canesm/postproc/diagnostics/agcm_diag -s submit -l agcm_diag=${chunk_count} -f continue
+${SEQ_BIN}/maestro -n /canesm/postproc/diagnostics/ocean_diag -s submit -l ocean_diag=${chunk_count} -f continue
+${SEQ_BIN}/maestro -n /canesm/postproc/netcdf_conv -s submit -l netcdf_conv=${chunk_count} -f continue
 
 # send end signal if this is the last postproc chunk
 job_stop_date=${job_dates[1]}

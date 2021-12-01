@@ -1,21 +1,19 @@
 <MODULE name="diagnostics">
-    <SUBMITS sub_name="run_time_diag" type="user"/>
+    <SUBMITS sub_name="agcm_runtime_diag" type="user"/>
+    <SUBMITS sub_name="ocean_runtime_diag" type="user"/>
     <SUBMITS sub_name="agcm_diag" type="user"/>
     <SUBMITS sub_name="ocean_diag" type="user"/>
-    <NPASS_TASK name="run_time_diag">
-        <DEPENDS_ON dep_name="/canesm/postproc/transfer_data"
-                    local_index="run_time_diag=$((CHUNK_COUNT))"
-                    index="transfer_data=$((CHUNK_COUNT))"/>
+    <NPASS_TASK name="agcm_runtime_diag">
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNT))" local_index="agcm_runtime_diag=$((CHUNK_COUNT))"/>
+    </NPASS_TASK>
+    <NPASS_TASK name="ocean_runtime_diag">
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNT))" local_index="ocean_runtime_diag=$((CHUNK_COUNT))"/>
     </NPASS_TASK>
     <NPASS_TASK name="agcm_diag">
-        <DEPENDS_ON dep_name="/canesm/postproc/transfer_data"
-                    local_index="agcm_diag=$((CHUNK_COUNT))"
-                    index="transfer_data=$((CHUNK_COUNT))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNT))" local_index="agcm_diag=$((CHUNK_COUNT))"/>
     </NPASS_TASK>
     <NPASS_TASK name="ocean_diag">
-        <DEPENDS_ON dep_name="/canesm/postproc/transfer_data"
-                    local_index="ocean_diag=$((CHUNK_COUNT))"
-                    index="transfer_data=$((CHUNK_COUNT))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNT))" local_index="ocean_diag=$((CHUNK_COUNT))"/>
     </NPASS_TASK>
 </MODULE>
 
