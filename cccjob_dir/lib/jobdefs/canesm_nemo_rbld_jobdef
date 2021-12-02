@@ -42,7 +42,7 @@ jobname=rbld-nemo; time=$stime ; memory=$memory1
 .   comjcl.cdk
 cat > Execute_Script <<'end_of_script'
 
-    source ${CCRNSRC}/CanESM/CanNEMO/utils/nemo-rebuild.sh
+    source ${CCRNSRC}/CanESM/CanNEMO/lib/nemo-rebuild.sh
 
 end_of_script
 
