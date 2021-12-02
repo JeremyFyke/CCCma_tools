@@ -16,6 +16,7 @@ import sqlite3
 # Below are local modules
 import git_tools
 import nml_tools
+import pickle
 
 """
 TODO:
@@ -26,7 +27,9 @@ TODO:
 - Make the shell parameters file less arbitrary
 - Updating of cpp keys including NEMO fcm files 
 - Be able to adjust counters (?) for namelist inputs
+
 - Handle input files with changing dates
+
 - Make imsi "stateful" - i.e. be able to dump the imsi state and reinitialize to that state. This is
   important not only to document what occurred in a run, but to be able to have isolated calls to
   imsi, e.g. imsi.setup / imsi.build / imsi.run.
@@ -36,10 +39,12 @@ TODO:
   -  Decorcators can be used to translate dictionary-stored content into class properties, which would make 
      move back and forth easier. It would also make it easy to serialize and write/read the imsi state
      as a single json. See eg. https://realpython.com/pointers-in-python/
+
+
 - Handling local specifications of files, e.g. restarts and also locally defined forcing files
 
 - check compiler flags for bit identity
--allow compiler flags to be set by component
+- allow compiler flags to be set by component
 
 - test abrupt-4xCO2 experiment
 - Configure historical and amip experiments
@@ -54,9 +59,11 @@ class Configuration:
    """
    def __init__(self, imsi_config_path):
       self.imsi_config_path = imsi_config_path
-      self.database = combine_configs(imsi_config_path) 
+      self.database = combine_configs(imsi_config_path)
+
+      self._config = {"selections":{}}
+
       self.set_machine_config()
-      self.compiler_name = self.machine_config[self.machine_name]['compilers'][0] # default to the first one for now. Figure out how to optionally set later.
       self.set_compiler_config()
       self.set_user_config()
 
@@ -77,9 +84,17 @@ class Configuration:
              break
       if not selected_machine_config:
          raise NameError(f'Could not find any imsi-supportd machine matching hostname {host}')
-      self.machine_name = k
-      self.machine_config = OrderedDict({k: selected_machine_config})
-      #return {k : selected_machine_config}
+      self._config["selections"]["machine"] = k
+      self._config["machines"] = OrderedDict({k: selected_machine_config})
+
+   # This is the getter for machine config.
+   @property
+   def machine(self):
+      return self._config["selections"]["machine"]
+
+   @property
+   def machine_config(self):
+      return self._config["machines"][self.machine]
 
    def set_compiler_config(self):
       """
@@ -87,11 +102,13 @@ class Configuration:
       """
       # This first step finds the right compiler config, and applies top-level
       # machine specific overwrites.
+      self._config["selections"]["compiler"] = self.machine_config['compilers'][0]
+
       compiler_configs = self.database['compilers']
-      compiler_config = compiler_configs[self.compiler_name]
+      compiler_config = compiler_configs[self.compiler]
       machine_specifics = compiler_config['machine_specific']
-      if self.machine_name in machine_specifics.keys():
-         machine_specific_overrides = parse_config_inheritance(machine_specifics, self.machine_name)
+      if self.machine in machine_specifics.keys():
+         machine_specific_overrides = parse_config_inheritance(machine_specifics, self.machine)
          # Note this overrides lists, not appends them!
          compiler_config = update(compiler_config, machine_specific_overrides)
       del compiler_config['machine_specific']
@@ -118,8 +135,16 @@ class Configuration:
                            print(f"set_compiler_config: Nowhere found to append {k}")
                      del values['APPEND']
 
-      self.compiler_config = compiler_config
+      #self.compiler_config = compiler_config
+      self._config["compilers"] = OrderedDict({self.compiler: compiler_config})
 
+   @property
+   def compiler(self):
+      return self._config["selections"]["compiler"]
+
+   @property
+   def compiler_config(self):
+      return self._config["compilers"][self.compiler]
 
    def write_computational_environment(self):
       """Writes out a file that can be sourced in a shell
@@ -128,9 +153,9 @@ class Configuration:
       # There is an issue with the below, in that the unordered dict can put
       # e.g. module purge after the module load sections.
 
-      with open(f'computational_environment', 'w') as f: #_{self.machine_name}
+      with open(f'computational_environment', 'w') as f: 
          f.write("# Imsi created model environment file for compiling and running\n")
-         f.write(f"# Created for {self.machine_name} on date") 
+         f.write(f"# Created for {self.machine} on date") 
          f.write("\n\n# Module definitions\n")
 
          # The below code combines the module actions under "all" with those under the specific 
@@ -139,12 +164,12 @@ class Configuration:
          # It is important NOT to change the order of the keys below, as module command
          # order is important. There currently is an issue with this order changing.
 
-         if self.compiler_name in self.machine_config[self.machine_name]['modules']:
-            module_config_compiler = self.machine_config[self.machine_name]['modules'][self.compiler_name]
+         if self.compiler in self.machine_config['modules']:
+            module_config_compiler = self.machine_config['modules'][self.compiler]
          else:
             module_config_compiler = {}
 
-         module_config =  self.machine_config[self.machine_name]['modules']['all']
+         module_config =  self.machine_config['modules']['all']
 
          # Combine the lists of keys, strictly preserving the order of the
          # all keys list. Normally I would use a set() if order was not important.
@@ -171,12 +196,12 @@ class Configuration:
 
          
          f.write("\n\n # Environment variables\n")
-         env_variable_config =  self.machine_config[self.machine_name]['environment_variables']['all']
+         env_variable_config =  self.machine_config['environment_variables']['all']
          for k,v in env_variable_config.items():
             f.write(f'export {k}={v}\n')
 
          f.write("\n\n # Environment commands\n")
-         env_command_config =  self.machine_config[self.machine_name]['environment_commands']['all']
+         env_command_config =  self.machine_config['environment_commands']['all']
          for k,v in env_command_config.items():
             f.write(f'{k} {v}\n')
 
@@ -184,9 +209,9 @@ class Configuration:
       """Writes out the compilation_template file
       """
       compiler_config =  self.compiler_config
-      with open(f'compilation_template', 'w') as f: #_{self.machine_name}_{self.compiler_name}
+      with open(f'compilation_template', 'w') as f: #_{self.machine}_{self.compiler}
          f.write("# Imsi created model environment file for compilation\n")
-         f.write(f"# Created for the compiler: {self.compiler_name} on machine: {self.machine_name} on date") 
+         f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date") 
          f.write("\n\n#Compiler flag options\n")
          for language, lang_config in compiler_config.items():
             f.write(f'\n\n#{language} options\n')
@@ -226,14 +251,24 @@ class Simulation(Configuration):
    """
    def __init__(self, imsi_config_path, run_config, selected_experiment, selected_model=None):
       super().__init__(imsi_config_path)
-      self.run_config = run_config
+      self._config["run_config"] = run_config
       self.set_compset(selected_experiment, selected_model=selected_model)
+
+   @property
+   def run_config(self):
+      return self._config["run_config"]
+
+   def write_state(self):
+      with open(f'.imsi_simulation_state.pkl', 'wb') as statefile:
+          pickle.dump(self, statefile, pickle.HIGHEST_PROTOCOL)
 
    def set_compset(self, selected_experiment, selected_model=None):
       print('SET_COMPSET:', selected_experiment)
 
       # First parse inheritance on the selected experiment.
       experiment = parse_config_inheritance(self.database['experiments'], selected_experiment)
+      self._config["experiments"] = {selected_experiment : experiment}
+      self._config["selections"]["experiment"] = selected_experiment
 
       # Figure out what model to use, or if the specified model is supported.
       if selected_model:
@@ -250,19 +285,47 @@ class Simulation(Configuration):
 
       # Now load the selected model config
       model = parse_config_inheritance(self.database['models'], selected_model)
+      self._config["models"] = {selected_model : model}
+      self._config["selections"]["model"] = selected_model
 
       # Blend the model and experment configurations, with the experiment taking precedence
       # Note the blending is only done on the common "components" dictionary.
       components = update(model['components'], experiment['components'])
       experiment['components'] = components
       del model['components']
-      self.experiment = experiment
-      self.model = model
 
-   def show(self):
-         print(json.dumps(self.machine, sort_keys=False, indent=2))
-         print(json.dumps(self.model, sort_keys=False, indent=2))
-         print(json.dumps(self.experiment, sort_keys=False, indent=2))
+      self._config["selections"]["compset"] = f'{selected_model}_{selected_experiment}'
+      self._config["compset_config"] = {self.compset : experiment}
+      
+      #self.experiment = experiment
+      #self.model = model
+   
+   #def show(self):
+         #print(json.dumps(self.machine, sort_keys=False, indent=2))
+         #print(json.dumps(self.model, sort_keys=False, indent=2))
+         #print(json.dumps(self.experiment, sort_keys=False, indent=2))
+
+   @property
+   def experiment(self):
+      return self._config["selections"]["experiment"]
+   @property
+   def experiment_config(self):
+      return self._config["experiments"][self.experiment]
+
+   @property
+   def model(self):
+      return self._config["selections"]["model"]      
+   @property
+   def model_config(self):
+      return self._config["models"][self.model] 
+
+   @property
+   def compset(self):
+      return self._config["selections"]["compset"]   
+   @property
+   def compset_config(self):
+      return self._config["compset_config"][self.compset] 
+
 
    def setup(self):
       """
@@ -283,7 +346,7 @@ class Simulation(Configuration):
       self.write_shell_parameters()
 
       # Extract and update required files on a component by component basis
-      for component, component_config in self.experiment['components'].items():
+      for component, component_config in self.experiment_config['components'].items():
           print(f'Configuring {component}')
           os.mkdir(component)
           os.chdir(component)
@@ -318,11 +381,13 @@ class Simulation(Configuration):
                for k,v in component_config['input_files'].items():
                   if not v:
                      raise ValueError(f"\n\n ** No input file is specified for the required input {k} by component {component}. \n\n")
-                  #fullpath = get_input_paths(v, databases=[self.machine_config[self.machine_name]["input_file_database"]])
-                  #print(k)
-                  #os.symlink(fullpath, os.path.join("inputs", k))
+                  fullpath = get_input_paths(v, databases=[self.machine_config["input_file_database"]])
+                  print(k)
+                  os.symlink(fullpath, os.path.join("inputs", k))
           os.chdir(run_config_dir)
 
+      os.chdir(self.run_config['work_dir'])
+      self.write_state()
       #self.build()
       #self.run()
    
@@ -345,7 +410,7 @@ class Simulation(Configuration):
          "CANESM_SRC_ROOT" : self.run_config['source_path']
       })
 
-      for component, component_config in self.experiment['components'].items():
+      for component, component_config in self.experiment_config['components'].items():
          print(component, component_config)
          if "exec" in component_config.keys():
             self.shell_config[f'{component}_EXEC'] = component_config["exec"]
@@ -353,9 +418,9 @@ class Simulation(Configuration):
             self.shell_config[f'{component}_CONFIG'] = component_config["config"]
 
       shell_config =  self.shell_config
-      with open(f'shell_parameters', 'w') as f: #_{self.machine_name}_{self.compiler_name}
+      with open(f'shell_parameters', 'w') as f: #_{self.machine}_{self.compiler}
          f.write("# Imsi created shell environment file\n")
-         f.write(f"# Created for the compiler: {self.compiler_name} on machine: {self.machine_name} on date\n") 
+         f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date\n") 
 
          for k,v in shell_config.items():
             f.write(f'export {k}={v}\n')
@@ -368,18 +433,18 @@ class Simulation(Configuration):
       
       with open(f'imsi-submission-{self.run_config["runid"]}.pbs', 'w') as f: 
          f.write("#!/bin/bash\n")
-         for directive in self.machine_config[self.machine_name]["batch_commands"]["directives"]:
+         for directive in self.machine_config["batch_commands"]["directives"]:
             f.write(f"#PBS {directive}\n")
 
          f.write("# Imsi created shell environment file\n")
-         f.write(f"# Created for the compiler: {self.compiler_name} on machine: {self.machine_name} on date\n\n") 
+         f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date\n\n") 
 
          # Go to the pre-determined run directory
          f.write(f"cd {self.run_config['run_dir']}\n")
          f.write(f"source shell_parameters\n")
          f.write(f"source computational_environment\n")
 
-         for command in self.machine_config[self.machine_name]["run_commands"]:
+         for command in self.machine_config["run_commands"]:
             f.write(f"{command}\n")
 
    def build(self):
@@ -391,7 +456,7 @@ class Simulation(Configuration):
       os.symlink(os.path.join(self.imsi_config_path,"imsi-tmp-compile.sh"), "imsi-tmp-compile.sh")
       subprocess.run(["imsi-tmp-compile.sh"])
 
-      for component, component_config in self.experiment['components'].items():
+      for component, component_config in self.experiment_config['components'].items():
          print(f'Building {component} inputs')
          # Instead of having this be prescribed here, should there just be an input
          # list of sources to copy from? That would be more flexible, and would allow
@@ -425,6 +490,20 @@ class Ensemble(Configuration):
    """
    pass
           
+def load_simulation():
+   if not os.path.exists(".imsi_simulation_state.pkl"):
+      raise ValueError("No file .imsi_simulation_state.pkl. Are you in an established imsi simulation directory?")
+   
+   return pickle.load(open(".imsi_simulation_state.pkl", "rb", -1))
+
+def build_run():
+   sim = load_simulation()
+   sim.build()
+
+def submit_run():
+   sim = load_simulation()
+   sim.run()
+
 # These are helper functions that could possibly be moved into a utils module
 # or they could be class based methods.
    
@@ -551,12 +630,6 @@ def setup_run(runid, repo, ver, exp, model, fetch_method):
     '''
     #    ** This function should possibly be in the simulation class, possibly an option
     #       of the setup function  **
-
-    # There is a baked in assumption that everything starts with cloning the source
-    # code. It should be considered to add an option to use an existing repository.
-    # This will likely require significant thought, as the fresh cloning / independent
-    # source assumption is baked into several places (notably in source compilation). 
-    # Changing this relates to the comment below. 
 
     # Here we create a directory for the run and use this for everything.
     # Moving forward, there will need to be more configurable set of paths

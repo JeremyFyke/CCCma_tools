@@ -20,6 +20,8 @@ def main():
     setup.add_argument('--fetch_method', default='clone', help='Optionally specify "link" or "copy" to softlink or copy the code from disk instead of cloning')
 
     config = subparsers.add_parser('config', help='Configure a simulation')
+    config = subparsers.add_parser('build', help='Build a simulation')
+    config = subparsers.add_parser('submit', help='Submit a simulation to run')
 
     args = parser.parse_args()
 
@@ -36,8 +38,15 @@ def main():
         imsi.setup_run(args.runid, args.repo, args.ver, args.exp, args.model, args.fetch_method)
     
     if args.command == 'config':
-        print("Configuring the model ala makejob")
+        print("IMSI Config")
 
+    if args.command == 'build':
+        print("IMSI Build")
+        imsi.build_run()        
+
+    if args.command == 'submit':
+        print("IMSI submit")
+        imsi.submit_run()  
 
 if __name__ == "__main__":
     sys.exit(main())  # pragma: no cover
