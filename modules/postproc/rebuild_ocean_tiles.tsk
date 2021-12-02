@@ -37,7 +37,7 @@ model1="mc_${runid}_${year}_m${mon}"
 #~~~~~~~~~~~~~~~~~~~~~
 # Source rebuild job
 #~~~~~~~~~~~~~~~~~~~~~
-source $CANESM_SRC_ROOT/CanNEMO/utils/nemo_rebuild.sh
+source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_rebuild.sh
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Submit next rebuild job if necessary
