@@ -25,7 +25,7 @@ DIAGJOB_SFX=mydiag_suffix ; export DIAGJOB_SFX
 CANESM_CMIP=bool; export CANESM_CMIP
 CANESM_DFFSFX=mydiagff_suffix; export CANESM_DFFSFX
 CUSTOM_ENV_FILE=${WRK_DIR}/env_setup_file ; export CUSTOM_ENV_FILE
-CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd105/ref_envs/CanESM-REFLIB_baa870db/CanDIAG ; export CANDIAG_REF_PATH
+CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd105/ref_envs/CanESM-REFLIB_cea9854e/CanDIAG ; export CANDIAG_REF_PATH
 CCCMA_CONDA_PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin ; export CCCMA_CONDA_PATH
 
 HOSTID=`hostname | cut -d'.' -f1 `
