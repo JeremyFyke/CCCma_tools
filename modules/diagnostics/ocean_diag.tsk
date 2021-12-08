@@ -1,0 +1,73 @@
+#!/bin/bash
+#   ocean_diag.tsk
+#~~~~~~~~~~
+# Preamble
+#~~~~~~~~~~
+chunk_count=${ocean_diag}
+
+# Get useful CanESM functions
+source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
+
+# set year/mon vars
+#   THESE APPEAR TO BE DIFFERENT FOR THIS TASK AND AGCM DIAGS
+#   I.E. instead of setting year/mon to start dates, they're set to the end dates?
+job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
+job_stop_date=${job_dates[1]}
+job_stop_date_array=( ${job_stop_date//-/ } )
+year=${job_stop_date_array[0]}
+mon=${job_stop_date_array[1]}
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Determine what months are needed for the rtds
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#   - this function is in CanESM_shell_functions.sh and populates months_gs/months_ab/months_rs in the environment
+process_month_vars months=$months months_run=$months_run start_month=$run_start_month
+nemo_rtd_mons=$(echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Run the Physical diagnostics
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# TODO: this is a prototype method of running things in parallel WITHIN a task. Assess after everything is working
+#       Requirements - each script to be sourced needs to have an error trap that produces a signal file on error
+#                       which can be accessed from the this parent task to asses if an error happened
+tmp_phys_diag_dir=tmp_nemo_physical_diag_$$
+tmp_phys_log_file=$(pwd)/physical_diag.log
+tmp_phys_error_signal_file=$(pwd)/physical_diag.error
+mkdir $tmp_phys_diag_dir
+( signal_file=$tmp_phys_error_signal_file; cd $tmp_phys_diag_dir; source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_diag.sh >> $tmp_phys_log_file 2>&1 ) &
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~
+# Run the BGC diagnositcs
+#~~~~~~~~~~~~~~~~~~~~~~~~~
+tmp_bgc_diag_dir=tmp_nemo_bgc_diag_$$
+tmp_bgc_log_file=$(pwd)/bgc_diag.log
+tmp_bgc_error_signal_file=$(pwd)/bgc_diag.error
+mkdir $tmp_bgc_diag_dir
+( signal_file=$tmp_bgc_error_signal_file; cd $tmp_bgc_diag_dir ; source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_bgc_diag.sh >> $tmp_bgc_log_file 2>&1 ) &
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Wait for processess to end
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+wait
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Output errors if any occurred
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# TODO: the one thing that I don't like about this is how the output is handled. The way its handled now is that we 
+#       only provide output on errors
+error_occurred=0
+if is_file $tmp_phys_error_signal_file; then
+    error_occurred=1
+    echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    echo "Error occurred in physical diags!"
+    echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    cat $tmp_phys_log_file
+fi
+if is_file $tmp_bgc_error_signal_file; then
+    error_occurred=1
+    echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    echo "Error occurred in bgc diags!     "
+    echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    cat $tmp_bgc_log_file
+fi
+(( error_occurred == 1 )) && exit 1

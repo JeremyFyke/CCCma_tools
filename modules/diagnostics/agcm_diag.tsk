@@ -1,0 +1,53 @@
+#!/bin/bash
+#   agcm_diag.tsk
+#~~~~~~~~~~
+# Preamble
+#~~~~~~~~~~
+chunk_count=${agcm_diag}
+
+# Get useful CanESM functions
+source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
+
+# set year/mon vars
+#   THESE APPEAR TO BE DIFFERENT FOR THIS TASK AND OCEAN DIAGS
+#   I.E. instead of setting year/mon to start dates, they're set to the end dates?
+job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
+job_stop_date=${job_dates[1]}
+job_stop_date_array=( ${job_stop_date//-/ } )
+year=${job_stop_date_array[0]}
+mon=${job_stop_date_array[1]}
+
+# re-source the shell params list to populate vars that depend on these
+source ${WRK_DIR}/config/canesm-shell-params.sh
+
+# determine chunk_size?
+#   - in the cccjob system, this seems to rely on an overly complex derivation which should be 
+#       reviewed, as it seems that we should just set it to `months`, unless its over twelve months
+#           - note: as part of the old system, see the checks in gcmrun when deriving the start/stop 
+#                   values in `make_diag_job`
+if (( months <= 12 )); then
+    chunk_size=$months
+else
+    chunk_size=12
+fi
+nprocx=$chunk_size
+flabel="${diag_uxxx}_${runid}_${year}_m${mon}_"
+model1="${uxxx}_${runid}_${year}_m${mon}_"
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Create the diagnostic script
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+merged_diag_script=merged_diag_deck.sh
+diag_script_location=${CANESM_SRC_ROOT}/CanDIAG/diag4
+input_scripts=$(echo $canesm_diag_decks | sed 's/.dk/.sh/g')
+merge_diag_scripts -f -o $merged_diag_script -l $diag_script_location $input_scripts
+chmod +x $merged_diag_script
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Run the diagnostic script
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+if (( agcm_diag_parallel == 1 )); then
+    source merged_diag_deck_parallel.sh
+else
+    source $merged_diag_script
+fi

@@ -27,4 +27,4 @@ nemo_rtd_mons=$(echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
 #~~~~~~~~~~~~~~~~~~~~~
 # Run the diagnostics
 #~~~~~~~~~~~~~~~~~~~~~
-source ${CANESM_SRC_ROOT}/CanNEMO/lib/nemo_runtime_diag.sh
+source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_runtime_diag.sh
