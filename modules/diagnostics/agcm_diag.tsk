@@ -4,21 +4,34 @@
 # Preamble
 #~~~~~~~~~~
 chunk_count=${agcm_diag}
+task_dir=$(pwd)
 
 # Get useful CanESM functions
 source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
 
-# set year/mon vars
-#   THESE APPEAR TO BE DIFFERENT FOR THIS TASK AND OCEAN DIAGS
-#   I.E. instead of setting year/mon to start dates, they're set to the end dates?
+# Determine job dates
+#   Note that the agcm (and ocean) diagnostics handle the time variables differently
+#       for the agcm diags, 'year' and 'mon' refer to the year/month combination being
+#       processed for each call to the merged diag script. However, when the diags
+#       are meant to be parallelized, the input 'year'/'mon' into the parallel script
+#       are the FINAL year/mon combo
 job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
 job_stop_date=${job_dates[1]}
 job_stop_date_array=( ${job_stop_date//-/ } )
-year=${job_stop_date_array[0]}
-mon=${job_stop_date_array[1]}
+job_start_date=${job_dates[0]}
+job_start_date_array=( ${job_start_date//-/ } )
 
 # re-source the shell params list to populate vars that depend on these
 source ${WRK_DIR}/config/canesm-shell-params.sh
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Create the diagnostic script
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+merged_diag_script=merged_diag_deck.sh
+diag_script_location=${CANESM_SRC_ROOT}/CanDIAG/diag4
+input_scripts=$(echo $canesm_diag_decks | sed 's/.dk/.sh/g')
+merge_diag_scripts -f -o $merged_diag_script -l $diag_script_location $input_scripts
+chmod +x $merged_diag_script
 
 # determine chunk_size?
 #   - in the cccjob system, this seems to rely on an overly complex derivation which should be 
@@ -31,23 +44,57 @@ else
     chunk_size=12
 fi
 nprocx=$chunk_size
-flabel="${diag_uxxx}_${runid}_${year}_m${mon}_"
-model1="${uxxx}_${runid}_${year}_m${mon}_"
-
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Create the diagnostic script
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-merged_diag_script=merged_diag_deck.sh
-diag_script_location=${CANESM_SRC_ROOT}/CanDIAG/diag4
-input_scripts=$(echo $canesm_diag_decks | sed 's/.dk/.sh/g')
-merge_diag_scripts -f -o $merged_diag_script -l $diag_script_location $input_scripts
-chmod +x $merged_diag_script
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Run the diagnostic script
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 if (( agcm_diag_parallel == 1 )); then
+    year=${job_stop_date_array[0]}
+    mon=${job_stop_date_array[1]}
     source merged_diag_deck_parallel.sh
 else
-    source $merged_diag_script
+    # TODO: as of now there is some duplicated technology here and 'merged_diag_deck_parallel.sh'
+    #       we can probably get rid of that and make the only difference being that in one
+    #       we use subshells to place the sourcing of the 'merged_diag_deck.sh' into the background
+    #           - we'd need to think on the error handling
+    job_start_year=${job_start_date_array[0]}
+    job_start_month=${job_start_date_array[1]}
+    job_stop_year=${job_stop_date_array[0]}
+    job_stop_month=${job_stop_date_array[1]}
+    year=$job_start_year
+    mon=$job_start_month
+    while true ; do
+        # check if we should run this iteration
+        if (( year > job_stop_year )) || (( year == job_stop_year && mon > job_stop_month )); then
+            break
+        fi
+
+        # set chunk specific inputs
+        tmp_dir=$(pwd)/tmp.dc_${runid}_${year}${mon}.$$
+        flabel="${diag_uxxx}_${runid}_${year}_m${mon}_"
+        model1="${uxxx}_${runid}_${year}_m${mon}_"
+
+        # run the script in own directory
+        mkdir $tmp_dir
+        (   cd $tmp_dir; \
+            source ${task_dir}/${merged_diag_script} )
+
+        # increment the year/mon counters for next iteration
+        if (( mon == 12 )); then
+            mon=1
+            year=$((year+1))
+        else
+            mon=$((mon+1))
+        fi
+        mon=$(pad_integer $mon 2)
+        year=$(pad_integer $year 4)
+    done
 fi
+
+#~~~~~~~~~~~~~~~~~~~~~~
+# Submit splitting job
+#~~~~~~~~~~~~~~~~~~~~~~
+# TODO: look at removing the need to explicitly submit this job
+#if [[ ${SEQ_XFER} != "stop" ]]; then
+#    ${SEQ_BIN}/maestro -n /canesm/postproc/diagnostics/split_agcm_files -s submit -l split_agcm_files=${chunk_count} -f continue
+#fi

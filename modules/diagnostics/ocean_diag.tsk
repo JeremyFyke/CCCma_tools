@@ -10,7 +10,7 @@ source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
 
 # set year/mon vars
 #   THESE APPEAR TO BE DIFFERENT FOR THIS TASK AND AGCM DIAGS
-#   I.E. instead of setting year/mon to start dates, they're set to the end dates?
+#   For the ocean diags, 'year'/'mon' are set to end dates as opposed to start dates
 job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
 job_stop_date=${job_dates[1]}
 job_stop_date_array=( ${job_stop_date//-/ } )
@@ -34,7 +34,9 @@ tmp_phys_diag_dir=tmp_nemo_physical_diag_$$
 tmp_phys_log_file=$(pwd)/physical_diag.log
 tmp_phys_error_signal_file=$(pwd)/physical_diag.error
 mkdir $tmp_phys_diag_dir
-( signal_file=$tmp_phys_error_signal_file; cd $tmp_phys_diag_dir; source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_diag.sh >> $tmp_phys_log_file 2>&1 ) &
+(   signal_file=$tmp_phys_error_signal_file;    \
+    cd $tmp_phys_diag_dir;                      \
+    source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_diag.sh >> $tmp_phys_log_file 2>&1 ) &
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # Run the BGC diagnositcs

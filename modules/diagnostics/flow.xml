@@ -14,7 +14,9 @@
     <NPASS_TASK name="agcm_diag">
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNT))" local_index="agcm_diag=$((CHUNK_COUNT))"/>
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/rebuild_agcm_tiles" index="rebuild_agcm_tiles=$((CHUNK_COUNT))" local_index="agcm_diag=$((CHUNK_COUNT))"/>
+        <SUBMITS sub_name="split_agcm_files" type="user"/>
     </NPASS_TASK>
+    <NPASS_TASK name="split_agcm_files"/>
     <NPASS_TASK name="ocean_diag">
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNT))" local_index="ocean_diag=$((CHUNK_COUNT))"/>
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/rebuild_ocean_tiles" index="rebuild_ocean_tiles=$((CHUNK_COUNT))" local_index="ocean_diag=$((CHUNK_COUNT))"/>
