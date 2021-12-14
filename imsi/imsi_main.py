@@ -163,29 +163,29 @@ class Configuration:
             module_config_compiler = {}
 
          module_config =  self.machine_config['modules']['all']
+         if module_config:
+            # Combine the lists of keys, strictly preserving the order of the
+            # all keys list. Normally I would use a set() if order was not important.
+            compiler_keys = list(module_config_compiler.keys())
+            all_keys = list(module_config.keys())
+            for k in all_keys:
+               if k in compiler_keys:
+                  compiler_keys.remove(k)
 
-         # Combine the lists of keys, strictly preserving the order of the
-         # all keys list. Normally I would use a set() if order was not important.
-         compiler_keys = list(module_config_compiler.keys())
-         all_keys = list(module_config.keys())
-         for k in all_keys:
-            if k in compiler_keys:
-               compiler_keys.remove(k)
+            module_cmd_keys = all_keys + compiler_keys
 
-         module_cmd_keys = all_keys + compiler_keys
+            # Here we append the strings together.
+            # Note that this is purely additive. We might consider changing the machine
+            # config to have an "append" feature, for appending or overwriting, as is done
+            # for the compiler_config using OrderedDicts.
+            for modcmd in module_cmd_keys: 
+               argstr = ""
+               if modcmd in module_config_compiler.keys():
+                  argstr += " ".join(module_config_compiler[modcmd])
+               if modcmd in module_config.keys():
+                  argstr += " " +" ".join(module_config[modcmd])
 
-         # Here we append the strings together.
-         # Note that this is purely additive. We might consider changing the machine
-         # config to have an "append" feature, for appending or overwriting, as is done
-         # for the compiler_config using OrderedDicts.
-         for modcmd in module_cmd_keys: 
-            argstr = ""
-            if modcmd in module_config_compiler.keys():
-               argstr += " ".join(module_config_compiler[modcmd])
-            if modcmd in module_config.keys():
-               argstr += " " +" ".join(module_config[modcmd])
-
-            f.write(f'module {modcmd} {argstr} \n')
+               f.write(f'module {modcmd} {argstr} \n')
 
          
          f.write("\n\n # Environment variables\n")
