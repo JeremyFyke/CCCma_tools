@@ -5,7 +5,7 @@
 
 import unittest
 
-from imsi import imsi
+from imsi import imsi_main
 
 
 class TestImsi(unittest.TestCase):

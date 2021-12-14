@@ -35,7 +35,7 @@ setup(
         ],
     },
     install_requires=requirements,
-    license="OPen Government License Canada 2.0",
+    license="Open Government License Canada 2.0",
     long_description=readme + '\n\n' + history,
     include_package_data=True,
     keywords='imsi',

@@ -4,7 +4,7 @@ import sys
 import os
 import os.path
 import subprocess
-import imsi
+from imsi import imsi_main
 
 def main():
     """Console script for imsi."""
@@ -35,18 +35,19 @@ def main():
         else:
             raise ValueError('--fetch_methods must be one of "clone", "link" or "copy"')
 
-        imsi.setup_run(args.runid, args.repo, args.ver, args.exp, args.model, args.fetch_method)
+        imsi_main.setup_run(args.runid, args.repo, args.ver, args.exp, args.model, args.fetch_method)
     
     if args.command == 'config':
+        imsi_main.config_run()
         print("IMSI Config")
 
     if args.command == 'build':
         print("IMSI Build")
-        imsi.build_run()        
+        imsi_main.build_run()        
 
     if args.command == 'submit':
         print("IMSI submit")
-        imsi.submit_run()  
+        imsi_main.submit_run()  
 
 if __name__ == "__main__":
     sys.exit(main())  # pragma: no cover

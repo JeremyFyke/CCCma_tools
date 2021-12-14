@@ -12,11 +12,11 @@ from collections import OrderedDict
 import shutil
 import subprocess
 import sqlite3
+import pickle
 
 # Below are local modules
-import git_tools
-import nml_tools
-import pickle
+from imsi import git_tools
+from imsi import nml_tools
 
 """
 TODO:
@@ -26,20 +26,6 @@ TODO:
 - Generalize the submission scripting and specification of resources
 - Make the shell parameters file less arbitrary
 - Updating of cpp keys including NEMO fcm files 
-- Be able to adjust counters (?) for namelist inputs
-
-- Handle input files with changing dates
-
-- Make imsi "stateful" - i.e. be able to dump the imsi state and reinitialize to that state. This is
-  important not only to document what occurred in a run, but to be able to have isolated calls to
-  imsi, e.g. imsi.setup / imsi.build / imsi.run.
-  - This requires organizing / joining all the settings into something like the global database
-  - The imsi "restart" should ideally be a valid imsi input database.
-  - Getter and setter functions should be used in the classes, with some kind of value checking
-  -  Decorcators can be used to translate dictionary-stored content into class properties, which would make 
-     move back and forth easier. It would also make it easy to serialize and write/read the imsi state
-     as a single json. See eg. https://realpython.com/pointers-in-python/
-
 
 - Handling local specifications of files, e.g. restarts and also locally defined forcing files
 
@@ -50,6 +36,13 @@ TODO:
 - Configure historical and amip experiments
 
 - setting of things like number of nodes ; and other sequencing options.
+
+- Make subcomponent names in canesm imsi config structure match those used in the imsi jsons (i.e. use CanAM not atm)
+
+Introduce utils to achieve some tasks, possibly including tools to:
+
+- Be able to adjust counters (?) for namelist inputs
+- Retrieve input files
 
 """
 class Configuration:
@@ -121,9 +114,9 @@ class Configuration:
       # It is likely that this could be cleaned up, and some of the logic moved into a function
       # for repeated use, esp. the isinstance parts.
       for language, lang_config in compiler_config.items():
-         if isinstance(lang_config, collections.MutableMapping):
+         if isinstance(lang_config, collections.abc.MutableMapping):
             for options, values in lang_config.items():
-               if isinstance(values, collections.MutableMapping):
+               if isinstance(values, collections.abc.MutableMapping):
                   option_keys = values.keys()
                   if "APPEND" in option_keys:
                      for k,v in values['APPEND'].items():
@@ -220,7 +213,7 @@ class Configuration:
             # appears at the top-level, it overwrites the values for that key under "all", however
             # if it appears below an "APPEND" key, it is appended to the values under "all".
             # There might be a slicker way, but this produces the desired behaviour.
-            if isinstance(lang_config, collections.MutableMapping):
+            if isinstance(lang_config, collections.abc.MutableMapping):
                flat_lang_config = flatten(lang_config)
                for k,v in flat_lang_config.items():
                   knoappend = k.replace('APPEND_','') 
@@ -258,10 +251,29 @@ class Simulation(Configuration):
    def run_config(self):
       return self._config["run_config"]
 
+# This pickles the object and it can be directly reloaded as is.
+# This snapshots the objects absolute state, and is not intended to be modified
+# by users. However, the object state could be altered through the json files below.
    def write_state(self):
       with open(f'.imsi_simulation_state.pkl', 'wb') as statefile:
           pickle.dump(self, statefile, pickle.HIGHEST_PROTOCOL)
 
+# This saves the objects internal dictionary, that fully defines it, to a json file.
+# This enables users to inspect and possibly modify the file.
+   def write_configuration(self):
+      with open(f'imsi_configuration_{self.run_config["runid"]}.json', 'w') as statefile:
+          json.dump(self._config, statefile, sort_keys=False, indent=2)
+
+# This reads a json file for an imsi configuration into the object config dictionary, 
+# that fully defines all properties of the object. This exists to enable users to
+   def load_configuration(self):
+      runid=self.run_config["runid"]
+      imsi_state_config_file = f'imsi_configuration_{runid}.json'
+      if not os.path.exists():
+         raise ValueError(f"No file {imsi_state_config_file}. Are you in an established imsi simulation directory?")
+      else:
+        config = load_json(imsi_state_config_file)
+            
    def set_compset(self, selected_experiment, selected_model=None):
       print('SET_COMPSET:', selected_experiment)
 
@@ -342,11 +354,24 @@ class Simulation(Configuration):
       # Output the compilation template file
       self.write_compilation_template()
 
-      # Output shell parameters (should be deprecated ASAP)
+      # Output shell parameters
       self.write_shell_parameters()
+
+      # Write a initial time parameters file
+      self.write_time_parameters()
+
+      # Write file with model run commands from machine config
+      # This is called within a more generic model run script
+      # copied directly below.
+      self.write_run_cmd_file()
+
+      # Possibly this should be inside a config for the whole coupled model?
+      shutil.copyfile(os.path.join(self.imsi_config_path, 'models', self.model_config['model_run_script']),
+                       self.model_config['model_run_script'])
 
       # Extract and update required files on a component by component basis
       for component, component_config in self.experiment_config['components'].items():
+          os.chdir(run_config_dir)
           print(f'Configuring {component}')
           os.mkdir(component)
           os.chdir(component)
@@ -376,20 +401,24 @@ class Simulation(Configuration):
                   # Just straight copy them
                   shutil.copyfile(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)))
 
-             os.mkdir('inputs')
-             if 'input_files' in component_config.keys():
-               for k,v in component_config['input_files'].items():
-                  if not v:
-                     raise ValueError(f"\n\n ** No input file is specified for the required input {k} by component {component}. \n\n")
-                  fullpath = get_input_paths(v, databases=[self.machine_config["input_file_database"]])
-                  print(k)
-                  os.symlink(fullpath, os.path.join("inputs", k))
-          os.chdir(run_config_dir)
+#             os.mkdir('inputs')
+             os.chdir(run_config_dir)
+             with open(f'input_files', 'a') as f:
+                f.write(f"# Imsi created input file for run: {self.run_config['runid']} of experiment: {self.experiment}\n")
+
+                if 'input_files' in component_config.keys():
+                  for k,v in component_config['input_files'].items():
+                     if not v:
+                        raise ValueError(f"\n\n ** No input file is specified for the required input {k} by component {component}. \n\n")
+                     
+                     f.write(f"access {k} {v} \n")
+                      #fullpath = get_input_paths(v, databases=[self.machine_config["input_file_database"]])
+                      #print(k)
+                      #os.symlink(fullpath, os.path.join("inputs", k))
 
       os.chdir(self.run_config['work_dir'])
       self.write_state()
-      #self.build()
-      #self.run()
+      self.write_submission_file()
    
    def write_shell_parameters(self):
       """
@@ -407,7 +436,9 @@ class Simulation(Configuration):
          "RUNID" :  self.run_config['runid'],
          "WRK_DIR" : self.run_config['work_dir'],
          "EXEC_STORAGE_DIR" : os.path.join(self.run_config['work_dir'], "bin"), # Need to think how to generically handle scratch and permanent storage
-         "CANESM_SRC_ROOT" : self.run_config['source_path']
+         "CANESM_SRC_ROOT" : self.run_config['source_path'],
+         "OUTPUT_DIR" : os.path.join(self.run_config['work_dir'], 'output'),
+         "DATAPATH_DB" : self.machine_config['input_file_database']
       })
 
       for component, component_config in self.experiment_config['components'].items():
@@ -425,6 +456,29 @@ class Simulation(Configuration):
          for k,v in shell_config.items():
             f.write(f'export {k}={v}\n')
 
+
+   def write_time_parameters(self):
+      """
+      This creates a .simulation.time.state file for the simulation, that contains
+      time variable definitions required by downstream shell scripting. 
+    
+      """
+      # Contrived to make compile_canesm.sh work. Should be deprecated.
+      with open(f'.simulation.time.state', 'w') as f: #_{self.machine}_{self.compiler}
+         f.write("# Imsi created shell timing file\n")
+
+         f.write(f"START_YEAR={self.compset_config['start_year']}\n")
+         f.write(f"END_YEAR={self.compset_config['end_year']}\n")
+         f.write(f"CURRENT_YEAR={self.compset_config['start_year']}\n")
+
+   def write_run_cmd_file(self):
+      """Only for testing. Should potentially be put directly into the run file?
+      """
+      with open(f'imsi-model-run.sh', 'w') as f: 
+         f.write("#!/bin/bash\n")
+         for cmd in self.machine_config["run_commands"]:
+            f.write(f"{cmd}\n")
+
    def write_submission_file(self):
       """Only for testing
       
@@ -439,13 +493,25 @@ class Simulation(Configuration):
          f.write("# Imsi created shell environment file\n")
          f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date\n\n") 
 
-         # Go to the pre-determined run directory
-         f.write(f"cd {self.run_config['run_dir']}\n")
-         f.write(f"source shell_parameters\n")
-         f.write(f"source computational_environment\n")
+         # source requirements
+         f.write(f"source {self.run_config['work_dir']}/config/shell_parameters\n")
+         f.write(f"source {self.run_config['work_dir']}/config/computational_environment\n")
 
-         for command in self.machine_config["run_commands"]:
-            f.write(f"{command}\n")
+         # Go to the run directory
+         f.write(f"IMSI_SCRATCH={self.machine_config['scratch_dir']}/{self.run_config['runid']}_scratch_$$\n")
+         f.write("mkdir -p $IMSI_SCRATCH\n")
+         f.write("cd $IMSI_SCRATCH\n") 
+
+         # Run the logic script provided by for the model
+         f.write(f"source {self.run_config['work_dir']}/config/{self.model_config['model_run_script']}\n\n")
+
+         # Go back to the run directory
+         f.write(f"cd {self.run_config['work_dir']}\n")
+         
+         # Resubmit if necessary
+         f.write('if [ "${IMSI_RESUMBIT}"=TRUE ] ; then\n')
+         f.write(f"   qsub imsi-submission-{self.run_config['runid']}.pbs\n")
+         f.write("fi\n")
 
    def build(self):
       """
@@ -453,8 +519,14 @@ class Simulation(Configuration):
       """
       os.chdir(self.run_config['work_dir'])
       print(os.getcwd())
-      os.symlink(os.path.join(self.imsi_config_path,"imsi-tmp-compile.sh"), "imsi-tmp-compile.sh")
-      subprocess.run(["imsi-tmp-compile.sh"])
+      shutil.copy(os.path.join(self.imsi_config_path,"imsi-tmp-compile.sh"), "imsi-tmp-compile.sh")
+      compile_task = subprocess.Popen(["imsi-tmp-compile.sh"])
+      compile_task.wait()
+
+      # The below brings in input files first the list of dynamic files to acces
+      # and second static files, such as executables and namelists from the config directory
+      input_file_path = os.path.join(self.run_config['work_dir'], "config", "input_files")
+      shutil.copy(input_file_path, self.run_config['run_dir'])
 
       for component, component_config in self.experiment_config['components'].items():
          print(f'Building {component} inputs')
@@ -462,8 +534,9 @@ class Simulation(Configuration):
          # list of sources to copy from? That would be more flexible, and would allow
          # a kind of smart overwriting.
          if component_config:
-            component_input_path = os.path.join(self.run_config['work_dir'], "config", component, "inputs")
-            shutil.copytree(component_input_path, self.run_config['run_dir'], dirs_exist_ok=True)
+            #component_input_path = os.path.join(self.run_config['work_dir'], "config", component, "inputs")
+            #shutil.copytree(component_input_path, self.run_config['run_dir'], dirs_exist_ok=True)
+
             component_namelist_path = os.path.join(self.run_config['work_dir'], "config", component, "namelists")
             shutil.copytree(component_namelist_path, self.run_config['run_dir'], dirs_exist_ok=True)
             component_exe_path = os.path.join(self.run_config['work_dir'], "bin", component_config["exec"])
@@ -472,6 +545,9 @@ class Simulation(Configuration):
                         self.run_config['run_dir'])
             shutil.copy(os.path.join(self.run_config['work_dir'], "config", "shell_parameters"), 
                         self.run_config['run_dir'])
+            shutil.copy(os.path.join(self.run_config['work_dir'], "config", self.model_config['model_run_script']), 
+                        self.run_config['run_dir'])
+
    def run(self):
       """
       A largely placeholder function likely to be replaced by a proper sequencer.
@@ -480,7 +556,6 @@ class Simulation(Configuration):
 
       """
       os.chdir(self.run_config['work_dir'])
-      self.write_submission_file()
       subprocess.run(["qsub", f"imsi-submission-{self.run_config['runid']}.pbs"])   
 
 class Ensemble(Configuration):
@@ -498,11 +573,15 @@ def load_simulation():
 
 def build_run():
    sim = load_simulation()
-   sim.build()
+   sim.build()  
 
 def submit_run():
    sim = load_simulation()
    sim.run()
+
+def config_run():
+   sim = load_simulation()
+   sim.setup()
 
 # These are helper functions that could possibly be moved into a utils module
 # or they could be class based methods.
@@ -600,7 +679,7 @@ def flatten(d, parent_key='', sep='_'):
     items = []
     for k, v in d.items():
         new_key = parent_key + sep + k if parent_key else k
-        if isinstance(v, collections.MutableMapping):
+        if isinstance(v, collections.abc.MutableMapping):
             items.extend(flatten(v, new_key, sep=sep).items())
         else:
             items.append((new_key, v))
@@ -742,16 +821,19 @@ def cpp_update(cpp_input_file, cpp_output_file, cpp_changes):
    with open(cpp_output_file, 'w') as outfile:
       for line in filedata.split('\n'):
          lineout = line
-         if (cpp_changes['replace']):
+         if ('replace' in cpp_changes.keys()):
             for k, v in cpp_changes['replace'].items():
+               print(f'in CPP replacing {k} {v}')
+
                # likely too general for fcm files, since
                # multiple keys appear on one line.
                lineout = re.sub(rf'.*{k}.*', f'{v}', line)
       
          outfile.write(f'{lineout}\n')
-      for k, v in cpp_changes['add'].items():
-         lineout = k
-         outfile.write(f'{lineout}\n')
+      if ('add' in cpp_changes.keys()):   
+         for k, v in cpp_changes['add'].items():
+            lineout = k
+            outfile.write(f'{lineout}\n')
 
 
 
