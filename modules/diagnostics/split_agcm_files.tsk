@@ -1,0 +1,82 @@
+#!/bin/bash
+#   split_agcm_files.tsk
+#~~~~~~~~~~
+# Preamble
+#~~~~~~~~~~
+chunk_count=${split_agcm_files}
+
+# Get useful CanESM functions
+source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
+
+# get the dynamic time vars template and then figure out the chunk dates
+time_var_file=dynamic_time_vars_${SEQ_NAME}.cfg
+cp ${WRK_DIR}/config/dynamic_time_vars_template.cfg $time_var_file
+job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
+set_sequencing_time_vars start_date=${job_dates[0]} stop_date=${job_dates[1]} time_var_file=${time_var_file}
+
+# bring the time vars into the environment
+source ${time_var_file}
+
+#~~~~~~~~~~~~
+# Set inputs
+#~~~~~~~~~~~~
+# The main inputs for this are determined from 'diag2ts_prefix_list' and  'diag2ts_suffix_list', where
+#
+#   diag2ts_prefix_list -> a colon deliminated list of filetypes
+#                           (where filetypes are defined by their prefix)
+#   diag2ts_suffix_list -> a colon deliminated list of sub-lists of suffixes to split for each
+#                           filetype entry in diag2ts_prefix_list
+#   
+#   Example:    diag2ts_prefix_list="dc:mc"
+#               diag2ts_suffix_list="gp zp tp dd dp 6h 1h dx:3h" 
+#       means that for the diagnostic filetypes (dc), it will split the 'gp zp tp dd dp 6h 1h dx' file, and
+#       for the model filetypes (dc), it will split the 3h files.
+#
+#   Note that spltdiag looks to have been written to initially work on diagnostic files, so many of the 
+#       input vars reference 'diags' even though it splits other filetypes. Additionally it only 
+#       operates on one filetype (prefix) at a time, so we loop and run the script multip times
+
+# create arrays of the suffix/prefix lists to allow for looping
+tmp_suffix_list=${diag2ts_suffix_list// /-}     # replace potential spaces with '-' to avoid confusing the array construction
+prefix_array=( ${diag2ts_prefix_list//:/ } )
+suffix_list_array=( ${tmp_suffix_list//:/ } )
+num_filetypes=${#prefix_array[@]}
+num_suffix_lists=${#suffix_list_array[@]}
+if (( num_filetypes != num_suffix_lists )); then
+    bail "split_agcm_files: diag2ts_prefix_list must have equal amount of entries (using ':' as the delimiter)!"
+fi
+
+# define the output prefix
+#   TODO: the cccjob system allows this to be overwritten, but it appears to be never used. Assess if this is needed
+mts_uxxx="sc"
+    
+# set input time vars
+# TODO: review this method for setting variables - if we're happy with it, we can remove the use of the dynamic time vars file
+job_start_date=${job_dates[0]}
+job_start_date_array=( ${job_start_date//-/ } )
+job_stop_date=${job_dates[1]}
+job_stop_date_array=( ${job_stop_date//-/ } )
+time_start_year=${job_start_date_array[0]}
+time_start_month=${job_start_date_array[1]}
+time_stop_year=${job_stop_date_array[0]}
+time_stop_month=${job_stop_date_array[1]}
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Run the splitting script
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~
+for (( i = 0; i < $num_filetypes; i++)); do
+    filetype_specific_suffix_list=${suffix_list_array[i]}
+    filetype_specific_suffix_list="${filetype_specific_suffix_list//-/ }"
+    filetype=${prefix_array[i]}
+    tmp_work_space=tmp_${filetype}_$$
+    mkdir $tmp_work_space
+
+    # using a self-contained sub-shell start the splitting of 
+    #   each filetype in a sub directory
+    #   TODO: assess parellizing this by putting the subshell execution into the background
+    #           - we'd need to add error handling/logging
+    (   cd $tmp_work_space;                                 \
+        diag_uxxx=$filetype;                                \
+        diag_suffix_list=$filetype_specific_suffix_list;    \
+        source spltdiag.sh  )
+done
