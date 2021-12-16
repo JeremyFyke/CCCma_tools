@@ -312,8 +312,12 @@ class Simulation(Configuration):
       #self.experiment = experiment
       #self.model = model
    
-   #def show(self):
-         #print(json.dumps(self.machine, sort_keys=False, indent=2))
+   def update_compset(self, update):
+      """
+      Apply provided updates to a compset
+      """
+   def show(self):
+         print(json.dumps(self._config, sort_keys=False, indent=2))
          #print(json.dumps(self.model, sort_keys=False, indent=2))
          #print(json.dumps(self.experiment, sort_keys=False, indent=2))
 
@@ -445,6 +449,10 @@ class Simulation(Configuration):
          print(component, component_config)
          if "exec" in component_config.keys():
             self.shell_config[f'{component}_EXEC'] = component_config["exec"]
+         if "resources" in component_config.keys():
+            # assumes both mpiprocs and ompthreads are present
+            self.shell_config[f'{component}_MPIPROCS'] = component_config["resources"]["mpiprocs"]
+            self.shell_config[f'{component}_OMPTHREADS'] = component_config["resources"]["ompthreads"]            
          if "config" in component_config.keys():
             self.shell_config[f'{component}_CONFIG'] = component_config["config"]
 
@@ -522,6 +530,11 @@ class Simulation(Configuration):
       shutil.copy(os.path.join(self.imsi_config_path,"imsi-tmp-compile.sh"), "imsi-tmp-compile.sh")
       compile_task = subprocess.Popen(["./imsi-tmp-compile.sh"])
       compile_task.wait()
+      #streamdata = compile_task.communicate()[0]
+      rc = compile_task.returncode
+
+      if rc != 0:
+         raise ValueError("Error: Compiling failed with imsi-tmp-compile")
 
       # The below brings in input files first the list of dynamic files to acces
       # and second static files, such as executables and namelists from the config directory
@@ -529,7 +542,7 @@ class Simulation(Configuration):
       shutil.copy(input_file_path, self.run_config['run_dir'])
 
       # These are the run commands for the model. Should be constructed programatically from coarser inputs
-      shutil.copy(os.path.join(self.imsi_config_path,"imsi-model-run.sh"), "imsi-model-run.sh")
+      shutil.copy(os.path.join(self.run_config['work_dir'], "config", "imsi-model-run.sh"), self.run_config['run_dir'])
 
       for component, component_config in self.experiment_config['components'].items():
          print(f'Building {component} inputs')
