@@ -31,7 +31,7 @@ previous_month=${job_start_date_array[1]}
 current_year=${job_stop_date_array[0]}
 current_month=${job_stop_date_array[1]}
 prefix_list="${mdeleteBE_prefix_list:-mc}"
-suffix_list="${mdeleteBE_suffix_list:-gs ss rs+12 ab+12 an+12 _script}"
+suffix_list="${mdeleteBE_suffix_list}"
 fopts="${mdeleteBE_file_list_opts:-}"
 if [[ $mdeleteBE_leave_last_mon == "on" ]]; then
     # add a month offset to the call to fopts, so the most recent date is left on disk
@@ -48,4 +48,27 @@ source $tmp_file_list
 #~~~~~~~~~~~~~~~~~~~~~~
 # Run the cleaning code
 #~~~~~~~~~~~~~~~~~~~~~~
+# Clean files that are saved to $RUNPATH
 source delet.sh
+
+# Clean backend sequencer directories
+# TODO: put this into a function and asses cleaning other temporary files (i.e. listings)
+#           - the question is, where to put it? Doesn't seem to fit in CanESM_shell_functions
+if (( MAESTRO_CLEAN_TMPDIRS == 1 )); then 
+    if (( chunk_count > ( MAESTRO_CLEANUP_LAG - 1 ) )); then # we index counts starting at 0
+        chunk_to_delete=$(( chunk_count - MAESTRO_CLEANUP_LAG )) 
+        work_directories_to_delete=""
+        for dir in ${MAESTRO_CLEAN_BE_TASKS}; do 
+            work_directories_to_delete="${work_directories_to_delete} ${SEQ_WORKBASE}/canesm/${dir}+${chunk_to_delete}" 
+        done
+        
+        # if cleaning the 0th iteration, clean the additional task dirs from the -1 iteration
+        if (( chunk_to_delete == 0 )); then
+            for dir in ${MAESTRO_CLEAN_BE_TASKS_INIT}; do
+                work_directories_to_delete="${work_directories_to_delete} ${SEQ_WORKBASE}/canesm/${dir}+-1"
+            done
+        fi
+
+        rm -rf $work_directories_to_delete
+    fi
+fi
