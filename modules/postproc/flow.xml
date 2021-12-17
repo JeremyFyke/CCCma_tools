@@ -8,6 +8,8 @@
         <SUBMITS sub_name="rebuild_ocean_tiles" type="user"/>
         <SUBMITS sub_name="rebuild_agcm_tiles" type="user"/>
         <SUBMITS sub_name="netcdf_conv" type="user"/>
+        <SUBMITS sub_name="clean_back_end" type="user"/>
+        <SUBMITS sub_name="clean_front_end" type="user"/>
     </NPASS_TASK>
     <NPASS_TASK name="transfer_data">
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/model/model_run" index="model_run=$((CHUNK_COUNT))" local_index="transfer_data=$((CHUNK_COUNT))"/>
@@ -31,11 +33,12 @@
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/ocean_diag" index="ocean_diag=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/agcm_runtime_diag" index="agcm_runtime_diag=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/ocean_runtime_diag" index="ocean_runtime_diag=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
-        <SUBMITS sub_name="clean_data" type="user"/>
     </NPASS_TASK>
-    <NPASS_TASK name="clean_data">
-        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/archive_data" index="archive_data=$((CHUNK_COUNTER))" local_index="clean_data=$((CHUNK_COUNTER))"/>
+    <NPASS_TASK name="clean_back_end">
+        <!-- we could add dependencies on the diagnostics, as that is how cccjob operated, but its doesn't seem necessary --> 
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNTER))" local_index="clean_back_end=$((CHUNK_COUNTER))"/>
     </NPASS_TASK>
+    <NPASS_TASK name="clean_front_end"/>
     <MODULE name="diagnostics"/>
     <TASK name="netcdf_concat">
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/model"/>

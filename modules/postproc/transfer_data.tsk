@@ -78,9 +78,7 @@ suffix_list=$(echo $suffix_list | sed "s#months_gs#${months_gs}#g;s#months_rs#${
 export current_year current_month previous_year previous_month suffix_list prefix_list runid
 tmp_file_list="transfer_file_list_${runid}_$$"
 make_file_name_list $fopts --nomulti_list $tmp_file_list 2>&1 || bail "Unable to make file list!"
-if ! is_file $tmp_file_list; then
-    bail "Failed to create the filename list for the transfer job!"
-fi
+is_zero_size $tmp_file_list && bail "Failed to create the filename list for the transfer job!"
 
 # the temporary file name list looks like
 #   file1=..
@@ -90,11 +88,6 @@ echo "Transfering the following files"
 cat $tmp_file_list
 source $tmp_file_list
 year_month_range="${start_year}m${start_mon}_${stop_year}m${stop_mon}"
-if [[ $keep_file_list == "on" ]]; then
-    mv $tmp_file_list $HOME/.queue/${tmp_file_list}_${year_month_range}
-else
-    rm -f $tmp_file_list
-fi
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # start the transfer machinery
