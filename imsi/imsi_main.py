@@ -39,10 +39,18 @@ TODO:
 
 - Make subcomponent names in canesm imsi config structure match those used in the imsi jsons (i.e. use CanAM not atm)
 
+- Move model run command to model from machine config. In machine config include some other info like cpuspernode.
+- Create some functionality that supports generating both pbs and slurm scripts.
+
+- Add functionality to print specific configs from the CLI. Introduce functionality to show and select/apply options.
+- Add functionality to modify things after initial setup.
+
 Introduce utils to achieve some tasks, possibly including tools to:
 
 - Be able to adjust counters (?) for namelist inputs
 - Retrieve input files
+
+
 
 """
 class Configuration:
