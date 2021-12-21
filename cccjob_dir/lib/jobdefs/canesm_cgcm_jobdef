@@ -124,7 +124,7 @@
  ssti=ssti_amip2_360_180
  mtnfile=opt_phis_t63
  spfilt=hoskfilt_r_12_n61_t63_tst
- maskfile=t63_to_orca1_fland_caspian
+ maskfile=agcm.eorca1.mask
  flaku=t63_lake_param_nn_pp_adj_antarctic_128x64_0.5
  flakr=flakr_zero
  subfle=etopo5_gau_020_opt_200_129_64
@@ -363,7 +363,7 @@ couplermod="00000";
 # target="uva_river_parameters_128_64_aug_2016_for_cmip6_canesm_runs"
 # target="uva_river_parameters_128_64_nov_2016_for_cmip6_canesm_runs"
 # target="uva_river_parameters_128_64_dec_2016_for_cmip6_canesm_runs"
- target="uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian";
+ target="uva_river_parameters_128_64_canesm5_eorca1"
  lakes="gcm3.5_128x64_v5_lake_parameters_v2";
 
 # cgcm_source="/users/tor/acrn/src/source/lsocn/CanESM4.3_cmip6_start";
