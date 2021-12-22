@@ -85,6 +85,17 @@ class Configuration:
              break
       if not selected_machine_config:
          raise NameError(f'Could not find any imsi-supportd machine matching hostname {host}')
+
+      scheduler = selected_machine_config["batch_commands"]["scheduler"]
+      if scheduler == "pbs":
+         selected_machine_config["batch_commands"]["directive_prefix"] = "#PBS"
+         selected_machine_config["batch_commands"]["submission_command"] = "qsub"
+      elif scheduler == "slurm":
+         selected_machine_config["batch_commands"]["directive_prefix"] = "#SBATCH"
+         selected_machine_config["batch_commands"]["submission_command"] = "sbatch"
+      else:
+         raise ValueError(f"Scheduler {scheduler} for machine {self.machine} is not supported. Only slurm and pbs are supported at this time.") 
+
       self._config["selections"]["machine"] = k
       self._config["machines"] = OrderedDict({k: selected_machine_config})
 
@@ -486,6 +497,7 @@ class Simulation(Configuration):
          f.write(f"START_YEAR={self.compset_config['start_year']}\n")
          f.write(f"END_YEAR={self.compset_config['end_year']}\n")
          f.write(f"CURRENT_YEAR={self.compset_config['start_year']}\n")
+         f.write(f"IMSI_RESUBMIT=FALSE\n")
 
    def write_run_cmd_file(self):
       """Only for testing. Should potentially be put directly into the run file?
@@ -500,14 +512,17 @@ class Simulation(Configuration):
       
       Should be replaced by scripting in a sequencer most likely.
       """
-      
-      with open(f'imsi-submission-{self.run_config["runid"]}.pbs', 'w') as f: 
+
+      directive_prefix = self.machine_config["batch_commands"]["directive_prefix"]
+      submission_command = self.machine_config["batch_commands"]["submission_command"]
+
+      with open(f'imsi-submission-{self.run_config["runid"]}.sh', 'w') as f: 
          f.write("#!/bin/bash\n")
          for directive in self.machine_config["batch_commands"]["directives"]:
-            f.write(f"#PBS {directive}\n")
+            f.write(f"{directive_prefix} {directive}\n")
 
          f.write("# Imsi created shell environment file\n")
-         f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date\n\n") 
+         f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} for scheduler {self.machine_config['batch_commands']['scheduler']} on date\n\n") 
 
          # source requirements
          f.write(f"source {self.run_config['work_dir']}/config/shell_parameters\n")
@@ -523,10 +538,13 @@ class Simulation(Configuration):
 
          # Go back to the run directory
          f.write(f"cd {self.run_config['work_dir']}\n")
+
+         # Source timing file to determine restartability
+         f.write(f"source {self.run_config['work_dir']}/config/.simulation.time.state\n")
          
          # Resubmit if necessary
          f.write('if [ "${IMSI_RESUMBIT}"=TRUE ] ; then\n')
-         f.write(f"   qsub imsi-submission-{self.run_config['runid']}.pbs\n")
+         f.write(f"   {submission_command} imsi-submission-{self.run_config['runid']}.sh\n")
          f.write("fi\n")
 
    def build(self):
@@ -580,7 +598,8 @@ class Simulation(Configuration):
 
       """
       os.chdir(self.run_config['work_dir'])
-      subprocess.run(["qsub", f"imsi-submission-{self.run_config['runid']}.pbs"])   
+      cmd = self.machine_config["batch_commands"]["submission_command"]
+      subprocess.run([cmd, f"imsi-submission-{self.run_config['runid']}.sh"])   
 
 class Ensemble(Configuration):
    """
