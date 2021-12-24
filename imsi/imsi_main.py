@@ -287,11 +287,12 @@ class Simulation(Configuration):
 # that fully defines all properties of the object. This exists to enable users to
    def load_configuration(self):
       runid=self.run_config["runid"]
-      imsi_state_config_file = f'imsi_configuration_{runid}.json'
-      if not os.path.exists():
+      imsi_state_config_file = os.path.join("./", f'imsi_configuration_{runid}.json')
+      if not os.path.exists(imsi_state_config_file):
          raise ValueError(f"No file {imsi_state_config_file}. Are you in an established imsi simulation directory?")
       else:
         config = load_json(imsi_state_config_file)
+      return config
             
    def set_compset(self, selected_experiment, selected_model=None):
       print('SET_COMPSET:', selected_experiment)
@@ -327,25 +328,17 @@ class Simulation(Configuration):
 
       self._config["selections"]["compset"] = f'{selected_model}_{selected_experiment}'
       self._config["compset_config"] = {self.compset : experiment}
-      
-      #self.experiment = experiment
-      #self.model = model
+      del self._config["experiments"]     
    
-   def update_compset(self, update):
-      """
-      Apply provided updates to a compset
-      """
    def show(self):
          print(json.dumps(self._config, sort_keys=False, indent=2))
-         #print(json.dumps(self.model, sort_keys=False, indent=2))
-         #print(json.dumps(self.experiment, sort_keys=False, indent=2))
 
    @property
    def experiment(self):
       return self._config["selections"]["experiment"]
-   @property
-   def experiment_config(self):
-      return self._config["experiments"][self.experiment]
+#   @property
+#   def experiment_config(self):
+#      return self._config["experiments"][self.experiment]
 
    @property
    def model(self):
@@ -393,7 +386,7 @@ class Simulation(Configuration):
                        self.model_config['model_run_script'])
 
       # Extract and update required files on a component by component basis
-      for component, component_config in self.experiment_config['components'].items():
+      for component, component_config in self.compset_config['components'].items():
           os.chdir(run_config_dir)
           print(f'Configuring {component}')
           os.mkdir(component)
@@ -436,11 +429,11 @@ class Simulation(Configuration):
                      
                      f.write(f"access {k} {v} \n")
                       #fullpath = get_input_paths(v, databases=[self.machine_config["input_file_database"]])
-                      #print(k)
                       #os.symlink(fullpath, os.path.join("inputs", k))
 
       os.chdir(self.run_config['work_dir'])
       self.write_state()
+      self.write_configuration()      
       self.write_submission_file()
    
    def write_shell_parameters(self):
@@ -464,8 +457,7 @@ class Simulation(Configuration):
          "DATAPATH_DB" : self.machine_config['input_file_database']
       })
 
-      for component, component_config in self.experiment_config['components'].items():
-         print(component, component_config)
+      for component, component_config in self.compset_config['components'].items():
          if "exec" in component_config.keys():
             self.shell_config[f'{component}_EXEC'] = component_config["exec"]
          if "resources" in component_config.keys():
@@ -552,7 +544,6 @@ class Simulation(Configuration):
       A largely placeholder compilation function
       """
       os.chdir(self.run_config['work_dir'])
-      print(os.getcwd())
       shutil.copy(os.path.join(self.imsi_config_path,"imsi-tmp-compile.sh"), "imsi-tmp-compile.sh")
       compile_task = subprocess.Popen(["./imsi-tmp-compile.sh"])
       compile_task.wait()
@@ -570,7 +561,7 @@ class Simulation(Configuration):
       # These are the run commands for the model. Should be constructed programatically from coarser inputs
       shutil.copy(os.path.join(self.run_config['work_dir'], "config", "imsi-model-run.sh"), self.run_config['run_dir'])
 
-      for component, component_config in self.experiment_config['components'].items():
+      for component, component_config in self.compset_config['components'].items():
          print(f'Building {component} inputs')
          # Instead of having this be prescribed here, should there just be an input
          # list of sources to copy from? That would be more flexible, and would allow
@@ -624,20 +615,34 @@ def submit_run():
 
 def config_run():
    sim = load_simulation()
+   if os.path.exists('config'):
+      shutil.rmtree('./config')
+      os.mkdir('config')
    sim.setup()
+
+def update_run():
+   """
+   Reads json file from directory and applies it to the imsi state.
+   It does not currently apply it to namelists etc. Calling imsi config will do that.
+   """
+   sim = load_simulation()
+   json_update = sim.load_configuration()
+   # Should be updated to figure out WHERE the changes are, not just apply them verbatim.
+   updated_config = update(sim._config, json_update, verbose=True)
+   sim._config = updated_config
+   sim.write_state()
 
 # These are helper functions that could possibly be moved into a utils module
 # or they could be class based methods.
    
 def load_json(config_file):
     """Reads a json config file"""
-    print('Loading', config_file)
     with open(config_file) as f:
         # Note order can be important so use ordered dicts
         config = json.load(f, object_pairs_hook=OrderedDict)
     return config
 
-def update(d,u):
+def update(d,u, verbose=False):
    """    
    Recursively update a dictionary, d, with an update, u.
 
@@ -653,6 +658,8 @@ def update(d,u):
    https://stackoverflow.com/questions/3232943/update-value-of-a-nested-dictionary-of-varying-depth
    """
    for k, v in u.items():
+      if verbose:
+         print(f"Updating {k}={v}")
       if isinstance(v, collections.abc.Mapping):
          d[k] = update(d.get(k, OrderedDict()), v)
       else:
@@ -681,7 +688,6 @@ def parse_config_inheritance(configs, selected_config, config_hierachy=None):
    config_hierachy.append(config)       
    if config['inherits_from']:
       parent_config = config['inherits_from']
-      print(selected_config, parent_config)
       if parent_config in configs.keys():
           config = parse_config_inheritance(configs=configs, selected_config=parent_config, config_hierachy=config_hierachy)
       else:
@@ -714,7 +720,6 @@ def combine_configs(rootpath):
            files.append(os.path.join(root, f))
            temp_dict = load_json(os.path.join(root, f))
            config = update(config, temp_dict)
-           print(f)
    return config   
 
 
@@ -782,7 +787,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method):
     os.mkdir('run')
     os.mkdir('config')
     os.chdir('config')
-    imsi_config_path = os.path.join(cwd, "canesm", 'CONFIG/imsi-config')
+    imsi_config_path = os.path.join(cwd, "canesm", 'CONFIG/imsi-config') # needs to be generalized.
 
     run_config = {
        "runid" : runid,
@@ -879,5 +884,30 @@ def cpp_update(cpp_input_file, cpp_output_file, cpp_changes):
             outfile.write(f'{lineout}\n')
 
 
-
-
+def list_choices(repo, experiments, models, platforms, compilers, options):
+   """List of supported elements in an imsi database, for example names of supported
+       experiments, models, machines, compilers.
+   """
+   con = Configuration(repo)
+   print('\n')
+   if experiments:
+      print("Supported experiments:", ' '.join(con.database['experiments'].keys()), "\n")
+   if models:
+      print("Supported models:", ' '.join(con.database['models'].keys()), "\n")
+   if platforms:
+      print("Supported machines:",' '.join(con.database['machines'].keys()), "\n")
+   if compilers:
+      print("Supported compilers:", ' '.join(con.database['compilers'].keys()), "\n")
+   if options:
+      print("Available options:")
+      if con.database['model_options']:
+         for k in con.database['model_options'].keys():
+            print(k,":")
+            for sk in con.database['model_options'][k]['options']:
+               print('\t', sk)
+            
+def get_all_keys(d):
+    for key, value in d.items():
+        yield key
+        if isinstance(value, dict):
+            yield from get_all_keys(value)

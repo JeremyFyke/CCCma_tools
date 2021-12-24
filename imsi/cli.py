@@ -20,9 +20,18 @@ def main():
     setup.add_argument('--fetch_method', default='clone', help='Optionally specify "link" or "copy" to softlink or copy the code from disk instead of cloning')
 
     config = subparsers.add_parser('config', help='Configure a simulation')
-    config = subparsers.add_parser('build', help='Build a simulation')
-    config = subparsers.add_parser('submit', help='Submit a simulation to run')
+    update = subparsers.add_parser('update', help='Update the simulation configuration with user json input')
+    build = subparsers.add_parser('build', help='Build a simulation')
+    submit = subparsers.add_parser('submit', help='Submit a simulation to run')
 
+    list = subparsers.add_parser('list', help='List available configuration selections')
+    list.add_argument('-r', '--repo', default=None, help='Model code directory containing imsi-config subdirectory with imsi json configurations')
+    list.add_argument('-e', '--experiments', action='store_true', required=False, help='Supported experiment names')
+    list.add_argument('-m', '--models', action='store_true', required=False, help='Supported model names')
+    list.add_argument('-p', '--platforms', action='store_true', required=False, help='Supported machine names')
+    list.add_argument('-c', '--compilers', action='store_true', required=False, help='Supported compiler names for this machine')
+    list.add_argument('-o', '--options', action='store_true', required=False, help='Available model options')
+    
     args = parser.parse_args()
 
     if args.command == 'setup':
@@ -41,6 +50,10 @@ def main():
         imsi_main.config_run()
         print("IMSI Config")
 
+    if args.command == 'update':
+        imsi_main.update_run()
+        print("IMSI Update")
+
     if args.command == 'build':
         print("IMSI Build")
         imsi_main.build_run()        
@@ -48,6 +61,11 @@ def main():
     if args.command == 'submit':
         print("IMSI submit")
         imsi_main.submit_run()  
+
+    if args.command == 'list':
+        print("IMSI list")
+        imsi_main.list_choices(args.repo, args.experiments, args.models, args.platforms, args.compilers, args.options)  
+
 
 if __name__ == "__main__":
     sys.exit(main())  # pragma: no cover
