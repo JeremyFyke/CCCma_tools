@@ -32,6 +32,13 @@ def main():
     list.add_argument('-c', '--compilers', action='store_true', required=False, help='Supported compiler names for this machine')
     list.add_argument('-o', '--options', action='store_true', required=False, help='Available model options')
     
+    summary = subparsers.add_parser('summary', help='Print summary of a current imsi simulation configuration')
+    summary.add_argument('-d', '--detail', required=False, default=0, type=int, help='Integer level of detail for summary (1-3)')
+
+    set = subparsers.add_parser('set', help='Set an imsi selection in the simulation configuration')
+    # See https://stackoverflow.com/questions/27146262/create-variable-key-value-pairs-with-argparse-python
+    set.add_argument('vars', metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE pairs to apply to the imsi simulation configuration")
+
     args = parser.parse_args()
 
     if args.command == 'setup':
@@ -66,7 +73,16 @@ def main():
         else:
             imsi_main.list_choices(args.repo, args.experiments, args.models, args.platforms, args.compilers, args.options)  
 
+    if args.command == 'summary':
+        print("IMSI summary")
+        imsi_main.summarize_run(args.detail)  
+    
+    if args.command == 'set':
+        print("IMSI set")
+        imsi_main.set_selections(args.vars)
 
+    if not args.command:
+        parser.print_help()
 
 if __name__ == "__main__":
     sys.exit(main())  # pragma: no cover

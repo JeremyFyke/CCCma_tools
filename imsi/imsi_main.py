@@ -98,17 +98,21 @@ class Configuration:
       else:
          raise ValueError(f"Scheduler {scheduler} for machine {self.machine} is not supported. Only slurm and pbs are supported at this time.") 
 
-      self._config["selections"]["machine"] = k
+      self.selections["machine"] = k
       self._config["machines"] = OrderedDict({k: selected_machine_config})
 
    # This is the getter for machine config.
    @property
    def machine(self):
-      return self._config["selections"]["machine"]
+      return self.selections["machine"]
 
    @property
    def machine_config(self):
       return self._config["machines"][self.machine]
+   
+   @property
+   def selections(self):
+      return self._config["selections"]
 
    def set_compiler_config(self):
       """
@@ -116,7 +120,7 @@ class Configuration:
       """
       # This first step finds the right compiler config, and applies top-level
       # machine specific overwrites.
-      self._config["selections"]["compiler"] = self.machine_config['compilers'][0]
+      self.selections["compiler"] = self.machine_config['compilers'][0]
 
       compiler_configs = self.database['compilers']
       compiler_config = compiler_configs[self.compiler]
@@ -154,7 +158,7 @@ class Configuration:
 
    @property
    def compiler(self):
-      return self._config["selections"]["compiler"]
+      return self.selections["compiler"]
 
    @property
    def compiler_config(self):
@@ -302,7 +306,7 @@ class Simulation(Configuration):
       # First parse inheritance on the selected experiment.
       experiment = parse_config_inheritance(self.database['experiments'], selected_experiment)
       self._config["experiments"] = {selected_experiment : experiment}
-      self._config["selections"]["experiment"] = selected_experiment
+      self.selections["experiment"] = selected_experiment
 
       # Figure out what model to use, or if the specified model is supported.
       if selected_model:
@@ -320,7 +324,7 @@ class Simulation(Configuration):
       # Now load the selected model config
       model = parse_config_inheritance(self.database['models'], selected_model)
       self._config["models"] = {selected_model : model}
-      self._config["selections"]["model"] = selected_model
+      self.selections["model"] = selected_model
 
       # Blend the model and experment configurations, with the experiment taking precedence
       # Note the blending is only done on the common "components" dictionary.
@@ -328,34 +332,43 @@ class Simulation(Configuration):
       experiment['components'] = components
       del model['components']
 
-      self._config["selections"]["compset"] = f'{selected_model}_{selected_experiment}'
+      self.selections["compset"] = f'{selected_model}_{selected_experiment}'
       self._config["compset_config"] = {self.compset : experiment}
       del self._config["experiments"]     
    
-   def show(self):
+   def summary(self, detail=0):
+      print(f"Imsi simulation summary for {self.run_config['runid']}:")
+
+      print(json.dumps(self.selections, sort_keys=False, indent=2))
+      
+      if detail==1:
+         print(json.dumps(self.run_config, sort_keys=False, indent=2))
+
+      if detail>1:
          print(json.dumps(self._config, sort_keys=False, indent=2))
 
    @property
    def experiment(self):
-      return self._config["selections"]["experiment"]
+      return self.selections["experiment"]
 #   @property
 #   def experiment_config(self):
 #      return self._config["experiments"][self.experiment]
 
    @property
    def model(self):
-      return self._config["selections"]["model"]      
+      return self.selections["model"]  
+
    @property
    def model_config(self):
       return self._config["models"][self.model] 
 
    @property
    def compset(self):
-      return self._config["selections"]["compset"]   
+      return self.selections["compset"]   
+
    @property
    def compset_config(self):
       return self._config["compset_config"][self.compset] 
-
 
    def setup(self, verbose=False):
       """
@@ -626,6 +639,10 @@ def load_simulation():
       raise ValueError("No file .imsi_simulation_state.pkl. Are you in an established imsi simulation directory?")
    
    return pickle.load(open(".imsi_simulation_state.pkl", "rb", -1))
+
+def summarize_run(detail):
+   sim = load_simulation()
+   sim.summary(detail=detail)
 
 def build_run():
    sim = load_simulation()
@@ -972,3 +989,48 @@ def get_date_string():
    
    now = datetime.now() # current date and time
    return now.strftime("%Y-%m-%d %H:%M")            
+
+def set_selections(vars):
+   """Parse key=value pairs of selection given on the command line
+      Try to apply these to the imsi selections for the sim.
+   """
+   values = parse_vars(vars)
+   user_selection_updates = {"selections": values}
+   sim = load_simulation()
+   updated_selections = update(sim.selections, values)
+   sim_update = Simulation(sim.imsi_config_path, sim.run_config, sim.experiment, sim.model)
+   sim_update.setup()
+   
+
+def parse_var(s):
+    """
+    Parse a key, value pair, separated by '='
+    That's the reverse of ShellArgs.
+
+    On the command line (argparse) a declaration will typically look like:
+        foo=hello
+    or
+        foo="hello world"
+    Courtesy https://stackoverflow.com/questions/27146262/create-variable-key-value-pairs-with-argparse-python
+    """
+    items = s.split('=')
+    key = items[0].strip() # we remove blanks around keys, as is logical
+    if len(items) > 1:
+        # rejoin the rest:
+        value = '='.join(items[1:])
+    return (key, value)
+
+
+def parse_vars(items):
+    """
+    Parse a series of key-value pairs and return a dictionary
+    Courtesy https://stackoverflow.com/questions/27146262/create-variable-key-value-pairs-with-argparse-python
+
+    """
+    d = {}
+
+    if items:
+        for item in items:
+            key, value = parse_var(item)
+            d[key] = value
+    return d
