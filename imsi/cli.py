@@ -17,15 +17,15 @@ def main():
     setup.add_argument('--ver', default='develop_canesm', help='Version of the code to clone (commit, branch, tag...')
     setup.add_argument('--exp', default='cmip6-piControl', help='The experiment to run, contained under experiments directory in CanESM/CONFIG')
     setup.add_argument('--model', required=True, default='', help='Optional. The model run, contained under model in CanESM/CONFIG. Can be changed later.')
-    setup.add_argument('--fetch_method', default='clone', help='Optionally specify "link" or "copy" to softlink or copy the code from disk instead of cloning')
+    setup.add_argument('--fetch_method', default='clone', help='Defaults to "clone". Optionally specify "link" or "copy" to softlink or copy the code from disk instead of cloning')
 
     config = subparsers.add_parser('config', help='Configure a simulation')
-    update = subparsers.add_parser('update', help='Update the simulation configuration with user json input')
+    update = subparsers.add_parser('update', help='Reload the repository based imsi configuration and update the simulation configuration')
     build = subparsers.add_parser('build', help='Build a simulation')
     submit = subparsers.add_parser('submit', help='Submit a simulation to run')
 
     list = subparsers.add_parser('list', help='List available configuration selections')
-    list.add_argument('-r', '--repo', default=None, help='Model code directory containing imsi-config subdirectory with imsi json configurations')
+    list.add_argument('-r', '--repo', required=False, default=None, help='Model code directory containing imsi-config subdirectory with imsi json configurations')
     list.add_argument('-e', '--experiments', action='store_true', required=False, help='Supported experiment names')
     list.add_argument('-m', '--models', action='store_true', required=False, help='Supported model names')
     list.add_argument('-p', '--platforms', action='store_true', required=False, help='Supported machine names')
@@ -35,16 +35,12 @@ def main():
     args = parser.parse_args()
 
     if args.command == 'setup':
-        if (args.fetch_method == 'clone'):
-            print(f'Cloning {args.ver} from {args.repo} for {args.runid}')
-        elif (args.fetch_method == 'link'):
-            print(f'Soft linking source from {args.repo} for {args.runid}')    
-        elif (args.fetch_method == 'copy'):
-                print(f'Copying source from {args.repo} for {args.runid}')    
+        if (args.fetch_method != 'clone' and args.fetch_method != "link" and args.fetch_method !="copy"):
+            print('\n\n**ERROR**: --fetch_methods must be one of "clone", "link" or "copy"\n')
+            setup.print_help()
         else:
-            raise ValueError('--fetch_methods must be one of "clone", "link" or "copy"')
-
-        imsi_main.setup_run(args.runid, args.repo, args.ver, args.exp, args.model, args.fetch_method)
+            imsi_main.setup_run(args.runid, args.repo, args.ver, args.exp, args.model, args.fetch_method)
+            
     
     if args.command == 'config':
         imsi_main.config_run()
@@ -64,7 +60,12 @@ def main():
 
     if args.command == 'list':
         print("IMSI list")
-        imsi_main.list_choices(args.repo, args.experiments, args.models, args.platforms, args.compilers, args.options)  
+        if not (args.experiments or args.models or args.platforms or args.compilers or args.options):
+            print("\n**ERROR: You must select at least one category to list:** \n")
+            list.print_help()
+        else:
+            imsi_main.list_choices(args.repo, args.experiments, args.models, args.platforms, args.compilers, args.options)  
+
 
 
 if __name__ == "__main__":

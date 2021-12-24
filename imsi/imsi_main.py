@@ -13,6 +13,8 @@ import shutil
 import subprocess
 import sqlite3
 import pickle
+import sys
+from datetime import datetime
 
 # Below are local modules
 from imsi import git_tools
@@ -167,7 +169,8 @@ class Configuration:
 
       with open(f'computational_environment', 'w') as f: 
          f.write("# Imsi created model environment file for compiling and running\n")
-         f.write(f"# Created for {self.machine} on date") 
+         datestr = get_date_string()
+         f.write(f"# Created for {self.machine} on date: {datestr}") 
          f.write("\n\n# Module definitions\n")
 
          # The below code combines the module actions under "all" with those under the specific 
@@ -223,7 +226,8 @@ class Configuration:
       compiler_config =  self.compiler_config
       with open(f'compilation_template', 'w') as f: #_{self.machine}_{self.compiler}
          f.write("# Imsi created model environment file for compilation\n")
-         f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date") 
+         datestr = get_date_string()
+         f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date: {datestr}") 
          f.write("\n\n#Compiler flag options\n")
          for language, lang_config in compiler_config.items():
             f.write(f'\n\n#{language} options\n')
@@ -295,8 +299,6 @@ class Simulation(Configuration):
       return config
             
    def set_compset(self, selected_experiment, selected_model=None):
-      print('SET_COMPSET:', selected_experiment)
-
       # First parse inheritance on the selected experiment.
       experiment = parse_config_inheritance(self.database['experiments'], selected_experiment)
       self._config["experiments"] = {selected_experiment : experiment}
@@ -355,13 +357,18 @@ class Simulation(Configuration):
       return self._config["compset_config"][self.compset] 
 
 
-   def setup(self):
+   def setup(self, verbose=False):
       """
       Does the setup of a simulations config directory
 
-      Should be merged with the setup_run function in the cli
       """
       run_config_dir = os.path.join(self.run_config['work_dir'], "config")
+      
+      if os.path.exists(run_config_dir):
+         print(f"**WARNING**: config dir exists, overwritting at {run_config_dir}")
+         shutil.rmtree(run_config_dir)
+
+      os.mkdir(run_config_dir)
       os.chdir(run_config_dir)
       
       # Output the computational_environment file
@@ -388,7 +395,8 @@ class Simulation(Configuration):
       # Extract and update required files on a component by component basis
       for component, component_config in self.compset_config['components'].items():
           os.chdir(run_config_dir)
-          print(f'Configuring {component}')
+          if verbose:
+            print(f'Configuring {component}')
           os.mkdir(component)
           os.chdir(component)
           if component_config:
@@ -406,7 +414,8 @@ class Simulation(Configuration):
              os.mkdir('namelists')   
              for k,v in component_config['namelists'].items():
                 if v:
-                  print(f"Updating namelist: {k}")
+                  if verbose: 
+                     print(f"Updating namelist: {k}")
                   # Reads, update and write out namelist 
                   #nml = nml_tools.nml_read(os.path.join(component_config_path, k))
                   #nml = update(nml, v)
@@ -470,7 +479,8 @@ class Simulation(Configuration):
       shell_config =  self.shell_config
       with open(f'shell_parameters', 'w') as f: #_{self.machine}_{self.compiler}
          f.write("# Imsi created shell environment file\n")
-         f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date\n") 
+         datestr = get_date_string()
+         f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date: {datestr}\n") 
 
          for k,v in shell_config.items():
             f.write(f'export {k}={v}\n')
@@ -514,7 +524,9 @@ class Simulation(Configuration):
             f.write(f"{directive_prefix} {directive}\n")
 
          f.write("# Imsi created shell environment file\n")
-         f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} for scheduler {self.machine_config['batch_commands']['scheduler']} on date\n\n") 
+         datestr = get_date_string()
+         f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} for scheduler \
+                  {self.machine_config['batch_commands']['scheduler']} on date: {datestr}\n\n") 
 
          # source requirements
          f.write(f"source {self.run_config['work_dir']}/config/shell_parameters\n")
@@ -555,6 +567,16 @@ class Simulation(Configuration):
 
       # The below brings in input files first the list of dynamic files to acces
       # and second static files, such as executables and namelists from the config directory
+      # It's not clear creating the run-dir is good, since it duplicates some things in the
+      # config dir, and could lead to divergence. But, the files must be optioned at some point.
+      # Perhaps consider a "create_run_dir" function that is called within the sequencing?
+
+      if os.path.exists(self.run_config['run_dir']):
+         print(f"**WARNING run directory exists, replacing at {self.run_config['run_dir']}")
+         shutil.rmtree(self.run_config['run_dir'])
+
+      os.mkdir(self.run_config['run_dir'])   
+
       input_file_path = os.path.join(self.run_config['work_dir'], "config", "input_files")
       shutil.copy(input_file_path, self.run_config['run_dir'])
 
@@ -625,12 +647,11 @@ def update_run():
    Reads json file from directory and applies it to the imsi state.
    It does not currently apply it to namelists etc. Calling imsi config will do that.
    """
+
    sim = load_simulation()
-   json_update = sim.load_configuration()
-   # Should be updated to figure out WHERE the changes are, not just apply them verbatim.
-   updated_config = update(sim._config, json_update, verbose=True)
-   sim._config = updated_config
-   sim.write_state()
+   sim_update = Simulation(sim.imsi_config_path, sim.run_config, sim.experiment, sim.model)
+   sim_update.setup()
+   print(f"\nIMSI simulation update complete.\n")
 
 # These are helper functions that could possibly be moved into a utils module
 # or they could be class based methods.
@@ -733,6 +754,20 @@ def flatten(d, parent_key='', sep='_'):
             items.append((new_key, v))
     return dict(items)
 
+def delete_or_abort(path):
+   """Asks a user for input to abort or delete and replace an existing directory.
+   """
+   choice = input(f'{path} already exists: Abort (a) or replace (r)?')
+   if choice == "a":
+      print( "Exiting")
+      exit()
+   elif choice == "r":
+      print(f"Deleting {path}")
+      shutil.rmtree(path)
+   else:
+      print("Invalid input! Choices are 'a' or 'r'")
+      delete_or_abort(path)
+
 def setup_run(runid, repo, ver, exp, model, fetch_method):
     '''
     
@@ -766,28 +801,40 @@ def setup_run(runid, repo, ver, exp, model, fetch_method):
     # separate the source from the working directory.
 
     if os.path.exists(runid):  
-        raise NameError(f'The directory {runid} already exists')
+        print(f'\n\n**WARNING**: The directory {runid} already exists.')
+        delete_or_abort(runid)
     os.mkdir(runid)
     os.chdir(runid)
+
+    # Write the setup log:
+    with open(".imsi-setup.log", "a") as f:
+       datestr = get_date_string()
+       f.write(f"IMSI setup for {runid} on {datestr}\n\n")
+       f.write(' '.join(sys.argv))
+       f.write("\n---\n\n")
+
     cwd = os.getcwd()
 
     # Clone, soft link or copy the source code
+    # ** name 'canesm' is hard used for sourcedir, but could/should be relaxed? (source?)
+    #    imsi should not really be specific to canesm**
     if fetch_method == 'clone':
+       print(f'Cloning {ver} from {repo} for {runid}')
        git_tools.recursive_clone(repo, "canesm", ver)
     elif fetch_method == 'link':
+       print(f'Soft linking source from {repo} for {runid}')
        os.symlink(repo, "canesm")
     elif fetch_method == 'copy':
+       print(f'Copying source from {repo} for {runid}')
        shutil.copytree(repo, "./canesm", symlinks=True, ignore_dangling_symlinks=True)
 
-    os.chdir("canesm")
-    src_dir = os.getcwd()
+    src_dir = os.path.join(cwd, "canesm")
+    imsi_config_path = os.path.join(src_dir, 'imsi-config') # needs to be generalized.
+    if not os.path.exists(imsi_config_path):
+       raise ValueError("\n\n **ERROR**: 'imsi-config' directory not found at the top repo level, but is required. Is this a valid imsi configured code base?")
+
     
     os.chdir(cwd)
-
-    os.mkdir('run')
-    os.mkdir('config')
-    os.chdir('config')
-    imsi_config_path = os.path.join(cwd, "canesm", 'CONFIG/imsi-config') # needs to be generalized.
 
     run_config = {
        "runid" : runid,
@@ -800,6 +847,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method):
 
     sim = Simulation(imsi_config_path, run_config, exp, model)
     sim.setup()
+    print(f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n")
 
 def get_input_paths(filename, databases, file_version=None):
    """
@@ -888,7 +936,20 @@ def list_choices(repo, experiments, models, platforms, compilers, options):
    """List of supported elements in an imsi database, for example names of supported
        experiments, models, machines, compilers.
    """
-   con = Configuration(repo)
+   con = None
+
+   # Users can provide a path to a imsi config anywhere on disk to parse
+   # Or, we can try and load a local imsi state if it exists.
+   if not repo:
+      if os.path.exists(".imsi_simulation_state.pkl"):
+         con = load_simulation()
+   else:
+      if os.path.exists(repo):
+         con = Configuration(repo)
+   if not con:   
+      raise ValueError("Imsi list: You must specify a valid path to an imsi config directory (repo) or be within an imsi configured directory.")
+   
+   print(f"Options relating to imsi-config at {con.imsi_config_path}")
    print('\n')
    if experiments:
       print("Supported experiments:", ' '.join(con.database['experiments'].keys()), "\n")
@@ -905,9 +966,9 @@ def list_choices(repo, experiments, models, platforms, compilers, options):
             print(k,":")
             for sk in con.database['model_options'][k]['options']:
                print('\t', sk)
-            
-def get_all_keys(d):
-    for key, value in d.items():
-        yield key
-        if isinstance(value, dict):
-            yield from get_all_keys(value)
+
+def get_date_string():
+   """Return a datestring of now time"""
+   
+   now = datetime.now() # current date and time
+   return now.strftime("%Y-%m-%d %H:%M")            
