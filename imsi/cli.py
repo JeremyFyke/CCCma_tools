@@ -36,8 +36,9 @@ def main():
     summary.add_argument('-d', '--detail', required=False, default=0, type=int, help='Integer level of detail for summary (1-3)')
 
     set = subparsers.add_parser('set', help='Set an imsi selection in the simulation configuration')
-    # See https://stackoverflow.com/questions/27146262/create-variable-key-value-pairs-with-argparse-python
-    set.add_argument('vars', metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE pairs to apply to the imsi simulation configuration")
+    set.add_argument('-f', '--file', required=False, help="The name of a json file containing the imsi selections.")
+    set.add_argument('-s', '--selections', required=False, metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE selection pairs to apply to the imsi simulation configuration")
+    set.add_argument('-o', '--options', required=False, metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE optin pairs to apply to the imsi simulation configuration")
 
     args = parser.parse_args()
 
@@ -79,7 +80,7 @@ def main():
     
     if args.command == 'set':
         print("IMSI set")
-        imsi_main.set_selections(args.vars)
+        imsi_main.set_selections(args.file, args.selections, args.options)
 
     if not args.command:
         parser.print_help()

@@ -23,9 +23,6 @@ from imsi import nml_tools
 """
 TODO:
 
-- make machine config act more like compiler config
-   + In general try to make sure there is a universal method and approach of inheritance / updating
-- Generalize the submission scripting and specification of resources
 - Make the shell parameters file less arbitrary
 - Updating of cpp keys including NEMO fcm files 
 
@@ -34,25 +31,28 @@ TODO:
 - check compiler flags for bit identity
 - allow compiler flags to be set by component
 
-- test abrupt-4xCO2 experiment
-- Configure historical and amip experiments
+- Supported experiments
+   - test abrupt-4xCO2 experiment
+   - Configure historical and amip experiments
 
-- setting of things like number of nodes ; and other sequencing options.
+- Consistency:
+   - Make subcomponent names in canesm imsi config structure match those used in the imsi jsons (i.e. use CanAM not atm)
+   - make machine config act more like compiler config
+      - In general try to make sure there is a universal method and approach of inheritance / updating
 
-- Make subcomponent names in canesm imsi config structure match those used in the imsi jsons (i.e. use CanAM not atm)
+- machine / run / scheduling commands
+   - Generalize the submission scripting and specification of resources
+   - Move model run command to model from machine config. In machine config include some other info like cpuspernode.
+      - Note this is difficult because there is a cross dependency between model and machine
 
-- Move model run command to model from machine config. In machine config include some other info like cpuspernode.
-- Create some functionality that supports generating both pbs and slurm scripts.
-
-- Add functionality to print specific configs from the CLI. Introduce functionality to show and select/apply options.
-- Add functionality to modify things after initial setup.
+- Options and selections
+   - Add functionality to print specific configs from the CLI. Introduce functionality to show and select/apply options (see list and set).
+   - Add functionality to modify things after initial setup (see: set & update)
+   - Need diagnostic and sequencing options.
 
 Introduce utils to achieve some tasks, possibly including tools to:
-
-- Be able to adjust counters (?) for namelist inputs
-- Retrieve input files
-
-
+   - Be able to adjust counters (?) for namelist inputs
+   - Retrieve input files
 
 """
 class Configuration:
@@ -60,34 +60,46 @@ class Configuration:
    This is the top level class that creates an imsi database of all config info
    and gets the machine setup.
    """
-   def __init__(self, imsi_config_path):
+   def __init__(self, imsi_config_path, selected_machine=None, selected_compiler=None):
       self.imsi_config_path = imsi_config_path
       self.database = combine_configs(imsi_config_path)
 
-      self._config = {"selections":{}}
+      self._config = {"selections":{}, "options": self.database['model_options']}
 
-      self.set_machine_config()
-      self.set_compiler_config()
+      self.set_machine_config(selected_machine)
+      self.set_compiler_config(selected_compiler)
       self.set_user_config()
 
-   def set_machine_config(self):
-      """Determine the machine from the hostname
-
+   def set_machine_config(self, selected_machine):
+      """
+      Set the machine based on user input, or
+      determine the machine from the hostname.
       """ 
-      host = os.environ['HOSTNAME']
-      if not host:
-         raise ValueError('Could not determine the hostname')
-
       machine_configs = self.database['machines']
       selected_machine_config = {}
-      for k,v in machine_configs.items():
-          result = re.search(v['nodename_regex'], host)
-          if result:
-             selected_machine_config = parse_config_inheritance(machine_configs, k)
-             break
-      if not selected_machine_config:
-         raise NameError(f'Could not find any imsi-supportd machine matching hostname {host}')
+      
+      if selected_machine:
+         if selected_machine not in machine_configs.keys():
+            raise NameError(f'Could not find any imsi-supportd machine matching name {selected_machine}')
+      else:
+         host = os.environ['HOSTNAME']
+         if not host:
+            raise ValueError('Could not determine the hostname')
 
+         for k,v in machine_configs.items():
+             result = re.search(v['nodename_regex'], host) # Could this be an if in .x.keys?
+             if result:
+                selected_machine = k
+                break
+         if not selected_machine:
+            raise NameError(f'Could not find any imsi-supported machine matching hostname {host}')
+
+      # It might be worth extending the above to make a warning if "selected_machine" is different
+      # from the actual machine that you are on.
+      selected_machine_config = parse_config_inheritance(machine_configs, selected_machine)
+      self.selections["machine"] = selected_machine
+
+      # Configure some scheduler related defaults. Could/should be in its own json.
       scheduler = selected_machine_config["batch_commands"]["scheduler"]
       if scheduler == "pbs":
          selected_machine_config["batch_commands"]["directive_prefix"] = "#PBS"
@@ -98,8 +110,8 @@ class Configuration:
       else:
          raise ValueError(f"Scheduler {scheduler} for machine {self.machine} is not supported. Only slurm and pbs are supported at this time.") 
 
-      self.selections["machine"] = k
-      self._config["machines"] = OrderedDict({k: selected_machine_config})
+      # Apply the final config
+      self._config["machines"] = OrderedDict({self.machine: selected_machine_config})
 
    # This is the getter for machine config.
    @property
@@ -114,13 +126,24 @@ class Configuration:
    def selections(self):
       return self._config["selections"]
 
-   def set_compiler_config(self):
+   @property
+   def options(self):
+      return self._config["options"]
+
+   def set_compiler_config(self, selected_compiler):
       """
       Set compiler options, allowing machine specific additions or overwrites.
       """
       # This first step finds the right compiler config, and applies top-level
       # machine specific overwrites.
-      self.selections["compiler"] = self.machine_config['compilers'][0]
+      if selected_compiler:
+         if selected_compiler in self.machine_config['compilers']:
+               self.selections["compiler"] = selected_compiler
+         else:
+            raise NameError(f'Could not find any imsi-supportd compiler matching name {selected_compiler} for machine {self.machine}')
+      else:
+         # Use the first one in the list as the default
+         self.selections["compiler"] = self.machine_config['compilers'][0]
 
       compiler_configs = self.database['compilers']
       compiler_config = compiler_configs[self.compiler]
@@ -269,8 +292,10 @@ class Simulation(Configuration):
    This class inherits from a given Configuration, and adds to it details about a given experiment
    and model to define a unique simulation.
    """
-   def __init__(self, imsi_config_path, run_config, selected_experiment, selected_model=None):
-      super().__init__(imsi_config_path)
+   def __init__(self, imsi_config_path, run_config, selected_experiment, selected_model=None,
+                selected_machine=None, selected_compiler=None, options=None):
+      print('Sim:', selected_machine, selected_compiler)
+      super().__init__(imsi_config_path, selected_machine, selected_compiler)
       self._config["run_config"] = run_config
       self.set_compset(selected_experiment, selected_model=selected_model)
 
@@ -418,7 +443,6 @@ class Simulation(Configuration):
              for k,v in component_config['cpp_defs'].items():
                 if v:
                   # Using update preserves comments in lines not altered.
-                  print("cpp update", component,k,v)
                   cpp_update(os.path.join(component_config_path, k), os.path.join('compilation', os.path.basename(k)), v)
                 else:
                   # Just straight copy them
@@ -627,6 +651,35 @@ class Simulation(Configuration):
       cmd = self.machine_config["batch_commands"]["submission_command"]
       subprocess.run([cmd, f"imsi-submission-{self.run_config['runid']}.sh"])   
 
+   def apply_options(self, selected_options):
+      """
+      Take a set of options or 'patches' and apply them to the simulation configuration.
+      
+      Input:
+
+      selected_options : dict
+         k-v pairs of option name and selection
+      """
+      all_options = self.options
+      # Check first the option is valid
+      for option, selection in selected_options.items():
+         if option in all_options.keys():
+            if selection in all_options[option]['options'].keys():
+               target_config = all_options[option]['config']
+               target_values = all_options[option]['options'][selection]
+               # Set the options in the simulations internal state
+               this_config = getattr(self, target_config)
+               update(this_config, target_values)
+               print(f"Updated {option} with {selection}")
+            else:
+               raise ValueError(f"\n**ERROR**: there is no valid selection {selection} under the option named {option}. " +
+                                  f"Available selections are {list(all_options[option]['options'].keys())}")
+         else:
+            raise ValueError(f"\n**ERROR**: there is no option named {option}. Available options are {list(all_options.keys())}")
+         
+      # Apply all these options in the configuration on disk
+      self.setup()
+
 class Ensemble(Configuration):
    """
    This is a placeholder class to collect up multiple simulations into an ensemble.
@@ -669,6 +722,37 @@ def update_run():
    sim_update = Simulation(sim.imsi_config_path, sim.run_config, sim.experiment, sim.model)
    sim_update.setup()
    print(f"\nIMSI simulation update complete.\n")
+
+def set_selections(parm_file, selections, options):
+   """Parse key=value pairs of selection given on the command line
+      Try to apply these to the imsi selections for the sim.
+   """
+   # get existing simulation config
+   sim = load_simulation()
+
+   # parse file / parameter updates
+   updated_selections = sim.selections
+
+   if parm_file:
+      file_values = load_json(parm_file)   
+      # This is updating the ._config dict in place
+      updated_selections = update(updated_selections, file_values)
+   if selections:
+      values = parse_vars(selections)
+      # This is updating the ._config dict in place
+      updated_selections = update(updated_selections, values)
+
+
+   #Create a new simulation that we imbue with these properties
+   sim_update = Simulation(sim.imsi_config_path, sim.run_config, sim.experiment, selected_model=sim.model,
+                           selected_machine=sim.machine, selected_compiler=sim.compiler, options=None)
+   
+   # consider whether this should be a separate apply or update step.
+   sim_update.setup()
+
+   if options:
+      values = parse_vars(options)
+      sim.apply_options(values)
 
 # These are helper functions that could possibly be moved into a utils module
 # or they could be class based methods.
@@ -911,7 +995,7 @@ def get_input_paths(filename, databases, file_version=None):
 
    return result[0][0]
 
-def cpp_update(cpp_input_file, cpp_output_file, cpp_changes): 
+def cpp_update(cpp_input_file, cpp_output_file, cpp_changes, verbose=False): 
    """
    An interface function to update cpp keys.
 
@@ -936,7 +1020,8 @@ def cpp_update(cpp_input_file, cpp_output_file, cpp_changes):
          lineout = line
          if ('replace' in cpp_changes.keys()):
             for k, v in cpp_changes['replace'].items():
-               print(f'in CPP replacing {k} {v}')
+               if verbose:
+                  print(f'in CPP replacing {k} {v}')
 
                # likely too general for fcm files, since
                # multiple keys appear on one line.
@@ -989,17 +1074,6 @@ def get_date_string():
    
    now = datetime.now() # current date and time
    return now.strftime("%Y-%m-%d %H:%M")            
-
-def set_selections(vars):
-   """Parse key=value pairs of selection given on the command line
-      Try to apply these to the imsi selections for the sim.
-   """
-   values = parse_vars(vars)
-   user_selection_updates = {"selections": values}
-   sim = load_simulation()
-   updated_selections = update(sim.selections, values)
-   sim_update = Simulation(sim.imsi_config_path, sim.run_config, sim.experiment, sim.model)
-   sim_update.setup()
    
 
 def parse_var(s):
