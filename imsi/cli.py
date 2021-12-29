@@ -30,7 +30,7 @@ def main():
     list.add_argument('-m', '--models', action='store_true', required=False, help='Supported model names')
     list.add_argument('-p', '--platforms', action='store_true', required=False, help='Supported machine names')
     list.add_argument('-c', '--compilers', action='store_true', required=False, help='Supported compiler names for this machine')
-    list.add_argument('-o', '--options', action='store_true', required=False, help='Available model options')
+    list.add_argument('-o', '--options', nargs='?', default=False, const='no_opt', required=False, help='Available model options')
     
     summary = subparsers.add_parser('summary', help='Print summary of a current imsi simulation configuration')
     summary.add_argument('-d', '--detail', required=False, default=0, type=int, help='Integer level of detail for summary (1-3)')
@@ -80,7 +80,11 @@ def main():
     
     if args.command == 'set':
         print("IMSI set")
-        imsi_main.set_selections(args.file, args.selections, args.options)
+        if  (args.file or args.selections or args.options):
+            imsi_main.set_selections(args.file, args.selections, args.options)
+        else:
+            set.print_help()
+            
 
     if not args.command:
         parser.print_help()

@@ -31,14 +31,18 @@ TODO:
 - check compiler flags for bit identity
 - allow compiler flags to be set by component
 
+- Set a list of output files, and create an output functionality similar to the input file one,
+  but moving files to $OUTPUT_PATH
+
 - Supported experiments
    - test abrupt-4xCO2 experiment
    - Configure historical and amip experiments
 
 - Consistency:
    - Make subcomponent names in canesm imsi config structure match those used in the imsi jsons (i.e. use CanAM not atm)
-   - make machine config act more like compiler config
-      - In general try to make sure there is a universal method and approach of inheritance / updating
+   - Make sure experiments define only experiment necessary fields, whearas more general fields ie. mpi are defined at the model level.
+   - In general try to make sure there is a universal method and approach of inheritance / updating
+      - specifically make machine config act more like compiler config
 
 - machine / run / scheduling commands
    - Generalize the submission scripting and specification of resources
@@ -64,7 +68,7 @@ class Configuration:
       self.imsi_config_path = imsi_config_path
       self.database = combine_configs(imsi_config_path)
 
-      self._config = {"selections":{}, "options": self.database['model_options']}
+      self._config = {"selections":{}, "options": {}}
 
       self.set_machine_config(selected_machine)
       self.set_compiler_config(selected_compiler)
@@ -294,10 +298,11 @@ class Simulation(Configuration):
    """
    def __init__(self, imsi_config_path, run_config, selected_experiment, selected_model=None,
                 selected_machine=None, selected_compiler=None, options=None):
-      print('Sim:', selected_machine, selected_compiler)
+
       super().__init__(imsi_config_path, selected_machine, selected_compiler)
       self._config["run_config"] = run_config
       self.set_compset(selected_experiment, selected_model=selected_model)
+      print(self.options)
 
    @property
    def run_config(self):
@@ -365,6 +370,7 @@ class Simulation(Configuration):
       print(f"Imsi simulation summary for {self.run_config['runid']}:")
 
       print(json.dumps(self.selections, sort_keys=False, indent=2))
+      print(json.dumps(self.options, sort_keys=False, indent=2))
       
       if detail==1:
          print(json.dumps(self.run_config, sort_keys=False, indent=2))
@@ -660,13 +666,15 @@ class Simulation(Configuration):
       selected_options : dict
          k-v pairs of option name and selection
       """
-      all_options = self.options
+      all_options = self.database['model_options']
       # Check first the option is valid
       for option, selection in selected_options.items():
          if option in all_options.keys():
             if selection in all_options[option]['options'].keys():
                target_config = all_options[option]['config']
                target_values = all_options[option]['options'][selection]
+               # Add to list of applied options
+               self.options[option] = selection
                # Set the options in the simulations internal state
                this_config = getattr(self, target_config)
                update(this_config, target_values)
@@ -717,7 +725,6 @@ def update_run():
    Reads json file from directory and applies it to the imsi state.
    It does not currently apply it to namelists etc. Calling imsi config will do that.
    """
-
    sim = load_simulation()
    sim_update = Simulation(sim.imsi_config_path, sim.run_config, sim.experiment, sim.model)
    sim_update.setup()
@@ -1062,12 +1069,19 @@ def list_choices(repo, experiments, models, platforms, compilers, options):
    if compilers:
       print("Supported compilers:", ' '.join(con.database['compilers'].keys()), "\n")
    if options:
-      print("Available options:")
-      if con.database['model_options']:
-         for k in con.database['model_options'].keys():
-            print(k,":")
-            for sk in con.database['model_options'][k]['options']:
-               print('\t', sk)
+      if options == 'no_opt':
+         print("Available options:", options)
+         if con.database['model_options']:
+            for k in con.database['model_options'].keys():
+               print(k,":")
+               for sk in con.database['model_options'][k]['options']:
+                  print('\t', sk)
+      else:
+         if con.database['model_options']:
+            if options in con.database['model_options'].keys():
+               print(con.database['model_options'][options]['config'], ":")
+               print(json.dumps(con.database['model_options'][options]['options'], sort_keys=False, indent=2))
+
 
 def get_date_string():
    """Return a datestring of now time"""
