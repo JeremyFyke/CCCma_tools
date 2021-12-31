@@ -23,40 +23,60 @@ from imsi import nml_tools
 """
 TODO:
 
-- Make the shell parameters file less arbitrary
-- Updating of cpp keys including NEMO fcm files 
+- Simplify the run script in CanESM. In the imsi submission job, tack on additional known tasks, such as packing and saving.
 
-- Handling local specifications of files, e.g. restarts and also locally defined forcing files
+- Options and selections
+   - Add functionality to print specific configs from the CLI. Introduce functionality to show and select/apply options (see list and set).
+   - Add functionality to modify things after initial setup (see: set & update)
+   - Need diagnostic and sequencing options.
+   - Handling local specifications of files, e.g. restarts and also locally defined forcing files
 
-- check compiler flags for bit identity
-- allow compiler flags to be set by component
+- Structural / core coding issues
+   - How set use "internal" imsi variables in configuration?
+      - e.g. setting "cn_exp" in namelist to "$runid".
 
-- Set a list of output files, and create an output functionality similar to the input file one,
-  but moving files to $OUTPUT_PATH
+      for k in imsi_main.flatten(vars(sim), sep='/').keys():
+        ...:     if 'shell' in k:
+        ...:         print(k) 
 
-- Supported experiments
+   - Maybe try to come up with a way to "apply" a defined shell function to some kind of imsi list
+      - e.g. - packing of files into directories.
+             - "save" of input_files
+
+- Supported experiments / tests
    - test abrupt-4xCO2 experiment
    - Configure historical and amip experiments
+   - check compiler flags for bit identity
+
+- Testing
+   - non existant but required
+   - possibly use json schema to verify that a models imsi config files are valid.
+   - Try to derive other tests at the unit level as far as possible.
 
 - Consistency:
    - Make subcomponent names in canesm imsi config structure match those used in the imsi jsons (i.e. use CanAM not atm)
    - Make sure experiments define only experiment necessary fields, whearas more general fields ie. mpi are defined at the model level.
    - In general try to make sure there is a universal method and approach of inheritance / updating
       - specifically make machine config act more like compiler config
+      - Make the shell parameters file less arbitrary
 
 - machine / run / scheduling commands
-   - Generalize the submission scripting and specification of resources
+   - Generalize the submission scripting and specification of resources (partly done for slurm and pbs but can be improved)
    - Move model run command to model from machine config. In machine config include some other info like cpuspernode.
       - Note this is difficult because there is a cross dependency between model and machine
 
-- Options and selections
-   - Add functionality to print specific configs from the CLI. Introduce functionality to show and select/apply options (see list and set).
-   - Add functionality to modify things after initial setup (see: set & update)
-   - Need diagnostic and sequencing options.
 
 Introduce utils to achieve some tasks, possibly including tools to:
    - Be able to adjust counters (?) for namelist inputs
-   - Retrieve input files
+   - Retrieve input files (see: get_input_paths and also processing of input_files)
+   - list queues (see: qstat)
+
+CLEANUP / smaller items:
+
+- Updating of cpp keys including NEMO fcm files 
+
+- allow compiler flags to be set by component
+   - Doesn't just using the existing FFLAG options allow this?
 
 """
 class Configuration:
@@ -104,6 +124,7 @@ class Configuration:
       self.selections["machine"] = selected_machine
 
       # Configure some scheduler related defaults. Could/should be in its own json.
+      # Also, likely this should all be in scheduler_tools.py
       scheduler = selected_machine_config["batch_commands"]["scheduler"]
       if scheduler == "pbs":
          selected_machine_config["batch_commands"]["directive_prefix"] = "#PBS"
@@ -322,7 +343,8 @@ class Simulation(Configuration):
           json.dump(self._config, statefile, sort_keys=False, indent=2)
 
 # This reads a json file for an imsi configuration into the object config dictionary, 
-# that fully defines all properties of the object. This exists to enable users to
+# that fully defines all properties of the object. This exists to enable users to query
+# options.
    def load_configuration(self):
       runid=self.run_config["runid"]
       imsi_state_config_file = os.path.join("./", f'imsi_configuration_{runid}.json')
@@ -333,6 +355,19 @@ class Simulation(Configuration):
       return config
             
    def set_compset(self, selected_experiment, selected_model=None):
+      """
+      A compset represents a blend together of an experiment and a model
+      configuration. The experiment configuration takes precedent.
+      """
+      #>>>> HERE BE DRAGONS
+      # Although a compset IS fundamentally what the ultimate configuration
+      # represents, it does not exist upstream in the json configuration. It's existence can be problematic
+      # because its name is not known in the tree reference a priori (hence, no prgramtic
+      # searching/assigning based on it). It might be
+      # better to do away with compsets, and instead just for example update the 
+      # experiment of model. Or perhaps it is OK to have the concept of a compset, but
+      # do away with the unique name from the experiment-model pair.
+      #<<<<
       # First parse inheritance on the selected experiment.
       experiment = parse_config_inheritance(self.database['experiments'], selected_experiment)
       self._config["experiments"] = {selected_experiment : experiment}
@@ -472,7 +507,7 @@ class Simulation(Configuration):
 #             os.mkdir('inputs')
              os.chdir(run_config_dir)
              with open(f'input_files', 'a') as f:
-                f.write(f"# Imsi created input file for run: {self.run_config['runid']} of experiment: {self.experiment}\n")
+                f.write(f"# Imsi created input file for run: {self.run_config['runid']} of experiment: {self.experiment} and component {component}\n")
 
                 if 'input_files' in component_config.keys():
                   for k,v in component_config['input_files'].items():
@@ -482,6 +517,24 @@ class Simulation(Configuration):
                      f.write(f"access {k} {v} \n")
                       #fullpath = get_input_paths(v, databases=[self.machine_config["input_file_database"]])
                       #os.symlink(fullpath, os.path.join("inputs", k))
+
+             # List of files to pack into directories (is this really compliant with the philosophy?)
+             os.chdir(run_config_dir)
+             with open(f'imsi_directory_packing.sh', 'a') as f:
+                f.write(f"# Imsi created directory packing list for run: {self.run_config['runid']} of experiment: {self.experiment}  and component {component}\n")
+
+                if 'directory_packing' in component_config.keys():
+                  for k,v in component_config['directory_packing'].items():
+                     f.write(f'csf_mv_files_to_dir "{v}" "{k}" \n')
+
+             # List of files to save from TMPDIR to a more permanent location (is this really compliant with the philosophy?)
+             os.chdir(run_config_dir)
+             with open(f'imsi_save_output_files.sh', 'a') as f:
+                f.write(f"# Imsi created output files for run: {self.run_config['runid']} of experiment: {self.experiment}  and component {component}\n")
+
+                if 'output_files' in component_config.keys():
+                  for k,v in component_config['output_files'].items():
+                     f.write(f'save {k} {v} \n')
 
       os.chdir(self.run_config['work_dir'])
       self.write_state()
@@ -497,7 +550,7 @@ class Simulation(Configuration):
       downstream shell scripting. However, it is required during development
       with mixed shell-python scripting.      
       """
-      # Contrived to make compile_canesm.sh work. Should be deprecated.
+      # Contrived to make compile_canesm.sh work. Should be replaced with a way to define these elements in a json.
       if not self.run_config:
          run_config ={}
       self.shell_config=OrderedDict({
@@ -553,9 +606,15 @@ class Simulation(Configuration):
             f.write(f"{cmd}\n")
 
    def write_submission_file(self):
-      """Only for testing
+      """
+      Writes a basic submission file (current pbs or slurm),
+      with resubmission logic, relying on config/.simulation.time.state
+      time tracking.
+
+      This is effectively a bootstraped imsi/shell sequencer.
       
-      Should be replaced by scripting in a sequencer most likely.
+      Would maybe be replaced by scripting in a  real sequencer like maestro.
+      However, some of the same principles / setup would apply
       """
 
       directive_prefix = self.machine_config["batch_commands"]["directive_prefix"]
@@ -590,13 +649,16 @@ class Simulation(Configuration):
          f.write(f"source {self.run_config['work_dir']}/config/.simulation.time.state\n")
          
          # Resubmit if necessary
-         f.write('if [ "${IMSI_RESUMBIT}"=TRUE ] ; then\n')
+         f.write('if [ "${IMSI_RESUBMIT}" == "TRUE" ] ; then\n')
          f.write(f"   {submission_command} imsi-submission-{self.run_config['runid']}.sh\n")
-         f.write("fi\n")
+         f.write('fi\n')
 
    def build(self):
       """
-      A largely placeholder compilation function
+      Builds all component executables by calling an upstream script from the 
+      repository.
+
+      Then also deals with some input files, but this is basically unneeded
       """
       os.chdir(self.run_config['work_dir'])
       shutil.copy(os.path.join(self.imsi_config_path,"imsi-tmp-compile.sh"), "imsi-tmp-compile.sh")
@@ -620,17 +682,21 @@ class Simulation(Configuration):
 
       os.mkdir(self.run_config['run_dir'])   
 
-      input_file_path = os.path.join(self.run_config['work_dir'], "config", "input_files")
-      shutil.copy(input_file_path, self.run_config['run_dir'])
-
+      #input_file_path = os.path.join(self.run_config['work_dir'], "config", "input_files")
+      #shutil.copy(input_file_path, self.run_config['run_dir'])
+      #packing_file_path = os.path.join(self.run_config['work_dir'], "config", "directory_packing_list")
+      #shutil.copy(packing_file_path, self.run_config['run_dir'])
+      
       # These are the run commands for the model. Should be constructed programatically from coarser inputs
       shutil.copy(os.path.join(self.run_config['work_dir'], "config", "imsi-model-run.sh"), self.run_config['run_dir'])
 
       for component, component_config in self.compset_config['components'].items():
          print(f'Building {component} inputs')
-         # Instead of having this be prescribed here, should there just be an input
-         # list of sources to copy from? That would be more flexible, and would allow
-         # a kind of smart overwriting.
+         # Probably best to turn this into a "verify_input_files" function, that would also check
+         # actual input files. Then move the actual copying from here to in the submission script
+         # and just shell it. Alternatively there could be python based imsi utilities that could 
+         # be called from shell, e.g. imsi utils get_namelists
+         # What exactly is "gettable" should ideally be defined in a json.
          if component_config:
             #component_input_path = os.path.join(self.run_config['work_dir'], "config", component, "inputs")
             #shutil.copytree(component_input_path, self.run_config['run_dir'], dirs_exist_ok=True)
@@ -648,10 +714,8 @@ class Simulation(Configuration):
 
    def run(self):
       """
-      A largely placeholder function likely to be replaced by a proper sequencer.
-
-      Used here for configurations only.
-
+      Submits the runs batch job to the queue. Could be configured to interface with
+      different sequencers in the future as needed.
       """
       os.chdir(self.run_config['work_dir'])
       cmd = self.machine_config["batch_commands"]["submission_command"]
@@ -692,24 +756,31 @@ class Ensemble(Configuration):
    """
    This is a placeholder class to collect up multiple simulations into an ensemble.
    The order of class inheritance might need to be refactored at this time.
+
+   Ideally this would borrow functionality heavily from the current ensemble tool.
    """
    pass
           
 def load_simulation():
+   """Load the pickle file created at setup time, and which completely defines a simulation object"""
+
    if not os.path.exists(".imsi_simulation_state.pkl"):
       raise ValueError("No file .imsi_simulation_state.pkl. Are you in an established imsi simulation directory?")
    
    return pickle.load(open(".imsi_simulation_state.pkl", "rb", -1))
 
 def summarize_run(detail):
+   """ Print basic output about a simulation"""
    sim = load_simulation()
    sim.summary(detail=detail)
 
 def build_run():
+   """Call the compilation function"""
    sim = load_simulation()
    sim.build()  
 
 def submit_run():
+   """Instantiate the simulation object and submit job to queue"""
    sim = load_simulation()
    sim.run()
 
@@ -722,8 +793,11 @@ def config_run():
 
 def update_run():
    """
-   Reads json file from directory and applies it to the imsi state.
-   It does not currently apply it to namelists etc. Calling imsi config will do that.
+   This will re-setup the simulation, re-extracting everthing out of
+   the cloned repository to create the config directory. 
+   
+   I.e. if one made changes in the repo after setup, and
+   wanted to apply them, they would call this update function.
    """
    sim = load_simulation()
    sim_update = Simulation(sim.imsi_config_path, sim.run_config, sim.experiment, sim.model)
@@ -782,10 +856,11 @@ def update(d,u, verbose=False):
      u : dict of updates
    Returns
      d : updated dict  
-
-   Based on:
-   https://stackoverflow.com/questions/3232943/update-value-of-a-nested-dictionary-of-varying-depth
    """
+   #Based on:
+   #https://stackoverflow.com/questions/3232943/update-value-of-a-nested-dictionary-of-varying-depth
+   #Note this is the workhorse of all imsi inheritance behaviour.
+
    for k, v in u.items():
       if verbose:
          print(f"Updating {k}={v}")
@@ -957,6 +1032,8 @@ def setup_run(runid, repo, ver, exp, model, fetch_method):
     sim.setup()
     print(f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n")
 
+
+# This should really be in some tools module
 def get_input_paths(filename, databases, file_version=None):
    """
    This is a function to resolve a required input name to a full path to the file.

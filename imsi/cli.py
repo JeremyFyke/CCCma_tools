@@ -5,6 +5,7 @@ import os
 import os.path
 import subprocess
 from imsi import imsi_main
+from imsi import scheduler_tools
 
 def main():
     """Console script for imsi."""
@@ -39,6 +40,10 @@ def main():
     set.add_argument('-f', '--file', required=False, help="The name of a json file containing the imsi selections.")
     set.add_argument('-s', '--selections', required=False, metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE selection pairs to apply to the imsi simulation configuration")
     set.add_argument('-o', '--options', required=False, metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE optin pairs to apply to the imsi simulation configuration")
+
+    qstat = subparsers.add_parser('qstat', help='imsi formatted qstat')
+    qstat.add_argument('-u', '--user', default=None, required=False, help="The name of a user to search queue by.")
+
 
     args = parser.parse_args()
 
@@ -85,6 +90,9 @@ def main():
         else:
             set.print_help()
             
+    if args.command == 'qstat':
+        print("IMSI qstat")
+        scheduler_tools.pbs_q_query(user=args.user)
 
     if not args.command:
         parser.print_help()
