@@ -23,6 +23,8 @@ from imsi import nml_tools
 """
 TODO:
 
+- Deal with restarts more like in the traditional CanESM5 way.
+
 - Simplify the run script in CanESM. In the imsi submission job, tack on additional known tasks, such as packing and saving.
 
 - Options and selections
@@ -43,6 +45,9 @@ TODO:
       - e.g. - packing of files into directories.
              - "save" of input_files
 
+   - Within the CanESM framework, a central issue is defining some kind of global time parameters
+    that are used consistently throughout components. 
+
 - Supported experiments / tests
    - test abrupt-4xCO2 experiment
    - Configure historical and amip experiments
@@ -50,7 +55,8 @@ TODO:
 
 - Testing
    - non existant but required
-   - possibly use json schema to verify that a models imsi config files are valid.
+   - possibly use json schema to verify that a models imsi config files are valid (https://json-schema.org/)
+   - ** SCHEMA can also be used for documentation of the fields. This is VITAL**
    - Try to derive other tests at the unit level as far as possible.
 
 - Consistency:
@@ -495,6 +501,7 @@ class Simulation(Configuration):
                       # Just straight copy them
                       shutil.copyfile(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)))
 
+        # THE WRITING BELOW IS NOT DRY. COULD BE CONDENSED. 
         # This creates a shell script to get this namelist/exe and input files. It could be its own function.
         os.chdir(run_config_dir)
         with open(f'imsi_get_input_files.sh', 'a') as input_f:
@@ -649,9 +656,9 @@ class Simulation(Configuration):
             f.write("cd $IMSI_SCRATCH\n")
             f.write("\n")   
             # Obtain inputs, as dictated per input_files
-            f.write(f'# Obtaining inputs \n')
-            f.write("export YEAR=$CURRENT_YEAR\n") # should not be necessary - make consistent use of time info everywhere!!!!
-            f.write(f"source {self.run_config['work_dir']}/config/imsi_get_input_files.sh\n\n") 
+            #f.write(f'# Obtaining inputs \n')
+            #f.write("export YEAR=$CURRENT_YEAR\n") # should not be necessary - make consistent use of time info everywhere!!!!
+            #f.write(f"source {self.run_config['work_dir']}/config/imsi_get_input_files.sh\n\n") 
             # Run the logic script provided by for the model
             f.write(f"source {self.run_config['work_dir']}/config/{self.model_config['model_run_script']}\n\n") 
             # Go back to the run directory
