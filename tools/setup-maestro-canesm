@@ -22,8 +22,6 @@ function usage(){
 function parse_arguments(){
     # Define defaults
     canesm_repo="git@gitlab.science.gc.ca:rcs001/CanESM5.git"
-    maestro_repo="git@gitlab.science.gc.ca:rcs001/canesm_maestro_suite.git"
-    maestro_ver="dev-maestro-suite"
 
     # Flags
     while getopts h opt; do
@@ -60,13 +58,10 @@ function parse_arguments(){
     return 0
 }
 
-function get_source_repos(){  
+function get_canesm_repo(){  
     temp_maestro_clone_location=tmp_${canesm_runid}_maestro_clone_$$
-    temp_canesm_clone_location=tmp_${canesm_runid}_canesm_clone_$$
     git clone --recursive $canesm_repo $temp_canesm_clone_location
-    git clone $maestro_repo $temp_maestro_clone_location
     (cd $temp_canesm_clone_location; git checkout --recurse-submodules $canesm_ver; git submodule update --recursive --init --checkout)
-    (cd $temp_maestro_clone_location; git checkout $maestro_ver)
     return 0
 }
 
@@ -79,6 +74,6 @@ function version_controlled_setup(){
 # Main Program
 #~~~~~~~~~~~~~~
 parse_arguments $@
-get_source_repos
+get_canesm_repo
 version_controlled_setup
 

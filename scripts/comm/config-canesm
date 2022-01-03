@@ -617,6 +617,7 @@ function create_data_dirs(){
     # Question/Notes:
     #   - is -m 1755 needed in the creation of $RUNPATH?
     #   - I'm avoiding creating the link from the "alternate" front end
+    #   - TODO: need to think how this will work on external systems
     local remote_command
     local remote_env_setup_command
     local remote_make_dir_command
@@ -775,12 +776,24 @@ echo ""
 if [[ "$CONFIG" == "ESM" || "$CONFIG" == "AMIP" ]]; then
     generate_cpp_files $cppdefs_file $cppdefs_diag namelists/modl.dat
 fi
-
 popd >> /dev/null
 
-# create data storage directories
-source ${WRK_DIR}/config/${compute_system}.compute_system.cfg
-create_data_dirs
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Setup/Configure additional infrastructure
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# internal system consideration
+# TODO: think on this further, its possible we can generalize this and make it more 
+#   reliant on config files
+if [[ $PLATFORM == "eccc-xc50" ]]; then
+    # create data storage directories
+    source ${WRK_DIR}/config/${compute_system}.compute_system.cfg
+    create_data_dirs
 
-# set maestro resources
-set_maestro_resources
+    # set maestro resources
+    set_maestro_resources
+fi
+
+# if desired, setup conversion tables (netcdf conversion)
+if (( with_netcdf_conv == 1 )); then
+    pop_nc_tables config=${WRK_DIR}/config/canesm-shell-params.sh srcdir=$CCRNSRC
+fi

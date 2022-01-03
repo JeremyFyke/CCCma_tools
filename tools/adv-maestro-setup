@@ -5,43 +5,94 @@ set -e
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Define assumed setup params
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-canesm_clone_location_template="/home/ords/crd/ccrn/$(whoami)/RUNID/CanESM"
-maestro_clone_location_template="/home/ords/crd/ccrn/$(whoami)/RUNID/maestro-suite"
+source_repo_location_template="/home/ords/crd/ccrn/$(whoami)/RUNID"
+default_compute_system_config_file="CONFIG/PLATFORM/eccc-xc50/hall3.compute_system.cfg"
+default_maestro_repo="git@gitlab.science.gc.ca:rcs001/canesm_maestro_suite.git"
+default_maestro_ver="dev-maestro-suite"
+default_ncconv_repo="git@gitlab.science.gc.ca:CanESM/ncconv.git"
+default_ncconv_ver="v1.3.9"
 
 #~~~~~~~~~~~~~~~~~~
 # Define functions
 #~~~~~~~~~~~~~~~~~~
-function check_setup_params(){
+function process_setup_params(){
+    # check required variables
     [[ -z $canesm_config               ]]   && { echo "canesm-maestro-setup: canesm_config is required from parent script!"; return 1;}
     [[ -z $canesm_runid                ]]   && { echo "canesm-maestro-setup: canesm_runid is required from parent script!"; return 1;}
     [[ -z $temp_canesm_clone_location  ]]   && { echo "canesm-maestro-setup: temp_canesm_clone_location from parent script!"; return 1;}
-    [[ -z $temp_maestro_clone_location ]]   && { echo "canesm-maestro-setup: temp_maestro_clone_location is required from parent script!"; return 1;}
+
+    # Confirm that the given runid conforms to known restrictions
+    if [[ ! "$canesm_runid" =~ ^[a-z0-9.-]+$ ]]; then
+        echo "Your runid ---> $canesm_runid <--- contains unsupported characters!"
+        echo 'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", hyphens "-", or periods "."'
+        exit 1
+    fi
+
+    # set additional repo versions
+    [[ -z $maestro_repo ]] && maestro_repo=$default_maestro_repo
+    [[ -z $maestro_ver  ]] && maestro_ver=$default_maestro_ver
+    [[ -z $ncconv_repo  ]] && ncconv_repo=$default_ncconv_repo
+    [[ -z $ncconv_ver   ]] && ncconv_ver=$default_ncconv_ver
     return 0
 }
 
-function store_source_directories(){
-    canesm_source_dir=$(echo $canesm_clone_location_template | sed "s#RUNID#$canesm_runid#g")
-    maestro_source_dir=$(echo $maestro_clone_location_template | sed "s#RUNID#$canesm_runid#g")
+function setup_source_directories(){
+    source_repo_location=$(echo $source_repo_location_template | sed "s#RUNID#$canesm_runid#g") 
+    canesm_source_dir="${source_repo_location}/CanESM"
+    maestro_source_dir="${source_repo_location}/maestro-suite"
+    ncconv_source_dir="${source_repo_location}/ncconv"
+    experiment_table_dir="${source_repo_location}/experiment_table"
 
     # check if the parent directory exists
-    canesm_parent_dir=$(dirname $canesm_source_dir)
-    maestro_parent_dir=$(dirname $maestro_source_dir)
-    [[ -d $canesm_parent_dir ]]  || mkdir -p $canesm_parent_dir
-    [[ -d $maestro_parent_dir ]] || mkdir -p $maestro_parent_dir
+    if [[ -d $source_repo_location ]]; then
+        echo "WARNING: directory $source_repo_location already exists!"
+        read -p "Do you want to rename it and continue? y/[n] " -n 1 -r
+        echo
+        if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
+            bail "ERROR: Cleanup or choose a new runid"
+        else
+            stamp=$(date "+%j%H%M%S"$$)
+            echo "Rename $source_repo_location to ${source_repo_location}.$stamp and continue."
+            mv $source_repo_location ${source_repo_location}.$stamp
+        fi
+    else
+        mkdir -p $source_repo_location
+    fi
 
-    # move temporary clones and update git index
+    # move temporary canesm clone and update git index
     mv $temp_canesm_clone_location $canesm_source_dir
-    mv $temp_maestro_clone_location $maestro_source_dir
     (cd $canesm_source_dir; git status > /dev/null 2>&1)   # repopulate the git index after moving the repo
-    (cd $maestro_source_dir; git status > /dev/null 2>&1)  # repopulate the git index after moving the repo
+
+    # clone additional repos
+    #   First, we source the compute system configuration file, as some platforms 
+    #   require we clone from the frontend machines - TODO: asses this further
+    source ${canesm_source_dir}/${default_compute_system_config_file}
+    get_repo $maestro_repo $maestro_source_dir $maestro_ver 
+    get_repo $ncconv_repo $ncconv_source_dir $ncconv_ver
+}
+
+function get_repo(){
+    # simple function to clone a repo and checkout the desired version
+    repo=$1
+    dir_name=$2
+    ver=$3
+    ssh $FRONTEND << EOF
+        git clone --recursive $repo $dir_name
+        cd $dir_name
+        git checkout --recurse-submodules $ver
+        [[ -e .gitmodules ]] && git submodule update --init --recursive
+EOF
 }
 
 function setup_canesm_cfg(){
+    # TODO: decide on how we handle official runs - i.e. the override_* vars used in the netcdf conv
     canesm_cfg=$1
     cp ${canesm_source_dir}/CONFIG/${canesm_config}/canesm.cfg $canesm_cfg
     sed -i "s/^runid=.*/runid=${canesm_runid}/g" $canesm_cfg
     sed -i "s:nemo_repo=.*:nemo_repo=${canesm_source_dir}/CanNEMO/:g" $canesm_cfg
     sed -i "s:cancpl_repo=.*:cancpl_repo=${canesm_source_dir}/CanCPL/:g" $canesm_cfg
+    sed -i "s/^override_activity_id=.*\#/override_activity_id=\"CCCma\" \#/" $canesm_cfg
+    sed -i "s/^override_source_id=.*\#/override_source_id=\"CanESM5-${runid}\" \#/" $canesm_cfg
 }
 
 function setup_experiment_bin(){
@@ -93,6 +144,7 @@ function init_experiment_directory(){
     cd - >> /dev/null 2>&1
 }
 
+
 function on_exit(){
     # clean up function on error exit
     if (( $1 != 0 )); then
@@ -113,6 +165,6 @@ trap 'on_exit $?' EXIT
 #~~~~~~~~~~~~~~
 # Main Program
 #~~~~~~~~~~~~~~
-check_setup_params
-store_source_directories
+process_setup_params
+setup_source_directories
 init_experiment_directory
