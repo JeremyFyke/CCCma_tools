@@ -29,9 +29,6 @@ job_stop_date_array=( ${job_stop_date//-/ } )
 job_start_date=${job_dates[0]}
 job_start_date_array=( ${job_start_date//-/ } )
 
-# re-source the shell params list to populate vars that depend on these
-source ${WRK_DIR}/config/canesm-shell-params.sh
-
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Create the diagnostic script
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -70,6 +67,7 @@ while true ; do
     mkdir $tmp_dir
     if (( agcm_diag_parallel == 1 )); then
         # put each month into the background, and run in parallel
+        # TODO: assess the error handling here..
         tmp_log_file=${task_dir}/${diag_tag}.log
         tmp_signal_file=${task_dir}/${diag_tag}.error
         (   cd $tmp_dir;                    \

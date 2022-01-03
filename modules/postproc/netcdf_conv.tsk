@@ -1,0 +1,26 @@
+#!/bin/bash
+#   netcdf_conv.tsk
+#~~~~~~~~~~
+# Preamble
+#~~~~~~~~~~
+chunk_count=${netcdf_conv}
+
+# Get useful CanESM functions
+source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
+
+# Determine job dates
+job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
+job_stop_date=${job_dates[1]}
+job_stop_date_array=( ${job_stop_date//-/ } )
+job_start_date=${job_dates[0]}
+job_start_date_array=( ${job_start_date//-/ } )
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Set chunk string and run conversion code
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+start_year=${job_start_date_array[0]}
+start_month=${job_start_date_array[1]}
+stop_year=${job_stop_date_array[0]}
+stop_month=${job_stop_date_array[1]}
+chunk=${start_year}${start_month}_${stop_year}${stop_month}
+source ncconv.sh

@@ -21,7 +21,7 @@
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNTER))" local_index="rebuild_agcm_tiles=$((CHUNK_COUNTER))"/>
     </NPASS_TASK>
     <NPASS_TASK name="netcdf_conv">
-        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/agcm_diag" index="agcm_diag=$((CHUNK_COUNTER))" local_index="netcdf_conv=$((CHUNK_COUNTER))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/split_agcm_files" index="split_agcm_files=$((CHUNK_COUNTER))" local_index="netcdf_conv=$((CHUNK_COUNTER))"/>
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/ocean_diag" index="ocean_diag=$((CHUNK_COUNTER))" local_index="netcdf_conv=$((CHUNK_COUNTER))"/>
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/agcm_runtime_diag" index="agcm_runtime_diag=$((CHUNK_COUNTER))" local_index="netcdf_conv=$((CHUNK_COUNTER))"/>
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/ocean_runtime_diag" index="ocean_runtime_diag=$((CHUNK_COUNTER))" local_index="netcdf_conv=$((CHUNK_COUNTER))"/>
@@ -29,7 +29,7 @@
     </NPASS_TASK>
     <NPASS_TASK name="archive_data">
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/netcdf_conv" index="netcdf_conv=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
-        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/agcm_diag" index="agcm_diag=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/split_agcm_files" index="split_agcm_files=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/ocean_diag" index="ocean_diag=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/agcm_runtime_diag" index="agcm_runtime_diag=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/ocean_runtime_diag" index="ocean_runtime_diag=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
