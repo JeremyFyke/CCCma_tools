@@ -1,0 +1,199 @@
+#!/bin/bash
+# Archive a list of files with the given archive name
+#~~~~~~~~~~~~~~~~~~~~~~~~
+# Global var definitions
+#~~~~~~~~~~~~~~~~~~~~~~~~
+call_dir=$(pwd)
+max_archive_attempts=10 # define how many times to retry archiving if originally unsuccessful
+min_archive_size_mb=501 # defines the minimum required size for archives
+
+#~~~~~~~~~~~
+# Functions
+#~~~~~~~~~~~
+function usage(){
+    echo "Archive given file list into given archive name"
+    echo "  $(basename $0): -a ARCHIVE_NAME [ -p ARCHIVE_PROJ ] [FILE1 FILE2.. | -f FILELIST]"
+    echo ""
+    echo "  Archive controls"
+    echo "      -a ARCHIVE_NAME : (REQUIRED) defines the name of the resulting archive"
+    echo "      -p ARCHIVE_PROJ : (OPTIONAL) defines the archive project to archive under (defaults to 'crd_short_term')"
+    echo "      -k              : (OPTIONAL) turns on checksumming of files during the archive process (EXPENSIVE)"
+    echo "      -d              : (OPTIONAL) turns on debugging messages from the archiving tool"
+    echo ""
+    echo "  Defining the files to be archived"
+    echo "     (only one method is allowed)"
+    echo "      FILE1 FILE2 FILE3 ... etc   : A space delimited list of files to be archived"
+    echo "      -f FILELIST                 : A text file containing the list of files to be archived"
+    echo ""
+    echo "      For each file:"
+    echo "          - if a pathname is provided, $(basename $0) will manually copy it into the archive directory"
+    echo "              (absolute path required!)"
+    echo "          - if just a filename is given, $(basename $0) will attempt to locate it in the calling directory"
+    echo "              and then attempt to retrieve it via 'access'"
+}
+function parse_args(){
+    # set defaults
+    filelist=""
+    file_with_filelist=""
+    archive_proj="crd_short_term"
+    archive_name=""
+    checksum_arch=0
+    debug_arch=0
+
+    # Parse flags
+    while getopts a:p:f:k:hx flag; do
+        case $flag in
+            a) archive_name="$OPTARG"       ;;
+            p) archive_proj="$OPTARG"       ;;
+            f) file_with_filelist="$OPTARG" ;;
+            k) checksum_arch=1              ;;
+            d) debug_arch=1                 ;;
+            h) usage ; exit 0               ;;
+            x) set -x                       ;;
+            ?) echo "Invalid flag --> $flag <---"; 
+               usage ; 
+               exit 1 ;;
+        esac
+    done
+    shift $(( OPTIND - 1 ))
+
+    # check if a list was given at the command line
+    filelist="$@"
+
+    # check argument consistency
+    if [[ ! -z "$filelist" ]] && [[ ! -z "$file_with_filelist" ]]; then
+        echo "usage of '-f FILELIST' is not allowed if a list of files is given at the command line!"
+        usage
+        exit 1
+    fi
+    if [[ -z "$filelist" ]] && [[ -z "$file_with_filelist" ]]; then
+        echo "you must give a list of files at the command line OR provide a file containing the list with '-f'!"
+        usage
+        exit 1
+    fi
+    if [[ -z "$archive_name" ]]; then
+        echo "an archive name must be given!"
+        usage
+        exit 1
+    fi
+
+    # if a file containing the list was provided, populate filelist
+    if [[ ! -z "$file_with_filelist" ]]; then
+        filelist=$(cat $file_with_filelist)
+    fi
+}
+
+function get_file(){
+    file2retrieve=$1
+    path_provided=0
+    [[ $file2retrieve =~ .*/.* ]] && path_provided=1
+    if (( path_provided == 1 )); then
+        # simply try to copy the file in
+        if [[ -e $file2retrieve ]]; then
+            cp $file2retrieve .
+        else
+            echo "$file2retrieve doesn't exist! You must provide an absolute path when giving paths to files!"
+            exit 1
+        fi
+    else
+        # look for file in calling diretory
+        if [[ -e ${call_dir}/${file2retrieve} ]]; then
+            # copy in file
+            cp ${call_dir}/${file2retrieve} .
+        else
+            # attempt to access file
+            access_fail=0
+            access $file2retrieve $file2retrieve nocp=off || access_fail=1
+            if (( access_fail == 1 )); then
+                echo "Failed to find $file2retrieve in $call_dir or via access!"
+                exit 1
+            fi
+        fi
+    fi
+}
+
+function get_size_of_directory(){
+    # using du, return the size of the directory in MB
+    directory=$1
+    echo $(du -sm --apparent-size $directory | awk '{print $1}')
+}
+
+function pad_directory(){
+    # pad archive directory to desired size
+    directory2padd=$1
+    current_size=$2
+    desired_size=$3
+    block_size=1048576 # number of bytes in 1MB
+    num_mb_to_add=$(( desired_size - current_size + 1 ))
+    echo "Adding $num_mb_to_add MB to archive directory (currently $current_size)"
+    dd if=/dev/zero of=${directory2padd}/PADD_FILE count=${num_mb_to_add} bs=${block_size}
+}
+
+function send_to_archive(){
+    # using hpcarchive send temporary directory to archive
+    
+    # check if we need padding first
+    size_of_arch=$(get_size_of_directory $archive_name)
+    if (( size_of_arch < min_archive_size_mb )); then
+        echo "Padding directory to $min_archive_size_mb MB"
+        pad_directory $archive_name $size_of_arch $min_archive_size_mb
+    fi
+
+    # add additional args if desired
+    archive_tool_args=""
+    if (( checksum_arch == 1 )); then
+        archive_tool_args="${archive_tool_args} -k"
+    fi
+    if (( debug_arch == 1 )); then
+        archive_tool_args="${archive_tool_args} -v -g"
+    fi
+
+    # Do to the flakiness of hpcarchive, we retry archiving multiple times if it fails
+    number_of_attempts=1
+    while (( number_of_attempts <= max_archive_attempts )); do
+        attempt_fail=0 
+        hpcarchive $archive_tool_args -p $archive_proj -a $archive_name -c $archive_name || attempt_fail=1
+        if (( attempt_fail == 0 )); then
+            # successful
+            break
+        else
+            # failed, sleep a bit and try again
+            echo "Archive attempt no. $number_of_attempts failed.. retrying"
+            number_of_attempts=$((number_of_attempts + 1))
+            sleep 60
+        fi
+    done
+    if (( attempt_fail == 1 )); then
+        echo "Failed to archive files after $max_archive_attempts tries!"
+        exit 1
+    else
+        echo "Succesfully created $archive_name"
+        rm -rf $archive_name
+    fi
+}
+
+function archive_files(){
+    if [[ -d $archive_name ]]; then
+        echo "A directory named $archive_name already exists! $(basename $0) creates a local dir"
+        echo "  with this name to gather the files! Rename/delete this directory or choose a different"
+        echo "  archive name."
+        exit 1
+    fi
+
+    # create temporary archive directory
+    mkdir $archive_name
+    cd $archive_name
+    for f in $filelist; do
+        get_file $f
+    done
+    cd $call_dir
+
+    # send to archive
+    send_to_archive $archive_name
+}
+
+#****************
+#   Main
+#****************
+parse_args $@
+archive_files 
