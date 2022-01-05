@@ -12,7 +12,7 @@ min_archive_size_mb=501 # defines the minimum required size for archives
 #~~~~~~~~~~~
 function usage(){
     echo "Archive given file list into given archive name"
-    echo "  $(basename $0): -a ARCHIVE_NAME [ -p ARCHIVE_PROJ ] [FILE1 FILE2.. | -f FILELIST]"
+    echo "  $(basename $0): [-k] [-d] -a ARCHIVE_NAME [ -p ARCHIVE_PROJ ] [FILE1 FILE2.. | -f FILELIST]"
     echo ""
     echo "  Archive controls"
     echo "      -a ARCHIVE_NAME : (REQUIRED) defines the name of the resulting archive"
