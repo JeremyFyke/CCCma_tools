@@ -8,6 +8,7 @@
         <SUBMITS sub_name="rebuild_ocean_tiles" type="user"/>
         <SUBMITS sub_name="rebuild_agcm_tiles" type="user"/>
         <SUBMITS sub_name="netcdf_conv" type="user"/>
+        <SUBMITS sub_name="archive_data" type="user"/>
         <SUBMITS sub_name="clean_back_end" type="user"/>
         <SUBMITS sub_name="clean_front_end" type="user"/>
     </NPASS_TASK>
@@ -25,9 +26,9 @@
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/ocean_diag" index="ocean_diag=$((CHUNK_COUNTER))" local_index="netcdf_conv=$((CHUNK_COUNTER))"/>
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/agcm_runtime_diag" index="agcm_runtime_diag=$((CHUNK_COUNTER))" local_index="netcdf_conv=$((CHUNK_COUNTER))"/>
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/ocean_runtime_diag" index="ocean_runtime_diag=$((CHUNK_COUNTER))" local_index="netcdf_conv=$((CHUNK_COUNTER))"/>
-        <SUBMITS sub_name="archive_data" type="user"/>
     </NPASS_TASK>
     <NPASS_TASK name="archive_data">
+        <!-- the archive step would be a logical place to submit the clean jobs --> 
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/netcdf_conv" index="netcdf_conv=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/split_agcm_files" index="split_agcm_files=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/diagnostics/ocean_diag" index="ocean_diag=$((CHUNK_COUNTER))" local_index="archive_data=$((CHUNK_COUNTER))"/>
