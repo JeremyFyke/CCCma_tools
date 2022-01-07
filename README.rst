@@ -24,7 +24,8 @@ Installation
 
 You can install imsi as below. It is recommendad to install it in a python or conda virtual environment.
     
-.. code-block:: bash    
+.. code-block::  
+
     #python3 -m venv /path/to/new/virtual/environment # or
     # conda create -n imsi-test python=3.10
 
@@ -37,7 +38,8 @@ You can install imsi as below. It is recommendad to install it in a python or co
 Basic usage
 -----------
 
-.. code-block:: bash
+.. code-block:: 
+    
     imsi -h # for help
     #
     # Setup a CanESM5.0 p2 CMIP6 piControl run
