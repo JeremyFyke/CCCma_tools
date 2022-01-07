@@ -2,16 +2,11 @@
 import json
 import collections.abc
 import os
-import pprint
-import glob
-import fnmatch
 import shutil
 import re
-import datetime
 from collections import OrderedDict
 import shutil
 import subprocess
-import sqlite3
 import pickle
 import sys
 from datetime import datetime
@@ -19,6 +14,8 @@ from datetime import datetime
 # Below are local modules
 from imsi import git_tools
 from imsi import nml_tools
+from imsi.scheduler_tools import simulation_scheduler
+from imsi.utils import delete_or_abort, get_date_string, parse_vars, load_json, update, delete_or_abort, flatten, combine_configs, parse_config_inheritance
 
 """
 TODO:
@@ -130,18 +127,6 @@ class Configuration:
         # from the actual machine that you are on. (was impossible before but is possible now)
         selected_machine_config = parse_config_inheritance(machine_configs, selected_machine)
         self.selections["machine"] = selected_machine
-
-        # Configure some scheduler related defaults. Could/should be in its own json.
-        # Also, likely this should all be in scheduler_tools.py
-        scheduler = selected_machine_config["batch_commands"]["scheduler"]
-        if scheduler == "pbs":
-            selected_machine_config["batch_commands"]["directive_prefix"] = "#PBS"
-            selected_machine_config["batch_commands"]["submission_command"] = "qsub"
-        elif scheduler == "slurm":
-            selected_machine_config["batch_commands"]["directive_prefix"] = "#SBATCH"
-            selected_machine_config["batch_commands"]["submission_command"] = "sbatch"
-        else:
-            raise ValueError(f"Scheduler {scheduler} for machine {self.machine} is not supported. Only slurm and pbs are supported at this time.")
 
         # Apply the final config
         self._config["machines"] = OrderedDict({self.machine: selected_machine_config})
@@ -324,12 +309,18 @@ class Simulation(Configuration):
 
         super().__init__(imsi_config_path, selected_machine, selected_compiler)
         self._config["run_config"] = run_config
+        self._config["diag_config"] = self.database["diagnostics"]
+        self.scheduler = simulation_scheduler(self.machine_config["batch_commands"]["scheduler"], self)
         self.set_compset(selected_experiment, selected_model=selected_model)
         print(self.options)
 
     @property
     def run_config(self):
         return self._config["run_config"]
+    
+    @property
+    def diag_config(self):
+        return self._config["diag_config"]
 
     # This pickles the object and it can be directly reloaded as is.
     # This snapshots the objects absolute state, and is not intended to be modified
@@ -455,6 +446,9 @@ class Simulation(Configuration):
         # Output shell parameters
         self.write_shell_parameters()
 
+        # Output diag parameters
+        self.write_diag_parameters()
+
         # Write a initial time parameters file
         self.write_time_parameters()
 
@@ -466,6 +460,9 @@ class Simulation(Configuration):
         # Possibly this should be inside a config for the whole coupled model?
         shutil.copyfile(os.path.join(self.imsi_config_path, 'models', self.model_config['model_run_script']),
                         self.model_config['model_run_script'])
+        
+        shutil.copyfile(os.path.join(self.imsi_config_path, 'diagnostics', self.model_config['diagnostic_run_script']),
+                        self.model_config['diagnostic_run_script'])
 
         # Extract and update required files on a component by component basis
         for component, component_config in self.compset_config['components'].items():    
@@ -561,6 +558,7 @@ class Simulation(Configuration):
         self.write_state()
         self.write_configuration()
         self.write_submission_file()
+        self.write_diag_submission_file()
 
     def write_shell_parameters(self):
         """
@@ -602,6 +600,35 @@ class Simulation(Configuration):
             for k,v in shell_config.items():
                 f.write(f'export {k}={v}\n')
 
+    def write_diag_parameters(self):
+        """
+        This creates a diag_parameters file for the simulation, that contains
+        variable definitions required by downstream shell scripting.
+
+        Currently this is just a pure propagation of variables from the diagnostic
+        config. Ultimately, the interaction of imsi with diagnostics needs to be refined.
+        """
+        # We are making the hard assumption that there are not duplicated keys.
+        # If there are, earlier ones will be overwritten with later ones.
+        flat_diag_config = flatten(self.diag_config, sep='>')
+        flat_diag_config_onekey = {}
+        for k, v in flat_diag_config.items():
+            key = k.split('>')[-1]
+            flat_diag_config_onekey[key] = v
+        
+        with open(f'diag_parameters', 'w') as f: #_{self.machine}_{self.compiler}
+            f.write("# Imsi created diag environment file\n")
+            datestr = get_date_string()
+            f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date: {datestr}\n")
+
+            for k, v in flat_diag_config_onekey.items():
+                if isinstance(v, list): # normally best to avoid this to allow duck typing. Need to think more.
+                    var_string = f'"{" ".join(v)}"' # This joins lists, but does nothing to existing strings. It will not work correctly 
+                                                    # for a dict (but should not get one) or for an int, etc.
+                else:
+                    var_string = v
+
+                f.write(f'export {k}={var_string}\n')
 
     def write_time_parameters(self):
         """
@@ -614,7 +641,8 @@ class Simulation(Configuration):
             f.write(f"START_YEAR={self.compset_config['start_year']}\n")
             f.write(f"END_YEAR={self.compset_config['end_year']}\n")
             f.write(f"CURRENT_YEAR={self.compset_config['start_year']}\n")
-            f.write(f"IMSI_RESUBMIT=FALSE\n")
+            f.write(f"DIAG_YEAR={self.compset_config['start_year']}\n")
+            #f.write(f"IMSI_RESUBMIT=FALSE\n")
 
     def write_run_cmd_file(self):
         """Only for testing. Should potentially be put directly into the run file?
@@ -633,42 +661,23 @@ class Simulation(Configuration):
         Would maybe be replaced by scripting in a  real sequencer like maestro.
         However, some of the same principles / setup would apply
         """
+        user_script_to_source = f"{self.run_config['work_dir']}/config/{self.model_config['model_run_script']}"
+        directives = self.machine_config["batch_commands"]["directives"]
+        diag_dependency = f"{self.run_config['work_dir']}/imsi-diagnostics-{self.run_config['runid']}.sh"
+        self.scheduler.write_simulation_sequencing_file(script_name=f'imsi-submission-{self.run_config["runid"]}.sh',
+                                                        job_identifier='run-canesm', user_script_to_source=user_script_to_source,
+                                                        directives=directives, dependencies=[diag_dependency], cycle_flag="IMSI_RESUBMIT")
 
-        directive_prefix = self.machine_config["batch_commands"]["directive_prefix"]
-        submission_command = self.machine_config["batch_commands"]["submission_command"]
+    def write_diag_submission_file(self):
+        """
+        Writes a basic submission file for diagnostics.
 
-        with open(f'imsi-submission-{self.run_config["runid"]}.sh', 'w') as f:
-            f.write("#!/bin/bash\n")
-            for directive in self.machine_config["batch_commands"]["directives"]:
-               f.write(f"{directive_prefix} {directive}\n") 
-            f.write("# Imsi created shell environment file\n")
-            datestr = get_date_string()
-            f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} for scheduler \
-                     {self.machine_config['batch_commands']['scheduler']} on date: {datestr}\n\n")  
-            # source required input information regarding env vars, settings and timers.
-            f.write(f"source {self.run_config['work_dir']}/config/shell_parameters\n")
-            f.write(f"source {self.run_config['work_dir']}/config/computational_environment\n")
-            f.write(f"source {self.run_config['work_dir']}/config/.simulation.time.state\n")    
-            # Create and go to the run scratch directory
-            f.write("# Create a scratch directory\n")
-            f.write(f"IMSI_SCRATCH={self.machine_config['scratch_dir']}/{self.run_config['runid']}_scratch_${{CURRENT_YEAR}}_$$\n")
-            f.write("mkdir -p $IMSI_SCRATCH\n")
-            f.write("cd $IMSI_SCRATCH\n")
-            f.write("\n")   
-            # Obtain inputs, as dictated per input_files
-            #f.write(f'# Obtaining inputs \n')
-            #f.write("export YEAR=$CURRENT_YEAR\n") # should not be necessary - make consistent use of time info everywhere!!!!
-            #f.write(f"source {self.run_config['work_dir']}/config/imsi_get_input_files.sh\n\n") 
-            # Run the logic script provided by for the model
-            f.write(f"source {self.run_config['work_dir']}/config/{self.model_config['model_run_script']}\n\n") 
-            # Go back to the run directory
-            f.write(f"cd {self.run_config['work_dir']}\n")  
-            # Source timing file to determine restartability. The run script above would have altered this.
-            f.write(f"source {self.run_config['work_dir']}/config/.simulation.time.state\n")    
-            # Resubmit if necessary
-            f.write('if [ "${IMSI_RESUBMIT}" == "TRUE" ] ; then\n')
-            f.write(f"   {submission_command} {self.run_config['work_dir']}/imsi-submission-{self.run_config['runid']}.sh\n")
-            f.write('fi\n')
+        ONLY FOR TESTING
+        """
+        user_script_to_source = f"{self.run_config['work_dir']}/config/{self.model_config['diagnostic_run_script']}"        
+        self.scheduler.write_simulation_sequencing_file(script_name=f'imsi-diagnostics-{self.run_config["runid"]}.sh',
+                                                        job_identifier='diag-canesm', user_script_to_source=user_script_to_source,
+                                                        cycle_flag="DIAG_RESUBMIT")
 
     def build(self):
         """
@@ -685,50 +694,16 @@ class Simulation(Configuration):
         if rc != 0:
             raise ValueError("Error: Compiling failed with imsi-tmp-compile")
 
-        # The below brings in input files first the list of dynamic files to acces
-        # and second static files, such as executables and namelists from the config directory
-        # It's not clear creating the run-dir is good, since it duplicates some things in the
-        # config dir, and could lead to divergence. But, the files must be optioned at some point.
-        # Perhaps consider a "create_run_dir" function that is called within the sequencing?    
-        if os.path.exists(self.run_config['run_dir']):
-           print(f"**WARNING run directory exists, replacing at {self.run_config['run_dir']}")
-           shutil.rmtree(self.run_config['run_dir'])    
-        os.mkdir(self.run_config['run_dir'])    
-        #input_file_path = os.path.join(self.run_config['work_dir'], "config", "input_files")
-        #shutil.copy(input_file_path, self.run_config['run_dir'])
-        #packing_file_path = os.path.join(self.run_config['work_dir'], "config", "directory_packing_list")
-        #shutil.copy(packing_file_path, self.run_config['run_dir']) 
-        # These are the run commands for the model. Should be constructed programatically from coarser inputs
-        #shutil.copy(os.path.join(self.run_config['work_dir'], "config", "imsi-model-run.sh"), self.run_config['run_dir'])  
-        for component, component_config in self.compset_config['components'].items():
-            print(f'Building {component} inputs')
-            # Probably best to turn this into a "verify_input_files" function, that would also check
-            # actual input files. Then move the actual copying from here to in the submission script
-            # and just shell it. Alternatively there could be python based imsi utilities that could
-            # be called from shell, e.g. imsi utils get_namelists
-            # What exactly is "gettable" should ideally be defined in a json.
-            if component_config:
-                #component_input_path = os.path.join(self.run_config['work_dir'], "config", component, "inputs")
-                #shutil.copytree(component_input_path, self.run_config['run_dir'], dirs_exist_ok=True)
+        # Consider checking if neeeded input are available...
 
-                component_namelist_path = os.path.join(self.run_config['work_dir'], "config", component, "namelists")
-                shutil.copytree(component_namelist_path, self.run_config['run_dir'], dirs_exist_ok=True)
-                component_exe_path = os.path.join(self.run_config['work_dir'], "bin", component_config["exec"])
-                shutil.copy(component_exe_path, self.run_config['run_dir'])
-                shutil.copy(os.path.join(self.run_config['work_dir'], "config", "computational_environment"),
-                            self.run_config['run_dir'])
-                shutil.copy(os.path.join(self.run_config['work_dir'], "config", "shell_parameters"),
-                            self.run_config['run_dir'])
-                shutil.copy(os.path.join(self.run_config['work_dir'], "config", self.model_config['model_run_script']),
-                        self.run_config['run_dir'])
-
+        
     def run(self):
         """
         Submits the runs batch job to the queue. Could be configured to interface with
         different sequencers in the future as needed.
         """
         os.chdir(self.run_config['work_dir'])
-        cmd = self.machine_config["batch_commands"]["submission_command"]
+        cmd = self.scheduler.submission_command
         subprocess.run([cmd, f"imsi-submission-{self.run_config['runid']}.sh"])
 
     def apply_options(self, selected_options):
@@ -837,113 +812,6 @@ def set_selections(parm_file, selections, options):
 # These are helper functions that could possibly be moved into a utils module
 # or they could be class based methods.
 
-def load_json(config_file):
-    """Reads a json config file"""
-    with open(config_file) as f:
-        # Note order can be important so use ordered dicts
-        config = json.load(f, object_pairs_hook=OrderedDict)
-    return config
-
-def update(d,u, verbose=False):
-    """
-    Recursively update a dictionary, d, with an update, u.  
-    If an item appears in only one dictionary, it is included in the result.    
-    Inputs:
-      d : dict to update
-      u : dict of updates
-    Returns
-      d : updated dict
-    """
-    #Based on:
-    #https://stackoverflow.com/questions/3232943/update-value-of-a-nested-dictionary-of-varying-depth
-    #Note this is the workhorse of all imsi inheritance behaviour.  
-    for k, v in u.items():
-        if verbose:
-            print(f"Updating {k}={v}")
-        if isinstance(v, collections.abc.Mapping):
-            d[k] = update(d.get(k, OrderedDict()), v)
-        else:
-            d[k] = v
-    return d
-
-def parse_config_inheritance(configs, selected_config, config_hierachy=None):
-    """
-    Parse a configuration recursively inheriting attributes from all "parents". 
-    Inputs:
-       configs: dict
-          dictionary of all possible configurations, typically from an imsi_database.
-       selected_config: str
-          The configuration to choose
-       config_hierachy: dict
-          Typically not user specified, but used in the recursive function call to
-          layer configurations in the correct order of inheritance.
-    """
-    # Curiously, assigning config_hierachy to an empty default
-    # leads to persistent values leaking across function calls.
-    if config_hierachy is None:
-        config_hierachy = [] 
-    config = configs[selected_config]
-    config_hierachy.append(config)
-    if config['inherits_from']:
-        parent_config = config['inherits_from']
-        if parent_config in configs.keys():
-            config = parse_config_inheritance(configs=configs, selected_config=parent_config, config_hierachy=config_hierachy)
-        else:
-            raise NameError(f'{parent_config} not found. Check inheritance in {selected_config}')
-    else:
-        if len(config_hierachy)>1:
-            config = {}
-            config_hierachy.reverse()
-            for child in config_hierachy:
-                config = update(config, child)
-    return config
-
-
-def combine_configs(rootpath):
-    """combine all json files found recursively under rootpath into one dictionary.
-       This effectively provides a dictionary-database to use.  
-       Inputs:
-          rootpath : str
-             The path to recursively search for input files ending in .json.
-             Normally this is the path to the imsi-config directory.
-       Outputs:
-          config: dict
-             A dictionary of the contents of the json or combined json files found under rootpath.
-    """
-    files = []
-    config = {}
-    for root, dir, filenames in os.walk(rootpath):
-        for f in fnmatch.filter(filenames, '*.json'):
-            files.append(os.path.join(root, f))
-            temp_dict = load_json(os.path.join(root, f))
-            config = update(config, temp_dict)
-    return config
-
-
-def flatten(d, parent_key='', sep='_'):
-    items = []
-    for k, v in d.items():
-        new_key = parent_key + sep + k if parent_key else k
-        if isinstance(v, collections.abc.MutableMapping):
-            items.extend(flatten(v, new_key, sep=sep).items())
-        else:
-            items.append((new_key, v))
-    return dict(items)
-
-def delete_or_abort(path):
-    """Asks a user for input to abort or delete and replace an existing directory.
-    """
-    choice = input(f'{path} already exists: Abort (a) or replace (r)?')
-    if choice == "a":
-        print( "Exiting")
-        exit()
-    elif choice == "r":
-        print(f"Deleting {path}")
-        shutil.rmtree(path)
-    else:
-        print("Invalid input! Choices are 'a' or 'r'")
-        delete_or_abort(path)
-
 def setup_run(runid, repo, ver, exp, model, fetch_method):
     ''' 
     Create a run directory, clone in the source code, and checkout version ver  
@@ -1016,44 +884,6 @@ def setup_run(runid, repo, ver, exp, model, fetch_method):
     sim.setup()
     print(f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n")
 
-
-# This should really be in some tools module
-def get_input_paths(filename, databases, file_version=None):
-    """
-    This is a function to resolve a required input name to a full path to the file. 
-    Inputs:
-       input_filename : str
-          The filename to search for
-       databases : list
-          A list of databases to search, in order of appearence.
-    Returns:
-       input_file_path : str
-          The full path to the relvant file 
-    In this particular case, we are going to interact with an sqlite database, building on what
-    existed in CCCma. However, this could be done in other ways, with a search, with a csv or
-    json database, etc. The existing datapath / access model needs to be reviewed.  
-    Note that where multiple files exist with the same name, but different versions, only the one
-    with the highest version number is returned. The concept of file versions separate from filenames
-    is an odd one, but is a legacy at CCCma.
-    """ 
-    # Search for filename in databases
-    for database in databases:
-        con = sqlite3.connect(database)
-        cur = con.cursor()
-        if file_version:
-            con.execute("SELECT fullpath FROM datapath WHERE filename = :file AND ver = :ver", {"file": filename, "ver": file_version})
-        else:
-            file_version=".*"
-            cur.execute("SELECT fullpath FROM datapath WHERE filename = :file ORDER BY ver DESC LIMIT 1", {"file": filename}) 
-        result = cur.fetchall()
-        con.close()  
-        # We found the result so stop searching
-        if result:
-            break 
-    # We have searched all provided databases and not found a result
-    if not result:
-        raise ValueError(f"No file found in {databases} matching filename: {filename} and version {file_version}")   
-    return result[0][0]
 
 def cpp_update(cpp_input_file, cpp_output_file, cpp_changes, verbose=False):
     """
@@ -1136,41 +966,6 @@ def list_choices(repo, experiments, models, platforms, compilers, options):
                     print(json.dumps(con.database['model_options'][options]['options'], sort_keys=False, indent=2))
 
 
-def get_date_string():
-    """Return a datestring of now time"""
-
-    now = datetime.now() # current date and time
-    return now.strftime("%Y-%m-%d %H:%M")
 
 
-def parse_var(s):
-    """
-    Parse a key, value pair, separated by '='
-    That's the reverse of ShellArgs.    
-    On the command line (argparse) a declaration will typically look like:
-        foo=hello
-    or
-        foo="hello world"
-    Courtesy https://stackoverflow.com/questions/27146262/create-variable-key-value-pairs-with-argparse-python
-    """
-    items = s.split('=')
-    key = items[0].strip() # we remove blanks around keys, as is logical
-    if len(items) > 1:
-        # rejoin the rest:
-        value = '='.join(items[1:])
-    return (key, value)
 
-
-def parse_vars(items):
-    """
-    Parse a series of key-value pairs and return a dictionary
-    Courtesy https://stackoverflow.com/questions/27146262/create-variable-key-value-pairs-with-argparse-python
-
-    """
-    d = {}
-
-    if items:
-        for item in items:
-            key, value = parse_var(item)
-            d[key] = value
-    return d

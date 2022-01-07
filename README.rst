@@ -19,6 +19,21 @@ build and run the suite of models in the CCCma Integrated Modelling System.
 * Documentation: https://imsi.readthedocs.io.
 
 
+Installation
+------------
+
+You can install imsi as below. It is recommendad to install it in a python or conda virtual environment.
+    
+.. code-block bash    
+    #python3 -m venv /path/to/new/virtual/environment # or
+    # conda create -n imsi-test python=3.10
+
+
+    git clone git@gitlab.com:swartn/imsi.git
+    cd imsi
+    pip install .      # for usage
+    # pip install -e . # for development
+    
 Basic usage
 -----------
 
