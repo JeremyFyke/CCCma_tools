@@ -39,16 +39,20 @@ Basic usage
 -----------
 
 .. code-block:: 
-    
+
     imsi -h # for help
     #
     # Setup a CanESM5.0 p2 CMIP6 piControl run
-    imsi setup --repo=git@gitlab.com:swartn/canesm.git --ver=revamp-config --exp=cmip6_piControl --model=canesm50_p2 --runid=imsi-test
-    cd imsi-test
+    imsi setup --repo=git@gitlab.com:swartn/canesm.git --ver=revamp-config --exp=cmip6-piControl --model=canesm50_p2 --runid=imsi-test
     imsi build  # compile executables 
     imsi submit # submit the run
     imsi qstat  # check a pbs queue
 
+To query the available experiments / models / options:
+
+.. code-block:: 
+    imsi list
+    
 Features
 --------
 
