@@ -1168,3 +1168,164 @@ function process_month_vars(){
     echo "months_rs : $months_rs"
     echo "months_ab : $months_ab"
 }
+
+function get_file_entries(){
+    # Throughout the CanESM infrastructure, the script 'make_file_name_list' is used
+    #   a lot to create lists of files following various specifications (prefixes, suffixes, runid,
+    #   date, etc). This tool creates a file containing a bunch of information, but importantly
+    #   has a bunch of file[0-9]+=filename entries.
+    #
+    # This function extracts all those entries
+    local filelist_file=$1
+    local filelist
+
+    if is_zero_size $filelist_file; then
+        bail "get_file_entries: $filelist_file is empty or doesn't exist!"
+    fi
+
+    filelist=$(grep -Po --color=never "file[0-9]+=\K.*" $filelist_file)
+    if ! is_defined $filelist; then
+        bail "get_file_entries: no file entries found in $filelist_file!"
+    fi
+    echo $filelist
+}
+
+function delete_database_files(){
+    # Function to take in either:
+    #   - a space deliminted list of filenames, or
+    #   - a file containing filenames
+    #
+    # and delete them from the file database.
+    #
+    #   ex: 
+    #       delete_database_files -f filelist.txt
+    #
+    # Note:
+    #   - requires access to 'fdb' tool
+    #   - filenames shouldn't include paths - just the saved filenames
+    local flag
+    local filelist
+    local f
+    local filelist_file
+    local input_method
+
+    while getopts f: flag; do
+        case $flag in
+            f) filelist_file="$OPTARG" ;;
+            ?) bail "Invalid flag --> $flag <---";;
+        esac
+    done
+    shift $(( OPTIND - 1 ))
+    filelist=$@
+
+    # make sure we got one input method
+    if is_defined $filelist && is_defined $filelist_file; then
+        bail "delete_database_file only accepts either a text file of filenames, or space delimited list at the command line!"
+    fi
+
+    # if we got a list of files at the command line, create a temporary file to be
+    #   used by fdb mdelete
+    if is_defined $filelist; then
+        filelist_file=.tmp_delete_database_files.txt
+        rm -f $filelist_file
+        for f in $filelist; do
+            echo $f >> $filelist_file
+        done
+    fi
+
+    # delete files
+    fdb mdelete -f $filelist_file
+    rm -f $filelist_file
+}
+
+function get_list_of_cmorized_netcdf_files(){
+    # given chunk stop/start dates, get list of associated cmorized netcdf files
+    #   within the given data directory
+    #
+    #   Notes:
+    #       - due to an issue in the model, some 3hr files come out with end dates
+    local data_directory
+    local filelist
+    local chunk_start_date
+    local chunk_start_year
+    local chunk_start_month
+    local chunk_stop_date
+    local chunk_stop_year
+    local chunk_stop_month
+    local include_conversion_logs
+    local include_fixed_files
+    local default_netcdf_pattern
+    local fixed_file_netcdf_pattern
+    local TO_DEPRECATE_3hr_pattern
+    local TO_DEPRECATE_3hr_stop_date
+    local TO_DEPRECATE_3hr_stop_year
+    local TO_DEPRECATE_3hr_stop_month
+    local flag arg var val
+    local tmp_array
+
+    # set defaults
+    include_conversion_logs=0
+    include_fixed_files=0
+
+    # parse arguments/flags
+    #   - flags
+    while getopts fc flag; do
+        case $flag in
+            c) include_conversion_logs=1;;
+            f) include_fixed_files=1    ;;
+            ?) bail "Invalid flag ---> $flag <---" ;;
+        esac
+    done
+    shift $(( OPTIND - 1 ))
+    #   - arguments
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                    chunk_start_date) chunk_start_date="$val"   ;;
+                     chunk_stop_date) chunk_stop_date="$val"    ;;
+                      data_directory) data_directory="$val"     ;;
+                                   *) bail "Invalid command line arg --> $arg <--" ;;
+                esac ;;
+              *) bail "Invalid command line arg --> $arg <--" ;;
+        esac
+    done
+
+    # dates must match YYYY-MM-DD
+    if ! [[ $chunk_start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || ! [[ $chunk_stop_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        bail "get_list_of_cmorized_netcdf_files requires dates given in YYYY-MM-DD format"
+    fi
+    if ! is_defined $data_directory; then
+        bail "get_list_of_cmorized_netcdf_files requires a root data directory!"
+    fi
+
+    # get necessary date strings
+    TO_DEPRECATE_3hr_stop_date=$(increment_day $chunk_stop_date 1)
+    tmp_array=( ${chunk_start_date//-/ } )
+    chunk_start_year=${tmp_array[0]}
+    chunk_start_month=${tmp_array[1]}
+    tmp_array=( ${chunk_stop_date//-/ } )
+    chunk_stop_year=${tmp_array[0]}
+    chunk_stop_month=${tmp_array[1]}
+    tmp_array=( ${TO_DEPRECATE_3hr_stop_date//-/ } )
+    TO_DEPRECATE_3hr_stop_year=${tmp_array[0]}
+    TO_DEPRECATE_3hr_stop_month=${tmp_array[1]}
+
+    # find files!
+    default_netcdf_pattern='*_'${chunk_start_year}'*'-${chunk_stop_year}'*'
+    TO_DEPRECATE_3hr_pattern="*_"${chunk_start_year}'*'-${TO_DEPRECATE_padded_3hr_stop_year}${TO_DEPRECATE_padded_3hr_stop_month}'*'
+    if (( include_conversion_logs == 1 )); then
+        filelist="${data_directory}/conv_logs/${chunk_start_year}${chunk_start_month}_${chunk_stop_year}${chunk_stop_month}.tar.gz"
+    else
+        filelist=""
+    fi
+    filelist="${filelist} $(find $data_directory -name "$default_netcdf_pattern")"
+    filelist="${filelist} $(find $data_directory -name "$TO_DEPRECATE_3hr_pattern")"
+    if (( include_fixed_files == 1 )); then
+        fixed_file_netcdf_pattern='.*_fx_.*\|.*_Ofx_.*\|.*_Efx_.*\|.*_AERfx_.*\|.*_IfxAnt_.*\|.*_IfxGre_.*'
+        filelist="${filelist} $(find $data_directory -regex "$fixed_file_netcdf_pattern")"
+    fi
+    echo $filelist
+}
