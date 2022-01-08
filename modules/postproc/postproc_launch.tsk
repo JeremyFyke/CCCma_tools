@@ -39,8 +39,9 @@ ${SEQ_BIN}/maestro -n /canesm/postproc/diagnostics/ocean_runtime_diag -s submit 
 ${SEQ_BIN}/maestro -n /canesm/postproc/diagnostics/agcm_diag -s submit -l agcm_diag=${chunk_count} -f continue
 ${SEQ_BIN}/maestro -n /canesm/postproc/diagnostics/ocean_diag -s submit -l ocean_diag=${chunk_count} -f continue
 ${SEQ_BIN}/maestro -n /canesm/postproc/clean_back_end -s submit -l clean_back_end=${chunk_count} -f continue
-${SEQ_BIN}/maestro -n /canesm/postproc/clean_front_end -s submit clean_front_end=${chunk_count} -f continue
+${SEQ_BIN}/maestro -n /canesm/postproc/clean_front_end -s submit -l clean_front_end=${chunk_count} -f continue
 ${SEQ_BIN}/maestro -n /canesm/postproc/netcdf_conv -s submit -l netcdf_conv=${chunk_count} -f continue
+${SEQ_BIN}/maestro -n /canesm/postproc/archive_data -s submit -l archive_data=${chunk_count} -f continue
 
 # send end signal if this is the last postproc chunk
 job_stop_date=${job_dates[1]}

@@ -52,8 +52,10 @@ source $tmp_file_list
 source delet.sh
 
 # Clean backend sequencer directories
-# TODO: put this into a function and asses cleaning other temporary files (i.e. listings)
+# TODO: assess putting this into a function and cleaning other temporary files (i.e. listings)
 #           - the question is, where to put it? Doesn't seem to fit in CanESM_shell_functions
+#           - additionally, I really don't like the way this is configured. I will probably change when
+#               restructure the suite
 if (( MAESTRO_CLEAN_TMPDIRS == 1 )); then 
     if (( chunk_count > ( MAESTRO_CLEANUP_LAG - 1 ) )); then # we index counts starting at 0
         chunk_to_delete=$(( chunk_count - MAESTRO_CLEANUP_LAG )) 

@@ -39,7 +39,9 @@
         <!-- we could add dependencies on the diagnostics, as that is how cccjob operated, but its doesn't seem necessary --> 
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNTER))" local_index="clean_back_end=$((CHUNK_COUNTER))"/>
     </NPASS_TASK>
-    <NPASS_TASK name="clean_front_end"/>
+    <NPASS_TASK name="clean_front_end">
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/archive_data" index="archive_data=$((CHUNK_COUNTER))" local_index="clean_front_end=$((CHUNK_COUNTER))"/>
+    </NPASS_TASK>
     <MODULE name="diagnostics"/>
     <TASK name="netcdf_concat">
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/model"/>

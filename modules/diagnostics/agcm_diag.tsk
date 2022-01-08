@@ -101,7 +101,7 @@ if (( agcm_diag_parallel == 1 )); then
         for fl in $(ls *.error); do
             diag_tag=${fl%%.error}
             echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
-            echo "  ERROR OCCURRED/DETECTED IN ${diag_tag}   "
+            echo "  ERROR OCCURRED/DETECTED IN ${diag_tag}  "
             echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
             cat ${diag_tag}.log
         done
