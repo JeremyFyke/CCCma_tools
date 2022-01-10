@@ -80,7 +80,7 @@ function get_repo(){
         git clone --recursive $repo $dir_name
         cd $dir_name
         git checkout --recurse-submodules $ver
-        [[ -e .gitmodules ]] && git submodule update --init --recursive
+        [[ -e .gitmodules ]] && git submodule update --init --recursive || :
 EOF
     return 0
 }
