@@ -69,6 +69,7 @@ function setup_source_directories(){
     source ${canesm_source_dir}/${default_compute_system_config_file}
     get_repo $maestro_repo $maestro_source_dir $maestro_ver 
     get_repo $ncconv_repo $ncconv_source_dir $ncconv_ver
+    return 0
 }
 
 function get_repo(){
@@ -82,6 +83,7 @@ function get_repo(){
         git checkout --recurse-submodules $ver
         [[ -e .gitmodules ]] && git submodule update --init --recursive
 EOF
+    return 0
 }
 
 function setup_canesm_cfg(){
@@ -93,6 +95,7 @@ function setup_canesm_cfg(){
     sed -i "s:cancpl_repo=.*:cancpl_repo=${canesm_source_dir}/CanCPL/:g" $canesm_cfg
     sed -i "s/^override_activity_id=.*\#/override_activity_id=\"CCCma\" \#/" $canesm_cfg
     sed -i "s/^override_source_id=.*\#/override_source_id=\"CanESM5-${runid}\" \#/" $canesm_cfg
+    return 0
 }
 
 function setup_experiment_bin(){
@@ -102,6 +105,7 @@ function setup_experiment_bin(){
     ln -s ${canesm_source_dir}/CONFIG/COMMON/save_restart_files ${experiment_bin}/save_restart_files
     ln -s ${canesm_source_dir}/CONFIG/COMMON/tapeload_rs ${experiment_bin}/tapeload_rs
     ln -s ${canesm_source_dir}/CCCma_tools/scripts/comm/config-canesm ${experiment_bin}/config-canesm
+    return 0
 }
 
 function setup_environment_file(){
@@ -112,6 +116,7 @@ function setup_environment_file(){
     echo "WRK_DIR=$WRK_DIR ; export WRK_DIR" >> $environment_file
     echo "SEQ_EXP_HOME=$SEQ_EXP_HOME ; export SEQ_EXP_HOME" >> $environment_file
     cat ${canesm_source_dir}/CCCma_tools/generic/raw_env_setup_file >> $environment_file
+    return 0
 }
 
 function init_experiment_directory(){
@@ -142,6 +147,7 @@ function init_experiment_directory(){
     setup_experiment_bin ${experiment_directory}/bin
     setup_environment_file ${experiment_directory}/env_setup_file
     cd - >> /dev/null 2>&1
+    return 0
 }
 
 

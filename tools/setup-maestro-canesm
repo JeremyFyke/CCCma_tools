@@ -59,7 +59,7 @@ function parse_arguments(){
 }
 
 function get_canesm_repo(){  
-    temp_maestro_clone_location=tmp_${canesm_runid}_maestro_clone_$$
+    temp_canesm_clone_location=tmp_${canesm_runid}_canesm_clone_$$
     git clone --recursive $canesm_repo $temp_canesm_clone_location
     (cd $temp_canesm_clone_location; git checkout --recurse-submodules $canesm_ver; git submodule update --recursive --init --checkout)
     return 0
