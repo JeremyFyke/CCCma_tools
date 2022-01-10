@@ -15,41 +15,17 @@ source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
 job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
 job_stop_date=${job_dates[1]}
 job_stop_date_array=( ${job_stop_date//-/ } )
+job_stop_year=$( strip_leading_zeros ${job_stop_date_array[0]})
+job_stop_month=$( strip_leading_zeros ${job_stop_date_array[1]})
 job_start_date=${job_dates[0]}
 job_start_date_array=( ${job_start_date//-/ } )
-year=${job_stop_date_array[0]}
-mon=${job_stop_date_array[1]}
+job_start_year=$( strip_leading_zeros ${job_start_date_array[0]})
+job_start_month=$( strip_leading_zeros ${job_start_date_array[1]})
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Create file list to be used by delet.sh
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-# set up 'make_file_name_list' arguments/necessary env vars
-# TODO: is this really a good place to keep defaults?
-previous_year=${job_start_date_array[0]}
-previous_month=${job_start_date_array[1]}
-current_year=${job_stop_date_array[0]}
-current_month=${job_stop_date_array[1]}
-prefix_list="${mdeleteBE_prefix_list:-mc}"
-suffix_list="${mdeleteBE_suffix_list}"
-fopts="${mdeleteBE_file_list_opts:-}"
-if [[ $mdeleteBE_leave_last_mon == "on" ]]; then
-    # add a month offset to the call to fopts, so the most recent date is left on disk
-    fopts="${fopts} --mon_offset=-1"
-fi
-export previous_year previous_month current_year current_month prefix_list suffix_list runid
-
-# get the file list and bring list of files into environment
-tmp_file_list="mdeleteBE_file_list_${runid}_$(date "+%j%H%M%S")$$"
-make_file_name_list $fopts --nomulti_list $tmp_file_list || bail "Problem in make_file_name_list"
-is_zero_size $tmp_file_list && bail "Unable to create file list"
-source $tmp_file_list
-
-#~~~~~~~~~~~~~~~~~~~~~~
-# Run the cleaning code
-#~~~~~~~~~~~~~~~~~~~~~~
-# Clean files that are saved to $RUNPATH
-source delet.sh
+#~~~~~~~~~~~~~~
+# Delete files
+#~~~~~~~~~~~~~~
+source clean_back_end_files.sh
 
 # Clean backend sequencer directories
 # TODO: assess putting this into a function and cleaning other temporary files (i.e. listings)
