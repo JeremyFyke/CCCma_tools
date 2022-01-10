@@ -48,12 +48,15 @@ Basic usage
     imsi submit # submit the run
     imsi qstat  # check a pbs queue
 
-To query the available experiments / models / options:
 
-.. code-block:: 
-    imsi list
-    
+
 Features
 --------
 
-* TODO
+To query the available experiments / models / options:
+
+.. code-block:: 
+    
+    imsi list
+
+    
