@@ -55,9 +55,8 @@ function setup_source_directories(){
             echo "Rename $source_repo_location to ${source_repo_location}.$stamp and continue."
             mv $source_repo_location ${source_repo_location}.$stamp
         fi
-    else
-        mkdir -p $source_repo_location
     fi
+    mkdir -p $source_repo_location
 
     # move temporary canesm clone and update git index
     mv $temp_canesm_clone_location $canesm_source_dir
