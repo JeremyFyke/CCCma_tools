@@ -173,3 +173,8 @@ trap 'on_exit $?' EXIT
 process_setup_params
 setup_source_directories
 init_experiment_directory
+echo "Setup complete! Navigate into ${canesm_runid} and run:"
+echo ""
+echo "  source env_setup_file"
+echo ""
+echo "to set the proper environment for this run"
