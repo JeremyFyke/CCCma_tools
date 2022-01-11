@@ -8,7 +8,7 @@ set -e
 source_repo_location_template="/home/ords/crd/ccrn/$(whoami)/RUNID"
 default_compute_system_config_file="CONFIG/PLATFORM/eccc-xc50/hall3.compute_system.cfg"
 default_maestro_repo="git@gitlab.science.gc.ca:rcs001/canesm_maestro_suite.git"
-default_maestro_ver="dev-maestro-suite"
+default_maestro_ver="add-post-proc"
 default_ncconv_repo="git@gitlab.science.gc.ca:CanESM/ncconv.git"
 default_ncconv_ver="v1.3.9"
 
