@@ -3,21 +3,17 @@
     <SUBMITS sub_name="diagnostics"/>
     <SUBMITS sub_name="netcdf_concat"/>
     <NPASS_TASK name="postproc_launch">
-        <DEPENDS_ON type="node" status="end" dep_name="/canesm/model/model_run" index="model_run=$((CHUNK_COUNT))" local_index="postproc_launch=$((CHUNK_COUNT))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/model/model_run" index="model_run=$((CHUNK_COUNTER))" local_index="postproc_launch=$((CHUNK_COUNTER))"/>
         <SUBMITS sub_name="transfer_data" type="user"/>
         <SUBMITS sub_name="rebuild_ocean_tiles" type="user"/>
         <SUBMITS sub_name="rebuild_agcm_tiles" type="user"/>
-        <SUBMITS sub_name="agcm_runtime_diag" type="user"/>
-        <SUBMITS sub_name="ocean_runtime_diag" type="user"/>
-        <SUBMITS sub_name="agcm_diag" type="user"/>
-        <SUBMITS sub_name="ocean_diag" type="user"/>
         <SUBMITS sub_name="netcdf_conv" type="user"/>
         <SUBMITS sub_name="archive_data" type="user"/>
         <SUBMITS sub_name="clean_back_end" type="user"/>
         <SUBMITS sub_name="clean_front_end" type="user"/>
     </NPASS_TASK>
     <NPASS_TASK name="transfer_data">
-        <DEPENDS_ON type="node" status="end" dep_name="/canesm/model/model_run" index="model_run=$((CHUNK_COUNT))" local_index="transfer_data=$((CHUNK_COUNT))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/model/model_run" index="model_run=$((CHUNK_COUNTER))" local_index="transfer_data=$((CHUNK_COUNTER))"/>
     </NPASS_TASK>
     <NPASS_TASK name="rebuild_ocean_tiles">
         <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNTER))" local_index="rebuild_ocean_tiles=$((CHUNK_COUNTER))"/>

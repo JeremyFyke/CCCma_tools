@@ -4,22 +4,22 @@
     <SUBMITS sub_name="agcm_diag" type="user"/>
     <SUBMITS sub_name="ocean_diag" type="user"/>
     <NPASS_TASK name="agcm_runtime_diag">
-        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNT))" local_index="agcm_runtime_diag=$((CHUNK_COUNT))"/>
-        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/rebuild_agcm_tiles" index="rebuild_agcm_tiles=$((CHUNK_COUNT))" local_index="agcm_runtime_diag=$((CHUNK_COUNT))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNTER))" local_index="agcm_runtime_diag=$((CHUNK_COUNTER))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/rebuild_agcm_tiles" index="rebuild_agcm_tiles=$((CHUNK_COUNTER))" local_index="agcm_runtime_diag=$((CHUNK_COUNTER))"/>
     </NPASS_TASK>
     <NPASS_TASK name="ocean_runtime_diag">
-        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNT))" local_index="ocean_runtime_diag=$((CHUNK_COUNT))"/>
-        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/rebuild_ocean_tiles" index="rebuild_ocean_tiles=$((CHUNK_COUNT))" local_index="ocean_runtime_diag=$((CHUNK_COUNT))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNTER))" local_index="ocean_runtime_diag=$((CHUNK_COUNTER))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/rebuild_ocean_tiles" index="rebuild_ocean_tiles=$((CHUNK_COUNTER))" local_index="ocean_runtime_diag=$((CHUNK_COUNTER))"/>
     </NPASS_TASK>
     <NPASS_TASK name="agcm_diag">
-        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNT))" local_index="agcm_diag=$((CHUNK_COUNT))"/>
-        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/rebuild_agcm_tiles" index="rebuild_agcm_tiles=$((CHUNK_COUNT))" local_index="agcm_diag=$((CHUNK_COUNT))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNTER))" local_index="agcm_diag=$((CHUNK_COUNTER))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/rebuild_agcm_tiles" index="rebuild_agcm_tiles=$((CHUNK_COUNTER))" local_index="agcm_diag=$((CHUNK_COUNTER))"/>
         <SUBMITS sub_name="split_agcm_files" type="user"/>
     </NPASS_TASK>
     <NPASS_TASK name="split_agcm_files"/>
     <NPASS_TASK name="ocean_diag">
-        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNT))" local_index="ocean_diag=$((CHUNK_COUNT))"/>
-        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/rebuild_ocean_tiles" index="rebuild_ocean_tiles=$((CHUNK_COUNT))" local_index="ocean_diag=$((CHUNK_COUNT))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/transfer_data" index="transfer_data=$((CHUNK_COUNTER))" local_index="ocean_diag=$((CHUNK_COUNTER))"/>
+        <DEPENDS_ON type="node" status="end" dep_name="/canesm/postproc/rebuild_ocean_tiles" index="rebuild_ocean_tiles=$((CHUNK_COUNTER))" local_index="ocean_diag=$((CHUNK_COUNTER))"/>
     </NPASS_TASK>
 </MODULE>
 
