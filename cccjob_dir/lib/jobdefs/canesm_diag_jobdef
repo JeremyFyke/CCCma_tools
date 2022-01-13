@@ -37,7 +37,7 @@ set -a
  a1="        1"; a2="999999999"; a3="   1";
  lml="  995";  d="B";
  lay="    2";   coord=" ET15"; topsig="-1.00"; moist=" QHYB"; plid="      50.0";
- sref="   7.18E-3"; spow="        1.";
+ sref="  7.27e-03"; spow="        1.";
  m01="  012";
 
  issp="   24"; isgg="   24"; israd="   12"; isbeg="   12";
@@ -56,17 +56,17 @@ set -a
 
   xref01=0.         #   LWC
   xref02=0.         #   IWC
-  xref03=5.03e-10   #   BCO
-  xref04=3.93e-10   #   BCY
-  xref05=2.27e-09   #   OCO
-  xref06=3.35e-09   #   OCY
-  xref07=1.35e-08   #   SSA
-  xref08=1.07e-07   #   SSC
-  xref09=3.57e-06   #   DUA
-  xref10=2.79e-05   #   DUC
-  xref11=2.91e-10   #   DMS
-  xref12=5.72e-09   #   SO2
-  xref13=1.41e-09   #   SO4
+  xref03=4.40e-10   #   BCO
+  xref04=3.97e-10   #   BCY
+  xref05=1.38e-09   #   OCO
+  xref06=2.38e-09   #   OCY
+  xref07=1.19e-08   #   SSA
+  xref08=1.01e-07   #   SSC
+  xref09=4.30e-07   #   DUA
+  xref10=3.08e-06   #   DUC
+  xref11=1.25e-10   #   DMS
+  xref12=6.80e-09   #   SO2
+  xref13=1.39e-09   #   SO4
   xref14=0.0        #   HPO
   xref15=0.0        #   H2O
   xref16=0.0        #   CO2
