@@ -6,7 +6,8 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid="runid"; year="yyyy"; start="yyyy:mm"; stop="yyyy:mm"; crawork="crawork";
+ runid="runid"; year="yyyy"; mon="mm"; chunk_size=""
+ start="yyyy:mm"; stop="yyyy:mm"; crawork="crawork";
 
  # pycmor settings
  ncconv_cmmt=""; pycmor_env="py2_cmor_v1"; 
@@ -34,18 +35,22 @@ jobname=netcdf-conv; time=$stime ; memory=$memory1
 .   comjcl.cdk
 cat > Execute_Script <<'end_of_script'
 
-# CSS, Aug 2019
+# Back calculate the start date from 'year'/'mon' and 'chunk_size'
+#  noting that 'year'/'mon' represent the END year/month in this context
+source ${CCRNSRC}/CCCma_tools/tools/CanESM_shell_functions.sh
+stop_year=$(strip_leading_zeros $year)
+stop_month=$(strip_leading_zeros $mon)
+stop_day=$(days_in_month $stop_month)
+stop_date=$(printf "%04d-%02d-%02d" $stop_year $stop_month $stop_day)
+start_date=$( calc_chunk_start_date $stop_date $chunk_size )
+start_date_array=( ${start_date//-/ } )
+start_year=${start_date_array[0]}
+start_month=${start_date_array[1]}
 
-# derive chunk dates from $start and $stop
-start_year=`echo $start | cut -f1 -d':'`
-start_month=`echo $start | cut -f2 -d':'`
-stop_year=`echo $stop | cut -f1 -d':'`
-stop_month=`echo $stop | cut -f2 -d':'`
-
-chunk=${start_year}${start_month}_${stop_year}${stop_month}
+chunk=$(printf "%04d%02d_%04d%02d" $start_year $start_month $stop_year $stop_month)
 
 # source script
-. ${CCRNSRC}/CanESM/CanDIAG/diag4/ncconv.sh
+source ${CCRNSRC}/CanESM/CanDIAG/diag4/ncconv.sh
 
 end_of_script
 
