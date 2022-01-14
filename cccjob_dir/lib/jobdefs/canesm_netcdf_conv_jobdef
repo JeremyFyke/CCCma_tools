@@ -37,7 +37,7 @@ cat > Execute_Script <<'end_of_script'
 
 # Back calculate the start date from 'year'/'mon' and 'chunk_size'
 #  noting that 'year'/'mon' represent the END year/month in this context
-source ${CCRNSRC}/CCCma_tools/tools/CanESM_shell_functions.sh
+source ${CCRNSRC}/CanESM/CCCma_tools/tools/CanESM_shell_functions.sh
 stop_year=$(strip_leading_zeros $year)
 stop_month=$(strip_leading_zeros $mon)
 stop_day=$(days_in_month $stop_month)
