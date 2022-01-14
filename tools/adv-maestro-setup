@@ -109,12 +109,14 @@ function setup_experiment_bin(){
 
 function setup_environment_file(){
     environment_file=$1
-    echo "runid_env=${canesm_runid} ; export runid_env" > $environment_file
-    echo "CUSTOM_ENV_FILE=$WRK_DIR/env_setup_file ; export CUSTOM_ENV_FILE" >> $environment_file
-    echo "CCRNSRC=$(dirname $canesm_source_dir) ; export CCRNSRC" >> $environment_file
-    echo "WRK_DIR=$WRK_DIR ; export WRK_DIR" >> $environment_file
+    # add maestro specific variable 
     echo "SEQ_EXP_HOME=$SEQ_EXP_HOME ; export SEQ_EXP_HOME" >> $environment_file
+
+    # populate rest of the environment file
     cat ${canesm_source_dir}/CCCma_tools/generic/raw_env_setup_file >> $environment_file
+    sed -i "s#^runid_env=.*;#runid_env=${canesm_runid};#" $environment_file
+    sed -i "s#^WRK_DIR=.*;#WRK_DIR=${WRK_DIR};#" $environment_file
+    sed -i "s#^CCRNSRC=.*;#CCRNSRC=$(dirname $canesm_source_dir);#" $environment_file
     return 0
 }
 
