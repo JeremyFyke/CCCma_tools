@@ -1,7 +1,8 @@
 <MODULE name="model">
-    <SUBMITS sub_name="model_launch"/>
-    <TASK name="model_launch">
-        <SUBMITS sub_name="model_run" type="user"/>
-    </TASK>
-    <NPASS_TASK name="model_run"/>
+    <SUBMITS sub_name="model_loop"/>
+    <LOOP name="model_loop">
+        <SUBMITS sub_name="model_run"/>
+        <TASK name="model_run"/>
+    </LOOP>
 </MODULE>
+
