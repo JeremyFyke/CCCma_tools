@@ -1,27 +1,11 @@
 #!/bin/bash
 #   rebuild_agcm_tiles.tsk
 
-#~~~~~~~~~~
-# Preamble
-#~~~~~~~~~~
-chunk_count=${rebuild_agcm_tiles}
-
-# Get useful CanESM functions
-source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
-
-# get the dynamic time vars template and then figure out the chunk dates
-time_var_file=dynamic_time_vars_${SEQ_NAME}.cfg
-cp ${WRK_DIR}/config/dynamic_time_vars_template.cfg $time_var_file
-job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
-set_sequencing_time_vars start_date=${job_dates[0]} stop_date=${job_dates[1]} time_var_file=${time_var_file}
-
-# bring the time vars into the environment
-source ${time_var_file}
-
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Set additional vars for gcmpak
+# Set inputs for gcmpak script
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-#   TODO: assess moving these to a config file
+year=$(pad_integer $job_start_year 4)
+mon=$(pad_integer $job_start_month 2)
 months_gcm=$months_run
 nprocx=$months_gcm
 memory_nproc=$(( nprocx * 6 ))

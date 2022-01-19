@@ -1,29 +1,10 @@
 #!/bin/bash
 #   ocean_diag.tsk
-#~~~~~~~~~~
-# Preamble
-#~~~~~~~~~~
-chunk_count=${ocean_diag}
-
-# Get useful CanESM functions
-source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
-
-# set year/mon vars
-#   THESE APPEAR TO BE DIFFERENT FOR THIS TASK AND AGCM DIAGS
-#   For the ocean diags, 'year'/'mon' are set to end dates as opposed to start dates
-#       - note this seems to be the case for the backend mdelete job too
-job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
-job_stop_date=${job_dates[1]}
-job_stop_date_array=( ${job_stop_date//-/ } )
-year=${job_stop_date_array[0]}
-mon=${job_stop_date_array[1]}
-
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Determine what months are needed for the rtds
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-#   - this function is in CanESM_shell_functions.sh and populates months_gs/months_ab/months_rs in the environment
-process_month_vars months=$months months_run=$months_run start_month=$run_start_month
-nemo_rtd_mons=$(echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
+year=${job_stop_year}
+mon=${job_stop_year}
+start_rtdiag_array=(${start_rtdiag//:/ })
+year_rtdiag_start=${start_rtdiag_array[0]:-1}
+month_rtdiag_start=${start_rtdiag_array[1]:-1}
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Run the Physical diagnostics

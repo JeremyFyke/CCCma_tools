@@ -1,26 +1,5 @@
 #!/bin/bash
 #   clean_back_end.tsk
-#~~~~~~~~~~
-# Preamble
-#~~~~~~~~~~
-chunk_count=${clean_back_end}
-
-# Get useful CanESM functions
-source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
-
-# set year/mon vars
-#   - This is yet another job that uses the 'year'/'mon' variables in a different way. As such, we can't use 
-#       the normal way to set the time variables. 
-#   TODO: assess the ability to refactor the way these vars are set
-job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
-job_stop_date=${job_dates[1]}
-job_stop_date_array=( ${job_stop_date//-/ } )
-job_stop_year=$( strip_leading_zeros ${job_stop_date_array[0]})
-job_stop_month=$( strip_leading_zeros ${job_stop_date_array[1]})
-job_start_date=${job_dates[0]}
-job_start_date_array=( ${job_start_date//-/ } )
-job_start_year=$( strip_leading_zeros ${job_start_date_array[0]})
-job_start_month=$( strip_leading_zeros ${job_start_date_array[1]})
 
 #~~~~~~~~~~~~~~
 # Delete files

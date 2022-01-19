@@ -1,13 +1,6 @@
 #!/bin/bash
 #   agcm_diag.tsk
-#~~~~~~~~~~
-# Preamble
-#~~~~~~~~~~
-chunk_count=${agcm_diag}
 task_dir=$(pwd)
-
-# Get useful CanESM functions
-source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
 
 # define task specific shell functions
 function err_exit(){
@@ -16,18 +9,6 @@ function err_exit(){
     touch $signal_file
     exit 1
 }
-
-# Determine job dates
-#   Note that the agcm (and ocean) diagnostics handle the time variables differently
-#       for the agcm diags, 'year' and 'mon' refer to the year/month combination being
-#       processed for each call to the merged diag script. However, when the diags
-#       are meant to be parallelized, the input 'year'/'mon' into the parallel script
-#       are the FINAL year/mon combo
-job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
-job_stop_date=${job_dates[1]}
-job_stop_date_array=( ${job_stop_date//-/ } )
-job_start_date=${job_dates[0]}
-job_start_date_array=( ${job_start_date//-/ } )
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Create the diagnostic script
@@ -41,10 +22,6 @@ chmod +x $merged_diag_script
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Run the diagnostic script
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-job_start_year=$(strip_leading_zeros ${job_start_date_array[0]})
-job_start_month=$(strip_leading_zeros ${job_start_date_array[1]})
-job_stop_year=$(strip_leading_zeros ${job_stop_date_array[0]})
-job_stop_month=$(strip_leading_zeros ${job_stop_date_array[1]})
 int_year=$job_start_year
 int_mon=$job_start_month
 while true ; do
@@ -81,8 +58,6 @@ while true ; do
     fi
 
     # increment the year/mon counters for next iteration
-    int_mon=$(strip_leading_zeros $mon)
-    int_year=$(strip_leading_zeros $year)
     if (( int_mon == 12 )); then
         int_mon=1
         int_year=$((int_year+1))
@@ -107,12 +82,4 @@ if (( agcm_diag_parallel == 1 )); then
         done
         exit 1
     fi
-fi
-
-#~~~~~~~~~~~~~~~~~~~~~~
-# Submit splitting job
-#~~~~~~~~~~~~~~~~~~~~~~
-# TODO: look at removing the need to explicitly submit this job
-if [[ ${SEQ_XFER} != "stop" ]]; then
-    ${SEQ_BIN}/maestro -n /canesm/postproc/diagnostics/split_agcm_files -s submit -l split_agcm_files=${chunk_count} -f continue
 fi

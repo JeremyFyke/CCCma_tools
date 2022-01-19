@@ -1,21 +1,10 @@
 #!/bin/bash
 #   agcm_runtime_diag.tsk
-#~~~~~~~~~~
-# Preamble
-#~~~~~~~~~~
-chunk_count=${agcm_runtime_diag}
-
-# Get useful CanESM functions
-source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
-
-# get the dynamic time vars template and then figure out the chunk dates
-time_var_file=dynamic_time_vars_${SEQ_NAME}.cfg
-cp ${WRK_DIR}/config/dynamic_time_vars_template.cfg $time_var_file
-job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
-set_sequencing_time_vars start_date=${job_dates[0]} stop_date=${job_dates[1]} time_var_file=${time_var_file}
-
-# bring the time vars into the environment
-source ${time_var_file}
+year=$(pad_integer $job_start_year 4)
+mon=$(pad_integer $job_start_month 2)
+start_rtdiag_array=(${start_rtdiag//:/ })
+year_rtdiag_start=${start_rtdiag_array[0]:-1}
+month_rtdiag_start=${start_rtdiag_array[1]:-1}
 
 #~~~~~~~~~~~~~~~
 # Run the rtds!

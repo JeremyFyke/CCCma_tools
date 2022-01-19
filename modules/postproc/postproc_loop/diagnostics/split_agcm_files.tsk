@@ -1,21 +1,5 @@
 #!/bin/bash
 #   split_agcm_files.tsk
-#~~~~~~~~~~
-# Preamble
-#~~~~~~~~~~
-chunk_count=${split_agcm_files}
-
-# Get useful CanESM functions
-source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
-
-# get the dynamic time vars template and then figure out the chunk dates
-time_var_file=dynamic_time_vars_${SEQ_NAME}.cfg
-cp ${WRK_DIR}/config/dynamic_time_vars_template.cfg $time_var_file
-job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
-set_sequencing_time_vars start_date=${job_dates[0]} stop_date=${job_dates[1]} time_var_file=${time_var_file}
-
-# bring the time vars into the environment
-source ${time_var_file}
 
 #~~~~~~~~~~~~
 # Set inputs
@@ -51,15 +35,10 @@ fi
 mts_uxxx="sc"
     
 # set input time vars
-# TODO: review this method for setting variables - if we're happy with it, we can remove the use of the dynamic time vars file
-job_start_date=${job_dates[0]}
-job_start_date_array=( ${job_start_date//-/ } )
-job_stop_date=${job_dates[1]}
-job_stop_date_array=( ${job_stop_date//-/ } )
-time_start_year=${job_start_date_array[0]}
-time_start_month=${job_start_date_array[1]}
-time_stop_year=${job_stop_date_array[0]}
-time_stop_month=${job_stop_date_array[1]}
+time_start_year=$(pad_integer $job_start_year 4)
+time_start_month=$(pad_integer $job_start_month 2)
+time_stop_year=$(pad_integer $job_stop_year 4)
+time_stop_month=$(pad_integer $job_stop_month 2)
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Run the splitting script

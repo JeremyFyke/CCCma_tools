@@ -1,48 +1,35 @@
 #!/bin/bash
 #   rebuild_ocean_tiles.tsk
-#~~~~~~~~~~
-# Preamble
-#~~~~~~~~~~
-chunk_count=${rebuild_ocean_tiles}
 
-# Get useful CanESM functions
-source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
-
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Set paramaters for rebuild shell script
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# TODO: evaluate moving this to a config/interface file
+#~~~~~~~~~~~~~~~~~~~~~~
+# Set static variables
+#~~~~~~~~~~~~~~~~~~~~~~
 months_gcm=${months_run}
-if (( chunk_count == -1 )); then
-    # override the save hist option
-    canesm_nemo_rbld_save_hist=${canesm_nemo_rbld1st_save_hist}
-    
-    # manually set the necessary time vars for the rebuilding of the initial restart file
-    mon=$(( run_start_month - months_gcm + 12 ))
-    year=$(( run_start_year - 1 ))
-    mon=$(pad_integer $mon 2)
-    year=$(pad_integer $year 4)
-else 
-    # get the dynamic time vars template and then figure out the chunk dates
-    time_var_file=dynamic_time_vars_${SEQ_NAME}.cfg
-    cp ${WRK_DIR}/config/dynamic_time_vars_template.cfg $time_var_file
-    job_dates=( $(determine_job_dates run_start_date=$run_start_date job_chunk_duration=$months num_chunks_ran=$chunk_count) )
-    set_sequencing_time_vars start_date=${job_dates[0]} stop_date=${job_dates[1]} time_var_file=${time_var_file}
 
-    # bring the time vars into the environment
-    source ${time_var_file}
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Check if we need to rebuild the initial restart files
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+if [[ $job_start_date == $run_start_date ]]; then
+    # need to rebuild the files from the initial restart
+    #   TODO: assess if we need this anymore
+    #   NOTE: a subshell is used for this to keep the environment clean
+    #           for the rebuilding of the main files (not from the init restart)
+    echo "Rebuilding ocean tiles from the initial restart"
+    ( 
+        canesm_nemo_rbld_save_hist=${canesm_nemo_rbld1st_save_hist};    \
+        mon=$(( run_start_month - months_gcm + 12 ));                   \
+        year=$(( run_start_year - 1 ));                                 \
+        mon=$(pad_integer $mon 2);                                      \
+        year=$(pad_integer $year 4);                                    \
+        model1="mc_${runid}_${year}_m${mon}";
+        source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_rebuild.sh
+    )
 fi
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Rebuild the files produced by the associated model chunk
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+year=$( pad_integer $job_start_year 4 )
+mon=$( pad_integer $job_start_month 2 )
 model1="mc_${runid}_${year}_m${mon}"
-
-#~~~~~~~~~~~~~~~~~~~~~
-# Source rebuild job
-#~~~~~~~~~~~~~~~~~~~~~
 source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_rebuild.sh
-
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Submit next rebuild job if necessary
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# This is only necesary after the processing of the initial restart data at the beginning of a simulation
-if (( chunk_count == -1 )); then
-    ${SEQ_BIN}/maestro -n /canesm/postproc/rebuild_ocean_tiles -s submit -l rebuild_ocean_tiles=0 -f continue
-fi
