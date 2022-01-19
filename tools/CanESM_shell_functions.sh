@@ -979,6 +979,93 @@ function ToF(){
     eval $var=$var_value
 }
 
+function get_number_of_chunks(){
+    # Given two dates, and a chunk size, determine the number of chunks between the two dates
+    #
+    #   Assumes:
+    #       - chunk_size is given in months
+    #       - the start date is the beginning of the month
+    #       - the stop date is the end of the month
+
+    # inputs
+    local start_date
+    local stop_date
+    local chunk_size
+
+    # worker vars
+    local arg var val
+    local start_year start_month start_day
+    local stop_year stop_month stop_day
+    local full_years left_over_months total_months
+    local num_chunks
+    local tmp_array
+
+    # parse args
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                        start_date) start_date="$val"   ;;
+                         stop_date) stop_date="$val"    ;;
+                        chunk_size) chunk_size="$val"   ;;
+                                     *) bail "Invalid command line arg --> $arg <--" ;;
+                esac ;;
+              *) bail "Invalid command line arg --> $arg <--" ;;
+        esac
+    done
+
+    # make sure we got proper variables
+    ! is_defined $start_date    && bail "start_date must be defined!"
+    ! is_defined $stop_date     && bail "stop_date must be defined!"
+    ! is_defined $chunk_size    && bail "chunk_size must be defined!"
+    if ! [[ $start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        bail "start_date must be given in YYYY-MM-DD"
+    fi
+    if ! [[ $stop_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        bail "stop_date must be given in YYYY-MM-DD"
+    fi
+    ! date_precedes $start_date $stop_date && bail "stop_date must be after start_date!"
+
+    # split dates
+    tmp_array=( ${start_date//-/ } )
+    start_year=$(strip_leading_zeros ${tmp_array[0]})
+    start_month=$(strip_leading_zeros ${tmp_array[1]})
+    start_day=$(strip_leading_zeros ${tmp_array[2]})
+    tmp_array=( ${stop_date//-/ } )
+    stop_year=$(strip_leading_zeros ${tmp_array[0]})
+    stop_month=$(strip_leading_zeros ${tmp_array[1]})
+    stop_day=$(strip_leading_zeros ${tmp_array[2]})
+
+    # make sure days follow start/stop assumptions
+    if (( start_day != 1 )); then
+        bail "get_number_of_chunks currently only supports start dates at the beginning of the month"
+    fi
+    if (( stop_day != $(days_in_month $stop_month) )); then
+        bail "get_number_of_chunks currently only supports stop dates at the end of the month"
+    fi
+
+    # Figure out how many months lie between the two dates
+    if (( stop_month >= start_month )); then
+        full_years=$(( stop_year - start_year ))
+        left_over_months=$(( stop_month - start_month + 1 ))
+    else
+        full_years=$(( stop_year - start_year - 1 ))
+        left_over_months=$(( ( 12 - start_month + 1 ) + stop_month ))
+    fi
+    total_months=$(( full_years * 12 + left_over_months ))
+
+    # check if the chunk size divides evenly
+    if (( total_months % chunk_size != 0 )); then
+        bail "The time between $start_date/$stop_date ($total_months months) does not divide evenly into chunks of $chunk_size months!"
+    fi
+
+    # get the number of chunks and return
+    num_chunks=$(( total_months / chunk_size )) 
+    echo $num_chunks
+}
+
 function determine_job_dates(){
     # Given the simulation start date, the duration of each simulation job, and the number of 
     #   chunks already ran, determine the job simulation dates
@@ -1049,55 +1136,6 @@ function determine_job_dates(){
     echo $job_start_date $job_stop_date
 }
 
-function process_month_vars(){
-    # within the canesm infrastructure, there are many uses of the following 'month strings',
-    #   months_ab, months_gs, and months_rs.
-    #
-    # Historically, they have generally be used to generate sequences of integers that represent
-    #  the months that correspond to output gs (model), rs (restart), or ab (executables) files.
-    #
-    # This function deteremines these sequences from the following variables:
-    #   months      = # of months in a single job submission
-    #   months_run  = # of months in a single execution
-    #   start_month = the integer month that the chunk started from
-    # and sets them in the environment
-
-    # inputs
-    local months
-    local months_run
-    local start_month
-
-    # worker vars
-    local last_month_in_year
-    local end_month_of_execution_chunk
-    local end_month_of_job_chunk
-    local arg var
-    for arg in "$@"; do
-        case $arg in
-            *=*)
-                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
-                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
-                case $var in
-                         months) months="$val"       ;;
-                     months_run) months_run="$val"   ;;
-                    start_month) start_month="$val"  ;;
-                              *) bail "Invalid command line arg --> $arg <--" ;;
-                esac ;;
-              *) bail "Invalid command line arg --> $arg <--" ;;
-        esac
-    done
-    last_month_in_year=$(( start_month + 11 ))
-    end_month_of_execution_chunk=$(( start_month + months_run - 1 ))
-    end_month_of_job_chunk=$(( start_month + months - 1 ))
-
-    # determine sequences of integers
-    months_gs="$(seq $start_month $months_run $last_month_in_year                   | awk '{print ($1-1)%12+1}'|tr '\n' ',')"
-    months_rs="$(seq $end_month_of_execution_chunk $months_run $last_month_in_year  | awk '{print ($1-1)%12+1}'|tr '\n' ',')"
-    months_ab="$(seq $end_month_of_job_chunk $months $last_month_in_year            | awk '{print ($1-1)%12+1}'|tr '\n' ',')"
-    echo "months_gs : $months_gs"
-    echo "months_rs : $months_rs"
-    echo "months_ab : $months_ab"
-}
 
 function get_file_entries(){
     # Throughout the CanESM infrastructure, the script 'make_file_name_list' is used

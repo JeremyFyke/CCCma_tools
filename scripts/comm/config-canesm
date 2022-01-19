@@ -550,11 +550,13 @@ function set_simulation_time_vars(){
     # inputs
     local run_start_time
     local run_stop_time
+    local chunk_size
     local config_var_file
 
     # worker vars
     local run_start_year run_start_month run_start_day run_start_date
     local run_stop_year run_stop_month run_stop_day run_stop_date
+    local number_of_chunks
 
     for arg in "$@"; do
         case $arg in
@@ -564,6 +566,7 @@ function set_simulation_time_vars(){
                 case $var in
                          run_start_time) run_start_time="$val"      ;; # YYYY[:m] where the month value is optional
                           run_stop_time) run_stop_time="$val"       ;; # YYYY[:m] where the month value is optional
+                             chunk_size) chunk_size="$val"          ;; # size of each model execution (currently given in months)
                         config_var_file) config_var_file="$val"     ;; # file that contains the global time variables as key value pairs
                                       *) bail "Invalid command line arg --> $arg <--" ;;
                 esac ;;
@@ -574,6 +577,7 @@ function set_simulation_time_vars(){
     # make sure we got valid args
     ! is_defined $run_start_time    && bail "run_start_time must be defined!"
     ! is_defined $run_stop_time     && bail "run_stop_time must be defined!"
+    ! is_defined $chunk_size        && bail "chunk_size must be defined!"
     ! is_defined $config_var_file   && bail "config_var_file must be defined!"
     ! is_file $config_var_file      && bail "$config_var_file doesn't exist!"
 
@@ -584,6 +588,9 @@ function set_simulation_time_vars(){
     fi
     if ! [[ $run_stop_time =~ ^[0-9]{4}(:[1-9]{1,2})?$ ]]; then
         bail "Invalid run_stop_time format! ---> $run_stop_time <---"
+    fi
+    if ! [[ $chunk_size =~ ^[0-9]+$ ]]; then
+        bail "Invalid chunk_size format! ---> $chunk_size <---"
     fi
 
     # add default months if month isn't given
@@ -606,6 +613,9 @@ function set_simulation_time_vars(){
     run_start_date=$(printf "%04d-%02d-%02d" $run_start_year $run_start_month $run_start_day)
     run_stop_date=$(printf "%04d-%02d-%02d" $run_stop_year $run_stop_month $run_stop_day)
 
+    # get number of chunks between the two dates
+    number_of_chunks=$( get_number_of_chunks start_date=$run_start_date stop_date=$run_stop_date chunk_size=$chunk_size )
+
     # set values in desired file!
     set_shellvar_file_var run_start_date $run_start_date $config_var_file
     set_shellvar_file_var run_start_year $run_start_year $config_var_file
@@ -615,6 +625,73 @@ function set_simulation_time_vars(){
     set_shellvar_file_var run_stop_year $run_stop_year $config_var_file
     set_shellvar_file_var run_stop_month $run_stop_month $config_var_file
     set_shellvar_file_var run_stop_day $run_stop_day $config_var_file
+    set_shellvar_file_var number_of_chunks $number_of_chunks $config_var_file
+}
+
+function process_month_vars(){
+    # within the canesm infrastructure, there are many uses of the following 'month strings',
+    #   months_ab, months_gs, and months_rs.
+    #
+    # Historically, they have generally be used to generate sequences of integers that represent
+    #  the months that correspond to output gs (model), rs (restart), or ab (executables) files.
+    #
+    # This function deteremines these sequences from the following variables:
+    #   months      = # of months in a single job submission
+    #   months_run  = # of months in a single execution
+    #   start_month = the integer month that the chunk started from
+    # and replaces the placeholder strings in the given shell params file
+    #
+    # TODO: get better documenation on the "meanings" of these 'month_*' vars
+    #           - its clear how they're used, but not why they are used that way
+
+    # inputs
+    local months
+    local months_run
+    local start_month
+    local config_var_file
+
+    # worker vars
+    local last_month_in_year
+    local end_month_of_execution_chunk
+    local end_month_of_job_chunk
+    local arg var
+    local months_gs months_rs months_ab
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                         months) months="$val"          ;;
+                     months_run) months_run="$val"      ;;
+                    start_month) start_month="$val"     ;;
+                config_var_file) config_var_file="$val" ;;
+                              *) bail "Invalid command line arg --> $arg <--" ;;
+                esac ;;
+              *) bail "Invalid command line arg --> $arg <--" ;;
+        esac
+    done
+    if ! is_file $config_var_file; then
+        bail "$config_var_file doesn't exist!"
+    fi
+
+    last_month_in_year=$(( start_month + 11 ))
+    end_month_of_execution_chunk=$(( start_month + months_run - 1 ))
+    end_month_of_job_chunk=$(( start_month + months - 1 ))
+
+    # determine sequences of integers
+    months_gs="$(seq $start_month $months_run $last_month_in_year                   | awk '{print ($1-1)%12+1}'|tr '\n' ',')"
+    months_rs="$(seq $end_month_of_execution_chunk $months_run $last_month_in_year  | awk '{print ($1-1)%12+1}'|tr '\n' ',')"
+    months_ab="$(seq $end_month_of_job_chunk $months $last_month_in_year            | awk '{print ($1-1)%12+1}'|tr '\n' ',')"
+
+    echo "Setting month strings to"
+    echo "  months_gs : $months_gs"
+    echo "  months_rs : $months_rs"
+    echo "  months_ab : $months_ab"
+    echo "in $config_var_file"
+    if ! is_file $config_var_file; then
+        sed -i "s#months_gs#${months_gs}#g;s#months_rs#${months_rs}#g;s#months_ab#${months_ab}#g" $config_var_file
+    fi
 }
 
 function create_data_dirs(){
@@ -738,12 +815,15 @@ mv ${call_dir}/${shell_params_file} .
 # get environment/compilation files
 get_platform_config $CANESM_SRC_ROOT $PLATFORM $COMPILER
 
-# get base file defaults and file that will contain dynamic shell vars (i.e. time vars)
-#   and update run start/stop vars
+# get base file defaults
 cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/model_run_basefile_defaults.cfg .
-cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/dynamic_time_vars_template.cfg .
 cp ${CANESM_SRC_ROOT}/CONFIG/COMMON/basefile_defaults/*.cfg .
-set_simulation_time_vars run_start_time=$run_start_time run_stop_time=$run_stop_time config_var_file=${shell_params_file}
+
+# add simulation timing variables to the shell parameters file
+set_simulation_time_vars run_start_time=$run_start_time run_stop_time=$run_stop_time chunk_size=$months_run config_var_file=${shell_params_file}
+
+# replace the 'month_*' strings with their evaluated values so they can be used directly in the infrastructure
+process_month_vars months=$months months_run=$months_run start_month=$run_start_month config_var_file=$shell_params_file
 
 # make link to the basefiles
 ln -sf ${CANESM_SRC_ROOT}/CCCma_tools/cccjob_dir/lib/jobdefs/${model_basefile}_jobdef basefile
@@ -787,13 +867,14 @@ popd >> /dev/null
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Setup/Configure additional infrastructure
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# internal system consideration
 # TODO: think on this further, its possible we can generalize this and make it more 
 #   reliant on config files
-if [[ $PLATFORM == "eccc-xc50" ]]; then
-    # create data storage directories
-    source ${WRK_DIR}/config/${compute_system}.compute_system.cfg
-    create_data_dirs
+if [[ $SEQUENCER == "MAESTRO" ]];
+    if [[ $PLATFORM == "eccc-xc50" ]]; then
+        # create data storage directories
+        source ${WRK_DIR}/config/${compute_system}.compute_system.cfg
+        create_data_dirs
+    fi
 
     # set maestro resources
     set_maestro_resources
