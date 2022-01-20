@@ -13,12 +13,14 @@
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 if [[ $job_start_date == $run_start_date ]]; then
     # first get list of files needed
+    #   - here we set 'make_file_name_list' stop/stop be the same date as we only want files for this month
     export suffix_list=${xc2ppp0_suffix_list}
     export prefix_list=${xc2ppp0_prefix_list:-${uxxx}}
     export runid
     filelist_name=tmp_init_rs_transfer_list
-    date_args=$(printf "--start=%04d:%02d --stop=%04d:%02d" $restart_year $restart_month $restart_year $restart_month)
-    make_file_name_list $date_args $filelist_name || bail "Failed to make $filelist_name!"
+    start_arg=$(printf "%04d:%02d" $restart_year $restart_month)
+    stop_arg=$(printf "%04d:%02d" $restart_year $restart_month)
+    make_file_name_list --start=$start_arg --stop=$stop_arg $filelist_name || bail "Failed to make $filelist_name!"
 
     # source the file list and run the transfer data
     #   (done in a subshell to isolate the environment from the transfer of the main files - not the initial restart files)
@@ -36,8 +38,9 @@ export suffix_list=${xc2ppp_suffix_list}
 export prefix_list=${xc2ppp_prefix_list:-${uxxx}}
 export runid
 filelist_name=tmp_transfer_list
-date_args=$(printf "--start=%04d:%02d --stop=%04d:%02d" $job_start_year $job_start_month $job_stop_year $job_stop_month)
-make_file_name_list $date_args $filelist_name || bail "Failed to make $filelist_name!"
+start_arg=$(printf "%04d:%02d" $job_start_year $job_start_month)
+stop_arg=$(printf "%04d:%02d" $job_stop_year $job_stop_month)
+make_file_name_list --start=$start_arg --stop=$stop_arg $filelist_name || bail "Failed to make $filelist_name!"
 
 echo "Transfer the following files"
 cat $filelist_name

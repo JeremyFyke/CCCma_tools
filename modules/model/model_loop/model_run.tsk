@@ -3,9 +3,10 @@
 #
 # This task simply runs the main CanESM OMIP or ESM/AMIP run
 
-# set time params needed by downstream tasks
+# set time params needed by runscript
 year=$job_start_year
 mon=$job_start_month
+current_year=$job_start_year
 
 # bring the time vars into the environment and re-source the shell params file to 
 #   account for vars that rely on them
