@@ -3,10 +3,10 @@ import argparse
 import re
 import f90nml
 
-def set_sizes(input_file : str, output_file : str):
+def set_sizes(input_file : str, output_file : str, dyncore : str="spectral"):
     """
         Extract the desired parameters from the necessary, and then
-        make the necessary inferences, performing consistency checks, then 
+        make the necessary inferences, performing consistency checks, then
         create a sizes cpp file that will be used in the model compilation
     """
     # get ALL namelists from input file
@@ -14,16 +14,20 @@ def set_sizes(input_file : str, output_file : str):
         input_namelists = f90nml.read(f)
 
     # prepare output variables
-    output_vars = prepare_output_vars(input_namelists)
+    if dyncore == "spectral":
+        output_vars = prepare_output_vars_spectral(input_namelists)
+    elif dyncore == "gem":
+        output_vars = prepare_output_vars_gem(input_namelists)
 
     # write output file
     create_output_file(output_vars,output_file)
 
-def prepare_output_vars(input_namelists : dict) -> dict:
+def prepare_output_vars_spectral(input_namelists : dict) -> dict:
     """
-        Take in various namelists and extract the necessary variables,
-        inferring downstream vars, and performing consistency checks as needed. 
-        Finally, return a dictionary of variables that will be output.
+        Take in various namelists for the spectral model and extract the
+        necessary variables, inferring downstream vars, and performing
+        consistency checks as needed.  Finally, return a dictionary of
+        variables that will be output.
     """
     # define list of input variables and what namelists they live in
     #   - ex: (var_name, namelist_name)
@@ -35,7 +39,7 @@ def prepare_output_vars(input_namelists : dict) -> dict:
                         ('lndcvr_offset','ctem_params'),        # offset between model year and calendar year
                         ('ilev','crit_param_canam_scalar'),     # num. of vert model levels
                         ('levs','crit_param_canam_scalar'),     # num. of vert moisture levels
-                        ('lmt','crit_param_canam_scalar'),      # spectral truncation wave number 
+                        ('lmt','crit_param_canam_scalar'),      # spectral truncation wave number
                         ('lonsld','crit_param_canam_scalar'),   # num. of longs on dynamics grid in single latitude slice
                         ('nlatd','crit_param_canam_scalar'),    # num. of gaussian latitudes on the dynamics grid
                         ('lond','crit_param_canam_scalar'),     # num. of grid points in each sub-domain for dynamics (slices can be chained together)
@@ -62,13 +66,13 @@ def prepare_output_vars(input_namelists : dict) -> dict:
     # pull input variables from the namelists
     #========================================
     for var, namelist in vars_to_extract:
-        try: 
+        try:
             input_vars[var] = input_namelists[namelist][var]
         except KeyError:
             excep_str =  f'{var} is not found in {namelist}! It must be added or, if not, removed'
             excep_str += f' from "vars_to_extract" in set_sizes!'
             raise Exception(excep_str)
-             
+
     #======================
     # populate simple vars
     #======================
@@ -101,7 +105,7 @@ def prepare_output_vars(input_namelists : dict) -> dict:
 
     # ozone levels
     output_vars['ioztyp'] = int(input_vars['ioztyp'])
-    if output_vars['ioztyp'] == 1: 
+    if output_vars['ioztyp'] == 1:
         output_vars['levoz'] = 37
     elif output_vars['ioztyp'] == 2:
         output_vars['levoz'] = 59
@@ -115,10 +119,10 @@ def prepare_output_vars(input_namelists : dict) -> dict:
         output_vars['levoz'] = 49
     else:
         raise Exception("Unsupported ioztype value : {}".format(input_vars['ioztyp']))
-    
+
     # oxidants levels
     output_vars['ioxtyp'] = int(input_vars['ioxtyp'])
-    if output_vars['ioxtyp'] == 0: 
+    if output_vars['ioxtyp'] == 0:
         output_vars['levox'] = int(input_vars['ilev'])
     elif output_vars['ioxtyp'] == 1:
         output_vars['levox'] = 19
@@ -134,7 +138,7 @@ def prepare_output_vars(input_namelists : dict) -> dict:
     ilgsl  = output_vars['lonsl'] + 2
     ilgsld = output_vars['lonsld'] + 2
 
-    # ---- determine the total number of longitude points (accounting for chaining) and 
+    # ---- determine the total number of longitude points (accounting for chaining) and
     #      add 1 to increase performance by limiting cache conflicts (perf. should be tested)
     ilg_tp = ilgsl*nlatj + 1
     ilg_td = ilgsld*nlatjd + 1
@@ -146,6 +150,62 @@ def prepare_output_vars(input_namelists : dict) -> dict:
     # spectral truncation wave number
     output_vars['lmtotal'] = int(input_vars['lmt']) + 1
     return output_vars
+
+def prepare_output_vars_gem(input_namelists : dict) -> dict:
+    """
+        Take in various namelists for the gem model and extract the
+        necessary variables, inferring downstream vars, and performing
+        consistency checks as needed.  Finally, return a dictionary of
+        variables that will be output.
+    """
+    # define list of input variables and what namelists they live in
+    #   - ex: (var_name, namelist_name)
+    vars_to_extract = [ ("IOZTYP", "cccma_psizes"),             # switch for ozone distribution
+                        ("LEVOZ", "cccma_psizes"),              # number of ozone levels
+                        ("NRFP", "cccma_psizes"),               # number of secondary radiation calls
+                        ("hyb", "vert_layers")]                 # list of GEM vertical levels
+
+    # initiate dictionaries
+    input_vars  = {}
+    output_vars = {}
+
+    #========================================
+    # pull input variables from the namelists
+    #========================================
+    for var, namelist in vars_to_extract:
+        try:
+            input_vars[var] = input_namelists[namelist][var]
+        except KeyError:
+            excep_str =  f'{var} is not found in {namelist}! It must be added or, if not, removed'
+            excep_str += f' from "vars_to_extract" in set_sizes!'
+            raise Exception(excep_str)
+
+    #=========================================================
+    # perform consistency checks, calculations, and inferences
+    #=========================================================
+    # number of levels
+    output_vars['ilev'] = num_elements(input_vars['hyb'])
+
+    return output_vars
+
+def num_elements(field):
+    """
+        Take in a field and determine number of elements, accounting
+        for the fact that unless the namelist variable, read in
+        via f90nml, has more than one element, it WONT be read in as a list,
+        making ``len()`` unusable.
+    """
+    if isinstance(field, list):
+        _num_elements = len(field)
+    elif isinstance(field, str):
+        if not field.strip():
+            # empty string
+            _num_elements = 0
+        else:
+            _num_elements = 1
+    else:
+        _num_elements = 1
+    return _num_elements
 
 def create_output_file(output_vars : dict, output_file : str, macro_prefix : str="_PAR_"):
     """
@@ -167,13 +227,17 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=description)
 
     # Define REQUIRED arguments
-    parser.add_argument("input_file", 
+    parser.add_argument("input_file",
         help="File containing the necessary parameters used to prep the sizes variable definitions (model namelist file)")
     parser.add_argument("output_file",
         help="The desired file to store the processed variable definitions (cpp sizes file)")
+
+	# Define OPTIONAL arguments
+    parser.add_argument("-d", "--dyncore", metavar="DYN-CORE", dest='dyncore', choices=['spectral','gem'], default='spectral',
+        help="The dynamical core used in this model.")
 
     #===============================================
     # Parse arguments and launch processing function
     #===============================================
     args = parser.parse_args()
-    set_sizes(input_file=args.input_file, output_file=args.output_file)
+    set_sizes(input_file=args.input_file, output_file=args.output_file, dyncore=args.dyncore)

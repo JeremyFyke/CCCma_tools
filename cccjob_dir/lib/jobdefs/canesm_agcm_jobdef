@@ -132,10 +132,27 @@
  albtable=nasa_albedo_lookup_table_v3
  snow_rt_lut=snow_rt_lut2
 
-# files for PLA.
- actdat1=''
- coagdat=''
- ssdat=''
+# files for PLA
+actdat1=''
+coagdat=''
+ssdat=''
+
+# Files for gas phase chemistry. When running with switch_gas_chem=TRUE, set
+# the correct names for these files under the chem runmode on canesm.cfg.
+#
+# ---- 1. file for initialization of gas-phase chemistry tracers; reference year
+ initspe=''
+ init_ref_yr=''
+# ---- 2. transient stratospheric aerosol surface area density
+ ssadtran=''
+# ---- 3. climatological tropospheric sulphate surface area
+ initso4=''
+# ---- 4. clear-sky photolysis rate look-up tables
+ jtab1=''
+ jtab2=''
+# ---- 5. files of emissions on model grid
+ emisfile=''
+ acftemfl=''
 
 # llchem is the name of the non-transient aerosol emissions forcing data.
 # llchem=ipemi_cl_128_64;
@@ -281,7 +298,7 @@
 # new setting for oxidants. For now, relevant settings are {0,1}.
 # ioxtyp=0 => CMIP6 setup. Input field is on model thermodynamic levels.
 # ioxtyp=1 => input field is on pressure levels (19 levels).
- ioxtyp=0;
+ ioxtyp=1;
  if [ "$ioxtyp" -eq 0 ] ; then
    oxi=iphoxlp_cmam-961v_128_64
  else
@@ -442,9 +459,9 @@ couplermod="00000";
   ntld="    1";   ntlk="    3";   ntwt="    2";   iflm="    1";
 
   g01="-0108"; g02="-0144"; g03="-0190"; g04="-0250"; g05="-0327";
-  g06="-0426"; g07="-0550"; g08="-0708"; g09="-0904"; g10="   11";
-  g11="   15"; g12="   18"; g13="   23"; g14="   28"; g15="   35";
-  g16="   43"; g17="   52"; g18="   64"; g19="   77"; g20="   92";
+  g06="-0426"; g07="-0550"; g08="-0708"; g09="-0904"; g10="99115";
+  g11="99145"; g12="99182"; g13="99228"; g14="99283"; g15="99350";
+  g16="99430"; g17="99525"; g18="99637"; g19="99769"; g20="99923";
   g21="  110"; g22="  131"; g23="  154"; g24="  181"; g25="  211";
   g26="  245"; g27="  283"; g28="  325"; g29="  370"; g30="  420";
   g31="  474"; g32="  531"; g33="  592"; g34="  648"; g35="  698";
@@ -462,9 +479,9 @@ couplermod="00000";
   g91="     "; g92="     "; g93="     "; g94="     "; g95="     ";
   g96="     "; g97="     "; g98="     "; g99="     ";
   h01="-0108"; h02="-0144"; h03="-0190"; h04="-0250"; h05="-0327";
-  h06="-0426"; h07="-0550"; h08="-0708"; h09="-0904"; h10="   11";
-  h11="   15"; h12="   18"; h13="   23"; h14="   28"; h15="   35";
-  h16="   43"; h17="   52"; h18="   64"; h19="   77"; h20="   92";
+  h06="-0426"; h07="-0550"; h08="-0708"; h09="-0904"; h10="99115";
+  h11="99145"; h12="99182"; h13="99228"; h14="99283"; h15="99350";
+  h16="99430"; h17="99525"; h18="99637"; h19="99769"; h20="99923";
   h21="  110"; h22="  131"; h23="  154"; h24="  181"; h25="  211";
   h26="  245"; h27="  283"; h28="  325"; h29="  370"; h30="  420";
   h31="  474"; h32="  531"; h33="  592"; h34="  648"; h35="  698";
@@ -482,9 +499,7 @@ couplermod="00000";
   h91="     "; h92="     "; h93="     "; h94="     "; h95="     ";
   h96="     "; h97="     "; h98="     "; h99="     ";
 
-# namelists
-
- sref="   7.18E-3";   spow="        1.";
+ sref="  7.27e-03";   spow="        1.";
 
 #  * ...................... End Critical Parameters ...........................
 

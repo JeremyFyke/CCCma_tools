@@ -365,13 +365,19 @@ function config_coupler_nl_coupler_par(){
     esac
 
     # make the modifications
-    mod_nl nl_coupler_par  windstress_remap              \
-                           landfrac_bug                  \
+    mod_nl nl_coupler_par  landfrac_bug                  \
                            cpl_rs_abort_if_missing_field \
                            bulk_in_cpl                   \
                            specified_bc_year_offset      \
                            _char_env_runid               \
                            couple_serial                 \
+                           _char_momentum_flux           \
+                           _char_water_flux              \
+                           _char_heat_flux               \
+                           _char_windspeed               \
+                           _char_ice_melt                \
+                           _char_pressure                \
+                           _char_tracer                  \
                            nlon_o                        \
                            nlat_o >> ${mod_nl_log_file} 2>&1
 }
