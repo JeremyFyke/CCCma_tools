@@ -693,9 +693,10 @@ function process_month_vars(){
     echo "  months_rs : $months_rs"
     echo "  months_ab : $months_ab"
     echo "in $config_var_file"
-    if ! is_file $config_var_file; then
-        sed -i "s#months_gs#${months_gs}#g;s#months_rs#${months_rs}#g;s#months_ab#${months_ab}#g" $config_var_file
-    fi
+    sed -i "s#months_gs#${months_gs}#g;s#months_rs#${months_rs}#g;s#months_ab#${months_ab}#g" $config_var_file
+    set_shellvar_file_var months_gs $months_gs $config_var_file
+    set_shellvar_file_var months_rs $months_rs $config_var_file
+    set_shellvar_file_var months_ab $months_ab $config_var_file
 }
 
 function create_data_dirs(){
@@ -743,14 +744,19 @@ function set_maestro_resources(){
     # NOTE: we will probably want to make the maestro_resource_file lives outside
     #   of VCS
     local maestro_resource_file
+    local number_of_loops
     maestro_resource_file="${WRK_DIR}/resources/resources.def"
 
     # Set the machines (comes from ${compute_system}.compute_system.cfg)
-    sed -i "s/FRONTEND=.*/FRONTEND=${FRONTEND}/g" $maestro_resource_file
-    sed -i "s/BACKEND=.*/BACKEND=${BACKEND}/g"    $maestro_resource_file
+    set_shellvar_file_var FRONTEND ${FRONTEND} $maestro_resource_file
+    set_shellvar_file_var BACKEND ${BACKEND} $maestro_resource_file
 
     # Set the job name prefix
-    sed -i "s/SEQ_JOBNAME_PREFIX=.*/SEQ_JOBNAME_PREFIX=${runid}-/g" $maestro_resource_file
+    set_shellvar_file_var SEQ_JOBNAME_PREFIX ${runid}- $maestro_resource_file
+
+    # Set the loop counts
+    number_of_loops=$(get_shellvar_file_var number_of_chunks ${run_config_dir}/${shell_params_file})
+    set_shellvar_file_var NUMBER_OF_LOOPS $number_of_loops $maestro_resource_file
 }
 
 function parse_arguments(){

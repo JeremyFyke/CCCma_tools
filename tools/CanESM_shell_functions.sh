@@ -240,7 +240,7 @@ function get_shellvar_file_var(){
     fi
     
     # extract value
-    var_value=$(grep -oP --color=never "(?<${var}=)\S+" $shellvar_file)
+    var_value=$(grep -oP --color=never "(?<=${var}=)\S+" $shellvar_file)
     echo $var_value
 }
 
