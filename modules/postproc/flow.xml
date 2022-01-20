@@ -7,14 +7,24 @@
         <SUBMITS sub_name="diagnostics"/>
         <SUBMITS sub_name="netcdf_conv"/>
         <SUBMITS sub_name="clean_up"/>
-        <TASK name="transfer_data"/>
+        <TASK name="transfer_data">
+            <DEPENDS_ON dep_name="/canesm/model/model_loop/model_run"
+                        index="model_loop=$((LOOP_INDEX))"
+                        local_index="postproc_loop=$((LOOP_INDEX))"/>
+        </TASK>
         <FAMILY name="rebuild">
+            <DEPENDS_ON dep_name="/canesm/postproc/postproc_loop/transfer_data"
+                        index="postproc_loop=$((LOOP_INDEX))"
+                        local_index="postproc_loop=$((LOOP_INDEX))"/>
             <SUBMITS sub_name="rebuild_agcm_tiles"/>
             <SUBMITS sub_name="rebuild_ocean_tiles"/>
             <TASK name="rebuild_agcm_tiles"/>
             <TASK name="rebuild_ocean_tiles"/>
         </FAMILY>
         <FAMILY name="diagnostics">
+            <DEPENDS_ON dep_name="/canesm/postproc/postproc_loop/rebuild"
+                        index="postproc_loop=$((LOOP_INDEX))"
+                        local_index="postproc_loop=$((LOOP_INDEX))"/>
             <SUBMITS sub_name="runtime_diagnostics"/>
             <SUBMITS sub_name="agcm_diag"/>
             <SUBMITS sub_name="ocean_diag"/>
@@ -30,8 +40,18 @@
             <TASK name="split_agcm_files"/>
             <TASK name="ocean_diag"/>
         </FAMILY>
-        <TASK name="netcdf_conv"/>
+        <TASK name="netcdf_conv">
+            <DEPENDS_ON dep_name="/canesm/postproc/postproc_loop/diagnostics"
+                        index="postproc_loop=$((LOOP_INDEX))"
+                        local_index="postproc_loop=$((LOOP_INDEX))"/>
+        </TASK>
         <FAMILY name="clean_up">
+            <DEPENDS_ON dep_name="/canesm/postproc/postproc_loop/diagnostics"
+                        index="postproc_loop=$((LOOP_INDEX))"
+                        local_index="postproc_loop=$((LOOP_INDEX))"/>
+            <DEPENDS_ON dep_name="/canesm/postproc/postproc_loop/netcdf_conv"
+                        index="postproc_loop=$((LOOP_INDEX))"
+                        local_index="postproc_loop=$((LOOP_INDEX))"/>
             <SUBMITS sub_name="archive_data"/>
             <TASK name="archive_data">
                 <SUBMITS sub_name="clean_back_end"/>
@@ -42,7 +62,8 @@
         </FAMILY>
     </LOOP>
     <TASK name="netcdf_concat">
-        <DEPENDS_ON type="node" status="end" dep_name="/canesm/model"/>
+        <DEPENDS_ON dep_name="/canesm/model"/>
+        <DEPENDS_ON dep_name="/canesm/postproc/postproc_loop"/>
     </TASK>
 </MODULE>
 
