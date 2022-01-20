@@ -18,14 +18,14 @@ set -a
  phys_nodex=1;
  nnodex=1;
  nprocx=$chunk_size;
- 
+
  username="username"; user="USER"; nqsprfx="${flabel}"; nqsext="";
  dtime="3600"; gptime="3600"; stime="3600";
  memory_agcm_diag="8gb";
  memory1="${memory_agcm_diag}"; memory2="8gb"; memory3="8gb";
  CCRNTMP_agcm_diag="$CCRNTMP"; TMPFS_agcm_diag="";
  CCRNTMP="${CCRNTMP_agcm_diag}"; TMPFS="${TMPFS_agcm_diag}";
- 
+
  plunit=vic; plpfn=$flabel;
  oldiag="diag4";
 
@@ -41,65 +41,12 @@ set -a
  g1="        1"; g2="999999999"; g3="   1";
  a1="        1"; a2="999999999"; a3="   1";
  lml="  995";  d="B";
- lay="    2";   coord=" ET15"; topsig="-1.00"; moist=" QHYB"; plid="      50.0";
- sref="  7.27e-03"; spow="        1.";
+ lay="    2";   coord=" ET15"; topsig="-1.00"; plid="      50.0";
  m01="  012";
 
  issp="   24"; isgg="   24"; israd="   12"; isbeg="   12";
 
- itrvar="QHYB";   ntrac="   16";
  trac=" BCO  BCY  OCO  OCY  SSA  SSC  DUA  DUC  DMS  SO2  SO4  CO2";
-
-# tracer names
-
-  it01=LWC;  it02=IWC;  it03=BCO;  it04=BCY;  it05=OCO;
-  it06=OCY;  it07=SSA;  it08=SSC;  it09=DUA;  it10=DUC;
-  it11=DMS;  it12=SO2;  it13=SO4;  it14=HPO;  it15=H2O;
-  it16=CO2;
-
-# tracer reference values (default=0 for all tracers)
-
-  xref01=0.         #   LWC
-  xref02=0.         #   IWC
-  xref03=4.40e-10   #   BCO
-  xref04=3.97e-10   #   BCY
-  xref05=1.38e-09   #   OCO
-  xref06=2.38e-09   #   OCY
-  xref07=1.19e-08   #   SSA
-  xref08=1.01e-07   #   SSC
-  xref09=4.30e-07   #   DUA
-  xref10=3.08e-06   #   DUC
-  xref11=1.25e-10   #   DMS
-  xref12=6.80e-09   #   SO2
-  xref13=1.39e-09   #   SO4
-  xref14=0.0        #   HPO
-  xref15=0.0        #   H2O
-  xref16=0.0        #   CO2
-
-# tracer power values (default=1 for all tracers)
-
-  xpow01=1.         #   LWC
-  xpow02=1.         #   IWC
-  xpow03=1.         #   BCO
-  xpow04=1.         #   BCY
-  xpow05=1.         #   OCO
-  xpow06=1.         #   OCY
-  xpow07=1.         #   SSA
-  xpow08=1.         #   SSC
-  xpow09=1.         #   DUA
-  xpow10=1.         #   DUC
-  xpow11=1.         #   DMS
-  xpow12=1.         #   SO2
-  xpow13=1.         #   SO4
-  xpow14=1.         #   HPO
-  xpow15=1.         #   H2O
-  xpow16=1.         #   CO2
-
-# tracer advection: 1/0 flag for tracer advection (on/off)
-  adv01=0;   adv02=0;  adv03=1;   adv04=1;    adv05=1;
-  adv06=1;   adv07=1;  adv08=1;   adv09=1;    adv10=1;
-  adv11=1;   adv12=1;  adv13=1;   adv14=0;    adv15=0;
-  adv16=1;
 
  plv="   44"; p01="-0100"; p02="-0150"; p03="-0200"; p04="-0300"; p05="-0500";
               p06="-0700"; p07="   10"; p08="   15"; p09="   20"; p10="   30";
@@ -125,16 +72,16 @@ set -a
  # 2: all 3-D/zonal mean variables on pressure levels, saved in _dp and _dx files
  daily_cmip6_tiers="1 2"
 
-# Options for epflux_cmip6.dk    
- nbands="0";  # to process all zonal wavenumbers (k) 
+# Options for epflux_cmip6.dk
+ nbands="0";  # to process all zonal wavenumbers (k)
 
 # nbands="1";            # to process a single wavenumber band, in addition to all k
-# mfirst_band1="   1";   # starting k of first band  
-# mlast_band1="   3";    # ending k of first band  
-# plotlab_band1="M=1-3"  # label for plots 
+# mfirst_band1="   1";   # starting k of first band
+# mlast_band1="   3";    # ending k of first band
+# plotlab_band1="M=1-3"  # label for plots
 # maxf="  64";           # maxf=lon/2  (needed for llafrb & used only if nbands > 0)
 
-# Options for gwdiag_cmip6.dk   
+# Options for gwdiag_cmip6.dk
 # number of saves per day (4 => 6hr data)
  nsavesgw_per_day="   4" ### NB FOR RUNS DONE PRIOR TO ~FEB 18, 2019 this parameter should be set to 1
 
@@ -161,7 +108,7 @@ gssave=off     # =on to save subdaily main prognostic gridded variables on eta l
 spsave=off     # =on to save subdaily main prognostic spectral variables on pressure levels (in gpintstats2.dk)
 gpxsave=off    # =on to save subdaily traces on pressure levels (in xstats5.dk)
 dxsave=on      # =on to save daily zonal (mean) data (in epflux_cmip6.dk and gwdiag_cmip6.dk)
-nocleanup=off  # =on to deactivate cleanall.dk and leave all subdaily files saved as ${flabel}_* on disk 
+nocleanup=off  # =on to deactivate cleanall.dk and leave all subdaily files saved as ${flabel}_* on disk
 tdfiles=off    # =on means AGCM creates tendency files, =off does not create them
 
 #  * ............................. Deck Definition .............................
