@@ -7,20 +7,12 @@ source clean_front_end_files.sh
 
 # Clean frontend sequencer directories
 if (( MAESTRO_CLEAN_TMPDIRS == 1 )); then 
-    if (( chunk_count > ( MAESTRO_CLEANUP_LAG - 1 ) )); then # we index counts starting at 0
+    if (( chunk_count > MAESTRO_CLEANUP_LAG )); then
         chunk_to_delete=$(( chunk_count - MAESTRO_CLEANUP_LAG )) 
         work_directories_to_delete=""
         for dir in ${MAESTRO_CLEAN_FE_TASKS}; do 
             work_directories_to_delete="${work_directories_to_delete} ${SEQ_WORKBASE}/canesm/${dir}+${chunk_to_delete}" 
         done
-        
-        # if cleaning the 0th iteration, clean the additional task dirs from the -1 iteration
-        if (( chunk_to_delete == 0 )); then
-            for dir in ${MAESTRO_CLEAN_FE_TASKS_INIT}; do
-                work_directories_to_delete="${work_directories_to_delete} ${SEQ_WORKBASE}/canesm/${dir}+-1"
-            done
-        fi
-
         rm -rf $work_directories_to_delete
     fi
 fi
