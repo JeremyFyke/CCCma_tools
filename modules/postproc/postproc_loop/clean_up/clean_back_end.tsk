@@ -12,8 +12,8 @@ source clean_back_end_files.sh
 #           - additionally, I really don't like the way this is configured. I will probably change when
 #               restructure the suite
 if (( MAESTRO_CLEAN_TMPDIRS == 1 )); then 
-    if (( chunk_count > MAESTRO_CLEANUP_LAG )); then
-        chunk_to_delete=$(( chunk_count - MAESTRO_CLEANUP_LAG )) 
+    if (( loop_index > MAESTRO_CLEANUP_LAG )); then
+        chunk_to_delete=$(( loop_index - MAESTRO_CLEANUP_LAG ))
         work_directories_to_delete=""
         for dir in ${MAESTRO_CLEAN_BE_TASKS}; do 
             work_directories_to_delete="${work_directories_to_delete} ${SEQ_WORKBASE}/canesm/${dir}+${chunk_to_delete}" 
