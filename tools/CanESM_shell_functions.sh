@@ -126,8 +126,13 @@ function date_precedes(){
 function strip_leading_zeros(){
     # function to strip leading zeros
     local number_to_strip
+    local number_to_output
     number_to_strip=$1
-    echo $number_to_strip | sed 's/^0*//'
+    number_to_output=$(echo $number_to_strip | sed 's/^0*//')
+    
+    # if all numbers were removed, then an all zero number was given, return the last 0
+    [[ -z $number_to_output ]] && number_to_output=0
+    echo $number_to_output
 }
 
 function pad_integer(){
