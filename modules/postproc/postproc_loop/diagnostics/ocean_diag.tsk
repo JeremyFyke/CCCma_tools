@@ -1,7 +1,7 @@
 #!/bin/bash
 #   ocean_diag.tsk
-year=${job_stop_year}
-mon=${job_stop_year}
+year=$(pad_integer ${job_stop_year} 4)
+mon=$(pad_integer ${job_stop_month} 2)
 start_rtdiag_array=(${start_rtdiag//:/ })
 year_rtdiag_start=${start_rtdiag_array[0]:-1}
 month_rtdiag_start=${start_rtdiag_array[1]:-1}
