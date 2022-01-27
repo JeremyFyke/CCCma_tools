@@ -4,8 +4,8 @@
 # This task simply runs the main CanESM OMIP or ESM/AMIP run
 
 # set time params needed by runscript
-year=$job_start_year
-mon=$job_start_month
+year=$(pad_integer $job_start_year 4)
+mon=$(pad_integer $job_start_month 2)
 current_year=$job_start_year
 
 # bring the time vars into the environment and re-source the shell params file to 
