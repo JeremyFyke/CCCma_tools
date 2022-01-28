@@ -13,11 +13,11 @@ def main():
     subparsers = parser.add_subparsers(dest='command')
     
     setup = subparsers.add_parser('setup', help='Setup rundirectory and clone source code')
-    setup.add_argument('--runid', required=True, help='The name of the run to use')
+    setup.add_argument('--runid', required=True, help='The name of the run to use. Typically a unique short string, not including "_" or special chars.')
     setup.add_argument('--repo', default='git@gitlab.com:cccma/canesm.git', help='url or path or repository to clone')
     setup.add_argument('--ver', default='develop_canesm', help='Version of the code to clone (commit, branch, tag...')
     setup.add_argument('--exp', default='cmip6-piControl', help='The experiment to run, contained under experiments directory in CanESM/CONFIG')
-    setup.add_argument('--model', required=True, default='', help='Optional. The model run, contained under model in CanESM/CONFIG. Can be changed later.')
+    setup.add_argument('--model', default=None, help='Optional. The model run, contained under model in CanESM/CONFIG. Can be changed later.')
     setup.add_argument('--fetch_method', default='clone', help='Defaults to "clone". Optionally specify "link" or "copy" to softlink or copy the code from disk instead of cloning')
 
     config = subparsers.add_parser('config', help='Configure a simulation')
@@ -31,7 +31,7 @@ def main():
     list.add_argument('-m', '--models', action='store_true', required=False, help='Supported model names')
     list.add_argument('-p', '--platforms', action='store_true', required=False, help='Supported machine names')
     list.add_argument('-c', '--compilers', action='store_true', required=False, help='Supported compiler names for this machine')
-    list.add_argument('-o', '--options', nargs='?', default=False, const='no_opt', required=False, help='Available model options')
+    list.add_argument('-o', '--options', nargs='?', default=False, const="no_opt", required=False, help='Available model options')
     
     summary = subparsers.add_parser('summary', help='Print summary of a current imsi simulation configuration')
     summary.add_argument('-d', '--detail', required=False, default=0, type=int, help='Integer level of detail for summary (1-3)')

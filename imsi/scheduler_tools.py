@@ -142,7 +142,7 @@ class simulation_scheduler(scheduler):
             
             # Create and go to the run scratch directory
             f.write("\n# Create a scratch directory\n")
-            f.write(f"IMSI_SCRATCH={self.sim.machine_config['scratch_dir']}/{self.sim.run_config['runid']}_scratch_{job_identifier}_${{CURRENT_YEAR}}_$$\n")
+            f.write(f"IMSI_SCRATCH={self.sim.machine_config['scratch_dir']}/{self.sim.run_config['runid']}/{self.sim.run_config['runid']}_scratch_{job_identifier}_${{CURRENT_YEAR}}_$$\n")
             f.write("mkdir -p $IMSI_SCRATCH\n")
             f.write("cd $IMSI_SCRATCH\n")
             f.write("\n")   

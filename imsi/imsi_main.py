@@ -10,12 +10,14 @@ import subprocess
 import pickle
 import sys
 from datetime import datetime
+from string import Formatter
 
 # Below are local modules
 from imsi import git_tools
 from imsi import nml_tools
 from imsi.scheduler_tools import simulation_scheduler
-from imsi.utils import delete_or_abort, get_date_string, parse_vars, load_json, update, delete_or_abort, flatten, combine_configs, parse_config_inheritance
+from imsi.utils import delete_or_abort, get_date_string, parse_vars, load_json, update
+from imsi.utils import flatten, combine_configs, parse_config_inheritance, recursive_lookup
 
 """
 TODO:
@@ -26,9 +28,13 @@ TODO:
 
 - Options and selections
    - Add functionality to print specific configs from the CLI. Introduce functionality to show and select/apply options (see list and set).
-   - Add functionality to modify things after initial setup (see: set & update)
-   - Need diagnostic and sequencing options.
-   - Handling local specifications of files, e.g. restarts and also locally defined forcing files
+   - Add functionality to modify things after initial setup (see: set & update & config).
+   - Need to make at least some things specified as sensible defaults in the compset (e.g. start, stop, parent_runid, parent_branch_time)
+     easily chanegeable by the user. Ideally, this should be done in a configurable way - i.e. not hardcoded, but set a list of fields to
+     be changeable. How does this interact / relate to "run_config". 
+   - Need some sequencing options (months?).
+   - "sequencing" vs compsets for setting items including parent and start/stop
+
 
 - Structural / core coding issues
    - How set use "internal" imsi variables in configuration?
@@ -38,12 +44,30 @@ TODO:
         ...:     if 'shell' in k:
         ...:         print(k)
 
-   - Maybe try to come up with a way to "apply" a defined shell function to some kind of imsi list
+   - At setup
+    - hashes should be recorded in the log
+    - It should be an option where to place the code directory
+
+   - User overrides
+    - especially key variables like scratch and storage directory should be settable in ~/.imsi/imsi-user-config.json 
+
+   - inheritance
+    - consider an "inherits from" mapping that defines all the inheritance structure. 
+    - e.g. { "inheritance": {"compset_config" : "sequencing["time"]", }} or
+    - { "inheritance": {"compset_config" : {["model_config", "experiment_config", "sequencing["time"]"]}} 
+    - where the latter defines a new config (compset_config) as the combination of model experiment and sequencing.
+
+
+   - Maybe try to come up with a way to "apply" a defined shell function to some kind of imsi list.
+     The point here is to avoid hardcoding things like "save" in the lists. Generators could help.
       - e.g. - packing of files into directories.
              - "save" of input_files
 
    - Within the CanESM framework, a central issue is defining some kind of global time parameters
     that are used consistently throughout components. 
+
+   - Should things like "machines" be abstracted into their own classes? Would this provide utility or just uncessary complexity. Throught the configuration
+    they are functionaly classes.
 
 - Supported experiments / tests
    - test abrupt-4xCO2 experiment
@@ -67,7 +91,7 @@ TODO:
    - Generalize the submission scripting and specification of resources (partly done for slurm and pbs but can be improved)
    - Move model run command to model from machine config. In machine config include some other info like cpuspernode.
       - Note this is difficult because there is a cross dependency between model and machine
-
+      - specify a number of cpus/node in machine_config and try to use that to compute total resource from the sum of component requests.
 
 Introduce utils to achieve some tasks, possibly including tools to:
    - Be able to adjust counters (?) for namelist inputs
@@ -312,6 +336,7 @@ class Simulation(Configuration):
         self._config["diag_config"] = self.database["diagnostics"]
         self.scheduler = simulation_scheduler(self.machine_config["batch_commands"]["scheduler"], self)
         self.set_compset(selected_experiment, selected_model=selected_model)
+        self.set_shell_config()
         print(self.options)
 
     @property
@@ -391,12 +416,50 @@ class Simulation(Configuration):
         self._config["compset_config"] = {self.compset : experiment}
         del self._config["experiments"] 
 
+    def set_shell_config(self):
+        """Set shell parameters based on shell_config.json and internal imsi variables"""
+
+        # This provides a general way to create a shell parameters file, built up from variables
+        # defined somewhere in the imsi configuration. Its reliance on unique keys could be problematic, and the parsing
+        # might lead to issues. Works in basic testing, however the robustness will need to be assessed in the wild.
+        # One obvious issue is if `shell_config.json` contains entries like "${VARIABLE}", then the processing below
+        # will look for 'VARIABLE' in imsi keys and fail (or if it succeeds it will be wrong).
+
+        raw_shell_config = self.database['shell_config'] # raw mapping of imsi to shell variables defined in shell_config.json
+        
+        # Do the lookup for each item.
+        local_shell_config = {}
+        for k, v in raw_shell_config.items():
+            # Use formatter to get the names of all references in the string ({name})
+            # If there a way to skip {} preceeded by "$"??? That should be done if possible
+            # Maybe with a regex instead.
+            used_keys = [fn for _, fn, _, _ in Formatter().parse(v) if fn is not None]
+            if not used_keys:
+                local_shell_config[k] = v
+            else:
+                # Create a dictionary, where for each key we assign the unique imsi config value
+                format_dict = {}
+                for key in used_keys:
+                    result = set(list(recursive_lookup(key, self._config)))
+                    if len(result) !=1:
+                        # No results or no unique results
+                        raise ValueError(f"Could not find a unique imsi definition of {v}")
+                    else:
+                        format_dict[key] = result.pop()
+                # Now we format the original string from shell_config.json with desired values from imsi        
+                local_shell_config[k] = v.format(**format_dict)
+        self._config['shell_config'] = local_shell_config
+
+    @property
+    def shell_config(self):
+        return self._config["shell_config"]
+
     def summary(self, detail=0):
         print(f"Imsi simulation summary for {self.run_config['runid']}:")   
-        print(json.dumps(self.selections, sort_keys=False, indent=2))
-        print(json.dumps(self.options, sort_keys=False, indent=2))  
+        print("Selections:", json.dumps(self.selections, sort_keys=False, indent=2))
+        print("Options: ", json.dumps(self.options, sort_keys=False, indent=2))  
         if detail==1:
-            print(json.dumps(self.run_config, sort_keys=False, indent=2))    
+            print("run_config:", json.dumps(self.run_config, sort_keys=False, indent=2))    
         if detail>1:
             print(json.dumps(self._config, sort_keys=False, indent=2))
 
@@ -435,7 +498,24 @@ class Simulation(Configuration):
             shutil.rmtree(run_config_dir)
 
         os.mkdir(run_config_dir)
+
+        # Could be done here, but if there are variables like $USER in paths then python will
+        # not resolve them correctly.
+        # Create the output directory
+        #if 'OUTPUT_DIR' not in self.shell_config.keys():
+        #    output_dir = os.path.join(self.machine_config['storage_dir'], self.run_config['runid'], 'OUTPUT_DEFAULT')
+        #    self.shell_config['OUTPUT_DIR'] = output_dir
+        #else:
+        #    output_dir = self.shell_config['OUTPUT_DIR']
+        #if not os.path.exists(output_dir):
+        #    os.mkdir(output_dir)
+
+        # Change to config dir and setup    
         os.chdir(run_config_dir)
+
+        # refresh the shell config
+        self._config['shell_config'] = {}
+        self.set_shell_config()
 
         # Output the computational_environment file
         self.write_computational_environment()
@@ -445,6 +525,9 @@ class Simulation(Configuration):
 
         # Output shell parameters
         self.write_shell_parameters()
+
+        # Output shell parameters
+        #self.write_path_configration()
 
         # Output diag parameters
         self.write_diag_parameters()
@@ -458,6 +541,7 @@ class Simulation(Configuration):
         self.write_run_cmd_file()
 
         # Possibly this should be inside a config for the whole coupled model?
+        # In other words, files to extract should be listed in a json, not hardcoded.
         shutil.copyfile(os.path.join(self.imsi_config_path, 'models', self.model_config['model_run_script']),
                         self.model_config['model_run_script'])
         
@@ -560,6 +644,11 @@ class Simulation(Configuration):
         self.write_submission_file()
         self.write_diag_submission_file()
 
+        # Maybe should be a json-specified list of utility scripts that can be extracted, perhaps to bin or wrk_dir
+        shutil.copy(os.path.join(self.imsi_config_path, "models", "save_restart_files.sh"), "save_restart_files.sh")
+        #for k, v in self.database['utility_config'].items():
+        #    shutil.copy(os.path.join(self.imsi_config_path, v), os.path.join(self.run_config['work_dir'], k))
+            
     def write_shell_parameters(self):
         """
         This creates a shell_parameters file for the simulation, that contains
@@ -568,19 +657,8 @@ class Simulation(Configuration):
         This should be as limited as possible, since hopefully there is minimal
         downstream shell scripting. However, it is required during development
         with mixed shell-python scripting.
-        """
-        # Contrived to make compile_canesm.sh work. Should be replaced with a way to define these elements in a json.
-        if not self.run_config:
-            run_config ={}
-        self.shell_config=OrderedDict({
-            "RUNID" :  self.run_config['runid'],
-            "WRK_DIR" : self.run_config['work_dir'],
-            "EXEC_STORAGE_DIR" : os.path.join(self.run_config['work_dir'], "bin"), # Need to think how to generically handle scratch and permanent storage
-            "CANESM_SRC_ROOT" : self.run_config['source_path'],
-            "OUTPUT_DIR" : os.path.join(self.run_config['work_dir'], 'output'),
-            "DATAPATH_DB" : self.machine_config['input_file_database']
-        })
-
+        """                
+        # This adds selected information from each component to the list of shell parameters, include exe names and MPI sizes.
         for component, component_config in self.compset_config['components'].items():
             if "exec" in component_config.keys():
                 self.shell_config[f'{component}_EXEC'] = component_config["exec"]
@@ -615,7 +693,8 @@ class Simulation(Configuration):
         for k, v in flat_diag_config.items():
             key = k.split('>')[-1]
             flat_diag_config_onekey[key] = v
-        
+
+        print("WRITE DIAG PARAMS")
         with open(f'diag_parameters', 'w') as f: #_{self.machine}_{self.compiler}
             f.write("# Imsi created diag environment file\n")
             datestr = get_date_string()
@@ -643,6 +722,20 @@ class Simulation(Configuration):
             f.write(f"CURRENT_YEAR={self.compset_config['start_year']}\n")
             f.write(f"DIAG_YEAR={self.compset_config['start_year']}\n")
             #f.write(f"IMSI_RESUBMIT=FALSE\n")
+
+    def write_path_configration(self):
+        def write_mk_and_link(path, f):
+            f.write(f"mkdir -p {path}\n")
+            f.write("mkdir -p ${WRK_DIR}/hub ; cd ${WRK_DIR}/hub\n")
+            f.write(f"ln -s {path} .\n")
+
+        with open(f'path_configuration.sh', 'w') as f: 
+            f.write("# Imsi created path config file\n")
+            datestr = get_date_string()
+            f.write(f"# Created for machine: {self.machine} on date: {datestr}\n")
+            write_mk_and_link("$EXEC_STORAGE_DIR", f)
+            write_mk_and_link("$RUNPATH", f)
+
 
     def write_run_cmd_file(self):
         """Only for testing. Should potentially be put directly into the run file?
@@ -717,14 +810,13 @@ class Simulation(Configuration):
         # Check first the option is valid
         for option, selection in selected_options.items():
             if option in all_options.keys():
-                if selection in all_options[option]['options'].keys():
-                    target_config = all_options[option]['config']
-                    target_values = all_options[option]['options'][selection]
-                    # Add to list of applied options
-                    self.options[option] = selection
-                    # Set the options in the simulations internal state
-                    this_config = getattr(self, target_config)
-                    update(this_config, target_values)
+                if selection in all_options[option].keys():
+                    for target_config, target_values in all_options[option][selection].items():
+                        # Add to list of applied options
+                        self.options[option] = selection
+                        # Set the options in the simulations internal state
+                        this_config = getattr(self, target_config)
+                        update(this_config, target_values)
                     print(f"Updated {option} with {selection}")
                 else:
                     raise ValueError(f"\n**ERROR**: there is no valid selection {selection} under the option named {option}. " +
@@ -771,6 +863,10 @@ def config_run():
     if os.path.exists('config'):
         shutil.rmtree('./config')
         os.mkdir('config')
+    updated_config = sim.load_configuration()
+    sim._config = update(sim._config, updated_config)
+
+    print(sim.shell_config)
     sim.setup()
 
 def update_run():
@@ -844,6 +940,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method):
         delete_or_abort(runid)
     os.mkdir(runid)
     os.chdir(runid) 
+
     # Write the setup log:
     with open(".imsi-setup.log", "a") as f:
         datestr = get_date_string()
@@ -864,7 +961,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method):
         print(f'Copying source from {repo} for {runid}')
         shutil.copytree(repo, "./canesm", symlinks=True, ignore_dangling_symlinks=True)  
     src_dir = os.path.join(cwd, "canesm")
-    imsi_config_path = os.path.join(src_dir, 'imsi-config') # needs to be generalized.
+    imsi_config_path = os.path.join(src_dir, 'imsi-config') # Requirement that imsi-config appears at the highest repo level of a supported model repo.
     if not os.path.exists(imsi_config_path):
         raise ValueError("\n\n **ERROR**: 'imsi-config' directory not found at the top repo level, but is required. Is this a valid imsi configured code base?")
 
@@ -874,7 +971,6 @@ def setup_run(runid, repo, ver, exp, model, fetch_method):
     run_config = {
        "runid" : runid,
        "work_dir" : cwd,
-       "run_dir"  : os.path.join(cwd, "run"), # should be set "better" i.e. from a config
        "source_path" : src_dir,
        "source_repo" :  repo,
        "source_version" : ver,
@@ -932,6 +1028,8 @@ def list_choices(repo, experiments, models, platforms, compilers, options):
 
     # Users can provide a path to a imsi config anywhere on disk to parse
     # Or, we can try and load a local imsi state if it exists.
+    # Should expand to using the ~/.imsi/imsi-user-config.json
+
     if not repo:
         if os.path.exists(".imsi_simulation_state.pkl"):
             con = load_simulation()
@@ -952,18 +1050,19 @@ def list_choices(repo, experiments, models, platforms, compilers, options):
     if compilers:
         print("Supported compilers:", ' '.join(con.database['compilers'].keys()), "\n")
     if options:
-        if options == 'no_opt':
-            print("Available options:", options)
+        if options=="no_opt":
+            print("Available options:")
             if con.database['model_options']:
                 for k in con.database['model_options'].keys():
                     print(k,":")
-                    for sk in con.database['model_options'][k]['options']:
+                    for sk in con.database['model_options'][k]:
                         print('\t', sk)
         else:
             if con.database['model_options']:
+                #for option in options:
+                #print(option)
                 if options in con.database['model_options'].keys():
-                    print(con.database['model_options'][options]['config'], ":")
-                    print(json.dumps(con.database['model_options'][options]['options'], sort_keys=False, indent=2))
+                    print(json.dumps(con.database['model_options'][options], sort_keys=False, indent=2))
 
 
 

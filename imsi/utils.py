@@ -37,6 +37,7 @@ def update(d,u, verbose=False):
     return d
 
 def flatten(d, parent_key='', sep='_'):
+    """Flatten a nested dict, using sep to join keys from levels in order"""
     items = []
     for k, v in d.items():
         new_key = parent_key + sep + k if parent_key else k
@@ -45,6 +46,15 @@ def flatten(d, parent_key='', sep='_'):
         else:
             items.append((new_key, v))
     return dict(items)
+
+def recursive_lookup(key, d):
+    """Find a unique key in a nested dict. Will not be graceful if there are duplicates!"""
+    for k, v in d.items():
+        if k == key:
+            yield v
+        elif isinstance(v, collections.abc.MutableMapping):
+            for result in recursive_lookup(key, v):
+                yield result
 
 def delete_or_abort(path):
     """Asks a user for input to abort or delete and replace an existing directory.
