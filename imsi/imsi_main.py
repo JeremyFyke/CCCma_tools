@@ -18,6 +18,7 @@ from imsi import nml_tools
 from imsi.scheduler_tools import simulation_scheduler
 from imsi.utils import delete_or_abort, get_date_string, parse_vars, load_json, update
 from imsi.utils import flatten, combine_configs, parse_config_inheritance, recursive_lookup
+from imsi.sequencers import assign_sequencer
 
 """
 TODO:
@@ -34,7 +35,9 @@ TODO:
      be changeable. How does this interact / relate to "run_config". 
    - Need some sequencing options (months?).
    - "sequencing" vs compsets for setting items including parent and start/stop
-
+   - Try use "imsi set" to set parameters. Either free-form (i.e. any parameter) or at least the most used ones (i.e parent and start/stop/months)
+   - Rationalize setting selections, options and parameters and in particular allow setting via file for any of them.
+   - Under imsi list have a search functionality to search, with wildcards, for a parameter of interest.
 
 - Structural / core coding issues
    - How set use "internal" imsi variables in configuration?
@@ -337,7 +340,6 @@ class Simulation(Configuration):
         self.scheduler = simulation_scheduler(self.machine_config["batch_commands"]["scheduler"], self)
         self.set_compset(selected_experiment, selected_model=selected_model)
         self.set_shell_config()
-        print(self.options)
 
     @property
     def run_config(self):
@@ -499,17 +501,6 @@ class Simulation(Configuration):
 
         os.mkdir(run_config_dir)
 
-        # Could be done here, but if there are variables like $USER in paths then python will
-        # not resolve them correctly.
-        # Create the output directory
-        #if 'OUTPUT_DIR' not in self.shell_config.keys():
-        #    output_dir = os.path.join(self.machine_config['storage_dir'], self.run_config['runid'], 'OUTPUT_DEFAULT')
-        #    self.shell_config['OUTPUT_DIR'] = output_dir
-        #else:
-        #    output_dir = self.shell_config['OUTPUT_DIR']
-        #if not os.path.exists(output_dir):
-        #    os.mkdir(output_dir)
-
         # Change to config dir and setup    
         os.chdir(run_config_dir)
 
@@ -526,27 +517,8 @@ class Simulation(Configuration):
         # Output shell parameters
         self.write_shell_parameters()
 
-        # Output shell parameters
-        #self.write_path_configration()
-
         # Output diag parameters
         self.write_diag_parameters()
-
-        # Write a initial time parameters file
-        self.write_time_parameters()
-
-        # Write file with model run commands from machine config
-        # This is called within a more generic model run script
-        # copied directly below.
-        self.write_run_cmd_file()
-
-        # Possibly this should be inside a config for the whole coupled model?
-        # In other words, files to extract should be listed in a json, not hardcoded.
-        shutil.copyfile(os.path.join(self.imsi_config_path, 'models', self.model_config['model_run_script']),
-                        self.model_config['model_run_script'])
-        
-        shutil.copyfile(os.path.join(self.imsi_config_path, 'diagnostics', self.model_config['diagnostic_run_script']),
-                        self.model_config['diagnostic_run_script'])
 
         # Extract and update required files on a component by component basis
         for component, component_config in self.compset_config['components'].items():    
@@ -641,8 +613,9 @@ class Simulation(Configuration):
         os.chdir(self.run_config['work_dir'])
         self.write_state()
         self.write_configuration()
-        self.write_submission_file()
-        self.write_diag_submission_file()
+        #self.write_submission_file()
+        #self.write_diag_submission_file()
+        self.seq.config()
 
         # Maybe should be a json-specified list of utility scripts that can be extracted, perhaps to bin or wrk_dir
         shutil.copy(os.path.join(self.imsi_config_path, "models", "save_restart_files.sh"), "save_restart_files.sh")
@@ -709,69 +682,6 @@ class Simulation(Configuration):
 
                 f.write(f'export {k}={var_string}\n')
 
-    def write_time_parameters(self):
-        """
-        This creates a .simulation.time.state file for the simulation, that contains
-        time variable definitions required by downstream shell scripting.
-        """
-        # Contrived to make compile_canesm.sh work. Should be deprecated.
-        with open(f'.simulation.time.state', 'w') as f: #_{self.machine}_{self.compiler}
-            f.write("# Imsi created shell timing file\n")
-            f.write(f"START_YEAR={self.compset_config['start_year']}\n")
-            f.write(f"END_YEAR={self.compset_config['end_year']}\n")
-            f.write(f"CURRENT_YEAR={self.compset_config['start_year']}\n")
-            f.write(f"DIAG_YEAR={self.compset_config['start_year']}\n")
-            #f.write(f"IMSI_RESUBMIT=FALSE\n")
-
-    def write_path_configration(self):
-        def write_mk_and_link(path, f):
-            f.write(f"mkdir -p {path}\n")
-            f.write("mkdir -p ${WRK_DIR}/hub ; cd ${WRK_DIR}/hub\n")
-            f.write(f"ln -s {path} .\n")
-
-        with open(f'path_configuration.sh', 'w') as f: 
-            f.write("# Imsi created path config file\n")
-            datestr = get_date_string()
-            f.write(f"# Created for machine: {self.machine} on date: {datestr}\n")
-            write_mk_and_link("$EXEC_STORAGE_DIR", f)
-            write_mk_and_link("$RUNPATH", f)
-
-
-    def write_run_cmd_file(self):
-        """Only for testing. Should potentially be put directly into the run file?
-        """
-        with open(f'imsi-model-run.sh', 'w') as f:
-            f.write("#!/bin/bash\n")
-            for cmd in self.machine_config["run_commands"]:
-                f.write(f"{cmd}\n")
-
-    def write_submission_file(self):
-        """
-        Writes a basic submission file (current pbs or slurm),
-        with resubmission logic, relying on config/.simulation.time.state
-        time tracking.  
-        This is effectively a bootstraped imsi/shell sequencer. 
-        Would maybe be replaced by scripting in a  real sequencer like maestro.
-        However, some of the same principles / setup would apply
-        """
-        user_script_to_source = f"{self.run_config['work_dir']}/config/{self.model_config['model_run_script']}"
-        directives = self.machine_config["batch_commands"]["directives"]
-        diag_dependency = f"{self.run_config['work_dir']}/imsi-diagnostics-{self.run_config['runid']}.sh"
-        self.scheduler.write_simulation_sequencing_file(script_name=f'imsi-submission-{self.run_config["runid"]}.sh',
-                                                        job_identifier='run-canesm', user_script_to_source=user_script_to_source,
-                                                        directives=directives, dependencies=[diag_dependency], cycle_flag="IMSI_RESUBMIT")
-
-    def write_diag_submission_file(self):
-        """
-        Writes a basic submission file for diagnostics.
-
-        ONLY FOR TESTING
-        """
-        user_script_to_source = f"{self.run_config['work_dir']}/config/{self.model_config['diagnostic_run_script']}"        
-        self.scheduler.write_simulation_sequencing_file(script_name=f'imsi-diagnostics-{self.run_config["runid"]}.sh',
-                                                        job_identifier='diag-canesm', user_script_to_source=user_script_to_source,
-                                                        cycle_flag="DIAG_RESUBMIT")
-
     def build(self):
         """
         Builds all component executables by calling an upstream script from the
@@ -788,17 +698,6 @@ class Simulation(Configuration):
             raise ValueError("Error: Compiling failed with imsi-tmp-compile")
 
         # Consider checking if neeeded input are available...
-
-        
-    def run(self):
-        """
-        Submits the runs batch job to the queue. Could be configured to interface with
-        different sequencers in the future as needed.
-        """
-        os.chdir(self.run_config['work_dir'])
-        cmd = self.scheduler.submission_command
-        subprocess.run([cmd, f"imsi-submission-{self.run_config['runid']}.sh"])
-
     def apply_options(self, selected_options):
         """
         Take a set of options or 'patches' and apply them to the simulation configuration.
@@ -856,7 +755,7 @@ def build_run():
 def submit_run():
     """Instantiate the simulation object and submit job to queue"""
     sim = load_simulation()
-    sim.run()
+    sim.seq.submit()
 
 def config_run():
     sim = load_simulation()
@@ -908,7 +807,7 @@ def set_selections(parm_file, selections, options):
 # These are helper functions that could possibly be moved into a utils module
 # or they could be class based methods.
 
-def setup_run(runid, repo, ver, exp, model, fetch_method):
+def setup_run(runid, repo, ver, exp, model, fetch_method, seq):
     ''' 
     Create a run directory, clone in the source code, and checkout version ver  
     Inputs:
@@ -919,9 +818,15 @@ def setup_run(runid, repo, ver, exp, model, fetch_method):
         The path or url to the git repository to be cloned.
     ver : str
         The git treeish to checkout, typically a commit, tag or branch name
-    srclink: boolean
-         If False, clone the repository from address repo, or if True
-         create a softlink to address repo  
+    exp : str
+        Name of a valid imsi experiment to setup (required)
+    model : str
+        Name of a valid imsi model to use (optional)
+    fetch_method: str
+        How to get the source. Either "clone", "copy" or "link".
+    seq : str
+        Sequencer to use. Currently either "iss" or "maestro"
+
     Outputs:
     --------
     Returns nothing, but creates the directory named for runid and recursively
@@ -977,6 +882,9 @@ def setup_run(runid, repo, ver, exp, model, fetch_method):
    }
 
     sim = Simulation(imsi_config_path, run_config, exp, model)
+    sequencer = assign_sequencer(seq, sim)
+    sequencer.setup()
+    sim.seq = sequencer
     sim.setup()
     print(f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n")
 

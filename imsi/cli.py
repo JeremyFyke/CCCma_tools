@@ -19,6 +19,7 @@ def main():
     setup.add_argument('--exp', default='cmip6-piControl', help='The experiment to run, contained under experiments directory in CanESM/CONFIG')
     setup.add_argument('--model', default=None, help='Optional. The model run, contained under model in CanESM/CONFIG. Can be changed later.')
     setup.add_argument('--fetch_method', default='clone', help='Defaults to "clone". Optionally specify "link" or "copy" to softlink or copy the code from disk instead of cloning')
+    setup.add_argument('--seq', default='iss', help='Sequencer to use. Valid options are "iss" and "maestro". Defaults to "iss"')
 
     config = subparsers.add_parser('config', help='Configure a simulation')
     update = subparsers.add_parser('update', help='Reload the repository based imsi configuration and update the simulation configuration')
@@ -52,7 +53,7 @@ def main():
             print('\n\n**ERROR**: --fetch_methods must be one of "clone", "link" or "copy"\n')
             setup.print_help()
         else:
-            imsi_main.setup_run(args.runid, args.repo, args.ver, args.exp, args.model, args.fetch_method)
+            imsi_main.setup_run(args.runid, args.repo, args.ver, args.exp, args.model, args.fetch_method, args.seq)
             
     
     if args.command == 'config':

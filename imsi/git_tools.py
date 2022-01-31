@@ -54,26 +54,15 @@ def clone(repo_address, local_name, ver=None, recursive=True):
     # Trying to be smart and collect all commands in an ordered dict, to
     # avoid repeated if branching. However, it is not clear how to mix 
     # python and os commands.
-    git_commands = OrderedDict()
-    git_commands['clone'] = ["git", "clone"]
-
-    if ver:
-        git_commands['checkout'] = ["git", "checkout", ver]
-
     if recursive:
-        git_commands['clone'].append(['--recursive', repo_address, local_name])
-        git_commands['submodule_update'] = ["git", "submodule", "update", "--recursive", "--init", "--checkout"]
-    else:
-        git_commands['clone'].append([repo_address, local_name])
-    
-    gitout = subprocess.run(clone_cmd)
-    os.chdir(local_name)
-
-    if recursive:
-        gitout = subprocess.run(["git", "checkout", ver])
-        gitout = subprocess.run() 
-
-
+        recursive_clone(repo_address, local_name, ver)
+    else:   
+        cwd = os.getcwd()
+        gitout = subprocess.run(["git", "clone", repo_address, local_name])
+        os.chdir(local_name)
+        if ver:
+            gitout = subprocess.run(["git", "checkout", ver])
+        os.chdir(cwd)
 
 if __name__ == '__main__':
     SystemExit('Version control module not directly callable')

@@ -4,8 +4,7 @@
     This is not the core aim of imsi, but is included for development and testing.
 """
 # todo
-# - consider abstracting to classes
-# - details about slurm vs pbs etc should be included here, rather than in main imsi objects
+
 
 import sys
 import os
