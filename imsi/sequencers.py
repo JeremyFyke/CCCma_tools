@@ -95,6 +95,9 @@ class imsi_sequencer_maestro(imsi_sequencer):
         input. Examples might include editing resource files.
         """
         pass
+        # Should add here required configuration transfer from imsi to maestro
+        # This would include things such as setting resources, timers, runid, etc.
+        # Basically, anything configurable in maestro.
         #raise NotImplementedError("sequencer config method must be defined")
 
     def submit(self):
