@@ -20,6 +20,7 @@ def main():
     setup.add_argument('--model', default=None, help='Optional. The model run, contained under model in CanESM/CONFIG. Can be changed later.')
     setup.add_argument('--fetch_method', default='clone', help='Defaults to "clone". Optionally specify "link" or "copy" to softlink or copy the code from disk instead of cloning')
     setup.add_argument('--seq', default='iss', help='Sequencer to use. Valid options are "iss" and "maestro". Defaults to "iss"')
+                # Note the --seq arg could be modified to take additional args, e.g. for the maestro repo / ver
 
     config = subparsers.add_parser('config', help='Configure a simulation')
     update = subparsers.add_parser('update', help='Reload the repository based imsi configuration and update the simulation configuration')

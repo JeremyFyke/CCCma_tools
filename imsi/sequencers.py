@@ -66,16 +66,13 @@ class imsi_sequencer_maestro(imsi_sequencer):
         super().__init__(simulation)
         self.sequencer = 'maestro'
 
-    def setup(self):
+    def setup(self, maestro_repo="git@gitlab.science.gc.ca:rcs001/canesm_maestro_suite.git", maestro_ver="suite-restructure"):
         """
         Any steps needed to setup the sequencer, including
         cloning source and creating any directories
         """
         # Here clone the required maestro repo. Source and location to be made flexible.
-        default_maestro_repo="git@gitlab.science.gc.ca:rcs001/canesm_maestro_suite.git"
-        default_maestro_ver="suite-restructure"
-
-        git_tools.clone(default_maestro_repo, 'maestro-suite', ver=default_maestro_ver, recursive=False)
+        git_tools.clone(maestro_repo, 'maestro-suite', ver=maestro_ver, recursive=False)
 
         # Make maestro dirs
         for dir in ['hub', 'logs', 'sequencing', 'stats', 'listings']:
@@ -153,10 +150,10 @@ class imsi_sequencer_iss(imsi_sequencer):
         # Contrived to make compile_canesm.sh work. Should be deprecated.
         with open(f'.simulation.time.state', 'w') as f: #_{self.machine}_{self.compiler}
             f.write("# Imsi created shell timing file\n")
-            f.write(f"START_YEAR={self.sim.compset_config['start_year']}\n")
-            f.write(f"END_YEAR={self.sim.compset_config['end_year']}\n")
-            f.write(f"CURRENT_YEAR={self.sim.compset_config['start_year']}\n")
-            f.write(f"DIAG_YEAR={self.sim.compset_config['start_year']}\n")
+            f.write(f"export START_YEAR={self.sim.compset_config['start_year']}\n")
+            f.write(f"export END_YEAR={self.sim.compset_config['end_year']}\n")
+            f.write(f"export CURRENT_YEAR={self.sim.compset_config['start_year']}\n")
+            f.write(f"export DIAG_YEAR={self.sim.compset_config['start_year']}\n")
             #f.write(f"IMSI_RESUBMIT=FALSE\n")
 
     def __write_path_configration(self):

@@ -158,7 +158,7 @@ class simulation_scheduler(scheduler):
             if cycle_flag:
                 timing_file=f"{self.sim.run_config['work_dir']}/config/.simulation.time.state"
                 with open(timing_file, 'a') as ftime:
-                    ftime.write(f"\n{cycle_flag}=FALSE")
+                    ftime.write(f"\nexport {cycle_flag}=FALSE")
                 # Source timing file to determine restartability. The run script above would have altered this.
                 f.write(f"source {self.sim.run_config['work_dir']}/config/.simulation.time.state\n") 
                 f.write(f'if [ "${cycle_flag}" == "TRUE" ] ; then\n')
