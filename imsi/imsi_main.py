@@ -332,12 +332,14 @@ class Simulation(Configuration):
     and model to define a unique simulation.
     """
     def __init__(self, imsi_config_path, run_config, selected_experiment, selected_model=None,
-                 selected_machine=None, selected_compiler=None, options=None):
+                 selected_machine=None, selected_compiler=None, seq='iss', options=None):
 
         super().__init__(imsi_config_path, selected_machine, selected_compiler)
         self._config["run_config"] = run_config
         self._config["diag_config"] = self.database["diagnostics"]
         self.scheduler = simulation_scheduler(self.machine_config["batch_commands"]["scheduler"], self)
+        self.seq = assign_sequencer(seq, self)
+        self.seq.setup()
         self.set_compset(selected_experiment, selected_model=selected_model)
         self.set_shell_config()
 
@@ -881,10 +883,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq):
        "source_version" : ver,
    }
 
-    sim = Simulation(imsi_config_path, run_config, exp, model)
-    sequencer = assign_sequencer(seq, sim)
-    sequencer.setup()
-    sim.seq = sequencer
+    sim = Simulation(imsi_config_path, run_config, exp, model, seq=seq)
     sim.setup()
     print(f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n")
 

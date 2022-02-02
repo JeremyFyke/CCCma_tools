@@ -12,14 +12,8 @@ To install imsi, run this command in your terminal:
 
 .. code-block:: console
 
-    $ pip install imsi
-
-This is the preferred method to install imsi, as it will always install the most recent stable release.
-
-If you don't have `pip`_ installed, this `Python installation guide`_ can guide
-you through the process.
-
-.. _pip: https://pip.pypa.io
-.. _Python installation guide: http://docs.python-guide.org/en/latest/starting/installation/
-
+    git clone git@gitlab.com:swartn/imsi.git
+    cd imsi
+    pip install .      # for usage
+    # pip install -e . # for development
 

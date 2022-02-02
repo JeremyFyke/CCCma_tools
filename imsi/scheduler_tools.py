@@ -67,7 +67,7 @@ class scheduler():
                 "queue_info_command" : "qstat",
                 "nominal_directives" : [
                     "-l walltime=01:00:00",
-                    "-l select=1"
+                    "-l select=1:mem=100GB"
                 ]
             },
             "slurm" : {
