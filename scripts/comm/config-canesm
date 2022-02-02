@@ -246,8 +246,7 @@ function config_nemo_namelist(){
     local nn_ice        # defines what ice model ise used by nemo
     local nn_fsbc       # number of nemo time steps between calls to sbc
     local nn_closea
-    local nn_msh        # 0/1 (off/on) determines if nemo will create mesh file or not
-    local ln_diaptr
+    local ln_meshmask        # 0/1 (off/on) determines if nemo will create mesh file or not
     local ln_rnf        # logical for runoff config (seems linked with ln_rnf_emp)
     local ln_rnf_emp
     local ln_tsd_init   # logical to initialize ocean T & S with input data or not
@@ -272,13 +271,13 @@ function config_nemo_namelist(){
     ln_ctl=${nemo_ln_ctl:=.false.}
     nn_print=${nemo_nn_print:=0}
     nn_ice=${nemo_nn_ice:=2}
-    nn_closea=${nemo_nn_closea:=0}
+    ln_closea=${nemo_ln_closea:=.false.}
     nn_fsbc=${nemo_nn_fsbc:=3}
     nn_istate=${nemo_nn_istate:=0}
-    ln_diaptr=${nemo_ln_diaptr:=.false.}
     ln_diaznl=${nemo_ln_diaznl:=.true.}
     ln_tsd_init=${nemo_ln_tsd_init:=.true.}
     ln_clobber=${nemo_ln_clobber:=.false.}
+    ln_meshmask=${nemo_ln_meshmask:=.true.}
     mod_nl namelist_cfg jpni                \
                         jpnj                \
                         rn_rdt              \
@@ -294,9 +293,8 @@ function config_nemo_namelist(){
                         ln_rnf_emp          \
                         ln_tsd_init         \
                         nn_fsbc             \
-                        nn_closea           \
-                        nn_msh              \
-                        ln_diaptr           \
+                        ln_closea           \
+                        ln_meshmask         \
                         nn_istate           \
                         ln_clobber          \
              >> ${mod_nl_log_file} 2>&1
@@ -341,8 +339,7 @@ function get_and_config_nemo_namelists(){
     # configure namelists
     #   - Add more configuration functions if necessary, or we can programatically call
     #     config* functions
-    if [[ " $namelists_to_extract " == *" namelist "* ]]; then
-        # note that special care to avoid flagging namelist_*
+    if [[ "$namelists_to_extract" == *namelist_cfg* ]]; then
         config_nemo_namelist
     fi
     if [[ "$namelists_to_extract" == *namelist_ice* ]]; then
