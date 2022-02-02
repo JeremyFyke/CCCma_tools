@@ -127,8 +127,12 @@ cat > Execute_Script <<'end_of_script'
 
         # Define the pattern, get the exe, do the rbld, and save.
         pfx=${runid}_${freq}_${start_date}_${stop_date}_$sfx
-        ln -s ../rebuild_nemo.exe .
-        rebuild_nemo_tiles
+        if [ -s $pfx.nc ]; then
+           echo "File $pfx.nc exists. Skipping rebuild."
+        else
+           ln -s ../rebuild_nemo.exe .
+           rebuild_nemo_tiles
+        fi
         ncsave=${model1}_${freq}_${sfx}.nc
         save ${pfx}.nc $ncsave
 
@@ -278,7 +282,7 @@ cat >local_defs << 'end_local_defs'
         # Do the rbld
         [ -s rebuild_nemo.exe ] && ./rebuild_nemo.exe || bail "rebuild_nemo.exe not available"
         [ -s ${pfx}.nc ] || bail "Failed to rebuild file ${pfx}.nc"
-	
+
 	# preserve time stamp from tiles
 	touch -r $fnpatt ${pfx}.nc
 

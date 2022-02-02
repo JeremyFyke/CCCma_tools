@@ -466,9 +466,6 @@ cat > Execute_Script <<'end_of_script'
   # jpnj  number of processors following j
   jpnj=$nemo_jpnj
 
-  # jpnij number of local domains
-  jpnij=$nemo_jpnij
-
   # &namctl        #  Control prints & Benchmark
   # Set ln_ctl = T and nn_print = 1 to get debugging output
   # Set ln_ctl = F and nn_print = 0 to get normal output
@@ -476,12 +473,12 @@ cat > Execute_Script <<'end_of_script'
   nn_print=0       #  level of print (0 no extra print)
 
   # Modify specified parameter values in the input ocean namelist
-  mod_nl namelist nn_it000 nn_itend nn_stock nn_write jpni jpnj jpnij \
+  mod_nl namelist_cfg nn_it000 nn_itend nn_stock nn_write jpni jpnj \
     rn_rdt cn_exp nn_date0 ln_rstart nn_rstctl nn_no cn_ocerst_in cn_ocerst_out \
     ln_ctl nn_print nn_ice
 
   # Modify specified parameter values in the input ice namelist
-  mod_nl namelist_ice cn_icerst_in cn_icerst_out
+  mod_nl namelist_ice_cfg cn_icerst_in cn_icerst_out
 
   # Write selected namelists from the namelist file
   #  sed -n '/^&namrun/,/^\//p' namelist
