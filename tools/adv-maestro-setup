@@ -155,8 +155,9 @@ function init_experiment_directory(){
 function on_exit(){
     # clean up function on error exit
     if (( $1 != 0 )); then
-        [[ -d $temp_canesm_clone_location ]]  && rm -rf $temp_canesm_clone_location
-        [[ -d $temp_maestro_clone_location ]] && rm -rf $temp_maestro_clone_location
+        echo "$(basename $0): ERROR OCCURRED IN THE SETUP"
+        [[ -d $temp_canesm_clone_location ]]    && rm -rf $temp_canesm_clone_location
+        [[ -d $temp_maestro_clone_location ]]   && rm -rf $temp_maestro_clone_location
 
         # if this was fresh experiment, clean the directory and stored source repos if 
         #   they exist
@@ -164,6 +165,7 @@ function on_exit(){
             [[ -d ${experiment_directory} ]] && rm -rf $experiment_directory
             [[ -d ${canesm_source_dir} ]]    && rm -rf $canesm_source_dir
             [[ -d ${maestro_source_dir} ]]   && rm -rf $maestro_source_dir 
+            [[ -d $source_repo_location ]]   && rm -rf $source_repo_location
         fi
     fi
 }
