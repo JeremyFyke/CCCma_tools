@@ -1,1 +1,91 @@
-#!/bin/bash
+#!/usr/bin/env python
+import argparse
+import os
+import re
+
+def config_maestro(sequencer_directory: str, config_settings: dict):
+    """
+        Main configuration driver for maestro
+    """
+    set_resources(sequencer_directory, config_settings)
+    # set_experiment_flow()
+
+def set_resources(sequencer_directory: str, config_settings: dict):
+    """
+        Set necessary definitions in the maestro resource files
+    """
+    path_to_default_maestro_resource_file = os.path.join(sequencer_directory, "resources", "resources.def")
+    set_variable_in_shell_file('BACKEND', config_settings['BACKEND'], path_to_default_maestro_resource_file)
+    set_variable_in_shell_file('FRONTEND', config_settings['FRONTEND'], path_to_default_maestro_resource_file)
+    set_variable_in_shell_file('SEQ_JOB_NAME_PREFIX', f"{config_settings['RUNID']}-", path_to_default_maestro_resource_file)
+    set_variable_in_shell_file('NUMBER_OF_LOOPS', config_settings['number_of_loops'], path_to_default_maestro_resource_file)
+
+def set_variable_in_shell_file(variable_name : str, variable_value : str, shell_file: str):
+    """
+        Set desired variable definition in a file that can be read by a shell
+    """
+    with open(shell_file, "r+") as opened_shell_file:
+        file_contents = opened_shell_file.read()
+        look_behind_regex_pattern = f'(?<={variable_name})\s*=\s*.*'
+        updated_contents = re.sub(look_behind_regex_pattern, f'={variable_value}', file_contents)
+        opened_shell_file.seek(0)
+        opened_shell_file.truncate()
+        opened_shell_file.write(updated_contents)
+
+def get_config_settings(config_directory: str, root_config_file: str = "canesm-shell-params.sh") -> dict:
+    """
+        Load in the necessary configuration parameters for maestro, from the given
+        configuration directory.
+
+        config_directory: location of configuration files
+        root_config_file: file containing the high level settings, which might control the need
+                            for downstream config files
+
+        Note: this function was built as a quick tool to load in shell based config files
+            and place them in a dictionary. It is expected that this will be replaced by
+            imsi in the near future. However, if the necessary config settings expand much more
+            this should be cleaned up to better fit the DRY principle (don't repeat yourself)
+    """
+    config_settings = {}
+
+    # load root configuration settings
+    path_to_root_config_file = os.path.join(config_directory, root_config_file)
+    with open(path_to_root_config_file, "r") as opened_config_file:
+        for line in opened_config_file:
+            key, value = line.strip().split("=")
+            config_settings[key] = value
+
+    # load any downstream config settings
+    ## compute system settings
+    if "compute_system" in config_settings:
+        compute_system = config_settings["compute_system"]
+        compute_system_config_file = f"{compute_system}.compute_system.cfg"
+        path_to_compute_system_file = os.path.join(config_directory, compute_system_config_file)
+        with open(path_to_compute_system_file, "r") as opened_config_file:
+            for line in opened_config_file:
+                key, value = line.strip().split("=")
+                if key in config_settings:
+                    raise KeyError(f"{key} found in multiple configuration files!")
+                config_settings[key] = value
+    return config_settings
+
+def set_experiment_flow():
+    """
+        NOT IMPLEMENTED
+    """
+
+def parse_args():
+    cli = argparse.ArgumentParser(description="configure the maestro sequencer")
+    cli.add_argument("sequencer_dir", action = "store",
+                        help = "location of maestro files")
+    cli.add_argument("config_dir", action = "store",
+                        help = "location of run configuration directory")
+    args = vars(cli.parse_args())
+    return args
+
+if __name__ == '__main__':
+    args = parse_args()
+    config_settings = get_config_settings(config_directory = args['config_dir'])
+    config_maestro(sequencer_directory = args['sequencer_dir'],
+                    config_settings = config_settings)
+
