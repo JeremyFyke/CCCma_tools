@@ -863,7 +863,7 @@ if [[ $SEQUENCER == "MAESTRO" ]]; then
         create_data_dirs
     fi
 
-    config-maestro sequencer_dir=${SEQ_EXP_HOME} config_dir=${WRK_DIR}/config
+    config-maestro ${SEQ_EXP_HOME} ${WRK_DIR}/config
 fi
 
 # if desired, setup conversion tables (netcdf conversion)
