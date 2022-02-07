@@ -17,8 +17,8 @@ def set_resources(sequencer_directory: str, config_settings: dict):
     path_to_default_maestro_resource_file = os.path.join(sequencer_directory, "resources", "resources.def")
     set_variable_in_shell_file('BACKEND', config_settings['BACKEND'], path_to_default_maestro_resource_file)
     set_variable_in_shell_file('FRONTEND', config_settings['FRONTEND'], path_to_default_maestro_resource_file)
-    set_variable_in_shell_file('SEQ_JOB_NAME_PREFIX', f"{config_settings['RUNID']}-", path_to_default_maestro_resource_file)
-    set_variable_in_shell_file('NUMBER_OF_LOOPS', config_settings['number_of_loops'], path_to_default_maestro_resource_file)
+    set_variable_in_shell_file('SEQ_JOBNAME_PREFIX', f"{config_settings['RUNID']}-", path_to_default_maestro_resource_file)
+    set_variable_in_shell_file('NUMBER_OF_LOOPS', config_settings['number_of_chunks'], path_to_default_maestro_resource_file)
 
 def set_variable_in_shell_file(variable_name : str, variable_value : str, shell_file: str):
     """
@@ -52,7 +52,7 @@ def get_config_settings(config_directory: str, root_config_file: str = "canesm-s
     path_to_root_config_file = os.path.join(config_directory, root_config_file)
     with open(path_to_root_config_file, "r") as opened_config_file:
         for line in opened_config_file:
-            key, value = line.strip().split("=")
+            key, value = line.strip().split("=",1)
             config_settings[key] = value
 
     # load any downstream config settings
