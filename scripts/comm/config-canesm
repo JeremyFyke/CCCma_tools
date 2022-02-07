@@ -738,27 +738,6 @@ function create_data_dirs(){
     fi
 }
 
-function set_maestro_resources(){
-    # using the configuration settings for desired compute system (computer group)
-    #   set the default maestro resources for this run
-    # NOTE: we will probably want to make the maestro_resource_file lives outside
-    #   of VCS
-    local maestro_resource_file
-    local number_of_loops
-    maestro_resource_file="${WRK_DIR}/resources/resources.def"
-
-    # Set the machines (comes from ${compute_system}.compute_system.cfg)
-    set_shellvar_file_var FRONTEND ${FRONTEND} $maestro_resource_file
-    set_shellvar_file_var BACKEND ${BACKEND} $maestro_resource_file
-
-    # Set the job name prefix
-    set_shellvar_file_var SEQ_JOBNAME_PREFIX ${runid}- $maestro_resource_file
-
-    # Set the loop counts
-    number_of_loops=$(get_shellvar_file_var number_of_chunks ${run_config_dir}/${shell_params_file})
-    set_shellvar_file_var NUMBER_OF_LOOPS $number_of_loops $maestro_resource_file
-}
-
 function parse_arguments(){
     local var val arg opt
 
@@ -884,8 +863,7 @@ if [[ $SEQUENCER == "MAESTRO" ]]; then
         create_data_dirs
     fi
 
-    # set maestro resources
-    set_maestro_resources
+    config-maestro sequencer_dir=${SEQ_EXP_HOME} config_dir=${WRK_DIR}/config
 fi
 
 # if desired, setup conversion tables (netcdf conversion)

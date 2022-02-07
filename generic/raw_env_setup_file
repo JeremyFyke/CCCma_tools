@@ -50,6 +50,11 @@ else
   exit 2
 fi
 
+# add local experiment bins to the PATH
+if ! [[ ":$PATH:" == *":${WRK_DIR}/bin:"* ]]; then
+    export PATH="${WRK_DIR}/bin:${PATH}"
+fi
+
 # activate python infrastructure environment
 if ! [[ ":$PATH:" == *":$CCCMA_CONDA_PATH:"* ]]; then
     # add cccma conda path

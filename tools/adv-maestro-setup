@@ -8,7 +8,7 @@ set -e
 source_repo_location_template="/home/ords/crd/ccrn/$(whoami)/RUNID"
 default_compute_system_config_file="CONFIG/PLATFORM/eccc-xc50/hall3.compute_system.cfg"
 default_maestro_repo="git@gitlab.science.gc.ca:rcs001/canesm_maestro_suite.git"
-default_maestro_ver="add-post-proc"
+default_maestro_ver="dev-maestro-suite"
 default_ncconv_repo="git@gitlab.science.gc.ca:CanESM/ncconv.git"
 default_ncconv_ver="v1.3.9"
 
@@ -73,6 +73,8 @@ function setup_source_directories(){
 
 function get_repo(){
     # simple function to clone a repo and checkout the desired version
+    #   Currently needs to ssh to a frontend machine, as backend machines
+    #   ONLY have access to the internal gitlab
     repo=$1
     dir_name=$2
     ver=$3
@@ -104,13 +106,16 @@ function setup_experiment_bin(){
     ln -s ${canesm_source_dir}/CONFIG/COMMON/save_restart_files ${experiment_bin}/save_restart_files
     ln -s ${canesm_source_dir}/CONFIG/COMMON/tapeload_rs ${experiment_bin}/tapeload_rs
     ln -s ${canesm_source_dir}/CCCma_tools/scripts/comm/config-canesm ${experiment_bin}/config-canesm
+    ln -s ${maestro_source_dir}/bin/* ${experiment_bin}/
+
+    # add bin directory to the PATH
+    export PATH="${experiment_bin}:$PATH"
     return 0
 }
 
 function setup_environment_file(){
+    # NOTE: the sequencer specific setup might also add to this file
     environment_file=$1
-    # add maestro specific variable 
-    echo "SEQ_EXP_HOME=$SEQ_EXP_HOME ; export SEQ_EXP_HOME" >> $environment_file
 
     # populate rest of the environment file
     cat ${canesm_source_dir}/CCCma_tools/generic/raw_env_setup_file >> $environment_file
@@ -132,21 +137,16 @@ function init_experiment_directory(){
     cd $experiment_directory 
     export WRK_DIR=$(pwd)
 
-    # get maestro files
-    export SEQ_EXP_HOME=$(pwd)
-    mkdir hub logs sequencing stats listings
-    ln -s ${maestro_source_dir}/modules .
-    ln -s ${maestro_source_dir}/modules/canesm EntryModule
-    ln -s ${maestro_source_dir}/resources .
-    cp ${maestro_source_dir}/experiment.cfg .
-    makelinks -f
-    sed -i "s/^SEQ_JOBNAME_PREFIX=.*/SEQ_JOBNAME_PREFIX=${canesm_runid}-/" resources/resources.def # THINK ON A WAY TO HANDLE THIS FILE (as it is version controled)
-
     # canesm files
     ln -s $canesm_source_dir CanESM_source_link
     setup_canesm_cfg ${experiment_directory}/canesm.cfg
     setup_experiment_bin ${experiment_directory}/bin
     setup_environment_file ${experiment_directory}/env_setup_file
+
+    # setup maestro in a local "sequencer" directory
+    #   (this tool is assumed to have been added to the experiment bin directory)
+    setup-maestro $maestro_source_dir $(pwd)/sequencer ${canesm_runid} ${experiment_directory}/env_setup_file
+
     cd - >> /dev/null 2>&1
     return 0
 }
