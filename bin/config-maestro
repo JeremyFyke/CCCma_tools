@@ -12,17 +12,20 @@ def config_maestro(sequencer_directory: str, config_settings: dict):
 
 def set_resources(sequencer_directory: str, config_settings: dict):
     """
-        Set necessary definitions in the maestro resource files
+        Set necessary definitions in the maestro resource files.
+
+        Note: this function strips leading and trailing double quotes (") from
+            values in order to work nicely with maestro
     """
     path_to_default_maestro_resource_file = os.path.join(sequencer_directory, "resources", "resources.def")
-    set_variable_in_shell_file('BACKEND', config_settings['BACKEND'], path_to_default_maestro_resource_file)
-    set_variable_in_shell_file('FRONTEND', config_settings['FRONTEND'], path_to_default_maestro_resource_file)
-    set_variable_in_shell_file('SEQ_JOBNAME_PREFIX', f"{config_settings['RUNID']}-", path_to_default_maestro_resource_file)
-    set_variable_in_shell_file('NUMBER_OF_LOOPS', config_settings['number_of_chunks'], path_to_default_maestro_resource_file)
+    set_variable_in_shell_file('BACKEND', config_settings['BACKEND'].strip('"'), path_to_default_maestro_resource_file)
+    set_variable_in_shell_file('FRONTEND', config_settings['FRONTEND'].strip('"'), path_to_default_maestro_resource_file)
+    set_variable_in_shell_file('SEQ_JOBNAME_PREFIX', f"{config_settings['RUNID']}-".strip('"'), path_to_default_maestro_resource_file)
+    set_variable_in_shell_file('NUMBER_OF_LOOPS', config_settings['number_of_chunks'].strip('"'), path_to_default_maestro_resource_file)
 
 def set_variable_in_shell_file(variable_name : str, variable_value : str, shell_file: str):
     """
-        Set desired variable definition in a file that can be read by a shell
+        Set desired variable definition in a file that can be read by a shell.
     """
     with open(shell_file, "r+") as opened_shell_file:
         file_contents = opened_shell_file.read()
