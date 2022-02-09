@@ -71,17 +71,23 @@ cat > Execute_Script <<'end_of_script'
   # current year rtd file names
   physical_rtdfile="sc_${runid}_${year_rtdiag_start}${mon1}_${year}${mon2}_nemo_physical_rtd.nc"
   ice_rtdfile="sc_${runid}_${year_rtdiag_start}${mon1}_${year}${mon2}_nemo_ice_rtd.nc"
-  carbon_rtdfile="sc_${runid}_${year_rtdiag_start}${mon1}_${year}${mon2}_nemo_carbon_rtd.nc"
+  if (( with_nemo_carbon_rtd == 1 )); then
+    carbon_rtdfile="sc_${runid}_${year_rtdiag_start}${mon1}_${year}${mon2}_nemo_carbon_rtd.nc"
+  fi 
 
   # previous year rtd file names
   physical_rtdfile1="sc_${runid}_${year_rtdiag_start}${mon1}_${yearm1}${mon2}_nemo_physical_rtd.nc"
   ice_rtdfile1="sc_${runid}_${year_rtdiag_start}${mon1}_${yearm1}${mon2}_nemo_ice_rtd.nc"
-  carbon_rtdfile1="sc_${runid}_${year_rtdiag_start}${mon1}_${yearm1}${mon2}_nemo_carbon_rtd.nc"
+  if (( with_nemo_carbon_rtd == 1 )); then
+    carbon_rtdfile1="sc_${runid}_${year_rtdiag_start}${mon1}_${yearm1}${mon2}_nemo_carbon_rtd.nc"
+  fi
 
   # older rtd file to be deleted (depends on keep_old_rtdiag_number)
   physical_rtdfileo="sc_${runid}_${year_rtdiag_start}${mon1}_${yearmo}${mon2}_nemo_physical_rtd.nc"
   ice_rtdfileo="sc_${runid}_${year_rtdiag_start}${mon1}_${yearmo}${mon2}_nemo_ice_rtd.nc"
-  carbon_rtdfileo="sc_${runid}_${year_rtdiag_start}${mon1}_${yearmo}${mon2}_nemo_carbon_rtd.nc"
+  if (( with_nemo_carbon_rtd == 1 )); then
+    carbon_rtdfileo="sc_${runid}_${year_rtdiag_start}${mon1}_${yearmo}${mon2}_nemo_carbon_rtd.nc"
+  fi
 
 # Access old RTD files from last year. Note, if these files exist, the RTD programs
 # below will automatically append to them.
@@ -89,7 +95,11 @@ cat > Execute_Script <<'end_of_script'
   if [ $yr1 -gt ${year_rtdiag_start} ] ; then
     access nemo_physical_rtd_old.nc $physical_rtdfile1 nocp=off ; cp nemo_physical_rtd_old.nc nemo_physical_rtd.nc ; chmod +w nemo_physical_rtd.nc
     access nemo_ice_rtd_old.nc $ice_rtdfile1 nocp=off ; cp nemo_ice_rtd_old.nc nemo_ice_rtd.nc ; chmod +w nemo_ice_rtd.nc
-    access nemo_carbon_rtd_old.nc $carbon_rtdfile1 nocp=off na ; [ -s nemo_carbon_rtd_old.nc ] && cp nemo_carbon_rtd_old.nc nemo_carbon_rtd.nc ; chmod +w nemo_carbon_rtd.nc
+    if (( with_nemo_carbon_rtd == 1 )); then
+      access nemo_carbon_rtd_old.nc $carbon_rtdfile1 nocp=off na
+      [ -s nemo_carbon_rtd_old.nc ] && cp nemo_carbon_rtd_old.nc nemo_carbon_rtd.nc
+      chmod +w nemo_carbon_rtd.nc
+    fi 
   fi
 
 # Get the RTD executables
@@ -100,8 +110,10 @@ cat > Execute_Script <<'end_of_script'
   [ -z "$nemo_ice_rtd_exe" ] && bail "ice_rtd_exe is not defined."
   cp ${CCRNSRC}/executables/${nemo_ice_rtd_exe} .
 
-  [ -z "$nemo_carbon_rtd_exe" ] && bail "nemo_carbon_rtd_exe is not defined."
-  cp ${CCRNSRC}/executables/${nemo_carbon_rtd_exe} .
+  if (( with_nemo_carbon_rtd == 1 )); then
+    [ -z "$nemo_carbon_rtd_exe" ] && bail "nemo_carbon_rtd_exe is not defined."
+    cp ${CCRNSRC}/executables/${nemo_carbon_rtd_exe} .
+  fi
 
   ######## Compute the rt diagnostics #######
 
@@ -150,10 +162,13 @@ cat > Execute_Script <<'end_of_script'
                    # Carbon run time diagnostics
 
       # Access additional annual history files containing PISCES related variables
-      rtd_hist8="mc_${runid}_${yearm}_m${mon}_1m_ptrc_t.nc"
-      rtd_hist9="mc_${runid}_${yearm}_m${mon}_1m_diad_t.nc"
-      access ptrc_t $rtd_hist8 na
-      access diad_t $rtd_hist9 na
+      
+      if (( with_nemo_carbon_rtd == 1 )); then
+        rtd_hist8="mc_${runid}_${yearm}_m${mon}_1m_ptrc_t.nc"
+        rtd_hist9="mc_${runid}_${yearm}_m${mon}_1m_diad_t.nc"
+        access ptrc_t $rtd_hist8 na
+        access diad_t $rtd_hist9 na
+      fi
 
       [ -s ptrc_t ] && [ -s diad_t ] && $nemo_carbon_rtd_exe ${yearm} ${mon}
 
@@ -163,8 +178,10 @@ cat > Execute_Script <<'end_of_script'
       release grid_v
       release grid_w
       release icemod
-      release ptrc_t
-      release diad_t
+      if (( with_nemo_carbon_rtd == 1 )); then
+        release ptrc_t
+        release diad_t
+      fi
       release orca_mesh_mask
    done # month loop end
 
@@ -174,24 +191,33 @@ cat > Execute_Script <<'end_of_script'
 #   Modify attributes
     [ -s nemo_physical_rtd.nc ] && ncatted -a RTD_version,global,o,c,"${physical_rtd_exe}\n" nemo_physical_rtd.nc
     [ -s nemo_ice_rtd.nc ] && ncatted  -a RTD_version,global,o,c,"${ice_rtd_exe}\n" nemo_ice_rtd.nc
-    [ -s nemo_carbon_rtd.nc ] && ncatted -a RTD_version,global,o,c,"${carbon_rtd_exe}\n" nemo_carbon_rtd.nc
+    
+    if (( with_nemo_carbon_rtd == 1 )); then
+      [ -s nemo_carbon_rtd.nc ] && ncatted -a RTD_version,global,o,c,"${carbon_rtd_exe}\n" nemo_carbon_rtd.nc
+    fi
 
 #   Move RTD files for staging back to Victoria
     rtd_staging nemo_physical_rtd.nc $physical_rtdfile
     rtd_staging nemo_ice_rtd.nc      $ice_rtdfile
-    rtd_staging nemo_carbon_rtd.nc   $carbon_rtdfile
+    if (( with_nemo_carbon_rtd == 1 )); then
+      rtd_staging nemo_carbon_rtd.nc   $carbon_rtdfile
+    fi
 
   # Save new RTD files.
     save nemo_physical_rtd.nc $physical_rtdfile
     save nemo_ice_rtd.nc      $ice_rtdfile
-    save nemo_carbon_rtd.nc   $carbon_rtdfile
+    if (( with_nemo_carbon_rtd == 1 )); then
+      save nemo_carbon_rtd.nc   $carbon_rtdfile
+    fi
 
 # ************************************ delete older rtd files
     if [ "$keep_old_rtdiag" != "on" ] ; then
       release old oldi oldc
       access  old  $physical_rtdfileo na
       access  oldi $ice_rtdfileo      na
-      access  oldc $carbon_rtdfileo   na
+      if (( with_nemo_carbon_rtd == 1 )); then
+        access  oldc $carbon_rtdfileo   na
+      fi
 
       delete old  na
       delete oldi na

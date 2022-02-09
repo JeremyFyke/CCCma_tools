@@ -643,6 +643,9 @@ couplermod="00000";
 
  rn_avt0=0.5e-5
 
+ # Toggle carbon RTDs
+ with_nemo_carbon_rtd=1
+
  # These variables are set when the job string is created
    previous_year=NotSet
   previous_month=NotSet
