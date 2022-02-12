@@ -6,9 +6,10 @@ IMSI documentation
    :caption: Contents:
 
    readme
-   installation
+   imsi
    usage
    modules
+
 
 
 Indices and tables

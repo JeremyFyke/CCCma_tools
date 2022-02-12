@@ -15,9 +15,11 @@ The Integrated Modelling System Infrastructure (IMSI) is a comprehensive python 
 build and run the suite of models in the CCCma Integrated Modelling System.
 
 
-* [Open Government License - Canada version 2.0](https://open.canada.ca/en/open-government-licence-canada)
 * Documentation: https://imsi.readthedocs.io.
 
+License
+-------
+* `Open Government License - Canada version 2.0 <https://open.canada.ca/en/open-government-licence-canada>`_
 
 Installation
 ------------
@@ -50,13 +52,6 @@ Basic usage
 
 
 
-Features
---------
 
-To query the available experiments / models / options:
-
-.. code-block:: 
-    
-    imsi list
 
     

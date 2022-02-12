@@ -1,7 +1,7 @@
-imsi
-====
+imsi api
+=========
 
 .. toctree::
    :maxdepth: 4
 
-   imsi
+   api/api.rst

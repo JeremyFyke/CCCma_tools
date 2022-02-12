@@ -1,29 +1,14 @@
-imsi package
-============
+Overview of imsi
+================
 
-Submodules
-----------
+Role of imsi in climate model simulations
+-----------------------------------------
 
-imsi.cli module
----------------
+imsi design principles and goals
+--------------------------------
 
-.. automodule:: imsi.cli
-   :members:
-   :undoc-members:
-   :show-inheritance:
+How imsi works
+--------------
 
-imsi.imsi module
-----------------
-
-.. automodule:: imsi.imsi
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-Module contents
----------------
-
-.. automodule:: imsi
-   :members:
-   :undoc-members:
-   :show-inheritance:
+imsi data structures
+--------------------

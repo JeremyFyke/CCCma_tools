@@ -17,11 +17,15 @@ def load_json(config_file):
 def update(d,u, verbose=False):
     """
     Recursively update a dictionary, d, with an update, u.  
-    If an item appears in only one dictionary, it is included in the result.    
+    If an item appears in only one dictionary, it is included in the result.
+
     Inputs:
+    -------
       d : dict to update
       u : dict of updates
-    Returns
+
+    Returns:
+    --------
       d : updated dict
     """
     #Based on:
@@ -79,11 +83,15 @@ def get_date_string():
 def combine_configs(rootpath):
     """combine all json files found recursively under rootpath into one dictionary.
        This effectively provides a dictionary-database to use.  
+
        Inputs:
+       -------
           rootpath : str
              The path to recursively search for input files ending in .json.
              Normally this is the path to the imsi-config directory.
+
        Outputs:
+       --------
           config: dict
              A dictionary of the contents of the json or combined json files found under rootpath.
     """
@@ -99,7 +107,9 @@ def combine_configs(rootpath):
 def parse_config_inheritance(configs, selected_config, config_hierachy=None):
     """
     Parse a configuration recursively inheriting attributes from all "parents". 
+
     Inputs:
+    -------
        configs: dict
           dictionary of all possible configurations, typically from an imsi_database.
        selected_config: str
@@ -131,14 +141,19 @@ def parse_config_inheritance(configs, selected_config, config_hierachy=None):
 def get_input_paths(filename, databases, file_version=None):
     """
     This is a function to resolve a required input name to a full path to the file. 
+
     Inputs:
+    -------
        input_filename : str
           The filename to search for
        databases : list
           A list of databases to search, in order of appearence.
+
     Returns:
+    --------
        input_file_path : str
           The full path to the relvant file 
+
     In this particular case, we are going to interact with an sqlite database, building on what
     existed in CCCma. However, this could be done in other ways, with a search, with a csv or
     json database, etc. The existing datapath / access model needs to be reviewed.  
@@ -170,10 +185,14 @@ def parse_var(s):
     """
     Parse a key, value pair, separated by '='
     That's the reverse of ShellArgs.    
-    On the command line (argparse) a declaration will typically look like:
+    On the command line (argparse) a declaration will typically look like::
+        
         foo=hello
-    or
+    
+    or::
+    
         foo="hello world"
+
     Courtesy https://stackoverflow.com/questions/27146262/create-variable-key-value-pairs-with-argparse-python
     """
     items = s.split('=')

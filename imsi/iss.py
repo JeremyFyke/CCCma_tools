@@ -1,10 +1,17 @@
-"""Imsi shell sequencer
-    A simple shell batch sequencer for running model simulations.
+"""
+Imsi shell sequencer (ISS)
+===========================
+
+The ISS is a simple, highly portable shell batch sequencer for running model simulations,
+and built directly adjacent to the main imsi source. 
+
+The ISS provides a simple time-looping mechanism to handle job resubmission, and supports
+submission of downstream dependencies. The iss leverages knowledge from :mod:`imsi.scheduler_tools`
+to support submissions to different batch schedulers. 
 """
 import shutil
 import os
-#from imsi.sequencers import imsi_sequencer # circular
-
+from imsi.sequencers import imsi_sequencer
 class imsi_sequencer_iss(imsi_sequencer):
     """
     The imsi shell sequencer cap

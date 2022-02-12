@@ -1,4 +1,16 @@
-"""Main module."""
+"""
+===============================
+ :mod:`imsi_main` -- IMSI main 
+===============================
+
+The `imsi_main` module contains the core imsi classes:
+   - :class:`Configuration`
+   - :class:`Simulation`
+
+as well as a series of entry point functions, typically
+called via the API. 
+
+"""
 import json
 import collections.abc
 import os
@@ -114,7 +126,10 @@ CLEANUP / smaller items:
 class Configuration:
     """
     This is the top level class that creates an imsi database of all config info
-    and gets the machine setup.
+    and gets the machine and compiler setup. 
+
+    The :class:`Simulation` class inherits from `Configuration`, and thereby obtains
+    machine and compiler setup.
     """
     def __init__(self, imsi_config_path, selected_machine=None, selected_compiler=None):
         self.imsi_config_path = imsi_config_path
@@ -328,8 +343,13 @@ class Configuration:
 
 class Simulation(Configuration):
     """
-    This class inherits from a given Configuration, and adds to it details about a given experiment
-    and model to define a unique simulation.
+    The `Simulation` class is the main functional class in imsi
+    The Simulation class inherits from a given :class:`Configuration`, and adds to it details about 
+    a given experiment and model to define a unique simulation. `Simulations` also contain a series
+    of functions the create the required setup structures and input files for a model run. 
+
+    The class relies on downstream utilities and tools, notably from :mod:`imsi.sequencers` and
+    :mod:`imsi.scheduler_tools`.
     """
     def __init__(self, imsi_config_path, run_config, selected_experiment, selected_model=None,
                  selected_machine=None, selected_compiler=None, seq='iss', options=None):
@@ -703,7 +723,11 @@ class Simulation(Configuration):
     def apply_options(self, selected_options):
         """
         Take a set of options or 'patches' and apply them to the simulation configuration.
+        An :func:`Simulation.setup` is done so that all options are applied into the checked
+        out run configuration files.
+
         Input:
+        ------
         selected_options : dict
            k-v pairs of option name and selection
         """
@@ -812,6 +836,7 @@ def set_selections(parm_file, selections, options):
 def setup_run(runid, repo, ver, exp, model, fetch_method, seq):
     ''' 
     Create a run directory, clone in the source code, and checkout version ver  
+    
     Inputs:
     -------
     runid : str
