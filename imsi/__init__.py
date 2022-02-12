@@ -4,7 +4,7 @@ __author__ = """CCCma Technical Development Team"""
 __email__ = ''
 __version__ = '0.1.0'
 
-from .imsi_main import Simulation
+#from .imsi_main import Simulation
 #from .cli import *
 #from .git_tools import *
 #from .iss import *

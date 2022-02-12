@@ -25,7 +25,9 @@ class imsi_sequencer_iss(imsi_sequencer):
 
     def config(self):
         """
-        Write files needed for the imsi shell sequencer
+        Write files needed for the imsi shell sequencer, including
+        the `.simulation.time.state` file, and the submission files
+        for the model and diagnostics.
         """
         # Update to include explicit paths to write files at.
 

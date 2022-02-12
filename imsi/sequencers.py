@@ -1,4 +1,7 @@
 """
+sequencers
+===========
+
 Provide a generic sequencer class, as an interface for dedicated sequencer sub-classes. This allows imsi to interface with multiple underlying
 sequencers.
 """
@@ -6,6 +9,8 @@ import shutil
 import os
 from imsi import git_tools
 import subprocess
+from imsi.utils import get_date_string
+
 #from imsi import iss # big enough to put in its own module.
 
 def assign_sequencer(seq_name, sim):

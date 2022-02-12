@@ -1,4 +1,7 @@
 """
+git_tools
+=========
+
 This is a module to collect common version control operations.
 
 It might be worth checking out e.g. https://gitpython.readthedocs.io/en/stable/

@@ -1,7 +1,11 @@
 """
-    A module to create submission scripts and tools for different schedulers based on input directives
+scheduler_tools
+================
+
+A module to create submission scripts and tools for different schedulers based on input directives
     
-    This is not the core aim of imsi, but is included for development and testing.
+This is not the core aim of imsi, but is included for development and testing, and in particular it
+enables the imsi shell sequencer (:mod:`imsi.iss`) to work across platforms.
 """
 # todo
 

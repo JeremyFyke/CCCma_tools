@@ -1,4 +1,13 @@
-"""Console script for imsi."""
+"""
+imsi CLI
+--------
+
+The entry-point console script that interfaces all users commands to imsi.
+
+imsi has several categories of sub-commands. As this module develops further,
+the sub-parsers will be implemented in the relevant downstream modules.
+
+"""
 import argparse
 import sys
 import os
