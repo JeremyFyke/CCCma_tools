@@ -2,8 +2,6 @@
     <SUBMITS sub_name="model"/>
     <SUBMITS sub_name="postproc"/>
     <MODULE name="model"/>
-    <MODULE name="postproc">
-        <DEPENDS_ON dep_name="/canesm/model/model_run" index="model_run=0"/>
-    </MODULE>
+    <MODULE name="postproc"/>
 </MODULE>
 
