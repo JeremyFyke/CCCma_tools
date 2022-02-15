@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 import argparse
+import xml.etree.ElementTree as ET
 import os
 import re
 
@@ -8,7 +9,7 @@ def config_maestro(sequencer_directory: str, config_settings: dict):
         Main configuration driver for maestro
     """
     set_resources(sequencer_directory, config_settings)
-    # set_experiment_flow()
+    set_experiment_flow(sequencer_directory, config_settings)
 
 def set_resources(sequencer_directory: str, config_settings: dict):
     """
@@ -72,10 +73,77 @@ def get_config_settings(config_directory: str, root_config_file: str = "canesm-s
                 config_settings[key] = value
     return config_settings
 
-def set_experiment_flow():
+def trim_task_nodes(pattern : str, flow_file : str):
     """
-        NOT IMPLEMENTED
+        Given a task name pattern, find all matching tasks nodes from
+        the given flow file and removes them along with associated submits/depends
+        on tags. 
+
+        TODOS: 
+            - assess if a pattern is really the best way to do this.
+
+        Notes:
+            - DEPENDS_ON tags have pathnames for names, which is why we use basename,
+                as we don't want to match against the path
+            - we don't remove the node in the first loop, as we want to avoid altering 
+                the object we are iterating over
+            - see https://docs.python.org/3/library/xml.etree.elementtree.html#xpath-support
+                for information on "XPATH" searching
+            - we should never find more than 1 matching parent node for each node to trim,
+                but the check is present to make sure our assumptions are correct
     """
+    flow = ET.parse(flow_file)
+    root_node = flow.getroot()
+    nodes_to_remove = []
+
+    # define the map between tag types and their "name" attribute
+    node_tag2name_map = { "TASK"        : "name",
+                          "SUBMITS"     : "sub_name",
+                          "DEPENDS_ON"  : "dep_name" }
+
+    # identify nodes to remove
+    for node in root_node.iter():
+        tag_name_attribute = node_tag2name_map.get(node.tag, None)
+        if tag_name_attribute:
+            node_name = node.get(tag_name_attribute)
+            node_basename = os.path.basename(node_name) 
+            if re.match(pattern, node_basename):
+                nodes_to_remove.append(node)
+    if not nodes_to_remove:
+        raise Exception(f"Failed to find any nodes matching {pattern}")
+
+    # remove nodes
+    for node in nodes_to_remove:
+        # find the parent node for the desired node
+        tag_name_attribute = node_tag2name_map.get(node.tag, None)
+        node_name = node.get(tag_name_attribute)
+        xpath_search_pattern = f".//*[@{tag_name_attribute}='{node_name}']/.."
+        parent_nodes = root_node.findall(xpath_search_pattern)
+        if len(parent_nodes) != 1:
+            raise Exception("Failed to find unique parent node for desired leaf node!")
+        else:
+            parent_node = parent_nodes[0]
+
+        # trim!
+        parent_node.remove(node)
+
+    # write updated file
+    flow.write(flow_file)
+
+def set_experiment_flow(sequencer_directory: str, config_settings: dict):
+    """
+        Alter the necessary flow.xml files according to the configuration settings.
+
+        As of now, this function only has the ability to trim task nodes from the flow files. If we want to 
+        add more functionality, i.e. the ability to remove full families/modules, we will need to extend/add
+        trim functions.
+    """
+    postproc_flow_file = os.path.join(sequencer_directory,'modules','postproc','flow.xml')
+    if config_settings['config'] == "AMIP":
+        trim_task_nodes(".*ocean.*", postproc_flow_file)
+    elif config_settings['config'] == "OMIP":
+        trim_task_nodes(".*agcm.*", postproc_flow_file)
+
 
 def parse_args():
     cli = argparse.ArgumentParser(description="configure the maestro sequencer")
