@@ -1,30 +1,135 @@
 #!/usr/bin/env python
+#   TODO: does it make sense to use a Class for the run's sequencer? This needs to be done for imsi anyway
 import argparse
 import xml.etree.ElementTree as ET
-import os
 import re
+import shutil
+from pathlib import Path
 
 def config_maestro(sequencer_directory: str, config_settings: dict):
     """
         Main configuration driver for maestro
     """
-    set_resources(sequencer_directory, config_settings)
-    set_experiment_flow(sequencer_directory, config_settings)
+    # define sequencer directory file structure
+    sequencer_file_structure = {
+        "root_directory"        : Path(sequencer_directory),
+        "defaults_directory"    : Path(sequencer_directory).joinpath("defaults"),
+        "module_directory"      : Path(sequencer_directory).joinpath("modules"),
+        "resource_directory"    : Path(sequencer_directory).joinpath("resources")
+        }
 
-def set_resources(sequencer_directory: str, config_settings: dict):
+    set_resources(sequencer_file_structure, config_settings)
+    set_experiment_flow(sequencer_file_structure['module_directory'], sequencer_file_structure['defaults_directory'],
+                            config_settings)
+    set_expoptions_file(sequencer_file_structure['root_directory'], sequencer_file_structure['defaults_directory'],
+                            config_settings)
+
+def set_resources(sequencer_file_structure: dict, config_settings: dict):
     """
-        Set necessary definitions in the maestro resource files.
-
-        Note: this function strips leading and trailing double quotes (") from
-            values in order to work nicely with maestro
+        Extract necessary maestro resources files and make necessary modifications for the
+        desired run.
     """
-    path_to_default_maestro_resource_file = os.path.join(sequencer_directory, "resources", "resources.def")
-    set_variable_in_shell_file('BACKEND', config_settings['BACKEND'].strip('"'), path_to_default_maestro_resource_file)
-    set_variable_in_shell_file('FRONTEND', config_settings['FRONTEND'].strip('"'), path_to_default_maestro_resource_file)
-    set_variable_in_shell_file('SEQ_JOBNAME_PREFIX', f"{config_settings['RUNID']}-".strip('"'), path_to_default_maestro_resource_file)
-    set_variable_in_shell_file('NUMBER_OF_LOOPS', config_settings['number_of_chunks'].strip('"'), path_to_default_maestro_resource_file)
+    populate_run_resource_directory(sequencer_file_structure["resource_directory"],
+                                    sequencer_file_structure["module_directory"],
+                                    sequencer_file_structure["defaults_directory"])
+    config_resource_files(sequencer_file_structure["resource_directory"], config_settings)
 
-def set_variable_in_shell_file(variable_name : str, variable_value : str, shell_file: str):
+def populate_run_resource_directory( resource_directory : Path, module_directory : Path,
+                                        defaults_directory : Path):
+    """
+        Populate the run specific resource directory (i.e. sequencer_directory/resources).
+        These files are extracted from sequencer_directory/defaults instead of version
+        controlled in the resources directory because they may need to be modified for
+        each run.
+
+        Note that for task specific resources, we use the module tree structure to
+        infer the correct location to place the resource file under 'resources'.
+    """
+    default_default_resource_file           = defaults_directory.joinpath("resources.def")  # default resources file in the default dir
+    default_task_resource_file_directory    = defaults_directory.joinpath("task_resources")
+
+    # get run default resource file
+    run_default_resource_file = resource_directory.joinpath("resources.def")
+    if not run_default_resource_file.is_file():
+        shutil.copy(default_default_resource_file, run_default_resource_file)
+
+    # get task specific resource files
+    for default_task_resource_file in default_task_resource_file_directory.iterdir():
+        # find the location of the task file in the module tree
+        task_name = default_task_resource_file.stem
+        associated_task_files = list(module_directory.glob(f"**/{task_name}.tsk"))
+        if len(associated_task_files) != 1:
+            raise Exception(f"Failed to find a unique task file associated with {str(default_task_resource_file)}!")
+        task_file = associated_task_files[0]
+        task_file_in_module_tree = task_file.relative_to(module_directory)
+
+        # use the task file path to determine the proper location of its resource file in the resource tree
+        run_task_resource_file = resource_directory.joinpath("canesm").joinpath(task_file_in_module_tree).with_suffix(".xml")
+
+        # if the resource file doesn't exist, create it
+        if not run_task_resource_file.is_file():
+            run_task_resource_file.parent.mkdir(parents = True, exist_ok = True)
+            shutil.copy(default_task_resource_file, run_task_resource_file)
+
+def config_resource_files(resource_directory: Path, config_settings: dict):
+    """
+        Set run specific settings in the resource files.
+    """
+    default_resource_file = resource_directory.joinpath("resources.def")
+    config_default_resource_file(default_resource_file, config_settings)
+    config_task_resource_files(resource_directory, config_settings)
+
+def config_default_resource_file(default_resource_file: Path, config_settings: dict):
+    """
+        Propogate the run's configuration settings into the default resource file
+    """
+    set_variable_in_shell_file('BACKEND', config_settings['BACKEND'].strip('"'), default_resource_file)
+    set_variable_in_shell_file('FRONTEND', config_settings['FRONTEND'].strip('"'), default_resource_file)
+    set_variable_in_shell_file('SEQ_JOBNAME_PREFIX', f"{config_settings['RUNID']}-".strip('"'), default_resource_file)
+    set_variable_in_shell_file('NUMBER_OF_LOOPS', config_settings['number_of_chunks'].strip('"'), default_resource_file)
+
+def config_task_resource_files(resource_directory: Path, config_settings: dict):
+    """
+        For each task specific resource file (i.e. xml files underneath 'resources' that aren't container.xml)
+        check for settings in 'config_settings' matching the form ${task_name}_ATTRIBUTE and set the appropriate
+        fields in the resource file.
+
+        where supported ATTRIBUTES are:
+            memory      : defines the amount of memory needed for the job
+            processors  : defines the number of desired processors for the job
+            wallclock   : defines the wallclock time, in minutes, for the job
+    """
+    # define the supported configurable variables and how they map to
+    #   fields in the resource files
+    configurable_vars_map = { "memory"      : "memory",
+                              "processors"  : "cpu",
+                              "wallclock"   : "wallclock"}
+
+    for task_resource_file in resource_directory.iterdir():
+        task_name = task_resource_file.stem
+        variables_to_set = {}
+
+        # build of a list of variables to set in this file
+        for configurable_variable, resource_key in configurable_vars_map.items():
+            cfg_settings_key = f"{task_name}_{configurable_variable}"
+            value = config_settings.get(cfg_settings_key, None)
+            if value:
+                variables_to_set[resource_key] = value
+
+        # make necessary modifications
+        if variables_to_set:
+            task_resource_contents = ET.parse(task_resource_file)
+            task_resource_specs = task_resource_contents.getroot()
+            if len(task_resource_specs.findall('BATCH')) != 1:
+                err_string = f"Failed to find a unique BATCH specification section in {str(task_resource_file)}!!"
+                err_string += " Task resource files must contain ONE BATCH section!"
+                raise Exception(err_string)
+            batch_specs = task_resource_specs.find('BATCH')
+            for resource_key, resource_value in variables_to_set.items():
+                batch_specs.set(resource_key, resource_value)
+            task_resource_contents.write(task_resource_file)
+
+def set_variable_in_shell_file(variable_name : str, variable_value : str, shell_file: Path):
     """
         Set desired variable definition in a file that can be read by a shell.
     """
@@ -53,7 +158,7 @@ def get_config_settings(config_directory: str, root_config_file: str = "canesm-s
     config_settings = {}
 
     # load root configuration settings
-    path_to_root_config_file = os.path.join(config_directory, root_config_file)
+    path_to_root_config_file = Path(config_directory).joinpath(root_config_file)
     with open(path_to_root_config_file, "r") as opened_config_file:
         for line in opened_config_file:
             key, value = line.strip().split("=",1)
@@ -64,7 +169,7 @@ def get_config_settings(config_directory: str, root_config_file: str = "canesm-s
     if "compute_system" in config_settings:
         compute_system = config_settings["compute_system"]
         compute_system_config_file = f"{compute_system}.compute_system.cfg"
-        path_to_compute_system_file = os.path.join(config_directory, compute_system_config_file)
+        path_to_compute_system_file = Path(config_directory).joinpath(compute_system_config_file)
         with open(path_to_compute_system_file, "r") as opened_config_file:
             for line in opened_config_file:
                 key, value = line.strip().split("=")
@@ -73,7 +178,7 @@ def get_config_settings(config_directory: str, root_config_file: str = "canesm-s
                 config_settings[key] = value
     return config_settings
 
-def trim_task_nodes(pattern : str, flow_file : str):
+def trim_task_nodes(pattern : str, flow_file : Path):
     """
         Given a task name pattern, find all matching tasks nodes from
         the given flow file and removes them along with associated submits/depends
@@ -130,20 +235,55 @@ def trim_task_nodes(pattern : str, flow_file : str):
     # write updated file
     flow.write(flow_file)
 
-def set_experiment_flow(sequencer_directory: str, config_settings: dict):
+def set_expoptions_file(sequencer_root_directory : Path, defaults_directory : Path, 
+                            config_settings: dict, expoptions_filename : str = "ExpOptions.xml"):
     """
-        Alter the necessary flow.xml files according to the configuration settings.
+        Set the ExpOptions file that is used to control settings for the 'xflow' and 'xflow_overview' 
+        file.
+    
+        This is NOT a generic function that sets "experiment options".
+    """
+    default_expoptions_file = defaults_directory.joinpath(expoptions_filename)
+    run_expoptions_file     = sequencer_root_directory.joinpath(expoptions_filename)
+
+    # populate run file if necessary
+    if not run_expoptions_file.is_file():
+        shutil.copy(default_expoptions_file, run_expoptions_file)
+    
+    # make necessary modifications
+    expoptions_content = ET.parse(run_expoptions_file)
+    expoptions = expoptions_content.getroot()
+    expoptions.set("displayName", config_settings['RUNID'])
+    expoptions.set("shortname", config_settings['RUNID'])
+    expoptions_content.write(run_expoptions_file)
+
+def set_experiment_flow(module_directory: Path, defaults_directory: Path, config_settings: dict):
+    """
+        First populate, if necessary, the run's flow files, under the module directory, using
+        the default files in the defaults directory. Then alter the necessary flow.xml files 
+        according to the configuration settings.
 
         As of now, this function only has the ability to trim task nodes from the flow files. If we want to 
         add more functionality, i.e. the ability to remove full families/modules, we will need to extend/add
         trim functions.
     """
-    postproc_flow_file = os.path.join(sequencer_directory,'modules','postproc','flow.xml')
+    # populate run's flow files
+    flow_file_basename = "flow.xml"
+    modules = [ "model", "postproc", "canesm" ]
+    default_flow_file_directory = defaults_directory.joinpath("flow_definitions")
+    for module in modules:
+        default_flow_file_name = f"{module}_{flow_file_basename}"
+        default_flow_file   = default_flow_file_directory.joinpath(default_flow_file_name)
+        run_flow_file       = module_directory.joinpath(module).joinpath(flow_file_basename)
+        if not run_flow_file.is_file():
+            shutil.copy(default_flow_file, run_flow_file)
+
+    # configure the necessary flow files
+    run_postproc_flow_file = module_directory.joinpath('postproc').joinpath(flow_file_basename)
     if config_settings['config'] == "AMIP":
         trim_task_nodes(".*ocean.*", postproc_flow_file)
     elif config_settings['config'] == "OMIP":
         trim_task_nodes(".*agcm.*", postproc_flow_file)
-
 
 def parse_args():
     cli = argparse.ArgumentParser(description="configure the maestro sequencer")

@@ -7,4 +7,5 @@ logs
 #*#
 *#
 *.swp
+resources/resources.def
 /ExpOptions.xml

@@ -53,9 +53,9 @@ mkdir hub logs sequencing stats listings
 ln -s ${maestro_source_dir}/modules .
 ln -s ${maestro_source_dir}/modules/canesm EntryModule
 ln -s ${maestro_source_dir}/resources .
+ln -s ${maestro_source_dir}/defaults .
 cp ${maestro_source_dir}/experiment.cfg .
 makelinks -f --experiment=${runid}
-sed -i "s/^SEQ_JOBNAME_PREFIX=.*/SEQ_JOBNAME_PREFIX=${canesm_runid}-/" resources/resources.def
 
 # Add SEQ_EXP_HOME to the given environment file
 [[ ! -f $run_env_file ]] && echo "Warning: creating brand new environment file $run_env_file"
