@@ -196,15 +196,20 @@ def trim_task_nodes(pattern : str, flow_file : Path):
                 for information on "XPATH" searching
             - we should never find more than 1 matching parent node for each node to trim,
                 but the check is present to make sure our assumptions are correct
+            - we build list of nodes to remove in sublists depending on tags so we can make
+                sure we remove TASKS nodes last as they can contain DEPENDS_ON or SUBMIT nodes
     """
     flow = ET.parse(flow_file)
     root_node = flow.getroot()
-    nodes_to_remove = []
 
     # define the map between tag types and their "name" attribute
     node_tag2name_map = { "TASK"        : "name",
                           "SUBMITS"     : "sub_name",
                           "DEPENDS_ON"  : "dep_name" }
+
+    nodes_to_remove = { "TASK"          : [],
+                        "SUBMITS"       : [],
+                        "DEPENDS_ON"    : []}
 
     # identify nodes to remove
     for node in root_node.iter():
@@ -213,27 +218,30 @@ def trim_task_nodes(pattern : str, flow_file : Path):
             node_name = node.get(tag_name_attribute)
             node_basename = os.path.basename(node_name) 
             if re.match(pattern, node_basename):
-                nodes_to_remove.append(node)
-    if not nodes_to_remove:
-        raise Exception(f"Failed to find any nodes matching {pattern}")
+                nodes_to_remove[node.tag].append(node)
 
-    # remove nodes
-    for node in nodes_to_remove:
-        # find the parent node for the desired node
-        tag_name_attribute = node_tag2name_map.get(node.tag, None)
-        node_name = node.get(tag_name_attribute)
-        xpath_search_pattern = f".//*[@{tag_name_attribute}='{node_name}']/.."
-        parent_nodes = root_node.findall(xpath_search_pattern)
-        if len(parent_nodes) != 1:
-            raise Exception("Failed to find unique parent node for desired leaf node!")
-        else:
-            parent_node = parent_nodes[0]
+    # remove nodes in desired order if any were found
+    ordered_nodes_to_remove = nodes_to_remove["DEPENDS_ON"] + nodes_to_remove["SUBMITS"]\
+                                    + nodes_to_remove["TASK"]
+    if ordered_nodes_to_remove:
+        for node in ordered_nodes_to_remove:
+            # find the parent node for the desired node
+            tag_name_attribute = node_tag2name_map.get(node.tag, None)
+            node_name = node.get(tag_name_attribute)
+            xpath_search_pattern = f".//*[@{tag_name_attribute}='{node_name}']/.."
+            parent_nodes = root_node.findall(xpath_search_pattern)
+            if len(parent_nodes) != 1:
+                raise Exception("Failed to find unique parent node for desired leaf node!")
+            else:
+                parent_node = parent_nodes[0]
 
-        # trim!
-        parent_node.remove(node)
+            # trim!
+            parent_node.remove(node)
 
-    # write updated file
-    flow.write(flow_file)
+        # write updated file
+        flow.write(flow_file)
+    else:
+        print(f"{flow_file} already trimmed of any tasks matching {pattern}")
 
 def set_expoptions_file(sequencer_root_directory : Path, defaults_directory : Path, 
                             config_settings: dict, expoptions_filename : str = "ExpOptions.xml"):
