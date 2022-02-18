@@ -271,7 +271,7 @@ function config_nemo_namelist(){
     ln_ctl=${nemo_ln_ctl:=.false.}
     nn_print=${nemo_nn_print:=0}
     nn_ice=${nemo_nn_ice:=2}
-    ln_closea=${nemo_ln_closea:=.false.}
+    ln_closea=${nemo_ln_closea:=.true.}
     nn_fsbc=${nemo_nn_fsbc:=3}
     nn_istate=${nemo_nn_istate:=0}
     ln_diaznl=${nemo_ln_diaznl:=.true.}
