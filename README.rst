@@ -2,10 +2,6 @@
 Integrated Modelling System Infrastructure (IMSI)
 =================================================
 
-
-.. image:: https://img.shields.io/pypi/v/imsi.svg
-        :target: https://pypi.python.org/pypi/imsi
-
 .. image:: https://readthedocs.org/projects/imsi/badge/?version=latest
         :target: https://imsi.readthedocs.io/en/latest/?version=latest
         :alt: Documentation Status
