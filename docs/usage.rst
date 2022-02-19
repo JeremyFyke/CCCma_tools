@@ -52,7 +52,7 @@ Example
 
 .. code-block:: bash
 
-    imsi setup --repo=git@gitlab.com:swartn/canesm.git --ver=revamp-config --exp=cmip6-piControl --model=canesm50_p2 --runid=imsi-test
+    imsi setup --repo=git@gitlab.com:swartn/canesm.git --ver=jack_0.1 --exp=cmip6-piControl --model=canesm50_p2 --runid=imsi-test
 
 
 Quering available configurations
