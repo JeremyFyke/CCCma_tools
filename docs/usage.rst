@@ -8,8 +8,16 @@ Configuring user defaults
 Setting up a run
 ----------------
 
+The output of `imsi setup -h`:
+
+.. program-output:: imsi setup -h
+
 Quering available configurations
 --------------------------------
+
+The output of `imsi list -h`:
+
+.. program-output:: imsi list -h
 
 Modifying basic run parameters
 ------------------------------
@@ -26,6 +34,5 @@ Porting an imsi based model to a new machine
 Using imsi with a different model alltogether
 ---------------------------------------------
 
-You must look in :mod:`imsi.imsi_main` to know
 
 
