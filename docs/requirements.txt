@@ -1,2 +1,2 @@
 sphinxcontrib-programoutput
-imsi
+git+https://gitlab.com/cccma/imsi.git 
