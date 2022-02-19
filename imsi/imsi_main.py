@@ -153,7 +153,9 @@ class Configuration:
             if selected_machine not in machine_configs.keys():
                 raise NameError(f'Could not find any imsi-supportd machine matching name {selected_machine}')
         else:
-            host = os.environ['HOSTNAME']
+            host = None
+            if 'HOSTNAME' in os.environ:
+                host = os.environ['HOSTNAME']
             if not host:
                 raise ValueError('Could not determine the hostname')
 

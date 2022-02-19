@@ -47,6 +47,14 @@ and a readable/writable json file containing the full details of the model confi
 (`imsi_configuration_<runid>.json`). A `save_restarts_files.sh` is extracted to allow saving of files to
 initiate the run. This must be executed before `imsi submit`.
 
+Example
++++++++
+
+.. code-block:: bash
+
+    imsi setup --repo=git@gitlab.com:swartn/canesm.git --ver=revamp-config --exp=cmip6-piControl --model=canesm50_p2 --runid=imsi-test
+
+
 Quering available configurations
 --------------------------------
 
@@ -59,6 +67,16 @@ options (using `--repo`).
 The output of `imsi list -h`:
 
 .. program-output:: imsi list -h
+
+
+Example
++++++++
+
+.. code-block:: bash
+
+    imsi list -e --repo=/home/$USER/canesm
+
+        Supported experiments: cmip6-1pctCO2 cmip6-abrupt-4xCO2 cmip6-piControl cmip6-amip cmip6-historical 
 
 Modifying basic run parameters
 ------------------------------
@@ -85,6 +103,16 @@ The output of `imsi set -h`:
 
 .. program-output:: imsi set -h
 
+
+Example
++++++++
+
+Choose the configuration using 2+4 nodes (atm-ocean):
+
+.. code-block:: bash
+
+    imsi set -o pe_config=2+4
+
 Building run executables
 ------------------------
 
@@ -96,7 +124,7 @@ The output of `imsi build -h`:
 Adding new options for future reuse
 ------------------------------------
 
-Option allow for selection from a range or choices, similar to what would be provided by an if statement 
+Options allow for selection from a range or choices, similar to what would be provided by an if statement 
 or switch in scripting. In the `imsi-config` directory of the source code, modify the 
 `models/model_options.json`, and add options following the examples provided. Any imsi setting can 
 be modified via this mechanism. 
