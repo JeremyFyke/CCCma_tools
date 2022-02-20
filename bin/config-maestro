@@ -91,13 +91,14 @@ def config_default_resource_file(default_resource_file: Path, config_settings: d
 def config_task_resource_files(resource_directory: Path, config_settings: dict):
     """
         For each task specific resource file (i.e. xml files underneath 'resources' that aren't container.xml)
-        check for settings in 'config_settings' matching the form ${task_name}_ATTRIBUTE and set the appropriate
-        fields in the resource file.
+        check for an entry in 'config_settings' with TASK_NAME as the key, which contains a nested dictionary
+        with the desired resources. Where the supported resource keys are
 
-        where supported ATTRIBUTES are:
             memory      : defines the amount of memory needed for the job
             processors  : defines the number of desired processors for the job
             wallclock   : defines the wallclock time, in minutes, for the job
+
+        If this dictionary is found - apply the desired resource settings in the maestro task files
     """
     # define the supported configurable variables and how they map to
     #   fields in the resource files
@@ -107,17 +108,12 @@ def config_task_resource_files(resource_directory: Path, config_settings: dict):
 
     for task_resource_file in resource_directory.iterdir():
         task_name = task_resource_file.stem
-        variables_to_set = {}
 
-        # build of a list of variables to set in this file
-        for configurable_variable, resource_key in configurable_vars_map.items():
-            cfg_settings_key = f"{task_name}_{configurable_variable}"
-            value = config_settings.get(cfg_settings_key, None)
-            if value:
-                variables_to_set[resource_key] = value
+        # try to get the resource request (will return None if not present)
+        task_resource_request = config_settings.get(task_name, None)
+        if task_resource_request:
 
-        # make necessary modifications
-        if variables_to_set:
+            # load the batch specs from the current resource file
             task_resource_contents = ET.parse(task_resource_file)
             task_resource_specs = task_resource_contents.getroot()
             if len(task_resource_specs.findall('BATCH')) != 1:
@@ -125,8 +121,14 @@ def config_task_resource_files(resource_directory: Path, config_settings: dict):
                 err_string += " Task resource files must contain ONE BATCH section!"
                 raise Exception(err_string)
             batch_specs = task_resource_specs.find('BATCH')
-            for resource_key, resource_value in variables_to_set.items():
-                batch_specs.set(resource_key, resource_value)
+
+            # set the desired options
+            for resource_key, resource_val in task_resource_request.items():
+                try:
+                    maestro_resource_key = configurable_vars_map[resource_key]
+                except KeyError:
+                    raise KeyError(f"Unsupported resource specification --> {resource_key} <--")
+                batch_specs.set(maestro_resource_key, resource_val)
             task_resource_contents.write(task_resource_file)
 
 def set_variable_in_shell_file(variable_name : str, variable_value : str, shell_file: Path):
@@ -176,7 +178,101 @@ def get_config_settings(config_directory: str, root_config_file: str = "canesm-s
                 if key in config_settings:
                     raise KeyError(f"{key} found in multiple configuration files!")
                 config_settings[key] = value
+
+    # translate compute resource resource request to maestro resource specs
+    translate_resource_requests(config_settings)
     return config_settings
+
+def translate_resource_requests(config_settings : dict):
+    """
+        Ingest the run's configuration settings and translate the existing
+        resource configuration parameters and translate them to settings used
+        by maestro resource files.
+
+        Note:
+            - this is currently meant as a translation between existing
+                canesm.cfg parameters to those need by
+                'config_task_resource_files'. If at a later point these resources
+                are defined directly in the configuration files, this shouldn't
+                be needed.
+            - the translation functions return 'None' if the given key isn't found
+    """
+    def _set_memory( key : str, cfg_settings : dict):
+        """
+            Translate
+                '*mb', '*Mb', '*MB', '*mB' -> 'M'
+                '*gb', '*Gb', '*GB', '*gB' -> 'G'
+            or keep 'G'/'M'.
+        """
+        expected_format  = r'[0-9]+[a-zA-Z]{1,2}\b' # any number of integers and a two letter memory unit
+        memory_unit_patt = r'[a-zA-Z]{1,2}'
+        memory_unit_map  = { "GB" : "G",
+                             "G"  : "G",
+                             "MB" : "M",
+                             "M"  : "M" }
+
+        # try to access the memory settings key
+        original_memory_request = cfg_settings.get(key,None)
+        updated_memory_request = None
+        if original_memory_request:
+            if not re.match(expected_format, original_memory_request):
+                raise Exception(f"Unsupported memory format! {key} = {original_memory_request}")
+            original_memory_unit_id = re.search(memory_unit_patt, original_memory_request).group(0).upper()
+            updated_memory_unit_id  = memory_unit_map.get(original_memory_unit_id, None)
+            if updated_memory_unit_id:
+                updated_memory_request  = re.sub(original_memory_unit_id, updated_memory_unit_id)
+            else:
+                raise Exception(f"Unsupported memory unit! Must use one of GB,gb,Gb,G,g,MB,mb,Mb,M,m!")
+        return updated_memory_request
+
+    def _set_wallclock( key : str, cfg_settings : dict):
+        """
+            Translate wallclock times given in seconds to minutes
+        """
+        original_wallclock_request = int(cfg_settings.get(key,None))
+        updated_wallclock_request = None
+        if original_wallclock_request:
+            updated_wallclock_request = original_wallclock_request / 60
+        return updated_wallclock_request
+
+    def _set_processors( key : str, cfg_settings : dict):
+        """
+            This currently determines the processor count by assuming the given
+            number of the number of nodes, and then using the compute system configuration
+            to set the appropriate number of processors.
+
+            This is based off the use of 'phys_node' and is way too specific. There is
+            also no intelligent way to know that nodes are requests, so they should definitely be
+            reconsidered as we move a way from old configuration variables.
+        """
+        original_node_request = int(cfg_settings.get(key,None))
+        updated_processor_request = None
+        if original_node_request:
+            processors_per_node = cfg_settings['BACKEND_PROC_PER_NODE']
+            updated_processor_request = original_node_request*updated_processor_request
+        return updated_processor_request
+
+    # note that the way the model_run procs gets set will need to be updated when we no longer
+    #   use a request node count
+    resource_request_mods = {
+        "model_run" : {
+            "processors" : _set_processors('phys_node', config_settings),
+            "memory"     : _set_memory('gcmtime', config_settings),
+            "wallclock"  : _set_wallclock('gcmmem', config_settings)
+        },
+        "agcm_diag" : {
+            "memory" : _set_memory('memory_agcm_diag', config_settings)
+        ,}
+
+        "agcm_runtime_diag" : {
+            "memory" : _set_memory('memory_agcm_rtd', config_settings)
+        }}
+
+    # populate fields in config_settings, if modifications are actually requested
+    for task_name in resource_request_mods:
+        task_modifications = { key : val in key, val in resource_request_mods[task_name].items() if val is not None }
+        if task_modifications:
+            config_settings[task_modifications]
 
 def trim_task_nodes(pattern : str, flow_file : Path):
     """
