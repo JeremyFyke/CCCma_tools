@@ -273,6 +273,7 @@ def translate_resource_requests(config_settings : dict):
         task_modifications = { key : val in key, val in resource_request_mods[task_name].items() if val is not None }
         if task_modifications:
             config_settings[task_modifications]
+    print(task_modifications)
 
 def trim_task_nodes(pattern : str, flow_file : Path):
     """
@@ -312,7 +313,7 @@ def trim_task_nodes(pattern : str, flow_file : Path):
         tag_name_attribute = node_tag2name_map.get(node.tag, None)
         if tag_name_attribute:
             node_name = node.get(tag_name_attribute)
-            node_basename = os.path.basename(node_name) 
+            node_basename = Path(node_name).name
             if re.match(pattern, node_basename):
                 nodes_to_remove[node.tag].append(node)
 
