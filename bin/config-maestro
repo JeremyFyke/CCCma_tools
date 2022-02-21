@@ -106,8 +106,9 @@ def config_task_resource_files(resource_directory: Path, config_settings: dict):
                               "processors"  : "cpu",
                               "wallclock"   : "wallclock"}
 
-    for task_resource_file in resource_directory.iterdir():
+    for task_resource_file in resource_directory.glob('**/*.xml'):
         task_name = task_resource_file.stem
+        if task_name == "container": continue # skip container.xml files
 
         # try to get the resource request (will return None if not present)
         task_resource_request = config_settings.get(task_name, None)
@@ -128,7 +129,7 @@ def config_task_resource_files(resource_directory: Path, config_settings: dict):
                     maestro_resource_key = configurable_vars_map[resource_key]
                 except KeyError:
                     raise KeyError(f"Unsupported resource specification --> {resource_key} <--")
-                batch_specs.set(maestro_resource_key, resource_val)
+                batch_specs.set(maestro_resource_key, str(resource_val))
             task_resource_contents.write(task_resource_file)
 
 def set_variable_in_shell_file(variable_name : str, variable_value : str, shell_file: Path):
@@ -217,10 +218,10 @@ def translate_resource_requests(config_settings : dict):
         if original_memory_request:
             if not re.match(expected_format, original_memory_request):
                 raise Exception(f"Unsupported memory format! {key} = {original_memory_request}")
-            original_memory_unit_id = re.search(memory_unit_patt, original_memory_request).group(0).upper()
-            updated_memory_unit_id  = memory_unit_map.get(original_memory_unit_id, None)
+            original_memory_unit_id = re.search(memory_unit_patt, original_memory_request).group(0)
+            updated_memory_unit_id  = memory_unit_map.get(original_memory_unit_id.upper(), None)
             if updated_memory_unit_id:
-                updated_memory_request  = re.sub(original_memory_unit_id, updated_memory_unit_id)
+                updated_memory_request  = re.sub(original_memory_unit_id, updated_memory_unit_id, original_memory_request)
             else:
                 raise Exception(f"Unsupported memory unit! Must use one of GB,gb,Gb,G,g,MB,mb,Mb,M,m!")
         return updated_memory_request
@@ -232,7 +233,10 @@ def translate_resource_requests(config_settings : dict):
         original_wallclock_request = int(cfg_settings.get(key,None))
         updated_wallclock_request = None
         if original_wallclock_request:
-            updated_wallclock_request = original_wallclock_request / 60
+            updated_wallclock_request = original_wallclock_request // 60
+            remainder = original_wallclock_request % 60
+            if remainder != 0:
+                raise ValueError("wallclock specifications must be divide evenly into minutes!")
         return updated_wallclock_request
 
     def _set_processors( key : str, cfg_settings : dict):
@@ -245,11 +249,12 @@ def translate_resource_requests(config_settings : dict):
             also no intelligent way to know that nodes are requests, so they should definitely be
             reconsidered as we move a way from old configuration variables.
         """
-        original_node_request = int(cfg_settings.get(key,None))
+        original_node_request = cfg_settings.get(key,None)
         updated_processor_request = None
         if original_node_request:
-            processors_per_node = cfg_settings['BACKEND_PROC_PER_NODE']
-            updated_processor_request = original_node_request*updated_processor_request
+            original_node_request = int(original_node_request)
+            processors_per_node = int(cfg_settings['BACKEND_PROC_PER_NODE'])
+            updated_processor_request = original_node_request*processors_per_node
         return updated_processor_request
 
     # note that the way the model_run procs gets set will need to be updated when we no longer
@@ -257,23 +262,21 @@ def translate_resource_requests(config_settings : dict):
     resource_request_mods = {
         "model_run" : {
             "processors" : _set_processors('phys_node', config_settings),
-            "memory"     : _set_memory('gcmtime', config_settings),
-            "wallclock"  : _set_wallclock('gcmmem', config_settings)
+            "memory"     : _set_memory('gcmmem', config_settings),
+            "wallclock"  : _set_wallclock('gcmtime', config_settings)
         },
         "agcm_diag" : {
             "memory" : _set_memory('memory_agcm_diag', config_settings)
-        ,}
-
+        },
         "agcm_runtime_diag" : {
             "memory" : _set_memory('memory_agcm_rtd', config_settings)
         }}
 
     # populate fields in config_settings, if modifications are actually requested
     for task_name in resource_request_mods:
-        task_modifications = { key : val in key, val in resource_request_mods[task_name].items() if val is not None }
+        task_modifications = { key : val for key, val in resource_request_mods[task_name].items() if val is not None }
         if task_modifications:
-            config_settings[task_modifications]
-    print(task_modifications)
+            config_settings[task_name] = task_modifications
 
 def trim_task_nodes(pattern : str, flow_file : Path):
     """
@@ -386,9 +389,9 @@ def set_experiment_flow(module_directory: Path, defaults_directory: Path, config
     # configure the necessary flow files
     run_postproc_flow_file = module_directory.joinpath('postproc').joinpath(flow_file_basename)
     if config_settings['config'] == "AMIP":
-        trim_task_nodes(".*ocean.*", postproc_flow_file)
+        trim_task_nodes(".*ocean.*", run_postproc_flow_file)
     elif config_settings['config'] == "OMIP":
-        trim_task_nodes(".*agcm.*", postproc_flow_file)
+        trim_task_nodes(".*agcm.*", run_postproc_flow_file)
 
 def parse_args():
     cli = argparse.ArgumentParser(description="configure the maestro sequencer")
