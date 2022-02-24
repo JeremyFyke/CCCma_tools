@@ -4,6 +4,7 @@ import argparse
 import xml.etree.ElementTree as ET
 import re
 import shutil
+import copy
 from pathlib import Path
 
 def config_maestro(sequencer_directory: str, config_settings: dict):
@@ -279,19 +280,154 @@ def translate_resource_requests(config_settings : dict):
         if task_modifications:
             config_settings[task_name] = task_modifications
 
+def set_expoptions_file(sequencer_root_directory : Path, defaults_directory : Path,
+                            config_settings: dict, expoptions_filename : str = "ExpOptions.xml"):
+    """
+        Set the ExpOptions file that is used to control settings for the 'xflow' and 'xflow_overview'
+        file.
+
+        This is NOT a generic function that sets "experiment options".
+    """
+    default_expoptions_file = defaults_directory.joinpath(expoptions_filename)
+    run_expoptions_file     = sequencer_root_directory.joinpath(expoptions_filename)
+
+    # populate run file if necessary
+    if not run_expoptions_file.is_file():
+        shutil.copy(default_expoptions_file, run_expoptions_file)
+
+    # make necessary modifications
+    expoptions_content = ET.parse(run_expoptions_file)
+    expoptions = expoptions_content.getroot()
+    expoptions.set("displayName", config_settings['RUNID'])
+    expoptions.set("shortname", config_settings['RUNID'])
+    expoptions_content.write(run_expoptions_file)
+
+def set_experiment_flow(module_directory: Path, defaults_directory: Path, config_settings: dict):
+    """
+        First populate, if necessary, the run's flow files, under the module directory, using
+        the default files in the defaults directory. Then alter the necessary flow.xml files
+        according to the configuration settings.
+
+        As of now, this function only has the ability to trim task nodes from the flow files. If we want to
+        add more functionality, i.e. the ability to remove full families/modules, we will need to extend/add
+        trim functions.
+    """
+    # populate run's flow files
+    flow_file_basename = "flow.xml"
+    module_flow_files  = {}
+    modules = [ module.name for module in module_directory.iterdir() if module.is_dir() ]
+    default_flow_file_directory = defaults_directory.joinpath("flow_definitions")
+    for module in modules:
+        default_flow_file_name = f"{module}_{flow_file_basename}"
+        default_flow_file      = default_flow_file_directory.joinpath(default_flow_file_name)
+        run_flow_file          = module_directory.joinpath(module).joinpath(flow_file_basename)
+        if not run_flow_file.is_file():
+            shutil.copy(default_flow_file, run_flow_file)
+        module_flow_files[module] = run_flow_file
+
+    # configure the necessary flow files
+    if config_settings['config'] == "AMIP":
+        trim_task_nodes(".*ocean.*", module_flow_files['postproc'])
+    elif config_settings['config'] == "OMIP":
+        trim_task_nodes(".*agcm.*", module_flow_files['postproc'])
+    if config_settings['number_of_model_chunks'] != config_settings['number_of_postproc_chunks']:
+        desired_dependency_relationship = int(config_settings['number_of_model_chunks'])/int(config_settings['number_of_postproc_chunks'])
+        update_loop_dependencies(loop_name = 'postproc_loop', dependency_target = "model_loop",
+                                 flow_file = module_flow_files['postproc'],
+                                 dependency_relationship = desired_dependency_relationship,
+                                 number_of_iterations = int(config_settings['number_of_postproc_chunks']))
+
+def update_loop_dependencies(loop_name : str, dependency_target : str, flow_file : Path,
+                             dependency_relationship : int, number_of_iterations : int,
+                             starting_iteration : int = 1):
+    """
+        For the given 'loop_name', within the given 'flow_file', update its dependency
+        definition for the given 'dependency' such that iteration N of it only runs
+        once iteration c*N has ran for the given dependency, where c is given
+        by 'dependency_relationship', which must be an integer greater than 1.
+
+        Notes:
+            - as of the initial writing of this function, maestro currently doesn't support
+                a dependency relationship function, beyond 1:1 (meaning that iteration N
+                of the loop won't run unless iteration N of the dependency has completed).
+                As a result, we must _explicitly_ lay out the dependencies for _each_ iteration.
+                This leads to gross dependency definitions, but c'est la vie. Nevertheless,
+                this is why we need 'starting_iteration' and 'number_of_iterations'.
+
+                A feature request has been submitted to maestro in order to make this cleaner
+                    - https://gitlab.science.gc.ca/CMOI/maestro/issues/423
+                If this is implemented, this code can be significantly cleaned up
+    """
+    flow = ET.parse(flow_file)
+    module_definition = flow.getroot()
+
+    # find the loop node
+    target_loop_node = None
+    for loop_node in module_definition.findall("LOOP"):
+        node_name = loop_node.get("name")
+        if node_name == loop_name:
+            if target_loop_node is not None:
+                raise Exception(f"Multiple loops with name {loop_name} exist in {flow_file.name}!")
+            target_loop_node = loop_node
+    if target_loop_node is None:
+        raise Exception(f"Failed to find a loop with the name {loop_name} in {flow_file.name}!")
+
+    # clear the existing DEPENDS_ON tags for the given dependency and
+    #   populate information various text information that will be used to format the updated entries
+    index_name          = None
+    local_index_name    = None
+    tail_string         = None
+    path_to_dependency_target = None
+    dependency_definitions = list(target_loop_node.findall("DEPENDS_ON"))
+    for dep_def in dependency_definitions:
+        path_to_dependency = dep_def.get("dep_name")
+        dep_name = Path(path_to_dependency).name
+        if dep_name == dependency_target:
+            if index_name is None:
+                index_def = dep_def.get("index")
+                index_name = re.sub(r'=.*','',index_def)
+            if local_index_name is None:
+                local_index_def = dep_def.get("local_index")
+                local_index_name = re.sub(r'=.*','',local_index_def)
+            if path_to_dependency_target is None:
+                path_to_dependency_target = path_to_dependency
+            if tail_string is None:
+                tail_string = dep_def.tail
+            target_loop_node.remove(dep_def)
+
+    # populate the new dependencies
+    for i in range(starting_iteration, number_of_iterations+1):
+        # create index/local index definitions
+        target_index    = int(dependency_relationship*i)
+        index_def       = f"{index_name}={target_index:d}"
+        local_index_def = f"{local_index_name}={i:d}"
+
+        # create xml element
+        new_dependency = ET.Element('DEPENDS_ON')
+        new_dependency.set("dep_name", path_to_dependency_target)
+        new_dependency.set("index", index_def)
+        new_dependency.set("local_index", local_index_def)
+        new_dependency.tail = tail_string
+
+        # add it to the loop node!
+        target_loop_node.insert(0,new_dependency)
+
+    # write the updated flow file
+    flow.write(flow_file)
+
 def trim_task_nodes(pattern : str, flow_file : Path):
     """
         Given a task name pattern, find all matching tasks nodes from
         the given flow file and removes them along with associated submits/depends
-        on tags. 
+        on tags.
 
-        TODOS: 
+        TODOS:
             - assess if a pattern is really the best way to do this.
 
         Notes:
             - DEPENDS_ON tags have pathnames for names, which is why we use basename,
                 as we don't want to match against the path
-            - we don't remove the node in the first loop, as we want to avoid altering 
+            - we don't remove the node in the first loop, as we want to avoid altering
                 the object we are iterating over
             - see https://docs.python.org/3/library/xml.etree.elementtree.html#xpath-support
                 for information on "XPATH" searching
@@ -301,7 +437,7 @@ def trim_task_nodes(pattern : str, flow_file : Path):
                 sure we remove TASKS nodes last as they can contain DEPENDS_ON or SUBMIT nodes
     """
     flow = ET.parse(flow_file)
-    root_node = flow.getroot()
+    module_definition = flow.getroot()
 
     # define the map between tag types and their "name" attribute
     node_tag2name_map = { "TASK"        : "name",
@@ -313,7 +449,7 @@ def trim_task_nodes(pattern : str, flow_file : Path):
                         "DEPENDS_ON"    : []}
 
     # identify nodes to remove
-    for node in root_node.iter():
+    for node in module_definition.iter():
         tag_name_attribute = node_tag2name_map.get(node.tag, None)
         if tag_name_attribute:
             node_name = node.get(tag_name_attribute)
@@ -330,7 +466,7 @@ def trim_task_nodes(pattern : str, flow_file : Path):
             tag_name_attribute = node_tag2name_map.get(node.tag, None)
             node_name = node.get(tag_name_attribute)
             xpath_search_pattern = f".//*[@{tag_name_attribute}='{node_name}']/.."
-            parent_nodes = root_node.findall(xpath_search_pattern)
+            parent_nodes = module_definition.findall(xpath_search_pattern)
             if len(parent_nodes) != 1:
                 raise Exception("Failed to find unique parent node for desired leaf node!")
             else:
@@ -343,56 +479,6 @@ def trim_task_nodes(pattern : str, flow_file : Path):
         flow.write(flow_file)
     else:
         print(f"{flow_file} already trimmed of any tasks matching {pattern}")
-
-def set_expoptions_file(sequencer_root_directory : Path, defaults_directory : Path, 
-                            config_settings: dict, expoptions_filename : str = "ExpOptions.xml"):
-    """
-        Set the ExpOptions file that is used to control settings for the 'xflow' and 'xflow_overview' 
-        file.
-    
-        This is NOT a generic function that sets "experiment options".
-    """
-    default_expoptions_file = defaults_directory.joinpath(expoptions_filename)
-    run_expoptions_file     = sequencer_root_directory.joinpath(expoptions_filename)
-
-    # populate run file if necessary
-    if not run_expoptions_file.is_file():
-        shutil.copy(default_expoptions_file, run_expoptions_file)
-    
-    # make necessary modifications
-    expoptions_content = ET.parse(run_expoptions_file)
-    expoptions = expoptions_content.getroot()
-    expoptions.set("displayName", config_settings['RUNID'])
-    expoptions.set("shortname", config_settings['RUNID'])
-    expoptions_content.write(run_expoptions_file)
-
-def set_experiment_flow(module_directory: Path, defaults_directory: Path, config_settings: dict):
-    """
-        First populate, if necessary, the run's flow files, under the module directory, using
-        the default files in the defaults directory. Then alter the necessary flow.xml files 
-        according to the configuration settings.
-
-        As of now, this function only has the ability to trim task nodes from the flow files. If we want to 
-        add more functionality, i.e. the ability to remove full families/modules, we will need to extend/add
-        trim functions.
-    """
-    # populate run's flow files
-    flow_file_basename = "flow.xml"
-    modules = [ "model", "postproc", "canesm" ]
-    default_flow_file_directory = defaults_directory.joinpath("flow_definitions")
-    for module in modules:
-        default_flow_file_name = f"{module}_{flow_file_basename}"
-        default_flow_file   = default_flow_file_directory.joinpath(default_flow_file_name)
-        run_flow_file       = module_directory.joinpath(module).joinpath(flow_file_basename)
-        if not run_flow_file.is_file():
-            shutil.copy(default_flow_file, run_flow_file)
-
-    # configure the necessary flow files
-    run_postproc_flow_file = module_directory.joinpath('postproc').joinpath(flow_file_basename)
-    if config_settings['config'] == "AMIP":
-        trim_task_nodes(".*ocean.*", run_postproc_flow_file)
-    elif config_settings['config'] == "OMIP":
-        trim_task_nodes(".*agcm.*", run_postproc_flow_file)
 
 def parse_args():
     cli = argparse.ArgumentParser(description="configure the maestro sequencer")
