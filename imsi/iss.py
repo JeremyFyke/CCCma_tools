@@ -12,6 +12,7 @@ to support submissions to different batch schedulers.
 import shutil
 import os
 from imsi.sequencers import imsi_sequencer
+
 class imsi_sequencer_iss(imsi_sequencer):
     """
     The imsi shell sequencer cap
@@ -47,6 +48,9 @@ class imsi_sequencer_iss(imsi_sequencer):
         
         shutil.copyfile(os.path.join(self.sim.imsi_config_path, 'diagnostics', self.sim.model_config['diagnostic_run_script']),
                         self.sim.model_config['diagnostic_run_script'])
+
+    def submit(self):
+        self.__run()
 
     def __write_time_parameters(self):
         """
@@ -107,3 +111,11 @@ class imsi_sequencer_iss(imsi_sequencer):
                                                         job_identifier='diag-canesm', user_script_to_source=user_script_to_source,
                                                         cycle_flag="DIAG_RESUBMIT")
 
+    def __run(self):
+        """
+        Submits the runs batch job to the queue. Could be configured to interface with
+        different sequencers in the future as needed.
+        """
+        os.chdir(self.sim.run_config['work_dir'])
+        cmd = self.sim.scheduler.submission_command
+        subprocess.run([cmd, f"imsi-submission-{self.sim.run_config['runid']}.sh"])
