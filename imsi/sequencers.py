@@ -10,7 +10,6 @@ import os
 from imsi import git_tools
 import subprocess
 from imsi.utils import get_date_string
-from imsi.iss import imsi_sequencer_iss
 
 #from imsi import iss # big enough to put in its own module.
 
@@ -18,13 +17,16 @@ def assign_sequencer(seq_name, sim):
     """
     Create and return a sequencer object
     """
-    supported_sequencers = {
-        'iss' : imsi_sequencer_iss(sim),
-        'maestro' : imsi_sequencer_maestro(sim)
-    }
+    #supported_sequencers = {
+    #    'iss' : imsi_sequencer_iss(sim),
+    #    'maestro' : imsi_sequencer_maestro(sim)
+    #}
 
-    if seq_name in supported_sequencers:
-        return supported_sequencers[seq_name]
+    if seq_name == 'iss':
+        from imsi.iss import imsi_sequencer_iss
+        return imsi_sequencer_iss(sim)
+    elif seq_name == 'maestro':    
+        return imsi_sequencer_maestro(sim)
     else:
         raise ValueError(f"Specified sequencer {seq_name} not supported in imsi. Supported sequencers are: " +
                           ", ".join(supported_sequencers.keys()))

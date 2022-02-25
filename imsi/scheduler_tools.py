@@ -95,6 +95,10 @@ class simulation_scheduler(scheduler):
     def __init__(self, scheduler_name, simulation):
         super().__init__(scheduler_name)
         self.sim = simulation
+        print("simulation sheduler hello")
+        if "submit_prefix" in self.sim.machine_config['batch_commands'].keys():
+            self.submission_command =  self.sim.machine_config['batch_commands']["submit_prefix"] + " " + self.submission_command
+            print(f"simulation scheduler setting prefix: {self.submission_command}")
 
     def write_simulation_sequencing_file(self, script_name, job_identifier, user_script_to_source=None, directives=None,
                                             dependencies=None, cycle_flag="IMSI_RESUBMIT"):
@@ -104,7 +108,7 @@ class simulation_scheduler(scheduler):
 
         Inputs:
             script_name : str
-                name of the file to write
+                name / path of the file to write
             job_identifier : str
                 string to insert into the job name / scratch directory name
             user_script_to_source : str

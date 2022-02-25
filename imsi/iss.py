@@ -31,11 +31,13 @@ class imsi_sequencer_iss(imsi_sequencer):
         for the model and diagnostics.
         """
         # Update to include explicit paths to write files at.
-
-        self.__write_time_parameters()
+        os.chdir(self.sim.run_config['work_dir'])
         self.__write_submission_file()
         self.__write_diag_submission_file()
         
+        os.chdir(os.path.join(self.sim.run_config['work_dir'], 'config'))
+        self.__write_time_parameters()
+
         # Write file with model run commands from machine config
         # This is called within a more generic model run script
         # copied directly below.
@@ -64,7 +66,6 @@ class imsi_sequencer_iss(imsi_sequencer):
             f.write(f"END_YEAR={self.sim.compset_config['end_year']}\n")
             f.write(f"CURRENT_YEAR={self.sim.compset_config['start_year']}\n")
             f.write(f"DIAG_YEAR={self.sim.compset_config['start_year']}\n")
-            #f.write(f"IMSI_RESUBMIT=FALSE\n")
 
     def __write_path_configration(self):
         def write_mk_and_link(path, f):
@@ -98,17 +99,20 @@ class imsi_sequencer_iss(imsi_sequencer):
         user_script_to_source = f"{self.sim.run_config['work_dir']}/config/{self.sim.model_config['model_run_script']}"
         directives = self.sim.machine_config["batch_commands"]["directives"]
         diag_dependency = f"{self.sim.run_config['work_dir']}/imsi-diagnostics-{self.sim.run_config['runid']}.sh"
-        self.sim.scheduler.write_simulation_sequencing_file(script_name=f'imsi-submission-{self.sim.run_config["runid"]}.sh',
-                                                        job_identifier='run-canesm', user_script_to_source=user_script_to_source,
+        script_full_path = os.path.join(self.sim.run_config['work_dir'], f'imsi-submission-{self.sim.run_config["runid"]}.sh')
+        self.sim.scheduler.write_simulation_sequencing_file(script_name=script_full_path,
+                                                        job_identifier='imsi_run_canesm', user_script_to_source=user_script_to_source,
                                                         directives=directives, dependencies=[diag_dependency], cycle_flag="IMSI_RESUBMIT")
 
     def __write_diag_submission_file(self):
         """
         Writes a basic shell submission file for diagnostics.
         """
-        user_script_to_source = f"{self.sim.run_config['work_dir']}/config/{self.sim.model_config['diagnostic_run_script']}"        
-        self.sim.scheduler.write_simulation_sequencing_file(script_name=f'imsi-diagnostics-{self.sim.run_config["runid"]}.sh',
-                                                        job_identifier='diag-canesm', user_script_to_source=user_script_to_source,
+        user_script_to_source = f"{self.sim.run_config['work_dir']}/config/{self.sim.model_config['diagnostic_run_script']}"    
+        script_full_path = os.path.join(self.sim.run_config['work_dir'], f'imsi-diagnostics-{self.sim.run_config["runid"]}.sh')
+    
+        self.sim.scheduler.write_simulation_sequencing_file(script_name=script_full_path,
+                                                        job_identifier='imsi_diag_canesm', user_script_to_source=user_script_to_source,
                                                         cycle_flag="DIAG_RESUBMIT")
 
     def __run(self):
@@ -116,6 +120,11 @@ class imsi_sequencer_iss(imsi_sequencer):
         Submits the runs batch job to the queue. Could be configured to interface with
         different sequencers in the future as needed.
         """
-        os.chdir(self.sim.run_config['work_dir'])
+        # Although this seems a little redundant (chdir and fullpath), partly this is done
+        # to control where the output listings go. Ideally, we should specify a place for
+        # the listing explicitly in the submission.
+        wrk_dir=self.sim.run_config['work_dir']
+        os.chdir(wrk_dir)
         cmd = self.sim.scheduler.submission_command
-        subprocess.run([cmd, f"imsi-submission-{self.sim.run_config['runid']}.sh"])
+        submission_fullpath = os.path.join(wrk_dir, f"imsi-submission-{self.sim.run_config['runid']}.sh")
+        subprocess.run([cmd, submission_fullpath])
