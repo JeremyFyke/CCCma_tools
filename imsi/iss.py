@@ -34,6 +34,7 @@ class imsi_sequencer_iss(imsi_sequencer):
         os.chdir(self.sim.run_config['work_dir'])
         self.__write_submission_file()
         self.__write_diag_submission_file()
+        os.mkdir(os.path.join(self.sim.run_config['work_dir'], 'listings'))
         
         os.chdir(os.path.join(self.sim.run_config['work_dir'], 'config'))
         self.__write_time_parameters()

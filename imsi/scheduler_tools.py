@@ -69,6 +69,7 @@ class scheduler():
                 "directive_prefix" : "#PBS",
                 "submission_command" : "qsub",
                 "queue_info_command" : "qstat",
+                "output_redirect" : "-oe {PATH}_${PBS_JOBID}.oe",
                 "nominal_directives" : [
                     "-l walltime=01:00:00",
                     "-l select=1:mem=100GB"
@@ -78,6 +79,7 @@ class scheduler():
                 "directive_prefix" : "#SBATCH",
                 "submission_command" : "sbatch",
                 "queue_info_command" : "squeue",
+                "output_redirect" : "-o {PATH}_%j.out",
                 "nominal_directives" : [
                     "--time=01:00:00",
                     "--nodes=1"
@@ -125,6 +127,9 @@ class simulation_scheduler(scheduler):
         if not directives:
             directives = self.nominal_directives
 
+        listing_prefix = os.path.join(self.sim.run_config['work_dir'], 'listings', job_identifier)
+        directives = directives + [self.output_redirect.format(PATH=listing_prefix) ]
+        
         if os.path.exists(script_name):
             print(f"**WARNING**: Overwriting {script_name}")
 
