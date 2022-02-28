@@ -376,7 +376,7 @@ def update_loop_dependencies(loop_name : str, dependency_target : str, flow_file
     #   populate information various text information that will be used to format the updated entries
     index_name          = None
     local_index_name    = None
-    tail_string         = None
+    tail_string         = None          # will define the text between successive tags (i.e. new line/tag characters)
     path_to_dependency_target = None
     dependency_definitions = list(target_loop_node.findall("DEPENDS_ON"))
     for dep_def in dependency_definitions:
