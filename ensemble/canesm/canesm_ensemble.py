@@ -30,7 +30,11 @@ class CanESMensemble:
     runid
         name of the run
     repo
-        the repository address to clone from
+        the canesm repository address to clone from
+    maestro_repo
+        the maestro (sequencer) repo address to clone from
+    maestro_ver
+        the maestro hash/branch to use
     user
         User name on the machine where the job will be ran
     run_directory
@@ -74,6 +78,7 @@ class CanESMensemble:
 
     def __init__(self, ver: str, config: str, runid: str, repo: str,
                  user: str, run_directory: Union[str, List[str]], machine: str,
+                 maestro_repo: str, maestro_ver: str, 
                  gateway_conn: str = 'sci-eccc-in.science.gc.ca'):
 
         # ensemble options
@@ -87,6 +92,8 @@ class CanESMensemble:
         self.ver = ver
         self.runid = runid
         self.repo = repo
+        self.maestro_repo = maestro_repo
+        self.maestro_ver = maestro_ver
         self.start_time = None
         self.stop_time = None
         self.tapeload = False
@@ -105,12 +112,10 @@ class CanESMensemble:
         # dictionaries containing file-specific setup changes
         self.canesm_cfg = {}
         self.namelist_mods = {}
-        self.basefile = {}
         self.cpp_defs = {}
         self.restart_options = {}
 
         self.job_delimiter = '-'
-        self.job_str_zeropad = 3
 
         # loading from a base job
         self.share_member_code = True
@@ -158,9 +163,13 @@ class CanESMensemble:
         """
         opt = yaml.load(open(config_file, 'r'), Loader=yaml.SafeLoader)
 
-        # add default repo value, if not provided
+        # set defaults if not provided
         if not 'repo' in opt.keys():
             opt['repo'] = 'git@gitlab.science.gc.ca:CanESM/CanESM5.git'
+        if not 'maestro_repo' in opt.keys():
+            opt['maestro_repo'] = 'git@gitlab.science.gc.ca:rcs001/canesm_maestro_suite.git'
+        if not 'maestro_ver' in opt.keys():
+            opt['maestro_ver'] = 'dev-maestro-suite'
 
         # setup options from table if available
         if 'config_table' in opt.keys():
@@ -178,7 +187,8 @@ class CanESMensemble:
                     opt[key] = runs[key]
 
         ens = cls(ver=opt['ver'], config=opt['config'], runid=opt['runid'], repo=opt['repo'],
-                  user=opt['user'], run_directory=opt['run_directory'], machine=opt['machine'])
+                  user=opt['user'], run_directory=opt['run_directory'], machine=opt['machine'],
+                  maestro_ver=opt['maestro_ver'], maestro_repo=opt['maestro_repo'])
 
         for var in opt.keys():
             setattr(ens, var, opt[var])
@@ -229,10 +239,7 @@ class CanESMensemble:
         if type(self.runid) is list:
             rid = self.runid[job_num]
         else:
-            rid = self.runid
-            if rid[-1] == self.job_delimiter:
-                rid = rid[:-1]
-            rid = f'{rid}{self.job_delimiter}{job_num + self.first_job_number:0{self.job_str_zeropad}}'
+            raise Exception("Is this branching ever used?!")
         return rid
 
     def broadcast_variables(self):
@@ -254,7 +261,7 @@ class CanESMensemble:
                 self.__setattr__(var, [self.__getattribute__(var)] * self.ensemble_size)
 
         # broadcast the dictionary entries for various file modifications that use single level dictionaries
-        for var in [self.canesm_cfg, self.basefile, self.restart_options]:
+        for var in [self.canesm_cfg, self.restart_options]:
             for key in var.keys():
                 if type(var[key]) is list:
                     if len(var[key]) != self.ensemble_size:
@@ -291,7 +298,8 @@ class CanESMensemble:
         job_folder = os.path.join(self.run_directory[job_num], runid)
 
         job = CanESMsetup(ver=self.ver, config=self.config, runid=runid, repo=self.repo,
-                          user=self.user, run_directory=job_folder, machine=self.machine)
+                          user=self.user, run_directory=job_folder, machine=self.machine,
+                          maestro_ver=self.maestro_ver, maestro_repo=self.maestro_repo)
 
         job.gateway_conn = self.gateway_conn
         job.tapeload = self.tapeload[job_num]
@@ -300,7 +308,6 @@ class CanESMensemble:
         job.stop_time = self.stop_time[job_num]
         job.namelists_to_pull_from_restarts = self.namelists_to_pull_from_restarts[job_num]
 
-        job.basefile = {key: self.basefile[key][job_num] for key in self.basefile.keys()}
         job.canesm_cfg = {key: self.canesm_cfg[key][job_num] for key in self.canesm_cfg.keys()}
         job.restart_files = {key: self.restart_options[key][job_num] for key in self.restart_options}
         job.namelist_mods = {namelist: { var : values[job_num] for var, values in namelist_mods.items() }
@@ -392,7 +399,7 @@ class CanESMensemble:
                 if len(set(var)) > 1:
                     return True
 
-        for var in [self.canesm_cfg, self.basefile]:
+        for var in [self.canesm_cfg]:
             for key in var.keys():
                 if len(set(var[key])) > 1:
                     return True
@@ -484,7 +491,6 @@ class CanESMensemble:
         for job in self.jobs:
             job.extend_run(years)
             self.db.set(column='submitted', keys=job.runid, values=0)
-            self.db.set(column='jobstring', keys=job.runid, values=job.job_str)
             if self.submit_ensemble:
                 self.submitter.submit(job.runid)
 

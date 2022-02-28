@@ -1,7 +1,10 @@
 from fabric import Connection
 from invoke.exceptions import UnexpectedExit
 from invoke import Responder
+from datetime import datetime
 import os
+import re
+import shutil
 from typing import Dict, Union
 from canesm.exceptions import wrap_canesm_remotefail, RemoteError
 import canesm
@@ -25,7 +28,11 @@ class CanESMsetup:
     runid :
         name of the run
     repo :
-        repository address to clone from 
+        canesm repo address to clone from 
+    maestro_repo:
+        maestro repo address to clone from
+    maestro_ver:
+        maestro version to use
     user :
         User name on the machine where the job will be ran
     run_directory :
@@ -48,7 +55,8 @@ class CanESMsetup:
     """
 
     def __init__(self, ver: str = '', config: str = '', runid: str = '', repo: str = '',
-                 user: str = '', run_directory: str = '', machine: str = ''):
+                 user: str = '', run_directory: str = '', machine: str = '',
+                 maestro_repo: str = '', maestro_ver: str = ''):
 
         # machine and user specifications
         self.machine = machine
@@ -61,6 +69,8 @@ class CanESMsetup:
         self.config = config
         self.ver = ver
         self.repo = repo
+        self.maestro_ver = maestro_ver
+        self.maestro_repo = maestro_repo
         self.runid = runid
         self.start_time = 2003
         self.stop_time = 2008
@@ -72,10 +82,8 @@ class CanESMsetup:
 
         # dictionaries containing file-specific setup changes
         self.canesm_cfg = {}
-        self.make_job = {}
         self.namelist_mods = {}
         self.restart_files = {}
-        self.basefile = {}
         self.cpp_defs = {}
 
         self.is_setup = False
@@ -91,11 +99,6 @@ class CanESMsetup:
         self._ccrnsrc = None
         self._wrk_dir = None
         self.logger = logging.getLogger('canesm-ensemble')
-
-    @property
-    def job_str(self) -> str:
-        return f"{self.runid}_{self.start_year:04d}m{self.start_month:02d}_" \
-               f"{self.stop_year:04d}m{self.stop_month:02d}_{self.machine}_job"
 
     @property
     def start_year(self) -> int:
@@ -151,7 +154,7 @@ class CanESMsetup:
         """
         return a list of files from the .queue directory associated with this run
         """
-        files = self.run_command('ls ~/.queue', setup_env=False, run_directory='~').stdout.strip().split('\n')
+        files = self.run_command('ls ~/.queue', setup_run_env=False, run_directory='~').stdout.strip().split('\n')
 
         qfiles = []
         for file in files:
@@ -219,22 +222,20 @@ class CanESMsetup:
 
         setup_str = self.get_setup_canesm_exec()
         clone_str = f"{setup_str} ver={self.ver} config={self.config} runid={self.runid} repo={self.repo}"
+        clone_str += f" maestro_ver={self.maestro_ver} maestro_repo={self.maestro_repo}"
         clone_str = self._add_flags(clone_str)
         if srclnk is not None:
-            clone_str += ' srclnk=' + srclnk
+            raise NotImplementedError("Setting up from a base run is not yet supported!") 
+            #clone_str += ' srclnk=' + srclnk
 
         try:
-            self.run_command(clone_str, setup_env=False)
+            self.run_command(clone_str, setup_run_env=False, run_directory = os.path.dirname(self.run_directory))
         except RemoteError as e:
             # strict checking error can fail here on older versions of CanESM5 if the linked code has been changed
             if '*** STRICT CHECKING ERROR ***' in str(e):
                 pass
             else:
                 raise e
-
-    def _setup_basefile(self):
-
-        self._process_file('basefile', self.basefile, src_dir = os.path.join(self.run_directory,'config'))
 
     def _setup_canesm_cfg(self, update_rtdiag: bool = True):
 
@@ -280,10 +281,12 @@ class CanESMsetup:
         """
         if not self.cpp_defs:
             return
+        else:
+            raise NotImplementedError("Cpp rangling hasn't been added yet!")
 
-        src_dir = os.path.join(self.run_directory, 'cppdir_' + self.runid)
-        for file in self.cpp_defs.keys():
-            self._process_file(file, self.cpp_defs[file], src_dir=src_dir, processor=ProcessCPPDef)
+        #src_dir = os.path.join(self.run_directory, 'cppdir_' + self.runid)
+        #for file in self.cpp_defs.keys():
+        #    self._process_file(file, self.cpp_defs[file], src_dir=src_dir, processor=ProcessCPPDef)
 
     def _setup_restart_files(self):
 
@@ -324,15 +327,17 @@ class CanESMsetup:
         else:
             call_script = 'save_restart_files'
 
-        command = f'./{call_script}_{self.runid} {option_str} {self.job_str}'
+        command = f'{call_script} {option_str}'
         print(command)
         self.run_command(command)
 
-    def _make_job_string(self):
+    def _config_job(self):
         """
-        Call the script that makes the job string
+            Run the configuration tool
         """
-        self.run_command('./make_job_' + self.runid)
+        config_tool = "config-canesm"
+        root_config_file = "canesm.cfg"
+        self.run_command(f'{config_tool} config_file={root_config_file}')
 
     def _add_flags(self, clone_str):
         """
@@ -373,7 +378,7 @@ class CanESMsetup:
         Compile the code
         """
         self.logger.info(f'{self.runid} : compiling...')
-        self.run_command(f'./compile_{self.runid} {compile_opts}')
+        self.run_command(f'compile-canesm.sh')
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
         if link:
@@ -402,8 +407,6 @@ class CanESMsetup:
                         for key, val in mods.items()])
             + f'\n### canesm.cfg changes \n'
             + "".join([f'{key}:{val}\n' for key, val in self.canesm_cfg.items()])
-            + f'\n### basefile changes \n'
-            + "".join([f'{key}:{val}\n' for key, val in self.basefile.items()])
             + f'\n### cpp definition changes \n'
             + "".join([f'{nkey}\t{key}:{val}\n' for nkey in self.cpp_defs
                        for key, val in self.cpp_defs[nkey].items()])
@@ -416,7 +419,8 @@ class CanESMsetup:
             f.write(readme)
 
     @wrap_canesm_remotefail
-    def run_command(self, command: str, setup_env: bool = True, run_directory: str = None, hide: bool = False):
+    def run_command(self, command: str, setup_run_env: bool = True, run_directory: str = None, hide: bool = False,
+                        start_up_command: str = 'source ~/.profile > /dev/null 2>&1; '):
         """
         runs a command on the remote maching from the :py:attr:`run_directory`
 
@@ -424,50 +428,57 @@ class CanESMsetup:
         ----------
         command :
             command that will be ran on the remote machine
-        setup_env :
+        setup_run_env :
             if True commands are run inside the job environment
         run_directory :
             location to run the command from. By default commands are ran from the `run_directory`
         hide : 
             if True output from remote command is supressed
+        start_up_command:
+            command to run at login to the remote machine - defaults to 'source ~/.profile'
         """
         if run_directory is None:
             run_directory = self.run_directory
 
         with Connection(self.machine, user=self.user, gateway=Connection(self.gateway_conn, user=self.user)) as c:
             with c.cd(run_directory):
-                if setup_env:
-                    command = '. env_setup_file && ' + command
-
+                if setup_run_env:
+                    command = f'{start_up_command} . env_setup_file && {command}'
+                else:
+                    command = f'{start_up_command} {command}'
                 result = c.run(command, watchers=self.responders, hide=hide)
         return result
 
     def get_setup_canesm_exec(self):
         """
         Return full path to the setup-canesm executable.
-        """
-        # TODO: first check the user account for exec, then fall back to canesm_bin_latest
-        return '/home/scrd101/canesm_bin_latest/setup-canesm'
 
-    @wrap_canesm_remotefail
-    def setup_dir_structure(self):
+        TODO: assess if there is a better way to isolate out the user exec
         """
-        setup the directory structure for the job on the remote machine
-        """
-        with Connection(self.machine, user=self.user, gateway=Connection(self.gateway_conn, user=self.user)) as c:
-            try:
-                result = c.run('cd ' + self.run_directory)
-            except UnexpectedExit:
-                result = c.run('mkdir -p ' + self.run_directory)
-            self.logger.info(result.stdout)
+        setup_exec_name     = "setup-maestro-canesm"
+        default_location    = "/home/scrd101/canesm_bin_latest/"
+        user_exec           = None
+
+        remote_exec_search_output = self.run_command(f'which {setup_exec_name} || :', # avoid non-zero exit status
+                                        setup_run_env=False).stdout
+        for line in remote_exec_search_output.split('\n'):
+            if re.match(f'\S*/{setup_exec_name}', line):
+                user_exec = line
+
+        if user_exec:
+            returned_exec = user_exec
+        else:
+            returned_exec = os.path.join(default_location,setup_exec_name)
+        return returned_exec
 
     def setup_job(self, share_source_code: bool = False, share_executables: bool = False,
                     base_member: bool = False, base_directory: str = None):
         """
         This method performs five main tasks
            - clone the code into the run directory (or copy from a basejob)
-           - setup the configuration files (basefile, canesm.cfg, make_job, namelists and restart files)
-           - make the job string
+           - set changes in canesm.cfg
+           - configure the model's/sequencer's downstream files
+           - make additional modifications to namelists as specified by the user
            - compile the code
            - save restart files
 
@@ -502,22 +513,23 @@ class CanESMsetup:
             clean_setup = True
 
         # clone the code
-        self.setup_dir_structure()
-        if clean_setup: self._clone_code()
-        else: self._setup_from_base(base_directory)
+        if clean_setup: 
+            self._clone_code()
+        else: 
+            raise NotImplementedError("Setting up from a base member is not supported yet")
+            #self._setup_from_base(base_directory)
 
         # save the readme file
-        self._setup_readme()
+        #self._setup_readme()
 
         # setup config files
         #   - namelists are done after restarts because we might pull namelists from restart files
-        self._setup_basefile()
         self._setup_canesm_cfg(update_rtdiag=False)
         self._setup_restart_files()
-        self._setup_cpp_defs()
+        #self._setup_cpp_defs()
 
-        # make the job
-        self._make_job_string()
+        # configure the job's downstream files
+        self._config_job()
 
         # determine if we need to compile the code and if any options are necessary
         compile_opts = ""
@@ -580,7 +592,7 @@ class CanESMsetup:
             if self.runid not in wrk_dir:  # make sure we know what we are deleting
                 raise ValueError(self.runid + ' was not found in ' + wrk_dir + ', not deleting this path')
 
-            self.run_command('rm -rf ' + wrk_dir, setup_env=False)
+            self.run_command('rm -rf ' + wrk_dir, setup_run_env=False)
         except RemoteError as e:
             self.logger.debug(self.runid + ': ' + str(e))
 
@@ -598,7 +610,7 @@ class CanESMsetup:
         self.start_time = add_time(f'{self.stop_year}_m{self.stop_month}', '0000_m01')
         self.stop_time = add_time(f'{self.stop_year}_m{self.stop_month}', years)
         self._setup_canesm_cfg(update_rtdiag=False)
-        self._make_job_string()
+        self._config_job()
 
     def submit_job(self):
         """
@@ -611,5 +623,6 @@ class CanESMsetup:
         """
         if not self.is_setup:
             raise ValueError('the job must be setup before submitting')
-
-        self.run_command('rsub ' + self.machine + ' ' + self.job_str)
+        launch_command = f"expbegin -e {os.environ['SEQ_EXP_HOME']} -d {datetime.now().strftime('%Y%m%d%H')}"
+        self.run_command(launch_command)
+        print(f"submitted {self.runid}")
