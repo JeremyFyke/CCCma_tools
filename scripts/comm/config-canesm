@@ -545,14 +545,16 @@ function set_simulation_time_vars(){
     #       'internal_chunk_size' in a loop
     local run_start_time
     local run_stop_time
-    local chunk_size
-    local internal_chunk_size
+    local model_chunk_size
+    local model_internal_chunk_size
+    local postproc_chunk_size
     local config_var_file
 
     # worker vars
     local run_start_year run_start_month run_start_day run_start_date
     local run_stop_year run_stop_month run_stop_day run_stop_date
-    local number_of_chunks
+    local number_of_model_chunks
+    local number_of_postproc_chunks
 
     for arg in "$@"; do
         case $arg in
@@ -560,11 +562,12 @@ function set_simulation_time_vars(){
                 var=$(echo $arg | awk -F\= '{printf "%s",$1}')
                 val=$(echo $arg | awk -F\= '{printf "%s",$2}')
                 case $var in
-                         run_start_time) run_start_time="$val"      ;; # YYYY[:m] where the month value is optional
-                          run_stop_time) run_stop_time="$val"       ;; # YYYY[:m] where the month value is optional
-                             chunk_size) chunk_size="$val"          ;; # size of each model job (currently given in months)
-                    internal_chunk_size) internal_chunk_size="$val" ;; # internal job chunk (currently given in months)
-                        config_var_file) config_var_file="$val"     ;; # file that contains the global time variables as key value pairs
+                         run_start_time) run_start_time="$val"              ;; # YYYY[:m] where the month value is optional
+                          run_stop_time) run_stop_time="$val"               ;; # YYYY[:m] where the month value is optional
+                       model_chunk_size) model_chunk_size="$val"            ;; # size of each model job (currently given in months)
+              model_internal_chunk_size) model_internal_chunk_size="$val"   ;; # internal model job chunk (currently given in months)
+                    postproc_chunk_size) postproc_chunk_size="$val"         ;; # size of the post processing chunk (currently given in months)
+                        config_var_file) config_var_file="$val"             ;; # file that contains the global time variables as key value pairs
                                       *) bail "Invalid command line arg --> $arg <--" ;;
                 esac ;;
               *) bail "Invalid command line arg --> $arg <--" ;;
@@ -572,12 +575,13 @@ function set_simulation_time_vars(){
     done
 
     # make sure we got valid args
-    ! is_defined $run_start_time        && bail "run_start_time must be defined!"
-    ! is_defined $run_stop_time         && bail "run_stop_time must be defined!"
-    ! is_defined $chunk_size            && bail "chunk_size must be defined!"
-    ! is_defined $config_var_file       && bail "config_var_file must be defined!"
-    ! is_file $config_var_file          && bail "$config_var_file doesn't exist!"
-    ! is_defined $internal_chunk_size   && internal_chunk_size=$chunk_size
+    ! is_defined $run_start_time            && bail "run_start_time must be defined!"
+    ! is_defined $run_stop_time             && bail "run_stop_time must be defined!"
+    ! is_defined $model_chunk_size          && bail "model_chunk_size must be defined!"
+    ! is_defined $postproc_chunk_size       && bail "postproc_chunk_size must be defined!"
+    ! is_defined $config_var_file           && bail "config_var_file must be defined!"
+    ! is_file $config_var_file              && bail "$config_var_file doesn't exist!"
+    ! is_defined $model_internal_chunk_size && model_internal_chunk_size=$model_chunk_size
 
     # check format of dates
     #   CURRENTLY SUPPORTS: YYYY[:month] where :month is optional and YYYY can be 1-4 digits
@@ -587,11 +591,28 @@ function set_simulation_time_vars(){
     if ! [[ $run_stop_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
         bail "Invalid run_stop_time format! ---> $run_stop_time <---"
     fi
-    if ! [[ $chunk_size =~ ^[0-9]+$ ]]; then
-        bail "Invalid chunk_size format! ---> $chunk_size <---"
+    if ! [[ $model_chunk_size =~ ^[0-9]+$ ]]; then
+        bail "Invalid model_chunk_size format! ---> $model_chunk_size <---"
     fi
-    if ! [[ $internal_chunk_size =~ ^[0-9]+$ ]]; then
-        bail "Invalid internal_chunk_size format! ---> $internal_chunk_size <---"
+    if ! [[ $postproc_chunk_size =~ ^[0-9]+$ ]]; then
+        bail "Invalid postproc_chunk_size format! ---> $postproc_chunk_size <---"
+    fi
+    if ! [[ $model_internal_chunk_size =~ ^[0-9]+$ ]]; then
+        bail "Invalid model_internal_chunk_size format! ---> $internal_chunk_size <---"
+    fi
+
+    # due to current limitations in some of the postproc jobs, we require
+    #   the postproc chunk size to be 12 months
+    if (( postproc_chunk_size != 12 )); then
+        bail "Post proc chunk size must be 12 months!"
+    fi
+
+    # make sure that the given chunk sizes divide evenly
+    if (( model_chunk_size % model_internal_chunk_size != 0 )); then
+        bail "The given internal model chunk size doesn't divide evenly into the model job chunk!"
+    fi
+    if (( postproc_chunk_size % model_chunk_size != 0 )); then
+        bail "The given model job chunk size doesn't divide evenly into the postprocessing chunk, $postproc_chunk_size!"
     fi
 
     # add default months if month isn't given
@@ -615,7 +636,8 @@ function set_simulation_time_vars(){
     run_stop_date=$(printf "%04d-%02d-%02d" $run_stop_year $run_stop_month $run_stop_day)
 
     # get number of model job chunks between the two dates
-    number_of_chunks=$( get_number_of_chunks start_date=$run_start_date stop_date=$run_stop_date chunk_size=$chunk_size )
+    number_of_model_chunks=$( get_number_of_chunks start_date=$run_start_date stop_date=$run_stop_date chunk_size=$model_chunk_size )
+    number_of_postproc_chunks=$( get_number_of_chunks start_date=$run_start_date stop_date=$run_stop_date chunk_size=$postproc_chunk_size )
 
     # set values in desired file!
     set_shellvar_file_var run_start_date $run_start_date $config_var_file
@@ -626,10 +648,11 @@ function set_simulation_time_vars(){
     set_shellvar_file_var run_stop_year $run_stop_year $config_var_file
     set_shellvar_file_var run_stop_month $run_stop_month $config_var_file
     set_shellvar_file_var run_stop_day $run_stop_day $config_var_file
-    set_shellvar_file_var number_of_chunks $number_of_chunks $config_var_file
+    set_shellvar_file_var number_of_model_chunks $number_of_model_chunks $config_var_file
+    set_shellvar_file_var number_of_postproc_chunks $number_of_postproc_chunks $config_var_file
 
     # using the time vars, replace the months_gs, months_ab, months_rs strings
-    process_month_vars internal_chunk_size=$internal_chunk_size chunk_size=$chunk_size start_month=$run_start_month config_var_file=$config_var_file
+    process_month_vars internal_chunk_size=$model_internal_chunk_size chunk_size=$model_chunk_size start_month=$run_start_month config_var_file=$config_var_file
 }
 
 function process_month_vars(){
@@ -647,6 +670,8 @@ function process_month_vars(){
     #
     # TODO: get better documenation on the "meanings" of these 'month_*' vars
     #           - its clear how they're used, but not why they are used that way
+    # TODO: I believe this function makes assumptions about the chunk sizes used in various
+    #           postprocessing jobs, but it is not clear how! This needs to be cleaned up.
 
     # inputs
     local chunk_size
@@ -810,7 +835,8 @@ cp ${CANESM_SRC_ROOT}/CONFIG/COMMON/basefile_defaults/*.cfg .
 
 # add simulation timing variables to the shell parameters file
 set_simulation_time_vars run_start_time=$run_start_time run_stop_time=$run_stop_time \
-                         chunk_size=$months internal_chunk_size=$months_run config_var_file=${shell_params_file}
+                         model_chunk_size=$months model_internal_chunk_size=$months_run \
+                         postproc_chunk_size=$POSTPROC_CHUNK_SIZE config_var_file=${shell_params_file}
 
 # make link to the basefiles
 ln -sf ${CANESM_SRC_ROOT}/CCCma_tools/cccjob_dir/lib/jobdefs/${model_basefile}_jobdef basefile
