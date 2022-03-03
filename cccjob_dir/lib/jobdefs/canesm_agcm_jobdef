@@ -133,9 +133,9 @@
  snow_rt_lut=snow_rt_lut2
 
 # files for PLA
-actdat1=''
-coagdat=''
-ssdat=''
+ actdat1=''
+ coagdat=''
+ ssdat=''
 
 # Files for gas phase chemistry. When running with switch_gas_chem=TRUE, set
 # the correct names for these files under the chem runmode on canesm.cfg.
