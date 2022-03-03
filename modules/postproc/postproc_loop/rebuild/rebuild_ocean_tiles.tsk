@@ -4,7 +4,7 @@
 #~~~~~~~~~~~~~~~~~~~~~~
 # Set static variables
 #~~~~~~~~~~~~~~~~~~~~~~
-months_gcm=${months_run}
+months_gcm=${months_run} # defines how big the model chunk size was
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Check if we need to rebuild the initial restart files
@@ -12,8 +12,6 @@ months_gcm=${months_run}
 if [[ $job_start_date == $run_start_date ]]; then
     # need to rebuild the files from the initial restart
     #   TODO: assess if we need this anymore
-    #   NOTE: a subshell is used for this to keep the environment clean
-    #           for the rebuilding of the main files (not from the init restart)
     echo "Rebuilding ocean tiles from the initial restart"
     ( 
         canesm_nemo_rbld_save_hist=${canesm_nemo_rbld1st_save_hist};    \
@@ -26,10 +24,25 @@ if [[ $job_start_date == $run_start_date ]]; then
     )
 fi
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Rebuild the files produced by the associated model chunk
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-year=$( pad_integer $job_start_year 4 )
-mon=$( pad_integer $job_start_month 2 )
-model1="mc_${runid}_${year}_m${mon}"
-source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_rebuild.sh
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Rebuild the files produced by the associated model chunk(s)
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Note:
+#   - we need to run the repacking for each model chunk
+num_model_chunks_per_post_proc=$(( POSTPROC_CHUNK_SIZE / months_gcm ))
+int_year=${job_start_year}
+for n in $(seq ${num_model_chunks_per_post_proc}); do
+    int_mon=$(( (n-1) * months_gcm + job_start_month ))
+    if (( int_mon > 12 )); then
+        int_mon=$((int_mon - 12))
+        int_year=$((job_start_year + 1))
+    fi
+    (
+        mon=$(pad_integer $int_mon 2);          \
+        year=$(pad_integer $int_year 4);        \
+        model1="mc_${runid}_${year}_m${mon}";   \
+        mkdir tmp_ocean_rebuild_${mon}_${year};  \
+        cd tmp_ocean_rebuild_${mon}_${year};     \
+        source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_rebuild.sh
+    )
+done
