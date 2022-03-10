@@ -783,24 +783,24 @@ function calc_chunk_stop_date(){
     # 
     #   In the future, it would be great if we can remove the above assumptions
     local start_date
-    local chunk_time
+    local chunk_size
     local start_year start_month start_day start_date_array
     local end_year end_month end_day
     local full_years extra_months
     start_date=$1
-    chunk_time=$2
+    chunk_size=$2
     
     # consistency checks
-    if ! is_defined $start_date || ! is_defined $chunk_time; then
-        bail "needs both a start date and chunk time"
+    if ! is_defined $start_date || ! is_defined $chunk_size; then
+        bail "needs both a start date and chunk size"
     fi
     if ! [[ $start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
         bail "the given start_date must be given YYYY-MM-DD format"    
     fi
 
-    # currently we assume that chunk_time is in months, make sure its a integer
-    if ! [[ $chunk_time =~ ^[0-9]+$ ]]; then
-        bail "the given chunk time must be an integer representing the number of months!"
+    # currently we assume that chunk_size is in months, make sure its a integer
+    if ! [[ $chunk_size =~ ^[0-9]+$ ]]; then
+        bail "the given chunk size must be an integer representing the number of months!"
     fi
 
     # split date and remove leading zeros
@@ -823,8 +823,8 @@ function calc_chunk_stop_date(){
 
     # determine chunk stop time 
     #   - minus 1 is used to account for one month just incrementing from beginning of month to end of month
-    full_years=$((   ( chunk_time - 1 ) / 12 )) 
-    extra_months=$(( ( chunk_time - 1 ) % 12 ))
+    full_years=$((   ( chunk_size - 1 ) / 12 )) 
+    extra_months=$(( ( chunk_size - 1 ) % 12 ))
     end_year=$(( start_year + full_years ))
     end_month=$(( start_month + extra_months ))
     if (( end_month > 12 )); then
@@ -836,6 +836,76 @@ function calc_chunk_stop_date(){
 
     # return
     printf "%04d-%02d-%02d" $end_year $end_month $end_day
+}
+
+function calc_chunk_start_date(){
+    set -e 
+    # take in a given stop date (YYYY-MM-DD) and and chunk time (in months) and
+    #   back calculate the start date in the same format.
+    #
+    #   Currently assumes:
+    #       - start dates are the beginning of the month
+    #       - end dates are at the end of the month
+    #       - chunk size is given in months
+    local stop_date
+    local chunk_size
+    local stop_year stop_month stop_day stop_date_array
+    local start_year start_month
+    local full_years
+    local extra_months
+    stop_date=$1
+    chunk_size=$2
+
+    # consistency checks
+    if ! is_defined $stop_date || ! is_defined $chunk_size; then
+        bail "needs both a start date and chunk size"
+    fi
+    if ! [[ $stop_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        bail "the given start_date must be given YYYY-MM-DD format"    
+    fi
+
+    # currently we assume that chunk_size is in months, make sure its a integer
+    if ! [[ $chunk_size =~ ^[0-9]+$ ]]; then
+        bail "the given chunk size must be an integer representing the number of months!"
+    fi
+
+    # split date and remove leading zeros
+    stop_date_array=( ${stop_date//-/ } )
+    stop_year=$( strip_leading_zeros ${stop_date_array[0]} )
+    stop_month=$( strip_leading_zeros ${stop_date_array[1]} )
+    stop_day=$( strip_leading_zeros ${stop_date_array[2]} )
+
+    # make sure date is fine
+    if (( stop_month > 12 )) || (( stop_month < 1 )) ||
+       (( stop_day < 1 || stop_day > $( days_in_month $stop_month ) )); then
+        bail "invalid stop date: $stop_date"
+    fi
+
+    # currently our infrastructure only allows end of month stop dates, so put in 
+    #   temporary bail condition for that until we adjust
+    if (( stop_day != $( days_in_month $stop_month ) )); then
+        bail "arbitrary stop dates are currently unsupported and run must stop at the end of the month!"
+    fi
+
+    # determine start date
+    if (( stop_month >= chunk_size )); then
+        start_month=$(( stop_month - chunk_size + 1 ))
+        start_year=$stop_year
+    else
+        full_years=$(( chunk_size / 12 ))
+        extra_months=$(( chunk_size % 12 ))
+        start_year=$(( stop_year - full_years ))
+        start_month=$(( stop_month - extra_months + 1 ))
+
+        if (( start_month <= 0 )); then
+            # need to roll back a year
+            start_year=$(( start_year - 1 ))
+            start_month=$(( 12 + start_month ))
+        fi
+    fi
+    
+    # return    
+    printf "%04d-%02d-%02d" $start_year $start_month 1 # always start and beginning of the month
 }
 
 function ToF(){
