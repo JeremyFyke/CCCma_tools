@@ -1,14 +1,15 @@
 #!/bin/bash
 set -e
 #   CanESM/maestro setup script
+# TODO: remove need for multiple repo clones once they're added as sub-trees 
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Define assumed setup params
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 source_repo_location_template="/home/ords/crd/ccrn/$(whoami)/RUNID"
-default_compute_system_config_file="CONFIG/PLATFORM/eccc-xc50/hall3.compute_system.cfg"
+default_compute_system_config_file="CONFIG/PLATFORM/eccc-u2/hall6.compute_system.cfg"
 default_maestro_repo="git@gitlab.science.gc.ca:rcs001/canesm_maestro_suite.git"
-default_maestro_ver="dev-maestro-suite"
+default_maestro_ver="u2-maestro-suite"
 default_ncconv_repo="git@gitlab.science.gc.ca:CanESM/ncconv.git"
 default_ncconv_ver="v1.3.9"
 
@@ -78,7 +79,7 @@ function get_repo(){
     repo=$1
     dir_name=$2
     ver=$3
-    ssh $FRONTEND << EOF
+    ssh $INT_ACCESS_MACHINE << EOF
         git clone --recursive $repo $dir_name
         cd $dir_name
         git checkout --recurse-submodules $ver
