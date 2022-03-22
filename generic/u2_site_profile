@@ -1,0 +1,25 @@
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# u2 specific environment consideration
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# TODO: move this stuff into the CONFIG/PLATFORM directory
+export CANDIAG_REF_PATH=
+export CCCMA_CONDA_PATH=/home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0/miniconda3/bin
+export CANESM_INF_PY_ENV=py3_canesm-inf_u2b
+export PYCMOR_DEPS="/home/ords/crd/ccrn/scrd102/software_dependencies/pycmor_deps"
+
+# setup ORDENV environment
+TTYREPONSE=$(tty)
+export ORDENV_SITE_PROFILE=20220315
+export ORDENV_COMM_PROFILE=eccc/20220315
+export ORDENV_GROUP_PROFILE=eccc/cmc/1.9.7-b
+if [[ $TTYREPONSE == "not a tty" ]]; then
+    . /fs/ssm/main/env/ordenv-boot-20201118.sh >> /dev/null 2>> /dev/null
+else
+    . /fs/ssm/main/env/ordenv-boot-20201118.sh
+fi
+
+# get default intel compiler, serial netcdf, hpcarchive, and maestro
+. ssmuse-sh -x /fs/ssm/main/opt/intelcomp/inteloneapi-2022.1.2
+. ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2022.1.2/01
+. ssmuse-sh -x hpci/opt/hpcarchive-latest
+. ssmuse-sh -d eccc/cmo/isst/maestro/1.8.2

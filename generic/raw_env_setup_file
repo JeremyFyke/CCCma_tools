@@ -25,8 +25,6 @@ DIAGJOB_SFX=mydiag_suffix ; export DIAGJOB_SFX
 CANESM_CMIP=bool; export CANESM_CMIP
 CANESM_DFFSFX=mydiagff_suffix; export CANESM_DFFSFX
 CUSTOM_ENV_FILE=${WRK_DIR}/env_setup_file ; export CUSTOM_ENV_FILE
-CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd105/ref_envs/CanESM-REFLIB_dcdb9095/CanDIAG ; export CANDIAG_REF_PATH
-CCCMA_CONDA_PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin ; export CCCMA_CONDA_PATH
 
 HOSTID=`hostname | cut -d'.' -f1 `
 HOSTID=${HOSTID:-`/usr/bin/hostname | cut -d'.' -f1 `}
@@ -43,6 +41,10 @@ if [ -n "${HOSTID}" ] ; then
          xc4*) . $CCRNSRC/CanESM/CCCma_tools/generic/daley_linux_setup_profile ;;
         hpcr3*|cs3*|ppp3*|eccc*-ppp3*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp3_linux_setup_profile ;;
         hpcr4*|cs4*|ppp4*|eccc*-ppp4*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp4_linux_setup_profile ;;
+        sc5*)   . $CCRNSRC/CanESM/CCCma_tools/generic/underhill_linux_setup_profile ;;
+        sc6*)   . $CCRNSRC/CanESM/CCCma_tools/generic/robert_linux_setup_profile ;;
+        *ppp5*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp5_linux_setup_profile ;;
+        *ppp6*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp6_linux_setup_profile ;;
             *) echo "env_setup_file: Sorry, no standard setup support yet for hostname --> $HOSTID  <-- !" ;;
   esac
 else
@@ -60,7 +62,7 @@ if ! [[ ":$PATH:" == *":$CCCMA_CONDA_PATH:"* ]]; then
     # add cccma conda path
     export PATH="${CCCMA_CONDA_PATH}:${PATH}"
 fi
-source activate py3_canesm-inf_v1
+source activate $CANESM_INF_PY_ENV
 
 # prepend local database to the master database
 export DATAPATH_DB="$RUNID_ROOT/datapath_local.db:$DATAPATH_DB"
