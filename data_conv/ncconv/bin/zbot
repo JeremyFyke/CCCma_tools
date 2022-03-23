@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+# ocean depth ZBOT
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+desc=$2
+out=$3
+
+release desc
+access  desc ${pfx}_${desc}
+
+echo "C*SELECT.  STEP         0         0    1         0    0 NAME ZBOT" | ccc select desc zbot
+echo "C*FMSKPLT         -1 NEXT   GT      0.00    1     1.E38    1" | ccc fmskplt zbot ${pfx}_${out}
+
+release desc zbot

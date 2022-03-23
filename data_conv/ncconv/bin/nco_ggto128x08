@@ -1,0 +1,7 @@
+#!/bin/sh
+# select 60°E-160°E, 10°S-10°N on native grid
+
+ifile=$1
+ofile=$2
+
+ncks -a -d longitude,60.,160. -d latitude,-10.,10. $ifile $ofile

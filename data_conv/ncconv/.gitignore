@@ -1,0 +1,7 @@
+*~
+*.swo
+*.swp
+*.pyc
+wrk*/
+netcdfconv*/
+bin/pycmor/.dataset_version

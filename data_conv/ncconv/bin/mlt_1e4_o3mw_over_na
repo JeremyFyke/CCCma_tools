@@ -1,0 +1,23 @@
+#!/bin/sh
+set -e
+# convert an integrated column amount of ozone in 
+# molecules/cm^2 to kg-O3/m^2
+#
+#  factor = 1.0E4 * MW O3 / Na
+#  MW O3 = 0.048 kg/mole
+#  Na = 6.0221413E23 molecules/mole
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+out=$3
+
+release inp
+access  inp ${pfx}_${inp}
+echo "          7.9706E-22" | ccc xlin inp ${pfx}_${out}
+
+release inp

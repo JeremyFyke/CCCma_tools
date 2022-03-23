@@ -1,0 +1,8 @@
+JOBNAME:
+    stage: STAGE
+    script:
+        - cd netcdfconv
+        - source path_export.sh
+        - log_parse FLAG TABLE
+    only:
+        - triggers

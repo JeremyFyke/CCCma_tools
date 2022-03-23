@@ -1,0 +1,51 @@
+#!/bin/ksh -e
+#
+#  Author: Yanjun Jiao
+#   Usage: tso.ncat.batch runid [optional yearlist, ctablist, varslist in any orders]
+#---------------------------------------------------------
+# make sure this runid is defined in cmip6_experiments.txt
+. tso.runinfo $@
+
+echo '#!/bin/ksh -e
+#
+. $RUNPATH/ncconv/bin/tso.runinfo $@
+
+[[ "$BATCH_MPI_CPUS" ]] || OMP_NUM_THREADS=20   #threads for interactive jobs on headnode
+
+cd $dirwrk00/$runid/$dircmip6
+
+[[ $ctablist ]] || ctablist=$(ls -1)
+ctablist=$(echo " $ctablist "| tr "\n" " ") 
+
+# Do not concatenate fixed and 6hrLev tables. sub-daily tables need to be tested for different time stamps
+for ctab in Ofx fx CFsubhr 6hrLev; do
+  [[ " $ctablist " == *" $ctab "* ]] && ctablist=$(echo " $ctablist "|sed "s/ $ctab / /g")
+done 
+
+for ctab in $ctablist; do
+  cd $dirwrk00/$runid/$dircmip6/$ctab
+  variable=$(ls )
+
+  for var in $variable; do
+    if [[ -z $varslist || " $varslist " =~ " $var " ]]; then
+      if [[ $expid == *SST-*SIC ]]; then
+        (tso.ncat.nocheck $runid $ctab $var)&
+      else
+        touch ../.concatenating_${runid}_${ctab}_${var}
+        (tso.ncat $runid $ctab $var ${start_time}:${stop_time} )&
+      fi
+
+      #take a nap if more than OMP_NUM_THREADS variables are concatenating
+      while [[ $(find .. -type f -name ".concatenating_${runid}*"|wc -l) -ge $OMP_NUM_THREADS ]]; do sleep 10 ; done
+    fi
+  done
+done 
+wait ' > tso.ncat.omp
+
+ompthreads=40
+[[ $varslist ]] && ompthreads=$(echo $varslist|wc -w)
+[[ $ompthreads -gt 40 ]] && ompthreads=40
+
+export OMP_NUM_THREADS=$ompthreads
+ord_soumet tso.ncat.omp -args "$@" -shell /bin/ksh -m $((4*ompthreads))G -cpus 1x1x${ompthreads} -t 21600 -jn tso.ncat_${runid}
+

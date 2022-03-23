@@ -1,0 +1,16 @@
+#!/bin/bash -e
+#
+runid=p2-his10
+
+# For inline run, it should be the $RUNPATH of each run
+ncout=/space/hall2/sitestore/eccc/crd/ccrn/users/cpd102/$runid/data/nc_output
+# For offline run, it should be the working directory of ncconv
+ncout=$RUNPATH/ncconv/netcdfconv/$runid
+
+threads=40
+#export OMP_NUM_THREADS=$threads
+
+# create job script and submit to batch queue
+sed -e "s|runid=.*|runid=$runid|" -e "s|ncout=.*|ncout=$ncout|" ncat.loop > ncat.loop.${runid}
+ord_soumet ncat.loop.$runid -shell /bin/bash -m 50G -cpus 1x1x${threads} -t 14400 -jn ncat.loop.${runid}
+

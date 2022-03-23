@@ -1,0 +1,6 @@
+
+nmor
+====
+
+.. automodule:: nmor
+    :members:

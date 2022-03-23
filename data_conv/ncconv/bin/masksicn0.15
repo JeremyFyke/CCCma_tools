@@ -1,0 +1,21 @@
+#!/bin/sh
+set -e
+# apply mask SICN>0.15
+
+if [ $# -ne 4 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+sicn=$3
+out=$4
+
+release inp sicn
+access  inp  ${pfx}_${inp}
+access  sicn ${pfx}_${sicn}
+
+echo "C* FMSKPLT        -1 NEXT   GT      0.15    1     1.E38    1" | ccc fmskplt inp ${pfx}_${out} sicn
+
+release inp sicn
