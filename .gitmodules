@@ -1,6 +1,0 @@
-[submodule "cmor_tools/cmip6-cmor-tables"]
-	path = cmor_tools/cmip6-cmor-tables
-	url = git@gitlab.science.gc.ca:CanESM/cmip6-cmor-tables.git
-[submodule "cmor_tools/CMIP6_CVs"]
-	path = cmor_tools/CMIP6_CVs
-	url = https://github.com/WCRP-CMIP/CMIP6_CVs.git
