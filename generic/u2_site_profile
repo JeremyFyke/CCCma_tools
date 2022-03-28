@@ -19,7 +19,11 @@ else
 fi
 
 # get default intel compiler, serial netcdf, hpcarchive, and maestro
-. ssmuse-sh -x /fs/ssm/main/opt/intelcomp/inteloneapi-2022.1.2
+# Notes:
+#   - we should probably get the compiler information from the compilation env file?
+#       - we should think of a way to avoid the intel hard coding
+#   - we surpress very very verbose output from the inteloneapi setup
+. ssmuse-sh -x /fs/ssm/main/opt/intelcomp/inteloneapi-2022.1.2 > /dev/null 2>&1
 . ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2022.1.2/01
 . ssmuse-sh -x hpci/opt/hpcarchive-latest
 . ssmuse-sh -d eccc/cmo/isst/maestro/1.8.2
