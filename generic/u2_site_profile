@@ -8,15 +8,10 @@ export CANESM_INF_PY_ENV=py3_canesm-inf_u2b
 export PYCMOR_DEPS="/home/ords/crd/ccrn/scrd102/software_dependencies/pycmor_deps"
 
 # setup ORDENV environment
-TTYREPONSE=$(tty || :)  # avoid non-zero exit status, which triggers failures with set -e
 export ORDENV_SITE_PROFILE=20220315
 export ORDENV_COMM_PROFILE=eccc/20220315
 export ORDENV_GROUP_PROFILE=eccc/cmc/1.9.7-b
-if [[ $TTYREPONSE == "not a tty" ]]; then
-    . /fs/ssm/main/env/ordenv-boot-20201118.sh >> /dev/null 2>> /dev/null
-else
-    . /fs/ssm/main/env/ordenv-boot-20201118.sh
-fi
+. /fs/ssm/main/env/ordenv-boot-20201118.sh >> /dev/null 2>> /dev/null
 
 # get default intel compiler, serial netcdf, hpcarchive, and maestro
 # Notes:
