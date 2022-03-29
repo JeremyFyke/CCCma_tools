@@ -8,7 +8,7 @@ export CANESM_INF_PY_ENV=py3_canesm-inf_u2b
 export PYCMOR_DEPS="/home/ords/crd/ccrn/scrd102/software_dependencies/pycmor_deps"
 
 # setup ORDENV environment
-TTYREPONSE=$(tty)
+TTYREPONSE=$(tty || :)  # avoid non-zero exit status, which triggers failures with set -e
 export ORDENV_SITE_PROFILE=20220315
 export ORDENV_COMM_PROFILE=eccc/20220315
 export ORDENV_GROUP_PROFILE=eccc/cmc/1.9.7-b

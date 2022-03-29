@@ -15,9 +15,9 @@ RUNID_ROOT="$RUNPATH_ROOT/users/$(whoami)/${runid_env}" ; export RUNID_ROOT
 RUNPATH="$RUNID_ROOT/data" ; export RUNPATH
 CCRNTMP="$RUNPATH_ROOT/ccrn_tmp" ; export CCRNTMP
 if (( CANESM_CMIP == 1 )) ; then
- DATAPATH_DB="${RUNPATH_ROOT}/canesm_forcing/databases/datapath_cmip6.db" ; export DATAPATH_DB
+ DATAPATH_DB="${RUNPATH_ROOT}/forcing/databases/datapath_cmip6.db" ; export DATAPATH_DB
 else
- DATAPATH_DB="${RUNPATH_ROOT}/canesm_forcing/databases/datapath.db" ; export DATAPATH_DB
+ DATAPATH_DB="${RUNPATH_ROOT}/forcing/databases/datapath.db" ; export DATAPATH_DB
 fi
 RTEXTBLS="$WRK_DIR/executables" ; export RTEXTBLS
 SCRIPTS="$CCRNSRC/CanESM/CCCma_tools/scripts" ; export SCRIPTS
