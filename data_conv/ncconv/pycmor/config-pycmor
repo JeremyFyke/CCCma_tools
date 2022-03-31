@@ -61,17 +61,24 @@ CWD=$(pwd)
 SCRIPT_DIR=$(dirname $0)            # relative path to this script
 SCRIPT_DIR=$(cd $SCRIPT_DIR && pwd) # absolute path to this script
 datef=$(date +"%Y-%m-%d %T")        # date
-case $(hostname) in                 # determine hall number
-    hpcr3-* | *ppp3* | cs3be* ) HALLN=3 ;;
-    hpcr4-* | *ppp4* | cs4be* ) HALLN=4 ;;
-    * ) 
-        echo "pycmor must be ran on an eccc ppp machine"
-        exit 1 ;;
-esac
-cd $SCRIPT_DIR
-NCCONV_HASH=$(git rev-parse HEAD)           # hash of ncconv
-NCCONV_DIR=$(git rev-parse --show-toplevel) # absolute path of ncconv repo
-cd $CWD
+
+# NCS comment machine specific code
+
+#case $(hostname) in                 # determine hall number
+#    hpcr3-* | *ppp3* | cs3be* ) HALLN=3 ;;
+#    hpcr4-* | *ppp4* | cs4be* ) HALLN=4 ;;
+#    * ) 
+#        echo "pycmor must be ran on an eccc ppp machine"
+#        exit 1 ;;
+#esac
+
+cd $SCRIPT_DIR/../
+
+# NCS ncconv is now a subtree
+#NCCONV_HASH=$(git rev-parse HEAD)           # hash of ncconv
+#NCCONV_DIR=$(git rev-parse --show-toplevel) # absolute path of ncconv repo
+NCCONV_DIR=$PWD
+#cd $CWD
 
 #=========================
 # Setup Working Directory
