@@ -5,7 +5,7 @@
 export CANDIAG_REF_PATH=
 export CCCMA_CONDA_PATH=/home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0/miniconda3/bin
 export CANESM_INF_PY_ENV=py3_canesm-inf_u2b
-export PYCMOR_DEPS="/home/ords/crd/ccrn/scrd102/software_dependencies/pycmor_deps"
+export PYCMOR_DEPS="/home/scrd102/canesm_libs/pycmor_deps"
 
 # setup ORDENV environment
 export ORDENV_SITE_PROFILE=20220315

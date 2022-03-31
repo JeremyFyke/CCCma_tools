@@ -78,7 +78,7 @@ cd $SCRIPT_DIR/../
 #NCCONV_HASH=$(git rev-parse HEAD)           # hash of ncconv
 #NCCONV_DIR=$(git rev-parse --show-toplevel) # absolute path of ncconv repo
 NCCONV_DIR=$PWD
-#cd $CWD
+cd $CWD
 
 #=========================
 # Setup Working Directory
