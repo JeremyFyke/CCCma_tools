@@ -54,6 +54,10 @@ function setup_source_directories(){
     mv $temp_canesm_clone_location $canesm_source_dir
     (cd $canesm_source_dir; git status > /dev/null 2>&1)   # repopulate the git index after moving the repo
 
+    # ncconv has hardcoded downstream expectations, so we need to link it here.
+    # Ultimately these downstream expectations should be adjusted
+    cd ${source_repo_location}
+    ln -s $ncconv_source_dir 
     return 0
 }
 
