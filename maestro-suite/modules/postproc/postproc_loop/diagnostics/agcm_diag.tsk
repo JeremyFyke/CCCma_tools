@@ -2,6 +2,11 @@
 #   agcm_diag.tsk
 task_dir=$(pwd)
 
+mkdir -p CANDIAG_TMPDIR
+export CANDIAG_TMPDIR=$PWD/
+
+echo "CANIAG_TMPDIR", $CANDIAG_TMPDIR
+
 # define task specific shell functions
 function err_exit(){
     # trap function to catch errrors in scripts sourced in sub-shells
