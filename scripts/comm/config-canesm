@@ -23,7 +23,8 @@ function usage(){
     echo "      populated with configuration files (i.e. namelists, compilation templates, environment files,"
     echo "      etc."
     echo ""
-    echo "  config_file     : path to the file that contains the high level configuration parameters"
+    echo "  config_file     : (optional) path to the file that contains the high level configuration parameters."
+    echo "                      Defaults to looking for canesm.cfg in the PWD."
     echo ""
 }
 
@@ -790,8 +791,9 @@ function parse_arguments(){
                 echo "Invalid command line arg --> $arg <--"; usage; exit 1 ;;
         esac
     done
-    # check that config file was provided (helper functions like bail/is_defined isn't brought in yet)
-    [[ -z $config_file ]] && { echo "config_file must be provided to $THIS_SCRIPT_NAME!"; exit 1;}
+
+    # if the config file isn't given, assume we are looking for canesm.cfg in the calling directory
+    [[ -z $config_file ]] && config_file="${call_dir}/canesm.cfg"
     return 0
 }
 
