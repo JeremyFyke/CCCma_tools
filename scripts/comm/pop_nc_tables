@@ -290,8 +290,8 @@ if (( add_cccma_vars == 1 )) ; then
         bail "Failed to add CCCma variables in $cccma_var_file to the CMOR tables! Is the json syntax correct?"
 
     # if this is an "official" run, commit changes in the variable table so pycmor can be ran with the '--prod' flag
-    if (( CANESM_CMIP == 1 )) ; then
-        TMP_PROD_BRANCH="prod-${runid}"
+    #if (( CANESM_CMIP == 1 )) ; then
+    #    TMP_PROD_BRANCH="prod-${runid}"
 
         # update/commit cmor table submodule if necessary
         #cd $CMOR_TABS_DIR
@@ -312,7 +312,7 @@ if (( add_cccma_vars == 1 )) ; then
         #    git add tables/variable_tables/*
         #    git add cmor_tools/cmip6-cmor-tables
         #    git commit -m "added CCCma variables to variable tables"
-        fi
+        #fi
     fi
 fi
 
