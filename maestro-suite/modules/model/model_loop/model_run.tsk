@@ -1,6 +1,36 @@
 #!/bin/bash
 #   model_run.tsk
 #
+
+#### This is a U2 recipe to distribute mpi tasks evenly over nodes
+#### It should be reviewed, and is not very general.
+
+NPROC=33
+# Then loop on each node
+for node in $(sort -u $PBS_NODEFILE)
+do
+        # Add the current node NPROC times in the nodefile
+        for i in $(seq $NPROC)
+        do
+                echo $node >> $PWD/pbs_nodefile.$PBS_JOBID
+        done
+
+    # Increase NPROC for the other nodes
+    if [ $NPROC -eq 33 ]
+    then
+        NPROC=80
+    fi
+done
+
+export PBS_NODEFILE=$PWD/pbs_nodefile.$PBS_JOBID
+echo PBS_NODEFILE=$PBS_NODEFILE
+
+cat $PBS_NODEFILE
+
+### End U2 node recipe
+
+
+
 # This task simply runs the main CanESM OMIP or ESM/AMIP run
 
 # set time params needed by runscript
