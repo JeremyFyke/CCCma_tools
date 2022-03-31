@@ -1,0 +1,44 @@
+#!/bin/bash
+#   clean_back_end.tsk
+
+#~~~~~~~~~~~~~~
+# Delete files
+#~~~~~~~~~~~~~~
+source clean_back_end_files.sh
+
+# Clean backend sequencer directories
+# TODO:
+#   - assess putting this into a function and cleaning other temporary files (i.e. listings)
+#       - its gotten even more unwieldly now that we've add model sub-cycling
+#   - think on how to change the configuration for this.. I don't liek the long lists in canesm.cfg
+#   - make MAESTRO_CLEANUP_LAG more clear - this worked when the model/postproc loops run the 
+#       same number of iterations, now it refers more to "how many postproc loops before we cleanup"
+if (( MAESTRO_CLEAN_TMPDIRS == 1 )); then 
+    if (( loop_index > MAESTRO_CLEANUP_LAG )); then
+        postproc_chunk_to_delete=$(( loop_index - MAESTRO_CLEANUP_LAG ))
+        if (( number_of_model_chunks == number_of_postproc_chunks )); then
+            # there is a 1:1 mapping between chunks
+            model_chunks_to_delete=$postproc_chunk_to_delete
+        else
+            # the model is cycling faster than the postprocessing - determine associated chunks
+            num_model_chunks_per_postproc=$((number_of_model_chunks/number_of_postproc_chunks))
+            for n in $(seq $num_model_chunks_per_postproc); do
+                chunk_num=$(( postproc_chunk_to_delete*num_model_chunks_per_postproc - (n-1) ))
+                model_chunks_to_delete="${model_chunks_to_delete} ${chunk_num}"
+            done
+        fi
+
+        # determine directories to delete
+        work_directories_to_delete=""
+        for dir in ${MAESTRO_CLEAN_BE_TASKS}; do 
+            if [[ $dir =~ .*postproc_loop.* ]]; then
+                work_directories_to_delete="${work_directories_to_delete} ${SEQ_WORKBASE}/canesm/${dir}+${postproc_chunk_to_delete}" 
+            elif [[ $dir =~ .*model_loop.* ]]; then
+                for n in ${model_chunks_to_delete}; do
+                    work_directories_to_delete="${work_directories_to_delete} ${SEQ_WORKBASE}/canesm/${dir}+${n}"
+                done
+            fi
+        done
+        rm -rf $work_directories_to_delete
+    fi
+fi
