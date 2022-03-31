@@ -294,24 +294,24 @@ if (( add_cccma_vars == 1 )) ; then
         TMP_PROD_BRANCH="prod-${runid}"
 
         # update/commit cmor table submodule if necessary
-        cd $CMOR_TABS_DIR
-        if [[ -n "$(git status --porcelain)" ]]; then
-            CV_BRANCH=$(get_branch_name $CMOR_TABS_DIR)
-            [[ "$CV_BRANCH" == "$TMP_PROD_BRANCH" ]] || git checkout -b $TMP_PROD_BRANCH
-            set_git_email
-            git add Tables/*
-            git commit -m "added CCCma variables to variable tables"
-        fi
+        #cd $CMOR_TABS_DIR
+        #if [[ -n "$(git status --porcelain)" ]]; then
+            #CV_BRANCH=$(get_branch_name $CMOR_TABS_DIR)
+            #[[ "$CV_BRANCH" == "$TMP_PROD_BRANCH" ]] || git checkout -b $TMP_PROD_BRANCH
+            #set_git_email
+            #git add Tables/*
+            #git commit -m "added CCCma variables to variable tables"
+        #fi
 
         # update/commit main repo if necessary
-        cd $NCCONV_DIR
-        if [[ -n "$(git status --porcelain)" ]]; then
-            NCCONV_BRANCH=$(get_branch_name $NCCONV_DIR)
-            [[ "$NCCONV_BRANCH" == "$TMP_PROD_BRANCH" ]] || git checkout -b $TMP_PROD_BRANCH
-            set_git_email
-            git add tables/variable_tables/*
-            git add cmor_tools/cmip6-cmor-tables
-            git commit -m "added CCCma variables to variable tables"
+        #cd $NCCONV_DIR
+        #if [[ -n "$(git status --porcelain)" ]]; then
+        #    NCCONV_BRANCH=$(get_branch_name $NCCONV_DIR)
+        #    [[ "$NCCONV_BRANCH" == "$TMP_PROD_BRANCH" ]] || git checkout -b $TMP_PROD_BRANCH
+        #    set_git_email
+        #    git add tables/variable_tables/*
+        #    git add cmor_tools/cmip6-cmor-tables
+        #    git commit -m "added CCCma variables to variable tables"
         fi
     fi
 fi
@@ -333,10 +333,10 @@ if [[ -n $ADDED_OR_UPDATED ]] || [[ $ENTRY_EQUIVALENT == 'yes' ]]; then
         (( experiment_not_present == 1 ))    && bail 'CANESM_CMIP == 1: $experiment_id MUST BE INCLUDED IN THE OFFICIAL CMOR CVs!'
     else
         # switch to development CVs, if necessary
-        CV_BRANCH=$(get_branch_name $CMOR_TABS_DIR)
-        if [[ "$CV_BRANCH" != "cccma" ]]; then
-            $(cd $CMOR_TABS_DIR ; git checkout cccma >> /dev/null)
-        fi
+        #CV_BRANCH=$(get_branch_name $CMOR_TABS_DIR)
+        #if [[ "$CV_BRANCH" != "cccma" ]]; then
+        #    $(cd $CMOR_TABS_DIR ; git checkout cccma >> /dev/null)
+        #fi
 
         # check if the CVs have already been modified
         DIRTY_FILES=$(cd $CMOR_TABS_DIR ; git status --porcelain)
