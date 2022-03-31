@@ -1,0 +1,142 @@
+#!/bin/ksh -e
+#
+# Author: Yanjun Jiao
+#  Usage: tso.callcp runid [optional yearlist, ctablist, varslist in any orders]
+#
+# make sure this runid is defined in cmip6_experiments.txt
+. $RUNPATH/ncconv/bin/tso.runinfo $@
+
+#split start_time and stop_time 
+typeset -Z2 start_month stop_month
+if [[ ${#start_time} -eq 4 ]]; then
+  start_year=$start_time
+  start_month=01
+
+  stop_year=$stop_time
+  stop_month=12
+else
+  start_year=${start_time%m*}
+  start_month=${start_time#*m}
+
+  stop_year=${stop_time%m*}
+  stop_month=${stop_time#*m}
+fi
+
+[[ "$BATCH_MPI_CPUS" ]] || OMP_NUM_THREADS=20    #threads for interactive job on headnode
+datef=$(date +"%Y-%m-%d %T")
+
+[[ $start_month -eq 01 ]] && sameyear=0 || sameyear=1
+
+[[ $ctablist ]] || ctablist=$cmorlist
+for ctab in $ctablist; do
+  nth=0
+  year=$start_year
+  while [[ $year -le $((stop_year-sameyear)) ]]; do
+    if [[ -z "$yearlist" || " $yearlist " =~ " $year " ]]; then
+      chunk=${year}${start_month}_$((year+sameyear))${stop_month}
+
+      WRK_DIR=$dirwrk00/${runid}/$chunk
+      #rm -rf $WRK_DIR
+      mkdir -p $WRK_DIR
+      cd $WRK_DIR
+      
+### setup as in $RUNPATH/ncconv/pycmor/config 
+datef=$(date +"%Y-%m-%d %T")        # date
+case $(hostname) in                 # determine hall number
+    hpcr1-* | *ppp1* | cs1be* ) HALLN=1 ;;
+    hpcr2-* | *ppp2* | cs2be* ) HALLN=2 ;;
+    hpcr3-* | *ppp3* | cs3be* ) HALLN=3 ;;
+    hpcr4-* | *ppp4* | cs4be* ) HALLN=4 ;;
+    * ) 
+        echo "pycmor must be ran on an eccc ppp machine"
+        exit 1 ;;
+esac
+cd $RUNPATH/ncconv/pycmor
+NCCONV_HASH=$(git rev-parse HEAD)           # hash of ncconv
+NCCONV_DIR=$(git rev-parse --show-toplevel) # absolute path of ncconv repo
+
+cd $WRK_DIR
+
+# bring in pertinent files
+cp $NCCONV_DIR/pycmor/callcp.sh .
+if [ $? -eq 1  ]; then echo 'Could not locate NCCONV_DIR. Exiting.'; exit; fi # if copying callcp.sh fails, abort
+ln -sf $NCCONV_DIR/cmor_tools/CMIP6_CVs/ .
+ln -sf $NCCONV_DIR/cmor_tools/cmip6-cmor-tables/ .
+ln -sf $NCCONV_DIR/tables/cccma_user_input.json .
+# set version component of output file path
+python $NCCONV_DIR/pycmor/set_dataset_version.py
+
+# clone in experiment table (most up-to-date master branch) and store hash in variable
+#if [[ ! -d cmip6_experiments ]]; then
+#  git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch
+#fi
+ln -sf $dirwrk00/cmip6_experiments .
+EXPTAB_HASH=$(cd cmip6_experiments/ ; git rev-parse HEAD)
+
+#===================
+# Logging and Output
+#===================
+# Log hashes of both the current ncconv repo and any other external repos
+cat > .config_pycmor.log <<EOF
+config-pycmor
+Date: ${datef}
+-------------
+ncconv            commit: $NCCONV_HASH
+cmip6_experiments commit: $EXPTAB_HASH
+EOF
+
+# create script to set up env and output directions
+#cat > path_export.sh <<EOF
+#export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/pycmor:$PATH
+export CMOR_WRK_DIR=$WRK_DIR
+export NCCONV_DIR=$NCCONV_DIR
+export HALLN=$HALLN
+#EOF
+
+#source activate py2_cmor_v1
+
+
+      ################################################      
+      ### setup as in $RUNPATH/ncconv/pycmor/callcp.sh
+      # Set up additional environment considerations
+
+      global_db=/space/hall${HALLN}/sitestore/eccc/crd/ppp_data/database_dir/datapath_ppp${HALLN}.db
+      local_db=/space/hall${HALLN}/sitestore/eccc/crd/ccrn/users/$hpcuser/$runid/datapath_local.db
+      [[ -s $local_db ]] && export DATAPATH_DB=$global_db:$local_db
+
+      # Name of directory containing the variable tables 
+      #   - NCCONV_DIR is set in config-pycmor. 
+      vtabdir=$NCCONV_DIR/tables/variable_tables
+
+      nemo_mesh_mask='nemo_mesh_mask_rc3.nc'      # define the mask file used (only necessary for runs without a 'time-series-like' mask file saved)
+      
+      # Set up the environement for this runid 
+      #. /home/$hpcuser/PRODUCTION/$runid/env_setup_file
+      
+      # Directory to put NetCDF files converted by CMOR
+      outpath=$dirwrk00/${runid}
+
+      ### make sure chunk is in right format. Some old runs used format of year_year
+      [[ ${#chunk_in_file} == 0 ]] && chunk_in_file=$(fdb ls -l "sc_${runid}_${year}*"|head -1|cut -d_ -f3-4)
+      [[ ${#chunk_in_file} == 9 ]] && chunk=${year}_${year}
+
+      echo " Converting ... ${runid}_${chunk} ... $ctab " 
+      if [[ $varslist ]]; then
+        varslist=$(echo $varslist|sed -e 's/^ //' -e 's/ $//')
+        (pycmor.py  --prod -L -r $runid -m $nemo_mesh_mask -t "$ctab" -d $vtabdir -o $outpath -k $chunk -v $version -c "$varslist" > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+      else
+        (pycmor.py  --prod -L -r $runid -m $nemo_mesh_mask -t "$ctab" -d $vtabdir -o $outpath -k $chunk -v $version                > $CMOR_WRK_DIR/tso.callcp.log 2>&1 )&
+      fi  
+
+      [[ $ctab == *fx* ]] && break
+    fi
+  
+    nth=$((nth+1))
+    [[ $((nth%OMP_NUM_THREADS)) -eq 0 ]] && wait
+
+    year=$((year+1))
+  done
+  wait
+done
+
+

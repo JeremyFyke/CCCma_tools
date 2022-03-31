@@ -1,0 +1,35 @@
+#!/bin/sh
+set -e
+# Compute moist static energy s=cp*t+gz+Lv*q at the lowest model level
+
+if [ $# -ne 5 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp1=$2 # temp
+inp2=$3 # phi
+inp3=$4 # shum
+out=$5 # mse
+
+
+release t gz q
+access  t  ${pfx}_${inp1}
+access  gz ${pfx}_${inp2}
+access  q  ${pfx}_${inp3}
+
+# select lowest model level
+echo "C*SELLEV      1  995" | ccc sellev t  t1
+echo "C*SELLEV      1  995" | ccc sellev gz gz1
+echo "C*SELLEV      1  995" | ccc sellev q  q1
+
+# s=cp*t+gz
+echo "C*XLIN        1004.5" | ccc xlin t1 cpt
+add cpt gz1 dse
+
+# add lvq
+echo "C*XLIN       2.501E6" | ccc xlin q1 lvq
+add dse lvq ${pfx}_${out}
+
+release t t1 gz gz1 q q1 cpt lvq dse .ccc_cards

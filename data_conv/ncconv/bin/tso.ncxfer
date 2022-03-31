@@ -1,0 +1,75 @@
+#!/bin/bash -e
+#
+#  Author: Yanjun Jiao
+#   Usage: tso.ncxfer runid [optional yearlist, ctablist, varslist in any orders]
+# Purpose: Transfer NetCDF files to cmip6data repo on ppp4
+#---------------------------------------------------------
+# make sure this runid is defined in cmip6_experiments.txt
+. tso.runinfo $@
+
+#-------------------------------------------------------
+# usually, nothing needs to be changed beyond this point
+dirfinal=/space/hall4/sitestore/eccc/crd/CMIP6/final
+
+#split start_time and stop_time 
+if [[ ${#start_time} -eq 4 ]]; then
+  start_year=$start_time
+  start_month=01
+
+  stop_year=$stop_time
+  stop_month=12
+else
+  start_year=${start_time%m*}
+  start_month=${start_time#*m}
+
+  stop_year=${stop_time%m*}
+  stop_month=${stop_time#*m}
+fi
+
+cd $dirwrk00/$runid/$dircmip6
+xvarlist=""
+if [[ $varslist ]]; then
+  # transfer selected variables only if exist 
+  ctab=$(echo $ctablist|sed 's/ //g')
+  for var in $varslist; do
+    [[ -d $ctab/$var ]] && xvarlist="$xvarlist $ctab/$var"
+  done
+else
+  # transfer all variables from selected CMOR tables 
+  [[ $ctablist ]] || ctablist=$(ls )
+  for ctab in $ctablist; do
+    for var in $(ls $ctab); do
+      xvarlist="$xvarlist $ctab/$var"
+    done
+  done
+fi
+
+if [[ $xvarlist ]]; then
+  for xvar in $xvarlist; do 
+    ctab=${xvar%%/*}
+
+    year1=$(find $xvar -type f |sort |head -1)
+    year1=${year1##*_}
+    year1=${year1:0:4}
+    year2=$(find $xvar -type f |sort |tail -1)
+    year2=${year2##*-}
+    year2=${year2:0:4}
+
+    dirxvar=$dirfinal/${dircmip6}/${xvar}
+    if [[ $ctab == *fx || $year1 -eq $start_year && $year2 -eq $stop_year ]]; then
+      printf "Synchronizing ... %-20s --> %-120s \n" $xvar/gn $dirxvar
+      
+      #The creation time of following mkdir will be used to transfer data to different partions on ESGF
+      ssh ss1protox "mkdir -p $dirxvar" && (rsync -Pav $xvar/gn ss1protox:$dirxvar)&
+      sleep 1
+      while [[ $(ps -ef |grep $USER|grep "ssh ss1protox rsync "|wc -l) -gt 8 ]]; do sleep 5 ; done
+    else
+      printf " ****** Files in the directory are incomplete \n"
+      find $xvar -type f 
+    fi
+  done
+fi
+
+ssh ppp4 "cd $dirfinal; find ${dircmip6} -type d |xargs chmod 755; find ${dircmip6} -type f |xargs chmod 444 "
+
+

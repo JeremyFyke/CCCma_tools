@@ -1,0 +1,24 @@
+#!/bin/sh
+set -e
+# divide first two files; add 3rd file
+
+if [ $# -ne 5 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp1=$2
+inp2=$3
+inp3=$4
+out=$5
+
+release inp1 inp2 inp3
+access  inp1 ${pfx}_${inp1}
+access  inp2 ${pfx}_${inp2}
+access  inp3 ${pfx}_${inp3}
+
+div inp1 inp2 tmp
+add tmp  inp3 ${pfx}_${out}
+
+release inp1 inp2 inp3 tmp

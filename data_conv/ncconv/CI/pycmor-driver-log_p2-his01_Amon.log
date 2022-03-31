@@ -1,0 +1,35 @@
+
+Found user requested vars 'pr tas' in Amon table
+
+Converted pr without exceptions
+
+Successfully ran optional deck degctok
+Executed command:
+	degctok sc_p2-his01_2005_2005_gp st derived
+Converted tas without exceptions
+
+
+-----------------------------------------
+pycmor stats:
+	no. of variables inspected:             	2
+	no. vars with undefined diag files:     	0
+
+	no. vars with undefined diag files AND 
+	w/o CCCma Check:                        	0
+
+	Attempted conversions:                  	2
+	Errors:
+		CMIP6/CCCma CMOR table inconsistencies: 0
+		CCCma table definition errors:          0
+		optional deck pblms:                    0
+		not found:                              0
+		CMOR exceptions:                        0
+		pycmor exceptions:                      0
+
+	vars converted w/o exceptions:          	2
+
+-----------------------------------------
+CMOR output stats:
+	CMOR logs produced:             2
+	No. logs with CMOR warnings:    2
+	No. logs with CMOR errors:      0

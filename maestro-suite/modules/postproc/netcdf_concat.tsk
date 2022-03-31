@@ -1,0 +1,3 @@
+#!/bin/bash
+#   netcdf_concat.tsk
+source nc_concat.sh

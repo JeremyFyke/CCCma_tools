@@ -1,0 +1,12 @@
+#!/bin/bash -e
+
+    # get config settings
+    . ${WRK_DIR}/canesm.cfg
+    echo "Launching Concatenation Job for $runid"
+
+    # For inline run, ncout should be the $RUNPATH of each run
+    ncout=${RUNPATH}/nc_output
+
+    # create job script and submit to batch queue
+    jobsub --cwd ${CCRNSRC}/ncconv/bin/ncat.loop.jobscript -- -v "ncout=${ncout},WRK_DIR=${WRK_DIR},CCRNSRC=${CCRNSRC}" -N ncat.${runid}
+
