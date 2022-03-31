@@ -5,16 +5,11 @@
         <DEPENDS_ON dep_name="/canesm/model/model_loop"
                     index="model_loop=$((LOOP_INDEX))"
                     local_index="postproc_loop=$((LOOP_INDEX))"/>
-        <SUBMITS sub_name="transfer_data"/>
         <SUBMITS sub_name="rebuild"/>
         <SUBMITS sub_name="diagnostics"/>
         <SUBMITS sub_name="netcdf_conv"/>
         <SUBMITS sub_name="clean_up"/>
-        <TASK name="transfer_data"/>
         <FAMILY name="rebuild">
-            <DEPENDS_ON dep_name="/canesm/postproc/postproc_loop/transfer_data"
-                        index="postproc_loop=$((LOOP_INDEX))"
-                        local_index="postproc_loop=$((LOOP_INDEX))"/>
             <SUBMITS sub_name="rebuild_agcm_tiles"/>
             <SUBMITS sub_name="rebuild_ocean_tiles"/>
             <TASK name="rebuild_agcm_tiles"/>
