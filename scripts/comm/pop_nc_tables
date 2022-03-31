@@ -61,7 +61,7 @@ done
 # Setup environment
 #===================
 # get access to required pycmor tools
-NCCONV_DIR=${source_repo_location}/ncconv
+NCCONV_DIR=${source_repo_location}/CanESM/CCCma_tools/data_conv/ncconv
 export PATH=${NCCONV_DIR}/pycmor:$PATH
 
 # load config file
