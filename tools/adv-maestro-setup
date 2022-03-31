@@ -56,8 +56,7 @@ function setup_source_directories(){
 
     # ncconv has hardcoded downstream expectations, so we need to link it here.
     # Ultimately these downstream expectations should be adjusted
-    cd ${source_repo_location}
-    ln -s $ncconv_source_dir 
+    ( cd ${source_repo_location} ; ln -s $ncconv_source_dir )
     return 0
 }
 
