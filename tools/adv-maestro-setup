@@ -8,10 +8,6 @@ set -e
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 source_repo_location_template="/home/ords/crd/ccrn/$(whoami)/RUNID"
 default_compute_system_config_file="CONFIG/PLATFORM/eccc-u2/hall6.compute_system.cfg"
-default_maestro_repo="git@gitlab.science.gc.ca:rcs001/canesm_maestro_suite.git"
-default_maestro_ver="dev-maestro-suite"
-default_ncconv_repo="git@gitlab.science.gc.ca:CanESM/ncconv.git"
-default_ncconv_ver="v1.3.9"
 
 #~~~~~~~~~~~~~~~~~~
 # Define functions
@@ -29,19 +25,14 @@ function process_setup_params(){
         exit 1
     fi
 
-    # set additional repo versions
-    [[ -z $maestro_repo ]] && maestro_repo=$default_maestro_repo
-    [[ -z $maestro_ver  ]] && maestro_ver=$default_maestro_ver
-    [[ -z $ncconv_repo  ]] && ncconv_repo=$default_ncconv_repo
-    [[ -z $ncconv_ver   ]] && ncconv_ver=$default_ncconv_ver
     return 0
 }
 
 function setup_source_directories(){
     source_repo_location=$(echo $source_repo_location_template | sed "s#RUNID#$canesm_runid#g") 
     canesm_source_dir="${source_repo_location}/CanESM"
-    maestro_source_dir="${source_repo_location}/maestro-suite"
-    ncconv_source_dir="${source_repo_location}/ncconv"
+    maestro_source_dir="${source_repo_location}/CanESM/CCCma_tools/maestro-suite"
+    ncconv_source_dir="${source_repo_location}/CanESM/CCCma_tools/data_conv/ncconv"
     experiment_table_dir="${source_repo_location}/experiment_table"
 
     # check if the parent directory exists
@@ -63,12 +54,6 @@ function setup_source_directories(){
     mv $temp_canesm_clone_location $canesm_source_dir
     (cd $canesm_source_dir; git status > /dev/null 2>&1)   # repopulate the git index after moving the repo
 
-    # clone additional repos
-    #   First, we source the compute system configuration file, as some platforms 
-    #   require we clone from the frontend machines - TODO: asses this further
-    source ${canesm_source_dir}/${default_compute_system_config_file}
-    get_repo $maestro_repo $maestro_source_dir $maestro_ver 
-    get_repo $ncconv_repo $ncconv_source_dir $ncconv_ver
     return 0
 }
 
