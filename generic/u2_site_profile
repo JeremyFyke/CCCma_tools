@@ -23,6 +23,9 @@ export ORDENV_GROUP_PROFILE=eccc/cmc/1.9.7-b
 . ssmuse-sh -x hpci/opt/hpcarchive-latest
 . ssmuse-sh -d eccc/cmo/isst/maestro/1.8.2
 
+# nco / cdo and who knows what else.
+. ssmuse-sh -x eccc/cmd/cmds/ext/20220331
+
 # setup proxies to make it so we can access external sites
 export http_proxy=http://webproxy.science.gc.ca:8888/
 export HTTP_PROXY=${http_proxy}

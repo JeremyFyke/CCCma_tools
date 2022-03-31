@@ -44,6 +44,9 @@ PATH=$($SCRIPTS/subproc/clnstrng "$CCRNSRC/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/co
 # export NONQS
 #!!!!!
 
+cannemo_rtd_staging_dir=/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/canam
+canam_rtd_staging_dir=/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/cannemo
+
 if [ -n "$SSH_TTY" ] ; then
  alias ll='/bin/ls -al'
  alias h='history'
