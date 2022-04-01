@@ -1,7 +1,6 @@
 #!/bin/bash
 set -e
 #   CanESM/maestro setup script
-# TODO: remove need for multiple repo clones once they're added as sub-trees 
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Define assumed setup params
@@ -57,22 +56,6 @@ function setup_source_directories(){
     # ncconv has hardcoded downstream expectations, so we need to link it here.
     # Ultimately these downstream expectations should be adjusted
     ( cd ${source_repo_location} ; ln -s $ncconv_source_dir ncconv )
-    return 0
-}
-
-function get_repo(){
-    # simple function to clone a repo and checkout the desired version
-    #   Currently needs to ssh to a frontend machine, as backend machines
-    #   ONLY have access to the internal gitlab
-    repo=$1
-    dir_name=$2
-    ver=$3
-    ssh $INT_ACCESS_MACHINE << EOF
-        git clone --recursive $repo $dir_name
-        cd $dir_name
-        git checkout --recurse-submodules $ver
-        [[ -e .gitmodules ]] && git submodule update --init --recursive || :
-EOF
     return 0
 }
 
@@ -140,6 +123,23 @@ function init_experiment_directory(){
     return 0
 }
 
+function log_setup(){
+    local log_file=${WRK_DIR}/.setup-canesm.log
+    local submodules submodule
+
+    echo "Setup CanESM" >> $log_file
+    echo $(date) >> $log_file
+    echo "$SETUP_SCRIPT_NAME $SETUP_ARGS" >> $log_file
+
+    # log hash from each submodule
+    cd $canesm_source_dir
+    submodules=$(git submodule status --recursive | awk '{print $2}')
+    echo "CanESM: $(git rev-parse --short HEAD)" >> $log_file
+    for submodule in $submodules; do
+        cd ${canesm_source_dir}/${submodule}
+        echo "$submodule: $(git rev-parse --short HEAD)" >> $log_file
+    done
+}
 
 function on_exit(){
     # clean up function on error exit
@@ -167,6 +167,8 @@ process_setup_params
 setup_source_directories
 init_experiment_directory
 echo "Setup complete! Now:"
+log_setup
+echo "Setup complete! Navigate into ${canesm_runid} and run:"
 echo ""
 echo "  cd ${canesm_runid}"
 echo "  source env_setup_file"
