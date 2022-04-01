@@ -8,16 +8,20 @@ export CANESM_INF_PY_ENV=py3_canesm-inf_u2b
 export PYCMOR_DEPS="/home/scrd102/canesm_libs/pycmor_deps"
 
 # setup ORDENV environment
-export ORDENV_SITE_PROFILE=20220315
-export ORDENV_COMM_PROFILE=eccc/20220315
-export ORDENV_GROUP_PROFILE=eccc/cmc/1.9.7-b
-. /fs/ssm/main/env/ordenv-boot-20201118.sh >> /dev/null 2>> /dev/null
+export ORDENV_SITE_PROFILE=20220330
+export ORDENV_COMM_PROFILE=eccc/20220331
+export ORDENV_GROUP_PROFILE=eccc/cmc/1.9.7
+. /fs/ssm/main/env/ordenv-boot-20201118.sh
+
+# update environment to speed up short shell commands (from RPN-SI)
+export EC_ATOMIC_PROFILE_VERSION=1.17.0
+. $ARMNLIB_SHARE/check_profile_1.1.0
+[ "$ORDENV_DIST" = "rhel" ] && export LD_PRELOAD=/lib64/libc.so.6:$LD_PRELOAD
 
 # get default intel compiler, serial netcdf, hpcarchive, and maestro
 # Notes:
 #   - we should probably get the compiler information from the compilation env file?
 #       - we should think of a way to avoid the intel hard coding
-#   - we surpress very very verbose output from the inteloneapi setup
 . ssmuse-sh -x main/opt/intelcomp/inteloneapi-2022.1.2/intelcomp+mpi+mkl > /dev/null 2>&1
 . ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2022.1.2/01
 . ssmuse-sh -x hpci/opt/hpcarchive-latest
