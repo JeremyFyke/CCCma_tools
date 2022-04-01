@@ -3,9 +3,9 @@ set -e
 #~~~~~~~~~~~
 # Functions
 #~~~~~~~~~~~
+SETUP_SCRIPT_NAME=$(basename $0)
 function usage(){
-    echo "$(basename $0): runid=abc123 ver=develop_canesm config=ESM" 
-    echo "                  [repo=CANESM_SRC_REPO] [maestro_ver=MAESTRO_SUITE_SRC_REPO] [maestro_repo=MAESTRO_SUITE_SRC_REPO]"
+    echo "$SETUP_SCRIPT_NAME: runid=abc123 ver=develop_canesm config=ESM [repo=CANESM_SRC_REPO]"
     echo ""
     echo "      runid       : represents the unique identifier for the desired run - MUST BE UNIQUE. Don't re-use runids"
     echo "                      unless the new run is meant to REPLACE the previous one and was ran with the current account"
@@ -13,10 +13,6 @@ function usage(){
     echo "      config      : defines the high level model configuration - currently accepts one of AMIP/OMIP/ESM"
     echo "      repo        : defines the location of the CanESM git repo"
     echo "                      (defaults to git@gitlab.science.gc.ca:rcs001/CanESM5.git)"
-    echo "      maestro_ver : defines the version of the CanESM maestro suite"
-    echo "                      (defaults to dev-maestro-suite)"
-    echo "      maestro_repo: defines the location of the CanESM maestro suite repo"
-    echo "                      (defaults to git@gitlab.science.gc.ca:rcs001/canesm_maestro_suite.git)"
 }
 
 function parse_arguments(){
@@ -43,13 +39,12 @@ function parse_arguments(){
                     ver)            canesm_ver="$val"       ;;
                     config)         canesm_config="$val"    ;;
                     repo)           canesm_repo="$val"      ;;
-                    maestro_ver)    maestro_ver="$val"      ;;
-                    maestro_repo)   maestro_repo="$val"     ;;
                     *)              echo "Invalid command line arg ---> $arg <---"; exit 1 ;;
                 esac ;;
               *) echo "Invalid command line arg ---> $arg <---"; exit 1 ;;
         esac
     done
+    SETUP_ARGS="runid=$canesm_runid ver=$canesm_ver config=$canesm_config repo=$canesm_repo"
 
     # Check that we got the required args
     [[ -z $canesm_runid ]]  && { echo "runid is a required argument! See '$(basename $0) -h'"; exit 1;}
