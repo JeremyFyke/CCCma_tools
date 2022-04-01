@@ -129,7 +129,7 @@ function log_setup(){
 
     echo "Setup CanESM" >> $log_file
     echo $(date) >> $log_file
-    echo "$SETUP_SCRIPT_NAME: $SETUP_ARGS" >> $log_file
+    echo "$SETUP_SCRIPT_NAME $SETUP_ARGS" >> $log_file
 
     # log hash from each submodule
     cd $canesm_source_dir
