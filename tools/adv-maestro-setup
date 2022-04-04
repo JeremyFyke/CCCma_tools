@@ -166,9 +166,8 @@ trap 'on_exit $?' EXIT
 process_setup_params
 setup_source_directories
 init_experiment_directory
-echo "Setup complete! Now:"
 log_setup
-echo "Setup complete! Navigate into ${canesm_runid} and run:"
+echo "Setup complete! Now:"
 echo ""
 echo "  cd ${canesm_runid}"
 echo "  source env_setup_file"
