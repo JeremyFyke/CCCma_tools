@@ -17,7 +17,7 @@ CCRNTMP="$RUNPATH_ROOT/ccrn_tmp" ; export CCRNTMP
 if (( CANESM_CMIP == 1 )) ; then
  DATAPATH_DB="${RUNPATH_ROOT}/forcing/databases/datapath_cmip6.db" ; export DATAPATH_DB
 else
- DATAPATH_DB="${RUNPAT_ROOT}/forcing/databases/datapath.db" ; export DATAPATH_DB
+ DATAPATH_DB="${RUNPATH_ROOT}/forcing/databases/datapath.db" ; export DATAPATH_DB
 fi
 RTEXTBLS="$WRK_DIR/executables" ; export RTEXTBLS
 SCRIPTS="$CCRNSRC/CanESM/CCCma_tools/scripts" ; export SCRIPTS
@@ -44,8 +44,8 @@ PATH=$($SCRIPTS/subproc/clnstrng "$CCRNSRC/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/co
 # export NONQS
 #!!!!!
 
-cannemo_rtd_staging_dir=/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/canam
-canam_rtd_staging_dir=/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/cannemo
+canam_rtd_staging_dir=/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/canam
+cannemo_rtd_staging_dir=/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/cannemo
 
 if [ -n "$SSH_TTY" ] ; then
  alias ll='/bin/ls -al'

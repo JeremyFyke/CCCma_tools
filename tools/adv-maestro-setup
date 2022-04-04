@@ -125,7 +125,7 @@ function log_setup(){
 
     echo "Setup CanESM" >> $log_file
     echo $(date) >> $log_file
-    echo "$SETUP_SCRIPT_NAME: $SETUP_ARGS" >> $log_file
+    echo "$SETUP_SCRIPT_NAME $SETUP_ARGS" >> $log_file
 
     # log hash from each submodule
     cd $canesm_source_dir
@@ -163,8 +163,9 @@ process_setup_params
 setup_source_directories
 init_experiment_directory
 log_setup
-echo "Setup complete! Navigate into ${canesm_runid} and run:"
+echo "Setup complete! Now:"
 echo ""
+echo "  cd ${canesm_runid}"
 echo "  source env_setup_file"
 echo ""
 echo "to set the proper environment for this run"
