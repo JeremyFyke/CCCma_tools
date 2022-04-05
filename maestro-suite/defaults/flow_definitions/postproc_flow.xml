@@ -48,10 +48,8 @@
                         local_index="postproc_loop=$((LOOP_INDEX))"/>
             <SUBMITS sub_name="archive_data"/>
             <TASK name="archive_data">
-                <SUBMITS sub_name="clean_back_end"/>
                 <SUBMITS sub_name="clean_front_end"/>
             </TASK>
-            <TASK name="clean_back_end"/>
             <TASK name="clean_front_end"/>
         </FAMILY>
     </LOOP>
