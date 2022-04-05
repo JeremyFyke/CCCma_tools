@@ -62,21 +62,8 @@ SCRIPT_DIR=$(dirname $0)            # relative path to this script
 SCRIPT_DIR=$(cd $SCRIPT_DIR && pwd) # absolute path to this script
 datef=$(date +"%Y-%m-%d %T")        # date
 
-# NCS comment machine specific code
-
-#case $(hostname) in                 # determine hall number
-#    hpcr3-* | *ppp3* | cs3be* ) HALLN=3 ;;
-#    hpcr4-* | *ppp4* | cs4be* ) HALLN=4 ;;
-#    * ) 
-#        echo "pycmor must be ran on an eccc ppp machine"
-#        exit 1 ;;
-#esac
-
 cd $SCRIPT_DIR/../
 
-# NCS ncconv is now a subtree
-#NCCONV_HASH=$(git rev-parse HEAD)           # hash of ncconv
-#NCCONV_DIR=$(git rev-parse --show-toplevel) # absolute path of ncconv repo
 NCCONV_DIR=$PWD
 cd $CWD
 
@@ -119,7 +106,6 @@ cat > .config_pycmor.log <<EOF
 config-pycmor
 Date: ${datef}
 -------------
-ncconv            commit: $NCCONV_HASH
 cmip6_experiments commit: $EXPTAB_HASH
 EOF
 
@@ -128,7 +114,6 @@ cat > path_export.sh <<EOF
 export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/pycmor:\$PATH
 export CMOR_WRK_DIR=$WRK_DIR
 export NCCONV_DIR=$NCCONV_DIR
-export HALLN=$HALLN
 EOF
 
 # print directions
