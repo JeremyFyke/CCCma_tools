@@ -1,18 +1,15 @@
 #!/bin/bash
-#   clean_front_end.tsk
+#   clean_files.tsk
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Delete various file groups
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 source clean_front_end_files.sh
 
-# Clean frontend sequencer directories
+# Clean sequencer directories
 if (( MAESTRO_CLEAN_TMPDIRS == 1 )); then 
     if (( loop_index > MAESTRO_CLEANUP_LAG )); then
         chunk_to_delete=$(( loop_index - MAESTRO_CLEANUP_LAG ))
-        work_directories_to_delete=""
-        for dir in ${MAESTRO_CLEAN_FE_TASKS}; do 
-            work_directories_to_delete="${work_directories_to_delete} ${SEQ_WORKBASE}/canesm/${dir}+${chunk_to_delete}" 
-        done
+        work_directories_to_delete=$(find ${SEQ_WORKBASE} -type d -name "*+${chunk_to_delete}")
         rm -rf $work_directories_to_delete
     fi
 fi
