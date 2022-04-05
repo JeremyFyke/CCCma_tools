@@ -48,9 +48,9 @@
                         local_index="postproc_loop=$((LOOP_INDEX))"/>
             <SUBMITS sub_name="archive_data"/>
             <TASK name="archive_data">
-                <SUBMITS sub_name="clean_front_end"/>
+                <SUBMITS sub_name="clean_files"/>
             </TASK>
-            <TASK name="clean_front_end"/>
+            <TASK name="clean_files"/>
         </FAMILY>
     </LOOP>
     <TASK name="netcdf_concat">
