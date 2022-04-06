@@ -328,8 +328,7 @@ class CanESMsetup:
             Run the configuration tool
         """
         config_tool = "config-canesm"
-        root_config_file = "canesm.cfg"
-        self.run_command(f'{config_tool} config_file={root_config_file}')
+        self.run_command(f'{config_tool}')
 
     def _add_flags(self, clone_str):
         """
