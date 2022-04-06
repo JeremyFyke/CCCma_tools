@@ -31,10 +31,6 @@ class CanESMensemble:
         name of the run
     repo
         the canesm repository address to clone from
-    maestro_repo
-        the maestro (sequencer) repo address to clone from
-    maestro_ver
-        the maestro hash/branch to use
     user
         User name on the machine where the job will be ran
     run_directory
@@ -78,7 +74,6 @@ class CanESMensemble:
 
     def __init__(self, ver: str, config: str, runid: str, repo: str,
                  user: str, run_directory: Union[str, List[str]], machine: str,
-                 maestro_repo: str, maestro_ver: str, 
                  gateway_conn: str = 'sci-eccc-in.science.gc.ca'):
 
         # ensemble options
@@ -92,8 +87,6 @@ class CanESMensemble:
         self.ver = ver
         self.runid = runid
         self.repo = repo
-        self.maestro_repo = maestro_repo
-        self.maestro_ver = maestro_ver
         self.start_time = None
         self.stop_time = None
         self.tapeload = False
@@ -166,10 +159,6 @@ class CanESMensemble:
         # set defaults if not provided
         if not 'repo' in opt.keys():
             opt['repo'] = 'git@gitlab.science.gc.ca:CanESM/CanESM5.git'
-        if not 'maestro_repo' in opt.keys():
-            opt['maestro_repo'] = 'git@gitlab.science.gc.ca:rcs001/canesm_maestro_suite.git'
-        if not 'maestro_ver' in opt.keys():
-            opt['maestro_ver'] = 'dev-maestro-suite'
 
         # setup options from table if available
         if 'config_table' in opt.keys():
@@ -187,8 +176,7 @@ class CanESMensemble:
                     opt[key] = runs[key]
 
         ens = cls(ver=opt['ver'], config=opt['config'], runid=opt['runid'], repo=opt['repo'],
-                  user=opt['user'], run_directory=opt['run_directory'], machine=opt['machine'],
-                  maestro_ver=opt['maestro_ver'], maestro_repo=opt['maestro_repo'])
+                  user=opt['user'], run_directory=opt['run_directory'], machine=opt['machine'])
 
         for var in opt.keys():
             setattr(ens, var, opt[var])
@@ -298,8 +286,7 @@ class CanESMensemble:
         job_folder = os.path.join(self.run_directory[job_num], runid)
 
         job = CanESMsetup(ver=self.ver, config=self.config, runid=runid, repo=self.repo,
-                          user=self.user, run_directory=job_folder, machine=self.machine,
-                          maestro_ver=self.maestro_ver, maestro_repo=self.maestro_repo)
+                          user=self.user, run_directory=job_folder, machine=self.machine)
 
         job.gateway_conn = self.gateway_conn
         job.tapeload = self.tapeload[job_num]

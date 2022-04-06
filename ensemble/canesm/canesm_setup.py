@@ -29,10 +29,6 @@ class CanESMsetup:
         name of the run
     repo :
         canesm repo address to clone from 
-    maestro_repo:
-        maestro repo address to clone from
-    maestro_ver:
-        maestro version to use
     user :
         User name on the machine where the job will be ran
     run_directory :
@@ -55,8 +51,7 @@ class CanESMsetup:
     """
 
     def __init__(self, ver: str = '', config: str = '', runid: str = '', repo: str = '',
-                 user: str = '', run_directory: str = '', machine: str = '',
-                 maestro_repo: str = '', maestro_ver: str = ''):
+                 user: str = '', run_directory: str = '', machine: str = ''):
 
         # machine and user specifications
         self.machine = machine
@@ -69,8 +64,6 @@ class CanESMsetup:
         self.config = config
         self.ver = ver
         self.repo = repo
-        self.maestro_ver = maestro_ver
-        self.maestro_repo = maestro_repo
         self.runid = runid
         self.start_time = 2003
         self.stop_time = 2008
@@ -222,7 +215,6 @@ class CanESMsetup:
 
         setup_str = self.get_setup_canesm_exec()
         clone_str = f"{setup_str} ver={self.ver} config={self.config} runid={self.runid} repo={self.repo}"
-        clone_str += f" maestro_ver={self.maestro_ver} maestro_repo={self.maestro_repo}"
         clone_str = self._add_flags(clone_str)
         if srclnk is not None:
             raise NotImplementedError("Setting up from a base run is not yet supported!") 
