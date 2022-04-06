@@ -2,7 +2,7 @@
 # u2 specific environment consideration
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # TODO: move this stuff into the CONFIG/PLATFORM directory
-export CANDIAG_REF_PATH=/home/scrd102/canesm_libs/cccma/v5.1.0-0.0.1a/CanESM5/CanDIAG
+export CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd102/v5.1.0-0.0.2a/CanESM/CanDIAG
 export CCCMA_CONDA_PATH=/home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0/bin
 export CANESM_INF_PY_ENV=py3_canesm-inf_u2b
 export PYCMOR_DEPS="/home/scrd102/canesm_libs/pycmor_deps"
