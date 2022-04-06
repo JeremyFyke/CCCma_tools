@@ -448,7 +448,7 @@ class CanESMsetup:
         TODO: assess if there is a better way to isolate out the user exec
         """
         setup_exec_name     = "setup-maestro-canesm"
-        default_location    = "/home/scrd101/canesm_bin_latest/"
+        default_location    = "/home/scrd102/canesm_libs/cccma/latest/CanESM_source_link/CCCma_tools/tools/"
         user_exec           = None
 
         remote_exec_search_output = self.run_command(f'which {setup_exec_name} || :', # avoid non-zero exit status
