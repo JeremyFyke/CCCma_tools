@@ -80,7 +80,7 @@ function determine_modl_dat_to_extract(){
     case $runmode in
                     *MAM*) modl_dat_to_extract="modl.dat_MAM" ;;
          CanESM-chem-init) modl_dat_to_extract="modl.dat_canesm_chem_init" ;;
-                CanAM-PAM) modl_dat_to_extract="modl.dat_PAM" ;;
+               Can*-PAM*) modl_dat_to_extract="modl.dat_PAM" ;;
                         *) modl_dat_to_extract="modl.dat" ;;
     esac
 
