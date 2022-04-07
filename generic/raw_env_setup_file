@@ -62,7 +62,6 @@ if ! which conda >> /dev/null 2>&1 ; then
     # add cccma conda path if there is no conda on the path
     export PATH="${CCCMA_CONDA_PATH}:${PATH}"
 fi
-source activate $CANESM_INF_PY_ENV
 
 # prepend local database to the master database
 export DATAPATH_DB="$RUNID_ROOT/datapath_local.db:$DATAPATH_DB"
