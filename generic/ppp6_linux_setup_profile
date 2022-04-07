@@ -38,7 +38,7 @@ LD_LIBRARY_PATH=$($SCRIPTS/subproc/clnstrng "${LD_LIBRARY_PATH}" ':') ; export L
 if [ -z "$F_UFMTENDIAN" ] ; then
  F_UFMTENDIAN='big' ; export F_UFMTENDIAN
 fi
-PATH=$($SCRIPTS/subproc/clnstrng "$CCRNSRC/bin_xc_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS/bin_diag:$CCRNOPTBIN:$CCRNSRC/CanESM/CanDIAG/$DEFDIAG:.:$PATH" ':') ; export PATH
+PATH=$($SCRIPTS/subproc/clnstrng "$CCRNSRC/CanESM/CCCma_tools/tools:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS/bin_diag:$CCRNOPTBIN:$CCRNSRC/CanESM/CanDIAG/$DEFDIAG:.:$PATH" ':') ; export PATH
 #!!!!!
 # NONQS='yes'
 # export NONQS
