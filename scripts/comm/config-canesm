@@ -523,7 +523,9 @@ function generate_cpp_files(){
         echo "$generated_cpp_sizes_file already exists in 'config/'! Delete if you'd like "
         echo "a new one generated from your settings"
     else
+        source activate $CANESM_INF_PY_ENV
         set_sizes ${agcm_namelist} ${generated_cpp_sizes_file}
+        source deactivate
         echo "Generated ${generated_cpp_sizes_file} in 'config/' from ${agcm_namelist}"
     fi
 
