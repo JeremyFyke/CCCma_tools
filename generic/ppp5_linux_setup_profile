@@ -53,5 +53,4 @@ if [ -n "$SSH_TTY" ] ; then
  alias cls=' clear'
  alias cdferd='cd $RUNPATH'
  alias cdfetmp='cd $CCRNTMP'
- alias emacs='wemacs -nw '
 fi
