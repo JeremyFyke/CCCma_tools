@@ -43,6 +43,7 @@
 
         <SUBMITS sub_name="netcdf_conv"/>
         <SUBMITS sub_name="archive_data"/>
+        <TASK name="netcdf_conv"/>
         <TASK name="archive_data">
             <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop/netcdf_conv"
                         index="wrap_up_loop=$((LOOP_INDEX))"
