@@ -4,7 +4,7 @@
     <SUBMITS sub_name="wrap_up_loop"/>
     <SUBMITS sub_name="netcdf_concat"/>
 
-    <LOOP name="rebuild_loop"/>
+    <LOOP name="rebuild_loop">
         <DEPENDS_ON dep_name="/canesm/model/model_loop"
                     index="model_loop=$((LOOP_INDEX))"
                     local_index="rebuild_loop=$((LOOP_INDEX))"/>
@@ -15,7 +15,7 @@
         <TASK name="rebuild_ocean_tiles"/>
     </LOOP>
 
-    <LOOP name="diagnostics_loop"/>
+    <LOOP name="diagnostics_loop">
         <DEPENDS_ON dep_name="/canesm/postproc/rebuild_loop"
                     index="rebuild_loop=$((LOOP_INDEX))"
                     local_index="diagnostics_loop=$((LOOP_INDEX))"/>
@@ -36,7 +36,7 @@
         <TASK name="ocean_diag"/>
     </LOOP>
 
-    <LOOP name="wrap_up_loop"/>
+    <LOOP name="wrap_up_loop">
         <DEPENDS_ON dep_name="/canesm/postproc/diagnostics_loop"
                     index="diagnostics_loop=$((LOOP_INDEX))"
                     local_index="wrap_up_loop=$((LOOP_INDEX))"/>
