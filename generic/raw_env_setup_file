@@ -43,8 +43,9 @@ if [ -n "${HOSTID}" ] ; then
         hpcr4*|cs4*|ppp4*|eccc*-ppp4*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp4_linux_setup_profile ;;
         sc5*)   . $CCRNSRC/CanESM/CCCma_tools/generic/underhill_linux_setup_profile ;;
         sc6*)   . $CCRNSRC/CanESM/CCCma_tools/generic/robert_linux_setup_profile ;;
-        *ppp5*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp5_linux_setup_profile ;;
-        *ppp6*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp6_linux_setup_profile ;;
+        hpcr5*|*ppp5*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp5_linux_setup_profile ;;
+        hpcr6*|*ppp6*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp6_linux_setup_profile ;;
+
             *) echo "env_setup_file: Sorry, no standard setup support yet for hostname --> $HOSTID  <-- !" ;;
   esac
 else
