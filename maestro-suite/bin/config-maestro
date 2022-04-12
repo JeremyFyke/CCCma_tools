@@ -332,7 +332,15 @@ def set_experiment_flow(module_directory: Path, defaults_directory: Path, config
         trim_task_nodes(".*agcm.*", module_flow_files['postproc'])
     if config_settings['number_of_model_chunks'] != config_settings['number_of_postproc_chunks']:
         desired_dependency_relationship = int(config_settings['number_of_model_chunks'])/int(config_settings['number_of_postproc_chunks'])
-        update_loop_dependencies(loop_name = 'postproc_loop', dependency_target = "model_loop",
+        update_loop_dependencies(loop_name = 'rebuild_loop', dependency_target = "model_loop",
+                                 flow_file = module_flow_files['postproc'],
+                                 dependency_relationship = desired_dependency_relationship,
+                                 number_of_iterations = int(config_settings['number_of_postproc_chunks']))
+        update_loop_dependencies(loop_name = 'diagnostics_loop', dependency_target = "model_loop",
+                                 flow_file = module_flow_files['postproc'],
+                                 dependency_relationship = desired_dependency_relationship,
+                                 number_of_iterations = int(config_settings['number_of_postproc_chunks']))
+        update_loop_dependencies(loop_name = 'wrap_up_loop', dependency_target = "model_loop",
                                  flow_file = module_flow_files['postproc'],
                                  dependency_relationship = desired_dependency_relationship,
                                  number_of_iterations = int(config_settings['number_of_postproc_chunks']))
