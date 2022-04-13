@@ -83,15 +83,22 @@ function get_canesm_config_params(){
     source $conf_file
     ( set -o posix ; set ) > .tmp.variables.after.config.file
 
-    # get differences
+    # get differences and store them in the output file
     diff .tmp.variables.before.config.file .tmp.variables.after.config.file |
         grep "^>\s*\S\+=" |
         sed "s/^>//" > $output_file
     rm .tmp.variables.*.config.file
 
+    # make sure the output file was produced
+    if [[ ! -f "$output_file" ]]; then
+        echo "config-canesm - get_canesm_config_params: failed to produce $output_file!"
+        exit 1
+    fi
+
     # if a variable was defined like var=file_\$year, it will be placed into the output file as var='file_$year'
     #   but we want the nested variable to expand. Find these non-list/zero-space containing vars and remove quotations
-    single_quoted_nospace_vars=$(grep --color=never "^\s*\S\+='\S\+'" $output_file)
+    # ugh.. we need to surpress the non-zero exit status if no matches are found with '|| :'
+    single_quoted_nospace_vars=$(grep --color=never "^\s*\S\+='\S\+'" $output_file || : )
     for defn in $single_quoted_nospace_vars; do
         non_quoted_defn=$( echo $defn | tr -d \' )
         sed -i "s#${defn}#${non_quoted_defn}#" $output_file
