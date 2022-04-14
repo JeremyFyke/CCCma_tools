@@ -12,4 +12,11 @@ if (( MAESTRO_CLEAN_TMPDIRS == 1 )); then
         work_directories_to_delete=$(find ${SEQ_WORKBASE} -type d -name "*+${chunk_to_delete}")
         rm -rf $work_directories_to_delete
     fi
+
+    if [[ $job_stop_date == $run_stop_date ]]; then
+        # navigate out of the experiment's work space and
+        #   blow it away
+        cd $SEQ_EXP_HOME
+        rm -rf $SEQ_WORKBASE
+    fi
 fi
