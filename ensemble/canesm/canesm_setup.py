@@ -446,7 +446,7 @@ class CanESMsetup:
 
         TODO: assess if there is a better way to isolate out the user exec
         """
-        setup_exec_name     = "setup-maestro-canesm"
+        setup_exec_name     = "setup-canesm"
         default_location    = "/home/scrd102/canesm_libs/cccma/latest/CanESM_source_link/CCCma_tools/tools/"
         user_exec           = None
 
