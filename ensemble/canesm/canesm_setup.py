@@ -444,12 +444,9 @@ class CanESMsetup:
         """
         Return full path to the setup-canesm executable.
 
-        TODO: assess if there is a better way to isolate out the user exec
         """
         setup_exec_name     = "setup-canesm"
-        default_location    = "/home/scrd102/canesm_libs/cccma/latest/CanESM_source_link/CCCma_tools/tools/"
         user_exec           = None
-
         remote_exec_search_output = self.run_command(f'source ~/.profile; which {setup_exec_name} || :', # avoid non-zero exit status
                                         setup_run_env=False).stdout
         for line in remote_exec_search_output.split('\n'):
@@ -459,7 +456,8 @@ class CanESMsetup:
         if user_exec:
             returned_exec = user_exec
         else:
-            returned_exec = os.path.join(default_location,setup_exec_name)
+            message = f"{setup_exec_name} not found on your PATH variable! Is your .profile setup?"
+            raise FileNotFoundError(message)
         return returned_exec
 
     def setup_job(self, share_source_code: bool = False, share_executables: bool = False,
