@@ -450,7 +450,7 @@ class CanESMsetup:
         default_location    = "/home/scrd102/canesm_libs/cccma/latest/CanESM_source_link/CCCma_tools/tools/"
         user_exec           = None
 
-        remote_exec_search_output = self.run_command(f'which {setup_exec_name} || :', # avoid non-zero exit status
+        remote_exec_search_output = self.run_command(f'source ~/.profile; which {setup_exec_name} || :', # avoid non-zero exit status
                                         setup_run_env=False).stdout
         for line in remote_exec_search_output.split('\n'):
             if re.match(f'\S*/{setup_exec_name}', line):
