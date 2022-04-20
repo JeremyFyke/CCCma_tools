@@ -551,18 +551,24 @@ function set_simulation_time_vars(){
     # set the run dates in the given config file
     #
     # inputs
-    #   - if 'internal_chunk_size' is given and different from 'chunk_size', the model job will execute internal chunks of size 
+    #   - if 'internal_chunk_size' is given and different from 'chunk_size', the model job will execute internal chunks of size
     #       'internal_chunk_size' in a loop
-    local run_start_time
-    local run_stop_time
-    local model_chunk_size
-    local model_internal_chunk_size
-    local postproc_chunk_size
-    local config_var_file
+    #   - note that if run_start_time/run_stop_time are different from run_segment_start_time/run_segment_stop_time, then the
+    #       sequencer will only run the portion defined by the "run_segment*" variables
+    local run_start_time                # start time of the entire simulation
+    local run_stop_time                 # stop time of the entire simulation
+    local run_segment_start_time        # start time for the current _portion_ of the simulation
+    local run_segment_stop_time         # stop time for the current _portion_ of the simulation
+    local model_chunk_size              # length of each model submission
+    local model_internal_chunk_size     # length of internal chunking within each model submission
+    local postproc_chunk_size           # length of the postprocesses jobs
+    local config_var_file               # file that contains the global time variables as key value pairs
 
     # worker vars
     local run_start_year run_start_month run_start_day run_start_date
     local run_stop_year run_stop_month run_stop_day run_stop_date
+    local run_segment_start_year run_segment_start_month run_segment_start_day run_segment_start_date
+    local run_segment_stop_year run_segment_stop_month run_segment_stop_day run_segment_stop_date
     local number_of_model_chunks
     local number_of_postproc_chunks
 
@@ -574,10 +580,12 @@ function set_simulation_time_vars(){
                 case $var in
                          run_start_time) run_start_time="$val"              ;; # YYYY[:m] where the month value is optional
                           run_stop_time) run_stop_time="$val"               ;; # YYYY[:m] where the month value is optional
-                       model_chunk_size) model_chunk_size="$val"            ;; # size of each model job (currently given in months)
-              model_internal_chunk_size) model_internal_chunk_size="$val"   ;; # internal model job chunk (currently given in months)
-                    postproc_chunk_size) postproc_chunk_size="$val"         ;; # size of the post processing chunk (currently given in months)
-                        config_var_file) config_var_file="$val"             ;; # file that contains the global time variables as key value pairs
+                 run_segment_start_time) run_segment_start_time="$val"      ;; # YYYY[:m] where the month value is optional
+                  run_segment_stop_time) run_segment_stop_time="$val"       ;; # YYYY[:m] where the month value is optional
+                       model_chunk_size) model_chunk_size="$val"            ;; # currently given in months
+              model_internal_chunk_size) model_internal_chunk_size="$val"   ;; # currently given in months
+                    postproc_chunk_size) postproc_chunk_size="$val"         ;; # currently given in months
+                        config_var_file) config_var_file="$val"             ;;
                                       *) bail "Invalid command line arg --> $arg <--" ;;
                 esac ;;
               *) bail "Invalid command line arg --> $arg <--" ;;
@@ -587,6 +595,8 @@ function set_simulation_time_vars(){
     # make sure we got valid args
     ! is_defined $run_start_time            && bail "run_start_time must be defined!"
     ! is_defined $run_stop_time             && bail "run_stop_time must be defined!"
+    ! is_defined $run_segment_start_time    && bail "run_segment_start_time must be defined!"
+    ! is_defined $run_segment_stop_time     && bail "run_segment_stop_time must be defined!"
     ! is_defined $model_chunk_size          && bail "model_chunk_size must be defined!"
     ! is_defined $postproc_chunk_size       && bail "postproc_chunk_size must be defined!"
     ! is_defined $config_var_file           && bail "config_var_file must be defined!"
@@ -600,6 +610,12 @@ function set_simulation_time_vars(){
     fi
     if ! [[ $run_stop_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
         bail "Invalid run_stop_time format! ---> $run_stop_time <---"
+    fi
+    if ! [[ $run_segment_start_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
+        bail "Invalid run_segment_start_time format! ---> $run_segment_start_time <---"
+    fi
+    if ! [[ $run_segment_stop_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
+        bail "Invalid run_segment_stop_time format! ---> $run_segment_stop_time <---"
     fi
     if ! [[ $model_chunk_size =~ ^[0-9]+$ ]]; then
         bail "Invalid model_chunk_size format! ---> $model_chunk_size <---"
@@ -628,26 +644,38 @@ function set_simulation_time_vars(){
     # add default months if month isn't given
     [[ $run_start_time =~ ^[0-9]{1,4}$ ]] && run_start_time="${run_start_time}:1"
     [[ $run_stop_time  =~ ^[0-9]{1,4}$ ]] && run_stop_time="${run_stop_time}:12"
+    [[ $run_segment_start_time =~ ^[0-9]{1,4}$ ]] && run_segment_start_time="${run_segment_start_time}:1"
+    [[ $run_segment_stop_time  =~ ^[0-9]{1,4}$ ]] && run_segment_stop_time="${run_segment_stop_time}:12"
     
     # split dates
     run_start_year=${run_start_time%:*}
     run_start_month=${run_start_time#*:}
     run_stop_year=${run_stop_time%:*}
     run_stop_month=${run_stop_time#*:}
+    run_segment_start_year=${run_segment_start_time%:*}
+    run_segment_start_month=${run_segment_start_time#*:}
+    run_segment_stop_year=${run_segment_stop_time%:*}
+    run_segment_stop_month=${run_segment_stop_time#*:}
 
     # set assumed values
     ! is_defined $run_start_month && run_start_month=1
     ! is_defined $run_stop_month  && run_stop_month=12
+    ! is_defined $run_segment_start_month && run_segment_start_month=1
+    ! is_defined $run_segment_stop_month  && run_segment_stop_month=12
     run_start_day=1
+    run_segment_start_day=1
     run_stop_day=$( days_in_month $run_stop_month )
+    run_segment_stop_day=$( days_in_month $run_segment_stop_month )
 
     # set formatted date values
     run_start_date=$(printf "%04d-%02d-%02d" $run_start_year $run_start_month $run_start_day)
     run_stop_date=$(printf "%04d-%02d-%02d" $run_stop_year $run_stop_month $run_stop_day)
+    run_segment_start_date=$(printf "%04d-%02d-%02d" $run_segment_start_year $run_segment_start_month $run_segment_start_day)
+    run_segment_stop_date=$(printf "%04d-%02d-%02d" $run_segment_stop_year $run_segment_stop_month $run_segment_stop_day)
 
-    # get number of model job chunks between the two dates
-    number_of_model_chunks=$( get_number_of_chunks start_date=$run_start_date stop_date=$run_stop_date chunk_size=$model_chunk_size )
-    number_of_postproc_chunks=$( get_number_of_chunks start_date=$run_start_date stop_date=$run_stop_date chunk_size=$postproc_chunk_size )
+    # get number of model job chunks for the current run segment
+    number_of_model_chunks=$( get_number_of_chunks start_date=$run_segment_start_date stop_date=$run_segment_stop_date chunk_size=$model_chunk_size )
+    number_of_postproc_chunks=$( get_number_of_chunks start_date=$run_segment_start_date stop_date=$run_segment_stop_date chunk_size=$postproc_chunk_size )
 
     # set values in desired file!
     set_shellvar_file_var run_start_date $run_start_date $config_var_file
@@ -658,6 +686,14 @@ function set_simulation_time_vars(){
     set_shellvar_file_var run_stop_year $run_stop_year $config_var_file
     set_shellvar_file_var run_stop_month $run_stop_month $config_var_file
     set_shellvar_file_var run_stop_day $run_stop_day $config_var_file
+    set_shellvar_file_var run_segment_start_date $run_segment_start_date $config_var_file
+    set_shellvar_file_var run_segment_start_year $run_segment_start_year $config_var_file
+    set_shellvar_file_var run_segment_start_month $run_segment_start_month $config_var_file
+    set_shellvar_file_var run_segment_start_day $run_segment_start_day $config_var_file
+    set_shellvar_file_var run_segment_stop_date $run_segment_stop_date $config_var_file
+    set_shellvar_file_var run_segment_stop_year $run_segment_stop_year $config_var_file
+    set_shellvar_file_var run_segment_stop_month $run_segment_stop_month $config_var_file
+    set_shellvar_file_var run_segment_stop_day $run_segment_stop_day $config_var_file
     set_shellvar_file_var number_of_model_chunks $number_of_model_chunks $config_var_file
     set_shellvar_file_var number_of_postproc_chunks $number_of_postproc_chunks $config_var_file
 
@@ -846,12 +882,9 @@ cp ${CANESM_SRC_ROOT}/CONFIG/COMMON/basefile_defaults/*.cfg .
 
 # add simulation timing variables to the shell parameters file
 set_simulation_time_vars run_start_time=$run_start_time run_stop_time=$run_stop_time \
+                         run_segment_start_time=$start_time run_segment_stop_time=$stop_time \
                          model_chunk_size=$months model_internal_chunk_size=$months_run \
                          postproc_chunk_size=$POSTPROC_CHUNK_SIZE config_var_file=${shell_params_file}
-
-# make link to the basefiles
-ln -sf ${CANESM_SRC_ROOT}/CCCma_tools/cccjob_dir/lib/jobdefs/${model_basefile}_jobdef basefile
-ln -sf ${CANESM_SRC_ROOT}/CCCma_tools/cccjob_dir/lib/jobdefs/${diag_basefile}_jobdef diag_basefile
 
 # make link to associated cppdef directory
 ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/cppdefs cppdefs
