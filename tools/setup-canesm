@@ -12,12 +12,12 @@ function usage(){
     echo "      ver         : defines the commit/branch/tag to use to setup the run"
     echo "      config      : defines the high level model configuration - currently accepts one of AMIP/OMIP/ESM"
     echo "      repo        : defines the location of the CanESM git repo"
-    echo "                      (defaults to git@gitlab.science.gc.ca:rcs001/CanESM5.git)"
+    echo "                      (defaults to git@gitlab.science.gc.ca:CanESM/CanESM5.git)"
 }
 
 function parse_arguments(){
     # Define defaults
-    canesm_repo="git@gitlab.science.gc.ca:rcs001/CanESM5.git"
+    canesm_repo="git@gitlab.science.gc.ca:CanESM/CanESM5.git"
 
     # Flags
     while getopts h opt; do
@@ -61,7 +61,7 @@ function get_canesm_repo(){
 }
 
 function version_controlled_setup(){
-    source ${temp_canesm_clone_location}/CCCma_tools/tools/adv-maestro-setup
+    source ${temp_canesm_clone_location}/CCCma_tools/tools/adv-setup
     return 0
 }
 
