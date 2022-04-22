@@ -8,7 +8,6 @@
         <DEPENDS_ON dep_name="/canesm/model/model_loop"
                     index="model_loop=$((LOOP_INDEX))"
                     local_index="rebuild_loop=$((LOOP_INDEX))"/>
-
         <SUBMITS sub_name="rebuild_agcm_tiles"/>
         <SUBMITS sub_name="rebuild_ocean_tiles"/>
         <TASK name="rebuild_agcm_tiles"/>
@@ -16,10 +15,12 @@
     </LOOP>
 
     <LOOP name="diagnostics_loop">
+        <DEPENDS_ON dep_name="/canesm/model/model_loop"
+                    index="model_loop=$((LOOP_INDEX))"
+                    local_index="diagnostics_loop=$((LOOP_INDEX))"/>
         <DEPENDS_ON dep_name="/canesm/postproc/rebuild_loop"
                     index="rebuild_loop=$((LOOP_INDEX))"
                     local_index="diagnostics_loop=$((LOOP_INDEX))"/>
-
         <SUBMITS sub_name="runtime_diagnostics"/>
         <SUBMITS sub_name="agcm_diag"/>
         <SUBMITS sub_name="ocean_diag"/>
@@ -37,10 +38,12 @@
     </LOOP>
 
     <LOOP name="wrap_up_loop">
+        <DEPENDS_ON dep_name="/canesm/model/model_loop"
+                    index="model_loop=$((LOOP_INDEX))"
+                    local_index="wrap_up_loop=$((LOOP_INDEX))"/>
         <DEPENDS_ON dep_name="/canesm/postproc/diagnostics_loop"
                     index="diagnostics_loop=$((LOOP_INDEX))"
                     local_index="wrap_up_loop=$((LOOP_INDEX))"/>
-
         <SUBMITS sub_name="netcdf_conv"/>
         <SUBMITS sub_name="archive_data"/>
         <TASK name="netcdf_conv"/>
