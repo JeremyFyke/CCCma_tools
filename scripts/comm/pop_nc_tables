@@ -265,18 +265,35 @@ if [[ -n $ADDED_OR_UPDATED ]] ; then
     git commit -m "$ADDED_OR_UPDATED experiment entry for $runid in $EXPTAB_FILENAME" 
 fi
 
-#====================================
-# Query and potentially alter the CVs
-#====================================
+#=============================================================================================
+# Extract CVs for the run, check them and potentially alter them according to config settings
+#=============================================================================================
 
 # define locations pertaining to the CVs
+### Version controlled locations
+variable_table_dir=$NCCONV_DIR/tables/variable_tables
+cmor_table_dir=${NCCONV_DIR}/cmor_tools/cmip6-cmor-tables/Tables
+pristine_cmor_cv_file=${cmor_table_dir}/CMIP6_CV.json
 suppl_json_pth=${source_repo_location}/CanESM/CONFIG/COMMON/ncconv_cccma_json_files
-CMOR_TABS_DIR=${NCCONV_DIR}/cmor_tools/cmip6-cmor-tables
-CMOR_CV_FILE=${CMOR_TABS_DIR}/Tables/CMIP6_CV.json 
 cccma_var_file="$suppl_json_pth/cccma_vars.json"
 
+### run specific locations
+run_netcdf_conv_config_dir=${WRK_DIR}/config/netcdf_conv
+run_variable_table_dir=${run_netcdf_conv_config_dir}/variable_tables
+run_cmor_table_dir=${run_netcdf_conv_config_dir}/cmor_tables
+run_cmor_cv_file=${run_cmor_table_dir}/CMIP6_CV.json
+
+#----------------
+# extract tables
+#----------------
+mkdir -p $run_netcdf_conv_config_dir
+mkdir -p $run_variable_table_dir
+mkdir -p $run_cmor_table_dir
+cp -r $variable_table_dir/* $run_variable_table_dir
+cp -r $cmor_table_dir/* $run_cmor_table_dir
+
 #----------------------------------------------------------------------
-# if desired, first add cccma specific variables to the variable tables
+# if desired, add cccma specific variables to the variable tables
 #----------------------------------------------------------------------
 
 if (( add_cccma_vars == 1 )) ; then
@@ -286,34 +303,8 @@ if (( add_cccma_vars == 1 )) ; then
     else
         vartab_source_id=$source_id
     fi
-    alter_cmor_tabs add2vartabs $cccma_var_file $vartab_source_id -c $NCCONV_DIR/tables/variable_tables -C $CMOR_TABS_DIR/Tables ||
+    alter_cmor_tabs add2vartabs $cccma_var_file $vartab_source_id -c $run_variable_table_dir -C $run_cmor_table_dir ||
         bail "Failed to add CCCma variables in $cccma_var_file to the CMOR tables! Is the json syntax correct?"
-
-    # if this is an "official" run, commit changes in the variable table so pycmor can be ran with the '--prod' flag
-    #if (( CANESM_CMIP == 1 )) ; then
-    #    TMP_PROD_BRANCH="prod-${runid}"
-
-        # update/commit cmor table submodule if necessary
-        #cd $CMOR_TABS_DIR
-        #if [[ -n "$(git status --porcelain)" ]]; then
-            #CV_BRANCH=$(get_branch_name $CMOR_TABS_DIR)
-            #[[ "$CV_BRANCH" == "$TMP_PROD_BRANCH" ]] || git checkout -b $TMP_PROD_BRANCH
-            #set_git_email
-            #git add Tables/*
-            #git commit -m "added CCCma variables to variable tables"
-        #fi
-
-        # update/commit main repo if necessary
-        #cd $NCCONV_DIR
-        #if [[ -n "$(git status --porcelain)" ]]; then
-        #    NCCONV_BRANCH=$(get_branch_name $NCCONV_DIR)
-        #    [[ "$NCCONV_BRANCH" == "$TMP_PROD_BRANCH" ]] || git checkout -b $TMP_PROD_BRANCH
-        #    set_git_email
-        #    git add tables/variable_tables/*
-        #    git add cmor_tools/cmip6-cmor-tables
-        #    git commit -m "added CCCma variables to variable tables"
-        #fi
-    #fi
 fi
 
 #--------------------------------------------------------------------------------------------------
@@ -322,31 +313,28 @@ fi
 # Note: we do this for equivalent entries as a user may have entered their experiment info outside of
 #       this script
 
+# CSS Question: is there ever a case when this wouldn't be ran!?
 if [[ -n $ADDED_OR_UPDATED ]] || [[ $ENTRY_EQUIVALENT == 'yes' ]]; then 
-    # check for source id and experiment id
-    check_CVs -q --src $source_id --CV $CMOR_CV_FILE || source_not_present=1 
-    check_CVs -q --exp $experiment_id --CV $CMOR_CV_FILE || experiment_not_present=1
+
+    # first lets check if our source id/experiment id are present in the offical CV
+    check_CVs -q --src $source_id --CV $pristine_cmor_cv_file || source_not_present_in_offical_cv=1
+    check_CVs -q --exp $experiment_id --CV $pristine_cmor_cv_file || experiment_not_present_in_offical_cv=1
+
+    # now check in the run specific CV
+    check_CVs -q --src $source_id --CV $run_cmor_cv_file || source_not_present_in_run_cv=1
+    check_CVs -q --exp $experiment_id --CV $run_cmor_cv_file || experiment_not_present_in_run_cv=1
 
     if (( CANESM_CMIP == 1 )) ; then
-        # we won't modify the CVs, so source id and experiment id must be present
-        (( source_not_present == 1 ))        && bail 'CANESM_CMIP == 1: $source_id MUST BE INCLUDED IN THE OFFICIAL CMOR CVs!'
-        (( experiment_not_present == 1 ))    && bail 'CANESM_CMIP == 1: $experiment_id MUST BE INCLUDED IN THE OFFICIAL CMOR CVs!'
+        # source id and experiment id must be present in the offical cv
+        (( source_not_present_in_offical_cv == 1 ))        && bail 'CANESM_CMIP == 1: $source_id MUST BE INCLUDED IN THE OFFICIAL CMOR CVs!'
+        (( experiment_not_present_in_offical_cv == 1 ))    && bail 'CANESM_CMIP == 1: $experiment_id MUST BE INCLUDED IN THE OFFICIAL CMOR CVs!'
     else
-        # switch to development CVs, if necessary
-        #CV_BRANCH=$(get_branch_name $CMOR_TABS_DIR)
-        #if [[ "$CV_BRANCH" != "cccma" ]]; then
-        #    $(cd $CMOR_TABS_DIR ; git checkout cccma >> /dev/null)
-        #fi
 
-        # check if the CVs have already been modified
-        DIRTY_FILES=$(cd $CMOR_TABS_DIR ; git status --porcelain)
-        if [[ -z $DIRTY_FILES ]] ; then
-            # CVs haven't been modified - make sure that at least the experiment id or the source id aren't contained in the official tables
-            if ! (( source_not_present == 1 || experiment_not_present == 1 )) ; then 
-                bail_msg='CANESM_CMIP == 0: either $source_id or $experiment_id must NOT be an entry in the official CMOR CVs!'
-                bail_msg="${bail_msg} This is necessary to create unique nc files names unique to those produced from OFFICIAL runs!"
-                bail "$bail_msg"
-            fi
+        # This is a non-production run - make sure that at least the experiment id or the source id aren't contained in the official tables
+        if ! (( source_not_present == 1 || experiment_not_present == 1 )) ; then
+            bail_msg='CANESM_CMIP == 0: either $source_id or $experiment_id must NOT be an entry in the official CMOR CVs!'
+            bail_msg="${bail_msg} This is necessary to create unique nc files names unique to those produced from OFFICIAL runs!"
+            bail "$bail_msg"
         fi
 
         # add CCCma source and experiment ids to CV
@@ -354,37 +342,37 @@ if [[ -n $ADDED_OR_UPDATED ]] || [[ $ENTRY_EQUIVALENT == 'yes' ]]; then
         src_id_file=${suppl_json_pth}/cccma_source_ids.json
         exp_id_file=${suppl_json_pth}/cccma_experiment_ids.json
         subexp_id_file=${suppl_json_pth}/cccma_sub_experiment_ids.json
-        alter_cmor_tabs add2cv --act $act_id_file --CV $CMOR_CV_FILE || 
+        alter_cmor_tabs add2cv --act $act_id_file --CV $run_cmor_cv_file ||
             bail "Failed to add CCCma activity information in $act_id_file to cmor CVs! Is the json syntax correct?"
-        alter_cmor_tabs add2cv --src $src_id_file --CV $CMOR_CV_FILE || 
+        alter_cmor_tabs add2cv --src $src_id_file --CV $run_cmor_cv_file ||
             bail "Failed to add CCCma source information in $src_id_file to cmor CVs! Is the json syntax correct?"
-        alter_cmor_tabs add2cv --exp $exp_id_file --CV $CMOR_CV_FILE || 
+        alter_cmor_tabs add2cv --exp $exp_id_file --CV $run_cmor_cv_file ||
             bail "Failed to add CCCma experiment information in $exp_id_file to cmor CVs! Is the json syntax correct?"
-        alter_cmor_tabs add2cv --subexp $subexp_id_file --CV $CMOR_CV_FILE || 
+        alter_cmor_tabs add2cv --subexp $subexp_id_file --CV $run_cmor_cv_file ||
             bail "Failed to add CCCma sub_experiment information in $subexp_id_file to cmor CVs! Is the json syntax correct?"
 
         # confirm that users source id and experiment id are NOW both contained in the CVs
-        if (( source_not_present == 1 )) ; then
+        if (( source_not_present_in_run_cv == 1 )) ; then
             # check if the given source id has the runid appended to it, i.e. CanESM5-$runid
             if [[ "$source_id" == *"-${runid}" ]] ; then
                 # check if the "true source id" is contained in the CVs, and copy its entry if so
                 true_source_id=${source_id%-${runid}}
-                check_CVs -q --src $true_source_id --CV $CMOR_CV_FILE && alter_cmor_tabs cpCVent -s $source_id $true_source_id --CV $CMOR_CV_FILE 
+                check_CVs -q --src $true_source_id --CV $run_cmor_cv_file && alter_cmor_tabs cpCVent -s $source_id $true_source_id --CV $run_cmor_cv_file
             fi
 
             # check the updated CVs
-            check_CVs -q --src $source_id --CV $CMOR_CV_FILE || source_still_not_present=1 
-            if (( source_still_not_present == 1 )) ; then
+            check_CVs -q --src $source_id --CV $run_cmor_cv_file || source_still_not_present_in_run_cv=1 
+            if (( source_still_not_present_in_run_cv == 1 )) ; then
                 bail_msg="Unsupported source_id ---> ${source_id} <--- ! source_id must be contained in $src_id_file" 
                 bail_msg="${bail_msg} or be one of CanESM5-runid, or CanESM5-CanOE-runid. Note that if you provided"
                 bail_msg="${bail_msg} a unique experiment_id, then CanESM5 or CanESM5-CanOE are also valid."
                 bail "$bail_msg"
             fi 
         fi
-        if (( experiment_not_present == 1 )) ; then
+        if (( experiment_not_present_in_run_cv == 1 )) ; then
             # check the updated CVs
-            check_CVs -q --exp $experiment_id --CV $CMOR_CV_FILE || experiment_still_not_present=1 
-            if (( experiment_still_not_present == 1 )) ; then
+            check_CVs -q --exp $experiment_id --CV $run_cmor_cv_file || experiment_still_not_present_in_run_cv=1
+            if (( experiment_still_not_present_in_run_cv == 1 )) ; then
                 bail_msg="Your given experiment_id --> ${experiment_id} <--- is not contained in $exp_id_file!"
                 bail_msg="${bail_msg} Add an entry to the json file to allow for netcdf conversion!"
                 bail "$bail_msg"
@@ -393,6 +381,6 @@ if [[ -n $ADDED_OR_UPDATED ]] || [[ $ENTRY_EQUIVALENT == 'yes' ]]; then
     fi
 
     # bail if user didn't pick supported activity or subexperiment, regardless if this is a CMIP run or not
-    check_CVs -q --act $activity_id --CV $CMOR_CV_FILE || bail "$activity_id is not a supported activity_id! See 'canesm.cfg'"
-    check_CVs -q --subexp $subexperiment_id --CV $CMOR_CV_FILE || bail "$subexperiment_id is not a supported subexperiment_id! See 'canesm.cfg'"
+    check_CVs -q --act $activity_id --CV $run_cmor_cv_file || bail "$activity_id is not a supported activity_id! See 'canesm.cfg'"
+    check_CVs -q --subexp $subexperiment_id --CV $run_cmor_cv_file || bail "$subexperiment_id is not a supported subexperiment_id! See 'canesm.cfg'"
 fi
