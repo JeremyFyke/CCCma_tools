@@ -107,6 +107,7 @@ function init_experiment_directory(){
 
     # canesm files
     ln -s $canesm_source_dir CanESM_source_link
+    cp ${canesm_source_dir}/CONFIG/${canesm_config}/unverified_runmodes.cfg .
     setup_canesm_cfg ${experiment_directory}/canesm.cfg
     setup_experiment_bin ${experiment_directory}/bin
     setup_environment_file ${experiment_directory}/env_setup_file
