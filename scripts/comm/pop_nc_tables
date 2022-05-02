@@ -273,6 +273,7 @@ fi
 ### Version controlled locations
 variable_table_dir=$NCCONV_DIR/tables/variable_tables
 cmor_table_dir=${NCCONV_DIR}/cmor_tools/cmip6-cmor-tables/Tables
+source_cv_dir=${NCCONV_DIR}/cmor_tools/CMIP6_CVs
 pristine_cmor_cv_file=${cmor_table_dir}/CMIP6_CV.json
 suppl_json_pth=${source_repo_location}/CanESM/CONFIG/COMMON/ncconv_cccma_json_files
 cccma_var_file="$suppl_json_pth/cccma_vars.json"
@@ -281,6 +282,7 @@ cccma_var_file="$suppl_json_pth/cccma_vars.json"
 run_netcdf_conv_config_dir=${WRK_DIR}/config/netcdf_conv
 run_variable_table_dir=${run_netcdf_conv_config_dir}/variable_tables
 run_cmor_table_dir=${run_netcdf_conv_config_dir}/cmor_tables
+run_source_cv_dir=${run_netcdf_conv_config_dir}/source_cv_tables
 run_cmor_cv_file=${run_cmor_table_dir}/CMIP6_CV.json
 
 #----------------
@@ -289,8 +291,10 @@ run_cmor_cv_file=${run_cmor_table_dir}/CMIP6_CV.json
 mkdir -p $run_netcdf_conv_config_dir
 mkdir -p $run_variable_table_dir
 mkdir -p $run_cmor_table_dir
+mkdir -p $run_source_cv_dir
 cp -r $variable_table_dir/* $run_variable_table_dir
 cp -r $cmor_table_dir/* $run_cmor_table_dir
+cp -r $source_cv_dir/* $run_source_cv_dir
 
 #----------------------------------------------------------------------
 # if desired, add cccma specific variables to the variable tables
@@ -350,6 +354,10 @@ if [[ -n $ADDED_OR_UPDATED ]] || [[ $ENTRY_EQUIVALENT == 'yes' ]]; then
             bail "Failed to add CCCma experiment information in $exp_id_file to cmor CVs! Is the json syntax correct?"
         alter_cmor_tabs add2cv --subexp $subexp_id_file --CV $run_cmor_cv_file ||
             bail "Failed to add CCCma sub_experiment information in $subexp_id_file to cmor CVs! Is the json syntax correct?"
+
+        # add the 'CCCma' activity to every experiment in the CV file to allow
+        #   conversion to proceed with 'CCCma' activity for any experiment
+        alter_cmor_tabs prop_actv_ID --CV $run_cmor_cv_file "CCCma"
 
         # confirm that users source id and experiment id are NOW both contained in the CVs
         if (( source_not_present_in_run_cv == 1 )) ; then
