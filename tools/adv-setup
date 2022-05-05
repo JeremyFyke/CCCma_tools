@@ -114,7 +114,7 @@ function init_experiment_directory(){
 
     # setup maestro in a local "sequencer" directory
     #   (this tool is assumed to have been added to the experiment bin directory)
-    setup-maestro $maestro_source_dir $(pwd)/sequencer ${canesm_runid} ${experiment_directory}/env_setup_file
+    setup-maestro $maestro_source_dir $(pwd)/sequencer ${source_repo_location}/tmp_sequencing_files ${canesm_runid} ${experiment_directory}/env_setup_file
 
     # Create a link to the sequencer directory under .suites/canesm, using the runid as the link name (for XO, etc)
     mkdir -p ~/.suites/canesm
