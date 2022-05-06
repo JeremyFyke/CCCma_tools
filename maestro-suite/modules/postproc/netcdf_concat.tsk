@@ -1,3 +1,5 @@
 #!/bin/bash
 #   netcdf_concat.tsk
-source nc_concat.sh
+if (( with_netcdf_conv == 1 )); then
+    source nc_concat.sh
+fi
