@@ -39,7 +39,8 @@ function setup_source_directories(){
         read -p "Do you want to rename it and continue? y/[n] " -n 1 -r
         echo
         if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
-            bail "ERROR: Cleanup or choose a new runid"
+            echo "ERROR: Cleanup or choose a new runid"
+            exit 1
         else
             stamp=$(date "+%j%H%M%S"$$)
             echo "Rename $source_repo_location to ${source_repo_location}.$stamp and continue."
