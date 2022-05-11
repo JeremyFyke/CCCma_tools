@@ -83,7 +83,15 @@ function get_canesm_config_params(){
     source $conf_file
     ( set -o posix ; set ) > .tmp.variables.after.config.file
 
-    # get differences and store them in the output file
+    # before we create the new shell params file, confirm that the runid is
+    #   consistent with the environment
+    if [[ $RUNID != $runid_env ]]; then
+      echo "ERROR: runid=$RUNID is not the same as runid_env=$runid_env."
+      echo "Make sure to source env_setup_file."
+      exit 1
+    fi
+
+    # if runid is consistent, get differences and store them in the output file
     diff .tmp.variables.before.config.file .tmp.variables.after.config.file |
         grep "^>\s*\S\+=" |
         sed "s/^>//" > $output_file
@@ -924,15 +932,7 @@ popd >> /dev/null
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Setup/Configure additional infrastructure
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# TODO: think on this further, its possible we can generalize this and make it more 
-#   reliant on config files
 if [[ $SEQUENCER == "MAESTRO" ]]; then
-    if [[ $PLATFORM == "eccc-xc50" ]]; then
-        # create data storage directories
-        source ${WRK_DIR}/config/${compute_system}.compute_system.cfg
-        create_data_dirs
-    fi
-
     config-maestro ${SEQ_EXP_HOME} ${WRK_DIR}/config
 fi
 
