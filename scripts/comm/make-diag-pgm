@@ -4,11 +4,11 @@ set -e
 #=============
 # Set defaults
 #=============
-candiag_build_dir=${CCRNSRC}/CanESM/CanDIAG/build
+candiag_build_dir=${CANDIAG_REF_PATH}/build
 candiag_lib_name=libcandiag.a
 candiag_size_module_name=diag_sizes.o
 compiler="intel"
-platform="eccc-xc50"
+platform="eccc-u2"
 machine=""
 precision="64bit"
 link_in_ncar_graphics="no"
@@ -22,47 +22,55 @@ log_file="$(pwd)/.make_diag.log"
 usage(){
     echo "Compile fortran program using CanDIAG library"
     echo ""
-    echo "Usage: $(basename $0) [-s|-d] [-N] [-o OUTEXE] [-l CANDIAGBUILDDIR] [-c COMPILER] [-p PLATFORM] [-m MACHINE] SRC_FILE"
+    echo "Usage: $(basename $0) [-s|-d] [-r] [-N] [-o OUTEXE] [-l CANDIAGBUILDDIR] [-c COMPILER] [-p PLATFORM] [-m MACHINE] SRC_FILE"
     echo " [-s|-d]                  : (s)ingle or (d)ouble precision (32bit vs 64bit)"
     echo "                            Defaults to double precision"
     echo " [-N]                     : activates compilation with linking to NCAR graphics - only functional"
-    echo "                            on machines with NCAR graphics library installed"
+    echo "                            on machines with NCAR graphics library installed. NOT YET SUPPORTED ON U2"
     echo " [-o OUTEXE ]             : name/path of the desired executable"
     echo "                            Defaults to using the name of the source file without the extension"
     echo " [-l CANDIAGBUILDDIR]     : CanDIAG build directory that should contain the libraries."
-    echo '                            Defaults to $CCRNSRC/CanESM/CanDIAG/build'
+    echo '                            Defaults to $CANDIAG_REF_PATH/build'
     echo ' [-c COMPILER]            : what compiler to use. Currently supports : intel' 
     echo "                            Defaults to intel"
     echo " [-p PLATFORM]            : what PLATFORM directory $(basename $0) looks for the make templates in."
-    echo "                            Defaults to eccc-xc50"
+    echo "                            Defaults to eccc-u2"
     echo " [-m MACHINE]             : use a machine specific make template within desired platform config directory. "
     echo "                            If not given, defaults to the default template (with no machine appended to the end)."
-    echo "                            Ex: -m ppp, will cause $(basename $0) to look for CANDIAG/BUILDDIR/PLATFORM/make.template.COMPILER.ppp"
-    echo "                            else it will use CANDIAGBUILDDIR/PLATFORM/make.template.COMPILER"
+    echo "                            Ex: -m ppp, will cause $(basename $0) to look for CANDIAG/BUILDDIR/PLATFORM/PLATFORM_NAME/make.template.COMPILER.ppp"
+    echo "                            else it will use CANDIAGBUILDDIR/PLATFORM/PLATFORM_NAME/make.template.COMPILER"
     echo " SRC_FILE                 : Fortran source file"
     echo ""
     echo ""
     echo "Examples:"
     echo ""
-    echo ' compile a single precision executable, test, from test.F using the intel compiler'
-    echo '  and linking against the CanDIAG library contained at $CCRNSRC/CanESM/CanDIAG/build/lib32'
-    echo '  AND the NCAR graphics library installed on ppp. Where the flags are pulled from'
-    echo '  $CCRNSRC/CanESM/CanDIAG/build/PLATFORM/eccc-xc50/make.template.intel.ppp'
-    echo ""
-    echo "      make-diag-pgm -s -N -c intel -p eccc-xc50 -m ppp test.F"
-    echo ""
-    echo ' compile a double precision executable, test, from test.F, using the default platform (eccc-xc50) and compiler (intel)'
-    echo '  combination, linking against the CanDIAG library under /path/to/user/CanESM5/CanDIAG/build/lib64 where'
-    echo '  the flags are pulled from /path/to/user/CanESM5/CanDIAG/build/PLATFORM/eccc-xc50/make.template.intel'
-    echo ""
-    echo "      make-diag-pgm -d -l /path/to/user/CanESM5/CanDIAG/build test.F"
-    echo ""
-    echo ' compile a double precision executable, myexe, from test.F, using the default platform (eccc-xc50) and compiler (intel)'
-    echo '  combination, linking against the CanDIAG library under $CCRNSRC/CanESM/CanDIAG/build/lib64 where'
-    echo '  the flags are pulled from $CCRNSRC/CanESM/CanDIAG/build/PLATFORM/eccc-xc50/make.template.intel'
+    echo ' compile a double precision executable, myexe, from test.F, using the default platform (eccc-u2) and compiler (intel)'
+    echo '  combination, linking against the CanDIAG library under ${CANDIAG_REF_PATH}/build/lib64 where'
+    echo '  the flags are pulled from $CANDIAG_REF_PATH/build/PLATFORM/eccc-u2/make.template.intel'
     echo ""
     echo "      make-diag-pgm -o myexe test.F"
     echo ""
+    echo "  or to create an executable named test"
+    echo ""
+    echo "      make-diag-pgm test.F"
+    echo ""
+    echo ' compile a single precision executable, test, from test.F using the eccc-u2 platforms intel compiler template'
+    echo '  and linking against the default CanDIAG library contained at ${CANDIAG_REF_PATH}/build/lib32.'
+    echo '  Where the flags are pulled from $CANDIAG_REF_PATH/build/PLATFORM/eccc-u2/make.template.intel'
+    echo ""
+    echo "      make-diag-pgm -p eccc-u2 -c intel -s test.F"
+    echo ""
+    echo ' compile a double precision executable, test, from test.F, using the default platform (eccc-u2) and compiler (intel)'
+    echo '  combination, linking against the CanDIAG library under /path/to/user/CanESM5/CanDIAG/build/lib64 where'
+    echo '  the flags are pulled from /path/to/user/CanESM5/CanDIAG/build/PLATFORM/eccc-u2/make.template.intel'
+    echo ""
+    echo "      make-diag-pgm -d -l /path/to/user/CanESM5/CanDIAG/build test.F"
+    echo ""
+    echo ' compile a single precision executalble, test, from test.F, special-platform/special-machine intel compilation flags'
+    echo '   linking against CanDIAG library under /path/to/user/CanESM5/CanDIAG/build/lib64 where'
+    echo '   the flags would be pulled from /path/to/user/CanESM5/CanDIAG/build/PLATFORM/special-platform/make.template.intel.special-machine'
+    echo ""
+    echo "      make-diag-pgm -l /path/to/user/CanESM5/CanDIAG/build -p special-platform -m special-machine test.F"
     echo ""
 }
 
@@ -141,13 +149,18 @@ fi
 # consistency/error checks
 #--- candiag build directory
 if ! (( user_defined_build_dir == 1 )); then
-    # trying to use directory under $CCRNSRC, check that the variable is defined
-    if [[ -z $CCRNSRC ]]; then
-        bail 'No CanDIAG build directory was given, but $CCRNSRC is not defined! Source a runs environment or point to the build directory with -l'
+    # trying to use $CANDIAG_REF_PATH, check that the variable is defined
+    if [[ -z $CANDIAG_REF_PATH ]]; then
+        bail 'No CanDIAG build directory was given, but $CANDIAG_REF_PATH is not defined! Either load a proper environemnt or point to one with -l'
     fi
 fi
 if ! [[ -d $candiag_build_dir ]]; then
-    bail "The defined CanDIAG build directory, ${CCRNSRC}/CanESM/CanDIAG/build, doesn't exist!"
+    bail "The defined CanDIAG build directory, $candiag_build_dir, doesn't exist!"
+fi
+
+#-- link_in_ncar_graphics is not yet supported on U2
+if [[ $link_in_ncar_graphics == "yes" ]]; then
+    bail 'Linking against ncar graphics library is not yet supported on U2!'
 fi
 
 #--- check that the given source file exists
@@ -171,7 +184,7 @@ fi
 make_template_file=${platform_config_dir}/make.template.${compiler}
 [[ -n $machine ]] && make_template_file=${make_template_file}.${machine}
 if ! [[ -e $make_template_file ]]; then
-    bail "There is not a make template file for the desired platform, compiler, and machine(if applicable) combination! See $(basename $0)"
+    bail "There is not a make template file for the desired platform/compiler and machine (if applicable) combination! See $(basename $0) -h"
 fi
 
 #==============
