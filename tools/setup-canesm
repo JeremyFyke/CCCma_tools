@@ -5,7 +5,7 @@ set -e
 #~~~~~~~~~~~
 SETUP_SCRIPT_NAME=$(basename $0)
 function usage(){
-    echo "$SETUP_SCRIPT_NAME: runid=abc123 ver=develop_canesm config=ESM [repo=CANESM_SRC_REPO]"
+    echo "$SETUP_SCRIPT_NAME: runid=abc123 ver=my-version config=ESM [repo=CANESM_SRC_REPO]"
     echo ""
     echo "      runid       : represents the unique identifier for the desired run - MUST BE UNIQUE. Don't re-use runids"
     echo "                      unless the new run is meant to REPLACE the previous one and was ran with the current account"
