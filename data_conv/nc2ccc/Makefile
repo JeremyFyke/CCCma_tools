@@ -15,7 +15,7 @@ INCLUDEFLAGS_UDUNITS = -I/home/scrd102/cccma_libs/udunits-1.12.11/include
 # Linking Flags 
 LDFLAGS_NETCDF = $(shell nf-config --flibs)
 LDFLAGS_UDUNITS = -L/home/scrd102/cccma_libs/udunits-1.12.11/lib -ludunits
-CANDIAG_LIB = /home/scrd102/canesm_libs/cccma/v5.1.0-0.0.9/CanESM_source_link/CanDIAG/build/lib32/libcandiag.a
+CANDIAG_LIB = /home/scrd102/canesm_libs/cccma/v5.1.0-0.0.10/CanESM_source_link/CanDIAG/build/lib32/libcandiag.a
 
 FFLAGS = $(FFLAGS_STATIC) $(FFLAGS_DEBUG)
 NC2CCC_SRC = $(shell ls *.f)
