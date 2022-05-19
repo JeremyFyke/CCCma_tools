@@ -7,7 +7,7 @@ c***********************************************************************
 
       !----- input -----
       character(*), intent(in) :: str     ! Information string to print on error
-      integer, intent(in) :: status       ! return code from nf_* call
+      integer*4, intent(in) :: status       ! return code from nf_* call
       integer, intent(in) :: fileid       ! netCDF file id from last nf_* call
 
       !----- local -----

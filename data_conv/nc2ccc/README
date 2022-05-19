@@ -1,0 +1,32 @@
+In May, 2022 Clint Seinen spent some time to get nc2ccc to compile 
+on the U2 platforms. To do so, the following had to be done:
+
+- version 1.12.10 of unidata's UDNITS library needed to be downloaded and built
+    (see the 'build-udnits' script). After downloading the code, it needs to be
+    ran above the `src` directory and will "installed" in that directory.
+        - On U2, this has been done here:
+            - /home/scrd102/cccma_libs/udunits-1.12.11
+        - Link to udunits page:
+            - https://www.unidata.ucar.edu/software/udunits/
+        - version 1.12.10 is needed because its (currently) the latest version
+              with a Fortran API
+
+- a fake default value of 'ccrnsrc' in 'misc_param.f' needed to be set - the value doesn't matter
+    as its not used (see below)
+
+- the path to 'udunits.dat' (under the installed udunits directory) was set in 'misc_params.f'
+
+- code the pulls the environment variables CCRNSRC and UDUNITS_DATA was commented out in nc2ccc_main.F
+    to stop them from overwritting the default values mentioned aboved
+
+- PTR_KIND (in ud_time.F) needed to be set to 8 to reflect that the udunits library was built on a 
+    64bit machine. As it would result in a segfault (noting that nc2ccc is compiled with default 32bit reals/integers)
+        - its possible this wouldn't be needed if different flags were used in the building of udunits
+
+- nc_handle_err.f had its status integer kind changed to explicitly match that in the calling code
+
+It should be noted that to get nc2ccc to nominally work, it needed to be compiled with 32bit flags (affecting
+    the default reals/integers)
+
+Also, it is possible that there may still be problems with this version - users who actually use
+nc2ccc (not Clint Seinen) should verify the results and troubleshoot any apparent errors
