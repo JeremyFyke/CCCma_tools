@@ -24,9 +24,16 @@ on the U2 platforms. To do so, the following had to be done:
         - its possible this wouldn't be needed if different flags were used in the building of udunits
 
 - nc_handle_err.f had its status integer kind changed to explicitly match that in the calling code
+    - this _might_ not be necessary now that its being compiled with default 32bit real/integers
 
-It should be noted that to get nc2ccc to nominally work, it needed to be compiled with 32bit flags (affecting
-    the default reals/integers)
+Notes:
+    - NETCDF LIBRARIES ARE REQUIRED - this should be available in the compilation environments under
+        the PLATFORM link. This is also likely needed to get the compiler
+    - to get nc2ccc to nominally work, it needed to be compiled with 32bit flags (affecting
+        the default reals/integers)
+    - matching precision is a rat's nest here - be warned if you try to use different precisions
+    - it is possible that there may still be problems with this version - users who actually use
+        nc2ccc (not Clint Seinen) should verify the results and troubleshoot any apparent errors
+    - note that this implementation didn't utilize the single *.c source file here 
 
-Also, it is possible that there may still be problems with this version - users who actually use
-nc2ccc (not Clint Seinen) should verify the results and troubleshoot any apparent errors
+
