@@ -6,7 +6,7 @@
 
 c This may need to be redefined as either "4" or "8" on different machines
 #ifndef PTR_KIND
-#  define PTR_KIND 4
+#  define PTR_KIND 8
 #endif
 
       logical :: ud_init = .false.
@@ -75,6 +75,7 @@ c***********************************************************************
         !--- number of days in each month
         integer, save, dimension(12) :: dpm_360 =
      &  (/ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30 /)
+
 
         if (.not.ud_init) then
 !--- Initialize udunits
