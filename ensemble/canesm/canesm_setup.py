@@ -206,22 +206,30 @@ class CanESMsetup:
         with RemoteFile(os.path.join(src_dir, file), self.machine, self.user, self.gateway_conn, mode='w') as f:
             f.write(processor(file_contents).process(settings))
 
-    def _clone_code(self, srclnk: str = None):
+    def _run_setup_command(self, link_source: bool = False, source_to_link_against: str = None):
         """
         Use the setup-canesm script on the remote machine to download the code from the gitlab repository
         """
-        if self.ver == '' or self.config == '' or self.runid == '':
-            raise ValueError('version, config and runid must be specified before running')
+        if self.config == '' or self.runid == '':
+            raise ValueError('config and runid must be specified before running')
+        setup_exec = self.get_setup_canesm_exec()
 
-        setup_str = self.get_setup_canesm_exec()
-        clone_str = f"{setup_str} ver={self.ver} config={self.config} runid={self.runid} repo={self.repo}"
-        clone_str = self._add_flags(clone_str)
-        if srclnk is not None:
-            raise NotImplementedError("Setting up from a base run is not yet supported!") 
-            #clone_str += ' srclnk=' + srclnk
+        # construct setup command depending on if we are linking or not
+        if link_source:
+            if source_to_link_against is None:
+                raise ValueError('a repo to link against must be provided if link_source is True')
+            else:
+                setup_command = f"{setup_exec} config={self.config} runid={self.runid} fetch_method=link repo={source_to_link_against}"
+        else:
+            if self.ver == '':
+                raise ValueError('when setting up a fresh run, version is required!')
+            setup_command = f"{setup_exec} ver={self.ver} config={self.config} runid={self.runid} repo={self.repo}"
+
+        # add additional flags if necessary
+        setup_command = self._add_flags(setup_command)
 
         try:
-            self.run_command(clone_str, setup_run_env=False, run_directory = os.path.dirname(self.run_directory))
+            self.run_command(setup_command, setup_run_env=False, run_directory = os.path.dirname(self.run_directory))
         except RemoteError as e:
             # strict checking error can fail here on older versions of CanESM5 if the linked code has been changed
             if '*** STRICT CHECKING ERROR ***' in str(e):
@@ -330,46 +338,27 @@ class CanESMsetup:
         config_tool = "config-canesm"
         self.run_command(f'{config_tool}')
 
-    def _add_flags(self, clone_str):
+    def _add_flags(self, setup_command):
         """
         Add additional parameters to the setup-canesm script call
 
         Parameters
         ----------
-        clone_str :
+        setup_command :
             setup-canesm string that the flags will be added to
         """
         if self.setup_flags is not None:
-            clone_str += ' ' + self.setup_flags
-        return clone_str
-
-    @wrap_canesm_remotefail
-    def _setup_from_base(self, base_directory: str):
-        """
-        Use code from the `base_directory` instead of cloning from gitlab.
-
-        Parameters
-        ----------
-        base_directory :
-            directory where the base_job is ran from
-        """
-
-        # get the source link from the base job
-        with Connection(self.machine, user=self.user, gateway=Connection(self.gateway_conn, user=self.user)) as c:
-            try:
-                result = c.run('ls -l ' + base_directory + '/CanESM_source_link')
-                srclnk = os.path.dirname(result.stdout.split(' ')[-1].strip())  # get the link and strip 'CanESM'
-            except UnexpectedExit:
-                raise FileNotFoundError('base_job could not be found')
-
-        self._clone_code(srclnk=srclnk)
+            setup_command += ' ' + self.setup_flags
+        return setup_command
 
     def _compile(self, compile_opts: str = ''):
         """
         Compile the code
         """
+        compile_command=f'compile-canesm.sh {compile_opts}'
+
         self.logger.info(f'{self.runid} : compiling...')
-        self.run_command(f'compile-canesm.sh')
+        self.run_command(compile_command)
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
         if link:
@@ -503,10 +492,10 @@ class CanESMsetup:
 
         # clone the code
         if clean_setup: 
-            self._clone_code()
+            self._run_setup_command()
         else: 
-            raise NotImplementedError("Setting up from a base member is not supported yet")
-            #self._setup_from_base(base_directory)
+            base_run_source = os.path.join("$HOME",base_directory,"CanESM_source_link")
+            self._run_setup_command(link_source=True, source_to_link_against=base_run_source)
 
         # save the readme file
         #self._setup_readme()
@@ -533,9 +522,6 @@ class CanESMsetup:
                 need_compilation = True
                 # compile in "local" temporary directory to keep isolated build directories
                 compile_opts += " -l"
-                if not base_member:
-                    # we need to clean the link to the executables directory from the base directory
-                    self.run_command(f'rm -f {os.path.join(self.ccrnsrc,"executables")}')
         else:
             need_compilation = True
 
