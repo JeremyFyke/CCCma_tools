@@ -93,8 +93,10 @@ function parse_arguments(){
 
         # tell user that the version argument will be ignored to respect the version in the source repo
         if [[ ! -z $canesm_ver ]]; then
-            echo "for fetch_method=link|copy, the version in the source repo, $canesm_repo, will be used!"
+            echo ""
+            echo "for fetch_method=link|copy, the version in the source repo will be used!"
             echo "  Ignoring ver=$canesm_ver.."
+            echo ""
         fi
     fi
     return 0
