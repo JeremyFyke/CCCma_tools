@@ -118,7 +118,7 @@ function fetch_canesm_repo(){
         git clone --recursive $canesm_repo $temp_canesm_source_location
         (cd $temp_canesm_source_location; git checkout --recurse-submodules $canesm_ver; git submodule update --recursive --init --checkout)
     else
-        cp -r $canesm_repo $temp_canesm_source_location
+        cp -r ${canesm_repo}/ $temp_canesm_source_location
     fi
     return 0
 }
