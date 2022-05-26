@@ -428,7 +428,7 @@ class CanESMsetup:
 
     @wrap_canesm_remotefail
     def run_command(self, command: str, setup_run_env: bool = True, run_directory: str = None, hide: bool = False,
-                        start_up_command: str = 'source ~/.profile > /dev/null 2>&1; '):
+                        start_up_command: str = 'source ~/.profile > /dev/null 2>&1;'):
         """
         runs a command on the remote maching from the :py:attr:`run_directory`
 
@@ -448,12 +448,14 @@ class CanESMsetup:
         if run_directory is None:
             run_directory = self.run_directory
 
+        # construction command
+        if setup_run_env:
+            command = f'{start_up_command} . env_setup_file && {command}'
+        else:
+            command = f'{start_up_command} {command}'
+
         with Connection(self.machine, user=self.user, gateway=Connection(self.gateway_conn, user=self.user)) as c:
             with c.cd(run_directory):
-                if setup_run_env:
-                    command = f'{start_up_command} . env_setup_file && {command}'
-                else:
-                    command = f'{start_up_command} {command}'
                 result = c.run(command, watchers=self.responders, hide=hide)
         return result
 
@@ -464,8 +466,9 @@ class CanESMsetup:
         """
         setup_exec_name     = "setup-canesm"
         user_exec           = None
-        remote_exec_search_output = self.run_command(f'source ~/.profile; which {setup_exec_name} || :', # avoid non-zero exit status
-                                        setup_run_env=False).stdout
+        remote_exec_search_output = self.run_command(f'which {setup_exec_name} || :', # avoid non-zero exit status
+                                        setup_run_env=False,
+                                        run_directory="$HOME").stdout
         for line in remote_exec_search_output.split('\n'):
             if re.match(f'\S*/{setup_exec_name}', line):
                 user_exec = line
