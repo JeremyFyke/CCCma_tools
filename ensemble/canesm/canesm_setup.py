@@ -356,9 +356,37 @@ class CanESMsetup:
         Compile the code
         """
         compile_command=f'compile-canesm.sh {compile_opts}'
-
         self.logger.info(f'{self.runid} : compiling...')
         self.run_command(compile_command)
+
+    def _link_exec_to_base_run(self, base_directory : str,
+                                exec_storage_dir_variable : str = "EXEC_STORAGE_DIR",
+                                shell_config_var_file : str = "config/canesm-shell-params.sh"):
+        """
+            Instead of compiling, create a link to the executable
+            storage directory of the base run
+
+            Notes:
+                - run_command runs the remote command in the run directory,
+                    which is why we don't need to construct a full path to the current member's config var file
+                - to stop annoying additiona output from the grep command, we need to make a null start_up_command
+                    and force it to avoid setting up the run environment
+        """
+        # construct path to base member config file
+        base_member_shell_config_var_file       = os.path.join(base_directory,shell_config_var_file)
+
+        # first extract the storage directory from the shell params file
+        grep_command = f"grep -Po --color=never '(?<={exec_storage_dir_variable}\=).*'"
+        base_member_exec_storage_dir    = self.run_command(f"{grep_command} {base_member_shell_config_var_file}",
+                                                            start_up_command = "",
+                                                            setup_run_env = False,
+                                                            hide = True).stdout.strip()
+        current_member_exec_storage_dir = self.run_command(f"{grep_command} {shell_config_var_file}",
+                                                            start_up_command = "",
+                                                            setup_run_env = False,
+                                                            hide = True).stdout.strip()
+        # link dirs
+        self.run_command(f"ln -s {base_member_exec_storage_dir} {current_member_exec_storage_dir}")
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
         if link:
@@ -474,12 +502,19 @@ class CanESMsetup:
             Optional run directory of the base job that the code will be shared from. 
             Must be provided if share_source_code is true and this setup isn't the base
             member
+
         """
 
-        self.logger.info(f'{self.runid}: setting up {self.runid} ...')
+        self.logger.info(f'{self.runid}: setting up {self.runid}...')
         if share_source_code and not base_member:
             if base_directory is None:
                 raise ValueError('Source code sharing requested but no base_directory given!')
+            else:
+                # need to add $HOME to this so we can reference the path to the source
+                #   in the remote commands, which assume their ran in self.run_directory
+                #   (which is assumed to be a relative path from HOME... [PS: this assumption
+                #   should be refactored out])
+                path_to_base_run = os.path.join("$HOME", base_directory)
 
         # determine how the run will be setup
         if share_source_code:
@@ -494,7 +529,7 @@ class CanESMsetup:
         if clean_setup: 
             self._run_setup_command()
         else: 
-            base_run_source = os.path.join("$HOME",base_directory,"CanESM_source_link")
+            base_run_source = os.path.join(path_to_base_run,"CanESM_source_link")
             self._run_setup_command(link_source=True, source_to_link_against=base_run_source)
 
         # save the readme file
@@ -516,10 +551,10 @@ class CanESMsetup:
                 if base_member:
                     need_compilation = True
                 else:
-                    output = f'{self.runid} : using executables from {base_directory} instead of compiling...'
-                    print(output)
-                    self.logger.info(output)
                     need_compilation = False
+                    output = f'{self.runid} : using executables from {base_directory} instead of compiling...'
+                    self.logger.info(output)
+                    print(output)
             else:
                 need_compilation = True
                 # compile in "local" temporary directory to keep isolated build directories
@@ -527,9 +562,10 @@ class CanESMsetup:
         else:
             need_compilation = True
 
-        # build if needed
         if need_compilation:
             self._compile(compile_opts = compile_opts)
+        else:
+            self._link_exec_to_base_run(base_directory = path_to_base_run)
 
         # save restart files to backend
         self._save_restart_files()
