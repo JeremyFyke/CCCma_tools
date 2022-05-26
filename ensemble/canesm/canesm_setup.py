@@ -516,7 +516,9 @@ class CanESMsetup:
                 if base_member:
                     need_compilation = True
                 else:
-                    self.logger.info(f'{self.runid} : using executables from {base_directory} instead of compiling...')
+                    output = f'{self.runid} : using executables from {base_directory} instead of compiling...'
+                    print(output)
+                    self.logger.info(output)
                     need_compilation = False
             else:
                 need_compilation = True
