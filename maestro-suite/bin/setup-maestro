@@ -2,7 +2,6 @@
 set -e
 #   Simple setup script for the maestro sequencer to be used as part of the given run
 #   
-#   TODO: consider just using the maestro source repo for this, instead of linking the files in
 #   TODO: make a proper interface for this tool and make the SEQUENCING_STRG_DIR optional
 #~~~~~~~~~~~~~~
 # Define Usage
@@ -47,6 +46,9 @@ fi
 #~~~~~~~~~~~~~~~~~
 # Setup Directory
 #~~~~~~~~~~~~~~~~~
+# Note that the resources directory is copied in to better support
+#   ensembles who share source as its possible that they might want to
+#   populate these files differently.
 if ! [[ -d $temp_sequencing_file_dir ]]; then
     mkdir $temp_sequencing_file_dir
 fi
@@ -57,9 +59,9 @@ mkdir hub logs stats listings
 ln -s $temp_sequencing_file_dir sequencing
 ln -s ${maestro_source_dir}/modules .
 ln -s ${maestro_source_dir}/modules/canesm EntryModule
-ln -s ${maestro_source_dir}/resources .
 ln -s ${maestro_source_dir}/defaults .
 cp ${maestro_source_dir}/experiment.cfg .
+cp -r ${maestro_source_dir}/resources .
 makelinks -f --experiment=${runid}
 
 # Add SEQ_EXP_HOME to the given environment file
