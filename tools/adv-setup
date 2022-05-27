@@ -16,7 +16,7 @@ function process_setup_params(){
     [[ -z $canesm_config               ]]   && { echo "canesm-setup: canesm_config is required from parent script!"; return 1;}
     [[ -z $canesm_runid                ]]   && { echo "canesm-setup: canesm_runid is required from parent script!"; return 1;}
     [[ -z $temp_canesm_clone_location  ]]   && { echo "canesm-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
-    [[ -z $fetch_method                ]]   && { echo "canesm-setup: fetch_method is required from parent script!"; return 1;}
+    [[ -z $fetch_method                ]]   && fetch_method="clone"   # apply default in-case older 'setup-canesm' was used for this version
 
     # Confirm that the given runid conforms to known restrictions
     if [[ ! "$canesm_runid" =~ ^[a-z0-9.-]+$ ]]; then
