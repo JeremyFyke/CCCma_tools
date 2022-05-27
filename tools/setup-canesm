@@ -5,19 +5,30 @@ set -e
 #~~~~~~~~~~~
 SETUP_SCRIPT_NAME=$(basename $0)
 function usage(){
-    echo "$SETUP_SCRIPT_NAME: runid=abc123 ver=my-version config=ESM [repo=CANESM_SRC_REPO]"
+    echo "$SETUP_SCRIPT_NAME: runid=abc123 ver=my-version config=ESM [repo=CANESM_SRC_REPO] [fetch_method=clone|link|copy]"
     echo ""
-    echo "      runid       : represents the unique identifier for the desired run - MUST BE UNIQUE. Don't re-use runids"
-    echo "                      unless the new run is meant to REPLACE the previous one and was ran with the current account"
-    echo "      ver         : defines the commit/branch/tag to use to setup the run"
-    echo "      config      : defines the high level model configuration - currently accepts one of AMIP/OMIP/ESM"
-    echo "      repo        : defines the location of the CanESM git repo"
-    echo "                      (defaults to git@gitlab.science.gc.ca:CanESM/CanESM5.git)"
+    echo "      runid           : represents the unique identifier for the desired run - MUST BE UNIQUE. Don't re-use runids"
+    echo "                          unless the new run is meant to REPLACE the previous one and was ran with the current account."
+    echo ""
+    echo "      ver             : defines the commit/branch/tag to use to setup the run."
+    echo "                          Note that this argument is ignored if 'fetch_method' is set to copy or link so the"
+    echo "                          version of the source repo is respected."
+    echo ""
+    echo "      config          : defines the high level model configuration - currently accepts one of AMIP/OMIP/ESM."
+    echo ""
+    echo "      repo            : defines the location of the CanESM git repo - can be a path to an on-disk repo or"
+    echo "                          git-url (see fetch_method). Defaults to git@gitlab.science.gc.ca:CanESM/CanESM5.git."
+    echo ""
+    echo "      fetch_method    : defines how the source repo will be retrieved - currently accepts one of clone/link/copy."
+    echo "                          Note that using 'clone' with repo= pointing to an on-disk repo is not currently supported."
+    echo "                          Defaults to clone."
+
 }
 
 function parse_arguments(){
     # Define defaults
     canesm_repo="git@gitlab.science.gc.ca:CanESM/CanESM5.git"
+    fetch_method="clone"
 
     # Flags
     while getopts h opt; do
@@ -39,29 +50,81 @@ function parse_arguments(){
                     ver)            canesm_ver="$val"       ;;
                     config)         canesm_config="$val"    ;;
                     repo)           canesm_repo="$val"      ;;
+                    fetch_method)   fetch_method="$val"     ;;
                     *)              echo "Invalid command line arg ---> $arg <---"; exit 1 ;;
                 esac ;;
               *) echo "Invalid command line arg ---> $arg <---"; exit 1 ;;
         esac
     done
-    SETUP_ARGS="runid=$canesm_runid ver=$canesm_ver config=$canesm_config repo=$canesm_repo"
+    SETUP_ARGS="runid=$canesm_runid ver=$canesm_ver config=$canesm_config repo=$canesm_repo fetch_method=$fetch_method"
 
     # Check that we got the required args
     [[ -z $canesm_runid ]]  && { echo "runid is a required argument! See '$(basename $0) -h'"; exit 1;}
-    [[ -z $canesm_ver ]]    && { echo "ver is a required argument! See '$(basename $0) -h'"; exit 1;}
     [[ -z $canesm_config ]] && { echo "config is a required argument! See '$(basename $0) -h'"; exit 1;}
+
+    # make sure that the rest of the options make sense/will work
+    if ! [[ $fetch_method =~ ^(clone|link|copy)$ ]]; then
+        echo "fetch_method must be one of clone, link, or copy! See '$(basename $0) -h'"
+        exit 1
+    fi
+
+    if [[ $fetch_method == "clone" ]]; then
+        # we need a version if cloning
+        [[ -z $canesm_ver ]] && { echo "ver is a required argument when cloning from the source repo! See '$(basename $0) -h'"; exit 1;}
+
+        # due to problems with recursive cloning of on-disk super repo, we don't currently support this fetch method
+        #   if an on-disk repo is provided
+        if ! is_git_url $canesm_repo; then
+            echo "cloning from an on-disk repo is not currently supported! Either use fetch_method=copy or fetch_method=link"
+            exit 1
+        fi
+    else
+        # make sure we didn't get a git url for the repo, and make sure the directory exists if one was given
+        if is_git_url $canesm_repo; then
+            echo "fetch_method=link|copy requires that repo= points to an ON-DISK repo! Either use fetch_method=clone or"
+            echo "  point to an on-disk repo"
+            exit 1
+        else
+            if [[ ! -e $canesm_repo ]]; then
+                echo "$canesm_repo doesn't exist!"
+                exit 1
+            fi
+        fi
+
+        # tell user that the version argument will be ignored to respect the version in the source repo
+        if [[ ! -z $canesm_ver ]]; then
+            echo ""
+            echo "for fetch_method=link|copy, the version in the source repo will be used!"
+            echo "  Ignoring ver=$canesm_ver.."
+            echo ""
+        fi
+    fi
     return 0
 }
 
-function get_canesm_repo(){  
-    temp_canesm_clone_location=tmp_${canesm_runid}_canesm_clone_$$
-    git clone --recursive $canesm_repo $temp_canesm_clone_location
-    (cd $temp_canesm_clone_location; git checkout --recurse-submodules $canesm_ver; git submodule update --recursive --init --checkout)
+function is_git_url(){
+    repo_location=$1
+    if [[ $repo_location == *".git" ]]; then
+        exit_status=0
+    else
+        exit_status=1
+    fi
+    return $exit_status
+}
+
+function fetch_canesm_repo(){
+    temp_canesm_source_location=tmp_${canesm_runid}_canesm_clone_$$
+    if [[ $fetch_method == "clone" ]]; then
+        git clone --recursive $canesm_repo $temp_canesm_source_location
+        (cd $temp_canesm_source_location; git checkout --recurse-submodules $canesm_ver; git submodule update --recursive --init --checkout)
+    else
+        cp -r ${canesm_repo}/ $temp_canesm_source_location
+    fi
     return 0
 }
 
 function version_controlled_setup(){
-    source ${temp_canesm_clone_location}/CCCma_tools/tools/adv-setup
+    source ${temp_canesm_source_location}/CCCma_tools/tools/adv-setup
     return 0
 }
 
@@ -69,6 +132,10 @@ function version_controlled_setup(){
 # Main Program
 #~~~~~~~~~~~~~~
 parse_arguments $@
-get_canesm_repo
+if [[ $fetch_method == "link" ]]; then
+    temp_canesm_source_location=$canesm_repo
+else
+    fetch_canesm_repo
+fi
 version_controlled_setup
 

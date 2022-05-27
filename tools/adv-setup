@@ -13,9 +13,10 @@ default_compute_system_config_file="CONFIG/PLATFORM/eccc-u2/hall6.compute_system
 #~~~~~~~~~~~~~~~~~~
 function process_setup_params(){
     # check required variables
-    [[ -z $canesm_config               ]]   && { echo "canesm-maestro-setup: canesm_config is required from parent script!"; return 1;}
-    [[ -z $canesm_runid                ]]   && { echo "canesm-maestro-setup: canesm_runid is required from parent script!"; return 1;}
-    [[ -z $temp_canesm_clone_location  ]]   && { echo "canesm-maestro-setup: temp_canesm_clone_location from parent script!"; return 1;}
+    [[ -z $canesm_config               ]]   && { echo "canesm-setup: canesm_config is required from parent script!"; return 1;}
+    [[ -z $canesm_runid                ]]   && { echo "canesm-setup: canesm_runid is required from parent script!"; return 1;}
+    [[ -z $temp_canesm_source_location ]]   && { echo "canesm-setup: temp_canesm_source_location is required from parent script!"; return 1;}
+    [[ -z $fetch_method                ]]   && { echo "canesm-setup: fetch_method is required from parent script!"; return 1;}
 
     # Confirm that the given runid conforms to known restrictions
     if [[ ! "$canesm_runid" =~ ^[a-z0-9.-]+$ ]]; then
@@ -40,6 +41,7 @@ function setup_source_directories(){
         echo
         if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
             echo "ERROR: Cleanup or choose a new runid"
+            run_directories_already_exist=1
             exit 1
         else
             stamp=$(date "+%j%H%M%S"$$)
@@ -50,9 +52,13 @@ function setup_source_directories(){
     mkdir -p $source_repo_location
 
     # move temporary canesm clone and update git index
-    mv $temp_canesm_clone_location $canesm_source_dir
-    (cd $canesm_source_dir; git status > /dev/null 2>&1)   # repopulate the git index after moving the repo
-
+    if [[ $fetch_method == "link" ]]; then
+        temp_canesm_source_location=$(readlink -f $temp_canesm_source_location) # avoid linking to a link
+        ln -s $temp_canesm_source_location $canesm_source_dir
+    else
+        mv $temp_canesm_source_location $canesm_source_dir
+        (cd $canesm_source_dir; git status > /dev/null 2>&1)   # repopulate the git index after moving the repo
+    fi
     return 0
 }
 
@@ -98,7 +104,7 @@ function init_experiment_directory(){
     experiment_directory=$(pwd)/${canesm_runid}
     if [[ -d $experiment_directory ]]; then
         echo "$experiment_directory already exists! Clean it or choose a different runid."
-        experiment_directory_already_exists=1
+        run_directories_already_exist=1
         return 1
     fi
 
@@ -147,16 +153,15 @@ function on_exit(){
     # clean up function on error exit
     if (( $1 != 0 )); then
         echo "$(basename $0): ERROR OCCURRED IN THE SETUP"
-        [[ -d $temp_canesm_clone_location ]]    && rm -rf $temp_canesm_clone_location
-        [[ -d $temp_maestro_clone_location ]]   && rm -rf $temp_maestro_clone_location
+        if ! [[ $fetch_method == "link" ]]; then
+            [[ -d $temp_canesm_source_location ]] && rm -rf $temp_canesm_source_location
+        fi
 
         # if this was fresh experiment, clean the directory and stored source repos if 
         #   they exist
-        if ! (( experiment_directory_already_exists == 1 )); then
+        if ! (( run_directories_already_exist == 1 )); then
             [[ -d ${experiment_directory} ]] && rm -rf $experiment_directory
-            [[ -d ${canesm_source_dir} ]]    && rm -rf $canesm_source_dir
-            [[ -d ${maestro_source_dir} ]]   && rm -rf $maestro_source_dir 
-            [[ -d $source_repo_location ]]   && rm -rf $source_repo_location
+            [[ -d ${source_repo_location} ]] && rm -rf $source_repo_location
         fi
     fi
 }
@@ -169,6 +174,7 @@ process_setup_params
 setup_source_directories
 init_experiment_directory
 log_setup
+echo ""
 echo "Setup complete! Now:"
 echo ""
 echo "  cd ${canesm_runid}"
