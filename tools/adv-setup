@@ -15,7 +15,7 @@ function process_setup_params(){
     # check required variables
     [[ -z $canesm_config               ]]   && { echo "canesm-setup: canesm_config is required from parent script!"; return 1;}
     [[ -z $canesm_runid                ]]   && { echo "canesm-setup: canesm_runid is required from parent script!"; return 1;}
-    [[ -z $temp_canesm_source_location ]]   && { echo "canesm-setup: temp_canesm_source_location is required from parent script!"; return 1;}
+    [[ -z $temp_canesm_clone_location  ]]   && { echo "canesm-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
     [[ -z $fetch_method                ]]   && { echo "canesm-setup: fetch_method is required from parent script!"; return 1;}
 
     # Confirm that the given runid conforms to known restrictions
@@ -53,10 +53,10 @@ function setup_source_directories(){
 
     # move temporary canesm clone and update git index
     if [[ $fetch_method == "link" ]]; then
-        temp_canesm_source_location=$(readlink -f $temp_canesm_source_location) # avoid linking to a link
-        ln -s $temp_canesm_source_location $canesm_source_dir
+        temp_canesm_clone_location=$(readlink -f $temp_canesm_clone_location) # avoid linking to a link
+        ln -s $temp_canesm_clone_location $canesm_source_dir
     else
-        mv $temp_canesm_source_location $canesm_source_dir
+        mv $temp_canesm_clone_location $canesm_source_dir
         (cd $canesm_source_dir; git status > /dev/null 2>&1)   # repopulate the git index after moving the repo
     fi
     return 0
@@ -154,7 +154,7 @@ function on_exit(){
     if (( $1 != 0 )); then
         echo "$(basename $0): ERROR OCCURRED IN THE SETUP"
         if ! [[ $fetch_method == "link" ]]; then
-            [[ -d $temp_canesm_source_location ]] && rm -rf $temp_canesm_source_location
+            [[ -d $temp_canesm_clone_location ]] && rm -rf $temp_canesm_clone_location
         fi
 
         # if this was fresh experiment, clean the directory and stored source repos if 
