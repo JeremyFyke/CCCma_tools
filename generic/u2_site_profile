@@ -7,15 +7,15 @@ export CCCMA_CONDA_PATH=/home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0/bin
 export PYCMOR_DEPS="/home/scrd102/canesm_libs/pycmor_deps"
 
 # setup ORDENV environment
-export ORDENV_SITE_PROFILE=20220510
-export ORDENV_COMM_PROFILE=eccc/20220510
-export ORDENV_GROUP_PROFILE=eccc/cmc/1.9.8
-. /fs/ssm/main/env/ordenv-boot-20201118.sh > /dev/null 2>&1
+export ORDENV_SITE_PROFILE=20220603
+export ORDENV_COMM_PROFILE=eccc/20220620
+export ORDENV_GROUP_PROFILE=eccc/cmc/1.9.9
+. /fs/ssm/main/env/ordenv-boot-20220607.sh > /dev/null 2>&1
 
 # update environment to speed up short shell commands (from RPN-SI)
-export EC_ATOMIC_PROFILE_VERSION=1.20.0
+export EC_ATOMIC_PROFILE_VERSION=1.24.0
 . $ARMNLIB_SHARE/check_profile_1.1.0
-[ "$ORDENV_DIST" = "rhel" ] && export LD_PRELOAD=/lib64/libc.so.6 && export EC_LD_PREPEND=/lib64 && export LD_LIBRARY_PATH=$EC_LD_PREPEND:$LD_LIBRARY_PATH
+[ "$ORDENV_DIST" = "rhel" ] && export LD_PRELOAD=/lib64/libc.so.6 && export LD_LIBRARY_PATH=$SSMUSE_LD_PREPEND:$LD_LIBRARY_PATH
 
 # get default intel compiler, serial netcdf, hpcarchive, and maestro
 # Notes:
