@@ -57,10 +57,12 @@ def get_qstat_output(machine=None):
 
 def print_wide_status(Job_ID, Job_Name, Job_Owner, job_state, queue, nodect, walltime, walltime_used):
     # we only apply the field character limit to the output job_name as the other fields should be much less
-    print(f'{Job_ID:15s} {Job_Name:{field_character_limit}s} {Job_Owner:8s} {job_state:1s} {queue:15s} {nodect:4s} {walltime:10s} {walltime_used:10s}')
+    print(f'{Job_ID:20s} {Job_Name:{field_character_limit}s} {Job_Owner:8s} {job_state:5s} {queue:15s} {nodect:5s} {walltime:15s} {walltime_used:15s}')
 
 def pbs_q_query(user=None, machine=None):
     qstat_output = get_qstat_output(machine)
+    print("\n -------------- qstat wide -------------- ")
+    print_wide_status("JOB ID", "JOB NAME", "OWNER", "STATE", "QUEUE", "NODES", "REQ. WALLTIME", "USED WALLTIME")
     for job, job_info in qstat_output['Jobs'].items():
         job_vals = { "Job_ID" : job }
         for field in fields:

@@ -48,6 +48,13 @@ class CanESMsetup:
     >>> esm.tapeload = True
     >>> esm.setup_job()
     >>> esm.submit_job()
+
+    NOTE:
+        - the ensemble tool makes a bunch of sequencer/config system specific assumptions
+            (i.e. what tools are used to configure, compile, and launch the runs)
+          While we don't currently support multiple sequencers within the same version,
+          it would be good to think on how to keep things separate, so when the
+          sequencer is updated/changed, it is more obvious what to change.
     """
 
     def __init__(self, ver: str = '', config: str = '', runid: str = '', repo: str = '',

@@ -115,8 +115,8 @@ function is_git_url(){
 function fetch_canesm_repo(){
     temp_canesm_clone_location=tmp_${canesm_runid}_canesm_clone_$$
     if [[ $fetch_method == "clone" ]]; then
-        git clone --recursive $canesm_repo $temp_canesm_clone_location
-        (cd $temp_canesm_clone_location; git checkout --recurse-submodules $canesm_ver; git submodule update --recursive --init --checkout)
+        git clone $canesm_repo $temp_canesm_clone_location
+        (cd $temp_canesm_clone_location; git checkout $canesm_ver; git submodule update --recursive --init --checkout)
     else
         cp -r ${canesm_repo}/ $temp_canesm_clone_location
     fi
