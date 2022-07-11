@@ -23,6 +23,7 @@ CCRNSRC=/path/to/source/dirs ; export CCRNSRC
 HPFX_RUNLOG_DIR=/path/to/runlogs ; export HPFX_RUNLOG_DIR
 DIAGJOB_SFX=mydiag_suffix ; export DIAGJOB_SFX
 CANESM_CMIP=bool; export CANESM_CMIP
+PRODUCTION=0 ; export PRODUCTION
 CANESM_DFFSFX=mydiagff_suffix; export CANESM_DFFSFX
 CUSTOM_ENV_FILE=${WRK_DIR}/env_setup_file ; export CUSTOM_ENV_FILE
 
@@ -66,6 +67,14 @@ fi
 
 # prepend local database to the master database
 export DATAPATH_DB="$RUNID_ROOT/datapath_local.db:$DATAPATH_DB"
+
+if (( PRODUCTION == 0 )); then
+    # if this isn't a production run, add the user specific database file
+    USER_DATABASE="${RUNPATH_ROOT}/users/$(whoami)/datapath_local.db"
+
+    # we use clnstrng because when the ref env is used, RUNID_ROOT=RUNPATH_ROOT
+    export DATAPATH_DB=$(clnstrng ${DATAPATH_DB}:${USER_DATABASE} ':')
+fi
 
 # set TOPDOG=off by default
 export TOPDOG=off
