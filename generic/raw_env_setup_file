@@ -33,15 +33,6 @@ HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
 export HOSTID
 if [ -n "${HOSTID}" ] ; then
   case ${HOSTID} in
-         mom*) if [ -s "/fs/xc3lustre1/eccc/crd/." ] ; then
-                . $CCRNSRC/CanESM/CCCma_tools/generic/banting_linux_setup_profile
-               elif [ -s "/fs/xc4lustre1/eccc/crd/." ] ; then
-                . $CCRNSRC/CanESM/CCCma_tools/generic/daley_linux_setup_profile
-               fi                                                                                          ;;
-         xc3*) . $CCRNSRC/CanESM/CCCma_tools/generic/banting_linux_setup_profile ;;
-         xc4*) . $CCRNSRC/CanESM/CCCma_tools/generic/daley_linux_setup_profile ;;
-        hpcr3*|cs3*|ppp3*|eccc*-ppp3*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp3_linux_setup_profile ;;
-        hpcr4*|cs4*|ppp4*|eccc*-ppp4*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp4_linux_setup_profile ;;
         sc5*)   . $CCRNSRC/CanESM/CCCma_tools/generic/underhill_linux_setup_profile ;;
         sc6*)   . $CCRNSRC/CanESM/CCCma_tools/generic/robert_linux_setup_profile ;;
         hpcr5*|*ppp5*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp5_linux_setup_profile ;;
