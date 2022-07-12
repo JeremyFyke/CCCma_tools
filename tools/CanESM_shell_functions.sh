@@ -460,12 +460,12 @@ function update_nemo_counters(){
     nn_it000=$initial_timestep_counter
     nn_itend=$(( initial_timestep_counter + timesteps_between_start_stop - 1 )) # minus 1 to account for inclusion of first step
     if [[ $restart_freq == "set_to_total_step_count" ]]; then
-        nn_stock=$timesteps_between_start_stop
+        nn_stock=0  # "0" forced to touput at the end of the simulation
     else
         nn_stock=$restart_freq
     fi
     if [[ $output_freq == "set_to_total_step_count" ]]; then
-        nn_write=$timesteps_between_start_stop
+        nn_write=0
     else
         nn_write=$output_freq
     fi
