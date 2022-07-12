@@ -29,8 +29,9 @@ function process_setup_params(){
 
 function load_site_profile(){
     # load the site profile to determine storage locations
-    source ${temp_canesm_clone_location}/CCCma_toons/generic/${default_site_profile}
-    [[ -z $RUN_TEMP_FILES_STORAGE_DIR ]] && { echo "canesm-setup: failed to load RUN_TEMP_FILES_STORAGE_DIR from site profile!"; return 1 }
+    source ${temp_canesm_clone_location}/CCCma_tools/generic/${default_site_profile}
+    [[ -z $RUN_TEMP_FILES_STORAGE_DIR ]] && { echo "canesm-setup: failed to load RUN_TEMP_FILES_STORAGE_DIR from site profile!"; return 1 ;}
+    return 0
 }
 
 function setup_source_directories(){
