@@ -7,9 +7,11 @@
 months_gcm=${months_run} # defines how big the model chunk size was
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Check if we need to rebuild the initial restart files
+# Check if we need to rebuild the initial restart files 
+#   => No, Nicolas Lambert
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-if [[ $job_start_date == $run_start_date ]]; then
+#if [[ $job_start_date == $run_start_date ]]; then
+if [[ 1 == 2 ]]; then
     # need to rebuild the files from the initial restart
     #   TODO: assess if we need this anymore
     echo "Rebuilding ocean tiles from the initial restart"

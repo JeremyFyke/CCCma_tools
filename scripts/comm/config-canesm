@@ -280,6 +280,7 @@ function config_nemo_namelist_top(){
     local cn_trcrst_out
     cn_trcrst_in=${nemo_cn_trcrst_in:="restart_trc_in"}
     cn_trcrst_out=${nemo_cn_trcrst_out:="restart_trc"}
+    ## WARNING : ln_rsttr=always true when it is not the first_run_date (done in "update_nemo_counters")
     if [[ "$nemo_from_rest" == "on" ]]; then
         # starting from rest, NOT a restart
         ln_rsttr=.false.
@@ -327,6 +328,7 @@ function config_nemo_namelist(){
     jpnj=${nemo_jpnj}
     rn_rdt=${nemo_rn_rdt}
     cn_exp=${RUNID}
+    ## WARNING : ln_rstart=always true when it is not the first first_run_date (done in "update_nemo_counters")
     if [[ "$nemo_from_rest" == "on" ]]; then
         # starting from rest, NOT a restart
         ln_rstart=.false.
@@ -370,7 +372,7 @@ function config_nemo_namelist(){
 
     # Interannual forcing consideration
     if [[ $nemo_forcing == "bulk_iaf" ]]; then
-        mod_nl namelist_cfg sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_tdif sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1
+        mod_nl namelist_cfg sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_slp sn_tdif sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1
     fi
 
 }
@@ -414,19 +416,21 @@ function get_and_config_nemo_namelists(){
     # configure namelists
     #   - Add more configuration functions if necessary, or we can programatically call
     #     config* functions
-    if [[ " $namelists_to_extract " == *namelist_ref* ]]; then
+    #   - Here the namelist tag sould not have _ref or _cfg
+    if [[ " $namelists_to_extract " == *" namelist "* ]]; then
+        # note that special care to avoid flagging namelist_*
         config_nemo_namelist
     fi
-    if [[ "$namelists_to_extract" == *namelist_ice_ref* ]]; then
+    if [[ "$namelists_to_extract" == *namelist_ice* ]]; then
        config_nemo_namelist_ice
     fi
-    if [[ "$namelists_to_extract" == *namelist_top_ref* ]]; then
+    if [[ "$namelists_to_extract" == *namelist_top* ]]; then
         config_nemo_namelist_top
     fi
-    if [[ "$namelists_to_extract" == *namelist_cfc_ref* ]]; then
+    if [[ "$namelists_to_extract" == *namelist_cfc* ]]; then
         config_nemo_namelist_cfc
     fi
-    if [[ "$namelists_to_extract" == *namelist_pisces_ref* ]]; then
+    if [[ "$namelists_to_extract" == *namelist_pisces* ]]; then
         config_nemo_namelist_pisces
     fi
 }

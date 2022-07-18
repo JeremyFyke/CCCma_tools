@@ -410,6 +410,8 @@ function update_nemo_counters(){
                           stop_date) stop_date="$val";;         # YYYY-MM-DD
                       nemo_timestep) nemo_timestep="$val" ;;    # seconds
                       namelist_file) namelist_file="$val" ;;    # absolute path to namelist file
+                     run_start_date) run_start_date="$val";;    # optional - Start of the entire simulation
+                                                                #            ln_rstart force to .false. when start_date!=run_start_date (only if is_defined run_start_date)
                            ref_date) ref_date="$val";;          # optional - make step counters relative to this date
                              job_no) job_no="$val";;            # optional - job number
                        restart_freq) restart_freq="$val";;      # optional - frequency of restarts (iterations)
@@ -426,10 +428,10 @@ function update_nemo_counters(){
     is_defined $namelist_file   || bail "namelist_file variable is empty!"
 
     # set optional vars
-    ! is_defined $ref_date      && ref_date=$start_date                     # counters will be set from the very beginning of the calendar
-    ! is_defined $job_no        && job_no=1
-    ! is_defined $restart_freq  && restart_freq="set_to_total_step_count"   # make restart be output at final step count
-    ! is_defined $output_freq   && output_freq="set_to_total_step_count"    # output at final step count
+    ! is_defined $ref_date       && ref_date=$start_date                     # counters will be set from the very beginning of the calendar
+    ! is_defined $job_no         && job_no=1
+    ! is_defined $restart_freq   && restart_freq="set_to_total_step_count"   # make restart be output at final step count
+    ! is_defined $output_freq    && output_freq="set_to_total_step_count"    # output at final step count
 
     if ! [[ $nemo_timestep =~ ^[1-9]+[0-9]*$ ]]; then
         bail "nemo_timestep must be an integer with no leading zeros (in seconds)!"
@@ -470,10 +472,22 @@ function update_nemo_counters(){
         nn_write=$output_freq
     fi
     #-- get nemo start date by converting YYYY-MM-DD to YYYYMMDD
-    nn_date0=$(echo $start_date | sed "s/-//g")
-     
+    nn_date0=$(echo $ref_date | sed "s/-//g")
+    
+
+    #change ln_rstart to .false. when start_date!=run_start_date
+    # TODO : manage the TOP retart in the namelist
+    is_defined $run_start_date && \
+      if [[ $run_start_date == $start_date && $nemo_from_rest == 1 ]]; then
+        # starting from rest, NOT a restart
+        ln_rstart=.false.
+      else
+        # starting from restart
+        ln_rstart=.true.
+      fi
+
     # make namelist mods 
-    mod_nl $namelist_file nn_no nn_it000 nn_itend nn_stock nn_write nn_date0
+    mod_nl $namelist_file nn_no nn_it000 nn_itend nn_stock nn_write nn_date0 ln_rstart
 }
 
 function update_coupler_counters(){

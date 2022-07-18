@@ -10,15 +10,19 @@ nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Run the Physical diagnostics
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-tmp_phys_diag_dir=tmp_nemo_physical_diag_$$
-mkdir $tmp_phys_diag_dir
-(   cd $tmp_phys_diag_dir;                      \
-    source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_diag.sh )
+if [ $with_nemo_diag -eq 1 ]; then
+  tmp_phys_diag_dir=tmp_nemo_physical_diag_$$
+  mkdir $tmp_phys_diag_dir
+  (   cd $tmp_phys_diag_dir;                      \
+      source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_diag.sh )
+fi
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # Run the BGC diagnositcs
 #~~~~~~~~~~~~~~~~~~~~~~~~~
-tmp_bgc_diag_dir=tmp_nemo_bgc_diag_$$
-mkdir $tmp_bgc_diag_dir
-(   cd $tmp_bgc_diag_dir;                   \
-    source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_bgc_diag.sh )
+if [ $with_nemo_bgc_diag -eq 1 ]; then
+  tmp_bgc_diag_dir=tmp_nemo_bgc_diag_$$
+  mkdir $tmp_bgc_diag_dir
+  (   cd $tmp_bgc_diag_dir;                   \
+      source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_bgc_diag.sh )
+fi
