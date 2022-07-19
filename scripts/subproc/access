@@ -217,11 +217,11 @@ else
      # if files reside on the same file system and belong to the same user, make hard links
      if [ ! -d $file ] ; then
        echo "make hardlink to a single file"
-       ln $file $fn
+       ln -s $file $fn
      else
        echo "make hardlinks to all files in a directory"
        mkdir -p $fn
-       ln $file/* $fn/
+       ln -s $file/* $fn/
      fi
    else
      # otherwise, make a copy
