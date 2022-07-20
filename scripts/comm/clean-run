@@ -4,7 +4,7 @@
 #
 #   TODO: Add support for different platforms
 #   TODO: rationalize the split between the CCCma_tools/generic/ and
-#           CONFIG/PLATFORM/.
+#           CONFIG/PLATFORM/
 #   TODO: figure out a better place to store the maestro paths
 #~~~~~~~~~~~~~~~~~
 # Define defaults
@@ -81,6 +81,8 @@ function clean_run_temp_files(){
     local _machine
     local _maestro_temp_location
     local _remote_command
+    local _dir_doesnt_exist_status=66
+    local _remote_command_return_status
 
     # main temporary file space
     run_temp_file_storage_dir=${RUN_TEMP_FILES_STORAGE_DIR}/${RUNID}
@@ -95,8 +97,16 @@ function clean_run_temp_files(){
     for _machine in $MACHINES; do
         _maestro_temp_location=$(readlink -f ${maestro_link_definitions}/${_machine})
         echo "Attempting to clean ${_maestro_temp_location}/${RUNID} on ${_machine}"
-        _remote_command="[[ -d $_maestro_temp_location ]] && cd $_maestro_temp_location || { echo $_maestro_temp_location not exist on $_machine; exit 1;}; rm -rf $RUNID"
-        ssh ${_machine} "${_remote_command}"
+        _remote_command="[[ -d ${_maestro_temp_location}/${RUNID} ]] && cd $_maestro_temp_location || exit ${_dir_doesnt_exist_status}; rm -rf $RUNID"
+        ssh -o LogLevel=quiet ${_machine} "${_remote_command}" > /dev/null 2>&1 # supress output to avoid superfluous output
+        _remote_command_return_status=$?
+        if (( _remote_command_return_status == _dir_doesnt_exist_status )); then
+            echo "  ${_maestro_temp_location}/${RUNID} doesn't exist on ${_machine}"
+        elif (( _remote_command_return_status == 0 )); then
+            echo "  Cleaned"
+        else
+            echo "  Problem cleaning temporary files on ${_machine}"
+        fi
     done
 
     # maestro suites link
@@ -131,12 +141,26 @@ function clean_run_setup_directory(){
 function delete_machines_data_directory(){
     local _machine=$1
     local _remote_command
+    local _remote_command_return_status
+    local _runpath_dir_doesnt_exist_status=64
+    local _data_dir_doesnt_exist_status=65
+    echo "Attempting to clean \$RUNPATH_ROOT/users/$(whoami)/${RUNID} on ${_machine}"
     _remote_command="source $CCCMA_REF/env_setup_file;"
     _remote_command+=" user_runpath=\$RUNPATH_ROOT/users/$(whoami);"
-    _remote_command+=" [[ -d \$user_runpath ]] && cd \$user_runpath || { echo \$user_runpath does not exist on $_machine; exit 1;};"
-    _remote_command+=" [[ -d $RUNID ]] && chmod -R a+rw $RUNID || exit 0;"
+    _remote_command+=" [[ -d \$user_runpath ]] && cd \$user_runpath || exit ${_runpath_dir_doesnt_exist_status};"
+    _remote_command+=" [[ -d $RUNID ]] && chmod -R a+rw $RUNID || exit ${_data_dir_doesnt_exist_status};"
     _remote_command+=" rm -rf $RUNID"
-    ssh ${_machine} "$_remote_command"
+    ssh -o LogLevel=quiet ${_machine} "$_remote_command" > /dev/null 2>&1 # supress output to avoid superfluous output
+    _remote_command_return_status=$?
+    if (( _remote_command_return_status == _runpath_dir_doesnt_exist_status )); then
+        echo "  $(whoami)'s \$RUNPATH_ROOT user directory doesn't exist!"
+    elif (( _remote_command_return_status == _data_dir_doesnt_exist_status )); then
+        echo "  no $RUNID directory under \$RUNPATH_ROOT/users/$(whoami) on ${_machine}"
+    elif (( _remote_command_return_status == 0 )); then
+        echo "  Cleaned"
+    else
+        echo "  Problem cleaning data directories on ${_machine}!"
+    fi
 }
 
 #~~~~~~~~~~~~~~
