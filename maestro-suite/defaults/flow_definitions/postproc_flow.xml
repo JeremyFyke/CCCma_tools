@@ -3,6 +3,7 @@
     <SUBMITS sub_name="diagnostics_loop"/>
     <SUBMITS sub_name="wrap_up_loop"/>
     <SUBMITS sub_name="netcdf_concat"/>
+    <SUBMITS sub_name="agcm_plot" />
 
     <LOOP name="rebuild_loop">
         <DEPENDS_ON dep_name="/canesm/model/model_loop"
@@ -60,5 +61,17 @@
         <DEPENDS_ON dep_name="/canesm/model"/>
         <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop"/>
     </TASK>
+
+    <FAMILY name="agcm_plot">
+        <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop" />
+
+        <SUBMITS sub_name="agcm_pooling"/>
+        <TASK name="agcm_pooling">
+          <SUBMITS sub_name="agcm_plotmix"/>
+        </TASK>
+
+        <TASK name="agcm_plotmix"/>
+    </FAMILY>
+
 </MODULE>
 
