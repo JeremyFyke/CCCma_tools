@@ -327,9 +327,17 @@ def set_experiment_flow(module_directory: Path, defaults_directory: Path, config
 
     # configure the necessary flow files
     if config_settings['config'] == "AMIP":
-        trim_task_nodes(".*ocean.*", module_flow_files['postproc'])
+        # remove ESM ocean, and OMIP nodes
+        trim_nodes(".*ocean.*", module_flow_files['postproc'])
+        trim_nodes(".*omip.*", module_flow_files['postproc'])
     elif config_settings['config'] == "OMIP":
-        trim_task_nodes(".*agcm.*", module_flow_files['postproc'])
+        # remove ESM agcm, and AMIP nodes
+        trim_nodes(".*agcm.*", module_flow_files['postproc'])
+        trim_nodes(".*amip.*", module_flow_files['postproc'])
+    elif config_settings['config'] == "ESM":
+        # remove AMIP and OMIP nodes
+        trim_nodes(".*amip.*", module_flow_files['postproc'])
+        trim_nodes(".*omip.*", module_flow_files['postproc'])
     if config_settings['number_of_model_chunks'] != config_settings['number_of_postproc_chunks']:
         desired_dependency_relationship = int(config_settings['number_of_model_chunks'])/int(config_settings['number_of_postproc_chunks'])
         update_loop_dependencies(loop_name = 'rebuild_loop', dependency_target = "model_loop",
@@ -423,9 +431,9 @@ def update_loop_dependencies(loop_name : str, dependency_target : str, flow_file
     # write the updated flow file
     flow.write(flow_file)
 
-def trim_task_nodes(pattern : str, flow_file : Path):
+def trim_nodes(pattern : str, flow_file : Path):
     """
-        Given a task name pattern, find all matching tasks nodes from
+        Given a pattern, find all matching tasks/family nodes from
         the given flow file and removes them along with associated submits/depends
         on tags.
 
@@ -442,17 +450,20 @@ def trim_task_nodes(pattern : str, flow_file : Path):
             - we should never find more than 1 matching parent node for each node to trim,
                 but the check is present to make sure our assumptions are correct
             - we build list of nodes to remove in sublists depending on tags so we can make
-                sure we remove TASKS nodes last as they can contain DEPENDS_ON or SUBMIT nodes
+                sure we remove the DEPENDS_ON and SUBMIT nodes first, and then the TASKS and FAMILY
+                nodes, as the latter two can contain the former - and FAMILY nodes can contain TASKS
     """
     flow = ET.parse(flow_file)
     module_definition = flow.getroot()
 
     # define the map between tag types and their "name" attribute
-    node_tag2name_map = { "TASK"        : "name",
+    node_tag2name_map = { "FAMILY"      : "name",
+                          "TASK"        : "name",
                           "SUBMITS"     : "sub_name",
                           "DEPENDS_ON"  : "dep_name" }
 
-    nodes_to_remove = { "TASK"          : [],
+    nodes_to_remove = { "FAMILY"        : [],
+                        "TASK"          : [],
                         "SUBMITS"       : [],
                         "DEPENDS_ON"    : []}
 
@@ -467,7 +478,7 @@ def trim_task_nodes(pattern : str, flow_file : Path):
 
     # remove nodes in desired order if any were found
     ordered_nodes_to_remove = nodes_to_remove["DEPENDS_ON"] + nodes_to_remove["SUBMITS"]\
-                                    + nodes_to_remove["TASK"]
+                                    + nodes_to_remove["TASK"] + nodes_to_remove["FAMILY"]
     if ordered_nodes_to_remove:
         for node in ordered_nodes_to_remove:
             # find the parent node for the desired node
@@ -486,7 +497,7 @@ def trim_task_nodes(pattern : str, flow_file : Path):
         # write updated file
         flow.write(flow_file)
     else:
-        print(f"{flow_file} already trimmed of any tasks matching {pattern}")
+        print(f"no nodes matching {pattern} within {flow_file}")
 
 def parse_args():
     cli = argparse.ArgumentParser(description="configure the maestro sequencer")
