@@ -132,7 +132,6 @@ function config_agcm_modl_dat(){
     # determine the number of radiative forcing calls for the
     # radiative forcing scenario
     case $RF_SCENARIO in
-        SRESA1B|SRESA2|SRESB1) NRFP=1 ;;
                         2XCO2) NRFP=1 ;;
                       2X4XCO2) NRFP=2 ;;
                    4XCO2_GHAN) NRFP=2 ;;
@@ -166,7 +165,6 @@ function config_agcm_modl_dat(){
                     iyear           \
                     ilaun           \
                     nnode_a         \
-                    NRFP            \
                     delt            \
                     ksteps          \
                     isbeg           \
@@ -205,8 +203,7 @@ function config_agcm_RF_RTP(){
     local rf_scenario
     rf_scenario=$RF_SCENARIO
     mod_nl RF_RTP   rf_scenario \
-                    trop_idx \
-                    start_year_r >> ${mod_nl_log_file} 2>&1
+                    trop_idx >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_agcm_namelists(){
@@ -654,7 +651,7 @@ function set_simulation_time_vars(){
     [[ $run_stop_time  =~ ^[0-9]{1,4}$ ]] && run_stop_time="${run_stop_time}:12"
     [[ $run_segment_start_time =~ ^[0-9]{1,4}$ ]] && run_segment_start_time="${run_segment_start_time}:1"
     [[ $run_segment_stop_time  =~ ^[0-9]{1,4}$ ]] && run_segment_stop_time="${run_segment_stop_time}:12"
-    
+
     # split dates
     run_start_year=${run_start_time%:*}
     run_start_month=${run_start_time#*:}
