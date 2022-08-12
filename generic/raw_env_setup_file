@@ -23,6 +23,7 @@ CCRNSRC=/path/to/source/dirs ; export CCRNSRC
 HPFX_RUNLOG_DIR=/path/to/runlogs ; export HPFX_RUNLOG_DIR
 DIAGJOB_SFX=mydiag_suffix ; export DIAGJOB_SFX
 CANESM_CMIP=bool; export CANESM_CMIP
+PRODUCTION=0 ; export PRODUCTION
 CANESM_DFFSFX=mydiagff_suffix; export CANESM_DFFSFX
 CUSTOM_ENV_FILE=${WRK_DIR}/env_setup_file ; export CUSTOM_ENV_FILE
 
@@ -32,15 +33,6 @@ HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
 export HOSTID
 if [ -n "${HOSTID}" ] ; then
   case ${HOSTID} in
-         mom*) if [ -s "/fs/xc3lustre1/eccc/crd/." ] ; then
-                . $CCRNSRC/CanESM/CCCma_tools/generic/banting_linux_setup_profile
-               elif [ -s "/fs/xc4lustre1/eccc/crd/." ] ; then
-                . $CCRNSRC/CanESM/CCCma_tools/generic/daley_linux_setup_profile
-               fi                                                                                          ;;
-         xc3*) . $CCRNSRC/CanESM/CCCma_tools/generic/banting_linux_setup_profile ;;
-         xc4*) . $CCRNSRC/CanESM/CCCma_tools/generic/daley_linux_setup_profile ;;
-        hpcr3*|cs3*|ppp3*|eccc*-ppp3*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp3_linux_setup_profile ;;
-        hpcr4*|cs4*|ppp4*|eccc*-ppp4*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp4_linux_setup_profile ;;
         sc5*)   . $CCRNSRC/CanESM/CCCma_tools/generic/underhill_linux_setup_profile ;;
         sc6*)   . $CCRNSRC/CanESM/CCCma_tools/generic/robert_linux_setup_profile ;;
         hpcr5*|*ppp5*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp5_linux_setup_profile ;;
