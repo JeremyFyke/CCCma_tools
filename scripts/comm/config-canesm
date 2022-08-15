@@ -315,10 +315,11 @@ function config_nemo_namelist(){
     local nn_istate     # output initial state (1) or not (0)
     local nn_ice        # defines what ice model ise used by nemo
     local nn_fsbc       # number of nemo time steps between calls to sbc
-    local nn_closea
+    local ln_cpl        # CanCPL coupler
+    local ln_blk        # blk nemo_forcing
+    local ln_closea
     local ln_meshmask        # 0/1 (off/on) determines if nemo will create mesh file or not
-    local ln_rnf        # logical for runoff config (seems linked with ln_rnf_emp)
-    local ln_rnf_emp
+    local ln_rnf        # logical for runoff config
     local ln_tsd_init   # logical to initialize ocean T & S with input data or not
     local ln_ctl        # turns on/off additional diagnostic printing
     local ln_clobber
@@ -342,6 +343,7 @@ function config_nemo_namelist(){
     ln_ctl=${nemo_ln_ctl:=.false.}
     nn_print=${nemo_nn_print:=0}
     nn_ice=${nemo_nn_ice:=2}
+    ln_rnf=${nemo_ln_rnf:=.false.}
     ln_closea=${nemo_ln_closea:=.true.}
     nn_fsbc=${nemo_nn_fsbc:=3}
     nn_istate=${nemo_nn_istate:=0}
@@ -360,7 +362,6 @@ function config_nemo_namelist(){
                         nn_print            \
                         nn_ice              \
                         ln_rnf              \
-                        ln_rnf_emp          \
                         ln_tsd_init         \
                         nn_fsbc             \
                         ln_closea           \
@@ -371,8 +372,13 @@ function config_nemo_namelist(){
 
 
     # Interannual forcing consideration
-    if [[ $nemo_forcing == "bulk_iaf" ]]; then
-        mod_nl namelist_cfg sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_slp sn_tdif sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1
+    if [[ $nemo_forcing == "coupled" ]]; then
+        ln_cpl=.true.
+        mod_nl namelist_cfg ln_cpl nn_cats_cpl \
+         sn_snd_temp sn_snd_alb sn_snd_thick sn_snd_crt sn_snd_co2 sn_snd_crtw sn_snd_ifrac sn_snd_wlev sn_snd_cond sn_snd_thick1 sn_snd_mpnd sn_snd_sstfrz  sn_snd_ttilyr  sn_rcv_w10m    sn_rcv_taumod  sn_rcv_tau  sn_rcv_dqnsdt  sn_rcv_qsr  sn_rcv_qns  sn_rcv_emp  sn_rcv_rnf  sn_rcv_cal  sn_rcv_co2   >> ${mod_nl_log_file} 2>&1
+    elif [[ $nemo_forcing == "bulk_iaf" ]]; then
+        ln_blk=.true.
+        mod_nl namelist_cfg ln_blk sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_slp sn_tdif sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1
     fi
 
 }
