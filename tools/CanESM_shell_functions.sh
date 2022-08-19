@@ -391,6 +391,7 @@ function update_nemo_counters(){
     local namelist_file
     local job_no
     local restart_freq
+    local run_start_date
 
     # worker vars
     local var val arg
