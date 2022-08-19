@@ -191,7 +191,7 @@ function config_agcm_PHYS_PARM(){
 
     pp_radforce_scenario=$RF_SCENARIO
     ap_radforce_trop_idx=$trop_idx
-    mod_nl PHYS_PARM   pp_radforce_scenario \
+    mod_nl PHYS_PARM   _char_pp_radforce_scenario \
                        ap_radforce_trop_idx >> ${mod_nl_log_file} 2>&1
 }
 
