@@ -20,7 +20,7 @@ fi
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # Run the BGC diagnositcs
 #~~~~~~~~~~~~~~~~~~~~~~~~~
-if [ $with_nemo_bgc_diag -eq 1 ]; then
+if [ $with_nemo_bgc_diag -eq 1 -a nemo_carbon -eq 1]; then
   tmp_bgc_diag_dir=tmp_nemo_bgc_diag_$$
   mkdir $tmp_bgc_diag_dir
   (   cd $tmp_bgc_diag_dir;                   \
