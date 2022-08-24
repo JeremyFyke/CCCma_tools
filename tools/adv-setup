@@ -5,8 +5,7 @@ set -e
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Define assumed setup params
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-source_repo_location_template="/home/ords/crd/ccrn/$(whoami)/RUNID"
-default_compute_system_config_file="CONFIG/PLATFORM/eccc-u2/hall6.compute_system.cfg"
+default_site_profile=u2_site_profile
 
 #~~~~~~~~~~~~~~~~~~
 # Define functions
@@ -28,8 +27,15 @@ function process_setup_params(){
     return 0
 }
 
+function load_site_profile(){
+    # load the site profile to determine storage locations
+    source ${temp_canesm_clone_location}/CCCma_tools/generic/${default_site_profile}
+    [[ -z $RUN_TEMP_FILES_STORAGE_DIR ]] && { echo "canesm-setup: failed to load RUN_TEMP_FILES_STORAGE_DIR from site profile!"; return 1 ;}
+    return 0
+}
+
 function setup_source_directories(){
-    source_repo_location=$(echo $source_repo_location_template | sed "s#RUNID#$canesm_runid#g") 
+    source_repo_location=${RUN_TEMP_FILES_STORAGE_DIR}/${canesm_runid}
     canesm_source_dir="${source_repo_location}/CanESM"
     maestro_source_dir="${source_repo_location}/CanESM/CCCma_tools/maestro-suite"
     experiment_table_dir="${source_repo_location}/experiment_table"
@@ -171,6 +177,7 @@ trap 'on_exit $?' EXIT
 # Main Program
 #~~~~~~~~~~~~~~
 process_setup_params
+load_site_profile
 setup_source_directories
 init_experiment_directory
 log_setup

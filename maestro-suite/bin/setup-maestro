@@ -46,9 +46,7 @@ fi
 #~~~~~~~~~~~~~~~~~
 # Setup Directory
 #~~~~~~~~~~~~~~~~~
-# Note that the resources directory is copied in to better support
-#   ensembles who share source as its possible that they might want to
-#   populate these files differently.
+# Note that the resources directory is setup at configuration time
 if ! [[ -d $temp_sequencing_file_dir ]]; then
     mkdir $temp_sequencing_file_dir
 fi
@@ -61,7 +59,6 @@ ln -s ${maestro_source_dir}/modules .
 ln -s ${maestro_source_dir}/modules/canesm EntryModule
 ln -s ${maestro_source_dir}/defaults .
 cp ${maestro_source_dir}/experiment.cfg .
-cp -r ${maestro_source_dir}/resources .
 makelinks -f --experiment=${runid}
 
 # Add SEQ_EXP_HOME to the given environment file

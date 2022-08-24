@@ -11,7 +11,7 @@ HDNODE='ppp5' ; export HDNODE
 TRUEHOST='ppp5' ; export TRUEHOST
 RUNPATH_ROOT="/space/hall5/sitestore/eccc/crd/ccrn" ; export RUNPATH_ROOT
 SITESTORE_ROOT="$RUNPATH_ROOT" ; export SITESTORE_ROOT
-RUNID_ROOT="$RUNPATH_ROOT/users/$(whoami)/${LOCAL_RUNPATH}/${runid_env}" ; export RUNID_ROOT
+RUNID_ROOT="$RUNPATH_ROOT/users/$(whoami)/${runid_env}" ; export RUNID_ROOT
 RUNPATH="$RUNID_ROOT/data" ; export RUNPATH
 CCRNTMP="$RUNPATH_ROOT/ccrn_tmp" ; export CCRNTMP
 if (( CANESM_CMIP == 1 )) ; then
