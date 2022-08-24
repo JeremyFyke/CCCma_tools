@@ -1,0 +1,21 @@
+#!/bin/sh
+set -e
+# For fields that used 0 to denote missing values mask the fields.
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+pfx=$1
+inp=$2
+out=$3
+
+access inp ${pfx}_${inp}
+
+# Convert from DATA TO GRID
+echo "C*RELABL   DATA
+C*         GRID" | ccc relabl inp x
+
+echo "C* FMSKPLT        -1 NEXT   GT        0.    1     1.E38    1" | ccc fmskplt x ${pfx}_${out}
+
+release inp x

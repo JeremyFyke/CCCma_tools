@@ -3,6 +3,8 @@ import logging
 import time
 import yaml
 import os
+import re
+import xml.etree.ElementTree as ET
 
 from canesm.canesm_setup import CanESMsetup
 from canesm.canesm_database import CanESMensembleDB
@@ -16,6 +18,27 @@ from canesm.exceptions import RemoteError
 from fabric import Connection
 from typing import List, Union
 from threading import Thread
+from xml.dom import minidom
+
+"""
+    TODO:
+        - refactor out the remote assumption. Remote setup is desirable, but its also
+            a major maintenace headache. Considering that the tool is generally ran
+            where the tool is setting up the runs, it isn't really needed.
+        - refactor $HOME path assumptions. The initial design of this tool assumes
+            paths are _generally_ from the $HOME directory on the remote platform,
+            which has lead to some annoying maintenance headaches (i.e. when figuring out
+            the path to the base-run when linking source code to another member).
+            Additionally, this inevitably had lead to _some_ paths having $HOME in it,
+            and others not. Absolute paths are superior and more portable
+        - assess abstracting the sequencer specific considerations into their own
+            class or something. Below we only use the 'sequencer' attribute to
+            decide if we need create the maestro 'xflow_overview' file, but it
+            could be used to decide the job submission command (within CanESMSetup).
+            However, we do hope to do a major refactor of this at some point (maybe
+            in moving to imsi/cylc) so it might not be worth doing it with this
+            version which _only_ supports maestro
+"""
 
 class CanESMensemble:
     """
@@ -30,7 +53,7 @@ class CanESMensemble:
     runid
         name of the run
     repo
-        the repository address to clone from
+        the canesm repository address to clone from
     user
         User name on the machine where the job will be ran
     run_directory
@@ -74,7 +97,8 @@ class CanESMensemble:
 
     def __init__(self, ver: str, config: str, runid: str, repo: str,
                  user: str, run_directory: Union[str, List[str]], machine: str,
-                 gateway_conn: str = 'sci-eccc-in.science.gc.ca'):
+                 gateway_conn: str = 'sci-eccc-in.science.gc.ca',
+                 sequencer: str = 'maestro'):
 
         # ensemble options
         self.ensemble_size = 1
@@ -99,18 +123,21 @@ class CanESMensemble:
         self.user = user                    # user name used for ssh connections
         self.gateway_conn = gateway_conn
 
+        # sequencer definition
+        #   Note that this is currently only used to decide if we create the
+        #   maestro xflow_overview file
+        self.sequencer = sequencer
+
         # namelists to pull from restarts at setup
         self.namelists_to_pull_from_restarts = {}
 
         # dictionaries containing file-specific setup changes
         self.canesm_cfg = {}
         self.namelist_mods = {}
-        self.basefile = {}
         self.cpp_defs = {}
         self.restart_options = {}
 
         self.job_delimiter = '-'
-        self.job_str_zeropad = 3
 
         # loading from a base job
         self.share_member_code = True
@@ -158,7 +185,7 @@ class CanESMensemble:
         """
         opt = yaml.load(open(config_file, 'r'), Loader=yaml.SafeLoader)
 
-        # add default repo value, if not provided
+        # set defaults if not provided
         if not 'repo' in opt.keys():
             opt['repo'] = 'git@gitlab.science.gc.ca:CanESM/CanESM5.git'
 
@@ -229,10 +256,7 @@ class CanESMensemble:
         if type(self.runid) is list:
             rid = self.runid[job_num]
         else:
-            rid = self.runid
-            if rid[-1] == self.job_delimiter:
-                rid = rid[:-1]
-            rid = f'{rid}{self.job_delimiter}{job_num + self.first_job_number:0{self.job_str_zeropad}}'
+            raise Exception("Is this branching ever used?!")
         return rid
 
     def broadcast_variables(self):
@@ -254,7 +278,7 @@ class CanESMensemble:
                 self.__setattr__(var, [self.__getattribute__(var)] * self.ensemble_size)
 
         # broadcast the dictionary entries for various file modifications that use single level dictionaries
-        for var in [self.canesm_cfg, self.basefile, self.restart_options]:
+        for var in [self.canesm_cfg, self.restart_options]:
             for key in var.keys():
                 if type(var[key]) is list:
                     if len(var[key]) != self.ensemble_size:
@@ -300,7 +324,6 @@ class CanESMensemble:
         job.stop_time = self.stop_time[job_num]
         job.namelists_to_pull_from_restarts = self.namelists_to_pull_from_restarts[job_num]
 
-        job.basefile = {key: self.basefile[key][job_num] for key in self.basefile.keys()}
         job.canesm_cfg = {key: self.canesm_cfg[key][job_num] for key in self.canesm_cfg.keys()}
         job.restart_files = {key: self.restart_options[key][job_num] for key in self.restart_options}
         job.namelist_mods = {namelist: { var : values[job_num] for var, values in namelist_mods.items() }
@@ -392,7 +415,7 @@ class CanESMensemble:
                 if len(set(var)) > 1:
                     return True
 
-        for var in [self.canesm_cfg, self.basefile]:
+        for var in [self.canesm_cfg]:
             for key in var.keys():
                 if len(set(var[key])) > 1:
                     return True
@@ -468,8 +491,69 @@ class CanESMensemble:
                 if self.submit_ensemble:
                     self.submitter.submit(runid)
 
+        if self.sequencer == "maestro":
+            self.produce_maestro_xflow_overview_file()
+
         if self.config_file:
             self.copy_config_to_remote()
+
+    def produce_maestro_xflow_overview_file(self, suite_dir : str = "$HOME/.suites/canesm",
+                                                  template_file : str = "sequencer/defaults/ensemble_overview.xml"):
+        """
+            For the ensemble generate an xflow overview file that can be used to monitor the ensemble within
+            xflow_overview.
+
+            Parameters
+            ----------
+            suite_dir :
+                The assumed location for the user canesm suites directory (which should contain links to their runs)
+                Note that if the SEQ_EXP_HOME for the run is actually named with the runid, we would
+                be able to point directly to it. However, to keep WRK_DIR clean/organized, we added a
+                "sequencer" directory instead. This can be reconsidered later
+            template_file:
+                The template xml file used to generate the ensemble specific one
+
+            Note:
+                - why the hell is run_directory a list?
+        """
+        # define pertinent paths on the remote machine
+        overview_file_name = f"maestro_overview_{self.user}_{self.config}_ens.xml"
+        tmp_overview_file_name = f"tmp_{overview_file_name}"
+        abs_path_to_overview_file = os.path.join(self.run_directory[0], overview_file_name)
+
+        # if suite_dir has any environment variables in it, expand it using the remote machine's value
+        if re.match(r".*\$.*", suite_dir):
+            split_path = suite_dir.split("/") 
+            for path_chunk in split_path:
+                if re.match(r"^\$.*", path_chunk):
+                    with Connection(self.machine, self.user, gateway=Connection(self.gateway_conn, self.user)) as c:
+                        result = c.run(f'echo {path_chunk}')
+                    expanded_var = result.stdout.strip()
+                    suite_dir = re.sub(f"\{path_chunk}",expanded_var,suite_dir)
+
+        # build xml file contents
+        root_element = ET.Element("GroupList")
+        group_element = ET.Element("Group")
+        group_element.set("name", f"{self.user} {self.config} {self.ver} ensemble")
+        for runid in self.runids:
+            exp_element = ET.Element('Exp')
+            exp_element.text = os.path.join(suite_dir, runid)
+            group_element.append(exp_element)
+        root_element.append(group_element)
+
+        # write to local file and then place on remote machine
+        pretty_xml_string = minidom.parseString(ET.tostring(root_element)).toprettyxml(indent="    ")
+        with open(tmp_overview_file_name, "w") as f:
+            f.write(pretty_xml_string)
+        with Connection(self.machine, self.user, gateway=Connection(self.gateway_conn, self.user)) as c:
+            c.put(tmp_overview_file_name, abs_path_to_overview_file)
+        os.remove(tmp_overview_file_name)
+
+        # output useful message advising user of functionality
+        print("xflow overview file produced - once submitted, to monitor ensemble with xflow_overview")
+        print(" navigate to the where the ensemble was setup and run:")
+        print(f"     xflow_overview -suites {overview_file_name}")
+        print("*requires X window")
 
     def extend_ensemble(self, years: Union[int, str]):
         """
@@ -484,7 +568,6 @@ class CanESMensemble:
         for job in self.jobs:
             job.extend_run(years)
             self.db.set(column='submitted', keys=job.runid, values=0)
-            self.db.set(column='jobstring', keys=job.runid, values=job.job_str)
             if self.submit_ensemble:
                 self.submitter.submit(job.runid)
 

@@ -147,17 +147,17 @@ c.....Initialize variables
         endif
         write(6,nc2ccc_par)
       endif
-      if (len_trim(ccrnsrc).le.0) then
-        !--- ccrsrc was not found in the namelist file
-        !--- Attempt to read it from the current environment
-        call getenv("CCRNSRC",ccrnsrc)
-      endif
-      if (len_trim(ccrnsrc).le.0) then
-        write(6,*)'Unable to define CCRNSRC'
-        call xit("NC2CCC",-1)
-      endif
-      udunits_data_path=" "
-      call getenv("UDUNITS_DATA",udunits_data_path)
+      !if (len_trim(ccrnsrc).le.0) then
+      !  !--- ccrsrc was not found in the namelist file
+      !  !--- Attempt to read it from the current environment
+      !  call getenv("CCRNSRC",ccrnsrc)
+      !endif
+      !if (len_trim(ccrnsrc).le.0) then
+      !  write(6,*)'Unable to define CCRNSRC'
+      !  call xit("NC2CCC",-1)
+      !endif
+      !udunits_data_path=" "
+      !call getenv("UDUNITS_DATA",udunits_data_path)
       if (len_trim(udunits_data_path).le.0) then
         write(6,*)'Unable to read environment variable UDUNITS_DATA'
         call xit("NC2CCC",-2)
@@ -1556,7 +1556,7 @@ c          allocate(ncvar(nd1,nd2,nd3,nd4))
      &    //'larger values'
 
         do k=1,nlines
-          write(6,*)trim(lines(k))
+          write(6,"(160A)")trim(lines(k))
         enddo
         if (mode.eq.0) then
           stop

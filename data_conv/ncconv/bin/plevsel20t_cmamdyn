@@ -1,0 +1,29 @@
+#!/bin/ksh -e
+#ryj: select 20 pressure levels requested by CMAMdyn project
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+plv="   20";
+p01="   10"; p02="   20"; p03="   30"; p04="   40"; p05="   50";
+p06="   60"; p07="   70"; p08="   80"; p09="   90"; p10="  100";
+p11="  115"; p12="  130"; p13="  150"; p14="  200"; p15="  300";
+p16="  500"; p17="  700"; p18="  800"; p19="  925"; p20=" 1000";
+
+echo "SELLEV    $plv$p01$p02$p03$p04$p05$p06$p07$p08$p09$p10$p11$p12$p13" > ic.sellev
+echo "SELLEV    $p14$p15$p16$p17$p18$p19$p20                            ">> ic.sellev
+
+pfx=$1
+inp=$2
+out=$3
+
+release inp ${pfx}_${out}
+access  inp ${pfx}_${inp}
+
+sellev  inp ${pfx}_${out} input=ic.sellev
+release inp
+
+
+

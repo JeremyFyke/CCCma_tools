@@ -1,0 +1,48 @@
+#!/bin/bash
+set -e
+# This was adapated by Clint Seinen from a build script for ppp1 (author Larry Solheim)
+#   to install the udunits 1.12.11 library in the CWD. As of 2022-05, the only tool
+#   that requires this is nc2ccc, which needs a version with the Fortran API,
+#   which is only verion 1 - it appears to be discontinued in later versions.
+# 
+# Running the build script creates the following directories:
+#	- lib
+#	- include
+#	- etc
+#	- bin
+#	- man
+#
+# While src was downloaded/extracted from the unidata website
+#
+# THIS WILL ONLY WORK IF THE src DIRECTORY HAS BEEN DOWNLOADED AND 
+#   EXTRACTED FOR 1.12.11
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INSTALL_DIR=$(pwd)
+CONFIG_LOG=${INSTALL_DIR}/configure.log
+BUILD_LOG=${INSTALL_DIR}/build.log
+
+# Define compilation variables (see src/INSTALL for information on these)
+export CPPFLAGS="-DNDEBUG -Df2cFortran"
+export FC='gfortran -fconvert=big-endian -g -static'
+export FLEX=/usr/bin/flex
+export CC=/usr/bin/gcc
+export CPP=/usr/bin/cpp
+export CFLAGS='-O -fno-builtin'
+export PERL=
+
+# First lets clean the extra directories and logs
+generated_dirs="lib include etc bin man"
+for dir in $generated_dirs; do
+    [[ -d $dir ]] && rm -rf $dir
+done
+[[ -e $CONFIG_LOG ]] && rm -f $CONFIG_LOG
+[[ -e $BUILD_LOG ]]  && rm -f $BUILD_LOG
+
+# navigate into the source directory, configure, and build
+cd src
+./configure --prefix=$INSTALL_DIR --disable-shared >> $CONFIG_LOG 2>&1
+make >> $BUILD_LOG 2>&1
+make test >> $BUILD_LOG 2>&1
+make install >> $BUILD_LOG 2>&1
+make clean >> $BUILD_LOG 2>&1
+cd -

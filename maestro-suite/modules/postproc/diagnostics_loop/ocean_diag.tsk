@@ -1,0 +1,24 @@
+#!/bin/bash
+#   ocean_diag.tsk
+year=$(pad_integer ${job_stop_year} 4)
+mon=$(pad_integer ${job_stop_month} 2)
+start_rtdiag_array=(${start_rtdiag//:/ })
+year_rtdiag_start=${start_rtdiag_array[0]:-1}
+month_rtdiag_start=${start_rtdiag_array[1]:-1}
+nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Run the Physical diagnostics
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+tmp_phys_diag_dir=tmp_nemo_physical_diag_$$
+mkdir $tmp_phys_diag_dir
+(   cd $tmp_phys_diag_dir;                      \
+    source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_diag.sh )
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~
+# Run the BGC diagnositcs
+#~~~~~~~~~~~~~~~~~~~~~~~~~
+tmp_bgc_diag_dir=tmp_nemo_bgc_diag_$$
+mkdir $tmp_bgc_diag_dir
+(   cd $tmp_bgc_diag_dir;                   \
+    source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_bgc_diag.sh )

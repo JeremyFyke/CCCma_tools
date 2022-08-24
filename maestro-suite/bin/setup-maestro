@@ -1,0 +1,67 @@
+#!/bin/bash
+set -e
+#   Simple setup script for the maestro sequencer to be used as part of the given run
+#   
+#   TODO: make a proper interface for this tool and make the SEQUENCING_STRG_DIR optional
+#~~~~~~~~~~~~~~
+# Define Usage
+#~~~~~~~~~~~~~~
+usage(){
+    echo "Setup a maestro suite to run CanESM, in the given DESTINATION_DIR"
+    echo ""
+    echo "$(basename $0): MAESTRO_SRC_DIR DESTINATION_DIR SEQUENCING_FILE_DIR RUNID RUN_ENV_FILE"
+    echo ""
+    echo "  MAESTRO_SRC_DIR     : the repo containing the suite code"
+    echo "  DESTINATION_DIR     : where the run sequencer code will be placed"
+    echo "  SEQUENCING_FILE_DIR : directory to store the temporary maestro sequencing files"
+    echo "  RUNID               : the ID for the run in question"
+    echo "  RUN_ENV_FILE        : the file that will be used to setup the environment for the given run"
+    echo ""
+}
+
+#~~~~~~~~~~~~~~~~~
+# Check Arguments
+#~~~~~~~~~~~~~~~~~
+number_of_arguments=$#
+if (( number_of_arguments != 5 )); then
+    >&2 echo "$(basename $0): expects exactly four arguments!"
+    usage
+    exit 1
+fi
+
+maestro_source_dir=$1
+destination_dir=$2
+temp_sequencing_file_dir=$3
+runid=$4
+run_env_file=$5
+if ! [[ -d $maestro_source_dir ]]; then
+    >&2 echo "$(basename $0): $maestro_source_dir doesn't exist!"
+    exit 1
+fi
+if [[ -d $destination_dir ]]; then
+    >&2 echo "$(basename $0): $destination_dir already exists! Clean up before running!"
+    exit 1
+fi
+
+#~~~~~~~~~~~~~~~~~
+# Setup Directory
+#~~~~~~~~~~~~~~~~~
+# Note that the resources directory is setup at configuration time
+if ! [[ -d $temp_sequencing_file_dir ]]; then
+    mkdir $temp_sequencing_file_dir
+fi
+mkdir -p $destination_dir
+export SEQ_EXP_HOME=$destination_dir
+cd $destination_dir
+mkdir hub logs stats listings
+ln -s $temp_sequencing_file_dir sequencing
+ln -s ${maestro_source_dir}/modules .
+ln -s ${maestro_source_dir}/modules/canesm EntryModule
+ln -s ${maestro_source_dir}/defaults .
+cp ${maestro_source_dir}/experiment.cfg .
+makelinks -f --experiment=${runid}
+
+# Add SEQ_EXP_HOME to the given environment file
+[[ ! -f $run_env_file ]] && echo "Warning: creating brand new environment file $run_env_file"
+echo "# Maestro Specific Variables!" >> $run_env_file
+echo "SEQ_EXP_HOME=$SEQ_EXP_HOME ; export SEQ_EXP_HOME" >> $run_env_file

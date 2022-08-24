@@ -1,0 +1,50 @@
+#!/bin/ksh -e
+#
+#  Author: Yanjun Jiao
+#   Usage: tso.nclean runid [optional yearlist, ctablist, varslist in any orders]
+# Purpose: Clean up Non-CMIP6 style files 
+#---------------------------------------------------------
+# make sure this runid is defined in cmip6_experiments.txt
+. tso.runinfo $@
+#-------------------------------------------------------
+# usually, nothing needs to be changed beyond this point
+cd $dirwrk00/$runid/$dircmip6
+fnamtype=${modid}_${expid}_${ripid}_gn
+
+fnamlist=""
+if [[ $ctablist ]]; then
+  for ctab in $ctablist; do
+    if [[ $varslist ]]; then
+      for var in $varslist; do
+        fnam=$(find ./$ctab/$var -type f ! -name "${var}_*_${fnamtype}_*.nc") 
+        fnamlist="$fnamlist $fnam"
+      done
+    else
+      fnam=$(find $ctab -type f ! -name "*_${ctab}_${fnamtype}_*.nc")
+      fnamlist="$fnamlist $fnam"
+    fi
+  done
+else
+  fnamlist=$(find . -type f ! -name "*_${fnamtype}_*[0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9]*.nc" -a ! -name "*_*fx_${fnamtype}.nc" )
+fi
+
+num=`echo $fnamlist|wc -w` 
+if [[ $num -gt 0 ]]; then
+  for fnam in $fnamlist; do 
+    echo $fnam
+  done
+  printf "%80s\n" |tr " " "="
+  echo " +++ All listed $num directories/files will be deleted"
+  echo -e "\033[42;1;31m +++ Check/think twice before answering yes to delete them; anything else to quit \033[m"
+
+  typeset -l answer
+  read answer
+  answer=${answer:=non}
+
+  if [[ $answer == yes ]]; then
+    rm -rf $fnamlist
+  else
+    echo " ... You answered $answer. Nothing has been deleted ......"; exit
+  fi
+fi
+

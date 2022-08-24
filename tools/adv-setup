@@ -1,477 +1,190 @@
 #!/bin/bash
-# Advanced canesm-setup
-# This script is called by setup-canesm, and is used to do the work of
-# setting up a run. setup-canesm just does the basic clone to /tmp, and then
-# sources this file.
-#
-# Environment variables appearing here have been inherited from setup-canesm 
-#
-
-#===============================
-# 1. Setup Environment and paths
-#===============================
 set -e
+#   CanESM/maestro setup script
 
-# Verify that necessary variables have been inherited from setup-canesm
-[[ -z "$CANESM_RUNID" ]] && bail "adv-setup: CANESM_RUNID not inherited"
-[[ -z "$CANESM_VER" ]] && bail "adv-setup: CANESM_VER not inherited" 
-[[ -z "$CANESM_REPO" ]] && bail "adv-setup: CANESM_REPO not inherited"
-[[ -z "$CANESM_CONFIG" ]] && bail "adv-setup: CANESM_CONFIG not inherited"
-[[ -z "$CANESM_CMIP" ]] && bail "adv-setup: CANESM_CMIP not inherited"
-[[ -z "$WRK_DIR" ]] && bail "adv-setup: WRK_DIR not inherited" 
-if [[ -z "$CANESM_SRCLNK" ]]; then
-    # only check if we are cloning, not linking
-    [[ -z "$TMP_ROOT" ]] && bail "adv-setup: TMP_ROOT not inherited" 
-fi
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Define assumed setup params
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+default_site_profile=u2_site_profile
 
-# Machine dependent path structure
-mach_name=$(uname -n|awk -F'.' '{print $1}' -)
-case $mach_name in
-  xc3*) # banting
-        export TRUE_HOST=banting
-        export FE_TRUE_HOST=eccc-ppp3
-        export RUNPATH_ROOT=/space/hall3/work/eccc/crd/ccrn
-        export TRUE_HOST_ALT=daley
-        export FE_TRUE_HOST_ALT=eccc-ppp4
-        export RUNPATH_ROOT_ALT=/space/hall4/work/eccc/crd/ccrn
-        ;;
-  xc4*) # daley
-        export TRUE_HOST=daley
-        export FE_TRUE_HOST=eccc-ppp4
-        export RUNPATH_ROOT=/space/hall4/work/eccc/crd/ccrn
-        export TRUE_HOST_ALT=banting
-        export FE_TRUE_HOST_ALT=eccc-ppp3
-        export RUNPATH_ROOT_ALT=/space/hall3/work/eccc/crd/ccrn
-        ;;
-  *) echo "Invalid machine name $mach_name. It must be banting or daley."
-     exit 1 ;;
-esac
+#~~~~~~~~~~~~~~~~~~
+# Define functions
+#~~~~~~~~~~~~~~~~~~
+function process_setup_params(){
+    # check required variables
+    [[ -z $canesm_config               ]]   && { echo "canesm-setup: canesm_config is required from parent script!"; return 1;}
+    [[ -z $canesm_runid                ]]   && { echo "canesm-setup: canesm_runid is required from parent script!"; return 1;}
+    [[ -z $temp_canesm_clone_location  ]]   && { echo "canesm-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
+    [[ -z $fetch_method                ]]   && fetch_method="clone"   # apply default in-case older 'setup-canesm' was used for this version
 
-# Root of where code goes on disk at /home/ords
-export ORDS_ROOT=/home/ords/crd/ccrn
-export HOME_ORDS=$ORDS_ROOT/$USER
-
-# Confirm that the given runid conforms to known restrictions
-if [[ ! "$CANESM_RUNID" =~ ^[a-z0-9.-]+$ ]]; then
-    echo "Your runid ---> $CANESM_RUNID <--- contains unsupported characters!"
-    echo 'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", hyphens "-", or periods "."'
-    exit 1
-fi
-
-# RUNID_ROOT is the "runtime directory" where the source will be placed.
-RUNID_ROOT="$HOME_ORDS/${CANESM_RUNID}" ; export RUNID_ROOT
- 
-if [[ -z "$CANESM_DFFSFX" ]]; then
-    # If "diagnostics from the future" isn't defined, this is a normal run setup
-
-    # Define Front End and Back End RUNPATHS, along with "alternate" hall
-    #   - where data will be stored
-    RUNPATH_RUNID=$RUNPATH_ROOT/users/$USER/${CANESM_RUNID}
-    FE_RUNPATH_RUNID=$(echo $RUNPATH_RUNID | sed 's/work/sitestore/')
-    RUNPATH_ALT_RUNID=$RUNPATH_ROOT_ALT/users/$USER/${CANESM_RUNID}
-    FE_RUNPATH_ALT_RUNID=$(echo $RUNPATH_ALT_RUNID | sed 's/work/sitestore/')
-    export RUNPATH=${RUNPATH_RUNID}/data
-    export FE_RUNPATH=${FE_RUNPATH_RUNID}/data
-    export RUNPATH_ALT=${RUNPATH_ALT_RUNID}/data
-    export FE_RUNPATH_ALT=${FE_RUNPATH_ALT_RUNID}/data
-
-    # create RUNPATHs on all machines
-    #   - note that we create a symlink between the front end machines, due to cross mounting.
-    if [[ ! -d "$RUNPATH/." ]]; then
-        mkdir -p -m 1755 $RUNPATH
-    fi
-    ssh $FE_TRUE_HOST       "[[ ! -d $FE_RUNPATH/. ]]"   && ssh $FE_TRUE_HOST "mkdir -p -m 1755 $FE_RUNPATH"
-    ssh $TRUE_HOST_ALT      "[[ ! -d $RUNPATH_ALT ]]"    && ssh $TRUE_HOST_ALT "mkdir -p -m 1755 $RUNPATH_ALT"
-    ssh $FE_TRUE_HOST_ALT   "[[ ! -d $FE_RUNPATH_ALT ]]" && ssh $FE_TRUE_HOST_ALT "ln -s $FE_RUNPATH_RUNID $FE_RUNPATH_ALT_RUNID"
-
-    # Create storage directory for this run
-    [[ ! -d "$RUNID_ROOT/." ]]  && mkdir -p -m 1755 $RUNID_ROOT
-
-    # Define CCRNSRC and check if it already exists - if it does, prompt for renaming
-    #   - CCRNSRC is where we store the source code and other necessary tools/executables
-    CCRNSRC=${RUNID_ROOT}/code ; export CCRNSRC
-    if [[ -d "${RUNID_ROOT}/code" ]]; then
-      echo "WARNING: directory $RUNID_ROOT/code already exists!"
-      read -p "Do you want to rename it and continue? y/[n] " -n 1 -r
-      echo
-      if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
-        bail "ERROR: Cleanup or choose a new runid"
-      else
-        stamp=$(date "+%j%H%M%S"$$)
-        echo "Rename $RUNID_ROOT/code to $RUNID_ROOT/code.$stamp and continue."
-        mv $RUNID_ROOT/code $RUNID_ROOT/code.$stamp
-      fi
-    fi
-else
-    # Choice for additional "diagnostics from the future"
-    # In this case the RUNPATHs etc above have been created already, and here we add a new CCRNSRC directory
-    # which contains newer code for the diagnostics (relative to the original run code). 
-    # Note that while CCRNSRC must be different, runid, RUNPATH etc are all the same.
-
-    # Make sure the storage directory exists for this run
-    if [[ ! -d "$RUNID_ROOT/." ]]; then  
-        bail "Cannot find $RUNID_ROOT, which should be there to do diagnostics on an existing run"
+    # Confirm that the given runid conforms to known restrictions
+    if [[ ! "$canesm_runid" =~ ^[a-z0-9.-]+$ ]]; then
+        echo "Your runid ---> $canesm_runid <--- contains unsupported characters!"
+        echo 'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", hyphens "-", or periods "."'
+        exit 1
     fi
 
-    # Define a new CCRNSRC for the future diagnostics code
-    CCRNSRC=${RUNID_ROOT}/code_$CANESM_DFFSFX ; export CCRNSRC
+    return 0
+}
 
-    # Create a new WRKDIR WITHIN old one
-    cd ${WRK_DIR}
-    export WRK_DIR=${WRK_DIR}/${CANESM_RUNID}_${CANESM_DFFSFX}
-    if [[ ! -d "$WRK_DIR" ]]; then 
-        mkdir -p $WRK_DIR
-    else
-        bail "$WRK_DIR already exists!"
-    fi
-fi
+function load_site_profile(){
+    # load the site profile to determine storage locations
+    source ${temp_canesm_clone_location}/CCCma_tools/generic/${default_site_profile}
+    [[ -z $RUN_TEMP_FILES_STORAGE_DIR ]] && { echo "canesm-setup: failed to load RUN_TEMP_FILES_STORAGE_DIR from site profile!"; return 1 ;}
+    return 0
+}
 
-#============================================
-# 2. Setup Source Code/Executable storage dir
-#============================================
-mkdir -p -m 1755 ${CCRNSRC}
-cd $CCRNSRC
+function setup_source_directories(){
+    source_repo_location=${RUN_TEMP_FILES_STORAGE_DIR}/${canesm_runid}
+    canesm_source_dir="${source_repo_location}/CanESM"
+    maestro_source_dir="${source_repo_location}/CanESM/CCCma_tools/maestro-suite"
+    experiment_table_dir="${source_repo_location}/experiment_table"
 
-if  [[ -z "$CANESM_SRCLNK" ]]; then
-    # CANESM_SRCLNK is not defind. Go ahead
-    # and copy the source code from where it was cloned to.
-
-    # TMP_ROOT is the /tmp location
-    cp -r $TMP_ROOT/* . 
-    rm -rf $TMP_ROOT
-
-    ########################################################################
-    # 4. Backwards compatibility / old CCRNSRC  
-    #
-    # Below we will construct the old structure of "CCRNSRC", using softlinks 
-    # back to the REPOs. This is pretty ugly, but it supports all the existing 
-    # scripting etc and so is required, at least for now.
-
-    # Create the "old" structure.
-    if [[ -d "$CCRNSRC/." ]] ; then
-        cd $CCRNSRC
-        HMTMP="$CCRNSRC/tmp" ; export HMTMP
-        [ ! -d "$HMTMP/." ] && mkdir -m 1755 $HMTMP
-        [ ! -d "$HMTMP/f_r8i8_linux/." ] && mkdir -m 1755 $HMTMP/f_r8i8_linux
-        OUTPUTQ="$CCRNSRC/.queue" ; export OUTPUTQ
-        [ ! -d "$OUTPUTQ/." ] && mkdir -m 1755 $OUTPUTQ
-        [ ! -d "$OUTPUTQ/.data/." ] && mkdir -m 1755 $OUTPUTQ/.data
-        [ ! -d "$OUTPUTQ/.crawork/." ] && mkdir -m 1755 $OUTPUTQ/.crawork
-        RTEXTBLS="$CCRNSRC/executables" ; export RTEXTBLS
-        [ ! -d "$RTEXTBLS/." ] && mkdir -m 1755 $RTEXTBLS
-        SCRIPTS="$CCRNSRC/scripts" ; export SCRIPTS
-
-        # CCRNOPT="$CCRNSRC" ; export CCRNOPT
-        CCRNOPT="/home/scrd102" ; export CCRNOPT
-        CCRNOPTBIN="$CCRNOPT/package/bin" ; export CCRNOPTBIN
-        RUNID_BIN="$CCRNSRC/bin" ; export RUNID_BIN
-        [ ! -d "$RUNID_BIN/." ] && mkdir -m 1755 $RUNID_BIN
-        RUNID_LIB="$CCRNSRC/lib" ; export RUNID_LIB
-        [ ! -d "$RUNID_LIB/." ] && mkdir -m 1755 $RUNID_LIB
-        SITE_ID='DrvlSC' ; export SITE_ID
-    else
-        bail "Problem: Invalid $CCRNSRC subdirectory !"
-    fi
-
-    # Do the soft linking from the git repos into the old structure
-    cd $CCRNSRC
-    ln -s CanESM/CCCma_tools/bin_xc_linux64 bin_xc_linux64
-    ln -s CanESM/CCCma_tools/bin_ppp_linux64 bin_ppp_linux64
-    ln -s CanESM/CCCma_tools/cccjob_dir cccjob_dir
-    ln -s CanESM/CCCma_tools/cccmake cccmake
-
-    [ ! -d "$CCRNSRC/generic/." ] && mkdir -p $CCRNSRC/generic || bail "generic folder already exists in $WRK_DIR"
-
-    cd $CCRNSRC/generic
-    ln -s ../CanESM/CCCma_tools/generic/* .
-    cd $CCRNSRC
-    ln -s CanESM/CCCma_tools/scripts scripts
-    ln -s scripts scripts_linux
-    ln -s scripts scripts_linux64
-    ln -s CanESM/CCCma_tools/tools tools
-
-    mkdir -m 1755 $CCRNSRC/source
-    cd $CCRNSRC/source
-    ln -s ../CanESM/CanDIAG/diag4 diag4
-    ln -s ../CanESM/CanDIAG/lspgm lspgm
-    ln -s ../CanESM/CanDIAG/lssub lssub
-    ln -s ../CanESM/CanAM/lsmod lsmod
-    cd $CCRNSRC
-    ln -s source source_linux
-    ln -s source source_linux64
-    ln -s source source_xc_linux64
-    ln -s source source_ppp_linux64
-    
-    # clone down pycmor for nc conversion : 
-    # POTENTIAL: this could be turned into a submodule
-    ssh $FE_TRUE_HOST "cd $CCRNSRC && git clone -b v1.3.9 --recursive git@gitlab.science.gc.ca:CanESM/ncconv.git"
-    cd ncconv
-    NCCONV_SHA1=$(git rev-parse HEAD)
-    cd $CCRNSRC
-else
-    # In this case, we simply softlink CCRNSRC to another location.
-    # Not really great for reproducibility, but sensible for ensembles.
-    ln -s ${CANESM_SRCLNK}/* .
-    rm -rf generic post_jobs
-    cp -rp ${CANESM_SRCLNK}/generic .
-    rm -f generic/env_setup_file
-fi
-
-cd $CCRNSRC/CanESM
-# Repopulate index -> required for strict checking
-git status > /dev/null || bail "Error in executing 'git status' in adv-setup !! Please try setup again."
-
-# Get the checksums of each major subcomponent
-CANESM_SHA1=$(git rev-parse HEAD)
-cd CanAM
-CANAM_SHA1=$(git rev-parse HEAD)
-cd ../CanDIAG
-CANDIAG_SHA1=$(git rev-parse HEAD)
-cd ../CanNEMO
-CANNEMO_SHA1=$(git rev-parse HEAD)
-cd ../CanCPL
-CANCPL_SHA1=$(git rev-parse HEAD)
-cd ../CCCma_tools
-CANTOOLS_SHA1=$(git rev-parse HEAD)
-
-cd $CCRNSRC
-
-# define hpfx run-logging dir
-HPFX_RUNLOG_DIR="/home/scrd104/public_html/canesm-run-logs"; export HPFX_RUNLOG_DIR
-
-########################################################################
-# Create environment file to be sourced by the user
-cat $CCRNSRC/generic/raw_env_setup_file >> $WRK_DIR/env_setup_file
-sed -i "s#^runid_env=.*;#runid_env=${CANESM_RUNID};#" $WRK_DIR/env_setup_file
-sed -i "s#^WRK_DIR=.*;#WRK_DIR=${WRK_DIR};#" $WRK_DIR/env_setup_file
-sed -i "s#^CCRNSRC=.*;#CCRNSRC=${CCRNSRC};#" $WRK_DIR/env_setup_file
-sed -i "s#^HPFX_RUNLOG_DIR=.*;#HPFX_RUNLOG_DIR=${HPFX_RUNLOG_DIR};#" $WRK_DIR/env_setup_file
-sed -i "s#^DIAGJOB_SFX=.*;#DIAGJOB_SFX=$(date "+%j%H%M%S")$$;#" $WRK_DIR/env_setup_file
-sed -i "s#^CANESM_CMIP=.*;#CANESM_CMIP=${CANESM_CMIP};#" $WRK_DIR/env_setup_file
-sed -i "s#^CANESM_DFFSFX=.*;#CANESM_DFFSFX=${CANESM_DFFSFX};#" $WRK_DIR/env_setup_file
-
-ln -s $WRK_DIR/env_setup_file $CCRNSRC/generic/env_setup_file
-
-########################################################################
-# 7. Extract scripts/config files/utilities into the PRODUCTION dir
-# Note:
-#   Files in the "files_to_extract" list must follow this convention:
-#       FILE_TO_EXTRACT:NEW_FILE_NAME:EXTRACT_METHOD, 
-
-# Figure out which config we are using and what files to extract, defining config specifc files
-#   if necessaary
-CONFIG_PATH="${CCRNSRC}/CanESM/CONFIG"
-COMMON_CONFIG_PATH=${CONFIG_PATH}/COMMON
-case $CANESM_CONFIG in
-    ESM)    RUN_CONFIG_PATH="${CONFIG_PATH}/ESM"  ;;
-    AMIP)   RUN_CONFIG_PATH="${CONFIG_PATH}/AMIP" ;;
-    OMIP)   RUN_CONFIG_PATH="${CONFIG_PATH}/OMIP" ;;
-       *) bail "Invalid configuration --> $arg <-- ...config MUST be 'ESM' or 'AMIP'." ;;
-esac
-files_to_extract="  ${COMMON_CONFIG_PATH}/make_job:${WRK_DIR}/make_job_${CANESM_RUNID}:copy \
-                    ${COMMON_CONFIG_PATH}/make_diag_job:${WRK_DIR}/make_diag_job_${CANESM_RUNID}:copy \
-                    ${COMMON_CONFIG_PATH}/make_dpar_job:${WRK_DIR}/make_dpar_job_${CANESM_RUNID}:copy \
-                    ${COMMON_CONFIG_PATH}/make_pool_job:${WRK_DIR}/make_pool_job_${CANESM_RUNID}:copy \
-                    ${COMMON_CONFIG_PATH}/make_dump_job:${WRK_DIR}/make_dump_job_${CANESM_RUNID}:copy \
-                    ${COMMON_CONFIG_PATH}/make_merged_diag_script:${WRK_DIR}/make_merged_diag_script:copy \
-                    ${COMMON_CONFIG_PATH}/plotmix_job:${WRK_DIR}/plotmix_job_${CANESM_RUNID}:copy \
-                    ${COMMON_CONFIG_PATH}/tapeload_rs:${WRK_DIR}/tapeload_rs_${CANESM_RUNID}:link \
-                    ${COMMON_CONFIG_PATH}/compile-canesm.sh:${WRK_DIR}/compile_${CANESM_RUNID}:link \
-                    ${COMMON_CONFIG_PATH}/save_restart_files:${WRK_DIR}/save_restart_files_${CANESM_RUNID}:link \
-                    ${RUN_CONFIG_PATH}/canesm.cfg:${WRK_DIR}/canesm.cfg:copy"
-
-# Extract!
-for f in $files_to_extract; do
-    file_to_extract=${f%%:*}
-    new_file_name=$(echo $f | awk -F':' '{print $2}')
-    extract_method=${f##*:}
-    
-    # clean old file
-    rm -f $new_file_name
-
-    # check that the file/directory exists by making sure its not zero size
-    if [[ -s "$file_to_extract" ]]; then
-        if [[ "${extract_method}" == "copy" ]]; then
-            cp $file_to_extract $new_file_name
-        elif [[ "${extract_method}" == "link" ]]; then
-            ln -s $file_to_extract $new_file_name
+    # check if the parent directory exists
+    if [[ -d $source_repo_location ]]; then
+        echo "WARNING: directory $source_repo_location already exists!"
+        read -p "Do you want to rename it and continue? y/[n] " -n 1 -r
+        echo
+        if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
+            echo "ERROR: Cleanup or choose a new runid"
+            run_directories_already_exist=1
+            exit 1
         else
-            bail "Unrecognized extraction method!"
+            stamp=$(date "+%j%H%M%S"$$)
+            echo "Rename $source_repo_location to ${source_repo_location}.$stamp and continue."
+            mv $source_repo_location ${source_repo_location}.$stamp
         fi
-    else
-        bail "Could not extract ${file_to_extract}! Does it exist?"
     fi
-done
+    mkdir -p $source_repo_location
 
-# Do some substitutions like inserting RUNID and the path to source
-# in make_job
-sed -i "s:REPLACEMENT_PATH_TO_SOURCE:${WRK_DIR}/env_setup_file:" ${WRK_DIR}/make_job_${CANESM_RUNID}
-sed -i "s/JOBDESC=\".*_base:\(.*\)\"/JOBDESC=\"basefile_${CANESM_RUNID}:\1\"/g" ${WRK_DIR}/make_job_${CANESM_RUNID}
+    # move temporary canesm clone and update git index
+    if [[ $fetch_method == "link" ]]; then
+        temp_canesm_clone_location=$(readlink -f $temp_canesm_clone_location) # avoid linking to a link
+        ln -s $temp_canesm_clone_location $canesm_source_dir
+    else
+        mv $temp_canesm_clone_location $canesm_source_dir
+        (cd $canesm_source_dir; git status > /dev/null 2>&1)   # repopulate the git index after moving the repo
+    fi
+    return 0
+}
 
-# in canesm.cfg
-sed -i "s/^runid=.*/runid=${CANESM_RUNID}/g" ${WRK_DIR}/canesm.cfg
-CANESM_SHORT_SHA1=$(echo ${CANESM_SHA1} | cut -c 1-8)
-CANNEMO_SHORT_SHA1=$(echo ${CANNEMO_SHA1} | cut -c 1-8)
-CANCPL_SHORT_SHA1=$(echo ${CANCPL_SHA1} | cut -c 1-8)
-sed -i "s:nemo_repo=.*:nemo_repo=${CCRNSRC}/CanESM/CanNEMO/:g" ${WRK_DIR}/canesm.cfg
-sed -i "s:cancpl_repo=.*:cancpl_repo=${CCRNSRC}/CanESM/CanCPL/:g" ${WRK_DIR}/canesm.cfg
-## Enable the next line to propagate $CANESM_CMIP into "production" setting in ${WRK_DIR}/canesm.cfg
-sed -i "s/^production=.*/production=${CANESM_CMIP}/g" ${WRK_DIR}/canesm.cfg
-# handle defaults for non-cmip runs
-if (( CANESM_CMIP == 0 )) ; then
-    sed -i "s/^override_activity_id=.*\#/override_activity_id=\"CCCma\" \#/" ${WRK_DIR}/canesm.cfg
-    sed -i "s/^override_source_id=.*\#/override_source_id=\"CanESM5-${runid}\" \#/" ${WRK_DIR}/canesm.cfg
-fi
+function setup_canesm_cfg(){
+    # TODO: decide on how we handle official runs - i.e. the override_* vars used in the netcdf conv
+    canesm_cfg=$1
+    cp ${canesm_source_dir}/CONFIG/${canesm_config}/canesm.cfg $canesm_cfg
+    sed -i "s/^runid=.*/runid=${canesm_runid}/g" $canesm_cfg
+    sed -i "s:nemo_repo=.*:nemo_repo=${canesm_source_dir}/CanNEMO/:g" $canesm_cfg
+    sed -i "s:cancpl_repo=.*:cancpl_repo=${canesm_source_dir}/CanCPL/:g" $canesm_cfg
+    sed -i "s/^override_activity_id=.*\#/override_activity_id=\"CCCma\" \#/" $canesm_cfg
+    sed -i "s/^override_source_id=.*\#/override_source_id=\"CanESM5-${canesm_runid}\" \#/" $canesm_cfg
+    return 0
+}
 
-# in plotmix_job
-sed -i -e "s/runid=runid;/runid=${CANESM_RUNID};/" -e "s/username=username;/username=$NAME;/" -e "s/user=USER;/user=$USER;/" ${WRK_DIR}/plotmix_job_${CANESM_RUNID}
+function setup_experiment_bin(){
+    experiment_bin=$1
+    mkdir -p $experiment_bin
+    ln -s ${canesm_source_dir}/CONFIG/COMMON/compile-canesm.sh ${experiment_bin}/compile-canesm.sh
+    ln -s ${canesm_source_dir}/CONFIG/COMMON/save_restart_files ${experiment_bin}/save_restart_files
+    ln -s ${canesm_source_dir}/CONFIG/COMMON/tapeload_rs ${experiment_bin}/tapeload_rs
+    ln -s ${canesm_source_dir}/CCCma_tools/scripts/comm/config-canesm ${experiment_bin}/config-canesm
+    ln -s ${maestro_source_dir}/bin/* ${experiment_bin}/
 
-# Create post_jobs directory in $CCRNSRC and link it to $WRK_DIR
-mkdir -p $CCRNSRC/post_jobs
-rm -f $WRK_DIR/post_jobs
-ln -s $CCRNSRC/post_jobs $WRK_DIR/post_jobs
+    # add bin directory to the PATH
+    export PATH="${experiment_bin}:$PATH"
+    return 0
+}
 
-# Link in environment files
-#ln -sf $CCRNSRC/generic/env_setup_file ${WRK_DIR}/BE_env_setup_file
-rm -f ${WRK_DIR}/CanESM_source_link ${WRK_DIR}/code_link
-ln -s $CCRNSRC/CanESM ${WRK_DIR}/CanESM_source_link
-ln -s $CCRNSRC        ${WRK_DIR}/code_link
+function setup_environment_file(){
+    # NOTE: the sequencer specific setup might also add to this file
+    environment_file=$1
 
-########################################################################
-# 8. Wrap-up 
+    # populate rest of the environment file
+    cat ${canesm_source_dir}/CCCma_tools/generic/raw_env_setup_file >> $environment_file
+    sed -i "s#^runid_env=.*;#runid_env=${canesm_runid};#" $environment_file
+    sed -i "s#^WRK_DIR=.*;#WRK_DIR=${WRK_DIR};#" $environment_file
+    sed -i "s#^CCRNSRC=.*;#CCRNSRC=$(dirname $canesm_source_dir);#" $environment_file
+    return 0
+}
 
-### WRITE LOG FILE
-cd ${WRK_DIR}
-echo '~~~' >> .setup-canesm.log
-echo `date` >> .setup-canesm.log
-echo 'setup-canesm ' $@ >> .setup-canesm.log
-echo 'Code corresponds to SHA1s:' >> .setup-canesm.log
-echo 'CanESM:' $CANESM_SHA1 >> .setup-canesm.log
-echo 'CanAM:' $CANAM_SHA1 >> .setup-canesm.log
-echo 'CanDIAG:' $CANDIAG_SHA1 >> .setup-canesm.log
-echo 'CanCPL:' $CANCPL_SHA1 >> .setup-canesm.log
-echo 'CanNEMO:' $CANNEMO_SHA1 >> .setup-canesm.log
-echo 'CCCma_tools:' $CANTOOLS_SHA1 >> .setup-canesm.log
-echo 'NCCONV:' $NCCONV_SHA1 >> .setup-canesm.log
-if [ ! -z "$CANESM_DFFSFX" ]; then
-    echo "CanESM DFF suffix:" $CANESM_DFFSFX >> .setup-canesm.log
-fi
+function init_experiment_directory(){
+    experiment_directory=$(pwd)/${canesm_runid}
+    if [[ -d $experiment_directory ]]; then
+        echo "$experiment_directory already exists! Clean it or choose a different runid."
+        run_directories_already_exist=1
+        return 1
+    fi
 
-### WRITE TO RUNS DB
-datef=`date +"%Y-%m-%d %T"`
-userf=`whoami`
+    mkdir -p $experiment_directory
+    cd $experiment_directory 
+    export WRK_DIR=$(pwd)
 
-sqlite3 /home/scrd104/dbs/setup-canesm.db  << EOF
-                            INSERT INTO runs (runid, date, user, config, ver, repo, sha1, wrkdir)
-                            values('${CANESM_RUNID}', '${datef}', '${userf}', '${CANESM_CONFIG}', 
-                                   '${CANESM_VER}', '${CANESM_REPO}', '${CANESM_SHA1}', '${WRK_DIR}');
-EOF
+    # canesm files
+    ln -s $canesm_source_dir CanESM_source_link
+    cp ${canesm_source_dir}/CONFIG/${canesm_config}/unverified_runmodes.cfg .
+    setup_canesm_cfg ${experiment_directory}/canesm.cfg
+    setup_experiment_bin ${experiment_directory}/bin
+    setup_environment_file ${experiment_directory}/env_setup_file
 
-### Initiate .${runid}-log.db
-#LOG_DB="$CCRNSRC/../${runid}-log.db"
-if [ -z "$CANESM_DFFSFX" ]; then
-    LOG_DB="$CCRNSRC/../${CANESM_RUNID}-log.db"
-    CFG_BRANCH="${CANESM_RUNID}"
-else
-    LOG_DB="$CCRNSRC/../${CANESM_RUNID}_${CANESM_DFFSFX}-log.db"
-    CFG_BRANCH="${CANESM_RUNID}_${CANESM_DFFSFX}"
-fi
+    # setup maestro in a local "sequencer" directory
+    #   (this tool is assumed to have been added to the experiment bin directory)
+    setup-maestro $maestro_source_dir $(pwd)/sequencer ${source_repo_location}/tmp_sequencing_files ${canesm_runid} ${experiment_directory}/env_setup_file
 
+    # Create a link to the sequencer directory under .suites/canesm, using the runid as the link name (for XO, etc)
+    mkdir -p ~/.suites/canesm
+    ln -s $(pwd)/sequencer ~/.suites/canesm/${canesm_runid}
 
-if [ ! -f $LOG_DB ]; then
-    touch $LOG_DB
-    sqlite3 $LOG_DB "CREATE TABLE events (Date VARCHAR, Event VARCHAR, Config_SHA1 VARCHAR, CanESM_SHA1 VARCHAR, Production VARCHAR)"
-fi
+    cd - >> /dev/null 2>&1
+    return 0
+}
 
-### Define config files and initiate repo, hard copying in the files from the WRK_DIR
-config_repo=".config-repo"
-config_files="canesm.cfg make_*_${CANESM_RUNID} make_merged_diag_script compile_${CANESM_RUNID} save_restart_files_${CANESM_RUNID} tapeload_rs_${CANESM_RUNID}"
+function log_setup(){
+    local log_file=${WRK_DIR}/.setup-canesm.log
+    local submodules submodule
 
-# clean old one if necessary and create new config repo
-[ -d $config_repo ] && rm -rf $config_repo
-git clone git@gitlab.science.gc.ca:CanESM/CanESM_run_config.git --branch master --single-branch $config_repo || 
-    bail "Failed to create config repo!"
+    echo "Setup CanESM" >> $log_file
+    echo $(date) >> $log_file
+    echo "$SETUP_SCRIPT_NAME $SETUP_ARGS" >> $log_file
 
-# create branch and override existing remote branch 
-cd $config_repo
-git checkout -b $CFG_BRANCH || bail "Failed to create config repo branch for this runid"
-cd $WRK_DIR
-
-# copy config files into config repo
-for cfg_f in .setup-canesm.log $config_files; do
-    for f in $(ls ${cfg_f}); do
-        rm -f ${config_repo}/${f} && cp $f ${config_repo}/${f}
+    # log hash from each submodule
+    cd $canesm_source_dir
+    submodules=$(git submodule status --recursive | awk '{print $2}')
+    echo "CanESM: $(git rev-parse --short HEAD)" >> $log_file
+    for submodule in $submodules; do
+        cd ${canesm_source_dir}/${submodule}
+        echo "$submodule: $(git rev-parse --short HEAD)" >> $log_file
     done
-done
-# set README for this branch and hard link it into the setup directory
-printf "# ${CANESM_RUNID}\n\n" > README.md
-printf "### Description\n\n" >> README.md
-printf "### List of Changes/Interventions\n\n" >> README.md
-rm -f ${config_repo}/README.md && cp README.md ${config_repo}/README.md
+}
 
-### Setup hpfx runlog directory and add entry into hpfx runlist
-hpfx_rnlg_dir="${HPFX_RUNLOG_DIR}/${CFG_BRANCH}"
-hpfx_rnlst_entry="<TR><TD>${CFG_BRANCH}</TD><TD>${datef}</TD><TD>${USER}</TD></TR>"
-if [ ! -d $hpfx_rnlg_dir ] ; then
-    # make runid directory
-    mkdir -p $hpfx_rnlg_dir || bail "Failed to create the runlog hpfx directory : $hpfx_rnlg_dir"
-    
-    # copy in html templates and set permissions so they can be updated
-    cp -r ${HPFX_RUNLOG_DIR}/templates/* ${hpfx_rnlg_dir}/ || bail "Failed to copy html templates into $hpfx_rnlg_dir"
-    chmod -R g+w ${hpfx_rnlg_dir}
+function on_exit(){
+    # clean up function on error exit
+    if (( $1 != 0 )); then
+        echo "$(basename $0): ERROR OCCURRED IN THE SETUP"
+        if ! [[ $fetch_method == "link" ]]; then
+            [[ -d $temp_canesm_clone_location ]] && rm -rf $temp_canesm_clone_location
+        fi
 
-    # add run entry to hpfx run-list
-    echo "$hpfx_rnlst_entry" >> ${HPFX_RUNLOG_DIR}/runlist
-else
-    # replace existing runlist entry with updated date
-    entry_id="<TR><TD>${CFG_BRANCH}</TD>"
-    grep -F "$entry_id" ${HPFX_RUNLOG_DIR}/runlist >> /dev/null || present="no"     # check if identifier is present in the runlist
-    if [ "$present" = "no" ] ; then
-        echo "adding new entry to hpfx runlist.."
-        echo "$hpfx_rnlst_entry" >> ${HPFX_RUNLOG_DIR}/runlist                          
-    else
-        echo "runid entry exists in hpfx runlist.. updating" 
-        sed -i "s#${entry_id}.*#${hpfx_rnlst_entry}#" ${HPFX_RUNLOG_DIR}/runlist
+        # if this was fresh experiment, clean the directory and stored source repos if 
+        #   they exist
+        if ! (( run_directories_already_exist == 1 )); then
+            [[ -d ${experiment_directory} ]] && rm -rf $experiment_directory
+            [[ -d ${source_repo_location} ]] && rm -rf $source_repo_location
+        fi
     fi
-fi
+}
+trap 'on_exit $?' EXIT
 
-### Log Setup Event
-[ $CANESM_CMIP -eq 1 ] && flgs="-t" || flgs="-t -d"   # use 'development' mode if CANESM_CMIP flag = 0
-$CCRNSRC/CanESM/CCCma_tools/scripts/comm/strict_check $flgs $CANESM_RUNID setup $config_files
-[ $? -ne 0 ] && bail "Failed to log setup event!"
-
-### Give them a message for that really fuzzy feeling that everything worked...
-printf "\n\n \t *** SETUP-CANESM *** \n\n"
-printf "\t Successfully cloned $CANESM_REPO into ${CCRNSRC} and checked out ${CANESM_VER}. \n\n"
-printf "\t Setup the interactive CCCma environment (now) by executing the following line: \n"
-printf "\n\t\t . env_setup_file \n\n\t *** \n\n"
-
-### AUTOMATED compiling / saving / running
-if [ "$ALL" == "1" ] ; then
-   echo "ALL is on"
-   COMPILE=1
-   SAVE=1
-   RUN=1
-   . env_setup_file
-fi
-
-if [ "$COMPILE" == "1" ] ; then
-   . env_setup_file
-   echo "Trying to compile the default setup from $CANESM_SHORT_SHA1"
-   ./make_job_${CANESM_RUNID}
-   found_job=`ls -1 ${CANESM_RUNID}*_job | head -1`
-   [ -z "$found_job" ] && { echo "Could not find a job to submit..." ; exit 1 ; }
-   ./compile_${CANESM_RUNID} $found_job
-fi
-if [ "$SAVE" == "1" ] ; then
-   . env_setup_file
-   echo "Saving default restart files"
-   ./save_restart_files_${CANESM_RUNID}
-fi
-if [ "$RUN" == "1" ] ; then
-   . env_setup_file
-   found_job=`ls -1 ${CANESM_RUNID}*_job | head -1`
-   [ -z "$found_job" ] && { echo "Could not find a job to submit..." ; exit 1 ; }
-   echo "Submitting default job $found_job to brooks"
-   rsub $TRUE_HOST $found_job
-fi
+#~~~~~~~~~~~~~~
+# Main Program
+#~~~~~~~~~~~~~~
+process_setup_params
+load_site_profile
+setup_source_directories
+init_experiment_directory
+log_setup
+echo ""
+echo "Setup complete! Now:"
+echo ""
+echo "  cd ${canesm_runid}"
+echo "  source env_setup_file"
+echo ""
+echo "to set the proper environment for this run"

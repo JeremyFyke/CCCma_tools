@@ -1,0 +1,50 @@
+#!/bin/ksh -e
+#
+#  Author: Yanjun Jiao
+#   Usage: tso.ncount runid [optional yearlist, ctablist, varslist in any orders]
+# Purpose: Count the total number of NetCDF files and the size in the directory
+#---------------------------------------------------------
+# make sure this runid is defined in cmip6_experiments.txt
+. tso.runinfo $runid
+
+#split start_time and stop_time 
+typeset -Z2 start_month stop_month
+if [[ ${#start_time} -eq 4 ]]; then
+  start_year=$start_time
+  start_month=01
+
+  stop_year=$stop_time
+  stop_month=12
+else
+  start_year=${start_time%m*}
+  start_month=${start_time#*m}
+
+  stop_year=${stop_time%m*}
+  stop_month=${stop_time#*m}
+fi
+
+nyear=$((stop_year-start_year))
+[[ $start_month -eq 01 ]] && nyear=$((nyear+1)) 
+
+cd $dirwrk00/$runid/$dircmip6
+[[ $ctablist ]] || ctablist=$(ls )
+
+for ctab in $ctablist; do
+  printf "\n"
+  nth=0
+  variable=$(ls $ctab)
+  for var in $variable; do
+    if [[ -z $varslist || " $varslist " =~ " $var " ]]; then
+      nth=$((nth+1))
+      vers=$(ls -1 $ctab/$var/gn|tail -1)
+      size=$(ls -l $ctab/$var/gn/$vers/*.nc |awk -F" " 'BEGIN { sum=0 } { sum+=$5 } END { printf "%f\n", sum/1024/1024/1024 }')
+      fnum=$(ls $ctab/$var/gn/$vers/*.nc|wc -l) 
+      if [[ $fnum = $nyear ]]; then
+        printf "%5d%10s%25s%5d  %10.3f GB\n" $nth $ctab $var $fnum ${size}
+      else
+        printf "%5d%10s%25s%5d x%10.3f GB\n" $nth $ctab $var $fnum ${size}
+      fi
+    fi
+  done
+done
+

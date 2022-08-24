@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+# Convert the variable from DATA to GRID
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+pfx=$1
+inp=$2
+out=$3
+
+access inp ${pfx}_${inp}
+
+# Convert from DATA TO GRID
+echo "C*RELABL   DATA
+C*         GRID" | ccc relabl inp ${pfx}_${out}
+
+release inp

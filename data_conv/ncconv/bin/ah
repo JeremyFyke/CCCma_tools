@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+# select AH from gz_data_description
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+desc=$2
+out=$3
+
+release desc
+access  desc ${pfx}_${desc}
+
+echo "C*SELECT.  STEP         0         0    1         0    0 NAME   AH" | ccc select desc ${pfx}_${out}
+
+release desc
