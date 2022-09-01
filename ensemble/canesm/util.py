@@ -6,7 +6,7 @@ import sqlite3
 import uuid
 from filelock import FileLock
 import numpy as np
-
+import collections.abc
 
 def log_directory():
     try:
@@ -15,6 +15,27 @@ def log_directory():
         pass
     return appdirs.user_data_dir('canesm-ensemble')
 
+def update(d,u):
+   """
+   Recursively update a dictionary, d, with an update, u.
+
+   If an item appears in only one dictionary, it is included in the result.
+
+   Inputs:
+     d : dict to update
+     u : dict of updates
+   Returns
+     d : updated dict
+
+   Based on:
+   https://stackoverflow.com/questions/3232943/update-value-of-a-nested-dictionary-of-varying-depth
+   """
+   for k, v in u.items():
+      if isinstance(v, collections.abc.Mapping):
+         d[k] = update(d.get(k, {}), v)
+      else:
+         d[k] = v
+   return d
 
 class RemoteFile:
     """
@@ -275,7 +296,7 @@ def convert_date(date, default_month=12) -> str:
     """
     if type(date) is str:
         try:
-            date = f'{int(date)}_m{default_month:02}'
+            date = f'{int(date):04d}_m{default_month:02}'
         except ValueError:
             for mdelim in ['_m', 'm', ':', '-']:
                 if mdelim in date:
@@ -284,13 +305,13 @@ def convert_date(date, default_month=12) -> str:
                 raise ValueError('date format not recognized')
             year = int(date.split(mdelim)[0])  # check that year and month are integers
             month = int(date.split(mdelim)[1])
-            date = f'{year}_m{month:02d}'
+            date = f'{year:04d}_m{month:02d}'
     elif type(date) is int:
-        date = f'{int(date)}_m{default_month:02d}'
+        date = f'{int(date):04d}_m{default_month:02d}'
     elif type(date) is float:
         if abs(int(date) - date) > 0.001:
             raise ValueError('could not interpret float as date format, try YYYY_mMM')
-        date = f'{int(date)}_m{default_month:02d}'
+        date = f'{int(date):04d}_m{default_month:02d}'
     else:
         raise ValueError('could not interpret date format, try YYYY_mMM')
 
@@ -372,11 +393,23 @@ def read_table(filename: str):
     data_dict = {}
     for key in data.keys():
         if ':' in key:
-            try:
-                data_dict[key.split(':')[0]][key.split(':')[1]] = [x for x in data[key].values]
-            except KeyError:
-                data_dict[key.split(':')[0]] = {}
-                data_dict[key.split(':')[0]][key.split(':')[1]] = [x for x in data[key].values]
+            # this column is for a nested dictionary
+            #   note: this approach could be generalized for arbitrary nesting if desired
+            nested_keys = key.split(':')
+
+            # add up to two levels of nested dictionaries
+            if nested_keys[0] not in data_dict:
+                data_dict[nested_keys[0]] = {}
+            if len(nested_keys) > 2 and nested_keys[1] not in data_dict[nested_keys[0]]:
+                data_dict[nested_keys[0]][nested_keys[1]] = {}
+            if len(nested_keys) > 3:
+                raise Exception("Unsupported run table key {}".format(key))
+
+            # populated nested dictionaries
+            if len(nested_keys) == 2:
+                data_dict[nested_keys[0]][nested_keys[1]] = [x for x in data[key].values]
+            elif len(nested_keys) == 3:
+                data_dict[nested_keys[0]][nested_keys[1]][nested_keys[2]] = [x for x in data[key].values]
         else:
             data_dict[key] = [x for x in data[key].values]  # convert to list from array
 

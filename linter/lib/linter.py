@@ -145,22 +145,34 @@ def check_intent(lines):
     for i, line in enumerate(lines):
         sub_line = re.match(r'^\s*(subroutine|function)\s+(\w+)\s*\(\s*([^\n&!\)]*)(\)?)(&?)', line, re.IGNORECASE)
         if sub_line:
+            # if a new function/subroutine, initiate new variable list
+            variables.clear()
+
+            # extract variables from the 3rd group in the above regex and add first line variables if any
             newVars = [x.strip() for x in sub_line[3].split(',') if len(x.strip()) > 0]
             if len(newVars) > 0:
                 variables.extend(newVars)
+
+            # if this line has a continuation character, make it known for the next line
             if len(sub_line[5]) > 0:
                 continuation = True
             continue
 
         if continuation:
+            # pull the remaining variables in this routine/function signature
             sub_line = re.match(r'\s*([^!&\)]*)(\)?)(&?)', line, re.IGNORECASE)
+
+            # variables will be contained in the first regex grouping
             newVars = [x.strip() for x in sub_line[1].split(',') if len(x.strip()) > 0]
             if len(newVars) > 0:
                 variables.extend(newVars)
+
+            # check for a closing ')' in the function signature
             if len(sub_line[2]) > 0:
                 continuation = False
             continue
 
+        # for variables in the call signature make sure they have intent
         var_line = re.match(r'^\s*(real|integer|logical|character|complex)[^:!&]*::\s*\b(\w+)\b', line, re.IGNORECASE)
         if var_line:
             if var_line[2] in variables:

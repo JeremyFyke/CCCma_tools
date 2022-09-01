@@ -1,8 +1,0 @@
-# "anaconda2501_setup" 
-if [ -z "$SSMUSE_PLATFORMS" ] ; then
- . /fs/ssm/main/env/ssmuse-boot.sh
-fi
-. ssmuse-sh -x hpco/exp/mib002/anaconda2/anaconda2-5.0.1-hpcobeta2 
-if [ ! -d /fs/ssm/hpco/exp/mib002/anaconda2/anaconda2-5.0.1-hpcobeta2/ubuntu-14.04-amd64-64/bin/. ] ; then
- PATH=`echo $PATH | sed -e 's;:/fs/ssm/hpco/exp/mib002/anaconda2/anaconda2-5.0.1-hpcobeta2/ubuntu-14.04-amd64-64/bin;;'`
-fi

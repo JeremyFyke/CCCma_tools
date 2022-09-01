@@ -8,7 +8,29 @@
 #==================
 # handle arguments
 #==================
-[ -z "$1" ] && { echo "ERROR: You provide the username as the first argument" ; exit 1 ; }
+# flags
+ROOT_ADDRESS=""
+SUPERREPO_NAME=""
+DEFAULT_ROOT_ADDRESS="git@gitlab.science.gc.ca"
+DEFAULT_SUPERREPO_NAME="CanESM5"
+while getopts r:s: flag; do
+    case $flag in
+        r) ROOT_ADDRESS="$OPTARG"   ;;
+        s) SUPERREPO_NAME="$OPTARG" ;;
+        ?) echo "Invalid flag --> $flag <--"; 
+           exit 1 ;;
+    esac
+done
+if [[ -z $ROOT_ADDRESS ]]; then
+    ROOT_ADDRESS=$DEFAULT_ROOT_ADDRESS
+fi
+if [[ -z $SUPERREPO_NAME ]]; then
+    SUPERREPO_NAME=$DEFAULT_SUPERREPO_NAME
+fi
+shift $(( OPTIND - 1 ))
+
+# positional args
+[[ -z "$1" ]] && { echo "ERROR: You provide the username as the first argument" ; exit 1 ; }
 name_space=$1
 if [[ -n "$2" ]] ; then
     # if second argument given, set the remote name to it
@@ -23,37 +45,8 @@ fi
 #=====================================
 [ -d CanAM ] ||  { echo "ERROR: You MUST be in the CanESM super-repo" ; exit 1 ; }
 
-#======================================
-# Determine the gitlab root url to use
-#======================================
-# get list of current remote root addresses from 'git remote -v' output (removing ":namespace/project.git")
-current_root_addresses=$(git remote -v | awk '{print $2}' | sed "s#:.*\.git##g")
-if [[ -n $current_root_addresses ]]; then
-
-    # get UNIQUE root addresses
-    unique_root_addresses=$(echo $current_root_addresses | tr ' ' '\n' | sort -u)
-
-    # select root address to use
-    num_root_addresses=$(echo $unique_root_addresses | wc -w)
-    if (( num_root_addresses == 1 ));  then
-        # only one root address present. Use that
-        ROOT_ADDRESS=$unique_root_addresses
-    else
-        # more than one address present, ask user to select
-        echo "Your repo currently uses more than one url address for your remotes!"
-        echo "select one to apply to this remote..."
-        select address in $unique_root_addresses; do
-            ROOT_ADDRESS=$address
-            break
-        done
-    fi
-else
-    # there are NO remote addresses, default to gitlab.science.gc.ca
-    ROOT_ADDRESS="git@gitlab.science.gc.ca"
-fi
-
 #=================
 # Add the remotes!
 #=================
-git submodule foreach --recursive "git remote add ${remote_name} ${ROOT_ADDRESS}:${name_space}/\$name.git"
-git remote add ${remote_name} ${ROOT_ADDRESS}:${name_space}/CanESM5.git
+git submodule foreach --recursive "git remote add ${remote_name} ${ROOT_ADDRESS}:${name_space}/\$(basename \$name).git"
+git remote add ${remote_name} ${ROOT_ADDRESS}:${name_space}/${SUPERREPO_NAME}.git

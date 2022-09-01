@@ -1,0 +1,6 @@
+
+amor
+====
+
+.. automodule:: amor
+    :members:

@@ -1,0 +1,38 @@
+
+Found user requested vars 'tos uo vo thetao obvfsq' in Omon table
+
+Converted obvfsq without exceptions
+
+Converted thetao without exceptions
+
+Converted tos without exceptions
+
+Converted uo without exceptions
+
+Converted vo without exceptions
+
+
+-----------------------------------------
+pycmor stats:
+	no. of variables inspected:             	5
+	no. vars with undefined diag files:     	0
+
+	no. vars with undefined diag files AND 
+	w/o CCCma Check:                        	0
+
+	Attempted conversions:                  	5
+	Errors:
+		CMIP6/CCCma CMOR table inconsistencies: 0
+		CCCma table definition errors:          0
+		optional deck pblms:                    0
+		not found:                              0
+		CMOR exceptions:                        0
+		pycmor exceptions:                      0
+
+	vars converted w/o exceptions:          	5
+
+-----------------------------------------
+CMOR output stats:
+	CMOR logs produced:             5
+	No. logs with CMOR warnings:    5
+	No. logs with CMOR errors:      0

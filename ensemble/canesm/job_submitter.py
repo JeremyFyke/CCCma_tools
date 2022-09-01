@@ -2,6 +2,7 @@ from canesm.canesm_database import CanESMensembleDB
 from canesm.exceptions import RemoteError
 from fabric import Connection
 import time
+from datetime import datetime
 
 
 class CanESMsubmitter:
@@ -28,7 +29,7 @@ class CanESMsubmitter:
             raise StopIteration
 
         try:
-            self.current_job = self.db.query('SELECT runid, rundirectory, jobstring '
+            self.current_job = self.db.query('SELECT runid, rundirectory '
                                              'FROM status WHERE submitted=0 AND setup=1 LIMIT 1')
         except FileNotFoundError:
             message = 'Could not find the ensemble database. Have you called "setup-ensemble" ' \
@@ -56,13 +57,14 @@ class CanESMsubmitter:
         runid:
             job to be submitted on remote machine
         """
+        launch_command = f"expbegin -e $SEQ_EXP_HOME -d {datetime.now().strftime('%Y%m%d%H')}"
+        env_setup_commands = f"source ~/.profile >> /dev/null 2>&1; source env_setup_file && "
+        submit_command = f"{env_setup_commands} {launch_command}"
 
         if runid is None:
             runid = self.current_job[0]
             run_directory = self.current_job[1]
-            jobstr = self.current_job[2]
         else:
-            jobstr = self.db.get(column='jobstring', keys=runid)
             run_directory = self.db.get(column='rundirectory', keys=runid)
 
         if not runid:
@@ -72,11 +74,12 @@ class CanESMsubmitter:
                             gateway=Connection(self.db.gateway_conn, self.db.user)) as remote:
                 try:
                     if self.debug:
-                        print(f'. env_setup_file && rsub {self.db.machine} {jobstr}')
+                        print(submit_command)
                     else:
                         with remote.cd(run_directory):
-                            remote.run(f'. env_setup_file && rsub {self.db.machine} {jobstr}')
+                            remote.run(submit_command)
                     self.db.set(column='submitted', keys=runid, values=1)
                     time.sleep(self.delay * 60)
                 except RemoteError:
                     raise RemoteError('could not submit job: ' + runid)
+                print(f"submitted {runid}!")

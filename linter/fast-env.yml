@@ -1,0 +1,4 @@
+name: pyFAST2
+dependencies:
+    - python>=3.6    # any version beyond 
+    - pyyaml

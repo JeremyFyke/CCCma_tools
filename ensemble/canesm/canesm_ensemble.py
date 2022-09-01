@@ -3,6 +3,8 @@ import logging
 import time
 import yaml
 import os
+import re
+import xml.etree.ElementTree as ET
 
 from canesm.canesm_setup import CanESMsetup
 from canesm.canesm_database import CanESMensembleDB
@@ -11,11 +13,32 @@ from canesm.util import divide_list, log_directory
 from canesm.util import convert_date, add_time
 from canesm.util import read_table, table_path
 from canesm.util import RemoteFile
+from canesm.util import update
 from canesm.exceptions import RemoteError
 from fabric import Connection
 from typing import List, Union
 from threading import Thread
+from xml.dom import minidom
 
+"""
+    TODO:
+        - refactor out the remote assumption. Remote setup is desirable, but its also
+            a major maintenace headache. Considering that the tool is generally ran
+            where the tool is setting up the runs, it isn't really needed.
+        - refactor $HOME path assumptions. The initial design of this tool assumes
+            paths are _generally_ from the $HOME directory on the remote platform,
+            which has lead to some annoying maintenance headaches (i.e. when figuring out
+            the path to the base-run when linking source code to another member).
+            Additionally, this inevitably had lead to _some_ paths having $HOME in it,
+            and others not. Absolute paths are superior and more portable
+        - assess abstracting the sequencer specific considerations into their own
+            class or something. Below we only use the 'sequencer' attribute to
+            decide if we need create the maestro 'xflow_overview' file, but it
+            could be used to decide the job submission command (within CanESMSetup).
+            However, we do hope to do a major refactor of this at some point (maybe
+            in moving to imsi/cylc) so it might not be worth doing it with this
+            version which _only_ supports maestro
+"""
 
 class CanESMensemble:
     """
@@ -30,7 +53,7 @@ class CanESMensemble:
     runid
         name of the run
     repo
-        the repository address to clone from
+        the canesm repository address to clone from
     user
         User name on the machine where the job will be ran
     run_directory
@@ -69,13 +92,13 @@ class CanESMensemble:
     >>> esm.start_time = 2000
     >>> esm.stop_time = 2100
     >>> esm.tapeload = True
-    >>> esm.pp_rdm_num_pert = [2, 4, 6]
     >>> esm.setup_ensemble()
     """
 
     def __init__(self, ver: str, config: str, runid: str, repo: str,
                  user: str, run_directory: Union[str, List[str]], machine: str,
-                 gateway_conn: str = 'sci-eccc-in.science.gc.ca'):
+                 gateway_conn: str = 'sci-eccc-in.science.gc.ca',
+                 sequencer: str = 'maestro'):
 
         # ensemble options
         self.ensemble_size = 1
@@ -95,24 +118,26 @@ class CanESMensemble:
         self.setup_flags = None
 
         # machine and user specifications
-        self.machine = machine  # 'hare', 'brooks'
+        self.machine = machine              # where the ensemble will be running
         self.run_directory = run_directory  # directory where the code is cloned
-        self.user = user  # user name used for ssh connections
+        self.user = user                    # user name used for ssh connections
         self.gateway_conn = gateway_conn
 
-        self.phys_parm_from_local = False
-        self.inline_from_local = False
+        # sequencer definition
+        #   Note that this is currently only used to decide if we create the
+        #   maestro xflow_overview file
+        self.sequencer = sequencer
+
+        # namelists to pull from restarts at setup
+        self.namelists_to_pull_from_restarts = {}
 
         # dictionaries containing file-specific setup changes
         self.canesm_cfg = {}
-        self.phys_parm = {}
-        self.basefile = {}
-        self.inline_diag_nl = {}
+        self.namelist_mods = {}
         self.cpp_defs = {}
         self.restart_options = {}
 
         self.job_delimiter = '-'
-        self.job_str_zeropad = 3
 
         # loading from a base job
         self.share_member_code = True
@@ -160,7 +185,7 @@ class CanESMensemble:
         """
         opt = yaml.load(open(config_file, 'r'), Loader=yaml.SafeLoader)
 
-        # add default repo value, if not provided
+        # set defaults if not provided
         if not 'repo' in opt.keys():
             opt['repo'] = 'git@gitlab.science.gc.ca:CanESM/CanESM5.git'
 
@@ -171,11 +196,10 @@ class CanESMensemble:
             for key in runs.keys():
                 if key in opt.keys():
                     if type(opt[key]) is dict:
-                        if set(opt[key]) & set(runs[key]):
-                            logging.warning(key + ' values in yaml file will be overwritten by table values')
-                        opt[key] = {**opt[key], **runs[key]}
+                        logging.warning(key + ' values in table file will override those in the yaml file')
+                        opt[key] = update(opt[key], runs[key])
                     else:
-                        logging.warning(key + ' values in yaml file will be overwritten by table values')
+                        logging.warning(key + ' values in table file will override those in the yaml file')
                         opt[key] = runs[key]
                 else:
                     opt[key] = runs[key]
@@ -232,34 +256,45 @@ class CanESMensemble:
         if type(self.runid) is list:
             rid = self.runid[job_num]
         else:
-            rid = self.runid
-            if rid[-1] == self.job_delimiter:
-                rid = rid[:-1]
-            rid = f'{rid}{self.job_delimiter}{job_num + self.first_job_number:0{self.job_str_zeropad}}'
+            raise Exception("Is this branching ever used?!")
         return rid
 
     def broadcast_variables(self):
         """
         Broadcast any variables to be the same length as the ensemble size
+
+        Note: namelists_to_pull_from_restarts is assumed to be the same for
+              all members and doesn't quite follow the convention that lists
+              in the yaml file refer to member-by-member variation
         """
 
         # broadcast the class attributes
         for var in ['run_directory', 'tapeload', 'setup_flags', 'start_time', 'stop_time',
-                    'restart_files', 'restart_dates', 'inline_from_local', 'phys_parm_from_local', 'pp_rdm_num_pert']:
+                    'restart_files', 'restart_dates', 'namelists_to_pull_from_restarts', 'pp_rdm_num_pert']:
             if type(self.__getattribute__(var)) is list:
                 if len(self.__getattribute__(var)) != self.ensemble_size:
                     raise ValueError(f'{var} is not the same length as ensemble size')
             else:
                 self.__setattr__(var, [self.__getattribute__(var)] * self.ensemble_size)
 
-        # broadcast the dictionary entries
-        for var in [self.canesm_cfg, self.basefile, self.phys_parm, self.inline_diag_nl, self.restart_options]:
+        # broadcast the dictionary entries for various file modifications that use single level dictionaries
+        for var in [self.canesm_cfg, self.restart_options]:
             for key in var.keys():
                 if type(var[key]) is list:
                     if len(var[key]) != self.ensemble_size:
-                        raise ValueError(key + ' is not the same length as ensemble size')
+                        raise ValueError(f'{key} is not the same length as ensemble size')
                 else:
                     var[key] = [var[key]] * self.ensemble_size
+
+        # broadcast variables that exist in two level dictionaries
+        for var in [ self.namelist_mods ]:
+            for nested_dict in var.keys():
+                for key, values in var[nested_dict].items():
+                    if type(values) is list:
+                        if len(values) != self.ensemble_size:
+                            raise ValueError(f'The given list of {key} in {nested_dict} is not the same lenght as the ensemble size')
+                    else:
+                        var[nested_dict][key] = [ values ] * self.ensemble_size
 
     def _setup_job(self, job_num: int, setup_on_remote: bool = True) -> CanESMsetup:
         """
@@ -285,53 +320,83 @@ class CanESMensemble:
         job.gateway_conn = self.gateway_conn
         job.tapeload = self.tapeload[job_num]
         job.setup_flags = self.setup_flags[job_num]
-        job.phys_parm_from_local = self.phys_parm_from_local[job_num]
-        job.inline_from_local = self.inline_from_local[job_num]
         job.start_time = self.start_time[job_num]
         job.stop_time = self.stop_time[job_num]
+        job.namelists_to_pull_from_restarts = self.namelists_to_pull_from_restarts[job_num]
 
-        job.phys_parm = {key: self.phys_parm[key][job_num] for key in self.phys_parm.keys()}
-        job.basefile = {key: self.basefile[key][job_num] for key in self.basefile.keys()}
         job.canesm_cfg = {key: self.canesm_cfg[key][job_num] for key in self.canesm_cfg.keys()}
-        job.inline_diag_nl = {key: self.inline_diag_nl[key][job_num] for key in self.inline_diag_nl.keys()}
         job.restart_files = {key: self.restart_options[key][job_num] for key in self.restart_options}
+        job.namelist_mods = {namelist: { var : values[job_num] for var, values in namelist_mods.items() }
+                                for namelist, namelist_mods in self.namelist_mods.items() }
         job.cpp_defs = self.cpp_defs
 
         job.canesm_cfg['parent_runid'] = self.restart_files[job_num]
         job.canesm_cfg['parent_branch_time'] = convert_date(self.restart_dates[job_num])
 
         if self.pp_rdm_num_pert[job_num] is not None:
-            job.phys_parm['pp_rdm_num_pert'] = self.pp_rdm_num_pert[job_num]
+            if 'PHYS_PARM' in job.namelist_mods.keys():
+                job.namelist_mods['PHYS_PARM']['pp_rdm_num_pert'] = self.pp_rdm_num_pert[job_num]
+            else:
+                job.namelist_mods['PHYS_PARM'] = { 'pp_rdm_num_pert' : self.pp_rdm_num_pert[job_num] }
 
         if setup_on_remote:
             base_directory = None
-            share_exec = False
-            if self.share_member_code and (job_num > 0):
-                base_directory = os.path.join(self.run_directory[0], self.job_runid(0))
-                if self.share_executables:
-                    share_exec = True
-            job.setup_job(base_directory=base_directory, share_executables=share_exec)
+            base_member = False
+            if self.share_member_code:
+                if (job_num > 0):
+                    base_directory = os.path.join(self.run_directory[0], self.job_runid(0))
+                    base_member = False
+                else:
+                    base_member = True
+
+            job.setup_job(share_executables=self.share_executables, share_source_code=self.share_member_code,
+                            base_directory=base_directory, base_member=base_member)
         return job
 
     def verify_setup(self):
         """
         Check that the ensemble has a valid setup
 
+        Note: namelists_to_pull_from_restarts is assumed to be the same for
+              all members and doesn't quite follow the convention that lists
+              in the yaml file refer to member-by-member variation
+
+        Assumptions
+        -----------
+            - that this function is called after the variables have been broadcast across the ensemble
+
         Returns
         -------
             True if something differs between the ensemble members, False otherwise
         """
 
-        for var in [self.restart_dates, self.restart_files, self.start_time, self.stop_time]:
+        # we assume that if the first member is set, the other should be as well
+        for var in [self.restart_dates[0], self.restart_files[0], self.start_time[0], self.stop_time[0]]:
             if var is None:
                 raise ValueError('restarts_dates, restart_files, start_time and stop_time must be set')
+
+        # this is assumed to be the same across members
+        if self.namelists_to_pull_from_restarts:
+            acceptable_component_keys = [ 'agcm', 'coupler', 'ocean' ]
+            for component, component_namelists in self.namelists_to_pull_from_restarts[0].items():
+                if component not in acceptable_component_keys:
+                    err_string = f'namelists_to_pull_from_restarts only accepts namelists for one of the following components: '
+                    err_string += f' {" ".join(acceptable_component_keys)}'
+                    raise ValueError(err_string)
+                if not component_namelists:
+                    err_string = 'namelists_to_pull_from_restarts requires a non-empty list for each given component key!'
+                    raise ValueError(err_string)
+                if not type(component_namelists) is list:
+                    err_string = 'namelists_to_pull_from_restarts expects a list of namelists to pull from the given components'
+                    err_string += ' restart!'
+                    raise ValueError(err_string)
 
         if self.share_executables and not self.share_member_code:
             self.logger.warning('If executables are going to be shared the `share_member_code` option should be `True`')
 
-        if 'pp_rdm_num_pert' in self.phys_parm.keys():
-            raise ValueError('pp_rdm_num_pert is a bit special and should not be set as part of phys_parm. '
-                             'Use pp_rdm_num_per: value instead.')
+        if 'PHYS_PARM' in self.namelist_mods.keys() and 'pp_rdm_num_pert' in self.namelist_mods['PHYS_PARM'].keys():
+            raise ValueError('pp_rdm_num_pert is a bit special and should not be set as part of namelist_mods. '
+                             'Use pp_rdm_num_pert: value instead.')
 
         if len(set(self.restart_options.keys()) & {'runid_in_a', 'runid_in_c', 'runid_in'}) > 0:
             raise ValueError('runid_in is a bit special and should not be set as part of restart_options. '
@@ -344,14 +409,20 @@ class CanESMensemble:
         if self.ensemble_size == 1:
             return True
 
+        # for ensembles, make sure there is SOME variation between them
         for var in [self.pp_rdm_num_pert, self.restart_dates, self.restart_files, self.start_time, self.stop_time]:
             if type(var) is list:
                 if len(set(var)) > 1:
                     return True
 
-        for var in [self.canesm_cfg, self.basefile, self.phys_parm, self.inline_diag_nl]:
+        for var in [self.canesm_cfg]:
             for key in var.keys():
                 if len(set(var[key])) > 1:
+                    return True
+
+        for namelist, modifications in self.namelist_mods.items():
+            for var, values in modifications.items():
+                if len(set(values)) > 1:
                     return True
 
         raise ValueError('All ensemble members appear to be identical')
@@ -420,8 +491,69 @@ class CanESMensemble:
                 if self.submit_ensemble:
                     self.submitter.submit(runid)
 
+        if self.sequencer == "maestro":
+            self.produce_maestro_xflow_overview_file()
+
         if self.config_file:
             self.copy_config_to_remote()
+
+    def produce_maestro_xflow_overview_file(self, suite_dir : str = "$HOME/.suites/canesm",
+                                                  template_file : str = "sequencer/defaults/ensemble_overview.xml"):
+        """
+            For the ensemble generate an xflow overview file that can be used to monitor the ensemble within
+            xflow_overview.
+
+            Parameters
+            ----------
+            suite_dir :
+                The assumed location for the user canesm suites directory (which should contain links to their runs)
+                Note that if the SEQ_EXP_HOME for the run is actually named with the runid, we would
+                be able to point directly to it. However, to keep WRK_DIR clean/organized, we added a
+                "sequencer" directory instead. This can be reconsidered later
+            template_file:
+                The template xml file used to generate the ensemble specific one
+
+            Note:
+                - why the hell is run_directory a list?
+        """
+        # define pertinent paths on the remote machine
+        overview_file_name = f"maestro_overview_{self.user}_{self.config}_ens.xml"
+        tmp_overview_file_name = f"tmp_{overview_file_name}"
+        abs_path_to_overview_file = os.path.join(self.run_directory[0], overview_file_name)
+
+        # if suite_dir has any environment variables in it, expand it using the remote machine's value
+        if re.match(r".*\$.*", suite_dir):
+            split_path = suite_dir.split("/") 
+            for path_chunk in split_path:
+                if re.match(r"^\$.*", path_chunk):
+                    with Connection(self.machine, self.user, gateway=Connection(self.gateway_conn, self.user)) as c:
+                        result = c.run(f'echo {path_chunk}')
+                    expanded_var = result.stdout.strip()
+                    suite_dir = re.sub(f"\{path_chunk}",expanded_var,suite_dir)
+
+        # build xml file contents
+        root_element = ET.Element("GroupList")
+        group_element = ET.Element("Group")
+        group_element.set("name", f"{self.user} {self.config} {self.ver} ensemble")
+        for runid in self.runids:
+            exp_element = ET.Element('Exp')
+            exp_element.text = os.path.join(suite_dir, runid)
+            group_element.append(exp_element)
+        root_element.append(group_element)
+
+        # write to local file and then place on remote machine
+        pretty_xml_string = minidom.parseString(ET.tostring(root_element)).toprettyxml(indent="    ")
+        with open(tmp_overview_file_name, "w") as f:
+            f.write(pretty_xml_string)
+        with Connection(self.machine, self.user, gateway=Connection(self.gateway_conn, self.user)) as c:
+            c.put(tmp_overview_file_name, abs_path_to_overview_file)
+        os.remove(tmp_overview_file_name)
+
+        # output useful message advising user of functionality
+        print("xflow overview file produced - once submitted, to monitor ensemble with xflow_overview")
+        print(" navigate to the where the ensemble was setup and run:")
+        print(f"     xflow_overview -suites {overview_file_name}")
+        print("*requires X window")
 
     def extend_ensemble(self, years: Union[int, str]):
         """
@@ -436,7 +568,6 @@ class CanESMensemble:
         for job in self.jobs:
             job.extend_run(years)
             self.db.set(column='submitted', keys=job.runid, values=0)
-            self.db.set(column='jobstring', keys=job.runid, values=job.job_str)
             if self.submit_ensemble:
                 self.submitter.submit(job.runid)
 

@@ -1,20 +1,33 @@
 #!/bin/bash
+# TODO: come up with consistent method for handling namelist and eventually get
+#       ALL from the config directory.
+
+# get configuration settings
+source canesm.cfg || { echo "canesm.cfg must exist!"; exit 1;}
+
+# make temporary run location if necessary
+[[ -z "$TMP_DIR" ]] && TMP_DIR=$(pwd)/tmp_run
+mkdir -p $TMP_DIR 
+cd $TMP_DIR
+
+# get input files that don't exist locally
+cp -r -u $INPUT_DIR/* .
 
 # Get rid of old run files in the PWD
-./clean
+${WRK_DIR}/clean
+
+# get necessary namelists for this run
+cp -f ${WRK_DIR}/config/modl.dat_${runid} modl.dat
+cp -f ${WRK_DIR}/config/nl_coupler_par_${runid} nl_coupler_par
+
+# link in AGCM, CPL, and nemo executables if they aren't present
+[[ -e ${agcm_exec} ]]       || ln -s ${EXEC_STORAGE_DIR}/${agcm_exec} 
+[[ -e ${coupler_exec} ]]    || ln -s ${EXEC_STORAGE_DIR}/${coupler_exec} 
+[[ -e ${nemo_exec} ]]       || ln -s ${EXEC_STORAGE_DIR}/${nemo_exec} 
 
 # Set the execution environment
-
-# -- "big endian format conversion"
-export F_UFMTENDIAN='big'
-# -- likely for stack size per thread
-export OMP_STACKSIZE=1G
-# -- Increase stack size limit
-ulimit -s unlimited
-#
-export OMP_NUM_THREADS=2
+source ${WRK_DIR}/config/runtime_environment
 
 # Run the model. Note the "-n" MPI allocations below
 # must match the AGCM compilation and NEMO namelist
-
-time mpiexec -n 4 ./AGCM : -n 1 ./CPL : -n 6 ./nemo.exe
+time mpiexec -n 4 ./${agcm_exec} : -n 1 ./${coupler_exec} : -n 6 ./${nemo_exec}
