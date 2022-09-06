@@ -213,10 +213,22 @@ if [ "$nocp" != 'no' ] ; then
 else
    samefs $file .
    status=$?
-     #  make a copy
+   if [ $status -eq 0  -a `stat -c '%U' $file` = `stat -c '%U' .` ] ; then
+     # if files reside on the same file system and belong to the same user, make hard links
+     if [ ! -d $file ] ; then
+       echo "make hardlink to a single file"
+       ln $file $fn
+     else
+       echo "make hardlinks to all files in a directory"
+       mkdir -p $fn
+       ln $file/* $fn/
+     fi
+   else
+     # otherwise, make a copy
      echo "make copy"
      cp -Lrp $file $fn
      chmod -R u+w $fn
+   fi
    if [ "$?" -ne 0 ] ; then
      echo "$error in ACCESS: file $file has not been copied"
      echo "                  into $fn"
