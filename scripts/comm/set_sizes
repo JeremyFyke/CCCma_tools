@@ -50,12 +50,11 @@ def prepare_output_vars_spectral(input_namelists : dict) -> dict:
                         ('ntraca','crit_param_canam_scalar'),   # number of advected tracers in the AGCM
                         ('ioztyp','crit_param_canam_scalar'),   # switch for input ozone distribution
                         ('ioxtyp','crit_param_canam_scalar'),   # switch for input oxidants distribution
-                        ('nnode_a','crit_param_canam_scalar'),  # nnode_a number of nodes used to run the AGCM
-                        ('NRFP','crit_param_canam_scalar') ]    # number of secondary radiation calls
+                        ('nnode_a','crit_param_canam_scalar') ] # nnode_a number of nodes used to run the AGCM
 
     # define list of variables that have no processing/checks/derivations required
     #   - i.e. they get output as they are
-    simple_output_vars = ['NRFP','ntld','ntlk','initpool','lndcvrmod','lndcvr_offset',
+    simple_output_vars = ['ntld','ntlk','initpool','lndcvrmod','lndcvr_offset',
                           'lonsl','lonsld','nlat','nlatd','lon','lond','ilev','levs','ntwt']
 
     # initiate dictionaries
@@ -162,7 +161,6 @@ def prepare_output_vars_gem(input_namelists : dict) -> dict:
     #   - ex: (var_name, namelist_name)
     vars_to_extract = [ ("IOZTYP", "cccma_psizes"),             # switch for ozone distribution
                         ("LEVOZ", "cccma_psizes"),              # number of ozone levels
-                        ("NRFP", "cccma_psizes"),               # number of secondary radiation calls
                         ("hyb", "vert_layers")]                 # list of GEM vertical levels
 
     # initiate dictionaries

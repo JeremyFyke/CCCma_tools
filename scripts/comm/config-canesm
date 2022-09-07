@@ -127,21 +127,6 @@ function determine_modl_dat_to_extract(){
 }
 
 function config_agcm_modl_dat(){
-    local NRFP
-
-    # determine the number of radiative forcing calls for the
-    # radiative forcing scenario
-    case $RF_SCENARIO in
-        SRESA1B|SRESA2|SRESB1) NRFP=1 ;;
-                        2XCO2) NRFP=1 ;;
-                      2X4XCO2) NRFP=2 ;;
-                   4XCO2_GHAN) NRFP=2 ;;
-                       CFMIPA) NRFP=3 ;;
-                       AERORF) NRFP=6 ;;
-                        PAMRF) NRFP=6 ;;
-                            *) NRFP=1 ;;
-    esac
-
     # make the modifications - everything beyond the above set vars should
     #   come in through the config file (canesm.cfg)
     mod_nl modl.dat ntld            \
@@ -166,7 +151,6 @@ function config_agcm_modl_dat(){
                     iyear           \
                     ilaun           \
                     nnode_a         \
-                    NRFP            \
                     delt            \
                     ksteps          \
                     isbeg           \
@@ -201,12 +185,14 @@ function config_agcm_modl_dat(){
                     ghg_f114_scn_offset >> ${mod_nl_log_file} 2>&1
 }
 
-function config_agcm_RF_RTP(){
-    local rf_scenario
-    rf_scenario=$RF_SCENARIO
-    mod_nl RF_RTP   rf_scenario \
-                    trop_idx \
-                    start_year_r >> ${mod_nl_log_file} 2>&1
+function config_agcm_PHYS_PARM(){
+    local pp_radforce_scenario
+    local ap_radforce_trop_idx
+
+    pp_radforce_scenario=$RF_SCENARIO
+    ap_radforce_trop_idx=$trop_idx
+    mod_nl PHYS_PARM   _char_pp_radforce_scenario \
+                       ap_radforce_trop_idx >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_agcm_namelists(){
@@ -255,8 +241,8 @@ function get_and_config_agcm_namelists(){
     if [[ "$namelists_to_extract" == *modl.dat* ]]; then
         config_agcm_modl_dat
     fi
-    if [[ "$namelists_to_extract" == *RF_RTP* ]]; then
-        config_agcm_RF_RTP
+    if [[ "$namelists_to_extract" == *PHYS_PARM* ]]; then
+        config_agcm_PHYS_PARM
     fi
 }
 
@@ -654,7 +640,7 @@ function set_simulation_time_vars(){
     [[ $run_stop_time  =~ ^[0-9]{1,4}$ ]] && run_stop_time="${run_stop_time}:12"
     [[ $run_segment_start_time =~ ^[0-9]{1,4}$ ]] && run_segment_start_time="${run_segment_start_time}:1"
     [[ $run_segment_stop_time  =~ ^[0-9]{1,4}$ ]] && run_segment_stop_time="${run_segment_stop_time}:12"
-    
+
     # split dates
     run_start_year=${run_start_time%:*}
     run_start_month=${run_start_time#*:}
