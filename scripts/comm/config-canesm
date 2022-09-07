@@ -113,6 +113,44 @@ function get_canesm_config_params(){
     done
 }
 
+function set_model_variant_settings() {
+    # Set downstream namelist settings for specific model versions/variants
+    case $model_version in
+        5.1)
+            landfrac_bug=.false.
+            momentum_flux='bilinear'
+            water_flux='conservative'
+            heat_flux='conserve_2nd'
+            windspeed='bilinear'
+            ice_melt='conserve_2nd'
+            pressure='bilinear'
+            tracer='bilinear'
+            case $model_variant in
+                p1)
+                    : # no additional changes on p1
+                ;;
+                p2)
+                    ap_uicefac=5688.50406908683
+                    ap_facaut=0.235539137374664
+                    ap_facacc=5.3874285434851
+                    ap_scale_scmbf=0.0493452198378049
+                    ap_weight=0.816532120966597
+                    ap_drngat=0.174833656809892
+                    ap_alf=3970187.0502
+                    ap_taus1=2332.2139267756
+                    ap_ct=0.00115458389456105
+                ;;
+                *)
+                    bail "Invalid model version/variant combo! --> ${model_version}-${model_variant} <-- "
+                ;;
+            esac
+            ;;
+        *)
+            bail "Invalid model version! --> ${model_version} <-- "
+        ;;
+  esac
+}
+
 function determine_modl_dat_to_extract(){
     local modl_dat_to_extract
     case $runmode in
@@ -191,8 +229,17 @@ function config_agcm_PHYS_PARM(){
 
     pp_radforce_scenario=$RF_SCENARIO
     ap_radforce_trop_idx=$trop_idx
-    mod_nl PHYS_PARM   _char_pp_radforce_scenario \
-                       ap_radforce_trop_idx >> ${mod_nl_log_file} 2>&1
+    mod_nl PHYS_PARM    _char_pp_radforce_scenario \
+                        ap_uicefac \
+                        ap_facaut \
+                        ap_facacc \
+                        ap_scale_scmbf \
+                        ap_weight \
+                        ap_drngat \
+                        ap_alf \
+                        ap_taus1 \
+                        ap_ct \
+                        ap_radforce_trop_idx >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_agcm_namelists(){
@@ -884,9 +931,8 @@ set_simulation_time_vars run_start_time=$run_start_time run_stop_time=$run_stop_
 ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/cppdefs cppdefs
 
 # get and configure namelists
-# Note: it would be great if these functions didn't need to rely on the
-#   environment, but unfortunately, many of the variables come from sourcing
-#   canesm.cfg. Once we refactor the configuration system we can improve this
+#   - note that we first apply model variant settings (i.e. p1/p2)
+set_model_variant_settings
 namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
 mkdir -p namelists
 pushd namelists >> /dev/null
