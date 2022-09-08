@@ -931,8 +931,7 @@ set_simulation_time_vars run_start_time=$run_start_time run_stop_time=$run_stop_
 ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/cppdefs cppdefs
 
 # get and configure namelists
-#   - note that we first apply model variant settings (i.e. p1/p2)
-set_model_variant_settings
+[[ "$CONFIG" == "ESM" ]] && set_model_variant_settings # apply model variant settings for coupled runs (i.e. p1/p2)
 namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
 mkdir -p namelists
 pushd namelists >> /dev/null
