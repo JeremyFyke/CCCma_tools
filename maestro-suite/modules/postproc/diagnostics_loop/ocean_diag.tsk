@@ -15,10 +15,13 @@ mkdir $tmp_phys_diag_dir
 (   cd $tmp_phys_diag_dir;                      \
     source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_diag.sh )
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~
-# Run the BGC diagnositcs
-#~~~~~~~~~~~~~~~~~~~~~~~~~
-tmp_bgc_diag_dir=tmp_nemo_bgc_diag_$$
-mkdir $tmp_bgc_diag_dir
-(   cd $tmp_bgc_diag_dir;                   \
-    source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_bgc_diag.sh )
+if [ "$nemo_carbon" = "on" ]; then
+  #~~~~~~~~~~~~~~~~~~~~~~~~~
+  # Run the BGC diagnositcs
+  #~~~~~~~~~~~~~~~~~~~~~~~~~
+  tmp_bgc_diag_dir=tmp_nemo_bgc_diag_$$
+  mkdir $tmp_bgc_diag_dir
+  (   cd $tmp_bgc_diag_dir;                   \
+      source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_bgc_diag.sh )
+fi
+
