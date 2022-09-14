@@ -63,13 +63,14 @@ class scheduler():
     """
     def __init__(self, scheduler_name):
         self.type = scheduler_name
+        print("Init shceduler")
         # Move this into a json!(?)
         self._syntax = {
             "pbs" : {
                 "directive_prefix" : "#PBS",
                 "submission_command" : "qsub",
                 "queue_info_command" : "qstat",
-                "output_redirect" : "-oe {PATH}_$PBS_JOBID.oe",
+                "output_redirect" : "-o {PATH}.o",
                 "nominal_directives" : [
                     "-l walltime=01:00:00",
                     "-l select=1:mem=100GB"

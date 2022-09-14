@@ -642,6 +642,7 @@ class Simulation(Configuration):
         self.seq.config()
 
         # Maybe should be a json-specified list of utility scripts that can be extracted, perhaps to bin or wrk_dir
+        os.chdir(self.run_config['work_dir'])
         shutil.copy(os.path.join(self.imsi_config_path, "models", "save_restart_files.sh"), "save_restart_files.sh")
         #for k, v in self.database['utility_config'].items():
         #    shutil.copy(os.path.join(self.imsi_config_path, v), os.path.join(self.run_config['work_dir'], k))

@@ -12,6 +12,7 @@ to support submissions to different batch schedulers.
 import shutil
 import os
 from imsi.sequencers import imsi_sequencer
+import subprocess
 
 class imsi_sequencer_iss(imsi_sequencer):
     """
@@ -34,7 +35,10 @@ class imsi_sequencer_iss(imsi_sequencer):
         os.chdir(self.sim.run_config['work_dir'])
         self.__write_submission_file()
         self.__write_diag_submission_file()
-        os.mkdir(os.path.join(self.sim.run_config['work_dir'], 'listings'))
+
+        listings_dir = os.path.join(self.sim.run_config['work_dir'], 'listings')
+        if not os.path.exists(listings_dir):
+            os.mkdir(listings_dir)
         
         os.chdir(os.path.join(self.sim.run_config['work_dir'], 'config'))
         self.__write_time_parameters()
@@ -128,4 +132,4 @@ class imsi_sequencer_iss(imsi_sequencer):
         os.chdir(wrk_dir)
         cmd = self.sim.scheduler.submission_command
         submission_fullpath = os.path.join(wrk_dir, f"imsi-submission-{self.sim.run_config['runid']}.sh")
-        subprocess.run([cmd, submission_fullpath])
+        subprocess.run(cmd.split() + [submission_fullpath])
