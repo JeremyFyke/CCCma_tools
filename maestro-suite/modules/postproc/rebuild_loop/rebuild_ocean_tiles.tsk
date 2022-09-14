@@ -10,7 +10,7 @@ if  [ $with_rbld_nemo == 1 ]; then
   #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   # Check if we need to rebuild the initial restart files
   #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  if [[ $job_start_date == $run_start_date ]]; then
+  if [ $nemo_from_rest == 'on' -a [ $job_start_date == $run_start_date ]]; then
       # need to rebuild the files from the initial restart
       #   TODO: assess if we need this anymore
       echo "Rebuilding ocean tiles from the initial restart"
