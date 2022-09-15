@@ -71,6 +71,9 @@ class imsi_sequencer_iss(imsi_sequencer):
             f.write(f"END_YEAR={self.sim.compset_config['end_year']}\n")
             f.write(f"CURRENT_YEAR={self.sim.compset_config['start_year']}\n")
             f.write(f"DIAG_YEAR={self.sim.compset_config['start_year']}\n")
+            f.write(f"MODEL_RESUBMIT=FALSE\n")
+            f.write(f"DIAG_RESUBMIT=FALSE\n")
+
 
     def __write_path_configration(self):
         def write_mk_and_link(path, f):
@@ -107,7 +110,7 @@ class imsi_sequencer_iss(imsi_sequencer):
         script_full_path = os.path.join(self.sim.run_config['work_dir'], f'imsi-submission-{self.sim.run_config["runid"]}.sh')
         self.sim.scheduler.write_simulation_sequencing_file(script_name=script_full_path,
                                                         job_identifier='imsi_run_canesm', user_script_to_source=user_script_to_source,
-                                                        directives=directives, dependencies=[diag_dependency], cycle_flag="IMSI_RESUBMIT")
+                                                        directives=directives, dependencies=[diag_dependency], cycle_flag="MODEL_RESUBMIT")
 
     def __write_diag_submission_file(self):
         """
