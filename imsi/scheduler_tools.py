@@ -149,8 +149,8 @@ class simulation_scheduler(scheduler):
                      "{self.type} on date: {datestr}\n\n")  
 
             # source required input information regarding env vars, settings and timers.
-            f.write(f"source {self.sim.run_config['work_dir']}/config/shell_parameters\n")
             f.write(f"source {self.sim.run_config['work_dir']}/config/computational_environment\n")
+            f.write(f"source {self.sim.run_config['work_dir']}/config/shell_parameters\n")
             f.write(f"source {self.sim.run_config['work_dir']}/config/.simulation.time.state\n")    
             
             # Create and go to the run scratch directory
