@@ -137,7 +137,9 @@ class CanESMensemble:
         self.cpp_defs = {}
         self.restart_options = {}
 
-        self.job_delimiter = '-'
+        # settings for generating runids if only a base runid is given
+        self.runid_delimiter = '-'              # character to place between base id and integer suffix
+        self.runid_integer_suffix_padding = 0   # minimum number of characters to include in the integer suffix
 
         # loading from a base job
         self.share_member_code = True
@@ -254,9 +256,14 @@ class CanESMensemble:
             Name of the job
         """
         if type(self.runid) is list:
+            # a list of runids has been provided
             rid = self.runid[job_num]
         else:
-            raise Exception("Is this branching ever used?!")
+            # a _base_ runid has been given, generate a job specific runid
+            #   by attaching job number to the end of it
+            base_runid = self.runid
+            integer_to_append_to_base = job_num + self.first_job_number
+            rid = f'{base_runid}{self.runid_delimiter}{integer_to_append_to_base:0{self.runid_integer_suffix_padding}}'
         return rid
 
     def broadcast_variables(self):
