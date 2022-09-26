@@ -104,7 +104,7 @@ class simulation_scheduler(scheduler):
             print(f"simulation scheduler setting prefix: {self.submission_command}")
 
     def write_simulation_sequencing_file(self, script_name, job_identifier, user_script_to_source=None, directives=None,
-                                            dependencies=None, cycle_flag="IMSI_RESUBMIT"):
+                                            dependencies=None, cycle_flag="IMSI_RESUBMIT", clean_scratch=True):
         """
         Writes a generic submission file for a scheduler, in the context of an imsi simulation, with resubmission logic, relying on 
         config/.simulation.time.state time tracking.  
@@ -183,3 +183,7 @@ class simulation_scheduler(scheduler):
             if dependencies:
                 for dep in dependencies:
                     f.write(f"   {self.submission_command} {dep}\n")
+
+            if clean_scratch:
+                f.write("rm -rf $IMSI_SCRATCH\n")
+
