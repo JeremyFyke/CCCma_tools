@@ -121,7 +121,7 @@ class imsi_sequencer_iss(imsi_sequencer):
     
         self.sim.scheduler.write_simulation_sequencing_file(script_name=script_full_path,
                                                         job_identifier='imsi_diag_canesm', user_script_to_source=user_script_to_source,
-                                                        cycle_flag="DIAG_RESUBMIT")
+                                                        cycle_flag=None)
 
     def __run(self):
         """
