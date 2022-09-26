@@ -1,0 +1,24 @@
+
+NCCONV_DIR=$RUNPATH/ncconv
+if [[ -z $(which tso.runinfo) ]]; then
+  export PATH=$NCCONV_DIR/bin:$NCCONV_DIR/pycmor:$PATH
+ #source ~/.conda/envs/CMOR/bin/activate CMOR
+  source activate py2_cmor_v1
+fi
+
+# create massive conversion working directory (this will contain the directory tree and output netcdf files produced by CMOR)
+dirwrk00=$NCCONV_DIR/netcdfconv
+mkdir -p $dirwrk00
+cd $dirwrk00
+
+if [[ -d cmip6_experiments ]]; then
+  :
+  # don't overwrite user's table
+  #cd cmip6_experiments
+  #git pull git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git > /dev/null 2>&1
+else
+  # clone in experiment table (most up-to-date master branch)
+  git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master-ryj --single-branch
+fi
+
+cd $dirwrk00

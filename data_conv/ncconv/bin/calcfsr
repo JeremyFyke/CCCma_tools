@@ -1,0 +1,28 @@
+#!/bin/sh
+set -e
+# compute FSR from FSO FSLO FSA FSG
+if [ $# -ne 6 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+fso=$2
+fslo=$3
+fsa=$4
+fsg=$5
+fsr=$6
+
+access fso  ${pfx}_${fso}
+access fslo ${pfx}_${fslo}
+access fsa  ${pfx}_${fsa}
+access fsg  ${pfx}_${fsg}
+
+add fsa  fsg  fsag
+sub fso  fslo fsop
+sub fsop fsag fsri
+
+echo "C* FMSKPLT        -1 NEXT   GT        0.    1        0.    1" | ccc fmskplt fsri ${pfx}_${fsr}
+
+release fso fslo fsa fsg
+rm fsag fsop fsri .ccc_cards

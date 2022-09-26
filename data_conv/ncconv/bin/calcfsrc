@@ -1,0 +1,25 @@
+#!/bin/sh
+set -e
+# compute FSRC from FSO FSLO FSTC
+if [ $# -ne 5 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+fso=$2
+fslo=$3
+fstc=$4
+fsrc=$5
+
+access fso  ${pfx}_${fso}
+access fslo ${pfx}_${fslo}
+access fstc ${pfx}_${fstc}
+
+sub fso  fslo fsop
+sub fsop fstc fsri
+
+echo "C* FMSKPLT        -1 NEXT   GT        0.    1        0.    1" | ccc fmskplt fsri ${pfx}_${fsrc}
+
+release fso fslo fstc
+rm fsop fsri .ccc_cards

@@ -28,15 +28,15 @@ SRC_ROOT="/space/hall3/sitestore/eccc/crd/ppp_src"; export SRC_ROOT
 ROUTPUTQ="$CCRNSRC/.queue" ; export ROUTPUTQ
 OUTPUTQ="$HOME/.queue" ; export OUTPUTQ
 PRNTQ="$CCRNSRC/prnt" ; export PRNTQ
-RTEXTBLS="$CCRNSRC/executables" ; export RTEXTBLS
-SCRIPTS="$CCRNSRC/scripts" ; export SCRIPTS
+RTEXTBLS="$WRK_DIR/executables" ; export RTEXTBLS
+SCRIPTS="$CCRNSRC/CanESM/CCCma_tools/scripts" ; export SCRIPTS
 CCRNOPT="/home/scrd102" ; export CCRNOPT
 CCRNOPTBIN="$CCRNOPT/package/bin" ; export CCRNOPTBIN
 RUNID_BIN="$CCRNSRC/bin" ; export RUNID_BIN
 RUNID_LIB="$CCRNSRC/lib" ; export RUNID_LIB
 DEFDIAG='diag4' ; export DEFDIAG
-USRXBIN="$CCRNSRC/bin_ppp_linux64:$RUNID_BIN" ; export USRXBIN
-EXTRA_LIB="$CCRNSRC/bin_ppp_linux64" ; export EXTRA_LIB
+USRXBIN="$CCRNSRC/CanESM/CCCma_tools/bin_ppp_linux64:$RUNID_BIN" ; export USRXBIN
+EXTRA_LIB="$CCRNSRC/CanESM/CCCma_tools/bin_ppp_linux64" ; export EXTRA_LIB
 USER=`/usr/bin/whoami` ; export USER
 GRP=`id | sed -e 's/^.* gid=[0-9]*(//' | sed -e 's/) .*$//g'`
 # NAME=`/usr/bin/whoami` ; export NAME
@@ -45,10 +45,10 @@ HOSTHW="`uname -m | tr '[a-z]' '[A-Z]'`" ; export HOSTHW
 HOSTID=`/bin/hostname| cut -d'.' -f1 | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' ` ; export HOSTID
 HOSTIDf=`echo $HOSTID |  cut -c 1-3` ; export HOSTIDf
 CCRNINFO="$CCRNSRC/info" ; export CCRNINFO
-CCRNSTD="$CCRNSRC/scripts_linux64/comm" ; export CCRNSTD
-SUBPROC="$CCRNSRC/scripts_linux64/subproc" ; export SUBPROC
+CCRNSTD="$CCRNSRC/CanESM/CCCma_tools/comm" ; export CCRNSTD
+SUBPROC="$CCRNSRC/CanESM/CCCma_tools/subproc" ; export SUBPROC
 BEID="sx" ; export BEID
-BEDIR="$CCRNSRC/scripts_linux64/$BEID" ; export BEDIR
+BEDIR="$CCRNSRC/CanESM/CCCma_tools/$BEID" ; export BEDIR
 VICSV01='ftp1.cccma.ec.gc.ca' ; export VICSV01
 CCRN="$VICSV01" ; export CCRN
 INFODIR="$HOME/info" ; export INFODIR
@@ -65,7 +65,6 @@ OSbin=`$SCRIPTS/subproc/ostarget bin`
 OSexec=`$SCRIPTS/subproc/ostarget executables`
 CCCQSUB='cccqsub' ; export CCCQSUB
 EVF90='ifort_193' ; export EVF90
-PATH=`echo $PATH | sed -e 's/^\/home\/ords\/.*\/diag.*:\.://'`
 if [ -z "$DFLTPATH" ] ; then
    DFLTPATH='/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games' ; export DFLTPATH
 fi
@@ -119,7 +118,7 @@ fi
 FORT_BUFFERED=TRUE ; export FORT_BUFFERED
 FORT_BUFFERCOUNT=100 ; export FORT_BUFFERCOUNT
 FORT_BLOCKSIZE=1048576 ; export FORT_BLOCKSIZE
-PATH=`$SCRIPTS/subproc/clnstrng "$CCRNSRC/bin_ppp_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS/bin_diag:$CCRNOPTBIN:$CCRNSRC/source${OSbin}/$DEFDIAG:.:$PATH" ':'` ; export PATH
+PATH=`$SCRIPTS/subproc/clnstrng "$CCRNSRC/bin_ppp_linux64:$RUNID_BIN:$SCRIPTS/comm:$SCRIPTS/subproc:$SCRIPTS/sx:$RTEXTBLS/bin_diag:$CCRNOPTBIN:$CCRNSRC/CanESM/CanDIAG/$DEFDIAG:.:$PATH" ':'` ; export PATH
 
 
 

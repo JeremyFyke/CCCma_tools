@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+# For fields that used -999 to denote missing values mask the fields.
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+pfx=$1
+inp=$2
+out=$3
+
+access inp ${pfx}_${inp}
+echo "C* FMSKPLT        -1 NEXT   GT     -999.    1     1.E38    1" | ccc fmskplt inp ${pfx}_${out}
+
+release inp

@@ -130,15 +130,14 @@ class CanESMensembleDB:
                          status (runid TEXT PRIMARY KEY,
                          submitted INTEGER DEFAULT 9, 
                          jobidx INTEGER,
-                         jobstring TEXT DEFAULT "",
                          rundirectory TEXT,
                          priority INTEGER DEFAULT 1,
                          setup INTEGER DEFAULT 0)''')
 
             jobs = []
             for idx, job in enumerate(ensemble_jobs):
-                jobs.append((job.runid, 0, idx, job.job_str, job.run_directory, idx, 0))
-            c.executemany('''INSERT OR IGNORE INTO status VALUES (?,?,?,?,?,?,?)''', jobs)
+                jobs.append((job.runid, 0, idx, job.run_directory, idx, 0))
+            c.executemany('''INSERT OR IGNORE INTO status VALUES (?,?,?,?,?,?)''', jobs)
             conn.commit()
 
         return self

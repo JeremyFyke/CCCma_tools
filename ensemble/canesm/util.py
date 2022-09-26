@@ -6,7 +6,7 @@ import sqlite3
 import uuid
 from filelock import FileLock
 import numpy as np
-
+import collections.abc
 
 def log_directory():
     try:
@@ -15,6 +15,27 @@ def log_directory():
         pass
     return appdirs.user_data_dir('canesm-ensemble')
 
+def update(d,u):
+   """
+   Recursively update a dictionary, d, with an update, u.
+
+   If an item appears in only one dictionary, it is included in the result.
+
+   Inputs:
+     d : dict to update
+     u : dict of updates
+   Returns
+     d : updated dict
+
+   Based on:
+   https://stackoverflow.com/questions/3232943/update-value-of-a-nested-dictionary-of-varying-depth
+   """
+   for k, v in u.items():
+      if isinstance(v, collections.abc.Mapping):
+         d[k] = update(d.get(k, {}), v)
+      else:
+         d[k] = v
+   return d
 
 class RemoteFile:
     """

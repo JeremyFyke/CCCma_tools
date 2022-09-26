@@ -65,11 +65,74 @@ function is_directory(){
     return $exit_status
 }
 
+function date_precedes(){
+    # check if the first input date (date1) precedes the second input date (date2)
+    #   where the return status is:
+    #        0 if date1  < date2 (meaning date1 DOES precede date2)
+    #       -1 if date1  > date2 (meaning date1 is after date2)
+    #       -2 if date1 == date2 
+    #
+    #   Additional error status:
+    #       -3 -> incorrect inputs
+    #       -4 -> function could not determine the answer (THIS SHOULDN'T HAPPEN)
+
+    local date1 date1_array date1_year date1_month date1_day date1_dayofyear
+    local date2 date2_array date2_year date2_month date2_day date2_dayofyear
+    date1=$1
+    date2=$2
+    if [[ $# -ne 2 ]]; then
+        >&2 echo "date_precedes: illegal number of input parameters"
+        return -3
+    fi
+    if ! [[ $date1 =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || ! [[ $date2 =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        >&2 echo "date_precedes: input dates must be in YYYY-MM-DD format"
+        return -3
+    fi
+
+    # split dates
+    date1_array=( ${date1//-/ } )
+    date2_array=( ${date2//-/ } )
+    date1_year=$( strip_leading_zeros ${date1_array[0]} )
+    date1_month=$( strip_leading_zeros ${date1_array[1]} )
+    date1_day=$( strip_leading_zeros ${date1_array[2]} )
+    date2_year=$( strip_leading_zeros ${date2_array[0]} )
+    date2_month=$( strip_leading_zeros ${date2_array[1]} )
+    date2_day=$( strip_leading_zeros ${date2_array[2]} )
+
+    if (( date1_year < date2_year )); then
+        # date1 does precede date2
+        return 0
+    elif (( date1_year > date2_year )); then
+        # date1 does NOT precede date2 
+        return -1
+    elif (( date1_year == date2_year )); then
+        # need to check day of year
+        date1_dayofyear=$(conv_month_day_to_day_of_year $date1_month $date1_day) 
+        date2_dayofyear=$(conv_month_day_to_day_of_year $date2_month $date2_day)
+        if (( date1_dayofyear < date2_dayofyear )); then
+            # date1 does precede date2
+            return 0
+        elif (( date1_dayofyear > date2_dayofyear )); then
+            # date1 does NOT precede date2 
+            return -1
+        elif (( date1_dayofyear == date2_dayofyear )); then
+            # dates are equal
+            return -3
+        fi
+    fi
+    return -4
+}
+
 function strip_leading_zeros(){
     # function to strip leading zeros
     local number_to_strip
+    local number_to_output
     number_to_strip=$1
-    echo $number_to_strip | sed 's/^0*//'
+    number_to_output=$(echo $number_to_strip | sed 's/^0*//')
+    
+    # if all numbers were removed, then an all zero number was given, return the last 0
+    [[ -z $number_to_output ]] && number_to_output=0
+    echo $number_to_output
 }
 
 function pad_integer(){
@@ -113,6 +176,27 @@ function is_in_namelist(){
     return $exit_status
 }
 
+function is_in_shellvar_file(){
+    # boolean check to see if a variable definition is present in a 
+    # shell variable file or not
+    set -e
+    local var
+    local shellvar_file
+    local exit_status
+    var=$1
+    shellvar_file=$2
+
+    # begin by assuming variable is present (0 exit status)
+    exit_status=0
+
+    # perform silent grep to check for variable, flipping to non-zero exit status if not present
+    #   - regex explanation:
+    #       ^   => beginning of line
+    #       \s* => 0+ whitespace characters (used on both sides of the given variable)
+    grep -Eq "^\s*${var}=" $shellvar_file || exit_status=1
+    return $exit_status
+}
+
 function get_namelist_var(){
     # extract namelist variable from the given namelist file
     set -e
@@ -133,7 +217,7 @@ function get_namelist_var(){
     #       ^   => beginning of line
     #       \s* => 0+ whitespace characters (used to bound variable and equal sign)
     #       \S+ => 1+ NON-whitespace characters (should be the value)
-    definition_statement=$( grep -oE "^\s*${var}\s*=\s*\S+" $namelist_file )
+    definition_statement=$( grep -oE --color=never "^\s*${var}\s*=\s*\S+" $namelist_file )
 
     # trim off "var ="
     var_value=${definition_statement##*=}
@@ -144,6 +228,44 @@ function get_namelist_var(){
     # remove trailing comma if present and send output
     var_value=$( echo $var_value | sed 's/,$//g' )
     echo $var_value 
+}
+
+function get_shellvar_file_var(){
+    # extract shell variable from given shell variable file
+    set -e
+    local var
+    local var_value
+    local shellvar_file
+    var=$1
+    shellvar_file=$2
+
+    # first check if variable is in file
+    if ! is_in_shellvar_file $var $shellvar_file; then
+        bail "$var is not present in $shellvar_file!"
+    fi
+    
+    # extract value
+    var_value=$(grep -oP --color=never "(?<=${var}=)\S+" $shellvar_file)
+    echo $var_value
+}
+
+function set_shellvar_file_var(){
+    # set value of shell variable in given shell variable file
+    set -e 
+    local var
+    local var_value
+    local shellvar_file
+    var=$1
+    var_value=$2
+    shellvar_file=$3
+
+    if is_in_shellvar_file $var $shellvar_file; then
+        # if variable is present in file, we replace it
+        sed -i "s#${var}=[^[:space:]]*#${var}=${var_value}#g" $shellvar_file
+    else
+        # we add it to the end
+        echo "${var}=${var_value}" >> $shellvar_file
+    fi
 }
 
 function mod_nl(){
@@ -783,24 +905,24 @@ function calc_chunk_stop_date(){
     # 
     #   In the future, it would be great if we can remove the above assumptions
     local start_date
-    local chunk_time
+    local chunk_size
     local start_year start_month start_day start_date_array
     local end_year end_month end_day
     local full_years extra_months
     start_date=$1
-    chunk_time=$2
+    chunk_size=$2
     
     # consistency checks
-    if ! is_defined $start_date || ! is_defined $chunk_time; then
-        bail "needs both a start date and chunk time"
+    if ! is_defined $start_date || ! is_defined $chunk_size; then
+        bail "needs both a start date and chunk size"
     fi
     if ! [[ $start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
         bail "the given start_date must be given YYYY-MM-DD format"    
     fi
 
-    # currently we assume that chunk_time is in months, make sure its a integer
-    if ! [[ $chunk_time =~ ^[0-9]+$ ]]; then
-        bail "the given chunk time must be an integer representing the number of months!"
+    # currently we assume that chunk_size is in months, make sure its a integer
+    if ! [[ $chunk_size =~ ^[0-9]+$ ]]; then
+        bail "the given chunk size must be an integer representing the number of months!"
     fi
 
     # split date and remove leading zeros
@@ -823,8 +945,8 @@ function calc_chunk_stop_date(){
 
     # determine chunk stop time 
     #   - minus 1 is used to account for one month just incrementing from beginning of month to end of month
-    full_years=$((   ( chunk_time - 1 ) / 12 )) 
-    extra_months=$(( ( chunk_time - 1 ) % 12 ))
+    full_years=$((   ( chunk_size - 1 ) / 12 )) 
+    extra_months=$(( ( chunk_size - 1 ) % 12 ))
     end_year=$(( start_year + full_years ))
     end_month=$(( start_month + extra_months ))
     if (( end_month > 12 )); then
@@ -874,4 +996,416 @@ function csf_mv_files_to_dir(){
         mkdir -p $target_dir
         mv $file_pattern $target_dir
     fi
+}
+function calc_chunk_start_date(){
+    set -e 
+    # take in a given stop date (YYYY-MM-DD) and and chunk time (in months) and
+    #   back calculate the start date in the same format.
+    #
+    #   Currently assumes:
+    #       - start dates are the beginning of the month
+    #       - end dates are at the end of the month
+    #       - chunk size is given in months
+    local stop_date
+    local chunk_size
+    local stop_year stop_month stop_day stop_date_array
+    local start_year start_month
+    local full_years
+    local extra_months
+    stop_date=$1
+    chunk_size=$2
+
+    # consistency checks
+    if ! is_defined $stop_date || ! is_defined $chunk_size; then
+        bail "needs both a start date and chunk size"
+    fi
+    if ! [[ $stop_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        bail "the given start_date must be given YYYY-MM-DD format"    
+    fi
+
+    # currently we assume that chunk_size is in months, make sure its a integer
+    if ! [[ $chunk_size =~ ^[0-9]+$ ]]; then
+        bail "the given chunk size must be an integer representing the number of months!"
+    fi
+
+    # split date and remove leading zeros
+    stop_date_array=( ${stop_date//-/ } )
+    stop_year=$( strip_leading_zeros ${stop_date_array[0]} )
+    stop_month=$( strip_leading_zeros ${stop_date_array[1]} )
+    stop_day=$( strip_leading_zeros ${stop_date_array[2]} )
+
+    # make sure date is fine
+    if (( stop_month > 12 )) || (( stop_month < 1 )) ||
+       (( stop_day < 1 || stop_day > $( days_in_month $stop_month ) )); then
+        bail "invalid stop date: $stop_date"
+    fi
+
+    # currently our infrastructure only allows end of month stop dates, so put in 
+    #   temporary bail condition for that until we adjust
+    if (( stop_day != $( days_in_month $stop_month ) )); then
+        bail "arbitrary stop dates are currently unsupported and run must stop at the end of the month!"
+    fi
+
+    # determine start date
+    if (( stop_month >= chunk_size )); then
+        start_month=$(( stop_month - chunk_size + 1 ))
+        start_year=$stop_year
+    else
+        full_years=$(( chunk_size / 12 ))
+        extra_months=$(( chunk_size % 12 ))
+        start_year=$(( stop_year - full_years ))
+        start_month=$(( stop_month - extra_months + 1 ))
+
+        if (( start_month <= 0 )); then
+            # need to roll back a year
+            start_year=$(( start_year - 1 ))
+            start_month=$(( 12 + start_month ))
+        fi
+    fi
+    
+    # return    
+    printf "%04d-%02d-%02d" $start_year $start_month 1 # always start and beginning of the month
+}
+
+function ToF(){
+    # purpose: potentially reset the value of the given variable to 0 (false) or 1 (true)
+    #           where the original value could be 'on'/'off', or 'yes'/'no'
+    #   NOTE: we should just be consistent with our booleans ....
+    local var
+    local var_value
+    var=$1
+    is_defined $var || bail "ToF: requires a variable name as an input!"
+
+    # get the variable value and trim whitespace
+    eval var_value=\$$1
+    var_value=$(trim_whitespace $var_value)
+
+    # potentially reassign the value to 0/1
+    case $var_value in
+        yes|on) var_value=1 ;;
+        no|off) var_value=0 ;;
+             *) : ;;            # leave the value the way it is
+    esac
+
+    # set the updated value
+    eval $var=$var_value
+}
+
+function get_number_of_chunks(){
+    # Given two dates, and a chunk size, determine the number of chunks between the two dates
+    #
+    #   Assumes:
+    #       - chunk_size is given in months
+    #       - the start date is the beginning of the month
+    #       - the stop date is the end of the month
+
+    # inputs
+    local start_date
+    local stop_date
+    local chunk_size
+
+    # worker vars
+    local arg var val
+    local start_year start_month start_day
+    local stop_year stop_month stop_day
+    local full_years left_over_months total_months
+    local num_chunks
+    local tmp_array
+
+    # parse args
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                        start_date) start_date="$val"   ;;
+                         stop_date) stop_date="$val"    ;;
+                        chunk_size) chunk_size="$val"   ;;
+                                     *) bail "Invalid command line arg --> $arg <--" ;;
+                esac ;;
+              *) bail "Invalid command line arg --> $arg <--" ;;
+        esac
+    done
+
+    # make sure we got proper variables
+    ! is_defined $start_date    && bail "start_date must be defined!"
+    ! is_defined $stop_date     && bail "stop_date must be defined!"
+    ! is_defined $chunk_size    && bail "chunk_size must be defined!"
+    if ! [[ $start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        bail "start_date must be given in YYYY-MM-DD"
+    fi
+    if ! [[ $stop_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        bail "stop_date must be given in YYYY-MM-DD"
+    fi
+    ! date_precedes $start_date $stop_date && bail "stop_date must be after start_date!"
+
+    # split dates
+    tmp_array=( ${start_date//-/ } )
+    start_year=$(strip_leading_zeros ${tmp_array[0]})
+    start_month=$(strip_leading_zeros ${tmp_array[1]})
+    start_day=$(strip_leading_zeros ${tmp_array[2]})
+    tmp_array=( ${stop_date//-/ } )
+    stop_year=$(strip_leading_zeros ${tmp_array[0]})
+    stop_month=$(strip_leading_zeros ${tmp_array[1]})
+    stop_day=$(strip_leading_zeros ${tmp_array[2]})
+
+    # make sure days follow start/stop assumptions
+    if (( start_day != 1 )); then
+        bail "get_number_of_chunks currently only supports start dates at the beginning of the month"
+    fi
+    if (( stop_day != $(days_in_month $stop_month) )); then
+        bail "get_number_of_chunks currently only supports stop dates at the end of the month"
+    fi
+
+    # Figure out how many months lie between the two dates
+    if (( stop_month >= start_month )); then
+        full_years=$(( stop_year - start_year ))
+        left_over_months=$(( stop_month - start_month + 1 ))
+    else
+        full_years=$(( stop_year - start_year - 1 ))
+        left_over_months=$(( ( 12 - start_month + 1 ) + stop_month ))
+    fi
+    total_months=$(( full_years * 12 + left_over_months ))
+
+    # check if the chunk size divides evenly
+    if (( total_months % chunk_size != 0 )); then
+        bail "The time between $start_date/$stop_date ($total_months months) does not divide evenly into chunks of $chunk_size months!"
+    fi
+
+    # get the number of chunks and return
+    num_chunks=$(( total_months / chunk_size )) 
+    echo $num_chunks
+}
+
+function determine_job_dates(){
+    # Given the simulation start date, the duration of each simulation job, and the number of 
+    #   chunks already ran, determine the job simulation dates
+    #
+    #   Assumes:
+    #       - job_chunk_duration is given in months
+
+    # input values
+    local run_start_date
+    local job_chunk_duration
+    local num_chunks_ran
+
+    # output
+    local job_start_date
+    local job_stop_date
+
+    # worker vars
+    local arg
+    local var
+    local val
+    local this_jobs_chunk_num
+    local previous_jobs_stop_date
+    local months_ran_after_this_job
+    local months_ran_before_this_job
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                        run_start_date) run_start_date="$val"       ;;
+                    job_chunk_duration) job_chunk_duration="$val"   ;;
+                        num_chunks_ran) num_chunks_ran="$val"       ;;
+                                     *) bail "Invalid command line arg --> $arg <--" ;;
+                esac ;;
+              *) bail "Invalid command line arg --> $arg <--" ;;
+        esac
+    done
+
+    # make sure we got proper variables
+    ! is_defined $run_start_date        && bail "run_start_date must be defined!"
+    ! is_defined $job_chunk_duration    && bail "job_chunk_duration must be defined!"
+    ! is_defined $num_chunks_ran        && bail "num_chunks_ran must be defined!"
+    if ! [[ $run_start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        bail "run_start_date must be given in YYYY-MM-DD"
+    fi
+    if ! [[ $job_chunk_duration =~ ^[0-9]*$ ]]; then
+        bail "job_chunk_duration must be given as an integer representing the number of months!"
+    fi
+    if ! [[ $num_chunks_ran =~ ^[0-9]*$ ]]; then
+        bail "num_chunks_ran must be given as an integer!"
+    fi
+
+    # determine dates!
+    months_ran_before_this_job=$(( num_chunks_ran * job_chunk_duration ))
+    this_jobs_chunk_num=$(( num_chunks_ran + 1 ))
+    months_ran_after_this_job=$(( this_jobs_chunk_num * job_chunk_duration ))
+    if (( num_chunks_ran == 0 )); then
+        job_start_date=${run_start_date}
+    else
+        # first we determine the end of the previous job, and then increment day by one
+        previous_jobs_stop_date=$( calc_chunk_stop_date $run_start_date $months_ran_before_this_job )
+        job_start_date=$( increment_day $previous_jobs_stop_date 1 )
+    fi
+    job_stop_date=$( calc_chunk_stop_date $run_start_date $months_ran_after_this_job )
+
+    # return!
+    echo $job_start_date $job_stop_date
+}
+
+
+function get_file_entries(){
+    # Throughout the CanESM infrastructure, the script 'make_file_name_list' is used
+    #   a lot to create lists of files following various specifications (prefixes, suffixes, runid,
+    #   date, etc). This tool creates a file containing a bunch of information, but importantly
+    #   has a bunch of file[0-9]+=filename entries.
+    #
+    # This function extracts all those entries
+    local filelist_file=$1
+    local filelist
+
+    if is_zero_size $filelist_file; then
+        bail "get_file_entries: $filelist_file is empty or doesn't exist!"
+    fi
+
+    filelist=$(grep -Po --color=never "file[0-9]+=\K.*" $filelist_file)
+    if ! is_defined $filelist; then
+        bail "get_file_entries: no file entries found in $filelist_file!"
+    fi
+    echo $filelist
+}
+
+function delete_database_files(){
+    # Function to take in either:
+    #   - a space deliminted list of filenames, or
+    #   - a file containing filenames
+    #
+    # and delete them from the file database.
+    #
+    #   ex: 
+    #       delete_database_files -f filelist.txt
+    #
+    # Note:
+    #   - requires access to 'fdb' tool
+    #   - filenames shouldn't include paths - just the saved filenames
+    local flag
+    local filelist
+    local f
+    local filelist_file
+    local input_method
+
+    while getopts f: flag; do
+        case $flag in
+            f) filelist_file="$OPTARG" ;;
+            ?) bail "Invalid flag --> $flag <---";;
+        esac
+    done
+    shift $(( OPTIND - 1 ))
+    filelist=$@
+
+    # make sure we got one input method
+    if is_defined $filelist && is_defined $filelist_file; then
+        bail "delete_database_file only accepts either a text file of filenames, or space delimited list at the command line!"
+    fi
+
+    # if we got a list of files at the command line, create a temporary file to be
+    #   used by fdb mdelete
+    if is_defined $filelist; then
+        filelist_file=.tmp_delete_database_files.txt
+        rm -f $filelist_file
+        for f in $filelist; do
+            echo $f >> $filelist_file
+        done
+    fi
+
+    # delete files
+    fdb mdelete -f $filelist_file
+    rm -f $filelist_file
+}
+
+function get_list_of_cmorized_netcdf_files(){
+    # given chunk stop/start dates, get list of associated cmorized netcdf files
+    #   within the given data directory
+    #
+    #   Notes:
+    #       - due to an issue in the model, some 3hr files come out with end dates
+    local data_directory
+    local filelist
+    local chunk_start_date
+    local chunk_start_year
+    local chunk_start_month
+    local chunk_stop_date
+    local chunk_stop_year
+    local chunk_stop_month
+    local include_conversion_logs
+    local include_fixed_files
+    local default_netcdf_pattern
+    local fixed_file_netcdf_pattern
+    local TO_DEPRECATE_3hr_pattern
+    local TO_DEPRECATE_3hr_stop_date
+    local TO_DEPRECATE_3hr_stop_year
+    local TO_DEPRECATE_3hr_stop_month
+    local flag arg var val
+    local tmp_array
+
+    # set defaults
+    include_conversion_logs=0
+    include_fixed_files=0
+
+    # parse arguments/flags
+    #   - flags
+    while getopts fc flag; do
+        case $flag in
+            c) include_conversion_logs=1;;
+            f) include_fixed_files=1    ;;
+            ?) bail "Invalid flag ---> $flag <---" ;;
+        esac
+    done
+    shift $(( OPTIND - 1 ))
+    #   - arguments
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                    chunk_start_date) chunk_start_date="$val"   ;;
+                     chunk_stop_date) chunk_stop_date="$val"    ;;
+                      data_directory) data_directory="$val"     ;;
+                                   *) bail "Invalid command line arg --> $arg <--" ;;
+                esac ;;
+              *) bail "Invalid command line arg --> $arg <--" ;;
+        esac
+    done
+
+    # dates must match YYYY-MM-DD
+    if ! [[ $chunk_start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || ! [[ $chunk_stop_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        bail "get_list_of_cmorized_netcdf_files requires dates given in YYYY-MM-DD format"
+    fi
+    if ! is_defined $data_directory; then
+        bail "get_list_of_cmorized_netcdf_files requires a root data directory!"
+    fi
+
+    # get necessary date strings
+    TO_DEPRECATE_3hr_stop_date=$(increment_day $chunk_stop_date 1)
+    tmp_array=( ${chunk_start_date//-/ } )
+    chunk_start_year=${tmp_array[0]}
+    chunk_start_month=${tmp_array[1]}
+    tmp_array=( ${chunk_stop_date//-/ } )
+    chunk_stop_year=${tmp_array[0]}
+    chunk_stop_month=${tmp_array[1]}
+    tmp_array=( ${TO_DEPRECATE_3hr_stop_date//-/ } )
+    TO_DEPRECATE_3hr_stop_year=${tmp_array[0]}
+    TO_DEPRECATE_3hr_stop_month=${tmp_array[1]}
+
+    # find files!
+    default_netcdf_pattern='*_'${chunk_start_year}'*'-${chunk_stop_year}'*'
+    TO_DEPRECATE_3hr_pattern="*_"${chunk_start_year}'*'-${TO_DEPRECATE_padded_3hr_stop_year}${TO_DEPRECATE_padded_3hr_stop_month}'*'
+    if (( include_conversion_logs == 1 )); then
+        filelist="${data_directory}/conv_logs/${chunk_start_year}${chunk_start_month}_${chunk_stop_year}${chunk_stop_month}.tar.gz"
+    else
+        filelist=""
+    fi
+    filelist="${filelist} $(find $data_directory -name "$default_netcdf_pattern")"
+    filelist="${filelist} $(find $data_directory -name "$TO_DEPRECATE_3hr_pattern")"
+    if (( include_fixed_files == 1 )); then
+        fixed_file_netcdf_pattern='.*_fx_.*\|.*_Ofx_.*\|.*_Efx_.*\|.*_AERfx_.*\|.*_IfxAnt_.*\|.*_IfxGre_.*'
+        filelist="${filelist} $(find $data_directory -regex "$fixed_file_netcdf_pattern")"
+    fi
+    echo $filelist
 }
