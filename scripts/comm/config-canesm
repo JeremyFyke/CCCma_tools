@@ -341,7 +341,7 @@ function config_nemo_namelist(){
     local ln_ctl        # turns on/off additional diagnostic printing
     local ln_clobber
     local ln_rstart     # logical that tells Nemo if we are starting from rest or a restart
-    local nn_rstctl     # used to define what is read from the restart vs namelist
+    local nn_date0      # This is always equal to run_start_time 
     local cn_ocerst_in  # used to define the beginning portion of the input ocean restart name
     local cn_ocerst_out # used to define a portion of the string used to name the output restart name
     local ln_tsd_init   # logical to initialize ocean T & S with input data or not
@@ -495,12 +495,11 @@ function config_nemo_namelist(){
         # starting from restart
         ln_rstart=.true.
         ln_tsd_init=.false.
-        nn_rstctl=${nemo_nn_rstctl:=0}
-        cn_ocerst_in=${nemo_cn_ocerst_in:="restart"}
-        mod_nl namelist_cfg ln_rstart ln_tsd_init _char_cn_ocerst_in nn_rstctl  >> ${mod_nl_log_file} 2>&1
     fi
+    cn_ocerst_in=${nemo_cn_ocerst_in:="restart"}
     cn_ocerst_out=${nemo_cn_ocerst_out:="restart"}
-    mod_nl namelist_cfg ln_rstart ln_tsd_init _char_cn_ocerst_out  >> ${mod_nl_log_file} 2>&1
+    nn_date0=$(printf "%04d%02d%02d" $run_start_time 1 1)
+    mod_nl namelist_cfg ln_rstart nn_date0 ln_tsd_init _char_cn_ocerst_out _char_cn_ocerst_in ln_rstart ln_tsd_init  >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_nemo_namelists(){
