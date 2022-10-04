@@ -382,6 +382,7 @@ function update_nemo_counters(){
     local nn_stock      # frequency of restart creation
     local nn_write      # frequency of output file creation
     local nn_date0      # date of initial calendar date yyyymmdd
+    local nn_rstctl     # restart control
 
     # input params
     local start_date
@@ -411,9 +412,8 @@ function update_nemo_counters(){
                           stop_date) stop_date="$val";;         # YYYY-MM-DD
                       nemo_timestep) nemo_timestep="$val" ;;    # seconds
                       namelist_file) namelist_file="$val" ;;    # absolute path to namelist file
-                     run_start_date) run_start_date="$val";;    # optional - Start of the entire simulation
-                                                                #            ln_rstart force to .false. when start_date!=run_start_date (only if is_defined run_start_date)
                            ref_date) ref_date="$val";;          # optional - make step counters relative to this date
+                                                                #            ln_rstart force to .false. when start_date!=ref_date
                              job_no) job_no="$val";;            # optional - job number
                        restart_freq) restart_freq="$val";;      # optional - frequency of restarts (iterations)
                         output_freq) output_freq="$val";;       # optional - frequency of output files (iterations)
@@ -450,11 +450,22 @@ function update_nemo_counters(){
     # determine the reference step number (initial step counter)
     if [[ $ref_date == $start_date ]]; then
         timesteps_between_ref_start=0
+        nn_rstctl=0
+        #change ln_rstart to .false. when start_date!=ref_date
+        # TODO : manage the TOP retart in the namelist
+        if [[ $nemo_from_rest == 1 ]]; then
+            # starting from rest, NOT a restart
+            ln_rstart=.false.
+        else
+            # starting from restart
+            ln_rstart=.true.
+        fi
     else
         # increment start_date by negative one to get a stop date that can be used to determing the 
         #   reference counter (this is necessary as stop dates are assumed to include the final day)
         ref_stop_date=$( increment_day $start_date -1 )
         timesteps_between_ref_start=$( calc_steps_between $ref_date $ref_stop_date $nemo_timestep )
+        nn_rstctl=2
     fi
     initial_timestep_counter=$(( 1 + timesteps_between_ref_start ))
 
@@ -476,19 +487,9 @@ function update_nemo_counters(){
     nn_date0=$(echo $ref_date | sed "s/-//g")
     
 
-    #change ln_rstart to .false. when start_date!=run_start_date
-    # TODO : manage the TOP retart in the namelist
-    is_defined $run_start_date && \
-      if [[ $run_start_date == $start_date && $nemo_from_rest == 1 ]]; then
-        # starting from rest, NOT a restart
-        ln_rstart=.false.
-      else
-        # starting from restart
-        ln_rstart=.true.
-      fi
 
     # make namelist mods 
-    mod_nl $namelist_file nn_no nn_it000 nn_itend nn_stock nn_write nn_date0 ln_rstart
+    mod_nl $namelist_file nn_no nn_it000 nn_itend nn_stock nn_write nn_date0 ln_rstart nn_rstctl
 }
 
 function update_coupler_counters(){
