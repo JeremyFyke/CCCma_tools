@@ -1,9 +1,5 @@
 # cmip6-cmor-tables
 
-This repo was created to allow for modifications to the cmor tables, internal to CCCma. To update this repo with the 
-[PCMDI version](https://github.com/PCMDI/cmip6-cmor-tables), a user will need to manually sync them by registering the 
-original repo as another remote url, and then merging the necessary commits.
-
 Note:
 ----
 Only `CMOR` and `PrePARE` should use the `JSON` file of concatenated `CMIP6` Control Vocabulary [CMIP6_CV.json](https://github.com/PCMDI/cmip6-cmor-tables/blob/master/Tables/CMIP6_CV.json) found in this repository.  
