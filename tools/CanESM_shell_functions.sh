@@ -466,6 +466,8 @@ function update_nemo_counters(){
         ref_stop_date=$( increment_day $start_date -1 )
         timesteps_between_ref_start=$( calc_steps_between $ref_date $ref_stop_date $nemo_timestep )
         nn_rstctl=2
+        # starting from restart
+        ln_rstart=.true.
     fi
     initial_timestep_counter=$(( 1 + timesteps_between_ref_start ))
 
