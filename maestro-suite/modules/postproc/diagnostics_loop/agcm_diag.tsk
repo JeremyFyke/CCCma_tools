@@ -1,90 +1,94 @@
 #!/bin/bash
 #   agcm_diag.tsk
-task_dir=$(pwd)
+if (( with_diag == 1 )); then
+    task_dir=$(pwd)
 
-mkdir -p CANDIAG_TMPDIR
-export CANDIAG_TMPDIR=$PWD/
+    mkdir -p CANDIAG_TMPDIR
+    export CANDIAG_TMPDIR=$PWD/
 
-echo "CANIAG_TMPDIR", $CANDIAG_TMPDIR
+    echo "CANIAG_TMPDIR", $CANDIAG_TMPDIR
 
-# define task specific shell functions
-function err_exit(){
-    # trap function to catch errrors in scripts sourced in sub-shells
-    echo "Error Occurred!"
-    touch $signal_file
-    exit 1
-}
-
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Create the diagnostic script
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-merged_diag_script=merged_diag_deck.sh
-diag_script_location=${CANESM_SRC_ROOT}/CanDIAG/diag4
-input_scripts=$(echo $canesm_diag_decks | sed 's/.dk/.sh/g')
-merge_diag_scripts -f -o $merged_diag_script -l $diag_script_location $input_scripts
-chmod +x $merged_diag_script
-
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Run the diagnostic script
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-int_year=$job_start_year
-int_mon=$job_start_month
-while true ; do
-    # check if we should run this iteration
-    if (( int_year > job_stop_year )) || (( int_year == job_stop_year && int_mon > job_stop_month )); then
-        break
-    fi
-
-    # pad strings to match what the diags expect
-    mon=$(pad_integer $int_mon 2)
-    year=$(pad_integer $int_year 4)
-
-    # set chunk specific inputs
-    diag_tag=${runid}_${year}${mon}
-    tmp_dir=${task_dir}/tmp.dc_${diag_tag}.$$
-    flabel="${diag_uxxx}_${runid}_${year}_m${mon}_"
-    model1="${uxxx}_${runid}_${year}_m${mon}_"
-
-    # run the script in own directory
-    mkdir $tmp_dir
-    if (( agcm_diag_parallel == 1 )); then
-        # put each month into the background, and run in parallel
-        # TODO: assess the error handling here..
-        tmp_log_file=${task_dir}/${diag_tag}.log
-        tmp_signal_file=${task_dir}/${diag_tag}.error
-        (   cd $tmp_dir;                    \
-            signal_file=$tmp_signal_file;   \
-            trap "err_exit" ERR;            \
-            source ${task_dir}/${merged_diag_script} > $tmp_log_file 2>&1 ) &
-    else
-        # run each month sequentially
-        (   cd $tmp_dir; \
-            source ${task_dir}/${merged_diag_script} )
-    fi
-
-    # increment the year/mon counters for next iteration
-    if (( int_mon == 12 )); then
-        int_mon=1
-        int_year=$((int_year+1))
-    else
-        int_mon=$((int_mon+1))
-    fi
-done
-
-# if running in parallel, wait for each month to finish and check for errors
-if (( agcm_diag_parallel == 1 )); then
-    wait
-    error_occurred=0
-    ls *.error >> /dev/null 2>&1 && error_occurred=1
-    if (( error_occurred == 1 )); then
-        # Output errors
-        for fl in $(ls *.error); do
-            diag_tag=${fl%%.error}
-            echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
-            echo "  ERROR OCCURRED/DETECTED IN ${diag_tag}  "
-            echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
-            cat ${diag_tag}.log
-        done
+    # define task specific shell functions
+    function err_exit(){
+        # trap function to catch errrors in scripts sourced in sub-shells
+        echo "Error Occurred!"
+        touch $signal_file
         exit 1
+    }
+
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # Create the diagnostic script
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    merged_diag_script=merged_diag_deck.sh
+    diag_script_location=${CANESM_SRC_ROOT}/CanDIAG/diag4
+    input_scripts=$(echo $canesm_diag_decks | sed 's/.dk/.sh/g')
+    merge_diag_scripts -f -o $merged_diag_script -l $diag_script_location $input_scripts
+    chmod +x $merged_diag_script
+
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # Run the diagnostic script
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    int_year=$job_start_year
+    int_mon=$job_start_month
+    while true ; do
+        # check if we should run this iteration
+        if (( int_year > job_stop_year )) || (( int_year == job_stop_year && int_mon > job_stop_month )); then
+            break
+        fi
+
+        # pad strings to match what the diags expect
+        mon=$(pad_integer $int_mon 2)
+        year=$(pad_integer $int_year 4)
+
+        # set chunk specific inputs
+        diag_tag=${runid}_${year}${mon}
+        tmp_dir=${task_dir}/tmp.dc_${diag_tag}.$$
+        flabel="${diag_uxxx}_${runid}_${year}_m${mon}_"
+        model1="${uxxx}_${runid}_${year}_m${mon}_"
+
+        # run the script in own directory
+        mkdir $tmp_dir
+        if (( agcm_diag_parallel == 1 )); then
+            # put each month into the background, and run in parallel
+            # TODO: assess the error handling here..
+            tmp_log_file=${task_dir}/${diag_tag}.log
+            tmp_signal_file=${task_dir}/${diag_tag}.error
+            (   cd $tmp_dir;                    \
+                signal_file=$tmp_signal_file;   \
+                trap "err_exit" ERR;            \
+                source ${task_dir}/${merged_diag_script} > $tmp_log_file 2>&1 ) &
+        else
+            # run each month sequentially
+            (   cd $tmp_dir; \
+                source ${task_dir}/${merged_diag_script} )
+        fi
+
+        # increment the year/mon counters for next iteration
+        if (( int_mon == 12 )); then
+            int_mon=1
+            int_year=$((int_year+1))
+        else
+            int_mon=$((int_mon+1))
+        fi
+    done
+
+    # if running in parallel, wait for each month to finish and check for errors
+    if (( agcm_diag_parallel == 1 )); then
+        wait
+        error_occurred=0
+        ls *.error >> /dev/null 2>&1 && error_occurred=1
+        if (( error_occurred == 1 )); then
+            # Output errors
+            for fl in $(ls *.error); do
+                diag_tag=${fl%%.error}
+                echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+                echo "  ERROR OCCURRED/DETECTED IN ${diag_tag}  "
+                echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+                cat ${diag_tag}.log
+            done
+            exit 1
+        fi
     fi
+else
+    echo "Skipping AGCM diags as with_diag != 1"
 fi
