@@ -54,6 +54,10 @@ def pbs_q_query(user=None):
                 continue
         print('{:15s} {:65s} {:8s} {:1s} {:15s} {:4s} {:10s} {:10s}'.format(*vals))
 
+# TODO:
+# Make this a general scheduler class. Then have subclass as caps to different schedulers.
+# Each class should then have functions to set the resources / directives, etc.
+# See: https://realpython.com/python-interface/
 class scheduler():
     """
     A class that absracts properties for interacting  with different batch schedulers
@@ -63,7 +67,7 @@ class scheduler():
     """
     def __init__(self, scheduler_name):
         self.type = scheduler_name
-        print("Init shceduler")
+        print("Init scheduler")
         # Move this into a json!(?)
         self._syntax = {
             "pbs" : {
@@ -82,7 +86,7 @@ class scheduler():
                 "queue_info_command" : "squeue",
                 "output_redirect" : "-o {PATH}_%j.out",
                 "nominal_directives" : [
-                    "--time=01:00:00",
+                    "--time=04:00:00",
                     "--nodes=1"
                 ]
             }
