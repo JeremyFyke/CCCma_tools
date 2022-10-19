@@ -19,7 +19,7 @@ if (( CANESM_CMIP == 1 )) ; then
 else
  DATAPATH_DB="${RUNPATH_ROOT}/forcing/databases/datapath.db" ; export DATAPATH_DB
 fi
-RTEXTBLS="$WRK_DIR/executables" ; export RTEXTBLS
+RTEXTBLS="$RUNID_ROOT/executables" ; export RTEXTBLS
 SCRIPTS="$CCRNSRC/CanESM/CCCma_tools/scripts" ; export SCRIPTS
 DEFDIAG='diag4' ; export DEFDIAG
 USER=$(/usr/bin/whoami) ; export  USER
