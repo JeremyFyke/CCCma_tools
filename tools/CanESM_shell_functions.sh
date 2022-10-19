@@ -382,7 +382,10 @@ function update_nemo_counters(){
     local nn_stock      # frequency of restart creation
     local nn_write      # frequency of output file creation
     local nn_date0      # date of initial calendar date yyyymmdd
+    local ln_rstart     # restart flag
     local nn_rstctl     # restart control
+    local ln_rsttr      # restart flag for trc
+    local nn_rsttr      # restart control for trc
 
     # input params
     local start_date
@@ -492,6 +495,14 @@ function update_nemo_counters(){
 
     # make namelist mods 
     mod_nl $namelist_file nn_no nn_it000 nn_itend nn_stock nn_write nn_date0 ln_rstart nn_rstctl
+ 
+    # make the same operation for the restart in the top namelist (should "namelist_top_cfg" be part of $namelist_file?)
+    if [[ $nemo_trc == "on" ]] ; then
+        ln_rsttr=ln_rstart
+        nn_rsttr=nn_rstctl
+        mod_nl namelist_top_cfg ln_rsttr nn_rsttr
+    fi
+
 }
 
 function update_coupler_counters(){
