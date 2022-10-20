@@ -160,28 +160,25 @@ function determine_modl_dat_to_extract(){
 function config_agcm_modl_dat(){
     # make the modifications - everything beyond the above set vars should
     #   come in through the config file (canesm.cfg)
-    mod_nl modl.dat ntld            \
-                    ntlk            \
-                    ntwt            \
-                    initpool        \
-                    lndcvrmod       \
-                    lndcvr_offset   \
-                    ilev            \
+    local lonp
+    local nnodex
+
+    lonp=$lon
+    nnodex=$nnode_a
+    mod_nl modl.dat ilev            \
                     levs            \
                     lmt             \
                     lonsld          \
                     nlatd           \
                     lond            \
+                    lonp            \
                     lonsl           \
                     nlat            \
                     lon             \
-                    ntrac           \
-                    ntraca          \
-                    ioztyp          \
-                    ioxtyp          \
                     iyear           \
                     ilaun           \
                     nnode_a         \
+                    nnodex          \
                     delt            \
                     ksteps          \
                     isbeg           \
@@ -233,6 +230,15 @@ function config_agcm_PHYS_PARM(){
                         ap_taus1 \
                         ap_ct \
                         ap_radforce_trop_idx >> ${mod_nl_log_file} 2>&1
+
+    mod_nl PHYS_PARM    ntld            \
+                        ntlk            \
+                        ntwt            \
+                        initpool        \
+                        lndcvrmod       \
+                        lndcvr_offset   \
+                        ioztyp          \
+                        ioxtyp >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_agcm_namelists(){
@@ -571,7 +577,6 @@ function get_and_config_coupler_namelists(){
 }
 
 function generate_cpp_files(){
-    local generated_cpp_sizes_file
     local generated_cpp_config_file
     local model_cpp_def_file
     local diags_cpp_def_file
@@ -579,20 +584,9 @@ function generate_cpp_files(){
     model_cpp_def_file=${1}
     diags_cpp_def_file=${2}
     agcm_namelist=${3}
-    generated_cpp_sizes_file="cppdef_sizes.h"
     generated_cpp_config_file="cppdef_config.h"
 
     # generate cpp files if they don't exist
-    if is_file $generated_cpp_sizes_file ; then
-        echo "$generated_cpp_sizes_file already exists in 'config/'! Delete if you'd like "
-        echo "a new one generated from your settings"
-    else
-        source activate $CANESM_INF_PY_ENV
-        set_sizes ${agcm_namelist} ${generated_cpp_sizes_file}
-        source deactivate
-        echo "Generated ${generated_cpp_sizes_file} in 'config/' from ${agcm_namelist}"
-    fi
-
     if is_file $generated_cpp_config_file ; then
         echo "$generated_cpp_config_file already exists in 'config/'! Delete if you'd like "
         echo "a new one generated from your settings"
