@@ -485,6 +485,10 @@ function config_coupler_nl_coupler_par(){
     local nlat_o
     local bulk_in_cpl
     local cpl_rs_abort_if_missing_field
+    local specified_bc_file
+    local specified_bc_type
+    local use_nemo
+    local atm_forcing_from_file
     local specified_bc_year_offset
     local couple_serial
     local momentum_flux
@@ -499,7 +503,6 @@ function config_coupler_nl_coupler_par(){
     env_runid=${RUNID}
     bulk_in_cpl=${cancpl_bulk_in_cpl}
     cpl_rs_abort_if_missing_field=${cancpl_rs_abort_if_missing_field}
-    specified_bc_year_offset=${cancpl_specified_bc_year_offset}
     couple_serial=${cancpl_couple_serial}
     momentum_flux=${cancpl_momentum_flux}
     heat_flux=${cancpl_heat_flux}
@@ -508,6 +511,11 @@ function config_coupler_nl_coupler_par(){
     pressure=${cancpl_pressure}
     tracer=${cancpl_tracer}
     zero_runoff_sent_to_ocean=${cancpl_zero_runoff_sent_to_ocean}
+    specified_bc_year_offset=${cancpl_specified_bc_year_offset}
+    specified_bc_file=${cancpl_specified_bc_file}
+    specified_bc_type=${cancpl_specified_bc_type}
+    atm_forcing_from_file=${cancpl_atm_forcing_from_file}
+    use_nemo=${cancpl_use_nemo}
 
     # determine the ocean dimensions
     case $nemo_config in
@@ -521,6 +529,10 @@ function config_coupler_nl_coupler_par(){
                            zero_runoff_sent_to_ocean     \
                            bulk_in_cpl                   \
                            specified_bc_year_offset      \
+                           specified_bc_type             \
+                           _char_specified_bc_file       \
+                           use_nemo                      \
+                           atm_forcing_from_file         \
                            _char_env_runid               \
                            couple_serial                 \
                            _char_momentum_flux           \
