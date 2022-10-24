@@ -984,7 +984,7 @@ source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 run_config_dir=${WRK_DIR}/config
 mkdir -p ${run_config_dir}
 pushd ${run_config_dir} >> /dev/null
-[ -d $RUNID_ROOT ] || mkdir -p $RUNID_ROOT/data
+[[ -d $RUNID_ROOT/data ]] || mkdir -p $RUNID_ROOT/data
 
 # bring shell params file in
 mv ${call_dir}/${shell_params_file} .
