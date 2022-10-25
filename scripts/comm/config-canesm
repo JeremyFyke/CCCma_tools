@@ -982,6 +982,8 @@ popd >> /dev/null
 if [[ $SEQUENCER == "MAESTRO" ]]; then
     config-maestro ${SEQ_EXP_HOME} ${WRK_DIR}/config
 fi
+#creating $RUNID_ROOT and $RUNID_ROOT/data
+[[ -d $RUNID_ROOT/data ]] || mkdir -p $RUNID_ROOT/data
 
 # if desired, setup conversion tables (netcdf conversion)
 if (( with_netcdf_conv == 1 )); then
