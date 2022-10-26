@@ -17,6 +17,11 @@ function process_setup_params(){
     [[ -z $temp_canesm_clone_location  ]]   && { echo "canesm-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
     [[ -z $fetch_method                ]]   && fetch_method="clone"   # apply default in-case older 'setup-canesm' was used for this version
 
+    # Apply assumed production value if not given
+    if [[ -z $production ]]; then
+        echo "No 'production' value inherited from setup script - assuming 'production' eq 'off'"
+    fi
+
     # Confirm that the given runid conforms to known restrictions
     if [[ ! "$canesm_runid" =~ ^[a-z0-9.-]+$ ]]; then
         echo "Your runid ---> $canesm_runid <--- contains unsupported characters!"
@@ -75,8 +80,10 @@ function setup_canesm_cfg(){
     sed -i "s/^runid=.*/runid=${canesm_runid}/g" $canesm_cfg
     sed -i "s:nemo_repo=.*:nemo_repo=${canesm_source_dir}/CanNEMO/:g" $canesm_cfg
     sed -i "s:cancpl_repo=.*:cancpl_repo=${canesm_source_dir}/CanCPL/:g" $canesm_cfg
-    sed -i "s/^override_activity_id=.*\#/override_activity_id=\"CCCma\" \#/" $canesm_cfg
-    sed -i "s/^override_source_id=.*\#/override_source_id=\"CanESM5-1-${canesm_runid}\" \#/" $canesm_cfg
+    if (( production == 0 )); then
+        sed -i "s/^override_activity_id=.*\#/override_activity_id=\"CCCma\" \#/" $canesm_cfg
+        sed -i "s/^override_source_id=.*\#/override_source_id=\"CanESM5-1-${canesm_runid}\" \#/" $canesm_cfg
+    fi
     return 0
 }
 
@@ -103,6 +110,7 @@ function setup_environment_file(){
     sed -i "s#^runid_env=.*;#runid_env=${canesm_runid};#" $environment_file
     sed -i "s#^WRK_DIR=.*;#WRK_DIR=${WRK_DIR};#" $environment_file
     sed -i "s#^CCRNSRC=.*;#CCRNSRC=$(dirname $canesm_source_dir);#" $environment_file
+    sed -i "s#^PRODUCTION=.*;#PRODUCTION=${production};#" $environment_file
     return 0
 }
 

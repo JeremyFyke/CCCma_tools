@@ -163,9 +163,9 @@ NEW_ENTRY=${NEW_ENTRY}"| $branch_time_in_child | ${run_start_time/:/m}:${run_sto
 #-------------------------------------------------------------------------
 
 runids=$(awk '{print $2}' $EXPTAB_FILENAME)
-if (( CANESM_CMIP == 1 )); then
+if (( PRODUCTION == 1 )); then
     PARENT_RUNID_PAT='\b'$parent_runid'\b'
-    [[ $runids =~ $PARENT_RUNID_PAT ]] || bail "CANESM_CMIP==1: the parent runid MUST have an entry in the experiment table!"
+    [[ $runids =~ $PARENT_RUNID_PAT ]] || bail "PRODUCTION==1: the parent runid MUST have an entry in the experiment table!"
 fi
 
 #----------------------------------------------------------------------------------------------
@@ -328,15 +328,15 @@ if [[ -n $ADDED_OR_UPDATED ]] || [[ $ENTRY_EQUIVALENT == 'yes' ]]; then
     check_CVs -q --src $source_id --CV $run_cmor_cv_file || source_not_present_in_run_cv=1
     check_CVs -q --exp $experiment_id --CV $run_cmor_cv_file || experiment_not_present_in_run_cv=1
 
-    if (( CANESM_CMIP == 1 )) ; then
+    if (( PRODUCTION == 1 )) ; then
         # source id and experiment id must be present in the official cv
-        (( source_not_present_in_official_cv == 1 ))        && bail 'CANESM_CMIP == 1: $source_id MUST BE INCLUDED IN THE OFFICIAL CMOR CVs!'
-        (( experiment_not_present_in_official_cv == 1 ))    && bail 'CANESM_CMIP == 1: $experiment_id MUST BE INCLUDED IN THE OFFICIAL CMOR CVs!'
+        (( source_not_present_in_official_cv == 1 ))        && bail 'PRODUCTION == 1: $source_id MUST BE INCLUDED IN THE OFFICIAL CMOR CVs!'
+        (( experiment_not_present_in_official_cv == 1 ))    && bail 'PRODUCTION == 1: $experiment_id MUST BE INCLUDED IN THE OFFICIAL CMOR CVs!'
     else
 
         # This is a non-production run - make sure that at least the experiment id or the source id aren't contained in the official tables
         if ! (( source_not_present_in_official_cv == 1 || experiment_not_present_in_official_cv == 1 )) ; then
-            bail_msg='CANESM_CMIP == 0: either $source_id or $experiment_id must NOT be an entry in the official CMOR CVs!'
+            bail_msg='PRODUCTION == 0: either $source_id or $experiment_id must NOT be an entry in the official CMOR CVs!'
             bail_msg="${bail_msg} This is necessary to create unique nc files names unique to those produced from OFFICIAL runs!"
             bail "$bail_msg"
         fi

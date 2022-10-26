@@ -22,7 +22,6 @@ WRK_DIR=/path/to/run ; export WRK_DIR
 CCRNSRC=/path/to/source/dirs ; export CCRNSRC
 HPFX_RUNLOG_DIR=/path/to/runlogs ; export HPFX_RUNLOG_DIR
 DIAGJOB_SFX=mydiag_suffix ; export DIAGJOB_SFX
-CANESM_CMIP=bool; export CANESM_CMIP
 PRODUCTION=0 ; export PRODUCTION
 CANESM_DFFSFX=mydiagff_suffix; export CANESM_DFFSFX
 CUSTOM_ENV_FILE=${WRK_DIR}/env_setup_file ; export CUSTOM_ENV_FILE
