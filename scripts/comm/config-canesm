@@ -426,11 +426,11 @@ function config_nemo_namelist(){
         mod_nl namelist_cfg ln_blk sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_slp >> ${mod_nl_log_file} 2>&1
     fi
 
-    ln_rnf=${nemo_ln_rnf:=.false.}
     if [[ $nemo_ln_rnf == "on" ]]; then
       ln_rnf=".true."
+      ln_rnf_mouth=$nemo_ln_rnf_mouth
       sn_rnf=$nemo_sn_rnf; sn_cnf=$nemo_sn_cnf
-      mod_nl namelist_cfg ln_rnf sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1
+      mod_nl namelist_cfg ln_rnf ln_rnf_mouth sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1
     else 
       ln_rnf=".false."
       mod_nl namelist_cfg ln_rnf >> ${mod_nl_log_file} 2>&1
