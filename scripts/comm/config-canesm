@@ -158,6 +158,23 @@ function config_agcm_modl_dat(){
     # make the modifications - everything beyond the above set vars should
     #   come in through the config file (canesm.cfg)
 
+    # Redefine cf_sites, relax, and parallel_io settings as logicals
+    if [[ "${cf_sites}" == "on" ]]; then
+        cf_sites=.true.
+    else
+        cf_sites=.false.
+    fi
+    if [[ "${parallel_io}" == "on" ]]; then
+        parallel_io=.true.
+    else
+        parallel_io=.false.
+    fi
+    if [[ "${relax}" == "on" ]]; then
+        relax=.true.
+    else
+        relax=.false.
+    fi
+
     mod_nl modl.dat ilev            \
                     levs            \
                     levs1           \
@@ -181,6 +198,7 @@ function config_agcm_modl_dat(){
 }
 
 function config_agcm_canam_settings(){
+    local gas_chem
     local radforce_trop_idx
     local lonp
     local nnodex
@@ -247,6 +265,20 @@ function config_agcm_canam_settings(){
                           ghg_f12_scn_offset  \
                           ghg_f113_scn_offset \
                           ghg_f114_scn_offset >> ${mod_nl_log_file} 2>&1
+
+# Set the runtime model options for changed settings in the verified runmodes
+    gas_chem=$gaschem
+    mod_nl canam_settings with_solvar     \
+                          gas_chem        \
+                          mam             \
+                          co2_mult        \
+                          co2_1ppy        \
+                          pla             \
+                          pam             \
+                          xtrapla1        \
+                          xtrapla2        \
+                          specified_co2   \
+                          specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_agcm_namelists(){
