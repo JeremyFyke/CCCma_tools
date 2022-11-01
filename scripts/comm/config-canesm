@@ -4,7 +4,6 @@ set -e
 # and produces a config/ directory that contains many input files to
 # be used by other processes throughout the CanESM pipeline, eg:
 #   - namelists
-#   - cppkey files
 #   - shell parameters files
 #   - compilation templates
 #   - runtime/compilation environment files
@@ -122,7 +121,7 @@ function set_model_variant_settings() {
                     : # no additional changes on p1
                 ;;
                 p2)
-                    # Set adjustable PHYS_PARM settings
+                    # Set adjustable canam_settings parameters
                     ap_uicefac=5688.50406908683
                     ap_facaut=0.235539137374664
                     ap_facacc=5.3874285434851
@@ -148,8 +147,6 @@ function determine_modl_dat_to_extract(){
     local modl_dat_to_extract
     case $runmode in
                     *MAM*) modl_dat_to_extract="modl.dat_MAM" ;;
-         CanESM-chem-init) modl_dat_to_extract="modl.dat_canesm_chem_init" ;;
-               Can*-PAM*) modl_dat_to_extract="modl.dat_PAM" ;;
                         *) modl_dat_to_extract="modl.dat" ;;
     esac
 
@@ -160,79 +157,128 @@ function determine_modl_dat_to_extract(){
 function config_agcm_modl_dat(){
     # make the modifications - everything beyond the above set vars should
     #   come in through the config file (canesm.cfg)
-    mod_nl modl.dat ntld            \
-                    ntlk            \
-                    ntwt            \
-                    initpool        \
-                    lndcvrmod       \
-                    lndcvr_offset   \
-                    ilev            \
+
+    # Redefine cf_sites, relax, and parallel_io settings as logicals
+    if [[ "${cf_sites}" == "on" ]]; then
+        cf_sites=.true.
+    else
+        cf_sites=.false.
+    fi
+    if [[ "${parallel_io}" == "on" ]]; then
+        parallel_io=.true.
+    else
+        parallel_io=.false.
+    fi
+    if [[ "${relax}" == "on" ]]; then
+        relax=.true.
+    else
+        relax=.false.
+    fi
+
+    mod_nl modl.dat ilev            \
                     levs            \
+                    levs1           \
                     lmt             \
-                    lonsld          \
-                    nlatd           \
-                    lond            \
-                    lonsl           \
-                    nlat            \
                     lon             \
-                    ntrac           \
-                    ntraca          \
-                    ioztyp          \
-                    ioxtyp          \
                     iyear           \
-                    ilaun           \
                     nnode_a         \
                     delt            \
                     ksteps          \
-                    isbeg           \
-                    israd           \
-                    issp            \
-                    isgg            \
-                    istr            \
-                    icsw            \
-                    iclw            \
-                    ishf            \
-                    isst >> ${mod_nl_log_file} 2>&1
-
-    mod_nl modl.dat em_aerosol_scn_mode \
-                    em_co2_scn_mode     \
-                    conc_ozone_scn_mode \
-                    vtau_scn_mode       \
-                    vtaufile_type       \
-                    vtau_offset_year    \
-                    ghg_co2_scn_mode    \
-                    ghg_ch4_scn_mode    \
-                    ghg_n2o_scn_mode    \
-                    ghg_f11_scn_mode    \
-                    ghg_f12_scn_mode    \
-                    ghg_f113_scn_mode   \
-                    ghg_f114_scn_mode   \
-                    ghg_co2_scn_offset  \
-                    ghg_ch4_scn_offset  \
-                    ghg_n2o_scn_offset  \
-                    ghg_f11_scn_offset  \
-                    ghg_f12_scn_offset  \
-                    ghg_f113_scn_offset \
-                    ghg_f114_scn_offset >> ${mod_nl_log_file} 2>&1
+                    agcm_river_routing \
+                    biogeochem         \
+                    cf_sites           \
+                    dynrhs             \
+                    isavdts            \
+                    myrssti            \
+                    parallel_io        \
+                    relax              \
+                    timers             \
+                    use_canam_32bit    \
+                    rcm >> ${mod_nl_log_file} 2>&1
 }
 
-function config_agcm_PHYS_PARM(){
-    local pp_radforce_scenario
-    local ap_radforce_trop_idx
+function config_agcm_canam_settings(){
+    local gas_chem
+    local radforce_trop_idx
+    local lonp
+    local nnodex
 
-    pp_radforce_scenario=$RF_SCENARIO
-    ap_radforce_trop_idx=$trop_idx
-    mod_nl PHYS_PARM    _char_pp_radforce_scenario \
-                        ap_uicefac \
-                        ap_facaut \
-                        ap_facacc \
-                        ap_scale_scmbf \
-                        ap_weight \
-                        ap_drngat \
-                        ap_alf \
-                        ap_taus1 \
-                        ap_ct \
-                        ap_radforce_trop_idx >> ${mod_nl_log_file} 2>&1
+    lonp=$lon
+    nnodex=$nnode_a
+
+    radforce_trop_idx=$trop_idx
+    mod_nl canam_settings    ap_uicefac \
+                             ap_facaut \
+                             ap_facacc \
+                             ap_scale_scmbf \
+                             ap_weight \
+                             ap_drngat \
+                             ap_alf \
+                             ap_taus1 \
+                             ap_ct \
+                             _char_radforce_scenario \
+                             radforce_trop_idx >> ${mod_nl_log_file} 2>&1
+
+    mod_nl canam_settings    ntld            \
+                             ntlk            \
+                             ntwt            \
+                             initpool        \
+                             lndcvrmod       \
+                             lndcvr_offset   \
+                             ioztyp          \
+                             ioxtyp >> ${mod_nl_log_file} 2>&1
+
+    mod_nl canam_settings nnodex          \
+                          lonsld          \
+                          nlatd           \
+                          lond            \
+                          lonp            \
+                          lonsl           \
+                          nlat            \
+                          isbeg           \
+                          israd           \
+                          issp            \
+                          isgg            \
+                          istr            \
+                          icsw            \
+                          iclw            \
+                          ishf            \
+                          isst            \
+                          ilaun           \
+                          em_aerosol_scn_mode \
+                          em_co2_scn_mode     \
+                          conc_ozone_scn_mode \
+                          vtau_scn_mode       \
+                          vtaufile_type       \
+                          vtau_offset_year    \
+                          ghg_co2_scn_mode    \
+                          ghg_ch4_scn_mode    \
+                          ghg_n2o_scn_mode    \
+                          ghg_f11_scn_mode    \
+                          ghg_f12_scn_mode    \
+                          ghg_f113_scn_mode   \
+                          ghg_f114_scn_mode   \
+                          ghg_co2_scn_offset  \
+                          ghg_ch4_scn_offset  \
+                          ghg_n2o_scn_offset  \
+                          ghg_f11_scn_offset  \
+                          ghg_f12_scn_offset  \
+                          ghg_f113_scn_offset \
+                          ghg_f114_scn_offset >> ${mod_nl_log_file} 2>&1
+
+# Set the runtime model options for changed settings in the verified runmodes
+    gas_chem=$gaschem
+    mod_nl canam_settings with_solvar     \
+                          gas_chem        \
+                          mam             \
+                          co2_mult        \
+                          co2_1ppy        \
+                          pla             \
+                          pam             \
+                          xtrapla1        \
+                          xtrapla2        \
+                          specified_co2   \
+                          specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_agcm_namelists(){
@@ -281,8 +327,8 @@ function get_and_config_agcm_namelists(){
     if [[ "$namelists_to_extract" == *modl.dat* ]]; then
         config_agcm_modl_dat
     fi
-    if [[ "$namelists_to_extract" == *PHYS_PARM* ]]; then
-        config_agcm_PHYS_PARM
+    if [[ "$namelists_to_extract" == *canam_settings* ]]; then
+        config_agcm_canam_settings
     fi
 }
 
@@ -579,40 +625,6 @@ function get_and_config_coupler_namelists(){
     #   - Add more configuration functions if necessary
     if [[ "$namelists_to_extract" == *nl_coupler_par* ]]; then
         config_coupler_nl_coupler_par
-    fi
-}
-
-function generate_cpp_files(){
-    local generated_cpp_sizes_file
-    local generated_cpp_config_file
-    local model_cpp_def_file
-    local diags_cpp_def_file
-    local agcm_namelist
-    model_cpp_def_file=${1}
-    diags_cpp_def_file=${2}
-    agcm_namelist=${3}
-    generated_cpp_sizes_file="cppdef_sizes.h"
-    generated_cpp_config_file="cppdef_config.h"
-
-    # generate cpp files if they don't exist
-    if is_file $generated_cpp_sizes_file ; then
-        echo "$generated_cpp_sizes_file already exists in 'config/'! Delete if you'd like "
-        echo "a new one generated from your settings"
-    else
-        source activate $CANESM_INF_PY_ENV
-        set_sizes ${agcm_namelist} ${generated_cpp_sizes_file}
-        source deactivate
-        echo "Generated ${generated_cpp_sizes_file} in 'config/' from ${agcm_namelist}"
-    fi
-
-    if is_file $generated_cpp_config_file ; then
-        echo "$generated_cpp_config_file already exists in 'config/'! Delete if you'd like "
-        echo "a new one generated from your settings"
-    else
-        cat $model_cpp_def_file > $generated_cpp_config_file
-        cat $diags_cpp_def_file >> $generated_cpp_config_file
-        echo "Generated ${generated_cpp_config_file} in 'config/' from"
-        echo "$model_cpp_def_file and $diags_cpp_def_file"
     fi
 }
 
@@ -982,10 +994,6 @@ echo ""
 echo "Configured run namelists and stored in config/namelists! See $(basename $mod_nl_log_file) for configuration modifications."
 echo ""
 
-# generate cpp files (ESM/AMIP only)
-if [[ "$CONFIG" == "ESM" || "$CONFIG" == "AMIP" ]]; then
-    generate_cpp_files $cppdefs_file $cppdefs_diag namelists/modl.dat
-fi
 popd >> /dev/null
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
