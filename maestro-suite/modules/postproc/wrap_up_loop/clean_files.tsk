@@ -24,10 +24,12 @@ if (( MAESTRO_CLEAN_TMPDIRS == 1 )); then
         fi
 
         # find targeted directories
-        postproc_work_directories_to_delete=$(find ${SEQ_WORKBASE}/canesm/postproc -type d -name "*+${postproc_chunk_to_delete}")
-        for model_chunk in $model_chunks_to_delete; do
-            model_work_directories_to_delete="${model_work_directories_to_delete} $(find ${SEQ_WORKBASE}/canesm/model -type d -name "*+${model_chunk}")"
-        done
+        postproc_work_directories_to_delete=$(find ${SEQ_WORKBASE}/canesm/postproc -type d -name "*+${postproc_chunk_to_delete}"  2>/dev/null)
+        if [[ -d ${SEQ_WORKBASE}/canesm/model ]]; then
+            for model_chunk in $model_chunks_to_delete; do
+                model_work_directories_to_delete="${model_work_directories_to_delete} $(find ${SEQ_WORKBASE}/canesm/model -type d -name "*+${model_chunk}")"
+            done
+        fi
 
         # clean directories
         rm -rf $postproc_work_directories_to_delete $model_work_directories_to_delete
