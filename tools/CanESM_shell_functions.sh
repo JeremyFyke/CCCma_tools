@@ -1274,7 +1274,9 @@ function delete_database_files(){
         touch  $filelist_file
         for f in $filelist; do
             # only put in the list when the file exist
-            fdb exists $f && echo $f >> $filelist_file
+            fdb exists $f && echo $f >> $filelist_file ||
+               echo "$f does not exist.. will not attempt to delete.."
+              
         done
     fi
 
