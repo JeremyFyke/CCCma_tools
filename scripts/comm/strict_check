@@ -126,6 +126,7 @@ fi
 # Track changes in config files
 #===============================
 cd $config_dir
+cp ${WRK_DIR}/${setup_log_file} .   # make sure we track source code changes
 config_dir_is_repo=0
 [[ -d .git ]] && config_dir_is_repo=1
 if (( config_dir_is_repo == 0 )); then
