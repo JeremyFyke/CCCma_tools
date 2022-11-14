@@ -1271,13 +1271,17 @@ function delete_database_files(){
     if is_defined $filelist; then
         filelist_file=.tmp_delete_database_files.txt
         rm -f $filelist_file
+        touch  $filelist_file
         for f in $filelist; do
-            echo $f >> $filelist_file
+            # only put in the list when the file exist
+            fdb exists $f && echo $f >> $filelist_file ||
+               echo "$f does not exist.. will not attempt to delete.."
+              
         done
     fi
 
-    # delete files
-    fdb mdelete -f $filelist_file
+    # delete files (execute only if at least one file is in the $filelist_file)
+    [[ -s $filelist_file ]] && fdb mdelete -f $filelist_file
     rm -f $filelist_file
 }
 

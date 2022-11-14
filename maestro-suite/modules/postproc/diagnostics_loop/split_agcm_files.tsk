@@ -17,9 +17,11 @@ if (( with_time_series == 1 )); then
     #       means that for the diagnostic filetypes (dc), it will split the 'gp zp tp dd dp 6h 1h dx' file, and
     #       for the model filetypes (dc), it will split the 3h files.
     #
-    #   Note that spltdiag looks to have been written to initially work on diagnostic files, so many of the
-    #       input vars reference 'diags' even though it splits other filetypes. Additionally it only
-    #       operates on one filetype (prefix) at a time, so we loop and run the script multip times
+    #   Note: 
+    #       - spltdiag looks to have been written to initially work on diagnostic files, so many of the
+    #           input vars reference 'diags' even though it splits other filetypes. Additionally it only
+    #           operates on one filetype (prefix) at a time, so we loop and run the script multip times
+    #       - it is not required that the prefix list only contain unique entries
 
     # create arrays of the suffix/prefix lists to allow for looping
     tmp_suffix_list=${diag2ts_suffix_list// /-}     # replace potential spaces with '-' to avoid confusing the array construction
@@ -49,7 +51,7 @@ if (( with_time_series == 1 )); then
         filetype_specific_suffix_list="${filetype_specific_suffix_list//-/ }"
         filetype=${prefix_array[i]}
         tmp_work_space=tmp_${filetype}_$$
-        mkdir $tmp_work_space
+        mkdir -p $tmp_work_space # use -p incase this filetype has already been operated on
 
         # using a self-contained sub-shell start the splitting of
         #   each filetype in a sub directory
