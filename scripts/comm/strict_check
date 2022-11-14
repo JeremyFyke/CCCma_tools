@@ -126,22 +126,36 @@ fi
 # Track changes in config files
 #===============================
 cd $config_dir
-cp ${WRK_DIR}/${setup_log_file} .   # make sure we track source code changes
+
+# bring in the setup file, which logs the CanESM commits being used
+#   - note that we need to call git status to reset the index after this copy
+#     because even if there are no actual changes, `git diff-index` will flag
+#     a change.
+rm -f ${setup_log_file}
+cp ${WRK_DIR}/${setup_log_file} .
+git status > /dev/null 2>&1
+
+# check if the config dir is a repo
 config_dir_is_repo=0
 [[ -d .git ]] && config_dir_is_repo=1
+
 if (( config_dir_is_repo == 0 )); then
     # Initialize config repo!
     git init
-    git add *
+    git add .
     git commit -m "Initial config commit for $runid at $event" >> /dev/null 2>&1
 else
     # check for diffs in config files
     echo "checking config repo..."
     git diff-index --quiet HEAD || config_updates="yes"
+    untracked_config_files=$(git ls-files --other --exclude-standard)
+    [[ -n "$untracked_config_files" ]] && config_updates="yes"
+
+    # track!
     if [[ "$config_updates" == "yes" ]]; then
         printf "\tdiffs noted!! Tracking... \n\n"
-        git add *
-        git commit -m "Updating config repo for $runid at $event" >> /dev/null 2>&1
+        git add .
+        git commit -m "Updating config repo for $runid at $event"
     else
         # config repo hasn't changed - no need to do anything
         printf "\tconfig repo up to date!\n\n"
