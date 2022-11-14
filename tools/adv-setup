@@ -19,7 +19,8 @@ function process_setup_params(){
 
     # Apply assumed production value if not given
     if [[ -z $production ]]; then
-        echo "No 'production' value inherited from setup script - assuming 'production' eq 'off'"
+        echo "No 'production' value inherited from setup script - assuming 'production' switch is off (0)"
+        production=0
     fi
 
     # Confirm that the given runid conforms to known restrictions
