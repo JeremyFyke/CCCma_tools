@@ -96,10 +96,10 @@ else
     # compare hashes 
     if [ "$current_canesm_commit" == "$setup_log_canesm_commit" ]; then
         #-- hash agrees, and source code clean, log must be up to date
-        printf ".setup-canesm.log up to date with run source code\n"
+        printf "\t.setup-canesm.log up to date with run source code\n"
     else
         #-- logs need updating
-        printf "Logged SHA1s out of date with source code\n\t..updating logs\n"
+        printf "\tLogged SHA1s out of date with source code\n\t..updating logs\n"
 
         #-- get hashes from submodules
         counter=0
@@ -126,6 +126,7 @@ fi
 # Track changes in config files
 #===============================
 cd $config_dir
+cp ${WRK_DIR}/${setup_log_file} .   # make sure we track source code changes
 config_dir_is_repo=0
 [[ -d .git ]] && config_dir_is_repo=1
 if (( config_dir_is_repo == 0 )); then
@@ -138,11 +139,11 @@ else
     echo "checking config repo..."
     git diff-index --quiet HEAD || config_updates="yes"
     if [[ "$config_updates" == "yes" ]]; then
-        echo "  diffs noted!! Tracking... "
+        printf "\tdiffs noted!! Tracking... \n\n"
         git add *
         git commit -m "Updating config repo for $runid at $event" >> /dev/null 2>&1
     else
         # config repo hasn't changed - no need to do anything
-        echo "  config repo up to date!"
+        printf "\tconfig repo up to date!\n\n"
     fi
 fi
