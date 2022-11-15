@@ -78,7 +78,7 @@ def run_command(ens, command: str,
 
     txt = StringIO('')
     if conn is None:
-        with Connection(machine, user=ens.user, gateway=Connection(ens.gateway_conn, user=ens.user)) as new_conn:
+        with Connection(machine, user=ens.user) as new_conn:
             with new_conn.cd(run_dir):
                 if setup_env:
                     output = new_conn.run('. env_setup_file && ' + command, out_stream=txt)
@@ -228,8 +228,7 @@ def to_Timestamp(date):
 
 def update_data():
 
-    with Connection(ensemble.machine, user=ensemble.user,
-                    gateway=Connection(ensemble.gateway_conn, user=ensemble.user)) as c:
+    with Connection(ensemble.machine, user=ensemble.user) as c:
         error_files = get_error_files(ensemble, conn=c)
         jobinfo = get_ensemble_info(ensemble, conn=c, error_files=error_files)
         new_df = get_qstat(ensemble, all_users=False, conn=c)
@@ -279,8 +278,7 @@ curdoc().theme = Theme(os.path.join(os.path.dirname(os.path.realpath(__file__)),
 status_map = {0: 'Finished', 1: 'Running', 2: 'In Queue', 3: 'Error', 4: 'Not Submitted'}
 status_color = ['#78c679', '#addd8e', '#d9f0a3', '#C9411B', '#B6B6B6']
 
-with Connection(ensemble.machine, user=ensemble.user,
-                gateway=Connection(ensemble.gateway_conn, user=ensemble.user)) as c:
+with Connection(ensemble.machine, user=ensemble.user) as c:
     jobinfo = get_ensemble_info(ensemble, conn=c)
 
 job_idx = [str(i + 1) for i in range(ensemble_size)]
