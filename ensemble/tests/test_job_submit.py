@@ -19,15 +19,14 @@ class DB(object):
         self.ens = CanESMensemble.from_config_file(os.path.join(setup_folder, config_file))
 
     def setup_db(self):
-        with Connection(self.ens.machine, user=self.ens.user,
-                        gateway=Connection(self.ens.gateway_conn, user=self.ens.user)) as c:
+        with Connection(self.ens.machine, user=self.ens.user) as c:
             c.run('mkdir -p ' + self.ens.run_directory[0])
             try:
                 c.run('rm ' + self.ens.db.db_file)
             except UnexpectedExit:
                 pass
 
-        canjob = CanESMensembleDB(self.ens.db.db_file, self.ens.machine, self.ens.user, self.ens.gateway_conn)
+        canjob = CanESMensembleDB(self.ens.db.db_file, self.ens.machine, self.ens.user)
         canjob.setup(self.ens.jobs)
 
         runids = [job.runid for job in self.ens.jobs]
@@ -36,8 +35,7 @@ class DB(object):
             canjob.set('setup', runid, 1)
 
     def teardown_db(self):
-        with Connection(self.ens.machine, user=self.ens.user,
-                        gateway=Connection(self.ens.gateway_conn, user=self.ens.user)) as c:
+        with Connection(self.ens.machine, user=self.ens.user) as c:
             c.run('rm -rf ' + self.ens.run_directory[0])
 
 
@@ -62,7 +60,7 @@ class TestSubmitJob:
         canjob.submit('run-001a')
         canjob.submit('run-003a')
 
-        with RemoteDBConn(ensemble.db.db_file, ensemble.machine, ensemble.user, ensemble.gateway_conn) as conn:
+        with RemoteDBConn(ensemble.db.db_file, ensemble.machine, ensemble.user) as conn:
             c = conn.cursor()
             c.execute('''SELECT * FROM status''')
             test = c.fetchall()
@@ -85,7 +83,7 @@ class TestSubmitJob:
         for job in CanESMsubmitter(ensemble.db, delay=0, debug=True):
             job.submit()
 
-        with RemoteDBConn(ensemble.db.db_file, ensemble.machine, ensemble.user, ensemble.gateway_conn) as conn:
+        with RemoteDBConn(ensemble.db.db_file, ensemble.machine, ensemble.user) as conn:
             c = conn.cursor()
             c.execute('''SELECT * FROM status''')
             test = c.fetchall()
@@ -108,7 +106,7 @@ class TestSubmitJob:
         for job in CanESMsubmitter(ensemble.db, delay=0, num_jobs=num_jobs, debug=True):
             job.submit()
 
-        with RemoteDBConn(ensemble.db.db_file, ensemble.machine, ensemble.user, ensemble.gateway_conn) as conn:
+        with RemoteDBConn(ensemble.db.db_file, ensemble.machine, ensemble.user) as conn:
             c = conn.cursor()
             c.execute('''SELECT * FROM status''')
             test = c.fetchall()
