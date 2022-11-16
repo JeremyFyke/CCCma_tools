@@ -343,8 +343,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
                         pycmor_logfile.write("{}\n".format(exclusion_str))
                         del tab_dat[evar]
         except KeyError as exc:
-            wrn_str = "\nWarning: {} not found in experiment table..\n".format(runid)
-            print(wrn_str)
+            wrn_str = "\nWarning: {} not found in experiment table, or is missing 'Vars to exclude'.\n".format(runid)
             pycmor_logfile.write(wrn_str)
     else:
         tmp_str  = "no_exclusions set to True. Attempting to convert all possible data for {}".format(runid)
@@ -1032,11 +1031,10 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
                                         expdict=expdict, source_id_f=source_id_f, production=production)
     err_log += setexp_err
 
-    # log pycmor hash
-    os.chdir(pycmordir)
-    pycmor_hsh = subprocess.check_output(['git','rev-parse','HEAD']).strip()
-    os.chdir(cwd)
-    user_tab['CCCma_pycmor_hash'] = pycmor_hsh
+    # set pycmor hash to n/a for inline conversions as the version is controlled by the CanESM version
+    #   NOTE this change should ONLY be contained in the subtree version of ncconv within 
+    #        CCCma_tools (i.e. it shouldn't be propogated back to nnconv
+    user_tab['CCCma_pycmor_hash'] = "not applicable"
 
     # store out-path and version info
     if isinstance(outpath, (str, unicode)):
