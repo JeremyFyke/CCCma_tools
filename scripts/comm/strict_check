@@ -78,7 +78,7 @@ fi
 printf "\nComparing source code hashes to .setup-canesm.log\n"
 
 #-- compare CanESM hash
-current_canesm_commit=$(git rev-parse HEAD)
+current_canesm_commit=$(git rev-parse --short HEAD)
 # extract most recent hash for super-repo and trip whitespace with awk
 setup_log_canesm_commit=$(sed -n -e "/^$super_repo_id:/ s/$super_repo_id://p" $WRK_DIR/$setup_log_file | tail -1 | awk '{print $1}')
 if [[ -z "$setup_log_canesm_commit" ]]; then
@@ -106,7 +106,7 @@ else
         for submodule in "${submodules[@]}"; do
             REPO_DIR="$source_dir/$submodule"
             cd $REPO_DIR
-            SRC_MODHASHES[$counter]=$(git rev-parse HEAD)
+            SRC_MODHASHES[$counter]=$(git rev-parse --short HEAD)
             counter=$((counter+1))
             cd $source_dir
         done
