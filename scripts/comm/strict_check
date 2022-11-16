@@ -128,12 +128,8 @@ fi
 cd $config_dir
 
 # bring in the setup file, which logs the CanESM commits being used
-#   - note that we need to call git status to reset the index after this copy
-#     because even if there are no actual changes, `git diff-index` will flag
-#     a change.
 rm -f ${setup_log_file}
 cp ${WRK_DIR}/${setup_log_file} .
-git status > /dev/null 2>&1
 
 # check if the config dir is a repo
 config_dir_is_repo=0
@@ -145,6 +141,10 @@ if (( config_dir_is_repo == 0 )); then
     git add .
     git commit -m "Initial config commit for $runid at $event" >> /dev/null 2>&1
 else
+    # reset the git index after copying the setup log file in to stop
+    #   git diff-index from improperly flagging a change (when there really isn't)
+    git status > /dev/null 2>&1
+
     # check for diffs in config files
     echo "checking config repo..."
     git diff-index --quiet HEAD || config_updates="yes"
