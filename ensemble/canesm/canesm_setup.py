@@ -65,7 +65,6 @@ class CanESMsetup:
         self.run_directory = run_directory  # directory where the code is installed
         self.namelist_directory = os.path.join(run_directory, "config/namelists")
         self.user = user  # user name used for ssh connections
-        self.gateway_conn = 'sci-eccc-in.science.gc.ca'
 
         # canesm run setup
         self.config = config
@@ -208,9 +207,9 @@ class CanESMsetup:
             src_dir = self.run_directory
 
         # make local copy of the file, edit it, and put it back on remote
-        with RemoteFile(os.path.join(src_dir, file), self.machine, self.user, self.gateway_conn, mode='r') as f:
+        with RemoteFile(os.path.join(src_dir, file), self.machine, self.user, mode='r') as f:
             file_contents = f.read()
-        with RemoteFile(os.path.join(src_dir, file), self.machine, self.user, self.gateway_conn, mode='w') as f:
+        with RemoteFile(os.path.join(src_dir, file), self.machine, self.user, mode='w') as f:
             f.write(processor(file_contents).process(settings))
 
     def _run_setup_command(self, link_source: bool = False, source_to_link_against: str = None):
@@ -294,18 +293,6 @@ class CanESMsetup:
         #src_dir = os.path.join(self.run_directory, 'cppdir_' + self.runid)
         #for file in self.cpp_defs.keys():
         #    self._process_file(file, self.cpp_defs[file], src_dir=src_dir, processor=ProcessCPPDef)
-
-    def _setup_restart_files(self):
-
-        if is_null(self.tapeload):
-            return
-
-        if self.tapeload:
-            # set the output filename to the month preceeding the start of the run
-            self.restart_files['date_out'] = previous_month(year=self.start_year, month=self.start_month)
-            self._process_file('tapeload_rs_' + self.runid, self.restart_files)
-        else:
-            self._process_file('save_restart_files_' + self.runid, self.restart_files)
 
     def _save_restart_files(self):
         """
@@ -430,7 +417,7 @@ class CanESMsetup:
 
         file = 'README.md'
         with RemoteFile(os.path.join(self.run_directory, file),
-                        self.machine, self.user, self.gateway_conn, mode='w') as f:
+                        self.machine, self.user, mode='w') as f:
             f.write(readme)
 
     @wrap_canesm_remotefail
@@ -461,7 +448,7 @@ class CanESMsetup:
         else:
             command = f'{start_up_command} {command}'
 
-        with Connection(self.machine, user=self.user, gateway=Connection(self.gateway_conn, user=self.user)) as c:
+        with Connection(self.machine, user=self.user) as c:
             with c.cd(run_directory):
                 result = c.run(command, watchers=self.responders, hide=hide)
         return result
@@ -548,7 +535,6 @@ class CanESMsetup:
         # setup config files
         #   - namelists are done after restarts because we might pull namelists from restart files
         self._setup_canesm_cfg(update_rtdiag=False)
-        self._setup_restart_files()
         #self._setup_cpp_defs()
 
         # configure the job's downstream files

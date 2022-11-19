@@ -35,15 +35,14 @@ class TestRemoteConfig:
             ens.setup_ensemble()
 
             # check that yaml file was copied properly
-            with Connection(ens.machine, user=ens.user,
-                            gateway=Connection(ens.gateway_conn, user=ens.user)) as c:
+            with Connection(ens.machine, user=ens.user) as c:
                 with c.cd(ens.run_directory[0]):
                     output = c.run(f'test -e {config_file_copy} && echo file exists || echo file not found')
 
             assert output.stdout == 'file exists\n'
 
             # check that database was created
-            with RemoteDBConn(ens.db.db_file, ens.machine, ens.user, ens.gateway_conn) as conn:
+            with RemoteDBConn(ens.db.db_file, ens.machine, ens.user) as conn:
                 c = conn.cursor()
                 c.execute('''SELECT * FROM status''')
                 test = c.fetchall()
