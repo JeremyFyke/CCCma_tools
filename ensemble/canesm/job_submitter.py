@@ -70,8 +70,7 @@ class CanESMsubmitter:
         if not runid:
             time.sleep(self.query_delay)
         else:
-            with Connection(self.db.machine, self.db.user,
-                            gateway=Connection(self.db.gateway_conn, self.db.user)) as remote:
+            with Connection(self.db.machine, self.db.user) as remote:
                 try:
                     if self.debug:
                         print(submit_command)
