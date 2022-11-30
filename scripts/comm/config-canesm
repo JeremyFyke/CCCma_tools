@@ -528,6 +528,9 @@ function config_nemo_namelist(){
       ln_ssr=".true."  
       nn_sssr=$nemo_nn_sssr
       mod_nl namelist_cfg ln_ssr nn_sssr >> ${mod_nl_log_file} 2>&1
+     else
+       ln_ssr=".false."
+       mod_nl namelist_cfg ln_ssr >> ${mod_nl_log_file} 2>&1
     fi 
 
     if [[ $nemo_ln_trabbc == "on" ]]; then
