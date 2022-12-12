@@ -139,6 +139,19 @@ if (( config_dir_is_repo == 0 )); then
     # Initialize config repo!
     git init
     git add .
+
+    # Set local config info if user doesn't have a global one set
+    #   - necessary to commit
+    git_user=$(git config user.name || :)
+    git_email=$(git config user.email || :)
+    if [[ -z "$git_user" ]]; then
+        git config user.name "$(whoami) in config repo"
+    fi
+    if [[ -z "$git_email" ]]; then
+        git config user.email "none@none.ca"
+    fi
+
+    # Make first commit
     git commit -m "Initial config commit for $runid at $event" >> /dev/null 2>&1
 else
     # reset the git index after copying the setup log file in to stop
