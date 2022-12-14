@@ -277,6 +277,7 @@ function config_agcm_canam_settings(){
                           pam             \
                           xtrapla1        \
                           xtrapla2        \
+                          with_2022_emissions \
                           specified_co2   \
                           specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
 }
