@@ -268,6 +268,26 @@ function config_nemo_namelist_pisces(){
     mod_nl namelist_pisces_cfg ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
 }
 
+# O Riche Dec 19th 2022
+# CMOC placeholder
+function config_nemo_namelist_cmoc(){
+    local ln_c14int
+    local ln_co2int
+    ln_c14int=${nemo_ln_c14int:=.false.}
+    ln_co2int=${nemo_ln_co2int:=.false.}
+    mod_nl namelist_pisces_cfg ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
+}
+
+# O Riche Dec 19th 2022
+# CanOE placeholder
+function config_nemo_namelist_canoe(){
+    local ln_c14int
+    local ln_co2int
+    ln_c14int=${nemo_ln_c14int:=.false.}
+    ln_co2int=${nemo_ln_co2int:=.false.}
+    mod_nl namelist_pisces_cfg ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
+}
+
 function config_nemo_namelist_cfc(){
     local offset_cfc_year
     offset_cfc_year=${nemo_offset_cfc_year:=0}
@@ -513,7 +533,7 @@ function get_and_config_nemo_namelists(){
     namelists_to_extract="$@"
     ! is_defined ${_namelist_storage_dir} && bail "The first argument must define the namelist storage directory!"
     ! is_defined ${namelists_to_extract}  && bail "After the first argument, you must provide a space delimited list of namelists!"
-    storage_dir=${_namelist_storage_dir}/OCEAN/${nemo_config}/EXPREF
+    storage_dir=${_namelist_storage_dir}/CanNEMO/nemo/cfgs/${nemo_config}/EXPREF
 
     # get namelists
     for nl_file in $namelists_to_extract; do
@@ -557,6 +577,12 @@ function get_and_config_nemo_namelists(){
     fi
     if [[ "$namelists_to_extract" == *namelist_pisces* ]]; then
         config_nemo_namelist_pisces
+    fi
+    if [[ "$namelists_to_extract" == *namelist_cmoc* ]]; then
+        config_nemo_namelist_cmoc
+    fi
+    if [[ "$namelists_to_extract" == *namelist_canoe* ]]; then
+        config_nemo_namelist_canoe
     fi
 }
 
@@ -1010,6 +1036,7 @@ ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/cppdefs cppdefs
 #   environment, but unfortunately, many of the variables come from sourcing
 #   canesm.cfg. Once we refactor the configuration system we can improve this
 namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
+
 mkdir -p namelists
 pushd namelists >> /dev/null
 case $CONFIG in
