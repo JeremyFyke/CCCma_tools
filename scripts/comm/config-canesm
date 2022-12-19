@@ -271,21 +271,21 @@ function config_nemo_namelist_pisces(){
 # O Riche Dec 19th 2022
 # CMOC placeholder
 function config_nemo_namelist_cmoc(){
-    local ln_c14int
-    local ln_co2int
-    ln_c14int=${nemo_ln_c14int:=.false.}
-    ln_co2int=${nemo_ln_co2int:=.false.}
-    mod_nl namelist_pisces_cfg ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
+    # local ln_c14int
+    # local ln_co2int
+    # ln_c14int=${nemo_ln_c14int:=.false.}
+    # ln_co2int=${nemo_ln_co2int:=.false.}
+    # mod_nl namelist_pisces_cfg ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
 }
 
 # O Riche Dec 19th 2022
 # CanOE placeholder
 function config_nemo_namelist_canoe(){
-    local ln_c14int
-    local ln_co2int
-    ln_c14int=${nemo_ln_c14int:=.false.}
-    ln_co2int=${nemo_ln_co2int:=.false.}
-    mod_nl namelist_pisces_cfg ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
+    # local ln_c14int
+    # local ln_co2int
+    # ln_c14int=${nemo_ln_c14int:=.false.}
+    # ln_co2int=${nemo_ln_co2int:=.false.}
+    # mod_nl namelist_pisces_cfg ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
 }
 
 function config_nemo_namelist_cfc(){
