@@ -271,6 +271,7 @@ function config_nemo_namelist_pisces(){
 # O Riche Dec 19th 2022
 # CMOC placeholder
 function config_nemo_namelist_cmoc(){
+    echo Just a placeholder for CMOC for now
     # local ln_c14int
     # local ln_co2int
     # ln_c14int=${nemo_ln_c14int:=.false.}
@@ -281,6 +282,7 @@ function config_nemo_namelist_cmoc(){
 # O Riche Dec 19th 2022
 # CanOE placeholder
 function config_nemo_namelist_canoe(){
+    echo Just a placeholder for CanOE for now
     # local ln_c14int
     # local ln_co2int
     # ln_c14int=${nemo_ln_c14int:=.false.}
