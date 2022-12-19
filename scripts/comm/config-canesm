@@ -533,7 +533,7 @@ function get_and_config_nemo_namelists(){
     namelists_to_extract="$@"
     ! is_defined ${_namelist_storage_dir} && bail "The first argument must define the namelist storage directory!"
     ! is_defined ${namelists_to_extract}  && bail "After the first argument, you must provide a space delimited list of namelists!"
-    storage_dir=${_namelist_storage_dir}/CanNEMO/nemo/cfgs/${nemo_config}/EXPREF
+    storage_dir=${_namelist_storage_dir}/OCEAN/${nemo_config}/EXPREF
 
     # get namelists
     for nl_file in $namelists_to_extract; do
