@@ -358,16 +358,19 @@ class CanESMsetup:
                                 shell_config_var_file : str = "config/canesm-shell-params.sh"):
         """
             Instead of compiling, create a link to the executable
-            storage directory of the base run
+            storage directory of the base run and setup the local
+            $WRK_DIR/executables soft link
 
             Notes:
                 - run_command runs the remote command in the run directory,
-                    which is why we don't need to construct a full path to the current member's config var file
-                - to stop annoying additiona output from the grep command, we need to make a null start_up_command
-                    and force it to avoid setting up the run environment
+                    which is why we don't need to construct a full path to the
+                    current member's config var file
+                - to stop annoying additional output from the grep command, we
+                  need to make a null start_up_command and force it to avoid
+                  setting up the run environment
         """
         # construct path to base member config file
-        base_member_shell_config_var_file       = os.path.join(base_directory,shell_config_var_file)
+        base_member_shell_config_var_file = os.path.join(base_directory,shell_config_var_file)
 
         # first extract the storage directory from the shell params file
         grep_command = f"grep -Po --color=never '(?<={exec_storage_dir_variable}\=).*'"
@@ -379,8 +382,13 @@ class CanESMsetup:
                                                             start_up_command = "",
                                                             setup_run_env = False,
                                                             hide = True).stdout.strip()
-        # link dirs
+
+        # create a soft link between the current member's storage dir and that from the base dir
         self.run_command(f"ln -s {base_member_exec_storage_dir} {current_member_exec_storage_dir}")
+
+        # create a soft link in the current member's $WRK_DIR to the exec storage dir
+        exec_dir_name = os.path.basename(current_member_exec_storage_dir)
+        self.run_command(f"ln -s {current_member_exec_storage_dir} $WRK_DIR/{exec_dir_name}")
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
         if link:
