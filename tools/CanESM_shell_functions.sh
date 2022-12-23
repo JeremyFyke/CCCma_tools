@@ -1154,7 +1154,7 @@ function determine_job_dates(){
     #       - job_chunk_duration is given in months
 
     # input values
-    local run_start_date
+    local segment_start_date
     local job_chunk_duration
     local num_chunks_ran
 
@@ -1176,7 +1176,7 @@ function determine_job_dates(){
                 var=$(echo $arg | awk -F\= '{printf "%s",$1}')
                 val=$(echo $arg | awk -F\= '{printf "%s",$2}')
                 case $var in
-                        run_start_date) run_start_date="$val"       ;;
+                    segment_start_date) segment_start_date="$val"   ;;
                     job_chunk_duration) job_chunk_duration="$val"   ;;
                         num_chunks_ran) num_chunks_ran="$val"       ;;
                                      *) bail "Invalid command line arg --> $arg <--" ;;
@@ -1186,11 +1186,11 @@ function determine_job_dates(){
     done
 
     # make sure we got proper variables
-    ! is_defined $run_start_date        && bail "run_start_date must be defined!"
+    ! is_defined $segment_start_date    && bail "segment_start_date must be defined!"
     ! is_defined $job_chunk_duration    && bail "job_chunk_duration must be defined!"
     ! is_defined $num_chunks_ran        && bail "num_chunks_ran must be defined!"
-    if ! [[ $run_start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-        bail "run_start_date must be given in YYYY-MM-DD"
+    if ! [[ $segment_start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        bail "segment_start_date must be given in YYYY-MM-DD"
     fi
     if ! [[ $job_chunk_duration =~ ^[0-9]*$ ]]; then
         bail "job_chunk_duration must be given as an integer representing the number of months!"
@@ -1204,13 +1204,13 @@ function determine_job_dates(){
     this_jobs_chunk_num=$(( num_chunks_ran + 1 ))
     months_ran_after_this_job=$(( this_jobs_chunk_num * job_chunk_duration ))
     if (( num_chunks_ran == 0 )); then
-        job_start_date=${run_start_date}
+        job_start_date=${segment_start_date}
     else
         # first we determine the end of the previous job, and then increment day by one
-        previous_jobs_stop_date=$( calc_chunk_stop_date $run_start_date $months_ran_before_this_job )
+        previous_jobs_stop_date=$( calc_chunk_stop_date $segment_start_date $months_ran_before_this_job )
         job_start_date=$( increment_day $previous_jobs_stop_date 1 )
     fi
-    job_stop_date=$( calc_chunk_stop_date $run_start_date $months_ran_after_this_job )
+    job_stop_date=$( calc_chunk_stop_date $segment_start_date $months_ran_after_this_job )
 
     # return!
     echo $job_start_date $job_stop_date
@@ -1276,13 +1276,17 @@ function delete_database_files(){
     if is_defined $filelist; then
         filelist_file=.tmp_delete_database_files.txt
         rm -f $filelist_file
+        touch  $filelist_file
         for f in $filelist; do
-            echo $f >> $filelist_file
+            # only put in the list when the file exist
+            fdb exists $f && echo $f >> $filelist_file ||
+               echo "$f does not exist.. will not attempt to delete.."
+              
         done
     fi
 
-    # delete files
-    fdb mdelete -f $filelist_file
+    # delete files (execute only if at least one file is in the $filelist_file)
+    [[ -s $filelist_file ]] && fdb mdelete -f $filelist_file
     rm -f $filelist_file
 }
 

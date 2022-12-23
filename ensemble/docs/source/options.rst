@@ -134,8 +134,8 @@ if you are running up against the 12 character runid limit.
 .. code-block:: yaml
 
    runid: test-run
-   job_delimiter: ""
-   job_str_zeropad: 0
+   runid_delimiter: ""
+   runid_integer_suffix_padding: 0
    first_job_number: 5
 
 This will create runs with ids ``test-run5``, ``test-run6``, etc.

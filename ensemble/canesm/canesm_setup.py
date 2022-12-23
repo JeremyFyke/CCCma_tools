@@ -295,18 +295,6 @@ class CanESMsetup:
         #for file in self.cpp_defs.keys():
         #    self._process_file(file, self.cpp_defs[file], src_dir=src_dir, processor=ProcessCPPDef)
 
-    def _setup_restart_files(self):
-
-        if is_null(self.tapeload):
-            return
-
-        if self.tapeload:
-            # set the output filename to the month preceeding the start of the run
-            self.restart_files['date_out'] = previous_month(year=self.start_year, month=self.start_month)
-            self._process_file('tapeload_rs_' + self.runid, self.restart_files)
-        else:
-            self._process_file('save_restart_files_' + self.runid, self.restart_files)
-
     def _save_restart_files(self):
         """
         Move restart files from disc or tape to $RUNPATH
@@ -548,7 +536,6 @@ class CanESMsetup:
         # setup config files
         #   - namelists are done after restarts because we might pull namelists from restart files
         self._setup_canesm_cfg(update_rtdiag=False)
-        self._setup_restart_files()
         #self._setup_cpp_defs()
 
         # configure the job's downstream files
