@@ -675,8 +675,9 @@ function config_coupler_nl_coupler_par(){
 
     # determine the ocean dimensions
     case $nemo_config in
-          *_ORCA1_*) nlon_o=360  ; nlat_o=292  ;;
-        *_ORCA025_*) nlon_o=1440 ; nlat_o=1021 ;;
+          *_ORCA1_*)  nlon_o=360  ; nlat_o=292  ; nlon_i=360  ; nlat_i=292 ;;
+          *_eORCA1_*) nlon_o=360  ; nlat_o=332  ; nlon_i=360  ; nlat_i=332  ;;
+        *_eORCA025_*) nlon_o=1440 ; nlat_o=1021 ; nlon_i=1440 ; nlat_i=1021  ;;
     esac
 
     # make the modifications
@@ -698,6 +699,8 @@ function config_coupler_nl_coupler_par(){
                            _char_ice_melt                \
                            _char_pressure                \
                            _char_tracer                  \
+                           nlon_i                        \
+                           nlat_i                        \
                            nlon_o                        \
                            nlat_o >> ${mod_nl_log_file} 2>&1
 }
