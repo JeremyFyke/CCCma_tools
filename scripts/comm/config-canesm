@@ -658,7 +658,7 @@ function config_coupler_nl_coupler_par(){
     # match variable in coupler namelist
     env_runid=${RUNID}
     bulk_in_cpl=${cancpl_bulk_in_cpl}
-    cpl_rs_abort_if_missing_field=${cancpl_rs_abort_if_missing_field}
+    cpl_rs_abort_if_missing_field=${cancpl_cpl_rs_abort_if_missing_field}
     couple_serial=${cancpl_couple_serial}
     momentum_flux=${cancpl_momentum_flux}
     heat_flux=${cancpl_heat_flux}
