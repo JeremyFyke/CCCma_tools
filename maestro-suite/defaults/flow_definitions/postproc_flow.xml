@@ -11,8 +11,17 @@
                     local_index="rebuild_loop=$((LOOP_INDEX))"/>
         <SUBMITS sub_name="rebuild_agcm_tiles"/>
         <SUBMITS sub_name="rebuild_ocean_tiles"/>
+        <SUBMITS sub_name="clean_loop_files"/>
         <TASK name="rebuild_agcm_tiles"/>
         <TASK name="rebuild_ocean_tiles"/>
+        <TASK name="clean_loop_files">
+            <DEPENDS_ON dep_name="/canesm/postproc/rebuild_loop/rebuild_agcm_tiles"
+                        index="rebuild_loop=$((LOOP_INDEX))"
+                        local_index="rebuild_loop=$((LOOP_INDEX))"/>
+            <DEPENDS_ON dep_name="/canesm/postproc/rebuild_loop/rebuild_ocean_tiles"
+                        index="rebuild_loop=$((LOOP_INDEX))"
+                        local_index="rebuild_loop=$((LOOP_INDEX))"/>
+        </TASK>
     </LOOP>
 
     <LOOP name="diagnostics_loop">
@@ -25,6 +34,7 @@
         <SUBMITS sub_name="runtime_diagnostics"/>
         <SUBMITS sub_name="agcm_diag"/>
         <SUBMITS sub_name="ocean_diag"/>
+        <SUBMITS sub_name="clean_loop_files"/>
         <FAMILY name="runtime_diagnostics">
             <SUBMITS sub_name="agcm_runtime_diag"/>
             <SUBMITS sub_name="ocean_runtime_diag"/>
@@ -36,6 +46,17 @@
         </TASK>
         <TASK name="split_agcm_files"/>
         <TASK name="ocean_diag"/>
+        <TASK name="clean_loop_files">
+            <DEPENDS_ON dep_name="/canesm/postproc/diagnostics_loop/runtime_diagnostics"
+                        index="diagnostics_loop=$((LOOP_INDEX))"
+                        local_index="diagnostics_loop=$((LOOP_INDEX))"/>
+            <DEPENDS_ON dep_name="/canesm/postproc/diagnostics_loop/split_agcm_files"
+                        index="diagnostics_loop=$((LOOP_INDEX))"
+                        local_index="diagnostics_loop=$((LOOP_INDEX))"/>
+            <DEPENDS_ON dep_name="/canesm/postproc/diagnostics_loop/ocean_diag"
+                        index="diagnostics_loop=$((LOOP_INDEX))"
+                        local_index="diagnostics_loop=$((LOOP_INDEX))"/>
+        </TASK>
     </LOOP>
 
     <LOOP name="wrap_up_loop">
@@ -47,14 +68,23 @@
                     local_index="wrap_up_loop=$((LOOP_INDEX))"/>
         <SUBMITS sub_name="netcdf_conv"/>
         <SUBMITS sub_name="archive_data"/>
+        <SUBMITS sub_name="clean_loop_files"/>
         <TASK name="netcdf_conv"/>
         <TASK name="archive_data">
             <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop/netcdf_conv"
                         index="wrap_up_loop=$((LOOP_INDEX))"
                         local_index="wrap_up_loop=$((LOOP_INDEX))"/>
-            <SUBMITS sub_name="clean_files"/>
+            <SUBMITS sub_name="clean_run_files"/>
         </TASK>
-        <TASK name="clean_files"/>
+        <TASK name="clean_run_files"/>
+        <TASK name="clean_loop_files">
+            <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop/netcdf_conv"
+                        index="wrap_up_loop=$((LOOP_INDEX))"
+                        local_index="wrap_up_loop=$((LOOP_INDEX))"/>
+            <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop/clean_run_files"
+                        index="wrap_up_loop=$((LOOP_INDEX))"
+                        local_index="wrap_up_loop=$((LOOP_INDEX))"/>
+        </TASK>
     </LOOP>
 
     <TASK name="netcdf_concat">
