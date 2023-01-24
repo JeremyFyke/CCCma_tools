@@ -3,7 +3,7 @@
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Delete various file groups
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-source clean_files.sh
+source clean_run_files.sh
 
 # Clean sequencer directories
 if (( MAESTRO_CLEAN_TMPDIRS == 1 )); then 
