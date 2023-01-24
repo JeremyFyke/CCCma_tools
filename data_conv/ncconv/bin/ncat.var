@@ -90,6 +90,9 @@ for ctab in $ctablist; do
         stop_year=${stop_time%m*}
         stop_month=${stop_time#*m}
       fi
+      # pad month integers with leading zeros, if necessary
+      [[ ${#start_month} == 1 ]] && start_month=$(printf "%02d" $start_month)
+      [[ ${#stop_month} == 1 ]]  && stop_month=$(printf "%02d" $stop_month)
 
       #check continuity of all qualified files 
       dd2=$(printf "%02d" $dd2)
