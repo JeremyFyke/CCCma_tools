@@ -97,7 +97,7 @@
 
         <SUBMITS sub_name="amip_pooling"/>
         <TASK name="amip_pooling">
-          <SUBMITS sub_name="amip_plotmix"/>
+            <SUBMITS sub_name="amip_plotmix"/>
         </TASK>
 
         <TASK name="amip_plotmix"/>
