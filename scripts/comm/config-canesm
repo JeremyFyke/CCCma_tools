@@ -539,7 +539,7 @@ function config_nemo_namelist(){
     fi 
 
     if [[ $nemo_nn_chldta == "on" ]]; then
-      nn_chldta=".true."
+      nn_chldta=1
       mod_nl namelist_cfg nn_chldta >> ${mod_nl_log_file} 2>&1
     fi 
 
