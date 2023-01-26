@@ -87,7 +87,16 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     # Load the variable into the 'nmor_var' class which contains the xarray dataset and additional
     # grid information
     dr = nmor_var(vardata, cccts, cccvar, cmor_dims)
-    dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var)
+    if dr.has_z:
+        dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
+                                      xidx = [0,dr.vardata.dims['x']-1], 
+                                      yidx = [dr.vardata.dims['y']-1], 
+                                      zidx = [dr.vardata.dims[dr.depth_var]-1])
+    else:
+        dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
+                                      xidx = [0,dr.vardata.dims['x']-1], 
+                                      yidx = [dr.vardata.dims['y']-1])
+            
     # Skip applying the mask if this is a 'basin' diagnostic
     if dr.field_type != 'basin':
         dr.apply_mask(nemo_grid, misval)
