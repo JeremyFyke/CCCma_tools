@@ -151,11 +151,17 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     if dr.has_z:
         # Note here that the bottom level of all files is identically 0.
         depth_coords = dr.vardata[dr.depth_var].values # depths
+        # use gdep?_0 only if this is 1D (NEMO 3.4 => 1D ; NEMO4 => 3D )
+        if nemo_grid['gdepw_0'].data.ndim==2:
+            depth_suffix='_0'
+        else:
+            depth_suffix='_1d'
+
         # For a t-grid, the cell bounds are top and bottom interface (w-points)
         if   dr.ver_stagger == 'w':
-            cell_bounds = np.append(0.,nemo_grid['gdept_0'][0,:-1].copy())
+            cell_bounds = np.append(0.,nemo_grid['gdept'+depth_suffix][0,:-1].copy())
         elif dr.ver_stagger == 't':
-            cell_bounds = np.append(0.,nemo_grid['gdepw_0'][0,1:].copy())
+            cell_bounds = np.append(0.,nemo_grid['gdepw'+depth_suffix][0,1:].copy())
         idep = cmor.axis(table_entry='depth_coord',
                          units='m', coord_vals=depth_coords,
                          cell_bounds=cell_bounds)
