@@ -92,7 +92,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
                                       xidx = [0,dr.vardata.dims['x']-1], 
                                       yidx = [dr.vardata.dims['y']-1], 
                                       zidx = [dr.vardata.dims[dr.depth_var]-1])
-    else:
+    elif dr.has_x and dr.has_y:
         dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
                                       xidx = [0,dr.vardata.dims['x']-1], 
                                       yidx = [dr.vardata.dims['y']-1])
@@ -165,6 +165,12 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         idep = cmor.axis(table_entry='depth_coord',
                          units='m', coord_vals=depth_coords,
                          cell_bounds=cell_bounds)
+    if 'iceband' in cmor_dims:
+        # ice variables with iceband are treated as "2d" fields, but with a 3rd dimension that is not "depth". 
+        # The iceband dimension is added here after "time" and before "grid_id".
+        cell_bounds = np.append(0.,nemo_grid['hi_max'][:].copy())
+        axes.append(cmor.axis(table_entry='iceband', coord_vals = nemo_grid['hi_max'][:].values.squeeze(), units = "m",
+                         cell_bounds=cell_bounds))
 
     if   dr.field_type == '3d':
         axes.extend((idep, grid_id))
@@ -182,9 +188,10 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     if 'oline' in cmor_dims:
         line_names = [ str(name) for name in coord_tab['axis_entry']['oline']['requested'] ]
         axes.append(cmor.axis(table_entry='oline', coord_vals = line_names, units = ""))
-
+        
     if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
+
     varid = cmor.variable(cmorvar, units, axes, positive=positive,
                           original_name=cccvar, history=ccchistory,
                           comment=ccccomment, missing_value=misval)
