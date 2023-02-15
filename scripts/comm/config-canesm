@@ -9,6 +9,7 @@ set -e
 #   - runtime/compilation environment files
 #
 # Functions are defined at the top. See code below MAIN PROGRAM for how they are called
+
 THIS_SCRIPT_PATH=$(type $0|awk '{print $3}') # pathname of this script
 THIS_SCRIPT_NAME=$(basename $THIS_SCRIPT_PATH)
 #~~~~~~~~~~
