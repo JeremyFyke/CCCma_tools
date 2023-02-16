@@ -562,7 +562,8 @@ function config_nemo_namelist(){
 
     if [[ $nemo_ln_subbas == "on" ]]; then
       ln_subbas=".true."
-      mod_nl namelist_cfg ln_subbas >> ${mod_nl_log_file} 2>&1
+      ln_diaptr=".true."
+      mod_nl namelist_cfg ln_subbas ln_diaptr >> ${mod_nl_log_file} 2>&1
     fi 
 
     ## WARNING : ln_rstart=always true even when it is not the first first_run_date (changed in "update_nemo_counters")
