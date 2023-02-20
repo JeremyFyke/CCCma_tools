@@ -216,7 +216,7 @@ class nmor_var( object ):
                 mask = nemo_grid['vmask'][:,:nz,...]
 
         if not self.has_t:
-            mask = mask.squeeze(dim = 't')
+            mask = mask.squeeze()
         self.vardata[self.cccvar] = self.vardata[self.cccvar].where( mask.values, misval )
 
     # See the docs directory for how these vertices are calculated
