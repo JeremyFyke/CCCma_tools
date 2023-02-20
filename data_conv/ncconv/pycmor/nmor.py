@@ -193,6 +193,9 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     if 'oline' in cmor_dims:
         line_names = [ str(name) for name in coord_tab['axis_entry']['oline']['requested'] ]
         axes.append(cmor.axis(table_entry='oline', coord_vals = line_names, units = ""))
+    if 'siline' in cmor_dims:
+        line_names = [ str(name) for name in coord_tab['axis_entry']['siline']['requested'] ]
+        axes.append(cmor.axis(table_entry='siline', coord_vals = line_names, units = ""))
         
     if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
