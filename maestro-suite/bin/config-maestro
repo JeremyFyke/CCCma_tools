@@ -97,6 +97,7 @@ def config_task_resource_files(resource_directory: Path, config_settings: dict):
             print("This is a test")
             # load the batch specs from the current resource file
             task_resource_contents = ET.parse(task_resource_file)
+            print(task_resource_contents)
             task_resource_specs = task_resource_contents.getroot()
             if len(task_resource_specs.findall('BATCH')) != 1:
                 err_string = f"Failed to find a unique BATCH specification section in {str(task_resource_file)}!!"
