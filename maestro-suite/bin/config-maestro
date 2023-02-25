@@ -92,7 +92,7 @@ def config_task_resource_files(resource_directory: Path, config_settings: dict):
         # try to get the resource request (will return None if not present)
         task_resource_request = config_settings.get(task_name, None)
         if task_resource_request:
-
+            print("This is a test")
             # load the batch specs from the current resource file
             task_resource_contents = ET.parse(task_resource_file)
             task_resource_specs = task_resource_contents.getroot()
