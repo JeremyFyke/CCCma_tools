@@ -87,7 +87,7 @@ def config_task_resource_files(resource_directory: Path, config_settings: dict):
 
     for task_resource_file in resource_directory.glob('**/*.xml'):
         task_name = task_resource_file.stem
-        print("task_name:",task_name)
+        print("task_name:",task_name,"task_resource_file",task_resource_file)
         if task_name == "container": continue # skip container.xml files
 
         # try to get the resource request (will return None if not present)
