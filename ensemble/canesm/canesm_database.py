@@ -17,18 +17,15 @@ class CanESMensembleDB:
         name of remote machine
     user:
         account on remote machine used for ssh connection
-    gateway_conn:
-        ssh gateway
 
     """
-    def __init__(self, db_file: str, machine: str, user: str, gateway_conn: str):
+    def __init__(self, db_file: str, machine: str, user: str):
 
         self.db_file = db_file
 
         self.machine = machine
         self.user = user
-        self.gateway_conn = gateway_conn
-        self.conn = RemoteDBConn(self.db_file, self.machine, self.user, self.gateway_conn)
+        self.conn = RemoteDBConn(self.db_file, self.machine, self.user)
 
     def get(self, column: str, keys: Union[str, List[str]]) -> Union[List[Union[str, int]], str, int]:
         """
@@ -160,7 +157,7 @@ class CanESMensembleDB:
         delete the database
         """
 
-        with Connection(self.machine, self.user, gateway=Connection(self.gateway_conn, self.user)) as c:
+        with Connection(self.machine, self.user) as c:
             c.run('rm ' + self.db_file)
 
         return self

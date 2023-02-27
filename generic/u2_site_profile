@@ -2,10 +2,11 @@
 # u2 specific environment consideration
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # TODO: move this stuff into the CONFIG/PLATFORM directory
-export CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd102/v5.1.3-0.0.1/CanESM/CanDIAG
+export CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd102/v5.1.5-0.0.0/CanESM/CanDIAG
 export CCCMA_CONDA_PATH=/home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0/bin
 export PYCMOR_DEPS="/home/scrd102/canesm_libs/pycmor_deps"
 export RUN_TEMP_FILES_STORAGE_DIR="/home/ords/crd/ccrn/$(whoami)"
+export CANESM_ESMF_INSTALL_DIR=/home/scrd102/cccma_libs/esmf/ESMF_8_1_1
 
 # setup ORDENV environment
 export ORDENV_SITE_PROFILE=20220603

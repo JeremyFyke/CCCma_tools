@@ -33,6 +33,7 @@ import re
 import inspect
 import traceback
 import functools
+import copy
 try: 
     import cmor  
     # This is the python interface to the CMOR software, described at
@@ -130,6 +131,26 @@ D_MODEL = {
 }
 # CanOE variant uses identical agcm params
 D_MODEL['CanESM5-CanOE'] = D_MODEL['CanESM5']
+
+model = 'CanESM5-1' # CanESM5.1 registered source_id (dots aren't allowed)
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5'])
+D_MODEL[model]['resolution']['alevel'] = '''
+                h01="-0108"; h02="-0144"; h03="-0190"; h04="-0250"; h05="-0327";
+                h06="-0426"; h07="-0550"; h08="-0708"; h09="-0904"; h10="99115";
+                h11="99145"; h12="99182"; h13="99228"; h14="99283"; h15="99350";
+                h16="99430"; h17="99525"; h18="99637"; h19="99769"; h20="99923";
+                h21="  110"; h22="  131"; h23="  154"; h24="  181"; h25="  211";
+                h26="  245"; h27="  283"; h28="  325"; h29="  370"; h30="  420";
+                h31="  474"; h32="  531"; h33="  592"; h34="  648"; h35="  698";
+                h36="  742"; h37="  780"; h38="  813"; h39="  841"; h40="  865";
+                h41="  885"; h42="  902"; h43="  916"; h44="  930"; h45="  944";
+                h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
+            '''
+# CanESM5.1 levels were obtained from
+#   https://gitlab.science.gc.ca/CanESM/CanESM5/blob/develop_canesm/CONFIG/ESM/model_run_basefile_defaults.cfg
+#   commit: 50eab178e68443717369d7a35315a1006aea79fb
+del model
+
 ###############################################################################
 # Stuff for error logging
 
@@ -392,10 +413,13 @@ def parse_levels_string(w, return_level_label=False):
         # Just return the array of levels
         return lev
 
-def decode_cccma_level(y, scheme=''):
+def decode_cccma_level(y):
     '''Given a vertical level encoded in CCCma's AGCM levels format, i.e. 
     represented by an integer, decode it to a pressure value. If it's a model 
     level, this will be a 1000*eta value.
+
+    I believe the code used in the model for this is:
+    https://gitlab.science.gc.ca/CanESM/CanDIAG/blob/develop_canesm/lssub/comm/gen/lvdcode.f
     
     Parameters
     ----------
@@ -405,28 +429,29 @@ def decode_cccma_level(y, scheme=''):
     Note, in a ccc file the vertical level of a single horizontal field is
     given by its IBUF(4) value.
     '''
-    if         scheme in ['default', '']:
-        # The standard level encoding scheme, in which pressures between 100 
-        # and 10 hPa are represented with lower precision than other levels.
-        # In this scheme, levels above 10 (0.01 eta, ~10 hPa) are represented
-        # as negative integers, with the first number indicating the exponent 
-        # of 10. 
-        #
-        # E.g. -700 = 7*1e0 = 7., -1200 = 2*1e-1 = 0.2, etc. 
-        assert isinstance(y, int)
-        if y < 0:
-            y = abs(y)
-            assert y <= 9999
-            assert y >= 100
-            x = y/1e3
-            d2, d1 = np.divmod(x,1)
-            x = d1*10**(1 - d2)
-        else:
-            x = float(y)
+    assert isinstance(y, int)
+    if y < 0:
+        # Levels above 10 (0.01 eta, ~10 hPa) are represented as negative integers,
+        # with the first number indicating the exponent of 10. The level must be
+        # given with 3 significant figures.
+        # Examples:
+        #   -700 = 7*1e0 = 7.
+        #   -1200 = 2*1e-1 = 0.2
+        y = np.abs(y)
+        assert (y <= 9999) and (y >= 100), 'integer {} is outside of valid range'.format(y)
+        x = np.float(y)/1e3
+        d2, d1 = np.divmod(x,1)
+        x = d1 * 10**(1 - d2)
+    elif (y >= 99101) and (y <= 99999):
+        # Levels between 100 and 10 (0.1 to 0.01 eta, ~100 to ~10 hPa) can optionally
+        # be represented with higher precision by prefixing a 3-digit integer with "99".
+        # Examples:
+        #   99100 = 10.0  (equivalent to "   10" without using the "99" encoding)
+        #   99123 = 12.3
+        x = y - 99000
+        x = np.float(x)/1e1
     else:
-        # There's also the "99" level encoding scheme. Could add it as a case 
-        # here if needed.
-        raise Exception('Unknown AGCM levels encoding scheme: {}'.format(scheme))
+        x = np.float(y)
     return x
 ###############################################################################
 # Functions dealing with json tables or other data request info
@@ -891,7 +916,7 @@ def load_ccc(
     # as the model name, its calendar type, etc.
     with open(user_f, 'r') as f:
         d_user_f = json.load(f)
-    
+
     # Get variable info from json tables
     d_table[cmortable] = get_table_info(cmortable)
  
@@ -940,6 +965,7 @@ def load_ccc(
     # spatial resolution and timestep. This is the source_id parameter in the
     # CMIP6 json files.
     model = d_user_f['source_id'] # e.g. 'CanESM5'
+
     if not production:
         # A non-official run can have a source_id like CanESM5-${runid}.
         # Assume that the model characteristics are those of CanESM5
@@ -947,6 +973,8 @@ def load_ccc(
         # AGCM CanESM5-CanOE is the same as CanESM5).
         if model.startswith('CanESM5-CanOE-'):
             model = 'CanESM5-CanOE'
+        elif model.startswith('CanESM5-1'):
+            model = 'CanESM5-1'
         else:
             model = 'CanESM5'
         msg( 'For non-official run, assuming model = ' + model )
@@ -1446,10 +1474,16 @@ def load_ccc(
                     if decode_levels:
                         # decode the integers into floats
                         levs0 = np.array([decode_cccma_level(m) for m in levs0])
+                    # levs0 is now an array containing the expected levels
                     assert len(levs0) == len(dv['level']), \
                         'Unexpected number of model levels'
-                    assert np.allclose(levs0, dv['level']), \
-                        'Unexpected values for model levels'
+                    if not np.allclose(levs0, dv['level']):
+                        msg('For model "{}", expected levels are:'.format(model))
+                        msg(str( levs0 ))
+                        msg('Levels actually found in the model output file do not match these:')
+                        msg(str( dv['level'] ))
+                        raise Exception('Unexpected values for model levels')
+
         #######################################################################
         # Time grid
         

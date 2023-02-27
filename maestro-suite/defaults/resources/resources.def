@@ -1,7 +1,7 @@
 # Where to run
-FRONTEND=eccc-ppp3
-BACKEND=banting
-SEQ_DEFAULT_MACHINE=eccc-ppp3
+FRONTEND=ppp6
+BACKEND=robert
+SEQ_DEFAULT_MACHINE=ppp6
 
 # Prefix to job/file names
 SEQ_JOBNAME_PREFIX=

@@ -42,18 +42,16 @@ class RemoteFile:
     Copy a remote file from the server, open it for changes, and upon exiting copy it back to the server and
     remove the local copy
     """
-    def __init__(self, filename: str, machine: str, user: str,
-                 gateway_conn: str = 'sci-eccc-in.science.gc.ca', mode: str = 'r'):
+    def __init__(self, filename: str, machine: str, user: str, mode: str = 'r'):
         self.filename = filename
         self.tmp_filename = os.path.join(log_directory(), str(uuid.uuid4()) + '.tmp')
-        self.conn = Connection(machine, user, gateway=Connection(gateway_conn, user))
+        self.conn = Connection(machine, user)
         self.mode = mode
         self.machine = machine
         self.user = user
-        self.gateway_conn = gateway_conn
 
     def __enter__(self):
-        with Connection(self.machine, self.user, gateway=Connection(self.gateway_conn, self.user)) as c:
+        with Connection(self.machine, self.user) as c:
             c.get(self.filename, self.tmp_filename)
         self.open_file = open(self.tmp_filename, self.mode)
         return self.open_file
@@ -61,7 +59,7 @@ class RemoteFile:
     def __exit__(self, *args):
         self.open_file.close()
         if self.mode != 'r':
-            with Connection(self.machine, self.user, gateway=Connection(self.gateway_conn, self.user)) as c:
+            with Connection(self.machine, self.user) as c:
                 c.put(self.tmp_filename, self.filename)
         os.remove(self.tmp_filename)
 
@@ -81,13 +79,11 @@ class RemoteDBConn:
         name of remote machine
     user:
         account on remote machine used for ssh connection
-    gateway_conn:
-        ssh gateway
 
     Examples
     --------
 
-    >>> with RemoteDBConn(db_file, machine, user, gateway_conn) as db_conn:
+    >>> with RemoteDBConn(db_file, machine, user) as db_conn:
     >>>     c = db_conn.cursor()
     >>>     c.execute('select * from table')
     >>>     result = c.fetchall()
@@ -95,18 +91,17 @@ class RemoteDBConn:
     .. note:: sqlite3 is not designed for remote
        connections so this is a bit of a hack until a proper database is implemented
     """
-    def __init__(self, filename: str, machine: str, user: str, gateway_conn: str = 'sci-eccc-in.science.gc.ca'):
+    def __init__(self, filename: str, machine: str, user: str):
         self.filename = filename
         self.tmp_filename = os.path.join(log_directory(), os.path.basename(self.filename) + '.tmp')
         self.lock = FileLock(os.path.join(self.tmp_filename + '.lock'), timeout=10)
         self.machine = machine
         self.user = user
-        self.gateway_conn = gateway_conn
 
     def __enter__(self):
         self.lock.acquire(timeout=10)
         try:
-            with Connection(self.machine, self.user, gateway=Connection(self.gateway_conn, self.user)) as c:
+            with Connection(self.machine, self.user) as c:
                 c.get(self.filename, self.tmp_filename)
         except FileNotFoundError:
             pass
@@ -115,7 +110,7 @@ class RemoteDBConn:
 
     def __exit__(self, *args):
         self.db_conn.close()
-        with Connection(self.machine, self.user, gateway=Connection(self.gateway_conn, self.user)) as c:
+        with Connection(self.machine, self.user) as c:
             c.put(self.tmp_filename, self.filename)
         os.remove(self.tmp_filename)
         self.lock.release()
