@@ -7,7 +7,7 @@
         machine="${FRONTEND}"
         memory="64G"
         cpu="12"
-        wallclock="120"
+        wallclock="30"
         queue="${FRONTEND_DEFAULT_Q}"
         soumet_args="-shell bash"
     />
