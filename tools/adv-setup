@@ -11,6 +11,8 @@ default_site_profile=u2_site_profile
 # Define functions
 #~~~~~~~~~~~~~~~~~~
 function process_setup_params(){
+    local runid_length
+
     # check required variables
     [[ -z $canesm_config               ]]   && { echo "canesm-setup: canesm_config is required from parent script!"; return 1;}
     [[ -z $canesm_runid                ]]   && { echo "canesm-setup: canesm_runid is required from parent script!"; return 1;}
@@ -24,6 +26,15 @@ function process_setup_params(){
     fi
 
     # Confirm that the given runid conforms to known restrictions
+    #-- Allowed length
+    runid_length=${#canesm_runid}
+    if (( runid_length > 20 )); then
+        echo "Your runid ---> $canesm_runid <--- is too long!"
+        echo "Runids must be 20 or less characters to avoid conflicting with filename restrictions"
+        exit 1
+    fi
+
+    #-- Allowed characters
     if [[ ! "$canesm_runid" =~ ^[a-z0-9.-]+$ ]]; then
         echo "Your runid ---> $canesm_runid <--- contains unsupported characters!"
         echo 'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", hyphens "-", or periods "."'
