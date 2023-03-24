@@ -340,6 +340,28 @@ function config_nemo_namelist_pisces(){
     mod_nl namelist_pisces_cfg ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
 }
 
+# O Riche Dec 19th 2022
+# CMOC placeholder
+function config_nemo_namelist_cmoc(){
+    echo Just a placeholder for CMOC for now
+    # local ln_c14int
+    # local ln_co2int
+    # ln_c14int=${nemo_ln_c14int:=.false.}
+    # ln_co2int=${nemo_ln_co2int:=.false.}
+    # mod_nl namelist_pisces_cfg ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
+}
+
+# O Riche Dec 19th 2022
+# CanOE placeholder
+function config_nemo_namelist_canoe(){
+    echo Just a placeholder for CanOE for now
+    # local ln_c14int
+    # local ln_co2int
+    # ln_c14int=${nemo_ln_c14int:=.false.}
+    # ln_co2int=${nemo_ln_co2int:=.false.}
+    # mod_nl namelist_pisces_cfg ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
+}
+
 function config_nemo_namelist_cfc(){
     local offset_cfc_year
     offset_cfc_year=${nemo_offset_cfc_year:=0}
@@ -639,6 +661,12 @@ function get_and_config_nemo_namelists(){
     fi
     if [[ "$namelists_to_extract" == *namelist_pisces* ]]; then
         config_nemo_namelist_pisces
+    fi
+    if [[ "$namelists_to_extract" == *namelist_cmoc* ]]; then
+        config_nemo_namelist_cmoc
+    fi
+    if [[ "$namelists_to_extract" == *namelist_canoe* ]]; then
+        config_nemo_namelist_canoe
     fi
 }
 
@@ -1094,6 +1122,7 @@ ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/cppdefs cppdefs
 # get and configure namelists
 [[ "$CONFIG" == "ESM" ]] && set_model_variant_settings # apply model variant settings for coupled runs (i.e. p1/p2)
 namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
+
 mkdir -p namelists
 pushd namelists >> /dev/null
 case $CONFIG in
