@@ -202,7 +202,7 @@ variable, respectively. For example, extending the above example:
 
 .. code-block::
 
-   runid       restart_files   restart_dates  pp_rdm_num_pert canesm_cfg:runmode namelist_mods:PHYS_PARM:pp_solar_const
+   runid       restart_files   restart_dates  pp_rdm_num_pert canesm_cfg:runmode namelist_mods:canam_settings:pp_solar_const
    run-001     mc_abc          4500_m12	      0                 AMIP-nudged               1360.747
    run-002     mc_abc          4550_m12	      2                 AMIP-nudged               1361.747
    run-003     mc_abc          4600_m12	      4                 AMIP-nudged               1362.747
