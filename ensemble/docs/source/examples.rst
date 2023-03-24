@@ -212,4 +212,3 @@ variable, respectively. For example, extending the above example:
    run-003     mc_abc          4600_m12	        AMIP-nudged               1362.747
    run-004     mc_abc          4650_m12	        AMIP-nudged               1363.747
    run-005     mc_abc          4700_m12	        AMIP-nudged               1364.747
-
