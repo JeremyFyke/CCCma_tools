@@ -52,6 +52,9 @@ function load_site_profile(){
 }
 
 function setup_source_directories(){
+    local user_choice
+    local remove_src_dir
+
     source_repo_location=${RUN_TEMP_FILES_STORAGE_DIR}/${canesm_runid}
     canesm_source_dir="${source_repo_location}/CanESM"
     maestro_source_dir="${source_repo_location}/CanESM/CCCma_tools/maestro-suite"
@@ -60,16 +63,28 @@ function setup_source_directories(){
     # check if the parent directory exists
     if [[ -d $source_repo_location ]]; then
         echo "WARNING: directory $source_repo_location already exists!"
-        read -p "Do you want to rename it and continue? y/[n] " -n 1 -r
-        echo
-        if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
+
+        # ask user what to do
+        read -p "Do you want to delete it and continue? [y/n] " user_choice
+        remove_src_dir=99
+        case "${user_choice}" in
+            y|Y) remove_src_dir=1;;
+            n|N) remove_src_dir=0;;
+              *) echo "Expected one of y,Y,n,N!.. bailing.. please try again"
+        esac
+
+        # clean old source dir or bail
+        if (( remove_src_dir == 1 )); then
+            echo "cleaning.."
+            rm -rf $source_repo_location
+        elif (( remove_src_dir == 0 )); then
             echo "ERROR: Cleanup or choose a new runid"
             run_directories_already_exist=1
             exit 1
         else
-            stamp=$(date "+%j%H%M%S"$$)
-            echo "Rename $source_repo_location to ${source_repo_location}.$stamp and continue."
-            mv $source_repo_location ${source_repo_location}.$stamp
+            # got unexpected answer
+            run_directories_already_exist=1
+            exit 1
         fi
     fi
     mkdir -p $source_repo_location
