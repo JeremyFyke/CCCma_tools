@@ -317,13 +317,13 @@ for the desired ``runmode``/``config``, and is controlled through the nested dic
 ``namelist_mods``. Underneath this dictionary, the ensemble tool 
 **expects keys matching the filename for the namelists to be modified** (case sensitive). 
 For example, if a user wanted to set the solar constant used in the AGCM *across the entire
-ensemble* (which gets defined in the ``PHYS_PARM`` file), this could be
+ensemble* (which gets defined in the ``canam_settings`` file), this could be
 achieved through the following settings:
 
 .. code-block:: yaml
 
     namelist_mods:
-        PHYS_PARM:                      # this key MUST match the actual filename (case sensitive)
+        canam_settings:                      # this key MUST match the actual filename (case sensitive)
             pp_solar_const : 1360.747
 
 If instead the user wanted to define a different value for each member of the ensemble, 
@@ -336,7 +336,7 @@ it could be done like:
     ...
 
     namelist_mods:
-        PHYS_PARM:
+        canam_settings:
             pp_solar_const: [1360.747, 1362.747, 1364.747]
 
 Likewise, if a user wants to make this modification *and* also include modifications for other
@@ -349,10 +349,10 @@ namelists, it can by adding additional dictionaries under ``namelist_mods``
     ...
 
     namelist_mods:
-        PHYS_PARM:
+        canam_settings:
             pp_solar_const: [1360.747, 1362.747, 1364.747]  # will set three different values across the ensemble
-        INLINE_DIAG_NL:
-            Llidar_sim: .false.  # will be set consistently across the ensemble
+        other_namelist_file:
+            my_logic_var: .false.  # will be set consistently across the ensemble
 
 
 **Modifying AGCM tracer properites**
@@ -427,7 +427,7 @@ Variable Assignment
 *******************
 
 Sometimes many variables in a run are initialized with the same value. For example, if a snippet
-of our ``PHYS_PARM`` file looked like this:
+of our ``canam_settings`` file looked like this:
 
 .. code-block::
 
@@ -444,7 +444,7 @@ with this variables of the form ``$varname`` can be replaced using the syntax:
    filename:
      $varname: value
 
-Where ``filename`` is ``canesm_cfg``, ``PHYS_PARM``, etc. So, for the snippet above, if we wanted
+Where ``filename`` is ``canesm_cfg``, ``canam_settings``, etc. So, for the snippet above, if we wanted
 change all of the values, then in our yaml file we could include:
 
 .. code-block:: yaml
@@ -488,13 +488,13 @@ would prefer to use the namelists from the parent run.  As such, this
 functionality has been built into the ensemble tool, specifically via the
 nested dictionary ``namelists_to_pull_from_restarts``.
 
-For example, if a user wishes to use the ``PHYS_PARM`` and ``modl.dat`` namelists
+For example, if a user wishes to use the ``canam_settings`` and ``modl.dat`` namelists
 from the restart, this can be achieved via:
 
 .. code-block:: yaml
 
     namelists_to_pull_from_restarts:
-        agcm: [ 'PHYS_PARM', 'modl.dat' ]
+        agcm: [ 'canam_settings', 'modl.dat' ]
 
 Additionally, if you would like to pull namelists from restarts for the *other* components
 (i.e. ``coupler``, ``ocean``), additional dictionary entries can be added:
@@ -502,7 +502,7 @@ Additionally, if you would like to pull namelists from restarts for the *other* 
 .. code-block:: yaml
 
     namelists_to_pull_from_restarts:
-        agcm: [ 'PHYS_PARM', 'modl.dat' ]
+        agcm: [ 'canam_settings', 'modl.dat' ]
         coupler: [ 'nl_coupler_par' ]
 
 It should also be noted that when this option is used, users are still free to change

@@ -38,6 +38,8 @@ from xml.dom import minidom
             However, we do hope to do a major refactor of this at some point (maybe
             in moving to imsi/cylc) so it might not be worth doing it with this
             version which _only_ supports maestro
+        - refactor the way pp_rdm_num_pert is handled.. we really shouldn't rely on hardcoded
+            filenames.
 """
 
 class CanESMensemble:
@@ -338,10 +340,10 @@ class CanESMensemble:
         job.canesm_cfg['parent_branch_time'] = convert_date(self.restart_dates[job_num])
 
         if self.pp_rdm_num_pert[job_num] is not None:
-            if 'PHYS_PARM' in job.namelist_mods.keys():
-                job.namelist_mods['PHYS_PARM']['pp_rdm_num_pert'] = self.pp_rdm_num_pert[job_num]
+            if 'canam_settings' in job.namelist_mods.keys():
+                job.namelist_mods['canam_settings']['pp_rdm_num_pert'] = self.pp_rdm_num_pert[job_num]
             else:
-                job.namelist_mods['PHYS_PARM'] = { 'pp_rdm_num_pert' : self.pp_rdm_num_pert[job_num] }
+                job.namelist_mods['canam_settings'] = { 'pp_rdm_num_pert' : self.pp_rdm_num_pert[job_num] }
 
         if setup_on_remote:
             base_directory = None
@@ -398,7 +400,7 @@ class CanESMensemble:
         if self.share_executables and not self.share_member_code:
             self.logger.warning('If executables are going to be shared the `share_member_code` option should be `True`')
 
-        if 'PHYS_PARM' in self.namelist_mods.keys() and 'pp_rdm_num_pert' in self.namelist_mods['PHYS_PARM'].keys():
+        if 'canam_settings' in self.namelist_mods.keys() and 'pp_rdm_num_pert' in self.namelist_mods['canam_settings'].keys():
             raise ValueError('pp_rdm_num_pert is a bit special and should not be set as part of namelist_mods. '
                              'Use pp_rdm_num_pert: value instead.')
 
