@@ -62,30 +62,7 @@ function setup_source_directories(){
 
     # check if the parent directory exists
     if [[ -d $source_repo_location ]]; then
-        echo "WARNING: directory $source_repo_location already exists!"
-
-        # ask user what to do
-        read -p "Do you want to delete it and continue? [y/n] " user_choice
-        remove_src_dir=99
-        case "${user_choice}" in
-            y|Y) remove_src_dir=1;;
-            n|N) remove_src_dir=0;;
-              *) echo "Expected one of y,Y,n,N!.. bailing.. please try again"
-        esac
-
-        # clean old source dir or bail
-        if (( remove_src_dir == 1 )); then
-            echo "cleaning.."
-            rm -rf $source_repo_location
-        elif (( remove_src_dir == 0 )); then
-            echo "ERROR: Cleanup or choose a new runid"
-            run_directories_already_exist=1
-            exit 1
-        else
-            # got unexpected answer
-            run_directories_already_exist=1
-            exit 1
-        fi
+        delete_if_desired $source_repo_location
     fi
     mkdir -p $source_repo_location
 
@@ -144,9 +121,7 @@ function setup_environment_file(){
 function init_experiment_directory(){
     experiment_directory=$(pwd)/${canesm_runid}
     if [[ -d $experiment_directory ]]; then
-        echo "$experiment_directory already exists! Clean it or choose a different runid."
-        run_directories_already_exist=1
-        return 1
+        delete_if_desired $experiment_directory
     fi
 
     mkdir -p $experiment_directory
@@ -188,6 +163,44 @@ function log_setup(){
         cd ${canesm_source_dir}/${submodule}
         echo "$submodule: $(git rev-parse --short HEAD)" >> $log_file
     done
+}
+
+function delete_if_desired(){
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # Ask user if they want to delete file, and delete if yes
+    #   or bail if no.
+    #
+    #   If the user doesn't want to delete the directory,
+    #   tell them to cleanup, but set switch so the trap
+    #   function doesn't remove the directories associated
+    #   with the older run.
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    local user_choice
+    local remove_dir
+    local target_dir=$1
+
+    echo "WARNING: directory $target_dir already exists!"
+    read -p "Do you want to delete it and continue? [y/n] " user_choice
+    remove_dir=99
+    case "${user_choice}" in
+        y|Y) remove_dir=1;;
+        n|N) remove_dir=0;;
+          *) >&2 echo "Expected one of y,Y,n,N!.. bailing.. please try again"
+    esac
+
+    if (( remove_dir == 1 )); then
+        echo "cleaning.."
+        rm -rf $target_dir
+    elif (( remove_dir == 0 )); then
+        >&2 echo "ERROR: Cleanup or choose a new runid"
+        run_directories_already_exist=1
+        exit 1
+    else
+        # got an unexpected answer
+        run_directories_already_exist=1
+        exit 1
+    fi
+    return 0
 }
 
 function on_exit(){
