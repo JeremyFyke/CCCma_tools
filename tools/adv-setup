@@ -35,9 +35,9 @@ function process_setup_params(){
     fi
 
     #-- Allowed characters
-    if [[ ! "$canesm_runid" =~ ^[a-z0-9.-]+$ ]]; then
+    if [[ ! "$canesm_runid" =~ ^[a-z0-9-]+$ ]]; then
         echo "Your runid ---> $canesm_runid <--- contains unsupported characters!"
-        echo 'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", hyphens "-", or periods "."'
+        echo 'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", or hyphens "-"'
         exit 1
     fi
 
