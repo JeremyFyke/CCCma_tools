@@ -5,8 +5,11 @@ set -e
 #~~~~~~~~~~~
 SETUP_SCRIPT_NAME=$(basename $0)
 function usage(){
-    echo "$SETUP_SCRIPT_NAME: runid=abc123 ver=my-version config=ESM [repo=CANESM_SRC_REPO] [fetch_method=clone|link|copy] [production=0|1]"
+    echo "$SETUP_SCRIPT_NAME: [-f] runid=abc123 ver=my-version config=ESM [repo=CANESM_SRC_REPO] [fetch_method=clone|link|copy] [production=0|1]"
+    echo "  FLAGS"
+    echo "      -f(orce)        : if experiment or source directories are already found for this runid, delete them, unprompted"
     echo ""
+    echo "  ARGS"
     echo "      runid           : represents the unique identifier for the desired run - MUST BE UNIQUE. Don't re-use runids"
     echo "                          unless the new run is meant to REPLACE the previous one and was ran with the current account."
     echo ""
@@ -32,12 +35,14 @@ function parse_arguments(){
     canesm_repo="git@gitlab.science.gc.ca:CanESM/CanESM5.git"
     fetch_method="clone"
     production=0
+    delete_existing_dirs=0
 
     # Flags
-    while getopts h opt; do
+    while getopts hf opt; do
         case $opt in
+            f) delete_existing_dirs=1;;
             h) usage; exit 0 ;;
-            ?) echo "Invalid flag! --> $opt <--"; usage; exit 1;; 
+            ?) echo "Invalid flag!"; usage; exit 1;;
         esac
     done
     shift $(( OPTIND - 1 ))

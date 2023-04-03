@@ -14,10 +14,15 @@ function process_setup_params(){
     local runid_length
 
     # check required variables
-    [[ -z $canesm_config               ]]   && { echo "canesm-setup: canesm_config is required from parent script!"; return 1;}
-    [[ -z $canesm_runid                ]]   && { echo "canesm-setup: canesm_runid is required from parent script!"; return 1;}
-    [[ -z $temp_canesm_clone_location  ]]   && { echo "canesm-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
-    [[ -z $fetch_method                ]]   && fetch_method="clone"   # apply default in-case older 'setup-canesm' was used for this version
+    [[ -z $canesm_config              ]] && { echo "canesm-setup: canesm_config is required from parent script!"; return 1;}
+    [[ -z $canesm_runid               ]] && { echo "canesm-setup: canesm_runid is required from parent script!"; return 1;}
+    [[ -z $temp_canesm_clone_location ]] && { echo "canesm-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
+    [[ -z $fetch_method               ]] && fetch_method="clone"   # apply default in-case older 'setup-canesm' was used for this version
+    [[ -z $delete_existing_dirs       ]] && delete_existing_dirs=0
+
+    if (( delete_existing_dirs == 1 )); then
+        echo "-f(orce) setup recognized.. will delete existing setup (experiment/source) dirs if they exist.."
+    fi
 
     # Apply assumed production value if not given
     if [[ -z $production ]]; then
@@ -40,7 +45,6 @@ function process_setup_params(){
         echo 'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", or hyphens "-"'
         exit 1
     fi
-
     return 0
 }
 
@@ -62,7 +66,13 @@ function setup_source_directories(){
 
     # check if the parent directory exists
     if [[ -d $source_repo_location ]]; then
-        delete_if_desired $source_repo_location
+        if (( delete_existing_dirs == 1 )); then
+            # if user gave the -f(orce) flag to setup-canesm
+            #   we wipe dirs, unprompted
+            rm -rf $source_repo_location
+        else
+            delete_if_desired $source_repo_location
+        fi
     fi
     mkdir -p $source_repo_location
 
@@ -121,7 +131,13 @@ function setup_environment_file(){
 function init_experiment_directory(){
     experiment_directory=$(pwd)/${canesm_runid}
     if [[ -d $experiment_directory ]]; then
-        delete_if_desired $experiment_directory
+        if (( delete_existing_dirs == 1 )); then
+            # if user gave the -f(orce) flag to setup-canesm
+            #   we wipe dirs, unprompted
+            rm -rf $experiment_directory
+        else
+            delete_if_desired $experiment_directory
+        fi
     fi
 
     mkdir -p $experiment_directory
