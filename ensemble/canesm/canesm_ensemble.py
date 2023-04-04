@@ -38,8 +38,6 @@ from xml.dom import minidom
             However, we do hope to do a major refactor of this at some point (maybe
             in moving to imsi/cylc) so it might not be worth doing it with this
             version which _only_ supports maestro
-        - refactor the way pp_rdm_num_pert is handled.. we really shouldn't rely on hardcoded
-            filenames.
 """
 
 class CanESMensemble:
