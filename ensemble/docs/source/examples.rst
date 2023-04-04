@@ -104,11 +104,13 @@ A Step-by-Step Guide
    So, right now we have two ensemble members all setup to go, but they are currently identical,
    which isn't too helpful. So we need to change something about the runs. Let's perturb the intitial
    conditions for each job so they start on different paths. This is controlled by the
-   ``pp_rdm_num_pert`` option.
+   ``pp_rdm_num_pert`` option, within the ``canam_settings`` namelist
 
    .. code-block:: yaml
 
-      pp_rdm_num_pert: [0, 1]
+      namelist_mods:
+        canam_settings:
+          pp_rdm_num_pert: [0, 1]
 
 8. **Putting it all together**
 
@@ -128,7 +130,9 @@ A Step-by-Step Guide
       restart_files: rc3.1-his01
       restart_dates: 1999
       tapeload: True
-      pp_rdm_num_pert: [0, 1]
+      namelist_mods:
+        canam_settings:
+          pp_rdm_num_pert: [0, 1]
 
    These are a few of the options that can be set, but there are many more, as described in :ref:`options`.
 
@@ -187,12 +191,12 @@ with the column name of ``file:option``. For example
 
 .. code-block::
 
-   runid       restart_files   restart_dates   pp_rdm_num_pert canesm_cfg:runmode
-   run-001     mc_abc          4500_m12	       0               AMIP-nudged
-   run-002     mc_abc          4550_m12	       2               AMIP-nudged
-   run-003     mc_abc          4600_m12	       4               AMIP-nudged
-   run-004     mc_abc          4650_m12	       6               AMIP-nudged
-   run-005     mc_abc          4700_m12	       8               AMIP-nudged
+   runid       restart_files   restart_dates   canesm_cfg:runmode
+   run-001     mc_abc          4500_m12	       AMIP-nudged
+   run-002     mc_abc          4550_m12	       AMIP-nudged
+   run-003     mc_abc          4600_m12	       AMIP-nudged
+   run-004     mc_abc          4650_m12	       AMIP-nudged
+   run-005     mc_abc          4700_m12	       AMIP-nudged
 
 additionally, if you'd like make namelist modifications across the ensemble,
 simple add a column with the name
@@ -202,10 +206,10 @@ variable, respectively. For example, extending the above example:
 
 .. code-block::
 
-   runid       restart_files   restart_dates  pp_rdm_num_pert canesm_cfg:runmode namelist_mods:canam_settings:pp_solar_const
-   run-001     mc_abc          4500_m12	      0                 AMIP-nudged               1360.747
-   run-002     mc_abc          4550_m12	      2                 AMIP-nudged               1361.747
-   run-003     mc_abc          4600_m12	      4                 AMIP-nudged               1362.747
-   run-004     mc_abc          4650_m12	      6                 AMIP-nudged               1363.747
-   run-005     mc_abc          4700_m12	      8                 AMIP-nudged               1364.747
+   runid       restart_files   restart_dates  canesm_cfg:runmode namelist_mods:canam_settings:pp_solar_const
+   run-001     mc_abc          4500_m12	        AMIP-nudged               1360.747
+   run-002     mc_abc          4550_m12	        AMIP-nudged               1361.747
+   run-003     mc_abc          4600_m12	        AMIP-nudged               1362.747
+   run-004     mc_abc          4650_m12	        AMIP-nudged               1363.747
+   run-005     mc_abc          4700_m12	        AMIP-nudged               1364.747
 
