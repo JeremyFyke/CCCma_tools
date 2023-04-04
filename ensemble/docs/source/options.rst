@@ -19,7 +19,6 @@ passed to ``setup-ensemble``. Below are some of the more common options that can
 #. :ref:`Start and stop times<run_dates>`
 #. :ref:`Restart files and restart dates<restart_files>`
 #. :ref:`Additional restart options<restart_options>`
-#. :ref:`Random number seed<rdm_num_pert>`
 #. :ref:`Settings in canesm.cfg<canesm_options>`
 #. :ref:`Settings in the basefile<basefile_options>`
 #. :ref:`Namelist Settings<namelist_mods>`
@@ -49,8 +48,8 @@ and setting the following option in configuration file (eg. ``config.yaml``)
 
    config_table: run_table_abc.txt
 
-The ``ensemble_size``, ``runid``, ``restart_dates``, ``restart_files`` and ``pp_rdm_num_pert``
-options are then set from the table, and don't need to be included in ``config.yaml``.
+The ``ensemble_size``, ``runid``, ``restart_dates``, ``restart_files`` and the ``canam_settings`` variable, ``pp_rdm_num_pert``,
+are then set from the table, and don't need to be included in ``config.yaml``.
 All table columns are optional, so you can include only the options you need changed for each run.
 
 .. note::
@@ -243,23 +242,6 @@ Other restart options can be set using the key ``restart_options`` in ``config.y
 
    restart_options:
      archive_class: crd_short_term
-
-.. _rdm_num_pert:
-
-Random Number Perturbations
-***************************
-
-The random number ``pp_rdm_num_pert`` can be specified as a fixed number,
-a list of values, or the string ``from job number``. If set to the string
-then each member will use the value
-
-.. code-block:: python
-
-   pp_rdm_num_pert = 10 * job_number
-
-where ``job_number`` goes from ``first_job_number`` to ``ensemble_size`` + ``first_job_number``.
-Note that setting ``pp_rdm_num_pert`` will **always** cause it to be set for the
-run. No matter the value of other settings.
 
 .. _setup_flags:
 
