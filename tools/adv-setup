@@ -122,6 +122,7 @@ function setup_environment_file(){
     # populate rest of the environment file
     cat ${canesm_source_dir}/CCCma_tools/generic/raw_env_setup_file >> $environment_file
     sed -i "s#^runid_env=.*;#runid_env=${canesm_runid};#" $environment_file
+    sed -i "s#RUN_OWNER=.*;#RUN_OWNER=$(whoami);#" $environment_file
     sed -i "s#^WRK_DIR=.*;#WRK_DIR=${WRK_DIR};#" $environment_file
     sed -i "s#^CCRNSRC=.*;#CCRNSRC=$(dirname $canesm_source_dir);#" $environment_file
     sed -i "s#^PRODUCTION=.*;#PRODUCTION=${production};#" $environment_file
