@@ -246,6 +246,9 @@ function config_agcm_canam_settings(){
                           isst            \
                           ilaun           \
                           em_aerosol_scn_mode \
+                          em_aerosol_bc_scn_mode \
+                          em_aerosol_oc_scn_mode \
+                          em_aerosol_sulf_scn_mode \
                           em_co2_scn_mode     \
                           conc_ozone_scn_mode \
                           vtau_scn_mode       \
