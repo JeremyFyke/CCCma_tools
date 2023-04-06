@@ -56,7 +56,7 @@ if ! which conda >> /dev/null 2>&1 ; then
 fi
 
 # prepend local database to the master database
-export DATAPATH_DB="$RUNID_ROOT/datapath_local.db:$DATAPATH_DB"
+export DATAPATH_DB="${RUN_TEMP_FILES_STORAGE_DIR}/${runid_env}/datapath_local.db:$DATAPATH_DB"
 
 # set TOPDOG=off by default
 export TOPDOG=off
