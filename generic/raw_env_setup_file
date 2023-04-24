@@ -18,9 +18,9 @@ if [[ -n "${runid_env}" ]]; then
 fi
 
 runid_env=myrun ; export runid_env
+RUN_OWNER=sciID; export RUN_OWNER
 WRK_DIR=/path/to/run ; export WRK_DIR
 CCRNSRC=/path/to/source/dirs ; export CCRNSRC
-HPFX_RUNLOG_DIR=/path/to/runlogs ; export HPFX_RUNLOG_DIR
 DIAGJOB_SFX=mydiag_suffix ; export DIAGJOB_SFX
 PRODUCTION=0 ; export PRODUCTION
 CANESM_DFFSFX=mydiagff_suffix; export CANESM_DFFSFX
@@ -28,7 +28,6 @@ CUSTOM_ENV_FILE=${WRK_DIR}/env_setup_file ; export CUSTOM_ENV_FILE
 
 HOSTID=`hostname | cut -d'.' -f1 `
 HOSTID=${HOSTID:-`/usr/bin/hostname | cut -d'.' -f1 `}
-HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
 export HOSTID
 if [ -n "${HOSTID}" ] ; then
   case ${HOSTID} in
@@ -49,14 +48,14 @@ if ! [[ ":$PATH:" == *":${WRK_DIR}/bin:"* ]]; then
     export PATH="${WRK_DIR}/bin:${PATH}"
 fi
 
-# activate python infrastructure environment
+# add conda to PATH
 if ! which conda >> /dev/null 2>&1 ; then
     # add cccma conda path if there is no conda on the path
     export PATH="${CCCMA_CONDA_PATH}:${PATH}"
 fi
 
 # prepend local database to the master database
-export DATAPATH_DB="$CCRNSRC/datapath_local.db:$RUNID_ROOT/datapath_local.db:$DATAPATH_DB"
+export DATAPATH_DB="${RUN_TEMP_FILES_STORAGE_DIR}/${runid_env}/datapath_local.db:$DATAPATH_DB"
 
 # set TOPDOG=off by default
 export TOPDOG=off

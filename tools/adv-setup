@@ -14,10 +14,15 @@ function process_setup_params(){
     local runid_length
 
     # check required variables
-    [[ -z $canesm_config               ]]   && { echo "canesm-setup: canesm_config is required from parent script!"; return 1;}
-    [[ -z $canesm_runid                ]]   && { echo "canesm-setup: canesm_runid is required from parent script!"; return 1;}
-    [[ -z $temp_canesm_clone_location  ]]   && { echo "canesm-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
-    [[ -z $fetch_method                ]]   && fetch_method="clone"   # apply default in-case older 'setup-canesm' was used for this version
+    [[ -z $canesm_config              ]] && { echo "canesm-setup: canesm_config is required from parent script!"; return 1;}
+    [[ -z $canesm_runid               ]] && { echo "canesm-setup: canesm_runid is required from parent script!"; return 1;}
+    [[ -z $temp_canesm_clone_location ]] && { echo "canesm-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
+    [[ -z $fetch_method               ]] && fetch_method="clone"   # apply default in-case older 'setup-canesm' was used for this version
+    [[ -z $delete_existing_dirs       ]] && delete_existing_dirs=0
+
+    if (( delete_existing_dirs == 1 )); then
+        echo "-f(orce) setup recognized.. will delete existing setup (experiment/source) dirs if they exist.."
+    fi
 
     # Apply assumed production value if not given
     if [[ -z $production ]]; then
@@ -35,12 +40,11 @@ function process_setup_params(){
     fi
 
     #-- Allowed characters
-    if [[ ! "$canesm_runid" =~ ^[a-z0-9.-]+$ ]]; then
+    if [[ ! "$canesm_runid" =~ ^[a-z0-9-]+$ ]]; then
         echo "Your runid ---> $canesm_runid <--- contains unsupported characters!"
-        echo 'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", hyphens "-", or periods "."'
+        echo 'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", or hyphens "-"'
         exit 1
     fi
-
     return 0
 }
 
@@ -62,29 +66,12 @@ function setup_source_directories(){
 
     # check if the parent directory exists
     if [[ -d $source_repo_location ]]; then
-        echo "WARNING: directory $source_repo_location already exists!"
-
-        # ask user what to do
-        read -p "Do you want to delete it and continue? [y/n] " user_choice
-        remove_src_dir=99
-        case "${user_choice}" in
-            y|Y) remove_src_dir=1;;
-            n|N) remove_src_dir=0;;
-              *) echo "Expected one of y,Y,n,N!.. bailing.. please try again"
-        esac
-
-        # clean old source dir or bail
-        if (( remove_src_dir == 1 )); then
-            echo "cleaning.."
+        if (( delete_existing_dirs == 1 )); then
+            # if user gave the -f(orce) flag to setup-canesm
+            #   we wipe dirs, unprompted
             rm -rf $source_repo_location
-        elif (( remove_src_dir == 0 )); then
-            echo "ERROR: Cleanup or choose a new runid"
-            run_directories_already_exist=1
-            exit 1
         else
-            # got unexpected answer
-            run_directories_already_exist=1
-            exit 1
+            delete_if_desired $source_repo_location
         fi
     fi
     mkdir -p $source_repo_location
@@ -135,6 +122,7 @@ function setup_environment_file(){
     # populate rest of the environment file
     cat ${canesm_source_dir}/CCCma_tools/generic/raw_env_setup_file >> $environment_file
     sed -i "s#^runid_env=.*;#runid_env=${canesm_runid};#" $environment_file
+    sed -i "s#RUN_OWNER=.*;#RUN_OWNER=$(whoami);#" $environment_file
     sed -i "s#^WRK_DIR=.*;#WRK_DIR=${WRK_DIR};#" $environment_file
     sed -i "s#^CCRNSRC=.*;#CCRNSRC=$(dirname $canesm_source_dir);#" $environment_file
     sed -i "s#^PRODUCTION=.*;#PRODUCTION=${production};#" $environment_file
@@ -144,9 +132,13 @@ function setup_environment_file(){
 function init_experiment_directory(){
     experiment_directory=$(pwd)/${canesm_runid}
     if [[ -d $experiment_directory ]]; then
-        echo "$experiment_directory already exists! Clean it or choose a different runid."
-        run_directories_already_exist=1
-        return 1
+        if (( delete_existing_dirs == 1 )); then
+            # if user gave the -f(orce) flag to setup-canesm
+            #   we wipe dirs, unprompted
+            rm -rf $experiment_directory
+        else
+            delete_if_desired $experiment_directory
+        fi
     fi
 
     mkdir -p $experiment_directory
@@ -188,6 +180,44 @@ function log_setup(){
         cd ${canesm_source_dir}/${submodule}
         echo "$submodule: $(git rev-parse --short HEAD)" >> $log_file
     done
+}
+
+function delete_if_desired(){
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # Ask user if they want to delete file, and delete if yes
+    #   or bail if no.
+    #
+    #   If the user doesn't want to delete the directory,
+    #   tell them to cleanup, but set switch so the trap
+    #   function doesn't remove the directories associated
+    #   with the older run.
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    local user_choice
+    local remove_dir
+    local target_dir=$1
+
+    echo "WARNING: directory $target_dir already exists!"
+    read -p "Do you want to delete it and continue? [y/n] " user_choice
+    remove_dir=99
+    case "${user_choice}" in
+        y|Y) remove_dir=1;;
+        n|N) remove_dir=0;;
+          *) >&2 echo "Expected one of y,Y,n,N!.. bailing.. please try again"
+    esac
+
+    if (( remove_dir == 1 )); then
+        echo "cleaning.."
+        rm -rf $target_dir
+    elif (( remove_dir == 0 )); then
+        >&2 echo "ERROR: Cleanup or choose a new runid"
+        run_directories_already_exist=1
+        exit 1
+    else
+        # got an unexpected answer
+        run_directories_already_exist=1
+        exit 1
+    fi
+    return 0
 }
 
 function on_exit(){

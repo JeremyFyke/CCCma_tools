@@ -78,6 +78,7 @@ function determine_target_machines(){
 }
 
 function clean_run_temp_files(){
+    local _run_temp_file_storage_dir
     local _machine
     local _maestro_temp_location
     local _remote_command
@@ -85,12 +86,21 @@ function clean_run_temp_files(){
     local _remote_command_return_status
 
     # main temporary file space
-    run_temp_file_storage_dir=${RUN_TEMP_FILES_STORAGE_DIR}/${RUNID}
-    if [[ -d ${run_temp_file_storage_dir} ]]; then
-        echo "Cleaning $run_temp_file_storage_dir"
-        rm -rf $run_temp_file_storage_dir
+    _run_temp_file_storage_dir=${RUN_TEMP_FILES_STORAGE_DIR}/${RUNID}
+    if [[ -d ${_run_temp_file_storage_dir} ]]; then
+        echo "Cleaning $_run_temp_file_storage_dir"
+        rm -rf $_run_temp_file_storage_dir
     else
-        echo "Could not find a temporary file storage dir at $run_temp_file_storage_dir"
+        echo "  Could not find a temporary file storage dir at $_run_temp_file_storage_dir"
+
+        # TEMPORARY: handle old RUN_TEMP_FILES_STORAGE definition
+        if [[ $RUN_TEMP_FILES_STORAGE_DIR =~ .*canesm_runs.* ]]; then
+            _run_temp_file_storage_dir=${RUN_TEMP_FILES_STORAGE_DIR/\/canesm_runs/}/${RUNID}
+            if [[ -d ${_run_temp_file_storage_dir} ]]; then
+                echo "Cleaning $_run_temp_file_storage_dir"
+                rm -rf $_run_temp_file_storage_dir
+            fi
+        fi
     fi
 
     # maestro temporary files
@@ -139,27 +149,68 @@ function clean_run_setup_directory(){
 }
 
 function delete_machines_data_directory(){
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # Here we try to delete `RUNPATH_ROOT/users/USER/canesm_runs/RUNID` AND
+    #   the old template of `RUNPATH_ROOT/users/USER/RUNID.
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     local _machine=$1
     local _remote_command
     local _remote_command_return_status
     local _runpath_dir_doesnt_exist_status=64
     local _data_dir_doesnt_exist_status=65
-    echo "Attempting to clean \$RUNPATH_ROOT/users/$(whoami)/${RUNID} on ${_machine}"
+    printf "Attempting to clean \n\t\t\$RUNPATH_ROOT/users/$(whoami)/canesm_runs/${RUNID} or "
+    printf "\n\t\t\$RUNPATH_ROOT/users/$(whoami)/${RUNID} \n\ton ${_machine}\n"
+
+    # build command
     _remote_command="source $CCCMA_REF/env_setup_file;"
     _remote_command+=" user_runpath=\$RUNPATH_ROOT/users/$(whoami);"
     _remote_command+=" [[ -d \$user_runpath ]] && cd \$user_runpath || exit ${_runpath_dir_doesnt_exist_status};"
-    _remote_command+=" [[ -d $RUNID ]] && chmod -R a+rw $RUNID || exit ${_data_dir_doesnt_exist_status};"
-    _remote_command+=" rm -rf $RUNID"
+    _remote_command+=" [[ -d canesm_runs/$RUNID ]] && chmod -R a+rw canesm_runs/$RUNID || exit ${_data_dir_doesnt_exist_status};"
+    _remote_command+=" rm -rf canesm_runs/$RUNID"
+
+    # run command
     ssh -o LogLevel=quiet ${_machine} "$_remote_command" > /dev/null 2>&1 # supress output to avoid superfluous output
     _remote_command_return_status=$?
+
+    # inform user
     if (( _remote_command_return_status == _runpath_dir_doesnt_exist_status )); then
         echo "  $(whoami)'s \$RUNPATH_ROOT user directory doesn't exist!"
     elif (( _remote_command_return_status == _data_dir_doesnt_exist_status )); then
-        echo "  no $RUNID directory under \$RUNPATH_ROOT/users/$(whoami) on ${_machine}"
+        echo "  no $RUNID directory under \$RUNPATH_ROOT/users/$(whoami)/canesm_runs on ${_machine}"
+
+        # TEMPORARY for legacy file structure template
+        delete_legacy_data_directory_template ${_machine}
     elif (( _remote_command_return_status == 0 )); then
         echo "  Cleaned"
     else
         echo "  Problem cleaning data directories on ${_machine}!"
+    fi
+}
+
+function delete_legacy_data_directory_template(){
+    local _machine=$1
+    local _remote_command
+    local _remote_command_return_status
+    local _legacy_data_dir_doesnt_exist_status=66
+
+    # build command
+    _remote_command="source $CCCMA_REF/env_setup_file;"
+    _remote_command+=" legacy_data_dir=\$RUNPATH_ROOT/users/$(whoami)/${RUNID};"
+    _remote_command+=" [[ -d \$legacy_data_dir ]] && chmod -R a+rw \$legacy_data_dir || exit ${_legacy_data_dir_doesnt_exist_status};"
+    _remote_command+=" rm -rf \$legacy_data_dir"
+
+    # run command and catch return code
+    ssh -o LogLevel=quiet ${_machine} "$_remote_command" > /dev/null 2>&1 # supress output to avoid superfluous output
+    _remote_command_return_status=$?
+
+    # inform user
+    if (( _remote_command_return_status == _legacy_data_dir_doesnt_exist_status )); then
+        echo "  no $RUNID directory under \$RUNPATH_ROOT/users/$(whoami) on ${_machine}"
+    elif (( _remote_command_return_status == 0 )); then
+        echo "  found $RUNID directory under \$RUNPATH_ROOT/users/$(whoami) on ${_machine}!"
+        echo "  Cleaned"
+    else
+        echo "  Problem cleaning legacy data directory on ${_machine}!"
     fi
 }
 

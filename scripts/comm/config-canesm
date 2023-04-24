@@ -883,6 +883,10 @@ function link_data_dirs(){
     remote_env_setup_command="cd $WRK_DIR; source env_setup_file"
     alt_dir_exists=0
 
+    # Make sure the housing dir of the desired link exist
+    remote_command="$remote_env_setup_command; mkdir -p \$(dirname \$${data_dir_var})"
+    ssh $alt_machine "$remote_command" 2>/dev/null
+
     # Check if the dir/link already exists on the alt machine
     remote_command="$remote_env_setup_command; [[ -d \$${data_dir_var} ]]"
     ssh $alt_machine "$remote_command" 2>/dev/null && alt_dir_exists=1

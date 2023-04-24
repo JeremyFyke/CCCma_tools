@@ -38,8 +38,6 @@ from xml.dom import minidom
             However, we do hope to do a major refactor of this at some point (maybe
             in moving to imsi/cylc) so it might not be worth doing it with this
             version which _only_ supports maestro
-        - refactor the way pp_rdm_num_pert is handled.. we really shouldn't rely on hardcoded
-            filenames.
 """
 
 class CanESMensemble:
@@ -105,7 +103,6 @@ class CanESMensemble:
         self.ensemble_size = 1
         self.restart_files = None
         self.restart_dates = None
-        self.pp_rdm_num_pert = None
 
         # canesm run setup
         self.config = config
@@ -206,6 +203,13 @@ class CanESMensemble:
                 else:
                     opt[key] = runs[key]
 
+        # TEMPORARY: bail if the user tried to use legacy 'pp_rdm_num_pert' key. They should use
+        #   the generic namelist_mods functionality now
+        if 'pp_rdm_num_pert' in opt.keys():
+            err_string  = "special treatment for pp_rdm_num_pert has been removed! Use the generic "
+            err_string += "'namelist_mods' method to set/alter it!'"
+            raise KeyError(err_string)
+
         ens = cls(ver=opt['ver'], config=opt['config'], runid=opt['runid'], repo=opt['repo'],
                   user=opt['user'], run_directory=opt['run_directory'], machine=opt['machine'])
 
@@ -219,10 +223,6 @@ class CanESMensemble:
                                      for i in range(opt['ensemble_size'])]
             else:
                 ens.restart_dates = opt['restart_dates']
-
-        if 'pp_rdm_num_pert' in opt.keys():
-            if opt['pp_rdm_num_pert'] == 'from job number':
-                ens.pp_rdm_num_pert = [i * 10 for i in range(0, ens.ensemble_size)]
 
         ens.broadcast_variables()
         ens.setup_database()
@@ -277,7 +277,7 @@ class CanESMensemble:
 
         # broadcast the class attributes
         for var in ['run_directory', 'tapeload', 'setup_flags', 'start_time', 'stop_time',
-                    'restart_files', 'restart_dates', 'namelists_to_pull_from_restarts', 'pp_rdm_num_pert']:
+                    'restart_files', 'restart_dates', 'namelists_to_pull_from_restarts']:
             if type(self.__getattribute__(var)) is list:
                 if len(self.__getattribute__(var)) != self.ensemble_size:
                     raise ValueError(f'{var} is not the same length as ensemble size')
@@ -339,12 +339,6 @@ class CanESMensemble:
         job.canesm_cfg['parent_runid'] = self.restart_files[job_num]
         job.canesm_cfg['parent_branch_time'] = convert_date(self.restart_dates[job_num])
 
-        if self.pp_rdm_num_pert[job_num] is not None:
-            if 'canam_settings' in job.namelist_mods.keys():
-                job.namelist_mods['canam_settings']['pp_rdm_num_pert'] = self.pp_rdm_num_pert[job_num]
-            else:
-                job.namelist_mods['canam_settings'] = { 'pp_rdm_num_pert' : self.pp_rdm_num_pert[job_num] }
-
         if setup_on_remote:
             base_directory = None
             base_member = False
@@ -400,10 +394,6 @@ class CanESMensemble:
         if self.share_executables and not self.share_member_code:
             self.logger.warning('If executables are going to be shared the `share_member_code` option should be `True`')
 
-        if 'canam_settings' in self.namelist_mods.keys() and 'pp_rdm_num_pert' in self.namelist_mods['canam_settings'].keys():
-            raise ValueError('pp_rdm_num_pert is a bit special and should not be set as part of namelist_mods. '
-                             'Use pp_rdm_num_pert: value instead.')
-
         if len(set(self.restart_options.keys()) & {'runid_in_a', 'runid_in_c', 'runid_in'}) > 0:
             raise ValueError('runid_in is a bit special and should not be set as part of restart_options. '
                              'Use restart_files: value instead.')
@@ -416,7 +406,7 @@ class CanESMensemble:
             return True
 
         # for ensembles, make sure there is SOME variation between them
-        for var in [self.pp_rdm_num_pert, self.restart_dates, self.restart_files, self.start_time, self.stop_time]:
+        for var in [self.restart_dates, self.restart_files, self.start_time, self.stop_time]:
             if type(var) is list:
                 if len(set(var)) > 1:
                     return True
