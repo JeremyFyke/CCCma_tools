@@ -25,7 +25,7 @@ set -e
 
   nocldo=off
   stat2nd=off
-  datatype=gridsig
+  datatype=specsig
   blckcld=on
   debug=off
   obsdat=on
