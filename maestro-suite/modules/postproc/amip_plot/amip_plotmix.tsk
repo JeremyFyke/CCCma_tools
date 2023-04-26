@@ -25,7 +25,8 @@ set -e
 
   nocldo=off
   stat2nd=off
-  datatype=gridsig
+#  datatype=gridsig # GEM gridded uniform lat/lon grid
+  datatype=specsig # spectral model gaussian grid
   blckcld=on
   debug=off
   obsdat=on
