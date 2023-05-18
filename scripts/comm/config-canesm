@@ -246,6 +246,8 @@ function config_agcm_canam_settings(){
                           ishf            \
                           isst            \
                           ilaun           \
+                          lake_param      \
+                          lake_ref_year   \
                           em_aerosol_scn_mode \
                           em_aerosol_bc_scn_mode \
                           em_aerosol_oc_scn_mode \
@@ -279,9 +281,11 @@ function config_agcm_canam_settings(){
                           co2_1ppy        \
                           pla             \
                           pam             \
-			  pp_solar_const  \
+                          pp_solar_const  \
                           xtrapla1        \
                           xtrapla2        \
+                          relax_lake      \
+                          cslm_mod        \
                           with_2022_emissions \
                           specified_co2   \
                           specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
