@@ -222,6 +222,9 @@ if [ -L "$fn" ] ; then
   fi
 else
   # fn is not a sym link. Move it.
+  if [ -d $file ] ; then
+    rm -rf $file
+  fi
   mv $fn $file
   if [ "$?" -ne 0 ] ; then
     echo "$error in SAVE: file $fn has not been copied"

@@ -3,6 +3,11 @@
 What's New?
 ===========
 
+2023-04
+-------
+- Remove special treatment for ``pp_rdm_num_pert``. Modification to this var can
+  be achieved via ``namelist_mods``.
+
 2021-08
 -------
 - Update the ``save_restarts`` functionality so that it uses "local" versions of the ``PHYS_PARM`` and 

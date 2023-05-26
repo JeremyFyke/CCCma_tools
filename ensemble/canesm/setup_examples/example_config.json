@@ -11,5 +11,5 @@
   "tapeload": true,
   "restart_files": "vsa_v4_01",
   "restart_dates": 1989,
-  "pp_rdm_num_pert": "from job number"
+  "namelist_mods" : { "canam_settings" : { "pp_rdm_num_pert" : [ 0, 2 ] } }
 }
