@@ -6,6 +6,7 @@ if (( with_rtd == 1 )); then
     start_rtdiag_array=(${start_rtdiag//:/ })
     year_rtdiag_start=${start_rtdiag_array[0]:-1}
     month_rtdiag_start=${start_rtdiag_array[1]:-1}
+    datatype="specsig"
 
     #~~~~~~~~~~~~~~~
     # Run the rtds!
