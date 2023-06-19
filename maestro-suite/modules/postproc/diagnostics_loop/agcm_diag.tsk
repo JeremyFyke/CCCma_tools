@@ -1,8 +1,11 @@
 #!/bin/bash
 #   agcm_diag.tsk
 if (( with_diag == 1 )); then
+    if [ -z ${CCC_TMPFSDIR} ] ; then
+       cd ${CCC_TMPFSDIR}
+    fi
     task_dir=$(pwd)
-
+   
     mkdir -p CANDIAG_TMPDIR
     export CANDIAG_TMPDIR=$PWD/
 
