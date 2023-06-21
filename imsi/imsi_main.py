@@ -71,7 +71,8 @@ TODO:
     - e.g. { "inheritance": {"compset_config" : "sequencing["time"]", }} or
     - { "inheritance": {"compset_config" : {["model_config", "experiment_config", "sequencing["time"]"]}} 
     - where the latter defines a new config (compset_config) as the combination of model experiment and sequencing.
-
+    - A major challange is that default inheritance is just to "add". But in some cases "replace" or "subtract"
+    is needed. This is done for the CPP keys, but other elements work a bit differently.
 
    - Maybe try to come up with a way to "apply" a defined shell function to some kind of imsi list.
      The point here is to avoid hardcoding things like "save" in the lists. Generators could help.
@@ -411,6 +412,10 @@ class Simulation(Configuration):
         # better to do away with compsets, and instead just for example update the
         # experiment of model. Or perhaps it is OK to have the concept of a compset, but
         # do away with the unique name from the experiment-model pair.
+
+        # To consider:
+        # - are the two degrees of freedom (model / experiment necessary?)
+        # - since "update" below is purely additive, how to handle delete?
         #<<<<
         # First parse inheritance on the selected experiment.
         experiment = parse_config_inheritance(self.database['experiments'], selected_experiment)
