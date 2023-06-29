@@ -561,7 +561,7 @@ function config_nemo_namelist(){
       # mod_nl namelist_cfg ln_boost rn_boost  >> ${mod_nl_log_file} 2>&1
     fi 
 
-    if [[ nemo_ln_diaptr ]] ; then
+    if [[ $nemo_ln_diaptr == "on" ]] ; then
       ln_diaptr=.true.
       mod_nl namelist_cfg ln_diaptr >> ${mod_nl_log_file} 2>&1
     fi
