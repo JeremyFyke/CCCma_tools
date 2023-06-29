@@ -582,7 +582,7 @@ function config_nemo_namelist(){
     cn_ocerst_in=${nemo_cn_ocerst_in:="restart"}
     cn_ocerst_out=${nemo_cn_ocerst_out:="restart"}
     nn_date0=$(printf "%04d%02d%02d" $run_start_time 1 1)
-    mod_nl namelist_cfg ln_rstart nn_date0 ln_tsd_init _char_cn_ocerst_out _char_cn_ocerst_in ln_rstart ln_tsd_init  >> ${mod_nl_log_file} 2>&1
+    mod_nl namelist_cfg ln_rstart nn_date0 ln_tsd_init _char_cn_ocerst_out _char_cn_ocerst_in  >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_nemo_namelists(){
@@ -850,14 +850,14 @@ function set_simulation_time_vars(){
     [[ $run_segment_stop_time  =~ ^[0-9]{1,4}$ ]] && run_segment_stop_time="${run_segment_stop_time}:12"
 
     # split dates
-    run_start_year=${run_start_time%:*}
-    run_start_month=${run_start_time#*:}
-    run_stop_year=${run_stop_time%:*}
-    run_stop_month=${run_stop_time#*:}
-    run_segment_start_year=${run_segment_start_time%:*}
-    run_segment_start_month=${run_segment_start_time#*:}
-    run_segment_stop_year=${run_segment_stop_time%:*}
-    run_segment_stop_month=${run_segment_stop_time#*:}
+    run_start_year=$((10#${run_start_time%:*}))
+    run_start_month=$((10#${run_start_time#*:}))
+    run_stop_year=$((10#${run_stop_time%:*}))
+    run_stop_month=$((10#${run_stop_time#*:}))
+    run_segment_start_year=$((10#${run_segment_start_time%:*}))
+    run_segment_start_month=$((10#${run_segment_start_time#*:}))
+    run_segment_stop_year=$((10#${run_segment_stop_time%:*}))
+    run_segment_stop_month=$((10#${run_segment_stop_time#*:}))
 
     # set assumed values
     ! is_defined $run_start_month && run_start_month=1

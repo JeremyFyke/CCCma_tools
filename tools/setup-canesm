@@ -5,7 +5,7 @@ set -e
 #~~~~~~~~~~~
 SETUP_SCRIPT_NAME=$(basename $0)
 function usage(){
-    echo "$SETUP_SCRIPT_NAME: runid=abc123 ver=my-version config=ESM [repo=CANESM_SRC_REPO] [fetch_method=clone|link|copy]"
+    echo "$SETUP_SCRIPT_NAME: runid=abc123 ver=my-version config=ESM [repo=CANESM_SRC_REPO] [fetch_method=clone|link|copy] [production=0|1]"
     echo ""
     echo "      runid           : represents the unique identifier for the desired run - MUST BE UNIQUE. Don't re-use runids"
     echo "                          unless the new run is meant to REPLACE the previous one and was ran with the current account."
@@ -22,6 +22,8 @@ function usage(){
     echo "      fetch_method    : defines how the source repo will be retrieved - currently accepts one of clone/link/copy."
     echo "                          Note that using 'clone' with repo= pointing to an on-disk repo is not currently supported."
     echo "                          Defaults to clone."
+    echo ""
+    echo "      production      : if '1' activates strict production settings. Defaults to '0'"
 
 }
 
@@ -29,6 +31,7 @@ function parse_arguments(){
     # Define defaults
     canesm_repo="git@gitlab.science.gc.ca:CanESM/CanESM5.git"
     fetch_method="clone"
+    production=0
 
     # Flags
     while getopts h opt; do
@@ -51,26 +54,32 @@ function parse_arguments(){
                     config)         canesm_config="$val"    ;;
                     repo)           canesm_repo="$val"      ;;
                     fetch_method)   fetch_method="$val"     ;;
+                    production)     production="$val"       ;;
                     *)              echo "Invalid command line arg ---> $arg <---"; exit 1 ;;
                 esac ;;
               *) echo "Invalid command line arg ---> $arg <---"; exit 1 ;;
         esac
     done
-    SETUP_ARGS="runid=$canesm_runid ver=$canesm_ver config=$canesm_config repo=$canesm_repo fetch_method=$fetch_method"
+    SETUP_ARGS="runid=$canesm_runid ver=$canesm_ver config=$canesm_config repo=$canesm_repo fetch_method=$fetch_method production=$production"
 
     # Check that we got the required args
-    [[ -z $canesm_runid ]]  && { echo "runid is a required argument! See '$(basename $0) -h'"; exit 1;}
-    [[ -z $canesm_config ]] && { echo "config is a required argument! See '$(basename $0) -h'"; exit 1;}
+    [[ -z $canesm_runid ]]  && { echo "runid is a required argument! See '$SETUP_SCRIPT_NAME -h'"; exit 1;}
+    [[ -z $canesm_config ]] && { echo "config is a required argument! See '$SETUP_SCRIPT_NAME -h'"; exit 1;}
 
     # make sure that the rest of the options make sense/will work
     if ! [[ $fetch_method =~ ^(clone|link|copy)$ ]]; then
-        echo "fetch_method must be one of clone, link, or copy! See '$(basename $0) -h'"
+        echo "fetch_method must be one of clone, link, or copy! See '$SETUP_SCRIPT_NAME -h'"
+        exit 1
+    fi
+
+    if ! [[ $production =~ ^(0|1)$ ]]; then
+        echo "production must be 0 or 1! See '$SETUP_SCRIPT_NAME -h'"
         exit 1
     fi
 
     if [[ $fetch_method == "clone" ]]; then
         # we need a version if cloning
-        [[ -z $canesm_ver ]] && { echo "ver is a required argument when cloning from the source repo! See '$(basename $0) -h'"; exit 1;}
+        [[ -z $canesm_ver ]] && { echo "ver is a required argument when cloning from the source repo! See '$SETUP_SCRIPT_NAME -h'"; exit 1;}
 
         # due to problems with recursive cloning of on-disk super repo, we don't currently support this fetch method
         #   if an on-disk repo is provided
