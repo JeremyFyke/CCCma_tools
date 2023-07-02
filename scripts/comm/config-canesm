@@ -446,6 +446,7 @@ function config_nemo_namelist(){
     local ln_boost     # regional boost of Cd0 
     local rn_boost     # regional boost of Cd0  
     local ln_subbas    # Poleward Transport Diagnostic
+    local ln_tra_trd   # for on-the-fly trend calculation 
 
     # Default parameters (ones that are always configured)
     jpni=${nemo_jpni}
@@ -460,6 +461,7 @@ function config_nemo_namelist(){
     nn_istate=${nemo_nn_istate:=0}
     ln_clobber=${nemo_ln_clobber:=.false.}
     ln_meshmask=${nemo_ln_meshmask:=.true.}
+    ln_tra_trd=${nemo_ln_tra_trd:=.false.}
     mod_nl namelist_cfg jpni                \
                         jpnj                \
                         rn_rdt              \
@@ -472,6 +474,7 @@ function config_nemo_namelist(){
                         ln_meshmask         \
                         nn_istate           \
                         ln_clobber          \
+                        ln_tra_trd          \
              >> ${mod_nl_log_file} 2>&1
 
     # Interannual forcing consideration
