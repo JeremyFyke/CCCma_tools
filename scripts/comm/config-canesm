@@ -216,6 +216,8 @@ function config_agcm_canam_settings(){
                              ap_alf \
                              ap_taus1 \
                              ap_ct \
+			     ap_gwd_fcrit \
+			     ap_gwd_gphil \
                              radforce \
                              _char_radforce_scenario \
                              radforce_trop_idx >> ${mod_nl_log_file} 2>&1
