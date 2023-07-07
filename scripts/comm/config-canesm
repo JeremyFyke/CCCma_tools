@@ -603,7 +603,7 @@ function config_nemo_namelist(){
     cn_ocerst_in=${nemo_cn_ocerst_in:="restart"}
     cn_ocerst_out=${nemo_cn_ocerst_out:="restart"}
     nn_date0=$(printf "%04d%02d%02d" $run_start_time 1 1)
-    mod_nl namelist_cfg ln_rstart nn_date0 ln_tsd_init _char_cn_ocerst_out _char_cn_ocerst_in ln_rstart ln_tsd_init  >> ${mod_nl_log_file} 2>&1
+    mod_nl namelist_cfg ln_rstart nn_date0 ln_tsd_init _char_cn_ocerst_out _char_cn_ocerst_in  >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_nemo_namelists(){
