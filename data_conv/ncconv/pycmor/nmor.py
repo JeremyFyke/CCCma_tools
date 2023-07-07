@@ -144,6 +144,8 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         lat_bnds = np.append(first_lat_bnds,np.mean(nemo_grid['gphif'].copy(),axis=1))
         lat_id = cmor.axis(table_entry='latitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].squeeze().values,axis=1),
                            cell_bounds = lat_bnds)
+        latgr_id = cmor.axis(table_entry='gridlatitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].squeeze().values,axis=1),
+                           cell_bounds = lat_bnds)
 
     # Time axis
     if dr.has_t:
@@ -189,7 +191,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         axes.append(basin_id)
         if dr.has_z:
             axes.append(idep)
-        axes.append(lat_id)
+        axes.append(latgr_id)
     if 'oline' in cmor_dims:
         line_names = [ str(name) for name in coord_tab['axis_entry']['oline']['requested'] ]
         axes.append(cmor.axis(table_entry='oline', coord_vals = line_names, units = ""))
