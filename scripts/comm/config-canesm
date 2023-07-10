@@ -431,6 +431,7 @@ function config_nemo_namelist(){
     local sn_rcv_cal
     local sn_rcv_co2    #                                     AAA
     local ln_closea
+    local ln_use_jattr
     local ln_meshmask        # 0/1 (off/on) determines if nemo will create mesh file or not
     local ln_ctl        # turns on/off additional diagnostic printing
     local ln_clobber
@@ -478,6 +479,7 @@ function config_nemo_namelist(){
     nn_print=${nemo_nn_print:=0}
     nn_ice=${nemo_nn_ice:=2}
     ln_closea=${nemo_ln_closea:=.true.}
+    ln_use_jattr=${nemo_ln_use_jattr:=.false.}
     nn_fsbc=${nemo_nn_fsbc:=3}
     nn_istate=${nemo_nn_istate:=0}
     ln_clobber=${nemo_ln_clobber:=.false.}
@@ -491,6 +493,7 @@ function config_nemo_namelist(){
                         nn_ice              \
                         nn_fsbc             \
                         ln_closea           \
+                        ln_use_jattr        \
                         ln_meshmask         \
                         nn_istate           \
                         ln_clobber          \
