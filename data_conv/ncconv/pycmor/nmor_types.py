@@ -216,7 +216,7 @@ class nmor_var( object ):
                 mask = nemo_grid['vmask'][:,:nz,...]
 
         if not self.has_t:
-            mask = mask.squeeze(dim = 't')
+            mask = mask.squeeze()
         self.vardata[self.cccvar] = self.vardata[self.cccvar].where( mask.values, misval )
 
     # See the docs directory for how these vertices are calculated
@@ -231,8 +231,11 @@ class nmor_var( object ):
         # Set the correct name for the lat/lon variable to use
         lat_varname = 'gphi'
         lon_varname = 'glam'
-        center_lats = np.array(grid[lat_varname+self.hor_stagger][0,...])
-        center_lons = np.array(grid[lon_varname+self.hor_stagger][0,...])
+        # squeeze in case the varaibel have a time dimension = 1. 
+        center_lats = np.array(grid[lat_varname+self.hor_stagger])
+        center_lons = np.array(grid[lon_varname+self.hor_stagger])
+        center_lats = center_lats.squeeze()
+        center_lons = center_lons.squeeze()
 
         if self.hor_stagger == 't':
             lat_varname += 'f'
@@ -246,8 +249,10 @@ class nmor_var( object ):
         else:
             raise ValueError("Undefined horizontal stagger")
 
-        lats = np.array(grid[lat_varname][0,...])
-        lons = np.array(grid[lon_varname][0,...])
+        lats = np.array(grid[lat_varname])
+        lons = np.array(grid[lon_varname])
+        lats = lats.squeeze()
+        lons = lons.squeeze()
 
         # Every lat/lon point is a rectangular box, so it must have 4 vertices
         nlat, nlon = lats.shape

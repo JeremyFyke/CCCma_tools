@@ -87,7 +87,16 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     # Load the variable into the 'nmor_var' class which contains the xarray dataset and additional
     # grid information
     dr = nmor_var(vardata, cccts, cccvar, cmor_dims)
-    dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var)
+    if dr.has_z:
+        dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
+                                      xidx = [0,dr.vardata.dims['x']-1], 
+                                      yidx = [dr.vardata.dims['y']-1], 
+                                      zidx = [dr.vardata.dims[dr.depth_var]-1])
+    elif dr.has_x and dr.has_y:
+        dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
+                                      xidx = [0,dr.vardata.dims['x']-1], 
+                                      yidx = [dr.vardata.dims['y']-1])
+            
     # Skip applying the mask if this is a 'basin' diagnostic
     if dr.field_type != 'basin':
         dr.apply_mask(nemo_grid, misval)
@@ -124,11 +133,18 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         lon_vertices = np.mod(lon_vertices,360)
         grid_id = cmor.grid([ilat, ilon], lat_coords, lon_coords, lat_vertices, lon_vertices)
         cmor.set_table(tables['cmortable'])
-    elif dr.has_x:
-        lon_id = cmor.axis(table_entry='longitude',units='degrees_east', coord_vals=dr.vardata.nav_lon.values)
-    elif dr.has_y:
-        lat_bnds = dr.calc_lat_bnds()
-        lat_id = cmor.axis(table_entry='latitude',units='degrees_north', coord_vals=dr.vardata.nav_lat.values,
+    elif dr.has_x: #1D
+        # Take the lat grid from the nemo_grid file instead of the timeseries file
+        lon_id = cmor.axis(table_entry='longitude',units='degrees_east', coord_vals=np.mean(nemo_grid['glamt'][:,0].squeeze().values,axis=0))
+    elif dr.has_y: #1D
+        # Take the lat grid from the nemo_grid file instead of the timeseries file
+        #lat_bnds = dr.calc_lat_bnds()
+        first_lat_bnds=2*nemo_grid['gphit'].copy().squeeze()-nemo_grid['gphif'].copy().squeeze()
+        first_lat_bnds=np.mean(first_lat_bnds[0,:]) # neee a squeeze before using 0th indices (if time dimension used)
+        lat_bnds = np.append(first_lat_bnds,np.mean(nemo_grid['gphif'].copy(),axis=1))
+        lat_id = cmor.axis(table_entry='latitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].squeeze().values,axis=1),
+                           cell_bounds = lat_bnds)
+        latgr_id = cmor.axis(table_entry='gridlatitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].squeeze().values,axis=1),
                            cell_bounds = lat_bnds)
 
     # Time axis
@@ -142,14 +158,26 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     if dr.has_z:
         # Note here that the bottom level of all files is identically 0.
         depth_coords = dr.vardata[dr.depth_var].values # depths
+        # use gdep?_0 only if this is 1D (NEMO 3.4 => 1D ; NEMO4 => 3D )
+        if nemo_grid['gdepw_0'].data.ndim==2:
+            depth_suffix='_0'
+        else:
+            depth_suffix='_1d'
+
         # For a t-grid, the cell bounds are top and bottom interface (w-points)
         if   dr.ver_stagger == 'w':
-            cell_bounds = np.append(0.,nemo_grid['gdept_0'][0,:-1].copy())
+            cell_bounds = np.append(0.,nemo_grid['gdept'+depth_suffix][0,:-1].copy())
         elif dr.ver_stagger == 't':
-            cell_bounds = np.append(0.,nemo_grid['gdepw_0'][0,1:].copy())
+            cell_bounds = np.append(0.,nemo_grid['gdepw'+depth_suffix][0,1:].copy())
         idep = cmor.axis(table_entry='depth_coord',
                          units='m', coord_vals=depth_coords,
                          cell_bounds=cell_bounds)
+    if 'iceband' in cmor_dims:
+        # ice variables with iceband are treated as "2d" fields, but with a 3rd dimension that is not "depth". 
+        # The iceband dimension is added here after "time" and before "grid_id".
+        cell_bounds = np.append(0.,nemo_grid['hi_max'][:].copy())
+        axes.append(cmor.axis(table_entry='iceband', coord_vals = nemo_grid['hi_max'][:].values.squeeze(), units = "m",
+                         cell_bounds=cell_bounds))
 
     if   dr.field_type == '3d':
         axes.extend((idep, grid_id))
@@ -163,13 +191,17 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         axes.append(basin_id)
         if dr.has_z:
             axes.append(idep)
-        axes.append(lat_id)
+        axes.append(latgr_id)
     if 'oline' in cmor_dims:
         line_names = [ str(name) for name in coord_tab['axis_entry']['oline']['requested'] ]
         axes.append(cmor.axis(table_entry='oline', coord_vals = line_names, units = ""))
-
+    if 'siline' in cmor_dims:
+        line_names = [ str(name) for name in coord_tab['axis_entry']['siline']['requested'] ]
+        axes.append(cmor.axis(table_entry='siline', coord_vals = line_names, units = ""))
+        
     if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
+
     varid = cmor.variable(cmorvar, units, axes, positive=positive,
                           original_name=cccvar, history=ccchistory,
                           comment=ccccomment, missing_value=misval)
