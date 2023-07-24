@@ -87,15 +87,8 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     # Load the variable into the 'nmor_var' class which contains the xarray dataset and additional
     # grid information
     dr = nmor_var(vardata, cccts, cccvar, cmor_dims)
-    if dr.has_z:
-        dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
-                                      xidx = [0,dr.vardata.dims['x']-1], 
-                                      yidx = [dr.vardata.dims['y']-1], 
-                                      zidx = [dr.vardata.dims[dr.depth_var]-1])
-    elif dr.has_x and dr.has_y:
-        dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
-                                      xidx = [0,dr.vardata.dims['x']-1], 
-                                      yidx = [dr.vardata.dims['y']-1])
+    dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
+                                      xidx = [0,-1], yidx = [-1], zidx = [-1])
             
     # Skip applying the mask if this is a 'basin' diagnostic
     if dr.field_type != 'basin':
@@ -251,11 +244,15 @@ def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zva
     # Create the dictionary of indexers to retain
     retain_idx = {}
     if has_x:
+        if -1 in xidx: xidx[xidx.index(-1)] = len(data[xvar]) - 1
         retain_idx[xvar] = [ x for x in range(0,len(data[xvar])) if x not in xidx ]
     if has_y:
+        if -1 in yidx: yidx[yidx.index(-1)] = len(data[yvar]) - 1
         retain_idx[yvar] = [ y for y in range(0,len(data[yvar])) if y not in yidx ]
     if has_z:
+        if -1 in zidx: zidx[zidx.index(-1)] = len(data[zvar]) - 1
         retain_idx[zvar] = [ z for z in range(0,len(data[zvar])) if z not in zidx ]
+
 
     return data.isel(**retain_idx).copy()
 
