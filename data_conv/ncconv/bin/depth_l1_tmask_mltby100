@@ -21,16 +21,16 @@ rm -f tmp*
 access inp ${pfx}_${inp}.nc
 
 # Select lst level of tmask
-ncks -F -v tmask -d nav_lev,1,1 nemo_mesh_mask tmp1
+ncks -F -v tmask -d z,1,1 nemo_mesh_mask tmp1
 
 # Change unit from 1 to %
 cdo mulc,1e+2 tmp1 tmp2
 
 # Remove deptht
-ncwa -O -a nav_lev tmp2 tmp3
+ncwa -O -a z tmp2 tmp3
 
 # Rename t to time_counter, and tmask to areacello
-ncrename -v tmask,areacello tmp3 ${pfx}_${out}
+ncrename -d t,time_counter -v tmask,areacello tmp3 ${pfx}_${out}
 chmod ug+w ${pfx}_${out}
 
 # Select nav_lon & nav_lat
