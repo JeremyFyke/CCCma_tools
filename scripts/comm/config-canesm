@@ -434,7 +434,6 @@ function config_nemo_namelist(){
     local ln_use_jattr
     local ln_meshmask        # 0/1 (off/on) determines if nemo will create mesh file or not
     local ln_ctl        # turns on/off additional diagnostic printing
-    local ln_clobber
     local ln_rstart     # logical that tells Nemo if we are starting from rest or a restart
     local nn_date0      # This is always equal to run_start_time 
     local sn_tem        # initial conditions files definitions 
@@ -484,7 +483,6 @@ function config_nemo_namelist(){
     ln_use_jattr=${nemo_ln_use_jattr:=.false.}
     nn_fsbc=${nemo_nn_fsbc:=3}
     nn_istate=${nemo_nn_istate:=0}
-    ln_clobber=${nemo_ln_clobber:=.false.}
     ln_meshmask=${nemo_ln_meshmask:=.true.}
     ln_tra_trd=${nemo_ln_tra_trd:=.false.}
     mod_nl namelist_cfg jpni                \
@@ -499,7 +497,6 @@ function config_nemo_namelist(){
                         ln_use_jattr        \
                         ln_meshmask         \
                         nn_istate           \
-                        ln_clobber          \
                         ln_tra_trd          \
              >> ${mod_nl_log_file} 2>&1
 

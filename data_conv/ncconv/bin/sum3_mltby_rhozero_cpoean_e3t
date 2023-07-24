@@ -30,14 +30,13 @@ access  inp3 ${pfx}_${inp3}.nc
 cdo add -add inp1 inp2 inp3 tmp0
 
 # get e3t
-ncks -v e3t_0 nemo_mesh_mask e3t.nc 
-ncrename -O -v e3t_0,e3t e3t.nc e3t.nc
+ncks -v e3t nemo_mesh_mask e3t.nc
 
 # remove t from e3t.nc
-ncwa -O -a time_counter e3t.nc tmp1
+ncwa -O -a t e3t.nc tmp1
 
 # rename z to deptht in e3t.nc
-ncrename -d nav_lev,deptht tmp1 tmp2
+ncrename -d z,deptht tmp1 tmp2
 
 # rhocp = rhozero * cpocean = 4140000 J/m2/degC
 # e3t * rhocp
