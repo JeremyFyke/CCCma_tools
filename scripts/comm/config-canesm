@@ -71,12 +71,13 @@ mod_nl_log_file="${call_dir}/.mod_nl_$$_change.log"
 #~~~~~~~~~~~~~~~~~
 parse_arguments $@
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Get canesm.cfg settings and other useful functions
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-source $config_file
-source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
-source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_config_functions.sh
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Get config and other shell functions
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Note: variables from the raw env setup file need to determine the location
+#   of these files, else get_canesm_config_params won't properly register the evaluated config file
+source ${CCRNSRC}/CanESM/CCCma_tools/tools/CanESM_shell_functions.sh
+source ${CCRNSRC}/CanESM/CCCma_tools/tools/CanESM_config_functions.sh
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Store config settings in an evaluated shell var file
@@ -84,6 +85,7 @@ source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_config_functions.sh
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 shell_params_file="canesm-shell-params.sh"
 get_canesm_config_params $config_file $shell_params_file
+source $shell_params_file
 
 #~~~~~~~~~~~~~~~~~~~~~~~
 # Setup config directory
