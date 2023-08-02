@@ -530,6 +530,10 @@ function config_coupler_nl_coupler_par(){
     local pressure
     local tracer
     local zero_runoff_sent_to_ocean
+    local use_gem
+    local yyg_correction_type
+    local write_history
+    local cpl_use_initial_conditions
 
     # match variable in coupler namelist
     env_runid=${RUNID}
@@ -548,6 +552,9 @@ function config_coupler_nl_coupler_par(){
     specified_bc_type=${cancpl_specified_bc_type}
     atm_forcing_from_file=${cancpl_atm_forcing_from_file}
     use_nemo=${cancpl_use_nemo}
+    use_gem=${cancpl_use_gem}
+    cpl_use_initial_conditions=${cancpl_cpl_use_initial_conditions}
+    yyg_correction_type=${cancpl_yyg_correction_type}
 
     # determine the ocean dimensions
     case $nemo_config in
@@ -593,17 +600,26 @@ function get_and_config_coupler_namelists(){
 
     # get namelists
     for nl_file in $namelists_to_extract; do
+        # if namelist is gem specific, copy it in config dir without '_gem' suffix
+        nl_file_source=$nl_file
+        if [[ "$nl_file_source" =~ "_gem" ]]; then
+            nl_file_target=${nl_file/_gem/}
+        else
+            nl_file_target=$nl_file
+        fi
+
         # skip if file is already present, to avoid overwritting user settings
-        if is_file $nl_file; then
-            echo "$nl_file present in $(pwd) - delete if you want new one extracted"
+        if is_file $nl_file_target; then
+            echo "$nl_file_target present in $(pwd) - delete if you want new one extracted"
             continue
         fi
-        nl_file_path=${storage_dir}/${nl_file}
 
-        if ! is_file $nl_file_path; then
-            bail "Failed to extract $nl_file_path for the COUPLER! File doesn't exist"
+        # bring it in
+        nl_file_source_path=${storage_dir}/${nl_file_source}
+        if ! is_file $nl_file_source_path; then
+            bail "Failed to extract $nl_file_source_path for the COUPLER! File doesn't exist"
         else
-            cp $nl_file_path $nl_file
+            cp $nl_file_source_path $nl_file_target
         fi
     done
 
