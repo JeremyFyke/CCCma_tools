@@ -600,12 +600,12 @@ function get_and_config_coupler_namelists(){
 
     # get namelists
     for nl_file in $namelists_to_extract; do
-        # if namelist is gem specific, copy it in config dir without '_gem' suffix
-        nl_file_source=$nl_file
-        if [[ "$nl_file_source" =~ "_gem" ]]; then
-            nl_file_target=${nl_file/_gem/}
+        # if we're using gem, looking for a gem suffix
+        nl_file_target=$nl_file
+        if [[ "$cancpl_use_gem" == ".true." ]]; then
+            nl_file_source=${nl_file}_gem
         else
-            nl_file_target=$nl_file
+            nl_file_source=$nl_file
         fi
 
         # skip if file is already present, to avoid overwritting user settings
