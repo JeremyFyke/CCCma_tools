@@ -477,12 +477,19 @@ function update_nemo_counters(){
 }
 
 function update_coupler_counters(){
+    # TODO: assess if its a good idea to have the coupler need stop date down to a minute
     set -e
     # values that get updated in namelist
-    local env_run_start_year
-    local env_run_start_month
-    local env_run_stop_year
-    local env_run_stop_month
+    local sim_start_year
+    local sim_start_month
+    local sim_start_day
+    local sim_start_hour
+    local sim_start_min
+    local sim_stop_year
+    local sim_stop_month
+    local sim_stop_day
+    local sim_stop_hour
+    local sim_stop_min
 
     # Note: these _also_ get updated in the namelist, but we should
     #   evaluate the need for them - they are redundant combinations of 
@@ -499,6 +506,10 @@ function update_coupler_counters(){
     # worker vars
     local start_date_array stop_date_array
     local incremented_start_date
+    local incremented_start_date_array
+    local incremented_start_date_year
+    local incremented_start_date_month
+    local incremented_stop_date
     for arg in "$@"; do
         case $arg in
             *=*)
@@ -519,13 +530,25 @@ function update_coupler_counters(){
     is_defined $namelist_file   || bail "namelist_file is empty!"
     is_defined $runid           || bail "runid is empty!"
 
-    # set start/stop date values
-    start_date_array=( ${start_date//-/ } )
-    stop_date_array=( ${stop_date//-/ } )
-    env_run_start_year=${start_date_array[0]}
-    env_run_start_month=${start_date_array[1]}
-    env_run_stop_year=${stop_date_array[0]}
-    env_run_stop_month=${stop_date_array[1]}
+    # set start date values
+    #   NOTE: we currently assume we start on the first day of the month at 00:00
+    start_date_array=( ${start_date//-/ } 1 0 0)
+    sim_start_year=${start_date_array[0]}
+    sim_start_month=${start_date_array[1]}
+    sim_start_day=${start_date_array[2]}
+    sim_start_hour=${start_date_array[3]}
+    sim_start_min=${start_date_array[4]}
+
+    # set stop date values
+    #   NOTE: because the sequencing assumes end of day on the stop date, and the coupler explicitly
+    #       uses 00:00 date barrier, we need to increment the stop date by one day so we get NEXT_DAY @ 00:00
+    incremented_stop_date=$( increment_day $stop_date 1 )
+    stop_date_array=( ${incremented_stop_date//-/ } 1 0 0 )
+    sim_stop_year=${stop_date_array[0]}
+    sim_stop_month=${stop_date_array[1]}
+    sim_stop_day=${stop_date_array[2]}
+    sim_stop_hour=${stop_date_array[3]}
+    sim_stop_min=${stop_date_array[4]}
 
     # set additional legacy variables
     #   - need to increment start_date by a day to get 'env_start' which follows the
@@ -534,11 +557,11 @@ function update_coupler_counters(){
     incremented_start_date_array=( ${incremented_start_date//-/ } )
     incremented_start_year=${incremented_start_date_array[0]}
     incremented_start_month=${incremented_start_date_array[1]}
-    env_model="mc_${runid}_${env_run_start_year}_m${env_run_start_month}_"
+    env_model="mc_${runid}_${sim_start_year}_m${sim_start_month}_"
     env_start="mc_${runid}_${incremented_start_year}_m${incremented_start_month}_"
 
     # make changes
-    mod_nl $namelist_file env_run_start_year env_run_start_month env_run_stop_year env_run_stop_month _char_env_model _char_env_start
+    mod_nl $namelist_file sim_start_year sim_start_month sim_stop_year sim_stop_month _char_env_model _char_env_start
 }
 
 function update_agcm_counters(){
