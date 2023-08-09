@@ -54,6 +54,7 @@ if  [ $with_merge_1y_nemo == 1 ]; then
   #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   # Merge sub-yearly files in a full 1y file
   #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   int_year=${job_start_year}
    nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
    echo "Merge sub-yearly files inot a full 1y file"
    year=$(pad_integer $int_year 4);        \
