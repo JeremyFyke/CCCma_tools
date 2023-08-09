@@ -201,19 +201,19 @@ class nmor_var( object ):
         # This inherently assumes that 2d fields should have the same mask as the surface
         elif self.field_type == '2d':
             if   self.hor_stagger == 't':
-                mask = nemo_grid['tmask'][:,0,...]
+                mask = nemo_grid['tmask'][1,0,...]
             elif self.hor_stagger == 'u':
-                mask = nemo_grid['umask'][:,0,...]
+                mask = nemo_grid['umask'][1,0,...]
             elif self.hor_stagger == 'v':
-                mask = nemo_grid['vmask'][:,0,...]
+                mask = nemo_grid['vmask'][1,0,...]
         elif self.field_type == '3d':
             nz = len(self.vardata[self.depth_var])
             if   self.hor_stagger == 't':
-                mask = nemo_grid['tmask'][:,:nz,...]
+                mask = nemo_grid['tmask'][1,:nz,...]
             elif self.hor_stagger == 'u':
-                mask = nemo_grid['umask'][:,:nz,...]
+                mask = nemo_grid['umask'][1,:nz,...]
             elif self.hor_stagger == 'v':
-                mask = nemo_grid['vmask'][:,:nz,...]
+                mask = nemo_grid['vmask'][1,:nz,...]
 
         if not self.has_t:
             mask = mask.squeeze()
