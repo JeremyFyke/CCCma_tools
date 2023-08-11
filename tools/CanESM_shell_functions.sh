@@ -7,6 +7,21 @@ function bail(){
     >&2 echo "  Error: $1"
     exit 1
 }
+
+function is_on_path(){
+    local bin
+    local exit_status
+    bin=$1
+    if which $bin > /dev/null 2>&1; then
+        # binary found on $PATH
+        exit_status=0
+    else
+        # binary not found on $PATH
+        exit_status=1
+    fi
+    return $exit_status
+}
+
 function is_defined(){
     local var
     local exit_status
