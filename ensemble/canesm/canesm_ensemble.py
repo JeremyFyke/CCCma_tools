@@ -97,14 +97,12 @@ class CanESMensemble:
 
     def __init__(self, ver: str, config: str, runid: str, repo: str,
                  user: str, run_directory: Union[str, List[str]], machine: str,
-                 gateway_conn: str = 'sci-eccc-in.science.gc.ca',
                  sequencer: str = 'maestro'):
 
         # ensemble options
         self.ensemble_size = 1
         self.restart_files = None
         self.restart_dates = None
-        self.pp_rdm_num_pert = None
 
         # canesm run setup
         self.config = config
@@ -121,7 +119,6 @@ class CanESMensemble:
         self.machine = machine              # where the ensemble will be running
         self.run_directory = run_directory  # directory where the code is cloned
         self.user = user                    # user name used for ssh connections
-        self.gateway_conn = gateway_conn
 
         # sequencer definition
         #   Note that this is currently only used to decide if we create the
@@ -137,7 +134,9 @@ class CanESMensemble:
         self.cpp_defs = {}
         self.restart_options = {}
 
-        self.job_delimiter = '-'
+        # settings for generating runids if only a base runid is given
+        self.runid_delimiter = '-'              # character to place between base id and integer suffix
+        self.runid_integer_suffix_padding = 0   # minimum number of characters to include in the integer suffix
 
         # loading from a base job
         self.share_member_code = True
@@ -204,6 +203,13 @@ class CanESMensemble:
                 else:
                     opt[key] = runs[key]
 
+        # TEMPORARY: bail if the user tried to use legacy 'pp_rdm_num_pert' key. They should use
+        #   the generic namelist_mods functionality now
+        if 'pp_rdm_num_pert' in opt.keys():
+            err_string  = "special treatment for pp_rdm_num_pert has been removed! Use the generic "
+            err_string += "'namelist_mods' method to set/alter it!'"
+            raise KeyError(err_string)
+
         ens = cls(ver=opt['ver'], config=opt['config'], runid=opt['runid'], repo=opt['repo'],
                   user=opt['user'], run_directory=opt['run_directory'], machine=opt['machine'])
 
@@ -217,10 +223,6 @@ class CanESMensemble:
                                      for i in range(opt['ensemble_size'])]
             else:
                 ens.restart_dates = opt['restart_dates']
-
-        if 'pp_rdm_num_pert' in opt.keys():
-            if opt['pp_rdm_num_pert'] == 'from job number':
-                ens.pp_rdm_num_pert = [i * 10 for i in range(0, ens.ensemble_size)]
 
         ens.broadcast_variables()
         ens.setup_database()
@@ -254,9 +256,14 @@ class CanESMensemble:
             Name of the job
         """
         if type(self.runid) is list:
+            # a list of runids has been provided
             rid = self.runid[job_num]
         else:
-            raise Exception("Is this branching ever used?!")
+            # a _base_ runid has been given, generate a job specific runid
+            #   by attaching job number to the end of it
+            base_runid = self.runid
+            integer_to_append_to_base = job_num + self.first_job_number
+            rid = f'{base_runid}{self.runid_delimiter}{integer_to_append_to_base:0{self.runid_integer_suffix_padding}}'
         return rid
 
     def broadcast_variables(self):
@@ -270,7 +277,7 @@ class CanESMensemble:
 
         # broadcast the class attributes
         for var in ['run_directory', 'tapeload', 'setup_flags', 'start_time', 'stop_time',
-                    'restart_files', 'restart_dates', 'namelists_to_pull_from_restarts', 'pp_rdm_num_pert']:
+                    'restart_files', 'restart_dates', 'namelists_to_pull_from_restarts']:
             if type(self.__getattribute__(var)) is list:
                 if len(self.__getattribute__(var)) != self.ensemble_size:
                     raise ValueError(f'{var} is not the same length as ensemble size')
@@ -317,7 +324,6 @@ class CanESMensemble:
         job = CanESMsetup(ver=self.ver, config=self.config, runid=runid, repo=self.repo,
                           user=self.user, run_directory=job_folder, machine=self.machine)
 
-        job.gateway_conn = self.gateway_conn
         job.tapeload = self.tapeload[job_num]
         job.setup_flags = self.setup_flags[job_num]
         job.start_time = self.start_time[job_num]
@@ -332,12 +338,6 @@ class CanESMensemble:
 
         job.canesm_cfg['parent_runid'] = self.restart_files[job_num]
         job.canesm_cfg['parent_branch_time'] = convert_date(self.restart_dates[job_num])
-
-        if self.pp_rdm_num_pert[job_num] is not None:
-            if 'PHYS_PARM' in job.namelist_mods.keys():
-                job.namelist_mods['PHYS_PARM']['pp_rdm_num_pert'] = self.pp_rdm_num_pert[job_num]
-            else:
-                job.namelist_mods['PHYS_PARM'] = { 'pp_rdm_num_pert' : self.pp_rdm_num_pert[job_num] }
 
         if setup_on_remote:
             base_directory = None
@@ -394,10 +394,6 @@ class CanESMensemble:
         if self.share_executables and not self.share_member_code:
             self.logger.warning('If executables are going to be shared the `share_member_code` option should be `True`')
 
-        if 'PHYS_PARM' in self.namelist_mods.keys() and 'pp_rdm_num_pert' in self.namelist_mods['PHYS_PARM'].keys():
-            raise ValueError('pp_rdm_num_pert is a bit special and should not be set as part of namelist_mods. '
-                             'Use pp_rdm_num_pert: value instead.')
-
         if len(set(self.restart_options.keys()) & {'runid_in_a', 'runid_in_c', 'runid_in'}) > 0:
             raise ValueError('runid_in is a bit special and should not be set as part of restart_options. '
                              'Use restart_files: value instead.')
@@ -410,7 +406,7 @@ class CanESMensemble:
             return True
 
         # for ensembles, make sure there is SOME variation between them
-        for var in [self.pp_rdm_num_pert, self.restart_dates, self.restart_files, self.start_time, self.stop_time]:
+        for var in [self.restart_dates, self.restart_files, self.start_time, self.stop_time]:
             if type(var) is list:
                 if len(set(var)) > 1:
                     return True
@@ -438,7 +434,7 @@ class CanESMensemble:
             db_file = os.path.join(self.run_directory, self.job_runid(0) + '.db')
         except TypeError:
             db_file = os.path.join(self.run_directory[0], self.job_runid(0) + '.db')
-        self.db = CanESMensembleDB(db_file, self.machine, self.user, self.gateway_conn)
+        self.db = CanESMensembleDB(db_file, self.machine, self.user)
         self.submitter = CanESMsubmitter(self.db, delay=0)
 
     def setup_ensemble(self):
@@ -451,7 +447,7 @@ class CanESMensemble:
         self.setup_database()
 
         # make the directory on remote and setup the database
-        with Connection(self.machine, self.user, gateway=Connection(self.gateway_conn, self.user)) as c:
+        with Connection(self.machine, self.user) as c:
             for directory in set(self.run_directory):
                 c.run('mkdir -p ' + directory)
         self.db.setup(self.jobs)
@@ -526,7 +522,7 @@ class CanESMensemble:
             split_path = suite_dir.split("/") 
             for path_chunk in split_path:
                 if re.match(r"^\$.*", path_chunk):
-                    with Connection(self.machine, self.user, gateway=Connection(self.gateway_conn, self.user)) as c:
+                    with Connection(self.machine, self.user) as c:
                         result = c.run(f'echo {path_chunk}')
                     expanded_var = result.stdout.strip()
                     suite_dir = re.sub(f"\{path_chunk}",expanded_var,suite_dir)
@@ -545,7 +541,7 @@ class CanESMensemble:
         pretty_xml_string = minidom.parseString(ET.tostring(root_element)).toprettyxml(indent="    ")
         with open(tmp_overview_file_name, "w") as f:
             f.write(pretty_xml_string)
-        with Connection(self.machine, self.user, gateway=Connection(self.gateway_conn, self.user)) as c:
+        with Connection(self.machine, self.user) as c:
             c.put(tmp_overview_file_name, abs_path_to_overview_file)
         os.remove(tmp_overview_file_name)
 
@@ -579,7 +575,7 @@ class CanESMensemble:
         for job in self.jobs[::-1]:  # go from last to first to avoid deleting "env_setup_file" until the end
             job.delete_job()
 
-        with Connection(self.machine, self.user, gateway=Connection(self.gateway_conn, self.user)) as c:
+        with Connection(self.machine, self.user) as c:
             for directory in set(self.run_directory):
                 c.run('rm -rf ' + directory)
 
@@ -589,13 +585,13 @@ class CanESMensemble:
         """
         # move copies of the setup and log files over to the remote machine for safe keeping
         opt = yaml.load(open(self.config_file, 'r'), Loader=yaml.SafeLoader)
-        with Connection(self.machine, user=self.user, gateway=Connection(self.gateway_conn, user=self.user)) as c:
+        with Connection(self.machine, user=self.user) as c:
             for idx, directory in enumerate(set(self.run_directory)):
                 if idx == 0:
                     remote_yaml = os.path.join(directory,
                                                str(os.path.basename(self.config_file).split('.')[0]) + '-copy.yaml')
                     c.put(os.path.realpath(self.config_file), remote_yaml)
-                    with RemoteFile(remote_yaml, self.machine, self.user, self.gateway_conn, mode='a+') as f:
+                    with RemoteFile(remote_yaml, self.machine, self.user, mode='a+') as f:
                         f.write(f'\n# setup by canesm-ensemble {canesm.__version__}')
                     c.run('chmod u=rw,g=r,o=r ' + remote_yaml)
                     if 'config_table' in opt.keys():

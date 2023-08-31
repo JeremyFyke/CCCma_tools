@@ -4,7 +4,6 @@ set -e
 # and produces a config/ directory that contains many input files to
 # be used by other processes throughout the CanESM pipeline, eg:
 #   - namelists
-#   - cppkey files
 #   - shell parameters files
 #   - compilation templates
 #   - runtime/compilation environment files
@@ -113,12 +112,41 @@ function get_canesm_config_params(){
     done
 }
 
+function set_model_variant_settings() {
+    # Set downstream namelist settings for specific model versions/variants
+    case $model_version in
+        5.1)
+            case $model_variant in
+                p1)
+                    : # no additional changes on p1
+                ;;
+                p2)
+                    # Set adjustable canam_settings parameters
+                    ap_uicefac=5688.50406908683
+                    ap_facaut=0.235539137374664
+                    ap_facacc=5.3874285434851
+                    ap_scale_scmbf=0.0493452198378049
+                    ap_weight=0.816532120966597
+                    ap_drngat=0.174833656809892
+                    ap_alf=3970187.0502
+                    ap_taus1=2332.2139267756
+                    ap_ct=0.00115458389456105
+                ;;
+                *)
+                    bail "Invalid model version/variant combo! --> ${model_version}-${model_variant} <-- "
+                ;;
+            esac
+            ;;
+        *)
+            bail "Invalid model version! --> ${model_version} <-- "
+        ;;
+  esac
+}
+
 function determine_modl_dat_to_extract(){
     local modl_dat_to_extract
     case $runmode in
                     *MAM*) modl_dat_to_extract="modl.dat_MAM" ;;
-         CanESM-chem-init) modl_dat_to_extract="modl.dat_canesm_chem_init" ;;
-               Can*-PAM*) modl_dat_to_extract="modl.dat_PAM" ;;
                         *) modl_dat_to_extract="modl.dat" ;;
     esac
 
@@ -127,86 +155,142 @@ function determine_modl_dat_to_extract(){
 }
 
 function config_agcm_modl_dat(){
-    local NRFP
-
-    # determine the number of radiative forcing calls for the
-    # radiative forcing scenario
-    case $RF_SCENARIO in
-        SRESA1B|SRESA2|SRESB1) NRFP=1 ;;
-                        2XCO2) NRFP=1 ;;
-                      2X4XCO2) NRFP=2 ;;
-                   4XCO2_GHAN) NRFP=2 ;;
-                       CFMIPA) NRFP=3 ;;
-                       AERORF) NRFP=6 ;;
-                        PAMRF) NRFP=6 ;;
-                            *) NRFP=1 ;;
-    esac
-
     # make the modifications - everything beyond the above set vars should
     #   come in through the config file (canesm.cfg)
-    mod_nl modl.dat ntld            \
-                    ntlk            \
-                    ntwt            \
-                    initpool        \
-                    lndcvrmod       \
-                    lndcvr_offset   \
-                    ilev            \
+
+    # Redefine cf_sites, relax, and parallel_io settings as logicals
+    if [[ "${cf_sites}" == "on" ]]; then
+        cf_sites=.true.
+    else
+        cf_sites=.false.
+    fi
+    if [[ "${parallel_io}" == "on" ]]; then
+        parallel_io=.true.
+    else
+        parallel_io=.false.
+    fi
+    if [[ "${relax}" == "on" ]]; then
+        relax=.true.
+    else
+        relax=.false.
+    fi
+
+    mod_nl modl.dat ilev            \
                     levs            \
+                    levs1           \
                     lmt             \
-                    lonsld          \
-                    nlatd           \
-                    lond            \
-                    lonsl           \
-                    nlat            \
                     lon             \
-                    ntrac           \
-                    ntraca          \
-                    ioztyp          \
-                    ioxtyp          \
                     iyear           \
-                    ilaun           \
                     nnode_a         \
-                    NRFP            \
                     delt            \
                     ksteps          \
-                    isbeg           \
-                    israd           \
-                    issp            \
-                    isgg            \
-                    istr            \
-                    icsw            \
-                    iclw            \
-                    ishf            \
-                    isst >> ${mod_nl_log_file} 2>&1
-
-    mod_nl modl.dat em_aerosol_scn_mode \
-                    em_co2_scn_mode     \
-                    conc_ozone_scn_mode \
-                    vtau_scn_mode       \
-                    vtaufile_type       \
-                    vtau_offset_year    \
-                    ghg_co2_scn_mode    \
-                    ghg_ch4_scn_mode    \
-                    ghg_n2o_scn_mode    \
-                    ghg_f11_scn_mode    \
-                    ghg_f12_scn_mode    \
-                    ghg_f113_scn_mode   \
-                    ghg_f114_scn_mode   \
-                    ghg_co2_scn_offset  \
-                    ghg_ch4_scn_offset  \
-                    ghg_n2o_scn_offset  \
-                    ghg_f11_scn_offset  \
-                    ghg_f12_scn_offset  \
-                    ghg_f113_scn_offset \
-                    ghg_f114_scn_offset >> ${mod_nl_log_file} 2>&1
+                    agcm_river_routing \
+                    biogeochem         \
+                    cf_sites           \
+                    dynrhs             \
+                    isavdts            \
+                    myrssti            \
+                    parallel_io        \
+                    relax              \
+                    timers             \
+                    use_canam_32bit    \
+                    rcm >> ${mod_nl_log_file} 2>&1
 }
 
-function config_agcm_RF_RTP(){
-    local rf_scenario
-    rf_scenario=$RF_SCENARIO
-    mod_nl RF_RTP   rf_scenario \
-                    trop_idx \
-                    start_year_r >> ${mod_nl_log_file} 2>&1
+function config_agcm_canam_settings(){
+    local gas_chem
+    local radforce_trop_idx
+    local lonp
+    local nnodex
+
+    lonp=$lon
+    nnodex=$nnode_a
+
+    radforce_trop_idx=$trop_idx
+    mod_nl canam_settings    ap_uicefac \
+                             ap_facaut \
+                             ap_facacc \
+                             ap_scale_scmbf \
+                             ap_weight \
+                             ap_drngat \
+                             ap_alf \
+                             ap_taus1 \
+                             ap_ct \
+			     ap_gwd_fcrit \
+			     ap_gwd_gphil \
+                             radforce \
+                             _char_radforce_scenario \
+                             radforce_trop_idx >> ${mod_nl_log_file} 2>&1
+
+    mod_nl canam_settings    ntld            \
+                             ntlk            \
+                             ntwt            \
+                             initpool        \
+                             lndcvrmod       \
+                             lndcvr_offset   \
+                             ioztyp          \
+                             ioxtyp >> ${mod_nl_log_file} 2>&1
+
+    mod_nl canam_settings nnodex          \
+                          lonsld          \
+                          nlatd           \
+                          lond            \
+                          lonp            \
+                          lonsl           \
+                          nlat            \
+                          isbeg           \
+                          israd           \
+                          issp            \
+                          isgg            \
+                          istr            \
+                          icsw            \
+                          iclw            \
+                          ishf            \
+                          isst            \
+                          ilaun           \
+                          lake_param      \
+                          lake_ref_year   \
+                          em_aerosol_scn_mode \
+                          em_aerosol_bc_scn_mode \
+                          em_aerosol_oc_scn_mode \
+                          em_aerosol_sulf_scn_mode \
+                          em_co2_scn_mode     \
+                          conc_ozone_scn_mode \
+                          vtau_scn_mode       \
+                          vtaufile_type       \
+                          vtau_offset_year    \
+                          ghg_co2_scn_mode    \
+                          ghg_ch4_scn_mode    \
+                          ghg_n2o_scn_mode    \
+                          ghg_f11_scn_mode    \
+                          ghg_f12_scn_mode    \
+                          ghg_f113_scn_mode   \
+                          ghg_f114_scn_mode   \
+                          ghg_co2_scn_offset  \
+                          ghg_ch4_scn_offset  \
+                          ghg_n2o_scn_offset  \
+                          ghg_f11_scn_offset  \
+                          ghg_f12_scn_offset  \
+                          ghg_f113_scn_offset \
+                          ghg_f114_scn_offset >> ${mod_nl_log_file} 2>&1
+
+# Set the runtime model options for changed settings in the verified runmodes
+    gas_chem=$gaschem
+    mod_nl canam_settings with_solvar     \
+                          gas_chem        \
+                          mam             \
+                          co2_mult        \
+                          co2_1ppy        \
+                          pla             \
+                          pam             \
+                          pp_solar_const  \
+                          xtrapla1        \
+                          xtrapla2        \
+                          relax_lake      \
+                          cslm_mod        \
+                          with_2022_emissions \
+                          specified_co2   \
+                          specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_agcm_namelists(){
@@ -255,8 +339,8 @@ function get_and_config_agcm_namelists(){
     if [[ "$namelists_to_extract" == *modl.dat* ]]; then
         config_agcm_modl_dat
     fi
-    if [[ "$namelists_to_extract" == *RF_RTP* ]]; then
-        config_agcm_RF_RTP
+    if [[ "$namelists_to_extract" == *canam_settings* ]]; then
+        config_agcm_canam_settings
     fi
 }
 
@@ -457,9 +541,39 @@ function config_coupler_nl_coupler_par(){
     local env_runid
     local nlon_o
     local nlat_o
+    local bulk_in_cpl
+    local cpl_rs_abort_if_missing_field
+    local specified_bc_file
+    local specified_bc_type
+    local use_nemo
+    local atm_forcing_from_file
+    local specified_bc_year_offset
+    local couple_serial
+    local momentum_flux
+    local heat_flux
+    local windspeed
+    local ice_melt
+    local pressure
+    local tracer
+    local zero_runoff_sent_to_ocean
 
     # match variable in coupler namelist
-    env_runid=$RUNID
+    env_runid=${RUNID}
+    bulk_in_cpl=${cancpl_bulk_in_cpl}
+    cpl_rs_abort_if_missing_field=${cancpl_rs_abort_if_missing_field}
+    couple_serial=${cancpl_couple_serial}
+    momentum_flux=${cancpl_momentum_flux}
+    heat_flux=${cancpl_heat_flux}
+    windspeed=${cancpl_windspeed}
+    ice_melt=${cancpl_ice_melt}
+    pressure=${cancpl_pressure}
+    tracer=${cancpl_tracer}
+    zero_runoff_sent_to_ocean=${cancpl_zero_runoff_sent_to_ocean}
+    specified_bc_year_offset=${cancpl_specified_bc_year_offset}
+    specified_bc_file=${cancpl_specified_bc_file}
+    specified_bc_type=${cancpl_specified_bc_type}
+    atm_forcing_from_file=${cancpl_atm_forcing_from_file}
+    use_nemo=${cancpl_use_nemo}
 
     # determine the ocean dimensions
     case $nemo_config in
@@ -470,8 +584,13 @@ function config_coupler_nl_coupler_par(){
     # make the modifications
     mod_nl nl_coupler_par  landfrac_bug                  \
                            cpl_rs_abort_if_missing_field \
+                           zero_runoff_sent_to_ocean     \
                            bulk_in_cpl                   \
                            specified_bc_year_offset      \
+                           specified_bc_type             \
+                           _char_specified_bc_file       \
+                           use_nemo                      \
+                           atm_forcing_from_file         \
                            _char_env_runid               \
                            couple_serial                 \
                            _char_momentum_flux           \
@@ -518,40 +637,6 @@ function get_and_config_coupler_namelists(){
     #   - Add more configuration functions if necessary
     if [[ "$namelists_to_extract" == *nl_coupler_par* ]]; then
         config_coupler_nl_coupler_par
-    fi
-}
-
-function generate_cpp_files(){
-    local generated_cpp_sizes_file
-    local generated_cpp_config_file
-    local model_cpp_def_file
-    local diags_cpp_def_file
-    local agcm_namelist
-    model_cpp_def_file=${1}
-    diags_cpp_def_file=${2}
-    agcm_namelist=${3}
-    generated_cpp_sizes_file="cppdef_sizes.h"
-    generated_cpp_config_file="cppdef_config.h"
-
-    # generate cpp files if they don't exist
-    if is_file $generated_cpp_sizes_file ; then
-        echo "$generated_cpp_sizes_file already exists in 'config/'! Delete if you'd like "
-        echo "a new one generated from your settings"
-    else
-        source activate $CANESM_INF_PY_ENV
-        set_sizes ${agcm_namelist} ${generated_cpp_sizes_file}
-        source deactivate
-        echo "Generated ${generated_cpp_sizes_file} in 'config/' from ${agcm_namelist}"
-    fi
-
-    if is_file $generated_cpp_config_file ; then
-        echo "$generated_cpp_config_file already exists in 'config/'! Delete if you'd like "
-        echo "a new one generated from your settings"
-    else
-        cat $model_cpp_def_file > $generated_cpp_config_file
-        cat $diags_cpp_def_file >> $generated_cpp_config_file
-        echo "Generated ${generated_cpp_config_file} in 'config/' from"
-        echo "$model_cpp_def_file and $diags_cpp_def_file"
     fi
 }
 
@@ -654,7 +739,7 @@ function set_simulation_time_vars(){
     [[ $run_stop_time  =~ ^[0-9]{1,4}$ ]] && run_stop_time="${run_stop_time}:12"
     [[ $run_segment_start_time =~ ^[0-9]{1,4}$ ]] && run_segment_start_time="${run_segment_start_time}:1"
     [[ $run_segment_stop_time  =~ ^[0-9]{1,4}$ ]] && run_segment_stop_time="${run_segment_stop_time}:12"
-    
+
     # split dates
     run_start_year=${run_start_time%:*}
     run_start_month=${run_start_time#*:}
@@ -778,12 +863,61 @@ function process_month_vars(){
     set_shellvar_file_var months_ab $months_ab $config_var_file
 }
 
+function link_data_dirs(){
+    # Attempt to create a link, on the alt_machine, to the data dir on the
+    #   given primary machine
+    local var val
+    local primary_machine
+    local alt_machine
+    local data_dir_var
+    local alt_dir_exists
+    local primary_data_dir
+    local remote_command
+    local remote_env_setup_command
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                    primary_machine) primary_machine="$val" ;;
+                        alt_machine) alt_machine="$val"     ;;
+                       data_dir_var) data_dir_var="$val"    ;;
+                                  *) bail "Invalid command line arg --> $arg <--" ;;
+                esac ;;
+              *) bail "Invalid command line arg --> $arg <--" ;;
+        esac
+    done
+
+    # Init vars
+    remote_env_setup_command="cd $WRK_DIR; source env_setup_file"
+    alt_dir_exists=0
+
+    # Make sure the housing dir of the desired link exist
+    remote_command="$remote_env_setup_command; mkdir -p \$(dirname \$${data_dir_var})"
+    ssh $alt_machine "$remote_command" 2>/dev/null
+
+    # Check if the dir/link already exists on the alt machine
+    remote_command="$remote_env_setup_command; [[ -d \$${data_dir_var} ]]"
+    ssh $alt_machine "$remote_command" 2>/dev/null && alt_dir_exists=1
+
+    if (( alt_dir_exists == 0 )); then
+        # determine the path to the primary data dir
+        remote_command="$remote_env_setup_command; echo \$${data_dir_var}"
+        primary_data_dir=$( ssh $primary_machine "$remote_command" 2>/dev/null )
+
+        # link!
+        remote_command="$remote_env_setup_command; ln -s $primary_data_dir \$${data_dir_var}"
+        ssh $alt_machine "$remote_command"
+    else
+        >&2 echo "$alt_machine data dir, or link to data dir, already exists!"
+    fi
+}
+
 function create_data_dirs(){
     # using the compute system config file, hop to each needed machine and create the data
     #   directories on the necessary machines
     # Question/Notes:
-    #   - is -m 1755 needed in the creation of $RUNPATH?
-    #   - I'm avoiding creating the link from the "alternate" front end
     #   - TODO: need to think how this will work on external systems
     local remote_command
     local remote_env_setup_command
@@ -793,27 +927,46 @@ function create_data_dirs(){
 
     echo "Setting up data dirs on $FRONTEND and $BACKEND"
     remote_env_setup_command="cd $WRK_DIR; source env_setup_file"
-    remote_make_dir_command='mkdir -p -m 1755 $RUNPATH'
+    remote_make_dir_command='mkdir -p $RUNPATH'
     remote_check_dir_command='[[ -d $RUNPATH ]]'
 
     # first check if the data dirs already exist
     fe_dir_exists=0
     be_dir_exists=0
     remote_command="$remote_env_setup_command; $remote_check_dir_command"
-    ssh $FRONTEND "$remote_command" && fe_dir_exists=1
-    ssh $BACKEND "$remote_command" && be_dir_exists=1
+    ssh $FRONTEND "$remote_command" 2>/dev/null && fe_dir_exists=1
+    ssh $BACKEND "$remote_command"  2>/dev/null && be_dir_exists=1
 
     # make the directories if they don't exist
     remote_command="$remote_env_setup_command; $remote_make_dir_command"
     if (( fe_dir_exists == 0 )); then
         ssh $FRONTEND "$remote_command"
     else
-        echo "$FRONTEND data dirs already exist!"
+        >&2 echo "$FRONTEND data dir already exist!"
     fi
     if (( be_dir_exists == 0 )); then
         ssh $BACKEND "$remote_command"
     else
-        echo "$BACKEND data dirs already exist!"
+        >&2 echo "$BACKEND data dir already exist!"
+    fi
+
+    # if system supports it, create link between RUNID_ROOT
+    #   to the alt machine RUNID_ROOT
+    if (( LINK_FRONTEND_DATA_DIRS == 1 )); then
+        echo "Attempting to link RUNID_ROOT between frontends"
+        if is_defined $FRONTEND_ALT; then
+            link_data_dirs primary_machine=$FRONTEND alt_machine=$FRONTEND_ALT data_dir_var=RUNID_ROOT
+        else
+            >&2 echo "No alternate backend defined.. unable to link data dirs"
+        fi
+    fi
+    if (( LINK_BACKEND_DATA_DIRS == 1 )); then
+        echo "Attempting to link RUNID_ROOT between backends"
+        if is_defined $BACKEND_ALT; then
+            link_data_dirs primary_machine=$BACKEND alt_machine=$BACKEND_ALT data_dir_var=RUNID_ROOT
+        else
+            >&2 echo "No alternate backend defined.. unable to link data dirs"
+        fi
     fi
 }
 
@@ -898,9 +1051,7 @@ set_simulation_time_vars run_start_time=$run_start_time run_stop_time=$run_stop_
 ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/cppdefs cppdefs
 
 # get and configure namelists
-# Note: it would be great if these functions didn't need to rely on the
-#   environment, but unfortunately, many of the variables come from sourcing
-#   canesm.cfg. Once we refactor the configuration system we can improve this
+[[ "$CONFIG" == "ESM" ]] && set_model_variant_settings # apply model variant settings for coupled runs (i.e. p1/p2)
 namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
 mkdir -p namelists
 pushd namelists >> /dev/null
@@ -923,15 +1074,15 @@ echo ""
 echo "Configured run namelists and stored in config/namelists! See $(basename $mod_nl_log_file) for configuration modifications."
 echo ""
 
-# generate cpp files (ESM/AMIP only)
-if [[ "$CONFIG" == "ESM" || "$CONFIG" == "AMIP" ]]; then
-    generate_cpp_files $cppdefs_file $cppdefs_diag namelists/modl.dat
-fi
 popd >> /dev/null
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Setup/Configure additional infrastructure
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# set up the data directories
+source config/${compute_system}.compute_system.cfg
+create_data_dirs 
+
 if [[ $SEQUENCER == "MAESTRO" ]]; then
     config-maestro ${SEQ_EXP_HOME} ${WRK_DIR}/config
 fi

@@ -1,3 +1,0 @@
-# remove experiment/task specific resource files
-#   Note: other xml files must be forcibly tracked by git with 'git add -f'
-*.xml

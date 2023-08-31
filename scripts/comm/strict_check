@@ -1,7 +1,8 @@
 #!/bin/bash
+set -e
 #
 # This script was written to keep track of changes that occur to the CanESM source 
-# code, along with the various config files needed to run the model.
+# code
 #
 # This script:
 #   1. Checks for clean source code, printing warnings if uncommitted changes 
@@ -9,11 +10,8 @@
 #       also cause a non-zero exit status.
 #   2. Checks that the commits in the source code match those in .setup-canesm.log, 
 #       and updates them if not
-#   3. Checks if the config files, provided as arguments, have been changed
-#       and adds/commits them to a config repo if they have.
-#   4. Lastly, it updates a run log database by giving it an entry each time
-#       this script is called. This database keeps track of the CanESM sha1
-#       and Config repo sha1, in addition to the 'event' that called the script.
+#   3. Checks the status of config files and uses a local repo to track changes
+
 # define error function
 bail(){
     printf "\n*** STRICT CHECKING ERROR ***\n\t $1\n"
@@ -21,190 +19,158 @@ bail(){
 }
 
 # make sure script has access to pertinent vars
-[ -z "$WRK_DIR" ] && bail "setup up directory not inherited!" 
-[ -z "$CCRNSRC" ] && bail "CCRNSRC not inherited!"
+[[ -z "$WRK_DIR" ]] && bail "setup up directory not inherited!"
+[[ -z "$CCRNSRC" ]] && bail "CCRNSRC source dir not inherited!"
 
-#----------------- process flags and arguments
-# default behaviour 
-PRODUCTION=1
-HTML_DUMP=0
-while getopts tdx opt
+#======================
+# Process CLI options
+#======================
+production=1
+while getopts dx opt
 do
     case $opt in
-    d) PRODUCTION=0 ;;
-    t) HTML_DUMP=1 ;;
+    d) production=0 ;;
     x) set -x ;;
     -) shift; break ;; # end of options
     ?) bail "$opt: UNKNOWN OPTION" ;;
     esac
 done
 shift $((OPTIND-1))
-RUNID=$1 ; shift
-EVENT=$1 ; shift 
-CFG_FILES2UPDATE=$@
+runid=$1
+event=$2
 
-#----------------- define important vars
-if [ -z "$CANESM_DFFSFX" ]; then
-    LOG_DB="$CCRNSRC/../${RUNID}-log.db"
-    CFG_BRANCH="${RUNID}"
-else
-    LOG_DB="$CCRNSRC/../${RUNID}_${CANESM_DFFSFX}-log.db"
-    CFG_BRANCH="${RUNID}_${CANESM_DFFSFX}"
-fi
+#======================
+# Variable definitions
+#======================
+source_dir="$CCRNSRC/CanESM"
+config_dir="$WRK_DIR/config"
+setup_log_file=".setup-canesm.log"
 
-SRC_DIR="$CCRNSRC/CanESM"
-LOG_F=".setup-canesm.log"
-FILES2UPDATE="README.md env_setup_file $LOG_F $CFG_FILES2UPDATE"
+submodules=("CanAM" "CanDIAG" "CanCPL" "CanNEMO" "CCCma_tools")
+super_repo_id="CanESM"
 
-SUBMODS=("CanAM" "CanDIAG" "CanCPL" "CanNEMO" "CCCma_tools")
-SPR_REPO_ID="CanESM"
-CFG_REPO="$WRK_DIR/.config-repo"
-LOG_DISPLAY_DIR='/home/scrd104/public_html/canesm-run-logs'
-
-#----------------- Check for clean source code
-cd $SRC_DIR
-printf "Checking for clean source code in\n\t $SRC_DIR ...\n"
+#=============================
+# Check for clean source code
+#=============================
+cd $source_dir
+printf "\nChecking for clean source code in $source_dir ...\n\n"
 
 #-- check for modified content
 #   - catches untracked content in submodules and uncommitted changes
 #     in super-repo and submodules
 git diff-index --quiet HEAD || mods="yes"
 if [ -n "$mods" ] ; then
-    printf "\t UNCOMMITED OR UNTRACKED CONTENT FOUND IN\n"
-    printf "\t\t $SRC_DIR\n"
-    [[ "$PRODUCTION" -eq "1" ]] && bail "ALL PRODUCTION RUNS MUST HAVE THEIR CODE COMMITTED!" 
+    printf "\t UNCOMMITED OR UNTRACKED CONTENT FOUND\n"
+    (( production == 1 )) && bail "ALL PRODUCTION RUNS MUST HAVE THEIR CODE COMMITTED!"
 fi
 #-- check for untracked content in top level of super-repo
 untracked_files=$(git ls-files --other --exclude-standard)
 if [ -n "$untracked_files" ] ; then
     mods="yes"
-    printf "\t UNTRACKED CONTENT FOUND IN\n\t\t $SRC_DIR\n"
-    [[ "$PRODUCTION" -eq "1" ]] && bail "ALL PRODUCTION RUNS MUST HAVE THEIR CODE COMMITTED!"
+    printf "\t UNTRACKED CONTENT FOUND IN\n"
+    (( production == 1 )) && bail "ALL PRODUCTION RUNS MUST HAVE THEIR CODE COMMITTED!"
 fi
 [ -n "$mods" ] || printf "Source code clean...\n"
 
-#----------------- Check that commits match those in .setup-canesm.log
-printf "Comparing source code hashes to .setup-canesm.log\n"
+#=====================================================
+# Check that commits match those in .setup-canesm.log
+#=====================================================
+printf "\nComparing source code hashes to .setup-canesm.log\n"
 
 #-- compare CanESM hash
-SRC_CANESM_SHA1=$(git rev-parse HEAD)
+current_canesm_commit=$(git rev-parse --short HEAD)
 # extract most recent hash for super-repo and trip whitespace with awk
-LOG_CANESM_SHA1=$(sed -n -e "/^$SPR_REPO_ID:/ s/$SPR_REPO_ID://p" $WRK_DIR/$LOG_F | tail -1 | awk '{print $1}')
-if [[ -z "$LOG_CANESM_SHA1" ]]; then 
-    if [[ $PRODUCTION -eq 1 ]]; then 
+setup_log_canesm_commit=$(sed -n -e "/^$super_repo_id:/ s/$super_repo_id://p" $WRK_DIR/$setup_log_file | tail -1 | awk '{print $1}')
+if [[ -z "$setup_log_canesm_commit" ]]; then
+    if (( production == 1 )); then
         # hard fail
-        bail "Failed to extract $SPR_REPO_ID SHA1 from $LOG_F"
+        bail "Failed to extract $super_repo_id SHA1 from $setup_log_file"
     else
         # give warning and skip checking of hashes
         printf "\n*** STRICT CHECKING WARNING ***\n"
-        printf "\t Failed to extract $SPR_REPO_ID SHA1 from ${LOG_F}\n"
+        printf "\t Failed to extract $super_repo_id SHA1 from ${setup_log_file}\n"
         printf "\t Has something strange been done to the log file?\n"
         printf "\t ... skipping source code hash comparisons ... \n"
     fi
 else
     # compare hashes 
-    if [ "$SRC_CANESM_SHA1" == "$LOG_CANESM_SHA1" ]; then
+    if [ "$current_canesm_commit" == "$setup_log_canesm_commit" ]; then
         #-- hash agrees, and source code clean, log must be up to date
-        printf ".setup-canesm.log up to date with run source code\n"
+        printf "\t.setup-canesm.log up to date with run source code\n"
     else
         #-- logs need updating
-        printf "Logged SHA1s out of date with source code\n\t..updating logs\n"
+        printf "\tLogged SHA1s out of date with source code\n\t..updating logs\n"
 
         #-- get hashes from submodules
         counter=0
-        for MODULE in "${SUBMODS[@]}"; do
-            REPO_DIR="$SRC_DIR/$MODULE"
+        for submodule in "${submodules[@]}"; do
+            REPO_DIR="$source_dir/$submodule"
             cd $REPO_DIR
-            SRC_MODHASHES[$counter]=$(git rev-parse HEAD)
+            SRC_MODHASHES[$counter]=$(git rev-parse --short HEAD)
             counter=$((counter+1))
-            cd $SRC_DIR
+            cd $source_dir
         done
 
         #-- update .setup-canesm.log
-        echo "~~~Source Code Update" >> $WRK_DIR/$LOG_F
-        echo `date` >> $WRK_DIR/$LOG_F
-        echo "New code corresponds to SHA1s:" >> $WRK_DIR/$LOG_F
-        echo "$SPR_REPO_ID: $SRC_CANESM_SHA1" >> $WRK_DIR/$LOG_F
-        for ((i=0;i<${#SUBMODS[@]};++i)); do
-            echo "${SUBMODS[i]}: ${SRC_MODHASHES[i]}" >> $WRK_DIR/$LOG_F
+        echo "~~~Source Code Update" >> $WRK_DIR/$setup_log_file
+        echo $(date) >> $WRK_DIR/$setup_log_file
+        echo "New code corresponds to SHA1s:" >> $WRK_DIR/$setup_log_file
+        echo "$super_repo_id: $current_canesm_commit" >> $WRK_DIR/$setup_log_file
+        for ((i=0;i<${#submodules[@]};++i)); do
+            echo "${submodules[i]}: ${SRC_MODHASHES[i]}" >> $WRK_DIR/$setup_log_file
         done
     fi
 fi
 
-#----------------- update config repo with desired file list
-printf "Updating config repo... \n"
-cd $CFG_REPO
-FILES_UPDATED=""
-for cfg_file in $FILES2UPDATE; do
-    # list files in case the input has a wild card in it
-    for wrk_dir_file in $(ls ${WRK_DIR}/${cfg_file}); do 
-        fname=$(basename $wrk_dir_file)
+#===============================
+# Track changes in config files
+#===============================
+cd $config_dir
 
-        # update file via hard copy
-        cp -f $wrk_dir_file $fname
+# bring in the setup file, which logs the CanESM commits being used
+rm -f ${setup_log_file}
+cp ${WRK_DIR}/${setup_log_file} .
 
-        # only add files if they are untracked or have changed
-        git ls-files --error-unmatch $fname >> /dev/null 2>&1 || untracked="yes"
-        if [ "$untracked" = "yes" ] ; then  
-            # add
-            printf "$fname: untracked .. adding\n"
-        else
-            # check for differences
-            DIFF=$(git diff $fname)
-            [ -z "$DIFF" ] && { printf "$fname: no diff\n" ; continue ; } # skip file if no diff is present
-            printf "$fname: diff detected\n"  
-        fi
+# check if the config dir is a repo
+config_dir_is_repo=0
+[[ -d .git ]] && config_dir_is_repo=1
 
-        # files cant be staged from mom nodes, so jump to headnode if necessary
-        if [[ "$HOST" == *"mom"* ]]; then
-            ssh $HDNODE "cd $CFG_REPO && git add -f $fname"
-        else
-            git add -f $fname
-        fi
-        FILES_UPDATED="$FILES_UPDATED $fname"
-    done
-done
+if (( config_dir_is_repo == 0 )); then
+    # Initialize config repo!
+    git init
+    git add .
 
-# Commit changes and store sha
-CMMT_MSG="$EVENT : Updated $FILES_UPDATED"
-git commit -m "$CMMT_MSG"
-CFG_SHA1=$(git rev-parse HEAD)
+    # Set local config info if user doesn't have a global one set
+    #   - necessary to commit
+    git_user=$(git config user.name || :)
+    git_email=$(git config user.email || :)
+    if [[ -z "$git_user" ]]; then
+        git config user.name "$(whoami) in config repo"
+    fi
+    if [[ -z "$git_email" ]]; then
+        git config user.email "none@none.ca"
+    fi
 
-#----------------- update run log database
-printf "Updating run log database $LOG_DB ... \n"
-datef=$(date +"%Y-%m-%d %T")
-run_log_db_update="INSERT INTO events (Date, Event, Config_SHA1, CanESM_SHA1, Production)\
-                    values('$datef','$EVENT','$CFG_SHA1','$SRC_CANESM_SHA1','$PRODUCTION')"
-sqlite3 $LOG_DB "$run_log_db_update"
+    # Make first commit
+    git commit -m "Initial config commit for $runid at $event" >> /dev/null 2>&1
+else
+    # reset the git index after copying the setup log file in to stop
+    #   git diff-index from improperly flagging a change (when there really isn't)
+    git status > /dev/null 2>&1
 
-#----------------- dump run log database to html text file
-if [ $HTML_DUMP -eq 1 ]; then
-    RUN_DISP_DIR=${HPFX_RUNLOG_DIR}/${CFG_BRANCH}
-    COLUMN_TITLES=$(sqlite3 $LOG_DB "Pragma table_info(events)" | awk -F"|" '{print $2}')
+    # check for diffs in config files
+    echo "checking config repo..."
+    git diff-index --quiet HEAD || config_updates="yes"
+    untracked_config_files=$(git ls-files --other --exclude-standard)
+    [[ -n "$untracked_config_files" ]] && config_updates="yes"
 
-    # check if the hpfx runlog display directory has been created.. it shouldve been created in 'adv-setup'
-    if [[ ! -d $RUN_DISP_DIR ]]; then
-        if [[ $PRODUCTION -eq 1 ]]; then
-            # hard fail
-            bail "hpfx run-log dir, $RUN_DISP_DIR, doesn't exist! Did something fail during the setup of this run?"
-        else
-            # send warning
-            printf "\n*** STRICT CHECKING WARNING ***\n"
-            printf "\t hpfx run-log dir, $RUN_DISP_DIR, doesn't exist! Did something fail during the setup of this run?\n" 
-            printf "\t skipping the population of hpfx runlog\n"
-        fi
+    # track!
+    if [[ "$config_updates" == "yes" ]]; then
+        printf "\tdiffs noted!! Tracking... \n\n"
+        git add .
+        git commit -m "Updating config repo for $runid at $event"
     else
-        # runlog display dir exists, populate the runlog
-        TABLE=$RUN_DISP_DIR/table
-
-        # insert titles
-        echo "<TR>" > $TABLE
-        for title in $COLUMN_TITLES; do
-            echo "<TH>${title}</TH>" >> $TABLE
-        done
-        echo "</TR>" >> $TABLE
-
-        # Dump database
-        sqlite3 -html $LOG_DB "select * from events" >> $TABLE
+        # config repo hasn't changed - no need to do anything
+        printf "\tconfig repo up to date!\n\n"
     fi
 fi

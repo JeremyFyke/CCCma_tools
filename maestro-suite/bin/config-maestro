@@ -38,39 +38,16 @@ def set_resources(sequencer_file_structure: dict, config_settings: dict):
 def populate_run_resource_directory( resource_directory : Path, module_directory : Path,
                                         defaults_directory : Path):
     """
-        Populate the run specific resource directory (i.e. sequencer_directory/resources).
-        These files are extracted from sequencer_directory/defaults instead of version
-        controlled in the resources directory because they may need to be modified for
-        each run.
+        Populate the run specific resource directory (i.e. sequencer_directory/resources)
+        by simplying copying the default tree under defaults_directory/resources.
 
-        Note that for task specific resources, we use the module tree structure to
-        infer the correct location to place the resource file under 'resources'.
+        These files can then be modified uniquely for each run.
     """
-    default_default_resource_file           = defaults_directory.joinpath("resources.def")  # default resources file in the default dir
-    default_task_resource_file_directory    = defaults_directory.joinpath("task_resources")
-
-    # get run default resource file
-    run_default_resource_file = resource_directory.joinpath("resources.def")
-    if not run_default_resource_file.is_file():
-        shutil.copy(default_default_resource_file, run_default_resource_file)
-
-    # get task specific resource files
-    for default_task_resource_file in default_task_resource_file_directory.iterdir():
-        # find the location of the task file in the module tree
-        task_name = default_task_resource_file.stem
-        associated_task_files = list(module_directory.glob(f"**/{task_name}.tsk"))
-        if len(associated_task_files) != 1:
-            raise Exception(f"Failed to find a unique task file associated with {str(default_task_resource_file)}!")
-        task_file = associated_task_files[0]
-        task_file_in_module_tree = task_file.relative_to(module_directory)
-
-        # use the task file path to determine the proper location of its resource file in the resource tree
-        run_task_resource_file = resource_directory.joinpath("canesm").joinpath(task_file_in_module_tree).with_suffix(".xml")
-
-        # if the resource file doesn't exist, create it
-        if not run_task_resource_file.is_file():
-            run_task_resource_file.parent.mkdir(parents = True, exist_ok = True)
-            shutil.copy(default_task_resource_file, run_task_resource_file)
+    default_resource_directory = defaults_directory.joinpath("resources")
+    if not resource_directory.is_dir():
+        shutil.copytree(default_resource_directory, resource_directory)
+    else:
+        print("resource directory already populated")
 
 def config_resource_files(resource_directory: Path, config_settings: dict):
     """
@@ -327,9 +304,17 @@ def set_experiment_flow(module_directory: Path, defaults_directory: Path, config
 
     # configure the necessary flow files
     if config_settings['config'] == "AMIP":
-        trim_task_nodes(".*ocean.*", module_flow_files['postproc'])
+        # remove ESM ocean, and OMIP nodes
+        trim_nodes(".*ocean.*", module_flow_files['postproc'])
+        trim_nodes(".*omip.*", module_flow_files['postproc'])
     elif config_settings['config'] == "OMIP":
-        trim_task_nodes(".*agcm.*", module_flow_files['postproc'])
+        # remove ESM agcm, and AMIP nodes
+        trim_nodes(".*agcm.*", module_flow_files['postproc'])
+        trim_nodes(".*amip.*", module_flow_files['postproc'])
+    elif config_settings['config'] == "ESM":
+        # remove AMIP and OMIP nodes
+        trim_nodes(".*amip.*", module_flow_files['postproc'])
+        trim_nodes(".*omip.*", module_flow_files['postproc'])
     if config_settings['number_of_model_chunks'] != config_settings['number_of_postproc_chunks']:
         desired_dependency_relationship = int(config_settings['number_of_model_chunks'])/int(config_settings['number_of_postproc_chunks'])
         update_loop_dependencies(loop_name = 'rebuild_loop', dependency_target = "model_loop",
@@ -423,9 +408,9 @@ def update_loop_dependencies(loop_name : str, dependency_target : str, flow_file
     # write the updated flow file
     flow.write(flow_file)
 
-def trim_task_nodes(pattern : str, flow_file : Path):
+def trim_nodes(pattern : str, flow_file : Path):
     """
-        Given a task name pattern, find all matching tasks nodes from
+        Given a pattern, find all matching tasks/family nodes from
         the given flow file and removes them along with associated submits/depends
         on tags.
 
@@ -442,17 +427,20 @@ def trim_task_nodes(pattern : str, flow_file : Path):
             - we should never find more than 1 matching parent node for each node to trim,
                 but the check is present to make sure our assumptions are correct
             - we build list of nodes to remove in sublists depending on tags so we can make
-                sure we remove TASKS nodes last as they can contain DEPENDS_ON or SUBMIT nodes
+                sure we remove the DEPENDS_ON and SUBMIT nodes first, and then the TASKS and FAMILY
+                nodes, as the latter two can contain the former - and FAMILY nodes can contain TASKS
     """
     flow = ET.parse(flow_file)
     module_definition = flow.getroot()
 
     # define the map between tag types and their "name" attribute
-    node_tag2name_map = { "TASK"        : "name",
+    node_tag2name_map = { "FAMILY"      : "name",
+                          "TASK"        : "name",
                           "SUBMITS"     : "sub_name",
                           "DEPENDS_ON"  : "dep_name" }
 
-    nodes_to_remove = { "TASK"          : [],
+    nodes_to_remove = { "FAMILY"        : [],
+                        "TASK"          : [],
                         "SUBMITS"       : [],
                         "DEPENDS_ON"    : []}
 
@@ -467,7 +455,7 @@ def trim_task_nodes(pattern : str, flow_file : Path):
 
     # remove nodes in desired order if any were found
     ordered_nodes_to_remove = nodes_to_remove["DEPENDS_ON"] + nodes_to_remove["SUBMITS"]\
-                                    + nodes_to_remove["TASK"]
+                                    + nodes_to_remove["TASK"] + nodes_to_remove["FAMILY"]
     if ordered_nodes_to_remove:
         for node in ordered_nodes_to_remove:
             # find the parent node for the desired node
@@ -486,7 +474,7 @@ def trim_task_nodes(pattern : str, flow_file : Path):
         # write updated file
         flow.write(flow_file)
     else:
-        print(f"{flow_file} already trimmed of any tasks matching {pattern}")
+        print(f"no nodes matching {pattern} within {flow_file}")
 
 def parse_args():
     cli = argparse.ArgumentParser(description="configure the maestro sequencer")

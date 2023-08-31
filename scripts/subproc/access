@@ -202,32 +202,34 @@ done # DBs
 Lfn=.${fn}_Link
 (\rm -f $Lfn 2>/dev/null || : )
 if [ "$nocp" != 'no' ] ; then
-   # make symlink
-  echo "make softlink"
-   ln -s $file $fn
-   if [ "$?" -ne 0 ] ; then
-     echo "$error in ACCESS: link $fn can not be established"
-     echo "                  to file $file"
-     exit $level
-   fi
+    # make symlink
+    echo "make softlink"
+    ln -s $file $fn
+    if [ "$?" -ne 0 ] ; then
+        echo "$error in ACCESS: link $fn can not be established"
+        echo "                  to file $file"
+        exit $level
+    fi
 else
-     cp -Lrp $file $fn
-     chmod -R u+w $fn
-   if [ "$?" -ne 0 ] ; then
-     echo "$error in ACCESS: file $file has not been copied"
-     echo "                  into $fn"
-     exit $level
-   fi
+    # otherwise, make a copy
+    echo "make copy"
+    cp -Lrp $file $fn
+    chmod -R u+w $fn
+    if [ "$?" -ne 0 ] ; then
+        echo "$error in ACCESS: file $file has not been copied"
+        echo "                  into $fn"
+        exit $level
+    fi
 
 #  * Setup .${fn}_Link link to keep track where the local file came
 #  * from.
 
-   ln -s $file $Lfn
-   if [ "$?" -ne 0 ] ; then
-     echo "$error in ACCESS: link $Lfn can not be established"
-     echo "                  to file $file"
-     exit $level
-   fi
+    ln -s $file $Lfn
+    if [ "$?" -ne 0 ] ; then
+        echo "$error in ACCESS: link $Lfn can not be established"
+        echo "                  to file $file"
+        exit $level
+    fi
 fi
 
 exit

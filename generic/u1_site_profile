@@ -1,7 +1,0 @@
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# u1 specific environment consideration
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# TODO: move this stuff into the CONFIG/PLATFORM directory
-export CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd105/ref_envs/CanESM-REFLIB_dcdb9095/CanDIAG
-export CCCMA_CONDA_PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin
-export CANESM_INF_PY_ENV=py3_canesm-inf_v1

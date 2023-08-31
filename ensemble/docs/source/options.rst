@@ -19,7 +19,6 @@ passed to ``setup-ensemble``. Below are some of the more common options that can
 #. :ref:`Start and stop times<run_dates>`
 #. :ref:`Restart files and restart dates<restart_files>`
 #. :ref:`Additional restart options<restart_options>`
-#. :ref:`Random number seed<rdm_num_pert>`
 #. :ref:`Settings in canesm.cfg<canesm_options>`
 #. :ref:`Settings in the basefile<basefile_options>`
 #. :ref:`Namelist Settings<namelist_mods>`
@@ -49,8 +48,8 @@ and setting the following option in configuration file (eg. ``config.yaml``)
 
    config_table: run_table_abc.txt
 
-The ``ensemble_size``, ``runid``, ``restart_dates``, ``restart_files`` and ``pp_rdm_num_pert``
-options are then set from the table, and don't need to be included in ``config.yaml``.
+The ``ensemble_size``, ``runid``, ``restart_dates``, ``restart_files`` and the ``canam_settings`` variable, ``pp_rdm_num_pert``,
+are then set from the table, and don't need to be included in ``config.yaml``.
 All table columns are optional, so you can include only the options you need changed for each run.
 
 .. note::
@@ -134,8 +133,8 @@ if you are running up against the 12 character runid limit.
 .. code-block:: yaml
 
    runid: test-run
-   job_delimiter: ""
-   job_str_zeropad: 0
+   runid_delimiter: ""
+   runid_integer_suffix_padding: 0
    first_job_number: 5
 
 This will create runs with ids ``test-run5``, ``test-run6``, etc.
@@ -244,23 +243,6 @@ Other restart options can be set using the key ``restart_options`` in ``config.y
    restart_options:
      archive_class: crd_short_term
 
-.. _rdm_num_pert:
-
-Random Number Perturbations
-***************************
-
-The random number ``pp_rdm_num_pert`` can be specified as a fixed number,
-a list of values, or the string ``from job number``. If set to the string
-then each member will use the value
-
-.. code-block:: python
-
-   pp_rdm_num_pert = 10 * job_number
-
-where ``job_number`` goes from ``first_job_number`` to ``ensemble_size`` + ``first_job_number``.
-Note that setting ``pp_rdm_num_pert`` will **always** cause it to be set for the
-run. No matter the value of other settings.
-
 .. _setup_flags:
 
 Setup Flags
@@ -317,13 +299,13 @@ for the desired ``runmode``/``config``, and is controlled through the nested dic
 ``namelist_mods``. Underneath this dictionary, the ensemble tool 
 **expects keys matching the filename for the namelists to be modified** (case sensitive). 
 For example, if a user wanted to set the solar constant used in the AGCM *across the entire
-ensemble* (which gets defined in the ``PHYS_PARM`` file), this could be
+ensemble* (which gets defined in the ``canam_settings`` file), this could be
 achieved through the following settings:
 
 .. code-block:: yaml
 
     namelist_mods:
-        PHYS_PARM:                      # this key MUST match the actual filename (case sensitive)
+        canam_settings:                      # this key MUST match the actual filename (case sensitive)
             pp_solar_const : 1360.747
 
 If instead the user wanted to define a different value for each member of the ensemble, 
@@ -336,7 +318,7 @@ it could be done like:
     ...
 
     namelist_mods:
-        PHYS_PARM:
+        canam_settings:
             pp_solar_const: [1360.747, 1362.747, 1364.747]
 
 Likewise, if a user wants to make this modification *and* also include modifications for other
@@ -349,10 +331,10 @@ namelists, it can by adding additional dictionaries under ``namelist_mods``
     ...
 
     namelist_mods:
-        PHYS_PARM:
+        canam_settings:
             pp_solar_const: [1360.747, 1362.747, 1364.747]  # will set three different values across the ensemble
-        INLINE_DIAG_NL:
-            Llidar_sim: .false.  # will be set consistently across the ensemble
+        other_namelist_file:
+            my_logic_var: .false.  # will be set consistently across the ensemble
 
 
 **Modifying AGCM tracer properites**
@@ -427,7 +409,7 @@ Variable Assignment
 *******************
 
 Sometimes many variables in a run are initialized with the same value. For example, if a snippet
-of our ``PHYS_PARM`` file looked like this:
+of our ``canam_settings`` file looked like this:
 
 .. code-block::
 
@@ -444,7 +426,7 @@ with this variables of the form ``$varname`` can be replaced using the syntax:
    filename:
      $varname: value
 
-Where ``filename`` is ``canesm_cfg``, ``PHYS_PARM``, etc. So, for the snippet above, if we wanted
+Where ``filename`` is ``canesm_cfg``, ``canam_settings``, etc. So, for the snippet above, if we wanted
 change all of the values, then in our yaml file we could include:
 
 .. code-block:: yaml
@@ -488,13 +470,13 @@ would prefer to use the namelists from the parent run.  As such, this
 functionality has been built into the ensemble tool, specifically via the
 nested dictionary ``namelists_to_pull_from_restarts``.
 
-For example, if a user wishes to use the ``PHYS_PARM`` and ``modl.dat`` namelists
+For example, if a user wishes to use the ``canam_settings`` and ``modl.dat`` namelists
 from the restart, this can be achieved via:
 
 .. code-block:: yaml
 
     namelists_to_pull_from_restarts:
-        agcm: [ 'PHYS_PARM', 'modl.dat' ]
+        agcm: [ 'canam_settings', 'modl.dat' ]
 
 Additionally, if you would like to pull namelists from restarts for the *other* components
 (i.e. ``coupler``, ``ocean``), additional dictionary entries can be added:
@@ -502,7 +484,7 @@ Additionally, if you would like to pull namelists from restarts for the *other* 
 .. code-block:: yaml
 
     namelists_to_pull_from_restarts:
-        agcm: [ 'PHYS_PARM', 'modl.dat' ]
+        agcm: [ 'canam_settings', 'modl.dat' ]
         coupler: [ 'nl_coupler_par' ]
 
 It should also be noted that when this option is used, users are still free to change

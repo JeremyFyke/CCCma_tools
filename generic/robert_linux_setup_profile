@@ -11,20 +11,14 @@ HDNODE='robert' ; export HDNODE
 TRUEHOST='robert' ; export TRUEHOST
 RUNPATH_ROOT="/space/hall6/sitestore/eccc/crd/ccrn" ; export RUNPATH_ROOT
 SITESTORE_ROOT="$RUNPATH_ROOT" ; export SITESTORE_ROOT
-RUNID_ROOT="$RUNPATH_ROOT/users/$(whoami)/${runid_env}" ; export RUNID_ROOT
+RUNID_ROOT="$RUNPATH_ROOT/users/${RUN_OWNER}/canesm_runs/${runid_env}" ; export RUNID_ROOT
 RUNPATH="$RUNID_ROOT/data" ; export RUNPATH
 CCRNTMP="$RUNPATH_ROOT/ccrn_tmp" ; export CCRNTMP
-if (( CANESM_CMIP == 1 )) ; then
- DATAPATH_DB="${RUNPATH_ROOT}/forcing/databases/datapath_cmip6.db" ; export DATAPATH_DB
-else
- DATAPATH_DB="${RUNPATH_ROOT}/forcing/databases/datapath.db" ; export DATAPATH_DB
-fi
+DATAPATH_DB="${RUNPATH_ROOT}/forcing/databases/datapath.db" ; export DATAPATH_DB
 RTEXTBLS="$WRK_DIR/executables" ; export RTEXTBLS
 SCRIPTS="$CCRNSRC/CanESM/CCCma_tools/scripts" ; export SCRIPTS
 DEFDIAG='diag4' ; export DEFDIAG
-USER=$(/usr/bin/whoami) ; export  USER
 GRP=$(id | sed -e 's/^.* gid=[0-9]*(//' | sed -e 's/) .*$//g')
-NAME=$(/usr/bin/whoami) ; export NAME
 HOSTHW="$(uname -m | tr '[a-z]' '[A-Z]')" ; export HOSTHW
 HOSTID=$(/bin/hostname| cut -d'.' -f1 ) ; export HOSTID
 HOSTIDf=$(echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3) ; export HOSTIDf

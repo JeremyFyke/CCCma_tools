@@ -65,7 +65,6 @@ class CanESMsetup:
         self.run_directory = run_directory  # directory where the code is installed
         self.namelist_directory = os.path.join(run_directory, "config/namelists")
         self.user = user  # user name used for ssh connections
-        self.gateway_conn = 'sci-eccc-in.science.gc.ca'
 
         # canesm run setup
         self.config = config
@@ -208,9 +207,9 @@ class CanESMsetup:
             src_dir = self.run_directory
 
         # make local copy of the file, edit it, and put it back on remote
-        with RemoteFile(os.path.join(src_dir, file), self.machine, self.user, self.gateway_conn, mode='r') as f:
+        with RemoteFile(os.path.join(src_dir, file), self.machine, self.user, mode='r') as f:
             file_contents = f.read()
-        with RemoteFile(os.path.join(src_dir, file), self.machine, self.user, self.gateway_conn, mode='w') as f:
+        with RemoteFile(os.path.join(src_dir, file), self.machine, self.user, mode='w') as f:
             f.write(processor(file_contents).process(settings))
 
     def _run_setup_command(self, link_source: bool = False, source_to_link_against: str = None):
@@ -256,7 +255,7 @@ class CanESMsetup:
         try:
             self._process_file(filename, settings, src_dir = self.namelist_directory)
         except IOError:
-            raise IOError(f'Namelist modification failed! {filepath} doesnt exist!')
+            raise IOError(f'Namelist modification failed! {filename} doesnt exist!')
 
     def _setup_namelists(self):
         """
@@ -294,18 +293,6 @@ class CanESMsetup:
         #src_dir = os.path.join(self.run_directory, 'cppdir_' + self.runid)
         #for file in self.cpp_defs.keys():
         #    self._process_file(file, self.cpp_defs[file], src_dir=src_dir, processor=ProcessCPPDef)
-
-    def _setup_restart_files(self):
-
-        if is_null(self.tapeload):
-            return
-
-        if self.tapeload:
-            # set the output filename to the month preceeding the start of the run
-            self.restart_files['date_out'] = previous_month(year=self.start_year, month=self.start_month)
-            self._process_file('tapeload_rs_' + self.runid, self.restart_files)
-        else:
-            self._process_file('save_restart_files_' + self.runid, self.restart_files)
 
     def _save_restart_files(self):
         """
@@ -371,16 +358,19 @@ class CanESMsetup:
                                 shell_config_var_file : str = "config/canesm-shell-params.sh"):
         """
             Instead of compiling, create a link to the executable
-            storage directory of the base run
+            storage directory of the base run and setup the local
+            $WRK_DIR/executables soft link
 
             Notes:
                 - run_command runs the remote command in the run directory,
-                    which is why we don't need to construct a full path to the current member's config var file
-                - to stop annoying additiona output from the grep command, we need to make a null start_up_command
-                    and force it to avoid setting up the run environment
+                    which is why we don't need to construct a full path to the
+                    current member's config var file
+                - to stop annoying additional output from the grep command, we
+                  need to make a null start_up_command and force it to avoid
+                  setting up the run environment
         """
         # construct path to base member config file
-        base_member_shell_config_var_file       = os.path.join(base_directory,shell_config_var_file)
+        base_member_shell_config_var_file = os.path.join(base_directory,shell_config_var_file)
 
         # first extract the storage directory from the shell params file
         grep_command = f"grep -Po --color=never '(?<={exec_storage_dir_variable}\=).*'"
@@ -392,8 +382,13 @@ class CanESMsetup:
                                                             start_up_command = "",
                                                             setup_run_env = False,
                                                             hide = True).stdout.strip()
-        # link dirs
+
+        # create a soft link between the current member's storage dir and that from the base dir
         self.run_command(f"ln -s {base_member_exec_storage_dir} {current_member_exec_storage_dir}")
+
+        # create a soft link in the current member's $WRK_DIR to the exec storage dir
+        exec_dir_name = os.path.basename(current_member_exec_storage_dir)
+        self.run_command(f"ln -s {current_member_exec_storage_dir} $WRK_DIR/{exec_dir_name}")
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
         if link:
@@ -430,7 +425,7 @@ class CanESMsetup:
 
         file = 'README.md'
         with RemoteFile(os.path.join(self.run_directory, file),
-                        self.machine, self.user, self.gateway_conn, mode='w') as f:
+                        self.machine, self.user, mode='w') as f:
             f.write(readme)
 
     @wrap_canesm_remotefail
@@ -461,7 +456,7 @@ class CanESMsetup:
         else:
             command = f'{start_up_command} {command}'
 
-        with Connection(self.machine, user=self.user, gateway=Connection(self.gateway_conn, user=self.user)) as c:
+        with Connection(self.machine, user=self.user) as c:
             with c.cd(run_directory):
                 result = c.run(command, watchers=self.responders, hide=hide)
         return result
@@ -548,7 +543,6 @@ class CanESMsetup:
         # setup config files
         #   - namelists are done after restarts because we might pull namelists from restart files
         self._setup_canesm_cfg(update_rtdiag=False)
-        self._setup_restart_files()
         #self._setup_cpp_defs()
 
         # configure the job's downstream files
