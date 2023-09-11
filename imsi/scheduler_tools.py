@@ -77,7 +77,8 @@ class scheduler():
                 "output_redirect" : "-o {PATH}.o",
                 "nominal_directives" : [
                     "-l walltime=01:00:00",
-                    "-l select=1:mem=100GB"
+                    "-l select=1:mem=100GB",
+                    "-j oe"
                 ]
             },
             "slurm" : {
