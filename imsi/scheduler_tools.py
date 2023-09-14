@@ -74,7 +74,7 @@ class scheduler():
                 "directive_prefix" : "#PBS",
                 "submission_command" : "qsub",
                 "queue_info_command" : "qstat",
-                "output_redirect" : "-o {PATH}.o",
+                "output_redirect" : "-o {PATH}_$PBS_JOBID.o",
                 "nominal_directives" : [
                     "-l walltime=01:00:00",
                     "-l select=1:mem=100GB",

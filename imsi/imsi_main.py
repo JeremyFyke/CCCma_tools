@@ -86,9 +86,7 @@ TODO:
     they are functionaly classes.
 
 - Supported experiments / tests
-   - test abrupt-4xCO2 experiment
-   - Configure historical and amip experiments
-   - check compiler flags for bit identity
+   - Ultimately need expansion to all verified runmodes
 
 - Testing
    - non existant but required
@@ -904,7 +902,6 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq):
     imsi_config_path = os.path.join(src_dir, 'imsi-config') # Requirement that imsi-config appears at the highest repo level of a supported model repo.
     if not os.path.exists(imsi_config_path):
         raise ValueError("\n\n **ERROR**: 'imsi-config' directory not found at the top repo level, but is required. Is this a valid imsi configured code base?")
-
 
     os.chdir(cwd)
 
