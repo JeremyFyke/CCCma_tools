@@ -286,6 +286,7 @@ function config_agcm_canam_settings(){
                           pp_solar_const  \
                           xtrapla1        \
                           xtrapla2        \
+                          agcm_classic    \
                           relax_lake      \
                           cslm_mod        \
                           with_2022_emissions \
