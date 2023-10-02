@@ -399,9 +399,8 @@ function config_nemo_namelist_ice(){
 function config_nemo_namelist(){
     local jpni          # number of domain decomps in 'i' direction
     local jpnj          # number of domain decomps in 'j' direction
-    local rn_rdt        # dynamics time step
+    local rn_Dt        # dynamics time step
     local cn_exp        # experiment identifier
-    local nn_print      # controls level of printing (used in combination with nn_print)
     local nn_istate     # output initial state (1) or not (0)
     local nn_ice        # defines what ice model ise used by nemo
     local nn_fsbc       # number of nemo time steps between calls to sbc
@@ -433,7 +432,6 @@ function config_nemo_namelist(){
     local ln_closea
     local ln_use_jattr
     local ln_meshmask        # 0/1 (off/on) determines if nemo will create mesh file or not
-    local ln_ctl        # turns on/off additional diagnostic printing
     local ln_rstart     # logical that tells Nemo if we are starting from rest or a restart
     local nn_date0      # This is always equal to run_start_time 
     local sn_tem        # initial conditions files definitions 
@@ -474,10 +472,8 @@ function config_nemo_namelist(){
     # Default parameters (ones that are always configured)
     jpni=${nemo_jpni}
     jpnj=${nemo_jpnj}
-    rn_rdt=${nemo_rn_rdt}
+    rn_Dt=${nemo_rn_rdt}
     cn_exp=${RUNID}
-    ln_ctl=${nemo_ln_ctl:=.false.}
-    nn_print=${nemo_nn_print:=0}
     nn_ice=${nemo_nn_ice:=2}
     ln_closea=${nemo_ln_closea:=.true.}
     ln_use_jattr=${nemo_ln_use_jattr:=.false.}
@@ -487,10 +483,8 @@ function config_nemo_namelist(){
     ln_tra_trd=${nemo_ln_tra_trd:=.false.}
     mod_nl namelist_cfg jpni                \
                         jpnj                \
-                        rn_rdt              \
+                        rn_Dt              \
                         _char_cn_exp        \
-                        ln_ctl              \
-                        nn_print            \
                         nn_ice              \
                         nn_fsbc             \
                         ln_closea           \
@@ -584,17 +578,6 @@ function config_nemo_namelist(){
       rn_boost=$nemo_bfr_boost
       # not active (how to only change the on in namdrg_bot ?, mod_nl will change both...)
       # mod_nl namelist_cfg ln_boost rn_boost  >> ${mod_nl_log_file} 2>&1
-    fi 
-
-    if [[ $nemo_ln_diaptr == "on" ]] ; then
-      ln_diaptr=.true.
-      mod_nl namelist_cfg ln_diaptr >> ${mod_nl_log_file} 2>&1
-    fi
-
-    if [[ $nemo_ln_subbas == "on" ]]; then
-      ln_subbas=".true."
-      ln_diaptr=".true."
-      mod_nl namelist_cfg ln_subbas ln_diaptr >> ${mod_nl_log_file} 2>&1
     fi 
 
     ## WARNING : ln_rstart=always true even when it is not the first first_run_date (changed in "update_nemo_counters")
