@@ -11,6 +11,7 @@ to support submissions to different batch schedulers.
 """
 import shutil
 import os
+import stat
 from imsi.sequencers import imsi_sequencer
 import subprocess
 
@@ -96,6 +97,8 @@ class imsi_sequencer_iss(imsi_sequencer):
             f.write("#!/bin/bash\n")
             for cmd in self.sim.machine_config["run_commands"]:
                 f.write(f"{cmd}\n")
+        st = os.stat('imsi-model-run.sh')
+        os.chmod('imsi-model-run.sh', st.st_mode | stat.S_IEXEC)
 
     def __write_submission_file(self):
         """
@@ -121,7 +124,7 @@ class imsi_sequencer_iss(imsi_sequencer):
     
         self.sim.scheduler.write_simulation_sequencing_file(script_name=script_full_path,
                                                         job_identifier='imsi_diag_canesm', user_script_to_source=user_script_to_source,
-                                                        cycle_flag='DIAG_RESUMBIT')
+                                                        cycle_flag='DIAG_RESUBMIT')
 
     def __run(self):
         """

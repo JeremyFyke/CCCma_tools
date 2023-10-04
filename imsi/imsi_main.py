@@ -30,6 +30,7 @@ from imsi import nml_tools
 from imsi.scheduler_tools import simulation_scheduler
 from imsi.utils import delete_or_abort, get_date_string, parse_vars, load_json, update
 from imsi.utils import flatten, combine_configs, parse_config_inheritance, recursive_lookup
+from imsi.utils import replace_variables
 from imsi.sequencers import assign_sequencer
 
 """
@@ -455,14 +456,15 @@ class Simulation(Configuration):
         # will look for 'VARIABLE' in imsi keys and fail (or if it succeeds it will be wrong).
 
         raw_shell_config = self.database['shell_config'] # raw mapping of imsi to shell variables defined in shell_config.json
-        
+
         # Do the lookup for each item.
         local_shell_config = {}
         for k, v in raw_shell_config.items():
             # Use formatter to get the names of all references in the string ({name})
             # If there a way to skip {} preceeded by "$"??? That should be done if possible
             # Maybe with a regex instead.
-            used_keys = [fn for _, fn, _, _ in Formatter().parse(v) if fn is not None]
+            used_keys = re.findall(r'\{\{(.+?)\}\}', v)
+            
             if not used_keys:
                 local_shell_config[k] = v
             else:
@@ -476,7 +478,7 @@ class Simulation(Configuration):
                     else:
                         format_dict[key] = result.pop()
                 # Now we format the original string from shell_config.json with desired values from imsi        
-                local_shell_config[k] = v.format(**format_dict)
+                local_shell_config[k] = replace_variables(raw_shell_config, format_dict)
         self._config['shell_config'] = local_shell_config
 
     @property
@@ -576,7 +578,8 @@ class Simulation(Configuration):
                         #nml = update(nml, v)
                         #nml_tools.nml_write(os.path.join('namelists', os.path.basename(k)), nml)
                         # Using update preserves comments in lines not altered.
-                        nml_tools.nml_update(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)), v)
+                        vv = replace_variables(v, self.shell_config) #replace anything with {{X}} with Y, where X=Y  shell_config
+                        nml_tools.nml_update(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)), vv)
                     else:
                       # Just straight copy them
                       shutil.copyfile(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)))
