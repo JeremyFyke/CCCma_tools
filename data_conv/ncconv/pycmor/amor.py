@@ -129,6 +129,17 @@ D_MODEL = {
         'model_start'   : {'year' : 1, 'month' : 1, 'day' : 1},
     }
 }
+
+# If running CLASSIC, re-define for 20 soil layers.
+agcm_classic=os.getenv('agcm_classic')
+
+if agcm_classic == '.true.':
+   D_MODEL['CanESM5']['resolution']['sdepth_bnds']=np.array([[0.,0.1],[0.1,0.2],[0.2,0.3],[0.3,0.4],[0.4,0.5],
+          [0.5,0.6],[0.6,0.7],[0.7,0.8],[0.8,0.9],[0.9,1.0],[1.0,1.2],[1.2,1.6],[1.6,2.2],[2.2,3.0],[3.0,4.0],
+          [4.0,7.0],[7.0,12.0],[12.0,22.0],[22.0,42.0],[42.0,62.0]]), # top & bottom of each soil layer
+   D_MODEL['CanESM5']['resolution']['sdepth']=np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0,
+                                                        1.2, 1.6, 2.2, 3.0, 4.0, 7.0, 12.0, 22.0, 42.0, 62.0]), # layer bottoms
+
 # CanOE variant uses identical agcm params
 D_MODEL['CanESM5-CanOE'] = D_MODEL['CanESM5']
 

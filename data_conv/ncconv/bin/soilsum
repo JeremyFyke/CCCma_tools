@@ -1,11 +1,12 @@
 #!/bin/sh
 set -e
-# compute sum of 3 soil layers
+# compute sum over N soil layers
 
-if [ $# -ne 3 ] ; then
-  echo "Error in $0: invalid number of arguments $#"
-  exit 1
-fi
+# modified by V. Arora 20 Sep 2023 to make this script
+# independent of number of soil layers in CLASSIC
+
+# this script is called as follows
+# soilsum sc_rva-classic-sep23-01_600001_600012_gp wgf derived
 
 pfx=$1
 inp=$2
@@ -14,7 +15,17 @@ out=$3
 release inp
 access  inp ${pfx}_${inp}
 
-echo "          3" | ccc bins inp inpbin
-echo "                  3." | ccc xlin inpbin ${pfx}_${out}
+# access data_description file for DZG
+release desc
+access  desc ${pfx}_data_description
+N=`ggstat desc | grep DZG | tail -1 | awk '{printf "%5d", $5}'`
+echo "Number of soil layers = $N"
+release desc
+
+echo "          $N" | ccc bins inp inpbin
+echo "          $N" | ccc xlin inpbin ${pfx}_${out}
 
 release inp inpbin
+
+
+

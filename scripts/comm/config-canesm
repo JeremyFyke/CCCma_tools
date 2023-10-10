@@ -294,6 +294,19 @@ function config_agcm_canam_settings(){
                           specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
 }
 
+function config_agcm_classic_settings(){
+
+    # Set the runtime options for changed settings in the CLASSIC runmodes.
+
+    mod_nl classic_settings dofire        \
+                            fixedYearPOPD \
+                            Ncycle_on     \
+                            fertilizeron  \
+                            fixedYearFER  \
+                            depositionon  \
+                            fixedYearDEP  >> ${mod_nl_log_file} 2>&1
+}
+
 function get_and_config_agcm_namelists(){
     local namelists_to_extract
     local modl_dat_to_extract
@@ -342,6 +355,9 @@ function get_and_config_agcm_namelists(){
     fi
     if [[ "$namelists_to_extract" == *canam_settings* ]]; then
         config_agcm_canam_settings
+    fi
+    if [[ "$namelists_to_extract" == *classic_settings* ]]; then
+        config_agcm_classic_settings
     fi
 }
 
