@@ -2,9 +2,6 @@
 set -e
 # compute sum over N soil layers
 
-# modified by V. Arora 20 Sep 2023 to make this script
-# independent of number of soil layers in CLASSIC
-
 # this script is called as follows
 # soilsum sc_rva-classic-sep23-01_600001_600012_gp wgf derived
 

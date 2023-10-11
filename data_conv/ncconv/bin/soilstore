@@ -1,8 +1,6 @@
 #!/bin/sh
 set -e
 # soil water capacity
-# make this script independent of the number of soil layers
-# V. Arora/S. Kharin Sep 2023
 
 if [ $# -ne 3 ] ; then
   echo "Error in $0: invalid number of arguments $#"

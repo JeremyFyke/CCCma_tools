@@ -1,9 +1,6 @@
 #!/bin/sh
 set -e
-# add two files and computer sum of 3 soil layers
-
-# make this script independent of number of soil layers in CLASSIC
-# V. Arora, Sep 21, 2023
+# add two files and compute sum of N soil layers
 
 # This script is called as follows
 #  wglfsum sc_rva-classic-sep23-01_600001_600012_gp wgl wgf derived
