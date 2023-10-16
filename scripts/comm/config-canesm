@@ -298,15 +298,18 @@ function config_agcm_classic_settings(){
 
     # Set the runtime options for changed settings in the CLASSIC runmodes.
 
-    mod_nl classic_settings dofire        \
-                            transientPOPD \
-                            fixedYearPOPD \
-                            Ncycle_on     \
-                            fertilizeron  \
-                            transientFER  \
-                            fixedYearFER  \
-                            depositionon  \
-                            transientDEP  \
+    mod_nl classic_settings dofire         \
+                            transientPOPD  \
+                            fixedYearPOPD  \
+                            PFTCompetition \
+                            inibioclim     \
+                            start_bare     \
+                            Ncycle_on      \
+                            fertilizeron   \
+                            transientFER   \
+                            fixedYearFER   \
+                            depositionon   \
+                            transientDEP   \
                             fixedYearDEP  >> ${mod_nl_log_file} 2>&1
 }
 
