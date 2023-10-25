@@ -199,6 +199,7 @@ function config_agcm_modl_dat(){
 
 function config_agcm_canam_settings(){
     local gas_chem
+    local lightning
     local radforce_trop_idx
     local lonp
     local nnodex
@@ -268,8 +269,10 @@ function config_agcm_canam_settings(){
 
 # Set the runtime model options for changed settings in the verified runmodes
     gas_chem=$gaschem
+    lightning=$with_lightning
     mod_nl canam_settings with_solvar     \
                           gas_chem        \
+                          lightning       \
                           mam             \
                           co2_mult        \
                           co2_1ppy        \
