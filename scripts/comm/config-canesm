@@ -287,11 +287,31 @@ function config_agcm_canam_settings(){
                           pp_solar_const  \
                           xtrapla1        \
                           xtrapla2        \
+                          agcm_classic    \
                           relax_lake      \
                           cslm_mod        \
                           with_2022_emissions \
                           specified_co2   \
                           specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
+}
+
+function config_agcm_classic_settings(){
+
+    # Set the runtime options for changed settings in the CLASSIC runmodes.
+
+    mod_nl classic_settings dofire         \
+                            transientPOPD  \
+                            fixedYearPOPD  \
+                            PFTCompetition \
+                            inibioclim     \
+                            start_bare     \
+                            Ncycle_on      \
+                            fertilizeron   \
+                            transientFER   \
+                            fixedYearFER   \
+                            depositionon   \
+                            transientDEP   \
+                            fixedYearDEP  >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_agcm_namelists(){
@@ -342,6 +362,9 @@ function get_and_config_agcm_namelists(){
     fi
     if [[ "$namelists_to_extract" == *canam_settings* ]]; then
         config_agcm_canam_settings
+    fi
+    if [[ "$namelists_to_extract" == *classic_settings* ]]; then
+        config_agcm_classic_settings
     fi
 }
 

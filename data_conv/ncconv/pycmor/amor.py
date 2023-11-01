@@ -129,6 +129,7 @@ D_MODEL = {
         'model_start'   : {'year' : 1, 'month' : 1, 'day' : 1},
     }
 }
+
 # CanOE variant uses identical agcm params
 D_MODEL['CanESM5-CanOE'] = D_MODEL['CanESM5']
 
@@ -149,6 +150,15 @@ D_MODEL[model]['resolution']['alevel'] = '''
 # CanESM5.1 levels were obtained from
 #   https://gitlab.science.gc.ca/CanESM/CanESM5/blob/develop_canesm/CONFIG/ESM/model_run_basefile_defaults.cfg
 #   commit: 50eab178e68443717369d7a35315a1006aea79fb
+
+# CanESM5.2 uses CLASSIC. Adjust soil depths
+model = 'CanESM5-2'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-1'])
+D_MODEL[model]['resolution']['sdepth_bnds']=np.array([[0.,0.1],[0.1,0.2],[0.2,0.3],[0.3,0.4],[0.4,0.5],
+       [0.5,0.6],[0.6,0.7],[0.7,0.8],[0.8,0.9],[0.9,1.0],[1.0,1.2],[1.2,1.6],[1.6,2.2],[2.2,3.0],[3.0,4.0],
+       [4.0,7.0],[7.0,12.0],[12.0,22.0],[22.0,42.0],[42.0,62.0]]), # top & bottom of each soil layer
+D_MODEL[model]['resolution']['sdepth']=np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0,
+                                                     1.2, 1.6, 2.2, 3.0, 4.0, 7.0, 12.0, 22.0, 42.0, 62.0]), # layer bottoms
 del model
 
 ###############################################################################
@@ -975,6 +985,8 @@ def load_ccc(
             model = 'CanESM5-CanOE'
         elif model.startswith('CanESM5-1'):
             model = 'CanESM5-1'
+        elif model.startswith('CanESM5-2'):
+            model = 'CanESM5-2'
         else:
             model = 'CanESM5'
         msg( 'For non-official run, assuming model = ' + model )
