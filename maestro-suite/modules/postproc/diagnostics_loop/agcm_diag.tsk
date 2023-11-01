@@ -9,9 +9,8 @@ if (( with_diag == 1 )); then
     fi
 
     mkdir -p CANDIAG_TMPDIR
-    export CANDIAG_TMPDIR=$PWD/
-
-    echo "CANIAG_TMPDIR", $CANDIAG_TMPDIR
+    export CANDIAG_TMPDIR=$PWD/CANDIAG_TMPDIR
+    echo "CANDIAG_TMPDIR", $CANDIAG_TMPDIR
 
     # define task specific shell functions
     function err_exit(){
