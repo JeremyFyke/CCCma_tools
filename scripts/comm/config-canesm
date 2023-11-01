@@ -455,6 +455,8 @@ function config_nemo_namelist(){
     local sn_rnf
     local sn_cnf       #                                     AAA
     local ln_zdfiwm    # internal wave-driven mixing parameterization 
+    local ln_zdftmx    # tidal mixing schem 
+    local ln_leewmx    # lee wave mixing scheme
     local nn_ahm_ijk_t # lateral diffusion on momentum (variations)
     local ln_tradmp    # tracer: T & S newtonian damping
     local nn_fwb       # FreshWater Budget method
@@ -462,6 +464,9 @@ function config_nemo_namelist(){
     local nn_sssr      #  "    "       "     "
     local sn_sss       #  "    "       "     "
     local ln_trabbc    # Apply a geothermal heating at the ocean bottom
+    local ln_qsr_rgb   # RGB light penetration (Red-Green-Blue)
+    local ln_qsr_2bd   # 2BD light penetration (two bands)
+    local ln_qsr_bio   # bio-model light penetration
     local nn_chldta    # penetrative solar radiation (Chla data)
     local ln_icebergs  #   iceberg parameters
     local ln_use_calving #  "   "    "    "
@@ -537,18 +542,36 @@ function config_nemo_namelist(){
       mod_nl namelist_cfg ln_rnf >> ${mod_nl_log_file} 2>&1
     fi 
 
+    if [[ $nemo_ln_zdftmx == "on" ]]; then
+      ln_zdftmx=".true."
+    else
+      ln_zdftmx=".false."
+    fi 
+    mod_nl namelist_cfg ln_zdftmx >> ${mod_nl_log_file} 2>&1
+
+    if [[ $nemo_ln_leewmx == "on" ]]; then
+      ln_leewmx=".true."
+    else
+      ln_leewmx=".false."
+    fi 
+    mod_nl namelist_cfg ln_leewmx >> ${mod_nl_log_file} 2>&1
+
     if [[ $nemo_ln_zdfiwm == "on" ]]; then
       ln_zdfiwm=".true."
-      mod_nl namelist_cfg ln_zdfiwm >> ${mod_nl_log_file} 2>&1
+    else
+      ln_zdfiwm=".false."
     fi 
+    mod_nl namelist_cfg ln_zdfiwm >> ${mod_nl_log_file} 2>&1
 
     nn_ahm_ijk_t=$nemo_nn_ahm_ijk_t
     mod_nl namelist_cfg nn_ahm_ijk_t >> ${mod_nl_log_file} 2>&1
 
     if [[ $nemo_ln_tradmp == "on" ]]; then
       ln_tradmp=".true."
-      mod_nl namelist_cfg ln_tradmp >> ${mod_nl_log_file} 2>&1
+    else
+      ln_tradmp=".false."
     fi 
+    mod_nl namelist_cfg ln_tradmp >> ${mod_nl_log_file} 2>&1
 
     nn_fwb=$nemo_nn_fwb
     mod_nl namelist_cfg nn_fwb >> ${mod_nl_log_file} 2>&1
@@ -565,19 +588,34 @@ function config_nemo_namelist(){
 
     if [[ $nemo_ln_trabbc == "on" ]]; then
       ln_trabbc=".true."
-      mod_nl namelist_cfg ln_trabbc >> ${mod_nl_log_file} 2>&1
+    else
+      ln_trabbc=".false."
     fi 
+    mod_nl namelist_cfg ln_trabbc >> ${mod_nl_log_file} 2>&1
 
-    if [[ $nemo_nn_chldta == "on" ]]; then
-      nn_chldta=1
-      mod_nl namelist_cfg nn_chldta >> ${mod_nl_log_file} 2>&1
-    fi 
+    ln_qsr_rgb=".false."
+    ln_qsr_2bd=".false."
+    ln_qsr_bio=".false."
+    if [[ $nemo_traqrs == "bio" ]]; then
+      ln_qsr_bio=".true."
+    elif [[ $nemo_traqrs == "2bd" ]]; then
+      ln_qsr_2bd=".true."
+    elif [[ $nemo_traqrs == "rgb" ]]; then
+      ln_qsr_rgb=".true."
+    fi
+    mod_nl namelist_cfg ln_qsr_rgb ln_qsr_2bd ln_qsr_bio >> ${mod_nl_log_file} 2>&1
+
+    nn_chldta=$nemo_nn_chldta
+    mod_nl namelist_cfg nn_chldta >> ${mod_nl_log_file} 2>&1
 
     if [[ $nemo_ln_use_calving == "on" ]]; then
       ln_use_calving=".true."
       ln_icebergs="true."
-      mod_nl namelist_cfg ln_icebergs ln_use_calving >> ${mod_nl_log_file} 2>&1
+    else
+      ln_use_calving=".false."
+      ln_icebergs="false."
     fi 
+    mod_nl namelist_cfg ln_icebergs ln_use_calving >> ${mod_nl_log_file} 2>&1
 
     if [[ $nemo_bfr_boost != 0 ]]; then
       ln_boost=".true."
@@ -594,8 +632,11 @@ function config_nemo_namelist(){
     if [[ $nemo_ln_subbas == "on" ]]; then
       ln_subbas=".true."
       ln_diaptr=".true."
-      mod_nl namelist_cfg ln_subbas ln_diaptr >> ${mod_nl_log_file} 2>&1
+    else
+      ln_subbas=".false."
+      ln_diaptr=".false."
     fi 
+    mod_nl namelist_cfg ln_subbas ln_diaptr >> ${mod_nl_log_file} 2>&1
 
     ## WARNING : ln_rstart=always true even when it is not the first first_run_date (changed in "update_nemo_counters")
     if [[ "$nemo_from_rest" == "on" ]]; then
