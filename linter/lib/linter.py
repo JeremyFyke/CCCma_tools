@@ -202,7 +202,7 @@ def check_declarations(lines):
             if lines[i] is None or len(lines[i]) == 1:
                 i += 1
                 continue
-            if is_declaration(lines[i]) and not has_continuation(lines[i-1]):
+            if is_declaration(lines[i]) and not has_continuation(lines[i-1]) and not is_function(lines[i]):
                 if not re.search(r'::', lines[i]):
                     sep_violations.append((i+1, lines[i], 'variable declarations must contain ::'))
                     i += 1
@@ -245,7 +245,9 @@ def check_hollerith_var(lines):
 def has_continuation(line):
     return re.match(r'^[^!&\n]*&', line)
 def is_declaration(line):
-    return re.match(r'^\s*(real|integer|logical|complex|character)\b(?!\s*function)', line, re.IGNORECASE)
+    return re.match(r'^\s*(real|integer|logical|complex|character)\b', line, re.IGNORECASE)
+def is_function(line):
+    return re.match(r'.*\bfunction\b.*', line)
 def is_blank(line):
     return re.match(r'^\s*$', line)
 def is_comment(line):
