@@ -698,16 +698,16 @@ function set_simulation_time_vars(){
 
     # check format of dates
     #   CURRENTLY SUPPORTS: YYYY[:month] where :month is optional and YYYY can be 1-4 digits
-    if ! [[ $run_start_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
+    if ! [[ $run_start_time =~ ^[0-9]{1,4}(:[0-9]{1,2})?$ ]]; then
         bail "Invalid run_start_time format! ---> $run_start_time <---"
     fi
-    if ! [[ $run_stop_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
+    if ! [[ $run_stop_time =~ ^[0-9]{1,4}(:[0-9]{1,2})?$ ]]; then
         bail "Invalid run_stop_time format! ---> $run_stop_time <---"
     fi
-    if ! [[ $run_segment_start_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
+    if ! [[ $run_segment_start_time =~ ^[0-9]{1,4}(:[0-9]{1,2})?$ ]]; then
         bail "Invalid run_segment_start_time format! ---> $run_segment_start_time <---"
     fi
-    if ! [[ $run_segment_stop_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
+    if ! [[ $run_segment_stop_time =~ ^[0-9]{1,4}(:[0-9]{1,2})?$ ]]; then
         bail "Invalid run_segment_stop_time format! ---> $run_segment_stop_time <---"
     fi
     if ! [[ $model_chunk_size =~ ^[0-9]+$ ]]; then
