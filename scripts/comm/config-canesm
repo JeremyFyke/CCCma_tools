@@ -430,7 +430,6 @@ function config_nemo_namelist(){
     local sn_rcv_cal
     local sn_rcv_co2    #                                     AAA
     local ln_closea
-    local ln_use_jattr
     local ln_meshmask        # 0/1 (off/on) determines if nemo will create mesh file or not
     local ln_rstart     # logical that tells Nemo if we are starting from rest or a restart
     local nn_date0      # This is always equal to run_start_time 
@@ -476,7 +475,6 @@ function config_nemo_namelist(){
     cn_exp=${RUNID}
     nn_ice=${nemo_nn_ice:=2}
     ln_closea=${nemo_ln_closea:=.true.}
-    ln_use_jattr=${nemo_ln_use_jattr:=.false.}
     nn_fsbc=${nemo_nn_fsbc:=3}
     nn_istate=${nemo_nn_istate:=0}
     ln_meshmask=${nemo_ln_meshmask:=.true.}
@@ -488,7 +486,6 @@ function config_nemo_namelist(){
                         nn_ice              \
                         nn_fsbc             \
                         ln_closea           \
-                        ln_use_jattr        \
                         ln_meshmask         \
                         nn_istate           \
                         ln_tra_trd          \
