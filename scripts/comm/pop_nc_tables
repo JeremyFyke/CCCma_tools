@@ -109,54 +109,14 @@ if [[ ! -d $EXPTAB_DIR ]]; then
 fi
 cd $EXPTAB_DIR
 
-#----------------------------------
-# determine branch time information
-#----------------------------------
-# BTIP => branch time in parent
-# BTIC => branch time in child
-
-shopt -s extglob # turn on extended globbing needed for some expressions below
-
-# branch_time_in_parent
-BTIP_yr=${parent_branch_time%_*}
-BTIP_mnth=${parent_branch_time#*_m}
-BTIP_mnth=${BTIP_mnth##+(0)} # remove leading zeros to allow for easy integer addition         
-BTIP_yr=${BTIP_yr##+(0)}     # remove leading zeros
-if (( BTIP_mnth == 12 )) ; then
-    # roll over to first day of next year
-    tmp_yr=$((BTIP_yr+1))
-    tmp_yr=$(printf '%04d' "$tmp_yr")       # pad to four digits
-    branch_time_in_parent=${tmp_yr}:01:01:00
-else
-    # roll over to next month
-    tmp_yr=$(printf '%04d' "$BTIP_yr")      # pad to four digits
-    tmp_mnth=$((BTIP_mnth+1))
-    tmp_mnth=$(printf '%02d' "$tmp_mnth")   # pad to two digits
-    branch_time_in_parent=${tmp_yr}:${tmp_mnth}:01:00
-fi
-
-# branch_time_in_child
-BTIC_yr=${run_start_time%:*}
-BTIC_yr=${BTIC_yr##+(0)}                    # remove leading zeros
-BTIC_yr=$(printf '%04d' "$BTIC_yr")         # pad to four digits
-# check if the user gave a month
-if [[ $run_start_time == *:* ]]; then
-    BTIC_mnth=${run_start_time#*:}
-    BTIC_mnth=${BTIC_mnth##+(0)}            # remove leading zeros
-    BTIC_mnth=$(printf '%02d' "$BTIC_mnth") # pad to two digits
-else
-    # run mustve started from january
-    BTIC_mnth=01
-fi
-branch_time_in_child=${BTIC_yr}:${BTIC_mnth}:01:00
 
 #-----------------------------
 # build experiment table entry
 #-----------------------------
-
-NEW_ENTRY="| $runid | $activity_id | $source_id | $experiment_id | $subexperiment_id "
-NEW_ENTRY=${NEW_ENTRY}"| $variant_label | | $parent_runid | $branch_time_in_parent "
-NEW_ENTRY=${NEW_ENTRY}"| $branch_time_in_child | ${run_start_time/:/m}:${run_stop_time/:/m} | $USER | ${compute_system} | | |"
+NEW_ENTRY=$(${NCCONV_DIR}/tools/create_experiment_entry runid=$runid run_start=$run_start_time run_stop=$run_stop_time\
+                                            variant_label=$variant_label parent_runid=$parent_runid parent_branch_time=$parent_branch_time\
+                                            source_id=$source_id experiment_id=$experiment_id activity_id=$activity_id\
+                                            subexperiment_id=${subexperiment_id} compute_system=$compute_system)
 
 #-------------------------------------------------------------------------
 # If this is a CMIP run confirm that the parent_runid is ALSO in the table
