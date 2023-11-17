@@ -343,8 +343,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
                         pycmor_logfile.write("{}\n".format(exclusion_str))
                         del tab_dat[evar]
         except KeyError as exc:
-            wrn_str = "\nWarning: {} not found in experiment table..\n".format(runid)
-            print(wrn_str)
+            wrn_str = "\nWarning: {} not found in experiment table, or is missing 'Vars to exclude'.\n".format(runid)
             pycmor_logfile.write(wrn_str)
     else:
         tmp_str  = "no_exclusions set to True. Attempting to convert all possible data for {}".format(runid)

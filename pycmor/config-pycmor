@@ -64,6 +64,8 @@ datef=$(date +"%Y-%m-%d %T")        # date
 case $(hostname) in                 # determine hall number
     hpcr3-* | *ppp3* | cs3be* ) HALLN=3 ;;
     hpcr4-* | *ppp4* | cs4be* ) HALLN=4 ;;
+    hpcr5-* | *ppp5* | cs5be* ) HALLN=5 ;;
+    hpcr6-* | *ppp6* | cs6be* ) HALLN=6 ;;
     * ) 
         echo "pycmor must be ran on an eccc ppp machine"
         exit 1 ;;

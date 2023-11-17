@@ -193,7 +193,7 @@ def copy_CV_entry(new_entry, entry2copy, field_type, cv_file="cmip6-cmor-tables/
             field_type :
                 type of field to copy in the CV. One of "source_id", "activity_id", 
                     "experiment_id" or "sub_experiment_id"
-            cv_file : str
+            cv_file : string
                 (optional) the CV file to modify - defaults to "cmip6-cmor-tables/Tables/CMIP6_CV.json"
     """
     # open/load the CV
@@ -218,6 +218,41 @@ def copy_CV_entry(new_entry, entry2copy, field_type, cv_file="cmip6-cmor-tables/
 
     # add entry to CV and write to file
     CV_dict['CV'][field_type][new_entry] = user_entry
+    with open(cv_file,'w') as f:
+        json.dump(CV_dict,f,indent=4,separators=(',',':'))
+
+def propagate_activity_id(activity_id, experiment_id, cv_file="cmip6-cmor-tables/Tables/CMIP6_CV.json"):
+    """
+        Add the given activity_id to the supported activity_ids under the given experiment, in the 
+        given CV file.
+
+        Parameters
+        ----------
+            activity_id : string
+                name of activity
+            experiment_id : string
+                name of the experiment to add the activity to. If 'All' is given, the activity will 
+                be applied to every experiment in the file
+            cv_file: string
+                (optional) the CV file to modify - defaults to "cmip6-cmor-tables/Tables/CMIP6_CV.json"
+    """
+    if not os.path.isfile(cv_file):
+        raise Exception("unable to find controlled vocabulary file : {}".format(cv_file))
+    with open(cv_file,'r') as f:
+        CV_dict = json.load(f,object_pairs_hook=OrderedDict)
+
+    # determine experiments to alter
+    if experiment_id == "All" or experiment_id == "all":
+        experiments = CV_dict['CV']['experiment_id'].keys()
+    else:
+        experiments = [ experiment_id ]
+
+    # add activity_id to desired experiment(s)
+    for experiment in experiments:
+        if activity_id not in CV_dict['CV']['experiment_id'][experiment]['activity_id']:
+            CV_dict['CV']['experiment_id'][experiment]['activity_id'].append(activity_id)
+
+    # write new CV file
     with open(cv_file,'w') as f:
         json.dump(CV_dict,f,indent=4,separators=(',',':'))
 
@@ -276,6 +311,12 @@ def process_args(args):
             arg_dict['field_type'] = "sub_experiment_id"
 
         # set cv file if given
+        if args.cv_file:
+            arg_dict['cv_file'] = args.cv_file
+
+    elif args.target == "prop_actv_ID":
+        arg_dict['activity_id']    = args.activity_id
+        arg_dict['experiment_id']  = args.experiment_id
         if args.cv_file:
             arg_dict['cv_file'] = args.cv_file
 
@@ -360,6 +401,25 @@ if __name__ == "__main__":
     add2vartabs_parser.add_argument("-c", "--cccmatabdir", metavar="CCCMA TAB DIR", type=str, dest="cccmatabdir", required=True,
                                 help="path to the cccma table directory")
 
+    #-------------------------
+    # Propagate activity id
+    propagate_actv_id_parser = subparsers.add_parser('prop_actv_ID', 
+                                help="Propagate given Activity ID to all experiments or if given, the specific experiment")
+    propagate_actv_id_parser.set_defaults(target="prop_actv_ID")
+
+    # required args
+    propagate_actv_id_parser.add_argument("activity_id", type=str, help="the activity_id")
+
+    # optional args
+    propagate_actv_id_parser.add_argument("-E", "--experiment_id", type=str, dest="experiment_id",
+                                    default="All",
+                                    help="If given, the desired experiment_id to apply the activity_id to. If not given, applies to all experiments")
+    # (optional) path to CV
+    propagate_actv_id_parser.add_argument("--CV", metavar="CV_FILE", type=str, dest="cv_file", 
+                                default="cmip6-cmor-tables/Tables/CMIP6_CV.json",
+                                help=("File containing the controlled vocabulary. ")+
+                                     ("Defaults to cmip6-cmor-tables/Tables/CMIP6_CV.json"))
+    
     #=================
     # ingest arguments
     #=================
@@ -375,4 +435,6 @@ if __name__ == "__main__":
         copy_CV_entry(**processed_args)  
     elif args.target == "add2vartabs":
         add_vartab_entries(**processed_args)
+    elif args.target == "prop_actv_ID":
+        propagate_activity_id(**processed_args)
 
