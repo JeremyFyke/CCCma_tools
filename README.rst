@@ -28,7 +28,7 @@ You can install imsi as below. It is recommendad to install it in a python or co
     # conda create -n imsi-test python=3.10
 
 
-    git clone git@gitlab.com:swartn/imsi.git
+    git clone git@gitlab.com:cccma/imsi.git
     cd imsi
     pip install .      # for usage
     # pip install -e . # for development
