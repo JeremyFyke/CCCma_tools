@@ -12,14 +12,6 @@ if (( with_diag == 1 )); then
     export CANDIAG_TMPDIR=$PWD/CANDIAG_TMPDIR
     echo "CANDIAG_TMPDIR", $CANDIAG_TMPDIR
 
-    # define task specific shell functions
-    function err_exit(){
-        # trap function to catch errrors in scripts sourced in sub-shells
-        echo "Error Occurred!"
-        touch $signal_file
-        exit 1
-    }
-
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # Create the diagnostic script
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -34,6 +26,7 @@ if (( with_diag == 1 )); then
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     int_year=$job_start_year
     int_mon=$job_start_month
+    parallel_job_count=0
     while true ; do
         # check if we should run this iteration
         if (( int_year > job_stop_year )) || (( int_year == job_stop_year && int_mon > job_stop_month )); then
@@ -55,12 +48,12 @@ if (( with_diag == 1 )); then
         if (( agcm_diag_parallel == 1 )); then
             # put each month into the background, and run in parallel
             # TODO: assess the error handling here..
+            parallel_job_count=$(( parallel_job_count + 1 ))
             tmp_log_file=${task_dir}/${diag_tag}.log
-            tmp_signal_file=${task_dir}/${diag_tag}.error
             (   cd $tmp_dir;                    \
-                signal_file=$tmp_signal_file;   \
-                trap "err_exit" ERR;            \
                 source ${task_dir}/${merged_diag_script} > $tmp_log_file 2>&1 ) &
+            pids[${parallel_job_count}]=$!
+            yearmon_id[${parallel_job_count}]="${year}${mon}"
         else
             # run each month sequentially
             (   cd $tmp_dir; \
@@ -78,17 +71,20 @@ if (( with_diag == 1 )); then
 
     # if running in parallel, wait for each month to finish and check for errors
     if (( agcm_diag_parallel == 1 )); then
-        wait
-        error_occurred=0
-        ls *.error >> /dev/null 2>&1 && error_occurred=1
-        if (( error_occurred == 1 )); then
-            # Output errors
-            for fl in $(ls *.error); do
-                diag_tag=${fl%%.error}
-                echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
-                echo "  ERROR OCCURRED/DETECTED IN ${diag_tag}  "
-                echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
-                cat ${diag_tag}.log
+        # check for failures
+        failures=""
+        for (( i=1; i<=${#pids[@]}; ++i )); do
+            wait ${pids[${i}]} || failures="${failures} ${yearmon_id[${i}]}"
+        done
+
+        if ! [[ -z $failures ]]; then
+            >&2 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+            >&2 echo "     Diagnostics Failures Detected!"
+            >&2 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+            for yearmon_id in ${failures}; do
+                >&2 echo "------------------------------- Failure in ${yearmon_id} --------------------------------------"
+                >&2 echo " Output:"
+                cat ${task_dir}/${runid}_${yearmon_id}.log
             done
             exit 1
         fi
