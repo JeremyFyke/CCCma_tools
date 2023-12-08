@@ -256,6 +256,30 @@ def propagate_activity_id(activity_id, experiment_id, cv_file="cmip6-cmor-tables
     with open(cv_file,'w') as f:
         json.dump(CV_dict,f,indent=4,separators=(',',':'))
 
+def set_license_req(license_patt, cv_file="cmip6-cmor-tables/Tables/CMIP6_CV.json"):
+    """
+        Set the required license pattern in the provided CV file. During this cmorization,
+        CMOR will use this pattern to see if the user's license meets this pattern.
+
+        Parameters
+        ----------
+            license_patt : string
+                the regex pattern that will be set in the CV file (to be used by CMOR during the conversion process)
+            cv_file : string
+                (optional) the CV file to modify - defaults to "cmip6-cmor-tables/Tables/CMIP6_CV.json"
+    """
+    if not os.path.isfile(cv_file):
+        raise Exception("unable to find controlled vocabulary file : {}".format(cv_file))
+    with open(cv_file,'r') as f:
+        CV_dict = json.load(f,object_pairs_hook=OrderedDict)
+
+    # overwrite
+    CV_dict['CV']['license'] = [license_patt]
+
+    # write new CV file
+    with open(cv_file,'w') as f:
+        json.dump(CV_dict,f,indent=4,separators=(',',':'))
+
 def process_args(args):
     """Translate given arguments into dictionary and check consistency
 
@@ -317,6 +341,11 @@ def process_args(args):
     elif args.target == "prop_actv_ID":
         arg_dict['activity_id']    = args.activity_id
         arg_dict['experiment_id']  = args.experiment_id
+        if args.cv_file:
+            arg_dict['cv_file'] = args.cv_file
+
+    elif args.target == "set_license_req":
+        arg_dict['license_patt'] = args.license_patt
         if args.cv_file:
             arg_dict['cv_file'] = args.cv_file
 
@@ -419,7 +448,22 @@ if __name__ == "__main__":
                                 default="cmip6-cmor-tables/Tables/CMIP6_CV.json",
                                 help=("File containing the controlled vocabulary. ")+
                                      ("Defaults to cmip6-cmor-tables/Tables/CMIP6_CV.json"))
-    
+
+    #-----------------------------------------------
+    # Alter license required pattern in the CV file
+    set_license_req_parser = subparsers.add_parser('set_license_req',
+                                    help = "Set the license requirements, via a regex pattern.")
+    set_license_req_parser.set_defaults(target='set_license_req')
+
+    # required args
+    set_license_req_parser.add_argument("license_patt", type=str, help="the regex pattern to apply to license checks")
+
+    # (optional) path to CV
+    set_license_req_parser.add_argument("--CV", metavar="CV_FILE", type=str, dest="cv_file", 
+                                default="cmip6-cmor-tables/Tables/CMIP6_CV.json",
+                                help=("File containing the controlled vocabulary. ")+
+                                     ("Defaults to cmip6-cmor-tables/Tables/CMIP6_CV.json"))
+
     #=================
     # ingest arguments
     #=================
@@ -437,4 +481,6 @@ if __name__ == "__main__":
         add_vartab_entries(**processed_args)
     elif args.target == "prop_actv_ID":
         propagate_activity_id(**processed_args)
+    elif args.target == "set_license_req":
+        set_license_req(**processed_args)
 
