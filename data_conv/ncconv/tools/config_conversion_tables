@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 function usage(){
-    echo "$(basename $0): [ -a EXTRA_JSON_FILES_TO_ADD ] ncconv_dir=NCCONV_DIR dest_dir=DEST_DIR"
+    echo "$(basename $0): [ -a EXTRA_JSON_FILES_TO_ADD ] [ -l LICENSE_PATT ] ncconv_dir=NCCONV_DIR dest_dir=DEST_DIR"
     echo "                  runid=RUNID source_id=SOURCE_ID exp_id=EXPERIMENT_ID"
     echo "                  activity_id=ACTIVITY_ID [subexp_id=SUBEXPERIMENT_ID]"
     echo ""
@@ -12,6 +12,9 @@ function usage(){
     echo "  Flags:"
     echo "      -a EXTRA_JSON_FILES_TO_ADD: (optional) before checking the CVs, expand them with them json files contained"
     echo "                                          at EXTRA_JSON_FILES_TO_ADD"
+    echo "      -l LICENSE_PATT:            (optional) override the user license requirements with the specified REGEX pattern."
+    echo "                                          This pattern will be compared against the user specified license at"
+    echo "                                          conversion time, by CMOR."
     echo ""
     echo "  Arguments:"
     echo "      ncconv_dir:     directory containing the netcdf conversion repo"
@@ -29,12 +32,14 @@ function parse_args(){
     local flag arg var val
 
     # set defaults
-    add_extra_json_files=0  # by default we don't add anything to the CVs/variable tables
+    add_extra_json_files=0      # by default we don't add anything to the CVs/variable tables
+    override_license_reqs=0     # by default the license reqs specified by the conversion project should be respected
 
     # Parse flags
-    while getopts a:h flag; do
+    while getopts a:l:h flag; do
         case $flag in
             a) path2extra_json_files="$OPTARG"; add_extra_json_files=1 ;;
+            l) license_patt="$OPTARG"; override_license_reqs=1 ;;
             h) usage; exit 0 ;;
         esac
     done
@@ -133,6 +138,7 @@ function add_to_tables(){
     extra_source_id_file="${path2extra_json_files}/${file_prefix}source_ids.json"
     extra_exp_id_file="${path2extra_json_files}/${file_prefix}experiment_ids.json"
     extra_subexp_id_file="${path2extra_json_files}/${file_prefix}sub_experiment_ids.json"
+    extra_institution_id_file="${path2extra_json_files}/${file_prefix}institution_ids.json"
 
     # define true source id, as some runs will have the runid stored in the source id
     #   This "true" source id defines the variable tables to use and is used throughout the CV files
@@ -161,6 +167,10 @@ function add_to_tables(){
     # add new subexperiment ids
     if [[ -e $extra_subexp_id_file ]]; then
         alter_cmor_tabs add2cv --subexp $extra_subexp_id_file --CV $conv_main_cv_file
+    fi
+
+    if [[ -e $extra_institution_id_file ]]; then
+        alter_cmor_tabs add2cv --institution $extra_institution_id_file --CV $conv_main_cv_file
     fi
 
     # propogate the current activity id to all experiment ids
@@ -201,6 +211,10 @@ function check_tables(){
     return 0
 }
 
+function override_license_reqs(){
+    alter_cmor_tabs set_license_req $license_patt --CV $conv_main_cv_file
+}
+
 #~~~~~~~~~~~~~~~~~
 #   Main Program
 #~~~~~~~~~~~~~~~~~
@@ -209,5 +223,8 @@ set_env
 get_tables
 if (( add_extra_json_files == 1 )); then
     add_to_tables
+fi
+if (( override_license_reqs == 1 )); then
+    override_license_reqs
 fi
 check_tables
