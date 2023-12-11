@@ -306,6 +306,8 @@ def process_args(args):
             arg_dict['field_type']  = "experiment_id"
         elif args.subexperiment_id:
             arg_dict['field_type']  = "sub_experiment_id"
+        elif args.institution_id:
+            arg_dict['field_type']  = "institution_id"
 
         # set source file
         arg_dict['source_file'] = args.jsonfile
@@ -378,6 +380,8 @@ if __name__ == "__main__":
                                 help="Add Experiment IDs (i.e. historical, piControl) from the given file")
     add2cv_group.add_argument("--subexp", dest="subexperiment_id", action="store_true",
                                 help="Add Subexperiment IDs from the given file")
+    add2cv_group.add_argument("--institution", dest="institution_id", action="store_true",
+                                help="Add Institution IDs from the given file")
     # (optional) path to CV
     add2cv_parser.add_argument("--CV", metavar="CV FILE", type=str, dest="cv_file", 
                                 default="cmip6-cmor-tables/Tables/CMIP6_CV.json",
@@ -405,6 +409,8 @@ if __name__ == "__main__":
                                 help="Copy Experiment ID (i.e. historical, piControl)")
     cpCVent_group.add_argument("-u","--subexp", dest="subexperiment_id", action="store_true",
                                 help="Copy Subexperiment ID")
+    cpCVent_group.add_argument("-i","--institution", dest="institution_id", action="store_true",
+                                help="Copy Institution ID")
     # (optional) path to CV
     cpCVent_parser.add_argument("--CV", metavar="CV FILE", type=str, dest="cv_file", 
                                 default="cmip6-cmor-tables/Tables/CMIP6_CV.json",
