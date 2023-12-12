@@ -218,10 +218,7 @@ function config_agcm_canam_settings(){
                              ap_ct \
                              ap_aero_cuscale \
                              ap_gwd_fcrit \
-                             ap_gwd_gphil \
-                             radforce \
-                             _char_radforce_scenario \
-                             radforce_trop_idx >> ${mod_nl_log_file} 2>&1
+                             ap_gwd_gphil >> ${mod_nl_log_file} 2>&1
 
     mod_nl canam_settings    ntld            \
                              ntlk            \
@@ -273,7 +270,10 @@ function config_agcm_canam_settings(){
                           ghg_f11_scn_offset  \
                           ghg_f12_scn_offset  \
                           ghg_f113_scn_offset \
-                          ghg_f114_scn_offset >> ${mod_nl_log_file} 2>&1
+                          ghg_f114_scn_offset \
+                          radforce \
+                          _char_radforce_scenario \
+                          radforce_trop_idx >> ${mod_nl_log_file} 2>&1
 
 # Set the runtime model options for changed settings in the verified runmodes
     gas_chem=$gaschem
@@ -289,10 +289,16 @@ function config_agcm_canam_settings(){
                           xtrapla2        \
                           agcm_classic    \
                           relax_lake      \
-                          cslm_mod        \
-                          with_2022_emissions \
                           specified_co2   \
                           specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
+
+# v5.2 release cycle developmental settings. 
+# Note that most of the settings will be removed at the end of the v5.2 release development cycles.
+    mod_nl canam_settings cslm_mod        \
+                          with_2022_emissions \
+                          _char_scheme_rad \
+                          _char_aeromxdata_resoln  \
+                          rad_flux_nstrm >> ${mod_nl_log_file} 2>&1
 }
 
 function config_agcm_classic_settings(){
