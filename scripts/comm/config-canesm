@@ -287,17 +287,21 @@ function config_agcm_canam_settings(){
                           pp_solar_const  \
                           xtrapla1        \
                           xtrapla2        \
+                          switch_cosp_diag \
+                          switch_pbl_diag \
                           agcm_classic    \
                           relax_lake      \
                           specified_co2   \
                           specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
 
 # v5.2 release cycle developmental settings. 
-# Note that most of the settings will be removed at the end of the v5.2 release development cycles.
+# Note that some of the settings will be removed at the end of the v5.2 release development cycles.
     mod_nl canam_settings cslm_mod        \
                           with_2022_emissions \
+                          use_tke \
+                          _char_scheme_deep_conv \
                           _char_scheme_rad \
-                          _char_aeromxdata_resoln  \
+                          _char_aeromxdata_resoln \
                           rad_flux_nstrm >> ${mod_nl_log_file} 2>&1
 }
 
