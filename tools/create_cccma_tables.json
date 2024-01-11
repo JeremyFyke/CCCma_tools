@@ -1,0 +1,12 @@
+{
+    "_comment" : "Example of user input arguments for create_cccma_tables.json. Arguments passed by command-line input will override these. See help (-h option) for more info about the input parameters.",
+    "project" : "CMIP6",
+    "source_id" : "CanESM5",
+    "cmor_tables" : ["Amon", "day"],
+    "cmor_vars" : {
+        "Amon" : ["pr", "tas"],
+        "day" : ["uas"]
+    },
+    "previous_cccma_tables" : "../tables/variable_tables/{source_id}",
+    "previous_cccma_tables_filename_template" : "{project}_{cmor_table}.json"
+}

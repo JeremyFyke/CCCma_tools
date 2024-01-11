@@ -27,8 +27,8 @@ parser.add_argument("-c", "--cmorvars", type=str,
                         help=("A whitespace separated list of the CMOR variables to process (e.g. 'tos thetao'). "+
                               "If used with '-t', each var is searched for in each table, and a warning is "+
                               "printed if the var isn't found in at least ONE table")) 
-parser.add_argument("-d", "--vtabdir",  type=str, 
-                        help="Fullpath to variable json tables")
+parser.add_argument("-p", "--project",  type=str,
+                        help="Project name (used to identify json tables containing conversion info for the project and model version)")
 parser.add_argument("-k", "--chunk",    type=str, 
                         help="Time chunk, yyyy_yyyy or yyyymm_yyyymm format")
 parser.add_argument("-m", "--nemo_mesh_file", type=str, 
@@ -86,11 +86,11 @@ print("Beginning conversions on {}".format(" ".join(ctable_list)))
 for tab in ctable_list:
     print("Processing CMOR table: {}".format(tab))
     try: 
-        tu.convert_table(runid=args.runid, cmor_table=tab, vtabdir=args.vtabdir, chunk=args.chunk, cmorvars=cvars_list, model_hash=model_hash, 
+        tu.convert_table(runid=args.runid, cmor_table=tab, chunk=args.chunk, cmorvars=cvars_list, model_hash=model_hash, 
                             nemo_mesh_mask_file= args.nemo_mesh_file, use_cmorvar_logfile=args.use_cmorvar_logs, 
                             check_deltas=args.check_deltas, test_compliance=args.test_compliance, production=args.prod,
                             outpath=args.outpath, default_version=args.default_version, new_version=args.new_version,
-                            no_exclusions=args.no_exclusions,exptable=args.exptable)
+                            no_exclusions=args.no_exclusions,exptable=args.exptable, project=args.project)
         print("Completed CMOR table: {}".format(tab))
     except Exception as exc:
         print("Exception occured when converting variable table {} \n Error output:".format(tab)) 
