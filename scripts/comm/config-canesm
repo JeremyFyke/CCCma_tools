@@ -452,6 +452,8 @@ function config_nemo_namelist(){
     local ln_rnf       # logical for runoff config           VVV
     local sn_rnf
     local sn_cnf       #                                     AAA
+    local ln_apr_dyn   # Atmospheric Pressure use in the ocean dynamics 
+    local sn_apr       #                                     AAA
     local ln_zdfiwm    # internal wave-driven mixing parameterization 
     local ln_zdftmx    # tidal mixing schem 
     local ln_leewmx    # lee wave mixing scheme
@@ -521,8 +523,8 @@ function config_nemo_namelist(){
         sn_qsr=$nemo_sn_qsr;   sn_qlw=$nemo_sn_qlw 
         sn_tair=$nemo_sn_tair; sn_humi=$nemo_sn_humi 
         sn_prec=$nemo_sn_prec; sn_snow=$nemo_sn_snow 
-        sn_slp=$nemo_sn_slp 
-        mod_nl namelist_cfg ln_blk sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_slp >> ${mod_nl_log_file} 2>&1
+        sn_slp=$nemo_sn_slp  ; sn_apr=$nemo_sn_apr
+        mod_nl namelist_cfg ln_blk sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_slp sn_apr >> ${mod_nl_log_file} 2>&1
     fi
 
     if [[ $nemo_ln_rnf == "on" ]]; then
@@ -534,6 +536,13 @@ function config_nemo_namelist(){
       ln_rnf=".false."
       mod_nl namelist_cfg ln_rnf >> ${mod_nl_log_file} 2>&1
     fi 
+
+    if [[ $nemo_ln_apr_dyn == "on" ]]; then
+      ln_apr_dyn=".true."
+    else
+      ln_apr_dyn=".false."
+    fi 
+    mod_nl namelist_cfg ln_apr_dyn >> ${mod_nl_log_file} 2>&1
 
     if [[ $nemo_ln_zdftmx == "on" ]]; then
       ln_zdftmx=".true."
