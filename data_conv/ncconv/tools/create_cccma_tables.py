@@ -1,0 +1,316 @@
+#!/usr/bin/env python
+'''
+This script creates a new set of CCCma variable tables for a project (e.g., CMIP6).
+
+CCCma variable tables provide the map between a project's requested variables and 
+CCCma model output. Requested variables are defined by the CMOR tables that are 
+provided by the project. For example, the CMOR tables provided by CMIP6 are the
+json files available at:
+    https://github.com/PCMDI/cmip6-cmor-tables
+
+The two kinds of tables, both of which are keyed by CMOR variable names, are
+for brevity referred to as "CMOR tables" and "CCCma tables". They are stored
+in separate subdirectories of each project folder.
+'''
+###############################################################################
+import os
+import json
+from collections import OrderedDict
+import argparse
+import json
+import sys
+###############################################################################
+# Get user input parameters
+
+user_input = 'create_cccma_tables.json'  # default name of user input file
+
+msg = '''Tool to generate CCCma variable tables, which map between requested variables (specified by project CMOR tables) and CCCma model output.
+
+EXAMPLES:
+  ./create_cccma_tables.py -p CMIP6 -t Amon day Omon -s CanESM5
+  ./create_cccma_tables.py -ui create_cccma_tables.json -c
+'''
+parser = argparse.ArgumentParser(description=msg, formatter_class=argparse.RawDescriptionHelpFormatter)
+parser.add_argument('-ui', '--user_input', type=str, default=user_input, help=\
+                    f'Path to file with input parameters. Example file: tools/{user_input} (copy this file to a working dir and edit). Command-line options (if given) will override these parameters. Note, some optional input parameters can only be set via this file (see example file).')
+parser.add_argument('-p', '--project', type=str, help=\
+                    'Project name (required), used to identify CMOR tables that specify the characteristics of converted variables. Example: \'CMIP6\'')
+parser.add_argument('-s', '--source_id', type=str, help=\
+                    'Model name (required) for which CCCma tables will be created. Example: \'CanESM5\'')
+parser.add_argument('-t', '--cmor_tables', nargs='+', type=str, help=\
+                    'Whitespace-separated list of tables to create. Examples: \'Amon\', \'SImon Omon\'. If not given, CCCma tables corresponding to all project CMOR tables are created. Optionally can specify in user input file (-ui option) subsets of variables by table, otherwise all variables in a table are included.')
+parser.add_argument('-c', '--clobber', default=False, action='store_true', help=\
+                    'Automatically replace any existing CCCma tables files (otherwise user is given option to either replace existing files or abort).')
+parser.add_argument('-pt', '--previous_cccma_tables', type=str, help=\
+                    'To propagate info from an old set of CCCma tables into the new ones, give path here to the tables')
+cmd_line_args = parser.parse_args()
+
+warn_about_overwrite = not cmd_line_args.clobber  # warn if we're about to overwrite existing CCCma tables
+
+# Get input argument values. Sources of this info (ordered by which takes precedence):
+# 1. defaults
+# 2. user input file (if it exists)
+# 3. command-line input (if given)
+args = { # default values (None ==> no default, user must specify a value)
+    'project' : None,
+    'source_id' : None,
+    'cmor_tables' : ['*'], # default: use all tables
+    'cmor_vars' : {}, # provides the option to include only a subset of variables, otherwise all variables are included
+    'previous_cccma_tables' : None,
+    'previous_cccma_tables_filename_template' : '{project}_{cmor_table}.json',
+}
+get_args = list(args.keys())
+# Get values from user input file
+if os.path.exists(user_input):
+    with open(user_input, 'r') as f:
+        args.update({k:v for k,v in json.load(f).items() if k in get_args})
+        print('\nUser input loaded from {} (edit this file or override with command-line options)'.format(user_input))
+# Get command-line input
+args.update({k:v for k,v in cmd_line_args.__dict__.items() if v and k in get_args})
+
+# Create parameters as local variables
+locals().update(args)
+del args, cmd_line_args
+
+assert project, 'project is required, found: {}'.format(project)
+assert source_id, 'source_id is required, found: {}'.format(source_id)
+
+###############################################################################
+# Setup
+
+# Specify json file that defines CCCma table parameters and their default values.
+# Note:
+# - all parameters to be included in the output must have a default value set in defaults json file.
+# - the order of parameters in the json file defines the order in which they'll appear in the CCCma table output file
+# - parameters only need to be included in the output file if their values differ from the defaults
+#   (this helps keep the CCCma tables concise, hence more easily readable)
+# - if cccma_table_defaults is changed then it should be updated in table_utils.py as well
+cccma_table_defaults = 'cccma_table_defaults_{project}.json'.format(project=project)
+
+paths = {
+    'ncconv' : '..',  # path to ncconv repo (this is the dir ncconv was cloned into)
+}
+
+paths['project'] = os.path.join(paths['ncconv'], 'projects', project)
+
+# Path to the project's official CMOR tables
+paths['cmor_tables'] = os.path.join(paths['project'], 'cmor-tables')
+
+# Get default variable parameters for CCCma tables
+paths['cccma_tables'] = os.path.join(paths['project'], 'cccma-tables', source_id)
+
+# Specify the naming conventions for the table json files
+filename_template = {
+    'cmor_tables' : '{project}_{cmor_table}.json',
+
+    'cccma_tables' : '{project}-CCCma_{cmor_table}.json',
+    # This naming convention for 'cccma_tables' copies Dave's naming convention in the branch
+    # he developed for CCMI-2022 conversions:
+    #   https://gitlab.science.gc.ca/rdp001/ncconv/commit/bf2ccb58d7cf1bb95dd3bb7356e792cbb5719f71
+}
+
+def ask_user(msg):
+    print(msg)
+    response = input('("y" or Enter for yes, any other key to abort)  ')
+    if response.lower() not in ['y', '']:
+        sys.exit()
+
+if previous_cccma_tables:
+    # Option to bring in info from previously defined CCCma tables.
+    # Use this option to clean up CCCma tables without losing essential info from the previous version.
+    # Or, to start with a completely clean slate in defining CCCma tables, don't use this option.
+    params = {'project' : project, 'source_id' : source_id}
+    paths['previous_cccma_tables'] = previous_cccma_tables.format(**params)
+    filename_template['previous_cccma_tables'] = previous_cccma_tables_filename_template
+    del previous_cccma_tables, previous_cccma_tables_filename_template, params
+
+    propagate_previous_cccma_tables = os.path.exists(paths['previous_cccma_tables'])
+    if propagate_previous_cccma_tables:
+        print('\nInformation will be propagated from previous CCCma tables in ' + paths['previous_cccma_tables'])
+    else:
+        ask_user('\nPath {path} for previous CCCma tables not found, continue?'.format(path=paths['previous_cccma_tables']))
+else:
+    propagate_previous_cccma_tables = False
+
+# Get default values of CCCma table parameters
+filepath = os.path.join(paths['project'], cccma_table_defaults)
+with open(filepath, 'r') as f:
+    cccma_var_defaults = json.load(f, object_pairs_hook=OrderedDict)
+    cccma_var_defaults.pop('_comment')
+
+exclude_default_values = True  # don't include a parameter if its value matches the default value for the project
+
+# Specify parameters that must appear for each variable in the CCCma tables, even if no value is set for them
+# (purpose is to make it obvious to user that they need to be set for the variable to be converted)
+required_parameters = [
+    "CCCma TS var name",
+    "CCCma diag file",
+]
+
+
+###############################################################################
+# Validate list of project's CMOR tables 
+if len(cmor_tables) == 1 and cmor_tables[0] == '*':
+    # Get list of all tables in the project
+    params = {'project' : project}
+    CV_filepath = os.path.join(paths['cmor_tables'], '{project}_CV.json'.format(**params))
+    if os.path.exists(CV_filepath):
+        # Get list of tables from CV file
+        with open(CV_filepath) as f:
+            cmor_tables = json.load(f)['CV']['table_id']
+    else:
+        # Look at all files in the CMOR tables dir to determine which ones are variable tables
+        ld = os.listdir(paths['cmor_tables'])
+        cmor_tables = []
+        for filename in ld:
+            filepath = os.path.join(paths['cmor_tables'], filename)
+            with open(filepath) as f:
+                d = json.load(f)
+                # Check if this file contains variables (there are other files in the dir, e.g. {project}_CV.json)
+                if 'variable_entry' in d:
+                    cmor_table = d['Header']['table_id'].split()[-1]
+                    params.update({'cmor_table' : cmor_table})
+                    # Check that the extracted table name (cmor_table) is consistent with the expected CMOR table filename
+                    if filename != filename_template['cmor_tables'].format(**params):
+                        raise Exception('CMOR table name {cmor_table} inconsistent with filename: '.format(**params) + filename)
+                    if cmor_table in ['grids']:
+                        # Known exceptions (file is not a variables table)
+                        continue
+                    cmor_tables.append(cmor_table)
+                del d
+    cmor_tables = sorted(set(cmor_tables), key=str.lower)
+else:
+    # If list of CMOR tables was provided by user, check that desired project tables exist
+    not_found = []
+    cmor_tables = sorted(set(cmor_tables), key=str.lower)
+    for cmor_table in list(cmor_tables):
+        params = {'project' : project, 'cmor_table' : cmor_table}
+        filename = filename_template['cmor_tables'].format(**params)
+        if not os.path.exists(os.path.join(paths['cmor_tables'], filename)):
+            not_found.append(cmor_table)
+            cmor_tables.remove(cmor_table)
+    if len(not_found) > 0:
+        print('\nSkipping CMOR tables that were not found:')
+        for cmor_table in not_found:
+            print('  ' + cmor_table)
+
+# Check if previous CCCma tables exist
+output_filepath = {}
+file_exists = []
+for cmor_table in cmor_tables:
+    params = {'project' : project, 'cmor_table' : cmor_table}
+    filename = filename_template['cccma_tables'].format(**params)
+    output_filepath[cmor_table] = os.path.join(paths['cccma_tables'], filename)
+    if os.path.exists(output_filepath[cmor_table]):
+        file_exists.append(output_filepath[cmor_table])
+if warn_about_overwrite and len(file_exists) > 0:
+    print('\nThe following CCCma tables already exist:')
+    for s in file_exists:
+        print(s)
+    ask_user('Overwrite them?')
+
+# Loop over official CMOR tables
+for cmor_table in cmor_tables:
+    print('\nGenerating {} CCCma table: {}'.format(project, cmor_table))
+    params = {'project' : project, 'cmor_table' : cmor_table}
+
+    # Get CMOR variable names from the project's official CMOR table json file.
+    # These are the variable names that are valid within that project (e.g., in CMIP6, 'pr' is precipitation).
+    # They are the variable names used by the project's data request.
+    filename = filename_template['cmor_tables'].format(**params)  # example: CMIP6_Amon.json
+    filepath = os.path.join(paths['cmor_tables'], filename)
+    with open(filepath, 'r') as f:
+        d = json.load(f)
+    cmor_var_info = d['variable_entry']  # dictionary containing the metadata for all CMOR variables in this table
+    print('Loaded official table {} containing {} variables'.format(filepath, len(cmor_var_info)))
+    del d
+    if cmor_table in cmor_vars:
+        # Use only a subset of the available variables
+        use_vars = cmor_vars[cmor_table]
+    else:
+        # Use all available variables in the CMOR table
+        use_vars = list(cmor_var_info.keys())
+    use_vars.sort(key=str.lower) # ensure variables in CCCma table json file will appear in alphabetical order
+
+    cccma_table_previous = {}
+    if propagate_previous_cccma_tables:
+        # Get info from previously defined CCCma tables
+        filename = filename_template['previous_cccma_tables'].format(**params)
+        filepath = os.path.join(paths['previous_cccma_tables'], filename)
+        if os.path.exists(filepath):
+            with open(filepath, 'r') as f:
+                cccma_table_previous = json.load(f)
+            cccma_table_previous.pop('_metadata_')
+            print('Loaded previous CCCma table {} containing {} variables'.format(filepath, len(cccma_table_previous)))
+        else:
+            print('WARNING: no previous CCCma table info found for table ' + cmor_table)
+
+    # Initialize CCCma table
+    cccma_table = OrderedDict([
+        ('_metadata_', OrderedDict([
+            ('project', project),
+            ('CMOR table', cmor_table),
+        ])),
+    ])
+
+    # Loop over variables in the table.
+    # This could be all variables or a subset (determined above, where use_vars is set)
+    for cmor_var in use_vars:
+        assert cmor_var in cmor_var_info, 'Variable {} not found in CMOR table {}'.format(cmor_var, cmor_table)
+        
+        # Set defaults
+        cccma_table[cmor_var] = OrderedDict(cccma_var_defaults)
+
+        if len(cccma_table_previous) > 0:
+            # Import all info from the previous version of the CCCma tables.
+            # Note, it's possible that a previous version could include info from the official CMOR tables.
+            # We don't want that info in a CCCma table, and it will be filtered out below.
+            if cmor_var in cccma_table_previous:
+                cccma_table[cmor_var].update(cccma_table_previous[cmor_var])
+
+            warn_about_mismatch = False
+            if warn_about_mismatch:
+                # Check to see if there are any parameters that don't match between the CCCma tables and official CMOR tables.
+                # This is just for curiosity. We're excluding these parameters so it doesn't matter if there's a mismatch.
+                for p in cccma_table[cmor_var]:
+                    if p in cmor_var_info[cmor_var]:
+                        if cccma_table[cmor_var][p] != cmor_var_info[cmor_var][p]:
+                            print('Warning for {}_{}: previous CCCma table has incorrect {}'.format(cmor_var, cmor_table, p))
+
+        # Filter out any info present in these tables that should come from the official CMOR tables (data request).
+        # This is not optional! It prevents redundant info from going into the CCCma tables. 
+        # And it ensures the correct provenance of info that comes from the CMOR tables.
+        # cccma_table[cmor_var] = {p : v for p,v in cccma_table[cmor_var].items() if p not in cmor_var_info[cmor_var]}
+        for p in list(cccma_table[cmor_var].keys()):
+            if p in cmor_var_info[cmor_var]:
+                cccma_table[cmor_var].pop(p)
+
+        if exclude_default_values:
+            # Exclude any parameters whose values are the same as their default values.
+            # There would be no harm in keeping these in, but they clutter up the tables.
+            exclude = []
+            for p in cccma_table[cmor_var]:
+                if p in required_parameters:
+                    continue
+                # Check if this parameter has a default value
+                if p in cccma_var_defaults:
+                    # If the parameter is in the defaults, check if the value is the same as the default value
+                    if cccma_table[cmor_var][p] == cccma_var_defaults[p]:
+                        # Parameter value matches the default value, so there's no reason to keep it
+                        exclude.append(p)
+            for p in list(cccma_table[cmor_var].keys()):
+                if p in exclude:
+                    cccma_table[cmor_var].pop(p)
+
+        # Finally, ensure that every parameter in the output had a default value specified.
+        # This is a guard against unknown parameters mysteriously appearing in the output by accident.
+        # Since we may be importing info from previously defined tables, this is a safety check.
+        # It ensures that the defaults file determines the set of allowed parameters.
+        for p in list(cccma_table[cmor_var].keys()):
+            if p not in cccma_var_defaults:
+                cccma_table[cmor_var].pop(p)
+
+    with open(output_filepath[cmor_table], 'w') as f:
+        json.dump(cccma_table, f, indent=2)
+
+    print('Wrote {} for {} variables'.format(output_filepath[cmor_table], len(use_vars)))

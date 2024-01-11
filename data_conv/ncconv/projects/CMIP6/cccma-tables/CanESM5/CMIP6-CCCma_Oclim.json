@@ -1,0 +1,262 @@
+{
+  "_metadata_": {
+    "project": "CMIP6",
+    "CMOR table": "Oclim"
+  },
+  "difmxybo": {
+    "CCCma TS var name": " ",
+    "CCCma diag file": null,
+    "CCCma optional deck": " ",
+    "CCCma units": " ",
+    "CCCma hist file": " N/A  for orca1 ",
+    "CCCma comment": " ",
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "difmxybo2d": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "difmxylo": {
+    "CCCma TS var name": " ",
+    "CCCma diag file": null,
+    "CCCma optional deck": " ",
+    "CCCma units": " ",
+    "CCCma hist file": " ",
+    "CCCma comment": " ",
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "difmxylo2d": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "diftrbbo": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "diftrbbo2d": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "diftrblo": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "diftrblo2d": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "diftrebo": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "diftrebo2d": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "diftrelo": {
+    "CCCma TS var name": " ",
+    "CCCma diag file": null,
+    "CCCma optional deck": " ",
+    "CCCma units": " ",
+    "CCCma hist file": " ",
+    "CCCma comment": " see ln_traldf_iso? ",
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "diftrelo2d": {
+    "CCCma TS var name": "soleahtw",
+    "CCCma diag file": "1m_grid_w",
+    "CCCma units": "m2 s-1",
+    "CCCma hist file": "1m_grid_w",
+    "CCCma check": "DY",
+    "CCCma NetCDF comment": "Do not change in time.",
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "diftrxybo": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "diftrxybo2d": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "diftrxylo": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "diftrxylo2d": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "difvho": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma optional deck": " ",
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), GeoMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,GeoMIP:3,RFMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,CMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (VIACSAB:2,FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "difvmbo": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "difvmfdo": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "difvmo": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), GeoMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,GeoMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "difvmto": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "difvso": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma optional deck": " ",
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), GeoMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,GeoMIP:3,RFMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,CMIP:3,GeoMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (VIACSAB:2,FAFMIP:3,GeoMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "difvtrbo": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2,2)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (VIACSAB:2,FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "difvtrto": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1,2,2,2,2,2)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,VIACSAB:2,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,VIACSAB:2,VIACSAB:2,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (VIACSAB:2,FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "dispkevfo": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "dispkexyfo": {
+    "CCCma TS var name": " ",
+    "CCCma diag file": null,
+    "CCCma optional deck": " ",
+    "CCCma units": " ",
+    "CCCma hist file": " ",
+    "CCCma comment": " ",
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "dispkexyfo2d": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "tnkebto": {
+    "CCCma TS var name": " ",
+    "CCCma diag file": null,
+    "CCCma optional deck": " ",
+    "CCCma units": " ",
+    "CCCma hist file": " ",
+    "CCCma comment": " ",
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "tnkebto2d": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "tnpeo": {
+    "CCCma TS var name": " ",
+    "CCCma diag file": null,
+    "CCCma optional deck": " ",
+    "CCCma units": " ",
+    "CCCma hist file": " ",
+    "CCCma comment": " ",
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1,1)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (VIACSAB:1,FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "tnpeot": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "tnpeotb": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "MIPs (requesting)": "  CMIP(3), FAFMIP(3,3,3), HighResMIP(3,3), LUMIP(3), RFMIP(3,3,3,3), VIACSAB(1,1)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:3,RFMIP:3), amip (VIACSAB:1), 1pctCO2 (FAFMIP:3,RFMIP:3), historical (VIACSAB:1,CMIP:3,HighResMIP:3,LUMIP:3,RFMIP:3), piControl (FAFMIP:3,HighResMIP:3,RFMIP:3)"
+  },
+  "zfullo": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "Provide??? DY",
+    "MIPs (requesting)": "  CMIP(1), FAFMIP(1,1,1), HighResMIP(1,1), LUMIP(1), RFMIP(1,1,1,1), VIACSAB(1,1,1)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:1,RFMIP:1), amip (VIACSAB:1), 1pctCO2 (FAFMIP:1,RFMIP:1,VIACSAB:1), historical (CMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1,VIACSAB:1), piControl (FAFMIP:1,HighResMIP:1,RFMIP:1)"
+  },
+  "zhalfo": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "Provide??? DY",
+    "MIPs (requesting)": "  CMIP(1), FAFMIP(1,1,1), HighResMIP(1,1), LUMIP(1), RFMIP(1,1,1,1)",
+    "experiments": "  abrupt-4xCO2 (FAFMIP:1,RFMIP:1), 1pctCO2 (FAFMIP:1,RFMIP:1), historical (CMIP:1,HighResMIP:1,LUMIP:1,RFMIP:1), piControl (FAFMIP:1,HighResMIP:1,RFMIP:1)"
+  }
+}
