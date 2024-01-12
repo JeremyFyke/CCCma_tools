@@ -8,9 +8,10 @@ import getpass
 import json
 import sys
 import os
+import glob
 from collections import OrderedDict
 
-def add_vartab_entries(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Tables", source_id="CanESM5"):
+def add_vartab_entries(varfile, cccmatabdir, cmortabdir="project/CMIP6/cmor-tables", source_id="CanESM5"):
     """Take in the variable information from the specified vartab, and add it to the relevant cccma variable 
        tables, along with the cmor variable table
        
@@ -22,7 +23,7 @@ def add_vartab_entries(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Table
                 (required) the path to the CCCma variable table directory, with subdirectories
                             for each supported source ID
             cmortabdir : string
-                (optional) the path to the cmor table directory. Defaults to "cmip6-cmor-tables/Tables"
+                (optional) the path to the cmor table directory. Defaults to "project/CMIP6/cmor-tables"
             source_id : string
                 (optional) specifies what set of cccma variable tables to modify. Defaults to "CanESM5"
     """
@@ -118,12 +119,8 @@ def add_vartab_entries(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Table
         cccma_var_entry['CMOR Name'] = var
 
         # open the cccma/cmor variable tables
-        cccma_vartab_file = os.path.join(source_vartab_dir,"CMIP6_{}.json".format(CMOR_table))
-        cmor_vartab_file  = os.path.join(cmortabdir,"CMIP6_{}.json".format(CMOR_table))
-        if not os.path.isfile(cccma_vartab_file):
-            raise Exception("unable to find {}!".format(cccma_vartab_file))
-        if not os.path.isfile(cmor_vartab_file):
-            raise Exception("unable to find {}!".format(cmor_vartab_file))
+        cccma_vartab_file = get_table_path(source_vartab_dir, "{}.json".format(CMOR_table))
+        cmor_vartab_file  = get_table_path(cmortabdir, "{}.json".format(CMOR_table))
         with open(cccma_vartab_file,'r') as f:
             cccma_vartab = json.load(f,object_pairs_hook=OrderedDict)
         with open(cmor_vartab_file,'r') as f:
@@ -139,6 +136,18 @@ def add_vartab_entries(varfile, cccmatabdir, cmortabdir="cmip6-cmor-tables/Table
             json.dump(cccma_vartab,f,indent=2,separators=(', ',': '))
         with open(cmor_vartab_file,'w') as f:
             json.dump(cmor_vartab,f,indent=4,separators=(', ',': '))
+
+def get_table_path(table_dir, suffix):
+    """
+        Within the given table directory, find a file with the matching suffix,
+        throwing an error if exactly one file isn't found.
+    """
+    matching_files = glob.glob("{}/*{}".format(table_dir,suffix))
+    if len(matching_files) == 0 :
+        raise Exception("Failed to find ANY files in {} ending with {}!".format(table_dir, suffix))
+    elif len(matching_files) > 1 :
+        raise Exception("Found more than one file ending in {} in {}!".format(suffix, table_dir))
+    return matching_files[0]
 
 def add_CV_entries(field_type, source_file, cv_file="cmip6-cmor-tables/Tables/CMIP6_CV.json"):
     """Takes in the provided json file and attempts to add the contained entries into
@@ -384,9 +393,9 @@ if __name__ == "__main__":
                                 help="Add Institution IDs from the given file")
     # (optional) path to CV
     add2cv_parser.add_argument("--CV", metavar="CV FILE", type=str, dest="cv_file", 
-                                default="cmip6-cmor-tables/Tables/CMIP6_CV.json",
+                                default="projects/CMIP6/cmor-tables/CMIP6_CV.json",
                                 help=("File containing the controlled vocabulary. ")+
-                                     ("defaults to cmip6-cmor-tables/Tables/CMIP6_CV.json"))
+                                     ("defaults to projects/CMIP6/cmor-tables/CMIP6_CV.json"))
 
     #--------------------------
     # Copy CV entry subcommand
@@ -413,9 +422,8 @@ if __name__ == "__main__":
                                 help="Copy Institution ID")
     # (optional) path to CV
     cpCVent_parser.add_argument("--CV", metavar="CV FILE", type=str, dest="cv_file", 
-                                default="cmip6-cmor-tables/Tables/CMIP6_CV.json",
                                 help=("File containing the controlled vocabulary. ")+
-                                     ("defaults to cmip6-cmor-tables/Tables/CMIP6_CV.json"))
+                                     ("defaults to projects/CMIP6/cmor-tables/CMIP6_CV.json"))
 
     #----------------------------------
     # Add to variable tables subcommand
@@ -431,8 +439,8 @@ if __name__ == "__main__":
 
     # optional args that define where the CMOR/CCCma tables are contained
     add2vartabs_parser.add_argument("-C", "--cmortabdir", metavar="CMOR TAB DIR", type=str, dest="cmortabdir",
-                                default="cmip6-cmor-tables/Tables", 
-                                help="path to the cmor table directory. Defaults to 'cmip6-cmor-tables/Tables'")
+                                default="projects/CMIP6/cmor-tables", 
+                                help="path to the cmor table directory. Defaults to 'projects/CMIP6/cmor-tables'")
     add2vartabs_parser.add_argument("-c", "--cccmatabdir", metavar="CCCMA TAB DIR", type=str, dest="cccmatabdir", required=True,
                                 help="path to the cccma table directory")
 
@@ -451,9 +459,9 @@ if __name__ == "__main__":
                                     help="If given, the desired experiment_id to apply the activity_id to. If not given, applies to all experiments")
     # (optional) path to CV
     propagate_actv_id_parser.add_argument("--CV", metavar="CV_FILE", type=str, dest="cv_file", 
-                                default="cmip6-cmor-tables/Tables/CMIP6_CV.json",
+                                default="projects/CMIP6/cmor-tables/CMIP6_CV.json",
                                 help=("File containing the controlled vocabulary. ")+
-                                     ("Defaults to cmip6-cmor-tables/Tables/CMIP6_CV.json"))
+                                     ("defaults to projects/CMIP6/cmor-tables/CMIP6_CV.json"))
 
     #-----------------------------------------------
     # Alter license required pattern in the CV file
@@ -466,9 +474,9 @@ if __name__ == "__main__":
 
     # (optional) path to CV
     set_license_req_parser.add_argument("--CV", metavar="CV_FILE", type=str, dest="cv_file", 
-                                default="cmip6-cmor-tables/Tables/CMIP6_CV.json",
+                                default="projects/CMIP6/cmor-tables/CMIP6_CV.json",
                                 help=("File containing the controlled vocabulary. ")+
-                                     ("Defaults to cmip6-cmor-tables/Tables/CMIP6_CV.json"))
+                                     ("defaults to projects/CMIP6/cmor-tables/CMIP6_CV.json"))
 
     #=================
     # ingest arguments
