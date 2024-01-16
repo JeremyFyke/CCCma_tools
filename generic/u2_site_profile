@@ -6,7 +6,8 @@ export CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd102/canesm_runs/v5.1.5-0.0.3/Can
 export CCCMA_CONDA_PATH=/home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0/bin
 export PYCMOR_DEPS="/home/scrd102/canesm_libs/pycmor_deps"
 export RUN_TEMP_FILES_STORAGE_DIR="/home/ords/crd/ccrn/$(whoami)/canesm_runs"
-export CANESM_ESMF_INSTALL_DIR=/home/scrd102/cccma_libs/esmf/ESMF_8_1_1
+export CANESM_ESMF_INSTALL_DIR=/home/scrd102/cccma_libs/esmf/ESMF_8_1_1         # used in CanCPL compilation
+export CANESM_UDUNITS_INSTALL_DIR=/home/scrd102/cccma_libs/udunits-1.12.11      # used in nc2ccc compilation
 export CCC_TMPFSDIR=${PBSTMPFSDIR}
 
 # setup ORDENV environment
