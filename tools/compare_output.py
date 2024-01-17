@@ -1,63 +1,33 @@
 #!/usr/bin/env python
 '''
 Compare different versions of netcdf files.
-Can be used to check for changes in netcdf files when modifying pycmor.
+Versions are identified using the version string (at end of the CMIP6 dir path).
+
+User identifies files to be compared by setting parameters in an input file, compare_output.json.
+An example of this input file is in tools/.
+Copy this file to a working dir and edit as needed.
+
+The script will loop over tables.
+Use cmor_vars arg to restrict the check to subsets of variables within each table.
+
+This tool is useful to check for changes in netcdf files when modifying pycmor.
 When doing offline conversions, run it in the working dir after the conversion, e.g.
   ./callcp.sh
   ./compare_output.py
-
-Diffs the ncdump of two or more netcdf files.
-Can display the diff selectively, allowing to filter out metadata parameters that have
+It simply diffs the ncdump of two or more netcdf files, up to a specified number of lines.
+It can display the diff selectively, and filter out metadata parameters that have
 uninteresting differences (e.g. creation_date, history, ...).
 '''
-
+###############################################################################
 import os
 import subprocess
 import datetime
 import re
 import json
+###############################################################################
 
 display_diff = 'whole diff'
 display_diff = 'selective diff'
-
-
-versions = []
-use_ver = 'version13'
-version='{}_vtabdir'.format(use_ver)
-versions.append(version)
-version='{}_project'.format(use_ver)
-versions.append(version)
-del use_ver
-
-versions = []
-versions.append('version12_project')
-versions.append('version13_project')
-# versions.append('version11_vtabdir')
-# versions.append('version12_vtabdir')
-
-
-
-
-version_ref = versions[0]  # this defines the reference version, to which other versions will be compared
-
-
-# Specify CMOR tables and variables for which netcdf files will be compared
-# cmor_vars provides the option to include only a subset of variables, otherwise all variables are included
-cmor_tables = ['EdayZ']
-cmor_tables = ['EmonZ']
-cmor_tables = ['AERmonZ']
-cmor_tables = ['AERmon']
-cmor_tables = ['day']
-cmor_tables = ['Amon']
-
-# cmor_tables = ['day', 'EdayZ']
-cmor_vars = {
-    # 'Amon' : ['pr', 'tas', 'tasmax', 'tasmin', 'psl', 'uas', 'vas'],
-    'Amon' : ['tas', 'pr'],
-    # 'EdayZ' : ['epfz', 'epfy'],
-    'Amon' : ['tas'],
-}
-
 
 ext = 'nc'  # comparison will be done on filenames with this extension
 
@@ -67,8 +37,13 @@ path0 = 'output'
 
 write_diffs_to_file = True
 
-# default parameter values for all datasets
-base = {'mip_era' : 'CMIP6', 
+# This path_template assumes CMIP6, but this should be project-specific - fix later!
+path_template = '{mip_era}/{activity_drs}/{institution_id}/{source_id}/{experiment_id}/{member_id}/{table_id}/{variable_id}/{grid_label}/{version}'
+
+# Default parameter values for all datasets 
+# (will be overridden by any values specified in the input file)
+base = {   # these are CMIP6-specific parameters, instead should set by project (from path_template?) - fix later!
+        'mip_era' : 'CMIP6', 
         'institution_id' : 'CCCma', 'source_id' : 'CanESM5',
         'grid_label' : 'gn', 'version' : 'v20190429',
         'table_id' : 'day', 'variable_id' : 'zg',
@@ -77,7 +52,23 @@ base = {'mip_era' : 'CMIP6',
         'member_id' : 'r1i1p1f1', 
        }
 
+# Get input from user file
+user_input = 'compare_output.json'
+with open(user_input, 'r') as f:
+    args = json.load(f)
+
+versions = args['versions']
+cmor_tables = args['cmor_tables']
+cmor_vars = {}
+if 'cmor_vars' in args:
+    cmor_vars = args['cmor_vars']
+for k in base:
+    if k in args:
+        base[k] = args[k]
+
 ###############################################################################
+version_ref = versions[0]  # this defines the reference version, to which other versions will be compared
+
 # Get info from CMOR tables
 paths = {
     'ncconv' : '..'  # path to ncconv repo (this is the dir ncconv was cloned into)
@@ -121,8 +112,6 @@ for cmor_table in cmor_tables:
 
 
 ###############################################################################
-
-path_template = '{mip_era}/{activity_drs}/{institution_id}/{source_id}/{experiment_id}/{member_id}/{table_id}/{variable_id}/{grid_label}/{version}'
 
 tmp_dir = './tmp_compare'
 if not os.path.exists(tmp_dir): os.makedirs(tmp_dir)

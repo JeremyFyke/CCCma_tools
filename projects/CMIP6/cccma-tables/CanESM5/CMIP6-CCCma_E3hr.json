@@ -1,8 +1,4 @@
 {
-  "_metadata_": {
-    "project": "CMIP6",
-    "CMOR table": "E3hr"
-  },
   "clivi": {
     "CCCma TS var name": "CICT",
     "CCCma diag file": "3h",

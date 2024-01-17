@@ -1,8 +1,4 @@
 {
-  "_metadata_": {
-    "project": "CMIP6",
-    "CMOR table": "SIday"
-  },
   "siconc": {
     "CCCma TS var name": " siconc ",
     "CCCma diag file": "1d_icemod",

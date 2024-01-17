@@ -1,8 +1,4 @@
 {
-  "_metadata_": {
-    "project": "CMIP6",
-    "CMOR table": "Amon"
-  },
   "ccb": {
     "CCCma TS var name": "TBCD TCDCB",
     "CCCma diag file": "gp",

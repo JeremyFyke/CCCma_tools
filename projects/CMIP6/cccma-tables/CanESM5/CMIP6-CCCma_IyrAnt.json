@@ -1,8 +1,4 @@
 {
-  "_metadata_": {
-    "project": "CMIP6",
-    "CMOR table": "IyrAnt"
-  },
   "acabf": {
     "CCCma TS var name": "",
     "CCCma diag file": ""

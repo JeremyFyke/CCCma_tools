@@ -1,8 +1,4 @@
 {
-  "_metadata_": {
-    "project": "CMIP6",
-    "CMOR table": "E3hrPt"
-  },
   "aerasymbnd": {
     "CCCma TS var name": null,
     "CCCma diag file": null,

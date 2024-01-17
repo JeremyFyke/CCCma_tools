@@ -1,8 +1,4 @@
 {
-  "_metadata_": {
-    "project": "CMIP6",
-    "CMOR table": "Ofx"
-  },
   "areacello": {
     "CCCma TS var name": "areacello ",
     "CCCma diag file": "1y_grid_t",
