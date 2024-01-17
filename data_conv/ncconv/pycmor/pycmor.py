@@ -86,11 +86,11 @@ print("Beginning conversions on {}".format(" ".join(ctable_list)))
 for tab in ctable_list:
     print("Processing CMOR table: {}".format(tab))
     try: 
-        tu.convert_table(runid=args.runid, cmor_table=tab, chunk=args.chunk, cmorvars=cvars_list, model_hash=model_hash, 
+        tu.convert_table(runid=args.runid, cmor_table=tab, project=args.project, chunk=args.chunk, cmorvars=cvars_list, model_hash=model_hash, 
                             nemo_mesh_mask_file= args.nemo_mesh_file, use_cmorvar_logfile=args.use_cmorvar_logs, 
                             check_deltas=args.check_deltas, test_compliance=args.test_compliance, production=args.prod,
                             outpath=args.outpath, default_version=args.default_version, new_version=args.new_version,
-                            no_exclusions=args.no_exclusions,exptable=args.exptable, project=args.project)
+                            no_exclusions=args.no_exclusions,exptable=args.exptable)
         print("Completed CMOR table: {}".format(tab))
     except Exception as exc:
         print("Exception occured when converting variable table {} \n Error output:".format(tab)) 

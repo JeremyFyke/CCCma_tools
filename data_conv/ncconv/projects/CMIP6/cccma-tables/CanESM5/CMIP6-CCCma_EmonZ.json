@@ -1,8 +1,4 @@
 {
-  "_metadata_": {
-    "project": "CMIP6",
-    "CMOR table": "EmonZ"
-  },
   "epfy": {
     "CCCma TS var name": "meridional_component_ep_flux",
     "CCCma diag file": "zp",

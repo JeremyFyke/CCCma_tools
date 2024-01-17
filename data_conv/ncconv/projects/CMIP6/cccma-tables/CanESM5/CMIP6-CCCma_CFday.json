@@ -1,8 +1,4 @@
 {
-  "_metadata_": {
-    "project": "CMIP6",
-    "CMOR table": "CFday"
-  },
   "albisccp": {
     "CCCma TS var name": "ICCA ICCF",
     "CCCma diag file": "dd",

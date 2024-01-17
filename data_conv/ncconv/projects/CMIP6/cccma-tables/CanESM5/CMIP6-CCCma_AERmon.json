@@ -1,8 +1,4 @@
 {
-  "_metadata_": {
-    "project": "CMIP6",
-    "CMOR table": "AERmon"
-  },
   "abs550aer": {
     "CCCma TS var name": "ABST",
     "CCCma diag file": "gp",

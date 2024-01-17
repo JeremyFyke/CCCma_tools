@@ -1,8 +1,4 @@
 {
-  "_metadata_": {
-    "project": "CMIP6",
-    "CMOR table": "Omon"
-  },
   "agessc": {
     "CCCma TS var name": " agessc ",
     "CCCma diag file": "1m_ptrc_t",

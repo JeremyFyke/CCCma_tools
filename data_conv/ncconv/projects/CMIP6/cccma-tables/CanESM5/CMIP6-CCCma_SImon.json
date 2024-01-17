@@ -1,8 +1,4 @@
 {
-  "_metadata_": {
-    "project": "CMIP6",
-    "CMOR table": "SImon"
-  },
   "sfdsi": {
     "CCCma TS var name": null,
     "CCCma diag file": null,

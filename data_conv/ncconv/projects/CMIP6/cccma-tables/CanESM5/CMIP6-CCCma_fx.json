@@ -1,8 +1,4 @@
 {
-  "_metadata_": {
-    "project": "CMIP6",
-    "CMOR table": "fx"
-  },
   "areacella": {
     "CCCma TS var name": "DATA_DESCRIPTION",
     "CCCma diag file": "gp",

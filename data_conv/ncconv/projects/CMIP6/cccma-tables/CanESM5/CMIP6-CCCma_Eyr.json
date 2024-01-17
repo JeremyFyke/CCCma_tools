@@ -1,8 +1,4 @@
 {
-  "_metadata_": {
-    "project": "CMIP6",
-    "CMOR table": "Eyr"
-  },
   "baresoilFrac": {
     "CCCma TS var name": "BRFR",
     "CCCma diag file": "tp",

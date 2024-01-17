@@ -74,6 +74,12 @@ def get_vartab(vtabdir, cmor_table, project, filename_template='CCCma-{project}_
     with open(table_pth) as jsf:
         table = json.load(jsf)
         print('Loaded json table: {}'.format(table_pth))
+    
+    if '_metadata_' in table:
+        # _metadata_ recorded which version of spreadsheet the CCCma table json file was derived from.
+        # Now that the json file is the primary info source, this isn't needed (and wasn't used by pycmor anyways).
+        table.pop('_metadata_')
+
     return table
 
 def set_cccma_table_defaults(tab_dat, cccma_table_defaults):
@@ -92,8 +98,6 @@ def set_cccma_table_defaults(tab_dat, cccma_table_defaults):
     with open(cccma_table_defaults, 'r') as f:
         cmorvar_defaults = json.load(f)
     for cmorvar in tab_dat:
-        if cmorvar in ["_metadata_"]:
-            continue
         for param in cmorvar_defaults:
             if param not in tab_dat[cmorvar]:
                 # If the parameter is not found in tab_dat[cmorvar], set it to the default value.
@@ -101,12 +105,14 @@ def set_cccma_table_defaults(tab_dat, cccma_table_defaults):
 
 def get_cmor_table_info(tab_dat, cmortables_dir, cmor_table, project):
     '''
-    Get any info from the official cmor tables that's needed in convert_table().
+    Get any info from the official cmor tables that's needed by pycmor.
     These parameter values are assigned to variables in tab_dat.
     If the parameter is already given, they will override it.
     '''
     get_params = []
     get_params.append('modeling_realm')  # tells convert_table() which module to use to convert data (amor or nmor)
+    get_params.append('dimensions')
+    get_params.append('units')
 
     cmor_table_file = '{}_{}.json'.format(project, cmor_table)
     filepath = os.path.join(cmortables_dir, cmor_table_file)
@@ -115,8 +121,6 @@ def get_cmor_table_info(tab_dat, cmortables_dir, cmor_table, project):
         print('Loaded CMOR table: {}'.format(filepath))
     print('Setting parameters from CMOR table: ' + ', '.join(get_params))
     for cmorvar in tab_dat:
-        if cmorvar in ["_metadata_"]:
-            continue
         assert cmorvar in cmor_table
         for p in get_params:
             tab_dat[cmorvar][p] = cmor_table[cmorvar][p]
@@ -134,9 +138,6 @@ def check_cccma_table(tab_dat):
         # Note, "CMOR Name" is redundant, since keys of tab_dat give the variables' cmor names. Remove later?
     ]
     for cmorvar in tab_dat:
-        if cmorvar in ["_metadata_"]:
-            # tab_dat["_metadata_"] contains general info about the table.
-            continue
         d = tab_dat[cmorvar]  # d = dict containing parameters for this variable
         for param in cmorvar_required:
             if param == "CMOR Name":
@@ -163,7 +164,7 @@ def mkclean_dir(dirpth):
     # make new dir
     os.makedirs(dirpth)
 
-def convert_table(runid, cmor_table, chunk, project=None, model_hash="Unknown", cmorvars=None, nemo_mesh_mask_file=None,
+def convert_table(runid, cmor_table, project, chunk, model_hash="Unknown", cmorvars=None, nemo_mesh_mask_file=None,
                     use_cmorvar_logfile=False, check_deltas=False, test_compliance=False, production=False, outpath='output', 
                     no_exclusions=False, default_version='version', new_version='updated_version',
                     retracted_basefile='cmip6_experiments/retracted_vars.json',retracted_addfiles=None,
@@ -185,7 +186,7 @@ def convert_table(runid, cmor_table, chunk, project=None, model_hash="Unknown", 
         runid : str
             the runid being converted
         cmor_table : str
-            the cmor table to process
+            the cmor table to process (depends also on the project)
         project : str
             path to project directory, which contain CMOR tables and CCCma tables.
         chunk : str
@@ -240,10 +241,6 @@ def convert_table(runid, cmor_table, chunk, project=None, model_hash="Unknown", 
     #=================
     # General Preamble
     #=================
-    if project is None:
-        err_text = 'project must be specified for netcdf conversion'
-        pycmor_logfile.write(err_text)
-        raise Exception(err_text)
     
     #-- define log dirs and files
     pycmor_logfile  = 'pycmor-driver-log_{}_{}.log'.format(runid,cmor_table)
@@ -449,10 +446,6 @@ def convert_table(runid, cmor_table, chunk, project=None, model_hash="Unknown", 
         head, tail = os.path.split(path)
         if head != cwd and not os.path.exists(tail):
             os.symlink(path, tail)
-
-    # -- remove _metadata_ row
-    if '_metadata_' in tab_dat:
-        tab_dat.pop('_metadata_')
 
     # -- if given, limit the table data to variables in cmorvars (that exist in this table),
     #       else consider entire table
