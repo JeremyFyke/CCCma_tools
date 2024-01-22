@@ -2755,12 +2755,14 @@ def agcm_to_cmor(
                         
                         d = {
                             'cmortable'     : cmortable,
+                            'cmortables_dir': cmortables_dir,
                             'cmorvar'       : cmorvar_ps,
                             'cccts'         : cccts_ps,
                             'chunk'         : chunk,
                             'user_f'        : user_f,
                             'production'    : production,
                             'one_field_per_input_file' : one_field_per_input_file,
+                            'project'       : project
                             }
                         d_var_ps, d_table_ps = load_ccc(**d)
                         dv_ps = d_var_ps[cccvar_ps]
