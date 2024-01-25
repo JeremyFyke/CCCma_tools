@@ -740,11 +740,9 @@ function config_coupler_nl_coupler_par(){
 
     # determine the ocean dimensions
     case $nemo_config in
-          *ORCA1_*) [ "$nemo_ln_use_jattr" == ".true." ] && 
-                  { nlon_o=360  ; nlat_o=291  ; nlon_i=360  ; nlat_i=291 ; } || 
+          *ORCA1_*) 
                   { nlon_o=360  ; nlat_o=333  ; nlon_i=360  ; nlat_i=333 ; } ;;
-        *_eORCA025_*) [ "$nemo_ln_use_jattr" == ".true." ] && 
-                  { nlon_o=1440 ; nlat_o=1020 ; nlon_i=1440 ; nlat_i=1020 ; } ||  
+        *_eORCA025_*)
                   { nlon_o=1440 ; nlat_o=1208 ; nlon_i=1440 ; nlat_i=1208 ; } ;;
     esac
 
