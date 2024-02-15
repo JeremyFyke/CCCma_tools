@@ -430,6 +430,7 @@ function config_nemo_namelist(){
     local sn_rcv_rnf
     local sn_rcv_cal
     local sn_rcv_co2    #                                     AAA
+    local sn_rcv_mslp
     local ln_closea
     local ln_use_jattr
     local ln_meshmask        # 0/1 (off/on) determines if nemo will create mesh file or not
@@ -454,6 +455,8 @@ function config_nemo_namelist(){
     local ln_rnf       # logical for runoff config           VVV
     local sn_rnf
     local sn_cnf       #                                     AAA
+    local ln_apr_dyn   # Atmospheric Pressure use in the ocean dynamics 
+    local sn_apr       #                                     AAA
     local ln_zdfiwm    # internal wave-driven mixing parameterization 
     local ln_zdftmx    # tidal mixing schem 
     local ln_leewmx    # lee wave mixing scheme
@@ -516,11 +519,12 @@ function config_nemo_namelist(){
         sn_rcv_taumod=$nemo_sn_rcv_taumod; sn_rcv_tau=$nemo_sn_rcv_tau;     sn_rcv_dqnsdt=$nemo_sn_rcv_dqnsdt
         sn_rcv_qsr=$nemo_sn_rcv_qsr;     sn_rcv_qns=$nemo_sn_rcv_qns;       sn_rcv_emp=$nemo_sn_rcv_emp
         sn_rcv_rnf=$nemo_sn_rcv_rnf;     sn_rcv_cal=$nemo_sn_rcv_cal;       sn_rcv_co2=$nemo_sn_rcv_co2
+        sn_rcv_mslp=$nemo_sn_rcv_mslp 
         mod_nl namelist_cfg ln_cpl \
             nn_cats_cpl sn_snd_temp sn_snd_alb  sn_snd_thick sn_snd_crt sn_snd_co2 \
             sn_snd_crtw sn_snd_ifrac sn_snd_wlev sn_snd_cond sn_snd_thick1 sn_snd_mpnd \
             sn_snd_sstfrz sn_snd_ttilyr sn_rcv_w10m sn_rcv_taumod sn_rcv_tau sn_rcv_dqnsdt \
-            sn_rcv_qsr sn_rcv_qns sn_rcv_emp sn_rcv_rnf sn_rcv_cal sn_rcv_co2 \
+            sn_rcv_qsr sn_rcv_qns sn_rcv_emp sn_rcv_rnf sn_rcv_cal sn_rcv_co2 sn_rcv_mslp \
             >> ${mod_nl_log_file} 2>&1
     elif [[ $nemo_forcing == "bulk" ]]; then
         ln_blk=.true.
@@ -528,8 +532,8 @@ function config_nemo_namelist(){
         sn_qsr=$nemo_sn_qsr;   sn_qlw=$nemo_sn_qlw 
         sn_tair=$nemo_sn_tair; sn_humi=$nemo_sn_humi 
         sn_prec=$nemo_sn_prec; sn_snow=$nemo_sn_snow 
-        sn_slp=$nemo_sn_slp 
-        mod_nl namelist_cfg ln_blk sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_slp >> ${mod_nl_log_file} 2>&1
+        sn_slp=$nemo_sn_slp  ; sn_apr=$nemo_sn_apr
+        mod_nl namelist_cfg ln_blk sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_slp sn_apr >> ${mod_nl_log_file} 2>&1
     fi
 
     if [[ $nemo_ln_rnf == "on" ]]; then
@@ -541,6 +545,13 @@ function config_nemo_namelist(){
       ln_rnf=".false."
       mod_nl namelist_cfg ln_rnf >> ${mod_nl_log_file} 2>&1
     fi 
+
+    if [[ $nemo_ln_apr_dyn == "on" ]]; then
+      ln_apr_dyn=".true."
+    else
+      ln_apr_dyn=".false."
+    fi 
+    mod_nl namelist_cfg ln_apr_dyn >> ${mod_nl_log_file} 2>&1
 
     if [[ $nemo_ln_zdftmx == "on" ]]; then
       ln_zdftmx=".true."
