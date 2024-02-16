@@ -731,6 +731,7 @@ function config_coupler_nl_coupler_par(){
     local tracer
     local zero_runoff_sent_to_ocean
     local use_routehandle_files
+    local cpl_river_route
 
     # match variable in coupler namelist
     env_runid=${RUNID}
@@ -750,6 +751,7 @@ function config_coupler_nl_coupler_par(){
     atm_forcing_from_file=${cancpl_atm_forcing_from_file}
     use_nemo=${cancpl_use_nemo}
     use_routehandle_files=${cancpl_use_routehandle_files}
+    cpl_river_route=${cancpl_river_route}
 
     # determine the ocean dimensions
     case $nemo_config in
@@ -781,6 +783,7 @@ function config_coupler_nl_coupler_par(){
                            _char_tracer                  \
                            nlon_i                        \
                            nlat_i                        \
+                           cpl_river_route               \
                            nlon_o                        \
                            nlat_o >> ${mod_nl_log_file} 2>&1
 }
