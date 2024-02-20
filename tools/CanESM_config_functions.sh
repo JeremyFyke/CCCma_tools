@@ -323,16 +323,37 @@ function config_nemo_namelist_pisces(){
     local ln_co2int
     ln_c14int=${nemo_ln_c14int:=.false.}
     ln_co2int=${nemo_ln_co2int:=.false.}
-    mod_nl namelist_pisces ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
+    mod_nl namelist_pisces_cfg ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
+}
+
+# CMOC placeholder
+function config_nemo_namelist_cmoc(){
+    echo "CMOC NAMELIST CONFIG NOT YET IMPLEMENTED"
+    # local ln_c14int
+    # local ln_co2int
+    # ln_c14int=${nemo_ln_c14int:=.false.}
+    # ln_co2int=${nemo_ln_co2int:=.false.}
+    # mod_nl namelist_pisces_cfg ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
+}
+
+# CanOE placeholder
+function config_nemo_namelist_canoe(){
+    echo "CANOE NAMELIST CONFIG NOT YET IMPLEMENTED"
+    # local ln_c14int
+    # local ln_co2int
+    # ln_c14int=${nemo_ln_c14int:=.false.}
+    # ln_co2int=${nemo_ln_co2int:=.false.}
+    # mod_nl namelist_pisces_cfg ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
 }
 
 function config_nemo_namelist_cfc(){
     local offset_cfc_year
     offset_cfc_year=${nemo_offset_cfc_year:=0}
-    mod_nl namelist_cfc offset_cfc_year >> ${mod_nl_log_file} 2>&1
+	mod_nl namelist_cfc_cfg offset_cfc_year >> ${mod_nl_log_file} 2>&1
 }
 
 function config_nemo_namelist_top(){
+    ## WARNING : ln_rsttr=always true when it is not the first_run_date (done in "update_nemo_counters")
     local ln_rsttr
     local cn_trcrst_in
     local cn_trcrst_out
@@ -345,7 +366,7 @@ function config_nemo_namelist_top(){
         # starting from restart
         ln_rsttr=.true.
     fi
-    mod_nl namelist_top ln_rsttr _char_cn_trcrst_in _char_cn_trcrst_out >> ${mod_nl_log_file} 2>&1
+    mod_nl namelist_top_cfg ln_rsttr _char_cn_trcrst_in _char_cn_trcrst_out >> ${mod_nl_log_file} 2>&1
 }
 
 function config_nemo_namelist_ice(){
@@ -353,106 +374,281 @@ function config_nemo_namelist_ice(){
     local cn_icerst_out
     cn_icerst_in=${nemo_cn_icerst_in:="restart_ice_in"}
     cn_icerst_out=${nemo_cn_icerst_out:="restart_ice"}
-    mod_nl namelist_ice _char_cn_icerst_in _char_cn_icerst_out >> ${mod_nl_log_file} 2>&1
+    mod_nl namelist_ice_cfg _char_cn_icerst_in  \
+                            _char_cn_icerst_out \
+                            >> ${mod_nl_log_file} 2>&1
 }
 
 function config_nemo_namelist(){
     local jpni          # number of domain decomps in 'i' direction
     local jpnj          # number of domain decomps in 'j' direction
-    local jpnij         # total number of nemo tiles (jpni*jpnj)
     local rn_rdt        # dynamics time step
     local cn_exp        # experiment identifier
-    local ln_rstart     # logical that tells Nemo if we are starting from rest or a restart
-    local nn_rstctl     # used to define what is read from the restart vs namelist
-    local cn_ocerst_in  # used to define the beginning portion of the input ocean restart name
-    local cn_ocerst_out # used to define a portion of the string used to name the output restart name
     local nn_print      # controls level of printing (used in combination with nn_print)
     local nn_istate     # output initial state (1) or not (0)
     local nn_ice        # defines what ice model ise used by nemo
     local nn_fsbc       # number of nemo time steps between calls to sbc
-    local nn_closea
-    local nn_msh        # 0/1 (off/on) determines if nemo will create mesh file or not
-    local nn_fwri
-    local ln_diaptr
-    local ln_diaznl
-    local ln_rnf        # logical for runoff config (seems linked with ln_rnf_emp)
-    local ln_rnf_emp
-    local ln_tsd_init   # logical to initialize ocean T & S with input data or not
+    local ln_cpl        # CanCPL coupler and its variables VVV
+    local nn_cats_cpl
+    local sn_snd_temp
+    local sn_snd_alb
+    local sn_snd_thick
+    local sn_snd_crt
+    local sn_snd_co2
+    local sn_snd_crtw
+    local sn_snd_ifrac
+    local sn_snd_wlev
+    local sn_snd_cond
+    local sn_snd_thick1
+    local sn_snd_mpnd
+    local sn_snd_sstfrz
+    local sn_snd_ttilyr
+    local sn_rcv_w10m
+    local sn_rcv_taumod
+    local sn_rcv_tau
+    local sn_rcv_dqnsdt
+    local sn_rcv_qsr
+    local sn_rcv_qns
+    local sn_rcv_emp
+    local sn_rcv_rnf
+    local sn_rcv_cal
+    local sn_rcv_co2    #                                     AAA
+    local sn_rcv_mslp
+    local ln_closea
+    local ln_use_jattr
+    local ln_meshmask        # 0/1 (off/on) determines if nemo will create mesh file or not
     local ln_ctl        # turns on/off additional diagnostic printing
-    local ln_dimgnn
-    local ln_mskland
-    local ln_clobber
+    local ln_rstart     # logical that tells Nemo if we are starting from rest or a restart
+    local nn_date0      # This is always equal to run_start_time
+    local sn_tem        # initial conditions files definitions
+    local sn_sal        # "     "   "   "       "   "   "
+    local cn_ocerst_in  # used to define the beginning portion of the input ocean restart name
+    local cn_ocerst_out # used to define a portion of the string used to name the output restart name
+    local ln_tsd_init   # logical to initialize ocean T & S with input data or not
+    local ln_blk        # blk nemo_forcing and its variables VVV
+    local sn_wndi
+    local sn_wndj
+    local sn_qsr
+    local sn_qlw
+    local sn_tair
+    local sn_humi
+    local sn_prec
+    local sn_snow
+    local sn_slp       #                                     AAA
+    local ln_rnf       # logical for runoff config           VVV
+    local sn_rnf
+    local sn_cnf       #                                     AAA
+    local ln_apr_dyn   # Atmospheric Pressure use in the ocean dynamics
+    local sn_apr       #                                     AAA
+    local ln_zdfiwm    # internal wave-driven mixing parameterization
+    local ln_zdftmx    # tidal mixing schem
+    local ln_leewmx    # lee wave mixing scheme
+    local nn_ahm_ijk_t # lateral diffusion on momentum (variations)
+    local ln_tradmp    # tracer: T & S newtonian damping
+    local nn_fwb       # FreshWater Budget method
+    local ln_ssr       # sea surface restoring
+    local nn_sssr      #  "    "       "     "
+    local sn_sss       #  "    "       "     "
+    local ln_trabbc    # Apply a geothermal heating at the ocean bottom
+    local ln_qsr_rgb   # RGB light penetration (Red-Green-Blue)
+    local ln_qsr_2bd   # 2BD light penetration (two bands)
+    local ln_qsr_bio   # bio-model light penetration
+    local nn_chldta    # penetrative solar radiation (Chla data)
+    local ln_icebergs  #   iceberg parameters
+    local ln_use_calving #  "   "    "    "
+    local ln_boost     # regional boost of Cd0
+    local rn_boost     # regional boost of Cd0
+    local ln_diaptr    # diaptr
+    local ln_subbas    # Poleward Transport Diagnostic
+    local ln_tra_trd   # for on-the-fly trend calculation
 
     # Default parameters (ones that are always configured)
     jpni=${nemo_jpni}
     jpnj=${nemo_jpnj}
-    jpnij=${nemo_jpnij}
     rn_rdt=${nemo_rn_rdt}
     cn_exp=${RUNID}
+    ln_ctl=${nemo_ln_ctl:=.false.}
+    nn_print=${nemo_nn_print:=0}
+    nn_ice=${nemo_nn_ice:=2}
+    ln_closea=${nemo_ln_closea:=.true.}
+    ln_use_jattr=${nemo_ln_use_jattr:=.false.}
+    nn_fsbc=${nemo_nn_fsbc:=3}
+    nn_istate=${nemo_nn_istate:=0}
+    ln_meshmask=${nemo_ln_meshmask:=.true.}
+    ln_tra_trd=${nemo_ln_tra_trd:=.false.}
+    mod_nl namelist_cfg jpni                \
+                        jpnj                \
+                        rn_rdt              \
+                        _char_cn_exp        \
+                        ln_ctl              \
+                        nn_print            \
+                        nn_ice              \
+                        nn_fsbc             \
+                        ln_closea           \
+                        ln_use_jattr        \
+                        ln_meshmask         \
+                        nn_istate           \
+                        ln_tra_trd          \
+             >> ${mod_nl_log_file} 2>&1
+
+    # Interannual forcing consideration
+    if [[ $nemo_forcing == "coupled" ]]; then
+        ln_cpl=.true.
+        nn_cats_cpl=$nemo_nn_cats_cpl;   sn_snd_temp=$nemo_sn_snd_temp;     sn_snd_alb=$nemo_sn_snd_alb
+        sn_snd_thick=$nemo_sn_snd_thick; sn_snd_crt=$nemo_sn_snd_crt;       sn_snd_co2=$nemo_sn_snd_co2
+        sn_snd_crtw=$nemo_sn_snd_crtw;   sn_snd_ifrac=$nemo_sn_snd_ifrac;   sn_snd_wlev=$nemo_sn_snd_wlev
+        sn_snd_cond=$nemo_sn_snd_cond;   sn_snd_thick1=$nemo_sn_snd_thick1; sn_snd_mpnd=$nemo_sn_snd_mpnd
+        sn_snd_sstfrz=$nemo_sn_snd_sstfrz; sn_snd_ttilyr=$nemo_sn_snd_ttilyr; sn_rcv_w10m=$nemo_sn_rcv_w10m
+        sn_rcv_taumod=$nemo_sn_rcv_taumod; sn_rcv_tau=$nemo_sn_rcv_tau;     sn_rcv_dqnsdt=$nemo_sn_rcv_dqnsdt
+        sn_rcv_qsr=$nemo_sn_rcv_qsr;     sn_rcv_qns=$nemo_sn_rcv_qns;       sn_rcv_emp=$nemo_sn_rcv_emp
+        sn_rcv_rnf=$nemo_sn_rcv_rnf;     sn_rcv_cal=$nemo_sn_rcv_cal;       sn_rcv_co2=$nemo_sn_rcv_co2
+        sn_rcv_mslp=$nemo_sn_rcv_mslp
+        mod_nl namelist_cfg ln_cpl \
+            nn_cats_cpl sn_snd_temp sn_snd_alb  sn_snd_thick sn_snd_crt sn_snd_co2 \
+            sn_snd_crtw sn_snd_ifrac sn_snd_wlev sn_snd_cond sn_snd_thick1 sn_snd_mpnd \
+            sn_snd_sstfrz sn_snd_ttilyr sn_rcv_w10m sn_rcv_taumod sn_rcv_tau sn_rcv_dqnsdt \
+            sn_rcv_qsr sn_rcv_qns sn_rcv_emp sn_rcv_rnf sn_rcv_cal sn_rcv_co2 sn_rcv_mslp \
+            >> ${mod_nl_log_file} 2>&1
+    elif [[ $nemo_forcing == "bulk" ]]; then
+        ln_blk=.true.
+        sn_wndi=$nemo_sn_wndi; sn_wndj=$nemo_sn_wndj
+        sn_qsr=$nemo_sn_qsr;   sn_qlw=$nemo_sn_qlw
+        sn_tair=$nemo_sn_tair; sn_humi=$nemo_sn_humi
+        sn_prec=$nemo_sn_prec; sn_snow=$nemo_sn_snow
+        sn_slp=$nemo_sn_slp  ; sn_apr=$nemo_sn_apr
+        mod_nl namelist_cfg ln_blk sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_slp sn_apr >> ${mod_nl_log_file} 2>&1
+    fi
+
+    if [[ $nemo_ln_rnf == "on" ]]; then
+      ln_rnf=".true."
+      ln_rnf_mouth=$nemo_ln_rnf_mouth
+      sn_rnf=$nemo_sn_rnf; sn_cnf=$nemo_sn_cnf
+      mod_nl namelist_cfg ln_rnf ln_rnf_mouth sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1
+    else
+      ln_rnf=".false."
+      mod_nl namelist_cfg ln_rnf >> ${mod_nl_log_file} 2>&1
+    fi
+
+    if [[ $nemo_ln_apr_dyn == "on" ]]; then
+      ln_apr_dyn=".true."
+    else
+      ln_apr_dyn=".false."
+    fi
+    mod_nl namelist_cfg ln_apr_dyn >> ${mod_nl_log_file} 2>&1
+
+    if [[ $nemo_ln_zdftmx == "on" ]]; then
+      ln_zdftmx=".true."
+    else
+      ln_zdftmx=".false."
+    fi
+    mod_nl namelist_cfg ln_zdftmx >> ${mod_nl_log_file} 2>&1
+
+    if [[ $nemo_ln_leewmx == "on" ]]; then
+      ln_leewmx=".true."
+    else
+      ln_leewmx=".false."
+    fi
+    mod_nl namelist_cfg ln_leewmx >> ${mod_nl_log_file} 2>&1
+
+    if [[ $nemo_ln_zdfiwm == "on" ]]; then
+      ln_zdfiwm=".true."
+    else
+      ln_zdfiwm=".false."
+    fi
+    mod_nl namelist_cfg ln_zdfiwm >> ${mod_nl_log_file} 2>&1
+
+    nn_ahm_ijk_t=$nemo_nn_ahm_ijk_t
+    mod_nl namelist_cfg nn_ahm_ijk_t >> ${mod_nl_log_file} 2>&1
+
+    if [[ $nemo_ln_tradmp == "on" ]]; then
+      ln_tradmp=".true."
+    else
+      ln_tradmp=".false."
+    fi
+    mod_nl namelist_cfg ln_tradmp >> ${mod_nl_log_file} 2>&1
+
+    nn_fwb=$nemo_nn_fwb
+    mod_nl namelist_cfg nn_fwb >> ${mod_nl_log_file} 2>&1
+
+    if [[ $nemo_nn_sssr != 0 ]]; then
+      ln_ssr=".true."
+      nn_sssr=$nemo_nn_sssr
+      sn_sss=$nemo_sn_sss
+      mod_nl namelist_cfg ln_ssr nn_sssr sn_sss >> ${mod_nl_log_file} 2>&1
+     else
+       ln_ssr=".false."
+       mod_nl namelist_cfg ln_ssr >> ${mod_nl_log_file} 2>&1
+    fi
+
+    if [[ $nemo_ln_trabbc == "on" ]]; then
+      ln_trabbc=".true."
+    else
+      ln_trabbc=".false."
+    fi
+    mod_nl namelist_cfg ln_trabbc >> ${mod_nl_log_file} 2>&1
+
+    ln_qsr_rgb=".false."
+    ln_qsr_2bd=".false."
+    ln_qsr_bio=".false."
+    if [[ $nemo_traqrs == "bio" ]]; then
+      ln_qsr_bio=".true."
+    elif [[ $nemo_traqrs == "2bd" ]]; then
+      ln_qsr_2bd=".true."
+    elif [[ $nemo_traqrs == "rgb" ]]; then
+      ln_qsr_rgb=".true."
+    fi
+    mod_nl namelist_cfg ln_qsr_rgb ln_qsr_2bd ln_qsr_bio >> ${mod_nl_log_file} 2>&1
+
+    nn_chldta=$nemo_nn_chldta
+    mod_nl namelist_cfg nn_chldta >> ${mod_nl_log_file} 2>&1
+
+    if [[ $nemo_ln_use_calving == "on" ]]; then
+      ln_use_calving=".true."
+      ln_icebergs="true."
+    else
+      ln_use_calving=".false."
+      ln_icebergs="false."
+    fi
+    mod_nl namelist_cfg ln_icebergs ln_use_calving >> ${mod_nl_log_file} 2>&1
+
+    if [[ $nemo_bfr_boost != 0 ]]; then
+      ln_boost=".true."
+      rn_boost=$nemo_bfr_boost
+      # not active (how to only change the on in namdrg_bot ?, mod_nl will change both...)
+      # mod_nl namelist_cfg ln_boost rn_boost  >> ${mod_nl_log_file} 2>&1
+    fi
+
+    if [[ $nemo_ln_diaptr == "on" ]] ; then
+      ln_diaptr=.true.
+      mod_nl namelist_cfg ln_diaptr >> ${mod_nl_log_file} 2>&1
+    fi
+
+    if [[ $nemo_ln_subbas == "on" ]]; then
+      ln_subbas=".true."
+      ln_diaptr=".true."
+    else
+      ln_subbas=".false."
+      ln_diaptr=".false."
+    fi
+    mod_nl namelist_cfg ln_subbas ln_diaptr >> ${mod_nl_log_file} 2>&1
+
+    ## WARNING : ln_rstart=always true even when it is not the first first_run_date (changed in "update_nemo_counters")
     if [[ "$nemo_from_rest" == "on" ]]; then
         # starting from rest, NOT a restart
         ln_rstart=.false.
+        ln_tsd_init=.true.
+        sn_tem=$nemo_sn_tem
+        sn_sal=$nemo_sn_sal
+        mod_nl namelist_cfg sn_tem sn_sal >> ${mod_nl_log_file} 2>&1
     else
         # starting from restart
         ln_rstart=.true.
+        ln_tsd_init=.false.
     fi
-    nn_rstctl=${nemo_nn_rstctl:=0}
     cn_ocerst_in=${nemo_cn_ocerst_in:="restart"}
     cn_ocerst_out=${nemo_cn_ocerst_out:="restart"}
-    nn_print=${nemo_nn_print:=0}
-    nn_ice=${nemo_nn_ice:=2}
-    nn_fsbc=${nemo_nn_fsbc:=3}
-    nn_closea=${nemo_nn_closea:=0}
-    nn_istate=${nemo_nn_istate:=0}
-    nn_msh=${nemo_nn_msh:=0}
-    nn_fwri=${nemo_nn_fwri:=15}
-    ln_diaptr=${nemo_ln_diaptr:=.false.}
-    ln_diaznl=${nemo_ln_diaznl:=.true.}
-    ln_ctl=${nemo_ln_ctl:=.false.}
-    ln_rnf=${nemo_ln_rnf:=.true.}
-    ln_rnf_emp=${nemo_ln_rnf_emp:=.true.}
-    ln_tsd_init=${nemo_ln_tsd_init:=.true.}
-    ln_dimgnnn=${nemo_ln_dimgnnn:=.false.}
-    ln_mskland=${nemo_ln_mskland:=.false.}
-    ln_clobber=${nemo_ln_clobber:=.false.}
-    mod_nl namelist jpni jpnj jpnij rn_rdt _char_cn_exp ln_rstart nn_rstctl _char_cn_ocerst_in \
-            _char_cn_ocerst_out ln_ctl nn_print nn_ice ln_rnf ln_rnf_emp ln_tsd_init nn_fsbc \
-            nn_closea nn_msh ln_diaptr ln_diaznl nn_fwri nn_istate ln_dimgnnn ln_mskland ln_clobber >> ${mod_nl_log_file} 2>&1
-
-    # FAFMIP namelist values
-    if [[ $nemo_config == *_FAFMIP* ]]; then
-        local ln_faftau
-        local ln_fafemp
-        local ln_fafhflx
-        local ln_fafheat
-        ln_faftau=${nemo_ln_faftau:=.false.}
-        ln_fafemp=${nemo_ln_fafemp:=.false.}
-        ln_fafhflx=${nemo_ln_fafhflx:=.true.}
-        ln_fafheat=${nemo_ln_fafheat:=.false.}
-        mod_nl namelist ln_faftau ln_fafemp ln_fafhflx ln_fafheat  >> ${mod_nl_log_file} 2>&1
-    fi
-
-    # Interannual forcing consideration
-    if [[ $nemo_forcing == "bulk_iaf" ]]; then
-        local sn_wndi=" 'uwnd10m'     ,         6         , 'U_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Uwnd' "
-        local sn_wndj=" 'vwnd10m'     ,         6         , 'V_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Vwnd' "
-        local sn_qsr="  'qsw'         ,        24         , 'SWDN_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
-        local sn_qlw="  'qlw'         ,        24         , 'LWDN_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
-        local sn_tair=" 'tair10m'     ,         6         , 'T_10_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
-        local sn_humi=" 'humi10m'     ,         6         , 'Q_10_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
-        local sn_prec=" 'precip'      ,        -1         , 'PRC_MOD' ,   .true.    , .false. , 'yearly'  , '' , '' "
-        local sn_snow=" 'snow'        ,        -1         , 'SNOW'    ,   .true.    , .false. , 'yearly'  , '' , '' "
-        local sn_tdif=" 'taudif_core' ,        24         , 'taudif'  ,   .false.    , .false. , 'yearly'  , '' , '' "
-        local sn_rnf=" 'runoff',        -1         , 'runoff'    ,   .true.     , .false. , 'yearly'  , '', '' "
-        local sn_cnf=" 'runoff',        -1         , 'socoeff'   ,   .true.     , .false. , 'yearly'  , '', '' "
-        mod_nl namelist sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_tdif sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1
-    fi
-
-    if [[ $nemo_carbon == "on" ]] && [[ $nemo_trans_co2 == "on" ]]; then
-        local sn_rcv_co2=" 'none' , 'no' , '' , '' , '' "
-        local sn_snd_co2=" 'none' , 'no' , '' , '' , '' "
-        mod_nl namelist sn_rcv_co2 sn_snd_co2 >> ${mod_nl_log_file} 2>&1
-    fi
+    nn_date0=$(printf "%04d%02d%02d" $run_start_time 1 1)
+    mod_nl namelist_cfg ln_rstart nn_date0 ln_tsd_init _char_cn_ocerst_out _char_cn_ocerst_in  >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_nemo_namelists(){
@@ -466,13 +662,13 @@ function get_and_config_nemo_namelists(){
     namelists_to_extract="$@"
     ! is_defined ${_namelist_storage_dir} && bail "The first argument must define the namelist storage directory!"
     ! is_defined ${namelists_to_extract}  && bail "After the first argument, you must provide a space delimited list of namelists!"
-    storage_dir=${_namelist_storage_dir}/OCEAN/${nemo_config}/EXP00
+    storage_dir=${_namelist_storage_dir}/OCEAN/${nemo_config}/EXPREF
 
     # get namelists
     for nl_file in $namelists_to_extract; do
         # skip if file is already present, to avoid overwritting user settings
-        if is_file $nl_file; then
-            echo "$nl_file present in $(pwd) - delete if you want new one extracted"
+        if is_file ${nl_file}_ref; then
+            echo "${nl_file}_ref present in $(pwd) - delete if you want new one extracted"
             continue
         fi
 
@@ -483,16 +679,18 @@ function get_and_config_nemo_namelists(){
             nl_file_path="${storage_dir}/${nl_file}"
         fi
 
-        if ! is_file $nl_file_path; then
-            bail "Failed to extract $nl_file_path for the OCEAN! File doesn't exist"
+        if ! is_file ${nl_file_path}_ref; then #use _ref as reference because _cdf might not exist on purpose
+            bail "Failed to extract ${nl_file_path}_ref for the OCEAN! File doesn't exist"
         else
-            cp $nl_file_path $nl_file
+            cp ${nl_file_path}_ref ${nl_file}_ref
+            is_file ${nl_file_path}_cfg && cp ${nl_file_path}_cfg ${nl_file}_cfg
         fi
     done
 
     # configure namelists
     #   - Add more configuration functions if necessary, or we can programatically call
     #     config* functions
+    #   - Here the namelist tag sould not have _ref or _cfg
     if [[ " $namelists_to_extract " == *" namelist "* ]]; then
         # note that special care to avoid flagging namelist_*
         config_nemo_namelist
@@ -508,6 +706,12 @@ function get_and_config_nemo_namelists(){
     fi
     if [[ "$namelists_to_extract" == *namelist_pisces* ]]; then
         config_nemo_namelist_pisces
+    fi
+    if [[ "$namelists_to_extract" == *namelist_cmoc* ]]; then
+        config_nemo_namelist_cmoc
+    fi
+    if [[ "$namelists_to_extract" == *namelist_canoe* ]]; then
+        config_nemo_namelist_canoe
     fi
 }
 
@@ -530,6 +734,7 @@ function config_coupler_nl_coupler_par(){
     local pressure
     local tracer
     local zero_runoff_sent_to_ocean
+    local use_routehandle_files
     local use_gem
     local yyg_correction_type
     local write_history
@@ -552,20 +757,26 @@ function config_coupler_nl_coupler_par(){
     specified_bc_type=${cancpl_specified_bc_type}
     atm_forcing_from_file=${cancpl_atm_forcing_from_file}
     use_nemo=${cancpl_use_nemo}
+    use_routehandle_files=${cancpl_use_routehandle_files}
     use_gem=${cancpl_use_gem}
     cpl_use_initial_conditions=${cancpl_cpl_use_initial_conditions}
     yyg_correction_type=${cancpl_yyg_correction_type}
 
     # determine the ocean dimensions
     case $nemo_config in
-          *_ORCA1_*) nlon_o=360  ; nlat_o=292  ;;
-        *_ORCA025_*) nlon_o=1440 ; nlat_o=1021 ;;
+            *ORCA1_*) [[ "$nemo_ln_use_jattr" == ".true." ]] &&
+                { nlon_o=360  ; nlat_o=292  ; nlon_i=360  ; nlat_i=292 ; } ||
+                { nlon_o=360  ; nlat_o=332  ; nlon_i=360  ; nlat_i=332 ; } ;;
+        *_eORCA025_*) [[ "$nemo_ln_use_jattr" == ".true." ]] &&
+                { nlon_o=1440 ; nlat_o=1021 ; nlon_i=1440 ; nlat_i=1021 ; } ||
+                { nlon_o=1440 ; nlat_o=1207 ; nlon_i=1440 ; nlat_i=1207 ; } ;;
     esac
 
     # make the modifications
     mod_nl nl_coupler_par  landfrac_bug                  \
                            cpl_rs_abort_if_missing_field \
                            zero_runoff_sent_to_ocean     \
+                           use_routehandle_files         \
                            bulk_in_cpl                   \
                            specified_bc_year_offset      \
                            specified_bc_type             \
@@ -581,6 +792,8 @@ function config_coupler_nl_coupler_par(){
                            _char_ice_melt                \
                            _char_pressure                \
                            _char_tracer                  \
+                           nlon_i                        \
+                           nlat_i                        \
                            nlon_o                        \
                            nlat_o >> ${mod_nl_log_file} 2>&1
 }

@@ -93,6 +93,7 @@ source $shell_params_file
 run_config_dir=${WRK_DIR}/config
 mkdir -p ${run_config_dir}
 pushd ${run_config_dir} >> /dev/null
+[[ -d $RUNID_ROOT/data ]] || mkdir -p $RUNID_ROOT/data
 
 # bring shell params file in
 mv ${call_dir}/${shell_params_file} .
@@ -116,6 +117,7 @@ ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/cppdefs cppdefs
 # get and configure namelists
 [[ "$CONFIG" == "ESM" ]] && set_model_variant_settings # apply model variant settings for coupled runs (i.e. p1/p2)
 namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
+
 mkdir -p namelists
 pushd namelists >> /dev/null
 case $CONFIG in

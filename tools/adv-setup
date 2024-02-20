@@ -115,7 +115,7 @@ function setup_canesm_cfg(){
     sed -i "s:cancpl_repo=.*:cancpl_repo=${canesm_source_dir}/CanCPL/:g" $canesm_cfg
     if (( production == 0 )); then
         sed -i "s/^override_activity_id=.*\#/override_activity_id=\"CCCma\" \#/" $canesm_cfg
-        sed -i "s/^override_source_id=.*\#/override_source_id=\"CanESM5-1-${canesm_runid}\" \#/" $canesm_cfg
+        sed -i "s/^override_source_id=.*\#/override_source_id=\"CanESM5-NEMO4-${canesm_runid}\" \#/" $canesm_cfg
     fi
     return 0
 }
@@ -166,7 +166,7 @@ function init_experiment_directory(){
 
     # canesm files
     ln -s $canesm_source_dir CanESM_source_link
-    cp ${canesm_source_dir}/CONFIG/${canesm_config}/unverified_runmodes.cfg .
+    cp ${canesm_source_dir}/CONFIG/${canesm_config}/unverified_runmodes.cfg . || echo "No unverified_runmodes.cfg exists "
     setup_canesm_cfg ${experiment_directory}/canesm.cfg
     setup_experiment_bin ${experiment_directory}/bin
     setup_environment_file ${experiment_directory}/env_setup_file
