@@ -977,14 +977,14 @@ function set_simulation_time_vars(){
     [[ $run_segment_stop_time  =~ ^[0-9]{1,4}$ ]] && run_segment_stop_time="${run_segment_stop_time}:12"
 
     # split dates
-    run_start_year=${run_start_time%:*}
-    run_start_month=${run_start_time#*:}
-    run_stop_year=${run_stop_time%:*}
-    run_stop_month=${run_stop_time#*:}
-    run_segment_start_year=${run_segment_start_time%:*}
-    run_segment_start_month=${run_segment_start_time#*:}
-    run_segment_stop_year=${run_segment_stop_time%:*}
-    run_segment_stop_month=${run_segment_stop_time#*:}
+    run_start_year=$( strip_leading_zeros ${run_start_time%:*})
+    run_start_month=$( strip_leading_zeros ${run_start_time#*:})
+    run_stop_year=$( strip_leading_zeros ${run_stop_time%:*})
+    run_stop_month=$( strip_leading_zeros ${run_stop_time#*:})
+    run_segment_start_year=$( strip_leading_zeros ${run_segment_start_time%:*})
+    run_segment_start_month=$( strip_leading_zeros ${run_segment_start_time#*:})
+    run_segment_stop_year=$( strip_leading_zeros ${run_segment_stop_time%:*})
+    run_segment_stop_month=$( strip_leading_zeros ${run_segment_stop_time#*:})
 
     # set assumed values
     ! is_defined $run_start_month && run_start_month=1
