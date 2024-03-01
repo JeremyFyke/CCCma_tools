@@ -220,10 +220,7 @@ function config_agcm_canam_settings(){
                              ap_vrtdf_almc_min_land \
                              ap_vrtdf_almc_min_ocean \
                              ap_gwd_fcrit \
-                             ap_gwd_gphil \
-                             radforce \
-                             _char_radforce_scenario \
-                             radforce_trop_idx >> ${mod_nl_log_file} 2>&1
+                             ap_gwd_gphil >> ${mod_nl_log_file} 2>&1
 
     mod_nl canam_settings    ntld            \
                              ntlk            \
@@ -275,7 +272,10 @@ function config_agcm_canam_settings(){
                           ghg_f11_scn_offset  \
                           ghg_f12_scn_offset  \
                           ghg_f113_scn_offset \
-                          ghg_f114_scn_offset >> ${mod_nl_log_file} 2>&1
+                          ghg_f114_scn_offset \
+                          radforce \
+                          _char_radforce_scenario \
+                          radforce_trop_idx >> ${mod_nl_log_file} 2>&1
 
 # Set the runtime model options for changed settings in the verified runmodes
     gas_chem=$gaschem
@@ -290,12 +290,22 @@ function config_agcm_canam_settings(){
                           xtrapla1        \
                           xtrapla2        \
                           aodpth_masked   \
+                          switch_cosp_diag \
+                          switch_pbl_diag \
                           agcm_classic    \
                           relax_lake      \
-                          cslm_mod        \
-                          with_2022_emissions \
                           specified_co2   \
                           specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
+
+# v5.2 release cycle developmental settings. 
+# Note that some of the settings will be removed at the end of the v5.2 release development cycles.
+    mod_nl canam_settings cslm_mod        \
+                          with_2022_emissions \
+                          use_tke \
+                          _char_scheme_deep_conv \
+                          _char_scheme_rad \
+                          _char_aeromxdata_resoln \
+                          rad_flux_nstrm >> ${mod_nl_log_file} 2>&1
 }
 
 function config_agcm_classic_settings(){
@@ -725,16 +735,16 @@ function set_simulation_time_vars(){
 
     # check format of dates
     #   CURRENTLY SUPPORTS: YYYY[:month] where :month is optional and YYYY can be 1-4 digits
-    if ! [[ $run_start_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
+    if ! [[ $run_start_time =~ ^[0-9]{1,4}(:[0-9]{1,2})?$ ]]; then
         bail "Invalid run_start_time format! ---> $run_start_time <---"
     fi
-    if ! [[ $run_stop_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
+    if ! [[ $run_stop_time =~ ^[0-9]{1,4}(:[0-9]{1,2})?$ ]]; then
         bail "Invalid run_stop_time format! ---> $run_stop_time <---"
     fi
-    if ! [[ $run_segment_start_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
+    if ! [[ $run_segment_start_time =~ ^[0-9]{1,4}(:[0-9]{1,2})?$ ]]; then
         bail "Invalid run_segment_start_time format! ---> $run_segment_start_time <---"
     fi
-    if ! [[ $run_segment_stop_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
+    if ! [[ $run_segment_stop_time =~ ^[0-9]{1,4}(:[0-9]{1,2})?$ ]]; then
         bail "Invalid run_segment_stop_time format! ---> $run_segment_stop_time <---"
     fi
     if ! [[ $model_chunk_size =~ ^[0-9]+$ ]]; then
