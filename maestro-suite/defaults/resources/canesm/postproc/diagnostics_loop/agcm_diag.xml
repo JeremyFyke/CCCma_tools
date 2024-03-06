@@ -9,7 +9,7 @@
         queue="${FRONTEND_DEFAULT_Q}"
         cpu="12"
         wallclock="60"
-        soumet_args="-tmpfs 64G -shell bash"
+        soumet_args="-shell bash"
 	/>
 
 </NODE_RESOURCES>
