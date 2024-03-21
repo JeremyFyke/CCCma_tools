@@ -45,7 +45,7 @@ _default_runlog_dir = '/home/scrd104/public_html/canesm-run-logs'
 user_req_vars_in_tables = []    # list of user requested vars that were found in requested CMOR tables
 var_hashes = {}                 # dictionary to store the new variable hashes, if produced
 
-def get_vartab(vtabdir, cmor_table, project, filename_template='CCCma-{project}_{table}'):
+def get_vartab(vtabdir, cmor_table, project, filename_template='{project}-CCCma_{table}'):
     """
     Load the CCCma table json file.
 
@@ -306,7 +306,7 @@ def convert_table(runid, cmor_table, project, chunk, model_hash="Unknown", cmorv
 
     # Default values of CCCma table parameters.
     # (if this name changes then update it in create_cccma_tables.py as well)
-    cccma_table_defaults = 'cccma_table_defaults_{project}.json'.format(project=project)
+    cccma_table_defaults = os.path.join(project_dir, 'cccma_table_defaults_{project}.json'.format(project=project))
 
     # User table, supplying netcdf global metadata.
     user_f_template = os.path.join(project_dir, 'cccma_user_input_{}.json'.format(project))
@@ -314,7 +314,6 @@ def convert_table(runid, cmor_table, project, chunk, model_hash="Unknown", cmorv
     # Location of CV info (used to populate netcdf global metadata).
     CV_dir = project_dir
     #=================
-
 
     if not os.path.isdir(vtabdir):
         # This check on vtabdir's existence is independent of the logic pertaining to source_id, below.
