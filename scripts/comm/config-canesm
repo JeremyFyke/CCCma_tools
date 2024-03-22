@@ -778,6 +778,7 @@ function config_coupler_nl_coupler_par(){
     local write_history
     local cpl_use_initial_conditions
     local cpl_river_route
+    local cpl_use_initial_conditions
 
     # match variable in coupler namelist
     env_runid=${RUNID}
@@ -801,6 +802,7 @@ function config_coupler_nl_coupler_par(){
     cpl_use_initial_conditions=${cancpl_cpl_use_initial_conditions}
     yyg_correction_type=${cancpl_yyg_correction_type}
     cpl_river_route=${cancpl_river_route}
+    cpl_use_initial_conditions=${cancpl_use_initial_conditions}
 
     # determine the ocean dimensions
     case $nemo_config in
@@ -830,6 +832,7 @@ function config_coupler_nl_coupler_par(){
                            _char_tracer                  \
                            nlon_i                        \
                            nlat_i                        \
+                           cpl_use_initial_conditions    \
                            cpl_river_route               \
                            nlon_o                        \
                            nlat_o >> ${mod_nl_log_file} 2>&1
