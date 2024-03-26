@@ -115,87 +115,151 @@ class RemoteDBConn:
         os.remove(self.tmp_filename)
         self.lock.release()
 
-
-class ProcessString(str):
-    """
-    abstract string processing class
-    """
+class FileProcessor:
+    """Parent class to process namelist or bash files with helper functions"""
 
     def process(self, settings: Dict):
-        """
-        Replace the parameter values in the string with the values from `settings`.
-
-        Parameters
-        ----------
-        settings:
-            Dictionary of parameters to be replaced
-
-        Returns
-        -------
-            string with updated settings
-        """
         raise NotImplementedError
 
+    def is_blank_or_comment(self, line: str, delimiter: str) -> bool:
+        return len(line.strip()) == 0 or line.strip()[0] == delimiter
 
-class ProcessBash(ProcessString):
+    def remove_whitespace(self, line: str) -> str:
+        return line.replace(" ", "")
+
+    def is_assigned(self, key: str, line: str) -> str:
+        return f"{key}=" in self.remove_whitespace(line)
+
+    def process_variable(self, line, key, val):
+        return line.replace(key, str(val))
+
+    def check_missing_keys(self, settings: Dict, found_keys: Dict):
+        missing_keys = set(settings) - set(found_keys)
+        if missing_keys:
+            raise ValueError(f"option: {missing_keys} was not found")
+
+    def separate_comments(self, line: str, delimiter: str) -> dict:
+
+        line_no_comment = line.split(delimiter)[0] if delimiter in line else line
+        comment = f" {delimiter}{line.split(delimiter)[1]}" if delimiter in line else ""
+        line_no_comment = self.remove_whitespace(line_no_comment)
+
+        return line_no_comment, comment
+
+
+class ProcessNamelist(FileProcessor):
     """
-    Process a bash file, replacing option=val
+    Process a namelist file, replacing key=val
     """
+
+    def __init__(self, file_contents):
+        self.file_contents = file_contents
+
+    def process_namelist_line(self, line, key, val):
+        line_no_comments, comment = self.separate_comments(line, delimiter="!")
+        if self.is_assigned(key, line_no_comments):
+            line = f"{key}={str(val)}{comment}"
+
+        return line
+
     def process(self, settings):
-        # TODO: allow for variables across multiple lines (file_lists)
-        # TODO: there must be a cleaner way than looping over all the keys and lines
         lines = []
-        found = {key: False for key in settings}
-        for line in self.split('\n'):
-            # skip comments and blank lines to avoid key loop
-            if len(line.strip()) == 0 or line.strip()[0] == '#' or line.strip()[0] == '!':
+        found_keys = {}
+
+        for line in self.file_contents.split("\n"):
+            if self.is_blank_or_comment(line, delimiter="!"):
                 pass
             else:
                 for key in settings:
-                    if key + '=' in line.replace(' ', ''):  # remove white space so "var = value" is found
-                        line = self.process_line(line, key, settings[key])
-                        found[key] = True
-                    elif key[0] == '$' and key in line:
-                        line = self.process_variable(line, key, settings[key])
-                        found[key] = True
-            lines.append(line)
+                    if self.is_assigned(key, line):
+                        line = self.process_namelist_line(line, key, settings[key])
+                        found_keys[key] = True
+            lines.append(line)  # keep line regardless
 
-        for key in found:
-            if not found[key]:
-                raise ValueError('option: ' + key + ' was not found')
+        self.check_missing_keys(settings, found_keys)
 
-        return ProcessBash('\n'.join(lines))
+        return ProcessNamelist("\n".join(lines)).file_contents
 
-    @staticmethod
-    def process_variable(line, key, val):
-        return line.replace(key, str(val))
 
-    @staticmethod
-    def process_line(line, key, val):
-        from_equal = line.find('=') + 1
-        if '$' + key in line[from_equal:]:  # if its a reference to the variable do not replace it
+class ProcessBash(FileProcessor):
+    """
+    Process a bash file, replacing option=val
+    """
+
+    def __init__(self, file_contents):
+        self.file_contents = file_contents
+
+    def is_expanded_variable(self, key: str, line: str) -> str:
+        return key[0] == "$" and key in line
+
+    def process_bash_line(self, line: str, key: str, val: str) -> str:
+
+        line_no_comments, comment = self.separate_comments(line, delimiter="#")
+        multi_variable_line = (
+            ";" in line_no_comments and line_no_comments.count("=") > 1
+        )
+
+        # ignore expanded variables
+        if f"${key}" in line_no_comments.split("=")[1]:
             pass
-        elif line.strip()[0:line.strip().find('=')].strip() != key and ';' not in line:  # reject new_key=val
+        elif (
+            line_no_comments.split("=")[0] != key and not multi_variable_line
+        ):  # reject new_key=val
             pass
         else:
-            if ';' in line:  # if its a line with multiple variables split it and process each one
-                line = ProcessBash.process_multivarline(line, key, val)
+            if (
+                multi_variable_line
+            ):  # if its a line with multiple variables split it and process each one
+                line = (
+                    f"{self.process_multivarline(line_no_comments, key, val)}{comment}"
+                )
             else:
-                line = line[0:from_equal] + str(val)
+                line = f"{line_no_comments.split('=')[0]}={str(val)}{comment}"  # keeps comment intact
+
         return line
 
-    @staticmethod
-    def process_multivarline(line, key, val):
-        if ';' not in line:
-            return ProcessBash.process_line(line, key, val)
+    def process_multivarline(self, line: str, key: str, val: str) -> str:
+        """Replaces values with variables that are set on a line
+        with more than one variable assignment
+        """
+        separated_vars = self.remove_whitespace(line).split(";")
+        (
+            separated_vars.remove("") if "" in separated_vars else None
+        )  # remove list element with ''
+        for idx, variable in enumerate(separated_vars):
+            var_key = variable.split("=")[0]
 
-        line_vars = line.split(';')
-        for idx, var in enumerate(line_vars):
-            nl = var.strip().replace(' ', '')
-            if nl[0:nl.find('=')] == key:
-                var = var[0:var.find('=') + 1] + str(val)
-            line_vars[idx] = var
-        return ';'.join(line_vars)
+            if var_key == key:
+                variable = f"{var_key}={str(val)}"
+            separated_vars[idx] = variable
+
+        separated_vars = [
+            f"{var.split('=')[0]}={var.split('=')[1]}" for var in separated_vars
+        ]
+        return ";".join(separated_vars)
+
+    def process(self, settings: dict):
+        # TODO: allow for variables across multiple lines (file_lists)
+        # TODO: there must be a cleaner way than looping over all the keys and lines
+        lines = []
+        found_keys = {}
+
+        for line in self.file_contents.split("\n"):
+            if self.is_blank_or_comment(line, delimiter="#"):
+                pass
+            else:
+                for key in settings:
+                    if self.is_assigned(key, line):
+                        line = self.process_bash_line(line, key, settings[key])
+                        found_keys[key] = True
+                    elif self.is_expanded_variable(key, line):
+                        line = self.process_variable(line, key, settings[key])
+                        found_keys[key] = True
+            lines.append(line)  # keep line regardless of it's status
+
+        self.check_missing_keys(settings, found_keys)
+
+        return ProcessBash("\n".join(lines)).file_contents
 
 
 class ProcessCPPDef(ProcessString):
