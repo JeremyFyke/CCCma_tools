@@ -267,33 +267,6 @@ class CanESMsetup:
         for namelist, modifications in self.namelist_mods.items():
             self._setup_namelist(namelist, modifications)
 
-    def _sync_runpath_file(self, filename, settings):
-
-        if not settings:
-            return
-
-        src_dir = self.runpath
-        result = self.run_command('ls $RUNPATH')
-        files = [f for f in result.stdout.split('\n') if filename.lower() in f.lower()]
-        for file in files:
-            self.logger.info(self.runid + ': updating ' + filename + ' in $RUNPATH/' + file)
-            self.run_command('chmod u+w $RUNPATH/' + file)
-            self._process_file(file, settings, src_dir=src_dir)
-            self.run_command('chmod u-w $RUNPATH/' + file)
-
-    def _setup_cpp_defs(self):
-        """
-        Process the compiler definitions.
-        """
-        if not self.cpp_defs:
-            return
-        else:
-            raise NotImplementedError("Cpp rangling hasn't been added yet!")
-
-        #src_dir = os.path.join(self.run_directory, 'cppdir_' + self.runid)
-        #for file in self.cpp_defs.keys():
-        #    self._process_file(file, self.cpp_defs[file], src_dir=src_dir, processor=ProcessCPPDef)
-
     def _save_restart_files(self):
         """
         Move restart files from disc or tape to $RUNPATH
