@@ -8,7 +8,7 @@ import shutil
 from typing import Dict, Union
 from canesm.exceptions import wrap_canesm_remotefail, RemoteError
 import canesm
-from canesm.util import (RemoteFile, RemoteDBConn, ProcessBash, ProcessCPPDef, ProcessString,
+from canesm.util import (RemoteFile, RemoteDBConn, FileProcessor, ProcessNamelist, ProcessBash,
                          year_from_time, month_from_time, previous_month, add_time, is_null)
 from typing import Type, List
 import logging
@@ -185,7 +185,7 @@ class CanESMsetup:
 
     @wrap_canesm_remotefail
     def _process_file(self, file: str, settings: Dict[str, Union[str, int, float]],
-                      src_dir: str = None, processor: Type[ProcessString] = ProcessBash):
+                      processor: Type[FileProcessor], src_dir: str = None):
         """
         Update the file with the new settings. Options specified by the dictionary key will be set with the value.
 
@@ -243,17 +243,17 @@ class CanESMsetup:
             else:
                 raise e
 
-    def _setup_canesm_cfg(self, update_rtdiag: bool = True):
+    def _setup_canesm_cfg(self, processor=ProcessBash, update_rtdiag: bool = True,):
 
         self.canesm_cfg['start_time'] = f'{self.start_year}:{self.start_month}'
         self.canesm_cfg['stop_time'] = f'{self.stop_year}:{self.stop_month}'
         if update_rtdiag:
             self.canesm_cfg['start_rtdiag'] = f'{self.start_year}:{self.start_month}'
-        self._process_file('canesm.cfg', self.canesm_cfg)
+        self._process_file('canesm.cfg', self.canesm_cfg, processor=ProcessBash)
 
     def _setup_namelist(self, filename, settings):
         try:
-            self._process_file(filename, settings, src_dir = self.namelist_directory)
+            self._process_file(filename, settings, src_dir = self.namelist_directory, processor=ProcessNamelist)
         except IOError:
             raise IOError(f'Namelist modification failed! {filename} doesnt exist!')
 
