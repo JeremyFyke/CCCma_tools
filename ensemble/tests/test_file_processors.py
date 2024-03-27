@@ -3,7 +3,7 @@ import textwrap
 import pytest
 
 
-class TestProcessBash:
+class TestProcess:
 
     def test_basic_namelist(self):
         code = " abc = 1     ! abc = 1\n"
