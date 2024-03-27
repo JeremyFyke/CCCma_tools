@@ -262,32 +262,6 @@ class ProcessBash(FileProcessor):
         return ProcessBash("\n".join(lines)).file_contents
 
 
-class ProcessCPPDef(ProcessString):
-
-    cpp_option_map = {True: '#define ', False: '#undef '}
-
-    def process(self, settings):
-
-        options = settings.keys()
-        is_set = {key: False for key in options}
-        lines = []
-        for line in self.split('\n'):
-            for option in options:
-                # process only # lines
-                if len(line.strip()) > 0 and line.strip()[0] == '#' and option in line:
-                    # ignore conditionals
-                    if line.strip().split(' ')[0] == '#undef' or line.strip().split(' ')[0] == '#define':
-                        line = self.cpp_option_map[settings[option]] + option
-                        is_set[option] = True
-            lines.append(line)
-
-        for option in options:
-            if not is_set[option]:  # if the option was not found then set it now
-                lines.append(self.cpp_option_map[settings[option]] + option)
-
-        return ProcessCPPDef('\n'.join(lines))
-
-
 def divide_list(l: Sequence, n: int):
     """
     Divide a list into chunks of size n
