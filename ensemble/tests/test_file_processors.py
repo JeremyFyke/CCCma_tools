@@ -59,7 +59,6 @@ class TestProcess:
          #def=1    
          
         fgh = 1   
-        fgh = $fgh
         
         hij=1
         """)
@@ -80,7 +79,6 @@ class TestProcess:
          #def=1    
 
         fgh=2
-        fgh = $fgh
 
         hij=1
         """)

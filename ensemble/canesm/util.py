@@ -200,9 +200,7 @@ class ProcessBash(FileProcessor):
         )
 
         # ignore expanded variables
-        if f"${key}" in line_no_comments.split("=")[1]:
-            pass
-        elif (
+        if (
             line_no_comments.split("=")[0] != key and not multi_variable_line
         ):  # reject new_key=val
             pass
