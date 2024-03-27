@@ -243,7 +243,7 @@ class CanESMsetup:
             else:
                 raise e
 
-    def _setup_canesm_cfg(self, processor=ProcessBash, update_rtdiag: bool = True,):
+    def _setup_canesm_cfg(self, update_rtdiag: bool = True,):
 
         self.canesm_cfg['start_time'] = f'{self.start_year}:{self.start_month}'
         self.canesm_cfg['stop_time'] = f'{self.stop_year}:{self.stop_month}'
@@ -516,7 +516,6 @@ class CanESMsetup:
         # setup config files
         #   - namelists are done after restarts because we might pull namelists from restart files
         self._setup_canesm_cfg(update_rtdiag=False)
-        #self._setup_cpp_defs()
 
         # configure the job's downstream files
         self._config_job()
