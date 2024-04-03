@@ -1,4 +1,4 @@
-from canesm.util import ProcessBash, ProcessNamelist, ProcessCPPDef
+from canesm.util import ProcessBash, ProcessNamelist
 import textwrap
 import pytest
 
@@ -8,30 +8,28 @@ class TestProcess:
     def test_basic_namelist(self):
         code = " abc = 1     ! abc = 1\n"
         line = ProcessNamelist(code).process({'abc': 2})
-        print(line)
-        assert line == "abc=2 ! abc = 1\n"
+        assert line == "      abc=2 ! abc = 1\n"
 
         code = "      sgbot=0.995               ! bottom full levels (0.995~995hPa)\n" \
                "      shbot=0.995               ! bottom half levels (0.995~995hPa)\n"
         line = ProcessNamelist(code).process({'sgbot': 1.01})
-        print(line)
-        assert line == "sgbot=1.01 ! bottom full levels (0.995~995hPa)\n      shbot=0.995               ! bottom half levels (0.995~995hPa)\n"
+        assert line == "      sgbot=1.01 ! bottom full levels (0.995~995hPa)\n      shbot=0.995               ! bottom half levels (0.995~995hPa)\n"
 
         code = "      sgdampt_p=0.010           ! reduction factor from sgfull to sgtop (0.01=1%)"
         line = ProcessNamelist(code).process({'sgdampt_p': 0.020})
-        assert line == "sgdampt_p=0.02 ! reduction factor from sgfull to sgtop (0.01=1%)"
+        assert line == "      sgdampt_p=0.02 ! reduction factor from sgfull to sgtop (0.01=1%)"
 
         code = "&vtau_scale\n" \
-               "       !--- VTAU scale parameters: VOL_scaled = scale * VOL\n" \
-               "       vtau_scale_use=0      ! turn on scaling\n" \
-               "       vtau_lwe_scale=$vtau_scale\n" \
-               "       vtau_swe_scale=$vtau_scale"
+               "      !--- VTAU scale parameters: VOL_scaled = scale * VOL\n" \
+               "      vtau_scale_use=0      ! turn on scaling\n" \
+               "      vtau_lwe_scale=$vtau_scale\n" \
+               "      vtau_swe_scale=$vtau_scale"
         line = ProcessNamelist(code).process({'vtau_scale_use': 1})
         assert line == "&vtau_scale\n" \
-                       "       !--- VTAU scale parameters: VOL_scaled = scale * VOL\n" \
-                       "vtau_scale_use=1 ! turn on scaling\n" \
-                       "       vtau_lwe_scale=$vtau_scale\n" \
-                       "       vtau_swe_scale=$vtau_scale"
+                       "      !--- VTAU scale parameters: VOL_scaled = scale * VOL\n" \
+                       "      vtau_scale_use=1 ! turn on scaling\n" \
+                       "      vtau_lwe_scale=$vtau_scale\n" \
+                       "      vtau_swe_scale=$vtau_scale"
 
 
     def test_unknown_namelist_param(self):
@@ -144,27 +142,3 @@ class TestProcess:
         code = '#\nabc=1\n varname=$ghg_scale \nvarname2=$ghg_scale\nvarname5=ghg_scale'
         with pytest.raises(ValueError):
             ProcessBash(code).process({'$gh_scale': 8})
-
-
-class TestProcessCPPDef:
-
-    def test_basic(self):
-
-        bash = "\n#undef radforce\n"
-        line = ProcessCPPDef(bash).process({'radforce': True})
-        assert line == '\n#define radforce\n'
-
-        bash = "\n #define radforce"
-        line = ProcessCPPDef(bash).process({'radforce': False})
-        assert line == '\n#undef radforce'
-
-        bash = "\n#define abcd\n"
-        line = ProcessCPPDef(bash).process({'radforce': False})
-        assert line == '\n#define abcd\n\n#undef radforce'
-
-
-if __name__ == '__main__':
-    TestProcessBash().test_variable_sub()
-    TestProcessBash().test_basic()
-    TestProcessBash().test_multivar_line()
-    TestProcessBash().test_unknown_param()

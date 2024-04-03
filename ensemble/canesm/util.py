@@ -158,7 +158,7 @@ class ProcessNamelist(FileProcessor):
     def process_namelist_line(self, line, key, val):
         line_no_comments, comment = self.separate_comments(line, delimiter="!")
         if self.is_assigned(key, line_no_comments):
-            line = f"{key}={str(val)}{comment}"
+            line = 6*" "+f"{key}={str(val)}{comment}"
 
         return line
 
