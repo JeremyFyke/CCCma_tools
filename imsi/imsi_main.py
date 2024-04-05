@@ -36,9 +36,13 @@ from imsi.sequencers import assign_sequencer
 """
 TODO:
 
-- Deal with restarts more like in the traditional CanESM5 way.
+- Top level:
+   - how classes/instances of those classes is used could be refined. 
+   - https://hydra.cc/ has some ideas including using python dataclasses
+   - Grouping configuration settings into a overarchiving class, which uses instances of the other classes 
+     would likely be very sensible.
+   - As things stand, there are some nearly circular definitions in the structure, which the above could be used to resolve 
 
-- Simplify the run script in CanESM. In the imsi submission job, tack on additional known tasks, such as packing and saving.
 
 - Options and selections
    - Add functionality to print specific configs from the CLI. Introduce functionality to show and select/apply options (see list and set).
