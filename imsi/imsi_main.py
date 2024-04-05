@@ -36,6 +36,14 @@ from imsi.sequencers import assign_sequencer
 """
 TODO:
 
+- Existential questions for imsi
+   - Current imsi classes/methods do quite a bit of processing, but the configuration "database" is not really exposed properly
+   - Should imsi focus on just loading the configuration settings, resolving dependencies/inheritance, and then "expose" the result
+     for downstream use, without actually processing it. This would require making tools to expose/query the configuration.
+   - integrated modelling system infrastructure does imply more than just exposing a configuration, but at the least, these 
+     the configuration funcitonality (resolution/delivery/exposure/queriability) should probably be separated cleanly from
+     the more active "processing" functions, which really only USE that configuration to do things like overwrite namelists etc.
+
 - Top level:
    - how classes/instances of those classes is used could be refined. 
    - https://hydra.cc/ has some ideas including using python dataclasses
