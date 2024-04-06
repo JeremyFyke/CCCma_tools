@@ -48,10 +48,15 @@ TODO:
    - how classes/instances of those classes is used could be refined. 
    - https://hydra.cc/ has some ideas including using python dataclasses
    - Grouping configuration settings into a overarchiving class, which uses instances of the other classes 
-     would likely be very sensible.
+     would likely be very sensible - i.e. composition and simulation inheriting from coonfiguration is maybe ok but 
+     perhaps best avoided. 
+   - The class structure could likely be made more logical and functional. "configuration" and "simulation" are not really the right level. It might make more
+     sense to have classes for e.g. "machine", "compiler", "model", "experiment". The "simulation" class would be composed of these
+     (and others like sequencer). We probably do need a overall "database" kind of class. This would be the one that
+     ingests all the jsons, and contains every possible configuration. 
    - As things stand, there are some nearly circular definitions in the structure, which the above could be used to resolve 
 
-
+** COMMENTS BELOW THIS ARE QUITE OLD AND MIGHT NOT ALL MAKE SENSE ANY LONGER **
 - Options and selections
    - Add functionality to print specific configs from the CLI. Introduce functionality to show and select/apply options (see list and set).
    - Add functionality to modify things after initial setup (see: set & update & config).
@@ -135,6 +140,9 @@ CLEANUP / smaller items:
    - Doesn't just using the existing FFLAG options allow this?
 
 """
+# A name other than "configuration" might make sense to the top level class
+# also, this class maybe does too much. There should perhaps be dedicated classes for
+# machine, compiler, etc.
 class Configuration:
     """
     This is the top level class that creates an imsi database of all config info
@@ -355,6 +363,11 @@ class Configuration:
             user_config = load_json(imsi_user_config_path)
             self.user_config = user_config
 
+# Whether Simulation should inherit directly from Configuration is a question. 
+# It might be better for Simulation to be composed of instances of classes like "machine", "compiler" etc
+# Also, whether these classes should contain so many methods directly themselves, such as writing config files
+# is an open question. They might be better separated into different utilities, leaving the classes themselves
+# as more pure data structures (but perhaps not). Also, would python dataclasses be helpful?
 class Simulation(Configuration):
     """
     The `Simulation` class is the main functional class in imsi
