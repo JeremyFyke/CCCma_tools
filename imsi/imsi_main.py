@@ -367,7 +367,8 @@ class Configuration:
 # It might be better for Simulation to be composed of instances of classes like "machine", "compiler" etc
 # Also, whether these classes should contain so many methods directly themselves, such as writing config files
 # is an open question. They might be better separated into different utilities, leaving the classes themselves
-# as more pure data structures (but perhaps not). Also, would python dataclasses be helpful?
+# as more pure data structures. This would reduce coupling and improve cohesion. 
+# For this python dataclasses might be helpful as used in omegaconf/hydra?
 class Simulation(Configuration):
     """
     The `Simulation` class is the main functional class in imsi
@@ -436,6 +437,8 @@ class Simulation(Configuration):
         # better to do away with compsets, and instead just for example update the
         # experiment of model. Or perhaps it is OK to have the concept of a compset, but
         # do away with the unique name from the experiment-model pair.
+        #-> could be solved by having an experiment, model, machine etc classes. Then
+        # compose a configuration or simulation from these (don't use inheritance).
 
         # To consider:
         # - are the two degrees of freedom (model / experiment necessary?)
@@ -608,7 +611,7 @@ class Simulation(Configuration):
                     else:
                       # Just straight copy them
                       shutil.copyfile(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)))
-
+        # *** This  is a perfect xample of a scripting utility that should be separated from configuration***
         # THE WRITING BELOW IS NOT DRY. COULD BE CONDENSED. 
         # This creates a shell script to get this namelist/exe and input files. It could be its own function.
         os.chdir(run_config_dir)
@@ -738,6 +741,10 @@ class Simulation(Configuration):
 
                 f.write(f'export {k}={var_string}\n')
 
+    # I think this is not a bad idea. But the way it SHOULD be implemented is as
+    # an abtract interface, with specific implementations (so support different models).
+    # Also, this is a utility, which should not be mixed directly with the core configuration
+    # classes.
     def build(self):
         """
         Builds all component executables by calling an upstream script from the
