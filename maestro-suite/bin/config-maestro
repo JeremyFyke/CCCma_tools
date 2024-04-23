@@ -276,7 +276,7 @@ def set_expoptions_file(sequencer_root_directory : Path, defaults_directory : Pa
     expoptions_content = ET.parse(run_expoptions_file)
     expoptions = expoptions_content.getroot()
     expoptions.set("displayName", config_settings['RUNID'])
-    expoptions.set("shortname", config_settings['RUNID'])
+    expoptions.set("shortName", config_settings['RUNID'])
     expoptions_content.write(run_expoptions_file)
 
 def set_experiment_flow(module_directory: Path, defaults_directory: Path, config_settings: dict):

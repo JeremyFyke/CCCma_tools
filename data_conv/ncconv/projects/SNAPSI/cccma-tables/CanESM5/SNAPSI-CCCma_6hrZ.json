@@ -1,0 +1,130 @@
+{
+  "_metadata_": {
+    "Source file": ""
+  }, 
+  "tntnd": {
+    "CCCma TS var name": "tmpn", 
+    "CCCma diag file": "6gpndg",
+    "CCCma comment": "not in CMIP6",
+    "units": "K s-1", 
+    "dimensions": "latitude snap34 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "6hr"
+  },
+  "tntmp": {
+    "CCCma TS var name": "TTP", 
+    "CCCma diag file": "",
+    "units": "K s-1", 
+    "dimensions": "latitude snap34 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "6hr"
+  },
+  "tntrl": {
+    "CCCma TS var name": "TTPL", 
+    "CCCma diag file": "",
+    "units": "K s-1", 
+    "dimensions": "latitude snap34 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "6hr"
+  },
+  "tntrs": {
+    "CCCma TS var name": "TTPS", 
+    "CCCma diag file": "",
+    "units": "K s-1", 
+    "dimensions": "latitude snap34 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "6hr"
+  },
+  "utendnd": {
+    "CCCma TS var name": "utnd", 
+    "CCCma diag file": "6gpndg",
+    "CCCma comment": "not in CMIP6",
+    "units": "m s-2", 
+    "dimensions": "latitude snap34 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "6hr"
+  },
+  "utendmp": {
+    "CCCma TS var name": "", 
+    "CCCma diag file": "",
+    "CCCma comment": "not in CMIP6",
+    "units": "m s-2", 
+    "dimensions": "latitude snap34 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "6hr"
+  },
+  "utendogw": {
+    "CCCma TS var name": "tdoxr", 
+    "CCCma diag file": "6x",
+    "units": "m s-2", 
+    "dimensions": "latitude snap34 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "6hr"
+  },
+  "utendnogw": {
+    "CCCma TS var name": "", 
+    "CCCma diag file": "",
+    "CCCma comment": "No Non-Orographic GW in CanESM5", 
+    "units": "m s-2", 
+    "dimensions": "latitude snap34 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "6hr"
+  },
+  "vtendogw": {
+    "CCCma TS var name": "tdoyr", 
+    "CCCma diag file": "6x",
+    "units": "m s-2", 
+    "dimensions": "latitude snap34 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "6hr"
+  },
+  "vtendnogw": {
+    "CCCma TS var name": "", 
+    "CCCma diag file": "",
+    "CCCma comment": "No Non-Orographic GW in CanESM5", 
+    "units": "m s-2", 
+    "dimensions": "latitude snap34 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "6hr"
+  },
+  "utendepfd": {
+    "CCCma TS var name": "ep_flux_divergence", 
+    "CCCma diag file": "6x",
+    "units": "m s-2", 
+    "dimensions": "latitude snap34 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "6hr"
+  },
+  "utendvtem": {
+    "CCCma TS var name": "u_tndcy_due_to_v_tem_adv_and_coriolis_term", 
+    "CCCma diag file": "6x",
+    "units": "m s-1 d-1", 
+    "dimensions": "latitude snap34 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "6hr"
+  },
+  "utendwtem": {
+    "CCCma TS var name": "u_tndcy_due_to_w_tem_adv", 
+    "CCCma diag file": "6x",
+    "units": "m s-1 d-1", 
+    "dimensions": "latitude snap34 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "6hr"
+  },
+  "xgwdparam": {
+    "CCCma TS var name": "ftoxr", 
+    "CCCma diag file": "6x",
+    "units": "Pa", 
+    "dimensions": "latitude snap34 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "6hr"
+  },
+  "ygwdparam": {
+    "CCCma TS var name": "ftoyr", 
+    "CCCma diag file": "6x",
+    "units": "Pa", 
+    "dimensions": "latitude snap34 time", 
+    "modeling_realm": "atmos", 
+    "frequency": "6hr"
+  }
+}
