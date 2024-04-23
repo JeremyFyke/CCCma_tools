@@ -217,11 +217,11 @@ function config_agcm_canam_settings(){
                              ap_alf \
                              ap_taus1 \
                              ap_ct \
-			     ap_gwd_fcrit \
-			     ap_gwd_gphil \
-                             radforce \
-                             _char_radforce_scenario \
-                             radforce_trop_idx >> ${mod_nl_log_file} 2>&1
+                             ap_aero_cuscale \
+                             ap_vrtdf_almc_min_land \
+                             ap_vrtdf_almc_min_ocean \
+                             ap_gwd_fcrit \
+                             ap_gwd_gphil >> ${mod_nl_log_file} 2>&1
 
     mod_nl canam_settings    ntld            \
                              ntlk            \
@@ -273,7 +273,10 @@ function config_agcm_canam_settings(){
                           ghg_f11_scn_offset  \
                           ghg_f12_scn_offset  \
                           ghg_f113_scn_offset \
-                          ghg_f114_scn_offset >> ${mod_nl_log_file} 2>&1
+                          ghg_f114_scn_offset \
+                          radforce \
+                          _char_radforce_scenario \
+                          radforce_trop_idx >> ${mod_nl_log_file} 2>&1
 
 # Set the runtime model options for changed settings in the verified runmodes
     gas_chem=$gaschem
@@ -289,11 +292,42 @@ function config_agcm_canam_settings(){
                           pp_solar_const  \
                           xtrapla1        \
                           xtrapla2        \
+                          aodpth_masked   \
+                          switch_cosp_diag \
+                          switch_pbl_diag \
+                          agcm_classic    \
                           relax_lake      \
-                          cslm_mod        \
-                          with_2022_emissions \
                           specified_co2   \
                           specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
+
+# v5.2 release cycle developmental settings. 
+# Note that some of the settings will be removed at the end of the v5.2 release development cycles.
+    mod_nl canam_settings cslm_mod        \
+                          with_2022_emissions \
+                          use_tke \
+                          _char_scheme_deep_conv \
+                          _char_scheme_rad \
+                          _char_aeromxdata_resoln \
+                          rad_flux_nstrm >> ${mod_nl_log_file} 2>&1
+}
+
+function config_agcm_classic_settings(){
+
+    # Set the runtime options for changed settings in the CLASSIC runmodes.
+
+    mod_nl classic_settings dofire         \
+                            transientPOPD  \
+                            fixedYearPOPD  \
+                            PFTCompetition \
+                            inibioclim     \
+                            start_bare     \
+                            Ncycle_on      \
+                            fertilizeron   \
+                            transientFER   \
+                            fixedYearFER   \
+                            depositionon   \
+                            transientDEP   \
+                            fixedYearDEP  >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_agcm_namelists(){
@@ -344,6 +378,9 @@ function get_and_config_agcm_namelists(){
     fi
     if [[ "$namelists_to_extract" == *canam_settings* ]]; then
         config_agcm_canam_settings
+    fi
+    if [[ "$namelists_to_extract" == *classic_settings* ]]; then
+        config_agcm_classic_settings
     fi
 }
 
@@ -1084,7 +1121,7 @@ popd >> /dev/null
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # set up the data directories
 source config/${compute_system}.compute_system.cfg
-create_data_dirs 
+create_data_dirs
 
 if [[ $SEQUENCER == "MAESTRO" ]]; then
     config-maestro ${SEQ_EXP_HOME} ${WRK_DIR}/config
