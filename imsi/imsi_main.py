@@ -383,14 +383,17 @@ class Simulation(Configuration):
                  selected_machine=None, selected_compiler=None, seq='iss', options=None):
 
         super().__init__(imsi_config_path, selected_machine, selected_compiler)
+
+        # NCS: I'm leery that setting this in the initializer is robust.
+        # On later calls to `config_run`, I don't see that any config changes in things
+        # initialized here would be respected (as learned from set_shell_config). 
+        # To be tested, e.g. by changing a diagnostic config setting
         self._config["run_config"] = run_config
         self._config["diag_config"] = self.database["diagnostics"]
         self.scheduler = simulation_scheduler(self.machine_config["batch_commands"]["scheduler"], self)
         self.seq = assign_sequencer(seq, self)
         self.seq.setup()
         self.set_compset(selected_experiment, selected_model=selected_model)
-        self.set_shell_config()
-
     @property
     def run_config(self):
         return self._config["run_config"]
@@ -476,38 +479,47 @@ class Simulation(Configuration):
 
     def set_shell_config(self):
         """Set shell parameters based on shell_config.json and internal imsi variables"""
-
         # This provides a general way to create a shell parameters file, built up from variables
         # defined somewhere in the imsi configuration. Its reliance on unique keys could be problematic, and the parsing
         # might lead to issues. Works in basic testing, however the robustness will need to be assessed in the wild.
-        # One obvious issue is if `shell_config.json` contains entries like "${VARIABLE}", then the processing below
-        # will look for 'VARIABLE' in imsi keys and fail (or if it succeeds it will be wrong).
 
-        raw_shell_config = self.database['shell_config'] # raw mapping of imsi to shell variables defined in shell_config.json
+        # Since we will set shell_config below, we need to first clear it, because it might already contain info
+        self._config['shell_config'] = {}    
 
-        # Do the lookup for each item.
-        local_shell_config = {}
+        # raw mapping of imsi to shell variables defined in shell_config.json
+        # i.e. raw_shell_config is a template, containing {{var}}, where <var> is to be replaced
+        raw_shell_config = self.database['shell_config'].copy() \
+        
+        local_shell_config = {} # tmp structure to collect replacements
+
+        # For each line of the template, look for {{variable}} to be replaced.
         for k, v in raw_shell_config.items():
-            # Use formatter to get the names of all references in the string ({name})
-            # If there a way to skip {} preceeded by "$"??? That should be done if possible
-            # Maybe with a regex instead.
+            # Find all strings enclosed in double braces {{}}.
             used_keys = re.findall(r'\{\{(.+?)\}\}', v)
-            
+
             if not used_keys:
+                # i.e. no variables to be replaced, so just keep the original key=value from the template
                 local_shell_config[k] = v
             else:
-                # Create a dictionary, where for each key we assign the unique imsi config value
-                format_dict = {}
+                # There are one or more {{variable}} found to be replaced. Loop over each of these, and then
+                # look through the rest of the config to try and find a matching key==variable and do the replacement.
+                
+                format_dict = {} # dictionary, where for each key (variable) we assign the unique imsi config value
                 for key in used_keys:
+                    # This is searching the whole imsi config for a match for key (variable)
                     result = set(list(recursive_lookup(key, self._config)))
                     if len(result) !=1:
                         # No results or no unique results
+                        # No unique results is a major challenge. But resolving this would require specifying more information
+                        # than just {{variable}}. For example, something like "input_files" which appears in the configs for
+                        # each model would not be unique. So far, we only need to search for uniquely defined values.
                         raise ValueError(f"Could not find a unique imsi definition of {v}")
                     else:
-                        format_dict[key] = result.pop()
-                # Now we format the original string from shell_config.json with desired values from imsi        
-                local_shell_config[k] = replace_variables(raw_shell_config, format_dict)
-        self._config['shell_config'] = local_shell_config
+                        format_dict[key] = result.pop() # assign the uniquely found value from the config in the placeholder dict
+                      
+                local_shell_config[k] = replace_variables(raw_shell_config[k], format_dict) # Carry out the actual replacements on the template COPY!
+        print("setting shell config")
+        self._config['shell_config'] = local_shell_config # Assign the actual shell config, to be used to print the file, etc.
 
     @property
     def shell_config(self):
@@ -562,7 +574,6 @@ class Simulation(Configuration):
         os.chdir(run_config_dir)
 
         # refresh the shell config
-        self._config['shell_config'] = {}
         self.set_shell_config()
 
         # Output the computational_environment file
@@ -832,7 +843,6 @@ def config_run():
     updated_config = sim.load_configuration()
     sim._config = update(sim._config, updated_config)
 
-    print(sim.shell_config)
     sim.setup()
 
 def update_run():
