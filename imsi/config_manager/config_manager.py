@@ -27,38 +27,27 @@ class ConfigDatabase:
                             f'database created from {self.imsi_config_path}')
         return parse_config_inheritance(config_realm_data, config_key)
 
+class ModelFactory:
+    @staticmethod
+    def create_from_database(db: ConfigDatabase, model_name: str):
+        model_data = db.get_parsed_config('models', model_name)
+        return Model(name=model_name, parameters=model_data)
+
+class ExperimentFactory:
+    @staticmethod
+    def create_from_database(db: ConfigDatabase, experiment_name: str):
+        experiment_data = db.get_parsed_config('experiments', experiment_name)
+        return Experiment(name=experiment_name, parameters=experiment_data)
 
 @dataclass
 class Experiment:
     name: str
     parameters: dict
 
-    @classmethod
-    def from_database(cls, db:ConfigDatabase, experiment_name:str):
-        experiment_data = db.get_parsed_config('experiments', experiment_name)
-        return cls(name=experiment_name, parameters=experiment_data)
-
 @dataclass
 class Model:
     name: str
     parameters: dict
-
-    @classmethod
-    def from_database(cls, db:ConfigDatabase, model_name:str):
-        model_data = db.get_parsed_config('models', model_name)
-        return cls(name=model_name, parameters=model_data)
-
-@dataclass 
-class Machine:
-    '''This class contains data on the machine being used
-    It is created by a MachineFactory'''
-
-    name: str
-    parameters: dict
-    
-    @classmethod
-    def from_database(cls, db: ConfigDatabase, machine_name: str = None):
-        return MachineFactory.create(db, machine_name)
 
 class MachineFactory:
     @staticmethod
@@ -79,51 +68,22 @@ class MachineFactory:
                 return k
         raise NameError(f'Could not find any IMSI-supported machine matching hostname {hostname}')
 
-    @classmethod
-    def create(cls, db: ConfigDatabase, machine_name: str = None):
+    @staticmethod
+    def create_from_database(db: ConfigDatabase, machine_name: str = None):
         machine_configs = db.get_config('machines')
         if not machine_name:
-            hostname = cls.get_hostname()
-            machine_name = cls.get_machine_name_from_hostname(machine_configs, hostname)
-
+            machine_name = MachineFactory.get_machine_name_from_hostname(machine_configs, MachineFactory.get_hostname())
         machine_data = db.get_parsed_config('machines', machine_name)
         return Machine(name=machine_name, parameters=machine_data)
-   
 
-#@dataclass 
-#class Machine:
-#    name: str
-#    parameters: dict
-#    
-#    # Should perhaps make a MachineFactory to take care of creation
-#    def get_hostname(self):
-#        """
-#        Get the hostname of the machine.
-#        """
-#        try:
-#            return socket.gethostname()
-#        except OSError as e:
-#            raise ValueError(f"Could not determine the hostname: {e}")
-#        
-#    def get_machinename_from_hostname(self, machine_configs, hostname):
-#        for k,v in machine_configs.items():
-#            result = re.search(v['nodename_regex'], hostname) # Could this be an if in .x.keys? (that would not be an regex)
-#            if result:
-#                break
-#        if not result:
-#            raise NameError(f'Could not find any imsi-supported machine matching hostname {hostname}')
-#        return k
-#
-#    @classmethod
-#    def from_database(cls, db:ConfigDatabase, machine_name:str=None):
-#        machine_configs = db.get_config('machines') # Could this coupling be reduced? Maybe injecting machine_configs?
-#        if not machine_name:
-#            hostname = self.get_hostname()
-#            machine_name = self.get_machinename_from_hostname(machine_configs, hostname)
-#         
-#        machine_data = db.get_parsed_config('machines', machine_name)
-#        return cls(name=machine_name, parameters=machine_data)
 
+@dataclass 
+class Machine:
+    '''This class contains data on the machine being used
+    It is created by a MachineFactory'''
+    name: str
+    parameters: dict
+    
 class Configuration:
     def __init__(self, model:Model, experiment:Experiment, machine:Machine):
         self.model = model
@@ -137,11 +97,14 @@ class Configuration:
 class ConfigManager:
     def __init__(self, imsi_config_path):
         self.db = ConfigDatabase(imsi_config_path)
+        self.model_factory = ModelFactory()
+        self.experiment_factory = ExperimentFactory()
+        self.machine_factory = MachineFactory()
 
     def create_configuration(self, model_name, experiment_name, machine_name=None, compiler_name=None):
-        experiment = Experiment.from_database(self.db, experiment_name)
-        model = Model.from_database(self.db, model_name)
-        machine = Machine.from_database(self.db, machine_name)
+        experiment = self.experiment_factory.create_from_database(self.db, experiment_name)
+        model = self.model_factory.create_from_database(self.db, model_name)
+        machine = self.machine_factory.create_from_database(self.db, machine_name)
         return Configuration(model, experiment, machine)
             
     
