@@ -1,3 +1,5 @@
+from abc import ABC, abstractmethod
+from typing import Dict
 from dataclasses import dataclass
 import copy
 import json
@@ -7,35 +9,79 @@ from imsi.utils import combine_configs, parse_config_inheritance, update
 
 @dataclass
 class Experiment:
+    '''Model experiment configuration dataclass
+    '''
     name: str
     parameters: dict
 
 @dataclass
 class Model:
+    '''Model configuration dataclass
+    '''
     name: str
     parameters: dict
 
 @dataclass
 class Machine:
+    '''Machine configuration dataclass
+    '''
     name: str
     parameters: dict
 
-class ConfigDatabase:
+@dataclass
+class Compiler:
+    '''Compiler configuration dataclass
+    '''
+    name: str
+    parameters: dict
+
+class ConfigDatabase(ABC):
+    '''Defines an abstract interface for a config DB
+       This might be useful if in the future different DBs could be used.
+       For instance there could be an sqlite or xml based db instead of json, 
+       which is why the ConfigDatabase abstraction is in place, allowing future
+       flexibility (Open for expansion, closed for change principle)
+
+       The interface defines two "get" methods which return a dictionary of the 
+       config      
+    '''
+    @abstractmethod
+    def get_config(self, config_name: str) -> Dict:
+        '''This would return all entries under a configuration category, for example
+        if config_name="machines", it would return a dict containing the configurations
+        for all machines in the library (which machine names as keys)'''
+        pass
+
+    @abstractmethod
+    def get_parsed_config(self, config_name: str, config_key: str) -> Dict:
+        '''Returns a specific named entry from a specific configuration category.
+        For example if config_name="machines", and config_key="ppp6", it would \
+        return a dict containing the machine configuration for ppp6'''
+        pass
+
+class JsonConfigDatabase(ConfigDatabase):
+    '''A specific implementation of a ConfigDatabase, which reads the inputs from a hierachy
+       of json files. 
+    '''
     def __init__(self, imsi_config_path):
         self.imsi_config_path = imsi_config_path
-        self.database = combine_configs(imsi_config_path)
+        self.database = self._load_config()
 
-    def get_config(self, config_name):
+    def _load_config(self) -> Dict:
+        return combine_configs(self.imsi_config_path)
+
+    def get_config(self, config_name: str) -> Dict:
         if config_name not in self.database:
             raise NameError(f'{config_name} not found in database created from {self.imsi_config_path}')
         return self.database[config_name]
 
-    def get_parsed_config(self, config_name, config_key):
+    def get_parsed_config(self, config_name: str, config_key: str) -> Dict:
         config_realm_data = self.get_config(config_name)
         if config_key not in config_realm_data:
             raise NameError(f'{config_key} not found in {config_name} in the configuration '
                             f'database created from {self.imsi_config_path}')
         return parse_config_inheritance(config_realm_data, config_key)
+
 
 class MachineFactory:
     @staticmethod
@@ -73,8 +119,10 @@ class Configuration:
                                           copy.deepcopy(experiment.parameters['components']))
 
 class ConfigManager:
-    def __init__(self, imsi_config_path):
-        self.db = ConfigDatabase(imsi_config_path)
+    # Injecting the DB is good, but it might be useful to initialize it inline.
+    def __init__(self, db: ConfigDatabase):
+        self.db = db
+        self.CONFIG_FILE_PATH = 'configuration.json'
 
     def create_configuration(self, model_name, experiment_name, machine_name=None, compiler_name=None):
         experiment = self.create_experiment(experiment_name)
@@ -92,10 +140,40 @@ class ConfigManager:
 
     def create_machine(self, machine_name: str = None) -> Machine:
         return MachineFactory.create_from_database(self.db, machine_name)
+    
+    def save_configuration(self, configuration: Configuration):
+        """Save the configuration to a file"""
+        config_dict = {
+            "model": configuration.model.__dict__,
+            "experiment": configuration.experiment.__dict__,
+            "machine": configuration.machine.__dict__
+        }
+        with open(self.CONFIG_FILE_PATH, 'w') as file:
+            json.dump(config_dict, file)
+
+    def load_configuration(self) -> Configuration:
+        """Load the configuration from a file"""
+        try:
+            with open(self.CONFIG_FILE_PATH, 'r') as file:
+                config_data = json.load(file)
+                # Reconstruct Model object
+                model = Model(**config_data['model'])
+                # Reconstruct Experiment object
+                experiment = Experiment(**config_data['experiment'])
+                # Reconstruct Machine object
+                machine = Machine(**config_data['machine'])
+                # Create Configuration object
+                return Configuration(model, experiment, machine)
+        except FileNotFoundError:
+            return None
+
 
 if __name__ == "__main__":
-    config_manager = ConfigManager(imsi_config_path='/home/swartn/canesm/imsi-config/')
+    db = JsonConfigDatabase(imsi_config_path='/home/swartn/canesm/imsi-config/')
+    config_manager = ConfigManager(db)
     configuration = config_manager.create_configuration(model_name='canesm51_p1',
                                                         experiment_name='cmip6-historical',
-                                                        machine_name='ppp6')
-    print(json.dumps(configuration.machine.parameters, indent=4))
+                                                        machine_name='robert')
+    config_manager.save_configuration(configuration)
+    configuration2 = config_manager.load_configuration()
+    print(json.dumps(configuration2.machine.name, indent=4))
