@@ -53,7 +53,7 @@ class ConfigDatabase(ABC):
     '''
     @abstractmethod
     def get_config(self, config_name: str) -> Dict:
-        '''This would return all entries under a configuration category, for example
+        '''Returns all entries under a configuration category, for example
         if config_name="machines", it would return a dict containing the configurations
         for all machines in the library (which machine names as keys)'''
         pass
@@ -74,22 +74,34 @@ class JsonConfigDatabase(ConfigDatabase):
         self.database = self._load_config()
 
     def _load_config(self) -> Dict:
+        '''Parses the imsi_config_path for all json files and combines
+        them into one big dict
+        '''
         return combine_configs(self.imsi_config_path)
 
     def get_config(self, config_name: str) -> Dict:
+        '''Returns all entries under a configuration category, for example
+        if config_name="machines", it would return a dict containing the configurations
+        for all machines in the library (which machine names as keys)'''
         if config_name not in self.database:
             raise NameError(f'{config_name} not found in database created from {self.imsi_config_path}')
         return self.database[config_name]
 
     def get_parsed_config(self, config_name: str, config_key: str) -> Dict:
+        '''Returns a specific named entry from a specific configuration category.
+        For example if config_name="machines", and config_key="ppp6", it would \
+        return a dict containing the machine configuration for ppp6'''
         config_realm_data = self.get_config(config_name)
         if config_key not in config_realm_data:
             raise NameError(f'{config_key} not found in {config_name} in the configuration '
                             f'database created from {self.imsi_config_path}')
         return parse_config_inheritance(config_realm_data, config_key)
 
-
 class MachineFactory:
+    '''A class to create instances of Machines
+       Implemented to encapsulate the several methods required,
+       this keeping the Machine class itself simple.
+    '''
     @staticmethod
     def create_from_database(db: ConfigDatabase, machine_name: str = None):
         machine_name = machine_name or MachineFactory.get_machine_name_from_hostname(db)
@@ -117,6 +129,9 @@ class MachineFactory:
             raise ValueError(f"Could not determine the hostname: {e}")
 
 class CompilerFactory:
+    '''Class containing methods to instantiate an instance of Compiler.
+    Like for machines, several parsing functions are required and encapsulated here.
+    '''
     @staticmethod
     def create_from_database(db: ConfigDatabase, machine, compiler_name: str = None):
         compiler_name = compiler_name or CompilerFactory.get_default_compiler(machine)
@@ -144,10 +159,15 @@ class CompilerFactory:
                 del compiler_config['machine_specific']
         return compiler_config
 
-   
-
     @staticmethod
+
     def process_compiler_appends(compiler_config: dict) -> dict:
+        ''' Loop over the structure and append fields that have the 'APPEND keyword
+            This is only done in the compiler config, and the jsons were made this
+            way to avoid repeating a lot. However, should be rationalized with
+            behaviour of other configs (APPEND is useful, but generally we only 
+            implicitly have add & replace using the standard parsing).
+        '''
         for language, lang_config in compiler_config.items():
          if isinstance(lang_config, collections.abc.MutableMapping):
              for options, values in lang_config.items():
@@ -164,30 +184,26 @@ class CompilerFactory:
                          del values['APPEND']
         return compiler_config
 
-#    @staticmethod
-#    def process_compiler_appends(compiler_config: dict) -> dict:
-#        """Process compiler-specific append options"""
-#        for language, lang_config in compiler_config.items():
-#            if isinstance(lang_config, dict):
-#                for options, values in lang_config.items():
-#                    if isinstance(values, dict) and "APPEND" in values:
-#                        append_options = values.pop("APPEND", {})
-#                        for option, flags in append_options.items():
-#                            if option in values:
-#                                values[option] += flags
-#                            elif "DEFAULT" in values:
-#                                values["DEFAULT"] += flags
-#                            else:
-#                                print(f"Nowhere found to append {option}")
-#        return compiler_config
-
 class Configuration:
-    '''This is a class used to compose all the elements of a configuration'''
+    '''This is a class used to compose all the elements of a configuration
+       Ultimately it is what defines a configuration.       
+    '''
     def __init__(self, model: Model, experiment: Experiment, machine: Machine, compiler: Compiler):
         self.model = model
         self.experiment = experiment
         self.machine = machine
         self.compiler = compiler
+        # This below is a one of the major conceptual issues. It arises because of the
+        # two degrees of freedom of Model and Experiment, which each contain "components".
+        # It should be revisited how to deal with this. Perhaps making a "Components" class
+        # which contains only the result of this experiment overlay on model defaults. 
+        # More generally, it is an open question whether the classes in general should
+        # have variables reflecting the structure within the jsons (like "components")
+        # or not. At some point, infrastructure will need to know what is there, but
+        # at the config_manager level, not knowing is somewhat convenient, because
+        # it means the structure can change without changing the classes. 
+        # But it is not fully realized, like for instance in CompilerFactory having
+        # to know that there is `machine_specifics` dicts, etc.
         self.combined_components = update(copy.deepcopy(model.parameters['components']),
                                           copy.deepcopy(experiment.parameters['components']))
 
@@ -199,11 +215,11 @@ class ConfigManager:
         self.CONFIG_FILE_PATH = 'configuration.json'
 
     def create_configuration(self, model_name, experiment_name, machine_name=None, compiler_name=None):
+        '''Create the individual instances of config elements and return a configuration composed of these'''
         experiment = self.create_experiment(experiment_name)
         model = self.create_model(model_name)
         machine = self.create_machine(machine_name)
         compiler = self.create_compiler(machine, compiler_name)
-        #compiler = Compiler(name='fake', parameters={})
         return Configuration(model, experiment, machine, compiler)
 
     def create_experiment(self, experiment_name: str) -> Experiment:
@@ -220,6 +236,7 @@ class ConfigManager:
     def create_compiler(self, machine: Machine, compiler_name: str = None) -> Compiler:
         return CompilerFactory.create_from_database(self.db, machine, compiler_name)
 
+    # Only for testing simple serialization
     def save_configuration(self, configuration: Configuration):
         """Save the configuration to a file"""
         config_dict = {
@@ -231,6 +248,7 @@ class ConfigManager:
         with open(self.CONFIG_FILE_PATH, 'w') as file:
             json.dump(config_dict, file)
 
+    # Only for testing simple de-serialization
     def load_configuration(self) -> Configuration:
         """Load the configuration from a file"""
         try:
@@ -251,6 +269,7 @@ class ConfigManager:
 
 
 if __name__ == "__main__":
+    # Create a configuration
     db = JsonConfigDatabase(imsi_config_path='/home/swartn/canesm/imsi-config/')
     config_manager = ConfigManager(db)
     configuration = config_manager.create_configuration(model_name='canesm51_p1',
@@ -259,7 +278,11 @@ if __name__ == "__main__":
                                                         #compiler_name='dog'
                                                         )
     config_manager.save_configuration(configuration)
+    
+    # Test print to verify things look sensible
     print(json.dumps(configuration.compiler.parameters, indent=2))
+
+    # Check that what is loaded == what is saved
     configuration2 = config_manager.load_configuration()
     assert configuration.experiment.parameters == configuration2.experiment.parameters
 
