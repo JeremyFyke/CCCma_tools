@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+import collections
 from typing import Dict
 from dataclasses import dataclass
 import copy
@@ -23,10 +24,15 @@ class Model:
 
 @dataclass
 class Machine:
-    '''Machine configuration dataclass
-    '''
     name: str
     parameters: dict
+
+    def get_default_compiler(self) -> str:
+        """Retrieve the default compiler from the machine configuration"""
+        compilers = self.parameters.get('compilers', [])
+        if not compilers:
+            raise ValueError("No compilers found in machine configuration")
+        return compilers[0]
 
 @dataclass
 class Compiler:
@@ -110,15 +116,83 @@ class MachineFactory:
         except OSError as e:
             raise ValueError(f"Could not determine the hostname: {e}")
 
+class CompilerFactory:
+    @staticmethod
+    def create_from_database(db: ConfigDatabase, machine, compiler_name: str = None):
+        compiler_name = compiler_name or CompilerFactory.get_default_compiler(machine)
+        compiler_configs = db.get_config('compilers')
+        if compiler_name not in compiler_configs.keys():
+            valid_compilers = ','.join(compiler_configs.keys())
+            raise NameError(f'Compiler {compiler_name} not in compiler list ({valid_compilers})')
+        compiler_config = copy.deepcopy(compiler_configs[compiler_name])
+        compiler_config = CompilerFactory.apply_machine_specific_compiler_opts(compiler_config, machine.name)
+        compiler_config = CompilerFactory.process_compiler_appends(compiler_config)
+        return Compiler(name=compiler_name, parameters=compiler_config)
+
+    @staticmethod
+    def get_default_compiler(machine: Machine) -> str:
+        """Retrieve the default compiler from the machine configuration"""
+        return machine.get_default_compiler()
+    
+    @staticmethod
+    def apply_machine_specific_compiler_opts(compiler_config: dict, machine_name: str) -> dict:
+        if 'machine_specific' in compiler_config:
+            machine_specifics = compiler_config['machine_specific']
+            if machine_name in machine_specifics:
+                machine_specific_overrides = copy.deepcopy(machine_specifics[machine_name])
+                compiler_config = update(compiler_config, machine_specific_overrides)
+                del compiler_config['machine_specific']
+        return compiler_config
+
+   
+
+    @staticmethod
+    def process_compiler_appends(compiler_config: dict) -> dict:
+        for language, lang_config in compiler_config.items():
+         if isinstance(lang_config, collections.abc.MutableMapping):
+             for options, values in lang_config.items():
+                 if isinstance(values, collections.abc.MutableMapping):
+                     option_keys = values.keys()
+                     if "APPEND" in option_keys:
+                         for k,v in values['APPEND'].items():
+                             if k in option_keys:
+                                 values[k] += v
+                             elif "DEFAULT" in option_keys:
+                                 values['DEFAULT'] += v
+                             else:
+                                 print(f"set_compiler_config: Nowhere found to append {k}")
+                         del values['APPEND']
+        return compiler_config
+
+#    @staticmethod
+#    def process_compiler_appends(compiler_config: dict) -> dict:
+#        """Process compiler-specific append options"""
+#        for language, lang_config in compiler_config.items():
+#            if isinstance(lang_config, dict):
+#                for options, values in lang_config.items():
+#                    if isinstance(values, dict) and "APPEND" in values:
+#                        append_options = values.pop("APPEND", {})
+#                        for option, flags in append_options.items():
+#                            if option in values:
+#                                values[option] += flags
+#                            elif "DEFAULT" in values:
+#                                values["DEFAULT"] += flags
+#                            else:
+#                                print(f"Nowhere found to append {option}")
+#        return compiler_config
+
 class Configuration:
-    def __init__(self, model: Model, experiment: Experiment, machine: Machine):
+    '''This is a class used to compose all the elements of a configuration'''
+    def __init__(self, model: Model, experiment: Experiment, machine: Machine, compiler: Compiler):
         self.model = model
         self.experiment = experiment
         self.machine = machine
+        self.compiler = compiler
         self.combined_components = update(copy.deepcopy(model.parameters['components']),
                                           copy.deepcopy(experiment.parameters['components']))
 
 class ConfigManager:
+    '''This class is used to establish configuration objects, as well as save/load them for later use'''
     # Injecting the DB is good, but it might be useful to initialize it inline.
     def __init__(self, db: ConfigDatabase):
         self.db = db
@@ -128,7 +202,9 @@ class ConfigManager:
         experiment = self.create_experiment(experiment_name)
         model = self.create_model(model_name)
         machine = self.create_machine(machine_name)
-        return Configuration(model, experiment, machine)
+        compiler = self.create_compiler(machine, compiler_name)
+        #compiler = Compiler(name='fake', parameters={})
+        return Configuration(model, experiment, machine, compiler)
 
     def create_experiment(self, experiment_name: str) -> Experiment:
         experiment_data = self.db.get_parsed_config('experiments', experiment_name)
@@ -141,12 +217,16 @@ class ConfigManager:
     def create_machine(self, machine_name: str = None) -> Machine:
         return MachineFactory.create_from_database(self.db, machine_name)
     
+    def create_compiler(self, machine: Machine, compiler_name: str = None) -> Compiler:
+        return CompilerFactory.create_from_database(self.db, machine, compiler_name)
+
     def save_configuration(self, configuration: Configuration):
         """Save the configuration to a file"""
         config_dict = {
             "model": configuration.model.__dict__,
             "experiment": configuration.experiment.__dict__,
-            "machine": configuration.machine.__dict__
+            "machine": configuration.machine.__dict__,
+            "compiler": configuration.compiler.__dict__
         }
         with open(self.CONFIG_FILE_PATH, 'w') as file:
             json.dump(config_dict, file)
@@ -162,8 +242,10 @@ class ConfigManager:
                 experiment = Experiment(**config_data['experiment'])
                 # Reconstruct Machine object
                 machine = Machine(**config_data['machine'])
+                # Reconstruct Compiler object
+                compiler = Compiler(**config_data['compiler'])
                 # Create Configuration object
-                return Configuration(model, experiment, machine)
+                return Configuration(model, experiment, machine, compiler)
         except FileNotFoundError:
             return None
 
@@ -173,7 +255,11 @@ if __name__ == "__main__":
     config_manager = ConfigManager(db)
     configuration = config_manager.create_configuration(model_name='canesm51_p1',
                                                         experiment_name='cmip6-historical',
-                                                        machine_name='robert')
+                                                        machine_name='robert',
+                                                        #compiler_name='dog'
+                                                        )
     config_manager.save_configuration(configuration)
+    print(json.dumps(configuration.compiler.parameters, indent=2))
     configuration2 = config_manager.load_configuration()
-    print(json.dumps(configuration2.machine.name, indent=4))
+    assert configuration.experiment.parameters == configuration2.experiment.parameters
+
