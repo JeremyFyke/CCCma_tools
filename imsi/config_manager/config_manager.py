@@ -26,7 +26,11 @@ class Model:
 class Machine:
     name: str
     parameters: dict
-
+    # This exists because it is required by CompilerFactory
+    # However, of course there are many other elements of `parameters`
+    # So whether this is an OK approach, or if the actual contents of
+    # parameters should be more explicitly resolved as class variables
+    # is a good question (also see below).
     def get_default_compiler(self) -> str:
         """Retrieve the default compiler from the machine configuration"""
         compilers = self.parameters.get('compilers', [])
@@ -151,6 +155,45 @@ class CompilerFactory:
     
     @staticmethod
     def apply_machine_specific_compiler_opts(compiler_config: dict, machine_name: str) -> dict:
+        """Apply machine-specific compiler options to the compiler configuration.
+    
+        This function applies machine-specific compiler options to the given compiler
+        configuration dictionary based on the specified machine name. If machine-specific
+        overrides are found in the compiler configuration for the given machine name, they
+        are applied to the compiler configuration dictionary, and the 'machine_specific'
+        key is removed from the resulting dictionary.
+    
+        Parameters:
+            compiler_config (dict): The compiler configuration dictionary.
+            machine_name (str): The name of the machine for which machine-specific
+                compiler options are to be applied.
+    
+        Returns:
+            dict: The compiler configuration dictionary with machine-specific options
+            applied, if available.
+    
+        Example:
+            compiler_config = {
+                'fortran': {
+                    'FC': 'ifort',
+                    'FFLAGS': {
+                        'DEFAULT': ['-O2'],
+                    },
+                },
+                'machine_specific': {
+                    'my_machine': {
+                        'fortran': {
+                            'FFLAGS': {
+                                'DEFAULT': ['-O3', '-xHOST'],
+                            },
+                        },
+                    },
+                },
+            }
+            machine_name = 'my_machine'
+            applied_config = apply_machine_specific_compiler_opts(compiler_config, machine_name)
+            # applied_config['fortran']['FFLAGS']['DEFAULT'] would now contain ['-O3', '-xHOST']
+        """
         if 'machine_specific' in compiler_config:
             machine_specifics = compiler_config['machine_specific']
             if machine_name in machine_specifics:
@@ -159,30 +202,67 @@ class CompilerFactory:
                 del compiler_config['machine_specific']
         return compiler_config
 
+
     @staticmethod
 
     def process_compiler_appends(compiler_config: dict) -> dict:
-        ''' Loop over the structure and append fields that have the 'APPEND keyword
-            This is only done in the compiler config, and the jsons were made this
-            way to avoid repeating a lot. However, should be rationalized with
-            behaviour of other configs (APPEND is useful, but generally we only 
-            implicitly have add & replace using the standard parsing).
-        '''
+        """Process compiler-specific append options in the compiler configuration.
+
+        This function iterates over the compiler configuration dictionary to find
+        fields that have the 'APPEND' keyword. It appends the values specified under
+        'APPEND' to the relevant list in the configuration, if the key is present.
+        This functionality exists, because the 'machine_specific' compiler
+        flags dictionaries might start with an `APPEND` key, indicating the machine 
+        specific options should be appended to the default options, rather than wholesale
+        replacing them (which occurs if the dict is defined without starting with the
+        APPEND key)
+
+        Parameters:
+            compiler_config (dict): The compiler configuration dictionary to be processed.
+
+        Returns:
+            dict: The modified compiler configuration dictionary with appended values.
+
+        Notes:
+            This function is specifically designed to handle compiler-specific append
+            options in the configuration. It loops through the structure and looks for
+            fields that contain the 'APPEND' keyword, then appends the specified values
+            to the relevant lists. This approach helps avoid repetition in the JSON
+            configuration files and provides flexibility in configuring compiler options.
+
+        Example:
+            compiler_config = {
+                'fortran': {
+                    'FC': 'ifort',
+                    'FFLAGS': {
+                        'DEFAULT': ['-O2'],
+                        'APPEND': {
+                            'DEFAULT': ['-g'],
+                            'OPENMP': ['-fopenmp']
+                        }
+                    }
+                }
+            }
+            processed_config = process_compiler_appends(compiler_config)
+            # The 'FFLAGS' list for 'DEFAULT' would now contain ['-O2', '-g'],
+            # and the 'FFLAGS' list for 'OPENMP' would contain ['-fopenmp'].
+        """
         for language, lang_config in compiler_config.items():
-         if isinstance(lang_config, collections.abc.MutableMapping):
-             for options, values in lang_config.items():
-                 if isinstance(values, collections.abc.MutableMapping):
-                     option_keys = values.keys()
-                     if "APPEND" in option_keys:
-                         for k,v in values['APPEND'].items():
-                             if k in option_keys:
-                                 values[k] += v
-                             elif "DEFAULT" in option_keys:
-                                 values['DEFAULT'] += v
-                             else:
-                                 print(f"set_compiler_config: Nowhere found to append {k}")
-                         del values['APPEND']
+            if isinstance(lang_config, collections.abc.MutableMapping):
+                for option, values in lang_config.items():
+                    if isinstance(values, collections.abc.MutableMapping):
+                        option_keys = values.keys()
+                        if "APPEND" in option_keys:
+                            for k, v in values['APPEND'].items():
+                                if k in option_keys:
+                                    values[k] += v
+                                elif "DEFAULT" in option_keys:
+                                    values['DEFAULT'] += v
+                                else:
+                                    print(f"Nowhere found to append {k}")
+                            del values['APPEND']
         return compiler_config
+
 
 class Configuration:
     '''This is a class used to compose all the elements of a configuration
