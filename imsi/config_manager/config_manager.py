@@ -1,3 +1,28 @@
+"""This module provides classes and utilities for managing configurations,
+   including models, experiments, machines, compilers, and their interactions.
+
+   The module includes classes for defining configuration elements such as
+   Model, Experiment, Machine, and Compiler. Additionally, it provides a
+   Configuration class for composing these elements into a complete configuration.
+
+   ConfigManager is a class used to establish configuration objects and
+   facilitate saving and loading configurations for later use. The module also
+   includes abstract classes such as ConfigDatabase for defining an abstract
+   interface for a configuration database and its concrete implementation JsonConfigDatabase.
+
+   Lastly, the module contains Factory classes such as MachineFactory and CompilerFactory,
+   which provide methods for creating instances of Machines and Compilers respectively,
+   and applying machine-specific compiler options.
+
+   The module is designed to support flexibility in configuration management,
+   allowing configurations to be composed, serialized, and deserialized.
+
+   This module is a WIP. It is next required to create infrastructure
+   modules that use the configurations created here.
+
+   Neil Swart, April 2024
+"""
+
 from abc import ABC, abstractmethod
 import collections
 from typing import Dict
@@ -24,6 +49,7 @@ class Model:
 
 @dataclass
 class Machine:
+    '''Machine configuration dataclass'''
     name: str
     parameters: dict
     # This exists because it is required by CompilerFactory
@@ -156,22 +182,22 @@ class CompilerFactory:
     @staticmethod
     def apply_machine_specific_compiler_opts(compiler_config: dict, machine_name: str) -> dict:
         """Apply machine-specific compiler options to the compiler configuration.
-    
+
         This function applies machine-specific compiler options to the given compiler
         configuration dictionary based on the specified machine name. If machine-specific
         overrides are found in the compiler configuration for the given machine name, they
         are applied to the compiler configuration dictionary, and the 'machine_specific'
         key is removed from the resulting dictionary.
-    
+
         Parameters:
             compiler_config (dict): The compiler configuration dictionary.
             machine_name (str): The name of the machine for which machine-specific
                 compiler options are to be applied.
-    
+
         Returns:
             dict: The compiler configuration dictionary with machine-specific options
             applied, if available.
-    
+
         Example:
             compiler_config = {
                 'fortran': {
