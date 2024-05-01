@@ -960,6 +960,43 @@ function calc_chunk_stop_date(){
     printf "%04d-%02d-%02d" $end_year $end_month $end_day
 }
 
+function csf_mv_files_to_dir(){
+    # This function moves all files matching a pattern ($1) into a directory ($2)
+    # and if $3=verify, it will ensure that there is at least one
+    # match.
+    if [ -z "$1" ]; then 
+        echo "ERROR: no files provided to files_to_dir" ; 
+        #exit 1 
+    else 
+        file_pattern=$1 
+    fi
+
+    if [ -z "$2" ]; then 
+         echo "ERROR: no directory provided to files_to_dir" ; exit 1 
+    else 
+         target_dir=$2
+         #exit 1
+    fi
+
+    VERIFY=0
+    DOMV=1
+    if ! [ -z "$3" ]; then
+        if [ "$3" == "verify" ]; then
+            files=`ls -1 $file_pattern 2>/dev/null`
+            if [ -z $files ]; then
+                echo "ERROR: No files found matching $file_pattern in file_to_dir"
+                DOMV=0
+            fi
+        else 
+            echo "ERROR: invalid argurment $3 provided to files_to_dir" 
+          #  exit 1
+        fi
+    fi
+    if [ "$DOMV" == 1 ]; then
+        mkdir -p $target_dir
+        mv $file_pattern $target_dir
+    fi
+}
 function calc_chunk_start_date(){
     set -e 
     # take in a given stop date (YYYY-MM-DD) and and chunk time (in months) and

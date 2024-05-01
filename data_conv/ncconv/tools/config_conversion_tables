@@ -2,7 +2,7 @@
 set -e
 function usage(){
     echo "$(basename $0): [ -a EXTRA_JSON_FILES_TO_ADD ] [ -l LICENSE_PATT ] ncconv_dir=NCCONV_DIR dest_dir=DEST_DIR"
-    echo "                  runid=RUNID conv_project=CONV_PROJECT source_id=SOURCE_ID exp_id=EXPERIMENT_ID"
+    echo "                  runid=RUNID source_id=SOURCE_ID exp_id=EXPERIMENT_ID"
     echo "                  activity_id=ACTIVITY_ID [subexp_id=SUBEXPERIMENT_ID]"
     echo ""
     echo "  Configure the cmorization conversion tables, which define the variable conversions and the allowed"
@@ -19,7 +19,6 @@ function usage(){
     echo "  Arguments:"
     echo "      ncconv_dir:     directory containing the netcdf conversion repo"
     echo "      dest_dir:       directory where to store the run specific conversion tables"
-    echo "      conv_project:   defines what project the conversion will use (i.e. CMIP6 or SNAPSI)"
     echo "      runid:          unique runid for this run"
     echo "      source_id:      the model source id for this run (i.e. CanESM5-1)"
     echo "      exp_id:         the experiment for the run (i.e. historical)"
@@ -47,7 +46,7 @@ function parse_args(){
     shift $(( OPTIND - 1 ))
 
     # Parse Arguments
-    required_args="ncconv_dir dest_dir conv_project runid source_id exp_id activity_id subexp_id"
+    required_args="ncconv_dir dest_dir runid source_id exp_id activity_id subexp_id"
     for arg in "$@"; do
         case $arg in
             *=*)
@@ -56,7 +55,6 @@ function parse_args(){
                 case $var in
                      ncconv_dir) ncconv_dir=$val ;;
                        dest_dir) dest_dir=$val ;;
-                   conv_project) conv_project=$val ;;
                           runid) runid=$val ;;
                       source_id) source_id=$val ;;
                          exp_id) exp_id=$val ;;
@@ -92,10 +90,28 @@ function get_tables(){
     # Get conversion tables from version control
     #   so they can be potentially modified for this run/conversion
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    src_dir=${ncconv_dir}/projects/${conv_project}
-    conv_dir=${dest_dir}/${conv_project}
-    mkdir -p $conv_dir
-    cp -r ${src_dir} ${dest_dir}
+    src_dir=${ncconv_dir}
+
+    # define source locations
+    src_variable_table_dir=${src_dir}/tables/variable_tables            # defines the mapping between output time-series and cmorized vars
+    src_cmor_table_dir=${src_dir}/cmor_tools/cmip6-cmor-tables/Tables   # defines the controlled vocabulary (CV) that CMOR uses
+    src_source_cv_dir=${src_dir}/cmor_tools/CMIP6_CVs                   # defines the upstream CV definitions that produces the cmor_table_dir
+                                                                        #   NOTE: the source id file from here is used (this should be the only one)
+
+    # define conversion specific target locations
+    conv_variable_table_dir=${dest_dir}/variable_tables
+    conv_cmor_table_dir=${dest_dir}/cmor_tables
+    conv_source_cv_dir=${dest_dir}/source_cv_tables
+    conv_main_cv_file=${conv_cmor_table_dir}/CMIP6_CV.json
+
+    # populate!
+    mkdir -p $dest_dir
+    mkdir -p $conv_variable_table_dir
+    mkdir -p $conv_cmor_table_dir
+    mkdir -p $conv_source_cv_dir
+    cp -r $src_variable_table_dir/* $conv_variable_table_dir
+    cp -r $src_cmor_table_dir/* $conv_cmor_table_dir
+    cp -r $src_source_cv_dir/* $conv_source_cv_dir
 }
 
 function add_to_tables(){
@@ -110,9 +126,6 @@ function add_to_tables(){
     #
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     file_prefix="cccma_" # currently we assume this static prefix.. but this could be mod'd in the future
-    conv_cmor_table_dir=${conv_dir}/cmor-tables
-    conv_variable_table_dir=${conv_dir}/cccma-tables
-    conv_main_cv_file=${conv_cmor_table_dir}/${conv_project}_CV.json
 
     if [[ ! -d "${path2extra_json_files}" ]]; then
         >&2 echo "$path2extra_json_files doesnt exist!"
