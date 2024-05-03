@@ -250,13 +250,8 @@ def translate_resource_requests(config_settings : dict):
         "agcm_runtime_diag" : {
             "memory" : _set_memory('memory_agcm_rtd', config_settings)
         },
-        "rebuild_ocean_tiles" : {
-            "memory"    : _set_memory('memory_rebuild_ocean_tiles', config_settings),
-            "wallclock" : _set_wallclock('wallclock_rebuild_ocean_tiles', config_settings)
-        },
-        "netcdf_conv" : {
-            "memory"    : _set_memory('memory_netcdf_conv', config_settings),
-            "wallclock" : _set_wallclock('wallclock_netcdf_conv', config_settings)
+        "rebuild_agcm_tiles" : {
+            "processors" : config_settings.get("nprocs_rebuild_agcm_tiles", None)
         }}
 
     # populate fields in config_settings, if modifications are actually requested
@@ -310,33 +305,6 @@ def set_experiment_flow(module_directory: Path, defaults_directory: Path, config
             shutil.copy(default_flow_file, run_flow_file)
         module_flow_files[module] = run_flow_file
 
-    # configure the necessary flow files
-    if config_settings['config'] == "AMIP":
-        # remove ESM ocean, and OMIP nodes
-        trim_nodes(".*ocean.*", module_flow_files['postproc'])
-        trim_nodes(".*omip.*", module_flow_files['postproc'])
-    elif config_settings['config'] == "OMIP":
-        # remove ESM agcm, and AMIP nodes
-        trim_nodes(".*agcm.*", module_flow_files['postproc'])
-        trim_nodes(".*amip.*", module_flow_files['postproc'])
-    elif config_settings['config'] == "ESM":
-        # remove AMIP and OMIP nodes
-        trim_nodes(".*amip.*", module_flow_files['postproc'])
-        trim_nodes(".*omip.*", module_flow_files['postproc'])
-    if config_settings['number_of_model_chunks'] != config_settings['number_of_postproc_chunks']:
-        desired_dependency_relationship = int(config_settings['number_of_model_chunks'])/int(config_settings['number_of_postproc_chunks'])
-        update_loop_dependencies(loop_name = 'rebuild_loop', dependency_target = "model_loop",
-                                 flow_file = module_flow_files['postproc'],
-                                 dependency_relationship = desired_dependency_relationship,
-                                 number_of_iterations = int(config_settings['number_of_postproc_chunks']))
-        update_loop_dependencies(loop_name = 'diagnostics_loop', dependency_target = "model_loop",
-                                 flow_file = module_flow_files['postproc'],
-                                 dependency_relationship = desired_dependency_relationship,
-                                 number_of_iterations = int(config_settings['number_of_postproc_chunks']))
-        update_loop_dependencies(loop_name = 'wrap_up_loop', dependency_target = "model_loop",
-                                 flow_file = module_flow_files['postproc'],
-                                 dependency_relationship = desired_dependency_relationship,
-                                 number_of_iterations = int(config_settings['number_of_postproc_chunks']))
 
 def update_loop_dependencies(loop_name : str, dependency_target : str, flow_file : Path,
                              dependency_relationship : int, number_of_iterations : int,

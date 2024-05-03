@@ -3,4 +3,4 @@
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Delete various file groups
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-source clean_run_files.sh
+source ${CANESM_SRC_ROOT}/CanDIAG/diag4/clean_run_files.sh
