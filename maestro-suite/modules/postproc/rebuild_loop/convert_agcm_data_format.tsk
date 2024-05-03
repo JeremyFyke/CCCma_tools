@@ -1,0 +1,3 @@
+if (( with_fst2cccma == 1 )); then
+    source ${CANESM_SRC_ROOT}/CanDIAG/diag4/rpnfstd_2_cccma.sh
+fi
