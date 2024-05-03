@@ -1,14 +1,5 @@
 #!/bin/bash
 set -e
-# Executable script that takes in the canesm.cfg file for a given run
-# and produces a config/ directory that contains many input files to
-# be used by other processes throughout the CanESM pipeline, eg:
-#   - namelists
-#   - shell parameters files
-#   - compilation templates
-#   - runtime/compilation environment files
-#
-# Functions are defined at the top. See code below MAIN PROGRAM for how they are called
 
 THIS_SCRIPT_PATH=$(type $0|awk '{print $3}') # pathname of this script
 THIS_SCRIPT_NAME=$(basename $THIS_SCRIPT_PATH)
@@ -18,7 +9,7 @@ THIS_SCRIPT_NAME=$(basename $THIS_SCRIPT_PATH)
 function usage(){
     echo "$(basename $0): config_file=canesm.cfg"
     echo ""
-    echo "  Configure canesm experiment, producing a 'config' directory in the simulation directory"
+    echo "  Configure canesm-gem experiment, producing a 'config' directory in the simulation directory"
     echo "      populated with configuration files (i.e. namelists, compilation templates, environment files,"
     echo "      etc."
     echo ""
@@ -60,99 +51,58 @@ function parse_arguments(){
     return 0
 }
 
-#*********************************************#
-#           MAIN PROGRAM
-#*********************************************#
+#~~~~~~~~~~~~~~
+# MAIN PROGRAM
+#~~~~~~~~~~~~~~
 call_dir=$(pwd)
-mod_nl_log_file="${call_dir}/.mod_nl_$$_change.log"
-
-#~~~~~~~~~~~~~~~~~
-# Parse Arguments
-#~~~~~~~~~~~~~~~~~
+mod_nl_log_file=${call_dir}/.mod_nl_$$_change.log
 parse_arguments $@
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Get config and other shell functions
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Note: variables from the raw env setup file need to determine the location
-#   of these files, else get_canesm_config_params won't properly register the evaluated config file
-source ${CCRNSRC}/CanESM/CCCma_tools/tools/CanESM_shell_functions.sh
-source ${CCRNSRC}/CanESM/CCCma_tools/tools/CanESM_config_functions.sh
+# NOTE: variables from the raw env setup file need to determine the location of these files
+#   else get_canesm_config_params won't properly register the evaluated config file
+source ${WRK_DIR}/CanESM/CCCma_tools/tools/CanESM_shell_functions.sh
+source ${WRK_DIR}/CanESM/CCCma_tools/tools/CanESM_config_functions.sh
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Store config settings in an evaluated shell var file
-#   to be used in downstream jobs/tasks
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Store the evaluated canesm.cfg file and source it into the env
 shell_params_file="canesm-shell-params.sh"
 get_canesm_config_params $config_file $shell_params_file
 source $shell_params_file
 
-#~~~~~~~~~~~~~~~~~~~~~~~
-# Setup config directory
-#~~~~~~~~~~~~~~~~~~~~~~~
-run_config_dir=${WRK_DIR}/config
-mkdir -p ${run_config_dir}
-pushd ${run_config_dir} >> /dev/null
-[[ -d $RUNID_ROOT/data ]] || mkdir -p $RUNID_ROOT/data
+# create config directory
+mkdir -p ${WRK_DIR}/config
+mv ${shell_params_file} ${WRK_DIR}/config
+pushd ${WRK_DIR}/config >> /dev/null
 
-# bring shell params file in
-mv ${call_dir}/${shell_params_file} .
-
-# get environment/compilation files
+# get the platform setting
 get_platform_config $CANESM_SRC_ROOT $PLATFORM $COMPILER
 
-# get base file defaults
-cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/model_run_basefile_defaults.cfg .
-cp ${CANESM_SRC_ROOT}/CONFIG/COMMON/basefile_defaults/*.cfg .
+# get the dev setup files
+# NOTE: this will overwrite the runtime env file
+cp -r ${INF_SRC_ROOT}/config_defaults/* ${WRK_DIR}/config
+rm -f ${WRK_DIR}/config/canesm.cfg # remove default canesm.cf
 
-# add simulation timing variables to the shell parameters file
+# Set the time varaibles
 set_simulation_time_vars run_start_time=$run_start_time run_stop_time=$run_stop_time \
                          run_segment_start_time=$start_time run_segment_stop_time=$stop_time \
-                         model_chunk_size=$months model_internal_chunk_size=$months_run \
-                         postproc_chunk_size=$POSTPROC_CHUNK_SIZE config_var_file=${shell_params_file}
-
-# make link to associated cppdef directory
-ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/cppdefs cppdefs
+                         model_chunk_size=$months model_internal_chunk_size=$months \
+                         postproc_chunk_size=$POSTPROC_CHUNK_SIZE \
+                         config_var_file=${WRK_DIR}/config/${shell_params_file}
 
 # get and configure namelists
-[[ "$CONFIG" == "ESM" ]] && set_model_variant_settings # apply model variant settings for coupled runs (i.e. p1/p2)
+# CURRENTLY ONLY HANDLING COUPLER AND NEMO NAMELISTS
 namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
-
 mkdir -p namelists
 pushd namelists >> /dev/null
-case $CONFIG in
-    "ESM")
-        get_and_config_agcm_namelists $namelist_storage_dir $agcm_namelists
-        get_and_config_nemo_namelists $namelist_storage_dir $nemo_namelists
-        get_and_config_coupler_namelists $namelist_storage_dir $coupler_namelists
-        ;;
-    "AMIP")
-        get_and_config_agcm_namelists $namelist_storage_dir $agcm_namelists
-        get_and_config_coupler_namelists $namelist_storage_dir $coupler_namelists
-        ;;
-    "OMIP")
-        get_and_config_nemo_namelists $namelist_storage_dir $nemo_namelists
-        ;;
-esac
-popd >> /dev/null
-echo ""
-echo "Configured run namelists and stored in config/namelists! See $(basename $mod_nl_log_file) for configuration modifications."
-echo ""
+get_and_config_nemo_namelists    $namelist_storage_dir $nemo_namelists
+get_and_config_coupler_namelists $namelist_storage_dir $coupler_namelists
 
 popd >> /dev/null
+popd >> /dev/null
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Setup/Configure additional infrastructure
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# set up the data directories
-source config/${compute_system}.compute_system.cfg
-create_data_dirs 
-
-if [[ $SEQUENCER == "MAESTRO" ]]; then
+# set up  the sequencer
+if [[ $SEQUENCER == "maestro" ]]; then
     config-maestro ${SEQ_EXP_HOME} ${WRK_DIR}/config
 fi
 
-# if desired, setup conversion tables (netcdf conversion)
-if (( with_netcdf_conv == 1 )); then
-    pop_nc_tables config=${WRK_DIR}/config/canesm-shell-params.sh srcdir=$CCRNSRC
-fi
+echo "Config directory created!"
