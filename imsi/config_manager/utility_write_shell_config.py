@@ -6,6 +6,7 @@ from imsi.utils import get_date_string, flatten, recursive_lookup, replace_varia
 import copy
 import collections
 import re
+import json
 
 def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dict:
     """Set shell parameters based on shell_config.json and internal imsi variables
@@ -56,15 +57,16 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
 
 if __name__ == "__main__":
     # Create a test configuration and use it to write the computational environment file
-    db = JsonConfigDatabase(imsi_config_path='/home/n/nswart/nswart/canesm/imsi-config/')
+    db = JsonConfigDatabase(imsi_config_path='/home/swartn/canesm/imsi-config/')
     config_manager = ConfigManager(db)
     configuration = config_manager.create_configuration(model_name='canesm51_p1',
                                                         experiment_name='cmip6-historical',
                                                         machine_name='niagara',
                                                         )
     print(configuration.machine.name, configuration.experiment.name)
-    config_dict = configuration.combined_components
+    config_dict = configuration.full_config_dict
     config_dict['runid'] = 'ncs001'
-    config_dict['runid'] = 'ncs001'
+    config_dict['work_dir'] = '/home/path'
+    config_dict['source_path'] = '/home/path'
     shell_config = set_shell_config(db.get_config('shell_config'), config_dict)
     print(json.dumps(shell_config, indent=2))

@@ -299,19 +299,16 @@ class Configuration:
         self.experiment = experiment
         self.machine = machine
         self.compiler = compiler
-        # This below is a one of the major conceptual issues. It arises because of the
-        # two degrees of freedom of Model and Experiment, which each contain "components".
-        # It should be revisited how to deal with this. Perhaps making a "Components" class
-        # which contains only the result of this experiment overlay on model defaults. 
-        # More generally, it is an open question whether the classes in general should
-        # have variables reflecting the structure within the jsons (like "components")
-        # or not. At some point, infrastructure will need to know what is there, but
-        # at the config_manager level, not knowing is somewhat convenient, because
-        # it means the structure can change without changing the classes. 
-        # But it is not fully realized, like for instance in CompilerFactory having
-        # to know that there is `machine_specifics` dicts, etc.
-        self.combined_components = update(copy.deepcopy(model.parameters['components']),
-                                          copy.deepcopy(experiment.parameters['components']))
+        
+        # This combines the model and experiment parameters, with experiment
+        # paramters taking precedence when there is overlap
+        merged_model_experiment = update(copy.deepcopy(model.parameters),
+                                          copy.deepcopy(experiment.parameters))
+        # This exists to easily parse in creating shell_parameters, but there is
+        # likely a better way
+        self.full_config_dict = {'experiment': merged_model_experiment, 
+                                 'compiler': compiler.parameters,
+                                 'machine': machine.parameters}
 
 class ConfigManager:
     '''This class is used to establish configuration objects, as well as save/load them for later use'''
