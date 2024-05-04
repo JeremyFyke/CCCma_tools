@@ -131,7 +131,7 @@ def parse_config_inheritance(configs, selected_config, config_hierachy=None):
           layer configurations in the correct order of inheritance.
     """
     # Curiously, assigning config_hierachy to an empty default
-    # leads to persistent values leaking across function calls.
+    # leads to persistent values leaking across function calls. -> probably due to lists being mutable.
     if config_hierachy is None:
         config_hierachy = [] 
     config = configs[selected_config]
