@@ -5,6 +5,7 @@ from config_manager import Configuration, JsonConfigDatabase, ConfigManager
 from imsi.utils import get_date_string, flatten
 import copy
 import collections
+import json
 
 def write_computational_environment(configuration: Configuration):
     """Writes out a file that can be sourced in a shell
@@ -77,20 +78,15 @@ def write_compilation_template(configuration: Configuration):
         f.write("\n\n#Compiler flag options\n")
         for language, lang_config in compiler_config.items():
             f.write(f'\n\n#{language} options\n')
-            # Basically what is happening here is we are collapsing the structure
-            # below a given language (e.g. fortran). Then if a key (e.g. FFLAGS)
-            # appears at the top-level, it overwrites the values for that key under "all", however
-            # if it appears below an "APPEND" key, it is appended to the values under "all".
-            # There might be a slicker way (reduce?), but this produces the desired behaviour.
+
             if isinstance(lang_config, collections.abc.MutableMapping):
                 flat_lang_config = flatten(lang_config)
                 for k,v in flat_lang_config.items():
-                    knoappend = k.replace('APPEND_','')
                     if isinstance(v, list):
                         argstr=' '.join(v)
                     else:
                         argstr=v
-                    f.write(f'{knoappend}={argstr}\n')
+                    f.write(f'{k}={argstr}\n')
 
 if __name__ == "__main__":
     # Create a test configuration and use it to write the computational environment file
@@ -98,8 +94,9 @@ if __name__ == "__main__":
     config_manager = ConfigManager(db)
     configuration = config_manager.create_configuration(model_name='canesm51_p1',
                                                         experiment_name='cmip6-historical',
-                                                        machine_name='niagara',
+                                                        machine_name='ppp6',
                                                         #compiler_name='dog'
                                                         )
     write_computational_environment(configuration)
     write_compilation_template(configuration)
+    print(json.dumps(configuration.compiler.parameters, indent=2))
