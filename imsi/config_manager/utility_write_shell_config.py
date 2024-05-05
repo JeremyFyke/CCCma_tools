@@ -84,6 +84,23 @@ def write_shell_parameters(shell_config):
         for k,v in shell_config.items():
             f.write(f'export {k}={v}\n')
 
+def write_flattened_config(full_config_dict):
+    """
+    This creates a shell_parameters file for the simulation, that contains
+    variable definitions required by downstream shell scripting.
+    This should be as limited as possible, since hopefully there is minimal
+    downstream shell scripting. However, it is required during development
+    with mixed shell-python scripting.
+    """                
+    flattened_config = flatten(copy.deepcopy(full_config_dict))
+
+    with open(f'flattened_config', 'w') as f: 
+        f.write("# Imsi created file\n")
+        datestr = get_date_string()
+        #f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date: {datestr}\n")
+        for k,v in flattened_config.items():
+            f.write(f'export {k}={v}\n')
+
 if __name__ == "__main__":
     # Create a test configuration and use it to write the computational environment file
     db = JsonConfigDatabase(imsi_config_path='/home/swartn/canesm/imsi-config/')
@@ -100,3 +117,11 @@ if __name__ == "__main__":
     shell_config = set_shell_config(db.get_config('shell_config'), config_dict)
     print(json.dumps(shell_config, indent=2))
     write_shell_parameters(shell_config)
+    # example of how this could be the end point for imsi and shell utlities could take over
+    # That would be a failure, but is nonetheless possible. In this case, imsi could only be used
+    # to ingest data from jsons and do the basic inheritance, but not really much else.
+    # If nothing else, what this provides is super consistent variable naming in the system
+    # but also of course, the json organization. So even this would be an improvement on
+    # what we have, but would be a bit underwhelming given the potential for embracing
+    # python based utilities that can leverage the power of the data structures more effectively.
+    write_flattened_config(config_dict) 
