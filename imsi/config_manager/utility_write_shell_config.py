@@ -8,6 +8,10 @@ import collections
 import re
 import json
 
+
+# TODO: better deal with paths/dirs. Remove assumptions and ad hoc creations.
+#      - instead explicitly pass locations/paths to write files, or to copy things to
+
 def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dict:
     """Set shell parameters based on shell_config.json and internal imsi variables
     Parameters:

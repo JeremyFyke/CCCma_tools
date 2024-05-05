@@ -387,5 +387,5 @@ if __name__ == "__main__":
 
     # Check that what is loaded == what is saved
     configuration2 = config_manager.load_configuration()
-    assert configuration.experiment.parameters == configuration2.experiment.parameters
+    assert configuration.full_config_dict == configuration2.full_config_dict
 
