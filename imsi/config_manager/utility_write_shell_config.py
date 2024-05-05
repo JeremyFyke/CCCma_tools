@@ -25,7 +25,8 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
     # raw mapping of imsi to shell variables defined in shell_config.json
     # i.e. raw_shell_config is a template, containing {{var}}, where <var> is to be replaced
     raw_shell_config = copy.deepcopy(shell_config_template) 
-    
+    full_config_dict = copy.deepcopy(full_config_dict) # avoid accidentally modifying upstream mutable dict
+
     local_shell_config = {} # tmp structure to collect replacements
     # For each line of the template, look for {{variable}} to be replaced.
     for k, v in raw_shell_config.items():
@@ -52,8 +53,36 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
                     format_dict[key] = result.pop() # assign the uniquely found value from the config in the placeholder dict
                   
             local_shell_config[k] = replace_variables(raw_shell_config[k], format_dict) # Carry out the actual replacements on the template COPY!
-    
+
+    # This adds selected information from each component to the list of shell parameters, include exe names and MPI sizes.
+    for component, component_config in full_config_dict['experiment']['components'].items():
+        if "exec" in component_config.keys():
+            local_shell_config[f'{component}_EXEC'] = component_config["exec"]
+        if "resources" in component_config.keys():
+            # assumes both mpiprocs and ompthreads are present
+            local_shell_config[f'{component}_MPIPROCS'] = component_config["resources"]["mpiprocs"]
+            local_shell_config[f'{component}_OMPTHREADS'] = component_config["resources"]["ompthreads"]
+        if "config" in component_config.keys():
+            local_shell_config[f'{component}_CONFIG'] = component_config["config"]
+
     return local_shell_config 
+
+def write_shell_parameters(shell_config):
+    """
+    This creates a shell_parameters file for the simulation, that contains
+    variable definitions required by downstream shell scripting.
+    This should be as limited as possible, since hopefully there is minimal
+    downstream shell scripting. However, it is required during development
+    with mixed shell-python scripting.
+    """                
+    shell_config = copy.deepcopy(shell_config)
+
+    with open(f'shell_parameters', 'w') as f: 
+        f.write("# Imsi created shell environment file\n")
+        datestr = get_date_string()
+        #f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date: {datestr}\n")
+        for k,v in shell_config.items():
+            f.write(f'export {k}={v}\n')
 
 if __name__ == "__main__":
     # Create a test configuration and use it to write the computational environment file
@@ -70,3 +99,4 @@ if __name__ == "__main__":
     config_dict['source_path'] = '/home/path'
     shell_config = set_shell_config(db.get_config('shell_config'), config_dict)
     print(json.dumps(shell_config, indent=2))
+    write_shell_parameters(shell_config)
