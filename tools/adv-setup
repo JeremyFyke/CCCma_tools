@@ -6,12 +6,8 @@ set -e
 #~~~~~~~~~~~~~~
 # Set defaults
 #~~~~~~~~~~~~~~
-DEFAULT_SCRATCH_SPACE_ROOT=/space/hall6/sitestore/eccc/crd/ccrn/ccrn_tmp
-CENTRAL_CANAM_REPO=git@gitlab.science.gc.ca:CanESM/CanAM.git
-DEFAULT_RUNPATH_ROOT=/space/hall6/sitestore/eccc/crd/ccrn/
-RUN_TEMP_FILES_STORAGE_DIR=/home/ords/crd/ccrn/$(whoami)/canesm_runs
-CANESM_ESMF_INSTALL_DIR=/home/scrd102/cccma_libs/esmf/ESMF_8_1_1
-CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd102/canesm_runs/v5.1.5-0.0.2/CanESM/CanDIAG
+DEFAULT_SITE_PROFILE=u2_site_profile
+CENTRAL_CANAM_REPO=git@gitlab.science.gc.ca:CanESM/CanAM.git # needed to get tags to satisfy GEM cmake
 
 #~~~~~~~~~~~~~~~~~~~
 # Define Functions
@@ -19,10 +15,17 @@ CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd102/canesm_runs/v5.1.5-0.0.2/CanESM/Can
 function process_setup_params(){
     [[ -z $canesm_runid               ]] && { echo "canesm-gem-setup: canesm_runid is required from parent script!"; return 1;}
     [[ -z $temp_canesm_clone_location ]] && { echo "canesm-gem-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
-    [[ -z $temp_inf_clone_location    ]] && { echo "canesm-gem-setup: temp_inf_clone_location is required from parent script!"; return 1;}
 
     return 0
 }
+
+function load_site_profile(){
+    # load the site profile to determine storage locations
+    source ${temp_canesm_clone_location}/CCCma_tools/generic/${DEFAULT_SITE_PROFILE}
+    [[ -z $RUN_TEMP_FILES_STORAGE_DIR ]] && { echo "canesm-setup: failed to load RUN_TEMP_FILES_STORAGE_DIR from site profile!"; return 1 ;}
+    return 0
+}
+
 function setup_run_directory(){
     local user_choice
     local remove_run_dir
@@ -49,20 +52,17 @@ function setup_run_directory(){
     export WRK_DIR=$(pwd)/${canesm_runid}
     export RUNID_TMP_STRG_DIR=${RUN_TEMP_FILES_STORAGE_DIR}/${canesm_runid}
     export SRC_DIR=${RUNID_TMP_STRG_DIR}/CanESM
-    export INF_DIR=${RUNID_TMP_STRG_DIR}/infrastructure
 
     # Create directories
     mkdir $WRK_DIR
     mkdir -p $RUNID_TMP_STRG_DIR
     mv $temp_canesm_clone_location $SRC_DIR
-    mv $temp_inf_clone_location $INF_DIR
 
     # Link Source and Inf dir back to WRK_DIR for easy access
-    ( cd $WRK_DIR; ln -s $SRC_DIR; ln -s $INF_DIR )
+    ( cd $WRK_DIR; ln -s $SRC_DIR )
     
     # Reset git index after moving repos
     ( cd $SRC_DIR; git status > /dev/null 2>&1 )
-    ( cd $INF_DIR; git status > /dev/null 2>&1 )
 
     # TEMPORARY: add central canam repo and fetch tags to satisfy Gem's cmake system's need for tags
     ( cd $SRC_DIR/CanAM; git remote add central $CENTRAL_CANAM_REPO; git fetch central 'refs/tags/*:refs/tags*' > /dev/null 2>&1 )
@@ -71,69 +71,59 @@ function setup_run_directory(){
     set_config
 
     # Set environment file
-    set_env_file && source $WRK_DIR/env_setup_file
+    set_env_file $WRK_DIR/env_setup_file && source $WRK_DIR/env_setup_file
 
     # Populate the local bin directory
     set_experiment_bin ${WRK_DIR}/bin
 
     # setup maestro
-    setup-maestro ${INF_DIR}/maestro-suite ${WRK_DIR}/sequencer ${RUNID_TMP_STRG_DIR}/tmp_sequencing_files ${canesm_runid} ${WRK_DIR}/env_setup_file
+    setup-maestro ${SRC_DIR}/CCCma_tools/maestro-suite ${WRK_DIR}/sequencer ${RUNID_TMP_STRG_DIR}/tmp_sequencing_files ${canesm_runid} ${WRK_DIR}/env_setup_file
     return 0
 }
 
 function set_experiment_bin(){
+    # TODO: we really should have a well dfined 'bin' location in each repo, so
+    #   we can easily link them in, or add those locations to PATH
     local _experiment_bin
     _experiment_bin=$1
 
     mkdir -p ${_experiment_bin}
-    ln -s ${INF_DIR}/bin/* ${_experiment_bin}/
-    ln -s ${INF_DIR}/maestro-suite/bin/* ${_experiment_bin}/
+    ln -s ${SRC_DIR}/CONFIG/COMMON/compile-canesm.sh ${_experiment_bin}/
+    ln -s ${SRC_DIR}/CONFIG/COMMON/save_restart_files ${_experiment_bin}/
+    ln -s ${SRC_DIR}/CONFIG/COMMON/tapeload_rs ${_experiment_bin}/
+    ln -s ${SRC_DIR}/CCCma_tools/maestro-suite/bin/* ${_experiment_bin}/
 }
 
 
 function set_config(){
-    cp ${INF_DIR}/config_defaults/canesm.cfg ${WRK_DIR}/canesm.cfg
-    sed -i "s#\<runid=.*#runid=${canesm_runid}#"                                            ${WRK_DIR}/canesm.cfg
-    sed -i "s#\<CANESM_SRC_ROOT=.*#CANESM_SRC_ROOT=${SRC_DIR}#"                             ${WRK_DIR}/canesm.cfg
-    sed -i "s#\<INF_SRC_ROOT=.*#INF_SRC_ROOT=${INF_DIR}#"                                   ${WRK_DIR}/canesm.cfg
-    sed -i "s#\<SCRATCH_SPACE=.*#SCRATCH_SPACE=${DEFAULT_SCRATCH_SPACE_ROOT}/$(whoami)#"    ${WRK_DIR}/canesm.cfg
+    cp ${SRC_DIR}/CONFIG/${canesm_config}/canesm.cfg ${WRK_DIR}/canesm.cfg
+    sed -i "s#\<runid=.*#runid=${canesm_runid}#"                            ${WRK_DIR}/canesm.cfg
+    sed -i "s#\<CANESM_SRC_ROOT=.*#CANESM_SRC_ROOT=${SRC_DIR}#"             ${WRK_DIR}/canesm.cfg
+    sed -i "s#\<SCRATCH_SPACE=.*#SCRATCH_SPACE=${CCRNTMP}/$(whoami)#"       ${WRK_DIR}/canesm.cfg
     return 0
 }
 
 function set_env_file(){
-	# TODO build in support to use the environment files from the CanESM source tree
-    local _path_bin_locations
+	local environment_file
+	environment_file=$1
 
-    # set pertinent variables
-    echo "export runid_env=$canesm_runid"                                                                    > ${WRK_DIR}/env_setup_file
-    echo "export WRK_DIR=$WRK_DIR"                                                                          >> ${WRK_DIR}/env_setup_file
-    echo "export RUNPATH_ROOT=${DEFAULT_RUNPATH_ROOT}"                                                      >> ${WRK_DIR}/env_setup_file
-    echo "export RUN_OWNER=$(whoami)"                                                                       >> ${WRK_DIR}/env_setup_file
-    echo "export RUN_TEMP_FILES_STORAGE_DIR=$RUN_TEMP_FILES_STORAGE_DIR"                                    >> ${WRK_DIR}/env_setup_file
-    echo 'export RUNID_ROOT=$RUNPATH_ROOT/users/${RUN_OWNER}/canesm_runs/${runid_env}'                      >> ${WRK_DIR}/env_setup_file
-    echo 'export RUNPATH=${RUNID_ROOT}/data'                                                                >> ${WRK_DIR}/env_setup_file
-    echo 'export DATAPATH_DB=${RUNID_ROOT}/datapath_local.db:${RUNPATH_ROOT}/forcing/databases/datapath.db' >> ${WRK_DIR}/env_setup_file
-    echo "export CANESM_ESMF_INSTALL_DIR=${CANESM_ESMF_INSTALL_DIR}"                                        >> ${WRK_DIR}/env_setup_file
-    echo "export CANDIAG_REF_PATH=${CANDIAG_REF_PATH}"                                                      >> ${WRK_DIR}/env_setup_file
-    echo "export F_UFMTENDIAN='big'"                                                                        >> ${WRK_DIR}/env_setup_file
+    # get defaults and update
+    cat ${SRC_DIR}/CCCma_tools/generic/raw_env_setup_file >> $environment_file
+    sed -i "s#^runid_env=.*;#runid_env=${canesm_runid};#" $environment_file
+    sed -i "s#RUN_OWNER=.*;#RUN_OWNER=$(whoami);#" $environment_file
+    sed -i "s#^WRK_DIR=.*;#WRK_DIR=${WRK_DIR};#" $environment_file
+    sed -i "s#^CCRNSRC=.*;#CCRNSRC=$(dirname $SRC_DIR);#" $environment_file
+    sed -i "s#^PRODUCTION=.*;#PRODUCTION=${production};#" $environment_file
 
     # add in rpn utilities
     # TODO: we need to add the tools we actually need to our source tree. Notably these are:
     #   r.date
     #   r.diag
     #   d.compute_pressure
-    echo '. ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/utils/20220509'              >> ${WRK_DIR}/env_setup_file # gets r.date
-    echo '. ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/diag/20220420'               >> ${WRK_DIR}/env_setup_file # gets r.diag
-    echo '. ssmuse-sh -d  /fs/ssm/eccc/cmd/cmdn/utils/20220306/01/default' >> ${WRK_DIR}/env_setup_file # gets d.compute_pressure
-    echo 'export NEWDATE_OPTIONS="year=365_day"'                           >> ${WRK_DIR}/env_setup_file # tells date tools we're using 365 day calendar
-
-    # add locations to PATH
-    _path_bin_locations="${WRK_DIR}/bin:"
-    _path_bin_locations+="${WRK_DIR}/executables/bin_diag:"
-    _path_bin_locations+="${SRC_DIR}/CCCma_tools/scripts/subproc:"
-    _path_bin_locations+="${SRC_DIR}/CCCma_tools/scripts/comm:"
-    _path_bin_locations+="${SRC_DIR}/CanAM/gem/RPN_GEM/scripts/support"
-    echo "export PATH=${_path_bin_locations}:\${PATH}" >> ${WRK_DIR}/env_setup_file
+    echo '. ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/utils/20220509'              >> $environment_file # gets r.date
+    echo '. ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/diag/20220420'               >> $environment_file # gets r.diag
+    echo '. ssmuse-sh -d  /fs/ssm/eccc/cmd/cmdn/utils/20220306/01/default' >> $environment_file # gets d.compute_pressure
+    echo 'export NEWDATE_OPTIONS="year=365_day"'                           >> $environment_file # tells date tools we're using 365 day calendar
 
     # canesm files
     ln -s $canesm_source_dir CanESM_source_link
@@ -338,19 +328,32 @@ function on_exit(){
     # clean up on error
     if (( $1 != 0 )); then
         echo "$(basename $0): ERROR OCCURRED IN THE SETUP"
-        [[ -d $temp_canesm_clone_location ]] && rm -rf $temp_canesm_clone_location        
-        [[ -d $temp_inf_clone_location    ]] && rm -rf $temp_inf_clone_location
-        if ! (( run_dir_already_exists == 1 )); then
-            [[ -d $canesm_runid ]] && rm -rf $canesm_runid
+        while true; do
+            read -p "Clean attempted setup directories? [y/n]" user_choice
+            case "${user_choice}" in
+                y|Y) remove_setup_dirs=1; break ;;
+                n|N) remove_setup_dirs=0; break ;;
+                  *) echo "Expected y,Y,n,N.. try again.."
+            esac
+        done
+
+        # clean up if the user wants
+        if (( remove_setup_dirs == 1 )); then
+            [[ -d $temp_canesm_clone_location ]] && rm -rf $temp_canesm_clone_location
+            [[ -d $RUNID_TMP_STRG_DIR ]]         && rm -rf $RUNID_TMP_STRG_DIR
+            if ! (( run_dir_already_exists == 1 )); then
+                [[ -d $canesm_runid ]] && rm -rf $canesm_runid
+            fi
         fi
     fi
 }
 trap 'on_exit $?' EXIT
 
-#~~~~~~~~~~~~~
-# Main Script
-#~~~~~~~~~~~~~
+#~~~~~~~~~~~~~~
+# Main Program
+#~~~~~~~~~~~~~~
 process_setup_params
+load_site_profile
 setup_run_directory
 source ${canesm_runid}/env_setup_file
 mkdir -p $RUNPATH
