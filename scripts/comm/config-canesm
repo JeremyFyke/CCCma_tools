@@ -77,11 +77,6 @@ pushd ${WRK_DIR}/config >> /dev/null
 # get the platform setting
 get_platform_config $CANESM_SRC_ROOT $PLATFORM $COMPILER
 
-# get the dev setup files
-# NOTE: this will overwrite the runtime env file
-cp -r ${INF_SRC_ROOT}/config_defaults/* ${WRK_DIR}/config
-rm -f ${WRK_DIR}/config/canesm.cfg # remove default canesm.cf
-
 # Set the time varaibles
 set_simulation_time_vars run_start_time=$run_start_time run_stop_time=$run_stop_time \
                          run_segment_start_time=$start_time run_segment_stop_time=$stop_time \
@@ -90,10 +85,10 @@ set_simulation_time_vars run_start_time=$run_start_time run_stop_time=$run_stop_
                          config_var_file=${WRK_DIR}/config/${shell_params_file}
 
 # get and configure namelists
-# CURRENTLY ONLY HANDLING COUPLER AND NEMO NAMELISTS
 namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
 mkdir -p namelists
 pushd namelists >> /dev/null
+get_and_config_agcm_namelists    $namelist_storage_dir $GEM_CONFIG_FILES
 get_and_config_nemo_namelists    $namelist_storage_dir $nemo_namelists
 get_and_config_coupler_namelists $namelist_storage_dir $coupler_namelists
 
