@@ -1,7 +1,10 @@
 from config_manager import Configuration, JsonConfigDatabase, ConfigManager
 from imsi.utils import get_date_string, replace_variables
+import os
 import json
 import imsi
+import shutil
+from imsi import nml_tools
 
 # TODO: better deal with paths/dirs. Remove assumptions and ad hoc creations.
 #      - instead explicitly pass locations/paths to write files, or to copy things to
@@ -12,14 +15,22 @@ def write_to_file(file_path: str, lines: list, mode='a'):
     with open(file_path, mode) as f:
         f.write('\n'.join(lines))
 
-def process_cppdefs_4_config(component_dict, imsi_config_path):
+def create_config_dirs(run_config_dir: str, components: list):
+    '''Create the run config dir and subdirectories for each component'''
+    if os.path.exists(run_config_dir):
+        print(f"**WARNING**: config dir exists, overwritting at {run_config_dir}")
+        shutil.rmtree(run_config_dir)
+
+    os.mkdir(run_config_dir)
+    os.chdir(run_config_dir)
+    for component in components:
+        os.mkdir(os.path.join(run_config_dir, component))
+
+def process_cppdefs_4_config(component_dict, imsi_config_path, run_config_dir):
     # Extract and update required files on a component by component basis
     for component, component_config in component_dict.items():    
-        #os.chdir(run_config_dir)
-        if verbose:
-            print(f'Configuring {component}')
-        os.mkdir(component)
-        os.chdir(component)
+        os.chdir(os.path.join(run_config_dir,component))
+        print(f'Configuring {component}')
         if component_config:
             component_config_path = os.path.join(imsi_config_path, 'models', component_config['config_dir'])
             os.mkdir('compilation')
@@ -31,22 +42,28 @@ def process_cppdefs_4_config(component_dict, imsi_config_path):
                     # Just straight copy them
                     shutil.copyfile(os.path.join(component_config_path, k), os.path.join('compilation', os.path.basename(k)))    
 
-def process_namelists_4_config(component_dict, shell_config):
+def process_namelists_4_config(component_dict: dict, shell_config: dict, run_config_dir: str, imsi_config_path: str):
     for component, component_config in component_dict.items():
-        os.mkdir('namelists')
-        for k,v in component_config['namelists'].items():
-            if v:
-                if verbose:
+        if component_config:
+            os.chdir(os.path.join(run_config_dir,component))
+            os.mkdir('namelists')
+            #os.chdir('namelists')
+            component_config_path = os.path.join(imsi_config_path, 'models', component_config['config_dir'])
+    
+            for k,v in component_config['namelists'].items():
+                if v:
+                    #if verbose:
                     print(f"Updating namelist: {k}")
-
-                # Replace anything with {{X}} with Y, where X=Y from shell_config. e.g. runid goes into NEMO namelist
-                # There is definitely a better way to do this. Requires variables exist in shell_config.
-                vv = replace_variables(v, shell_config) 
-                # Reads, update and write out namelist
-                nml_tools.nml_update(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)), vv)
-            else:
-              # Just straight copy them
-              shutil.copyfile(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)))
+    
+                    # Replace anything with {{X}} with Y, where X=Y from shell_config. e.g. runid goes into NEMO namelist
+                    # There is definitely a better way to do this. Requires variables exist in shell_config.
+                    vv = replace_variables(v, shell_config) 
+                    # Reads, update and write out namelist
+                    nml_tools.nml_update(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)), vv)
+                else:
+                  # Just straight copy them
+                    print(os.getcwd())
+                    shutil.copyfile(os.path.join(component_config_path, k), os.path.join('namelists', os.path.basename(k)))
         
 def write_get_input_files(component_dict: dict, exec_storage_dir: str, wrk_dir: str):
     # *** This  is a perfect xample of a scripting utility that should be separated from configuration***
@@ -90,10 +107,10 @@ def write_directory_packing(component_dict, packing_file='imsi_directory_packing
     packing_content_list = ["# Imsi created directory packing list"]
     # Loop over components and write all packing commands
     for component, component_config in component_dict.items():
-        if component_config and 'directory_packing' in component_config.keys:
+        if component_config and 'directory_packing' in component_config:
             packing_content_list.append(f'# Directory packing for: {component}')
             for k, v in component_config['directory_packing'].items():
-                packing_content_list(f'csf_mv_files_to_dir "{v}" "{k}"')
+                packing_content_list.append(f'csf_mv_files_to_dir "{v}" "{k}"')
     write_to_file(packing_file, packing_content_list, mode='w')
 
 
@@ -120,8 +137,17 @@ if __name__ == "__main__":
     print(configuration.machine.name, configuration.experiment.name)
     config_dict = configuration.full_config_dict
     config_dict['runid'] = 'ncs001'
-    config_dict['work_dir'] = '/home/path'
+    config_dict['work_dir'] = '/home/swartn/imsi/imsi/config_manager'
     config_dict['source_path'] = '/home/path'
+    from utility_write_shell_config import set_shell_config
     shell_config = set_shell_config(db.get_config('shell_config'), config_dict)
-    print(json.dumps(shell_config, indent=2))
-    write_shell_parameters(shell_config)
+    component_dict = config_dict['experiment']['components']
+
+    write_final_file_saving(component_dict, saving_file='imsi_save_output_files.sh')
+    write_directory_packing(component_dict, packing_file='imsi_directory_packing.sh')
+    write_get_input_files(component_dict, shell_config['EXEC_STORAGE_DIR'], shell_config['WRK_DIR'])
+    create_config_dirs(os.path.join(shell_config['WRK_DIR'], 'config'), component_dict.keys())
+    process_cppdefs_4_config(component_dict, imsi_config_path='/home/swartn/canesm/imsi-config/', 
+                             run_config_dir=os.path.join(shell_config['WRK_DIR'], 'config'))
+    process_namelists_4_config(component_dict, shell_config, os.path.join(shell_config['WRK_DIR'], 'config'),
+                               imsi_config_path='/home/swartn/canesm/imsi-config/')
