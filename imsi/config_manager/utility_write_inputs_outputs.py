@@ -64,6 +64,8 @@ def write_get_input_files(component_dict: dict, exec_storage_dir: str, wrk_dir: 
                 input_f.write(f'# Obtaining {component} inputs \n')
                 
                 # namelists
+                # There is a configuration by convention assumption here that config directory
+                # with a namelists subdirectory exists under wrk_dir
                 component_namelist_dir = os.path.join(wrk_dir, "config", component, "namelists")
                 for namelist in component_config['namelists'].keys():
                     component_namelist_path = os.path.join(component_namelist_dir, namelist)
