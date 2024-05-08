@@ -1,11 +1,11 @@
 # Pure test to see if we can use the config_manager to do something.
 # i.e. create a way to use the config manager in downstream utilities
 
-from imsi.config_manager.config_manager import JsonConfigDatabase, ConfigManager
-from imsi.utils import get_date_string, flatten, recursive_lookup, replace_variables
+from imsi.utils.dict_tools import flatten, recursive_lookup, replace_variables
+from imsi.shell_interface.shell_interface_utilities import get_date_string
+
 import copy
 import re
-import json
 
 # TODO: better deal with paths/dirs. Remove assumptions and ad hoc creations.
 #      - instead explicitly pass locations/paths to write files, or to copy things to

@@ -2,8 +2,8 @@ import os
 from typing import List
 from imsi.config_manager.config_manager import JsonConfigDatabase, ConfigManager
 import shutil
-from imsi.utils import replace_variables
-from imsi import nml_tools
+from imsi.utils.dict_tools import replace_variables
+from imsi.utils import nml_tools
 from imsi import shell_interface as si
 import imsi
 

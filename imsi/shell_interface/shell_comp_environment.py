@@ -1,15 +1,13 @@
-# Pure test to see if we can use the config_manager to do something.
+ # Pure test to see if we can use the config_manager to do something.
 # i.e. create a way to use the config manager in downstream utilities
 
-from imsi.config_manager.config_manager import Configuration, JsonConfigDatabase, ConfigManager
-from imsi.utils import get_date_string, flatten
+from imsi.config_manager.config_manager import Configuration
+from imsi.utils.dict_tools import flatten
+from imsi.shell_interface.shell_interface_utilities import get_date_string
 import copy
 import collections
-import json
 
-# Refactor these functions to use the utility write_shell_script function,
-# To be more consistent with the other shell_utilities, and to reconsider the parameters passed.
-# Also, it could be asked whether a template in the imsi input database (jsons) could be
+# t could be asked whether a template in the imsi input database (jsons) could be
 # used to inform this writing, rather than implicitly constructing a template through code below.
 # Some things here might be more appropriate in config_manager. In a sense they have been
 # brought out here as they were messy, and hence, might change in future, but that might not
@@ -37,11 +35,13 @@ def generate_computational_environment(configuration: Configuration):
     # compiler being used and writes these out to the file.
     # It is important NOT to change the order of the keys below, as module command
     # order is important. 
+    # ---
     # This is definitely a "configuration" step, not an interface step!
     if compiler_name in machine_config['modules']:
         module_config_compiler = machine_config['modules'][compiler_name]
     else:
         module_config_compiler = {}
+    #---    
     module_config =  machine_config['modules']['all']
     if module_config:
         # Surely there is a better way than this V!

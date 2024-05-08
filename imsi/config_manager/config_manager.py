@@ -22,6 +22,10 @@
 
    Neil Swart, April 2024
 """
+# TODO:
+#   - Add diagnostic config
+#   - Add a setup / user config (selections incoming from setup / subsequent "config" calls)
+#   - Perhaps represent/process shell_parameters more explicitly
 
 from abc import ABC, abstractmethod
 import collections
@@ -31,7 +35,7 @@ import copy
 import json
 import re
 import socket
-from imsi.utils import combine_configs, parse_config_inheritance, update
+from imsi.utils.dict_tools import combine_configs, parse_config_inheritance, update
 
 @dataclass
 class Experiment:
