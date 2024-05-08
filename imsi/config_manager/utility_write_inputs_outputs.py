@@ -16,7 +16,7 @@ def write_to_file(file_path: str, lines: list, mode='a'):
         f.write('\n'.join(lines))
 
 def create_config_dirs(run_config_dir: str, components: list):
-    '''Create the run config dir and subdirectories for each component'''
+    '''Create the run config dir and subdirectories for each component. '''
     if os.path.exists(run_config_dir):
         print(f"**WARNING**: config dir exists, overwritting at {run_config_dir}")
         shutil.rmtree(run_config_dir)
@@ -27,7 +27,12 @@ def create_config_dirs(run_config_dir: str, components: list):
         os.mkdir(os.path.join(run_config_dir, component))
 
 def process_cppdefs_4_config(component_dict, imsi_config_path, run_config_dir):
-    # Extract and update required files on a component by component basis
+    ''' Extract and update required cpp files on a component by component basis
+        and place them in the run config directory.
+
+        The original files are specified in the imsi "config_dir" specified for each
+        component. Changes are made per file based on what is in the imsi model/experiment config.
+    '''
     for component, component_config in component_dict.items():    
         os.chdir(os.path.join(run_config_dir,component))
         print(f'Configuring {component}')
@@ -43,18 +48,24 @@ def process_cppdefs_4_config(component_dict, imsi_config_path, run_config_dir):
                     shutil.copyfile(os.path.join(component_config_path, k), os.path.join('compilation', os.path.basename(k)))    
 
 def process_namelists_4_config(component_dict: dict, shell_config: dict, run_config_dir: str, imsi_config_path: str):
+    '''Extract (from repo config) and process namelist files to make replacements and place them in the run config
+      dir under {component}/namelists.
+      
+      The original files are specified in the imsi "config_dir" specified for each
+      component. Changes are made per file based on what is in the imsi model/experiment config.
+    '''
     for component, component_config in component_dict.items():
         if component_config:
             os.chdir(os.path.join(run_config_dir,component))
             os.mkdir('namelists')
             #os.chdir('namelists')
             component_config_path = os.path.join(imsi_config_path, 'models', component_config['config_dir'])
-    
+
             for k,v in component_config['namelists'].items():
                 if v:
                     #if verbose:
                     print(f"Updating namelist: {k}")
-    
+
                     # Replace anything with {{X}} with Y, where X=Y from shell_config. e.g. runid goes into NEMO namelist
                     # There is definitely a better way to do this. Requires variables exist in shell_config.
                     vv = replace_variables(v, shell_config) 
@@ -128,6 +139,7 @@ def write_final_file_saving(component_dict, saving_file='imsi_save_output_files.
 
 if __name__ == "__main__":
     # Create a test configuration and use it to write the computational environment file
+    # Note, IRL, this will be done once by the setup
     db = JsonConfigDatabase(imsi_config_path='/home/swartn/canesm/imsi-config/')
     config_manager = ConfigManager(db)
     configuration = config_manager.create_configuration(model_name='canesm51_p1',
@@ -143,6 +155,8 @@ if __name__ == "__main__":
     shell_config = set_shell_config(db.get_config('shell_config'), config_dict)
     component_dict = config_dict['experiment']['components']
 
+    # TODO: Improve the args passed to these functions.
+    # At least they are broken down into functions, as opposed to the previous monolith though!
     write_final_file_saving(component_dict, saving_file='imsi_save_output_files.sh')
     write_directory_packing(component_dict, packing_file='imsi_directory_packing.sh')
     write_get_input_files(component_dict, shell_config['EXEC_STORAGE_DIR'], shell_config['WRK_DIR'])
