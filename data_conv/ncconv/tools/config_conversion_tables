@@ -90,28 +90,19 @@ function get_tables(){
     # Get conversion tables from version control
     #   so they can be potentially modified for this run/conversion
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    src_dir=${ncconv_dir}
+    src_dir=${ncconv_dir}/projects/${ncconv_conv_project}
 
     # define source locations
-    src_variable_table_dir=${src_dir}/tables/variable_tables            # defines the mapping between output time-series and cmorized vars
-    src_cmor_table_dir=${src_dir}/cmor_tools/cmip6-cmor-tables/Tables   # defines the controlled vocabulary (CV) that CMOR uses
-    src_source_cv_dir=${src_dir}/cmor_tools/CMIP6_CVs                   # defines the upstream CV definitions that produces the cmor_table_dir
-                                                                        #   NOTE: the source id file from here is used (this should be the only one)
-
-    # define conversion specific target locations
-    conv_variable_table_dir=${dest_dir}/variable_tables
-    conv_cmor_table_dir=${dest_dir}/cmor_tables
-    conv_source_cv_dir=${dest_dir}/source_cv_tables
-    conv_main_cv_file=${conv_cmor_table_dir}/CMIP6_CV.json
+    # src_variable_table_dir=${src_dir}/cccma-tables/       # defines the mapping between output time-series and cmorized vars
+    # src_cmor_table_dir=${src_dir}/cmor-tables/            # defines the controlled vocabulary (CV) that CMOR uses
+    # src_source_cv_dir=${src_dir}                          # defines the upstream CV definitions that produces the cmor_table_dir
+                                                          #   NOTE: the source id file from here is used (this should be the only one)
 
     # populate!
     mkdir -p $dest_dir
-    mkdir -p $conv_variable_table_dir
-    mkdir -p $conv_cmor_table_dir
-    mkdir -p $conv_source_cv_dir
-    cp -r $src_variable_table_dir/* $conv_variable_table_dir
-    cp -r $src_cmor_table_dir/* $conv_cmor_table_dir
-    cp -r $src_source_cv_dir/* $conv_source_cv_dir
+    mkdir -p ${dest_dir}/projects/${ncconv_conv_project}
+
+    cp -r ${src_dir}/* ${dest_dir}/projects/${ncconv_conv_project}
 }
 
 function add_to_tables(){
@@ -126,6 +117,9 @@ function add_to_tables(){
     #
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     file_prefix="cccma_" # currently we assume this static prefix.. but this could be mod'd in the future
+    conv_cmor_table_dir=${dest_dir}/projects/${ncconv_conv_project}/cmor-tables
+    conv_variable_table_dir=${dest_dir}/projects/${ncconv_conv_project}/cccma-tables
+    conv_main_cv_file=$conv_cmor_table_dir/${ncconv_conv_project}_CV.json
 
     if [[ ! -d "${path2extra_json_files}" ]]; then
         >&2 echo "$path2extra_json_files doesnt exist!"
