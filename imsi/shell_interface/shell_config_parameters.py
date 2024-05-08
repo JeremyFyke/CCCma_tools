@@ -1,13 +1,11 @@
 # Pure test to see if we can use the config_manager to do something.
 # i.e. create a way to use the config manager in downstream utilities
 
-from config_manager import Configuration, JsonConfigDatabase, ConfigManager
+from imsi.config_manager.config_manager import JsonConfigDatabase, ConfigManager
 from imsi.utils import get_date_string, flatten, recursive_lookup, replace_variables
 import copy
-import collections
 import re
 import json
-
 
 # TODO: better deal with paths/dirs. Remove assumptions and ad hoc creations.
 #      - instead explicitly pass locations/paths to write files, or to copy things to
@@ -22,6 +20,13 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
             The full configuration as a single dictionary, which will be searched for key=value in order to
             do the replacements in the template above
     """
+    # This should possibly be in the config_manager, as technically it is setting a config, not
+    # just creating the shell interface. On the other hand, this is pretty specific to the 
+    # parameters required by shell downstream. More generall the broader
+    # use of templates (beyond just shell_config) could be explored. Implicitly other "shell_" functions
+    # are defining a type of template (e.g. for computational_env), but `shell_config` is the
+    # only template explicitly defined in the imsi upstream configuration database.
+
     # This provides a general way to create a shell parameters file, built up from variables
     # defined somewhere in the imsi configuration. Its reliance on unique keys could be problematic, and the parsing
     # might lead to issues. Works in basic testing, however the robustness will need to be assessed in the wild.
@@ -71,61 +76,46 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
 
     return local_shell_config 
 
-def write_shell_parameters(shell_config):
+def generate_shell_parameters(shell_config: dict):
     """
-    This creates a shell_parameters file for the simulation, that contains
-    variable definitions required by downstream shell scripting.
-    This should be as limited as possible, since hopefully there is minimal
-    downstream shell scripting. However, it is required during development
-    with mixed shell-python scripting.
+    This creates a shell_parameters file contents for the simulation, that contains
+    variable definitions required by downstream shell scripting. What appears in 
+    this file is defined by the "shell_config" template in the imsi json.
+
+    Here we just generate and return a list of strings, that will be written
+    to file elsewhere using a common tool.
     """                
     shell_config = copy.deepcopy(shell_config)
 
-    with open(f'shell_parameters', 'w') as f: 
-        f.write("# Imsi created shell environment file\n")
-        datestr = get_date_string()
-        #f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date: {datestr}\n")
-        for k,v in shell_config.items():
-            f.write(f'export {k}={v}\n')
+    shell_parameters_content = list()
+    shell_parameters_content.append("# Imsi created shell environment file\n")
+    datestr = get_date_string()
+    #f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date: {datestr}\n")
+    for k,v in shell_config.items():
+        shell_parameters_content.append(f'export {k}={v}\n')
+    return shell_parameters_content
 
-def write_flattened_config(full_config_dict):
+def generate_flattened_config(full_config_dict: dict):
     """
-    This creates a shell_parameters file for the simulation, that contains
-    variable definitions required by downstream shell scripting.
-    This should be as limited as possible, since hopefully there is minimal
-    downstream shell scripting. However, it is required during development
-    with mixed shell-python scripting.
+    This creates a far more extenives shell parameters file content for the simulation, that contains
+    every variable defined in the imsi configuration.
+
+    The idea is not to practically use this, but to demonstrate it could be possible
+    to make a clean break and do anything in shell downstream of this.
+
+    Here we just generate and return a list of strings, that will be written
+    to file elsewhere using a common tool.
     """                
     flattened_config = flatten(copy.deepcopy(full_config_dict))
+    flattened_config_contents = list()
 
-    with open(f'flattened_config', 'w') as f: 
-        f.write("# Imsi created file\n")
-        datestr = get_date_string()
-        #f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date: {datestr}\n")
-        for k,v in flattened_config.items():
-            f.write(f'export {k}={v}\n')
+    flattened_config_contents.append("# Imsi created file\n")
+    datestr = get_date_string()
+    #f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date: {datestr}\n")
+    for k,v in flattened_config.items():
+        flattened_config_contents.append(f'export {k}={v}\n')
+    
+    return flattened_config_contents
 
 if __name__ == "__main__":
-    # Create a test configuration and use it to write the computational environment file
-    db = JsonConfigDatabase(imsi_config_path='/home/swartn/canesm/imsi-config/')
-    config_manager = ConfigManager(db)
-    configuration = config_manager.create_configuration(model_name='canesm51_p1',
-                                                        experiment_name='cmip6-historical',
-                                                        machine_name='niagara',
-                                                        )
-    print(configuration.machine.name, configuration.experiment.name)
-    config_dict = configuration.full_config_dict
-    config_dict['runid'] = 'ncs001'
-    config_dict['work_dir'] = '/home/path'
-    config_dict['source_path'] = '/home/path'
-    shell_config = set_shell_config(db.get_config('shell_config'), config_dict)
-    print(json.dumps(shell_config, indent=2))
-    write_shell_parameters(shell_config)
-    # example of how this could be the end point for imsi and shell utlities could take over
-    # That would be a failure, but is nonetheless possible. In this case, imsi could only be used
-    # to ingest data from jsons and do the basic inheritance, but not really much else.
-    # If nothing else, what this provides is super consistent variable naming in the system
-    # but also of course, the json organization. So even this would be an improvement on
-    # what we have, but would be a bit underwhelming given the potential for embracing
-    # python based utilities that can leverage the power of the data structures more effectively.
-    write_flattened_config(config_dict) 
+    pass

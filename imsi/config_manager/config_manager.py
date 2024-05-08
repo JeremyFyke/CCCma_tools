@@ -228,9 +228,7 @@ class CompilerFactory:
                 del compiler_config['machine_specific']
         return compiler_config
 
-
     @staticmethod
-
     def process_compiler_appends(compiler_config: dict) -> dict:
         """Process compiler-specific append options in the compiler configuration.
 
