@@ -6,10 +6,10 @@
 [[ -z $CONFIG ]]            && { echo "model_run.tsk: CONFIG must be defined!"; exit 1; }
 [[ -z $WRK_DIR ]]           && { echo "model_run.tsk: WRK_DIR must be defined!"; exit 1; }
 [[ -z $compute_system ]]    && { echo "model_run.tsk: compute_system must be defined!"; exit 1; }
-[[ -z $INF_SRC_ROOT ]]      && { echo "model_run.tsk: INF_SRC_ROOT must be defined!"; exit 1; }
+[[ -z $CANESM_SRC_ROOT ]]   && { echo "model_run.tsk: CANESM_SRC_ROOT must be defined!"; exit 1; }
 
 if [[ $CONFIG == "ESM" ]] && (( NODE_FILE_HACK == 1 )); then
     source ${WRK_DIR}/config/${compute_system}.compute_system.cfg
     source ${CANESM_SRC_ROOT}/CanDIAG/diag4/u2-node-file-hack.sh
 fi
-source ${INF_SRC_ROOT}/job_scripts/canesm-gem-run.sh
+source ${CANESM_SRC_ROOT}/CanDIAG/diag4/gcmrun.sh
