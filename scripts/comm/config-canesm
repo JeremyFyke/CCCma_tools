@@ -91,9 +91,12 @@ pushd namelists >> /dev/null
 get_and_config_agcm_namelists    $namelist_storage_dir $GEM_CONFIG_FILES
 get_and_config_nemo_namelists    $namelist_storage_dir $nemo_namelists
 get_and_config_coupler_namelists $namelist_storage_dir $coupler_namelists
+popd >> /dev/null
+popd >> /dev/null
 
-popd >> /dev/null
-popd >> /dev/null
+# set up data directories
+source config/${compute_system}.compute_system.cfg
+create_data_dirs
 
 # set up  the sequencer
 if [[ $SEQUENCER == "maestro" ]]; then
