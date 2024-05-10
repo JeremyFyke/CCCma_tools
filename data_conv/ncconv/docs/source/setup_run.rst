@@ -30,13 +30,13 @@ Running
 
 .. warning::
 
-    before running a conversion, it is worth noting that the :code:`HEAD` of the :code:`pycmor` 
-    branch is considered "bleeding edge", and is therefore not garunteed to work as expected. 
+    Before running a conversion, it is worth noting that the :code:`HEAD` of the :code:`pycmor` 
+    branch is considered "bleeding edge", and is therefore not guaranteed to work as expected. 
     As a result, it is recommended that users make use of a tagged version of :code:`pycmor`.
     To get a list of tags, run :code:`git tag` within the repository, and then 
     :code:`git checkout TAGNAME`, where :code:`TAGNAME` is the most recent tag.
 
-Running :code:`pycmor` is as simple as following these steps
+Running :code:`pycmor` is as simple as following these steps:
 
 1. After cloning the repo and activating the :code:`py2_cmor_v1` environment, navigate into the 
    top level of the repo, and configure/setup a working directory by executing
@@ -49,7 +49,7 @@ Running :code:`pycmor` is as simple as following these steps
 
 .. warning:: 
     
-    when using the :code:`pycmor` code to execute a conversion, the working directories
+    When using the :code:`pycmor` code to execute a conversion, the working directories
     are known to take up considerable amounts of disc space, so it is therefore recommended 
     that you set up a working directory in a location with significant storage,
     like :code:`$RUNPATH` or better yet, :code:`$CCRNTMP`.
@@ -59,23 +59,25 @@ Running :code:`pycmor` is as simple as following these steps
     is to explicity tell it where you want to set up the directory, by providing it
     as an argument, i.e: :code:`/path/to/config-pycmor /path/to/my/dir`
 
-2. run :code:`source path_export.sh`, which adds necessary locations to your :code:`$PATH` variable
-3. open :code:`callcp.sh`, and edit the following to satisfy your needs:
+2. Run :code:`source path_export.sh`, which adds necessary locations to your :code:`$PATH` variable.
+
+3. Open :code:`callcp.sh`, and edit the following to satisfy your needs:
 
   * :code:`runid` -> CCCma runid of the desired run
   * :code:`user`  -> the user account used to run the afformentioned :code:`runid`
   * :code:`chunk` -> the desired date range in :code:`YYYY_YYYY` format
-  * :code:`outpath` -> the directory where the :code:`CMIP6` output directory will be created
-  * :code:`cmor_table` -> the CMOR table of interest
+  * :code:`outpath` -> the directory where the output will appear
+  * :code:`project` -> name of the project that defines the CMOR tables to be used (for example, :code:`project='CMIP6'`)
+  * :code:`cmor_table` -> the CMOR table of interest (generally depends on the :code:`project`)
   * **instead of the entire table, if you wish to limit the conversion to a subset of variables**, 
     add :code:`-c 'var1 var2 var3 ...'` to the :code:`pycmor.py` call.
 
-4. finally run :code:`./callcp.sh` to launch the conversion.
+4. Finally, run :code:`./callcp.sh` to launch the conversion.
 
 Inspecting the Log Files
 ------------------------
-After running a conversion, :code:`pycmor` produces a large amount of log files that can be inspected
-to see how the conversion progressed, below is a list of potential log files, along with a brief 
+After running a conversion, :code:`pycmor` produces a large number of log files that can be inspected
+to see how the conversion progressed. Below is a list of potential log files, along with a brief 
 description of what is contained in each:
 
 * :code:`pycmor-driver-log_RUNID_CMORTABLE.log`:
@@ -136,18 +138,34 @@ description of what is contained in each:
         its call to ``table_utils.convert_table()``. If this is not the case, the ``stderr``/``stdout`` 
         for ``CMOR`` will be written to the users ``stderr``/``stdout``.
 
-How to Update the Variable Tables
----------------------------------
-As part of the "version controlled" code of the ``ncconv`` suite, we track a version of the 
-`CCCma variable tables <https://docs.google.com/spreadsheets/d/1JLsCcp9CCP-39ZE5OCN0xaerMwLe4EvmYj-a4-6KWjM/edit>` 
-in ``.json`` format, in the ``tables/variable_tables`` directory. These tables are what the ``ncconv`` uses during
-the conversion, but it must be noted that they are separate from those contained on google docs, 
-and **are not updated automatically when you change the spreadsheets**. To have your change in the online 
-spreadsheet reflected in the *used* ``.json`` files, assuming the user is currently running within the 
-``py2_cmor_v1`` environment mentioned above, they must navigate into the ``tables`` directory, and then run
 
-.. code-block:: bash
+Variable Tables
+---------------
 
-    python get_ggle_ss.py
+Each ``project`` has a set of **CMOR tables** that define its requested variables, and a corresponding set of **CCCma tables** maps these requested variables to CCCma model output variables. 
+Reasons why a user may need to modify the **CCCma tables** include:
 
-after this, the ``json`` files should be updated!
+* Implementing conversion of a requested variable, by specifying which CCCma model output variable corresponds to the requested variable.
+
+* Define additional postprocessing that may be required before netcdf conversion, by specifying an :doc:`optional deck <optional_decks>`.
+
+* Modifying the conversion of a requested variable, such as to update it or fix errors.
+
+**CMOR tables** are typically not modified by users, as these tables typically specify the data request for an official project (such as CMIP).
+There may be reason to modify these on a case-by-case basis, such as when the project is a user-defined (unofficial) one, or to fix errors, or to update an project's CMOR tables to a more recent official version.
+*Modifying the CMOR tables changes the formatting and metadata attributes that appear in the output netcdf files.*
+
+  .. warning::
+
+    For official projects such as CMIP, it is **not recommended** to modify the project CMOR tables.
+    Doing so could create inconsistencies in the data provided by different modelling centres, undermining the scientific validity of multi-model analyses.
+    Allowing them for a particular project should be a group decision, and if there is good justification for such modifications then they should be documented carefully.
+
+For a given ``project``, the project directory contains the CMOR tables in its :code:`cmor-tables` folder and the CCCma tables, which are model-specific, in its :code:`cccma-tables/[model name]` folders, where :code:`source_id` identifies the model (e.g., :code:`cccma-tables/CanESM5` contains CCCma tables for ``CanESM5``).
+Both sets of tables are :code:`.json` files.
+For further explanation, including **how to set up a new project or add variables**, see :doc:`project-specific conversions <project_conversions>`.
+
+  .. note::
+    Earlier versions of ``pycmor`` used a `google spreadsheet <https://docs.google.com/spreadsheets/d/1JLsCcp9CCP-39ZE5OCN0xaerMwLe4EvmYj-a4-6KWjM/edit>`_ to edit the CCCma tables.
+    The script :code:`tools/get_ggle_ss.py` was used to bring changes from the spreadsheet into the CCCma table :code:`.json` files.
+    The spreadsheet is now deprecated and the :code:`.json` files, which are version-controlled in the ``ncconv`` repo, should be edited directly.
