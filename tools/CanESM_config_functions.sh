@@ -900,7 +900,7 @@ function link_data_dirs(){
         remote_command="$remote_env_setup_command; ln -s $primary_data_dir \$${data_dir_var}"
         ssh $alt_machine "$remote_command"
     else
-        >2& echo "$alt_machine data dir, or link to data dir, already exists!"
+        >&2 echo "$alt_machine data dir, or link to data dir, already exists!"
     fi
 }
 
