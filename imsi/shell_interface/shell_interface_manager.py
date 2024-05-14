@@ -32,8 +32,8 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration):
     shell_config = si.shell_config_parameters.set_shell_config(db.get_config('shell_config'), config_dict)
     
         # this writes the shell_parameters files
-    si.shell_interface_utilities.write_shell_script(os.path.join(run_config_path,'comprehensive_shell_parameter_example'), 
-                       si.shell_config_parameters.generate_shell_parameters(config_dict))        
+    si.shell_interface_utilities.write_shell_script(os.path.join(run_config_path,'shell_parameters'), 
+                       si.shell_config_parameters.generate_shell_parameters(shell_config))        
 
         # example of how this could be the end point for imsi and shell utlities could take over
         # That would be a failure, but is nonetheless possible. In this case, imsi could only be used
@@ -78,7 +78,12 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration):
     # final saving in postlude
     si.shell_interface_utilities.write_shell_script(os.path.join(run_config_path, 'imsi_save_output_files.sh'),
                        si.shell_inputs_outputs.generate_final_file_saving_content(component_dict))
-     
+    
+    # 6. Write diag_parameters
+    diag_config =  config_dict["diagnostics"]
+    si.shell_interface_utilities.write_shell_script(os.path.join(run_config_path, 'diag_parameters'),
+                       si.shell_diag_parameters.generate_diag_parameters_content(diag_config))
+
 if __name__ == '__main__':
     # For testing purposes
     # In the wild, would be used via the imsi CLI and associated setup flow

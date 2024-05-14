@@ -45,7 +45,7 @@ def create_config_dirs(run_config_path: str, components: List[str], force=False)
 def write_shell_script(file_path: str, script_content: List[str], mode='a'):
     """Write shell script content to a file."""
     with open(file_path, mode) as f:
-        f.write('\n'.join(script_content))
+        f.write(' '.join(script_content))
 
 if __name__ == "__main__":
     # Only for original dev testing. See shell_interface_manager for more up to date tests.

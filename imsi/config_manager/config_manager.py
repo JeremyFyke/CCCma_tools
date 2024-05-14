@@ -75,6 +75,17 @@ class Compiler:
     name: str
     parameters: dict
 
+@dataclass
+class Diagnostics:
+    '''Diagnostics configuration dataclass
+    '''
+    # Current this is just a big dict, ingested straight from
+    # what is in the database. Almost certainly though it will
+    # need to be developed to make it more useful.
+    # Likely, these settings need to also appear and be modifiable within
+    # experiment definitions (ala components).
+    parameters: dict
+
 class ConfigDatabase(ABC):
     '''Defines an abstract interface for a config DB
        This might be useful if in the future different DBs could be used.
@@ -296,11 +307,12 @@ class Configuration:
     '''This is a class used to compose all the elements of a configuration
        Ultimately it is what defines a configuration.       
     '''
-    def __init__(self, model: Model, experiment: Experiment, machine: Machine, compiler: Compiler):
+    def __init__(self, model: Model, experiment: Experiment, machine: Machine, compiler: Compiler, diagnostics: Diagnostics):
         self.model = model
         self.experiment = experiment
         self.machine = machine
         self.compiler = compiler
+        self.diagnostics = diagnostics
         
         # This combines the model and experiment parameters, with experiment
         # paramters taking precedence when there is overlap
@@ -310,7 +322,8 @@ class Configuration:
         # likely a better way
         self.full_config_dict = {'experiment': merged_model_experiment, 
                                  'compiler': compiler.parameters,
-                                 'machine': machine.parameters}
+                                 'machine': machine.parameters,
+                                 'diagnostics': diagnostics.parameters}
 
 class ConfigManager:
     '''This class is used to establish configuration objects, as well as save/load them for later use'''
@@ -325,7 +338,8 @@ class ConfigManager:
         model = self.create_model(model_name)
         machine = self.create_machine(machine_name)
         compiler = self.create_compiler(machine, compiler_name)
-        return Configuration(model, experiment, machine, compiler)
+        diagnostics = self.create_diagnostics()
+        return Configuration(model, experiment, machine, compiler, diagnostics)
 
     def create_experiment(self, experiment_name: str) -> Experiment:
         experiment_data = self.db.get_parsed_config('experiments', experiment_name)
@@ -341,6 +355,10 @@ class ConfigManager:
     def create_compiler(self, machine: Machine, compiler_name: str = None) -> Compiler:
         return CompilerFactory.create_from_database(self.db, machine, compiler_name)
 
+    def create_diagnostics(self) -> Diagnostics:
+        diagnostics_data = self.db.get_config('diagnostics')
+        return Diagnostics(parameters=diagnostics_data)
+
     # Only for testing simple serialization
     def save_configuration(self, configuration: Configuration):
         """Save the configuration to a file"""
@@ -348,7 +366,8 @@ class ConfigManager:
             "model": configuration.model.__dict__,
             "experiment": configuration.experiment.__dict__,
             "machine": configuration.machine.__dict__,
-            "compiler": configuration.compiler.__dict__
+            "compiler": configuration.compiler.__dict__,
+            "diagnostics": configuration.diagnostics.__dict__
         }
         with open(self.CONFIG_FILE_PATH, 'w') as file:
             json.dump(config_dict, file)
@@ -367,8 +386,10 @@ class ConfigManager:
                 machine = Machine(**config_data['machine'])
                 # Reconstruct Compiler object
                 compiler = Compiler(**config_data['compiler'])
+                # Reconstruct Diagnostic object
+                diagnostics = Diagnostics(**config_data['diagnostics'])
                 # Create Configuration object
-                return Configuration(model, experiment, machine, compiler)
+                return Configuration(model, experiment, machine, compiler, diagnostics)
         except FileNotFoundError:
             return None
 
@@ -385,7 +406,7 @@ if __name__ == "__main__":
     config_manager.save_configuration(configuration)
     
     # Test print to verify things look sensible
-    print(json.dumps(configuration.compiler.parameters, indent=2))
+    print(json.dumps(configuration.diagnostics.parameters, indent=2))
 
     # Check that what is loaded == what is saved
     configuration2 = config_manager.load_configuration()
