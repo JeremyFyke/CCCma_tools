@@ -69,7 +69,7 @@ source $config_file
 # make sure conda is available and try to activate the desired pycmor environment
 type conda > /dev/null 2>&1 && CONDA_AVAIL=1
 if (( CONDA_AVAIL == 1 )) ; then
-    source activate ${pycmor_env} || bail "${pycmor_env} not available! Is your environment setup correct?"
+    eval ${ncconv_env_setup_command} || bail "${pycmor_env} not available! Is your environment setup correct?"
 else
     bail "conda is not available! Is your environment setup correct?"
 fi
