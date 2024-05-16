@@ -164,6 +164,7 @@ function on_exit(){
         # clean up if the user wants
         if (( remove_setup_dirs == 1 )); then
             [[ -d $temp_canesm_clone_location ]] && rm -rf $temp_canesm_clone_location
+            [[ -d $WRK_DIR ]]                    && rm -rf $WRK_DIR
             [[ -d $RUNID_TMP_STRG_DIR ]]         && rm -rf $RUNID_TMP_STRG_DIR
             if ! (( run_dir_already_exists == 1 )); then
                 [[ -d $canesm_runid ]] && rm -rf $canesm_runid
