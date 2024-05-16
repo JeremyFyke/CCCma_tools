@@ -233,5 +233,5 @@ if (( PRODUCTION != 1 )); then
     flgs="-a ${source_repo_location}/CanESM/CONFIG/COMMON/ncconv_cccma_json_files"
 fi
 ${NCCONV_DIR}/tools/config_conversion_tables $flgs ncconv_dir=$NCCONV_DIR dest_dir=${WRK_DIR}/config/netcdf_conv\
-                                                   runid=$runid source_id=$source_id exp_id=$experiment_id\
-                                                   activity_id=$activity_id subexp_id=$subexperiment_id
+                                                   conv_project=$ncconv_conv_project runid=$runid source_id=$source_id\
+                                                   exp_id=$experiment_id activity_id=$activity_id subexp_id=$subexperiment_id
