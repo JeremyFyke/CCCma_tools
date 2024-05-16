@@ -81,6 +81,26 @@ function setup_run_directory(){
     return 0
 }
 
+function log_setup(){
+    local log_file=${WRK_DIR}/.setup-canesm.log
+    local call_dir=$(pwd)
+    local submodules submodule
+
+    echo "Setup CanESM" >> $log_file
+    echo $(date) >> $log_file
+    echo "$SETUP_SCRIPT_NAME $SETUP_ARGS" >> $log_file
+
+    # log hash from each submodule
+    cd $SRC_DIR
+    submodules=$(git submodule status --recursive | awk '{print $2}')
+    echo "CanESM: $(git rev-parse --short HEAD)" >> $log_file
+    for submodule in $submodules; do
+        cd ${SRC_DIR}/${submodule}
+        echo "$submodule: $(git rev-parse --short HEAD)" >> $log_file
+    done
+    cd $call_dir
+}
+
 function set_experiment_bin(){
     # TODO: we really should have a well dfined 'bin' location in each repo, so
     #   we can easily link them in, or add those locations to PATH
@@ -355,6 +375,7 @@ trap 'on_exit $?' EXIT
 process_setup_params
 load_site_profile
 setup_run_directory
+log_setup
 source ${canesm_runid}/env_setup_file
 mkdir -p $RUNPATH
 
