@@ -86,6 +86,12 @@ class Diagnostics:
     # experiment definitions (ala components).
     parameters: dict
 
+@dataclass
+class SetupParams:
+    '''Variables defined at setup, e.g. runid and paths, e.g. wrk_dir
+    '''
+    parameters: dict
+
 class ConfigDatabase(ABC):
     '''Defines an abstract interface for a config DB
        This might be useful if in the future different DBs could be used.
@@ -307,23 +313,29 @@ class Configuration:
     '''This is a class used to compose all the elements of a configuration
        Ultimately it is what defines a configuration.       
     '''
-    def __init__(self, model: Model, experiment: Experiment, machine: Machine, compiler: Compiler, diagnostics: Diagnostics):
+    def __init__(self, model: Model, experiment: Experiment, machine: Machine, compiler: Compiler, diagnostics: Diagnostics,
+                 setup_params: SetupParams):
         self.model = model
         self.experiment = experiment
         self.machine = machine
         self.compiler = compiler
         self.diagnostics = diagnostics
+        self.setup_params = setup_params
+
         
         # This combines the model and experiment parameters, with experiment
         # paramters taking precedence when there is overlap
         merged_model_experiment = update(copy.deepcopy(model.parameters),
                                           copy.deepcopy(experiment.parameters))
+        
         # This exists to easily parse in creating shell_parameters, but there is
         # likely a better way
         self.full_config_dict = {'experiment': merged_model_experiment, 
                                  'compiler': compiler.parameters,
                                  'machine': machine.parameters,
-                                 'diagnostics': diagnostics.parameters}
+                                 'diagnostics': diagnostics.parameters,
+                                 'setup_params': setup_params.parameters,
+                                 }
 
 class ConfigManager:
     '''This class is used to establish configuration objects, as well as save/load them for later use'''
@@ -332,14 +344,18 @@ class ConfigManager:
         self.db = db
         self.CONFIG_FILE_PATH = 'configuration.json'
 
-    def create_configuration(self, model_name, experiment_name, machine_name=None, compiler_name=None):
+    def create_configuration(self, model_name, experiment_name, machine_name=None, compiler_name=None, setup_params=None):
         '''Create the individual instances of config elements and return a configuration composed of these'''
         experiment = self.create_experiment(experiment_name)
         model = self.create_model(model_name)
         machine = self.create_machine(machine_name)
         compiler = self.create_compiler(machine, compiler_name)
         diagnostics = self.create_diagnostics()
-        return Configuration(model, experiment, machine, compiler, diagnostics)
+        setup_params = self.create_SetupParams(setup_params) # improve this?
+
+        #run_config - how to deal with this? User settings object? How does it relate to info in the aboves?
+        # Is there a difference for e.g. paths or runid vs machine or compiler selection?
+        return Configuration(model, experiment, machine, compiler, diagnostics, setup_params)
 
     def create_experiment(self, experiment_name: str) -> Experiment:
         experiment_data = self.db.get_parsed_config('experiments', experiment_name)
@@ -356,8 +372,11 @@ class ConfigManager:
         return CompilerFactory.create_from_database(self.db, machine, compiler_name)
 
     def create_diagnostics(self) -> Diagnostics:
-        diagnostics_data = self.db.get_config('diagnostics')
+        diagnostics_data = copy.deepcopy(self.db.get_config('diagnostics'))
         return Diagnostics(parameters=diagnostics_data)
+    
+    def create_SetupParams(self, setup_params) -> SetupParams:
+        return SetupParams(parameters=copy.deepcopy(setup_params))
 
     # Only for testing simple serialization
     def save_configuration(self, configuration: Configuration):
@@ -367,10 +386,11 @@ class ConfigManager:
             "experiment": configuration.experiment.__dict__,
             "machine": configuration.machine.__dict__,
             "compiler": configuration.compiler.__dict__,
-            "diagnostics": configuration.diagnostics.__dict__
+            "diagnostics": configuration.diagnostics.__dict__,
+            "setup_params": configuration.setup_params.__dict__
         }
         with open(self.CONFIG_FILE_PATH, 'w') as file:
-            json.dump(config_dict, file)
+            json.dump(config_dict, file, indent=2)
 
     # Only for testing simple de-serialization
     def load_configuration(self) -> Configuration:
@@ -388,8 +408,10 @@ class ConfigManager:
                 compiler = Compiler(**config_data['compiler'])
                 # Reconstruct Diagnostic object
                 diagnostics = Diagnostics(**config_data['diagnostics'])
+                # Setup params
+                setup_params = Diagnostics(**config_data['setup_params'])
                 # Create Configuration object
-                return Configuration(model, experiment, machine, compiler, diagnostics)
+                return Configuration(model, experiment, machine, compiler, diagnostics, setup_params=setup_params)
         except FileNotFoundError:
             return None
 

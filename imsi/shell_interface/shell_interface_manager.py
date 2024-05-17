@@ -17,8 +17,8 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration):
     # Obviously having to know what these are represent some coupling. Whether it is reducable is always a good question.
     config_dict = configuration.full_config_dict
     component_dict = config_dict['experiment']['components']
-    imsi_config_path = config_dict['imsi_config_path']
-    run_config_path = config_dict['run_config_path']
+    imsi_config_path = config_dict['setup_params']['imsi_config_path']
+    run_config_path = config_dict['setup_params']['run_config_path']
 
     # 1. Create config directory structure
     si.shell_interface_utilities.create_config_dirs(run_config_path, 
@@ -91,23 +91,19 @@ if __name__ == '__main__':
     # create a DB / cm 
     db = cm.JsonConfigDatabase(imsi_config_path='/home/swartn/canesm/imsi-config/')
     config_manager = cm.ConfigManager(db)
+
+    # Mock in user/run info that would have been received during setup
+    setup_dict = {}
+    setup_dict['runid'] = 'ncs001'
+    setup_dict['work_dir'] = '/home/swartn/imsi/imsi/config_manager'
+    setup_dict['run_config_path'] = os.path.join(setup_dict['work_dir'], 'config2') # by convention. Could make it settable.
+    setup_dict['source_path'] = '/home/path'
+    setup_dict['imsi_config_path'] ='/home/swartn/canesm/imsi-config/'
+
     configuration = config_manager.create_configuration(model_name='canesm51_p1',
                                                         experiment_name='cmip6-historical',
                                                         machine_name='niagara',
+                                                        setup_params=setup_dict,
                                                         )
-    # As dicts are mutable, doing this is not a copy, it is just a reference to the 
-    # full_config_dict in the object
-    config_dict = configuration.full_config_dict
-
-    # Mock in user/run info that would have been received during setup
-    # should be moved into the Configuration object, probably as a sub-object 
-    # like `selections` or something.
-    # Note we also need to add the diag config
-    config_dict['runid'] = 'ncs001'
-    config_dict['work_dir'] = '/home/swartn/imsi/imsi/config_manager'
-    config_dict['run_config_path'] = os.path.join(config_dict['work_dir'], 'config2') # by convention. Could make it settable.
-    config_dict['source_path'] = '/home/path'
-    config_dict['imsi_config_path'] ='/home/swartn/canesm/imsi-config/'
-
     build_config_dir(db, configuration)
 

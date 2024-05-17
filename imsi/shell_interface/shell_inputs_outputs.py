@@ -1,10 +1,8 @@
 import os
 from typing import List
-from imsi.config_manager.config_manager import JsonConfigDatabase, ConfigManager
 import shutil
 from imsi.utils.dict_tools import replace_variables
 from imsi.utils import nml_tools
-from imsi import shell_interface as si
 import imsi
 
 def process_model_config_files(component: str, component_config: dict, 
@@ -44,7 +42,7 @@ def process_cpp_file(ref_file_path, target_file_path, file_content):
     """Process cpp files
     Updates default cpp files from ref_file_path with "file_content"
     """
-    imsi.cpp_update(ref_file_path, target_file_path, file_content)
+    nml_tools.cpp_update(ref_file_path, target_file_path, file_content)
 
 
 def process_namelist_file(ref_file_path, target_file_path, file_content, shell_config):
