@@ -194,12 +194,14 @@ def set_selections(parm_file=None, selections=None, options=None):
     #Create a new simulation that we imbue with these properties
     new_configuration = config_manager.create_configuration(**updated_setup_params)
 
-    # not working yet
     if options:
         options_config = db.get_config('model_options')
         selected_option_names = parse_vars(options)
         new_configuration = apply_options(options_config, configuration, selected_option_names)    
+
+    # With the changed configuration, build a new config dir
     shell_interface_manager.build_config_dir(db, new_configuration)
+
     # Update the saved configuration file accordingly
     save_run_specific_configuration(new_configuration)
 
