@@ -12,8 +12,9 @@ to support submissions to different batch schedulers.
 import shutil
 import os
 import stat
-from imsi.sequencers import imsi_sequencer
+from imsi.sequencers.sequencers import imsi_sequencer
 import subprocess
+from imsi.utils.general import get_date_string
 
 class imsi_sequencer_iss(imsi_sequencer):
     """

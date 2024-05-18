@@ -102,3 +102,41 @@ def nml_read(nml_input_file):
          nml[key][k] = v.strip()
          #print(f'{k} = {v} !{comment}')
    return nml
+
+def cpp_update(cpp_input_file, cpp_output_file, cpp_changes, verbose=False):
+    """
+    An interface function to update cpp keys.
+
+    Inputs:
+       cpp_input_file : str
+          path to the cpp file to load in
+       cpp_output_file : str
+          path to the updated cpp file to write
+       cpp_changes : dict
+          key = value pairs to change in the file, where
+          key appears in the default cpp file, and value is the value to replace it with
+
+    This is a basic python implementation of the `mod_nl` routine. Ideally the work would be done by a standard
+    fortran namelist parser, such as f90nml. However, no existing parsers work correctly on NEMO namelists.
+    """
+    # Note not yet tested on NEMO .fcm files
+    with open(cpp_input_file, 'r') as infile:
+        filedata = infile.read()
+
+    with open(cpp_output_file, 'w') as outfile:
+        for line in filedata.split('\n'):
+            lineout = line
+            if ('replace' in cpp_changes.keys()):
+                for k, v in cpp_changes['replace'].items():
+                    if verbose:
+                        print(f'in CPP replacing {k} {v}')
+
+                    # likely too general for fcm files, since
+                    # multiple keys appear on one line.
+                    lineout = re.sub(rf'.*{k}.*', f'{v}', line)
+
+            outfile.write(f'{lineout}\n')
+        if ('add' in cpp_changes.keys()):
+            for k, v in cpp_changes['add'].items():
+                lineout = k
+                outfile.write(f'{lineout}\n')

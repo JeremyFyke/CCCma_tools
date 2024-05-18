@@ -10,14 +10,13 @@ the sub-parsers will be implemented in the relevant downstream modules.
 """
 import argparse
 import sys
-import os
-import os.path
-import subprocess
-from imsi import imsi_main
-from imsi import scheduler_tools
+from imsi.user_interface import ui_manager as uim
+from imsi.schedulers import scheduler_tools
 
 def main():
     """Console script for imsi."""
+    # we might consider splitting this into multiple places. i.e. specific files for each major option. Still united
+    # and accessed through this single common interface though for sure.
     parser = argparse.ArgumentParser()
     subparsers = parser.add_subparsers(dest='command')
     
@@ -29,6 +28,8 @@ def main():
     setup.add_argument('--model', default=None, help='Optional. The model run, contained under model in CanESM/CONFIG. Can be changed later.')
     setup.add_argument('--fetch_method', default='clone', help='Defaults to "clone". Optionally specify "link" or "copy" to softlink or copy the code from disk instead of cloning')
     setup.add_argument('--seq', default='iss', help='Sequencer to use. Valid options are "iss" and "maestro". Defaults to "iss"')
+    setup.add_argument('--machine', default=None, help='Optionally specify the machine to use. If not specified, infer machine from hostname.')
+
                 # Note the --seq arg could be modified to take additional args, e.g. for the maestro repo / ver
 
     config = subparsers.add_parser('config', help='Configure a simulation')
@@ -63,41 +64,20 @@ def main():
             print('\n\n**ERROR**: --fetch_methods must be one of "clone", "link" or "copy"\n')
             setup.print_help()
         else:
-            imsi_main.setup_run(args.runid, args.repo, args.ver, args.exp, args.model, args.fetch_method, args.seq)
+            uim.setup_run(args.runid, args.repo, args.ver, args.exp, args.model, args.fetch_method, seq=args.seq, machine=args.machine)
             
-    
     if args.command == 'config':
-        imsi_main.config_run()
+        uim.config_run()
         print("IMSI Config")
 
     if args.command == 'update':
-        imsi_main.update_run()
+        uim.update_run()
         print("IMSI Update")
 
-    if args.command == 'build':
-        print("IMSI Build")
-        imsi_main.build_run()        
-
-    if args.command == 'submit':
-        print("IMSI submit")
-        imsi_main.submit_run()  
-
-    if args.command == 'list':
-        print("IMSI list")
-        if not (args.experiments or args.models or args.platforms or args.compilers or args.options):
-            print("\n**ERROR: You must select at least one category to list:** \n")
-            list.print_help()
-        else:
-            imsi_main.list_choices(args.repo, args.experiments, args.models, args.platforms, args.compilers, args.options)  
-
-    if args.command == 'summary':
-        print("IMSI summary")
-        imsi_main.summarize_run(args.detail)  
-    
     if args.command == 'set':
         print("IMSI set")
         if  (args.file or args.selections or args.options):
-            imsi_main.set_selections(args.file, args.selections, args.options)
+            uim.set_selections(args.file, args.selections, args.options)
         else:
             set.print_help()
             
@@ -107,6 +87,32 @@ def main():
 
     if not args.command:
         parser.print_help()
+
+    if args.command == 'list':
+        print("IMSI list")
+        if not (args.experiments or args.models or args.platforms or args.compilers or args.options):
+            print("\n**ERROR: You must select at least one category to list:** \n")
+            list.print_help()
+        else:
+            uim.list_choices(args.repo, args.experiments, args.models, args.platforms, args.compilers, args.options)  
+
+
+#\ commenting in move to refactored version. Must also be made consistent with new structure.    
+
+#
+#    if args.command == 'build':
+#        print("IMSI Build")
+#        imsi_main.build_run()        
+#
+#    if args.command == 'submit':
+#        print("IMSI submit")
+#        imsi_main.submit_run()  
+#
+#
+#    if args.command == 'summary':
+#        print("IMSI summary")
+#        imsi_main.summarize_run(args.detail)  
+#    
 
 if __name__ == "__main__":
     sys.exit(main())  # pragma: no cover

@@ -3,7 +3,7 @@
 
 from imsi.config_manager.config_manager import Configuration
 from imsi.utils.dict_tools import flatten
-from imsi.shell_interface.shell_interface_utilities import get_date_string
+from imsi.utils.general import get_date_string
 import copy
 import collections
 

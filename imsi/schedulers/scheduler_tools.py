@@ -16,7 +16,7 @@ import json
 import subprocess
 from operator import itemgetter
 from functools import reduce 
-from imsi.utils import get_date_string
+from imsi.utils.general import get_date_string
 
 fields = [
     ['Job_Name'],

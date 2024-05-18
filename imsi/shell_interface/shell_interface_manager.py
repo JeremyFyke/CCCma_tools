@@ -15,7 +15,7 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration):
 
     # Unpacking for ease of reuse below.
     # Obviously having to know what these are represent some coupling. Whether it is reducable is always a good question.
-    config_dict = configuration.full_config_dict
+    config_dict = configuration._full_config_dict
     component_dict = config_dict['experiment']['components']
     imsi_config_path = config_dict['setup_params']['imsi_config_path']
     run_config_path = config_dict['setup_params']['run_config_path']
@@ -88,22 +88,21 @@ if __name__ == '__main__':
     # For testing purposes
     # In the wild, would be used via the imsi CLI and associated setup flow
 
-    # create a DB / cm 
+    # create a cm 
     db = cm.JsonConfigDatabase(imsi_config_path='/home/swartn/canesm/imsi-config/')
     config_manager = cm.ConfigManager(db)
 
     # Mock in user/run info that would have been received during setup
-    setup_dict = {}
-    setup_dict['runid'] = 'ncs001'
-    setup_dict['work_dir'] = '/home/swartn/imsi/imsi/config_manager'
-    setup_dict['run_config_path'] = os.path.join(setup_dict['work_dir'], 'config2') # by convention. Could make it settable.
-    setup_dict['source_path'] = '/home/path'
-    setup_dict['imsi_config_path'] ='/home/swartn/canesm/imsi-config/'
+    setup_dict = {
+        'model_name' : 'canesm51_p1',
+        'experiment_name' : 'cmip6-historical',
+        'machine_name' : 'niagara',
+        'runid' : 'ncs001',
+        'work_dir' : '/home/swartn/imsi/imsi/config_manager',
+        'run_config_path' : os.path.join('/home/swartn/imsi/imsi/config_manager', 'config'), # by convention. Could make it settable.
+        'source_path' : '/home/path',
+        'imsi_config_path' :'/home/swartn/canesm/imsi-config/' ,
+    }
 
-    configuration = config_manager.create_configuration(model_name='canesm51_p1',
-                                                        experiment_name='cmip6-historical',
-                                                        machine_name='niagara',
-                                                        setup_params=setup_dict,
-                                                        )
+    configuration = config_manager.create_configuration(**setup_dict)
     build_config_dir(db, configuration)
-

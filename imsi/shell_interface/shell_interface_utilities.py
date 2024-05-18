@@ -4,28 +4,7 @@ General utility functions for creating the "shell interface" (config directory) 
 from typing import List
 import os
 import shutil
-from datetime import datetime
-
-def delete_or_abort(path):
-    """Asks a user for input to abort or delete and replace an existing directory.
-    """
-    choice = input(f'{path} already exists: Abort (a) or replace (r)?')
-    if choice == "a":
-        print( "Exiting")
-        exit()
-    elif choice == "r":
-        print(f"Deleting {path}")
-        shutil.rmtree(path)
-    else:
-        print("Invalid input! Choices are 'a' or 'r'")
-        delete_or_abort(path)
-
-def get_date_string():
-    """Return a datestring of now time"""
-
-    now = datetime.now() # current date and time
-    return now.strftime("%Y-%m-%d %H:%M")
-
+from imsi.utils.general import delete_or_abort
 
 def create_config_dirs(run_config_path: str, components: List[str], force=False):
     """Create the run config dir and subdirectories for each component."""

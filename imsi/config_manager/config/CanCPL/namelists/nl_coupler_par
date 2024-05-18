@@ -1,0 +1,56 @@
+&main_coupler_par
+  ! The following values are set by the make_job script and are static over the course of a run, and
+  ! are only required by cpl_main
+  env_runid = "ncs-esm51-p1-03"
+windstress_remap = bilinear
+landfrac_bug = .false.
+  cpl_rs_abort_if_missing_field = .false. ! If true, error out if the restart file is missing a field
+  bulk_in_cpl = .false.
+  zero_runoff_sent_to_ocean = .false.
+  ! These are set in cpl_prelude because they might change every resubmission
+  env_model = "default"                   ! An identifying string for the model name
+  env_start = "default"                   ! An identifying string for the model start date
+  env_run_start_year = 5550               ! The first year of the model run
+  env_run_start_month = 01                ! The first month of the model run
+  env_run_stop_year = 5550                ! The last year of the model run
+  env_run_stop_month = 12                 ! Last month of the model run
+  cpl_use_initial_conditions = .false.    ! If true, the coupler is initialized from initial conditions
+/
+
+&comm_coupler_par
+  ! the follow values are configuration parameters that are required across multiple programs
+  couple_serial = .false.
+  atm_forcing_from_file = .false.                   ! False for ESM runs (forcing comes from ocean, True for AMIP
+  use_nemo = .true.                                 ! True for ESM runs, False for AMIP
+  specified_bc_file = 'coupler_specified_bc_file'   !
+  specified_bc_year_offset = 1                      ! (AMIP-only) Value added to the year in the specified boundary conditions (AMIP-only)
+  specified_bc_type = 3                             ! (AMIP-only) Define the TYPE of data that is fed to the AGCM for its bcs (1 = monthly climatology, 2 = daily climatology, 3 = multi-year monthly data, 4 = multi-year daily data
+/
+
+! Regridding options for coupler to ocean fluxes. Valid options include:
+!   conservative, conserve_2nd, bilinear, patch, nearest_stod, nearest_dtos
+!   Reference:http://www.earthsystemmodeling.org/esmf_releases/last_built/esmpy_doc/html/RegridMethod.html
+&ocean_regrid
+  momentum_flux = "bilinear"     ! Wind stresses
+  water_flux    = "conservative" ! Freshwater fluxes
+  heat_flux     = "conserve_2nd" ! Heat fluxes
+  windspeed     = "bilinear" ! Wind speed modulus
+  ice_melt      = "conserve_2nd" ! Top and bottom ice melt
+  pressure      = "bilinear" ! Surface pressure
+  tracer        = "bilinear" ! Atmospheric tracer concentrations
+/
+
+&comm_coupler_horz_dims
+  ! The following variables define the common horizontal grid sizes within the coupler that are used.
+  ! These are required across multiple programs.
+  nlon_a = 128              ! number of points in the zonal direction for the atmosphere
+  nlat_a = 64               ! number of poitns in the meridional direction for the atmosphere
+  olap_a = 1                ! number of points that overlap in the zonal direction for the atmosphere
+  nlon_o = 360
+  nlat_o = 292
+  olap_o = 2                ! number of points that overlap in the zonal direction for the ocean
+  nlon_i = 360              ! number of points in the zonal direction for the ice
+  nlat_i = 292              ! number of points in meridional direction for the ice
+  olap_i = 0                ! number of points that overlap in the zonal direction for the ice
+/
+

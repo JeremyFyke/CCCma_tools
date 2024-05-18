@@ -2,7 +2,7 @@
 # i.e. create a way to use the config manager in downstream utilities
 
 from imsi.utils.dict_tools import flatten, recursive_lookup, replace_variables
-from imsi.shell_interface.shell_interface_utilities import get_date_string
+from imsi.utils.general import get_date_string
 
 import copy
 import re

@@ -7,9 +7,9 @@ sequencers.
 """
 import shutil
 import os
-from imsi import git_tools
+from imsi.utils import git_tools
 import subprocess
-from imsi.utils import get_date_string
+from imsi.utils.general import get_date_string
 
 #from imsi import iss # big enough to put in its own module.
 
@@ -23,7 +23,7 @@ def assign_sequencer(seq_name, sim):
     #}
 
     if seq_name == 'iss':
-        from imsi.iss import imsi_sequencer_iss
+        from imsi.sequencers.iss import imsi_sequencer_iss
         return imsi_sequencer_iss(sim)
     elif seq_name == 'maestro':    
         return imsi_sequencer_maestro(sim)

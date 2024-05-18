@@ -15,13 +15,14 @@ The major components:
        a data object containing the full config settings                             
        
 # shell_interface
-   - generates "shell" files on disk to be ingested by the model of downstream 
+   - generates "shell" files on disk to be ingested by the model and downstream 
      infrastructure, using data from the Configuration data object to fill
      templates (known required data structures, with variables that differ 
      by experiment/model/user-choice and supplied by Configuration) 
    - These are shell files typically common to all sequencers
    - Theoretically extendable by users, even in preludes etc (i.e
    new utilities can be written which leverage the Configuration data object)
+   - What is provided now are known common functions.
 
 # Sequencer_interface
    - Creates specific structures / files to setup a given sequencer to run
@@ -38,3 +39,7 @@ The major components:
    - interacting with cpp / namelist files
    - writing shell files
         
+# TODO:
+- To clarify:
+   - replace `imsi_config` with something like `imsi_global_config_dir_path` and 
+   - define the path the run specific `imsi_configuration_${runid}.json` file as `imsi_run_config_file_path` or such

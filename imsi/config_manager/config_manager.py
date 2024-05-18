@@ -35,7 +35,8 @@ import copy
 import json
 import re
 import socket
-from imsi.utils.dict_tools import combine_configs, parse_config_inheritance, update
+import os
+from imsi.utils.dict_tools import combine_configs, parse_config_inheritance, update, recursive_lookup
 
 @dataclass
 class Experiment:
@@ -128,6 +129,9 @@ class JsonConfigDatabase(ConfigDatabase):
         '''Parses the imsi_config_path for all json files and combines
         them into one big dict
         '''
+        if not os.path.exists(self.imsi_config_path):
+            raise FileNotFoundError(f'Could not find imsi config directory at: {self.imsi_config_path}')
+
         return combine_configs(self.imsi_config_path)
 
     def get_config(self, config_name: str) -> Dict:
@@ -315,37 +319,72 @@ class Configuration:
     '''
     def __init__(self, model: Model, experiment: Experiment, machine: Machine, compiler: Compiler, diagnostics: Diagnostics,
                  setup_params: SetupParams):
-        self.model = model
-        self.experiment = experiment
+        self.model = model            # It is probably confusing carry these when the are not used - as below
+        self.experiment = experiment  # Should maintain only experiment or another name for the merged combo
         self.machine = machine
         self.compiler = compiler
         self.diagnostics = diagnostics
         self.setup_params = setup_params
 
-        
         # This combines the model and experiment parameters, with experiment
         # paramters taking precedence when there is overlap
         merged_model_experiment = update(copy.deepcopy(model.parameters),
                                           copy.deepcopy(experiment.parameters))
-        
+
         # This exists to easily parse in creating shell_parameters, but there is
         # likely a better way
-        self.full_config_dict = {'experiment': merged_model_experiment, 
+        self._full_config_dict = {'experiment': merged_model_experiment, 
                                  'compiler': compiler.parameters,
                                  'machine': machine.parameters,
                                  'diagnostics': diagnostics.parameters,
                                  'setup_params': setup_params.parameters,
                                  }
 
+            
+    def get_unique_key_value(self, key: str):
+        '''Search recursively through the nested dicts of the configuration to try and find a specified key
+           and return its value if the key is unique. If mulitple instances of they key exist, return an error.
+        '''
+        # This is searching the whole imsi config for a match for key (variable)
+        result = set(list(recursive_lookup(key, self._full_config_dict)))
+        if len(result) !=1:
+            # No results or no unique results
+            # No unique results is a major challenge. But resolving this would require specifying more information
+            # than just {{variable}}. For example, something like "input_files" which appears in the configs for
+            # each model would not be unique. So far, we only need to search for uniquely defined values.
+            raise ValueError(f"Could not find a unique imsi definition of {key}")
+        else:
+            return result.pop() 
+
 class ConfigManager:
     '''This class is used to establish configuration objects, as well as save/load them for later use'''
     # Injecting the DB is good, but it might be useful to initialize it inline.
-    def __init__(self, db: ConfigDatabase):
+    def __init__(self, db: ConfigDatabase=None):
         self.db = db
-        self.CONFIG_FILE_PATH = 'configuration.json'
 
-    def create_configuration(self, model_name, experiment_name, machine_name=None, compiler_name=None, setup_params=None):
+    
+    #def init_db(self, imsi_config_path):
+    #     return JsonConfigDatabase(imsi_config_path)
+
+    def create_configuration(self, model_name:str, experiment_name: str, machine_name: str=None, compiler_name: str=None, **kwargs):
         '''Create the individual instances of config elements and return a configuration composed of these'''
+        
+        # Capture all key=value pairs passed, filtering out "self"
+        setup_params = {key: value for key, value in locals().items() if key != 'self' and key != 'kwargs'}
+        # Merge kwargs into setup_params
+        setup_params.update(kwargs)
+
+        # If the db has not been injected, try to create it here
+        # Increases coupling, and break SRP, but otherwise there is a lot of repetitive creating the db upstream
+        # when if can be created here.
+        # In the old imsi, the configuration would include an image of the DB, which could also solve this, but again
+        # maybe not a good idea.
+        # Perhaps best to inject required "templates" into the configuration, e.g. shell_parameters_template
+        if self.db == None:
+            raise RuntimeError('imsi ConfigManager has no database')
+        #    imsi_config_path = setup_params.get("imsi_config_path")
+        #    self.db = self.init_db(imsi_config_path)
+    
         experiment = self.create_experiment(experiment_name)
         model = self.create_model(model_name)
         machine = self.create_machine(machine_name)
@@ -379,7 +418,7 @@ class ConfigManager:
         return SetupParams(parameters=copy.deepcopy(setup_params))
 
     # Only for testing simple serialization
-    def save_configuration(self, configuration: Configuration):
+    def save_configuration(self, configuration: Configuration, filepath: str):
         """Save the configuration to a file"""
         config_dict = {
             "model": configuration.model.__dict__,
@@ -389,14 +428,14 @@ class ConfigManager:
             "diagnostics": configuration.diagnostics.__dict__,
             "setup_params": configuration.setup_params.__dict__
         }
-        with open(self.CONFIG_FILE_PATH, 'w') as file:
+        with open(filepath, 'w') as file:
             json.dump(config_dict, file, indent=2)
 
     # Only for testing simple de-serialization
-    def load_configuration(self) -> Configuration:
+    def load_configuration(self, filepath) -> Configuration:
         """Load the configuration from a file"""
         try:
-            with open(self.CONFIG_FILE_PATH, 'r') as file:
+            with open(filepath, 'r') as file:
                 config_data = json.load(file)
                 # Reconstruct Model object
                 model = Model(**config_data['model'])
@@ -409,28 +448,39 @@ class ConfigManager:
                 # Reconstruct Diagnostic object
                 diagnostics = Diagnostics(**config_data['diagnostics'])
                 # Setup params
-                setup_params = Diagnostics(**config_data['setup_params'])
+                setup_params = SetupParams(**config_data['setup_params'])
                 # Create Configuration object
                 return Configuration(model, experiment, machine, compiler, diagnostics, setup_params=setup_params)
         except FileNotFoundError:
+            print(f'Could not open imsi config file at: {filepath}')
             return None
 
 
 if __name__ == "__main__":
-    # Create a configuration
+    # Mock values for testing
+    setup_params={
+        'model_name': 'canesm51_p1',
+        'experiment_name': 'cmip6-historical',
+        'machine_name' :'robert',
+    }
+    # Create a database instance
     db = JsonConfigDatabase(imsi_config_path='/home/swartn/canesm/imsi-config/')
-    config_manager = ConfigManager(db)
-    configuration = config_manager.create_configuration(model_name='canesm51_p1',
-                                                        experiment_name='cmip6-historical',
-                                                        machine_name='robert',
-                                                        #compiler_name='dog'
-                                                        )
-    config_manager.save_configuration(configuration)
+
+    # Test making a config_manager with db injection
+    config_manager = ConfigManager(db) # Here we are injecting the db
+    configuration = config_manager.create_configuration(**setup_params)
+
+    # Test making a config_manager without db injection
+    #setup_params['imsi_config_path'] = '/home/swartn/canesm/imsi-config/'
+    #config_manager2 = ConfigManager() # Here we are injecting the db
+    #configuration2 = config_manager2.create_configuration(**setup_params)
+
+    CONFIG_FILE_PATH = 'test-configuration.json'
+    config_manager.save_configuration(configuration, CONFIG_FILE_PATH)
     
     # Test print to verify things look sensible
     print(json.dumps(configuration.diagnostics.parameters, indent=2))
 
     # Check that what is loaded == what is saved
-    configuration2 = config_manager.load_configuration()
-    assert configuration.full_config_dict == configuration2.full_config_dict
-
+    configuration2= config_manager.load_configuration(CONFIG_FILE_PATH)
+    assert configuration._full_config_dict == configuration2._full_config_dict

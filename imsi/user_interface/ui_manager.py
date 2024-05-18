@@ -1,6 +1,21 @@
+import os, shutil, sys, glob, copy, json
 from imsi.config_manager import config_manager as cm
 from imsi.shell_interface import shell_interface_manager 
-import os, shutil, sys
+from imsi.utils.general import get_date_string, delete_or_abort
+from imsi.utils import git_tools
+from imsi.utils.dict_tools import parse_vars, update, load_json
+
+def save_run_specific_configuration(configuration: cm.Configuration):
+    '''
+    Utility function that implements the convention the imsi_configuration_${runid}.json is
+    saved in the $WRK_DIR defined during setup.
+    '''
+    # Possibly replaceable with simply a definition for where this file is in the configuration
+    # rather than relying/constructing this configuration by convention
+    wrk_dir = configuration.get_unique_key_value('work_dir') # annoyingly, inconsistent with wrk_dir. TB updated.
+    runid = configuration.get_unique_key_value('runid')
+    config_manager = cm.ConfigManager()
+    config_manager.save_configuration(configuration,filepath=os.path.join(wrk_dir, f'imsi_configuration_{runid}.json'))
 
 def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, compiler=None):
     ''' 
@@ -69,26 +84,218 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
     os.chdir(cwd)
 
     setup_params = {
+       "model_name" : model,       # user input
+       "experiment_name" : exp,    # user input
+       "machine_name" : machine,   # user input - optional
+       "compiler_name" : compiler, # user input - optional
        "runid" : runid,
        "work_dir" : cwd,         # implicitly set by user
        "source_path" : src_dir,  # Make settable in upstream imsi (machine) config? and/or at cmd line?
        "source_repo" :  repo,  # about tracking, but not so used
        "source_version" : ver, # "
        "run_config_path" : os.path.join(cwd, 'config'), # convention. Make settable?
-       "imsi_config_path" : imsi_config_path            # convention. Make settable?
+       "imsi_config_path" : imsi_config_path,            # convention. Make settable?
     }
 
     # create a DB / cm 
     db = cm.JsonConfigDatabase(imsi_config_path)
     config_manager = cm.ConfigManager(db)
-                                                        # perhaps these should be recast as a user_inputs dict or such  
-    configuration = config_manager.create_configuration(model_name=model,       # user input
-                                                        experiment_name=exp,    # user input
-                                                        machine_name=machine,   # user input - optional
-                                                        compiler_name=compiler, # user input - optional
-                                                        setup_params=setup_params)
-    shell_interface_manager.build_config_dir(db, configuration)
 
+    # Create a configuration based on user input from setup cli
+                                                        # perhaps these should be recast as a user_inputs dict or such  
+    configuration = config_manager.create_configuration(**setup_params)
+    # Build the actual config directory with contents for this configuration
+    shell_interface_manager.build_config_dir(db, configuration)
+    
+    # Save the configuration for future editing/reference
+    save_run_specific_configuration(configuration)
+    
     print(f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n")
 
+def load_run_config() -> cm.Configuration:
+    '''Try to load a imsi_configuation_{runid}.json either from $WRK_DIR if it exists, or if not, try the local path
+    
+       This function is re-instantiating the configuration object, which does not exist between independent calls to
+       the gui.
+    '''
+    # Implementing a configuration by convention that the local run config file is called
+    # `imsi_configuration_${runid}.json`, but this should be set in a single defined place
+    # and used consistently throughout (noting here, but use is widespread in this module).
+    wrk_dir = os.getenv('WRK_DIR', './')
+    config_file_pattern=os.path.join(wrk_dir, 'imsi_configuration_*.json')
+    config_file = glob.glob(config_file_pattern)[0]
 
+    if not config_file:
+        raise FileNotFoundError(f"The imsi_configration_* files does not exist at: {config_file_pattern}")
+
+    config_manager = cm.ConfigManager()
+    configuration = config_manager.load_configuration(config_file)        
+    return configuration
+
+def update_run():
+    """
+    Build a new config directory from upstream imsi source
+
+    This will re-extract everthing out of the cloned repository to re-create 
+    the config directory. I.e. if one made changes in the repo after setup, and
+    wanted to apply them, they would call this update function.
+    """
+    configuration = load_run_config()
+
+    # This will rebuild the config directory completely
+    db = cm.JsonConfigDatabase(configuration.get_unique_key_value('imsi_config_path'))
+    config_manager = cm.ConfigManager(db)
+    new_configuration = config_manager.create_configuration(**configuration.setup_params.parameters)
+    shell_interface_manager.build_config_dir(db, new_configuration)
+
+    # Update the saved configuration file accordingly
+    save_run_specific_configuration(new_configuration)
+
+def config_run():
+    ''' Apply changes made in the "imsi_configuration_${runid}.json" file 
+        to the configuration and update the config directory as appropriate.
+    '''
+    configuration = load_run_config()   
+    # This will rebuild the config directory completely based on what is in the configuration file.
+    # It would be good if there were nominal validity testing.
+    db = cm.JsonConfigDatabase(configuration.get_unique_key_value('imsi_config_path'))
+    shell_interface_manager.build_config_dir(db, configuration)
+
+def set_selections(parm_file=None, selections=None, options=None):
+    """Parse key=value pairs of selection given on the command line
+       Try to apply these to the imsi selections for the sim.
+    """
+    # This function should be split to respect SRP 
+
+    # get existing simulation config
+    configuration = load_run_config()   
+    # This will rebuild the config directory completely based on what is in the configuration file.
+    # It would be good if there were nominal validity testing.
+    db = cm.JsonConfigDatabase(configuration.get_unique_key_value('imsi_config_path'))
+    config_manager = cm.ConfigManager(db)
+   
+    # Would be best to get this from a query to a class method probably, 
+    # instead of having high coupling by infering the internal structure.
+    updated_setup_params = copy.deepcopy(configuration.setup_params.parameters)
+
+    if parm_file:
+        file_values = load_json(parm_file) # would actually be more valuable for options I think, since
+                                           # selections are few bu options possibly many.
+        # This is updating the ._config dict in place
+        updated_setup_params = update(updated_setup_params, file_values)
+    if selections:
+        values = parse_vars(selections)
+        # This is updating the ._config dict in place
+        updated_setup_params = update(updated_setup_params, values)  
+
+    #Create a new simulation that we imbue with these properties
+    new_configuration = config_manager.create_configuration(**updated_setup_params)
+    shell_interface_manager.build_config_dir(db, new_configuration)
+
+    # not working yet
+    if options:
+        values = parse_vars(options)
+        sim.apply_options(values)    
+    
+    # Update the saved configuration file accordingly
+    save_run_specific_configuration(new_configuration)
+
+def list_choices(repo, experiments, models, platforms, compilers, options):
+    """List of supported elements in an imsi database, for example names of supported
+       experiments, models, machines, compilers.
+    """
+
+    db = None
+
+    # Users can provide a path to a imsi config anywhere on disk to parse
+    # Or, we can try and load a local imsi state if it exists.
+    # Should expand to using the ~/.imsi/imsi-user-config.json
+    if not repo:
+        configuration = load_run_config()   
+        imsi_config_path = configuration.get_unique_key_value('imsi_config_path')
+    elif os.path.exists(repo):
+        imsi_config_path = os.path.join(repo, 'imsi_config_path')
+    else:
+        raise ValueError("Imsi list: You must specify a valid path to an imsi config directory (repo) or be within an imsi configured directory.")
+    
+    db = cm.JsonConfigDatabase(imsi_config_path)
+    
+
+    print(f"Options relating to imsi-config at {imsi_config_path}")
+    print('\n')
+    if experiments:
+        print("Supported experiments:", ' '.join(db.get_config('experiments').keys()), "\n")
+    if models:
+        print("Supported models:", ' '.join(db.get_config('models').keys()), "\n")
+    if platforms:
+        print("Supported machines:",' '.join(db.get_config('machines').keys()), "\n")
+    if compilers:
+        print("Supported compilers:", ' '.join(db.get_config('compilers').keys()), "\n")
+    if options:
+        if options=="no_opt":
+            print("Available options:")
+            if db.get_config['model_options']:
+                for k in db.get_config['model_options'].keys():
+                    print(k,":")
+                    for sk in db.get_config['model_options'][k]:
+                        print('\t', sk)
+        else:
+            if db.get_config['model_options']:
+                #for option in options:
+                #print(option)
+                if options in db.get_config['model_options'].keys():
+                    print(json.dumps(db.get_config['model_options'][options], sort_keys=False, indent=2))
+
+#=================================================================================================================================
+#   | Not Functional |
+#   v                v 
+
+
+
+
+def summarize_run(detail):
+    """ Print basic output about a simulation"""
+    sim = load_simulation()
+    sim.summary(detail=detail)
+
+
+def build_run():
+    """Call the compilation function"""
+    sim = load_simulation()
+    sim.build()
+
+def submit_run():
+    """Instantiate the simulation object and submit job to queue"""
+    sim = load_simulation()
+    sim.seq.submit()
+
+        # Consider checking if neeeded input are available...
+def apply_options(self, selected_options):
+    """
+    Take a set of options or 'patches' and apply them to the simulation configuration.
+    An :func:`Simulation.setup` is done so that all options are applied into the checked
+    out run configuration files.
+    Input:
+    ------
+    selected_options : dict
+       k-v pairs of option name and selection
+    """
+    all_options = self.database['model_options']
+    # Check first the option is valid
+    for option, selection in selected_options.items():
+        if option in all_options.keys():
+            if selection in all_options[option].keys():
+                for target_config, target_values in all_options[option][selection].items():
+                    # Add to list of applied options
+                    self.options[option] = selection
+                    # Set the options in the simulations internal state
+                    this_config = getattr(self, target_config)
+                    update(this_config, target_values)
+                print(f"Updated {option} with {selection}")
+            else:
+                raise ValueError(f"\n**ERROR**: there is no valid selection {selection} under the option named {option}. " +
+                                 f"Available selections are {list(all_options[option]['options'].keys())}")
+        else:
+            raise ValueError(f"\n**ERROR**: there is no option named {option}. Available options are {list(all_options.keys())}")
+    # Apply all these options in the configuration on disk
+    self.setup()

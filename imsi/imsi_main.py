@@ -25,13 +25,13 @@ from datetime import datetime
 from string import Formatter
 
 # Below are local modules
-from imsi import git_tools
-from imsi import nml_tools
-from imsi.scheduler_tools import simulation_scheduler
-from imsi.utils import delete_or_abort, get_date_string, parse_vars, load_json, update
-from imsi.utils import flatten, combine_configs, parse_config_inheritance, recursive_lookup
-from imsi.utils import replace_variables
-from imsi.sequencers import assign_sequencer
+from imsi.utils import git_tools
+from imsi.utils.dict_tools import nml_tools
+from imsi.schedulers.scheduler_tools import simulation_scheduler
+from imsi.utils.dict_tools import  load_json, update
+from imsi.utils.dict_tools import flatten, combine_configs, parse_config_inheritance, recursive_lookup
+from imsi.utils.dict_tools import replace_variables
+from imsi.sequencers.sequencers import assign_sequencer
 
 """
 TODO:
@@ -43,6 +43,8 @@ TODO:
    - integrated modelling system infrastructure does imply more than just exposing a configuration, but at the least, these 
      the configuration funcitonality (resolution/delivery/exposure/queriability) should probably be separated cleanly from
      the more active "processing" functions, which really only USE that configuration to do things like overwrite namelists etc.
+
+     ====> See implementation of config_manager module which implements this to a large degree.
 
 - Top level:
    - how classes/instances of those classes is used could be refined. 
@@ -56,6 +58,9 @@ TODO:
      ingests all the jsons, and contains every possible configuration. 
    - As things stand, there are some nearly circular definitions in the structure, which the above could be used to resolve 
 
+   ====> See implementation of config_manager module which implements this to a large degree.
+
+   
 ** COMMENTS BELOW THIS ARE QUITE OLD AND MIGHT NOT ALL MAKE SENSE ANY LONGER **
 - Options and selections
    - Add functionality to print specific configs from the CLI. Introduce functionality to show and select/apply options (see list and set).
@@ -771,38 +776,7 @@ class Simulation(Configuration):
         if rc != 0:
             raise ValueError("Error: Compiling failed with imsi-tmp-compile")
 
-        # Consider checking if neeeded input are available...
-    def apply_options(self, selected_options):
-        """
-        Take a set of options or 'patches' and apply them to the simulation configuration.
-        An :func:`Simulation.setup` is done so that all options are applied into the checked
-        out run configuration files.
 
-        Input:
-        ------
-        selected_options : dict
-           k-v pairs of option name and selection
-        """
-        all_options = self.database['model_options']
-        # Check first the option is valid
-        for option, selection in selected_options.items():
-            if option in all_options.keys():
-                if selection in all_options[option].keys():
-                    for target_config, target_values in all_options[option][selection].items():
-                        # Add to list of applied options
-                        self.options[option] = selection
-                        # Set the options in the simulations internal state
-                        this_config = getattr(self, target_config)
-                        update(this_config, target_values)
-                    print(f"Updated {option} with {selection}")
-                else:
-                    raise ValueError(f"\n**ERROR**: there is no valid selection {selection} under the option named {option}. " +
-                                     f"Available selections are {list(all_options[option]['options'].keys())}")
-            else:
-                raise ValueError(f"\n**ERROR**: there is no option named {option}. Available options are {list(all_options.keys())}")
-
-        # Apply all these options in the configuration on disk
-        self.setup()
 
 class Ensemble(Configuration):
     """
@@ -820,231 +794,9 @@ def load_simulation():
 
     return pickle.load(open(".imsi_simulation_state.pkl", "rb", -1))
 
-def summarize_run(detail):
-    """ Print basic output about a simulation"""
-    sim = load_simulation()
-    sim.summary(detail=detail)
-
-def build_run():
-    """Call the compilation function"""
-    sim = load_simulation()
-    sim.build()
-
-def submit_run():
-    """Instantiate the simulation object and submit job to queue"""
-    sim = load_simulation()
-    sim.seq.submit()
-
-def config_run():
-    sim = load_simulation()
-    if os.path.exists('config'):
-        shutil.rmtree('./config')
-        os.mkdir('config')
-    updated_config = sim.load_configuration()
-    sim._config = update(sim._config, updated_config)
-
-    sim.setup()
-
-def update_run():
-    """
-    This will re-setup the simulation, re-extracting everthing out of
-    the cloned repository to create the config directory.   
-    I.e. if one made changes in the repo after setup, and
-    wanted to apply them, they would call this update function.
-    """
-    sim = load_simulation()
-    sim_update = Simulation(sim.imsi_config_path, sim.run_config, sim.experiment, sim.model)
-    sim_update.setup()
-    print(f"\nIMSI simulation update complete.\n")
-
-def set_selections(parm_file, selections, options):
-    """Parse key=value pairs of selection given on the command line
-       Try to apply these to the imsi selections for the sim.
-    """
-    # get existing simulation config
-    sim = load_simulation() 
-    # parse file / parameter updates
-    updated_selections = sim.selections 
-    if parm_file:
-        file_values = load_json(parm_file)
-        # This is updating the ._config dict in place
-        updated_selections = update(updated_selections, file_values)
-    if selections:
-        values = parse_vars(selections)
-        # This is updating the ._config dict in place
-        updated_selections = update(updated_selections, values)  
-    #Create a new simulation that we imbue with these properties
-    sim_update = Simulation(sim.imsi_config_path, sim.run_config, sim.experiment, selected_model=sim.model,
-                            selected_machine=sim.machine, selected_compiler=sim.compiler, options=None) 
-    # consider whether this should be a separate apply or update step.
-    sim_update.setup()  
-    if options:
-        values = parse_vars(options)
-        sim.apply_options(values)    
-# These are helper functions that could possibly be moved into a utils module
-# or they could be class based methods.
-
-def setup_run(runid, repo, ver, exp, model, fetch_method, seq):
-    ''' 
-    Create a run directory, clone in the source code, and checkout version ver  
-    
-    Inputs:
-    -------
-    runid : str
-        The name of the simulation, also used to create the directory.
-    repo : str
-        The path or url to the git repository to be cloned.
-    ver : str
-        The git treeish to checkout, typically a commit, tag or branch name
-    exp : str
-        Name of a valid imsi experiment to setup (required)
-    model : str
-        Name of a valid imsi model to use (optional)
-    fetch_method: str
-        How to get the source. Either "clone", "copy" or "link".
-    seq : str
-        Sequencer to use. Currently either "iss" or "maestro"
-
-    Outputs:
-    --------
-    Returns nothing, but creates the directory named for runid and recursively
-    clones the code from repo and afterwards checks out ver.
-    '''
-    #    ** This function should possibly be in the simulation class, possibly an option
-    #       of the setup function  **   
-    # Here we create a directory for the run and use this for everything.
-    # Moving forward, there will need to be more configurable set of paths
-    # or options for where to put things. These might be in the user config
-    # or machine config, or elsewhere.
-    # In terms of dealing with cloning or not, having different paths might help to
-    # separate the source from the working directory.   
-    if os.path.exists(runid):
-        print(f'\n\n**WARNING**: The directory {runid} already exists.')
-        delete_or_abort(runid)
-    os.mkdir(runid)
-    os.chdir(runid) 
-
-    # Write the setup log:
-    with open(".imsi-setup.log", "a") as f:
-        datestr = get_date_string()
-        f.write(f"IMSI setup for {runid} on {datestr}\n\n")
-        f.write(' '.join(sys.argv))
-        f.write("\n---\n\n") 
-    cwd = os.getcwd()   
-    # Clone, soft link or copy the source code
-    # ** name 'canesm' is hard used for sourcedir, but could/should be relaxed? (source?)
-    #    imsi should not really be specific to canesm**
-    if fetch_method == 'clone':
-        print(f'Cloning {ver} from {repo} for {runid}')
-        git_tools.recursive_clone(repo, "canesm", ver)
-    elif fetch_method == 'link':
-        print(f'Soft linking source from {repo} for {runid}')
-        os.symlink(repo, "canesm")
-    elif fetch_method == 'copy':
-        print(f'Copying source from {repo} for {runid}')
-        shutil.copytree(repo, "./canesm", symlinks=True, ignore_dangling_symlinks=True)  
-    src_dir = os.path.join(cwd, "canesm")
-    imsi_config_path = os.path.join(src_dir, 'imsi-config') # Requirement that imsi-config appears at the highest repo level of a supported model repo.
-    if not os.path.exists(imsi_config_path):
-        raise ValueError("\n\n **ERROR**: 'imsi-config' directory not found at the top repo level, but is required. Is this a valid imsi configured code base?")
-
-    os.chdir(cwd)
-
-    run_config = {
-       "runid" : runid,
-       "work_dir" : cwd,
-       "source_path" : src_dir,
-       "source_repo" :  repo,
-       "source_version" : ver,
-   }
-
-    sim = Simulation(imsi_config_path, run_config, exp, model, seq=seq)
-    sim.setup()
-    print(f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n")
 
 
-def cpp_update(cpp_input_file, cpp_output_file, cpp_changes, verbose=False):
-    """
-    An interface function to update cpp keys.
 
-    Inputs:
-       cpp_input_file : str
-          path to the cpp file to load in
-       cpp_output_file : str
-          path to the updated cpp file to write
-       cpp_changes : dict
-          key = value pairs to change in the file, where
-          key appears in the default cpp file, and value is the value to replace it with
-
-    This is a basic python implementation of the `mod_nl` routine. Ideally the work would be done by a standard
-    fortran namelist parser, such as f90nml. However, no existing parsers work correctly on NEMO namelists.
-    """
-    # Note not yet tested on NEMO .fcm files
-    with open(cpp_input_file, 'r') as infile:
-        filedata = infile.read()
-
-    with open(cpp_output_file, 'w') as outfile:
-        for line in filedata.split('\n'):
-            lineout = line
-            if ('replace' in cpp_changes.keys()):
-                for k, v in cpp_changes['replace'].items():
-                    if verbose:
-                        print(f'in CPP replacing {k} {v}')
-
-                    # likely too general for fcm files, since
-                    # multiple keys appear on one line.
-                    lineout = re.sub(rf'.*{k}.*', f'{v}', line)
-
-            outfile.write(f'{lineout}\n')
-        if ('add' in cpp_changes.keys()):
-            for k, v in cpp_changes['add'].items():
-                lineout = k
-                outfile.write(f'{lineout}\n')
-
-
-def list_choices(repo, experiments, models, platforms, compilers, options):
-    """List of supported elements in an imsi database, for example names of supported
-       experiments, models, machines, compilers.
-    """
-    con = None
-
-    # Users can provide a path to a imsi config anywhere on disk to parse
-    # Or, we can try and load a local imsi state if it exists.
-    # Should expand to using the ~/.imsi/imsi-user-config.json
-
-    if not repo:
-        if os.path.exists(".imsi_simulation_state.pkl"):
-            con = load_simulation()
-    else:
-        if os.path.exists(repo):
-            con = Configuration(repo)
-    if not con:
-        raise ValueError("Imsi list: You must specify a valid path to an imsi config directory (repo) or be within an imsi configured directory.")
-
-    print(f"Options relating to imsi-config at {con.imsi_config_path}")
-    print('\n')
-    if experiments:
-        print("Supported experiments:", ' '.join(con.database['experiments'].keys()), "\n")
-    if models:
-        print("Supported models:", ' '.join(con.database['models'].keys()), "\n")
-    if platforms:
-        print("Supported machines:",' '.join(con.database['machines'].keys()), "\n")
-    if compilers:
-        print("Supported compilers:", ' '.join(con.database['compilers'].keys()), "\n")
-    if options:
-        if options=="no_opt":
-            print("Available options:")
-            if con.database['model_options']:
-                for k in con.database['model_options'].keys():
-                    print(k,":")
-                    for sk in con.database['model_options'][k]:
-                        print('\t', sk)
-        else:
-            if con.database['model_options']:
-                #for option in options:
-                #print(option)
-                if options in con.database['model_options'].keys():
-                    print(json.dumps(con.database['model_options'][options], sort_keys=False, indent=2))
 
 
 
