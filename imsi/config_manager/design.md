@@ -40,6 +40,14 @@ The major components:
    - writing shell files
         
 # TODO:
+- Major Functionality
+   - Refactor sheduler / sequencer tools and connect to refactored code
+
 - To clarify:
    - replace `imsi_config` with something like `imsi_global_config_dir_path` and 
    - define the path the run specific `imsi_configuration_${runid}.json` file as `imsi_run_config_file_path` or such
+
+- New features / additional refactoring
+   - More extensive use of getters and setters of config_manager objects
+   - Implement "template" functionality more formally - as typified by set_shell_config
+   
