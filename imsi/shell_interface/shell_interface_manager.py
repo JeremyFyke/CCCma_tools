@@ -15,10 +15,11 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration):
 
     # Unpacking for ease of reuse below.
     # Obviously having to know what these are represent some coupling. Whether it is reducable is always a good question.
-    config_dict = configuration._full_config_dict
-    component_dict = config_dict['experiment']['components']
-    imsi_config_path = config_dict['setup_params']['imsi_config_path']
-    run_config_path = config_dict['setup_params']['run_config_path']
+    # Try to use getter/setter implement upstream in the classes
+    config_dict = configuration.to_dict()
+    component_dict = configuration.get_subconfig('merged_model_experiment')['components']
+    imsi_config_path = configuration.get_unique_key_value('imsi_config_path')
+    run_config_path = configuration.get_unique_key_value('run_config_path')
 
     # 1. Create config directory structure
     si.shell_interface_utilities.create_config_dirs(run_config_path, 

@@ -1,5 +1,5 @@
 # Imsi created diag environment file
- # Created on date: 2024-05-17 15:07
+ # Created on date: 2024-05-18 00:26
  export NOTE="CRUDE file only meant to reproduce diagnostic settings in canesm.cfg as a starting point. This can be done much better. *** >>> A new, imsi consistent philosophy is needed <<< ***"
  export with_rtds_only=0
  export with_postprocessing=1

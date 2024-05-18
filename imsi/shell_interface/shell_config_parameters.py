@@ -64,7 +64,8 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
             local_shell_config[k] = replace_variables(raw_shell_config[k], format_dict) # Carry out the actual replacements on the template COPY!
 
     # This adds selected information from each component to the list of shell parameters, include exe names and MPI sizes.
-    for component, component_config in full_config_dict['experiment']['components'].items():
+    # Having this accessing of the values inside the dict reflects substantial coupling!
+    for component, component_config in full_config_dict['merged_model_experiment']['components'].items():
         if "exec" in component_config.keys():
             local_shell_config[f'{component}_EXEC'] = component_config["exec"]
         if "resources" in component_config.keys():

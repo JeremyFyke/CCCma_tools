@@ -1,6 +1,7 @@
 import os, shutil, sys, glob, copy, json
 from imsi.config_manager import config_manager as cm
 from imsi.shell_interface import shell_interface_manager 
+import imsi.user_interface
 from imsi.utils.general import get_date_string, delete_or_abort
 from imsi.utils import git_tools
 from imsi.utils.dict_tools import parse_vars, update, load_json
@@ -197,11 +198,38 @@ def set_selections(parm_file=None, selections=None, options=None):
     if options:
         options_config = db.get_config('model_options')
         selected_option_names = parse_vars(options)
-        #new_configuration = imsi.ui_manager.apply_options(options_config, configuration, selected_option_names)    
-        print(json.dumps(configuration.__dict__, indent=2))
+        new_configuration = apply_options(options_config, configuration, selected_option_names)    
     shell_interface_manager.build_config_dir(db, new_configuration)
     # Update the saved configuration file accordingly
     save_run_specific_configuration(new_configuration)
+
+def apply_options(options_config: Dict, configuration: cm.Configuration, selected_option_names: Dict) -> cm.Configuration:
+    """
+    Take a set of options or 'patches' and apply them to the simulation configuration and
+    return an updated configuration.
+
+    Input:
+    ------
+    selected_options : dict
+       k-v pairs of option name and selection
+    """
+    # Check first the option is valid
+    for option, selection in selected_option_names.items():
+        if option in options_config.keys():
+            if selection in options_config[option].keys():
+                for target_config, target_values in options_config[option][selection].items():
+                    # Add to list of applied options
+                    # self.options[option] = selection
+                    # Set the options in the simulations internal state
+                    new_config_dict = configuration.to_dict()
+                    update(new_config_dict[target_config], target_values)
+                print(f"Updated {option} with {selection}")
+            else:
+                raise ValueError(f"\n**ERROR**: there is no valid selection {selection} under the option named {option}. " +
+                                 f"Available selections are {list(options_config[option]['options'].keys())}")
+        else:
+            raise ValueError(f"\n**ERROR**: there is no option named {option}. Available options are {list(options_config.keys())}")
+        return cm.Configuration.from_dict(new_config_dict)
 
 def list_choices(repo, experiments, models, platforms, compilers, options):
     """List of supported elements in an imsi database, for example names of supported
@@ -252,37 +280,6 @@ def list_choices(repo, experiments, models, platforms, compilers, options):
 #=================================================================================================================================
 #   | Not Functional |
 #   v                v 
-
-def apply_options(options_config: Dict, configuration: cm.Configuration, selected_option_names: Dict) -> cm.Configuration:
-    """
-    Take a set of options or 'patches' and apply them to the simulation configuration and
-    return an updated configuration.
-
-    Input:
-    ------
-    selected_options : dict
-       k-v pairs of option name and selection
-    """
-    # Check first the option is valid
-    for option, selection in selected_option_names.items():
-        if option in options_config.keys():
-            if selection in options_config[option].keys():
-                for target_config, target_values in options_config[option][selection].items():
-                    # Add to list of applied options
-                    # self.options[option] = selection
-                    # Set the options in the simulations internal state
-                    this_config = configuration.get_subconfig(target_config)
-                    update(this_config, target_values)
-                print(f"Updated {option} with {selection}")
-            else:
-                raise ValueError(f"\n**ERROR**: there is no valid selection {selection} under the option named {option}. " +
-                                 f"Available selections are {list(options_config[option]['options'].keys())}")
-        else:
-            raise ValueError(f"\n**ERROR**: there is no option named {option}. Available options are {list(options_config.keys())}")
-        return configuration
-
-
-
 
 def summarize_run(detail):
     """ Print basic output about a simulation"""

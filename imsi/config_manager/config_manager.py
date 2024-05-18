@@ -29,8 +29,8 @@
 
 from abc import ABC, abstractmethod
 import collections
-from typing import Dict
-from dataclasses import dataclass
+from typing import Dict, Any
+from dataclasses import dataclass, asdict
 import copy
 import json
 import re
@@ -312,41 +312,46 @@ class CompilerFactory:
                             del values['APPEND']
         return compiler_config
 
-
+@dataclass
 class Configuration:
-    '''This is a class used to compose all the elements of a configuration
-       Ultimately it is what defines a configuration.       
+    '''Container class that combines sub-configurations and serves as the goto reference 
+       defining the configuration of a simulation.
+
     '''
-    def __init__(self, model: Model, experiment: Experiment, machine: Machine, compiler: Compiler, diagnostics: Diagnostics,
-                 setup_params: SetupParams):
-        self.model = model            # It is probably confusing carry these when the are not used - as below
-        self.experiment = experiment  # Should maintain only experiment or another name for the merged combo
-        self.machine = machine
-        self.compiler = compiler
-        self.diagnostics = diagnostics
-        self.setup_params = setup_params
-
-        # This combines the model and experiment parameters, with experiment
-        # paramters taking precedence when there is overlap
-        merged_model_experiment = update(copy.deepcopy(model.parameters),
-                                          copy.deepcopy(experiment.parameters))
-
-        # This exists to easily parse in creating shell_parameters, but there is
-        # likely a better way
-        self._full_config_dict = {'experiment': merged_model_experiment, 
-                                 'compiler': compiler.parameters,
-                                 'machine': machine.parameters,
-                                 'diagnostics': diagnostics.parameters,
-                                 'setup_params': setup_params.parameters,
-                                 }
-
+    # maybe better to include model (header), experiment (header) and a new component object (merged)??
+    merged_model_experiment: dict 
+    machine: Machine
+    compiler: Compiler
+    diagnostics: Diagnostics
+    setup_params: SetupParams
             
+    def to_dict(self)->Dict:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, config_dict: Dict[str, Any]) -> 'Configuration':
+        """Create a Configuration instance from a dictionary."""
+        return cls(
+            merged_model_experiment=config_dict['merged_model_experiment'],
+            machine=Machine(**config_dict['machine']),
+            compiler=Compiler(**config_dict['compiler']),
+            diagnostics=Diagnostics(**config_dict['diagnostics']),
+            setup_params=SetupParams(**config_dict['setup_params'])
+        )
+    
+    def get_subconfig(self, config_name: str) -> Dict:
+        selfdict = self.to_dict()
+        if config_name in selfdict:
+            return copy.deepcopy(selfdict[config_name])
+        else:
+            raise ValueError(f"The requested sub-configuration: '{config_name}' is not found.")
+
     def get_unique_key_value(self, key: str):
         '''Search recursively through the nested dicts of the configuration to try and find a specified key
            and return its value if the key is unique. If mulitple instances of they key exist, return an error.
         '''
         # This is searching the whole imsi config for a match for key (variable)
-        result = set(list(recursive_lookup(key, self._full_config_dict)))
+        result = set(list(recursive_lookup(key, asdict(self))))
         if len(result) !=1:
             # No results or no unique results
             # No unique results is a major challenge. But resolving this would require specifying more information
@@ -362,7 +367,6 @@ class ConfigManager:
     def __init__(self, db: ConfigDatabase=None):
         self.db = db
 
-    
     #def init_db(self, imsi_config_path):
     #     return JsonConfigDatabase(imsi_config_path)
 
@@ -392,9 +396,11 @@ class ConfigManager:
         diagnostics = self.create_diagnostics()
         setup_params = self.create_SetupParams(setup_params) # improve this?
 
+        merged_model_experiment = update(copy.deepcopy(model.parameters),
+                                          copy.deepcopy(experiment.parameters))
         #run_config - how to deal with this? User settings object? How does it relate to info in the aboves?
         # Is there a difference for e.g. paths or runid vs machine or compiler selection?
-        return Configuration(model, experiment, machine, compiler, diagnostics, setup_params)
+        return Configuration(merged_model_experiment, machine, compiler, diagnostics, setup_params)
 
     def create_experiment(self, experiment_name: str) -> Experiment:
         experiment_data = self.db.get_parsed_config('experiments', experiment_name)
@@ -420,16 +426,9 @@ class ConfigManager:
     # Only for testing simple serialization
     def save_configuration(self, configuration: Configuration, filepath: str):
         """Save the configuration to a file"""
-        config_dict = {
-            "model": configuration.model.__dict__,
-            "experiment": configuration.experiment.__dict__,
-            "machine": configuration.machine.__dict__,
-            "compiler": configuration.compiler.__dict__,
-            "diagnostics": configuration.diagnostics.__dict__,
-            "setup_params": configuration.setup_params.__dict__
-        }
+
         with open(filepath, 'w') as file:
-            json.dump(config_dict, file, indent=2)
+            json.dump(configuration.to_dict(), file, indent=2)
 
     # Only for testing simple de-serialization
     def load_configuration(self, filepath) -> Configuration:
@@ -437,20 +436,8 @@ class ConfigManager:
         try:
             with open(filepath, 'r') as file:
                 config_data = json.load(file)
-                # Reconstruct Model object
-                model = Model(**config_data['model'])
-                # Reconstruct Experiment object
-                experiment = Experiment(**config_data['experiment'])
-                # Reconstruct Machine object
-                machine = Machine(**config_data['machine'])
-                # Reconstruct Compiler object
-                compiler = Compiler(**config_data['compiler'])
-                # Reconstruct Diagnostic object
-                diagnostics = Diagnostics(**config_data['diagnostics'])
-                # Setup params
-                setup_params = SetupParams(**config_data['setup_params'])
                 # Create Configuration object
-                return Configuration(model, experiment, machine, compiler, diagnostics, setup_params=setup_params)
+                return Configuration.from_dict(config_data)
         except FileNotFoundError:
             print(f'Could not open imsi config file at: {filepath}')
             return None
@@ -479,8 +466,8 @@ if __name__ == "__main__":
     config_manager.save_configuration(configuration, CONFIG_FILE_PATH)
     
     # Test print to verify things look sensible
-    print(json.dumps(configuration.diagnostics.parameters, indent=2))
-
+    #print(json.dumps(configuration.diagnostics.parameters, indent=2))
+    #print(json.dumps(configuration.get_subconfig('machine'), indent=2))
     # Check that what is loaded == what is saved
     configuration2= config_manager.load_configuration(CONFIG_FILE_PATH)
-    assert configuration._full_config_dict == configuration2._full_config_dict
+    assert configuration.to_dict() == configuration2.to_dict()
