@@ -8,31 +8,33 @@ from typing import List, Dict, Optional
 #        if "submit_prefix" in self.sim.machine_config['batch_commands'].keys():
 #            self.submission_command =  self.sim.machine_config['batch_commands']["submit_prefix"] + " " + self.submission_command
 
+@dataclass
+class BatchJob:
+    '''Defines a batch job with specific directives'''
+    user_script: str
+    job_directives: Dict[str, str] = field(default_factory=dict)
+
+    def construct_job_script(self, scheduler: 'Scheduler') -> str:
+        '''Constructs the entire job script from the header and user script using the scheduler's directives'''
+        job_header = scheduler.construct_job_header(self.job_directives)
+        return f"{job_header}\n\n{self.user_script}\n"
 
 @dataclass
 class Scheduler(ABC):
-    ''' Defines an abstract interface for scheduler classes '''
+    '''Defines an abstract interface for scheduler classes'''
     directive_prefix: str
     submission_command: str
     queue_info_command: str
     cancel_command: str
     output_redirect: str
-    nominal_directives: List[str] = field(default_factory=list)
-    account: Optional[str] = None
-    queue: Optional[str] = None
 
     @abstractmethod
-    def set_resource_directives(self, resources: Dict[str, str]):
-        '''Sets resource directives based on the provided resources dictionary'''
+    def construct_job_header(self, job_directives: Dict[str, str]) -> str:
+        '''Constructs the job header based on directives'''
         pass
 
     @abstractmethod
-    def construct_job_header(self) -> str:
-        '''Constructs the job header based on resource directives'''
-        pass
-
-    @abstractmethod
-    def submit(self, job_script: str) -> str:
+    def submit(self, job: Job) -> str:
         '''Submits a job and returns the job ID'''
         pass
 
@@ -52,11 +54,6 @@ class Scheduler(ABC):
         result.check_returncode()
         return result.stdout.strip()
 
-    def construct_job_script(self, user_script: str) -> str:
-        '''Constructs the entire job script from the header and user script'''
-        job_header = self.construct_job_header()
-        return f"{job_header}\n\n{user_script}\n"
-
 @dataclass
 class PBSScheduler(Scheduler):
     directive_prefix: str = '#PBS'
@@ -64,22 +61,18 @@ class PBSScheduler(Scheduler):
     queue_info_command: str = 'qstat'
     cancel_command: str = 'qdel'
     output_redirect: str = '>'
-    nominal_directives: List[str] = field(default_factory=list)
-    account: Optional[str] = None
-    queue: Optional[str] = None
 
-    def set_resource_directives(self, resources: Dict[str, str]):
-        self.nominal_directives = [f"{self.directive_prefix} -l {key}={value}" for key, value in resources.items()]
-        if self.account:
-            self.nominal_directives.append(f"{self.directive_prefix} -A {self.account}")
-        if self.queue:
-            self.nominal_directives.append(f"{self.directive_prefix} -q {self.queue}")
+    def construct_job_header(self, job_directives: Dict[str, str]) -> str:
+        directives = [f"{self.directive_prefix} -l {key}={value}" for key, value in job_directives.items()]
+        return "\n".join(directives)
 
-    def construct_job_header(self) -> str:
-        return "\n".join(self.nominal_directives)
-
-    def submit(self, job_script: str) -> str:
-        command = [self.submission_command, job_script]
+    def submit(self, job: Job) -> str:
+        job_script_content = job.construct_job_script(self)
+        job_script_filename = 'job_script.pbs'
+        with open(job_script_filename, 'w') as file:
+            file.write(job_script_content)
+        
+        command = [self.submission_command, job_script_filename]
         output = self._run_command(command)
         job_id = output.split('.')[0]  # Extract the job ID
         return job_id
@@ -99,22 +92,18 @@ class SLURMScheduler(Scheduler):
     queue_info_command: str = 'squeue'
     cancel_command: str = 'scancel'
     output_redirect: str = '>'
-    nominal_directives: List[str] = field(default_factory=list)
-    account: Optional[str] = None
-    queue: Optional[str] = None
 
-    def set_resource_directives(self, resources: Dict[str, str]):
-        self.nominal_directives = [f"{self.directive_prefix} --{key}={value}" for key, value in resources.items()]
-        if self.account:
-            self.nominal_directives.append(f"{self.directive_prefix} --account={self.account}")
-        if self.queue:
-            self.nominal_directives.append(f"{self.directive_prefix} --partition={self.queue}")
+    def construct_job_header(self, job_directives: Dict[str, str]) -> str:
+        directives = [f"{self.directive_prefix} --{key}={value}" for key, value in job_directives.items()]
+        return "\n".join(directives)
 
-    def construct_job_header(self) -> str:
-        return "\n".join(self.nominal_directives)
-
-    def submit(self, job_script: str) -> str:
-        command = [self.submission_command, job_script]
+    def submit(self, job: Job) -> str:
+        job_script_content = job.construct_job_script(self)
+        job_script_filename = 'job_script.slurm'
+        with open(job_script_filename, 'w') as file:
+            file.write(job_script_content)
+        
+        command = [self.submission_command, job_script_filename]
         output = self._run_command(command)
         job_id = output.split()[-1]  # Extract the job ID
         return job_id
@@ -127,31 +116,26 @@ class SLURMScheduler(Scheduler):
         command = [self.cancel_command, job_id]
         return self._run_command(command)
 
-def create_scheduler(scheduler_name: str, account: Optional[str] = None, queue: Optional[str] = None) -> Scheduler:
+def create_scheduler(scheduler_name: str) -> Scheduler:
     '''Factory method to create a scheduler instance based on the scheduler name'''
     if scheduler_name.lower() == 'pbs':
-        return PBSScheduler(account=account, queue=queue)
+        return PBSScheduler()
     elif scheduler_name.lower() == 'slurm':
-        return SLURMScheduler(account=account, queue=queue)
+        return SLURMScheduler()
     else:
         raise ValueError(f"Unknown scheduler name: {scheduler_name}")
-
 
 # Example usage
 def main():
     user_script_content = "echo 'Hello, World!'"
     
-    pbs_scheduler = PBSScheduler(account='my_account', queue='my_queue')
-    pbs_scheduler.set_resource_directives({'nodes': '1', 'walltime': '01:00:00'})
-    job_script_content = pbs_scheduler.construct_job_script(user_script_content)
+    pbs_scheduler = create_scheduler('pbs')
+    pbs_job = Job(user_script=user_script_content, job_directives={'nodes': '1', 'walltime': '01:00:00', 'account': 'my_account', 'queue': 'my_queue'})
     
-    with open('my_job_script.pbs', 'w') as file:
-        file.write(job_script_content)
-
     print("PBS Job Script:")
-    print(job_script_content)
+    print(pbs_job.construct_job_script(pbs_scheduler))
     
-    job_id = pbs_scheduler.submit('my_job_script.pbs')
+    job_id = pbs_scheduler.submit(pbs_job)
     print(f"PBS Job ID: {job_id}")
 
     queue_status = pbs_scheduler.query_queue()
@@ -162,17 +146,13 @@ def main():
     print("PBS Cancel Output:")
     print(cancel_output)
 
-    slurm_scheduler = SLURMScheduler(account='my_account', queue='my_partition')
-    slurm_scheduler.set_resource_directives({'nodes': '1', 'time': '01:00:00'})
-    job_script_content = slurm_scheduler.construct_job_script(user_script_content)
+    slurm_scheduler = create_scheduler('slurm')
+    slurm_job = Job(user_script=user_script_content, job_directives={'nodes': '1', 'walltime': '01:00:00', 'account': 'my_account', 'queue': 'my_partition'})
     
-    with open('my_job_script.slurm', 'w') as file:
-        file.write(job_script_content)
-
     print("SLURM Job Script:")
-    print(job_script_content)
+    print(slurm_job.construct_job_script(slurm_scheduler))
     
-    job_id = slurm_scheduler.submit('my_job_script.slurm')
+    job_id = slurm_scheduler.submit(slurm_job)
     print(f"SLURM Job ID: {job_id}")
 
     queue_status = slurm_scheduler.query_queue()
