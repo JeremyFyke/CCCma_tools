@@ -8,12 +8,11 @@ sequencers.
 import shutil
 import os
 from imsi.utils import git_tools
-import subprocess
-from imsi.utils.general import get_date_string
+import subprocessg
 
 #from imsi import iss # big enough to put in its own module.
 
-def assign_sequencer(seq_name, sim):
+def create_sequencer(seq_name, sim):
     """
     Create and return a sequencer object
     """
@@ -31,7 +30,7 @@ def assign_sequencer(seq_name, sim):
         raise ValueError(f"Specified sequencer {seq_name} not supported in imsi. Supported sequencers are: " +
                           ", ".join(supported_sequencers.keys()))
 
-class imsi_sequencer():
+class sequencer():
     """
     A class that absracts properties for interacting  with different sequencers.
 
@@ -66,7 +65,7 @@ class imsi_sequencer():
         """
         raise NotImplementedError("sequencer submit method must be defined")
 
-class imsi_sequencer_maestro(imsi_sequencer):
+class imsi_sequencer_maestro(sequencer):
     """
     The maestro sequencer cap
     """

@@ -1,12 +1,13 @@
 import os, shutil, sys, glob, copy, json
 from imsi.config_manager import config_manager as cm
 from imsi.shell_interface import shell_interface_manager 
-import imsi.user_interface
 from imsi.utils.general import get_date_string, delete_or_abort
 from imsi.utils import git_tools
 from imsi.utils.dict_tools import parse_vars, update, load_json
-import imsi
-from typing import Dict, List
+from typing import Dict
+from imsi.schedulers.schedulers import Scheduler, create_scheduler
+from imsi.sequencers.sequencers import sequencer, create_sequencer
+
 
 def save_run_specific_configuration(configuration: cm.Configuration):
     '''
@@ -98,6 +99,8 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
        "source_version" : ver, # "
        "run_config_path" : os.path.join(cwd, 'config'), # convention. Make settable?
        "imsi_config_path" : imsi_config_path,            # convention. Make settable?
+       "fetch_method" : fetch_method,
+       "sequencer_name": seq,
     }
 
     # create a DB / cm 
@@ -112,6 +115,19 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
     
     # Save the configuration for future editing/reference
     save_run_specific_configuration(configuration)
+
+    # Do scheduler/sequencer setup
+    scheduler = create_scheduler(configuration.machine.parameters.get('scheduler'))
+    # sequencer = 
+    # sequencer.setup()
+    #         
+    #    sequencer = self.create_scheduler(sequencer_name)
+    #     def create_scheduler(self, scheduler_name: str) -> scheduler:
+    #    return scheduler(scheduler_name)
+    #
+    #def create_sequencer(self, seq_name: str) -> sequencer:
+    #    return assign_sequencer(seq_name)
+
     
     print(f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n")
 

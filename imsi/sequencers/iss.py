@@ -12,11 +12,11 @@ to support submissions to different batch schedulers.
 import shutil
 import os
 import stat
-from imsi.sequencers.sequencers import imsi_sequencer
+from imsi.sequencers.sequencers import sequencer
 import subprocess
 from imsi.utils.general import get_date_string
 
-class imsi_sequencer_iss(imsi_sequencer):
+class imsi_sequencer_iss(sequencer):
     """
     The imsi shell sequencer cap
     """
@@ -140,3 +140,75 @@ class imsi_sequencer_iss(imsi_sequencer):
         cmd = self.sim.scheduler.submission_command
         submission_fullpath = os.path.join(wrk_dir, f"imsi-submission-{self.sim.run_config['runid']}.sh")
         subprocess.run(cmd.split() + [submission_fullpath])
+
+def write_simulation_sequencing_file(script_name, job_identifier, user_script_to_source=None, directives=None,
+                                        dependencies=None, cycle_flag="IMSI_RESUBMIT", clean_scratch=True):
+    """
+    Writes a generic submission file for a scheduler, in the context of an imsi simulation, with resubmission logic, relying on 
+    config/.simulation.time.state time tracking.  
+    Inputs:
+        script_name : str
+            name / path of the file to write
+        job_identifier : str
+            string to insert into the job name / scratch directory name
+        user_script_to_source : str
+            name/fullpath of the script to run
+        resubmit_from : path
+            A location to do the submission from
+        directives : dict
+            A series of k=v pairs of resources directives to set for the job.
+    This is effectively a bootstraped imsi/shell sequencer. 
+    Would maybe be replaced by scripting in a  real sequencer like maestro.
+    However, some of the same principles / setup would apply for getting the relevant config info
+    """
+    if not directives:
+        directives = self.nominal_directives
+    listing_prefix = os.path.join(self.sim.run_config['work_dir'], 'listings', job_identifier)
+    directives = directives + [self.output_redirect.format(PATH=listing_prefix) ]
+    
+    if os.path.exists(script_name):
+        print(f"**WARNING**: Overwriting {script_name}")
+    with open(script_name, 'w') as f:
+        f.write("#!/bin/bash\n")
+        # Scheduler resource directives
+        for directive in directives:
+           f.write(f"{self.directive_prefix} {directive}\n") 
+        # Header
+        f.write("\n# Imsi created shell environment file\n")
+        datestr = get_date_string()
+        f.write(f"# Created for the compiler: {self.sim.compiler} on machine: {self.sim.machine} for scheduler " +
+                 "{self.type} on date: {datestr}\n\n")  
+        # source required input information regarding env vars, settings and timers.
+        f.write(f"source {self.sim.run_config['work_dir']}/config/computational_environment\n")
+        f.write(f"source {self.sim.run_config['work_dir']}/config/shell_parameters\n")
+        f.write(f"source {self.sim.run_config['work_dir']}/config/.simulation.time.state\n")    
+        
+        # Create and go to the run scratch directory
+        f.write("\n# Create a scratch directory\n")
+        f.write(f"IMSI_SCRATCH={self.sim.machine_config['scratch_dir']}/{self.sim.run_config['runid']}/{self.sim.run_config['runid']}_scratch_{job_identifier}_${{CURRENT_YEAR}}_$$\n")
+        f.write("mkdir -p $IMSI_SCRATCH\n")
+        f.write("cd $IMSI_SCRATCH\n")
+        f.write("\n")   
+        # Run the logic script provided 
+        f.write("# User defined scripting\n")
+        f.write(f"source {user_script_to_source}\n\n") 
+        # Go back to the run directory
+        f.write("# Wrap and job cycling\n")
+        f.write(f"cd {self.sim.run_config['work_dir']}\n")
+        # Resubmit if necessary
+        if cycle_flag:
+            timing_file=f"{self.sim.run_config['work_dir']}/config/.simulation.time.state"
+            with open(timing_file, 'a') as ftime:
+                ftime.write(f"\nexport {cycle_flag}=FALSE")
+            # Source timing file to determine restartability. The run script above would have altered this.
+            f.write(f"source {self.sim.run_config['work_dir']}/config/.simulation.time.state\n") 
+            f.write(f'if [ "${cycle_flag}" == "TRUE" ] ; then\n')
+            f.write(f"   {self.submission_command} {script_name}\n")
+            f.write('fi\n')
+        # Submit dependencies if they exist:
+        if dependencies:
+            for dep in dependencies:
+                f.write(f"   {self.submission_command} {dep}\n")
+        if clean_scratch:
+            f.write("rm -rf $IMSI_SCRATCH\n")
+

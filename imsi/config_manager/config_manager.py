@@ -336,7 +336,7 @@ class Configuration:
             machine=Machine(**config_dict['machine']),
             compiler=Compiler(**config_dict['compiler']),
             diagnostics=Diagnostics(**config_dict['diagnostics']),
-            setup_params=SetupParams(**config_dict['setup_params'])
+            setup_params=SetupParams(**config_dict['setup_params']),
         )
     
     def get_subconfig(self, config_name: str) -> Dict:
@@ -370,22 +370,21 @@ class ConfigManager:
     #def init_db(self, imsi_config_path):
     #     return JsonConfigDatabase(imsi_config_path)
 
-    def create_configuration(self, model_name:str, experiment_name: str, machine_name: str=None, compiler_name: str=None, **kwargs):
-        '''Create the individual instances of config elements and return a configuration composed of these'''
+    def create_configuration(self, model_name:str, experiment_name: str, 
+                             machine_name: str=None, compiler_name: str=None,
+                             sequencer_name: str='iss', 
+                            **kwargs):
         
-        # Capture all key=value pairs passed, filtering out "self"
+        '''Create the individual instances of config elements and return a configuration composed of these'''
+        # Capture all key=value pairs passed, filtering out "self" and kwargs (else it would be nested below a kwargs key)
         setup_params = {key: value for key, value in locals().items() if key != 'self' and key != 'kwargs'}
-        # Merge kwargs into setup_params
+        # Merge kwargs into setup_params, without being nested
         setup_params.update(kwargs)
 
-        # If the db has not been injected, try to create it here
-        # Increases coupling, and break SRP, but otherwise there is a lot of repetitive creating the db upstream
-        # when if can be created here.
-        # In the old imsi, the configuration would include an image of the DB, which could also solve this, but again
-        # maybe not a good idea.
-        # Perhaps best to inject required "templates" into the configuration, e.g. shell_parameters_template
         if self.db == None:
             raise RuntimeError('imsi ConfigManager has no database')
+        # Avoiding this coupling and using dependency injection of the db above.
+        # Where exactly the db is created though might need refinement.
         #    imsi_config_path = setup_params.get("imsi_config_path")
         #    self.db = self.init_db(imsi_config_path)
     
@@ -394,12 +393,16 @@ class ConfigManager:
         machine = self.create_machine(machine_name)
         compiler = self.create_compiler(machine, compiler_name)
         diagnostics = self.create_diagnostics()
-        setup_params = self.create_SetupParams(setup_params) # improve this?
+        setup_params = self.create_SetupParams(setup_params) # improvable
+        # Is there a difference for e.g. paths or runid vs machine or compiler selection?
 
+
+        # This is important. Combining the model and experiment configurations, with the experiment
+        # values taking precedence in the case of overlap.
         merged_model_experiment = update(copy.deepcopy(model.parameters),
                                           copy.deepcopy(experiment.parameters))
-        #run_config - how to deal with this? User settings object? How does it relate to info in the aboves?
-        # Is there a difference for e.g. paths or runid vs machine or compiler selection?
+        
+
         return Configuration(merged_model_experiment, machine, compiler, diagnostics, setup_params)
 
     def create_experiment(self, experiment_name: str) -> Experiment:
@@ -423,14 +426,14 @@ class ConfigManager:
     def create_SetupParams(self, setup_params) -> SetupParams:
         return SetupParams(parameters=copy.deepcopy(setup_params))
 
-    # Only for testing simple serialization
+    # Simple serialization
     def save_configuration(self, configuration: Configuration, filepath: str):
         """Save the configuration to a file"""
 
         with open(filepath, 'w') as file:
             json.dump(configuration.to_dict(), file, indent=2)
 
-    # Only for testing simple de-serialization
+    # Simple de-serialization
     def load_configuration(self, filepath) -> Configuration:
         """Load the configuration from a file"""
         try:
@@ -441,7 +444,6 @@ class ConfigManager:
         except FileNotFoundError:
             print(f'Could not open imsi config file at: {filepath}')
             return None
-
 
 if __name__ == "__main__":
     # Mock values for testing
