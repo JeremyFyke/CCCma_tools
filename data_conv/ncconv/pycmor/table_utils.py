@@ -164,11 +164,27 @@ def mkclean_dir(dirpth):
     # make new dir
     os.makedirs(dirpth)
 
-def convert_table(runid, cmor_table, project, chunk, model_hash="Unknown", cmorvars=None, nemo_mesh_mask_file=None,
-                    use_cmorvar_logfile=False, check_deltas=False, test_compliance=False, production=False, outpath='output', 
-                    no_exclusions=False, default_version='version', new_version='updated_version',
-                    retracted_basefile='cmip6_experiments/retracted_vars.json',retracted_addfiles=None,
-                    exptable='cmip6_experiments/cmip6_experiment.txt'):
+def convert_table(
+        runid,
+        cmor_table,
+        project,
+        chunk,
+        model_hash="Unknown",
+        cmorvars=None,
+        nemo_mesh_mask_file=None,
+        use_cmorvar_logfile=False,
+        check_deltas=False,
+        test_compliance=False,
+        production=False,
+        outpath='output', 
+        no_exclusions=False,
+        default_version='version',
+        new_version='updated_version',
+        retracted_basefile='cmip6_experiments/retracted_vars.json',
+        retracted_addfiles=None,
+        exptable='cmip6_experiments/cmip6_experiment.txt',
+        usertable="cccma_user_table.json"    
+    ):
     """
     Loads the desired CCCCma variable table and loops over the variables, converting 
     them into "CMORized" netcdf files.
@@ -309,7 +325,7 @@ def convert_table(runid, cmor_table, project, chunk, model_hash="Unknown", cmorv
     cccma_table_defaults = os.path.join(project_dir, 'cccma_table_defaults_{project}.json'.format(project=project))
 
     # User table, supplying netcdf global metadata.
-    user_f_template = os.path.join(project_dir, 'cccma_user_input_{}.json'.format(project))
+    user_f_template = os.path.join(project_dir, usertable)
 
     # Location of CV info (used to populate netcdf global metadata).
     CV_dir = project_dir
