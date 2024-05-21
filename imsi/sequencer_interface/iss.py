@@ -51,7 +51,7 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
 
         # Creates scheduler and SSS sequencer/job objects
         scheduler = create_scheduler(configuration.get_unique_key_value('scheduler'))
-        shell_sequencer = sssFactory(configuration, scheduler)
+        shell_sequencer = create_shell_sequencer(configuration, scheduler)
         model_job = create_model_job(shell_sequencer, configuration)
         shell_sequencer.add_job(model_job)
         diag_job = create_diag_job(shell_sequencer, configuration)
@@ -88,7 +88,7 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
     def submit(self):
         sss.run()        
 
-def sssFactory(configuration: Configuration, scheduler: Scheduler):
+def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler):
     '''Create a SimpleShellSequencer instance from a Configuration and Scheduler'''
     return  sss.SimpleShellSequencer(
                 runid=configuration.get_unique_key_value('runid'), 
