@@ -97,7 +97,7 @@ def main():
 
     if args.command == 'build':
         print("IMSI Build")
-        ium.compile_model_execs()  
+        uim.compile_model_execs()  
 
 #\ commenting in move to refactored version. Must also be made consistent with new structure.          
 #

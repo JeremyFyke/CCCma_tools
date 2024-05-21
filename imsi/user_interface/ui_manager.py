@@ -7,7 +7,7 @@ from imsi.utils.dict_tools import parse_vars, update, load_json
 from typing import Dict
 from imsi.schedulers.schedulers import Scheduler, create_scheduler
 from imsi.sequencer_interface.sequencers import Sequencer, create_sequencer
-
+import subprocess
 
 def save_run_specific_configuration(configuration: cm.Configuration):
     '''
@@ -115,7 +115,7 @@ def config_run(imsi_config_path: str, setup_params: Dict):
         - Do sequencer setup
         - Save state files 
     '''
-    if not os.path.isdir():
+    if not os.path.isdir(imsi_config_path):
         raise FileNotFoundError(f'Could not find imsi config directory at: {imsi_config_path}')
     
     # create a DB / cm 
@@ -132,7 +132,7 @@ def config_run(imsi_config_path: str, setup_params: Dict):
     save_run_specific_configuration(configuration)
 
     # Do scheduler/sequencer setup
-    sequencer = create_sequencer(seq)
+    sequencer = create_sequencer(setup_params.get('sequencer_name'))
     sequencer.setup(configuration)
     sequencer.config(configuration)
 
@@ -307,7 +307,7 @@ def list_choices(repo, experiments, models, platforms, compilers, options):
 # an abtract interface, with specific implementations (so support different models).
 # Also, this is a utility, which should not be mixed directly with the core configuration
 # classes.
-def compile_model_execs(configuration: cm.Configuration):
+def compile_model_execs():
     """
     Builds all component executables by calling an upstream script from the
     repository. Pretty rough go. Is it useful abstracting this in imsi TDB.
