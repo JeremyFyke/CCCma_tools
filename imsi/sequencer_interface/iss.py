@@ -90,13 +90,22 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
 
 def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler):
     '''Create a SimpleShellSequencer instance from a Configuration and Scheduler'''
+    
+    # Deal with cases where an ssh before submission is required. Don't love the try except,
+    # but it is not defined for all machines. Could reconsider how this is done.
+    try:
+        submit_prefix=configuration.get_unique_key_value('submit_prefix') 
+    except:
+        submit_prefix=''
+    extended_submission_command = submit_prefix + scheduler.submission_command
+
     return  sss.SimpleShellSequencer(
                 runid=configuration.get_unique_key_value('runid'), 
                 run_config_dir=configuration.get_unique_key_value('run_config_path'),          
                 sequencing_scratch_dir=configuration.get_unique_key_value('scratch_dir'),
                 work_dir=configuration.get_unique_key_value('work_dir'),
-                scheduler=scheduler,              
-                scheduler_submission_command=scheduler.submission_command,
+                scheduler=scheduler,            
+                scheduler_submission_command=extended_submission_command,
                 start_time=configuration.get_unique_key_value('start_year'), 
                 end_time=configuration.get_unique_key_value('end_year'),                 
             )
@@ -136,7 +145,7 @@ def create_diag_job(shell_sequencer: sss.SimpleShellSequencer, configuration: Co
                                                 f'imsi-diagnostics-{shell_sequencer.runid}.sh'),
         job_identifier=f"diag_{shell_sequencer.runid}",
         user_script_to_source=f"{shell_sequencer.run_config_dir}/{configuration.get_unique_key_value('diagnostic_run_script')}",
-        directives=configuration.machine.parameters['batch_commands'].get('directives',''),# configuration.get_unique_key_value('directives'), # Was relying on default directives before. Need diag directives.
+        directives=configuration.machine.parameters['batch_commands'].get('diag_directives',''),# configuration.get_unique_key_value('directives'), # Was relying on default directives before. Need diag directives.
         dependencies=None,
         cycle_flag='DIAG_RESUBMIT',
         time_counter='DIAG_YEAR',

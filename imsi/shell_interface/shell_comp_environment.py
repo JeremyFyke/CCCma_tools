@@ -30,7 +30,7 @@ def generate_computational_environment(configuration: Configuration):
     comp_env_content.append("# Imsi created model environment file for compiling and running\n")
     datestr = get_date_string()
     comp_env_content.append(f"# Created for {configuration.machine.name} on date: {datestr}")
-    comp_env_content.append("\n\n# Module definitions\n")
+    comp_env_content.append("\n# Module definitions")
     # The below code combines the module actions under "all" with those under the specific
     # compiler being used and writes these out to the file.
     # It is important NOT to change the order of the keys below, as module command
@@ -63,15 +63,15 @@ def generate_computational_environment(configuration: Configuration):
                 argstr += " ".join(module_config_compiler[modcmd])
             if modcmd in module_config.keys():
                 argstr += " " + " ".join(module_config[modcmd])
-            comp_env_content.append(f'module {modcmd} {argstr} \n')
-    comp_env_content.append("\n\n # Environment variables\n")
+            comp_env_content.append(f'module {modcmd} {argstr}')
+    comp_env_content.append("\n# Environment variables")
     env_variable_config =  machine_config['environment_variables']['all']
     for k,v in env_variable_config.items():
-        comp_env_content.append(f'export {k}={v}\n')
-    comp_env_content.append("\n\n # Environment commands\n")
+        comp_env_content.append(f'export {k}={v}')
+    comp_env_content.append("\n # Environment commands")
     env_command_config =  machine_config['environment_commands']['all']
     for k,v in env_command_config.items():
-        comp_env_content.append(f'{k} {v}\n')
+        comp_env_content.append(f'{k} {v}')
     return comp_env_content
 
 def generate_compilation_template(configuration: Configuration):
@@ -88,9 +88,9 @@ def generate_compilation_template(configuration: Configuration):
     comp_env_content.append("# Imsi created model environment file for compilation\n")
     datestr = get_date_string()
     comp_env_content.append(f"# Created for the compiler: {compiler_name} on machine: {machine_name} on date: {datestr}")
-    comp_env_content.append("\n\n#Compiler flag options\n")
+    comp_env_content.append("\n#Compiler flag options")
     for language, lang_config in compiler_config.items():
-        comp_env_content.append(f'\n\n#{language} options\n')
+        comp_env_content.append(f'\n#{language} options')
         if isinstance(lang_config, collections.abc.MutableMapping):
             flat_lang_config = flatten(lang_config)
             for k,v in flat_lang_config.items():
@@ -98,7 +98,7 @@ def generate_compilation_template(configuration: Configuration):
                     argstr=' '.join(v)
                 else:
                     argstr=v
-                comp_env_content.append(f'{k}={argstr}\n')
+                comp_env_content.append(f'{k}={argstr}')
     return comp_env_content
 
 if __name__ == "__main__":

@@ -11,13 +11,28 @@ from typing import List, Dict, Optional
 @dataclass
 class BatchJob:
     '''Defines a batch job with specific directives'''
-    user_script: str
+    user_script: List[str]
     job_directives: Dict[str, str] = field(default_factory=dict)
 
-    def construct_job_script(self, scheduler: 'Scheduler') -> List:
+    def construct_job_script(self, scheduler: 'Scheduler') -> List[str]:
         '''Constructs the entire job script from the header and user script using the scheduler's directives'''
+        
+        # A bit of a messy hack. We could insist that shebangs are provided separately....
+        if self.user_script and self.user_script[0].startswith('#!'):
+            shebang = self.user_script[0]
+            script_body = self.user_script[1:]
+        else:
+            shebang = ''
+            script_body = self.user_script
+
         job_header = scheduler.construct_job_header(self.job_directives)
-        return job_header + self.user_script
+        
+        # Combine the shebang, job header, and script body
+        job_script = [shebang] if shebang else []
+        job_script.extend(job_header)
+        job_script.extend(script_body)
+
+        return job_script
 
 @dataclass
 class Scheduler(ABC):

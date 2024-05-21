@@ -27,5 +27,5 @@ def generate_diag_parameters_content(diag_config):
                                             # for a dict (but should not get one) or for an int, etc.
         else:
             var_string = v
-        diag_parameters_content.append(f'export {k}={var_string}\n')
+        diag_parameters_content.append(f'export {k}={var_string}')
     return diag_parameters_content

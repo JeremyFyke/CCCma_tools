@@ -93,7 +93,7 @@ def generate_shell_parameters(shell_config: dict):
     datestr = get_date_string()
     #f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date: {datestr}\n")
     for k,v in shell_config.items():
-        shell_parameters_content.append(f'export {k}={v}\n')
+        shell_parameters_content.append(f'export {k}={v}')
     return shell_parameters_content
 
 def generate_flattened_config(full_config_dict: dict):
@@ -114,7 +114,7 @@ def generate_flattened_config(full_config_dict: dict):
     datestr = get_date_string()
     #f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date: {datestr}\n")
     for k,v in flattened_config.items():
-        flattened_config_contents.append(f'export {k}={v}\n')
+        flattened_config_contents.append(f'export {k}={v}')
     
     return flattened_config_contents
 

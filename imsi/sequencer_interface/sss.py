@@ -25,7 +25,8 @@ class SimpleShellSequencer:
     end_time: str
     # All jobs handled by this scheduler.
     jobs: OrderedDict = field(default_factory=OrderedDict)    
-    timing_cycle_flags: list = field(default_factory=list)
+    resubmit_flags: list = field(default_factory=list)
+    time_counter_names: list = field(default_factory=list)
 
     def __post_init__(self):
         self.timing_parameters_file_fullpath = os.path.join(self.run_config_dir, '.simulation.time.state')
@@ -38,7 +39,9 @@ class SimpleShellSequencer:
         
         # Add the cycle flag to be used later in .simulation.time.state
         if job.cycle_flag:
-            self.timing_cycle_flags.append(job.cycle_flag)
+            self.resubmit_flags.append(job.cycle_flag)
+        if job.time_counter:
+            self.time_counter_names.append(job.time_counter)
 
     def configure(self):
         '''Do the on disk setup of required files'''
@@ -64,11 +67,18 @@ class SimpleShellSequencer:
         subprocess.run(self.scheduler_submission_command.split() + [submission_fullpath])
 
     def write_time_parameters(self, start_time: str, end_time: str, parameters_file: str='.simulation.time.state', timing_cycle_flags: list=[]):
-        time_state_content = [
+        # All jobs have this
+        header_content = [
             "# Imsi created shell timing file",
             f"START_YEAR={start_time}",
             f"END_YEAR={end_time}",
-        ] + timing_cycle_flags
+        ] 
+        time_counters = [f'{counter}={start_time}' for counter in self.time_counter_names] # Add the individual cycling flags
+        resubmit_flags = [f'{flag}=FALSE' for flag in self.resubmit_flags] # Add the individual cycling flags
+        
+        # Join these three lists to write.
+        time_state_content = header_content + time_counters + resubmit_flags
+        # Do the write to file
         write_shell_script(parameters_file, time_state_content, mode='a')
 
     def generate_simple_shell_sequencing_content(self,
@@ -113,7 +123,7 @@ class SimpleShellSequencer:
 
             # Create and go to the run scratch directory
             "\n# Create a scratch directory\n",                                              
-            f"IMSI_SCRATCH={self.sequencing_scratch_dir}/{self.runid}/{self.runid}_scratch_{job_identifier}_${time_counter}_$$",
+            f"IMSI_SCRATCH={self.sequencing_scratch_dir}/{self.runid}/{self.runid}_scratch_{job_identifier}_${{{time_counter}}}_$$",
             "mkdir -p $IMSI_SCRATCH\n",
             "cd $IMSI_SCRATCH\n\n",   
 
@@ -151,7 +161,7 @@ class SimpleShellSequencer:
 class SSSjob:
     ''' A class to contain an individal job run in the sequencer'''
     submission_script_fullpath: str   # Name/path of the batch job script 
-    job_identifier: str               # Job name to be used in queue
+    job_identifier: str               # Job name to be used in queue/listings/scratch dirs
     user_script_to_source: str        # This is an extant shell script that will be sourced within this job.
     directives: list = field(default_factory=list)                  # These are directives for the scheduler, like wallclock, cores, etc
     dependencies: list = field(default_factory=list)                # A list of other jobs that this job should submit

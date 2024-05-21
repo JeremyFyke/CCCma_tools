@@ -59,49 +59,49 @@ def generate_input_script_content(component_dict: dict, shell_config: dict) -> L
 
     for component, component_config in component_dict.items():
         if component_config:
-            script_content.append(f'# Obtaining {component} inputs\n')
+            script_content.append(f'# Obtaining {component} inputs')
 
             # Obtain namelists
             component_namelist_dir = os.path.join(shell_config['WRK_DIR'], 'config', component, 'namelists')
             for namelist in component_config['namelists'].keys():
                 component_namelist_path = os.path.join(component_namelist_dir, namelist)
-                script_content.append(f"cp {component_namelist_path} .\n")
+                script_content.append(f"cp {component_namelist_path} .")
 
             # Obtain executables
             component_exe_path = os.path.join(shell_config['EXEC_STORAGE_DIR'], component_config["exec"])
-            script_content.append(f"cp {component_exe_path} .\n")
+            script_content.append(f"cp {component_exe_path} .")
 
             # Obtain files listed in component 'input_files' config
             if 'input_files' in component_config:
                 for k, v in component_config['input_files'].items():
                     if not v:
-                        raise ValueError(f"\n\n ** No input file is specified for the required input {k} by component {component}. \n\n")    
-                    script_content.append(f"access {k} {v}\n")
+                        raise ValueError(f"\n ** No input file is specified for the required input {k} by component {component}. \n\n")    
+                    script_content.append(f"access {k} {v}")
 
     return script_content
 
 def generate_directory_packing_content(component_dict: dict) -> List[str]:
     """Generate directory packing commands based on content in an imsi "components" config, to be called post model run"""
-    packing_content = ["# Imsi created directory packing list\n"]
+    packing_content = ["\n# Imsi created directory packing list"]
 
     for component, component_config in component_dict.items():
         if component_config and 'directory_packing' in component_config:
-            packing_content.append(f'# Directory packing for: {component}\n')
+            packing_content.append(f'# Directory packing for: {component}')
             for source_dir, target_dir in component_config['directory_packing'].items():
-                packing_content.append(f'csf_mv_files_to_dir "{source_dir}" "{target_dir}"\n')
+                packing_content.append(f'csf_mv_files_to_dir "{source_dir}" "{target_dir}"')
 
     return packing_content
     
 def generate_final_file_saving_content(component_dict: dict) -> List[str]:
     """Generate all required saved commands for final outputs based on an imsi "components" config (dict) to be called
     post model run and post directory packing"""
-    saving_content = ["# Imsi created output files\n"]
+    saving_content = ["\n# Imsi created output files"]
 
     for component, component_config in component_dict.items():
         if component_config and 'output_files' in component_config:
             saving_content.append(f'# Saving files/dirs from: {component}')
             for file_name, target_dir in component_config['output_files'].items():
-                saving_content.append(f'save {file_name} {target_dir}\n')
+                saving_content.append(f'save {file_name} {target_dir}')
 
     return saving_content
 
