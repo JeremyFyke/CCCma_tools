@@ -14,10 +14,10 @@ class BatchJob:
     user_script: str
     job_directives: Dict[str, str] = field(default_factory=dict)
 
-    def construct_job_script(self, scheduler: 'Scheduler') -> str:
+    def construct_job_script(self, scheduler: 'Scheduler') -> List:
         '''Constructs the entire job script from the header and user script using the scheduler's directives'''
         job_header = scheduler.construct_job_header(self.job_directives)
-        return f"{job_header}\n\n{self.user_script}\n"
+        return job_header + self.user_script
 
 @dataclass
 class Scheduler(ABC):
@@ -29,12 +29,12 @@ class Scheduler(ABC):
     output_redirect: str
 
     @abstractmethod
-    def construct_job_header(self, job_directives: Dict[str, str]) -> str:
+    def construct_job_header(self, job_directives: List) -> List:
         '''Constructs the job header based on directives'''
         pass
 
     @abstractmethod
-    def submit(self, job: Job) -> str:
+    def submit(self, job: BatchJob) -> str:
         '''Submits a job and returns the job ID'''
         pass
 
@@ -62,11 +62,11 @@ class PBSScheduler(Scheduler):
     cancel_command: str = 'qdel'
     output_redirect: str = '>'
 
-    def construct_job_header(self, job_directives: Dict[str, str]) -> str:
-        directives = [f"{self.directive_prefix} -l {key}={value}" for key, value in job_directives.items()]
-        return "\n".join(directives)
+    def construct_job_header(self, job_directives: List) -> str:
+        directives = [f"{self.directive_prefix} {directive}" for directive in job_directives]
+        return directives
 
-    def submit(self, job: Job) -> str:
+    def submit(self, job: BatchJob) -> str:
         job_script_content = job.construct_job_script(self)
         job_script_filename = 'job_script.pbs'
         with open(job_script_filename, 'w') as file:
@@ -93,11 +93,11 @@ class SLURMScheduler(Scheduler):
     cancel_command: str = 'scancel'
     output_redirect: str = '>'
 
-    def construct_job_header(self, job_directives: Dict[str, str]) -> str:
-        directives = [f"{self.directive_prefix} --{key}={value}" for key, value in job_directives.items()]
-        return "\n".join(directives)
+    def construct_job_header(self, job_directives: List) -> str:
+        directives = [f"{self.directive_prefix} {directive}" for directive in job_directives]
+        return directives
 
-    def submit(self, job: Job) -> str:
+    def submit(self, job: BatchJob) -> str:
         job_script_content = job.construct_job_script(self)
         job_script_filename = 'job_script.slurm'
         with open(job_script_filename, 'w') as file:
@@ -125,7 +125,7 @@ def create_scheduler(scheduler_name: str) -> Scheduler:
     else:
         raise ValueError(f"Unknown scheduler name: {scheduler_name}")
 
-# Example usage
+# Example usage (out of date)
 def main():
     user_script_content = "echo 'Hello, World!'"
     

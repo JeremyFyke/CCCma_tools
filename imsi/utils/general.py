@@ -1,5 +1,11 @@
 from datetime import datetime
 import shutil
+from typing import List
+
+def write_shell_script(file_path: str, script_content: List[str], mode='a'):
+    """Write shell script content to a file."""
+    with open(file_path, mode) as f:
+        f.write('\n'.join(script_content))
 
 def get_date_string():
     """Return a datestring of now time"""

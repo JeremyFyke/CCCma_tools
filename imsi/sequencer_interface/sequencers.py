@@ -8,11 +8,10 @@ sequencers.
 import shutil
 import os
 from imsi.utils import git_tools
-import subprocessg
+import subprocess
+from imsi.config_manager.config_manager import Configuration
 
-#from imsi import iss # big enough to put in its own module.
-
-def create_sequencer(seq_name, sim):
+def create_sequencer(seq_name):
     """
     Create and return a sequencer object
     """
@@ -22,15 +21,17 @@ def create_sequencer(seq_name, sim):
     #}
 
     if seq_name == 'iss':
-        from imsi.sequencers.iss import imsi_sequencer_iss
-        return imsi_sequencer_iss(sim)
+        from imsi.sequencer_interface.iss import ImsiSimpleShellSequencerInterface
+        return ImsiSimpleShellSequencerInterface()
     elif seq_name == 'maestro':    
-        return imsi_sequencer_maestro(sim)
+        return imsi_sequencer_maestro()
     else:
         raise ValueError(f"Specified sequencer {seq_name} not supported in imsi. Supported sequencers are: " +
                           ", ".join(supported_sequencers.keys()))
 
-class sequencer():
+# Sequencer_interface?
+# Should be a ABC with @classmethods.
+class Sequencer():
     """
     A class that absracts properties for interacting  with different sequencers.
 
@@ -40,18 +41,15 @@ class sequencer():
 
     The sequencer specific implementation should expose back, through this interface,
     things such as the run command, etc.
-    """
-    def __init__(self, sim):
-        self.sim = sim # Provides access to all imsi contained data
-    
-    def setup(self):
+    """   
+    def setup(self, configuration: Configuration):
         """
         Any steps needed to setup the sequencer, including
         cloning source and creating any directories
         """
         raise NotImplementedError("sequencer config method must be defined")
 
-    def config(self):
+    def config(self, configuration: Configuration):
         """
         Steps needed to configure sequencer files based on updated imsi
         input. Examples might include editing resource files.
@@ -65,7 +63,7 @@ class sequencer():
         """
         raise NotImplementedError("sequencer submit method must be defined")
 
-class imsi_sequencer_maestro(sequencer):
+class imsi_sequencer_maestro(Sequencer):
     """
     The maestro sequencer cap
     """

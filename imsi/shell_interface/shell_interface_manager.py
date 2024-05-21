@@ -6,6 +6,7 @@ model and downstream utilities ingest, such as namelists, and shell_parameters f
 '''
 from imsi.config_manager import config_manager as cm
 from imsi import shell_interface as si
+from imsi.utils.general import write_shell_script
 import os
 
 # Main manager function
@@ -33,7 +34,7 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration):
     shell_config = si.shell_config_parameters.set_shell_config(db.get_config('shell_config'), config_dict)
     
         # this writes the shell_parameters files
-    si.shell_interface_utilities.write_shell_script(os.path.join(run_config_path,'shell_parameters'), 
+    write_shell_script(os.path.join(run_config_path,'shell_parameters'), 
                        si.shell_config_parameters.generate_shell_parameters(shell_config))        
 
         # example of how this could be the end point for imsi and shell utlities could take over
@@ -43,15 +44,15 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration):
         # but also of course, the json organization. So even this would be an improvement on
         # what we have, but would be a bit underwhelming given the potential for embracing
         # python based utilities that can leverage the power of the data structures more effectively.
-    si.shell_interface_utilities.write_shell_script(os.path.join(run_config_path,'comprehensive_shell_parameter_example'), 
+    write_shell_script(os.path.join(run_config_path,'comprehensive_shell_parameter_example'), 
                        si.shell_config_parameters.generate_flattened_config(config_dict))        
 
     #3. Write computational env / compilation files 
         # (to be refactored using common writing functions and to more explicitly specify paths etc)
-    si.shell_interface_utilities.write_shell_script(os.path.join(run_config_path,'computational_environment'), 
+    write_shell_script(os.path.join(run_config_path,'computational_environment'), 
                        si.shell_comp_environment.generate_computational_environment(configuration))        
 
-    si.shell_interface_utilities.write_shell_script(os.path.join(run_config_path,'compilation_template'), 
+    write_shell_script(os.path.join(run_config_path,'compilation_template'), 
                        si.shell_comp_environment.generate_compilation_template(configuration))    
 
     # 4. This does the processing of namelists and cpp files, taking in reference
@@ -71,18 +72,18 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration):
     # 5. Write shell scripts for use in pre/post ludes
         # Could split this by component and join with above for loop
     # Input files (prelude)
-    si.shell_interface_utilities.write_shell_script(os.path.join(run_config_path,'imsi_get_input_files.sh'), 
+    write_shell_script(os.path.join(run_config_path,'imsi_get_input_files.sh'), 
                        si.shell_inputs_outputs.generate_input_script_content(component_dict, shell_config))    
     # directory packing in postlude
-    si.shell_interface_utilities.write_shell_script(os.path.join(run_config_path,'imsi_directory_packing.sh'),
+    write_shell_script(os.path.join(run_config_path,'imsi_directory_packing.sh'),
                        si.shell_inputs_outputs.generate_directory_packing_content(component_dict))                   
     # final saving in postlude
-    si.shell_interface_utilities.write_shell_script(os.path.join(run_config_path, 'imsi_save_output_files.sh'),
+    write_shell_script(os.path.join(run_config_path, 'imsi_save_output_files.sh'),
                        si.shell_inputs_outputs.generate_final_file_saving_content(component_dict))
     
     # 6. Write diag_parameters
     diag_config =  config_dict["diagnostics"]
-    si.shell_interface_utilities.write_shell_script(os.path.join(run_config_path, 'diag_parameters'),
+    write_shell_script(os.path.join(run_config_path, 'diag_parameters'),
                        si.shell_diag_parameters.generate_diag_parameters_content(diag_config))
 
 if __name__ == '__main__':
