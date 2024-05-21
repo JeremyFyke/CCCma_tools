@@ -10,7 +10,7 @@ from imsi.utils.general import write_shell_script
 import os
 
 # Main manager function
-def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration):
+def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, force=False):
     '''Composition function to manange the build the config directory with appropriately parsed content'''
     # The arugements should be reevaluated.
 
@@ -24,7 +24,8 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration):
 
     # 1. Create config directory structure
     si.shell_interface_utilities.create_config_dirs(run_config_path, 
-                                                    component_dict.keys()) # setup the config_dir structure
+                                                    component_dict.keys(),
+                                                    force=force) # setup the config_dir structure
 
     # 2. shell_parameters files
         # Almost certainly should be done in config_manager, not here.
@@ -85,6 +86,7 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration):
     diag_config =  config_dict["diagnostics"]
     write_shell_script(os.path.join(run_config_path, 'diag_parameters'),
                        si.shell_diag_parameters.generate_diag_parameters_content(diag_config))
+
 
 if __name__ == '__main__':
     # For testing purposes

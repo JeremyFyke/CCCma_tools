@@ -32,8 +32,8 @@ def main():
 
                 # Note the --seq arg could be modified to take additional args, e.g. for the maestro repo / ver
 
-    config = subparsers.add_parser('config', help='Configure a simulation')
-    update = subparsers.add_parser('update', help='Reload the repository based imsi configuration and update the simulation configuration')
+    config = subparsers.add_parser('config', help='Configure a simulation, using updated settings from the imsi_configuration_${runid}.json file')
+    reload = subparsers.add_parser('reload', help='Reload the repository based imsi configuration and update the simulation configuration')
     build = subparsers.add_parser('build', help='Build a simulation')
     submit = subparsers.add_parser('submit', help='Submit a simulation to run')
 
@@ -56,7 +56,6 @@ def main():
     qstat = subparsers.add_parser('qstat', help='imsi formatted qstat')
     qstat.add_argument('-u', '--user', default=None, required=False, help="The name of a user to search queue by.")
 
-
     args = parser.parse_args()
 
     if args.command == 'setup':
@@ -67,11 +66,11 @@ def main():
             uim.setup_run(args.runid, args.repo, args.ver, args.exp, args.model, args.fetch_method, seq=args.seq, machine=args.machine)
             
     if args.command == 'config':
-        uim.config_run()
+        uim.update_config_from_json()
         print("IMSI Config")
 
-    if args.command == 'update':
-        uim.update_run()
+    if args.command == 'reload':
+        uim.reload_config_from_source()
         print("IMSI Update")
 
     if args.command == 'set':
@@ -96,13 +95,11 @@ def main():
         else:
             uim.list_choices(args.repo, args.experiments, args.models, args.platforms, args.compilers, args.options)  
 
+    if args.command == 'build':
+        print("IMSI Build")
+        ium.compile_model_execs()  
 
-#\ commenting in move to refactored version. Must also be made consistent with new structure.    
-
-#
-#    if args.command == 'build':
-#        print("IMSI Build")
-#        imsi_main.build_run()        
+#\ commenting in move to refactored version. Must also be made consistent with new structure.          
 #
 #    if args.command == 'submit':
 #        print("IMSI submit")

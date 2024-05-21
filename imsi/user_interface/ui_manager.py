@@ -102,14 +102,29 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
        "fetch_method" : fetch_method,
        "sequencer_name": seq,
     }
+    # Everything above this could be extracted to an "external" setup command, while everything else
+    # could in theory come from within the repo, ala current setup/adv-setup. Not sure how to manage
+    # that in the context of python packaging though!
+    config_run(imsi_config_path, setup_params)
+    print(f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n")
 
+def config_run(imsi_config_path: str, setup_params: Dict):
+    '''Build a configuration given imsi_config_path
+        - Build db and configuration instances
+        - Build the configuration directory
+        - Do sequencer setup
+        - Save state files 
+    '''
+    if not os.path.isdir():
+        raise FileNotFoundError(f'Could not find imsi config directory at: {imsi_config_path}')
+    
     # create a DB / cm 
     db = cm.JsonConfigDatabase(imsi_config_path)
     config_manager = cm.ConfigManager(db)
 
     # Create a configuration based on user input from setup cli
-                                                        # perhaps these should be recast as a user_inputs dict or such  
     configuration = config_manager.create_configuration(**setup_params)
+    
     # Build the actual config directory with contents for this configuration
     shell_interface_manager.build_config_dir(db, configuration)
     
@@ -120,8 +135,14 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
     sequencer = create_sequencer(seq)
     sequencer.setup(configuration)
     sequencer.config(configuration)
-    
-    print(f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n")
+
+    # Bad as it gets for workability hack.V
+    # These scripts should be a imsi_config json specified list of utility scripts
+    #  that can be extracted, perhaps to bin or wrk_dir
+    os.chdir(configuration.get_unique_key_value('work_dir'))
+    imsi_config_path = configuration.get_unique_key_value('imsi_config_path')
+    shutil.copy(os.path.join(imsi_config_path, "models", "save_restart_files.sh"), "save_restart_files.sh")
+    shutil.copy(os.path.join(imsi_config_path,"imsi-tmp-compile.sh"), "imsi-tmp-compile.sh")
 
 def load_run_config() -> cm.Configuration:
     '''Try to load a imsi_configuation_{runid}.json either from $WRK_DIR if it exists, or if not, try the local path
@@ -143,7 +164,7 @@ def load_run_config() -> cm.Configuration:
     configuration = config_manager.load_configuration(config_file)        
     return configuration
 
-def update_run():
+def reload_config_from_source():
     """
     Build a new config directory from upstream imsi source
 
@@ -154,15 +175,10 @@ def update_run():
     configuration = load_run_config()
 
     # This will rebuild the config directory completely
-    db = cm.JsonConfigDatabase(configuration.get_unique_key_value('imsi_config_path'))
-    config_manager = cm.ConfigManager(db)
-    new_configuration = config_manager.create_configuration(**configuration.setup_params.parameters)
-    shell_interface_manager.build_config_dir(db, new_configuration)
+    imsi_config_path = configuration.get_unique_key_value('imsi_config_path')
+    config_run(imsi_config_path, **configuration.setup_params.parameters)
 
-    # Update the saved configuration file accordingly
-    save_run_specific_configuration(new_configuration)
-
-def config_run():
+def update_config_from_json():
     ''' Apply changes made in the "imsi_configuration_${runid}.json" file 
         to the configuration and update the config directory as appropriate.
     '''
@@ -286,6 +302,30 @@ def list_choices(repo, experiments, models, platforms, compilers, options):
                 #print(option)
                 if options in db.get_config['model_options'].keys():
                     print(json.dumps(db.get_config['model_options'][options], sort_keys=False, indent=2))
+
+# I think this is not a bad idea. But the way it SHOULD be implemented is as
+# an abtract interface, with specific implementations (so support different models).
+# Also, this is a utility, which should not be mixed directly with the core configuration
+# classes.
+def compile_model_execs(configuration: cm.Configuration):
+    """
+    Builds all component executables by calling an upstream script from the
+    repository. Pretty rough go. Is it useful abstracting this in imsi TDB.
+    """
+    configuration = load_run_config()
+    work_dir = configuration.get_unique_key_value('work_dir')
+    if not os.path.isdir(work_dir):
+        raise FileNotFoundError(f'Could not find the run working directory at: {work_dir}')
+    os.chdir(work_dir)
+
+    if not os.path.exists("./imsi-tmp-compile.sh"):
+        raise FileNotFoundError(f'Could not find compilation file: ./imsi-tmp-compile.sh')
+    compile_task = subprocess.Popen(["./imsi-tmp-compile.sh"])
+    compile_task.wait()
+    #streamdata = compile_task.communicate()[0]
+    rc = compile_task.returncode    
+    if rc != 0:
+        raise ValueError("Error: Compiling failed with imsi-tmp-compile")
 
 #=================================================================================================================================
 #   | Not Functional |

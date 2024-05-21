@@ -83,10 +83,7 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
                                      configuration.get_unique_key_value('diagnostic_run_script')
                                      ),
                         configuration.get_unique_key_value('diagnostic_run_script')
-                        )
-
-    def submit(self):
-        sss.run()        
+                        )   
 
 def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler):
     '''Create a SimpleShellSequencer instance from a Configuration and Scheduler'''
