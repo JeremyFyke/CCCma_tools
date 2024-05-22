@@ -87,7 +87,7 @@ def generate_directory_packing_content(component_dict: dict) -> List[str]:
     for component, component_config in component_dict.items():
         if component_config and 'directory_packing' in component_config:
             packing_content.append(f'# Directory packing for: {component}')
-            for source_dir, target_dir in component_config['directory_packing'].items():
+            for target_dir, source_dir in component_config['directory_packing'].items():
                 packing_content.append(f'csf_mv_files_to_dir "{source_dir}" "{target_dir}"')
 
     return packing_content
