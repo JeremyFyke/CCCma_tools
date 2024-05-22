@@ -21,6 +21,7 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     component_dict = configuration.get_subconfig('merged_model_experiment')['components']
     imsi_config_path = configuration.get_unique_key_value('imsi_config_path')
     run_config_path = configuration.get_unique_key_value('run_config_path')
+    work_dir = configuration.get_unique_key_value('work_dir')
 
     # 1. Create config directory structure
     si.shell_interface_utilities.create_config_dirs(run_config_path, 
@@ -65,11 +66,13 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     for component, component_config in component_dict.items():
         si.shell_inputs_outputs.process_model_config_files(component, component_config, 
                                                            imsi_config_path, run_config_path, 
-                                                           'cpp_defs', shell_config=shell_config)
+                                                           'compilation', shell_config=shell_config)
         si.shell_inputs_outputs.process_model_config_files(component, component_config, 
                                                            imsi_config_path, run_config_path, 
                                                            'namelists', shell_config=shell_config)
-    
+        # extract identified utlitity scripts (like compile)
+    si.shell_inputs_outputs.extract_utility_files(files_to_extract, imsi_config_path, work_dir)
+
     # 5. Write shell scripts for use in pre/post ludes
         # Could split this by component and join with above for loop
     # Input files (prelude)

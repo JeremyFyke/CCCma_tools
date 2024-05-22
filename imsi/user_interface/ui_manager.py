@@ -136,14 +136,6 @@ def config_run(imsi_config_path: str, setup_params: Dict):
     sequencer.setup(configuration)
     sequencer.config(configuration)
 
-    # Bad as it gets for workability hack.V
-    # These scripts should be a imsi_config json specified list of utility scripts
-    #  that can be extracted, perhaps to bin or wrk_dir
-    os.chdir(configuration.get_unique_key_value('work_dir'))
-    imsi_config_path = configuration.get_unique_key_value('imsi_config_path')
-    shutil.copy(os.path.join(imsi_config_path, "models", "save_restart_files.sh"), "save_restart_files.sh")
-    shutil.copy(os.path.join(imsi_config_path,"imsi-tmp-compile.sh"), "imsi-tmp-compile.sh")
-
 def load_run_config() -> cm.Configuration:
     '''Try to load a imsi_configuation_{runid}.json either from $WRK_DIR if it exists, or if not, try the local path
     
@@ -176,7 +168,7 @@ def reload_config_from_source():
 
     # This will rebuild the config directory completely
     imsi_config_path = configuration.get_unique_key_value('imsi_config_path')
-    config_run(imsi_config_path, **configuration.setup_params.parameters)
+    config_run(imsi_config_path, configuration.setup_params.parameters)
 
 def update_config_from_json():
     ''' Apply changes made in the "imsi_configuration_${runid}.json" file 
@@ -291,17 +283,17 @@ def list_choices(repo, experiments, models, platforms, compilers, options):
     if options:
         if options=="no_opt":
             print("Available options:")
-            if db.get_config['model_options']:
-                for k in db.get_config['model_options'].keys():
+            if db.get_config('model_options'):
+                for k in db.get_config('model_options').keys():
                     print(k,":")
-                    for sk in db.get_config['model_options'][k]:
+                    for sk in db.get_config('model_options')[k]:
                         print('\t', sk)
         else:
-            if db.get_config['model_options']:
+            if db.get_config('model_options'):
                 #for option in options:
                 #print(option)
-                if options in db.get_config['model_options'].keys():
-                    print(json.dumps(db.get_config['model_options'][options], sort_keys=False, indent=2))
+                if options in db.get_config('model_options').keys():
+                    print(json.dumps(db.get_config('model_options')[options], sort_keys=False, indent=2))
 
 # I think this is not a bad idea. But the way it SHOULD be implemented is as
 # an abtract interface, with specific implementations (so support different models).

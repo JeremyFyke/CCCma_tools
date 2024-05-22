@@ -93,6 +93,14 @@ class SetupParams:
     '''
     parameters: dict
 
+@dataclass
+class Utilities:
+    '''For configuring "external" utilities
+       e.g. providing a dict of utlity scripts to extract from the repo
+    '''
+    parameters: dict
+
+
 class ConfigDatabase(ABC):
     '''Defines an abstract interface for a config DB
        This might be useful if in the future different DBs could be used.
@@ -324,6 +332,7 @@ class Configuration:
     compiler: Compiler
     diagnostics: Diagnostics
     setup_params: SetupParams
+    utilities: Utilities
             
     def to_dict(self)->Dict:
         return asdict(self)
@@ -337,6 +346,7 @@ class Configuration:
             compiler=Compiler(**config_dict['compiler']),
             diagnostics=Diagnostics(**config_dict['diagnostics']),
             setup_params=SetupParams(**config_dict['setup_params']),
+            utilities=Utilities(**config_dict['utilities'])
         )
     
     def get_subconfig(self, config_name: str) -> Dict:
@@ -371,8 +381,7 @@ class ConfigManager:
     #     return JsonConfigDatabase(imsi_config_path)
 
     def create_configuration(self, model_name:str, experiment_name: str, 
-                             machine_name: str=None, compiler_name: str=None,
-                             sequencer_name: str='iss', 
+                             machine_name: str='', compiler_name: str='',
                             **kwargs):
         
         '''Create the individual instances of config elements and return a configuration composed of these'''
@@ -394,8 +403,8 @@ class ConfigManager:
         compiler = self.create_compiler(machine, compiler_name)
         diagnostics = self.create_diagnostics()
         setup_params = self.create_SetupParams(setup_params) # improvable
+        utilities = self.create_utilities()
         # Is there a difference for e.g. paths or runid vs machine or compiler selection?
-
 
         # This is important. Combining the model and experiment configurations, with the experiment
         # values taking precedence in the case of overlap.
@@ -403,7 +412,8 @@ class ConfigManager:
                                           copy.deepcopy(experiment.parameters))
         
 
-        return Configuration(merged_model_experiment, machine, compiler, diagnostics, setup_params)
+        return Configuration(merged_model_experiment, machine, compiler, diagnostics, 
+                             setup_params, utilities)
 
     def create_experiment(self, experiment_name: str) -> Experiment:
         experiment_data = self.db.get_parsed_config('experiments', experiment_name)
@@ -426,6 +436,10 @@ class ConfigManager:
     def create_SetupParams(self, setup_params) -> SetupParams:
         return SetupParams(parameters=copy.deepcopy(setup_params))
 
+    def create_utilities(self) -> Utilities:
+        utilities_data = copy.deepcopy(self.db.get_config('utility_config'))
+        return Utilities(parameters=utilities_data)
+    
     # Simple serialization
     def save_configuration(self, configuration: Configuration, filepath: str):
         """Save the configuration to a file"""

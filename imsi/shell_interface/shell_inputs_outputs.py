@@ -1,5 +1,5 @@
 import os
-from typing import List
+from typing import List, Dict
 import shutil
 from imsi.utils.dict_tools import replace_variables
 from imsi.utils import nml_tools
@@ -29,7 +29,7 @@ def process_model_config_files(component: str, component_config: dict,
         if file_content:
             print(f"Updating {file_type}: {file_name}")
 
-            if file_type == 'cpp_defs':
+            if file_type == 'compilation':
                 process_cpp_file(ref_file_path, target_file_path, file_content)
             elif file_type == 'namelists':
                 process_namelist_file(ref_file_path, target_file_path, file_content, shell_config)
@@ -104,6 +104,16 @@ def generate_final_file_saving_content(component_dict: dict) -> List[str]:
                 saving_content.append(f'save {file_name} {target_dir}')
 
     return saving_content
+
+def extract_utility_files(files_to_extract: Dict, imsi_config_path: str, work_dir: str):
+    '''Extract utility files from the source repository into workdir for use.
+       The file source path is defined relative to imsi_config_path
+       The destination path is defined relative to the run wrk_dir 
+    '''
+    for target, source in files_to_extract.items():
+        source_fullpath = os.path.join(imsi_config_path, source)
+        target_fullpath = os.path.join(work_dir, target)
+        shutil.copy(source_fullpath, target_fullpath)
 
 if __name__ == "__main__":
     # Only for original dev testing. See shell_interface_manager for more up to date tests.
