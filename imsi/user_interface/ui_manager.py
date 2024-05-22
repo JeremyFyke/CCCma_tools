@@ -105,15 +105,12 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
     # Everything above this could be extracted to an "external" setup command, while everything else
     # could in theory come from within the repo, ala current setup/adv-setup. Not sure how to manage
     # that in the context of python packaging though!
-    config_run(imsi_config_path, setup_params)
+    configuration, db = create_imsi_configuration(imsi_config_path, setup_params)
+    build_run_config_on_disk(configuration, db)
     print(f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n")
 
-def config_run(imsi_config_path: str, setup_params: Dict):
-    '''Build a configuration given imsi_config_path
-        - Build db and configuration instances
-        - Build the configuration directory
-        - Do sequencer setup
-        - Save state files 
+def create_imsi_configuration(imsi_config_path: str, setup_params: Dict) -> (cm.Configuration, cm.ConfigDatabase):
+    '''Build and return configuration instance and config db given imsi_config_path
     '''
     if not os.path.isdir(imsi_config_path):
         raise FileNotFoundError(f'Could not find imsi config directory at: {imsi_config_path}')
@@ -122,16 +119,20 @@ def config_run(imsi_config_path: str, setup_params: Dict):
     db = cm.JsonConfigDatabase(imsi_config_path)
     config_manager = cm.ConfigManager(db)
 
-    # Create a configuration based on user input from setup cli
     configuration = config_manager.create_configuration(**setup_params)
-    
-    # Build the actual config directory with contents for this configuration
-    shell_interface_manager.build_config_dir(db, configuration)
-    
     # Save the configuration for future editing/reference
     save_run_specific_configuration(configuration)
 
+    # Create a configuration based on user input from setup cli
+    return (configuration, db)
+    
+def build_run_config_on_disk(configuration: cm.Configuration, db: cm.ConfigDatabase):     
+    '''This actually creates the physical config directory on disk, and extracts/modifies various relevant files'''
+    # Build the actual config directory with contents for this configuration
+    shell_interface_manager.build_config_dir(db, configuration)
+
     # Do scheduler/sequencer setup
+    setup_params = configuration.get_subconfig('setup_params')['parameters']
     sequencer = create_sequencer(setup_params.get('sequencer_name'))
     sequencer.setup(configuration)
     sequencer.config(configuration)
@@ -164,11 +165,12 @@ def reload_config_from_source():
     the config directory. I.e. if one made changes in the repo after setup, and
     wanted to apply them, they would call this update function.
     """
-    configuration = load_run_config()
+    original_configuration = load_run_config()
 
     # This will rebuild the config directory completely
-    imsi_config_path = configuration.get_unique_key_value('imsi_config_path')
-    config_run(imsi_config_path, configuration.setup_params.parameters)
+    imsi_config_path = original_configuration.get_unique_key_value('imsi_config_path')
+    new_configuration, db = create_imsi_configuration(imsi_config_path, original_configuration.get_subconfig('setup_params')['parameters'])
+    build_run_config_on_disk(new_configuration, db)
 
 def update_config_from_json():
     ''' Apply changes made in the "imsi_configuration_${runid}.json" file 
@@ -178,7 +180,7 @@ def update_config_from_json():
     # This will rebuild the config directory completely based on what is in the configuration file.
     # It would be good if there were nominal validity testing.
     db = cm.JsonConfigDatabase(configuration.get_unique_key_value('imsi_config_path'))
-    shell_interface_manager.build_config_dir(db, configuration)
+    build_run_config_on_disk(configuration, db)
 
 def set_selections(parm_file=None, selections=None, options=None):
     """Parse key=value pairs of selection given on the command line

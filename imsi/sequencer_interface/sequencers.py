@@ -15,10 +15,10 @@ def create_sequencer(seq_name):
     """
     Create and return a sequencer object
     """
-    #supported_sequencers = {
-    #    'iss' : imsi_sequencer_iss(sim),
-    #    'maestro' : imsi_sequencer_maestro(sim)
-    #}
+#    supported_sequencers = {
+#        'iss' : ImsiSimpleShellSequencerInterface(),
+#        'maestro' : imsi_sequencer_maestro()
+#    }
 
     if seq_name == 'iss':
         from imsi.sequencer_interface.iss import ImsiSimpleShellSequencerInterface
@@ -26,8 +26,7 @@ def create_sequencer(seq_name):
     elif seq_name == 'maestro':    
         return imsi_sequencer_maestro()
     else:
-        raise ValueError(f"Specified sequencer {seq_name} not supported in imsi. Supported sequencers are: " +
-                          ", ".join(supported_sequencers.keys()))
+        raise ValueError(f"Specified sequencer {seq_name} not supported in imsi.")
 
 # Sequencer_interface?
 # Should be a ABC with @classmethods.
