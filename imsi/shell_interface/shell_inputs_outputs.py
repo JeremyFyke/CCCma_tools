@@ -29,7 +29,7 @@ def process_model_config_files(component: str, component_config: dict,
         if file_content:
             print(f"Updating {file_type}: {file_name}")
 
-            if file_type == 'compilation':
+            if file_type == 'cpp_defs':
                 process_cpp_file(ref_file_path, target_file_path, file_content)
             elif file_type == 'namelists':
                 process_namelist_file(ref_file_path, target_file_path, file_content, shell_config)

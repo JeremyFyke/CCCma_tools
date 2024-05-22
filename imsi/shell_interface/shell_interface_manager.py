@@ -66,11 +66,12 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     for component, component_config in component_dict.items():
         si.shell_inputs_outputs.process_model_config_files(component, component_config, 
                                                            imsi_config_path, run_config_path, 
-                                                           'compilation', shell_config=shell_config)
+                                                           'cpp_defs', shell_config=shell_config)
         si.shell_inputs_outputs.process_model_config_files(component, component_config, 
                                                            imsi_config_path, run_config_path, 
                                                            'namelists', shell_config=shell_config)
         # extract identified utlitity scripts (like compile)
+        files_to_extract = configuration.get_subconfig('utilities')['parameters'].get('files_to_extract',{})
     si.shell_inputs_outputs.extract_utility_files(files_to_extract, imsi_config_path, work_dir)
 
     # 5. Write shell scripts for use in pre/post ludes

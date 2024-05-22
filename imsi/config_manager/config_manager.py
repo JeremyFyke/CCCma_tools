@@ -467,7 +467,7 @@ if __name__ == "__main__":
         'machine_name' :'robert',
     }
     # Create a database instance
-    db = JsonConfigDatabase(imsi_config_path='/home/swartn/canesm/imsi-config/')
+    db = JsonConfigDatabase(imsi_config_path='/home/n/nswart/nswart/canesm/imsi-config/')
 
     # Test making a config_manager with db injection
     config_manager = ConfigManager(db) # Here we are injecting the db
@@ -487,3 +487,4 @@ if __name__ == "__main__":
     # Check that what is loaded == what is saved
     configuration2= config_manager.load_configuration(CONFIG_FILE_PATH)
     assert configuration.to_dict() == configuration2.to_dict()
+    print(json.dumps(configuration.utilities.parameters, indent=2))
