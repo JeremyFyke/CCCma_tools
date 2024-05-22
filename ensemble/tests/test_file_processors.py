@@ -92,6 +92,32 @@ class TestProcess:
         with pytest.raises(ValueError):
             ProcessBash(code).process({'def': 6})
 
+    def test_bash_conditionals(self):
+        code = textwrap.dedent("""
+            x=3
+            y=3
+            z=3
+            var=$var                         
+            if x==1; then
+            if y>=1; then
+            if z<=1; then
+            if $var=2; then
+        """)
+
+        settings = {"x": 1, "y": 1, "z": 1, "$var": 2}
+
+        expected = textwrap.dedent("""
+            x=1
+            y=1
+            z=1
+            var=2                         
+            if x==1; then
+            if y>=1; then
+            if z<=1; then
+            if $var=2; then
+        """)
+        line = ProcessBash(code).process(settings)
+        assert line == expected
 
     def test_unknown_bash_param(self):
 

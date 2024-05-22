@@ -145,7 +145,7 @@ class FileProcessor:
         line_no_comment = self.remove_whitespace(line_no_comment)
 
         return line_no_comment, comment
-
+    
 
 class ProcessNamelist(FileProcessor):
     """
@@ -189,20 +189,29 @@ class ProcessBash(FileProcessor):
     def __init__(self, file_contents):
         self.file_contents = file_contents
 
+    def is_bash_conditional(self, line: str) -> bool:
+        double_comparitors = ["==", "<=", ">="]
+        is_string_comparison = "$" in line.split("=")[0]
+        is_double_comparison = any([comp in line for comp in double_comparitors])
+
+        return is_string_comparison or is_double_comparison
+
     def is_expanded_variable(self, key: str, line: str) -> str:
-        return key[0] == "$" and key in line
+        print(line, line.split("="))
+        return key[0] == "$" and key in line.split("=")[1]
 
     def process_bash_line(self, line: str, key: str, val: str) -> str:
 
         line_no_comments, comment = self.separate_comments(line, delimiter="#")
+
         multi_variable_line = (
             ";" in line_no_comments and line_no_comments.count("=") > 1
         )
 
-        # ignore expanded variables
         if (
-            line_no_comments.split("=")[0] != key and not multi_variable_line
+            line_no_comments.split("=")[0] != key and not multi_variable_line #or not self.is_bash_conditional(line_no_comments)
         ):  # reject new_key=val
+            print(f"Passing: {line_no_comments}")
             pass
         else:
             if (
@@ -247,7 +256,7 @@ class ProcessBash(FileProcessor):
                 pass
             else:
                 for key in settings:
-                    if self.is_assigned(key, line):
+                    if self.is_assigned(key, line) and not self.is_bash_conditional(line):
                         line = self.process_bash_line(line, key, settings[key])
                         found_keys[key] = True
                     elif self.is_expanded_variable(key, line):
