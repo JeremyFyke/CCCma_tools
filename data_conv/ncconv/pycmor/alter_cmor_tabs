@@ -461,7 +461,7 @@ if __name__ == "__main__":
     propagate_actv_id_parser.add_argument("--CV", metavar="CV_FILE", type=str, dest="cv_file", 
                                 default="projects/CMIP6/cmor-tables/CMIP6_CV.json",
                                 help=("File containing the controlled vocabulary. ")+
-                                     ("Defaults to cmip6-cmor-tables/Tables/CMIP6_CV.json"))
+                                     ("defaults to projects/CMIP6/cmor-tables/CMIP6_CV.json"))
 
     #-----------------------------------------------
     # Alter license required pattern in the CV file
@@ -476,7 +476,7 @@ if __name__ == "__main__":
     set_license_req_parser.add_argument("--CV", metavar="CV_FILE", type=str, dest="cv_file", 
                                 default="cmip6-cmor-tables/Tables/CMIP6_CV.json",
                                 help=("File containing the controlled vocabulary. ")+
-                                     ("Defaults to cmip6-cmor-tables/Tables/CMIP6_CV.json"))
+                                     ("projects/CMIP6/cmor-tables/CMIP6_CV.json"))
 
     #=================
     # ingest arguments
