@@ -554,8 +554,11 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
             # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound
             # for the depth cordinate
             nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
-                                      xidx = [0,nemo_grid.dims['x']-1], 
-                                      yidx = [nemo_grid.dims['y']-1])
+                                      xidx = [], 
+                                      yidx = [])
+            #nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
+             #                         xidx = [0,nemo_grid.dims['x']-1], 
+              #                        yidx = [nemo_grid.dims['y']-1])
 
             try:
                 # Read the dataset
