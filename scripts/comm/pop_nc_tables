@@ -66,13 +66,8 @@ NCCONV_DIR=${source_repo_location}/CanESM/CCCma_tools/data_conv/ncconv
 # load config file
 source $config_file
 
-# make sure conda is available and try to activate the desired pycmor environment
-type conda > /dev/null 2>&1 && CONDA_AVAIL=1
-if (( CONDA_AVAIL == 1 )) ; then
-    eval ${ncconv_env_setup_command} || bail "${pycmor_env} not available! Is your environment setup correct?"
-else
-    bail "conda is not available! Is your environment setup correct?"
-fi
+# make sure environment is available and try to activate the desired pycmor environment
+eval ${ncconv_env_setup_command} || bail "The command '${ncconv_env_setup_command}' failed! Is your environment setup correctly?"
 
 #===============================================
 # Check for required meta data and set overrides
