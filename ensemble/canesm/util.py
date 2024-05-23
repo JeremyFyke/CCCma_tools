@@ -189,6 +189,7 @@ class ProcessBash(FileProcessor):
     def __init__(self, file_contents):
         self.file_contents = file_contents
 
+    # checks for string comparison, i.e. if $var=...
     def is_bash_conditional(self, line: str) -> bool:
         double_comparitors = ["==", "<=", ">="]
         is_string_comparison = "$" in line.split("=")[0]
