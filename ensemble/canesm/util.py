@@ -197,7 +197,6 @@ class ProcessBash(FileProcessor):
         return is_string_comparison or is_double_comparison
 
     def is_expanded_variable(self, key: str, line: str) -> str:
-        print(line, line.split("="))
         return key[0] == "$" and key in line.split("=")[1]
 
     def process_bash_line(self, line: str, key: str, val: str) -> str:
@@ -211,7 +210,6 @@ class ProcessBash(FileProcessor):
         if (
             line_no_comments.split("=")[0] != key and not multi_variable_line #or not self.is_bash_conditional(line_no_comments)
         ):  # reject new_key=val
-            print(f"Passing: {line_no_comments}")
             pass
         else:
             if (
