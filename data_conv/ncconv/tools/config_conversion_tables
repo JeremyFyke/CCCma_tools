@@ -2,7 +2,7 @@
 set -e
 function usage(){
     echo "$(basename $0): [ -a EXTRA_JSON_FILES_TO_ADD ] [ -l LICENSE_PATT ] ncconv_dir=NCCONV_DIR dest_dir=DEST_DIR"
-    echo "                  runid=RUNID source_id=SOURCE_ID exp_id=EXPERIMENT_ID"
+    echo "                  runid=RUNID conv_project=CONV_PROJECT source_id=SOURCE_ID exp_id=EXPERIMENT_ID"
     echo "                  activity_id=ACTIVITY_ID [subexp_id=SUBEXPERIMENT_ID]"
     echo ""
     echo "  Configure the cmorization conversion tables, which define the variable conversions and the allowed"
@@ -47,7 +47,6 @@ function parse_args(){
     shift $(( OPTIND - 1 ))
 
     # Parse Arguments
-    # required_args="ncconv_dir dest_dir runid source_id exp_id activity_id subexp_id"
     required_args="ncconv_dir dest_dir conv_project runid source_id exp_id activity_id subexp_id"
     for arg in "$@"; do
         case $arg in
@@ -95,13 +94,7 @@ function get_tables(){
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     src_dir=${ncconv_dir}/projects/${conv_project}
 
-    # define source locations
-    # src_variable_table_dir=${src_dir}/cccma-tables/       # defines the mapping between output time-series and cmorized vars
-    # src_cmor_table_dir=${src_dir}/cmor-tables/            # defines the controlled vocabulary (CV) that CMOR uses
-    # src_source_cv_dir=${src_dir}                          # defines the upstream CV definitions that produces the cmor_table_dir
-                                                          #   NOTE: the source id file from here is used (this should be the only one)
-
-    # populate!
+    # populate with project tables
     mkdir -p $dest_dir
     mkdir -p ${dest_dir}/projects/${conv_project}
 
