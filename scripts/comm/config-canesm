@@ -1200,11 +1200,8 @@ call_dir=$(pwd)
 mod_nl_log_file=${call_dir}/.mod_nl_$$_change.log
 parse_arguments $@
 
-# Get config and other shell functions
-# NOTE: variables from the raw env setup file need to determine the location of these files
-#   else get_canesm_config_params won't properly register the evaluated config file
+# Get shell functions
 source ${WRK_DIR}/CanESM/CCCma_tools/tools/CanESM_shell_functions.sh
-source ${WRK_DIR}/CanESM/CCCma_tools/tools/CanESM_config_functions.sh
 
 # Store the evaluated canesm.cfg file and source it into the env
 shell_params_file="canesm-shell-params.sh"
