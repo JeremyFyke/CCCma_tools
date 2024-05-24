@@ -261,8 +261,6 @@ class ProcessBash(FileProcessor):
                     if self.is_assigned(key, line) and not self.is_bash_conditional(line):
                         line = self.process_bash_line(line, key, settings[key])
                         found_keys[key] = True
-                    # elif self.is_expanded_variable(key, line) and not self.is_bash_conditional(line):
-                        # line = self.process_variable(line, key, settings[key])
                     elif self.is_expanded_variable(key, line):
                         print(f"Is expanded: {line}")
                         line = self.process_variable(line, key, settings[key])
