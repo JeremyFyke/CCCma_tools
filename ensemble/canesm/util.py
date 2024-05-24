@@ -253,6 +253,10 @@ class ProcessBash(FileProcessor):
         lines = []
         found_keys = {}
 
+        # check if settings has duplicate keys
+        if len(settings) != len(set(settings)):
+            raise ValueError("settings has duplicate keys")
+
         for line in self.file_contents.split("\n"):
             if self.is_blank_or_comment(line, delimiter="#"):
                 pass
@@ -261,8 +265,7 @@ class ProcessBash(FileProcessor):
                     if self.is_assigned(key, line) and not self.is_bash_conditional(line):
                         line = self.process_bash_line(line, key, settings[key])
                         found_keys[key] = True
-                    elif self.is_expanded_variable(key, line):
-                        print(f"Is expanded: {line}")
+                    elif self.is_expanded_variable(key, line) and not self.is_bash_conditional(line):
                         line = self.process_variable(line, key, settings[key])
                         found_keys[key] = True
             lines.append(line)  # keep line regardless of it's status

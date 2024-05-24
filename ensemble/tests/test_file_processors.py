@@ -97,7 +97,8 @@ class TestProcess:
             x=3
             y=3
             z=3
-            var=$var                         
+            var=$var
+            key=$var
             if (( x==1 )); then
             if (( y>=1 )); then
             if (( z<=1 )); then
@@ -113,14 +114,15 @@ class TestProcess:
             x=1
             y=1
             z=1
-            var=2                         
+            var=2
+            key=2
             if (( x==1 )); then
             if (( y>=1 )); then
             if (( z<=1 )); then
-            if [[ 2=2 ]]; then
-            if [[ 2 == 2 ]]; then
-            if [[ x=2 ]]; then
-            if [[ x == 2 ]]; then
+            if [[ $var=2 ]]; then
+            if [[ $var == 2 ]]; then
+            if [[ x=$var ]]; then
+            if [[ x == $var ]]; then
         """)
         line = ProcessBash(code).process(settings)
         assert line == expected
