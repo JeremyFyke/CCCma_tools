@@ -54,7 +54,7 @@ class SimpleShellSequencer:
             # now need to create/write the batch job using scheduler module
             batch_job = BatchJob(user_script=script_content, job_directives=job.directives)
             batch_script = batch_job.construct_job_script(self.scheduler)
-            write_shell_script(job.submission_script_fullpath, batch_script)
+            write_shell_script(job.submission_script_fullpath, batch_script, mode='w')
         
     # Won't work in practice because state is not maintained between imsi calls. Unless you make it statefull.
     def run(self): 
