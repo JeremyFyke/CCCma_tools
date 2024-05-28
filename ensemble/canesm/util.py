@@ -191,10 +191,10 @@ class ProcessBash(FileProcessor):
 
     def is_bash_conditional(self, line: str) -> bool:
         double_comparitors = ["==", "<=", ">="]
-        # checks for string comparison, i.e. if $var=...
-        is_string_comparison = "$" in line.split("=")[0]
-        # checks if someone put the string comparison backwards
         has_double_brackets = all(["[[" in line, "]]" in line])
+        # checks for string comparison, i.e. if $var=...
+        is_string_comparison = "$" in line.split("=")[0] and has_double_brackets
+        # checks if someone put the string comparison backwards
         is_string_comparison_backwards = "$" in line.split("=")[1] and has_double_brackets
         is_double_comparison = any([comp in line for comp in double_comparitors])
 
