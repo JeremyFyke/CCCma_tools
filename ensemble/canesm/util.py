@@ -192,12 +192,11 @@ class ProcessBash(FileProcessor):
     def is_bash_conditional(self, line: str) -> bool:
         double_comparitors = ["==", "<=", ">="]
         has_double_brackets = all(["[[" in line, "]]" in line])
-        # checks for string comparison, i.e. if $var=...
-        is_string_comparison = "$" in line.split("=")[0] and has_double_brackets
-        # checks if someone put the string comparison backwards
-        is_string_comparison_backwards = "$" in line.split("=")[1] and has_double_brackets
-        is_double_comparison = any([comp in line for comp in double_comparitors])
 
+        is_string_comparison = "$" in line.split("=")[0] and has_double_brackets
+        is_string_comparison_backwards = "$" in line.split("=")[1] and has_double_brackets
+
+        is_double_comparison = any([comp in line for comp in double_comparitors])
         return any([is_string_comparison, is_double_comparison, is_string_comparison_backwards])
 
     def is_expanded_variable(self, key: str, line: str) -> str:
@@ -253,10 +252,6 @@ class ProcessBash(FileProcessor):
         lines = []
         found_keys = {}
 
-        # check if settings has duplicate keys
-        if len(settings) != len(set(settings)):
-            raise ValueError("settings has duplicate keys")
-
         for line in self.file_contents.split("\n"):
             if self.is_blank_or_comment(line, delimiter="#"):
                 pass
@@ -268,7 +263,7 @@ class ProcessBash(FileProcessor):
                     elif self.is_expanded_variable(key, line) and not self.is_bash_conditional(line):
                         line = self.process_variable(line, key, settings[key])
                         found_keys[key] = True
-            lines.append(line)  # keep line regardless of it's status
+            lines.append(line)
 
         self.check_missing_keys(settings, found_keys)
 
