@@ -190,7 +190,7 @@ class ProcessBash(FileProcessor):
         self.file_contents = file_contents
 
     def is_bash_conditional(self, line: str) -> bool:
-        double_comparitors = ["==", "<=", ">="]
+        double_comparators = ["==", "<=", ">="]
         has_double_brackets = all(["[[" in line, "]]" in line])
 
         is_string_comparison = "$" in line.split("=")[0] and has_double_brackets
