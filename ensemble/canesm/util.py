@@ -196,7 +196,7 @@ class ProcessBash(FileProcessor):
         is_string_comparison = "$" in line.split("=")[0] and has_double_brackets
         is_string_comparison_backwards = "$" in line.split("=")[1] and has_double_brackets
 
-        is_double_comparison = any([comp in line for comp in double_comparitors])
+        is_double_comparison = any([comp in line for comp in double_comparators])
         return any([is_string_comparison, is_double_comparison, is_string_comparison_backwards])
 
     def is_expanded_variable(self, key: str, line: str) -> str:
