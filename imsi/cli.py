@@ -99,11 +99,11 @@ def main():
         print("IMSI Build")
         uim.compile_model_execs()  
 
+    if args.command == 'submit':
+        print("IMSI submit")
+        uim.submit_run()  
+
 #\ commenting in move to refactored version. Must also be made consistent with new structure.          
-#
-#    if args.command == 'submit':
-#        print("IMSI submit")
-#        imsi_main.submit_run()  
 #
 #
 #    if args.command == 'summary':

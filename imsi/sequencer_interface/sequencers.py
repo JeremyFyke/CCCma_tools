@@ -55,7 +55,7 @@ class Sequencer():
         """
         raise NotImplementedError("sequencer config method must be defined")
 
-    def submit(self):
+    def submit(self, configuration: Configuration):
         """
         Steps needed to configure sequencer files based on updated imsi
         input. Examples might include editing resource files.

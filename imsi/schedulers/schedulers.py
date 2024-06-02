@@ -75,7 +75,7 @@ class PBSScheduler(Scheduler):
     submission_command: str = 'qsub'
     queue_info_command: str = 'qstat'
     cancel_command: str = 'qdel'
-    output_redirect: str = '>'
+    output_redirect: str = '-o {PATH}.o'
 
     def construct_job_header(self, job_directives: List) -> str:
         directives = [f"{self.directive_prefix} {directive}" for directive in job_directives]
@@ -106,7 +106,7 @@ class SLURMScheduler(Scheduler):
     submission_command: str = 'sbatch'
     queue_info_command: str = 'squeue'
     cancel_command: str = 'scancel'
-    output_redirect: str = '>'
+    output_redirect: str = '-o {PATH}_%j.out'
 
     def construct_job_header(self, job_directives: List) -> str:
         directives = [f"{self.directive_prefix} {directive}" for directive in job_directives]

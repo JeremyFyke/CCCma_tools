@@ -8,7 +8,7 @@ import subprocess
 from imsi.utils.general import write_shell_script
 import imsi
 import os
-
+import json
 
 # You could make these more elaborate classes, and essentially try to build a more feature rich
 # sequencer, but that is not really the point. SSS is only mean for simple testing really.
@@ -52,7 +52,9 @@ class SimpleShellSequencer:
         for jobname, job in self.jobs.items():
             script_content = self.generate_simple_shell_sequencing_content(**asdict(job))
             # now need to create/write the batch job using scheduler module
-            batch_job = BatchJob(user_script=script_content, job_directives=job.directives)
+            directives=job.directives
+            directives = directives + [self.scheduler.output_redirect.format(PATH=job.listing_prefix)] # Add the redirect of listings to directives > to improve.
+            batch_job = BatchJob(user_script=script_content, job_directives=directives)
             batch_script = batch_job.construct_job_script(self.scheduler)
             write_shell_script(job.submission_script_fullpath, batch_script, mode='w')
         
@@ -156,7 +158,30 @@ class SimpleShellSequencer:
             "rm -rf $IMSI_SCRATCH"
             ]
         return content
+    
+    def to_json(self) -> str:
+        # Convert to dictionary, handling OrderedDict conversion
+        data = asdict(self)
+        data['jobs'] = {k: asdict(v) for k, v in self.jobs.items()}
+        return json.dumps(data, indent=4)
+    
+    def save_to_json(self, file_path: str):
+        json_str = self.to_json()
+        with open(file_path, 'w') as file:
+            file.write(json_str)
 
+    @staticmethod
+    def from_json(json_str: str) -> 'SimpleShellSequencer':
+        data = json.loads(json_str)
+        data['jobs'] = OrderedDict((k, SSSjob(**v)) for k, v in data['jobs'].items())
+        return SimpleShellSequencer(**data)
+
+    @staticmethod
+    def load_from_json(file_path: str) -> 'SimpleShellSequencer':
+        with open(file_path, 'r') as file:
+            json_str = file.read()
+        return SimpleShellSequencer.from_json(json_str)
+       
 @dataclass
 class SSSjob:
     ''' A class to contain an individal job run in the sequencer'''
@@ -164,11 +189,11 @@ class SSSjob:
     job_identifier: str               # Job name to be used in queue/listings/scratch dirs
     user_script_to_source: str        # This is an extant shell script that will be sourced within this job.
     directives: list = field(default_factory=list)                  # These are directives for the scheduler, like wallclock, cores, etc
+    listing_prefix: str ='output'              # Path/prefix name where to place job listings.
     dependencies: list = field(default_factory=list)                # A list of other jobs that this job should submit
-    cycle_flag: str = None            # Does this job resubmit itself?
-    time_counter: str = None          # The name of the counter to use for this job in the time tracking file
+    cycle_flag: str = ''            # Does this job resubmit itself?
+    time_counter: str = ''          # The name of the counter to use for this job in the time tracking file
     clean_scratch: bool = True        # Remove the scratch directory if the job completes
-
 
 ## Not used:
 def __write_path_configration(self):

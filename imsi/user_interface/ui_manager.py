@@ -321,23 +321,9 @@ def compile_model_execs():
     if rc != 0:
         raise ValueError("Error: Compiling failed with imsi-tmp-compile")
 
-#=================================================================================================================================
-#   | Not Functional |
-#   v                v 
-
-def summarize_run(detail):
-    """ Print basic output about a simulation"""
-    sim = load_simulation()
-    sim.summary(detail=detail)
-
-
-def build_run():
-    """Call the compilation function"""
-    sim = load_simulation()
-    sim.build()
-
 def submit_run():
-    """Instantiate the simulation object and submit job to queue"""
-    sim = load_simulation()
-    sim.seq.submit()
-
+    """Instantiate the configuration object and submit job to queue"""
+    configuration = load_run_config()
+    setup_params = configuration.get_subconfig('setup_params')['parameters']
+    sequencer = create_sequencer(setup_params.get('sequencer_name'))
+    sequencer.submit(configuration)

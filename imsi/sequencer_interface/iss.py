@@ -59,6 +59,13 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
         # Configure the files on disk
         shell_sequencer.configure()
 
+        # Save this sequencer object for later resuse
+        work_dir = configuration.get_unique_key_value('work_dir')
+        if not os.path.isdir(work_dir):
+            raise FileExistsError(f'The run work directory at {work_dir} does not exist')
+
+        shell_sequencer.save_to_json(os.path.join(work_dir, '.iss.json'))
+
         run_config_dir = configuration.get_unique_key_value('run_config_path')
         if not os.path.isdir(run_config_dir):
             raise FileExistsError(f'The run config directory at {run_config_dir} does not exist')
@@ -84,6 +91,10 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
                                      ),
                         configuration.get_unique_key_value('diagnostic_run_script')
                         )   
+    def submit(self, configuration: Configuration):
+        work_dir = configuration.get_unique_key_value('work_dir')
+        shell_sequencer = sss.SimpleShellSequencer.load_from_json(os.path.join(work_dir, '.iss.json'))
+        shell_sequencer.run()
 
 def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler):
     '''Create a SimpleShellSequencer instance from a Configuration and Scheduler'''
@@ -123,6 +134,7 @@ def create_model_job(shell_sequencer: sss.SimpleShellSequencer, configuration: C
         job_identifier=f"canesm_{shell_sequencer.runid}",
         user_script_to_source=f"{shell_sequencer.run_config_dir}/{configuration.get_unique_key_value('model_run_script')}",
         directives=configuration.machine.parameters['batch_commands'].get('directives',''),#.get_unique_key_value('directives'), # super poorly labelled/handled
+        listing_prefix=os.path.join(shell_sequencer.work_dir, 'listings', f"imsi_run_canesm_{shell_sequencer.runid}"),
         dependencies=[f"{shell_sequencer.work_dir}/imsi-diagnostics-{shell_sequencer.runid}.sh"],
         cycle_flag='MODEL_RESUBMIT',
         time_counter='CURRENT_YEAR',
@@ -143,6 +155,7 @@ def create_diag_job(shell_sequencer: sss.SimpleShellSequencer, configuration: Co
         job_identifier=f"diag_{shell_sequencer.runid}",
         user_script_to_source=f"{shell_sequencer.run_config_dir}/{configuration.get_unique_key_value('diagnostic_run_script')}",
         directives=configuration.machine.parameters['batch_commands'].get('diag_directives',''),# configuration.get_unique_key_value('directives'), # Was relying on default directives before. Need diag directives.
+        listing_prefix=os.path.join(shell_sequencer.work_dir, 'listings', f"imsi_diag_canesm_{shell_sequencer.runid}"),
         dependencies=None,
         cycle_flag='DIAG_RESUBMIT',
         time_counter='DIAG_YEAR',
