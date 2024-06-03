@@ -113,7 +113,7 @@ def parse_config_inheritance(configs, selected_config, config_hierachy=None):
         config_hierachy = [] 
     config = configs[selected_config]
     config_hierachy.append(config)
-    if config['inherits_from']:
+    if 'inherits_from' in config and config['inherits_from']:
         parent_config = config['inherits_from']
         if parent_config in configs.keys():
             config = parse_config_inheritance(configs=configs, selected_config=parent_config, config_hierachy=config_hierachy)
