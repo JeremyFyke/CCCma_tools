@@ -63,7 +63,7 @@ def config_default_resource_file(default_resource_file: Path, config_settings: d
     """
     set_variable_in_shell_file('BACKEND', config_settings['BACKEND'].strip('"'), default_resource_file)
     set_variable_in_shell_file('FRONTEND', config_settings['FRONTEND'].strip('"'), default_resource_file)
-    set_variable_in_shell_file('SEQ_JOBNAME_PREFIX', f"{config_settings['RUNID']}-".strip('"'), default_resource_file)
+    set_variable_in_shell_file('SEQ_JOBNAME_PREFIX', f'''{config_settings['RUNID'].strip('"')}-''', default_resource_file)
     set_variable_in_shell_file('NUMBER_OF_MODEL_LOOPS', config_settings['number_of_model_chunks'].strip('"'), default_resource_file)
     set_variable_in_shell_file('NUMBER_OF_POSTPROC_LOOPS', config_settings['number_of_postproc_chunks'].strip('"'), default_resource_file)
 
