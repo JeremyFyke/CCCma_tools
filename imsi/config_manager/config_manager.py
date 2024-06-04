@@ -202,7 +202,8 @@ class CompilerFactory:
         if compiler_name not in compiler_configs.keys():
             valid_compilers = ','.join(compiler_configs.keys())
             raise NameError(f'Compiler {compiler_name} not in compiler list ({valid_compilers})')
-        compiler_config = copy.deepcopy(compiler_configs[compiler_name])
+        
+        compiler_config = db.get_parsed_config('compilers', compiler_name)
         compiler_config = CompilerFactory.apply_machine_specific_compiler_opts(compiler_config, machine.name)
         compiler_config = CompilerFactory.process_compiler_appends(compiler_config)
         return Compiler(name=compiler_name, parameters=compiler_config)
@@ -256,7 +257,7 @@ class CompilerFactory:
         if 'machine_specific' in compiler_config:
             machine_specifics = compiler_config['machine_specific']
             if machine_name in machine_specifics:
-                machine_specific_overrides = copy.deepcopy(machine_specifics[machine_name])
+                machine_specific_overrides = parse_config_inheritance(machine_specifics,machine_name) # I think no deep copy need as compiler_config is already a copy (not db original)
                 compiler_config = update(compiler_config, machine_specific_overrides)
                 del compiler_config['machine_specific']
         return compiler_config
@@ -464,10 +465,10 @@ if __name__ == "__main__":
     setup_params={
         'model_name': 'canesm51_p1',
         'experiment_name': 'cmip6-historical',
-        'machine_name' :'robert',
+        #'machine_name' :'ppp6',
     }
     # Create a database instance
-    db = JsonConfigDatabase(imsi_config_path='/home/n/nswart/nswart/canesm/imsi-config/')
+    db = JsonConfigDatabase(imsi_config_path='/home/ncs001/canesm/imsi-config/')
 
     # Test making a config_manager with db injection
     config_manager = ConfigManager(db) # Here we are injecting the db
@@ -482,9 +483,8 @@ if __name__ == "__main__":
     config_manager.save_configuration(configuration, CONFIG_FILE_PATH)
     
     # Test print to verify things look sensible
-    #print(json.dumps(configuration.diagnostics.parameters, indent=2))
-    #print(json.dumps(configuration.get_subconfig('machine'), indent=2))
     # Check that what is loaded == what is saved
     configuration2= config_manager.load_configuration(CONFIG_FILE_PATH)
     assert configuration.to_dict() == configuration2.to_dict()
-    print(json.dumps(configuration.utilities.parameters, indent=2))
+    #print(json.dumps(configuration.compiler.parameters, indent=2))
+    #print(configuration.machine.name)
