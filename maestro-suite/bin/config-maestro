@@ -56,6 +56,8 @@ def config_resource_files(resource_directory: Path, config_settings: dict):
     default_resource_file = resource_directory.joinpath("resources.def")
 
     aliases = {
+        'BACKEND_DEFAULT_Q': 'backend_queue',
+        'FRONTEND_DEFAULT_Q': 'frontend_queue',
         'SEQ_JOBNAME_PREFIX': 'RUNID',
         'NUMBER_OF_MODEL_LOOPS': 'number_of_model_chunks',
         'NUMBER_OF_POSTPROC_LOOPS': 'number_of_postproc_chunks'
