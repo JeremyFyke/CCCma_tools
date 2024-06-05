@@ -20,7 +20,7 @@ def main():
     parser = argparse.ArgumentParser()
     subparsers = parser.add_subparsers(dest='command')
     
-    setup = subparsers.add_parser('setup', help='Setup rundirectory and clone source code')
+    setup = subparsers.add_parser('setup', help='Setup the run directory and clone source code')
     setup.add_argument('--runid', required=True, help='The name of the run to use. Typically a unique short string, not including "_" or special chars.')
     setup.add_argument('--repo', default='git@gitlab.com:cccma/canesm.git', help='url or path or repository to clone')
     setup.add_argument('--ver', default='develop_canesm', help='Version of the code to clone (commit, branch, tag...')
@@ -33,7 +33,7 @@ def main():
                 # Note the --seq arg could be modified to take additional args, e.g. for the maestro repo / ver
 
     config = subparsers.add_parser('config', help='Configure a simulation, using updated settings from the imsi_configuration_${runid}.json file')
-    reload = subparsers.add_parser('reload', help='Reload the repository based imsi configuration and update the simulation configuration')
+    reload = subparsers.add_parser('reload', help='Reload the imsi configuration from the on-disk repo jsons and update the simulation configuration')
     build = subparsers.add_parser('build', help='Build a simulation')
     submit = subparsers.add_parser('submit', help='Submit a simulation to run')
 
@@ -99,7 +99,7 @@ def main():
     if args.command == 'submit':
         print("IMSI submit")
         uim.submit_run()  
-        
+
     if not args.command:
         parser.print_help()
 
