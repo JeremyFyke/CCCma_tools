@@ -11,67 +11,108 @@ This section describes the :program:`imsi` Application Programming Interface
 (API). 
 
 
-Command line interface (cli.py)
--------------------------------
+Command line interface (cli.py) and link to backend (ui_manager.py)
+--------------------------------------------------------------------
 
 .. automodule:: imsi.cli
    :members:
    :undoc-members:
    :show-inheritance:
 
-Main working module (imsi_main.py)
+.. automodule:: imsi.user_interface.ui_manager
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Configuration manager (config_manager.py)
 ----------------------------------
 
-.. automodule:: imsi.imsi_main
+.. automodule:: imsi.config_manager.config_manager
    :members:
    :undoc-members:
    :show-inheritance:
 
-Utility functions (utils.py)
+Shell interface 
+--------------------
+
+.. automodule:: imsi.shell_interface.shell_interface_manager
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+.. automodule:: imsi.shell_interface.shell_comp_environment
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+.. automodule:: imsi.shell_interface.shell_config_parameters
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+.. automodule:: imsi.shell_interface.shell_diag_parameters
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+.. automodule:: imsi.shell_interface.shell_inputs_outputs
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+.. automodule:: imsi.shell_interface.shell_interface_utilities
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Scheduler interface 
+--------------------
+
+.. automodule:: imsi.schedulers.schedulers
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Sequencer interface
+-------------------
+
+.. automodule:: imsi.sequencer_interface.sequencers
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+.. automodule:: imsi.sequencer_interface.iss
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Simple shell sequencer (sss.py)
 -----------------------------
 
-.. automodule:: imsi.utils
+.. automodule:: imsi.sequencer_interface.sss
    :members:
    :undoc-members:
    :show-inheritance:
 
-Namelist tools (nml_tools.py)
------------------------------
+Utility functions 
+-----------------
 
-.. automodule:: imsi.nml_tools
+.. automodule:: imsi.utils.general
    :members:
    :undoc-members:
    :show-inheritance:
 
-Git tools (git_tools.py)
-------------------------
-
-.. automodule:: imsi.git_tools
+.. automodule:: imsi.utils.dict_tools
    :members:
    :undoc-members:
    :show-inheritance:
 
-Scheduler tools (scheduler_tools.py)
-------------------------------------
-
-.. automodule:: imsi.scheduler_tools
+.. automodule:: imsi.utils.nml_tools
    :members:
    :undoc-members:
    :show-inheritance:
 
-Sequencer caps (sequencers.py)
-------------------------------
-
-.. automodule:: imsi.sequencers
+.. automodule:: imsi.utils.git_tools
    :members:
    :undoc-members:
    :show-inheritance:
-
-Imsi shell sequencer (iss.py)
------------------------------
-
-.. automodule:: imsi.iss
-   :members:
-   :undoc-members:
-   :show-inheritance:
-

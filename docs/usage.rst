@@ -7,7 +7,7 @@ Model simulation workflow
 
 The basic steps to conduct a model simulation are:
 
-1. setup the run (`imsi-setup`)
+1. setup the run (`imsi setup`)
 2. Build the run exectuables (`imsi build`)
 3. Save required restart files 
 4. Submit the run

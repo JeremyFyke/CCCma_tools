@@ -45,16 +45,16 @@ def main():
     list.add_argument('-c', '--compilers', action='store_true', required=False, help='Supported compiler names for this machine')
     list.add_argument('-o', '--options', nargs='?', default=False, const="no_opt", required=False, help='Available model options')
     
-    summary = subparsers.add_parser('summary', help='Print summary of a current imsi simulation configuration')
-    summary.add_argument('-d', '--detail', required=False, default=0, type=int, help='Integer level of detail for summary (1-3)')
+    #summary = subparsers.add_parser('summary', help='Print summary of a current imsi simulation configuration')
+    #summary.add_argument('-d', '--detail', required=False, default=0, type=int, help='Integer level of detail for summary (1-3)')
 
     set = subparsers.add_parser('set', help='Set an imsi selection in the simulation configuration')
     set.add_argument('-f', '--file', required=False, help="The name of a json file containing the imsi selections.")
     set.add_argument('-s', '--selections', required=False, metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE selection pairs to apply to the imsi simulation configuration")
     set.add_argument('-o', '--options', required=False, metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE optin pairs to apply to the imsi simulation configuration")
 
-    qstat = subparsers.add_parser('qstat', help='imsi formatted qstat')
-    qstat.add_argument('-u', '--user', default=None, required=False, help="The name of a user to search queue by.")
+    #qstat = subparsers.add_parser('qstat', help='imsi formatted qstat')
+    #qstat.add_argument('-u', '--user', default=None, required=False, help="The name of a user to search queue by.")
 
     args = parser.parse_args()
 
@@ -80,12 +80,9 @@ def main():
         else:
             set.print_help()
             
-    if args.command == 'qstat':
-        print("IMSI qstat")
-        scheduler_tools.pbs_q_query(user=args.user)
-
-    if not args.command:
-        parser.print_help()
+    #if args.command == 'qstat':
+    #    print("IMSI qstat")
+    #    scheduler_tools.pbs_q_query(user=args.user)
 
     if args.command == 'list':
         print("IMSI list")
@@ -102,14 +99,9 @@ def main():
     if args.command == 'submit':
         print("IMSI submit")
         uim.submit_run()  
-
-#\ commenting in move to refactored version. Must also be made consistent with new structure.          
-#
-#
-#    if args.command == 'summary':
-#        print("IMSI summary")
-#        imsi_main.summarize_run(args.detail)  
-#    
+        
+    if not args.command:
+        parser.print_help()
 
 if __name__ == "__main__":
     sys.exit(main())  # pragma: no cover
