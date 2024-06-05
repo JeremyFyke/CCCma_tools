@@ -76,8 +76,11 @@ class PBSScheduler(Scheduler):
     queue_info_command: str = 'qstat'
     cancel_command: str = 'qdel'
     output_redirect: str = '-o {PATH}.o'
+    default_directives: list = field(default_factory=lambda: ["-l walltime=02:00:00", "-l select=1:mem=100GB", "-j oe"])
 
     def construct_job_header(self, job_directives: List) -> str:
+        if not job_directives:
+            job_directives = self.default_directives # backwards compatibility
         directives = [f"{self.directive_prefix} {directive}" for directive in job_directives]
         return directives
 
@@ -107,8 +110,11 @@ class SLURMScheduler(Scheduler):
     queue_info_command: str = 'squeue'
     cancel_command: str = 'scancel'
     output_redirect: str = '-o {PATH}_%j.out'
+    default_directives: list = field(default_factory=lambda: ["--time=06:00:00","--nodes=1"])
 
     def construct_job_header(self, job_directives: List) -> str:
+        if not job_directives:
+            job_directives = self.default_directives # backwards compatibility
         directives = [f"{self.directive_prefix} {directive}" for directive in job_directives]
         return directives
 

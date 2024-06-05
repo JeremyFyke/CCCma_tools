@@ -53,7 +53,8 @@ class SimpleShellSequencer:
             script_content = self.generate_simple_shell_sequencing_content(**asdict(job))
             # now need to create/write the batch job using scheduler module
             directives=job.directives
-            directives = directives + [self.scheduler.output_redirect.format(PATH=job.listing_prefix)] # Add the redirect of listings to directives > to improve.
+            if directives:
+                directives = directives + [self.scheduler.output_redirect.format(PATH=job.listing_prefix)] # Add the redirect of listings to directives > to improve.
             batch_job = BatchJob(user_script=script_content, job_directives=directives)
             batch_script = batch_job.construct_job_script(self.scheduler)
             write_shell_script(job.submission_script_fullpath, batch_script, mode='w')
