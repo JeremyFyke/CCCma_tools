@@ -146,13 +146,27 @@ def load_run_config() -> cm.Configuration:
     # Implementing a configuration by convention that the local run config file is called
     # `imsi_configuration_${runid}.json`, but this should be set in a single defined place
     # and used consistently throughout (noting here, but use is widespread in this module).
-    wrk_dir = os.getenv('WRK_DIR', './')
+    
+    # First look in the PWD
+    wrk_dir = "./" #os.getenv('WRK_DIR', './') -? could be dangerous
     config_file_pattern=os.path.join(wrk_dir, 'imsi_configuration_*.json')
-    config_file = glob.glob(config_file_pattern)[0]
+    config_file_matches = glob.glob(config_file_pattern)
 
-    if not config_file:
-        raise FileNotFoundError(f"The imsi_configration_* files does not exist at: {config_file_pattern}")
+    # In no config file in PWD, see if WRK_DIR is defined in the end
+    if not config_file_matches:
+        # could be dangerous if wrong WRK_DIR is defined. But useful to call imsi from outside WRK_DIR.
+        wrk_dir = os.getenv('WRK_DIR') 
+        if wrk_dir:
+            config_file_pattern = os.path.join(wrk_dir, 'imsi_configuration_*.json')
+            config_file_matches = glob.glob(config_file_pattern)   
+            if config_file_matches:
+                print(f'\n NB: Using configuration defined by WRK_DIR at {config_file_matches[0]} \n') 
 
+    if not config_file_matches:    
+        raise FileNotFoundError("Cannot find the imsi configuration file." 
+                                "You must be in a valid imsi setup directory, or WRK_DIR must be defined")
+
+    config_file = config_file_matches[0] # glob return a list
     config_manager = cm.ConfigManager()
     configuration = config_manager.load_configuration(config_file)        
     return configuration
