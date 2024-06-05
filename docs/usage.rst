@@ -42,8 +42,8 @@ and `config`. The `config` directory contains various run configuration files, i
 cpp directives and namelists, that have been extracted and modified according to the choice
 of model and experiment.
 
-The setup also creates a log file (`.imsi-setup.log`), an imsi state file (`.imsi_simulation_state.pkl`),
-and a readable/writable json file containing the full details of the model configuration options 
+The setup also creates a log file (`.imsi-setup.log`), and a readable/writable json state file containing the 
+full details of the configuration options 
 (`imsi_configuration_<runid>.json`). A `save_restarts_files.sh` is extracted to allow saving of files to
 initiate the run. This must be executed before `imsi submit`.
 
@@ -86,13 +86,14 @@ To modify an run paramters, there are basically 4 choices, in order of preferenc
 1. Use `imsi set` to apply a specific option or selection (see set usage below)
 
 2. Modify the upstream `.json` files in the `imsi-config` directory (of the model source code in the run directory) 
-   and change settings as required. Once complete, run `imsi update`, which will reparse the source and update the
+   and change settings as required. Once complete, run `imsi reload`, which will reparse the source and update the
    configuration. Modifying in such a way is highly desirable, because any changes can easily be commited, reused and 
    shared.
 
 3. Modify the `imsi_configuration_<runid>.json` file, and run `imsi config`. This will ingest the json file and apply
-   all of its settings into the current configuration. This is less desirable as it is easy to make inconsistent changes,
-   and any changes are not easily resuable.
+   all of its settings into the current configuration. This is is the appropriate way to alter run-specific things 
+   like `parent_runid`. However, it is not desirable for general development of configurations as it is easy to make 
+   inconsistent changes and any changes are not easily resuable, but it .
 
 4. Edit files in the `config` directory directly. The files in the `config` directory are the "single source of truth", in other
    words, they are the files that will be used by the model simulation. While editing them directly might be convenient for fast 
