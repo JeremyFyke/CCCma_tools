@@ -18,13 +18,20 @@ def process_model_config_files(component: str, component_config: dict,
         return
 
     os.chdir(os.path.join(run_config_path, component))
-    os.makedirs(file_type, exist_ok=True)
+    
+    # For backwards compatibility
+    if file_type == 'cpp_defs':
+        dirname='compilation'
+    else:
+        dirname=file_type
+
+    os.makedirs(dirname, exist_ok=True)
     # There is a bit of configuration by convention here.
     component_config_path = os.path.join(imsi_config_path, 'models', component_config['config_dir'])
 
     for file_name, file_content in component_config[file_type].items():
         ref_file_path = os.path.join(component_config_path, file_name)
-        target_file_path = os.path.join(file_type, os.path.basename(file_name))
+        target_file_path = os.path.join(dirname, os.path.basename(file_name))
 
         if file_content:
             print(f"Updating {file_type}: {file_name}")
