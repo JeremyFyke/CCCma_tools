@@ -18,6 +18,7 @@ def main():
     # we might consider splitting this into multiple places. i.e. specific files for each major option. Still united
     # and accessed through this single common interface though for sure.
     parser = argparse.ArgumentParser()
+    parser.add_argument('-f', '--force', action='store_true', help='Force the operation (for config/reload)')
     subparsers = parser.add_subparsers(dest='command')
     
     setup = subparsers.add_parser('setup', help='Setup the run directory and clone source code')
@@ -66,17 +67,17 @@ def main():
             uim.setup_run(args.runid, args.repo, args.ver, args.exp, args.model, args.fetch_method, seq=args.seq, machine=args.machine)
             
     if args.command == 'config':
-        uim.update_config_from_json()
+        uim.update_config_from_json(force=args.force)
         print("IMSI Config")
 
     if args.command == 'reload':
-        uim.reload_config_from_source()
+        uim.reload_config_from_source(force=args.force)
         print("IMSI Update")
 
     if args.command == 'set':
         print("IMSI set")
         if  (args.file or args.selections or args.options):
-            uim.set_selections(args.file, args.selections, args.options)
+            uim.set_selections(args.file, args.selections, args.options, force=args.force)
         else:
             set.print_help()
             

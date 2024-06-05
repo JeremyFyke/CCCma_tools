@@ -126,10 +126,10 @@ def create_imsi_configuration(imsi_config_path: str, setup_params: Dict) -> (cm.
     # Create a configuration based on user input from setup cli
     return (configuration, db)
     
-def build_run_config_on_disk(configuration: cm.Configuration, db: cm.ConfigDatabase):     
+def build_run_config_on_disk(configuration: cm.Configuration, db: cm.ConfigDatabase, force=False):     
     '''This actually creates the physical config directory on disk, and extracts/modifies various relevant files'''
     # Build the actual config directory with contents for this configuration
-    shell_interface_manager.build_config_dir(db, configuration)
+    shell_interface_manager.build_config_dir(db, configuration, force=force)
 
     # Do scheduler/sequencer setup
     setup_params = configuration.get_subconfig('setup_params')['parameters']
@@ -171,7 +171,7 @@ def load_run_config() -> cm.Configuration:
     configuration = config_manager.load_configuration(config_file)        
     return configuration
 
-def reload_config_from_source():
+def reload_config_from_source(force=False):
     """
     Build a new config directory from upstream imsi source
 
@@ -184,9 +184,9 @@ def reload_config_from_source():
     # This will rebuild the config directory completely
     imsi_config_path = original_configuration.get_unique_key_value('imsi_config_path')
     new_configuration, db = create_imsi_configuration(imsi_config_path, original_configuration.get_subconfig('setup_params')['parameters'])
-    build_run_config_on_disk(new_configuration, db)
+    build_run_config_on_disk(new_configuration, db, force=force)
 
-def update_config_from_json():
+def update_config_from_json(force=False):
     ''' Apply changes made in the "imsi_configuration_${runid}.json" file 
         to the configuration and update the config directory as appropriate.
     '''
@@ -194,14 +194,14 @@ def update_config_from_json():
     # This will rebuild the config directory completely based on what is in the configuration file.
     # It would be good if there were nominal validity testing.
     db = cm.JsonConfigDatabase(configuration.get_unique_key_value('imsi_config_path'))
-    build_run_config_on_disk(configuration, db)
+    build_run_config_on_disk(configuration, db, force=force)
 
-def set_selections(parm_file=None, selections=None, options=None):
+def set_selections(parm_file=None, selections=None, options=None, force=False):
     """Parse key=value pairs of selection given on the command line
        Try to apply these to the imsi selections for the sim.
     """
     # This function should be split to respect SRP 
-
+    print(f'set selections: {selections}')
     # get existing simulation config
     configuration = load_run_config()   
     # This will rebuild the config directory completely based on what is in the configuration file.
@@ -212,7 +212,7 @@ def set_selections(parm_file=None, selections=None, options=None):
     # Would be best to get this from a query to a class method probably, 
     # instead of having high coupling by infering the internal structure.
     updated_setup_params = copy.deepcopy(configuration.setup_params.parameters)
-
+    print(updated_setup_params)
     if parm_file:
         file_values = load_json(parm_file) # would actually be more valuable for options I think, since
                                            # selections are few bu options possibly many.
@@ -220,8 +220,10 @@ def set_selections(parm_file=None, selections=None, options=None):
         updated_setup_params = update(updated_setup_params, file_values)
     if selections:
         values = parse_vars(selections)
+        print(values)
         # This is updating the ._config dict in place
         updated_setup_params = update(updated_setup_params, values)  
+        print(updated_setup_params)
 
     #Create a new simulation that we imbue with these properties
     new_configuration = config_manager.create_configuration(**updated_setup_params)
@@ -232,7 +234,7 @@ def set_selections(parm_file=None, selections=None, options=None):
         new_configuration = apply_options(options_config, configuration, selected_option_names)    
 
     # With the changed configuration, build a new config dir
-    shell_interface_manager.build_config_dir(db, new_configuration)
+    shell_interface_manager.build_config_dir(db, new_configuration, force=force)
 
     # Update the saved configuration file accordingly
     save_run_specific_configuration(new_configuration)
