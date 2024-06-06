@@ -174,6 +174,11 @@ function config_agcm_modl_dat(){
     else
         relax=.false.
     fi
+    if [[ "${agcm32bit}" == "on" ]]; then
+        use_canam_32bit=.true.
+    else
+        use_canam_32bit=.false.
+    fi
 
     mod_nl modl.dat ilev            \
                     levs            \
