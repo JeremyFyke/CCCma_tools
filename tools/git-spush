@@ -21,5 +21,6 @@ printf "Doing:\n\t git push %s \n\n" "$*"
 
 # Checkout the target branch
 git submodule foreach --recursive "git push $* || :"
+echo "Entering CanESM super-repo '$(basename $(pwd))'"
 git push $* || { echo "WARNING: Problem in merging the super-repo" ; }
 
