@@ -53,13 +53,13 @@ class SimpleShellSequencer:
             script_content = self.generate_simple_shell_sequencing_content(**asdict(job))
             # now need to create/write the batch job using scheduler module
             directives=job.directives
-            if directives:
-                directives = directives + [self.scheduler.output_redirect.format(PATH=job.listing_prefix)] # Add the redirect of listings to directives > to improve.
+            if not directives:
+                directives = self.scheduler.default_directives # backwards compatibility. Don't love the coupling here!
+            directives = directives + [self.scheduler.output_redirect.format(PATH=job.listing_prefix)] # Add the redirect of listings to directives > to improve.
             batch_job = BatchJob(user_script=script_content, job_directives=directives)
             batch_script = batch_job.construct_job_script(self.scheduler)
             write_shell_script(job.submission_script_fullpath, batch_script, mode='w')
         
-    # Won't work in practice because state is not maintained between imsi calls. Unless you make it statefull.
     def run(self): 
         """
         Submits the first batch job in the list to the queue. 
@@ -67,6 +67,7 @@ class SimpleShellSequencer:
         os.chdir(self.work_dir)
         job_identifier, job = self.jobs.popitem(last=False)
         submission_fullpath = job.submission_script_fullpath
+        # Should use the scheduler submit command.
         subprocess.run(self.scheduler_submission_command.split() + [submission_fullpath])
 
     def write_time_parameters(self, start_time: str, end_time: str, parameters_file: str='.simulation.time.state', timing_cycle_flags: list=[]):

@@ -79,17 +79,10 @@ class PBSScheduler(Scheduler):
     default_directives: list = field(default_factory=lambda: ["-l walltime=02:00:00", "-l select=1:mem=100GB", "-j oe"])
 
     def construct_job_header(self, job_directives: List) -> str:
-        if not job_directives:
-            job_directives = self.default_directives # backwards compatibility
         directives = [f"{self.directive_prefix} {directive}" for directive in job_directives]
         return directives
 
-    def submit(self, job: BatchJob) -> str:
-        job_script_content = job.construct_job_script(self)
-        job_script_filename = 'job_script.pbs'
-        with open(job_script_filename, 'w') as file:
-            file.write(job_script_content)
-        
+    def submit(self, job_script_filename: str) -> str:
         command = [self.submission_command, job_script_filename]
         output = self._run_command(command)
         job_id = output.split('.')[0]  # Extract the job ID
@@ -113,17 +106,10 @@ class SLURMScheduler(Scheduler):
     default_directives: list = field(default_factory=lambda: ["--time=06:00:00","--nodes=1"])
 
     def construct_job_header(self, job_directives: List) -> str:
-        if not job_directives:
-            job_directives = self.default_directives # backwards compatibility
         directives = [f"{self.directive_prefix} {directive}" for directive in job_directives]
         return directives
 
-    def submit(self, job: BatchJob) -> str:
-        job_script_content = job.construct_job_script(self)
-        job_script_filename = 'job_script.slurm'
-        with open(job_script_filename, 'w') as file:
-            file.write(job_script_content)
-        
+    def submit(self, job_script_filename: str) -> str:
         command = [self.submission_command, job_script_filename]
         output = self._run_command(command)
         job_id = output.split()[-1]  # Extract the job ID
