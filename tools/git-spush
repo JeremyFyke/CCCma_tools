@@ -7,12 +7,19 @@
 # Verify that we are in the super-repo
 [ -d CanAM ] ||  { echo "ERROR: You MUST be in the CanESM super-repo" ; exit 1 ; }
 
-[ -z "$1" ] && { echo "ERROR: You MUST provide the target remote (origin?) as the first argument" ; exit 1 ; }
-[ -z "$2" ] && { echo "ERROR: You MUST provide the target branch to push as the second argument" ; exit 1 ; }
+args=()
+for arg in "$@"; do
+    if [[ ! $arg == -* ]]; then
+        args+=("$arg")
+    fi
+done
 
-printf "Doing:\n\t git push $1 $2 \n\n"
+[ ${#args[@]} -lt 1 ] && { echo "ERROR: You MUST provide the target remote (origin?) as the first argument" ; exit 1 ; }
+[ ${#args[@]} -eq 1 ] && { echo "ERROR: You MUST provide the target branch to push as the second argument" ; exit 1 ; }
+
+printf "Doing:\n\t git push %s \n\n" "$*"
 
 # Checkout the target branch
-git submodule foreach --recursive "git push  $1 $2 || :"
-git push $1 $2 || { echo "WARNING: Problem in merging the super-repo" ; }
- 
+git submodule foreach --recursive "git push $* || :"
+git push $* || { echo "WARNING: Problem in merging the super-repo" ; }
+
