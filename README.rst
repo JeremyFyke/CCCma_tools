@@ -28,7 +28,7 @@ You can install imsi as below. It is recommendad to install it in a python or co
 .. code-block::  
 
     python3 -m venv /path/to/new/virtual/environment 
-    
+    source /path/to/new/virtual/environment/activate
     # conda create -n imsi-test python=3.10
 
     git clone git@gitlab.com:cccma/imsi.git
