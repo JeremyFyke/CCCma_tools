@@ -8,6 +8,7 @@ IMSI documentation
    readme
    imsi
    usage
+   developing_configurations
    modules
 
 

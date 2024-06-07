@@ -20,6 +20,9 @@ License
 Installation
 ------------
 
+imsi is normally pre-installed on support machines by technical staff, and users need only source
+an environment.
+
 You can install imsi as below. It is recommendad to install it in a python or conda virtual environment.
     
 .. code-block::  
@@ -45,10 +48,4 @@ Basic usage
     imsi build  # compile executables 
     ./save_restart_files.sh
     imsi submit # submit the run
-    imsi qstat  # check a pbs queue
 
-
-
-
-
-    
