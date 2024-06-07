@@ -92,7 +92,10 @@ To modify an run paramters, there are basically 4 choices, in order of preferenc
 The `CanESM Changes Tutorial <https://gitlab.com/CP4C/cp4c-docs/-/blob/main/cp4c-tutorial-apr-2024/canesm_changes_tutorial.ipynb>`_
 provides some direct examples of making common changes like altering parent_runid and simulation dates.
 
+Using imsi set
+++++++++++++++
 
+Which selections can be set are given by `imsi list` (as above).
 
 The output of `imsi set -h`:
 
@@ -118,7 +121,7 @@ Change the experiment you selected during setup:
     imsi set -s experiment_name=cmip6-historical    
 
 This will reconfigure the setup for the historical experiment. Similarly you could change
-`machine_name`, or `model_name`.
+`machine_name`, `model_name` or `compiler_name`.
 
 Building run executables
 ------------------------
