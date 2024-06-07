@@ -27,9 +27,9 @@ You can install imsi as below. It is recommendad to install it in a python or co
     
 .. code-block::  
 
-    #python3 -m venv /path/to/new/virtual/environment # or
+    python3 -m venv /path/to/new/virtual/environment 
+    
     # conda create -n imsi-test python=3.10
-
 
     git clone git@gitlab.com:cccma/imsi.git
     cd imsi
@@ -43,8 +43,8 @@ Basic usage
 
     imsi -h # for help
     #
-    # Setup a CanESM5.0 p2 CMIP6 piControl run
-    imsi setup --repo=git@gitlab.com:cccma/canesm.git --ver=v5.1_cp4c --exp=cmip6-piControl --model=canesm51_p1 --runid=imsi-test
+    # Setup a CanESM5.1 p1 CMIP6 piControl run
+    imsi setup --repo=https://gitlab.com/cccma/canesm --ver=develop_canesm --exp=cmip6-piControl --model=canesm51_p1 --runid=imsi-test
     imsi build  # compile executables 
     ./save_restart_files.sh
     imsi submit # submit the run
