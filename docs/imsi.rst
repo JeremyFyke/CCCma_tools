@@ -3,7 +3,7 @@ Overview of imsi
 
 Role of imsi in climate model simulations
 -----------------------------------------
-`imsi` is first and foremost a configuration tool, although it does also provide
+`imsi` is first and foremost a configuration tool written in python3, although it does also provide
 additional infrastructure.
 
 The overaching challenge that imsi is designed to tackle is the requirement to support
@@ -49,19 +49,25 @@ of the previous state - which is to say, imsi has a type of memory that allows i
 separate calls to the program.
 
 
-imsi data structures
---------------------
+imsi data structures (hierachical configuration format)
+-------------------------------------------------------
 
 One of the most important parts about imsi is the configuration data model. The imsi python code itself has no knowledge of any
 specific configuration information, only about generic configuration operations. All configuration information is contained in
 a series of logically organized `json` files, within the `imsi_config` directory, which must be found at the top directory level
-of any imsi enable model. These json files define literally every possible configuration option, and anything in the configuration
-can be influenced via these files. This system produces a clear and logically organized structure to cpature definitions and 
+of any imsi enable model (e.g. `CanESM imsi_config <https://gitlab.com/cccma/canesm/-/tree/develop_canesm/CONFIG/imsi-config?ref_type=heads>`_
+. These json files define literally every possible configuration option, and anything in the configuration
+can be influenced via these files.  We refer to this as the Hierarchical Configuration Format (HCF). This system produces a clear and logically organized structure to cpature definitions and 
 modifications that can be easily saved/version controlled and shared for future resuse.
 
 A vital aspect of the imsi data hierachy is the concept of inheritance. Since many model configurations or experiments are closely
 related to one another, defining them all completely would lead to much duplication. By `inheriting_from` a parent, configurations
 only need specify their unique properties relative to that parent.
+
+.. image:: /_static/imsi_configuration_hierarchy.png
+   :alt: imsi configuration hierarchy
+   :width: 600px
+   :align: center
 
 Imsi organizes the configuration in json files, which are easily parseable by humans and machines. However, for the most part,
 downstream models and scripting do not ingest json files, but namelists, environment variables and so on. Hence, when imsi

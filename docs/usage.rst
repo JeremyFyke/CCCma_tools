@@ -9,8 +9,8 @@ The basic steps to conduct a model simulation are:
 
 1. setup the run (`imsi setup`)
 2. Build the run exectuables (`imsi build`)
-3. Save required restart files 
-4. Submit the run
+3. Save required restart files (`./save_restart_file.sh`)
+4. Submit the run (`imsi submit`)
 
 Configuring user defaults
 -------------------------
@@ -52,7 +52,7 @@ Example
 
 .. code-block:: bash
 
-    imsi setup --repo=git@gitlab.com:swartn/canesm.git --ver=jack_0.1 --exp=cmip6-piControl --model=canesm50_p2 --runid=imsi-test
+    imsi setup --repo=https://gitlab.com/cccma/canesm --ver=develop_canesm --exp=cmip6-piControl --model=canesm51_p1 --runid=<unique-runid>
 
 
 Quering available configurations
@@ -93,7 +93,7 @@ To modify an run paramters, there are basically 4 choices, in order of preferenc
 3. Modify the `imsi_configuration_<runid>.json` file, and run `imsi config`. This will ingest the json file and apply
    all of its settings into the current configuration. This is is the appropriate way to alter run-specific things 
    like `parent_runid`. However, it is not desirable for general development of configurations as it is easy to make 
-   inconsistent changes and any changes are not easily resuable, but it .
+   inconsistent changes and any changes are not easily resuable.
 
 4. Edit files in the `config` directory directly. The files in the `config` directory are the "single source of truth", in other
    words, they are the files that will be used by the model simulation. While editing them directly might be convenient for fast 
@@ -119,8 +119,28 @@ Building run executables
 
 The output of `imsi build -h`:
 
-.. program-output:: imsi setup -h
+.. program-output:: imsi build -h
 
+Example
++++++++
+
+.. code-block:: bash
+
+    imsi build
+
+Saving restarts
+---------------
+
+.. code-block:: bash
+
+    ./save_restart_files.sh
+
+Submitting the run
+------------------
+
+.. code-block:: bash
+
+    imsi submit
 
 Adding new options for future reuse
 ------------------------------------
