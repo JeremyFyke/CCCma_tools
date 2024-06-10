@@ -481,7 +481,7 @@ function config_nemo_namelist(){
     cn_exp=${RUNID}
     nn_ice=${nemo_nn_ice:=2}
     ln_closea=${nemo_ln_closea:=.true.}
-    nn_fsbc=${nemo_nn_fsbc:=3}
+    nn_fsbc=${nemo_nn_fsbc:=1}
     nn_istate=${nemo_nn_istate:=0}
     ln_meshmask=${nemo_ln_meshmask:=.true.}
     ln_tra_trd=${nemo_ln_tra_trd:=.false.}
