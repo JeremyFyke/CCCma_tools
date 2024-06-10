@@ -497,7 +497,7 @@ function config_nemo_namelist(){
                         ln_tra_trd          \
              >> ${mod_nl_log_file} 2>&1
 
-    # Interannual forcing consideration
+    # Forcing consideration
     if [[ $config == "ESM" ]]; then
         nn_cats_cpl=$nemo_nn_cats_cpl;   sn_snd_temp=$nemo_sn_snd_temp;     sn_snd_alb=$nemo_sn_snd_alb
         sn_snd_thick=$nemo_sn_snd_thick; sn_snd_crt=$nemo_sn_snd_crt;       sn_snd_co2=$nemo_sn_snd_co2
@@ -521,6 +521,22 @@ function config_nemo_namelist(){
         sn_prec=$nemo_sn_prec; sn_snow=$nemo_sn_snow 
         sn_slp=$nemo_sn_slp  ; sn_apr=$nemo_sn_apr
         mod_nl namelist_cfg  sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_slp sn_apr >> ${mod_nl_log_file} 2>&1
+    elif [[ $config == "AMIP" ]]; then  # Stand alone surface model (SAS) for AMIP run
+        nn_cats_cpl=$nemo_nn_cats_cpl;   sn_snd_temp=$nemo_sn_snd_temp;     sn_snd_alb=$nemo_sn_snd_alb
+        sn_snd_thick=$nemo_sn_snd_thick; sn_snd_crt=$nemo_sn_snd_crt;       sn_snd_co2=$nemo_sn_snd_co2
+        sn_snd_crtw=$nemo_sn_snd_crtw;   sn_snd_ifrac=$nemo_sn_snd_ifrac;   sn_snd_wlev=$nemo_sn_snd_wlev
+        sn_snd_cond=$nemo_sn_snd_cond;   sn_snd_thick1=$nemo_sn_snd_thick1; sn_snd_mpnd=$nemo_sn_snd_mpnd
+        sn_snd_sstfrz=$nemo_sn_snd_sstfrz; sn_snd_ttilyr=$nemo_sn_snd_ttilyr; sn_rcv_w10m=$nemo_sn_rcv_w10m
+        sn_rcv_taumod=$nemo_sn_rcv_taumod; sn_rcv_tau=$nemo_sn_rcv_tau;     sn_rcv_dqnsdt=$nemo_sn_rcv_dqnsdt
+        sn_rcv_qsr=$nemo_sn_rcv_qsr;     sn_rcv_qns=$nemo_sn_rcv_qns;       sn_rcv_emp=$nemo_sn_rcv_emp
+        sn_rcv_rnf=$nemo_sn_rcv_rnf;     sn_rcv_cal=$nemo_sn_rcv_cal;       sn_rcv_co2=$nemo_sn_rcv_co2
+        sn_rcv_mslp=$nemo_sn_rcv_mslp 
+        mod_nl namelist_cfg  \
+            nn_cats_cpl sn_snd_temp sn_snd_alb  sn_snd_thick sn_snd_crt sn_snd_co2 \
+            sn_snd_crtw sn_snd_ifrac sn_snd_wlev sn_snd_cond sn_snd_thick1 sn_snd_mpnd \
+            sn_snd_sstfrz sn_snd_ttilyr sn_rcv_w10m sn_rcv_taumod sn_rcv_tau sn_rcv_dqnsdt \
+            sn_rcv_qsr sn_rcv_qns sn_rcv_emp sn_rcv_rnf sn_rcv_cal sn_rcv_co2 sn_rcv_mslp \
+            >> ${mod_nl_log_file} 2>&1
     fi
 
     if [[ $nemo_ln_rnf == "on" ]]; then
@@ -1172,6 +1188,7 @@ case $CONFIG in
         ;;
     "AMIP")
         get_and_config_agcm_namelists $namelist_storage_dir $agcm_namelists
+        get_and_config_nemo_namelists $namelist_storage_dir $nemo_namelists
         get_and_config_coupler_namelists $namelist_storage_dir $coupler_namelists
         ;;
     "OMIP")
