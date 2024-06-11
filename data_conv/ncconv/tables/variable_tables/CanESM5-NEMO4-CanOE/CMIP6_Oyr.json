@@ -1036,7 +1036,7 @@
     "CCCma hist file": "1m_btrc_t", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": "dFe", 
+    "CCCma TS var name": "Fer", 
     "CCCma diag file": "1y_btrc_t", 
     "CCCma units": "nmol m-3", 
     "CCCma optional deck": "mltby1em9", 

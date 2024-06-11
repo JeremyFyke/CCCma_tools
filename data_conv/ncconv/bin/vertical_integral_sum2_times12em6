@@ -21,7 +21,7 @@ access  inp1 ${pfx}_${inp1}.nc
 access  inp2 ${pfx}_${inp2}.nc
 
 # deptho = e3t * tmask
-ncap2 -O -s "deptho=e3t*tmask" nemo_mesh_mask tmp0
+ncap2 -O -s "deptho=e3t_0*tmask" nemo_mesh_mask tmp0
 cdo -select,name=deptho tmp0 y.nc
 
 cdo mul inp1 y.nc z1.nc
