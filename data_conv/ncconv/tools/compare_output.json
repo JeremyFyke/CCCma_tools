@@ -1,0 +1,23 @@
+{
+    "_comment" : "Example of user input arguments for compare_output.json. See that script for more info. First entry in versions list is the reference version against which subsequent versions are compared.",
+
+    "project" : "CMIP6",
+
+    "cmor_tables" : ["Amon"],
+
+    "cmor_vars" : {
+        "Amon" : ["tas"]
+    },
+
+    "versions" : ["version16_project", "version17"],
+
+    "source_id" : "CanESM5",
+
+    "activity_drs" : "CMIP", 
+    "experiment_id" : "piControl", 
+
+    "member_id" : "r1i1p1f1", 
+
+    "institution_id" : "CCCma", 
+    "grid_label" : "gn"
+}
