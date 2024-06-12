@@ -34,6 +34,9 @@ import pandas as pd
 import pycmor_to_deprecate
 import multiprocessing
 
+STR_TYPES = (str,)
+if sys.version_info.major == 2: STR_TYPES += (unicode,)
+
 # specific deployment specific locations
 _source_location_template = "/home/ords/crd/ccrn/{user}/{runid}/code/CanESM"        # gets overwritten if CCRNSRC is populated
 _run_event_database_template = "/home/ords/crd/ccrn/{user}/{runid}/{runid}-log.db"  # gets overwritten if CCRNSRC is populated
@@ -42,15 +45,21 @@ _default_runlog_dir = '/home/scrd104/public_html/canesm-run-logs'
 user_req_vars_in_tables = []    # list of user requested vars that were found in requested CMOR tables
 var_hashes = {}                 # dictionary to store the new variable hashes, if produced
 
-def get_vartab(vtabdir, cmor_table):
-    """Load the desired variable json table.
+def get_vartab(vtabdir, cmor_table, project, filename_template='{project}-CCCma_{table}'):
+    """
+    Load the CCCma table json file.
 
         Parameters
         ----------
             vtabdir : str
                 absolute path of directory containing the variable json tables
             cmor_table : str
-                cmor table identifier
+                cmor table identifier, e.g. "Amon"
+            project : str
+                project identifier, e.g. "CMIP6"
+            filename_template : str
+                specifies the naming convention of the json files
+                different names help distinguish CCCma variable tables from official project tables
 
         Returns
         -------
@@ -58,12 +67,85 @@ def get_vartab(vtabdir, cmor_table):
                 dictionary containing the desired variable table data
     """
     # get table
-    table_fl    = "CMIP6_{}.json".format(cmor_table)
+    d = {'project' : project, 'table' : cmor_table}
+    table_fl = filename_template.format(**d) + '.json'
+
     table_pth   = os.path.join(vtabdir,table_fl)
     with open(table_pth) as jsf:
         table = json.load(jsf)
         print('Loaded json table: {}'.format(table_pth))
+    
+    if '_metadata_' in table:
+        # _metadata_ recorded which version of spreadsheet the CCCma table json file was derived from.
+        # Now that the json file is the primary info source, this isn't needed (and wasn't used by pycmor anyways).
+        table.pop('_metadata_')
+
     return table
+
+def set_cccma_table_defaults(tab_dat, cccma_table_defaults):
+    '''
+    For variables in dict tab_dat, set default values for CCCma table info.
+    Does not override values already in tab_dat.
+    
+        Parameters
+        ----------
+            tab_dat : dict
+                Dict keyed by cmor variable name.
+                For each variable gives a dict with parameter:value pairs.
+            cccma_table_default : str
+                Path to json file containing default parameter values for CCCma tables
+    '''
+    with open(cccma_table_defaults, 'r') as f:
+        cmorvar_defaults = json.load(f)
+    for cmorvar in tab_dat:
+        for param in cmorvar_defaults:
+            if param not in tab_dat[cmorvar]:
+                # If the parameter is not found in tab_dat[cmorvar], set it to the default value.
+                tab_dat[cmorvar][param] = cmorvar_defaults[param]
+
+def get_cmor_table_info(tab_dat, cmortables_dir, cmor_table, project):
+    '''
+    Get any info from the official cmor tables that's needed by pycmor.
+    These parameter values are assigned to variables in tab_dat.
+    If the parameter is already given, they will override it.
+    '''
+    get_params = []
+    get_params.append('modeling_realm')  # tells convert_table() which module to use to convert data (amor or nmor)
+    get_params.append('dimensions')
+    get_params.append('units')
+
+    cmor_table_file = '{}_{}.json'.format(project, cmor_table)
+    filepath = os.path.join(cmortables_dir, cmor_table_file)
+    with open(filepath, 'r') as f:
+        cmor_table = json.load(f)["variable_entry"]
+        print('Loaded CMOR table: {}'.format(filepath))
+    print('Setting parameters from CMOR table: ' + ', '.join(get_params))
+    for cmorvar in tab_dat:
+        assert cmorvar in cmor_table
+        for p in get_params:
+            tab_dat[cmorvar][p] = cmor_table[cmorvar][p]
+
+def check_cccma_table(tab_dat):
+    '''
+    Check that required parameters for each variable are present in the CCCma table.
+    Conversion requires these parameters be present (they're not project-specific).
+    '''
+    cmorvar_required = [
+        "CCCma TS var name",
+        "CCCma diag file",
+        "modeling_realm",
+        "CMOR Name",  
+        # Note, "CMOR Name" is redundant, since keys of tab_dat give the variables' cmor names. Remove later?
+    ]
+    for cmorvar in tab_dat:
+        d = tab_dat[cmorvar]  # d = dict containing parameters for this variable
+        for param in cmorvar_required:
+            if param == "CMOR Name":
+                if param in d:
+                    assert d[param] == cmorvar, 'Wrong "{}" given for CMOR variable {}:  {}'.format(param, cmorvar, d[param])
+                else:
+                    d[param] = cmorvar
+            assert param in d, 'Missing parameter for CMOR varable {}:  {}'.format(cmorvar, param)
 
 def mkclean_dir(dirpth):
     """Build clean directory, removing old one if found.
@@ -82,11 +164,27 @@ def mkclean_dir(dirpth):
     # make new dir
     os.makedirs(dirpth)
 
-def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorvars=None, nemo_mesh_mask_file=None,
-                    use_cmorvar_logfile=False, check_deltas=False, test_compliance=False, production=False, outpath='output', 
-                    no_exclusions=False, default_version='version', new_version='updated_version',
-                    retracted_basefile='cmip6_experiments/retracted_vars.json',retracted_addfiles=None,
-                    exptable='cmip6_experiments/cmip6_experiment.txt'):
+def convert_table(
+        runid,
+        cmor_table,
+        project,
+        chunk,
+        model_hash="Unknown",
+        cmorvars=None,
+        nemo_mesh_mask_file=None,
+        use_cmorvar_logfile=False,
+        check_deltas=False,
+        test_compliance=False,
+        production=False,
+        outpath='output', 
+        no_exclusions=False,
+        default_version='version',
+        new_version='updated_version',
+        retracted_basefile='cmip6_experiments/retracted_vars.json',
+        retracted_addfiles=None,
+        exptable='cmip6_experiments/cmip6_experiment.txt',
+        usertable="cccma_user_table.json"    
+    ):
     """
     Loads the desired CCCCma variable table and loops over the variables, converting 
     them into "CMORized" netcdf files.
@@ -104,9 +202,9 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
         runid : str
             the runid being converted
         cmor_table : str
-            the cmor table to process
-        vtabdir : str
-            path to directory containing the variable tables
+            the cmor table to process (depends also on the project)
+        project : str
+            path to project directory, which contain CMOR tables and CCCma tables.
         chunk : str
             time chunk identifier - accepts ``yyyy_yyyy`` or ``yyyymm_yyyymm`` format 
         model_hash : str **optional**
@@ -159,6 +257,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
     #=================
     # General Preamble
     #=================
+    
     #-- define log dirs and files
     pycmor_logfile  = 'pycmor-driver-log_{}_{}.log'.format(runid,cmor_table)
     pycmor_logfile  = open(pycmor_logfile,"w")
@@ -185,6 +284,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
 
     #-- parse experiment table
     expdict = parse_exptable(exptable)
+
     if production: 
         # given runid must have an entry in the experiment table
         if not runid in expdict:
@@ -204,6 +304,39 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
         print(wrn_txt)
         pycmor_logfile.write(wrn_txt) 
         source_id = default_source_id
+
+    #=================
+    # Get project-specific information (CMOR tables, CCCma tables, user table, etc.)
+    project_dir = os.path.join('projects', project) # e.g. './projects/CMIP6'
+    if not os.path.isdir(project_dir):
+        err_text  = 'Project directory not found: {}'.format(project_dir)
+        pycmor_logfile.write(err_text)
+        raise Exception(err_text)
+    
+    # Location of CMOR tables for this project.
+    # These tables specify the characteristics of converted (CMORized) variables.
+    cmortables_dir = os.path.join(project_dir, 'cmor-tables')
+
+    # Location of CCCma tables.
+    # These tables map requested variables (in the project's CMOR tables) to CCCma model output variables.
+    vtabdir = os.path.join(project_dir, 'cccma-tables')
+
+    # Default values of CCCma table parameters.
+    # (if this name changes then update it in create_cccma_tables.py as well)
+    cccma_table_defaults = os.path.join(project_dir, 'cccma_table_defaults_{project}.json'.format(project=project))
+
+    # User table, supplying netcdf global metadata.
+    user_f_template = os.path.join(project_dir, usertable)
+
+    # Location of CV info (used to populate netcdf global metadata).
+    CV_dir = project_dir
+    #=================
+
+    if not os.path.isdir(vtabdir):
+        # This check on vtabdir's existence is independent of the logic pertaining to source_id, below.
+        err_text  = 'Variable tables directory not found: {}'.format(vtabdir)
+        pycmor_logfile.write(err_text)
+        raise Exception(err_text)
 
     if os.path.isdir(os.path.join(vtabdir,source_id)):
         # there is a directory pertaining to the desired source id
@@ -236,11 +369,34 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
             print(wrn_txt)
             pycmor_logfile.write(wrn_txt)
             source_vtabdir = os.path.join(vtabdir,default_source_id)
-    tab_dat = get_vartab(source_vtabdir,cmor_table)
+
+    # Let user know where info from variable tables (json files) is coming from
+    # This helps to clarify the information flow
+    tables_str  = '\nLocations of json files (variable tables):\n'
+    tables_str += '  Tables that map CCCma variables to CMORized variables ("CCCma tables"):\n'
+    tables_str += '    {}\n'.format(source_vtabdir)
+    tables_str += '  Tables that define the characteristics of CMORized variables ("CMOR tables"):\n'
+    tables_str += '    {}\n'.format(cmortables_dir)
+    tables_str += '  Current working directory:\n'
+    tables_str += '    {}\n'.format(os.getcwd())
+    print(tables_str)
+
+    # Load CCCma tables into dict tab_dat
+    tab_dat = get_vartab(source_vtabdir, cmor_table, project, filename_template='{project}-CCCma_{table}')
+    
+    # Set default CCCma table parameter values
+    set_cccma_table_defaults(tab_dat, cccma_table_defaults)
+    
+    # Get information from the project's cmor tables and add it to tab_dat
+    # (If the CCCma tables contain any of the same parameters, they will be overriden)
+    get_cmor_table_info(tab_dat, cmortables_dir, cmor_table, project)
+    
+    # Confirm that required parameters for each variable are present
+    check_cccma_table(tab_dat)
 
     #-- init stats and dictionaries/lists to log what happens
     cccma_tbl_def_err   = 0             # includes unknown realms and no TS var defined
-    cmor_tbl_mismatch   = 0             # cmip6/cccma cmor mismatch
+    cmor_tbl_mismatch   = 0             # project/cccma cmor mismatch
     diagf_ndef          = 0             # no diagfile in the table
     ndiag_ncheck        = 0             # no diagfile AND no 'CCCma Check' text
     optdeck_pbl         = 0             # optional deck problems
@@ -307,10 +463,6 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
         if head != cwd and not os.path.exists(tail):
             os.symlink(path, tail)
 
-    # -- remove _metadata_ row
-    if '_metadata_' in tab_dat:
-        tab_dat.pop('_metadata_')
-
     # -- if given, limit the table data to variables in cmorvars (that exist in this table),
     #       else consider entire table
     if cmorvars:
@@ -362,6 +514,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
     print("Attempting to convert {} variables from CMOR table {}".format(num_vars_to_convert, cmor_table))
 
     for var, row in convert_rows:
+
         #==================
         # Variable Preamble
         #==================
@@ -441,11 +594,11 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
             attpt_conv  -= 1
             continue
 
-        #-- verify consistency with actual CMIP CMOR tables
+        #-- verify consistency with actual CMOR tables
         try:
-            cc.verify_CMORtab({var : row}, cmor_table)
+            cc.verify_CMORtab({var : row}, cmor_table, project, cmortab_dir=cmortables_dir)
         except cc.CMORtableError as e:
-            log_txt = "CMIP6/CCCma CMOR table mismatch encountered for {} (Priority {})\n".format(var,row['priority'])
+            log_txt = "{}/CCCma CMOR table mismatch encountered for {} (Priority {})\n".format(project,var,row['priority'])
             cmor_tbl_mismatch_vars, cmor_tbl_mismatch = log_err(log_txt, cmor_tbl_mismatch, var, cmor_tbl_mismatch_vars,
                                                                     pycmor_logfile, traceback.format_exc())
             continue
@@ -543,7 +696,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
             var_version = set_var_version( var, cmor_table, expdict[runid], retracted_df, default_version, new_version )
         user_f, setusertab_err = create_user_table(runid, row, conv_realm, model_hash=model_hash,
                                         expdict=expdict, outpath=outpath, version=var_version,
-                                        production=production)
+                                        production=production, project=project, CV_dir=CV_dir, user_f_template=user_f_template)
         pycmor_logfile.write(setusertab_err)
 
         # -- Convert ocean Realms
@@ -560,7 +713,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
                 vardata = xr.open_dataset(file4cmor, decode_times = False)
 
                 # call nemo_to_cmor with args from the variable table
-                successful_conv = nmor.nemo_to_cmor('CMIP6_' + cmor_table + '.json',
+                successful_conv = nmor.nemo_to_cmor('{}_{}.json'.format(project,cmor_table),
                                                      str(var),
                                                      vardata,
                                                      file4cmor,
@@ -569,7 +722,9 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
                                                      row,
                                                      positive='down',
                                                      user_f=user_f,
-                                                     cmor_logfile=cmor_logfile
+                                                     cmor_logfile=cmor_logfile,
+                                                     cmortables_dir=cmortables_dir,
+                                                     project=project,
                                                     )
 
                 cmor_final_filename = cmor.get_final_filename()
@@ -595,30 +750,22 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
         elif conv_realm == 'atmos':
             # call agcm_to_cmor with args from the variable table
             d = {
-               'cmortable'     : 'CMIP6_' + str(cmor_table) + '.json',
+               'cmortable'     : str(cmor_table),
+               'project'       : project,
                'cmorvar'       : str(var),
-               'source_ctabdir': source_vtabdir,
-               'cccunits'      : str(row['units']),
+               'source_vtabdir': source_vtabdir,
                'cccts'         : str(file4cmor),
                'cccvar'        : str(tsvars[0]),
                'cccdiagfile'   : diagfile,
                'chunk'         : str(chunk),
-               'dimensions'    : str(row['dimensions']),
-               'frequency'     : str(row['frequency']),
                'optdeck'       : optdeck,
                'user_f'        : str(user_f),
-               'ccchistory'    : str(row['CCCma optional deck']),
+               'ccchistory'    : str(row['CCCma optional deck']), # ? optdeck is already an input argument
                'ccccomment'    : str(row['CCCma comment']),
                'cmor_logfile'  : cmor_logfile,
-               'production'    : production
+               'production'    : production,
+               'cmortables_dir' : cmortables_dir,
             }
-
-            if True:
-                # should remove this later?
-                # correct info should in the spreadsheet
-                # or, the opt deck determines the units?
-                if optdeck:
-                    if optdeck in ['degctok']: d['cccunits'] = 'K'
 
             amor_queue = multiprocessing.Manager()
             d_return = amor_queue.dict()
@@ -661,7 +808,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
             if test_compliance:
                 # test compliance on outputted file
                 complog     = os.path.join(complogtab_dir,"{}.log".format(var))
-                compstats   = cc.test_compliance(cmor_out_fl,complog)
+                compstats   = cc.test_compliance(cmor_out_fl, complog, cmortab_dir=cmortables_dir)
                 if compstats['PrePARE_errs']['nfiles'] > 0:
                     PrePARE_errs += 1; PrePARE_errs_vars.append(var)
                 if compstats['cfcheck_errs']['nfiles'] > 0:
@@ -715,7 +862,7 @@ def convert_table(runid, cmor_table, vtabdir, chunk, model_hash="Unknown", cmorv
 
     stats   += '\tAttempted conversions:                  \t{attpt_conv}\n'.format(attpt_conv=attpt_conv)
     stats   += '\tErrors:\n'
-    stats   += '\t\tCMIP6/CCCma CMOR table inconsistencies: {cmor_tbl_mismatch}\n'.format(cmor_tbl_mismatch=cmor_tbl_mismatch)
+    stats   += '\t\t{}/CCCma CMOR table inconsistencies: {cmor_tbl_mismatch}\n'.format(project,cmor_tbl_mismatch=cmor_tbl_mismatch)
     stats   += '\t\tCCCma table definition errors:          {cccma_tbl_def_err}\n'.format(cccma_tbl_def_err=cccma_tbl_def_err)
     stats   += '\t\toptional deck pblms:                    {optdeck_pbl}\n'.format(optdeck_pbl=optdeck_pbl)
     stats   += '\t\tnot found:                              {notfound}\n'.format(notfound=notfound)
@@ -947,7 +1094,7 @@ def access_file(fn, logfile=None):
             logfile : str **optional**
                 log file to write error output to. Defaults to ``None``.
     """
-    print "trying to access {}".format(fn)
+    print("trying to access {}".format(fn))
     subprocess.call(['access', fn, fn])
 
     if not os.path.exists(fn):
@@ -957,10 +1104,10 @@ def access_file(fn, logfile=None):
     else:
         return 0
 
-def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_template='cccma_user_input.json', CMIP6_CV_loc='CMIP6_CVs',
-                        expdict=None, outpath='output', version='version', production=False):
+def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_template='cccma_user_input.json', CV_dir=None,
+                        expdict=None, outpath='output', version='version', production=False, project=None):
     """
-        Using the variable table, experiment table, and the CMIP6 source id CV, create custom
+        Using the variable table, experiment table, and the source id CV, create custom
         user table for this variable, using the template provided.
 
         Parameters
@@ -978,9 +1125,8 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
                 default file used as template for the user table (information
                 from exp and var tables will be used to modify some of these
                 values). Defaults to ``cccma_user_input.json``.
-            CMIP6_CV_loc : str **optional**
-                directory where the CMIP6 controlled vocabulary files are stored.
-                Defaults to ``CMIP6_CVs``.
+            CV_dir : str **optional**
+                directory where the controlled vocabulary files are stored.
             expdict : dict **optional**
                 if given, uses the information in this dictionary to set
                 experiment information in user table. Defaults to 
@@ -1016,9 +1162,11 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
     # create dir for user json files
     if not os.path.isdir(usertab_dir): os.makedirs(usertab_dir)
 
+
     # get template data
     with open(user_f_template, 'r') as f:
         user_tab = json.load(f)
+        print('Loaded user table: ' + user_f_template)
 
     # add Disclaimer if production is False
     if not production:
@@ -1026,7 +1174,8 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
         user_tab['DISCLAIMER'] = Disclaimer
 
     # replace with pertinent experiment info
-    source_id_f = os.path.join(CMIP6_CV_loc,"CMIP6_source_id.json")
+    source_id_f = os.path.join(CV_dir,"{project}_source_id.json".format(project=project))
+
     user_tab, setexp_err = set_exp_info(user_tab, runid, realm, model_hash=model_hash, 
                                         expdict=expdict, source_id_f=source_id_f, production=production)
     err_log += setexp_err
@@ -1036,14 +1185,15 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
     pycmor_hsh = subprocess.check_output(['git','rev-parse','HEAD']).strip()
     os.chdir(cwd)
     user_tab['CCCma_pycmor_hash'] = pycmor_hsh
+    print("Setting meta-data CCCma_pycmor_hash to {}".format(pycmor_hsh))
 
     # store out-path and version info
-    if isinstance(outpath, (str, unicode)):
+    if isinstance(outpath, STR_TYPES):
         # Specify output dir where CMOR-ized netcdf files will be placed
         if len(outpath) > 0:
             if not os.path.exists(outpath): os.makedirs(outpath)
             user_tab['outpath'] = outpath
-    if isinstance(version, (str, unicode)):
+    if isinstance(version, STR_TYPES):
         # Specify the final component of the pathname
         if len(version) > 0: user_tab['version'] = version
 
@@ -1055,7 +1205,7 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
     return user_f_output, err_log
 
 def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exptable='cmip6_experiments/cmip6_experiment.txt',
-                    source_id_f="CMIP6_CVs/CMIP6_source_id.json", production=False):
+                    source_id_f=None, production=False):
     """
         Take in an existing user table and replace values with information defined in experiment table
 
@@ -1092,6 +1242,11 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     # get static calendar and ref time from user table
     ref_time = user_tab['#time_axis_origin']
     calendar = user_tab['calendar']
+    parent_ref_time, parent_calendar = ref_time, calendar
+    if 'parent_time_units' in user_tab:
+        parent_ref_time = user_tab['parent_time_units']
+    if 'parent_calendar' in user_tab:
+        parent_calendar = user_tab['parent_calendar']
 
     # define trivial key pairs to be replaced in new user table
     #   keys    : user table keys to be replaced
@@ -1181,14 +1336,14 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
 
     #   -- convert to floats (consistent units/calendar in static user table)
     tmp = conv_str2date(exptbl_brncht_prnt)
-    flt_brncht_prnt = cftime.date2num(tmp,ref_time,calendar)
+    flt_brncht_prnt = cftime.date2num(tmp,parent_ref_time,parent_calendar)
     tmp = conv_str2date(exptbl_brncht_chld)
     flt_brncht_chld = cftime.date2num(tmp,ref_time,calendar)
 
     #   -- set required values in updated user table
     updated_user_tab['branch_time_in_parent']   = flt_brncht_prnt
     updated_user_tab['branch_time_in_child']    = flt_brncht_chld
-    updated_user_tab['parent_time_units']       = ref_time
+    updated_user_tab['parent_time_units']       = parent_ref_time
 
     # model grid information
     #   -- get source id info from pertinent CV file
@@ -1402,47 +1557,63 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
 
 def parse_exptable(exptable):
     """
-        parse the pipe (``|``) delimited experiment table turning it into a nested dictionary
-        where the first key represents the runid.
+        Read experiments table file.
+
+        If input file is in TWiki table format (as a txt file), parse the pipe (``|``) delimited
+        experiment table turning it into a nested dictionary where the first key represents the runid.
 
         Parameters
         ----------
             exptable : str
-                absolute location of the pipe delimieted experiment table
+                absolute location of the experiment table
 
         Returns
         -------
             expdict : dict
-                dictionary of the data contained in exptable
+                dictionary of the data contained in exptable, indexed by runid
     """
-    #--- get experiment table
-    with open(exptable,'r') as f:
-        table = f.readlines()
+    exptable_format = 'twiki table'
+    if os.path.splitext(exptable)[-1] == '.json':
+        exptable_format = 'json'
 
-    #--- parse out column names
-    # skip first and last entries in split list, which are null entries
-    cnames_tmp = table[0].strip().split('|')[1:-1]
-    cnames = [ cname.strip() for cname in cnames_tmp ]
+    if exptable_format == 'twiki table':
+        #--- get experiment table
+        with open(exptable,'r') as f:
+            table = f.readlines()
 
-    #--- create experiment dictionary
-    expdict = {}
-    for row in table[1:]:
-        runid_dict      = {}
-        row_entries_tmp = row.strip().split('|')[1:-1]
-        row_entries     = [ entry.strip() for entry in row_entries_tmp ]
+        #--- parse out column names
+        # skip first and last entries in split list, which are null entries
+        cnames_tmp = table[0].strip().split('|')[1:-1]
+        cnames = [ cname.strip() for cname in cnames_tmp ]
 
-        # if row in empty, skip
-        if not row_entries: continue
+        #--- create experiment dictionary
+        expdict = {}
+        for row in table[1:]:
+            runid_dict      = {}
+            row_entries_tmp = row.strip().split('|')[1:-1]
+            row_entries     = [ entry.strip() for entry in row_entries_tmp ]
 
-        # loop over row entries and create dictionary for desired runid
-        for key,entry in zip(cnames,row_entries):
-            # set runid as dictionary key
-            if key == 'Run ID':
-                runid = entry
-            runid_dict[key] = entry
+            # if row in empty, skip
+            if not row_entries: continue
 
-        # insert into expdict
-        expdict[runid] = runid_dict
+            # loop over row entries and create dictionary for desired runid
+            for key,entry in zip(cnames,row_entries):
+                # set runid as dictionary key
+                if key == 'Run ID':
+                    runid = entry
+                runid_dict[key] = entry
+
+            # insert into expdict
+            expdict[runid] = runid_dict
+
+    elif exptable_format == 'json':
+        # get experiment table in json format, i.e. already in the format of a python dict
+        with open(exptable, 'r') as f:
+            expdict = json.load(f)
+
+    else:
+        raise Exception('Unknown format for experiments table: ' + exptable_format)
+
     return expdict
 
 def conv_str2date(date):
@@ -1595,7 +1766,7 @@ def load_retracted_variables( basefile = None, fnames = None ):
     '''Load information about retracted variables
 
     Parse logfile from the ESGF server (currently made by a cronjob) that keeps track of all the variables which have
-    been retracted by CCCma at CMIP6. A pandas dataframe will be returned from this function which can then be queried
+    been retracted by CCCma. A pandas dataframe will be returned from this function which can then be queried
     later to figure out whether a new version number should be made.
 
     Parameters
@@ -1679,19 +1850,12 @@ def load_retracted_variables( basefile = None, fnames = None ):
 
 def check_version_format(version):
     '''Return True if version string is in the correct format.
-
-    Examples of version strings in the correct format:
-      "v20190306" (for 6 Mar 2019)
-      "v20190429" (for 29 Apr 2019)
-
-    Unlike all other parameters that make up dataset names, the version string
-    is not part of the CMIP6 controlled vocabulary. Hence there's nothing in
-    the data conversion pipeline to stop a version string being "this_version"
-    or whatever. But CMIP6 guidance requests that version be a string of the
-    form "v" followed by the date given as YYYYMMDD. This is why a check on the
-    version string format is useful when running pycmor in production mode.
+    The version string is not part of the CMIP6 controlled vocabulary and can be an arbitrary string.
+    However CMIP6 requests it have the form "vYYYYMMDD". For example:
+      "v20190306" (6 Mar 2019)
+      "v20190429" (29 Apr 2019)
     '''
-    if not isinstance(version, (str, unicode)):
+    if not isinstance(version, STR_TYPES):
         raise Exception('version should be a string')
     if not ( len(version) == 9 and version.startswith('v') and version.count('v') == 1 ):
         raise Exception('version={} has incorrect format. Example of correct format: version="v20190429"'.format(version))
