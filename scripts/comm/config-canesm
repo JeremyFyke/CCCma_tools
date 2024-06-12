@@ -1007,6 +1007,35 @@ function create_data_dirs(){
     fi
 }
 
+function check_runmode_status(){
+    # Check to see if the status is validated, and output warnings/
+    #   prompt for confirmation if not
+    local _runmode=$1
+    local _status=$2
+    local _validated_status="validated"
+    local _testing_status="development"
+    local _user_response
+    if [[ ${_status} != ${_validated_status} ]]; then
+        >&2 echo "Warning! You have selected an unverified runmode --> ${_runmode} <--"
+        >&2 echo "  For scientific application, the runmode should be validated by the relevant"
+        >&2 echo "  scientists!"
+        if [[ ${_status} != ${_testing_status} ]]; then
+            # allow testing status to continue for streamlined setup for development tests (i.e. ensembles)
+            >&2 echo ""
+            >&2 echo "Testing status --> ${_testing_status} <-- detected, configuration can will continue!"
+        else
+            while true; do
+                read -r -p "Do you wish to continue? [yY/nN] " _user_response
+                case ${_user_response} in
+                    [yY]) break ;;
+                    [nN]) >&2 echo ".. halting.. "; exit 1 ;;
+                esac
+            done
+        fi
+    fi
+    return 0
+}
+
 function parse_arguments(){
     local var val arg opt
 
@@ -1060,6 +1089,9 @@ source ${shell_params_file}
 
 # get many useful shell functions
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
+
+# check the current runmode's status
+check_runmode_status $runmode $runmode_status
 
 #~~~~~~~~~~~~~~~~~~~~~~~
 # Setup config directory
