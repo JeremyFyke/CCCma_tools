@@ -1271,4 +1271,9 @@ if [[ $SEQUENCER == "maestro" ]]; then
     config-maestro ${SEQ_EXP_HOME} ${WRK_DIR}/config
 fi
 
+# if desired, setup conversion tables for cmorization
+if (( with_netcdf_conv == 1 )); then
+    pop_nc_tables config=${WRK_DIR}/config/canesm-shell-params.sh srcdir=$CCRNSRC
+fi
+
 echo "Config directory created!"
