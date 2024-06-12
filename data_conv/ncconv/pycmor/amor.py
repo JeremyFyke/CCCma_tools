@@ -162,6 +162,9 @@ D_MODEL[model]['resolution'].update({
     'horizontal res'  : 'GEM_1x1_global',
 })
 
+model = 'CanESM6'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
+
 del model
 ###############################################################################
 # Stuff for error logging
