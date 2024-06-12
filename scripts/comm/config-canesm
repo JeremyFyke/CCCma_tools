@@ -112,37 +112,6 @@ function get_canesm_config_params(){
     done
 }
 
-function set_model_variant_settings() {
-    # Set downstream namelist settings for specific model versions/variants
-    case $model_version in
-        5.1)
-            case $model_variant in
-                p1)
-                    : # no additional changes on p1
-                ;;
-                p2)
-                    # Set adjustable canam_settings parameters
-                    ap_uicefac=5688.50406908683
-                    ap_facaut=0.235539137374664
-                    ap_facacc=5.3874285434851
-                    ap_scale_scmbf=0.0493452198378049
-                    ap_weight=0.816532120966597
-                    ap_drngat=0.174833656809892
-                    ap_alf=3970187.0502
-                    ap_taus1=2332.2139267756
-                    ap_ct=0.00115458389456105
-                ;;
-                *)
-                    bail "Invalid model version/variant combo! --> ${model_version}-${model_variant} <-- "
-                ;;
-            esac
-            ;;
-        *)
-            bail "Invalid model version! --> ${model_version} <-- "
-        ;;
-  esac
-}
-
 function determine_modl_dat_to_extract(){
     local modl_dat_to_extract
     case $runmode in
@@ -1105,6 +1074,7 @@ mv ${call_dir}/${shell_params_file} .
 # get environment/compilation files
 get_platform_config $CANESM_SRC_ROOT $PLATFORM $COMPILER
 
+
 # get base file defaults
 cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/model_run_basefile_defaults.cfg .
 cp ${CANESM_SRC_ROOT}/CONFIG/COMMON/basefile_defaults/*.cfg .
@@ -1119,7 +1089,6 @@ set_simulation_time_vars run_start_time=$run_start_time run_stop_time=$run_stop_
 ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/cppdefs cppdefs
 
 # get and configure namelists
-[[ "$CONFIG" == "ESM" ]] && set_model_variant_settings # apply model variant settings for coupled runs (i.e. p1/p2)
 namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
 mkdir -p namelists
 pushd namelists >> /dev/null
