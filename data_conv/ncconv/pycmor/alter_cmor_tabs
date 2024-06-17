@@ -476,7 +476,7 @@ if __name__ == "__main__":
     set_license_req_parser.add_argument("--CV", metavar="CV_FILE", type=str, dest="cv_file", 
                                 default="projects/CMIP6/cmor-tables/CMIP6_CV.json",
                                 help=("File containing the controlled vocabulary. ")+
-                                     ("projects/CMIP6/cmor-tables/CMIP6_CV.json"))
+                                     ("defaults to projects/CMIP6/cmor-tables/CMIP6_CV.json"))
 
     #=================
     # ingest arguments
