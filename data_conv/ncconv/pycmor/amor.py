@@ -161,10 +161,10 @@ D_MODEL[model]['resolution'].update({
     'nlat'          : 180,    # no. of latitudes
     'horizontal res'  : 'GEM_1x1_global',
 })
+del model
 
 model = 'CanESM6'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
-
 del model
 ###############################################################################
 # Stuff for error logging
@@ -976,22 +976,21 @@ def load_ccc(
     # is created in table_utils before amor is called. It is NOT the default user
     # table template file in the project dir.
     model = d_user_f['source_id'] # e.g. 'CanESM5'
-
     if not production:
-        # A non-official run can have a source_id like CanESM5-${runid}.
-        # Assume that the model characteristics are those of CanESM5
-        # (or CanESM5-CanOE, although this doesn't matter since for the
-        # AGCM CanESM5-CanOE is the same as CanESM5).
-        if model.startswith('CanESM5-CanOE-'):
-            model = 'CanESM5-CanOE'
-        elif model.startswith('CanESM5-1'):
-            model = 'CanESM5-1'
-        elif model.startswith('CanESM5-2'):
-            model = 'CanESM5-2'
-        else:
-            model = 'CanESM5'
-        msg( 'For non-official run, assuming model = ' + model )
-    assert model in D_MODEL, 'Unknown model: ' + model
+        # A non-official run can have a source_id like ${supported_source_id}-${runid}.
+        # Examples:
+        #   model = 'CanESM5'
+        #   model = 'CanESM5-v5.0-pi-glo-spread-01'
+        # Here we assume that the model characteristics are those of the model name
+        # found at the start of the source_id.
+        if 'CCCma_runid' in d_user_f:
+            runid = d_user_f['CCCma_runid']
+            if model.endswith(runid):
+                model = model.replace("-{}".format(runid),"")
+            del runid
+
+    # At this point, the model name must correspond to a supported model.
+    assert model in D_MODEL, 'Model is not yet supported in amor.py: ' + model
 
     d_levs_req2out = D_MODEL[model]['resolution']['d_levs_req2out']
     # d_levs_req2out maps from requested levels to levels used in the output.
