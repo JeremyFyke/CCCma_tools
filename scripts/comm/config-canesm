@@ -1020,7 +1020,7 @@ function check_runmode_status(){
         >&2 echo "  runmodes should be validated prior to being used for scientific application!"
         if [[ ${_status} == ${_testing_status} ]]; then
             # allow testing status to continue for streamlined setup for development tests (i.e. ensembles)
-            >&2 echo "Testing status --> ${_testing_status} <-- detected, configuration can will continue!"
+            >&2 echo "Testing status --> ${_testing_status} <-- detected, configuration will continue!"
             >&2 echo ""
         else
             while true; do
