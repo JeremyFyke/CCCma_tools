@@ -238,7 +238,7 @@ def date_print(d, return_str=False):
     if return_str:
         return w
     else:
-        print w
+        print(w)
 
 def date2time(d, d_ref, calendar, t_units='days'):
     '''
@@ -314,11 +314,6 @@ def date2time(d, d_ref, calendar, t_units='days'):
     else:
     
         dpmy, years, months = get_dpmy(d_ref['year'], d_tar['year'], calendar)
-
-        if not True:
-            print dpmy
-            print years
-            print months
         
         dpmy   = dpmy.flatten()
         years  = years.flatten()
@@ -344,12 +339,12 @@ def date2time(d, d_ref, calendar, t_units='days'):
         t_day = lt[0] - lt[1] # time (in days) elapsed since the reference date
         
         
-    if not True:
-        print
-        print '    calendar:', calendar
-        print '    ref date:', date_print(d_ref, return_str=True)
-        print ' target date:', date_print(d_tar, return_str=True)
-        print 'elapsed time:', t_day
+    # if not True:
+    #     print
+    #     print '    calendar:', calendar
+    #     print '    ref date:', date_print(d_ref, return_str=True)
+    #     print ' target date:', date_print(d_tar, return_str=True)
+    #     print 'elapsed time:', t_day
 
     if      t_units in ['days', 'd']: 
         return t_day
@@ -431,10 +426,10 @@ def time2date(t, d_ref, calendar, t_units='days'):
 
         dpmy, years, months = get_dpmy(d_ref['year'], d_ref['year'] + y1, calendar)
         
-        if not True:
-            print dpmy
-            print years
-            print months
+        # if not True:
+        #     print dpmy
+        #     print years
+        #     print months
 
         
         dpmy   = dpmy.flatten()
@@ -475,12 +470,12 @@ def time2date(t, d_ref, calendar, t_units='days'):
             d_tar['second']     = ts
 
 
-    if not True:
-        print
-        print '    calendar:', calendar
-        print 'elapsed time:', t_day
-        print '    ref date:', date_print(d_ref, return_str=True)
-        print ' target date:', date_print(d_tar, return_str=True)
+    # if not True:
+    #     print
+    #     print '    calendar:', calendar
+    #     print 'elapsed time:', t_day
+    #     print '    ref date:', date_print(d_ref, return_str=True)
+    #     print ' target date:', date_print(d_tar, return_str=True)
         
     date_check(d_tar)
    

@@ -90,17 +90,10 @@ fi
 #   - note that the callcp script requires user modification so its always copied in
 cp $NCCONV_DIR/pycmor/callcp.sh . 
 if [[ $copy_files == "yes" ]]; then
-    cp -r $NCCONV_DIR/cmor_tools/CMIP6_CVs .
-    cp -r $NCCONV_DIR/cmor_tools/cmip6-cmor-tables .
-    cp $NCCONV_DIR/tables/cccma_user_input.json .
+    cp -r $NCCONV_DIR/projects .
 else
-    ln -s $NCCONV_DIR/cmor_tools/CMIP6_CVs/ .
-    ln -s $NCCONV_DIR/cmor_tools/cmip6-cmor-tables/ .
-    ln -s $NCCONV_DIR/tables/cccma_user_input.json .
+    ln -s $NCCONV_DIR/projects/ .
 fi
-
-# set version component of output file path
-python $NCCONV_DIR/pycmor/set_dataset_version.py
 
 # clone in experiment table (most up-to-date master branch) and store hash in variable
 git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch

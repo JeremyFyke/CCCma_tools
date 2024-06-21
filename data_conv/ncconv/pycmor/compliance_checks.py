@@ -30,9 +30,9 @@ class CMORtableError(Exception):
     """
     pass
 
-def verify_CMORtab(tab_dat, CMOR_table, cmip6_cmortab_dir='cmip6-cmor-tables/Tables', full_check=False):
+def verify_CMORtab(tab_dat, CMOR_table, project, cmortab_dir='cmip6-cmor-tables/Tables', full_check=False):
     """
-        Take in dictionary and compare to information in "true" CMIP CMOR tables, checking for 
+        Take in dictionary and compare to information in "true" CMOR tables, checking for 
         consistency and throwing an exception if not. By default, it just checks that the 
         variables in 'tab_dat' are contained in the true CMOR tables, but if full_check is 
         set to true, it checks that all fields for each variable found in the true tables
@@ -41,35 +41,36 @@ def verify_CMORtab(tab_dat, CMOR_table, cmip6_cmortab_dir='cmip6-cmor-tables/Tab
         Inputs: 
             tab_dat             (dict)  : dictionary containing data to be verified
             CMOR_table          (str)   : name of CMOR table to check (ex: Omon)
-            cmip6_cmortab_dir   (str)   : directory containing the true CMOR tables
+            project             (str)   : name of project to which CMOR tables belong (e.g. "CMIP6")
+            cmortab_dir         (str)   : directory containing the true CMOR tables
             full_check          (bool)  : set to true for comprehensive check of variable fields
                                             Note: at the moment, setting this to True halts ALL conversions, due to
                                                     mismatches in 'positive', 'ok_min_mean_abs', and 'comment'
     """
     
     # get true table values
-    cmipCMOR_tab        = tu.get_vartab(cmip6_cmortab_dir,CMOR_table) 
-    cmipCMOR_tab_dat    = cmipCMOR_tab['variable_entry']
+    true_CMOR_tab        = tu.get_vartab(cmortab_dir,CMOR_table,project,filename_template='{project}_{table}')
+    true_CMOR_tab_dat    = true_CMOR_tab['variable_entry']
 
-    # loop through tab_dat and compare values against cmipCMOR_tab_dat
+    # loop through tab_dat and compare values against true_CMOR_tab_dat
     for var,row in tab_dat.iteritems():
         assert var == row['CMOR Name']
 
         # get "true" variable data
         try:
-            cmipCMOR_tab_var = cmipCMOR_tab_dat[var]
+            true_CMOR_tab_var = true_CMOR_tab_dat[var]
         except KeyError as e:
-            raise CMORtableError("{} not found in CMIP6 CMOR table {}!".format(var,CMOR_table))
+            raise CMORtableError("{} not found in {} CMOR table {}!".format(var,project,CMOR_table))
 
         # if desired check that all fields match
         if full_check:
-            for key,cmipCMOR_val in cmipCMOR_tab_var.iteritems():
+            for key,true_CMOR_val in true_CMOR_tab_var.iteritems():
                 try:
-                    if not row[key] == cmipCMOR_val:
-                        err_txt = "{}: CCCma attribute {} does not match the value in the CMIP6 {} table!".format(var,key,CMOR_table)
+                    if not row[key] == true_CMOR_val:
+                        err_txt = "{}: CCCma attribute {} does not match the value in the {} {} table!".format(var,key,project,CMOR_table)
                         raise CMORtableError(err_txt)
                 except KeyError as e:
-                    err_txt = "{}: CMIP6 attribute {} not found in CCCma {} table!".format(var,key,CMOR_table) 
+                    err_txt = "{}: {} attribute {} not found in CCCma {} table!".format(var,project,key,CMOR_table) 
                     raise CMORtableError(err_txt)
 
 def parse_PrePARE(output):
@@ -148,7 +149,7 @@ def parse_cfcheck(output):
     stats['Information_msgs']   = num_inf_msg
     return stats
 
-def test_compliance(fls, log_f, cmip6_cmor_tables_pth='cmip6-cmor-tables/Tables'):
+def test_compliance(fls, log_f, cmortab_dir='cmip6-cmor-tables/Tables'):
     """
         Run the given list of files through the (at the moment, predicted) 'compliance pipeline',
         and confirm if it is publishable or not.
@@ -165,7 +166,7 @@ def test_compliance(fls, log_f, cmip6_cmor_tables_pth='cmip6-cmor-tables/Tables'
         Inputs: 
             fls                     (str/list of str)   : list of files to check
             log_f                   (str)               : file to store the output
-            cmip6_cmor_tables_pth   (str)               : location of the TRUE cmor tables
+            cmortab_dir             (str)               : location of the TRUE cmor tables
     """
     # define static strings
     file_seperator  = "\n***************************************************************************\n"
@@ -191,7 +192,7 @@ def test_compliance(fls, log_f, cmip6_cmor_tables_pth='cmip6-cmor-tables/Tables'
 
     for fl in fls:
         # PrePARE
-        cmd = ['PrePARE', '--table-path', cmip6_cmor_tables_pth, fl]
+        cmd = ['PrePARE', '--table-path', cmortab_dir, fl]
         PrePARE_proc = subprocess.Popen(cmd, stdin=PIPE, stdout=PIPE, stderr=PIPE)
         (PrePARE_stdout,PrePARE_stderr) = PrePARE_proc.communicate()
         PrePARE_rc                      = PrePARE_proc.returncode
@@ -269,8 +270,8 @@ if __name__ == '__main__':
     #-- optional arguments
     parser.add_argument("--logfile", metavar="LOGFILE", default='compliance.log', 
                         help="name of log file to store PrePARE and cfcheck output. Defaults to 'compliance.log'")
-    parser.add_argument("--table_path", metavar="PATH2_CMIPCMOR_TABLES", default='cmip6-cmor-tables/Tables',
-                        help="path to cmip cmor tables. Defaults to 'cmip6-cmor-tables/Tables'")
+    parser.add_argument("--table_path", metavar="PATH2_CMOR_TABLES", default='cmip6-cmor-tables/Tables',
+                        help="path to cmor tables. Defaults to 'cmip6-cmor-tables/Tables'")
     parser.add_argument("--list_wrns", action="store_true", default=False,
                         help="make compliance_checks.py output the list of files causing cfcheck warnings")
     parser.add_argument("--list_errs", action="store_true", default=False,

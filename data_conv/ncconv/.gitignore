@@ -5,3 +5,4 @@
 wrk*/
 netcdfconv*/
 bin/pycmor/.dataset_version
+_build

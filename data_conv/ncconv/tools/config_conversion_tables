@@ -1,0 +1,217 @@
+#!/bin/bash
+set -e
+function usage(){
+    echo "$(basename $0): [ -a EXTRA_JSON_FILES_TO_ADD ] [ -l LICENSE_PATT ] ncconv_dir=NCCONV_DIR dest_dir=DEST_DIR"
+    echo "                  runid=RUNID conv_project=CONV_PROJECT source_id=SOURCE_ID exp_id=EXPERIMENT_ID"
+    echo "                  activity_id=ACTIVITY_ID [subexp_id=SUBEXPERIMENT_ID]"
+    echo ""
+    echo "  Configure the cmorization conversion tables, which define the variable conversions and the allowed"
+    echo "      values for things like experiment_id, source_id, etc. And make sure that the desired metadata"
+    echo "      is included controlled vocabularies."
+    echo ""
+    echo "  Flags:"
+    echo "      -a EXTRA_JSON_FILES_TO_ADD: (optional) before checking the CVs, expand them with them json files contained"
+    echo "                                          at EXTRA_JSON_FILES_TO_ADD"
+    echo "      -l LICENSE_PATT:            (optional) override the user license requirements with the specified REGEX pattern."
+    echo "                                          This pattern will be compared against the user specified license at"
+    echo "                                          conversion time, by CMOR."
+    echo ""
+    echo "  Arguments:"
+    echo "      ncconv_dir:     directory containing the netcdf conversion repo"
+    echo "      dest_dir:       directory where to store the run specific conversion tables"
+    echo "      conv_project:   defines what project the conversion will use (i.e. CMIP6 or SNAPSI)"
+    echo "      runid:          unique runid for this run"
+    echo "      source_id:      the model source id for this run (i.e. CanESM5-1)"
+    echo "      exp_id:         the experiment for the run (i.e. historical)"
+    echo "      activity_id:    the acitivity id for the run (i.e. CMIP)"
+    echo "      subexp_id:      (optional) if applicable, the sub-experiment id for the run"
+    echo ""
+    return 0
+}
+
+function parse_args(){
+    local flag arg var val
+
+    # set defaults
+    add_extra_json_files=0      # by default we don't add anything to the CVs/variable tables
+    override_license_reqs=0     # by default the license reqs specified by the conversion project should be respected
+
+    # Parse flags
+    while getopts a:l:h flag; do
+        case $flag in
+            a) path2extra_json_files="$OPTARG"; add_extra_json_files=1 ;;
+            l) license_patt="$OPTARG"; override_license_reqs=1 ;;
+            h) usage; exit 0 ;;
+        esac
+    done
+    shift $(( OPTIND - 1 ))
+
+    # Parse Arguments
+    required_args="ncconv_dir dest_dir conv_project runid source_id exp_id activity_id subexp_id"
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                     ncconv_dir) ncconv_dir=$val ;;
+                       dest_dir) dest_dir=$val ;;
+                   conv_project) conv_project=$val ;;
+                          runid) runid=$val ;;
+                      source_id) source_id=$val ;;
+                         exp_id) exp_id=$val ;;
+                    activity_id) activity_id=$val ;;
+                      subexp_id) subexp_id=$val ;;
+                              *) >&2 echo "Invalid command line arg --> $arg <--"; exit 1 ;;
+                esac ;;
+              *) >&2 echo "Invalid command line arg --> $arg <--"; exit 1 ;;
+        esac
+    done
+
+    # make sure we got the required arguments
+    all_required_vars_present=1
+    for var in $required_args; do
+        if [[ -z ${!var} ]]; then
+            all_required_vars_present=0
+            >&2 echo "$(basename $0): $var must be given at the command line!"
+        fi
+    done
+    if (( all_required_vars_present == 0 )); then
+        usage
+        exit 1
+    fi
+    return 0
+}
+
+function set_env(){
+    export PATH=${PATH}:${ncconv_dir}/pycmor # get table checking/modifying tools
+    return 0
+}
+
+function get_tables(){
+    # Get conversion tables from version control
+    #   so they can be potentially modified for this run/conversion
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    src_dir=${ncconv_dir}/projects/${conv_project}
+    conv_dir=${dest_dir}/${conv_project}
+    mkdir -p $conv_dir
+    cp -r ${src_dir} ${dest_dir}
+}
+
+function add_to_tables(){
+    # Using the files under path2extra_json_files, add to
+    #   the run/conversion specific conversion tables
+    #
+    #   Current assumptions:
+    #       - we only ever modify these tables projects that
+    #           don't require strict adherance (i.e. this would not be used in CMIP* production run)
+    #           As such:
+    #               - we always propogate the current activity_id for all experiments
+    #
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    file_prefix="cccma_" # currently we assume this static prefix.. but this could be mod'd in the future
+    conv_cmor_table_dir=${conv_dir}/cmor-tables
+    conv_variable_table_dir=${conv_dir}/cccma-tables
+    conv_main_cv_file=${conv_cmor_table_dir}/${conv_project}_CV.json
+
+    if [[ ! -d "${path2extra_json_files}" ]]; then
+        >&2 echo "$path2extra_json_files doesnt exist!"
+        exit 1
+    fi
+
+    # define paths to the supplemental json files
+    extra_var_file="${path2extra_json_files}/${file_prefix}vars.json"
+    extra_activity_id_file="${path2extra_json_files}/${file_prefix}activity_ids.json"
+    extra_source_id_file="${path2extra_json_files}/${file_prefix}source_ids.json"
+    extra_exp_id_file="${path2extra_json_files}/${file_prefix}experiment_ids.json"
+    extra_subexp_id_file="${path2extra_json_files}/${file_prefix}sub_experiment_ids.json"
+    extra_institution_id_file="${path2extra_json_files}/${file_prefix}institution_ids.json"
+
+    # define true source id, as some runs will have the runid stored in the source id
+    #   This "true" source id defines the variable tables to use and is used throughout the CV files
+    vartab_source_id=${source_id%-${runid}}
+
+    # add new variables
+    if [[ -e $extra_var_file ]]; then
+        alter_cmor_tabs add2vartabs $extra_var_file $vartab_source_id -c $conv_variable_table_dir -C $conv_cmor_table_dir
+    fi
+
+    # add new activity ids
+    if [[ -e $extra_activity_id_file ]]; then
+        alter_cmor_tabs add2cv --act $extra_activity_id_file --CV $conv_main_cv_file
+    fi
+
+    # add new source ids
+    if [[ -e $extra_source_id_file ]]; then
+        alter_cmor_tabs add2cv --src $extra_source_id_file --CV $conv_main_cv_file
+    fi
+
+    # add new experiment ids
+    if [[ -e $extra_exp_id_file ]]; then
+        alter_cmor_tabs add2cv --exp $extra_exp_id_file --CV $conv_main_cv_file
+    fi
+
+    # add new subexperiment ids
+    if [[ -e $extra_subexp_id_file ]]; then
+        alter_cmor_tabs add2cv --subexp $extra_subexp_id_file --CV $conv_main_cv_file
+    fi
+
+    if [[ -e $extra_institution_id_file ]]; then
+        alter_cmor_tabs add2cv --institution $extra_institution_id_file --CV $conv_main_cv_file
+    fi
+
+    # propogate the current activity id to all experiment ids
+    alter_cmor_tabs prop_actv_ID --CV $conv_main_cv_file $activity_id
+
+    # copy the source id entry if source id = a valid source id with a runid attached
+    if [[ "$vartab_source_id" != "$source_id" ]]; then
+        check_CVs -q --src $vartab_source_id --CV $conv_main_cv_file && alter_cmor_tabs cpCVent -s $source_id $vartab_source_id --CV $conv_main_cv_file
+    fi
+    return 0
+}
+
+function check_tables(){
+    # Check the main conversion CV file for inclusion of the desired meta data
+    #   erroring out if there is missing meta data.
+    source_id_present=1
+    experiment_id_present=1
+    subexperiment_id_present=1
+    activity_id_present=1
+
+    check_CVs -q --src $source_id --CV $conv_main_cv_file       || source_id_present=0
+    check_CVs -q --exp $exp_id --CV $conv_main_cv_file          || experiment_id_present=0
+    check_CVs -q --subexp $subexp_id --CV $conv_main_cv_file    || subexperiment_id_present=0
+    check_CVs -q --act $activity_id --CV $conv_main_cv_file     || activity_id_present=0
+    if (( source_id_present != 1 )) || (( activity_id_present != 1 )) ||
+       (( experiment_id_present != 1 )) || (( subexperiment_id_present != 1 )); then
+
+        >&2 echo "$(basename $0): Conversion meta data not contained in $conv_main_cv_file!"
+        >&2 echo "  Missing fields:"
+        (( source_id_present == 0 ))        && >&2 echo "       source_id = $source_id"
+        (( experiment_id_present == 0 ))    && >&2 echo "       experiment_id = $exp_id"
+        (( subexperiment_id_present == 0 )) && >&2 echo "       subexperiment_id = $subexp_id"
+        (( activity_id_present == 0 ))      && >&2 echo "       activity_id = $activity_id"
+        >&2 echo "  Update meta data to allow for netcdf conversion"
+
+        exit 1
+    fi
+    return 0
+}
+
+function override_license_reqs(){
+    alter_cmor_tabs set_license_req $license_patt --CV $conv_main_cv_file
+}
+
+#~~~~~~~~~~~~~~~~~
+#   Main Program
+#~~~~~~~~~~~~~~~~~
+parse_args $@
+set_env
+get_tables
+if (( add_extra_json_files == 1 )); then
+    add_to_tables
+fi
+if (( override_license_reqs == 1 )); then
+    override_license_reqs
+fi
+check_tables
