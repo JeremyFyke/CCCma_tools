@@ -391,52 +391,50 @@ function update_gem_counters(){
     #
     #   TODO: get a review of this by AGCM folks to make sure we're updating what is needed
     #   TODO: determine what Fcst_end_S and Fcst_spinphy_S is
+    #   TODO: get more clear information on laststep_m1 / prefinal_output_step_offset
 
     # values that get updated
     local Step_runstrt_S
     local Fcst_end_S
     local Fcst_spinphy_S # may not be necessary
-    local Step_dt
 
     # input params
     local start_date
     local stop_date
-    local gem_timestep
     local namelist_file
+    local output_settings_file
 
     # worker vars
     local var val arg
     local num_days
+    local num_hours
+    local num_hours_for_prefinal_output_step
     for arg in "$@"; do
         case $arg in
             *=*)
                 var=$(echo $arg | awk -F\= '{printf "%s",$1}')
                 val=$(echo $arg | awk -F\= '{printf "%s",$2}')
                 case $var in
-                         start_date) start_date="$val";;        # YYYY-MM-DD
-                          stop_date) stop_date="$val";;         # YYYY-MM-DD
-                       gem_timestep) gem_timestep="$val" ;;     # seconds
-                      namelist_file) namelist_file="$val" ;;    # absolute path to namelist file
-                                  *) bail "Invalid command line arg --> $arg <--" ;;
+                                start_date) start_date="$val";;                     # YYYY-MM-DD
+                                 stop_date) stop_date="$val";;                      # YYYY-MM-DD
+                             namelist_file) namelist_file="$val" ;;                 # absolute path to namelist file
+                      output_settings_file) output_settings_file="$val" ;;          # absolute path to output settings file
+               prefinal_output_step_offset) prefinal_output_step_offset="$val" ;;   # the hour offset desired for LAST_OUTPUT_STEP_NUM-1
+                                         *) bail "Invalid command line arg --> $arg <--" ;;
                 esac ;;
               *) bail "Invalid command line arg --> $arg <--" ;;
         esac
     done
 
     # check required vars
-    is_defined $start_date      || bail "start_date variable is empty!"
-    is_defined $stop_date       || bail "stop_date variable is empty!"
-    is_defined $gem_timestep    || bail "gem_timestep variable is empty!"
-    is_defined $namelist_file   || bail "namelist_file variable is empty!"
+    is_defined $start_date              || bail "start_date variable is empty!"
+    is_defined $stop_date               || bail "stop_date variable is empty!"
+    is_defined $namelist_file           || bail "namelist_file variable is empty!"
+    is_defined $output_settings_file    || bail "output_settings_file is empty"
 
-    # set the time-step
-    if ! [[ $gem_timestep =~ ^[1-9]+[0-9]*$ ]]; then
-        bail "gem_timestep must be an integer with no leading zeros (in seconds)!"
-    fi
-    Step_dt="${gem_timestep}.0"
-
-    # determine how many days we're running
+    # determine how many days/hours we're running
     num_days=$(days_between $start_date $stop_date)
+    num_hours=$(( num_days * 24 ))
     Fcst_end_S="${num_days}d"
     Fcst_spinphy_S="${num_days}d"
 
@@ -444,7 +442,14 @@ function update_gem_counters(){
     Step_runstrt_S="${start_date//-/}.000000"
 
     # replace in namelist file
-    mod_nl $namelist_file _char_Fcst_end_S _char_Fcst_spinphy_S _char_Step_runstrt_S Step_dt
+    mod_nl $namelist_file _char_Fcst_end_S _char_Fcst_spinphy_S _char_Step_runstrt_S
+
+    # replace in the output settings file
+    sed -i 's/laststep/'"${num_hours}"'/g' $output_settings_file
+    if is_defined $prefinal_output_step_offset; then
+        num_hours_for_prefinal_output_step=$(( num_hours - prefinal_output_step_offset ))
+        sed -i 's/laststep_m1/'"${num_hours_for_prefinal_output_step}"'/g' $output_settings_file
+    fi
 }
 
 function update_nemo_counters(){
