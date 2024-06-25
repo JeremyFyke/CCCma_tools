@@ -402,6 +402,93 @@ function config_agcm_output_settings(){
     return 0
 }
 
+function config_agcm_model_settings(){
+    # Configure GEM's namelist with configuration settings
+    #
+    #   NOTE:
+    #       - given this predates the new config system (imsi), we are
+    #           trying out rpy.nml_set. We could potentially switch to mod_nl
+    #           but neither tools are great.
+    #       - we only set params if they exist - defaults should be applied in the stored versions
+    #           of the file
+    local _nl_file="model_settings.nml"
+    [[ -z $delt ]]                  || rpy.nml_set -f ${_nl_file} step/Step_dt=${delt}
+    [[ -z $cplocn_l ]]              || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/cplocn_l=${cplocn_l}
+    [[ -z $icsw ]]                  || rpy.nml_set -f ${_nl_file} freq_cfgs/icsw=${icsw}
+    [[ -z $iclw ]]                  || rpy.nml_set -f ${_nl_file} freq_cfgs/iclw=${iclw}
+    [[ -z $israd ]]                 || rpy.nml_set -f ${_nl_file} freq_cfgs/israd=${israd}
+    [[ -z $isbeg ]]                 || rpy.nml_set -f ${_nl_file} freq_cfgs/isbeg=${isbeg}
+    [[ -z $ishf ]]                  || rpy.nml_set -f ${_nl_file} freq_cfgs/ishf=${ishf}
+    [[ -z $use_gem ]]               || rpy.nml_set -f ${_nl_file} phys_options/use_gem=${use_gem}
+    [[ -z $with_solvar ]]           || rpy.nml_set -f ${_nl_file} phys_options/with_solvar=${with_solvar}
+    [[ -z $canam_mach ]]            || rpy.nml_set -f ${_nl_file} diag_switches/canam_mach=${canam_mach_l}
+    [[ -z $pam ]]                   || rpy.nml_set -f ${_nl_file} phys_options/pam=${pam}
+    [[ -z $pla ]]                   || rpy.nml_set -f ${_nl_file} phys_options/pla=${pla}
+    [[ -z $xtrapla1 ]]              || rpy.nml_set -f ${_nl_file} diag_switches/xtrapla1=${xtrapla1}
+    [[ -z $xtrapla2 ]]              || rpy.nml_set -f ${_nl_file} diag_switches/xtrapla2=${xtrapla2}
+    [[ -z $relax_lake ]]            || rpy.nml_set -f ${_nl_file} phys_options/relax_lake=${relax_lake}
+    [[ -z $lake_ref_year ]]         || rpy.nml_set -f ${_nl_file} relax_cslm_param/lake_ref_year=${lake_ref_year}
+    [[ -z $lake_param ]]            || rpy.nml_set -f ${_nl_file} relax_cslm_param/lake_param=${lake_param}
+    [[ -z $lndcvrmod ]]             || rpy.nml_set -f ${_nl_file} ctem_params/lndcvrmod=${lndcvrmod}
+    [[ -z $em_aerosol_scn_mode ]]   || rpy.nml_set -f ${_nl_file} em_scenario_cfgs/em_aerosol_scn_mode=${em_aerosol_scn_mode}
+    [[ -z $em_co2_scn_mode ]]       || rpy.nml_set -f ${_nl_file} em_scenario_cfgs/em_co2_scn_mode=${em_co2_scn_mode}
+    [[ -z $conc_ozone_scn_mode ]]   || rpy.nml_set -f ${_nl_file} em_scenario_cfgs/conc_ozone_scn_mode=${conc_ozone_scn_mode}
+    [[ -z $ghg_ch4_scn_mode ]]      || rpy.nml_set -f ${_nl_file} em_scenario_cfgs/ghg_ch4_scn_mode=${ghg_ch4_scn_mode}
+    [[ -z $ghg_co2_scn_mode ]]      || rpy.nml_set -f ${_nl_file} em_scenario_cfgs/ghg_co2_scn_mode=${ghg_co2_scn_mode}
+    [[ -z $ghg_n2o_scn_mode ]]      || rpy.nml_set -f ${_nl_file} em_scenario_cfgs/ghg_n2o_scn_mode=${ghg_n2o_scn_mode}
+    [[ -z $ghg_f11_scn_mode ]]      || rpy.nml_set -f ${_nl_file} em_scenario_cfgs/ghg_f11_scn_mode=${ghg_f11_scn_mode}
+    [[ -z $ghg_f12_scn_mode ]]      || rpy.nml_set -f ${_nl_file} em_scenario_cfgs/ghg_f12_scn_mode=${ghg_f12_scn_mode}
+    [[ -z $vtau_scn_mode ]]         || rpy.nml_set -f ${_nl_file} em_scenario_cfgs/vtau_scn_mode=${vtau_scn_mode}
+    [[ -z $vtaufile_type ]]         || rpy.nml_set -f ${_nl_file} em_scenario_cfgs/vtaufile_type=${vtaufile_type}
+    [[ -z $tr_monot ]]              || rpy.nml_set -f ${_nl_file} tracer_config/tr_monot=\'"${tr_monot}"\'
+    [[ -z $tr_massc ]]              || rpy.nml_set -f ${_nl_file} tracer_config/tr_massc=\'"${tr_massc}"\'
+    [[ -z $tr_hzd ]]                || rpy.nml_set -f ${_nl_file} tracer_config/tr_hzd=${tr_hzd}
+    [[ -z $moistc ]]                || rpy.nml_set -f ${_nl_file} tracer_config/moistc=\'"${moistc}"\'
+    [[ -z $itrvarc ]]               || rpy.nml_set -f ${_nl_file} tracer_config/itrvarc=\'"${itrvarc}"\'
+    [[ -s $sref ]]                  || rpy.nml_set -f ${_nl_file} tracer_config/sref=${sref}
+    return 0
+}
+
+function config_agcm_output_settings(){
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # Configure CanAMg's output settings file, which controls what, and how, variables are output from
+    #   the model
+    #
+    # TODO:
+    #   - consider if we need separate versions of this file. Should be easy to add if necessary/desired
+    #
+    # NOTE:
+    #   - this file is also updated in update_gem_counters (CanESM_shell_functions.sh) as the the final hour
+    #       needs to be calculated via the actual job dates
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    local _settings_file="output_settings"
+    local _issp_hr
+    local _isbeg_hr
+    local _israd_hr
+    local _outfreq
+
+    ! is_defined $isbeg && bail "isbeg must be defined!"
+    ! is_defined $israd && bail "israd must be defined!"
+    ! is_defined $issp  && bail "issp must be defined!"
+    ! is_defined $isgg  && bail "isgg must be defined!"
+
+    # calculate hourly frequencies
+    _isbeg_hr=$(( isbeg / 3600 ))
+    _israd_hr=$(( israd / 3600 ))
+    _issp_hr=$(( issp / 3600 ))
+    if (( isgg < isbeg )); then
+        _outfreq=${_issp_hr}
+    else
+        _outfreq=${_isbeg_hr}
+    fi
+
+    # perform replacements
+    sed -i 's/outfreq/'"${outfreq}"'/g' ${_settings_file}
+    sed -i 's/isbeg_hr/'"${isbeg_hr}"'/g' ${_settings_file}
+    sed -i 's/israd_hr/'"${israd_hr}"'/g' ${_settings_file}
+    return 0
+}
+
 function get_and_config_agcm_namelists(){
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # TODO:
