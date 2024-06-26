@@ -115,8 +115,8 @@ function get_canesm_config_params(){
 function determine_modl_dat_to_extract(){
     local modl_dat_to_extract
     case $runmode in
-                    *MAM*) modl_dat_to_extract="modl.dat_MAM" ;;
-                        *) modl_dat_to_extract="modl.dat" ;;
+        *MAM*) modl_dat_to_extract="modl.dat_MAM" ;;
+            *) modl_dat_to_extract="modl.dat" ;;
     esac
 
     # send value back to calling script
@@ -1017,8 +1017,7 @@ function check_runmode_status(){
     local _user_response
     if [[ ${_status} != ${_validated_status} ]]; then
         >&2 echo "Warning! You have selected an unverified runmode --> ${_runmode} <--"
-        >&2 echo "  For scientific application, the runmode should be validated by the relevant"
-        >&2 echo "  scientists!"
+        >&2 echo "  runmodes should be validated prior to being used for scientific application!"
         while true; do
             read -r -p "Do you wish to continue? [yY/nN] " _user_response
             case ${_user_response} in
@@ -1096,6 +1095,9 @@ pushd ${run_config_dir} >> /dev/null
 
 # bring shell params file in
 mv ${call_dir}/${shell_params_file} .
+
+# check the current runmode's status
+check_runmode_status $runmode $runmode_status
 
 # get environment/compilation files
 get_platform_config $CANESM_SRC_ROOT $PLATFORM $COMPILER
