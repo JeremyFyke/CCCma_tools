@@ -430,7 +430,7 @@ function update_gem_counters(){
     is_defined $start_date              || bail "start_date variable is empty!"
     is_defined $stop_date               || bail "stop_date variable is empty!"
     is_defined $namelist_file           || bail "namelist_file variable is empty!"
-    is_defined $output_settings_file    || bail "output_settings_file is empty"
+    is_defined $output_settings_file    || bail "output_settings_file variable is empty"
 
     # determine how many days/hours we're running
     num_days=$(days_between $start_date $stop_date)

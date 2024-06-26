@@ -483,9 +483,9 @@ function config_agcm_output_settings(){
     fi
 
     # perform replacements
-    sed -i 's/outfreq/'"${outfreq}"'/g' ${_settings_file}
-    sed -i 's/isbeg_hr/'"${isbeg_hr}"'/g' ${_settings_file}
-    sed -i 's/israd_hr/'"${israd_hr}"'/g' ${_settings_file}
+    sed -i 's/outfreq/'"${_outfreq}"'/g' ${_settings_file}
+    sed -i 's/isbeg_hr/'"${_isbeg_hr}"'/g' ${_settings_file}
+    sed -i 's/israd_hr/'"${_israd_hr}"'/g' ${_settings_file}
     return 0
 }
 
