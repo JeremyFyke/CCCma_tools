@@ -19,6 +19,9 @@
             <DEPENDS_ON dep_name="/canesm/postproc/rebuild_loop/rebuild_agcm_tiles"
                         index="rebuild_loop=$((LOOP_INDEX))"
                         local_index="rebuild_loop=$((LOOP_INDEX))"/>
+            <DEPENDS_ON dep_name="/canesm/postproc/rebuild_loop/convert_agcm_data_format"
+                        index="rebuild_loop=$((LOOP_INDEX))"
+                        local_index="rebuild_loop=$((LOOP_INDEX))"/>
             <DEPENDS_ON dep_name="/canesm/postproc/rebuild_loop/rebuild_ocean_tiles"
                         index="rebuild_loop=$((LOOP_INDEX))"
                         local_index="rebuild_loop=$((LOOP_INDEX))"/>
