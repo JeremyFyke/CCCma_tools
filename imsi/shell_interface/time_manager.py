@@ -1,8 +1,9 @@
 import re
 import cftime
-from dateutil.relativedelta import relativedelta
-from xarray.coding import cftime_offsets
-#from xarray.coding.to_cftime_datetime import to_cftime_datetime
+import xarray
+#from xarray.coding import cftime_offsets
+#from xarray.coding.cftime_offsets import to_cftime_datetime
+from datetime import timedelta
 
 class SimulationTime:
     """
@@ -14,15 +15,14 @@ class SimulationTime:
         run_stop_time (cftime.datetime): Stop time of the entire simulation.
         run_segment_start_time (cftime.datetime): Start time for the current portion of the simulation.
         run_segment_stop_time (cftime.datetime): Stop time for the current portion of the simulation.
-        model_chunk_size (relativedelta): Length of each model submission.
-        model_internal_chunk_size (relativedelta): Length of internal chunking within each model submission.
-        postproc_chunk_size (relativedelta): Length of the postprocessing jobs.
-        config_var_file (str): File that contains the global time variables as key-value pairs.
+        model_chunk_size (str): Length of each model submission (pandas/xr frequency).
+        model_internal_chunk_size (str): Length of internal chunking within each model submission (pandas/xr frequency).
+        postproc_chunk_size (str): Length of the postprocessing jobs (pandas/xr frequency).
     """
 
     def __init__(self, **kwargs):
         self.calendar = kwargs.get('calendar', 'noleap')
-        self.cftime_class = self._get_cftime_class(self.calendar)
+        self.cftime_class = _get_cftime_class(self.calendar)
 
         self.run_start_time = self._parse_time(kwargs.get('run_start_time'))
         self.run_stop_time = self._parse_time(kwargs.get('run_stop_time'), date_type='end')
@@ -30,16 +30,13 @@ class SimulationTime:
         self.run_segment_stop_time = self._parse_time(kwargs.get('run_segment_stop_time'), date_type='end')
         
         self.model_chunk_size = kwargs.get('model_chunk_size')
-        print(self.model_chunk_size)
         self.model_internal_chunk_size = kwargs.get('model_internal_chunk_size')
         self.postproc_chunk_size = kwargs.get('postproc_chunk_size')
-        
-        self.config_var_file = kwargs.get('config_var_file')
-        
-        #self._validate_chunk_sizes()
+                
         self._generate_time_vars()
 
-    # Almost certainly replacable with xarray.coding.to_cftime_datetime
+    # Possibly replacable with xarray.coding.to_cftime_datetime, but that does not have start/end logic.
+    # Need to make iso-8061 compatible
     def _parse_time(self, time_str, date_type='start'):
         """
         Parse a time string in the format YYYY[:MM][:DD][:HH] and return a cftime date-time object
@@ -56,72 +53,25 @@ class SimulationTime:
         if not time_str:
             raise ValueError("Time string must be provided")
 
-        match = re.match(r"^(\d{1,4})(?::(\d{1,2})(?::(\d{1,2})(?::(\d{1,2}))?)?)?$", time_str)
-        if not match:
-            raise ValueError(f"Invalid time format: {time_str}")
+        parsed, resolution = _parse_iso8601_with_reso(self.cftime_class, time_str)
+        start, end = _parsed_string_to_bounds(self.cftime_class, resolution, parsed)
 
-        year = int(match.group(1))
-        month = int(match.group(2)) if match.group(2) else (12 if date_type == 'end' else 1)
-
-        if match.group(3):
-            day = int(match.group(3))
+        if date_type == 'start':
+            return start
+        elif date_type == 'end':
+            return end
         else:
-            # Calculate the last day of the month for non-specified days
-            last_day = self._get_last_day_of_month(year, month)
-            day = last_day if date_type == 'end' else 1
-
-        hour = int(match.group(4)) if match.group(4) else (23 if date_type == 'end' else 0)
-
-        # Get the appropriate cftime class for the specified calendar
-        return self.cftime_class(year, month, day, hour)
-
-    def _parse_duration(self, duration_str, must_be_12_months=False):
-        """
-        Parse an ISO 8601 duration string in the format `P12M` and return a relativedelta object.
-
-        Args:
-            duration_str (str): The duration string to parse.
-            must_be_12_months (bool): Whether the duration must be exactly 12 months.
-
-        Returns:
-            relativedelta: The parsed duration.
-        """
-        if not duration_str:
-            raise ValueError("Duration string must be provided")
-        
-        match = re.match(r"^P(\d+)([YMD])$", duration_str)
-        if not match:
-            raise ValueError(f"Invalid duration format: {duration_str}")
-        
-        value = int(match.group(1))
-        unit = match.group(2)
-
-        if must_be_12_months and not (unit == 'M' and value == 12):
-            raise ValueError("Postproc chunk size must be exactly 12 months")
-
-        if unit == 'Y':
-            return relativedelta(years=value)
-        elif unit == 'M':
-            return relativedelta(months=value)
-        elif unit == 'D':
-            return relativedelta(days=value)
-        else:
-            raise ValueError(f"Unsupported duration unit: {unit}")
-
+            raise ValueError('date_type must be "start" or "end"')
 
     def _validate_chunk_sizes(self):
         """
         Validate that chunk sizes divide evenly.
-        """
-        model_chunk_months = self._get_total_months(self.model_chunk_size)
-        model_internal_chunk_months = self._get_total_months(self.model_internal_chunk_size)
-        postproc_chunk_months = self._get_total_months(self.postproc_chunk_size)
-        
-        if model_chunk_months % model_internal_chunk_months != 0:
-            raise ValueError("Internal model chunk size doesn't divide evenly into the model job chunk size")
+        """      
+        #if self.number_of_model_chunks % self.model_internal_chunk_months != 0:
+        #    raise ValueError("Internal model chunk size doesn't divide evenly into the model job chunk size")
 
-        if postproc_chunk_months % model_chunk_months != 0:
-            raise ValueError("Model job chunk size doesn't divide evenly into the postprocessing chunk size")
+        #if self.number_of_postproc_chunks % self.number_of_model_chunks != 0:
+        #    raise ValueError("Model job chunk size doesn't divide evenly into the postprocessing chunk size")
 
     def _generate_time_vars(self):
         """
@@ -148,14 +98,21 @@ class SimulationTime:
         self.run_segment_stop_month = self.run_segment_stop_time.month
         self.run_segment_stop_day = self.run_segment_stop_time.day
         
-        self.number_of_model_chunks = self._get_number_of_chunks(self.run_segment_start_time, self.run_segment_stop_time, self.model_chunk_size)
-        self.number_of_postproc_chunks = self._get_number_of_chunks(self.run_segment_start_time, self.run_segment_stop_time, self.postproc_chunk_size)
+        self.model_outer_chunk_start_list = self._get_chunk_start_list(self.run_segment_start_time, self.run_segment_stop_time, self.model_chunk_size)
+        self.model_inner_chunk_start_list = self._get_chunk_start_list(self.run_segment_start_time, self.run_segment_stop_time, self.model_internal_chunk_size)
+        self.postproc_chunk_start_list = self._get_chunk_start_list(self.run_segment_start_time, self.run_segment_stop_time, self.postproc_chunk_size)
 
+        self.number_of_model_chunks = len(self.model_outer_chunk_start_list)
+        self.number_of_model_inner_chunks = len(self.model_inner_chunk_start_list)
+        self.number_of_postproc_chunks = len(self.postproc_chunk_start_list)
+        self._validate_chunk_sizes()
 
-    def _get_number_of_chunks(self, start, end, duration):
-        """
-        Compute the number of steps to cover the time interval between start_time and end_time,
-        using the given duration.
+    def _get_chunk_start_list(self, start: cftime.datetime, end: cftime.datetime, frequency: str):
+        '''
+            Get all the dates that occur at "frequency" between start and end date, i.e. the chunk
+            start dates.
+
+            Uses xarray date range generation, and frequency conventions
 
         Args:
             start (cftime.datetime): The starting time.
@@ -163,80 +120,174 @@ class SimulationTime:
             duration (str): The duration specifying the step size.
 
         Returns:
-            int: The number of steps needed to cover the time interval.
-        """
-        if not isinstance(start, cftime.datetime) or not isinstance(end, cftime.datetime):
-            raise TypeError("start_time and end_time must be cftime.datetime objects")
-        offset = cftime_offsets.to_offset(duration)
-        all_starts_times = list(cftime_offsets._generate_range(start, end, None, offset))
-        nchunks = len(all_starts_times)
-        return nchunks
+            List of cftimes
+        '''
+        # use xarray to generate a cftime_range. This requires quite a few functions/classes to achieve,
+        # so they we not replicated here (but could be considered for stability and to remove xarray dependency,
+        # which is probably overkill since only some cftime functionality is being used)
+        return list(xarray.cftime_range(start, end, periods=None, freq=frequency, calendar=self.calendar))
 
-    def _get_last_day_of_month(self, year, month):
-        """
-        Get the last day of the month for a specified month and year using cftime.
 
-        Args:
-            cftime_class (class): The cftime class to use (e.g., cftime.DatetimeNoLeap).
-            year (int): The year.
-            month (int): The month (1-12).
+def _get_cftime_class(calendar='noleap'):
+    """
+    Return the appropriate cftime class for the specified calendar type.
+    Args:
+        calendar (str): The calendar type.
+    Returns:
+        class: The corresponding cftime class.
+    Raises:
+        ValueError: If the specified calendar type is not supported.
+    """
+    # Replaceable with xarray functions
+    calendars = {
+        'noleap': cftime.DatetimeNoLeap,
+        'gregorian': cftime.DatetimeGregorian,
+        'julian': cftime.DatetimeJulian,
+        'standard': cftime.DatetimeProlepticGregorian,
+        '360_day': cftime.Datetime360Day,
+        # Add other calendars as needed
+    }
+    cftime_class = calendars.get(calendar.lower())
+    if not cftime_class:
+        raise ValueError(f"Unsupported calendar type: {calendar}")
+    return cftime_class
 
-        Returns:
-            int: The last day of the month.
-        """
-        # Handle December separately to avoid going into the next year
-        if month == 12:
-            next_month_year = year + 1
-            next_month_month = 1
+def named(name, pattern):
+    return "(?P<" + name + ">" + pattern + ")"
+
+def optional(x):
+    return "(?:" + x + ")?"
+
+def trailing_optional(xs):
+    if not xs:
+        return ""
+    return xs[0] + optional(trailing_optional(xs[1:]))
+
+# borrowed from xarray
+def build_pattern(date_sep=r"\-", datetime_sep=r"T", time_sep=r"\:"):
+    pieces = [
+        (None, "year", r"\d{4}"),
+        (date_sep, "month", r"\d{2}"),
+        (date_sep, "day", r"\d{2}"),
+        (datetime_sep, "hour", r"\d{2}"),
+        (time_sep, "minute", r"\d{2}"),
+        (time_sep, "second", r"\d{2}"),
+    ]
+    pattern_list = []
+    for sep, name, sub_pattern in pieces:
+        pattern_list.append((sep if sep else "") + named(name, sub_pattern))
+        # TODO: allow timezone offsets?
+    return "^" + trailing_optional(pattern_list) + "$"
+
+
+_BASIC_PATTERN = build_pattern(date_sep="", time_sep="")
+_EXTENDED_PATTERN = build_pattern()
+_CFTIME_PATTERN = build_pattern(datetime_sep=" ")
+_PATTERNS = [_BASIC_PATTERN, _EXTENDED_PATTERN, _CFTIME_PATTERN]
+
+# borrowed from xarray
+def parse_iso8601_like(datetime_string):
+    '''
+    Given a time string, return a dict, with keys of
+    year, month, day, hour, minute, second, and the values
+    being the integer date value, or None if it was not
+    specified in the input string 
+    (NCS inference, undocumented in xarray).
+    '''
+    for pattern in _PATTERNS:
+        match = re.match(pattern, datetime_string)
+        if match:
+            return match.groupdict()
+    raise ValueError(
+        f"no ISO-8601 or cftime-string-like match for string: {datetime_string}"
+    )
+
+# borrowed from xarray
+def _parse_iso8601_with_reso(date_type, timestr):
+    '''
+    Parses an iso8061 datestring, and returns a cftime instance
+    (of date_type) and a specification of the resolution of
+    the date string (i.e. specified down to year, month, day...)
+
+    NCS inference - xarray version undocumented.
+    '''
+    if cftime is None:
+        raise ModuleNotFoundError("No module named 'cftime'")
+
+    default = date_type(1, 1, 1)
+    result = parse_iso8601_like(timestr)
+    replace = {}
+
+    for attr in ["year", "month", "day", "hour", "minute", "second"]:
+        value = result.get(attr, None)
+        if value is not None:
+            # Note ISO8601 conventions allow for fractional seconds.
+            # TODO: Consider adding support for sub-second resolution?
+            replace[attr] = int(value)
+            resolution = attr
+    return default.replace(**replace), resolution
+
+def _parsed_string_to_bounds(date_type, resolution, parsed):
+    """Generalization of
+    pandas.tseries.index.DatetimeIndex._parsed_string_to_bounds
+    for use with non-standard calendars and cftime.datetime
+    objects.
+    """
+    if resolution == "year":
+        return (
+            date_type(parsed.year, 1, 1),
+            date_type(parsed.year + 1, 1, 1) - timedelta(microseconds=1),
+        )
+    elif resolution == "month":
+        if parsed.month == 12:
+            end = date_type(parsed.year + 1, 1, 1) - timedelta(microseconds=1)
         else:
-            next_month_year = year
-            next_month_month = month + 1
-
-        # Calculate the last day of the current month
-        last_day = self.cftime_class(next_month_year, next_month_month, 1) - self.cftime_class(year, month, 1)
-        last_day = last_day.days  # Convert timedelta to days
-
-        return last_day
-
-    def _get_cftime_class(self,calendar='noleap'):
-        """
-        Return the appropriate cftime class for the specified calendar type.
-
-        Args:
-            calendar (str): The calendar type.
-
-        Returns:
-            class: The corresponding cftime class.
-
-        Raises:
-            ValueError: If the specified calendar type is not supported.
-        """
-        # Replaceable with xarray functions
-        calendar_classes = {
-            'noleap': cftime.DatetimeNoLeap,
-            'gregorian': cftime.DatetimeGregorian,
-            'julian': cftime.DatetimeJulian,
-            'standard': cftime.DatetimeProlepticGregorian,
-            '360_day': cftime.Datetime360Day,
-            # Add other calendars as needed
-        }
-
-        cftime_class = calendar_classes.get(calendar.lower())
-        if not cftime_class:
-            raise ValueError(f"Unsupported calendar type: {calendar}")
-
-        return cftime_class
-
+            end = date_type(parsed.year, parsed.month + 1, 1) - timedelta(
+                microseconds=1
+            )
+        return date_type(parsed.year, parsed.month, 1), end
+    elif resolution == "day":
+        start = date_type(parsed.year, parsed.month, parsed.day)
+        return start, start + timedelta(days=1, microseconds=-1)
+    elif resolution == "hour":
+        start = date_type(parsed.year, parsed.month, parsed.day, parsed.hour)
+        return start, start + timedelta(hours=1, microseconds=-1)
+    elif resolution == "minute":
+        start = date_type(
+            parsed.year, parsed.month, parsed.day, parsed.hour, parsed.minute
+        )
+        return start, start + timedelta(minutes=1, microseconds=-1)
+    elif resolution == "second":
+        start = date_type(
+            parsed.year,
+            parsed.month,
+            parsed.day,
+            parsed.hour,
+            parsed.minute,
+            parsed.second,
+        )
+        return start, start + timedelta(seconds=1, microseconds=-1)
+    else:
+        raise KeyError
+    
 def main():
+    # If you specify a segment start day >1 and chunk in MS,
+    # then cftime_range will start at month +1, which is not
+    # really desirable for us here, but somewhat logical.
+    # One way to fix is to examine frequencies, and
+    # truncate the dates to that resolution, for the purposes
+    # of generating the chunk bounds
+    # Ideally though, the first date would
+    # be the actual start date, but subsequent ones would be 
+    # the start of months (i.e. would run to clean month boundaries).
     args = {
-        'run_start_time': '6000:01',
-        'run_stop_time': '6010:12',
-        'run_segment_start_time': '6000:01',
-        'run_segment_stop_time': '6010:12',
-        'model_chunk_size': '12M',
-        'model_internal_chunk_size': '12M',
-        'postproc_chunk_size': '12M',
-        'config_var_file': 'config.txt'
+        'run_start_time': '6000-01-05',
+        'run_stop_time': '6009-12',
+        'run_segment_start_time': '6000-01-15',
+        'run_segment_stop_time': '6001-01-16',
+        'model_chunk_size': '365D',
+        'model_internal_chunk_size': '365D',
+        'postproc_chunk_size': '12MS',
     }
 
     simulation_vars = SimulationTime(**args)
@@ -245,8 +296,22 @@ def main():
     print(f"Run stop date: {simulation_vars.run_stop_date}")
     print(f"Run segment start date: {simulation_vars.run_segment_start_date}")
     print(f"Run segment stop date: {simulation_vars.run_segment_stop_date}")
-    print(f"Number of model chunks: {simulation_vars.number_of_model_chunks}")
+    print(f"Number of outer model chunks: {simulation_vars.number_of_model_chunks}")
+    print(f"Number of inner model chunks: {simulation_vars.number_of_model_inner_chunks}")
     print(f"Number of postproc chunks: {simulation_vars.number_of_postproc_chunks}")
-
+    print("\n")
+    print(f"Run start day: {simulation_vars.run_segment_start_day}")
+    print(f"Run start month: {simulation_vars.run_segment_start_month}")
+    print(f"Run start year: {simulation_vars.run_segment_start_year}")
+    print(f"Run stop day: {simulation_vars.run_segment_stop_day}")
+    print(f"Run stop month: {simulation_vars.run_segment_stop_month}")
+    print(f"Run stop year: {simulation_vars.run_segment_stop_year}")
+    
+    print(f"Run segment start time: {simulation_vars.run_segment_start_time}")
+    print(f"Run segment stop time: {simulation_vars.run_segment_stop_time}")
+    print("\n")
+    #[print(d) for d in simulation_vars.model_outer_chunk_start_list]
+    #print("\n")
+    #[print(d) for d in simulation_vars.model_inner_chunk_start_list]
 if __name__ == "__main__":
     main()
