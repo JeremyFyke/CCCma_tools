@@ -108,6 +108,10 @@ class SimulationTime:
             formatted_time_vars[d + '_date'] = this_cftime.strftime("%Y-%m-%d")
             for freq in ['year', 'month', 'day', 'hour', 'minute', 'second']:
                 formatted_time_vars[d + '_' + freq] = getattr(this_cftime, freq)
+        
+        for chunk in ['number_of_model_chunks', 'number_of_model_inner_chunks', 'number_of_postproc_chunks']:
+            formatted_time_vars[chunk] = getattr(self, chunk)
+
         return formatted_time_vars
 
     def _get_chunk_start_list(self, start: cftime.datetime, end: cftime.datetime, frequency: str):
@@ -325,10 +329,10 @@ def main():
     args = {
         'run_start_time': '6000-01-05',
         'run_stop_time': '6009-12',
-        'run_segment_start_time': '6000-01-15',
-        'run_segment_stop_time': '6000-09-03',
+        'run_segment_start_time': '6000-01-01',
+        'run_segment_stop_time': '6000-12-31',
         'model_chunk_size': '12MS',
-        'model_internal_chunk_size': '3MS',
+        'model_internal_chunk_size': '12MS',
         'postproc_chunk_size': '12MS',
     }
 
