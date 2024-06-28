@@ -1,7 +1,7 @@
 import re
 import cftime
 import xarray
-#from xarray.coding import cftime_offsets
+from xarray.coding import cftime_offsets
 #from xarray.coding.cftime_offsets import to_cftime_datetime
 from datetime import timedelta
 
@@ -32,8 +32,17 @@ class SimulationTime:
         self.model_chunk_size = kwargs.get('model_chunk_size')
         self.model_internal_chunk_size = kwargs.get('model_internal_chunk_size')
         self.postproc_chunk_size = kwargs.get('postproc_chunk_size')
+
+        self.model_outer_chunk_start_list = self._get_chunk_start_list(self.run_segment_start_time, self.run_segment_stop_time, self.model_chunk_size)
+        self.model_inner_chunk_start_list = self._get_chunk_start_list(self.run_segment_start_time, self.run_segment_stop_time, self.model_internal_chunk_size)
+        self.postproc_chunk_start_list = self._get_chunk_start_list(self.run_segment_start_time, self.run_segment_stop_time, self.postproc_chunk_size)
+
+        self.number_of_model_chunks = len(self.model_outer_chunk_start_list)
+        self.number_of_model_inner_chunks = len(self.model_inner_chunk_start_list)
+        self.number_of_postproc_chunks = len(self.postproc_chunk_start_list)
+        self._validate_chunk_sizes()
                 
-        self._generate_time_vars()
+        #self._generate_time_vars()
 
     # Possibly replacable with xarray.coding.to_cftime_datetime, but that does not have start/end logic.
     # Need to make iso-8061 compatible
@@ -72,40 +81,34 @@ class SimulationTime:
 
         #if self.number_of_postproc_chunks % self.number_of_model_chunks != 0:
         #    raise ValueError("Model job chunk size doesn't divide evenly into the postprocessing chunk size")
+    
+    # this should be useful in downstream infrastructure
+    def get_time_var(self, time_var, component, format_spec):
+        """
+        Retrieve a formatted time variable component.
 
-    def _generate_time_vars(self):
+        :param time_var: The base time variable name (e.g., 'run_start_time').
+        :param component: The component of the time variable (e.g., 'month').
+        :param format_spec: The format specification for the output (e.g., '02d').
+        :return: The formatted component string.
+        """
+        time_obj = getattr(self, time_var)
+        print(time_obj)
+        value = getattr(time_obj, component)
+        return f"{value:{format_spec}}"
+
+    def _format_time_vars(self):
         """
         Generate and set the simulation time variables.
         """
-        self.run_start_date = self.run_start_time.strftime("%Y-%m-%d")
-        self.run_stop_date = self.run_stop_time.strftime("%Y-%m-%d")
-        self.run_segment_start_date = self.run_segment_start_time.strftime("%Y-%m-%d")
-        self.run_segment_stop_date = self.run_segment_stop_time.strftime("%Y-%m-%d")
-        
-        self.run_start_year = self.run_start_time.year
-        self.run_start_month = self.run_start_time.month
-        self.run_start_day = self.run_start_time.day
-        
-        self.run_stop_year = self.run_stop_time.year
-        self.run_stop_month = self.run_stop_time.month
-        self.run_stop_day = self.run_stop_time.day
-        
-        self.run_segment_start_year = self.run_segment_start_time.year
-        self.run_segment_start_month = self.run_segment_start_time.month
-        self.run_segment_start_day = self.run_segment_start_time.day
-        
-        self.run_segment_stop_year = self.run_segment_stop_time.year
-        self.run_segment_stop_month = self.run_segment_stop_time.month
-        self.run_segment_stop_day = self.run_segment_stop_time.day
-        
-        self.model_outer_chunk_start_list = self._get_chunk_start_list(self.run_segment_start_time, self.run_segment_stop_time, self.model_chunk_size)
-        self.model_inner_chunk_start_list = self._get_chunk_start_list(self.run_segment_start_time, self.run_segment_stop_time, self.model_internal_chunk_size)
-        self.postproc_chunk_start_list = self._get_chunk_start_list(self.run_segment_start_time, self.run_segment_stop_time, self.postproc_chunk_size)
-
-        self.number_of_model_chunks = len(self.model_outer_chunk_start_list)
-        self.number_of_model_inner_chunks = len(self.model_inner_chunk_start_list)
-        self.number_of_postproc_chunks = len(self.postproc_chunk_start_list)
-        self._validate_chunk_sizes()
+        dates2process=['run_start_time', 'run_stop_time', 'run_segment_start_time', 'run_segment_stop_time']
+        formatted_time_vars={}
+        for d in dates2process:
+            this_cftime = getattr(self, d)
+            formatted_time_vars[d + '_date'] = this_cftime.strftime("%Y-%m-%d")
+            for freq in ['year', 'month', 'day', 'hour', 'minute', 'second']:
+                formatted_time_vars[d + '_' + freq] = getattr(this_cftime, freq)
+        return formatted_time_vars
 
     def _get_chunk_start_list(self, start: cftime.datetime, end: cftime.datetime, frequency: str):
         '''
@@ -125,7 +128,18 @@ class SimulationTime:
         # use xarray to generate a cftime_range. This requires quite a few functions/classes to achieve,
         # so they we not replicated here (but could be considered for stability and to remove xarray dependency,
         # which is probably overkill since only some cftime functionality is being used)
-        return list(xarray.cftime_range(start, end, periods=None, freq=frequency, calendar=self.calendar))
+        #offset = cftime_offsets.to_offset(frequency)
+        #return list(cftime_offsets._generate_range(start, end, None, offset))
+        #nchunks = len(all_starts_times)
+        #return nchunks
+
+        # We must adjust the start, to handle cases, for example:
+        # start='2000-01-02', end='2000-12-31'
+        # which will lead to the range starting at '2000-02-01' if frequency is 'MS'  
+        adjusted_start = adjust_start_date(start, frequency) 
+        cfrange = list(xarray.cftime_range(adjusted_start, end, periods=None, freq=frequency, calendar=self.calendar))
+        cfrange[0] = start # We want the first element to be the actual specified start; All other fields will fall on a freq boundary
+        return cfrange
 
 
 def _get_cftime_class(calendar='noleap'):
@@ -269,7 +283,35 @@ def _parsed_string_to_bounds(date_type, resolution, parsed):
         return start, start + timedelta(seconds=1, microseconds=-1)
     else:
         raise KeyError
-    
+
+def parse_frequency(freq):
+    match = re.match(r"(\d+)?(\D+)", freq)
+    if match:
+        multiplier = int(match.group(1)) if match.group(1) else 1
+        base_freq = match.group(2)
+        return multiplier, base_freq
+    else:
+        raise ValueError(f"Frequency '{freq}' is not supported.")
+
+# This is a hack, and better replaced with xarray logic
+# just have to figure out which functions
+def adjust_start_date(start, freq):
+    _, base_freq = parse_frequency(freq)
+    if base_freq == 'MS':  # Month Start
+        return start.replace(day=1)
+    elif base_freq == 'YS':  # Year Start
+        return start.replace(month=1, day=1)
+    elif base_freq == 'D':  # Day Start
+        return start.replace(hour=0, minute=0, second=0)
+    elif base_freq == 'H':  # Hour Start
+        return start.replace(minute=0, second=0)
+    elif base_freq == 'T':  # Minute Start
+        return start.replace(second=0)
+    elif base_freq == 'S':  # Second Start
+        return start
+    else:
+        raise ValueError(f"Frequency '{base_freq}' is not supported.")
+
 def main():
     # If you specify a segment start day >1 and chunk in MS,
     # then cftime_range will start at month +1, which is not
@@ -284,34 +326,38 @@ def main():
         'run_start_time': '6000-01-05',
         'run_stop_time': '6009-12',
         'run_segment_start_time': '6000-01-15',
-        'run_segment_stop_time': '6001-01-16',
-        'model_chunk_size': '365D',
-        'model_internal_chunk_size': '365D',
+        'run_segment_stop_time': '6000-09-03',
+        'model_chunk_size': '12MS',
+        'model_internal_chunk_size': '3MS',
         'postproc_chunk_size': '12MS',
     }
 
     simulation_vars = SimulationTime(**args)
-
-    print(f"Run start date: {simulation_vars.run_start_date}")
-    print(f"Run stop date: {simulation_vars.run_stop_date}")
-    print(f"Run segment start date: {simulation_vars.run_segment_start_date}")
-    print(f"Run segment stop date: {simulation_vars.run_segment_stop_date}")
-    print(f"Number of outer model chunks: {simulation_vars.number_of_model_chunks}")
-    print(f"Number of inner model chunks: {simulation_vars.number_of_model_inner_chunks}")
-    print(f"Number of postproc chunks: {simulation_vars.number_of_postproc_chunks}")
-    print("\n")
-    print(f"Run start day: {simulation_vars.run_segment_start_day}")
-    print(f"Run start month: {simulation_vars.run_segment_start_month}")
-    print(f"Run start year: {simulation_vars.run_segment_start_year}")
-    print(f"Run stop day: {simulation_vars.run_segment_stop_day}")
-    print(f"Run stop month: {simulation_vars.run_segment_stop_month}")
-    print(f"Run stop year: {simulation_vars.run_segment_stop_year}")
-    
-    print(f"Run segment start time: {simulation_vars.run_segment_start_time}")
-    print(f"Run segment stop time: {simulation_vars.run_segment_stop_time}")
-    print("\n")
-    #[print(d) for d in simulation_vars.model_outer_chunk_start_list]
+    print(simulation_vars.get_time_var('run_segment_start_time', 'day', '01d'))
+    tvars  = simulation_vars._format_time_vars()
+    import json
+    print(json.dumps(tvars, indent=2))
+    #print(f"Run start date: {simulation_vars.run_start_date}")
+    #print(f"Run stop date: {simulation_vars.run_stop_date}")
+    #print(f"Run segment start date: {simulation_vars.run_segment_start_date}")
+    #print(f"Run segment stop date: {simulation_vars.run_segment_stop_date}")
+    #print(f"Number of outer model chunks: {simulation_vars.number_of_model_chunks}")
+    #print(f"Number of inner model chunks: {simulation_vars.number_of_model_inner_chunks}")
+    #print(f"Number of postproc chunks: {simulation_vars.number_of_postproc_chunks}")
     #print("\n")
+    #print(f"Run start day: {simulation_vars.run_segment_start_day}")
+    #print(f"Run start month: {simulation_vars.run_segment_start_month}")
+    #print(f"Run start year: {simulation_vars.run_segment_start_year}")
+    #print(f"Run stop day: {simulation_vars.run_segment_stop_day}")
+    #print(f"Run stop month: {simulation_vars.run_segment_stop_month}")
+    #print(f"Run stop year: {simulation_vars.run_segment_stop_year}")
+    #
+    #print(f"Run segment start time: {simulation_vars.run_segment_start_time}")
+    #print(f"Run segment stop time: {simulation_vars.run_segment_stop_time}")
+    #print("\n")
+    ##[print(d) for d in simulation_vars.model_outer_chunk_start_list]
+    ##print("\n")
     #[print(d) for d in simulation_vars.model_inner_chunk_start_list]
+
 if __name__ == "__main__":
     main()
