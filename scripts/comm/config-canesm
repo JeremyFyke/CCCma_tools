@@ -1095,12 +1095,8 @@ pushd ${run_config_dir} >> /dev/null
 # bring shell params file in
 mv ${call_dir}/${shell_params_file} .
 
-# check the current runmode's status
-check_runmode_status $runmode $runmode_status
-
 # get environment/compilation files
 get_platform_config $CANESM_SRC_ROOT $PLATFORM $COMPILER
-
 
 # get base file defaults
 cp ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/model_run_basefile_defaults.cfg .
