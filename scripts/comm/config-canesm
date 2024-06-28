@@ -1013,7 +1013,6 @@ function check_runmode_status(){
     local _runmode=$1
     local _status=$2
     local _validated_status="validated"
-    local _testing_status="development"
     local _user_response
     if [[ ${_status} != ${_validated_status} ]]; then
         >&2 echo "Warning! You have selected an unverified runmode --> ${_runmode} <--"
