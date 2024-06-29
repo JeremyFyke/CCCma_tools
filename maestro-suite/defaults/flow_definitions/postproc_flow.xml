@@ -2,6 +2,7 @@
     <SUBMITS sub_name="rebuild_loop"/>
     <SUBMITS sub_name="diagnostics_loop"/>
     <SUBMITS sub_name="wrap_up_loop"/>
+    <SUBMITS sub_name="amip_plot" />
 
     <LOOP name="rebuild_loop">
         <DEPENDS_ON dep_name="/canesm/model/model_loop"
@@ -90,5 +91,16 @@
                         local_index="wrap_up_loop=$((LOOP_INDEX))"/>
         </TASK>
     </LOOP>
+
+    <FAMILY name="amip_plot">
+        <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop" />
+
+        <SUBMITS sub_name="amip_pooling"/>
+        <TASK name="amip_pooling">
+            <SUBMITS sub_name="amip_plotmix"/>
+        </TASK>
+        <TASK name="amip_plotmix"/>
+    </FAMILY>
+
 </MODULE>
 
