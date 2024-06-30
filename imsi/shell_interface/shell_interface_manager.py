@@ -101,7 +101,7 @@ if __name__ == '__main__':
     # In the wild, would be used via the imsi CLI and associated setup flow
 
     # create a cm 
-    db = cm.JsonConfigDatabase(imsi_config_path='/home/swartn/canesm/imsi-config/')
+    db = cm.JsonConfigDatabase(imsi_config_path='/home/ncs001/canesm/imsi-config/')
     config_manager = cm.ConfigManager(db)
 
     # Mock in user/run info that would have been received during setup
@@ -110,10 +110,10 @@ if __name__ == '__main__':
         'experiment_name' : 'cmip6-historical',
         'machine_name' : 'niagara',
         'runid' : 'ncs001',
-        'work_dir' : '/home/swartn/imsi/imsi/config_manager',
-        'run_config_path' : os.path.join('/home/swartn/imsi/imsi/config_manager', 'config'), # by convention. Could make it settable.
+        'work_dir' : '/home/ncs001/imsi/imsi/shell_interface',
+        'run_config_path' : os.path.join('/home/ncs001/imsi/imsi/shell_interface', 'config'), # by convention. Could make it settable.
         'source_path' : '/home/path',
-        'imsi_config_path' :'/home/swartn/canesm/imsi-config/' ,
+        'imsi_config_path' :'/home/ncs001/canesm/imsi-config/' ,
     }
 
     configuration = config_manager.create_configuration(**setup_dict)

@@ -36,7 +36,7 @@ import json
 import re
 import socket
 import os
-from imsi.utils.dict_tools import combine_configs, parse_config_inheritance, update, recursive_lookup
+from imsi.utils.dict_tools import combine_configs, parse_config_inheritance, update, recursive_lookup,replace_curlies_in_dict
 
 @dataclass
 class Experiment:
@@ -85,6 +85,12 @@ class Diagnostics:
     # need to be developed to make it more useful.
     # Likely, these settings need to also appear and be modifiable within
     # experiment definitions (ala components).
+    parameters: dict
+
+@dataclass
+class Sequencing:
+    '''Sequencing configuration dataclass
+    '''
     parameters: dict
 
 @dataclass
@@ -334,6 +340,18 @@ class Configuration:
     diagnostics: Diagnostics
     setup_params: SetupParams
     utilities: Utilities
+    sequencing: Sequencing
+
+    # This is to replace all values in double curlies
+    # with values from within the configuration. It will
+    # fail if fields in double curlies have duplicate
+    # definitions (keys) in the configuration.
+    #def __post_init__(self):
+    #    config_dict = self.to_dict()
+    #    replaced_dict = replace_curlies_in_dict(config_dict, copy.deepcopy(config_dict))
+    #    new_config = self.from_dict(replaced_dict) 
+    #    # Update self with new values
+    #    self.__dict__.update(new_config.__dict__)
             
     def to_dict(self)->Dict:
         return asdict(self)
@@ -347,7 +365,8 @@ class Configuration:
             compiler=Compiler(**config_dict['compiler']),
             diagnostics=Diagnostics(**config_dict['diagnostics']),
             setup_params=SetupParams(**config_dict['setup_params']),
-            utilities=Utilities(**config_dict['utilities'])
+            utilities=Utilities(**config_dict['utilities']),
+            sequencing=Sequencing(**config_dict['sequencing']),
         )
     
     def get_subconfig(self, config_name: str) -> Dict:
@@ -395,6 +414,7 @@ class ConfigManager:
             raise RuntimeError('imsi ConfigManager has no database')
         # Avoiding this coupling and using dependency injection of the db above.
         # Where exactly the db is created though might need refinement.
+        # else:
         #    imsi_config_path = setup_params.get("imsi_config_path")
         #    self.db = self.init_db(imsi_config_path)
     
@@ -405,16 +425,18 @@ class ConfigManager:
         diagnostics = self.create_diagnostics()
         setup_params = self.create_SetupParams(setup_params) # improvable
         utilities = self.create_utilities()
-        # Is there a difference for e.g. paths or runid vs machine or compiler selection?
+        sequencing = self.create_sequencing()
 
         # This is important. Combining the model and experiment configurations, with the experiment
         # values taking precedence in the case of overlap.
+        # While this covers many use cases for the model itself, the issue becomes, how to
+        # update e.g. diagnostic setting from within an experiment.
         merged_model_experiment = update(copy.deepcopy(model.parameters),
                                           copy.deepcopy(experiment.parameters))
         
 
         return Configuration(merged_model_experiment, machine, compiler, diagnostics, 
-                             setup_params, utilities)
+                             setup_params, utilities, sequencing)
 
     def create_experiment(self, experiment_name: str) -> Experiment:
         experiment_data = self.db.get_parsed_config('experiments', experiment_name)
@@ -440,7 +462,11 @@ class ConfigManager:
     def create_utilities(self) -> Utilities:
         utilities_data = copy.deepcopy(self.db.get_config('utility_config'))
         return Utilities(parameters=utilities_data)
-    
+
+    def create_sequencing(self) -> Sequencing:
+        sequencing_data = copy.deepcopy(self.db.get_config('sequencing'))
+        return Sequencing(parameters=sequencing_data)
+        
     # Simple serialization
     def save_configuration(self, configuration: Configuration, filepath: str):
         """Save the configuration to a file"""
@@ -486,5 +512,10 @@ if __name__ == "__main__":
     # Check that what is loaded == what is saved
     configuration2= config_manager.load_configuration(CONFIG_FILE_PATH)
     assert configuration.to_dict() == configuration2.to_dict()
+
+    #from imsi.utils.dict_tools import flatten
+    #length_config = len(flatten(db.database))
+    #print(f"Configuration length: {length_config}")
+    #print(json.dumps(db.database, indent=2))
     #print(json.dumps(configuration.compiler.parameters, indent=2))
-    #print(configuration.machine.name)
+    print(configuration.sequencing)

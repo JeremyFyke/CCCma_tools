@@ -1,9 +1,9 @@
 # Pure test to see if we can use the config_manager to do something.
 # i.e. create a way to use the config manager in downstream utilities
 
-from imsi.utils.dict_tools import flatten, recursive_lookup, replace_variables
+from imsi.utils.dict_tools import flatten, replace_curlies_in_dict
 from imsi.utils.general import get_date_string
-
+from imsi.shell_interface.time_manager import SimulationTime
 import copy
 import re
 
@@ -36,32 +36,15 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
     raw_shell_config = copy.deepcopy(shell_config_template) 
     full_config_dict = copy.deepcopy(full_config_dict) # avoid accidentally modifying upstream mutable dict
 
+    sequencing_config = full_config_dict.get('sequencing')
     local_shell_config = {} # tmp structure to collect replacements
     # For each line of the template, look for {{variable}} to be replaced.
-    for k, v in raw_shell_config.items():
-        # Find all strings enclosed in double braces {{}}.
-        used_keys = re.findall(r'\{\{(.+?)\}\}', v)
-        if not used_keys:
-            # i.e. no variables to be replaced, so just keep the original key=value from the template
-            local_shell_config[k] = v
-        else:
-            # There are one or more {{variable}} found to be replaced. Loop over each of these, and then
-            # look through the rest of the config to try and find a matching key==variable and do the replacement.
-            
-            format_dict = {} # dictionary, where for each key (variable) we assign the unique imsi config value
-            for key in used_keys:
-                # This is searching the whole imsi config for a match for key (variable)
-                result = set(list(recursive_lookup(key, full_config_dict)))
-                if len(result) !=1:
-                    # No results or no unique results
-                    # No unique results is a major challenge. But resolving this would require specifying more information
-                    # than just {{variable}}. For example, something like "input_files" which appears in the configs for
-                    # each model would not be unique. So far, we only need to search for uniquely defined values.
-                    raise ValueError(f"Could not find a unique imsi definition of {v}")
-                else:
-                    format_dict[key] = result.pop() # assign the uniquely found value from the config in the placeholder dict
-                  
-            local_shell_config[k] = replace_variables(raw_shell_config[k], format_dict) # Carry out the actual replacements on the template COPY!
+    local_shell_config = replace_curlies_in_dict(raw_shell_config, full_config_dict)
+    sequencing_config = replace_curlies_in_dict(sequencing_config, full_config_dict)
+
+    # Use the time_manager module to get detailed timers for insertion into shell_parameters
+    simulation_vars = SimulationTime.from_kwargs(**sequencing_config['parameters']['run_dates'])
+    tvars  = simulation_vars._format_time_vars()
 
     # This adds selected information from each component to the list of shell parameters, include exe names and MPI sizes.
     # Having this accessing of the values inside the dict reflects substantial coupling!
@@ -74,8 +57,8 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
             local_shell_config[f'{component}_OMPTHREADS'] = component_config["resources"]["ompthreads"]
         if "config" in component_config.keys():
             local_shell_config[f'{component}_CONFIG'] = component_config["config"]
-
-    return local_shell_config 
+    local_shell_config.update(tvars)
+    return local_shell_config
 
 def generate_shell_parameters(shell_config: dict):
     """
