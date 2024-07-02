@@ -2,7 +2,7 @@ import re
 import cftime
 import xarray
 from datetime import timedelta
-from cftime_utils import get_date_type, adjust_start_date, _parse_time
+from imsi.shell_interface.cftime_utils import get_date_type, adjust_start_date, _parse_time
 class SimulationTime:
     """
     A class to store simulation time variables and provide a few utility functions
