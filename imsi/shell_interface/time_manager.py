@@ -75,14 +75,16 @@ class SimulationTime:
         #    raise ValueError("Model job chunk size doesn't divide evenly into the postprocessing chunk size")
     
     # this should be useful in downstream infrastructure
-    def get_time_var(self, time_var, component, format_spec):
+    def get_time_var(self, time_var: str, component: str, format_spec: str) ->str:
         """
         Retrieve a formatted time variable component.
 
-        :param time_var: The base time variable name (e.g., 'run_start_time').
-        :param component: The component of the time variable (e.g., 'month').
-        :param format_spec: The format specification for the output (e.g., '02d').
-        :return: The formatted component string.
+        Args:
+            time_var (str): The base time variable name (e.g., 'run_start_time').
+            component (str): The component of the time variable (e.g., 'month').
+            format_spec (str): The format specification for the output (e.g., '02d').
+        Return: 
+            The formatted component string.
         """
         time_obj = getattr(self, time_var)
         value = getattr(time_obj, component)
@@ -96,9 +98,10 @@ class SimulationTime:
         formatted_time_vars={}
         for d in dates2process:
             this_cftime = getattr(self, d)
-            formatted_time_vars[d + '_date'] = this_cftime.strftime("%Y-%m-%d")
+            base_variable = d.replace('_time', '')
+            formatted_time_vars[base_variable + '_date'] = this_cftime.strftime("%Y-%m-%d")
             for freq in ['year', 'month', 'day', 'hour', 'minute', 'second']:
-                formatted_time_vars[d + '_' + freq] = getattr(this_cftime, freq)
+                formatted_time_vars[base_variable + '_' + freq] = getattr(this_cftime, freq)
         
         for chunk in ['number_of_model_chunks', 'number_of_model_inner_chunks', 'number_of_postproc_chunks']:
             formatted_time_vars[chunk] = getattr(self, chunk)

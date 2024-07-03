@@ -114,8 +114,8 @@ def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler):
                 work_dir=configuration.get_unique_key_value('work_dir'),
                 scheduler=scheduler,            
                 scheduler_submission_command=extended_submission_command,
-                start_time=configuration.get_unique_key_value('start_year'), 
-                end_time=configuration.get_unique_key_value('end_year'),                 
+                start_time=configuration.get_unique_key_value('start_time'), 
+                end_time=configuration.get_unique_key_value('end_time'),                 
             )
 
 def create_model_job(shell_sequencer: sss.SimpleShellSequencer, configuration: Configuration):

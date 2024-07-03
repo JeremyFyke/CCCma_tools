@@ -12,17 +12,31 @@ import re
 from datetime import timedelta
 
 # Possibly replacable with xarray.coding.to_cftime_datetime, but that does not have start/end logic.
-# Need to make iso-8061 compatible
-def _parse_time(time_str, cftime_calendar, date_type='start'):
+def _parse_time(time_str: str, cftime_calendar, date_type: str = 'start'):
     """
-    Parse a time string in the format YYYY[:MM][:DD][:HH] and return a cftime date-time object
-    for the specified calendar type. Defaults to DatetimeNoLeap if no calendar is specified.
+    Parse a time string in iso8061 format and return a cftime date-time object
+    for the specified calendar type and date_type.
+    
     Args:
-        time_str (str): The time string to parse.
-        calendar (str): The calendar type (default is 'noleap').
+        time_str (str): The time string to parse (iso8061_).
+        cftime_calendar (cftime.Datetime): cftime calendar object (e.g. cftime.DatetimeNoleap) 
         date_type (str): Specifies if the date is a 'start' or 'end' date (default is 'start').
     Returns:
         cftime object: The parsed date-time object for the specified calendar.
+
+    If `date_type=start`, any date parameters not specified get set to the beginning
+    of the period. If `date_type=end`, any date parameters not specified get set to
+    the end of the period. 
+
+    Examples:
+        _parse_time('2016-01', cftime_calendar=cftime.DatetimeNoLeap, date_type='start)
+            cftime.DatetimeNoLeap(2016, 1, 1, 0, 0, 0, 0, has_year_zero=True)
+
+        _parse_time('2016-01', cftime_calendar=cftime.DatetimeNoLeap, date_type='end)
+            cftime.DatetimeNoLeap(2016, 1, 31, 23, 59, 59, 999999, has_year_zero=True)
+        
+        _parse_time('2016-01-15 16:00', cftime_calendar=cftime.DatetimeNoLeap)
+            cftime.DatetimeNoLeap(2016, 1, 15, 16, 0, 0, 0, has_year_zero=True)
     """
     if not time_str:
         raise ValueError("Time string must be provided")
@@ -35,6 +49,8 @@ def _parse_time(time_str, cftime_calendar, date_type='start'):
     else:
         raise ValueError('date_type must be "start" or "end"')
         
+# xarray has get_date_type, which this is similar to. Error handling is better
+# in this version.
 def _get_cftime_class(calendar='noleap'):
     """
     Return the appropriate cftime class for the specified calendar type.
@@ -61,7 +77,9 @@ def _get_cftime_class(calendar='noleap'):
 
 # Part of the hack below
 def parse_frequency(freq):
-    '''split a frequency string into the multiplier and the base frequency (e.g. 12MS n=12, base_freq=MS)'''
+    '''split a frequency string into the multiplier and the 
+    base frequency (e.g. 12MS n=12, base_freq=MS)
+    '''
     match = re.match(r"(\d+)?(\D+)", freq)
     if match:
         multiplier = int(match.group(1)) if match.group(1) else 1
@@ -73,11 +91,33 @@ def parse_frequency(freq):
 # This is a hack, and better replaced with xarray logic
 # just have to figure out which functions
 def adjust_start_date(start, freq):
+    '''Given a start date with a specified resolution (precision)
+       and a frequency (perhaps better duration), adjust the start 
+       so that it corresponds to the beginning of the "resolution"
+       specified in frequency.
+
+       Args:
+            start (cftime) : a cftime instance
+            freq (str) : the time duration/frequency
+
+       Examples:
+       cftime_utils.adjust_start_date(cftime.DatetimeNoLeap(2016,1,14), '12MS')
+        cftime.DatetimeNoLeap(2016, 1, 1, 0, 0, 0, 0, has_year_zero=True)
+
+        -> notice the resulting cftime starts on Jan 1, whereas the input time
+           started on Jan 14. 
+
+        cftime_utils.adjust_start_date(cftime.DatetimeNoLeap(2016,1,14,16,00), '12MS')
+            cftime.DatetimeNoLeap(2016, 1, 1, 0, 0, 0, 0, has_year_zero=True)
+
+        cftime_utils.adjust_start_date(cftime.DatetimeNoLeap(2016,1,14,16,00), '1D')
+            cftime.DatetimeNoLeap(2016, 1, 14, 0, 0, 0, 0, has_year_zero=True)            
+    '''
     _, base_freq = parse_frequency(freq)
     if base_freq == 'MS':  # Month Start
-        return start.replace(day=1)
+        return start.replace(day=1, hour=0, minute=0, second=0)
     elif base_freq == 'YS':  # Year Start
-        return start.replace(month=1, day=1)
+        return start.replace(month=1, day=1, hour=0, minute=0, second=0)
     elif base_freq == 'D':  # Day Start
         return start.replace(hour=0, minute=0, second=0)
     elif base_freq == 'H':  # Hour Start

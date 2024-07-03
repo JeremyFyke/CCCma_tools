@@ -21,8 +21,10 @@ class SimpleShellSequencer:
     work_dir: str 
     scheduler: Scheduler              
     scheduler_submission_command: str # e.g. qsub or sbatch
+    # for start and end, they are labelled "time" and now time is passed. 
+    # But usage below expects year. Will break if time is specified to higher precision.
     start_time: str  # logically belongs more in jobs, but KISS here
-    end_time: str
+    end_time: str    
     # All jobs handled by this scheduler.
     jobs: OrderedDict = field(default_factory=OrderedDict)    
     resubmit_flags: list = field(default_factory=list)
@@ -74,7 +76,7 @@ class SimpleShellSequencer:
         # All jobs have this
         header_content = [
             "# Imsi created shell timing file",
-            f"START_YEAR={start_time}",
+            f"START_YEAR={start_time}", # Should not map time into year. Works now but will break. Either use time or input the year.
             f"END_YEAR={end_time}",
         ] 
         time_counters = [f'{counter}={start_time}' for counter in self.time_counter_names] # Add the individual cycling flags
@@ -96,7 +98,7 @@ class SimpleShellSequencer:
                                         **kwargs,
                                         ) -> List:
         """
-        V Out of date V
+        V Docstring out of date V
         Generate submission file content for the simple shell sequencer,  with depenedcy and resubmission logic, relying on 
         config/.simulation.time.state time tracking.  
         Inputs:
