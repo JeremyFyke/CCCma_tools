@@ -1,0 +1,28 @@
+#!/bin/bash
+_git_sbranch ()
+{
+    _git_branch "$@"
+}
+_git_scheckout ()
+{
+    _git_checkout "$@"
+}
+_git_scommit ()
+{
+    _git_commit "$@"
+}
+_git_sfetch ()
+{
+    _git_fetch "$@"
+}
+_git_smerge ()
+{
+    _git_merge "$@"
+}
+
+# TODO git-spush - can't implement like this above functions because
+# there are issues handling completion of the branch name (but remote
+# is ok). This is because git push relies internally on
+# __git_complete_remote_or_refspec() which will not recognize the
+# command git spush
+# (related info here: https://stackoverflow.com/a/20340631)
