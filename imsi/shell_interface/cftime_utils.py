@@ -84,6 +84,7 @@ def parse_frequency(freq):
     if match:
         multiplier = int(match.group(1)) if match.group(1) else 1
         base_freq = match.group(2)
+        #print(multiplier)
         return multiplier, base_freq
     else:
         raise ValueError(f"Frequency '{freq}' is not supported.")

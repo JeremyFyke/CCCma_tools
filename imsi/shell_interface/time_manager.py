@@ -2,7 +2,7 @@ import re
 import cftime
 import xarray
 from datetime import timedelta
-from imsi.shell_interface.cftime_utils import get_date_type, adjust_start_date, _parse_time
+from imsi.shell_interface.cftime_utils import get_date_type, adjust_start_date, _parse_time, parse_frequency
 class SimulationTime:
     """
     A class to store simulation time variables and provide a few utility functions
@@ -34,14 +34,24 @@ class SimulationTime:
         self.model_internal_chunk_size = model_internal_chunk_size
         self.postproc_chunk_size = postproc_chunk_size
 
-        self.model_outer_chunk_start_list = self._get_chunk_start_list(self.run_segment_start_time, self.run_segment_stop_time, self.model_chunk_size)
-        self.model_inner_chunk_start_list = self._get_chunk_start_list(self.run_segment_start_time, self.run_segment_stop_time, self.model_internal_chunk_size)
-        self.postproc_chunk_start_list = self._get_chunk_start_list(self.run_segment_start_time, self.run_segment_stop_time, self.postproc_chunk_size)
+        (self.model_outer_job_start_list, 
+         self.model_outer_job_end_list) = self._get_job_start_end_date_lists(self.run_segment_start_time, 
+                                                                            self.run_segment_stop_time, 
+                                                                            self.model_chunk_size)
+        (self.model_inner_job_start_list,
+         self.model_inner_job_end_list) = self._get_job_start_end_date_lists(self.run_segment_start_time, 
+                                                                                 self.run_segment_stop_time, 
+                                                                                 self.model_internal_chunk_size)
+        
+        (self.postproc_job_start_list,
+         self.postproc_job_end_list) = self._get_job_start_end_date_lists(self.run_segment_start_time, 
+                                                                                self.run_segment_stop_time, 
+                                                                                self.postproc_chunk_size)
 
-        self.number_of_model_chunks = len(self.model_outer_chunk_start_list)
-        self.number_of_model_inner_chunks = len(self.model_inner_chunk_start_list)
-        self.number_of_postproc_chunks = len(self.postproc_chunk_start_list)
-
+        self.number_of_model_chunks = len(self.model_outer_job_start_list)
+        self.number_of_model_inner_chunks = len(self.model_inner_job_start_list)
+        self.number_of_postproc_chunks = len(self.postproc_job_start_list)
+        
     @classmethod
     def from_kwargs(cls, **kwargs):
         '''
@@ -103,15 +113,21 @@ class SimulationTime:
             for freq in ['year', 'month', 'day', 'hour', 'minute', 'second']:
                 formatted_time_vars[base_variable + '_' + freq] = getattr(this_cftime, freq)
         
-        for chunk in ['number_of_model_chunks', 'number_of_model_inner_chunks', 'number_of_postproc_chunks']:
+        for chunk in ['number_of_model_chunks', 'number_of_model_inner_chunks', 
+                      'number_of_postproc_chunks']:
             formatted_time_vars[chunk] = getattr(self, chunk)
 
+
+        # This is a hack to just put in the duration mulitplier, assuming it is in months.    
+        for chunk in ['model_chunk_size', 'model_internal_chunk_size', 'postproc_chunk_size']:
+            mulitplier, _ = parse_frequency(getattr(self, chunk))
+            formatted_time_vars[chunk] = mulitplier
         return formatted_time_vars
 
-    def _get_chunk_start_list(self, start: cftime.datetime, end: cftime.datetime, frequency: str):
+    def _get_job_start_end_date_lists(self, start: cftime.datetime, end: cftime.datetime, duration: str):
         '''
-            Get all the dates that occur at "frequency" between start and end date, i.e. the chunk
-            start dates.
+            Get an array of job start and end dates, given "segement" start and end dates, and a duration
+            of chunking.
 
             Uses xarray date range generation, and frequency conventions
 
@@ -121,7 +137,7 @@ class SimulationTime:
             duration (str): The duration specifying the step size.
 
         Returns:
-            List of cftimes
+            (job_start_array, job_end_array)  (tuple): tuple of lists containing cftimes of job start/ends
         '''
         # use xarray to generate a cftime_range. This requires quite a few functions/classes to achieve,
         # so they we not replicated here (but could be considered for stability and to remove xarray dependency,
@@ -134,19 +150,22 @@ class SimulationTime:
         # We must adjust the start, to handle cases, for example:
         # start='2000-01-02', end='2000-12-31'
         # which will lead to the range starting at '2000-02-01' if frequency is 'MS'  
-        adjusted_start = adjust_start_date(start, frequency) # this function should be replaced as it is limited
-        cfrange = list(xarray.cftime_range(adjusted_start, end, periods=None, freq=frequency, calendar=self.calendar))
-        cfrange[0] = start # We want the first element to be the actual specified start; All other fields will fall on a freq boundary
-        return cfrange
+        adjusted_start = adjust_start_date(start, duration) # this function should be replaced as it is limited
+        job_starts = list(xarray.cftime_range(adjusted_start, end, periods=None, freq=duration, calendar=self.calendar))
+        job_starts[0] = start # We want the first element to be the actual specified start; All other fields will fall on a freq boundary
+        job_ends = list(xarray.cftime_range(adjusted_start, periods=len(job_starts) + 1, 
+                                            freq=duration, calendar=self.calendar) - timedelta(seconds=1))[1::] # shift it back one
+        job_ends[-1] = end # We want the last element to be the actual specified end; 
+        return (job_starts, job_ends) 
 
 def test():
     # Basic test
     args = {
         'run_start_time': '6000-01-05',
         'run_stop_time': '6009-12',
-        'run_segment_start_time': '6000-01-05',
-        'run_segment_stop_time': '6009-12-15',
-        'model_chunk_size': '12MS',
+        'run_segment_start_time': '6000-01-05 17',
+        'run_segment_stop_time': '6000-01-06 17',
+        'model_chunk_size': '26H',
         'model_internal_chunk_size': '12MS',
         'postproc_chunk_size': '12MS',
     }
@@ -157,7 +176,8 @@ def test():
     import json
     print(json.dumps(tvars, indent=2))
     #print("\n")
-    [print(d) for d in simulation_vars.model_outer_chunk_start_list]
+    for (s,e) in zip(simulation_vars.model_outer_job_start_list, simulation_vars.model_outer_job_end_list):
+        print(s, '   --   ', e)
     ##print("\n")
     #[print(d) for d in simulation_vars.model_inner_chunk_start_list]
 
