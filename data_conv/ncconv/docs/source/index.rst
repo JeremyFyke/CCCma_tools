@@ -7,7 +7,7 @@ Welcome to Pycmor's documentation!
 ==================================
 
 :code:`Pycmor` is a :code:`python` interface that works with PCMDI's Climate Model Output Rewriter, or 
-`CMOR <https://cmor.llnl.gov/>`_, that has been written to convert CCCma's CanESM model output 
+`CMOR <https://github.com/PCMDI/cmor>`_, that has been written to convert CCCma's CanESM model output 
 into CMIP format. This software has many moving parts, and gets information from **a lot** of 
 different locations, so in addition to laying out how to use this software,  this documentation 
 aims to educate users on what information is used where, and how the API works.
@@ -22,6 +22,7 @@ aims to educate users on what information is used where, and how the API works.
     :maxdepth: 2
     :caption: Further Reading:
 
+    project_conversions
     conv_process
     optional_decks 
     nightly_blds

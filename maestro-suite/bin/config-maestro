@@ -92,7 +92,7 @@ def config_task_resource_files(resource_directory: Path, config_settings: dict):
         # try to get the resource request (will return None if not present)
         task_resource_request = config_settings.get(task_name, None)
         if task_resource_request:
-
+            
             # load the batch specs from the current resource file
             task_resource_contents = ET.parse(task_resource_file)
             task_resource_specs = task_resource_contents.getroot()
@@ -276,7 +276,7 @@ def set_expoptions_file(sequencer_root_directory : Path, defaults_directory : Pa
     expoptions_content = ET.parse(run_expoptions_file)
     expoptions = expoptions_content.getroot()
     expoptions.set("displayName", config_settings['RUNID'])
-    expoptions.set("shortname", config_settings['RUNID'])
+    expoptions.set("shortName", config_settings['RUNID'])
     expoptions_content.write(run_expoptions_file)
 
 def set_experiment_flow(module_directory: Path, defaults_directory: Path, config_settings: dict):

@@ -220,7 +220,7 @@ function ref_env_setup(){
     ref_env_alter_env_setup_file # the extracted 'env_setup_file'
     ref_env_alter_vcs_env_files  # the version controlled env files
 
-    # compile utilities (diags, nc2ccc, etc)
+    # compile utilities (diags, etc)
     ref_env_compile_utils
 
     # set permissions
@@ -285,7 +285,6 @@ function ref_env_compile_utils(){
     local _make_template=${WRK_DIR}/config/make.template.intel
     local _comp_env_file=${WRK_DIR}/config/compilation_environment
     local _candiag_build_dir=${canesm_source_dir}/CanDIAG/build
-    local _nc2ccc_build_dir=${canesm_source_dir}/CCCma_tools/data_conv/nc2ccc
     local _remote_command
 
     echo "... compiling utilities and diagnostics"
@@ -308,23 +307,12 @@ function ref_env_compile_utils(){
     _remote_command+="&& make plot_pgms COMPILER_TEMPLATE=${_make_template} > ${WRK_DIR}/plot_bin_comp.log 2>&1"
     ssh $FRONTEND "${_remote_command}" >> remote_cmd.log 2>&1
 
-    # compile nc2ccc
-    _remote_command="source ${_env_setup_file} "
-    _remote_command+="source ${_comp_env_file} "
-    _remote_command+="&& cd ${_nc2ccc_build_dir} "
-    _remote_command+="&& make nc2ccc > ${WRK_DIR}/nc2ccc_comp.log 2>&1"
-    ssh $BACKEND "${_remote_command}" >> remote_cmd.log 2>&1
-
     # Add compiled locations to locations that will be placed on the user's $PATH
     #-- diagnostics
     ( cd $WRK_DIR ; \
       mkdir executables; \
       cd executables; \
       ln -s ${canesm_source_dir}/CanDIAG/build/bin bin_diag )
-
-    #-- nc2ccc
-    ( cd $WRK_DIR/bin ; \
-      ln -s ${canesm_source_dir}/CCCma_tools/data_conv/nc2ccc/nc2ccc )
 
     echo "... compiled!"
     return 0

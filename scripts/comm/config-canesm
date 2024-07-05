@@ -219,11 +219,11 @@ function config_agcm_canam_settings(){
                              ap_alf \
                              ap_taus1 \
                              ap_ct \
-			     ap_gwd_fcrit \
-			     ap_gwd_gphil \
-                             radforce \
-                             _char_radforce_scenario \
-                             radforce_trop_idx >> ${mod_nl_log_file} 2>&1
+                             ap_aero_cuscale \
+                             ap_vrtdf_almc_min_land \
+                             ap_vrtdf_almc_min_ocean \
+                             ap_gwd_fcrit \
+                             ap_gwd_gphil >> ${mod_nl_log_file} 2>&1
 
     mod_nl canam_settings    ntld            \
                              ntlk            \
@@ -275,7 +275,10 @@ function config_agcm_canam_settings(){
                           ghg_f11_scn_offset  \
                           ghg_f12_scn_offset  \
                           ghg_f113_scn_offset \
-                          ghg_f114_scn_offset >> ${mod_nl_log_file} 2>&1
+                          ghg_f114_scn_offset \
+                          radforce \
+                          _char_radforce_scenario \
+                          radforce_trop_idx >> ${mod_nl_log_file} 2>&1
 
 # Set the runtime model options for changed settings in the verified runmodes
     gas_chem=$gaschem
@@ -295,11 +298,42 @@ function config_agcm_canam_settings(){
                           pp_solar_const  \
                           xtrapla1        \
                           xtrapla2        \
+                          aodpth_masked   \
+                          switch_cosp_diag \
+                          switch_pbl_diag \
+                          agcm_classic    \
                           relax_lake      \
-                          cslm_mod        \
-                          with_2022_emissions \
                           specified_co2   \
                           specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
+
+# v5.2 release cycle developmental settings. 
+# Note that some of the settings will be removed at the end of the v5.2 release development cycles.
+    mod_nl canam_settings cslm_mod        \
+                          with_2022_emissions \
+                          use_tke \
+                          _char_scheme_deep_conv \
+                          _char_scheme_rad \
+                          _char_aeromxdata_resoln \
+                          rad_flux_nstrm >> ${mod_nl_log_file} 2>&1
+}
+
+function config_agcm_classic_settings(){
+
+    # Set the runtime options for changed settings in the CLASSIC runmodes.
+
+    mod_nl classic_settings dofire         \
+                            transientPOPD  \
+                            fixedYearPOPD  \
+                            PFTCompetition \
+                            inibioclim     \
+                            start_bare     \
+                            Ncycle_on      \
+                            fertilizeron   \
+                            transientFER   \
+                            fixedYearFER   \
+                            depositionon   \
+                            transientDEP   \
+                            fixedYearDEP  >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_agcm_namelists(){
@@ -350,6 +384,9 @@ function get_and_config_agcm_namelists(){
     fi
     if [[ "$namelists_to_extract" == *canam_settings* ]]; then
         config_agcm_canam_settings
+    fi
+    if [[ "$namelists_to_extract" == *classic_settings* ]]; then
+        config_agcm_classic_settings
     fi
 }
 
@@ -468,19 +505,50 @@ function config_nemo_namelist(){
     fi
 
     # Interannual forcing consideration
-    if [[ $nemo_forcing == "bulk_iaf" ]]; then
-        local sn_wndi=" 'uwnd10m'     ,         6         , 'U_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Uwnd' "
-        local sn_wndj=" 'vwnd10m'     ,         6         , 'V_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Vwnd' "
-        local sn_qsr="  'qsw'         ,        24         , 'SWDN_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
-        local sn_qlw="  'qlw'         ,        24         , 'LWDN_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
-        local sn_tair=" 'tair10m'     ,         6         , 'T_10_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
-        local sn_humi=" 'humi10m'     ,         6         , 'Q_10_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
-        local sn_prec=" 'precip'      ,        -1         , 'PRC_MOD' ,   .true.    , .false. , 'yearly'  , '' , '' "
-        local sn_snow=" 'snow'        ,        -1         , 'SNOW'    ,   .true.    , .false. , 'yearly'  , '' , '' "
-        local sn_tdif=" 'taudif_core' ,        24         , 'taudif'  ,   .false.    , .false. , 'yearly'  , '' , '' "
-        local sn_rnf=" 'runoff',        -1         , 'runoff'    ,   .true.     , .false. , 'yearly'  , '', '' "
-        local sn_cnf=" 'runoff',        -1         , 'socoeff'   ,   .true.     , .false. , 'yearly'  , '', '' "
-        mod_nl namelist sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_tdif sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1
+    if [[ $config == "OMIP" ]]; then
+        if [[ "$runmode" = OMIP1* ]]; then
+            local sn_wndi=" 'uwnd10m'     ,         6         , 'U_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Uwnd' "
+            local sn_wndj=" 'vwnd10m'     ,         6         , 'V_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Vwnd' "
+            local sn_qsr="  'qsw'         ,        24         , 'SWDN_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
+            local sn_qlw="  'qlw'         ,        24         , 'LWDN_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
+            local sn_tair=" 'tair10m'     ,         6         , 'T_10_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
+            local sn_humi=" 'humi10m'     ,         6         , 'Q_10_MOD',   .true.    , .false. , 'yearly'  , '' , '' "
+            local sn_prec=" 'precip'      ,        -1         , 'PRC_MOD' ,   .true.    , .false. , 'yearly'  , '' , '' "
+            local sn_snow=" 'snow'        ,        -1         , 'SNOW'    ,   .true.    , .false. , 'yearly'  , '' , '' "
+            local sn_rnf=" 'runoff'       ,        -1         , 'runoff'  ,   .true.    , .false. , 'yearly'  , '', '' "
+            local sn_cnf=" 'runoff'       ,        -1         , 'socoeff' ,   .true.    , .false. , 'yearly'  , '', '' "
+            local sn_sss="   'sss_data'   ,        -1.        , 'vosaline',    .true.   , .true. , 'yearly'  , '', '' "
+            mod_nl namelist sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow  sn_rnf sn_cnf sn_sss >> ${mod_nl_log_file} 2>&1
+        elif  [[ "$runmode" == "CORE-NY" ]]; then
+            local sn_wndi=" 'uwnd10m'     ,         6         , 'U_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bic2' , 'Uwnd' "
+            local sn_wndj=" 'vwnd10m'     ,         6         , 'V_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bic2' , 'Vwnd' "
+            local sn_qsr="  'qsw'         ,        24         , 'SWDN_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , '' "
+            local sn_qlw="  'qlw'         ,        24         , 'LWDN_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , '' "
+            local sn_tair=" 'tair10m'     ,         6         , 'T_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , '' "
+            local sn_humi=" 'humi10m'     ,         6         , 'Q_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , '' "
+            local sn_prec=" 'precip'      ,        -1         , 'PRC_MOD' ,   .false.    , .true. , 'yearly'  , 'weights_bil2' , '' "
+            local sn_snow=" 'snow'        ,        -1         , 'SNOW'    ,   .false.    , .true. , 'yearly'  , 'weights_bil2' , '' "
+            local sn_rnf="  'runoff_core_monthly',        -1         , 'sorunoff',   .true.     , .true. , 'yearly'  , '', '' "
+            local sn_cnf="  'runoff_core_monthly',        -1         , 'socoeff' ,   .true.     , .true. , 'yearly'  , '', '' "
+            local sn_sss="   'sss_data'   ,        -1.        , 'vosaline',    .true.   , .true. , 'yearly'  , '', '' "
+            mod_nl namelist sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow  sn_rnf sn_cnf sn_sss >> ${mod_nl_log_file} 2>&1
+        elif  [[ "$runmode" = OCN-CanESM5-* ]]; then
+            local sn_wndi=" 'uas_pi'     ,        24         , 'uas'      ,   .true.    , .false. , 'yearly'  , 'weights_bic2' , 'Uwnd' "
+            local sn_wndj=" 'vas_pi'     ,        24         , 'vas'      ,   .true.    , .false. , 'yearly'  , 'weights_bic2' , 'Vwnd' "
+            local  sn_qsr=" 'rsds_pi'    ,        24         , 'rsds'     ,   .true.    , .false. , 'yearly'  , 'weights_bil2' , '' "
+            local  sn_qlw=" 'rlds_pi'    ,        24         , 'rlds'     ,   .true.    , .false. , 'yearly'  , 'weights_bil2' , '' "
+            local sn_tair=" 'tas_pi'     ,        24         , 'tas'      ,   .true.    , .false. , 'yearly'  , 'weights_bil2' , '' "
+            local sn_humi=" 'huss_pi'    ,        24         , 'huss'     ,   .true.    , .false. , 'yearly'  , 'weights_bil2' , '' "
+            local sn_prec=" 'pr_pi'      ,        24         , 'pr'       ,   .true.    , .false. , 'yearly'  , 'weights_bil2' , '' "
+            local sn_snow=" 'prsn_pi'    ,        24         , 'prsn'     ,   .true.    , .false. , 'yearly'  , 'weights_bil2' , '' "
+            local sn_rnf=" 'runoff'      ,        -1         , 'friver'   ,   .true.    , .false. , 'yearly'  , '', '' "
+            local sn_cnf=" 'runoff'      ,        -1         , 'riv_mask' ,   .true.    , .false. , 'yearly'  , '', '' "
+            local sn_sss=" 'sss_data'    ,        -1.        , 'sos'      ,    .true.   , .false. , 'yearly'  ,  '', '' "
+            mod_nl namelist sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow  sn_rnf sn_cnf sn_sss >> ${mod_nl_log_file} 2>&1
+
+        else
+            bail "Error: Runmode is not valid"
+        fi
     fi
 
     if [[ $nemo_carbon == "on" ]] && [[ $nemo_trans_co2 == "on" ]]; then
@@ -750,14 +818,14 @@ function set_simulation_time_vars(){
     [[ $run_segment_stop_time  =~ ^[0-9]{1,4}$ ]] && run_segment_stop_time="${run_segment_stop_time}:12"
 
     # split dates
-    run_start_year=${run_start_time%:*}
-    run_start_month=${run_start_time#*:}
-    run_stop_year=${run_stop_time%:*}
-    run_stop_month=${run_stop_time#*:}
-    run_segment_start_year=${run_segment_start_time%:*}
-    run_segment_start_month=${run_segment_start_time#*:}
-    run_segment_stop_year=${run_segment_stop_time%:*}
-    run_segment_stop_month=${run_segment_stop_time#*:}
+    run_start_year=$( strip_leading_zeros ${run_start_time%:*})
+    run_start_month=$( strip_leading_zeros ${run_start_time#*:})
+    run_stop_year=$( strip_leading_zeros ${run_stop_time%:*})
+    run_stop_month=$( strip_leading_zeros ${run_stop_time#*:})
+    run_segment_start_year=$( strip_leading_zeros ${run_segment_start_time%:*})
+    run_segment_start_month=$( strip_leading_zeros ${run_segment_start_time#*:})
+    run_segment_stop_year=$( strip_leading_zeros ${run_segment_stop_time%:*})
+    run_segment_stop_month=$( strip_leading_zeros ${run_segment_stop_time#*:})
 
     # set assumed values
     ! is_defined $run_start_month && run_start_month=1
@@ -1090,7 +1158,7 @@ popd >> /dev/null
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # set up the data directories
 source config/${compute_system}.compute_system.cfg
-create_data_dirs 
+create_data_dirs
 
 if [[ $SEQUENCER == "MAESTRO" ]]; then
     config-maestro ${SEQ_EXP_HOME} ${WRK_DIR}/config

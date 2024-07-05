@@ -18,9 +18,14 @@ import warnings
 import traceback
 import json
 import cftime
+import sys
+
+STR_TYPES = (str,)
+if sys.version_info.major == 2: STR_TYPES += (unicode,)
 
 def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
-                 positive='down', user_f='cccma_user_input.json', cmor_logfile=None):
+                 positive='down', user_f='cccma_user_input.json', cmor_logfile=None,
+                 cmortables_dir='cmip6-cmor-tables/Tables', project=None):
     """Read a CCCma timeseries, define grids, and pass to CMOR
 
        Inputs:
@@ -36,6 +41,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
           cmor_dims  (list)         : List all the CMOR specified dimensions
           positive   (str)          : 'up' or 'down' for fluxes
           user_f     (str)          : filename (or fullpath) of the user json file to be used by cmor
+          project (str)             : Name of project that has defined the CMOR tables, e.g. "CMIP6".
 
       Outputs:
           CMOR output is written to stdout/stderr
@@ -55,12 +61,12 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
 
     # CMOR tables location and setup
     d = {
-        'inpath'                : 'cmip6-cmor-tables/Tables'
-    ,   'netcdf_file_action'    : cmor.CMOR_REPLACE_4
+        'inpath'                : cmortables_dir,
+        'netcdf_file_action'    : cmor.CMOR_REPLACE_4,
     }
     # if log file defined and has a unicode string name set into cmor
     if cmor_logfile:
-        if isinstance(cmor_logfile, (str, unicode)):
+        if isinstance(cmor_logfile, STR_TYPES):
             d.update({'logfile' : cmor_logfile})
         else:
             print("cmor log filename must be a unicoded string...")
@@ -73,12 +79,12 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     with open(user_f,'r') as f:
         user_tab = json.load(f)
     # Also load the coordinates table for some special dimensions
-    with open(d['inpath']+'/CMIP6_coordinate.json','r') as f:
+    with open(d['inpath']+'/{}_coordinate.json'.format(project),'r') as f:
         coord_tab = json.load(f)
 
     tables = {}
     # Load all needed tables and assign shorthand ids
-    tables['grids']      = cmor.load_table("CMIP6_grids.json")
+    tables['grids']      = cmor.load_table("{}_grids.json".format(project))
     tables['cmortable']  = cmor.load_table(cmortable)
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
