@@ -80,7 +80,7 @@ function setup_source_directories(){
 
     source_repo_location=${RUN_TEMP_FILES_STORAGE_DIR}/${canesm_runid}
     canesm_source_dir="${source_repo_location}/CanESM"
-    maestro_source_dir="${source_repo_location}/CanESM/CCCma_tools/maestro-suite"
+    maestro_source_dir="${source_repo_location}/CanESM/CCCma_tools/maestro-suite/default-config-canesm"
     experiment_table_dir="${source_repo_location}/experiment_table"
 
     # check if the parent directory exists

@@ -1,0 +1,11 @@
+hub
+stats
+sequencing
+listings
+logs
+*~
+#*#
+*#
+*.swp
+resources/resources.def
+/ExpOptions.xml

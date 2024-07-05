@@ -1,0 +1,26 @@
+#!/bin/bash
+#   model_run.tsk
+if [[ $CONFIG == "ESM" ]]; then
+    source u2-node-file-hack.sh
+fi
+
+# This task simply runs the main CanESM OMIP or ESM/AMIP run
+
+# set time params needed by runscript
+year=$(pad_integer $job_start_year 4)
+mon=$(pad_integer $job_start_month 2)
+current_year=$job_start_year
+
+# bring the time vars into the environment and re-source the shell params file to 
+#   account for vars that rely on them
+source ${WRK_DIR}/config/canesm-shell-params.sh
+
+# determine what run script needs to be ran
+case $CONFIG in
+    ESM|AMIP) run_script="gcmrun.sh"                ;;
+        OMIP) run_script="ogcmrun.sh"               ;;
+           *) bail "Invalid CONFIG --> $CONFIG <--" ;;
+esac
+
+# source the run script
+source ${CANESM_SRC_ROOT}/CanDIAG/diag4/$run_script
