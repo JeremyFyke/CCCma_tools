@@ -1,6 +1,6 @@
 #!/bin/bash
 
-printf "\n=====>  AGCM_Plotmix starts: $(date) ###########\n\n"
+printf "\n=====>  CanAM_Plotmix starts: $(date) ###########\n\n"
 
 ###############################################################
 #Objective: multi-year ploting with plotmix
@@ -8,30 +8,20 @@ printf "\n=====>  AGCM_Plotmix starts: $(date) ###########\n\n"
 #
 set -e
 
+
   pool_uxxx=pc
   run=${runid}
   USER=${USER}
   JOBNAME=${runid}
 
+  lon=$(echo "$resol" | cut -f1 -d'_' | $AWK '{printf "%5i", $1}')
+  lat=$(echo "$resol" | cut -f2 -d'_' | $AWK '{printf "%5i", $1}')
+
   m01="  012";  d="B";
   kax="    1"; kin="    1"; lxp="    0"; map="    0"; b="  +";
 
-  lrt="   63"; lmt="   63"; typ="    2";
-  lon="  128"; lat="   64"; npg="    3";
+  lrt="   63"; lmt="   63"; typ="    2"; npg="    3";
   ncx="    2"; ncy="    2";
-  resol=128_64;
-
-#  * ............................ Condef Parameters ............................
-
-  nocldo=off
-  stat2nd=off
-  datatype=specsig
-  blckcld=on
-  debug=off
-  obsdat=on
-  colourplots=on
-  shade=off
-  plunit="vic";
 
   range=${pool_start_year}"m"${pool_start_month}"_"${run_stop_year}"m"${pool_stop_month}
   for days in MAM JJA SON DJF ; do
@@ -43,6 +33,8 @@ set -e
     erafile=pd_era_int_200309_200808_${season}_;
     obspcp_cmap=pd_cmap_month_200309_200808_144x72_pcpn_${season};
     obspcp_gpcp=pd_gpcp2.3_month_200309_200808_144x72_pcp_${season};
+    obspcp_era5=pd_era5_200309_200808_gp_pcp_${season};
+    obspcpc_era5=pd_era5_200309_200808_gp_pcpc_${season};
     obsceres=pd_ceres_ebaf_toa_v2_7_200309-200808_grid_${season};
     obsceres_msk=pd_ceres_ebaf_toa_v2_7_200309-200808_grid_tmask_${season};
     ceres_cld=pd_ceres_syn1deg_terra_ed2_5_subset_200309_200808_grid_${season};
@@ -53,7 +45,6 @@ set -e
     obsssmi_msk=pd_ssmi_1987_2007_tmask_${season};
     warren_cld=pd_warren_cld_73_37;
     obssnow=pd_blended_mean4_gl_200309_200808_gp_sno_${season};
-    mask=gcm3.5_landmask_128x64v5;
 #
     join=3
     source plotmix16.sh
@@ -95,7 +86,6 @@ set -e
   day1="WINTER";  day2="SPRING"; day3="SUMMER"; day4="FALL"; days="ANN";
 
   ocean_mask_file="uwl_mhbasin_128_64";
-  land_mask="new_mask_128_64";
   shades1="              7  186  183  180  140  105  103  101";
   values1="               -100.      -50.      -0.1      +.01       50.      100.";
   kax="    1"; kin="    1"; lxp="    0"; map="    0"; b="  +";
@@ -107,4 +97,4 @@ set -e
 
   source heatrans16.sh
 
-  printf "\n=====>  AGCM Plotmix ends: $(date) ###########\n\n"
+  printf "\n=====>  CanAM Plotmix ends: $(date) ###########\n\n"
