@@ -146,7 +146,7 @@ def config_task_resource_files(resource_directory: Path, config_settings: dict):
                 batch_specs.set(maestro_resource_key, str(resource_val))
             task_resource_contents.write(task_resource_file)
 
-def get_config_settings(config_directory: str, root_config_file: str = "canesm-shell-params.sh") -> dict:
+def get_config_settings(config_directory: str, root_config_file: str = "shell_parameters") -> dict:
     """
         Load in the necessary configuration parameters for maestro, from the given
         configuration directory.
@@ -166,21 +166,12 @@ def get_config_settings(config_directory: str, root_config_file: str = "canesm-s
     path_to_root_config_file = Path(config_directory).joinpath(root_config_file)
     with open(path_to_root_config_file, "r") as opened_config_file:
         for line in opened_config_file:
-            key, value = line.strip().split("=",1)
-            config_settings[key] = value
-
-    # load any downstream config settings
-    ## compute system settings
-    if "compute_system" in config_settings:
-        compute_system = config_settings["compute_system"]
-        compute_system_config_file = f"{compute_system}.compute_system.cfg"
-        path_to_compute_system_file = Path(config_directory).joinpath(compute_system_config_file)
-        with open(path_to_compute_system_file, "r") as opened_config_file:
-            for line in opened_config_file:
-                key, value = line.strip().split("=")
-                if key in config_settings:
-                    raise KeyError(f"{key} found in multiple configuration files!")
+            if "=" in line:
+                key, value = line.strip().split("=",1)
+                if "export" in key:
+                    key = key.replace("export ", "")
                 config_settings[key] = value
+
 
     # translate compute resource resource request to maestro resource specs
     translate_resource_requests(config_settings)
@@ -262,17 +253,18 @@ def translate_resource_requests(config_settings : dict):
     # note that the way the model_run procs gets set will need to be updated when we no longer
     #   use a request node count
     resource_request_mods = {
-        "model_run" : {
-            "processors" : _set_processors('phys_node', config_settings),
-            "memory"     : _set_memory('gcmmem', config_settings),
-            "wallclock"  : _set_wallclock('gcmtime', config_settings)
-        },
-        "agcm_diag" : {
-            "memory" : _set_memory('memory_agcm_diag', config_settings)
-        },
-        "agcm_runtime_diag" : {
-            "memory" : _set_memory('memory_agcm_rtd', config_settings)
-        }}
+    #    "model_run" : {
+    #        "processors" : _set_processors('phys_node', config_settings),
+    #        "memory"     : _set_memory('gcmmem', config_settings),
+    #        "wallclock"  : _set_wallclock('gcmtime', config_settings)
+    #    },
+    #    "agcm_diag" : {
+    #        "memory" : _set_memory('memory_agcm_diag', config_settings)
+    #    },
+    #    "agcm_runtime_diag" : {
+    #        "memory" : _set_memory('memory_agcm_rtd', config_settings)
+    #    }
+    }
 
     # populate fields in config_settings, if modifications are actually requested
     for task_name in resource_request_mods:
@@ -326,15 +318,15 @@ def set_experiment_flow(module_directory: Path, defaults_directory: Path, config
         module_flow_files[module] = run_flow_file
 
     # configure the necessary flow files
-    if config_settings['config'] == "AMIP":
+    if config_settings['model_config'] == "AMIP":
         # remove ESM ocean, and OMIP nodes
         trim_nodes(".*ocean.*", module_flow_files['postproc'])
         trim_nodes(".*omip.*", module_flow_files['postproc'])
-    elif config_settings['config'] == "OMIP":
+    elif config_settings['model_config'] == "OMIP":
         # remove ESM agcm, and AMIP nodes
         trim_nodes(".*agcm.*", module_flow_files['postproc'])
         trim_nodes(".*amip.*", module_flow_files['postproc'])
-    elif config_settings['config'] == "ESM":
+    elif config_settings['model_config'] == "ESM":
         # remove AMIP and OMIP nodes
         trim_nodes(".*amip.*", module_flow_files['postproc'])
         trim_nodes(".*omip.*", module_flow_files['postproc'])
@@ -511,6 +503,8 @@ def parse_args():
 if __name__ == '__main__':
     args = parse_args()
     config_settings = get_config_settings(config_directory = args['config_dir'])
+    #import json
+    #print(json.dumps(config_settings, indent=2))
     config_maestro(sequencer_directory = args['sequencer_dir'],
                     config_settings = config_settings)
 
