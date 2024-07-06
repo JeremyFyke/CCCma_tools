@@ -454,7 +454,7 @@ function update_gem_counters(){
 
 function update_nemo_counters(){
     set -e
-    # Update nemo counters for the given start/stop dates, where the start/stop dates are
+    # Update nemo counters for the given start/stop dates, where the start/dates are
     #   input in YYYY-MM-DD
     #
     #   Assumptions: 
