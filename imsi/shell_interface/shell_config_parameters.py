@@ -3,12 +3,8 @@
 
 from imsi.utils.dict_tools import flatten, replace_curlies_in_dict
 from imsi.utils.general import get_date_string
-from imsi.shell_interface.time_manager import SimulationTime
+from imsi.time_manager.time_manager import SimulationTime
 import copy
-import re
-
-# TODO: better deal with paths/dirs. Remove assumptions and ad hoc creations.
-#      - instead explicitly pass locations/paths to write files, or to copy things to
 
 def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dict:
     """Set shell parameters based on shell_config.json and internal imsi variables
@@ -43,8 +39,8 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
     sequencing_config = replace_curlies_in_dict(sequencing_config, full_config_dict)
 
     # Use the time_manager module to get detailed timers for insertion into shell_parameters
-    simulation_vars = SimulationTime.from_kwargs(**sequencing_config['parameters']['run_dates'])
-    tvars  = simulation_vars._format_time_vars()
+    sim_timers = SimulationTime.from_kwargs(**sequencing_config['parameters']['run_dates'])
+    tvars  = sim_timers._format_time_vars()
 
     # This adds selected information from each component to the list of shell parameters, include exe names and MPI sizes.
     # Having this accessing of the values inside the dict reflects substantial coupling!
@@ -57,6 +53,7 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
             local_shell_config[f'{component}_OMPTHREADS'] = component_config["resources"]["ompthreads"]
         if "config" in component_config.keys():
             local_shell_config[f'{component}_CONFIG'] = component_config["config"]
+
     local_shell_config.update(tvars)
     return local_shell_config
 

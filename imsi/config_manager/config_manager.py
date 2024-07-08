@@ -23,7 +23,6 @@
    Neil Swart, April 2024
 """
 # TODO:
-#   - Add diagnostic config
 #   - Add a setup / user config (selections incoming from setup / subsequent "config" calls)
 #   - Perhaps represent/process shell_parameters more explicitly
 
@@ -106,7 +105,21 @@ class Utilities:
     '''
     parameters: dict
 
-
+@dataclass
+class ShellParameters:
+    '''Shell parameters template that will be populated
+       and made available to downstream scripting
+    '''
+    parameters: dict
+class ShellParametersFactory():
+    '''instantiate shell parameters including parsing variable replacement'''
+    @staticmethod
+    def create_from_database(db: ConfigDatabase, machine, compiler_name: str = None):
+    # Note: does this make sense? The shell parameters must be populated by variables
+    # in the configuration. Therefore, it does not seem it could be done here.
+    # Rather, we probably need a concept of templates, and that templates are filled
+    # within the configuration itself. This would then apply to all files.
+        pass    
 class ConfigDatabase(ABC):
     '''Defines an abstract interface for a config DB
        This might be useful if in the future different DBs could be used.
@@ -341,6 +354,7 @@ class Configuration:
     setup_params: SetupParams
     utilities: Utilities
     sequencing: Sequencing
+    shell_parameters: ShellParameters
 
     # This is to replace all values in double curlies
     # with values from within the configuration. It will
@@ -367,6 +381,7 @@ class Configuration:
             setup_params=SetupParams(**config_dict['setup_params']),
             utilities=Utilities(**config_dict['utilities']),
             sequencing=Sequencing(**config_dict['sequencing']),
+            shell_parameters=ShellParameters(**config_dict['shell_parameters'])
         )
     
     def get_subconfig(self, config_name: str) -> Dict:
@@ -426,6 +441,7 @@ class ConfigManager:
         setup_params = self.create_SetupParams(setup_params) # improvable
         utilities = self.create_utilities()
         sequencing = self.create_sequencing()
+        shell_parameters = self.create_shell_parameters
 
         # This is important. Combining the model and experiment configurations, with the experiment
         # values taking precedence in the case of overlap.
@@ -436,7 +452,7 @@ class ConfigManager:
         
 
         return Configuration(merged_model_experiment, machine, compiler, diagnostics, 
-                             setup_params, utilities, sequencing)
+                             setup_params, utilities, sequencing, shell_parameters)
 
     def create_experiment(self, experiment_name: str) -> Experiment:
         experiment_data = self.db.get_parsed_config('experiments', experiment_name)
@@ -466,7 +482,11 @@ class ConfigManager:
     def create_sequencing(self) -> Sequencing:
         sequencing_data = copy.deepcopy(self.db.get_config('sequencing'))
         return Sequencing(parameters=sequencing_data)
-        
+
+    def create_shell_parameters(self) -> ShellParameters:
+        shell_param_template = copy.deepcopy(self.db.get_config('shell_config'))
+        return ShellParameters(parameters=shell_param_template) 
+
     # Simple serialization
     def save_configuration(self, configuration: Configuration, filepath: str):
         """Save the configuration to a file"""

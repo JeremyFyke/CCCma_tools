@@ -1,8 +1,33 @@
-import re
+'''
+This module generates timer information for simulations, based on a start date, end date, and a chunking 
+duration (amount of time to run the model). Specifically, the module will generate lists of all job start
+and stop dates, and from this, be able to assess the number of chunks to simulate. It also provides various
+functions for quering and formating time into strings / dicts.
+
+This module uses cftime and extensions of cftime from xarray, notably cftimeindex / ranges. The advantages
+of this implementation over previous shell based time logics are that:
+- handles precision down to nanoseconds (for "free")
+- does not assume monthly chunking (can support any chunk size)
+- defaults to, but does not assume a noleap calendar (other calendars easily supported)
+
+NCS, July 2024
+'''
 import cftime
 import xarray
+import json
 from datetime import timedelta
-from imsi.shell_interface.cftime_utils import get_date_type, adjust_start_date, _parse_time, parse_frequency
+from imsi.time_manager.cftime_utils import get_date_type, adjust_start_date, _parse_time, parse_frequency
+
+# TODO: 
+#   - Move the set_shell_config, including timer stuff, into config_manager
+#   - Have a shell_timers.py in shell_interface, and use that to write out time lists,
+#     and any other information required by downstream, e.g. segment times and chunking (need CV)
+#   - Add a CLI entry point to time manager, that would instantiate a SimulationTime and allow it
+#     to be queried (lower priority)
+
+#  Should be refactored. 
+# Could be a dataclass, with a Factory to instantiate.
+# init method to Factory and try to respect SRP which it does not now
 class SimulationTime:
     """
     A class to store simulation time variables and provide a few utility functions
@@ -35,16 +60,16 @@ class SimulationTime:
         self.postproc_chunk_size = postproc_chunk_size
 
         (self.model_outer_job_start_list, 
-         self.model_outer_job_end_list) = self._get_job_start_end_date_lists(self.run_segment_start_time, 
+         self.model_outer_job_end_list) = self._generate_job_start_end_date_lists(self.run_segment_start_time, 
                                                                             self.run_segment_stop_time, 
                                                                             self.model_chunk_size)
         (self.model_inner_job_start_list,
-         self.model_inner_job_end_list) = self._get_job_start_end_date_lists(self.run_segment_start_time, 
+         self.model_inner_job_end_list) = self._generate_job_start_end_date_lists(self.run_segment_start_time, 
                                                                                  self.run_segment_stop_time, 
                                                                                  self.model_internal_chunk_size)
         
         (self.postproc_job_start_list,
-         self.postproc_job_end_list) = self._get_job_start_end_date_lists(self.run_segment_start_time, 
+         self.postproc_job_end_list) = self._generate_job_start_end_date_lists(self.run_segment_start_time, 
                                                                                 self.run_segment_stop_time, 
                                                                                 self.postproc_chunk_size)
 
@@ -74,17 +99,8 @@ class SimulationTime:
         return cls(calendar, run_start_time, run_stop_time, run_segment_start_time, run_segment_stop_time,
                    model_chunk_size, model_internal_chunk_size, postproc_chunk_size)
 
-    def _validate_chunk_sizes(self):
-        """
-        Validate that chunk sizes divide evenly.
-        """      
-        #if self.number_of_model_chunks % self.model_internal_chunk_months != 0:
-        #    raise ValueError("Internal model chunk size doesn't divide evenly into the model job chunk size")
-
-        #if self.number_of_postproc_chunks % self.number_of_model_chunks != 0:
-        #    raise ValueError("Model job chunk size doesn't divide evenly into the postprocessing chunk size")
-    
-    # this should be useful in downstream infrastructure
+   
+    # this could be useful in downstream infrastructure, but not explicitly used yet
     def get_time_var(self, time_var: str, component: str, format_spec: str) ->str:
         """
         Retrieve a formatted time variable component.
@@ -104,19 +120,17 @@ class SimulationTime:
         """
         Create a dict of formatted time/chunk vars to meet the current canesm scripting interface
         """
-        dates2process=['run_start_time', 'run_stop_time', 'run_segment_start_time', 'run_segment_stop_time']
-        formatted_time_vars={}
-        for d in dates2process:
-            this_cftime = getattr(self, d)
-            base_variable = d.replace('_time', '')
-            formatted_time_vars[base_variable + '_date'] = this_cftime.strftime("%Y-%m-%d")
-            for freq in ['year', 'month', 'day', 'hour', 'minute', 'second']:
-                formatted_time_vars[base_variable + '_' + freq] = getattr(this_cftime, freq)
+        dates2process={'run_start': self.run_start_time, 
+                       'run_stop': self.run_segment_stop_time, 
+                       'run_segment_start': self.run_segment_start_time, 
+                       'run_segment_stop': self.run_segment_stop_time
+                       }
+        
+        formatted_time_vars=format_time_vars(dates2process)
         
         for chunk in ['number_of_model_chunks', 'number_of_model_inner_chunks', 
                       'number_of_postproc_chunks']:
             formatted_time_vars[chunk] = getattr(self, chunk)
-
 
         # This is a hack to just put in the duration mulitplier, assuming it is in months.    
         for chunk in ['model_chunk_size', 'model_internal_chunk_size', 'postproc_chunk_size']:
@@ -124,7 +138,7 @@ class SimulationTime:
             formatted_time_vars[chunk] = mulitplier
         return formatted_time_vars
 
-    def _get_job_start_end_date_lists(self, start: cftime.datetime, end: cftime.datetime, duration: str):
+    def _generate_job_start_end_date_lists(self, start: cftime.datetime, end: cftime.datetime, duration: str):
         '''
             Get an array of job start and end dates, given "segement" start and end dates, and a duration
             of chunking.
@@ -152,34 +166,76 @@ class SimulationTime:
         # which will lead to the range starting at '2000-02-01' if frequency is 'MS'  
         adjusted_start = adjust_start_date(start, duration) # this function should be replaced as it is limited
         job_starts = list(xarray.cftime_range(adjusted_start, end, periods=None, freq=duration, calendar=self.calendar))
-        job_starts[0] = start # We want the first element to be the actual specified start; All other fields will fall on a freq boundary
+        job_starts[0] = start # We want the first element to be the actual specified start; All other fields will fall on a period boundary
         job_ends = list(xarray.cftime_range(adjusted_start, periods=len(job_starts) + 1, 
-                                            freq=duration, calendar=self.calendar) - timedelta(seconds=1))[1::] # shift it back one
+                                            freq=duration, calendar=self.calendar) 
+                            - timedelta(seconds=1) # shift back 1 second from start times to get end times
+                        )[1::]                     # Do not use the first element (not an end time)
         job_ends[-1] = end # We want the last element to be the actual specified end; 
         return (job_starts, job_ends) 
 
-def test():
+def get_job_date_components_for_interation(sim_time: SimulationTime, iteration):
+    '''
+    Get the job date components (date, year, month, day...) given a specified integer iteration (or chunk number)
+    '''
+    # Example of generating "job" level variables like those used in the maestro containers
+    job_date_strings = format_time_vars({'job_start':sim_time.model_outer_job_start_list[iteration],
+                                         'job_stop':sim_time.model_outer_job_end_list[iteration]
+                                         })
+    print(json.dumps(job_date_strings, indent=1))
+
+# Likely be useful for downstream
+def format_time_vars(time_dict: dict) -> dict:
+    """
+    Break a dicts of specified cftime's into component elements (date, year, month, day, hour, minute, second)
+    and return a dict of these.
+
+    The keys in the input dict are used to label the elements returned in the output dict
+
+    Example:
+        format_time_vars({'run_start' : cftime.DatetimeNoLeap(2016,1,4)} )
+             {'run_start_year' : '2016'
+              'run_start_month' : '1'...
+             }
+    """
+    formatted_time_vars={}
+    for prefix, this_cftime in time_dict.items():
+        formatted_time_vars[prefix + '_date'] = this_cftime.strftime("%Y-%m-%d")
+        for freq in ['year', 'month', 'day', 'hour', 'minute', 'second']:
+            formatted_time_vars[prefix + '_' + freq] = getattr(this_cftime, freq)
+    return formatted_time_vars
+
+def example_usage():
     # Basic test
     args = {
         'run_start_time': '6000-01-05',
         'run_stop_time': '6009-12',
-        'run_segment_start_time': '6000-01-05 17',
-        'run_segment_stop_time': '6000-01-06 17',
-        'model_chunk_size': '26H',
+        'run_segment_start_time': '6000-01-01',
+        'run_segment_stop_time': '6009-12',
+        'model_chunk_size': '12MS',
         'model_internal_chunk_size': '12MS',
         'postproc_chunk_size': '12MS',
     }
 
+    # Generate the basic SimulationTime instance
     simulation_vars = SimulationTime.from_kwargs(**args)
-    print(simulation_vars.get_time_var('run_segment_start_time', 'year', '04d'))
+
+    # Example of date to be put into shell_parameters file
     tvars  = simulation_vars._format_time_vars()
     import json
     print(json.dumps(tvars, indent=2))
-    #print("\n")
+
+    # Example of what is the in job start/stop lists
     for (s,e) in zip(simulation_vars.model_outer_job_start_list, simulation_vars.model_outer_job_end_list):
         print(s, '   --   ', e)
-    ##print("\n")
-    #[print(d) for d in simulation_vars.model_inner_chunk_start_list]
+
+    # Example of generating "job" level variables like those used in the maestro containers
+    for i in [0,1,2]: # range(simulation_vars.number_of_model_chunks):
+        get_job_date_components_for_interation(simulation_vars, i)
+
+    # Example requerying a specific variable and resolution with a given format
+    # which could be used downstream
+    print(simulation_vars.get_time_var('run_segment_start_time', 'year', '04d'))
 
 if __name__ == "__main__":
-    test()
+    example_usage()

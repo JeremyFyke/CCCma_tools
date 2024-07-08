@@ -4,7 +4,7 @@ generating cftimes from iso8061 strings, and assiting in creating cftime_ranges
 appropriate for model chunking.
 
 Various functions here are borrowed, and in cases adapated from xarray, which
-itself inherits from pandas.
+itself inherits from pandas (where noted below).
 '''
 
 import cftime
@@ -49,32 +49,6 @@ def _parse_time(time_str: str, cftime_calendar, date_type: str = 'start'):
     else:
         raise ValueError('date_type must be "start" or "end"')
         
-# xarray has get_date_type, which this is similar to. Error handling is better
-# in this version.
-def _get_cftime_class(calendar='noleap'):
-    """
-    Return the appropriate cftime class for the specified calendar type.
-    Args:
-        calendar (str): The calendar type.
-    Returns:
-        class: The corresponding cftime class.
-    Raises:
-        ValueError: If the specified calendar type is not supported.
-    """
-    # Replaceable with xarray functions
-    calendars = {
-        'noleap': cftime.DatetimeNoLeap,
-        'gregorian': cftime.DatetimeGregorian,
-        'julian': cftime.DatetimeJulian,
-        'standard': cftime.DatetimeProlepticGregorian,
-        '360_day': cftime.Datetime360Day,
-        # Add other calendars as needed
-    }
-    cftime_class = calendars.get(calendar.lower())
-    if not cftime_class:
-        raise ValueError(f"Unsupported calendar type: {calendar}")
-    return cftime_class
-
 # Part of the hack below
 def parse_frequency(freq):
     '''split a frequency string into the multiplier and the 
@@ -84,7 +58,6 @@ def parse_frequency(freq):
     if match:
         multiplier = int(match.group(1)) if match.group(1) else 1
         base_freq = match.group(2)
-        #print(multiplier)
         return multiplier, base_freq
     else:
         raise ValueError(f"Frequency '{freq}' is not supported.")
@@ -132,7 +105,8 @@ def adjust_start_date(start, freq):
     
 # Function below are borrowed from xarray, specifically 
 # xarray.coding.cftime_range, cftimeindex, times
-# In some cases functions were slightly modified to add docstrings or error handling
+# In some cases functions were slightly modified for sensible usage here
+
 # For reference, this is the license that appears in xarray/pandas source:
 # (c) 2011-2012, Lambda Foundry, Inc. and PyData Development Team
 # All rights reserved.
@@ -175,28 +149,29 @@ def _is_standard_calendar(calendar: str) -> bool:
 
 def get_date_type(calendar, use_cftime=True):
     """Return the cftime date type for a given calendar name."""
-    if cftime is None:
-        raise ImportError("cftime is required for dates with non-standard calendars")
-    else:
-        if _is_standard_calendar(calendar) and not use_cftime:
-            return _nanosecond_precision_timestamp
+    # NCS - not applicable here
+    #if cftime is None:
+    #    raise ImportError("cftime is required for dates with non-standard calendars")
+    #else:
+    #    if _is_standard_calendar(calendar) and not use_cftime:
+    #        return _nanosecond_precision_timestamp
 
-        calendars = {
-            "noleap": cftime.DatetimeNoLeap,
-            "360_day": cftime.Datetime360Day,
-            "365_day": cftime.DatetimeNoLeap,
-            "366_day": cftime.DatetimeAllLeap,
-            "gregorian": cftime.DatetimeGregorian,
-            "proleptic_gregorian": cftime.DatetimeProlepticGregorian,
-            "julian": cftime.DatetimeJulian,
-            "all_leap": cftime.DatetimeAllLeap,
-            "standard": cftime.DatetimeGregorian,
-        }
-        # NCS modified for better error handling
-        cftime_calendar = calendars.get(calendar)
-        if not cftime_calendar:
-            raise ValueError(f"Unsupported calendar type: {calendar}, choose from one of {', '.join(calendars.keys())}")
-        return cftime_calendar
+    calendars = {
+        "noleap": cftime.DatetimeNoLeap,
+        "360_day": cftime.Datetime360Day,
+        "365_day": cftime.DatetimeNoLeap,
+        "366_day": cftime.DatetimeAllLeap,
+        "gregorian": cftime.DatetimeGregorian,
+        "proleptic_gregorian": cftime.DatetimeProlepticGregorian,
+        "julian": cftime.DatetimeJulian,
+        "all_leap": cftime.DatetimeAllLeap,
+        "standard": cftime.DatetimeGregorian,
+    }
+    # NCS modified for better error handling
+    cftime_calendar = calendars.get(calendar)
+    if not cftime_calendar:
+        raise ValueError(f"Unsupported calendar type: {calendar}, choose from one of {', '.join(calendars.keys())}")
+    return cftime_calendar
     
 def named(name, pattern):
     return "(?P<" + name + ">" + pattern + ")"

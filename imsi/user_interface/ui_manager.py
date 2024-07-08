@@ -365,3 +365,12 @@ def submit_run():
     setup_params = configuration.get_subconfig('setup_params')['parameters']
     sequencer = create_sequencer(setup_params.get('sequencer_name'))
     sequencer.submit(configuration)
+
+# WIP
+def query_time():
+    """Instantiate the configuration / SimulationTime instances and enable querying timers"""
+    from imsi.time_manager.time_manager import SimulationTime
+    configuration = load_run_config()
+    sequencing_config = configuration.get_subconfig('sequencing')['parameters']
+    sim_timers = SimulationTime.from_kwargs(**sequencing_config['run_dates'])
+    tvars  = sim_timers._format_time_vars()
