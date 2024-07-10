@@ -19,6 +19,10 @@ _git_smerge ()
 {
     _git_merge "$@"
 }
+_git_sdel ()
+{
+    _git_branch "$@"
+}
 
 # TODO git-spush - can't implement like this above functions because
 # there are issues handling completion of the branch name (but remote
