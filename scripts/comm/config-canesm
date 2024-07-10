@@ -228,8 +228,7 @@ function config_agcm_canam_settings(){
                              ioztyp          \
                              ioxtyp >> ${mod_nl_log_file} 2>&1
 
-    mod_nl canam_settings nnodex          \
-                          lonsld          \
+    mod_nl canam_settings lonsld          \
                           nlatd           \
                           lond            \
                           lonp            \
