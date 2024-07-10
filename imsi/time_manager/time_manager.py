@@ -10,6 +10,11 @@ of this implementation over previous shell based time logics are that:
 - does not assume monthly chunking (can support any chunk size)
 - defaults to, but does not assume a noleap calendar (other calendars easily supported)
 
+Existential question: do we need a time manager module / SimulationTime class? If we really want imsi
+to have a deep concept of timers, maybe we do. An alternative is that the only thing we really need
+to keep is the functions. Then within the shell_interface, populate the files etc as needed, getting
+information from the configuration and through calling these functions to eg. create lists. 
+
 NCS, July 2024
 '''
 import cftime
@@ -121,7 +126,7 @@ class SimulationTime:
         Create a dict of formatted time/chunk vars to meet the current canesm scripting interface
         """
         dates2process={'run_start': self.run_start_time, 
-                       'run_stop': self.run_segment_stop_time, 
+                       'run_stop': self.run_stop_time, 
                        'run_segment_start': self.run_segment_start_time, 
                        'run_segment_stop': self.run_segment_stop_time
                        }
@@ -174,7 +179,7 @@ class SimulationTime:
         job_ends[-1] = end # We want the last element to be the actual specified end; 
         return (job_starts, job_ends) 
 
-def get_job_date_components_for_interation(sim_time: SimulationTime, iteration):
+def get_job_date_components_for_iteration(sim_time: SimulationTime, iteration):
     '''
     Get the job date components (date, year, month, day...) given a specified integer iteration (or chunk number)
     '''
@@ -231,7 +236,7 @@ def example_usage():
 
     # Example of generating "job" level variables like those used in the maestro containers
     for i in [0,1,2]: # range(simulation_vars.number_of_model_chunks):
-        get_job_date_components_for_interation(simulation_vars, i)
+        get_job_date_components_for_iteration(simulation_vars, i)
 
     # Example requerying a specific variable and resolution with a given format
     # which could be used downstream
