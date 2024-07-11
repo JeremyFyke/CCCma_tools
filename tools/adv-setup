@@ -65,7 +65,7 @@ function setup_run_directory(){
     ( cd $SRC_DIR; git status > /dev/null 2>&1 )
 
     # TEMPORARY: add central canam repo and fetch tags to satisfy Gem's cmake system's need for tags
-    ( cd $SRC_DIR/CanAM; git remote add central $CENTRAL_CANAM_REPO; git fetch central 'refs/tags/*:refs/tags*' > /dev/null 2>&1 )
+    #( cd $SRC_DIR/CanAM; git remote add central $CENTRAL_CANAM_REPO; git fetch central 'refs/tags/*:refs/tags*' > /dev/null 2>&1 )
 
     # Populate Configs
     set_config
