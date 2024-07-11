@@ -35,7 +35,7 @@ import json
 import re
 import socket
 import os
-from imsi.utils.dict_tools import combine_configs, parse_config_inheritance, update, recursive_lookup,replace_curlies_in_dict
+from imsi.utils.dict_tools import combine_configs, parse_config_inheritance, update, recursive_lookup, replace_curlies_in_dict
 
 @dataclass
 class Experiment:
@@ -338,7 +338,22 @@ class Configuration:
     setup_params: SetupParams
     utilities: Utilities
     sequencing: Sequencing
-            
+    # Add "output templates" of which "shell_params" could be one?
+    # This would avoid needing the DB downstream in shell_interface, and make the 
+    # Configuration complete.
+
+    def __post_init__(self):
+        '''
+        Used to specifically update defaults only for specific configs
+        '''
+        # For sequencing, we know we want to fill default time parameters
+        # with those from experiment. 
+        # We are handling similar replacements in shell_parameters in the shell
+        # config. However, generalizing templates might be important (see #22)
+        sequencing_dict = self.get_subconfig('sequencing')
+        sequencing_dict = replace_curlies_in_dict(sequencing_dict, self.to_dict())
+        self.sequencing = Sequencing(**sequencing_dict)
+
     def to_dict(self)->Dict:
         return asdict(self)
 
@@ -411,14 +426,7 @@ class ConfigManager:
         diagnostics = self.create_diagnostics()
         setup_params = self.create_SetupParams(setup_params) # improvable
         utilities = self.create_utilities()
-        sequencing = self.create_sequencing()
-
-        def __post_init__():
-            '''
-            Used to specifically update defaults only for specific configs
-            '''
-            
-        
+        sequencing = self.create_sequencing()          
 
         # This is important. Combining the model and experiment configurations, with the experiment
         # values taking precedence in the case of overlap.
@@ -481,7 +489,7 @@ class ConfigManager:
 
 if __name__ == "__main__":
     # Mock in user/run info that would have been received during setup
-    setup_dict = {
+    setup_params = {
         'model_name' : 'canesm51_p1',
         'experiment_name' : 'cmip6-historical',
         'machine_name' : 'niagara',
@@ -493,7 +501,7 @@ if __name__ == "__main__":
     }
 
     # Create a database instance
-    db = JsonConfigDatabase(imsi_config_path=setup_dict.get('imsi_config_path'))
+    db = JsonConfigDatabase(imsi_config_path=setup_params.get('imsi_config_path'))
 
     # Test making a config_manager with db injection
     config_manager = ConfigManager(db) # Here we are injecting the db
@@ -518,3 +526,4 @@ if __name__ == "__main__":
     #print(json.dumps(db.database, indent=2))
     #print(json.dumps(configuration.compiler.parameters, indent=2))
     print(json.dumps(configuration.get_subconfig('sequencing'), indent=2))
+    #print(json.dumps(configuration.get_subconfig('merged_model_experiment')['components'], indent=2))
