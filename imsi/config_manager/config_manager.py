@@ -104,22 +104,6 @@ class Utilities:
        e.g. providing a dict of utlity scripts to extract from the repo
     '''
     parameters: dict
-
-@dataclass
-class ShellParameters:
-    '''Shell parameters template that will be populated
-       and made available to downstream scripting
-    '''
-    parameters: dict
-class ShellParametersFactory():
-    '''instantiate shell parameters including parsing variable replacement'''
-    @staticmethod
-    def create_from_database(db: ConfigDatabase, machine, compiler_name: str = None):
-    # Note: does this make sense? The shell parameters must be populated by variables
-    # in the configuration. Therefore, it does not seem it could be done here.
-    # Rather, we probably need a concept of templates, and that templates are filled
-    # within the configuration itself. This would then apply to all files.
-        pass    
 class ConfigDatabase(ABC):
     '''Defines an abstract interface for a config DB
        This might be useful if in the future different DBs could be used.
@@ -354,18 +338,6 @@ class Configuration:
     setup_params: SetupParams
     utilities: Utilities
     sequencing: Sequencing
-    shell_parameters: ShellParameters
-
-    # This is to replace all values in double curlies
-    # with values from within the configuration. It will
-    # fail if fields in double curlies have duplicate
-    # definitions (keys) in the configuration.
-    #def __post_init__(self):
-    #    config_dict = self.to_dict()
-    #    replaced_dict = replace_curlies_in_dict(config_dict, copy.deepcopy(config_dict))
-    #    new_config = self.from_dict(replaced_dict) 
-    #    # Update self with new values
-    #    self.__dict__.update(new_config.__dict__)
             
     def to_dict(self)->Dict:
         return asdict(self)
@@ -381,7 +353,6 @@ class Configuration:
             setup_params=SetupParams(**config_dict['setup_params']),
             utilities=Utilities(**config_dict['utilities']),
             sequencing=Sequencing(**config_dict['sequencing']),
-            shell_parameters=ShellParameters(**config_dict['shell_parameters'])
         )
     
     def get_subconfig(self, config_name: str) -> Dict:
@@ -441,7 +412,13 @@ class ConfigManager:
         setup_params = self.create_SetupParams(setup_params) # improvable
         utilities = self.create_utilities()
         sequencing = self.create_sequencing()
-        shell_parameters = self.create_shell_parameters
+
+        def __post_init__():
+            '''
+            Used to specifically update defaults only for specific configs
+            '''
+            
+        
 
         # This is important. Combining the model and experiment configurations, with the experiment
         # values taking precedence in the case of overlap.
@@ -452,7 +429,7 @@ class ConfigManager:
         
 
         return Configuration(merged_model_experiment, machine, compiler, diagnostics, 
-                             setup_params, utilities, sequencing, shell_parameters)
+                             setup_params, utilities, sequencing)
 
     def create_experiment(self, experiment_name: str) -> Experiment:
         experiment_data = self.db.get_parsed_config('experiments', experiment_name)
@@ -483,10 +460,6 @@ class ConfigManager:
         sequencing_data = copy.deepcopy(self.db.get_config('sequencing'))
         return Sequencing(parameters=sequencing_data)
 
-    def create_shell_parameters(self) -> ShellParameters:
-        shell_param_template = copy.deepcopy(self.db.get_config('shell_config'))
-        return ShellParameters(parameters=shell_param_template) 
-
     # Simple serialization
     def save_configuration(self, configuration: Configuration, filepath: str):
         """Save the configuration to a file"""
@@ -507,14 +480,20 @@ class ConfigManager:
             return None
 
 if __name__ == "__main__":
-    # Mock values for testing
-    setup_params={
-        'model_name': 'canesm51_p1',
-        'experiment_name': 'cmip6-historical',
-        #'machine_name' :'ppp6',
+    # Mock in user/run info that would have been received during setup
+    setup_dict = {
+        'model_name' : 'canesm51_p1',
+        'experiment_name' : 'cmip6-historical',
+        'machine_name' : 'niagara',
+        'runid' : 'ncs001',
+        'work_dir' : '/home/ncs001/imsi/imsi/shell_interface',
+        'run_config_path' : os.path.join('/home/ncs001/imsi/imsi/shell_interface', 'config'), # by convention. Could make it settable.
+        'source_path' : '/home/path',
+        'imsi_config_path' :'/home/ncs001/canesm/imsi-config/' ,
     }
+
     # Create a database instance
-    db = JsonConfigDatabase(imsi_config_path='/home/ncs001/canesm/imsi-config/')
+    db = JsonConfigDatabase(imsi_config_path=setup_dict.get('imsi_config_path'))
 
     # Test making a config_manager with db injection
     config_manager = ConfigManager(db) # Here we are injecting the db
@@ -538,4 +517,4 @@ if __name__ == "__main__":
     #print(f"Configuration length: {length_config}")
     #print(json.dumps(db.database, indent=2))
     #print(json.dumps(configuration.compiler.parameters, indent=2))
-    print(configuration.sequencing)
+    print(json.dumps(configuration.get_subconfig('sequencing'), indent=2))
