@@ -534,7 +534,7 @@ class CanESMsetup:
         if clean_setup: 
             self._run_setup_command()
         else: 
-            base_run_source = os.path.join(path_to_base_run,"CanESM_source_link")
+            base_run_source = os.path.join(path_to_base_run,"CanESM")
             self._run_setup_command(link_source=True, source_to_link_against=base_run_source)
 
         # save the readme file
