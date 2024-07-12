@@ -5,10 +5,7 @@ sequencers
 Provide a generic sequencer class, as an interface for dedicated sequencer sub-classes. This allows imsi to interface with multiple underlying
 sequencers.
 """
-import shutil
-import os
-from imsi.utils import git_tools
-import subprocess
+from abc import ABC, abstractmethod
 from imsi.config_manager.config_manager import Configuration
 
 def create_sequencer(seq_name):
@@ -21,26 +18,28 @@ def create_sequencer(seq_name):
 #    }
 
     if seq_name == 'iss':
-        from imsi.sequencer_interface.iss import ImsiSimpleShellSequencerInterface
+        from imsi.sequencer_interface.iss_cap import ImsiSimpleShellSequencerInterface
         return ImsiSimpleShellSequencerInterface()
     elif seq_name == 'maestro':    
-        return imsi_sequencer_maestro()
+        from imsi.sequencer_interface.maestro_cap import MaestroSequencerInterface
+        return MaestroSequencerInterface()
     else:
         raise ValueError(f"Specified sequencer {seq_name} not supported in imsi.")
 
 # Sequencer_interface?
 # Should be a ABC with @classmethods.
-class Sequencer():
+class Sequencer(ABC):
     """
-    A class that absracts properties for interacting  with different sequencers.
+    A class that absracts the definition of a sequencer cap for imsi.
 
-    In principle this class should provide the interface to imsi data, and any
-    common required functions. Sub-classes for specific sequencers should then
-    make use of the data, and provide all of the own specifically required methods.
+    Sub-classes for specific sequencers will provide the concerete implementations
+    of the methods below, using the imsi Configuration information, and 
+    using their own specifically required methods.
 
-    The sequencer specific implementation should expose back, through this interface,
-    things such as the run command, etc.
+    The sequencer specific implementation must expose back, through this interface,
+    all the methods below.
     """   
+    @abstractmethod
     def setup(self, configuration: Configuration):
         """
         Any steps needed to setup the sequencer, including
@@ -48,6 +47,7 @@ class Sequencer():
         """
         raise NotImplementedError("sequencer config method must be defined")
 
+    @abstractmethod
     def config(self, configuration: Configuration):
         """
         Steps needed to configure sequencer files based on updated imsi
@@ -55,6 +55,7 @@ class Sequencer():
         """
         raise NotImplementedError("sequencer config method must be defined")
 
+    @abstractmethod
     def submit(self, configuration: Configuration):
         """
         Steps needed to configure sequencer files based on updated imsi
@@ -62,49 +63,5 @@ class Sequencer():
         """
         raise NotImplementedError("sequencer submit method must be defined")
 
-class imsi_sequencer_maestro(Sequencer):
-    """
-    The maestro sequencer cap
-    """
-    def __init__(self, simulation):
-        super().__init__(simulation)
-        self.sequencer = 'maestro'
 
-    def setup(self, maestro_repo="git@gitlab.science.gc.ca:rcs001/canesm_maestro_suite.git", maestro_ver="suite-restructure"):
-        """
-        Any steps needed to setup the sequencer, including
-        cloning source and creating any directories
-        """
-        # Here clone the required maestro repo. Source and location to be made flexible.
-        git_tools.clone(maestro_repo, 'maestro-suite', ver=maestro_ver, recursive=False)
-
-        # Make maestro dirs
-        for dir in ['hub', 'logs', 'sequencing', 'stats', 'listings']:
-            os.mkdir(dir)
-
-        # copy or link required files from the maestro dir
-        os.symlink(os.path.join('maestro-suite', 'modules'), './modules')
-        os.symlink(os.path.join('maestro-suite', 'resources'), './resources')
-        shutil.copyfile(os.path.join('maestro-suite', 'experiment.cfg'), 'experiment.cfg')
-        
-        # Some configuration
-        subprocess.run(["makelinks", "-f"])
-
-    def config(self):
-        """
-        Steps needed to configure sequencer files based on updated imsi
-        input. Examples might include editing resource files.
-        """
-        pass
-        # Should add here required configuration transfer from imsi to maestro
-        # This would include things such as setting resources, timers, runid, etc.
-        # Basically, anything configurable in maestro.
-        #raise NotImplementedError("sequencer config method must be defined")
-
-    def submit(self):
-        """
-        Steps needed to configure sequencer files based on updated imsi
-        input. Examples might include editing resource files.
-        """
-        raise NotImplementedError("sequencer submit method must be defined")
 
