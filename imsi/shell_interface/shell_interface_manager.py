@@ -7,7 +7,8 @@ model and downstream utilities ingest, such as namelists, and shell_parameters f
 from imsi.config_manager import config_manager as cm
 from imsi import shell_interface as si
 from imsi.utils.general import write_shell_script
-import os
+import os, stat
+from imsi.utils.dict_tools import recursive_lookup
 
 # Main manager function
 def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, force=False):
@@ -95,6 +96,13 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     write_shell_script(os.path.join(run_config_path, 'diag_parameters'),
                        si.shell_diag_parameters.generate_diag_parameters_content(diag_config))
 
+    #7. Generate a file with the model run command
+    output_path = os.path.join(run_config_path,'imsi-model-run.sh')
+    # V Don't love V
+    run_commands = list(recursive_lookup('model_run_commands', configuration.get_subconfig('sequencing')))[0]
+    write_shell_script(output_path, run_commands)
+    st = os.stat(output_path)
+    os.chmod(output_path, st.st_mode | stat.S_IEXEC)
 
 if __name__ == '__main__':
     # For testing purposes

@@ -69,7 +69,7 @@ def recursive_lookup(key, d):
         elif isinstance(v, collections.abc.MutableMapping):
             for result in recursive_lookup(key, v):
                 yield result
-
+                
 def combine_configs(rootpath):
     """combine all json files found recursively under rootpath into one dictionary.
        This effectively provides a dictionary-database to use.  
