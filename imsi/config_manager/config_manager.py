@@ -75,11 +75,11 @@ class Machine:
             raise ValueError("No seqeuncers found in machine configuration")
         return sequencers[0]
     
-    def get_default_flow(self) -> str:
-        """Retrieve the default sequencing from the machine configuration"""
-        flow = self.parameters.get('default_sequencing_flow')
+    def get_default_sequencing_suffix(self) -> str:
+        """Retrieve the default sequencing suffix from the machine configuration"""
+        flow = self.parameters.get('default_sequencing_suffix')
         if not flow:
-            raise ValueError("No default_sequencing_flow found in machine configuration")
+            raise ValueError("No default_sequencing_suffix found in machine configuration")
         return flow   
 
 @dataclass
@@ -118,7 +118,7 @@ class Utilities:
        e.g. providing a dict of utlity scripts to extract from the repo
     '''
     parameters: dict
-    
+
 class ConfigDatabase(ABC):
     '''Defines an abstract interface for a config DB
        This might be useful if in the future different DBs could be used.
@@ -342,7 +342,8 @@ class SequencingFactory:
     Like for machines, several parsing functions are required and encapsulated here.
     '''
     @staticmethod
-    def create_from_database(db: ConfigDatabase, machine: Machine, sequencer_name: str, flow_name: str = None):
+    def create_from_database(db: ConfigDatabase, machine: Machine, sequencer_name: str, flow_name: str = None,
+                             model_config: str = None):
         '''Create a sequencing instance given the config db, the machine, sequencer and flow names'''
 
         sequencing_config = {} # To build up here
@@ -365,7 +366,8 @@ class SequencingFactory:
             flows=sequencing_configs['sequencing_flow'], 
             sequencer_name=sequencer_name, 
             sequencer_config=sequencing_config['sequencer'],
-            machine=machine)
+            machine=machine,
+            model_config=model_config)
 
         return Sequencing(parameters=sequencing_config)
    
@@ -382,10 +384,42 @@ class SequencingFactory:
                                 "provided, but is a required element")
 
     @staticmethod
-    def get_default_flow(machine: Machine):
-        """Get the default sequencing flow defined in the machine config??"""
-        return machine.get_default_flow()
-    
+    def determine_default_flow(model_config: str, sequencer_name: str, 
+                               sequencer_baseflows: dict, flows, machine: Machine):
+        """Get the default sequencing flow, which handles the selected model_config, and
+           also has configuration support for the selected sequencer and machine.
+
+           Parameters:
+            model_config (str): The model configuration, e.g. ESM, AMIP or OMIP
+        """
+        if not model_config in sequencer_baseflows:
+            supported_model_configs = ', '.join(sequencer_baseflows.keys())
+            raise KeyError(f"The selected model configuration: {model_config} is not supported by "
+                           f"available workflows of the selected sequencer: {sequencer_name}. "
+                           f"Supported model configurations are: {supported_model_configs}")
+        
+        # All baseflows for this sequencer, and this model_config
+        base_flows = sequencer_baseflows[model_config].keys()
+
+        # The platform/machine specific implementation of baseflows is denoted with a suffix on baseflow
+        platform_sequencing_default_suffix = SequencingFactory.get_default_sequencing_suffix(machine)
+        for baseflow in base_flows:
+            machine_specific_flow = f"{baseflow}-{platform_sequencing_default_suffix}"
+            if machine_specific_flow in flows:
+                return machine_specific_flow
+        supported_base_flows = ', '.join(base_flows)
+        raise KeyError(f"Could not determine a default sequencing flow for sequencer: {sequencer_name} "
+                       f"on machine: {machine.name}/{platform_sequencing_default_suffix} that supports model_config: {model_config}. "
+                       f"Support baseflows found for {model_config} are: {supported_base_flows}. "
+                       f"Machine specific version(s) for {platform_sequencing_default_suffix} are "
+                        "not implemented but required."
+                       )
+        
+    @staticmethod
+    def get_default_sequencing_suffix(machine: Machine):
+        """Get the default sequencer defined in the machine config??"""
+        return machine.get_default_sequencing_suffix()
+        
     @staticmethod
     def get_default_sequencer(machine: Machine):
         """Get the default sequencer defined in the machine config??"""
@@ -415,9 +449,11 @@ class SequencingFactory:
     
     @staticmethod
     def set_flow_config(flow_name: str, flows: dict, sequencer_name: str, 
-                        sequencer_config: dict, machine: Machine):
+                        sequencer_config: dict, machine: Machine, model_config: str):
         # This is the flow specific content
-        flow_name = flow_name or SequencingFactory.get_default_flow(machine)
+
+        flow_name = flow_name or SequencingFactory.determine_default_flow(model_config, sequencer_name, 
+                               sequencer_config.get('baseflows'), flows, machine)
 
         if flow_name not in flows:
             supported_flows = ', '.join(flows.keys())
@@ -431,8 +467,8 @@ class SequencingFactory:
                              "or does not contain the required 'base_flow'")
         base_flow = flow_config.get("base_flow")
         
-        if base_flow not in sequencer_config["baseflows"]:
-             supported_base_flows = ', '.join(sequencer_config["baseflows"].keys())
+        if base_flow not in sequencer_config["baseflows"][model_config]:
+             supported_base_flows = ', '.join(sequencer_config["baseflows"][model_config].keys())
              raise ValueError(f"The sequencer config for {sequencer_name} does not contain a "
                               f"flow definition for flow: {flow_name}. Supported (base) flows are: {supported_base_flows}")
         return flow_config
@@ -539,7 +575,7 @@ class ConfigManager:
         diagnostics = self.create_diagnostics()
         setup_params = self.create_SetupParams(setup_params) # improvable
         utilities = self.create_utilities()
-        sequencing = self.create_sequencing(machine, sequencer_name, flow_name)      
+        sequencing = self.create_sequencing(machine, sequencer_name, flow_name, experiment)      
 
         # This is important. Combining the model and experiment configurations, with the experiment
         # values taking precedence in the case of overlap.
@@ -577,8 +613,12 @@ class ConfigManager:
         utilities_data = copy.deepcopy(self.db.get_config('utility_config'))
         return Utilities(parameters=utilities_data)
 
-    def create_sequencing(self, machine: Machine, sequencer_name: str, flow_name: str) -> Sequencing:
-        return SequencingFactory.create_from_database(self.db, machine, sequencer_name, flow_name)
+    def create_sequencing(self, machine: Machine, sequencer_name: str, flow_name: str, 
+                          experiment: Experiment) -> Sequencing:
+        return SequencingFactory.create_from_database(self.db, machine=machine, 
+                                                      sequencer_name=sequencer_name, 
+                                                      flow_name=flow_name,
+                                                      model_config=experiment.parameters['model_config'])
 
     # Simple serialization
     def save_configuration(self, configuration: Configuration, filepath: str):
@@ -603,7 +643,7 @@ if __name__ == "__main__":
     # Mock in user/run info that would have been received during setup
     setup_params = {
         'model_name' : 'canesm51_p1',
-        'experiment_name' : 'cmip6-historical',
+        'experiment_name' : 'cmip6-piControl',
         'machine_name' : 'ppp6',
         'runid' : 'ncs001',
         'work_dir' : '/home/ncs001/imsi/imsi/shell_interface',
@@ -611,7 +651,7 @@ if __name__ == "__main__":
         'source_path' : '/home/path',
         'imsi_config_path' :'/home/ncs001/canesm/imsi-config/' ,
         "sequencer_name" : "maestro",
-        "flow_name": "cannemo_split_job_flow"
+       # "flow_name": "cannemo_split_job_flow"
     }
 
     # Create a database instance
@@ -640,4 +680,5 @@ if __name__ == "__main__":
     #print(json.dumps(db.database, indent=2))
     #print(json.dumps(configuration.compiler.parameters, indent=2)) #
     print(json.dumps(configuration.get_subconfig('sequencing')['parameters'], indent=2))
+    #print(json.dumps(configuration.get_subconfig('setup_params')['parameters'], indent=2))
     #print(json.dumps(configuration.get_subconfig('merged_model_experiment')['components'], indent=2))
