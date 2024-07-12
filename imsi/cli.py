@@ -11,7 +11,6 @@ the sub-parsers will be implemented in the relevant downstream modules.
 import argparse
 import sys
 from imsi.user_interface import ui_manager as uim
-from imsi.schedulers import scheduler_tools
 
 def main():
     """Console script for imsi."""

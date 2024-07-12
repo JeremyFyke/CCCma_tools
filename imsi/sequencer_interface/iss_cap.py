@@ -18,7 +18,7 @@ from imsi.sequencer_interface.sequencers import Sequencer
 from imsi.utils.general import get_date_string, write_shell_script
 from typing import List
 import stat
-from imsi.schedulers.schedulers import create_scheduler, Scheduler, BatchJob
+from imsi.scheduler_interface.schedulers import create_scheduler, Scheduler
 from imsi.config_manager.config_manager import Configuration
 import imsi.sequencer_interface.sss as sss
 from dataclasses import asdict

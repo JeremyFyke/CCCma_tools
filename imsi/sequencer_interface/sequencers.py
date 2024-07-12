@@ -2,8 +2,8 @@
 sequencers
 ===========
 
-Provide a generic sequencer class, as an interface for dedicated sequencer sub-classes. This allows imsi to interface with multiple underlying
-sequencers.
+Provide a generic sequencer class, as an interface for dedicated sequencer sub-classes. This allows 
+imsi to interface with multiple underlying sequencers.
 """
 from abc import ABC, abstractmethod
 from imsi.config_manager.config_manager import Configuration
@@ -12,11 +12,6 @@ def create_sequencer(seq_name):
     """
     Create and return a sequencer object
     """
-#    supported_sequencers = {
-#        'iss' : ImsiSimpleShellSequencerInterface(),
-#        'maestro' : imsi_sequencer_maestro()
-#    }
-
     if seq_name == 'iss':
         from imsi.sequencer_interface.iss_cap import ImsiSimpleShellSequencerInterface
         return ImsiSimpleShellSequencerInterface()
@@ -26,8 +21,6 @@ def create_sequencer(seq_name):
     else:
         raise ValueError(f"Specified sequencer {seq_name} not supported in imsi.")
 
-# Sequencer_interface?
-# Should be a ABC with @classmethods.
 class Sequencer(ABC):
     """
     A class that absracts the definition of a sequencer cap for imsi.

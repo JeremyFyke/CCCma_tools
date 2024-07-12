@@ -1,6 +1,5 @@
 from typing import List, Optional
-from imsi.schedulers.schedulers import Scheduler, BatchJob
-import imsi.sequencer_interface
+from imsi.scheduler_interface.schedulers import Scheduler, BatchJob
 from imsi.utils.general import get_date_string
 from dataclasses import dataclass, field, asdict
 from collections import OrderedDict

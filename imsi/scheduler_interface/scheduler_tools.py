@@ -7,14 +7,9 @@ A module to create submission scripts and tools for different schedulers based o
 This is not the core aim of imsi, but is included for development and testing, and in particular it
 enables the imsi shell sequencer (:mod:`imsi.iss`) to work across platforms.
 """
-# todo
 
-
-import sys
-import os
 import json
 import subprocess
-from operator import itemgetter
 from functools import reduce 
 from imsi.utils.general import get_date_string
 

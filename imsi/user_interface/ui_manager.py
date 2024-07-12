@@ -5,7 +5,7 @@ from imsi.utils.general import get_date_string, delete_or_abort
 from imsi.utils import git_tools
 from imsi.utils.dict_tools import parse_vars, update, load_json
 from typing import Dict
-from imsi.schedulers.schedulers import Scheduler, create_scheduler
+from imsi.scheduler_interface.schedulers import Scheduler, create_scheduler
 from imsi.sequencer_interface.sequencers import Sequencer, create_sequencer
 import subprocess
 import re
