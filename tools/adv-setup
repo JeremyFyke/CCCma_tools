@@ -189,7 +189,7 @@ source ${canesm_runid}/env_setup_file
 mkdir -p $RUNPATH
 
 echo ""
-echo "CanESM-GEM setup complete! Now:"
+echo "Setup complete! Now:"
 echo ""
 echo "  cd ${canesm_runid}"
 echo "  source env_setup_file"
