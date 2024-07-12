@@ -7,7 +7,6 @@ set -e
 # Set defaults
 #~~~~~~~~~~~~~~
 DEFAULT_SITE_PROFILE=u2_site_profile
-CENTRAL_CANAM_REPO=git@gitlab.science.gc.ca:CanESM/CanAM.git # needed to get tags to satisfy GEM cmake
 
 #~~~~~~~~~~~~~~~~~~~
 # Define Functions
@@ -63,9 +62,6 @@ function setup_run_directory(){
     
     # Reset git index after moving repos
     ( cd $SRC_DIR; git status > /dev/null 2>&1 )
-
-    # TEMPORARY: add central canam repo and fetch tags to satisfy Gem's cmake system's need for tags
-    #( cd $SRC_DIR/CanAM; git remote add central $CENTRAL_CANAM_REPO; git fetch central 'refs/tags/*:refs/tags*' > /dev/null 2>&1 )
 
     # Populate Configs
     set_config
