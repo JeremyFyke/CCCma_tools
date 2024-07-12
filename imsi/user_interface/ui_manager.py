@@ -41,7 +41,7 @@ def check_runid(runid):
                           "Also, remember to make it short (<20chars) and unique to you"
                           "Examples: runid=ncs-tst-ctrl-01")
 
-def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, compiler=None):
+def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, compiler=None, flow=None):
     ''' 
     Create a run directory, clone in the source code, and checkout version ver  
     
@@ -61,6 +61,8 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
         How to get the source. Either "clone", "copy" or "link".
     seq : str
         Sequencer to use. Currently either "iss" or "maestro"
+    flow : str
+        Sequencing flow to use.
 
     Outputs:
     --------
@@ -123,6 +125,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
        "imsi_config_path" : imsi_config_path,            # convention. Make settable?
        "fetch_method" : fetch_method,
        "sequencer_name": seq,
+       "flow_name": flow
     }
     # Everything above this could be extracted to an "external" setup command, while everything else
     # could in theory come from within the repo, ala current setup/adv-setup. Not sure how to manage

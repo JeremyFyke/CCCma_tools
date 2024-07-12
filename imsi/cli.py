@@ -29,6 +29,7 @@ def main():
     setup.add_argument('--fetch_method', default='clone', help='Defaults to "clone". Optionally specify "link" or "copy" to softlink or copy the code from disk instead of cloning')
     setup.add_argument('--seq', default='iss', help='Sequencer to use. Valid options are "iss" and "maestro". Defaults to "iss"')
     setup.add_argument('--machine', default=None, help='Optionally specify the machine to use. If not specified, infer machine from hostname.')
+    setup.add_argument('--flow', default=None, help='Optionally specify the sequencing flow to use. If not specified, use machine defaults specified in machine/model.')
 
                 # Note the --seq arg could be modified to take additional args, e.g. for the maestro repo / ver
 
@@ -63,7 +64,8 @@ def main():
             print('\n\n**ERROR**: --fetch_methods must be one of "clone", "link" or "copy"\n')
             setup.print_help()
         else:
-            uim.setup_run(args.runid, args.repo, args.ver, args.exp, args.model, args.fetch_method, seq=args.seq, machine=args.machine)
+            uim.setup_run(args.runid, args.repo, args.ver, args.exp, args.model, 
+                          args.fetch_method, seq=args.seq, machine=args.machine, flow=args.flow)
             
     if args.command == 'config':
         uim.update_config_from_json(force=args.force)
