@@ -246,6 +246,7 @@ function config_agcm_canam_settings(){
                              ap_gwd_fcrit \
                              ap_gwd_gphil >> ${mod_nl_log_file} 2>&1
 
+
     mod_nl canam_settings    ntld            \
                              ntlk            \
                              ntwt            \
@@ -301,6 +302,7 @@ function config_agcm_canam_settings(){
                           _char_radforce_scenario \
                           radforce_trop_idx >> ${mod_nl_log_file} 2>&1
 
+
 # Set the runtime model options for changed settings in the verified runmodes
     gas_chem=$gaschem
     mod_nl canam_settings with_solvar     \
@@ -321,8 +323,8 @@ function config_agcm_canam_settings(){
                           specified_co2   \
                           specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
 
-# v5.2 release cycle developmental settings. 
-# Note that some of the settings will be removed at the end of the v5.2 release development cycles.
+    # v5.2 release cycle developmental settings.
+    # Note that some of the settings will be removed at the end of the v5.2 release development cycles.
     mod_nl canam_settings cslm_mod        \
                           with_2022_emissions \
                           use_tke \
@@ -330,6 +332,7 @@ function config_agcm_canam_settings(){
                           _char_scheme_rad \
                           _char_aeromxdata_resoln \
                           rad_flux_nstrm >> ${mod_nl_log_file} 2>&1
+
 }
 
 function config_agcm_classic_settings(){
@@ -349,7 +352,8 @@ function config_agcm_classic_settings(){
                             depositionon   \
                             transientDEP   \
                             fixedYearDEP  >> ${mod_nl_log_file} 2>&1
-}
+ }
+
 
 function config_agcm_model_settings(){
     # Configure GEM's namelist with configuration settings
@@ -824,7 +828,7 @@ function config_nemo_namelist(){
 }
 
 function get_and_config_nemo_namelists(){
-    local namelists_to_extract
+	local namelists_to_extract
     local nl_file
     local nl_file_path
     local storage_dir

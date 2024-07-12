@@ -7,15 +7,15 @@ set -e
 # Set defaults
 #~~~~~~~~~~~~~~
 DEFAULT_SITE_PROFILE=u2_site_profile
-CENTRAL_CANAM_REPO=git@gitlab.science.gc.ca:CanESM/CanAM.git # needed to get tags to satisfy GEM cmake
 
 #~~~~~~~~~~~~~~~~~~~
 # Define Functions
 #~~~~~~~~~~~~~~~~~~~
 function process_setup_params(){
-    [[ -z $canesm_runid               ]] && { echo "canesm-gem-setup: canesm_runid is required from parent script!"; return 1;}
-    [[ -z $temp_canesm_clone_location ]] && { echo "canesm-gem-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
-
+    [[ -z $canesm_runid               ]] && { echo "canesm-setup: canesm_runid is required from parent script!"; return 1;}
+    [[ -z $canesm_config              ]] && { echo "canesm-setup: canesm_config is required from parent script!"; return 1;}
+    [[ -z $temp_canesm_clone_location ]] && { echo "canesm-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
+    [[ -z $fetch_method               ]] && { echo "canesm-setup: fetch_method is required from parent script!"; return 1;}
     return 0
 }
 
@@ -56,16 +56,20 @@ function setup_run_directory(){
     # Create directories
     mkdir $WRK_DIR
     mkdir -p $RUNID_TMP_STRG_DIR
-    mv $temp_canesm_clone_location $SRC_DIR
+    if [[ $fetch_method == "link" ]]; then
+        # using an existing repo just have a link to it
+        temp_canesm_clone_location=$(readlink -f $temp_canesm_clone_location) # avoid linking to a link (well avoid going too many layers of this)
+        ln -s $temp_canesm_clone_location $SRC_DIR
+    else
+        # copied or cloned into temp location.. move it
+        mv $temp_canesm_clone_location $SRC_DIR
 
-    # Link Source and Inf dir back to WRK_DIR for easy access
+        # Reset git index after moving repos
+        ( cd $SRC_DIR; git status > /dev/null 2>&1 )
+    fi
+
+    # Link Source back to WRK_DIR for easy access
     ( cd $WRK_DIR; ln -s $SRC_DIR )
-    
-    # Reset git index after moving repos
-    ( cd $SRC_DIR; git status > /dev/null 2>&1 )
-
-    # TEMPORARY: add central canam repo and fetch tags to satisfy Gem's cmake system's need for tags
-    ( cd $SRC_DIR/CanAM; git remote add central $CENTRAL_CANAM_REPO; git fetch central 'refs/tags/*:refs/tags*' > /dev/null 2>&1 )
 
     # Populate Configs
     set_config
@@ -185,7 +189,7 @@ source ${canesm_runid}/env_setup_file
 mkdir -p $RUNPATH
 
 echo ""
-echo "CanESM-GEM setup complete! Now:"
+echo "Setup complete! Now:"
 echo ""
 echo "  cd ${canesm_runid}"
 echo "  source env_setup_file"
