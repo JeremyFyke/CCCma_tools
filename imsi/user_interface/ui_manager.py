@@ -306,7 +306,7 @@ def list_choices(repo, experiments, models, platforms, compilers, options):
         configuration = load_run_config()   
         imsi_config_path = configuration.get_unique_key_value('imsi_config_path')
     elif os.path.exists(repo):
-        imsi_config_path = os.path.join(repo, 'imsi_config_path')
+        imsi_config_path = os.path.join(repo, 'imsi_config')
     else:
         raise ValueError("Imsi list: You must specify a valid path to an imsi config directory (repo) or be within an imsi configured directory.")
     
