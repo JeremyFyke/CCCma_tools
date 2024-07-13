@@ -31,5 +31,4 @@ def generate_timers_config(full_config_dict: dict) -> dict:
 
     # Use the time_manager module to get detailed timers for insertion into shell_parameters
     sim_timers = SimulationTime.from_kwargs(**sequencing_config['parameters']['run_dates'])
-    tvars  = sim_timers._format_time_vars()
     

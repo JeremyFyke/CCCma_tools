@@ -10,9 +10,10 @@ itself inherits from pandas (where noted below).
 import cftime
 import re
 from datetime import timedelta
+from typing import Tuple
 
 # Possibly replacable with xarray.coding.to_cftime_datetime, but that does not have start/end logic.
-def _parse_time(time_str: str, cftime_calendar, date_type: str = 'start'):
+def parse_time(time_str: str, cftime_calendar, date_type: str = 'start') -> cftime.datetime:
     """
     Parse a time string in iso8061 format and return a cftime date-time object
     for the specified calendar type and date_type.
@@ -22,7 +23,7 @@ def _parse_time(time_str: str, cftime_calendar, date_type: str = 'start'):
         cftime_calendar (cftime.Datetime): cftime calendar object (e.g. cftime.DatetimeNoleap) 
         date_type (str): Specifies if the date is a 'start' or 'end' date (default is 'start').
     Returns:
-        cftime object: The parsed date-time object for the specified calendar.
+        (cftime.datetime): The parsed date-time object for the specified calendar.
 
     If `date_type=start`, any date parameters not specified get set to the beginning
     of the period. If `date_type=end`, any date parameters not specified get set to
@@ -42,29 +43,30 @@ def _parse_time(time_str: str, cftime_calendar, date_type: str = 'start'):
         raise ValueError("Time string must be provided")
     parsed, resolution = _parse_iso8601_with_reso(cftime_calendar, time_str)
     start, end = _parsed_string_to_bounds(cftime_calendar, resolution, parsed)
-    if date_type == 'start':
-        return start
-    elif date_type == 'end':
-        return end
-    else:
-        raise ValueError('date_type must be "start" or "end"')
+    dates = {'start': start, 'end': end}
+    try:
+        return dates[date_type]
+    except KeyError:
+        raise ValueError(f'date_type must be one of "start" or "end". Received: {date_type}')
+
         
 # Part of the hack below
-def parse_frequency(freq):
+def parse_frequency(freq) -> Tuple[int, str]:
     '''split a frequency string into the multiplier and the 
     base frequency (e.g. 12MS n=12, base_freq=MS)
     '''
     match = re.match(r"(\d+)?(\D+)", freq)
-    if match:
-        multiplier = int(match.group(1)) if match.group(1) else 1
-        base_freq = match.group(2)
-        return multiplier, base_freq
-    else:
+    if not match:
         raise ValueError(f"Frequency '{freq}' is not supported.")
+
+    multiplier = int(match.group(1)) if match.group(1) else 1
+    base_freq = match.group(2)
+    return multiplier, base_freq
+
 
 # This is a hack, and better replaced with xarray logic
 # just have to figure out which functions
-def adjust_start_date(start, freq):
+def adjust_start_date(start, freq) -> cftime.datetime:
     '''Given a start date with a specified resolution (precision)
        and a frequency (perhaps better duration), adjust the start 
        so that it corresponds to the beginning of the "resolution"
@@ -88,20 +90,20 @@ def adjust_start_date(start, freq):
             cftime.DatetimeNoLeap(2016, 1, 14, 0, 0, 0, 0, has_year_zero=True)            
     '''
     _, base_freq = parse_frequency(freq)
-    if base_freq == 'MS':  # Month Start
-        return start.replace(day=1, hour=0, minute=0, second=0)
-    elif base_freq == 'YS':  # Year Start
-        return start.replace(month=1, day=1, hour=0, minute=0, second=0)
-    elif base_freq == 'D':  # Day Start
-        return start.replace(hour=0, minute=0, second=0)
-    elif base_freq == 'H':  # Hour Start
-        return start.replace(minute=0, second=0)
-    elif base_freq == 'T':  # Minute Start
-        return start.replace(second=0)
-    elif base_freq == 'S':  # Second Start
-        return start
-    else:
+    date_attrs = {
+        'MS': {'day': 1, 'hour': 0, 'minute': 0, 'second': 0},
+        'YS': {'month': 1, 'day': 1, 'hour': 0, 'minute': 0, 'second': 0},
+        'D': {'hour': 0, 'minute': 0, 'second': 0},
+        'H': {'minute': 0, 'second': 0},
+        'T': {'second': 0},
+        'S': {}
+    }
+
+    try:
+        return start.replace(**date_attrs[base_freq])
+    except KeyError:
         raise ValueError(f"Frequency '{base_freq}' is not supported.")
+
     
 # Function below are borrowed from xarray, specifically 
 # xarray.coding.cftime_range, cftimeindex, times
@@ -168,10 +170,11 @@ def get_date_type(calendar, use_cftime=True):
         "standard": cftime.DatetimeGregorian,
     }
     # NCS modified for better error handling
-    cftime_calendar = calendars.get(calendar)
-    if not cftime_calendar:
-        raise ValueError(f"Unsupported calendar type: {calendar}, choose from one of {', '.join(calendars.keys())}")
-    return cftime_calendar
+    try:
+        return calendars[calendar.lower()]
+    except KeyError:
+        raise ValueError(f"Unsupported calendar type: {calendar}")
+
     
 def named(name, pattern):
     return "(?P<" + name + ">" + pattern + ")"

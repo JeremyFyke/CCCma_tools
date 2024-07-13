@@ -115,13 +115,15 @@ if __name__ == '__main__':
     # Mock in user/run info that would have been received during setup
     setup_dict = {
         'model_name' : 'canesm51_p1',
-        'experiment_name' : 'cmip6-historical',
-        'machine_name' : 'niagara',
+        'experiment_name' : 'cmip6-piControl',
+        'machine_name' : 'ppp6',
         'runid' : 'ncs001',
         'work_dir' : '/home/ncs001/imsi/imsi/shell_interface',
         'run_config_path' : os.path.join('/home/ncs001/imsi/imsi/shell_interface', 'config'), # by convention. Could make it settable.
         'source_path' : '/home/path',
         'imsi_config_path' :'/home/ncs001/canesm/imsi-config/' ,
+        "sequencer_name" : "maestro",
+       # "flow_name": "cannemo_split_job_flow"
     }
 
     configuration = config_manager.create_configuration(**setup_dict)
