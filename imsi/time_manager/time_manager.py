@@ -21,7 +21,7 @@ import cftime
 import xarray
 import json
 from datetime import timedelta
-from imsi.time_manager.cftime_utils import get_date_type, adjust_start_date, _parse_time, parse_frequency
+from imsi.time_manager.cftime_utils import get_date_type, adjust_start_date, parse_time, parse_frequency
 
 # TODO: 
 #   - Move the set_shell_config, including timer stuff, into config_manager
@@ -92,10 +92,10 @@ class SimulationTime:
         calendar = kwargs.get('calendar', 'noleap')
         cftime_calendar = get_date_type(calendar)
 
-        run_start_time = _parse_time(kwargs.get('run_start_time'), cftime_calendar)
-        run_stop_time = _parse_time(kwargs.get('run_stop_time'), cftime_calendar, date_type='end')
-        run_segment_start_time = _parse_time(kwargs.get('run_segment_start_time'), cftime_calendar)
-        run_segment_stop_time = _parse_time(kwargs.get('run_segment_stop_time'), cftime_calendar, date_type='end')
+        run_start_time = parse_time(kwargs.get('run_start_time'), cftime_calendar)
+        run_stop_time = parse_time(kwargs.get('run_stop_time'), cftime_calendar, date_type='end')
+        run_segment_start_time = parse_time(kwargs.get('run_segment_start_time'), cftime_calendar)
+        run_segment_stop_time = parse_time(kwargs.get('run_segment_stop_time'), cftime_calendar, date_type='end')
         
         model_chunk_size = kwargs.get('model_chunk_size')
         model_internal_chunk_size = kwargs.get('model_internal_chunk_size')
@@ -121,7 +121,7 @@ class SimulationTime:
         value = getattr(time_obj, component)
         return f"{value:{format_spec}}"
 
-    def _format_time_vars(self):
+    def shell_formatted_time_vars(self):
         """
         Create a dict of formatted time/chunk vars to meet the current canesm scripting interface
         """
@@ -226,7 +226,7 @@ def example_usage():
     simulation_vars = SimulationTime.from_kwargs(**args)
 
     # Example of date to be put into shell_parameters file
-    tvars  = simulation_vars._format_time_vars()
+    tvars  = simulation_vars.shell_formatted_time_vars()
     import json
     print(json.dumps(tvars, indent=2))
 

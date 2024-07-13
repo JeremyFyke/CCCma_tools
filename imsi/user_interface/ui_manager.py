@@ -376,4 +376,3 @@ def query_time():
     configuration = load_run_config()
     sequencing_config = configuration.get_subconfig('sequencing')['parameters']
     sim_timers = SimulationTime.from_kwargs(**sequencing_config['run_dates'])
-    tvars  = sim_timers._format_time_vars()

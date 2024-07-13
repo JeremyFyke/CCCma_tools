@@ -546,9 +546,6 @@ class ConfigManager:
     def __init__(self, db: ConfigDatabase=None):
         self.db = db
 
-    #def init_db(self, imsi_config_path):
-    #     return JsonConfigDatabase(imsi_config_path)
-
     def create_configuration(self, model_name:str, experiment_name: str, 
                              machine_name: str='', compiler_name: str='',
                              sequencer_name: str='', flow_name: str='',
@@ -560,13 +557,8 @@ class ConfigManager:
         # Merge kwargs into setup_params, without being nested
         setup_params.update(kwargs)
 
-        if self.db == None:
+        if self.db is None:
             raise RuntimeError('imsi ConfigManager has no database')
-        # Avoiding this coupling and using dependency injection of the db above.
-        # Where exactly the db is created though might need refinement.
-        # else:
-        #    imsi_config_path = setup_params.get("imsi_config_path")
-        #    self.db = self.init_db(imsi_config_path)
     
         experiment = self.create_experiment(experiment_name)
         model = self.create_model(model_name)
@@ -640,7 +632,8 @@ class ConfigManager:
             return None
 
 if __name__ == "__main__":
-    # Mock in user/run info that would have been received during setup
+    # What appears below are purely for development testing.
+    # This content should be moved into official tests where useful.
     setup_params = {
         'model_name' : 'canesm51_p1',
         'experiment_name' : 'cmip6-piControl',
@@ -661,24 +654,13 @@ if __name__ == "__main__":
     config_manager = ConfigManager(db) # Here we are injecting the db
     configuration = config_manager.create_configuration(**setup_params)
 
-    # Test making a config_manager without db injection
-    #setup_params['imsi_config_path'] = '/home/swartn/canesm/imsi-config/'
-    #config_manager2 = ConfigManager() # Here we are injecting the db
-    #configuration2 = config_manager2.create_configuration(**setup_params)
-
     CONFIG_FILE_PATH = 'test-configuration.json'
     config_manager.save_configuration(configuration, CONFIG_FILE_PATH)
     
-    # Test print to verify things look sensible
     # Check that what is loaded == what is saved
-    configuration2= config_manager.load_configuration(CONFIG_FILE_PATH)
-    assert configuration.to_dict() == configuration2.to_dict()
+    loaded_configuration = config_manager.load_configuration(CONFIG_FILE_PATH)
 
-    #from imsi.utils.dict_tools import flatten
-    #length_config = len(flatten(db.database))
-    #print(f"Configuration length: {length_config}")
-    #print(json.dumps(db.database, indent=2))
-    #print(json.dumps(configuration.compiler.parameters, indent=2)) #
-    print(json.dumps(configuration.get_subconfig('sequencing')['parameters'], indent=2))
-    #print(json.dumps(configuration.get_subconfig('setup_params')['parameters'], indent=2))
-    #print(json.dumps(configuration.get_subconfig('merged_model_experiment')['components'], indent=2))
+    if configuration.to_dict() != loaded_configuration.to_dict():
+        raise ValueError(f"Configuration mismatch between loaded dictionary at {CONFIG_FILE_PATH} "
+                         "and the saved dictionary")
+
