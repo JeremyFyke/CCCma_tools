@@ -5,9 +5,6 @@ utils
 Utility functions used in imsi, largely for parsing json, 
 and updating, searching and modifying nested python dicts.
 
-There are also functions for interacting with the 
-DATAPATH_DB database and interacting with disk directories.
-
 """
 import json
 import collections

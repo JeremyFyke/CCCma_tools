@@ -162,12 +162,12 @@ def create_diag_job(shell_sequencer: sss.SimpleShellSequencer, configuration: Co
         clean_scratch=True
     )
 
-def write_run_cmd_file(run_commands):
-    """Only for testing. Should potentially be put directly into the run file?
-    """
-    with open(f'imsi-model-run.sh', 'w') as f:
-        f.write("#!/bin/bash\n")
-        for cmd in run_commands:
-            f.write(f"{cmd}\n")
-    st = os.stat('imsi-model-run.sh')
-    os.chmod('imsi-model-run.sh', st.st_mode | stat.S_IEXEC)
+#def write_run_cmd_file(run_commands):
+#    """Only for testing. Should potentially be put directly into the run file?
+#    """
+#    with open(f'imsi-model-run.sh', 'w') as f:
+#        f.write("#!/bin/bash\n")
+#        for cmd in run_commands:
+#            f.write(f"{cmd}\n")
+#    st = os.stat('imsi-model-run.sh')
+#    os.chmod('imsi-model-run.sh', st.st_mode | stat.S_IEXEC)
