@@ -91,7 +91,46 @@ def combine_configs(rootpath):
             config = update(config, temp_dict)
     return config
 
-def parse_config_inheritance(configs, selected_config, config_hierachy=None):
+def parse_config_inheritance(configs, selected_config, config_hierarchy=None):
+    """
+    Parse a configuration recursively inheriting attributes from all "parents". 
+
+    Inputs:
+    -------
+       configs: dict
+          dictionary of all possible configurations, typically from an imsi_database.
+       selected_config: str
+          The configuration to choose
+       config_hierarchy: list
+          Typically not user specified, but used in the recursive function call to
+          layer configurations in the correct order of inheritance.
+    """
+    if config_hierarchy is None:
+        config_hierarchy = []
+
+    config = configs[selected_config]
+    config_hierarchy.append(config)
+
+    if 'inherits_from' in config and config['inherits_from']:
+        parent_configs = config['inherits_from']
+        if isinstance(parent_configs, str):
+            parent_configs = [parent_configs]
+
+        for parent_config in reversed(parent_configs):
+            if parent_config in configs.keys():
+                config = parse_config_inheritance(configs=configs, selected_config=parent_config, config_hierarchy=config_hierarchy)
+            else:
+                raise NameError(f'{parent_config} not found. Check inheritance in {selected_config}')
+    else:
+        if len(config_hierarchy) > 1:
+            config = {}
+            config_hierarchy.reverse()
+            for child in config_hierarchy:
+                config = update(config, child)
+
+    return config
+
+def parse_config_inheritance_org(configs, selected_config, config_hierachy=None):
     """
     Parse a configuration recursively inheriting attributes from all "parents". 
 

@@ -472,6 +472,27 @@ class SequencingFactory:
              raise ValueError(f"The sequencer config for {sequencer_name} does not contain a "
                               f"flow definition for flow: {flow_name}. Supported (base) flows are: {supported_base_flows}")
         return flow_config
+    
+class ExperimentFactory:
+    '''Class containing methods to instantiate an instance of Experiment.
+    On particular check that the model and experiment are consistent
+    '''
+    @staticmethod
+    def create_from_database(db: ConfigDatabase, experiment_name: str, model_name: str):
+        '''Create a sequencing instance given the config db, the machine, sequencer and flow names'''
+
+        # An issue with this check here is that if a users changes the model and does
+        # imsi config, this will not be triggered, but it could be invalid (should only be done
+        # via imsi set)
+        experiment_data = db.get_parsed_config('experiments', experiment_name)
+        if experiment_data and 'supported_models' in experiment_data:
+            if model_name not in experiment_data.get('supported_models'):
+                supported_models = ', '.join(experiment_data.get('supported_models'))
+                raise ValueError(f"For the selected experiment: {experiment_name} the "
+                                 f"selected model: {model_name} is not supported. Valid "
+                                 f"models for this experiments are: {supported_models} ")
+        return Experiment(name=experiment_name, parameters=experiment_data)
+    
 @dataclass
 class Configuration:
     '''Container class that combines sub-configurations and serves as the goto reference 
@@ -559,8 +580,8 @@ class ConfigManager:
 
         if self.db is None:
             raise RuntimeError('imsi ConfigManager has no database')
-    
-        experiment = self.create_experiment(experiment_name)
+
+        experiment = self.create_experiment(experiment_name, model_name)
         model = self.create_model(model_name)
         machine = self.create_machine(machine_name)
         compiler = self.create_compiler(machine, compiler_name)
@@ -574,16 +595,16 @@ class ConfigManager:
         # While this covers many use cases for the model itself, the issue becomes, how to
         # update e.g. diagnostic setting from within an experiment.
         merged_model_experiment = update(copy.deepcopy(model.parameters),
-                                          copy.deepcopy(experiment.parameters))
+                                         copy.deepcopy(experiment.parameters))
         
 
         return Configuration(merged_model_experiment, machine, compiler, diagnostics, 
                              setup_params, utilities, sequencing)
 
-    def create_experiment(self, experiment_name: str) -> Experiment:
+    def create_experiment(self, experiment_name: str, model_name: str) -> Experiment:
         experiment_data = self.db.get_parsed_config('experiments', experiment_name)
-        return Experiment(name=experiment_name, parameters=experiment_data)
-
+        return ExperimentFactory.create_from_database(self.db, experiment_name, model_name)
+        
     def create_model(self, model_name: str) -> Model:
         model_data = self.db.get_parsed_config('models', model_name)
         return Model(name=model_name, parameters=model_data)
@@ -635,8 +656,8 @@ if __name__ == "__main__":
     # What appears below are purely for development testing.
     # This content should be moved into official tests where useful.
     setup_params = {
-        'model_name' : 'canesm51_p1',
-        'experiment_name' : 'cmip6-piControl',
+        'model_name' : 'canam51_p1',
+        'experiment_name' : 'cmip6-amip',
         'machine_name' : 'ppp6',
         'runid' : 'ncs001',
         'work_dir' : '/home/ncs001/imsi/imsi/shell_interface',
@@ -663,4 +684,4 @@ if __name__ == "__main__":
     if configuration.to_dict() != loaded_configuration.to_dict():
         raise ValueError(f"Configuration mismatch between loaded dictionary at {CONFIG_FILE_PATH} "
                          "and the saved dictionary")
-
+    print(json.dumps(configuration.get_subconfig('merged_model_experiment'), indent=2))
