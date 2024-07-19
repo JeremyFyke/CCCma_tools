@@ -13,7 +13,7 @@ from datetime import timedelta
 from typing import Tuple
 
 # Possibly replacable with xarray.coding.to_cftime_datetime, but that does not have start/end logic.
-def parse_time(time_str: str, cftime_calendar, date_type: str = 'start') -> cftime.datetime:
+def parse_time(time_str: str, cftime_calendar:cftime.datetime, date_type: str = 'start') -> cftime.datetime:
     """
     Parse a time string in iso8061 format and return a cftime date-time object
     for the specified calendar type and date_type.

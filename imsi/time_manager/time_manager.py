@@ -59,28 +59,29 @@ class SimulationTime:
         self.run_stop_time = run_stop_time
         self.run_segment_start_time = run_segment_start_time
         self.run_segment_stop_time = run_segment_stop_time
+        self.restart_date = self.run_segment_start_time - timedelta(seconds=1)
         
         self.model_chunk_size = model_chunk_size
         self.model_internal_chunk_size = model_internal_chunk_size
         self.postproc_chunk_size = postproc_chunk_size
 
-        (self.model_outer_job_start_list, 
-         self.model_outer_job_end_list) = self._generate_job_start_end_date_lists(self.run_segment_start_time, 
+        (self.model_submission_job_start_list, 
+         self.model_submission_job_stop_list) = self._generate_job_start_end_date_lists(self.run_segment_start_time, 
                                                                             self.run_segment_stop_time, 
                                                                             self.model_chunk_size)
-        (self.model_inner_job_start_list,
-         self.model_inner_job_end_list) = self._generate_job_start_end_date_lists(self.run_segment_start_time, 
+        (self.model_execution_loop_start_list,
+         self.model_execution_loop_stop_list) = self._generate_job_start_end_date_lists(self.run_segment_start_time, 
                                                                                  self.run_segment_stop_time, 
                                                                                  self.model_internal_chunk_size)
         
-        (self.postproc_job_start_list,
-         self.postproc_job_end_list) = self._generate_job_start_end_date_lists(self.run_segment_start_time, 
+        (self.postproc_submission_job_start_list,
+         self.postproc_submission_job_stop_list) = self._generate_job_start_end_date_lists(self.run_segment_start_time, 
                                                                                 self.run_segment_stop_time, 
                                                                                 self.postproc_chunk_size)
 
-        self.number_of_model_chunks = len(self.model_outer_job_start_list)
-        self.number_of_model_inner_chunks = len(self.model_inner_job_start_list)
-        self.number_of_postproc_chunks = len(self.postproc_job_start_list)
+        self.number_of_model_chunks = len(self.model_submission_job_start_list)
+        self.number_of_model_inner_chunks = len(self.model_execution_loop_start_list)
+        self.number_of_postproc_chunks = len(self.postproc_submission_job_start_list)
         
     @classmethod
     def from_kwargs(cls, **kwargs):
@@ -230,8 +231,10 @@ def example_usage():
     import json
     print(json.dumps(tvars, indent=2))
 
+    print(simulation_vars.restart_date)
+    return
     # Example of what is the in job start/stop lists
-    for (s,e) in zip(simulation_vars.model_outer_job_start_list, simulation_vars.model_outer_job_end_list):
+    for (s,e) in zip(simulation_vars.model_submission_job_start_list, simulation_vars.model_submission_job_stop_list):
         print(s, '   --   ', e)
 
     # Example of generating "job" level variables like those used in the maestro containers

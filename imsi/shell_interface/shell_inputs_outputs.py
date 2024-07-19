@@ -121,7 +121,3 @@ def extract_utility_files(files_to_extract: Dict, imsi_config_path: str, work_di
         source_fullpath = os.path.join(imsi_config_path, source)
         target_fullpath = os.path.join(work_dir, target)
         shutil.copy(source_fullpath, target_fullpath)
-
-if __name__ == "__main__":
-    # Only for original dev testing. See shell_interface_manager for more up to date tests.
-    pass

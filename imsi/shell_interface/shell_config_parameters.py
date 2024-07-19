@@ -36,7 +36,7 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
     local_shell_config = {} # tmp structure to collect replacements
     # For each line of the template, look for {{variable}} to be replaced.
     local_shell_config = replace_curlies_in_dict(raw_shell_config, full_config_dict)
-    sequencing_config = replace_curlies_in_dict(sequencing_config, full_config_dict)
+    #sequencing_config = replace_curlies_in_dict(sequencing_config, full_config_dict)
 
     # Use the time_manager module to get detailed timers for insertion into shell_parameters
     sim_timers = SimulationTime.from_kwargs(**sequencing_config['parameters']['run_dates'])

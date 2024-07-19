@@ -684,4 +684,4 @@ if __name__ == "__main__":
     if configuration.to_dict() != loaded_configuration.to_dict():
         raise ValueError(f"Configuration mismatch between loaded dictionary at {CONFIG_FILE_PATH} "
                          "and the saved dictionary")
-    print(json.dumps(configuration.get_subconfig('merged_model_experiment'), indent=2))
+    print(json.dumps(configuration.get_subconfig('sequencing').get('parameters'), indent=2))

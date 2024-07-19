@@ -20,10 +20,12 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     # Try to use getter/setter implement upstream in the classes
     config_dict = configuration.to_dict()
     component_dict = configuration.get_subconfig('merged_model_experiment')['components']
+    sequencing_config = configuration.get_subconfig('sequencing')
+    run_dates = sequencing_config['parameters']['run_dates']
     imsi_config_path = configuration.get_unique_key_value('imsi_config_path')
     run_config_path = configuration.get_unique_key_value('run_config_path')
     work_dir = configuration.get_unique_key_value('work_dir')
-
+    
     # 1. Create config directory structure
     si.shell_interface_utilities.create_config_dirs(run_config_path, 
                                                     component_dict.keys(),
@@ -99,10 +101,24 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     #7. Generate a file with the model run command
     output_path = os.path.join(run_config_path,'imsi-model-run.sh')
     # V Don't love V
-    run_commands = list(recursive_lookup('model_run_commands', configuration.get_subconfig('sequencing')))[0]
+    run_commands = list(recursive_lookup('model_run_commands', sequencing_config))[0]
     write_shell_script(output_path, run_commands)
     st = os.stat(output_path)
     os.chmod(output_path, st.st_mode | stat.S_IEXEC)
+
+    # 8. Write timing files
+    write_shell_script(os.path.join(run_config_path, 'model_submission_job_start-stop_dates'),
+                       si.shell_timing_vars.generate_timers_config(run_dates, 
+                                                                   'model_submission_job'))
+
+    
+    write_shell_script(os.path.join(run_config_path, 'model_execution_loop_start-stop_dates'),
+                       si.shell_timing_vars.generate_timers_config(run_dates, 
+                                                                   'model_execution_loop'))
+    
+    write_shell_script(os.path.join(run_config_path, 'postproc_submission_job_start-stop_dates'),
+                       si.shell_timing_vars.generate_timers_config(run_dates, 
+                                                                   'postproc_submission_job'))
 
 if __name__ == '__main__':
     # For testing purposes
