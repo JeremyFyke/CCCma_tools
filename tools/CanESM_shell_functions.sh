@@ -1516,10 +1516,11 @@ function set_env_job_dates(){
 
     # make sure we got proper variables
     ! is_defined $dates_file    && bail "dates_file must be defined!"
+      is_zero_size $dates_file   && bail "dates_file ${dates_file} is zero sized"
     ! is_defined $loop_index     && bail "loop_index must be defined!"
-
+    
     # Read the job dates from file, given a loop index
-    job_dates=$(get_start_stop_times_from_file_by_index "$file" "$index")
+    job_dates=$(get_start_stop_times_from_file_by_index "$dates_file" "$loop_index")
     IFS=',' read -r -a job_dates_array <<< "$job_dates" # into an array, split by ","
 
         # Access the array elements
