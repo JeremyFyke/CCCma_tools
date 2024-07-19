@@ -71,10 +71,6 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
             raise FileExistsError(f'The run config directory at {run_config_dir} does not exist')
         os.chdir(run_config_dir)
 
-        # Write file with model run commands from machine config
-        # This is called within a more generic model run script.
-        # Really needs to be replaced by a dynamically generated run command
-        write_run_cmd_file(run_commands=configuration.machine.parameters.get('run_commands',''))
 
         # These are files which need to be extracted. They are the pre-defined shell
         # scripts for running the model and diagnostics which SSS will source within its wrapper scripts.
