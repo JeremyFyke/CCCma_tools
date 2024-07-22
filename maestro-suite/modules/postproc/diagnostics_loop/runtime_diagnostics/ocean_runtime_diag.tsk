@@ -1,8 +1,8 @@
 #!/bin/bash
 #   ocean_runtime_diag.tsk
 if (( with_rtd_nemo == 1 )); then
-    year=$(pad_integer $job_stop_year 4)
-    mon=$(pad_integer $job_stop_month 2)
+    year=$(pad_integer $job_start_year 4)
+    mon=$(pad_integer $job_start_month 2)
     start_rtdiag_array=(${start_rtdiag//:/ })
     year_rtdiag_start=${start_rtdiag_array[0]:-1}
     month_rtdiag_start=${start_rtdiag_array[1]:-1}

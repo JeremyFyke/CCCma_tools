@@ -331,8 +331,7 @@ class CanESMsetup:
                                 shell_config_var_file : str = "config/canesm-shell-params.sh"):
         """
             Instead of compiling, create a link to the executable
-            storage directory of the base run and setup the local
-            $WRK_DIR/executables soft link
+            storage directory of the base run
 
             Notes:
                 - run_command runs the remote command in the run directory,
@@ -360,8 +359,12 @@ class CanESMsetup:
         self.run_command(f"ln -s {base_member_exec_storage_dir} {current_member_exec_storage_dir}")
 
         # create a soft link in the current member's $WRK_DIR to the exec storage dir
+        #   if the exec_storage_dir variable isn't equivalent to ${WRK_DIR}/{exec_dir_name},
+        #   so there is a link to the executables in the working directory.
         exec_dir_name = os.path.basename(current_member_exec_storage_dir)
-        self.run_command(f"ln -s {current_member_exec_storage_dir} $WRK_DIR/{exec_dir_name}")
+        command = f"[[ $WRK_DIR/{exec_dir_name} == {current_member_exec_storage_dir} ]] || "
+        command += f"ln -s {current_member_exec_storage_dir} $WRK_DIR/{exec_dir_name}"
+        self.run_command(command)
 
     def _copy_file(self, src_file : str, dest_file: str, link : bool = True):
         if link:
@@ -507,7 +510,7 @@ class CanESMsetup:
         if clean_setup: 
             self._run_setup_command()
         else: 
-            base_run_source = os.path.join(path_to_base_run,"CanESM_source_link")
+            base_run_source = os.path.join(path_to_base_run,"CanESM")
             self._run_setup_command(link_source=True, source_to_link_against=base_run_source)
 
         # save the readme file

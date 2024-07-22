@@ -56,8 +56,13 @@ function parse_args(){
                 case $var in
                      ncconv_dir) ncconv_dir=$val ;;
                        dest_dir) dest_dir=$val ;;
+<<<<<<< HEAD
                    conv_project) conv_project=$val ;;
                           runid) runid=$val ;;
+=======
+                          runid) runid=$val ;;
+                   conv_project) conv_project=$val ;;
+>>>>>>> origin/canesm_gem_integration
                       source_id) source_id=$val ;;
                          exp_id) exp_id=$val ;;
                     activity_id) activity_id=$val ;;
@@ -93,9 +98,18 @@ function get_tables(){
     #   so they can be potentially modified for this run/conversion
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     src_dir=${ncconv_dir}/projects/${conv_project}
+<<<<<<< HEAD
     conv_dir=${dest_dir}/${conv_project}
     mkdir -p $conv_dir
     cp -r ${src_dir} ${dest_dir}
+=======
+
+    # populate with project tables
+    mkdir -p $dest_dir
+    mkdir -p ${dest_dir}/projects/${conv_project}
+
+    cp -r ${src_dir}/* ${dest_dir}/projects/${conv_project}
+>>>>>>> origin/canesm_gem_integration
 }
 
 function add_to_tables(){
@@ -110,9 +124,15 @@ function add_to_tables(){
     #
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     file_prefix="cccma_" # currently we assume this static prefix.. but this could be mod'd in the future
+<<<<<<< HEAD
     conv_cmor_table_dir=${conv_dir}/cmor-tables
     conv_variable_table_dir=${conv_dir}/cccma-tables
     conv_main_cv_file=${conv_cmor_table_dir}/${conv_project}_CV.json
+=======
+    conv_cmor_table_dir=${dest_dir}/projects/${conv_project}/cmor-tables
+    conv_variable_table_dir=${dest_dir}/projects/${conv_project}/cccma-tables
+    conv_main_cv_file=$conv_cmor_table_dir/${conv_project}_CV.json
+>>>>>>> origin/canesm_gem_integration
 
     if [[ ! -d "${path2extra_json_files}" ]]; then
         >&2 echo "$path2extra_json_files doesnt exist!"

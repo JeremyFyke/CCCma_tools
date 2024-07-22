@@ -164,11 +164,27 @@ def mkclean_dir(dirpth):
     # make new dir
     os.makedirs(dirpth)
 
-def convert_table(runid, cmor_table, project, chunk, model_hash="Unknown", cmorvars=None, nemo_mesh_mask_file=None,
-                    use_cmorvar_logfile=False, check_deltas=False, test_compliance=False, production=False, outpath='output', 
-                    no_exclusions=False, default_version='version', new_version='updated_version',
-                    retracted_basefile='cmip6_experiments/retracted_vars.json',retracted_addfiles=None,
-                    exptable='cmip6_experiments/cmip6_experiment.txt'):
+def convert_table(
+        runid,
+        cmor_table,
+        project,
+        chunk,
+        model_hash="Unknown",
+        cmorvars=None,
+        nemo_mesh_mask_file=None,
+        use_cmorvar_logfile=False,
+        check_deltas=False,
+        test_compliance=False,
+        production=False,
+        outpath='output', 
+        no_exclusions=False,
+        default_version='version',
+        new_version='updated_version',
+        retracted_basefile='cmip6_experiments/retracted_vars.json',
+        retracted_addfiles=None,
+        exptable='cmip6_experiments/cmip6_experiment.txt',
+        usertable="cccma_user_table.json"    
+    ):
     """
     Loads the desired CCCCma variable table and loops over the variables, converting 
     them into "CMORized" netcdf files.
@@ -268,6 +284,7 @@ def convert_table(runid, cmor_table, project, chunk, model_hash="Unknown", cmorv
 
     #-- parse experiment table
     expdict = parse_exptable(exptable)
+
     if production: 
         # given runid must have an entry in the experiment table
         if not runid in expdict:
@@ -309,7 +326,7 @@ def convert_table(runid, cmor_table, project, chunk, model_hash="Unknown", cmorv
     cccma_table_defaults = os.path.join(project_dir, 'cccma_table_defaults_{project}.json'.format(project=project))
 
     # User table, supplying netcdf global metadata.
-    user_f_template = os.path.join(project_dir, 'cccma_user_input_{}.json'.format(project))
+    user_f_template = os.path.join(project_dir, usertable)
 
     # Location of CV info (used to populate netcdf global metadata).
     CV_dir = project_dir
@@ -1538,47 +1555,63 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
 
 def parse_exptable(exptable):
     """
-        parse the pipe (``|``) delimited experiment table turning it into a nested dictionary
-        where the first key represents the runid.
+        Read experiments table file.
+
+        If input file is in TWiki table format (as a txt file), parse the pipe (``|``) delimited
+        experiment table turning it into a nested dictionary where the first key represents the runid.
 
         Parameters
         ----------
             exptable : str
-                absolute location of the pipe delimieted experiment table
+                absolute location of the experiment table
 
         Returns
         -------
             expdict : dict
-                dictionary of the data contained in exptable
+                dictionary of the data contained in exptable, indexed by runid
     """
-    #--- get experiment table
-    with open(exptable,'r') as f:
-        table = f.readlines()
+    exptable_format = 'twiki table'
+    if os.path.splitext(exptable)[-1] == '.json':
+        exptable_format = 'json'
 
-    #--- parse out column names
-    # skip first and last entries in split list, which are null entries
-    cnames_tmp = table[0].strip().split('|')[1:-1]
-    cnames = [ cname.strip() for cname in cnames_tmp ]
+    if exptable_format == 'twiki table':
+        #--- get experiment table
+        with open(exptable,'r') as f:
+            table = f.readlines()
 
-    #--- create experiment dictionary
-    expdict = {}
-    for row in table[1:]:
-        runid_dict      = {}
-        row_entries_tmp = row.strip().split('|')[1:-1]
-        row_entries     = [ entry.strip() for entry in row_entries_tmp ]
+        #--- parse out column names
+        # skip first and last entries in split list, which are null entries
+        cnames_tmp = table[0].strip().split('|')[1:-1]
+        cnames = [ cname.strip() for cname in cnames_tmp ]
 
-        # if row in empty, skip
-        if not row_entries: continue
+        #--- create experiment dictionary
+        expdict = {}
+        for row in table[1:]:
+            runid_dict      = {}
+            row_entries_tmp = row.strip().split('|')[1:-1]
+            row_entries     = [ entry.strip() for entry in row_entries_tmp ]
 
-        # loop over row entries and create dictionary for desired runid
-        for key,entry in zip(cnames,row_entries):
-            # set runid as dictionary key
-            if key == 'Run ID':
-                runid = entry
-            runid_dict[key] = entry
+            # if row in empty, skip
+            if not row_entries: continue
 
-        # insert into expdict
-        expdict[runid] = runid_dict
+            # loop over row entries and create dictionary for desired runid
+            for key,entry in zip(cnames,row_entries):
+                # set runid as dictionary key
+                if key == 'Run ID':
+                    runid = entry
+                runid_dict[key] = entry
+
+            # insert into expdict
+            expdict[runid] = runid_dict
+
+    elif exptable_format == 'json':
+        # get experiment table in json format, i.e. already in the format of a python dict
+        with open(exptable, 'r') as f:
+            expdict = json.load(f)
+
+    else:
+        raise Exception('Unknown format for experiments table: ' + exptable_format)
+
     return expdict
 
 def conv_str2date(date):

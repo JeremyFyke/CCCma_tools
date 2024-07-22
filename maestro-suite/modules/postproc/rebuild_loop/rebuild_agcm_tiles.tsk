@@ -1,34 +1,7 @@
 #!/bin/bash
 #   rebuild_agcm_tiles.tsk
 if (( with_gcmpak == 1 )); then
-    #~~~~~~~~~~~~~~~~~~~~~~
-    # Set static variables
-    #~~~~~~~~~~~~~~~~~~~~~~
-    months_gcm=$months_run  # defines the model chunk size
-    nprocx=$months_gcm
-    memory_nproc=$(( nprocx * 6 ))
-
-    #~~~~~~~~~~~~~~~~~~~~~~~~
-    # Running packing code!
-    #~~~~~~~~~~~~~~~~~~~~~~~~
-    # Note:
-    #   - we need to run the repacking for each model chunk
-    num_model_chunks_per_post_proc=$(( POSTPROC_CHUNK_SIZE / months_gcm ))
-    int_year=${job_start_year}
-    for n in $(seq ${num_model_chunks_per_post_proc}); do
-        int_mon=$(( (n-1) * months_gcm + job_start_month ))
-        if (( int_mon > 12 )); then
-            int_mon=$((int_mon - 12))
-            int_year=$((job_start_year + 1))
-        fi
-        (
-            mon=$(pad_integer $int_mon 2);          \
-            year=$(pad_integer $int_year 4);        \
-            mkdir tmp_agcm_rebuild_${mon}_${year};  \
-            cd tmp_agcm_rebuild_${mon}_${year};     \
-            source gcmpak.sh
-        )
-    done
+    source ${CANESM_SRC_ROOT}/CanDIAG/diag4/gem_rebuild_output.sh
 else
     echo "Skipping gcm packing as with_gcmpak != 1"
 fi

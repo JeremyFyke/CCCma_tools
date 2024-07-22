@@ -32,6 +32,11 @@ try:
 except : 
     pass
 ###############################################################################
+
+
+USE_T63_CCCMA_PY_LATS = not True  # only for testing, to reproduce lat grids in previous netcdf files EXACTLY, remove later
+
+
 STR_TYPES = (str,)
 if sys.version_info.major == 2: STR_TYPES += (unicode,)
 
@@ -71,7 +76,7 @@ D_MODEL = {
             'delt'          : 900.,  # AGCM timestep, units: seconds
             'nlon'          : 128,   # no. of longitudes
             'nlat'          : 64,    # no. of latitudes
-            'spectral res'  : 'T63',
+            'horizontal res'  : 'T63', # name identifying the AGCM horizontal resolution
             # For AGCM model levels ('alevel'), provide the levels string
             # as given in the jobfile. 
             'alevel'        : '''
@@ -148,6 +153,19 @@ D_MODEL[model]['resolution']['sdepth']=np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0
                                                      1.2, 1.6, 2.2, 3.0, 4.0, 7.0, 12.0, 22.0, 42.0, 62.0]) # layer bottoms
 del model
 
+model = 'CanESM5-GEM'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5'])
+D_MODEL[model]['resolution'].update({
+    'delt'          : 1800.,  # AGCM timestep, units: seconds
+    'nlon'          : 360,   # no. of longitudes
+    'nlat'          : 180,    # no. of latitudes
+    'horizontal res'  : 'GEM_1x1_global',
+})
+del model
+
+model = 'CanESM6'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
+del model
 ###############################################################################
 # Stuff for error logging
 
@@ -240,7 +258,8 @@ def is1D(a):
 ###############################################################################
 # Functions dealing with grids
 def make_fake_grid(n, amin, amax):
-    '''Create grid array of length n that spans range [amin, amax].
+    '''
+    Create grid array of length n that spans range [amin, amax].
     Was used for initial testing of CMOR-izing data from ccc files (Jan 2019).
     '''
     assert amax > amin
@@ -255,24 +274,49 @@ def make_fake_grid(n, amin, amax):
     b = np.concatenate((d2,d3),1)
     return a,b
 
-def get_lats(model):
-    '''Return arrays of latitude and latitude bounds for a given model.
+def get_hor_grid(model):
+    '''
+    For a given model, return arrays giving lat,lon grids and their bounds.
     
     Parameters
     ----------
     model : str
-        Name that uniquely identifies the model, e.g. "CanESM5".
+        Name that uniquely identifies the model.
+
+    Returns
+    -------
+    lat : array, 1D
+        Latitude grid
+    lat_bnds : array, 2D
+        Latitude grid bounds, shape = (no. of latitude gridpoints, 2)
+    lon : array, 1D
+        Longitude grid
+    lon_bnds : array, 2D
+        Longitude grid bounds, shape = (no. of longitude gridpoints, 2)
     '''
-    
-    method = 'load pkl'
-    
-    if method in ['load pkl']:
-        # Get binary (pkl file) containing latitude bounds
-        # Currently (5 Mar 2019) this is a pickle (pkl) file produced by 
-        # get_gaussian_latitudes.py.
+    horizontal_res = D_MODEL[model]['resolution']['horizontal res'] # str that uniquely specifies the horizontal grid
+
+    if horizontal_res == 'GEM_1x1_global':
+        # latitude grid
+        lat_spacing = 1.
+        lat_min = -90 + lat_spacing/2
+        lat_max = 90 - lat_spacing/2
+        n = 1 + (lat_max - lat_min)/lat_spacing
+        lat = np.linspace(lat_min, lat_max, n)
+        lat_bnds = get_bounds(lat, -90, 90)
+
+        # longitude grid
+        lon_spacing = 1.
+        lon_min = 0.
+        lon_max = 360 - lon_spacing
+        n = 1 + (lon_max - lon_min)/lon_spacing
+        lon = np.linspace(lon_min, lon_max, n)
+        lon_bnds = get_bounds(lon)
+
+    elif horizontal_res == 'T63':
+        # latitude grid
         lats_dir = os.environ['PYCMOR_DEPS']
-        s_res = D_MODEL[model]['resolution']['spectral res']
-        filename = 'AGCM_lats_' + s_res + '.pkl'
+        filename = 'AGCM_lats_' + horizontal_res + '.pkl' # this file is produced by get_gaussian_latitudes.py
         filepath = os.path.join(lats_dir, filename)
         with open(filepath, 'rb') as pf:
             if sys.version_info.major > 2:
@@ -281,13 +325,30 @@ def get_lats(model):
                 d = pickle.load(pf)
         lat = d['lat']
         lat_bnds = d['lat_bnds']
-    else:
-        raise Exception('Unknown method: {}'.format(method))
+        del d
 
-    return lat, lat_bnds
+        # longitude grid
+        nlon = { # number of longitude gridpoints for a given spectral resolution
+            'T63' : 128,
+        }
+        assert horizontal_res in nlon, 'Need to specify number of longitude gridpoints for ' + horizontal_res
+        lon = np.linspace(0, 360., nlon[horizontal_res]+1)[:-1]
+        lon_bnds = get_bounds(lon)
+
+    else:
+        raise Exception('Unknown AGCM horizontal resolution: ' + horizontal_res)
+
+    # Check that number of lats & lons are as expected
+    nlat = D_MODEL[model]['resolution']['nlat']
+    nlon = D_MODEL[model]['resolution']['nlon']
+    assert lat.shape == (nlat,), 'unexpected number of latitude gridpoints'
+    assert lon.shape == (nlon,), 'unexpected number of longitude gridpoints'
+
+    return lat, lat_bnds, lon, lon_bnds
 
 def get_bounds(a, bmin=None, bmax=None):
-    '''For 1D array of grid values (e.g. latitude), return an array of
+    '''
+    For 1D array of grid values (e.g. latitude), return an array of
     bounds giving the midpoint values. The min,max are used to set the 
     bounds at the edges. If not given then the spacing at the edges is 
     assumed to be the same as the mean spacing in the interior, hence 
@@ -878,7 +939,7 @@ def load_ccc(
             print("    %s = %s (%s)" % \
                 (i, values[i], values[i].__class__.__name__))
  
-    # Get info from the "dataset" json file.
+    # Get info from the "dataset" json file, aka the "user table".
     # This includes CCCma-specific information including model information such
     # as the model name, its calendar type, etc.
     with open(user_f, 'r') as f:
@@ -911,23 +972,25 @@ def load_ccc(
     # Identify the model. This is used to define model characteristics such as
     # spatial resolution and timestep. This is the source_id parameter in the
     # CMIP6 CV (controlled vocabulary).
+    # Note that the "user table" file (whose content here is stored in dict d_user_f)
+    # is created in table_utils before amor is called. It is NOT the default user
+    # table template file in the project dir.
     model = d_user_f['source_id'] # e.g. 'CanESM5'
-
     if not production:
-        # A non-official run can have a source_id like CanESM5-${runid}.
-        # Assume that the model characteristics are those of CanESM5
-        # (or CanESM5-CanOE, although this doesn't matter since for the
-        # AGCM CanESM5-CanOE is the same as CanESM5).
-        if model.startswith('CanESM5-CanOE-'):
-            model = 'CanESM5-CanOE'
-        elif model.startswith('CanESM5-1'):
-            model = 'CanESM5-1'
-        elif model.startswith('CanESM5-2'):
-            model = 'CanESM5-2'
-        else:
-            model = 'CanESM5'
-        msg( 'For non-official run, assuming model = ' + model )
-    assert model in D_MODEL, 'Unknown model: ' + model
+        # A non-official run can have a source_id like ${supported_source_id}-${runid}.
+        # Examples:
+        #   model = 'CanESM5'
+        #   model = 'CanESM5-v5.0-pi-glo-spread-01'
+        # Here we assume that the model characteristics are those of the model name
+        # found at the start of the source_id.
+        if 'CCCma_runid' in d_user_f:
+            runid = d_user_f['CCCma_runid']
+            if model.endswith(runid):
+                model = model.replace("-{}".format(runid),"")
+            del runid
+
+    # At this point, the model name must correspond to a supported model.
+    assert model in D_MODEL, 'Model is not yet supported in amor.py: ' + model
 
     d_levs_req2out = D_MODEL[model]['resolution']['d_levs_req2out']
     # d_levs_req2out maps from requested levels to levels used in the output.
@@ -1268,7 +1331,6 @@ def load_ccc(
         # Loop over times & levels to fill the array
         for m in range(nlev):
             for k,t in enumerate(load_times):
-                #b = v.load_field(k,m) 
                 b = v.load_field(t,m) 
                 if len(b.shape) == 1: b.shape = (b.shape[0], 1)
                 assert b.shape == (nlat, nlon), 'Wrong shape for lat,lon array'
@@ -1282,28 +1344,49 @@ def load_ccc(
             'level'         : np.array(v.levels),
             'time'          : np.array(ccc_times),
         }
+
+        # Get lat,lon grids
+        lat, lat_bnds, lon, lon_bnds = get_hor_grid(model)
+
         if CCC_METHOD == 'cccma_py':
-            dv['latitude'] = cccma_py.get_lats(nlat)
+            if D_MODEL[model]['resolution']['horizontal res'] == 'T63':
+                # just for testing, remove at py3 upgrade
+               lat_cccma_py = cccma_py.get_lats(nlat)
+               assert np.allclose(lat, lat_cccma_py, rtol=1e-8, atol=1e-10), 'Latitude grid disagrees with cccma_py latitudes'
+               if USE_T63_CCCMA_PY_LATS:
+                   lat = lat_cccma_py
+               del lat_cccma_py
+
         elif CCC_METHOD == 'ccc':
-            print('\n\n  * WARNING: using fake lat grid for ccc.py reader, ONLY FOR TESTING * \n\n')
-            dv['latitude'] = np.linspace(-90, 90, nlat)
+            # print('\n\n  * WARNING: using fake lat grid for ccc.py reader, ONLY FOR TESTING * \n\n')
+            # dv['latitude'] = np.linspace(-90, 90, nlat)
+            # --> should not be needed, remove this completely when logic of ccc reader is put in
+            pass
+
+        # Store latitudes in dv
+        assert lat.shape == (nlat,), 'latitude grid has wrong shape'
+        dv['latitude'] = lat
+        del lat, lat_bnds
 
         if   ibuf['KIND'] in ['GRID', 'ZONL']:
-            # Ensure latitude grid is an array.
-            # cccma_py.get_lats() will only return an array of latitudes if
-            # a valid nlat is passed to it.
-            assert isinstance(dv['latitude'], np.ndarray), \
-                'Latitude grid must be an array'
-            
             if nlon > 1:
-                # Set longitude grid.
-                # Assume longitudes run from 0 to 360 deg on an evenly spaced grid
-                # with nlon points. 
-                dv['longitude'] = np.linspace(0, 360., nlon)
+                # # Set longitude grid.
+                # # Assume longitudes run from 0 to 360 deg on an evenly spaced grid
+                # # with nlon points. 
+                # dv['longitude'] = np.linspace(0, 360., nlon)
+                # # Remove the redundant longitude that is stored in ccc files
+                # dv['field'] = dv['field'][:,:-1,:,:]
+                # dv['longitude'] = dv['longitude'][:-1]
+                # nlon = len(dv['longitude'])
+
                 # Remove the redundant longitude that is stored in ccc files
                 dv['field'] = dv['field'][:,:-1,:,:]
-                dv['longitude'] = dv['longitude'][:-1]
-                nlon = len(dv['longitude'])
+                nlon = dv['field'].shape[1]
+
+                # Store longitudes in dv
+                assert lon.shape == (nlon,), 'longitude grid has wrong shape'
+                dv['longitude'] = lon
+
             else:
                 dv['longitude'] = np.array([0.])
 
@@ -1316,7 +1399,7 @@ def load_ccc(
             raise Exception(\
                 'Unknown case for horizontal dimensions: IBUF[\'KIND\'] = ' \
                 + ibuf['KIND'])
-
+ 
         #######################################################################
         # Vertical levels
             
@@ -2598,8 +2681,11 @@ def agcm_to_cmor(
     dims_ps = None
     time_ps = None
 
+    # Get lat,lon grids & their bounds
+    lat, lat_bnds, lon, lon_bnds = get_hor_grid(model)
+
     # Loop over the dimensions of the ccc file data.
-    # Define CMOR dimensions where necessary.
+    # Define CMOR dimensions where necessary.    
     for dim,dn in enumerate(dims):
 
         g = dv[dn]
@@ -2627,45 +2713,27 @@ def agcm_to_cmor(
             continue
 
         if        dn in ['latitude']:
-    
-            #b = get_bounds(g, -90, 90) 
-            # The above get_bounds() call gives the bounds as the arithmetic
-            # mean of the grid values. 
-            # The Gaussian grid latitude bounds from the Gaussian weights are
-            # provided by the get_lats() function. 
-            lat, lat_bnds = get_lats(model)
-
-            # Now check that the latitudes are as expected. 
-            # get_lats() returns the Gaussian latitudes (lat) and their
-            # corresponding latitude bounds (lat_bnds) based on the Gaussian
-            # weights. We already know the latitudes, these are stored in
-            # array g. They should match the lat grid from get_lats().
-
-            assert np.allclose(g, lat, rtol=1e-8, atol=1e-10), \
-                'Unexpected Gaussian grid latitudes'
-            
-            b = lat_bnds
-            
+            # Check that the latitudes are as expected
+            assert np.allclose(g, lat, rtol=1e-8, atol=1e-10), 'Unexpected latitude grid'
+            # Create CMOR axis for latitude
             d = {
-                'table_entry'       : 'latitude'
-            ,   'units'             : 'degrees_north'
-            ,   'coord_vals'        : g
-            ,   'cell_bounds'       : b
+                'table_entry' : 'latitude',
+                'units' : 'degrees_north',
+                'coord_vals' : g,
+                'cell_bounds' : lat_bnds,
             }
             d_cmor_axis[dn] = cmor.axis(**d)
             axis_ids += [ d_cmor_axis[dn] ]
             
         elif    dn in ['longitude']:
-            
-            # The longitude grid is evenly spaced. The arithmetic mean,
-            # provided by get_bounds(), is appropriate for the longitude
-            # bounds.
-            b = get_bounds(g)
+            # Check that the longitudes are as expected
+            assert np.allclose(g, lon, rtol=1e-8, atol=1e-10), 'Unexpected latitude grid'
+            # Create CMOR axis for longitude
             d = {
-                'table_entry'       : 'longitude'
-            ,   'units'             : 'degrees_east'
-            ,   'coord_vals'        : g
-            ,   'cell_bounds'       : b
+                'table_entry' : 'longitude',
+                'units' : 'degrees_east',
+                'coord_vals' : g,
+                'cell_bounds' : lon_bnds,
             }
             d_cmor_axis[dn] = cmor.axis(**d)
             axis_ids += [ d_cmor_axis[dn] ]

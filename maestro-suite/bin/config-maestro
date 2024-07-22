@@ -249,6 +249,9 @@ def translate_resource_requests(config_settings : dict):
         },
         "agcm_runtime_diag" : {
             "memory" : _set_memory('memory_agcm_rtd', config_settings)
+        },
+        "rebuild_agcm_tiles" : {
+            "processors" : config_settings.get("nprocs_rebuild_agcm_tiles", None)
         }}
 
     # populate fields in config_settings, if modifications are actually requested
@@ -315,6 +318,8 @@ def set_experiment_flow(module_directory: Path, defaults_directory: Path, config
         # remove AMIP and OMIP nodes
         trim_nodes(".*amip.*", module_flow_files['postproc'])
         trim_nodes(".*omip.*", module_flow_files['postproc'])
+
+    # update dependencies if necessary
     if config_settings['number_of_model_chunks'] != config_settings['number_of_postproc_chunks']:
         desired_dependency_relationship = int(config_settings['number_of_model_chunks'])/int(config_settings['number_of_postproc_chunks'])
         update_loop_dependencies(loop_name = 'rebuild_loop', dependency_target = "model_loop",
