@@ -461,6 +461,7 @@ function config_nemo_namelist(){
     local ln_zdfiwm    # internal wave-driven mixing parameterization 
     local ln_zdftmx    # tidal mixing schem 
     local ln_leewmx    # lee wave mixing scheme
+    local nn_aei_ijk_t # Specification of space-time variations of eddy induced velocity coef.
     local nn_ahm_ijk_t # lateral diffusion on momentum (variations)
     local ln_tradmp    # tracer: T & S newtonian damping
     local nn_fwb       # FreshWater Budget method
@@ -566,6 +567,9 @@ function config_nemo_namelist(){
       ln_zdfiwm=".false."
     fi 
     mod_nl namelist_cfg ln_zdfiwm >> ${mod_nl_log_file} 2>&1
+
+    nn_aei_ijk_t=$nemo_nn_aei_ijk_t
+    mod_nl namelist_cfg nn_aei_ijk_t >> ${mod_nl_log_file} 2>&1
 
     nn_ahm_ijk_t=$nemo_nn_ahm_ijk_t
     mod_nl namelist_cfg nn_ahm_ijk_t >> ${mod_nl_log_file} 2>&1
