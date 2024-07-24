@@ -18,7 +18,7 @@ from imsi.sequencer_interface.sequencers import Sequencer
 from imsi.utils.general import get_date_string, write_shell_script
 from typing import List
 import stat
-from imsi.schedulers.schedulers import create_scheduler, Scheduler, BatchJob
+from imsi.scheduler_interface.schedulers import create_scheduler, Scheduler
 from imsi.config_manager.config_manager import Configuration
 import imsi.sequencer_interface.sss as sss
 from dataclasses import asdict
@@ -71,10 +71,6 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
             raise FileExistsError(f'The run config directory at {run_config_dir} does not exist')
         os.chdir(run_config_dir)
 
-        # Write file with model run commands from machine config
-        # This is called within a more generic model run script.
-        # Really needs to be replaced by a dynamically generated run command
-        write_run_cmd_file(run_commands=configuration.machine.parameters.get('run_commands',''))
 
         # These are files which need to be extracted. They are the pre-defined shell
         # scripts for running the model and diagnostics which SSS will source within its wrapper scripts.
@@ -114,8 +110,8 @@ def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler):
                 work_dir=configuration.get_unique_key_value('work_dir'),
                 scheduler=scheduler,            
                 scheduler_submission_command=extended_submission_command,
-                start_time=configuration.get_unique_key_value('start_year'), 
-                end_time=configuration.get_unique_key_value('end_year'),                 
+                start_time=configuration.get_unique_key_value('start_time'), 
+                end_time=configuration.get_unique_key_value('end_time'),                 
             )
 
 def create_model_job(shell_sequencer: sss.SimpleShellSequencer, configuration: Configuration):
@@ -162,12 +158,12 @@ def create_diag_job(shell_sequencer: sss.SimpleShellSequencer, configuration: Co
         clean_scratch=True
     )
 
-def write_run_cmd_file(run_commands):
-    """Only for testing. Should potentially be put directly into the run file?
-    """
-    with open(f'imsi-model-run.sh', 'w') as f:
-        f.write("#!/bin/bash\n")
-        for cmd in run_commands:
-            f.write(f"{cmd}\n")
-    st = os.stat('imsi-model-run.sh')
-    os.chmod('imsi-model-run.sh', st.st_mode | stat.S_IEXEC)
+#def write_run_cmd_file(run_commands):
+#    """Only for testing. Should potentially be put directly into the run file?
+#    """
+#    with open(f'imsi-model-run.sh', 'w') as f:
+#        f.write("#!/bin/bash\n")
+#        for cmd in run_commands:
+#            f.write(f"{cmd}\n")
+#    st = os.stat('imsi-model-run.sh')
+#    os.chmod('imsi-model-run.sh', st.st_mode | stat.S_IEXEC)

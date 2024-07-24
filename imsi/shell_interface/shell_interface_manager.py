@@ -7,7 +7,8 @@ model and downstream utilities ingest, such as namelists, and shell_parameters f
 from imsi.config_manager import config_manager as cm
 from imsi import shell_interface as si
 from imsi.utils.general import write_shell_script
-import os
+import os, stat
+from imsi.utils.dict_tools import recursive_lookup
 
 # Main manager function
 def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, force=False):
@@ -19,10 +20,12 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     # Try to use getter/setter implement upstream in the classes
     config_dict = configuration.to_dict()
     component_dict = configuration.get_subconfig('merged_model_experiment')['components']
+    sequencing_config = configuration.get_subconfig('sequencing')
+    run_dates = sequencing_config['parameters']['run_dates']
     imsi_config_path = configuration.get_unique_key_value('imsi_config_path')
     run_config_path = configuration.get_unique_key_value('run_config_path')
     work_dir = configuration.get_unique_key_value('work_dir')
-
+    
     # 1. Create config directory structure
     si.shell_interface_utilities.create_config_dirs(run_config_path, 
                                                     component_dict.keys(),
@@ -95,25 +98,48 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     write_shell_script(os.path.join(run_config_path, 'diag_parameters'),
                        si.shell_diag_parameters.generate_diag_parameters_content(diag_config))
 
+    #7. Generate a file with the model run command
+    output_path = os.path.join(run_config_path,'imsi-model-run.sh')
+    # V Don't love V
+    run_commands = list(recursive_lookup('model_run_commands', sequencing_config))[0]
+    write_shell_script(output_path, run_commands)
+    st = os.stat(output_path)
+    os.chmod(output_path, st.st_mode | stat.S_IEXEC)
+
+    # 8. Write timing files
+    write_shell_script(os.path.join(run_config_path, 'model_submission_job_start-stop_dates'),
+                       si.shell_timing_vars.generate_timers_config(run_dates, 
+                                                                   'model_submission_job'))
+
+    
+    write_shell_script(os.path.join(run_config_path, 'model_execution_loop_start-stop_dates'),
+                       si.shell_timing_vars.generate_timers_config(run_dates, 
+                                                                   'model_execution_loop'))
+    
+    write_shell_script(os.path.join(run_config_path, 'postproc_submission_job_start-stop_dates'),
+                       si.shell_timing_vars.generate_timers_config(run_dates, 
+                                                                   'postproc_submission_job'))
 
 if __name__ == '__main__':
     # For testing purposes
     # In the wild, would be used via the imsi CLI and associated setup flow
 
     # create a cm 
-    db = cm.JsonConfigDatabase(imsi_config_path='/home/swartn/canesm/imsi-config/')
+    db = cm.JsonConfigDatabase(imsi_config_path='/home/ncs001/canesm/imsi-config/')
     config_manager = cm.ConfigManager(db)
 
     # Mock in user/run info that would have been received during setup
     setup_dict = {
         'model_name' : 'canesm51_p1',
-        'experiment_name' : 'cmip6-historical',
-        'machine_name' : 'niagara',
+        'experiment_name' : 'cmip6-piControl',
+        'machine_name' : 'ppp6',
         'runid' : 'ncs001',
-        'work_dir' : '/home/swartn/imsi/imsi/config_manager',
-        'run_config_path' : os.path.join('/home/swartn/imsi/imsi/config_manager', 'config'), # by convention. Could make it settable.
+        'work_dir' : '/home/ncs001/imsi/imsi/shell_interface',
+        'run_config_path' : os.path.join('/home/ncs001/imsi/imsi/shell_interface', 'config'), # by convention. Could make it settable.
         'source_path' : '/home/path',
-        'imsi_config_path' :'/home/swartn/canesm/imsi-config/' ,
+        'imsi_config_path' :'/home/ncs001/canesm/imsi-config/' ,
+        "sequencer_name" : "maestro",
+       # "flow_name": "cannemo_split_job_flow"
     }
 
     configuration = config_manager.create_configuration(**setup_dict)

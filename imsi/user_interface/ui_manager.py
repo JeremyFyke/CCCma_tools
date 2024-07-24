@@ -5,7 +5,7 @@ from imsi.utils.general import get_date_string, delete_or_abort
 from imsi.utils import git_tools
 from imsi.utils.dict_tools import parse_vars, update, load_json
 from typing import Dict
-from imsi.schedulers.schedulers import Scheduler, create_scheduler
+from imsi.scheduler_interface.schedulers import Scheduler, create_scheduler
 from imsi.sequencer_interface.sequencers import Sequencer, create_sequencer
 import subprocess
 import re
@@ -41,7 +41,7 @@ def check_runid(runid):
                           "Also, remember to make it short (<20chars) and unique to you"
                           "Examples: runid=ncs-tst-ctrl-01")
 
-def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, compiler=None):
+def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, compiler=None, flow=None):
     ''' 
     Create a run directory, clone in the source code, and checkout version ver  
     
@@ -61,6 +61,8 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
         How to get the source. Either "clone", "copy" or "link".
     seq : str
         Sequencer to use. Currently either "iss" or "maestro"
+    flow : str
+        Sequencing flow to use.
 
     Outputs:
     --------
@@ -123,6 +125,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
        "imsi_config_path" : imsi_config_path,            # convention. Make settable?
        "fetch_method" : fetch_method,
        "sequencer_name": seq,
+       "flow_name": flow
     }
     # Everything above this could be extracted to an "external" setup command, while everything else
     # could in theory come from within the repo, ala current setup/adv-setup. Not sure how to manage
@@ -303,7 +306,7 @@ def list_choices(repo, experiments, models, platforms, compilers, options):
         configuration = load_run_config()   
         imsi_config_path = configuration.get_unique_key_value('imsi_config_path')
     elif os.path.exists(repo):
-        imsi_config_path = os.path.join(repo, 'imsi_config_path')
+        imsi_config_path = os.path.join(repo, 'imsi_config')
     else:
         raise ValueError("Imsi list: You must specify a valid path to an imsi config directory (repo) or be within an imsi configured directory.")
     
@@ -365,3 +368,11 @@ def submit_run():
     setup_params = configuration.get_subconfig('setup_params')['parameters']
     sequencer = create_sequencer(setup_params.get('sequencer_name'))
     sequencer.submit(configuration)
+
+# WIP
+def query_time():
+    """Instantiate the configuration / SimulationTime instances and enable querying timers"""
+    from imsi.time_manager.time_manager import SimulationTime
+    configuration = load_run_config()
+    sequencing_config = configuration.get_subconfig('sequencing')['parameters']
+    sim_timers = SimulationTime.from_kwargs(**sequencing_config['run_dates'])
