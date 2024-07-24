@@ -10,7 +10,7 @@ with open('README.rst') as readme_file:
 #with open('HISTORY.rst') as history_file:
 history = ''
 
-requirements = [ ]
+requirements = ['cftime', 'xarray', 'dataclasses']
 
 test_requirements = [ ]
 
@@ -19,7 +19,7 @@ setup(
     author_email='',
     python_requires='>=3.6',
     classifiers=[
-        'Development Status :: 2 - Pre-Alpha',
+        'Development Status :: 3 - Alpha',
         'Intended Audience :: Developers',
         'License :: OSI Approved :: Open Government License Canada',
         'Natural Language :: English',
@@ -44,6 +44,6 @@ setup(
     test_suite='tests',
     tests_require=test_requirements,
     url='',
-    version='0.2.0',
+    version='0.3.0',
     zip_safe=False,
 )
