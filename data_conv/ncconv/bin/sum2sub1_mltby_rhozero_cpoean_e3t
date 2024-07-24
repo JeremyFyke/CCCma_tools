@@ -30,7 +30,7 @@ access  inp3 ${pfx}_${inp3}.nc
 cdo sub -add inp1 inp2 inp3 tmp0
 
 # get e3t
-ncks -v e3t nemo_mesh_mask e3t.nc
+ncks -v e3t_0 nemo_mesh_mask e3t.nc
 
 # remove t from e3t.nc
 ncwa -O -a t e3t.nc tmp1
@@ -48,10 +48,10 @@ chmod u+w tmp4
 ncks -A tmp3 tmp4
 
 # (inp1 + inp2 -inp3) * e3t * rhocp
-ncap2 -s "${inp1}=${inp1}*e3t" tmp4 tmp5
+ncap2 -s "${inp1}=${inp1}*e3t_0" tmp4 tmp5
 
 # remove e3t from output file
-ncks -x -v e3t tmp5 ${pfx}_${out}
+ncks -x -v e3t_0 tmp5 ${pfx}_${out}
 
 release inp1 inp2 inp3 nemo_mesh_mask
 rm -f e3t.nc tmp0 tmp1 tmp2 tmp3 tmp4 tmp5

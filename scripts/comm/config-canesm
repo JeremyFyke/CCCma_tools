@@ -533,20 +533,26 @@ function config_nemo_namelist_pisces(){
 function config_nemo_namelist_cmoc(){
     echo "CMOC NAMELIST CONFIG NOT YET IMPLEMENTED"
     # local ln_c14int
-    # local ln_co2int
+    local nn_co2int
+    local nn_patmint
     # ln_c14int=${nemo_ln_c14int:=.false.}
-    # ln_co2int=${nemo_ln_co2int:=.false.}
-    # mod_nl namelist_pisces_cfg ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
+    nn_co2int=${nemo_nn_co2int:=0}
+    nn_patmint=${nemo_nn_patmint:=0}
+    # mod_nl namelist_pisces_cfg ln_c14int >> ${mod_nl_log_file} 2>&1
+    mod_nl namelist_top_cfg nn_patmint nn_co2int >> ${mod_nl_log_file} 2>&1
 }
 
 # CanOE placeholder
 function config_nemo_namelist_canoe(){
     echo "CANOE NAMELIST CONFIG NOT YET IMPLEMENTED"
     # local ln_c14int
-    # local ln_co2int
+    local nn_co2int
+    local nn_patmint
     # ln_c14int=${nemo_ln_c14int:=.false.}
-    # ln_co2int=${nemo_ln_co2int:=.false.}
-    # mod_nl namelist_pisces_cfg ln_c14int ln_co2int >> ${mod_nl_log_file} 2>&1
+    nn_co2int=${nemo_nn_co2int:=0}
+    nn_patmint=${nemo_nn_patmint:=0}
+    # mod_nl namelist_pisces_cfg ln_c14int >> ${mod_nl_log_file} 2>&1
+    mod_nl namelist_top_cfg nn_patmint nn_co2int >> ${mod_nl_log_file} 2>&1
 }
 
 function config_nemo_namelist_cfc(){
