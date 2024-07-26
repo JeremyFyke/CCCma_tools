@@ -6,10 +6,6 @@ fi
 
 # This task simply runs the main CanESM OMIP or ESM/AMIP run
 
-# set time params needed by runscript
-year=$(pad_integer $job_start_year 4)
-mon=$(pad_integer $job_start_month 2)
-current_year=$job_start_year
 
 ## bring the time vars into the environment and re-source the shell params file to 
 ##   account for vars that rely on them
@@ -27,65 +23,90 @@ current_year=$job_start_year
 #
 
 # IMSI stuff hacked in just to show
-# should not be necessary - need to update imsi jsons to use proper dates for RS files. Current assumes year chunking
-export LAST_YEAR=$(( year -1 )) 
-export LAST_YEAR=$(echo $LAST_YEAR | awk '{printf "%04d",$1}')
+
+# this is the internal loop
+internal_dates_file=${SEQ_EXP_HOME}/../config/model_execution_job_start-stop_dates
+readarray -t chunk_start_stop_dates < "$dates_file"
+
+for index in "${!start_stop_dates[@]}"; do
+    # Read the dates from the file by index
+    IFS=',' read -r chunk_restart_date chunk_start_date chunk_stop_date <<< "${start_stop_dates[$index]}"
+
+    # Check if the chunk dates fall within the job start and stop dates
+    if is_within_range "$job_start" "$chunk_start_date" "start" && is_within_range "$chunk_stop_date" "$job_stop" "stop"; then
+        echo "Processing chunk: $chunk_start_date to $chunk_stop_date"
+        
+        # Call your desired function to process each chunk
+        set_env_chunk_dates dates_file="$dates_file" loop_index="$index" prefix="chunk"
+        # set time params needed by runscript
+        year=$(pad_integer $chunk_start_year 4)
+        mon=$(pad_integer $chunk_start_month 2)
+        current_year=$chunk_start_year
+        CURRENT_YEAR=$year
+        START_YEAR=$run_segment_start_year
+
+         # remove execution specific files (for internal chunking)
+         rm -f * # ocean.output* ${RANK_OUTPUT_PRFX}.* time.step*
+
+
+        source ${WRK_DIR}/config/imsi_get_input_files.sh
+
+        # Do model specific actions
+        source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_canam_imsi.sh
+        source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_cpl_imsi.sh
+
+        if [ "${model_config}" = "ESM" ] ; then
+           source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_nemo_imsi.sh
+           nemo_end_step=`get_namelist_var nn_itend namelist` # this is required by directory packing below to know the RS to use
+        fi
+
+        # Run the model
+        # Create output files
+        for i in $(seq -f "%05g" 0 33)
+        do
+          touch oe$i
+          chmod a+r oe$i
+        done
+
+        # First, weak attempt at programatic construction. More like just a copy from machine_config, but can be improved.
+        # To improve it, programatically fill in things like size of each component.
+        ${WRK_DIR}/config/imsi-model-run.sh && model_status=$? || model_status=$?
+
+        # This is the CCCma output naming convention (suboptimal)
+        run_prefix="mc_${runid}_"
+        mon=01
+        mon_rs=12
+        tail_suffix="_"
+
+        # model/restart names
+        model=$( printf "%s%04d_m%02d%s" $run_prefix $CURRENT_YEAR $mon $tail_suffix )
+        model_rs=$( printf "%s%04d_m%02d%s" $run_prefix $CURRENT_YEAR $mon_rs $tail_suffix )
+        echo model=$model
+        echo model_rs=$model_rs
+
+        # check things completed as expected and resubmit for the next chunk if necessary
+        if (( ${model_status} == 0 )) ; then
+
+            echo "Finished run for ${CURRENT_YEAR}"
+
+            source ${CANESM_SRC_ROOT}/imsi-config/lib/post_canam_imsi.sh
+            source ${CANESM_SRC_ROOT}/imsi-config/lib/post_cpl_imsi.sh
+
+            if [ "${model_config}" = "ESM" ] ; then
+                source ${CANESM_SRC_ROOT}/imsi-config/lib/post_nemo_imsi.sh
+            fi
+
+            # copy the output files back
+            source ${WRK_DIR}/config/imsi_directory_packing.sh
+
+            export RUNPATH=${RUNPATH}/${CURRENT_YEAR}
+            mkdir -p ${RUNPATH}
+            source ${WRK_DIR}/config/imsi_save_output_files.sh
+
+        fi
+
+    fi #END OF INTERNAL LOOP
+done #END OF INTERNAL LOOP
+
 
 # interface matching for imsi preludes and below. Need to converge on a timers CV
-CURRENT_YEAR=$year
-START_YEAR=$run_segment_start_year
-
-source ${WRK_DIR}/config/imsi_get_input_files.sh
-
-# Do model specific actions
-source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_canam_imsi.sh
-source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_cpl_imsi.sh
-
-if [ "${model_config}" = "ESM" ] ; then
-   source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_nemo_imsi.sh
-   nemo_end_step=`get_namelist_var nn_itend namelist` # this is required by directory packing below to know the RS to use
-fi
-
-# Run the model
-# Create output files
-for i in $(seq -f "%05g" 0 33)
-do
-  touch oe$i
-  chmod a+r oe$i
-done
-
-# First, weak attempt at programatic construction. More like just a copy from machine_config, but can be improved.
-# To improve it, programatically fill in things like size of each component.
-${WRK_DIR}/config/imsi-model-run.sh && model_status=$? || model_status=$?
-
-# This is the CCCma output naming convention (suboptimal)
-run_prefix="mc_${runid}_"
-mon=01
-mon_rs=12
-tail_suffix="_"
-
-# model/restart names
-model=$( printf "%s%04d_m%02d%s" $run_prefix $CURRENT_YEAR $mon $tail_suffix )
-model_rs=$( printf "%s%04d_m%02d%s" $run_prefix $CURRENT_YEAR $mon_rs $tail_suffix )
-echo model=$model
-echo model_rs=$model_rs
-
-# check things completed as expected and resubmit for the next chunk if necessary
-if (( ${model_status} == 0 )) ; then
-
-    echo "Finished run for ${CURRENT_YEAR}"
-
-    source ${CANESM_SRC_ROOT}/imsi-config/lib/post_canam_imsi.sh
-    source ${CANESM_SRC_ROOT}/imsi-config/lib/post_cpl_imsi.sh
-    
-    if [ "${model_config}" = "ESM" ] ; then
-        source ${CANESM_SRC_ROOT}/imsi-config/lib/post_nemo_imsi.sh
-    fi
-    
-    # copy the output files back
-    source ${WRK_DIR}/config/imsi_directory_packing.sh
-
-    export RUNPATH=${RUNPATH}/${CURRENT_YEAR}
-    mkdir -p ${RUNPATH}
-    source ${WRK_DIR}/config/imsi_save_output_files.sh
-fi

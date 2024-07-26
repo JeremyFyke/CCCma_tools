@@ -1417,7 +1417,12 @@ function get_list_of_cmorized_netcdf_files(){
 # These are new functions, for use with imsi and improved timer support,
 # including second precision, no assumption of monthly chunking, and flexible calendars
 # It also includes some conceptual things from branch of @rcs001 called "generalized-dates"
-# which has never been merged. NCS July 2024
+# which has never been merged. 
+# Some functions are near duplications of those above - necessary to carry the two
+# systems in parallel. The older ones should be retired once possible.
+#NCS July 2024
+
+iso8061_date_format_regex='^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$'
 
 function get_start_stop_times_from_file_by_index() {
     # Read start and stop dates from a file by index (linenumber), using zero indexing
@@ -1473,6 +1478,93 @@ function split_date(){
     IFS='-: ' read -r year month day hour minute second <<< "$input_date"
     echo "$year $month $day $hour $minute $second"
 }
+
+function set_env_chunk_dates(){
+    # inputs
+    local dates_file
+    local loop_index
+    local prefix
+
+    # worker vars
+    local job_dates
+    local arg
+    local var
+    local val
+
+    declare -A job_vars
+
+    # parse arguments
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F= '{printf "%s",$2}')
+                case $var in
+                    dates_file) dates_file="$val" ;;
+                    loop_index) loop_index="$val" ;;
+                    prefix) prefix="$val";;
+                    *) bail "Invalid command line arg --> $arg <--" ;;
+                esac ;;
+            *) bail "Invalid command line arg --> $arg <--" ;;
+        esac
+    done
+
+    # make sure we got proper variables
+    ! is_defined $dates_file && bail "dates_file must be defined!"
+    ! is_defined $loop_index && bail "loop_index must be defined!"
+    ! is_defined $prefix && bail "prefix must be defined!"
+
+    # Read the job dates from file, given a loop index
+    job_dates=$(get_start_stop_times_from_file_by_index "$dates_file" "$loop_index")
+    IFS=',' read -r -a job_dates_array <<< "$job_dates"
+
+    # Function to set values in the associative array
+    function set_date_var {
+        local prefix=$1
+        local suffix=$2
+        local value=$3
+        job_vars["${prefix}_${suffix}"]=$value
+    }
+
+    # Access the array elements
+    set_date_var "$prefix" "start_date" "${job_dates_array[1]}"
+    job_start_date_array=( $( split_date "${job_dates_array[1]}" ) )
+    set_date_var "$prefix" "start_year" "$(strip_leading_zeros ${job_start_date_array[0]})"
+    set_date_var "$prefix" "start_month" "$(strip_leading_zeros ${job_start_date_array[1]})"
+    set_date_var "$prefix" "start_day" "$(strip_leading_zeros ${job_start_date_array[2]})"
+    set_date_var "$prefix" "start_hour" "$(strip_leading_zeros ${job_start_date_array[3]})"
+    set_date_var "$prefix" "start_YYYY" "${job_start_date_array[0]}"
+    set_date_var "$prefix" "start_MM" "${job_start_date_array[1]}"
+    set_date_var "$prefix" "start_DD" "${job_start_date_array[2]}"
+    set_date_var "$prefix" "start_HH" "${job_start_date_array[3]}"
+
+    # Stop date
+    set_date_var "$prefix" "stop_date" "${job_dates_array[2]}"
+    job_stop_date_array=( $( split_date "${job_dates_array[2]}" ) )
+    set_date_var "$prefix" "stop_year" "$(strip_leading_zeros ${job_stop_date_array[0]})"
+    set_date_var "$prefix" "stop_month" "$(strip_leading_zeros ${job_stop_date_array[1]})"
+    set_date_var "$prefix" "stop_day" "$(strip_leading_zeros ${job_stop_date_array[2]})"
+    set_date_var "$prefix" "stop_hour" "$(strip_leading_zeros ${job_stop_date_array[3]})"
+    set_date_var "$prefix" "stop_YYYY" "${job_stop_date_array[0]}"
+    set_date_var "$prefix" "stop_MM" "${job_stop_date_array[1]}"
+    set_date_var "$prefix" "stop_DD" "${job_stop_date_array[2]}"
+    set_date_var "$prefix" "stop_HH" "${job_stop_date_array[3]}"
+
+    # Restart date
+    set_date_var "$prefix" "restart_date" "${job_dates_array[0]}"
+    restart_date_array=( $( split_date "${job_dates_array[0]}" ) )
+    set_date_var "$prefix" "restart_year" "$(strip_leading_zeros ${restart_date_array[0]})"
+    set_date_var "$prefix" "restart_month" "$(strip_leading_zeros ${restart_date_array[1]})"
+    set_date_var "$prefix" "restart_day" "$(strip_leading_zeros ${restart_date_array[2]})"
+    set_date_var "$prefix" "restart_hour" "$(strip_leading_zeros ${restart_date_array[3]})"
+    set_date_var "$prefix" "restart_YYYY" "${restart_date_array[0]}"
+    set_date_var "$prefix" "restart_MM" "${restart_date_array[1]}"
+    set_date_var "$prefix" "restart_DD" "${restart_date_array[2]}"
+    set_date_var "$prefix" "restart_HH" "${restart_date_array[3]}"
+
+}
+
+
 
 
 function set_env_job_dates(){
@@ -1558,4 +1650,111 @@ function set_env_job_dates(){
     restart_MM=${restart_date_array[1]}
     restart_DD=${restart_date_array[2]}
     restart_HH=${restart_date_array[3]}
+}
+
+function date_precedes_seconds(){
+    # Check if the first input date (date1) precedes the second input date (date2)
+    # Return status:
+    #  0 if date1 < date2 (date1 precedes date2)
+    # -1 if date1 > date2 (date1 is after date2)
+    # -2 if date1 == date2 
+    #
+    # Additional error status:
+    # -3 -> incorrect inputs
+    # -4 -> function could not determine the answer (THIS SHOULDN'T HAPPEN)
+
+    # NB: this function is an update to the old `date_precedes` above. Once
+    # possible (on full move to imsi), the old one should be retired. 
+
+    local date1 date2 date1_array date2_array
+    local date1_year date1_month date1_day date1_hour date1_minute date1_second
+    local date2_year date2_month date2_day date2_hour date2_minute date2_second
+
+    date1=$1
+    date2=$2
+
+    if [[ $# -ne 2 ]]; then
+        >&2 echo "date_precedes: illegal number of input parameters"
+        return -3
+    fi
+    if ! [[ $date1 =~ $iso8061_date_format_regex ]] || ! [[ $date2 =~ $iso8061_date_format_regex ]]; then
+        >&2 echo "date_precedes: input dates must be in format YYYY-MM-DD HH:MM:SS"
+        return -3
+    fi
+
+    # Split dates
+    date1_array=( $( split_date "$date1" ) )
+    date2_array=( $( split_date "$date2" ) )
+    
+    date1_year=$( strip_leading_zeros ${date1_array[0]} )
+    date1_month=$( strip_leading_zeros ${date1_array[1]} )
+    date1_day=$( strip_leading_zeros ${date1_array[2]} )
+    date1_hour=$( strip_leading_zeros ${date1_array[3]} )
+    date1_minute=$( strip_leading_zeros ${date1_array[4]} )
+    date1_second=$( strip_leading_zeros ${date1_array[5]} )
+    
+    date2_year=$( strip_leading_zeros ${date2_array[0]} )
+    date2_month=$( strip_leading_zeros ${date2_array[1]} )
+    date2_day=$( strip_leading_zeros ${date2_array[2]} )
+    date2_hour=$( strip_leading_zeros ${date2_array[3]} )
+    date2_minute=$( strip_leading_zeros ${date2_array[4]} )
+    date2_second=$( strip_leading_zeros ${date2_array[5]} )
+
+    # Compare dates
+    if (( date1_year < date2_year )); then
+        return 0
+    elif (( date1_year > date2_year )); then
+        return -1
+    elif (( date1_year == date2_year )); then
+        if (( date1_month < date2_month )); then
+            return 0
+        elif (( date1_month > date2_month )); then
+            return -1
+        elif (( date1_month == date2_month )); then
+            if (( date1_day < date2_day )); then
+                return 0
+            elif (( date1_day > date2_day )); then
+                return -1
+            elif (( date1_day == date2_day )); then
+                if (( date1_hour < date2_hour )); then
+                    return 0
+                elif (( date1_hour > date2_hour )); then
+                    return -1
+                elif (( date1_hour == date2_hour )); then
+                    if (( date1_minute < date2_minute )); then
+                        return 0
+                    elif (( date1_minute > date2_minute )); then
+                        return -1
+                    elif (( date1_minute == date2_minute )); then
+                        if (( date1_second < date2_second )); then
+                            return 0
+                        elif (( date1_second > date2_second )); then
+                            return -1
+                        elif (( date1_second == date2_second )); then
+                            return -2
+                        fi
+                    fi
+                fi
+            fi
+        fi
+    fi
+    return -4
+}
+
+function is_within_range() {
+    # 
+    #
+    local date1=$1
+    local date2=$2
+    local comparison_type=$3
+    date_precedes_seconds "$date1" "$date2"
+    comparison_result=$?
+    case $comparison_type in
+        "start")
+            [[ $comparison_result -eq 0 || $comparison_result -eq -2 ]]
+            ;;
+        "stop")
+            [[ $comparison_result -eq 0 || $comparison_result -eq -2 ]]
+            ;;
+    esac
 }
