@@ -76,11 +76,11 @@ for index in "${!chunk_start_stop_dates[@]}"; do
         ${WRK_DIR}/config/imsi-model-run.sh && model_status=$? || model_status=$?
 
         # This is the CCCma output naming convention (suboptimal)
-        run_prefix="mc_${runid}"
+        prefix="mc_${runid}"
 
         # model/restart names
-        model=$( printf "%s_%04d_m%02d_" $prefix $chunk_start_year $chunk_start_month )
-        model_rs=$( printf "%s_%04d_m%02d_" $prefix $chunk_stop_year $chunk_stop_month )
+        model=$( printf "%s_%04d_m%02d_" $prefix $chunk_start_YYYY $chunk_start_MM )
+        model_rs=$( printf "%s_%04d_m%02d_" $prefix $chunk_stop_YYYY $chunk_stop_MM )
         echo model=$model
         echo model_rs=$model_rs
         
