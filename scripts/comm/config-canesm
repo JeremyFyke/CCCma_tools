@@ -757,9 +757,6 @@ function config_coupler_nl_coupler_par(){
                   { nlon_o=360  ; nlat_o=333  ; nlon_i=360  ; nlat_i=333 ; } ;;
         *_eORCA025_*)
                   { nlon_o=1440 ; nlat_o=1208 ; nlon_i=1440 ; nlat_i=1208 ; } ;;
-	*_CanTODS_*)
-		  #JGI
-		  { nlon_o= ; nlat_o= ; nlon_i= ; nlat_i= ; } ;;
     esac
 
     # make the modifications
