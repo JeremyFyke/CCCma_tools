@@ -282,11 +282,36 @@ class MaestroSequencerInterface(Sequencer):
                     )
 
     def submit(self, configuration: Configuration):
+        """Submit a maestro job.
+        Uses expbegin. Uses the current time for the datestring
+        argument (-d), to the nearest minute.
         """
-        Steps needed to configure sequencer files based on updated imsi
-        input. Examples might include editing resource files.
-        """
-        raise NotImplementedError("sequencer submit method must be defined")
+        # Note: TODO setting the date for expbegin does NOT currently
+        # mimic the behaviour of expbegin (which can automatically
+        # increment the date if the same job is resubmitted, will
+        # default to unix epoch time if empty, and can accept less
+        # precision and pad the rest of the string with zeros).
+        #
+        # For now, the behaviour is to resolve the current time to the
+        # nearest minute only (seconds are always "00", YYYYMMDDhhmm00)
+        dtstring = get_maestro_current_datetime_string()
+
+        pgm = _get_exec_fullpath('expbegin')
+        SEQ_EXP_HOME = configuration.get_unique_key_value('SEQ_EXP_HOME')
+
+        cmd = [pgm, '-e', SEQ_EXP_HOME, '-d', dtstring]
+
+        try:
+            proc = subprocess.run(cmd, capture_output=True)
+            proc.check_returncode()
+        except subprocess.CalledProcessError as e:
+            # error handling in/via expbegin is inconsistent (the 'error
+            # message' might be via stdout or sterr, so capture/print both)
+            out = proc.stdout.decode().strip()
+            err = proc.stderr.decode().strip()
+            out = out if not out else '\n' + out
+            err = err if not err else '\n' + err
+
 
 def init_maestro_experiment_folders(path: str, entry_module: str = 'module', modules: list[str] = None):
     """Initialize the experiment folder structure as required by maestro.
@@ -586,3 +611,12 @@ def _get_exec_fullpath(program_name):
             "on your system."
             )
     return pgm
+
+def get_os_time():
+    return time.localtime(time.time())
+
+def get_maestro_current_datetime_string():
+    t = get_os_time()
+    fmt = "%Y%m%d%H%M00"
+    dts = time.strftime(fmt, t)
+    return dts
