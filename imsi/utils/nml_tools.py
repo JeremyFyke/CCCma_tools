@@ -10,6 +10,7 @@ robust, community packages.
 
 NCS, 10/2021
 """
+import os
 import re
 from collections import OrderedDict
 
@@ -140,3 +141,59 @@ def cpp_update(cpp_input_file, cpp_output_file, cpp_changes, verbose=False):
             for k, v in cpp_changes['add'].items():
                 lineout = k
                 outfile.write(f'{lineout}\n')
+
+def update_env_file(infile: str, outfile: str = None, updates: dict = None,
+                   commment_char: str = '#', key_value_only: bool = True):
+   """Update simple shell/environment files.
+
+   Only replaces values of existing keys, i.e. does not add key-value
+   pairs that are not already in the file.
+
+   If `key_value_only` is True, then only lines that are in the key=value
+   pattern (and commented lines) will be written to the output file.
+   To keep all lines, set `key_value_only=False`.
+   """
+   comment_char = "#"
+   linepattern = re.compile('(\w+)\s*=\s*(.*)')
+
+   if outfile is None:
+      outfile = infile
+   if not updates:
+      raise ValueError('updates must be a dict with at least one key-value pair')
+      # return
+
+   with open(infile, 'r') as f:
+      filedata = f.read()
+
+   try:
+      with open(outfile, 'w') as out:
+            for line in filedata.split('\n'):
+               ls = line.strip()
+               lineout = line
+
+               if not line or ls.startswith(comment_char):
+                  out.write(lineout+'\n')
+                  continue
+
+               m = linepattern.search(ls)
+               if m:
+                  param, val_current = m.groups()
+                  if param in updates:
+                        val_new = str(updates[param]).strip('"')
+                        if val_current:
+                           lineout = line.replace(val_current, val_new)
+                        else:
+                           # handles if the value was left unset (empty after =)
+                           lineout = f'{line}{val_new}'
+
+                  out.write(lineout+'\n')
+
+               else:
+                  if not key_value_only:
+                        # keep the other lines
+                        out.write(lineout+'\n')
+
+   except Exception as e:
+      if infile != outfile and os.path.exists(outfile):
+            os.remove(outfile)
+      raise Exception(f'Error writing file {outfile}; no file produced') from e
