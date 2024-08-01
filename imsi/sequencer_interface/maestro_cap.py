@@ -1,13 +1,41 @@
+import os
+import glob
+import re
 import shutil
 import subprocess
+import time
+from xml.etree import ElementTree
 
 from imsi.config_manager.config_manager import Configuration
+from imsi.utils.nml_tools import update_env_file
+from imsi.time_manager.time_manager import SimulationTime
 from imsi.sequencer_interface.sequencers import Sequencer
 
 class MaestroSequencerInterface(Sequencer):
     """
     The maestro sequencer cap
     """
+    # imsi -> maestro names for resource attributes
+    _CONFIG_ALIASES = {
+        'runid':  'SEQ_JOBNAME_PREFIX',
+        'number_of_model_chunks': 'NUMBER_OF_MODEL_LOOPS',
+        'number_of_postproc_chunks': 'NUMBER_OF_POSTPROC_LOOPS'
+    }
+
+    # define list of attributes allowed in <BATCH> tags in
+    # <NODE_RESOURCE>. Note: Every attributes in the BATCH tag is
+    # optional (defaults will be used by maestro if not provided).
+    # See:
+    #   https://wiki.cmc.ec.gc.ca/wiki/Maestro/sequencer#Batch_System_Resources
+    _NODE_RESOURCE_BATCH_ATTRIBUTES = [
+        'catchup', 'cpu', 'cpu_multiplier', 'immediate', 'machine',
+        'memory', 'mpi', 'queue', 'soumet_args', 'wallclock'
+        ]
+
+    # imsi -> maestro for <BATCH> attributes
+    _NODE_RESOURCE_BATCH_ATTRIBUTE_ALIASES = {
+        'processors': 'cpu'
+    }
 
     def setup(self, configuration: Configuration, entry_module='canesm'):
         """
@@ -84,20 +112,182 @@ class MaestroSequencerInterface(Sequencer):
             raise Exception("Failed call: '{cmd}': {err}".format(cmd=' '.join(proc.args), err=proc.stderr))
 
     def config(self, configuration: Configuration):
+        """Configure maestro sequencer.
         """
-        Steps needed to configure sequencer files based on updated imsi
-        input. Examples might include editing resource files.
-        """
+        # Note: the original config-maestro script in
+        #   CCCma_tools/maestro-suite/default-config-canesm
+        # does three main "steps":
+        #   - sets experiment resources (to resources.def and node
+        #     resource xml files, via set_resources())
+        #   - sets up the experiment flow (related to flow.xml files
+        #      for each module, via set_experiment_flow())
+        #   - sets experiment options (to ExpOptions.xml, via
+        #     set_expoptions_file())
+        # The steps can be done in any order. They are accomplished
+        # by a simple single command of the form:
+        #      config_maestro(seq_dir, config_settings)
+        # where the config_settings was a single dict with all config
+        # parameters for the entire CanESM system (shell_parameters).
+        # In this ported version, specific configuration is taken from
+        # the imsi consideration, and therefore steps are left 'flatter'
+        # in this current function.
+
+        runid = configuration.get_unique_key_value('runid')
         sequencing_config = configuration.get_subconfig('sequencing')['parameters']
         maestro_config = sequencing_config.get('sequencer')
         flow_config = sequencing_config.get('sequencing_flow')
 
-    def submit(self):
+        # TODO: exp_flow should be resolved so that model_config and
+        # base_flow are no longer required
+        model_config = configuration.get_unique_key_value('model_config')
+        base_flow = configuration.get_unique_key_value('base_flow')
+        exp_flow = maestro_config['baseflows'][model_config][base_flow]
+        flow_files = exp_flow['flow_definitions']
+
+        # folder structure
+        root_dir = maestro_config['SEQ_EXP_HOME']
+        defaults_dir = os.path.join(root_dir, 'defaults')      # src
+        modules_dir = os.path.join(root_dir, 'modules')        # dst
+        resources_dir = os.path.join(root_dir, 'resources')    # dst
+
+        # rough check to see if setup already run
+        # (weak check for some paths that exist)
+        _required_structure = [os.path.join(root_dir, 'EntryModule'), modules_dir]
+        _empty = False
+        if os.path.exists(modules_dir):
+            if len(os.listdir(modules_dir)) == 0:
+                _empty = True
+
+        if not any([os.path.exists(f) for f in _required_structure]) or _empty:
+            raise OSError("maestro sequencer folder not setup; can't continue configuration.")
+
+        #-- set experiment options
+        # re: ExpOptions
+        update_experiment_options_file(
+            defaults_dir, root_dir, short_name=runid, display_name=runid)
+
+        #-- set module flows
+        # re: flow.xml
+
+        # TODO consider removing this imsi dependency just to access
+        # the number of model/postproc iterations
+        sim_timers = SimulationTime.from_kwargs(**sequencing_config['run_dates'])
+        n_model_chunks = sim_timers.number_of_model_chunks
+        n_postproc_chunks = sim_timers.number_of_postproc_chunks
+
+        for module, src_flow_file in flow_files.items():
+            create_experiment_flow(src_flow_file, os.path.join(modules_dir, module))
+
+            # special edits for postproc flow for dependency loops
+            # (DEPENDS_ON) in postproc flow
+            if module == 'postproc':
+
+                # ratio of n model loops to n postproc loops
+                # TODO development status (see info in set_dependency_loop_index_by_ratio)
+                target_dependency_loop_ratio = n_model_chunks/n_postproc_chunks
+
+                if target_dependency_loop_ratio > 1:
+                    postproc_flow_file = os.path.join(modules_dir, 'postproc', 'flow.xml')
+
+                    # TODO should this be defined elsewhere?
+                    for loop in ['rebuild_loop', 'diagnostics_loop', 'wrap_up_loop']:
+                        set_dependency_loop_index_by_ratio(
+                            from_loop=loop, to_loop='model_loop',
+                            flow_file=postproc_flow_file,
+                            ratio=target_dependency_loop_ratio, n_iter=n_postproc_chunks
+                            )
+
+        #-- set common task resources
+        # re: resources.def
+
+        resources_src_dir = os.path.join(defaults_dir, 'resources')
+
+        # copy in the structure/files
+        if not os.path.exists(resources_dir) or not any(os.scandir(resources_dir)):
+            # if doesn't exist or empty
+            # dirs_exist_ok will then only ignore parent dir (desired)
+            shutil.copytree(
+                resources_src_dir, resources_dir,
+                copy_function=shutil.copy2, dirs_exist_ok=True
+                )
+        else:
+            # TODO this is the previous behaviour- should this do something different? (raise / recopy?)
+            print('resource directory already populated')
+
+        resource_file = os.path.join(resources_dir, 'resources.def')
+
+        # Note: for updates, machine and queue names are set by individual
+        # job/xml, therefore NOT set in the shared resources.def
+        updates = {
+            'runid': generate_maestro_jobname_prefix(runid),
+            'number_of_postproc_chunks': n_postproc_chunks,
+            'number_of_model_chunks': n_postproc_chunks
+        }
+
+        set_resources_def(resource_file=resource_file, updates=updates, aliases=self._CONFIG_ALIASES)
+
+        #-- set specific job node resources
+        # re: xml NODE_RESOURCES
+
+        # get all the xml files
+        taskfiles = glob.glob(os.path.join(resources_dir, '**/*.xml'), recursive=True)
+
+        #
+        # TODO DUPLICATE FILENAME ISSUE:
+        #
+        # the lookup below handles duplicate filenames between different
+        # folders. This assumes that the file contents are IDENTICAL as
+        # well. Once this is resolved in the maestro defaults/initial
+        # setup structure, then this can be simplified to:
+        #
+        # taskfile_lookup = {os.path.splitext(os.path.basename(f))[0]: f for f in taskfiles}
+        #
+        taskfile_lookup = {}
+        for f in taskfiles:
+            tfname = os.path.splitext(os.path.basename(f))[0]
+            if tfname in taskfile_lookup:
+                taskfile_lookup[tfname].append(f)
+            else:
+                taskfile_lookup[tfname] = [f]
+
+        # go through each job
+        # note: with this loop over jobs from json, there is no need to
+        # explicitly handle (skip) 'container.xml' files
+        for name,spec in flow_config['jobs'].items():
+
+            resources = spec['resources']
+
+            # find corresponding task file
+            try:
+                taskfiles = taskfile_lookup[name]
+            except KeyError:
+                # if the job is defined in imsi, then it must exist in
+                # maestro defaults -> raise if not
+                raise FileNotFoundError(
+                        "no corresponding maestro task file found "
+                        f"for '{name}' in sequencing_flow; settings "
+                        "will not be applied"
+                        )
+
+            #
+            # TODO DUPLICATE FILENAME ISSUE:
+            #
+            # this loop is only needed due to duplicate filename
+            for tf in taskfiles:
+                config_node_resource_file(
+                    tf, resources=resources,
+                    aliases=self._NODE_RESOURCE_BATCH_ATTRIBUTE_ALIASES,
+                    accepted_attributes=self._NODE_RESOURCE_BATCH_ATTRIBUTES,
+                    force=False
+                    )
+
+    def submit(self, configuration: Configuration):
         """
         Steps needed to configure sequencer files based on updated imsi
         input. Examples might include editing resource files.
         """
         raise NotImplementedError("sequencer submit method must be defined")
+
 def init_maestro_experiment_folders(path: str, entry_module: str = 'module', modules: list[str] = None):
     """Initialize the experiment folder structure as required by maestro.
 
@@ -162,6 +352,229 @@ def create_maestro_modules_from_src(src: str, dst: str):
     for f in src_files:
         s = os.path.relpath(f, src)
         os.symlink(f, os.path.join(dst, s))
+
+def create_experiment_flow(src: str, dst: str):
+    """Create flow.xml file at the destination path `dst` by copying a
+    template flow (xml) file `src`. While the `src` filename (basename)
+    can be any name, but the the resulting file at `dst` is always
+    "flow.xml" (maestro requirement).
+    """
+    if not os.path.exists(src):
+        raise FileNotFoundError(f'no existing flow template file found: {src}')
+    if not os.path.exists(dst):
+        raise FileNotFoundError(f'no existing module set up for {dst}')
+    if not os.path.basename(os.path.dirname(os.path.normpath(dst))) == 'modules':
+        raise ValueError(f'incorrect destination for modules: {dst}')
+
+    dst_flow_file = os.path.join(dst, 'flow.xml')
+    shutil.copy(src, dst_flow_file)
+
+def update_experiment_options_file(src, dst, short_name=None, display_name=None):
+    """Update the attributes of the ExpOptions tag in the ExpOptions.xml
+    file.
+
+    The ExpOptions.xml is an optional file used in `xflow_overview` to
+    help display experiment information.
+
+    Note: This function has extremely limited functionality. It is
+    currently only used to update two attributes on the root node
+    ExpOptions tag.
+
+    References
+    [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro/ExpOptions.xml
+    """
+
+    expoptions_basename = "ExpOptions.xml"
+
+    if short_name is None and display_name is None:
+        raise ValueError('one of short_name or display_name must be specified')
+
+    default_expoptions_file = os.path.join(src, expoptions_basename)
+    if not os.path.exists(default_expoptions_file):
+        raise FileNotFoundError(f'no default {default_expoptions_file} file found in {src}')
+
+    target_expoptions_file = os.path.join(dst, expoptions_basename)
+    shutil.copy2(default_expoptions_file, target_expoptions_file)
+
+    # set attributes
+    exop = ElementTree.parse(target_expoptions_file)
+    root = exop.getroot()
+    if short_name:
+        root.set("shortName", short_name)
+    if display_name:
+        root.set("displayName", display_name)
+    exop.write(target_expoptions_file)
+
+def set_dependency_loop_index_by_ratio(
+        flow_file: str, from_loop: str, to_loop: str, ratio: int,
+        n_iter : int = 1, start_iter: int = 1):
+    """Set the loop dependency.
+    """
+
+    if not float(ratio).is_integer():
+        raise ValueError(f'ratio must be integer greater than one, not {ratio}')
+
+    if n_iter < 1:
+        raise ValueError(f'n_iter must be integer greater than one, not {n_iter}')
+    elif n_iter > 1 or ratio > 1:
+        # Note: (n_iter == 1 and ratio == 1) means there's nothing to update
+
+        tree = ElementTree.parse(flow_file)
+        root = tree.getroot()
+
+        # find the loop node
+        # ensure that there is only one LOOP named loop_name
+        target_loop = root.findall(f'.//LOOP[@name="{from_loop}"]')
+        if not target_loop:
+            raise ValueError(f'malformed flow file {flow_file}; does not contain loop {from_loop}')
+        if len(target_loop) > 1:
+            raise ValueError(f'malformed flow file {flow_file}; contains more than one loop for {from_loop}')
+        target_loop = target_loop[0]  # safe
+
+        # find all nodes in DEPENDS_ON node
+        target_dep_nodes = list(target_loop.findall("DEPENDS_ON"))
+
+        # make sure the dep_name for each DEPENDS_ON node matches to_loop
+        filtered_nodes = []
+        for node in target_dep_nodes:
+            if os.path.basename(node.get('dep_name')) == to_loop:
+                filtered_nodes.append(node)
+
+        if not filtered_nodes:
+            raise ValueError(f'requested to_loop {to_loop} does not exist in flow file {flow_file}')
+
+        # now that the list is filtered, use the current attribs for the
+        # DEPENDS_ON nodes and reconstruct new nodes with modified attribs
+        for node in filtered_nodes:
+
+            # get attribs
+            path_to_dep_target = os.path.basename(node.get('dep_name'))
+            index_name = node.get('index').split('=')[0]
+            local_index_name = node.get('local_index').split('=')[0]
+            tail = node.tail
+
+            # remove node
+            target_loop.remove(node)
+
+            # loop to construct new nodes based on original attribs
+            for idx,i in enumerate(range(start_iter, n_iter+1)):
+                target_index = int(i*ratio)
+                target_index_def = f'{index_name}={target_index:d}'
+                target_local_index_def = f'{local_index_name}={i:d}'
+
+                # create xml element
+                new_dep_node = ElementTree.Element('DEPENDS_ON')
+                new_dep_node.set('dep_name', path_to_dep_target)
+                new_dep_node.set('index', target_index_def)
+                new_dep_node.set('local_index', target_local_index_def)
+                new_dep_node.tail = tail
+
+                # insert to node
+                target_loop.insert(idx, new_dep_node)
+
+        # save updated flow (overwrite)
+        tree.write(flow_file)
+
+def set_resources_def(resource_file: str, updates: dict = None, aliases: dict = None):
+    """Update parameters in resources.def file
+    """
+    aliases = {} if aliases is None else aliases
+
+    # reconstruct dict explicitly (avoid potential RuntimeErrors etc)
+    updates_decoded = {(aliases[k] if k in aliases else k):v  for (k,v) in updates.items()}
+
+    update_env_file(resource_file, updates=updates_decoded, key_value_only=True)
+
+def config_node_resource_file(filename: str, resources: dict,
+                              aliases: dict = None, accepted_attributes: list = None,
+                              force: bool = False):
+    """Set attributes in node resource job file.
+    """
+
+    aliases = {} if aliases is None else aliases
+
+    if accepted_attributes is None:
+        accepted_attributes = [
+            'catchup', 'cpu', 'cpu_multiplier', 'immediate', 'machine',
+            'memory', 'mpi', 'queue', 'soumet_args', 'wallclock'
+        ]
+
+    contents = ElementTree.parse(filename)
+    root = contents.getroot()
+    if root.tag != 'NODE_RESOURCES':
+        # confirm that this is the correct xml contents
+        raise ValueError(f'{filename} must begin with a <NODE_RESOURCE> tag')
+
+    batch_node = contents.findall('BATCH')
+    if len(batch_node) != 1:
+        raise ValueError(f'{filename} must only contain one <BATCH> tag')
+    batch_node = batch_node[0]   # safe
+
+    for k, v in resources.items():
+
+        if k in aliases:
+            k = aliases[k]
+
+        if k not in accepted_attributes:
+            # not permitted in maestro BATCH resource
+            print(f"'{k}' not permitted in <BATCH> for maestro "
+                  f"node resources {filename}; skipping.")
+            continue
+
+        if not v:
+            # empty (""), nothing to replace
+            # NOTE: not used to "null" in template
+            # (TODO also have not tested if empty value in xml
+            # works for maestro)
+            continue
+
+        if not k in batch_node.attrib:
+            if force:
+                # TODO use warning lib
+                print(f'warning: setting {k}="{v}" in <BATCH> for '
+                     f'maestro node resource {filename} though not '
+                     'set in template.'
+                     )
+            else:
+                print(f"'{k}' not preset in <BATCH> for maestro node "
+                     f"resources {filename}; skipping. To set this "
+                     "attribute, create an xml node resource template "
+                     f"that includes includes '{k}' or set force=True."
+                     )
+                continue
+
+        # check value of specific attributes
+        if k == 'wallclock':
+            _maestro_check_wallclock(v)
+        elif k == 'memory':
+            v = _maestro_format_memory(v)
+
+        batch_node.set(k, v)
+
+    contents.write(filename)
+
+def generate_maestro_jobname_prefix(s, sep='-'):
+    """Generate a jobname prefix using `s`. By convention this is
+    usually the "run id" of the job.
+    """
+    if s.endswith(sep):
+        return s
+    else:
+        return f'{s}{sep}'
+
+def _maestro_check_wallclock(duration):
+    """Check wallclock value"""
+    if not float(duration).is_integer():
+        raise ValueError(f'invalid wallclock value: {duration}')
+
+def _maestro_format_memory(memory):
+    """Format memory string"""
+    M = memory.upper()
+    valid = re.search('([0-9]+)\s?([G|M]{1}[B]{0,1})', M)
+    if valid is None:
+        raise ValueError(f"unsupported memory format for {memory}; units must be one of {{G, M, GB, MB}} (case insensitive)")
+    fmt = M.rstrip('B').replace(' ', '')
+    return(fmt)
 
 def _get_exec_fullpath(program_name):
     """Return full path to program"""
