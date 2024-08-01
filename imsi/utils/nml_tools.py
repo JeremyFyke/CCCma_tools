@@ -13,7 +13,7 @@ NCS, 10/2021
 import re
 from collections import OrderedDict
 
-def nml_update(nml_input_file, nml_output_file, nml_changes): 
+def nml_update(nml_input_file, nml_output_file, nml_changes):
    """
    An interface function to update namelist parameters.
 
@@ -23,8 +23,8 @@ def nml_update(nml_input_file, nml_output_file, nml_changes):
       nml_output_file : str
          path to the updated namelist file to write
       nml_changes : dict
-         A nested dict containing. At the top level the keys are the names of the namelists in nml_input_file, 
-         the values are dicts containing key = value pairs to change in the namelist. 
+         A nested dict containing. At the top level the keys are the names of the namelists in nml_input_file,
+         the values are dicts containing key = value pairs to change in the namelist.
 
    This is a basic python implementation of the `mod_nl` routine. Ideally the work would be done by a standard
    fortran namelist parser, such as f90nml. However, no existing parsers work correctly on NEMO namelists.
@@ -41,9 +41,9 @@ def nml_update(nml_input_file, nml_output_file, nml_changes):
             for k, v in namdict.items():
                lineout = re.sub(rf' *{k} *=.*', f'{k} = {v}', lineout)
          outfile.write(f'{lineout}\n')
-       
 
-def nml_write(nml_output_file, nml): 
+
+def nml_write(nml_output_file, nml):
    """
    An interface function to write namelists from a dict.
 
@@ -51,10 +51,10 @@ def nml_write(nml_output_file, nml):
       nml_output_file : str
          path to the namelist file to write
       nml : dict
-         A nested dict containing. At the top level the keys are the names of the namelists, 
-         the values are dicts containing key = value pairs of the namelist. 
+         A nested dict containing. At the top level the keys are the names of the namelists,
+         the values are dicts containing key = value pairs of the namelist.
 
-   Ideally the work would be done by a standard fortran namelist parser, such as f90nml. 
+   Ideally the work would be done by a standard fortran namelist parser, such as f90nml.
    However, no existing parsers work correctly on NEMO namelists.
    """
    with open(nml_output_file, 'w') as outfile:
@@ -64,7 +64,7 @@ def nml_write(nml_output_file, nml):
             outfile.write(f'{k} = {v}\n')
          outfile.write(f'/\n')
 
-def nml_read(nml_input_file): 
+def nml_read(nml_input_file):
    """
    An interface function to read namelists into a dict.
 
@@ -72,7 +72,7 @@ def nml_read(nml_input_file):
       nml_input_file : str
          path to the namelist file to read
 
-   Ideally the work would be done by a standard fortran namelist parser, such as f90nml. 
+   Ideally the work would be done by a standard fortran namelist parser, such as f90nml.
    However, no existing parsers work correctly on NEMO namelists.
    """
    with open(nml_input_file, 'r') as infile:
@@ -87,7 +87,7 @@ def nml_read(nml_input_file):
           print(key)
       if line.strip().startswith('/'):
          key = 'ERROR'
-         continue      
+         continue
       if line.strip().startswith('!'):
          continue
       if line:
