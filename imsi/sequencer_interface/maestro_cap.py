@@ -620,3 +620,6 @@ def get_maestro_current_datetime_string():
     fmt = "%Y%m%d%H%M00"
     dts = time.strftime(fmt, t)
     return dts
+
+if __name__ == "__main__":
+    pass
