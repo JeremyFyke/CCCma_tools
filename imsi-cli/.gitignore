@@ -1,0 +1,5 @@
+imsi_cli.egg-info/
+tests/.imsi-cli.log
+.imsi-setup.log
+.imsi-cli.log
+.coverage
