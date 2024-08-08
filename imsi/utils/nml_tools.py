@@ -154,7 +154,7 @@ def update_env_file(infile: str, outfile: str = None, updates: dict = None,
    To keep all lines, set `key_value_only=False`.
    """
    comment_char = "#"
-   linepattern = re.compile('(\w+)\s*=\s*(.*)')
+   linepattern = re.compile(r'(\w+)\s*=\s*(.*)')
 
    if outfile is None:
       outfile = infile
