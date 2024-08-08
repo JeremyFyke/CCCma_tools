@@ -60,7 +60,7 @@ def parse_memory_string_to_bytes(memory : str, base=2):
     """
     unit_map = _get_memory_unit_factors_to_bytes(base)
     M = memory.upper()
-    valid = re.search('([0-9]+)\s?([K|G|M]{1}[B]{0,1})', M)
+    valid = re.search(r'([0-9]+)\s?([K|G|M]{1}[B]{0,1})', M)
     if valid is None:
         raise ValueError(f"unsupported memory format for '{memory}'; units must be one of {{K, G, M, KB, GB, MB}} (case insensitive)")
     value = int(valid.group(1))
