@@ -647,4 +647,34 @@ def get_maestro_current_datetime_string():
     return dts
 
 if __name__ == "__main__":
-    pass
+    # development testing only
+    # TODO move to official tests
+
+    import sys, os, json
+    from imsi.sequencer_interface.sequencers import create_sequencer
+    from imsi.config_manager.config_manager import JsonConfigDatabase, ConfigManager
+
+    runid = "imsi-maestro-test"
+    setup_params = {
+        'model_name': 'canam51_p1',
+        'experiment_name': 'cmip6-amip',
+        'machine_name': 'ppp6',
+        'runid': runid,
+        'work_dir': '/home/ncs001/imsi/imsi/shell_interface',
+        'run_config_path': os.path.join('/home/ncs001/imsi/imsi/shell_interface', 'config'),
+        'source_path': '/home/path',
+        'imsi_config_path': '/home/ncs001/canesm/imsi-config/',
+        "sequencer_name": "maestro",
+        "flow_name": "canam_split_job_flow-hall6"  # resolved to 'machine'
+        # "flow_name": "canam_split_job_flow"      # should fail (not resolved to 'machine')
+    }
+
+    db = JsonConfigDatabase(imsi_config_path=setup_params.get('imsi_config_path'))
+    config_manager = ConfigManager(db)    # inject to db
+    configuration = config_manager.create_configuration(**setup_params)
+
+    sequencer = create_sequencer(setup_params.get('sequencer_name'))
+    sequencer.setup(configuration)
+    sequencer.config(configuration)
+
+    print(json.dumps(configuration.get_subconfig('sequencing').get('parameters'), indent=2))
