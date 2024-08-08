@@ -7,6 +7,7 @@ import time
 from xml.etree import ElementTree
 
 from imsi.config_manager.config_manager import Configuration
+from imsi.utils.general import parse_memory_string_to_bytes, _get_memory_unit_factors_to_bytes
 from imsi.utils.nml_tools import update_env_file
 from imsi.time_manager.time_manager import SimulationTime
 from imsi.sequencer_interface.sequencers import Sequencer
@@ -572,7 +573,11 @@ def config_node_resource_file(filename: str, resources: dict,
         if k == 'wallclock':
             _maestro_check_wallclock(v)
         elif k == 'memory':
-            v = _maestro_format_memory(v)
+            try:
+                proc = int(resources['processors'])
+            except (KeyError, ValueError):
+                proc = 1
+            v = _imsi_to_maestro_memory_resource(v, processors=proc, unit='G')
 
         batch_node.set(k, v)
 
@@ -592,14 +597,34 @@ def _maestro_check_wallclock(duration):
     if not float(duration).is_integer():
         raise ValueError(f'invalid wallclock value: {duration}')
 
-def _maestro_format_memory(memory):
-    """Format memory string"""
-    M = memory.upper()
-    valid = re.search('([0-9]+)\s?([G|M]{1}[B]{0,1})', M)
-    if valid is None:
-        raise ValueError(f"unsupported memory format for {memory}; units must be one of {{G, M, GB, MB}} (case insensitive)")
-    fmt = M.rstrip('B').replace(' ', '')
-    return(fmt)
+def _maestro_format_resource_memory(nbytes, unit='G', precision=0, base=2):
+    """Take number of bytes nbytes and return a string formatted with the
+    memory in the units of `unit`. The string can be used for configuring
+    maestro resources (xmls).
+    """
+    unit_map = _get_memory_unit_factors_to_bytes(base)
+    cm = nbytes / unit_map[unit]
+    return '{cm:.{n}f}{unit}'.format(cm=cm, unit=unit, n=precision)
+
+def _imsi_to_maestro_memory_resource(imsi_memory, processors=1, unit='G', precision=0):
+    """Convert memory specified in imsi (total memory) to maestro
+    requirement (memory per cpu/processor).
+
+    Examples
+    >>> _imsi_to_maestro_memory_resource("120GB")
+    '120G'
+    >>> _imsi_to_maestro_memory_resource("480 GB", processors=240)
+    '2G'
+
+    References
+    [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro/sequencer#Batch_System_Resources
+    [2] https://portal.science.gc.ca/confluence/display/SCIDOCS/ord_soumet+Usage
+    """
+    base = 2     # set (though maestro/ord_soumet uses base 10) -- reconsider?
+    nbytes = parse_memory_string_to_bytes(imsi_memory, base=base)
+    cm_bytes = nbytes / processors    # mem per cpu
+    fmt = _maestro_format_resource_memory(cm_bytes, unit=unit, precision=precision, base=base)
+    return fmt
 
 def _get_exec_fullpath(program_name):
     """Return full path to program"""
