@@ -1,12 +1,5 @@
 from setuptools import setup, find_packages
 
-requires = ["pipx", "Click", "GitPython"]
-test_requires = ["pytest", "coverage"]
-
-extras = {
-    "test": test_requires,
-}
-
 setup(
     name="imsi-cli",
     version="0.1.0",
@@ -17,9 +10,12 @@ setup(
         "imsi_standalone_commands",
     ],
     packages=find_packages(),
-    install_requires=requires,
-    test_requires=test_requires,
-    extras_require=extras,
+    install_requires=[
+        "Click",
+        "GitPython",
+        # upstream imsi dependency. major downside to pythonpath is req to specify here
+        "xarray[io]",
+    ],
     entry_points={
         "console_scripts": [
             "imsi=imsi_entry:cli",

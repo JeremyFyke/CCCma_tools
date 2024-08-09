@@ -1,40 +1,45 @@
-import os
-from pathlib import Path
-import click
 from imsi_cli import imsi_logger
 from imsi_setup import setup
-from imsi_commands import list, set, config, reload, build, submit
+from imsi_standalone_commands import config, reload, build, submit
+from imsi_commands import list, set
+
+import click
+import os
+from pathlib import Path
+
 
 logger = imsi_logger.setup_logger(__name__)
 
 @click.group(invoke_without_command=True)
-@click.option("--force", is_flag=True, help="Force the operation to proceed without confirmation.")
-@click.option("--imsi_src", default="CCCma_tools/imsi", help="That path within the repo to the imsi code.")
+@click.option("--force", is_flag=True, help="Force the command to run")
+@click.option("--imsi-src", default="CCCma_tools/imsi", help="Path to submodule containing imsi. Defaults to CCCma_tools.")
 @click.pass_context
-def cli(ctx: click.Context, force: bool, imsi_src: str) -> None:
+def cli(ctx: click.Context, imsi_src: str, force: bool) -> None:
     """
-    Entry point for the IMSI CLI. The CLI is mostly a wrapper for the UIM.
+    Entry point for imsi CLI. When running `imsi setup ...`, a temporary
+    version of imsi is cloned locally from which the main source code version of setup_run is called from the uim.
+    This code serves as an interface layer and will periodically need to be updated to reflect changes to the imsi uim.
     """
     wrk_dir = Path(os.getenv("WRK_DIR", "."))
-    repo_src = wrk_dir / "src"
-    imsi_src_path = repo_src / imsi_src
+    repo_src_path = wrk_dir / "src"
+    imsi_src_path = repo_src_path / imsi_src
+    ctx.ensure_object(dict)
 
-    if ctx.invoked_subcommand != "setup" and not repo_src.exists():
+    if ctx.invoked_subcommand != "setup" and not repo_src_path.exists():
         logger.error(
             "⚠️ `src` directory not found! This is likely caused by:\n"
             "1. You are not currently in your setup directory or one hasn't been created.\n"
+            "    or \n"
             "2. The environment variable WRK_DIR is not set to the correct directory."
         )
         exit(1)
 
-    ctx.ensure_object(dict)
-    ctx.obj.update({
-        "src": repo_src,
-        "imsi_run_src": imsi_src_path,
-        "imsi_subtree_src": Path(imsi_src),
-        "force": force,
-    })
+    ctx.obj["src"] = repo_src_path
+    ctx.obj["force"] = force
+    ctx.obj["imsi_src_path"] = imsi_src_path
+    ctx.obj["imsi_subtree_src"] = imsi_src
 
+# Add commands to the CLI group
 commands = [setup, config, reload, build, submit, list, set]
 for command in commands:
     cli.add_command(command)

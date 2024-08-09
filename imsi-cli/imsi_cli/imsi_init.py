@@ -1,34 +1,59 @@
 from imsi_cli import imsi_logger, path_tools
+from typing import Tuple
 import pathlib
-import subprocess
+import sys
 import functools
+import sys
 import click
-import time
 
 logger = imsi_logger.setup_logger(__name__)
 
-def pipx_run(command: str) -> None:
-    """
-    Custom decorator to run a pipx command.
+def with_uim(func):
+    @click.pass_context
+    @functools.wraps(func)
+    def wrapper(ctx, *args, **kwargs):
+        if ctx.obj is None:
+            raise click.ClickException("IMSI not set up. Run 'imsi setup' first.")
+        sys.path.insert(0, str(ctx.obj["imsi_src_path"].resolve()))
+        from imsi.user_interface import ui_manager as uim
+        return func(ctx, uim, *args, **kwargs)
+    return wrapper
+
+
+def setup_runid_path(runid: str):
+    logger.info(f"Checking if {runid} already exists.")
+    path_tools.check_runid(runid)
+    try:
+        pathlib.Path(runid).mkdir()
+    except FileExistsError:
+        logger.warning(f"The directory {runid} already exists.")
+        path_tools.delete_or_abort(runid)
+
     
-    Args:
-        command (str): The IMSI command to run.
-    """
-    def decorator(func):
-        @functools.wraps(func)
-        @click.pass_context
-        def wrapper(ctx: click.Context, *args, **kwargs):
-            args_to_str = " ".join(ctx.args)
-            cmd = f"pipx run --spec {ctx.obj['imsi_run_src']} -- imsi-src-cli {command} {args_to_str}"
-            logger.debug(f"⚡ Running command: {cmd}")
-            subprocess.run(cmd, shell=True, check=True)
-            return func(ctx, *args, **kwargs)
-        return wrapper
-    return decorator
+    logger.info(f"IMSI setup for {runid}.")
+    logger.info(f"{sys.argv}")
+
+
+def setup_repo(repo: str, model_src_dir: str, ver, fetch_method: str) -> None:
+    clone_funcs = {
+        "clone": path_tools.clone_repo,
+        "link": path_tools.link_repo,
+        "copy": path_tools.copy_repo,
+    }
+
+    try:
+        clone_funcs[fetch_method](repo, model_src_dir, ver)
+    except KeyError:
+        logger.exception(
+            f"Invalid fetch method {fetch_method}. Must be one of clone, link, or copy."
+        )
+
 
 def check_imsi_src(model_imsi_dir: pathlib.Path) -> None:
     if not model_imsi_dir.exists():
         logger.exception(f"IMSI directory not found in {model_imsi_dir}")
+        raise
+
 
 def tmp_local_setup(
     repo: str,
@@ -36,15 +61,7 @@ def tmp_local_setup(
     tmp_repo_path: pathlib.Path,
     imsi_src: pathlib.Path,
 ):
-    # time this!
-    logger.info("🕒 Cloning temp imsi code base...")
-    start = time.time()
-
     path_tools.recursive_clone(repo, tmp_repo_path, ver)
-    end = time.time()
-    logger.info(f"🕒 Cloning the temp imsi code base took {end - start:.2f} seconds.")
-
     check_imsi_src(tmp_repo_path / imsi_src)
-    logger.info(f"🎉 Successsfully cloned an imsi-compatible code base!")
 
     return tmp_repo_path / imsi_src
