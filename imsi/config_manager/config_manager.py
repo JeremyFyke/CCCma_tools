@@ -462,7 +462,7 @@ class SequencingFactory:
         flow_config = parse_config_inheritance(flows, flow_name)
 
         # Validation
-        if not flow_config and "base_Flow" in flow_config:
+        if not flow_config and "base_flow" in flow_config:
             raise ValueError("The flow configuration for flow {flow_name} is not valid "
                              "or does not contain the required 'base_flow'")
         base_flow = flow_config.get("base_flow")
@@ -656,8 +656,8 @@ if __name__ == "__main__":
     # What appears below are purely for development testing.
     # This content should be moved into official tests where useful.
     setup_params = {
-        'model_name' : 'canam51_p1',
-        'experiment_name' : 'cmip6-amip',
+        'model_name' : 'canesm51_p1',
+        'experiment_name' : 'cmip6-piControl',
         'machine_name' : 'ppp6',
         'runid' : 'ncs001',
         'work_dir' : '/home/ncs001/imsi/imsi/shell_interface',
@@ -665,7 +665,7 @@ if __name__ == "__main__":
         'source_path' : '/home/path',
         'imsi_config_path' :'/home/ncs001/canesm/imsi-config/' ,
         "sequencer_name" : "maestro",
-       # "flow_name": "cannemo_split_job_flow"
+        "flow_name": "cannemo_split_job_flow-hall6"
     }
 
     # Create a database instance
