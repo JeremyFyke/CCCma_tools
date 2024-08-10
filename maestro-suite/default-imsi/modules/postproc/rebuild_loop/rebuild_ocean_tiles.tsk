@@ -4,7 +4,7 @@ if (( with_rbld_nemo == 1 )); then
     #~~~~~~~~~~~~~~~~~~~~~~
     # Set static variables
     #~~~~~~~~~~~~~~~~~~~~~~
-    months_gcm=${months_run} # defines how big the model chunk size was
+    months_gcm=${model_internal_chunk_size} # defines how big the model chunk size was
 
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # Check if we need to rebuild the initial restart files
