@@ -37,23 +37,26 @@ for index in "${!chunk_start_stop_dates[@]}"; do
         source ${WRK_DIR}/config/imsi_get_input_files.sh
 
         # Do model specific preludes 
+        total_mpi_tasks=0
         if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
           source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_canam_imsi.sh
           source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_cpl_imsi.sh
+          total_mpi_tasks=$(( total_mpi_tasks + CanAM_MPIPROCS + CanCPL_MPIPROCS ))
         fi
 
         if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP" ]; then
            source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_nemo_imsi.sh
            nemo_end_step=`get_namelist_var nn_itend namelist` # this is required by directory packing below to know the RS to use
+           total_mpi_tasks=$(( total_mpi_tasks + CanNEMO_MPIPROCS ))
         fi
 
         # Create output files into which stdout/err will be written
         # This is necessary to have them respect umask permissions. If the scheduler/mpirun creates them
         # they will be read only by the user (problem for debugging support)
-        for i in $(seq -f "%05g" 0 33)
-        do
-          touch oe$i
-          chmod a+r oe$i
+        for i in $(seq 1 $total_mpi_tasks); do
+            rank=$((i - 1))
+            touch rank.${rank}.oe # this name is a convention, not really necessary to configure
+            chmod +r rank.${rank}.oe
         done
 
         # Run the model
