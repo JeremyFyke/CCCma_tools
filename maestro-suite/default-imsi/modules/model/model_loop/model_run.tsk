@@ -4,22 +4,6 @@
 
 # This task simply runs the main CanESM OMIP or ESM/AMIP run
 
-
-## bring the time vars into the environment and re-source the shell params file to 
-##   account for vars that rely on them
-#source ${WRK_DIR}/config/canesm-shell-params.sh
-#
-## determine what run script needs to be ran
-#case $CONFIG in
-#    ESM|AMIP) run_script="gcmrun.sh"                ;;
-#        OMIP) run_script="ogcmrun.sh"               ;;
-#           *) bail "Invalid CONFIG --> $CONFIG <--" ;;
-#esac
-#
-## source the run script
-#source ${CANESM_SRC_ROOT}/CanDIAG/diag4/$run_script
-#
-
 # IMSI stuff hacked in just to show
 
 # this is the internal loop
@@ -55,10 +39,12 @@ for index in "${!chunk_start_stop_dates[@]}"; do
         source ${WRK_DIR}/config/imsi_get_input_files.sh
 
         # Do model specific actions
-        source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_canam_imsi.sh
-        source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_cpl_imsi.sh
+        if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
+          source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_canam_imsi.sh
+          source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_cpl_imsi.sh
+        fi
 
-        if [ "${model_config}" = "ESM" ] ; then
+        if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP" ]; then
            source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_nemo_imsi.sh
            nemo_end_step=`get_namelist_var nn_itend namelist` # this is required by directory packing below to know the RS to use
         fi
@@ -78,7 +64,7 @@ for index in "${!chunk_start_stop_dates[@]}"; do
         # This is the CCCma output naming convention (suboptimal)
         prefix="mc_${runid}"
 
-        # model/restart names
+        # model/restart names, used below in saving outputs
         model=$( printf "%s_%04d_m%02d_" $prefix $chunk_start_YYYY $chunk_start_MM )
         model_rs=$( printf "%s_%04d_m%02d_" $prefix $chunk_stop_YYYY $chunk_stop_MM )
         echo model=$model
@@ -89,10 +75,11 @@ for index in "${!chunk_start_stop_dates[@]}"; do
 
             echo "Finished run for ${CURRENT_YEAR}"
 
-            source ${CANESM_SRC_ROOT}/imsi-config/lib/post_canam_imsi.sh
-            source ${CANESM_SRC_ROOT}/imsi-config/lib/post_cpl_imsi.sh
-
-            if [ "${model_config}" = "ESM" ] ; then
+            if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
+              source ${CANESM_SRC_ROOT}/imsi-config/lib/post_canam_imsi.sh
+              source ${CANESM_SRC_ROOT}/imsi-config/lib/post_cpl_imsi.sh
+            fi
+            if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP" ]; then
                 source ${CANESM_SRC_ROOT}/imsi-config/lib/post_nemo_imsi.sh
             fi
 
