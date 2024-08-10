@@ -316,6 +316,14 @@ function config_agcm_gem_settings(){
     #           of the file
     local _nl_file="gem_settings.nml"
     local _agcm_date_string
+    local _isgg_hr
+    local _isbeg_hr
+    local _israd_hr
+    local _outfreq
+    local _sortie_int
+
+    ! is_defined $isbeg && bail "isbeg must be defined!"
+    ! is_defined $isgg  && bail "isgg must be defined!"
 
     # handle the experiment start date for the AGCM
     #   - NOTE: it is assumed that this has been populated by set_simulation_time_vars
@@ -328,11 +336,26 @@ function config_agcm_gem_settings(){
     _agcm_date_string="${run_start_date//-/}.000000"
     rpy.nml_set -f ${_nl_file} canam_gem_cfgs/run_start_s=\'${_agcm_date_string}\'
 
+    # calculate hourly frequencies
+    _isbeg_hr=$(( isbeg / 3600 ))
+    _isgg_hr=$(( isgg / 3600 ))
+    if (( isgg < isbeg )); then
+        _outfreq=${_isgg_hr}
+    else
+        _outfreq=${_isbeg_hr}
+    fi
+    # Break the "Sortie" post-processing task into 12 chunks of the first 360 days of model run,
+    # such that post-processing of the last 5 days last quickly enough for the "model_restart" task
+    # to run and initiate the next cycle.
+    _sortie_int=$(( (360*24) / (12*_outfreq) ))
+
     # handle other namelist parameters
-    [[ -z $delt ]]                  || rpy.nml_set -f ${_nl_file} step/Step_dt=${delt}
-    [[ -z $cplocn_l ]]              || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/cplocn_l=${cplocn_l}
-    [[ -z $agcm_river_routing ]]    || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/river_routing_l=${agcm_river_routing}
-    [[ -z $biogeochem ]]            || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/biogeochem_l=${biogeochem}
+    [[ -z $delt ]]               || rpy.nml_set -f ${_nl_file} step/Step_dt=${delt}
+    [[ -z ${_outfreq} ]]         || rpy.nml_set -f ${_nl_file} out/Out3_close_interval_S=\'${_outfreq}h\'
+    [[ -z ${_sortie_int} ]]      || rpy.nml_set -f ${_nl_file} out/Out3_postproc_fact=${_sortie_int}
+    [[ -z $cplocn_l ]]           || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/cplocn_l=${cplocn_l}
+    [[ -z $agcm_river_routing ]] || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/river_routing_l=${agcm_river_routing}
+    [[ -z $biogeochem ]]         || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/biogeochem_l=${biogeochem}
     return 0
 }
 
@@ -349,22 +372,21 @@ function config_agcm_output_settings(){
     #       needs to be calculated via the actual job dates
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     local _settings_file="output_settings"
-    local _issp_hr
+    local _isgg_hr
     local _isbeg_hr
     local _israd_hr
     local _outfreq
 
     ! is_defined $isbeg && bail "isbeg must be defined!"
     ! is_defined $israd && bail "israd must be defined!"
-    ! is_defined $issp  && bail "issp must be defined!"
     ! is_defined $isgg  && bail "isgg must be defined!"
 
     # calculate hourly frequencies
     _isbeg_hr=$(( isbeg / 3600 ))
     _israd_hr=$(( israd / 3600 ))
-    _issp_hr=$(( issp / 3600 ))
+    _isgg_hr=$(( isgg / 3600 ))
     if (( isgg < isbeg )); then
-        _outfreq=${_issp_hr}
+        _outfreq=${_isgg_hr}
     else
         _outfreq=${_isbeg_hr}
     fi
