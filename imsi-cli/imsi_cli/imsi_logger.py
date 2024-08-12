@@ -7,7 +7,7 @@ def setup_logger(name):
     logger.setLevel(logging.DEBUG)
 
     # File handler
-    fh = logging.FileHandler(".imsi-setup.log")
+    fh = logging.FileHandler(".imsi-cli.log")
     fh.setLevel(logging.DEBUG)
 
     # Console handler
