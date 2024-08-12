@@ -1,8 +1,0 @@
-<MODULE name="model">
-    <SUBMITS sub_name="model_loop"/>
-    <LOOP name="model_loop">
-        <SUBMITS sub_name="model_run"/>
-        <TASK name="model_run"/>
-    </LOOP>
-</MODULE>
-

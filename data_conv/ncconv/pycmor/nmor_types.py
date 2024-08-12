@@ -161,9 +161,9 @@ class nmor_var( object ):
             self.hor_stagger = 't'
             return
         elif len(set(stagger_returns)) > 1:
-            print stagger_returns
+            print(stagger_returns)
             for i in stagger:
-                print i, stagger[i]
+                print(i, stagger[i])
             raise Exception("Horizontal stagger inconsistent between methods")
         else: # All the methods are consistent
             self.hor_stagger = stagger_returns[0]
