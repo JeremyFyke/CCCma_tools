@@ -92,19 +92,17 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
     cwd = os.getcwd()
 
     # Clone, soft link or copy the source code
-    # ** name 'canesm' is hard used for sourcedir, but could/should be relaxed? (source?)
-    #    imsi should not really be specific to canesm**
     if fetch_method == 'clone':
         print(f'Cloning {ver} from {repo} for {runid}')
-        git_tools.recursive_clone(repo, "canesm", ver)
+        git_tools.recursive_clone(repo, "src", ver)
     elif fetch_method == 'link':
         print(f'Soft linking source from {repo} for {runid}')
-        os.symlink(repo, "canesm")
+        os.symlink(repo, "src")
     elif fetch_method == 'copy':
         print(f'Copying source from {repo} for {runid}')
-        shutil.copytree(repo, "./canesm", symlinks=True, ignore_dangling_symlinks=True)  
+        shutil.copytree(repo, "./src", symlinks=True, ignore_dangling_symlinks=True)  
 
-    src_dir = os.path.join(cwd, "canesm")
+    src_dir = os.path.join(cwd, "src")
     imsi_config_path = os.path.join(src_dir, 'imsi-config') # Requirement that imsi-config appears at the highest repo level of a supported model repo.
     if not os.path.exists(imsi_config_path):
         raise ValueError("\n\n **ERROR**: 'imsi-config' directory not found at the top repo level, but is required. Is this a valid imsi configured code base?")
