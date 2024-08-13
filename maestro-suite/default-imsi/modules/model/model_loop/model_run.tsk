@@ -96,6 +96,9 @@ for index in "${!chunk_start_stop_dates[@]}"; do
                 source ${CANESM_SRC_ROOT}/imsi-config/lib/post_nemo_imsi.sh
             fi
 
+            # output the shell environment, to be saved
+            env > ${model_rs}env                # This we have to do here.
+
             # Put the output files into defined directories and save them
             source ${WRK_DIR}/config/imsi_directory_packing.sh
             export RUNPATH=${RUNPATH}/${year}
@@ -105,6 +108,3 @@ for index in "${!chunk_start_stop_dates[@]}"; do
     fi #END OF INTERNAL LOOP
 done #END OF INTERNAL LOOP
 
-# save environment
-env > ${model_rs}env                # This we have to do here.
-save ${model_rs}env ${model_rs}env  # This  could/should be defined as an output in imsi definitions, possibly a base/diag/infrastructure component that all models inherit from
