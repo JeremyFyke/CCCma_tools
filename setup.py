@@ -10,7 +10,7 @@ with open('README.rst') as readme_file:
 #with open('HISTORY.rst') as history_file:
 history = ''
 
-requirements = ['cftime', 'xarray', 'dataclasses']
+requirements = ['cftime', 'xarray', 'dataclasses', 'json5']
 
 test_requirements = [ ]
 
