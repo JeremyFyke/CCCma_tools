@@ -4,7 +4,8 @@ if (( with_gcmpak == 1 )); then
     #~~~~~~~~~~~~~~~~~~~~~~
     # Set static variables
     #~~~~~~~~~~~~~~~~~~~~~~
-    nprocx=$MODEL_INTERNAL_CHUNK_SIZE
+    months_gcm=$MODEL_INTERNAL_CHUNK_SIZE  # defines the model chunk size
+    nprocx=$months_gcm
     memory_nproc=$(( nprocx * 6 ))
 
     #~~~~~~~~~~~~~~~~~~~~~~~~
