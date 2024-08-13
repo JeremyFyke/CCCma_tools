@@ -139,7 +139,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         first_lon_bnds=2*nemo_grid['glamt'].copy().squeeze()-nemo_grid['glamf'].copy().squeeze()
         first_lon_bnds=np.mean(first_lon_bnds[0,:]) # neee a squeeze before using 0th indices (if time dimension used)
         lon_bnds = np.append(first_lon_bnds,np.mean(nemo_grid['glamf'].copy(),axis=1))
-        lon_id = cmor.axis(table_entry='longitude',units='degrees_east', coord_vals=np.mean(nemo_grid['glamt'][:,0].squeeze().values,axis=0),
+        lon_id = cmor.axis(table_entry='gridlongitude',units='degrees_east', coord_vals=np.mean(nemo_grid['glamt'][:,0].squeeze().values,axis=0),
                            cell_bounds = lon_bnds)
     elif dr.has_y: #1D
         # Take the lat grid from the nemo_grid file instead of the timeseries file
@@ -178,8 +178,11 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     if 'iceband' in cmor_dims:
         # ice variables with iceband are treated as "2d" fields, but with a 3rd dimension that is not "depth". 
         # The iceband dimension is added here after "time" and before "grid_id".
-        cell_bounds = np.append(0.,nemo_grid['hi_max'][:].copy())
-        axes.append(cmor.axis(table_entry='iceband', coord_vals = nemo_grid['hi_max'][:].values.squeeze(), units = "m",
+        jpl = int(nemo_grid.attrs['jpl'])
+        hi_max=nemo_grid['hi_max'].values.squeeze()
+        hi_mean=nemo_grid['hi_mean'].values.squeeze()
+        cell_bounds = np.append(0.,hi_max[:jpl].copy())
+        axes.append(cmor.axis(table_entry='iceband', coord_vals = hi_mean[:jpl], units = "m",
                          cell_bounds=cell_bounds))
 
     if   dr.field_type == '3d':
