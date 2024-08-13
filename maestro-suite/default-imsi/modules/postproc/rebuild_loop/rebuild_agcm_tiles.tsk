@@ -4,8 +4,7 @@ if (( with_gcmpak == 1 )); then
     #~~~~~~~~~~~~~~~~~~~~~~
     # Set static variables
     #~~~~~~~~~~~~~~~~~~~~~~
-    months_gcm=$model_internal_chunk_size  # defines the model chunk size
-    nprocx=$months_gcm
+    nprocx=$MODEL_INTERNAL_CHUNK_SIZE
     memory_nproc=$(( nprocx * 6 ))
 
     #~~~~~~~~~~~~~~~~~~~~~~~~
@@ -13,10 +12,10 @@ if (( with_gcmpak == 1 )); then
     #~~~~~~~~~~~~~~~~~~~~~~~~
     # Note:
     #   - we need to run the repacking for each model chunk
-    num_model_chunks_per_post_proc=$(( POSTPROC_CHUNK_SIZE / months_gcm ))
+    num_model_chunks_per_post_proc=$(( POSTPROC_CHUNK_SIZE / MODEL_INTERNAL_CHUNK_SIZE ))
     int_year=${job_start_year}
     for n in $(seq ${num_model_chunks_per_post_proc}); do
-        int_mon=$(( (n-1) * months_gcm + job_start_month ))
+        int_mon=$(( (n-1) * MODEL_INTERNAL_CHUNK_SIZE + job_start_month ))
         if (( int_mon > 12 )); then
             int_mon=$((int_mon - 12))
             int_year=$((job_start_year + 1))
