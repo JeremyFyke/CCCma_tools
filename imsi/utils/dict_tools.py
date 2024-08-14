@@ -6,7 +6,7 @@ Utility functions used in imsi, largely for parsing json,
 and updating, searching and modifying nested python dicts.
 
 """
-import json
+import json5
 import collections
 from collections import OrderedDict
 import fnmatch
@@ -18,7 +18,7 @@ def load_json(config_file):
     """Reads a json config file"""
     with open(config_file) as f:
         # Note order can be important so use ordered dicts
-        config = json.load(f, object_pairs_hook=OrderedDict)
+        config = json5.load(f, object_pairs_hook=OrderedDict)
     return config
 
 def update(d,u, verbose=False):
@@ -74,7 +74,7 @@ def combine_configs(rootpath):
        Inputs:
        -------
           rootpath : str
-             The path to recursively search for input files ending in .json.
+             The path to recursively search for input files ending in .json/.jsonc.
              Normally this is the path to the imsi-config directory.
 
        Outputs:
@@ -84,11 +84,13 @@ def combine_configs(rootpath):
     """
     files = []
     config = {}
+    patterns = ['*.json', '*.jsonc']
     for root, dir, filenames in os.walk(rootpath):
-        for f in fnmatch.filter(filenames, '*.json'):
-            files.append(os.path.join(root, f))
-            temp_dict = load_json(os.path.join(root, f))
-            config = update(config, temp_dict)
+        for pattern in patterns:
+            for f in fnmatch.filter(filenames, pattern):
+                files.append(os.path.join(root, f))
+                temp_dict = load_json(os.path.join(root, f))
+                config = update(config, temp_dict)
     return config
 
 def parse_config_inheritance(configs, selected_config, config_hierarchy=None):

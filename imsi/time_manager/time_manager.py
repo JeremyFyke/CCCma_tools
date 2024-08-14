@@ -141,7 +141,7 @@ class SimulationTime:
         # This is a hack to just put in the duration mulitplier, assuming it is in months.    
         for chunk in ['model_chunk_size', 'model_internal_chunk_size', 'postproc_chunk_size']:
             mulitplier, _ = parse_frequency(getattr(self, chunk))
-            formatted_time_vars[chunk] = mulitplier
+            formatted_time_vars[chunk.upper()] = mulitplier
         return formatted_time_vars
 
     def _generate_job_start_end_date_lists(self, start: cftime.datetime, end: cftime.datetime, duration: str):

@@ -22,10 +22,16 @@ def generate_diag_parameters_content(diag_config):
     datestr = get_date_string()
     diag_parameters_content.append(f"# Created on date: {datestr}\n")
     for k, v in flat_diag_config_onekey.items():
-        if isinstance(v, list): # normally best to avoid this to allow duck typing. Need to think more.
-            var_string = f'"{" ".join(v)}"' # This joins lists, but does nothing to existing strings. It will not work correctly 
-                                            # for a dict (but should not get one) or for an int, etc.
+        if isinstance(v, list):
+            # Join list elements into a single string with spaces
+            var_string = " ".join(map(str, v))
+        elif isinstance(v, (str, int, float, bool)):
+            # Convert non-list types to string, preserving their format
+            var_string = str(v)
         else:
-            var_string = v
-        diag_parameters_content.append(f'export {k}={var_string}')
+            # Handle unexpected types, or log an error
+            raise TypeError(f"Unsupported type {type(v)} for key {k}")
+        
+        # Append the export command to the list
+        diag_parameters_content.append(f'export {k}="{var_string}"')
     return diag_parameters_content

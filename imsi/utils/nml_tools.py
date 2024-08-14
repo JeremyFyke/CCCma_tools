@@ -10,10 +10,11 @@ robust, community packages.
 
 NCS, 10/2021
 """
+import os
 import re
 from collections import OrderedDict
 
-def nml_update(nml_input_file, nml_output_file, nml_changes): 
+def nml_update(nml_input_file, nml_output_file, nml_changes):
    """
    An interface function to update namelist parameters.
 
@@ -23,8 +24,8 @@ def nml_update(nml_input_file, nml_output_file, nml_changes):
       nml_output_file : str
          path to the updated namelist file to write
       nml_changes : dict
-         A nested dict containing. At the top level the keys are the names of the namelists in nml_input_file, 
-         the values are dicts containing key = value pairs to change in the namelist. 
+         A nested dict containing. At the top level the keys are the names of the namelists in nml_input_file,
+         the values are dicts containing key = value pairs to change in the namelist.
 
    This is a basic python implementation of the `mod_nl` routine. Ideally the work would be done by a standard
    fortran namelist parser, such as f90nml. However, no existing parsers work correctly on NEMO namelists.
@@ -41,9 +42,9 @@ def nml_update(nml_input_file, nml_output_file, nml_changes):
             for k, v in namdict.items():
                lineout = re.sub(rf' *{k} *=.*', f'{k} = {v}', lineout)
          outfile.write(f'{lineout}\n')
-       
 
-def nml_write(nml_output_file, nml): 
+
+def nml_write(nml_output_file, nml):
    """
    An interface function to write namelists from a dict.
 
@@ -51,10 +52,10 @@ def nml_write(nml_output_file, nml):
       nml_output_file : str
          path to the namelist file to write
       nml : dict
-         A nested dict containing. At the top level the keys are the names of the namelists, 
-         the values are dicts containing key = value pairs of the namelist. 
+         A nested dict containing. At the top level the keys are the names of the namelists,
+         the values are dicts containing key = value pairs of the namelist.
 
-   Ideally the work would be done by a standard fortran namelist parser, such as f90nml. 
+   Ideally the work would be done by a standard fortran namelist parser, such as f90nml.
    However, no existing parsers work correctly on NEMO namelists.
    """
    with open(nml_output_file, 'w') as outfile:
@@ -64,7 +65,7 @@ def nml_write(nml_output_file, nml):
             outfile.write(f'{k} = {v}\n')
          outfile.write(f'/\n')
 
-def nml_read(nml_input_file): 
+def nml_read(nml_input_file):
    """
    An interface function to read namelists into a dict.
 
@@ -72,7 +73,7 @@ def nml_read(nml_input_file):
       nml_input_file : str
          path to the namelist file to read
 
-   Ideally the work would be done by a standard fortran namelist parser, such as f90nml. 
+   Ideally the work would be done by a standard fortran namelist parser, such as f90nml.
    However, no existing parsers work correctly on NEMO namelists.
    """
    with open(nml_input_file, 'r') as infile:
@@ -87,7 +88,7 @@ def nml_read(nml_input_file):
           print(key)
       if line.strip().startswith('/'):
          key = 'ERROR'
-         continue      
+         continue
       if line.strip().startswith('!'):
          continue
       if line:
@@ -140,3 +141,59 @@ def cpp_update(cpp_input_file, cpp_output_file, cpp_changes, verbose=False):
             for k, v in cpp_changes['add'].items():
                 lineout = k
                 outfile.write(f'{lineout}\n')
+
+def update_env_file(infile: str, outfile: str = None, updates: dict = None,
+                   commment_char: str = '#', key_value_only: bool = True):
+   """Update simple shell/environment files.
+
+   Only replaces values of existing keys, i.e. does not add key-value
+   pairs that are not already in the file.
+
+   If `key_value_only` is True, then only lines that are in the key=value
+   pattern (and commented lines) will be written to the output file.
+   To keep all lines, set `key_value_only=False`.
+   """
+   comment_char = "#"
+   linepattern = re.compile(r'(\w+)\s*=\s*(.*)')
+
+   if outfile is None:
+      outfile = infile
+   if not updates:
+      raise ValueError('updates must be a dict with at least one key-value pair')
+      # return
+
+   with open(infile, 'r') as f:
+      filedata = f.read()
+
+   try:
+      with open(outfile, 'w') as out:
+            for line in filedata.split('\n'):
+               ls = line.strip()
+               lineout = line
+
+               if not line or ls.startswith(comment_char):
+                  out.write(lineout+'\n')
+                  continue
+
+               m = linepattern.search(ls)
+               if m:
+                  param, val_current = m.groups()
+                  if param in updates:
+                        val_new = str(updates[param]).strip('"')
+                        if val_current:
+                           lineout = line.replace(val_current, val_new)
+                        else:
+                           # handles if the value was left unset (empty after =)
+                           lineout = f'{line}{val_new}'
+
+                  out.write(lineout+'\n')
+
+               else:
+                  if not key_value_only:
+                        # keep the other lines
+                        out.write(lineout+'\n')
+
+   except Exception as e:
+      if infile != outfile and os.path.exists(outfile):
+            os.remove(outfile)
+      raise Exception(f'Error writing file {outfile}; no file produced') from e
