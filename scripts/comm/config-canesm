@@ -279,6 +279,7 @@ function config_agcm_canam_settings(){
     [[ -z $tr_monot ]]      || rpy.nml_set -f canam_settings tracer_config/tr_monot=\'"${tr_monot}"\'
     [[ -z $tr_massc ]]      || rpy.nml_set -f canam_settings tracer_config/tr_massc=\'"${tr_massc}"\'
     [[ -z $tr_hzd ]]        || rpy.nml_set -f canam_settings tracer_config/tr_hzd=${tr_hzd}
+    [[ -z $tr_min ]]        || rpy.nml_set -f canam_settings tracer_config/tr_min=${tr_min}
     [[ -z $moistc ]]        || rpy.nml_set -f canam_settings tracer_config/moistc=\'"${moistc}"\'
     [[ -z $itrvarc ]]       || rpy.nml_set -f canam_settings tracer_config/itrvarc=\'"${itrvarc}"\'
     [[ -s $sref ]]          || rpy.nml_set -f canam_settings tracer_config/sref=${sref}
