@@ -12,7 +12,6 @@ def with_uim(func):
     @click.pass_context
     @functools.wraps(func)
     def wrapper(ctx, *args, **kwargs):
-
         sys.path.insert(0, str(ctx.obj["imsi_src_path"].resolve()))
         try:
             from imsi.user_interface import ui_manager as uim

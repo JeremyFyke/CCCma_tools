@@ -17,7 +17,7 @@ def is_host_available(host: str, port: int = 22, timeout: int = 5) -> bool:
         return False
 
 
-def test_setup():
+def test_setup_default():
     repos = {
         "gitlab.com": "git@gitlab.com:nannau/CanESM5.git",
         "gitlab.science.gc.ca": "git@gitlab.science.gc.ca:CanESM/CanESM5.git",
@@ -33,6 +33,28 @@ def test_setup():
     # check the cli log for any errors
     assert Path("test-imsi-run").exists()
     assert Path("test-imsi-run/src/CCCma_tools/imsi").exists()
+    assert Path("test-imsi-run/src/imsi-config/imsi-src").exists() # symlink
+
+def test_setup_copy():
+    repos = {
+        "gitlab.com": "git@gitlab.com:nannau/CanESM5.git",
+        "gitlab.science.gc.ca": "git@gitlab.science.gc.ca:CanESM/CanESM5.git",
+    }
+    # Determine the appropriate repo based on host availability, default to gitlab.com
+    repo = (
+        repos["gitlab.science.gc.ca"]
+        if is_host_available("gitlab.science.gc.ca")
+        else repos["gitlab.com"]
+    )
+    # clone the repo to a temporary directory
+    clone_repo = f"git clone --recursive {repo} test-imsi-run-canems-src"
+    test_run = f"imsi setup  --fetch_method=copy --repo=test-imsi-run-canems-src --ver=develop_canesm --exp=cmip6-piControl --model=canesm51_p1 --seq=maestro --runid=test-imsi-run-copy"
+    subprocess.run(clone_repo, shell=True)
+    subprocess.run(test_run, shell=True)
+
+    assert Path("test-imsi-run-copy").exists()
+    assert Path("test-imsi-run-copy/src/CCCma_tools/imsi").exists()
+    assert Path("test-imsi-run-copy/src/imsi-config/imsi-src").exists() # symlink
 
 # def test_list():
 #     # list test
