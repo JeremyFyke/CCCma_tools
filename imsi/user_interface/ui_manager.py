@@ -94,8 +94,8 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
 
     src_dir = os.path.join(cwd, super_repo_source)
     imsi_config_path = os.path.join(src_dir, 'imsi-config') # Requirement that imsi-config appears at the highest repo level of a supported model repo.
-    if not os.path.exists(imsi_config_path):
-        raise ValueError("\n\n **ERROR**: 'imsi-config' directory not found at the top repo level, but is required. Is this a valid imsi configured code base?")
+    # if not os.path.exists(imsi_config_path):
+    #     raise ValueError("\n\n **ERROR**: 'imsi-config' directory not found at the top repo level, but is required. Is this a valid imsi configured code base?")
 
     os.chdir(cwd)
 
@@ -136,6 +136,10 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
     elif fetch_method == 'copy':
         print(f'Copying source from {repo} for {runid}')
         shutil.copytree(repo, super_repo_source, symlinks=True, ignore_dangling_symlinks=True)  
+
+    if not os.path.exists(imsi_config_path):
+        raise ValueError("\n\n **ERROR**: 'imsi-config' directory not found at the top repo level, but is required. Is this a valid imsi configured code base?")
+
 
     print(f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n")
 
