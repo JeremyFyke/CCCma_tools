@@ -90,6 +90,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
         f.write("\n---\n\n") 
 
     cwd = os.getcwd()
+    super_repo_source = "src"
 
     src_dir = os.path.join(cwd, super_repo_source)
     imsi_config_path = os.path.join(src_dir, 'imsi-config') # Requirement that imsi-config appears at the highest repo level of a supported model repo.
@@ -121,7 +122,6 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
     build_run_config_on_disk(configuration, db)
 
     # Clone, soft link or copy the source code
-    super_repo_source = "src"
     if fetch_method == 'clone':
         print(f'Cloning {ver} from {repo} for {runid}')
         git_tools.recursive_clone(repo, super_repo_source, ver)
