@@ -98,7 +98,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
         git_tools.recursive_clone(repo, super_repo_source, ver)
     elif fetch_method == "move":
         print(f'Moving source from {repo} for {runid}')
-        shutil.move(repo, super_repo_source, symlinks=True, ignore_dangling_symlinks=True)
+        shutil.move(repo, super_repo_source)
     elif fetch_method == 'link':
         print(f'Soft linking source from {repo} for {runid}')
         os.symlink(repo, super_repo_source)
