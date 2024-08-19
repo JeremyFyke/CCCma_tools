@@ -3,29 +3,33 @@ import pathlib
 import re
 import shutil
 from typing import Union
-from git import Repo
 import os
+import subprocess
 
 logger = imsi_logger.setup_logger(__name__)
 
-def recursive_clone(repo_address: str, local_name: str, ver: str) -> None:
+
+def recursive_clone(repo_address, local_name, ver):
     """
     Clone a git repository recursively, and consistently
     checkout a specified version across all submodules.
 
     Inputs:
-        repo_address : The address to clone from, typically a URL.
-        local_name : The name to use for the on-disk code.
-        ver : The reference to checkout.
+        repo_address : str
+            The address to clone from, typically a url.
+        local_name : str
+            The name to use for the on disk code
+        ver : str
+            The reference to checkout
     """
-    repo = Repo.clone_from(repo_address, local_name, recursive=True)
-    repo.git.checkout(ver)
-    repo.submodule_update(recursive=True, init=True)
-
-    for submodule in repo.submodules:
-        submodule_repo = submodule.module()
-        submodule_repo.git.checkout(ver)
-        submodule_repo.submodule_update(recursive=True, init=True)
+    cwd = os.getcwd()
+    subprocess.run(["git", "clone", "--recursive", repo_address, local_name])
+    os.chdir(local_name)
+    subprocess.run(["git", "checkout", "--recurse-submodules", ver])
+    subprocess.run(
+        ["git", "submodule", "update", "--recursive", "--init", "--checkout"]
+    )
+    os.chdir(cwd)
 
 
 def check_runid(runid: str) -> None:
@@ -66,10 +70,6 @@ def delete_or_abort(path: str) -> None:
             print("Invalid input! Choices are 'a' or 'r'")
             delete_or_abort(path)
 
-def clone_repo(repo_address, local_name, ver):
-    logger.info(f"Cloning {ver} from {repo_address} into {local_name}")
-    recursive_clone(repo_address, local_name, ver)
-
 
 def link_repo(repo_address: Union[str, os.PathLike], local_name: Union[str, os.PathLike], ver: str) -> None:
     """
@@ -85,7 +85,6 @@ def link_repo(repo_address: Union[str, os.PathLike], local_name: Union[str, os.P
         os.symlink(repo_address, local_name)
     except OSError as e:
         logger.error(f"Failed to create symlink: {e}")
-        raise
 
 def copy_repo(repo_address: Union[str, os.PathLike], local_name: Union[str, os.PathLike], ver: str) -> None:
     """
@@ -101,4 +100,3 @@ def copy_repo(repo_address: Union[str, os.PathLike], local_name: Union[str, os.P
         shutil.copytree(repo_address, local_name, symlinks=True, ignore_dangling_symlinks=True)
     except shutil.Error as e:
         logger.error(f"Failed to copy repository: {e}")
-        raise

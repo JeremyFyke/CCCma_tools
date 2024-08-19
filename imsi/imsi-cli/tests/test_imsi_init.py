@@ -1,6 +1,5 @@
 import shutil
 import tempfile
-from git import Repo
 import pytest
 from imsi_cli.path_tools import recursive_clone
 from pathlib import Path
