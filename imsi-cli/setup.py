@@ -1,7 +1,7 @@
 from setuptools import setup, find_packages
 
 requires = ["Click", "setuptools", "xarray[io]", "json5"]
-test_requires = ["pytest", "coverage"]
+test_requires = ["pytest", "pytest-dependency", "coverage"]
 
 extras = {
     "test": test_requires,
