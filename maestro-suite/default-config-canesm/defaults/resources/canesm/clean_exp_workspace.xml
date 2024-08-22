@@ -5,7 +5,7 @@
    -->
     <BATCH
         machine="${FRONTEND}"
-        memory="4G"
+        memory="2G"
         queue="${FRONTEND_DEFAULT_Q}"
         wallclock="30"
         soumet_args="-shell bash"
