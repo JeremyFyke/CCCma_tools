@@ -3,9 +3,9 @@ import click
 import sys
 import tempfile
 from pathlib import Path
+import functools
 
 logger = imsi_logger.setup_logger(__name__)
-
 
 @click.command()
 @click.option(
@@ -15,13 +15,8 @@ logger = imsi_logger.setup_logger(__name__)
 )
 @click.option(
     "--repo",
-    default="git@gitlab.com:cccma/canesm.git",
+    default="git@gitlab.science.gc.ca:CanESM/CanESM5.git",
     help="url or path or repository to clone",
-)
-@click.option(
-    "--imsi_submodule",
-    default="git@gitlab.com:cccma/CCCma_tools.git",
-    help="url or path or repository to clone for submodule containing imsi. This will help speed things up!",
 )
 @click.option(
     "--ver",
@@ -65,21 +60,17 @@ logger = imsi_logger.setup_logger(__name__)
     help="Sequencing flow to use.",
 )
 @click.pass_context
-def setup(ctx: click.Context, runid: str, repo: str, imsi_submodule: str, ver: str, exp: str, model: str, fetch_method: str, seq: str, machine: str, compiler: str, flow:str) -> None:
+def setup(ctx: click.Context, runid: str, repo: str, ver: str, exp: str, model: str, fetch_method: str, seq: str, machine: str, compiler: str, flow: str) -> None:
     "See imsi setup --help for more information"
-    with tempfile.TemporaryDirectory() as tmp_repo_src:
-        tmp_imsi_path = imsi_init.tmp_local_setup(
-            imsi_submodule or repo, # fancy!
-            ver,
-            Path(tmp_repo_src), 
-            "imsi" if imsi_submodule else ctx.obj["imsi_subtree_src"]
-        )
-
-        sys.path.insert(0, str(tmp_imsi_path.resolve()))
+    
+    def setup_ui_manager(repo_path: str, fetch_method: str):
+        imsi_path = Path(repo_path) / ctx.obj["imsi_subtree_src"]
+        logger.info(f"IMSI path is {imsi_path}")
+        sys.path.insert(0, str(Path(imsi_path).resolve()))
         from imsi.user_interface import ui_manager as uim
         uim.setup_run(
             runid=runid,
-            repo=repo,
+            repo=repo_path,
             ver=ver,
             exp=exp,
             model=model,
@@ -87,5 +78,20 @@ def setup(ctx: click.Context, runid: str, repo: str, imsi_submodule: str, ver: s
             seq=seq,
             machine=machine,
             compiler=compiler,
-            flow=flow
+            flow=flow,
         )
+
+    if fetch_method == "clone":
+        with tempfile.TemporaryDirectory() as tmp_repo_src:
+            imsi_init.tmp_local_setup(
+                repo=repo,
+                ver=ver,
+                tmp_repo_path=Path(tmp_repo_src), 
+                imsi_src=ctx.obj["imsi_subtree_src"]
+            )
+            partial_setup = functools.partial(setup_ui_manager, tmp_repo_src, "copy")
+            partial_setup()
+
+    elif fetch_method in ["copy", "link"]:
+        partial_setup = functools.partial(setup_ui_manager, repo, fetch_method)
+        partial_setup()

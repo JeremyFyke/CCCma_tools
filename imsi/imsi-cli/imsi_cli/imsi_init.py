@@ -12,10 +12,12 @@ def with_uim(func):
     @click.pass_context
     @functools.wraps(func)
     def wrapper(ctx, *args, **kwargs):
-        if ctx.obj is None:
-            raise click.ClickException("IMSI not set up. Run 'imsi setup' first.")
         sys.path.insert(0, str(ctx.obj["imsi_src_path"].resolve()))
-        from imsi.user_interface import ui_manager as uim
+        try:
+            from imsi.user_interface import ui_manager as uim
+        except ModuleNotFoundError:
+            logger.error(f"IMSI not found at {str(ctx.obj['imsi_src_path'].resolve())}. Are you sure IMSI is provided in your repo?")
+
         return func(ctx, uim, *args, **kwargs)
     return wrapper
 
@@ -51,8 +53,8 @@ def setup_repo(repo: str, model_src_dir: str, ver, fetch_method: str) -> None:
 
 def check_imsi_src(model_imsi_dir: pathlib.Path) -> None:
     if not model_imsi_dir.exists():
-        logger.exception(f"IMSI directory not found in {model_imsi_dir}")
-        raise
+        logger.error(f"IMSI directory not found in {model_imsi_dir}")
+        exit(1)
 
 
 def tmp_local_setup(
@@ -61,6 +63,7 @@ def tmp_local_setup(
     tmp_repo_path: pathlib.Path,
     imsi_src: pathlib.Path,
 ):
+    
     path_tools.recursive_clone(repo, tmp_repo_path, ver)
     check_imsi_src(tmp_repo_path / imsi_src)
 
