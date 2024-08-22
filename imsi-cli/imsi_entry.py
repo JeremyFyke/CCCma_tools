@@ -22,6 +22,8 @@ def cli(ctx: click.Context, force: bool) -> None:
     This code serves as an interface layer and will periodically need to be updated to reflect changes to the imsi uim.
     """
     wrk_dir = Path(os.getenv("WRK_DIR", "."))
+    # log that WRK_DIR is set
+    logger.info(f"WRK_DIR is set as: {os.getenv('WRK_DIR')}") if os.getenv('WRK_DIR') else None
     repo_src_path = wrk_dir / "src"
     imsi_subtree_src = Path("imsi-config/imsi-src")
     ctx.ensure_object(dict)
@@ -35,6 +37,8 @@ def cli(ctx: click.Context, force: bool) -> None:
         )
         exit(1)
 
+    # These context objects simply store these variables
+    # and pass them to downstream click commands
     ctx.obj["src"] = repo_src_path
     ctx.obj["force"] = force
     ctx.obj["imsi_src_path"] = repo_src_path / imsi_subtree_src
