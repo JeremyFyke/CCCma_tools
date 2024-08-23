@@ -38,17 +38,11 @@ class MaestroSequencerInterface(Sequencer):
         'processors': 'cpu'
     }
 
-    def setup(self, configuration: Configuration, entry_module='canesm'):
-        """
-        Any steps needed to setup the sequencer, including
-        cloning source and creating any directories
-        """
+    def setup(self, configuration: Configuration):
+        """Setup the maestro experiment folder."""
         # Note: this setup function currently mimics most of the
         # functionality and function structure of the CanESM system
         # setup-maestro script in CCCma_tools/maestro-suite/default-config-canesm
-
-        # check early for maestro depedency
-        pgm = _get_exec_fullpath('makelinks')
 
         runid = configuration.get_unique_key_value('runid')
         sequencing_config = configuration.get_subconfig('sequencing')['parameters']
@@ -60,57 +54,13 @@ class MaestroSequencerInterface(Sequencer):
         model_config = configuration.get_unique_key_value('model_config')
         base_flow = configuration.get_unique_key_value('base_flow')
 
-        dst = maestro_config['SEQ_EXP_HOME']     # destination for setup
         exp_flow = maestro_config['baseflows'][model_config][base_flow]
-        maestro_src = exp_flow['maestro_defaults_src']
-        modules = exp_flow['flow_definitions'].keys()     # folder names
 
-        if os.path.exists(dst):
-            shutil.rmtree(dst)
-        else:
-            os.makedirs(dst)
+        maestro_src = exp_flow['maestro_defaults_src']          # source of templates
+        maestro_dst = maestro_config['SEQ_EXP_HOME']            # destination for setup
+        modules_provided = exp_flow['flow_definitions'].keys()  # ie folder names
 
-        if entry_module not in modules:
-            raise ValueError(f'entry_module {entry_module} must be in modules list')
-
-        # initialize folder structure
-        init_maestro_experiment_folders(
-            dst, modules=modules, entry_module=entry_module
-            )
-
-        # create module folders and link
-        src_modules = os.path.join(maestro_src, 'modules')    # defaults
-        dst_modules = os.path.join(dst, 'modules')
-        create_maestro_modules_from_src(src_modules, dst_modules)
-
-        # symlink defaults folder
-        os.symlink(os.path.join(maestro_src, "defaults"), os.path.join(dst, "defaults"))
-
-        shutil.copy2(os.path.join(maestro_src, 'experiment.cfg'), dst)
-
-        # setup links to machines using the makelinks maestro tool using
-        # the makelinks utility (unless specified, uses
-        # ~/.suites/.default_links)
-        # makelinks requires:
-        #   - the running location to be SEQ_EXP_HOME -> cwd
-        #   - SEQ_EXP_HOME to be set as an env variable -> env
-        # TODO the makelinks tool isn't overly complicated; in the future
-        # it might desirable to remove this dependency in favour of
-        # having the same functionality implemented here.
-
-        maestro_env = None
-        if 'SEQ_EXP_HOME' not in os.environ:
-            # this is a weak check (could be set but empty/DNE)
-            maestro_env = os.environ.copy()
-            maestro_env['SEQ_EXP_HOME'] = dst
-
-        cmd = [pgm, '-f', f'--experiment={runid}']
-
-        try:
-            proc = subprocess.run(cmd, cwd=dst, env=maestro_env, capture_output=True)
-            proc.check_returncode()
-        except subprocess.CalledProcessError as e:
-            raise Exception("Failed call: '{cmd}': {err}".format(cmd=' '.join(proc.args), err=proc.stderr))
+        setup_maestro_from_src(maestro_src, maestro_dst, modules_provided, runid=runid)
 
     def config(self, configuration: Configuration):
         """Configure maestro sequencer.
@@ -313,39 +263,133 @@ class MaestroSequencerInterface(Sequencer):
             out = out if not out else '\n' + out
             err = err if not err else '\n' + err
 
+def setup_maestro_from_src(src, dst, modules, runid=''):
+    prepare_dst_directory(dst)
+    init_folders(src, dst, modules)
+    config_hub(dst, runid)
 
-def init_maestro_experiment_folders(path: str, entry_module: str = 'module', modules: list[str] = None):
+def prepare_dst_directory(dst):
+    shutil.rmtree(dst, ignore_errors=True)
+    os.makedirs(dst)
+
+def init_folders(src, dst, modules):
+    # initialize maestro folder structure
+    init_maestro_experiment_folders(dst)
+
+    copy_default_main_config(src, dst)
+
+    # create module folders and link
+    src_modules = os.path.join(src, 'modules')    # defaults
+    dst_modules = os.path.join(dst, 'modules')
+
+    entrymodule_name = get_entrymodule_name(src)
+    init_maestro_module_folders(dst, entry_module=entrymodule_name, modules=modules)
+
+    create_maestro_modules_from_src(src_modules, dst_modules)
+
+    # symlink defaults folder
+    os.symlink(os.path.join(src, "defaults"), os.path.join(dst, "defaults"))
+
+def config_hub(seq_exp_home, experiment):
+    # does not pass on all args to makelinks program
+
+    # setup links to machines using the makelinks maestro tool using
+    # the makelinks utility (unless specified, uses
+    # ~/.suites/.default_links)
+    # makelinks requires:
+    #   - the running location to be SEQ_EXP_HOME -> cwd
+    #   - SEQ_EXP_HOME to be set as an env variable -> env
+    # TODO the makelinks tool isn't overly complicated; in the future
+    # it might desirable to remove this dependency in favour of
+    # having the same functionality implemented here.
+
+    makelinks_path = _get_exec_fullpath('makelinks')
+
+    maestro_env = None
+    if 'SEQ_EXP_HOME' not in os.environ:
+        # this is a weak check (could be set but empty/DNE)
+        maestro_env = os.environ.copy()
+        maestro_env['SEQ_EXP_HOME'] = seq_exp_home
+
+    cmd = [makelinks_path, '-f', f'--experiment={experiment}']
+
+    try:
+        proc = subprocess.run(cmd, cwd=seq_exp_home, env=maestro_env, capture_output=True)
+        proc.check_returncode()
+    except subprocess.CalledProcessError as e:
+        raise Exception("Failed call: '{cmd}': {err}".format(cmd=' '.join(proc.args), err=proc.stderr))
+
+def copy_default_main_config(src, dst, cfg: list = None):
+    """Copy the cfg files defined in src to dst.
+
+    References
+        [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro/experiment.cfg
+    """
+    exp_cfg = os.path.join(src, 'experiment.cfg')
+    if os.path.exists(exp_cfg):
+        shutil.copy2(exp_cfg, dst)
+
+def init_maestro_module_folders(path: str, entry_module: str = 'module', modules: list[str] = None):
     """Initialize the experiment folder structure as required by maestro.
 
     The modules folders must contain at least one subfolder named
     entry_module.
 
     Parameters
-        path: Path to where to initialize the maestro sequencing directory
+        path: Path to maestro experiment folder (top level), which contains
+            the 'modules' folder (among others).
         entry_module: name of entry module required by maestro (linked
-            to maestro "EntryModule"). Required.
+            to maestro "EntryModule").
         modules: list of names of modules (subfolder). If None, will only
             include the entry_module.
 
     References
     [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro_Files_and_Folders
     """
+
+    modules_path = os.path.join(path, 'modules')
+    if not os.path.exists(modules_path):
+        os.makedirs(modules_path)
+
     if modules is None:
         modules = [entry_module]
 
     if not entry_module in modules:
         raise ValueError('entry_module must match one of modules provided')
 
+    for m in modules:
+        os.makedirs(os.path.join(modules_path, m))
+
+    # this is a relative symlink
+    os.symlink(os.path.join('modules', entry_module), os.path.join(path, "EntryModule"))
+
+def init_maestro_experiment_folders(path: str):
+    """Initialize the experiment folder structure as required by maestro.
+    Only the folder structure is created; no folders are populated.
+
+    Parameters
+        path: Path to where to initialize the maestro sequencing directory
+
+    References
+    [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro_Files_and_Folders
+    """
+
     # required by maestro
     folders = ['modules', 'resources', 'hub', 'listings', 'logs', 'sequencing']
 
     for f in folders:
         os.makedirs(os.path.join(path, f))
-    for m in modules:
-        os.makedirs(os.path.join(path, 'modules', m))
 
-    # this is a relative symlink
-    os.symlink(os.path.join('modules', entry_module), os.path.join(path, "EntryModule"))
+def get_entrymodule_name(path):
+    """Given the `path` to EntryModule, get the real name of the module"""
+    # note: path is the input to enforce finding the file with the
+    # literal name "EntryModule" (maestro requirement)
+    em = os.path.join(path, "EntryModule")
+    if not os.path.exists(path) or not os.path.islink(em):
+        raise FileNotFoundError(f"EntryModule not found; EntryModule must be a symlink located in {path}.")
+    # get name of folder that EntryModule links to
+    name = os.path.basename(os.path.realpath(em))
+    return name
 
 def create_maestro_modules_from_src(src: str, dst: str):
     """Create maestro module structure from src/modules
