@@ -16,13 +16,6 @@ class MaestroSequencerInterface(Sequencer):
     """
     The maestro sequencer cap
     """
-    # imsi -> maestro names for resource attributes
-    _CONFIG_ALIASES = {
-        'runid':  'SEQ_JOBNAME_PREFIX',
-        'number_of_model_chunks': 'NUMBER_OF_MODEL_LOOPS',
-        'number_of_postproc_chunks': 'NUMBER_OF_POSTPROC_LOOPS'
-    }
-
     # define list of attributes allowed in <BATCH> tags in
     # <NODE_RESOURCE>. Note: Every attributes in the BATCH tag is
     # optional (defaults will be used by maestro if not provided).
@@ -37,6 +30,19 @@ class MaestroSequencerInterface(Sequencer):
     _NODE_RESOURCE_BATCH_ATTRIBUTE_ALIASES = {
         'processors': 'cpu'
     }
+
+    def _check_if_setup(self, seq_exp_home: str):
+        # rough check to see if setup already run
+        # (weak check for some paths that exist)
+        modules_path = os.path.join(seq_exp_home, 'modules')
+        _required_structure = [os.path.join(seq_exp_home, 'EntryModule'), modules_path]
+        _empty = False
+        if os.path.exists(modules_path):
+            if len(os.listdir(modules_path)) == 0:
+                _empty = True
+
+        if not any([os.path.exists(f) for f in _required_structure]) or _empty:
+            raise OSError("maestro sequencer folder not setup; can't continue configuration.")
 
     def setup(self, configuration: Configuration):
         """Setup the maestro experiment folder."""
@@ -63,8 +69,7 @@ class MaestroSequencerInterface(Sequencer):
         setup_maestro_from_src(maestro_src, maestro_dst, modules_provided, runid=runid)
 
     def config(self, configuration: Configuration):
-        """Configure maestro sequencer.
-        """
+        """Configure maestro experiment."""
         # Note: the original config-maestro script in
         #   CCCma_tools/maestro-suite/default-config-canesm
         # does three main "steps":
@@ -88,149 +93,72 @@ class MaestroSequencerInterface(Sequencer):
         maestro_config = sequencing_config.get('sequencer')
         flow_config = sequencing_config.get('sequencing_flow')
 
-        # TODO: exp_flow should be resolved so that model_config and
+        # FIXME/TODO: exp_flow should be resolved so that model_config and
         # base_flow are no longer required
         model_config = configuration.get_unique_key_value('model_config')
         base_flow = configuration.get_unique_key_value('base_flow')
+
         exp_flow = maestro_config['baseflows'][model_config][base_flow]
         flow_files = exp_flow['flow_definitions']
 
-        # folder structure
-        root_dir = maestro_config['SEQ_EXP_HOME']
-        defaults_dir = os.path.join(root_dir, 'defaults')      # src
-        modules_dir = os.path.join(root_dir, 'modules')        # dst
-        resources_dir = os.path.join(root_dir, 'resources')    # dst
-
-        # rough check to see if setup already run
-        # (weak check for some paths that exist)
-        _required_structure = [os.path.join(root_dir, 'EntryModule'), modules_dir]
-        _empty = False
-        if os.path.exists(modules_dir):
-            if len(os.listdir(modules_dir)) == 0:
-                _empty = True
-
-        if not any([os.path.exists(f) for f in _required_structure]) or _empty:
-            raise OSError("maestro sequencer folder not setup; can't continue configuration.")
-
-        #-- set experiment options
-        # re: ExpOptions
-        update_experiment_options_file(
-            defaults_dir, root_dir, short_name=runid, display_name=runid)
-
-        #-- set module flows
-        # re: flow.xml
-
         # TODO consider removing this imsi dependency just to access
         # the number of model/postproc iterations
-        sim_timers = SimulationTime.from_kwargs(**sequencing_config['run_dates'])
-        n_model_chunks = sim_timers.number_of_model_chunks
-        n_postproc_chunks = sim_timers.number_of_postproc_chunks
+        n_model_chunks, n_postproc_chunks = _get_run_chunking(sequencing_config['run_dates'])
+        target_dependency_loop_ratio = n_model_chunks/n_postproc_chunks  # dynamic adj
 
-        for module, src_flow_file in flow_files.items():
-            create_experiment_flow(src_flow_file, os.path.join(modules_dir, module))
+        # folder structure
+        # root_dir is the path to the maetro experiment, ie SEQ_EXP_HOME
+        # defaults is special, but other structure under root_dir is not
+        defaults_dir = maestro_config['baseflows'][model_config][base_flow]['maestro_defaults_src']
+        exp_root_dir = maestro_config['SEQ_EXP_HOME']
 
-            # special edits for postproc flow for dependency loops
-            # (DEPENDS_ON) in postproc flow
-            if module == 'postproc':
-
-                # ratio of n model loops to n postproc loops
-                # TODO development status (see info in set_dependency_loop_index_by_ratio)
-                target_dependency_loop_ratio = n_model_chunks/n_postproc_chunks
-
-                if target_dependency_loop_ratio > 1:
-                    postproc_flow_file = os.path.join(modules_dir, 'postproc', 'flow.xml')
-
-                    # TODO should this be defined elsewhere?
-                    for loop in ['rebuild_loop', 'diagnostics_loop', 'wrap_up_loop']:
-                        set_dependency_loop_index_by_ratio(
-                            from_loop=loop, to_loop='model_loop',
-                            flow_file=postproc_flow_file,
-                            ratio=target_dependency_loop_ratio, n_iter=n_postproc_chunks
-                            )
-
-        #-- set common task resources
-        # re: resources.def
-
-        resources_src_dir = os.path.join(defaults_dir, 'resources')
-
-        # copy in the structure/files
-        if not os.path.exists(resources_dir) or not any(os.scandir(resources_dir)):
-            # if doesn't exist or empty
-            # dirs_exist_ok will then only ignore parent dir (desired)
-            shutil.copytree(
-                resources_src_dir, resources_dir,
-                copy_function=shutil.copy2, dirs_exist_ok=True
+        if not os.path.exists(defaults_dir):
+            raise FileNotFoundError(
+                f"no folder for maestro experiment template files found: {defaults_dir}"
                 )
-        else:
-            # TODO this is the previous behaviour- should this do something different? (raise / recopy?)
-            print('resource directory already populated')
 
-        resource_file = os.path.join(resources_dir, 'resources.def')
+        #-- check
+        self._check_if_setup(exp_root_dir)
 
-        # Note: for updates, machine and queue names are set by individual
-        # job/xml, therefore NOT set in the shared resources.def
+        # FIXME: suppose this could be part of the experiment flow
+        # definition structure, eg:
+        # {"sequencing": {"sequencers": {"maestro" : {"baseflows": {
+        #     "AMIP": {"canam_split_job_flow": {
+        #         "flow_definitions"  : {
+        #             "postproc" : "..."
+        #         },
+        #         "flow_adjust_loop_dependency_ratio": {
+        #             "postproc" : {
+        #                 "from": ["rebuild_loop", "diagnostics_loop", "wrap_up_loop"],
+        #                 "to": ["model_loop", "model_loop", "model_loop"]
+        #             },
+        #         }
+        # for now, define separate dict hardcoded here (otherwise would just use exp_flow)
+        exp_flow_adj = {'flow_adjust_loop_dependency_ratio': {
+            "postproc" : {
+                "from": ["rebuild_loop", "diagnostics_loop", "wrap_up_loop"],
+                "to": ["model_loop", "model_loop", "model_loop"]
+                }
+            }
+        }
+        loop_adjustments = exp_flow_adj.get('flow_adjust_loop_dependency_ratio', {})
+
+        # note: in the imsi framework, most resources for maestro jobs
+        # are specific at the job-level, so this section is quite
+        # small
+        # FIXME still some assumptions about naming/structure here
         updates = {
-            'runid': generate_maestro_jobname_prefix(runid),
-            'number_of_postproc_chunks': n_postproc_chunks,
-            'number_of_model_chunks': n_postproc_chunks
+            'SEQ_JOBNAME_PREFIX': generate_maestro_jobname_prefix(runid),
+            'NUMBER_OF_POSTPROC_LOOPS': n_postproc_chunks,
+            'NUMBER_OF_MODEL_LOOPS': n_postproc_chunks
         }
 
-        set_resources_def(resource_file=resource_file, updates=updates, aliases=self._CONFIG_ALIASES)
-
-        #-- set specific job node resources
-        # re: xml NODE_RESOURCES
-
-        # get all the xml files
-        taskfiles = glob.glob(os.path.join(resources_dir, '**/*.xml'), recursive=True)
-
-        #
-        # TODO DUPLICATE FILENAME ISSUE:
-        #
-        # the lookup below handles duplicate filenames between different
-        # folders. This assumes that the file contents are IDENTICAL as
-        # well. Once this is resolved in the maestro defaults/initial
-        # setup structure, then this can be simplified to:
-        #
-        # taskfile_lookup = {os.path.splitext(os.path.basename(f))[0]: f for f in taskfiles}
-        #
-        taskfile_lookup = {}
-        for f in taskfiles:
-            tfname = os.path.splitext(os.path.basename(f))[0]
-            if tfname in taskfile_lookup:
-                taskfile_lookup[tfname].append(f)
-            else:
-                taskfile_lookup[tfname] = [f]
-
-        # go through each job
-        # note: with this loop over jobs from json, there is no need to
-        # explicitly handle (skip) 'container.xml' files
-        for name,spec in flow_config['jobs'].items():
-
-            resources = spec['resources']
-
-            # find corresponding task file
-            try:
-                taskfiles = taskfile_lookup[name]
-            except KeyError:
-                # if the job is defined in imsi, then it must exist in
-                # maestro defaults -> raise if not
-                raise FileNotFoundError(
-                        "no corresponding maestro task file found "
-                        f"for '{name}' in sequencing_flow; settings "
-                        "will not be applied"
-                        )
-
-            #
-            # TODO DUPLICATE FILENAME ISSUE:
-            #
-            # this loop is only needed due to duplicate filename
-            for tf in taskfiles:
-                config_node_resource_file(
-                    tf, resources=resources,
-                    aliases=self._NODE_RESOURCE_BATCH_ATTRIBUTE_ALIASES,
-                    accepted_attributes=self._NODE_RESOURCE_BATCH_ATTRIBUTES,
-                    force=False
-                    )
+        config_maestro_from_src(defaults_dir, exp_root_dir, runid, flow_files,
+                    dependency_loop_ratio=target_dependency_loop_ratio,
+                    dependency_loop_adjustments=loop_adjustments,
+                    dependency_loop_iter=n_postproc_chunks,
+                    resource_def_config=updates,
+                    job_resource_config=flow_config['jobs'])
 
     def submit(self, configuration: Configuration):
         """Submit a maestro job.
@@ -423,7 +351,7 @@ def create_maestro_modules_from_src(src: str, dst: str):
         s = os.path.relpath(f, src)
         os.symlink(f, os.path.join(dst, s))
 
-def create_experiment_flow(src: str, dst: str):
+def create_experiment_flow_file(src: str, dst: str):
     """Create flow.xml file at the destination path `dst` by copying a
     template flow (xml) file `src`. While the `src` filename (basename)
     can be any name, but the the resulting file at `dst` is always
@@ -545,15 +473,10 @@ def set_dependency_loop_index_by_ratio(
         # save updated flow (overwrite)
         tree.write(flow_file)
 
-def set_resources_def(resource_file: str, updates: dict = None, aliases: dict = None):
+def set_resources_def(resource_file: str, updates: dict = None):
     """Update parameters in resources.def file
     """
-    aliases = {} if aliases is None else aliases
-
-    # reconstruct dict explicitly (avoid potential RuntimeErrors etc)
-    updates_decoded = {(aliases[k] if k in aliases else k):v  for (k,v) in updates.items()}
-
-    update_env_file(resource_file, updates=updates_decoded, key_value_only=True)
+    update_env_file(resource_file, updates=updates, key_value_only=True)
 
 def config_node_resource_file(filename: str, resources: dict,
                               aliases: dict = None, accepted_attributes: list = None,
@@ -617,15 +540,54 @@ def config_node_resource_file(filename: str, resources: dict,
         if k == 'wallclock':
             _maestro_check_wallclock(v)
         elif k == 'memory':
-            try:
-                proc = int(resources['processors'])
-            except (KeyError, ValueError):
-                proc = 1
+            proc = int(resources.get('processors', 1))
             v = _imsi_to_maestro_memory_resource(v, processors=proc, unit='G')
 
         batch_node.set(k, v)
 
     contents.write(filename)
+
+def copy_resources_from_src(src, dst):
+    # copy in the structure/files
+    if not os.path.exists(dst) or not any(os.scandir(dst)):
+        # if doesn't exist or empty
+        # dirs_exist_ok will then only ignore parent dir (desired)
+        shutil.copytree(src, dst, copy_function=shutil.copy2, dirs_exist_ok=True)
+    else:
+        # TODO this is the previous behaviour- should this do something different? (raise / recopy?)
+        print('resource directory already populated')
+
+def _get_run_chunking(run_dates_dict):
+    # run_dates_dict is the dict required to create a SimulationTime
+    # object using the from_kwargs method.
+    # this could be more explicit (ie only use args needed to generate
+    # chunk sizes), but using built in object for now:
+    sim_timers = SimulationTime.from_kwargs(**run_dates_dict)
+    n_model_chunks = sim_timers.number_of_model_chunks
+    n_postproc_chunks = sim_timers.number_of_postproc_chunks
+    return n_model_chunks, n_postproc_chunks
+
+def _create_basename_lookup(filelist):
+    """Create lookup dictionary by filename (keys) to all file paths
+    with the same filename (values). Each list is the full path including
+    the original basename (with extension). Real/abs paths and
+        duplicates are not resolved.
+
+    Example
+    >>> _create_basename_lookup(['/path/to/file_a', '/path/to/file_b', 'path/to/another/file_a'])
+    {'file_a': ['/path/to/file_a', 'path/to/another/file_a'],
+        'file_b': ['/path/to/file_b']}
+    >>> _create_basename_lookup(['/path/to/file_a', '/path/to/file_a'])  # duplicates
+    {'file_a': ['/path/to/file_a', '/path/to/file_a']}
+    """
+    basename_lookup = {}
+    for f in filelist:
+        fname = os.path.splitext(os.path.basename(f))[0]
+        if fname in basename_lookup:
+            basename_lookup[fname].append(f)
+        else:
+            basename_lookup[fname] = [f]
+    return basename_lookup
 
 def generate_maestro_jobname_prefix(s, sep='-'):
     """Generate a jobname prefix using `s`. By convention this is
@@ -635,6 +597,110 @@ def generate_maestro_jobname_prefix(s, sep='-'):
         return s
     else:
         return f'{s}{sep}'
+
+def config_maestro_from_src(
+        src: str, seq_exp_home: str, runid: str, flow_files_lookup: dict,
+        dependency_loop_ratio: int = 1,
+        dependency_loop_iter: int = 1,
+        dependency_loop_adjustments: dict = None,
+        resource_def_config: dict = None,
+        job_resource_config: dict = None):
+
+    # src / templates
+    resources_src_dir = os.path.join(src, 'defaults', 'resources')
+
+    # dst / experiment folder
+    modules_dst_dir = os.path.join(seq_exp_home, 'modules')
+    resources_dst_dir = os.path.join(seq_exp_home, 'resources')
+
+    dlr = dependency_loop_ratio
+    dli = dependency_loop_iter
+    dla = dependency_loop_adjustments
+
+    #-- set experiment options (ExpOptions)
+    update_experiment_options_file(
+        os.path.join(src, 'defaults'), seq_exp_home,
+        short_name=runid, display_name=runid
+        )
+
+    #-- set module flows (flow.xml)
+    for module, src_flow_file in flow_files_lookup.items():
+
+        create_experiment_flow_file(src_flow_file, os.path.join(modules_dst_dir, module))
+
+        # special edits as defined in dla for dependency loops
+        # (maestro DEPENDS_ON)
+        if module in dla:
+            # ratio of n loops of different experiment components
+            # (see info in set_dependency_loop_index_by_ratio)
+            if dlr > 1:
+                adjust_flow = os.path.join(modules_dst_dir, module, 'flow.xml')
+                for to_loop,from_loop in zip(dla[module]['to'], dla[module]['from']):
+                    set_dependency_loop_index_by_ratio(
+                        from_loop=from_loop,
+                        to_loop=to_loop,
+                        flow_file=adjust_flow,
+                        ratio=dlr,
+                        n_iter=dli
+                        )
+
+    #-- set common task resources (resources.def)
+    copy_resources_from_src(resources_src_dir, resources_dst_dir)
+
+    # made by running copy_resources_from_src (risky?)
+    resource_file = os.path.join(resources_dst_dir, 'resources.def')
+
+    set_resources_def(resource_file=resource_file, updates=resource_def_config)
+
+    #-- set specific job node resources (xml NODE_RESOURCES)
+
+    # get all the xml files - use the ones in the dst experiment folder
+    # (they have been copied in and now need "updating" with specific
+    # configuration)
+    taskfiles = glob.glob(os.path.join(resources_dst_dir, '**/*.xml'), recursive=True)
+
+    #
+    # TODO DUPLICATE FILENAME ISSUE:
+    #
+    # the lookup below handles duplicate filenames between different
+    # folders. This assumes that the file contents and resources
+    # requested are IDENTICAL.
+    taskfile_lookup = _create_basename_lookup(taskfiles)
+
+    # configure resources for each job
+    #
+    # this loop goes over the the jobs defined in the json; this means
+    # there can be templates for other jobs/resources that are not
+    # explicitly configured through the imsi interface.
+    # note: therefore, with this loop over jobs from json, there is no need
+    # to explicitly handle (skip) 'container.xml' files
+    for name,spec in job_resource_config.items():
+
+        # find corresponding task file
+        try:
+            taskfiles = taskfile_lookup[name]
+        except KeyError:
+            # if the job is defined in imsi, then it must exist in
+            # maestro defaults -> raise if not
+            raise FileNotFoundError(
+                    "no corresponding maestro task file found "
+                    f"for '{name}' in sequencing_flow; settings "
+                    "will not be applied"
+                    )
+
+        resources = spec['resources']
+
+        #
+        # TODO DUPLICATE FILENAME ISSUE:
+        #
+        # this loop is only needed due to duplicate filename
+        for tf in taskfiles:
+            config_node_resource_file(
+                tf, resources=resources,
+                aliases=MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTE_ALIASES,
+                accepted_attributes=MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTES,
+                force=False
+            )
 
 def _maestro_check_wallclock(duration):
     """Check wallclock value"""
