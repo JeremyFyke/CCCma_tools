@@ -184,12 +184,16 @@ class MaestroSequencerInterface(Sequencer):
             proc = subprocess.run(cmd, capture_output=True)
             proc.check_returncode()
         except subprocess.CalledProcessError as e:
+            cmd_string = ' '.join(proc.args)
+
             # error handling in/via expbegin is inconsistent (the 'error
             # message' might be via stdout or sterr, so capture/print both)
             out = proc.stdout.decode().strip()
             err = proc.stderr.decode().strip()
             out = out if not out else '\n' + out
             err = err if not err else '\n' + err
+
+            raise ChildProcessError(f"Command failed: {cmd_string}\n{out}{err}") from e
 
 def setup_maestro_from_src(src, dst, modules, runid=''):
     prepare_dst_directory(dst)
