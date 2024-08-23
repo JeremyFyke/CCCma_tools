@@ -175,10 +175,10 @@ class MaestroSequencerInterface(Sequencer):
         # nearest minute only (seconds are always "00", YYYYMMDDhhmm00)
         dtstring = get_maestro_current_datetime_string()
 
-        pgm = _get_exec_fullpath('expbegin')
+        expbegin_path = _get_exec_fullpath('expbegin')
         SEQ_EXP_HOME = configuration.get_unique_key_value('SEQ_EXP_HOME')
 
-        cmd = [pgm, '-e', SEQ_EXP_HOME, '-d', dtstring]
+        cmd = [expbegin_path, '-e', SEQ_EXP_HOME, '-d', dtstring]
 
         try:
             proc = subprocess.run(cmd, capture_output=True)
